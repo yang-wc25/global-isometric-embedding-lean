@@ -1,0 +1,82 @@
+{
+  "schema": "B10.T28.native-release-manifest.v1",
+  "prepared_utc": "2026-12-06T21:11:17.715314+00:00",
+  "phase1_commit": "f87f0ed4cefe43c759d22dc42111c356c5734036",
+  "canonical_source_git": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+  "native_receipt": {
+    "bytes": 84248,
+    "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+    "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2"
+  },
+  "status": "PASS_ACTUAL_NATIVE_CONTENT_AWAITING_PUBLICATION_READBACK",
+  "prior_published_names": 106,
+  "locally_validated_new_names": 1,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEval.lean",
+      "bytes": 2460,
+      "git_sha": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+      "sha256": "43a4c24ca1b3814f47c1645d72a0860c3a41a5809b07ba364c797b3b67e798ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean",
+      "bytes": 834,
+      "git_sha": "cebc5d7dec2658c752420baffa4d41ed47f88243",
+      "sha256": "7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/receipt.json",
+      "bytes": 84248,
+      "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+      "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/root-content-review.json",
+      "bytes": 11947,
+      "git_sha": "4daa0ca7bbb4a2d8f950a0c699ada7dbfd71b248",
+      "sha256": "e6a7677dd8182ec2938fa94c1199aa506f08ace62dbb6d55be31f929aaea4fa7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/independent-content-review.json",
+      "bytes": 9119,
+      "git_sha": "6efdd91340467e785a8c1649d747bf0c5610e681",
+      "sha256": "ab224b8a648db241aaebca11a80ba46da77d0d0bfc5c2577a3d722bf9a5e980c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/official-artifacts-independent-inventory.json",
+      "bytes": 11476,
+      "git_sha": "b4e4b8a8a5ec4516abd14f595cf815e531d304d1",
+      "sha256": "0068f2c510a9684c6f81ed8d16625f6393c6884e688b21b703895ce37fb4e56e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/official-traces-root-readback.json",
+      "bytes": 19746,
+      "git_sha": "8f39f3b4f10934fb95b53e1cf70e66aa193766c5",
+      "sha256": "28465f4a23ed7ccf2ba83af2f07f37d284885194db618329a0d83fdcece27918"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/TypeAxiomsQuery.lean",
+      "bytes": 692,
+      "git_sha": "1e2bb5ba113c6a7300d58d0aa92517d9455636be",
+      "sha256": "fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/mv-polynomial-eval-native-02/raw-streams.json",
+      "bytes": 43409,
+      "git_sha": "b035368e97343395dbbed2169f37e28c80167197",
+      "sha256": "593a568d8f783585fd7c727fd25da1bc14500a9a97c490a911cf17f6f2c93cbc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/MvPolynomialEvalRelease.md",
+      "bytes": 6904,
+      "git_sha": "d0f6cff744ac198451e8c6da5ddf82bef64f7acd",
+      "sha256": "8943536c423325c33a1eaeeae04703d1c01fe04bac46d408ee6987273fd9379f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "bytes": 36362,
+      "git_sha": "7f054dec9400f93b3c68f71761278f364f1bb2ea",
+      "sha256": "e60e4b6f054333b53d875c4829b34c85041ad38fef3d483b06b6c7dae9451d90"
+    }
+  ]
+}

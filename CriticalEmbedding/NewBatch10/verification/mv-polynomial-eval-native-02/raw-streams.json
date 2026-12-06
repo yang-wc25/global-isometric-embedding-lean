@@ -1,0 +1,550 @@
+{
+  "schema": "B10.native.raw-stream-archive.v1",
+  "machine_receipt": {
+    "bytes": 84248,
+    "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+    "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2"
+  },
+  "records": [
+    {
+      "command": "lean-version",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lean-version.stdout",
+      "bytes": 106,
+      "git_sha": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+      "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+      "text": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n"
+    },
+    {
+      "command": "lean-version",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lean-version.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "lake-version",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lake-version.stdout",
+      "bytes": 53,
+      "git_sha": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+      "sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2",
+      "text": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\n"
+    },
+    {
+      "command": "lake-version",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lake-version.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "author-producer",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-producer.stdout",
+      "bytes": 120,
+      "git_sha": "cddf7e23956bfe4b9d0cd53ad275dbadbb047d07",
+      "sha256": "73d2f66c08c51ae22c7e0e80c23f699e1d676fd5c022f59be3f523fa3c398f17",
+      "text": "'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "author-producer",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-producer.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "author-consumer",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-consumer.stdout",
+      "bytes": 592,
+      "git_sha": "e69407a023ddd1b7c347cc1a103bcc0d15646854",
+      "sha256": "6836d7878604bf2ecb6362f8b43c180ba85bef2626481e3fca001d63aa1fc356",
+      "text": "@CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\n  (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\n'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "author-consumer",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-consumer.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "independent-producer",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-producer.stdout",
+      "bytes": 120,
+      "git_sha": "cddf7e23956bfe4b9d0cd53ad275dbadbb047d07",
+      "sha256": "73d2f66c08c51ae22c7e0e80c23f699e1d676fd5c022f59be3f523fa3c398f17",
+      "text": "'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "independent-producer",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-producer.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "independent-consumer",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-consumer.stdout",
+      "bytes": 592,
+      "git_sha": "e69407a023ddd1b7c347cc1a103bcc0d15646854",
+      "sha256": "6836d7878604bf2ecb6362f8b43c180ba85bef2626481e3fca001d63aa1fc356",
+      "text": "@CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\n  (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\n'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "independent-consumer",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-consumer.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "independent-type-axioms",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-type-axioms.stdout",
+      "bytes": 7548,
+      "git_sha": "f9f70c5cdc7e306c99e385c1beaab46aceb23160",
+      "sha256": "db0798338c72552b30d2adff3c4de107936cd981d848c886ce9ac54a59eae21d",
+      "text": "@CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\n  (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\ntheorem CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval.{u_1, u_2} : ∀ {ι : Type u_1} {X : Type u_2}\n  [inst : Fintype ι] [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ)\n  (z' : ι → X →L[ℝ] ℂ) (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x :=\nfun {ι} {X} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X] P z z' x hz =>\n  have hzero := fun L => ContinuousLinearMap.ext fun v => id (zero_mul (L v));\n  have hadd := fun a b L => ContinuousLinearMap.ext fun v => id (add_mul a b (L v));\n  MvPolynomial.induction_on P\n    (fun a =>\n      Eq.mpr\n        (id\n          (congrFun'\n            (congr (congrArg HasFDerivAt (funext fun y => MvPolynomial.eval_C a))\n              (Eq.trans\n                (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a_1 =>\n                  Eq.trans\n                    (congrFun'\n                      (congrArg HSMul.hSMul\n                        (Eq.trans (congrArg (⇑(MvPolynomial.eval fun j => z j x)) MvPolynomial.pderiv_C)\n                          (map_zero (MvPolynomial.eval fun j => z j x))))\n                      (z' x_1))\n                    ((fun L => hzero L) (z' x_1)))\n                Finset.sum_const_zero))\n            x))\n        (hasFDerivAt_const a x))\n    (fun P Q hP hQ =>\n      Eq.mpr\n        (id\n          (congrFun'\n            (congr (congrArg HasFDerivAt (funext fun y => map_add (MvPolynomial.eval fun i => z i y) P Q))\n              (Eq.trans\n                (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a =>\n                  Eq.trans\n                    (congrFun'\n                      (congrArg HSMul.hSMul\n                        (Eq.trans\n                          (congrArg (⇑(MvPolynomial.eval fun j => z j x)) (map_add (MvPolynomial.pderiv x_1) P Q))\n                          (map_add (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)\n                            ((MvPolynomial.pderiv x_1) Q))))\n                      (z' x_1))\n                    ((fun a b L => hadd a b L) ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P))\n                      ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) Q)) (z' x_1)))\n                Finset.sum_add_distrib))\n            x))\n        (HasFDerivAt.add hP hQ))\n    fun P j hP =>\n    let e := MvPolynomial.eval fun i => z i x;\n    have hvariable :=\n      Eq.mpr\n        (id\n          (congrArg (fun _a => _a = e P • z' j)\n            (Finset.sum_eq_single_of_mem j (Finset.mem_univ j) fun i a hij =>\n              Eq.mpr (id (congrArg (fun _a => (e P * e _a) • z' i = 0) (MvPolynomial.pderiv_X_of_ne (Ne.symm hij))))\n                (Eq.mpr (id (congrArg (fun _a => (e P * _a) • z' i = 0) (map_zero e)))\n                  (Eq.mpr (id (congrArg (fun _a => _a • z' i = 0) (mul_zero (e P))))\n                    (Eq.mpr (id (congrArg (fun _a => _a = 0) (hzero (z' i)))) (Eq.refl 0)))))))\n        (Eq.mpr (id (congrArg (fun _a => (e P * e _a) • z' j = e P • z' j) (MvPolynomial.pderiv_X_self j)))\n          (Eq.mpr (id (congrArg (fun _a => (e P * _a) • z' j = e P • z' j) (map_one e)))\n            (Eq.mpr (id (congrArg (fun _a => _a • z' j = e P • z' j) (mul_one (e P)))) (Eq.refl (e P • z' j)))));\n    have hpolynomial :=\n      Eq.mpr (id (congrArg (fun _a => ∑ i, (e ((MvPolynomial.pderiv i) P) * z j x) • z' i = _a) Finset.smul_sum))\n        (Finset.sum_congr rfl fun i a =>\n          Eq.mpr\n            (id\n              (congrArg (fun _a => _a • z' i = z j x • e ((MvPolynomial.pderiv i) P) • z' i)\n                (mul_comm (e ((MvPolynomial.pderiv i) P)) (z j x))))\n            (Eq.mpr\n              (id\n                (congrArg (fun _a => _a = z j x • e ((MvPolynomial.pderiv i) P) • z' i)\n                  (mul_smul (z j x) (e ((MvPolynomial.pderiv i) P)) (z' i))))\n              (Eq.refl (z j x • e ((MvPolynomial.pderiv i) P) • z' i))));\n    Eq.mpr\n      (id\n        (congrFun'\n          (congr\n            (congrArg HasFDerivAt\n              (funext fun y =>\n                Eq.trans (map_mul (MvPolynomial.eval fun i => z i y) P (MvPolynomial.X j))\n                  (congrArg (HMul.hMul ((MvPolynomial.eval fun i => z i y) P)) (MvPolynomial.eval_X j))))\n            (Eq.trans\n              (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a =>\n                Eq.trans\n                  (congrFun'\n                    (congrArg HSMul.hSMul\n                      (Eq.trans\n                        (Eq.trans (congrArg (⇑(MvPolynomial.eval fun j => z j x)) MvPolynomial.pderiv_mul)\n                          (map_add (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P * MvPolynomial.X j)\n                            (P * (MvPolynomial.pderiv x_1) (MvPolynomial.X j))))\n                        (congr\n                          (congrArg HAdd.hAdd\n                            (Eq.trans\n                              (map_mul (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)\n                                (MvPolynomial.X j))\n                              (congrArg (HMul.hMul ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)))\n                                (MvPolynomial.eval_X j))))\n                          (map_mul (MvPolynomial.eval fun j => z j x) P\n                            ((MvPolynomial.pderiv x_1) (MvPolynomial.X j))))))\n                    (z' x_1))\n                  ((fun a b L => hadd a b L) ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P) * z j x)\n                    ((MvPolynomial.eval fun j => z j x) P *\n                      (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) (MvPolynomial.X j)))\n                    (z' x_1)))\n              Finset.sum_add_distrib))\n          x))\n      (Eq.mpr\n        (id\n          (congrArg\n            (fun _a =>\n              HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y)\n                (_a +\n                  ∑ x_1,\n                    ((MvPolynomial.eval fun j => z j x) P *\n                        (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) (MvPolynomial.X j))) •\n                      z' x_1)\n                x)\n            hpolynomial))\n        (Eq.mpr\n          (id\n            (congrArg\n              (fun _a =>\n                HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y)\n                  (z j x • ∑ i, e ((MvPolynomial.pderiv i) P) • z' i + _a) x)\n              hvariable))\n          (Eq.mpr\n            (id\n              (congrArg (fun _a => HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y) _a x)\n                (add_comm (z j x • ∑ i, e ((MvPolynomial.pderiv i) P) • z' i) (e P • z' j))))\n            (HasFDerivAt.mul hP (hz j)))))\n'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "independent-type-axioms",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-type-axioms.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "explicit-new-module",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/explicit-new-module.stdout",
+      "bytes": 1111,
+      "git_sha": "4a814a1c1165769898d2723d690973107496b6c0",
+      "sha256": "fbced9e7352b64e6c2a5243adc0ada7018e0dd93e4fe2f779908c45fdd9d72b7",
+      "text": "ℹ [2185/2186] Built CriticalEmbedding.NewBatch10.MvPolynomialEval (3.4s)\ninfo: CriticalEmbedding/NewBatch10/MvPolynomialEval.lean:62:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\nℹ [2186/2186] Built CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks (1.9s)\ninfo: CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean:19:0: @CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\n  (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\ninfo: CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean:20:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (2186 jobs).\n"
+    },
+    {
+      "command": "explicit-new-module",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/explicit-new-module.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "default-root",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/default-root.stdout",
+      "bytes": 1908,
+      "git_sha": "e9d26879b4d440094346751aacb7fdd5cc673499",
+      "sha256": "9ab53e136a3427b0780e8e6253a7987aa3db9d2fc84f85812762fbb95deccaee",
+      "text": "⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [2606/2608] Built CriticalEmbedding.Foundations.Target (17s)\nwarning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n✔ [2607/2608] Built CriticalEmbedding (18s)\nBuild completed successfully (2608 jobs).\n"
+    },
+    {
+      "command": "default-root",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/default-root.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "fresh-types-axioms",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/fresh-types-axioms.stdout",
+      "bytes": 7548,
+      "git_sha": "f9f70c5cdc7e306c99e385c1beaab46aceb23160",
+      "sha256": "db0798338c72552b30d2adff3c4de107936cd981d848c886ce9ac54a59eae21d",
+      "text": "@CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\n  (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\ntheorem CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval.{u_1, u_2} : ∀ {ι : Type u_1} {X : Type u_2}\n  [inst : Fintype ι] [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ)\n  (z' : ι → X →L[ℝ] ℂ) (x : X),\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x :=\nfun {ι} {X} [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℝ X] P z z' x hz =>\n  have hzero := fun L => ContinuousLinearMap.ext fun v => id (zero_mul (L v));\n  have hadd := fun a b L => ContinuousLinearMap.ext fun v => id (add_mul a b (L v));\n  MvPolynomial.induction_on P\n    (fun a =>\n      Eq.mpr\n        (id\n          (congrFun'\n            (congr (congrArg HasFDerivAt (funext fun y => MvPolynomial.eval_C a))\n              (Eq.trans\n                (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a_1 =>\n                  Eq.trans\n                    (congrFun'\n                      (congrArg HSMul.hSMul\n                        (Eq.trans (congrArg (⇑(MvPolynomial.eval fun j => z j x)) MvPolynomial.pderiv_C)\n                          (map_zero (MvPolynomial.eval fun j => z j x))))\n                      (z' x_1))\n                    ((fun L => hzero L) (z' x_1)))\n                Finset.sum_const_zero))\n            x))\n        (hasFDerivAt_const a x))\n    (fun P Q hP hQ =>\n      Eq.mpr\n        (id\n          (congrFun'\n            (congr (congrArg HasFDerivAt (funext fun y => map_add (MvPolynomial.eval fun i => z i y) P Q))\n              (Eq.trans\n                (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a =>\n                  Eq.trans\n                    (congrFun'\n                      (congrArg HSMul.hSMul\n                        (Eq.trans\n                          (congrArg (⇑(MvPolynomial.eval fun j => z j x)) (map_add (MvPolynomial.pderiv x_1) P Q))\n                          (map_add (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)\n                            ((MvPolynomial.pderiv x_1) Q))))\n                      (z' x_1))\n                    ((fun a b L => hadd a b L) ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P))\n                      ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) Q)) (z' x_1)))\n                Finset.sum_add_distrib))\n            x))\n        (HasFDerivAt.add hP hQ))\n    fun P j hP =>\n    let e := MvPolynomial.eval fun i => z i x;\n    have hvariable :=\n      Eq.mpr\n        (id\n          (congrArg (fun _a => _a = e P • z' j)\n            (Finset.sum_eq_single_of_mem j (Finset.mem_univ j) fun i a hij =>\n              Eq.mpr (id (congrArg (fun _a => (e P * e _a) • z' i = 0) (MvPolynomial.pderiv_X_of_ne (Ne.symm hij))))\n                (Eq.mpr (id (congrArg (fun _a => (e P * _a) • z' i = 0) (map_zero e)))\n                  (Eq.mpr (id (congrArg (fun _a => _a • z' i = 0) (mul_zero (e P))))\n                    (Eq.mpr (id (congrArg (fun _a => _a = 0) (hzero (z' i)))) (Eq.refl 0)))))))\n        (Eq.mpr (id (congrArg (fun _a => (e P * e _a) • z' j = e P • z' j) (MvPolynomial.pderiv_X_self j)))\n          (Eq.mpr (id (congrArg (fun _a => (e P * _a) • z' j = e P • z' j) (map_one e)))\n            (Eq.mpr (id (congrArg (fun _a => _a • z' j = e P • z' j) (mul_one (e P)))) (Eq.refl (e P • z' j)))));\n    have hpolynomial :=\n      Eq.mpr (id (congrArg (fun _a => ∑ i, (e ((MvPolynomial.pderiv i) P) * z j x) • z' i = _a) Finset.smul_sum))\n        (Finset.sum_congr rfl fun i a =>\n          Eq.mpr\n            (id\n              (congrArg (fun _a => _a • z' i = z j x • e ((MvPolynomial.pderiv i) P) • z' i)\n                (mul_comm (e ((MvPolynomial.pderiv i) P)) (z j x))))\n            (Eq.mpr\n              (id\n                (congrArg (fun _a => _a = z j x • e ((MvPolynomial.pderiv i) P) • z' i)\n                  (mul_smul (z j x) (e ((MvPolynomial.pderiv i) P)) (z' i))))\n              (Eq.refl (z j x • e ((MvPolynomial.pderiv i) P) • z' i))));\n    Eq.mpr\n      (id\n        (congrFun'\n          (congr\n            (congrArg HasFDerivAt\n              (funext fun y =>\n                Eq.trans (map_mul (MvPolynomial.eval fun i => z i y) P (MvPolynomial.X j))\n                  (congrArg (HMul.hMul ((MvPolynomial.eval fun i => z i y) P)) (MvPolynomial.eval_X j))))\n            (Eq.trans\n              (Finset.sum_congr (Eq.refl Finset.univ) fun x_1 a =>\n                Eq.trans\n                  (congrFun'\n                    (congrArg HSMul.hSMul\n                      (Eq.trans\n                        (Eq.trans (congrArg (⇑(MvPolynomial.eval fun j => z j x)) MvPolynomial.pderiv_mul)\n                          (map_add (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P * MvPolynomial.X j)\n                            (P * (MvPolynomial.pderiv x_1) (MvPolynomial.X j))))\n                        (congr\n                          (congrArg HAdd.hAdd\n                            (Eq.trans\n                              (map_mul (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)\n                                (MvPolynomial.X j))\n                              (congrArg (HMul.hMul ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P)))\n                                (MvPolynomial.eval_X j))))\n                          (map_mul (MvPolynomial.eval fun j => z j x) P\n                            ((MvPolynomial.pderiv x_1) (MvPolynomial.X j))))))\n                    (z' x_1))\n                  ((fun a b L => hadd a b L) ((MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) P) * z j x)\n                    ((MvPolynomial.eval fun j => z j x) P *\n                      (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) (MvPolynomial.X j)))\n                    (z' x_1)))\n              Finset.sum_add_distrib))\n          x))\n      (Eq.mpr\n        (id\n          (congrArg\n            (fun _a =>\n              HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y)\n                (_a +\n                  ∑ x_1,\n                    ((MvPolynomial.eval fun j => z j x) P *\n                        (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv x_1) (MvPolynomial.X j))) •\n                      z' x_1)\n                x)\n            hpolynomial))\n        (Eq.mpr\n          (id\n            (congrArg\n              (fun _a =>\n                HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y)\n                  (z j x • ∑ i, e ((MvPolynomial.pderiv i) P) • z' i + _a) x)\n              hvariable))\n          (Eq.mpr\n            (id\n              (congrArg (fun _a => HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P * z j y) _a x)\n                (add_comm (z j x • ∑ i, e ((MvPolynomial.pderiv i) P) • z' i) (e P • z' j))))\n            (HasFDerivAt.mul hP (hz j)))))\n'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": "fresh-types-axioms",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/fresh-types-axioms.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-globalEmbedding",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-globalEmbedding.stdout",
+      "bytes": 41,
+      "git_sha": "b3c37c5dff5f72994a6c1458dd6d29f5c4123ff1",
+      "sha256": "eb648ac8d857394f48428f161ae57380331183e62cc66b005baf927b1bbebffd",
+      "text": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\n"
+    },
+    {
+      "command": "pin-before-globalEmbedding",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-globalEmbedding.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-mathlib",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-mathlib.stdout",
+      "bytes": 41,
+      "git_sha": "92197fc0f8a9bb714a1b2a58fff1ee3ee800c2a0",
+      "sha256": "b8229665c405f86369704b424ffcfc2e08db2b809280cab9e0aaaa806fddf2e7",
+      "text": "56a005855ea17e0b0958f73ec801ae140b0a1679\n"
+    },
+    {
+      "command": "pin-before-mathlib",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-mathlib.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-plausible",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-plausible.stdout",
+      "bytes": 41,
+      "git_sha": "bf58ca3f95fae34c941447b025b9f6a0f7d4af2b",
+      "sha256": "d730b95c27722b2eb44f818512df47ab62e115e1ed64fe79c5e4ef63a2985415",
+      "text": "dfa4f38190d07c37e315953e08b90fe2d95b3c24\n"
+    },
+    {
+      "command": "pin-before-plausible",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-plausible.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-LeanSearchClient",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-LeanSearchClient.stdout",
+      "bytes": 41,
+      "git_sha": "1b8bb640ae618174bc82f743698e716e8472994f",
+      "sha256": "ff5938c8d727868a984ba7e3a53351458fcb498ab525e4541eaab4717936df11",
+      "text": "d6b4c7be5be75ec4917c873ac50c756dc1436372\n"
+    },
+    {
+      "command": "pin-before-LeanSearchClient",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-LeanSearchClient.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-importGraph",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-importGraph.stdout",
+      "bytes": 41,
+      "git_sha": "288f0503dae7c4cf150aa2552cb769b727b647e2",
+      "sha256": "e4f2c09ac2341eb19583e9ac452600614f5d57dd481407156846612d23bf52b3",
+      "text": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\n"
+    },
+    {
+      "command": "pin-before-importGraph",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-importGraph.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-proofwidgets",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-proofwidgets.stdout",
+      "bytes": 41,
+      "git_sha": "5e65687a92d844f22395aea64dd1b288b1fd2ece",
+      "sha256": "931756f9a8b6c5f48bec79b679703b7b48d31b9c0cdc9ae3b3ed197d3da3b0f8",
+      "text": "df72b022e558978a1c50264cfc4d7fec86fa8e04\n"
+    },
+    {
+      "command": "pin-before-proofwidgets",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-proofwidgets.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-aesop",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-aesop.stdout",
+      "bytes": 41,
+      "git_sha": "599cf8fce8d0b38f130eb2a808165df678c00e70",
+      "sha256": "80e4949281db195075562868091bd1910a4a4f1480a8ec538ed93f50c53e5648",
+      "text": "4a174c490d8707121c4a9290800489f105d85e07\n"
+    },
+    {
+      "command": "pin-before-aesop",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-aesop.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-Qq",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Qq.stdout",
+      "bytes": 41,
+      "git_sha": "e639f09197db649125cdf7c341ff11702ac83b60",
+      "sha256": "02650859e6949cf622ec0737a58200ec93ae4fcb947a26e880259c5a5eb7b23d",
+      "text": "dce0ad79c486cb1fb504af04f953c3466b0c6db8\n"
+    },
+    {
+      "command": "pin-before-Qq",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Qq.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-batteries",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-batteries.stdout",
+      "bytes": 41,
+      "git_sha": "49a7e280fee602d4b73ee8e77d5858f3ea16edfa",
+      "sha256": "1e0930b192dd58d5d04b1a588f0e2431d4e888cacdc95723384c5dcdfa410ae8",
+      "text": "66e469188fe07963e5cf666c7d4433f45b8131c5\n"
+    },
+    {
+      "command": "pin-before-batteries",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-batteries.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-before-Cli",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Cli.stdout",
+      "bytes": 41,
+      "git_sha": "ce93fd07199733e23c6f75266383c86799f7f5f5",
+      "sha256": "74d733b897b8c450f0880d93ab02593440b80760b7ac10cdbe9a2fd8268dd6ec",
+      "text": "c24fe6078c630e89b489bffe59b3e20ac30d12c8\n"
+    },
+    {
+      "command": "pin-before-Cli",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Cli.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-globalEmbedding",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-globalEmbedding.stdout",
+      "bytes": 41,
+      "git_sha": "b3c37c5dff5f72994a6c1458dd6d29f5c4123ff1",
+      "sha256": "eb648ac8d857394f48428f161ae57380331183e62cc66b005baf927b1bbebffd",
+      "text": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\n"
+    },
+    {
+      "command": "pin-after-globalEmbedding",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-globalEmbedding.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-mathlib",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-mathlib.stdout",
+      "bytes": 41,
+      "git_sha": "92197fc0f8a9bb714a1b2a58fff1ee3ee800c2a0",
+      "sha256": "b8229665c405f86369704b424ffcfc2e08db2b809280cab9e0aaaa806fddf2e7",
+      "text": "56a005855ea17e0b0958f73ec801ae140b0a1679\n"
+    },
+    {
+      "command": "pin-after-mathlib",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-mathlib.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-plausible",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-plausible.stdout",
+      "bytes": 41,
+      "git_sha": "bf58ca3f95fae34c941447b025b9f6a0f7d4af2b",
+      "sha256": "d730b95c27722b2eb44f818512df47ab62e115e1ed64fe79c5e4ef63a2985415",
+      "text": "dfa4f38190d07c37e315953e08b90fe2d95b3c24\n"
+    },
+    {
+      "command": "pin-after-plausible",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-plausible.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-LeanSearchClient",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-LeanSearchClient.stdout",
+      "bytes": 41,
+      "git_sha": "1b8bb640ae618174bc82f743698e716e8472994f",
+      "sha256": "ff5938c8d727868a984ba7e3a53351458fcb498ab525e4541eaab4717936df11",
+      "text": "d6b4c7be5be75ec4917c873ac50c756dc1436372\n"
+    },
+    {
+      "command": "pin-after-LeanSearchClient",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-LeanSearchClient.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-importGraph",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-importGraph.stdout",
+      "bytes": 41,
+      "git_sha": "288f0503dae7c4cf150aa2552cb769b727b647e2",
+      "sha256": "e4f2c09ac2341eb19583e9ac452600614f5d57dd481407156846612d23bf52b3",
+      "text": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\n"
+    },
+    {
+      "command": "pin-after-importGraph",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-importGraph.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-proofwidgets",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-proofwidgets.stdout",
+      "bytes": 41,
+      "git_sha": "5e65687a92d844f22395aea64dd1b288b1fd2ece",
+      "sha256": "931756f9a8b6c5f48bec79b679703b7b48d31b9c0cdc9ae3b3ed197d3da3b0f8",
+      "text": "df72b022e558978a1c50264cfc4d7fec86fa8e04\n"
+    },
+    {
+      "command": "pin-after-proofwidgets",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-proofwidgets.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-aesop",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-aesop.stdout",
+      "bytes": 41,
+      "git_sha": "599cf8fce8d0b38f130eb2a808165df678c00e70",
+      "sha256": "80e4949281db195075562868091bd1910a4a4f1480a8ec538ed93f50c53e5648",
+      "text": "4a174c490d8707121c4a9290800489f105d85e07\n"
+    },
+    {
+      "command": "pin-after-aesop",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-aesop.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-Qq",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Qq.stdout",
+      "bytes": 41,
+      "git_sha": "e639f09197db649125cdf7c341ff11702ac83b60",
+      "sha256": "02650859e6949cf622ec0737a58200ec93ae4fcb947a26e880259c5a5eb7b23d",
+      "text": "dce0ad79c486cb1fb504af04f953c3466b0c6db8\n"
+    },
+    {
+      "command": "pin-after-Qq",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Qq.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-batteries",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-batteries.stdout",
+      "bytes": 41,
+      "git_sha": "49a7e280fee602d4b73ee8e77d5858f3ea16edfa",
+      "sha256": "1e0930b192dd58d5d04b1a588f0e2431d4e888cacdc95723384c5dcdfa410ae8",
+      "text": "66e469188fe07963e5cf666c7d4433f45b8131c5\n"
+    },
+    {
+      "command": "pin-after-batteries",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-batteries.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "command": "pin-after-Cli",
+      "stream": "stdout",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Cli.stdout",
+      "bytes": 41,
+      "git_sha": "ce93fd07199733e23c6f75266383c86799f7f5f5",
+      "sha256": "74d733b897b8c450f0880d93ab02593440b80760b7ac10cdbe9a2fd8268dd6ec",
+      "text": "c24fe6078c630e89b489bffe59b3e20ac30d12c8\n"
+    },
+    {
+      "command": "pin-after-Cli",
+      "stream": "stderr",
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Cli.stderr",
+      "bytes": 0,
+      "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "schema": "B10.T28.actual-official-traces.v1",
+  "observed_utc": "2026-12-06T21:09:38.792955+00:00",
+  "machine_receipt": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/receipt.json",
+    "bytes": 84248,
+    "git_sha": "06ab6f5d249fa671ab6ff9875c426b7cbdd295ab",
+    "sha256": "4407bf689ee226a283c05d1dd3aa8a6596a0e28c9bd4cfff16e130806f8c80e2"
+  },
+  "inventory": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/official-artifacts-independent-inventory.json",
+    "bytes": 11476,
+    "git_sha": "b4e4b8a8a5ec4516abd14f595cf815e531d304d1",
+    "sha256": "0068f2c510a9684c6f81ed8d16625f6393c6884e688b21b703895ce37fb4e56e"
+  },
+  "traces": [
+    {
+      "module": "CriticalEmbedding.NewBatch10.MvPolynomialEval",
+      "trace": {
+        "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.trace",
+        "device": 39,
+        "inode": 69446,
+        "bytes": 3344,
+        "git_sha": "6eae688eb16d1efd0218e41d409efdde89f2228e",
+        "sha256": "5d4432ebc1a5a5d02da1bceca4087f0d5e7b888ef51a36fb33be024d7060d945"
+      },
+      "text": "{\"synthetic\": false,\n \"schemaVersion\": \"2025-09-10\",\n \"outputs\":\n {\"rs\": \"8c9ea5e740843ed8.ir.sig\",\n  \"r\": \"dfb985eeffed8bf6.ir\",\n  \"o\":\n  [\"63c3d48dbaaf6346.olean\",\n   \"383fd9448e863c52.olean.server\",\n   \"2084800df50ecb04.olean.private\"],\n  \"m\": true,\n  \"i\": \"74d29a667a96d83f.ilean\",\n  \"c\": \"45fc785fa4fe729d.c\"},\n \"log\":\n [{\"message\":\n   \".> LEAN_PATH=/tmp/b10-t28-lake-nrf7106s/packages/Cli/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean /workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean -o /workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean -i /workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ilean -c /workspace/scratch/b4ae3891f810/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEval.c --setup /workspace/scratch/b4ae3891f810/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEval.setup.json --json\",\n   \"level\": \"trace\"},\n  {\"message\":\n   \"CriticalEmbedding/NewBatch10/MvPolynomialEval.lean:62:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n   \"level\": \"info\"}],\n \"inputs\":\n [[\"deps\",\n   [[\"criticalEmbedding/CriticalEmbedding:extraDep\",\n     [[\"@criticalEmbedding:extraDep\", \"00000000000006bb\"]]],\n    [\"imports\",\n     [[\"Mathlib.Algebra.MvPolynomial.PDeriv transitive imports (public)\",\n       \"8d4960b39f4ec70f\"],\n      [\"Mathlib.Algebra.MvPolynomial.PDeriv:importArts\", \"ff9e9c6164835a85\"],\n      [\"Mathlib.Analysis.Calculus.FDeriv.Mul transitive imports (public)\",\n       \"5506f48fdeae1370\"],\n      [\"Mathlib.Analysis.Calculus.FDeriv.Mul:importArts\", \"2ee2d10fe5590b47\"],\n      [\"Mathlib.Analysis.Complex.Basic transitive imports (public)\",\n       \"7c688863e35390e2\"],\n      [\"Mathlib.Analysis.Complex.Basic:importArts\", \"5cf522dc9b85713b\"]]]]],\n  [\"libs\",\n   [[\"import dynlibs\", \"00000000000006bb\"],\n    [\"package external libraries\", \"00000000000006bb\"],\n    [\"module dynlibs\", \"00000000000006bb\"],\n    [\"module plugins\", \"00000000000006bb\"]]],\n  [\"Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc\",\n   \"407ce514b71d5a10\"],\n  [\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean\",\n   \"5b7b06b8e32114be\"],\n  [\"options\", \"00000000000006bb\"],\n  [\"isModule: true\", \"760fcc16989f4b9b\"],\n  [\"Module.name: CriticalEmbedding.NewBatch10.MvPolynomialEval\",\n   \"1cfc78e7f17be5c7\"],\n  [\"Package.id?: (some criticalEmbedding)\", \"f154153451573a91\"],\n  [\"Module.leanArgs: #[]\", \"00000000000006bb\"]],\n \"depHash\": \"457358dbdfe4f59f\"}",
+      "setup_metadata": {
+        "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEval.setup.json",
+        "bytes": 1045248,
+        "git_sha": "bde2422bef6af3026c5306b52bdaf858a74f2251",
+        "sha256": "223f0eb8df8f5b60b4976886e7a0db0901c95822fb950bf1d09e6c97e77e48a1"
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks",
+      "trace": {
+        "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.trace",
+        "device": 39,
+        "inode": 69462,
+        "bytes": 3648,
+        "git_sha": "0b3e3eff91840857db5e95c21b03b947dac1d9a9",
+        "sha256": "1596b37edffeefa8e296f9086e63fe699cd88b62c2d8a471653afa07fe4d0c3c"
+      },
+      "text": "{\"synthetic\": false,\n \"schemaVersion\": \"2025-09-10\",\n \"outputs\":\n {\"rs\": \"9a62dc4fa228f8c1.ir.sig\",\n  \"r\": \"234cb3a921b88e93.ir\",\n  \"o\":\n  [\"b4a1d2e0d849754a.olean\",\n   \"ab540ea8eaf5e814.olean.server\",\n   \"9db2922c1ef44c39.olean.private\"],\n  \"m\": true,\n  \"i\": \"3eb9fb641ecb5ac8.ilean\",\n  \"c\": \"33da8ad013a3f4a2.c\"},\n \"log\":\n [{\"message\":\n   \".> LEAN_PATH=/tmp/b10-t28-lake-nrf7106s/packages/Cli/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean /workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean -o /workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean -i /workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ilean -c /workspace/scratch/b4ae3891f810/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.c --setup /workspace/scratch/b4ae3891f810/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.setup.json --json\",\n   \"level\": \"trace\"},\n  {\"message\":\n   \"CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean:19:0: @CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι]\\n  [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℝ X] (P : MvPolynomial ι ℂ) (z : ι → X → ℂ) (z' : ι → X →L[ℝ] ℂ)\\n  (x : X),\\n  (∀ (i : ι), HasFDerivAt (z i) (z' i) x) →\\n    HasFDerivAt (fun y => (MvPolynomial.eval fun i => z i y) P)\\n      (∑ i, (MvPolynomial.eval fun j => z j x) ((MvPolynomial.pderiv i) P) • z' i) x\",\n   \"level\": \"info\"},\n  {\"message\":\n   \"CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean:20:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n   \"level\": \"info\"}],\n \"inputs\":\n [[\"deps\",\n   [[\"criticalEmbedding/CriticalEmbedding:extraDep\",\n     [[\"@criticalEmbedding:extraDep\", \"00000000000006bb\"]]],\n    [\"imports\",\n     [[\"CriticalEmbedding.NewBatch10.MvPolynomialEval transitive imports (public)\",\n       \"31bb6cd4d9a2810a\"],\n      [\"CriticalEmbedding.NewBatch10.MvPolynomialEval:importArts\",\n       \"7e2fb52015738344\"]]]]],\n  [\"libs\",\n   [[\"import dynlibs\", \"00000000000006bb\"],\n    [\"package external libraries\", \"00000000000006bb\"],\n    [\"module dynlibs\", \"00000000000006bb\"],\n    [\"module plugins\", \"00000000000006bb\"]]],\n  [\"Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc\",\n   \"407ce514b71d5a10\"],\n  [\"/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean\",\n   \"dfc533bbcf747c05\"],\n  [\"options\", \"00000000000006bb\"],\n  [\"isModule: true\", \"760fcc16989f4b9b\"],\n  [\"Module.name: CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks\",\n   \"fc590b07fac5d938\"],\n  [\"Package.id?: (some criticalEmbedding)\", \"f154153451573a91\"],\n  [\"Module.leanArgs: #[]\", \"00000000000006bb\"]],\n \"depHash\": \"523a43e3b0005e56\"}",
+      "setup_metadata": {
+        "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.setup.json",
+        "bytes": 1045781,
+        "git_sha": "116554b992f763603b7515996c34ff063458bcf9",
+        "sha256": "a1ad648c67afae55facc3ba15e8bce4a8cf052091a081995f2d6b5277f77dbd2"
+      }
+    }
+  ],
+  "root_actual_families": [
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean",
+      "bytes": 32904,
+      "git_sha": "d991d620e2e29aec155c0378e29cbb3775777d18",
+      "sha256": "8f6c0226ccd6f556dfe52e809a403b10c691db2d5126f81626b39f42f26f1d1c",
+      "device": 39,
+      "inode": 69432
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.hash",
+      "bytes": 16,
+      "git_sha": "783e39683faeb31901def05338da09c73c38057d",
+      "sha256": "1acdc784a0da6afd5486e994b2f7f4f6c4a2475d44c71280c1169c13f7cc24c8",
+      "device": 39,
+      "inode": 69439
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.server",
+      "bytes": 872,
+      "git_sha": "ec88915c2a147500be8fd7eb5bbf5e79f7bad94d",
+      "sha256": "107d77be83134856f7daa612aaa2360ca3ebfa05a3ccb3ce45d05cd9be6833ae",
+      "device": 39,
+      "inode": 69433
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.server.hash",
+      "bytes": 16,
+      "git_sha": "8c97d3ba85c2d94764049c70189a1a36ee2d0570",
+      "sha256": "d2808fc11f05fb6005f978dd6ab9e9fc46f651fe530ef5b1dff908a437831cff",
+      "device": 39,
+      "inode": 69440
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.private",
+      "bytes": 144208,
+      "git_sha": "24aabd62b6a394369afcd7a17826aaf5438ed995",
+      "sha256": "e518ad761534a9476b841a17a968d6b09a77060c77605cf44a2cd1294ee45da3",
+      "device": 39,
+      "inode": 69434
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.private.hash",
+      "bytes": 16,
+      "git_sha": "2909fe4db95f14c064ef00114513a3ee36418964",
+      "sha256": "6f7def14a6ffb396aec28dfcc84c5931c974586c2fe3d92213ea0ade2832a5df",
+      "device": 39,
+      "inode": 69441
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ilean",
+      "bytes": 9973,
+      "git_sha": "7830f09c4f59fc7d88f68259177bd316188ac21d",
+      "sha256": "7a7b8087641eed68373e7fcf1855c8b7bcb1309cb3a63b9c7691aaee52de5232",
+      "device": 39,
+      "inode": 69437
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ilean.hash",
+      "bytes": 16,
+      "git_sha": "87c49c1499ac51ffbbf5c07e647afe4c62fdb56d",
+      "sha256": "8eb8495405fff9441a5f15802f0d662621caa13027c9f5c0258967d2b92cd295",
+      "device": 39,
+      "inode": 69442
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir",
+      "bytes": 2096,
+      "git_sha": "8db3ebce9ef0a00dd69aff07d50e04b3d2484e44",
+      "sha256": "177d007180d1664c659195d1c91531db4e1dab507c3873a81c2d9d202292bb2d",
+      "device": 39,
+      "inode": 69436
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir.hash",
+      "bytes": 16,
+      "git_sha": "44354e4dc29fa597e26bf0cf5ce6def9f16f4fec",
+      "sha256": "e71ac8ab76b7f6c8bb32e89b58a3e291a40de311d9bcf48ac2cd83d8a6e3ce43",
+      "device": 39,
+      "inode": 69444
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir.sig",
+      "bytes": 176,
+      "git_sha": "5bd218600b9935095ed02405b58d87603feec4d5",
+      "sha256": "355d693a7fb1b4707ce86995aa27c74cd8476d33838869b3d578f448fd47462b",
+      "device": 39,
+      "inode": 69435
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir.sig.hash",
+      "bytes": 16,
+      "git_sha": "a43f56b179c2760077ee5c71f12c3cce15112950",
+      "sha256": "0560dac89856b0637fa357f790d3fe8ab35e1a9cd0d46c07a1ab4f6611719021",
+      "device": 39,
+      "inode": 69443
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEval.c",
+      "bytes": 4063,
+      "git_sha": "edba94c781f3431d1bc54bf304eba993329f285f",
+      "sha256": "af873a9175041da8b589086335e560489ab12ea0e7c30a5044d4c673b78461f2",
+      "device": 39,
+      "inode": 69438
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEval.c.hash",
+      "bytes": 16,
+      "git_sha": "e4e24ec00333676f020dd837c49cb84ba5a70ba0",
+      "sha256": "09b3b9e958332a5ccae3dfd278ae5e0b0e4c8cba68784ad544ce018ce1ff2b97",
+      "device": 39,
+      "inode": 69445
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEval.trace",
+      "bytes": 3344,
+      "git_sha": "6eae688eb16d1efd0218e41d409efdde89f2228e",
+      "sha256": "5d4432ebc1a5a5d02da1bceca4087f0d5e7b888ef51a36fb33be024d7060d945",
+      "device": 39,
+      "inode": 69446
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean",
+      "bytes": 1424,
+      "git_sha": "e70268ecbe264a3128255c00e45885b7008c34c6",
+      "sha256": "66e534b874863a5ebd1236e7a56f4a6bd0c7a1a62e916979c1f01c1a29e92a8c",
+      "device": 39,
+      "inode": 69448
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.hash",
+      "bytes": 16,
+      "git_sha": "0b0c035548150b3efa15b2f6c25e963d402d3939",
+      "sha256": "ef1b3064bd94e0e1be8313065dc73d5e3a10f4225f28b431e30a4ce3a77211f0",
+      "device": 39,
+      "inode": 69455
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.server",
+      "bytes": 96,
+      "git_sha": "3f093d3a92a72e4edcd7ad3bfc4e0f04006964e5",
+      "sha256": "0e987700f812f70c9ecdbda0d74b0a3a2f1ede266d8751e05fce63f93c3df522",
+      "device": 39,
+      "inode": 69449
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.server.hash",
+      "bytes": 16,
+      "git_sha": "9d097519173cee35cf5fe2c86d53cb5d6415e2b2",
+      "sha256": "95eacff14cce2226c3a2cf20a812091759be08eff8c5c90f342d91e801a5145e",
+      "device": 39,
+      "inode": 69456
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.private",
+      "bytes": 1480,
+      "git_sha": "da249fd7b226eecf46b9f81d3c5d78ab7842ff3e",
+      "sha256": "a57b6b2b06ae186d1e2eddbbaf7cf234a863c377e64309890ae2b50e74109032",
+      "device": 39,
+      "inode": 69450
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.private.hash",
+      "bytes": 16,
+      "git_sha": "844489b994be263fc9b1046d2fe305afd42b69a5",
+      "sha256": "a80cfbb16100c8e8f3ba90888eb869ec674be1aba6de0e3d5e940e825e49c0f2",
+      "device": 39,
+      "inode": 69457
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ilean",
+      "bytes": 4373,
+      "git_sha": "5edd4ff471177052990c828ec41b3597514e31df",
+      "sha256": "c67e11dfa75f0f73c5829848ba92fbef890b03bd537bd5e6ae39e7ee802db9a8",
+      "device": 39,
+      "inode": 69453
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ilean.hash",
+      "bytes": 16,
+      "git_sha": "59c71575e6094bb9fd2646f11b389b2e7573a6c3",
+      "sha256": "7f80b0eb414da178dc258069c4bdfa4427882c1dab287cd33a8b0c0394745740",
+      "device": 39,
+      "inode": 69458
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir",
+      "bytes": 1544,
+      "git_sha": "86d3046b2a70562c951a66263a934bea12bd4a6e",
+      "sha256": "398e7479b32e8d329c925469c83b2c7b71d23d44ee1700c4f37f91e4a25f7514",
+      "device": 39,
+      "inode": 69452
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir.hash",
+      "bytes": 16,
+      "git_sha": "dfa7fba885a3630fefae539f0162548e532fef3e",
+      "sha256": "7e7664afa5e0279997d06a8ab6982ac0069fb2894f7a70b2b096c554a3bfb19a",
+      "device": 39,
+      "inode": 69460
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir.sig",
+      "bytes": 176,
+      "git_sha": "cb460bf082cf9a64e7fb11c0e1ac635f66866840",
+      "sha256": "dabf793eb3b4188214e4613690879faac46ccad6a57799caf220163733f8e687",
+      "device": 39,
+      "inode": 69451
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir.sig.hash",
+      "bytes": 16,
+      "git_sha": "d9e71c05420ccd7d09807d957994531c1f6d305b",
+      "sha256": "dd09a1806cbed2d1eb136db4857d568e8dea8cb671dc1fa77d3a7498ff557e79",
+      "device": 39,
+      "inode": 69459
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.c",
+      "bytes": 3188,
+      "git_sha": "787f0172195c8224d25dd4c1954e8a770b18f8d3",
+      "sha256": "09e4158aaf6aedf9770054d35c50331d322f3d488733fb2ac19900454ba883d6",
+      "device": 39,
+      "inode": 69454
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/ir/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.c.hash",
+      "bytes": 16,
+      "git_sha": "cb334055d77cae7ed32dd2ac75199cf2cf4ae98b",
+      "sha256": "b0900050e2f302672729911bd1cfd47c921a93fbf33ad43b7b6934d3ea596c67",
+      "device": 39,
+      "inode": 69461
+    },
+    {
+      "path": "/tmp/b10-t28-lake-nrf7106s/build/lib/lean/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.trace",
+      "bytes": 3648,
+      "git_sha": "0b3e3eff91840857db5e95c21b03b947dac1d9a9",
+      "sha256": "1596b37edffeefa8e296f9086e63fe699cd88b62c2d8a471653afa07fe4d0c3c",
+      "device": 39,
+      "inode": 69462
+    }
+  ]
+}

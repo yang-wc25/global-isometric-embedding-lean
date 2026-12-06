@@ -1,0 +1,1811 @@
+{
+  "schema": "B10.T28.single-lock.direct-and-lake.v1",
+  "created_utc": "2026-12-06T18:32:10.273971+00:00",
+  "state": "ALL_10_GATES_EXIT_ZERO_AWAITING_CONTENT_AUDIT",
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:47.825434+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 15,
+      "started_utc": "2026-12-06T21:03:47.826349+00:00",
+      "finished_utc": "2026-12-06T21:03:47.941036+00:00",
+      "elapsed_seconds": 0.115044,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lean-version.stdout",
+        "bytes": 106,
+        "git_sha": "6081cfbd1bdb79493f0c1f89530d0306670dede0",
+        "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lean-version.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "lake-version",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:47.942047+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 17,
+      "started_utc": "2026-12-06T21:03:47.943134+00:00",
+      "finished_utc": "2026-12-06T21:03:48.057464+00:00",
+      "elapsed_seconds": 0.114846,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lake-version.stdout",
+        "bytes": 53,
+        "git_sha": "f1eb7e69401edd5f9d72650e44c3993ab29395bf",
+        "sha256": "165f92ed239a8c7db772bf5ee9d58c59357b489951582a12c86dc9d8e06b23a2"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/lake-version.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "author-producer",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean",
+        "CriticalEmbedding/NewBatch10/MvPolynomialEval.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:48.058552+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 20,
+      "started_utc": "2026-12-06T21:03:48.059956+00:00",
+      "finished_utc": "2026-12-06T21:03:54.482757+00:00",
+      "elapsed_seconds": 6.423408,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-producer.stdout",
+        "bytes": 120,
+        "git_sha": "cddf7e23956bfe4b9d0cd53ad275dbadbb047d07",
+        "sha256": "73d2f66c08c51ae22c7e0e80c23f699e1d676fd5c022f59be3f523fa3c398f17"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-producer.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "author-consumer",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean",
+        "CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:54.484141+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 25,
+      "started_utc": "2026-12-06T21:03:54.485145+00:00",
+      "finished_utc": "2026-12-06T21:03:56.332267+00:00",
+      "elapsed_seconds": 1.84757,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-consumer.stdout",
+        "bytes": 592,
+        "git_sha": "e69407a023ddd1b7c347cc1a103bcc0d15646854",
+        "sha256": "6836d7878604bf2ecb6362f8b43c180ba85bef2626481e3fca001d63aa1fc356"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-consumer.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "independent-producer",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean",
+        "CriticalEmbedding/NewBatch10/MvPolynomialEval.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:56.333464+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 29,
+      "started_utc": "2026-12-06T21:03:56.334503+00:00",
+      "finished_utc": "2026-12-06T21:03:58.456992+00:00",
+      "elapsed_seconds": 2.122928,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-producer.stdout",
+        "bytes": 120,
+        "git_sha": "cddf7e23956bfe4b9d0cd53ad275dbadbb047d07",
+        "sha256": "73d2f66c08c51ae22c7e0e80c23f699e1d676fd5c022f59be3f523fa3c398f17"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-producer.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "independent-consumer",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:03:58.458152+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 34,
+      "started_utc": "2026-12-06T21:03:58.459397+00:00",
+      "finished_utc": "2026-12-06T21:04:00.080142+00:00",
+      "elapsed_seconds": 1.621441,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-consumer.stdout",
+        "bytes": 592,
+        "git_sha": "e69407a023ddd1b7c347cc1a103bcc0d15646854",
+        "sha256": "6836d7878604bf2ecb6362f8b43c180ba85bef2626481e3fca001d63aa1fc356"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-consumer.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "independent-type-axioms",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "Independent.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/source",
+      "LEAN_PATH": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib:/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean:/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean",
+      "attempted_utc": "2026-12-06T21:04:00.084335+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 120,
+      "pid": 38,
+      "started_utc": "2026-12-06T21:04:00.086872+00:00",
+      "finished_utc": "2026-12-06T21:04:11.803179+00:00",
+      "elapsed_seconds": 11.718113,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-type-axioms.stdout",
+        "bytes": 7548,
+        "git_sha": "f9f70c5cdc7e306c99e385c1beaab46aceb23160",
+        "sha256": "db0798338c72552b30d2adff3c4de107936cd981d848c886ce9ac54a59eae21d"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-type-axioms.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "explicit-new-module",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+        "--no-cache",
+        "build",
+        "CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:04:11.811662+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 600,
+      "pid": 42,
+      "started_utc": "2026-12-06T21:04:11.813236+00:00",
+      "finished_utc": "2026-12-06T21:04:23.094915+00:00",
+      "elapsed_seconds": 11.282517,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/explicit-new-module.stdout",
+        "bytes": 1111,
+        "git_sha": "4a814a1c1165769898d2723d690973107496b6c0",
+        "sha256": "fbced9e7352b64e6c2a5243adc0ada7018e0dd93e4fe2f779908c45fdd9d72b7"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/explicit-new-module.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "default-root",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+        "--no-cache",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:04:23.096643+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 600,
+      "pid": 167,
+      "started_utc": "2026-12-06T21:04:23.097957+00:00",
+      "finished_utc": "2026-12-06T21:05:01.945650+00:00",
+      "elapsed_seconds": 38.848544,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/default-root.stdout",
+        "bytes": 1908,
+        "git_sha": "e9d26879b4d440094346751aacb7fdd5cc673499",
+        "sha256": "9ab53e136a3427b0780e8e6253a7987aa3db9d2fc84f85812762fbb95deccaee"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/default-root.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "fresh-types-axioms",
+      "argv": [
+        "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:01.963799+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 600,
+      "pid": 267,
+      "started_utc": "2026-12-06T21:05:01.968470+00:00",
+      "finished_utc": "2026-12-06T21:05:18.200764+00:00",
+      "elapsed_seconds": 16.236024,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/fresh-types-axioms.stdout",
+        "bytes": 7548,
+        "git_sha": "f9f70c5cdc7e306c99e385c1beaab46aceb23160",
+        "sha256": "db0798338c72552b30d2adff3c4de107936cd981d848c886ce9ac54a59eae21d"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/fresh-types-axioms.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "pin_queries": [
+    {
+      "label": "pin-before-globalEmbedding",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.793561+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 5,
+      "started_utc": "2026-12-06T21:03:47.794953+00:00",
+      "finished_utc": "2026-12-06T21:03:47.796951+00:00",
+      "elapsed_seconds": 0.002928,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-globalEmbedding.stdout",
+        "bytes": 41,
+        "git_sha": "b3c37c5dff5f72994a6c1458dd6d29f5c4123ff1",
+        "sha256": "eb648ac8d857394f48428f161ae57380331183e62cc66b005baf927b1bbebffd"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-globalEmbedding.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-mathlib",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.797493+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 6,
+      "started_utc": "2026-12-06T21:03:47.798342+00:00",
+      "finished_utc": "2026-12-06T21:03:47.799893+00:00",
+      "elapsed_seconds": 0.001951,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-mathlib.stdout",
+        "bytes": 41,
+        "git_sha": "92197fc0f8a9bb714a1b2a58fff1ee3ee800c2a0",
+        "sha256": "b8229665c405f86369704b424ffcfc2e08db2b809280cab9e0aaaa806fddf2e7"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-mathlib.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-plausible",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.800356+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 7,
+      "started_utc": "2026-12-06T21:03:47.801478+00:00",
+      "finished_utc": "2026-12-06T21:03:47.803001+00:00",
+      "elapsed_seconds": 0.001991,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-plausible.stdout",
+        "bytes": 41,
+        "git_sha": "bf58ca3f95fae34c941447b025b9f6a0f7d4af2b",
+        "sha256": "d730b95c27722b2eb44f818512df47ab62e115e1ed64fe79c5e4ef63a2985415"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-plausible.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-LeanSearchClient",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.803472+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 8,
+      "started_utc": "2026-12-06T21:03:47.804440+00:00",
+      "finished_utc": "2026-12-06T21:03:47.806223+00:00",
+      "elapsed_seconds": 0.002255,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-LeanSearchClient.stdout",
+        "bytes": 41,
+        "git_sha": "1b8bb640ae618174bc82f743698e716e8472994f",
+        "sha256": "ff5938c8d727868a984ba7e3a53351458fcb498ab525e4541eaab4717936df11"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-LeanSearchClient.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-importGraph",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.806766+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 9,
+      "started_utc": "2026-12-06T21:03:47.807552+00:00",
+      "finished_utc": "2026-12-06T21:03:47.809101+00:00",
+      "elapsed_seconds": 0.001904,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-importGraph.stdout",
+        "bytes": 41,
+        "git_sha": "288f0503dae7c4cf150aa2552cb769b727b647e2",
+        "sha256": "e4f2c09ac2341eb19583e9ac452600614f5d57dd481407156846612d23bf52b3"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-importGraph.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-proofwidgets",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.809603+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 10,
+      "started_utc": "2026-12-06T21:03:47.810424+00:00",
+      "finished_utc": "2026-12-06T21:03:47.811979+00:00",
+      "elapsed_seconds": 0.001909,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-proofwidgets.stdout",
+        "bytes": 41,
+        "git_sha": "5e65687a92d844f22395aea64dd1b288b1fd2ece",
+        "sha256": "931756f9a8b6c5f48bec79b679703b7b48d31b9c0cdc9ae3b3ed197d3da3b0f8"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-proofwidgets.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-aesop",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.812508+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 11,
+      "started_utc": "2026-12-06T21:03:47.813525+00:00",
+      "finished_utc": "2026-12-06T21:03:47.815295+00:00",
+      "elapsed_seconds": 0.002107,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-aesop.stdout",
+        "bytes": 41,
+        "git_sha": "599cf8fce8d0b38f130eb2a808165df678c00e70",
+        "sha256": "80e4949281db195075562868091bd1910a4a4f1480a8ec538ed93f50c53e5648"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-aesop.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-Qq",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.816022+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 12,
+      "started_utc": "2026-12-06T21:03:47.816947+00:00",
+      "finished_utc": "2026-12-06T21:03:47.818514+00:00",
+      "elapsed_seconds": 0.001989,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Qq.stdout",
+        "bytes": 41,
+        "git_sha": "e639f09197db649125cdf7c341ff11702ac83b60",
+        "sha256": "02650859e6949cf622ec0737a58200ec93ae4fcb947a26e880259c5a5eb7b23d"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Qq.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-batteries",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.819066+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 13,
+      "started_utc": "2026-12-06T21:03:47.819982+00:00",
+      "finished_utc": "2026-12-06T21:03:47.821539+00:00",
+      "elapsed_seconds": 0.001945,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-batteries.stdout",
+        "bytes": 41,
+        "git_sha": "49a7e280fee602d4b73ee8e77d5858f3ea16edfa",
+        "sha256": "1e0930b192dd58d5d04b1a588f0e2431d4e888cacdc95723384c5dcdfa410ae8"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-batteries.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-before-Cli",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:03:47.822095+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 14,
+      "started_utc": "2026-12-06T21:03:47.823086+00:00",
+      "finished_utc": "2026-12-06T21:03:47.824832+00:00",
+      "elapsed_seconds": 0.002174,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Cli.stdout",
+        "bytes": 41,
+        "git_sha": "ce93fd07199733e23c6f75266383c86799f7f5f5",
+        "sha256": "74d733b897b8c450f0880d93ab02593440b80760b7ac10cdbe9a2fd8268dd6ec"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-before-Cli.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-globalEmbedding",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.209873+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 349,
+      "started_utc": "2026-12-06T21:05:18.211415+00:00",
+      "finished_utc": "2026-12-06T21:05:18.213544+00:00",
+      "elapsed_seconds": 0.00284,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-globalEmbedding.stdout",
+        "bytes": 41,
+        "git_sha": "b3c37c5dff5f72994a6c1458dd6d29f5c4123ff1",
+        "sha256": "eb648ac8d857394f48428f161ae57380331183e62cc66b005baf927b1bbebffd"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-globalEmbedding.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-mathlib",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.214652+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 350,
+      "started_utc": "2026-12-06T21:05:18.216100+00:00",
+      "finished_utc": "2026-12-06T21:05:18.218497+00:00",
+      "elapsed_seconds": 0.002801,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-mathlib.stdout",
+        "bytes": 41,
+        "git_sha": "92197fc0f8a9bb714a1b2a58fff1ee3ee800c2a0",
+        "sha256": "b8229665c405f86369704b424ffcfc2e08db2b809280cab9e0aaaa806fddf2e7"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-mathlib.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-plausible",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.219564+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 351,
+      "started_utc": "2026-12-06T21:05:18.220775+00:00",
+      "finished_utc": "2026-12-06T21:05:18.223181+00:00",
+      "elapsed_seconds": 0.002808,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-plausible.stdout",
+        "bytes": 41,
+        "git_sha": "bf58ca3f95fae34c941447b025b9f6a0f7d4af2b",
+        "sha256": "d730b95c27722b2eb44f818512df47ab62e115e1ed64fe79c5e4ef63a2985415"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-plausible.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-LeanSearchClient",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.224621+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 352,
+      "started_utc": "2026-12-06T21:05:18.225875+00:00",
+      "finished_utc": "2026-12-06T21:05:18.227859+00:00",
+      "elapsed_seconds": 0.00239,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-LeanSearchClient.stdout",
+        "bytes": 41,
+        "git_sha": "1b8bb640ae618174bc82f743698e716e8472994f",
+        "sha256": "ff5938c8d727868a984ba7e3a53351458fcb498ab525e4541eaab4717936df11"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-LeanSearchClient.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-importGraph",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.228984+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 353,
+      "started_utc": "2026-12-06T21:05:18.230269+00:00",
+      "finished_utc": "2026-12-06T21:05:18.232757+00:00",
+      "elapsed_seconds": 0.002924,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-importGraph.stdout",
+        "bytes": 41,
+        "git_sha": "288f0503dae7c4cf150aa2552cb769b727b647e2",
+        "sha256": "e4f2c09ac2341eb19583e9ac452600614f5d57dd481407156846612d23bf52b3"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-importGraph.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-proofwidgets",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.233778+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 354,
+      "started_utc": "2026-12-06T21:05:18.234934+00:00",
+      "finished_utc": "2026-12-06T21:05:18.236928+00:00",
+      "elapsed_seconds": 0.002327,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-proofwidgets.stdout",
+        "bytes": 41,
+        "git_sha": "5e65687a92d844f22395aea64dd1b288b1fd2ece",
+        "sha256": "931756f9a8b6c5f48bec79b679703b7b48d31b9c0cdc9ae3b3ed197d3da3b0f8"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-proofwidgets.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-aesop",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.237845+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 355,
+      "started_utc": "2026-12-06T21:05:18.239033+00:00",
+      "finished_utc": "2026-12-06T21:05:18.241077+00:00",
+      "elapsed_seconds": 0.002412,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-aesop.stdout",
+        "bytes": 41,
+        "git_sha": "599cf8fce8d0b38f130eb2a808165df678c00e70",
+        "sha256": "80e4949281db195075562868091bd1910a4a4f1480a8ec538ed93f50c53e5648"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-aesop.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-Qq",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.242065+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 356,
+      "started_utc": "2026-12-06T21:05:18.243299+00:00",
+      "finished_utc": "2026-12-06T21:05:18.244460+00:00",
+      "elapsed_seconds": 0.001505,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Qq.stdout",
+        "bytes": 41,
+        "git_sha": "e639f09197db649125cdf7c341ff11702ac83b60",
+        "sha256": "02650859e6949cf622ec0737a58200ec93ae4fcb947a26e880259c5a5eb7b23d"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Qq.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-batteries",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.245440+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 357,
+      "started_utc": "2026-12-06T21:05:18.246737+00:00",
+      "finished_utc": "2026-12-06T21:05:18.248114+00:00",
+      "elapsed_seconds": 0.001716,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-batteries.stdout",
+        "bytes": 41,
+        "git_sha": "49a7e280fee602d4b73ee8e77d5858f3ea16edfa",
+        "sha256": "1e0930b192dd58d5d04b1a588f0e2431d4e888cacdc95723384c5dcdfa410ae8"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-batteries.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "pin-after-Cli",
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/b4ae3891f810/repo",
+      "LEAN_PATH": null,
+      "attempted_utc": "2026-12-06T21:05:18.249171+00:00",
+      "launched": true,
+      "timed_out": false,
+      "returncode": 0,
+      "timeout_seconds": 10,
+      "pid": 358,
+      "started_utc": "2026-12-06T21:05:18.250541+00:00",
+      "finished_utc": "2026-12-06T21:05:18.252564+00:00",
+      "elapsed_seconds": 0.002434,
+      "stdout": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Cli.stdout",
+        "bytes": 41,
+        "git_sha": "ce93fd07199733e23c6f75266383c86799f7f5f5",
+        "sha256": "74d733b897b8c450f0880d93ab02593440b80760b7ac10cdbe9a2fd8268dd6ec"
+      },
+      "stderr": {
+        "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/pin-after-Cli.stderr",
+        "bytes": 0,
+        "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "locks": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "state": "RELEASED",
+      "acquired": true,
+      "device": 65040,
+      "inode": 934756,
+      "waiting_utc": "2026-12-06T18:32:10.281044+00:00",
+      "acquired_utc": "2026-12-06T21:03:47.785700+00:00",
+      "closed_utc": "2026-12-06T21:05:18.259853+00:00"
+    },
+    {
+      "path": "/workspace/shared/lean435-build.lock",
+      "state": "RELEASED",
+      "acquired": true,
+      "device": 65040,
+      "inode": 934757,
+      "waiting_utc": "2026-12-06T21:03:47.787211+00:00",
+      "acquired_utc": "2026-12-06T21:03:47.787722+00:00",
+      "closed_utc": "2026-12-06T21:05:18.259832+00:00"
+    }
+  ],
+  "native_started": true,
+  "accepted_new_names": 0,
+  "Theorem1": "OPEN",
+  "freeze_manifest": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-lake-freeze-02.json",
+    "bytes": 10920,
+    "git_sha": "54775a4007debbf06377f3a899e34af9c6ff9c0d",
+    "sha256": "361ec7258b22ae10711d739a16a9ce4f9e0ec6f46dea89f4016a575629b736d4"
+  },
+  "writable_output_realpaths": {
+    "/workspace/scratch/b4ae3891f810/repo/.lake/build": "/tmp/b10-t28-lake-nrf7106s/build",
+    "/tmp/b10-t28-lake-nrf7106s/lake-artifact-cache": "/tmp/b10-t28-lake-nrf7106s/lake-artifact-cache",
+    "/tmp/b10-t28-lake-nrf7106s/xdg-cache": "/tmp/b10-t28-lake-nrf7106s/xdg-cache",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build",
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/.lake/build": "/tmp/b10-t28-lake-nrf7106s/packages/Cli/.lake/build"
+  },
+  "direct_input_paths": [
+    "/tmp/b10-t28-lake-nrf7106s/packages/mathlib/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/Qq/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/aesop/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/batteries/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/importGraph/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/plausible/.lake/build/lib/lean",
+    "/tmp/b10-t28-lake-nrf7106s/packages/proofwidgets/.lake/build/lib/lean"
+  ],
+  "input_before": {
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lakefile.lean": {
+      "bytes": 360,
+      "git_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lake-manifest.json": {
+      "bytes": 3531,
+      "git_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean": {
+      "bytes": 2460,
+      "git_sha": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+      "sha256": "43a4c24ca1b3814f47c1645d72a0860c3a41a5809b07ba364c797b3b67e798ca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean": {
+      "bytes": 834,
+      "git_sha": "cebc5d7dec2658c752420baffa4d41ed47f88243",
+      "sha256": "7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d"
+    },
+    "/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean": {
+      "bytes": 692,
+      "git_sha": "1e2bb5ba113c6a7300d58d0aa92517d9455636be",
+      "sha256": "fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lakefile.lean": {
+      "bytes": 2910,
+      "git_sha": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lake-manifest.json": {
+      "bytes": 3544,
+      "git_sha": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lakefile.lean": {
+      "bytes": 8589,
+      "git_sha": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+      "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lake-manifest.json": {
+      "bytes": 2811,
+      "git_sha": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lakefile.toml": {
+      "bytes": 167,
+      "git_sha": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+      "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lake-manifest.json": {
+      "bytes": 115,
+      "git_sha": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+      "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lakefile.toml": {
+      "bytes": 184,
+      "git_sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+      "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lake-manifest.json": {
+      "bytes": 122,
+      "git_sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+      "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lakefile.toml": {
+      "bytes": 1380,
+      "git_sha": "663573dc62fe37b9461a553295a0229da4aa7699",
+      "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lake-manifest.json": {
+      "bytes": 453,
+      "git_sha": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+      "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lakefile.lean": {
+      "bytes": 3486,
+      "git_sha": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+      "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lake-manifest.json": {
+      "bytes": 118,
+      "git_sha": "f3d250716b1ffb8430acbd64b642e0307671061d",
+      "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lakefile.toml": {
+      "bytes": 398,
+      "git_sha": "9f545946081085defdc588a585ca2f5f42cea940",
+      "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lake-manifest.json": {
+      "bytes": 473,
+      "git_sha": "c3367ea14cfac2de893094e6423d256d533648aa",
+      "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lakefile.toml": {
+      "bytes": 135,
+      "git_sha": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+      "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lake-manifest.json": {
+      "bytes": 108,
+      "git_sha": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+      "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lakefile.toml": {
+      "bytes": 424,
+      "git_sha": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+      "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lake-manifest.json": {
+      "bytes": 141,
+      "git_sha": "60712393038aab858602073f47facfda8829537b",
+      "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lakefile.toml": {
+      "bytes": 182,
+      "git_sha": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lake-manifest.json": {
+      "bytes": 109,
+      "git_sha": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "environment": {
+    "PATH": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback",
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_SYSROOT": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux",
+    "LEAN": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean",
+    "LAKE": "/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lake",
+    "LAKE_CACHE_DIR": "/tmp/b10-t28-lake-nrf7106s/lake-artifact-cache",
+    "XDG_CACHE_HOME": "/tmp/b10-t28-lake-nrf7106s/xdg-cache"
+  },
+  "input_locked_before": {
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lakefile.lean": {
+      "bytes": 360,
+      "git_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lake-manifest.json": {
+      "bytes": 3531,
+      "git_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean": {
+      "bytes": 2460,
+      "git_sha": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+      "sha256": "43a4c24ca1b3814f47c1645d72a0860c3a41a5809b07ba364c797b3b67e798ca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean": {
+      "bytes": 834,
+      "git_sha": "cebc5d7dec2658c752420baffa4d41ed47f88243",
+      "sha256": "7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d"
+    },
+    "/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean": {
+      "bytes": 692,
+      "git_sha": "1e2bb5ba113c6a7300d58d0aa92517d9455636be",
+      "sha256": "fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lakefile.lean": {
+      "bytes": 2910,
+      "git_sha": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lake-manifest.json": {
+      "bytes": 3544,
+      "git_sha": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lakefile.lean": {
+      "bytes": 8589,
+      "git_sha": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+      "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lake-manifest.json": {
+      "bytes": 2811,
+      "git_sha": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lakefile.toml": {
+      "bytes": 167,
+      "git_sha": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+      "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lake-manifest.json": {
+      "bytes": 115,
+      "git_sha": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+      "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lakefile.toml": {
+      "bytes": 184,
+      "git_sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+      "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lake-manifest.json": {
+      "bytes": 122,
+      "git_sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+      "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lakefile.toml": {
+      "bytes": 1380,
+      "git_sha": "663573dc62fe37b9461a553295a0229da4aa7699",
+      "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lake-manifest.json": {
+      "bytes": 453,
+      "git_sha": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+      "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lakefile.lean": {
+      "bytes": 3486,
+      "git_sha": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+      "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lake-manifest.json": {
+      "bytes": 118,
+      "git_sha": "f3d250716b1ffb8430acbd64b642e0307671061d",
+      "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lakefile.toml": {
+      "bytes": 398,
+      "git_sha": "9f545946081085defdc588a585ca2f5f42cea940",
+      "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lake-manifest.json": {
+      "bytes": 473,
+      "git_sha": "c3367ea14cfac2de893094e6423d256d533648aa",
+      "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lakefile.toml": {
+      "bytes": 135,
+      "git_sha": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+      "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lake-manifest.json": {
+      "bytes": 108,
+      "git_sha": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+      "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lakefile.toml": {
+      "bytes": 424,
+      "git_sha": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+      "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lake-manifest.json": {
+      "bytes": 141,
+      "git_sha": "60712393038aab858602073f47facfda8829537b",
+      "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lakefile.toml": {
+      "bytes": 182,
+      "git_sha": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lake-manifest.json": {
+      "bytes": 109,
+      "git_sha": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "package_heads_before": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "planned_commands": [
+    "lean-version",
+    "lake-version",
+    "author-producer",
+    "author-consumer",
+    "independent-producer",
+    "independent-consumer",
+    "independent-type-axioms",
+    "explicit-new-module",
+    "default-root",
+    "fresh-types-axioms"
+  ],
+  "input_after": {
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lakefile.lean": {
+      "bytes": 360,
+      "git_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lake-manifest.json": {
+      "bytes": 3531,
+      "git_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEval.lean": {
+      "bytes": 2460,
+      "git_sha": "cd22d9cb28598088b24835e257e39c8370fd3d45",
+      "sha256": "43a4c24ca1b3814f47c1645d72a0860c3a41a5809b07ba364c797b3b67e798ca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.lean": {
+      "bytes": 834,
+      "git_sha": "cebc5d7dec2658c752420baffa4d41ed47f88243",
+      "sha256": "7ebe313a7972cb5cc90753c7116445012a9d6b791812f99052b89cde66dbd28d"
+    },
+    "/workspace/scratch/b4ae3891f810/type-checks/MvPolynomialEvalIndependent.lean": {
+      "bytes": 692,
+      "git_sha": "1e2bb5ba113c6a7300d58d0aa92517d9455636be",
+      "sha256": "fc24565394c26fa3fb74bc498c07ef7e0ee1e8e6890338290ba0832ae6e6eee1"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lakefile.lean": {
+      "bytes": 2910,
+      "git_sha": "13f8d8089b864257387440640f91afa503cb941b",
+      "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lake-manifest.json": {
+      "bytes": 3544,
+      "git_sha": "717d130f78c10143792744e19edeba7f2252b8e1",
+      "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lakefile.lean": {
+      "bytes": 8589,
+      "git_sha": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+      "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lake-manifest.json": {
+      "bytes": 2811,
+      "git_sha": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+      "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lakefile.toml": {
+      "bytes": 167,
+      "git_sha": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+      "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lake-manifest.json": {
+      "bytes": 115,
+      "git_sha": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+      "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/plausible/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lakefile.toml": {
+      "bytes": 184,
+      "git_sha": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+      "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lake-manifest.json": {
+      "bytes": 122,
+      "git_sha": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+      "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/LeanSearchClient/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lakefile.toml": {
+      "bytes": 1380,
+      "git_sha": "663573dc62fe37b9461a553295a0229da4aa7699",
+      "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lake-manifest.json": {
+      "bytes": 453,
+      "git_sha": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+      "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/importGraph/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lakefile.lean": {
+      "bytes": 3486,
+      "git_sha": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+      "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lake-manifest.json": {
+      "bytes": 118,
+      "git_sha": "f3d250716b1ffb8430acbd64b642e0307671061d",
+      "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/proofwidgets/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lakefile.toml": {
+      "bytes": 398,
+      "git_sha": "9f545946081085defdc588a585ca2f5f42cea940",
+      "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lake-manifest.json": {
+      "bytes": 473,
+      "git_sha": "c3367ea14cfac2de893094e6423d256d533648aa",
+      "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/aesop/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lakefile.toml": {
+      "bytes": 135,
+      "git_sha": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+      "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lake-manifest.json": {
+      "bytes": 108,
+      "git_sha": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+      "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Qq/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lakefile.toml": {
+      "bytes": 424,
+      "git_sha": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+      "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lake-manifest.json": {
+      "bytes": 141,
+      "git_sha": "60712393038aab858602073f47facfda8829537b",
+      "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/batteries/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lakefile.toml": {
+      "bytes": 182,
+      "git_sha": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lake-manifest.json": {
+      "bytes": 109,
+      "git_sha": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+    },
+    "/workspace/scratch/b4ae3891f810/repo/.lake/packages/Cli/lean-toolchain": {
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "package_heads_after": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "pins_after": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "output_files": [
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir",
+      "device": 65040,
+      "inode": 1004802,
+      "bytes": 2024,
+      "git_sha": "ab350727558b9e30066efd321d3ead8fef108ddb",
+      "sha256": "0739d70309bbe534c5515e818a0d068fd55eca7654040283b3cb643314106195"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir.sig",
+      "device": 65040,
+      "inode": 1004801,
+      "bytes": 176,
+      "git_sha": "5bd218600b9935095ed02405b58d87603feec4d5",
+      "sha256": "355d693a7fb1b4707ce86995aa27c74cd8476d33838869b3d578f448fd47462b"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean",
+      "device": 65040,
+      "inode": 1004798,
+      "bytes": 32800,
+      "git_sha": "980325c5aff898306c34e57e72542c7bbbce0baa",
+      "sha256": "8ed1495a3d3db9ce4014389bd38e208231128f66e55e0012f700bcbf96c4078f"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.private",
+      "device": 65040,
+      "inode": 1004800,
+      "bytes": 144208,
+      "git_sha": "5a8dc7e5901b7ae36328c5a030fca732a4e999dc",
+      "sha256": "4e449afbdc017ee4df5945b14f0995bd4a27b7731010e1bad40c11abb3f30f09"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.server",
+      "device": 65040,
+      "inode": 1004799,
+      "bytes": 872,
+      "git_sha": "4fdc0d02b1f65d731a94f087d950890f08666801",
+      "sha256": "602b34d2f018123b6fdb141282dcc43038e71824665ad3c4f7c688c77d1ff657"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir",
+      "device": 65040,
+      "inode": 1004809,
+      "bytes": 1472,
+      "git_sha": "b22a9f61ed3ed1853cc7df356c040c90ad5ffc6a",
+      "sha256": "b80e21203c9bb788e0e365ebd7c5749223d1fb6972406858775bc3045d2d1426"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.ir.sig",
+      "device": 65040,
+      "inode": 1004808,
+      "bytes": 176,
+      "git_sha": "cb460bf082cf9a64e7fb11c0e1ac635f66866840",
+      "sha256": "dabf793eb3b4188214e4613690879faac46ccad6a57799caf220163733f8e687"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean",
+      "device": 65040,
+      "inode": 1004796,
+      "bytes": 1320,
+      "git_sha": "e109f3408e88537780253037c65af13b49b7102a",
+      "sha256": "09c3c4c27d9183daab6305538eef53b8967c4f9cbd540c179a8701d7b90fd198"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.private",
+      "device": 65040,
+      "inode": 1004807,
+      "bytes": 1480,
+      "git_sha": "fa3682975bdec088dda5f5992fad72c78e6ea3e2",
+      "sha256": "bda8f0700f159eae6556dca635abbf819b7308699ff8abfe70afe5f40462bc8f"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/author-lib/CriticalEmbedding/NewBatch10/MvPolynomialEvalChecks.olean.server",
+      "device": 65040,
+      "inode": 1004806,
+      "bytes": 96,
+      "git_sha": "6374d557636a30ecc4ff7cc916dc6074e7748c12",
+      "sha256": "343ca99966a4757573751d39d911fe52205711b54a8c973606d3eb30271d4b59"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir",
+      "device": 65040,
+      "inode": 1004816,
+      "bytes": 2024,
+      "git_sha": "ab350727558b9e30066efd321d3ead8fef108ddb",
+      "sha256": "0739d70309bbe534c5515e818a0d068fd55eca7654040283b3cb643314106195"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.ir.sig",
+      "device": 65040,
+      "inode": 1004815,
+      "bytes": 176,
+      "git_sha": "5bd218600b9935095ed02405b58d87603feec4d5",
+      "sha256": "355d693a7fb1b4707ce86995aa27c74cd8476d33838869b3d578f448fd47462b"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean",
+      "device": 65040,
+      "inode": 1004805,
+      "bytes": 32800,
+      "git_sha": "980325c5aff898306c34e57e72542c7bbbce0baa",
+      "sha256": "8ed1495a3d3db9ce4014389bd38e208231128f66e55e0012f700bcbf96c4078f"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.private",
+      "device": 65040,
+      "inode": 1004814,
+      "bytes": 144208,
+      "git_sha": "5a8dc7e5901b7ae36328c5a030fca732a4e999dc",
+      "sha256": "4e449afbdc017ee4df5945b14f0995bd4a27b7731010e1bad40c11abb3f30f09"
+    },
+    {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/combined-t28-02/independent-lib/CriticalEmbedding/NewBatch10/MvPolynomialEval.olean.server",
+      "device": 65040,
+      "inode": 1004813,
+      "bytes": 872,
+      "git_sha": "4fdc0d02b1f65d731a94f087d950890f08666801",
+      "sha256": "602b34d2f018123b6fdb141282dcc43038e71824665ad3c4f7c688c77d1ff657"
+    }
+  ],
+  "runner_exit": 0,
+  "finished_utc": "2026-12-06T21:05:18.259856+00:00"
+}
