@@ -110,3 +110,43 @@ The verified path, line and Git blob inventory for `SmoothedCorrectionPair`, `Na
 
 The choice `δ₀≤a₀/12` preassigns the quarter projection gap for this receiver. The general perturbation theorem permits other sufficient debits for other desired margins. An independent full-tree check examined all 1558 target Lean blobs on the pinned tree and found no earlier same-pair construction of the low first-jet guards.
 
+
+## SF1 exact actual-row to coefficient-floor reuse
+
+The following reviewed boundary document supplies the implementation route; it introduces no additional declarations. Its SHA-256 is eee50f9431167ec36f870d1c60801b3cc6ccb7714b7fed57b0074c8bcde49a21. Root and all three original roles checked the actual sources and the complete headers. The fixed export source is src/Probes/NormalPolar/ConstructionCompression.lean at pin3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b, blobff0fd00d7b71e73b7d1a33299b0bf9180c7782ff.
+
+# Actual shape-synthesis reserve on the same smoothed comparison
+
+This source review identifies an input of an existing consumer. It introduces no Lean declaration. The concrete receiver is `NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor`, `NewBatch09/Normal/ShapeFloorCoefficients.lean:32–45`. It requires, on an actual open set `O`, `∀x∈O, ∀v, α*‖v‖≤‖normalRowSynthesis μ fbar Unew x v‖`. Its remaining row, forcing and finite-order budgets are independent obligations. The related frame consumer `inImage_frame_originalResidual_change_jetBudget` specifies both `Unew_i = frame_new(strength(single i 1))` and its floor at `FrameMetricChangeBudget.lean:45–55`. The reached conclusion must therefore concern these same actual strengthened columns and full operator. A pointwise array price with no column identity does not discharge that input.
+
+1. Keep `f,fbar` equal to the actual centered native positions of `F` and `Fbar=F+sμ*(smoothedCorrectionPair ... W D).1` from LG1. Set `u=μ⁻¹ • (fbar−f)`. Then `f+μ•u=fbar` holds on the entire coordinate model for `μ>0`. This definition removes the center constant. On the common open observer target, both maps are smooth. LG1 at each eligible point gives all three *differences of actual jets* through order 3, so differentiating the quotient gives `‖Dʲu‖≤δ₀` for `j=1,2,3` without any positive lower bound for μ. `Installation.ShapeResponse.raw_jet_norms:77` identifies the `j=2,3` quantities with the raw Hessian and its Fréchet derivative. The reference needs its own genuine `D²f,D³f` price. The same centered `f,fbar` are used by every subsequent response and polar projection.
+2. Invoke `Installation.ShapeOperator.exists_uniform_actualRow_operator_bound:160–176` with the fixed column set `Finset.univ : Finset (Fin q)` and `R′=max R 1`. This gives a positive `K` before the graphs, chart, scales and unit coefficient vector. Choose the internal debit `δ=min 1 (min (a/12) (α/(2*(K+1))))` and call LG1 with debit `δ` and reference second-jet budget `R`. Its `ρ` is selected before *all* future physical inputs. `R` in the interface may be any real number; the source-specific inequalities are asserted on the actual `O`. `R′` is nonnegative and covers the constant multiplier coefficients even when `R<1`. No upper bound for the old shape synthesis is needed.
+3. For each `i`, let `νnew_i := ShapeResponse.transportedColumn f u μ ν_i`. Here `ν_i` is the supplied old strengthened normal column whose actual value and derivative have the prescribed budget. The concrete old and new nature of those columns matters. If the upstream gives the two factors separately, linearity identifies the new columns with the transported old frame on the same strength; its derivative enters the old product column price. `GlobalEmbedding.NormalPolar.actualPolarOperator_eq_compression_formula` in the pinned dependency `NormalPolar/ConstructionCompression.lean:126–129` factors the operator through `Knew.subtypeL`, hence every transported vector belongs to the actual new normal space. `ShapeResponse.transportedColumn_eq_normal_isometry:170` can additionally identify the restriction as the canonical polar isometry under the strict gap. `NewBatch09.normalizedNormalShapeRow_eqOn_hessian:51` identifies the two actual projected rows on `O` with contractions of the full raw Hessian. This equality on `O` is also valid for differentiation at interior points. Under `f+μ•u=fbar` the complete divided difference contains μ⁻¹ exactly once.
+4. Put `Snew(y)=normalRowSynthesis μ fbar νnew y`, `Sold(y)=normalRowSynthesis μ f ν y`. For `‖v‖=1`, use the constant scalar multipliers `A_i(z)=v_i` in the ordinary actual-row theorem in step 2. `PiLp.norm_apply_le v i` yields `|v_i|≤1`, and their derivatives vanish. Apply `ShapeOperator.actualRow_apply:84`, pairing both tangent vectors, the true normal row identity in step 3, and `normalRowSynthesis_apply:40`. This actual row equals `(Snew(y)−Sold(y))v` as a bilinear form. Its value bound `≤Kδ` gives `‖Snew(y)−Sold(y)‖≤Kδ` by the unit-vector characterization of operator norm. If `q=0`, the domain is trivial, and this estimate remains valid. `K` already reads the fixed number of input columns through its finite set. No additional factor depending on `q` appears in the debit.
+5. `Kδ≤α/2` by the numerical choice before LG1. For every `v`, the old lower bound and the triangle inequality give `α‖v‖≤‖Snew(y)v‖+Kδ‖v‖`; hence `(α/2)‖v‖≤‖Snew(y)v‖`. This is exactly the desired `hfloor` on the same open `O`. The public output can be the single lower reserve; the first spatial derivative of the row response is estimated upstream by the existing actual-row theorem but is not needed in this consumer. In a separate physical tangent-slot reading, `Installation.nativeProjectedHessian_chart_tangents:79` records the factor `s` against `trueSecondForm`. The native-coordinate synthesis inequality here needs no such factor.
+
+## Existing ownership and limits
+
+`Installation/SmoothedShape.lean:34,61` and `SmoothedArray.lean:40` treat a single Euclidean `nativeConvolution`. Their generic row-response and kernel arguments already prove the hard C¹ division estimate. They do not identify the global partition smoother with any one patch convolution. The common-normal-field data, varying strength, its derivative, and a baseline *shape* floor on the specific coefficient subspace still belong to I03/I04. The old floor cannot be inferred from tangent first-jet coercivity, and an open corank-two angular window does not imply a full-row synthesis floor on every coefficient space. This review asserts persistence only for the eligible synthesis with that genuine old floor. Arbitrary high jets of the normalized rows, the forcing image, angular guards/speeds, and the finite solver remain open. FL (full residual price on supplied finite updates), FM (further finite-update budget) and QF (quartic transfer to native displacement and residual) have different data and retain their existing ownership under Issue comments 7448326282, 7448728956 and 7449077268. The receiver `ShapeFloorCoefficients` is already published; recomputing its inverse or generic weighted synthesis estimate would repeat existing work.
+
+## Checked fixed-tree blobs
+
+The following Git blobs in `d168aac74c00c613596481203a011b8d9bff09c8` were matched to the independently mounted source bytes.
+
+| Source below `CriticalEmbedding/` | Git blob |
+|---|---|
+| `Installation/ShapeArray.lean` | `f6e53fb7ae6bef907511e1c8d54810c1e5eb6612` |
+| `Installation/ShapeResponse.lean` | `7a17ee19ebf224cfc03a92d97366811fc6c2a068` |
+| `Installation/ShapeOperator.lean` | `460c621b7dc14993fb30fd4610ea04883d4c54c4` |
+| `Installation/SmoothedArray.lean` | `2c431015b145d94247c376d8b79057db5b236ed2` |
+| `Installation/SmoothedShape.lean` | `3d8b0c66259f932a0800327324cd06c03d85aaff` |
+| `Installation/NativeShapePhysicalization.lean` | `3066e8b2b962114e8970c8a2f297685cbb75c833` |
+| `Installation/NativeShapeTransform.lean` | `e0e82b29972b2467250b7a925808c89d2b90d0ef` |
+| `NewBatch09/Normal/FrameShapeRows.lean` | `965db55c6b1d37acd26812c3250e58b44fdaa566` |
+| `NewBatch09/Normal/StrengthenedFrameShape.lean` | `8363174b676ae1dd4ec028fcedb2008c77f0fb02` |
+| `NewBatch09/Normal/ShapeRowSynthesis.lean` | `038a4c1c4586eaa20541bb61622fd69db74e9a28` |
+| `NewBatch09/Normal/ShapeFloorCoefficients.lean` | `18f1ab6a86a9404e44db071658e021df06d9263d` |
+| `NewBatch09/Normal/FrameMetricChangeBudget.lean` | `5d549f3de1e3593868752830815bd422547511d0` |
+| `NewBatch09/Normal/HessianPair.lean` | `c1cb7282debc322a7ddc698166893ea359c3c106` |
+| `NewBatch09/Normal/ShapeRowJetBudgets.lean` | `a50a5338e08c53845dec20ff9789bcc44224dc63` |
+

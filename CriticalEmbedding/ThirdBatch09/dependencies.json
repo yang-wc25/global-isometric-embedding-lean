@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "V1-native-strict-pass-axioms-pending; V2-SC1-implementation-uncompiled; LG1-phase1-uncompiled",
+  "proof_status": "V1-native-strict-pass-type-axioms-pending; V2-SC1-LG1-implementation-uncompiled; SF1-phase1-uncompiled",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -110,7 +110,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonLowGuard.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
-      "status": "phase1-uncompiled",
+      "status": "implementation-uncompiled",
       "contract_sha256": "fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad",
       "dependencies": [
         "Convergence.smoothedCorrectionPair",
@@ -138,17 +138,66 @@
       "id": "T3.09.LG1.C",
       "file": "SmoothedComparisonLowGuardChecks.lean",
       "kind": "anonymous-real-consumer",
-      "status": "phase1-uncompiled",
+      "status": "implementation-uncompiled",
       "contract_sha256": "0cefa815d95dfd8a7ae6c0032dd72275e97771d8d6c09fb757e9c221914b2edb",
       "dependencies": [
         "T3.09.LG1",
         "Installation.PolarGap.forward_polar_gap"
       ],
       "output": "same elected radius, same actual map/point, absolute third jet and actualPolarOperator minus old projection"
+    },
+    {
+      "id": "T3.09.SF1",
+      "parent": "L01",
+      "file": "SmoothedComparisonShapeFloor.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
+      "status": "phase1-uncompiled",
+      "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
+      "dependencies": [
+        "T3.09.LG1",
+        "Installation.ShapeOperator.exists_uniform_actualRow_operator_bound",
+        "Installation.ShapeResponse.raw_jet_norms",
+        "Installation.ShapeResponse.transportedColumn",
+        "GlobalEmbedding.NormalPolar.actualPolarOperator_eq_compression_formula",
+        "NewBatch09.normalizedNormalShapeRow_eqOn_hessian",
+        "NewBatch09.normalRowSynthesis_apply",
+        "Mathlib PiLp.norm_apply_le and actual operator norm/perturbation bounds"
+      ],
+      "source_lines": [
+        "2519-2527",
+        "3333-3396",
+        "3404-3451"
+      ],
+      "remaining_inputs": [
+        "actual old normal/strength columns and their first derivatives",
+        "attained reference first jet and second/third derivative reserves",
+        "actual old shape-synthesis floor on the specified coefficient space",
+        "prepared native observer budgets",
+        "high-order row/forcing prices, forcing image and joint legal Q04 producer"
+      ]
+    },
+    {
+      "id": "T3.09.SF1.C",
+      "file": "SmoothedComparisonShapeFloorChecks.lean",
+      "kind": "anonymous-real-consumer",
+      "status": "phase1-uncompiled",
+      "contract_sha256": "89bb224b1c50715f45dcaf377f6f915cd58b4deb582e8b1eaf23967d792099a2",
+      "dependencies": [
+        "T3.09.SF1",
+        "NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor"
+      ],
+      "retained_inputs": [
+        "actual all-order row smoothness",
+        "actual forcing smoothness",
+        "row WeightedJetBound at the same requested grade and width",
+        "forcing WeightedJetBound at that same grade and width"
+      ],
+      "output": "same actual half coefficient with original price at α/2 and both sqrt(n) factors"
     }
   ],
   "additional_claims": [
     7460941309,
-    7461705018
+    7461705018,
+    7461982781
   ]
 }
