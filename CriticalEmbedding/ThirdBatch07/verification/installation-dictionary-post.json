@@ -1,0 +1,68 @@
+{
+  "commit": "fab51465d2c96d5558af6fb0f5a3fee7c4b46292",
+  "parent": "7642252776c388b39a8abc4fc19794080036b39b",
+  "expected_sha": "7642252776c388b39a8abc4fc19794080036b39b",
+  "force": false,
+  "tree": "3a4268fd160b0d2df5a610e43f4c5bd0ec8569f3",
+  "update": {
+    "success": true
+  },
+  "files": 3,
+  "utf8_bytes": 16004,
+  "root_full_readback": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/INSTALLATION_DICTIONARY.md",
+      "bytes": 11658,
+      "expected_git": "7863c3848d6bc3260c4c79ac2a05fd6763b1f7cd",
+      "remote_git": "7863c3848d6bc3260c4c79ac2a05fd6763b1f7cd",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-terminal-quadratic-phase1-post.json",
+      "bytes": 2362,
+      "expected_git": "7a32a796df10a15126d0a494c9ae155a344833a9",
+      "remote_git": "7a32a796df10a15126d0a494c9ae155a344833a9",
+      "full_content_equal": true,
+      "ok": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-terminal-quadratic-phase1-independent-post.json",
+      "bytes": 1984,
+      "expected_git": "891d2e30ecfae05a9d33350e4632f94b1f93cb1a",
+      "remote_git": "891d2e30ecfae05a9d33350e4632f94b1f93cb1a",
+      "full_content_equal": true,
+      "ok": true
+    }
+  ],
+  "independent": {
+    "agent": "/root/audit",
+    "files": 3,
+    "full_equal": true,
+    "utf8_bytes": 16004
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/INSTALLATION_DICTIONARY.md",
+        "sha": "7863c3848d6bc3260c4c79ac2a05fd6763b1f7cd",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/masked-terminal-quadratic-phase1-independent-post.json",
+        "sha": "891d2e30ecfae05a9d33350e4632f94b1f93cb1a",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/masked-terminal-quadratic-phase1-post.json",
+        "sha": "7a32a796df10a15126d0a494c9ae155a344833a9",
+        "status": "added"
+      }
+    ]
+  },
+  "correction_not_yet_published": "The dictionary introduction incorrectly says producer followed by consumer. Both were written after the c98f6225 double readback; consumer was reported first, producer second. Local corrected text will be published in the next substantive package. Prior immutable text and receipts are retained.",
+  "native_accepted_additions": 0
+}

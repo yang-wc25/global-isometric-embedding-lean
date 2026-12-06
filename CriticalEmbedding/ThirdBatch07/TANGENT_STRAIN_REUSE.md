@@ -1,0 +1,42 @@
+# Directional R5 estimates against a genuine old differential
+
+Let Φ(y)=c+s y. In the finite family of R7, write pos=∑ posᵢ for its true masked material positions and G=∑ Gᵢ for the actual rank-one fast velocity operators. For one native old graph P let L(y)=DP(y); assume its grade-J JetBudget on open O and observations S is A. Use the original two-slot orderedGram on continuous linear maps. The full form of interest is
+
+    orderedGram L Dpos + orderedGram Dpos L − orderedGram L G − orderedGram G L.
+
+All maps in that expression are evaluated at the same native point. This is a linear discrepancy. The quadratic Gram of Dpos versus G exported by R7 alone cannot determine the sign of its mixed pairing with a separately chosen L.
+
+## Price and existing proofs
+
+1. Fix J, the finite label set I and its physical phase family, K compact inside Ω open, and smooth φᵢ. Choose one R5 constant hᵢ per retained phase before choosing Mᵢ,Pᵢ,Rᵢ, A, fields, center, widths, offsets, or unit directions. The choice h = 1 + ∑ hᵢ also handles the empty family. Use the same domains and MapsTo conditions and the actual three grade-(J+1) raw physical material budgets in R5. For each retained row let s ≤ 1, s ≤ each rᵢ, and each of s/rmᵢ, s/rTᵢ, s/ruᵢ ≤ t, as in R7; put W = ∑ MᵢPᵢRᵢ. All quantities in W are nonnegative by the inputs.
+2. For every direction with norm ≤1, R5 gives a JetBudget on O,S for the actual Eᵢ(v) = Dposᵢ(v) − Gᵢ(v), at cost at most 3 h t MᵢPᵢRᵢ. The finite sum and fderiv_fun_sum on O give Ev = (Dpos−G)v at cost 3 h t W. The full R7 source already uses this construction locally as bE and velocityEq. Neither a new rapid budget nor a square-root deduction from the R7 output is needed. Finite sums can use NewBatch08.weighted_finset_sum_jet_le with unique derivatives on open O and x∈S, or finite induction by JetBudget.add.
+3. L v costs at most A for every unit-ball v: apply norm_iteratedFDeriv_clm_apply_const to the existing grade-J budget of the operator L, retaining O regularity. Alternatively first_slot_jets takes P in C^(J+1)(O) with its positive native position jets through J+1 (including the derivative of order one) bounded by A. No size bound on the absolute position of P is needed. For physical P=nativePosition F_old c s, first use fderiv_nativePosition at Φ(y) where F_old is differentiable. If the actual first frame DF_old has a grade-J physical budget A on Ω, Φ(S), at a previous width r ≥ s, its affine pullback has grade-J native budget A by iteratedFDeriv_centered_rescaling and s^j ≤ r^j. Differentiability of the physical old chart must hold on Φ(O) to identify L there.
+4. The two unit-slot summands are ⟨L v,Ew⟩ and ⟨Ev,L w⟩. JetBudget.bilinear with innerSL of norm ≤1 costs 2^J times the product of the budgets; JetBudget.add prices their sum at (6·2^J·h) A t W. The full discrepancy is C^J on O: Dpos is C^J by the (J+1)-regular genuine position, G by the smooth phases and its rank-one definition, and L by the old first-frame input. Apply NativeCircleTensor.norm_jet_of_unit_slots to obtain that very price for the full Form-valued JetBudget. This uses arbitrary unit directions, so no basis dimension or off-diagonal constant enters.
+
+NewBatch09.orderedGram is already a bounded bilinear map with norm ≤1. A genuine CLM-valued full velocity-error budget, if independently available, would alternatively feed JetBudget.bilinear twice at the operator level. R5’s public statement returns directional budgets only; a CLM-valued assertion would require proving that directional estimates control derivatives of the operator field. The unit-slot route above avoids that extra assertion. TangentGramJets.orderedGram_native_jets and NewBatch09.chartGramTensor_jet_le concern derivatives of two positions; a general G need not be integrable. ParameterizedTangent.position_mixed_strain identifies a true tangent primitive and its signed angular term. NativeTangentConnection.slowStrain_of_divided_position gives a pointwise estimate for the sine case. Neither already exports the specific finite, masked grade-J full-form estimate above. For the one proposed use, their existing APIs and the four local steps suffice; no new public same-old/packet wrapper is necessary.
+
+## Role of the physical fields
+
+The estimate applies to any genuine masked packet, also one valued in normal directions; its role in R9 depends on its amplitude. For the R9 main = μ·pos, the old linear charge divided by μ² is μ⁻¹ B(P,pos), and the estimate for its slow remainder acquires μ⁻¹. For R9’s independently specified μ²·tangent the coefficient after division is exactly one. To use the displayed price there, the original owner must instantiate R5 with the actual tangent packet (or identify it up to a constant on each relevant germ), its own G, and suitably slow material data. The weak residual pos and an arbitrary tangent with the given J+1 size Lt have no such identity by the R9 hypotheses.
+
+One concrete realization places the actual slow tangent lifts of the four coefficient vectors in the physical u tuple and takes T the identity on the ambient fibre. Alternatively use the actual old lifting operator in T and verified vector coefficients in u. The original Installation owns the lift identification and old derivative ellipticity. TangentLift.exists_dualTangentLift_field_jet_bound bounds a genuine lifted vector at the same physical scale: at grade J+1 it needs C∞ old first-frame and material covector fields on the chosen open set, uniform firstJets B a with a>0, and their scaled derivative budgets through J+1 on that **whole** set. A finite number of such lifted coefficients may be read in a common fixed orthonormal chart with its coordinate transitions accounted for. TangentPrimitive.coefficient_pair identifies pairing with DP and the prescribed covector; the finite real conjugate Fourier normalization and same phase covectors still have to agree with the elected table. This verifies the leading fast linear strain on the actual graph. Putting an unpriced fast oscillation into a supposed slow coefficient would defeat the small ratios. The physical old first frame priced at J for the final pairing is distinct from the stronger old data that may be needed to build the lift at J+1.
+
+Pinned sources follow; the R5 and R7 entries describe the exact locally frozen sources whose native acceptance is separately tracked.
+
+| Repository source | Git blob | Declarations |
+| --- | --- | --- |
+| `CriticalEmbedding/ThirdBatch07/MaskedFourModeSlowVelocity.lean` | `290ed4a61ae08468727ae8c1a85a2ee583e0019c` | exists_masked_fourModePrimitive_slow_velocity_budget |
+| `CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean` | `dc33b71602d9c417890ec9822aad28268f46eb8d` | exists_residual_packet_fast_gram_comparison; local bE/velocityEq |
+| `CriticalEmbedding/Installation/NativeAccelerationJets.lean` | `ee71b7160c7c263dea1551c6d3897382b15b3701` | JetBudget.bilinear, JetBudget.add, first_slot_jets |
+| `CriticalEmbedding/NewBatch08/PacketFamilyJets.lean` | `3e85dcd8156a4a22fc6d3f263970bd0701024540` | weighted_finset_sum_jet_le |
+| `CriticalEmbedding/Installation/NativeCircleTensor.lean` | `03ca5344b957f4e5020dc15469576db74f39078f` | norm_jet_of_unit_slots |
+| `CriticalEmbedding/NewBatch09/GramOperators.lean` | `451a84118134958ab7d790fb54b216c3888a8750` | orderedGram, norm_orderedGram_le_one |
+| `CriticalEmbedding/Installation/NativeResidual.lean` | `780e21b19e9b278da7e7bb15555e6c6503db21dd` | fderiv_nativePosition |
+| `CriticalEmbedding/Installation/ParameterizedTangent.lean` | `730d0c0af75d3cfe9edf91e891741baa7d70b88d` | position_mixed_strain |
+| `CriticalEmbedding/Installation/NativeTangentConnection.lean` | `0ed5a2ce764793b252a3a63f2a09837cc3845b9c` | slowStrain_of_divided_position |
+| `CriticalEmbedding/Installation/TangentLift.lean` | `432ad3fee4c30cb785c4eb317ce86c9f479ec823` | exists_dualTangentLift_field_jet_bound |
+| `CriticalEmbedding/Installation/TangentPrimitive.lean` | `feb7ca3ae510fea9316c65e2463a248034b3bc3d` | coefficient_pair |
+| `CriticalEmbedding/Installation/TangentGramJets.lean` | `0b53b4d01287aa2f1bde45799a3d97511addf4a3` | orderedGram_native_jets |
+| `CriticalEmbedding/NewBatch09/TensorGramSeries.lean` | `87de8ab64daa2734afa3252ccc8c8420750f4fab` | chartGramTensor_jet_le |
+
+The pinned globalEmbedding dependency supplies `GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling` at `src/Initialization/Initialization/Geometry/CenteredRescaling.lean` (blob `6f2ee96b8c6a3aa290261c6144e87381f7d87e6f`).
