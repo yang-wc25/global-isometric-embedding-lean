@@ -1,0 +1,29 @@
+ℹ [1986/1986] Built CriticalEmbedding.ThirdBatch05.U1OnlyChecks (1.6s)
+info: CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean:5:0: 'CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean:8:0: @CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound.{u_1, u_2,
+    u_3} : ∀ {P : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : NormedSpace.{0, u_1} ℝ P] [inst_2 : NormedAddCommGroup.{u_2} E] [inst_3 : NormedSpace.{0, u_2} ℝ E]
+  [inst_4 : NormedAddCommGroup.{u_3} F] [inst_5 : NormedSpace.{0, u_3} ℝ F] {f : Prod.{u_1, u_2} P E → F}
+  {D : ContinuousLinearMap.{0, 0, max u_2 u_1, u_3} (RingHom.id.{0} ℝ) (Prod.{u_1, u_2} P E) F} {p₀ : P} {z₀ : E}
+  {μ : ℝ},
+  HasStrictFDerivAt.{0, max u_1 u_2, u_3} f D (Prod.mk.{u_1, u_2} p₀ z₀) →
+    LT.lt.{0} 0 μ →
+      (∀ (v : E), LE.le.{0} (HMul.hMul.{0, 0, 0} μ (norm.{u_2} v)) (norm.{u_3} (D (Prod.mk.{u_1, u_2} 0 v)))) →
+        ∃ U,
+          Membership.mem.{u_1, u_1} (nhds.{u_1} p₀) U ∧
+            ∃ V,
+              Membership.mem.{u_2, u_2} (nhds.{u_2} z₀) V ∧
+                ∀ (p : P),
+                  Membership.mem.{u_1, u_1} U p →
+                    ∀ (z : E),
+                      Membership.mem.{u_2, u_2} V z →
+                        ∀ (z' : E),
+                          Membership.mem.{u_2, u_2} V z' →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} μ 2)
+                                (norm.{u_2} (HSub.hSub.{u_2, u_2, u_2} z z')))
+                              (norm.{u_3}
+                                (HSub.hSub.{u_3, u_3, u_3} (f (Prod.mk.{u_1, u_2} p z)) (f (Prod.mk.{u_1, u_2} p z'))))
+Build completed successfully (1986 jobs).

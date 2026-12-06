@@ -1,0 +1,8 @@
+module
+
+public import CriticalEmbedding.ThirdBatch05.UniformMarkSeparation
+
+#print axioms CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound
+
+set_option pp.universes true in
+#check @CriticalEmbedding.ThirdBatch05.exists_uniform_mark_chord_lower_of_bound

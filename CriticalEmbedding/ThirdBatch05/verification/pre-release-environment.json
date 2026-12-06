@@ -1,0 +1,108 @@
+{
+  "kind": "Read-only pre-release dependency and runtime identity check",
+  "time_utc_before_observation": "2026-12-06T17:00:19Z",
+  "time_source": "clock service in the immediately preceding call",
+  "mathematical_source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "local_checkout": "/workspace/scratch/ec7446f7885e/repo",
+  "inputs_sha256": {
+    "repo/lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "repo/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "build-logs/current-pins.json": "a27e1b5981c8509e6fd5740ed3c1e29355142a58a33a635182918cd98ae1ceef",
+    "build-logs/runtime-canonical-switch.json": "93d34e1eab32da5675180d7df04d950ce8eca75ece7ec2a4e2af6d044623a040",
+    "build-logs/runtime-dedup.json": "402caaa969aa3117f7a04b18c1416fd283d611229e9bc5b8bd3789877fa6a109"
+  },
+  "declared_toolchain": "leanprover/lean4:v4.35.0",
+  "package_observation_method": "git -C <local_checkout>/.lake/packages/<name> rev-parse HEAD for each manifest entry",
+  "package_head_count": 10,
+  "packages": [
+    {
+      "name": "globalEmbedding",
+      "manifest_rev": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "observed_head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "matched_prior": true
+    },
+    {
+      "name": "mathlib",
+      "manifest_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "observed_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "matched_prior": true
+    },
+    {
+      "name": "plausible",
+      "manifest_rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "observed_head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "matched_prior": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "manifest_rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "observed_head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "matched_prior": true
+    },
+    {
+      "name": "importGraph",
+      "manifest_rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "observed_head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "matched_prior": true
+    },
+    {
+      "name": "proofwidgets",
+      "manifest_rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "observed_head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "matched_prior": true
+    },
+    {
+      "name": "aesop",
+      "manifest_rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "observed_head": "4a174c490d8707121c4a9290800489f105d85e07",
+      "matched_prior": true
+    },
+    {
+      "name": "Qq",
+      "manifest_rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "observed_head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "matched_prior": true
+    },
+    {
+      "name": "batteries",
+      "manifest_rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "observed_head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "matched_prior": true
+    },
+    {
+      "name": "Cli",
+      "manifest_rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "observed_head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "matched_prior": true
+    }
+  ],
+  "runtime_link_path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux",
+  "runtime_link_target": "/workspace/shared/lean-4.35.0",
+  "runtime_resolved_path": "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux",
+  "prior_compiler_version_from_runtime_switch": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "runtime_observation_method": "SHA-256 of complete bytes read through the active local toolchain symlink",
+  "runtime_files": [
+    {
+      "path": "bin/lean",
+      "size_bytes": 9024,
+      "prior_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "observed_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    {
+      "path": "bin/lake",
+      "size_bytes": 13416,
+      "prior_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "observed_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    {
+      "path": "lib/lean/Init.olean",
+      "size_bytes": 5632,
+      "prior_sha256": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+      "observed_sha256": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5"
+    }
+  ],
+  "all_requested_comparisons_match": true,
+  "native_builds_executed": 0,
+  "native_axiom_queries_executed": 0,
+  "scope": "Observed Git HEAD values and three runtime file identities only. Compilation and axiom checks have separate receipts."
+}

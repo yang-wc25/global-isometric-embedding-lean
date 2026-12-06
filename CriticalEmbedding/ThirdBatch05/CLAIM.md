@@ -19,8 +19,11 @@ B01/AH41 documentation (19 new leaf files); Issue1 had 601 comments through
 7460368786. `AGENTS.md` and `claims/` were absent in these trees.
 
 The three roles reviewed the mathematical scope before the claim.
-This packet contains only phase-one documents. Mathematical signatures have not
-yet been elaborated by Lean. See BLUEPRINT.md and dag.json for precise edges.
+The initial commit contained only phase-one documents. Subsequent native gates
+and the independent U1 source release are recorded in U1_RELEASE.md. Other
+local packets continue separately; their historical or pending results are not
+counted as part of that one-declaration release. See BLUEPRINT.md and dag.json
+for precise edges.
 Theorem1 remains open; no fatal counterexample has been independently verified.
 
 ## Simultaneous-claim correction

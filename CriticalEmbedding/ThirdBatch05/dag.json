@@ -4,7 +4,7 @@
   "parent_graph": "CriticalEmbedding/Stress/Phase1/Nodes.json",
   "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7460505316",
   "namespace": "CriticalEmbedding.ThirdBatch05",
-  "phase": "first-eleven-axiom-queries-passed-expanded-packet-pending",
+  "phase": "U1-independent-release-verified-other-local-packets-continue",
   "nodes": [
     {
       "id": "T05-U1",
@@ -21,9 +21,11 @@
       ],
       "output": "shared parameter/mark neighborhoods and mu/2 chord lower bound",
       "owner": "proof",
-      "status": "strict-compiled-actual-standard-axioms-verified",
+      "status": "strict-library-default-and-actual-axiom-gates-passed",
       "verification": "verification/first-06/UniformMarkSeparation.json",
-      "axiom_reader": "verification/exports-01/Checks.log"
+      "axiom_reader": "verification/u1-release-01/U1OnlyChecks.log",
+      "release_note": "U1_RELEASE.md",
+      "source_git_blob": "cce69086805b2272fc2b5551a08025aea4907535"
     },
     {
       "id": "T05-K1",
@@ -94,7 +96,9 @@
       "output": "closed double-or-singular zero parameter set for one actual ambient C1 equation on a compact mark subset",
       "owner": "proof",
       "status": "reviewed-head-zero-proof-bodies",
-      "upstream_public_name": "awaiting ThirdBatch01 confirmation; not replaced by an axiom or duplicate proof"
+      "upstream_public_name": "CriticalEmbedding.ThirdBatch01.exists_uniform_vertical_chord_lower",
+      "upstream_module": "CriticalEmbedding.ThirdBatch01.ParametricRootSeparation",
+      "upstream_status": "owner confirmed exact local producer blob 3947d5d401d1d04e8c8f9e4a543e4fadcf697b52; awaiting its main publication"
     },
     {
       "id": "T05-E1N",

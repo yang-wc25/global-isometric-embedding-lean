@@ -1,0 +1,26 @@
+{
+  "module": "U1OnlyChecks",
+  "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+  "command": [
+    "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/U1OnlyChecks.olean",
+    "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/ec7446f7885e/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 8.791161060333252,
+  "source_sha256": "14c157c2e4b21feab21003931d07b6644b03673c03d3a8e25a0dd776105d823d",
+  "source_git_blob": "96c395922e1b95ce8fb45b476e40a586c2cc0d15",
+  "source_unchanged": true,
+  "lock_device": 65040,
+  "lock_inode": 934756,
+  "log_bytes": 1680,
+  "log_sha256": "7d0c5bb68f7ae9fd1587403c4596392c11c482bf033c08cbc44b8fc8c8d5dc63",
+  "olean_sha256": "03a9df1d8661df7379933654a41d302d2baa7451701d7ff89b2aa1bea21d4ec1"
+}

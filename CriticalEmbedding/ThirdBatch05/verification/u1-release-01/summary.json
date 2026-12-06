@@ -1,0 +1,93 @@
+[
+  {
+    "module": "U1OnlyChecks",
+    "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+    "command": [
+      "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch05/U1OnlyChecks.olean",
+      "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean"
+    ],
+    "cwd": "/workspace/scratch/ec7446f7885e/repo",
+    "exit_code": 0,
+    "elapsed_seconds": 8.791161060333252,
+    "source_sha256": "14c157c2e4b21feab21003931d07b6644b03673c03d3a8e25a0dd776105d823d",
+    "source_git_blob": "96c395922e1b95ce8fb45b476e40a586c2cc0d15",
+    "source_unchanged": true,
+    "lock_device": 65040,
+    "lock_inode": 934756,
+    "log_bytes": 1680,
+    "log_sha256": "7d0c5bb68f7ae9fd1587403c4596392c11c482bf033c08cbc44b8fc8c8d5dc63",
+    "olean_sha256": "03a9df1d8661df7379933654a41d302d2baa7451701d7ff89b2aa1bea21d4ec1"
+  },
+  {
+    "module": "lake-u1",
+    "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+    "command": [
+      "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+      "--wfail",
+      "build",
+      "+CriticalEmbedding.ThirdBatch05.UniformMarkSeparation",
+      "+CriticalEmbedding.ThirdBatch05.U1OnlyChecks"
+    ],
+    "cwd": "/workspace/scratch/ec7446f7885e/repo",
+    "exit_code": 0,
+    "elapsed_seconds": 4.728060245513916,
+    "source_unchanged": true,
+    "source_sha256": {
+      "CriticalEmbedding/ThirdBatch05/Checks.lean": "e4120758d35809db91f55f0d780126a1f7c769cc6b3428659f521aa648e41046",
+      "CriticalEmbedding/ThirdBatch05/All.lean": "7c00b9f467b787bc178093afb0fad137db049c027b99969566cc460b71147296",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean": "14c157c2e4b21feab21003931d07b6644b03673c03d3a8e25a0dd776105d823d",
+      "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63",
+      "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b",
+      "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86",
+      "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27",
+      "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "log_bytes": 1915,
+    "log_sha256": "35b1f0bee1dab489ce352d380825f6fd8d8370c0d19bf1601be6186da69dee48",
+    "lock_device": 65040,
+    "lock_inode": 934756
+  },
+  {
+    "module": "lake-default",
+    "base_sha": "bad0dc039942362c6f631a15e9348c697ef54f04",
+    "command": [
+      "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+      "build"
+    ],
+    "cwd": "/workspace/scratch/ec7446f7885e/repo",
+    "exit_code": 0,
+    "elapsed_seconds": 10.910758018493652,
+    "source_unchanged": true,
+    "source_sha256": {
+      "CriticalEmbedding/ThirdBatch05/Checks.lean": "e4120758d35809db91f55f0d780126a1f7c769cc6b3428659f521aa648e41046",
+      "CriticalEmbedding/ThirdBatch05/All.lean": "7c00b9f467b787bc178093afb0fad137db049c027b99969566cc460b71147296",
+      "CriticalEmbedding/ThirdBatch05/UniformMarkSeparation.lean": "35e646adcea0fae6ea714948d827be9053dbb6cff9763589f75f853bbced656e",
+      "CriticalEmbedding/ThirdBatch05/U1OnlyChecks.lean": "14c157c2e4b21feab21003931d07b6644b03673c03d3a8e25a0dd776105d823d",
+      "CriticalEmbedding/ThirdBatch05/EquatorialRetraction.lean": "7a4009c0210f9e8b28d6ef32126490500eb4b7427f21ac7f1a7366cdaa59ae63",
+      "CriticalEmbedding/ThirdBatch05/CompactRootExceptions.lean": "8e42b81a32445c6b76cb75a9157e5b70d5585e986106fe1eaa12b213e48ab46b",
+      "CriticalEmbedding/ThirdBatch05/EquatorialHomotopy.lean": "e2f4781565c4827a52bd56c3c80c5de31d427cb686a708637956a51a8a025e86",
+      "CriticalEmbedding/ThirdBatch05/EquatorialNaturality.lean": "b6b9a7a13ed97708c0d03c28f86f106ed9abb0b7a89e1b3e6c706d8c8b2d0d27",
+      "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "log_bytes": 1910,
+    "log_sha256": "d5c57e7792f57cab097446534538dde326fd90921c2abae0efb4881dd79f3e61",
+    "lock_device": 65040,
+    "lock_inode": 934756
+  }
+]
