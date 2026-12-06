@@ -1,0 +1,1094 @@
+{
+  "status": "verified_for_T18_leaf_before_publication",
+  "registration_comment": 7448254876,
+  "registered_at_commit": "d52b9da6b0cb18e1cc7b33037e49c04adf385997",
+  "tree": "cb8ee7723f1fa0f72da4b056b24d83184451ed83",
+  "registered_plan": {
+    "file": "OperatorEvaluationRangePlan.md",
+    "prefix": {
+      "bytes": 13267,
+      "git_blob_sha1": "9bdc3bc36fc62f65b464faec58915ee16920e359",
+      "sha256": "c7c60a5ba6e6791cb2387e1f5959d123eb1090adf7c02368a5d4b9c400be29b9"
+    },
+    "with_registration": {
+      "bytes": 14200,
+      "git_blob_sha1": "b2547a47a12fbc0b2dd86ac59673d058b3f84aec",
+      "sha256": "bfec0d2be7b80ee5b5cf514f7cc3cad81626776c664e9e31b30a6e54807062a5"
+    }
+  },
+  "proof_and_consumer_headers_verbatim": [
+    "theorem range_fderiv_clm_apply_eq_comap {X W V Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup W] [NormedSpace ℝ W]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (A : X → W →L[ℝ] V) (L : X → V →L[ℝ] Z) (x : X) (w : W)\n    (hA : DifferentiableAt ℝ A x) (hL : DifferentiableAt ℝ L x)\n    (hann : ∀ᶠ y in 𝓝 x, (L y).comp (A y) = 0)\n    (hker : (L x).toLinearMap.ker ≤ (A x).toLinearMap.range) :\n    (fderiv ℝ (fun p : X × W ↦ A p.1 p.2) (x, w)).toLinearMap.range =\n      ((fderiv ℝ (fun y : X ↦ L y (A x w)) x).toLinearMap.range).comap (L x).toLinearMap",
+    "example {X W V Z : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup W] [NormedSpace ℝ W]\n    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n    (A : X → W →L[ℝ] V) (L : X → V →L[ℝ] Z) (x : X) (w : W)\n    (hA : DifferentiableAt ℝ A x) (hL : DifferentiableAt ℝ L x)\n    (hann : ∀ᶠ y in 𝓝 x, (L y).comp (A y) = 0)\n    (hker : (L x).toLinearMap.ker ≤ (A x).toLinearMap.range)\n    (hsurj : Function.Surjective (L x)) :\n    Function.Surjective (fderiv ℝ (fun p : X × W ↦ A p.1 p.2) (x, w)) ↔\n      Function.Surjective (fderiv ℝ (fun y : X ↦ L y (A x w)) x)"
+  ],
+  "project_controls_at_registration": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "external_source_comparison": {
+    "globalEmbedding_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "sources_compared_by_pin_to_local_bytes_and_remote_tree_size_sha": 50,
+    "sources_per_package": {
+      "globalEmbedding": 28,
+      "mathlib": 22
+    },
+    "comparison_source": "operator-evaluation-range-remote-source-inventory.json",
+    "upstream_entry": "Round2.GaugeProduct",
+    "native_product_rule_reused": "GlobalEmbedding.Upgrade.fderiv_normal_tangent_constraint"
+  },
+  "independent_verification_inputs": {
+    "CriticalEmbedding/NewBatch10/verify_operator_evaluation_range.py": {
+      "bytes": 18303,
+      "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+      "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "bytes": 5404,
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    },
+    "CriticalEmbedding/NewBatch10/OperatorEvaluationRangePlan.md": {
+      "bytes": 14200,
+      "git_blob_sha1": "b2547a47a12fbc0b2dd86ac59673d058b3f84aec",
+      "sha256": "bfec0d2be7b80ee5b5cf514f7cc3cad81626776c664e9e31b30a6e54807062a5"
+    }
+  },
+  "frozen_success_source_and_control_hashes": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "bytes": 1675,
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean": {
+      "bytes": 3371,
+      "git_blob_sha1": "76a1495af799a79d8f241896d48eaa35924681be",
+      "sha256": "816c68eb76fbcf2d6665b40a869abb3f6ae38cecf9eafe5b0a771de69f906384"
+    },
+    "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.lean": {
+      "bytes": 1634,
+      "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+      "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5"
+    },
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "frozen_pinned_external_entries": {
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean": {
+      "bytes": 2963,
+      "git_blob_sha1": "63c1a3b8d8248f76dfa12b063419cf3553ecf944",
+      "sha256": "931aad426bedc5fc30831f20ac8dca8ddee25ca0d0f08291bb573492b6609080"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean": {
+      "bytes": 2577,
+      "git_blob_sha1": "8c69f49912ae9e200d2a1781f6cd18cb74327ed5",
+      "sha256": "bde61e0e869bbe13a1a6257fc556931b13be26f6bb0be2b9b336fafdca501b48"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean": {
+      "bytes": 3489,
+      "git_blob_sha1": "7aca9a80b7414011b35be504d2779d51920e7469",
+      "sha256": "6aebc36c270ce8ced1994f245e8bd77a58cf8dc2e8aa4e86e092aa27d5798fdc"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean": {
+      "bytes": 900,
+      "git_blob_sha1": "5751d7eba2065f3de595f2baf411cf2e377cb6c0",
+      "sha256": "cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean": {
+      "bytes": 938,
+      "git_blob_sha1": "5ff52d223fee57bc25fa39e8e4c988c37b535468",
+      "sha256": "b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean": {
+      "bytes": 1477,
+      "git_blob_sha1": "67974707230a64d57d6a13178038fae4a0b239b1",
+      "sha256": "0240c850797d0d90bebfe2f94202d674ee07edab2e19f08f6453fd90c0ffd1ce"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean": {
+      "bytes": 1075,
+      "git_blob_sha1": "251d13af5a75789efcd1b60760e27f7af77a43ba",
+      "sha256": "72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean": {
+      "bytes": 4480,
+      "git_blob_sha1": "2c27411d4e86a027f067633ade6d77fca3141117",
+      "sha256": "2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean": {
+      "bytes": 819,
+      "git_blob_sha1": "d379f283d1193030b99aee823248ea74e4c1033b",
+      "sha256": "df3f5250b73edd8c90738e9030a0943dfa4399f847aed31470c18ba550559976"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMapEquality.lean": {
+      "bytes": 1035,
+      "git_blob_sha1": "e2c43dc22eab579493a48c275c63a0590c250ad7",
+      "sha256": "793e9c1461117ba255f2ef73e75c7f4e03d460b0d826dba7915013b1bbc99103"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMap.lean": {
+      "bytes": 1345,
+      "git_blob_sha1": "51143cfccd3b8af147f22031356161d3c24c9b6d",
+      "sha256": "8c24282c9cc0c98bd279c16b7e59e546eaefb1594931a043e6339415044e43cf"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapComposition.lean": {
+      "bytes": 1107,
+      "git_blob_sha1": "44c83480c0cf0fbd64b904f9753137f2a40c4983",
+      "sha256": "f6f059865a4b7c8322023696540cefee8b634edfddcfb6c5deb9130fd5f67801"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.lean": {
+      "bytes": 938,
+      "git_blob_sha1": "836264bd8c493309f5731fcee9dacc415e257795",
+      "sha256": "39b9f77700d696508e96450542e875de2c1a2f9946f57e4cb4623058dbe86f54"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapInverse.lean": {
+      "bytes": 1181,
+      "git_blob_sha1": "cc7b1509e88e084ec5b93ed47c844caf126c2eba",
+      "sha256": "e20921c1c08d848ee0d8b542a14be6da04c918c6c26c007a180d63742a801c37"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean": {
+      "bytes": 1538,
+      "git_blob_sha1": "b9a98378d5abf3422d227201c983f1f3a20fd698",
+      "sha256": "8830e569b1de25056ec7ab30a4b528c7f305261e03711f5f230607e63bd90888"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapLEval.lean": {
+      "bytes": 1205,
+      "git_blob_sha1": "60bd1d6e1c5601da889f052b1a237f336c1b19b7",
+      "sha256": "b336791f5d6498d7203f0c6b086b98947689c707b20162c25f9aec90d94ee17b"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapProduct.lean": {
+      "bytes": 872,
+      "git_blob_sha1": "3631e755e2146797f77770f3de5947ffb18ae32e",
+      "sha256": "afff566c7f00e6750ed343fa15db2f358b97904c431d94910b7bc45a2b77537f"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean": {
+      "bytes": 1376,
+      "git_blob_sha1": "3d7f0cfe1a8c74fab0d539b54f1ea9b1bddcc7cd",
+      "sha256": "4b7597a353b2024e977c519f7a66a52fe2611171f72f471b7368850e6f068688"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean": {
+      "bytes": 2544,
+      "git_blob_sha1": "c203ceac1df0bb4d57468bd8f916d686c0bcdb83",
+      "sha256": "3e9ab8cc33ed559ef4415590d4cb34f56af88ccb4dcce8dc54559b62281d0f5b"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean": {
+      "bytes": 9592,
+      "git_blob_sha1": "574a8bb17026cdc41d86845db9ffc70eaf223bbe",
+      "sha256": "2d0179ad9f9c973f64bff6315a16bd89e49e3543dd042d4e949973708a96bb4c"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean": {
+      "bytes": 2136,
+      "git_blob_sha1": "3a844ea2926edda7c469b5ee85c5a92ccd7648d8",
+      "sha256": "5c7839ec607092176800ce9228610aa8b7cdabbc97adbee921f49794a6a76a32"
+    },
+    ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean": {
+      "bytes": 1907,
+      "git_blob_sha1": "2694488b83478a2f5a1e45a2d72722ba215cb191",
+      "sha256": "7cca6e276202cf735ec0e51c5f202d94ef581a6e4c78e17764c7b84bf3bb9ca0"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Round2/GaugeOrbit.lean": {
+      "bytes": 6378,
+      "git_blob_sha1": "da29a3b397296dd5479db016ce11e96877c310a2",
+      "sha256": "c2d84b10861018d0420b0abec45d5bc2cb4fc99a9a88dad53e2d28bd6710425c"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Round2/GaugeProduct.lean": {
+      "bytes": 6224,
+      "git_blob_sha1": "567216f4e30beb6db13329e18d0c7a59ab14e106",
+      "sha256": "4066d17b2bed5f46b0abd267ca66125258b441d776ab33f011d09ea4e4d02182"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean": {
+      "bytes": 5104,
+      "git_blob_sha1": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurDifferential.lean": {
+      "bytes": 3640,
+      "git_blob_sha1": "7279736f1729b4392afb2bb94b540fcb339db6d4",
+      "sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQSchurRank.lean": {
+      "bytes": 6997,
+      "git_blob_sha1": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+      "sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778"
+    },
+    ".lake/packages/globalEmbedding/src/Upgrade/Upgrade/SupportedCoordinateTransport.lean": {
+      "bytes": 9903,
+      "git_blob_sha1": "d9b0b0ff916cb5d1e144db7294d73f9db4b6dc7c",
+      "sha256": "42f4eb1929f98b4ad9153e4046120bd70bc12b377052244b5d1466173ade7405"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Basic.lean": {
+      "bytes": 12043,
+      "git_blob_sha1": "a29e35fa418ed407be30a3acbf5e7a0b6b98db7d",
+      "sha256": "dad19a6f423207b50e1c28efab2b46c0082a70c337e2e5485d3a095e117cb85a"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Defs.lean": {
+      "bytes": 64696,
+      "git_blob_sha1": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Operations.lean": {
+      "bytes": 48056,
+      "git_blob_sha1": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean": {
+      "bytes": 14333,
+      "git_blob_sha1": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Defs.lean": {
+      "bytes": 10446,
+      "git_blob_sha1": "c479bbd434b4a8c90b5a3ed4e7a451839a748625",
+      "sha256": "27a7410d70541ab4a947cc95c30b16583d1f89fc073ca47e76c978b0b22f13ba"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Adjoint.lean": {
+      "bytes": 48633,
+      "git_blob_sha1": "2995bf49eda5fd6260b55c717ab3b384f665d0e8",
+      "sha256": "e14354dd8e35f68858ca8b264f65b165d7aac56da2f65934b62fc66dd75c0c45"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean": {
+      "bytes": 58210,
+      "git_blob_sha1": "faca794e57c6dbf186f94af4036b58d449d0d0d9",
+      "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean": {
+      "bytes": 19333,
+      "git_blob_sha1": "7c3af8f7d146c991417bc871e7a2abb2c4d27f59",
+      "sha256": "2c15803c58ce78c6bfeeaf93ef99f374f5976efc4022528416fb9a612e63a75b"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/TensorProduct.lean": {
+      "bytes": 43764,
+      "git_blob_sha1": "025ff21969c375412cc29df4d4912ba754186195",
+      "sha256": "dd7bf352b87d28f867c00591c3f3378a05443bb2699eb8b2c39028a3a6968120"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/Quotient.lean": {
+      "bytes": 25282,
+      "git_blob_sha1": "e16c6446ec4b6ba93f9e1c771e9482460fe4f8ab",
+      "sha256": "058b6cd229f889615f0052546c497b59281772ee2c67bf3ecf127004833fe5e6"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean": {
+      "bytes": 25075,
+      "git_blob_sha1": "c395ae01086c6082615ff210dc321f0bfa40cc86",
+      "sha256": "346ea5406bfca9843619b9f683b737a71da605f00204490fbfc2e29fd62ace6f"
+    },
+    ".lake/packages/mathlib/Mathlib/Basic/Real/Basic.lean": {
+      "bytes": 19159,
+      "git_blob_sha1": "0ecdc2aca32e50f6f09fb0566e8346fd951a5319",
+      "sha256": "f15de163c14198d9b60aeb8ac845b4540c198bbb2e80d6153d0dbc8a6c08936f"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/BilinearMap.lean": {
+      "bytes": 30923,
+      "git_blob_sha1": "ceac872c95024e0aa04ab7ca343e74c1631be9ea",
+      "sha256": "1060b32e5dfd1fb4d82685ee9807a10922b9dbfc9c6863e3f2b72fdbb12823b1"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finrank.lean": {
+      "bytes": 6176,
+      "git_blob_sha1": "fd96f2b223c7551d3618da2068b027bd7bc63520",
+      "sha256": "64aee88f08c6b8f5ff078a7d29f197297f04a29ad25ccb877697f2bdef2bd7cb"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean": {
+      "bytes": 19652,
+      "git_blob_sha1": "df7fee03d9459669352f630d7631741e9f96314c",
+      "sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Quotient/Basic.lean": {
+      "bytes": 17624,
+      "git_blob_sha1": "2b78c631dcb6f1fd373a5c9d09eff590cf1d8cdc",
+      "sha256": "34704c016750807775c2dfb0b82f431dddc288382916c7327678b32283493219"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/TensorProduct/Basic.lean": {
+      "bytes": 17427,
+      "git_blob_sha1": "c19497ef6d3e80560630e58a4e6788da55a51ec0",
+      "sha256": "477c908ad7d53928d9101bbbbe4a6d6c7be24922907675fd365463b9afd65b79"
+    },
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Quotient.lean": {
+      "bytes": 2457,
+      "git_blob_sha1": "418cf7dacdef417ae7a6e701c7c5d39b4c9ba2cf",
+      "sha256": "0b83f515ed1c7092f97d68fab1e05245a4d2c6141d2a64a00c386bbc568fc0dd"
+    },
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean": {
+      "bytes": 40074,
+      "git_blob_sha1": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+      "sha256": "4c37eb90287932214ecf2a1efe28f1ddb8943147e071ceeb1490334b18bf367b"
+    },
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Prod.lean": {
+      "bytes": 26720,
+      "git_blob_sha1": "ca6c9ca11a73874b92fc7b30708b6af1fafb3c61",
+      "sha256": "e7ecc434dce627691c5d2d757d9719cef9b784407e0559382c56d1ccf3d24375"
+    },
+    ".lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Range.lean": {
+      "bytes": 20356,
+      "git_blob_sha1": "68da160ea35f390e4fed6b75165cc7cb048f752a",
+      "sha256": "d102207e038856c8ec73e3c9df02a9bcfdee2d1499fbaa169fac3916036260a7"
+    },
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Span/Basic.lean": {
+      "bytes": 41079,
+      "git_blob_sha1": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+      "sha256": "fa19daee6f4397fff5f4cd846dd494c1a313064da5323e8e0a24f271095e2478"
+    }
+  },
+  "between_round_changes": {
+    "input_hashes": [
+      "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean"
+    ],
+    "verification_implementation_hashes": [],
+    "pinned_external_entries": []
+  },
+  "proof_diff": [
+    "--- ",
+    "+++ ",
+    "@@ -26,8 +26,11 @@",
+    "   let DG := fderiv ℝ (fun p : X × W ↦ A p.1 p.2) (x, w)",
+    "   let DS := fderiv ℝ (fun y : X ↦ L y (A x w)) x",
+    "   have hG (h : X) (k : W) : DG (h, k) = A x k + (fderiv ℝ A x h) w := by",
+    "-    have hg := (hA.hasFDerivAt.comp (x, w) hasFDerivAt_fst).clm_apply",
+    "-      (hasFDerivAt_snd (𝕜 := ℝ) (p := (x, w)))",
+    "+    have hfirst : HasFDerivAt (fun p : X × W ↦ A p.1)",
+    "+        ((fderiv ℝ A x).comp (ContinuousLinearMap.fst ℝ X W)) (x, w) :=",
+    "+      HasFDerivAt.comp (f := @Prod.fst X W) (g := A) (x, w) hA.hasFDerivAt",
+    "+        (hasFDerivAt_fst (𝕜 := ℝ) (p := (x, w)))",
+    "+    have hg := hfirst.clm_apply (hasFDerivAt_snd (𝕜 := ℝ) (p := (x, w)))",
+    "     exact DFunLike.congr_fun hg.fderiv (h, k)",
+    "   have hS (h : X) : DS h = (fderiv ℝ L x h) (A x w) := by",
+    "     have hs := hL.hasFDerivAt.clm_apply (hasFDerivAt_const (A x w) x)"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "result": "failed",
+      "queued_at": "2026-12-06T00:22:19.502617+00:00",
+      "lock_acquired_at": "2026-12-06T00:22:19.505926+00:00",
+      "finished_at": "2026-12-06T00:23:18.788551+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Round2.GaugeProduct",
+            "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+            "Mathlib.Analysis.Calculus.FDeriv.Prod",
+            "Mathlib.Algebra.Module.Submodule.Range",
+            "Mathlib.LinearAlgebra.Span.Basic"
+          ],
+          "started_at": "2026-12-06T00:22:19.509751+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-06T00:23:12.432515+00:00",
+          "seconds": 52.922764,
+          "lake_jobs": 2838,
+          "warnings": 40,
+          "warning_event": {
+            "Replayed": 13,
+            "Built": 27
+          },
+          "warnings_by_source": {
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean": 3,
+            "src/Upgrade/Upgrade/RankQSchur.lean": 12,
+            "src/Upgrade/Upgrade/RankQSchurRank.lean": 3,
+            "src/Upgrade/Upgrade/RankQSchurDifferential.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean": 3,
+            "src/Upgrade/Upgrade/SupportedCoordinateTransport.lean": 1,
+            "src/Upgrade/Round2/GaugeOrbit.lean": 2,
+            "src/Upgrade/Round2/GaugeProduct.lean": 5
+          },
+          "warnings_by_diagnostic": {
+            "module_system_import": 24,
+            "unused_section_variables": 11,
+            "deprecated_name": 1,
+            "unused_simp_argument": 4
+          },
+          "new_producer_import_warnings": [],
+          "native": [
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_postcomp_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.symmetricSquareLinearMap_mem_image_support",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_of_source_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_source_coordinates_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_equation_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_coincidence_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_annihilates_target_orbit",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.rankQSchur_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supportedEquation_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_normal_tangent_constraint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_incidence_gauge_cancellation",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.norm_incidence_derivative_without_gauge_bound",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [],
+          "modules_actually_built": [
+            "Upgrade.RankQSchur",
+            "Upgrade.RankQSchurRank",
+            "Upgrade.RankQSchurDifferential",
+            "GlobalEmbedding.Paper.SupportedLocusLocalEquations",
+            "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+            "GlobalEmbedding.Paper.SymmetricSquareLinearMapEquality",
+            "Upgrade.SupportedCoordinateTransport",
+            "Round2.GaugeOrbit",
+            "Round2.GaugeProduct"
+          ]
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/OperatorEvaluationRange.olean",
+            "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean"
+          ],
+          "started_at": "2026-12-06T00:23:12.444477+00:00",
+          "log": "OperatorEvaluationRange-strict.log",
+          "exit_code": 1,
+          "finished_at": "2026-12-06T00:23:18.786153+00:00",
+          "seconds": 6.341676,
+          "lake_jobs": null,
+          "warnings": 0,
+          "warning_event": {},
+          "warnings_by_source": {},
+          "warnings_by_diagnostic": {},
+          "new_producer_import_warnings": [],
+          "native": [
+            {
+              "name": "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap",
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [
+            "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean:29:15: error: Application type mismatch: The argument"
+          ],
+          "modules_actually_built": []
+        }
+      ],
+      "recomputed_input_counts": {
+        "input_hashes": 7,
+        "verification_implementation_hashes": 3,
+        "pinned_external_entries": 50
+      },
+      "raw_files": {
+        "OperatorEvaluationRange-strict.log": {
+          "bytes": 724,
+          "git_blob_sha1": "eeccf0e8237c453c8b8c6f17f2ddd6c74c92af90",
+          "sha256": "21ed40549968aab386ea44d08cdc664173bdc4d813c97a6025ad71c8dc88b19d"
+        },
+        "OperatorEvaluationRange.lean.txt": {
+          "bytes": 3153,
+          "git_blob_sha1": "d4ce07436535b5931c023749f4dae28742453620",
+          "sha256": "488bc0336678ce22056e1e9daf067a236125cbe2636f52c2696350d8d26b2ced"
+        },
+        "OperatorEvaluationRangeChecks.lean.txt": {
+          "bytes": 1634,
+          "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+          "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5"
+        },
+        "published-dependencies.log": {
+          "bytes": 15846,
+          "git_blob_sha1": "edd8f9f70b7f68b2cda82be4f2ed5c1516dce3cd",
+          "sha256": "470d3eafa1a3f7db4a1d64e8d523d4a5e19a44868a1527af9a2946519187e2f6"
+        },
+        "receipt.json": {
+          "bytes": 16984,
+          "git_blob_sha1": "c296e3a6d7a5ebe13381dc7c3b9bdc4e5bba5f84",
+          "sha256": "07448cd24671429e2930474d54b8c34d7c50cf2c00e4412baf90eef3194c0491"
+        },
+        "runner.py.txt": {
+          "bytes": 18303,
+          "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+          "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451"
+        }
+      },
+      "receipt": "verification/operator-evaluation-range-2026-12-06/round-1/receipt.json"
+    },
+    {
+      "round": 2,
+      "result": "verified",
+      "queued_at": "2026-12-06T00:25:22.497432+00:00",
+      "lock_acquired_at": "2026-12-06T00:27:32.198320+00:00",
+      "finished_at": "2026-12-06T00:29:06.177787+00:00",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Round2.GaugeProduct",
+            "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+            "Mathlib.Analysis.Calculus.FDeriv.Prod",
+            "Mathlib.Algebra.Module.Submodule.Range",
+            "Mathlib.LinearAlgebra.Span.Basic"
+          ],
+          "started_at": "2026-12-06T00:27:32.219139+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-06T00:27:38.535780+00:00",
+          "seconds": 6.316641,
+          "lake_jobs": 2838,
+          "warnings": 40,
+          "warning_event": {
+            "Replayed": 40
+          },
+          "warnings_by_source": {
+            "src/Upgrade/Upgrade/RankQSchur.lean": 12,
+            "src/Upgrade/Upgrade/RankQSchurDifferential.lean": 1,
+            "src/Upgrade/Upgrade/RankQSchurRank.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean": 3,
+            "src/Upgrade/Upgrade/SupportedCoordinateTransport.lean": 1,
+            "src/Upgrade/Round2/GaugeOrbit.lean": 2,
+            "src/Upgrade/Round2/GaugeProduct.lean": 5
+          },
+          "warnings_by_diagnostic": {
+            "module_system_import": 24,
+            "unused_section_variables": 11,
+            "deprecated_name": 1,
+            "unused_simp_argument": 4
+          },
+          "new_producer_import_warnings": [],
+          "native": [
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_postcomp_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.symmetricSquareLinearMap_mem_image_support",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_of_source_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_source_coordinates_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_equation_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_coincidence_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_annihilates_target_orbit",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.rankQSchur_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supportedEquation_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_normal_tangent_constraint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_incidence_gauge_cancellation",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.norm_incidence_derivative_without_gauge_bound",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [],
+          "modules_actually_built": []
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/OperatorEvaluationRange.olean",
+            "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean"
+          ],
+          "started_at": "2026-12-06T00:27:38.539947+00:00",
+          "log": "OperatorEvaluationRange-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-06T00:28:04.522967+00:00",
+          "seconds": 25.98302,
+          "lake_jobs": null,
+          "warnings": 0,
+          "warning_event": {},
+          "warnings_by_source": {},
+          "warnings_by_diagnostic": {},
+          "new_producer_import_warnings": [],
+          "native": [
+            {
+              "name": "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [],
+          "modules_actually_built": []
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.olean",
+            "CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.lean"
+          ],
+          "started_at": "2026-12-06T00:28:04.550657+00:00",
+          "log": "OperatorEvaluationRangeChecks-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-06T00:28:24.465610+00:00",
+          "seconds": 19.914953,
+          "lake_jobs": null,
+          "warnings": 0,
+          "warning_event": {},
+          "warnings_by_source": {},
+          "warnings_by_diagnostic": {},
+          "new_producer_import_warnings": [],
+          "native": [
+            {
+              "name": "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [],
+          "modules_actually_built": []
+        },
+        {
+          "command": [
+            "lake",
+            "build",
+            "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks",
+            "CriticalEmbedding"
+          ],
+          "started_at": "2026-12-06T00:28:24.479441+00:00",
+          "log": "lake-build.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-06T00:29:06.149902+00:00",
+          "seconds": 41.670461,
+          "lake_jobs": 2893,
+          "warnings": 51,
+          "warning_event": {
+            "Replayed": 47,
+            "Built": 4
+          },
+          "warnings_by_source": {
+            "src/Upgrade/Upgrade/RankQSchur.lean": 12,
+            "src/Upgrade/Upgrade/RankQSchurDifferential.lean": 1,
+            "src/Upgrade/Upgrade/RankQSchurRank.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean": 3,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean": 2,
+            "src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean": 1,
+            "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean": 3,
+            "src/Upgrade/Upgrade/SupportedCoordinateTransport.lean": 1,
+            "src/Upgrade/Round2/GaugeOrbit.lean": 2,
+            "src/Upgrade/Round2/GaugeProduct.lean": 5,
+            "CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean": 4,
+            "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean": 5,
+            "CriticalEmbedding/Foundations/Target.lean": 2
+          },
+          "warnings_by_diagnostic": {
+            "module_system_import": 35,
+            "unused_section_variables": 11,
+            "deprecated_name": 1,
+            "unused_simp_argument": 4
+          },
+          "new_producer_import_warnings": [
+            "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+            "Mathlib.Analysis.Calculus.FDeriv.Prod",
+            "Mathlib.Algebra.Module.Submodule.Range",
+            "Mathlib.LinearAlgebra.Span.Basic"
+          ],
+          "native": [
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_postcomp_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.symmetricSquareLinearMap_mem_image_support",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_of_source_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.hasSupportedKernel_source_coordinates_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_equation_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supported_coincidence_zero_iff_original_coordinates",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_annihilates_target_orbit",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.rankQSchur_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.supportedEquation_fderiv_target_orbit_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_normal_tangent_constraint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.fderiv_incidence_gauge_cancellation",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "GlobalEmbedding.Upgrade.norm_incidence_derivative_without_gauge_bound",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "errors": [],
+          "modules_actually_built": [
+            "CriticalEmbedding.NewBatch10.OperatorEvaluationRange",
+            "CriticalEmbedding.NewBatch10.OperatorEvaluationRangeChecks"
+          ]
+        }
+      ],
+      "recomputed_input_counts": {
+        "input_hashes": 7,
+        "verification_implementation_hashes": 3,
+        "pinned_external_entries": 50
+      },
+      "raw_files": {
+        "OperatorEvaluationRange-strict.log": {
+          "bytes": 343,
+          "git_blob_sha1": "1b90f003ffc97ce3545f7f7c5edaab7e0b09d85b",
+          "sha256": "fc67d2f8739ee596b6915394338d0c2105e8409417bfbe61ce7dc5b7f359d025"
+        },
+        "OperatorEvaluationRange.lean.txt": {
+          "bytes": 3371,
+          "git_blob_sha1": "76a1495af799a79d8f241896d48eaa35924681be",
+          "sha256": "816c68eb76fbcf2d6665b40a869abb3f6ae38cecf9eafe5b0a771de69f906384"
+        },
+        "OperatorEvaluationRangeChecks-strict.log": {
+          "bytes": 1126,
+          "git_blob_sha1": "0f97da569fb99ceb32a21d092566d0391627c497",
+          "sha256": "a05607f5977927df4db23e8306cf374dd5c5bc487463fdb9ea57a5b4589ffeca"
+        },
+        "OperatorEvaluationRangeChecks.lean.txt": {
+          "bytes": 1634,
+          "git_blob_sha1": "3bd858b2b958eeb99d97ff2f070f643ac480c26a",
+          "sha256": "c134d3ec9b2b4d9cc6356e3cbc8cc42c462a92abb3290c42362bb8ee9883c2f5"
+        },
+        "lake-build.log": {
+          "bytes": 19744,
+          "git_blob_sha1": "88732793942ea9bafe15cfc6dc686f2a36a300e2",
+          "sha256": "0670d723c50a90b1298389d4fc3ade25dddd81ef6497fca52404739cb49270cf"
+        },
+        "published-dependencies.log": {
+          "bytes": 15658,
+          "git_blob_sha1": "0f25e7df5358c659afb8c7a25c208e97adc7c196",
+          "sha256": "3bb1883c8b5bc83f1da5797c25c66e5599b26fee4c27c12eb27f36b6468ac0d3"
+        },
+        "receipt.json": {
+          "bytes": 18355,
+          "git_blob_sha1": "7632c7c0d5cd327c305fa05f62eda86dc828bcf6",
+          "sha256": "6716a57b1f3289b23d7377f256146226812f6e4f9076e409baaaf514b529824d"
+        },
+        "runner.py.txt": {
+          "bytes": 18303,
+          "git_blob_sha1": "57e0d609c68180b5f87d62b28bc5ad701d94f695",
+          "sha256": "c52ed1adfd44a807afc962b5f159322621c475dff4ca2c57f88b46d040435451"
+        }
+      },
+      "receipt": "verification/operator-evaluation-range-2026-12-06/round-2/receipt.json"
+    }
+  ],
+  "success_native_full_type": "@CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap : ∀ {X : Type u_1} {W : Type u_2} {V : Type u_3}\n  {Z : Type u_4} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W]\n  [inst_3 : NormedSpace ℝ W] [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [inst_6 : NormedAddCommGroup Z]\n  [inst_7 : NormedSpace ℝ Z] (A : X → W →L[ℝ] V) (L : X → V →L[ℝ] Z) (x : X) (w : W),\n  DifferentiableAt ℝ A x →\n    DifferentiableAt ℝ L x →\n      (∀ᶠ (y : X) in 𝓝 x, L y ∘SL A y = 0) →\n        (↑(L x)).ker ≤ (↑(A x)).range →\n          (↑(fderiv ℝ (fun p => (A p.1) p.2) (x, w))).range =\n            Submodule.comap (↑(L x)) (↑(fderiv ℝ (fun y => (L y) ((A x) w)) x)).range",
+  "native_complete_type_lines": 10,
+  "structural_instances": 8,
+  "named_targets": [
+    "CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap"
+  ],
+  "anonymous_example": "Function.Surjective (L x) implies equivalence of surjectivity of the two actual derivatives.",
+  "mathematics": "The producer compares algebraic ranges for the evaluation (y,u) ↦ A_y u and the frozen-vector section y ↦ L_y(A_x w), using germ annihilation and kernel coverage. Surjectivity of L_x is only needed by the anonymous consumer.",
+  "counts": {
+    "published_before_T18": 97,
+    "prospective_on_T18_publication": 98,
+    "theorems_after_publication_including_4_named_checks": 81,
+    "definitions": 17,
+    "most_recent_joint_native_scope": 96
+  },
+  "scope_limit": "Original Reference retains geometric constructions and Sard arguments. The prescribed-metric Theorem 1 is open."
+}

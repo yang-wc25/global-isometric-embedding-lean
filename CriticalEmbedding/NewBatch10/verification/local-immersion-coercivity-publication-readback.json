@@ -1,0 +1,306 @@
+{
+  "stage": "actual_publication_readback",
+  "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "force": false,
+  "expected_sha": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "commit": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "tree": "6aff174df181712ac1d21c6d31d048e0dbe6e51d",
+  "actual_commit": {
+    "sha": "9751ff9398a77ec7823f7a10d1e911391458afae",
+    "node_id": "C_kwDOWG6pJNoAKDk3NTFmZjkzOThhNzdlYzc4MjNmN2ExMGQxZTkxMTM5MTQ1OGFmYWU",
+    "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/9751ff9398a77ec7823f7a10d1e911391458afae",
+    "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/9751ff9398a77ec7823f7a10d1e911391458afae",
+    "author": {
+      "name": "yang-wc25",
+      "email": "yang-wen-chang@qq.com",
+      "date": "2026-12-06T00:10:39Z"
+    },
+    "committer": {
+      "name": "yang-wc25",
+      "email": "yang-wen-chang@qq.com",
+      "date": "2026-12-06T00:10:39Z"
+    },
+    "tree": {
+      "sha": "6aff174df181712ac1d21c6d31d048e0dbe6e51d",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/6aff174df181712ac1d21c6d31d048e0dbe6e51d"
+    },
+    "message": "B10: prove a positive local chord and endpoint derivative pairing\n\nFor a C1 map with an injective center derivative, derive one positive quadratic bound on a common neighborhood using the actual derivative at each second endpoint. The source is finite dimensional; the inner-product target need not be complete or finite dimensional. A separate anonymous consumer excludes actual normal chords between distinct points in that neighborhood.\n\nReuse the pinned strict derivative and injective lower-bound APIs. Preserve the pre-registration signatures, four successful compiler gates, native standard-only axiom reports, complete type, source snapshots and independent audit. Distinguish the new observer import warning from seven replayed dependency warnings. Archive T16's full publication readback and document the existing upstream diagonal-separation interfaces.\n\nOnly NewBatch10 paths change. Reference retains manifold and push-off assembly; the unconditional prescribed-metric Theorem 1 remains open.",
+    "parents": [
+      {
+        "sha": "840273db0a38a5a8555462d01ed97ef893b70495",
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/840273db0a38a5a8555462d01ed97ef893b70495",
+        "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/840273db0a38a5a8555462d01ed97ef893b70495"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "ref_update": {
+    "success": true
+  },
+  "readback_time": "2026-12-06 00:11:04 UTC",
+  "observed_head": "9751ff9398a77ec7823f7a10d1e911391458afae",
+  "packet": {
+    "bytes": 1016146,
+    "unicode_codepoints": 1003836,
+    "sha256": "8f50207d1275648adcf11ee4bb9a3d45533b26f4c33083f09b04d7c3b6ad8ed1",
+    "files": 26,
+    "distinct_blobs": 23,
+    "content_bytes": 941841
+  },
+  "tree_counts": {
+    "parentBlobs": 10271,
+    "childBlobs": 10295,
+    "changed": 26,
+    "added": 24,
+    "modified": 2,
+    "deleted": 0
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "bytes": 21107,
+      "git_blob_sha1": "a26d3af4f2b89d40821b5a31585463ec38fdaa70",
+      "sha256": "480250f4c16cbf77cf810fb4d3215dcadf34c5f7860006e3765c41f00ea01756",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "bytes": 31480,
+      "git_blob_sha1": "c2d9eb54b0fdacdca632da1b92725c84f9d43404",
+      "sha256": "c00ba5557ebeead42b1b8c0d6b821f12e2e142e14a90256d272cf242af1ce33a",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean",
+      "bytes": 3842,
+      "git_blob_sha1": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "sha256": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityAudit.md",
+      "bytes": 4497,
+      "git_blob_sha1": "f8fcaaa704b327384ccfefa3983bb8ef09435034",
+      "sha256": "e3244b33d5de9a34e801bafa9a75d1a6c15f09dc56481811a6335af684f91e6c",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityChecks.lean",
+      "bytes": 1412,
+      "git_blob_sha1": "acec152c5ba4108f40d085863691974a83a88efb",
+      "sha256": "9f8d64c0862ad778d57f7b7c29acab19371e6cff9a92c0c09388b91bc88c6c21",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityPlan.md",
+      "bytes": 11402,
+      "git_blob_sha1": "16c5a736cf8f8b9941f6271ee65e34d3b3e8231b",
+      "sha256": "6ccfe7e6015fa4302f256c50d85b79da15eca2d373dced0cc47a1c349e025f0e",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalImmersionCoercivityRelease.md",
+      "bytes": 8189,
+      "git_blob_sha1": "0f218f64bb2c5ae4c75dbf30911c32d23d6f1a6c",
+      "sha256": "5f8b55876df175216925524c4446c5888f8c307b870548ca1b46e99fd283891b",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/LocalNormalChordReuse.md",
+      "bytes": 12926,
+      "git_blob_sha1": "f477614c5bde7a74784f0d5190848117fa309b81",
+      "sha256": "9ab7485a29d75d7cfa3fd4c3446bcbc29728ddb881966b8de2e121f6bbf9b923",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity-strict.log",
+      "bytes": 351,
+      "git_blob_sha1": "731c7cd94786275347e48d88262e3a593d09e2d2",
+      "sha256": "518f4f3ab459b27cd8a762b407fd694f1d03ab50bb5f9784cfad591c981ad7bd",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivity.lean.txt",
+      "bytes": 3842,
+      "git_blob_sha1": "65f72476ddbd37e08817ea56ee6c7a6e7000b873",
+      "sha256": "96159a1b4aea144d5891f7ffe3a77a0794c6fc8164201713998a62ddeb14b6a4",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks-strict.log",
+      "bytes": 860,
+      "git_blob_sha1": "09562a01abe1b0264b459579d77272f3278480f5",
+      "sha256": "9f3d8ac698a36fbaa9c788a9222e8b1fd9c64f34e3922cf45905e41a6569c2f7",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/LocalImmersionCoercivityChecks.lean.txt",
+      "bytes": 1412,
+      "git_blob_sha1": "acec152c5ba4108f40d085863691974a83a88efb",
+      "sha256": "9f8d64c0862ad778d57f7b7c29acab19371e6cff9a92c0c09388b91bc88c6c21",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/lake-build.log",
+      "bytes": 3380,
+      "git_blob_sha1": "6a02ff80e958a574aaceea5056488a7f588d65ff",
+      "sha256": "2f66d61d7274eae00504051ef2f7b5fbfa4bfd3b99883c06851fd15b7083deb1",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/published-dependencies.log",
+      "bytes": 359,
+      "git_blob_sha1": "abfd372f232a43e2209f47a0f40e1ffe0cbcb3a0",
+      "sha256": "2ef7d3e349b0956aa6b62db235193a85d35fe9c6c0ea5464df0b601f5d06a4f5",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/receipt.json",
+      "bytes": 7948,
+      "git_blob_sha1": "8e7b9eae294582fb816bcca7940842e0dedf0817",
+      "sha256": "020793afe8aa917a0da1661ad0821d04fc43d604922a568a9b54c8ced6e0b89f",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-2026-12-05/round-1/runner.py.txt",
+      "bytes": 12516,
+      "git_blob_sha1": "26a40e39067852a04a9de2bc5fb79293653c4940",
+      "sha256": "1cc725ef2c0678ec800aa2d73cdf7b4d65cb258f8fc68c1428ef8258bf9afb7a",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-audit.json",
+      "bytes": 16527,
+      "git_blob_sha1": "caf8763c447e288c2101c2cce6a58658d33ca42c",
+      "sha256": "a1d0217a82d2638aa9afc83b9fbfd571032d413681be98692fda6e1e009da424",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1-before-registration.json",
+      "bytes": 22523,
+      "git_blob_sha1": "470d04f434d46be66b300a07d83e3319e31d76a2",
+      "sha256": "91159bce64ee846570e8a2941f30d07cfa039c3bfc90bc8f60f4f43501cf4b62",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-phase1.json",
+      "bytes": 23228,
+      "git_blob_sha1": "cb98fb623045767db299b864296f9322e5bd0560",
+      "sha256": "3168b39e26f0b870b7256737d01c620c1eb0bc36f2b854a16820b48267b5984e",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-publication-preparation.json",
+      "bytes": 62396,
+      "git_blob_sha1": "2be983b51faa443a53ed62fff9b3623fb45a310b",
+      "sha256": "4ddbe56a56c52e8279cfab823adedf757f4d4adadc0087f9404633d909152abc",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-immersion-coercivity-registration.json",
+      "bytes": 4562,
+      "git_blob_sha1": "86957a4816efb63d80759b767ec184146279f345",
+      "sha256": "897b7d1293c9afb0240170802af70f7d85ed087577fb00a850d0eb217b547a20",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7243.json",
+      "bytes": 303567,
+      "git_blob_sha1": "99de1684b32db95136ac4be781f16447370b5385",
+      "sha256": "ade7d6f6b63fcd2a9464650ec896e28f673973619bd8ad0902390f88544796b8",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-840273db-t17.json",
+      "bytes": 308965,
+      "git_blob_sha1": "c4c41721a9aeef029d335fda3ceb8c38be61e617",
+      "sha256": "179af1c009e74460a657f2e2aac2c2c09866e48632324bb21d01b8ed9dae4c6e",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-packet-audit.json",
+      "bytes": 13869,
+      "git_blob_sha1": "f2c3c5d3dd2689b45945fe515f6b99b7147af2a2",
+      "sha256": "f49871622f3b62ceeadf44e92504ab0e2cefde214db5f5e738b7b23c336ca2c9",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-publication-readback.json",
+      "bytes": 48165,
+      "git_blob_sha1": "c0d239b0e0deea115509719356da0c67e8452b20",
+      "sha256": "8d84c5ad29dacde4efaafbc6ebf04ae972d13397819e816914707ba99d70eb64",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_local_immersion_coercivity.py",
+      "bytes": 12516,
+      "git_blob_sha1": "26a40e39067852a04a9de2bc5fb79293653c4940",
+      "sha256": "1cc725ef2c0678ec800aa2d73cdf7b4d65cb258f8fc68c1428ef8258bf9afb7a",
+      "full_content_equal": true
+    }
+  ],
+  "publication_context": {
+    "expected_sha": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "base_tree_sha": "9709a69441cfc93cc2309bd7b69f85f8ab524293",
+    "comments": 505,
+    "last_comment": 7448073143,
+    "foreign_delta": 166,
+    "foreign_sources_verified": 2114
+  },
+  "pre_git_claims": {
+    "total": 506,
+    "last_id": 7448117500,
+    "additional_comments_after_packet_freeze": [
+      {
+        "id": 7448117500,
+        "body": "【新增 B05 UT36 先图单叶认领｜两个真实拉回丛的 Hom 与原材料 Hom 坐标】\n\nfresh main 840273db0a38a5a8555462d01ed97ef893b70495/tree 9709a69441cfc93cc2309bd7b69f85f8ab524293，Issue 按ID全文续读505条至7448073143。sync49/50实际完成，B03 CP24/25的82个foreign文件按已发Gitblob匹配，无本窗/根协议/依赖pin改变。认领范围仍唯一 CriticalEmbedding/NewBatch05/；与B03 CP26、B01 AH38、B09 FB/TO、B10 T17及原Stress实际量化常数叶互补。候选 PullbackHomAtlas.lean 在本地和完整固定main树均absent，零该源/编译。\n\n完整 PULLBACK_HOM_ATLAS_PLAN.md SHA dd08486b9cfd6488453d464dc2230a6fbdd72b8ac5bbd6c1bd4fde84a4451ed0（13870B）已经root和原3直属同版完整审查。只新增公名 contMDiff_pullback_bundleHom_iff_material_lift；直接import已发布UT11 PullbackKernelAtlas。完整上下文和头如下：\n\n```lean\nnoncomputable section\n\nopen Bundle Manifold\nopen scoped ContDiff Topology\n\nnamespace CriticalEmbedding.NewBatch05\n\nvariable {EM HM M EX HX X EY HY Y : Type*}\n  [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]\n  [TopologicalSpace M] [ChartedSpace HM M] {IM : ModelWithCorners ℝ EM HM}\n  [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]\n  [TopologicalSpace X] [ChartedSpace HX X] {IX : ModelWithCorners ℝ EX HX}\n  [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]\n  [TopologicalSpace Y] [ChartedSpace HY Y]\n  {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n  [NormedAddCommGroup G] [NormedSpace ℝ G] {V E : M → Type*}\n  [∀ m, AddCommGroup (V m)] [∀ m, Module ℝ (V m)] [∀ m, TopologicalSpace (V m)]\n  [∀ m, AddCommGroup (E m)] [∀ m, Module ℝ (E m)] [∀ m, TopologicalSpace (E m)]\n  [∀ m, IsTopologicalAddGroup (E m)] [∀ m, ContinuousSMul ℝ (E m)]\n  [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]\n  [TopologicalSpace (TotalSpace G E)] [FiberBundle G E] [VectorBundle ℝ G E]\n\nprivate local instance homAtlasPullGroup {D : M → Type*} [∀ m, AddCommGroup (D m)]\n    (u : X → M) (x : X) : AddCommGroup ((u *ᵖ D) x) :=\n  inferInstanceAs (AddCommGroup (D (u x)))\n\nprivate local instance homAtlasPullTargetAdd (u : X → M) (x : X) :\n    IsTopologicalAddGroup ((u *ᵖ E) x) :=\n  inferInstanceAs (IsTopologicalAddGroup (E (u x)))\n\nprivate local instance homAtlasPullTargetSMul (u : X → M) (x : X) :\n    ContinuousSMul ℝ ((u *ᵖ E) x) :=\n  inferInstanceAs (ContinuousSMul ℝ (E (u x)))\n\nvariable (J : ModelWithCorners ℝ EY HY) (p : ContMDiffMap IX IM X M ∞)\n  (k : Y → X) (L : (y : Y) → V (p (k y)) →L[ℝ] E (p (k y)))\n\nlocal notation \"PV\" => (p : X → M) *ᵖ V\nlocal notation \"PE\" => (p : X → M) *ᵖ E\nlocal notation \"FG\" => F →L[ℝ] G\n\nprivate local instance homAtlasSrcFiber : FiberBundle F PV :=\n  FiberBundle.pullback (B' := X) (F := F) (E := V) p\nprivate local instance homAtlasSrcVector : VectorBundle ℝ F PV :=\n  VectorBundle.pullback (B' := X) (𝕜 := ℝ) (F := F) (E := V) p\nprivate local instance homAtlasTgtFiber : FiberBundle G PE :=\n  FiberBundle.pullback (B' := X) (F := G) (E := E) p\nprivate local instance homAtlasTgtVector : VectorBundle ℝ G PE :=\n  VectorBundle.pullback (B' := X) (𝕜 := ℝ) (F := G) (E := E) p\n\ntheorem contMDiff_pullback_bundleHom_iff_material_lift :\n    ContMDiff J (IX.prod 𝓘(ℝ, FG)) ∞\n      (fun y => TotalSpace.mk' FG (E := fun x => PV x →L[ℝ] PE x) (k y) (L y)) ↔\n      ContMDiff J IX ∞ k ∧\n        ContMDiff J (IM.prod 𝓘(ℝ, FG)) ∞\n          (fun y => TotalSpace.mk' FG (E := fun m => V m →L[ℝ] E m) (p (k y)) (L y))\n\nend CriticalEmbedding.NewBatch05\n```\n\n依赖DAG先固定：原Mathlib两个pullback atlas及contMDiffAt_hom_bundle → 同一y的源/靶原chart同时membership → 两端inCoordinates_eq展开、pullback.symm_apply及rfl得到任意L(y)的精确坐标恒等 → 用p和k连续把恒等提升eventuallyEq → 正向导出k∞并传回material坐标，反向同序传回pullback坐标。UT11随后按需把同一右侧转成一个p*Hom，不增第二公开wrapper。原Phase1.contMDiff_pullback_bundle_row的双端公式可复用计算，但它要求B(p y)，不能替代任意依角L(y)。UT25 over-identity evaluation逆向亦不能直接闭合此带p基变的目标。\n\n双方均允许非平凡；实际残余E秩n−1，仅TM⊕E稳定平凡，绝不添加E全局frame。完整头保留同一bundled p与原target连续加法/标量假设，无有限维/完备/compact/Nonempty/额外IsManifold/metric条件；k平滑是正向输出，L可依所有参数。后继同material base两角A=T∘P才能在同Hom相减，不能对不同ker域上的T直接相减。物理原论文metric固定于x，更一般角依赖query metric须cross-reading，均不冒称本atlas桥已构造实际R或M/δ。\n\n原reuse_bridge实施此唯一producer及fresh完整头/有角参数独立import，原proof先审第十二个材料度量consumer，原audit独核本桥与实际native；每次失败源码/raw/receipt保留。root唯一GitHub写入、shared单外锁、最新main expected_sha+force=false统一发布/完整读回。无新队/孙代理/分支/强推/定时或自动唤醒。\n\n进度：第十已发72434fcd…并82文件全文/Gitblob、540目录树、5下载源后exact12实际4152jobs/9.549255354s/0。第十一新3源/3查询已strict0，两个正式预建已实际0（所有55s timeout均保留，唯登记90s尝试）；exact13合龙刚实际4156jobs/74.042042807s/0，raw6256e975a07100d514faa282831954170773f7be556ded8387ea72c5b47fc5bc；64scope全部before/after/current相同，另UT35只在65原始inventory中不混入本批。UT35 strict生产和独立import均0，仅标准三公理。Theorem1仍开放，继续执行。\n"
+      }
+    ],
+    "conflict": false
+  },
+  "independent_packet_audit": {
+    "file": "verification/local-immersion-coercivity-packet-audit.json",
+    "bytes": 12479,
+    "git_blob_sha1": "b9c219bc7d478cf98a9bfabf7ebb419a064c6850",
+    "sha256": "e276a424024d3427346f81e3a9bbc2687e2b7036ff477a17bfb25e66dc1b0be6"
+  },
+  "independent_actual_remote_readback": {
+    "status": "verified",
+    "actual_commit": "9751ff9398a77ec7823f7a10d1e911391458afae",
+    "unique_parent": "840273db0a38a5a8555462d01ed97ef893b70495",
+    "tree": "6aff174df181712ac1d21c6d31d048e0dbe6e51d",
+    "complete_trees_nontruncated": true,
+    "parent_blob_count": 10271,
+    "child_blob_count": 10295,
+    "changed_files": 26,
+    "added": 24,
+    "modified": 2,
+    "deleted": 0,
+    "remote_distinct_blobs_downloaded": 23,
+    "full_file_payloads_matched": 26,
+    "content_bytes": 941841,
+    "full_utf8_git_blob_and_sha256_match": true
+  },
+  "scope": {
+    "published_public_names": 97,
+    "theorems": 80,
+    "definitions": 17,
+    "historical_named_checks_in_theorems": 4,
+    "T17_new_theorems": 1,
+    "T16_joint_scope": 96,
+    "I1_historical_joint_scope": 91,
+    "Theorem1": "open"
+  },
+  "announcement": {
+    "id": 7448165353,
+    "created_at": "2026-12-06T00:11:49Z",
+    "full_body_readback": true
+  }
+}

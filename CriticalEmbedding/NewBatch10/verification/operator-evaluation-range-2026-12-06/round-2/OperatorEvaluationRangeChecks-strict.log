@@ -1,0 +1,14 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.olean', 'CriticalEmbedding/NewBatch10/OperatorEvaluationRangeChecks.lean']
+@CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap : ∀ {X : Type u_1} {W : Type u_2} {V : Type u_3}
+  {Z : Type u_4} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup W]
+  [inst_3 : NormedSpace ℝ W] [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [inst_6 : NormedAddCommGroup Z]
+  [inst_7 : NormedSpace ℝ Z] (A : X → W →L[ℝ] V) (L : X → V →L[ℝ] Z) (x : X) (w : W),
+  DifferentiableAt ℝ A x →
+    DifferentiableAt ℝ L x →
+      (∀ᶠ (y : X) in 𝓝 x, L y ∘SL A y = 0) →
+        (↑(L x)).ker ≤ (↑(A x)).range →
+          (↑(fderiv ℝ (fun p => (A p.1) p.2) (x, w))).range =
+            Submodule.comap (↑(L x)) (↑(fderiv ℝ (fun y => (L y) ((A x) w)) x)).range
+'CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

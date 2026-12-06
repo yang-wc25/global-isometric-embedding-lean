@@ -1,0 +1,166 @@
+COMMAND: ['lake', 'build', 'Round2.GaugeProduct', 'Mathlib.Analysis.Calculus.FDeriv.CompCLM', 'Mathlib.Analysis.Calculus.FDeriv.Prod', 'Mathlib.Algebra.Module.Submodule.Range', 'Mathlib.LinearAlgebra.Span.Basic']
+⚠ [2493/2570] Replayed Upgrade.RankQSchur
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchur.lean:34:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQRangeSection_spec`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:68:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:76:4: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: src/Upgrade/Upgrade/RankQSchur.lean:80:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_self`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:88:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockA_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:91:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockN_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:94:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockM_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchur.lean:97:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQBlockD_contDiff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2494/2570] Replayed Upgrade.RankQSchurDifferential
+warning: src/Upgrade/Upgrade/RankQSchurDifferential.lean:29:8: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQNormalBlock_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2495/2570] Replayed Upgrade.RankQSchurRank
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:56:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_range_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Upgrade/Upgrade/RankQSchurRank.lean:65:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.Upgrade.rankQKernelGraph_normal_block`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2496/2570] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2500/2570] Replayed GlobalEmbedding.Paper.SupportedLocusLocalEquations
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2821/2838] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2822/2838] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2838] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2831/2838] Replayed GlobalEmbedding.Paper.BilinearContraction
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2832/2838] Replayed GlobalEmbedding.Paper.TensorContraction
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2835/2838] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.CStarAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2836/2838] Replayed Upgrade.SupportedCoordinateTransport
+warning: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:203:0: 'GlobalEmbedding.Upgrade.hasSupportedKernel_postcomp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:204:0: 'GlobalEmbedding.Upgrade.symmetricSquareLinearMap_mem_image_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:205:0: 'GlobalEmbedding.Upgrade.hasSupportedKernel_of_source_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:206:0: 'GlobalEmbedding.Upgrade.hasSupportedKernel_source_coordinates_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:207:0: 'GlobalEmbedding.Upgrade.supported_equation_zero_iff_original_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Upgrade/Upgrade/SupportedCoordinateTransport.lean:208:0: 'GlobalEmbedding.Upgrade.supported_coincidence_zero_iff_original_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2837/2838] Replayed Round2.GaugeOrbit
+warning: src/Upgrade/Round2/GaugeOrbit.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Round2/GaugeOrbit.lean:57:8: automatically included section variable(s) unused in theorem `_private.Round2.GaugeOrbit.0.GlobalEmbedding.Upgrade.gauge_rank_left_injective`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: src/Upgrade/Round2/GaugeOrbit.lean:136:0: 'GlobalEmbedding.Upgrade.fderiv_annihilates_target_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Upgrade/Round2/GaugeOrbit.lean:137:0: 'GlobalEmbedding.Upgrade.rankQSchur_fderiv_target_orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Upgrade/Round2/GaugeOrbit.lean:138:0: 'GlobalEmbedding.Upgrade.supportedEquation_fderiv_target_orbit_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2838/2838] Replayed Round2.GaugeProduct
+warning: src/Upgrade/Round2/GaugeProduct.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Upgrade/Round2/GaugeProduct.lean:76:62: This simp argument is unused:
+  sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, add_apply, neg_apply, map_neg, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Upgrade/Round2/GaugeProduct.lean:76:84: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, add_apply, sub_apply, neg_apply, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Upgrade/Round2/GaugeProduct.lean:80:22: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_neg, hD, zero_sub, zero_add, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Upgrade/Round2/GaugeProduct.lean:80:44: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_sub, map_neg, hD, zero_add, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: src/Upgrade/Round2/GaugeProduct.lean:124:0: 'GlobalEmbedding.Upgrade.fderiv_normal_tangent_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Upgrade/Round2/GaugeProduct.lean:125:0: 'GlobalEmbedding.Upgrade.fderiv_incidence_gauge_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Upgrade/Round2/GaugeProduct.lean:126:0: 'GlobalEmbedding.Upgrade.norm_incidence_derivative_without_gauge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2838 jobs).

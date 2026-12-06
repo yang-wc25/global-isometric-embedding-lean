@@ -1,0 +1,623 @@
+{
+  "scope": "Read-only source import and local artifact-presence inventory for T18 phase one. No Lean, Lake or cache process was run for this inventory. Artifact existence is not a build result.",
+  "reviewed_project_main": "840273db0a38a5a8555462d01ed97ef893b70495",
+  "plan_git_blob": "9bdc3bc36fc62f65b464faec58915ee16920e359",
+  "globalEmbedding_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "entry_module": "Round2.GaugeProduct",
+  "source_verification": "Git hash of each listed source's bytes equals its path blob in the respective pinned local Git tree. Root is independently verifying the upstream remote tree.",
+  "closure_counts": {
+    "globalEmbedding_sources": 28,
+    "globalEmbedding_oleans_present": 19,
+    "globalEmbedding_oleans_missing": 9,
+    "distinct_direct_mathlib_imports_in_upstream_sources": 19
+  },
+  "globalEmbedding_sources": [
+    {
+      "module": "GlobalEmbedding.Paper.BilinearContraction",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean",
+      "git_blob": "63c1a3b8d8248f76dfa12b063419cf3553ecf944",
+      "bytes": 2963,
+      "direct_globalEmbedding_imports": [],
+      "direct_mathlib_imports": [
+        "Mathlib.LinearAlgebra.BilinearMap",
+        "Mathlib.Basic.Real.Basic"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.QuotientContraction",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean",
+      "git_blob": "8c69f49912ae9e200d2a1781f6cd18cb74327ed5",
+      "bytes": 2577,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.TensorContractionRelations",
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SupportedLocusLocalEquations",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SupportedLocusLocalEquations.lean",
+      "git_blob": "7aca9a80b7414011b35be504d2779d51920e7469",
+      "bytes": 3489,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareLinearMap"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.Analysis.Calculus.FDeriv.Defs",
+        "Mathlib.LinearAlgebra.Dimension.Finrank"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SupportedLocusLocalEquations.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescend",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean",
+      "git_blob": "5751d7eba2065f3de595f2baf411cf2e377cb6c0",
+      "bytes": 900,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearRelations"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean",
+      "git_blob": "5ff52d223fee57bc25fa39e8e4c988c37b535468",
+      "bytes": 938,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescend"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean",
+      "git_blob": "67974707230a64d57d6a13178038fae4a0b239b1",
+      "bytes": 1477,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearRelations",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean",
+      "git_blob": "251d13af5a75789efcd1b60760e27f7af77a43ba",
+      "bytes": 1075,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquare",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean",
+      "git_blob": "2c27411d4e86a027f067633ade6d77fca3141117",
+      "bytes": 4480,
+      "direct_globalEmbedding_imports": [],
+      "direct_mathlib_imports": [
+        "Mathlib.LinearAlgebra.TensorProduct.Basic",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.Basic.Real.Basic"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareLinearMap",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean",
+      "git_blob": "d379f283d1193030b99aee823248ea74e4c1033b",
+      "bytes": 819,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescend"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareLinearMapEquality",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMapEquality.lean",
+      "git_blob": "e2c43dc22eab579493a48c275c63a0590c250ad7",
+      "bytes": 1035,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareLinearMap",
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+        "GlobalEmbedding.Paper.SymmetricSquareMapProduct"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMapEquality.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMap",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMap.lean",
+      "git_blob": "51143cfccd3b8af147f22031356161d3c24c9b6d",
+      "bytes": 1345,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapRelations"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMap.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapComposition",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapComposition.lean",
+      "git_blob": "44c83480c0cf0fbd64b904f9753137f2a40c4983",
+      "bytes": 1107,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMap"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapComposition.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapIdentity",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.lean",
+      "git_blob": "836264bd8c493309f5731fcee9dacc415e257795",
+      "bytes": 938,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMap"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapInverse.lean",
+      "git_blob": "cc7b1509e88e084ec5b93ed47c844caf126c2eba",
+      "bytes": 1181,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapComposition",
+        "GlobalEmbedding.Paper.SymmetricSquareMapIdentity"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapInverse.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapL",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean",
+      "git_blob": "b9a98378d5abf3422d227201c983f1f3a20fd698",
+      "bytes": 1538,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapRelations",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapL.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapLEval",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapLEval.lean",
+      "git_blob": "60bd1d6e1c5601da889f052b1a237f336c1b19b7",
+      "bytes": 1205,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapL",
+        "GlobalEmbedding.Paper.SymmetricSquareMap",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapLEval.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapProduct.lean",
+      "git_blob": "3631e755e2146797f77770f3de5947ffb18ae32e",
+      "bytes": 872,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapLEval"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapProduct.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareMapRelations",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean",
+      "git_blob": "3d7f0cfe1a8c74fab0d539b54f1ea9b1bddcc7cd",
+      "bytes": 1376,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.TensorProduct"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapRelations.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareNorms",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean",
+      "git_blob": "c203ceac1df0bb4d57468bd8f916d686c0bcdb83",
+      "bytes": 2544,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+        "Mathlib.Analysis.Normed.Group.Quotient"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareNorms.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean",
+      "git_blob": "574a8bb17026cdc41d86845db9ffc70eaf223bbe",
+      "bytes": 9592,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation",
+        "GlobalEmbedding.Paper.QuotientContraction",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.CStarAlgebra.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.TensorContraction",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean",
+      "git_blob": "3a844ea2926edda7c469b5ee85c5a92ccd7648d8",
+      "bytes": 2136,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.BilinearContraction"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.LinearAlgebra.TensorProduct.Basic"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "GlobalEmbedding.Paper.TensorContractionRelations",
+      "relative_path": "src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean",
+      "git_blob": "2694488b83478a2f5a1e45a2d72722ba215cb191",
+      "bytes": 1907,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.TensorContraction",
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.olean",
+      "olean_file_present": true
+    },
+    {
+      "module": "Round2.GaugeOrbit",
+      "relative_path": "src/Upgrade/Round2/GaugeOrbit.lean",
+      "git_blob": "da29a3b397296dd5479db016ce11e96877c310a2",
+      "bytes": 6378,
+      "direct_globalEmbedding_imports": [
+        "Upgrade.RankQSchurDifferential",
+        "Upgrade.RankQSchurRank",
+        "Upgrade.SupportedCoordinateTransport"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/Round2/GaugeOrbit.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "Round2.GaugeProduct",
+      "relative_path": "src/Upgrade/Round2/GaugeProduct.lean",
+      "git_blob": "567216f4e30beb6db13329e18d0c7a59ab14e106",
+      "bytes": 6224,
+      "direct_globalEmbedding_imports": [
+        "Round2.GaugeOrbit"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/Round2/GaugeProduct.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "Upgrade.RankQSchur",
+      "relative_path": "src/Upgrade/Upgrade/RankQSchur.lean",
+      "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "bytes": 5104,
+      "direct_globalEmbedding_imports": [],
+      "direct_mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/Upgrade/RankQSchur.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "Upgrade.RankQSchurDifferential",
+      "relative_path": "src/Upgrade/Upgrade/RankQSchurDifferential.lean",
+      "git_blob": "7279736f1729b4392afb2bb94b540fcb339db6d4",
+      "bytes": 3640,
+      "direct_globalEmbedding_imports": [
+        "Upgrade.RankQSchur"
+      ],
+      "direct_mathlib_imports": [],
+      "olean_relative_path": ".lake/build/lib/lean/Upgrade/RankQSchurDifferential.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "Upgrade.RankQSchurRank",
+      "relative_path": "src/Upgrade/Upgrade/RankQSchurRank.lean",
+      "git_blob": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+      "bytes": 6997,
+      "direct_globalEmbedding_imports": [
+        "Upgrade.RankQSchur"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/Upgrade/RankQSchurRank.olean",
+      "olean_file_present": false
+    },
+    {
+      "module": "Upgrade.SupportedCoordinateTransport",
+      "relative_path": "src/Upgrade/Upgrade/SupportedCoordinateTransport.lean",
+      "git_blob": "d9b0b0ff916cb5d1e144db7294d73f9db4b6dc7c",
+      "bytes": 9903,
+      "direct_globalEmbedding_imports": [
+        "GlobalEmbedding.Paper.SupportedLocusLocalEquations",
+        "GlobalEmbedding.Paper.SymmetricSquareLinearMapEquality",
+        "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+        "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+      ],
+      "direct_mathlib_imports": [
+        "Mathlib.LinearAlgebra.Dimension.Finrank"
+      ],
+      "olean_relative_path": ".lake/build/lib/lean/Upgrade/SupportedCoordinateTransport.olean",
+      "olean_file_present": false
+    }
+  ],
+  "upstream_direct_mathlib_entries": [
+    {
+      "module": "Mathlib.Analysis.CStarAlgebra.Basic",
+      "relative_path": "Mathlib/Analysis/CStarAlgebra/Basic.lean",
+      "git_blob": "a29e35fa418ed407be30a3acbf5e7a0b6b98db7d",
+      "bytes": 12043,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Defs",
+      "relative_path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "bytes": 64696,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SupportedLocusLocalEquations"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "relative_path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "bytes": 48056,
+      "imported_by": [
+        "Upgrade.RankQSchur"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+      "relative_path": "Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+      "git_blob": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "bytes": 14333,
+      "imported_by": [
+        "Round2.GaugeProduct",
+        "Upgrade.RankQSchur"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.Defs",
+      "relative_path": "Mathlib/Analysis/Calculus/FDeriv/Defs.lean",
+      "git_blob": "c479bbd434b4a8c90b5a3ed4e7a451839a748625",
+      "bytes": 10446,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SupportedLocusLocalEquations"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "relative_path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "git_blob": "2995bf49eda5fd6260b55c717ab3b384f665d0e8",
+      "bytes": 48633,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "relative_path": "Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "git_blob": "faca794e57c6dbf186f94af4036b58d449d0d0d9",
+      "bytes": 58210,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+      "relative_path": "Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+      "git_blob": "7c3af8f7d146c991417bc871e7a2abb2c4d27f59",
+      "bytes": 19333,
+      "imported_by": [
+        "Upgrade.RankQSchur"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+      "relative_path": "Mathlib/Analysis/InnerProductSpace/TensorProduct.lean",
+      "git_blob": "025ff21969c375412cc29df4d4912ba754186195",
+      "bytes": 43764,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapRelations",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Quotient",
+      "relative_path": "Mathlib/Analysis/Normed/Group/Quotient.lean",
+      "git_blob": "e16c6446ec4b6ba93f9e1c771e9482460fe4f8ab",
+      "bytes": 25282,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+      "relative_path": "Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+      "git_blob": "c395ae01086c6082615ff210dc321f0bfa40cc86",
+      "bytes": 25075,
+      "imported_by": [
+        "Round2.GaugeOrbit"
+      ]
+    },
+    {
+      "module": "Mathlib.Basic.Real.Basic",
+      "relative_path": "Mathlib/Basic/Real/Basic.lean",
+      "git_blob": "0ecdc2aca32e50f6f09fb0566e8346fd951a5319",
+      "bytes": 19159,
+      "imported_by": [
+        "GlobalEmbedding.Paper.BilinearContraction",
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.BilinearMap",
+      "relative_path": "Mathlib/LinearAlgebra/BilinearMap.lean",
+      "git_blob": "ceac872c95024e0aa04ab7ca343e74c1631be9ea",
+      "bytes": 30923,
+      "imported_by": [
+        "GlobalEmbedding.Paper.BilinearContraction"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "relative_path": "Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+      "git_blob": "fd96f2b223c7551d3618da2068b027bd7bc63520",
+      "bytes": 6176,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SupportedLocusLocalEquations",
+        "Upgrade.SupportedCoordinateTransport"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "relative_path": "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+      "git_blob": "df7fee03d9459669352f630d7631741e9f96314c",
+      "bytes": 19652,
+      "imported_by": [
+        "Upgrade.RankQSchurRank"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Quotient.Basic",
+      "relative_path": "Mathlib/LinearAlgebra/Quotient/Basic.lean",
+      "git_blob": "2b78c631dcb6f1fd373a5c9d09eff590cf1d8cdc",
+      "bytes": 17624,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Basic",
+      "relative_path": "Mathlib/LinearAlgebra/TensorProduct/Basic.lean",
+      "git_blob": "c19497ef6d3e80560630e58a4e6788da55a51ec0",
+      "bytes": 17427,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquare",
+        "GlobalEmbedding.Paper.TensorContraction"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient",
+      "relative_path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Quotient.lean",
+      "git_blob": "418cf7dacdef417ae7a6e701c7c5d39b4c9ba2cf",
+      "bytes": 2457,
+      "imported_by": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapL"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "relative_path": "Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "git_blob": "14ed5b52791ce6824bdd67e73021ccabdb947644",
+      "bytes": 40074,
+      "imported_by": [
+        "Upgrade.RankQSchur"
+      ]
+    }
+  ],
+  "missing_globalEmbedding_olean_modules": [
+    "GlobalEmbedding.Paper.SupportedLocusLocalEquations",
+    "GlobalEmbedding.Paper.SymmetricSquareLinearMapEquality",
+    "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+    "Round2.GaugeOrbit",
+    "Round2.GaugeProduct",
+    "Upgrade.RankQSchur",
+    "Upgrade.RankQSchurDifferential",
+    "Upgrade.RankQSchurRank",
+    "Upgrade.SupportedCoordinateTransport"
+  ],
+  "proposed_mathlib_proof_sources": [
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+      "relative_path": "Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+      "git_blob": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0",
+      "bytes": 14333,
+      "imported_by": [
+        "Round2.GaugeProduct",
+        "Upgrade.RankQSchur"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.FDeriv.Prod",
+      "relative_path": "Mathlib/Analysis/Calculus/FDeriv/Prod.lean",
+      "git_blob": "ca6c9ca11a73874b92fc7b30708b6af1fafb3c61",
+      "bytes": 26720,
+      "imported_by": []
+    },
+    {
+      "module": "Mathlib.Algebra.Module.Submodule.Range",
+      "relative_path": "Mathlib/Algebra/Module/Submodule/Range.lean",
+      "git_blob": "68da160ea35f390e4fed6b75165cc7cb048f752a",
+      "bytes": 20356,
+      "imported_by": []
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Span.Basic",
+      "relative_path": "Mathlib/LinearAlgebra/Span/Basic.lean",
+      "git_blob": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+      "bytes": 41079,
+      "imported_by": []
+    }
+  ],
+  "proposed_mathlib_note": "These four modules identify the proof APIs mentioned by the proposed T18 plan. This separate list does not change the existing Round2.GaugeProduct closure or assert a future minimal import vector."
+}

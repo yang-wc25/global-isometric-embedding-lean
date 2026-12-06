@@ -1,0 +1,13 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/OperatorEvaluationRange.olean', 'CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean']
+CriticalEmbedding/NewBatch10/OperatorEvaluationRange.lean:29:15: error: Application type mismatch: The argument
+  HasFDerivAt.comp (x, w) ?m.319 ?m.329
+has type
+  HasFDerivAt (?m.317 ∘ ?m.313) (?m.318 ∘SL ?m.314) (x, w)
+but is expected to have type
+  HasFDerivAt ?m.342 ?m.343 (x, w)
+in the application
+  HasFDerivAt.clm_apply (HasFDerivAt.comp (x, w) ?m.319 ?m.329)
+'CriticalEmbedding.NewBatch10.range_fderiv_clm_apply_eq_comap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
