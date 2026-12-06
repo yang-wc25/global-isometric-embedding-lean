@@ -1,0 +1,71 @@
+{
+  "scope": "Projected-normal jet handoff: root actual postpublication readback",
+  "at_utc": "2026-12-06 07:15:28 UTC",
+  "method": "fresh main ref, both Git commits, both complete recursive trees, six immutable full-file GETs",
+  "main": "48773311d9566c2abf31105b44a02c4772d69c98",
+  "commit": "48773311d9566c2abf31105b44a02c4772d69c98",
+  "sole_parent": "b02fa7c2046136c67374f41b11af461aefca437b",
+  "tree": "7f25cc68fb4ea01d17063ad9560ecf2a59b7b3ab",
+  "parent_tree": "2db11f633982f53aba76a8b885c26ed0c69764e7",
+  "complete_tree_blobs": [
+    10944,
+    10950
+  ],
+  "delta": {
+    "added": 6,
+    "modified": 0,
+    "deleted": 0,
+    "all_old_path_type_mode_blob_size_equal": true
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/ProjectedNormalJetReuseHandoff.md",
+      "bytes": 8851,
+      "git_blob_sha1": "1e4a524b916e0d4a7c026b17a914255525f8759c",
+      "sha256": "eeed3c4ab3762606a2b8dfe39e5402c33d7b856685e8040493596812c06d5fe3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/projected-normal-jet-reuse-handoff-review.json",
+      "bytes": 28969,
+      "git_blob_sha1": "a4de13ac2931ad4a8e7ec7d2b29973b8acffec06",
+      "sha256": "68f782492a25da72d8303d833a1e3d8923348dc91999e22a6f55756d48a88e57"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/accepted-public-names-audit-2026-12-06.json",
+      "bytes": 52403,
+      "git_blob_sha1": "4dca5bf1d395832ec207f0559c3fcc862d092ed8",
+      "sha256": "844229c6249e1d578b1a1c8a6c0f9721fae333563181d094122e2fa0f0223361"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-cross-module-static-review.json",
+      "bytes": 2097,
+      "git_blob_sha1": "f88602a7b31af2d81ed48de3b2bb9e670a3c0156",
+      "sha256": "f7f58d8d53a87f621539f6894f14c87ba174305338d20ce1eef6d96786cddf69"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-publication-root.json",
+      "bytes": 3752,
+      "git_blob_sha1": "40d6d5a77d48d071f08dbe6c31641b2e2c17b344",
+      "sha256": "54c7cb9acc66079117f8d1c3d2d4a4bd819ae55789b3a9767f02f416dbf9cd53"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/first-jet-reparametrization-offline-draft-publication-independent.json",
+      "bytes": 999,
+      "git_blob_sha1": "670c4ccbf86c7ec62a8db1a8f1771f1d42434b2e",
+      "sha256": "41154b408eb1d58e8a27267ba6302a0605f6e5343ea79d6dbaeb12137a93dafa"
+    }
+  ],
+  "files_full_read": 6,
+  "utf8_bytes": 97071,
+  "all_six_byte_equal_frozen": true,
+  "git_blob_sha1_and_sha256_match": 6,
+  "owned_prefix": "CriticalEmbedding/NewBatch10/",
+  "new_Lean_declarations": 0,
+  "new_native_commands": 0,
+  "new_claims": 0,
+  "B10_published": 98,
+  "last_joint": 96,
+  "legacy_PublishedAll": 91,
+  "T18_postpub_R3": "UNKNOWN",
+  "Theorem1": "OPEN"
+}
