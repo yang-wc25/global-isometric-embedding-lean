@@ -1,0 +1,59 @@
+{
+  "review": "AH39 offline-draft-01 immutable postpublication",
+  "result": "pass",
+  "commit": "8e2be77798fdfa54dec6b2b6e5eee3d30fcf7cff",
+  "unique_parent": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+  "parent_tree": "4c65f7c21eff4a74fffd6a697a957b5508b07731",
+  "tree": "ab60750df93041b2a6c7790edeb0aeea7463a863",
+  "immutable_literal_files": 7,
+  "content_bytes": 27190,
+  "six_preaudited_byte_identical": true,
+  "seventh_review": {
+    "bytes": 1370,
+    "git_blob": "1901724f71ad3893fb6042b30db5b667d6b5e74a",
+    "sha256": "840a576caa778714f1758e291f94b378dfaa32bc24ef74772a24792544bb9c90"
+  },
+  "reconstructed_packet_sha256": "8d51ee3b41d9212e40fc8f0ee0ce72f7fd2b7132b2e1641b1ed0802814d508bb",
+  "reconstructed_manifest_sha256": "a2533bbfd09d674ef3da63c6564d5843726b6ee91dae05ee76a939b846408911",
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "commits": 1,
+    "exact_paths_status_blob": 7
+  },
+  "full_trees": {
+    "both_untruncated": true,
+    "blob_counts": [
+      10808,
+      10815
+    ],
+    "added": 7,
+    "modified": 0,
+    "removed": 0,
+    "all_10808_parent_path_sha_mode_type_size_preserved": true
+  },
+  "postreview_B10_delta": {
+    "from": "56cac98b25024e6971166a75148baad6f2f57331",
+    "to": "5ebd18f357e07942814540c1f33176b36b0c1d87",
+    "compare": [
+      1,
+      0
+    ],
+    "full_tree_counts": [
+      10803,
+      10808
+    ],
+    "added_docs_immutable_byte_and_git_hashes_verified": 5,
+    "content_bytes": 120689,
+    "modified": 0,
+    "removed": 0,
+    "payload_or_dependency_overlap": 0,
+    "T19_issue_comment_read": 7449289335
+  },
+  "new_production_lean_files": 0,
+  "actual_AH39_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_exports": 0,
+  "local_sync_or_objects_verified": false,
+  "reviewer_remote_writes": 0
+}

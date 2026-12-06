@@ -1,0 +1,161 @@
+{
+  "review": "AH39 A2 phase-one root immutable postpublication readback",
+  "result": "pass",
+  "commit": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+  "parent": "6df50dd7155ca8194d7033299ebcd125454f94de",
+  "tree": "b3f8dbb67bbb7717e86f087be3b532f18adea9aa",
+  "parent_tree": "3a1f07ff84a8ccc4f6992356bd973ef8f21ed309",
+  "expected_sha": "6df50dd7155ca8194d7033299ebcd125454f94de",
+  "force": false,
+  "actual_ref_calls": 1,
+  "update_ref_success": true,
+  "files": 12,
+  "content_bytes": 96723,
+  "packet_sha256": "b1f7de9d5816b03433eba78c984a6412813c10e0fc1a8f6c265c41584eb329d2",
+  "manifest_sha256": "ae07ebdd7ab5d4fbe73a300ff0bc9d3ef04f968d388669b8731ec7f8f6f41c19",
+  "immutable_literal_and_sha256_git_blob_matches": 12,
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "exact_files": 12,
+    "sole_parent": true
+  },
+  "full_tree": {
+    "before": 10819,
+    "after": 10829,
+    "truncated": false,
+    "added": 10,
+    "modified": 2,
+    "deleted": 0,
+    "all_other_path_blob_modes_preserved": 10817
+  },
+  "append_only": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "prior_bytes": 39726,
+      "append_bytes": 1459
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+      "prior_bytes": 14491,
+      "append_bytes": 921
+    }
+  ],
+  "files_metadata": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/NATIVE_CONSUMER_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac968b444bcfa701a6515a8048bd08c70ddcc10",
+      "sha256": "08895e46f7c8d311903682c5a251e34b079f9331c5a72dd497e580b96565308a",
+      "bytes": 10412,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fabbaef6641441774f0637a4f7160c4c92c446fd",
+      "sha256": "e15e73729e21504fb1e79d1c4cea25666cae0dfa07611ef30d4649b471857ce3",
+      "bytes": 1564,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v1.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09c41db9b47606c431c9d9e28fafd542492b4c3e",
+      "sha256": "021bc077259052e9b4a5eb671d152a1b0b6dbeb63702ef8b04136a27e69d36ec",
+      "bytes": 4313,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/header-v2.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bded5bbfa6440d5e94a4939d855fef3aac009566",
+      "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+      "bytes": 4208,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f51e326b59a138896572cc795c6f6603b0a3458d",
+      "sha256": "96ccde9f37db55033cbe8efa50d5c966beff0096828cfa426e4c5a3721238eb3",
+      "bytes": 5026,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/plan-v2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a31a8074d37847e5d67599701fc753d5853b8a3f",
+      "sha256": "e9de58d4cc52aa3e73ef42c4415b6f87a4b5d183fe166a38333ab9f0d805cb86",
+      "bytes": 5597,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7683f9c0ab184a477c51db7e712db1a1100496ea",
+      "sha256": "65d3a9578a09e8f351f189603de8438af86fa8106f2ea72ee69874cb32da71f9",
+      "bytes": 1975,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/source-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f376971a6d38b02c1db6aab9b3af7b261d55927",
+      "sha256": "6ecf9ae550f1f571e246b5e3b99d58500b978d646bf7544987ed6d4fd711009b",
+      "bytes": 1478,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70c8868b4801fd9be77037f8558ddbe939b1b4b",
+      "sha256": "48c1f1c192ff5f9ca3a287462deb0d12264fcdc5d60ec1573a5f1e2079d3c36a",
+      "bytes": 41185,
+      "status": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/DAG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57aaad52960df1c7bd442802f7fe50f0503df4fa",
+      "sha256": "84c53bc979b561e6ffc0e120508b5cf8837cfbc17ac5f1719e81f8b9f2540697",
+      "bytes": 15412,
+      "status": "modified"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/prepublication-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42a5ab6d68b3d155c92366e1dcab3486a81c3e46",
+      "sha256": "c45a2e9511cac74675b2c0f2884ab4180f76136e05abab40b8679c34a5283a3e",
+      "bytes": 1227,
+      "status": "added"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/StressChartTransport/Logs/native-consumer-phase1/remote-parent-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc4a43278add9e37f3850f8e0da7f1223caf184",
+      "sha256": "2d737c34ced769227b57e44375ff75b894a73c65ad5b9a0863b321bab6d3d4cc",
+      "bytes": 4326,
+      "status": "added"
+    }
+  ],
+  "source_candidate_excluded": true,
+  "production_lean_files_added": 0,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "new_public_names": 0,
+  "local_sync_or_objects_verified": false,
+  "theorem1_proved": false
+}

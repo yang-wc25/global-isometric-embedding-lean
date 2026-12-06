@@ -1,0 +1,135 @@
+{
+  "review": "AH39 A2 NativeConsumer candidate01 offline static review",
+  "status": "UNCOMPILED; mathematical and interface static review only",
+  "registration_comment": 7449805655,
+  "phase1_commit": "4422eefa1bb3904b7253f0e0b2dfbf4a517075ea",
+  "source": {
+    "bytes": 9332,
+    "sha256": "067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c",
+    "git": "f601931363e17a24051ad9ff8ac9392a61356c61",
+    "lines": 157
+  },
+  "registered_head": {
+    "bytes": 4208,
+    "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+    "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+  },
+  "source_review_blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+  "independent_review": {
+    "review": "AH39 A2 NativeConsumer candidate01 independent static review",
+    "result": "no_mathematical_or_contract_defect_found_pending_Lean",
+    "source": {
+      "bytes": 9332,
+      "lines": 157,
+      "git_blob": "f601931363e17a24051ad9ff8ac9392a61356c61",
+      "sha256": "067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c"
+    },
+    "registered_head": {
+      "bytes": 4208,
+      "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+      "literal_match": true
+    },
+    "AH38_source_git_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+    "AH39_calls": 1,
+    "AH38_calls": 1,
+    "introduced_typeclass_binders": 17,
+    "new_FiniteDimensional_Y_or_CompleteSpace_Y": false,
+    "center_transport": "Lines 94-97 abstract the entire Surjective Riesz-normal-block formula as NormalOnto T; congrArg NormalOnto hcenter yields fixed=raw, and .mpr transports the supplied raw proof to fixed.",
+    "kernel_transport": "Lines 98-106 use funext for every p and covector and definitional conversion of the fixed mixed pencil to its normed spelling before applying hker; no Riesz-operator equality at moving p is assumed.",
+    "dependent_output": "Independently expanded the four K occurrences in NativeOut (109-151). Its entire tail matches both the released AH38 result and the registered moving-coordinate output modulo the designated kernel spelling and whitespace. This includes closure, the dependent codomain of H, all choices before g, the metric/trivialization, whole readout-fiber iff, same psi/delta, normalized covectors and quantifiers through the final Haar bound.",
+    "same_witness": "Eq.mp (congrArg NativeOut hK) hfamily transports the one AH38 proof from Kf to Km; no second existential selection or new H is performed.",
+    "placeholder_tokens": 0,
+    "elaboration_watchpoints": [
+      "The first real check must validate definitional reduction at lines 93, 104 and 152-155 against the actual Fixed and AH38 objects. If diagnostics require it, an explicit local type ascription can expose the same conversions without changing the head."
+    ],
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "exit_status": null,
+    "production_source_created_by_reviewer": false,
+    "new_public_names": 0,
+    "local_objects_verified": false,
+    "reviewer_remote_writes": 0
+  },
+  "author_review": {
+    "role": "proof",
+    "kind": "Root transcription of the author's static-review messages; no compiler output",
+    "result": "No statically determined typing or elaboration defect; preserve candidate01",
+    "source_matches_author_store": true,
+    "details": [
+      "The 17 instance binders are D3/E3/V3/S3/Y2/M3. The explicit introductions then reach r and the eight named hypotheses, followed by exactly the C and J header lets.",
+      "congrArg NormalOnto hcenter has direction NormalOnto (Bfix p₀) = NormalOnto (B p₀), so .mpr hn transfers the supplied raw-row proof to the fixed row.",
+      "NativeOut K abstracts the initial kappa kernel and the three final normalized-covector kernel occurrences. Eq.mp transports fixed to moving with the entire dependent result.",
+      "No candidate change is justified by a real diagnostic because there has been no Lean invocation."
+    ],
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "remote_writes": 0
+  },
+  "reuse_review": {
+    "role": "reuse_bridge",
+    "kind": "Root transcription of the reuse reviewer's static source and UTF-8 hash checks; no compiler output",
+    "result": "Full registered head and AH38 output match; no new prerequisites identified",
+    "details": [
+      "Candidate lines 15-79 equal the 4208-byte registered head. There are 17 introduced class binders, one Fixed call and one AH38 call.",
+      "Abstracting the four kernel-valued expressions in released AH38 lines 85-128 yields the same NativeOut expression as candidate lines 109-151; removing whitespace gives 1363 characters in each.",
+      "The named normedMixedStressPencil_eq_mixedStressPencil lemma in WeightedPhysicalReading lines 45-49 requires FiniteDimensional of the row codomain. The candidate does not use this lemma. WeightedPhysicalReading lines 34-38 and PhysicalReading lines 49-52 have identical defining bodies at the same row, which the candidate exposes by definitional conversion.",
+      "Fixed01 remains 4608 bytes, SHA256 3ccef8108b9040fa1a7510899b7159a642cc61f5d1b3fb574ac1e7c0ad4fa324. Its line 49 uses the ordinary anonymous let instance CompleteSpace S; line 57 applies the inverse theorem on S.",
+      "Pinned Mathlib Topology/Algebra/Module/FiniteDimension.lean line 509 supplies FiniteDimensional.complete; Cauchy.lean line 369 declares CompleteSpace as Prop; Banach.lean lines 539-545 contain the same ordinary anonymous let instance pattern; ContDiff/Operations.lean lines 851-852 require source completeness for inverse smoothness.",
+      "The reviewer independently recomputed the full candidate, fixed source, AH38 source and registered-head SHA256 values with UTF-8 JavaScript hashes. These are remote source fingerprints, not Lean execution."
+    ],
+    "pending_actual_checks": [
+      "Strict Fixed01 elaboration of the local instance and inverse proof.",
+      "A2 intro through the two lets and definitional conversions at candidate lines 91-104.",
+      "Application of AH38 and final equality transport with the actual objects, all 17 classes and the full dependent output."
+    ],
+    "actual_lean_commands": 0,
+    "axiom_queries": 0,
+    "local_objects_verified": false,
+    "remote_writes": 0
+  },
+  "root_review": {
+    "role": "root",
+    "kind": "Independent source reading and exact-byte assembly from the author's two-part transfer",
+    "source": {
+      "bytes": 9332,
+      "sha256": "067852138ad4fd16534fd9ac655f9b91c0e7f6d8fd152ae370b82a6f453d427c",
+      "git": "f601931363e17a24051ad9ff8ac9392a61356c61",
+      "lines": 157
+    },
+    "header": {
+      "bytes": 4208,
+      "lines": 65,
+      "sha256": "547c7b66ad0416b9b21d9d124ae846a2a30af25d362b6a0a6df07a85332173c7",
+      "git_blob": "bded5bbfa6440d5e94a4939d855fef3aac009566"
+    },
+    "registered_header_literal_match": true,
+    "author_transfer_parts_bytes": [
+      4754,
+      4578
+    ],
+    "center_normal_premise_preserved": true,
+    "kernel_equality_used_only_for_the_kernel_indexed_output": true,
+    "H_chosen_before_metric": true,
+    "same_metric_readout_guard_haar_quantifier_order": true,
+    "new_public_names": 0,
+    "production_source_created": false,
+    "actual_lean_commands": 0,
+    "axiom_queries": 0
+  },
+  "original_producer_and_first_consumer_unchanged": true,
+  "placeholder_tokens_found": 0,
+  "source_lexer_check_is_not_proof": true,
+  "actual_exit_status": null,
+  "actual_lean_commands": 0,
+  "axiom_queries": 0,
+  "compiled_declarations_added": 0,
+  "environment_check": {
+    "command": "pwd",
+    "working_directory": "/workspace/scratch/bba1b095a077",
+    "process_created": false,
+    "actual_lean_commands": 0,
+    "result": "exec_command failed before process creation: failed to query exec-server capabilities; exec-server websocket connection returned HTTP 502 Bad Gateway",
+    "functions_cell": "794"
+  },
+  "theorem1": "OPEN"
+}
