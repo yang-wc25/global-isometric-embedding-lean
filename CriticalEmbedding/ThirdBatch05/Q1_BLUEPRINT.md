@@ -80,3 +80,20 @@ The independent reader must check the full universe-polymorphic type, consume bo
 Only the coordinator runs Lean/Lake. The current single session `34458` is the unchanged fresh20-01 queue, with 12 strict modules followed by explicit Lake targets and 15 frozen source/configuration inputs. At the latest real poll before this packet it had no new output after WAITING_FOR_SHARED_LOCK, no strict receipts and no summary. Q1 and K4 are outside those inputs. Q1 follows the existing queue and actual K4 work; no additional native queue is opened. Future source release requires actual strict/fresh/type/axiom and explicit Lake results, preservation of the frozen head, latest-main non-force expected-SHA upload, and two full immutable-commit readbacks.
 
 The published accepted count remains eighteen. K2/K3 are pending in the existing native queue; K4 is a complete statically reviewed local candidate with zero native result. None of these records proves the prescribed-metric endpoint, which remains open.
+
+## Q1 same-map smooth descent consumer
+
+[Q1_DESCENT_BLUEPRINT.md](Q1_DESCENT_BLUEPRINT.md) adds one anonymous downstream
+consumer, `Q1DescentChecks.lean`, under this existing node. Its complete frozen
+prefix is `q1-descent-declaration.txt` (927 UTF-8 bytes; Git
+`82489e3e5b7022e1be6741be6d41ea72383849b6`; SHA-256
+`c24eeed4cf21c11bcc5de3871cccb9d1c0b5924c2a4cac647efaa09201008253`).
+The same covering and induced chart instance are used to recover smoothness
+of an actual `f : X → F` from smoothness of `f ∘ π`, for arbitrary normed
+scalar-field target `F` and the existing order `n`. Q1 is invoked once and
+its actual local inverse gives the required neighborhood identity. The
+producer head and the two original consumers remain unchanged. This adds
+zero public names and no concrete projective or Stress ownership. Both
+full plan readbacks precede the new anonymous body; strict and explicit Lake
+results are still required. An anonymous example has no persistent name for
+an axiom query; the Q1 public axiom closure is queried by its existing reader.

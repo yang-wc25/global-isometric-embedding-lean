@@ -1,0 +1,24 @@
+module
+
+import CriticalEmbedding.ThirdBatch05.SmoothQuotientCovering
+
+open scoped Manifold ContDiff Topology
+
+namespace CriticalEmbedding.ThirdBatch05
+
+universe uK uE uH uM uX uG uF
+
+example {𝕜 : Type uK} [NontriviallyNormedField 𝕜]
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    {H : Type uH} [TopologicalSpace H]
+    (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
+    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I n M]
+    {X : Type uX} [TopologicalSpace X]
+    {G : Type uG} [Group G] [MulAction G M]
+    (π : M → X) (hq : IsQuotientCoveringMap π G)
+    (hdeck : ∀ u : G, ContMDiff I I n (fun z : M => u • z))
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    (f : X → F) (hpull : ContMDiff I 𝓘(𝕜, F) n (f ∘ π)) :
+    letI : ChartedSpace H X :=
+      hq.isLocalHomeomorph.chartedSpace (H := H) hq.surjective
+    ContMDiff I 𝓘(𝕜, F) n f

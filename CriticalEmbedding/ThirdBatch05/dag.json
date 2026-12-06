@@ -220,7 +220,32 @@
       "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463117653",
       "publication_gate": "exact-head plan root and independent full readback before body; strict/fresh/full-type/axiom/explicit-Lake gates before source release",
       "ownership_boundary": "generic covering quotient only; no concrete projective sign-action covering witness, actual Stress mark atlas, bundle, section or incidence ownership",
-      "reuse_basis": "Mathlib 56a00585 TODO plus existing abstract atlas-composition lemma; Yang 3f5c2a6b planar and torus special cases retained"
+      "reuse_basis": "Mathlib 56a00585 TODO plus existing abstract atlas-composition lemma; Yang 3f5c2a6b planar and torus special cases retained",
+      "consumer_extensions": [
+        {
+          "id": "T05-Q1.descent-consumer",
+          "file": "Q1DescentChecks.lean",
+          "plan": "Q1_DESCENT_BLUEPRINT.md",
+          "frozen_prefix": "q1-descent-declaration.txt",
+          "frozen_prefix_bytes": 927,
+          "frozen_prefix_git_blob": "82489e3e5b7022e1be6741be6d41ea72383849b6",
+          "frozen_prefix_sha256": "c24eeed4cf21c11bcc5de3871cccb9d1c0b5924c2a4cac647efaa09201008253",
+          "kind": "anonymous downstream example; zero public declarations",
+          "dependencies": [
+            "T05-Q1",
+            "IsLocalDiffeomorphAt.contMDiffAt_localInverse",
+            "IsLocalDiffeomorphAt.localInverse_left_inv",
+            "IsLocalDiffeomorphAt.localInverse_eventuallyEq_right",
+            "ContMDiffAt.comp_of_eq",
+            "ContMDiffAt.congr_of_eventuallyEq"
+          ],
+          "output": "smoothness of the same f : X → F on the literal covering-induced atlas from smoothness of f ∘ π",
+          "status": "registered-before-body-no-native-result",
+          "claim_comment": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7463792141",
+          "gates": "root and independent fixed-commit full plan readbacks before body; actual strict fresh-prefix and explicit Lake receipts",
+          "ownership_boundary": "does not construct actual projective quotient lifts, smooth projectors, bundles, sections or Stress incidence"
+        }
+      ]
     }
   ],
   "unpaid": [
