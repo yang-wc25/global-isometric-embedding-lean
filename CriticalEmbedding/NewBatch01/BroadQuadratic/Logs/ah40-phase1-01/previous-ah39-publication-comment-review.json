@@ -1,0 +1,12 @@
+{
+  "verdict": "PASS_PUBLICATION_RENEWAL",
+  "issue": 1,
+  "comment": 7458104936,
+  "created_updated_utc": "2026-12-06T13:22:12Z",
+  "bytes": 4624,
+  "sha256": "49fbdecd6658c310c7073832a54e42271db26245ce21958b5d329ae771735cb1",
+  "comment_text_git": "208dc344bf087f7f9be1f4f758c5786da0cf2a7e",
+  "matches_published_0063ce8c_and_prior_17_native_gates": true,
+  "meaning": "AH39 one named producer and three anonymous checks published. The two postpublication receipts refer to 0063ce8c and were created after its tree. Theorem 1 OPEN. No new claim.",
+  "read_only": true
+}

@@ -1,0 +1,23 @@
+theorem second_host_sublevel_of_bounded_directional_witness
+    {D E V Z : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasurableSpace Z]
+    (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+    (ν : D × Z → StrongDual ℝ V) (μ : Measure Z) (T : Set D) (K : Set Z)
+    {C ε : ℝ} {N : ℕ} (hC : 0 < C) (hε : 0 < ε) (hN : 0 < N)
+    (hunit : ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+      homogeneousCoefficientNorm (Q.comp e.toLinearMap) = 1 →
+      ∀ t : ℝ, 0 < t → t < ε →
+        μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+          ENNReal.ofReal (C * t ^ ((N : ℝ)⁻¹)))
+    (b M : ℝ) (hb : 0 < b) (hM : 0 < M) :
+    let L := (homogeneousCoordinateEquiv E).toContinuousLinearMap.comp
+      e.symm.toContinuousLinearMap
+    let m := b / (((1 + ‖L‖) * M) ^ 2)
+    let s := (N : ℝ)⁻¹
+    0 < m ∧ 0 < s ∧ 0 < C * m ^ (-s) ∧ 0 < m * ε ∧
+      ∀ p ∈ T, ∀ Q : QuadraticForm ℝ (StrongDual ℝ V),
+        (∃ v : StrongDual ℝ V, ‖v‖ ≤ M ∧ b ≤ |Q v|) →
+        ∀ t : ℝ, 0 < t → t < m * ε →
+          μ {z ∈ K | |Q (ν (p,z))| ≤ t} ≤
+            ENNReal.ofReal ((C * m ^ (-s)) * t ^ s)

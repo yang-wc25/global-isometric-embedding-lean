@@ -1,0 +1,170 @@
+{
+  "schema": "AH40-phase1-source-intake-v1",
+  "baseline": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+      "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+      "bytes": 7199,
+      "sha256": "81f26ac3ace33427e761796a644149bc8a88a8c1929e80a15d7ec969c0c7a0e4",
+      "imports": [],
+      "context": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "bytes": 7774,
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.AngularWitness",
+        "import CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover",
+        "import Mathlib.Analysis.Analytic.Constructions",
+        "import Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "import Mathlib.Analysis.Calculus.ContDiff.Basic",
+        "import Mathlib.LinearAlgebra.QuadraticForm.Basic"
+      ],
+      "context": [
+        "noncomputable section",
+        "namespace CriticalEmbedding.NewBatch01",
+        "open Set Filter",
+        "open scoped Topology"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostJetFloor.lean",
+      "git_blob": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+      "bytes": 4199,
+      "sha256": "007e6881c1dc82ae0c38012ae7267217de0b1ced97559420e3863fc841c7037e",
+      "imports": [
+        "import CriticalEmbedding.NewBatch01.QuadraticUnitSphere",
+        "import CriticalEmbedding.NewBatch01.OrdinaryHost"
+      ],
+      "context": [
+        "noncomputable section",
+        "namespace CriticalEmbedding.NewBatch01",
+        "open Set Filter",
+        "open scoped Topology",
+        "open scoped Matrix.Norms.Frobenius"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean",
+      "git_blob": "e200c136ec0f7cb6410ce63351e8cdfb1f60aeea",
+      "bytes": 3015,
+      "sha256": "ef62095fcf1926ddd0dd770e8fa4b3a3011cd9db4445d8b6a851b88efc411fb3",
+      "imports": [
+        "import CriticalEmbedding.NewBatch01.HostJetFloor"
+      ],
+      "context": [
+        "noncomputable section",
+        "namespace CriticalEmbedding.NewBatch01",
+        "open Filter Topology"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+      "git_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+      "bytes": 13204,
+      "sha256": "7594666ea7a5831f9c3ab31b9e5c3b6cf66a1fabd081e2eed6812eb3b3f3f795",
+      "imports": [
+        "import CriticalEmbedding.NewBatch01.MovingSchur.Transport",
+        "import CriticalEmbedding.NewBatch01.RecenteredSchur.Physical",
+        "import CriticalEmbedding.NewBatch01.ImmersedPencils.MixedStress",
+        "import CriticalEmbedding.NewBatch01.HostRefinements.QuadraticNormalization",
+        "import CriticalEmbedding.NewBatch01.NativeRadialSublevel.Reference",
+        "import CriticalEmbedding.NewBatch01.MovingGram.Family"
+      ],
+      "context": [
+        "noncomputable section",
+        "open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1",
+        "open CriticalEmbedding.Coefficients.Continuation Bundle Manifold",
+        "open Set Filter Topology Module MeasureTheory Measure",
+        "open scoped ContDiff ENNReal",
+        "namespace CriticalEmbedding.NewBatch01",
+        "set_option maxSynthPendingDepth 4 in"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/NormalizedFamilySublevel.lean",
+      "git_blob": "5f63f0531545753e065e00179574b48463401ef8",
+      "bytes": 3049,
+      "sha256": "6c8430610c87c292678825fddb31e5a4d105b4ef4beca219769f58034794a9fe",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.ContinuousParameterSublevel",
+        "import CriticalEmbedding.NewBatch07.Sublevel.PositiveMultiplierSublevel",
+        "import CriticalEmbedding.NewBatch07.Sublevel.WeightedSublevel"
+      ],
+      "context": [
+        "open Filter Set MeasureTheory Measure",
+        "open scoped Topology ContDiff ENNReal NNReal",
+        "namespace CriticalEmbedding.NewBatch07.Sublevel"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/PositiveMultiplierSublevel.lean",
+      "git_blob": "2fc786426286da6c2e1274c434058b59b53c560c",
+      "bytes": 3556,
+      "sha256": "3425fee51d16448446335728f31eb2af76d57440e3d79bf2a96fb3a256d28ff1",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.Persistence",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "import Mathlib.MeasureTheory.Measure.Basic",
+        "import Mathlib.Tactic.Ring"
+      ],
+      "context": [
+        "open Set MeasureTheory",
+        "namespace CriticalEmbedding.NewBatch07.Sublevel"
+      ]
+    }
+  ],
+  "inventory_documents": [
+    {
+      "path": "REUSE.md",
+      "bytes": 4085,
+      "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "bytes": 26393,
+      "git_blob": "0bc30437ba2e120095463cb4f77bf2b4d842c805",
+      "sha256": "5ab3247b8064d16cb78c8a3ee5ad148b6878d834af2c5482abaafd677f1638ff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/REUSE.md",
+      "bytes": 10067,
+      "git_blob": "632b24b76b9cc59c0525142a41d4c54212b82e3d",
+      "sha256": "ac685d47cde4ded199741e13797f04c5fcffb2fc38304edd2fb4bbda96f13b8b"
+    }
+  ],
+  "controls": [
+    {
+      "path": "COORDINATION.md",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "bytes": 2276
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "bytes": 3843
+    }
+  ],
+  "pins": {
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "new_dependencies": [],
+  "changes_to_lake_or_toolchain": false,
+  "native_runs_for_ah40": 0,
+  "coverage": {
+    "enumerated_Lean_paths_at_0063": 1544,
+    "actually_read_B01_B07_related_canonical_sources": 121,
+    "local_verified_git_sources": 82,
+    "remote_pinned_sources": 39,
+    "github_code_search_incomplete": true,
+    "not_claimed": "Not a full-text review of all 1544 Lean files.",
+    "b304_additions": "Fourteen B10 canonical files additionally read by root and independent audit; all seven reused sources and controls unchanged."
+  }
+}

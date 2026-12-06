@@ -1,0 +1,155 @@
+{
+  "schema": "AH40-registered-phase-one-dag-v1",
+  "claim": 7458518432,
+  "status": "REGISTERED_PENDING_IMPLEMENTATION",
+  "baseline": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "scope": "CriticalEmbedding/NewBatch01/BroadQuadratic/",
+  "public_name": "CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness",
+  "signature_identities": {
+    "producer": {
+      "bytes": 1259,
+      "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab",
+      "git_blob": "92a6ca63923da103329e36b6c90a701fccea0505"
+    },
+    "consumer": {
+      "bytes": 4724,
+      "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f",
+      "git_blob": "b9517511f4c571eb2cc9caed133c56d8d0f8306c"
+    }
+  },
+  "planned_paths": {
+    "producer": "CriticalEmbedding/NewBatch01/BroadQuadratic/SecondHost.lean",
+    "anonymous_consumer": "CriticalEmbedding/NewBatch01/BroadQuadratic/NativeConsumer.lean",
+    "public_entry": "CriticalEmbedding/NewBatch01/BroadQuadratic/All.lean",
+    "checks": "CriticalEmbedding/NewBatch01/BroadQuadratic/Checks.lean",
+    "blueprint": "CriticalEmbedding/NewBatch01/BroadQuadratic/BLUEPRINT.md",
+    "dag": "CriticalEmbedding/NewBatch01/BroadQuadratic/dag.json",
+    "evidence": "CriticalEmbedding/NewBatch01/BroadQuadratic/Logs/"
+  },
+  "nodes": [
+    {
+      "id": "AH40.1",
+      "kind": "private implementation step",
+      "depends": [
+        "CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional_apply_outer",
+        "CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv",
+        "ContinuousLinearMap.le_opNorm",
+        "pi_norm_le_iff_of_nonneg"
+      ],
+      "goal": "For the same physical Q and v, bound |Q v| by lambda * norm(L v)^2, with lambda the second-frame coefficient norm.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "proof"
+    },
+    {
+      "id": "AH40.2",
+      "kind": "private implementation step",
+      "depends": [
+        "AH40.1"
+      ],
+      "goal": "Use the actual bounded witness to prove the fixed m>0 and m<=lambda; b,M are chosen before p,Q,v.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "proof"
+    },
+    {
+      "id": "AH40.3",
+      "kind": "private implementation step",
+      "depends": [
+        "AH40.2",
+        "CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul",
+        "MeasureTheory.measure_mono"
+      ],
+      "goal": "Normalize the same Q by lambda^(-1) and include its original sublevel set in the unit test at t/m on the same K,mu.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "proof"
+    },
+    {
+      "id": "AH40.4",
+      "kind": "one public producer",
+      "depends": [
+        "AH40.3",
+        "Real.div_rpow",
+        "Real.rpow_neg"
+      ],
+      "goal": "Return explicit positive m,s,C*m^(-s),m*epsilon and the same-index N estimate.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "proof"
+    },
+    {
+      "id": "AH40.5",
+      "kind": "one anonymous integration gate",
+      "depends": [
+        "AH40.4",
+        "CriticalEmbedding.NewBatch01.exists_native_ordinary_family_at_elected_mixedStress_angle"
+      ],
+      "goal": "One call to AH38 retains all its geometric, prescribed-Gram and original unit-bound output and appends the new estimate for every b,M on the same nu,K,mu,N.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "reuse_bridge"
+    },
+    {
+      "id": "AH40.6",
+      "kind": "native release gate",
+      "depends": [
+        "AH40.4",
+        "AH40.5"
+      ],
+      "goal": "Actual strict source and independent-prefix acceptance, explicit All/Checks and default Lake build, complete public type and standard-axiom query, source/claim/foreign-tree checks and actual post-CAS full readbacks.",
+      "status": "UNIMPLEMENTED",
+      "owner": "B01",
+      "role": "root_and_audit"
+    }
+  ],
+  "reuse_sources": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+      "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+      "bytes": 7199
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "bytes": 7774
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostJetFloor.lean",
+      "git_blob": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+      "bytes": 4199
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean",
+      "git_blob": "e200c136ec0f7cb6410ce63351e8cdfb1f60aeea",
+      "bytes": 3015
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeOrdinaryFamily/Reference.lean",
+      "git_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+      "bytes": 13204
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/NormalizedFamilySublevel.lean",
+      "git_blob": "5f63f0531545753e065e00179574b48463401ef8",
+      "bytes": 3049
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/PositiveMultiplierSublevel.lean",
+      "git_blob": "2fc786426286da6c2e1274c434058b59b53c560c",
+      "bytes": 3556
+    }
+  ],
+  "owner_boundaries": [
+    "No new actual determinant/Hessian producer; P05.02.a remains original #6.",
+    "No identification of mixed radial coefficient or joint sampling law; Q02.04 and C11 remain original #8/B07.",
+    "No HD5 immersed-measure theorem, no positive-multiplier reimplementation, no new host selection or reparametrization.",
+    "No continuity/measurability assumption on a selected witness v; actual joint-event measurability remains a downstream obligation.",
+    "Second e is fixed. Varying frames need a real common inverse-coordinate norm bound from their owner.",
+    "T may be empty; b and M are explicitly positive, not inferred from nonempty parameter families.",
+    "AH39 remains its one public/three anonymous scope; AH40 is separate and adds no A4 there."
+  ],
+  "canonical_lean_sources": 0,
+  "native_runs": 0,
+  "Theorem1": "OPEN"
+}

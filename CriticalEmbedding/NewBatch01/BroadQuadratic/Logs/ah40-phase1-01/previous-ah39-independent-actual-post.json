@@ -1,0 +1,64 @@
+{
+  "verdict": "PASS_ACTUAL_POST_PUBLICATION",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "observation_started_utc": "2026-12-06 13:19:01 UTC",
+  "blob_reads_completed_utc": "2026-12-06 13:19:24 UTC",
+  "main_seen_before_blobs": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "main_seen_after_blobs": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "main_contains_published_commit": true,
+  "actual_commit": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "sole_parent": "49493bf32840d0c663167144b54f886ea71cbeb4",
+  "actual_tree": "4a44b9b0dd0fe804a4803dd01c236a91743ed8cf",
+  "base_tree": "8ea179cf66ebe82615c7f11523b543ccbed0d24c",
+  "packet": {
+    "bytes": 951030,
+    "sha256": "8e3da2f9554ac44149c52c94ce5db717556449bf1d2b854539226d8c05a839d2",
+    "git_blob": "e0d5c5c8eff7dc266f197e887b960f2d61a02695"
+  },
+  "complete_trees": {
+    "entries": [
+      11733,
+      11761
+    ],
+    "leaves": [
+      11089,
+      11116
+    ],
+    "all_11089_old_path_type_mode_sha_size_preserved": true
+  },
+  "compare": {
+    "status": "ahead",
+    "ahead": 1,
+    "behind": 0,
+    "changed": 27,
+    "added": 27,
+    "modified": 0,
+    "deleted": 0
+  },
+  "actual_immutable_blob_full_GETs": 27,
+  "actual_utf8_bytes": 927710,
+  "literal_equals_packet_for_each": true,
+  "mode_type_all": "100644 blob",
+  "file_identity_digest": {
+    "encoding": "Compact UTF-8 JSON array of [path,bytes,sha256,git_blob] in recursive-tree leaf order, no LF",
+    "bytes": 5606,
+    "sha256": "cee1050715c5167362debfef39d92880de3b25cc7e891d7822fdea926f4f6915"
+  },
+  "published_manifest": {
+    "bytes": 8047,
+    "sha256": "8ae980ef916ecca8faaaef6a82b36e6817ee5983d7f52b9dfffaaad5d96791a6",
+    "git_blob": "9ff1419953dccfc13734d542c212f54104107cae"
+  },
+  "published_scope": {
+    "canonical_sources": 6,
+    "evidence_files": 21,
+    "named_theorems": 1,
+    "anonymous_examples": 3,
+    "AH39": "published after previously audited 17 gates",
+    "Theorem1": "OPEN",
+    "old_62332": "UNKNOWN"
+  },
+  "reviewer_Lean_Lake_executions": 0,
+  "reviewer_remote_writes": 0
+}

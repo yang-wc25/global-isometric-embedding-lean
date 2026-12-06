@@ -1,0 +1,87 @@
+{
+  "kind": "B01_independent_foreign_main_readback",
+  "verdict": "PASS",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "main_observed_utc": "2026-12-06 13:36:12 UTC",
+  "commit": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "sole_parent": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+  "parent_tree": "4a44b9b0dd0fe804a4803dd01c236a91743ed8cf",
+  "child_tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "recursive_trees": {
+    "untruncated": true,
+    "entries": [
+      11761,
+      11962
+    ],
+    "leaves": [
+      11116,
+      11282
+    ],
+    "original_leaves_identical_by_path_type_mode_size_sha": 11116
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 166,
+    "modified": 0,
+    "deleted": 0,
+    "exact_added_paths": true,
+    "added_bytes": 6006515,
+    "all_under": "CriticalEmbedding/NewBatch10/"
+  },
+  "manifest": {
+    "bytes": 197286,
+    "sha256": "a21a716a6cf4770053e83f9df109fad794e11cf64a3e5c3f92b5c884848e43ea",
+    "nonself_entries_checked_against_tree": 165,
+    "nonself_stored_bytes": 5809229
+  },
+  "full_utf8_blob_reads": {
+    "count": 23,
+    "bytes": 336214,
+    "all_rehashed_git_blob_sha1_and_sha256": true,
+    "sha256_of_compact_json_tree_order_arrays_path_bytes_sha256_git": "d7e5d1fde2ca4974da7d937cd165ea58d2a3a254cb33326cd5cac2f1c9eef81c",
+    "includes": "all 14 canonical sources (51614 bytes, eight public theorems, eleven anonymous examples); release note; publication manifest; independent joint02 audit; joint02 preparation plan; both strict native query transcripts and query inputs; default build log"
+  },
+  "joint02": {
+    "compiled_base": "0063ce8c2c21cc1b75c8de290796997fb3f2e859",
+    "four_recorded_exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jobs": [
+      3325,
+      2608
+    ],
+    "warnings": [
+      202,
+      7,
+      0,
+      0
+    ],
+    "strict_queries_ordered_exact": [
+      106,
+      8
+    ],
+    "each_query_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "full_type_elisions": 0,
+    "raw_strict106_sha256": "7761cad24648a885ab0230c458e3adf17c0d39d92a7a837be58acec283778b27",
+    "raw_strict8_sha256": "cb1f1a8458fcbf02af52afd9840d5f719b99e0031293b140308935e5a22c91bc",
+    "original_receipt_sha256_as_recorded": "8c5c9d60fdc6beffba5ba37a494c73bcd71e03e67bce46079a6c57a8120009a7",
+    "archived_gz_members": 25,
+    "gz_scope": "Public GitHub connector returned HTTP 400 (UTF-8 text required) for the compressed joint02 receipt and explicit Lake log. Archive identities matched tree/manifest; compressed bodies were not decompressed in this review."
+  },
+  "local_scope": {
+    "all_preexisting_B01_paths_controls_dependency_pins_unchanged": true,
+    "BroadQuadratic_path_absent_in_both": true,
+    "new_dependency_on_B10": false,
+    "independent_native_commands": 0,
+    "remote_writes": 0,
+    "global_theorem1": "OPEN"
+  }
+}

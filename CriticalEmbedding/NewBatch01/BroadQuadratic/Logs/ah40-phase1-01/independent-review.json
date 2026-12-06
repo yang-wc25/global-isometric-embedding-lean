@@ -1,0 +1,50 @@
+{
+  "kind": "independent_AH40_phase_one_review",
+  "verdict": "GO_FOR_REGISTRATION",
+  "observed_main": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "proposal": [
+    13184,
+    "b8e40d0cea9167625a744a46dfb62120a9efcf5c5dc63eba415d785abaf32181",
+    "e20784b086766dede1caac0379c7765dd411bd84"
+  ],
+  "producer": [
+    1259,
+    "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab",
+    "92a6ca63923da103329e36b6c90a701fccea0505"
+  ],
+  "consumer": [
+    4724,
+    "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f",
+    "b9517511f4c571eb2cc9caed133c56d8d0f8306c"
+  ],
+  "source_validation": {
+    "ah38_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+    "ah38_original_header_without_separator_LF": {
+      "bytes": 4011,
+      "sha256": "ebd67e493a3b7fdc0633f5a28436da4770d50678b0bf23e557c4b764757cb0d1"
+    },
+    "original_header_recovered_exactly_by_removing_new_conjunct": true,
+    "all_seven_reuse_paths_size_and_object_matched": true,
+    "proposed_directory_absent": true
+  },
+  "contract": "The same fixed second e, nu, T, K, mu and earlier C, epsilon, N are retained. For arbitrary b,M>0 and each p,Q, any witness of norm at most M and |Q(v)| at least b yields m=b/(((1+norm L)*M)^2)>0 and s=1/N>0. Normalization by the actual coefficient norm and threshold t/m preserve the source set, measure and exponent. The witness need not lie on the host or vary measurably. Empty parameter sets are allowed.",
+  "scope": "Credits B03 handoff lines 22/24. P05.02.a retains the full determinant Hessian and physical witness; Q02.04/C11 retain the actual coefficient, sampling law and measurable event. Fixed e only; varying e needs a uniform coordinate bound. No new HD5, positive-multiplier, B10 or AH39 claim.",
+  "registration_check": {
+    "issue1_comments": 593,
+    "ordered_id_body_sha256": "624feb3d96bb895d7dfd8057adec68c19451bce13c9c7a6cceda5eceb1952af8",
+    "latest": 7458317295,
+    "exact_name_path_or_B01_AH40_mentions": 0
+  },
+  "proposed_four_lean_files": [
+    "SecondHost.lean",
+    "NativeConsumer.lean",
+    "All.lean",
+    "Checks.lean"
+  ],
+  "proposed_public_names": 1,
+  "proposed_anonymous_consumers": 1,
+  "implementation_or_native_acceptance": false,
+  "reviewer_lean_commands": 0,
+  "reviewer_writes": 0,
+  "Theorem1": "OPEN"
+}

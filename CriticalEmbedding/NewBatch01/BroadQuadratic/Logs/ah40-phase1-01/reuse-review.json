@@ -1,0 +1,51 @@
+{
+  "schema": "AH40-phase1-reuse-review-v2",
+  "reviewer": "reuse_bridge",
+  "decision": "ACCEPT",
+  "scope": "phase-one proposal and declaration headers; static review only",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "base": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "proposal": {
+    "bytes": 13184,
+    "sha256": "b8e40d0cea9167625a744a46dfb62120a9efcf5c5dc63eba415d785abaf32181",
+    "git_blob": "e20784b086766dede1caac0379c7765dd411bd84",
+    "complete_github_blob_readback": true
+  },
+  "producer_header": {
+    "bytes": 1259,
+    "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab",
+    "git_blob": "92a6ca63923da103329e36b6c90a701fccea0505"
+  },
+  "consumer_header": {
+    "bytes": 4724,
+    "sha256": "b62fcff041da47ae52b4923bd3f9d70a8edbca505de385fd63088eeab6c1835f",
+    "git_blob": "b9517511f4c571eb2cc9caed133c56d8d0f8306c",
+    "lines": 73,
+    "matches_reviewer_reference_header_byte_for_byte": true,
+    "ah38_source_blob": "5635bce51cd6b391aaaef33f7e504af9e0831922",
+    "source_transformation": "Anonymous declaration, original unit estimate parenthesized, bounded-direction estimate appended inside the same existential for C₀, ε and N.",
+    "same_witnesses": [
+      "ν",
+      "Metric.closedBall z₀ δ",
+      "μ",
+      "N"
+    ]
+  },
+  "reuse_sources_reviewed": 7,
+  "dag_nodes_reviewed": 6,
+  "planned_public_names": 1,
+  "planned_anonymous_consumers": 1,
+  "mathematical_credit": {
+    "source": "CriticalEmbedding/CompactParametrix/SCHUR_JET_REUSE_HANDOFF.md",
+    "git_blob": "d9dba84279119d30ccd55710e54aa996f2f1257e",
+    "lines": [
+      22,
+      24
+    ]
+  },
+  "canonical_lean_sources_created": 0,
+  "lean_invocations": 0,
+  "repository_writes_by_reviewer": 0,
+  "claim_writes_by_reviewer": 0,
+  "implementation_validation": "not performed"
+}

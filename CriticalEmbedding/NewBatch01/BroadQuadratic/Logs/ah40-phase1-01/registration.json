@@ -1,0 +1,30 @@
+{
+  "schema": "AH40-phase1-registration-v1",
+  "claim": {
+    "id": 7458518432,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7458518432",
+    "created_at": "2026-12-06T13:52:29Z",
+    "updated_at": "2026-12-06T13:52:29Z",
+    "bytes": 5732,
+    "sha256": "7754a88ab5084525f729b7a9594e24d873bb70fe98839a713ee89d2559824e9d",
+    "git_blob": "5ce8ff5f008fc4ab9cca7faaadedc411c3f42e9e"
+  },
+  "root_full_body_readback_exact": true,
+  "baseline": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "baseline_tree": "55d7baabf249b57957bc6fdd5c83ba18e0a8a427",
+  "baseline_leaves": 11282,
+  "preclaim_ledger": {
+    "count": 593,
+    "last": 7458317295,
+    "ordered_id_body_sha256": "624feb3d96bb895d7dfd8057adec68c19451bce13c9c7a6cceda5eceb1952af8",
+    "complete_pages": 6
+  },
+  "new_scope": "CriticalEmbedding/NewBatch01/BroadQuadratic/",
+  "public_names": 1,
+  "anonymous_consumers": 1,
+  "canonical_lean_sources": 0,
+  "proof_implementations": 0,
+  "lean_lake_runs": 0,
+  "axiom_queries": 0,
+  "Theorem1": "OPEN"
+}

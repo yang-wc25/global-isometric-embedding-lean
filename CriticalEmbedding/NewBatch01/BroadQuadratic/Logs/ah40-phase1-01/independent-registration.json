@@ -1,0 +1,33 @@
+{
+  "kind": "independent_AH40_registration_readback",
+  "verdict": "PASS_REGISTRATION_ONLY",
+  "observed_utc": "2026-12-06 13:53:17 UTC",
+  "main": "b304a112525dc2d1864477d9b21f3902f4d808f7",
+  "issue": 1,
+  "comment": 7458518432,
+  "created_and_updated": "2026-12-06T13:52:29Z",
+  "body": [
+    5732,
+    "5ce8ff5f008fc4ab9cca7faaadedc411c3f42e9e",
+    "7754a88ab5084525f729b7a9594e24d873bb70fe98839a713ee89d2559824e9d"
+  ],
+  "readback": "Full direct GET equals the final 94th body of Issue page 6. The previous 93 bodies on that page equal the independently read 593-comment proposal snapshot. Pages 1-5 were not re-fetched for this registration-tail check.",
+  "registered_scope": "CriticalEmbedding/NewBatch01/BroadQuadratic/",
+  "registered_public": "CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness",
+  "proposed_canonical_files": [
+    "SecondHost.lean",
+    "NativeConsumer.lean",
+    "All.lean",
+    "Checks.lean"
+  ],
+  "same_proposal_two_headers_and_independent_review": true,
+  "owner_boundaries": "Original P05.02.a, Q02.04, B07/C11 and HD5 retained; B03 credited; no AH39 or B10 scope change.",
+  "at_registration": {
+    "canonical_lean": 0,
+    "proof_implementations": 0,
+    "native_commands": 0,
+    "axiom_queries": 0
+  },
+  "global_theorem1": "OPEN",
+  "reviewer_writes": 0
+}

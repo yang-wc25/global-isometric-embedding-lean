@@ -1,0 +1,35 @@
+{
+  "schema": "AH40-phase1-proof-review-v2",
+  "role": "proof",
+  "verdict": "GO_STATIC_PRODUCER_HEADER",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "proposal": {
+    "full_read": true,
+    "bytes": 13184,
+    "sha256": "b8e40d0cea9167625a744a46dfb62120a9efcf5c5dc63eba415d785abaf32181",
+    "git_blob": "e20784b086766dede1caac0379c7765dd411bd84"
+  },
+  "producer_header": {
+    "full_read": true,
+    "name": "CriticalEmbedding.NewBatch01.second_host_sublevel_of_bounded_directional_witness",
+    "bytes": 1259,
+    "sha256": "38d1331fbf1a1554403a4531fca26e9e515b4a3b5125ef7e4a908b69ac55b9ab",
+    "git_blob": "92a6ca63923da103329e36b6c90a701fccea0505",
+    "trailing_lf": 1
+  },
+  "mathematics": [
+    "L = chi o e.symm maps a physical covector into the fixed homogeneous coordinates of the second host. For lambda = homogeneousCoefficientNorm (Q.comp e.toLinearMap), the outer-product reading and the operator norm give |Q(v)| <= lambda * norm(L v)^2.",
+    "The positive b,M imply m = b/((1+norm(L))*M)^2 > 0 even when T is empty. Each actual bounded witness implies m <= lambda. Positive N gives s = 1/N > 0.",
+    "Normalize the same Q by lambda^(-1). The original sublevel set at t lies inside the normalized set at t/m on the same K. The unit estimate gives C*m^(-s), cutoff m*epsilon, the same measure and the same N.",
+    "The witness is pointwise. No measurable choice, compact family of Q, or extra finite-dimensionality of V is needed. Joint-event measurability remains downstream."
+  ],
+  "verification": {
+    "method": "One read-only fetch of the complete proposal; its UTF-8 length, SHA-256 and Git blob ID and those of its embedded producer header were independently recomputed in memory.",
+    "lean_lake_runs": 0,
+    "executor_processes": 0,
+    "filesystem_writes": 0,
+    "github_writes": 0,
+    "canonical_source_created": false,
+    "implementation_acceptance": false
+  }
+}

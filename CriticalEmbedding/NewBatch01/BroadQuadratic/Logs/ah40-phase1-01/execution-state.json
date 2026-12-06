@@ -1,0 +1,24 @@
+{
+  "schema": "AH40-phase-one-execution-state-v1",
+  "observation": {
+    "observed_utc": "2026-12-06 13:41:23 UTC",
+    "entry": "original exec_command",
+    "intended_action": "Read existing AH38 theorem header only",
+    "result": "CreateProcess capabilities-query HTTP 502 before process creation; no command exit code",
+    "environment_status": "offline",
+    "Lean_Lake_invocations": 0,
+    "alternate_environment": false,
+    "last_successful_native_action": "b304 local metadata/index synchronization at 2026-12-06T13:37:21.720677+00:00, exit 0"
+  },
+  "subsequent_work": "Original GitHub connector reads/writes and in-memory JavaScript only. No alternate executor or compiler. Current physical workspace contents have not been re-observed since the failed read.",
+  "ah40": {
+    "canonical_lean_sources": 0,
+    "proof_implementations": 0,
+    "lean_lake_invocations": 0,
+    "axiom_queries": 0
+  },
+  "historical_unknowns": "AH39 old session 62332 remains UNKNOWN. Later observed commands do not backfill it.",
+  "coordination": "Only the original three direct agents. Root is the sole Git writer and original shared-lock native runner.",
+  "recovery_requirement": "On return of the original entry, inspect the actual workspace, old logs, exact main and fixed dependency/input identities before any new native gate. Use new labels and preserve actual failures.",
+  "Theorem1": "OPEN"
+}
