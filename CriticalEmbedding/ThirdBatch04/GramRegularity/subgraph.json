@@ -7,7 +7,7 @@
     1047
   ],
   "publicIntegration": false,
-  "status": "Ten public declarations published and post-verified; H3-H8 phase-one plans prepared or published, new proof acceptance pending; Theorem 1 open",
+  "status": "Ten public declarations published and post-verified; H3-H9 phase-one plans prepared or published, new proof acceptance pending; Theorem 1 open",
   "nodes": [
     {
       "id": "C02.3.G1",
@@ -217,7 +217,8 @@
         958
       ],
       "consumers": [
-        "C02.1"
+        "C02.1",
+        "C01.4.H9"
       ],
       "claimComment": 7462067436,
       "status": "phase-one published; source validation pending"
@@ -243,7 +244,37 @@
         "Mathlib.measure_iUnion_null"
       ],
       "consumers": [
+        "C02.1",
+        "C01.4.H9"
+      ],
+      "integration": "separate successor; excluded from the frozen fourteen-declaration aggregate"
+    },
+    {
+      "id": "C01.4.H9",
+      "status": "phase-one plan; source validation pending",
+      "publicDeclaration": "gramOriginalRankBoundedBadProjectionNull",
+      "claim": 7463008429,
+      "sourceLines": [
+        925,
+        966
+      ],
+      "dependencies": [
+        "C01.4.H7",
+        "C01.4.H8",
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot",
+        "Mathlib.Continuous.matrix_det",
+        "Mathlib.ContinuousOn.isOpen_inter_preimage",
+        "Mathlib.Matrix.rank_submatrix_le",
+        "Mathlib.measure_iUnion_null"
+      ],
+      "consumers": [
         "C02.1"
+      ],
+      "caller_obligations": [
+        "D is symmetric throughout the same open U",
+        "rank D is at most r throughout that same U",
+        "all marked coordinates remain in X and meet the stated fee",
+        "the actual same raw delta fixes dD and realizes dP on the original bad set"
       ],
       "integration": "separate successor; excluded from the frozen fourteen-declaration aggregate"
     }
