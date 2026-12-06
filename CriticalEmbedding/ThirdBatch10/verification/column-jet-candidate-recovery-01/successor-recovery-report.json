@@ -1,0 +1,126 @@
+{
+  "schema": "tb10-successors-01-remote-input-recovery-v1",
+  "checked_utc": "2026-12-06 22:33:15 UTC",
+  "kind": "remote-read-only-input-byte-recovery",
+  "original_session": 35669,
+  "execution_environment": "offline; no local writes or native calls performed by this recovery",
+  "original_terminal_status": "UNKNOWN",
+  "last_actual_local_observation_utc": "2026-12-06T22:09:45.489479+00:00",
+  "last_actual_local_state": "WAITING_FOR_EXISTING_LOCKS; native_started=false; commands=[]; 38 inputs unchanged",
+  "platform_session_exit": "Reported exited after last local observation; not a command or wrapper exit code",
+  "terminal_collection_failure": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "native_started_after_last_observation": "unknown",
+  "planned_commands": 11,
+  "planned_per_command_timeout_seconds": 300,
+  "new_native_calls": 0,
+  "new_native_successes": 0,
+  "requeues": 0,
+  "lock_mutations": 0,
+  "source_base": "0d15805485ff565dbad158b764bee1d405d503a8",
+  "source_base_tree": "1f217998cf1f6b7efdc8742afd5db64a1a923914",
+  "input_count": 38,
+  "total_input_bytes": 133204,
+  "index_identity": {
+    "bytes": 9092,
+    "git_blob": "f9c4172c218411a9b358c9d25ba62743c59a8e68",
+    "sha256": "fe31a44895062f3599e9ee6ed75faeb45a5c575b4a7482f9cf0ad98ec50165d4"
+  },
+  "independent_index_identity_matches": true,
+  "groups": [
+    {
+      "source": "N",
+      "count": 26,
+      "bytes": 91340
+    },
+    {
+      "source": "C",
+      "count": 9,
+      "bytes": 27606
+    },
+    {
+      "source": "B",
+      "count": 3,
+      "bytes": 14258
+    }
+  ],
+  "nested_archives_checked": 67,
+  "nested_original_bytes": 297490,
+  "duplicate_input_rows_checked": 8,
+  "historical_waiting_record": {
+    "path": "logs/tb10-successors-01.json",
+    "bytes": 8601,
+    "git_blob": "e57ad7beebf2e1ad8b30716c7d2f879f4de56f50",
+    "sha256": "3dfbe7c6760729d14d530a826876b4d994119e7cab8cacc2a576451c5915a72e",
+    "spec_deep_equal": true,
+    "queued_utc": "2026-12-06T21:25:38Z",
+    "native_started": false,
+    "commands": [],
+    "locks": [
+      {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "dev": 65040,
+        "inode": 934756
+      },
+      {
+        "path": "/workspace/shared/lean435-build.lock",
+        "dev": 65040,
+        "inode": 934757
+      }
+    ]
+  },
+  "limitations": [
+    "The recovered source bytes do not provide a terminal native receipt or raw command logs.",
+    "The archived historical waiting receipt is an observation at capture time, not a later outcome.",
+    "Do not restart or requeue the old session merely because its platform label changed to exited.",
+    "Environment restoration and collection of original artifacts remain required."
+  ],
+  "source_legend": {
+    "N": {
+      "commit": "ff8092bc7c110148c670df412abf8a82831fc7c7",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/n02-author-02/original-records.json",
+      "container_identity": {
+        "bytes": 158309,
+        "git_blob": "5bf49700660337a4352755efd218c5878298f160",
+        "sha256": "0228c92c19df4decb94555bf26ba8e9ed1acdcba2b7bc426a5cda86d5072bfa1"
+      }
+    },
+    "C": {
+      "commit": "ff8092bc7c110148c670df412abf8a82831fc7c7",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json",
+      "container_identity": {
+        "bytes": 62520,
+        "git_blob": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+        "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+      }
+    },
+    "B": {
+      "commit": "0d15805485ff565dbad158b764bee1d405d503a8",
+      "tree": "1f217998cf1f6b7efdc8742afd5db64a1a923914",
+      "meaning": "Three direct canonical-source full GET responses at this fixed commit; rows 33, 37, 38."
+    },
+    "H": {
+      "commit": "79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/records.json",
+      "container_identity": {
+        "bytes": 111654,
+        "git_blob": "d12285c36e1e845a75e96d56b304b2f42fedee43",
+        "sha256": "58b5beb3cee5a6130ec03c9b27543f272d57a3fdab697f8e639aa044a4cf9cf4"
+      },
+      "meaning": "Exact original spec, historical waiting receipt and archive helper; not new native evidence."
+    }
+  },
+  "spec_identity": {
+    "path": "recon/tb10-successors-01-spec.json",
+    "bytes": 7675,
+    "git_blob": "b0b370be802081fe399c9c0fcb0da5662c0b18ef",
+    "sha256": "8bd6c92820e27cf118e63a2e928ced12ccdfc6cd3e5560e7443f12f2d65e4b87"
+  },
+  "index_fields": {
+    "path": "Exact original spec path, preserving the repo/ or notes/ prefix",
+    "git_blob": "Required by the original frozen spec",
+    "bytes": "Recomputed from recovered UTF-8",
+    "sha256": "Recomputed now; not misrepresented as a field in the original spec",
+    "source": "Primary N/C/B recovery source",
+    "secondary": "C for eight duplicated rows; empty otherwise"
+  }
+}

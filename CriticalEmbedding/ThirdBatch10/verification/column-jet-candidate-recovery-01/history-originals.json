@@ -1,0 +1,119 @@
+{
+  "schema": "tb10-column-jet-candidate-history-v1",
+  "native_status": "None of these source, query or mathematical-draft versions has a native result.",
+  "file_count": 4,
+  "total_original_bytes": 22065,
+  "source_revision": {
+    "schema": "tb10-n01-c3-static-revision-v1",
+    "status": "IMPLEMENTED_UNCOMPILED_NOT_ACCEPTED",
+    "before": {
+      "bytes": 5374,
+      "git_blob": "c08f8c1234e4a883e52f6271da26888bbf8f31b1",
+      "sha256": "ebe6620bb47881f56a0abfde0efa17c15f4da2183b67e065c521667b754fa989"
+    },
+    "after": {
+      "bytes": 5374,
+      "git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+      "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32"
+    },
+    "query_before": {
+      "bytes": 6677,
+      "git_blob": "33565fbedd61b7cdd91409fbc290eed6b7854e21",
+      "sha256": "89c16335d33ffc35bf2436adbd9dd10bd8b33c301c7ec9aaad743b4937db273b"
+    },
+    "query_after": {
+      "bytes": 6677,
+      "git_blob": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+      "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436"
+    },
+    "exact_unique_replacement": {
+      "from": "      smul_eq_mul] <;> ring",
+      "to": "      smul_eq_mul]\n    ring"
+    },
+    "reason": "Static pinned Mathlib unusedTactic linter review identified avoidable single-goal <;> warning risk; no compiler or linter was run.",
+    "old_version_retained": true,
+    "header_unchanged": true,
+    "query_inverse_exact": true,
+    "new_native_executions": 0
+  },
+  "handoff_revisions": {
+    "edits2": [
+      [
+        "X,F 分别为实际位置列、协向量列。",
+        "X,F 分别为实际位置列、协向量列。假设在每个 (y,t)∈B×I、每个行指标及两列位置上，X,F 各条目作为实变量 t 的函数均有实际的双侧 HasDerivAt，值取同一次物理切片的首 jet。"
+      ],
+      [
+        "若另有共同下界 0<c≤p,m，",
+        "若有 0<c≤C 且全盒 c≤p,m，"
+      ],
+      [
+        "第一条保留更大的保证常数。",
+        "第一条给出的地板是第二条的 (1+U)³ 倍。"
+      ],
+      [
+        "w≤D₀ 几乎处处",
+        "w≤D₀ 对 ν 几乎处处且 D₀ 为有限非负常数"
+      ],
+      [
+        "均取 H=iI、F=iX，故 Im H=I、Z=X、T=XᴴX。\n-",
+        "均取 H=iI、F=iX，故 Im H=I、Z=X、T=XᴴX。\n\n-"
+      ]
+    ],
+    "edits3": [
+      [
+        "其中 μ 为任意横截测度，B 可测。",
+        "其中 μ 为任意横截测度，B 可测，不要求 μ 是 SFinite。"
+      ],
+      [
+        "H 在图外的可测性不用另设。",
+        "逐切片的 C¹ 性本身不推出关于 (y,t) 的联合可测性；全域代表须另证联合可测，并在含闭盒的开缓冲上保留真实切片以传递端点双侧导数。H 在图外的可测性不用另设。"
+      ]
+    ],
+    "status": "Mathematical source-interface note, not Lean execution"
+  },
+  "current_source": {
+    "bytes": 5374,
+    "git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+    "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32"
+  },
+  "current_query": {
+    "bytes": 6677,
+    "git_blob": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+    "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436"
+  },
+  "current_handoff": {
+    "bytes": 5335,
+    "git_blob": "6c4fcbd3d87fa5a81e95f072449427794fd0ba42",
+    "sha256": "03ec60ec50e4dc88185c2fb75a9ec35915bb76e1eefd7f32eec97b915465b86f"
+  },
+  "files": [
+    {
+      "path": "candidate-01/SpectralRatioColumnJetCheck.lean",
+      "content": "import CriticalEmbedding.NewBatch06.PhysicalGram\n\nopen Filter\nopen scoped Topology ComplexOrder\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\n    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\n    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\n    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\n    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\n      (phaseImaginaryWeight (H s)).PosSemidef)\n    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\n    let T := phaseRowGram (X t) (F t)\n    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\n    let b := (T 0 1).im\n    let d := T.det.re\n    let b' := (D 0 1).im\n    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\n      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\n    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t := by\n  classical\n  intro T D b d b' d' Z\n  let gram (s : ℝ) := phaseRowGram (X s) (F s)\n  let cross (s : ℝ) := (gram s 0 1).im\n  let det (s : ℝ) := (gram s).det.re\n  have hstar {z : ℝ → ℂ} {v : ℂ} (hz : HasDerivAt z v t) :\n      HasDerivAt (fun s => star (z s)) (star v) t :=\n    Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hz\n  have hpair (A B : ℝ → Matrix ι (Fin 2) ℂ) (A₁ B₁ : Matrix ι (Fin 2) ℂ)\n      (hA : ∀ i j, HasDerivAt (fun s => A s i j) (A₁ i j) t)\n      (hB : ∀ i j, HasDerivAt (fun s => B s i j) (B₁ i j) t)\n      (i j : Fin 2) :\n      HasDerivAt (fun s => ((A s).conjTranspose * B s) i j)\n        ((A₁.conjTranspose * B t + (A t).conjTranspose * B₁) i j) t := by\n    simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,\n      ← Finset.sum_add_distrib]\n    apply HasDerivAt.fun_sum\n    intro r _\n    exact (hstar (hA r i)).mul (hB r j)\n  have hentry (i j : Fin 2) :\n      HasDerivAt (fun s => gram s i j) (D i j) t := by\n    have hfun (s : ℝ) : gram s i j = ((2 * Complex.I)⁻¹) *\n        (((X s).conjTranspose * F s) i j - ((F s).conjTranspose * X s) i j) := by\n      simp only [gram, phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]\n    simp only [hfun]\n    have hleft := hpair X F X' F' hX hF i j\n    have hright := hpair F X F' X' hF hX i j\n    apply (HasDerivAt.const_mul ((2 * Complex.I)⁻¹) (hleft.sub hright)).congr_deriv\n    simp only [D, phaseRowGram, Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply,\n      smul_eq_mul] <;> ring\n  have hcross : HasDerivAt cross b' t :=\n    Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hentry 0 1)\n  have hdetC : HasDerivAt (fun s => (gram s).det)\n      (D 0 0 * T 1 1 + T 0 0 * D 1 1 - (D 0 1 * T 1 0 + T 0 1 * D 1 0)) t := by\n    simp only [Matrix.det_fin_two]\n    exact ((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0))\n  have hdet : HasDerivAt det d' t := by\n    apply (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hdetC).congr_deriv\n    change (D 0 0 * T 1 1 + T 0 0 * D 1 1 - (D 0 1 * T 1 0 + T 0 1 * D 1 0)).re =\n      (D 0 0 * T 1 1 + T 0 0 * D 1 1 - D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    exact congrArg Complex.re (by ring)\n  have hd₀ : 0 < d := hd\n  have harg : 0 < b ^ 2 + d := add_pos_of_nonneg_of_pos (sq_nonneg b) hd₀\n  let q := Real.sqrt (b ^ 2 + d)\n  have hq : 0 < q := Real.sqrt_pos.mpr harg\n  have hq_sq : q ^ 2 = b ^ 2 + d := Real.sq_sqrt harg.le\n  have hrad : HasDerivAt (fun s => cross s ^ 2 + det s) (2 * b * b' + d') t := by\n    apply ((hcross.pow 2).add hdet).congr_deriv\n    change (2 : ℝ) * b ^ (2 - 1 : ℕ) * b' + d' = _\n    norm_num\n  let nval (s : ℝ) := cross s + Real.sqrt (cross s ^ 2 + det s)\n  have hnum : HasDerivAt nval (b' + (2 * b * b' + d') / (2 * q)) t :=\n    hcross.add (hrad.sqrt harg.ne')\n  have hnum_sq : HasDerivAt (fun s => nval s ^ 2)\n      (2 * (b + q) * (b' + (2 * b * b' + d') / (2 * q))) t := by\n    apply (hnum.pow 2).congr_deriv\n    change (2 : ℝ) * (b + q) ^ (2 - 1 : ℕ) * _ = _\n    norm_num\n  have hsquare {x e : ℝ} (he : 0 < e) :\n      spectralRatio x e = (x + Real.sqrt (x ^ 2 + e)) ^ 2 / e := by\n    rw [spectralRatio_eq_square he, div_pow, Real.sq_sqrt he.le]\n  have hcenter : spectralRatio b d = (b + q) ^ 2 / d := hsquare hd₀\n  have hmodel : HasDerivAt (fun s => nval s ^ 2 / det s)\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * q)) t := by\n    apply (hnum_sq.fun_div hdet hd₀.ne').congr_deriv\n    change (2 * (b + q) * (b' + (2 * b * b' + d') / (2 * q)) * d -\n        (b + q) ^ 2 * d') / d ^ 2 =\n      spectralRatio b d * (2 * d * b' - b * d') / (d * q)\n    rw [hcenter]\n    field_simp [hd₀.ne', hq.ne']\n    rw [show d = q ^ 2 - b ^ 2 by linarith only [hq_sq]]\n    ring\n  apply hmodel.congr_of_eventuallyEq\n  have hdnear : ∀ᶠ s in 𝓝 t, 0 < det s :=\n    hdet.continuousAt.eventually (lt_mem_nhds hd₀)\n  filter_upwards [hphase, hdnear] with s hs hds\n  have hg : twoColumnGram (Z s) = gram s :=\n    sqrtWeightedColumns_gram_eq_phaseRowGram (H s) (X s) (F s) hs.1 hs.2.1 hs.2.2\n  change spectralRatio ((twoColumnGram (Z s)) 0 1).im (twoColumnGram (Z s)).det.re =\n    nval s ^ 2 / det s\n  rw [hg]\n  exact hsquare hds\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "bytes": 5374,
+      "git_blob": "c08f8c1234e4a883e52f6271da26888bbf8f31b1",
+      "sha256": "ebe6620bb47881f56a0abfde0efa17c15f4da2183b67e065c521667b754fa989"
+    },
+    {
+      "path": "candidate-01/SpectralRatioColumnJetNativeVerification.lean",
+      "content": "import CriticalEmbedding.NewBatch06.PhysicalGram\n\nopen Filter\nopen scoped Topology ComplexOrder\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nprivate theorem tb10N01C3ColumnJetReplay\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\n    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\n    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\n    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\n    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\n      (phaseImaginaryWeight (H s)).PosSemidef)\n    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\n    let T := phaseRowGram (X t) (F t)\n    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\n    let b := (T 0 1).im\n    let d := T.det.re\n    let b' := (D 0 1).im\n    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\n      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\n    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t := by\n  classical\n  intro T D b d b' d' Z\n  let gram (s : ℝ) := phaseRowGram (X s) (F s)\n  let cross (s : ℝ) := (gram s 0 1).im\n  let det (s : ℝ) := (gram s).det.re\n  have hstar {z : ℝ → ℂ} {v : ℂ} (hz : HasDerivAt z v t) :\n      HasDerivAt (fun s => star (z s)) (star v) t :=\n    Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t hz\n  have hpair (A B : ℝ → Matrix ι (Fin 2) ℂ) (A₁ B₁ : Matrix ι (Fin 2) ℂ)\n      (hA : ∀ i j, HasDerivAt (fun s => A s i j) (A₁ i j) t)\n      (hB : ∀ i j, HasDerivAt (fun s => B s i j) (B₁ i j) t)\n      (i j : Fin 2) :\n      HasDerivAt (fun s => ((A s).conjTranspose * B s) i j)\n        ((A₁.conjTranspose * B t + (A t).conjTranspose * B₁) i j) t := by\n    simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.conjTranspose_apply,\n      ← Finset.sum_add_distrib]\n    apply HasDerivAt.fun_sum\n    intro r _\n    exact (hstar (hA r i)).mul (hB r j)\n  have hentry (i j : Fin 2) :\n      HasDerivAt (fun s => gram s i j) (D i j) t := by\n    have hfun (s : ℝ) : gram s i j = ((2 * Complex.I)⁻¹) *\n        (((X s).conjTranspose * F s) i j - ((F s).conjTranspose * X s) i j) := by\n      simp only [gram, phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]\n    simp only [hfun]\n    have hleft := hpair X F X' F' hX hF i j\n    have hright := hpair F X F' X' hF hX i j\n    apply (HasDerivAt.const_mul ((2 * Complex.I)⁻¹) (hleft.sub hright)).congr_deriv\n    simp only [D, phaseRowGram, Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply,\n      smul_eq_mul] <;> ring\n  have hcross : HasDerivAt cross b' t :=\n    Complex.imCLM.hasFDerivAt.comp_hasDerivAt t (hentry 0 1)\n  have hdetC : HasDerivAt (fun s => (gram s).det)\n      (D 0 0 * T 1 1 + T 0 0 * D 1 1 - (D 0 1 * T 1 0 + T 0 1 * D 1 0)) t := by\n    simp only [Matrix.det_fin_two]\n    exact ((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0))\n  have hdet : HasDerivAt det d' t := by\n    apply (Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hdetC).congr_deriv\n    change (D 0 0 * T 1 1 + T 0 0 * D 1 1 - (D 0 1 * T 1 0 + T 0 1 * D 1 0)).re =\n      (D 0 0 * T 1 1 + T 0 0 * D 1 1 - D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    exact congrArg Complex.re (by ring)\n  have hd₀ : 0 < d := hd\n  have harg : 0 < b ^ 2 + d := add_pos_of_nonneg_of_pos (sq_nonneg b) hd₀\n  let q := Real.sqrt (b ^ 2 + d)\n  have hq : 0 < q := Real.sqrt_pos.mpr harg\n  have hq_sq : q ^ 2 = b ^ 2 + d := Real.sq_sqrt harg.le\n  have hrad : HasDerivAt (fun s => cross s ^ 2 + det s) (2 * b * b' + d') t := by\n    apply ((hcross.pow 2).add hdet).congr_deriv\n    change (2 : ℝ) * b ^ (2 - 1 : ℕ) * b' + d' = _\n    norm_num\n  let nval (s : ℝ) := cross s + Real.sqrt (cross s ^ 2 + det s)\n  have hnum : HasDerivAt nval (b' + (2 * b * b' + d') / (2 * q)) t :=\n    hcross.add (hrad.sqrt harg.ne')\n  have hnum_sq : HasDerivAt (fun s => nval s ^ 2)\n      (2 * (b + q) * (b' + (2 * b * b' + d') / (2 * q))) t := by\n    apply (hnum.pow 2).congr_deriv\n    change (2 : ℝ) * (b + q) ^ (2 - 1 : ℕ) * _ = _\n    norm_num\n  have hsquare {x e : ℝ} (he : 0 < e) :\n      spectralRatio x e = (x + Real.sqrt (x ^ 2 + e)) ^ 2 / e := by\n    rw [spectralRatio_eq_square he, div_pow, Real.sq_sqrt he.le]\n  have hcenter : spectralRatio b d = (b + q) ^ 2 / d := hsquare hd₀\n  have hmodel : HasDerivAt (fun s => nval s ^ 2 / det s)\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * q)) t := by\n    apply (hnum_sq.fun_div hdet hd₀.ne').congr_deriv\n    change (2 * (b + q) * (b' + (2 * b * b' + d') / (2 * q)) * d -\n        (b + q) ^ 2 * d') / d ^ 2 =\n      spectralRatio b d * (2 * d * b' - b * d') / (d * q)\n    rw [hcenter]\n    field_simp [hd₀.ne', hq.ne']\n    rw [show d = q ^ 2 - b ^ 2 by linarith only [hq_sq]]\n    ring\n  apply hmodel.congr_of_eventuallyEq\n  have hdnear : ∀ᶠ s in 𝓝 t, 0 < det s :=\n    hdet.continuousAt.eventually (lt_mem_nhds hd₀)\n  filter_upwards [hphase, hdnear] with s hs hds\n  have hg : twoColumnGram (Z s) = gram s :=\n    sqrtWeightedColumns_gram_eq_phaseRowGram (H s) (X s) (F s) hs.1 hs.2.1 hs.2.2\n  change spectralRatio ((twoColumnGram (Z s)) 0 1).im (twoColumnGram (Z s)).det.re =\n    nval s ^ 2 / det s\n  rw [hg]\n  exact hsquare hds\n\nuniverse uColumnJetReplay\n\nset_option pp.universes true in\nset_option pp.explicit true in\nset_option pp.fullNames true in\n#check @tb10N01C3ColumnJetReplay.{uColumnJetReplay}\n\nexample\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\n    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\n    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\n    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\n    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\n      (phaseImaginaryWeight (H s)).PosSemidef)\n    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\n    let T := phaseRowGram (X t) (F t)\n    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\n    let b := (T 0 1).im\n    let d := T.det.re\n    let b' := (D 0 1).im\n    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\n      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\n    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t :=\n  @tb10N01C3ColumnJetReplay ι inferInstance inferInstance X F H t X' F' hX hF hphase hd\n\n#print axioms tb10N01C3ColumnJetReplay\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "bytes": 6677,
+      "git_blob": "33565fbedd61b7cdd91409fbc290eed6b7854e21",
+      "sha256": "89c16335d33ffc35bf2436adbd9dd10bd8b33c301c7ec9aaad743b4937db273b"
+    },
+    {
+      "path": "handoff-draft-01/scalar-density-handoff.md",
+      "content": "# 从实际二列谱比的一阶导数到单标签抽样密度\n\n固定论文 `60a95780c6dbbfca98a43b67b6837965cf17ff1d`，TeX 1952–1957、2428–2441、2808–2829、2846–2851。本交接给出已有接口的数学接线。C3 为一个已写成、尚未原生编译的匿名检查，候选 02 的 Git blob 是 `3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e`；C2 也是匿名检查。可复用的公开切片定理是 N01 的 `CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge`（SubmersionSlicing.lean 72，`3cd89cfff3484a29c8370215d146bf67856eca7f`）。本交接不新增声明或认领。\n\n## 同一物理读数\n\n固定一张广角抽样图和一个标签。在源盒 B×I（I=[l,r]）上固定横向变量 y，点号表示沿同一实角坐标 t 的环境导数。X,F 分别为实际位置列、协向量列。设 T=(XᴴF−FᴴX)/(2i)，上标 ᴴ 表示共轭转置。b=Im T₀₁，d=Re det T>0。以真实对称相位矩阵 H 定义 Z=√(Im H)X。在每个受检点的 t 邻域，HX=F、Im H 半正定，故 ZᴴZ=T。B06 `sqrtWeightedColumns_gram_eq_phaseRowGram`（PhysicalGram.lean 77，`3edb960d764b1677df311a55251b1e2071cb6867`）给出该等式；无需对矩阵平方根求导。\n\np=λ₊、m=|λ₋| 均为正数，取自同一 Z 的二列算子。B06 `signed_gram_eigenvalues` 与 `signed_gram_roots_eq`（GramEigenvaluePair.lean 36、55，`8fc59620f870a7b902f93f64cd2b4fae77cfaaaa`）识别真实有号谱支。设 q=√(b²+d)，定义式给 p=2(b+q)、m=2(q−b)、R=p/m。于是 pm=4d，p+m=4q，p−m=4b。C3 用原始两表的四项乘积导数计算 ḃ、ḋ。令 J=2d ḃ−b ḋ，Ṙ=RJ/(dq)，从而\n\n```text\nm²(p+m) Ṙ = 16J.\n```\n\n## 两条推前估计\n\n**直接对 R 切片。** 若整个 B×I 上 p,m≤C（C>0），而 |J|≥γ>0，则 m²(p+m)≤2C³，故每一切片点有 |Ṙ|≥G=8γ/C³。此步无须另给 p、m 对零的统一距离。令 ν=(μ.prod volume).restrict(B×I)，其中 μ 为任意横截测度，B 可测。空盒或单点纵区间给零源测度；C>0、γ>0 均显式给定。N01 给 R₍*₎ν ≤ [μ(B)·(ENNReal.ofReal G)⁻¹] • volume。若横截质量无穷，结论仍是扩展非负实数不等式；要给有限概率上界须有实际横截质量上界。\n\n**先对 u=2b/√d 归一化。** 同一条切片上 u̇=J/(d√d)；d=pm/4≤C²/4，故 |u̇|≥8γ/C³。若另有共同下界 0<c≤p,m，则 u=√(p/m)−√(m/p) 给 |u|≤U=(C−c)/√(Cc)。由 B06 `spectralRatio_eq_square`、`spectralRatio_identity`（SpectralRatio.lean 76、117，`3b50d716d522684150ce03b75f94220609168e6b`），R=spectralRatio(u,4)。C2 所检验的归一化计算给同一 R 的导数地板 G/(1+U)³，再用 N01。若原始几何只给 |u̇|≥α 及 |u|≤U，直接代入 α/(1+U)³ 即可。两条路线计算同一个谱比的同一条推前律；当已有 J 的地板和两侧谱速上界时，第一条保留更大的保证常数。\n\n**测度和尺度。** 可用原始 X,F 的条目构造全域可测代表 R₀=spectralRatio(b,d)：条目联合可测时，有限 Gram 收缩、实虚部、平方根和可测商都保持可测。若物理数据只在缓冲图内给出，须交付在包含采样闭盒的开缓冲内保持实际函数的可测代表。邻域图等式允许把 R 与 R₀ 的环境导数等同，包括区间两端；对受限测度，盒上的逐点等式已由 `ae_restrict_mem`、`Measure.map_congr` 保证推前相等。H 在图外的可测性不用另设。若论文给的归一化源为 ν.withDensity w，w≤D₀ 几乎处处，B07 `map_withDensity_le_of_map_le_smul` 再乘一次 D₀。在实际宽坐标沿纵向作中心加 a 倍归一化位移，a=r_S h^σ>0，切片导数及 J 同乘 a。若 γ 是宽坐标地板，第一条的归一化地板为 aG，第二条为 aG/(1+U)³；若 γ 已在归一化源中测得，原式直接使用。选定图、源密度、横截质量、全盒收缩后的域包含和真实参数方向必须来自同一抽样；非线性换图应留在读数复合中或另付实际测度转换。对 h 的幂估计须在固定菜单下有不随 h 退化的 γ,C,D₀、横截质量等界。\n\n## 两个实际 Gram 检验\n\n均取 H=iI、F=iX，故 Im H=I、Z=X、T=XᴴX。\n- 在 0≤t≤1 取 X=(1+t)·[[1,i],[0,1]]。b=(1+t)²，d=(1+t)⁴，而 J=0，R恒为 (1+√2)²。即便图正定且 ḃ≥2 也得不到 R 的非零地板；对正长度窗口的常值读数，正质量源会推成点质量。\n- 取 X=[[1,i],[0,1+t]]。在 t=0 有 b=1、ḃ=0、d=1、ḋ=2、J=−2，故 Ṙ=−√2 R≠0。非零读取也可能全部来自 ḋ 项。\n\n原物理 owner 仍须证明所选真实角方向上的首 jet、J 的全窗下界，以及同一图与原始抽样源的识别。H31 已经给出真谱比闭窗地板的场合，直接使用该地板即可。上述等式未替代未知物理输入，也不涉及 Theorem 1 的最终见证。\n",
+      "bytes": 4889,
+      "git_blob": "a423d98094f395d046d6b738e7d4b5057f30520a",
+      "sha256": "cf60f7ab93f24cb8812fec86bc81368dfe849a749bd16421b3e01bef89dd7dc9"
+    },
+    {
+      "path": "handoff-draft-02/scalar-density-handoff.md",
+      "content": "# 从实际二列谱比的一阶导数到单标签抽样密度\n\n固定论文 `60a95780c6dbbfca98a43b67b6837965cf17ff1d`，TeX 1952–1957、2428–2441、2808–2829、2846–2851。本交接给出已有接口的数学接线。C3 为一个已写成、尚未原生编译的匿名检查，候选 02 的 Git blob 是 `3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e`；C2 也是匿名检查。可复用的公开切片定理是 N01 的 `CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge`（SubmersionSlicing.lean 72，`3cd89cfff3484a29c8370215d146bf67856eca7f`）。本交接不新增声明或认领。\n\n## 同一物理读数\n\n固定一张广角抽样图和一个标签。在源盒 B×I（I=[l,r]）上固定横向变量 y，点号表示沿同一实角坐标 t 的环境导数。X,F 分别为实际位置列、协向量列。假设在每个 (y,t)∈B×I、每个行指标及两列位置上，X,F 各条目作为实变量 t 的函数均有实际的双侧 HasDerivAt，值取同一次物理切片的首 jet。设 T=(XᴴF−FᴴX)/(2i)，上标 ᴴ 表示共轭转置。b=Im T₀₁，d=Re det T>0。以真实对称相位矩阵 H 定义 Z=√(Im H)X。在每个受检点的 t 邻域，HX=F、Im H 半正定，故 ZᴴZ=T。B06 `sqrtWeightedColumns_gram_eq_phaseRowGram`（PhysicalGram.lean 77，`3edb960d764b1677df311a55251b1e2071cb6867`）给出该等式；无需对矩阵平方根求导。\n\np=λ₊、m=|λ₋| 均为正数，取自同一 Z 的二列算子。B06 `signed_gram_eigenvalues` 与 `signed_gram_roots_eq`（GramEigenvaluePair.lean 36、55，`8fc59620f870a7b902f93f64cd2b4fae77cfaaaa`）识别真实有号谱支。设 q=√(b²+d)，定义式给 p=2(b+q)、m=2(q−b)、R=p/m。于是 pm=4d，p+m=4q，p−m=4b。C3 用原始两表的四项乘积导数计算 ḃ、ḋ。令 J=2d ḃ−b ḋ，Ṙ=RJ/(dq)，从而\n\n```text\nm²(p+m) Ṙ = 16J.\n```\n\n## 两条推前估计\n\n**直接对 R 切片。** 若整个 B×I 上 p,m≤C（C>0），而 |J|≥γ>0，则 m²(p+m)≤2C³，故每一切片点有 |Ṙ|≥G=8γ/C³。此步无须另给 p、m 对零的统一距离。令 ν=(μ.prod volume).restrict(B×I)，其中 μ 为任意横截测度，B 可测。空盒或单点纵区间给零源测度；C>0、γ>0 均显式给定。N01 给 R₍*₎ν ≤ [μ(B)·(ENNReal.ofReal G)⁻¹] • volume。若横截质量无穷，结论仍是扩展非负实数不等式；要给有限概率上界须有实际横截质量上界。\n\n**先对 u=2b/√d 归一化。** 同一条切片上 u̇=J/(d√d)；d=pm/4≤C²/4，故 |u̇|≥8γ/C³。若有 0<c≤C 且全盒 c≤p,m，则 u=√(p/m)−√(m/p) 给 |u|≤U=(C−c)/√(Cc)。由 B06 `spectralRatio_eq_square`、`spectralRatio_identity`（SpectralRatio.lean 76、117，`3b50d716d522684150ce03b75f94220609168e6b`），R=spectralRatio(u,4)。C2 所检验的归一化计算给同一 R 的导数地板 G/(1+U)³，再用 N01。若原始几何只给 |u̇|≥α 及 |u|≤U，直接代入 α/(1+U)³ 即可。两条路线计算同一个谱比的同一条推前律；当已有 J 的地板和两侧谱速上界时，第一条给出的地板是第二条的 (1+U)³ 倍。\n\n**测度和尺度。** 可用原始 X,F 的条目构造全域可测代表 R₀=spectralRatio(b,d)：条目联合可测时，有限 Gram 收缩、实虚部、平方根和可测商都保持可测。若物理数据只在缓冲图内给出，须交付在包含采样闭盒的开缓冲内保持实际函数的可测代表。邻域图等式允许把 R 与 R₀ 的环境导数等同，包括区间两端；对受限测度，盒上的逐点等式已由 `ae_restrict_mem`、`Measure.map_congr` 保证推前相等。H 在图外的可测性不用另设。若论文给的归一化源为 ν.withDensity w，w≤D₀ 对 ν 几乎处处且 D₀ 为有限非负常数，B07 `map_withDensity_le_of_map_le_smul` 再乘一次 D₀。在实际宽坐标沿纵向作中心加 a 倍归一化位移，a=r_S h^σ>0，切片导数及 J 同乘 a。若 γ 是宽坐标地板，第一条的归一化地板为 aG，第二条为 aG/(1+U)³；若 γ 已在归一化源中测得，原式直接使用。选定图、源密度、横截质量、全盒收缩后的域包含和真实参数方向必须来自同一抽样；非线性换图应留在读数复合中或另付实际测度转换。对 h 的幂估计须在固定菜单下有不随 h 退化的 γ,C,D₀、横截质量等界。\n\n## 两个实际 Gram 检验\n\n均取 H=iI、F=iX，故 Im H=I、Z=X、T=XᴴX。\n\n- 在 0≤t≤1 取 X=(1+t)·[[1,i],[0,1]]。b=(1+t)²，d=(1+t)⁴，而 J=0，R恒为 (1+√2)²。即便图正定且 ḃ≥2 也得不到 R 的非零地板；对正长度窗口的常值读数，正质量源会推成点质量。\n- 取 X=[[1,i],[0,1+t]]。在 t=0 有 b=1、ḃ=0、d=1、ḋ=2、J=−2，故 Ṙ=−√2 R≠0。非零读取也可能全部来自 ḋ 项。\n\n原物理 owner 仍须证明所选真实角方向上的首 jet、J 的全窗下界，以及同一图与原始抽样源的识别。H31 已经给出真谱比闭窗地板的场合，直接使用该地板即可。上述等式未替代未知物理输入，也不涉及 Theorem 1 的最终见证。\n",
+      "bytes": 5125,
+      "git_blob": "e8fc35b01d7da1b3a2c4fa979d0b55ac76f9b9b3",
+      "sha256": "dcdb52e1c27e127c391fa56c2cf914e72b9f6892a7036d3b10c6265542ae23d7"
+    }
+  ]
+}

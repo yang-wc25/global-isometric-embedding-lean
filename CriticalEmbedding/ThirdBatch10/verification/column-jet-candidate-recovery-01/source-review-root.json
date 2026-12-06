@@ -1,0 +1,86 @@
+{
+  "schema": "tb10-n01-c3-root-source-review-v1",
+  "checked_utc": "2026-12-06 22:39:25 UTC",
+  "status": "IMPLEMENTED_UNCOMPILED_NOT_ACCEPTED",
+  "candidate": {
+    "bytes": 5374,
+    "git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+    "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32"
+  },
+  "private_query": {
+    "bytes": 6677,
+    "git_blob": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+    "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436"
+  },
+  "frozen_header": {
+    "bytes": 1171,
+    "git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+    "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+  },
+  "phase_one_commit": "b66bc94fb6163dfd76c8bbad4c30934658348013",
+  "implementation_gate": {
+    "commit": "b66bc94fb6163dfd76c8bbad4c30934658348013",
+    "rootPost": {
+      "bytes": 9111,
+      "git_blob": "13be63f0638c4121d834d510577c9eaafe33dd6b",
+      "sha256": "166caf8bcf8d227af5ce721a4de1cc554c22ddedc21b2b0457cb70fc343859f6"
+    },
+    "independentPost": {
+      "bytes": 3782,
+      "git_blob": "0d1ed05dbf9d15dd817b1eb190e86ee76537ff9e",
+      "sha256": "c698457db52bf23640de84785caef02117d18ce4a83fedbb6a27e855b0b20a3d"
+    },
+    "rootReceivedAndMatchedAt": "2026-12-06 22:23:34 UTC",
+    "phaseOneDualFullReadbackComplete": true,
+    "sourceBodyAbsentAtGate": true,
+    "newNativeAcceptance": 0
+  },
+  "mechanical_checks": {
+    "header_erasure_exact": true,
+    "query_erasure_exact": true,
+    "body_insertion_bytes": 4203,
+    "instrumentation_bytes": 1270,
+    "ordinary_imports": [
+      "CriticalEmbedding.NewBatch06.PhysicalGram"
+    ],
+    "source_anonymous_examples": 1,
+    "source_public_declarations": 0,
+    "source_placeholder_tokens": [],
+    "query_private_theorems": [
+      "tb10N01C3ColumnJetReplay"
+    ],
+    "query_axiom_target": "tb10N01C3ColumnJetReplay",
+    "query_full_type_reapplication": true
+  },
+  "mathematical_checks": [
+    "Real-time conjugation uses a real continuous linear map, not a holomorphic conjugation derivative.",
+    "Both argument slots of the actual phaseRowGram vary; the candidate computes all four matrix entries from X,F derivatives.",
+    "The determinant derivative contains four product-rule terms with both off-diagonal terms subtracted.",
+    "The scalar quotient identity is R' = R*(2*d*b' - b*d')/(d*sqrt(b^2+d)). Both denominators are positive from d>0; no nonzero cross or slope is imposed.",
+    "The same weighted columns' Gram equals the raw X,F Gram on the given graph/PSD neighborhood. No differentiability of H or of the matrix square root is assumed.",
+    "The neighborhood positivity needed to rewrite the ratio is proved from the actual raw determinant derivative."
+  ],
+  "ownership_checks": [
+    "The single anonymous head is unchanged from claim 7465823737 and phase-one b66bc94f.",
+    "B06 physical selection, its same-chart geometry, the nonzero J-floor and the actual sampling law remain their existing owners' obligations.",
+    "No canonical Lean file is installed by this archive, and neither anonymous C2 nor C3 is exposed as a public theorem."
+  ],
+  "known_limits": [
+    "Lean elaboration, strict warnings and actual private axiom output remain unknown.",
+    "Source review and byte reconstruction do not establish native acceptance.",
+    "The original 35669 terminal state remains UNKNOWN; no requeue or lock operation was made.",
+    "The exact global Theorem 1 and full dependency closure remain OPEN; default root Lake is a definition-only target."
+  ],
+  "independent_review": {
+    "bytes": 3454,
+    "git_blob": "eb41fb4e84fabf28ef368e3791e3dd7abc07c71e",
+    "sha256": "06c8a7a71059a58037f6d94c3877722df5261c4a004f2747733b22b457351229"
+  },
+  "reuse_review": {
+    "bytes": 3592,
+    "git_blob": "e086bee296b41078026d3a24e35215eea23c3bd7",
+    "sha256": "44eabef2839842d4cbdb2b20ab53a04f4a6e3473338256ec792694870cb35923"
+  },
+  "new_native_executions": 0,
+  "new_native_acceptances": 0
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "tb10-column-jet-candidate-recovery-manifest-v1",
+  "status": "C3 IMPLEMENTED_UNCOMPILED; private query UNRUN; old native terminal UNKNOWN",
+  "file_count_excluding_manifest": 19,
+  "total_bytes_excluding_manifest": 191910,
+  "canonical_lean_changes": 0,
+  "dependency_graph_changes": 0,
+  "new_native_acceptances": 0,
+  "scope": "CriticalEmbedding/ThirdBatch10/",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/history-originals.json",
+      "bytes": 26946,
+      "git_blob": "549bf8d783cb1766d0f9418663c42e153b45b985",
+      "sha256": "09f9de0e3ea8f3359a17dc3aea7e9cb0036a68bab9ff1cbf02afcab47fe0504d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/implementation-gate.json",
+      "bytes": 591,
+      "git_blob": "4ccfc1b4ac0e2993a62ddde7d0802200617b0074",
+      "sha256": "bfc7a79fb6a6c16a88efe98114354491f0b4bad4aff71da5b2083d0c5c5f06a1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/native-resumption-plan.json",
+      "bytes": 1820,
+      "git_blob": "4e083f0fe26d98839b6dde03955584195578d242",
+      "sha256": "4be58d1f5818d22a19cebd371633651e151e52db330b4390f96872b0a64bfb00"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/phase1-independent-post.md",
+      "bytes": 3782,
+      "git_blob": "0d1ed05dbf9d15dd817b1eb190e86ee76537ff9e",
+      "sha256": "c698457db52bf23640de84785caef02117d18ce4a83fedbb6a27e855b0b20a3d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/phase1-independent-pre.md",
+      "bytes": 4252,
+      "git_blob": "8928c2504111b1f01fe2943853f418446716b347",
+      "sha256": "954ac3fa763b1af12dd49941995cff384b93eee59034bd6a0b8147ea58e636b7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/phase1-mutations.json",
+      "bytes": 86006,
+      "git_blob": "f2d21bf94285797a5e66e8f200770265a63f5f3d",
+      "sha256": "775e4804a76e2eceadb7531243fa7a31aadb44685739839de9237fc2293887af"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/phase1-publication-notice.json",
+      "bytes": 7532,
+      "git_blob": "7056d61d289203aa1cc3c2ff611ef18a619316db",
+      "sha256": "5e34bfb8bd5a3a6f00198c2ef734ce8160f1c4b58c396fe74e7556db2716fd7e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/phase1-root-post.json",
+      "bytes": 9111,
+      "git_blob": "13be63f0638c4121d834d510577c9eaafe33dd6b",
+      "sha256": "166caf8bcf8d227af5ce721a4de1cc554c22ddedc21b2b0457cb70fc343859f6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/README.md",
+      "bytes": 4224,
+      "git_blob": "97312102536d22df043dfed607dbde5e78be403e",
+      "sha256": "3624d372dfb6df60889c03b4c7acc75bf25d7acb739a87fbcd41514ab0da72ad"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/scalar-density-handoff.md",
+      "bytes": 5335,
+      "git_blob": "6c4fcbd3d87fa5a81e95f072449427794fd0ba42",
+      "sha256": "03ec60ec50e4dc88185c2fb75a9ec35915bb76e1eefd7f32eec97b915465b86f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/scalar-density-review.md",
+      "bytes": 3841,
+      "git_blob": "a46956119327ae7077ecb227990ffd5a791b1af4",
+      "sha256": "c4a740885045ca7247167d9fff1d5c9487835ec8f83c012f8bf36a670521638b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/source-review-independent.md",
+      "bytes": 3454,
+      "git_blob": "eb41fb4e84fabf28ef368e3791e3dd7abc07c71e",
+      "sha256": "06c8a7a71059a58037f6d94c3877722df5261c4a004f2747733b22b457351229"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/source-review-reuse.md",
+      "bytes": 3592,
+      "git_blob": "e086bee296b41078026d3a24e35215eea23c3bd7",
+      "sha256": "44eabef2839842d4cbdb2b20ab53a04f4a6e3473338256ec792694870cb35923"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/source-review-root.json",
+      "bytes": 4000,
+      "git_blob": "bb77121f372455cd3cbe8a590e523966f86d8f8a",
+      "sha256": "ca543b83e228d0bedf2c52b3cc811cb3abfcf77c9217f3aabe46409547028875"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt",
+      "bytes": 5374,
+      "git_blob": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+      "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt",
+      "bytes": 6677,
+      "git_blob": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+      "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/successor-input-index.json",
+      "bytes": 9092,
+      "git_blob": "f9c4172c218411a9b358c9d25ba62743c59a8e68",
+      "sha256": "fe31a44895062f3599e9ee6ed75faeb45a5c575b4a7482f9cf0ad98ec50165d4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/successor-recovery-report.json",
+      "bytes": 5009,
+      "git_blob": "25a120eb7783c0242e0d7aee11deed10b963e202",
+      "sha256": "d13cc0fa26428d459126e12206a410e9c0b0b299a2dfbbfec0e9a8ab8d9ef8f7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/scalar-density-final-cross-check.md",
+      "bytes": 1272,
+      "git_blob": "dfb84306e4df603c87690387fd2fb938f54414f6",
+      "sha256": "e9a6e573b25507308a7c8b7d1bee96db264ba2ceac78d72b813209db7427bf79"
+    }
+  ]
+}

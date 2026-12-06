@@ -1,0 +1,50 @@
+{
+  "status": "PLAN_ONLY_NOT_SUBMITTED",
+  "original_request_must_first_be_reconciled": 35669,
+  "restore_same_environment": true,
+  "preconditions": [
+    "Read original tb10-successors-01 receipt, all raw outputs, original process status and the existing lock identities before deciding any resumption.",
+    "Recheck all 38 frozen inputs, original runner/spec and pinned package heads; preserve any interrupted or partial run as an original attempt.",
+    "Keep original J6d/J6e/C2 serial work and its actual outcome separate from C3.",
+    "Only after original work is reconciled, install the exact candidate 02 and same-body private query in their authorized paths, then freeze their actual closure against current source pins."
+  ],
+  "future_order": [
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-R",
+      "../notes/audit",
+      "../notes/audit/SpectralRatioColumnJetNativeVerification.lean"
+    ],
+    [
+      "lake",
+      "build"
+    ]
+  ],
+  "required_evidence": [
+    "Original command arrays, stdout/stderr, start/end, ordinary exit code and stop-on-first-nonzero behavior.",
+    "Actual full frozen type and private #print axioms output; reject omitted type components, sorryAx or custom axioms.",
+    "Exact before/after input identity checks and a truthful package-check time scope.",
+    "An explicit statement that root default Lake currently checks the target definition only; it is not Theorem 1."
+  ],
+  "submitted": false,
+  "executed": false,
+  "new_native_successes": 0
+}

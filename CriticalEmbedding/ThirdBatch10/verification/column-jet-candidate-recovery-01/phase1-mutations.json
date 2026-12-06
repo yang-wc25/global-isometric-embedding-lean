@@ -1,0 +1,430 @@
+{
+  "schema": "tb10-c3-phase1-cloud-publication-original-evidence-v1",
+  "scope": "Historical phase-one publication b66bc94f; this file is not a receipt for the present candidate archive.",
+  "tree_calls": [
+    {
+      "purpose": "Full-content prepublication review after executor loss; no commit/ref",
+      "base_commit": "bdac39ba234f85204ed4022ba3c3abe9689850d3",
+      "base_tree": "079a79d2cfc6bb52fd4fe1989106e127f7fa9ca4",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "0dce7d000a6ea118585b9bb4feb76003a11be1d5"
+        },
+        "isError": false
+      }
+    },
+    {
+      "purpose": "Publication tree prepared on an observed main which advanced before commit; no commit/ref",
+      "base_commit": "1c81c4366b9fa1595f0370048f72fdffa2453ac4",
+      "base_tree": "e305b6b0ec65a4097afd5c591ac8a13ee29d29af",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "30708ede0a81e846da59e83476c5028eb1fcc9d7"
+        },
+        "isError": false
+      }
+    },
+    {
+      "purpose": "Final tree based on freshly observed main",
+      "base_commit": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+      "base_tree": "51960df21347b343cdb9e90e3f186b41d4b4df37",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "81b3bb8f5897e54e84d5073ea7cc713a538ddd0a"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "tree_elements_identity": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/COLUMN_JET_PLAN.md",
+      "bytes": 5561,
+      "git_blob": "8e1699b9b7ea7c50a30326a80bad3f3cbc60479a",
+      "sha256": "066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 20345,
+      "git_blob": "a161b3a462a1b0c3bd2cb740c854b27983218451",
+      "sha256": "384bc17a956a75c1a6bc3d5ea47c5ff8c206bffb7491d42d13b7696ed84f57ed"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01ColumnJet.lean.txt",
+      "bytes": 1171,
+      "git_blob": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+      "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/column-jet-spectral-ratio-preclaim.md",
+      "bytes": 6415,
+      "git_blob": "63eb579af48b2a821fd2517d7202aa8a49401d81",
+      "sha256": "c48a3fd37af555a677d902018a206005c5f6c95a0a029b3646a6c7781b95629b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/global-target-quantifier.md",
+      "bytes": 7978,
+      "git_blob": "81f7a8ee226d346c8d5ce333b68423e23a4d8295",
+      "sha256": "2b268bc41502487eae9de0abb5c0db4ff20b8c769566dc80c0e67c053160b984"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/opened-ratio-column-jet-reuse.md",
+      "bytes": 6403,
+      "git_blob": "69361f0194b7e9078e8a4cb73624e39fd80efb55",
+      "sha256": "3af542047c9fbf5527712ee71f8966f2f39d7d9ac8e9f1bf208fbe2044ac5916"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/reviews/physical-gram-first-jet.md",
+      "bytes": 6256,
+      "git_blob": "74c0605395a357c066685c3e61f2fac58c05e0c3",
+      "sha256": "07f576cf79107d6825b4d271628df55e9f97ca12f255f8e20706be9d68ec177d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 21830,
+      "git_blob": "a3c95b420d717ae9752b3be12584d11326fd6d6d",
+      "sha256": "d6d51ad775789866817c949c8cb4a818ea13173c99eccca2e12575abc217d60e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/MANIFEST.json",
+      "bytes": 3604,
+      "git_blob": "139e8b1529826eee31fd71cdd55646d60eadd5ed",
+      "sha256": "8a6f594bf8c39fb923144c362611b75ee8355a933afbccd225491cded7387674"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/claim-readback.json",
+      "bytes": 8737,
+      "git_blob": "163f32c537f34b3bcc569d251ebee78a3d66d3c9",
+      "sha256": "ae2627cfba91cb26d4346d8693d2ca0427fe2091bb505d6f832f9f0e97f930bd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/dependency-originals.json",
+      "bytes": 110858,
+      "git_blob": "7902e137442225abf907b20c805624c53d500919",
+      "sha256": "ae5c190f335cc011b3390c1eedcdb3a0c39a15f454af7ba8357d44a7d771096e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/sampling-handoff-independent-postpublication.md",
+      "bytes": 4026,
+      "git_blob": "6c05ac0e59e1c16f93e49e5ab779c5f3ab3c4e85",
+      "sha256": "dc52cf6f02ee736d6f2b50fbfe92686719303b0b3f4dd12a28e66c19cbabcbf5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/sampling-handoff-root-postpublication.json",
+      "bytes": 3623,
+      "git_blob": "a1f77726123b2491c0a93853dddac2122ef769a9",
+      "sha256": "853313a5e519a335256241cec344952e0c6aad5103bfc77325f164c148ab17f6"
+    }
+  ],
+  "actual_commit_call": {
+    "request": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "parent_sha": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+      "tree_sha": "81b3bb8f5897e54e84d5073ea7cc713a538ddd0a",
+      "message": "ThirdBatch10: freeze actual column-jet spectral-ratio consumer and dependency graph"
+    },
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "sha": "b66bc94fb6163dfd76c8bbad4c30934658348013"
+      },
+      "isError": false
+    }
+  },
+  "actual_ref_call": {
+    "request": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "branch_name": "main",
+      "expected_sha": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+      "force": false,
+      "sha": "b66bc94fb6163dfd76c8bbad4c30934658348013"
+    },
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    }
+  },
+  "immediate_main_get": {
+    "meaning": "Complete parsed content of the actual immediate GET response retained by root; serialization here is new, underlying response object is unchanged.",
+    "data": {
+      "sha": "b66bc94fb6163dfd76c8bbad4c30934658348013",
+      "node_id": "C_kwDOWG6pJNoAKGI2NmJjOTRmYjYxNjNkZmQ3NmM4YmJhZDRjMzA5MzQ2NTgzNDgwMTM",
+      "commit": {
+        "author": {
+          "name": "yang-wc25",
+          "email": "yang-wen-chang@qq.com",
+          "date": "2026-12-06T22:19:33Z"
+        },
+        "committer": {
+          "name": "yang-wc25",
+          "email": "yang-wen-chang@qq.com",
+          "date": "2026-12-06T22:19:33Z"
+        },
+        "message": "ThirdBatch10: freeze actual column-jet spectral-ratio consumer and dependency graph",
+        "tree": {
+          "sha": "81b3bb8f5897e54e84d5073ea7cc713a538ddd0a",
+          "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/81b3bb8f5897e54e84d5073ea7cc713a538ddd0a"
+        },
+        "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/commits/b66bc94fb6163dfd76c8bbad4c30934658348013",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/commits/b66bc94fb6163dfd76c8bbad4c30934658348013",
+      "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/b66bc94fb6163dfd76c8bbad4c30934658348013",
+      "comments_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/commits/b66bc94fb6163dfd76c8bbad4c30934658348013/comments",
+      "author": {
+        "login": "yang-wc25",
+        "id": 255954657,
+        "node_id": "U_kgDOD0GO4Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/255954657?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yang-wc25",
+        "html_url": "https://github.com/yang-wc25",
+        "followers_url": "https://api.github.com/users/yang-wc25/followers",
+        "following_url": "https://api.github.com/users/yang-wc25/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yang-wc25/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yang-wc25/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yang-wc25/subscriptions",
+        "organizations_url": "https://api.github.com/users/yang-wc25/orgs",
+        "repos_url": "https://api.github.com/users/yang-wc25/repos",
+        "events_url": "https://api.github.com/users/yang-wc25/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yang-wc25/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "yang-wc25",
+        "id": 255954657,
+        "node_id": "U_kgDOD0GO4Q",
+        "avatar_url": "https://avatars.githubusercontent.com/u/255954657?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/yang-wc25",
+        "html_url": "https://github.com/yang-wc25",
+        "followers_url": "https://api.github.com/users/yang-wc25/followers",
+        "following_url": "https://api.github.com/users/yang-wc25/following{/other_user}",
+        "gists_url": "https://api.github.com/users/yang-wc25/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/yang-wc25/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/yang-wc25/subscriptions",
+        "organizations_url": "https://api.github.com/users/yang-wc25/orgs",
+        "repos_url": "https://api.github.com/users/yang-wc25/repos",
+        "events_url": "https://api.github.com/users/yang-wc25/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/yang-wc25/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+          "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/commits/ec22347ccca133f7ed8cb636f3c19d670a546fc5",
+          "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/commit/ec22347ccca133f7ed8cb636f3c19d670a546fc5"
+        }
+      ],
+      "stats": {
+        "total": 653,
+        "additions": 653,
+        "deletions": 0
+      },
+      "files": [
+        {
+          "sha": "8e1699b9b7ea7c50a30326a80bad3f3cbc60479a",
+          "filename": "CriticalEmbedding/ThirdBatch10/COLUMN_JET_PLAN.md",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2FCOLUMN_JET_PLAN.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2FCOLUMN_JET_PLAN.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2FCOLUMN_JET_PLAN.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,18 @@\n+# TB10.N01.C3 proposal for the opened spectral-ratio derivative\n+\n+**Deliverable under review.** One anonymous example in `CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean`, with its mathematical header in `interfaces/N01ColumnJet.lean.txt`. The current 1171-byte proposal has Git blob `baef2f72ed9e0bf61c02b2f45846cf02fe38ccab` and SHA-256 `2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc`. Its one ordinary import is `CriticalEmbedding.NewBatch06.PhysicalGram`. It adds zero public names. This is an input calculation for N01. Its conclusion ends at the actual ratio’s first derivative. Public N01 is applied later in the proof of the physical sample law.\n+\n+| Step | Inputs and required output |\n+| --- | --- |\n+| C3.1 — differentiate actual row entries | For every row and each of two columns, use the hypotheses `HasDerivAt` for `X` and `F` on the same real parameter. Expand `phaseRowGram` at each of its four entries. Compose the row derivatives with `Complex.conjCLE.toContinuousLinearMap` and use the product rule and `HasDerivAt.fun_sum` over the finite row index. The derivative matrix at the center is $D=T(X',F)+T(X,F')$ with $T=\\operatorname{phaseRowGram}$. Keep the cross entry order $(0,1)$ and the prefactor $(2i)^{-1}$. |\n+| C3.2 — differentiate the two real readings | Compose the entry $(0,1)$ with `Complex.imCLM`. Expand `Matrix.det_fin_two` and use `Complex.reCLM` after the two products, giving $b'=\\Im D_{01}$ and $d'=\\Re(D_{00}T_{11}+T_{00}D_{11}-D_{01}T_{10}-T_{01}D_{10})$. The real part applies to the complex determinant. The calculation yields `HasDerivAt` for each scalar reading. |\n+| C3.3 — differentiate the general scalar ratio | At the center $d>0$. Continuity of the real determinant reading gives $d(s)>0$ on its germ and licenses B06 `spectralRatio_eq_square` there. Set $q=\\sqrt{b^2+d}$. Use the derivative of the square root, quotient and square. The identity $(q-b)(q+b)=d$, together with $q>|b|$, yields the derivative $R(2db'-bd')/(dq)$. As a specialization, $b=0$ recovers the original G4 formula. No sign or vanishing assumption on $b$ is needed. |\n+| C3.4 — identify the actual weighted columns on the germ | For each point satisfying the supplied `hphase`, use `sqrtWeightedColumns_gram_eq_phaseRowGram` for the same $H,X,F$. Rewrite both `gramCross` and `gramDet` of $Z(s)=\\sqrt{\\Im H(s)}X(s)$. This is one joint neighborhood in the real curve parameter. The regularity input covers $X,F$ at the center alone. The graph/positivity hypotheses concern that full germ. |\n+| C3.5 — transfer the derivative | Apply `HasDerivAt.congr_of_eventuallyEq` using C3.3 and C3.4. The result is the derivative of `fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s))` with the stated polynomial numerator from the raw table jets. These internal steps form one anonymous implementation. |\n+| C3.6 — verify the exact source | After registration and phase-one publication, the coordinator and independent reviewer each read back all files at the exact commit. Once the coordinator confirms both full readbacks, the coordinator notifies the original proof developer to begin implementation. Compare the implemented anonymous type with its frozen header. Run an explicit `lake build CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck`, raw `lake env lean -j 1 -DwarningAsError=true` on that source, an independent private replay carrying the full anonymous proof and checking the frozen type and `#print axioms`, and default `lake build`. Preserve all command outputs, failures, warnings, hashes and final statuses. As the proof is anonymous, the independent query must bind that actual body privately. The canonical module exports no invented theorem name for the query to inspect. |\n+\n+C3.1 feeds C3.2, then C3.3. C3.4 independently supplies the germ to C3.5. The following are two static mathematical checks for the scalar algebra at a nonzero cross entry. With $H=iI$, $F=iX$, and $X=\\left(\\begin{smallmatrix}1&it\\\\0&1+t\\end{smallmatrix}\\right)$ at $t=1$, $b=1,d=4,b'=1,d'=4$ give $R'=R/\\sqrt{5}$. Multiplying two fixed base tables by $1+t$ at zero instead makes $2db'-bd'=0$. These calculations show where an omitted determinant or mixed first-jet term would change the result. No Lean tests of these examples have been run.\n+\n+The canonical project dependency chain is `PhysicalGram → GramTransport → GramEigenvaluePair → {GramSpectrum, SpectralRatio}` in NewBatch06. Git-verified copies of all five files at `f182a8b8d3ca060e865b3326c327b94dac23b1db` and the ownership documents are in `notes/reuse/source-readbacks/f182a8b8/CriticalEmbedding/NewBatch06/`. Four modules use ordinary imports; SpectralRatio uses the modern module header. Use ordinary Lake plus a raw strict consumer run and retain the actual warnings under their respective gates. A later runner may supply missing fixed dependencies in the existing serial queue when C3 is authorized. The active 38-input successor spec covers J6d/J6e/C2 only.\n+\n+**Boundary with the physical owners.** A nonzero raw numerator at one actual point gives a nonzero derivative there, since $R,d,q>0$. To use a uniform N01 floor, the original owners still must supply the real angular chart, the chosen physical curve and its jets, the phase graph for this wave on a germ, strict nonvanishing throughout a buffered box or $C^1$ persistence from the witnessed direction, uniform constants on the chosen finite menu, and the actual law in that same chart. C3 does not establish those facts. Native gates described here are proposed."
+        },
+        {
+          "sha": "a161b3a462a1b0c3bd2cb740c854b27983218451",
+          "filename": "CriticalEmbedding/ThirdBatch10/README.md",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2FREADME.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2FREADME.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -173,3 +173,28 @@ The repaired normalized_carrier_fderiv_and_jet_bound and its three original anon\n verification/n02-author-02/ preserves the complete 35-file completed snapshot, exact source identities, all raw logs and the independent native review. The three canonical Lean sources have the same published heads. The first failed source and its real failure logs remain separate. verification/candidate-snapshot-01/ keeps the earlier six source candidates, five private queries, six interfaces and 15 review records, including the historical waiting receipt; those captures are not retroactively changed into completed results.\n \n J6d, J6e and N01.C2 remain outside the completed run and await their own native validation. The two new physical-ratio review files describe the determinant derivative required by normalization and the direct N01 route when B06 already gives the final-ratio floor. Original producer ownership and all nine historical manifests are preserved. The default entry remains a target proposition definition, the public DAG remains unfrozen, and Theorem 1 is OPEN.\n+\n+## TB10.N01.C3: actual column jets at a positive-determinant opening\n+\n+Issue #1 comment 7465823737 registers one further anonymous consumer,\n+SpectralRatioColumnJetCheck.lean. The complete 1171-byte ordinary-import\n+header is frozen in interfaces/N01ColumnJet.lean.txt; its six internal\n+obligations are in COLUMN_JET_PLAN.md and the existing subgraph.json.\n+It calculates the derivative of the same sqrt-weighted physical ratio\n+from the actual entrywise first derivatives of X and F. The numerator\n+retains 2 d b-prime minus b d-prime. The derivative is allowed to vanish.\n+The actual sampled direction, a uniform nonzero floor, chart buffer and\n+same source law remain physical-owner obligations. No new public name,\n+producer, phase graph, eigenvalue definition or matrix-root regularity\n+assumption is introduced.\n+\n+This is phase one only: no implementation body or new native acceptance\n+is included. The coordinator and original independent reviewer must both\n+read back the fixed publication completely before the original proof\n+developer begins. The existing 38-input successor request remains intact.\n+The five canonical B06 dependency sources and three ownership documents\n+are preserved in verification/column-jet-phase1-01/dependency-originals.json.\n+The two actual 79c5c62f postpublication receipts are copied unchanged.\n+The global-target review records the same-history and branch-separation\n+obligations; it neither changes Target nor claims its proof. Theorem 1\n+and the public unfrozen DAG remain open."
+        },
+        {
+          "sha": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+          "filename": "CriticalEmbedding/ThirdBatch10/interfaces/N01ColumnJet.lean.txt",
+          "status": "added",
+          "additions": 29,
+          "deletions": 0,
+          "changes": 29,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Finterfaces%2FN01ColumnJet.lean.txt",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Finterfaces%2FN01ColumnJet.lean.txt",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Finterfaces%2FN01ColumnJet.lean.txt?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,29 @@\n+import CriticalEmbedding.NewBatch06.PhysicalGram\n+\n+open Filter\n+open scoped Topology ComplexOrder\n+open CriticalEmbedding.NewBatch06\n+\n+namespace CriticalEmbedding.ThirdBatch10\n+\n+example\n+    {ι : Type*} [Fintype ι] [DecidableEq ι]\n+    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\n+    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\n+    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\n+    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\n+    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\n+      (phaseImaginaryWeight (H s)).PosSemidef)\n+    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\n+    let T := phaseRowGram (X t) (F t)\n+    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\n+    let b := (T 0 1).im\n+    let d := T.det.re\n+    let b' := (D 0 1).im\n+    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\n+      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n+    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\n+    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\n+      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t\n+\n+end CriticalEmbedding.ThirdBatch10"
+        },
+        {
+          "sha": "63eb579af48b2a821fd2517d7202aa8a49401d81",
+          "filename": "CriticalEmbedding/ThirdBatch10/reviews/column-jet-spectral-ratio-preclaim.md",
+          "status": "added",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fcolumn-jet-spectral-ratio-preclaim.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fcolumn-jet-spectral-ratio-preclaim.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fcolumn-jet-spectral-ratio-preclaim.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,19 @@\n+# Preclaim audit of the column-jet spectral-ratio consumer\n+\n+The 1171-byte ordinary-file, single-example head in notes/reuse/column-jet-spectral-ratio-interface.lean.txt has Git baef2f72ed9e0bf61c02b2f45846cf02fe38ccab and SHA-256 2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc. Reinserting the single former Deriv.Star import immediately after the PhysicalGram import reproduces the earlier 1215 bytes and SHA-256 4fdf1c833581bf8520fec82c9de8da7a96266670885b861fd21fb98c20168291. All binders, the actual computed function and the claimed derivative are unchanged. This is a static preclaim review. No formal implementation, native check, claim or permission from an outside owner is asserted here.\n+\n+**Ownership.** I independently read the original B06 Issue #1 entries 7440977130, 7441020276, 7441228044, 7441385149, 7443554959 and the H14/H31 scope records 7443787126 and 7445425726. The original registration broadly describes a ratio/variation interface. B06's CLAIM.md explicitly refers the exact interfaces to DAG.md. Fixed-commit reads at 79c5c62f gave CLAIM.md ef301f7a1f51823da92407990ea5c8000f3e41f5, DAG.md 5348a04ea03e0b1e960e9228c626168e31cd5f09, NEXT.md 558b82dc63038380fea14e8964b927f35a4f8a61. The independently saved f182a8b8 sources have those same blobs. I find no identical retained obligation in the B06 records reviewed.\n+\n+G4 gives the scalar identity and the derivative at b=0 from already supplied cross and determinant derivatives, allowing d′≠0. G5 gives regularity for d>0 and persistence near a genuine crossing. G1c gives the physical Gram identity; G1e transports the ratio and its derivative as a germ along a specified moving real pair. H11 gives joint Cⁿ regularity for the same weighted ratio from Cⁿ columns without a smooth square root of H. H14 identifies the specified central slice; H31 delivers a selected physical time window and signed slope/reserve for prescribed material data. The existing varyingPair_ratio_crossing check is for its explicit two-by-two family at t=0. None of these exact contracts gives the displayed general point derivative computed from arbitrary entrywise X′, F′. The proposed use is appropriately limited to one anonymous consumer in ThirdBatch10 using those actual B06 objects. Original B06/P04 ownership of their producers, and the physical owner's selection of the sampled germ and its nonzero direction, are retained. Registration must still use the coordinator's then-current Issue and path preflight.\n+\n+**Derivation.** Write C=(2i)⁻¹ and T(s)=C(X(s)ᴴF(s)−F(s)ᴴX(s)), where ᴴ denotes conjugate transpose. Complex conjugation is real-linear, so for the real parameter s, D=C(X′ᴴF+XᴴF′−F′ᴴX−FᴴX′). This equals phaseRowGram X′ F + phaseRowGram X F′. Taking the imaginary part of D₀₁ gives b′. The determinant is T₀₀T₁₁−T₀₁T₁₀, hence its real derivative is exactly Re(D₀₀T₁₁+T₀₀D₁₁−D₀₁T₁₀−T₀₁D₁₀). This computation uses actual finite row sums and does not assume a Gram jet.\n+\n+Set s₀=√(b²+d), with d>0; s₀>|b|. The B06 square formula yields R=(b+s₀)²/d. With differentiable column entries the determinant and b are continuous at the mark, so d stays positive in a neighborhood and this square formula holds as a germ. Differentiation gives R′/R=(2db′−bd′)/(d s₀). This agrees with the 1171-byte head, specialises at b=0 to 2b′/√d, and may vanish away from or at a crossing. No lower bound or C¹ neighborhood for the derivative follows just from the stated pointwise first jets.\n+\n+At every point of the hphase germ the existing sqrtWeightedColumns_gram_eq_phaseRowGram identifies the actual ZᴴZ with T(s), using the same symmetric H, interpolation H·X=F, and semidefinite imaginary weight. Thus gramCross and gramDet of that very Z give the actual left-hand function, which agrees as a germ with the differentiable physical scalar. Neither H nor its square root needs a continuity or derivative assumption. Fintype ι covers finite row types only; no infinite sum argument is implicit. There is no Nonempty binder. For an empty row type the two-column Gram vanishes and hd cannot hold. The same determinant condition excludes a single-row physical Gram of rank at most one. The proof does not require choosing a row, inverting the weight, or assuming global positivity of H.\n+\n+**Import audit.** The canonical project closure consists of PhysicalGram (3edb960d), GramTransport (de1cbbf1), GramEigenvaluePair (8fc59620), GramSpectrum (d5b50c45) and SpectralRatio (3b50d716); the exact five source blobs were recomputed and matched the fixed main tree entries. The first four are legacy files and SpectralRatio uses the modern module header. The proposed file begins with an ordinary import. Fixed Lean 4.35 Environment.lean 2116–2123 states that a root outside the module system imports transitively referenced modules without applying their module-system annotations. This matters for HasDerivAt.mul: SpectralRatio imports Deriv.Inv, which internally imports Deriv.Mul. Complex.Basic defines reCLM, imCLM and conjCLE at 152, 172 and 252. The closure provides the real-linear derivative and comp_hasDerivAt, the finite-sum derivative, mul/div/sqrt calculus and Matrix.det_fin_two. The old Deriv.Star import is unnecessary for this route. This is static import sufficiency; only a later actual compile could verify elaboration.\n+\n+**Preclaim disposition.** The formula, quantifiers and proposed anonymous consumer scope pass. The claim should say explicitly that the output is the value of the derivative, including its possible zero value. A bound away from zero, fixed positive opening, chart identification, sampling law, N01 density application and the global theorem would require additional independent inputs. No new shared producer is proposed here.\n+\n+I also read the 6403-byte owner-scope review (SHA-256 3af542047c9fbf5527712ee71f8966f2f39d7d9ac8e9f1bf208fbe2044ac5916) and its 5345-byte C3.1–C3.6 plan (SHA-256 fdef342383d2a3a9fdb82b619d5f67a1d55620d11af12363ef30e8e961fcbf79). The two checks exercise the determinant contribution independently. In the triangular example at t=1 the four actual readings (b,d,b′,d′)=(1,4,1,4) give R′=R/√5. Under common real dilation 1+t of fixed columns at t=0, b′=2b and d′=4d, so the numerator cancels. Neither is a claim of native execution."
+        },
+        {
+          "sha": "81f7a8ee226d346c8d5ce333b68423e23a4d8295",
+          "filename": "CriticalEmbedding/ThirdBatch10/reviews/global-target-quantifier.md",
+          "status": "added",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fglobal-target-quantifier.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fglobal-target-quantifier.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fglobal-target-quantifier.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,28 @@\n+# Theorem 1 的全局极限、分支分离与量词\n+\n+固定论文 60a95780c6dbbfca98a43b67b6837965cf17ff1d，TeX c823daa54a9eac94ac2c2fc5926082c84ab415ab。比较 ff8092bc7c110148c670df412abf8a82831fc7c7 发布后的树记录。Endpoint、Reference、Convergence、Foundations 子树仍依次为 f15b865f、873b8579、cb92b5b6、a296bfa3；本审所读 12 份关键 Lean 源逐一匹配固定树 blob。没有运行 Lean。\n+\n+## 终点的精确命题\n+\n+TeX 21–27、3719–3720 的顺序是 ∃绝对 n₀，∀n≥n₀，∀闭光滑 n 维 M，∀光滑正定 g，∃一个 F:M→ℝ^{n(n+1)/2}。Foundations/Target.lean 的 `PrescribedMetricTarget`、`PrescribedMetricAt`（Git ed0881b479ad…）按此顺序对每个 universe 编码；光滑、拓扑嵌入、各点微分单射和诱导度量等于原始 g 四项均用同一个 F。源类有紧、Hausdorff、欧氏图、无边界，未加连通性、可定向性或可平行化性。默认 CriticalEmbedding.lean 只导入这个命题定义。`Endpoint.arithmeticOnTail`（UniformThreshold.lean 249–273）在事先给定绝对费用常数 C 后，用同一个 arithmeticThreshold C 控制一组数值不等式。把具体秩、模板和损失适配为这样的绝对 C 是其上游义务。s、μ、源图数和无穷多导数阶在固定 n、M、g 之后出现，不能拿这些量反定 n₀。\n+\n+## 按 h 选参数如何给出同一条历史\n+\n+1. TeX 217–237 先固定缩放的分离高度 δ_b b；3333–3348、3457–3470 在参考图最后实现前，按既定低阶类、分离高度余量和头两阶操作选 ρ、初始门限和 0<h₀≤min(1/2,t₀)。要得到一张实际参考图同时实现初始误差和这些条件，对每个精度分别存在随精度改变且没有统一余量的参考图不够。参考图一旦实现，s、μ、有限物理图册和 F_* 在全序列固定（3295–3329）。随后各有限阶可用同一个已实现参考图的有限高范数，常数可以依阶而异。\n+2. TeX 3266–3289、3352–3375 要求：对于任一已达到的合法状态、当前给定阶及小 h，存在一次有限参数选择，产生同一个真实全局位移 V，同时有位置/速度估计和完整对称张量剩余估计。比较图用的是平滑位置，安装点用原位置。3520–3529 的精确转移含 `−2G(d(W−S W),dV)`，所以已有误差与先前各步对同一个 W 记账。参数无需随离散步数连续选择，也无需所有步共用同一次抽样；需要的是下一步能接在已取前缀后。若只给各 h 的互不相关近似映射，或者各图上的局部等距解，就不能调用该递推。乘分割函数粘局部等距解会出现 dχ·F 及交叉 Gram 项。\n+3. 3500–3516、3563–3587 使一个操作保住当前阶的标准化状态和 h_next=h^(65/32)。3591–3634 的 C_start 允许依赖本块入口的有限高范数，但对同一入口的一切合法延长须有足以保证退出的界；t_next 由固定参考图和下一标准类预先定价，不得随尚未选定的退出状态临时变小。由 h→0 与正指数，3646–3660 三项退出试验可同时实现。每块至少一次，且在有限次后结束。`Convergence.exists_scheduled_history`（BlockSchedule.lean 149，7bfc1a74f1c1…）在每个可达前缀给 advance、每个合法块入口给 forced、出口给 next，产出单一 state、严格递增 entry 及与实际操作相符的分块。其 `forced_exit_of_high_estimates`（85）消费上述高阶估计。此处论证同一可接续历史；没有把 ∀阶∃一列 交换成 ∃一列∀阶。\n+4. TeX 3636–3645 每块全部位移的 C^{K_r} 费用至多 2^(−r−3)ρ，总和 ≤ρ/4。K_r 最终并持续大于每个预定 k。先前有限块的有限项都是光滑映射；后继块给 C^k 绝对可和。每个 k 的物理换算因子含固定 μs^(1−i)，可依 k,s 很大，但不随迭代步变化。共同缓冲上的各阶一致收敛及欧氏值完整性在每张图给同一 C⁰ 极限的所有阶导数，公共源上的全局位移确保重叠处已一致。于是 F∞=F₀+ΣUⱼ 为一个光滑全局映射。由物理 C¹ 收敛、hⱼ=h₀^((65/32)^j)→0 以及原始剩余 ≤Cμ²hⱼ，得到 γ(F∞)=g。正定性给 dF∞ 单射。3678–3686 的双和也绝对收敛：每阶用再高一阶位移的绝对和及双线性乘积估计即可。\n+\n+## 高度为何确实保住全局单射\n+\n+TeX 50–52、217–231、327–336、3688–3715 在每个连通分支上用原始高度与辅助内禀距离的弦长下界 c_b d(x,y)，在异分支间用距下界 d_b。对角附近的弦长估计需投到中心导数的像上并取足够小的坐标凸球，固定左逆避免积分时方向抵消，辅助度量在该球上与欧氏坐标距离有界比较。远离对角利用紧致性、原始高度单射及分支内在直径有界。流形局部道路连通，各分支既开又闭；紧性使其有限。两个不交紧高度像的距离为正，有限对可取最小值。单分支时异分支条件为空，可给任意正分离额度；空流形另有直接见证。\n+\n+对同一投影高度的累计误差 e，分支内有 |e(x)−e(y)|≤L d(x,y)，由导数上界沿分段光滑曲线积分并取长度下确界，无须选定最短测地线。异分支用 2η，其中 η 为物理值误差的上界。L<c_b、2η<d_b 于是分别给 (c_b−L)d(x,y)>0 和 d_b−2η>0。跨分支时不将无穷的 Riemannian edist 转实数作为分离证据。高度投影的单射推出同一个 F∞ 单射，随后由紧源与 Hausdorff 欧氏靶得到拓扑嵌入。分支内论证用范数、内积、局部坐标和路径长度，不需定向；TeX 96–108、111–125、217–223 对初始法向指标还另用相对定向系统及模二配对，未假设 TM 全局有向。中间几何生产者仍须对目标中任意 M 提供真实数据。\n+\n+检错例可同时检验“每步已等距嵌入”和“各阶可和”两项：对 n≥3，在同一靶 ℝ^{s_n} 取 M=Sⁿ⊔Sⁿ 各赋单位球面度量，以 (x,±1/(j+1),0) 表示两支。每个 Fⱼ 都是光滑等距嵌入，各阶增量绝对可和，极限却把两个分支重合。失败的恰是原高度投影的严格异分支余量。这不是论文反例，原文显式保留了该余量。\n+\n+## 对照公共 API 与尚欠实例\n+\n+- `Endpoint.exists_heightMargins_before_finite_installation`（ReferenceInstallationBridge.lean 30）、`exists_raw_reserves_for_correction`（SmallCorrectionFamily.lean 195）先固定高度与正 allowance，随后需要实际有限安装的终点就是纠正历史的 F 0。`heightMargins_of_perturbation`、`injective_of_projectedHeight`（HeightSeparation.lean 48）、`norm_sub_le_of_height_derivative`（PathHeight.lean 85）支付上述端点稳定性。`Phase1.finite_components`、`second_countable_source` 及 `Endpoint.exists_witness_of_isEmpty`（InterfaceChecks.lean 53）覆盖相应源边界情形。\n+- `Endpoint.scheduled_embedding_of_chart_residuals_and_budgets`（ScheduledNativeSeries.lean 34，9706e3914b57…）的结论逐项关于同一显式无穷和。主要输入包括同一 state/move、每点固定 chart 内盒上的全阶控制、同一实际 Fⱼ 的 `FixedChartResidualBounds` 以及真实位移导数和位置的总预算。`Endpoint.sameMap_conclusion`（InterfaceChecks.lean 37）只在已有光滑性、单射及度量等式后给四项终点。\n+- 根 dag.json 的 frozen=false，L01–L05、E01–E03 仍列 unverified；E01 依赖 G01/P02/L05/F05，E02 依赖 E01。这些状态与条件式 API 并存。就末段而言，须继续付的是从同一已安装参考图及每个已达真实状态产出符合完整剩余、位置预算与指定高阶界的同一步，再以实际数值上界满足上述公共 API。N01 的边缘密度和 N02 的归一化相位微分只是这项有限操作中的输入。末段从这些前提到光滑等距嵌入的数学推论没有发现矛盾；它还没有给出无条件 Target 的 Lean 证明。"
+        },
+        {
+          "sha": "69361f0194b7e9078e8a4cb73624e39fd80efb55",
+          "filename": "CriticalEmbedding/ThirdBatch10/reviews/opened-ratio-column-jet-reuse.md",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fopened-ratio-column-jet-reuse.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fopened-ratio-column-jet-reuse.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fopened-ratio-column-jet-reuse.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,25 @@\n+# First derivative of the physical ratio at an opened point\n+\n+**Suggested scope for a new check.** Give the owner of a selected angular curve an exact derivative expressed from its actual position and covector columns $X,F$ and their real derivatives $X',F'$ at the center. This works when the imaginary cross entry is nonzero and the determinant varies. The output is the derivative of the computed, square-root-weighted spectrum's ratio. A single anonymous example suffices for verification. A downstream Lean caller would need a separately agreed public name or a proof at its own call site. The exact, body-free anonymous interface is in `column-jet-spectral-ratio-interface.lean.txt` (1171 bytes, SHA-256 `2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc`). No claim or native acceptance is recorded for it.\n+\n+**Ownership evidence.** Issue 7440977130 described B06.G1–G4 broadly as the ratio and variation interface. At fixed main `f182a8b8d3ca060e865b3326c327b94dac23b1db`, B06 `CLAIM.md` lines 19–24 directs readers to its DAG for the precise interfaces. In that DAG line 28, G4 explicitly elects the derivative at cross entry zero, allowing a nonzero determinant derivative. G5 (line 29) covers smoothness and persistence on a crossing window, G1e (41) covers the selected left-plane ratio germ, H11 (101) covers arbitrary regularity for physical columns, and H14–H16 (113–117) cover continuation, the marked window and spectral values. H32, in `NEXT.md` lines 760–772, produces regularity and central table-matching germs from the moving material first jet. These original contracts give affirmative scope evidence beyond the narrower implementation of G4. The broad ratio program remains B06's; none of these defined nodes claims the explicit derivative polynomial of arbitrary moving columns at a positive-determinant point.\n+\n+P04's `crossingDeterminant_transverse` differentiates its specially selected plane expression at zero. B01 AH38 and AH34 construct the elected ordinary and radial charts. T8-E (Issue 7463453742) fixes a simultaneous real right change on two tables and evaluates an oriented ratio at a point. Its owner renewed this scope in 7465685987. The elected wave, actual Schur opening and right/left frames, quantitative nonvanishing on the sampled chart, and actual source law stay with the original P04/B06/Q02 owners. The proposed check constructs none of them. Our own Issue retrieval reached 894 comments through 7465702482; the coordinator additionally checked its 895th handoff, 7465727742. No incoming T05-Z1, T306.R1 or R6.F claim addresses this formula. The Q04.04 election and original #8 Gaussian work are independent.\n+\n+**What the formula tests.** Write $T=\\operatorname{phaseRowGram}(X,F)$, $D=\\operatorname{phaseRowGram}(X',F)+\\operatorname{phaseRowGram}(X,F')$, $b=\\Im T_{01}$ and $d=\\Re\\det T>0$. Put $b'=\\Im D_{01}$. The real part of $D_{00}T_{11}+T_{00}D_{11}-D_{01}T_{10}-T_{01}D_{10}$ gives $d'$. For the two actual columns $Z=\\sqrt{\\Im H}\\,X$, the derivative of the positive-to-negative magnitude ratio is $R(2db'-bd')/(d\\sqrt{b^2+d})$. Symmetry, the phase graph equation and positive semidefiniteness on a germ suffice via B06 `sqrtWeightedColumns_gram_eq_phaseRowGram`. The formula uses only the Gram identity for $H$ and its matrix square root. The suggested head exports `HasDerivAt` for the ratio. Gram entries and the determinant occur internally in the calculation.\n+\n+For an actual angular slice, nonvanishing reduces to $2db'-bd'\\ne0$. Extending a witnessed floor to a box also requires a $C^1$ neighborhood and the actual chart direction. On a buffer, the bounds $R\\ge l>0$, $|2db'-bd'|\\ge j>0$, $d\\le D_0$, and $\\sqrt{b^2+d}\\le Q$ give $lj/(D_0Q)$. The geometry owner must establish these for the actual rows. For $H=iI$, $F=iX$, and $X=\\left(\\begin{smallmatrix}1&it\\\\0&1+t\\end{smallmatrix}\\right)$ at $t=1$, the cross entry is 1, the determinant is 4, and the predicted derivative is $R/\\sqrt{5}$. Both terms in the numerator contribute. As a second check, multiplying two fixed base tables by $1+t$ gives zero ratio derivative at zero even if their base cross entry is nonzero.\n+\n+**Imports and practical check.** Use one ordinary import, `CriticalEmbedding.NewBatch06.PhysicalGram`. Its complete project closure consists of five canonical sources, all fetched at the fixed main and stored under `notes/reuse/source-readbacks/f182a8b8/CriticalEmbedding/NewBatch06/` with their original Git identities.\n+\n+| File | Bytes | Git blob |\n+| --- | ---: | --- |\n+| PhysicalGram.lean | 3860 | 3edb960d764b1677df311a55251b1e2071cb6867 |\n+| GramTransport.lean | 4135 | de1cbbf1e5975d32360101686cbddb2e2c3c15a5 |\n+| GramEigenvaluePair.lean | 5111 | 8fc59620f870a7b902f93f64cd2b4fae77cfaaaa |\n+| GramSpectrum.lean | 5609 | d5b50c454dd4be3ed2546e8b99b10eeee39aaa00 |\n+| SpectralRatio.lean | 6197 | 3b50d716d522684150ce03b75f94220609168e6b |\n+\n+The first four files use ordinary imports and SpectralRatio uses the modern module header. The closure provides `Complex.conjCLE`, `Complex.reCLM`, `Complex.imCLM`, `HasFDerivAt.comp_hasDerivAt`, finite-sum and product calculus, `Matrix.det_fin_two`, and `spectralRatio_eq_square`. Conjugation is real-linear. A four-stage implementation can differentiate each Gram entry, evaluate the two-by-two determinant, differentiate the scalar square formula at positive determinant, and transport through the existing Gram germ. A separate T8-E/B/C import is unnecessary. The d7e43854 fixed GET of T8-E's canonical source failed as its owner reported; T8-B/C validation sources likewise have separate publication status. No field of the 38-input run is altered. The three existing anonymous candidates J6d, J6e and C2 still have their own target, strict source and private query gates on the original 35669 request.\n+\n+The product-law alternative has a canonical implementation already. B03 `finite_local_lemma_avoidance_of_coordinate_incidence` consumes independent coordinate sigma-algebras, event measurability in each true label block, incidence counts and event masses on the same law. Mathlib `measurePreserving_eval` recovers each coordinate law from the finite product of probability measures. The original Q02 owner must provide the actual label-to-event dependence and row witnesses, retained even when a contributing label repeats. A new TB10 wrapper around this route would add no missing estimate."
+        },
+        {
+          "sha": "74c0605395a357c066685c3e61f2fac58c05e0c3",
+          "filename": "CriticalEmbedding/ThirdBatch10/reviews/physical-gram-first-jet.md",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fphysical-gram-first-jet.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fphysical-gram-first-jet.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Freviews%2Fphysical-gram-first-jet.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,33 @@\n+# 从实际两列的一阶数据计算纵向谱比导数\n+\n+固定 TeX 1952–1957、2396–2414、2428–2441、2846–2851。已核 ff8092bc 下沿用的 B06 源 blob：PhysicalGram.lean 3edb960d764b1677df311a55251b1e2071cb6867，GramSpectrum.lean d5b50c454dd4be3ed2546e8b99b10eeee39aaa00，GramEigenvaluePair.lean 8fc59620f870a7b902f93f64cd2b4fae77cfaaaa，PhysicalSpectralSmooth.lean 667eeb5429d1da29aaf8067f8e5b5c650920c230，SpectralRatio.lean 3b50d716d522684150ce03b75f94220609168e6b。此为预审笔记，未认领、未形式化或编译。\n+\n+**输入和实际对象。** 设 [Fintype ι] [DecidableEq ι]，X,F:ℝ→Matrix ι (Fin 2) ℂ，H:ℝ→Matrix ι ι ℂ。在选定 t，只需分别对每个行指标 r 和两列 j 给 HasDerivAt (fun s ↦ X s r j) (X₁ r j) t 与 F 的同型断言。源变量是实数，X,F 无需在 t 邻域处处可微。对最终操作子的实际两列 Z(s)=sqrtWeightedColumns (phaseImaginaryWeight(H s)) (X s)，输入一个 𝓝 t 中的图数据芽：Hᵀ=H、HX=F、phaseImaginaryWeight H 半正定，并给中心 d=Re det(phaseRowGram (X t) (F t))>0。由 B06 `sqrtWeightedColumns_gram_eq_phaseRowGram`（PhysicalGram.lean 77）得二列自身的 ZᴴZ 与 T(s)=phaseRowGram(X(s),F(s)) 在该芽上逐点相同。若消费者已经持有同一 ZᴴZ=T 的芽，可直接使用它。无需对 H 或其 CFC 平方根求导。若只取一个观测点处两 Gram 相等，一般不能搬移导数。\n+\n+**一阶计算。** 固定 s=t，省略矩阵的 t 求值。B06 定义 T=(2i)⁻¹(XᴴF−FᴴX)。实参数下共轭和导数可交换。于是\n+```text\n+D = T′ = (2i)⁻¹ [ X₁ᴴ F + Xᴴ F₁ − F₁ᴴ X − Fᴴ X₁ ]\n+      = phaseRowGram X₁ F + phaseRowGram X F₁.\n+b = Im T₀₁,  b′ = Im D₀₁,\n+d = Re det T,\n+d′ = Re(D₀₀ T₁₁ + T₀₀ D₁₁ − D₀₁ T₁₀ − T₀₁ D₁₀).\n+```\n+(2i)⁻¹ 是 −i/2；X,F 是原位置与协向量表。如果输入本身已是加权的 Z,Z₁，那么 (ZᴴZ)′=Z₁ᴴZ+ZᴴZ₁，表达式没有 (2i)⁻¹。取反的非对角元 Im T₁₀ 会互换正负标签的比值方向。取 s₀=√(b²+d)，则 s₀>|b|。公开 `spectralRatio_eq_square` 给 R=(b+s₀)²/d>0。由真实条目导数得到 d 在 t 连续，因此此表示保持在 t 邻域。对平方商求导：\n+```text\n+R′/R = 2[b′+(2bb′+d′)/(2s₀)]/(b+s₀) − d′/d\n+     = 2b′/s₀ + d′[(s₀−b)/(s₀d) − 1/d]\n+     = (2db′−bd′)/(d s₀).\n+```\n+这里用 (s₀−b)(s₀+b)=d，未使用 log 的可微性。它给同一实际商的 HasDerivAt，零交叉还原已有 `hasDerivAt_spectralRatio_at_zero_cross`（SpectralRatio.lean 129）的 2b′/√d。B06 `gramDet_pos_iff_posDef`、`signed_gram_eigenvalues` 在正定窗口识别这两个显式根是该实际 Z 的两侧谱值；如外部给命名分支 p,m，则需其符号及谱成员在邻域内成立，才能由 `signed_gram_roots_eq` 运输 p/|m| 的导数。\n+\n+**可核的最小接口与复用。** 一条纵向 HasDerivAt 足够。若想同时让调用者读取 Gram 和行列式的真正一阶导数，可把三个输出同时列出：每个 i,j 的 HasDerivAt ((ZᴴZ)ᵢⱼ) (D i j) t、HasDerivAt (fun s ↦ gramDet (Z s)) d′ t，以及 HasDerivAt (fun s ↦ spectralRatio (gramCross (Z s)) (gramDet (Z s))) [R(2db′−bd′)/(d√(b²+d))] t；其中矩阵值的乘法和取值均沿真实 s。若最终接口只取最后一项，前两个量是内部计算，一般不产生新的公共公理或结构。固定 Mathlib `HasFDerivAt.comp_hasDerivAt` 与 ℝ-线性的 Complex.conjCLE、reCLM、imCLM，`HasDerivAt.fun_sum`、乘法及 `Matrix.det_fin_two` 足够。B06 PhysicalSpectralSmooth.lean 46 给任意阶光滑性；GramEigenvaluePair.lean 90 的真实分支一阶公式要求 b=0 且外供 Gram 的两个导数。T8-E 是实框变换下的点态符号结论。对原 owner 的注册范围、最新 main 及 Issue 全量冲突，仍以复用角色与根的独立比对为准。\n+\n+**怎样给 N01 地板。** 在同一抽样闭盒与同一纵变量每点计算 J=2db′−bd′，并给 |J|≥γ>0，R≥r>0，0<d≤D_max，|b|≤B。D_max>0。则真实 |∂R|≥rγ/[D_max √(B²+D_max)]。若已有 H31 的同一实际角变量和全窗地板可直接用 N01。反之必须识别物理切方向和同一源律，且所有常数在固定菜单上不随 h 漂移；逐标签点值或中心的一个非零 J 还需相应 C¹ 持续性、内缓冲及共同有限菜单。没有从 d>0 或 b′≠0 自动推出全窗非零。\n+\n+**符号与非零条件的物理样例。** 在 ℂ² 取 H=iI，F=iX，则 Im H=I、Z=X、T=XᴴX。\n+- 取 X=(1+t)·[[1,i],[0,1]]，0≤t≤1。b=(1+t)²，d=(1+t)⁴，b′≥2 而 J=0、R恒等 (1+√2)²。真实图与真正定均满足，说明不能把 b′ 的地板代替 J 的地板。\n+- 取 X=[[1,i],[0,1+t]]，在 t=0 有 b=1、b′=0、d=1、d′=2。故 R′=−√2 R，而 R=(1+√2)²；漏掉 d′ 或拿错非对角元都会破坏此检查。\n+\n+已逐字复核复用角色的 1215 B 匿名头 `notes/reuse/column-jet-spectral-ratio-interface.lean.txt`，Git 4d86cf028e96834cd5cced796953f3d890177219，SHA-256 4fdf1c833581bf8520fec82c9de8da7a96266670885b861fd21fb98c20168291，末尾有 LF。该头只承诺上述第三项。hphase 是环境邻域等式，终点函数逐 s 取真实 Z 的读数，数值导数以位置/协向量首 jet 表示。B06 PhysicalGram→GramTransport→GramEigenvaluePair 已带入 SpectralRatio，额外 Deriv.Star 第 45 行 `HasDerivAt.star` 直接处理实源共轭。数学与源级静审通过。\n+\n+**最终头进口复核。** 定稿 1171 B，Git baef2f72ed9e0bf61c02b2f45846cf02fe38ccab，SHA-256 2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc。将 44 B 的 `import Mathlib.Analysis.Calculus.Deriv.Star` 行连同 LF 原位补回即重现上述 1215 B 和原 Git/SHA。数学 type、图芽、实际终点与末 LF 均原字。B06 PhysicalGram→GramTransport→GramEigenvaluePair 导入 GramSpectrum 的 Complex.Basic 和 SpectralRatio 的标量导数库；真实参数下改用 `Complex.conjCLE.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt`，与 reCLM、imCLM 相同的实线性复合法，故无需另行使用 `HasDerivAt.star`。此为定稿源级静审票。"
+        },
+        {
+          "sha": "a3c95b420d717ae9752b3be12584d11326fd6d6d",
+          "filename": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+          "status": "modified",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fsubgraph.json",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fsubgraph.json",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fsubgraph.json?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -538,6 +538,97 @@\n         }\n       ],\n       \"candidate_snapshot\": \"verification/candidate-snapshot-01/sources.json\"\n+    },\n+    {\n+      \"id\": \"TB10.N01.C3\",\n+      \"claim\": 7465823737,\n+      \"parent\": \"Q02.03\",\n+      \"new_public_declarations\": 0,\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean\",\n+      \"header\": \"interfaces/N01ColumnJet.lean.txt\",\n+      \"header_bytes\": 1171,\n+      \"header_git_blob\": \"baef2f72ed9e0bf61c02b2f45846cf02fe38ccab\",\n+      \"header_sha256\": \"2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc\",\n+      \"status\": \"phase_one_registered_not_implemented\",\n+      \"implementation_gate\": \"requires_root_and_independent_complete_fixed_commit_readback\",\n+      \"plan\": \"COLUMN_JET_PLAN.md\",\n+      \"plan_bytes\": 5561,\n+      \"plan_sha256\": \"066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed\",\n+      \"source_commit\": \"60a95780c6dbbfca98a43b67b6837965cf17ff1d\",\n+      \"source_lines\": [\n+        \"1952-1957\",\n+        \"2396-2414\",\n+        \"2428-2441\",\n+        \"2846-2851\"\n+      ],\n+      \"native_results\": [],\n+      \"main_theorem_proved\": false,\n+      \"nodes\": [\n+        {\n+          \"id\": \"C3.1\",\n+          \"requires\": [\n+            \"B06.phaseRowGram\",\n+            \"Mathlib.Complex.conjCLE\",\n+            \"Mathlib.HasFDerivAt.comp_hasDerivAt\",\n+            \"Mathlib.HasDerivAt.fun_sum\",\n+            \"actual_entrywise_X_and_F_derivatives\"\n+          ],\n+          \"goal\": \"actual four complex row-Gram entries have the explicit derivative D from the same two table jets\"\n+        },\n+        {\n+          \"id\": \"C3.2\",\n+          \"requires\": [\n+            \"C3.1\",\n+            \"Mathlib.Complex.imCLM\",\n+            \"Mathlib.Complex.reCLM\",\n+            \"Mathlib.Matrix.det_fin_two\"\n+          ],\n+          \"goal\": \"actual imaginary cross and real determinant have the displayed b-prime and four-term d-prime\"\n+        },\n+        {\n+          \"id\": \"C3.3\",\n+          \"requires\": [\n+            \"C3.2\",\n+            \"B06.spectralRatio_eq_square\",\n+            \"B06.spectral_gap\",\n+            \"Mathlib.HasDerivAt.sqrt\",\n+            \"Mathlib.HasDerivAt.div\",\n+            \"actual_positive_determinant\"\n+          ],\n+          \"goal\": \"the actual general scalar ratio has derivative R times (2 d b-prime minus b d-prime) divided by d sqrt(b squared plus d)\"\n+        },\n+        {\n+          \"id\": \"C3.4\",\n+          \"requires\": [\n+            \"B06.sqrtWeightedColumns_gram_eq_phaseRowGram\",\n+            \"actual_neighborhood_phase_graph_and_semidefinite_weight\"\n+          ],\n+          \"goal\": \"the same actual square-root-weighted columns give the same physical row Gram on one full parameter germ\"\n+        },\n+        {\n+          \"id\": \"C3.5\",\n+          \"requires\": [\n+            \"C3.3\",\n+            \"C3.4\",\n+            \"Mathlib.HasDerivAt.congr_of_eventuallyEq\"\n+          ],\n+          \"goal\": \"transfer the computed first derivative to the exact weighted spectral-ratio function in the frozen anonymous head\"\n+        },\n+        {\n+          \"id\": \"C3.6\",\n+          \"requires\": [\n+            \"C3.5\"\n+          ],\n+          \"goal\": \"actual target, strict whole source, identical private proof/full type and standard-axiom query, and default Lake\"\n+        }\n+      ],\n+      \"remaining_owner_obligations\": [\n+        \"actual selected physical angular slice and table-jet identity\",\n+        \"uniform nonzero numerator throughout the buffered sampling box\",\n+        \"same measurable sampling law and normalized density\",\n+        \"actual N01 application and global iteration\"\n+      ],\n+      \"phase_one_evidence\": \"verification/column-jet-phase1-01/MANIFEST.json\"\n     }\n   ]\n }"
+        },
+        {
+          "sha": "139e8b1529826eee31fd71cdd55646d60eadd5ed",
+          "filename": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/MANIFEST.json",
+          "status": "added",
+          "additions": 92,
+          "deletions": 0,
+          "changes": 92,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2FMANIFEST.json",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2FMANIFEST.json",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2FMANIFEST.json?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,92 @@\n+{\n+  \"kind\": \"TB10.N01.C3 phase-one exact anonymous interface and micro-DAG, no implementation\",\n+  \"prepared_utc\": \"2026-12-06T22:07:54.324721+00:00\",\n+  \"claim\": 7465823737,\n+  \"claim_main\": \"1b080c00800a7333a683627f3576c51539f63fa6\",\n+  \"previous_owned_tree\": \"bfae1796432cfeabf966ab3f3b39d39ef09969f3\",\n+  \"paths_relative_to\": \"CriticalEmbedding/ThirdBatch10\",\n+  \"frozen_header\": {\n+    \"bytes\": 1171,\n+    \"git_blob\": \"baef2f72ed9e0bf61c02b2f45846cf02fe38ccab\",\n+    \"sha256\": \"2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc\"\n+  },\n+  \"new_public_declarations\": 0,\n+  \"new_native_acceptance\": 0,\n+  \"canonical_candidate_source_present\": false,\n+  \"active_successor_inputs_preserved\": 38,\n+  \"main_theorem\": \"OPEN\",\n+  \"files\": [\n+    {\n+      \"path\": \"COLUMN_JET_PLAN.md\",\n+      \"bytes\": 5561,\n+      \"git_blob\": \"8e1699b9b7ea7c50a30326a80bad3f3cbc60479a\",\n+      \"sha256\": \"066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed\"\n+    },\n+    {\n+      \"path\": \"README.md\",\n+      \"bytes\": 20345,\n+      \"git_blob\": \"a161b3a462a1b0c3bd2cb740c854b27983218451\",\n+      \"sha256\": \"384bc17a956a75c1a6bc3d5ea47c5ff8c206bffb7491d42d13b7696ed84f57ed\"\n+    },\n+    {\n+      \"path\": \"interfaces/N01ColumnJet.lean.txt\",\n+      \"bytes\": 1171,\n+      \"git_blob\": \"baef2f72ed9e0bf61c02b2f45846cf02fe38ccab\",\n+      \"sha256\": \"2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc\"\n+    },\n+    {\n+      \"path\": \"reviews/column-jet-spectral-ratio-preclaim.md\",\n+      \"bytes\": 6415,\n+      \"git_blob\": \"63eb579af48b2a821fd2517d7202aa8a49401d81\",\n+      \"sha256\": \"c48a3fd37af555a677d902018a206005c5f6c95a0a029b3646a6c7781b95629b\"\n+    },\n+    {\n+      \"path\": \"reviews/global-target-quantifier.md\",\n+      \"bytes\": 7978,\n+      \"git_blob\": \"81f7a8ee226d346c8d5ce333b68423e23a4d8295\",\n+      \"sha256\": \"2b268bc41502487eae9de0abb5c0db4ff20b8c769566dc80c0e67c053160b984\"\n+    },\n+    {\n+      \"path\": \"reviews/opened-ratio-column-jet-reuse.md\",\n+      \"bytes\": 6403,\n+      \"git_blob\": \"69361f0194b7e9078e8a4cb73624e39fd80efb55\",\n+      \"sha256\": \"3af542047c9fbf5527712ee71f8966f2f39d7d9ac8e9f1bf208fbe2044ac5916\"\n+    },\n+    {\n+      \"path\": \"reviews/physical-gram-first-jet.md\",\n+      \"bytes\": 6256,\n+      \"git_blob\": \"74c0605395a357c066685c3e61f2fac58c05e0c3\",\n+      \"sha256\": \"07f576cf79107d6825b4d271628df55e9f97ca12f255f8e20706be9d68ec177d\"\n+    },\n+    {\n+      \"path\": \"subgraph.json\",\n+      \"bytes\": 21830,\n+      \"git_blob\": \"a3c95b420d717ae9752b3be12584d11326fd6d6d\",\n+      \"sha256\": \"d6d51ad775789866817c949c8cb4a818ea13173c99eccca2e12575abc217d60e\"\n+    },\n+    {\n+      \"path\": \"verification/column-jet-phase1-01/claim-readback.json\",\n+      \"bytes\": 8737,\n+      \"git_blob\": \"163f32c537f34b3bcc569d251ebee78a3d66d3c9\",\n+      \"sha256\": \"ae2627cfba91cb26d4346d8693d2ca0427fe2091bb505d6f832f9f0e97f930bd\"\n+    },\n+    {\n+      \"path\": \"verification/column-jet-phase1-01/dependency-originals.json\",\n+      \"bytes\": 110858,\n+      \"git_blob\": \"7902e137442225abf907b20c805624c53d500919\",\n+      \"sha256\": \"ae5c190f335cc011b3390c1eedcdb3a0c39a15f454af7ba8357d44a7d771096e\"\n+    },\n+    {\n+      \"path\": \"verification/column-jet-phase1-01/sampling-handoff-independent-postpublication.md\",\n+      \"bytes\": 4026,\n+      \"git_blob\": \"6c05ac0e59e1c16f93e49e5ab779c5f3ab3c4e85\",\n+      \"sha256\": \"dc52cf6f02ee736d6f2b50fbfe92686719303b0b3f4dd12a28e66c19cbabcbf5\"\n+    },\n+    {\n+      \"path\": \"verification/column-jet-phase1-01/sampling-handoff-root-postpublication.json\",\n+      \"bytes\": 3623,\n+      \"git_blob\": \"a1f77726123b2491c0a93853dddac2122ef769a9\",\n+      \"sha256\": \"853313a5e519a335256241cec344952e0c6aad5103bfc77325f164c148ab17f6\"\n+    }\n+  ]\n+}"
+        },
+        {
+          "sha": "163f32c537f34b3bcc569d251ebee78a3d66d3c9",
+          "filename": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/claim-readback.json",
+          "status": "added",
+          "additions": 103,
+          "deletions": 0,
+          "changes": 103,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fclaim-readback.json",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fclaim-readback.json",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fclaim-readback.json?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,103 @@\n+{\n+  \"url\": \"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465823737\",\n+  \"html_url\": \"https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7465823737\",\n+  \"issue_url\": \"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1\",\n+  \"id\": 7465823737,\n+  \"node_id\": \"IC_kwDOWG6pJM8AAAABvP9t-Q\",\n+  \"user\": {\n+    \"login\": \"yang-wc25\",\n+    \"id\": 255954657,\n+    \"node_id\": \"U_kgDOD0GO4Q\",\n+    \"avatar_url\": \"https://avatars.githubusercontent.com/u/255954657?v=4\",\n+    \"gravatar_id\": \"\",\n+    \"url\": \"https://api.github.com/users/yang-wc25\",\n+    \"html_url\": \"https://github.com/yang-wc25\",\n+    \"followers_url\": \"https://api.github.com/users/yang-wc25/followers\",\n+    \"following_url\": \"https://api.github.com/users/yang-wc25/following{/other_user}\",\n+    \"gists_url\": \"https://api.github.com/users/yang-wc25/gists{/gist_id}\",\n+    \"starred_url\": \"https://api.github.com/users/yang-wc25/starred{/owner}{/repo}\",\n+    \"subscriptions_url\": \"https://api.github.com/users/yang-wc25/subscriptions\",\n+    \"organizations_url\": \"https://api.github.com/users/yang-wc25/orgs\",\n+    \"repos_url\": \"https://api.github.com/users/yang-wc25/repos\",\n+    \"events_url\": \"https://api.github.com/users/yang-wc25/events{/privacy}\",\n+    \"received_events_url\": \"https://api.github.com/users/yang-wc25/received_events\",\n+    \"type\": \"User\",\n+    \"user_view_type\": \"public\",\n+    \"site_admin\": false\n+  },\n+  \"created_at\": \"2026-12-06T22:05:35Z\",\n+  \"updated_at\": \"2026-12-06T22:05:35Z\",\n+  \"author_association\": \"OWNER\",\n+  \"body\": \"【第三批 #10｜TB10.N01.C3 实际两列首jet的开口谱比导数：互补先图认领，零新公共名】\\n\\n仅在既有 CriticalEmbedding/ThirdBatch10/ 下增加单匿名消费者 SpectralRatioColumnJetCheck.lean、完整无体头 interfaces/N01ColumnJet.lean.txt、COLUMN_JET_PLAN.md 与本窗 reviews/verification；只在原 subgraph.json 追加 TB10.N01.C3 和六个内部义务，README追加说明。它计算真实导数的值，允许导数为零；不新建通用variation公共生产者。\\n\\nroot与原reuse/独审分别核原B06认领：CLAIM.md明确引用DAG的精确接口，G4原合同是b=0的2b′/√d，允许d′≠0；G5/H11是正则与交叉窗，G1e/H14是指定真曲线上的同一谱比芽，H31是已选物理窗的储备，H32从材料首jet生产正则与中心匹配germs。没有把“现有实现较窄”当作范围释放。原P04/B06一般谱生产、选角/Schur开口/实际曲线及全窗地板/源律均保留原归属；T8-E点态换框也不重领。所查精确节点中无这个任意正det处、由实际X′/F′逐项计算的匿名合同。\\n\\n已完整补读Issue898条至7465781537；fresh main 1b080c00800a7333a683627f3576c51539f63fa6，root471fb587536b2e1985cdc8d1a21b3654e791c3d5，CE26834bdce379420f3535fdbfbdf7d1dccdfdf72a。旧155 owned叶的树bfae1796432cfeabf966ab3f3b39d39ef09969f3、全部root控制/pins及NewBatch06子树84afd542…不变，三个新目标路径缺席，源码正文未写。root另固定66946b1e完整GET五个canonical依赖24912B，与f182a8b8原全文逐字/Git吻合：PhysicalGram→GramTransport→GramEigenvaluePair→GramSpectrum/SpectralRatio。只ordinary import PhysicalGram；不导入任何未发布T8候选、不改lakefile。\\n\\n冻结完整1171 UTF-8B匿名文件头，Gitbaef2f72ed9e0bf61c02b2f45846cf02fe38ccab，SHA256 2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc：\\n```lean\\nimport CriticalEmbedding.NewBatch06.PhysicalGram\\n\\nopen Filter\\nopen scoped Topology ComplexOrder\\nopen CriticalEmbedding.NewBatch06\\n\\nnamespace CriticalEmbedding.ThirdBatch10\\n\\nexample\\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\\n    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\\n    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\\n    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\\n    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\\n      (phaseImaginaryWeight (H s)).PosSemidef)\\n    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\\n    let T := phaseRowGram (X t) (F t)\\n    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\\n    let b := (T 0 1).im\\n    let d := T.det.re\\n    let b' := (D 0 1).im\\n    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\\n      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\\n    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\\n    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t\\n\\nend CriticalEmbedding.ThirdBatch10\\n```\\n\\n微DAG先后：C3.1 用实线性共轭+逐项乘法/有限和求同表Gram导数D；C3.2 取im与det_fin_two/re计算真实b′、d′；C3.3 正det的同一germ上用既有平方公式求一般谱比导数，保留2db′−bd′；C3.4 独立调用B06同一H/X/F的平方根加权Gram身份并覆盖整个hphase邻域；C3.5 以eventuallyEq把导数送回头中的真实Z；C3.6 同体private完整type/axioms及实际native门。所有辅助计算在同一个anonymous body内部，不加中间公名，也不假设Gram首jet或H/平方根可微。\\n\\n同窗非零J、实际抽样方向、C¹持续性/缓冲、有限菜单一致常数和同一产品源律仍须物理owner支付。H=iI、F=iX、X=(1+t)[[1,i],[0,1]]给b′>0但谱比恒定，明确排除从正det或b′非零推出地板。两个数例目前只是数学验算，未做Lean测试。\\n\\n完整计划5561B/SHA066d042d39522437c0709dd3069418e75a8a2d46850cb507bf8bde1768ab97ed，归属静审6403B、证明静审6256B、独审6415B均已root全文核。先以fresh expected_sha/force=false发布完整头/计划/原图增量，root+原audit固定commit双全文读回后才通知原proof写正文。未来原串行队列中依次explicit目标Lake、raw严格整源、独立同体private全type/#print axioms、default Lake；未运行不得验收。\\n\\n原35669及38冻结输入/runner均保持，尚无C3正文、native或公理结果；当前新增验收0，已验仍2公共定理/4匿名。原三直属继续，无新团队/孙代理/并发native/分支/强推/定时或自动唤醒，不停止他窗。精确Theorem1端到端仍OPEN。\",\n+  \"reactions\": {\n+    \"url\": \"https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/comments/7465823737/reactions\",\n+    \"total_count\": 0,\n+    \"+1\": 0,\n+    \"-1\": 0,\n+    \"laugh\": 0,\n+    \"hooray\": 0,\n+    \"confused\": 0,\n+    \"heart\": 0,\n+    \"rocket\": 0,\n+    \"eyes\": 0\n+  },\n+  \"performed_via_github_app\": {\n+    \"id\": 1144995,\n+    \"slug\": \"chatgpt-codex-connector\",\n+    \"node_id\": \"A_kwHOAOQ6Gs4AEXij\",\n+    \"owner\": {\n+      \"login\": \"openai\",\n+      \"id\": 14957082,\n+      \"node_id\": \"MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy\",\n+      \"avatar_url\": \"https://avatars.githubusercontent.com/u/14957082?v=4\",\n+      \"gravatar_id\": \"\",\n+      \"url\": \"https://api.github.com/users/openai\",\n+      \"html_url\": \"https://github.com/openai\",\n+      \"followers_url\": \"https://api.github.com/users/openai/followers\",\n+      \"following_url\": \"https://api.github.com/users/openai/following{/other_user}\",\n+      \"gists_url\": \"https://api.github.com/users/openai/gists{/gist_id}\",\n+      \"starred_url\": \"https://api.github.com/users/openai/starred{/owner}{/repo}\",\n+      \"subscriptions_url\": \"https://api.github.com/users/openai/subscriptions\",\n+      \"organizations_url\": \"https://api.github.com/users/openai/orgs\",\n+      \"repos_url\": \"https://api.github.com/users/openai/repos\",\n+      \"events_url\": \"https://api.github.com/users/openai/events{/privacy}\",\n+      \"received_events_url\": \"https://api.github.com/users/openai/received_events\",\n+      \"type\": \"Organization\",\n+      \"user_view_type\": \"public\",\n+      \"site_admin\": false\n+    },\n+    \"name\": \"ChatGPT Codex Connector\",\n+    \"description\": \"Bring ChatGPT and Codex to your GitHub repositories.\",\n+    \"external_url\": \"https://www.chatgpt.com\",\n+    \"html_url\": \"https://github.com/apps/chatgpt-codex-connector\",\n+    \"created_at\": \"2025-02-14T01:37:05Z\",\n+    \"updated_at\": \"2026-09-23T18:52:59Z\",\n+    \"permissions\": {\n+      \"actions\": \"write\",\n+      \"checks\": \"read\",\n+      \"contents\": \"write\",\n+      \"emails\": \"read\",\n+      \"issues\": \"write\",\n+      \"metadata\": \"read\",\n+      \"pull_requests\": \"write\",\n+      \"statuses\": \"read\",\n+      \"workflows\": \"write\"\n+    },\n+    \"events\": [\n+      \"check_run\",\n+      \"check_suite\",\n+      \"commit_comment\",\n+      \"issues\",\n+      \"issue_comment\",\n+      \"pull_request\",\n+      \"pull_request_review\",\n+      \"pull_request_review_comment\",\n+      \"pull_request_review_thread\",\n+      \"repository\",\n+      \"status\",\n+      \"sub_issues\"\n+    ]\n+  },\n+  \"minimized\": null,\n+  \"pin\": null\n+}"
+        },
+        {
+          "sha": "7902e137442225abf907b20c805624c53d500919",
+          "filename": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/dependency-originals.json",
+          "status": "added",
+          "additions": 74,
+          "deletions": 0,
+          "changes": 74,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fdependency-originals.json",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fdependency-originals.json",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fdependency-originals.json?ref=b66bc94fb6163dfd76c8bbad4c30934658348013"
+        },
+        {
+          "sha": "6c05ac0e59e1c16f93e49e5ab779c5f3ab3c4e85",
+          "filename": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/sampling-handoff-independent-postpublication.md",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-independent-postpublication.md",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-independent-postpublication.md",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-independent-postpublication.md?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,25 @@\n+# Fixed-commit independent readback of the physical sampling handoff\n+\n+I fetched all five complete files at commit 79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3 from GitHub. The raw-byte and tree checks finished at 21:57:22 UTC on 2026-12-06. Each per-path response used the full immutable commit SHA. All five returned Git IDs matched, their Base64 encodings had exactly the expected lengths, and all nine decoded comparison chunks matched the original files. Strict UTF-8 round trips, byte counts, Git blob hashes and SHA-256 agreed for every row of the final frozen packet.\n+\n+| File under CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01 | Bytes | Git blob | SHA-256 |\n+| --- | ---: | --- | --- |\n+| MANIFEST.json | 1448 | 743c4b1819a2579b758a7053412088d1409b2afd | 712cda16f6527e0503ba180437b887381790fc4972a8077aaa39e210b6eaa1c3 |\n+| STATUS.md | 6110 | 473c4e6d8300ce973380f07988849da66f8a0a0b | b2591ec648dc3a02947452e0ecf4d34adc74c82f45b19645d177fcdebfdc7efa |\n+| n02-independent-postpublication.md | 6768 | d8f6ea3ea935bd1c47864447dcdfe696893f7453 | 6f7e23a8e5dc07ac8f339487f81715e1af50aebf941a3daa638ef21e5c0b3d42 |\n+| n02-root-postpublication.json | 6349 | ec51adaa1ace40b94b021bf5677f926914d01f87 | 131efa0e8152f1f30a36e4aedc6c7b2e9c2a295474d73cc59505234163354285 |\n+| records.json | 111654 | d12285c36e1e845a75e96d56b304b2f42fedee43 | 58b5beb3cee5a6130ec03c9b27543f272d57a3fdab697f8e639aa044a4cf9cf4 |\n+\n+The published files total 132329 bytes. All 15 UTF-8 original bodies in records.json, totalling 102808 bytes, matched their stored byte counts, Git IDs, SHA-256 and corresponding source files. In particular, the 8601-byte frozen successor receipt has SHA-256 3dfbe7c6760729d14d530a826876b4d994119e7cab8cacc2a576451c5915a72e. It reports the previously dated waiting observation, zero commands and 38 inputs. It is independent of any later run evidence. The two accompanying postpublication receipts pertain to the earlier, actually compiled N02 publication ff8092bc and reproduce the two originals byte for byte.\n+\n+My fresh commit GET shows d7e43854f46adb41acd43ab09fa7796da2901e01 as the published commit's sole parent. The comparison reports ahead by one and behind by zero, with five additions. The coordinator's raw create-tree, create-commit and update-ref responses each report isError=false. The new root and commit are the exact IDs below, and the ref-update response contains success=true. There was one actual update attempt for this handoff, expected parent d7e43854 and force=false. A separate independent live ref GET following the fixed-commit checks returned 79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3. The two-attempt history in the archived N02 receipts applies to ff8092bc.\n+\n+| Tree | Parent | Published child |\n+| --- | --- | --- |\n+| Root | 0ee7c5e5ea444468077d966422bd6a4486b8867f | 7b3c6c8033767738c12214af159e4494d1a4d3f7 |\n+| CriticalEmbedding | 58970f87aea9396d761e4af98aba3ac66e7a0553 | 5189be69756f1990920644bd61420af3899bf324 |\n+| ThirdBatch10 | ce9ee5176b9ed0cb15ae37fc670ddcc2924da63c | bfae1796432cfeabf966ab3f3b39d39ef09969f3 |\n+\n+I fetched both actual root and CriticalEmbedding listings and both recursive ThirdBatch10 listings directly from GitHub. All six were untruncated. Serializing the tree objects with Git mode/name ordering, the directory sort rule and raw object-ID bytes reproduced all 19 hashes, including the 7 old and 8 new owned trees. All 12 siblings of CriticalEmbedding and all 29 siblings of ThirdBatch10 retained their modes and hashes. The 150 old owned files each retained their original path, mode and blob. The child has 155 files with exactly the five new paths listed above; no other difference appeared.\n+\n+This verifies publication of the mathematical handoff, dated records, and earlier N02 postpublication receipts. This commit adds no Lean module, native acceptance or public declaration. It claims no completion of the three successor checks or Theorem 1. I neither created a ref update nor invoked a compiler or archive helper during this audit."
+        },
+        {
+          "sha": "a1f77726123b2491c0a93853dddac2122ef769a9",
+          "filename": "CriticalEmbedding/ThirdBatch10/verification/column-jet-phase1-01/sampling-handoff-root-postpublication.json",
+          "status": "added",
+          "additions": 91,
+          "deletions": 0,
+          "changes": 91,
+          "blob_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-root-postpublication.json",
+          "raw_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/raw/b66bc94fb6163dfd76c8bbad4c30934658348013/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-root-postpublication.json",
+          "contents_url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/contents/CriticalEmbedding%2FThirdBatch10%2Fverification%2Fcolumn-jet-phase1-01%2Fsampling-handoff-root-postpublication.json?ref=b66bc94fb6163dfd76c8bbad4c30934658348013",
+          "patch": "@@ -0,0 +1,91 @@\n+{\n+  \"kind\": \"Actual root complete fixed-commit readback\",\n+  \"completed_utc\": \"2026-12-06T21:57:31.683060+00:00\",\n+  \"commit\": \"79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3\",\n+  \"sole_parent_and_expected_sha\": \"d7e43854f46adb41acd43ab09fa7796da2901e01\",\n+  \"force\": false,\n+  \"ref_update_attempts\": 1,\n+  \"update_success\": true,\n+  \"immediate_main_equals_created_commit\": true,\n+  \"files\": [\n+    {\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/MANIFEST.json\",\n+      \"bytes\": 1448,\n+      \"git_blob\": \"743c4b1819a2579b758a7053412088d1409b2afd\",\n+      \"sha256\": \"712cda16f6527e0503ba180437b887381790fc4972a8077aaa39e210b6eaa1c3\",\n+      \"complete_remote_content_equals_packet\": true\n+    },\n+    {\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/STATUS.md\",\n+      \"bytes\": 6110,\n+      \"git_blob\": \"473c4e6d8300ce973380f07988849da66f8a0a0b\",\n+      \"sha256\": \"b2591ec648dc3a02947452e0ecf4d34adc74c82f45b19645d177fcdebfdc7efa\",\n+      \"complete_remote_content_equals_packet\": true\n+    },\n+    {\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/n02-independent-postpublication.md\",\n+      \"bytes\": 6768,\n+      \"git_blob\": \"d8f6ea3ea935bd1c47864447dcdfe696893f7453\",\n+      \"sha256\": \"6f7e23a8e5dc07ac8f339487f81715e1af50aebf941a3daa638ef21e5c0b3d42\",\n+      \"complete_remote_content_equals_packet\": true\n+    },\n+    {\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/n02-root-postpublication.json\",\n+      \"bytes\": 6349,\n+      \"git_blob\": \"ec51adaa1ace40b94b021bf5677f926914d01f87\",\n+      \"sha256\": \"131efa0e8152f1f30a36e4aedc6c7b2e9c2a295474d73cc59505234163354285\",\n+      \"complete_remote_content_equals_packet\": true\n+    },\n+    {\n+      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-sampling-handoff-01/records.json\",\n+      \"bytes\": 111654,\n+      \"git_blob\": \"d12285c36e1e845a75e96d56b304b2f42fedee43\",\n+      \"sha256\": \"58b5beb3cee5a6130ec03c9b27543f272d57a3fdab697f8e639aa044a4cf9cf4\",\n+      \"complete_remote_content_equals_packet\": true\n+    }\n+  ],\n+  \"file_count\": 5,\n+  \"total_bytes\": 132329,\n+  \"nested_original_files\": 15,\n+  \"nested_original_bytes\": 102808,\n+  \"manifest_entries_verified\": 4,\n+  \"old_owned_files_preserved\": 150,\n+  \"new_owned_files\": 155,\n+  \"added\": 5,\n+  \"modified\": 0,\n+  \"deleted\": 0,\n+  \"old_owned_tree\": \"ce9ee5176b9ed0cb15ae37fc670ddcc2924da63c\",\n+  \"new_owned_tree\": \"bfae1796432cfeabf966ab3f3b39d39ef09969f3\",\n+  \"root_tree\": \"7b3c6c8033767738c12214af159e4494d1a4d3f7\",\n+  \"critical_tree\": \"5189be69756f1990920644bd61420af3899bf324\",\n+  \"old_owned_tree_count\": 7,\n+  \"new_owned_tree_count\": 8,\n+  \"total_tree_hash_positions\": 19,\n+  \"root_siblings_preserved\": 12,\n+  \"critical_siblings_preserved\": 29,\n+  \"compare\": {\n+    \"status\": \"ahead\",\n+    \"ahead_by\": 1,\n+    \"behind_by\": 0,\n+    \"total_commits\": 1\n+  },\n+  \"successor_observed_utc\": \"2026-12-06T21:57:31.683088+00:00\",\n+  \"successor_actual_status\": \"WAITING_FOR_EXISTING_LOCKS\",\n+  \"successor_native_started\": false,\n+  \"successor_actual_command_count\": 0,\n+  \"successor_exit_code\": null,\n+  \"frozen_inputs_unchanged\": 38,\n+  \"archive_helper_invoked\": false,\n+  \"new_native_acceptance\": 0,\n+  \"main_theorem\": \"OPEN\",\n+  \"readback_transport\": {\n+    \"bytes\": 143291,\n+    \"git_blob\": \"53f6d559edb5f3848241830c2285d53d0cd93e27\",\n+    \"sha256\": \"bc88901cfc34c12cc8ea27065b0eae508192739785bad92a10bfca34420bbbb4\"\n+  },\n+  \"independent_prepublication_review\": {\n+    \"bytes\": 5158,\n+    \"git_blob\": \"0acefe7e6a786bdbefc7f604e59b64f3f1b21ba2\",\n+    \"sha256\": \"01e564a810bda132f5808f60b65654685ddeef50ab71f29addae397b009900ee\"\n+  }\n+}"
+        }
+      ]
+    }
+  },
+  "actual_tree_calls": 3,
+  "actual_commit_calls": 1,
+  "actual_ref_calls": 1,
+  "failed_cas_calls": 0,
+  "new_branches": 0
+}
