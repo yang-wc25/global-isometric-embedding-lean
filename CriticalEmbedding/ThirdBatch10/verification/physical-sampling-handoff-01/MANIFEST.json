@@ -1,0 +1,36 @@
+{
+  "kind": "Physical sampling handoff plus completed N02 postpublication receipts",
+  "paths_relative_to": "CriticalEmbedding/ThirdBatch10",
+  "preparation_main": "ad925355140465b3f258efca84231fbf17e86b27",
+  "expected_previous_owned_tree": "ce9ee5176b9ed0cb15ae37fc670ddcc2924da63c",
+  "new_canonical_lean": 0,
+  "new_claims": 0,
+  "new_native_acceptance": 0,
+  "main_theorem": "OPEN",
+  "files": [
+    {
+      "path": "verification/physical-sampling-handoff-01/STATUS.md",
+      "bytes": 6110,
+      "git_blob": "473c4e6d8300ce973380f07988849da66f8a0a0b",
+      "sha256": "b2591ec648dc3a02947452e0ecf4d34adc74c82f45b19645d177fcdebfdc7efa"
+    },
+    {
+      "path": "verification/physical-sampling-handoff-01/n02-independent-postpublication.md",
+      "bytes": 6768,
+      "git_blob": "d8f6ea3ea935bd1c47864447dcdfe696893f7453",
+      "sha256": "6f7e23a8e5dc07ac8f339487f81715e1af50aebf941a3daa638ef21e5c0b3d42"
+    },
+    {
+      "path": "verification/physical-sampling-handoff-01/n02-root-postpublication.json",
+      "bytes": 6349,
+      "git_blob": "ec51adaa1ace40b94b021bf5677f926914d01f87",
+      "sha256": "131efa0e8152f1f30a36e4aedc6c7b2e9c2a295474d73cc59505234163354285"
+    },
+    {
+      "path": "verification/physical-sampling-handoff-01/records.json",
+      "bytes": 111654,
+      "git_blob": "d12285c36e1e845a75e96d56b304b2f42fedee43",
+      "sha256": "58b5beb3cee5a6130ec03c9b27543f272d57a3fdab697f8e639aa044a4cf9cf4"
+    }
+  ]
+}
