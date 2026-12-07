@@ -12,6 +12,8 @@ import CriticalEmbedding.SignedPencils.P03.CubicBadSheetElection
 import CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen
 import CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance
 import CriticalEmbedding.SignedPencils.P03.CubicWitnessCodimension
+import CriticalEmbedding.SignedPencils.P03.CubicWitnessCharts
+import CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase
@@ -21,6 +23,8 @@ import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
 import CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic
 import CriticalEmbedding.SignedPencils.P04.PhysicalShapeSpectralTime
 import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
+import CriticalEmbedding.SignedPencils.P04.SpectralQuadraticHost
+import CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase
 
 /-!
 # Signed-pencil mainline

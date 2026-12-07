@@ -116,7 +116,7 @@ section Chart
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
 
-private theorem continuous_real_quadratic (Q : QuadraticForm ℝ A) : Continuous Q := by
+theorem continuous_real_quadratic (Q : QuadraticForm ℝ A) : Continuous Q := by
   let e := (sylvesterEquiv Q).toLinearEquiv.toContinuousLinearEquiv
   have h : (fun x => Q x) = fun x => ∑ i, sylvesterWeights Q i * (e x i * e x i) := by
     funext x
