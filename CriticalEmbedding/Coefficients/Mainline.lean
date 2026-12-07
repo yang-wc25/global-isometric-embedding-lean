@@ -2,6 +2,7 @@ module
 
 public import CriticalEmbedding.Incidence.Mainline
 public import CriticalEmbedding.Coefficients.CanonicalPrimeUniformBounds
+public import CriticalEmbedding.Coefficients.ComplexSliceRank
 public import CriticalEmbedding.Coefficients.BundleMaskedSpan
 public import CriticalEmbedding.Coefficients.HeldInertia
 public import CriticalEmbedding.Coefficients.JointFirstRank
@@ -9,6 +10,8 @@ public import CriticalEmbedding.Coefficients.MaskedSpan
 public import CriticalEmbedding.Coefficients.MaterialRawScores
 public import CriticalEmbedding.Coefficients.OptionalMaskBudget
 public import CriticalEmbedding.Coefficients.PencilStallStrata
+public import CriticalEmbedding.Coefficients.PhysicalCoefficientWindow
+public import CriticalEmbedding.Coefficients.PrefixKernelFrame
 public import CriticalEmbedding.Coefficients.ProjectiveScoreCharts
 public import CriticalEmbedding.Coefficients.PurePointSites
 public import CriticalEmbedding.Coefficients.QuadraticIncidence
@@ -18,6 +21,8 @@ public import CriticalEmbedding.Coefficients.RetainedMaskElection
 public import CriticalEmbedding.Coefficients.SparseGramIncidence
 public import CriticalEmbedding.Coefficients.SparseGramWitness
 public import CriticalEmbedding.Coefficients.SparseRealExclusion
+public import CriticalEmbedding.Coefficients.SparseComplementLoss
+public import CriticalEmbedding.Coefficients.SequentialPencilStalls
 public import CriticalEmbedding.Coefficients.SymmetricStressCharts
 public import CriticalEmbedding.Coefficients.Continuation.AbsoluteScoreBudgets
 public import CriticalEmbedding.Coefficients.Continuation.ActualJetIncidence
@@ -49,6 +54,10 @@ uses the real scalar atlas and the exact symmetric tensor dimension.
 The bounded real sparse test now includes the genuine registered firsts and
 all ranks from 3 through 10000. Actual transition-mask costs and the regular
 and radical equations for an individual pencil stall are also exported.
+`exists_physical_coefficient_window` retains the same chosen scalar tuple,
+physical tensor sections, masks and measuring solution through every finite
+jet order. The polynomial prefix kernel frame and causal joint normal map
+retain all raw-dependent unselected data as ancillary data.
 The raw sparse elections and the exclusion of eight square-root-many
 prefix stalls remain mathematical inputs to their respective consumers.
 -/

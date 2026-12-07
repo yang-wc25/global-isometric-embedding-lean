@@ -33,7 +33,7 @@ theorem stressHeldCount {n : ℕ} (hn : 0 < n) :
     change (k+1+1).choose 2 + 1 = k.choose 2 + 2*(k+1)
     omega
 
-private def materialStressEntries (n : ℕ) :
+def materialStressEntries (n : ℕ) :
     (Fin ((n+1).choose 2) → ℝ) →L[ℝ] RectBlock n n :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
     ContinuousLinearMap.proj (stressCoordinateIndex n (Sym2.mk i j))

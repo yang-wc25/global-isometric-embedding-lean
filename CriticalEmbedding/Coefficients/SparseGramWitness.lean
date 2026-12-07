@@ -412,7 +412,7 @@ theorem contDiff_effectiveSparseFrame {a : ℕ} {T : Type*}
   exact (contDiff_apply ℝ (fun _ : Fin v => ℝ) j).comp
     ((contDiff_apply ℝ (fun _ : Fin a => Fin v → ℝ) b).comp hP)
 
-private theorem smoothEntryDet {m : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem smoothEntryDet {m : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (M : X → Matrix (Fin m) (Fin m) ℝ) (hM : ∀ a b, ContDiff ℝ ∞ (fun x => M x a b)) :
     ContDiff ℝ ∞ (fun x => (M x).det) := by
   classical

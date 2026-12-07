@@ -122,7 +122,7 @@ theorem oldOptionalMask_budget {Color : Type*} [Fintype Color]
     (fun i j hij _ => hflag i j hij) hf x
   have h2 := colored_site_tsupport_card_le K switch color hcolor hs x
   have hp := site_cost_le_of_core_cost K switch hs (fun t => (pointTurnoffNames tag t).card)
-    (fun _ _ h => Finset.card_le_card (pointTurnoffNames_mono tag h)) 2 hpairs x
+    (by intro a b h; exact Finset.card_le_card (pointTurnoffNames_mono tag h)) 2 hpairs x
   have h := (Finset.card_le_card (oldOptionalMask_changed_subset star tag flag switch x)).trans
     ((Finset.card_union_le _ _).trans (Nat.add_le_add_left (old_lines_turnoff_card star tag Δ hdegree
       (activeSiteNames switch x)) _))
@@ -197,6 +197,10 @@ structure OldMaskLayout (star : Point → Finset Line) (tag : Site → Point ⊕
     interior {x | oldOptionalMask star tag switchFlag switchDonor i x = 0}
   changed : ∀ x, (Finset.univ.filter fun i =>
     oldOptionalMask star tag switchFlag switchDonor i x ≠ 1).card ≤ budget
+  selector_smooth : ∀ s, ContMDiff I 𝓘(ℝ, ℝ) ∞ (switchDonor s)
+  selector_plateau : ∀ s, tsupport (donor s) ⊆ interior {x | switchDonor s x = 1}
+  selector_incidence : ∀ t : Finset Site,
+    (⋂ s ∈ t, tsupport (switchDonor s)) = ∅ ↔ (⋂ s ∈ t, K s) = ∅
 
 /-- The same countable menus are fixed before the point/edge site cores and
 old flag buffers are known. A nested selection makes each modification
@@ -238,7 +242,8 @@ theorem exists_oldOptionalMask_layouts {Color : Type*} [Fintype Color] :
     oldOptionalMask_contMDiff I star tag sf sw (fun i => (hLprop sf hsf i).1)
       (fun s => (hSprop sw hsw s).1),
     oldOptionalMask_range star tag sf sw (fun i => (hLprop sf hsf i).2.1)
-      (fun s => (hSprop sw hsw s).2.1), ?_, ?_, ?_⟩
+      (fun s => (hSprop sw hsw s).2.1), ?_, ?_, ?_, fun s => (hSprop sw hsw s).1,
+    fun s x hx => (hsa s hx).1, hincS⟩
   · intro s i hi x hx
     exact interior_mono (fun y hy => oldOptionalMask_zero_at_donor star tag sf sw i s y hi hy) (hsa s hx).1
   · intro i x hx
