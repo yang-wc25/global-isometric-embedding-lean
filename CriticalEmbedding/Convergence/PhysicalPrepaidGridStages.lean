@@ -1,0 +1,422 @@
+import CriticalEmbedding.Convergence.PhysicalFoldedCellSeeds
+import CriticalEmbedding.Convergence.PhysicalPrepaidFourierGrid
+import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
+
+/-! The three nonzero-mode stages use the actual native partition. Its
+overlap counts the active folded bodies even when the geometric outer
+buffers overlap more often. All three seed prices, both unit purchases
+and one amplitude cap are selected before the current material state. -/
+
+noncomputable section
+open Set Function Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 Smoothing
+variable {κ ι Base J S F M : Type*} {n q : ℕ} [DecidableEq κ] [Fintype Base] [DecidableEq Base]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "Word" => MixedIntegerWord κ ι S F n q
+local notation "Weight" => MixedPhysicalWeight κ n M
+local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Row" => κ →₀ ℤ
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
+/-- Costs of the original geometry, primary and smooth means. The
+mixed returned-mode costs are supplied by the unit inverse itself. -/
+structure NativeGridSeedCosts where
+  mask : Fin 3 → ForcingSeedRate
+  primary primaryCount : ForcingSeedRate
+  mean : Fin 2 → ForcingSeedRate
+  chart : Fin 2 → ℝ≥0
+  determinant : Fin 3 → {v : ℝ // 0 < v}
+  meanMovement meanError : Fin 3 → ℝ≥0
+
+def NativeGridSeedCosts.det (K : NativeGridSeedCosts) (i : Fin 3) : ℝ≥0 :=
+  ⟨K.determinant i,(K.determinant i).property.le⟩
+
+def nativeGridCountRate (B : Type*) [Fintype B] (n : ℕ) : ℝ≥0 :=
+  (Fintype.card B:ℝ≥0)*2^n
+
+variable (j : S ≃ₗ[ℝ] SymmetricSquare X) (β : Module.Basis J ℝ (StrongDual ℝ X))
+  (basis : Module.Basis J ℝ F)
+
+/-- The gain and the slow velocity rate belong to the same preselected
+unit inverse. They do not depend on any cell, material phase or h. -/
+def prepaidGridReturn (R : MixedInverseRates) (m d : ℕ) (det : ℝ≥0) : ℝ × ForcingSeedRate :=
+  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
+  (buy.choose,buy.choose_spec.choose)
+
+theorem prepaidGridReturn_spec (R : MixedInverseRates) (m d : ℕ) (det : ℝ≥0) :
+    let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
+    1 ≤ offer.1 ∧ offer.2.loss = (m+2:ℕ) := by
+  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis R m d det
+  exact ⟨buy.choose_spec.choose_spec.1,buy.choose_spec.choose_spec.2.1⟩
+
+/-- Prices of the sources and of the three earlier-velocity lists.
+Each new mixed velocity incurs the actual P/Q return and the true native
+cut multiplicity at the next source order. -/
+def prepaidGridBook (m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) : (Fin 3 → ForcingSeedRate) × (Fin 3 → ForcingSeedRate) :=
+  let word := fun i : Fin 2 ↦ (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+    (R i.castSucc) (quarticFeedbackBase m d i.castSucc) d (K.det i.castSucc)).2
+  quarticSuccessiveSeedRates j (quarticFeedbackSourceOrder m d) (fun _ ↦ 1) K.mask K.primary
+    K.primaryCount (fun _ ↦ ForcingSeedRate.fixed count) word K.mean K.chart
+
+theorem prepaidGridBook_stage (m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) (i : Fin 3) :
+    let B := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
+    B.1 i = foldedPhysicalSeedRate j (quarticFeedbackSourceOrder m d i) 1
+      (K.mask i) (B.2 0) (B.2 1) (B.2 2) i := by
+  intro B
+  fin_cases i <;> rfl
+
+/-- The native grid cut multiplicity has no h-loss. The only
+degree-dependent source loss is computed by the successive seed book. -/
+def prepaidGridBase (r : ℕ) (K : NativeGridSeedCosts) (count : ℝ≥0) (i : Fin 3) : MixedStageRates where
+  cut := count
+  seed := 0
+  determinant := K.det i
+  cutLoss := 0
+  seedLoss := 0
+  gap := physicalFeedbackGain r
+  meanMovement := K.meanMovement i
+  meanError := K.meanError i
+
+def prepaidGridRates (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) (P : PhysicalFeedbackParameters n r) (i : Fin 3) : MixedStageRates :=
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
+  (book.1 i).stageRates (prepaidGridBase r K count i) (P.β+P.η)
+
+/-- A single threshold for both the fast native output and the slow
+quadrature envelopes, at all three physical grades. -/
+def prepaidGridCap (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) : ℝ :=
+  let cap := fun i : Fin 3 ↦
+    let grade := quarticFeedbackBase m d i
+    let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) grade d
+    let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) grade d (K.det i)
+    physicalFeedbackEntryCap r (K.det i) (max fast.1 slow.1)
+  min (cap 0) (min (cap 1) (cap 2))
+
+theorem prepaidGridCap_spec (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) :
+    let cap := prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
+    0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
+      let g := quarticFeedbackBase m d i
+      let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d
+      let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+      fast.1*((K.det i:ℝ)*h^(physicalFeedbackGain r)) ≤ 1 ∧
+        slow.1*((K.det i:ℝ)*h^(physicalFeedbackGain r)) ≤ 1 := by
+  intro cap
+  let fast := fun i : Fin 3 ↦ (mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+    (R i) (quarticFeedbackBase m d i) d).1
+  let slow := fun i : Fin 3 ↦ (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+    (R i) (quarticFeedbackBase m d i) d (K.det i)).1
+  let c := fun i : Fin 3 ↦ physicalFeedbackEntryCap r (K.det i) (max (fast i) (slow i))
+  have lower (i : Fin 3) : 1 ≤ fast i := (mixedUnitFees_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+    (R i) (quarticFeedbackBase m d i) d).1
+  have unit (i : Fin 3) := physicalFeedbackEntryCap_spec (r := r) (K.determinant i).property
+    ((lower i).trans (le_max_left (fast i) (slow i)))
+  have sub (i : Fin 3) : cap ≤ c i := by
+    change min (c 0) (min (c 1) (c 2)) ≤ c i
+    fin_cases i
+    · exact min_le_left _ _
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨lt_min (unit 0).1 (lt_min (unit 1).1 (unit 2).1),(sub 0).trans_lt (unit 0).2.1,?_⟩
+  intro i h hh hc
+  have paid := ((unit i).2.2 h hh (hc.trans (sub i))).1
+  have pos := mul_nonneg (K.det i).2 (Real.rpow_nonneg hh.le (physicalFeedbackGain r))
+  exact ⟨(mul_le_mul_of_nonneg_right (le_max_left (fast i) (slow i)) pos).trans paid,
+    (mul_le_mul_of_nonneg_right (le_max_right (fast i) (slow i)) pos).trans paid⟩
+
+/-- Pick the depth, then the graded raw geometric prices, then beta and
+eta once. The three reserve inequalities and two contractions are
+available before choosing a state or an amplitude. -/
+theorem exists_prepaid_nativeGrid_parameters (r m : ℕ) :
+    ∃ d : ℕ, 4 < ((d+1:ℕ):ℝ)*physicalFeedbackMargin r ∧
+      3 ≤ physicalFeedbackGain r*((d+1:ℕ):ℝ) ∧
+      ∀ (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts) (count : ℝ≥0),
+      ∃ P : PhysicalFeedbackParameters n r,
+      let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K count P
+      (∀ i : Fin 3, (rates i).cutLoss+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
+        (rates i).seedLoss ≤ 1/40) ∧
+      let cap := prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K
+      0 < cap ∧ cap < 1 ∧ ∀ i : Fin 3, ∀ h : ℝ, 0 < h → h ≤ cap →
+        let g := quarticFeedbackBase m d i
+        let fast := mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d
+        let slow := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+        fast.1*((rates i).determinant*h^(rates i).gap) ≤ 1 ∧ slow.1*((rates i).determinant*h^(rates i).gap) ≤ 1 := by
+  obtain ⟨d,large,deep,buy⟩ := exists_seed_feedback_parameters n r
+  refine ⟨d,large,deep,?_⟩
+  intro R K count
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
+  obtain ⟨P,paid⟩ := buy K.primaryCount.loss (fun _ ↦ 0) book.1
+  refine ⟨P,?_,prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K⟩
+  intro i
+  simpa only [NNReal.coe_zero,zero_mul] using paid i
+
+/-- The measured determinant floor on the elected cell implies every
+inequality of the stage band. The word may cancel fast letters and
+therefore take the coarser of the two physical wavelengths. -/
+theorem prepaid_nativeGrid_band {r : ℕ} (P : PhysicalFeedbackParameters n r) {h Δ x C : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (price : 0 < C) (floor : h^P.detLoss ≤ C*Δ)
+    (kind : x = blockExponent r ∨ x = blockExponent r+2*P.β) :
+    let δ := h^(blockExponent r+2*P.β)
+    let w := h^x
+    δ ≤ w ∧ w ≤ 1 ∧ 0 < Δ ∧ δ^(1/2:ℝ) ≤ C*Δ ∧ w/(Real.sqrt w*Δ) ≤ C*h^(physicalFeedbackGain r) := by
+  intro δ w
+  have hΔ : 0 < Δ := pos_of_mul_pos_right ((Real.rpow_pos_of_pos hh _).trans_le floor) price.le
+  have det : P.detLoss ≤ physicalFeedbackMargin r/4 := P.determinant_loss
+  have margin : physicalFeedbackMargin r ≤ blockExponent r/2 := by
+    unfold physicalFeedbackMargin
+    linarith only [blockExponent_pos r]
+  have gap : physicalFeedbackGain r ≤ blockExponent r/2-P.detLoss := by
+    unfold physicalFeedbackGain
+    linarith only [det,margin]
+  have half : P.detLoss ≤ (blockExponent r+2*P.β)/2 := by
+    linarith only [det,margin,physicalFeedbackMargin_pos r,P.beta_pos]
+  have windows := integerReturn_paper_windows hh small (blockExponent_pos r).le P.beta_pos.le hΔ floor gap half kind
+  have root : Real.sqrt w = h^(x/2) := by
+    dsimp [w]
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hh.le]; congr 1 <;> ring
+  exact ⟨windows.1,windows.2.1,hΔ,windows.2.2.1,by simpa only [root] using windows.2.2.2⟩
+
+/-- The depth may be used to size the high reference table before the
+geometric coefficients of the current block have been supplied. -/
+def nativeGridFeedbackDepth (n r : ℕ) : ℕ := (exists_seed_feedback_parameters n r).choose
+
+theorem nativeGridFeedbackDepth_spec (n r : ℕ) :
+    4 < ((nativeGridFeedbackDepth n r+1:ℕ):ℝ)*physicalFeedbackMargin r ∧
+      3 ≤ physicalFeedbackGain r*((nativeGridFeedbackDepth n r+1:ℕ):ℝ) :=
+  ⟨(exists_seed_feedback_parameters n r).choose_spec.1,(exists_seed_feedback_parameters n r).choose_spec.2.1⟩
+
+/-- Choose the single beta and eta used both by the physical determinant
+floor and by every rate in the three-stage native source book. -/
+def nativeGridFeedbackParameters (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) : PhysicalFeedbackParameters n r :=
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m (nativeGridFeedbackDepth n r) R K count
+  ((exists_seed_feedback_parameters n r).choose_spec.2.2 K.primaryCount.loss (fun _ ↦ 0) book.1).choose
+
+theorem nativeGridFeedbackParameters_reserve (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) (i : Fin 3) :
+    let d := nativeGridFeedbackDepth n r
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    let rates := prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K count P
+    ∀ loss : ℝ, loss ≤ (K.primaryCount.loss:ℝ)*(P.β+P.η) →
+      (rates i).cutLoss+((i.val+2:ℕ):ℝ)*loss+(rates i).seedLoss ≤ 1/40 := by
+  intro d P rates loss hl
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
+  let buy := (exists_seed_feedback_parameters n r).choose_spec.2.2 K.primaryCount.loss (fun _ ↦ 0) book.1
+  have p := buy.choose_spec i
+  have cap : 0+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
+      ((book.1 i).loss:ℝ)*(P.β+P.η) ≤ 1/40 := by simpa only [NNReal.coe_zero,zero_mul] using p
+  exact (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))) 0)
+    (((book.1 i).loss:ℝ)*(P.β+P.η))).trans cap
+
+/-- The preselected slow return used in the recursive rates is the
+one actually available for the purchased word at any block amplitude
+under the common cap. -/
+theorem prepaidGridReturn_at_cell (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (i : Fin 3) (P : PhysicalFeedbackParameters n r) (L : Site) (width : L.exponent = blockExponent r+2*P.β)
+    (amplitudeCap : L.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K)
+    (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (y : ℝ)
+    (oldKind : D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*P.β)
+    (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (floor : L.amplitude^P.detLoss ≤ (K.det i:ℝ)*D.determinant) :
+    let g := quarticFeedbackBase m d i
+    let offer := prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+    ∀ raw : (R i).words j β basis D e L.G L.slope L.amplitude (g+3+d),
+    ∀ C K' (paid : D.sourcePlaced j e L.G g d L.slope L.amplitude C K'),
+    let piece := D.purchasedPiece j e L.G g d L.slope L.amplitude C K' raw.openDomain raw.inChart paid
+    ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (a : Fin W.count),
+    W.realField a = piece.paid.mode.realField → W.imagField a = piece.paid.mode.imagField →
+    tab.phase a = materialIntegerPhase D.label D.phase D.wavelength →
+    ∀ (seed : ForcingSeedRate) (degree : ℕ), seed.Pays L.amplitude L.δ (P.β+P.η) degree D.seed →
+    ∃ fee : ℝ, let v : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+    ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).1) fee ∧
+      ForcingJet (g+2) v D.domain D.samples (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).2) fee ∧
+      (seed.times offer.2).Pays L.amplitude L.δ (P.β+P.η) (degree+1) fee := by
+  intro g offer
+  let buy := exists_purchasedWord_seed_rate (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)
+  have band := prepaid_nativeGrid_band P L.positive L.small (K.determinant i).property floor oldKind
+  have hδ : L.δ = L.amplitude^(blockExponent r+2*P.β) := congrArg (fun t : ℝ ↦ L.amplitude^t) width
+  have bound := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K).2.2
+    i L.amplitude L.positive amplitudeCap
+  have gain : offer.1*((L.amplitude^D.exponent)/(Real.sqrt (L.amplitude^D.exponent)*D.determinant)) ≤ 1 :=
+    (mul_le_mul_of_nonneg_left band.2.2.2.2 (zero_le_one.trans buy.choose_spec.choose_spec.1)).trans bound.2
+  exact buy.choose_spec.choose_spec.2.2 D e he L.G
+    (contMDiff_const_rescale L.reference L.smooth (L.scale:ℝ)⁻¹) L.slope L.amplitude L.δ (blockExponent r)
+    P.β P.η y L.slope_le L.positive L.small (Real.rpow_pos_of_pos L.positive _) P.beta_pos.le P.eta_pos.le oldKind newKind
+    (hδ.trans_le band.1) band.2.1 band.2.2.1 (by rw [hδ]; exact band.2.2.2.1) gain
+
+/-- Lower the number of derivative rows at exactly the same observation
+width, with the same real field and the same purchased fee. -/
+private theorem lowerPurchasedVelocity {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    {N k : ℕ} {ell : {s : ℝ // 0 < s}} {O Z : Set X} {f : X → A} {C : ℝ}
+    (v : ForcingJet N ell O Z f C) (hk : k ≤ N) : ForcingJet k ell O Z f C :=
+  ⟨v.smooth,v.smooth.of_le (by simp),v.budget.2.1,fun a ha ↦ v.budget.2.2 a (ha.trans hk)⟩
+
+/-- The selected positive seed in a purchased earlier cell goes straight
+into the source-order table of a later weight. The old seed, output fee,
+grade and two velocity quadratures all refer to the same material word. -/
+theorem prepaidGridWord_into_later_weight (r m d : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) (P : PhysicalFeedbackParameters n r) (L : Site) (width : L.exponent = blockExponent r+2*P.β)
+    (cap : L.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m d R K)
+    (i k : Fin 3) (earlier : i < k) (D : Word) (U V Z : Weight) (mask : X → ℝ)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M) (y : ℝ)
+    (oldKind : D.exponent = blockExponent r ∨ D.exponent = blockExponent r+2*P.β)
+    (newKind : y = blockExponent r ∨ y = blockExponent r+2*P.β)
+    (floor : L.amplitude^P.detLoss ≤ (K.det i:ℝ)*D.determinant) :
+    let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
+    let τ := P.β+P.η
+    let g := quarticFeedbackBase m d i
+    let N := quarticFeedbackSourceOrder m d i
+    let word := D.prepaidMaterialCell j L U V Z i mask N (K.mask i) (book.2 0) (book.2 1) (book.2 2) τ
+    let slot := (prepaidGridReturn (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) g d (K.det i)).2
+    ∀ raw : (R i).words j β basis word e L.G L.slope L.amplitude N,
+    ∀ C K' (paid : word.sourcePlaced j e L.G g d L.slope L.amplitude C K'),
+    let piece := word.purchasedPiece j e L.G g d L.slope L.amplitude C K' raw.openDomain raw.inChart paid
+    ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (a : Fin W.count),
+    W.realField a = piece.paid.mode.realField → W.imagField a = piece.paid.mode.imagField →
+    tab.phase a = materialIntegerPhase word.label word.phase word.wavelength →
+    ∃ fee : ℝ, let v : {t : ℝ // 0 < t} := ⟨Real.sqrt (L.amplitude^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos L.positive _)⟩
+      ForcingJet (quarticFeedbackSourceOrder m d k) v word.domain word.samples
+        (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).1) fee ∧
+      ForcingJet (quarticFeedbackSourceOrder m d k) v word.domain word.samples
+        (fun x ↦ (fullIntegerVelocityOperators tab e x (some a)).2) fee ∧
+      ((book.1 i).positiveRate.times slot).Pays L.amplitude L.δ τ (i.val+1) fee := by
+  intro book τ g N word slot raw C K' paid piece W tab a re im phase
+  have identity : word.seed = (book.1 i).positiveRate.value L.amplitude L.δ τ i.val := by
+    have eq := prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count i
+    change _ = (book.1 i).positiveRate.value L.amplitude L.δ τ i.val
+    rw [eq]
+    rfl
+  have old : (book.1 i).positiveRate.Pays L.amplitude L.δ τ i.val word.seed := by
+    rw [identity]
+    exact ⟨(book.1 i).positiveRate.value_nonneg L.positive.le (Real.rpow_nonneg L.positive.le _) _ _,le_rfl⟩
+  obtain ⟨fee,jr,ji,charge⟩ := prepaidGridReturn_at_cell j β basis r m d R K i P L width cap
+    word e he y oldKind newKind floor raw C K' paid W tab a re im phase (book.1 i).positiveRate i.val old
+  have degree := quarticFeedback_earlier_order m d i k earlier
+  exact ⟨fee,lowerPurchasedVelocity jr degree,lowerPurchasedVelocity ji degree,charge⟩
+
+section Grid
+variable (base : Base → OpenPartialHomeomorph M X) (window : Base → Set M) (o : Base → X)
+  (s : {a : ℝ // 0 < a}) (I : Finset (Base × (Fin n → ℤ)))
+  (site : Site) (phase : κ → M → ℝ) (wavelength : κ → ℝ) (R : Fin 3 → MixedInverseRates)
+  (K : NativeGridSeedCosts) (r m : ℕ) (U B C : Weight) (i : Fin 3)
+  (cover : MixedPrimaryCover (site.withMaterialPhases phase wavelength) U)
+  (grid : MixedFourierCells (Cut := I) (S := S) (F := F) (q := q)
+    (site.withMaterialPhases phase wavelength) U B C i)
+  (subordinate : grid.partition.IsSubordinate
+    (fun c ↦ nativeGridWindow (base c.val.1) (window c.val.1) (o c.val.1) s c.val.2))
+
+local notation "Lᵍ" => site.withMaterialPhases phase wavelength
+local notation "dᵍ" => nativeGridFeedbackDepth n r
+local notation "kᵍ" => nativeGridCountRate Base n
+local notation "pᵍ" => nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K kᵍ
+local notation "τᵍ" => ((pᵍ).β+(pᵍ).η)
+local notation "gᵢ" => quarticFeedbackBase m dᵍ i
+local notation "nᵢ" => quarticFeedbackSourceOrder m dᵍ i
+local notation "bᵍ" => prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵍ R K kᵍ
+local notation "cᵢ" => prepaidGridRates (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵍ R K kᵍ pᵍ i
+local notation "labelsᵍ" => (fun c : I ↦ selectedReturnWordSet (grid.palette c) (i.val+2) (grid.window c) ((Lᵍ).forcing U B C i (grid.origin c)))
+local notation "Nᵍ" => Fintype.card (MixedGridEntries labelsᵍ)
+local notation "cellᵍ" => mixedGridCell labelsᵍ
+local notation "wordᵍ" => mixedGridWord Lᵍ labelsᵍ grid.origin grid.geometry
+local notation "maskᵍ" => (fun (a : Fin Nᵍ) (y : X) ↦ grid.partition (cellᵍ a) (((Lᵍ).chart (wordᵍ a).source).symm y))
+local notation "outᵍ" => (fun a ↦ (wordᵍ a).prepaidMaterialCell j Lᵍ U B C i (maskᵍ a) nᵢ
+    (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ)
+local notation "feeᵍ" => mixedUnitFees (κ := κ) (ι := ι) (q := q) (M := M) j β basis (R i) gᵢ dᵍ
+
+/-- The priced stage at the actual elected grid. The raw cells have
+unit blank rows and their original symbol/placement geometry. The
+determinant floor and the coarse/fine designation give the full band.
+The derivative inputs are local tables of the earlier physical slots.
+
+The remaining continuum-mean and normal-sampling terms are read
+on the original partition. Its exact signed-symbol calculation yields
+the complete Fourier mean book of these same prepaid positions. -/
+def mixedStageInput_of_prepaid_native_grid
+    (siteWidth : site.exponent = blockExponent r+2*(pᵍ).β)
+    (siteCap : site.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵍ R K)
+    (primaryLoss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τᵍ)
+    (shape : ∀ a, (R i).words j β basis ({(wordᵍ a).blank with seed := 1} : Word)
+      ((Lᵍ).chart (wordᵍ a).source) (Lᵍ).G (Lᵍ).slope (Lᵍ).amplitude nᵢ)
+    (support : ∀ a, (wordᵍ a).domain ∩ tsupport (maskᵍ a) ⊆ (wordᵍ a).outerBody)
+    (point : ∀ a z, z ∈ (wordᵍ a).samples →
+      MixedCellPointTables (wordᵍ a) Lᵍ U B C i nᵢ (maskᵍ a) (K.mask i)
+        ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ z)
+    (inWindow : ∀ a, ((Lᵍ).chart (wordᵍ a).source).symm '' (wordᵍ a).outerBody ⊆ (Lᵍ).window (wordᵍ a).source)
+    (kind : ∀ a, (wordᵍ a).exponent = blockExponent r ∨ (wordᵍ a).exponent = blockExponent r+2*(pᵍ).β)
+    (floor : ∀ a, (Lᵍ).amplitude^(pᵍ).detLoss ≤ (K.det i:ℝ)*(wordᵍ a).determinant)
+    (nMean : ℕ) (means : Fin nMean → QuarticMeanField n M) (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ)
+    (upper : ∀ b z, z ∈ (Lᵍ).obs b →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((Lᵍ).chart b).symm : X → M)) z gᵢ (Lᵍ).δ ≤ meanValue b z)
+    (remaining : grid.RemainingMeanErrors site phase wavelength U B C i j dᵍ gᵢ (feeᵍ).1 (feeᵍ).2
+      ((Lᵍ).transition gᵢ) (Lᵍ).δ meanValue meanError (Lᵍ).slope Finset.univ means)
+    (move : ∀ b z, z ∈ (Lᵍ).obs b → (Real.sqrt (Lᵍ).amplitude)^(i.succ.val+1)*meanValue b z ≤
+      (K.meanMovement i:ℝ)*((Lᵍ).amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*(Lᵍ).δ^(-3*(i.succ.val:ℝ)/2)))
+    (err : ∀ b z, z ∈ (Lᵍ).obs b → ∀ k ≤ gᵢ, (Real.sqrt (Lᵍ).amplitude)^(i.succ.val+1)*meanError b z k ≤
+      (K.meanError i:ℝ)*(Lᵍ).amplitude^(2+1/8:ℝ)) :
+    MixedStageInput (Cut := I) (q := q) j β basis Lᵍ (R i) cᵢ gᵢ dᵍ U B C i cover := by
+  have tau0 : 0 ≤ τᵍ := add_nonneg (pᵍ).beta_pos.le (pᵍ).eta_pos.le
+  have width : (Lᵍ).δ = (Lᵍ).amplitude^(blockExponent r+2*(pᵍ).β) := congrArg (fun t : ℝ ↦ site.amplitude^t) siteWidth
+  have off (a : Fin Nᵍ) (y : X) (hy : y ∈ (wordᵍ a).domain) (miss : y ∉ (wordᵍ a).outerBody) : maskᵍ a y = 0 := by
+    have exterior : y ∉ tsupport (maskᵍ a) := fun h ↦ miss (support a ⟨hy,h⟩)
+    exact (notMem_tsupport_iff_eventuallyEq.mp exterior).eq_of_nhds
+  have band (a : Fin Nᵍ) := prepaid_nativeGrid_band pᵍ (Lᵍ).positive (Lᵍ).small
+    (K.determinant i).property (floor a) (kind a)
+  have raw (a : Fin Nᵍ) := (wordᵍ a).prepaidMaterialCell_geometry j β basis Lᵍ (R i) U B C i nᵢ
+    (maskᵍ a) (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ tau0 (shape a) (off a) (band a).2.1 (point a)
+  have inTarget (a : Fin Nᵍ) : (outᵍ a).body ⊆ ((Lᵍ).chart (outᵍ a).source).target := by
+    have subset : (outᵍ a).body ⊆ (outᵍ a).outerBody :=
+      mixedWordBody_subset (outᵍ a).forcing (raw a).compact.isClosed (raw a).input.2.2.1
+    exact subset.trans ((raw a).sampledBody.trans ((raw a).sample.trans (raw a).inChart))
+  have count := mixedGrid_cutCount_of_partition base window o s I grid.partition subordinate Lᵍ j U B C i wordᵍ cellᵍ maskᵍ
+    (fun _ _ _ h ↦ h) inTarget
+  have hs := (prepaidGridCap_spec (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵍ R K).2.2
+    i (Lᵍ).amplitude (Lᵍ).positive siteCap
+  have book := grid.prepaidGrid_fourierMeanErrorBounds site phase wavelength U B C i j nᵢ
+    (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ dᵍ gᵢ (feeᵍ).1 (feeᵍ).2
+    ((Lᵍ).transition gᵢ) (Lᵍ).δ meanValue meanError (Lᵍ).slope Finset.univ means remaining
+  refine ⟨Nᵍ,outᵍ,cellᵍ,mixedGridWord_unique Lᵍ labelsᵍ grid.origin grid.geometry,maskᵍ,?_,raw,inWindow,?_,
+    (nativeGridFeedbackDepth_spec n r).2,hs.1,
+    nativeGridFeedbackParameters_reserve (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K kᵍ i cover.loss primaryLoss,
+    ?_,?_,nMean,means,meanValue,meanError,upper,book,move,err⟩
+  · intro b a
+    exact (wordᵍ a).prepaidMaterialCell_reads j site phase wavelength U B C i nᵢ (maskᵍ a)
+      (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ (shape a).inChart b
+  · intro a
+    exact ⟨width.trans_le (band a).1,(band a).2.1,(band a).2.2.1,
+      by rw [width]; exact (band a).2.2.2.1,(band a).2.2.2.2⟩
+  · intro a
+    have paid := (wordᵍ a).prepaidMaterialCell_input j Lᵍ U B C i nᵢ (maskᵍ a)
+      (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ tau0
+      (shape a).openDomain (shape a).inChart (shape a).compact.isClosed (shape a).sampledBody (off a) (band a).2.1 (point a)
+    have receipt := (paid.2.2 (prepaidGridBase r K kᵍ i)).le
+    change _ ≤ ((((bᵍ).1 i).stageRates (prepaidGridBase r K kᵍ i) τᵍ).seed:ℝ)*
+      (Lᵍ).amplitude^(-(((bᵍ).1 i).stageRates (prepaidGridBase r K kᵍ i) τᵍ).seedLoss)*(Lᵍ).δ^(-3*(i.val:ℝ)/2)
+    rw [prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵍ R K kᵍ i]
+    exact receipt
+  · intro b z _
+    have h := count b z
+    change _ ≤ (nativeGridCountRate Base n:ℝ)*(Lᵍ).amplitude^(-(0:ℝ))
+    rw [neg_zero,Real.rpow_zero,mul_one]
+    simpa [nativeGridCountRate] using h
+
+end Grid
+
+#print axioms mixedStageInput_of_prepaid_native_grid
+#print axioms exists_prepaid_nativeGrid_parameters
+#print axioms nativeGridFeedbackParameters_reserve
+#print axioms prepaid_nativeGrid_band
+#print axioms prepaidGridWord_into_later_weight
+#print axioms prepaidGridReturn_at_cell
+#print axioms prepaidGridCap_spec
+end CriticalEmbedding.Convergence
+end
