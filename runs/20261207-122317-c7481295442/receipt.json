@@ -1,0 +1,83 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:25:39Z",
+  "commit_sha": "697b53a16bafbd9d9ad85ced7ec2c403cdff36de",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 37,
+    "removed": 41
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch10.PublishedAll",
+    "CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.NewBatch10.exists_relative_submersive_spacetime_jet_family",
+    "CriticalEmbedding.NewBatch10.exists_relative_transverse_spacetime_family",
+    "CriticalEmbedding.NewBatch10.exists_relative_transverse_spacetime_map",
+    "CriticalEmbedding.NewBatch10.exists_relative_transverse_normal_spacetime_map",
+    "CriticalEmbedding.NewBatch10.exists_transverse_normal_section_finite_zero_set",
+    "CriticalEmbedding.NewBatch10.exists_transverse_normal_homotopy",
+    "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_comp_at_zero_of_firstJet_submersion",
+    "CriticalEmbedding.NewBatch10.ae_surjective_fderiv_fiber_comp_at_zero_of_firstJet_submersion",
+    "CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_fiberPostcomp_of_rightInverse",
+    "CriticalEmbedding.NewBatch10.mvfderiv_projected_map_at_zero",
+    "CriticalEmbedding.NewBatch10.finite_zeroSet_of_injective_mvfderiv",
+    "CriticalEmbedding.NewBatch10.contMDiff_normalLift_of_contMDiff",
+    "CriticalEmbedding.NewBatch10.exists_transverse_normal_bundle_section_finite_zero_set",
+    "CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_param_zero",
+    "CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero",
+    "CriticalEmbedding.NewBatch10.exists_transverse_normal_bundle_homotopy"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch10/PublishedAll.lean": {
+      "bytes": 1484,
+      "git_blob_sha": "2f5a5d8d4157359652ff49fb9c6905807d46abc8"
+    },
+    "CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean": {
+      "bytes": 62874,
+      "git_blob_sha": "4e203f4ca430dbffc6dfc03df72ad435d425ec48"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch10.PublishedAll CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily",
+      "exit_code": 0,
+      "duration_sec": 119.67,
+      "output_bytes": 160561
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.18,
+      "output_bytes": 25143
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 145.59
+}
