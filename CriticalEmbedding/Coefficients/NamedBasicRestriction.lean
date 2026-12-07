@@ -58,7 +58,7 @@ theorem namedBasicRestrictionFee {C n m t r width ratio slack : ℕ}
     omega
   have hS : 1 ≤ S := by dsimp [S]; omega
   have hnS : n ≤ n*S := by simpa using Nat.mul_le_mul_left n hS
-  have hnpos : 1 ≤ n := (show 1 ≤ 2*D*(slack+1) by positivity).trans hbase
+  have hnpos : 1 ≤ n := (show 0 < 2*D*(slack+1) by positivity).trans_le hbase
   have hpay : C*n*S+n ≤ (C+1)*n*S := by nlinarith
   have hpositive : 1 ≤ (C+1)*n*S := by omega
   have hcost : C*n*S+n < (d+1).choose 2 := by nlinarith only [hsquare,htri,hpay,hpositive]
@@ -168,7 +168,11 @@ end Affine
 remaining basic coordinates used by the old numerical rows. -/
 inductive RetainedBasicRegister
   | full | left | right | unused
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype RetainedBasicRegister where
+  elems := {.full, .left, .right, .unused}
+  complete x := by cases x <;> simp
 
 def retainedBasicWidth (n : ℕ) : RetainedBasicRegister → ℕ
   | .full => n/20
@@ -182,12 +186,12 @@ def retainedBasicPart (n : ℕ) (a : RetainedBasicRegister) : Fin (retainedBasic
   | full => exact (Equiv.refl _).toEmbedding
   | left =>
     exact ⟨fun i => ⟨i.val,by have hi := i.isLt; change i.val < (n/20)/5 at hi; omega⟩,
-      fun _ _ he => Fin.ext (congrArg Fin.val he)⟩
+      fun _ _ he => Fin.ext (congrArg (fun z : Fin (n/20) => z.val) he)⟩
   | right =>
     refine ⟨fun i => ⟨(n/20)/5+i.val,by have hi := i.isLt; change i.val < (n/20)/5 at hi; omega⟩,?_⟩
     intro i j he
     apply Fin.ext
-    exact Nat.add_left_cancel (congrArg Fin.val he)
+    exact Nat.add_left_cancel (congrArg (fun z : Fin (n/20) => z.val) he)
   | unused =>
     refine ⟨fun i => ⟨2*((n/20)/5)+i.val,by
       have hi := i.isLt
@@ -195,10 +199,19 @@ def retainedBasicPart (n : ℕ) (a : RetainedBasicRegister) : Fin (retainedBasic
       omega⟩,?_⟩
     intro i j he
     apply Fin.ext
-    exact Nat.add_left_cancel (congrArg Fin.val he)
+    exact Nat.add_left_cancel (congrArg (fun z : Fin (n/20) => z.val) he)
 
 theorem retainedBasicWidth_lower (n : ℕ) (a : RetainedBasicRegister) : n ≤ 100*(retainedBasicWidth n a+1) := by
   cases a <;> simp only [retainedBasicWidth] <;> omega
+
+private def retainedOffset (n : ℕ) : RetainedBasicRegister → ℕ
+  | .full | .left => 0
+  | .right => n/20/5
+  | .unused => 2*(n/20/5)
+
+private theorem retainedBasicPart_val (n : ℕ) (a : RetainedBasicRegister) (i : Fin (retainedBasicWidth n a)) :
+    (retainedBasicPart n a i).val = retainedOffset n a + i.val := by
+  cases a <;> first | rfl | exact (Nat.zero_add _).symm
 
 theorem retainedBasicParts_disjoint (n : ℕ) :
     Pairwise (fun a b : {a : RetainedBasicRegister // a ≠ .full} =>
@@ -206,10 +219,14 @@ theorem retainedBasicParts_disjoint (n : ℕ) :
   rintro ⟨a,ha⟩ ⟨b,hb⟩ hne
   apply Set.disjoint_left.mpr
   rintro _ ⟨i,rfl⟩ ⟨j,hj⟩
-  have h := congrArg Fin.val hj
+  have h := congrArg (fun z : Fin (n/20) => z.val) hj
+  change (retainedBasicPart n b j).val = (retainedBasicPart n a i).val at h
+  rw [retainedBasicPart_val,retainedBasicPart_val] at h
+  have hab : a ≠ b := fun eq => hne (Subtype.ext eq)
   have hi := i.isLt
   have h' := j.isLt
-  cases a <;> cases b <;> simp_all [retainedBasicPart,retainedBasicWidth] <;> omega
+  clear hj
+  cases a <;> cases b <;> simp_all [retainedOffset,retainedBasicWidth] <;> omega
 
 section Retained
 

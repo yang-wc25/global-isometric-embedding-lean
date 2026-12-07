@@ -42,7 +42,7 @@ theorem lowerTriangular_surjective (L : ((i : Fin m) → E i) →ₗ[ℂ] ((i : 
   obtain ⟨f, hf, hkill⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hr inferInstance
   have hsum (y : (i : Fin m) → F i) : f y = ∑ i, f (Pi.single i (y i)) := by
     calc
-      f y = f (∑ i, Pi.single i (y i)) := congrArg f (LinearMap.sum_single_apply y).symm
+      f y = f (∑ i, Pi.single i (y i)) := congrArg f (LinearMap.sum_single_apply F y).symm
       _ = _ := map_sum f _ _
   let active : Finset (Fin m) := Finset.univ.filter fun i => ∃ v : F i, f (Pi.single i v) ≠ 0
   have hactive : active.Nonempty := by
@@ -52,13 +52,16 @@ theorem lowerTriangular_surjective (L : ((i : Fin m) → E i) →ₗ[ℂ] ((i : 
       by_contra hv
       exact hn ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ i, ⟨v,hv⟩⟩⟩
     apply hf
-    ext y
-    rw [hsum]
-    simp only [hz, Finset.sum_const_zero, LinearMap.zero_apply]
+    apply LinearMap.ext
+    intro y
+    change f y = 0
+    rw [hsum y]
+    exact Finset.sum_eq_zero fun i _ => hz i (y i)
   let j := active.max' hactive
   have hj : j ∈ active := active.max'_mem hactive
   obtain ⟨y, hy⟩ := (Finset.mem_filter.mp hj).2
   obtain ⟨v, hv⟩ := hdiag j y
+  change L (Pi.single j v) j = y at hv
   have hother : ∀ i ∈ Finset.univ, i ≠ j → f (Pi.single i (L (Pi.single j v) i)) = 0 := by
     intro i _ hij
     rcases lt_or_gt_of_ne hij with hlt | hgt
@@ -85,7 +88,7 @@ variable {m : ℕ} {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 def priorIndex (i : Fin m) : Fin i.val ↪ Fin m :=
   ⟨fun j => ⟨j.val, j.isLt.trans i.isLt⟩, by
     intro a b h
-    exact Fin.ext (congrArg Fin.val h)⟩
+    exact Fin.ext (congrArg (fun z : Fin m => z.val) h)⟩
 
 def priorFirsts (i : Fin m) : (Fin m → E) →L[ℂ] (Fin i.val → E) :=
   Pi.compRightL ℂ (fun _ : Fin m => E) (priorIndex i)
@@ -100,7 +103,7 @@ theorem priorFirsts_single (i j : Fin m) (hij : i ≤ j) (v : E) :
     have hlt := a.isLt
     change a.val = j.val at heq
     omega
-  change Pi.single j v (priorIndex i a) = 0
+  change (Pi.single j v : Fin m → E) (priorIndex i a) = 0
   simp [Pi.single_apply, hne, Ne.symm hne]
 
 /-- The actual arguments of a prefix equation: the common witness/mark,
@@ -113,13 +116,14 @@ def causalArgument (i : Fin m) :
 
 theorem causalArgument_future (i j : Fin m) (hij : i < j) (v : E) :
     causalArgument (X := X) i (Pi.single j v,0) = 0 := by
-  change (0, (priorFirsts i (Pi.single j v), Pi.single j v i)) = 0
+  change ((0 : X), priorFirsts (E := E) i (Pi.single j v), (Pi.single j v : Fin m → E) i) = 0
   rw [priorFirsts_single i j hij.le]
   simp [Pi.single_apply, ne_of_lt hij, ne_of_gt hij]
 
 theorem causalArgument_current (i : Fin m) (v : E) :
     causalArgument (X := X) i (Pi.single i v,0) = (0,(0,v)) := by
-  change (0, (priorFirsts i (Pi.single i v), Pi.single i v i)) = (0,(0,v))
+  change ((0 : X), priorFirsts (E := E) i (Pi.single i v), (Pi.single i v : Fin m → E) i) =
+    ((0 : X),(0 : Fin i.val → E),v)
   rw [priorFirsts_single i i le_rfl]
   simp
 
@@ -134,7 +138,7 @@ theorem contDiff_causalEquations
     (hsmooth : ∀ i, ContDiff ℂ ∞ (normal i)) : ContDiff ℂ ∞ (causalEquations normal) := by
   apply contDiff_pi.mpr
   intro i
-  exact (hsmooth i).comp (causalArgument i).contDiff
+  exact (hsmooth i).comp (causalArgument (X := X) (E := E) i).contDiff
 
 def causalDerivative (normal : (i : Fin m) → X × ((Fin i.val → E) × E) → F i)
     (z : (Fin m → E) × X) : ((Fin m → E) × X) →L[ℂ] ((i : Fin m) → F i) :=
@@ -148,7 +152,7 @@ theorem hasFDerivAt_causalEquations
     HasFDerivAt (causalEquations normal) (causalDerivative normal z) z := by
   apply hasFDerivAt_pi.mpr
   intro i
-  exact (hdiff i).hasFDerivAt.comp z (causalArgument i).hasFDerivAt
+  exact (hdiff i).hasFDerivAt.comp z (causalArgument (X := X) (E := E) i).hasFDerivAt
 
 /-- Each diagonal block is the genuine new-first derivative of that
 stall's selected normal equations. The full prefix derivative is obtained
@@ -210,7 +214,13 @@ theorem complexRange_eq_span_realBlocks (D : (Fin m → Fin n → ℂ) →L[ℂ]
   · rintro _ ⟨x,rfl⟩
     have hx : (∑ i : Fin m, ∑ j : Fin n, x i j • Pi.single i (Pi.single j (1 : ℂ))) = x := by
       funext a b
-      simp [Finset.sum_apply, Pi.single_apply]
+      have term (i : Fin m) (j : Fin n) :
+          (x i j • (Pi.single i (Pi.single j (1 : ℂ)) : Fin m → Fin n → ℂ)) a b =
+            (if i = a then (if j = b then x i j else 0) else 0) := by
+        by_cases h : i = a <;> by_cases g : j = b <;> simp [*, Pi.single_apply, eq_comm]
+      simp only [Finset.sum_apply]
+      simp_rw [term]
+      simp
     change D x ∈ Submodule.span ℂ (LinearMap.range L : Set F)
     rw [← hx, map_sum]
     apply Submodule.sum_mem
@@ -403,7 +413,7 @@ theorem selectedBranches_real_dimension {m k n R d : ℕ} (b : Fin m → Branch 
     (hR : k + 2*(k-1) ≤ R) (hd : d < m*k) :
     d + Module.finrank ℝ ((i : Fin m) → (b i).Witness) < ∑ i, (b i).rows := by
   have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => (b i).row_budget hR)
-  have heq : (∑ i : Fin m, k + Module.finrank ℝ (b i).Witness) =
+  have heq : (∑ i : Fin m, (k + Module.finrank ℝ (b i).Witness)) =
       m*k + Module.finrank ℝ ((i : Fin m) → (b i).Witness) := by
     rw [Finset.sum_add_distrib, Module.finrank_pi_fintype]
     simp

@@ -122,7 +122,11 @@ def integralHomotopy (H : TopCat.Homotopy f g) :
   comm n := by
     have hc := (((H.toSSet.chainComplexMap IntObject).compLeft (chainIso X).hom).compRight
       (chainIso Y).inv).comm n
-    rw [native_conjugate,native_conjugate] at hc
+    have hf' := congrArg (fun F : SingularChainComparison.complex X ⟶
+      SingularChainComparison.complex Y => F.f n) (native_conjugate f)
+    have hg' := congrArg (fun F : SingularChainComparison.complex X ⟶
+      SingularChainComparison.complex Y => F.f n) (native_conjugate g)
+    rw [hf',hg'] at hc
     exact hc
 
 theorem integralHomotopy_apply (H : TopCat.Homotopy f g) (i j : ℕ) (c : SingularChain X i) :

@@ -274,7 +274,7 @@ theorem slots_one_two (hn : 2 ≤ n) :
   constructor
   · change (n-1+1).choose 2 = _
     rw [Nat.choose_succ_succ,Nat.choose_one_right]
-    omega
+    exact Nat.add_comm _ _
   · change (n-2+1).choose 2 = _
     rw [h₂]
 

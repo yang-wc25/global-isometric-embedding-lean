@@ -111,7 +111,11 @@ def sparseJointSplit (h p : ℕ) : (Fin (h+p) → ℝ) ≃L[ℝ] ((Fin h → ℝ
        intro t
        funext b
        obtain ⟨c,rfl⟩ := finSumFinEquiv.surjective b
-       cases c <;> rw [jointParameterCoordinates_apply] <;> rfl
+       let left := fun i : Fin h => t (finSumFinEquiv (Sum.inl i))
+       let right := fun j : Fin p => t (finSumFinEquiv (Sum.inr j))
+       change jointParameterCoordinates h p (left,right) (finSumFinEquiv c)=t (finSumFinEquiv c)
+       rw [jointParameterCoordinates_apply]
+       cases c <;> rfl
      right_inv := by
        rintro ⟨x,y⟩
        apply Prod.ext
@@ -156,7 +160,7 @@ theorem fixedRegistered_eq_actualSparseColumns (ord : Fin v ≃ RegisteredNames 
   let oldU := Matrix.of fun (o : O) (u : U) => w (.inr (.inr (.inl (o,u))))
   let left := Matrix.of fun (a : A) (l : L) => w (.inr (.inr (.inr (.inl (a,l)))))
   let right := Matrix.of fun (b : B) (r : R) => w (.inr (.inr (.inr (.inr (b,r)))))
-  let C := registerCoefficientMatrix (oldL.map φ) (oldR.map φ) (oldU.map φ) (left.map φ) (right.map φ)
+  let C := registerCoefficientMatrix (J := J) (oldL.map φ) (oldR.map φ) (oldU.map φ) (left.map φ) (right.map φ)
   have hread : (Matrix.of fun j b => realCoefficientSlice d (flattenRealMaterialColumns idx α) (idx (j,b))) =
       Matrix.of (fun j b => (α j b : ℂ)) := by
     ext j b
@@ -166,9 +170,20 @@ theorem fixedRegistered_eq_actualSparseColumns (ord : Fin v ≃ RegisteredNames 
   change (C * (Matrix.of fun j b => realCoefficientSlice d (flattenRealMaterialColumns idx α)
     (idx (j,b)))).transpose.submatrix id ord = _
   rw [hread]
-  exact congrArg (fun X => X.transpose.submatrix id ord)
+  exact congrArg (fun X : Matrix (RegisteredNames O A B J) (Fin n) ℂ => X.transpose.submatrix id ord)
     (registerCoefficientMatrix_mul (oldL.map φ) (oldR.map φ) (oldU.map φ) (left.map φ) (right.map φ)
       (fun j b => (α j b : ℂ)))
+
+private theorem registerSynthesis_entry (oL : Matrix O L ℂ) (oR : Matrix O R ℂ) (oU : Matrix O U ℂ)
+    (left : Matrix A L ℂ) (right : Matrix B R ℂ) (α : RegisteredInputs L R U J → Fin n → ℂ)
+    (i : RegisteredNames O A B J) (b : Fin n) :
+    registerSynthesis oL oR oU left right α i b = Sum.elim
+      (fun o => ((∑ l, oL o l * α (.inl l) b) + ∑ r, oR o r * α (.inr (.inl r)) b) +
+        ∑ u, oU o u * α (.inr (.inr (.inl u))) b)
+      (Sum.elim (fun a => ∑ l, left a l * α (.inl l) b)
+        (Sum.elim (fun s => ∑ r, right s r * α (.inr (.inl r)) b)
+          (fun j => α (.inr (.inr (.inr j))) b))) i := by
+  rcases i with o | (a | (s | j)) <;> rfl
 
 /-- Every coordinate of the rearranged joint reader is exactly its
 original numerical entry or scalar first. -/
@@ -191,7 +206,7 @@ theorem jointFullMaterial_eq_actualSparseColumns (idx : FullJointCells O U A L B
   rcases e with o | (a | (s | j)) <;>
     simp only [projectedJointRegisterValues,projectedJointRegisterRead,Pi.add_apply,Sum.elim_inl,Sum.elim_inr,
       ContinuousLinearMap.pi_apply,gridRowRead_apply,Matrix.one_mul,Matrix.one_mulVec,Pi.zero_apply,zero_add,
-      Matrix.mulVec,dotProduct,registerSynthesis,Matrix.add_apply,Matrix.mul_apply,Matrix.map_apply,Matrix.of_apply,
+      Matrix.mulVec,dotProduct,registerSynthesis_entry,Matrix.add_apply,Matrix.mul_apply,Matrix.map_apply,Matrix.of_apply,
       frozenOldLeft,frozenOldRight,frozenOldBasic,frozenLeftBasic,frozenRightBasic,frozenPart,operativePart,
       realCoefficientSlice,ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,
       Complex.ofRealCLM_apply,assemblePhysicalJet_cell,jointPhysicalOrder,Equiv.coe_fn_mk] <;>
@@ -240,13 +255,14 @@ theorem fixedNumericalSmallSparse_section_null (C : ℕ) (hn : (nineGraph_realBu
     L₀.contDiff.comp_contDiffOn (hs.1.comp hπ.contDiffOn (fun _ hy => ⟨mem_univ _,hy.2⟩))
   have hsub (y : (Fin p → ℝ) × E) (hy : y ∈ W) :
       Function.Surjective (fderiv ℝ (fun t => raw (t,y.2)) y.1) := by
-    have hd := (hs.1.contDiffAt ((isOpen_univ.prod hV).mem_nhds
-      (show π y ∈ univ ×ˢ V from ⟨mem_univ _,hy.2⟩))).differentiableAt (by simp)
+    have inside : (coords y.1,y.2)∈univ ×ˢ V := ⟨mem_univ _,hy.2⟩
+    have hd : DifferentiableAt ℝ read (coords y.1,y.2) :=
+      (hs.1.contDiffAt ((isOpen_univ.prod hV).mem_nhds inside)).differentiableAt (by simp)
     have hfix : HasFDerivAt (fun t : FiniteJetParameters atlas N => (t,y.2))
         (ContinuousLinearMap.inl ℝ (FiniteJetParameters atlas N) E) (coords y.1) :=
       hasFDerivAt_prodMk_left _ _
     have hread : DifferentiableAt ℝ (read ∘ fun t : FiniteJetParameters atlas N => (t,y.2)) (coords y.1) :=
-      hd.comp _ hfix.differentiableAt
+      hd.comp (coords y.1) hfix.differentiableAt
     have hchain := ((L₀.hasFDerivAt.comp (coords y.1) hread.hasFDerivAt).comp y.1
       coords.toContinuousLinearMap.hasFDerivAt).fderiv
     change Function.Surjective (fderiv ℝ (((fun t => L₀ t) ∘ read ∘ fun t => (t,y.2)) ∘ fun t => coords t) y.1)
@@ -311,11 +327,13 @@ theorem electCommonRealSparseSection (C : ℕ) (hn : sparseCommonTail C ≤ n)
   have hsections := Measure.ae_ae_of_ae_prod (p := fun z => jointParameterCoordinates h p z ∉ ⋃ c, big c) hbigAE
   have hcap := (absoluteSmallPivotRegisterCapacity C).choose_spec n hncap Δ hΔ
   have hK : K ≤ selectedRegisterWidth n := hcap.trans (min_le_left _ _)
-  have hcard {V' : Type*} [Fintype V'] (e : Fin (selectedRegisterWidth n) ↪ V') : K ≤ Fintype.card V' :=
-    hK.trans (by simpa using Fintype.card_le_of_injective e e.injective)
+  have ho : K ≤ Fintype.card U := hK.trans (by simpa using Fintype.card_le_of_injective o o.injective)
+  have hl : K ≤ Fintype.card L := hK.trans (by simpa using Fintype.card_le_of_injective l l.injective)
+  have hr : K ≤ Fintype.card R := hK.trans (by simpa using Fintype.card_le_of_injective s s.injective)
   let U₀ := V ∩ {w | smallNumericalRegisters (J := J) K w}
   have hU : IsOpen U₀ := hV.inter (smallNumericalRegisters_open K)
-  have hUn := smallNumericalRegisters_in_open (J := J) K (hcard o) (hcard l) (hcard s) V hV hne
+  have hUn : U₀.Nonempty := smallNumericalRegisters_in_open
+    (O := O) (U := U) (A := A) (L := L) (B := B) (R := R) (J := J) K ho hl hr V hV hne
   have hnumOpen : IsOpen (num ⁻¹' U₀) := hU.preimage num.continuous
   obtain ⟨w₀,hw₀⟩ := hUn
   have hnumNon : (num ⁻¹' U₀).Nonempty := ⟨num.symm w₀,by simpa using hw₀⟩

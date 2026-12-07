@@ -61,7 +61,7 @@ theorem MaterialFlagProgram.zero_pattern {r : L → A → ℝ} {G : L ⊕ A → 
     (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (j : FlagLabel L A) (hj : Issued r j) :
     flagReading r j (basisFirstMatrix b (fun i => intrinsicScalarFirst (I := I) (G i) x)) ≠ 0 := by
   intro hz
-  have hone : ρ j.1 x = 1 := interior_subset
+  have hone : x ∈ {y : M | ρ j.1 y = 1} := interior_subset
     (p.critical_plateau x j hj ((flagReading_basis_eq_zero_iff b _ r j).mp hz))
   exact zero_ne_one ((h j.1).symm.trans hone)
 

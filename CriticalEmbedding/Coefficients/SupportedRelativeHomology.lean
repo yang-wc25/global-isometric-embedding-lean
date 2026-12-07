@@ -52,16 +52,16 @@ def short (U V : Set X) (k : ℕ) : ShortComplex IntMod :=
 def shortIso (U V : Set X) (k : ℕ) :
     (quotientComplex U V).sc' (k+1) k (k-1) ≅ short U V k :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by
-    change (quotientComplex U V).d (k+1) k ≫ 𝟙 _=𝟙 _ ≫ ModuleCat.ofHom (diffQ U V k)
+    change 𝟙 _ ≫ ModuleCat.ofHom (diffQ U V k)=(quotientComplex U V).d (k+1) k ≫ 𝟙 _
     simp) (by
-    change (quotientComplex U V).d k (k-1) ≫ 𝟙 _=𝟙 _ ≫ ModuleCat.ofHom (outQ U V k)
+    change 𝟙 _ ≫ ModuleCat.ofHom (outQ U V k)=(quotientComplex U V).d k (k-1) ≫ 𝟙 _
     rw [Category.comp_id,Category.id_comp]
     cases k with
     | zero =>
-      change (quotientComplex U V).d 0 0=ModuleCat.ofHom 0
+      change ModuleCat.ofHom 0=(quotientComplex U V).d 0 0
       rw [(quotientComplex U V).shape 0 0 (by decide)]
       rfl
-    | succ k => exact quotientComplex_d U V k)
+    | succ k => exact (quotientComplex_d U V k).symm)
 
 theorem next_degree (k : ℕ) : (ComplexShape.down ℕ).next k=k-1 := by
   cases k with
@@ -75,12 +75,15 @@ def actualShortIso (U V : Set X) (k : ℕ) :
 
 /-- Send a relative cycle to the kernel of the outgoing map on the actual
 quotient group. Only membership of its boundary in V is used. -/
-def cycleMap (U V : Set X) (k : ℕ) : cycles X U V k →ₗ[ℤ] (outQ U V k).ker where
-  toFun c := ⟨(dropped U V k).mkQ ⟨c.val,c.property.1⟩,by
-    rw [LinearMap.mem_ker,outQ_mk]
-    exact (Submodule.Quotient.mk_eq_zero _).mpr c.property.2⟩
-  map_add' c e := Subtype.ext ((dropped U V k).mkQ.map_add _ _)
-  map_smul' z c := Subtype.ext ((dropped U V k).mkQ.map_smul z _)
+def cycleQuotient (U V : Set X) (k : ℕ) : cycles X U V k →ₗ[ℤ] RelativeGroup U V k :=
+  (dropped U V k).mkQ.comp (Submodule.inclusion
+    (show cycles X U V k ≤ inside X U k from inf_le_left))
+
+def cycleMap (U V : Set X) (k : ℕ) : cycles X U V k →ₗ[ℤ] (outQ U V k).ker :=
+  (cycleQuotient U V k).codRestrict _ (fun c => by
+    change outQ U V k ((dropped U V k).mkQ ⟨c.val,c.property.1⟩)=0
+    rw [outQ_mk]
+    exact (Submodule.Quotient.mk_eq_zero _).mpr c.property.2)
 
 theorem cycle_surjective (U V : Set X) (k : ℕ) : Surjective (cycleMap U V k) := by
   rintro ⟨q,hq⟩

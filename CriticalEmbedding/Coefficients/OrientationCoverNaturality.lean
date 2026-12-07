@@ -37,11 +37,12 @@ theorem comparison_chart (i : I) (j : J) (a : S.Total) :
     (T.core.localTriv j (comparison S T h a)).2=
       action (comparisonRead S T h i j a.proj) (S.core.localTriv i a).2 := by
   apply Subtype.ext
-  let b := a.proj
-  let u := (S.primitive a).val
+  rcases a with ⟨b,sheet⟩
+  let u : L b := (S.read (S.atPoint b) b).symm sheet.val
   change T.read j b ((T.read (T.atPoint b) b).symm (T.read (T.atPoint b) b (h b u)))=
     T.read j b (h b ((S.read i b).symm (S.read i b u)))
-  rw [AddEquiv.symm_apply_apply,AddEquiv.symm_apply_apply]
+  exact (congrArg (T.read j b) ((T.read (T.atPoint b) b).symm_apply_apply (h b u))).trans
+    (congrArg (fun v : L b => T.read j b (h b v)) ((S.read i b).symm_apply_apply u)).symm
 
 theorem comparison_deck (a : S.Total) :
     comparison S T h (S.deck a)=T.deck (comparison S T h a) :=
@@ -66,8 +67,10 @@ theorem continuous_comparison (compatible : Compatible S T h) : Continuous (comp
   have cs : ContinuousAt s a := s.continuousOn.continuousAt (s.open_source.mem_nhds ha)
   apply (S.isCoveringMap.continuous.continuousAt.prodMk (fixed.continuousAt.comp cs.snd)).congr_of_eventuallyEq
   filter_upwards [S.isCoveringMap.continuous.continuousAt.preimage_mem_nhds stable] with p eq
-  apply Prod.ext rfl
-  exact (comparison_chart S T h i j p).trans (congrArg (fun f : ℤ ≃+ ℤ => action f (s p).2) eq)
+  refine Prod.ext ?_ ?_
+  · rfl
+  · exact (comparison_chart S T h i j p).trans
+      (congrArg (fun f : ℤ ≃+ ℤ => action f (s p).2) eq)
 
 theorem inverse_read (i : I) (j : J) (x : X) :
     comparisonRead T S (fun x => (h x).symm) j i x=(comparisonRead S T h i j x).symm := rfl
