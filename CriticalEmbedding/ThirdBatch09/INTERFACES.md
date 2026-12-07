@@ -1262,3 +1262,9 @@ WPR1.A source: 4561 bytes, Git af4a2d3dfa7259d9204d595a951afda2d04a6348. The exa
 HG1.RG planned name: CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets. Exact head: 2636 bytes / 45 LF, SHA256 9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2, Git 93e5b729858fbbf5bdf1dd14a0164321ba9402dc. It is obtained from the original HG1.R head by four recorded replacements, keeping the real manifold, chart, smoothing and displacement binders. It adds positive sigma and the explicit k<=J weight compatibility, then returns ContDiffOn infinity du O and JetBudget (J+1) sigma O O du (K*B). No F or D smoothness, mu<=1, s<=1, nonempty O or center-in-O assumption is added. The interface stays bodyless in its phase-one archive.
 
 The compiled-provider view remains unverified. Four exact existing/candidate source mappings are prepared for the existing external queue; a temporary overlay is not canonical installation or proof acceptance.
+
+## Unchanged contracts after the first Colab diagnostic
+
+Existing WPR1, HG1, WPR1.A, HG1.R and HG1.RG declarations keep all their imports, binders and conclusions. Their revised source byte counts are 8667, 10075, 4575, 8154 and 7707 respectively. The WPR1/HG1 normalized statement heads are 1052/2865 bytes; the latter includes a terminating LF replacing the same-line proof delimiter and is not a literal file prefix. The newer heads remain literal 1028/2592/2636-byte prefixes. Queries are separate and unchanged.
+
+HG1.RG returns smooth du and its grade J+1 weighted table at K*B on the same O. Setting B=rho may feed the actual H=du table to WPR1.A only after supplying the same old A table, lower reserve and true low slope guard. The final-scale handoff in `verification/smoothed-comparison-weighted-gradient-candidate-01/evidence.json` preserves the low-guard-before-higher-prices order. Main-chain existence and physical sequence conditions remain explicit inputs.

@@ -148,3 +148,9 @@ The unchanged WPR1.A named source is now IMPLEMENTED_UNCOMPILED: 4561 bytes / 10
 Complementary claim 7474867564 adds T3.09.HG1.RG as node 27, still PHASE1_REGISTERED_NO_BODY. The 2636-byte head in verification/smoothed-comparison-weighted-gradient-phase1-01/ returns smooth du and its same-operation J+1 budget K*B. No RG body is present or released by this snapshot.
 
 The existing owner Colab queue in Issue #2 can consume four precise temporary overlays: unchanged old WPR1/HG1 sources, the already archived HG1.R, and WPR1.A. The native plan is prepared, not submitted or passed. Old source extraction adds no new declaration. Actual new native runs, canonical files and accepted public constants are zero. Theorem1 OPEN.
+
+## Existing-node continuation: actual Colab failure and repaired sources
+
+Run `20261207-074353-c7475109539` failed: WPR1 scalar inference and HG1 nested-map instance search/no-progress tactics. Both public probes then failed to import the missing targets, so no requested type or axiom event was obtained. The complete fixed evidence is at commit `43e408b7379f6a4309637d0099933ed70ea8ecd0`.
+
+The existing HG1.RG claim now has its unchanged-head proof candidate. Archive `verification/smoothed-comparison-weighted-gradient-candidate-01` contains five revised inputs and three full-output probes for the next existing Issue2 job. Only proof-local repairs were made; all old versions remain. No candidate is accepted or installed canonically, no new node is claimed, and Theorem 1 remains open. Work continues on the actual comparison and Q/L chain under OWNER_DIRECTIVE.

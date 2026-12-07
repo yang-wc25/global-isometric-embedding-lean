@@ -234,7 +234,7 @@
       "parent": "I04/L01 high-order actual normal response",
       "file": "WeightedPolarResponse.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
-      "status": "implementation-uncompiled",
+      "status": "original-native-failed; revised-source-reviewed-uncompiled",
       "contract_sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
       "contract_git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22",
       "claim": 7462721854,
@@ -297,7 +297,37 @@
         "actual old columns and their finite-grade prices",
         "complete normalized row and forcing prices",
         "original legal Q04 actuator"
-      ]
+      ],
+      "candidate_source_archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
+      "candidate_source": {
+        "bytes": 8667,
+        "lines": 159,
+        "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+        "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+      },
+      "source_sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+      "repaired_source_execution_count": 0,
+      "actual_repaired_type": null,
+      "actual_repaired_axioms": null,
+      "actual_repaired_exit": null,
+      "frozen_head_preserved": true,
+      "independent_repair_review": {
+        "bytes": 1691,
+        "sha256": "d62014e21e6490a73c09706d35401db39b170ab3887000cc9ff23f0a08f9e29a",
+        "git_blob": "f813e260398131e10b51b24619fb29bd0634c3ee"
+      },
+      "repair_reason": "Actual first-run diagnostic; exact proof-only repair.",
+      "prior_external_result": {
+        "request": 7475109539,
+        "reply": 7475392829,
+        "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+        "build_exit": 1,
+        "body_error_observed": true,
+        "requested_type_events": 0,
+        "requested_axiom_events": 0
+      },
+      "canonical_file_present": false,
+      "accepted_public_constants_added": 0
     },
     {
       "id": "T3.09.WPR1.C",
@@ -440,7 +470,7 @@
       "file": "SmoothedComparisonHessianJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
       "claim": 7463250213,
-      "status": "implementation-uncompiled",
+      "status": "original-native-failed; revised-source-reviewed-uncompiled",
       "contract_sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
       "contract_git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc",
       "quantifier_order": "fixed n,M and instances,M0,J,L,P,T -> K>0 -> B>=0 -> actual scales and global data",
@@ -474,7 +504,36 @@
         "old columns and genuine synthesis floor",
         "actual forcing and legal Q04"
       ],
-      "source_sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8"
+      "source_sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+      "candidate_source_archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
+      "candidate_source": {
+        "bytes": 10075,
+        "lines": 174,
+        "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+        "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+      },
+      "repaired_source_execution_count": 0,
+      "actual_repaired_type": null,
+      "actual_repaired_axioms": null,
+      "actual_repaired_exit": null,
+      "frozen_head_preserved": true,
+      "independent_repair_review": {
+        "bytes": 1691,
+        "sha256": "d62014e21e6490a73c09706d35401db39b170ab3887000cc9ff23f0a08f9e29a",
+        "git_blob": "f813e260398131e10b51b24619fb29bd0634c3ee"
+      },
+      "repair_reason": "Actual first-run diagnostic; exact proof-only repair.",
+      "prior_external_result": {
+        "request": 7475109539,
+        "reply": 7475392829,
+        "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+        "build_exit": 1,
+        "body_error_observed": true,
+        "requested_type_events": 0,
+        "requested_axiom_events": 0
+      },
+      "canonical_file_present": false,
+      "accepted_public_constants_added": 0
     },
     {
       "id": "T3.09.HG1.C",
@@ -1001,7 +1060,7 @@
       "file": "RefinedSmoothedComparisonHessianJets.lean",
       "kind": "same-actual-smoothed-comparison-refined-hessian-producer",
       "claim": 7473569432,
-      "status": "implementation-uncompiled-source-reviewed",
+      "status": "revised-source-reviewed-uncompiled",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
       ],
@@ -1125,12 +1184,12 @@
       "actual_axioms": null,
       "phase1_commit": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
       "phase1_body_release_utc": "2026-12-07 06:21:59 UTC",
-      "candidate_source_archive": "verification/refined-smoothed-hessian-candidate-01",
+      "candidate_source_archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
       "candidate_source": {
-        "bytes": 7834,
-        "lines": 139,
-        "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
-        "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+        "bytes": 8154,
+        "lines": 143,
+        "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+        "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
       },
       "public_import_probe": {
         "bytes": 608,
@@ -1147,14 +1206,34 @@
       "named_declarations_in_source": 1,
       "auxiliary_declarations_in_source": 0,
       "accepted_public_constants_added": 0,
-      "actual_native_exit": null
+      "actual_native_exit": null,
+      "source_sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+      "repaired_source_execution_count": 0,
+      "actual_repaired_type": null,
+      "actual_repaired_axioms": null,
+      "actual_repaired_exit": null,
+      "independent_repair_review": {
+        "bytes": 1584,
+        "sha256": "f4ef2a2ebcee93484121360aa03c1d6221f4d2e99cc903bc0bee9d15eec4d0ee",
+        "git_blob": "68ad92d13283bbbd49833b7baae85be6aaca3ddd"
+      },
+      "repair_reason": "Matching source pattern; preventive only, no observed error in this proof body.",
+      "prior_external_result": {
+        "request": 7475109539,
+        "reply": 7475392829,
+        "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+        "build_exit": 1,
+        "body_error_observed": false,
+        "requested_type_events": 0,
+        "requested_axiom_events": 0
+      }
     },
     {
       "id": "T3.09.WPR1.A",
       "parent": "T3.09.WPR1 / same-response amplitude retention",
       "file": "WeightedPolarResponseAmplitude.lean",
       "kind": "same-divided-polar-response-all-positive-amplitudes",
-      "status": "implementation-uncompiled-source-reviewed",
+      "status": "revised-source-reviewed-uncompiled",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude"
       ],
@@ -1270,12 +1349,12 @@
       "claim": 7474326814,
       "phase1_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
       "phase1_body_release_utc": "2026-12-07 07:00:06 UTC",
-      "candidate_source_archive": "verification/weighted-polar-amplitude-candidate-01",
+      "candidate_source_archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
       "candidate_source": {
-        "bytes": 4561,
+        "bytes": 4575,
         "lines": 104,
-        "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
-        "git_blob": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+        "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+        "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
       },
       "public_import_probe": {
         "bytes": 576,
@@ -1297,7 +1376,27 @@
       "named_declarations_in_source": 1,
       "auxiliary_declarations_in_source": 0,
       "accepted_public_constants_added": 0,
-      "actual_native_exit": null
+      "actual_native_exit": null,
+      "source_sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+      "repaired_source_execution_count": 0,
+      "actual_repaired_type": null,
+      "actual_repaired_axioms": null,
+      "actual_repaired_exit": null,
+      "independent_repair_review": {
+        "bytes": 1584,
+        "sha256": "f4ef2a2ebcee93484121360aa03c1d6221f4d2e99cc903bc0bee9d15eec4d0ee",
+        "git_blob": "68ad92d13283bbbd49833b7baae85be6aaca3ddd"
+      },
+      "repair_reason": "Matching source pattern; preventive only, no observed error in this proof body.",
+      "prior_external_result": {
+        "request": 7475109539,
+        "reply": 7475392829,
+        "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+        "build_exit": 1,
+        "body_error_observed": false,
+        "requested_type_events": 0,
+        "requested_axiom_events": 0
+      }
     },
     {
       "id": "T3.09.HG1.RG",
@@ -1305,7 +1404,7 @@
       "file": "SmoothedComparisonWeightedGradientJets.lean",
       "kind": "same-actual-smoothed-comparison-smooth-weighted-gradient-producer",
       "claim": 7474867564,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "revised-source-reviewed-uncompiled",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
       ],
@@ -1386,7 +1485,7 @@
         },
         {
           "id": "T3.09.HG1.RG.7",
-          "goal": "After this phase1 immutable publication, dual full POST and explicit release, implement unchanged head and then acquire actual native full-type and standard-axiom evidence",
+          "goal": "Unchanged-head source body complete and statically reviewed; actual pinned provider, strict/Lake/import/full-type/standard-axiom evidence remains pending",
           "dependencies": [
             "T3.09.HG1.RG.6"
           ],
@@ -1419,17 +1518,62 @@
         "compatible sigma>b"
       ],
       "remaining_obligations": [
-        "implement the unchanged head after explicit body release",
+        "natively validate this unchanged implemented head and the actual predecessors",
         "actual native/provider validation of original HG1, HG1.R and this producer",
         "same-operation old A price uniform across later width trials and actual du<=a/12 for WPR1.A",
         "actual columns/rows, complete normal array, forcing/image/mean and exact Theorem1"
       ],
       "canonical_file_present": false,
-      "proof_body_started": false,
+      "proof_body_started": true,
       "native_execution_count": 0,
       "actual_type": null,
       "actual_axioms": null,
-      "actual_native_exit": null
+      "actual_native_exit": null,
+      "phase1_commit": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+      "phase1_body_release_utc": "2026-12-07 07:30:59 UTC",
+      "candidate_source_archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
+      "candidate_source": {
+        "bytes": 7707,
+        "lines": 134,
+        "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+        "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+      },
+      "public_import_probe": {
+        "bytes": 616,
+        "lines": 8,
+        "sha256": "12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac",
+        "git_blob": "5584a0a8fbbdd02b27a3ba59021fc3cd774bfecc"
+      },
+      "full_output_execution_probe": {
+        "bytes": 700,
+        "lines": 12,
+        "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+        "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+      },
+      "frozen_head_preserved": true,
+      "independent_source_review": {
+        "bytes": 3037,
+        "sha256": "64e97eed6a3cb0b90097bd6010abf8e2f8e08a8b34713be194292fcd9696d572",
+        "git_blob": "c38fa1c3077be9bf3c63ac0c00fa81cca75b6c29"
+      },
+      "named_declarations_in_source": 1,
+      "auxiliary_declarations_in_source": 0,
+      "accepted_public_constants_added": 0,
+      "source_sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+      "repaired_source_execution_count": 0,
+      "actual_repaired_type": null,
+      "actual_repaired_axioms": null,
+      "actual_repaired_exit": null,
+      "independent_repair_review": {
+        "bytes": 1584,
+        "sha256": "f4ef2a2ebcee93484121360aa03c1d6221f4d2e99cc903bc0bee9d15eec4d0ee",
+        "git_blob": "68ad92d13283bbbd49833b7baae85be6aaca3ddd"
+      },
+      "repair_reason": "Matching source pattern; preventive only, no observed error in this proof body.",
+      "prior_external_result": {
+        "request": 7475109539,
+        "included": false
+      }
     }
   ],
   "additional_claims": [

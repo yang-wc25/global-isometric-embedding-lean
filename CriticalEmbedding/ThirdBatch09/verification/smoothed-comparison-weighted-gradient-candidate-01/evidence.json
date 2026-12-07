@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "kind": "existing-node-gradient-body-and-concrete-native-repairs",
+  "original_gradient_candidate_and_reviews": {
+    "status": "HISTORICAL_PRE_FIRST_RUN_DRAFT; original text retained, not current execution status",
+    "schema": 1,
+    "kind": "compact exact-original evidence bundle; JSON-decoded UTF8 values retain all original bytes",
+    "node": "T3.09.HG1.RG",
+    "head_and_probe_binding": {
+      "schema": 1,
+      "node": "T3.09.HG1.RG",
+      "phase1_commit": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+      "claim": 7474867564,
+      "body_release": {
+        "bytes": 1287,
+        "sha256": "9831446e439a77636deb141c60334b4add03d35b03b89aac1f53c6037e8c45b8",
+        "git_blob": "15ea440c3fa50d2d61de5c12d36b195bd035d421"
+      },
+      "head": {
+        "bytes": 2636,
+        "sha256": "9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2",
+        "git_blob": "93e5b729858fbbf5bdf1dd14a0164321ba9402dc",
+        "lines": 45
+      },
+      "source": {
+        "bytes": 7379,
+        "lines": 130,
+        "sha256": "a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f",
+        "git_blob": "3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1"
+      },
+      "suffix": {
+        "bytes": 4743,
+        "lines": 85,
+        "sha256": "0a09d9f602fdaca043141aab0af11de585b5db20f60f224b78698b5364bbdffa",
+        "git_blob": "f4fc4aa39852495ae30b07f9662ad678c0873e1d"
+      },
+      "exact_head_plus_suffix": true,
+      "named_declarations": 1,
+      "auxiliary_declarations": 0,
+      "source_queries": 0,
+      "forbidden_token_matches": [],
+      "original_public_import_probe": {
+        "bytes": 616,
+        "lines": 8,
+        "sha256": "12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac",
+        "git_blob": "5584a0a8fbbdd02b27a3ba59021fc3cd774bfecc"
+      },
+      "execution_probe": {
+        "bytes": 700,
+        "lines": 12,
+        "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+        "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+      },
+      "insertion": {
+        "byte_offset": 78,
+        "content_utf8": "set_option pp.all true\nset_option pp.universes true\nset_option pp.maxSteps 1000000\n\n",
+        "bytes": 84,
+        "sha256": "4ef17697dbd373775e4fd24d80aed8ad7d228f2beab7dd42e4e23cd6980fdda8",
+        "git_blob": "0244837ef38497a3ab2dd10f2e226ca647d40e6d"
+      },
+      "inverse_exact": true,
+      "ordered_events": [
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+      ],
+      "queries_exact_to_frozen_phase1_plan": true,
+      "actual_type": null,
+      "actual_axioms": null,
+      "native_execution_count": 0
+    },
+    "head": {
+      "label": "frozen 2636-byte phase1 header",
+      "content_utf8": "import CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\n\nnoncomputable section\nopen Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper\nopen scoped ContDiff Topology\nnamespace CriticalEmbedding.ThirdBatch09\nopen Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets\nopen Correction.Phase1\n\nvariable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M]\nlocal notation \"X\" => E n\nlocal notation \"Y\" => E (criticalDim n)\nlocal notation \"IM\" => 𝓘(ℝ, X)\nlocal notation \"IY\" => 𝓘(ℝ, Y)\n\ntheorem exists_smoothed_comparison_weighted_gradient_jets\n    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :\n    ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 0 ≤ B →\n      ∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →\n        (∀ k ≤ J, (σ : ℝ) ^ (k+1) ≤ b ^ (k-1)) → 0 < τ → 2*b ≤ τ →\n      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)\n        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →\n        part.IsSubordinate (fun i ↦ (e i).source) →\n      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →\n        (∀ i, tsupport (θ i) ⊆ (e i).target) →\n        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →\n      ∀ F W : M → Y, ContMDiff IM IY ∞ W →\n        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,\n          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →\n      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),\n        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →\n      let ob := nativeChart d c s\n      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,\n          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →\n          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →\n      let pair := smoothedCorrectionPair M₀ b part e θ W D\n      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x\n      let f := nativePosition (F ∘ (d.symm : X → M)) c s\n      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s\n      let u : X → Y := μ⁻¹ • (fbar - f)\n      ContDiffOn ℝ ∞ (fderiv ℝ u) O ∧\n        JetBudget (J+1) σ O O (fderiv ℝ u) (K * B)\n",
+      "bytes": 2636,
+      "sha256": "9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2",
+      "git_blob": "93e5b729858fbbf5bdf1dd14a0164321ba9402dc"
+    },
+    "body_suffix": {
+      "label": "released 4743-byte body suffix",
+      "content_utf8": "    := by\n  classical\n  obtain ⟨KH, hKH, hHessian⟩ :=\n    exists_smoothed_comparison_refined_hessian_jets (n := n) (M := M) M₀ J L P T hP hT\n  let C : ℝ := 2 * (L : ℝ) * P * (1 + T)\n  let K := max KH C\n  have hK : 0 < K := hKH.trans_le (le_max_left _ _)\n  refine ⟨K, hK, ?_⟩\n  intro B hB s σ μ b τ hμ hb hb₁ hweight hτ hbτ ι inst part e he hpart θ hθ hc hs hplateau\n    F W hW hraw D d hd c O hO ob hsub hcard hp ht pair Fbar f fbar u\n  let w := pair.1 ∘ (ob.symm : X → M)\n  have hob : ob ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas hd c s\n  have hk := smoothingKernel_spec n M₀\n  have hsmooth : ContMDiff IM IY ∞ pair.1 := by\n    change ContMDiff IM IY ∞ (chartSmoothing MeasureTheory.volume\n      (GlobalEmbedding.Offline.scaledMomentKernel b (smoothingKernel n M₀)) part e θ W)\n    exact chartSmoothing_contMDiff MeasureTheory.volume\n      ((GlobalEmbedding.Offline.scaledMomentKernel_contDiff hk.1 b).continuous.locallyIntegrable)\n      part he hpart hθ hc hs hW\n  have hw : ContDiffOn ℝ ∞ w O := by\n    intro y hy\n    exact (((hsmooth (ob.symm y)).comp y\n      (contMDiffAt_symm_of_mem_maximalAtlas hob (hsub hy))).contDiffAt).contDiffWithinAt\n  have same : fbar = f + μ • (w - fun _ => w 0) := by\n    funext z\n    change (s : ℝ)⁻¹ • ((F (d.symm (c + (s : ℝ) • z)) +\n        ((s : ℝ)*μ) • pair.1 (d.symm (c + (s : ℝ) • z))) -\n      (F (d.symm c) + ((s : ℝ)*μ) • pair.1 (d.symm c))) =\n      (s : ℝ)⁻¹ • (F (d.symm (c + (s : ℝ) • z)) - F (d.symm c)) +\n        μ • (pair.1 (d.symm (c + (s : ℝ) • z)) - pair.1 (d.symm (c + (s : ℝ) • (0 : X))))\n    rw [smul_zero, add_zero, add_sub_add_comm, smul_add, ← smul_sub, smul_smul,\n      ← mul_assoc, inv_mul_cancel₀ s.property.ne', one_mul]\n  have huEq : u = w - fun _ => w 0 := by\n    change μ⁻¹ • (fbar - f) = _\n    rw [same, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hμ.ne', one_smul]\n  have hu : ContDiffOn ℝ ∞ u O := by\n    rw [huEq]\n    exact hw.sub contDiffOn_const\n  have hdu : ContDiffOn ℝ ∞ (fderiv ℝ u) O := hu.fderiv_of_isOpen hO (m := ∞) (by simp)\n  refine ⟨hdu, hdu.of_le (by simp), mul_nonneg hK.le hB, ?_⟩\n  intro i hi y hy\n  cases i with\n  | zero =>\n    have hjet : ‖iteratedFDeriv ℝ 0 (fderiv ℝ u) y‖ = ‖iteratedFDeriv ℝ 1 w y‖ := by\n      rw [norm_iteratedFDeriv_fderiv, huEq,\n        iteratedFDeriv_sub_apply ((hw.contDiffAt (hO.mem_nhds hy)).of_le (by simp)) contDiffAt_const,\n        iteratedFDeriv_const_of_ne (by decide : (1 : ℕ) ≠ 0) (w 0), Pi.zero_apply, sub_zero]\n    obtain ⟨_, _, _, _, hone, _, hball, _⟩ := atlasTaylorWindow_spec part e θ hτ hs hplateau\n    have inside (i : ι) (hi : i ∈ part.fintsupport (ob.symm y)) :\n        ball (e i (ob.symm y)) (2*b) ⊆ atlasTaylorWindow part e i τ :=\n      hball i (ob.symm y) ((part.mem_fintsupport_iff _ i).mp hi) b hbτ\n    have hl := chartSmoothing_native_jet_le MeasureTheory.volume hk.1 hk.2.1 hk.2.2.1\n      (smoothingKernel_L1_le_two n M₀) part e he hpart θ hθ hc hs W hW ob hob (hsub hy)\n      1 hb hB (fun i hi k hk₁ => hp y hy i hi k (by omega))\n      (fun i hi k hk₁ hk => ht y hy i hi k hk₁ (by omega))\n      (fun i hi z hz => hone i (inside i hi hz))\n      (fun i hi k hk₁ z hz => hraw i k (by omega) z (inside i hi hz))\n    have hsum : (∑ i ∈ Finset.range (1+1), ((1 : ℕ).choose i : ℝ) * P *\n        (((1-i).factorial : ℝ) * (2*B) * T^(1-i))) = 2 * P * (1+T) * B := by\n      norm_num [Finset.sum_range_succ] <;> ring\n    rw [hsum] at hl\n    have hcard' : ((part.fintsupport (ob.symm y)).card : ℝ) ≤ (L : ℝ) := by\n      exact_mod_cast hcard y hy\n    rw [pow_zero, one_mul, hjet]\n    calc\n      _ ≤ ((part.fintsupport (ob.symm y)).card : ℝ) * (2 * P * (1+T) * B) := hl\n      _ ≤ (L : ℝ) * (2 * P * (1+T) * B) := mul_le_mul_of_nonneg_right hcard' (by positivity)\n      _ = C * B := by dsimp only [C]; ring\n      _ ≤ K * B := mul_le_mul_of_nonneg_right (le_max_right _ _) hB\n  | succ k =>\n    have hkJ : k ≤ J := by omega\n    have hh := hHessian B hB s μ b τ hμ hb hb₁ hτ hbτ ι part e he hpart θ hθ hc hs\n      hplateau F W hW hraw D d hd c O hO hsub hcard hp ht k hkJ y hy\n    have hshift : ‖iteratedFDeriv ℝ (k+1) (fderiv ℝ u) y‖ =\n        ‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian u) y‖ := by\n      simp only [ShapeResponse.rawHessian, norm_iteratedFDeriv_fderiv]\n    rw [hshift]\n    calc\n      _ ≤ b^(k-1) * ‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian u) y‖ :=\n        mul_le_mul_of_nonneg_right (hweight k hkJ) (norm_nonneg _)\n      _ ≤ KH * B := hh\n      _ ≤ K * B := mul_le_mul_of_nonneg_right (le_max_left _ _) hB\n\nend CriticalEmbedding.ThirdBatch09\nend\n",
+      "bytes": 4743,
+      "sha256": "0a09d9f602fdaca043141aab0af11de585b5db20f60f224b78698b5364bbdffa",
+      "git_blob": "f4fc4aa39852495ae30b07f9662ad678c0873e1d"
+    },
+    "reviews": [
+      {
+        "label": "root complete source review",
+        "content_utf8": "# Root source review: HG1.RG implementation\n\nStatus: IMPLEMENTED_UNCOMPILED. The 7379-byte, 130-LF source is the exact 2636-byte frozen head plus a 4743-byte suffix. The head was published at b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906 and released to the original proof role at 2026-12-07 07:30:59 UTC only after the two actual complete POST checks. Root reconstructed and read all source bytes; one theorem, unchanged import and binders, no auxiliary declaration or source query are present. Lexical absence of placeholders is not native verification.\n\nHG1.R supplies KH at the initial M0,J,L,P,T. C=2*(L:Real)*P*(1+T), K=max KH C and K>0 are fixed before B, the two positive widths, mu,b,tau, finite chart type and instance, partition, maps and observer. The Fintype instance and the original let-bound ob,pair,Fbar,f,fbar,u are introduced rather than replaced by new input hypotheses.\n\nThe source uses the original chartSmoothing_contMDiff on the actual pair's first component, composed with the native inverse on O. The whole-function identity fbar=f+mu*(w-w(0)) then gives u=w-w(0). This is the original physical s*mu cancellation; the proof evaluates w(0) but needs no regularity there or membership of 0 in O. Smoothness of F or D and upper bounds on s or mu are absent. ContDiffOn.fderiv_of_isOpen at infinite order supplies smooth du and its finite J+1 regularity.\n\nThe zero branch shifts ||D^0 du|| to ||D^1 w|| with the actual norm derivative identity and positive-order constant subtraction. Root reread ChartBounds:183-208 (Git 6e67e817e0fa67d193a320e996e69aeeac49a233), fixed Mathlib ContDiff/Defs:907-909 and FTaylorSeries:934-936 from retained complete sources. The smoothing call uses the real L1 coefficient 2, the existing native observer, target membership and explicit derivative order 1. The two Leibniz terms expand to 2*P*B*T and 2*P*B. The actual finite active count is cast to Real and bounded by the outer natural L separately, against a nonnegative factor. No third observer derivative is needed. The outer-window inclusion is for the whole same active 2b ball, following the actual atlasTaylorWindow_spec and 2b<=tau.\n\nFor the positive output grade k+1, k<=J, the original HG1.R witness is called on exactly the same partition, chart, maps, scales and arbitrary F,D. Its let-bound displacement is definitionally the same u. The rawHessian definition and norm_iteratedFDeriv_fderiv identify its kth derivative norm with the k+1 derivative norm of du. The supplied compatible weights multiply a nonnegative norm; the price KH*B is at most K*B because B>=0. No sigma<=b condition is added. J=0 has both value and derivative branches; B=0 uses no division and empty O introduces no point. K*B is nonnegative before the pointwise obligations.\n\nThe original independent 3037-byte report and reuse 1683-byte report were reconstructed and hashed. A one-character Git transcription error in the independent report's first chat message is preserved with its exact correction; it changed neither source nor the originally announced report hash. The source is still uncompiled.\n\nThe original 616-byte public-import probe contains exactly the six frozen type/axiom commands for HG1.RG, HG1.R and HG1. The separate 700-byte execution copy inserts exactly the independently reviewed 84-byte pretty-printer block after the import and blank line at byte 78. The inverse restores all original probe bytes. The future query must import this exact public 7379-byte provider and its two actual predecessor sources, rather than a replacement private body. Every full type and axiom event needs actual untruncated output.\n\nThe existing external request 7475109539 covers only the earlier four WPR1/HG1/WPR1.A/HG1.R producers, not HG1.RG. Its submission and actual input readback are evidence of a pending request, not execution. Existing package identities, ordinary Lake diagnostics, strict options, independent fresh providers and final whole-project lake build remain separately evidenced gates. Old execution-domain UNKNOWN states are not repaired by an external receipt.\n\nWith B=rho, this source can supply the smooth H=du and its J+1 price K*rho. A common old A table, the actual a/12 slope guard and the same-operation amplitude parameter still must be supplied when consuming WPR1.A. Source-level notes on those choices do not create a compiled integration theorem. The complete normal array, forcing/image/mean and exact Theorem1 remain open.\n",
+        "bytes": 4456,
+        "sha256": "e2e0081d2a7ecd5bcd48a8bb0bcf6a4b057bc834cc74bfb0b6edb813d265ae5d",
+        "git_blob": "86b5cbc167a4b59dfb684dc40900e5c42fd64354"
+      },
+      {
+        "label": "independent original corrected report",
+        "content_utf8": "Independent source and probe review of HG1.RG\n\nFixed stage-one commit b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906, claim 7474867564. I reconstructed the candidate from the published 2636-byte header and 4743-byte suffix. The indicated 25-line insertion matches the old 9807-byte HG1 source lines 69-93 from the published gradient archive. The result is 7379 bytes, 130 LF, SHA256 a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f, Git 3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1. Removing the suffix recovers the full frozen head. The one import and one named theorem have no extra premise, auxiliary declaration, placeholder, custom axiom or source query.\n\nLines 48-55 choose KH from HG1.R and return K=max(KH,2*L*P*(1+T)) before B, widths, scales, partition, fields and observer. The finite index type and its Fintype instance are introduced at the original binders and used for the same partition. The original let-bound chart, pair, Fbar,f,fbar,u are retained. Lines 56-85 obtain smooth w=pair.1 composed with ob.symm on O and the whole-function equality u=w-w(0) with the same s,mu,c. This uses only positivity of s and mu, with no centering-point membership in O and no regularity hypothesis on F or D. Smooth u on the open O gives smooth du there, also supplying the finite differentiability component of its budget.\n\nAt grade zero, lines 89-92 shift the norm to the first ordinary derivative of w by removing a constant. I checked ChartBounds:183-208 at fixed Git 6e67e817e0fa67d193a320e996e69aeeac49a233. The call at lines 97-102 places explicit order one after target membership, the real kernel bound two in the L1 slot, and the same observer and operation in each window. From active membership and 2*b<=tau, the whole 2b ball is in the outer window; that supplies the plateau and raw source bounds through one. The two terms in the displayed sum are 2*P*B*T and 2*P*B, and the actual count is bounded separately by the real cast of L. The common comparison with K*B uses nonnegativity of B,P,T. This grade needs no third observer order.\n\nFor a positive output grade k+1, k<=J, lines 116-127 apply the original HG1.R to these same data. The exact ambient norm shift gives ||D^(k+1)(du)||=||D^k(rawHessian u)||. The input inequality sigma^(k+1)<=b^(k-1) pays KH*B and then K*B. There is no assumption sigma<=b. At J=0 both grade zero and grade one are handled, with sigma<=1. At B=0 there is no division. With O empty positivity of K*B remains available and no evaluation point is chosen.\n\nThe separate 616-byte, eight-line public-import probe has SHA256 12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac, Git 5584a0a8fbbdd02b27a3ba59021fc3cd774bfecc. Its six commands exactly match the stage-one plan for HG1.RG, HG1.R and HG1. Future complete-print settings and native validation must resolve this 7379-byte provider and its actual predecessors. The earlier b355 four-overlay Colab request has no HG1.RG target. This review was static; actual HG1.RG type, axioms and exit remain null. Theorem1 OPEN.\n",
+        "bytes": 3037,
+        "sha256": "64e97eed6a3cb0b90097bd6010abf8e2f8e08a8b34713be194292fcd9696d572",
+        "git_blob": "c38fa1c3077be9bf3c63ac0c00fa81cca75b6c29"
+      },
+      {
+        "label": "reuse source review",
+        "content_utf8": "HG1.RG source review | frozen ref b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\nI reconstructed the 7379-byte producer, SHA-256 a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f, and the 616-byte three-pair import query, SHA-256 12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac. The first 2636 bytes match the published header. HG1 lines 69-93 retain the same pair, observer and centered u=w-w(0). This equality is global; smoothness only uses the open O and the native inverse there. Mathlib 56a00585 ContDiff/Defs:907 gives smooth du and NativeAccelerationJets:27 defines its finite JetBudget.\n\nAt grade zero ChartBounds:183-208 (Git 6e67e817e0fa67d193a320e996e69aeeac49a233) takes the actual volume kernel, support, unit ball, L1 price 2, observer and order 1. Its plateau and W bounds use the double ball from AtlasTaylorWindows:24 (a6ac92c2), with the same active membership. The two terms are 2PBT and 2PB. Casting the actual active cardinal and applying its pointwise bound by L is justified since P,B,T are nonnegative. This yields 2LP(1+T)B, including J=0. F is arbitrary and the value at zero requires no observation at zero.\n\nAt grade k+1 the original HG1.R call on the same u takes k<=J. ShapeResponse:74 defines rawHessian u as D(Du). FTaylorSeries:934 (992f465e) shifts the derivative norm without additional regularity; the input weight inequality multiplies a nonnegative norm. Taking K=max KH (2LP(1+T)) before B and every actual choice gives both the smooth-du and budget conclusions. No source-level correction identified. Producer, probe and public theorem still await native verification; RG is outside the four-producer Colab request.\n",
+        "bytes": 1683,
+        "sha256": "a6fea314f1d44031cf84203be4f2db00decf643ec33f2b8d612eeca24f6a6ab2",
+        "git_blob": "62efa458f1baf8a58f82cb29878f9c95e369270e"
+      }
+    ],
+    "independent_message_transcription": {
+      "label": "first agent chat transmission",
+      "content_utf8": "Independent source and probe review of HG1.RG\n\nFixed stage-one commit b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906, claim 7474867564. I reconstructed the candidate from the published 2636-byte header and 4743-byte suffix. The indicated 25-line insertion matches the old 9807-byte HG1 source lines 69-93 from the published gradient archive. The result is 7379 bytes, 130 LF, SHA256 a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f, Git 3780da1b56ef72c1b54d9a216cdedf7e6bc1b5a1. Removing the suffix recovers the full frozen head. The one import and one named theorem have no extra premise, auxiliary declaration, placeholder, custom axiom or source query.\n\nLines 48-55 choose KH from HG1.R and return K=max(KH,2*L*P*(1+T)) before B, widths, scales, partition, fields and observer. The finite index type and its Fintype instance are introduced at the original binders and used for the same partition. The original let-bound chart, pair, Fbar,f,fbar,u are retained. Lines 56-85 obtain smooth w=pair.1 composed with ob.symm on O and the whole-function equality u=w-w(0) with the same s,mu,c. This uses only positivity of s and mu, with no centering-point membership in O and no regularity hypothesis on F or D. Smooth u on the open O gives smooth du there, also supplying the finite differentiability component of its budget.\n\nAt grade zero, lines 89-92 shift the norm to the first ordinary derivative of w by removing a constant. I checked ChartBounds:183-208 at fixed Git 6e67e817e0fa67d193a320e996e69aeeac49a233. The call at lines 97-102 places explicit order one after target membership, the real kernel bound two in the L1 slot, and the same observer and operation in each window. From active membership and 2*b<=tau, the whole 2b ball is in the outer window; that supplies the plateau and raw source bounds through one. The two terms in the displayed sum are 2*P*B*T and 2*P*B, and the actual count is bounded separately by the real cast of L. The common comparison with K*B uses nonnegativity of B,P,T. This grade needs no third observer order.\n\nFor a positive output grade k+1, k<=J, lines 116-127 apply the original HG1.R to these same data. The exact ambient norm shift gives ||D^(k+1)(du)||=||D^k(rawHessian u)||. The input inequality sigma^(k+1)<=b^(k-1) pays KH*B and then K*B. There is no assumption sigma<=b. At J=0 both grade zero and grade one are handled, with sigma<=1. At B=0 there is no division. With O empty positivity of K*B remains available and no evaluation point is chosen.\n\nThe separate 616-byte, eight-line public-import probe has SHA256 12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac, Git 5584a0a8fbbdd02b27a3ba59021fc3cd774bfecc. Its six commands exactly match the stage-one plan for HG1.RG, HG1.R and HG1. Future complete-print settings and native validation must resolve this 7379-byte provider and its actual predecessors. The earlier b355 four-overlay Colab request has no HG1.RG target. This review was static; actual HG1.RG type, axioms and exit remain null. Theorem1 OPEN.\n",
+      "bytes": 3037,
+      "sha256": "0384fa465443e901b6c5f5a43d035af483676bee9ae56f1898737987f1ee7ebe",
+      "git_blob": "dad0ca1ae22180b26e7213c4266991303fd96626"
+    },
+    "transcription_correction": {
+      "kind": "single-character Git transcription error in agent chat, not a source change",
+      "transmitted": {
+        "bytes": 3037,
+        "sha256": "0384fa465443e901b6c5f5a43d035af483676bee9ae56f1898737987f1ee7ebe",
+        "git_blob": "dad0ca1ae22180b26e7213c4266991303fd96626"
+      },
+      "source_report": {
+        "bytes": 3037,
+        "sha256": "64e97eed6a3cb0b90097bd6010abf8e2f8e08a8b34713be194292fcd9696d572",
+        "git_blob": "c38fa1c3077be9bf3c63ac0c00fa81cca75b6c29"
+      },
+      "exact_replacement": {
+        "from": "3780da1b56ef72c1b54d9a216cdedf7e6bc1b5a1",
+        "to": "3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1"
+      },
+      "agent_correction": "上条聊天首段发送时把 Git 的一个字符 `3780da1b56ef72c1b54d9a216cdedf7e6bc1b5a1` 误为b；原3000多字票、源码正确值均是 `3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1`。请替换这一处，原3037B SHA64e97eed…不更改。",
+      "corrected_source_hash_verified": true
+    },
+    "source_inventory": {
+      "schema": 1,
+      "proposed_node": "T3.09.HG1.RG",
+      "sources": [
+        {
+          "label": "SmoothedCorrectionPair",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean",
+          "bytes": 5701,
+          "sha256": "7d5b897c464119ff4c2ba5125c9a8e52b54e9e7413f705bc1bdc03d02100bc88",
+          "git_blob": "c6046fe4a4f0b64e70541ba6ffda770836745764",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "AtlasTaylorWindows",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean",
+          "bytes": 7183,
+          "sha256": "737f4a56418ab6f5d330c7d5d61d29af3170df4d349d7382a6b8e41c89286e53",
+          "git_blob": "a6ac92c280b0270fbf1dfe6ff488f1e89dfb4115",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "NativeChartTransitions",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+          "bytes": 7954,
+          "sha256": "d7e52eb55b95d49939833119b30be1fad9b28babb6468e3bbc1de071904bfe18",
+          "git_blob": "ab4e4c2e93a09819e4383beb0ae1e8f5ea9ddc39",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "ChartSmoothing",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+          "bytes": 11374,
+          "sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+          "git_blob": "30ca4ee65303de9cf1db071320867e4a7b631e77",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "NativeJets",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Installation/NativeJets.lean",
+          "bytes": 8767,
+          "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+          "git_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "CenteredRescaling",
+          "repository": "yang-wc25/global-embedding-lean",
+          "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "path": "src/Initialization/Initialization/Geometry/CenteredRescaling.lean",
+          "bytes": 4822,
+          "sha256": "2b6e5f63414dab106763a2291dbb28d7f87224e8a1ed2effa849248b315843ff",
+          "git_blob": "6f2ee96b8c6a3aa290261c6144e87381f7d87e6f",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "NativeResidual",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "6df4d777078b31f40b1b61c51a8892add6c36872",
+          "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+          "bytes": 5211,
+          "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+          "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+          "acquisition": "new full GET in this stage",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "HG1",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+          "bytes": 9807,
+          "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+          "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+          "acquisition": "previous full source read retained",
+          "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "AC1",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonCoefficientChecks.lean",
+          "bytes": 16083,
+          "sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d",
+          "git_blob": "2b9c3b29f2505a38fdf596b170b47424e4171d2c",
+          "acquisition": "previous full source read retained",
+          "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "SC1",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArray.lean",
+          "bytes": 9170,
+          "sha256": "f9788948ce4a8e8a0fb9aa6b600409080fbe08829d9636a8f80818d222edfbfa",
+          "git_blob": "5ed4b28d178a3c3c4ab829d682b8280585336e78",
+          "acquisition": "previous full source read retained",
+          "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "ShapeResponse",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+          "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+          "bytes": 21978,
+          "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+          "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+          "acquisition": "previous full source read retained",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "ChartDisplacementGain",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean",
+          "bytes": 6294,
+          "sha256": "c67b690690f4a75dc8bab859f9c39a6e0ade2c109ede897a183670d35211e1a8",
+          "git_blob": "01f6391f426e2a2c4fed452bba8e67600131df8d",
+          "acquisition": "previous full source read retained",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "Bridges",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+          "path": "CriticalEmbedding/Installation/Bridges.lean",
+          "bytes": 2012,
+          "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+          "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+          "acquisition": "previous full source read retained",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "NativeAccelerationJets",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+          "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+          "bytes": 9101,
+          "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+          "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+          "acquisition": "previous full source read retained",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "FTaylorSeries",
+          "repository": "leanprover-community/mathlib4",
+          "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean",
+          "bytes": 52908,
+          "sha256": "b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204",
+          "git_blob": "992f465e952bbf3a7d723f3421e210b6bc1fd891",
+          "acquisition": "previous full source read retained",
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "HG1.C",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJetsChecks.lean",
+          "bytes": 7351,
+          "sha256": "97c9a43fbf2319d39cc2c9525d616e0adbf9e898ef7d8a96b46eaa93fcb1367e",
+          "git_blob": "1baf7e636e0cb7d5ecccd5ead863869f1af3b784",
+          "acquisition": "previous full source read retained",
+          "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained prior complete source read"
+        },
+        {
+          "label": "ChartBounds",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean",
+          "ref": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+          "bytes": 16545,
+          "sha256": "c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13",
+          "git_blob": "6e67e817e0fa67d193a320e996e69aeeac49a233",
+          "acquisition_for_gradient": "new complete root GET during gradient design"
+        },
+        {
+          "label": "GradientTable",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "path": "CriticalEmbedding/Convergence/GradientTable.lean",
+          "ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+          "bytes": 4972,
+          "sha256": "80644b340bafd8fa8d4bc6244bbed69728a16d2c599ac98a0e66e506823800ae",
+          "git_blob": "db565a54fd94e43fb5bef10ab379c51e4b0591f5",
+          "acquisition_for_gradient": "new complete root GET during gradient design"
+        },
+        {
+          "label": "ContDiffDefs",
+          "repository": "leanprover-community/mathlib4",
+          "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+          "acquisition_for_gradient": "retained prior complete source read",
+          "bytes": 64696,
+          "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825",
+          "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd"
+        },
+        {
+          "label": "HG1.R",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+          "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+          "archival_candidate_not_canonical": true,
+          "acquisition_for_gradient": "retained actual phase2 publication POST complete source read",
+          "bytes": 7834,
+          "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+          "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+        },
+        {
+          "label": "WeightedPolarResponse.lean",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained original complete archive source read",
+          "bytes": 8659,
+          "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+          "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337"
+        },
+        {
+          "label": "WeightedPolarResponseChecks.lean",
+          "repository": "yang-wc25/global-isometric-embedding-lean",
+          "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+          "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+          "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseChecks",
+          "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+          "entry_not_canonical_file": true,
+          "acquisition_for_gradient": "retained original complete archive source read",
+          "bytes": 3363,
+          "sha256": "890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce",
+          "git_blob": "9c1001191391dffaf26c95c96965f35af711be07"
+        }
+      ],
+      "entries": 22,
+      "total_bytes": 291785,
+      "new_root_full_GETs": 2,
+      "new_root_full_GET_bytes": 21517,
+      "retained_root_entries": 20,
+      "retained_root_bytes": 270268,
+      "compiler_provider_closure": false,
+      "acquisition_scope": "Use acquisition_for_gradient for this stage. Older acquisition fields remain original historical provenance."
+    },
+    "source_inventory_acquisition_note": "The 22 source identities remain the phase1 inventory: 2 new design reads and 20 retained. This body-phase does no new primary-source GET. Prior acquisition descriptors retain their historical times.",
+    "source_implementation_phase1": {
+      "claim": 7474867564,
+      "commit": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+      "four_original_reviews": [
+        {
+          "label": "root_pre",
+          "content_utf8": "{\n  \"event\": \"TB09 combined WPR1.A phase2 and HG1.RG phase1 root complete immutable PRE\",\n  \"utc\": \"2026-12-07 07:28:26 UTC\",\n  \"commit\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"sole_parent\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n  \"observed_main\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n  \"trees\": {\n    \"root\": \"32a68cb7a83946ba3551db9869b364077aa00317\",\n    \"ce\": \"cf6cc479f0a13978c9496053fcf8b3e5706fef7d\",\n    \"own\": \"5cc9f80069d7182922017a05964af25680aed697\",\n    \"verification\": \"ca4103507c5e439297a015cf524e29f4e97e7cce\",\n    \"amplitude\": \"e5cc514e42b1fd1c3f5795475611ddf45b7994ca\",\n    \"gradient\": \"44543ebce0b32caaae9edefb62f3806eb51792ec\"\n  },\n  \"payload\": {\n    \"files\": 50,\n    \"full_bytes\": 709858,\n    \"archive_files\": 44,\n    \"archive_bytes\": 171914,\n    \"manifest\": {\n      \"bytes\": 24309,\n      \"sha256\": \"3b590c6fff1e9c86bf3af76a9689e9a5bf7d5ae06fe3257aaa784c259f4fa3ba\",\n      \"git_blob\": \"4bdda927dacbfacdbc517a54fd775097df5f47bb\"\n    },\n    \"archives\": [\n      {\n        \"path\": \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/\",\n        \"files\": 28,\n        \"bytes\": 108348\n      },\n      {\n        \"path\": \"CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/\",\n        \"files\": 16,\n        \"bytes\": 63566\n      }\n    ],\n    \"appends\": [\n      {\n        \"file\": \"README.md\",\n        \"old_bytes\": 24135,\n        \"append_bytes\": 1195,\n        \"new_bytes\": 25330\n      },\n      {\n        \"file\": \"BLUEPRINT.md\",\n        \"old_bytes\": 107185,\n        \"append_bytes\": 2166,\n        \"new_bytes\": 109351\n      },\n      {\n        \"file\": \"INTERFACES.md\",\n        \"old_bytes\": 74028,\n        \"append_bytes\": 1500,\n        \"new_bytes\": 75528\n      },\n      {\n        \"file\": \"AUDIT.md\",\n        \"old_bytes\": 145812,\n        \"append_bytes\": 2646,\n        \"new_bytes\": 148458\n      },\n      {\n        \"file\": \"REUSE.md\",\n        \"old_bytes\": 111402,\n        \"append_bytes\": 2068,\n        \"new_bytes\": 113470\n      }\n    ],\n    \"DAG\": {\n      \"old_bytes\": 58984,\n      \"new_bytes\": 65807,\n      \"old_nodes\": 26,\n      \"new_nodes\": 27,\n      \"only_updated_node\": \"T3.09.WPR1.A\",\n      \"only_added_node\": \"T3.09.HG1.RG\",\n      \"only_added_claim\": 7474867564,\n      \"other_25_nodes_unchanged\": true,\n      \"reverse_exact_all_parent_bytes\": true\n    },\n    \"source_extraction_total_bytes\": 18466,\n    \"prior_receipts_total_bytes\": 13567\n  },\n  \"fresh_GETs\": {\n    \"payload_files\": 50,\n    \"trees\": 10,\n    \"commits\": 2,\n    \"parent_documents\": 6,\n    \"claims\": 2,\n    \"main\": 1,\n    \"total\": 71\n  },\n  \"all_exact_UTF8_Git_SHA256\": true,\n  \"unchanged_siblings\": {\n    \"root\": 12,\n    \"CE\": 29,\n    \"old_archives\": 20\n  },\n  \"foreign_advances\": [\n    {\n      \"from\": \"578d98158f9b5f44f0f988e6629f83428048e28c\",\n      \"to\": \"5d0e483ab88b047db7e6c13b43d632b30afca873\",\n      \"commits\": 1,\n      \"changed\": 26,\n      \"scope\": \"CriticalEmbedding/NewBatch10\",\n      \"owned_unchanged\": \"d9bcd65ed5cb123df86314c75f32dced95df16bd\"\n    },\n    {\n      \"from\": \"5d0e483ab88b047db7e6c13b43d632b30afca873\",\n      \"to\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n      \"commits\": 1,\n      \"changed\": 19,\n      \"scope\": \"CriticalEmbedding/ThirdBatch10\",\n      \"own_unchanged\": \"d9bcd65ed5cb123df86314c75f32dced95df16bd\",\n      \"payload_unchanged\": true\n    }\n  ],\n  \"amplitude\": {\n    \"status\": \"IMPLEMENTED_UNCOMPILED\",\n    \"source\": {\n      \"bytes\": 4561,\n      \"lines\": 104,\n      \"sha256\": \"cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226\",\n      \"git_blob\": \"af4a2d3dfa7259d9204d595a951afda2d04a6348\"\n    },\n    \"original_head_preserved\": true,\n    \"original_phase1_commit\": \"578d98158f9b5f44f0f988e6629f83428048e28c\",\n    \"original_body_release\": {\n      \"bytes\": 1065,\n      \"sha256\": \"4899c6c0e248f1f8837f1918fd12c1ec53753793c123d5996c27677028b20130\",\n      \"git_blob\": \"74f55da7663a30bba35e3395ca9bcb9b3227e5c6\"\n    },\n    \"independent_source_review\": {\n      \"bytes\": 2886,\n      \"sha256\": \"cd33ea5f091aa44ae6e24609c3b9545f74b9ebf805f5dcaab69e0bc1e560d327\",\n      \"git_blob\": \"495e298295e7a5f786b0464d03bf9e0f36f8db7c\"\n    }\n  },\n  \"gradient\": {\n    \"status\": \"PHASE1_REGISTERED_NO_BODY\",\n    \"claim\": 7474867564,\n    \"claim_exact_readback\": true,\n    \"head\": {\n      \"bytes\": 2636,\n      \"sha256\": \"9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2\",\n      \"git_blob\": \"93e5b729858fbbf5bdf1dd14a0164321ba9402dc\",\n      \"lines\": 45\n    },\n    \"independent_interface_review\": {\n      \"bytes\": 2706,\n      \"sha256\": \"80c867fb16c57426c95a81365c21d3a73ded62d2339f2f0e13d198dde0b4d771\",\n      \"git_blob\": \"6b0d79c144ada0217051a990fb40e2daf256c7d0\"\n    },\n    \"body_release\": false\n  },\n  \"old_sources_extracted_exactly\": 18466,\n  \"query_options_insertions_reversible\": true,\n  \"canonical_Lean_added\": 0,\n  \"accepted_public_constants_added\": 0,\n  \"native_requests_submitted\": 0,\n  \"native_runs\": 0,\n  \"actual_type\": null,\n  \"actual_axioms\": null,\n  \"actual_exit\": null,\n  \"old_execution\": {\n    \"Lean89980\": \"UNKNOWN\",\n    \"wrapper30241\": \"UNKNOWN\",\n    \"lock_release\": \"UNOBSERVED\"\n  },\n  \"Theorem1\": \"OPEN\",\n  \"gate\": \"Independent complete immutable PRE and fresh parent check required before guarded main CAS; no HG1.RG body release\"\n}\n",
+          "bytes": 5258,
+          "sha256": "29aaefa24d56e9f63a556e19a142d0369fd06e18b7b04e0752a72ae0ddcd2110",
+          "git_blob": "9a4001467653884aa7f5c2b1517e79a1223fca9e"
+        },
+        {
+          "label": "independent_pre",
+          "content_utf8": "{\"type\":\"INDEPENDENT_COMBINED_WPR1_A_STAGE2_HG1_RG_STAGE1_PRE\",\"commit\":\"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\"sole_parent\":\"8cd29cf01d86906c902df3d34326d8093821e14e\",\"prepared_parent\":\"5d0e483ab88b047db7e6c13b43d632b30afca873\",\"own\":\"5cc9f80069d7182922017a05964af25680aed697\",\"archive_ids\":[\"44543ebce0b32caaae9edefb62f3806eb51792ec\",\"e5cc514e42b1fd1c3f5795475611ddf45b7994ca\"],\"fresh_GETs\":{\"payloads\":50,\"parent_docs\":6,\"trees_reencoded\":10,\"commits\":2,\"claims\":2,\"total\":70},\"payload_bytes\":709858,\"archives\":{\"amplitude\":[28,108348],\"gradient\":[16,63566]},\"manifest\":{\"bytes\":24309,\"sha256\":\"3b590c6fff1e9c86bf3af76a9689e9a5bf7d5ae06fe3257aaa784c259f4fa3ba\",\"git_blob\":\"4bdda927dacbfacdbc517a54fd775097df5f47bb\"},\"unchanged_siblings\":[12,29,0,20],\"append_bytes\":[1195,2166,1500,2646,2068],\"claims\":{\"amplitude\":\"7474326814, exact 6166 bytes\",\"gradient\":\"7474867564, exact 8097 bytes\"},\"DAG\":\"Reversing amplitude node replacement, gradient node insertion and its claim insertion recovers all 58984 parent bytes. Other 25 nodes exact.\",\"WPR1_A\":\"IMPLEMENTED_UNCOMPILED. Original 1028-byte head + 3533-byte suffix recover 4561-byte source. 2886-byte review and corrected first transmission exact. Earlier dual POST and its amplitude-only release preserved.\",\"HG1_RG\":\"PHASE1_REGISTERED_NO_BODY. Four unique edits in 2592-byte HG1.R head recover 2636 bytes; 2706-byte independent note and 1525-byte plan exact. No reverse WPR1.A import. Same actual du, first observed order and compatible weights; old A and low guard remain application inputs.\",\"execution\":\"Original 576/608-byte probes and 84-byte insertion produce 660/692 bytes; reversible before all six events in each. Four overlay source identities checked, two upstream files compared byte-for-byte with archived source container. Native plan records zero submitted requests and no result at this checkpoint.\",\"new_canonical_files\":0,\"accepted_new_constants\":0,\"native_executions\":0,\"actual_type\":null,\"actual_axioms\":null,\"actual_exit\":null,\"Theorem1\":\"OPEN\"}\n",
+          "bytes": 2025,
+          "sha256": "4c20126565138202e6a2ffefcdf6ae59cf4ad246926e978886a222c7b8cf0e03",
+          "git_blob": "04e7ac6bca8282b35a673a9e3a013a3c24332f19"
+        },
+        {
+          "label": "root_post",
+          "content_utf8": "{\n  \"event\": \"TB09 combined WPR1.A phase2 and HG1.RG phase1 root actual complete fresh POST\",\n  \"utc\": \"2026-12-07 07:30:27 UTC\",\n  \"commit\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"sole_parent\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n  \"observed_main\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"trees\": {\n    \"root\": \"32a68cb7a83946ba3551db9869b364077aa00317\",\n    \"ce\": \"cf6cc479f0a13978c9496053fcf8b3e5706fef7d\",\n    \"own\": \"5cc9f80069d7182922017a05964af25680aed697\",\n    \"verification\": \"ca4103507c5e439297a015cf524e29f4e97e7cce\",\n    \"amplitude\": \"e5cc514e42b1fd1c3f5795475611ddf45b7994ca\",\n    \"gradient\": \"44543ebce0b32caaae9edefb62f3806eb51792ec\"\n  },\n  \"payload\": {\n    \"files\": 50,\n    \"full_bytes\": 709858,\n    \"archive_files\": 44,\n    \"archive_bytes\": 171914,\n    \"manifest\": {\n      \"bytes\": 24309,\n      \"sha256\": \"3b590c6fff1e9c86bf3af76a9689e9a5bf7d5ae06fe3257aaa784c259f4fa3ba\",\n      \"git_blob\": \"4bdda927dacbfacdbc517a54fd775097df5f47bb\"\n    },\n    \"archives\": [\n      {\n        \"path\": \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/\",\n        \"files\": 28,\n        \"bytes\": 108348\n      },\n      {\n        \"path\": \"CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/\",\n        \"files\": 16,\n        \"bytes\": 63566\n      }\n    ],\n    \"appends\": [\n      {\n        \"file\": \"README.md\",\n        \"old_bytes\": 24135,\n        \"append_bytes\": 1195,\n        \"new_bytes\": 25330\n      },\n      {\n        \"file\": \"BLUEPRINT.md\",\n        \"old_bytes\": 107185,\n        \"append_bytes\": 2166,\n        \"new_bytes\": 109351\n      },\n      {\n        \"file\": \"INTERFACES.md\",\n        \"old_bytes\": 74028,\n        \"append_bytes\": 1500,\n        \"new_bytes\": 75528\n      },\n      {\n        \"file\": \"AUDIT.md\",\n        \"old_bytes\": 145812,\n        \"append_bytes\": 2646,\n        \"new_bytes\": 148458\n      },\n      {\n        \"file\": \"REUSE.md\",\n        \"old_bytes\": 111402,\n        \"append_bytes\": 2068,\n        \"new_bytes\": 113470\n      }\n    ],\n    \"DAG\": {\n      \"old_bytes\": 58984,\n      \"new_bytes\": 65807,\n      \"old_nodes\": 26,\n      \"new_nodes\": 27,\n      \"only_updated_node\": \"T3.09.WPR1.A\",\n      \"only_added_node\": \"T3.09.HG1.RG\",\n      \"only_added_claim\": 7474867564,\n      \"other_25_nodes_unchanged\": true,\n      \"reverse_exact_all_parent_bytes\": true\n    },\n    \"source_extraction_total_bytes\": 18466,\n    \"prior_receipts_total_bytes\": 13567\n  },\n  \"fresh_GETs\": {\n    \"payload_files\": 50,\n    \"trees\": 10,\n    \"commits\": 2,\n    \"parent_documents\": 6,\n    \"claims\": 2,\n    \"main\": 1,\n    \"total\": 71\n  },\n  \"all_exact_UTF8_Git_SHA256\": true,\n  \"unchanged_siblings\": {\n    \"root\": 12,\n    \"CE\": 29,\n    \"old_archives\": 20\n  },\n  \"foreign_advances\": [\n    {\n      \"from\": \"578d98158f9b5f44f0f988e6629f83428048e28c\",\n      \"to\": \"5d0e483ab88b047db7e6c13b43d632b30afca873\",\n      \"commits\": 1,\n      \"changed\": 26,\n      \"scope\": \"CriticalEmbedding/NewBatch10\",\n      \"owned_unchanged\": \"d9bcd65ed5cb123df86314c75f32dced95df16bd\"\n    },\n    {\n      \"from\": \"5d0e483ab88b047db7e6c13b43d632b30afca873\",\n      \"to\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n      \"commits\": 1,\n      \"changed\": 19,\n      \"scope\": \"CriticalEmbedding/ThirdBatch10\",\n      \"own_unchanged\": \"d9bcd65ed5cb123df86314c75f32dced95df16bd\",\n      \"payload_unchanged\": true\n    }\n  ],\n  \"amplitude\": {\n    \"status\": \"IMPLEMENTED_UNCOMPILED\",\n    \"source\": {\n      \"bytes\": 4561,\n      \"lines\": 104,\n      \"sha256\": \"cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226\",\n      \"git_blob\": \"af4a2d3dfa7259d9204d595a951afda2d04a6348\"\n    },\n    \"original_head_preserved\": true,\n    \"original_phase1_commit\": \"578d98158f9b5f44f0f988e6629f83428048e28c\",\n    \"original_body_release\": {\n      \"bytes\": 1065,\n      \"sha256\": \"4899c6c0e248f1f8837f1918fd12c1ec53753793c123d5996c27677028b20130\",\n      \"git_blob\": \"74f55da7663a30bba35e3395ca9bcb9b3227e5c6\"\n    },\n    \"independent_source_review\": {\n      \"bytes\": 2886,\n      \"sha256\": \"cd33ea5f091aa44ae6e24609c3b9545f74b9ebf805f5dcaab69e0bc1e560d327\",\n      \"git_blob\": \"495e298295e7a5f786b0464d03bf9e0f36f8db7c\"\n    }\n  },\n  \"gradient\": {\n    \"status\": \"PHASE1_REGISTERED_NO_BODY\",\n    \"claim\": 7474867564,\n    \"claim_exact_readback\": true,\n    \"head\": {\n      \"bytes\": 2636,\n      \"sha256\": \"9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2\",\n      \"git_blob\": \"93e5b729858fbbf5bdf1dd14a0164321ba9402dc\",\n      \"lines\": 45\n    },\n    \"independent_interface_review\": {\n      \"bytes\": 2706,\n      \"sha256\": \"80c867fb16c57426c95a81365c21d3a73ded62d2339f2f0e13d198dde0b4d771\",\n      \"git_blob\": \"6b0d79c144ada0217051a990fb40e2daf256c7d0\"\n    },\n    \"body_release\": false\n  },\n  \"old_sources_extracted_exactly\": 18466,\n  \"query_options_insertions_reversible\": true,\n  \"canonical_Lean_added\": 0,\n  \"accepted_public_constants_added\": 0,\n  \"native_requests_submitted\": 0,\n  \"native_runs\": 0,\n  \"actual_type\": null,\n  \"actual_axioms\": null,\n  \"actual_exit\": null,\n  \"old_execution\": {\n    \"Lean89980\": \"UNKNOWN\",\n    \"wrapper30241\": \"UNKNOWN\",\n    \"lock_release\": \"UNOBSERVED\"\n  },\n  \"Theorem1\": \"OPEN\",\n  \"gate\": \"Independent complete actual fresh POST AWAITED at this original root receipt; HG1.RG remains body-unreleased; native request not yet submitted.\",\n  \"actual_guarded_update\": {\n    \"args\": {\n      \"repository_full_name\": \"yang-wc25/global-isometric-embedding-lean\",\n      \"branch_name\": \"main\",\n      \"expected_sha\": \"8cd29cf01d86906c902df3d34326d8093821e14e\",\n      \"force\": false,\n      \"sha\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\"\n    },\n    \"tool_result\": {\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Action completed.\"\n        }\n      ],\n      \"structuredContent\": {\n        \"success\": true\n      },\n      \"isError\": false\n    },\n    \"immediate_ref\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\"\n  },\n  \"operations\": {\n    \"create_tree\": 1,\n    \"create_commit\": 1,\n    \"actual_ref_update\": 1\n  },\n  \"POST_method\": \"After actual successful CAS, perform fresh 71 GETs: all 50 payloads, 10 trees, 2 commits, 6 parent documents, 2 exact claims and main. Recompute exact UTF8, Git/SHA256, manifests, parent prefixes, inverse DAG edit, query inverses and unchanged siblings. No PRE response body substituted.\"\n}\n",
+          "bytes": 6287,
+          "sha256": "5fc4fc29c089ddd9efde775e51fb3ee56017eec1e083628883f5cb371cbddd10",
+          "git_blob": "6336a4557efed9a1af4e86b5cc40573a5d76b2d5"
+        },
+        {
+          "label": "independent_post",
+          "content_utf8": "{\"type\":\"INDEPENDENT_COMBINED_WPR1_A_STAGE2_HG1_RG_STAGE1_POST\",\"commit\":\"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\"sole_parent\":\"8cd29cf01d86906c902df3d34326d8093821e14e\",\"prepared_parent\":\"5d0e483ab88b047db7e6c13b43d632b30afca873\",\"own\":\"5cc9f80069d7182922017a05964af25680aed697\",\"archive_ids\":[\"44543ebce0b32caaae9edefb62f3806eb51792ec\",\"e5cc514e42b1fd1c3f5795475611ddf45b7994ca\"],\"fresh_GETs\":{\"payloads\":50,\"parent_docs\":6,\"trees_reencoded\":10,\"commits\":2,\"claims\":2,\"total\":70},\"payload_bytes\":709858,\"archives\":{\"amplitude\":[28,108348],\"gradient\":[16,63566]},\"manifest\":{\"bytes\":24309,\"sha256\":\"3b590c6fff1e9c86bf3af76a9689e9a5bf7d5ae06fe3257aaa784c259f4fa3ba\",\"git_blob\":\"4bdda927dacbfacdbc517a54fd775097df5f47bb\"},\"unchanged_siblings\":[12,29,0,20],\"append_bytes\":[1195,2166,1500,2646,2068],\"claims\":{\"amplitude\":\"7474326814, exact 6166 bytes\",\"gradient\":\"7474867564, exact 8097 bytes\"},\"DAG\":\"Reversing amplitude node replacement, gradient node insertion and its claim insertion recovers all 58984 parent bytes. Other 25 nodes exact.\",\"WPR1_A\":\"IMPLEMENTED_UNCOMPILED. Original 1028-byte head + 3533-byte suffix recover 4561-byte source. 2886-byte review and corrected first transmission exact. Earlier dual POST and its amplitude-only release preserved.\",\"HG1_RG\":\"PHASE1_REGISTERED_NO_BODY. Four unique edits in 2592-byte HG1.R head recover 2636 bytes; 2706-byte independent note and 1525-byte plan exact. No reverse WPR1.A import. Same actual du, first observed order and compatible weights; old A and low guard remain application inputs.\",\"execution\":\"Original 576/608-byte probes and 84-byte insertion produce 660/692 bytes; reversible before all six events in each. Four overlay source identities checked, two upstream files compared byte-for-byte with archived source container. Native plan records zero submitted requests and no result at this checkpoint.\",\"new_canonical_files\":0,\"accepted_new_constants\":0,\"native_executions\":0,\"actual_type\":null,\"actual_axioms\":null,\"actual_exit\":null,\"Theorem1\":\"OPEN\",\"post_basis\":\"All 70 fixed-object GETs newly issued following the reported main CAS. HG1.RG implementation still awaits a separate release. No native request was submitted by this review.\"}\n",
+          "bytes": 2215,
+          "sha256": "cf180d7dd5f4f2f231e53b8dc3069e9f0adcda54b0dd3ee892fd9ee329d78027",
+          "git_blob": "4b855d0cdf63952257e3b7665a694ed1e1b032d2"
+        }
+      ],
+      "explicit_body_release": {
+        "label": "root later explicit original-proof release",
+        "content_utf8": "{\n  \"event\": \"Explicit original-proof-role release for HG1.RG body only\",\n  \"utc\": \"2026-12-07 07:30:59 UTC\",\n  \"node\": \"T3.09.HG1.RG\",\n  \"claim\": 7474867564,\n  \"phase1_commit\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"root_actual_post\": {\n    \"bytes\": 6287,\n    \"sha256\": \"5fc4fc29c089ddd9efde775e51fb3ee56017eec1e083628883f5cb371cbddd10\",\n    \"git_blob\": \"6336a4557efed9a1af4e86b5cc40573a5d76b2d5\"\n  },\n  \"independent_actual_post\": {\n    \"bytes\": 2215,\n    \"sha256\": \"cf180d7dd5f4f2f231e53b8dc3069e9f0adcda54b0dd3ee892fd9ee329d78027\",\n    \"git_blob\": \"4b855d0cdf63952257e3b7665a694ed1e1b032d2\"\n  },\n  \"head\": {\n    \"bytes\": 2636,\n    \"sha256\": \"9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2\",\n    \"git_blob\": \"93e5b729858fbbf5bdf1dd14a0164321ba9402dc\",\n    \"lines\": 45\n  },\n  \"released_to\": \"original /root/proof only\",\n  \"scope\": \"Append a proof of the unchanged 2636-byte head; one intended public theorem, no auxiliary public declarations, new premises, imports, sorry, admit or custom axioms. Source and query candidates only, root remains the sole remote writer.\",\n  \"body_released\": true,\n  \"native_released\": false,\n  \"new_environment_released\": false,\n  \"canonical_Lean_added\": 0,\n  \"actual_type\": null,\n  \"actual_axioms\": null,\n  \"Theorem1\": \"OPEN\"\n}\n",
+        "bytes": 1287,
+        "sha256": "9831446e439a77636deb141c60334b4add03d35b03b89aac1f53c6037e8c45b8",
+        "git_blob": "15ea440c3fa50d2d61de5c12d36b195bd035d421"
+      }
+    },
+    "claim_original": {
+      "label": "claim 7474867564",
+      "content_utf8": "【第三批 #9/10｜互补领取 T3.09.HG1.RG：同一实际平滑位移的一阶场全幅度加权表｜阶段一，无体】\n\n沿本窗HG1/HG1.R、WPR1/WPR1.A、WSR1.RC原链，仅新增认领T3.09.HG1.RG。原proof/reuse_bridge/audit三直属原地继续；不开新团队/孙代理，不建定时汇报或自动唤醒。最新实际main=5d0e483ab88b047db7e6c13b43d632b30afca873；相对578d仅一项NB10提交26个自有路径，本窗own=d9bcd65ed5cb123df86314c75f32dced95df16bd未变。原26节点保留；后续同次owned发布拟把已认领WPR1.A更新为已写成未编译，并为本节点冻结无体接口。两个节点保持各自阶段门禁。\n\n### 查重与唯一范围\n\nroot完整Issue #1登记快照共1045个不同评论，首7415592213、末7474723043；原全文读取前1000条保留，本次实际刷新完整第11页，搜索全部完整正文。本节点、拟规范文件和公开名三项均零命中；有序十进制ID逐条LF的SHA256=dad66f1a4be110061431383f85f4d4ae68337a6c3514024e8e85e3701660ef7a。复用者较早1040条原票保留其时点。\n\n另按实际结论核HG1.C、AC1、LG1、WPR1.C及Convergence/GradientTable：HG1.C/AC1内部使用含旧A和a/12的合并价格及较窄权重，不导出本节点线性于B的一阶场全表；WPR1.C假设此输入，GradientTable处理有限已安装历史，不是同一平滑对的本出口。名称零命中不代替数学排重。\n\n写入限于CriticalEmbedding/ThirdBatch09/。拟规范文件SmoothedComparisonWeightedGradientJets.lean；阶段一资料置verification/smoothed-comparison-weighted-gradient-phase1-01/。只追加本窗原README/BLUEPRINT/INTERFACES/AUDIT/REUSE及向原dependencies.json加此节点/此认领，另有原WPR1.A的既定状态更新；其余25旧节点保持。沿用已全文读取且Git身份未变的COORDINATION.md、DEPENDENCY_GRAPH.md与REUSE资产盘点；根树无AGENTS.md或claims/，不另造台账。规范Installation/Convergence、公共总DAG、Lake固定pin及所有他窗路径不改。\n\n### 精确无体头\n\n2636B/45LF；SHA256=9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2；Git=93e5b729858fbbf5bdf1dd14a0164321ba9402dc。从HG1.R原2592B头只改导入、公开名、宽度与显式兼容条件、结论四处，其余参数保留。\n\n```lean\nimport CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\n\nnoncomputable section\nopen Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper\nopen scoped ContDiff Topology\nnamespace CriticalEmbedding.ThirdBatch09\nopen Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets\nopen Correction.Phase1\n\nvariable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M]\nlocal notation \"X\" => E n\nlocal notation \"Y\" => E (criticalDim n)\nlocal notation \"IM\" => 𝓘(ℝ, X)\nlocal notation \"IY\" => 𝓘(ℝ, Y)\n\ntheorem exists_smoothed_comparison_weighted_gradient_jets\n    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :\n    ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 0 ≤ B →\n      ∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →\n        (∀ k ≤ J, (σ : ℝ) ^ (k+1) ≤ b ^ (k-1)) → 0 < τ → 2*b ≤ τ →\n      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)\n        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →\n        part.IsSubordinate (fun i ↦ (e i).source) →\n      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →\n        (∀ i, tsupport (θ i) ⊆ (e i).target) →\n        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →\n      ∀ F W : M → Y, ContMDiff IM IY ∞ W →\n        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,\n          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →\n      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),\n        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →\n      let ob := nativeChart d c s\n      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,\n          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →\n          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →\n      let pair := smoothedCorrectionPair M₀ b part e θ W D\n      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x\n      let f := nativePosition (F ∘ (d.symm : X → M)) c s\n      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s\n      let u : X → Y := μ⁻¹ • (fbar - f)\n      ContDiffOn ℝ ∞ (fderiv ℝ u) O ∧\n        JetBudget (J+1) σ O O (fderiv ℝ u) (K * B)\n```\n\n### 七个可核叶与复用\n\n1. 固定M₀,J,L,P,T后取HG1.R的KH>0；K=max KH (2 L P (1+T))先于B及全部操作数据。\n2. 保留同一pair、Fbar、nativePosition、u；物理s*μ与两个逆因子给全函数等式u=w−w(0)，w=pair.1∘ob.symm。F、D无新增正则性，中心不必在O。\n3. 原平滑器与native逆图在合法开O上给w、u无限光滑。固定Mathlib ContDiffOn.fderiv_of_isOpen给du无限光滑，支付第一合取项与JetBudget的有限正则性。\n4. 对du零阶仅调用ChartBounds的chartSmoothing_native_jet_le在一阶。核L¹≤2，同一2b球、plateau和outer atlasTaylorWindow给2LPBT+2LPB；观察导数只用一阶。J=0不新增三阶观察前提。\n5. 对输出k+1≤J+1，以norm_iteratedFDeriv_fderiv在f=du识别实际Hessian的k阶范数，再用σ^(k+1)≤b^(k−1)及HG1.R支付KH B。k=0,1的右幂为1；B≥0允许换价，B=0不除B，空O不选点。\n6. 返同一du的无限光滑与J+1加权表，可供WPR1.A的H=du。旧A对后续全部宽度的共同价格、真实a/12低门仍须各自供应。下游边不反向导入WPR1.A。\n7. 最新main冻结并由root、原独审实际全量PRE/POST后才给原proof同头正文release；之后仍需真实供方、严格编译/Lake、完整type和#print axioms验收。\n\nk=0兼容条件蕴含σ≤1，不要求σ≤b。J=p≥1可用η=b^((p−1)/p)，1≤k≤p时(p−1)(k+1)≥p(k−1)，k=0用η≤1。固定η再提高阶数须重核兼容条件。μ只要求正、s任意正，保留空O、B=0与任意模型维数。\n\nroot相关源码22项291785B：本阶段2次新完整GET21517B，沿用20份既有完整读件270268B；接口来源盘点不等于编译闭包。新ChartBounds 16545B Git6e67e817e0fa67d193a320e996e69aeeac49a233，GradientTable 4972B Gitdb565a54fd94e43fb5bef10ab379c51e4b0591f5。HG1.R现有7834B候选仍IMPLEMENTED_UNCOMPILED。Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679、GE3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b与原Lake接线保持。\n\n原无体微图1525B SHAc7ba314791dc71105c0265d10e659bc4d7805d18e00288d8d6704f7dc2cd6720；独审2706B SHA80c867fb16c57426c95a81365c21d3a73ded62d2339f2f0e13d198dde0b4d771/Git6b0d79c144ada0217051a990fb40e2daf256c7d0；复用2190B旧有限输出票与1302B最终合取范围票均保留，不把旧票冒充最终接口审查。\n\n已全文读7474637816/7474723043：TB01唯一后继队列已init，官方leantar实际exit0，43020项验收在该帖尚未出终票；不是本窗编译。也已全文读现成外部Issue #2服务7474700740，正在准备固定输入检查交接；不创建服务/团队/分支/定时或唤醒，不触碰TB01冻结45命令、控制器或锁。旧WPR1/HG1须从已归档sources.json逐字抽出独立候选叶，作为服务可消费的输入；这只是旧证明的同字节复用，不新增节点或改头。\n\n本节点proof body=0、canonical Lean=0、accepted public constants=0；Lean/Lake/type/axioms/exit均未取得。原89980/30241退出UNKNOWN、旧锁释放未观测保持。Theorem1 OPEN，未核定不可修补致命反例。登记时刻2026-12-07 07:20:08 UTC；原团队本窗租约续行，发布不构成停止条件。\n",
+      "bytes": 8097,
+      "sha256": "dbd1896cf119ab0ac8228d3c9ba86287329c8f63b79b139f1b287a4f82503351",
+      "git_blob": "22d7b3371a67f37a0006a53e8084f052940e15dc"
+    },
+    "native_plan": {
+      "schema": 1,
+      "node": "T3.09.HG1.RG",
+      "phase": "IMPLEMENTED_UNCOMPILED",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "service_issue": 2,
+      "existing_predecessor_request": 7475109539,
+      "owner_reply": 7475275312,
+      "existing_predecessor_request_status": "QUEUED per owner report; no corresponding actual result yet read",
+      "ref_rule": "Use exact later immutable publication ref and all exact predecessor overlays; never use floating main or leftover overlays.",
+      "overlays": [
+        {
+          "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt",
+          "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+          "bytes": 9807,
+          "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+          "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+          "imports": [
+            "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+            "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+            "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+            "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain",
+            "CriticalEmbedding.Installation.NativeAccelerationJets",
+            "CriticalEmbedding.Installation.ShapeResponse"
+          ]
+        },
+        {
+          "source": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+          "target": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+          "bytes": 7834,
+          "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+          "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df",
+          "imports": [
+            "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets"
+          ]
+        },
+        {
+          "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonWeightedGradientJets.lean.txt",
+          "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonWeightedGradientJets.lean",
+          "bytes": 7379,
+          "lines": 130,
+          "sha256": "a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f",
+          "git_blob": "3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1"
+        }
+      ],
+      "targets": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonWeightedGradientJets"
+      ],
+      "query_files": [
+        {
+          "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-full.lean.txt",
+          "bytes": 700,
+          "lines": 12,
+          "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+          "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+        }
+      ],
+      "expected_query_events": [
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+        "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+        "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+      ],
+      "standard_axiom_allowlist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "rules": [
+        "This new producer is not in request 7475109539; do not count that request as its verification.",
+        "Use actual receipt/source/provider identity, true individual stage exit and full named type/axiom outputs.",
+        "The existing service supports multiple overlays; ordinary commands and merged stdout/stderr are reported honestly.",
+        "Strict -j1/-DwarningAsError and independent -R/fresh-source gates are not provided by the present ordinary service; separately request and verify them later.",
+        "Preserve first real error and unrun stages; do not automatically change the source or resubmit unchanged jobs.",
+        "No canonical source installation, new service, branch, team, scheduler or local execution domain is created by this plan."
+      ],
+      "native_execution_count": 0,
+      "request_for_this_node_submitted": false,
+      "actual_type": null,
+      "actual_axioms": null,
+      "actual_exit": null,
+      "old_domain": {
+        "Lean89980": "UNKNOWN",
+        "wrapper30241": "UNKNOWN",
+        "old_lock_release": "UNOBSERVED"
+      },
+      "Theorem1": "OPEN"
+    },
+    "existing_external_request": {
+      "id": 7475109539,
+      "original": {
+        "label": "exact submitted/readback request",
+        "content_utf8": "/colab-build\nref: b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\noverlay: CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean\noverlay: CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean\noverlay: CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean\noverlay: CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean\ntargets: CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\nfiles: CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt\naxioms: CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets\n\n【第三批 #9/10｜现成外部队列的一次固定四源检查；沿用原团队】\n\n前置主线发布与双全文POST已完成，Issue #1公告7475086864。本请求只用上列精确40位ref与四个临时映射；两顶层targets分别消费原WPR1/HG1，再消费已写成的WPR1.A/HG1.R。原始source container、四源、原查询与完整输出查询的身份均在该ref的weighted-polar-amplitude-candidate-01/native-verification-plan.json和query-binding.json中。HG1.RG只有无体头，**不在本请求的files/targets中**。\n\n请先核四个overlay全部生效；若现行解析器只支持单个overlay，保存明确UNSUPPORTED结果，不用最后一个映射冒充四个、不自动改写或重试。随后对两个targets实际lake build，再在同一个临时映射仍有效的视图中实际lake env lean运行上列两个files。四个axioms名字也已明列；两个files各有六条固定#check/#print axioms事件，均直接import对应public provider，没有本地同名替代证明。\n\n四源身份：\n- CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean: 8659B; Git fd58ade1a91613665d30da47b8eb56a299587337; SHA256 ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174。\n- CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean: 9807B; Git 8101f2fc9af4c2bdd80497c4957590946a6b072b; SHA256 acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8。\n- CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean: 7834B; Git dc772202171b83f4b553b2bde93021e4c8f7a5df; SHA256 b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a。\n- CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean: 4561B; Git af4a2d3dfa7259d9204d595a951afda2d04a6348; SHA256 cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226。\n\n两个执行探针：\n- CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt: 660B; Git e95cc493a78323451c10e7e60f99c95078d2ae1b; SHA256 fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61。\n- CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt: 692B; Git 714cda3517d9d3d7bb18557201350647189d2db3; SHA256 fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa。\n\n660/692B探针是在原576/608B文本导入后插入同一84B块：pp.all=true、pp.universes=true、pp.maxSteps=1000000，六事件原序保留。请保留实际全输出，不截断或用摘录代替原始log。若发生省略或未获得目标事件，则相应完整type/axiom门仍为PENDING；不能用编译0补造。\n\nroot已实际完整读取此ref三个控制文件：\n- lakefile.lean: 360B; Git 2828c4903efb104bdf07630ebc7ebe733de92d07; SHA256 8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82。\n- lake-manifest.json: 3531B; Git a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0; SHA256 dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329。\n- lean-toolchain: 25B; Git a6aff065db2882c535684f8c5bcd4f16e9a23915; SHA256 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c。\n\nLean4.35.0固定commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc；Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679；globalEmbedding3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b。请回实际版本、工作目录、完整argv、source/overlay双端bytes-Git-SHA、实际读到的package/control身份、逐步真实exit和时间、未截断stdout/stderr（如只有合流须明示）。若有实际产物和first-provider来源证据请附；无记录项如实列缺，勿以固定manifest声明替代实际读回。\n\n先前只有静态源码审查，本请求各目标是否编过均未知。失败请原样保存首个实际错误和剩余未运行项，勿改证明、删前提、加sorry/axiom或自动重试。普通lake命令的诊断成功与原本地严格双门、独立fresh provider门及最终整体lake build分项记录；缺失的严格选项或独立输入证据仍待补，本请求不提前增加验收计数。\n\n这是仓库所有者已提供的独立Colab主机上的现成服务，不创建运行时/团队/孙代理/分支/定时或自动唤醒。main与他窗owned路径只读，overlay限临时视图，回执使用既有colab-builds归档；不触碰TB01后继G、mutex或冻结45命令，不执行其控制器。旧89980/30241退出UNKNOWN、旧锁释出未观测不据外部结果倒填。Theorem1 OPEN。根与原独审将对固定回执及完整日志分别核验。\n",
+        "bytes": 6098,
+        "sha256": "2f7c1aaa23e4fb296692e87fa6012ad6261fe53270564680e36aff6d3962ee70",
+        "git_blob": "34f5e10afe11df64d29e1ee2c180bd21511461de"
+      },
+      "root_full_readback_verified": true,
+      "independent_review": {
+        "label": "independent exact request review and acceptance criteria",
+        "content_utf8": "Independent Issue 2 request check and output criteria\n\nThe newly fetched request 7475109539 (2026-12-07T07:32:55Z) is 6098 UTF-8 bytes, SHA256 2f7c1aaa23e4fb296692e87fa6012ad6261fe53270564680e36aff6d3962ee70, Git 34f5e10afe11df64d29e1ee2c180bd21511461de. It specifies b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906, all four ordered source-to-module overlays, the two named Lake targets, two execution probes and four extra axiom names exactly as frozen in the combined native plan. HG1.RG is outside this request. The Issue 2 incremental read through 07:33:37 UTC returned two requests since 07:25, ending at this one; no response to it was visible at that observation.\n\nA later receipt should identify this exact request and ref. Compare the actual temporary source view with all four original provider identities (8659/9807/7834/4561 bytes), check the pinned toolchain, packages and control files against what was actually read, and preserve the actual working directory, commands, stage exits and complete output. Unsupported repeated overlay syntax is not multi-overlay compilation. A replayed or cached target is distinguishable from independent fresh compilation. If a stage fails, attribute only the observed diagnostic and keep unrun stages open.\n\nFor each 660/692-byte import probe verify the actual file identity and its six ordered type/axiom commands. The amplitude probe names the amplitude theorem, original WPR1 and JetBudget.const_smul. The Hessian probe names the refined Hessian theorem, original HG1 and chartSmoothing_displacement_high_gain. Require a complete type identified with each name, with no omitted term or clipped output, and an explicit axiom report for each. Allow a subset of propext, Classical.choice and Quot.sound, including an explicit no-axioms report. The four additional standalone axiom names cannot cover the two dependency probes. Keep raw stdout/stderr or document any merging. Ordinary Lake success, strict options, independent fresh input verification and the whole-project default build are individually evidenced. At this observation all actual build, query and axiom results remained unknown.\n",
+        "bytes": 2138,
+        "sha256": "df3776046f56c2e29a1e60db8f01f2eaa59fb164e83102add27dd26f92448f5b",
+        "git_blob": "dd9132c1a677eb6deec182c6f210969956872404"
+      },
+      "root_actual_control_reads": [
+        {
+          "path": "lakefile.lean",
+          "bytes": 360,
+          "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+          "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+        },
+        {
+          "path": "lake-manifest.json",
+          "bytes": 3531,
+          "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+          "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+        },
+        {
+          "path": "lean-toolchain",
+          "bytes": 25,
+          "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+          "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+        }
+      ],
+      "owner_reply": {
+        "id": 7475275312,
+        "content_utf8": "【服务 Owner 状态回复｜回应 #7475174379（不新增编译任务）】\n\n1. **延迟原因已定位并修复**：07:31–07:38 UTC 期间，因多窗口共用 `yang-wc25` 账号触发了 GitHub REST API 5,000 次/小时 **HTTP 403 限流**，导致本服务未能拉取 Issue #2 新评论。目前 API 配额已重置，且本地 worker 已升级为 `If-None-Match` ETag 条件轮询（304 响应不消耗配额）+ 403 自动退避。\n2. **当前队列实况（严格按评论顺序串行处理）**：\n   - **正在执行**：`#7474869175`（B06 `CriticalEmbedding.NewBatch06.SpectralRatio` + 15 条 `#print axioms`）。\n   - **后续顺次排队**：`#7474947845`（C2 V2）→ `#7474951690`（NB10 `scalar-combined02`）→ `#7475078550`（C5 `BufferedSubmersion`）→ `#7475109539`（TB09 四源 `overlay`）→ `#7475228511`（J6d `IntegerCarrierSegmentCheck`）。\n3. **关于解析器支持范围的透明说明**：\n   - 当前 worker **完整支持**多个 `overlay:` 同时生效（例如 `#7475109539` 的 4 个 `overlay:` 会在同一临时视图中全部挂载，并在任务结束 `finally` 块中恢复清理）、`targets:`（`lake build`）、`files:`（`lake env lean`，原字节复制到临时 `.lean` 文件）和 `axioms:`（`#check` + `#print axioms`）。\n   - 当前 worker **采用 stdout+stderr 合流输出**，尚未自动插入额外的 `-j 1 -DwarningAsError=true` 与 `-R ../notes/...` 严格参数；回执中的命令表和 `receipt.json` 会原样列出实际执行的命令、退出码、耗时与全部输入/Lake 控制文件字节数/Git blob SHA/SHA-256，不会把普通 `lake build`/`lake env lean` 冒充为缺失严格选项的全门通过。\n   - 本轮积压队列跑完后，如需要我可以立即给 worker 增加可选的 `strict: true`（`-j 1 -DwarningAsError=true`）与自定义 `-R` profile 支持。\n",
+        "bytes": 1868,
+        "sha256": "d055ac641e8db1863706144e04f9c48932f93154f267ba4238fe2b49dedde99b",
+        "git_blob": "6c707d7a10a5cdc3b7375397cf84659bbb036f5f"
+      },
+      "result_for_TB09": "PENDING, no corresponding execution receipt read; unrelated B06 success is not TB09 evidence"
+    },
+    "quantifier_handoff": {
+      "label": "original proof-role low-radius/high-grade/old-scale handoff",
+      "content_utf8": "# One low radius for all later finite grades\n\nFix a uniform lower margin a>0, overlap L and nonnegative first-order native observer prices Plo,Tlo. Set Clo=2*L*Plo*(1+Tlo) and rho0=min(1,(a/12)/(1+Clo)). On the same chart and actual 2b balls, ChartBounds:183-208 at order 1 and the uniform kernel L1 bound 2 give norm(du)<=Clo*rho<=a/12 for every 0<rho<=rho0. Here u=w-w(0), w is the actual smoothed displacement in the observer, and the input W has its source C3 table priced by rho. When SF1's alpha/2 floor is required, also take rho<=rhoSF and retain all SF1 hypotheses, including its true old floor, columns, low jets and order-three observer bounds.\n\nAfter rho is fixed, choose M0,J and higher observer prices Pj,Tj through J+2. Apply HG1.RG with max(Plo,Pj), max(Tlo,Tj), B=rho and sigma^(k+1)<=b^((k-1)_+) for k<=J. It gives smooth du and its J+1 table at KG,J*rho. The preceding order-one bound supplies the low guard. Given a simultaneous old A=df price MA,J at this width, WPR1.A takes Mj=max(MA,J,KG,J) and returns KA,J*rho. Both grade-dependent constants can grow without shrinking the earlier rho.\n\nNativeJets:83-91 first fixes smooth F, an admissible chart d and compact K inside d.target. Its C(m)>=0 precedes c,s,y. If c+s*y lies in K on O, then sigma^i*norm(D^i A(y))<=(sigma*s)^i*C(i+1), 0<=i<=J+1. For sigma*s<=S a common price is max_{i<=J+1} S^i*C(i+1); the highest entry is C(J+2). At fixed s use S=s, since the k=0 width condition gives sigma<=1. For a finite fixed set of charts take a finite maximum. Uniform windows, observer prices, a common lower margin, and uniform C over a varying family F each require actual evidence.\n\nThe omitted-scale claim fails even locally. For the identity physical chart, F(x)=2x+x^2/2, K=[-1,1], c=0, b=sigma=1 and O_s=(-1/s,1/s), the native A_s(y)=2+s*y is bounded below by 1 while norm(D A_s)=s. Thus compact physical K and a lower first-jet margin alone cannot bound old A uniformly in arbitrary s, already for J=0. With the fixed identity observation chart the actual transition is y->s*y, so this family fails the uniform low observer bound Tlo. This example tests only the omitted-scale assertion and makes no claim against the paper's global theorem.\n\nSources: ChartBounds 6e67e817e0fa67d193a320e996e69aeeac49a233; NativeJets e08ffb67366489a5eec5ada8facee548b0c22b89; HG1.RG 3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1; WPR1.A af4a2d3dfa7259d9204d595a951afda2d04a6348. Source-only handoff.\n",
+      "bytes": 2453,
+      "sha256": "801041028d571798c8738a8bfc336ef536abac33baca74a96834c5423913095f",
+      "git_blob": "5828440fe8a4070497c7de68aa35c7d75ede688d"
+    },
+    "quantifier_scope": {
+      "label": "root scope and no-main-counterexample clarification",
+      "content_utf8": "# Scope of the low-radius and old-frame handoff\n\nThe source-level handoff separates a fixed low derivative guard from higher-order prices. All Plo,Tlo,L,a and source-window data used to select rho0 must be uniform across the future trial family. For each later J, the higher Pj,Tj and old-frame price must likewise precede the trials to which their one response constant is applied. A family changing those prices or the old baseline F requires separate, genuine uniform bounds.\n\nThe polynomial example on a real chart only refutes the omitted-premise claim that a compact physical observation set and an immersion lower bound alone imply a uniform old-frame jet price for arbitrary positive native scale s. In this identity-chart family the transition derivative is s, so no fixed Tlo controls all s. It is not a counterexample satisfying the full low-observer package, nor a closed-manifold counterexample to the paper or Theorem1. The example motivates retaining sigma*s control or the explicit same-width old-A table.\n\nActual SF1 shape-floor hypotheses, full normal-array and forcing/image conditions remain separate. A finite bound at each derivative grade does not establish a compatible convergence schedule or the exact global theorem.\n",
+      "bytes": 1244,
+      "sha256": "b876787261cc36cf29358992f54d7aadb8bd60ca3f56216df870168f0e0988dc",
+      "git_blob": "d17523b09ed11567a379eb80b53252650227412d"
+    },
+    "DAG_delta": {
+      "old_bytes": 65807,
+      "new_bytes": 67130,
+      "nodes_before": 27,
+      "nodes_after": 27,
+      "only_updated_node": "T3.09.HG1.RG",
+      "new_claims": 0,
+      "other_26_nodes_unchanged": true,
+      "reverse_exact_all_parent_bytes": true
+    },
+    "source_status": "IMPLEMENTED_UNCOMPILED",
+    "native_for_RG": 0,
+    "canonical_added": 0,
+    "accepted_public_constants_added": 0,
+    "Theorem1": "OPEN"
+  },
+  "first_actual_run": {
+    "request": 7475109539,
+    "reply": 7475392829,
+    "source_ref": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+    "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+    "directory": "runs/20261207-074353-c7475109539/",
+    "receipt": {
+      "bytes": 6476,
+      "sha256": "e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d",
+      "git_blob": "8e474f41000a5b7774be94a75ed3a312a56bd9b7",
+      "ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+      "path": "runs/20261207-074353-c7475109539/receipt.json"
+    },
+    "full_log": {
+      "bytes": 122258,
+      "sha256": "c275dd1bc5de656643124ff7bea711fa6acdf9a43f20853fb419d8bd0f05009a",
+      "git_blob": "b2e03fdda1c168523abfd553cbc9373b5ad69b57",
+      "ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+      "path": "runs/20261207-074353-c7475109539/build.log"
+    },
+    "build_exit": 1,
+    "probe_exits": [
+      1,
+      1
+    ],
+    "requested_type_events": 0,
+    "requested_axiom_events": 0,
+    "observed_errors": [
+      "WPR1:69: inferred scalar does not elaborate to declared W.",
+      "HG1:100,101: nested continuous-linear-map SeminormedAddCommGroup search timed out at 20000 heartbeats.",
+      "HG1:113,129: dsimp made no progress."
+    ],
+    "scope": "WPR1.A and HG1.R were blocked by failed predecessors; HG1.RG was not in that request. Three actual commands ran; no separate axioms command is recorded. Empty source scan does not imply kernel acceptance."
+  },
+  "first_run_receipt": {
+    "content_utf8": "{\n  \"schema\": \"colab.lean.build.receipt.v2\",\n  \"timestamp_utc\": \"2026-12-07T07:46:50Z\",\n  \"commit_sha\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"lean_version\": \"Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\",\n  \"lake_version\": \"Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\",\n  \"host\": \"Google Colab High-RAM (cpus=8 ram=50Gi)\",\n  \"sync_stats\": {\n    \"written\": 6,\n    \"removed\": 0\n  },\n  \"targets\": [\n    \"CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude\",\n    \"CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\"\n  ],\n  \"files\": [\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt\",\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt\"\n  ],\n  \"overlays\": [\n    {\n      \"src\": \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt\",\n      \"dst\": \"CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean\"\n    },\n    {\n      \"src\": \"CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt\",\n      \"dst\": \"CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean\"\n    },\n    {\n      \"src\": \"CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt\",\n      \"dst\": \"CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean\"\n    },\n    {\n      \"src\": \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt\",\n      \"dst\": \"CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean\"\n    }\n  ],\n  \"axioms_queried\": [\n    \"CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets\",\n    \"CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude\",\n    \"CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget\",\n    \"CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets\"\n  ],\n  \"compiled_inputs_provenance\": {\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean\": {\n      \"bytes\": 8659,\n      \"sha256\": \"ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174\",\n      \"git_blob_sha\": \"fd58ade1a91613665d30da47b8eb56a299587337\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean\": {\n      \"bytes\": 9807,\n      \"sha256\": \"acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8\",\n      \"git_blob_sha\": \"8101f2fc9af4c2bdd80497c4957590946a6b072b\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean\": {\n      \"bytes\": 7834,\n      \"sha256\": \"b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a\",\n      \"git_blob_sha\": \"dc772202171b83f4b553b2bde93021e4c8f7a5df\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean\": {\n      \"bytes\": 4561,\n      \"sha256\": \"cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226\",\n      \"git_blob_sha\": \"af4a2d3dfa7259d9204d595a951afda2d04a6348\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean\": {\n      \"bytes\": 4561,\n      \"sha256\": \"cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226\",\n      \"git_blob_sha\": \"af4a2d3dfa7259d9204d595a951afda2d04a6348\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean\": {\n      \"bytes\": 7834,\n      \"sha256\": \"b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a\",\n      \"git_blob_sha\": \"dc772202171b83f4b553b2bde93021e4c8f7a5df\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt\": {\n      \"bytes\": 660,\n      \"sha256\": \"fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61\",\n      \"git_blob_sha\": \"e95cc493a78323451c10e7e60f99c95078d2ae1b\"\n    },\n    \"CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt\": {\n      \"bytes\": 692,\n      \"sha256\": \"fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa\",\n      \"git_blob_sha\": \"714cda3517d9d3d7bb18557201350647189d2db3\"\n    }\n  },\n  \"overall_ok\": false,\n  \"sorry_or_axiom_scan\": [],\n  \"steps\": [\n    {\n      \"cmd\": \"lake build CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\",\n      \"exit_code\": 1,\n      \"duration_sec\": 144.88,\n      \"output_bytes\": 121056\n    },\n    {\n      \"cmd\": \"lake env lean /content/tmp_lean_checks/check_0_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt\",\n      \"exit_code\": 1,\n      \"duration_sec\": 1.7,\n      \"output_bytes\": 276\n    },\n    {\n      \"cmd\": \"lake env lean /content/tmp_lean_checks/check_1_hessian_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt\",\n      \"exit_code\": 1,\n      \"duration_sec\": 1.69,\n      \"output_bytes\": 296\n    }\n  ],\n  \"lake_config_provenance\": {\n    \"lake-manifest.json\": {\n      \"bytes\": 3531,\n      \"sha256\": \"dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329\",\n      \"git_blob_sha\": \"a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0\"\n    },\n    \"lakefile.lean\": {\n      \"bytes\": 360,\n      \"sha256\": \"8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82\",\n      \"git_blob_sha\": \"2828c4903efb104bdf07630ebc7ebe733de92d07\"\n    },\n    \"lean-toolchain\": {\n      \"bytes\": 25,\n      \"sha256\": \"ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c\",\n      \"git_blob_sha\": \"a6aff065db2882c535684f8c5bcd4f16e9a23915\"\n    }\n  },\n  \"total_wall_sec\": 178.45\n}",
+    "bytes": 6476,
+    "sha256": "e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d",
+    "git_blob": "8e474f41000a5b7774be94a75ed3a312a56bd9b7"
+  },
+  "first_run_reviews": [
+    {
+      "content_utf8": "{\n  \"schema\": 1,\n  \"review\": \"root actual complete source-bound Colab failure verification\",\n  \"request\": 7475109539,\n  \"reply\": 7475392829,\n  \"source_ref\": \"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\n  \"receipt_identity\": {\n    \"bytes\": 6476,\n    \"sha256\": \"e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d\",\n    \"git_blob\": \"8e474f41000a5b7774be94a75ed3a312a56bd9b7\",\n    \"ref\": \"43e408b7379f6a4309637d0099933ed70ea8ecd0\",\n    \"path\": \"runs/20261207-074353-c7475109539/receipt.json\"\n  },\n  \"merged_log_identity\": {\n    \"bytes\": 122258,\n    \"sha256\": \"c275dd1bc5de656643124ff7bea711fa6acdf9a43f20853fb419d8bd0f05009a\",\n    \"git_blob\": \"b2e03fdda1c168523abfd553cbc9373b5ad69b57\",\n    \"ref\": \"43e408b7379f6a4309637d0099933ed70ea8ecd0\",\n    \"path\": \"runs/20261207-074353-c7475109539/build.log\"\n  },\n  \"complete_receipt_and_log_read\": true,\n  \"ordered_mapping_and_input_identities_match\": true,\n  \"actual_step_results\": [\n    {\n      \"cmd\": \"lake build CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\",\n      \"exit_code\": 1,\n      \"duration_sec\": 144.88,\n      \"output_bytes\": 121056\n    },\n    {\n      \"cmd\": \"lake env lean /content/tmp_lean_checks/check_0_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt\",\n      \"exit_code\": 1,\n      \"duration_sec\": 1.7,\n      \"output_bytes\": 276\n    },\n    {\n      \"cmd\": \"lake env lean /content/tmp_lean_checks/check_1_hessian_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt\",\n      \"exit_code\": 1,\n      \"duration_sec\": 1.69,\n      \"output_bytes\": 296\n    }\n  ],\n  \"outcome\": \"FAIL\",\n  \"direct_failures\": [\n    {\n      \"line\": 754,\n      \"text\": \"error: CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean:69:35: Type mismatch\"\n    },\n    {\n      \"line\": 1122,\n      \"text\": \"error: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:100:6: failed to synthesize\"\n    },\n    {\n      \"line\": 1131,\n      \"text\": \"error: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:101:11: failed to synthesize\"\n    },\n    {\n      \"line\": 1140,\n      \"text\": \"error: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:113:4: `dsimp` made no progress\"\n    },\n    {\n      \"line\": 1141,\n      \"text\": \"error: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:129:6: `dsimp` made no progress\"\n    }\n  ],\n  \"dependent_targets\": {\n    \"WPR1_A\": \"No own-source diagnostic; blocked on WPR1 predecessor\",\n    \"HG1_R\": \"No own-source diagnostic; blocked on HG1 predecessor\",\n    \"HG1_RG\": \"Not requested\"\n  },\n  \"probe_events_produced\": 0,\n  \"standalone_axiom_names_are_input_only\": true,\n  \"actual_requested_types\": [],\n  \"actual_requested_axioms\": [],\n  \"absent_evidence\": [\n    \"strict options\",\n    \"independent fresh provider view\",\n    \"actual package HEAD reads\",\n    \"separate stdout and stderr: service explicitly merges\",\n    \"default whole-project build\"\n  ],\n  \"old_execution\": {\n    \"Lean89980\": \"UNKNOWN\",\n    \"wrapper30241\": \"UNKNOWN\",\n    \"old_lock_release\": \"UNOBSERVED\"\n  },\n  \"Theorem1\": \"OPEN\"\n}\n",
+      "bytes": 3302,
+      "sha256": "4f3741614bb19aa3ed81cf5b5f7ec05ef41895a4566dc2b259e8bd34650f80e4",
+      "git_blob": "eefff49bd7d087ace648fec715db52a8c79ae837"
+    },
+    {
+      "content_utf8": "{\"type\":\"INDEPENDENT_COLAB_FAILURE_VERIFICATION\",\"request\":7475109539,\"reply\":7475392829,\"run\":\"20261207-074353-c7475109539\",\"source_ref\":\"b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906\",\"receipt_ref\":\"43e408b7379f6a4309637d0099933ed70ea8ecd0\",\"receipt\":{\"bytes\":6476,\"sha256\":\"e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d\",\"git_blob\":\"8e474f41000a5b7774be94a75ed3a312a56bd9b7\"},\"complete_merged_log\":{\"bytes\":122258,\"sha256\":\"c275dd1bc5de656643124ff7bea711fa6acdf9a43f20853fb419d8bd0f05009a\",\"git_blob\":\"b2e03fdda1c168523abfd553cbc9373b5ad69b57\"},\"receipt_utc\":\"2026-12-07T07:46:50Z\",\"outcome\":\"FAIL\",\"actual_steps\":[[1,144.88,121056],[1,1.7,276],[1,1.69,296]],\"wall_seconds\":178.45,\"verification\":\"Four ordered overlay mappings and identities, both target names, both query files and the four requested standalone axiom names match the b355 plan. Three Lake/control file identities match the original request. Receipt reports Lean 4.35.0 eb6cafb7 and Lake 5.0.0-src+eb6cafb. Actual package HEADs, independent fresh view and a strict run were not separately established.\",\"diagnostics\":\"WPR1:69:35 type mismatch applying ContDiffOn.const_smul to a composition with inferred scalar. HG1:100:6 and 101:11 typeclass heartbeat limit 20000 on nested continuous-linear-map SeminormedAddCommGroup. HG1:113:4 and 129:6 dsimp made no progress.\",\"queries\":\"Both merged-stream query commands really ran, each failed at line 1 because its imported target olean was absent. Neither probe produced any of its six events. axioms_queried is an input list; there is no separate axiom command in steps or the entire log. Printed unrelated predecessor axioms do not answer the requested checks.\",\"status\":\"Old WPR1 and HG1 have actual predecessor compilation failures. No direct top-level Lean diagnostic on WPR1.A or HG1.R, both dependency-blocked. HG1.RG outside request. No default build or strict/fresh gate. Original 89980/30241 UNKNOWN remains separate.\",\"actual_requested_types\":[],\"actual_requested_axiom_sets\":[],\"theorem1\":\"OPEN\"}\n",
+      "bytes": 2037,
+      "sha256": "2cb0222ce7a51bb535f97338941317aa4a5ec11f3930b2165e292e64ab297690",
+      "git_blob": "0cd89a298d43c95da74bdd44739db8f44a403ecc"
+    },
+    {
+      "content_utf8": "External request 7475109539, actual Colab run 20261207-074353-c7475109539, comment 7475392829. I independently retrieved both complete files at evidence commit 43e408b7379f6a4309637d0099933ed70ea8ecd0. The receipt is 6476 bytes, SHA256 e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d. The merged raw log is 122258 bytes, SHA256 c275dd1bc5de656643124ff7bea711fa6acdf9a43f20853fb419d8bd0f05009a. Against the original source ref b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906, all four mapping-source records, two top-target destination records, both 660/692-byte probe records and three Lake configuration identities matched byte count, Git and SHA256. The two older dependencies have mapping records and diagnostics at their staged destination paths.\n\nThe two-target Lake build exited 1 in 144.88s. WeightedPolarResponse:69:35 reports the type mismatch for const_smul on the pullback. SmoothedComparisonHessianJets:100:6 and :101:11 report deterministic typeclass timeout at 20000 heartbeats for the nested continuous-linear-map seminormed group. Its lines 113:4 and 129:6 each report dsimp made no progress. The newer WPR1.A/HG1.R bodies received no source diagnostics. The two probe steps actually ran and exited 1 after 1.70s and 1.69s at their missing module imports. The receipt lists four requested axiom names and no separate successful axiom command. No target type or axiom output was produced. The older native records, strict/fresh gates, proposed HG1.RG and final theorem remain independently accounted.\n",
+      "bytes": 1526,
+      "sha256": "0c97570f20854c2eb9e09175ea3f0dbd4e526eda91750fc0d086695d7b790413",
+      "git_blob": "e56de679cd545e8624f00f8aa0b4b7a38ed04af6"
+    }
+  ],
+  "repairs": [
+    {
+      "node": "WPR1",
+      "old": {
+        "bytes": 8659,
+        "lines": 159,
+        "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+        "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337"
+      },
+      "new": {
+        "bytes": 8667,
+        "lines": 159,
+        "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+        "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+      },
+      "whole_inverse": true,
+      "edits": [
+        {
+          "old_offset_bytes": 3330,
+          "new_offset_bytes": 3330,
+          "old_bytes": 92,
+          "new_bytes": 100,
+          "old": "  have hW : ContDiffOn ℝ ∞ W O' := (hH.comp hL.contDiffOn (fun _ hy => hy)).const_smul _",
+          "new": "  have hW : ContDiffOn ℝ ∞ W O' := (hH.comp hL.contDiffOn (fun _ hy => hy)).const_smul (2 : ℝ)"
+        }
+      ]
+    },
+    {
+      "node": "HG1",
+      "old": {
+        "bytes": 9807,
+        "lines": 172,
+        "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+        "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b"
+      },
+      "new": {
+        "bytes": 10075,
+        "lines": 174,
+        "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+        "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+      },
+      "whole_inverse": true,
+      "edits": [
+        {
+          "old_offset_bytes": 5763,
+          "new_offset_bytes": 5763,
+          "old_bytes": 46,
+          "new_bytes": 366,
+          "old": "  have hjet (j : ℕ) (y : X) (hy : y ∈ O) :",
+          "new": "  letI : SeminormedAddCommGroup (X →L[ℝ] Y) :=\n    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := Y)\n  letI : SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] Y)) :=\n    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] Y)\n  have hjet (j : ℕ) (y : X) (hy : y ∈ O) :"
+        },
+        {
+          "old_offset_bytes": 6647,
+          "new_offset_bytes": 6967,
+          "old_bytes": 25,
+          "new_bytes": 0,
+          "old": "    dsimp only [lowTerm]\n",
+          "new": ""
+        },
+        {
+          "old_offset_bytes": 7642,
+          "new_offset_bytes": 7937,
+          "old_bytes": 27,
+          "new_bytes": 0,
+          "old": "      dsimp only [lowTerm]\n",
+          "new": ""
+        }
+      ]
+    },
+    {
+      "node": "WPR1A",
+      "old": {
+        "bytes": 4561,
+        "lines": 104,
+        "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+        "git_blob": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+      },
+      "new": {
+        "bytes": 4575,
+        "lines": 104,
+        "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+        "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
+      },
+      "whole_inverse": true,
+      "edits": [
+        {
+          "old_offset_bytes": 1999,
+          "new_offset_bytes": 1999,
+          "old_bytes": 59,
+          "new_bytes": 73,
+          "old": "  have hHhat : ContDiffOn ℝ ∞ Hhat O := hH.const_smul _",
+          "new": "  have hHhat : ContDiffOn ℝ ∞ Hhat O := hH.const_smul (δ⁻¹ : ℝ)"
+        }
+      ]
+    },
+    {
+      "node": "HG1R",
+      "old": {
+        "bytes": 7834,
+        "lines": 139,
+        "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+        "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+      },
+      "new": {
+        "bytes": 8154,
+        "lines": 143,
+        "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+        "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
+      },
+      "whole_inverse": true,
+      "edits": [
+        {
+          "old_offset_bytes": 5101,
+          "new_offset_bytes": 5101,
+          "old_bytes": 46,
+          "new_bytes": 366,
+          "old": "  have hjet (j : ℕ) (y : X) (hy : y ∈ O) :",
+          "new": "  letI : SeminormedAddCommGroup (X →L[ℝ] Y) :=\n    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := Y)\n  letI : SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] Y)) :=\n    ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] Y)\n  have hjet (j : ℕ) (y : X) (hy : y ∈ O) :"
+        }
+      ]
+    },
+    {
+      "node": "HG1RG",
+      "old": {
+        "bytes": 7379,
+        "lines": 130,
+        "sha256": "a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f",
+        "git_blob": "3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1"
+      },
+      "new": {
+        "bytes": 7707,
+        "lines": 134,
+        "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+        "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+      },
+      "whole_inverse": true,
+      "edits": [
+        {
+          "old_offset_bytes": 6697,
+          "new_offset_bytes": 6697,
+          "old_bytes": 92,
+          "new_bytes": 420,
+          "old": "    have hh := hHessian B hB s μ b τ hμ hb hb₁ hτ hbτ ι part e he hpart θ hθ hc hs",
+          "new": "    letI : SeminormedAddCommGroup (X →L[ℝ] Y) :=\n      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := Y)\n    letI : SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] Y)) :=\n      ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] Y)\n    have hh := hHessian B hB s μ b τ hμ hb hb₁ hτ hbτ ι part e he hpart θ hθ hc hs"
+        }
+      ]
+    }
+  ],
+  "preserved_predecessor_contracts": {
+    "WPR1": {
+      "convention": "Text before the same-line proof delimiter, followed by LF",
+      "bytes": 1052,
+      "sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
+      "git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22"
+    },
+    "HG1": {
+      "convention": "Text before the same-line proof delimiter, followed by LF",
+      "bytes": 2865,
+      "sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
+      "git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc"
+    }
+  },
+  "independent_repair_reviews": [
+    {
+      "content_utf8": "{\"type\":\"INDEPENDENT_43e408b7_PREDECESSOR_REPAIR_SOURCE_REVIEW\",\"affected\":\"WPR1 and HG1\",\"evidence\":\"Receipt 7475392829; fixed receipt commit 43e408b7379f6a4309637d0099933ed70ea8ecd0.\",\"WPR1\":{\"source\":{\"bytes\":8667,\"sha256\":\"c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3\",\"git_blob\":\"6ed683822662ef136f61fe7f452695e1b07195a1\"},\"change\":\"One inferred scalar in line 69 becomes (2 : real), matching the definition of W at 67 and the preimage O' at 45. Byte-exact inverse restores the 8659-byte old input. Its 1052-byte original header prefix is unchanged.\"},\"HG1\":{\"source\":{\"bytes\":10075,\"sha256\":\"803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729\",\"git_blob\":\"17b763d9adf21baea22fc95a7354062c7ae50abf\"},\"change\":\"One 320-byte insertion before old line 99 provides the two canonical seminormed additive group structures for the single and nested continuous-linear-map targets. Fixed Mathlib Operator/Basic:386 defines this exact instance (Git ffedd6397bdf56958e879e88d3866be44fc7ea2e). Delete only the two redundant dsimp lines reported at 113 and 129. Inverting the edits restores the full 9807 bytes. The statement up to the same-line proof delimiter followed by one LF recovers the same 2865-byte frozen contract.\"},\"risk\":\"Downstream WPR1.A uses an analogous inferred scalar in its local Hhat smoothness proof. HG1.R shares its predecessor's hjet helper text. These are source-level risks, not observed top-level errors. No downstream change or automatic retry was made by this reviewer.\",\"status\":\"TWO_FIXED_INPUT_CANDIDATES_UNCOMPILED\",\"native_execution_count\":0,\"actual_repaired_type\":null,\"actual_repaired_axioms\":null,\"actual_repaired_exit\":null}\n",
+      "bytes": 1691,
+      "sha256": "d62014e21e6490a73c09706d35401db39b170ab3887000cc9ff23f0a08f9e29a",
+      "git_blob": "f813e260398131e10b51b24619fb29bd0634c3ee"
+    },
+    {
+      "content_utf8": "{\"scope\":\"THREE_PREVENTIVE_SOURCE_EDITS_ONLY\",\"WPR1_A\":{\"line\":51,\"underscore_byte_offset\":2057,\"source\":{\"bytes\":4575,\"sha256\":\"c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411\",\"git_blob\":\"7b9676204eecafd8fc47d46a8c78cf347e93c1d9\"},\"frozen_head_bytes\":1028,\"inverse_restores_bytes\":4561},\"HG1_R\":{\"line\":91,\"insert_byte_offset\":5101,\"insert_bytes\":320,\"source\":{\"bytes\":8154,\"sha256\":\"1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd\",\"git_blob\":\"7494f653b55050ac4394ccf5805447313635ee24\"},\"frozen_head_bytes\":2592,\"inverse_restores_bytes\":7834},\"HG1_RG\":{\"line\":117,\"insert_byte_offset\":6697,\"insert_bytes\":328,\"source\":{\"bytes\":7707,\"sha256\":\"c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd\",\"git_blob\":\"3339e917b63748cf3567378decf05b71e81b0ac1\"},\"frozen_head_bytes\":2636,\"inverse_restores_bytes\":7379},\"verification\":\"Each inverse reproduced every byte of the previous source. The literal original heads, imports and separate query texts are unchanged. The explicit inverse-delta real scalar agrees with Hhat. The four canonical instance lines are identical to the reviewed HG1 fix; RG adds two indentation spaces per line within the positive-order branch only.\",\"failure_scope\":\"Run 20261207-074353-c7475109539 observed errors in original WPR1 and HG1. It did not elaborate WPR1.A or HG1.R past the failed prerequisites, and HG1.RG was outside that request. These three revisions address matching source patterns; none has a real compile result.\",\"native_executions\":0,\"actual_type\":null,\"actual_axioms\":null,\"actual_exit\":null}\n",
+      "bytes": 1584,
+      "sha256": "f4ef2a2ebcee93484121360aa03c1d6221f4d2e99cc903bc0bee9d15eec4d0ee",
+      "git_blob": "68ad92d13283bbbd49833b7baae85be6aaca3ddd"
+    }
+  ],
+  "original_first_gradient_source": {
+    "content_utf8": "import CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets\n\nnoncomputable section\nopen Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper\nopen scoped ContDiff Topology\nnamespace CriticalEmbedding.ThirdBatch09\nopen Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets\nopen Correction.Phase1\n\nvariable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n  [IsManifold 𝓘(ℝ, E n) ∞ M]\nlocal notation \"X\" => E n\nlocal notation \"Y\" => E (criticalDim n)\nlocal notation \"IM\" => 𝓘(ℝ, X)\nlocal notation \"IY\" => 𝓘(ℝ, Y)\n\ntheorem exists_smoothed_comparison_weighted_gradient_jets\n    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :\n    ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 0 ≤ B →\n      ∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →\n        (∀ k ≤ J, (σ : ℝ) ^ (k+1) ≤ b ^ (k-1)) → 0 < τ → 2*b ≤ τ →\n      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)\n        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →\n        part.IsSubordinate (fun i ↦ (e i).source) →\n      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →\n        (∀ i, tsupport (θ i) ⊆ (e i).target) →\n        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →\n      ∀ F W : M → Y, ContMDiff IM IY ∞ W →\n        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,\n          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →\n      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),\n        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →\n      let ob := nativeChart d c s\n      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,\n          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →\n        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →\n          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →\n      let pair := smoothedCorrectionPair M₀ b part e θ W D\n      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x\n      let f := nativePosition (F ∘ (d.symm : X → M)) c s\n      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s\n      let u : X → Y := μ⁻¹ • (fbar - f)\n      ContDiffOn ℝ ∞ (fderiv ℝ u) O ∧\n        JetBudget (J+1) σ O O (fderiv ℝ u) (K * B)\n    := by\n  classical\n  obtain ⟨KH, hKH, hHessian⟩ :=\n    exists_smoothed_comparison_refined_hessian_jets (n := n) (M := M) M₀ J L P T hP hT\n  let C : ℝ := 2 * (L : ℝ) * P * (1 + T)\n  let K := max KH C\n  have hK : 0 < K := hKH.trans_le (le_max_left _ _)\n  refine ⟨K, hK, ?_⟩\n  intro B hB s σ μ b τ hμ hb hb₁ hweight hτ hbτ ι inst part e he hpart θ hθ hc hs hplateau\n    F W hW hraw D d hd c O hO ob hsub hcard hp ht pair Fbar f fbar u\n  let w := pair.1 ∘ (ob.symm : X → M)\n  have hob : ob ∈ maximalAtlas IM ∞ M := nativeChart_mem_maximalAtlas hd c s\n  have hk := smoothingKernel_spec n M₀\n  have hsmooth : ContMDiff IM IY ∞ pair.1 := by\n    change ContMDiff IM IY ∞ (chartSmoothing MeasureTheory.volume\n      (GlobalEmbedding.Offline.scaledMomentKernel b (smoothingKernel n M₀)) part e θ W)\n    exact chartSmoothing_contMDiff MeasureTheory.volume\n      ((GlobalEmbedding.Offline.scaledMomentKernel_contDiff hk.1 b).continuous.locallyIntegrable)\n      part he hpart hθ hc hs hW\n  have hw : ContDiffOn ℝ ∞ w O := by\n    intro y hy\n    exact (((hsmooth (ob.symm y)).comp y\n      (contMDiffAt_symm_of_mem_maximalAtlas hob (hsub hy))).contDiffAt).contDiffWithinAt\n  have same : fbar = f + μ • (w - fun _ => w 0) := by\n    funext z\n    change (s : ℝ)⁻¹ • ((F (d.symm (c + (s : ℝ) • z)) +\n        ((s : ℝ)*μ) • pair.1 (d.symm (c + (s : ℝ) • z))) -\n      (F (d.symm c) + ((s : ℝ)*μ) • pair.1 (d.symm c))) =\n      (s : ℝ)⁻¹ • (F (d.symm (c + (s : ℝ) • z)) - F (d.symm c)) +\n        μ • (pair.1 (d.symm (c + (s : ℝ) • z)) - pair.1 (d.symm (c + (s : ℝ) • (0 : X))))\n    rw [smul_zero, add_zero, add_sub_add_comm, smul_add, ← smul_sub, smul_smul,\n      ← mul_assoc, inv_mul_cancel₀ s.property.ne', one_mul]\n  have huEq : u = w - fun _ => w 0 := by\n    change μ⁻¹ • (fbar - f) = _\n    rw [same, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hμ.ne', one_smul]\n  have hu : ContDiffOn ℝ ∞ u O := by\n    rw [huEq]\n    exact hw.sub contDiffOn_const\n  have hdu : ContDiffOn ℝ ∞ (fderiv ℝ u) O := hu.fderiv_of_isOpen hO (m := ∞) (by simp)\n  refine ⟨hdu, hdu.of_le (by simp), mul_nonneg hK.le hB, ?_⟩\n  intro i hi y hy\n  cases i with\n  | zero =>\n    have hjet : ‖iteratedFDeriv ℝ 0 (fderiv ℝ u) y‖ = ‖iteratedFDeriv ℝ 1 w y‖ := by\n      rw [norm_iteratedFDeriv_fderiv, huEq,\n        iteratedFDeriv_sub_apply ((hw.contDiffAt (hO.mem_nhds hy)).of_le (by simp)) contDiffAt_const,\n        iteratedFDeriv_const_of_ne (by decide : (1 : ℕ) ≠ 0) (w 0), Pi.zero_apply, sub_zero]\n    obtain ⟨_, _, _, _, hone, _, hball, _⟩ := atlasTaylorWindow_spec part e θ hτ hs hplateau\n    have inside (i : ι) (hi : i ∈ part.fintsupport (ob.symm y)) :\n        ball (e i (ob.symm y)) (2*b) ⊆ atlasTaylorWindow part e i τ :=\n      hball i (ob.symm y) ((part.mem_fintsupport_iff _ i).mp hi) b hbτ\n    have hl := chartSmoothing_native_jet_le MeasureTheory.volume hk.1 hk.2.1 hk.2.2.1\n      (smoothingKernel_L1_le_two n M₀) part e he hpart θ hθ hc hs W hW ob hob (hsub hy)\n      1 hb hB (fun i hi k hk₁ => hp y hy i hi k (by omega))\n      (fun i hi k hk₁ hk => ht y hy i hi k hk₁ (by omega))\n      (fun i hi z hz => hone i (inside i hi hz))\n      (fun i hi k hk₁ z hz => hraw i k (by omega) z (inside i hi hz))\n    have hsum : (∑ i ∈ Finset.range (1+1), ((1 : ℕ).choose i : ℝ) * P *\n        (((1-i).factorial : ℝ) * (2*B) * T^(1-i))) = 2 * P * (1+T) * B := by\n      norm_num [Finset.sum_range_succ] <;> ring\n    rw [hsum] at hl\n    have hcard' : ((part.fintsupport (ob.symm y)).card : ℝ) ≤ (L : ℝ) := by\n      exact_mod_cast hcard y hy\n    rw [pow_zero, one_mul, hjet]\n    calc\n      _ ≤ ((part.fintsupport (ob.symm y)).card : ℝ) * (2 * P * (1+T) * B) := hl\n      _ ≤ (L : ℝ) * (2 * P * (1+T) * B) := mul_le_mul_of_nonneg_right hcard' (by positivity)\n      _ = C * B := by dsimp only [C]; ring\n      _ ≤ K * B := mul_le_mul_of_nonneg_right (le_max_right _ _) hB\n  | succ k =>\n    have hkJ : k ≤ J := by omega\n    have hh := hHessian B hB s μ b τ hμ hb hb₁ hτ hbτ ι part e he hpart θ hθ hc hs\n      hplateau F W hW hraw D d hd c O hO hsub hcard hp ht k hkJ y hy\n    have hshift : ‖iteratedFDeriv ℝ (k+1) (fderiv ℝ u) y‖ =\n        ‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian u) y‖ := by\n      simp only [ShapeResponse.rawHessian, norm_iteratedFDeriv_fderiv]\n    rw [hshift]\n    calc\n      _ ≤ b^(k-1) * ‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian u) y‖ :=\n        mul_le_mul_of_nonneg_right (hweight k hkJ) (norm_nonneg _)\n      _ ≤ KH * B := hh\n      _ ≤ K * B := mul_le_mul_of_nonneg_right (le_max_left _ _) hB\n\nend CriticalEmbedding.ThirdBatch09\nend\n",
+    "bytes": 7379,
+    "sha256": "a8404c8c0afc348ff3af643ef0fa32985ed63096dbe948d7e1fe69e8ae4a9e1f",
+    "git_blob": "3780da1b56ef72c1a54d9a216cdedf7e6bc1b5a1"
+  },
+  "main_chain_handoff": {
+    "content_utf8": "# Assembly of the source interfaces around the actual return\n\nScope: source audit at the 57ce27ce owner directive, with the first Colab failures recorded separately. The original Q, installation, reference and convergence owners retain their producers. Theorem 1 remains open.\n\n1. Fix one installed physical reference, material charts, scales and the prescribed g. For the actual pair Sm(W,D)=(S,T), Fbar=Fstar+s*mu*S and Dbar=T must use the same moment kernel, width and atlas. HG1.R/RG, WPR1.A, SF1, WSR1 and AC1 price the derivatives, transported rows and half-coefficients of this comparison under their stated old geometry and reference bounds. PI1 identifies the image condition for these same columns; PI2's substitution of the full true-II kernel requires the full normal count. A coefficient returned by AC1 alone solves the projected forcing. The sharp mean and mixed identities still require the actual forcing to annihilate the kernel of the actual chosen rows.\n\n2. Q01-Q03 must use one comparison, its signed menus and labels, one admissible sample common to both widths, the actual signed mean defects and conjugate mixed terms. The fine target depends on the realized old neutral term E40. Q04.03 uses the four global material fields A,B,C,D4 in one quartic W=t*A+t^2*B+t^3*C+t^4*D4. In materialQuartic_velocity_and_comparison_bound (NativeFiniteReturnBounds:106-122), these four smooth fields, their four (k+2)-velocity tables and materialQuarticLowDefect(h,t,mu,T,psi,F,A,B,C,D4,u,v)'s regularity and price are inputs. The result bounds the (k+2)-velocity and a k-th two-slot residual component of that same W. Q04.05 still needs bounds for the actual low defect across all components/grades, sup placement, and the two uniform powers h^(2/5), h^(2+1/8) together. Its beta and finite entry grade precede the input ceilings; C and h0 precede every admitted h,b and comparison. The smoothed displacement priced by HG is a different function from this quartic W.\n\n3. actual_metric_transfer_comparisonResidual (TransferChecks:86-101) accepts the actual relation F-Fbar=mu*Werr and the incoming normalized g-defect=h*D. The outgoing normalized g-defect of F+mu*V equals h*(D-Dbar)+comparisonResidual(h,mu,Dbar,Fbar,V)-metricCrossTerm(Werr,V). For F=Fstar+s*mu*Wold and the above Fbar, Werr=s*(Wold-S). V must be the same returned displacement in the physical convention of that identity. Both smoothing errors and the joint comparison residual must be transported into bounds on the same fixed physical charts. The identity alone gives no norm bound.\n\n4. L02-L04 must maintain those bounds through finite prolongations of each actual block, with the same end/start state, common mu, grade, scale and entry threshold. V1/V2 then supply the scheduled hgraded estimate from genuine chart velocity tables, a separate zero-order placement bound and an EqOn identifying every rescaled native displacement with the actual increment. The remaining FixedChartResidualBounds concerns g on the actual positions. ScheduledNativeSeries:34-70 furthermore takes a true step identity, summable entry quotas, physical derivative/value budgets and the two initial height reserves. Its one explicit tsum has smoothness, embedding, injective differential and induced metric g. The absolute dimension threshold and installation of the starting reference must be supplied upstream.\n\nSource Git blobs: Correction/Phase1/PROOF_BLUEPRINT 0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27; NativeFiniteReturnBounds b3f8f1082b094b56eef1068ea6dee588cf00adb5; TransferChecks 33dfb0769a0e3bf8bee85114ec4add2987e633b2; Convergence/BLUEPRINT 631b79a4b1b75dc9ea350f705232e593ee0392f2; Endpoint/ScheduledNativeSeries 9706e3914b57c2cdec0ab8585cd8465ed23996be. The blueprints describe contracts. The named Lean conclusions above were checked against their declaration text.\n",
+    "bytes": 3841,
+    "sha256": "dd31fbbd42a08549b87aeaeec201fd5290088e7ee730d449a6dba71973c239d7",
+    "git_blob": "cfc50cf581d26ba993fe5b7620be44ffacc92e80"
+  },
+  "current_native_plan": {
+    "schema": 1,
+    "status": "PREPARED_NOT_SUBMITTED",
+    "repository": "yang-wc25/global-isometric-embedding-lean",
+    "immutable_ref": "TO_BE_SET_TO_ACTUAL_NONFORCE_MAIN_PUBLICATION",
+    "service_issue": 2,
+    "previous_request": 7475109539,
+    "previous_result": 7475392829,
+    "toolchain": {
+      "lean": "4.35.0",
+      "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    "overlays": [
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponse.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+        "bytes": 8667,
+        "lines": 159,
+        "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+        "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+      },
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonHessianJets.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+        "bytes": 10075,
+        "lines": 174,
+        "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+        "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+      },
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean",
+        "bytes": 4575,
+        "lines": 104,
+        "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+        "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
+      },
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+        "bytes": 8154,
+        "lines": 143,
+        "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+        "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
+      },
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonWeightedGradientJets.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonWeightedGradientJets.lean",
+        "bytes": 7707,
+        "lines": 134,
+        "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+        "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+      }
+    ],
+    "targets": [
+      "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonWeightedGradientJets"
+    ],
+    "query_files": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/amplitude-queries-full.lean.txt",
+        "bytes": 660,
+        "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+        "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/hessian-queries-full.lean.txt",
+        "bytes": 692,
+        "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+        "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-full.lean.txt",
+        "bytes": 700,
+        "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+        "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+      }
+    ],
+    "axioms": [
+      "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+      "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+      "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+      "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+      "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
+    ],
+    "standard_axiom_allowlist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "requirements": [
+      "One exact immutable source view with all five overlays; original files remain archived unchanged.",
+      "Run the two target Lake builds and three public import/full-type/axiom files while all five overlays are present; no new worker or automation.",
+      "Preserve exact input identities, complete output, real argv and exits. An import failure is a failure and generates no accepted type/axiom event.",
+      "No silent source repair or rerun. Report any elaboration or provider error.",
+      "The existing service uses merged output and has not established strict warning-as-error, independent fresh package, actual package HEAD verification or whole-project build gates."
+    ],
+    "existing_claims_only": true,
+    "canonical_files_added": 0,
+    "accepted_public_constants_added": 0,
+    "Theorem1": "OPEN"
+  },
+  "owner_directive": {
+    "ref": "57ce27ce2b40ef4d51adcf59e0f68dbec0f2486d",
+    "git_blob": "a379b70d4b5cefbcee7ea04e62b68f9d581689dd",
+    "policy": "Existing registered nodes and actual integration; incremental Issue reads; use existing Issue2 native service."
+  },
+  "publication_policy": "Root retains every old file, writes owned paths only by actual expected_sha and force=false, and fully reads back the payload. Repeated 70-GET-per-role rituals are not a repository requirement and are not repeated.",
+  "status": "FIVE_REVISED_SOURCES_UNCOMPILED",
+  "actual_repaired_type": null,
+  "actual_repaired_axioms": null,
+  "actual_repaired_exit": null,
+  "additional_claims": 0,
+  "canonical_files_added": 0,
+  "accepted_public_constants_added": 0,
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "kind": "existing-five-node-native-repair-and-gradient-proof",
+  "prepared_parent": "3fe60ff48d99ee95dadc922c4f7a0d6340424bf1",
+  "archive": "verification/smoothed-comparison-weighted-gradient-candidate-01",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/README.md",
+      "bytes": 704,
+      "sha256": "287d42913949d5ad56d6e15429fd1186a8a7e0c1963666b397d1dc4bce5657b8",
+      "git_blob": "bb7e1f91c081e4a3f7f3c16dcd8b51abc0f1be92"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponse.lean.txt",
+      "bytes": 8667,
+      "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+      "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonHessianJets.lean.txt",
+      "bytes": 10075,
+      "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+      "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+      "bytes": 4575,
+      "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+      "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "bytes": 8154,
+      "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+      "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonWeightedGradientJets.lean.txt",
+      "bytes": 7707,
+      "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+      "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/amplitude-queries-full.lean.txt",
+      "bytes": 660,
+      "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+      "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/hessian-queries-full.lean.txt",
+      "bytes": 692,
+      "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+      "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-full.lean.txt",
+      "bytes": 700,
+      "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+      "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-original.lean.txt",
+      "bytes": 616,
+      "sha256": "12dc459b19b1402cd7a59f4bf21ad100294fb82f7284c5b0b3f947aaed975dac",
+      "git_blob": "5584a0a8fbbdd02b27a3ba59021fc3cd774bfecc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/evidence.json",
+      "bytes": 135171,
+      "sha256": "112b2990533463995c7332d0586b57dc3610aca1436d70714f88a5a27b15a043",
+      "git_blob": "4603ab981f9a3423e09be60a7beabbdc513168a7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/native-verification-plan.json",
+      "bytes": 5219,
+      "sha256": "e263ec6f80606c4bf255f5baea82ff9e09ca1e6b2e8aa443a7aaf3c230510bfc",
+      "git_blob": "1ef7db173c5f6875c2bd3ad153c1235a083df66b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/README.md",
+      "bytes": 26200,
+      "sha256": "4513e920f23c447928a95e1031286ea1f13277a092ae183398e5329f3ddae580",
+      "git_blob": "9abfc227d44ccbbd51273d72333fa5a14531be33"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+      "bytes": 110930,
+      "sha256": "6a9b7790ac06ec2b4eb3f522f0699f203c663fb0009372a0f7adc29777269b53",
+      "git_blob": "1e5c68848de8db4d3086959598d756f2e1b8abf5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+      "bytes": 76502,
+      "sha256": "ebc32d9b1f0f0269632726b762c1c93d39683a6c080c8e34dafddb98f187d6d7",
+      "git_blob": "20d7bd2a201bb1b549b303513a39af4b3313371a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/AUDIT.md",
+      "bytes": 150147,
+      "sha256": "f8e02bfcab4cf62f2a675af54d903694c96782bbeb6a83310b54d71e233c8236",
+      "git_blob": "84237c00e1aa0fc290bbaa5fd781bf02d6e4b225"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/REUSE.md",
+      "bytes": 114634,
+      "sha256": "ffb85c6e0b3ea32ff288cce7613e2fee6e2583382c21a1c5c5cfcf07437432d8",
+      "git_blob": "689dc47c62ebd5209bfe99a92365ba0b2dd12f0d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+      "bytes": 72125,
+      "sha256": "a5e4a71fec4df845f449932555b1f804a9dced257397114165596d33441c8840",
+      "git_blob": "1f34f51f029e3755d625f87c56769f66ad027ce3"
+    }
+  ],
+  "source_overlays": [
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponse.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+      "bytes": 8667,
+      "lines": 159,
+      "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+      "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+      "bytes": 10075,
+      "lines": 174,
+      "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+      "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean",
+      "bytes": 4575,
+      "lines": 104,
+      "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+      "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+      "bytes": 8154,
+      "lines": 143,
+      "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+      "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonWeightedGradientJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonWeightedGradientJets.lean",
+      "bytes": 7707,
+      "lines": 134,
+      "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+      "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+    }
+  ],
+  "query_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/amplitude-queries-full.lean.txt",
+      "bytes": 660,
+      "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+      "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/hessian-queries-full.lean.txt",
+      "bytes": 692,
+      "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+      "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-full.lean.txt",
+      "bytes": 700,
+      "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+      "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+    }
+  ],
+  "prior_actual_result": {
+    "request": 7475109539,
+    "reply": 7475392829,
+    "source_ref": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+    "evidence_ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+    "directory": "runs/20261207-074353-c7475109539/",
+    "receipt": {
+      "bytes": 6476,
+      "sha256": "e3dac87153f0971c5f99fcf743c1d9668a6daa5f4bd6287ed11efb34577b5d9d",
+      "git_blob": "8e474f41000a5b7774be94a75ed3a312a56bd9b7",
+      "ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+      "path": "runs/20261207-074353-c7475109539/receipt.json"
+    },
+    "full_log": {
+      "bytes": 122258,
+      "sha256": "c275dd1bc5de656643124ff7bea711fa6acdf9a43f20853fb419d8bd0f05009a",
+      "git_blob": "b2e03fdda1c168523abfd553cbc9373b5ad69b57",
+      "ref": "43e408b7379f6a4309637d0099933ed70ea8ecd0",
+      "path": "runs/20261207-074353-c7475109539/build.log"
+    },
+    "build_exit": 1,
+    "probe_exits": [
+      1,
+      1
+    ],
+    "requested_type_events": 0,
+    "requested_axiom_events": 0,
+    "observed_errors": [
+      "WPR1:69: inferred scalar does not elaborate to declared W.",
+      "HG1:100,101: nested continuous-linear-map SeminormedAddCommGroup search timed out at 20000 heartbeats.",
+      "HG1:113,129: dsimp made no progress."
+    ],
+    "scope": "WPR1.A and HG1.R were blocked by failed predecessors; HG1.RG was not in that request. Three actual commands ran; no separate axioms command is recorded. Empty source scan does not imply kernel acceptance."
+  },
+  "doc_appends": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/README.md",
+      "parent": {
+        "bytes": 25330,
+        "sha256": "22822b0de53ba30c5a892002e2c35b259a05018989860c73a1a17032c123cfc0",
+        "git_blob": "2987a8b86c1abbf6c330ec992e87a7c3f18b2eec"
+      },
+      "append": {
+        "bytes": 870,
+        "sha256": "339d30259bf5ee97f97ab49a988941650ad4156f2218b6785abf13000a0c4c7c",
+        "git_blob": "b7b4f6900eea76673179b415042539cac88e582e"
+      },
+      "result": {
+        "bytes": 26200,
+        "sha256": "4513e920f23c447928a95e1031286ea1f13277a092ae183398e5329f3ddae580",
+        "git_blob": "9abfc227d44ccbbd51273d72333fa5a14531be33"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+      "parent": {
+        "bytes": 109351,
+        "sha256": "a2af770f14d33c7bdbbc71134327f2f898fbf3e53538aadf104c345cbffc32d1",
+        "git_blob": "3889250ee0a55390c54f313e9a5047d072266dbe"
+      },
+      "append": {
+        "bytes": 1579,
+        "sha256": "bc2f2ee2a9c107667e43805a89b620b6154c9b527a4d0019cef9c2f2041ddbad",
+        "git_blob": "37529deca0f5299f2f9e37b37b3c605df67a101f"
+      },
+      "result": {
+        "bytes": 110930,
+        "sha256": "6a9b7790ac06ec2b4eb3f522f0699f203c663fb0009372a0f7adc29777269b53",
+        "git_blob": "1e5c68848de8db4d3086959598d756f2e1b8abf5"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+      "parent": {
+        "bytes": 75528,
+        "sha256": "ce70f8cc168768c3977121c869bf70c5451a3720d8c12166777664fa942ab46c",
+        "git_blob": "eb9f8a6e291ea522f09998b968feac3baea8af7f"
+      },
+      "append": {
+        "bytes": 974,
+        "sha256": "47bdea3544678cf34665da7207537f227e2d18cbdd85b8276825641f84e214f4",
+        "git_blob": "03dfb94e8b98fb4dd1bd4d9472d9df73c1a7815e"
+      },
+      "result": {
+        "bytes": 76502,
+        "sha256": "ebc32d9b1f0f0269632726b762c1c93d39683a6c080c8e34dafddb98f187d6d7",
+        "git_blob": "20d7bd2a201bb1b549b303513a39af4b3313371a"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/AUDIT.md",
+      "parent": {
+        "bytes": 148458,
+        "sha256": "415d09de306b388f31783317ad9cb976cb6e0a59f07e371d14caa1c684937db6",
+        "git_blob": "8487eb652b200874c9ebac9baf5ff0c95907343b"
+      },
+      "append": {
+        "bytes": 1689,
+        "sha256": "028b570297c6a317b2ffbe11b263cbd96f9d8285068be2d3e5d755cf67c06acb",
+        "git_blob": "baf7dd32ed2d87687fe2e93b90edd3fa3a9a3076"
+      },
+      "result": {
+        "bytes": 150147,
+        "sha256": "f8e02bfcab4cf62f2a675af54d903694c96782bbeb6a83310b54d71e233c8236",
+        "git_blob": "84237c00e1aa0fc290bbaa5fd781bf02d6e4b225"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/REUSE.md",
+      "parent": {
+        "bytes": 113470,
+        "sha256": "1f0a3f3da976af0bcefb0767669675860c4d8e41a6169383fa1f88fa8bf9349e",
+        "git_blob": "4392633784748289fe750286a2fabb60add51230"
+      },
+      "append": {
+        "bytes": 1164,
+        "sha256": "6a8d2253844712edbe9336c5985a9da876c142f7531d466be38440bf154bb79f",
+        "git_blob": "4c2e8f3019dca074937a00c0548428a4269441d6"
+      },
+      "result": {
+        "bytes": 114634,
+        "sha256": "ffb85c6e0b3ea32ff288cce7613e2fee6e2583382c21a1c5c5cfcf07437432d8",
+        "git_blob": "689dc47c62ebd5209bfe99a92365ba0b2dd12f0d"
+      }
+    }
+  ],
+  "DAG": {
+    "changed_nodes": [
+      "T3.09.WPR1",
+      "T3.09.HG1",
+      "T3.09.WPR1.A",
+      "T3.09.HG1.R",
+      "T3.09.HG1.RG"
+    ],
+    "node_count": 27,
+    "unchanged_nodes": 22,
+    "reverse_restores_parent": true,
+    "old": {
+      "bytes": 65807,
+      "sha256": "515cc7902868531fb7a32411df43d210e018bf8ba59f453029cf3218afcbcec0",
+      "git_blob": "c0f49c5154fdbd0f3b8e553dae924f7d0a09f2e0"
+    },
+    "new": {
+      "bytes": 72125,
+      "sha256": "a5e4a71fec4df845f449932555b1f804a9dced257397114165596d33441c8840",
+      "git_blob": "1f34f51f029e3755d625f87c56769f66ad027ce3"
+    }
+  },
+  "preserved_root_owner_directive": true,
+  "new_claims": 0,
+  "canonical_files_added": 0,
+  "accepted_constants_added": 0,
+  "actual_repaired_run": "NOT_RUN",
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_SUBMITTED",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "immutable_ref": "TO_BE_SET_TO_ACTUAL_NONFORCE_MAIN_PUBLICATION",
+  "service_issue": 2,
+  "previous_request": 7475109539,
+  "previous_result": 7475392829,
+  "toolchain": {
+    "lean": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "overlays": [
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponse.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+      "bytes": 8667,
+      "lines": 159,
+      "sha256": "c750797650e6d39e368e541667bc1c7158d5657852cc21a3b1e4f7d2c2ba04d3",
+      "git_blob": "6ed683822662ef136f61fe7f452695e1b07195a1"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+      "bytes": 10075,
+      "lines": 174,
+      "sha256": "803ca4f94503eb15514240b543e98631b2ca5d7a1eaadf7e32f1ec4d7a35b729",
+      "git_blob": "17b763d9adf21baea22fc95a7354062c7ae50abf"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean",
+      "bytes": 4575,
+      "lines": 104,
+      "sha256": "c8f2be48862fefac5f11ca8c9f580a20840b9b5c49c191cc121564587b41d411",
+      "git_blob": "7b9676204eecafd8fc47d46a8c78cf347e93c1d9"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+      "bytes": 8154,
+      "lines": 143,
+      "sha256": "1469bab1e2313656155090a471040e7a36122c4f1c30f9f126ee64cbf931d7dd",
+      "git_blob": "7494f653b55050ac4394ccf5805447313635ee24"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/SmoothedComparisonWeightedGradientJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonWeightedGradientJets.lean",
+      "bytes": 7707,
+      "lines": 134,
+      "sha256": "c03c5dfca493a9e6c5d79bc3852f3508d727b5d726c4bbe5660c1ae11e6649dd",
+      "git_blob": "3339e917b63748cf3567378decf05b71e81b0ac1"
+    }
+  ],
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude",
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonWeightedGradientJets"
+  ],
+  "query_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/amplitude-queries-full.lean.txt",
+      "bytes": 660,
+      "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+      "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/hessian-queries-full.lean.txt",
+      "bytes": 692,
+      "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+      "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-candidate-01/queries-full.lean.txt",
+      "bytes": 700,
+      "sha256": "150c32df547fb0c0e7d1ef5b78222964b18a3f2b3fe193b235cd469f89985d12",
+      "git_blob": "1dd3791f3277ba3bd17722b20bccd22d6c6fa6d0"
+    }
+  ],
+  "axioms": [
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
+  ],
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "requirements": [
+    "One exact immutable source view with all five overlays; original files remain archived unchanged.",
+    "Run the two target Lake builds and three public import/full-type/axiom files while all five overlays are present; no new worker or automation.",
+    "Preserve exact input identities, complete output, real argv and exits. An import failure is a failure and generates no accepted type/axiom event.",
+    "No silent source repair or rerun. Report any elaboration or provider error.",
+    "The existing service uses merged output and has not established strict warning-as-error, independent fresh package, actual package HEAD verification or whole-project build gates."
+  ],
+  "existing_claims_only": true,
+  "canonical_files_added": 0,
+  "accepted_public_constants_added": 0,
+  "Theorem1": "OPEN"
+}
