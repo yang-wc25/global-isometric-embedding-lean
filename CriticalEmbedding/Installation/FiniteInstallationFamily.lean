@@ -9905,7 +9905,8 @@ theorem exists_preterminal_extra_carried_columns (J : ℕ) (φ : Fin m → Xₑ 
       (fun i => st.read (cols.weak i) x) ((s:ℝ)⁻¹*data.pulsePhase x) oldSp weakMem
     exact pulseRotation_mem N₀ _ _ _ oldSp (N₀.smul_mem _ acc) (carriedOrd.2.2 x (sub hx))
   have nextEq : post=pulseStep (n:=n) data cols st s (L*(s:ℝ)) := by
-    simpa only [realize,if_pos (Nat.le_refl m)] using
+    simpa only [post, st, realize, ite_eq_right (Nat.not_succ_le_self m),
+      ite_eq_left (Nat.le_refl m)] using
       (realize_pulse (n:=n) data cols F r (fun i => L*(r i:ℝ)) s (L*(s:ℝ)))
   have readPost : post.read (v idx) = fun x =>
       actualPolarOperator (firstJetNormal (fderiv ℝ post.F x)).starProjection
