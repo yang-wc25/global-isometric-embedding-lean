@@ -106,6 +106,39 @@ theorem isOpen_surjective_angular_normal (D : P →L[ℝ] (V →L[ℝ] W)) :
   rw [heq]
   exact CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage hc
 
+/-- The decomposition is invariant under a general change of target
+coordinates; its operator expression avoids choosing cokernel frames. -/
+theorem angular_normal_surjective_iff_decomposition (B : V →L[ℝ] W)
+    (D : P →L[ℝ] (V →L[ℝ] W)) :
+    Function.Surjective ((rankQNormalBlock B).comp D) ↔
+      ∀ F : V →L[ℝ] W, ∃ p : P, ∃ U : W →L[ℝ] W, ∃ A : V →L[ℝ] V,
+        D p + U.comp B + B.comp A = F := by
+  rw [normal_surjective_iff_orbitPacket]
+  constructor
+  · intro h F
+    obtain ⟨⟨p,U,A⟩,hp⟩ := h F
+    exact ⟨p,U,A,hp⟩
+  · intro h F
+    obtain ⟨p,U,A,hp⟩ := h F
+    exact ⟨(p,U,A),hp⟩
+
+/-- The operator and its entire angular derivative family may vary
+simultaneously, including across changes of kernel dimension. -/
+theorem isOpen_surjective_angular_normal_pair :
+    IsOpen {z : (V →L[ℝ] W) × (P →L[ℝ] (V →L[ℝ] W)) |
+      Function.Surjective ((rankQNormalBlock z.1).comp z.2)} := by
+  have hc : Continuous (fun z : (V →L[ℝ] W) × (P →L[ℝ] (V →L[ℝ] W)) =>
+      orbitPacket z.1 z.2) :=
+    ((continuous_snd.clm_comp continuous_const).add
+      (((ContinuousLinearMap.compL ℝ V W W).flip.continuous.comp continuous_fst).clm_comp continuous_const)).add
+      (((ContinuousLinearMap.compL ℝ V V W).continuous.comp continuous_fst).clm_comp continuous_const)
+  have hset : {z : (V →L[ℝ] W) × (P →L[ℝ] (V →L[ℝ] W)) |
+      Function.Surjective ((rankQNormalBlock z.1).comp z.2)} =
+      (fun z => orbitPacket z.1 z.2) ⁻¹' {F | Function.Surjective F} :=
+    Set.ext fun z => normal_surjective_iff_orbitPacket z.1 z.2
+  rw [hset]
+  exact CriticalEmbedding.Stress.isOpen_surjective_finite_target.preimage hc
+
 variable {X S E : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]

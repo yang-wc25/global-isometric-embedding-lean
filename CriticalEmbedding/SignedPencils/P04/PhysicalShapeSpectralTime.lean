@@ -28,7 +28,8 @@ variable {V S N P ι κ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Fin
 the open phase conditions throughout a compact time bracket. -/
 def FullShapeSpectralWindow (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (e : Basis ι ℝ V) (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (u : StrongDual ℝ V)
-    (D : P →L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (b : Fin 2 → StrongDual ℝ V) (δ : ℝ) : Prop :=
+    (D : P →L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (b : Fin 2 → StrongDual ℝ V) (δ : ℝ)
+    (guard : Set (StrongDual ℝ V) := Set.univ) : Prop :=
   let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
   let Y := (J × ℝ) × ℝ
   ∃ p : Y → P, ∃ r : Y → Fin 2 → StrongDual ℝ V, ∃ Q : Y → Fin 2 → S,
@@ -60,7 +61,11 @@ def FullShapeSpectralWindow (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S �
         HasDerivAt (physicalCompatibilityCurve (U z) (T z)) d 0 ∧ d ≠ 0 ∧
         ContDiffAt ℝ ∞ H z ∧ (H z).transpose = H z ∧ H z * U z = T z ∧
         (phaseImaginaryWeight (H z)).PosDef ∧ (phaseRowGram (U z) (T z)).PosDef ∧
-        ContDiffAt ℝ ∞ ratio z ∧ μ < deriv (fun t => ratio (y,t)) t) ∧
+        ContDiffAt ℝ ∞ ratio z ∧ μ < deriv (fun t => ratio (y,t)) t ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j jet.1 (ξ z))).comp
+          ((mixedStressRieszPencil j jet.1).comp D)) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j jet.1 (ξ z))).comp
+          (mixedStressRieszPencil j jet.1)) ∧ ξ z ∈ guard) ∧
       τ y ∈ Ioo L R ∧ ratio (y,τ y) = quadraticSurd q ∧
       (∀ t ∈ Icc L R, ratio (y,t) = quadraticSurd q ↔ t = τ y) ∧
       (∀ t ∈ Icc L R, |t-τ y| ≤ |ratio (y,t)-quadraticSurd q| / μ) ∧
@@ -70,7 +75,7 @@ def FullShapeSpectralWindow (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S �
 
 /-- The crossing on the complete reference jet generates the joint spectral
 branch under changes of both entries of that jet. -/
-theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquare V)
+theorem exists_full_shape_spectral_time_of_crossing_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
     (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
@@ -87,8 +92,8 @@ theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] Symmetric
       0 < physicalRealForm X F a a ∧ 0 < physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀ = 0 ∧
         ∀ t : ℝ, physicalCompatibilityRealForm X F a (c₀ + t • c₁) = 0 ∧
           physicalCompatibilityImagForm X F a (c₀ + t • c₁) = 0 ∧ physicalImagForm X F a (c₀ + t • c₁) = t)
-    {δ : ℝ} (hδ : 0 < δ) :
-    FullShapeSpectralWindow j metric e C₀ d₀ u D σ sign (fun i => (b i : StrongDual ℝ V)) δ := by
+    {δ : ℝ} (hδ : 0 < δ) (guard : Set (StrongDual ℝ V)) (hguard : guard ∈ 𝓝 u) :
+    FullShapeSpectralWindow j metric e C₀ d₀ u D σ sign (fun i => (b i : StrongDual ℝ V)) δ guard := by
   classical
   let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
   let Y := (J × ℝ) × ℝ
@@ -129,7 +134,11 @@ theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] Symmetric
   have hf (z : Y) (ν : Fin 2) : F z (b' ν) = (tab z ν).2 :=
     (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
   have hg := (hcut.continuous.continuousAt (x := (o,0))).tendsto.eventually hgeom
-  obtain ⟨E,hE,hball⟩ := Metric.mem_nhds_iff.mp hg
+  have hguard' : ∀ᶠ z in 𝓝 (o,0), ξ z ∈ guard := by
+    have hcont := (hg.self_of_nhds.2.1.comp (o,0) hcut.contDiffAt).continuousAt
+    have hbase : ξ (o,0) = u := (hcenter 0).1
+    exact hcont.eventually (hbase.symm ▸ hguard)
+  obtain ⟨E,hE,hball⟩ := Metric.mem_nhds_iff.mp (hg.and hguard')
   have htab (ν : Fin 2) := hg.mono fun z hz => fullShapeJetTable_smooth j metric hm e
     (fun z : Y => z.1.1.1) (fun z : Y => z.1.1.2) ξ (fun z => r (cut z) ν) (Q ∘ cut) z hz.1
     ((contDiff_fst.comp contDiff_fst).comp contDiff_fst).contDiffAt
@@ -217,17 +226,17 @@ theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] Symmetric
       simpa only [Metric.mem_ball,Prod.dist_eq,Real.dist_eq,sub_zero,abs_of_pos htpos] using
         max_lt (hyd.trans_lt hrE) htE
     exact hball hz
-  obtain ⟨hsur,_,_,_,hgraph,hstress,_,_,_,_⟩ := hgeo L (left_mem_Icc.mpr hLR.le)
+  obtain ⟨hsur,_,_,_,hgraph,hstress,_,_,_,_⟩ := (hgeo L (left_mem_Icc.mpr hLR.le)).1
   refine ⟨hsur,hgraph,hstress,htsmooth,hyl,hyr,?_,hyτ,hhit,fun t ht => huniq t (hsub ht),
     fun t ht => hinv t (hsub ht),fun n m => (hdiv n m).1,?_⟩
   · intro t ht
-    obtain ⟨_,hξ,hr,hQ,_,_,hsign,hrightK,hleftK,hcor⟩ := hgeo t ht
+    obtain ⟨_,hξ,hr,hQ,_,_,hsign,hrightK,hleftK,hcor,hrestricted,hfull⟩ := (hgeo t ht).1
     obtain ⟨hd,hsr,hg,hgsize,_,_,hΩ,hH,hHt,hX,hpos,_,hG,_⟩ := (hpoint t (hsub ht)).1
     obtain ⟨hroot,hrootne⟩ := simple_root_at_recentered_columns (U (y,t)) (T (y,t)) hΩ
       (hrect hyW (hinside t ht))
     exact ⟨hξ.comp (y,t) hcut.contDiffAt,fun i => (hr i).comp (y,t) hcut.contDiffAt,
       fun i => (hQ i).comp (y,t) hcut.contDiffAt,hcor hs.ne',hsign,hrightK,hleftK,
-      hg,hgsize,hΩ,hroot,hrootne,hH,hHt,hX,hpos,hG,hsr,hd⟩
+      hg,hgsize,hΩ,hroot,hrootne,hH,hHt,hX,hpos,hG,hsr,hd,hrestricted,hfull,(hgeo t ht).2⟩
   · let z := (y,τ y)
     obtain ⟨_,_,_,_,_,_,_,_,hsym,hXF,hpos,_,hT,hG,_⟩ := (hpoint (τ y) (hsub ⟨hyτ.1.le,hyτ.2.le⟩)).1
     have hzG : (twoColumnGram (Z z)).PosDef := hG.symm ▸ hT
@@ -239,8 +248,68 @@ theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] Symmetric
     intro n m hm g₁ g₂ hd
     exact (whitened_gaussian_curl_solution (Z z) hzG hirr n m hm g₁ g₂ hd).2
 
+/-- The unrestricted angular neighborhood specialization. -/
+theorem exists_full_shape_spectral_time_of_crossing (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (hsign : 0 < sign * mixedStressPencil j C₀ u u σ)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ u).ker) (hb : LinearIndependent ℝ b)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C₀ u).rangeᗮ) (a c₀ c₁ : κ → ℝ)
+    (hcross :
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let ref := fun ν => materialShapeTables j metric C₀ d₀ e u (b ν) (fun k => (target.coord k).toContinuousLinearMap.comp red)
+      let X := columnsOfRealImag (ref 0).1 (ref 1).1
+      let F := columnsOfRealImag (ref 0).2 (ref 1).2
+      0 < physicalRealForm X F a a ∧ 0 < physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀ = 0 ∧
+        ∀ t : ℝ, physicalCompatibilityRealForm X F a (c₀ + t • c₁) = 0 ∧
+          physicalCompatibilityImagForm X F a (c₀ + t • c₁) = 0 ∧ physicalImagForm X F a (c₀ + t • c₁) = t)
+    {δ : ℝ} (hδ : 0 < δ) :
+    FullShapeSpectralWindow j metric e C₀ d₀ u D σ sign (fun i => (b i : StrongDual ℝ V)) δ := by
+  exact exists_full_shape_spectral_time_of_crossing_in j metric hm e C₀ d₀ hC hdim u D σ sign hsign hn
+    b hb target a c₀ c₁ hcross hδ Set.univ Filter.univ_mem
+
 /-- Elect the reference crossing from its rank-nine minor and three actual
 independent readings, then use the single full-jet spectral continuation. -/
+theorem exists_full_shape_spectral_time_of_rank_and_readings_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (u : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
+    (σ : C₀.ker) (sign : ℝ) (hsign : 0 < sign * mixedStressPencil j C₀ u u σ)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ u)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (b₁ b₂ : (mixedStressRieszPencil j C₀ u).ker) (target : Basis κ ℝ (mixedStressRieszPencil j C₀ u).rangeᗮ)
+    (hgood :
+      let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C₀ d₀ e u b₁ row
+      let B := materialShapeTables j metric C₀ d₀ e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
+        ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h))
+    {δ : ℝ} (hδ : 0 < δ) (guard : Set (StrongDual ℝ V)) (hguard : guard ∈ 𝓝 u) :
+    ∃ d : (mixedStressRieszPencil j C₀ u).ker, (d = b₂ ∨ d = -b₂) ∧
+      FullShapeSpectralWindow j metric e C₀ d₀ u D σ sign ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] δ guard := by
+  let K := (mixedStressRieszPencil j C₀ u).ker
+  let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
+  let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+  let A := (materialShapeTableMap j metric C₀ d₀ e u row).comp K.subtype
+  let X := (LinearMap.fst ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
+  let F := (LinearMap.snd ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
+  obtain ⟨d,hd,hpair,a,c₀,c₁,_,ha,hc,hac,hread⟩ :=
+    exists_physical_right_crossing_certificate X F b₁ b₂ hgood.1 hgood.2
+  have hp : (fun ν => (![b₁,d] ν : StrongDual ℝ V)) = ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] := by
+    funext ν
+    fin_cases ν <;> rfl
+  refine ⟨d,hd,?_⟩
+  rw [← hp]
+  exact exists_full_shape_spectral_time_of_crossing_in j metric hm e C₀ d₀ hC hdim u D σ sign hsign hn
+    ![b₁,d] hpair target a c₀ c₁ ⟨ha,hc,hac,hread⟩ hδ guard hguard
+
+/-- The unrestricted form of the elected window. -/
 theorem exists_full_shape_spectral_time_of_rank_and_readings (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
@@ -261,21 +330,8 @@ theorem exists_full_shape_spectral_time_of_rank_and_readings (j : S ≃ₗ[ℝ] 
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ d : (mixedStressRieszPencil j C₀ u).ker, (d = b₂ ∨ d = -b₂) ∧
       FullShapeSpectralWindow j metric e C₀ d₀ u D σ sign ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] δ := by
-  let K := (mixedStressRieszPencil j C₀ u).ker
-  let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
-  let row := fun k => (target.coord k).toContinuousLinearMap.comp red
-  let A := (materialShapeTableMap j metric C₀ d₀ e u row).comp K.subtype
-  let X := (LinearMap.fst ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  let F := (LinearMap.snd ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  obtain ⟨d,hd,hpair,a,c₀,c₁,_,ha,hc,hac,hread⟩ :=
-    exists_physical_right_crossing_certificate X F b₁ b₂ hgood.1 hgood.2
-  have hp : (fun ν => (![b₁,d] ν : StrongDual ℝ V)) = ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] := by
-    funext ν
-    fin_cases ν <;> rfl
-  refine ⟨d,hd,?_⟩
-  rw [← hp]
-  exact exists_full_shape_spectral_time_of_crossing j metric hm e C₀ d₀ hC hdim u D σ sign hsign hn
-    ![b₁,d] hpair target a c₀ c₁ ⟨ha,hc,hac,hread⟩ hδ
+  exact exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e C₀ d₀ hC hdim u D σ sign hsign hn
+    b₁ b₂ target hgood hδ Set.univ Filter.univ_mem
 
 end CriticalEmbedding.SignedPencils.P04
 

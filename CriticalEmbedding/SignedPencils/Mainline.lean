@@ -10,6 +10,8 @@ import CriticalEmbedding.SignedPencils.P03.IntrinsicCubicRank
 import CriticalEmbedding.SignedPencils.P03.WeakRankOpenElection
 import CriticalEmbedding.SignedPencils.P03.CubicBadSheetElection
 import CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen
+import CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance
+import CriticalEmbedding.SignedPencils.P03.CubicWitnessCodimension
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase

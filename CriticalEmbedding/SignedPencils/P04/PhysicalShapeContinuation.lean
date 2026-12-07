@@ -62,7 +62,7 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
     rw [hid] at hd
     simpa only [K,pair,hbase,ContinuousLinearMap.comp_apply] using hd
   have hinr : HasFDerivAt (fun v : V₀ => (y₀,v)) (ContinuousLinearMap.inr ℝ Y V₀) 0 :=
-    (hasFDerivAt_const (0:V₀) y₀).prodMk (hasFDerivAt_id 0)
+    (hasFDerivAt_const y₀ (0:V₀)).prodMk (hasFDerivAt_id 0)
   have hiv : (fderiv ℝ K ((y₀,0):Y × V₀) ∘L ContinuousLinearMap.inr ℝ Y V₀).IsInvertible := by
     have hd := (hK.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.comp 0 hinr
     rw [hd.unique hvert]

@@ -1,4 +1,4 @@
-import CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation
+import CriticalEmbedding.SignedPencils.P04.MovingAngularTransversality
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase
 
 /-! # A single Schur section for the physical full-shape and opening parameters
@@ -41,7 +41,7 @@ private theorem exists_joint_target_section {Y P A : Type*}
     have h := hvR.comp 0 (R.hasFDerivAt (x := 0))
     simpa only [F,wr,center,sub_zero,hR,Function.comp_def] using h
   have hi : HasFDerivAt (fun x : A => (center,x)) (ContinuousLinearMap.inr ℝ (Y × A) A) 0 :=
-    (hasFDerivAt_const (0:A) center).prodMk (hasFDerivAt_id 0)
+    (hasFDerivAt_const center (0:A)).prodMk (hasFDerivAt_id 0)
   have hinv : (fderiv ℝ F (center,0) ∘L ContinuousLinearMap.inr ℝ (Y × A) A).IsInvertible := by
     have h := (hF.self_of_nhds.differentiableAt (by simp)).hasFDerivAt.comp 0 hi
     rw [h.unique hvertical]
@@ -132,7 +132,11 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
         0 < sign * mixedStressCovector j (ξ z) (ξ z) (rankQKernelGraph C₀ z.1.1 σ) ∧
         (∀ i, mixedStressPencil j z.1.1 (ξ z) (r z i) = 0) ∧
         (∀ i, Q z i ∈ z.1.1.ker ∧ ∀ β, mixedStressCovector j (ξ z) β (Q z i) = 0) ∧
-        (z.1.2 ≠ 0 → finrank ℝ (mixedStressPencil j z.1.1 (ξ z)).ker = 2) := by
+        (z.1.2 ≠ 0 → finrank ℝ (mixedStressPencil j z.1.1 (ξ z)).ker = 2) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j z.1.1 (ξ z))).comp
+          ((mixedStressRieszPencil j z.1.1).comp D)) ∧
+        Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j z.1.1 (ξ z))).comp
+          (mixedStressRieszPencil j z.1.1)) := by
   classical
   let J := ((S →L[ℝ] N) × ℝ) × ℝ
   let o : J := ((C₀,0),0)
@@ -190,6 +194,9 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
     have hξ : ContDiffAt ℝ ∞ ξ z := contDiffAt_const.add (D.contDiffAt.comp z (h.1.comp z hw.contDiffAt))
     exact ⟨hξ,(shapeTrivializedPencil_smooth j C₀ (C z) hz _).comp z (hCs.contDiffAt.prodMk hξ),
       ((schur_graphs_smooth_at_pivot C₀ (C z) hz).1.comp z hCs.contDiffAt).clm_apply contDiffAt_const⟩
+  have hanglim : Tendsto (fun z : J => (C z,ξ z)) (𝓝 o) (𝓝 (C₀,u)) := by
+    simpa only [o,C,hξ₀] using (hCs.continuous.continuousAt.prodMk hs.self_of_nhds.1.continuousAt).tendsto
+  have hang := hanglim.eventually (eventually_actual_shape_angular_transverse j C₀ hC u D hn)
   have hAlim : Tendsto A (𝓝 o) (𝓝 B) := by
     simpa only [o,hA₀] using hs.self_of_nhds.2.1.continuousAt.tendsto
   have hpiv := (((rankQBlockA_contDiff B).continuous.continuousAt (x := B)).tendsto.comp hAlim).eventually
@@ -207,7 +214,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
         ((target.dualBasis.equivFun.symm a).toContinuousLinearMap.comp B.rangeᗮ.orthogonalProjectionOnto)) =
         (e a : C₀.ker) := by rw [← materialStressCoordinates_as_row]; simp [e]
     fin_cases i <;> simp [Q,q,C,hA₀,v,he,e,map_add,map_smul]
-  · filter_upwards [hs,hp,hshape,hpiv,htime,hsg,hsurj] with z hs hp hshape hpi hK hsg honto
+  · filter_upwards [hs,hp,hshape,hpiv,htime,hsg,hsurj,hang] with z hs hp hshape hpi hK hsg honto hang
     have hSch : rankQSchur B (A z) = z.1.2 • Z z.2 := hp.2
     have hk := shapeTrivializedPencil_ker j C₀ (C z) hC hshape (ξ z)
     have him := shape_kernel_graph_range C₀ (C z) hC hshape
@@ -218,7 +225,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
     have hqr (i : Fin 2) := schur_lifted_pair_smooth B A (fun z => v z i) (fun _ => b i) z
       hs.2.1 (hv i).contDiffAt contDiffAt_const hpi
     refine ⟨honto,hs.1,fun i => (hqr i).1,fun i => ((schur_graphs_smooth_at_pivot C₀ (C z) hshape).1.comp
-      z hCs.contDiffAt).clm_apply (hqr i).2,him,him ▸ ⟨σ,rfl⟩,hsg,?_,?_,?_⟩
+      z hCs.contDiffAt).clm_apply (hqr i).2,him,him ▸ ⟨σ,rfl⟩,hsg,?_,?_,?_,hang⟩
     · intro i
       change r z i ∈ (mixedStressPencil j (C z) (ξ z)).ker
       rw [← hk]
