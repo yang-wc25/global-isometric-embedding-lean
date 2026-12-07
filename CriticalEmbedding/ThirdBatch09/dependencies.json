@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 now implements ten exports including the same-table affine degree-zero identity and its source prices. Its earlier six-export native run failed in six existing upstream modules before MTJ1 compilation or any named query; the expanded source is unverified. The finite-test geometry interface is frozen for the next proof segment. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 now implements eleven exports, including actual finite coefficient tests that purchase the original affine degree-zero geometry before later tensors and widths. Its earlier native run failed in upstream modules before MTJ1 compilation or queries; the expanded source remains unverified. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2877,7 +2877,8 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
         "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
         "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
-        "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response"
+        "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2890,7 +2891,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "ten canonical exports implemented; first six-export native run blocked by upstream targets, expanded source not yet compiled",
+      "status": "eleven canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2912,8 +2913,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 18833,
-        "lines": 372,
+        "chars": 26843,
+        "lines": 537,
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
@@ -2971,7 +2972,7 @@
         "interface_freeze_commit": "1fe8d1c1f7212acba3ac8a724ba88c222970a6d6"
       },
       "finite_test_geometry_extension": {
-        "status": "phase-one public interface frozen before implementation; same MTJ1 module and original native measure",
+        "status": "implemented in the same canonical module; native verification pending after existing upstream blockers",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
         "inputs": "Same G : SpatialGaussianFamily A I and pol; any finite basis b of StrongDual Real S. For every actual label a, G.Coefficients a of t0(z)=(A z).selected 0 1 0. For every b j and label a, G.Coefficients a of tj(z)=(A z).selected 1 0 (b j). These are original raw coefficient data, independent of T and C.",
         "conclusion": "For every N, there exist nonnegative C0 and CU before any positive v<=1, with ForcingJet N v D.domain D.domain prices C0/CU for the original zeroMeanOffset/zeroMeanResponse. Hence both prices precede arbitrary future T and C.",
@@ -2985,7 +2986,8 @@
         "limits": "The selected parameter 1 in basis tests only removes the broad offset; the material operator always uses Taylor degree zero. No arbitrary global tensor with constant readout is assumed, and no input is claimed to be history stage one. G, original angular laws and native volume remain unchanged. Constants may depend on G and the finite original coefficient data; uniformity across later physical G-families remains a separate genuine obligation.",
         "no_new_node": true,
         "no_new_path": true,
-        "interface_freeze_commit": "09d97c0191978a2e4aea0a65be01cc90b9a2555f"
+        "interface_freeze_commit": "09d97c0191978a2e4aea0a65be01cc90b9a2555f",
+        "explicit_pol": "Both private native-integral and leading-price helpers explicitly bind the same G and pol; pol is not inferred from a conclusion omitting it."
       }
     }
   ],
@@ -3153,7 +3155,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "ten canonical exports implemented; first six-export native run blocked by upstream targets, expanded source not yet compiled",
+      "status": "eleven canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

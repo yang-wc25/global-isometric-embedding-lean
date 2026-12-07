@@ -634,3 +634,36 @@ The finite-test geometry interface was separately frozen in
 Its proof is continuing through the original native-volume zero moment,
 finite leading field and fixed-basis reconstruction, inside the same
 MTJ1 scope.
+
+
+## Canonical finite-test geometry purchase
+
+After the fifth-interface freeze in `09d97c0191978a2e4aea0a65be01cc90b9a2555f`,
+the complete finite-test proof was added to the same canonical module.
+There are now eleven public exports in 537 lines. The single-label
+zero moment is exactly the original intensity times the original angular
+column, by the material source's actual native integral and zero coefficient.
+The original label equivalence reindexes its finite sum. Existing all-order
+integral rows supply smoothness; the fixed observation order supplies the
+actual price. Explicit G/pol arguments keep the EnergyAgreement used by
+these constructions present even when the helper's result does not mention it.
+
+The offset purchase is independent of every later target. Fixed basis
+purchases give leading columns; subtracting each constant basis vector once
+and using its continuous coordinate functional reconstructs the original
+response. Its fee is the finite sum of coordinate norms times the purchased
+column fee plus that basis-vector norm. It remains valid in dimension zero
+and for all later positive widths at most one. Every integral uses the same
+G, pol, original angular laws and native volume. No global tensor with a
+prescribed constant stress readout is assumed.
+
+This entire extended source remains unverified by Lean. The four B-side
+upstream sources were still unchanged in `8d5ae4b6`; exact repairs and the
+request for a nonoverlapping repair delegation are recorded in
+[7489432577](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7489432577).
+A's two Hardy repairs have been published by their original owner. No
+accepted older node is rerun or assigned these new claims. The new material
+coefficient inputs still require real same-window smooth density identities;
+prepaid uniformity across a later varying G-family is not a consequence of
+this fixed-family theorem. Work continues on those actual producers and
+upstream compilation.

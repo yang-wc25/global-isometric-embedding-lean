@@ -368,4 +368,169 @@ theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
 
 end AffineZeroDifferencePrice
 
+
+section FiniteTestGeometry
+
+variable {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [MeasurableSpace P] [BorelSpace P]
+local notation "X" => E n
+local notation "V" => E (criticalDim n)
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Pos" => {r : ℝ // 0 < r}
+local notation "IM" => 𝓘(ℝ, X)
+variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
+  {D : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+
+namespace SpatialGaussianFamily
+
+private theorem nativeReading_zero_integral
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (t : MeanIntensityField A) (x : X) (hx : x ∈ D.domain) :
+    (∫ y, G.nativeReading pol a t 0 0 y x ∂volume) =
+      t ⟨x,hx⟩ (G.labels ⟨x,hx⟩ a).1 (G.labels ⟨x,hx⟩ a).2 •
+        ((A ⟨x,hx⟩).menu (G.labels ⟨x,hx⟩ a).1).column (G.labels ⟨x,hx⟩ a).2 := by
+  let z : D.domain := ⟨x,hx⟩
+  let L := (G.mother pol a).atNativeCenter x
+  have measure : L.nativeMeasure = (volume : Measure X) := rfl
+  have centerSite : L.site L.center = some ⟨z, (G.labels z a).1, (G.labels z a).2⟩ := by
+    change spatialMaterialName G.labels a z.1 = some ⟨z, (G.labels z a).1, (G.labels z a).2⟩
+    exact spatialMaterialName_center G.labels z a
+  calc
+    (∫ y, G.nativeReading pol a t 0 0 y x ∂volume) = L.toTaylor.moment t 0 0 := by
+      change (∫ y, L.nativeTerm t 0 0 y ∂volume) = _
+      simpa only [measure] using (L.moment_eq_integral t 0 0).symm
+    _ = L.toTaylor.coefficient t 0 :=
+      (L.toTaylor.moment_zero t 0).trans (L.toTaylor.coefficient_zero t).symm
+    _ = _ := L.zero_coefficient t z (G.labels z a).1 (G.labels z a).2 centerSite
+
+private theorem exists_zero_leading_forcingJet
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (t : MeanIntensityField A) (data : ∀ a : I, G.Coefficients a t) (N : ℕ)
+    (f : X → StrongDual ℝ S)
+    (same : ∀ x (hx : x ∈ D.domain), f x = (A ⟨x,hx⟩).leading (t ⟨x,hx⟩)) :
+    ∃ fee ≥ 0, ∀ v : Pos, (v : ℝ) ≤ 1 → ForcingJet N v D.domain D.domain f fee := by
+  classical
+  let integrand (a : I) := G.nativeReading pol a t 0 0
+  let atom (a : I) (x : X) : StrongDual ℝ S := ∫ y, integrand a y x ∂volume
+  have buy (a : I) (m : ℕ) :
+      ∃ c ≥ 0, ∀ v : Pos, (v : ℝ) ≤ 1 →
+        ∃ rows : MaterialIntegralRows m v D.domain volume (integrand a), rows.price = c :=
+    G.exists_nativeReading_rows pol a t (data a) 0 0 m
+  have regular (a : I) : ContDiffOn ℝ ∞ (atom a) D.domain := by
+    change ContDiffOn ℝ ∞ (fun x ↦ ∫ y, integrand a y x ∂volume) D.domain
+    apply materialIntegral_smooth D.openDomain
+    intro m
+    obtain ⟨_, _, pay⟩ := buy a m
+    obtain ⟨rows, _⟩ := pay ⟨1,one_pos⟩ le_rfl
+    exact ⟨rows⟩
+  have named : EqOn f (fun x ↦ ∑ a : I, atom a x) D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    let term (u : (i : Fin (A z).count) × Fin ((A z).menu i).count) : StrongDual ℝ S :=
+      t z u.1 u.2 • ((A z).menu u.1).column u.2
+    calc
+      f x = (A z).leading (t z) := same x hx
+      _ = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a : I, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        exact (G.nativeReading_zero_integral pol a t x hx).symm
+  choose fee nonneg pay using fun a : I ↦ buy a N
+  refine ⟨∑ a, fee a, Finset.sum_nonneg (fun a _ ↦ nonneg a), ?_⟩
+  intro v hv
+  have each (a : I) : ForcingJet N v D.domain D.domain (atom a) (fee a) := by
+    obtain ⟨rows, cost⟩ := pay a v hv
+    rw [← cost]
+    exact ⟨regular a, (regular a).of_le (by simp), rows.weighted.1, rows.weighted.2⟩
+  exact ForcingJet.congr D.openDomain Set.Subset.rfl
+    (ForcingJet.sum D.openDomain Set.Subset.rfl Finset.univ atom fee (fun a _ ↦ each a)) named
+
+end SpatialGaussianFamily
+
+/-- One offset test and finitely many fixed basis tests purchase the actual
+geometry before every later target tensor, amplitude and observation width. -/
+theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    {κ : Type*} [Fintype κ] (b : Module.Basis κ ℝ (StrongDual ℝ S))
+    (offsetData : ∀ a : I, G.Coefficients a
+      (fun z ↦ (A z).selected 0 1 (0 : StrongDual ℝ S)))
+    (basisData : ∀ j : κ, ∀ a : I, G.Coefficients a
+      (fun z ↦ (A z).selected 1 0 (b j)))
+    (N : ℕ) :
+    ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+      ∀ v : Pos, (v : ℝ) ≤ 1 →
+        ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
+        ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ := by
+  classical
+  let U := D.zeroMeanResponse A
+  have inside : D.domain ⊆ D.domain := fun _ hz ↦ hz
+  obtain ⟨C₀, hC₀, off⟩ := G.exists_zero_leading_forcingJet pol
+    (fun z ↦ (A z).selected 0 1 (0 : StrongDual ℝ S)) offsetData N
+    (D.zeroMeanOffset A) (by
+      intro z hz
+      rw [NormalMeanChart.zeroMeanOffset, dif_pos hz])
+  let lead (j : κ) (z : X) := U z (b j) + b j
+  have getColumn (j : κ) : ∃ p : ℝ, 0 ≤ p ∧ ∀ v : Pos, (v : ℝ) ≤ 1 →
+      ForcingJet N v D.domain D.domain (lead j) p := by
+    apply G.exists_zero_leading_forcingJet pol (fun z ↦ (A z).selected 1 0 (b j))
+      (basisData j) N (lead j)
+    intro z hz
+    change D.zeroMeanResponse A z (b j) + b j = _
+    rw [NormalMeanChart.zeroMeanResponse, dif_pos hz]
+    change (A ⟨z,hz⟩).leading ((A ⟨z,hz⟩).selected 1 0 (b j)) - b j + b j = _
+    exact sub_add_cancel _ _
+  choose p hp cols using getColumn
+  let c (j : κ) : StrongDual ℝ (StrongDual ℝ S) := (b.coord j).toContinuousLinearMap
+  let L (j : κ) := ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S) (c j)
+  let q (j : κ) := ‖c j‖ * (p j + ‖b j‖)
+  have hL (j : κ) : ‖L j‖ ≤ ‖c j‖ := by
+    calc
+      _ ≤ ‖ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)‖ * ‖c j‖ :=
+        (ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)).le_opNorm (c j)
+      _ ≤ 1 * ‖c j‖ :=
+        mul_le_mul_of_nonneg_right ContinuousLinearMap.norm_smulRightL_le (norm_nonneg _)
+      _ = _ := one_mul _
+  refine ⟨C₀, ∑ j, q j, hC₀,
+    Finset.sum_nonneg (fun j _ ↦ mul_nonneg (norm_nonneg _) (add_nonneg (hp j) (norm_nonneg _))), ?_⟩
+  intro v hv
+  refine ⟨off v hv, ?_⟩
+  have col (j : κ) : ForcingJet N v D.domain D.domain (fun z ↦ U z (b j)) (p j + ‖b j‖) := by
+    have hconst : ForcingJet N v D.domain D.domain (fun _ : X ↦ b j) ‖b j‖ := by
+      refine ⟨contDiffOn_const, contDiffOn_const, norm_nonneg _, ?_⟩
+      intro m _ z _
+      cases m with
+      | zero => simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero, le_refl]
+      | succ m =>
+        rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m) (b j), Pi.zero_apply, norm_zero,
+          mul_zero]
+        exact norm_nonneg _
+    apply ForcingJet.congr D.openDomain inside
+      (ForcingJet.sub D.openDomain inside (cols j v hv) hconst)
+    intro z _
+    change U z (b j) = (U z (b j) + b j) - b j
+    simp
+  let part (j : κ) (z : X) := L j (U z (b j))
+  have paid (j : κ) : ForcingJet N v D.domain D.domain (part j) (q j) := by
+    exact (ForcingJet.linear D.openDomain inside (L j) (col j)).increase
+      (mul_le_mul_of_nonneg_right (hL j) (add_nonneg (hp j) (norm_nonneg _)))
+  have joined := ForcingJet.sum D.openDomain inside Finset.univ part q (fun j _ ↦ paid j)
+  apply ForcingJet.congr D.openDomain inside joined
+  intro z _
+  apply ContinuousLinearMap.ext
+  intro H
+  change U z H = (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H) (∑ j, part j z)
+  rw [map_sum]
+  change U z H = ∑ j, b.repr H j • U z (b j)
+  simpa only [map_sum, map_smul] using (congrArg (U z) (b.sum_repr H)).symm
+
+end FiniteTestGeometry
+
 end CriticalEmbedding.Endpoint
