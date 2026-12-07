@@ -216,3 +216,197 @@ theorem relativeZeroIndex_properties (b : Module.Basis (Fin n) ℝ V)
       SignType.coe_pow, SignType.coe_neg_one]
 
 end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+variable {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+private noncomputable def relativeKernelAmbientBasis (n : ℕ) :
+    Module.Basis (Fin n ⊕ Fin n) ℝ (EuclideanSpace ℝ (Fin (2 * n))) :=
+  let order : Fin n ⊕ Fin n ≃ Fin (2 * n) :=
+    finSumFinEquiv.trans (finCongr (two_mul n).symm)
+  (EuclideanSpace.basisFun (Fin (2 * n)) ℝ).toBasis.reindex order.symm
+
+private def relativeKernelMap {W : Type*} [AddCommGroup W] [Module ℝ W]
+    (A : V →ₗ[ℝ] W) (L : ℝ × V →ₗ[ℝ] W) (ell : ℝ × V →ₗ[ℝ] ℝ) :
+    ℝ × (V × V) →ₗ[ℝ] ℝ × W :=
+  let space := LinearMap.snd ℝ ℝ (V × V)
+  let timeFiber := (LinearMap.fst ℝ ℝ (V × V)).prod ((LinearMap.snd ℝ V V).comp space)
+  (ell.comp timeFiber).prod (A.comp ((LinearMap.fst ℝ V V).comp space) + L.comp timeFiber)
+
+/-- Determinant of `(s,(v,u)) ↦ (ell (s,u), A v + L (s,u))` in time-first
+coordinates, using the same material basis in both spatial slots. -/
+noncomputable def relativeKernelDet (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (ell : ℝ × V →ₗ[ℝ] ℝ) : ℝ :=
+  let time := Module.Basis.singleton Unit ℝ
+  (LinearMap.toMatrix (time.prod (b.prod b)) (time.prod (relativeKernelAmbientBasis n))
+    (relativeKernelMap A L ell)).det
+
+/-- Sign of the kernel determinant, with its time covector evaluated on the same kernel
+direction as the material and normal blocks. -/
+noncomputable def relativeKernelIndex (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (ell : ℝ × V →ₗ[ℝ] ℝ) : ℤ :=
+  (SignType.sign (relativeKernelDet b A L ell) : ℤ)
+
+private theorem timeFirstDet {ι X Y : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+    (bX : Module.Basis ι ℝ X) (bY : Module.Basis ι ℝ Y)
+    (T : ℝ × X →ₗ[ℝ] ℝ × Y) (D : X →ₗ[ℝ] Y) (hD : ∀ p, (T p).2 = D p.2) :
+    (LinearMap.toMatrix ((Module.Basis.singleton Unit ℝ).prod bX)
+      ((Module.Basis.singleton Unit ℝ).prod bY) T).det =
+        (T (1, 0)).1 * (LinearMap.toMatrix bX bY D).det := by
+  let time := Module.Basis.singleton Unit ℝ
+  let M := LinearMap.toMatrix (time.prod bX) (time.prod bY) T
+  have h₁₁ : M.toBlocks₁₁.det = (T (1, 0)).1 := by
+    rw [Matrix.det_unique]
+    change M (Sum.inl ()) (Sum.inl ()) = _
+    simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply, LinearMap.inl_apply]
+  have h₂₁ : M.toBlocks₂₁ = 0 := by
+    ext i j
+    change M (Sum.inr i) (Sum.inl j) = 0
+    simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply, LinearMap.inl_apply, hD]
+  have h₂₂ : M.toBlocks₂₂ = LinearMap.toMatrix bX bY D := by
+    ext i j
+    change M (Sum.inr i) (Sum.inr j) = _
+    simp [M, LinearMap.toMatrix_apply, Module.Basis.prod_apply, LinearMap.inr_apply, hD]
+  calc
+    M.det = (Matrix.fromBlocks M.toBlocks₁₁ M.toBlocks₁₂ M.toBlocks₂₁ M.toBlocks₂₂).det :=
+      congrArg Matrix.det (Matrix.fromBlocks_toBlocks M).symm
+    _ = _ := by rw [h₂₁, Matrix.det_fromBlocks_zero₂₁, h₁₁, h₂₂]
+
+/-- The relative orientation sign of a regular kernel line is independent of the material
+basis. Its response to a change of covector is determined by that covector on the kernel
+line. On a time collar the determinant factors through the section's relative zero index. -/
+theorem relativeKernelIndex_properties (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (ell : ℝ × V →ₗ[ℝ] ℝ) (τ : ℝ × V)
+    (hL : L.range = A.rangeᗮ) (hk : L τ = 0) (hpos : 0 < ell τ) :
+    relativeKernelDet b A L ell ≠ 0 ∧
+    (relativeKernelIndex b A L ell = 1 ∨ relativeKernelIndex b A L ell = -1) ∧
+    (∀ b' : Module.Basis (Fin n) ℝ V,
+      relativeKernelDet b' A L ell = relativeKernelDet b A L ell * (b.det b') ^ 2 ∧
+      relativeKernelIndex b' A L ell = relativeKernelIndex b A L ell) ∧
+    (∀ μ : ℝ × V →ₗ[ℝ] ℝ,
+      relativeKernelDet b A L μ = (μ τ / ell τ) * relativeKernelDet b A L ell ∧
+      (0 < μ τ → relativeKernelIndex b A L μ = relativeKernelIndex b A L ell) ∧
+      (0 < μ (-τ) → relativeKernelIndex b A L μ = -relativeKernelIndex b A L ell)) ∧
+    (∀ B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)), (∀ q : ℝ × V, L q = B q.2) →
+      relativeKernelDet b A L ell = ell (1, 0) * relativeZeroDet b A B ∧
+      ∀ a : ℝ, τ = (a, 0) →
+        relativeKernelIndex b A L ell = (SignType.sign a : ℤ) * relativeZeroIndex b A B) := by
+  classical
+  letI : FiniteDimensional ℝ V := Module.Finite.of_basis b
+  let W := EuclideanSpace ℝ (Fin (2 * n))
+  let time := Module.Basis.singleton Unit ℝ
+  let ambient := relativeKernelAmbientBasis n
+  let src := time.prod (b.prod b)
+  let dst := time.prod ambient
+  let F := relativeKernelMap A L
+  have hspan : Function.Surjective (A.coprod L) := by
+    apply LinearMap.range_eq_top.mp
+    rw [LinearMap.range_coprod, hL]
+    exact Submodule.sup_orthogonal_of_hasOrthogonalProjection
+  have hsur : Function.Surjective (F ell) := by
+    rintro ⟨r, y⟩
+    obtain ⟨⟨v, w⟩, hw⟩ := hspan y
+    change A v + L w = y at hw
+    let c := (r - ell w) / ell τ
+    let w' := w + c • τ
+    refine ⟨(w'.1, (v, w'.2)), Prod.ext ?_ ?_⟩
+    · change ell (w + c • τ) = r
+      rw [map_add, map_smul]
+      change ell w + (r - ell w) / ell τ * ell τ = r
+      rw [div_mul_cancel₀ _ hpos.ne', add_comm, sub_add_cancel]
+    · change A v + L (w + c • τ) = y
+      simpa only [map_add, map_smul, hk, smul_zero, add_zero] using hw
+  have hdim : Module.finrank ℝ (ℝ × (V × V)) = Module.finrank ℝ (ℝ × W) :=
+    (Module.finrank_eq_card_basis src).trans (Module.finrank_eq_card_basis dst).symm
+  let e := LinearEquiv.ofBijective (F ell)
+    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mpr hsur, hsur⟩
+  have hdet : relativeKernelDet b A L ell ≠ 0 := (e.isUnit_det src dst).ne_zero
+  have hsign : relativeKernelIndex b A L ell = 1 ∨ relativeKernelIndex b A L ell = -1 := by
+    rcases lt_or_gt_of_ne hdet with h | h
+    · right
+      simp only [relativeKernelIndex, sign_neg h, SignType.coe_neg_one]
+    · left
+      simp only [relativeKernelIndex, sign_pos h, SignType.coe_one]
+  have hchange (b' : Module.Basis (Fin n) ℝ V) :
+      relativeKernelDet b' A L ell = relativeKernelDet b A L ell * (b.det b') ^ 2 := by
+    let C := (b.equiv b' (Equiv.refl (Fin n))).toLinearMap
+    let T := (LinearMap.id : ℝ →ₗ[ℝ] ℝ).prodMap (C.prodMap C)
+    have hcols : LinearMap.toMatrix (time.prod (b'.prod b')) dst (F ell) =
+        LinearMap.toMatrix src dst ((F ell).comp T) := by
+      ext i j
+      rcases j with j | (j | j) <;>
+        simp [src, T, C, LinearMap.toMatrix_apply, LinearMap.comp_apply,
+          LinearMap.prodMap_apply, Module.Basis.prod_apply, LinearMap.inl_apply,
+          LinearMap.inr_apply]
+    change (LinearMap.toMatrix (time.prod (b'.prod b')) dst (F ell)).det =
+      (LinearMap.toMatrix src dst (F ell)).det * _
+    rw [hcols, LinearMap.toMatrix_comp src src dst, Matrix.det_mul, LinearMap.det_toMatrix]
+    simp only [T, C, LinearMap.det_prodMap, LinearMap.det_id, one_mul, Module.Basis.det_basis,
+      pow_two]
+  have hratio (μ : ℝ × V →ₗ[ℝ] ℝ) :
+      relativeKernelDet b A L μ = (μ τ / ell τ) * relativeKernelDet b A L ell := by
+    let vτ : ℝ × (V × V) := (τ.1, (0, τ.2))
+    have heτ : e vτ = (ell τ, 0) := by
+      change (ell τ, A 0 + L τ) = _
+      rw [map_zero, hk, add_zero]
+    have he₁ : e.symm (1, 0) = (ell τ)⁻¹ • vτ := by
+      apply e.injective
+      rw [e.apply_symm_apply, map_smul, heτ]
+      exact Prod.ext (inv_mul_cancel₀ hpos.ne').symm (smul_zero _).symm
+    let T := (F μ).comp e.symm.toLinearMap
+    have h₁ : (T (1, 0)).1 = μ τ / ell τ := by
+      change ((F μ) (e.symm (1, 0))).1 = _
+      rw [he₁, map_smul]
+      change (ell τ)⁻¹ * μ τ = _
+      rw [div_eq_mul_inv, mul_comm]
+    have h₂ (p : ℝ × W) : (T p).2 = (LinearMap.id : W →ₗ[ℝ] W) p.2 :=
+      congrArg Prod.snd (e.apply_symm_apply p)
+    have hT : (LinearMap.toMatrix dst dst T).det = μ τ / ell τ := by
+      rw [timeFirstDet ambient ambient T LinearMap.id h₂, h₁,
+        LinearMap.det_toMatrix, LinearMap.det_id, mul_one]
+    have hmaps : F μ = T.comp (F ell) := by
+      apply LinearMap.ext
+      intro p
+      change F μ p = F μ (e.symm (e p))
+      rw [e.symm_apply_apply]
+    change (LinearMap.toMatrix src dst (F μ)).det = _ * (LinearMap.toMatrix src dst (F ell)).det
+    rw [hmaps, LinearMap.toMatrix_comp src dst dst, Matrix.det_mul, hT]
+  refine ⟨hdet, hsign, ?_, ?_, ?_⟩
+  · intro b'
+    refine ⟨hchange b', ?_⟩
+    have hpos' : 0 < (b.det b') ^ 2 := sq_pos_of_ne_zero (b.isUnit_det b').ne_zero
+    simp only [relativeKernelIndex, hchange b', sign_mul, sign_pos hpos', mul_one]
+  · intro μ
+    refine ⟨hratio μ, ?_, ?_⟩
+    · intro hμ
+      simp only [relativeKernelIndex, hratio μ, sign_mul, sign_pos (div_pos hμ hpos), one_mul]
+    · intro hμ
+      rw [map_neg, neg_pos] at hμ
+      simp only [relativeKernelIndex, hratio μ, sign_mul, sign_neg (div_neg_of_neg_of_pos hμ hpos),
+        SignType.coe_mul, SignType.coe_neg_one, neg_one_mul]
+  · intro B hB
+    have h₂ (p : ℝ × (V × V)) : (F ell p).2 = (A.coprod B) p.2 := by
+      change A p.2.1 + L (p.1, p.2.2) = A p.2.1 + B p.2.2
+      rw [hB]
+    have hcollar : relativeKernelDet b A L ell = ell (1, 0) * relativeZeroDet b A B :=
+      timeFirstDet (b.prod b) ambient (F ell) (A.coprod B) h₂
+    refine ⟨hcollar, ?_⟩
+    intro a ha
+    have heval : ell τ = a * ell (1, 0) := by
+      rw [ha]
+      have hline : (a, (0 : V)) = a • ((1 : ℝ), (0 : V)) := by simp
+      rw [hline, map_smul, smul_eq_mul]
+    have hs : SignType.sign (ell (1, 0)) = SignType.sign a := by
+      have hprod : 0 < a * ell (1, 0) := heval ▸ hpos
+      rcases mul_pos_iff.mp hprod with ⟨ha', h₁⟩ | ⟨ha', h₁⟩
+      · rw [sign_pos ha', sign_pos h₁]
+      · rw [sign_neg ha', sign_neg h₁]
+    simp only [relativeKernelIndex, relativeZeroIndex, hcollar, sign_mul, hs, SignType.coe_mul]
+
+end CriticalEmbedding.NewBatch10
