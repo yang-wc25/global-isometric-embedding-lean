@@ -31,7 +31,7 @@ theorem weakBasisRead_injective (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto 
   obtain ⟨u,rfl⟩ := onto y
   exact DFunLike.congr_fun all u
 
-private theorem onto_of_same_kernel_dimension {W : Type*} [AddCommGroup W] [Module ℝ W]
+theorem onto_of_same_kernel_dimension {W : Type*} [AddCommGroup W] [Module ℝ W]
     [FiniteDimensional ℝ U] [FiniteDimensional ℝ W] [FiniteDimensional ℝ Y]
     (T : U →ₗ[ℝ] Y) (S : W →ₗ[ℝ] Y) (e : U ≃ₗ[ℝ] W) (k : T.ker ≃ₗ[ℝ] S.ker)
     (onto : Surjective T) : Surjective S := by

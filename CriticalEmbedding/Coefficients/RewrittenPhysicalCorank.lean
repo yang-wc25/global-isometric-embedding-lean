@@ -17,9 +17,7 @@ variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {n p q 
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- The physically enabled-bank test for a reduced matrix is inherited
 from its padded original support and the unchanged basic columns. -/
@@ -36,7 +34,7 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
     let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
     let P := frame (fun j => w (.inr (.inr j))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) α
     ∀ u, (combination B u).rank ≤ 2 → ∀ a, en a →
-      LinearIndependent ℝ (fun j : columnSet (combination B u) ∩ {i | tag i = some a} => P.col (f j.val)) := by
+      LinearIndependent ℝ (fun j : {i // i ∈ columnSet (combination B u) ∧ tag i = some a} => P.col (f j.val)) := by
   intro emb layout B P u hu a ha
   let D := combination B u
   let Z := paddedSquare emb D
@@ -55,7 +53,7 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
     (Nat.mul_le_mul_right _ ((paddedSquare_rank emb D).le.trans hu))
   have bank := enabled_columns (fun j => w (.inr (.inr j))) hw (fun i j => w (.inl (i,j)))
     (fun i j => w (.inr (.inl (i,j)))) α Z (hcard.trans (by omega)) en hL hR a ha
-  let sub (i : columnSet D ∩ {j | tag j = some a}) : columnSet Z ∩ {j | tag j = some a} :=
+  let sub (i : {j // j ∈ columnSet D ∧ tag j = some a}) : {j // j ∈ columnSet Z ∧ tag j = some a} :=
     ⟨emb i.val,by
       refine ⟨?_,?_⟩
       · change emb i.val ∈ columnSet (paddedSquare emb D)
@@ -69,6 +67,7 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
     exact Subtype.ext (emb.injective (congrArg Subtype.val he))
   exact bank.comp sub inj
 
+set_option maxHeartbeats 800000 in
 /-- Once the active program covers the basic rank losses, the actual
 measured tensor family has corank at most one. The auxiliary sample is
 identified on the full support of every nonzero row. -/
@@ -120,17 +119,23 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   have hs u := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u
   have sym (u : Fin q → ℝ) : (Z u).IsSymm := by
     ext i j
-    simp only [Z,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+    change (∑ s,u s • B s) j i = (∑ s,u s • B s) i j
+    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
     exact Finset.sum_congr rfl fun s _ => congrArg (fun x => u s*x) (mul_comm _ _)
   have hnull u (hz : combination (actualRows P B) u = 0) : evaluate P (Z u) = 0 := by
     simpa only [Z,evaluate,combination,actualRows,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hz
-  have actual u := scalar_square_relation layout c G ρ sf supp θ bank prog hG (fun i => hraw _) hθ (fun _ _ => hraw _) hpos name x β u
+  have actual (u : Fin q → ℝ) :
+      (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)=0 ↔
+        combination (actualRows P B) u=0 :=
+    scalar_square_relation layout c G ρ sf supp θ bank prog hG
+      (fun i => hraw _) hθ (fun _ _ => hraw _) hpos name x β u
   have bound (u : Fin q → ℝ) (hz : combination (actualRows P B) u = 0) : (Z u).rank ≤ 2 := by
     have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
       by_contra! hl
       exact hlong u hl ((actual u).mpr hz)
-    apply tests.1 u hshort
-    exact (evaluate_on_columns _ _ (Z u) (sym u) (fun i hi => hcol i (hs u hi))).trans (hnull u hz)
+    have projected : evaluate (P₁.submatrix id f) (Z u)=0 :=
+      (evaluate_on_columns _ _ (Z u) (sym u) (fun i hi => hcol i (hs u hi))).trans (hnull u hz)
+    exact tests.1 u hshort projected
   let e := (Fintype.equivFin (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))).symm
   have he₁ := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
   dsimp only at he₁
@@ -148,11 +153,11 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     rw [← hρk]
     exact tests.2 u z (bound u hu) (bound z hz)
   have bankLI (u : Fin q → ℝ) (hu : combination (actualRows P B) u = 0) (a : Fin 2) (ha : en a) :
-      LinearIndependent ℝ (fun j : columnSet (Z u) ∩ {i | tag i = some a} => P.col j.val) := by
+      LinearIndependent ℝ (fun j : {i // i ∈ columnSet (Z u) ∧ tag i = some a} => P.col j.val) := by
     have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u (bound u hu) a ha
-    change LinearIndependent ℝ (fun j : columnSet (Z u) ∩ {i | tag i = some a} => native.col (f j.val)) at bank'
+    change LinearIndependent ℝ (fun j : {i // i ∈ columnSet (Z u) ∧ tag i = some a} => native.col (f j.val)) at bank'
     rw [he] at bank'
-    have hc' (j : columnSet (Z u) ∩ {i | tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
+    have hc' (j : {i // i ∈ columnSet (Z u) ∧ tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
     simpa only [hc'] using bank'
   constructor
   · exact scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))

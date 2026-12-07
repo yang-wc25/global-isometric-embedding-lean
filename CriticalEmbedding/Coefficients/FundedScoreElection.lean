@@ -22,9 +22,7 @@ variable {I₀ U V M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] {n a q 
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- The actual transposed matrix consists of retained protected scores
 and the nominated optional squares of globally defined old lines. -/
@@ -64,6 +62,25 @@ private theorem ambient_mulVec_reduced {I₀ L A Q T J : Type*} [Fintype I₀] [
     _ = (P*selection f).mulVec r := by rw [← Matrix.mulVec_mulVec,hz]
     _ = _ := by rw [mul_selection]
 
+/-- Reindex just the finite row and the arbitrary coordinate matrix.
+The matrix of material derivatives is substituted after both index
+families have been identified. -/
+private theorem issued_reduced_read (pos : 0<n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (layout : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n))
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n))
+    (P : Matrix (Fin n) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ)
+    (j : Fin q) :
+    let f := vertexEmbedding (inc:=oldIncidence pos) (I₀:=I₀) (Q:=Quints n) (T:=Triples n)
+      (m:=colors n) o
+    (P.submatrix id e).mulVec (rewrittenScoreFirst pos e layout en c name o j)=
+      (P.submatrix id f).mulVec (tableFirst layout en (old (keptScale c o))
+        (fallback (keptScale c o)) (fullEquiv o (name j))) := by
+  exact ambient_mulVec_reduced (I₀:=I₀) (L:=OldLine n) (A:=RetainedPlanePoint n)
+    (Q:=Quints n) (T:=Triples n) (J:=Fin n) (inc:=oldIncidence pos) (m:=colors n)
+    layout en c o e P (fullEquiv o (name j))
+
 /-- The effective and uneffected elementary old-line potentials agree
 globally, including the line selected by `activeLine`. -/
 private theorem effective_original_line (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
@@ -82,6 +99,16 @@ private theorem effective_original_line (pos : 0 < n) (w : CharacterNumbers n U 
 
 private theorem mul_col (G : Matrix (Fin a) (Fin n) ℝ) {J : Type*} (P : Matrix (Fin n) J ℝ) (j : J) :
     (G*P).col j = G.mulVec (P.col j) := rfl
+
+private theorem mulVec_live_columns {J : Type*} [Fintype J] (P Q : Matrix (Fin n) J ℝ)
+    (active : J → Prop) (v : J → ℝ) (columns : ∀ j,active j → P.col j=Q.col j)
+    (zero : ∀ j,¬active j → v j=0) : P.mulVec v=Q.mulVec v := by
+  funext k
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases h : active j
+  · exact congrArg (fun z : ℝ => z*v j) (congrFun (columns j h) k)
+  · simp only [zero j h,mul_zero]
 
 /-- Every projected ordered material first agrees with the actual
 globally rewritten potential, including the value term from each cutoff. -/
@@ -125,21 +152,17 @@ theorem effective_issued_first (pos : 0 < n)
     (scalar_first_on_graph_of_cutoffs layout c G ρ supp θ bank hρ hnρ hd hG (fun _ => hraw _) x (name j)).trans
       (rewrittenFundedScalar_first layout (keptScale c o) S θ bank hS hθ (fun _ _ => hraw _) hnθ x
         ((name.trans (fullEquiv o)) j))
-  have hold (j : Fin q) : Y.mulVec (read j) = plane.mulVec (fun k => intrinsicScalarFirst (I := I) (F (name j)) x (b k)) := by
-    rw [show Y = plane*(P.submatrix id e) from rfl,← Matrix.mulVec_mulVec]
-    apply congrArg plane.mulVec
-    have hred : (P.submatrix id e).mulVec (read j) = (P.submatrix id f).mulVec (reduced j) :=
-      ambient_mulVec_reduced layout en c o e P ((name.trans (fullEquiv o)) j)
-    rw [hred]
+  intro j
+  have hred := issued_reduced_read pos e layout en c name o P j
+  have hlive := mulVec_live_columns (P.submatrix id f) (basisFirstMatrix b α) (live en)
+    (reduced j) hcol (first_zero_outside_live layout en (keptScale c o) (fullEquiv o (name j)))
+  have hphys : (basisFirstMatrix b α).mulVec (reduced j)=
+      fun k => intrinsicScalarFirst (I:=I) (F (name j)) x (b k) := by
     funext k
-    rw [hfirst,← basisFirstMatrix_mulVec b α (reduced j) k]
-    apply Finset.sum_congr rfl
-    intro i _
-    by_cases hi : live en i
-    · exact congrArg (fun z => z*reduced j i) (congrFun (hcol i hi) k)
-    · have hz : reduced j i = 0 := first_zero_outside_live layout en (keptScale c o) _ i hi
-      rw [hz,mul_zero,mul_zero]
-  exact hold
+    exact (basisFirstMatrix_mulVec b α (reduced j) k).trans
+      (congrArg (fun ω : TangentSpace I x →ₗ[ℝ] ℝ => ω (b k)) (hfirst j).symm)
+  exact (Matrix.mulVec_mulVec (read j) plane (P.submatrix id e)).symm.trans
+    (congrArg plane.mulVec (hred.trans (hlive.trans hphys)))
 
 /-- Material realization of all score coordinates. This uses the actual
 cutoffs only through smoothness, nonnegativity and pairwise disjoint old
@@ -169,8 +192,9 @@ theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
       issuedScoreKernelBound (I := I) name F (fun j => G (.inl (.inl j))) x b plane := by
   intro o en layout names atoms eff P Y G F htest
   let read := rewrittenScoreFirst pos e layout en c name o
-  have hold := effective_issued_first pos e w l r hl hr c name ρ θ hρ hnρ hd hθ hnθ raw hraw x b plane
-  dsimp only at hold
+  have hold (j : Fin q) : Y.mulVec (read j) =
+      plane.mulVec (fun k => intrinsicScalarFirst (I:=I) (F (name j)) x (b k)) :=
+    effective_issued_first pos e w l r hl hr c name ρ θ hρ hnρ hd hθ hnθ raw hraw x b plane j
   have hopt (j : OldLine n) : Y.col (e.symm (.inl (.inl j))) =
       plane.mulVec (fun k => intrinsicScalarFirst (I := I) (G (.inl (.inl j))) x (b k)) := by
     change (plane*(P.submatrix id e)).col _ = _
@@ -183,9 +207,12 @@ theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
       (effective_original_line pos w layout c ρ θ (activeSupply o (fun a => ¬ en a)) raw j)
   intro erased s
   have h := rewrittenFundedScoreKernel_bound hn pos e l r hl hr en c hc name o erased s Y htest
-  change Module.finrank ℝ (Matrix.of (retainedSpecialScoreTable (ordinarySlots name)ᶜ erased s
-    (fun i => materialSquareRow (Y.mulVec (read i))) (fun j => materialSquareRow (Y.col (e.symm (.inl (.inl j))))))).transpose.mulVecLin.ker ≤ _ at h
-  simpa only [hold,hopt] using h
+  let budget (u : Fin q → Fin a → ℝ) (v : OldLine n → Fin a → ℝ) : Prop :=
+    Module.finrank ℝ (Matrix.of (retainedSpecialScoreTable (ordinarySlots name)ᶜ erased s
+      (fun i => materialSquareRow (u i)) (fun j => materialSquareRow (v j)))).transpose.mulVecLin.ker ≤
+        2*(extendedDegree (oldDegree n)+1)
+  have before : budget (fun i => Y.mulVec (read i)) (fun j : OldLine n => Y.col (e.symm (.inl (.inl j)))) := h
+  exact (congrArg₂ budget (funext hold) (funext hopt)).mp before
 
 /-- Conull numerical and raw sections on prescribed real planes. All
 cutoffs in the two countable menus, all chart centers and all deletions
@@ -280,7 +307,17 @@ theorem issuedScoreKernelBound_identity {pos : 0 < n} (name : Fin q ≃ FullPosi
       (fun i => materialSquareRow (fun k => intrinsicScalarFirst (I := I) (F (name i)) x (b k)))
       (fun i => materialSquareRow (fun k => intrinsicScalarFirst (I := I) (lines i) x (b k))))).transpose.mulVecLin.ker ≤
       2*(extendedDegree (oldDegree n)+1) := by
-  simpa only [Matrix.one_mulVec] using hF erased s
+  let rows (i : Fin q) (k : Fin n) := intrinsicScalarFirst (I:=I) (F (name i)) x (b k)
+  let opts (j : OldLine n) (k : Fin n) := intrinsicScalarFirst (I:=I) (lines j) x (b k)
+  let budget (u : Fin q → Fin n → ℝ) (v : OldLine n → Fin n → ℝ) : Prop :=
+    Module.finrank ℝ (Matrix.of (retainedSpecialScoreTable (ordinarySlots name)ᶜ erased s
+      (fun i => materialSquareRow (u i)) (fun j => materialSquareRow (v j)))).transpose.mulVecLin.ker ≤
+        2*(extendedDegree (oldDegree n)+1)
+  let A : Matrix (Fin n) (Fin n) ℝ := 1
+  have before : budget (fun i => A.mulVec (rows i)) (fun j => A.mulVec (opts j)) := hF erased s
+  have hr : (fun i => A.mulVec (rows i))=rows := funext fun i => Matrix.one_mulVec (rows i)
+  have ho : (fun j => A.mulVec (opts j))=opts := funext fun j => Matrix.one_mulVec (opts j)
+  exact (congrArg₂ budget hr ho).mp before
 
 #print axioms issued_score_bound_of_effective_test
 #print axioms ae_issuedScoreKernel_bounds

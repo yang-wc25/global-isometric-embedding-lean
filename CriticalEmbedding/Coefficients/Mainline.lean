@@ -610,6 +610,10 @@ import CriticalEmbedding.Coefficients.NativeWindowPriceBook
 import CriticalEmbedding.Coefficients.NativeExplicitWindowValidity
 import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
 
+import CriticalEmbedding.Coefficients.NativeRawSignedTables
+import CriticalEmbedding.Coefficients.NativeIncomingRadialPrices
+import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
+
 /-!
 # Incidence and coefficient mainline
 
