@@ -807,9 +807,9 @@ theorem finitePrimaryReconstructed_kernel_zero (j : S ≃ₗ[ℝ] SymmetricSquar
     (μ : ℝ) (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
     (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
     (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X)
-    (b : Fin 2 → StrongDual ℝ X) (prefix : List (Fin n → MvPolynomial (Fin n) ℂ))
+    (b : Fin 2 → StrongDual ℝ X) («prefix» : List (Fin n → MvPolynomial (Fin n) ℂ))
     (χ : X → ℝ) (ρ : ℝ) (z y u v : X) :
-    let fs := prefix ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let fs := «prefix» ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
     let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
     let V := primaryReconstructedAmplitudes j μ G frame strength ξ AB.1 AB.2 z 0
     let T := normalSynthesisMap j μ G frame strength z
@@ -834,8 +834,8 @@ theorem finitePrimaryReconstructed_kernel_zero (j : S ≃ₗ[ℝ] SymmetricSquar
       rw [List.cons_append,waveValue,zero_pow nonempty,zero_smul,zero_add,ih]
   let Z := finitePrimaryRelativeColumn H W χ ρ 0 fs
   have col (i : Fin n) : Z y i = s * nativeRightColumn b i := by
-    change s * waveValue (0 : ℂ) (evalColumn i) (prefix ++ [seed]) = _
-    rw [wave i prefix]
+    change s * waveValue (0 : ℂ) (evalColumn i) («prefix» ++ [seed]) = _
+    rw [wave i «prefix»]
   let r := fun i : Fin 2 => (InnerProductSpace.toDual ℝ X).symm (b i)
   have coord (i : Fin 2) (l : Fin n) : r i l = b i (EuclideanSpace.basisFun (Fin n) ℝ l) :=
     (EuclideanSpace.inner_basisFun_real (r i) l).symm.trans InnerProductSpace.toDual_symm_apply
@@ -932,10 +932,10 @@ theorem normalMeanChart_finitePrimary_kernel_zero {M : Type*} [TopologicalSpace 
     (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X)
     (b : Fin 2 → StrongDual ℝ X)
     (hb : ∀ i, b i ∈ (normedMixedStressPencil D.stress (D.row z) ξ).ker)
-    (prefix : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ : X → ℝ) (ρ : ℝ) (y u v : X) :
+    («prefix» : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ : X → ℝ) (ρ : ℝ) (y u v : X) :
     let G := F ∘ (e.symm : X → M)
     let str := fun _ : X => ContinuousLinearMap.id ℝ (E k)
-    let fs := prefix ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let fs := «prefix» ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
     let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
     let V := primaryReconstructedAmplitudes D.stress σ G D.frame str ξ AB.1 AB.2 z 0
     GaussianPrimary.kernel ξ (fun q => (V q).1) (fun q => (V q).2) 0 y u v =
@@ -960,6 +960,6 @@ theorem normalMeanChart_finitePrimary_kernel_zero {M : Type*} [TopologicalSpace 
         (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress ξ (b i))))
     rw [← row, co]
   rw [NormalMeanChart.groundEnergy, ← lift 0, ← lift 1]
-  exact finitePrimaryReconstructed_kernel_zero D.stress σ G D.frame str H hs hp ξ b prefix χ ρ z y u v
+  exact finitePrimaryReconstructed_kernel_zero D.stress σ G D.frame str H hs hp ξ b «prefix» χ ρ z y u v
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
