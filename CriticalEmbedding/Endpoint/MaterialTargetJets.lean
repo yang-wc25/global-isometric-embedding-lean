@@ -240,4 +240,132 @@ theorem exists_zero_difference_price_of_chartTensor
 end SpatialGaussianFamily
 end SpatialZeroTarget
 
+
+section AffineMaterialTarget
+
+variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+variable {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+variable {Ω : Type*} [MeasurableSpace Ω]
+local notation "X" => E n
+local notation "Cov" => StrongDual ℝ S
+
+/-- The actual broad zero-target part of the original finite material mean. -/
+def NormalMeanChart.zeroMeanOffset (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (z : X) : Cov := by
+  classical
+  exact if hz : z ∈ D.domain then
+    let B := A ⟨z,hz⟩
+    B.leading (B.selected 0 1 0)
+  else 0
+
+/-- The original signed leading solve minus the target, as one target-independent
+continuous linear response in the full stress covector fiber. -/
+def NormalMeanChart.zeroMeanResponse (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (z : X) : Cov →L[ℝ] Cov := by
+  classical
+  exact if hz : z ∈ D.domain then by
+    let B := A ⟨z,hz⟩
+    let g (i : Fin B.count) (j : Fin (B.menu i).count) : Cov →ₗ[ℝ] ℝ :=
+      let P := B.menu i
+      let coord := P.coordinates.toLinearEquiv.toLinearMap.comp (D.projectMean z hz)
+      (innerSL ℝ (P.vector j)).toLinearMap.comp
+        ((matrixExponentialHessian P.vector 0).inverse.toLinearMap.comp coord)
+    let L : Cov →ₗ[ℝ] Cov :=
+      (∑ i : Fin B.count, ∑ j : Fin (B.menu i).count,
+        (((B.mask i)^2 : ℝ) • g i j).smulRight ((B.menu i).column j)) - LinearMap.id
+    have readL (H : Cov) : L H = B.leading (B.selected 1 0 H) - H := by
+      simp only [L, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.sum_apply,
+        LinearMap.smulRight_apply, LinearMap.smul_apply, smul_eq_mul,
+        PhysicalMeanCover.leading, PhysicalMeanMenu.fullMean,
+        PhysicalMeanCover.selected, PhysicalMeanMenu.intensity,
+        if_neg Nat.one_ne_zero, zero_mul, zero_add] <;> rfl
+    let R : Cov →ₗ[ℝ] Cov :=
+      { toFun := fun H ↦ B.leading (B.selected 1 0 H) - H
+        map_add' := fun x y ↦ by simpa only [readL] using L.map_add x y
+        map_smul' := fun c x ↦ by simpa only [readL, RingHom.id_apply] using L.map_smul c x }
+    exact R.toContinuousLinearMap
+  else 0
+
+/-- The same table's entire degree-zero difference is an affine expression
+in its actual target, with no separate assumption on recursive history. -/
+theorem NormalMeanChart.materialMeanDifference_zero_eq_affine (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω) (P : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)) (C : ℝ) :
+    D.materialMeanDifference A P T C 0 = fun z ↦
+      C • D.zeroMeanOffset A z + D.zeroMeanResponse A z (D.readGlobalMeanTensor T z) := by
+  classical
+  funext z
+  by_cases hz : z ∈ D.domain
+  · let x : D.domain := ⟨z,hz⟩
+    let B := A x
+    let target : D.domain → Cov := fun y ↦ D.readGlobalMeanTensor T y.1
+    have initial := constructedMeanGrade_initial A target C P.operator
+    have actual : D.materialMeanDifference A P T C 0 z =
+        B.leading (B.selected 0 C (target x)) - target x := by
+      rw [NormalMeanChart.materialMeanDifference, dif_pos hz]
+      change P.operator 0 (constructedMeanGrade A target C P.operator 0).2 x -
+        (constructedMeanGrade A target C P.operator 0).1 x = _
+      rw [initial.1, initial.2, P.operator_zero] <;> rfl
+    have split : B.leading (B.selected 0 C (target x)) =
+        C • B.leading (B.selected 0 1 0) + B.leading (B.selected 1 0 (target x)) := by
+      simp [PhysicalMeanCover.leading, PhysicalMeanMenu.fullMean,
+        PhysicalMeanCover.selected, PhysicalMeanMenu.intensity, PhysicalMeanMenu.gramCoefficient,
+        add_smul, Finset.sum_add_distrib, Finset.smul_sum, smul_smul, mul_assoc]
+    rw [actual, NormalMeanChart.zeroMeanOffset, dif_pos hz,
+      NormalMeanChart.zeroMeanResponse, dif_pos hz]
+    change B.leading (B.selected 0 C (target x)) - target x =
+      C • B.leading (B.selected 0 1 0) + (B.leading (B.selected 1 0 (target x)) - target x)
+    rw [split, add_sub_assoc]
+  · simp [NormalMeanChart.materialMeanDifference, NormalMeanChart.zeroMeanOffset,
+      NormalMeanChart.zeroMeanResponse, hz]
+
+end AffineMaterialTarget
+
+
+section AffineZeroDifferencePrice
+
+variable {n k : ℕ} {M : Type*} {S : Type} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "Cov" => StrongDual ℝ S
+local notation "IM" => 𝓘(ℝ, X)
+local notation "Pos" => {r : ℝ // 0 < r}
+variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+  {D : NormalMeanChart S k F e σ}
+variable {Ω : Type*} [MeasurableSpace Ω]
+  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
+
+/-- The original degree-zero difference is purchased from two target-independent
+material fields and the actual tensor table on the same observation body. -/
+theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
+    (table : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := IM) (M := M))
+    (C : ℝ) (N : ℕ) (v : Pos) (Z : Set X) (inside : Z ⊆ D.domain)
+    (C_Z C_U C_T : ℝ)
+    (off : ForcingJet N v D.domain Z (D.zeroMeanOffset A) C_Z)
+    (resp : ForcingJet N v D.domain Z (D.zeroMeanResponse A) C_U)
+    (tensor : ForcingJet N v D.domain Z (chartTensorField e T.val) C_T) :
+    ForcingJet N v D.domain Z (D.materialMeanDifference A table T C 0)
+      (|C| * C_Z + (2:ℝ)^N * C_U *
+        (‖integerFeedbackStressRead D.stress‖ * C_T)) := by
+  have readJet : ForcingJet N v D.domain Z (D.readGlobalMeanTensor T)
+      (‖integerFeedbackStressRead D.stress‖ * C_T) := by
+    rw [D.readGlobalMeanTensor_eq_fixedStressRead T]
+    exact ForcingJet.linear D.openDomain inside (integerFeedbackStressRead D.stress) tensor
+  let ev : (Cov →L[ℝ] Cov) →L[ℝ] Cov →L[ℝ] Cov :=
+    ContinuousLinearMap.id ℝ (Cov →L[ℝ] Cov)
+  have ev_le : ‖ev‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+  have responseJet : ForcingJet N v D.domain Z
+      (fun z ↦ D.zeroMeanResponse A z (D.readGlobalMeanTensor T z))
+      ((2:ℝ)^N * C_U * (‖integerFeedbackStressRead D.stress‖ * C_T)) :=
+    ForcingJet.bilinear D.openDomain inside ev ev_le resp readJet
+  rw [D.materialMeanDifference_zero_eq_affine A table T C]
+  exact ForcingJet.add D.openDomain inside (ForcingJet.scale D.openDomain inside C off) responseJet
+
+end AffineZeroDifferencePrice
+
 end CriticalEmbedding.Endpoint

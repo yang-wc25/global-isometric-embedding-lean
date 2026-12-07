@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. C-delegated MTJ1 has six canonical exports; its first native target failed in six existing upstream modules before MTJ1 compilation or the named queries. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 now implements ten exports including the same-table affine degree-zero identity and its source prices. Its earlier six-export native run failed in six existing upstream modules before MTJ1 compilation or any named query; the expanded source is unverified. The finite-test geometry interface is frozen for the next proof segment. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2873,7 +2873,11 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
         "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
-        "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor"
+        "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
+        "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2886,7 +2890,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "first native build blocked by six upstream targets; MTJ1 not compiled and named axiom query not run",
+      "status": "ten canonical exports implemented; first six-export native run blocked by upstream targets, expanded source not yet compiled",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2908,8 +2912,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 12302,
-        "lines": 244,
+        "chars": 18833,
+        "lines": 372,
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
@@ -2945,7 +2949,7 @@
       ],
       "import_blocker_analysis": "SpatialMaterialRows already imports all four other direct roots through the existing material/physical chains. Removing their redundant direct imports would not shrink this target's actual dependency closure, so it is not a repair.",
       "affine_degree_zero_extension": {
-        "status": "phase-one interfaces and DAG frozen before implementation; same MTJ1 path and node",
+        "status": "implemented in the same canonical file; actual native verification pending",
         "purpose": "Derive the actual degree-zero full covector difference from T-independent original finite menu offset and response prices, with no external difference smoothness or G.Coefficients assumption.",
         "definitions": {
           "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset": "(D : NormalMeanChart S k F e sigma) (A : (z : D.domain) -> PhysicalMeanCover D z.1 z.2 Omega) (z : E n) : StrongDual Real S; inside D.domain use the original (A z).leading ((A z).selected 0 1 0), else zero.",
@@ -2963,7 +2967,8 @@
           "ContinuousLinearMap.id on the covector endomorphism space is the actual evaluation bilinear map; norm_id_le holds also in zero dimension."
         ],
         "quantifier_limits": "Offset/response are independent of T and C. Their actual ForcingJet budgets remain supplied on the same open domain and possibly smaller Z. A pointwise menu, signs, or a per-family fee is not a uniform cross-scale derivative budget.",
-        "remaining": "Use existing compact normalized profile fees only after the real joint family/window identity and inverse control have been proved; no choice of a new late-stage primitive constant."
+        "remaining": "Use existing compact normalized profile fees only after the real joint family/window identity and inverse control have been proved; no choice of a new late-stage primitive constant.",
+        "interface_freeze_commit": "1fe8d1c1f7212acba3ac8a724ba88c222970a6d6"
       },
       "finite_test_geometry_extension": {
         "status": "phase-one public interface frozen before implementation; same MTJ1 module and original native measure",
@@ -2979,7 +2984,8 @@
         ],
         "limits": "The selected parameter 1 in basis tests only removes the broad offset; the material operator always uses Taylor degree zero. No arbitrary global tensor with constant readout is assumed, and no input is claimed to be history stage one. G, original angular laws and native volume remain unchanged. Constants may depend on G and the finite original coefficient data; uniformity across later physical G-families remains a separate genuine obligation.",
         "no_new_node": true,
-        "no_new_path": true
+        "no_new_path": true,
+        "interface_freeze_commit": "09d97c0191978a2e4aea0a65be01cc90b9a2555f"
       }
     }
   ],
@@ -3147,7 +3153,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "first native build blocked by six upstream targets; MTJ1 not compiled and named axiom query not run",
+      "status": "ten canonical exports implemented; first six-export native run blocked by upstream targets, expanded source not yet compiled",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

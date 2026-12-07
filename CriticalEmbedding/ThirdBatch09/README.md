@@ -615,3 +615,22 @@ The source data and resulting constants precede all future T,C and
 v≤1. They may depend on G itself. A later need for uniformity across
 physical scales still requires the real common G-family and its
 quantitative data; this theorem does not interchange those choices.
+
+
+## Canonical affine implementation
+
+After the four-interface freeze in `1fe8d1c1f7212acba3ac8a724ba88c222970a6d6`,
+the two original-material definitions, full affine identity and associated
+ForcingJet theorem were implemented in the same canonical module. The
+source now has ten public exports in 372 lines. It retains the
+original six exports and their hypotheses, uses the original finite
+projection/Gram/column maps, and charges the exact stated two-part fee.
+No new dependency or heartbeat change was made. These additions have not
+been compiled; the earlier failed native request tested the prior source
+and stopped in its upstream modules. No acceptance count changes.
+
+The finite-test geometry interface was separately frozen in
+`09d97c0191978a2e4aea0a65be01cc90b9a2555f` before its implementation began.
+Its proof is continuing through the original native-volume zero moment,
+finite leading field and fixed-basis reconstruction, inside the same
+MTJ1 scope.
