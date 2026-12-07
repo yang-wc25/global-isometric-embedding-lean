@@ -35,6 +35,16 @@ theorem smallComplex_d (k : ℕ) :
   ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (smallGroup τ U j))
     (fun j : ℕ => ModuleCat.ofHom (smallD τ U j)) k
 
+theorem small_d_apply (k : ℕ) (q : smallGroup τ U (k+1)) :
+    (smallComplex τ U).d (k+1) k q=smallD τ U k q :=
+  congrArg (fun g : (smallComplex τ U).X (k+1) ⟶ (smallComplex τ U).X k => g q)
+    (smallComplex_d τ U k)
+
+theorem large_d_apply (k : ℕ) (q : ChainGroup τ (k+1)) :
+    (SignedChainComplex.complex τ).d (k+1) k q=boundary τ k q :=
+  congrArg (fun g : (SignedChainComplex.complex τ).X (k+1) ⟶
+    (SignedChainComplex.complex τ).X k => g q) (SignedChainComplex.complex_d τ k)
+
 /-- Inclusion retains the original signed chain, without a new representative. -/
 def inclusion : smallComplex τ U ⟶ SignedChainComplex.complex τ :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom (smallGroup τ U k).subtype) (fun k => by
@@ -48,8 +58,7 @@ theorem small_d_outgoing (k : ℕ) (q : smallGroup τ U k) :
     rw [(smallComplex τ U).shape 0 0 (by decide)]
     rfl
   | succ k =>
-    rw [smallComplex_d]
-    rfl
+    exact congrArg Subtype.val (small_d_apply τ U k q)
 
 theorem large_d_outgoing (k : ℕ) (q : ChainGroup τ k) :
     (SignedChainComplex.complex τ).d k (k-1) q=outgoing τ k q := by
@@ -58,8 +67,7 @@ theorem large_d_outgoing (k : ℕ) (q : ChainGroup τ k) :
     rw [(SignedChainComplex.complex τ).shape 0 0 (by decide)]
     rfl
   | succ k =>
-    rw [SignedChainComplex.complex_d]
-    rfl
+    exact large_d_apply τ k q
 
 def smallCycle (k : ℕ) (q : smallGroup τ U k) (h : outgoing τ k q.val=0) :
     ((smallComplex τ U).sc' (k+1) k (k-1)).g.hom.ker :=
@@ -76,33 +84,32 @@ theorem inclusion_homology_isIso (hU : ∀ j,IsOpen (U j)) (cover : ∀ x,∃ j,
   apply chain_isIso (inclusion τ U) k
   apply isIso_of_representatives_and_fillings (chainArrow (inclusion τ U) k)
   · intro y
-    have hy : outgoing τ k y.val=0 := by
-      rw [← large_d_outgoing]
-      exact y.property
+    let q : ChainGroup τ k := y.val
+    have hy : outgoing τ k q=0 :=
+      (large_d_outgoing τ k q).symm.trans y.property
     have rep : ∃ s∈smallGroup τ U k,outgoing τ k s=0 ∧
-        ∃ b : ChainGroup τ (k+1),boundary τ k b=y.val-s := by
+        ∃ b : ChainGroup τ (k+1),boundary τ k b=q-s := by
       cases k with
       | zero =>
-        obtain ⟨s,hs,b,hb⟩ := SignedSingular.small_zero_representative τ U hU cover y.val
+        obtain ⟨s,hs,b,hb⟩ := SignedSingular.small_zero_representative τ U hU cover q
         exact ⟨s,hs,rfl,b,hb⟩
       | succ k =>
-        exact SignedSingular.small_cycle_representative τ U hU cover y.val hy
+        exact SignedSingular.small_cycle_representative τ U hU cover q hy
     obtain ⟨s,hs,hz,b,hb⟩ := rep
     refine ⟨smallCycle τ U k ⟨s,hs⟩ hz,b,?_⟩
-    change (SignedChainComplex.complex τ).d (k+1) k b=y.val-s
-    rw [SignedChainComplex.complex_d]
-    exact hb
+    change (SignedChainComplex.complex τ).d (k+1) k b=q-s
+    exact (large_d_apply τ k b).trans hb
   · intro x hb
     obtain ⟨b,hb⟩ := hb
-    have h : boundary τ k b=x.val.val := by
-      change (SignedChainComplex.complex τ).d (k+1) k b=x.val.val at hb
-      rwa [SignedChainComplex.complex_d] at hb
-    have small : boundary τ k b∈smallGroup τ U k := by rw [h]; exact x.val.property
-    obtain ⟨a,ha,eq⟩ := SignedSingular.small_filling τ U hU cover b small
+    let q : smallGroup τ U k := x.val
+    let b₀ : ChainGroup τ (k+1) := b
+    have h : boundary τ k b₀=q.val :=
+      (large_d_apply τ k b₀).symm.trans hb
+    have small : boundary τ k b₀∈smallGroup τ U k := by rw [h]; exact q.property
+    obtain ⟨a,ha,eq⟩ := SignedSingular.small_filling τ U hU cover b₀ small
     refine ⟨⟨a,ha⟩,?_⟩
-    change (smallComplex τ U).d (k+1) k ⟨a,ha⟩=x.val
-    rw [smallComplex_d]
-    exact Subtype.ext (eq.trans h)
+    change (smallComplex τ U).d (k+1) k ⟨a,ha⟩=q
+    exact (small_d_apply τ U k ⟨a,ha⟩).trans (Subtype.ext (eq.trans h))
 
 def smallHomologyIso (hU : ∀ j,IsOpen (U j)) (cover : ∀ x,∃ j,x∈U j) (k : ℕ) :
     (smallComplex τ U).homology k ≅ (SignedChainComplex.complex τ).homology k := by

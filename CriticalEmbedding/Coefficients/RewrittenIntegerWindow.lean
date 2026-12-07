@@ -17,7 +17,7 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients
 
 open Matrix Function Set Manifold MeasureTheory CriticalEmbedding.Incidence Continuation
-  Incidence.MasterGroup Incidence.FundedBaseline Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister
+  Incidence.MasterGroup Incidence.FundedBaseline Incidence.FundedInventory Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister
 open scoped Classical ContDiff Topology BigOperators AtlasParameterInstances
 
 section ScalarFamilies
@@ -57,7 +57,9 @@ theorem scalarAtlasTable_kernel (atlas : FiniteJetAtlas I M) (b : Module.Basis (
       (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker := by
   ext u
   have atlasIff := atlasSquareSection_relation atlas b F hf x u
-  rw [LinearMap.mem_ker,Fintype.linearCombination_apply,← atlasIff]
+  change (scalarAtlasTable atlas b F x).mulVec u = 0 ↔
+    Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) u=0
+  rw [Fintype.linearCombination_apply,← atlasIff]
   let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : AtlasDirection atlas n × AtlasDirection atlas n => ℝ)
   have cols : e (∑ j : J, u j • atlasSquareSection atlas b (F j) x) = (scalarAtlasTable atlas b F x).mulVec u := by
     funext ij
@@ -159,7 +161,11 @@ theorem AtlasFirstFamily.addScaled (atlas : FiniteJetAtlas I M) (b : Module.Basi
   let coeff (w : W) (i : Bool) := if i then c w else 1
   have h := AtlasFirstFamily.linear atlas b rows (fun i => by cases i <;> first | exact hF | exact hG)
     coeff (fun i => by cases i <;> first | exact continuous_const | exact hc)
-  simpa [linearMaterialPotential,rows,coeff,Fintype.sum_bool,add_comm] using h
+  have eq : (fun w => linearMaterialPotential (coeff w) (fun i => rows i w))=
+      (fun w x => F w x+c w*G w x) := by
+    funext w x
+    simp [linearMaterialPotential,rows,coeff,Fintype.sum_bool,add_comm]
+  exact eq ▸ h
 
 end ScalarFamilies
 
@@ -182,20 +188,58 @@ theorem rewrittenScalar_atlasFirstFamily (atlas : FiniteJetAtlas I M) (b : Modul
     (hρ : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ i)) (hs : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (supply i))
     (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hb : ∀ a i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (bank a i)) :
     ∀ j, AtlasFirstFamily atlas b (fun w => FlagStarRows.scalar layout (c w) (fun i => G i w) ρ supply θ bank j) := by
-  rintro (a | (e | i)) | ⟨a,j⟩
+  intro j
+  rcases j with (a | (e | i)) | ⟨a,j⟩
   · exact hG _
   · let line := G (.inl (.inl e.val.1))
     let pt := G (.inl (.inr (.inl e.val.2)))
     let hcorr := AtlasFirstFamily.fixed (W := P) atlas b _ ((hρ e.val.1).mul (hs e))
     have hm := AtlasFirstFamily.addScaled atlas b line pt (hG _) (hG _) (fun w => -c w e) (hc e).neg
     have h := AtlasFirstFamily.addScaled atlas b _ _ hm hcorr (fun _ => 1) continuous_const
-    simpa [FlagStarRows.scalar,FlagStarRows.edgeScalar,fundedOldPotential,line,pt,smul_eq_mul,sub_eq_add_neg] using h
+    have eq : (fun w => FlagStarRows.scalar layout (c w) (fun i => G i w) ρ supply θ bank (.inl (.inr (.inl e)))) =
+        (fun w x => (line w x+(-c w e)*pt w x)+1*(ρ e.val.1 x*supply e x)) := by
+      funext w x
+      change (line w x-c w e*pt w x)+ρ e.val.1 x*supply e x=_
+      ring
+    rw [eq]
+    exact h
   · exact hG _
   · have hpaid := AtlasFirstFamily.linear atlas b (fun v => G (.inr (a,v))) (fun v => hG _) (fun _ => paidFirst (layout a) j)
       (fun _ => continuous_const)
     have corr := AtlasFirstFamily.fixed (W := P) atlas b _ ((hθ a).mul (hb a j))
     have h := AtlasFirstFamily.addScaled atlas b _ _ hpaid corr (fun _ => 1) continuous_const
-    simpa [FlagStarRows.scalar,rewrittenFundedScalar,fundedPaidPotential] using h
+    have eq : (fun w => FlagStarRows.scalar layout (c w) (fun i => G i w) ρ supply θ bank (.inr (a,j))) =
+        (fun w x => linearMaterialPotential (paidFirst (layout a) j) (fun v => G (.inr (a,v)) w) x +
+          1*(θ a x*bank a j x)) := by
+      funext w x
+      rw [one_mul]
+      rfl
+    rw [eq]
+    exact h
+
+/-- Vanishing of the finite coefficient kernel detects independence even
+when the codomain has several presentations of its additive structure. -/
+theorem finiteRowKernel_zero_iff {J₀ Y : Type*} [Fintype J₀] [AddCommMonoid Y]
+    [Module ℝ Y] (r : J₀ → Y) :
+    Module.finrank ℝ (Fintype.linearCombination ℝ r).ker=0 ↔ LinearIndependent ℝ r := by
+  letI : AddCommGroup Y := Module.addCommMonoidToAddCommGroup ℝ
+  rw [Submodule.finrank_eq_zero]
+  constructor
+  · intro h
+    apply Fintype.linearIndependent_iff.mpr
+    intro c hc i
+    have mem : c∈(Fintype.linearCombination ℝ r).ker := by
+      simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using hc
+    rw [h] at mem
+    exact congrFun (show c=0 from mem) i
+  · intro h
+    apply bot_unique
+    intro c hc
+    change c=0
+    funext i
+    have rel : (∑ j, c j • r j)=0 := by
+      simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using hc
+    exact Fintype.linearIndependent_iff.mp h c rel i
 
 /-- One numerical region for the genuine full corank and the actual
 disabled complements, with the previous fixed cutoffs, scalar fields
@@ -226,7 +270,8 @@ theorem compactRewrittenCorankAndComplements [CompactSpace M]
     let G₀ (w : P) (j : S a) := F w j.val
     have iffLI (w : P) (x : M) : Module.finrank ℝ (Fintype.linearCombination ℝ (fun j : S a => sq w x j.val)).ker ≤ 0 ↔
         LinearIndependent ℝ (fun j : S a => sq w x j.val) := by
-      rw [Nat.le_zero,Submodule.finrank_eq_zero,LinearMap.ker_eq_bot,linearIndependent_iff_injective_fintypeLinearCombination]
+      rw [Nat.le_zero]
+      exact finiteRowKernel_zero_iff _
     obtain ⟨U,hU,hwU,hm⟩ := compactScalarCorankWindow atlas b G₀ (fun w j => (hFam j.val).1 w)
       (fun j => (hFam j.val).2) (disabled a) (hD a).isCompact w₀ 0 (fun x hx => (iffLI _ _).2 (hseed.2 a x hx))
     exact ⟨U,hU,hwU,fun w hw x hx => (iffLI _ _).1 (hm w hw x hx)⟩
@@ -276,10 +321,12 @@ theorem numericalScalar_registered {N : Type*} [Fintype N] (raw : N → M → �
   let left : Matrix B L ℝ := fun i j => w (.inr (.inr (.inr (.inl (i,j)))))
   let right : Matrix B L ℝ := fun i j => w (.inr (.inr (.inr (.inr (i,j)))))
   have h := congrFun (congrFun (registerCoefficientMatrix_mul (n := 1) oL oR oU left right F) i) 0
-  change (characterReadingMatrix w * Matrix.of F) i 0 = registeredScalarRead oL oR (fun s => w (.inr (.inr s))) i
-    (fun j => F j 0)
-  rw [registeredScalarRead_column,registeredSampleMap_apply]
-  exact h
+  let A₀ : Matrix (RegisteredNames (CharacterLine n) B B J) (RegisteredInputs L L U J) ℝ :=
+    characterReadingMatrix w
+  have col := registeredScalarRead_column oL oR (fun t => w (.inr (.inr t))) i F 0
+  rw [registeredSampleMap_apply] at col
+  change (∑ j, A₀ i j*F j 0)=registeredScalarRead oL oR (fun t => w (.inr (.inr t))) i (fun j => F j 0)
+  exact h.trans col.symm
 
 theorem numericalScalar_atlasFirstFamily {S : Type*} [TopologicalSpace S] (atlas : FiniteJetAtlas I M)
     (b : Module.Basis (Fin n) ℝ E) (read : S → CharacterNumbers n U L B) (hr : Continuous read)
@@ -344,14 +391,18 @@ variable {J E H M : Type*} [Fintype J] [NormedAddCommGroup E] [NormedSpace ℝ E
 theorem intrinsicSquare_const_mul (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (s : ℝ) (x : M) :
     intrinsicScalarSquare (I := I) (fun y => s*f y) x = s^2 • intrinsicScalarSquare (I := I) f x := by
   have h := linearMaterialPotential_first (I := I) (fun _ : Unit => s) (fun _ => f) (fun _ => hf) x
-  simp [linearMaterialPotential,linearMaterialFirst] at h
+  have eq : linearMaterialPotential (fun _ : Unit => s) (fun _ => f)=fun y => s*f y := by
+    funext y
+    simp [linearMaterialPotential]
+  rw [eq] at h
+  simp [linearMaterialFirst] at h
   ext u v
   simp only [intrinsicScalarSquare,h,LinearMap.smulRight_apply,LinearMap.smul_apply,smul_eq_mul]
   ring
 
 /-- Rowwise nonzero constants preserve the full relation dimension
 exactly, for any sublist, including each fixed funding complement. -/
-theorem scaledRowKernel_finrank {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem scaledRowKernel_finrank {V : Type*} [AddCommMonoid V] [Module ℝ V]
     (s : J → ℝ) (hs : ∀ i, s i ≠ 0) (r : J → V) :
     Module.finrank ℝ (Fintype.linearCombination ℝ (fun j => s j • r j)).ker =
     Module.finrank ℝ (Fintype.linearCombination ℝ r).ker := by
@@ -397,6 +448,7 @@ theorem electIntegerCharactersAndShiftInRegion {pos : 0 < n}
   have hseed : HasNumericalSeed n T W := by
     refine ⟨old,basic,s,?_⟩
     change (packCharacterNumbers axis old basic,s) ∈ V
+    change packCharacterNumbers axis old basic=w at he
     rwa [he]
   obtain ⟨N₁,N₂,A,N,a,b,z,c,h₁,h₂,hA,hN,hm,hexact,hrest,hc,hp⟩ :=
     electInFiniteOldPlane pos T W hW hseed Nmin
@@ -411,8 +463,8 @@ variable {Iso U L Mark N E H M : Type*} [Fintype Iso] [Fintype U] [Fintype L] [F
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M] [CompactSpace M] {n q v p : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
+local instance rewrittenIntegerPoints (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance rewrittenIntegerFlags (n : ℕ) (pos : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
   Fintype.ofFinite _
 
 /-- Interpret the numerical table as exactly the old, paid and
@@ -428,7 +480,7 @@ theorem characterPhysicalFields_integer {pos : 0 < n} {T : Fin 2 → Matrix Mark
       vertexScalarScale (oldBatchScale z.oldScale₁ z.oldScale₂) (fun a => (z.masterScale a : ℝ)) i *
       characterPhysicalFields (z.normalized axis) raw i x := by
   let w := z.normalized axis
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : CharacterLine n → ℝ := oldBatchScale z.oldScale₁ z.oldScale₂
   funext x
   rw [z.integerRead_stretch]
   simp only [characterPhysicalFields,numericalScalar,linearMaterialPotential,Finset.mul_sum]
@@ -462,9 +514,9 @@ theorem rewrittenRowsGood_scale {pos : 0 < n} (F : Fin q → M → ℝ) (hf : �
   · intro a x hx
     simp_rw [hh]
     have hold := h.2 a x hx
-    rw [linearIndependent_iff_injective_fintypeLinearCombination,← LinearMap.ker_eq_bot,← Submodule.finrank_eq_zero] at hold ⊢
+    apply (finiteRowKernel_zero_iff _).mp
     rw [scaledRowKernel_finrank _ (fun j => pow_ne_zero 2 (hs j.val))]
-    exact hold
+    exact (finiteRowKernel_zero_iff _).mpr hold
 
 /-- On a genuine common material seed, intersect all sparse graph
 windows with the full-corank and both closed-complement windows before
@@ -521,7 +573,7 @@ theorem electIntegerRewrittenRowsOnSameMaterial (C Δ : ℕ) (pos : 0 < n)
   obtain ⟨z,hz⟩ := electIntegerCharactersAndShiftInRegion (pos := pos) axis T Nmin region hregion
     ⟨(num,c),⟨⟨hv,h₀⟩,mem_iInter.mpr hmem⟩⟩
   let w' := z.normalized axis
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : CharacterLine n → ℝ := oldBatchScale z.oldScale₁ z.oldScale₂
   let d (a : Fin 2) : ℝ := z.masterScale a
   let scale (i : Fin q) := heldScalarScale s d (name i)
   have hscl (i) : scale i ≠ 0 := by

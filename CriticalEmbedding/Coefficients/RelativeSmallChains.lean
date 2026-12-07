@@ -87,6 +87,15 @@ theorem fullComplex_d (A : Set X) (k : ℕ) :
   ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (FullGroup A j))
     (fun j : ℕ => ModuleCat.ofHom (fullBoundary A j)) k
 
+theorem full_d_apply (A : Set X) (k : ℕ) (q : FullGroup A (k+1)) :
+    (fullComplex A).d (k+1) k q=fullBoundary A k q :=
+  congrArg (fun g : (fullComplex A).X (k+1) ⟶ (fullComplex A).X k => g q) (fullComplex_d A k)
+
+theorem small_d_apply (U : J → Set X) (A : Set X) (k : ℕ) (q : SmallGroup U A (k+1)) :
+    (smallComplex U A).d (k+1) k q=smallBoundary U A k q :=
+  congrArg (fun g : (smallComplex U A).X (k+1) ⟶ (smallComplex U A).X k => g q)
+    (smallComplex_d U A k)
+
 def includeGroup (U : J → Set X) (A : Set X) (k : ℕ) :
     SmallGroup U A k →ₗ[ℤ] FullGroup A k :=
   (dropped U A k).mapQ _ (small X U k).subtype fun _ h => h
@@ -119,8 +128,7 @@ theorem full_d_project (A : Set X) (k : ℕ) (c : SingularChain X k) :
     change 0=fullProjection A 0 0
     exact (map_zero _).symm
   | succ k =>
-    rw [fullComplex_d]
-    rfl
+    exact full_d_apply A k (fullProjection A (k+1) c)
 
 theorem small_d_project (U : J → Set X) (A : Set X) (k : ℕ) (c : small X U k) :
     (smallComplex U A).d k (k-1) (smallProjection U A k c)=
@@ -131,8 +139,7 @@ theorem small_d_project (U : J → Set X) (A : Set X) (k : ℕ) (c : small X U k
     change 0=smallProjection U A 0 0
     exact (map_zero _).symm
   | succ k =>
-    rw [smallComplex_d]
-    rfl
+    exact small_d_apply U A k (smallProjection U A (k+1) c)
 
 theorem full_cycle_iff (A : Set X) (k : ℕ) (c : SingularChain X k) :
     (fullComplex A).d k (k-1) (fullProjection A k c)=0 ↔ outgoing X k c∈inside X A (k-1) := by
@@ -205,50 +212,54 @@ theorem inclusion_homology_isIso (U : J → Set X) (A : Set X)
   apply chain_isIso (inclusion U A) k
   apply isIso_of_representatives_and_fillings (chainArrow (inclusion U A) k)
   · intro y
-    obtain ⟨c,hc⟩ := (inside X A k).mkQ_surjective y.val
+    let y₀ : FullGroup A k := y.val
+    obtain ⟨c,hc⟩ := (inside X A k).mkQ_surjective y₀
     have dc : outgoing X k c∈inside X A (k-1) := (full_cycle_iff A k c).mp (by
       calc
-        (fullComplex A).d k (k-1) (fullProjection A k c)=(fullComplex A).d k (k-1) y.val :=
+        (fullComplex A).d k (k-1) (fullProjection A k c)=(fullComplex A).d k (k-1) y₀ :=
           congrArg ((fullComplex A).d k (k-1)) hc
         _ = 0 := y.property)
     obtain ⟨s,hs,ds,b,hb⟩ := relative_representative U A hU cover c dc
     refine ⟨smallCycle U A k ⟨s,hs⟩ ds,fullProjection A (k+1) b,?_⟩
     change (fullComplex A).d (k+1) k (fullProjection A (k+1) b)=
-      y.val-fullProjection A k s
-    rw [fullComplex_d]
-    change fullProjection A k (differential X k b)=y.val-fullProjection A k s
+      y₀-fullProjection A k s
+    apply (full_d_apply A k (fullProjection A (k+1) b)).trans
+    change fullProjection A k (differential X k b)=y₀-fullProjection A k s
     calc
       fullProjection A k (differential X k b)=fullProjection A k (c-s) := by
         apply (Submodule.Quotient.eq _).mpr
         have h := (inside X A k).neg_mem hb
         convert h using 1 <;> abel
-      _ = y.val-fullProjection A k s := by rw [map_sub]; exact congrArg (fun q => q-fullProjection A k s) hc
+      _ = y₀-fullProjection A k s := by rw [map_sub]; exact congrArg (fun q => q-fullProjection A k s) hc
   · intro x hx
-    obtain ⟨c,hc⟩ := (dropped U A k).mkQ_surjective x.val
+    let x₀ : SmallGroup U A k := x.val
+    obtain ⟨c,hc⟩ := (dropped U A k).mkQ_surjective x₀
     have dc : outgoing X k c.val∈inside X A (k-1) := (small_cycle_iff U A k c).mp (by
       calc
-        (smallComplex U A).d k (k-1) (smallProjection U A k c)=(smallComplex U A).d k (k-1) x.val :=
+        (smallComplex U A).d k (k-1) (smallProjection U A k c)=(smallComplex U A).d k (k-1) x₀ :=
           congrArg ((smallComplex U A).d k (k-1)) hc
         _ = 0 := x.property)
     obtain ⟨bq,hbq⟩ := hx
-    obtain ⟨b,hb⟩ := (inside X A (k+1)).mkQ_surjective bq
+    let b₀ : FullGroup A (k+1) := bq
+    have hb₀ : (fullComplex A).d (k+1) k b₀=includeGroup U A k x₀ := hbq
+    obtain ⟨b,hb⟩ := (inside X A (k+1)).mkQ_surjective b₀
     have e : fullProjection A k (differential X k b)=fullProjection A k c.val := by
       calc
-        fullProjection A k (differential X k b)=
-            (fullComplex A).d (k+1) k (fullProjection A (k+1) b) := by rw [fullComplex_d]; rfl
-        _ = (fullComplex A).d (k+1) k bq := congrArg ((fullComplex A).d (k+1) k) hb
-        _ = (inclusion U A).f k x.val := hbq
-        _ = (inclusion U A).f k (smallProjection U A k c) := congrArg ((inclusion U A).f k) hc.symm
+        fullProjection A k (differential X k b)=fullBoundary A k b₀ := congrArg (fullBoundary A k) hb
+        _ = includeGroup U A k x₀ := (full_d_apply A k b₀).symm.trans hb₀
+        _ = includeGroup U A k (smallProjection U A k c) := congrArg (includeGroup U A k) hc.symm
         _ = fullProjection A k c.val := rfl
     have err : differential X k b-c.val∈inside X A k := (Submodule.Quotient.eq _).mp e
     obtain ⟨a,ha,ea⟩ := relative_filling U A hU cover c.val c.property dc b err
     refine ⟨smallProjection U A (k+1) ⟨a,ha⟩,?_⟩
-    change (smallComplex U A).d (k+1) k (smallProjection U A (k+1) ⟨a,ha⟩)=x.val
+    change (smallComplex U A).d (k+1) k (smallProjection U A (k+1) ⟨a,ha⟩)=x₀
     calc
       (smallComplex U A).d (k+1) k (smallProjection U A (k+1) ⟨a,ha⟩)=
-          smallProjection U A k (subBoundary U k ⟨a,ha⟩) := by rw [smallComplex_d]; rfl
-      _ = smallProjection U A k c := (Submodule.Quotient.eq _).mpr ea
-      _ = x.val := hc
+          smallProjection U A k (subBoundary U k ⟨a,ha⟩) := small_d_apply U A k _
+      _ = smallProjection U A k c := by
+        have member : subBoundary U k ⟨a,ha⟩-c∈dropped U A k := ea
+        exact (Submodule.Quotient.eq (dropped U A k)).mpr member
+      _ = x₀ := hc
 
 def smallHomologyIso (U : J → Set X) (A : Set X)
     (hU : ∀ j,IsOpen (U j)) (cover : ∀ x,∃ j,x∈U j) (k : ℕ) :
@@ -271,9 +282,9 @@ theorem fullChain_condition (A : Set X) :
   apply LinearMap.ext
   change ∀ c : SingularChain (TopCat.of A) k, _
   intro c
-  change fullProjection A k (push (SupportedSingular.embed A) k c)=0
+  change fullProjection A k (SignedSingular.push (SupportedSingular.embed A) k c)=0
   apply (Submodule.Quotient.mk_eq_zero _).mpr
-  change push (SupportedSingular.embed A) k c∈inside X A k
+  change SignedSingular.push (SupportedSingular.embed A) k c∈inside X A k
   rw [← SupportedSingular.range_push A k]
   exact ⟨c,rfl⟩
 
@@ -283,10 +294,10 @@ def fullCofork (A : Set X) : CokernelCofork (mapComplex (SupportedSingular.embed
 def fullIsColimit (A : Set X) : IsColimit (fullCofork A) :=
   HomologicalComplex.isColimitOfEval _ _ fun k =>
     (CokernelCofork.isColimitMapCoconeEquiv (fullCofork A) (HomologicalComplex.eval _ _ k)).symm
-      (ModuleCat.isColimitCokernelCofork (ModuleCat.ofHom (push (SupportedSingular.embed A) k))
+      (ModuleCat.isColimitCokernelCofork (ModuleCat.ofHom (SignedSingular.push (SupportedSingular.embed A) k))
         (ModuleCat.ofHom (fullProjection A k))
         (LinearMap.exact_iff.mpr (by
-          change (inside X A k).mkQ.ker=(push (SupportedSingular.embed A) k).range
+          change (inside X A k).mkQ.ker=(SignedSingular.push (SupportedSingular.embed A) k).range
           rw [Submodule.ker_mkQ,SupportedSingular.range_push])) (inside X A k).mkQ_surjective)
 
 /-- Identification with the original library complex of (X,A), rather

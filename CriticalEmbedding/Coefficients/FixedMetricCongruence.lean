@@ -19,20 +19,30 @@ namespace CriticalEmbedding.Coefficients
 open Matrix Set MeasureTheory Module Continuation Function
 open scoped BigOperators Classical ContDiff Topology
 
+private local instance metricMatrixNorm {I J K : Type*} [Fintype I] [Fintype J] [NormedAddCommGroup K] :
+    NormedAddCommGroup (Matrix I J K) := inferInstanceAs (NormedAddCommGroup (I → J → K))
+
+private local instance metricMatrixSpace {I J K 𝕜 : Type*} [Fintype I] [Fintype J] [NormedField 𝕜]
+    [NormedAddCommGroup K] [NormedSpace 𝕜 K] : NormedSpace 𝕜 (Matrix I J K) :=
+  inferInstanceAs (NormedSpace 𝕜 (I → J → K))
+
 section Realization
 
 variable {n d v : ℕ} {O U A L B R J S : Type*} [Fintype O] [Fintype U] [Fintype A] [Fintype L]
   [Fintype B] [Fintype R] [Fintype J] [Fintype S]
 
-def rawElementaryMatrix (e : Fin d ≃ S) : (S → Fin n → ℝ) →L[ℝ] Matrix (Fin n) (Fin d) ℝ :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    (ContinuousLinearMap.proj i).comp (ContinuousLinearMap.proj (e j))
+def rawElementaryMatrix (e : Fin d ≃ S) : (S → Fin n → ℝ) →L[ℝ] Matrix (Fin n) (Fin d) ℝ := by
+  change (S → Fin n → ℝ) →L[ℝ] (Fin n → Fin d → ℝ)
+  exact ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
+    (ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.proj (e j) : (S → Fin n → ℝ) →L[ℝ] (Fin n → ℝ))
 
 theorem rawElementaryMatrix_onto (e : Fin d ≃ S) : Surjective (rawElementaryMatrix (n := n) e) := by
   intro X
   refine ⟨fun j i => X i (e.symm j),?_⟩
   ext i j
-  simp [rawElementaryMatrix]
+  change X i (e.symm (e j)) = X i j
+  rw [e.symm_apply_apply]
 
 def physicalCoefficientColumns (e : Fin d ≃ RegisteredInputs L R U J)
     (ord : Fin v ≃ RegisteredNames O A B J) (w : JointNumberSpace O U A L B R) : Matrix (Fin d) (Fin v) ℝ :=
@@ -189,9 +199,8 @@ theorem fixedMetric_allRealPlanes_projection_null (C₀ : Matrix (Fin d) (Fin v)
       (smooth_affineGraphWitness star).contDiffOn) contDiffOn_const
   have hcost : Module.finrank ℝ (X × Grass) + Module.finrank ℝ (AffineGraphSlot star → ℝ) < (a+1).choose 2 := by
     have hgrass : Module.finrank ℝ Grass = a*(n-a) := by
-      change Module.finrank ℝ (Fin a → Fin (n-a) → ℝ) = _
-      rw [Module.finrank_pi_fintype]
-      simp [Module.finrank_fin_fun]
+      change Module.finrank ℝ (Matrix (Fin a) (Fin (n-a)) ℝ) = _
+      simp only [Module.finrank_matrix,Module.finrank_self,Fintype.card_fin,mul_one]
     rwa [Module.finrank_prod,hgrass,affineGraphWitness_finrank]
   have hnul (j : Fin a ↪ Fin n) : volume (Prod.fst '' bad j) = 0 := by
     have hGsym (x : X × Grass) : (G j x).IsSymm := by
@@ -259,16 +268,22 @@ private theorem fixedMetricRaw_regular (atlas : FiniteJetAtlas I M)
   let read := affineRestrictedElementaryReadings atlas f₀ b names (Equiv.refl (Fin n)).toEmbedding c
   let π := fun z : (Fin p → ℝ) × E => (coords z.1,z.2)
   have hπ : ContDiff ℝ ∞ π := (coords.contDiff.comp contDiff_fst).prodMk contDiff_snd
+  have maps : MapsTo π ((univ : Set (Fin p → ℝ)) ×ˢ V) (univ ×ˢ V) :=
+    fun _ hz => ⟨mem_univ _,hz.2⟩
   constructor
-  · exact L.contDiff.comp_contDiffOn (h.1.comp hπ.contDiffOn (fun _ hz => ⟨mem_univ _,hz.2⟩))
+  · exact L.contDiff.comp_contDiffOn (h.1.comp hπ.contDiffOn maps)
   · intro t x hx
     have ht : (coords t,x) ∈ univ ×ˢ V := ⟨mem_univ _,hx⟩
-    have hs := (h.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds ht)).differentiableAt
+    have hs : DifferentiableAt ℝ read (coords t,x) := (h.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds ht)).differentiableAt
       (by simp)
-    have hd := hs.comp (coords t) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x).differentiableAt
+    have hfix : HasFDerivAt (fun u : FiniteJetParameters atlas N => (u,x))
+        (ContinuousLinearMap.inl ℝ (FiniteJetParameters atlas N) E) (coords t) :=
+      hasFDerivAt_prodMk_left _ _
+    have hd : DifferentiableAt ℝ (read ∘ fun u : FiniteJetParameters atlas N => (u,x)) (coords t) :=
+      hs.comp (coords t) hfix.differentiableAt
     have he := ((L.hasFDerivAt.comp (coords t) hd.hasFDerivAt).comp t coords.toContinuousLinearMap.hasFDerivAt).fderiv
-    change Surjective (fderiv ℝ (fun u => L (read (coords u,x))) t)
-    rw [show fderiv ℝ (fun u => L (read (coords u,x))) t = _ from he]
+    change Surjective (fderiv ℝ (((fun u => L u) ∘ read ∘ fun u => (u,x)) ∘ fun u => coords u) t)
+    rw [he]
     exact ((rawElementaryMatrix_onto e).comp (h.2 (coords t) x hx)).comp coords.surjective
 
 variable {O U A L B R J : Type*} [Fintype O] [Fintype U] [Fintype A] [Fintype L] [Fintype B]
@@ -286,7 +301,7 @@ theorem ae_fixedNumericalMetricLibrary {K : Type*} [Countable K]
     (f₀ : N → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ j)) (b : Module.Basis (Fin n) ℝ E)
     (names : RegisteredInputs L R U J ↪ N) (g : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
     (hsym : ∀ c x, (g c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (g c) (extChartAt I (c : M)).target)
-    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
+    (hpos : ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ k : K, ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target,
       ∀ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a → ∀ star : Fin v → Finset (Fin v),
         (∑ i, (star i).card) ≤ C*n*(Nat.sqrt n+1) →
@@ -312,7 +327,7 @@ theorem ae_fixedNumericalMetricLibrary {K : Type*} [Countable K]
     omega
   have hnull := measure_iUnion_null fun k => measure_iUnion_null fun c => measure_iUnion_null (hnul k c)
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hnull] with t ht
-  intro k c x hx H₀ hH star hstar D hD hsupport he
+  intro k c x hx H₀ hH star hstar α Y D hD hsupport he
   apply ht
   refine mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨c,mem_iUnion.mpr ⟨⟨star,hstar⟩,(t,x),⟨⟨mem_univ _,hx⟩,
     H₀,hH,D,hD,hsupport,?_⟩,rfl⟩⟩⟩
@@ -355,7 +370,7 @@ theorem ae_allIntegerCharactersAffineMetric {hn₀ : 0 < n} {T : Fin 2 → Matri
     (f₀ : N → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ j)) (b : Module.Basis (Fin n) ℝ E)
     (names : RegisteredInputs L L U J ↪ N) (g : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ)
     (hsym : ∀ c x, (g c x).IsSymm) (hg : ∀ c, ContDiffOn ℝ ∞ (g c) (extChartAt I (c : M)).target)
-    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
+    (hpos : ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ z : SparseIntegerCharacters n hn₀ B L Name T Nmin,
       ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, ∀ H₀ : Matrix (Fin a) (Fin n) ℝ, H₀.rank = a →
       ∀ star : Fin v → Finset (Fin v), (∑ i, (star i).card) ≤ C*n*(Nat.sqrt n+1) →

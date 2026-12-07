@@ -184,7 +184,7 @@ theorem rewritten_bounded_sparse_null (C : ℕ) (hn : (absoluteBoundedSparseGram
   have hslice : DifferentiableAt ℝ (fun t => F (t,y.2)) y.1 :=
     DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,y.2)) (g := F) y.1 hdiff
       (hasFDerivAt_prodMk_left (𝕜 := ℝ) y.1 y.2).differentiableAt
-  let G := effectiveSampleRead (sparseWitnessRows star i z u)
+  let G := effectiveSampleRead (a := n) (sparseWitnessRows star i z u)
   have he (t : Fin p → ℝ) : T (F (t,y.2)) = fun a j => registerSynthesis
       (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) (fun i j => w (.inr (.inr (.inl (i,j)))))
       (fun i j => w (.inr (.inr (.inr (.inl (i,j)))))) (fun i j => w (.inr (.inr (.inr (.inr (i,j))))))

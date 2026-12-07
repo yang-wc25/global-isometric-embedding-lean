@@ -1,4 +1,11 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.OriginalFiniteRelativeHomology
+import CriticalEmbedding.Coefficients.OrientationRestrictionArrow
+import CriticalEmbedding.Coefficients.SignedCoverArrows
+import CriticalEmbedding.Coefficients.RetainedMarkArrow
+import CriticalEmbedding.Coefficients.TrueRetainedSignedInclusion
+import CriticalEmbedding.Coefficients.NativeMovingCubicFrame
+import CriticalEmbedding.Coefficients.NestedCarrierResolution
 import CriticalEmbedding.Coefficients.NestedNormalFlags
 import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
 import CriticalEmbedding.Coefficients.NativeMovingMaterialRows
@@ -811,4 +818,11 @@ have an alternating differential and recursively chosen higher fillers.
 Finite supported natural squares descend to the original signed map
 and the actual relative pair comparison; the finite generator and
 kernel assertions still need the global carrier resolution.
+Original relative classes and their relations have finite actual pair
+supports. The retained generator-cover arrow is the genuine push at
+zero polynomial and its signed homology isomorphism follows from the
+original marked inclusion. The carrier resolution now has its real
+signed double complex and augmentation; the augmentation comparison
+and global Thom assembly remain to be completed. Actual moving cubic
+forms retain the same physical compression kernel and measured rows.
 -/

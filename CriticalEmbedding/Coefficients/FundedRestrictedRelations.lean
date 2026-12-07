@@ -331,14 +331,14 @@ theorem genuine_special_graph (hn : 9 ≤ n) (e : Fin v ≃ PhysicalVertices n W
         ((fundedSquares layout enabled c name j).submatrix e e).map (algebraMap ℝ ℂ) ∈ graphStressSpace g.val := by
   intro pos layout
   let inc := fun (j : OldLine n) (p : RetainedPlanePoint n) => p ∈ oldRetainedLines n pos j
-  let allStars := fullStar (oldStar inc) layout
+  let allStars : PhysicalVertices n W → Finset (PhysicalVertices n W) := fullStar (oldStar inc) layout
   let whole (i : Fin v) := (allStars (e i)).map e.symm.toEmbedding
   let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
   let keep := retainedRows split ∅
   let trimmed := trim whole keep
   have hdeg (i : Fin v) : (whole i).card ≤ extendedDegree (oldDegree n)+1 := by
     rw [show (whole i).card = (allStars (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
+    exact (named_fullStar_card (Δ := oldDegree n) (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
   have hcount : keep.card ≤ 7000000*n := by
     simpa only [Finset.card_empty,zero_add] using (retainedRows_card split ∅).trans
       (Nat.add_le_add_left (special_card_le pos) (∅ : Finset W).card)
@@ -426,11 +426,10 @@ theorem ordinary_row_matrix {L Z Q R : Type*} {inc : L → Z → Prop} [Fintype 
   have name_eq : name (ordinarySlot name s) = ordinaryName s := name.apply_symm_apply _
   simp only [fundedSquares,Matrix.map_apply,Matrix.submatrix_apply,Funded.covectorSquare,Matrix.of_apply,
     name_eq,eval,Matrix.single_apply]
-  by_cases hi : ordinaryVertex s = e i <;> by_cases hj : ordinaryVertex s = e j
-  · simp [hi,hj,e.symm_apply_eq.mpr hi,e.symm_apply_eq.mpr hj]
-  · simp [hi,hj,fun h => hj (e.symm_apply_eq.mp h)]
-  · simp [hi,hj,fun h => hi (e.symm_apply_eq.mp h)]
-  · simp [hi,hj,fun h => hi (e.symm_apply_eq.mp h)]
+  have left : e.symm (ordinaryVertex s) = i ↔ ordinaryVertex s=e i := e.symm_apply_eq
+  have right : e.symm (ordinaryVertex s) = j ↔ ordinaryVertex s=e j := e.symm_apply_eq
+  by_cases hi : ordinaryVertex s = e i <;> by_cases hj : ordinaryVertex s = e j <;>
+    simp [left,right,hi,hj]
 
 /-- Formal synthesis in the exact ordering of the elected elementary
 and retained name lists, including the reserve. -/
@@ -473,8 +472,11 @@ theorem funded_initial_integer_bound {b L : ℕ} (hn : 9 ≤ n) (e : Fin v ≃ P
   have hmem (j : Fin h) : ((rows (live j)).submatrix e e).map (algebraMap ℝ ℂ) ∈ graphStressSpace g.val := by
     rcases hpaid j with h | ⟨s,hs⟩
     · exact hsp enabled c hc name _ h
-    · rw [hs,show rows = fundedSquares layout enabled c name from rfl,ordinary_row_matrix layout enabled c name e]
-      exact his s
+    · have eq : ((rows (live j)).submatrix e e).map (algebraMap ℝ ℂ) =
+          Matrix.single (reserveOwner e reserve s) (reserveOwner e reserve s) 1 := by
+        rw [hs]
+        exact ordinary_row_matrix (b := colors n) layout enabled c name e (reserve s)
+      exact (congrArg (fun A : Ambient v => A ∈ graphStressSpace g.val) eq).mpr (his s)
   apply integer_relation_bound T P F hi g.val _ _ (hwin g a ha T hT)
   intro c
   change (∑ i, c i • ((rows (live i)).submatrix e e).map (algebraMap ℝ ℂ)) ∈ graphStressSpace g.val
