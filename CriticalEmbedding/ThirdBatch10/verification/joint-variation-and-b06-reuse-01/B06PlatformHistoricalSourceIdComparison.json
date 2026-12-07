@@ -1,0 +1,80 @@
+{
+  "schema": "B06-historical-source-id-vs-official-payload-identities/v1",
+  "utc": "2026-12-07T06:20:50.082388+00:00",
+  "comparison": "For each name in the recomputed SpectralRatio import closure, directly compared history source_id.bytes/git/sha256 to the official source member's bytes/git_blob/sha256. Paths were not used as evidence of identity.",
+  "input_historical_metadata": {
+    "commit": "28b5b899a1b48f2002dfc8915771162be36eb770",
+    "project_path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-native-closure-03.json.gz",
+    "compressed_identity": [
+      3829608,
+      "f134a61fb08c57b379ee7fbfbf29daf84db040b3",
+      "118f6bd7a9ba366b84b4afa6483a1016cad9e4c90b344250c4e930608e14d9b3"
+    ],
+    "uncompressed_identity": [
+      10916355,
+      "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+      "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+    ],
+    "record_count": 4526,
+    "reachable": 3730,
+    "reachable_platform": 1656,
+    "reachable_project": 1,
+    "reachable_external": 2073
+  },
+  "input_published_metadata_ids_before_and_after": {
+    "B06PlatformArchivePayloadIdentities.json": [
+      1836829,
+      "471e15e647fe7595ff79d9e7866d735de8bdbb80",
+      "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223"
+    ],
+    "B06PlatformArchivePayloadReuseReceipt.json": [
+      5701,
+      "30282b4f03a5e2a94581ea53cc6f7d66a0b435d0",
+      "b491fd8005635ee2545982bc2fc9761b4a71eafcb44e6d57e58735b1c0b14fef"
+    ]
+  },
+  "fixed_platform_names_identity": [
+    44831,
+    "7d998b72be747af68439b9e79aa0b1e26091e31f",
+    "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+  ],
+  "comparison_fields": [
+    "bytes",
+    "git_blob",
+    "sha256"
+  ],
+  "matching_all_three": 1656,
+  "scanned_rows": 1656,
+  "mismatch_by_field": {
+    "bytes": 0,
+    "git_blob": 0,
+    "sha256": 0
+  },
+  "historic_payload_bytes": 22321971,
+  "official_payload_bytes": 22321971,
+  "compared_by_namespace": {
+    "Init": 653,
+    "Lake": 5,
+    "Lean": 790,
+    "Std": 208
+  },
+  "all_three_matched_by_namespace": {
+    "Init": 653,
+    "Lake": 5,
+    "Lean": 790,
+    "Std": 208
+  },
+  "mismatches": [],
+  "sorted_table_encoding": "module name in lexical order; compact JSON arrays [module,bytes,git_blob,sha256], each followed by one LF",
+  "historic_id_table": [
+    242207,
+    "98298d6ac33623d7ebaf8aa8b41e541ec0e1cb9d",
+    "336fd36d221dbc3badf8c0427c5bf362efb09d36ea7b73d33af7f5c390af81db"
+  ],
+  "official_id_table": [
+    242207,
+    "98298d6ac33623d7ebaf8aa8b41e541ec0e1cb9d",
+    "336fd36d221dbc3badf8c0427c5bf362efb09d36ea7b73d33af7f5c390af81db"
+  ],
+  "effective_namespaces_and_loading": "Metadata-only historical source-content comparison. No effective disk path, loader hit, restored toolchain, 6624 historical binary hash equivalence, external-2073 payload or native gate result observed. TB10 did not reopen or extract the release tar, create staging or locks, or execute Lean/Lake."
+}

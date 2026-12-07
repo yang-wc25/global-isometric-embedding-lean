@@ -1,0 +1,113 @@
+{
+  "schema": "tb10-joint-variation-and-b06-root-review-v1",
+  "source_observation_base": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+  "scope": "Only a new owned review directory and append-only owner README. No canonical Lean, frozen formal head, query, controller or subgraph edit.",
+  "mathematics": {
+    "joint_variation": "With the actual masked W_i and common weak operator Lambda both onto, v_j = Lambda* (Lambda Lambda*)^-1 (W_i* (W_i W_i*)^-1 Y_i_eta)_i_eta realizes all groups at the same label; inactive mask gives v_j=0. The Hilbert direct-sum cost is at most 1/sqrt(delta*eta0).",
+    "actual_energy_sphere": "The fixed-value local section uses orthogonal S=span(u,w), V=C P, N=C(I-P), and sqrt radius correction only on N. Rank C>=3 guarantees N nonzero. It preserves energy, C u and C w+v for finite small v. The original sphere spray supplies true finite-parameter tangent realization; full physical normal identification and simultaneous label assembly remain required.",
+    "common_parameter": "Pointwise actual invertible subminors persist on local mark/parameter products. A finite compact cover and one intersection of parameter neighborhoods gives the same parameter ball. Constants may depend on fixed n and geometry; no universal extra Gram floor premise is introduced. H7 native/material derivatives do not pay rotation-parameter derivative errors.",
+    "same_real_pair": "At one already elected real u, the true complex kernel and reads must be the scalar extension of the real ones. A nonzero complex value of the actual real minor p then proves p!=0. A weak quotient minor q with q(x0)=1 defines a nonempty real open set. Existing saturation_polynomial_exists_ne_zero_on_open selects one real pair for both. One actual real reframe A preserves q and p by det(A), det(A)^(r^2).",
+    "not_closed": "The same real u avoiding all original bad sets, physical inclusions, full normal lifts, held/residual comparisons, finite original parameter family and final same-field avoidance remain with the original P01/P03/P04 owners. No new theorem or fatal counterexample asserted."
+  },
+  "source_review": {
+    "mathematical_primary_files": 20,
+    "mathematical_primary_bytes": 200394,
+    "paper_bytes": 262476,
+    "full_byte_identities": true,
+    "root_semantic_focus": "All nine initial short Lean sources; SaturationOpenPolynomial, WeakReadingLinear, WeakNormalGram, NormalFrameNormalization and ComplexifiedGap; selected ComplexificationReuse and five Mathlib API passages. Exact paper passages are the prior fixed source.",
+    "native_provider_closure": false
+  },
+  "B06": {
+    "historical_records": 4526,
+    "recomputed_reachable": 3730,
+    "project": 1,
+    "platform": {
+      "selected_members": 8280,
+      "selected_bytes": 1488936827,
+      "source_bytes": 22321971,
+      "binary_members": 6624,
+      "binary_bytes": 1466614856,
+      "official_table_identity": {
+        "bytes": 1836829,
+        "git_blob": "471e15e647fe7595ff79d9e7866d735de8bdbb80",
+        "sha256": "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223"
+      },
+      "source_ids_equal_three_fields": 1656,
+      "root_source_comparison": {
+        "reachable": 3730,
+        "platform": 1656,
+        "source_all_three_equal": 1656,
+        "source_bytes": 22321971,
+        "counts": {
+          "source": 1656,
+          "olean": 1656,
+          "olean.private": 1656,
+          "olean.server": 1656,
+          "ir": 1656
+        },
+        "sizes": {
+          "source": 22321971,
+          "olean": 269226504,
+          "olean.private": 934012760,
+          "olean.server": 25595736,
+          "ir": 237779856
+        }
+      },
+      "historical_platform_binary_hashes": "The historical platform rows name preinstalled facets but do not retain 6624 per-file hashes; no historical-byte equality claimed.",
+      "upstream_actual_data": "TB07 two actual archive readers; TB01 official data materializer and independent full readback; independent reviewer cross-joined all 8280 rows to TB01 archived MEMBERS identities.",
+      "root_read_method": "One oversized command return was truncated and not accepted. Seven complete ASCII segments were joined and the exact 1836829-byte Git/SHA identity verified before parsing all rows. No packaged program or archive payload run."
+    },
+    "external": {
+      "source_matches": 2073,
+      "source_bytes": 25341664,
+      "historical_ordered_edges": 8303,
+      "explicit_source_occurrences": 6308,
+      "actual_ilean_structure_matches": 2073,
+      "actual_ilean_individual_bytes_SHA_matches": 2072,
+      "LTAR_container_SHA_available": 2073,
+      "new_decoded_olean_SHA_in_compared_recovery_tables": 0,
+      "remaining_ilean_digest": "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "additive_scope": "The 9809-byte two-team receipt and its 1740-byte audit retain earlier 2072/2071/2072 counts. The 6331-byte successor handoff and 2609-byte audit add TB01 Sqrt evidence without changing older records."
+    },
+    "runtime": {
+      "TB01_data_completion_Issue": 7473764179,
+      "metadata_only": true,
+      "staging_programs_run_by_TB10": 0,
+      "controller_v3_status": "DRAFT_NOT_AUTHORIZED",
+      "old_A1_terminal": "UNKNOWN",
+      "old_lock_release": "UNOBSERVED",
+      "new_queue_binding": "Not supplied by this packet. Original shared coordinator must establish physical write isolation and one queue before any successor native run.",
+      "first_hit_and_actual_target": "UNPAID",
+      "proofwidgets_extra_files": 26,
+      "proofwidgets_extra_bytes": 8953504,
+      "proofwidgets_caveat": "Upstream package-lock staleness may trigger npm install before the later JS errorOnBuild check. Exact file identities alone do not establish freshness.",
+      "new_builds": 0
+    }
+  },
+  "historical_wording": "The 6331-byte handoff's '已提交的8280项表' refers to the table delivered within this team at that time; this packet is its first proposed repository archival. No earlier main publication of that table is inferred.",
+  "prior_publication": {
+    "original_records": 8,
+    "original_bytes": 17949,
+    "source_Issue": 7473796034
+  },
+  "unchanged": {
+    "subgraph": {
+      "bytes": 40312,
+      "git_blob": "8edcca25319f9515801a681197036b01e96ca1b2",
+      "sha256": "0b8018a242fad3e9fb606eae6d6df3a8c4b016b35531a45710811cb0d4003bfb"
+    },
+    "A1_head_bytes": 954,
+    "A1_plan_bytes": 9039,
+    "A1_candidate_native_accepted": false,
+    "C2_C3_C4_C5_A1": false,
+    "J6d_J6e": false,
+    "accepted_own_public_theorems": 2,
+    "accepted_own_anonymous_consumers": 4
+  },
+  "new_canonical_Lean": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "new_native_commands": 0,
+  "new_actual_axiom_outputs": 0,
+  "Theorem1": "OPEN"
+}

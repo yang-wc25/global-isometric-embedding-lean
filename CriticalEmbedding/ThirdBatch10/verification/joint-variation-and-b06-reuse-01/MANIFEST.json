@@ -1,0 +1,190 @@
+{
+  "schema": "tb10-joint-variation-and-b06-manifest-v1",
+  "scope": "20 changed text files: 19 new owned archive files and one append-only owner README; no formal-body or claim edit",
+  "path_prefix": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/",
+  "source_observation_base": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+  "changed_file_count_including_this_manifest": 20,
+  "nonself_file_count": 19,
+  "nonself_bytes": 1982254,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/P04JointCubicVariationReuseReview.md",
+      "bytes": 7371,
+      "git_blob": "6e046fd9e684d1e614dc33f17c2039ac2c2645a5",
+      "sha256": "a19016423ddb3fd836312e95a066b15a271ba1e949166fa9a4d81afc8914030c",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/P04CommonGramFloorHandoff.md",
+      "bytes": 6320,
+      "git_blob": "065add4c1c6d4dfe8a00598d6614079a648c1659",
+      "sha256": "d2c772cd39f0a99afd523697b9922cd9fe4d7078a7e0eed20b485f467fc3df56",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/P04JointCubicVariationIndependentReview.md",
+      "bytes": 3473,
+      "git_blob": "be99801258ea48d0875644e0a2227fd6e6c06765",
+      "sha256": "91305600b51a6588edfbcdb7db9f3778b2ebbf795b3263deae1c26a80a1e9044",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/P03RealRightPairMinorSelectionReview.md",
+      "bytes": 6037,
+      "git_blob": "0b2d60ee4f64797a4fa33075caa89989d39cc8df",
+      "sha256": "0ff4b04e982d8fffe39259ff1695ce86f7707c5dd32260b7c4904a07910eb02f",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/P03RealRightPairMinorSelectionIndependentReview.md",
+      "bytes": 2242,
+      "git_blob": "556a007da75c39682d96d9bd71ddb3402e013f41",
+      "sha256": "e56a37b3e5bd572e65cfb1f9ccda426f631909d20000d099411098d8f690ffa8",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06PlatformArchivePayloadReuseReceipt.json",
+      "bytes": 5701,
+      "git_blob": "30282b4f03a5e2a94581ea53cc6f7d66a0b435d0",
+      "sha256": "b491fd8005635ee2545982bc2fc9761b4a71eafcb44e6d57e58735b1c0b14fef",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06PlatformHistoricalSourceIdComparison.json",
+      "bytes": 2993,
+      "git_blob": "cf426482219490511fc45571c54f6c2bb66b3284",
+      "sha256": "ab1d64c64124badf3fe69b76fb0364f678dce67e645302cf25a15972e6d78566",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06PlatformArchiveMetadataIndependentReview.md",
+      "bytes": 2141,
+      "git_blob": "f2a70e13dffa0892cca08183a2f0c835d68314dd",
+      "sha256": "8ddca4e47bd0d79642f063fb876bb87ca3687731ed61ebd6977179f6a3b175e8",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06External2073SourceAndIleanReuseReceipt.json",
+      "bytes": 9809,
+      "git_blob": "112783497f988eb5b7dd8203cb18485e995441a0",
+      "sha256": "c88fec5e89d72d1c451d1196c25a2be56d33e4ec321c9f53bb9439d3ff46dcc8",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06External2073SourceAndIleanIndependentReview.md",
+      "bytes": 1740,
+      "git_blob": "c1b79ce26a272f41fdc6e999fa6aae3e700d4195",
+      "sha256": "a1985427e250091249e87f2f397d0b95c85d2fd69191ce907efe922f090e0977",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06SuccessorDomainFirstHitHandoff.md",
+      "bytes": 6331,
+      "git_blob": "b44389b02d0bdb0434af10b6ebfd482f335c5a59",
+      "sha256": "d1102732d90950f672aaba53cc03f224f89b2b065ea59ece3b7d4fa10126c530",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06SuccessorDomainFirstHitIndependentReview.md",
+      "bytes": 2609,
+      "git_blob": "e7eea2cdd00a5986b3bd67f14bec6047b4271bd7",
+      "sha256": "45f5320de0d6b60d284adbfe3a30b0f00157e5ec6b96b451f9f9a5ac8be3956e",
+      "provenance": "Preserved original source review / independent review; no new native result"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/B06PlatformArchivePayloadIdentities.json",
+      "bytes": 1836829,
+      "git_blob": "471e15e647fe7595ff79d9e7866d735de8bdbb80",
+      "sha256": "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223",
+      "provenance": "8280 official platform source/facet metadata rows, selected from TB07 and matched to TB01 archived staging manifest; not a new tar or runtime read"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/SOURCES.json",
+      "bytes": 9102,
+      "git_blob": "ad549814c6f410b4c9f0f22baff0039b3b0aa366",
+      "sha256": "dd170b22a3a19ed78e566ff81fc7d3c3adf631cd496957332a7a12af52ff27c5",
+      "provenance": "Fixed mathematical source identities and scope"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/prior-publication-originals.json",
+      "bytes": 21941,
+      "git_blob": "43f82478607d96b592c363e22454e24e5c1c8a73",
+      "sha256": "e5b01da27e358d1e46171d76f0e87213dd465b2a4cdb199dff104b4650c9cfa4",
+      "provenance": "Eight literal original records of the preceding publication"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/root-review.json",
+      "bytes": 6738,
+      "git_blob": "9012615852dff118defaa3638844cc4148b11b28",
+      "sha256": "29136fdedd09ede503ebce5381bf6bab50748e3c09422b9591ff2151a6aa77c1",
+      "provenance": "Root semantic and exact data-boundary review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/README.md",
+      "bytes": 2532,
+      "git_blob": "144df19caafd3c4297e023911b970da13f0ef679",
+      "sha256": "cc6a39e7e61f37d59762fdaa5b7564611e390f1ece484b2993ae8596c6cb98f2",
+      "provenance": "Packet index and additive evidence scopes"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/joint-variation-and-b06-reuse-01/source-toolchain-issue-7473764179.md",
+      "bytes": 7194,
+      "git_blob": "47f435d4a1b26e7713300f16690868711a106172",
+      "sha256": "69ba81f32318af1cec2c8acf2a5aafdebcd834946a9da49110f9523946368d12",
+      "provenance": "Fresh complete original TB01 data-completion Issue body; no native authorization"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 41151,
+      "git_blob": "5722e6a403c7357bb18c8804261f6d5ae83e927f",
+      "sha256": "4120bbc32622aef2c9a15ce12d43cb377c8ecc8081f9112875bc2d6dca84444f",
+      "provenance": "Append-only owner index"
+    }
+  ],
+  "old_README": {
+    "bytes": 40195,
+    "git_blob": "8d35f767a9e3b54c54344927d09b4d22817bd3cb",
+    "sha256": "1463dcf43a51b0fa2526ff7f918f020c3f78e4b086c0b27679d55bedbc91a664"
+  },
+  "README_append": {
+    "bytes": 956,
+    "git_blob": "bcfaf9da557dda409779064993b6ddf6b1f1e5cc",
+    "sha256": "cacd06ceaaa6567533d8e5db1f8c6c34bb2eabafe5428a9371c7ccf2758af1fa"
+  },
+  "unchanged_subgraph": {
+    "bytes": 40312,
+    "git_blob": "8edcca25319f9515801a681197036b01e96ca1b2",
+    "sha256": "0b8018a242fad3e9fb606eae6d6df3a8c4b016b35531a45710811cb0d4003bfb"
+  },
+  "original_reviews": {
+    "count": 12,
+    "bytes": 56767
+  },
+  "platform_member_table": {
+    "bytes": 1836829,
+    "rows": 8280,
+    "identity": {
+      "bytes": 1836829,
+      "git_blob": "471e15e647fe7595ff79d9e7866d735de8bdbb80",
+      "sha256": "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223"
+    }
+  },
+  "prior_originals": {
+    "count": 8,
+    "bytes": 17949
+  },
+  "source_roster": {
+    "count": 21,
+    "bytes": 462870
+  },
+  "old_owned_tree": "68c56c4604f18ef358978e0d0176937efac2c5f2",
+  "old_owned_leaves": 334,
+  "changes": {
+    "canonical_Lean": 0,
+    "new_public_names": 0,
+    "new_claims": 0,
+    "new_native_commands": 0,
+    "actual_axiom_outputs": 0
+  },
+  "Theorem1": "OPEN"
+}

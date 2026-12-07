@@ -1,0 +1,143 @@
+{
+  "schema": "TB10_B06_official_archive_payload_metadata_reuse/v1",
+  "checked_utc": "2026-12-07T06:15:03.840076+00:00",
+  "scope": "TB10 checked published TB07 metadata and member identities without opening the release archive, loading artifacts, staging, locks, or Lean/Lake. The identities below are the actual official-release member hashes observed independently by TB07 in two successful data reads. Effective filesystem paths, first-hit selection, compatibility with a recovered runtime or historic loader, and all project/native gates remain unobserved in this check.",
+  "source_reports": [
+    {
+      "path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/MANIFEST.json",
+      "identity": [
+        3016,
+        "1805c0b5b454d5622deccbd9a4ae82ce4e3b8dbd",
+        "ca62f016bea4399435fe99cc2f5c504ce53e3fad6c42c69891007244e46eab07"
+      ],
+      "members_verified": 14,
+      "member_bytes_verified": 2688861
+    },
+    {
+      "path": "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/manifest.json",
+      "identity": [
+        992,
+        "9713afa3946c675f91e567b9647a642c14bc8b09",
+        "49389291988612198bf98544830ba9378fe102dadf6f0b7822c667dbe7370a26"
+      ],
+      "members_verified": 4,
+      "member_bytes_verified": 14974
+    }
+  ],
+  "upstream_inputs": {
+    "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/verify-core-implicit-init.py": [
+      6667,
+      "0eca4d1d8b78c95083f5b974a8d2b12c536f36b4",
+      "0527a59d93d519a195b598cb74dc4b07ff976c9292d75d7072741fa832734f0b"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/verify-core-and-init-as-run.py": [
+      7698,
+      "395484d1a5416ce6565c9f88a07527d264f69741",
+      "84d1c024824cd12af73bb650e967a6a58291a1920e2c67aac898ae10e8f1bd3b"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/core-facets-9936.jsonl": [
+      1578236,
+      "de580ac1d936c45f4ac16adf940578f060889c6a",
+      "bfcbe0dc63dbee584d9ded87f4a6313958b41cf3571cdf8174ccaecc92c7b017"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/actual-core-source-and-ilean-1656.jsonl": [
+      960463,
+      "5fe621c6ecc613b08aa05b6c53ee483ec45b7469",
+      "fec80bb697e50b5695ba4a11be7824fe935da9a3d306030af617db3ec14f19a8"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/core-source-and-facet-run.actual.json": [
+      3013,
+      "e3d53ced547fec7d18b8f5bf486093f877b34d11",
+      "adb735ceb94ecfd51242e0e066de646ec2a4d561d2cf77cd535566211b46180d"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/actual-independent-tool-returns.json": [
+      2153,
+      "7bc6ff43fd098d85747a9c72298a3ef4baa11922",
+      "d82b0f2af602958be61e5f66a6c1840dfcb192718d6e54f573dfd62100855964"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/independent-r13-init-closure-review-01/review.md": [
+      3286,
+      "8a47cef1255944d8c9ce7f79049adadac73c0aa9",
+      "98ac3e33f39201e85030207462001da11d1dd49960d109fd4321137ee0d1ebe8"
+    ]
+  },
+  "upstream_runs": {
+    "owner": [
+      28117,
+      "7093c6",
+      0
+    ],
+    "independent": [
+      3540,
+      "7999e1",
+      0
+    ]
+  },
+  "upstream_release": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/official-assets-01/lean-4.35.0-linux.tar.zst",
+    "bytes": 594481375,
+    "git_blob_from_NB10_whole_archive_receipt": "3c08b06a4d4d524c3806e65f4cd498243845caf7",
+    "sha256_checked_by_both_TB07_readers": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "tar_index": {
+      "identity": [
+        1524978,
+        "a79a2defa8b564e0582a04aa5a3ba3408e9ad6dd",
+        "cf857b188b262fae3a946b994e74e3f4957f449674c186893f1cbb7360104f8a"
+      ],
+      "unique_members": 18571
+    },
+    "ileans_parsed_by_TB07": 2546
+  },
+  "crosswalk": {
+    "actual_identical_module_list": [
+      44831,
+      "7d998b72be747af68439b9e79aa0b1e26091e31f",
+      "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+    ],
+    "module_count": 1656,
+    "counts": {
+      "source": 1656,
+      "olean": 1656,
+      "olean.private": 1656,
+      "olean.server": 1656,
+      "ir": 1656
+    },
+    "selected_payload_bytes_by_kind": {
+      "source": 22321971,
+      "olean": 269226504,
+      "olean.private": 934012760,
+      "olean.server": 25595736,
+      "ir": 237779856
+    },
+    "selected_payload_bytes": 1488936827,
+    "total_selected_members": 8280,
+    "all_regular_nonempty_unique_with_matching_index_bytes": true,
+    "independent_source_hash_comparisons": 1656,
+    "independent_binary_facet_hash_comparisons": 9936,
+    "seven_kind_union_bytes": 1554104725,
+    "six_binary_facets_bytes": 1531782754,
+    "excluded_binary_facets": {
+      "ir.sig": {
+        "members": 1656,
+        "bytes": 291456
+      },
+      "ilean": {
+        "members": 1656,
+        "bytes": 64876442
+      }
+    },
+    "six_facet_minus_selected_bytes": 42845927,
+    "difference_formula": "ilean + ir.sig - source; six upstream binary facets exclude source; source IDs come from the separate source/ilean table.",
+    "source_layout": "Actual source member paths from TB07. Five Lake names use src/lean/lake/Lake; all binary member paths use lib/lean.",
+    "historical_module_source_ids": "No historical per-module source_id comparison in this metadata gate."
+  },
+  "bound_output": {
+    "filename": "B06PlatformArchivePayloadIdentities.json",
+    "identity": [
+      1836829,
+      "471e15e647fe7595ff79d9e7866d735de8bdbb80",
+      "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223"
+    ]
+  },
+  "native_acceptances": 0
+}

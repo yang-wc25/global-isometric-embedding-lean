@@ -1,0 +1,214 @@
+{
+  "scope": "B06 external prerequisite metadata cross-check only",
+  "captured_utc": "2026-12-07T06:28:20.786041+00:00",
+  "historical_graph": {
+    "commit": "28b5b899a1b48f2002dfc8915771162be36eb770",
+    "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-native-closure-03.json.gz",
+    "compressed": {
+      "bytes": 3829608,
+      "git": "f134a61fb08c57b379ee7fbfbf29daf84db040b3",
+      "sha256": "118f6bd7a9ba366b84b4afa6483a1016cad9e4c90b344250c4e930608e14d9b3"
+    },
+    "decoded": {
+      "bytes": 10916355,
+      "git": "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+      "sha256": "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+    },
+    "root": "CriticalEmbedding.NewBatch06.SpectralRatio",
+    "records": 4526,
+    "reachable": 3730,
+    "project": 1,
+    "platform": 1656,
+    "external": 2073
+  },
+  "result": {
+    "external_source_ids_equal_by_bytes_git_sha256": 2073,
+    "external_source_bytes": 25341664,
+    "ordered_historical_dependencies_equal": 2073,
+    "historical_named_edges_including_implicit_Init": 8303,
+    "source_header_explicit_occurrences": 6308,
+    "historical_conversion": "Stable first-occurrence deduplication of explicit target names, then implicit Init. The historical table does not encode import flags.",
+    "sorted_module_tab_bytes_git_sha256_spacejoined_imports_LF_sha256": "07ee69b9e42943f7b89c43a187826c05ad4184424b9e57c6e5aa1e572c2faca8",
+    "package_counts": {
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 71,
+      "importGraph": 35,
+      "mathlib": 1794,
+      "plausible": 13,
+      "proofwidgets": 10
+    },
+    "source_package_revisions": "All eight participating package revisions agree between the archived pin table and NB10 materialization receipts.",
+    "source_and_actual_ilean_ordered_names_plus_3_flags": 2072,
+    "ilean_bytes_and_sha256_equal_to_historical": 2071,
+    "ltar_full_container_sha256_available": 2072,
+    "zip_trace_depHash_equal_to_historical": 2073,
+    "new_actual_raw_olean_sha256_from_compared_recovery_tables": 0,
+    "this_task_native_runs": 0
+  },
+  "primary_NB10": {
+    "materialized_rows": 2844,
+    "module_sources": 2817,
+    "package_controls": 27,
+    "B06_overlap": 2071,
+    "B06_source_bytes": 25325696,
+    "actual_ilean_bytes_compared": 66415966,
+    "explicit_import_occurrences": 6304,
+    "extra_repeated_occurrences": 78,
+    "modules_with_duplicates": 61,
+    "historical_edges_after_dedup_plus_Init": 8297,
+    "mismatches": 0,
+    "full_selected_ltar_bytes": 136507299,
+    "public_all_meta_to_ilean_flags": "Compare [name, !public, all, meta] with the actual .ilean ordered directImports for each occurrence.",
+    "ER4_added_module": "Mathlib.Analysis.Normed.Operator.Prod is outside this B06 target."
+  },
+  "two_other_modules": {
+    "Mathlib.Analysis.Calculus.Deriv.Inv": {
+      "source_from": "TB07 R13 external source and ordered-header tables",
+      "source": {
+        "bytes": 9562,
+        "git": "cd1bbe7a664d50fd77e5cbbcb03c4c3954d068c8",
+        "sha256": "97bf4871f60ae5571aa9e1f84be6ccdc5bb7dfbfee5517fb7c927e9d5591947d"
+      },
+      "raw_ilean_directImports": [
+        [
+          "Mathlib.Analysis.Calculus.Deriv.Comp",
+          false,
+          false,
+          false
+        ],
+        [
+          "Mathlib.Analysis.Calculus.Deriv.Mul",
+          true,
+          false,
+          false
+        ]
+      ],
+      "historical_ilean_only_id": {
+        "bytes": 23185,
+        "git": "df3db27d0318e6b42e49a87cb359f39d120bd947",
+        "sha256": "89b36107057e12105c7a340388b62977c6eb5e693c1e915f82270d9eebcfa220"
+      },
+      "new_ilean_individual_digest": "Not retained in these TB07 rows. Source/compiled header and flags were decoded and compared.",
+      "ltar": {
+        "name": "834c258999e89b71.ltar",
+        "bytes": 34744,
+        "sha256": "ca8b7ac6692360b5ce7ea1276954fa7aa05e0bdd072493984c9c5c518eb7367e",
+        "depHash": "dd5a8400c760c126"
+      }
+    },
+    "Mathlib.Analysis.SpecialFunctions.Sqrt": {
+      "source_full_GET": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/Sqrt.lean",
+      "source": {
+        "bytes": 6406,
+        "git": "97eb457d12cd8d572257fca6f330c5b3788f7dd9",
+        "sha256": "38c916b763ade8ed7174488bad31aee40735d03877a1bf9e540c1cf0107ec1ab"
+      },
+      "actual_source_lines_8_9_public_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.Deriv.Pow"
+      ],
+      "historical_ilean_only_id": {
+        "bytes": 23330,
+        "git": "b8fdc7eb7cc5dcebd4495fb42bddc35e0b519a15",
+        "sha256": "4ccd47b33083b9dcf501073718b2db63b5098fdf17eff1193485ad36e94e372c"
+      },
+      "zip_trace_header_index_only": [
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "f2dca568d2ae65fd.ltar",
+        "./.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Sqrt.trace",
+        14816,
+        "023d2453e78a54a3",
+        "37a1fe2b"
+      ],
+      "raw_ilean_read_or_new_LTAR_sha_from_compared_tables": false
+    }
+  },
+  "evidence": {
+    "NB10": {
+      "base": "/workspace/scratch/b4ae3891f810/recovery-20261207-04",
+      "files": {
+        "source-recovery-01/materialization-record.json": {
+          "bytes": 1273953,
+          "git": "8a2ac17cf20f864e0b02e8cfcbd21c1a7dccb1f5",
+          "sha256": "a9eba645d00f964f31763d151f5e4965a97088ddda94d438c4c6ccd10b4b90a3"
+        },
+        "independent-source-graph-01/fresh-header-graph.json": {
+          "bytes": 994382,
+          "git": "18e5ca5741871844430838e9b6f8bb621a1bad6d",
+          "sha256": "c91d60f5588e8756d07680f7bfc1942ec3a2bd863dade534ddc5f30e9669e032"
+        },
+        "b10-ltar-source-crosscheck-01/matched-2815.jsonl": {
+          "bytes": 903191,
+          "git": "4627a7b93cd8cbcfec541539070785f384a87d18",
+          "sha256": "a3a8dfed444b2e3699661c50d7c8176c0468fc606059ff5124281b3dcd9b089c"
+        },
+        "independent-ltar-source-crosscheck-01/ilean-by-module.jsonl": {
+          "bytes": 312218,
+          "git": "03fbf269bac1b4cd3c0f9f0c8c565ca06c1f5f35",
+          "sha256": "5cd985af4e35d015c3023bb9090fdc837574237a915f28704db8709d20e193ce"
+        },
+        "independent-ltar-source-crosscheck-01/full-crosscheck.json": {
+          "bytes": 2316,
+          "git": "30bf66ba3ff2f3341f7f538aef9dc8ec702ec388",
+          "sha256": "9eb14bdacafd14636cf665f6185ca9e72bd07092ab13811e5e7a4a119ab5aee4"
+        },
+        "er4-source-closure-increment-01/single-ltar-data-readback.json": {
+          "bytes": 3570,
+          "git": "b6b17b3c389a0fafb5ee059f1d18566fe71ed3f5",
+          "sha256": "5153686dcab4b05ce763717102f0e191efbd337df80fdd0be33f1f625e751f4b"
+        }
+      }
+    },
+    "TB07": {
+      "base": "/workspace/scratch/c07-recovery-20261207",
+      "files": {
+        "r13-header-source-crosscheck-01/R13-external-2850.tsv": {
+          "bytes": 549504,
+          "git": "3bbfcd3eea65be53277547d5b554edb8fe3ca043",
+          "sha256": "0cb4f75ba6e9a203f50a91ab0e383aaf55afe3f6b476280f7bdbf8e4226ef3d1"
+        },
+        "r13-header-source-crosscheck-01/R13-ordered-header-and-ilean-2859.jsonl": {
+          "bytes": 1188192,
+          "git": "f18f41b2e8f985ac78574bc83ca37749f9c229b8",
+          "sha256": "7f2b59436afcf5d35ce4b0ba57f768c01407c0242a5e7bb7b3452cec969f4962"
+        },
+        "r13-cache-inspection-01/r13-archive-hashes-and-members-2850.jsonl": {
+          "bytes": 3298720,
+          "git": "884c308cf69e0629150c3a764dbba5da66964cf0",
+          "sha256": "074fb3d1ce935444eb27e809cadc7154e54506ab9d52845e3c5a4a78772b9001"
+        },
+        "r13-cache-inspection-01/r13-module-to-ltar-and-imports-2850.jsonl": {
+          "bytes": 552976,
+          "git": "8c61109a4f366e0c6bb866715bfdd0835293eccd",
+          "sha256": "1b0e736d98ac52f4984255a6c1edbfae3f010905ea4173868bcd8d7be00cadc1"
+        },
+        "r13-cache-inspection-01/r13-ilean-flags-2850.jsonl": {
+          "bytes": 573404,
+          "git": "cff2a816e971764f486799147dbc3417ebb5f10a",
+          "sha256": "52aedca7d44cbf352adc7daa49b5c068e4ce15a104ab6568a5d7571e0c13e6e0"
+        },
+        "r13-cache-inspection-01/archive-trace-index-9171.jsonl": {
+          "bytes": 1609415,
+          "git": "080d2b00ed5f208e5b028ad4f21022727beb26c1",
+          "sha256": "156f0d2dd11bbc4e740caeafb82967aee29ce9596fa03775dfc2186b8ffff3bd"
+        },
+        "r13-cache-inspection-01/r13-result.json": {
+          "bytes": 929,
+          "git": "8194a7922195d711ad3f12b1a5c2732c329cc7ef",
+          "sha256": "ebedca752cc743f239d42265af061594cc3f9f838d7a06c5da60992d406085b9"
+        }
+      }
+    }
+  },
+  "interpretation": "The old 2073-module inventory retains 14511 raw payload IDs, including 2073 .olean identities. The recovery metadata matches individual raw .ilean SHA-256 in 2071 cases. Deriv.Inv adds decoded .ilean structure, not a new individual digest. Sqrt source has both exact public imports; its compressed ZIP member header gives no decoded .ilean or raw .olean digest. Named archive paths, compressed LTAR SHA and 16-hex Lake hashes have distinct objects. Current disk artifacts, runtime loading, the native prerequisite and any Lean result remain unobserved here. No release TAR/ZIP scan, staging, lock or native invocation was used.",
+  "old_platform_three_receipts": {
+    "sha256_before_and_after": {
+      "B06PlatformArchivePayloadIdentities.json": "6a4ec1e85ad9e1b45ea8e1c564fceec9b4ad7d8751f6ce923b90cda774448223",
+      "B06PlatformArchivePayloadReuseReceipt.json": "b491fd8005635ee2545982bc2fc9761b4a71eafcb44e6d57e58735b1c0b14fef",
+      "B06PlatformHistoricalSourceIdComparison.json": "ab1d64c64124badf3fe69b76fb0364f678dce67e645302cf25a15972e6d78566"
+    },
+    "unchanged": true
+  }
+}

@@ -371,3 +371,9 @@ A single right inverse for the three left rows yields a globally affine projecti
 For the original P04.02 owners, the low-rank alternating-combination theorem, Numeric.lean's n>=12000 election inequality and the finite-parameter projection theorem are already reusable. Ordered bordered determinants remove the matrix inverse denominators. The same real parameter family must still pay the joint derivative rank, common physical domains, mark coverage and earlier constraints. The isolated raw Gram example is a countermodel only to weaker input implications, not to Theorem 1.
 
 Four original c382 PRE/POST receipts are retained unchanged. This checkpoint changes no subgraph, frozen signature, Lean candidate, query or execution draft. No new claim, public theorem, native command or axiom output is recorded. Accepted ThirdBatch10 remains 2 public theorems and 4 anonymous consumers; C2/C3/C4/C5/A1 and the final gates remain unpaid. The exact Theorem 1 is OPEN. The original three direct agents continue, and shared recovery remains under the original coordinator.
+
+## 同一实右对和联合变分的后续复用
+
+`verification/joint-variation-and-b06-reuse-01/` 归档原 P03/P04 的同点子式选择、实际联合 Gram 右逆、四槽保能量保值截面和有限共同参数球审查。它复用已有开集多项式、弱读数、全法向 Gram、球变化和紧标记原像界接口；真实同一高点选举、复化识别、原有限参数族及最终物理场仍由原路径装配，无新正式节点。
+
+同包保存 B06 的8280项平台身份表与跨窗回执：1656历史源码身份相同；2073外包源码/有序边和实际ILEAN结构已交叉，2072个ILEAN单体摘要相同。TB01的工具链数据完成不等于运行启用，v3仍草案；首命中、外包新产物、ProofWidgets前驱新鲜度、后继隔离/队列和实际编译仍需支付。旧记录按原时点保持。保存20003c发布的八份完整PRE/POST原票；本包零新Lean执行/公理输出，精确Theorem 1仍OPEN。
