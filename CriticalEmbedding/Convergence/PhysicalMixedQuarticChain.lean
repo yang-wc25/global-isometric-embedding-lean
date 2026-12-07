@@ -326,7 +326,7 @@ theorem uses_source : L.uses (S₀.output j β basis) (L.forcing U V Z i) := by
     (fun a ↦ (S₀.piece j β basis a).paid.realSupport) (fun a ↦ (S₀.piece j β basis a).paid.imagSupport)
     (S₀.reads b) O op inside
 
-private theorem paidMean :
+theorem paidMean :
     (S₀.data j β basis).MeanReady L.chart L.obs (mixedLowerForcing L.demand U.weight V.weight Z.weight i)
       L.G L.slope L.δ m (finiteNormalMean Finset.univ S₀.summands) := by
   rw [← mixedChartSelection_tensor L.demand U V Z L.phase L.wavelength i]
@@ -336,7 +336,7 @@ private theorem paidMean :
     (fun b ↦ nativeOuterCutoff_support_in_chart (L.atlas.supportCutoff b) _ _)
     L.slope_ne (Real.rpow_nonneg L.positive.le _) m Finset.univ S₀.summands S₀.meanPosition S₀.meanBook
 
-private theorem paidModes (a : Fin S₀.count) :
+theorem paidModes (a : Fin S₀.count) :
     let D := S₀.data j β basis
     let word := S₀.piece j β basis a
     D.ModeReady L.chart L.obs L.reference L.σ L.δ m a word.paid.mode ∧ ∀ b z, z ∈ L.obs b →
@@ -370,7 +370,7 @@ def native : (S₀.output j β basis).Native L.chart L.obs (m+2) L.δ where
   mean := fun b z hz ↦ (S₀.paidMean j β basis b z hz).1
   both := fun b z hz a ↦ (S₀.paidModes j β basis a).2 b z hz
 
-private theorem seedSum (b : ι) (z : X) (hz : z ∈ L.obs b)
+theorem seedSum (b : ι) (z : X) (hz : z ∈ L.obs b)
     (priorB : 1 ≤ i.val → L.uses V (L.forcing U U U 0))
     (priorC : 2 ≤ i.val → L.uses Z (L.forcing U V U 1)) :
     let active := activeIntegerPacketModes L.chart (fun a ↦ (S₀.words a).source) (fun a ↦ (S₀.words a).body) b z

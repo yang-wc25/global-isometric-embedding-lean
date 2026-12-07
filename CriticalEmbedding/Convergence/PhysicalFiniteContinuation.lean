@@ -25,6 +25,7 @@ open scoped ContDiff Topology BigOperators NNReal
 namespace CriticalEmbedding.Convergence
 
 open Correction.Phase1 Installation Smoothing
+set_option autoImplicit false
 
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
@@ -195,21 +196,20 @@ end PhysicalIterationState
 variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1)
   (b : ℕ → TransferBlock) (g : MetricData) (Fstar : M → Y) (μ : ℝ)
 
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The current class consists of actual tensor/position tables and the
 inherited exponent's numerical bound. The two scale bounds are state data. -/
 def PhysicalIterationStandard (r : ℕ) (p : State) : Prop :=
-  StandardPhysicalClass G (b r) g Fstar p.position μ p.amplitude p.width ∧
+  StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) g Fstar p.position μ p.amplitude p.width ∧
     p.incomingExponent ≤ blockExponent r * ((64 / 129) * (1 + 1 / 4096))
 
 def physicalIterationResidual (r : ℕ) (p : State) : ℝ :=
-  physicalResidualMeasurement G (A.observationSet c s) (b (r + 1)).grade
+  physicalResidualMeasurement (TransferAtlas.ofBufferedScalarAtlas A c s hs) (A.observationSet c s) (b (r + 1)).grade
     g Fstar p.position μ p.amplitude p.width
 
 def physicalIterationPlacement (r : ℕ) (p : State) : ℝ :=
-  physicalPositionMeasurement G (A.observationSet c s) (b (r + 1)).grade p.position p.width
+  physicalPositionMeasurement (TransferAtlas.ofBufferedScalarAtlas A c s hs) (A.observationSet c s) (b (r + 1)).grade p.position p.width
 
 /-- The raw relation contains the original finite correction's estimates,
 and its actual local domain of definition. No output standard class, low
@@ -223,8 +223,8 @@ structure PhysicalFiniteStep (β threshold : ℕ → ℝ) (ρ : ℝ) (r : ℕ) (
   value : ∀ x, ‖PhysicalIterationState.move p q x‖ ≤
     (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ)
   correction : ∀ a, ∀ z ∈ A.observationSet c s a,
-    ExitCorrectionAt G (b r) (b (r + 1)).grade g Fstar p.position (PhysicalIterationState.move p q)
-      μ p.amplitude p.width q.width ((G).chart a) z
+    ExitCorrectionAt (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade g Fstar p.position (PhysicalIterationState.move p q)
+      μ p.amplitude p.width q.width ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z
 
 theorem ExitCorrectionAt.mono {A : TransferAtlas n M ι} {b : TransferBlock} {m k : ℕ}
     {g : MetricData} {Fstar W U : M → Y} {μ h u v : ℝ} {e : OpenPartialHomeomorph M X} {z : X}
@@ -247,23 +247,23 @@ comparison and velocity bounds. The exponent belongs to the same block. -/
 theorem standard (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
     (heps : (b r).ε = blockExponent r / 2048) (hβ₀ : 0 ≤ β r)
     (hβ : 2 * β r ≤ blockExponent r / 4096) (hm : (b r).grade ≤ (b (r + 1)).grade)
-    (thresholdClass : threshold r ≤ classPropagationThreshold G (b r))
+    (thresholdClass : threshold r ≤ classPropagationThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
+      ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
     PhysicalIterationStandard A c s hs b g Fstar μ r q := by
-  have covers (a : ι) : atlasTaylorWindow (G).part (G).chart a (G).radius ⊆ A.observationSet c s a :=
+  have covers (a : ι) : atlasTaylorWindow (TransferAtlas.ofBufferedScalarAtlas A c s hs).part (TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius ⊆ A.observationSet c s a :=
     subset_closure.trans (A.native_window_subset_cutoff c s hs a)
-  have correction : ∀ a, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
-      ExitCorrectionAt G (b r) (b r).grade g Fstar p.position (PhysicalIterationState.move p q)
-        μ p.amplitude p.width (p.amplitude ^ (blockExponent r + 2 * β r)) ((G).chart a) z := by
+  have correction : ∀ a, ∀ z ∈ atlasTaylorWindow (TransferAtlas.ofBufferedScalarAtlas A c s hs).part (TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius,
+      ExitCorrectionAt (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b r).grade g Fstar p.position (PhysicalIterationState.move p q)
+        μ p.amplitude p.width (p.amplitude ^ (blockExponent r + 2 * β r)) ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z := by
     intro a z hz
     have h := (op.correction a z (covers a hz)).mono hm
     rwa [op.outgoing] at h
-  have propagated := standardPhysicalClass_next G (b r) g Fstar p.position
+  have propagated := standardPhysicalClass_next (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) g Fstar p.position
     (PhysicalIterationState.move p q) hstar p.smooth (p.move_smooth q) hμ r heps p.positive
     (op.entry.trans thresholdClass) hβ₀ hβ p.nonnegativeExponent op.input.2 op.input.1
-    (fun a z hz ↦ (observe a z (covers a hz)).current G (b r) hm) correction
+    (fun a z hz ↦ (observe a z (covers a hz)).current (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) hm) correction
   refine ⟨?_, ?_⟩
   · simpa only [← p.install q, ← op.amplitude, ← op.outgoing] using propagated
   · rw [op.exponent]
@@ -275,9 +275,9 @@ theorem priced (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
     (grades : ∀ j, (b j).grade = Checks.outputGrade (blockExponent j))
     (heps : (b r).ε = blockExponent r / 2048) (hβ₀ : 0 ≤ β r)
     (hβ : 2 * β r ≤ blockExponent r / 4096)
-    (thresholdClass : threshold r ≤ classPropagationThreshold G (b r))
+    (thresholdClass : threshold r ≤ classPropagationThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
+      ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
     PricedBlockStep (PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ)
       (PhysicalIterationStandard A c s hs b g Fstar μ) PhysicalIterationState.amplitude
@@ -305,18 +305,18 @@ theorem priced (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
 the finite analytic inputs for the compact high-history estimate. -/
 theorem exitOperation (hρ : 0 ≤ ρ)
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
+      ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
-    PhysicalExitOperation G (b r) (A.observationSet c s) r (b (r + 1)).grade g Fstar μ (β r) ρ
+    PhysicalExitOperation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (A.observationSet c s) r (b (r + 1)).grade g Fstar μ (β r) ρ
       PhysicalIterationState.position PhysicalIterationState.move PhysicalIterationState.amplitude
       PhysicalIterationState.width p q := by
   have low := (A.lowPosition_norm_le_iff c s p.position p.smooth hρ).mp op.low.le
-  have window : ∀ a, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
-      ‖iteratedFDeriv ℝ k (p.position ∘ ((G).chart a).symm) z‖ ≤ ρ := by
+  have window : ∀ a, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow (TransferAtlas.ofBufferedScalarAtlas A c s hs).part (TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius,
+      ‖iteratedFDeriv ℝ k (p.position ∘ ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a).symm) z‖ ≤ ρ := by
     intro a k hk z hz
     exact low a k hk z (A.native_window_subset_cutoff c s hs a (subset_closure hz))
   exact ⟨p.install q, p.move_smooth q, op.amplitude, op.outgoing,
-    op.input.1.sourceTables G (b r), op.input.1.exitLowClass G (b r) window,
+    op.input.1.sourceTables (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r), op.input.1.exitLowClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) window,
     fun a z hz k hk ↦ low a (k + 1) (by omega) z hz, observe, op.correction⟩
 
 end PhysicalFiniteStep
@@ -330,17 +330,17 @@ theorem physicalFiniteContinuation_of_corrections
     (heps : ∀ r, (b r).ε = blockExponent r / 2048)
     (β threshold : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
     (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
-    (thresholdClass : ∀ r, threshold r ≤ classPropagationThreshold G (b r))
-    (thresholdExit : ∀ r, threshold r ≤ physicalExitThreshold G (b r))
+    (thresholdClass : ∀ r, threshold r ≤ classPropagationThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))
+    (thresholdExit : ∀ r, threshold r ≤ physicalExitThreshold (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r))
     (observe : ∀ r a z, z ∈ A.observationSet c s a →
-      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
+      ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z)
     (produce : ∀ r (p : State), PhysicalIterationStandard A c s hs b g Fstar μ r p →
       p.amplitude ≤ threshold r → ‖p.low A c s‖ < ρ →
       ∃ U : M → Y, ContMDiff IM IY ∞ U ∧
         (∀ x, ‖U x‖ ≤ (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ)) ∧
         ∀ a, ∀ z ∈ A.observationSet c s a,
-          ExitCorrectionAt G (b r) (b (r + 1)).grade g Fstar p.position U μ p.amplitude p.width
-            (p.amplitude ^ (blockExponent r + 2 * β r)) ((G).chart a) z) :
+          ExitCorrectionAt (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (b (r + 1)).grade g Fstar p.position U μ p.amplitude p.width
+            (p.amplitude ^ (blockExponent r + 2 * β r)) ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) z) :
     FiniteCorrectionContinuation (PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ)
       (PhysicalIterationStandard A c s hs b g Fstar μ) PhysicalIterationState.amplitude
       (PhysicalIterationState.low A c s) (fun r ↦ (b r).velocityPrice) threshold
@@ -371,8 +371,8 @@ theorem physicalFiniteContinuation_of_corrections
     have highgrade : 10000 ≤ blockExponent r * ((b r).grade : ℝ) := by
       rw [grades r]
       exact physicalOutputGrade_price r
-    exact physicalExitMeasurements_higher G (b r) (A.observationSet c s)
-      (fun a ↦ ((G).regular a).2.1) (fun a ↦ ((G).regular a).2.2)
+    exact physicalExitMeasurements_higher (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) (A.observationSet c s)
+      (fun a ↦ ((TransferAtlas.ofBufferedScalarAtlas A c s hs).regular a).2.1) (fun a ↦ ((TransferAtlas.ofBufferedScalarAtlas A c s hs).regular a).2.2)
       (TransferAtlas.ofBufferedScalarAtlas_cutoff_le_one A hA c s hs)
       r (b (r + 1)).grade (hm r) (heps r) highgrade g Fstar hstar hμ (hβ₀ r) (hβ r) hρ.le
       PhysicalIterationState.position PhysicalIterationState.move PhysicalIterationState.amplitude
@@ -381,7 +381,7 @@ theorem physicalFiniteContinuation_of_corrections
       start.nonnegativeExponent entrance.1.2 rfl
       (fun p q hop ↦ hop.1.exitOperation hρ.le (observe r))
   · intro r p q hop tensor position
-    refine ⟨standardPhysicalClass_of_cutoff_measurements G (b (r + 1)) g Fstar q.position
+    refine ⟨standardPhysicalClass_of_cutoff_measurements (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b (r + 1)) g Fstar q.position
       hstar q.smooth μ q.amplitude q.width q.positive tensor position, ?_⟩
     rw [hop.1.exponent]
     exact previousExponentBound (Or.inr rfl) (hβ r)
@@ -391,12 +391,12 @@ width one. Only the installed reference's actual finite residual table is
 needed to start its tensor class. -/
 theorem physicalIterationStandard_first (hstar : ContMDiff IM IY ∞ Fstar)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1)
-    (initialError : ∀ a, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
-      ∀ k ≤ (b 0).grade, ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ Fstar ((G).chart a)) z‖ ≤ h) :
+    (initialError : ∀ a, ∀ z ∈ atlasTaylorWindow (TransferAtlas.ofBufferedScalarAtlas A c s hs).part (TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a (TransferAtlas.ofBufferedScalarAtlas A c s hs).radius,
+      ∀ k ≤ (b 0).grade, ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ Fstar ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a)) z‖ ≤ h) :
     PhysicalIterationStandard A c s hs b g Fstar μ 0 (PhysicalIterationState.first h hp hsmall) := by
   refine ⟨?_, ?_⟩
   · simpa only [PhysicalIterationState.first, PhysicalIterationState.width, Real.rpow_zero] using
-      standardPhysicalClass_initial G (b 0) g Fstar hstar μ hp initialError
+      standardPhysicalClass_initial (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b 0) g Fstar hstar μ hp initialError
   · change (0 : ℝ) ≤ _
     exact mul_nonneg (blockExponent_pos 0).le (by norm_num)
 

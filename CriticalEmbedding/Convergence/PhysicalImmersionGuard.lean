@@ -90,7 +90,10 @@ theorem physicalImmersionGuard_of_lowPosition (A : BufferedScalarAtlas ι n M) (
       ‖iteratedFDeriv ℝ j f' y - iteratedFDeriv ℝ j f y‖ ≤ μ*(a/12) := by
     have hwj : ContDiffAt ℝ j w y := hw.of_le (by simp)
     have hwsub : ContDiffAt ℝ j (w - fun _ => w 0) y := hwj.sub contDiffAt_const
-    rw [update, iteratedFDeriv_add_apply (hf.of_le (by simp)) (hwsub.const_smul μ),
+    rw [update]
+    change ‖iteratedFDeriv ℝ j (f + fun z ↦ μ • (w - fun _ ↦ w 0) z) y -
+      iteratedFDeriv ℝ j f y‖ ≤ μ*(a/12)
+    rw [iteratedFDeriv_add_apply (hf.of_le (by simp)) (hwsub.const_smul μ),
       iteratedFDeriv_const_smul_apply hwsub, iteratedFDeriv_sub_apply hwj contDiffAt_const,
       iteratedFDeriv_const_of_ne (by omega : j ≠ 0) (w 0), Pi.zero_apply, sub_zero,
       add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hμ]
@@ -107,14 +110,20 @@ theorem physicalImmersionGuard_of_lowPosition (A : BufferedScalarAtlas ι n M) (
   have hpert : ‖T-T'‖ ≤ a/12 := by
     rw [hfirst, show T - (T + μ • D) = -(μ • D) by abel, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hμ]
     exact hstep
+  let projection (V : X →L[ℝ] Y) := (firstJetNormal V).starProjection
+  let transport (V : X →L[ℝ] Y) : Prop :=
+    ∃ e : firstJetNormal T ≃ₗᵢ[ℝ] firstJetNormal V,
+      (∀ v, (e v : Y) = actualAmbientPolar (projection V) (projection T) (v : Y)) ∧
+      ∀ v, ‖μ⁻¹ • ((e v : Y)-(v : Y))‖ ≤ (7/12 : ℝ)*‖v‖
   refine ⟨hjets,mem_firstJets_of_perturbation hT hpert,?_,?_⟩
-  · rw [hfirst]
+  · change ‖projection T' - projection T‖ ≤ μ/4
+    rw [congrArg projection hfirst]
     apply (normal_projection_gap T D a μ ha hμ.le hT.2 (by linarith)).trans
     calc
       (μ*‖D‖)*(3/a) ≤ (μ*(a/12))*(3/a) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hD hμ.le) (by positivity)
       _ = μ/4 := by field_simp [ha.ne'] <;> ring
-  · rw [hfirst]
+  · apply (congrArg transport hfirst).mpr
     obtain ⟨e,he,hbound⟩ := exists_normal_transport_divided_bound T D a μ ha hμ hμ1 hT.2 (by linarith)
     refine ⟨e,he,?_⟩
     intro v
