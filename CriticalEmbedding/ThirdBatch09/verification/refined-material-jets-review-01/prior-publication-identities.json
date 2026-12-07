@@ -1,0 +1,37 @@
+{
+  "schema": "third-batch09.prior-publication-original-records.v1",
+  "commit": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+  "parent": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "issue_comment": 7472290272,
+  "records": [
+    {
+      "file": "prior-publication-root-pre.json",
+      "label": "root immutable PRE",
+      "bytes": 7092,
+      "sha256": "4523776993728a708931b01d361a1640f65098e4e1ad0a2a8bceae2929bd61e0",
+      "git_blob": "401d92dcf9227efdc06c84bb819fb9bfa9eb9afb"
+    },
+    {
+      "file": "prior-publication-independent-pre.json",
+      "label": "independent immutable PRE",
+      "bytes": 1467,
+      "sha256": "1fb96893b24ad5471ac4d4d8afed1ea7d4fd7be61b2e5c058dbec8cb2194b605",
+      "git_blob": "53aa8fc429e3d40d11a47d90494fb40273c4b0db"
+    },
+    {
+      "file": "prior-publication-root-post.json",
+      "label": "root actual fresh POST",
+      "bytes": 7074,
+      "sha256": "2a8cd04ab416049b67262485ac17c873d7f41777c532e7d22f546b457e6b01d6",
+      "git_blob": "9c148a15fe69a2c8698d864841ab706bab1c32d2"
+    },
+    {
+      "file": "prior-publication-independent-post.json",
+      "label": "independent actual fresh POST",
+      "bytes": 1468,
+      "sha256": "180e18edf994a0c70b06ea3a59ca94b59cb4a9c5f76d8d2285bc4988c1c3053b",
+      "git_blob": "cfcbe6b1b9ffbd218e427e30e06c0cc5c7420108"
+    }
+  ],
+  "preserve_original_status_words": true
+}

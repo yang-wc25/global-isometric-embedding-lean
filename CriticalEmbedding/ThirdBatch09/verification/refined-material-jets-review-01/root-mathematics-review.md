@@ -1,0 +1,67 @@
+# Root review: refined material derivatives on the actual smoothed comparison
+
+## Scope and evidence
+
+This is a mathematical/source review of the already frozen T3.09.HG1, WPR1, WSR1 and AC1 chain and its installation inputs. It changes no public or anonymous Lean head, body, dependency pin or native gate. The original 23 owned nodes retain their recorded status. Theorem 1 remains OPEN. The local separation example below is not a counterexample to the manuscript or its main theorem.
+
+The exact candidate archive was newly read in full at f9ada1c55d5b6243dc766095c5af60c767a37535: verification/candidate-snapshot-01/sources.json, 132627 bytes, Git cfb352973863ab0f5bd62e0cd34832ec64c65462, SHA-256 456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f. Its 17 source identities were recomputed. HG1/WPR1/WSR1/AC1 are respectively 9807/8659/4540/16083 bytes, with Git 8101f2fc9af4c2bdd80497c4957590946a6b072b / fd58ade1a91613665d30da47b8eb56a299587337 / bad44ea6009ac3cc13979215da953de4317630f3 / 2b9c3b29f2505a38fdf596b170b47424e4171d2c. This archive's older LG1 consumer is not substituted for the separately archived later repair.
+
+Root checked 12 complete primary Lean sources, 111347 bytes: eight new full GETs at f9ada1c5, 67453 bytes, and four previously read exact full sources, 43894 bytes. Their individual revisions and provenance are in source-identities.json; the reused copies are not counted as new GETs. The previously obtained complete TeX is pinned to source commit 60a95780c6dbbfca98a43b67b6837965cf17ff1d, Git c823daa54a9eac94ac2c2fc5926082c84ab415ab, 262476 bytes, SHA-256 5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b. All comments about it concern this version.
+
+## 1. What the ordinary chain actually pays
+
+AC1:21-67 quantifies the numerical low prices q,L,P,T,B0,a,R,alpha before rho; rho precedes M0,J and high observer prices. Actual maps, scales, charts, normal columns and forcing appear later and must satisfy those prices. In its proof rho=min(rhoSF,rhoLG). KH is then obtained for M0,J and the maximum observer bounds; KP is obtained for E=max(B0,Hf,a/12,KH*rho). The later inputs V_i,Rold_i,Tf do not change that witness order.
+
+HG1:82-105 identifies u=mu^-1(fbar-f)=w-w(0) for the actual smoothed pair and observer, including the physical s*mu displacement before native centering. The original gain at HG1:139-154, with k=j-1, gives ||D^j(rawHessian u)|| <= gain(j)*rho*b^(1-j) for every 1<=j<=J. The genuine order-two bound pays j=0. The displayed HG1 public conclusion then deliberately weakens sigma^j*b^(1-j)<=b<=1 when sigma<=b<=1.
+
+The first-array table in AC1:153-177 uses the exact derivative norm shift ||D^(j+1)(dg)||=||D^j(rawHessian g)||. Thus the J+1 first-array budget needs position order J+2; it does not lose an additional derivative. The zero-order values of df and du are supplied separately by the first-jet upper bound and du<=a/12. WPR1 accepts any positive weight. Its divided polar response is obtained by first gaining the mu factor along the joint parameter slice; the hypotheses 0<mu<=1 are retained.
+
+The actual normal-column germ gives Q_i=2^J KP V_i. WSR1:30-79 uses the field identity N_i=nu_i+mu D_i and genuine old/new normality to write the new normalized row as oldrow_i + <D_i,Hess f> + <N_i,Hess u>. Its price is
+R_i=Rold_i+2^J Q_i Hf+2^J(V_i+Q_i)KH*rho.
+AC1 passes these actual rows, the separately supplied SF1 floor alpha/2, and the actual forcing price to B09's half-coefficient estimate. That output is a smoothness/price statement. The forcing's identity with the current residual, any required image condition, and the mean equation are separate unfinished inputs.
+
+## 2. Why the ordinary budget is insufficient for the manuscript's refined estimate
+
+The manuscript at 2443-2475 requires ||D^p B|| <= C_p b^(1-p) at positive orders, not merely a b^p-weighted table. Even uniform C1 plus ordinary weighted bounds at every fixed order cannot yield this implication. For 0<b<=exp(-1), put l=log(1/b), c=b/l and z_b(x)=c*sin(x/c). Then sup|Dz_b|=1 and, at every fixed j>=1, b^j sup|D^j z_b|=b*l^(j-1) is uniformly bounded. In contrast b^(p-1) sup|D^p z_b|=l^(p-1) diverges for p>=2. Each z_b is smooth. This tests only a proposed implication between budget classes, not the actual installed smoothing family.
+
+## 3. A reuse route that retains the factor b
+
+Fix a positive integer p and 0<b<=1. Use the real exponent eta_p=b^((p-1)/p). Then 0<eta_p<=1, b<=eta_p, eta_p^p=b^(p-1), and for 1<=j<=p,
+eta_p^j=b^(j-1)*b^(1-j/p)<=b^(j-1).
+A zero-order bound C and refined positive-order bounds b^(j-1)||D^j Z||<=C therefore give an ordinary eta_p table through p. This argument must use a separate eta_p at each desired p; the top-grade weight alone does not recover all lower refined exponents.
+
+Apply this conversion to the old raw Hessian, old actual columns and old normalized rows. For the new raw Hessian use the original chartSmoothing_displacement_high_gain with k=j-1 on exactly the same smoothing pair, charts, cutoffs, Taylor windows and kernel, plus its order-two estimate. Do not invoke the HG1 or AC1 public heads with sigma=eta_p: their sigma<=b hypothesis generally fails. An explicit finite bound such as HG1:51-65 is available before b and the source displacement. This does not strengthen an already selected opaque existential witness.
+
+For WPR1's first-array order k=j+1<=p+1, the exponent comparison on Z must not be applied at j=p+1. Instead shift the derivative to the j-th raw Hessian and use eta_p^(j+1)<=eta_p^j. Include the actual zero-order first-array bounds, first-jet lower floor, smoothness, normality and 0<mu<=1. WPR1 and WSR1 can then be used at eta_p. The p-th component of WSR1 is exactly b^(p-1)||D^p row_new||<=R_p on the original field. No new declaration or native proof of this reuse route is claimed here.
+
+For a finite grade J, take KH from the explicit original high-gain bound. Once the old refined prices Hf,V_i,B_i are supplied, take E=max(B0,Hf,a/12,KH*rho). For each 1<=p<=J take a WPR1 witness k_p and let K=max({1} union {k_p}). The common choices Q_i=2^J K V_i and R_i=B_i+2^J Q_i Hf+2^J(V_i+Q_i)KH*rho dominate every such p. J=0 has no positive-order assertion. Hu=KH*rho has a visible rho factor; Q_i Hf need not. This numerical formula alone does not prove high-order smallness proportional to rho and does not pay the shape floor. SF1 supplies that separate low-order conclusion for the same pair.
+
+## 4. Later thresholds and their quantifiers
+
+The manuscript at 3339-3351 buys the first low class and margins, then fixes one attained F*, s and mu. At a later finite block (3505-3516), fix this attained source, its actual columns and finitely many legal open observation domains O whose relevant closures lie in larger compact budget sets K within the smooth domains. Retain all active-observer, lower-floor, normality and buffer premises on O. Bound derivatives on K, apply WPR1/WSR1 on O, and then restrict to the intended target subsets; a closed compact K cannot simply replace their IsOpen O premise. For each old field Z=Hess f,nu_i,oldrow_i let L0(Z),L1(Z) bound orders zero and one. Set C_Z=max(1,L0(Z),L1(Z)). Let A be the maximum of 1 and finitely many upper bounds for ||D^j Z|| on those windows, 2<=j<=J. With b_old=1/A, every 0<b<=b_old satisfies b^(j-1)||D^j Z||<=b A<=1 for j>=2. For b=lambda*h^epsilon, epsilon>0 and 0<lambda<=1, t=min(1/2,b_old^(1/epsilon)) is a positive common h threshold. The list of high-order entries may be empty (in particular when J<=1); A=1 then works.
+
+The original window, plateau, overlap, derivative and buffer premises, including 2b<=tau, still have to hold. A separately justified common window threshold may reduce t. The bound may depend on the already attained source and fixed mu, but never on a future unknown W or the high norms of the future block endpoint. Orders zero and one cannot be bought by shrinking b, because their relevant weights are 1. Uniform C1 prices and low margins remain genuine geometric inputs.
+
+## 5. Initial graph data must keep both divisors and the chosen witness
+
+UniformInitialShape:64-92 selects positive accuracy mu0 and epsilon before choosing u and the one graph F0=initialCriticalGraph hn delta u b. After that, each finite J' buys a radius. The native scale in this theorem is s=R*theta with theta its relative radius; this theta is distinct from AC1's cutoff plateau parameter tau. Its raw-order exits divide by A*theta at 87-88 and by the separately fixed mu0 at 89-90. Taking J'>=max(J+2,3), sigma<=1, the undivided raw-Hessian J-price is epsilon*min(A*theta,mu0). At a correction divisor muc>0 the corresponding divided price is epsilon*min(A*theta,mu0)/muc. For actual columns of J-price V_i, the norm-one pairing pays 2^J V_i times this divided price.
+
+The special Rold_i=2^J V_i epsilon follows when min(A*theta,mu0)<=muc. A uniform ratio bound K instead gives 2^J V_i K epsilon. The undivided Hf=epsilon follows if the separately chosen mu0<=1; the stage condition muc<=1 does not imply mu0<=1. AC1 requires Hf before its later scales, so a common ceiling on these data must be purchased in that order. Selecting a new mu0=muc after F0 has been fixed does not retain the same existential u. The original reuse report is preserved; normalization-addendum.md states this necessary clarification.
+
+InitialShapeRadius:145,185 instead fixes the immersion, positive divisor and finite compact menu before buying the radius for its divided projected array. Neither exit automatically applies to the installed F*. H2SingleWitness:230-239 identifies F0's actual padded height graph; separate existential calls can select different horizontal maps. ActualMetricHistory:61,89,113 gives genuine residual telescoping, including moving two-slot germs and all derivatives, for a supplied history G. It does not select the history or identify G0=F0 and Gm=F*. Residual equality is not map equality and does not transport all old Hessian/column/synthesis budgets through the stages.
+
+On a nonempty observation window with at least one column and ||nu_i||<=R, a row-synthesis lower bound alpha tested on the unit coordinate gives alpha<=||row_i||. If the divided raw Hessian is bounded by epsilon at that same scale, normality and the norm-one pairing give ||row_i||<=R*epsilon. If divisors differ, retain their ratio. Thus one cannot keep fixed positive alpha and R while freely making this epsilon arbitrarily small on the same witnesses. This is a compatibility requirement, not a contradiction in the original conditional theorem.
+
+## 6. The complete material array requires the complete ordered reading
+
+At critical ambient dimension N=n(n+1)/2 and in the manuscript's large-dimension range, the normal rank is r=N-n=q+h, with q=(n-1)(n-2)/2 held directions and h=n-1 further directions. A bound for the held q rows alone does not bound a full r-coordinate array. One needs all actual rows or an actual controlled reconstruction from the tested rows. This conclusion matches the earlier full/held kernel audit; it does not impose a global trivialization on the residual normal bundle.
+
+StrengthenedFrameShape:23,37 gives the exact field identity for a column nu_i=E(S e_i): its row is the i-th coordinate of S^* E^* nativeII / muc. To read the paper's left multiplier A, require S^*=A; S=A additionally needs self-adjointness. If the same S is carried and Enew=P Eold for the actual anchored polar, then P nu_i=Enew(S e_i). Derivatives of S are already part of derivatives of these actual fields. A changing strength or a moving coordinate/gauge conversion needs its own identities and derivative prices.
+
+For D=de_x, NativeShapeTransform:79,100 states nativeII(Dv,Dw)=s*physicalII(v,w), and nativeII((D/s)v,(D/s)w)=physicalII(v,w)/s. Use the same physical point, map, scales, both slots and entire open window before differentiating. Equality at one center is insufficient for derivative identities. In fixed Euclidean target coordinates, complete coordinate-row bounds give ||D^p B|| <= (sum_i C_(p,i)^2)^(1/2)*b^(1-p), with any tensor norm conversion paid. This is the coordinate reconstruction of the desired bound, conditional on the actual full-row identity. The reviewed sources do not supply that entire installation/schedule identity by themselves.
+
+## Verification status and next work
+
+This packet adds no command execution. The earlier five Python AST/compiler syntax checks are not Lean results. The last actual mount observation is still 2026-12-07T04:32:25Z: the original workspace, fixed toolchain, original index and shared lock were absent in the currently visible namespace. That is not an observation of original process termination or lock release. No replacement lock/runtime or native worker has been created. The original unknown terminal statuses and the historical failed canonical run retain their existing meanings.
+
+The next useful implementation target is a minimal reuse consumer for the refined row estimate if a fresh scoped search finds no existing equivalent. Any new node must first be checked against the shared claims, registered, and have its no-body interface published and independently read before work on a proof body. This review itself makes no such claim and changes none of the 23 nodes. Actual Lean compilation, fresh import, full signatures, standard-only #print axioms and the exact end-to-end Theorem 1 remain outstanding.

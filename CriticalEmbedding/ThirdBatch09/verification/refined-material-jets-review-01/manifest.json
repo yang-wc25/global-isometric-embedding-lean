@@ -1,0 +1,146 @@
+{
+  "schema": "third-batch09.refined-material-jets-source-review.v1",
+  "status": "SOURCE_MATHEMATICS_REVIEW_ONLY",
+  "owned_scope": "CriticalEmbedding/ThirdBatch09/",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3160,
+      "sha256": "5e571459de56cfb092deb918248047d6a4d46a4ffa2f7126c8bfa95ecc1d5fb9",
+      "git_blob": "a6e4c0191a2b906feaeec06f68244aacf380d7d2",
+      "mode": "100644"
+    },
+    {
+      "path": "independent-full-array-addendum.md",
+      "bytes": 3012,
+      "sha256": "565ddbe445254da6bdcab6f20688f9ca4c30706f31f4039c2dafe6b8b7a7087f",
+      "git_blob": "b48a4a4d265b0b21d910b6fa7a99e9fb442d4067",
+      "mode": "100644"
+    },
+    {
+      "path": "independent-review-corrected.md",
+      "bytes": 4692,
+      "sha256": "eb66d12a14d7b00526ad9167146008815365df6b94900159aa8ecb8dad9546aa",
+      "git_blob": "bbf8a686fb1f029b2035ed4f24a6f323845d6028",
+      "mode": "100644"
+    },
+    {
+      "path": "independent-review-original.md",
+      "bytes": 4615,
+      "sha256": "51bc31c283bc94c2baa539130fb0e8c09c40c03cdebf5b40e39a41be471c6a71",
+      "git_blob": "5ed68356561319cae295a5397c7c049c028eefb9",
+      "mode": "100644"
+    },
+    {
+      "path": "independent-threshold-normalization.md",
+      "bytes": 2270,
+      "sha256": "15d60ac8c422ca72e70b3d5df5b31df8e08ec2054cdfe312f62852da557ba4cb",
+      "git_blob": "d99db6d9f522ac6223fb5d93f59f794f48fe1975",
+      "mode": "100644"
+    },
+    {
+      "path": "installation-endpoint-addendum.md",
+      "bytes": 4345,
+      "sha256": "f5445bea9038590e88c4e25cd71253d4514fddf1f38988d95bfdfa0af8c6b220",
+      "git_blob": "42f3df753c53aaef7d64aacf689ed5de883cb1e2",
+      "mode": "100644"
+    },
+    {
+      "path": "normalization-addendum.md",
+      "bytes": 2268,
+      "sha256": "b4ea316642ad72866b9356836167c780600e2e4fda3ca728d2977cab5b6623fb",
+      "git_blob": "358f9b89c39d25dccf4354e07d6558750fa247ba",
+      "mode": "100644"
+    },
+    {
+      "path": "prior-publication-identities.json",
+      "bytes": 1372,
+      "sha256": "488b3a1d6e2ce827d7abdf60ae2f9d94e5c6a285d01465d7a6ae36c83c786634",
+      "git_blob": "94ff4cb7618eb4246c53404ddd5281f0fed3085d",
+      "mode": "100644"
+    },
+    {
+      "path": "prior-publication-independent-post.json",
+      "bytes": 1468,
+      "sha256": "180e18edf994a0c70b06ea3a59ca94b59cb4a9c5f76d8d2285bc4988c1c3053b",
+      "git_blob": "cfcbe6b1b9ffbd218e427e30e06c0cc5c7420108",
+      "mode": "100644"
+    },
+    {
+      "path": "prior-publication-independent-pre.json",
+      "bytes": 1467,
+      "sha256": "1fb96893b24ad5471ac4d4d8afed1ea7d4fd7be61b2e5c058dbec8cb2194b605",
+      "git_blob": "53aa8fc429e3d40d11a47d90494fb40273c4b0db",
+      "mode": "100644"
+    },
+    {
+      "path": "prior-publication-root-post.json",
+      "bytes": 7074,
+      "sha256": "2a8cd04ab416049b67262485ac17c873d7f41777c532e7d22f546b457e6b01d6",
+      "git_blob": "9c148a15fe69a2c8698d864841ab706bab1c32d2",
+      "mode": "100644"
+    },
+    {
+      "path": "prior-publication-root-pre.json",
+      "bytes": 7092,
+      "sha256": "4523776993728a708931b01d361a1640f65098e4e1ad0a2a8bceae2929bd61e0",
+      "git_blob": "401d92dcf9227efdc06c84bb819fb9bfa9eb9afb",
+      "mode": "100644"
+    },
+    {
+      "path": "proof-review-corrected.md",
+      "bytes": 5069,
+      "sha256": "b87cd8a5f4f0ef1b843fcc5cb5acd952ad70b103e2a39c92882e1e05b1d3240b",
+      "git_blob": "5a05d0c6bb452893ceeac869bcea6d4710ea644a",
+      "mode": "100644"
+    },
+    {
+      "path": "proof-review-original.md",
+      "bytes": 5005,
+      "sha256": "1f2e8871c0ee481f8290b68b674b6bbbde0477bb84c66bbeaf7e59fb1d26b0e0",
+      "git_blob": "3527b30fdd44a87e24165f114d28b8273a729eca",
+      "mode": "100644"
+    },
+    {
+      "path": "proof-threshold-addendum.md",
+      "bytes": 3393,
+      "sha256": "375783bf3cfd52df31787ec00bea57c0260a85304a23f6ecd6944646dd836796",
+      "git_blob": "96f32616ffcf6e283836c10a77aed8284f021dd9",
+      "mode": "100644"
+    },
+    {
+      "path": "reuse-review-original.md",
+      "bytes": 4908,
+      "sha256": "2947c0ba05d12e18eaead5a9d4362f01d2098fc58aa528faca8c59b52953860a",
+      "git_blob": "f68e458ec5d808dc39527197e2421f1c7799d67a",
+      "mode": "100644"
+    },
+    {
+      "path": "root-mathematics-review.md",
+      "bytes": 13418,
+      "sha256": "6f1335ed94c18b597664d2fcf62724ea56b70e57eb9a2725e033d90d34d0aef3",
+      "git_blob": "479b4a25e9bea01a945b35d76a2de76eeb72b6e0",
+      "mode": "100644"
+    },
+    {
+      "path": "source-identities.json",
+      "bytes": 17133,
+      "sha256": "06028ad3cdd1ef6398fad2108998a5850892d789f9475825914d45e283d7bd1a",
+      "git_blob": "d51ae37b74f630394dc151415aade899bcd55a12",
+      "mode": "100644"
+    },
+    {
+      "path": "verification-status.json",
+      "bytes": 2189,
+      "sha256": "7cfb90c45755f66afeb6c8151cedb4def552fc280e4069d73a4e0aaee2110ede",
+      "git_blob": "64eb162d67d1b2a87fcd08ef2309aa4830933021",
+      "mode": "100644"
+    }
+  ],
+  "new_claims": 0,
+  "new_Lean_heads_or_bodies": 0,
+  "new_native_invocations": 0,
+  "frozen_node_count": 23,
+  "theorem1": "OPEN",
+  "manifest_excludes_itself": true
+}

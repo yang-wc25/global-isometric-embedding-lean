@@ -1,0 +1,48 @@
+{
+  "schema": "third-batch09.refined-material-jets-review-status.v1",
+  "source_target": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+  "initial_main_inspected_for_this_publication": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+  "owned_path": "CriticalEmbedding/ThirdBatch09/",
+  "frozen_node_count_unchanged": 23,
+  "new_claims": 0,
+  "new_Lean_declarations": 0,
+  "new_Lean_bodies": 0,
+  "new_canonical_Lean_files": 0,
+  "new_Lake_config_changes": 0,
+  "new_Lean_Lake_worker_controller_lock_invocations": 0,
+  "new_Lean_exit_code": null,
+  "new_print_axioms_output": null,
+  "paper_theorem1": "OPEN",
+  "ordinary_chain": "candidate source reasoning checked; existing native acceptance unchanged",
+  "refined_row_route": "conditional source-level reuse route; no Lean result",
+  "next_interface_design": "unclaimed no-body design work only; no design header in this packet",
+  "mount_status": {
+    "last_actual_probe_utc": "2026-12-07T04:32:25Z",
+    "original_paths_absent_in_observed_namespace": true,
+    "original_process_termination_observed": false,
+    "original_lock_release_observed": false,
+    "replacement_runtime_created": false,
+    "reference_archive": "verification/physical-kernel-runtime-review-01"
+  },
+  "shared_ledger": {
+    "actual_full_page11_count": 8,
+    "all_recorded_comment_count": 1008,
+    "last_recorded_comment": 7472401987
+  },
+  "source_checks": {
+    "new_primary_GET_count": 8,
+    "new_primary_GET_bytes": 67453,
+    "reused_primary_count": 4,
+    "reused_primary_bytes": 43894,
+    "new_candidate_archive_GET_count": 1,
+    "candidate_archive_GET_bytes": 132627
+  },
+  "mathematical_qualifications": [
+    "Use each grade's own eta; HG1/AC1 public sigma<=b cannot take eta>b.",
+    "C0/C1 and floor are actual low data; later thresholds pay only fixed high derivatives.",
+    "Apply the existing open-set theorems on legal open O; compact K is only for pricing.",
+    "Retain mu0 versus muc and A*theta divisor ratios; keep one chosen initial graph witness.",
+    "Identify actual full r=q+h ordered rows, strength adjoint, both slots and installed F*.",
+    "No inferred image condition or signed mean identity from coefficient regularity."
+  ]
+}

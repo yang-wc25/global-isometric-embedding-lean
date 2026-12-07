@@ -1,0 +1,15 @@
+# Refined material-jet review of the existing smoothed comparison
+
+This archive records a completed source/mathematics review of the existing HG1/WPR1/WSR1/AC1 candidates and their installation handoff. It adds no Lean declaration, proof body, claim, native run or acceptance. The 23 original nodes retain their prior status and the exact Theorem 1 is OPEN.
+
+The useful result is a conditional reuse route for the manuscript's b^(1-p) material row estimate. For each positive order p, apply WPR1/WSR1 at eta_p=b^((p-1)/p), using the original smoothing high gain before its last weakening. First-array order p+1 is paid by the p-th raw-Hessian order. Existing HG1 and AC1 public heads require sigma<=b and cannot be called at eta_p>b. A later threshold can pay fixed high derivatives after the attained source and scales have been fixed; it cannot buy low margins or C1 prices. See root-mathematics-review.md and proof-threshold-addendum.md for the exact constant order and open-window conditions.
+
+The initial-graph handoff must retain both divisors A*theta and mu0 and the same chosen graph. Its raw-Hessian price is epsilon*min(A*theta,mu0); a normalized row with stage divisor muc pays the ratio to muc. The original 4908-byte reuse report is preserved as received and must be read with normalization-addendum.md. H2SingleWitness and ActualMetricHistory give actual initial graph and supplied-history residual identities, but do not select or identify the entire installed endpoint and its column budgets.
+
+The full strengthened array uses all r=q+h normal coordinates, with the actual strength adjoint and both material tangent slots. A q-row held menu alone does not supply its derivative bound. Independent full-array and normalization notes record the precise conditions. No global residual frame, extra premise for Theorem 1 or manufactured forcing-image proof is introduced.
+
+Original and corrected proof/independent reports are both preserved. Their correction only fixes quantifier wording and the small-b domain; no published candidate head changed. The 2270-byte independent supplement clarifies that compact sets are used to price derivatives while the theorems are applied on legal open domains. source-identities.json distinguishes eight new primary full GETs from four previously obtained complete sources and records the exact 17-source candidate archive and manuscript pin.
+
+The four complete original PRE/POST records of f9ada1c55d5b6243dc766095c5af60c767a37535 are copied without changing historical status words. They are prior publication records, not verification of this new packet. Current publication must have its own independent PRE, non-force expected-SHA update, and fresh dual POST.
+
+The last actual mount observation remains the one archived by f9ada1c5. Original workspace/toolchain/index/lock absence in the current namespace does not show termination or lock release. No replacement runtime, lock or native command was started by this review. The separately contemplated minimal refined-row consumer is still in scoped reuse/design work; its body may start only after a future independently read, registered no-body freeze.

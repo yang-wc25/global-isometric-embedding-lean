@@ -1,0 +1,379 @@
+{
+  "schema": "third-batch09.refined-material-jet-source-readbacks.v1",
+  "candidate_archive": {
+    "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+    "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+    "bytes": 132627,
+    "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f",
+    "git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+    "actual_new_full_GET": true,
+    "sources": [
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/NativeVelocityJets.lean",
+        "role": "owned-source-candidate",
+        "bytes": 2690,
+        "sha256": "2b45b1a2702968db6de1fac09eda148e567e813005cd3257cfaf486b8c514a96",
+        "git_blob": "75e41e756b3dcd61b44abf8073e31048496eb8c8",
+        "module": "CriticalEmbedding.ThirdBatch09.NativeVelocityJets",
+        "node": "V1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable"
+        ],
+        "status": "STRICT_SOURCE_AND_INDEPENDENT_V1_QUERY_PASSED; CANONICAL_MODULE_BUILT; PACKAGE_PENDING"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.lean",
+        "role": "owned-source-candidate",
+        "bytes": 3413,
+        "sha256": "73d0d5e09376bb26a8d9dc82513e73835aaf0d6e73bc8b8cd27b0358f541db2f",
+        "git_blob": "483b818f28bd9d0f58d672aef716dcb183b77bd1",
+        "module": "CriticalEmbedding.ThirdBatch09.ScheduledChartJets",
+        "node": "V2",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.scheduled_chartJets_of_nativeVelocityTables"
+        ],
+        "status": "CANONICAL_MODULE_BUILT; INDEPENDENT_FULL_TYPE_AXIOMS_AND_PACKAGE_PENDING"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/Checks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 5439,
+        "sha256": "d3d878f4d2c2b28a89ee58f974ff0780c1230a6ff2bea6c5f06dec1704ac47a1",
+        "git_blob": "312853b859b9acf83958e8595cb524d51b7fba6d",
+        "module": "CriticalEmbedding.ThirdBatch09.Checks",
+        "node": "C",
+        "declaration_kind": "anonymous endpoint and low orders",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArray.lean",
+        "role": "owned-source-candidate",
+        "bytes": 9170,
+        "sha256": "f9788948ce4a8e8a0fb9aa6b600409080fbe08829d9636a8f80818d222edfbfa",
+        "git_blob": "5ed4b28d178a3c3c4ab829d682b8280585336e78",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArray",
+        "node": "SC1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonFirstArrayChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 4516,
+        "sha256": "c914630f24b0584cd5a6c990a3b95714f125dac932b97d2967ca3ee3693e687d",
+        "git_blob": "60253f41d9782c09c9848291179d5a89d9760c32",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonFirstArrayChecks",
+        "node": "SC1.C",
+        "declaration_kind": "anonymous same-h quota",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuard.lean",
+        "role": "owned-source-candidate",
+        "bytes": 8460,
+        "sha256": "f9b6c55e2f468301b5e36454bd6736af0feba67ed98d588e8e80be787cbe1a5e",
+        "git_blob": "b33cd9689e860c9e8787b6272b8dce0ab2a42d7d",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "node": "LG1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuardChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 5228,
+        "sha256": "3b4a7611fc32263c68862ffaec817e9ab57c3c7fe08fc9e5907083735b1cfcf8",
+        "git_blob": "2d908ceb6bd1762d685fcb617de19e2bfa308fbc",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuardChecks",
+        "node": "LG1.C",
+        "declaration_kind": "anonymous same-map third jet and actual forward polar",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean",
+        "role": "owned-source-candidate",
+        "bytes": 11022,
+        "sha256": "9a7081d6ea7b88347d85e7efdea0a78f43e9960c28d56ce9472315e3c99a8e00",
+        "git_blob": "f13438ccac62b686c1a8ea4ad331c39bb15fb1c3",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "node": "SF1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloorChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 5456,
+        "sha256": "d60e658194c871d51ba6dbf96446c1ad9c88effae9b321f264bd4f8391f7c869",
+        "git_blob": "ffa3352b991d771465322e92124dc68ce660e298",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks",
+        "node": "SF1.C",
+        "declaration_kind": "anonymous same-map shape-floor coefficient",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonSmoothColumnsChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 8949,
+        "sha256": "f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9",
+        "git_blob": "c60909fb18abcdd30bb206938075fdefefb01dd2",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks",
+        "node": "SF1.C2",
+        "declaration_kind": "anonymous coefficient consumer from actual smooth old columns",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+        "role": "owned-source-candidate",
+        "bytes": 8659,
+        "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+        "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+        "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+        "node": "WPR1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponseChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 3363,
+        "sha256": "890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce",
+        "git_blob": "9c1001191391dffaf26c95c96965f35af711be07",
+        "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseChecks",
+        "node": "WPR1.C",
+        "declaration_kind": "anonymous receiver on physical moving old normal column",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean",
+        "role": "owned-source-candidate",
+        "bytes": 4540,
+        "sha256": "48e4de95ad11772638bdc7405695b385d88ff3e2b7cb3bb3676bfe79c43a9a3c",
+        "git_blob": "bad44ea6009ac3cc13979215da953de4317630f3",
+        "module": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+        "node": "WSR1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJetsChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 5401,
+        "sha256": "16ba43c9ebd6b8ec93ecab77e3a8102a15da6a2095dd83820ee9b50ac6025b92",
+        "git_blob": "58254188270fe813eebfda17bededc75431f6974",
+        "module": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJetsChecks",
+        "node": "WSR1.C",
+        "declaration_kind": "anonymous B09 coefficient consumer with the new-row family paid by the two actual response producers",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+        "role": "owned-source-candidate",
+        "bytes": 9807,
+        "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+        "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets",
+        "node": "HG1",
+        "declaration_kind": "producer",
+        "public_names": [
+          "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+        ],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJetsChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 7351,
+        "sha256": "97c9a43fbf2319d39cc2c9525d616e0adbf9e898ef7d8a96b46eaa93fcb1367e",
+        "git_blob": "1baf7e636e0cb7d5ecccd5ead863869f1af3b784",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJetsChecks",
+        "node": "HG1.C",
+        "declaration_kind": "actual smoothed Hessian and actual normal response consumer",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonCoefficientChecks.lean",
+        "role": "owned-source-candidate",
+        "bytes": 16083,
+        "sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d",
+        "git_blob": "2b9c3b29f2505a38fdf596b170b47424e4171d2c",
+        "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonCoefficientChecks",
+        "node": "AC1",
+        "declaration_kind": "anonymous composed same-pair B09 coefficient consumer",
+        "public_names": [],
+        "status": "IMPLEMENTED_UNCOMPILED_OR_UNVERIFIED"
+      }
+    ]
+  },
+  "root_primary_sources": [
+    {
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 5566,
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJointFrameJets.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 5425,
+      "sha256": "ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413",
+      "git_blob": "624e7470a99607ce5a20ce0524f19e1a598f7d7b",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 21978,
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "readback_kind": "previous_actual_full_read_reused",
+      "previous_store": "tb09_c2_root_actual:CriticalEmbedding/Installation/ShapeResponse.lean"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 6041,
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Reference/NormalGraphBounds.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 9494,
+      "sha256": "8102eef53d117b84358856cfff77b59f29b9e09fb5875fd13aa263de6c175f4d",
+      "git_blob": "3b97648fa0add6e988c94ba7abba897fc75dbe70",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialShape.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 7654,
+      "sha256": "f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256",
+      "git_blob": "dce9ef00c7079e7fe7c5714504fb27e07d73b263",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 6294,
+      "sha256": "c67b690690f4a75dc8bab859f9c39a6e0ade2c109ede897a183670d35211e1a8",
+      "git_blob": "01f6391f426e2a2c4fed452bba8e67600131df8d",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "ref": "original fixed supplement from 2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 11714,
+      "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+      "git_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "readback_kind": "previous_actual_full_read_reused",
+      "previous_store": "pi1_runtime_parsed:audit-notes/pi1-v2-missing-host-source-supplement.json"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H2SingleWitness.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 18787,
+      "sha256": "831c25c5631d79797b39a8ab32271e8e22e67ea2209db30a2b2e1aa90431efdd",
+      "git_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 8192,
+      "sha256": "b1abe6a0fd19fe93afb4f39f87c09381b65630c8bb8fcf849852a800aed6ebc2",
+      "git_blob": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "readback_kind": "new_actual_full_GET_this_review",
+      "previous_store": null
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 2155,
+      "sha256": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+      "git_blob": "8363174b676ae1dd4ec028fcedb2008c77f0fb02",
+      "readback_kind": "previous_actual_full_read_reused",
+      "previous_store": "pi1_scaling_root_source:CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 8047,
+      "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "git_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "readback_kind": "previous_actual_full_read_reused",
+      "previous_store": "pi1_scaling_root_source:CriticalEmbedding/Installation/NativeShapeTransform.lean"
+    }
+  ],
+  "counts": {
+    "root_complete_primary_sources": 12,
+    "root_primary_bytes": 111347,
+    "new_primary_full_GETs": 8,
+    "new_primary_bytes": 67453,
+    "reused_previous_full_primary_sources": 4,
+    "reused_primary_bytes": 43894,
+    "new_candidate_archive_full_GETs": 1
+  },
+  "paper": {
+    "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "new_GET_this_review": false,
+    "read_lines": [
+      [
+        2432,
+        2482
+      ],
+      [
+        3328,
+        3358
+      ],
+      [
+        3393,
+        3413
+      ],
+      [
+        3491,
+        3522
+      ]
+    ]
+  },
+  "status": "SOURCE_REVIEW_ONLY; zero Lean execution, zero new claims or declarations"
+}
