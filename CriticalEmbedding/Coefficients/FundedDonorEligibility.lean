@@ -217,8 +217,11 @@ theorem funded_material_relation_iff (x : M) (b : Module.Basis (Fin n) ℝ (Tang
     linearMaterialPotential_first _ G hg x
   have h := (actualRows_kernel_iff_intrinsic b α (a ∘ ord) (w ∘ ord)).symm
   have hl := ord.sum_comp (fun i : J => w i • (linearMaterialFirst (a i) α).smulRight (linearMaterialFirst (a i) α))
-  have hr := ord.sum_comp (fun i : J => w i • evaluate P (Funded.covectorSquare (a i)))
-  simpa only [intrinsicScalarSquare,hfirst,combination,actualRows,Function.comp_apply,hl,hr] using h
+  have hr := ord.sum_comp (fun i : J =>
+    w i • evaluate (basisFirstMatrix b α) (Funded.covectorSquare (a i)))
+  simp only [combination,actualRows,Function.comp_apply] at h
+  rw [hl, hr] at h
+  simpa only [intrinsicScalarSquare,hfirst] using h
 
 theorem intrinsic_purePoint_rank (x : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
@@ -250,10 +253,10 @@ theorem intrinsic_funding_complement (x : M) (b : Module.Basis (Fin n) ℝ (Tang
     LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => actualRows P B i.val) →
       LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => intrinsicScalarSquare (I := I) (F i.val) x) := by
   intro P B F h
-  rw [Fintype.linearIndependent_iff] at h ⊢
-  intro w hw
-  exact h w ((funded_material_relation_iff x b layout enabled c (fun i : {j : Fin q // j ∉ fundedPositions name a} => name i.val)
-    G hg w).mp hw)
+  exact Fintype.linearIndependent_iff.mpr fun w hw =>
+    Fintype.linearIndependent_iff.mp h w
+      ((funded_material_relation_iff x b layout enabled c
+        (fun i : {j : Fin q // j ∉ fundedPositions name a} => name i.val) G hg w).mp hw)
 
 end PhysicalRank
 

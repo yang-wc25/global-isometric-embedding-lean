@@ -313,14 +313,14 @@ theorem push_refine (f : X ⟶ Y) (r k : ℕ) (c : SingularChain X k) :
     push f k (SmallChains.refineChain X r k c)=SmallChains.refineChain Y r k (push f k c) := by
   induction r with
   | zero => rfl
-  | succ r ih => simp only [SmallChains.refineChain,LinearMap.comp_apply,push_subdivision,ih]
+  | succ r ih => simp only [SmallChains.refineChain_step,LinearMap.comp_apply,push_subdivision,ih]
 
 theorem push_deformation (f : X ⟶ Y) (r k : ℕ) (c : SingularChain X k) :
     push f (k+1) (SmallChains.deformation X r k c)=SmallChains.deformation Y r k (push f k c) := by
   induction r with
   | zero => simp only [SmallChains.deformation,LinearMap.zero_apply,map_zero]
   | succ r ih =>
-    simp only [SmallChains.deformation,LinearMap.add_apply,LinearMap.comp_apply,map_add,
+    simp only [SmallChains.deformation_step,LinearMap.add_apply,LinearMap.comp_apply,map_add,
       push_homotopy,push_refine,ih]
 
 def refine (τ : X ⟶ X) (r k : ℕ) : ChainGroup τ k →ₗ[ℤ] ChainGroup τ k :=

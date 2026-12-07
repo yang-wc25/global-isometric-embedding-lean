@@ -487,6 +487,59 @@ private theorem surjective_normal_pull {E H P W : Type*} [NormedAddCommGroup E] 
   rw [h]
   exact ontoN.comp (ontoL.comp ontoX)
 
+private theorem elect_sparse_matrix_normal {n v : ℕ} (C : ℕ) (hn : (largeProjectedSparseRealBill C).choose≤n)
+    (Δ : ℕ) (hΔ : Δ≤C*(Nat.sqrt n+1)) (star : Fin v → Finset (Fin v)) (hdegree : ∀ j,(star j).card≤Δ+1)
+    (htotal : (∑ j : Fin v,(star j).card)≤C*n*(Nat.sqrt n+1))
+    (D : Matrix (Fin v) (Fin v) ℂ) (hs : D.IsSymm) (large : 10000<D.rank)
+    (supp : ∀ i j,j∉star i → D i j=0) (P : Matrix (Fin (((n/20)/5)/2)) (Fin v) ℂ) (zero : P*D*P.transpose=0) :
+    ∃ (i : Fin D.rank ↪ Fin v) (z : SparsePivotSlots star i) (u : SparseWitnessCoordinates ℂ star i z)
+      (s : LargeSparseRankChart (((n/20)/5)/2) D.rank),
+      let S := sparseWitnessRows star i z u
+      let N := largeSparseNormal s (sparseCentralForm i S)
+      (S.submatrix id i).det≠0 ∧ N (P*S.transpose)=0 ∧ Function.Surjective (fderiv ℂ N (P*S.transpose)) ∧
+      n+n/20+C*(Nat.sqrt n+1)+4*n+2*Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z)<
+        largeChartHeight s*largeChartWidth s := by
+  have nonzero : D≠0 := by
+    rintro rfl
+    have impossible : 10000<0 := by simpa only [Matrix.rank_zero] using large
+    exact (Nat.not_lt_zero _ impossible)
+  obtain ⟨i,z,u,_,_,_,size,pivot,_,nonsing,isotropic,_⟩ :=
+    sparseGramWitnessAndFrame star D hs nonzero supp Δ hdegree P zero
+  let d := Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z)
+  have deg : d≤D.rank*(Δ+1) := (Nat.le_succ d).trans size
+  have total : d≤C*n*(Nat.sqrt n+1) := (Nat.le_succ d).trans ((sparseTotalWitnessBudget (K := ℂ) star i z).trans htotal)
+  let S := sparseWitnessRows star i z u
+  obtain ⟨s,hit,onto,bill⟩ := largeSparseNormalAtIsotropicSample C hn large Δ d hΔ deg total
+    (sparseCentralForm i S) nonsing (P*S.transpose) isotropic
+  exact ⟨i,z,u,s,pivot,hit,onto,bill⟩
+
+private theorem pull_elected_matrix_normal {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Fintype V]
+    {a v r : ℕ} (ord : Fin v ≃ V) (X : E → V → Fin a → ℂ) (w : E) (dx : DifferentiableAt ℂ X w)
+    (sx : Function.Surjective (fderiv ℂ X w)) (s : LargeSparseRankChart a r) (i : Fin r ↪ Fin v)
+    (S : Matrix (Fin r) (Fin v) ℂ) (pivot : (S.submatrix id i).det≠0)
+    (F : Matrix (Fin r) (Fin r) ℂ)
+    (zero : largeSparseNormal s F ((Matrix.of fun h j => X w (ord j) h)*S.transpose)=0)
+    (onto : Function.Surjective (fderiv ℂ (largeSparseNormal s F) ((Matrix.of fun h j => X w (ord j) h)*S.transpose))) :
+    let G (t : E) := largeSparseNormal s F (projectedEffectiveFrame ord S (X t))
+    G w=0 ∧ Function.Surjective (fderiv ℂ G w) := by
+  let L := projectedEffectiveFrame (a := a) ord S
+  have arg : L (X w)=(Matrix.of fun h j => X w (ord j) h)*S.transpose := projectedEffectiveFrame_apply ord S (X w)
+  have sm : ContDiff ℂ ∞ (largeSparseNormal s F) :=
+    (contDiff_largeSparseNormal s).comp (contDiff_const.prodMk contDiff_id)
+  refine ⟨arg.symm ▸ zero,surjective_normal_pull X L (largeSparseNormal s F) w dx
+    (sm.differentiable (by simp) _) sx (projectedEffectiveFrame_surjective ord S i pivot) ?_⟩
+  rw [arg]
+  exact onto
+
+private theorem joint_register_differentiable {k n : ℕ} (H : Matrix (Fin k) (Fin n) ℂ)
+    (old : Matrix (Fin n) U ℂ) (left : Matrix (Fin n) L ℂ) (right : Matrix (Fin n) R ℂ)
+    (oL : Matrix O L ℂ) (oR : Matrix O R ℂ) (w : ProjectedJointCells O U A L B R J n → ℂ) :
+    DifferentiableAt ℂ (projectedJointRegisterValues H old left right oL oR) w := by
+  let C₀ := projectedJointRegisterRead (O := O) (A := A) (B := B) (J := J) H old left right
+  let c : RegisteredNames O A B J → Fin k → ℂ :=
+    Sum.elim (fun o => (H*left).mulVec (oL o)+(H*right).mulVec (oR o)) (fun _ => 0)
+  exact C₀.differentiableAt.const_add c
+
 /-- On the finite common projected register chart the actual joint
 numerical-and-raw variables supply every normal direction. One normalized
 sparse pivot fixes the form, the sample and the charged complex witness
@@ -517,37 +570,12 @@ theorem projectedJointLargeSparseChart
         largeChartHeight s * largeChartWidth s := by
   let X : (ProjectedJointCells O U A L B R J n → ℂ) → RegisteredNames O A B J → Fin (((n/20)/5)/2) → ℂ :=
     projectedJointRegisterValues T old left right oL oR
-  let P := Matrix.of fun i j => X w (ord j) i
-  have hnz : D ≠ 0 := by
-    intro h
-    simp [h] at hlarge
-  obtain ⟨i,z,u,_,_,_,hsize,hpivot,_,hF,hzero,_⟩ :=
-    sparseGramWitnessAndFrame star D hD hnz hsupp Δ hdegree P hz
+  let P : Matrix (Fin (((n/20)/5)/2)) (Fin v) ℂ := Matrix.of fun h j => X w (ord j) h
+  obtain ⟨i,z,u,s,pivot,zero,onto,bill⟩ := elect_sparse_matrix_normal C hn Δ hΔ star hdegree htotal D hD hlarge hsupp P hz
   let S := sparseWitnessRows star i z u
-  let F := sparseCentralForm i S
-  let Y := P*S.transpose
-  let d := Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z)
-  have h₁ : d ≤ D.rank*(Δ+1) := by dsimp [d]; omega
-  have h₂ : d ≤ C*n*(Nat.sqrt n+1) :=
-    (Nat.le_succ d).trans ((sparseTotalWitnessBudget (K := ℂ) star i z).trans htotal)
-  obtain ⟨s,hs,hsub,hfee⟩ := largeSparseNormalAtIsotropicSample C hn hlarge Δ d hΔ h₁ h₂ F hF Y hzero
-  let L₀ := projectedEffectiveFrame (a := ((n/20)/5)/2) ord S
-  have hread : L₀ (X w) = Y := projectedEffectiveFrame_apply ord S (X w)
-  have hX := projectedJointRegisterValues_submersive T old left right oL oR w ho hl hr
-  let U₀ := ProjectedJointCells O U A L B R J n → ℂ
-  have hXd : DifferentiableAt ℂ X w := by
-    let C₀ := projectedJointRegisterRead (O := O) (A := A) (B := B) (J := J) T old left right
-    change DifferentiableAt ℂ (fun t : U₀ => _ + C₀ t) w
-    exact C₀.differentiableAt.const_add _
-  have hL : Function.Surjective L₀ := projectedEffectiveFrame_surjective ord S i hpivot
-  have hN : ContDiff ℂ ∞ (largeSparseNormal s F) :=
-    (contDiff_largeSparseNormal s).comp (contDiff_const.prodMk contDiff_id)
-  have hNY : Function.Surjective (fderiv ℂ (largeSparseNormal s F) (L₀ (X w))) := by
-    rw [hread]
-    exact hsub
-  have hzN : largeSparseNormal s F (L₀ (X w))=0 := hread.symm ▸ hs
-  exact ⟨i,z,u,s,hzN,surjective_normal_pull X L₀ (largeSparseNormal s F) w hXd
-    (hN.differentiable (by simp) _) hX hL hNY,hfee⟩
+  have base := pull_elected_matrix_normal ord X w (joint_register_differentiable T old left right oL oR w)
+    (projectedJointRegisterValues_submersive T old left right oL oR w ho hl hr) s i S pivot (sparseCentralForm i S) zero onto
+  exact ⟨i,z,u,s,base.1,base.2,bill⟩
 
 end JointNumerical
 
