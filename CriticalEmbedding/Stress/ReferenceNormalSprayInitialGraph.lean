@@ -4,6 +4,8 @@ import CriticalEmbedding.Reference.NormalGraphBounds
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.FourPartMean
 import NormalPolar.ConstructionNormalEquiv
+import NormalPolar.Smooth
+import Mathlib.Geometry.Manifold.Instances.Real
 
 open Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
 open CriticalEmbedding.Installation CriticalEmbedding.Reference
@@ -203,6 +205,104 @@ theorem referenceNormalSprayGlobalFamily_initialCriticalGraph_residual
             (R i) (χ i) (A i) (ρ i) 1 y (hR i y) (hseed i y)
   · intro ρ d C B' T' a x v w
     exact T'.residualGram_isometric_transport D a x v w (J x)
+
+section Transport
+
+open scoped Manifold
+
+local notation "Pulse" => Set.Icc (0 : ℝ) 1
+local notation "Cols" k:arg => (E 4 →L[ℝ] E k)
+local notation "SlowModel" n:arg => (𝓘(ℝ,E n).prod (𝓡∂ 1))
+
+/-- On the entire closed pulse interval, transporting the coefficient field into the
+fixed initial graph is jointly smooth in its raw parameter and slow variables. The
+ambient operator restricts to the residual isometry used for this same horizontal map. -/
+theorem referenceNormalSprayGlobalFamily_initialCriticalGraph_transport_contMDiff
+    {n : ℕ} (hn : 7 ≤ n) {M Res : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype Res]
+    (fRef u : M → E (2*n-1))
+    (hf : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ fRef)
+    (hif : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) fRef x))
+    (hu : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u)
+    (hiu : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x))
+    (hgap : ∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) u x).starProjection -
+      (normalSpace (I := 𝓘(ℝ,E n)) fRef x).starProjection‖ < 1)
+    (R χ : Res → M × Pulse → ℝ) (A : Res → M × Pulse → Cols (2*n-1))
+    (hR : ∀ i y, 0 < R i y)
+    (hRs : ∀ i, ContMDiff (SlowModel n) 𝓘(ℝ) ∞ (R i))
+    (hχ : ∀ i, ContMDiff (SlowModel n) 𝓘(ℝ) ∞ (χ i))
+    (hA : ∀ i, ContMDiff (SlowModel n) 𝓘(ℝ, Cols (2*n-1)) ∞ (A i))
+    (hnA : ∀ y i t, A i y t ∈ normalSpace (I := 𝓘(ℝ,E n)) fRef y.1) :
+    let m := 2*n-1
+    let S := fun x ↦ normalSpace (I := 𝓘(ℝ,E n)) fRef x
+    let L := fun x ↦ normalSpace (I := 𝓘(ℝ,E n)) u x
+    let H := (criticalGraphCoordinates n hn).toLinearIsometry.comp (graphLeft m ((n-2)*(n-1)/2))
+    let J := fun x ↦ H.comp
+      ((L x).subtypeₗᵢ.comp (actualNormalPolarEquiv (L x) (S x) (hgap x)).toLinearIsometry)
+    let Jamb := fun x ↦ H.toContinuousLinearMap.comp
+      (actualPolarOperator (L x).starProjection (S x).starProjection)
+    let Ω := referenceNormalSprayGlobalFamily (I := 𝓘(ℝ,E n)) fRef
+      (Prod.fst : M × Pulse → M) R χ A
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E m →L[ℝ] E (criticalDim n)) ∞ Jamb ∧
+      (∀ x, (Jamb x).comp (S x).subtypeL = (J x).toContinuousLinearMap) ∧
+      ContMDiff (𝓘(ℝ, Res → Cols m).prod (SlowModel n)) 𝓘(ℝ, Res → Cols (criticalDim n)) ∞
+        (fun p : (Res → Cols m) × (M × Pulse) ↦ fun i ↦ (Jamb p.2.1).comp (Ω p.1 p.2 i)) ∧
+      ∃ hΩ : ∀ q y i t, Ω q y i t ∈ S y.1, ∀ q y i,
+        (Jamb y.1).comp (Ω q y i) = (J y.1).toContinuousLinearMap.comp
+          ((Ω q y i).codRestrict (S y.1) (hΩ q y i)) := by
+  classical
+  intro m S L H J Jamb Ω
+  let T := fun x ↦ actualPolarOperator (L x).starProjection (S x).starProjection
+  have hT : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E m →L[ℝ] E m) ∞ T :=
+    contMDiffOn_univ.mp (contMDiffOn_actualPolarOperator 𝓘(ℝ,E n) _ _ Set.univ
+      (smooth_immersion_normal_projection (I := 𝓘(ℝ,E n)) u hu hiu).contMDiffOn
+      (smooth_immersion_normal_projection (I := 𝓘(ℝ,E n)) fRef hf hif).contMDiffOn
+      (fun x _ ↦ hgap x))
+  have hJamb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E m →L[ℝ] E (criticalDim n)) ∞ Jamb :=
+    contMDiff_const.clm_comp hT
+  have hrestr (x : M) : (Jamb x).comp (S x).subtypeL = (J x).toContinuousLinearMap := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change H (actualPolarOperator (L x).starProjection (S x).starProjection (v : E m)) =
+      H (actualNormalPolarEquiv (L x) (S x) (hgap x) v : E m)
+    apply congrArg (fun w : E m ↦ H w)
+    rw [← actualNormalPolarEquiv_operator (L x) (S x) (hgap x)]
+    simp [ContinuousLinearMap.comp_apply]
+  refine ⟨hJamb, hrestr, ?_, ?_⟩
+  · let U := Res → Cols m
+    let Y := M × Pulse
+    let IY := SlowModel n
+    let IQ := 𝓘(ℝ,U).prod IY
+    have hq : ContMDiff IQ 𝓘(ℝ,U) ∞ (Prod.fst : U × Y → U) := contMDiff_fst
+    have hy : ContMDiff IQ IY ∞ (Prod.snd : U × Y → Y) := contMDiff_snd
+    have hx : ContMDiff IY 𝓘(ℝ,E n) ∞ (Prod.fst : Y → M) := contMDiff_fst
+    apply contMDiff_pi_module_iff.2
+    intro i
+    have hqi : ContMDiff IQ 𝓘(ℝ,Cols m) ∞ (fun p : U × Y ↦ p.1 i) :=
+      contMDiff_pi_module_iff.1 hq i
+    have ht : ContMDiff IQ 𝓘(ℝ) ∞ (fun _ : U × Y ↦ (1 : ℝ)) := contMDiff_const
+    have harg : ContMDiff IQ ((𝓘(ℝ).prod 𝓘(ℝ,Cols m)).prod IY) ∞
+        (fun p : U × Y ↦ (((1 : ℝ), p.1 i), p.2)) := (ht.prodMk hqi).prodMk hy
+    have hΩi : ContMDiff IQ 𝓘(ℝ,Cols m) ∞ (fun p : U × Y ↦ Ω p.1 p.2 i) :=
+      (referenceNormalSphereSpray_contMDiff_operator (I := 𝓘(ℝ,E n)) (IY := IY)
+        fRef Prod.fst (R i) (χ i) (A i) hf hif hx (hR i) (hRs i) (hχ i) (hA i)).comp harg
+    exact (hJamb.comp (hx.comp hy)).clm_comp hΩi
+  · have hΩ (q : Res → Cols m) (y : M × Pulse) (i : Res) (t : E 4) :
+        Ω q y i t ∈ S y.1 := by
+      have heval : Ω q y i t = referenceNormalSphereSpray (I := 𝓘(ℝ,E n)) fRef Prod.fst
+          (R i) (χ i) (A i) (q i) 1 y t := by
+        with_unfolding_all exact congrFun (LinearMap.coe_toContinuousLinearMap' _) t
+      rw [heval]
+      exact referenceNormalSphereSpray_normal (I := 𝓘(ℝ,E n)) fRef Prod.fst
+        (R i) (χ i) (A i) (q i) 1 y (hnA y i) t
+    refine ⟨hΩ, ?_⟩
+    intro q y i
+    apply ContinuousLinearMap.ext
+    intro t
+    exact congrArg (fun F : S y.1 →L[ℝ] E (criticalDim n) ↦
+      F (⟨Ω q y i t, hΩ q y i t⟩ : S y.1)) (hrestr y.1)
+
+end Transport
 
 end
 end CriticalEmbedding.Stress
