@@ -105,7 +105,9 @@ theorem bank_principal [Fintype N] [Fintype O] [Fintype Q] [Fintype T]
   let angles : Fin 2 → Fin (m+12) → ℝ := 0
   let receive := fun _ : Fin q => (0 : Fin 2)
   have h := tableFormal_principal layout enabled old fallback name receive (fun _ => 1) 0 0 C code angles angles t a ha
-  simpa [bankBlock,bankVertex,tableFormal,combination,C,angles] using h
+  ext x y
+  have entry := congrFun (congrFun h x) y
+  simpa [bankBlock,Matrix.submatrix_apply,MasterGroup.bankVertex,tableFormal,combination,C,angles] using entry
 
 /-- A register occupied by the common first-kernel vector has a second
 occupied block. This step uses actual material column independence on
@@ -413,7 +415,9 @@ theorem retained_baseline_exit (hn : 0 < n)
   intro t ht hz
   apply funded_short_witness layout enabled c hc name e P (fun l => (oldLineDegree hn l).le)
     (oldPointDegree_le hn) t ht hz (hr t hz) _ (hb t hz ht)
-  simpa only [Set.union_self] using hu t t hz hz ht ht
+  change Module.finrank ℝ (Funded.supportedFirstKernel P (S t)) ≤ 1
+  exact (Submodule.finrank_mono (Funded.supportedFirstKernel_mono P
+    (Set.subset_union_left : S t ⊆ S t ∪ S t))).trans (hu t t hz hz ht ht)
 
 end Retained
 

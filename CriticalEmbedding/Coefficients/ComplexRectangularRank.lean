@@ -125,10 +125,16 @@ theorem registerCoefficientMatrix_mul {n : ℕ}
   change (∑ h : RegisteredInputs L R U J, registerCoefficientMatrix oL oR oU left right i h * raw h j) =
     registerSynthesis oL oR oU left right raw i j
   rw [Fintype.sum_sum_type,Fintype.sum_sum_type,Fintype.sum_sum_type]
-  rcases i with i | (i | (i | i)) <;>
-    simp only [registerSynthesis, Sum.elim_inl, Sum.elim_inr] <;>
-    simp [registerCoefficientMatrix, Sum.elim_inl, Sum.elim_inr, Matrix.add_apply,
-      Matrix.mul_apply, Pi.single_apply, add_assoc]
+  rcases i with i | (i | (i | i))
+  · change _ = ((∑ l : L, oL i l * raw (.inl l) j) + (∑ t : R, oR i t * raw (.inr (.inl t)) j)) +
+      (∑ u : U, oU i u * raw (.inr (.inr (.inl u))) j)
+    simp [registerCoefficientMatrix,add_assoc]
+  · change _ = ∑ l : L, left i l * raw (.inl l) j
+    simp [registerCoefficientMatrix]
+  · change _ = ∑ t : R, right i t * raw (.inr (.inl t)) j
+    simp [registerCoefficientMatrix]
+  · change _ = raw (.inr (.inr (.inr i))) j
+    simp [registerCoefficientMatrix,Pi.single_apply]
 
 end RegisterMatrix
 

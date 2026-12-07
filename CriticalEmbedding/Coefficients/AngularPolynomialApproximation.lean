@@ -46,7 +46,7 @@ private theorem angleFourier_one (θ : Real.Angle) :
 
 private theorem angleFourier_coe (k : ℤ) (s : ℝ) :
     fourier (T := 2*Real.pi) k (s : Real.Angle)=
-      Complex.exp (2*Real.pi*Complex.I*k*s/(2*Real.pi)) :=
+      Complex.exp (2*Real.pi*Complex.I*k*s/((2*Real.pi : ℝ) : ℂ)) :=
   fourier_coe_apply (T := 2*Real.pi) (n := k) (x := s)
 
 /-- Integral characters on the original angle torus. -/
@@ -102,9 +102,11 @@ theorem algebra_separates : (algebra p).SeparatesPoints := by
   obtain ⟨i,hi⟩ := hxy
   refine ⟨_,⟨character (Pi.single i 1),subset_adjoin ⟨Pi.single i 1,rfl⟩,rfl⟩,?_⟩
   dsimp only
-  rw [character_single,character_single,angleFourier_one,angleFourier_one,Ne,Subtype.coe_inj]
-  contrapose hi
-  exact AddCircle.injective_toCircle (ne_of_gt (mul_pos (by norm_num) Real.pi_pos)) hi
+  rw [character_single,character_single,angleFourier_one,angleFourier_one]
+  intro equal
+  have circles : AddCircle.toCircle (T := 2*Real.pi) (x i)=AddCircle.toCircle (T := 2*Real.pi) (y i) :=
+    Subtype.ext equal
+  exact hi (AddCircle.injective_toCircle (ne_of_gt (mul_pos (by norm_num) Real.pi_pos)) circles)
 
 theorem character_span_dense :
     (Submodule.span ℂ (range (character (p := p)))).topologicalClosure = ⊤ := by
@@ -204,7 +206,11 @@ all real angle lifts, without selecting discontinuous representatives. -/
 theorem character_lift_smooth (k : Frequency p) :
     ContDiff ℝ ∞ (fun v : Fin p → ℝ => character k (fun j => (v j : Real.Angle))) := by
   simp only [character,ContinuousMap.coe_mk,angleFourier_coe]
-  fun_prop
+  apply ContDiff.prod
+  intro i _
+  have coordinate : ContDiff ℝ ∞ (fun v : Fin p → ℝ => (v i : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp (contDiff_apply ℝ _ i)
+  exact ((contDiff_const.mul coordinate).div_const _).cexp
 
 theorem realPolynomial_lift_smooth (c : Frequency p →₀ ℂ) :
     ContDiff ℝ ∞ (fun v : Fin p → ℝ => realPolynomial c (fun j => (v j : Real.Angle))) := by
@@ -381,8 +387,8 @@ theorem sampled_joint_smoothAt {X V : Type*}
   apply ContDiffAt.sum
   intro i _
   have sample : ContDiffAt ℝ ∞ (fun q : X×(Fin p → ℝ) => F (q.1,i.val)) (x,v) :=
-    ContDiffAt.comp (f := fun y : X => F (y,i.val))
-      (g := fun q : X×(Fin p → ℝ) => q.1) (x,v) (hF i.val) contDiffAt_fst
+    ContDiffAt.comp (f := fun q : X×(Fin p → ℝ) => q.1)
+      (g := fun y : X => F (y,i.val)) (x,v) (hF i.val) contDiffAt_fst
   exact ((realPolynomial_lift_smooth (c i)).comp contDiff_snd).contDiffAt.smul
     sample
 
