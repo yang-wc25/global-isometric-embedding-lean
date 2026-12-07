@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:18:57Z",
+  "commit_sha": "9acc73ffd0985be99f732baab5873d61e463e65e",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 54,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Incidence.Mainline",
+    "CriticalEmbedding.Coefficients.Mainline",
+    "CriticalEmbedding.Coefficients.AngularPolynomialApproximation",
+    "CriticalEmbedding.Coefficients.IncidenceNormalQuotient",
+    "CriticalEmbedding.Coefficients.IncidenceOrientationSystem"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.AngularPolynomial.compact_family_uniform_approximation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.projection_closedEmbedding",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.not_mem_discriminant_iff",
+    "CriticalEmbedding.Coefficients.IncidenceOrientation.slice_parameterCoefficient",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.simple_root_orientation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.countable_low_rank_energy_charts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.countable_nominated_second_charts",
+    "CriticalEmbedding.Coefficients.NativeStress.exists_inner_complete_frame",
+    "CriticalEmbedding.Coefficients.NativeStress.completeFrame_original_stress",
+    "CriticalEmbedding.Coefficients.NativeStress.completePacket_elected_materials"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Incidence/Mainline.lean": {
+      "bytes": 3117,
+      "git_blob_sha": "786aa082676d2a159a2ccc3b8e86de3fc4178cdb"
+    },
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 27518,
+      "git_blob_sha": "53adbb9d015f891dda83a948b283986e3cb412d5"
+    },
+    "CriticalEmbedding/Coefficients/AngularPolynomialApproximation.lean": {
+      "bytes": 19321,
+      "git_blob_sha": "87b01ba777e2a106942280455febbfdf3c673d3e"
+    },
+    "CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean": {
+      "bytes": 11096,
+      "git_blob_sha": "1baeca93a78c99498a1d8b40a0bd7edb17a5efab"
+    },
+    "CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean": {
+      "bytes": 15029,
+      "git_blob_sha": "e7b2c843b9d29f29a819526d5b245e7677d79bdd"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Incidence.Mainline CriticalEmbedding.Coefficients.Mainline CriticalEmbedding.Coefficients.AngularPolynomialApproximation CriticalEmbedding.Coefficients.IncidenceNormalQuotient CriticalEmbedding.Coefficients.IncidenceOrientationSystem",
+      "exit_code": 1,
+      "duration_sec": 437.12,
+      "output_bytes": 1347120
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 453.02
+}
