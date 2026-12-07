@@ -1268,3 +1268,116 @@ theorem exists_smooth_spherical_bubble (V : Type*) [NormedAddCommGroup V]
   exact ((sphericalBubbleMap_contDiff V).differentiable (by simp) a).hasFDerivAt
 
 end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open scoped ContDiff
+
+namespace CriticalEmbedding.Stress
+
+private theorem sphericalBubblePoleSection_values
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (N : V → WithLp 2 (V × ℝ)) (hN : ContDiff ℝ ∞ N)
+    (hunit : ∀ x, ‖N x‖ = 1)
+    (hout : ∀ x, 3 ≤ ‖x‖ → N x = WithLp.toLp 2 ((0 : V), (1 : ℝ)))
+    (hpre : ∀ a : V, ‖a‖ = 1 → ∀ x : V, N x = WithLp.toLp 2 (a, (0 : ℝ)) ↔ x = a)
+    (a : V) (ha : ‖a‖ = 1) :
+    let u := WithLp.toLp 2 (a, (0 : ℝ))
+    let S := fun x : V ↦ u - inner ℝ u (N x) • N x
+    ContDiff ℝ ∞ S ∧ (∀ x, inner ℝ (S x) (N x) = 0) ∧
+      (∀ x, 3 ≤ ‖x‖ → S x = u) ∧ (∀ x, S x = 0 ↔ x = a ∨ x = -a) := by
+  intro u S
+  have hu : ‖u‖ = 1 := (WithLp.norm_toLp_fst 2 V ℝ a).trans ha
+  have hc : ContDiff ℝ ∞ (fun _ : V ↦ u) := contDiff_const
+  have hval (x : V) := unit_sphere_pole_section_values u (N x) hu (hunit x)
+  refine ⟨hc.sub ((hc.inner ℝ hN).smul hN), fun x ↦ (hval x).2.1, ?_, ?_⟩
+  · intro x hx
+    apply (hval x).2.2.2
+    rw [hout x hx]
+    simp [u, WithLp.prod_inner_apply]
+  · intro x
+    have hm : WithLp.toLp 2 (-a, (0 : ℝ)) = -u := by
+      change WithLp.toLp 2 (-a, (0 : ℝ)) = WithLp.toLp 2 (-a, -(0 : ℝ))
+      rw [neg_zero]
+    have hminus : N x = -u ↔ x = -a := by
+      rw [← hm]
+      exact hpre (-a) (by simpa only [norm_neg] using ha) x
+    exact (hval x).2.2.1.trans (or_congr (hpre a ha x) hminus)
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Filter
+open scoped ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+/-- Project an equatorial axis onto the tangent hyperplanes of one smooth spherical
+bubble. The two zeros have derivatives isometric onto the same hyperplane. -/
+theorem exists_smooth_spherical_bubble_pole_section (V : Type*) [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    ∃ N : V → WithLp 2 (V × ℝ), ContDiff ℝ ∞ N ∧ (∀ x, ‖N x‖ = 1) ∧
+      (∀ x, 3 ≤ ‖x‖ → N x = WithLp.toLp 2 ((0 : V), (1 : ℝ))) ∧
+      ∀ a : V, ‖a‖ = 1 →
+        let u := WithLp.toLp 2 (a, (0 : ℝ))
+        let S := fun x : V ↦ u - inner ℝ u (N x) • N x
+        ContDiff ℝ ∞ S ∧ (∀ x, inner ℝ (S x) (N x) = 0) ∧
+          (∀ x, 3 ≤ ‖x‖ → S x = u) ∧ (∀ x, S x = 0 ↔ x = a ∨ x = -a) ∧
+          ∃ ep em : V ≃ₗᵢ[ℝ] (ℝ ∙ u)ᗮ,
+            HasFDerivAt S ((ℝ ∙ u)ᗮ.subtypeL.comp
+              ep.toContinuousLinearEquiv.toContinuousLinearMap) a ∧
+            HasFDerivAt S ((ℝ ∙ u)ᗮ.subtypeL.comp
+              em.toContinuousLinearEquiv.toContinuousLinearMap) (-a) := by
+  obtain ⟨N, hN, hunit, hout, hreg⟩ := exists_smooth_spherical_bubble V
+  refine ⟨N, hN, hunit, hout, ?_⟩
+  intro a ha u S
+  obtain ⟨hs, horth, hconst, hzeros⟩ := sphericalBubblePoleSection_values N hN hunit hout
+    (fun b hb ↦ (hreg b hb).1) a ha
+  have hma : ‖-a‖ = 1 := (norm_neg a).trans ha
+  obtain ⟨hpre, ea, hea, _⟩ := hreg a ha
+  obtain ⟨hpre', ea', hea', _⟩ := hreg (-a) hma
+  let um := WithLp.toLp 2 (-a, (0 : ℝ))
+  let T := (ℝ ∙ u)ᗮ
+  let Tm := (ℝ ∙ um)ᗮ
+  have hu : ‖u‖ = 1 := (WithLp.norm_toLp_fst 2 V ℝ a).trans ha
+  have hum : um = -u := by
+    change WithLp.toLp 2 (-a, (0 : ℝ)) = WithLp.toLp 2 (-a, -(0 : ℝ))
+    rw [neg_zero]
+  have hT : Tm = T := by
+    ext w
+    change w ∈ (ℝ ∙ um)ᗮ ↔ w ∈ (ℝ ∙ u)ᗮ
+    simp only [Submodule.mem_orthogonal_singleton_iff_inner_right, hum, inner_neg_left,
+      neg_eq_zero]
+  let ep : V ≃ₗᵢ[ℝ] T := ea.trans (LinearIsometryEquiv.neg ℝ)
+  let em : V ≃ₗᵢ[ℝ] T := ea'.trans (LinearIsometryEquiv.ofEq Tm T hT)
+  let Dp := T.subtypeL.comp ea.toContinuousLinearEquiv.toContinuousLinearMap
+  let Dm := Tm.subtypeL.comp ea'.toContinuousLinearEquiv.toContinuousLinearMap
+  have hpole : N a = (1 : ℝ) • u := by
+    rw [one_smul]
+    exact (hpre a).2 rfl
+  have hpole' : N (-a) = (-1 : ℝ) • u := by
+    rw [neg_one_smul]
+    exact ((hpre' (-a)).2 rfl).trans hum
+  have hpos : HasFDerivAt S (-Dp) a := by
+    simpa only [neg_smul, one_smul] using
+      hasFDerivAt_unit_pole_projection hea (Eventually.of_forall hunit) hu hpole (Or.inl rfl)
+  have hneg : HasFDerivAt S Dm (-a) := by
+    simpa only [neg_neg, one_smul] using
+      hasFDerivAt_unit_pole_projection hea' (Eventually.of_forall hunit) hu hpole' (Or.inr rfl)
+  have hep : T.subtypeL.comp ep.toContinuousLinearEquiv.toContinuousLinearMap = -Dp := by
+    apply ContinuousLinearMap.ext
+    intro h
+    rfl
+  have hem : T.subtypeL.comp em.toContinuousLinearEquiv.toContinuousLinearMap = Dm := by
+    apply ContinuousLinearMap.ext
+    intro h
+    exact LinearIsometryEquiv.coe_ofEq_apply hT (ea' h)
+  refine ⟨hs, horth, hconst, hzeros, ep, em, ?_, ?_⟩
+  · rw [hep]
+    exact hpos
+  · rw [hem]
+    exact hneg
+
+end CriticalEmbedding.Stress
