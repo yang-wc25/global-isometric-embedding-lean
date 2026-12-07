@@ -5569,7 +5569,7 @@ local notation "X𝚌" => E dn
 local notation "V𝚌" => E dv
 
 /-- The global history uses the same prepaid chart prices at every tolerance and terminal ratio. -/
-private theorem covered_history_early_prices
+theorem covered_history_early_prices
     (J : ℕ) (φ : ι → Fin m → X𝚌 → ℝ) (ψ : ι → X𝚌 → ℝ)
     (chart : ι → OpenPartialHomeomorph M X𝚌)
     (he : ∀ l, chart l∈IsManifold.maximalAtlas 𝓘(ℝ,X𝚌) ∞ M)
