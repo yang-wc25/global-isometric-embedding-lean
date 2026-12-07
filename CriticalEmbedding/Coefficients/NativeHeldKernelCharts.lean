@@ -81,8 +81,8 @@ variable (b : Module.Basis (Fin n) ℝ E) (c : M)
 def originalStressFrame (x : M) (hx : x ∈ (extChartAt I c).source) : Y ≃L[ℝ] Old x :=
   let e := trivializationAt S (stressBundleCore I M).Fiber c
   have hmem : x ∈ e.baseSet := by
-    simpa only [e,VectorBundleCore.trivializationAt,VectorBundleCore.localTrivAt,stressBundleCore,
-      symmetricSquareCore,tangentBundleCore_baseSet,coe_achart,extChartAt_source] using hx
+    change x ∈ (chartAt H c).source
+    simpa only [extChartAt_source] using hx
   (NativeStress.coordinateEquiv b).symm.trans (e.continuousLinearEquivAt ℝ x hmem).symm
 
 theorem originalStressFrame_apply (x : M) (hx : x ∈ (extChartAt I c).source) (v : Y) :
@@ -90,8 +90,8 @@ theorem originalStressFrame_apply (x : M) (hx : x ∈ (extChartAt I c).source) (
       (trivializationAt S (stressBundleCore I M).Fiber c).symmL ℝ x ((NativeStress.coordinateEquiv b).symm v) := by
   let e := trivializationAt S (stressBundleCore I M).Fiber c
   have hmem : x ∈ e.baseSet := by
-    simpa only [e,VectorBundleCore.trivializationAt,VectorBundleCore.localTrivAt,stressBundleCore,
-      symmetricSquareCore,tangentBundleCore_baseSet,coe_achart,extChartAt_source] using hx
+    change x ∈ (chartAt H c).source
+    simpa only [extChartAt_source] using hx
   change (e.continuousLinearEquivAt ℝ x hmem).symm ((NativeStress.coordinateEquiv b).symm v) = _
   exact DFunLike.congr_fun (e.symm_continuousLinearEquivAt_eq' hmem) _
 

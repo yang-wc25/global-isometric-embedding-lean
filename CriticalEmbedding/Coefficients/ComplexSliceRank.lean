@@ -423,8 +423,11 @@ theorem registeredComplexGraphEffective_surjective
     by_cases hj : j ∈ star (i q)
     · have hmem : ord j ∈ S :=
         Finset.mem_map.mpr ⟨j,Finset.mem_biUnion.mpr ⟨q,Finset.mem_univ _,hj⟩,rfl⟩
-      have hh := congrFun (hraw (ord j) hmem) b
-      have hentry : P b j = Z b j := by simpa only [target,Equiv.symm_apply_apply] using hh
+      have hentry : P b j = Z b j := by
+        change samples raw (ord j) b = Z b j
+        calc
+          _ = target (ord j) b := congrFun (hraw (ord j) hmem) b
+          _ = Z b j := congrArg (Z b) (ord.symm_apply_apply j)
       rw [hentry]
     · simp [D,sparseWitnessRows,hj]
   refine ⟨raw,?_⟩

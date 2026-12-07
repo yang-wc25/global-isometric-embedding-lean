@@ -143,8 +143,8 @@ theorem square_in_native_chart (c x : M) (hx : x ∈ (extChartAt I c).source)
         (e.symmL ℝ x (symmetricSquareProduct E u v)) (nativeChartCovector (I := I) ξ c x) =
         supportedRankCovectorSquare ξ.toLinearMap (symmetricSquareProduct E u v) := by
     rw [(Stress.referenceNormalSprayStressQuadratic_spec (I := I) (M := M) x).2]
-    rw [show e = trivializationAt S (stressBundleCore I M).Fiber c from rfl,
-      stressBundleCore_trivializationAt_symmL_product c x ht,
+    dsimp only [e]
+    rw [stressBundleCore_trivializationAt_symmL_product c x ht,
       LinearEquiv.apply_symm_apply,supportedRankCovectorSquare_product,supportedRankCovectorSquare_product]
     change nativeChartCovector (I := I) ξ c x (t.symmL ℝ x u) *
       nativeChartCovector (I := I) ξ c x (t.symmL ℝ x v) = ξ u*ξ v
@@ -251,10 +251,13 @@ theorem reading_polar_in_local_frame (b : Module.Basis (Fin n) ℝ E) (foot : Ma
     modelPolarRow (b.coord i).toContinuousLinearMap (b.coord j).toContinuousLinearMap
       ((coordinateEquiv b).symm u) := by
   have hb : foot z.2 ∈ (trivializationAt S (stressBundleCore I M).Fiber (foot mark)).baseSet := by
-    simpa only [VectorBundleCore.trivializationAt,VectorBundleCore.localTrivAt,
-      stressBundleCore,symmetricSquareCore,tangentBundleCore_baseSet,coe_achart,extChartAt_source] using hz
-  have he := inverseFiber_on_local_frame (stressBundleCore I M) (coordinateEquiv b)
-    (fun z : ℝ × Mark => foot z.2) (hfoot.comp continuous_snd) (0,mark) z hb u
+    change foot z.2 ∈ (chartAt H (foot mark)).source
+    simpa only [extChartAt_source] using hz
+  have he : fiberEquiv (I := I) b foot hfoot z
+      ((trivializationAt Y (core (I := I) b foot hfoot).Fiber (0,mark)).symmL ℝ z u) =
+      (trivializationAt S (stressBundleCore I M).Fiber (foot mark)).symmL ℝ (foot z.2) ((coordinateEquiv b).symm u) :=
+    inverseFiber_on_local_frame (stressBundleCore I M) (coordinateEquiv b)
+      (fun w : ℝ × Mark => foot w.2) (hfoot.comp continuous_snd) (0,mark) z hb u
   change (Stress.referenceNormalSprayStressQuadratic I M (foot z.2)
     (fiberEquiv (I := I) b foot hfoot z
       ((trivializationAt Y (core (I := I) b foot hfoot).Fiber (0,mark)).symmL ℝ z u))).polarBilin _ _ = _
@@ -330,8 +333,8 @@ private theorem continuousAt_stressMetric_inverse
       ((trivializationAt S (stressBundleCore I M).Fiber c).symmL ℝ x r)) c := by
   have h := (contMDiff_stressMetricCLM g).continuous.continuousAt (x := c)
   rw [continuousAt_hom_bundle] at h
-  have hs := (h.2.clm_apply (continuousAt_const (c := q))).clm_apply
-    (continuousAt_const (c := r))
+  have hs := (h.2.clm_apply (continuousAt_const (y := q))).clm_apply
+    (continuousAt_const (y := r))
   apply hs.congr_of_eventuallyEq
   filter_upwards [(trivializationAt S (stressBundleCore I M).Fiber c).open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt S (stressBundleCore I M).Fiber c)] with x hx
@@ -357,17 +360,19 @@ theorem continuous_metricInner
   let old := trivializationAt S (stressBundleCore I M).Fiber (foot z₀.2)
   let new := trivializationAt Y (core (I := I) b foot hfoot).Fiber z₀
   have hbase := (hfoot.comp continuous_snd).continuousAt (x := z₀)
-  have hs := (continuousAt_stressMetric_inverse g (foot z₀.2)
-    ((coordinateEquiv b).symm u) ((coordinateEquiv b).symm v)).comp hbase
+  have hs : ContinuousAt (fun z : ℝ × Mark => stressMetricCLM g (foot z.2)
+      (old.symmL ℝ (foot z.2) ((coordinateEquiv b).symm u))
+      (old.symmL ℝ (foot z.2) ((coordinateEquiv b).symm v))) z₀ :=
+    (continuousAt_stressMetric_inverse g (foot z₀.2) ((coordinateEquiv b).symm u) ((coordinateEquiv b).symm v)).tendsto.comp hbase
   apply hs.congr_of_eventuallyEq
   have hnb := hbase.preimage_mem_nhds
     (old.open_baseSet.mem_nhds (mem_baseSet_trivializationAt S (stressBundleCore I M).Fiber (foot z₀.2)))
   filter_upwards [hnb] with z hz
   have hn : z ∈ new.baseSet := hz
-  have hu := inverseFiber_on_local_frame (stressBundleCore I M) (coordinateEquiv b)
-    (fun z : ℝ × Mark => foot z.2) (hfoot.comp continuous_snd) z₀ z hz u
-  have hv := inverseFiber_on_local_frame (stressBundleCore I M) (coordinateEquiv b)
-    (fun z : ℝ × Mark => foot z.2) (hfoot.comp continuous_snd) z₀ z hz v
+  have transport (v : Y) : fiberEquiv (I := I) b foot hfoot z (new.symmL ℝ z v) =
+      old.symmL ℝ (foot z.2) ((coordinateEquiv b).symm v) :=
+    inverseFiber_on_local_frame (stressBundleCore I M) (coordinateEquiv b)
+      (fun w : ℝ × Mark => foot w.2) (hfoot.comp continuous_snd) z₀ z hz v
   calc
     _ = metricInner g b foot hfoot z (new.symmL ℝ z u) (new.symmL ℝ z v) := by
       simpa only [new.symmL_apply hn] using
@@ -376,7 +381,7 @@ theorem continuous_metricInner
     _ = stressMetricForm g (foot z.2)
         (old.symmL ℝ (foot z.2) ((coordinateEquiv b).symm u))
         (old.symmL ℝ (foot z.2) ((coordinateEquiv b).symm v)) := by
-      rw [metricInner_apply,hu,hv]
+      rw [metricInner_apply,transport,transport]
     _ = _ := rfl
 
 /-- The continuous metric on the exact-dimensional C05 model is the
@@ -391,6 +396,29 @@ def continuousMetric
   isVonNBounded := (metric g b foot hfoot).isVonNBounded
   continuous := by simpa only [metric] using continuous_metricInner g b foot hfoot
 
+/-- The topology and scalar action on a recoordinated core fiber are
+the original model topology and model operation. These instances give
+the Riemannian bundle construction its two topological inputs. -/
+instance coreFiberAddTopology (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
+    (z : ℝ × Mark) : IsTopologicalAddGroup ((core (I := I) b foot hfoot).Fiber z) :=
+  inferInstanceAs (IsTopologicalAddGroup Y)
+
+instance coreFiberConstSMul (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
+    (z : ℝ × Mark) : ContinuousConstSMul ℝ ((core (I := I) b foot hfoot).Fiber z) :=
+  inferInstanceAs (ContinuousConstSMul ℝ Y)
+
+/-- Specialize the usual bundle norm and inner product to this core,
+keeping the exact Riemannian metric chosen over the material foot. -/
+instance coreFiberMetricNorm (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
+    [h : RiemannianBundle (core (I := I) b foot hfoot).Fiber] (z : ℝ × Mark) :
+    NormedAddCommGroup ((core (I := I) b foot hfoot).Fiber z) := fast_instance%
+  (h.g.toCore z).toNormedAddCommGroupOfTopology (h.g.continuousAt z) (h.g.isVonNBounded z)
+
+instance coreFiberMetricInner (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
+    [h : RiemannianBundle (core (I := I) b foot hfoot).Fiber] (z : ℝ × Mark) :
+    InnerProductSpace ℝ ((core (I := I) b foot hfoot).Fiber z) := fast_instance%
+  .ofCoreOfTopology (h.g.toCore z) (h.g.continuousAt z) (h.g.isVonNBounded z)
+
 /-- The native continuity premise is proved for the actual pulled-back
 stress fiber with the transported prescribed metric, rather than assumed
 as an extra property of an abstract stress family. -/
@@ -399,7 +427,7 @@ theorem nativeStressContinuous
     (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot) :
     letI : RiemannianBundle (core (I := I) b foot hfoot).Fiber :=
       ⟨(continuousMetric g b foot hfoot).toRiemannianMetric⟩;
-    NativeStressContinuous (V := (core (I := I) b foot hfoot).Fiber) b foot (reading (I := I) b foot hfoot) := by
+    NativeStressContinuous (I := I) (V := (core (I := I) b foot hfoot).Fiber) b foot (reading (I := I) b foot hfoot) := by
   letI : RiemannianBundle (core (I := I) b foot hfoot).Fiber :=
     ⟨(continuousMetric g b foot hfoot).toRiemannianMetric⟩
   intro mark u i j

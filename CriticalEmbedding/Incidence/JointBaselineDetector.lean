@@ -1,4 +1,5 @@
 import CriticalEmbedding.Incidence.RegisteredShortKernel
+import CriticalEmbedding.Incidence.BaselineDetectorElection
 import CriticalEmbedding.Coefficients.Continuation.JointCoordinateElection
 
 /-!
@@ -16,9 +17,10 @@ noncomputable section
 
 namespace CriticalEmbedding.Incidence.JointDetector
 
-open Set Matrix MeasureTheory Manifold DetectorElection CriticalEmbedding.Coefficients
-  CriticalEmbedding.Coefficients.Continuation
-open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+open Set Matrix MeasureTheory Manifold
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Incidence.DetectorElection
+open scoped Classical BigOperators ContDiff Topology CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 
 variable {p n q m k v : ℕ}
 
@@ -26,7 +28,10 @@ abbrev OtherCode (pivot : Fin q) (m : ℕ) := {i : Fin q // i ≠ pivot} → Fin
 
 private theorem otherCode_finrank (pivot : Fin q) :
     Module.finrank ℝ (OtherCode pivot m) = (q-1)*m := by
-  simp [OtherCode,Module.finrank_pi,Fintype.card_subtype_neq]
+  have hc : Fintype.card {i : Fin q // i ≠ pivot} = q-1 := by
+    rw [Fintype.card_subtype_compl (fun i : Fin q => i = pivot),Fintype.card_fin]
+    simp
+  simp [OtherCode,Module.finrank_pi_fintype,Module.finrank_fin_fun,hc]
 
 /-- The weights include a single nonzero coordinate in the detector
 equation. Store every other code vector as an unrestricted parameter. -/
@@ -139,7 +144,7 @@ private theorem regularFirst (j : Fin k) (pivot : Fin q) (read : (Fin p → ℝ)
   have hN : Function.Surjective N := kernelRead_surjective v j (by simp [v,normalizedPencilCoefficients])
   have fix := (he.hasFDerivAt.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).fderiv
   have hg := (N.hasFDerivAt.comp z.1 hs.hasFDerivAt).fderiv
-  have hh : (fun r => firstEquation j pivot read (r,z.2)) = fun r => N (read (r,z.2.1)) := by
+  have hh : (fun r => firstEquation j pivot read (r,z.2)) = (fun A => N A) ∘ (fun r => read (r,z.2.1)) := by
     funext r
     exact (kernelRead_apply _ _).symm
   change fderiv ℝ (fun r => firstEquation j pivot read (r,z.2)) z.1 = _ at fix
@@ -178,7 +183,8 @@ theorem joint_bad_null (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
     have hbase : (z.1,z.2.1) ∈ U := hinc hZ.1
     have hread := (hr.contDiffAt (hU.mem_nhds hbase)).differentiableAt (by simp)
     have hslice : DifferentiableAt ℝ (fun t => read (t,z.2.1)) z.1 :=
-      hread.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
+      DifferentiableAt.comp (g := read) (f := fun t => (t,z.2.1)) z.1 hread
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2.1).differentiableAt
     have hsur := regularFirst j pivot read z hslice
       ((hF.contDiffAt (hW.mem_nhds hZ.1)).differentiableAt (by simp)) (hsub _ hbase)
     have hdim : Module.finrank ℝ (Source p X j pivot m) <

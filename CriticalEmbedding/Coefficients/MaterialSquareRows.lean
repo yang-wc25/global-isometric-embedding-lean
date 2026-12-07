@@ -12,21 +12,6 @@ namespace CriticalEmbedding.Coefficients
 open Set Function Bundle Filter Manifold Incidence Continuation
 open scoped Classical Topology ContDiff BigOperators
 
-private theorem finiteRelations_independent_iff {J U V : Type*} [Fintype J]
-    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
-    (u : J → U) (v : J → V)
-    (relations : ∀ a : J → ℝ, (∑ i, a i • u i) = 0 ↔ (∑ i, a i • v i) = 0) :
-    LinearIndependent ℝ u ↔ LinearIndependent ℝ v := by
-  constructor
-  · intro independent
-    apply Fintype.linearIndependent_iff.mpr
-    intro a ha
-    exact (Fintype.linearIndependent_iff.mp independent) a ((relations a).mpr ha)
-  · intro independent
-    apply Fintype.linearIndependent_iff.mpr
-    intro a ha
-    exact (Fintype.linearIndependent_iff.mp independent) a ((relations a).mp ha)
-
 section MaterialFrame
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -133,6 +118,39 @@ def intrinsicScalarFirst (f : M → ℝ) (x : M) : TangentSpace I x →ₗ[ℝ] 
 def intrinsicScalarSquare (f : M → ℝ) (x : M) : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   (intrinsicScalarFirst (I := I) f x).smulRight (intrinsicScalarFirst (I := I) f x)
 
+/-- Evaluation of every material bilinear form on the ordered pairs
+of atlas directions, in the coordinate space used by the square rows. -/
+def atlasBilinearRead (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (x : M) :
+    LinearMap.BilinForm ℝ (TangentSpace I x) →ₗ[ℝ]
+      EuclideanSpace ℝ (AtlasDirection A n × AtlasDirection A n) :=
+  let read : LinearMap.BilinForm ℝ (TangentSpace I x) →ₗ[ℝ]
+      ((AtlasDirection A n × AtlasDirection A n) → ℝ) := {
+    toFun := fun B st => B (atlasDirectionVector A b x st.1) (atlasDirectionVector A b x st.2)
+    map_add' := fun _ _ => rfl
+    map_smul' := fun _ _ => rfl }
+  let pack := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : AtlasDirection A n × AtlasDirection A n => ℝ)).symm
+  pack.toLinearEquiv.toLinearMap.comp read
+
+theorem atlasBilinearRead_injective (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (x : M) :
+    Injective (atlasBilinearRead A b x) := by
+  intro B C he
+  apply sub_eq_zero.mp
+  apply atlasDirection_pair_ext A b x (B-C)
+  intro s t
+  have same := congrArg (fun w : EuclideanSpace ℝ (AtlasDirection A n × AtlasDirection A n) => w (s,t)) he
+  change B (atlasDirectionVector A b x s) (atlasDirectionVector A b x t) -
+    C (atlasDirectionVector A b x s) (atlasDirectionVector A b x t) = 0
+  exact sub_eq_zero.mpr same
+
+theorem atlasBilinearRead_square (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E)
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (x : M) :
+    atlasBilinearRead A b x (intrinsicScalarSquare (I := I) f x) = atlasSquareSection A b f x := by
+  apply PiLp.ext
+  intro st
+  change mvfderiv I f x (atlasDirectionVector A b x st.1) * mvfderiv I f x (atlasDirectionVector A b x st.2) =
+    atlasScalarFirst A b f x st.1 * atlasScalarFirst A b f x st.2
+  rw [atlasScalarFirst_intrinsic A b f hf x st.1,atlasScalarFirst_intrinsic A b f hf x st.2]
+
 variable {J : Type*} [Fintype J]
 
 theorem atlasFirstSection_relation (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E)
@@ -180,7 +198,12 @@ theorem atlasSquareSection_linearIndependent (A : FiniteJetAtlas I M) (b : Modul
     (F : J → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i)) (x : M) :
     LinearIndependent ℝ (fun i => atlasSquareSection A b (F i) x) ↔
       LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) := by
-  exact finiteRelations_independent_iff _ _ (atlasSquareSection_relation A b F hf x)
+  let v : J → LinearMap.BilinForm ℝ (TangentSpace I x) := fun i => intrinsicScalarSquare (I := I) (F i) x
+  let T := atlasBilinearRead A b x
+  have he : (fun i : J => atlasSquareSection A b (F i) x) = T ∘ v :=
+    funext fun i => (atlasBilinearRead_square A b (F i) (hf i) x).symm
+  rw [he]
+  exact T.linearIndependent_iff_of_injOn (v := v) (atlasBilinearRead_injective A b x).injOn
 
 end MaterialFrame
 
