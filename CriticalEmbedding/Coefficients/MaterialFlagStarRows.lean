@@ -113,8 +113,8 @@ theorem kept_zero {r : L → A → ℝ} {G : L ⊕ A → M → ℝ} {ρ sf : L �
     (p : MaterialFlagProgram (I := I) r G ρ sf) (x : M) (l : Kept (activeLine ρ x)) : ρ l.val x = 0 := by
   have hne := l.property
   by_cases h : ∃ k, 0 < ρ k x
-  · simp only [activeLine,dif_pos h,Option.some.injEq] at hne
-    exact p.other_zero h.choose_spec hne
+  · have diff : some l.val ≠ some h.choose := by simpa only [activeLine,dif_pos h] using hne
+    exact p.other_zero h.choose_spec (fun e => diff (congrArg some e))
   · exact le_antisymm (le_of_not_gt (fun hp => h ⟨l.val,hp⟩)) ((p.range l.val ⟨x,rfl⟩).1)
 
 private theorem edgeBase_smooth (c : Edge inc → ℝ) (G : FundingVertex L A I₀ Q T m → M → ℝ)
@@ -157,7 +157,9 @@ theorem scalar_first_on_graph_of_cutoffs (layout : Fin 2 → Layout (Fin (m+12))
       have hz : ρ l.val x = 0 := by
         by_cases hex : ∃ j, 0 < ρ j x
         · have hne : l.val ≠ hex.choose := by
-            simpa only [activeLine,dif_pos hex,Option.some.injEq] using l.property
+            intro eq
+            apply l.property
+            simpa only [activeLine,dif_pos hex] using congrArg some eq
           by_contra hbad
           exact Set.disjoint_left.mp (hd _ _ hne) (subset_tsupport _ hbad)
             (subset_tsupport _ hex.choose_spec.ne')
@@ -207,8 +209,8 @@ theorem scalar_square_relation (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c :
       intrinsicScalarSquare (I := I) (scalar layout c G ρ supply θ bank (name i)) x =
       intrinsicScalarSquare (I := I) (rewrittenFundedScalar layout (keptScale c o) S θ bank
         ((name.trans (fullEquiv o)) i)) x := by
-    unfold intrinsicScalarSquare
-    rw [scalar_first_on_graph layout c G ρ sf supply θ bank p hG hs x (name i)]
+    exact congrArg (fun α : TangentSpace I x →ₗ[ℝ] ℝ => α.smulRight α)
+      (scalar_first_on_graph layout c G ρ sf supply θ bank p hG hs x (name i))
   simp only [eqn]
   exact rewrittenFundedScalar_relation layout (keptScale c o) S θ bank
     (starFields_smooth o c G ρ supply hG p.smooth hs) hθ hb hn (name.trans (fullEquiv o)) x b w
@@ -250,7 +252,8 @@ theorem issued_on_funded_table (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c :
   let P₀ := basisFirstMatrix b (fun i => intrinsicScalarFirst (I := I) (originalFields G i) x)
   obtain ⟨u,hu,hi,he⟩ := reading_on_kept c o P₀ (P.submatrix id Sum.inl) (fun _ _ => rfl) (fun _ _ => rfl) j hj
   have hzero := (flagReading_basis_eq_zero_iff b _ (pointShift c) u).mp (he.symm.trans hz)
-  have hone : ρ u.1 x = 1 := interior_subset (p.critical_plateau x u hi hzero)
+  have onPlateau : x ∈ {y : M | ρ u.1 y = 1} := interior_subset (p.critical_plateau x u hi hzero)
+  have hone : ρ u.1 x = 1 := onPlateau
   rw [hu,kept_zero p x j.1] at hone
   exact zero_ne_one hone
 
@@ -279,7 +282,7 @@ theorem scalar_corank_of_three_tests (layout : Fin 2 → Layout (Fin (m+12)) Q T
     (∀ w v, combination actual w = 0 → combination actual v = 0 → w ≠ 0 → v ≠ 0 →
       Module.finrank ℝ (Funded.supportedFirstKernel P (support w ∪ support v)) ≤ 1) →
     (∀ w, combination actual w = 0 → w ≠ 0 → ∀ a, enabled a →
-      LinearIndependent ℝ (fun i : support w ∩ {j | tag j = some a} => P.col i.val)) →
+      LinearIndependent ℝ (fun i : {j // j ∈ support w ∩ {k | tag k = some a}} => P.col i.val)) →
     Module.finrank ℝ (Fintype.linearCombination ℝ
       (fun i => intrinsicScalarSquare (I := I) (scalar layout c G ρ supply θ bank (name i)) x)).ker ≤ 1 := by
   intro o enabled S fields P B actual support hr hu hbanks

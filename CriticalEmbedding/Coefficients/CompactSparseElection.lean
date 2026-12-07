@@ -27,7 +27,12 @@ theorem isCompact_materialGraphCube (a d : ℕ) : IsCompact (materialGraphCube a
 
 theorem materialGraphCube_iff {a d : ℕ} (T : Matrix (Fin a) (Fin d) ℂ) :
     T ∈ materialGraphCube a d ↔ ∀ i j, ‖T i j‖ ≤ 1 := by
-  simp [materialGraphCube,Set.mem_pi,Metric.mem_closedBall,dist_zero_right]
+  constructor
+  · intro h i j
+    have atEntry : T i j ∈ closedBall (0 : ℂ) 1 := h i (mem_univ _) j (mem_univ _)
+    simpa only [Metric.mem_closedBall,dist_zero_right] using atEntry
+  · intro h i _ j _
+    simpa only [Metric.mem_closedBall,dist_zero_right] using h i j
 
 /-- Choose the largest coordinate determinant, allowing repeated column
 indices when comparing possible single-column replacements. Cramer's
@@ -242,16 +247,36 @@ def realSparseMaterialColumns (ord : Fin v ≃ RegisteredNames O A B J)
     (fun a l => w (.inr (.inr (.inr (.inl (a,l))))))
     (fun b r => w (.inr (.inr (.inr (.inr (b,r)))))) α))
 
+private theorem complexify_register_entry (oL : Matrix O L ℝ) (oR : Matrix O R ℝ)
+    (oU : Matrix O U ℝ) (left : Matrix A L ℝ) (right : Matrix B R ℝ)
+    (α : RegisteredInputs L R U J → Fin n → ℝ) (j : RegisteredNames O A B J) (k : Fin n) :
+    let φ := algebraMap ℝ ℂ
+    φ (registerSynthesis oL oR oU left right α j k) =
+      registerSynthesis (oL.map φ) (oR.map φ) (oU.map φ) (left.map φ) (right.map φ)
+        (fun i b => φ (α i b)) j k := by
+  let φ := algebraMap ℝ ℂ
+  rcases j with o | (a | (b | j))
+  · change φ (((∑ l, oL o l * α (.inl l) k) + ∑ r, oR o r * α (.inr (.inl r)) k) +
+        ∑ u, oU o u * α (.inr (.inr (.inl u))) k) = _
+    simp only [map_add,map_sum,map_mul] <;> rfl
+  · change φ (∑ l, left a l * α (.inl l) k) = _
+    simp only [map_sum,map_mul] <;> rfl
+  · change φ (∑ r, right b r * α (.inr (.inl r)) k) = _
+    simp only [map_sum,map_mul] <;> rfl
+  · rfl
+
 theorem realSparseMaterialColumns_map (ord : Fin v ≃ RegisteredNames O A B J)
     (w : JointNumberSpace O U A L B R) (α : RegisteredInputs L R U J → Fin n → ℝ) :
     (realSparseMaterialColumns ord w α).map (algebraMap ℝ ℂ) = actualSparseColumns ord w α := by
   ext i j
-  obtain ⟨v₀,rfl⟩ := ord.symm.surjective j
-  simp only [realSparseMaterialColumns,actualSparseColumns,registeredMaterialOrder,Matrix.map_apply,Matrix.of_apply,
-    ContinuousLinearMap.pi_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,Equiv.apply_symm_apply,
-    registeredSampleMap_apply]
-  rcases v₀ with v₀ | (v₀ | (v₀ | v₀)) <;>
-    simp [registerSynthesis,Matrix.mul_apply,Matrix.add_apply,map_sum,map_mul,map_add]
+  let oL := Matrix.of fun (o : O) (l : L) => w (.inl (o,l))
+  let oR := Matrix.of fun (o : O) (r : R) => w (.inr (.inl (o,r)))
+  let oU := Matrix.of fun (o : O) (u : U) => w (.inr (.inr (.inl (o,u))))
+  let left := Matrix.of fun (a : A) (l : L) => w (.inr (.inr (.inr (.inl (a,l)))))
+  let right := Matrix.of fun (b : B) (r : R) => w (.inr (.inr (.inr (.inr (b,r)))))
+  change algebraMap ℝ ℂ (registeredSampleMap n oL oR oU left right α (ord j) i) = _
+  rw [registeredSampleMap_apply]
+  exact complexify_register_entry oL oR oU left right α (ord j) i
 
 /-- Every larger-dimensional plane contains an attained-rank subplane
 of the elected dimension. A zero Gram restricts to those same rows. -/
@@ -314,7 +339,7 @@ theorem fixedNumericalFullReal_section_null (C : ℕ) (hn : (absoluteBoundedSpar
   have hsize : used.card ≤ 10000*(Δ+1) := (sparseStarUnion_card star i ord Δ hdegree).trans
     (Nat.mul_le_mul_right (Δ+1) h₁₀)
   obtain ⟨ho,hl,hb⟩ := hw used hsize
-  let G := effectiveSampleRead (sparseWitnessRows star i z u)
+  let G := effectiveSampleRead (a := n) (sparseWitnessRows star i z u)
   have honto := affineRegisteredSparseFrame_submersive atlas f₀ hf b names plane c y.2 hy.2
     (coords y.1) star i z u ord oldL oldR oldU left right hp ho hl hb
   have he : (fun t => G (S (read (t,y.2)))) =
@@ -392,8 +417,9 @@ theorem electFullRealTwoAndAllComplexSixteen
   have hsym : (D.map φ).IsSymm := by ext i j; exact congrArg φ (hD.apply i j)
   have hsupp (i j : Fin v) (hh : j ∉ star i) : D.map φ i j = 0 := by simp [Matrix.map_apply,hstar i j hh]
   have hz' : P₀.map φ * D.map φ * (P₀.map φ).transpose = 0 := by
-    have hmap := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M.map φ) hz
-    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hmap
+    change P₀ * D * P₀.transpose = 0 at hz
+    rw [show (P₀.map φ).transpose = P₀.transpose.map φ from rfl, ← Matrix.map_mul,
+      ← Matrix.map_mul,hz,Matrix.map_zero _ (map_zero _)]
   have hc := hcplx n (Nat.sub_le _ _) 1 (by simp) (D.map φ) hsym hsupp (by simpa using hz')
   have hbound := (realMatrixRank_le_complexRank D).trans hc
   by_contra! hr

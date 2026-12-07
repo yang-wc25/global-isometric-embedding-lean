@@ -213,6 +213,17 @@ private theorem retainedBasicPart_val (n : ℕ) (a : RetainedBasicRegister) (i :
     (retainedBasicPart n a i).val = retainedOffset n a + i.val := by
   cases a <;> first | rfl | exact (Nat.zero_add _).symm
 
+private theorem differentRetainedOffsets {n u v : ℕ} (a b : RetainedBasicRegister)
+    (ha : a ≠ .full) (hb : b ≠ .full) (hab : a ≠ b)
+    (hu : u < retainedBasicWidth n a) (hv : v < retainedBasicWidth n b)
+    (eq : retainedOffset n a + u = retainedOffset n b + v) : False := by
+  cases a <;> cases b
+  all_goals first
+    | exact ha rfl
+    | exact hb rfl
+    | exact hab rfl
+    | (simp only [retainedOffset, retainedBasicWidth] at hu hv eq; omega)
+
 theorem retainedBasicParts_disjoint (n : ℕ) :
     Pairwise (fun a b : {a : RetainedBasicRegister // a ≠ .full} =>
       Disjoint (range (retainedBasicPart n a.val)) (range (retainedBasicPart n b.val))) := by
@@ -223,10 +234,7 @@ theorem retainedBasicParts_disjoint (n : ℕ) :
   change (retainedBasicPart n b j).val = (retainedBasicPart n a i).val at h
   rw [retainedBasicPart_val,retainedBasicPart_val] at h
   have hab : a ≠ b := fun eq => hne (Subtype.ext eq)
-  have hi := i.isLt
-  have h' := j.isLt
-  clear hj
-  cases a <;> cases b <;> simp_all [retainedOffset,retainedBasicWidth] <;> omega
+  exact differentRetainedOffsets a b ha hb hab i.isLt j.isLt h.symm
 
 section Retained
 

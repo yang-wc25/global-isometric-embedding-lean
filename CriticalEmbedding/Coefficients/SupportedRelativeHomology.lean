@@ -53,7 +53,8 @@ def shortIso (U V : Set X) (k : ℕ) :
     (quotientComplex U V).sc' (k+1) k (k-1) ≅ short U V k :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by
     change 𝟙 _ ≫ ModuleCat.ofHom (diffQ U V k)=(quotientComplex U V).d (k+1) k ≫ 𝟙 _
-    simp) (by
+    rw [Category.id_comp,quotientComplex_d]
+    exact (Category.comp_id (ModuleCat.ofHom (diffQ U V k))).symm) (by
     change 𝟙 _ ≫ ModuleCat.ofHom (outQ U V k)=(quotientComplex U V).d k (k-1) ≫ 𝟙 _
     rw [Category.comp_id,Category.id_comp]
     cases k with
@@ -90,7 +91,10 @@ theorem cycle_surjective (U V : Set X) (k : ℕ) : Surjective (cycleMap U V k) :
   obtain ⟨c,rfl⟩ := (dropped U V k).mkQ_surjective q
   change outQ U V k ((dropped U V k).mkQ c)=0 at hq
   rw [outQ_mk] at hq
-  exact ⟨⟨c.val,c.property,(Submodule.Quotient.mk_eq_zero _).mp hq⟩,Subtype.ext rfl⟩
+  have hd : (⟨outgoing X k c.val,outgoing_inside c.property⟩ : inside X U (k-1))∈dropped U V (k-1) :=
+    (Submodule.Quotient.mk_eq_zero (dropped U V (k-1))).mp hq
+  have hc : outgoing X k c.val∈inside X V (k-1) := hd
+  exact ⟨⟨c.val,c.property,hc⟩,Subtype.ext rfl⟩
 
 theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles X U V k) :
     cycleMap U V k c∈(short U V k).moduleCatToCycles.range ↔ c.val∈boundaries X U V k := by
@@ -100,7 +104,9 @@ theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles X U V k) :
     have he := congrArg Subtype.val e
     change diffQ U V k ((dropped U V (k+1)).mkQ b)=(dropped U V k).mkQ ⟨c.val,c.property.1⟩ at he
     rw [diffQ_mk] at he
-    have hv : c.val-differential X k b.val∈inside X V k := (Submodule.Quotient.eq _).mp he.symm
+    have hv' : (⟨c.val,c.property.1⟩ : inside X U k)-subD U k b∈dropped U V k :=
+      (Submodule.Quotient.eq (dropped U V k)).mp he.symm
+    have hv : c.val-differential X k b.val∈inside X V k := hv'
     exact (mem_boundaries U V _).mpr ⟨b.val,b.property,_,hv,by abel⟩
   · intro hc
     obtain ⟨b,hb,v,hv,eq⟩ := (mem_boundaries U V _).mp hc

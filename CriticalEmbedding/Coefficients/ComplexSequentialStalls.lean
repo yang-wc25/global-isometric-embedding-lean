@@ -217,7 +217,13 @@ theorem complexRange_eq_span_realBlocks (D : (Fin m → Fin n → ℂ) →L[ℂ]
       have term (i : Fin m) (j : Fin n) :
           (x i j • (Pi.single i (Pi.single j (1 : ℂ)) : Fin m → Fin n → ℂ)) a b =
             (if i = a then (if j = b then x i j else 0) else 0) := by
-        by_cases h : i = a <;> by_cases g : j = b <;> simp [*, Pi.single_apply, eq_comm]
+        by_cases h : i = a
+        · subst i
+          by_cases g : j = b
+          · subst j
+            simp
+          · simp [Pi.single_apply, g, Ne.symm g]
+        · simp [Pi.single_apply, h, Ne.symm h]
       simp only [Finset.sum_apply]
       simp_rw [term]
       simp

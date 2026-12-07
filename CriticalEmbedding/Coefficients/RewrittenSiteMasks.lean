@@ -27,7 +27,8 @@ theorem materialCriticalFlags_compact (atlas : FiniteJetAtlas I M) (b : Module.B
   let J := {j : FlagLabel L P // j.1 = l ∧ Issued r j}
   let v (j : J) (x : M) := ∑ i, flagVector r j.val i • atlasFirstSection atlas b (G i) x
   have hv (j : J) : Continuous (v j) :=
-    continuous_finsetSum _ (fun i _ => (atlasFirstSection_continuous atlas b _ (hG i)).const_smul _)
+    continuous_finsetSum _ (fun i _ => (continuous_const (y := flagVector r j.val i)).smul
+      (atlasFirstSection_continuous atlas b (G i) (hG i)))
   have he : materialCriticalFlags (I := I) r G l = ⋃ j : J, {x | v j x = 0} := by
     ext x
     constructor
@@ -149,7 +150,14 @@ theorem installed_sites_on_flag_program_in_menu (htail : 6400*(2048+1) ≤ n)
   · intro s
     exact ⟨(hK s).1,(hK s).2.1,(hK s).2.2.1,
       Set.disjoint_left.mpr fun _ hu hx => ((hK s).2.2.2 hu).1.2 hx⟩
-  · simpa only [Fintype.card_fin,retainedOldMaskLoss,Δ] using h
+  · let withDecision (dec : DecidableEq (RetainedOldLineName n)) : Prop :=
+      @OldMaskLayout _ _ _ dec _ _ _ _ _ _ _ _ I _ _ (retainedPointStar (n := n) (by omega))
+        tag K U (materialCriticalFlags (I := I) r G) (fun l => interior {x | sf l x = 1})
+        (retainedOldMaskLoss n) ρ sf d sw
+    have elected : withDecision (fun a b => Classical.propDecidable (a = b)) := by
+      simpa only [withDecision,Fintype.card_fin,retainedOldMaskLoss,Δ] using h
+    change withDecision (inferInstance : DecidableEq (RetainedOldLineName n))
+    exact (congrArg withDecision (Subsingleton.elim _ _)).mp elected
 
 /-- Freeze the scalar rewrite first, then select eligible colored donor
 cores with their material floors and both actual smooth selectors. -/
