@@ -2676,3 +2676,96 @@ already produced those raw tables. The new assembly is the genuine
 early numerical consumer once those inputs are provided. All
 expanded MTJ exports are still natively unverified; main theorem and
 whole build remain OPEN.
+
+## Canonical same-pair physical tensor prices and original broad primitive
+
+The exact heads frozen at 63a8a7a3da0e2caa17e74cfc944e40c451936a0f (Issue 3
+7495747079), 3f5e057432b352e286fcfab368be8c0b64301863 (7495904763)
+and e307645a411ee60ac08fe8165f97ef5d9059dcdc (7496066962)
+now have complete bodies in MaterialTargetJets.lean. The combined
+addition is 355 lines and three public theorems, with no new helper
+declarations or imports. The file is 2352 lines with 27 public exports.
+The previous 24-export body and eight imports/options are unchanged;
+the last declaration only enables its local NNReal notation. This
+remains one pending MTJ1 node, separate from 22 accepted older nodes.
+
+The low price depends only on the original atlas. Its actual
+kernel absolute integral is bounded by two independently of the
+kernel grade. The finite-order price is the sum of the actual
+tensorAtlasGainCost through N, using the same kernelJetBudget and
+early native observation tables. It depends on the atlas, kernel
+grade and N before the remaining block fields or physical state.
+Both proofs retain the original normalized Din and exact pair.2,
+using only the true unit plateau at sampled points. Neither requires
+a global cutoff norm bound or CompactSpace M.
+
+The complete consumer then chooses
+scalar=reserve*(1+norm(integerFeedbackStressRead stress)*C_T)
+before r and m. For each original broad order N and actual slowPrice,
+it chooses
+unit=abs(scalar)*C0+2^N*CU*(norm(integerFeedbackStressRead stress)*E_N)
+before the entire B and later physical geometry. The true feedback
+margin pays v<=w, while v<=bslow remains an independent original raw
+input. Same-grade equality retains the original smoothing kernel.
+
+The returned difference is the original G.table pol at degree zero,
+with the exact site.G/chart/slope-based D and site.demand=Q.2.
+It is smooth on all D.domain, with numerical budget on D.domain
+intersect site.obs. The actual selected intensity is positive on
+the observed original guard-one plateau. Since 0<site.delta<=1,
+the same early unit pays unit*delta^-1. The original normal row
+floor and reverse stress reader remain separate geometry.
+
+### Direct original-grid consumer
+
+Here paid, positiveOnObs and primitivePaid are the three results
+of this complete consumer for the original same data. Set J to the
+original broad normal order; N=J+1 by its definition. Keep the same
+physical grid o,b,i,cell and actual material phases. The remaining
+supported, upper/lower, frame, row and class inputs below are the
+original constructor's genuine geometry, not consequences of a
+scalar price or of selected positivity.
+
+~~~lean
+  classical
+  let L := site.withMaterialPhases materialPhase materialWave
+  let Kcell := physicalGridSourceBody site.atlas site.center site.scale o b i cell
+  have seen : Kcell ⊆ site.obs i := by
+    rintro _ ⟨x, hx, rfl⟩
+    apply site.atlas.native_window_subset_cutoff site.center site.scale site.smallScale i
+    apply subset_closure
+    exact Metric.mem_thickening_iff.mpr ⟨site.chart i x,
+      ⟨x, physicalGridMask_tsupport site.atlas site.center site.scale o b i cell hx, rfl⟩,
+      by simpa using site.atlas.radius_pos⟩
+  have onCell : WeightedJetBound (J+1) v (D.domain ∩ Kcell)
+      (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) := by
+    refine ⟨paid.budget.2.1, ?_⟩
+    intro t ht z hz
+    exact paid.budget.2.2 t ht z ⟨hz.1, seen hz.2⟩
+  let originalH : NormalGridMeanMaterial L o b i cell D J v :=
+    NormalGridMeanMaterial.of_continuousPrimary L o b i cell D A (G.table pol)
+      site.demand scalar 0 paid.smooth supported upper lower frame (unit : ℝ)
+      row positive columns shape bounds rows onCell
+  have exactUnit : originalH.differencePrice = (unit : ℝ) := rfl
+  have primitive0 : originalH.differencePrice ≤ (unit : ℝ) * L.δ ^ (-1 : ℝ) :=
+    primitivePaid
+~~~
+
+Construct originalH directly for L. Although L keeps each required
+field of site definitionally, the two entire site records are not
+definitionally equal after changing their phases. The original
+constructor supplies compatibility by its own
+materialMeanDifference_kills_kernel theorem; no additional annihilation
+premise is inserted. For the final preinstalled price book with this
+unit and loss zero, this is exactly its broad primitive inequality.
+An existing nonnegative loss also works when the original tau>=0,
+because amplitude^(-loss*tau)>=1. The actual raw physical template,
+margin and slow tables, and original supports, germs, row/frame fees
+and multiplicities still have to be supplied by their real producers.
+
+These source-level consumers and all three new theorem bodies remain
+natively unverified. No new MTJ build has been claimed or resubmitted
+against the known unchanged failing ancestors. The B repair scope
+remains pending, with no other owner's source edited. The exact
+PrescribedMetricTarget and whole build remain OPEN; work continues
+on the original primitive material producers.

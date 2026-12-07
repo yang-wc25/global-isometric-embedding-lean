@@ -1993,4 +1993,359 @@ theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
       (payᵤ D.domain D.openDomain bslow v fit raw smooth inK slow) respSame,
     positive⟩
 
+/-- The same physical pair has a zero-order tensor price before every later kernel grade. -/
+theorem exists_physicalMixedSite_demand_norm_bound
+    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]
+    (A : BufferedScalarAtlas ι n M) :
+    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧
+      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})
+        (hs : (s : ℝ) ≤ 1) (block : TransferBlock) (g : Reference.Draft.Metric n M)
+        (Fstar : M → E (criticalDim n))
+        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)
+        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))
+        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),
+        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar
+          p.position ((s:ℝ)*μ) p.amplitude p.width →
+        2*(p.width*p.amplitude^block.ε) ≤ A.radius →
+        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine
+          smallFine p phase wavelength
+        ∀ (i : ι) (z : E n), z ∈ site.obs i →
+          ‖chartTensorField (site.chart i) site.demand.val z‖ ≤ Cₜ := by
+  classical
+  obtain ⟨P, T, hP, hT₁, obsPrice⟩ := A.exists_native_observation_prices 1
+  have hT : 0 ≤ T := zero_le_one.trans hT₁
+  refine ⟨tensorAtlasGainCost 0 (Fintype.card ι) P T 2,
+    tensorAtlasGainCost_nonneg 0 (Fintype.card ι) hP hT (by norm_num), ?_⟩
+  intro win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine smallFine p phase wavelength
+    standard buffer site i z hz
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let w := p.width * p.amplitude ^ block.ε
+  let σ := (s : ℝ) * μ
+  let Fn := installedPosition Fstar p.position σ
+  let Din := originalTransferDemand g Fn σ p.amplitude
+  let K := smoothingKernel n block.grade
+  let D₀ := continuousTensorSection Din.val
+  let Q := smoothedCorrectionPair block.grade w atlas.part atlas.chart atlas.cutoff p.position Din
+  let ob := atlas.chart i
+  have hw : 0 < w := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have current : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fn :=
+    hF.add (contMDiff_const_rescale p.position p.smooth σ)
+  have inputRegular := incoming_tensor_total_contMDiff g Fn current p.positive.ne' Din
+    (originalTransferDemand_spec g Fn σ p.amplitude p.positive)
+  change 2*w ≤ atlas.radius at buffer
+  change z ∈ tsupport (A.nativeCutoffs c s i) at hz
+  have htarget : z ∈ ob.target := (atlas.regular i).2.2 hz
+  have active := obsPrice c s hs i z hz
+  have kernelFacts := smoothingKernel_spec n block.grade
+  obtain ⟨_, _, _, _, plateau, centerIn, _, segment⟩ :=
+    atlasTaylorWindow_spec atlas.part atlas.chart atlas.cutoff atlas.radius_pos
+      (fun j ↦ (atlas.regular j).2.2) atlas.plateau
+  have hraw (j : ι) (hj : j ∈ atlas.part.fintsupport (ob.symm z))
+      (k : ℕ) (hk : k ≤ 0) :
+      ‖iteratedFDeriv ℝ k
+        (nativeConvolution volume K w (maximalTensorInput (atlas.chart j) (atlas.cutoff j) D₀))
+        (atlas.chart j (ob.symm z))‖ ≤ (1 : ℝ) * 2 := by
+    have kz : k = 0 := Nat.eq_zero_of_le_zero hk
+    subst k
+    rw [norm_iteratedFDeriv_zero, one_mul]
+    let x := atlas.chart j (ob.symm z)
+    have hx := centerIn j (ob.symm z) ((atlas.part.mem_fintsupport_iff _ j).mp hj)
+    have samples (y : E n) (hy : y ∈ tsupport K) :
+        ‖maximalTensorInput (atlas.chart j) (atlas.cutoff j) D₀ (x - w • y)‖ ≤ 1 := by
+      have hyV : x - w • y ∈ atlasTaylorWindow atlas.part atlas.chart j atlas.radius := by
+        simpa only [one_smul] using
+          segment K kernelFacts.2.2.1 w hw buffer j x hx y hy (1 : ℝ) ⟨zero_le_one, le_rfl⟩
+      have cutoff_eq : atlas.cutoff j (x - w • y) = 1 := plateau j hyV
+      rw [maximalTensorInput, cutoff_eq, one_smul]
+      change ‖maximalTensorCoordinates (atlas.chart j) (continuousTensorSection Din.val)
+        (x - w • y)‖ ≤ 1
+      rw [← chartTensorField_eq_maximalCoordinates (atlas.chart j) Din.val]
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
+        standard.tensor j (x - w • y) hyV 0 (Nat.zero_le _)
+    exact (nativeConvolution_value_le volume kernelFacts.1.continuous kernelFacts.2.1
+      hw x 1 samples).trans (by
+        simpa only [mul_one] using smoothingKernel_L1_le_two n block.grade)
+  have model := maximalChartTensorSmoothing_jet_le_of_model atlas.part atlas.chart atlas.maximal
+    atlas.subordinate atlas.cutoff (fun j ↦ (atlas.regular j).1)
+    (fun j ↦ (atlas.regular j).2.2) ob (atlas.maximal i) htarget
+    0 (Fintype.card ι) hP hT (Finset.card_le_univ _)
+    (fun j hj a ha ↦ (active j hj).1 a (by omega))
+    (fun j hj k hk hk' ↦ (active j hj).2 k hk (by omega))
+    volume (smoothingKernel_spec n block.grade).1 (smoothingKernel_spec n block.grade).2.1
+    hw D₀ inputRegular (R := 1) (L := 2) zero_le_one (by norm_num) hraw
+  change ‖chartTensorField ob Q.2.val z‖ ≤ _
+  have same : chartTensorField ob Q.2.val z =
+      maximalTensorCoordinates ob
+        (maximalChartTensorSmoothing volume (scaledMomentKernel w K)
+          atlas.part atlas.chart atlas.cutoff D₀) z := by
+    ext u v
+    rfl
+  rw [same]
+  simpa only [norm_iteratedFDeriv_zero, mul_one] using model
+
+/-- Finite tensor prices for the same physical pair precede the actual block and state. -/
+theorem exists_physicalMixedSite_demand_forcingJet_bound
+    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]
+    (A : BufferedScalarAtlas ι n M) (M₀ N : ℕ) :
+    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧
+      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})
+        (hs : (s : ℝ) ≤ 1) (block : TransferBlock), block.grade = M₀ →
+      ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)
+        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))
+        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),
+        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar
+          p.position ((s:ℝ)*μ) p.amplitude p.width →
+        2*(p.width*p.amplitude^block.ε) ≤ A.radius →
+        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine
+          smallFine p phase wavelength
+        ∀ (v : {t : ℝ // 0 < t}), (v : ℝ) ≤ p.width*p.amplitude^block.ε → ∀ i : ι,
+          ForcingJet N v (site.chart i).target (site.obs i)
+            (chartTensorField (site.chart i) site.demand.val) Cₜ := by
+  classical
+  obtain ⟨P, T, hP, hT₁, obsPrice⟩ := A.exists_native_observation_prices (N+1)
+  have hT : 0 ≤ T := zero_le_one.trans hT₁
+  let K := smoothingKernel n M₀
+  let cost (j : ℕ) := tensorAtlasGainCost j (Fintype.card ι) P T (kernelJetBudget volume K j)
+  have kernelNonneg (j : ℕ) : 0 ≤ kernelJetBudget volume K j :=
+    Finset.sum_nonneg (fun _ _ ↦ integral_nonneg (fun _ ↦ norm_nonneg _))
+  have costNonneg (j : ℕ) : 0 ≤ cost j :=
+    tensorAtlasGainCost_nonneg j (Fintype.card ι) hP hT (kernelNonneg j)
+  let Cₜ := ∑ j ∈ Finset.range (N+1), cost j
+  have hCₜ : 0 ≤ Cₜ := Finset.sum_nonneg (fun j _ ↦ costNonneg j)
+  refine ⟨Cₜ, hCₜ, ?_⟩
+  intro win c s hs block hgrade g Fstar hF μ hμ hμ₁ r fine hfine smallFine p phase wavelength
+    standard buffer site v fit i
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let w := p.width * p.amplitude ^ block.ε
+  let σ := (s : ℝ) * μ
+  let Fn := installedPosition Fstar p.position σ
+  let Din := originalTransferDemand g Fn σ p.amplitude
+  let D₀ := continuousTensorSection Din.val
+  let ob := atlas.chart i
+  let Q := smoothedCorrectionPair block.grade w atlas.part atlas.chart atlas.cutoff p.position Din
+  have hw : 0 < w := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hw₁ : w ≤ 1 := calc
+    w ≤ p.width * 1 := mul_le_mul_of_nonneg_left
+      (Real.rpow_le_one p.positive.le p.small.le block.ε_pos.le) p.width_pos.le
+    _ ≤ 1 := by simpa only [mul_one] using p.width_le_one
+  have current : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fn :=
+    hF.add (contMDiff_const_rescale p.position p.smooth σ)
+  have inputRegular := incoming_tensor_total_contMDiff g Fn current p.positive.ne' Din
+    (originalTransferDemand_spec g Fn σ p.amplitude p.positive)
+  have outputRegular := (smoothedCorrectionPair_spec block.grade w atlas.part atlas.chart
+    atlas.maximal atlas.subordinate atlas.cutoff (fun a ↦ (atlas.regular a).1)
+    (fun a ↦ (atlas.regular a).2.1) (fun a ↦ (atlas.regular a).2.2)
+    p.position p.smooth Din inputRegular).2.2.2
+  have whole := chartTensorField_contDiffOn ob (atlas.maximal i) Q.2.val outputRegular
+  have same : chartTensorField ob Q.2.val =
+      maximalTensorCoordinates ob (maximalChartTensorSmoothing volume (scaledMomentKernel w K)
+        atlas.part atlas.chart atlas.cutoff D₀) := by
+    refine (congrArg (fun m : ℕ ↦ chartTensorField ob
+      (smoothedCorrectionPair m w atlas.part atlas.chart atlas.cutoff p.position Din).2.val)
+      hgrade).trans ?_
+    funext x
+    ext a b
+    rfl
+  change 2*w ≤ atlas.radius at buffer
+  change (v : ℝ) ≤ w at fit
+  change ForcingJet N v ob.target (site.obs i) (chartTensorField ob Q.2.val) Cₜ
+  refine ⟨whole, whole.of_le (by simp), hCₜ, ?_⟩
+  intro j hj z hz
+  change z ∈ tsupport (A.nativeCutoffs c s i) at hz
+  have htarget : z ∈ ob.target := (atlas.regular i).2.2 hz
+  have active := obsPrice c s hs i z hz
+  have gainKernelFacts := smoothingKernel_spec n M₀
+  obtain ⟨innerOpen, outerOpen, _, _, plateau, centerIn, _, segment⟩ :=
+    atlasTaylorWindow_spec atlas.part atlas.chart atlas.cutoff atlas.radius_pos
+      (fun a ↦ (atlas.regular a).2.2) atlas.plateau
+  have hraw (a : ι) (ha : a ∈ atlas.part.fintsupport (ob.symm z))
+      (k : ℕ) (hk : k ≤ j) :
+      ‖iteratedFDeriv ℝ k
+        (nativeConvolution volume K w (maximalTensorInput (atlas.chart a) (atlas.cutoff a) D₀))
+        (atlas.chart a (ob.symm z))‖ ≤ (w⁻¹)^j * kernelJetBudget volume K j := by
+    have buffered (x : E n) (hx : x ∈ atlasTaylorWindow atlas.part atlas.chart a (atlas.radius / 2))
+        (y : E n) (hy : y ∈ tsupport K) :
+        x - w • y ∈ atlasTaylorWindow atlas.part atlas.chart a atlas.radius := by
+      simpa only [one_smul] using
+        segment K gainKernelFacts.2.2.1 w hw buffer a x hx y hy (1 : ℝ) ⟨zero_le_one, le_rfl⟩
+    have sourceZero (x : E n) (hx : x ∈ atlasTaylorWindow atlas.part atlas.chart a atlas.radius) :
+        ‖iteratedFDeriv ℝ 0 (maximalTensorInput (atlas.chart a) (atlas.cutoff a) D₀) x‖ ≤ 1 := by
+      have cutoff_eq : atlas.cutoff a x = 1 := plateau a hx
+      rw [norm_iteratedFDeriv_zero, maximalTensorInput, cutoff_eq, one_smul]
+      change ‖maximalTensorCoordinates (atlas.chart a) (continuousTensorSection Din.val) x‖ ≤ 1
+      rw [← chartTensorField_eq_maximalCoordinates (atlas.chart a) Din.val]
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
+        standard.tensor a x hx 0 (Nat.zero_le _)
+    have native := smoothingKernel_high_jet_bound n M₀ 0 k hw
+      (innerOpen a) (outerOpen a)
+      (maximalTensorInput_contDiff (atlas.maximal a) (atlas.regular a).1
+        (atlas.regular a).2.2 (D := D₀) inputRegular).contDiffOn
+      buffered (zero_le_one : (0 : ℝ) ≤ 1) sourceZero
+      (centerIn a (ob.symm z) ((atlas.part.mem_fintsupport_iff _ a).mp ha))
+    have below : (∫ y, ‖iteratedFDeriv ℝ k K y‖) ≤ kernelJetBudget volume K j :=
+      Finset.single_le_sum (f := fun l ↦ ∫ y, ‖iteratedFDeriv ℝ l K y‖)
+        (fun l _ ↦ integral_nonneg (fun _ ↦ norm_nonneg _))
+        (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
+    calc
+      _ ≤ (w⁻¹)^k * (∫ y, ‖iteratedFDeriv ℝ k K y‖) := by
+        simpa only [Nat.add_zero, one_mul] using native
+      _ ≤ _ := mul_le_mul (pow_le_pow_right₀ ((one_le_inv₀ hw).2 hw₁) hk) below
+        (integral_nonneg (fun _ ↦ norm_nonneg _)) (pow_nonneg (inv_nonneg.mpr hw.le) _)
+  have model := maximalChartTensorSmoothing_jet_le_of_model atlas.part atlas.chart atlas.maximal
+    atlas.subordinate atlas.cutoff (fun a ↦ (atlas.regular a).1)
+    (fun a ↦ (atlas.regular a).2.2) ob (atlas.maximal i) htarget
+    j (Fintype.card ι) hP hT (Finset.card_le_univ _)
+    (fun a ha k hk ↦ (active a ha).1 k (by omega))
+    (fun a ha k hk hk' ↦ (active a ha).2 k hk (by omega))
+    volume (smoothingKernel_spec n M₀).1 (smoothingKernel_spec n M₀).2.1 hw D₀ inputRegular
+    (R := (w⁻¹)^j) (L := kernelJetBudget volume K j)
+    (pow_nonneg (inv_nonneg.mpr hw.le) j) (kernelNonneg j) hraw
+  have bound : ‖iteratedFDeriv ℝ j (chartTensorField ob Q.2.val) z‖ ≤ cost j * (w⁻¹)^j := by
+    rw [same]
+    exact model
+  calc
+    (v : ℝ)^j * ‖iteratedFDeriv ℝ j (chartTensorField ob Q.2.val) z‖
+        ≤ w^j * (cost j * (w⁻¹)^j) :=
+      mul_le_mul (pow_le_pow_left₀ v.property.le fit j) bound (norm_nonneg _) (pow_nonneg hw.le j)
+    _ = cost j := by
+      rw [mul_left_comm (w^j) (cost j) _, ← mul_pow, mul_inv_cancel₀ hw.ne', one_pow, mul_one]
+    _ ≤ Cₜ := Finset.single_le_sum (f := cost) (fun k _ ↦ costNonneg k)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
+
+open scoped NNReal in
+/-- Prepay the actual broad material scalar and primitive fee before the physical block. -/
+theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
+    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}
+    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (count dim : I → ℕ) (label : (a : I) → Fin (count a))
+    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (r m : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →
+        let kernelGrade := Checks.outputGrade (blockExponent r)
+        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3
+        ∃ unit : ℝ≥0,
+          ∀ (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})
+            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),
+            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →
+          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)
+            (smallFine : 2*fine ≤ blockExponent r/4096)
+            (p : PhysicalIterationState (n:=n) (M:=M))
+            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),
+            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →
+            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →
+            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+              smallFine p phase wavelength
+            let v : {t : ℝ // 0 < t} :=
+              ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),
+              D.stress = stress →
+            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+              (G : SpatialGaussianFamily A I)
+              (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →
+            ∀ raw : E n → (a : I) →
+                (Fin (count a) → StrongDual ℝ S) ×
+                  ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),
+              ContDiffOn ℝ ∞ raw D.domain →
+              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →
+              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →
+              (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →
+                ∃ j : Fin (count a),
+                  γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+            ∀ (coordinates : (z : D.domain) → (a : I) →
+                (D.row z.1).ker ≃L[ℝ] E (dim a))
+              (enumeration : (z : D.domain) → (a : I) →
+                Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),
+              (∀ (z : D.domain) (a : I), enumeration z a (label a) = (G.labels z a).2) →
+              (∀ (z : D.domain) (a : I) (j : Fin (count a)),
+                (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →
+              (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),
+                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+              (∀ (z : D.domain) (a : I), (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →
+              (∀ (z : D.domain) (a : I), (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →
+              ForcingJet N v D.domain (D.domain ∩ site.obs i)
+                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧
+              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I,
+                (A z).guard (G.labels z a).1 = 1 →
+                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
+                  (G.labels z a).1 (G.labels z a).2) ∧
+              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
+  classical
+  obtain ⟨reserve, reservePos, geometryPrices⟩ :=
+    SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
+      (n := n) (k := k) (ι := ι) (M := M) (S := S) (P := P) (Kθ := Kθ)
+      count dim label M₀ γ hM₀ hγ
+  obtain ⟨Cₜ, hCₜ, lowPrice⟩ :=
+    exists_physicalMixedSite_demand_norm_bound (κ := ℕ ⊕ ℕ) atlas
+  let cap := ‖integerFeedbackStressRead stress‖ * Cₜ
+  have capNonneg : 0 ≤ cap := mul_nonneg (norm_nonneg _) hCₜ
+  let scalar := reserve * (1 + cap)
+  have scalarPos : 0 < scalar := mul_pos reservePos (add_pos_of_pos_of_nonneg zero_lt_one capNonneg)
+  refine ⟨scalar, scalarPos, ?_⟩
+  intro r m slowPrice slowOne kernelGrade N
+  obtain ⟨C₀, Cᵤ, hC₀, hCᵤ, geometry⟩ := geometryPrices N slowPrice slowOne
+  obtain ⟨Eₙ, hEₙ, highPrice⟩ :=
+    exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ) atlas kernelGrade N
+  let unit : ℝ≥0 := ⟨|scalar| * C₀ + (2 : ℝ)^N * Cᵤ * (‖integerFeedbackStressRead stress‖ * Eₙ),
+    add_nonneg (mul_nonneg (abs_nonneg _) hC₀)
+      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) hCᵤ)
+        (mul_nonneg (norm_nonneg _) hEₙ))⟩
+  refine ⟨unit, ?_⟩
+  intro win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine hfine smallFine
+    p phase wavelength standard buffer site v i D sameStress A G pol bslow fitSlow raw
+    rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  obtain ⟨off, resp, positive⟩ := geometry site i site.slope site.G D A G bslow v fitSlow
+    raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  have expo : p.incomingExponent + (B r).ε ≤ blockExponent r * (1 / 2 : ℝ) := by
+    linarith only [standard.feedback_margin exponent, physicalFeedbackMargin_pos r]
+  have fit : (v : ℝ) ≤ p.width * p.amplitude ^ (B r).ε := by
+    change Real.sqrt (p.amplitude ^ blockExponent r) ≤
+      p.amplitude ^ p.incomingExponent * p.amplitude ^ (B r).ε
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul p.positive.le, ← Real.rpow_add p.positive]
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le expo
+  have high := highPrice win c s hs (B r) hgrade g Fstar hF μ hμ hμ₁ r fine hfine
+    smallFine p phase wavelength standard.1 buffer v fit i
+  have low := lowPrice win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+    smallFine p phase wavelength standard.1 buffer
+  let Z := D.domain ∩ site.obs i
+  have inside : Z ⊆ D.domain := fun _ hx ↦ hx.1
+  have narrow {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {f : E n → V} {fee : ℝ} (paid : ForcingJet N v D.domain D.domain f fee) :
+      ForcingJet N v D.domain Z f fee :=
+    ⟨paid.smooth, paid.budget.1, paid.budget.2.1, fun j hj x hx ↦ paid.budget.2.2 j hj x (inside hx)⟩
+  have target : ForcingJet N v D.domain Z (chartTensorField (site.chart i) site.demand.val) Eₙ :=
+    ⟨high.smooth.mono D.inside, high.budget.1.mono D.inside, high.budget.2.1,
+      fun j hj x hx ↦ high.budget.2.2 j hj x hx.2⟩
+  have difference := (G.table pol).zeroDifference_forcingJet_of_offset_response
+    site.demand scalar N v Z inside C₀ Cᵤ Eₙ (narrow off) (narrow resp) target
+  rw [sameStress] at difference
+  refine ⟨difference, ?_, ?_⟩
+  · intro z hz a plateau
+    apply positive cap scalar capNonneg le_rfl z a plateau (D.readGlobalMeanTensor site.demand z.1)
+    rw [D.readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
+    exact ((integerFeedbackStressRead stress).le_opNorm _).trans
+      (mul_le_mul_of_nonneg_left (low i z.1 hz) (norm_nonneg _))
+  · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+    have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+    have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
+      simpa only [Real.rpow_zero] using
+        (Real.rpow_le_rpow_of_exponent_ge hδ hδ₁ (by norm_num : (-1 : ℝ) ≤ 0))
+    calc
+      (unit : ℝ) = (unit : ℝ) * 1 := (mul_one _).symm
+      _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
+        mul_le_mul_of_nonneg_left hδgain unit.property
+
 end CriticalEmbedding.Endpoint
