@@ -6,7 +6,7 @@ open CriticalEmbedding.NewBatch06
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example
+theorem hasDerivAt_physical_spectralRatio_of_column_jets
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)
     (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)

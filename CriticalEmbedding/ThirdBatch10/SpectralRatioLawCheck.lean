@@ -8,7 +8,7 @@ open CriticalEmbedding.NewBatch06
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {Y : Type*} {ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]
+theorem map_physical_spectralRatio_restrict_prod_Icc_le {Y : Type*} {ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]
     (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
     (X F : Y × ℝ → Matrix ι (Fin 2) ℂ) (H : Y × ℝ → Matrix ι ι ℂ)
     (hX : ∀ i j, Measurable (fun z => X z i j))

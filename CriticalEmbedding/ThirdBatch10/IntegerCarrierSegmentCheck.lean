@@ -4,7 +4,7 @@ open scoped BigOperators
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem normalized_integer_carrier_segment_bound {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)
     {w H : ℝ} (hw : 0 < w) (hH : 0 ≤ H)
     (hfast : ∀ l ∈ m.support, w ≤ wavelength l)

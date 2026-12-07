@@ -4,7 +4,7 @@ import Mathlib.Analysis.Complex.OperatorNorm
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem quadratic_real_carrier_formula_and_lipschitz {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ξ : E →L[ℝ] ℝ) (H : E →L[ℝ] E →L[ℝ] ℂ)
     (hSymm : ∀ u v : E, H u v = H v u) (p : E) {d : ℝ} (hd : 0 < d) :
     let a : E → ℂ := fun x => Complex.exp (Complex.I *

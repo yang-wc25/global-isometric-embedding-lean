@@ -6,7 +6,7 @@ open scoped ENNReal
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)
+theorem map_spectralRatio_restrict_prod_Icc_le {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)
     {B : Set Y} (hB : MeasurableSet B) {lo hi α U : ℝ}
     (hα : 0 < α) (hU : 0 ≤ U) (u : Y × ℝ → ℝ) (hu : Measurable u)
     (hbound : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, |u (y, t)| ≤ U)
