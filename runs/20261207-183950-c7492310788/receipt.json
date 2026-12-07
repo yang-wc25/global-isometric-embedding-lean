@@ -1,0 +1,94 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T18:41:23Z",
+  "commit_sha": "c8206af40601bee1d3530764779e22ef17492bc4",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 65,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedChainComplex",
+    "CriticalEmbedding.Coefficients.SupportedSingularPairs",
+    "CriticalEmbedding.Incidence.RegisteredFundingFrame",
+    "CriticalEmbedding.Coefficients.BasicRestrictionElection",
+    "CriticalEmbedding.Coefficients.FundedRewriteScalars",
+    "CriticalEmbedding.Coefficients.ComplexPencilNormals",
+    "CriticalEmbedding.Coefficients.LargeSparseJointProjection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedChainComplex.subdivision_homology",
+    "CriticalEmbedding.Coefficients.SignedChainComplex.homologyIso",
+    "CriticalEmbedding.Coefficients.SupportedSingular.actualHomologyIso",
+    "CriticalEmbedding.Incidence.PhysicalRegister.ae_physical_baseline_exit",
+    "CriticalEmbedding.Coefficients.electAffineMeasuredBasicRestriction",
+    "CriticalEmbedding.Coefficients.rewrittenFundedScalar_relation",
+    "CriticalEmbedding.Coefficients.ComplexStall.Branch.row_budget",
+    "CriticalEmbedding.Coefficients.electAffineJointLargeAllComplexPlanes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedChainComplex.lean": {
+      "bytes": 12195,
+      "git_blob_sha": "3c5687c19d24043975281296580ed81c426e61eb"
+    },
+    "CriticalEmbedding/Coefficients/SupportedSingularPairs.lean": {
+      "bytes": 10451,
+      "git_blob_sha": "ef12ee689c6eb0c3bf3b7cf16518746271617778"
+    },
+    "CriticalEmbedding/Incidence/RegisteredFundingFrame.lean": {
+      "bytes": 23775,
+      "git_blob_sha": "8cf6324c00492f519f1af8be4f39c23aec87b4f7"
+    },
+    "CriticalEmbedding/Coefficients/BasicRestrictionElection.lean": {
+      "bytes": 35470,
+      "git_blob_sha": "45ccb2693ba81d8a162bc188ea5ec45018091a47"
+    },
+    "CriticalEmbedding/Coefficients/FundedRewriteScalars.lean": {
+      "bytes": 10139,
+      "git_blob_sha": "18d759d442d4d60964dfc1dc5e980d73e40c13fa"
+    },
+    "CriticalEmbedding/Coefficients/ComplexPencilNormals.lean": {
+      "bytes": 23990,
+      "git_blob_sha": "37f40e1e0b4d10e0a42a657cae88096711be44a1"
+    },
+    "CriticalEmbedding/Coefficients/LargeSparseJointProjection.lean": {
+      "bytes": 50489,
+      "git_blob_sha": "10558a951628a5cb3246f4478dacaea15500e99a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedChainComplex CriticalEmbedding.Coefficients.SupportedSingularPairs CriticalEmbedding.Incidence.RegisteredFundingFrame CriticalEmbedding.Coefficients.BasicRestrictionElection CriticalEmbedding.Coefficients.FundedRewriteScalars CriticalEmbedding.Coefficients.ComplexPencilNormals CriticalEmbedding.Coefficients.LargeSparseJointProjection",
+      "exit_code": 1,
+      "duration_sec": 51.73,
+      "output_bytes": 357288
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 96.16
+}
