@@ -84,6 +84,48 @@ theorem exists_physicalBlockFamily (A : BufferedScalarAtlas ι n M)
   exact ⟨Finset.card_le_univ _, fun i hi k hk ↦ (table i hi).1 k hk,
     fun i hi k hk hm ↦ (table i hi).2 k hk hm⟩
 
+/-- Keep the block that was priced before the raw reference was built,
+and select the later prices after that reference is available. Only that
+first block's own geometric observation table is needed to preserve it. -/
+theorem exists_physicalBlockFamily_with_first (A : BufferedScalarAtlas ι n M)
+    (first : TransferBlock) (comparison velocity : ℕ → ℝ≥0)
+    (firstGrade : first.grade = Checks.outputGrade (blockExponent 0))
+    (firstExponent : first.ε = blockExponent 0 / 2048)
+    (firstComparison : first.comparisonPrice = comparison 0)
+    (firstVelocity : first.velocityPrice = velocity 0)
+    (firstObservation : ∀ (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1),
+      ∀ a z, z ∈ A.observationSet c s a →
+        ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) first
+          (Checks.outputGrade (blockExponent 1)) (A.nativeCharts c s a) z) :
+    ∃ b : ℕ → TransferBlock, b 0 = first ∧
+      (∀ r, (b r).grade = Checks.outputGrade (blockExponent r) ∧
+        (b r).ε = blockExponent r / 2048 ∧ (b r).comparisonPrice = comparison r ∧
+        (b r).velocityPrice = velocity r) ∧
+      ∀ (c : ι → X) (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1),
+        ∀ r a z, z ∈ A.observationSet c s a →
+          ExitObservation (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r)
+            (b (r + 1)).grade (A.nativeCharts c s a) z := by
+  obtain ⟨tail, numerical, observation⟩ := exists_physicalBlockFamily A comparison velocity
+  let b (r : ℕ) : TransferBlock := if r = 0 then first else tail r
+  have atNext (r : ℕ) : b (r + 1) = tail (r + 1) := by simp [b]
+  have nextGrade (r : ℕ) : (b (r + 1)).grade = Checks.outputGrade (blockExponent (r + 1)) := by
+    rw [atNext]
+    exact (numerical (r + 1)).1
+  refine ⟨b, by simp [b], ?_, ?_⟩
+  · intro r
+    by_cases hr : r = 0
+    · subst r
+      simpa only [b, if_pos rfl] using
+        And.intro firstGrade ⟨firstExponent, firstComparison, firstVelocity⟩
+    · simpa only [b, if_neg hr] using numerical r
+  · intro c s hs r a z hz
+    by_cases hr : r = 0
+    · subst r
+      rw [nextGrade]
+      simpa only [b, if_pos rfl, zero_add] using firstObservation c s hs a z hz
+    · simpa [b, hr] using
+        observation c s hs r a z hz
+
 /-- There are no future operations in a physical state. Its smooth map and
 two real scales are finite data. Positive amplitudes below one include every
 state obtained by the manuscript's update. -/

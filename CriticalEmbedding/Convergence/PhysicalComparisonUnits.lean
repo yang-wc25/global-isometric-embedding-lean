@@ -1,4 +1,5 @@
 import CriticalEmbedding.Convergence.BufferedPairMoments
+import CriticalEmbedding.Convergence.PhysicalClassPropagation
 import CriticalEmbedding.Convergence.Smoothing.ChartBounds
 
 /-!
@@ -194,6 +195,124 @@ theorem physicalComparison_same_operation (A : BufferedScalarAtlas ι n M)
   refine ⟨installed.symm,demand,pair,comparison.symm,?_⟩
   rw [comparison,pair]
   exact comparisonResidual_change_units Cn V hV Qn.2 s hμ h
+
+/-- At every order an invertible target homothety acts on the output of
+the same continuous multilinear derivative. This identity also holds at
+points where an ambient chart representative has no smooth extension. -/
+private theorem iteratedFDeriv_positive_smul {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : X → Z) (z : X) (k : ℕ) {a : ℝ} (ha : 0 < a) :
+    iteratedFDeriv ℝ k (a • f) z = a • iteratedFDeriv ℝ k f z := by
+  let L : Z ≃L[ℝ] Z :=
+    { toLinearEquiv := {
+        toFun := fun y => a • y
+        invFun := fun y => a⁻¹ • y
+        map_add' := fun y w => smul_add a y w
+        map_smul' := fun t y => smul_comm a t y
+        left_inv := fun y => by rw [smul_smul,inv_mul_cancel₀ ha.ne',one_smul]
+        right_inv := fun y => by rw [smul_smul,mul_inv_cancel₀ ha.ne',one_smul] }
+      continuous_toFun := continuous_const.smul continuous_id
+      continuous_invFun := continuous_const.smul continuous_id }
+  change iteratedFDeriv ℝ k (L ∘ f) z = _
+  rw [L.iteratedFDeriv_comp_left]
+  ext v <;> rfl
+
+private theorem weighted_jet_unit_contraction {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (f : X → Z) (z : X) (k : ℕ) {a w : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) (hw : 0 ≤ w) :
+    w*‖iteratedFDeriv ℝ k (a • f) z‖ ≤ w*‖iteratedFDeriv ℝ k f z‖ := by
+  rw [iteratedFDeriv_positive_smul f z k ha,norm_smul,Real.norm_of_nonneg ha.le]
+  apply mul_le_mul_of_nonneg_left _ hw
+  simpa only [one_mul] using mul_le_mul_of_nonneg_right ha1 (norm_nonneg (iteratedFDeriv ℝ k f z))
+
+/-- Every standardized incoming coefficient remains bounded by one on
+the same chart windows after the change of units. -/
+theorem StandardPhysicalClass.change_units (A : TransferAtlas n M ι) (B : TransferBlock)
+    (g : Reference.Draft.Metric n M) (F W : M → Y) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    {μ h u : ℝ} (hμ : μ ≠ 0) (hu : 0 ≤ u)
+    (st : StandardPhysicalClass A B g F W ((s : ℝ)*μ) h u) :
+    StandardPhysicalClass A B g F ((s : ℝ) • W) μ h u := by
+  have den := originalTransferDemand_change_units g (installedPosition F W ((s : ℝ)*μ)) s hμ h
+  have sq1 : (s : ℝ)^2 ≤ 1 := pow_le_one₀ s.property.le hs
+  constructor
+  · intro i z hz k hk
+    rw [installedPosition_change_units,den]
+    change u^k*‖iteratedFDeriv ℝ k (chartTensorField (A.chart i) ((s : ℝ)^2 • _)) z‖ ≤ 1
+    rw [chartTensorField_smul]
+    exact (weighted_jet_unit_contraction _ z k (sq_pos_of_pos s.property) sq1 (pow_nonneg hu _)).trans (st.tensor i z hz k hk)
+  · intro i z hz k hk hk'
+    exact (weighted_jet_unit_contraction (W ∘ (A.chart i).symm) z (3+k) s.property hs (pow_nonneg hu _)).trans
+      (st.position i z hz k hk hk')
+
+/-- The two Taylor input tables alone also transfer when the caller uses
+only their top order. Neither table is reconstructed from an output
+bound elsewhere in the history. -/
+theorem TransferSourceTables.change_units (A : TransferAtlas n M ι) (B : TransferBlock)
+    (g : Reference.Draft.Metric n M) (F W : M → Y) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    {μ h u : ℝ} (hμ : μ ≠ 0) (hu : 0 ≤ u)
+    (st : TransferSourceTables A B g F W ((s : ℝ)*μ) h u) :
+    TransferSourceTables A B g F ((s : ℝ) • W) μ h u := by
+  have den := originalTransferDemand_change_units g (installedPosition F W ((s : ℝ)*μ)) s hμ h
+  have sq1 : (s : ℝ)^2 ≤ 1 := pow_le_one₀ s.property.le hs
+  constructor
+  · intro i z hz
+    rw [installedPosition_change_units,den]
+    change u^B.grade*‖iteratedFDeriv ℝ B.grade (chartTensorField (A.chart i) ((s : ℝ)^2 • _)) z‖ ≤ 1
+    rw [chartTensorField_smul]
+    exact (weighted_jet_unit_contraction _ z B.grade (sq_pos_of_pos s.property) sq1 (pow_nonneg hu _)).trans (st.tensor i z hz)
+  · intro i z hz
+    exact (weighted_jet_unit_contraction (W ∘ (A.chart i).symm) z (B.grade+3) s.property hs (pow_nonneg hu _)).trans
+      (st.position i z hz)
+
+private def bufferedTransferCharts (G : TransferAtlas n M ι) : BufferedScalarAtlas ι n M :=
+  ⟨G.chart,G.maximal,G.part,G.subordinate,G.cutoff,fun i => (G.regular i).1,fun i => (G.regular i).2.1,
+    fun i => (G.regular i).2.2,G.radius,G.radius_pos,G.plateau⟩
+
+/-- For an arbitrary observation chart, the comparison and velocity jet
+prices can only decrease. The two derivative orders are separate since
+the exit grade uses two additional derivatives on the velocity. -/
+private theorem operation_jet_contractions (G : TransferAtlas n M ι) (B : TransferBlock)
+    (g : Reference.Draft.Metric n M) (F W V : M → Y) (hV : ContMDiff IM IY ∞ V)
+    (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) {μ : ℝ} (hμ : μ ≠ 0)
+    (h u v : ℝ) (hv : 0 ≤ v) (e : OpenPartialHomeomorph M X) (z : X) :
+    let tensor := fun U Z : M → Y => fun δ : ℝ =>
+      let D := originalTransferDemand g (installedPosition F U δ) δ h
+      let Q := smoothedCorrectionPair B.grade (u*h^B.ε) G.part G.chart G.cutoff U D
+      chartTensorField e (comparisonResidual (I := IM) h δ Q.2 (installedPosition F Q.1 δ) Z)
+    (∀ k : ℕ, v^k*‖iteratedFDeriv ℝ k (tensor ((s : ℝ) • W) ((s : ℝ) • V) μ) z‖ ≤
+       v^k*‖iteratedFDeriv ℝ k (tensor W V ((s : ℝ)*μ)) z‖) ∧
+    (∀ k : ℕ, v^k*‖iteratedFDeriv ℝ (k+1) (((s : ℝ) • V) ∘ (e.symm : X → M)) z‖ ≤
+       v^k*‖iteratedFDeriv ℝ (k+1) (V ∘ (e.symm : X → M)) z‖) := by
+  intro tensor
+  let width := u*h^B.ε
+  have prod : (s : ℝ)*(width/(s : ℝ)) = width := by field_simp [s.property.ne']
+  have same := (physicalComparison_same_operation (bufferedTransferCharts G) g F W V hV s hμ h (width/(s : ℝ)) B.grade).2.2.2.2
+  rw [prod] at same
+  have col : tensor ((s : ℝ) • W) ((s : ℝ) • V) μ = (s : ℝ)^2 • tensor W V ((s : ℝ)*μ) := by
+    exact (congrArg (chartTensorField e) same).trans (chartTensorField_smul e _ _)
+  have sq1 : (s : ℝ)^2 ≤ 1 := pow_le_one₀ s.property.le hs
+  constructor
+  · intro k
+    rw [col]
+    exact weighted_jet_unit_contraction _ z k (sq_pos_of_pos s.property) sq1 (pow_nonneg hv _)
+  · intro k
+    exact weighted_jet_unit_contraction _ z (k+1) s.property hs (pow_nonneg hv _)
+
+theorem TransferCorrectionAt.change_units (G : TransferAtlas n M ι) (B : TransferBlock)
+    (g : Reference.Draft.Metric n M) (F W V : M → Y) (hV : ContMDiff IM IY ∞ V)
+    (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) {μ : ℝ} (hμ : μ ≠ 0)
+    (h u v : ℝ) (hv : 0 ≤ v) (e : OpenPartialHomeomorph M X) (z : X)
+    (step : TransferCorrectionAt G B g F W V ((s : ℝ)*μ) h u v e z) :
+    TransferCorrectionAt G B g F ((s : ℝ) • W) ((s : ℝ) • V) μ h u v e z := by
+  have pair := operation_jet_contractions G B g F W V hV s hs hμ h u v hv e z
+  exact ⟨fun k hk => (pair.1 k).trans (step.1 k hk),fun k hk => (pair.2 k).trans (step.2 k hk)⟩
+
+theorem ExitCorrectionAt.change_units (G : TransferAtlas n M ι) (B : TransferBlock) (m : ℕ)
+    (g : Reference.Draft.Metric n M) (F W V : M → Y) (hV : ContMDiff IM IY ∞ V)
+    (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) {μ : ℝ} (hμ : μ ≠ 0)
+    (h u v : ℝ) (hv : 0 ≤ v) (e : OpenPartialHomeomorph M X) (z : X)
+    (step : ExitCorrectionAt G B m g F W V ((s : ℝ)*μ) h u v e z) :
+    ExitCorrectionAt G B m g F ((s : ℝ) • W) ((s : ℝ) • V) μ h u v e z := by
+  have pair := operation_jet_contractions G B g F W V hV s hs hμ h u v hv e z
+  exact ⟨fun k hk => (pair.1 k).trans (step.1 k hk),fun k hk => (pair.2 k).trans (step.2 k hk)⟩
 
 end CriticalEmbedding.Convergence
 end

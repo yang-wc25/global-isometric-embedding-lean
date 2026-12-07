@@ -135,6 +135,15 @@ theorem physicalInitialAmplitude_spec (A : BufferedScalarAtlas ι n M) (b : ℕ 
   ⟨lt_min (by norm_num) (physicalUniformThreshold_spec A b analytic ρ hρ ha 0).1,
     min_le_left _ _, min_le_right _ _⟩
 
+/-- Later block prices and source allowances may be booked after the
+reference is attained. Agreement at block zero leaves the preinstalled
+initial amplitude exactly unchanged. -/
+theorem physicalInitialAmplitude_initial_congr (A : BufferedScalarAtlas ι n M)
+    (b b' : ℕ → TransferBlock) (analytic analytic' : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ)
+    (hb : b 0 = b' 0) (ha : analytic 0 = analytic' 0) :
+    physicalInitialAmplitude A b analytic ρ hρ = physicalInitialAmplitude A b' analytic' ρ hρ := by
+  simp only [physicalInitialAmplitude, physicalUniformThreshold, hb, ha]
+
 /-- All finite-continuation fields use the uniformly prepaid threshold.
 The one-operation existence input only requires its own analytic cap. -/
 theorem physicalContinuation_at_uniform_threshold
