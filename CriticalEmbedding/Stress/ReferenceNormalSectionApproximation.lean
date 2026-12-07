@@ -1039,3 +1039,232 @@ theorem exists_local_unit_normal_section_homotopy (f : M → SectionAmb)
     exact fun t ↦ hFK t z hz
 
 end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open scoped ContDiff
+
+namespace CriticalEmbedding.Stress
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+private def sphericalBubbleCutoff (V : Type*) [NormedAddCommGroup V] : ContDiffBump (0 : V) :=
+  ⟨2, 3, by norm_num, by norm_num⟩
+
+private def sphericalBubbleDenom (x : V) : ℝ := ‖x‖ ^ 2 + (sphericalBubbleCutoff V x) ^ 2
+
+private def sphericalBubbleMap (x : V) : WithLp 2 (V × ℝ) :=
+  WithLp.toLp 2 ((sphericalBubbleDenom x)⁻¹ • ((2 * sphericalBubbleCutoff V x) • x),
+    (sphericalBubbleDenom x)⁻¹ * (‖x‖ ^ 2 - (sphericalBubbleCutoff V x) ^ 2))
+
+private theorem sphericalBubbleCutoff_one (x : V) (hx : ‖x‖ ≤ 2) :
+    sphericalBubbleCutoff V x = 1 := by
+  apply (sphericalBubbleCutoff V).one_of_mem_closedBall
+  simpa only [Metric.mem_closedBall, dist_zero_right, sphericalBubbleCutoff] using hx
+
+private theorem sphericalBubbleDenom_pos (x : V) : 0 < sphericalBubbleDenom x := by
+  by_cases hx : x = 0
+  · subst x
+    have hχ := sphericalBubbleCutoff_one (0 : V) (by simp)
+    simp [sphericalBubbleDenom, hχ]
+  · exact add_pos_of_pos_of_nonneg (sq_pos_of_pos (norm_pos_iff.mpr hx)) (sq_nonneg _)
+
+private theorem sphericalBubbleMap_contDiff (V : Type*) [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    ContDiff ℝ ∞ (sphericalBubbleMap : V → WithLp 2 (V × ℝ)) := by
+  have hχ : ContDiff ℝ ∞ (sphericalBubbleCutoff V : V → ℝ) := (sphericalBubbleCutoff V).contDiff
+  have hn : ContDiff ℝ ∞ (fun x : V ↦ ‖x‖ ^ 2) := contDiff_norm_sq ℝ
+  have hD : ContDiff ℝ ∞ (sphericalBubbleDenom : V → ℝ) := hn.add (hχ.pow 2)
+  have hi : ContDiff ℝ ∞ (fun x : V ↦ (sphericalBubbleDenom x)⁻¹) :=
+    hD.inv fun x ↦ (sphericalBubbleDenom_pos x).ne'
+  have hh : ContDiff ℝ ∞ (fun x : V ↦ (sphericalBubbleDenom x)⁻¹ •
+      ((2 * sphericalBubbleCutoff V x) • x)) :=
+    hi.smul ((contDiff_const.mul hχ).smul contDiff_id)
+  have hv : ContDiff ℝ ∞ (fun x : V ↦ (sphericalBubbleDenom x)⁻¹ *
+      (‖x‖ ^ 2 - (sphericalBubbleCutoff V x) ^ 2)) :=
+    hi.mul (hn.sub (hχ.pow 2))
+  exact (WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm.contDiff.comp (hh.prodMk hv)
+
+private theorem sphericalBubbleMap_norm (x : V) : ‖sphericalBubbleMap x‖ = 1 := by
+  have hd := (sphericalBubbleDenom_pos x).ne'
+  have hs : ‖sphericalBubbleMap x‖ ^ 2 = 1 := by
+    rw [WithLp.prod_norm_sq_eq_of_L2]
+    change ‖(sphericalBubbleDenom x)⁻¹ • ((2 * sphericalBubbleCutoff V x) • x)‖ ^ 2 +
+      ‖(sphericalBubbleDenom x)⁻¹ * (‖x‖ ^ 2 - (sphericalBubbleCutoff V x) ^ 2)‖ ^ 2 = 1
+    simp only [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+    field_simp [hd]
+    simp only [sphericalBubbleDenom]
+    ring
+  nlinarith [norm_nonneg (sphericalBubbleMap x)]
+
+private theorem sphericalBubbleMap_inside (x : V) (hx : ‖x‖ ≤ 2) :
+    sphericalBubbleMap x = WithLp.toLp 2
+      ((‖x‖ ^ 2 + 1)⁻¹ • ((2 : ℝ) • x), (‖x‖ ^ 2 + 1)⁻¹ * (‖x‖ ^ 2 - 1)) := by
+  simp [sphericalBubbleMap, sphericalBubbleDenom, sphericalBubbleCutoff_one x hx]
+
+private theorem sphericalBubbleMap_outside (x : V) (hx : 3 ≤ ‖x‖) :
+    sphericalBubbleMap x = WithLp.toLp 2 ((0 : V), (1 : ℝ)) := by
+  have hχ : sphericalBubbleCutoff V x = 0 := by
+    apply (sphericalBubbleCutoff V).zero_of_le_dist
+    simpa only [dist_zero_right, sphericalBubbleCutoff] using hx
+  have hn : ‖x‖ ≠ 0 := by linarith
+  simp [sphericalBubbleMap, sphericalBubbleDenom, hχ, hn]
+
+private theorem sphericalBubbleMap_on_unit (x : V) (hx : ‖x‖ = 1) :
+    sphericalBubbleMap x = WithLp.toLp 2 (x, (0 : ℝ)) := by
+  rw [sphericalBubbleMap_inside x (by linarith)]
+  norm_num [hx, smul_smul]
+
+private theorem sphericalBubbleMap_equator_iff (a x : V) (ha : ‖a‖ = 1) :
+    sphericalBubbleMap x = WithLp.toLp 2 (a, (0 : ℝ)) ↔ x = a := by
+  constructor
+  · intro h
+    have hv : (sphericalBubbleDenom x)⁻¹ * (‖x‖ ^ 2 - (sphericalBubbleCutoff V x) ^ 2) = 0 :=
+      congrArg (fun w : WithLp 2 (V × ℝ) ↦ w.snd) h
+    have heq := (mul_eq_zero.mp hv).resolve_left (inv_ne_zero (sphericalBubbleDenom_pos x).ne')
+    have hlen : ‖x‖ = sphericalBubbleCutoff V x :=
+      (sq_eq_sq₀ (norm_nonneg x) (sphericalBubbleCutoff V).nonneg).mp (sub_eq_zero.mp heq)
+    have hle : ‖x‖ ≤ 1 := hlen.trans_le (sphericalBubbleCutoff V).le_one
+    have hx := hlen.trans (sphericalBubbleCutoff_one x (by linarith))
+    rw [sphericalBubbleMap_on_unit x hx] at h
+    exact congrArg (fun w : WithLp 2 (V × ℝ) ↦ w.fst) h
+  · rintro rfl
+    exact sphericalBubbleMap_on_unit _ ha
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Filter Metric Set
+open scoped ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- Differentiate the identity obtained by multiplying the same bubble by its
+nonzero denominator near a unit equatorial preimage. -/
+private theorem sphericalBubble_equator_derivative (a : V) (ha : ‖a‖ = 1) :
+    ∀ h, fderiv ℝ (sphericalBubbleMap : V → WithLp 2 (V × ℝ)) a h =
+      WithLp.toLp 2 (h - inner ℝ a h • a, inner ℝ a h) := by
+  let W := WithLp 2 (V × ℝ)
+  let L : V × ℝ →L[ℝ] W := (WithLp.prodContinuousLinearEquiv 2 ℝ V ℝ).symm.toContinuousLinearMap
+  let d : V →L[ℝ] ℝ := (2 : ℝ) • innerSL ℝ a
+  let T := fderiv ℝ (sphericalBubbleMap : V → W) a
+  have hT : HasFDerivAt (sphericalBubbleMap : V → W) T a :=
+    ((sphericalBubbleMap_contDiff V).differentiable (by simp) a).hasFDerivAt
+  have hsq : HasFDerivAt (fun x : V ↦ ‖x‖ ^ 2) d a := by
+    simpa only [d, two_smul, two_nsmul] using (hasStrictFDerivAt_norm_sq a).hasFDerivAt
+  have hp : HasFDerivAt (fun x : V ↦ ‖x‖ ^ 2 + 1) d a := hsq.add_const 1
+  have hm : HasFDerivAt (fun x : V ↦ ‖x‖ ^ 2 - 1) d a := hsq.sub_const 1
+  have hid : HasFDerivAt (fun x : V ↦ (2 : ℝ) • x)
+      ((2 : ℝ) • ContinuousLinearMap.id ℝ V) a := (hasFDerivAt_id a).const_smul (2 : ℝ)
+  have hR : HasFDerivAt (fun x : V ↦ L ((2 : ℝ) • x, ‖x‖ ^ 2 - 1))
+      (L.comp (((2 : ℝ) • ContinuousLinearMap.id ℝ V).prod d)) a := by
+    exact L.hasFDerivAt.comp a (hid.prodMk hm)
+  have hev : (fun x : V ↦ (‖x‖ ^ 2 + 1) • sphericalBubbleMap x) =ᶠ[𝓝 a]
+      (fun x : V ↦ L ((2 : ℝ) • x, ‖x‖ ^ 2 - 1)) := by
+    have hn : {x : V | ‖x‖ < 2} ∈ 𝓝 a :=
+      (isOpen_lt continuous_norm continuous_const).mem_nhds (by simp [ha])
+    filter_upwards [hn] with x hx
+    have hden : ‖x‖ ^ 2 + 1 ≠ 0 := by positivity
+    rw [sphericalBubbleMap_inside x (le_of_lt hx)]
+    apply (WithLp.equiv 2 (V × ℝ)).injective
+    apply Prod.ext
+    · change (‖x‖ ^ 2 + 1) • ((‖x‖ ^ 2 + 1)⁻¹ • ((2 : ℝ) • x)) = (2 : ℝ) • x
+      rw [smul_smul, mul_inv_cancel₀ hden, one_smul]
+    · change (‖x‖ ^ 2 + 1) * ((‖x‖ ^ 2 + 1)⁻¹ * (‖x‖ ^ 2 - 1)) = ‖x‖ ^ 2 - 1
+      rw [← mul_assoc, mul_inv_cancel₀ hden, one_mul]
+  have hleft : HasFDerivAt (fun x : V ↦ (‖x‖ ^ 2 + 1) • sphericalBubbleMap x)
+      ((‖a‖ ^ 2 + 1) • T + d.smulRight (sphericalBubbleMap a)) a := hp.smul hT
+  have he := hleft.unique (hR.congr_of_eventuallyEq hev)
+  have hval := (sphericalBubbleMap_equator_iff a a ha).mpr rfl
+  intro h
+  let k := inner ℝ a h
+  let v : W := WithLp.toLp 2 (h - k • a, k)
+  have hd : d h = 2 * k := rfl
+  have heh : (2 : ℝ) • T h + (2*k) • WithLp.toLp 2 (a, (0 : ℝ)) = L ((2 : ℝ) • h, 2*k) := by
+    have hh := DFunLike.congr_fun he h
+    change (‖a‖ ^ 2 + 1) • T h + d h • sphericalBubbleMap a = L ((2 : ℝ) • h, d h) at hh
+    rw [ha, show (1 : ℝ)^2+1=2 by norm_num, hval, hd] at hh
+    exact hh
+  have hcheck : (2 : ℝ) • v + (2*k) • WithLp.toLp 2 (a, (0 : ℝ)) = L ((2 : ℝ) • h, 2*k) := by
+    apply (WithLp.equiv 2 (V × ℝ)).injective
+    apply Prod.ext
+    · change (2 : ℝ) • (h - k • a) + (2*k) • a = (2 : ℝ) • h
+      rw [smul_sub, smul_smul, sub_add_cancel]
+    · change (2 : ℝ)*k + (2*k)*0 = 2*k
+      ring
+  have htwice : (2 : ℝ) • T h = (2 : ℝ) • v := add_right_cancel (heh.trans hcheck.symm)
+  have hcancel := congrArg (fun w : W ↦ (2 : ℝ)⁻¹ • w) htwice
+  simpa only [smul_smul, inv_mul_cancel₀ (by norm_num : (2 : ℝ) ≠ 0), one_smul] using hcancel
+
+/-- A smooth spherical bubble equal to the north pole outside radius three.
+Every prescribed equatorial unit vector has exactly one preimage, where the
+actual derivative identifies the source isometrically with the tangent hyperplane. -/
+theorem exists_smooth_spherical_bubble (V : Type*) [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    ∃ N : V → WithLp 2 (V × ℝ), ContDiff ℝ ∞ N ∧ (∀ x, ‖N x‖ = 1) ∧
+      (∀ x, 3 ≤ ‖x‖ → N x = WithLp.toLp 2 ((0 : V), (1 : ℝ))) ∧
+      ∀ a : V, ‖a‖ = 1 →
+        (∀ x, N x = WithLp.toLp 2 (a, (0 : ℝ)) ↔ x = a) ∧
+        ∃ e : V ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (a, (0 : ℝ)))ᗮ,
+          HasFDerivAt N
+            ((ℝ ∙ WithLp.toLp 2 (a, (0 : ℝ)))ᗮ.subtypeL.comp
+              e.toContinuousLinearEquiv.toContinuousLinearMap) a ∧
+          ∀ h, (e h : WithLp 2 (V × ℝ)) =
+            WithLp.toLp 2 (h - inner ℝ a h • a, inner ℝ a h) := by
+  refine ⟨sphericalBubbleMap, sphericalBubbleMap_contDiff V, sphericalBubbleMap_norm,
+    sphericalBubbleMap_outside, ?_⟩
+  intro a ha
+  refine ⟨fun x ↦ sphericalBubbleMap_equator_iff a x ha, ?_⟩
+  let W := WithLp 2 (V × ℝ)
+  let S : Submodule ℝ W := (ℝ ∙ WithLp.toLp 2 (a, (0 : ℝ)))ᗮ
+  let D := fderiv ℝ (sphericalBubbleMap : V → W) a
+  have hd := sphericalBubble_equator_derivative a ha
+  have hs : inner ℝ a a = 1 := by rw [real_inner_self_eq_norm_sq, ha, one_pow]
+  have hmem (h : V) : D h ∈ S := by
+    apply Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
+    rw [show D h = _ from hd h, WithLp.prod_inner_apply]
+    change inner ℝ a (h - inner ℝ a h • a) + inner ℝ (0 : ℝ) (inner ℝ a h) = 0
+    simp [inner_sub_right, real_inner_smul_right, ha]
+  have hnorm (h : V) : ‖D h‖ = ‖h‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
+      show D h = _ from hd h, WithLp.prod_inner_apply]
+    change inner ℝ (h - inner ℝ a h • a) (h - inner ℝ a h • a) +
+      inner ℝ (inner ℝ a h) (inner ℝ a h) = inner ℝ h h
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+      real_inner_comm h a, hs, Real.inner_apply, mul_one]
+    ring
+  let j : V →ₗᵢ[ℝ] S :=
+    { toLinearMap := D.toLinearMap.codRestrict S hmem, norm_map' := hnorm }
+  have hsurj : Function.Surjective j := by
+    rintro ⟨w, hw⟩
+    have hor : inner ℝ (WithLp.toLp 2 (a, (0 : ℝ))) w = 0 :=
+      Submodule.mem_orthogonal_singleton_iff_inner_right.mp hw
+    rw [WithLp.prod_inner_apply] at hor
+    change inner ℝ a (WithLp.ofLp w).1 + inner ℝ (0 : ℝ) (WithLp.ofLp w).2 = 0 at hor
+    simp only [inner_zero_left, add_zero] at hor
+    let z := (WithLp.ofLp w).1 + (WithLp.ofLp w).2 • a
+    have hi : inner ℝ a z = (WithLp.ofLp w).2 := by
+      simp only [z, inner_add_right, real_inner_smul_right, hs, hor, zero_add, mul_one]
+    refine ⟨z, Subtype.ext ?_⟩
+    change D z = w
+    rw [show D z = _ from hd z, hi]
+    apply (WithLp.equiv 2 (V × ℝ)).injective
+    apply Prod.ext
+    · change ((WithLp.ofLp w).1 + (WithLp.ofLp w).2 • a) - (WithLp.ofLp w).2 • a = _
+      abel
+    · rfl
+  let e := LinearIsometryEquiv.ofSurjective j hsurj
+  refine ⟨e, ?_, fun h ↦ hd h⟩
+  have hD : S.subtypeL.comp e.toContinuousLinearEquiv.toContinuousLinearMap = D := by
+    apply ContinuousLinearMap.ext
+    intro h
+    rfl
+  rw [hD]
+  exact ((sphericalBubbleMap_contDiff V).differentiable (by simp) a).hasFDerivAt
+
+end CriticalEmbedding.Stress
