@@ -653,3 +653,81 @@ theorem exists_smooth_unit_normal_of_immersion {n : ℕ} {M : Type*}
     inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hs0 x))]
 
 end CriticalEmbedding.Stress
+
+open scoped RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+/-- The projection of a fixed unit axis onto the moving tangent hyperplane
+vanishes precisely at the two poles and agrees with the axis on the equator. -/
+theorem unit_sphere_pole_section_values {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (a b : V) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
+    let s := a - inner ℝ a b • b
+    s = (ℝ ∙ b)ᗮ.starProjection a ∧ inner ℝ s b = 0 ∧
+      (s = 0 ↔ b = a ∨ b = -a) ∧ (inner ℝ b a = 0 → s = a) := by
+  dsimp only
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_⟩
+  · rw [Submodule.starProjection_orthogonal_val,
+      Submodule.starProjection_unit_singleton ℝ hb, real_inner_comm b a]
+  · simp [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq, hb]
+  · intro h
+    have hline := sub_eq_zero.mp h
+    have hscalar : |inner ℝ a b| = 1 := by
+      simpa only [norm_smul, Real.norm_eq_abs, ha, hb, mul_one] using
+        (congrArg (fun u : V ↦ ‖u‖) hline).symm
+    rcases (abs_eq (zero_le_one : (0 : ℝ) ≤ 1)).mp hscalar with hc | hc
+    · exact Or.inl (by simpa only [hc, one_smul] using hline.symm)
+    · have hneg : a = -b := by simpa only [hc, neg_one_smul] using hline
+      exact Or.inr (by simpa only [neg_neg] using (congrArg (fun u : V ↦ -u) hneg).symm)
+  · rintro (hp | hp)
+    · simp [hp, real_inner_self_eq_norm_sq, ha]
+    · simp [hp, inner_neg_right, real_inner_self_eq_norm_sq, ha]
+  · intro h
+    rw [real_inner_comm b a, h, zero_smul, sub_zero]
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Filter
+open scoped Topology
+
+namespace CriticalEmbedding.Stress
+
+/-- At either pole of a locally unit sphere map, the derivative of the projected
+constant unit vector is the signed derivative of the original map. -/
+theorem hasFDerivAt_unit_pole_projection
+    {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {N : X → V} {D : X →L[ℝ] V} {x : X} {a : V} {σ : ℝ}
+    (hN : HasFDerivAt N D x) (hunit : ∀ᶠ y in 𝓝 x, ‖N y‖ = 1)
+    (ha : ‖a‖ = 1) (hp : N x = σ • a) (hs : σ = 1 ∨ σ = -1) :
+    HasFDerivAt (fun y ↦ a - inner ℝ a (N y) • N y) ((-σ) • D) x := by
+  have hsq : HasFDerivAt (fun y ↦ ‖N y‖ ^ 2) (0 : X →L[ℝ] ℝ) x := by
+    apply (hasFDerivAt_const (𝕜 := ℝ) (1 : ℝ) x).congr_of_eventuallyEq
+    filter_upwards [hunit] with y hy
+    simp [hy]
+  have hz := hN.norm_sq.unique hsq
+  have hperp (v : X) : inner ℝ (N x) (D v) = 0 := by
+    have hv := DFunLike.congr_fun hz v
+    simp only [two_smul, add_apply,
+      ContinuousLinearMap.comp_apply, innerSL_apply_apply, zero_apply] at hv
+    linarith
+  have hσ : σ ≠ 0 := by rcases hs with h | h <;> rw [h] <;> norm_num
+  have hlin : (innerSL ℝ a).comp D = 0 := by
+    apply ContinuousLinearMap.ext
+    intro v
+    change inner ℝ a (D v) = 0
+    have hv := hperp v
+    rw [hp, real_inner_smul_left] at hv
+    exact (mul_eq_zero.mp hv).resolve_left hσ
+  have hscalar : HasFDerivAt (fun y ↦ inner ℝ a (N y)) (0 : X →L[ℝ] ℝ) x := by
+    rw [← hlin]
+    exact (innerSL ℝ a).hasFDerivAt.comp x hN
+  have hc : inner ℝ a (N x) = σ := by
+    rw [hp, real_inner_smul_right, real_inner_self_eq_norm_sq, ha]
+    simp
+  simpa only [Pi.smul_apply', hc, ContinuousLinearMap.zero_smulRight, add_zero, neg_smul]
+    using (hscalar.smul hN).const_sub a
+
+end CriticalEmbedding.Stress
