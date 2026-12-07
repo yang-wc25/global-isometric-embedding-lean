@@ -154,7 +154,7 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
   have hγ := hnear.self_of_nhds.1
   let C := fun s => B + D (γ s)
   have hc₀ : C 0 = B := by simp [C,hγ₀]
-  have hc : ContinuousAt C 0 := continuousAt_const.add (D.continuousAt.comp hγ.continuousAt)
+  have hc : ContinuousAt C 0 := continuousAt_const.add (D.continuous.continuousAt.comp hγ.continuousAt)
   have htC : Tendsto C (𝓝 0) (𝓝 B) := by simpa only [hc₀] using hc.tendsto
   have hinv : ∀ᶠ s in 𝓝 (0:ℝ), (rankQBlockA B (C s)).IsInvertible :=
     (((rankQBlockA_contDiff B).continuous.continuousAt (x := B)).tendsto.comp htC).eventually

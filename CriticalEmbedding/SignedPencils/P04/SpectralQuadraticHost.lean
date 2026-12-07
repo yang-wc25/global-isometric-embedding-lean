@@ -97,11 +97,11 @@ theorem affineAngularSlice_add (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (
 
 /-- The actual complete jet, the ambient host and the Gaussian at the
 point selected by the unique hitting time all use the displayed angle. -/
-def OrdinarySpectralQuadraticHit (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+def OrdinarySpectralSeed (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
-    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x : P) : Prop :=
-  let ξ := chart (1,x)
-  ∃ right : Fin 2 → StrongDual ℝ V, ∃ left : Fin 2 → S, ∃ g : ℂ, ∃ H : Matrix ι ι ℂ, ∃ q : ℚ,
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x : P)
+    (right : Fin 2 → StrongDual ℝ V) (left : Fin 2 → S) (g : ℂ) (H : Matrix ι ι ℂ) (q : ℚ) : Prop :=
+    let ξ := chart (1,x)
     let tab := fun ν => fullShapeJetTable j metric e (C,dC) ξ (right ν) left
     let U := rightChartColumns (openedRightTable (fun ν => (tab ν).1)) g
     let F := rightChartColumns (openedRightTable (fun ν => (tab ν).2)) g
@@ -114,6 +114,12 @@ def OrdinarySpectralQuadraticHit (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
     HasDerivAt (physicalCompatibilityCurve U F) d 0 ∧ d ≠ 0 ∧
     spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q ∧
     OpenedScalarCorrection e ξ H U F
+
+def OrdinarySpectralQuadraticHit (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x : P) : Prop :=
+  ∃ right : Fin 2 → StrongDual ℝ V, ∃ left : Fin 2 → S, ∃ g : ℂ, ∃ H : Matrix ι ι ℂ, ∃ q : ℚ,
+    OrdinarySpectralSeed r j metric C dC e chart σ sign x right left g H q
 
 /-- Elect a genuine spectral hitting point on the prescribed angular slice,
 with the uniform ambient finite jet test and the true Gaussian at that very
@@ -180,10 +186,11 @@ theorem exists_spectral_quadratic_host_of_rank_and_readings {r : ℕ} (hr : 4 �
   have hsg' : 0 < sign * mixedStressPencil j C (u + D (p z)) (u + D (p z)) σ := by
     simpa only [openedKernelGraph_self] using hsg
   refine ⟨U,hU,hU₀,⟨p z,hp,?_⟩,hquad,hmix⟩
-  unfold OrdinarySpectralQuadraticHit
+  refine ⟨right z,left z,g z,H z,q,?_⟩
+  unfold OrdinarySpectralSeed
   dsimp only
   rw [← hang]
-  exact ⟨right z,left z,g z,H z,q,hhost _ ⟨hp,hrank'⟩,hrank,hsg',hkr,hkl,hg,hΩ,hG,
+  exact ⟨hhost _ ⟨hp,hrank'⟩,hrank,hsg',hkr,hkl,hg,hΩ,hG,
     hd,hdne,hhit,hgauss⟩
 
 end CriticalEmbedding.SignedPencils.P04

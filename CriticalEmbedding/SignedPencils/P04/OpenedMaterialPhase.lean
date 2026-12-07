@@ -96,11 +96,12 @@ theorem exists_signed_opened_material_frames (j : S ≃ₗ[ℝ] SymmetricSquare 
     map_add (mixedStressRieszPencil j C) ξ₀ (D (ψ z))
   have hcenter (t : ℝ) : ξ (0,t) = ξ₀ := by simp [ξ,(hψ t).1]
   have hξ₀ : ContinuousAt ξ ((0,0):ℝ × ℝ) :=
-    continuousAt_const.add (D.continuousAt.comp hnear.self_of_nhds.1.continuousAt)
+    continuousAt_const.add (D.continuous.continuousAt.comp hnear.self_of_nhds.1.continuousAt)
   have hs : Continuous (fun u => s * mixedStressPencil j C u u σ) :=
     continuous_const.mul (((mixedStressAngularPencil j C).continuous.clm_apply continuous_id).clm_apply continuous_const)
   have hsg : ∀ᶠ z in 𝓝 ((0,0):ℝ × ℝ), 0 < s * mixedStressPencil j C (ξ z) (ξ z) σ := by
-    exact (hs.continuousAt.comp hξ₀).eventually (isOpen_Ioi.mem_nhds (by simpa only [hcenter] using hsign))
+    exact (hs.continuousAt.comp hξ₀).eventually (Ioi_mem_nhds
+      (show 0 < s * mixedStressPencil j C (ξ (0,0)) (ξ (0,0)) σ by rw [hcenter]; exact hsign))
   refine ⟨ψ,r,left,fun t => ⟨hcenter t,(hψ t).2⟩,?_,?_⟩
   · intro t
     funext i

@@ -165,10 +165,10 @@ theorem physical_signed_transverse_exact_corank_arc
     hsign hhigh hn
   let D := (mixedStressRieszPencil j C).comp L
   let ξ := fun t : ℝ => ξ₀ + L (γ t)
-  have hξ : ContinuousAt ξ 0 := continuousAt_const.add (L.continuousAt.comp hγ.continuousAt)
+  have hξ : ContinuousAt ξ 0 := continuousAt_const.add (L.continuous.continuousAt.comp hγ.continuousAt)
   have hξ₀ : ξ 0 = ξ₀ := by simp [ξ, hγ₀]
   have hcont : ContinuousAt (fun t => mixedStressRieszPencil j C (ξ t)) 0 :=
-    (mixedStressRieszPencil j C).continuousAt.comp hξ
+    (mixedStressRieszPencil j C).continuous.continuousAt.comp hξ
   have ho : ∀ᶠ t : ℝ in 𝓝 0, Function.Surjective
       ((rankQNormalBlock (mixedStressRieszPencil j C (ξ t))).comp D) :=
     hcont.eventually ((isOpen_surjective_angular_normal D).mem_nhds (by simpa only [hξ₀] using hn))

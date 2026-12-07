@@ -203,7 +203,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
     (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds (hi B))
   have htime := (continuous_snd.continuousAt (x := o)).tendsto.eventually hkerZ
   have hpos : ContinuousAt (fun z => sign * mixedStressCovector j (ξ z) (ξ z) (τ z)) o :=
-    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuousAt.comp
+    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp
       hs.self_of_nhds.1.continuousAt).clm_apply hs.self_of_nhds.1.continuousAt).clm_apply
       hs.self_of_nhds.2.2.continuousAt)
   have hsg := hpos.eventually (isOpen_Ioi.mem_nhds (show 0 < sign * mixedStressCovector j

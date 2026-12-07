@@ -134,7 +134,7 @@ theorem exists_opened_physical_crossing_frames (B : V →L[ℝ] H)
     fin_cases i <;> simp [left,leftBase,base]
   · have hc₀ : Tendsto C (𝓝 ((0,0):ℝ × ℝ)) (𝓝 B) := by
       have h := (hψ 0).self_of_nhds.1.continuousAt
-      have h' : ContinuousAt C ((0,0):ℝ × ℝ) := continuousAt_const.add (D.continuousAt.comp h)
+      have h' : ContinuousAt C ((0,0):ℝ × ℝ) := continuousAt_const.add (D.continuous.continuousAt.comp h)
       simpa only [base] using h'.tendsto
     have hinv := (((rankQBlockA_contDiff B).continuous.continuousAt (x := B)).tendsto.comp hc₀).eventually
       (ContinuousLinearMap.isOpen_setOfPred_isInvertible.mem_nhds hi)

@@ -18,6 +18,7 @@ import CriticalEmbedding.SignedPencils.P03.SchurPlaneTransversality
 import CriticalEmbedding.SignedPencils.P03.TransverseProjectiveSlice
 import CriticalEmbedding.SignedPencils.P03.FourPointCommonKernel
 import CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts
+import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase
@@ -30,6 +31,7 @@ import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 import CriticalEmbedding.SignedPencils.P04.SpectralQuadraticHost
 import CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase
 import CriticalEmbedding.SignedPencils.P04.PhysicalRatioReframing
+import CriticalEmbedding.SignedPencils.P04.AmbientSpectralDirection
 
 /-!
 # Signed-pencil mainline

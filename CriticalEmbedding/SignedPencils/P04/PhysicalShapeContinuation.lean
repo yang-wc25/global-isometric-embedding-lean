@@ -222,7 +222,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
   have hθ : ContDiffAt ℝ ∞ ξ C₀ := contDiffAt_const.add (D.contDiffAt.comp C₀ hp.self_of_nhds.1)
   have hτ : ContDiffAt ℝ ∞ τ C₀ := (schur_graphs_smooth_at_pivot C₀ C₀ hi).1.clm_apply contDiffAt_const
   have hread : ContinuousAt (fun C => s * mixedStressCovector j (ξ C) (ξ C) (τ C)) C₀ :=
-    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuousAt.comp hθ.continuousAt).clm_apply
+    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hθ.continuousAt).clm_apply
       hθ.continuousAt).clm_apply hτ.continuousAt)
   have hsg := hread.eventually (isOpen_Ioi.mem_nhds (show 0 < s * mixedStressCovector j
     (ξ C₀) (ξ C₀) (τ C₀) by simpa only [hξ₀,τ,openedKernelGraph_self] using hsign))

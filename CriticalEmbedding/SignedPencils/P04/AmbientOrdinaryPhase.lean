@@ -194,13 +194,12 @@ private theorem smooth_recenteredPhysicalTable (A : P → Fin 2 → Matrix ι (F
 simple-root graph and an interpolating positive Hessian anchored at the
 same central Gaussian. Its physical signed speeds have a single strict
 floor, and the original quadratic-irrational value holds at the center. -/
-theorem exists_same_phase_on_ambient_ordinary_host [FiniteDimensional ℝ P] (r : ℕ)
-    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
-    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V) (hC : Function.Surjective C)
+def AmbientOrdinaryPhaseAt [FiniteDimensional ℝ P] (r : ℕ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
     (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x₀ : P)
-    (hit : OrdinarySpectralQuadraticHit r j metric C dC e chart σ sign x₀) :
-    ∃ right : P → Fin 2 → StrongDual ℝ V, ∃ left : P → Fin 2 → S, ∃ g₀ : ℂ, ∃ g : P → ℂ,
-      ∃ H : P → Matrix ι ι ℂ, ∃ q : ℚ, ∃ c : ℝ,
+    (right : P → Fin 2 → StrongDual ℝ V) (left : P → Fin 2 → S) (g₀ : ℂ) (g : P → ℂ)
+    (H : P → Matrix ι ι ℂ) (q : ℚ) (c : ℝ) : Prop :=
       let ξ := fun x : P => chart (1,x)
       let tab := fun x ν => fullShapeJetTable j metric e (C,dC) (ξ x) (right x ν) (left x)
       let U := fun x => rightChartColumns (rightChartColumns (openedRightTable (fun ν => (tab x ν).1)) g₀) (g x)
@@ -218,8 +217,20 @@ theorem exists_same_phase_on_ambient_ordinary_host [FiniteDimensional ℝ P] (r 
         (phaseRowGram (U x) (T x)).PosDef ∧
         (∃ d : ℂ, HasDerivAt (physicalCompatibilityCurve (U x) (T x)) d 0 ∧ d ≠ 0) ∧
         c < spectralPlus (gramCross (Z x)) (gramDet (Z x)) ∧ c < |spectralMinus (gramCross (Z x)) (gramDet (Z x))| ∧
-        ContDiffAt ℝ ∞ ratio x := by
-  obtain ⟨b,Q,g₀,H₀,q,hhost,h₂,hsg,hb,hQ,_,hΩ,hT,_,hdene,hhit,hgauss⟩ := hit
+        ContDiffAt ℝ ∞ ratio x
+
+theorem exists_ambient_phase_at_elected_rows [FiniteDimensional ℝ P] (r : ℕ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V) (hC : Function.Surjective C)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x₀ : P)
+    (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (g₀ : ℂ) (H₀ : Matrix ι ι ℂ) (q : ℚ)
+    (seed : OrdinarySpectralSeed r j metric C dC e chart σ sign x₀ b Q g₀ H₀ q) :
+    ∃ right : P → Fin 2 → StrongDual ℝ V, ∃ left : P → Fin 2 → S, ∃ g : P → ℂ,
+      ∃ H : P → Matrix ι ι ℂ, ∃ c : ℝ,
+      right x₀ = b ∧ left x₀ = Q ∧ H x₀ = H₀ ∧
+      (∀ i, ContinuousAt (fun y => right y i) x₀ ∧ ContinuousAt (fun y => left y i) x₀) ∧
+      AmbientOrdinaryPhaseAt r j metric C dC e chart σ sign x₀ right left g₀ g H q c := by
+  obtain ⟨hhost,h₂,hsg,hb,hQ,_,hΩ,hT,_,hdene,hhit,hgauss⟩ := seed
   let ξ := fun x : P => chart (1,x)
   have hsξ : ContDiff ℝ ∞ ξ := chart.contDiff.comp (contDiff_const.prodMk contDiff_id)
   obtain ⟨right,left,hr₀,hl₀,hgeom⟩ := exists_ambient_ordinary_frames j C ξ x₀ hsξ b Q hb hQ h₂
@@ -276,7 +287,8 @@ theorem exists_same_phase_on_ambient_ordinary_host [FiniteDimensional ℝ P] (r 
     exact Complex.continuous_im.comp (hT.matrix_elem 0 1)
   have hi' := (hpair.continuousAt.comp (hcols.1.prodMk hcols.2)).eventually_ne
     (show (phaseRowGram (U x₀) (T x₀) 0 1).im ≠ 0 by simpa only [hU₀,hT₀] using hi)
-  refine ⟨right,left,g₀,g,H,q,c,hhost,hg₀,hc,?_,?_,?_⟩
+  refine ⟨right,left,g,H,c,hr₀,hl₀,hH₀,fun i => ⟨(hgeom.self_of_nhds.1 i).continuousAt,
+    (hgeom.self_of_nhds.2.1 i).continuousAt⟩,hhost,hg₀,hc,?_,?_,?_⟩
   · simpa only [tab,hr₀,hl₀,hg₀,rightChartColumns,zero_smul,add_zero,hH₀] using hhit
   · simpa only [tab,hr₀,hl₀,hg₀,rightChartColumns,zero_smul,add_zero,hH₀] using hgauss
   · filter_upwards [hgeom,hcont,hsgnear,hi'] with x hx hy hs hi
@@ -285,6 +297,36 @@ theorem exists_same_phase_on_ambient_ordinary_host [FiniteDimensional ℝ P] (r 
     obtain ⟨hd,hn⟩ := simple_root_at_recentered_columns (U x) (T x) hΩ hi
     simp only [U,T,X,F,b',recenteredPhysicalTable_columns,tab] at hd hn heval hΩ hT hp hm hratio
     exact ⟨(hx.2.2 hr).1,(hx.2.2 hr).2,hs,hg,hH,hsym,heval,hB,hΩ,hT,⟨_,hd,hn⟩,hp,hm,hratio⟩
+
+theorem exists_same_phase_on_ambient_ordinary_host [FiniteDimensional ℝ P] (r : ℕ)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V) (hC : Function.Surjective C)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C.ker) (sign : ℝ) (x₀ : P)
+    (hit : OrdinarySpectralQuadraticHit r j metric C dC e chart σ sign x₀) :
+    ∃ right : P → Fin 2 → StrongDual ℝ V, ∃ left : P → Fin 2 → S, ∃ g₀ : ℂ, ∃ g : P → ℂ,
+      ∃ H : P → Matrix ι ι ℂ, ∃ q : ℚ, ∃ c : ℝ,
+      let ξ := fun x : P => chart (1,x)
+      let tab := fun x ν => fullShapeJetTable j metric e (C,dC) (ξ x) (right x ν) (left x)
+      let U := fun x => rightChartColumns (rightChartColumns (openedRightTable (fun ν => (tab x ν).1)) g₀) (g x)
+      let T := fun x => rightChartColumns (rightChartColumns (openedRightTable (fun ν => (tab x ν).2)) g₀) (g x)
+      let Z := fun x => sqrtWeightedColumns (phaseImaginaryWeight (H x)) (U x)
+      let ratio := fun x => spectralRatio (gramCross (Z x)) (gramDet (Z x))
+      AmbientOrdinaryJetHost r j C chart σ sign x₀ ∧ g x₀ = 0 ∧ 0 < c ∧
+      ratio x₀ = quadraticSurd q ∧ OpenedScalarCorrection e (ξ x₀) (H x₀) (U x₀) (T x₀) ∧
+      ∀ᶠ x in 𝓝 x₀, finrank ℝ (mixedStressPencil j C (ξ x)).ker = 2 →
+        (∀ i, mixedStressPencil j C (ξ x) (right x i) = 0) ∧
+        (∀ i, left x i ∈ C.ker ∧ ∀ β, mixedStressCovector j (ξ x) β (left x i) = 0) ∧
+        0 < sign * mixedStressPencil j C (ξ x) (ξ x) σ ∧
+        ContDiffAt ℝ ∞ g x ∧ ContDiffAt ℝ ∞ H x ∧ (H x).transpose = H x ∧ H x * U x = T x ∧
+        (phaseImaginaryWeight (H x)).PosDef ∧ phaseCompatibilityMatrix (U x) (T x) = 0 ∧
+        (phaseRowGram (U x) (T x)).PosDef ∧
+        (∃ d : ℂ, HasDerivAt (physicalCompatibilityCurve (U x) (T x)) d 0 ∧ d ≠ 0) ∧
+        c < spectralPlus (gramCross (Z x)) (gramDet (Z x)) ∧ c < |spectralMinus (gramCross (Z x)) (gramDet (Z x))| ∧
+        ContDiffAt ℝ ∞ ratio x := by
+  obtain ⟨b,Q,g₀,H₀,q,hs⟩ := hit
+  obtain ⟨right,left,g,H,c,_,_,_,_,h⟩ :=
+    exists_ambient_phase_at_elected_rows r j metric hm C dC e hC chart σ sign x₀ b Q g₀ H₀ q hs
+  exact ⟨right,left,g₀,g,H,q,c,h⟩
 
 end CriticalEmbedding.SignedPencils.P04
 
