@@ -1,0 +1,79 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:56:37Z",
+  "commit_sha": "10e14ccc58dc31327029aea3d2e6959ae3aad12c",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+    "CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv",
+    "CriticalEmbedding.NewBatch10.Atlas.OneDimensional",
+    "CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.NewBatch10.relativeZeroIndex_properties",
+    "CriticalEmbedding.NewBatch10.relativeKernelIndex_properties",
+    "CriticalEmbedding.NewBatch10.exists_chartedSpace_of_locally_regular_zero_set",
+    "CriticalEmbedding.NewBatch10.exists_chartedSpace_regular_Icc_preimage",
+    "CriticalEmbedding.NewBatch10.finite_even_boundary_of_compact_one_manifold",
+    "CriticalEmbedding.NewBatch10.finite_even_endpoint_levels_of_compact_regular_interval",
+    "CriticalEmbedding.NewBatch10.exists_normal_homotopy_zero_set_manifold",
+    "CriticalEmbedding.NewBatch10.exists_normal_homotopy_zero_set_manifold_with_regular_time_ends"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean": {
+      "bytes": 21759,
+      "git_blob_sha": "6465db77c5c17aac5383c330167595ee957519b9"
+    },
+    "CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean": {
+      "bytes": 46581,
+      "git_blob_sha": "7ee3aef575914af4b6c4e95986034fe12735cf7c"
+    },
+    "CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean": {
+      "bytes": 269140,
+      "git_blob_sha": "dabd5195ab848441d432eebfaed347bf3e1c5717"
+    },
+    "CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean": {
+      "bytes": 76991,
+      "git_blob_sha": "c6cc304a33bb1ddea8efb9207721869e41835b39"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch10.SectionZeroDerivative CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv CriticalEmbedding.NewBatch10.Atlas.OneDimensional CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily",
+      "exit_code": 1,
+      "duration_sec": 12.55,
+      "output_bytes": 106455
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 37.42
+}
