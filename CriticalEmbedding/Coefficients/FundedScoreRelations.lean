@@ -184,6 +184,16 @@ private theorem padded_reading_sum (layout : Fin 2 → Layout (Fin (m+12)) Q T)
   simp only [combination,Matrix.submatrix_apply,Matrix.sum_apply,Matrix.smul_apply,
     Funded.covectorSquare,Matrix.of_apply]
 
+private theorem registered_reading_sum (layout : Fin 2 → Layout (Fin (m+12)) Q T)
+    (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (e : Fin v → FundingVertex L A (I₀ ⊕ Edge inc) Q T m) (w : Fin q → ℝ) :
+    rewrittenRegisteredMatrix layout en c name o e w =
+      ∑ j,w j • Funded.covectorSquare
+        (fun i : Fin v => tableFirst layout en (old c) (fallback c)
+          (ambientName o (fullEquiv o (name j))) (e i)) :=
+  padded_reading_sum layout en c o (name.trans (fullEquiv o)) e w
+
 end Independence
 
 section Retained
@@ -334,6 +344,17 @@ def rewrittenScoreFirst (pos : 0 < n)
     (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (j : Fin q) : Fin v → ℝ :=
   fun i => tableFirst layout enabled (old c) (fallback c) (ambientName o (fullEquiv o (name j))) (e i)
 
+private theorem rewrittenScore_sum (pos : 0 < n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (layout : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n))
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (w : Fin q → ℝ) :
+    rewrittenRegisteredMatrix (m := colors n) layout enabled c name o e w =
+      ∑ j,w j • Funded.covectorSquare (rewrittenScoreFirst pos e layout enabled c name o j) :=
+  registered_reading_sum (A := RetainedPlanePoint n) (L := OldLine n) (I₀ := I₀)
+    (Q := Quints n) (T := Triples n) (inc := oldIncidence pos) (m := colors n)
+    (q := q) (v := v) layout enabled c name o e w
+
 /-- The full funding graph and the pointwise short-support graph both
 see exactly the optional diagonals. Testing their true score kernel
 against the fixed-plane sparse election gives the actual relation bound
@@ -365,9 +386,7 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
   let row := fun j => Funded.covectorSquare (φ j)
   let F := combinationLinearMap row
   let idx := Fintype.equivFin (RetainedSpecialName protectedNames erased s)
-  let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-  let B := fundedSquares layout enabled (keptScale c o) reduced
-  let D := fun w => (paddedSquare f (combination B w)).submatrix e e
+  let D := rewrittenRegisteredMatrix (m := colors n) layout enabled c name o e
   let optional := fun j : OldLine n => (Funded.covectorSquare (ambientLine j)).submatrix e e
   let oldRow := fun j => (allRows (incl j)).submatrix e e
   have hold (j : Fin q) : Funded.covectorSquare (read j) = oldRow j := by
@@ -420,8 +439,7 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     rw [hrow,retained_sum]
     congr 1
     have hpad : D w = ∑ j,w j • Funded.covectorSquare (read j) :=
-      padded_reading_sum (inc := oldIncidence pos) (I₀ := I₀) (m := colors n)
-        layout enabled c o reduced e w
+      rewrittenScore_sum (I₀ := I₀) (n := n) (v := v) (q := q) pos e layout enabled c name o w
     simpa only [hold] using hpad.symm
   have hsym : (F u).IsSymm := by
     ext i j

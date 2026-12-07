@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeRegisteredSchurTuples
+import CriticalEmbedding.Coefficients.NativeRespondingGraphNormal
+import CriticalEmbedding.Coefficients.NativeElectedFrameRank
 import CriticalEmbedding.Coefficients.NativeElectedFrame
 import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
 import CriticalEmbedding.Coefficients.NativeElectedPacketRows

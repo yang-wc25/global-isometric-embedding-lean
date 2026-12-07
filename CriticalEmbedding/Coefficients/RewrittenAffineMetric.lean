@@ -386,10 +386,14 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
   have h₀ : 9 ≤ n := by have := (le_max_left _ _).trans hn; omega
   have hr := rewrittenFundedAffine_span h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k)
     name o (H₀*Y) (H₀*metric center y*H₀.transpose) (ht k center y hallowed H₀ hH) j hj
-  dsimp only [rewrittenSpanAvoidance,rewrittenRegisteredActualRows] at hr
-  dsimp only
-  rw [hY] at hr
-  exact hr
+  let segment := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n)
+    (T := Triples n) (m := colors n) o
+  let rows := fundedSquares (layout k) enabled (keptScale (c k) o) (name.trans (fullEquiv o))
+  let outside (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ) : Prop :=
+    H₀*metric center y*H₀.transpose ∉ Submodule.span ℝ
+      (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
+  have before : outside ((H₀*Y).submatrix id ord.symm) := hr
+  exact (congrArg outside hY).mp before
 
 end GlobalMaterial
 
