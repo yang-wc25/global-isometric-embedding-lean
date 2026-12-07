@@ -2336,3 +2336,90 @@ claim uniformity over a later-changing geometric family, resolve the
 full higher-grade material source, or repair another owner's imports.
 The earlier native upstream failure and OPEN main theorem/whole-build
 status remain unchanged.
+
+## MTJ1 next interface: uniform original numerical menu control
+
+The complete head in uniform_native_data_extension of the existing
+dependencies.json is frozen before proof bodies. Its single public name
+is SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data.
+The canonical twenty-three-export source is unchanged by this freeze.
+
+The actual gap is in PhysicalNormalMeanSourcePrices. withGridNormalMeans
+installs unit, loss and component count before the mesh, amplitude cap
+and feedback parameters. Its later original primitive inequality is
+differencePrice <= unit*h^(-loss*tau)*delta^((1-3*(l+1))/2).
+The exponents for l=0 and l=1 are -1 and -5/2. Changing a physical
+iteration state reconstructs the actual comparison map, shape data and
+pair.2 demand. Existence of a separate finite price for each such menu
+does not supply the preinstalled unit. This is an unpaid producer
+obligation, not a verified fatal flaw in the paper.
+
+The new consumer fixes the original finite menu sizes, a bound M0 and
+a positive projected sign margin gamma. Its numerical variable is a
+transparent finite product of complete original menu columns, their
+actual kernel-coordinate readout, mask and guard. It contains no
+already solved selected scalar, exponential weight, full mean field
+or budget. Norm at most M0 and the non-strict gamma unit-sphere
+condition define a closed bounded finite-dimensional configuration set.
+The genuine strict-signed locus is open and contains that compact set.
+
+On that locus use the existing original exponential moment inverse and
+Gram inverse to construct the scalar selection formulas. The full
+offset is their actual finite column sum; the full response is their
+actual finite rank-one sum minus the identity. A positive reserve is
+bought on the early compact set before every derivative order. Only
+the original exponential weight is uniformly positive; guard may
+vanish, so positivity of the actual selected intensity is asserted on
+the original guard-equals-one plateau.
+
+After N and its real finite slowPrice are fixed, buy raw derivatives
+of the complete two numerical fields. Every later physical raw field
+must have its original smoothness, value bound, positive-order
+bslow-weighted jet table and sign margin. The existing Mathlib
+norm_iteratedFDerivWithin_comp_le then preserves all chain-rule terms
+and gives a price N! times materialFee times slowPrice^N for v<=bslow.
+This is the material slow width, not automatically the grid-mask
+width. No differentiability of a later h-to-angular-contraction choice
+is needed merely to evaluate a previously bought parameter price.
+
+The late menu must identify every full column of each original menu,
+the readout on every full covector, the actual mask and guard, and
+the original selected label. Existing intensity_eq_in_coordinates
+permits arbitrary continuous linear kernel coordinates and pointwise
+reindexing. No smooth coordinate-change or reindexing premise is needed.
+The fixed per-label entire-menu sizes do restrict admissible menu
+patterns: a split or merge of menus is not covered by silently padding
+or replacing an existing source. Empty total label types and zero
+kernel dimension remain allowed.
+
+### Existing fixed-field contraction reuse and remaining physical inputs
+
+C70 already gives smooth complete angular columns in material variables
+(x,center,a), retaining the same original measure, density, Gaussian
+coordinate and Jacobian. First compose this actual function with
+(a,x) -> (x,sectionPoint(raw(x)),a), and only then take physical
+x derivatives. Existing spatial_slice_jet_smoothOn and compact bounds
+price an entire closed contraction interval, including zero, on a
+common open signed window. C69 supplies the original scalar selection
+formulas on that same joint parameter space. This existing route
+requires the actual same finite menu to have a signed zero-end
+neighborhood; separate signs for each positive contraction are
+insufficient. It does not identify an arbitrary changing comparison
+map with a fixed finite-dimensional material function.
+
+For the new numerical consumer, original physical producers still owe
+the fixed menu pattern, uniform full-column/read/mask/guard bound,
+strict sign margin and true weighted spatial jets. The four primitive
+families may be assembled by existing C70 and geometry tables; their
+finite dimension does not make all PhysicalIterationState values
+compact. The actual primitive envelope, higher Taylor grades and full
+source-family assembly remain separate and open.
+
+All new helpers will be private inside the same delegated canonical
+module. No C69/C70/C71 reverse import, parallel source record, new
+runtime, axiom or placeholder is authorized or planned. The original
+three agents divide compact configuration and recipes, weighted
+pullback and assembly, and exact actual-menu identities and positivity.
+The twenty-three earlier MTJ exports remain uncompiled. Complete
+six-source reads at ade8a418 still equal the earlier blocker snapshot;
+no repeat of that known failing target has been submitted.

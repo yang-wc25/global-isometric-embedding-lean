@@ -3087,7 +3087,7 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "4999b8651704e0f32020889a7ac855626fd334be",
+        "ref": "ade8a418f4448d74aa0cb740542b4cc8ddf8cd5c",
         "B_paths": [
           "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
           "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
@@ -3105,7 +3105,42 @@
         "B_complete_repair_handoff": 7491313540,
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
-        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty-two exports await one full native target and named axiom batch; later import branches can expose additional upstream failures."
+        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty-two exports await one full native target and named axiom batch; later import branches can expose additional upstream failures.",
+        "baseline": "4999b8651704e0f32020889a7ac855626fd334be",
+        "result": [
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
+            "chars": 19295,
+            "unchanged": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
+            "chars": 27930,
+            "unchanged": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+            "chars": 16440,
+            "unchanged": true
+          },
+          {
+            "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "chars": 19345,
+            "unchanged": true
+          },
+          {
+            "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
+            "chars": 11945,
+            "unchanged": true
+          },
+          {
+            "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
+            "chars": 9171,
+            "unchanged": true
+          }
+        ],
+        "method": "Fresh complete six-file reads compared literally against the previously reviewed source snapshot; no digest calculated. All six unchanged at the twenty-three-export publication.",
+        "checked_utc": "2026-12-07 20:11:57 UTC"
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -3658,6 +3693,93 @@
           "The original energy agreement with mass equal to Jacobian times Gaussian mass times actual scalar; no auxiliary density double-counting in angularMenu."
         ],
         "remains_open": "Actual C source-family construction and early uniform-family pricing remain their original owners' work; this records the exact reusable call and genuine inputs without claiming a constructed full source."
+      },
+      "uniform_native_data_extension": {
+        "status": "Exact complete public interface and DAG frozen before new proof bodies. Existing twenty-three-export source unchanged.",
+        "reuse_ref": "ade8a418f4448d74aa0cb740542b4cc8ddf8cd5c",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
+        "public_lean_interface": "theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    (count dim : I → ℕ) (label : (a : I) → Fin (count a))\n    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :\n    ∃ reserve : ℝ, 0 < reserve ∧\n      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →\n        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧\n          ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)\n            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)\n            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n            (G : SpatialGaussianFamily A I)\n            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →\n          ∀ raw : E n → (a : I) →\n              (Fin (count a) → StrongDual ℝ S) ×\n                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),\n            ContDiffOn ℝ ∞ raw D.domain →\n            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →\n            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →\n            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →\n              ∃ j : Fin (count a),\n                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n          ∀ (coordinates : (z : D.domain) → (a : I) →\n              (D.row z.1).ker ≃L[ℝ] E (dim a))\n            (enumeration : (z : D.domain) → (a : I) →\n              Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),\n            (∀ (z : D.domain) (a : I),\n              enumeration z a (label a) = (G.labels z a).2) →\n            (∀ (z : D.domain) (a : I) (j : Fin (count a)),\n              (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →\n            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →\n            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧\n            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧\n            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →\n              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →\n                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →\n                  0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2",
+        "original_paper_ranges": [
+          "2564–2573: actual slow material derivative tables",
+          "2611–2613: uniform finite correction over the comparison class",
+          "2810: fixed normalized angular density, no inverse contraction derivative loss",
+          "3036–3057: one finite menu, uniform signed margin, original exponential weights and Gram response",
+          "3238–3249: derivative orders fixed before the late amplitude threshold"
+        ],
+        "actual_gap": "withGridNormalMeans installs unit/loss before mesh and amplitude choices. Per-G compact prices cannot be substituted for that early bound when physicalMixedSite reconstructs the actual comparison and demand. The finite numerical configuration price is uniform before all later D/A/G satisfying the same actual primitive tables and same-label identities.",
+        "numerical_data": "A transparent finite product, not a new physical source record: for every original flattened label, its entire original finite menu of full StrongDual columns, the actual kernel-coordinate CLM readout, then mask and guard. No solved weight, selected scalar, offset/response field or price is an input.",
+        "dag": [
+          {
+            "id": "MTJ1.UNIFORM.CONFIG",
+            "depends": [
+              "finite full-column/read/mask/guard product",
+              "fixed M0 and positive gamma",
+              "finite_positive_span_stable"
+            ],
+            "goal": "The closed norm-bound plus non-strict unit-sphere gamma condition is compact. The actual strict-signed configuration locus is open and contains it. Each label supplies its own nonempty menu while the total label type and compact set may be empty."
+          },
+          {
+            "id": "MTJ1.UNIFORM.RECIPES",
+            "depends": [
+              "matrixExponentialMomentInverse_contDiffOn",
+              "matrixExponentialHessian_isInvertible",
+              "original finite leading formulas"
+            ],
+            "goal": "On that actual open locus, form the original exponential weights and Gram response from only the native numerical data. Prove the complete offset sum and complete response sum minus identity smooth; no C69 reverse import."
+          },
+          {
+            "id": "MTJ1.UNIFORM.RESERVE",
+            "depends": [
+              "MTJ1.UNIFORM.CONFIG",
+              "MTJ1.UNIFORM.RECIPES",
+              "compact continuous bounds"
+            ],
+            "goal": "Buy a positive reserve before every derivative order using original positive weights and actual scalar-response norms. It gives strict positivity only where the actual guard equals one."
+          },
+          {
+            "id": "MTJ1.UNIFORM.PULLBACK",
+            "depends": [
+              "exists_compact_coefficient_jet_price",
+              "Mathlib norm_iteratedFDerivWithin_comp_le",
+              "the actual positive-order weighted raw table"
+            ],
+            "goal": "For each N and slowPrice>=1, buy two complete material-derivative prices before late raw/D/A/G. Pull back through the same raw field, preserving every chain-rule term, to the uniform physical price N! times materialFee times slowPrice^N for every v<=bslow."
+          },
+          {
+            "id": "MTJ1.UNIFORM.ORIGINAL",
+            "depends": [
+              "PhysicalMeanMenu.intensity_eq_in_coordinates",
+              "G.labels and original complete menu enumeration",
+              "exact full-column/read/mask/guard identities",
+              "MTJ1.UNIFORM.PULLBACK",
+              "MTJ1.UNIFORM.RESERVE"
+            ],
+            "goal": "Identify original selected coefficients without their smoothness or price as premises. Reindex the original leading sums, transfer open-domain germs to the same zeroMeanOffset and zeroMeanResponse, and prove actual selected positivity on the same guard plateau."
+          }
+        ],
+        "roles": {
+          "reuse_bridge": "Compact numerical configuration, strict-signed open locus and exact native recipes with smoothness.",
+          "proof": "Existing weighted composition estimate, complete price purchase and public assembly.",
+          "audit": "Actual arbitrary-coordinate and menu-enumeration identities, finite mean identities and original positive-intensity consumer."
+        },
+        "quantifier_notes": [
+          "The positive reserve depends only on the early finite numerical configuration bounds and margin, before N.",
+          "Finite-order slowPrice follows N but precedes the two prices and every late D/A/G/raw/width. It may grow with N.",
+          "Only v<=bslow is needed; neither width must be at most one. bslow is the actual material slow width, distinct from the physical grid-mask width.",
+          "Full original columns are identified at every menu slot; the readout is identified on every full covector, not only the selected columns.",
+          "The fixed per-label complete-menu count plus enumeration restricts the admissible menu-size pattern. A count-changing split/merge is not silently padded or identified.",
+          "The same coordinates and enumeration need no spatial regularity: regularity belongs to the actual numerical raw field, and all original identities are pointwise.",
+          "No inner product on S, isometric kernel coordinates, nonempty total label type, chart-domain compactness, unit material data or whole-difference smoothness/budget is added."
+        ],
+        "actual_remaining_producers": [
+          "The original physical comparison class must actually supply uniform full-column/read/mask/guard zero-order bounds, a fixed finite menu-size pattern and one positive sign margin.",
+          "The original physical raw configuration must have its true finite weighted spatial jet table and smoothness; bounded values alone do not control oscillation.",
+          "Fixed-D angular contraction is already handled by existing C70/C69 and spatial_slice_jet_smoothOn after composing the actual moving center. This new theorem does not duplicate that integral source constructor.",
+          "The explicit primitive envelope of SpatialNormalMeanSources.of_physicalGrid still requires fitting these real constants and the original actual tensor/normal geometry fees to its early unit/loss; no arbitrary state compactness or free late unit is assumed.",
+          "Full higher-grade/source-family and whole-B quadrature remain with the original owners; exact main theorem and whole build remain open."
+        ],
+        "existing_reuse": "All needed base GE and Mathlib APIs are already reachable through the existing MTJ imports. No import of later C69/C70/C71 or new runtime is planned.",
+        "native_status": "No implementation or native acceptance for this newly frozen interface. Prior twenty-three exports remain pending behind unchanged known ancestor failures."
       }
     }
   ],
