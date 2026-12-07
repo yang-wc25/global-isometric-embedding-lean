@@ -5449,6 +5449,8 @@ theorem finite_even_boundary_of_compact_one_manifold
   intro B
   let C := ConnectedComponents W
   letI : LocallyConnectedSpace W := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) W
+  haveI : SecondCountableTopology (EuclideanHalfSpace 1) :=
+    inferInstanceAs (SecondCountableTopology {v : EuclideanSpace ℝ (Fin 1) // 0 ≤ v 0})
   letI : SecondCountableTopology W := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 1) W
   let U (c : C) : Opens W := ⟨ConnectedComponents.mk ⁻¹' ({c} : Set C),
     (isOpen_discrete _).preimage ConnectedComponents.continuous_coe⟩
@@ -5480,13 +5482,15 @@ theorem finite_even_boundary_of_compact_one_manifold
     have hx : x ∈ (𝓡∂ 1).boundary (U c.val) :=
       (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1) (x := x)).mpr hw
     rcases MathlibExt.Geometry.Manifold.OneDimensionalWanted.compact_connected_one_manifold_with_boundary_classification
-        (U c.val) with ⟨d⟩ | ⟨d⟩
-    · have hd : d x ∈ (𝓡 1).boundary Circle := by
+        (U c.val) with hcircle | hinterval
+    · obtain ⟨d⟩ := hcircle
+      have hd : d x ∈ (𝓡 1).boundary Circle := by
         rw [← d.image_boundary (by simp)]
         exact ⟨x, hx, rfl⟩
       rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hd
       exact False.elim hd
-    · have him : d '' ((𝓡∂ 1).boundary (U c.val)) = {⊥, ⊤} :=
+    · obtain ⟨d⟩ := hinterval
+      have him : d '' ((𝓡∂ 1).boundary (U c.val)) = {⊥, ⊤} :=
         (d.image_boundary (by simp)).trans (boundary_Icc (x := (0 : ℝ)) (y := 1))
       have hfin : (d '' ((𝓡∂ 1).boundary (U c.val))).Finite := by
         rw [him]
