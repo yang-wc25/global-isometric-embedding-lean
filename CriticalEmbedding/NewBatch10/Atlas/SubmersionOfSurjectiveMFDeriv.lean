@@ -11,6 +11,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
@@ -384,3 +385,243 @@ theorem submersionAt_of_surjective_mfderiv
   exact Manifold.IsSubmersionAt.of_surjective_mfderiv hn hfn hderiv
 
 end MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set Filter
+
+/-- Restrict a split coordinate system to one level of its first coordinate. -/
+private theorem exists_slice_fiber_chart {W F K : Type*}
+    [TopologicalSpace W] [TopologicalSpace F] [TopologicalSpace K]
+    (α : OpenPartialHomeomorph W (F × K)) (d : F) (Z : Set W)
+    (hm : ∀ w ∈ α.source, w ∈ Z ↔ (α w).1 = d)
+    (z : Z) (hz : z.1 ∈ α.source) :
+    ∃ e : OpenPartialHomeomorph Z K,
+      e.source = (Subtype.val : Z → W) ⁻¹' α.source ∧
+      e.target = (fun k : K ↦ (d, k)) ⁻¹' α.target ∧
+      (∀ w : Z, e w = (α w.1).2) ∧
+      (∀ k ∈ e.target, (e.symm k).1 = α.symm (d, k)) ∧ z ∈ e.source := by
+  classical
+  let U : Set Z := (Subtype.val : Z → W) ⁻¹' α.source
+  let V : Set K := (fun k : K ↦ (d, k)) ⁻¹' α.target
+  let q (w : Z) : K := (α w.1).2
+  have hpair (w : Z) (hw : w ∈ U) : (d, q w) = α w.1 :=
+    Prod.ext ((hm w.1 hw).mp w.2).symm rfl
+  have hq (w : Z) (hw : w ∈ U) : q w ∈ V := by
+    change (d, q w) ∈ α.target
+    rw [hpair w hw]
+    exact α.map_source hw
+  have hin (k : K) (hk : k ∈ V) : α.symm (d, k) ∈ Z := by
+    apply (hm _ (α.map_target hk)).mpr
+    rw [α.right_inv hk]
+  let vback (k : ↥V) : Z := ⟨α.symm (d, k.1), hin k.1 k.2⟩
+  let g (k : K) : Z := if h : k ∈ V then vback ⟨k, h⟩ else z
+  have hval (k : K) (hk : k ∈ V) : (g k).1 = α.symm (d, k) := by
+    simp only [g, dif_pos hk, vback]
+  have hv : Continuous vback :=
+    (α.continuousOn_symm.comp_continuous (f := fun k : ↥V ↦ (d, k.1))
+      (continuous_const.prodMk continuous_subtype_val) (fun k ↦ k.2)).subtype_mk _
+  have hg : ContinuousOn g V := by
+    apply continuousOn_iff_continuous_domRestrict.mpr
+    have he : V.domRestrict g = vback := by
+      funext k
+      change (if h : k.1 ∈ V then vback ⟨k.1, h⟩ else z) = vback k
+      rw [dif_pos k.2]
+    rw [he]
+    exact hv
+  let e : OpenPartialHomeomorph Z K := {
+    toFun := q
+    invFun := g
+    source := U
+    target := V
+    map_source' := fun {w} hw ↦ hq w hw
+    map_target' := by
+      intro k hk
+      change (g k).1 ∈ α.source
+      rw [hval k hk]
+      exact α.map_target hk
+    left_inv' := by
+      intro w hw
+      apply Subtype.ext
+      change (g (q w)).1 = w.1
+      rw [hval (q w) (hq w hw), hpair w hw, α.left_inv hw]
+    right_inv' := by
+      intro k hk
+      change (α (g k).1).2 = k
+      rw [hval k hk, α.right_inv hk]
+    open_source := α.open_source.preimage continuous_subtype_val
+    open_target := α.open_target.preimage (continuous_const.prodMk continuous_id)
+    continuousOn_toFun :=
+      (α.continuousOn.comp (continuous_subtype_val.continuousOn :
+        ContinuousOn (Subtype.val : Z → W) U) (fun {_} hw ↦ hw)).snd
+    continuousOn_invFun := hg }
+  exact ⟨e, rfl, rfl, fun _ ↦ rfl, hval, hz⟩
+
+/-- Ambient formulas for a chart and for the inclusion composed with its inverse. -/
+private structure RegularSliceChart {E H W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] [TopologicalSpace W] [ChartedSpace H W]
+    (I : ModelWithCorners ℝ E H) (Z : Set W) (K : Type*) [NormedAddCommGroup K]
+    [NormedSpace ℝ K] (z : Z) where
+  chart : OpenPartialHomeomorph Z K
+  mem_source : z ∈ chart.source
+  forward : W → K
+  backward : K → W
+  forward_eq : ∀ w : Z, chart w = forward w.1
+  backward_eq : ∀ k ∈ chart.target, (chart.symm k).1 = backward k
+  smooth_forward : ∀ w : Z, w ∈ chart.source → ContMDiffAt I 𝓘(ℝ, K) ∞ forward w.1
+  smooth_backward : ∀ k ∈ chart.target, ContMDiffAt 𝓘(ℝ, K) I ∞ backward k
+
+private theorem nonempty_regularSliceChart
+    {E F K H W : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace W] [ChartedSpace H W] [IsManifold I ∞ W]
+    (Z : Set W) (z : Z)
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ K)
+    (U : Set W) (φ : W → F) (hU : IsOpen U) (hz : z.1 ∈ U)
+    (hφ : ContMDiffOn I 𝓘(ℝ,F) ∞ φ U)
+    (honto : Function.Surjective (mvfderiv I φ z.1))
+    (hZ : ∀ w ∈ U, w ∈ Z ↔ φ w = 0) : Nonempty (RegularSliceChart I Z K z) := by
+  classical
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hnear : ∀ᶠ w in 𝓝 z.1, ContMDiffAt I 𝓘(ℝ,F) ∞ φ w :=
+    (hU.mem_nhds hz).mono fun w hw ↦ hφ.contMDiffAt (hU.mem_nhds hw)
+  have hsur : Function.Surjective (mfderiv I 𝓘(ℝ,F) φ z.1) := by
+    let e := NormedSpace.fromTangentSpace (𝕜 := ℝ) (φ z.1)
+    intro y
+    obtain ⟨v, hv⟩ := honto (e y)
+    exact ⟨v, e.injective hv⟩
+  have h := Manifold.IsSubmersionAt.of_surjective_mfderiv (by simp) hnear hsur
+  let emb : h.complement →ₗ[ℝ] E :=
+    h.equiv.symm.toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ F h.complement)
+  let _ : FiniteDimensional ℝ h.complement := FiniteDimensional.of_injective emb (by
+    intro p q hEq
+    have hpq : ((0 : F), p) = (0, q) := h.equiv.symm.injective hEq
+    exact congrArg Prod.snd hpq)
+  have hdimC := h.equiv.toLinearEquiv.finrank_eq
+  rw [Module.finrank_prod] at hdimC
+  have hCK : Module.finrank ℝ h.complement = Module.finrank ℝ K := by omega
+  have hK := h.isSubmersionAtOfComplement_complement.trans_F (ContinuousLinearEquiv.ofFinrankEq hCK)
+  let a := hK.domChart.extend I
+  let β := hK.codChart
+  let v := hK.equiv
+  let d := β 0
+  let α₀ := hK.domChart.transHomeomorph (I.toHomeomorph.trans v.toHomeomorph)
+  let α := α₀.restrOpen U hU
+  have hz₀ := (hZ z.1 hz).mp z.2
+  have hβ₀ : (0 : F) ∈ β.source := by
+    simpa only [hz₀] using hK.mem_codChart_source
+  have hm (w : W) (hw : w ∈ α.source) : w ∈ Z ↔ (α w).1 = d := by
+    have hw₁ : w ∈ hK.domChart.source := hw.1
+    have haw : w ∈ a.source := by
+      change w ∈ (hK.domChart.extend I).source
+      rw [OpenPartialHomeomorph.extend_source]
+      exact hw₁
+    have hfirst := hK.writtenInCharts (a.map_source haw)
+    change β (φ (a.symm (a w))) = (α w).1 at hfirst
+    rw [a.left_inv haw] at hfirst
+    rw [hZ w hw.2, ← hfirst]
+    exact ⟨fun hw₀ ↦ congrArg β hw₀,
+      fun he ↦ β.injOn (hK.source_subset_preimage_source hw₁) hβ₀ he⟩
+  obtain ⟨χ, hsource, htarget, hfor, hback, hcenter⟩ :=
+    exists_slice_fiber_chart α d Z hm z ⟨hK.mem_domChart_source, hz⟩
+  let fwd (w : W) := (v (a w)).2
+  let input (k : K) := v.symm (d, k)
+  let back (k : K) := a.symm (input k)
+  refine ⟨⟨χ, hcenter, fwd, back, hfor, hback, ?_, ?_⟩⟩
+  · intro w hw
+    rw [hsource] at hw
+    have ha : ContMDiffAt I 𝓘(ℝ,E) ∞ a w.1 :=
+      OpenPartialHomeomorph.contMDiffAt_extend hK.domChart_mem_maximalAtlas hw.1
+    have hv : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,K) ∞ (fun u : E ↦ (v u).2) :=
+      (contDiff_snd.comp v.contDiff).contMDiff
+    exact (hv _).comp w.1 ha
+  · intro k hk
+    rw [htarget] at hk
+    have hy : input k ∈ I '' hK.domChart.target :=
+      ⟨I.toHomeomorph.symm (input k), hk.1, I.toHomeomorph.apply_symm_apply _⟩
+    have hopen : IsOpen (I '' hK.domChart.target) := by
+      rw [← hK.domChart.extend_target' (I := I)]
+      exact hK.domChart.isOpen_extend_target
+    have hbackAt := (contMDiffOn_extend_symm hK.domChart_mem_maximalAtlas).contMDiffAt
+      (hopen.mem_nhds hy)
+    have hinput : ContMDiff 𝓘(ℝ,K) 𝓘(ℝ,E) ∞ input :=
+      (v.symm.contDiff.comp (contDiff_const.prodMk contDiff_id)).contMDiff
+    exact hbackAt.comp k (hinput k)
+
+/-- A subset locally cut out by smooth regular equations inherits a smooth atlas on its
+subspace topology. The inclusion is smooth and its derivative is injective at every point. -/
+theorem exists_chartedSpace_of_locally_regular_zero_set
+    {E F K H W : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace W] [ChartedSpace H W] [IsManifold I ∞ W]
+    (Z : Set W)
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ K)
+    (hlocal : ∀ z : ↥Z, ∃ U : Set W, ∃ φ : W → F,
+      IsOpen U ∧ (z : W) ∈ U ∧ ContMDiffOn I 𝓘(ℝ, F) ∞ φ U ∧
+      Function.Surjective (mvfderiv I φ (z : W)) ∧
+      ∀ w ∈ U, w ∈ Z ↔ φ w = 0) :
+    ∃ cs : ChartedSpace K ↥Z,
+      letI := cs
+      IsManifold 𝓘(ℝ, K) ∞ ↥Z ∧
+      ContMDiff 𝓘(ℝ, K) I ∞ (Subtype.val : ↥Z → W) ∧
+      ∀ z : ↥Z, Function.Injective (mfderiv 𝓘(ℝ, K) I (Subtype.val : ↥Z → W) z) := by
+  classical
+  have hcharts (z : Z) : Nonempty (RegularSliceChart I Z K z) := by
+    obtain ⟨U, φ, hU, hz, hφ, honto, hZ⟩ := hlocal z
+    exact nonempty_regularSliceChart Z z hdim U φ hU hz hφ honto hZ
+  let A (z : Z) := Classical.choice (hcharts z)
+  let cs : ChartedSpace K ↥Z := {
+    atlas := Set.range (fun z : Z ↦ (A z).chart)
+    chartAt := fun z ↦ (A z).chart
+    mem_chart_source := fun z ↦ (A z).mem_source
+    chart_mem_atlas := fun z ↦ ⟨z, rfl⟩ }
+  refine ⟨cs, ?_⟩
+  letI : ChartedSpace K ↥Z := cs
+  have hman : IsManifold 𝓘(ℝ,K) ∞ ↥Z := by
+    apply isManifold_of_contDiffOn
+    rintro _ _ ⟨z, rfl⟩ ⟨z', rfl⟩ k hk
+    let a := A z
+    let b := A z'
+    have ht : k ∈ a.chart.target ∧ a.chart.symm k ∈ b.chart.source := hk.1
+    have hb : ContMDiffAt I 𝓘(ℝ,K) ∞ b.forward (a.backward k) := by
+      rw [← a.backward_eq k ht.1]
+      exact b.smooth_forward _ ht.2
+    have hsm := hb.comp k (a.smooth_backward k ht.1)
+    have heq : (fun u : K ↦ b.chart (a.chart.symm u)) =ᶠ[𝓝 k] b.forward ∘ a.backward := by
+      filter_upwards [a.chart.open_target.mem_nhds ht.1] with u hu
+      exact (b.forward_eq _).trans (congrArg b.forward (a.backward_eq u hu))
+    exact ((contMDiffAt_iff_contDiffAt.mp hsm).congr_of_eventuallyEq heq).contDiffWithinAt
+  letI : IsManifold 𝓘(ℝ,K) ∞ ↥Z := hman
+  have hval : ContMDiff 𝓘(ℝ,K) I ∞ (Subtype.val : ↥Z → W) := by
+    intro z
+    let a := A z
+    have hχ : ContMDiffAt 𝓘(ℝ,K) 𝓘(ℝ,K) ∞ a.chart z :=
+      contMDiffAt_extChartAt (I := 𝓘(ℝ,K)) (x := z)
+    have hb := (a.smooth_backward (a.chart z) (a.chart.map_source a.mem_source)).comp z hχ
+    apply hb.congr_of_eventuallyEq
+    filter_upwards [a.chart.open_source.mem_nhds a.mem_source] with u hu
+    exact (congrArg (Subtype.val : ↥Z → W) (a.chart.left_inv hu)).symm.trans
+      (a.backward_eq (a.chart u) (a.chart.map_source hu))
+  refine ⟨hman, hval, ?_⟩
+  intro z
+  let a := A z
+  have heq : a.forward ∘ (Subtype.val : ↥Z → W) = (extChartAt 𝓘(ℝ,K) z : ↥Z → K) :=
+    funext fun w ↦ (a.forward_eq w).symm
+  have hinj : Function.Injective
+      (mfderiv 𝓘(ℝ,K) 𝓘(ℝ,K) (a.forward ∘ (Subtype.val : ↥Z → W)) z) := by
+    rw [heq]
+    exact (isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ,K)) (x := z)
+      (mem_extChartAt_source (I := 𝓘(ℝ,K)) z)).injective
+  have hp := (a.smooth_forward z a.mem_source).mdifferentiableAt (by simp)
+  have hv := (hval z).mdifferentiableAt (by simp)
+  rw [mfderiv_comp z hp hv] at hinj
+  intro v w hvw
+  exact hinj (congrArg (mfderiv I 𝓘(ℝ,K) a.forward z.1) hvw)
+
+end CriticalEmbedding.NewBatch10
