@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:26:32Z",
+  "commit_sha": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 2
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
+    "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean": {
+      "bytes": 14524,
+      "git_blob_sha": "88967abdbb0620becdff40d3cc28f88f9c9681e4"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+      "exit_code": 0,
+      "duration_sec": 26.66,
+      "output_bytes": 66160
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.24,
+      "output_bytes": 5388
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 52.08
+}
