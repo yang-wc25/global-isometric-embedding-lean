@@ -332,23 +332,23 @@ annihilator is below `floor (S/2)`. -/
 theorem restrictedKernelFinrank_of_growingRows {C n : ℕ}
     {V Y : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     [AddCommGroup Y] [Module ℂ Y] (A : V →ₗ[ℂ] Y)
-    (prefix : ℕ → Submodule ℂ A.range) {offset Δ omitted initial fresh : ℕ}
+    (prefixSpace : ℕ → Submodule ℂ A.range) {offset Δ omitted initial fresh : ℕ}
     (hn : 0 < n) (hdim : Module.finrank ℂ V = verticalSlotCount n + offset)
     (hΔ : Δ ≤ sqrtAllowance C n) (homit : omitted ≤ sqrtAllowance C n)
     (hnames : verticalSlotCount n ≤ initial + fresh + omitted)
-    (hseed : initial ≤ Module.finrank ℂ (prefix 0) + 16 * (Δ + 1))
-    (hstep : ∀ i < fresh, prefix i ≤ prefix (i + 1))
+    (hseed : initial ≤ Module.finrank ℂ (prefixSpace 0) + 16 * (Δ + 1))
+    (hstep : ∀ i < fresh, prefixSpace i ≤ prefixSpace (i + 1))
     (hstop : Module.finrank ℂ A.ker < ceilSqrt n / 2 ∨
-      unchangedPrefixSteps (fun i => Module.finrank ℂ (prefix i)) fresh ≤ 8 * ceilSqrt n) :
+      unchangedPrefixSteps (fun i => Module.finrank ℂ (prefixSpace i)) fresh ≤ 8 * ceilSqrt n) :
     Module.finrank ℂ A.ker ≤ offset + 64 * sqrtAllowance C n := by
   rcases hstop with hearly | hstalls
   · exact restrictedKernelFinrank_of_prefix A hn hdim hΔ homit
       (Nat.zero_le (8 * ceilSqrt n)) (Or.inl hearly)
   · apply restrictedKernelFinrank_of_prefix A hn hdim hΔ homit hstalls
     right
-    have hg := rankGrowth_add_unchanged (fun i => Module.finrank ℂ (prefix i)) fresh
+    have hg := rankGrowth_add_unchanged (fun i => Module.finrank ℂ (prefixSpace i)) fresh
       (fun i hi => Submodule.finrank_mono (hstep i hi))
-    have hend : Module.finrank ℂ (prefix fresh) ≤ Module.finrank ℂ A.range :=
+    have hend : Module.finrank ℂ (prefixSpace fresh) ≤ Module.finrank ℂ A.range :=
       Submodule.finrank_le _
     omega
 

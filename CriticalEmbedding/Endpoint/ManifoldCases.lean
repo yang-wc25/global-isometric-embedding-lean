@@ -23,6 +23,7 @@ namespace CriticalEmbedding.Endpoint
 universe u
 
 variable {n N : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IN" => 𝓘(ℝ, E N)
@@ -38,8 +39,6 @@ abbrev PrescribedMetricWitness
     GlobalEmbedding.Paper.inducedMetric (I := IM) F = fun x ↦ (g.inner x).toLinearMap₁₂
 
 section OpenMetric
-
-variable [IsManifold IM ∞ M]
 
 /-- The derivative of an open inclusion has a continuous linear inverse on
 both sides. A local inverse suffices, even for an open set that is not closed. -/
@@ -102,13 +101,13 @@ def openSubmanifoldMetric (U : Opens M)
     let e := trivializationAt (E n) (TangentSpace IM : U → Type _) x
     have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt _ _ _
     have hι : ContMDiff IM IM ∞ ι := contMDiff_subtype_val
-    have hT : ContMDiff (IM.prod 𝓘(ℝ, E n)) (IM.prod 𝓘(ℝ, E n)) ∞
+    have hT : ContMDiff ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n)) ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n)) ∞
         (tangentMap IM IM ι) := hι.contMDiff_tangentMap (by simp)
-    have hvec (v : E n) : ContMDiffAt IM (IM.prod 𝓘(ℝ, E n)) ∞
+    have hvec (v : E n) : ContMDiffAt IM ((𝓘(ℝ, E n)).prod 𝓘(ℝ, E n)) ∞
         (fun y : U ↦ TotalSpace.mk' (E n) (E := (TangentSpace IM : M → Type _))
           (ι y) (D y (e.symmL ℝ y v))) x :=
       (hT _).comp x (Phase1.contMDiffAt_inverse_frame_vector (IB := IM) e hx v)
-    have hs : ContMDiffAt IM (IM.prod 𝓘(ℝ, ℝ)) ∞
+    have hs : ContMDiffAt IM ((𝓘(ℝ, E n)).prod 𝓘(ℝ, ℝ)) ∞
         (fun y : U ↦ TotalSpace.mk' ℝ (E := fun _ : M ↦ ℝ) (ι y)
           (g.inner (ι y) (D y (e.symmL ℝ y v)) (D y (e.symmL ℝ y w)))) x :=
       ContMDiffAt.clm_bundle_apply₂ (F₁ := E n) (F₂ := E n)
@@ -171,7 +170,7 @@ end Components
 
 section SmoothAssembly
 
-variable [IsManifold IM ∞ M] [LocallyConnectedSpace M]
+variable [LocallyConnectedSpace M]
 
 private theorem smooth_componentAssembly
     (f : (c : ConnectedComponents M) → openComponent c → E N)
@@ -221,7 +220,7 @@ end SmoothAssembly
 
 section Translations
 
-variable [IsManifold IM ∞ M] [CompactSpace M] [LocallyConnectedSpace M]
+variable [CompactSpace M] [LocallyConnectedSpace M]
 
 /-- Translate each component along one coordinate of the existing Euclidean
 target. Compactness bounds the projection of the assembled image. Consecutive

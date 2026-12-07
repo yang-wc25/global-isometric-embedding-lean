@@ -54,7 +54,7 @@ theorem outgoing_history_tensor_of_comparison
     (hWerr : ContMDiff IM IV ∞ Werr) (hV : ContMDiff IM IV ∞ velocity)
     (e : OpenPartialHomeomorph M (E n)) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (D Dbar : Correction.Phase1.SymmetricTensorSection (I := IM) (M := M))
-    (hDbar : ContMDiff IM (IM.prod 𝓘(ℝ, ChartForm (E n))) ∞
+    (hDbar : ContMDiff IM ((𝓘(ℝ, E n)).prod 𝓘(ℝ, ChartForm (E n))) ∞
       (fun x ↦ TotalSpace.mk' (ChartForm (E n)) x (continuousTensorSection Dbar.val x)))
     {μ h a b ε C R A B : ℝ} (hμ : μ ≠ 0) (hh : 0 < h) (hh1 : h ≤ 1)
     (ha : 0 < a) (hb : 0 < b) (hb1 : b ≤ 1) (hwidth : a / b ≤ h ^ ε)
@@ -158,9 +158,10 @@ theorem exists_joint_transfer_entry_cap (C A : ℝ) {quota : ℝ} (hq : 0 < quot
   refine ⟨min t (b / 2), lt_min ht (by positivity), (min_le_left ..).trans_lt ht1, ?_⟩
   intro x hx hcap
   refine ⟨hmove x hx (hcap.trans (min_le_left ..)), ?_⟩
-  apply le_of_lt (hball ?_)
-  rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hx]
-  exact (hcap.trans (min_le_right ..)).trans_lt (by linarith only [hb])
+  have small : x < b := (hcap.trans (min_le_right ..)).trans_lt (by linarith only [hb])
+  have member : x ∈ Metric.ball (0 : ℝ) b := by
+    simpa only [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hx] using small
+  exact (hball member).le
 
 /-- An outgoing estimate on the updated original metric, in any one of the
 attained charts at this observation. Its chart index can depend on the
