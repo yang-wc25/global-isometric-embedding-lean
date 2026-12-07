@@ -243,7 +243,13 @@
         "high-order row/forcing prices, forcing image and joint legal Q04 producer"
       ],
       "historical_status": "canonical-original-source-awaits-Colab",
-      "phase2_mainline": "Original producer statement and mathematics retained. Fbar smoothness now uses the ordinary Euclidean scalar map composed with the same smooth pair."
+      "phase2_mainline": "Original producer statement and mathematics retained. Fbar smoothness now uses the ordinary Euclidean scalar map composed with the same smooth pair.",
+      "native_smoothness_scalar_annotation": {
+        "note": "The exact inverse spatial scalar is explicit in the original local native-smoothness proof.",
+        "motivation": "Same expression shape as the actual PI1.C const_smul type-inference error.",
+        "independent_native_failure_at_this_site": false,
+        "public_statement_changed": false
+      }
     },
     {
       "id": "T3.09.SF1.C",
@@ -758,7 +764,20 @@
       "historical_file": "SmoothedComparisonCoefficientChecks.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound",
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "Original quantified statement preserved; same actual pair and transported columns. Two local elaboration accommodations use scalar-map composition and canonical concrete CLM instances. No forcing image hypothesis is discharged by this budget theorem."
+      "phase2_mainline": "Original quantified statement preserved; same actual pair and transported columns. Two local elaboration accommodations use scalar-map composition and canonical concrete CLM instances. No forcing image hypothesis is discharged by this budget theorem.",
+      "native_smoothness_scalar_annotation": {
+        "note": "The exact inverse spatial scalar is explicit in the original local native-smoothness proof.",
+        "motivation": "Same expression shape as the actual PI1.C const_smul type-inference error.",
+        "independent_native_failure_at_this_site": false,
+        "public_statement_changed": false
+      },
+      "latest_native_execution": {
+        "request": 7478188080,
+        "infrastructure_reply": 7480167590,
+        "result": "Host git update-index timed out while recording build.log; no Lean result is present in the reply.",
+        "existing_followup_request": 7478519718,
+        "duplicate_infrastructure_retry_submitted": false
+      }
     },
     {
       "id": "T3.09.PI1",

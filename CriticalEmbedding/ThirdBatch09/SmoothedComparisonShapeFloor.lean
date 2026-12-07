@@ -94,7 +94,7 @@ theorem exists_uniform_smoothed_comparison_shape_floor
       ((hG (ob.symm z)).comp z (contMDiffAt_symm_of_mem_maximalAtlas hq (htarget hz))).contDiffAt
     change ContDiffWithinAt ℝ ∞ (fun t => (s : ℝ)⁻¹ •
       ((G ∘ (ob.symm : X → M)) t - G (d.symm c))) O z
-    exact ((hchart.sub contDiffAt_const).const_smul _).contDiffWithinAt
+    exact ((hchart.sub contDiffAt_const).const_smul ((s : ℝ)⁻¹)).contDiffWithinAt
   have hf : ContDiffOn ℝ ∞ f O := nativeSmooth F hF
   have hfbar : ContDiffOn ℝ ∞ fbar O := nativeSmooth Fbar
     (hF.add ((show ContDiff ℝ ∞ (fun z : Y => ((s : ℝ) * μ) • z) from
@@ -295,7 +295,7 @@ theorem exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound
     have hrep : ContDiffAt ℝ ∞ (G ∘ (ob.symm : X → M)) y :=
       ((hG (ob.symm y)).comp y (contMDiffAt_symm_of_mem_maximalAtlas hob (hsub hy))).contDiffAt
     change ContDiffWithinAt ℝ ∞ (fun z => (s : ℝ)⁻¹ • ((G ∘ (ob.symm : X → M)) z - G (d.symm c))) O y
-    exact ((hrep.sub contDiffAt_const).const_smul _).contDiffWithinAt
+    exact ((hrep.sub contDiffAt_const).const_smul ((s : ℝ)⁻¹)).contDiffWithinAt
   have hf : ContDiffOn ℝ ∞ f O := nativeSmooth F hF
   have hfbar : ContDiffOn ℝ ∞ fbar O := nativeSmooth Fbar
     (hF.add ((show ContDiff ℝ ∞ (fun z : Y => ((s : ℝ) * μ) • z) from
