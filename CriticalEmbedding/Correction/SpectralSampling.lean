@@ -1,3 +1,4 @@
+import CriticalEmbedding.NewBatch07.Sublevel.DirectionCoordinates
 import CriticalEmbedding.NewBatch06.FixedMaterialDivisorReserve
 import CriticalEmbedding.ThirdBatch08.DiophantineBadSet
 import CriticalEmbedding.ThirdBatch10.BufferedSubmersion
@@ -366,4 +367,341 @@ theorem exists_fixedMaterial_physical_sampling_window
     exact ⟨(neg_nonpos.mpr (Nat.cast_nonneg Ncap)).trans hpositive.le, (hupper.trans hcap).le⟩
   exact hwindow.2.2 hdom ((Measure.absolutelyContinuous_of_le_smul hdom).ae_le hrangeν)
 
+/-- One regularity neighborhood controls the full translated and contracted
+source for every parameter, center and positive scale in the stated ranges. -/
+private theorem local_haar_sampling_buffer
+    {P : Type*} {E : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (R : P × E → ℝ) (p₀ : P) (x₀ d : E) {U : Set (P × E)}
+    (hU : IsOpen U) (hbase : (p₀, x₀) ∈ U)
+    (hreg : ContDiffAt ℝ 1 R (p₀, x₀))
+    (hdir : 0 < fderiv ℝ R (p₀, x₀) (0, d)) (L : ℝ) (hL : 0 ≤ L) :
+    ∃ (Op : Set P) (W : Set E) (a₀ c : ℝ) (N : ℕ),
+      IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ x₀ ∈ W ∧ 0 < a₀ ∧ 0 < c ∧
+      ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ v : E, ‖v‖ ≤ L →
+        (p, b + a • v) ∈ U ∧ ContDiffAt ℝ 1 R (p, b + a • v) ∧
+        c ≤ fderiv ℝ R (p, b + a • v) (0, d) ∧ |R (p, b + a • v)| ≤ (N : ℝ) := by
+  let slope := fun z : P × E => fderiv ℝ R z (0, d)
+  let c := slope (p₀, x₀) / 2
+  have hcs : c < slope (p₀, x₀) := half_lt_self hdir
+  have hslope : ContinuousAt slope (p₀, x₀) :=
+    (hreg.continuousAt_fderiv one_ne_zero).clm_apply continuousAt_const
+  obtain ⟨N, hN⟩ := exists_nat_gt |R (p₀, x₀)|
+  let good : Set (P × E) := {z | z ∈ U ∧ ContDiffAt ℝ 1 R z ∧
+    c ≤ slope z ∧ |R z| ≤ (N : ℝ)}
+  have hnear : good ∈ 𝓝 (p₀, x₀) := by
+    filter_upwards [hU.mem_nhds hbase, hreg.eventually (Ne.symm (ne_of_beq_false rfl)),
+      hslope.tendsto.eventually_const_lt hcs, hreg.continuousAt.abs.tendsto.eventually_lt_const hN]
+      with z hzU hzreg hzs hzR
+    exact ⟨hzU, hzreg, hzs.le, hzR.le⟩
+  obtain ⟨η, hη, hball⟩ := Metric.mem_nhds_iff.mp hnear
+  have hquarter : 0 < η / 4 := by linarith only [hη]
+  have hden : 0 < L + 1 := by linarith only [hL]
+  refine ⟨Metric.ball p₀ (η / 4), Metric.ball x₀ (η / 4), (η / 4) / (L + 1), c, N,
+    Metric.isOpen_ball, Metric.mem_ball_self hquarter, Metric.isOpen_ball,
+    Metric.mem_ball_self hquarter, div_pos hquarter hden, half_pos hdir, ?_⟩
+  intro p hp b hb a ha haa v hv
+  have hfstep : ‖a • v‖ ≤ η / 4 := calc
+    ‖a • v‖ = a * ‖v‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos ha]
+    _ ≤ a * (L + 1) := mul_le_mul_of_nonneg_left (by linarith only [hv]) ha.le
+    _ ≤ η / 4 := (le_div_iff₀ hden).mp haa
+  have hshift : dist (b + a • v) b = ‖a • v‖ := by
+    have hsub : b + a • v - b = a • v := by abel
+    rw [dist_eq_norm, hsub]
+  have hxb : dist (b + a • v) x₀ < η := by
+    have ht := dist_triangle (b + a • v) b x₀
+    rw [hshift] at ht
+    linarith only [ht, hfstep, Metric.mem_ball.mp hb, hη]
+  have hin : (p, b + a • v) ∈ Metric.ball (p₀, x₀) η := by
+    apply Metric.mem_ball.mpr
+    change max (dist p p₀) (dist (b + a • v) x₀) < η
+    exact max_lt (by linarith only [Metric.mem_ball.mp hp, hη]) hxb
+  exact hball hin
+
+open scoped NNReal in
+/-- A finite transverse box and its Haar factor fix the numerator of the
+sampling bound before the scale and density are chosen. -/
+private theorem local_haar_sampling_finite_price (κ : ℝ≥0) (V : ℝ≥0∞)
+    (hV : V ≠ ∞) (c : ℝ) (hc : 0 < c) :
+    ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → ∀ D : ℝ≥0,
+      ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) * (V * (ENNReal.ofReal (a * c))⁻¹) ≤
+        (D : ℝ≥0∞) * ENNReal.ofReal (C / a) := by
+  let K := (κ : ℝ) * V.toReal / c
+  have hK : 0 ≤ K := div_nonneg (mul_nonneg κ.coe_nonneg ENNReal.toReal_nonneg) hc.le
+  refine ⟨1 + K, add_pos_of_pos_of_nonneg zero_lt_one hK, ?_⟩
+  intro a ha D
+  have hscale : K / a = (κ : ℝ) * (V.toReal * (a * c)⁻¹) := by
+    simp only [K, div_eq_mul_inv, mul_inv_rev]
+    ring
+  have heq : ENNReal.ofReal (K / a) = (κ : ℝ≥0∞) * (V * (ENNReal.ofReal (a * c))⁻¹) := by
+    rw [hscale, ENNReal.ofReal_mul κ.coe_nonneg, ENNReal.ofReal_mul ENNReal.toReal_nonneg,
+      ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_toReal hV, ENNReal.ofReal_inv_of_pos (mul_pos ha hc)]
+  calc
+    ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) * (V * (ENNReal.ofReal (a * c))⁻¹) =
+        (D : ℝ≥0∞) * ENNReal.ofReal (K / a) := by rw [heq, mul_assoc]
+    _ ≤ _ := mul_le_mul_right (ENNReal.ofReal_le_ofReal
+      (div_le_div_of_nonneg_right (by linarith : K ≤ 1 + K) ha.le)) _
+
+open scoped NNReal in
+private theorem local_haar_sampling_source
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    (m : Measure E) [m.IsAddHaarMeasure] {d : E} (hd : d ≠ 0)
+    {K₀ : Set E} (hK₀ : IsCompact K₀) :
+    ∃ (Y : Submodule ℝ E) (e : E ≃L[ℝ] (Y × ℝ)) (κ : ℝ≥0) (T : ℝ),
+      0 < κ ∧ 1 ≤ T ∧
+      (∀ (y : Y) (t : ℝ), e.symm (y, t) = (y : E) + t • d) ∧
+      MapsTo e K₀ (Metric.closedBall (0 : Y) T ×ˢ Icc (-T) T) ∧
+      ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
+      ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ => (D : ℝ≥0∞)) →
+        ((m.restrict K).withDensity w).map e ≤
+          ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) •
+            (((Measure.addHaar : Measure Y).prod volume).restrict
+              (Metric.closedBall (0 : Y) T ×ˢ Icc (-T) T)) := by
+  obtain ⟨Y, e, _, hline⟩ :=
+    CriticalEmbedding.NewBatch07.Sublevel.exists_direction_coordinates hd
+  let ν : Measure Y := Measure.addHaar
+  obtain ⟨κ, hκ, hfactor⟩ :=
+    CriticalEmbedding.NewBatch07.Sublevel.exists_coordinate_measure_factor m (ν.prod volume) e
+  obtain ⟨T, hT, hcover⟩ :=
+    (hK₀.image e.continuous).isBounded.subset_closedBall_lt 1 (0 : Y × ℝ)
+  let box := Metric.closedBall (0 : Y) T ×ˢ Icc (-T) T
+  have hbox : MapsTo e K₀ box := by
+    intro v hv
+    have hv' : ‖e v‖ ≤ T := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using hcover (mem_image_of_mem e hv)
+    have hy := (norm_fst_le (e v)).trans hv'
+    have ht : |(e v).2| ≤ T := (norm_snd_le (e v)).trans hv'
+    exact ⟨by simpa only [Metric.mem_closedBall, dist_zero_right] using hy, abs_le.mp ht⟩
+  refine ⟨Y, e, κ, T, hκ, hT.le, hline, hbox, ?_⟩
+  intro K hK hKK₀ w D hw
+  have hsource : (m.restrict K).withDensity w ≤ (D : ℝ≥0∞) • m.restrict K := by
+    simpa only [withDensity_const] using withDensity_mono hw
+  apply Measure.le_iff.2
+  intro S hS
+  change ((m.restrict K).withDensity w).map e S ≤
+    (((D : ℝ≥0∞) * (κ : ℝ≥0∞)) • ((ν.prod volume).restrict box)) S
+  rw [Measure.map_apply e.continuous.measurable hS]
+  calc
+    (m.restrict K).withDensity w (e ⁻¹' S) ≤
+        ((D : ℝ≥0∞) • m.restrict K) (e ⁻¹' S) := hsource _
+    _ = (D : ℝ≥0∞) * m ((e ⁻¹' S) ∩ K) := by
+      rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply' hK]
+    _ ≤ (D : ℝ≥0∞) * m (e ⁻¹' (S ∩ box)) := by
+      exact mul_le_mul_right (measure_mono (fun v hv => ⟨hv.1, hbox (hKK₀ hv.2)⟩)) _
+    _ = _ := by
+      rw [hfactor (S ∩ box), Measure.smul_apply, smul_eq_mul,
+        Measure.restrict_apply hS, mul_assoc]
+
+/-- The scalar law and the Diophantine event of the actual draw on the original
+angle space. The coordinate change is made only to apply the affine slice estimate. -/
+private theorem local_haar_sampling_event
+    {P : Type*} {E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    (R : P × E → ℝ) (p : P) (b d : E) (Y : Submodule ℝ E) (e : E ≃L[ℝ] (Y × ℝ))
+    (hline : ∀ (y : Y) (t : ℝ), e.symm (y, t) = (y : E) + t • d)
+    (ν : Measure Y) {B : Set Y} (hB : MeasurableSet B) (T : ℝ)
+    {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (N : ℕ)
+    (hbox : ∀ y ∈ B, ∀ t ∈ Icc (-T) T,
+      let u := (p, b + a • e.symm (y, t))
+      ContDiffAt ℝ 1 R u ∧ c ≤ fderiv ℝ R u (0, d) ∧ |R u| ≤ (N : ℝ))
+    (Q : Measure E) (Dκ : ℝ≥0∞)
+    (hdom : Q.map e ≤ Dκ • ((ν.prod volume).restrict (B ×ˢ Icc (-T) T)))
+    {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) :
+    let Φ := fun θ : E => R (p, b + a • θ)
+    let price := Dκ * (ν B * (ENNReal.ofReal (a * c))⁻¹)
+    AEMeasurable Φ Q ∧ Q.map Φ ≤ price • volume ∧
+      Q {θ | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ, |(j : ℝ) * Φ θ - (i : ℝ)| < ε / (j : ℝ) ^ 2} ≤
+        price * ENNReal.ofReal (4 * (2 * (N : ℝ) + 3) * ε) := by
+  intro Φ price
+  let σ := (ν.prod volume).restrict (B ×ˢ Icc (-T) T)
+  let C := ν B * (ENNReal.ofReal (a * c))⁻¹
+  let param (y : Y) : E := a • (y : E)
+  let pointMap (q : E × ℝ) : P × E := (p, b + q.1) + q.2 • ((0 : P), d)
+  let r := R ∘ pointMap
+  let Ψ := fun z : Y × ℝ => r (param z.1, (0 : ℝ) + a * z.2)
+  have hparam : Measurable param :=
+    (continuous_const.smul continuous_subtype_val).measurable
+  have hlift : ContDiff ℝ 1 pointMap :=
+    (contDiff_const.prodMk (contDiff_const.add contDiff_fst)).add
+      (contDiff_snd.smul contDiff_const)
+  have hpoint (y : Y) (t : ℝ) : pointMap (param y, (0 : ℝ) + a * t) =
+      (p, b + a • e.symm (y, t)) := by
+    rw [hline]
+    apply Prod.ext
+    · change p + (0 + a * t) • (0 : P) = p
+      simp
+    · change b + a • (y : E) + (0 + a * t) • d = b + a • ((y : E) + t • d)
+      simp only [zero_add, smul_add, smul_smul, add_assoc]
+  have hreg (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc (-T) T) :
+      ContDiffAt ℝ 1 R (pointMap (param y, 0 + a * t)) := by
+    rw [hpoint]
+    exact (hbox y hy t ht).1
+  have hslope (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc (-T) T) :
+      c ≤ |deriv (fun s : ℝ => r (param y, s)) (0 + a * t)| := by
+    have hpath : HasDerivAt (fun s : ℝ => pointMap (param y, s)) ((0 : P), d) (0 + a * t) := by
+      simpa only [pointMap, one_smul] using
+        (((hasDerivAt_id' (0 + a * t)).smul_const ((0 : P), d)).const_add (p, b + param y))
+    have hder : HasDerivAt (fun s : ℝ => r (param y, s))
+        (fderiv ℝ R (pointMap (param y, 0 + a * t)) (0, d)) (0 + a * t) :=
+      ((hreg y hy t ht).differentiableAt_one.hasFDerivAt).comp_hasDerivAt _ hpath
+    rw [hder.deriv, hpoint]
+    exact (hbox y hy t ht).2.1.trans (le_abs_self _)
+  have hwindow : AEMeasurable Ψ σ ∧ σ.map Ψ ≤ C • volume :=
+    map_restrict_prod_Icc_le_of_affine_abs_deriv_ge (lo := -T) (hi := T)
+      ν hB ha hc param (fun _ => 0) hparam measurable_const r
+      (fun y hy t ht => (hreg y hy t ht).comp _ hlift.contDiffAt) hslope
+  have he : Measurable (e : E → Y × ℝ) :=
+    (continuous_fst.comp e.continuous).measurable.prodMk
+      (continuous_snd.comp e.continuous).measurable
+  have heq (z : Y × ℝ) : Ψ z = R (p, b + a • e.symm z) :=
+    congrArg R (hpoint z.1 z.2)
+  have hback : Ψ ∘ e = Φ := by
+    funext θ
+    change Ψ (e θ) = R (p, b + a • θ)
+    rw [heq, e.symm_apply_apply]
+  have hΨ : AEMeasurable Ψ (Q.map e) :=
+    hwindow.1.mono_ac (Measure.absolutelyContinuous_of_le_smul hdom)
+  have hΦ : AEMeasurable Φ Q := by
+    rw [← hback]
+    exact hΨ.comp_measurable he
+  have hmap : (Q.map e).map Ψ = Q.map Φ := by
+    rw [hΨ.map_map_of_aemeasurable he.aemeasurable, hback]
+  have hdens : Q.map Φ ≤ price • volume := by
+    rw [← hmap]
+    apply Measure.le_iff.2
+    intro s hs
+    calc
+      (Q.map e).map Ψ s = Q.map e (Ψ ⁻¹' s) := Measure.map_apply_of_aemeasurable hΨ hs
+      _ ≤ (Dκ • σ) (Ψ ⁻¹' s) := hdom _
+      _ = Dκ * σ.map Ψ s := by rw [Measure.smul_apply, smul_eq_mul, Measure.map_apply_of_aemeasurable hwindow.1 hs]
+      _ ≤ Dκ * (C • (volume : Measure ℝ)) s := mul_le_mul_right (hwindow.2 s) Dκ
+      _ = (price • (volume : Measure ℝ)) s := by
+        simp only [Measure.smul_apply, smul_eq_mul, price, C, mul_assoc]
+  refine ⟨hΦ, hdens, ?_⟩
+  have hboxσ : ∀ᵐ z ∂σ, z ∈ B ×ˢ Icc (-T) T := ae_restrict_mem (hB.prod measurableSet_Icc)
+  have hrangeσ : ∀ᵐ z ∂σ, Ψ z ∈ Icc (-(N : ℝ)) (N : ℝ) := by
+    filter_upwards [hboxσ] with z hz
+    rw [heq]
+    exact abs_le.mp (hbox z.1 hz.1 z.2 hz.2).2.2
+  have hrangeQ : ∀ᵐ θ ∂Q, Φ θ ∈ Icc (-(N : ℝ)) (N : ℝ) := by
+    rw [← hback]
+    exact ae_of_ae_map he.aemeasurable ((Measure.absolutelyContinuous_of_le_smul hdom).ae_le hrangeσ)
+  let bad := CriticalEmbedding.ThirdBatch08.boundedRatioBadSet N ε
+  let failure := {θ : E | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ,
+    |(j : ℝ) * Φ θ - (i : ℝ)| < ε / (j : ℝ) ^ 2}
+  have hevent : failure =ᵐ[Q] Φ ⁻¹' bad := by
+    filter_upwards [hrangeQ] with θ hθ
+    exact propext ⟨fun h => ⟨hθ, h⟩, fun h => h.2⟩
+  calc
+    Q failure = Q (Φ ⁻¹' bad) := measure_congr hevent
+    _ = Q.map Φ bad := (Measure.map_apply_of_aemeasurable hΦ
+      (CriticalEmbedding.ThirdBatch08.measurableSet_boundedRatioBadSet N ε)).symm
+    _ ≤ (price • (volume : Measure ℝ)) bad := hdens bad
+    _ = price * volume bad := by rw [Measure.smul_apply, smul_eq_mul]
+    _ ≤ _ := mul_le_mul_right
+      (CriticalEmbedding.ThirdBatch08.volume_boundedRatioBadSet_le N hε₀ hε₁) price
+
+open scoped NNReal in
+/-- A joint regularity germ and a genuine nonzero raw direction give a common
+sampling window for the original Haar source. The compact source is fixed before
+the material, center, scale, measurable subsource and density are chosen. -/
+theorem exists_local_haar_sampling_window
+    {P : Type*} {E : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    (m : Measure E) [m.IsAddHaarMeasure]
+    (R : P × E → ℝ) (p₀ : P) (x₀ d : E) {U : Set (P × E)}
+    (hU : IsOpen U) (hbase : (p₀, x₀) ∈ U)
+    (hreg : ContDiffAt ℝ 1 R (p₀, x₀))
+    (hdir : 0 < fderiv ℝ R (p₀, x₀) (0, d))
+    {K₀ : Set E} (hK₀ : IsCompact K₀) :
+    ∃ (Op : Set P) (W : Set E) (a₀ C : ℝ) (N : ℕ),
+      IsOpen Op ∧ p₀ ∈ Op ∧ IsOpen W ∧ x₀ ∈ W ∧ 0 < a₀ ∧ 0 < C ∧
+      ∀ p ∈ Op, ∀ b ∈ W, ∀ a : ℝ, 0 < a → a ≤ a₀ →
+        MapsTo (fun v : E => (p, b + a • v)) K₀ U ∧
+        ∀ K : Set E, MeasurableSet K → K ⊆ K₀ →
+        ∀ (w : E → ℝ≥0∞) (D : ℝ≥0), (w ≤ᵐ[m.restrict K] fun _ => (D : ℝ≥0∞)) →
+          let Q := (m.restrict K).withDensity w
+          let Φ := fun v : E => R (p, b + a • v)
+          AEMeasurable Φ Q ∧
+            Q.map Φ ≤ ((D : ℝ≥0∞) * ENNReal.ofReal (C / a)) • volume ∧
+            ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
+              Q {v | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ,
+                |(j : ℝ) * Φ v - (i : ℝ)| < ε / (j : ℝ) ^ 2} ≤
+                (D : ℝ≥0∞) * ENNReal.ofReal (C / a) *
+                  ENNReal.ofReal (4 * (2 * (N : ℝ) + 3) * ε) := by
+  have hd : d ≠ 0 := by
+    intro hd
+    simpa [hd] using hdir
+  obtain ⟨Y, e, κ, T, hκ, hT, hline, hcover, hdom⟩ :=
+    local_haar_sampling_source m hd hK₀
+  let ν : Measure Y := Measure.addHaar
+  let B : Set Y := Metric.closedBall (0 : Y) T
+  let L := T * (1 + ‖d‖)
+  have hT₀ : 0 ≤ T := zero_le_one.trans hT
+  have hL : 0 ≤ L := mul_nonneg hT₀ (by positivity)
+  have hnorm (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc (-T) T) :
+      ‖e.symm (y, t)‖ ≤ L := by
+    have hy' : ‖(y : E)‖ ≤ T := by
+      simpa only [B, Metric.mem_closedBall, dist_zero_right] using hy
+    have ht' : |t| ≤ T := abs_le.mpr ht
+    rw [hline]
+    calc
+      ‖(y : E) + t • d‖ ≤ ‖(y : E)‖ + |t| * ‖d‖ := by
+        simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le (y : E) (t • d)
+      _ ≤ T + T * ‖d‖ := add_le_add hy' (mul_le_mul_of_nonneg_right ht' (norm_nonneg d))
+      _ = L := by dsimp only [L]; ring
+  obtain ⟨Op, W, a₀, c, N, hOp, hp₀, hW, hx₀, ha₀, hc, hbuffer⟩ :=
+    local_haar_sampling_buffer R p₀ x₀ d hU hbase hreg hdir L hL
+  have hV : ν B < ∞ := by
+    exact (isCompact_closedBall (0 : Y) T).measure_lt_top
+  obtain ⟨C, hC, hprice⟩ := local_haar_sampling_finite_price κ (ν B) hV.ne c hc
+  refine ⟨Op, W, a₀, C, N, hOp, hp₀, hW, hx₀, ha₀, hC, ?_⟩
+  intro p hp b hb a ha haa
+  have hbox (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc (-T) T) :
+      ContDiffAt ℝ 1 R (p, b + a • e.symm (y, t)) ∧
+        c ≤ fderiv ℝ R (p, b + a • e.symm (y, t)) (0, d) ∧
+        |R (p, b + a • e.symm (y, t))| ≤ (N : ℝ) :=
+    (hbuffer p hp b hb a ha haa (e.symm (y, t)) (hnorm y hy t ht)).2
+  refine ⟨?_, ?_⟩
+  · intro v hv
+    have hvbox := hcover hv
+    have hvnorm : ‖v‖ ≤ L := by
+      have h := hnorm (e v).1 hvbox.1 (e v).2 hvbox.2
+      change ‖e.symm (e v)‖ ≤ L at h
+      simpa only [e.symm_apply_apply] using h
+    exact (hbuffer p hp b hb a ha haa v hvnorm).1
+  · intro K hK hKK₀ w D hw Q Φ
+    have hlaw := hdom K hK hKK₀ w D hw
+    have hzero := local_haar_sampling_event R p b d Y e hline ν
+      (B := B) measurableSet_closedBall T ha hc N hbox Q
+      ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) hlaw (ε := 0) le_rfl zero_le_one
+    have hcost := hprice a ha D
+    refine ⟨hzero.1, ?_, ?_⟩
+    · apply Measure.le_iff.2
+      intro A hA
+      calc
+        Q.map Φ A ≤
+            ((((D : ℝ≥0∞) * (κ : ℝ≥0∞)) *
+              (ν B * (ENNReal.ofReal (a * c))⁻¹)) • (volume : Measure ℝ)) A :=
+          hzero.2.1 A
+        _ = (((D : ℝ≥0∞) * (κ : ℝ≥0∞)) *
+              (ν B * (ENNReal.ofReal (a * c))⁻¹)) * volume A := by
+          rw [Measure.smul_apply, smul_eq_mul]
+        _ ≤ ((D : ℝ≥0∞) * ENNReal.ofReal (C / a)) * volume A := by
+          simpa only [mul_comm] using mul_le_mul_right hcost (volume A)
+        _ = (((D : ℝ≥0∞) * ENNReal.ofReal (C / a)) • (volume : Measure ℝ)) A := by
+          rw [Measure.smul_apply, smul_eq_mul]
+    · intro ε hε₀ hε₁
+      have hevent := local_haar_sampling_event R p b d Y e hline ν
+        (B := B) measurableSet_closedBall T ha hc N hbox Q
+        ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) hlaw hε₀ hε₁
+      exact hevent.2.2.trans (by
+        simpa only [mul_comm] using mul_le_mul_right hcost
+          (ENNReal.ofReal (4 * (2 * (N : ℝ) + 3) * ε)))
+
 end CriticalEmbedding.Correction.SpectralSampling
+
