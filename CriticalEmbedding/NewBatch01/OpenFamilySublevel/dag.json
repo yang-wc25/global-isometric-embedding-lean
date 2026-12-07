@@ -621,5 +621,31 @@
     "new_claims": 0,
     "new_native_acceptances": 0,
     "Theorem1": "OPEN"
+  },
+  "moving_ratio_center_application_checkpoint": {
+    "status": "REVIEWED_APPLICATION_AND_REUSE_HANDOFF_ONLY",
+    "mathematical_handoff": "MovingRatioCenterHandoff.md",
+    "existing_arithmetic_reuse": "MovingRatioCenterReuse.md",
+    "evidence": "Logs/moving-ratio-center-01/evidence.json",
+    "mathematical_scope": "For each finite depth, retain the same physical ratio branch, angular guard and fixed Haar measure after an explicit material restriction. The required branch identity, common Lipschitz/eigenvalue floors, actual record membership and joint sampling law remain owner inputs.",
+    "new_B01_claims": 0,
+    "new_public_names": 0,
+    "new_Lean_sources": 0,
+    "new_native_acceptance": 0,
+    "helper_actual": {
+      "label": "restored-helper-01",
+      "actual_utc": "2026-12-06T23:54:17Z",
+      "wrapper_exit": 72,
+      "lean_commands": 0,
+      "label_consumed": true,
+      "automatic_retry": false,
+      "coordination_comment": 7467546464
+    },
+    "historical_original_session": {
+      "id": 43228,
+      "terminal": "UNKNOWN"
+    },
+    "original_26_nodes_unchanged": true,
+    "Theorem1": "OPEN"
   }
 }

@@ -1,0 +1,55 @@
+{
+  "schema": "B01_MOVING_RATIO_HANDOFF_MANIFEST_V1",
+  "prepared_utc": "2026-12-07T00:09:14.672974+00:00",
+  "source_snapshot": "dbc9e07595ec15adac5900fee0d6786b0c3684bb",
+  "scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "kind": "Application/reuse documentation plus original observed no-workload records; no Lean source or new gate",
+  "new_native_commands_in_event": 0,
+  "original43228_terminal": "UNKNOWN",
+  "Theorem1": "OPEN",
+  "files": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 22159,
+      "git_blob": "e01517fed010dd4240fb6342fe65cb53c3e4c5c9",
+      "sha256": "71e81c6daa79b86976bf746e9a4c6d1c73cf6129c6983cffadeea83fd40f7a1e"
+    },
+    {
+      "path": "Logs/moving-ratio-center-01/README.md",
+      "bytes": 4462,
+      "git_blob": "d07d8df16859964f5bc5b19650097cf6d004a196",
+      "sha256": "acecaf462e098788ce8b9ae812774fb80cbc214b192841bf570f5a132f813a5b"
+    },
+    {
+      "path": "Logs/moving-ratio-center-01/evidence.json",
+      "bytes": 45365,
+      "git_blob": "9e4b39783ca4b53193f359d9d0123f93630814e6",
+      "sha256": "539811b970b77b74ed45a53134ead1680e858690ec6e8062949b4afa315fbaa7"
+    },
+    {
+      "path": "Logs/moving-ratio-center-01/reuse-independent-review.json",
+      "bytes": 4332,
+      "git_blob": "6b5f130f445f654a72ac6b3ee6a0cd8f4979d202",
+      "sha256": "df0a11970212e9a3871b9c35bd7f4663ce17e42e59147f2f703360134a3ee2b5"
+    },
+    {
+      "path": "MovingRatioCenterHandoff.md",
+      "bytes": 5099,
+      "git_blob": "10916df5b0afa99d766e1b690b08e3e5848fb8c8",
+      "sha256": "270696a75eeee244830d984103a6b6a6f0aac651deb69fc94c1f44194d0e4b81"
+    },
+    {
+      "path": "MovingRatioCenterReuse.md",
+      "bytes": 5072,
+      "git_blob": "7ee891a1312827c7d93c3ee4725c7f28da59d556",
+      "sha256": "3420aae8ac6600312c834ec3a2d611c01bb5cdb8cd97fb64b609d94720295878"
+    },
+    {
+      "path": "dag.json",
+      "bytes": 31244,
+      "git_blob": "5b67e4d97efe522a8c8dc3edf08b08ee7baf2057",
+      "sha256": "a5c2068bba50469b4496e7d988879b973cc302f65a23d3ed8fbc4d56ae37162f"
+    }
+  ],
+  "manifest_self_excluded": true
+}

@@ -1,0 +1,72 @@
+{
+  "decision": "PASS_STATIC_EXISTING_ARITHMETIC_INTERFACE_REUSE",
+  "audit_utc": "2026-12-07T00:07:10.579Z",
+  "remote_sources_actually_read_complete": {
+    "B06 QuadraticDiophantine": {
+      "bytes": 3681,
+      "git": "b2bf855823bc4ebbbc11b6f95f507e62faa47378",
+      "sha256": "12a3d667b63f70eb2b448f7bb3d90d7ca2afe6ca55b7ca5f16a16ab1f28b3fb1"
+    },
+    "Correction Phase1 AlgebraChecks": {
+      "bytes": 3126,
+      "git": "8133d106ce8082dc4baf8ecd696983fc1487371c",
+      "sha256": "3293396784382196b9bf2be067d0b1bd9ed329f460dba0592b1352e47d74ad4c"
+    },
+    "B06 physical shifted divisor reserve": {
+      "bytes": 6941,
+      "git": "31ba501d3b7f47f601b3cc26c7ee5cb523daba9d",
+      "sha256": "9a68d58e1c038258f4b26cccae1ce73ebde05171cc337c69a8308e50f942f20c"
+    },
+    "ThirdBatch10 handoff Markdown": {
+      "bytes": 4099,
+      "git": "c36532afff07b87f78e632b0524cc1c89b601d48",
+      "sha256": "afbf076ef5cf7cad5d22f262f17e11edbca5a884f418599dac42cd491f16d059"
+    },
+    "Mathlib Liouville Basic at 56a005": {
+      "bytes": 11973,
+      "git": "c9088304e77e334d43a446dc801631cae01cf6a5",
+      "sha256": "cb1af87442455252852746c702b66b36ee45abc4987f45aee48069f9f68eb867"
+    },
+    "B06 QuadraticRatioBracket at 7170a6bf": {
+      "bytes": 9413,
+      "git": "cbf5823163e987b9ec3fc940c276271f23bfb845",
+      "sha256": "75e20907afbc5a52ea511f3fa47e18a4528c907889ed5fe9c1e527a24935babc"
+    },
+    "Issue 1 comment 7444933381": {
+      "bytes": 2603,
+      "git": "16ebc3a784e7f9380ad01a71584426e805f31707",
+      "sha256": "5349755ee9a82bcb5b546e627f0ec82bca78ac081421af41b46335e84f03e5d6"
+    },
+    "Issue 1 comment 7444999451": {
+      "bytes": 1798,
+      "git": "8285b3a174c6fc1480ccf9c6f69f551002014050",
+      "sha256": "0251e1f1768f1ffc857a624eedf1699058719a5795ce81e696316bfaf5f569d9"
+    },
+    "Issue 1 comment 7445307461": {
+      "bytes": 1999,
+      "git": "b624d7504faafe01f6f56b4b81b2f8b17c2d5d98",
+      "sha256": "08a9340fb46505773468465eddbf472054d20ee2b72dcd2040c172988efb8bb4"
+    }
+  },
+  "owner_release_commit_read": "7170a6bf73ce656de91a95354f95de7cc25feb16",
+  "paragraph_findings": [
+    "The fixed public Mathlib declaration takes an irrational real and nonzero integer polynomial vanishing at it; for a degree-two witness it supplies a positive A before both the signed numerator and b : Nat. For q=|j|>=1 take b=q−1 and a=sgn(j) k. This includes j=±1 and yields A⁻¹/q<=|jα−k|. Preserve the chosen real, polynomial and actual ratio branch.",
+    "The B06 public theorem has a rational shift parameter and positive natural denominator. It produces epsilon/q² for q+sqrt(2) as parameterized by that public theorem. Its proof-local hstrong at line 43 is not exported. An arbitrary different selected quadratic uses Mathlib and a witness for that same real.",
+    "Using only the B06 export for the appropriate elected alpha, with q=|j| and 1<=q<=J, L>0, r>0, epsilon>0: qL min(r,epsilon/(2LJ³)) <= epsilon q/(2J³) <=epsilon/(2q²) from q³<=J³. The remaining gap is epsilon/(2q²). A first-power input gives c/(2q) at the stronger radius min(r,c/(2LJ²)). The finite-depth result proves neither equality of these scales nor the all-denominator sampled-event condition.",
+    "The fixed physical B06 result assumes its own geometry and yields c<|negative| on Icc L R for the certified material strip, plus all shifted gaps at t=τ(p); extending its premises to the actual sampled ball and identifying its physical ratio are still needed. The ThirdBatch10 text points to a conditional ThirdBatch08 dominated-law theorem.",
+    "Read the three original B06 owner comment bodies. They report actual H22/H23 scopes, H24 validation and a later four-command fresh-build rerun after ENOSPC. Their full Git release SHA resolves to an actual commit. This review attributes that native history to B06 and performed no recompile."
+  ],
+  "source_change_or_claim": false,
+  "new_lean_or_lake": 0,
+  "shared_locks": 0,
+  "note_full_read": {
+    "bytes": 5072,
+    "git": "7ee891a1312827c7d93c3ee4725c7f28da59d556",
+    "sha256": "3420aae8ac6600312c834ec3a2d611c01bb5cdb8cd97fb64b609d94720295878"
+  },
+  "unchanged_base_v2": {
+    "bytes": 5099,
+    "git": "10916df5b0afa99d766e1b690b08e3e5848fb8c8",
+    "sha256": "270696a75eeee244830d984103a6b6a6f0aac651deb69fc94c1f44194d0e4b81"
+  }
+}
