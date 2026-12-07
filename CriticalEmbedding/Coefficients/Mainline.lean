@@ -1,4 +1,10 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedSupportExcision
+import CriticalEmbedding.Coefficients.RelativeClassTransport
+import CriticalEmbedding.Coefficients.NormalSuspensionNaturality
+import CriticalEmbedding.Coefficients.FullEnergyRegularLocus
+import CriticalEmbedding.Coefficients.EnergyChartCovers
+import CriticalEmbedding.Coefficients.NativeColorRefinement
 import CriticalEmbedding.Coefficients.SignedTopologicalHomotopy
 import CriticalEmbedding.Coefficients.EquatorialSignedHomology
 import CriticalEmbedding.Coefficients.NormalLineGenerator
@@ -517,4 +523,12 @@ one normal residual, including the original zero-polynomial inclusion.
 The fixed ambient path model retracts onto genuine good paths and has
 a jointly open domain. Independently prescribed positive radii retain
 a common polynomial endpoint threshold on the compact slow base.
+Invariant support cuts prove the intersection identity on the actual
+signed quotient and yield signed two-open excision in every degree.
+The normal suspension commutes with actual linear maps; the last
+coordinate reflection acts by minus one on the integral generator.
+The original exceptional locus is closed on both energy spaces and
+their marking pullbacks, and its smooth covers use actual sphere charts.
+On every compact material slab a finite open cover has a subordinate
+normalized colored refinement with one active term per color.
 -/

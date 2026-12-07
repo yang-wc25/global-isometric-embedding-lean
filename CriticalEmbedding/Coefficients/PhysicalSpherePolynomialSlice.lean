@@ -161,7 +161,7 @@ theorem spherePolynomialEquation_smooth (hR : ∀ i,0<R i) (fr : Fr) (U : Set Ho
     (originalNominatedOffset_smooth x s c b _ angle left _ fr hθ.contDiffOn hl.contDiffOn
       (contDiff_snd.comp contDiff_fst).contDiffOn (fun i => (hs i).comp hF.contDiffOn (mapsTo_preimage _ _)))
 
-private theorem physical_mark_injective (hR : ∀ i,0<R i)
+theorem physical_mark_injective (hR : ∀ i,0<R i)
     (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (fr : Fr) (U : Set Host) (hU : IsOpen U) (hs : ∀ j,ContDiffOn ℝ ∞ (fr j) U)
     (ker : ∀ y∈U,LinearIndependent ℝ (fun i => fr i y) ∧ Submodule.span ℝ (range fun i => fr i y)=
