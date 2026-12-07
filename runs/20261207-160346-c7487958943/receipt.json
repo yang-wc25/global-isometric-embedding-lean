@@ -1,0 +1,84 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:06:15Z",
+  "commit_sha": "310066869d061ccc4c585298e4cc062be1d8fa89",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.TerminalMetricBudget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.TerminalMetricBudget.exists_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget_uniform_ratios",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_reader_price",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget.exists_physical_pulse_shape_budget",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget.exists_physical_pulse_shape_and_raw_budget",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget.exists_prepaid_physical_pulse_step",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_packet_hessian_prices",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.installedAcceleration",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.position_eq"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/TerminalMetricBudget.lean": {
+      "bytes": 137116,
+      "git_blob_sha": "106f193154192d863aac7777f6f35a3c8a1ac0ee"
+    },
+    "CriticalEmbedding/Installation/TerminalShapeBudget.lean": {
+      "bytes": 81360,
+      "git_blob_sha": "54101a2bc35572bc202274d2b3b0924af07f5a28"
+    },
+    "CriticalEmbedding/Installation/PulseStageShapeBudget.lean": {
+      "bytes": 76062,
+      "git_blob_sha": "22a21e232cf9c27dce398a1bdd9f2dcfb4d74590"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.PulseStageShapeBudget",
+      "exit_code": 0,
+      "duration_sec": 114.31,
+      "output_bytes": 244307
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.58,
+      "output_bytes": 47562
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 154.16
+}
