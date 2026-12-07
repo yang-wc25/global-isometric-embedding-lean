@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: existing nodes consolidated into canonical Lean modules; actual Colab results recorded per node; unconditional Theorem1 remains OPEN.",
+  "proof_status": "Phase 2: all 20 existing canonical nodes have actual native target and named standard-axiom acceptance recorded; 7 unused historical standalone checks remain archived/uncompiled. Unconditional Theorem1 and the repository-wide build remain OPEN; continue same-field upstream and consumer integration.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -306,7 +306,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "canonical constant-row derivative repaired after the only remaining SF diagnostic; native gate pending",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -349,6 +349,89 @@
         "scalar_revised_request": 7480347509
       },
       "latest_native_execution": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
+            "type_found": true,
+            "ellipsis": 6,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "previous_native_execution": {
+        "request": 7483315573,
+        "reply": 7483363562,
+        "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/fcbb5b88d58bf9146432c4fa7dba7179ed16d73b/runs/20261207-132023-c7483315573",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 41.05,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "failure": "After WSR built, SF reaches line 113 where const_smul rewriting inferred a pointwise subtraction rather than the displayed Pi subtraction; line 142 cannot synthesize the triple-CLM subtraction before 20000 typeclass heartbeats. The remaining line 57 goal follows those interruptions.",
+        "repair": "Type the same subtraction differentiability certificate and explicitly give the actual scalar/function arguments; before the operator difference use the supplier's standard normed structures and explicit ContinuousLinearMap.sub. Both public heads and the original alpha/2 floor are unchanged.",
+        "revised_status": "Canonical proof repair; no budget increase; full host and named axioms pending."
+      },
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
+            "type_found": true,
+            "ellipsis": 6,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_native_execution": {
         "request": 7483873844,
         "reply": 7483983437,
         "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
@@ -363,19 +446,6 @@
         "failure": "The only SF error is line 170: constant-derivative simp leaves the derivative of the displayed constant lambda. Earlier derivative-subtraction and nested-operator instance errors are absent.",
         "repair": "Prove fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) using (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv, then rewrite by that equality and norm_zero. The same actualRow readout and alpha/2 argument remain unchanged.",
         "revised_status": "Minimal canonical body repair; both public statements preserved; native and named-axiom verification pending."
-      },
-      "previous_native_execution": {
-        "request": 7483315573,
-        "reply": 7483363562,
-        "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/fcbb5b88d58bf9146432c4fa7dba7179ed16d73b/runs/20261207-132023-c7483315573",
-        "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 41.05,
-        "actual_axiom_steps": 0,
-        "placeholder_scan": [],
-        "failure": "After WSR built, SF reaches line 113 where const_smul rewriting inferred a pointwise subtraction rather than the displayed Pi subtraction; line 142 cannot synthesize the triple-CLM subtraction before 20000 typeclass heartbeats. The remaining line 57 goal follows those interruptions.",
-        "repair": "Type the same subtraction differentiability certificate and explicitly give the actual scalar/function arguments; before the operator difference use the supplier's standard normed structures and explicit ContinuousLinearMap.sub. Both public heads and the original alpha/2 floor are unchanged.",
-        "revised_status": "Canonical proof repair; no budget increase; full host and named axioms pending."
       }
     },
     {
@@ -869,7 +939,7 @@
       "claim": 7463565451,
       "kind": "canonical-existing-same-pair-coefficient-assembly",
       "public_constants_added": 1,
-      "status": "canonical constant-row derivative repaired after the only remaining SF diagnostic; native gate pending",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
       "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
       "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
@@ -928,20 +998,39 @@
         "public_statement_changed": false
       },
       "latest_native_execution": {
-        "request": 7483873844,
-        "reply": 7483983437,
-        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
-        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
-        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
-        "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 165.42,
-        "actual_axiom_steps": 0,
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "placeholder_scan": [],
-        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
-        "failure": "The only SF error is line 170: constant-derivative simp leaves the derivative of the displayed constant lambda. Earlier derivative-subtraction and nested-operator instance errors are absent.",
-        "repair": "Prove fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) using (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv, then rewrite by that equality and norm_zero. The same actualRow readout and alpha/2 argument remain unchanged.",
-        "revised_status": "Minimal canonical body repair; both public statements preserved; native and named-axiom verification pending."
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound",
+            "type_found": true,
+            "ellipsis": 3,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
       },
       "native_geometry_dependency_failure": {
         "request": 7478519718,
@@ -965,6 +1054,57 @@
         "failure": "After WSR built, SF reaches line 113 where const_smul rewriting inferred a pointwise subtraction rather than the displayed Pi subtraction; line 142 cannot synthesize the triple-CLM subtraction before 20000 typeclass heartbeats. The remaining line 57 goal follows those interruptions.",
         "repair": "Type the same subtraction differentiability certificate and explicitly give the actual scalar/function arguments; before the operator difference use the supplier's standard normed structures and explicit ContinuousLinearMap.sub. Both public heads and the original alpha/2 floor are unchanged.",
         "revised_status": "Canonical proof repair; no budget increase; full host and named axioms pending."
+      },
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound",
+            "type_found": true,
+            "ellipsis": 3,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_native_execution": {
+        "request": 7483873844,
+        "reply": 7483983437,
+        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
+        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
+        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 165.42,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
+        "failure": "The only SF error is line 170: constant-derivative simp leaves the derivative of the displayed constant lambda. Earlier derivative-subtraction and nested-operator instance errors are absent.",
+        "repair": "Prove fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) using (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv, then rewrite by that equality and norm_zero. The same actualRow readout and alpha/2 argument remain unchanged.",
+        "revised_status": "Minimal canonical body repair; both public statements preserved; native and named-axiom verification pending."
       }
     },
     {
@@ -973,7 +1113,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical fixed-row certificate shared across geometry and abstract jet estimate; current native gate pending",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -1024,7 +1164,7 @@
         "public_name": "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
         "file": "PhysicalStressImage.lean",
         "parent_goal": "T3.09.PI1.2",
-        "status": "canonical complete proof; original frozen public head retained; native validation pending",
+        "status": "canonical; actual target and standard-axiom query accepted",
         "same_fields": "Actual TB10 hshape; same F, B, frame, strength, ordered columns and amplitude",
         "quantifier_order": "n, the given normed finite-dimensional S and fixed j -> positive K -> q,N,r,b,mu,open domain and actual fields",
         "dependencies": [
@@ -1050,7 +1190,7 @@
         "node_count_change": 0,
         "proof": "Construct fixed stress reading, derive B=entryMap.adjoint.comp reading on the same open domain from hshape, then transport only the supplied same-order row budgets through fixed linear maps.",
         "constant": "1 + norm(fixed stress reading) * sqrt(n), chosen before q,N,r,b,mu and all actual fields",
-        "native_status": "Current same-source transitive build failed at public declaration elaboration; certificate transport revision awaits native validation."
+        "native_status": "Accepted on the current fixed-row certificate proof; the full public type contains no printer abbreviation and only standard axioms."
       },
       "latest_native_execution": {
         "request": 7477074260,
@@ -1073,6 +1213,111 @@
         "repair": "The producer fixes are already canonical. Replace the consumer's scalar placeholder by the actual real inverse spatial scale, with the public statement unchanged."
       },
       "latest_actual_row_native_execution": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          },
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
+            "type_found": true,
+            "ellipsis": 0,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "previous_actual_row_native_execution": {
+        "request": 7483315573,
+        "reply": 7483363562,
+        "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/fcbb5b88d58bf9146432c4fa7dba7179ed16d73b/runs/20261207-132023-c7483315573",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 41.05,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "failure": "Geometry helper line 472:64 times out comparing its concrete operator norm certificate at 200000; declaration line 451 also times out; public line 517 cannot synthesize Norm for the nested row operator.",
+        "repair": "Keep the original fixed reader/insertion constructions. Price their actual values directly from coordinate and adjoint bounds, pass that pointwise certificate through geometry, and recover the operator norm only in the generic finite-jet lemma's abstract normed spaces. Remove the public concrete nested Norm expression; public statement and limits unchanged.",
+        "revised_status": "Canonical repair awaiting native target and real public axioms."
+      },
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          },
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
+            "type_found": true,
+            "ellipsis": 0,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_actual_row_native_execution": {
         "request": 7483873844,
         "reply": 7483983437,
         "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
@@ -1087,19 +1332,6 @@
         "failure": "Only PI1 line 502, the whole public actual-shape estimate declaration, times out in whnf at 1000000 heartbeats. Earlier private operator-norm and missing-Norm diagnostics are absent. The log does not identify a proof-step hotspot.",
         "repair": "Define a single private generic FixedRowRep predicate before the private instance section. Geometry returns that predicate; the generic finite-jet theorem unpacks it in abstract normed spaces; the unchanged public proof passes the certificate directly without concrete existential elimination. Enable diagnostics only on the same public declaration, keeping its 1000000 budget.",
         "revised_status": "Canonical proof candidate; native target and real named axioms pending."
-      },
-      "previous_actual_row_native_execution": {
-        "request": 7483315573,
-        "reply": 7483363562,
-        "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/fcbb5b88d58bf9146432c4fa7dba7179ed16d73b/runs/20261207-132023-c7483315573",
-        "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 41.05,
-        "actual_axiom_steps": 0,
-        "placeholder_scan": [],
-        "failure": "Geometry helper line 472:64 times out comparing its concrete operator norm certificate at 200000; declaration line 451 also times out; public line 517 cannot synthesize Norm for the nested row operator.",
-        "repair": "Keep the original fixed reader/insertion constructions. Price their actual values directly from coordinate and adjoint bounds, pass that pointwise certificate through geometry, and recover the operator norm only in the generic finite-jet lemma's abstract normed spaces. Remove the public concrete nested Norm expression; public statement and limits unchanged.",
-        "revised_status": "Canonical repair awaiting native target and real public axioms."
       }
     },
     {
@@ -1108,7 +1340,7 @@
       "file": "PhysicalStressImage.lean",
       "kind": "canonical-same-native-canonical-normal-strain-consumer",
       "public_constants_added": 1,
-      "status": "canonical; actual consumer scalar-type failure repaired by explicit real inverse scale; awaits Colab",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
       "contract_git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0",
       "dependencies": [
@@ -1153,6 +1385,76 @@
       "historical_status": "implementation-uncompiled",
       "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module.",
       "current_module_gate": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_native_execution": {
         "request": 7483873844,
         "reply": 7483983437,
         "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
@@ -1165,6 +1467,41 @@
         "placeholder_scan": [],
         "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
         "status": "No new direct consumer diagnostic; enclosing canonical module remains blocked by the public shape-map estimate, so public axioms are still pending."
+      },
+      "latest_native_execution": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
       }
     },
     {
@@ -1173,7 +1510,7 @@
       "file": "FullNormalStressKernel.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
       "claim": 7465193850,
-      "status": "original canonical producer module built in the failed combined request; public axioms and current consumer still await Colab",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "9ecc18f2b29260e6ed0c2394dbb860126963c596e4c7389163e83a7b031d529a",
       "contract_git_blob": "34b580f384e03f32b82356594771615c5704ba30",
       "dependencies": [
@@ -1220,6 +1557,76 @@
       "historical_status": "implementation-uncompiled",
       "phase2_mainline": "full normal menu identifies selected-row kernel with the same trueSecondForm kernel",
       "latest_native_execution": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
+            "type_found": true,
+            "ellipsis": 0,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
+            "type_found": true,
+            "ellipsis": 0,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_native_execution": {
         "request": 7477074260,
         "reply": 7479000506,
         "module_result": "Built CriticalEmbedding.ThirdBatch09.FullNormalStressKernel (6.5s)",
@@ -1234,7 +1641,7 @@
       "file": "FullNormalStressKernel.lean",
       "kind": "canonical-same-comparison-complete-normal-kernel-to-full-strain",
       "public_constants_added": 1,
-      "status": "canonical; same scalar annotation made explicit in the identical native-smoothness expression; awaits Colab",
+      "status": "canonical; Colab target build exit0 and actual public standard-axiom query exit0",
       "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
       "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
       "dependencies": [
@@ -1286,7 +1693,78 @@
       "public_name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
       "historical_status": "implementation-uncompiled",
       "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module.",
-      "scalar_annotation_note": "PI2's analogous line was not reported as a native error in the failed dependent request; this is the same explicit scalar clarification, not an asserted extra diagnostic."
+      "scalar_annotation_note": "PI2's analogous line was not reported as a native error in the failed dependent request; this is the same explicit scalar clarification, not an asserted extra diagnostic.",
+      "native_acceptance": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      },
+      "last_failed_native_execution": null,
+      "latest_native_execution": {
+        "request": 7484392126,
+        "reply": 7484430955,
+        "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+        "targets": [
+          "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+          "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+          "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+        ],
+        "target_build_exit": 0,
+        "target_build_seconds": 39.05,
+        "actual_query_exit": 0,
+        "actual_query_seconds": 5.55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "current_source_equal_to_tested": true,
+        "public_queries": [
+          {
+            "name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
+            "type_found": true,
+            "ellipsis": 1,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "standard_only": true
+          }
+        ]
+      }
     },
     {
       "id": "T3.09.PI3",
@@ -2262,5 +2740,39 @@
     "phase1_root_post_sha256": "6823945305c678ff470c113caef2e37d9cf73a84f2b050955be60bef6c515a7a",
     "phase1_independent_post_sha256": "a093ee08e834406206bc965ec94951f6d3ee6ea8406fdb5b10ab3e974e26b77d",
     "theorem1": "OPEN"
+  },
+  "canonical_acceptance_rollup": {
+    "canonical_nodes": 20,
+    "historical_standalone_checks": 7,
+    "total_claimed_nodes": 27,
+    "scope": "Individual canonical node gates recorded in this same ledger; not an end-to-end Theorem1 or a repository-wide build claim.",
+    "latest_gate": {
+      "request": 7484392126,
+      "reply": 7484430955,
+      "source_commit": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+      "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/13f067a7a8c68f8ab8992742dddf82e8baf0f812/runs/20261207-140129-c7484392126",
+      "targets": [
+        "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+        "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+      ],
+      "target_build_exit": 0,
+      "target_build_seconds": 39.05,
+      "actual_query_exit": 0,
+      "actual_query_seconds": 5.55,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "placeholder_scan": [],
+      "current_source_equal_to_tested": true
+    },
+    "remaining_mainline_inputs": [
+      "genuine same-comparison physical forcing annihilation and full chosen normal/strength geometry",
+      "same-field finite normal mean velocity prices at the actual receiver width",
+      "actual joint source law, global primary placements and spatial quadrature",
+      "original Q03/Q04, support/gluing and the unconditional Theorem1"
+    ]
   }
 }
