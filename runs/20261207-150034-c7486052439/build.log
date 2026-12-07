@@ -1,0 +1,524 @@
+$ lake build CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+[exit=1 duration=17.47s]
+⚠ [3142/3160] Replayed GlobalEmbedding.Paper.SchwartzLatticeJetBounds
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean:67:0: 'GlobalEmbedding.Paper.schwartz_lattice_jet_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3792/3793] Built GlobalEmbedding.Paper.SchwartzLatticePeriodization (6.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean:100:0: 'GlobalEmbedding.Paper.schwartz_lattice_periodization_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3793/3793] Building CriticalEmbedding.Endpoint.SpatialLatticeQuadrature (7.9s)
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Fourier.AddCircleMulti` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.LinearAlgebra.Basis.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Group.FundamentalDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Group` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.setup.json --json
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:87:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:145:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:155:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:157:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:284:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:285:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:384:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:384:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:420:0: [diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 219, num: 7):
+    [reduction] PiLp ↦ 219
+    [reduction] EuclideanSpace ↦ 193
+    [reduction] GridSpace ↦ 193
+    [reduction] outParam ↦ 84
+    [reduction] inferInstance ↦ 26
+    [reduction] AddCircle ↦ 22
+    [reduction] UnitAddCircle ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:453:27: Type mismatch
+  δ ^ n
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  HasSum ?m.346 ?m.348
+of sort `Prop`
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:425:62: unsolved goals
+n : ℕ
+f : 𝓢(GridSpace n, ℂ)
+δ : ℝ
+t : GridSpace n
+hδ : 0 < δ
+g : 𝓢(GridSpace n, ℂ)
+hg : ∀ (x : GridSpace n), g x = f (δ • x)
+hgFT : ∀ (w : GridSpace n), 𝓕 (⇑g) w = (δ ^ n)⁻¹ • 𝓕 (⇑f) (δ⁻¹ • w)
+C₀ : ℝ
+left✝ : 0 < C₀
+hbound₀ :
+  ∀ (f : 𝓢(GridSpace n, ℂ)) (δ : ℝ),
+    0 < δ →
+      δ ≤ 1 →
+        (Summable fun k => ‖𝓕 (⇑f) (δ⁻¹ • intVec n ↑k)‖) ∧
+          ∑' (k : { k // k ≠ 0 }), ‖𝓕 (⇑f) (δ⁻¹ • intVec n ↑k)‖ ≤
+            C₀ * δ ^ 0 * ∑ j ∈ Finset.range (0 + n + 1 + 1), ∫ (x : GridSpace n), ‖iteratedFDeriv ℝ j (⇑f) x‖
+hgTail : Summable fun k => ‖𝓕 (⇑g) (intVec n ↑k)‖
+hgFourier : Summable fun k => 𝓕 (⇑g) (intVec n k)
+P : C(UnitAddTorus (Fin n), ℂ)
+hP : ∀ (x : GridSpace n), (P fun i => ↑(x.ofLp i)) = ∑' (z : Fin n → ℤ), g (x + intVec n z)
+hPoisson :
+  HasSum (fun k => 𝓕 (⇑g) (intVec n k) * (UnitAddTorus.mFourier k) fun i => ↑((δ⁻¹ • t).ofLp i))
+    (∑' (z : Fin n → ℤ), g (δ⁻¹ • t + intVec n z))
+x₀ : UnitAddTorus (Fin n) := fun i => ↑((δ⁻¹ • t).ofLp i)
+a : (Fin n → ℤ) → ℂ := fun k => 𝓕 (⇑f) (δ⁻¹ • intVec n k) * (UnitAddTorus.mFourier k) x₀
+hδn : δ ^ n ≠ 0
+hterm : ∀ (k : Fin n → ℤ), δ ^ n • (𝓕 (⇑g) (intVec n k) * (UnitAddTorus.mFourier k) x₀) = a k
+hgrid : ∀ (z : Fin n → ℤ), g (δ⁻¹ • t + intVec n z) = f (t + δ • intVec n z)
+⊢ HasSum (fun k => 𝓕 (⇑f) (δ⁻¹ • intVec n k) * (UnitAddTorus.mFourier k) fun i => ↑((δ⁻¹ • t).ofLp i))
+    (δ ^ n • ∑' (z : Fin n → ℤ), f (t + δ • intVec n z))
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:420:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 1058, num: 9):
+    [reduction] DFunLike.coe ↦ 1058
+    [reduction] EquivLike.coe ↦ 399
+    [reduction] Function.invFun ↦ 114
+    [reduction] OfNat.ofNat ↦ 94
+    [reduction] HasQuotient.Quotient ↦ 69
+    [reduction] LE.le ↦ 66
+    [reduction] NNReal.toReal ↦ 38
+    [reduction] norm ↦ 33
+    [reduction] Zero.zero ↦ 26
+  [reduction] unfolded reducible declarations (max: 987, num: 26):
+    [reduction] PiLp ↦ 987
+    [reduction] GridSpace ↦ 861
+    [reduction] EuclideanSpace ↦ 849
+    [reduction] outParam ↦ 429
+    [reduction] Equiv.toFun ↦ 399
+    [reduction] Function.Embedding.toFun ↦ 285
+    [reduction] Equiv.invFun ↦ 242
+    [reduction] inferInstance ↦ 208
+    [reduction] Bool.casesOn ↦ 117
+    [reduction] FiniteDimensional ↦ 89
+    [reduction] UnitAddTorus ↦ 84
+    [reduction] semiOutParam ↦ 79
+    [reduction] Equiv.addCommGroup ↦ 68
+    [reduction] Function.Injective.addCommGroup ↦ 68
+    [reduction] Subtype.val ↦ 65
+    [reduction] Function.Injective.addGroup ↦ 60
+    [reduction] AddCircle ↦ 59
+    [reduction] UnitAddCircle ↦ 59
+    [reduction] FunLike ↦ 55
+    [reduction] Function.Injective.subNegMonoid ↦ 55
+    [reduction] PseudoMetricSpace.replaceBornology ↦ 30
+    [reduction] PseudoMetricSpace.replaceUniformity ↦ 30
+    [reduction] UniformSpace.comap ↦ 30
+    [reduction] Ne ↦ 27
+    [reduction] AddGroupSeminorm.toFun ↦ 27
+    [reduction] UniformSpace.ofCoreEq ↦ 22
+  [def_eq] heuristic for solving `f a =?= f b` (max: 51, num: 6):
+    [def_eq] WithLp.instAddCommGroup ↦ 51
+    [def_eq] Pi.addCommGroup ↦ 49
+    [def_eq] PiLp.instNorm ↦ 46
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 46
+    [def_eq] ENNReal.instLE._aux_1 ↦ 25
+    [def_eq] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 22
+  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 114, num: 1):
+    [reduction] Classical.choice ↦ 114
+  [kernel] unfolded declarations (max: 439, num: 69):
+    [kernel] Add.add ↦ 439
+    [kernel] HAdd.hAdd ↦ 439
+    [kernel] SubNegMonoid.toAddMonoid ↦ 186
+    [kernel] Neg.neg ↦ 174
+    [kernel] HSMul.hSMul ↦ 171
+    [kernel] SMul.smul ↦ 171
+    [kernel] AddCommMonoid.toAddMonoid ↦ 164
+    [kernel] Mul.mul ↦ 147
+    [kernel] HMul.hMul ↦ 142
+    [kernel] AddCommGroup.toAddGroup ↦ 123
+    [kernel] instHAdd ↦ 122
+    [kernel] AddGroup.toSubNegMonoid ↦ 119
+    [kernel] WithLp.ofLp ↦ 118
+    [kernel] AddMonoid.toAdd ↦ 117
+    [kernel] inferInstance ↦ 103
+    [kernel] NormedAddCommGroup.toAddCommGroup ↦ 91
+    [kernel] SeminormedAddCommGroup.toAddCommGroup ↦ 88
+    [kernel] norm ↦ 86
+    [kernel] MetricSpace.toPseudoMetricSpace ↦ 85
+    [kernel] Real.instAdd ↦ 85
+    [kernel] Ring.toAddCommGroup ↦ 79
+    [kernel] Real.instAddCommGroup ↦ 77
+    [kernel] NormedAddCommGroup.toNorm ↦ 75
+    [kernel] Complex.im ↦ 74
+    [kernel] Complex.re ↦ 74
+    [kernel] dist ↦ 74
+    [kernel] NormedAddCommGroup.toSeminormedAddCommGroup ↦ 74
+    [kernel] AddSemigroup.toAdd ↦ 73
+    [kernel] Equiv.invFun ↦ 72
+    [kernel] ZSMul.zsmul ↦ 72
+    [kernel] Equiv.toFun ↦ 70
+    [kernel] Ring.toNeg ↦ 70
+    [kernel] SubNegMonoid.toNeg ↦ 68
+    [kernel] OfNat.ofNat ↦ 67
+    [kernel] Real.normedAddCommGroup ↦ 64
+    [kernel] PseudoMetricSpace.toDist ↦ 57
+    [kernel] DFunLike.coe ↦ 51
+    [kernel] instHSMul ↦ 46
+    [kernel] AddMonoid.toAddSemigroup ↦ 42
+    [kernel] Real.instNeg ↦ 41
+    [kernel] SeminormedAddCommGroup.toPseudoMetricSpace ↦ 41
+    [kernel] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 40
+    [kernel] NormedAddCommGroup.toMetricSpace ↦ 40
+    [kernel] AddCommGroup.toAddCommMonoid ↦ 39
+    [kernel] Real.pseudoMetricSpace ↦ 39
+    [kernel] NonUnitalNonAssocRing.toAddCommGroup ↦ 37
+    [kernel] HPow.hPow ↦ 36
+    [kernel] Pow.pow ↦ 36
+    [kernel] Real.norm ↦ 36
+    [kernel] Ring.toSemiring ↦ 35
+    [kernel] Semiring.toMonoid ↦ 33
+    [kernel] HSub.hSub ↦ 32
+    [kernel] LE.le ↦ 32
+    [kernel] MetricSpace.ofT0PseudoMetricSpace ↦ 32
+    [kernel] Real.metricSpace ↦ 32
+    [kernel] Sub.sub ↦ 32
+    [kernel] NormedRing.toNorm ↦ 31
+    [kernel] AddMonoid.toZero ↦ 28
+    [kernel] SeminormedAddCommGroup.toNorm ↦ 28
+    [kernel] SeminormedRing.toNorm ↦ 28
+    [kernel] SeminormedRing.toPseudoMetricSpace ↦ 28
+    [kernel] NonUnitalSeminormedRing.toPseudoMetricSpace ↦ 26
+    [kernel] OneHom.toFun ↦ 26
+    [kernel] NonUnitalSeminormedRing.toNorm ↦ 25
+    [kernel] Ring.toSub ↦ 23
+    [kernel] Ring.toZSMul ↦ 23
+    [kernel] NSMul.nsmul ↦ 22
+    [kernel] ZeroHom.toFun ↦ 22
+    [kernel] CommRing.toRing ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:467:0: [diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 252, num: 6):
+    [reduction] PiLp ↦ 252
+    [reduction] EuclideanSpace ↦ 219
+    [reduction] GridSpace ↦ 219
+    [reduction] outParam ↦ 72
+    [reduction] FiniteDimensional ↦ 40
+    [reduction] inferInstance ↦ 32
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:467:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 50, num: 6):
+    [reduction] DFunLike.coe ↦ 50
+    [reduction] OfNat.ofNat ↦ 50
+    [reduction] norm ↦ 41
+    [reduction] Zero.zero ↦ 35
+    [reduction] HasQuotient.Quotient ↦ 22
+    [reduction] Mul.mul ↦ 21
+  [reduction] unfolded reducible declarations (max: 1271, num: 28):
+    [reduction] PiLp ↦ 1271
+    [reduction] GridSpace ↦ 1138
+    [reduction] EuclideanSpace ↦ 1122
+    [reduction] outParam ↦ 733
+    [reduction] inferInstance ↦ 209
+    [reduction] FiniteDimensional ↦ 175
+    [reduction] Equiv.addCommGroup ↦ 94
+    [reduction] Function.Injective.addCommGroup ↦ 94
+    [reduction] FunLike ↦ 76
+    [reduction] Function.Injective.addGroup ↦ 75
+    [reduction] Function.Injective.subNegMonoid ↦ 65
+    [reduction] UnitAddTorus ↦ 64
+    [reduction] AddCircle ↦ 63
+    [reduction] Function.Injective.addZeroClass ↦ 52
+    [reduction] Subtype.val ↦ 45
+    [reduction] PseudoMetricSpace.replaceBornology ↦ 38
+    [reduction] PseudoMetricSpace.replaceUniformity ↦ 38
+    [reduction] UniformSpace.comap ↦ 38
+    [reduction] Function.Injective.addMonoid ↦ 33
+    [reduction] UnitAddCircle ↦ 30
+    [reduction] UniformSpace.ofCoreEq ↦ 29
+    [reduction] ContinuousMap.toFun ↦ 24
+    [reduction] AddGroupNorm.toNormedAddCommGroup ↦ 23
+    [reduction] AddGroupNorm.toNormedAddGroup ↦ 23
+    [reduction] AddGroupSeminorm.toSeminormedAddGroup ↦ 23
+    [reduction] Equiv.invFun ↦ 23
+    [reduction] Equiv.zero ↦ 23
+    [reduction] AddGroupSeminorm.toFun ↦ 21
+  [type_class] used instances (max: 27, num: 2):
+    [type_class] FiniteDimensional.rclike_to_real ↦ 27
+    [type_class] RCLike.toInnerProductSpaceReal ↦ 21
+  [def_eq] heuristic for solving `f a =?= f b` (max: 52, num: 6):
+    [def_eq] instOfNatAtLeastTwo ↦ 52
+    [def_eq] AddCommGroup.toAddCommMonoid ↦ 45
+    [def_eq] WithLp.instAddCommGroup ↦ 40
+    [def_eq] Pi.addCommGroup ↦ 39
+    [def_eq] PiLp.instNorm ↦ 29
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 29
+  [kernel] unfolded declarations (max: 391, num: 73):
+    [kernel] Add.add ↦ 391
+    [kernel] HAdd.hAdd ↦ 391
+    [kernel] Mul.mul ↦ 220
+    [kernel] HMul.hMul ↦ 219
+    [kernel] Neg.neg ↦ 172
+    [kernel] SubNegMonoid.toAddMonoid ↦ 150
+    [kernel] AddCommMonoid.toAddMonoid ↦ 142
+    [kernel] WithLp.ofLp ↦ 116
+    [kernel] SMul.smul ↦ 107
+    [kernel] AddGroup.toSubNegMonoid ↦ 105
+    [kernel] AddCommGroup.toAddGroup ↦ 104
+    [kernel] HSMul.hSMul ↦ 104
+    [kernel] norm ↦ 104
+    [kernel] instHAdd ↦ 103
+    [kernel] AddMonoid.toAdd ↦ 102
+    [kernel] Complex.im ↦ 100
+    [kernel] Complex.re ↦ 100
+    [kernel] inferInstance ↦ 98
+    [kernel] OfNat.ofNat ↦ 95
+    [kernel] MetricSpace.toPseudoMetricSpace ↦ 82
+    [kernel] ZSMul.zsmul ↦ 77
+    [kernel] NormedAddCommGroup.toAddCommGroup ↦ 76
+    [kernel] Ring.toNeg ↦ 73
+    [kernel] dist ↦ 72
+    [kernel] SubNegMonoid.toNeg ↦ 71
+    [kernel] Ring.toAddCommGroup ↦ 69
+    [kernel] NormedAddCommGroup.toNorm ↦ 68
+    [kernel] Real.instAddCommGroup ↦ 67
+    [kernel] Real.instAdd ↦ 64
+    [kernel] SeminormedAddCommGroup.toAddCommGroup ↦ 64
+    [kernel] Equiv.toFun ↦ 62
+    [kernel] NormedAddCommGroup.toSeminormedAddCommGroup ↦ 60
+    [kernel] PseudoMetricSpace.toDist ↦ 58
+    [kernel] Ring.toSemiring ↦ 55
+    [kernel] AddSemigroup.toAdd ↦ 53
+    [kernel] Real.normedAddCommGroup ↦ 52
+    [kernel] DFunLike.coe ↦ 50
+    [kernel] NormedAddCommGroup.toMetricSpace ↦ 43
+    [kernel] Real.instNeg ↦ 41
+    [kernel] Real.pseudoMetricSpace ↦ 38
+    [kernel] Semiring.toMonoid ↦ 38
+    [kernel] SeminormedAddCommGroup.toPseudoMetricSpace ↦ 36
+    [kernel] AddMonoid.toZero ↦ 35
+    [kernel] Real.norm ↦ 35
+    [kernel] LE.le ↦ 34
+    [kernel] HPow.hPow ↦ 32
+    [kernel] NormedRing.toNorm ↦ 32
+    [kernel] Pow.pow ↦ 32
+    [kernel] MetricSpace.ofT0PseudoMetricSpace ↦ 31
+    [kernel] Real.metricSpace ↦ 31
+    [kernel] Equiv.invFun ↦ 30
+    [kernel] Monoid.toMul ↦ 30
+    [kernel] SeminormedRing.toNorm ↦ 30
+    [kernel] Semiring.toAddCommMonoid ↦ 30
+    [kernel] AddCommGroup.toAddCommMonoid ↦ 28
+    [kernel] CommRing.toRing ↦ 28
+    [kernel] SeminormedAddCommGroup.toNorm ↦ 28
+    [kernel] instHMul ↦ 27
+    [kernel] AddMonoid.toAddSemigroup ↦ 27
+    [kernel] NonUnitalNonAssocRing.toAddCommGroup ↦ 27
+    [kernel] SeminormedRing.toPseudoMetricSpace ↦ 27
+    [kernel] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 26
+    [kernel] NormedField.toNorm ↦ 26
+    [kernel] ZeroHom.toFun ↦ 26
+    [kernel] NatCast.natCast ↦ 25
+    [kernel] HSub.hSub ↦ 24
+    [kernel] NonUnitalSeminormedRing.toNorm ↦ 24
+    [kernel] Ring.toSub ↦ 24
+    [kernel] Ring.toZSMul ↦ 24
+    [kernel] Sub.sub ↦ 24
+    [kernel] NonUnitalSeminormedRing.toPseudoMetricSpace ↦ 23
+    [kernel] instHSMul ↦ 21
+    [kernel] Zero.zero ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:501:31: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [a, hzeroGrid, smul_zero, UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:512:0: [diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 200, num: 4):
+    [reduction] EuclideanSpace ↦ 200
+    [reduction] PiLp ↦ 179
+    [reduction] outParam ↦ 83
+    [reduction] inferInstance ↦ 43
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:512:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 258, num: 15):
+    [reduction] DFunLike.coe ↦ 258
+    [reduction] HSMul.hSMul ↦ 108
+    [reduction] SMul.smul ↦ 108
+    [reduction] EquivLike.coe ↦ 84
+    [reduction] WithLp.equiv ↦ 84
+    [reduction] Add.add ↦ 78
+    [reduction] HAdd.hAdd ↦ 78
+    [reduction] OfNat.ofNat ↦ 62
+    [reduction] LE.le ↦ 29
+    [reduction] Mul.mul ↦ 28
+    [reduction] Zero.zero ↦ 26
+    [reduction] Function.invFun ↦ 24
+    [reduction] HSub.hSub ↦ 24
+    [reduction] NSMul.nsmul ↦ 24
+    [reduction] Sub.sub ↦ 24
+  [reduction] unfolded reducible declarations (max: 348, num: 24):
+    [reduction] EuclideanSpace ↦ 348
+    [reduction] PiLp ↦ 331
+    [reduction] Equiv.invFun ↦ 122
+    [reduction] outParam ↦ 109
+    [reduction] Equiv.toFun ↦ 108
+    [reduction] inferInstance ↦ 94
+    [reduction] GridSpace ↦ 84
+    [reduction] Equiv.addCommGroup ↦ 80
+    [reduction] Function.Injective.addCommGroup ↦ 80
+    [reduction] Function.Injective.addGroup ↦ 78
+    [reduction] Function.Injective.subNegMonoid ↦ 77
+    [reduction] Function.Embedding.toFun ↦ 60
+    [reduction] Function.Injective.addMonoid ↦ 38
+    [reduction] Equiv.smul ↦ 36
+    [reduction] Function.Injective.addSemigroup ↦ 36
+    [reduction] FiniteDimensional ↦ 32
+    [reduction] UniformSpace.ofCoreEq ↦ 31
+    [reduction] Equiv.add ↦ 30
+    [reduction] PseudoMetricSpace.replaceBornology ↦ 30
+    [reduction] PseudoMetricSpace.replaceUniformity ↦ 30
+    [reduction] UniformSpace.comap ↦ 30
+    [reduction] SchwartzMap.toFun ↦ 28
+    [reduction] Bool.casesOn ↦ 25
+    [reduction] WithLp.ofLp ↦ 24
+  [def_eq] heuristic for solving `f a =?= f b` (max: 39, num: 5):
+    [def_eq] instHAdd ↦ 39
+    [def_eq] Pi.addCommGroup ↦ 34
+    [def_eq] WithLp.instAddCommGroup ↦ 34
+    [def_eq] PiLp.instNorm ↦ 32
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 32
+  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 24, num: 1):
+    [reduction] Classical.choice ↦ 24
+  [kernel] unfolded declarations (max: 534, num: 70):
+    [kernel] Add.add ↦ 534
+    [kernel] HAdd.hAdd ↦ 534
+    [kernel] SubNegMonoid.toAddMonoid ↦ 250
+    [kernel] Neg.neg ↦ 212
+    [kernel] AddCommMonoid.toAddMonoid ↦ 202
+    [kernel] WithLp.ofLp ↦ 168
+    [kernel] AddCommGroup.toAddGroup ↦ 162
+    [kernel] instHAdd ↦ 161
+    [kernel] AddGroup.toSubNegMonoid ↦ 158
+    [kernel] AddMonoid.toAdd ↦ 156
+    [kernel] HSMul.hSMul ↦ 144
+    [kernel] SMul.smul ↦ 144
+    [kernel] SeminormedAddCommGroup.toAddCommGroup ↦ 134
+    [kernel] NormedAddCommGroup.toAddCommGroup ↦ 119
+    [kernel] Real.instAdd ↦ 116
+    [kernel] inferInstance ↦ 110
+    [kernel] Mul.mul ↦ 110
+    [kernel] AddSemigroup.toAdd ↦ 109
+    [kernel] HMul.hMul ↦ 108
+    [kernel] norm ↦ 106
+    [kernel] MetricSpace.toPseudoMetricSpace ↦ 104
+    [kernel] NormedAddCommGroup.toSeminormedAddCommGroup ↦ 104
+    [kernel] dist ↦ 98
+    [kernel] Ring.toAddCommGroup ↦ 98
+    [kernel] Equiv.invFun ↦ 96
+    [kernel] Equiv.toFun ↦ 96
+    [kernel] Real.instAddCommGroup ↦ 96
+    [kernel] NormedAddCommGroup.toNorm ↦ 91
+    [kernel] Real.normedAddCommGroup ↦ 91
+    [kernel] Ring.toNeg ↦ 84
+    [kernel] SubNegMonoid.toNeg ↦ 83
+    [kernel] ZSMul.zsmul ↦ 72
+    [kernel] PseudoMetricSpace.toDist ↦ 71
+    [kernel] AddMonoid.toAddSemigroup ↦ 68
+    [kernel] OfNat.ofNat ↦ 65
+    [kernel] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 61
+    [kernel] SeminormedAddCommGroup.toPseudoMetricSpace ↦ 59
+    [kernel] Complex.im ↦ 58
+    [kernel] Complex.re ↦ 58
+    [kernel] NonUnitalNonAssocRing.toAddCommGroup ↦ 55
+    [kernel] AddCommGroup.toAddCommMonoid ↦ 53
+    [kernel] Real.instNeg ↦ 52
+    [kernel] Real.pseudoMetricSpace ↦ 50
+    [kernel] NormedAddCommGroup.toMetricSpace ↦ 49
+    [kernel] HPow.hPow ↦ 48
+    [kernel] Pow.pow ↦ 48
+    [kernel] Real.norm ↦ 47
+    [kernel] instHSMul ↦ 44
+    [kernel] NSMul.nsmul ↦ 44
+    [kernel] MetricSpace.ofT0PseudoMetricSpace ↦ 40
+    [kernel] Real.metricSpace ↦ 40
+    [kernel] SeminormedAddCommGroup.toNorm ↦ 40
+    [kernel] HSub.hSub ↦ 38
+    [kernel] Sub.sub ↦ 38
+    [kernel] NormedRing.toNorm ↦ 35
+    [kernel] LE.le ↦ 34
+    [kernel] SeminormedRing.toNorm ↦ 33
+    [kernel] SeminormedRing.toPseudoMetricSpace ↦ 33
+    [kernel] NonUnitalSeminormedRing.toPseudoMetricSpace ↦ 31
+    [kernel] NonUnitalSeminormedRing.toNorm ↦ 30
+    [kernel] AddMonoid.toZero ↦ 29
+    [kernel] Equiv.add ↦ 29
+    [kernel] UniformSpace.toTopologicalSpace ↦ 29
+    [kernel] AddZeroClass.toZero ↦ 28
+    [kernel] NSMul.toSMul ↦ 24
+    [kernel] Ring.toSemiring ↦ 24
+    [kernel] Ring.toSub ↦ 23
+    [kernel] Ring.toZSMul ↦ 23
+    [kernel] Function.Injective.addMonoid ↦ 23
+    [kernel] PseudoMetricSpace.toUniformSpace ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:534:0: 'CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+error: build failed
