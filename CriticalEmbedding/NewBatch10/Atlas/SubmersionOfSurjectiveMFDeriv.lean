@@ -1198,9 +1198,14 @@ theorem exists_smooth_regular_zero_continuation_on_compact_set
   have hb0 (z : ↥(Z 0)) : β z 0 = z.val := congrArg Prod.snd (hc' z)
   have hchartreg (z : ↥(Z 0)) (r : ℝ) (y : M) (hp : (r,y) ∈ (e z).source) :
       Function.Bijective (mvfderiv I (fun u ↦ G (r,u)) y) := by
-    have hloc : IsLocalDiffeomorphAt Im J ∞ Φ (r,y) := ⟨e z,hp,(heq z).symm⟩
-    have honto : Function.Surjective (mfderiv Im J Φ (r,y)) :=
+    have hloc := (e z).isLocalDiffeomorphAt Im J ∞ hp
+    have hontoChart : Function.Surjective (mfderiv Im J (e z) (r,y)) :=
       (hloc.mfderivToContinuousLinearEquiv (by simp)).surjective
+    have hnear : Φ =ᶠ[𝓝 (r,y)] ⇑(e z) :=
+      Filter.eventuallyEq_of_mem ((e z).open_source.mem_nhds hp) (heq z).symm
+    have honto : Function.Surjective (mfderiv Im J Φ (r,y)) := by
+      rw [hnear.mfderiv_eq (I := Im) (I' := J)]
+      exact (tangentSpaceCast J ((e z) (r,y)) (Φ (r,y))).surjective.comp hontoChart
     have hd := (hG (r,y)).mdifferentiableAt (by simp)
     let ct := tangentSpaceCastModel 𝓘(ℝ,ℝ) r
     let cx := tangentSpaceCastModel I y
