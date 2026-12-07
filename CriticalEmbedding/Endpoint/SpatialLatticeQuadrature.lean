@@ -416,7 +416,6 @@ private theorem exists_schwartz_dilate (n : ℕ) (f : 𝓢(GridSpace n, ℂ))
     _ = (δ ^ n)⁻¹ • 𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • w) := by
       rw [Real.fourier_eq']
 
-set_option diagnostics true in
 private theorem hasSum_translated_scaled_lattice (n : ℕ)
     (f : 𝓢(GridSpace n, ℂ)) (δ : ℝ) (t : GridSpace n) (hδ : 0 < δ) :
     HasSum (fun k : Fin n → ℤ =>
@@ -450,7 +449,7 @@ private theorem hasSum_translated_scaled_lattice (n : ℕ)
   have hgrid (z : Fin n → ℤ) :
       g (δ⁻¹ • t + intVec n z) = f (t + δ • intVec n z) := by
     rw [hg, smul_add, smul_smul, mul_inv_cancel₀ hδ.ne', one_smul]
-  have H := hPoisson.smul (δ ^ n)
+  have H := hPoisson.const_smul (δ ^ n)
   have ht : (fun k : Fin n → ℤ =>
       (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
         UnitAddTorus.mFourier k x₀)) = a := funext hterm
@@ -463,7 +462,6 @@ private theorem hasSum_translated_scaled_lattice (n : ℕ)
   rw [ht, hs] at H
   exact H
 
-set_option diagnostics true in
 private theorem grid_error_le_tail (n : ℕ) (f : 𝓢(GridSpace n, ℂ))
     (δ : ℝ) (t : GridSpace n) (hδ : 0 < δ)
     (hs : Summable (fun k : {k : Fin n → ℤ // k ≠ 0} =>
@@ -508,7 +506,6 @@ private theorem grid_error_le_tail (n : ℕ) (f : 𝓢(GridSpace n, ℂ))
     _ = ∑' k : I, ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖ :=
       tsum_congr (fun k : I => hnorm k.1)
 
-set_option diagnostics true in
 /-- A translated Euclidean grid approximates the original integral to every
 prescribed power.  The constant is selected before the function, mesh, or
 translation.  The derivative price uses precisely the same function and volume.
