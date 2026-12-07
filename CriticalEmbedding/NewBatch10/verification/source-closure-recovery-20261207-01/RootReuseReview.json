@@ -1,0 +1,104 @@
+{
+  "schema": "b10.dimension-free-cancellation-and-existing-chart-source-review.v1",
+  "utc": "2026-12-07 05:09:39 UTC",
+  "decision": "ROOT_SOURCE_REVIEW_ONLY",
+  "sources": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Algebra/Module/Submodule/Range.lean",
+      "bytes": 20356,
+      "git_sha": "68da160ea35f390e4fed6b75165cc7cb048f752a",
+      "sha256": "d102207e038856c8ec73e3c9df02a9bcfdee2d1499fbaa169fac3916036260a7"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Span/Basic.lean",
+      "bytes": 41079,
+      "git_sha": "41164b1b77c2207f7d074a7cb3894c142869adb7",
+      "sha256": "fa19daee6f4397fff5f4cd846dd494c1a313064da5323e8e0a24f271095e2478"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/LinearAlgebra/Prod.lean",
+      "bytes": 36612,
+      "git_sha": "f8c185f261b25d8acec08802fbda20b3c4974188",
+      "sha256": "a1d63809dcfb0b31c2ce1072a7ee319172a6b420db315d786c429616c5686e94"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "bytes": 46308,
+      "git_sha": "3aa8a4b1764c8a47541336e448ad0af111121f0d",
+      "sha256": "c284f41e30b93676e25f733a55bf4d8478474a0b5ff3d056f519a795fc5e6bef"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean",
+      "bytes": 16742,
+      "git_sha": "fed3e38eeaca910d742a7f9c8c5a77532dfacc89",
+      "sha256": "5e963f64e5feb2548678fc4e17aa5f36e7284daeaffa2f3c9fd3f850075d4202"
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "bytes": 7098,
+      "git_sha": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "bytes": 1878,
+      "git_sha": "291e193832e830dfc57b9943dcad15858c0ea080",
+      "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+    }
+  ],
+  "argument": {
+    "maps": "pi=fst:P×X→P, i=inr:X→P×X, T:K→P×X, L:P×X→F",
+    "hypotheses": [
+      "L.comp T=0",
+      "L is surjective",
+      "L.comp i is not surjective"
+    ],
+    "conclusion": "pi.comp T is not surjective",
+    "steps": [
+      "Assuming pi.comp T onto, range_comp T pi and range_eq_top give (range T).map pi=top.",
+      "map_eq_top_iff with range_fst gives range T sup ker pi=top.",
+      "range_le_ker_iff gives range T <= ker L; range_inr identifies ker pi with range i. Sup monotonicity and commutativity imply range i sup ker L=top.",
+      "map_eq_top_iff with range L=top gives (range i).map L=top. range_comp i L and range_eq_top contradict the slice hypothesis."
+    ],
+    "not_needed": [
+      "finite dimensionality",
+      "injectivity of T",
+      "range T equals ker L"
+    ],
+    "API_notes": [
+      "range_comp takes inner f then outer g; ContinuousLinearMap.toLinearMap_comp takes outer h then inner f.",
+      "map_eq_top_iff assumes range f=top. Its forward direction is used for pi; reverse for L.",
+      "CLM zero, composition, fst and inr coerce by the checked rfl lemmas."
+    ]
+  },
+  "chart": {
+    "producer": "GlobalEmbedding.Paper.regular_level_local_graph",
+    "source_lines": "27–37, 46–110",
+    "regularity": "ContDiffOn Real infinity H on the same open S; not merely C2",
+    "output": "K=ker DH(center), rank-nullity, same open V,W and smooth g with g '' W=V intersection H inverse zero.",
+    "application": "For excess one, dim K=p+1. Set q=pi composed with g and B=W intersection g inverse R; both image directions and W open give the required covering and zero germ.",
+    "moving_point": "At k in B take total surjectivity at g(k), together with the actual three derivative equalities. Center surjectivity alone on an unshrunk returned chart is insufficient.",
+    "no_g_zero_assumption": true,
+    "target_measure": "Keep the original P and its volume. A source-only continuous linear coordinate equivalence does not change the target measure.",
+    "unpaid": "Nullity of the actual nonsurjective critical image for p+1 to p remains the Sard owner's obligation; graph/algebra do not prove it."
+  },
+  "source_boundary": "The five Mathlib sources and two fixed global sources were freshly read in full. The graph producer is not an added import in the frozen combined02/audit02 and does not change their 2817 conditional count. T26's public theorem still has equal dimensions, and T25's full-jet route remains a stronger alternative.",
+  "native": 0,
+  "new_declarations": 0,
+  "new_acceptances": 0,
+  "Theorem1": "OPEN"
+}

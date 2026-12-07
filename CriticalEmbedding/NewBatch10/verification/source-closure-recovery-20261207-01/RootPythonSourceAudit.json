@@ -1,0 +1,83 @@
+{
+  "schema": "b10.new-current-view-source-audit.v1",
+  "role": "root",
+  "completed_clock_utc": "2026-12-07 04:40:00 UTC",
+  "actual_process_results": [
+    {
+      "Lean_commands": 0,
+      "ast_nodes": 18564,
+      "controller_imported_or_executed": false,
+      "identity": {
+        "bytes": 74017,
+        "git_sha": "9f1048b1ce3ba8b0031bb5478c51be36d0a6f5bd",
+        "sha256": "0aff3391b98df93f6e7d672a392a57fda12df46caef9e3d6917eb0e972f2fa84"
+      },
+      "in_memory_python_compile": "PASS",
+      "locks_created_or_acquired": 0,
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-audit-01/T28F-controller-01a.py",
+      "physical": {
+        "dev": 65040,
+        "inode": 657085,
+        "mode": 292,
+        "nlink": 1,
+        "uid": 1000
+      },
+      "pyc_written": false,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    {
+      "Lean_commands": 0,
+      "ast_nodes": 18996,
+      "controller_imported_or_executed": false,
+      "identity": {
+        "bytes": 77223,
+        "git_sha": "4e133d85bbe876b8413cb11e98c3c84ac4b7d8ff",
+        "sha256": "6ffd71987329e0c63602d8f114ba931225695eaf17d854a6fc3d1132693ce097"
+      },
+      "in_memory_python_compile": "PASS",
+      "locks_created_or_acquired": 0,
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-audit-01/T29-controller-01b.py",
+      "physical": {
+        "dev": 65040,
+        "inode": 657086,
+        "mode": 292,
+        "nlink": 1,
+        "uid": 1000
+      },
+      "pyc_written": false,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    {
+      "Lean_commands": 0,
+      "ast_nodes": 4161,
+      "controller_imported_or_executed": false,
+      "identity": {
+        "bytes": 17414,
+        "git_sha": "01b905ff684c2c31667b4150a254d0ac7aab14f5",
+        "sha256": "450d15986054cf6ac538a13c378d7c8de83745184cea11b980d9c2c519b45f22"
+      },
+      "in_memory_python_compile": "PASS",
+      "locks_created_or_acquired": 0,
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-audit-01/T28F-independent-reader-01a.py",
+      "physical": {
+        "dev": 65040,
+        "inode": 657089,
+        "mode": 292,
+        "nlink": 1,
+        "uid": 1000
+      },
+      "pyc_written": false,
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    }
+  ],
+  "count": 3,
+  "total_bytes": 168654,
+  "source_owners": "Same immutable previously published controller bodies; recreated only in a new B10 source-audit directory.",
+  "scope": "Hash readback, AST parsing and in-memory Python compilation at Python 3.12.16 only. No source import, controller invocation, native Lean/Lake, old runtime read, mount, original lock creation or acquisition, pyc or old receipt reconstruction.",
+  "current_original_runtime_assets": "Known old paths were ENOENT in the actual metadata probe. The new own root directory and source-audit subdirectory were subsequently created; their existence does not restore the old runtime.",
+  "old_S1_86928": "UNKNOWN",
+  "T29": "UNACCEPTED",
+  "S1": "UNACCEPTED",
+  "T28F_fresh_runtime_PRE": false,
+  "historical_B10_public_names": 107
+}

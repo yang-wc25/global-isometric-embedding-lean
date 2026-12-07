@@ -1,0 +1,239 @@
+{
+  "decision": "PASS_ROOT_CONDITIONAL_SOURCE_CLOSURE_RECONSTRUCTION",
+  "utc": "2026-12-07 05:03:24 UTC",
+  "old_inventory": {
+    "bytes": 1298015,
+    "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+    "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7"
+  },
+  "historical_premise": "Source blobs from owned pinned packages; recursively ordinary/public/meta actual import headers after stripping line and nested block comments, including module with end-of-line comment. Toolchain namespace imports are boundary names; implicit preludes, all toolchain source closure, unused facets of whole libraries and generated project-query modules are outside count.",
+  "old_rows": [
+    2539,
+    274
+  ],
+  "both_candidate_imports": [
+    [
+      2,
+      "import",
+      "GlobalEmbedding.Paper.AvoidanceCountableLocalNull"
+    ],
+    [
+      3,
+      "import",
+      "Mathlib.Analysis.Calculus.Implicit"
+    ],
+    [
+      4,
+      "import",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations"
+    ],
+    [
+      5,
+      "import",
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike"
+    ],
+    [
+      6,
+      "import",
+      "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries"
+    ],
+    [
+      7,
+      "import",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+    ],
+    [
+      8,
+      "import",
+      "Mathlib.MeasureTheory.Function.Jacobian"
+    ],
+    [
+      11,
+      "import",
+      "GlobalEmbedding.Offline.TaylorAlongLine"
+    ],
+    [
+      12,
+      "import",
+      "Mathlib.Topology.MetricSpace.HausdorffDimension"
+    ],
+    [
+      13,
+      "import",
+      "Mathlib.Order.Disjointed"
+    ],
+    [
+      14,
+      "import",
+      "Mathlib.Tactic.Abel"
+    ],
+    [
+      15,
+      "import",
+      "Mathlib.Tactic.Linarith"
+    ],
+    [
+      16,
+      "import",
+      "Mathlib.Tactic.NormNum"
+    ],
+    [
+      17,
+      "import",
+      "Mathlib.Tactic.Positivity"
+    ]
+  ],
+  "added_full_source_checks": [
+    {
+      "module": "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+      "identity": {
+        "bytes": 1878,
+        "git_sha": "291e193832e830dfc57b9943dcad15858c0ea080",
+        "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+      },
+      "imports": [
+        [
+          1,
+          "import",
+          "Mathlib.Topology.Compactness.Lindelof"
+        ],
+        [
+          2,
+          "import",
+          "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+        ],
+        [
+          3,
+          "import",
+          "Mathlib.MeasureTheory.Measure.Count"
+        ]
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.Implicit",
+      "identity": {
+        "bytes": 26519,
+        "git_sha": "6c2c4a59ebd7f881cda286d6ee9091e25811c678",
+        "sha256": "48af4b857719364e1475aca041a9c0f0e807837ecde78017f6886020d51d371a"
+      },
+      "imports": [
+        [
+          8,
+          "public import",
+          "Mathlib.Analysis.Calculus.FDeriv.Prod"
+        ],
+        [
+          9,
+          "public import",
+          "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv"
+        ],
+        [
+          10,
+          "public import",
+          "Mathlib.Analysis.Normed.Module.Complemented"
+        ],
+        [
+          11,
+          "public import",
+          "Mathlib.Topology.Algebra.Module.FiniteDimension"
+        ],
+        [
+          13,
+          "import",
+          "Mathlib.Analysis.Calculus.FDeriv.Add"
+        ]
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+      "identity": {
+        "bytes": 9804,
+        "git_sha": "71e98c3155fb5d88695caa53e59bf526432e74a8",
+        "sha256": "095c6add6eff9ef813a87d3f3e12d930d8880452cfe16b463609bb9743e8e516"
+      },
+      "imports": [
+        [
+          8,
+          "public import",
+          "Mathlib.Analysis.Calculus.FDeriv.Congr"
+        ],
+        [
+          9,
+          "public import",
+          "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn"
+        ],
+        [
+          11,
+          "import",
+          "Mathlib.Algebra.Order.Field.Power"
+        ],
+        [
+          12,
+          "import",
+          "Mathlib.Analysis.Calculus.FDeriv.OfCompLeft"
+        ],
+        [
+          13,
+          "import",
+          "Mathlib.Topology.OpenPartialHomeomorph.Continuity"
+        ]
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Complemented",
+      "identity": {
+        "bytes": 6517,
+        "git_sha": "1979af8e5997a39c40d0d3d7f8c9d80da2c6d8f6",
+        "sha256": "cddd8a054b9e627edcae1bba5ae22387d312a487940c6d2e087804e20625c47d"
+      },
+      "imports": [
+        [
+          8,
+          "public import",
+          "Mathlib.Analysis.Normed.Operator.Banach"
+        ],
+        [
+          9,
+          "public import",
+          "Mathlib.Topology.Algebra.Module.Complement"
+        ],
+        [
+          11,
+          "import",
+          "Mathlib.Algebra.Order.Field.Power"
+        ],
+        [
+          12,
+          "import",
+          "Mathlib.Data.Nat.Totient"
+        ],
+        [
+          13,
+          "import",
+          "Mathlib.Data.Sym.Sym2"
+        ],
+        [
+          14,
+          "import",
+          "Mathlib.Tactic.ContinuousFunctionalCalculus"
+        ],
+        [
+          15,
+          "import",
+          "Mathlib.Tactic.NormNum.GCD"
+        ]
+      ]
+    }
+  ],
+  "old_union": 2813,
+  "new_reachable": 4,
+  "closed_edges": 20,
+  "new_union": 2817,
+  "tsv": {
+    "bytes": 211657,
+    "git_sha": "1069fece56aa09658317dcdc9a8a12a338446953",
+    "sha256": "4c7b7544a86b9113b2892a0b808f53ed4daece917bfc14a90161de112d84c3f9"
+  },
+  "scope": "Both old roots are direct; the other ten old roots are already in the historical closure. All four new nodes are reachable and their entire import headers stay in the union. This proves the exact external-package set conditional on the original historical scan, not a fresh old-node adjacency scan. The standalone nonflat source has only an upper bound. Excludes 204 explicit core boundaries, implicit preludes and transitive toolchain modules. No import minimality, current artifacts or Lean acceptance.",
+  "native": 0
+}

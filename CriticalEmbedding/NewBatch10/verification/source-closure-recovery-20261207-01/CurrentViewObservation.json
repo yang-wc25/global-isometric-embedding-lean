@@ -1,0 +1,31 @@
+{
+  "schema": "b10.execution-service-current-view-observation.v1",
+  "utc": "2026-12-07 04:31:50 UTC",
+  "original_cwd_attempt": {
+    "utc": "2026-12-07 04:30:58 UTC",
+    "result": "CreateProcess rejected with ENOENT; no process created"
+  },
+  "root_cwd_probe": {
+    "chunk": "78d3d3",
+    "exit_code": 0,
+    "stdout": "/\n"
+  },
+  "metadata_probe": {
+    "chunk": "784141",
+    "exit_code": 0,
+    "complete_stdout": "{\"cwd\": \"/\", \"pid\": 2, \"rows\": [{\"device\": 65040, \"inode\": 2, \"is_symlink\": false, \"mode\": 511, \"path\": \"/workspace\", \"uid\": 1000}, {\"device\": 65040, \"inode\": 655361, \"is_symlink\": false, \"mode\": 493, \"path\": \"/workspace/shared\", \"uid\": 1000}, {\"error\": \"[Errno 2] No such file or directory: '/workspace/shared/critical-lean-build.lock'\", \"path\": \"/workspace/shared/critical-lean-build.lock\"}, {\"error\": \"[Errno 2] No such file or directory: '/workspace/shared/lean435-build.lock'\", \"path\": \"/workspace/shared/lean435-build.lock\"}, {\"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/b4ae3891f810'\", \"path\": \"/workspace/scratch/b4ae3891f810\"}, {\"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01'\", \"path\": \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01\"}, {\"error\": \"[Errno 2] No such file or directory: '/tmp/b10-s1-evidence-01'\", \"path\": \"/tmp/b10-s1-evidence-01\"}, {\"error\": \"[Errno 2] No such file or directory: '/tmp/b10-s1-validation-01'\", \"path\": \"/tmp/b10-s1-validation-01\"}, {\"error\": \"[Errno 2] No such file or directory: '/tmp/b10-s1-d6-inputs-01'\", \"path\": \"/tmp/b10-s1-d6-inputs-01\"}, {\"error\": \"[Errno 2] No such file or directory: '/tmp/b10-native-overlay-03'\", \"path\": \"/tmp/b10-native-overlay-03\"}, {\"error\": \"[Errno 2] No such file or directory: '/tmp/b10-t29-validation-01'\", \"path\": \"/tmp/b10-t29-validation-01\"}, {\"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean'\", \"path\": \"/workspace/scratch/b1a940cedd9f/toolchain/lean-4.35.0-linux/bin/lean\"}]}\n"
+  },
+  "full_workspace_Lean_search": {
+    "roots": [
+      "/workspace/scratch",
+      "/workspace/shared"
+    ],
+    "mode": "rg --files --hidden --no-ignore, excluding .git, targeted lean/lake/toolchain/manifest/olean/original-lock names",
+    "chunk": "eed0e2",
+    "exit_code": 1,
+    "stdout": ""
+  },
+  "interpretation": "The service can create read-only processes in /. The specific original runtime directories and original lock paths are absent from this current view; no searched Lean assets were listed in the stated workspace scope. This does not establish a terminal state of any old session or authorize creating replacement locks. Root later created only the new B10 data-only source-audit directory.",
+  "new_Lean_commands": 0,
+  "new_shared_locks": 0
+}

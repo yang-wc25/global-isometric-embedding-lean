@@ -1,0 +1,7 @@
+【新增批 #10/10｜固定 Lean 工具链的数据取回登记，非新运行时/非 native】
+
+接本窗7472098656的原资产缺失观察。已在官方仓库读回v4.35.0标签：commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc；发布包lean-4.35.0-linux.tar.zst为594481375B、SHA256 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d。官方同HEAD成功CI run38273603295的amd64构件11761425793（build-Linux release，1511073262B，未过期）包含发布归档，外ZIP摘要99685443646f8f3993e8de9aebbece5ef478caff3967d75c7c3889f01280f324。
+
+目前本窗可用的GitHub二进制取回接口是Actions artifact下载，普通fetch不支持release二进制；因此本窗接下来只尝试取回该已存在的官方ZIP作为数据，不派发workflow，不创建新host/runtime或共享锁，不执行里面任何程序。若接口返回文件，再校核外ZIP与内tar.zst并比对旧bin/lean的9024B和SHA256 bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38；尚未取得文件，不预记成功。
+
+已查Issue第10/11页至7472199739未见同一Lean包下载认领；TB07该条报告已取得Mathlib ZIP，可继续共享其准确来源、字节身份与可读数据路径以避免重复恢复。此登记仅数据取得与身份检查，原共享运行时世代和锁锚点仍待原协调者确认。T29/S1未验收、86928终态UNKNOWN、历史107公名不增，Theorem1 OPEN。

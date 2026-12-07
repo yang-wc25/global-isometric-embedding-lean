@@ -1,0 +1,273 @@
+{
+  "schema": "b10.source-closure-recovery-verification-packet.v1",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01",
+  "scope": "Add only this owned verification directory; no canonical Lean/public declarations/pin/configuration or other-owner changes.",
+  "payload_count_excluding_manifest": 28,
+  "payload_bytes_excluding_manifest": 373316,
+  "payloads": [
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/README.md",
+      "role": "scope, exact mathematical results and current data-only recovery status",
+      "bytes": 7618,
+      "git_sha": "eced9310b651b9f3cf5ce71b52c4a7ac9967f15c",
+      "sha256": "10217e0d161b9c849d8e7db22a3a534bb915f0b2b0b202bc106af4feda82e523",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-set.tsv",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/source-set.tsv",
+      "role": "exact 2817-row conditional external source identity set",
+      "bytes": 211657,
+      "git_sha": "1069fece56aa09658317dcdc9a8a12a338446953",
+      "sha256": "4c7b7544a86b9113b2892a0b808f53ed4daece917bfc14a90161de112d84c3f9",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ConditionalClosureCertificate.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/ConditionalClosureCertificate.json",
+      "role": "original conditional source certificate",
+      "bytes": 2612,
+      "git_sha": "9e24b0abcccb19dbe37ffb127dea1ff5e19a0ea4",
+      "sha256": "11b5a02548707e0edbba7dcdcbd8f0fbd52debc661f5848aad8fbc6f858a7390",
+      "ends_with_LF": false
+    },
+    {
+      "name": "RootClosureReview.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/RootClosureReview.json",
+      "role": "root actual reconstruction and full added-source header checks",
+      "bytes": 6187,
+      "git_sha": "ef28331fa24c20a4674e8ab544292a5b75086f8b",
+      "sha256": "d9d11b60fc7d00691ba3ab3ccaa9fbe24b282c6752f5d30fdfeb63882cb45eb7",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IndependentClosureReview.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IndependentClosureReview.json",
+      "role": "independent original conditional-closure review",
+      "bytes": 1688,
+      "git_sha": "da2567820d3c0b1b0255ba3efd4b8c80c92251ef",
+      "sha256": "ebf5f0b24b93dd49f20ccbc471130de374894e681169a42087c8addd8b59e8f9",
+      "ends_with_LF": false
+    },
+    {
+      "name": "IncidenceSardDelta-01.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IncidenceSardDelta-01.md",
+      "role": "preserved pre-clarification source review",
+      "bytes": 6232,
+      "git_sha": "75a093efce280991b5b9a4d2edc6398d9990090b",
+      "sha256": "ad6e40dcda2aa65c1b63568dcf0f38c19bbc6763aa60936f354ef27ef32efc74",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IncidenceSardDelta-02.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IncidenceSardDelta-02.md",
+      "role": "clarified same-family incidence consumption boundary",
+      "bytes": 6445,
+      "git_sha": "bf9267b77ce121f123dbddaa4ee5515e78029985",
+      "sha256": "1dfe7ddaa155e3b78d1fe3a545892988e90616097c5cccc6a1496a8575bff131",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IncidenceDeltaExactEdit.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IncidenceDeltaExactEdit.json",
+      "role": "one exact clarification from delta01 to delta02",
+      "bytes": 665,
+      "git_sha": "9c85cf4fa59cbfaa9b68aa119d996be65298cf19",
+      "sha256": "3574127001e6cf1123e21f11bfdfb2def81cc9661accafca8ed54bc195528ffc",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IndependentIncidenceReview.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IndependentIncidenceReview.json",
+      "role": "original independent incidence and positive-rank boundary review",
+      "bytes": 1632,
+      "git_sha": "0cc899906067cd61e77cab5760f62ec4844b7d66",
+      "sha256": "e2386ef9bedd5060e8165aa317ce315874b2a0ed416dc4bf999e532b2a40c6be",
+      "ends_with_LF": false
+    },
+    {
+      "name": "LinearAlgebraSourceReview.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/LinearAlgebraSourceReview.json",
+      "role": "proof-agent exact existing linear-algebra API review",
+      "bytes": 806,
+      "git_sha": "f296b73bb959f7e75a3bcf6eb96d09b14b4a2c90",
+      "sha256": "d2d6e32ef61fc33f57cb902d5a6c2907971b2b1656b9435449ee3467f97b6b94",
+      "ends_with_LF": false
+    },
+    {
+      "name": "RootReuseReview.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/RootReuseReview.json",
+      "role": "root fixed-source cancellation and existing graph reuse review",
+      "bytes": 5310,
+      "git_sha": "8a2e3601a2fd03b3182e087d0af40cb584591311",
+      "sha256": "81f70b20bb3a2a1b00d4b029aba2ef6060cad27f06663c4f7c0345ab25de2885",
+      "ends_with_LF": true
+    },
+    {
+      "name": "GraphObligationTable.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/GraphObligationTable.md",
+      "role": "exact smooth graph and moving-point consumer obligations",
+      "bytes": 4697,
+      "git_sha": "e6b0ac8c4a9f92035b42830546e9abe538f0dfef",
+      "sha256": "1ea545899a9e2fb491c2690dcc268675517c294bf793f0465d52e97b62a73f90",
+      "ends_with_LF": true
+    },
+    {
+      "name": "CurrentViewObservation.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/CurrentViewObservation.json",
+      "role": "actual old-path and original-lock absence observations",
+      "bytes": 2971,
+      "git_sha": "272040d5a623c12aa7b55145f8135a4ba5715d3e",
+      "sha256": "6f2e5ad2b1c964752186d1b409a9968fb383379662c97df3430cd7ecfe2a05f4",
+      "ends_with_LF": true
+    },
+    {
+      "name": "RootPythonSourceAudit.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/RootPythonSourceAudit.json",
+      "role": "actual three-copy readback and in-memory Python syntax check",
+      "bytes": 3212,
+      "git_sha": "5a3abe7d180820fc670638da1e81de8a41add3c7",
+      "sha256": "109f6acdbb23270b49a3f36ec9208497c7779258c9a763cb56a467baa8b42bd6",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IndependentPythonSourceAudit.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IndependentPythonSourceAudit.json",
+      "role": "independent physical three-copy audit original",
+      "bytes": 1301,
+      "git_sha": "124def398c669e3a487166abc2d278b09ab666ac",
+      "sha256": "10cf9ad6f88d70d0ef02f2fea9e94a1c19ad20538c9e1e230018ac2abd3461c2",
+      "ends_with_LF": false
+    },
+    {
+      "name": "EnvironmentNotice-7472098656.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/EnvironmentNotice-7472098656.md",
+      "role": "complete actual environment coordination notice",
+      "bytes": 11215,
+      "git_sha": "17aae252f4831465a60a9b5b54bb38c896d2bc11",
+      "sha256": "d6f33f2aaac50193a99f34a84f931c2d3ff598b0c3261991b0359e909d9fe0ce",
+      "ends_with_LF": true
+    },
+    {
+      "name": "IndependentEnvironmentNoticeReadback.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/IndependentEnvironmentNoticeReadback.json",
+      "role": "exact independent notice readback",
+      "bytes": 869,
+      "git_sha": "57c969dfe2f6c928e4e2ced07de18db4793db3fb",
+      "sha256": "fe8ddb953eb398a6d38440880e6c1b2841ceaeb734a7d59143fa172f2e32d1d3",
+      "ends_with_LF": false
+    },
+    {
+      "name": "OfficialAssetMetadata.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/OfficialAssetMetadata.json",
+      "role": "fixed release and same-head CI metadata original",
+      "bytes": 2962,
+      "git_sha": "0ef8c0e63f1d371ee7da6b905e3314560b1eb581",
+      "sha256": "d5b47573d50b66ae3a0d2bb827b7c9f7086fa278c661c1b94a9c251011ca6d74",
+      "ends_with_LF": false
+    },
+    {
+      "name": "OfficialWorkflowAndCoordination.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/OfficialWorkflowAndCoordination.json",
+      "role": "pinned packaging source and coordination sample",
+      "bytes": 1753,
+      "git_sha": "28c9b98847cfad774d4f88afc870884a37d6d336",
+      "sha256": "be745ce3934c67e0fb5d74e74a524e22fadb82c1874f6233cd91a0cbd1263d3d",
+      "ends_with_LF": false
+    },
+    {
+      "name": "ArtifactIntent-7472279703.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/ArtifactIntent-7472279703.md",
+      "role": "complete original data-retrieval registration",
+      "bytes": 1431,
+      "git_sha": "5ee7ec0ebd42256d7e983a6f189780f6de7255c1",
+      "sha256": "9826b4cb75d2b14ad28ee1c02af2e7de6c030902b7409e0f6dfaf0f59383d39e",
+      "ends_with_LF": false
+    },
+    {
+      "name": "TransportEvidence.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/TransportEvidence.json",
+      "role": "exact current transport and data-reading commands/results",
+      "bytes": 24276,
+      "git_sha": "34a4e50647ed4876d70cb67903363448a57f6bb8",
+      "sha256": "37748aea74e4553332e5087c3bf0d4d6fcc06b0a9e073f380875e314924fde6b",
+      "ends_with_LF": true
+    },
+    {
+      "name": "DownloadOfficialArchive.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/DownloadOfficialArchive.py",
+      "role": "exact actually executed data download program",
+      "bytes": 3779,
+      "git_sha": "4103f25c68b0094feec8b68e23c384fcf90ffe4b",
+      "sha256": "a54f01c9535684ebc929545035992e936ff3f31aacf91ab87352f4f5bcd455fb",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ReadSelectedArchiveData.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/ReadSelectedArchiveData.py",
+      "role": "exact actually executed selected-member data reader",
+      "bytes": 6630,
+      "git_sha": "7606456af748947de154136198bfaed3c0b204f6",
+      "sha256": "4818d68ffea6dfd08bba3496af47e5bb337a8fe4aa3bf777a857e35aaa0e53b7",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ArchiveDownloadRootReceipt.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/ArchiveDownloadRootReceipt.json",
+      "role": "actual complete root archive download and reread receipt",
+      "bytes": 907,
+      "git_sha": "9a7e3d7b441cad780fd45395e984cb3827196549",
+      "sha256": "b3d4972c048945e64b767e1f29be00287b9863cacf5c467f731dcddbc5792a40",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ArchiveDownloadIndependentReceipt.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/ArchiveDownloadIndependentReceipt.json",
+      "role": "independent full archive readback receipt",
+      "bytes": 1277,
+      "git_sha": "85fa7f090f5cdc6082bdc8a5c0c8cfc7ce2962db",
+      "sha256": "7c6760ca6bf36614a456ff635f7fb84a2c9fd0321fbc1e7ef6597b2cb8a53704",
+      "ends_with_LF": false
+    },
+    {
+      "name": "SelectedDataRootReceipt.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/SelectedDataRootReceipt.json",
+      "role": "complete actual selected-member and ELF/olean data receipt",
+      "bytes": 15296,
+      "git_sha": "70c90cb29d2399ed09e1fb3e28f1598138450629",
+      "sha256": "6476f25db1f49156f776f98bb70fa70cf03c83e78b078d3750f54b0776c82270",
+      "ends_with_LF": true
+    },
+    {
+      "name": "SelectedDataIndependentReceipt.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/SelectedDataIndependentReceipt.json",
+      "role": "independent streamed member comparison and ELF decode receipt",
+      "bytes": 1415,
+      "git_sha": "f7d58911ba456e600c477fcddccab99d7dd3edbe",
+      "sha256": "71f8ca1b1354f48074b671ccca6bbdd9aa88bbae8e06b911b545b41505e98c99",
+      "ends_with_LF": false
+    },
+    {
+      "name": "PreviousPublicationCompleteRecords.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/source-closure-recovery-20261207-01/PreviousPublicationCompleteRecords.json",
+      "role": "all ten previous complete publication originals",
+      "bytes": 38473,
+      "git_sha": "b9bb4bfac49728570a7e9e8342c6c81257442542",
+      "sha256": "24995aa96ac4260250b193a62f885dd5eb37be67861ff83c66c3fb840fafe9fd",
+      "ends_with_LF": true
+    }
+  ],
+  "mathematical_status": {
+    "closure": "Conditional on historical complete source_scan; exact 2817 for frozen combined02/audit02, upper bound only for nonflat02.",
+    "native": 0,
+    "new_acceptances": 0,
+    "historical_public_names": 107,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_S1_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "runtime_boundary": "Actual data archive and twelve non-executable flattened copies do not establish original runtime restoration, lock availability, new runtime PRE or actual Lean results.",
+  "publication": "Requires fresh complete root and independent PRE and POST and force=false expected_sha update. Previous complete originals retained exactly."
+}

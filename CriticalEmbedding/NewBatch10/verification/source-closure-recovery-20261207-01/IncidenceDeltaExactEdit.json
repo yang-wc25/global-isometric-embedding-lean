@@ -1,0 +1,14 @@
+{
+  "from": "That argument survives when d=r+1.",
+  "to": "The pointwise cancellation calculation in those lines can be extracted as a mathematical argument for d=r+1. The public T26 theorem still requires d=r, and applying the calculation on a (p+1)-dimensional kernel chart needs a separate formal proof.",
+  "before": {
+    "bytes": 6232,
+    "git_sha": "75a093efce280991b5b9a4d2edc6398d9990090b",
+    "sha256": "ad6e40dcda2aa65c1b63568dcf0f38c19bbc6763aa60936f354ef27ef32efc74"
+  },
+  "after": {
+    "bytes": 6445,
+    "git_sha": "bf9267b77ce121f123dbddaa4ee5515e78029985",
+    "sha256": "1dfe7ddaa155e3b78d1fe3a545892988e90616097c5cccc6a1496a8575bff131"
+  }
+}

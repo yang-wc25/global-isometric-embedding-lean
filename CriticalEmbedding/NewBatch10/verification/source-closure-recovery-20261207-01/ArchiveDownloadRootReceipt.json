@@ -1,0 +1,28 @@
+{
+  "Lean_or_Lake_commands": 0,
+  "archive_extracted": false,
+  "bytes": 594481375,
+  "decision": "PASS_ACTUAL_OFFICIAL_ARCHIVE_DOWNLOAD_AND_FULL_READBACK",
+  "directory": {
+    "dev": 65040,
+    "inode": 657968,
+    "mode": "0o700"
+  },
+  "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/official-assets-01/lean-4.35.0-linux.tar.zst",
+  "physical": {
+    "dev": 65040,
+    "inode": 657969,
+    "mode": "0o444",
+    "nlink": 1,
+    "uid": 1000
+  },
+  "programs_executed_from_archive": 0,
+  "readback_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "shared_locks_created_or_acquired": 0,
+  "url": "https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst",
+  "utc": [
+    "2026-12-07T05:02:21.860285+00:00",
+    "2026-12-07T05:02:55.217116+00:00"
+  ]
+}
