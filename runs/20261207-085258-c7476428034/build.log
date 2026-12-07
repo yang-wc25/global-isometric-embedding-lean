@@ -1,0 +1,1482 @@
+$ lake build CriticalEmbedding.NewBatch10.MvPolynomialSchwartz CriticalEmbedding.NewBatch10.MvPolynomialSchwartzChecks
+[exit=0 duration=12.37s]
+ℹ [3132/3134] Built CriticalEmbedding.NewBatch10.MvPolynomialEval (3.4s)
+info: CriticalEmbedding/NewBatch10/MvPolynomialEval.lean:62:0: 'CriticalEmbedding.NewBatch10.hasFDerivAt_mvPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3133/3134] Built CriticalEmbedding.NewBatch10.MvPolynomialSchwartz (2.7s)
+ℹ [3134/3134] Built CriticalEmbedding.NewBatch10.MvPolynomialSchwartzChecks (3.3s)
+info: CriticalEmbedding/NewBatch10/MvPolynomialSchwartzChecks.lean:10:0: @CriticalEmbedding.NewBatch10.exists_schwartz_mvPolynomial_eval_mul_hasFDerivAt.{u_1,
+    u_2} : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype.{u_1} ι] [inst_1 : NormedAddCommGroup.{u_2} X]
+  [inst_2 : @NormedSpace.{0, u_2} Real X Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1)]
+  (P : @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+  (z :
+    ι →
+      @ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+        (@UniformSpace.toTopologicalSpace.{u_2} X
+          (@PseudoMetricSpace.toUniformSpace.{u_2} X
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+        Complex.instAddCommMonoid
+        (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+        (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+            instInnerProductSpaceRealComplex)))
+  (ψ :
+    @SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex)),
+  @Exists.{u_2 + 1}
+    (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        instInnerProductSpaceRealComplex))
+    fun
+      (φ :
+        @SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+            instInnerProductSpaceRealComplex)) =>
+    And
+      (∀ (x : X),
+        @Eq.{1} Complex
+          (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+            (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                instInnerProductSpaceRealComplex))
+            X (fun (x : X) => Complex)
+            (@SchwartzMap.instFunLike.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+              (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                instInnerProductSpaceRealComplex))
+            φ x)
+          (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+            (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}
+              (@RingHom.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                  (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                  (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                (@Semiring.toNonAssocSemiring.{0} Complex
+                  (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+              (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+              (fun (x : @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) => Complex)
+              (@RingHom.instFunLike.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                  (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                  (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                  (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                (@Semiring.toNonAssocSemiring.{0} Complex
+                  (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+              (@MvPolynomial.eval.{0, u_1} Complex ι Complex.instCommSemiring fun (i : ι) =>
+                @DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+                  (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                    (@UniformSpace.toTopologicalSpace.{u_2} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                    (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        instInnerProductSpaceRealComplex)))
+                  X (fun (x : X) => Complex)
+                  (@ContinuousLinearMap.funLike.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                    (@UniformSpace.toTopologicalSpace.{u_2} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                    (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        instInnerProductSpaceRealComplex)))
+                  (z i) x)
+              P)
+            (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+              (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                  instInnerProductSpaceRealComplex))
+              X (fun (x : X) => Complex)
+              (@SchwartzMap.instFunLike.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                  instInnerProductSpaceRealComplex))
+              ψ x)))
+      (∀ (x : X),
+        @HasFDerivAt.{0, u_2, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) X
+          (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)
+          (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+          (@UniformSpace.toTopologicalSpace.{u_2} X
+            (@PseudoMetricSpace.toUniformSpace.{u_2} X
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+          Complex Complex.addCommGroup
+          (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+              instInnerProductSpaceRealComplex))
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+          (fun (y : X) =>
+            @DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+              (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                  instInnerProductSpaceRealComplex))
+              X (fun (x : X) => Complex)
+              (@SchwartzMap.instFunLike.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                  instInnerProductSpaceRealComplex))
+              φ y)
+          (@HAdd.hAdd.{u_2, u_2, u_2}
+            (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@RingHom.id.{0} Real
+                (@Semiring.toNonAssocSemiring.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              X
+              (@UniformSpace.toTopologicalSpace.{u_2} X
+                (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+              (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+              (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+              (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  instInnerProductSpaceRealComplex)))
+            (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+              (@UniformSpace.toTopologicalSpace.{u_2} X
+                (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+              Complex.instAddCommMonoid
+              (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+              (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  instInnerProductSpaceRealComplex)))
+            (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@RingHom.id.{0} Real
+                (@Semiring.toNonAssocSemiring.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              X
+              (@UniformSpace.toTopologicalSpace.{u_2} X
+                (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+              (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+              (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+              (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  instInnerProductSpaceRealComplex)))
+            (@instHAdd.{u_2}
+              (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex)))
+              (@ContinuousLinearMap.add.{0, 0, u_2, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex))
+                (@IsSemitopologicalSemiring.toContinuousAdd.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+                  (@IsSemitopologicalRing.toIsSemitopologicalSemiring.{0} Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                    (@IsTopologicalRing.toIsSemitopologicalRing.{0} Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                      (@IsTopologicalDivisionRing.toIsTopologicalRing.{0} Complex
+                        (@Field.toDivisionRing.{0} Complex Complex.instField)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                        (@NormedDivisionRing.to_isTopologicalDivisionRing.{0} Complex
+                          (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField))))))))
+            (@HSMul.hSMul.{0, u_2, u_2} Complex
+              (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex)))
+              (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex)))
+              (@instHSMul.{0, u_2} Complex
+                (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex)))
+                (@ContinuousLinearMap.instSMul.{0, 0, u_2, 0, 0} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  (@AddCommGroup.toAddCommMonoid.{0} Complex Complex.addCommGroup)
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex))
+                  Complex
+                  (@NonUnitalNonAssocSemiring.toDistribSMul.{0} Complex
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))))
+                  (@Algebra.to_smulCommClass.{0, 0} Real Complex
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real (@NormedField.toField.{0} Real Real.normedField)))
+                    (@Ring.toSemiring.{0} Complex
+                      (@SeminormedRing.toRing.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@NormedAlgebra.toAlgebra.{0, 0} Real Complex Real.normedField
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+                      (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike)))
+                  (@SeparatelyContinuousMul.to_continuousSMul.{0} Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instMul
+                    (@IsSemitopologicalSemiring.toSeparatelyContinuousMul.{0} Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+                      (@IsSemitopologicalRing.toIsSemitopologicalSemiring.{0} Complex
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                        (@IsTopologicalRing.toIsSemitopologicalRing.{0} Complex
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                          (@IsTopologicalDivisionRing.toIsTopologicalRing.{0} Complex
+                            (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            (@UniformSpace.toTopologicalSpace.{0} Complex
+                              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                            (@NormedDivisionRing.to_isTopologicalDivisionRing.{0} Complex
+                              (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)))))))))
+              (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}
+                (@RingHom.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                  (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                    (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                    (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                    (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                  (@Semiring.toNonAssocSemiring.{0} Complex
+                    (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+                (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                (fun (x : @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) => Complex)
+                (@RingHom.instFunLike.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                  (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                    (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                    (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                    (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                  (@Semiring.toNonAssocSemiring.{0} Complex
+                    (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+                (@MvPolynomial.eval.{0, u_1} Complex ι Complex.instCommSemiring fun (i : ι) =>
+                  @DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+                    (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                      (@UniformSpace.toTopologicalSpace.{u_2} X
+                        (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                      (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                      Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      Complex.instAddCommMonoid
+                      (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                      (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                          instInnerProductSpaceRealComplex)))
+                    X (fun (x : X) => Complex)
+                    (@ContinuousLinearMap.funLike.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                      (@UniformSpace.toTopologicalSpace.{u_2} X
+                        (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                      (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                      Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      Complex.instAddCommMonoid
+                      (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                      (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                          instInnerProductSpaceRealComplex)))
+                    (z i) x)
+                P)
+              (@fderiv.{0, u_2, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                Complex Complex.addCommGroup
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex))
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                (fun (y : X) =>
+                  @DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+                    (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                        instInnerProductSpaceRealComplex))
+                    X (fun (x : X) => Complex)
+                    (@SchwartzMap.instFunLike.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                        instInnerProductSpaceRealComplex))
+                    ψ y)
+                x))
+            (@HSMul.hSMul.{0, u_2, u_2} Complex
+              (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                Complex.instAddCommMonoid
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex)))
+              (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                (@UniformSpace.toTopologicalSpace.{u_2} X
+                  (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                Complex.instAddCommMonoid
+                (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    instInnerProductSpaceRealComplex)))
+              (@instHSMul.{0, u_2} Complex
+                (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex)))
+                (@ContinuousLinearMap.instSMul.{0, 0, u_2, 0, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex))
+                  Complex
+                  (@NonUnitalNonAssocSemiring.toDistribSMul.{0} Complex
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))))
+                  (@Algebra.to_smulCommClass.{0, 0} Real Complex
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real (@NormedField.toField.{0} Real Real.normedField)))
+                    (@Ring.toSemiring.{0} Complex
+                      (@SeminormedRing.toRing.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@NormedAlgebra.toAlgebra.{0, 0} Real Complex Real.normedField
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+                      (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike)))
+                  (@SeparatelyContinuousMul.to_continuousSMul.{0} Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instMul
+                    (@IsSemitopologicalSemiring.toSeparatelyContinuousMul.{0} Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+                      (@IsSemitopologicalRing.toIsSemitopologicalSemiring.{0} Complex
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                        (@IsTopologicalRing.toIsSemitopologicalRing.{0} Complex
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                          (@IsTopologicalDivisionRing.toIsTopologicalRing.{0} Complex
+                            (@Field.toDivisionRing.{0} Complex Complex.instField)
+                            (@UniformSpace.toTopologicalSpace.{0} Complex
+                              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                            (@NormedDivisionRing.to_isTopologicalDivisionRing.{0} Complex
+                              (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)))))))))
+              (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+                (@SchwartzMap.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                    instInnerProductSpaceRealComplex))
+                X (fun (x : X) => Complex)
+                (@SchwartzMap.instFunLike.{u_2, 0} X Complex inst_1 inst_2 Complex.instNormedAddCommGroup
+                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+                    instInnerProductSpaceRealComplex))
+                ψ x)
+              (@Finset.sum.{u_1, u_2} ι
+                (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex)))
+                (@ContinuousLinearMap.addCommMonoid.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                  (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                  (@UniformSpace.toTopologicalSpace.{u_2} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                  Complex.instAddCommMonoid
+                  (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                  (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      instInnerProductSpaceRealComplex))
+                  (@IsSemitopologicalSemiring.toContinuousAdd.{0} Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+                    (@IsSemitopologicalRing.toIsSemitopologicalSemiring.{0} Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                      (@IsTopologicalRing.toIsSemitopologicalRing.{0} Complex
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing))
+                        (@IsTopologicalDivisionRing.toIsTopologicalRing.{0} Complex
+                          (@Field.toDivisionRing.{0} Complex Complex.instField)
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          (@NormedDivisionRing.to_isTopologicalDivisionRing.{0} Complex
+                            (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)))))))
+                (@Finset.univ.{u_1} ι inst) fun (i : ι) =>
+                @HSMul.hSMul.{0, u_2, u_2} Complex
+                  (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                    (@UniformSpace.toTopologicalSpace.{u_2} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                    (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        instInnerProductSpaceRealComplex)))
+                  (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                    (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                    (@UniformSpace.toTopologicalSpace.{u_2} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1)) Complex
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                    Complex.instAddCommMonoid
+                    (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                    (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                      (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        instInnerProductSpaceRealComplex)))
+                  (@instHSMul.{0, u_2} Complex
+                    (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                      (@UniformSpace.toTopologicalSpace.{u_2} X
+                        (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                      (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                      Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      Complex.instAddCommMonoid
+                      (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                      (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                          instInnerProductSpaceRealComplex)))
+                    (@ContinuousLinearMap.instSMul.{0, 0, u_2, 0, 0} Real Real Real.semiring Real.semiring
+                      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                      (@UniformSpace.toTopologicalSpace.{u_2} X
+                        (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                      (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                      Complex
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                      Complex.instAddCommMonoid
+                      (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                      (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                          instInnerProductSpaceRealComplex))
+                      Complex
+                      (@NonUnitalNonAssocSemiring.toDistribSMul.{0} Complex
+                        (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                          (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                            (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex
+                              Complex.instNonUnitalCommRing))))
+                      (@Algebra.to_smulCommClass.{0, 0} Real Complex
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real (@NormedField.toField.{0} Real Real.normedField)))
+                        (@Ring.toSemiring.{0} Complex
+                          (@SeminormedRing.toRing.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                        (@NormedAlgebra.toAlgebra.{0, 0} Real Complex Real.normedField
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+                          (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike)))
+                      (@SeparatelyContinuousMul.to_continuousSMul.{0} Complex
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                        Complex.instMul
+                        (@IsSemitopologicalSemiring.toSeparatelyContinuousMul.{0} Complex
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex
+                                Complex.instNonUnitalCommRing)))
+                          (@IsSemitopologicalRing.toIsSemitopologicalSemiring.{0} Complex
+                            (@UniformSpace.toTopologicalSpace.{0} Complex
+                              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                            (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                              (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex
+                                Complex.instNonUnitalCommRing))
+                            (@IsTopologicalRing.toIsSemitopologicalRing.{0} Complex
+                              (@UniformSpace.toTopologicalSpace.{0} Complex
+                                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                              (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                                (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex
+                                  Complex.instNonUnitalCommRing))
+                              (@IsTopologicalDivisionRing.toIsTopologicalRing.{0} Complex
+                                (@Field.toDivisionRing.{0} Complex Complex.instField)
+                                (@UniformSpace.toTopologicalSpace.{0} Complex
+                                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                                (@NormedDivisionRing.to_isTopologicalDivisionRing.{0} Complex
+                                  (@NormedField.toNormedDivisionRing.{0} Complex Complex.instNormedField)))))))))
+                  (@DFunLike.coe.{u_1 + 1, u_1 + 1, 1}
+                    (@RingHom.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                      (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                        (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                        (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                        (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat
+                          (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                      (@Semiring.toNonAssocSemiring.{0} Complex
+                        (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+                    (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                    (fun (x : @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) => Complex)
+                    (@RingHom.instFunLike.{u_1, 0} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex
+                      (@AddMonoidAlgebra.nonAssocSemiring.{0, u_1} Complex
+                        (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                        (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                        (@Finsupp.instAddZeroClass.{u_1, 0} ι Nat
+                          (@AddMonoid.toAddZeroClass.{0} Nat Nat.instAddMonoid)))
+                      (@Semiring.toNonAssocSemiring.{0} Complex
+                        (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)))
+                    (@MvPolynomial.eval.{0, u_1} Complex ι Complex.instCommSemiring fun (j : ι) =>
+                      @DFunLike.coe.{u_2 + 1, u_2 + 1, 1}
+                        (@ContinuousLinearMap.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                          (@UniformSpace.toTopologicalSpace.{u_2} X
+                            (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                          (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                          Complex
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          Complex.instAddCommMonoid
+                          (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                          (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                              instInnerProductSpaceRealComplex)))
+                        X (fun (x : X) => Complex)
+                        (@ContinuousLinearMap.funLike.{0, 0, u_2, 0} Real Real Real.semiring Real.semiring
+                          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+                          (@UniformSpace.toTopologicalSpace.{u_2} X
+                            (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1))))
+                          (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_1))
+                          Complex
+                          (@UniformSpace.toTopologicalSpace.{0} Complex
+                            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+                          Complex.instAddCommMonoid
+                          (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_1) inst_2)
+                          (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+                            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+                              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                              instInnerProductSpaceRealComplex)))
+                        (z j) x)
+                    (@DFunLike.coe.{u_1 + 1, u_1 + 1, u_1 + 1}
+                      (@Derivation.{0, u_1, u_1} Complex (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                        (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex.instCommSemiring
+                        (@AddMonoidAlgebra.commSemiring.{0, u_1} Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          Complex.instCommSemiring (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid))
+                        (@AddMonoidAlgebra.instAddCommMonoid.{0, u_1} Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+                        (@AddMonoidAlgebra.algebra.{0, 0, u_1} Complex Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          Complex.instCommSemiring (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@Algebra.id.{0} Complex Complex.instCommSemiring)
+                          (@AddCommMonoid.toAddMonoid.{u_1}
+                            (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                            (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid)))
+                        (@Semiring.toModule.{u_1} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                          (@CommSemiring.toSemiring.{u_1} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                            (@AddMonoidAlgebra.commSemiring.{0, u_1} Complex
+                              (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                              Complex.instCommSemiring
+                              (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid))))
+                        (@AddMonoidAlgebra.instModule.{0, 0, u_1} Complex Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@Semiring.toModule.{0} Complex
+                            (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))))
+                      (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                      (fun (x : @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) =>
+                        @MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                      (@Derivation.instFunLike.{0, u_1, u_1} Complex
+                        (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                        (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring) Complex.instCommSemiring
+                        (@AddMonoidAlgebra.commSemiring.{0, u_1} Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          Complex.instCommSemiring (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid))
+                        (@AddMonoidAlgebra.instAddCommMonoid.{0, u_1} Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))
+                        (@AddMonoidAlgebra.algebra.{0, 0, u_1} Complex Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          Complex.instCommSemiring (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@Algebra.id.{0} Complex Complex.instCommSemiring)
+                          (@AddCommMonoid.toAddMonoid.{u_1}
+                            (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                            (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid)))
+                        (@Semiring.toModule.{u_1} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                          (@CommSemiring.toSemiring.{u_1} (@MvPolynomial.{u_1, 0} ι Complex Complex.instCommSemiring)
+                            (@AddMonoidAlgebra.commSemiring.{0, u_1} Complex
+                              (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                              Complex.instCommSemiring
+                              (@Finsupp.instAddCommMonoid.{u_1, 0} ι Nat Nat.instAddCommMonoid))))
+                        (@AddMonoidAlgebra.instModule.{0, 0, u_1} Complex Complex
+                          (@Finsupp.{u_1, 0} ι Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring)
+                          (@Semiring.toModule.{0} Complex
+                            (@CommSemiring.toSemiring.{0} Complex Complex.instCommSemiring))))
+                      (@MvPolynomial.pderiv.{0, u_1} Complex ι Complex.instCommSemiring i) P))
+                  (z i))))
+          x)
+info: CriticalEmbedding/NewBatch10/MvPolynomialSchwartzChecks.lean:17:0: 'CriticalEmbedding.NewBatch10.exists_schwartz_mvPolynomial_eval_mul_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3134 jobs).
