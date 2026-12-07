@@ -58,6 +58,36 @@ private theorem reduce_padded_tests {X Y : Type*} [Fintype X] [Fintype Y] (Δ : 
       ((rank u).le.trans hu) ((rank w).le.trans hw) (hfull u).2 (hfull w).2
     exact (kernel_finrank_le f P (D u) (D w)).trans ((kernel_union_finrank e P (Z u) (Z w)).le.trans hp)
 
+/-- Unfold the registered table with the incidence types still
+abstract, so the support certificate retains the same finite matrices. -/
+private theorem reduce_registered_tests {L A O Q T : Type*}
+    [Fintype L] [Fintype A] [Fintype O] [Fintype Q] [Fintype T]
+    {inc : L → A → Prop} [Fintype (Edge inc)] {m : ℕ} (Δ : ℕ)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop)
+    (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc O) Q T) (o : Option L)
+    (e : Fin v ≃ FundingVertex L A (O ⊕ Edge inc) Q T m)
+    (P : Matrix (Fin n) (FundingVertex L A (O ⊕ Edge inc) Q T m) ℝ)
+    (small : (Fin q → ℝ) → Prop) :
+    let f := vertexEmbedding (inc := inc) (I₀ := O) (Q := Q) (T := T) (m := m) o
+    let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+    let D := fun u => combination B u
+    let R := rewrittenRegisteredMatrix layout en c name o e
+    let sample := P.submatrix id e
+    (∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
+      (∀ u,(R u).IsSymm ∧ ∀ i j,j∉whole i → R u i j=0) ∧
+      ∀ u,small u → ∃ g : SparseStarMenu n v 6000000000 Δ,∀ i j,j∉g.val i → R u i j=0) →
+    (∀ g : SparseStarMenu n v 6000000000 Δ,∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm →
+      (∀ i j,j∉g.val i → Z i j=0) → sample*Z*sample.transpose=0 → Z.rank≤2) →
+    (∀ g : Fin v → Finset (Fin v),(∀ i,(g i).card≤Δ+1) → ∀ Z Y : Matrix (Fin v) (Fin v) ℝ,
+      Z.IsSymm → Y.IsSymm → Z.rank≤2 → Y.rank≤2 → (∀ i j,j∉g i → Z i j=0) →
+      (∀ i j,j∉g i → Y i j=0) →
+      Module.finrank ℝ (Funded.supportedFirstKernel sample (columnSet Z∪columnSet Y))≤1) →
+    (∀ u,small u → evaluate (P.submatrix id f) (D u)=0 → (D u).rank≤2) ∧
+    (∀ u w,(D u).rank≤2 → (D w).rank≤2 →
+      Module.finrank ℝ (Funded.supportedFirstKernel (P.submatrix id f) (columnSet (D u)∪columnSet (D w)))≤1) := by
+  intro f B D R sample graph hshort hpair
+  exact reduce_padded_tests Δ e f P D small graph hshort hpair
+
 /-- On the canonical full material sample, the formal rank and pair
 tests descend to the actual reduced graph with the identical coefficients. -/
 theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)
@@ -83,10 +113,10 @@ theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)
     (∀ u w, (D u).rank ≤ 2 → (D w).rank ≤ 2 →
       Module.finrank ℝ (Funded.supportedFirstKernel restricted (columnSet (D u) ∪ columnSet (D w))) ≤ 1) := by
   intro Δ layout f B sample hshort hpair D restricted
-  apply reduce_padded_tests Δ e f P D (fun u => unrelatedCount (ordinarySlots name) u≤3*n)
-  · exact rewritten_row_graph hn pos e l r hl hr en c hc name o
-  · exact hshort
-  · exact hpair
+  have graph := rewritten_row_graph hn pos e l r hl hr en c hc name o
+  exact reduce_registered_tests (L := OldLine n) (A := RetainedPlanePoint n) (O := I₀)
+    (Q := Quints n) (T := Triples n) (inc := oldIncidence pos) (m := colors n)
+    Δ layout en c name o e P (fun u => unrelatedCount (ordinarySlots name) u≤3*n) graph hshort hpair
 
 /-- Outputs on a fixed pair of selected cutoff arrays. The first matrix
 is expressed entirely through the same smooth effective material fields. -/

@@ -65,7 +65,8 @@ theorem fixedRewrittenMetric_null (C : ℕ) (hn : max 600 (largeProjectedSparseR
     have hd := (hh.2.1.contDiffAt ((isOpen_univ.prod hh.1).mem_nhds
       (show (t,x) ∈ univ ×ˢ V from ⟨mem_univ _,hx⟩))).differentiableAt (by simp)
     have hs : DifferentiableAt ℝ (fun u => F (u,x)) t :=
-      hd.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+      DifferentiableAt.comp (g := F) (f := fun u : Fin p → ℝ => (u,x)) t hd
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
     have he := ((rawElementaryMatrix (n := n) e).hasFDerivAt.comp t hs.hasFDerivAt).fderiv
     change Surjective (fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t)
     rw [show fderiv ℝ (fun u => rawElementaryMatrix e (F (u,x))) t = _ from he]
@@ -192,6 +193,40 @@ private theorem affine_rows_from_padded_graph {n Δ a : ℕ} {L : Type*}
 
 end Sublist
 
+section RegisteredGraph
+
+variable {A L I₀ Q T : Type*} [Fintype A] [Fintype L] [Fintype I₀] [Fintype Q] [Fintype T]
+    {inc : L → A → Prop} [Fintype (Edge inc)] {m q n v a Δ : ℕ}
+
+def rewrittenShortAvoidance
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ) (n : ℕ) : Prop :=
+  let j := vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o
+  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+  let Y := (P.submatrix id e.symm).submatrix id j
+  ∀ u : Fin q → ℝ,unrelatedCount (ordinarySlots name) u≤3*n → combination (actualRows Y B) u≠ -g
+
+private theorem registered_affine_short_of_line_graph
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ)
+    (he : ∀ star : Fin v → Finset (Fin v),(∑ i,(star i).card)≤6000000000*n*(Nat.sqrt n+1) →
+      ∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm → (∀ i j,j∉star i → Z i j=0) → P*Z*P.transpose≠ -g)
+    (diag : L → Fin v) (graph : rewrittenLineGraph n Δ diag
+      (rewrittenRegisteredMatrix (m := m) layout en c name o e)
+      (fun u => unrelatedCount (ordinarySlots name) u≤3*n)) :
+    rewrittenShortAvoidance e layout en c name o P g n :=
+  affine_rows_from_padded_graph (n := n) (Δ := Δ) e
+    (vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o) P g
+    (fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o)))
+    (rewrittenRegisteredMatrix (m := m) layout en c name o e)
+    (fun u => unrelatedCount (ordinarySlots name) u≤3*n) (fun _ => rfl) diag graph he
+
+end RegisteredGraph
+
 section IssuedTable
 
 variable {I₀ J₀ : Type*} [Fintype I₀] [Fintype J₀] {n a v q : ℕ}
@@ -212,18 +247,14 @@ theorem rewrittenFundedAffine_short (hn : 9 ≤ n) (pos : 0 < n)
     (he : ∀ star : Fin v → Finset (Fin v), (∑ i, (star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
       ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j, j ∉ star i → Z i j = 0) →
         P*Z*P.transpose ≠ -g) :
-    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
-    let Y := (P.submatrix id e.symm).submatrix id f
-    ∀ u : Fin q → ℝ, unrelatedCount (ordinarySlots name) u ≤ 3*n → combination (actualRows Y B) u ≠ -g := by
-  intro layout f B Y
-  let R := rewrittenRegisteredMatrix (m := colors n) layout enabled c name o e
-  let accept := fun u : Fin q → ℝ => unrelatedCount (ordinarySlots name) u≤3*n
-  let diag := fun j : OldLine n => e.symm (.inl (.inl j))
-  have graph : rewrittenLineGraph n (extendedDegree (oldDegree n)) diag R accept :=
-    rewritten_row_graph_with_line_diagonals hn pos e l r hl hr enabled c hc name o
-  exact affine_rows_from_padded_graph (n := n) e f P g B R accept (fun _ => rfl) diag graph he
+    rewrittenShortAvoidance (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n)
+      (m := colors n) e (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a))
+      enabled c name o P g n :=
+  registered_affine_short_of_line_graph (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n)
+    (m := colors n) (n := n) (Δ := extendedDegree (oldDegree n)) e
+    (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)) enabled c name o P g he
+    (fun j : OldLine n => e.symm (.inl (.inl j)))
+    (rewritten_row_graph_with_line_diagonals hn pos e l r hl hr enabled c hc name o)
 
 /-- The number of all funded positions need not be small. Only the
 number of ordinary positions belonging to the requested sublist is

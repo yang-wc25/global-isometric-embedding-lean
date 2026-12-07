@@ -279,12 +279,12 @@ theorem actual_paid_interval [CompactSpace M] (pos : 0<n) (name : Fin q ≃ Full
   let v₀ := mvfderiv I (fun y => Φ y (target s)) x
   let r (t : Fin 5) := mvfderiv I (fun y => Φ y (row t)) x
   have hrows (t : Fin 5) : r t = B + (t.val : ℝ) • D₀ + ((t.val : ℝ)^2*ε) • v₀ + (t.val : ℝ)^3 • β₀ := by
-    apply A.measured_first_on_site η (χ s) (fun s u hsu h => hdis s u hsu (congrArg Prod.snd h))
+    exact A.measured_first_on_site η (χ s) (fun s u hsu h => hdis s u hsu (congrArg Prod.snd h))
       s (row t) t (on_site_slots pos name target color s p copy t) (hone s) hx b Φ ε
-      (Eventually.of_forall hsolve) _ _ B D₀ β₀
-    · exact ((contDiff_apply ℝ (fun _ : Fin q => ℝ) (row t)).comp_contMDiff hb).mdifferentiableAt (by simp)
-    · exact ((contDiff_apply ℝ (fun _ : Fin q => ℝ) (target s)).comp_contMDiff hΦ).mdifferentiableAt (by simp)
-    · exact baseline_first pos name layout c G ρ oldSupply θ bankSupply hG hθ hbank hnn a j x hxa t
+      (Eventually.of_forall hsolve)
+      (((contDiff_apply ℝ (fun _ : Fin q => ℝ) (row t)).comp_contMDiff hb).mdifferentiableAt (by simp))
+      (((contDiff_apply ℝ (fun _ : Fin q => ℝ) (target s)).comp_contMDiff hΦ).mdifferentiableAt (by simp))
+      B D₀ β₀ (baseline_first pos name layout c G ρ oldSupply θ bankSupply hG hθ hbank hnn a j x hxa t)
   apply receiver_return B.toLinearMap D v β ε pulse (ne_of_gt hε.1) (fun t => (r t).toLinearMap)
   intro t
   exact congrArg ContinuousLinearMap.toLinearMap (hrows t)

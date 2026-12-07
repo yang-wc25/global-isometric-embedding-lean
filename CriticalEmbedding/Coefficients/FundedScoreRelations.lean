@@ -249,8 +249,8 @@ private theorem retained_submatrix_independence (e : Fin v ≃ N)
   exact retained_independence protectedNames erased s name
     (fun i => (row i).submatrix e e) (fun j => (opt j).submatrix e e) hfull
 
-private theorem submatrix_ambient_combination (e : Fin v ≃ N) (name : Fin q ↪ K)
-    (row : K → Matrix N N ℝ) (w : Fin q → ℝ) :
+private theorem submatrix_ambient_combination {s : ℕ} (e : Fin v ≃ N) (name : Fin q ↪ Fin s)
+    (row : Fin s → Matrix N N ℝ) (w : Fin q → ℝ) :
     (combination row (ambientCoefficient name w)).submatrix e e=
       ∑ j,w j • (row (name j)).submatrix e e := by
   have he := sum_ambientCoefficient name w row
@@ -258,8 +258,8 @@ private theorem submatrix_ambient_combination (e : Fin v ≃ N) (name : Fin q �
   have h := congrArg (fun Z : Matrix N N ℝ => Z (e i) (e k)) he
   simpa only [combination,Matrix.sum_apply,Matrix.smul_apply,Matrix.submatrix_apply] using h
 
-private theorem combination_submatrix_of_eq (e : Fin v ≃ N) (name : Fin q ↪ K)
-    (row : K → Matrix N N ℝ) (w : Fin q → ℝ) (D : Matrix N N ℝ)
+private theorem combination_submatrix_of_eq {s : ℕ} (e : Fin v ≃ N) (name : Fin q ↪ Fin s)
+    (row : Fin s → Matrix N N ℝ) (w : Fin q → ℝ) (D : Matrix N N ℝ)
     (h : D=combination row (ambientCoefficient name w)) :
     (∑ j,w j • (row (name j)).submatrix e e)=D.submatrix e e :=
   (submatrix_ambient_combination e name row w).symm.trans
