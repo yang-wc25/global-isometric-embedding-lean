@@ -1127,3 +1127,329 @@ two sources therefore keep their existing interfaces and original material
 objects. The pointwise transport does not by itself give the actual
 columns, guard, mask, selected-label grouping, closed-domain extension or
 early uniform price. These remain explicit, and Theorem1 remains OPEN.
+
+## Actual C71 consumption of the MTJ coordinate theorem
+
+At `e3dd01b30fc6f3f69a45e12a0a48340c5965c02e`, the original C owner has changed
+SelectedLabelGeometry.coordinates to a continuous linear equivalence.
+Its existing weight_same and coefficient_same now call
+PhysicalMeanMenu.intensity_eq_in_coordinates directly. The new
+NativeMeanGraphSelection.exists_selectedLabelGeometry_of_native_graph
+builds that same selected geometry from a real kernel graph, full named
+columns, a common open window, matching mask/guard, and a compact cutoff.
+The root read both canonical files. This records an actual source-level
+integration, not a Colab acceptance.
+
+The original unit builder's placement is already supplied by the original
+EnergyAgreement, using the actual spatial name. In the existing unit
+caller, the placed argument may be supplied directly as:
+
+~~~lean
+(fun x hx ↦
+  let z : D.domain := ⟨x,hx⟩
+  (pol a).active x z (G.labels z a).1 (G.labels z a).2
+    (spatialMaterialName_center G.labels z a))
+~~~
+
+No new inclusion D.domain⊆G.centers a is needed for this particular
+argument. Compact center coverage, all-width raw-mark identity and the
+actual scalar density still retain their own duties.
+
+The unit path requires raw marks even at inactive labels throughout
+D.domain. A zero mask or guard does not erase Coefficients.marks.
+C70's singleton fiberMenu gives one genuine full-column identity; every
+slot in a signed menu must still be matched with the same original law
+and angular integrand. C71's nativeLaw_of_inactive and nativeOccupiedSites_sum
+remove actual zero-measure integrals; they do not supply a pointwise
+raw-mark identity. The original C builder and MTJ's original finite-test
+route remain available with their stated premises. No paper counterexample
+is asserted.
+
+## Complete B-owner repair handoff
+
+These are complete proposed replacements for the already failing B
+declarations. They are placed in this existing coordination README only
+to deliver exact code to that path's owner; no B source or new checking
+file is written. The user's ownership boundary and the unanswered
+[7489432577](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7489432577)
+scope request remain in force. Each candidate was checked against the
+original source and fixed primary APIs by its author and another original
+team member. None has run in Lean, and splitting a declaration is not a
+claim that its default-heartbeat gate now passes.
+
+The ComparisonFirstArray replacement is already complete in
+[7490031860](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7490031860).
+All other replacements below preserve the original public hypotheses,
+actual maps, tensor, schedule, fee and series. No import or budget change
+is proposed.
+
+### PhysicalQuarticContinuation
+
+Keep the field_smooth head and replace its body after := by with:
+
+~~~lean
+  classical
+  change ContMDiff IM IY ∞ (Q.mean i + ∑ j : Fin (Q.count i), Q.realField i j)
+  exact (Q.meanSmooth i).add
+    (contMDiff_finsetSum' (t := Finset.univ) (f := Q.realField i)
+      (fun j _ ↦ Q.realSmooth i j))
+~~~
+
+Keep the coefficient_apply head and replace its body after := by with:
+
+~~~lean
+  let L (h : Fin 4) : Tensor := linearStrain (I := IM) μ F (Q.field h)
+  let G₀ : Tensor := inducedMetric (I := IM) (Q.field 0)
+  let G₁ : Tensor := inducedMetric (I := IM) (Q.field 1)
+  let C₀₁ : Tensor := metricCrossTerm (I := IM) (Q.field 0) (Q.field 1)
+  let C₀₂ : Tensor := metricCrossTerm (I := IM) (Q.field 0) (Q.field 2)
+  have eqn : quarticDefectCoefficient μ T F (Q.field 0) (Q.field 1)
+      (Q.field 2) (Q.field 3) i = Q.forcing T i - L i := by
+    fin_cases i
+    · change -(L 0) = (0 : Tensor) - L 0
+      exact (zero_sub (L 0)).symm
+    · change T.val - (L 1 + G₀) = (T.val - G₀) - L 1
+      abel
+    · change -(L 2 + C₀₁) = -C₀₁ - L 2
+      abel
+    · change -(L 3 + C₀₂ + G₁) = -(C₀₂ + G₁) - L 3
+      abel
+  simpa only [Pi.sub_apply, LinearMap.sub_apply, L] using
+    congrArg (fun H : Tensor ↦ H x a d) eqn
+~~~
+
+There are six real derivative occurrences in three real/imaginary pairs.
+At original lines 101--102, use:
+
+~~~lean
+Complex.ofReal (deriv (γ (Q.realField i j) : ℝ → ℝ) (0 : ℝ)) +
+  Complex.I * Complex.ofReal (deriv (γ (Q.imagField i j) : ℝ → ℝ) (0 : ℝ))
+~~~
+
+At both the original line-334 theorem statement and line-367 have dem,
+use the following same pair, retaining the surrounding carrier and price:
+
+~~~lean
+Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ)) +
+  Complex.I * Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ))
+~~~
+
+These casts state the original real derivative unambiguously before
+complexification. They do not change the packet specification.
+
+### PhysicalInstalledJetBalance
+
+Keep the nativeInstallation_balance_jet head and replace its full body
+after := by with:
+
+~~~lean
+  let S := nativeInstallationRemainder g (F 0) H m μ e c s
+  let E := fun i ↦ nativeInstallationStage F H slope i e c s
+  let weight := fun i ↦ (slope i / μ)^2
+  let part : ℕ → X → ChartForm X := fun i z ↦ weight i • E i z
+  have aff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (s : ℝ) • z) y :=
+    (contDiff_const.add (((s : ℝ) • ContinuousLinearMap.id ℝ X).contDiff)).contDiffAt
+  have hz : c + (s : ℝ) • y ∈ e.target := hy
+  have Rreg (i : ℕ) (hi : i ≤ m) : ContDiffAt ℝ k (nativeInstallationMetric g (F i) e c s) y :=
+    (((chartTensorField_originalResidual_contDiffOn e he g (F i) (hF i hi)).contDiffAt
+      (e.open_target.mem_nhds hz)).comp y aff).of_le (by simp)
+  have Hreg (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (nativeInstallationDebit (H i) e c s) y :=
+    (((maximalTensorCoordinates_contDiffOn he (hH i (Finset.mem_range.mp hi)).2).contDiffAt
+      (e.open_target.mem_nhds hz)).comp y aff).of_le (by simp)
+  have hS : ContDiffAt ℝ k S y := by
+    change ContDiffAt ℝ k (fun z : X ↦ (μ^2)⁻¹ •
+      (nativeInstallationMetric g (F 0) e c s z -
+        ∑ i ∈ Finset.range m, nativeInstallationDebit (H i) e c s z)) y
+    exact ((Rreg 0 (Nat.zero_le m)).sub
+      (ContDiffAt.sum (f := fun i ↦ nativeInstallationDebit (H i) e c s) Hreg)).const_smul ((μ^2)⁻¹)
+  have hE (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (E i) y := by
+    change ContDiffAt ℝ k (nativeInstallationStage F H slope i e c s) y
+    rw [nativeInstallationStage_eq g F H slope i e c s]
+    change ContDiffAt ℝ k (fun z : X ↦ ((slope i)^2)⁻¹ •
+      (nativeInstallationMetric g (F i) e c s z -
+       nativeInstallationMetric g (F (i+1)) e c s z - nativeInstallationDebit (H i) e c s z)) y
+    have him := Finset.mem_range.mp hi
+    exact (((Rreg i him.le).sub (Rreg (i+1) (by omega))).sub (Hreg i hi)).const_smul (((slope i)^2)⁻¹)
+  have mix (i : ℕ) (hi : i ∈ Finset.range m) : ContDiffAt ℝ k (part i) y := by
+    change ContDiffAt ℝ k (fun z : X ↦ weight i • E i z) y
+    exact (hE i hi).const_smul (weight i)
+  have germ : chartHistoryTensor g ((s : ℝ)*μ) (F m) (nativeChart e c s) =ᶠ[𝓝 y]
+      S - (fun z : X ↦ ∑ i ∈ Finset.range m, part i z) :=
+    Filter.eventuallyEq_of_mem ((nativeChart e c s).open_target.mem_nhds hy)
+      (fun _ hz' ↦ nativeInstallation_balance g F H slope m hμ hslope e he c s hz')
+  change iteratedFDeriv ℝ k _ y = iteratedFDeriv ℝ k S y -
+    ∑ i ∈ Finset.range m, weight i • iteratedFDeriv ℝ k (E i) y
+  rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds,
+    iteratedFDeriv_sub_apply (f := S) (g := fun z : X ↦ ∑ i ∈ Finset.range m, part i z)
+      hS (ContDiffAt.sum (f := part) mix),
+    iteratedFDeriv_fun_sum_apply (f := part) mix]
+  apply congrArg (fun Z : ContinuousMultilinearMap ℝ (fun _ : Fin k ↦ X) (ChartForm X) ↦
+    iteratedFDeriv ℝ k S y - Z)
+  apply Finset.sum_congr rfl
+  intro i hi
+  change iteratedFDeriv ℝ k (fun z : X ↦ weight i • E i z) y = _
+  exact iteratedFDeriv_const_smul_apply' (a := weight i) (hE i hi)
+~~~
+
+Keep the nativeInstallation_jet_le head and replace its full body
+after := by with:
+
+~~~lean
+  rw [nativeInstallation_balance_jet g F H slope m hμ hslope hF hH e he c s hy k]
+  refine (norm_sub_le _ _).trans (add_le_add slow ((norm_sum_le _ _).trans ?_))
+  apply Finset.sum_le_sum
+  intro i hi
+  have bound := ContinuousMultilinearMap.opNorm_smul_le ((slope i / μ)^2)
+    (iteratedFDeriv ℝ k (nativeInstallationStage F H slope i e c s) y)
+  rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (slope i / μ))] at bound
+  exact bound.trans (mul_le_mul_of_nonneg_left
+    (stages i (Finset.mem_range.mp hi)) (sq_nonneg (slope i / μ)))
+~~~
+
+The pointwise part function is kept through the neighborhood identity,
+finite sum and derivative. The primed scalar theorem matches that same
+function. The final norm estimate uses the actual continuous multilinear
+map inequality and retains the original square weight. No nonempty sum
+or positive derivative-order hypothesis is added.
+
+### PhysicalConstructedEndpoint
+
+In ConstructedPhysicalEndpoint, qualify the original IsEmbedding F as
+Topology.IsEmbedding F. Before the existing public endpoint theorem,
+insert the following private schedule result:
+
+~~~lean
+private theorem attainedEndpointSchedule [CompactSpace M] [T2Space M]
+    (A : BufferedScalarAtlas ι n M) (hA : ∀ i w, |A.cutoff i w| ≤ 1)
+    (B : ℕ → TransferBlock) (grades : ∀ r, (B r).grade = Checks.outputGrade (blockExponent r))
+    (heps : ∀ r, (B r).ε = blockExponent r / 2048)
+    (β analytic : ℕ → ℝ) (ha : ∀ r, 0 < analytic r) (hβ0 : ∀ r, 0 ≤ β r)
+    (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096) (ρ : ℝ) (hρ : 0 < ρ)
+    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
+    (g : Reference.Draft.Metric n M) (Fstar : M → Y) (hstar : ContMDiff IM IY ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ)
+    (observe : ∀ r i z, z ∈ A.observationSet c s i → ExitObservation
+      (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) (B (r+1)).grade (A.nativeCharts c s i) z) :
+    let σ := (s : ℝ) * μ
+    let threshold := physicalUniformThreshold A B analytic ρ hρ
+    ∀ start : State,
+      BlockEntrance (PhysicalIterationStandard A c s hs B g Fstar σ)
+        PhysicalIterationState.amplitude (PhysicalIterationState.low A c s) 0 threshold ρ 0 start →
+      start.low A c s = 0 → OnePhysicalCorrection A B g Fstar c s hs μ β analytic ρ →
+      ∃ (entry : ℕ → ℕ) (state : ℕ → State), entry 0 = 0 ∧ StrictMono entry ∧ state 0 = start ∧
+        (∀ j, PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+          (stageIndex entry j) (state j) (state (j+1))) ∧
+        (∀ j, PhysicalIterationStandard A c s hs B g Fstar σ (stageIndex entry j) (state j)) ∧
+        (∀ j, (state (j+1)).amplitude = (state j).amplitude ^ (65 / 32 : ℝ)) ∧
+        (∀ j, ‖(state j).low A c s‖ < ρ / 4) ∧
+        (∀ r, (state (entry r)).amplitude ≤ movementThreshold ((B r).velocityPrice : ℝ) ρ hρ r) := by
+  classical
+  intro σ threshold start initial zero produce
+  let C := fun r : ℕ => ((B r).velocityPrice : ℝ)
+  have hC : ∀ r, 0 ≤ C r := fun r => (B r).velocityPrice.property
+  let raw := PhysicalFiniteStep A c s hs B g Fstar σ β threshold ρ
+  let standard := PhysicalIterationStandard A c s hs B g Fstar σ
+  let low := PhysicalIterationState.low A c s
+  have cont := physicalContinuation_at_uniform_threshold A hA B analytic β ρ hρ grades heps hβ0 hβ
+    c s hs g Fstar hstar σ (mul_pos s.property hμ).ne' observe produce
+  have positive (r : ℕ) : 0 < threshold r := (physicalUniformThreshold_spec A B analytic ρ hρ ha r).1
+  obtain ⟨entry,state,hzero,hstrict,hstart,entrances,legal,classes,next,_,near,_,_⟩ :=
+    exists_scheduled_history_of_local_corrections raw standard PhysicalIterationState.amplitude low C threshold
+      (physicalIterationResidual A c s hs B g Fstar σ) (physicalIterationPlacement A c s hs B) 0
+      hρ hC positive (fun r x hx ht => physicalUniformThreshold_movement A B analytic ρ hρ ha r hx ht)
+      start initial.1 start.positive start.small initial.2.2.2.1 zero cont.advance cont.higher cont.upgrade
+  refine ⟨entry,state,hzero,hstrict,hstart,legal,classes,next,?_,?_⟩
+  · intro j
+    have hj := near j
+    change dist (0 : A.JetSpace c s 0 3 Y) ((state j).low A c s) < ρ / 4 at hj
+    exact (dist_zero_left ((state j).low A c s)) ▸ hj
+  · intro r
+    exact (entrances r).2.2.2.1.trans (physicalUniformThreshold_spec A B analytic ρ hρ ha r).2.2.2
+~~~
+
+Keep the original exists_fixedBlock_constructed_endpoint head and replace
+its full body after := by with:
+
+~~~lean
+  classical
+  obtain ⟨O,P,price,hprice,operator,localPrices⟩ :=
+    Endpoint.exists_moving_velocity_chart_price auxiliary A (criticalDim n)
+  refine ⟨price,hprice,?_⟩
+  intro B grades heps β analytic ha hβ0 hβ ρ hρ c s hs observe μ hμ hμ1 Fstar hstar threshold
+    start initial zero produce a project cb db
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  intro height chord separation
+  let σ := (s : ℝ)*μ
+  let C := fun r : ℕ => ((B r).velocityPrice : ℝ)
+  have hC : ∀ r, 0 ≤ C r := fun r => (B r).velocityPrice.property
+  obtain ⟨entry,state,hzero,hstrict,hstart,legal,classes,next,nearNorm,movement⟩ :=
+    attainedEndpointSchedule A hA B grades heps β analytic ha hβ0 hβ ρ hρ c s hs g Fstar hstar
+      μ hμ observe start initial zero produce
+  let stage := stageIndex entry
+  let h := fun j => (state j).amplitude
+  let pos := fun j => (s : ℝ) • (state j).position
+  let vel := fun j => (s : ℝ) • PhysicalIterationState.move (state j) (state (j+1))
+  let F := fun j => installedPosition Fstar (pos j) μ
+  let U := fun j => μ • vel j
+  let t := fun j => C (stage j)*h j^(1/3 : ℝ)
+  have edge (j : ℕ) : Endpoint.LocalPhysicalPairEdge A (B (stage j)) g Fstar (pos j) (pos (j+1))
+      (vel j) (stage j) c s hs μ (h j) (C (stage j)) (β (stage j)) :=
+    PhysicalFiniteStep.localPhysicalPairEdge (legal j) hμ.ne' grades (heps _) (hβ0 _) (hβ _)
+  have hstep (j : ℕ) (x : M) : F (j+1) x = F j x + U j x :=
+    congrFun (installedPosition_step Fstar pos vel μ (fun i => (edge i).update) j) x
+  have hF0 : F 0 = installedPosition Fstar start.position σ := by
+    change installedPosition Fstar ((s : ℝ) • (state 0).position) μ = _
+    rw [hstart,installedPosition_change_units]
+  have hF0reg : ContMDiff IM IY ∞ (F 0) := by
+    rw [hF0]
+    exact hstar.add ((show ContDiff ℝ ∞ (fun v : Y => σ • v) from
+      contDiff_id.const_smul (σ : ℝ)).contMDiff.comp start.smooth)
+  have hpos (j : ℕ) : 0 < h j := (state j).positive
+  have hsmall (j : ℕ) : h j ≤ 1 := (state j).small.le
+  have germs (j : ℕ) (x : M) : Endpoint.MovingVelocityGerm A.chart A.observationBody
+      (U j) s μ (stage j) (h j) (C (stage j)) (β (stage j)) x := (edge j).germs x
+  have jets := Endpoint.chart_jets_of_moving_velocity A.chart A.smoothChart A.observationBody
+    (fun i => (A.compact_observationBody i).isClosed) A.observationBody_subset_source U s μ hμ.le
+    entry hstrict hzero h C β hpos hsmall hC hβ0 hβ germs
+  obtain ⟨ht,blocks,hsum,total⟩ := scheduled_movement_budget entry hstrict hzero h C
+    (hpos 0) (state 0).small next hC ρ hρ movement
+  have fees := Endpoint.ambient_budgets_of_physical_chart_weights auxiliary hprice.le operator
+    (show 0 ≤ ρ/4 by positivity) (le_refl (price*(ρ/4))) s.property.le hs hμ.le hμ1 t ht hsum total U
+    (localPrices U s μ hμ.le stage h C β hpos hsmall hC germs)
+  have residual : Endpoint.FixedChartResidualBounds g F μ h :=
+    fixedChartResidual_of_standard_states A B g Fstar c s hs hμ.ne' stage state classes
+  have limit := Endpoint.physicalSeries_embedding_of_derivative_budgets g auxiliary F U hstep hF0reg
+    t (movementQuota ρ) (fun r => Finset.Ico (entry r) (entry (r+1)))
+    blockExponent blockExponent_zero blockExponent_succ ht (hasSum_movementQuota ρ).summable
+    (Endpoint.scheduled_block_cover entry hstrict hzero) blocks jets μ hμ h (hpos 0) (state 0).small next
+    (original_basis_bounds_of_fixed_chart g F μ hμ h hpos residual) project _ _ fees.valueNonneg
+    fees.derivativeSummable fees.valueSummable
+    (mul_le_mul_of_nonneg_left fees.derivativeBudget (norm_nonneg project))
+    (mul_le_mul_of_nonneg_left fees.valueBudget (norm_nonneg project)) fees.valueStep
+    (by simpa only [hF0] using height) chord separation fees.derivativeStep
+  change Endpoint.PrescribedMetricWitness g (fun x => F 0 x + ∑' j, U j x) at limit
+  refine ⟨entry,state,hzero,hstrict,hstart,legal,nearNorm,?_⟩
+  change Endpoint.PrescribedMetricWitness g (fun x => installedPosition Fstar start.position σ x +
+    ∑' j, σ • PhysicalIterationState.move (state j) (state (j+1)) x)
+  have sameSeries : (fun x => F 0 x + ∑' j, U j x) =
+      (fun x => installedPosition Fstar start.position σ x +
+        ∑' j, σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+    funext x
+    have term : (fun j : ℕ => U j x) =
+        (fun j : ℕ => σ • PhysicalIterationState.move (state j) (state (j+1)) x) := by
+      funext j
+      change μ • ((s : ℝ) • PhysicalIterationState.move (state j) (state (j+1)) x) =
+        ((s : ℝ)*μ) • PhysicalIterationState.move (state j) (state (j+1)) x
+      rw [smul_smul,mul_comm μ (s : ℝ)]
+    exact congrArg₂ (fun a b : Y => a+b) (congrFun hF0 x)
+      (congrArg (fun seq : ℕ → Y => ∑' j, seq j) term)
+  exact (congrArg (Endpoint.PrescribedMetricWitness g) sameSeries).mp limit
+~~~
+
+The helper returns properties of the same attained entry/state history.
+The two endpoint formulas are the same pointwise series; there is no
+function-space tsum interchange or added summability premise.
+PrescribedMetricWitness is the same original four-conjunct conclusion.
+A single equality transport carries all four properties to the original
+requested map. Actual native compilation and axiom queries remain needed
+after the original owner applies or explicitly delegates these repairs.

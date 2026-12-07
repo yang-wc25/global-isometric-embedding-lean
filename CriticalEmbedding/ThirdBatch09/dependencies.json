@@ -3092,7 +3092,35 @@
           "import_direction": "C imports MaterialTargetJets; MTJ adds no reverse import or duplicate selected producer."
         },
         "review": "Root checked the full body; proof and audit cross-reviewed the other branch and final equality. Nonempty label indices come from u and slot u. The adjoint lives only between the two Euclidean coordinate spaces. This is not native acceptance.",
-        "remaining": "Actual local columns/read/mask/guard, Signed on the full material window, common unit data, cutoff/plateau and prepaid uniform price remain material obligations."
+        "remaining": "Actual local columns/read/mask/guard, Signed on the full material window, common unit data, cutoff/plateau and prepaid uniform price remain material obligations.",
+        "C_mainline_consumption": {
+          "checked_ref": "e3dd01b30fc6f3f69a45e12a0a48340c5965c02e",
+          "paths": [
+            "CriticalEmbedding/Endpoint/NativeSelectedMeanCoefficients.lean",
+            "CriticalEmbedding/Endpoint/NativeMeanGraphSelection.lean"
+          ],
+          "actual_calls": [
+            "SelectedLabelGeometry.weight_same",
+            "SelectedLabelGeometry.coefficient_same"
+          ],
+          "producer": "exists_selectedLabelGeometry_of_native_graph",
+          "status": "Original C owner changed the coordinate field to a continuous linear equivalence and directly calls MTJ intensity_eq_in_coordinates; root read the canonical source. Not a native acceptance.",
+          "handoff": 7491134171
+        }
+      },
+      "upstream_repair_candidates": {
+        "status": "Complete original-body replacements prepared and independently source-reviewed for B; not applied to any B path and not compiled.",
+        "original_native_failure": 7488626906,
+        "ownership_request": 7489432577,
+        "location": "Existing ThirdBatch09/README.md, section Complete B-owner repair handoff",
+        "files": {
+          "PhysicalComparisonFirstArray.lean": "Exact lexical/function-shape replacement in Issue 3 comment 7490031860.",
+          "PhysicalQuarticContinuation.lean": "Full field_smooth and coefficient_apply bodies, plus six real-derivative complex casts.",
+          "PhysicalInstalledJetBalance.lean": "Full nativeInstallation_balance_jet and nativeInstallation_jet_le bodies.",
+          "PhysicalConstructedEndpoint.lean": "One explicit Topology.IsEmbedding, complete private attainedEndpointSchedule, and complete existing endpoint proof body."
+        },
+        "constraints": "Keep original public statements, actual material/maps/schedule/pointwise series, imports and default budgets; only B owner or an explicit bounded delegation may apply.",
+        "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder."
       }
     }
   ],
