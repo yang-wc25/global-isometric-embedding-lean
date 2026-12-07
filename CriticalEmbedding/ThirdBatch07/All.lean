@@ -6,5 +6,7 @@ import CriticalEmbedding.Installation.StrongDonorGram
 import CriticalEmbedding.Installation.PulseReceiverBounds
 import CriticalEmbedding.Installation.TerminalMetricBudget
 import CriticalEmbedding.Installation.TerminalShapeBudget
+import CriticalEmbedding.Installation.FiniteStageMetricBudget
+import CriticalEmbedding.Installation.PulseStageMetricBudget
 
 /-! The C07 mixed-Gram, physical-width, transported-vector, four-mode, coefficient and pulse interfaces. -/
