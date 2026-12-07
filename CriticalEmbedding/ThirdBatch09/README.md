@@ -446,7 +446,55 @@ in `ea23651d633b2fbaffea92147e7b40662b442b2c`. The canonical module now contains
 exports in 244 lines, with the original map `Fn` and comparison map `F`
 independent and with the exact amplitude/divisor factor paid once. It has no
 new dependency, proof placeholder or budget increase. Its first actual native
-target/type/axiom execution is pending; source inspection is not acceptance.
+target build was blocked by six existing upstream targets; MTJ1 was not
+compiled and the six named queries did not run. Source inspection is not acceptance.
 All 22 earlier canonical nodes remain accepted and frozen. The ledger has
 23 canonical nodes (22 accepted, one pending) and the same seven historical
 checks. `PrescribedMetricTarget` and the full `lake build` remain open.
+
+
+## MTJ1 native blocker and exact downstream consumption
+
+The [first native request 7488564942](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488564942)
+returned [FAIL 7488626906](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7488626906).
+Its original source is `2c22eef3a90179b6a4fab8eef25d9e6c8e2ec9b1`; the actual
+[receipt and raw log](https://github.com/yang-wc25/global-isometric-embedding-lean/tree/93f55971d504e147ad89e97f7c41880b714ca072/runs/20261207-162430-c7488564942)
+record target exit 1 after 63.11 seconds, 91.08 seconds total. The full raw
+log was retrieved; all 106 error headings were enumerated and the relevant
+upstream diagnostic ranges read. The failed targets are
+`PhysicalComparisonFirstArray`, `PhysicalQuarticContinuation`,
+`PhysicalInstalledJetBalance`, `PhysicalConstructedEndpoint`,
+`HardyMatrixSymbol`, and `HardyKoszulIndex`. This run did not compile MTJ1
+or execute its named queries. The empty source scan does not close that gap.
+
+The actual import graph shows that `SpatialMaterialRows` already reaches
+all four other direct imports of MTJ1. Deleting those redundant import
+lines would preserve the same failed dependency closure. No such cosmetic
+change or duplicate request was made. Concrete proof repairs were handed
+to the original A/B owners in
+[7488857188](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7488857188),
+without writing their paths or increasing a heartbeat budget.
+
+The [consumer handoff](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7488799581)
+keeps the actual tensor identities separate. The current physical quartet
+uses `site.demand = pair.2`, with the weight-two forcing
+`pair.2.val - inducedMetric P.field`. Its table, degree-zero history and
+MTJ input must all use this same smoothed tensor. Its actual smoothness is
+provided by the existing smoothing specification and chart tensor theorem.
+The existing high-order table bounds `h • chartTensorField pair.2` by
+`h * exitGainPrice`. On the same controlled chart window, at a supplied
+order and a no-larger observation width, the positive h cancels once and
+pays `exitGainPrice` for pair.2. The incoming unsmoothed
+`originalTransferDemand` has the separate standardized tensor price 1;
+that price cannot be transferred by asserting the two tensors are equal.
+
+For the same G, angular law, table and history, use N=J+1 in the MTJ
+Gaussian result. Its full-domain difference price restricts directly to
+`D.domain ∩ physicalGridSourceBody`, which is the existing
+`NormalGridMeanMaterial.of_continuousPrimary` input. The same field then
+supplies the normal source prices. The terminal J=base+2 consumes base+3
+observation orders; its outer Fin 2 index does not change material Taylor
+degree zero. Actual global means, support, local identities and the
+previously selected primitive bound remain real obligations. In particular,
+the new fee is chosen after G/T/history, so it is not a uniform fee before
+all later physical scales. Work continues on that same-family distinction.

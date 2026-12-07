@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. C-delegated MTJ1 now has its complete canonical implementation (six named exports), pending first native execution. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. C-delegated MTJ1 has six canonical exports; its first native target failed in six existing upstream modules before MTJ1 compilation or the named queries. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2886,7 +2886,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "canonical implementation published; six named exports awaiting first actual native target and axiom query",
+      "status": "first native build blocked by six upstream targets; MTJ1 not compiled and named axiom query not run",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2900,8 +2900,10 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Run first native target and all six named actual type/axiom queries; repair any actual diagnostics without weakening the public statements",
-        "Upstream supplies actual coefficients, original residual tensor prices, and original frame/cut/conditioning inputs",
+        "The six existing upstream targets must be repaired by their owners; then actually compile MTJ1 and execute the six named type/axiom queries",
+        "Actual quartic packets use the same smoothed pair.2, not the incoming originalTransferDemand: supply its actual smoothness and same-window high-order exitGainPrice table",
+        "The degree-zero full-domain price restricts directly to the existing physical grid body, but a single-stage fee depending on G/T/history does not discharge the stage's previously purchased primitive bound",
+        "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs",
         "PrescribedMetricTarget and whole repository build remain OPEN"
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
@@ -2911,7 +2913,37 @@
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
-      }
+      },
+      "native_attempts": [
+        {
+          "request_comment": 7488564942,
+          "response_comment": 7488626906,
+          "source_commit": "2c22eef3a90179b6a4fab8eef25d9e6c8e2ec9b1",
+          "receipt_commit": "93f55971d504e147ad89e97f7c41880b714ca072",
+          "run_directory": "runs/20261207-162430-c7488564942",
+          "command": "lake build CriticalEmbedding.Endpoint.MaterialTargetJets",
+          "exit_code": 1,
+          "duration_sec": 63.11,
+          "total_wall_sec": 91.08,
+          "own_target_built": false,
+          "axiom_query_executed": false,
+          "source_scan": [],
+          "upstream_failures": [
+            "CriticalEmbedding.Convergence.PhysicalComparisonFirstArray",
+            "CriticalEmbedding.Convergence.PhysicalQuarticContinuation",
+            "CriticalEmbedding.Convergence.PhysicalInstalledJetBalance",
+            "CriticalEmbedding.SignedPencils.P02.HardyMatrixSymbol",
+            "CriticalEmbedding.Convergence.PhysicalConstructedEndpoint",
+            "CriticalEmbedding.SignedPencils.P02.HardyKoszulIndex"
+          ],
+          "log_review": "Full raw log retrieved; all 106 error headings enumerated and relevant upstream diagnostic ranges read. No own target diagnostic or query was emitted."
+        }
+      ],
+      "consumer_handoffs": [
+        7488799581,
+        7488857188
+      ],
+      "import_blocker_analysis": "SpatialMaterialRows already imports all four other direct roots through the existing material/physical chains. Removing their redundant direct imports would not shrink this target's actual dependency closure, so it is not a repair."
     }
   ],
   "additional_claims": [
@@ -3016,7 +3048,7 @@
     "canonical_nodes": 23,
     "historical_standalone_checks": 7,
     "total_claimed_nodes": 30,
-    "scope": "Original 27-node ledger plus the two explicitly delegated canonical spatial quadrature nodes in the same Endpoint/SpatialLatticeQuadrature.lean module; no other team's paths.",
+    "scope": "Original 27-node ledger plus two explicitly delegated spatial quadrature nodes in Endpoint/SpatialLatticeQuadrature.lean and C-delegated degree-zero material target node in Endpoint/MaterialTargetJets.lean; no other team's paths.",
     "latest_gate": {
       "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
       "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486642095",
@@ -3065,11 +3097,12 @@
     },
     "expanded_scope": {
       "original_claimed_nodes": 27,
-      "additional_mainline_nodes": 2,
+      "additional_mainline_nodes": 3,
       "accepted_canonical_nodes": 22,
-      "pending_mainline_nodes": 0,
+      "pending_mainline_nodes": 1,
       "historical_unused_checks": 7,
-      "issue": 7486421245
+      "issue": 7486421245,
+      "material_target_issue": 7488359831
     },
     "accepted_canonical_nodes": 22,
     "pending_canonical_nodes": 1,
@@ -3077,9 +3110,10 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "canonical implementation published; six named exports awaiting first actual native target and axiom query",
+      "status": "first native build blocked by six upstream targets; MTJ1 not compiled and named axiom query not run",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
-      "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c"
+      "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
+      "first_native_failure": 7488626906
     }
   }
 }
