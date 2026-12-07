@@ -892,4 +892,33 @@ theorem finitePrimaryReconstructed_kernel_zero (j : S ≃ₗ[ℝ] SymmetricSquar
         (‖g 0‖^2 + ‖g 1‖^2) * ξ u * ξ v := by rw [gram]; ring
     _ = _ := by rw [damping]; ring
 
+/-- Evaluating the normalized coefficient history at `t` gives both physical
+covector amplitudes at width `t * b`, including either parameter equal to zero. -/
+theorem finitePrimaryCovectorAmplitudes_normalizeHistory {n : ℕ}
+    (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
+    (hp : (phaseImaginaryWeight H).PosDef) (χ : E n → ℝ) (ρ t b : ℝ)
+    (vs : List (Fin n → MvPolynomial (Fin n) ℂ)) :
+    finitePrimaryCovectorAmplitudes H hs hp χ ρ t (normalizeHistory (b : ℂ) vs) =
+      finitePrimaryCovectorAmplitudes H hs hp χ ρ (t * b) vs := by
+  let W := physicalCoframe H hs hp
+  have col : finitePrimaryRelativeColumn H W χ ρ t (normalizeHistory (b : ℂ) vs) =
+      finitePrimaryRelativeColumn H W χ ρ (t * b) vs := by
+    funext y i
+    let read (f : Fin n → MvPolynomial (Fin n) ℂ) :=
+      MvPolynomial.eval (fun l => ((Real.sqrt 2 • W y) l : ℂ)) (f i)
+    have scale (a : ℂ) (f : Fin n → MvPolynomial (Fin n) ℂ) :
+        read (a • f) = a * read f := by
+      simp only [read, Pi.smul_apply, MvPolynomial.smul_eq_C_mul, map_mul, MvPolynomial.eval_C]
+    have evalWave (ws : List (Fin n → MvPolynomial (Fin n) ℂ)) :
+        waveValue (t : ℂ) read (normalizeHistory (b : ℂ) ws) =
+          waveValue ((t * b : ℝ) : ℂ) read ws := by
+      induction ws with
+      | nil => rfl
+      | cons f rest ih =>
+        simp only [normalizeHistory, waveValue, normalizeHistory_length, scale, ih]
+        simp only [Complex.ofReal_mul, mul_pow, smul_eq_mul, mul_assoc]
+    exact congrArg (fun v : ℂ => (χ (ρ • y) : ℂ) * Complex.exp
+      (((‖y‖ ^ 2 / 2 : ℝ) : ℂ) + Complex.I * (primaryHessian H y y / 2)) * v) (evalWave vs)
+  exact congrArg (fun Z : E n → Fin n → ℂ => (primaryRealPart Z, primaryImagPart Z)) col
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
