@@ -1422,19 +1422,39 @@ theorem exists_four_part_terminal_shape_budget_uniform_ratios
       ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ
         h.stageSlope (frame.reader C) w.domain := by
   let seed : SlowDebit.FourPartData Ord Res Ax Mode Site D := {base with terminalRatio := 1}
+  have hr : baseRow T seed = baseRow T base := by
+    funext i; cases i <;> rfl
+  have hph : materialPhase T seed = materialPhase T base := by
+    funext i x; simp only [materialPhase, hr]
+  have hev : materialEventPhase T seed = materialEventPhase T base := by
+    funext e x; cases e <;> simp only [materialEventPhase, hr]
   obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget
-    (κ:=κ) (G:=G) (q:=q) J T seed initial K Ω hK hΩ hKΩ hφ hψ hi
+    (κ:=κ) (G:=G) (q:=q) J T seed initial K Ω hK hΩ hKΩ
+      (by rwa [hph]) (by rwa [hev]) hi
   refine ⟨K₀,hK₀,?_⟩
   intro C hC history
   obtain ⟨η,hη,K_C,hK_C,applyShape⟩ := price C hC history
   refine ⟨η,hη,K_C,hK_C,?_⟩
   intro weight pulseAmp pulseE rOrd rPulse rTerm data w frame A a b Q axis ρ phase Tact
     energy actual size first strength amplitude small unit h
+  have hpkt : packet Tact data Q axis = packet Tact seed Q axis := by
+    unfold packet
+    congr 1 <;> (funext l; cases l <;> rfl)
+  have hrs : receivingScale data axis ρ = receivingScale seed axis ρ := by
+    funext lk; rcases lk with ⟨l,k⟩; cases l <;> rfl
+  have hrf : receivingFirst data (fun i => fderiv ℝ (phase i)) =
+      receivingFirst seed (fun i => fderiv ℝ (phase i)) := by
+    funext l; cases l <;> rfl
   have normalized : w.μ=w.μ*seed.terminalRatio := by
     change w.μ=w.μ*1
     rw [mul_one]
-  exact applyShape w frame w.μ a b Q axis ρ phase energy actual size first strength
+  obtain ⟨budget,_,rest⟩ := applyShape w frame w.μ a b Q axis ρ phase energy
+    (actual.trans hpkt) (size.trans hrs) (first.trans hrf) strength
     normalized small unit h
+  refine ⟨budget,?_,rest⟩
+  intro y hy v z
+  rw [actual]
+  exact packetAcceleration_installed_apply Tact data Q axis w.center w.scale y v z (unit y hy)
 
 end InstalledPacket
 end CriticalEmbedding.Installation.TerminalShapeBudget
