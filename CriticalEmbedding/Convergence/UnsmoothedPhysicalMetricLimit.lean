@@ -134,23 +134,25 @@ def TransferCorrectionAt (g : MetricData) (Fstar W V : M → Y) (μ h u v : ℝ)
   ∀ k ≤ b.grade, v ^ k * ‖iteratedFDeriv ℝ (k + 1) (V ∘ (e.symm : X → M)) z‖ ≤
     (b.velocityPrice : ℝ) * h ^ (2 / 5 : ℝ)
 
-private theorem atlasCoupledMoments : CoupledMomentBounds A.chart A.part A.cutoff A.radius :=
-  smoothedCorrectionPair_joint_moments_of_cutoffs A.chart A.maximal A.part A.subordinate A.cutoff
-    A.radius_pos A.regular A.plateau
+/-- One explicit Taylor remainder price shared by the tensor and displacement.
+The atlas argument is retained for the public interface; only the elected
+numerical geometry prices enter its value. -/
+def transferMomentPrice (_A : TransferAtlas n M ι) (b : TransferBlock) : ℝ :=
+  uniformMomentCost b.grade b.overlap b.partitionPrice b.transitionPrice 1 1
 
-private def momentSelection :=
-  atlasCoupledMoments A b.grade b.overlap b.partitionPrice b.transitionPrice 1 1
-    b.partitionPrice.property b.transitionPrice.property zero_le_one zero_le_one
+theorem transferMomentPrice_pos : 0 < transferMomentPrice A b :=
+  uniformMomentCost_pos b.grade b.overlap b.partitionPrice.property b.transitionPrice.property
+    zero_le_one zero_le_one
 
-/-- One Taylor remainder price shared by the tensor and displacement. -/
-def transferMomentPrice : ℝ := (momentSelection A b).choose
+theorem transferMomentPrice_atlas_independent (A' : TransferAtlas n M ι) :
+    transferMomentPrice A b = transferMomentPrice A' b := rfl
 
 /-- Price of the unsmoothed residual, including its complete mixed term. -/
 def unsmoothedTransferPrice : ℝ := transferMomentPrice A b + (b.comparisonPrice : ℝ) +
   2 * (2 : ℝ) ^ b.grade * transferMomentPrice A b * (b.velocityPrice : ℝ)
 
 private theorem transferPrice_pos : 0 < unsmoothedTransferPrice A b := by
-  have hC : 0 < transferMomentPrice A b := (momentSelection A b).choose_spec.1
+  have hC : 0 < transferMomentPrice A b := transferMomentPrice_pos A b
   have hR : 0 ≤ (b.comparisonPrice : ℝ) := b.comparisonPrice.property
   have hV : 0 ≤ (b.velocityPrice : ℝ) := b.velocityPrice.property
   dsimp only [unsmoothedTransferPrice]
@@ -159,14 +161,21 @@ private theorem transferPrice_pos : 0 < unsmoothedTransferPrice A b := by
 /-- The entry threshold pays both for the convolution buffer and for the
 block-dependent price after division by the next amplitude. -/
 def unsmoothedTransferThreshold : ℝ :=
-  let η := ((momentSelection A b).choose_spec.2 b.ε b.ε_pos).choose
-  min η ((unsmoothedTransferPrice A b)⁻¹ ^ ((1 / 64 : ℝ)⁻¹))
+  min (coupledMomentWidth A.radius b.ε)
+    ((unsmoothedTransferPrice A b)⁻¹ ^ ((1 / 64 : ℝ)⁻¹))
 
 theorem unsmoothedTransferThreshold_spec : 0 < unsmoothedTransferThreshold A b ∧
     unsmoothedTransferThreshold A b ≤ 1 := by
-  have hη := ((momentSelection A b).choose_spec.2 b.ε b.ε_pos).choose_spec
+  have hη := coupledMomentWidth_spec A.radius_pos b.ε_pos
   exact ⟨lt_min hη.1 (Real.rpow_pos_of_pos (inv_pos.mpr (transferPrice_pos A b)) _),
     (min_le_left _ _).trans hη.2.1⟩
+
+/-- Native recentering and dilation preserve the fixed physical buffer
+radius. Equal radii therefore give literally the same entrance threshold. -/
+theorem unsmoothedTransferThreshold_of_radius (A' : TransferAtlas n M ι)
+    (radius : A.radius = A'.radius) :
+    unsmoothedTransferThreshold A b = unsmoothedTransferThreshold A' b := by
+  simp only [unsmoothedTransferThreshold, unsmoothedTransferPrice, transferMomentPrice, radius]
 
 theorem transferPrice_paid {h : ℝ} (hh : 0 < h) (hentry : h ≤ unsmoothedTransferThreshold A b) :
     unsmoothedTransferPrice A b * h ^ (1 / 64 : ℝ) ≤ 1 := by
@@ -208,10 +217,12 @@ theorem unsmoothedTransfer_full_jet (g : MetricData) (Fstar W V : M → Y)
     (fun i ↦ (A.regular i).2.2) W hW D hD
   have hS : ContMDiff IM IY ∞ pair.1 := spec.2.2.1
   have hFs : ContMDiff IM IY ∞ Fs := hstar.add (rescaledPosition_smooth pair.1 hS μ)
-  have width := ((momentSelection A b).choose_spec.2 b.ε b.ε_pos).choose_spec
-  have moments := width.2.2 h u v μ hh (hentry.trans (min_le_left _ _)) hu hu1 hv.le
+  have moments := smoothedCorrectionPair_joint_moments_explicit A.chart A.maximal A.part
+    A.subordinate A.cutoff A.radius_pos A.regular A.plateau b.grade b.overlap
+    b.partitionPrice b.transitionPrice 1 1 b.partitionPrice.property b.transitionPrice.property
+    zero_le_one zero_le_one b.ε b.ε_pos h u v μ hh (hentry.trans (min_le_left _ _)) hu hu1 hv.le
     g F W hF hW D hdef src.tensor src.position e he z hz obs.overlap obs.partition obs.transition
-  have hC : 0 < transferMomentPrice A b := (momentSelection A b).choose_spec.1
+  have hC : 0 < transferMomentPrice A b := transferMomentPrice_pos A b
   exact actual_transfer_full_tensor_contraction e he g F Fs (W - pair.1) V hF hFs (hW.sub hS) hV
     h μ hμ (installed_map_difference Fstar W pair.1 μ) D pair.2 spec.2.2.2
     (fun y _ ↦ hdef (e.symm y)) z hz b.grade k hk hh

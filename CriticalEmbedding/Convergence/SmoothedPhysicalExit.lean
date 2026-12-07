@@ -42,11 +42,15 @@ variable (A : TransferAtlas n M ι) (b : TransferBlock)
 /-- The additional buffer threshold applies uniformly to every incoming
 width. The first threshold already prices the low-grade transfer. -/
 def physicalExitThreshold : ℝ :=
-  min (unsmoothedTransferThreshold A b) (atlasTaylorWidth_threshold A.radius_pos b.ε_pos).choose
+  min (unsmoothedTransferThreshold A b) (coupledMomentWidth A.radius b.ε)
 
 theorem physicalExitThreshold_pos : 0 < physicalExitThreshold A b :=
   lt_min (unsmoothedTransferThreshold_spec A b).1
-    (atlasTaylorWidth_threshold A.radius_pos b.ε_pos).choose_spec.1
+    (coupledMomentWidth_spec A.radius_pos b.ε_pos).1
+
+theorem physicalExitThreshold_of_radius (A' : TransferAtlas n M ι) (radius : A.radius = A'.radius) :
+    physicalExitThreshold A b = physicalExitThreshold A' b := by
+  simp only [physicalExitThreshold, unsmoothedTransferThreshold_of_radius A b A' radius, radius]
 
 /-- The protected low class supplies the complete C⁰ tensor norm and all
 four physical position derivatives on the outer buffered windows. -/
@@ -115,15 +119,14 @@ theorem exitPair_estimates (m : ℕ) (hm : b.grade ≤ m) (hcut : ∀ i w, |A.cu
   have hdef (p : M) : (μ ^ 2)⁻¹ • originalResidual g F p = h • D.val p :=
     originalTransferDemand_spec g F μ h hh p
   have hD := incoming_tensor_total_contMDiff g F hF hh.ne' D hdef
-  have chosen := smoothedCorrectionPair_joint_moments_of_cutoffs A.chart A.maximal A.part A.subordinate
-    A.cutoff A.radius_pos A.regular A.plateau b.grade b.overlap b.partitionPrice b.transitionPrice 1 1
-    b.partitionPrice.property b.transitionPrice.property zero_le_one zero_le_one
-  have momentCut := (chosen.choose_spec.2 b.ε b.ε_pos).choose_spec
   have hentry : h ≤ unsmoothedTransferThreshold A b := hs.trans (min_le_left _ _)
   have hobs := ExitObservation.current A b obs hm
-  have moments := momentCut.2.2 h u v μ hh (hentry.trans (min_le_left _ _)) hu hu1 hv.le
+  have moments := smoothedCorrectionPair_joint_moments_explicit A.chart A.maximal A.part
+    A.subordinate A.cutoff A.radius_pos A.regular A.plateau b.grade b.overlap
+    b.partitionPrice b.transitionPrice 1 1 b.partitionPrice.property b.transitionPrice.property
+    zero_le_one zero_le_one b.ε b.ε_pos h u v μ hh (hentry.trans (min_le_left _ _)) hu hu1 hv.le
     g F W hF hW D hdef src.tensor src.position e he z hz hobs.overlap hobs.partition hobs.transition
-  obtain ⟨hw, hw1, hbuf⟩ := (atlasTaylorWidth_threshold A.radius_pos b.ε_pos).choose_spec.2.2
+  obtain ⟨hw, hw1, hbuf⟩ := (coupledMomentWidth_spec A.radius_pos b.ε_pos).2.2
     h u hh (hs.trans (min_le_right _ _)) hu hu1
   obtain ⟨hU, hV, _, _, hone, hmem, _, hsegment⟩ :=
     atlasTaylorWindow_spec A.part A.chart A.cutoff A.radius_pos (fun i ↦ (A.regular i).2.2) A.plateau
@@ -218,12 +221,7 @@ theorem exitTensor_under_history_prices (m : ℕ) (hm : b.grade ≤ m)
     obtain ⟨mom, tensorGain, posGain⟩ := exitPair_estimates A b m hm hcut g Fstar W hstar hW
       hh hs hu hu1 hv hL src low e he z hz obs
     have hG : 0 ≤ G := pairGainBudget_nonneg _ _ _ _ _ _ _ _
-    have hMoment : 0 ≤ transferMomentPrice A b := by
-      have chosen := smoothedCorrectionPair_joint_moments_of_cutoffs A.chart A.maximal A.part
-        A.subordinate A.cutoff A.radius_pos A.regular A.plateau b.grade b.overlap
-        b.partitionPrice b.transitionPrice 1 1 b.partitionPrice.property b.transitionPrice.property
-        zero_le_one zero_le_one
-      exact chosen.choose_spec.1.le
+    have hMoment : 0 ≤ transferMomentPrice A b := (transferMomentPrice_pos A b).le
     have raw (i : ℕ) (hi : i ≤ k) (hgi : b.grade < i) :
         u ^ i * ‖iteratedFDeriv ℝ (i + 1) (W ∘ (e.symm : X → M)) z‖ ≤ P := by
       have hi2 : 2 ≤ i := by omega

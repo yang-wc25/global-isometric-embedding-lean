@@ -49,23 +49,63 @@ def CoupledMomentBounds (e : ι → OpenPartialHomeomorph N X)
           v^k * ‖iteratedFDeriv ℝ (k+1) ((W - pair.1) ∘ (ob.symm : X → N)) z‖ ≤
             C * u^2 * (v/u)^k * h^(ε * ((m+2-k : ℕ) : ℝ))
 
-/-- A previously chosen chart partition and cutoffs deliver the actual joint
-bounds. The entire geometry is fixed before the order or amplitude. -/
-theorem smoothedCorrectionPair_joint_moments_of_cutoffs
+/-- This explicit buffer allowance depends only on the common radius and
+the block exponent. In particular its value does not depend on a native
+recentring, dilation, input map, or a choice of a moment-bound witness. -/
+def coupledMomentWidth (ρ ε : ℝ) : ℝ := min 1 ((ρ / 2) ^ ε⁻¹)
+
+theorem coupledMomentWidth_spec {ρ ε : ℝ} (hρ : 0 < ρ) (hε : 0 < ε) :
+    0 < coupledMomentWidth ρ ε ∧ coupledMomentWidth ρ ε ≤ 1 ∧
+      ∀ h u : ℝ, 0 < h → h ≤ coupledMomentWidth ρ ε → 0 < u → u ≤ 1 →
+        0 < u * h ^ ε ∧ u * h ^ ε ≤ 1 ∧ 2 * (u * h ^ ε) ≤ ρ := by
+  refine ⟨lt_min zero_lt_one (Real.rpow_pos_of_pos (half_pos hρ) _), min_le_left _ _, ?_⟩
+  intro h u hh hsmall hu hu1
+  have hp := Real.rpow_pos_of_pos hh ε
+  have outer : h ^ ε ≤ ρ / 2 := by
+    have bound := Real.rpow_le_rpow hh.le (hsmall.trans (min_le_right _ _)) hε.le
+    rwa [Real.rpow_inv_rpow (half_pos hρ).le hε.ne'] at bound
+  have unit : h ^ ε ≤ 1 := Real.rpow_le_one hh.le (hsmall.trans (min_le_left _ _)) hε.le
+  have width : u * h ^ ε ≤ h ^ ε := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hu1 hp.le
+  exact ⟨mul_pos hu hp, width.trans unit, by linarith⟩
+
+/-- The common numerical price and width are explicit. The estimate applies
+to every atlas having the stated geometric prices, so no later choice of
+coordinates can change the entrance allowance. -/
+theorem smoothedCorrectionPair_joint_moments_explicit
     (e : ι → OpenPartialHomeomorph N X) (he : ∀ i, e i ∈ maximalAtlas 𝓘(ℝ,X) ∞ N)
     (part : SmoothPartitionOfUnity ι 𝓘(ℝ,X) N univ) (hdom : part.IsSubordinate (fun i => (e i).source))
     (θ : ι → X → ℝ) {ρ : ℝ} (hρ : 0 < ρ)
     (hθ : ∀ i, ContDiff ℝ ∞ (θ i) ∧ HasCompactSupport (θ i) ∧ tsupport (θ i) ⊆ (e i).target)
-    (hplateau : ∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ => 1) (Metric.ball (e i x) ρ)) :
-    CoupledMomentBounds e part θ ρ := by
+    (hplateau : ∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ => 1) (Metric.ball (e i x) ρ))
+    (m O : ℕ) (P J BD BW : ℝ) (hP : 0 ≤ P) (hJ : 0 ≤ J) (hBD : 0 ≤ BD) (hBW : 0 ≤ BW)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∀ (h u v μ : ℝ), 0 < h → h ≤ coupledMomentWidth ρ ε → 0 < u → u ≤ 1 → 0 ≤ v →
+    ∀ (g : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : N → Type _))
+      (F W : N → Y), ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ F → ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,Y) ∞ W →
+    ∀ D : SymmetricTensorSection (I := 𝓘(ℝ,X)) (M := N),
+      (∀ x, (μ^2)⁻¹ • originalResidual g F x = h • D.val x) →
+      (∀ i, ∀ y ∈ atlasTaylorWindow part e i ρ,
+        u^m * ‖iteratedFDeriv ℝ m (chartTensorField (e i) D.val) y‖ ≤ BD) →
+      (∀ i, ∀ y ∈ atlasTaylorWindow part e i ρ,
+        u^m * ‖iteratedFDeriv ℝ (m+3) (W ∘ (e i).symm) y‖ ≤ BW) →
+    ∀ (ob : OpenPartialHomeomorph N X), ob ∈ maximalAtlas 𝓘(ℝ,X) ∞ N → ∀ z ∈ ob.target,
+      (part.fintsupport (ob.symm z)).card ≤ O →
+      (∀ i ∈ part.fintsupport (ob.symm z), ∀ a ≤ m+1,
+        ‖iteratedFDeriv ℝ a ((part i) ∘ ob.symm) z‖ ≤ P) →
+      (∀ i ∈ part.fintsupport (ob.symm z), ∀ a, 1 ≤ a → a ≤ m+1 →
+        ‖iteratedFDeriv ℝ a ((e i) ∘ ob.symm) z‖ ≤ J^a) →
+    let pair := smoothedCorrectionPair m (u*h^ε) part e θ W D
+    ∀ k ≤ m,
+      (v^k * ‖iteratedFDeriv ℝ k (chartTensorField ob (D.val - pair.2.val)) z‖ ≤
+        uniformMomentCost m O P J BD BW * (v/u)^k * h^(ε * ((m-k : ℕ) : ℝ))) ∧
+      (∀ p q : X, v^k * ‖iteratedFDeriv ℝ k (chartBilinCoefficient ob (D.val - pair.2.val) p q) z‖ ≤
+        uniformMomentCost m O P J BD BW * (v/u)^k * h^(ε * ((m-k : ℕ) : ℝ)) * ‖p‖ * ‖q‖) ∧
+      v^k * ‖iteratedFDeriv ℝ (k+1) ((W - pair.1) ∘ (ob.symm : X → N)) z‖ ≤
+        uniformMomentCost m O P J BD BW * u^2 * (v/u)^k * h^(ε * ((m+2-k : ℕ) : ℝ)) := by
   obtain ⟨hU,hV,hUV,htarget,hone,hmem,hball,hseg⟩ :=
     atlasTaylorWindow_spec part e θ hρ (fun i => (hθ i).2.2) hplateau
-  intro m O P J BD BW hP hJ hBD hBW
-  let C := uniformMomentCost m O P J BD BW
-  refine ⟨C, uniformMomentCost_pos m O hP hJ hBD hBW, ?_⟩
-  intro ε hε
-  obtain ⟨η,hη,hη1,hsmall⟩ := atlasTaylorWidth_threshold hρ hε
-  refine ⟨η,hη,hη1,?_⟩
+  have hsmall := (coupledMomentWidth_spec hρ hε).2.2
   intro h u v μ hh hη' hu hu1 hv g F W hF hW D hdef hsrcD hsrcW ob hob z hz hO hpart htrans
     pair k hk
   let b := u*h^ε
@@ -115,6 +155,23 @@ theorem smoothedCorrectionPair_joint_moments_of_cutoffs
     exact (H.2 p q).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right td (norm_nonneg p)) (norm_nonneg q))
 
+/-- A previously chosen chart partition and cutoffs deliver the actual joint
+bounds. The entire geometry is fixed before the order or amplitude. -/
+theorem smoothedCorrectionPair_joint_moments_of_cutoffs
+    (e : ι → OpenPartialHomeomorph N X) (he : ∀ i, e i ∈ maximalAtlas 𝓘(ℝ,X) ∞ N)
+    (part : SmoothPartitionOfUnity ι 𝓘(ℝ,X) N univ) (hdom : part.IsSubordinate (fun i => (e i).source))
+    (θ : ι → X → ℝ) {ρ : ℝ} (hρ : 0 < ρ)
+    (hθ : ∀ i, ContDiff ℝ ∞ (θ i) ∧ HasCompactSupport (θ i) ∧ tsupport (θ i) ⊆ (e i).target)
+    (hplateau : ∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ => 1) (Metric.ball (e i x) ρ)) :
+    CoupledMomentBounds e part θ ρ := by
+  intro m O P J BD BW hP hJ hBD hBW
+  refine ⟨uniformMomentCost m O P J BD BW, uniformMomentCost_pos m O hP hJ hBD hBW, ?_⟩
+  intro ε hε
+  exact ⟨coupledMomentWidth ρ ε, (coupledMomentWidth_spec hρ hε).1,
+    (coupledMomentWidth_spec hρ hε).2.1,
+    smoothedCorrectionPair_joint_moments_explicit e he part hdom θ hρ hθ hplateau
+      m O P J BD BW hP hJ hBD hBW ε hε⟩
+
 /-- Choose one partition, its cutoffs and a positive radius from the given
 finite cover. These same choices deliver both estimates on all later data. -/
 theorem exists_smoothedCorrectionPair_joint_moments [CompactSpace N] [T2Space N]
@@ -132,7 +189,10 @@ theorem exists_smoothedCorrectionPair_joint_moments [CompactSpace N] [T2Space N]
 
 #print axioms jointMomentFormNorm
 #print axioms CoupledMomentBounds
+#print axioms coupledMomentWidth_spec
+#print axioms smoothedCorrectionPair_joint_moments_explicit
 #print axioms smoothedCorrectionPair_joint_moments_of_cutoffs
 #print axioms exists_smoothedCorrectionPair_joint_moments
 
 end CriticalEmbedding.Convergence
+

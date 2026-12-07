@@ -86,37 +86,60 @@ theorem normalizedTransferDemand_jet_eq (g : MetricData) (F : M → V) (μ : ℝ
     abs_of_pos (inv_pos.mpr hh)]
   ring
 
-private theorem exists_classPropagationThreshold :
-    ∃ t : ℝ, 0 < t ∧ t ≤ unsmoothedTransferThreshold A b ∧ t < 1 ∧
-      ∀ h : ℝ, 0 < h → h ≤ t →
+/-- Each of the two positive-order placement costs is paid with one half.
+The extra one in the velocity price also covers a zero velocity price. -/
+def classPositionAllowance (b : TransferBlock) : ℝ :=
+  min (1 / 2) (min ((1 / 2 : ℝ) ^ b.ε⁻¹)
+    ((2 * ((b.velocityPrice : ℝ) + 1))⁻¹ ^ ((1 / 3 : ℝ)⁻¹)))
+
+theorem classPositionAllowance_spec (b : TransferBlock) :
+    0 < classPositionAllowance b ∧ classPositionAllowance b < 1 ∧
+      ∀ h : ℝ, 0 < h → h ≤ classPositionAllowance b →
         h ^ b.ε + (b.velocityPrice : ℝ) * h ^ (1 / 3 : ℝ) ≤ 1 := by
-  let f (h : ℝ) := h ^ b.ε + (b.velocityPrice : ℝ) * h ^ (1 / 3 : ℝ)
-  have hlim : Tendsto f (𝓝 0) (𝓝 0) := by
-    have he := (tendsto_id (x := 𝓝 (0 : ℝ))).rpow_const_nhds_zero b.ε_pos
-    have hv := (tendsto_id (x := 𝓝 (0 : ℝ))).rpow_const_nhds_zero
-      (p := (1 / 3 : ℝ)) (by norm_num)
-    simpa only [f, id_eq, mul_zero, add_zero] using he.add (hv.const_mul (b.velocityPrice : ℝ))
-  obtain ⟨d, hd, small⟩ := Metric.mem_nhds_iff.mp (hlim.eventually_lt_const zero_lt_one)
-  refine ⟨min (unsmoothedTransferThreshold A b) (min (d / 2) (1 / 2)),
-    lt_min (unsmoothedTransferThreshold_spec A b).1 (lt_min (half_pos hd) (by norm_num)),
-    min_le_left _ _, (min_le_right _ _).trans_lt ((min_le_right _ _).trans_lt (by norm_num)), ?_⟩
+  have hC : 0 ≤ (b.velocityPrice : ℝ) := b.velocityPrice.property
+  have hC1 : 0 < (b.velocityPrice : ℝ) + 1 := by linarith
+  refine ⟨lt_min (by norm_num) (lt_min (Real.rpow_pos_of_pos (by norm_num) _)
+    (Real.rpow_pos_of_pos (inv_pos.mpr (mul_pos (by norm_num) hC1)) _)),
+    (min_le_left _ _).trans_lt (by norm_num), ?_⟩
   intro h hh ht
-  have hb : h ∈ Metric.ball (0 : ℝ) d := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hh]
-    exact (ht.trans ((min_le_right _ _).trans (min_le_left _ _))).trans_lt (by linarith)
-  exact (small hb).le
+  have ht₁ : h ≤ (1 / 2 : ℝ) ^ b.ε⁻¹ :=
+    ht.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have ht₂ : h ≤ (2 * ((b.velocityPrice : ℝ) + 1))⁻¹ ^ ((1 / 3 : ℝ)⁻¹) :=
+    ht.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have old : h ^ b.ε ≤ 1 / 2 := by
+    have hbound := Real.rpow_le_rpow hh.le ht₁ b.ε_pos.le
+    rwa [Real.rpow_inv_rpow (by norm_num : (0 : ℝ) ≤ 1 / 2) b.ε_pos.ne'] at hbound
+  have velocity : h ^ (1 / 3 : ℝ) ≤ (2 * ((b.velocityPrice : ℝ) + 1))⁻¹ := by
+    have hbound := Real.rpow_le_rpow hh.le ht₂ (by norm_num : (0 : ℝ) ≤ 1 / 3)
+    rwa [Real.rpow_inv_rpow (inv_nonneg.mpr (by positivity))
+      (by norm_num : (1 / 3 : ℝ) ≠ 0)] at hbound
+  have fresh : (b.velocityPrice : ℝ) * h ^ (1 / 3 : ℝ) ≤ 1 / 2 := calc
+    _ ≤ (b.velocityPrice : ℝ) * (2 * ((b.velocityPrice : ℝ) + 1))⁻¹ :=
+      mul_le_mul_of_nonneg_left velocity hC
+    _ ≤ ((b.velocityPrice : ℝ) + 1) * (2 * ((b.velocityPrice : ℝ) + 1))⁻¹ :=
+      mul_le_mul_of_nonneg_right (by linarith) (inv_nonneg.mpr (by positivity))
+    _ = _ := by field_simp [hC1.ne'] <;> ring
+  linarith
 
 /-- A single threshold simultaneously pays the unsmoothed tensor and the
 whole current higher-position table, before the maps and scales are chosen. -/
-def classPropagationThreshold : ℝ := (exists_classPropagationThreshold A b).choose
+def classPropagationThreshold : ℝ :=
+  min (unsmoothedTransferThreshold A b) (classPositionAllowance b)
 
 theorem classPropagationThreshold_spec :
     0 < classPropagationThreshold A b ∧
       classPropagationThreshold A b ≤ unsmoothedTransferThreshold A b ∧
       classPropagationThreshold A b < 1 ∧
       ∀ h : ℝ, 0 < h → h ≤ classPropagationThreshold A b →
-        h ^ b.ε + (b.velocityPrice : ℝ) * h ^ (1 / 3 : ℝ) ≤ 1 :=
-  (exists_classPropagationThreshold A b).choose_spec
+        h ^ b.ε + (b.velocityPrice : ℝ) * h ^ (1 / 3 : ℝ) ≤ 1 := by
+  have allowance := classPositionAllowance_spec b
+  exact ⟨lt_min (unsmoothedTransferThreshold_spec A b).1 allowance.1, min_le_left _ _,
+    (min_le_right _ _).trans_lt allowance.2.1,
+    fun h hh ht ↦ allowance.2.2 h hh (ht.trans (min_le_right _ _))⟩
+
+theorem classPropagationThreshold_of_radius (A' : TransferAtlas n M ι) (radius : A.radius = A'.radius) :
+    classPropagationThreshold A b = classPropagationThreshold A' b := by
+  simp only [classPropagationThreshold, unsmoothedTransferThreshold_of_radius A b A' radius]
 
 /-- The same realized correction propagates all current normalized tensor
 orders and all current positive position orders. The scale inequalities are
