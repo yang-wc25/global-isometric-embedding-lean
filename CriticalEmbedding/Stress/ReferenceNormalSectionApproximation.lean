@@ -2631,3 +2631,109 @@ theorem exists_fixed_chart_stabilized_normal_bubble_with_pole_determinants {n : 
     rw [hFm, hsplit, hcolm, add_assoc]
 
 end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+private theorem exists_bubblePole_axisSwap {X : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    (α : X) (hα : ‖α‖ = 1) :
+    ∃ S : WithLp 2 (X × ℝ) ≃ₗᵢ[ℝ] WithLp 2 (X × ℝ),
+      (∀ (h : X) (t : ℝ), S (WithLp.toLp 2 (h,t)) =
+        WithLp.toLp 2 (h - inner ℝ α h • α + t • α, inner ℝ α h)) ∧
+      S.toLinearMap.det = -1 := by
+  let W := WithLp 2 (X × ℝ)
+  let v : W := WithLp.toLp 2 (α, (-1 : ℝ))
+  have hv : v ≠ 0 := by
+    intro he
+    have hz := congrArg (fun w : W ↦ w.snd) he
+    change (-1 : ℝ) = 0 at hz
+    norm_num at hz
+  have hnorm : ‖v‖ ^ 2 = 2 := by
+    rw [WithLp.prod_norm_sq_eq_of_L2]
+    change ‖α‖ ^ 2 + ‖(-1 : ℝ)‖ ^ 2 = 2
+    rw [hα]
+    norm_num
+  have hdouble (b : ℝ) : (2 : ℕ) • ((b / 2) • v) = b • v := by
+    rw [two_smul, ← add_smul, show b / 2 + b / 2 = b by ring]
+  refine ⟨(ℝ ∙ v)ᗮ.reflection, ?_, ?_⟩
+  · intro h t
+    have hpair : inner ℝ v (WithLp.toLp 2 (h,t)) = inner ℝ α h - t := by
+      change inner ℝ α h + inner ℝ (-1 : ℝ) t = _
+      simp [sub_eq_add_neg]
+    rw [Submodule.reflection_orthogonal_apply, Submodule.reflection_singleton_apply]
+    change -((2 : ℕ) • ((inner ℝ v (WithLp.toLp 2 (h,t)) / ‖v‖ ^ 2) • v) -
+      WithLp.toLp 2 (h,t)) = _
+    rw [hpair, hnorm, hdouble, neg_sub]
+    apply (WithLp.equiv 2 (X × ℝ)).injective
+    apply Prod.ext
+    · change h - (inner ℝ α h - t) • α = h - inner ℝ α h • α + t • α
+      rw [sub_smul]
+      abel
+    · change t - (inner ℝ α h - t) * (-1) = inner ℝ α h
+      ring
+  · rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal, finrank_span_singleton hv, pow_one]
+
+/-- The determinant of the given positive-pole block, evaluated in the actual product Hilbert space. -/
+theorem stabilized_bubble_positive_pole_block_det {X : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    (α : X) (hα : ‖α‖ = 1) (d : ℝ)
+    (Cpos : WithLp 2 (X × ℝ) ≃ₗ[ℝ] WithLp 2 (X × ℝ))
+    (hpos : ∀ (h : X) (t : ℝ), Cpos (WithLp.toLp 2 (h,t)) = WithLp.toLp 2
+      ((-d⁻¹) • (h - inner ℝ α h • α) + t • α, -d⁻¹ * inner ℝ α h)) :
+    Cpos.toLinearMap.det = -((-d⁻¹) ^ Module.finrank ℝ X) := by
+  obtain ⟨S, hS, hdetS⟩ := exists_bubblePole_axisSwap α hα
+  let c : ℝ := -d⁻¹
+  let j := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let D₀ := (c • (LinearMap.id : X →ₗ[ℝ] X)).prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+  let D := j.symm.toLinearMap.comp (D₀.comp j.toLinearMap)
+  have hdetD : D.det = c ^ Module.finrank ℝ X := by
+    calc
+      _ = D₀.det := LinearMap.det_conj D₀ j.symm
+      _ = _ := by simp only [D₀, LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, mul_one]
+  have hC : Cpos.toLinearMap = S.toLinearMap.comp D := by
+    apply LinearMap.ext
+    intro w
+    obtain ⟨⟨h,t⟩, rfl⟩ := (WithLp.equiv 2 (X × ℝ)).symm.surjective w
+    change Cpos (WithLp.toLp 2 (h,t)) = S (WithLp.toLp 2 (c • h,t))
+    rw [hpos, hS]
+    simp only [c, real_inner_smul_right, smul_sub, smul_smul]
+  rw [hC, LinearMap.det_comp, hdetS, hdetD, neg_one_mul]
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+/-- The two pole blocks and their inverses and reflection data use the same scale
+and axis as the two explicit determinants. -/
+theorem exists_stabilized_bubble_pole_blocks_with_determinants {X : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    (α : X) (hα : ‖α‖ = 1) (d : ℝ) (hd : 0 < d) :
+    let W := WithLp 2 (X × ℝ)
+    let P := fun h : X ↦ h - inner ℝ α h • α
+    ∃ Cpos Cneg : W ≃ₗ[ℝ] W,
+      (∀ (h : X) (t : ℝ), Cpos (WithLp.toLp 2 (h, t)) =
+        WithLp.toLp 2 ((-d⁻¹) • P h + t • α, -d⁻¹ * inner ℝ α h)) ∧
+      (∀ (h : X) (t : ℝ), Cneg (WithLp.toLp 2 (h, t)) =
+        WithLp.toLp 2 (d⁻¹ • P h - t • α, -d⁻¹ * inner ℝ α h)) ∧
+      (∀ w : W, Cneg w = WithLp.toLp 2 (-(Cpos w).fst, (Cpos w).snd)) ∧
+      (∀ (y : X) (s : ℝ), Cpos.symm (WithLp.toLp 2 (y, s)) =
+        WithLp.toLp 2 ((-d) • P y - (d * s) • α, inner ℝ α y)) ∧
+      LinearMap.det Cneg.toLinearMap =
+        (-1 : ℝ) ^ Module.finrank ℝ X * LinearMap.det Cpos.toLinearMap ∧
+      LinearMap.det Cpos.toLinearMap = -((-d⁻¹) ^ Module.finrank ℝ X) ∧
+      LinearMap.det Cneg.toLinearMap = -((d⁻¹) ^ Module.finrank ℝ X) := by
+  intro W P
+  obtain ⟨Cpos, Cneg, hpos, hneg, hflip, hinv, hparity⟩ :=
+    exists_stabilized_bubble_pole_blocks α hα d hd
+  have hp : LinearMap.det Cpos.toLinearMap = -((-d⁻¹) ^ Module.finrank ℝ X) :=
+    stabilized_bubble_positive_pole_block_det α hα d Cpos hpos
+  refine ⟨Cpos, Cneg, hpos, hneg, hflip, hinv, hparity, hp, ?_⟩
+  rw [hparity, hp, mul_neg, ← mul_pow, neg_mul_neg, one_mul]
+
+end CriticalEmbedding.Stress
