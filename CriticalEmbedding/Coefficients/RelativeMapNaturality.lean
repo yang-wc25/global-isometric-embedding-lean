@@ -110,11 +110,12 @@ theorem original_projection (A : Set X) :
     (congrArg (fun q : complex X ⟶ fullComplex A => (chainIso X).inv ≫ q) (quotient_projection A))
 
 private theorem descend_square {C : Type*} [Category C] {A B P Q R S T U : C}
-    (p : A ⟶ P) [Epi p] (q : B ⟶ Q) (a : A ⟶ R) (b : B ⟶ S)
+    (p : A ⟶ P) (hp : Epi p) (q : B ⟶ Q) (a : A ⟶ R) (b : B ⟶ S)
     (r : R ⟶ T) (s : S ⟶ U) (u : P ⟶ T) (v : Q ⟶ U)
     (f : A ⟶ B) (g : P ⟶ Q) (h : R ⟶ S) (j : T ⟶ U)
     (pg : f ≫ q=p ≫ g) (ab : f ≫ b=a ≫ h) (rs : h ≫ s=r ≫ j)
     (pu : p ≫ u=a ≫ r) (qv : q ≫ v=b ≫ s) : g ≫ v=u ≫ j := by
+  letI : Epi p := hp
   apply (cancel_epi p).mp
   calc
     p ≫ g ≫ v = f ≫ q ≫ v := by rw [←Category.assoc,←pg,Category.assoc]
@@ -128,12 +129,12 @@ theorem original_natural :
       (nativeIso A).hom ≫ fullComplexMap f A B hA := by
   let P := TopPair.ofSubset A
   let Q := TopPair.ofSubset B
-  letI : Epi (nativeProjection P) := Cofork.IsColimit.epi
+  have epi : Epi (nativeProjection P) := Cofork.IsColimit.epi
     ((LocalRelativeHomology.singularPair P).isColimitCokernelCoforkChainComplex IntObject)
   exact descend_square (C := ChainComplex IntMod ℕ)
     (A := Native X) (B := Native Y) (P := nativeRelative P) (Q := nativeRelative Q)
     (R := complex X) (S := complex Y) (T := fullComplex A) (U := fullComplex B)
-    (nativeProjection P) (nativeProjection Q) (chainIso X).inv (chainIso Y).inv
+    (nativeProjection P) epi (nativeProjection Q) (chainIso X).inv (chainIso Y).inv
     (fullChainProjection A) (fullChainProjection B) (nativeIso A).hom (nativeIso B).hom
     (SSet.chainComplexMap (TopCat.toSSet.map f) IntObject) (nativeMap (pairMap f A B hA))
     (mapComplex f) (fullComplexMap f A B hA) (nativeProjection_natural (pairMap f A B hA))

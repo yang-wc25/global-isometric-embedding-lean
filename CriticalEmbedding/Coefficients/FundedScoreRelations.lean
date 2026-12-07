@@ -76,7 +76,9 @@ theorem scoreKernel_iff_squareCombination (α : Fin q → Fin n → ℝ) (u : Fi
     calc
       (∑ k,u k*coordinateStress n Z (α k) (α k))=
           ∑ k,∑ i,∑ j,u k*(Z i j*(α k i*α k j)) := by
-        simp only [coordinateStress_apply,Finset.mul_sum]
+        change (∑ k,u k*(∑ i,∑ j,Z i j*(α k i*α k j)))=
+          ∑ k,∑ i,∑ j,u k*(Z i j*(α k i*α k j))
+        simp only [Finset.mul_sum]
       _ = ∑ i, ∑ j, ∑ k, u k*(Z i j*(α k i*α k j)) := by
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
@@ -230,6 +232,23 @@ private theorem retained_independence (protectedNames erased : Finset (Fin q)) (
   rw [← he]
   exact h.comp inc inc.injective
 
+private theorem retained_submatrix_independence (e : Fin v ≃ N)
+    (protectedNames erased : Finset (Fin q)) (s : Finset L) (name : Fin q ↪ K)
+    (row : K → Matrix N N ℝ) (opt : L → Matrix N N ℝ)
+    (h : LinearIndependent ℝ (Sum.elim row opt)) :
+    LinearIndependent ℝ (retainedReading protectedNames erased s
+      (fun i => (row (name i)).submatrix e e) (fun j => (opt j).submatrix e e)) := by
+  have hi := reindexed_independence e (Sum.elim row opt) h
+  have eq : (fun j => (Sum.elim row opt j).submatrix e e)=
+      Sum.elim (fun i => (row i).submatrix e e) (fun j => (opt j).submatrix e e) := by
+    funext j
+    cases j <;> rfl
+  have hfull : LinearIndependent ℝ
+      (Sum.elim (fun i => (row i).submatrix e e) (fun j => (opt j).submatrix e e)) :=
+    Eq.mp (congrArg (fun R => LinearIndependent ℝ R) eq) hi
+  exact retained_independence protectedNames erased s name
+    (fun i => (row i).submatrix e e) (fun j => (opt j).submatrix e e) hfull
+
 private theorem sparse_original_weights (protectedNames erased : Finset (Fin q))
     (ordinary : Finset (Fin q)) (hdis : Disjoint protectedNames ordinary)
     (u : (protectedNames \ erased : Finset (Fin q)) → ℝ) :
@@ -330,13 +349,11 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
       retainedReading_map protectedNames erased s (fun x : Fin v → ℝ => Funded.covectorSquare x) read first j]
     simp only [hold] <;> rfl
   have hind : LinearIndependent ℝ row := by
-    let fam := Sum.elim allRows (fun j : OldLine n => Funded.covectorSquare (ambientLine j))
-    have h := reindexed_independence e fam (fullFundedSquares_with_lines_independent layout enabled c hc allName)
-    have he : (fun j => (fam j).submatrix e e) = Sum.elim (fun k => (allRows k).submatrix e e) optional := by
-      funext j
-      cases j <;> rfl
-    have hh : LinearIndependent ℝ (Sum.elim (fun k => (allRows k).submatrix e e) optional) := he ▸ h
-    exact hrow.symm ▸ retained_independence protectedNames erased s incl _ optional hh
+    have hret : LinearIndependent ℝ (retainedReading protectedNames erased s oldRow optional) :=
+      retained_submatrix_independence e protectedNames erased s incl allRows
+        (fun j : OldLine n => Funded.covectorSquare (ambientLine j))
+        (fullFundedSquares_with_lines_independent layout enabled c hc allName)
+    exact Eq.mpr (congrArg (fun R => LinearIndependent ℝ R) hrow) hret
   have hopt (j : OldLine n) : P.mulVec (first j) = opt j := by
     funext i
     let a₀ := e.symm (.inl (.inl j))

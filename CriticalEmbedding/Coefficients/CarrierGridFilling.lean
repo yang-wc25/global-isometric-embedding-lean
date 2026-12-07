@@ -143,7 +143,11 @@ theorem prism_of_closed (m : ℕ) {x : Grid D} (closed : differential D x=0) :
     differential D (prismGrid D m x)=x-refineGrid D m x := by
   have hz : prismGrid D m 0=0 := by
     funext s k
-    cases k <;> simp only [prismGrid,map_zero,integer_zero] <;> rfl
+    cases k with
+    | zero => rfl
+    | succ k =>
+      change ((-1:ℤ)^s) • D.deform m s k 0=0
+      rw [map_zero,integer_zero]
   simpa only [closed,hz,add_zero] using prism_identity D m x
 
 def single (a b : ℕ) (y : Cell D a b) : Grid D :=

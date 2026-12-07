@@ -113,7 +113,8 @@ theorem effectiveAtoms_chart_first (atlas : FiniteJetAtlas I M)
   rcases i with d | s
   · rfl
   · by_cases hs : act s
-    · simpa only [F,effectiveAtoms,Sum.elim_inr,if_pos hs] using
+    · have param : ((fixedCoords (P := FiniteJetParameters atlas (D ⊕ SupplyName inc Q T)) coords) t).2=coords t := rfl
+      simpa only [F,raw,effectiveAtoms,slotCutoff,Sum.elim_inr,if_pos hs,param] using!
         affineRewriteRaw_active_first (I := I) (D := D) (W := Fin 0 → ℝ) (I₀ := I₀) atlas
           (fixedCoords (P := FiniteJetParameters atlas (D ⊕ SupplyName inc Q T)) coords) f₀ hf layout c
           (fun _ : Fin 0 → ℝ => g) ρ θ hρ hθ act s hs center t y hy
