@@ -1764,3 +1764,256 @@ theorem exists_local_stabilized_normal_bubble_sections {n : ℕ} {M : Type*}
     exact hfarPair x hx
 
 end CriticalEmbedding.Stress
+
+
+namespace CriticalEmbedding.Stress
+
+private theorem signed_scaled_bubble_pole_formula {X : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] (α h : X) (d σ : ℝ)
+    (hσ : σ = 1 ∨ σ = -1) :
+    (-σ) • WithLp.toLp 2
+      (d⁻¹ • h - inner ℝ (σ • α) (d⁻¹ • h) • (σ • α), inner ℝ (σ • α) (d⁻¹ • h)) =
+      WithLp.toLp 2 ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h) := by
+  have hi : inner ℝ (σ • α) (d⁻¹ • h) = σ * (d⁻¹ * inner ℝ α h) := by
+    rw [real_inner_smul_left, real_inner_smul_right]
+  apply (WithLp.equiv 2 (X × ℝ)).injective
+  apply Prod.ext
+  · change (-σ) • (d⁻¹ • h - inner ℝ (σ • α) (d⁻¹ • h) • (σ • α)) =
+      (-σ * d⁻¹) • (h - inner ℝ α h • α)
+    simp only [hi, smul_sub, smul_smul]
+    apply congrArg (fun k : ℝ ↦ (-σ * d⁻¹) • h - k • α)
+    rcases hσ with rfl | rfl <;> ring
+  · change (-σ) * inner ℝ (σ • α) (d⁻¹ • h) = -d⁻¹ * inner ℝ α h
+    rw [hi]
+    rcases hσ with rfl | rfl <;> ring
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Filter
+open scoped Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+local notation "PoleJetEu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "PoleJetStab" n:arg => WithLp 2 (PoleJetEu n × ℝ)
+
+/-- The derivative at either new zero of the selected stabilized section,
+in the original moving horizontal coordinates and disk scale. -/
+theorem hasFDerivAt_stabilized_normal_bubble_section_at_pole {n : ℕ}
+    (N : PoleJetEu n → PoleJetStab n) (S' : PoleJetEu n → PoleJetStab (2 * n))
+    (L : PoleJetEu n → PoleJetEu n →L[ℝ] PoleJetEu (2 * n))
+    (x₀ α : PoleJetEu n) (d σ : ℝ) (hd : 0 < d) (hα : ‖α‖ = 1)
+    (hσ : σ = 1 ∨ σ = -1) (hunit : ∀ w, ‖N w‖ = 1) :
+    let b := σ • α
+    let p := x₀ + d • b
+    let z := fun x ↦ d⁻¹ • (x - x₀)
+    let u := WithLp.toLp 2 (α, (0 : ℝ))
+    let P := fun w ↦ u - inner ℝ u (N w) • N w
+    let T := fun x (w : PoleJetStab n) ↦ WithLp.toLp 2 (L x w.fst, w.snd)
+    N b = WithLp.toLp 2 (b, (0 : ℝ)) →
+    (∃ k : PoleJetEu n ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ,
+      HasFDerivAt N ((ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+        k.toContinuousLinearEquiv.toContinuousLinearMap) b ∧
+      ∀ h, (k h : PoleJetStab n) = WithLp.toLp 2 (h - inner ℝ b h • b, inner ℝ b h)) →
+    DifferentiableAt ℝ L p → (∀ v, ‖L p v‖ = ‖v‖) →
+    S' =ᶠ[𝓝 p] (fun x ↦ T x (P (z x))) →
+    HasFDerivAt S' (fderiv ℝ S' p) p ∧
+      (∀ h, fderiv ℝ S' p h = T p (WithLp.toLp 2
+        ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) ∧
+        ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖) ∧ Function.Injective (fderiv ℝ S' p) := by
+  intro b p z u P T hpole hreg hL hLnorm hgerm
+  obtain ⟨k, hDN, hk⟩ := hreg
+  let DN := (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+    k.toContinuousLinearEquiv.toContinuousLinearMap
+  have hu : ‖u‖ = 1 := (WithLp.norm_toLp_fst 2 (PoleJetEu n) ℝ α).trans hα
+  have hpole' : N b = σ • u := by
+    rw [hpole]
+    change WithLp.toLp 2 (σ • α, (0 : ℝ)) = WithLp.toLp 2 (σ • α, σ • (0 : ℝ))
+    rw [smul_zero]
+  have hPzero : P b = 0 := by
+    apply (unit_sphere_pole_section_values u (N b) hu (hunit b)).2.2.1.mpr
+    rcases hσ with hs | hs
+    · exact Or.inl (by simpa only [hs, one_smul] using hpole')
+    · exact Or.inr (by simpa only [hs, neg_one_smul] using hpole')
+  have hP : HasFDerivAt P ((-σ) • DN) b :=
+    hasFDerivAt_unit_pole_projection hDN (Eventually.of_forall hunit) hu hpole' hσ
+  have hzp : z p = b := by
+    change d⁻¹ • ((x₀ + d • b) - x₀) = b
+    rw [show x₀ + d • b - x₀ = d • b by abel, inv_smul_smul₀ hd.ne']
+  let dz : PoleJetEu n →L[ℝ] PoleJetEu n := d⁻¹ • ContinuousLinearMap.id ℝ (PoleJetEu n)
+  have hz : HasFDerivAt z dz p :=
+    (hasFDerivAt_sub_const (𝕜 := ℝ) (x := p) x₀).const_smul d⁻¹
+  let D := ((-σ) • DN).comp dz
+  have hPz : HasFDerivAt (fun x ↦ P (z x)) D p := by
+    have hb : HasFDerivAt P ((-σ) • DN) (z p) := by rw [hzp]; exact hP
+    exact hb.comp p hz
+  let ι := LinearIsometryEquiv.refl ℝ (PoleJetEu n)
+  let Tlin := stabilizedNormalChartMap ι L
+  have hT : DifferentiableAt ℝ Tlin p := by
+    let C := fun x ↦ (L x).comp ι.toContinuousLinearEquiv.toContinuousLinearMap
+    have hC : DifferentiableAt ℝ C p :=
+      hL.clm_comp (differentiableAt_const ι.toContinuousLinearEquiv.toContinuousLinearMap)
+    let v := ContinuousLinearMap.prodMapL ℝ (PoleJetEu n) (PoleJetEu (2 * n)) ℝ ℝ
+    have hcv : DifferentiableAt ℝ v (C p, ContinuousLinearMap.id ℝ ℝ) := v.differentiableAt
+    have hB : DifferentiableAt ℝ (fun y ↦ (C y).prodMap (ContinuousLinearMap.id ℝ ℝ)) p :=
+      hcv.comp (f := fun y ↦ (C y, ContinuousLinearMap.id ℝ ℝ)) p
+        (hC.prodMk (differentiableAt_const (ContinuousLinearMap.id ℝ ℝ)))
+    let pack := (WithLp.prodContinuousLinearEquiv 2 ℝ (PoleJetEu (2 * n)) ℝ).symm.toContinuousLinearMap
+    let unpack := (WithLp.prodContinuousLinearEquiv 2 ℝ (PoleJetEu n) ℝ).toContinuousLinearMap
+    exact (differentiableAt_const (𝕜 := ℝ) (x := p) pack).clm_comp
+      (hB.clm_comp (differentiableAt_const (𝕜 := ℝ) (x := p) unpack))
+  have hTotal : HasFDerivAt S' ((Tlin p).comp D) p := by
+    have he := hT.hasFDerivAt.clm_apply hPz
+    have hval : P (z p) = 0 := by rw [hzp]; exact hPzero
+    change HasFDerivAt (fun x ↦ Tlin x (P (z x)))
+      ((Tlin p).comp D + (fderiv ℝ Tlin p).flip (P (z p))) p at he
+    rw [hval, map_zero, add_zero] at he
+    exact he.congr_of_eventuallyEq hgerm
+  have hraw (h : PoleJetEu n) : fderiv ℝ S' p h =
+      Tlin p ((-σ) • (k (d⁻¹ • h) : PoleJetStab n)) := by
+    rw [hTotal.fderiv]
+    rfl
+  have hTnorm (w : PoleJetStab n) : ‖Tlin p w‖ = ‖w‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [WithLp.prod_norm_sq_eq_of_L2, WithLp.prod_norm_sq_eq_of_L2]
+    change ‖L p w.fst‖ ^ 2 + ‖w.snd‖ ^ 2 = ‖w.fst‖ ^ 2 + ‖w.snd‖ ^ 2
+    rw [hLnorm]
+  have hsign : ‖-σ‖ = 1 := by rcases hσ with hs | hs <;> rw [hs] <;> norm_num
+  have hnorm (h : PoleJetEu n) : ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖ := by
+    rw [hraw, hTnorm, norm_smul, hsign, one_mul]
+    change ‖k (d⁻¹ • h)‖ = _
+    rw [k.norm_map, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hd)]
+  refine ⟨hTotal.differentiableAt.hasFDerivAt, fun h ↦ ⟨?_, hnorm h⟩, ?_⟩
+  · calc
+      fderiv ℝ S' p h = Tlin p ((-σ) • (k (d⁻¹ • h) : PoleJetStab n)) := hraw h
+      _ = Tlin p (WithLp.toLp 2
+          ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) := by
+        apply congrArg (Tlin p)
+        rw [hk (d⁻¹ • h)]
+        exact signed_scaled_bubble_pole_formula α h d σ hσ
+      _ = _ := rfl
+  · intro v w hvw
+    have hzero : fderiv ℝ S' p (v - w) = 0 := by rw [map_sub, hvw, sub_self]
+    have hh := (hnorm (v - w)).symm
+    rw [hzero, norm_zero] at hh
+    exact sub_eq_zero.mp (norm_eq_zero.mp ((mul_eq_zero.mp hh).resolve_left (inv_pos.mpr hd).ne'))
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Manifold GlobalEmbedding.Paper Filter Set
+open scoped Classical ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+local notation "BubbleEu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "BubbleStab" n:arg => WithLp 2 (BubbleEu n × ℝ)
+
+/-- Construct the two stabilized normal sections and compute the derivative of
+the same horizontal section at each of its two new zeros. -/
+theorem exists_local_stabilized_normal_bubble_sections_with_pole_derivatives {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (BubbleEu n) M] [IsManifold 𝓘(ℝ, BubbleEu n) ∞ M]
+    (i : M → BubbleEu (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu (2 * n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu (2 * n)) i m))
+    (a : BubbleEu n → M) (O : Set (BubbleEu n)) (hO : IsOpen O)
+    (ha : ContMDiffOn 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu n) ∞ a O)
+    (A : BubbleEu n → BubbleEu (2 * n)) (hA : ContDiffOn ℝ ∞ A O)
+    (hn : ∀ x ∈ O, A x ∈ normalSpace (I := 𝓘(ℝ, BubbleEu n)) i (a x))
+    (x₀ : BubbleEu n) (hx₀ : x₀ ∈ O) (h₀ : A x₀ ≠ 0) :
+    let ν := fun x ↦ normalSpace (I := 𝓘(ℝ, BubbleEu n)) i (a x)
+    ∃ U : Set (BubbleEu n), IsOpen U ∧ x₀ ∈ U ∧ U ⊆ O ∧
+      ∃ (J : BubbleEu n → ν x₀ →L[ℝ] BubbleEu (2 * n))
+        (Q : BubbleEu n → BubbleEu (2 * n) →L[ℝ] ν x₀),
+        ContDiffOn ℝ ∞ J U ∧ ContDiffOn ℝ ∞ Q U ∧
+        (∀ x ∈ U, ∃ k : ν x₀ ≃ₗᵢ[ℝ] ν x,
+          (∀ v, J x v = (k v : BubbleEu (2 * n))) ∧ ∀ w : ν x, Q x w = k.symm w) ∧
+        ∃ (r : ℝ) (χ : ContDiffBump x₀) (e : BubbleEu n ≃ₗᵢ[ℝ] ν x₀)
+          (N : BubbleEu n → BubbleStab n),
+          let q := fun x ↦ Q x (A x)
+          let c := ‖q x₀‖⁻¹ • q x₀
+          let α := e.symm c
+          let d := r / 12
+          let z := fun x ↦ d⁻¹ • (x - x₀)
+          let north := WithLp.toLp 2 ((0 : BubbleEu n), (1 : ℝ))
+          let last := WithLp.toLp 2 ((0 : BubbleEu (2 * n)), (1 : ℝ))
+          let u := WithLp.toLp 2 (α, (0 : ℝ))
+          let P := fun w ↦ u - inner ℝ u (N w) • N w
+          let T := fun x (w : BubbleStab n) ↦ WithLp.toLp 2 (J x (e w.fst), w.snd)
+          let F₁ := fun x ↦ @ite (BubbleEu (2 * n)) (x ∈ U) (Classical.propDecidable _)
+            (J x (q x + (1 * χ x) • (c - q x))) (A x)
+          let N' := fun x ↦ last + T x (N (z x) - north)
+          let S' := fun x ↦ WithLp.toLp 2 (F₁ x, (0 : ℝ)) + T x (P (z x) - u)
+          0 < r ∧ χ.rIn = r / 2 ∧ χ.rOut = r ∧ Metric.closedBall x₀ r ⊆ U ∧
+          (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧ ‖α‖ = 1 ∧
+          ContDiff ℝ ∞ N ∧ (∀ w, ‖N w‖ = 1) ∧ (∀ w, 3 ≤ ‖w‖ → N w = north) ∧
+          (∀ b : BubbleEu n, ‖b‖ = 1 →
+            (∀ w, N w = WithLp.toLp 2 (b, (0 : ℝ)) ↔ w = b) ∧
+            ∃ k : BubbleEu n ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ,
+              HasFDerivAt N ((ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+                k.toContinuousLinearEquiv.toContinuousLinearMap) b ∧
+              ∀ h, (k h : BubbleStab n) =
+                WithLp.toLp 2 (h - inner ℝ b h • b, inner ℝ b h)) ∧
+          (∀ x ∈ Metric.closedBall x₀ (r / 2), F₁ x = J x c) ∧
+          ContDiffOn ℝ ∞ N' O ∧ ContDiffOn ℝ ∞ S' O ∧ (∀ x, ‖N' x‖ = 1) ∧
+          (∀ x ∈ O, (N' x).fst ∈ ν x ∧ (S' x).fst ∈ ν x) ∧
+          (∀ x, inner ℝ (S' x) (N' x) = 0) ∧
+          (∀ x ∈ Metric.closedBall x₀ (r / 2), N' x = T x (N (z x)) ∧ S' x = T x (P (z x))) ∧
+          (∀ x, x ∉ Metric.closedBall x₀ (r / 4) →
+            N' x = last ∧ S' x = WithLp.toLp 2 (F₁ x, (0 : ℝ))) ∧
+          (∀ x, x ∉ Metric.closedBall x₀ r →
+            N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+          (x₀ + d • α ∈ Metric.ball x₀ (r / 4) ∧ x₀ - d • α ∈ Metric.ball x₀ (r / 4) ∧
+            x₀ + d • α ≠ x₀ - d • α) ∧
+          (∀ x, S' x = 0 ↔ A x = 0 ∨ x = x₀ + d • α ∨ x = x₀ - d • α) ∧
+          (∀ y, A y = 0 → ∀ᶠ x in 𝓝 y, N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+          ∀ σ : ℝ, σ = 1 ∨ σ = -1 →
+            let p := x₀ + d • (σ • α)
+            HasFDerivAt S' (fderiv ℝ S' p) p ∧
+              (∀ h, fderiv ℝ S' p h = T p (WithLp.toLp 2
+                ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) ∧
+                ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖) ∧ Function.Injective (fderiv ℝ S' p) := by
+  intro ν
+  obtain ⟨U, hU, hxU, hUO, J, Q, hJ, hQ, hIso, r, χ, e, N, hfields⟩ :=
+    exists_local_stabilized_normal_bubble_sections i hi hinj a O hO ha A hA hn x₀ hx₀ h₀
+  refine ⟨U, hU, hxU, hUO, J, Q, hJ, hQ, hIso, r, χ, e, N, ?_⟩
+  intro q c α d z north last u P T F₁ N' S'
+  obtain ⟨hr, hIn, hOut, hRU, hknz, hα, hN, hunit, hnorth, hreg, hflat, hN', hS',
+    hnorm, hmem, hinner, hdisk, hcollar, houtside, hpoints, hzeros, hfixed⟩ := hfields
+  refine ⟨hr, hIn, hOut, hRU, hknz, hα, hN, hunit, hnorth, hreg, hflat, hN', hS',
+    hnorm, hmem, hinner, hdisk, hcollar, houtside, hpoints, hzeros, hfixed, ?_⟩
+  intro σ hσ p
+  have hd : 0 < d := div_pos hr (by norm_num)
+  have hb : ‖σ • α‖ = 1 := by
+    rcases hσ with hs | hs
+    · simpa only [hs, one_smul] using hα
+    · simpa only [hs, neg_one_smul, norm_neg] using hα
+  have hp : p ∈ Metric.ball x₀ (r / 4) := by
+    change x₀ + d • (σ • α) ∈ Metric.ball x₀ (r / 4)
+    rcases hσ with hs | hs
+    · simpa only [hs, one_smul] using hpoints.1
+    · have hminus : x₀ - d • α ∈ Metric.ball x₀ (r / 4) := hpoints.2.1
+      simpa only [hs, neg_one_smul, smul_neg, sub_eq_add_neg] using hminus
+  have hp₂ : p ∈ Metric.ball x₀ (r / 2) :=
+    Metric.ball_subset_ball (by linarith : r / 4 ≤ r / 2) hp
+  have hpU : p ∈ U :=
+    hRU (Metric.closedBall_subset_closedBall (half_le_self hr.le) (Metric.ball_subset_closedBall hp₂))
+  let L := fun x ↦ (J x).comp e.toContinuousLinearEquiv.toContinuousLinearMap
+  have hLs : ContDiffOn ℝ ∞ L U := hJ.clm_comp contDiffOn_const
+  have hL : DifferentiableAt ℝ L p := (hLs.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)
+  have hLnorm (v : BubbleEu n) : ‖L p v‖ = ‖v‖ := by
+    obtain ⟨k, hk, _⟩ := hIso p hpU
+    change ‖J p (e v)‖ = ‖v‖
+    rw [hk (e v)]
+    exact (k.norm_map (e v)).trans (e.norm_map v)
+  have hgerm : S' =ᶠ[𝓝 p] (fun x ↦ T x (P (z x))) := by
+    filter_upwards [Metric.isOpen_ball.mem_nhds hp₂] with x hx
+    exact (hdisk x (Metric.ball_subset_closedBall hx)).2
+  obtain ⟨hpre, hk⟩ := hreg (σ • α) hb
+  exact hasFDerivAt_stabilized_normal_bubble_section_at_pole N S' L x₀ α d σ hd hα hσ
+    hunit ((hpre (σ • α)).mpr rfl) hk hL hLnorm hgerm
+
+end CriticalEmbedding.Stress
