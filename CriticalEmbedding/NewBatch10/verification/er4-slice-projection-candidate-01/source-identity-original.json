@@ -1,0 +1,46 @@
+{
+  "state": "UNCOMPILED_SOURCE_ONLY",
+  "only_direct_import": "import Mathlib.Analysis.Normed.Operator.Prod",
+  "source": {
+    "path": "ER4SliceProjection.lean.source.txt",
+    "lines": 30,
+    "bytes": 1109,
+    "git_blob": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+    "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+  },
+  "private_query": {
+    "path": "ER4SliceProjectionAudit.lean.source.txt",
+    "suggested_lean_basename": "ER4SliceProjectionAudit.lean",
+    "lines": 47,
+    "bytes": 1453,
+    "git_blob": "f2a52a45e798e7d655558d46e45f314a2813a227",
+    "sha256": "9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25"
+  },
+  "frozen_header": {
+    "start_byte": 74,
+    "end_byte_exclusive": 639,
+    "bytes": 565,
+    "git_blob": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+    "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+  },
+  "proof_suffix": {
+    "bytes": 470,
+    "git_blob": "6cd5f80eaa460b39fdfb58073414ab559b97f7b1",
+    "sha256": "81fd234800799401184b644a0fb97268872107454e9d65acf998cbfc426dbb8e"
+  },
+  "query_only_suffix": {
+    "start_byte": 1109,
+    "bytes": 344,
+    "git_blob": "ad649a12aa32f922b58fcf0c9bffadd82b09c45d",
+    "sha256": "5e0ee68041f2b67dcb38dca5f77b3ccd8e349a9d9cb0b1b31019f47bfa0e63eb"
+  },
+  "reverse": "Remove exactly the final query_only_suffix.bytes bytes from the audit file. The remainder is byte-for-byte the source file.",
+  "private_declarations": 1,
+  "public_declarations": 0,
+  "actual_native_runs": 0,
+  "actual_type_outputs": 0,
+  "actual_axiom_outputs": 0,
+  "assumptions_added": 0,
+  "commit_phase_one": "0fc9ec17324ea33c44277acb626598299ccfe0a7",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+}

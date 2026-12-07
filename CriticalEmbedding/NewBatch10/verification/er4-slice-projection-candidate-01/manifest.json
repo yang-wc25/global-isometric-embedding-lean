@@ -1,0 +1,290 @@
+{
+  "schema": "B10.ER4.private.candidate.packet.v1",
+  "created_utc": "2026-12-07 06:36:49 UTC",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/",
+  "observed_source_base": "20003c076fab62f6702c456caa1e148918b1dd7a",
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "count_without_manifest": 28,
+  "bytes_without_manifest": 181775,
+  "files": [
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/README.md",
+      "role": "Current scope, exact mathematical statement and unaccepted status",
+      "bytes": 4527,
+      "git_sha": "965a377bebebbcd19fabb081a516e446b2f67dda",
+      "sha256": "3438335b7f33633c4fcdeed4037d6375aeddbd1e4ce902741181ee5f76f9427c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ER4SliceProjection.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt",
+      "role": "Uncompiled private proof source",
+      "bytes": 1109,
+      "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ER4SliceProjectionAudit.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt",
+      "role": "Uncompiled same-body full type and axiom query",
+      "bytes": 1453,
+      "git_sha": "f2a52a45e798e7d655558d46e45f314a2813a227",
+      "sha256": "9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-identity-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/source-identity-original.json",
+      "role": "Original author identities and reversible mapping",
+      "bytes": 1748,
+      "git_sha": "cb7d00517c5ad9c226480d0e75bae1942c2958fd",
+      "sha256": "a37d200e63d65b14db31e1580dbba32dda3e73f87a35a29d6549bca32fb5fc45",
+      "ends_with_LF": true
+    },
+    {
+      "name": "phase1-declaration-original.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/phase1-declaration-original.lean.txt",
+      "role": "Frozen 565-byte declaration",
+      "bytes": 565,
+      "git_sha": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+      "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56",
+      "ends_with_LF": true
+    },
+    {
+      "name": "stage2-release-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/stage2-release-original.json",
+      "role": "Actual post-publication release record",
+      "bytes": 1338,
+      "git_sha": "9cab73c3519c3a24d10de7ec388d0f20217483b9",
+      "sha256": "9140e5b0659370096ba9f0d4f8377bd48070d0fa7b850f666be941396d792351",
+      "ends_with_LF": true
+    },
+    {
+      "name": "independent-source-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/independent-source-review-original.json",
+      "role": "Independent source-only review",
+      "bytes": 1982,
+      "git_sha": "aeb1f9fd7b92f36a5432956ba8f64dd3fcd00879",
+      "sha256": "5f8a9ed117adb5757b57bb702e86f28304e689d081b085e1516cbf223359e9cc",
+      "ends_with_LF": false
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/root-source-review.json",
+      "role": "Root source-only mathematical and fixed API review",
+      "bytes": 3310,
+      "git_sha": "a0812e7c304dcd52aff178add56204ef64eec83e",
+      "sha256": "f02c7ee51c46401f4f78afbb1ff54d6ecd10521454ea53ca4a1c5e7db726845d",
+      "ends_with_LF": true
+    },
+    {
+      "name": "future-native-plan-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/future-native-plan-original.md",
+      "role": "Unexecuted two-gate plan",
+      "bytes": 5796,
+      "git_sha": "6be15ba8736c8f822a3104330c45fee981b7827a",
+      "sha256": "bb295793d29a4e3e04c5e72e1cd6217a7b65e7eab22a37cec590498368e5b8f6",
+      "ends_with_LF": true
+    },
+    {
+      "name": "independent-native-plan-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/independent-native-plan-review-original.json",
+      "role": "Independent plan review with actual-runtime prerequisites",
+      "bytes": 1985,
+      "git_sha": "38ba05f7788f13550a248c4b45947eb7493aafd2",
+      "sha256": "cedc1a6ada138ecea5f13747ef1d9e41a18bd5c9d6af04c0d601e920517fdf4a",
+      "ends_with_LF": false
+    },
+    {
+      "name": "runtime-binding-addendum.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/runtime-binding-addendum.md",
+      "role": "Precise runtime isolation and content-review boundary",
+      "bytes": 2255,
+      "git_sha": "2e4947931a6bb9ee2f969e2ee12e41f4982e17e5",
+      "sha256": "825035f4cec9b2e39b639857dc1c951b419cdcc54818652967efe78a4bf6903a",
+      "ends_with_LF": true
+    },
+    {
+      "name": "t26-callsite-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/t26-callsite-review-original.json",
+      "role": "Existing accepted T26 exact source consumer mapping",
+      "bytes": 2773,
+      "git_sha": "95e64dd6e8370654aefdc19ccdfa2f706a8a238f",
+      "sha256": "d78d91128f736350f58b2403e858fd8186900b2094911c80c72c80d11c7e1da2",
+      "ends_with_LF": false
+    },
+    {
+      "name": "dependency-micrograph.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/dependency-micrograph.json",
+      "role": "Private proof leaf dependency graph and native gap",
+      "bytes": 1739,
+      "git_sha": "16de597f601763a9e023d870c3deea2c4d5b48f6",
+      "sha256": "c0be46bd39b1170c595a68b91df097a87df115e1311f9a349b6ada08b15c5161",
+      "ends_with_LF": true
+    },
+    {
+      "name": "scalar-four-line-fallbacks-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/scalar-four-line-fallbacks-original.md",
+      "role": "Uncompiled conditional proof-local alternatives; source unchanged",
+      "bytes": 2962,
+      "git_sha": "256bc473a1d65be7115e3bf4ccc361487fd81263",
+      "sha256": "2196c252ba99bf2292ebd24f35cb4f8a83a353638e222b7c777a0b2f3901950f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-reuse-definitions-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-reuse-definitions-original.json",
+      "role": "Original definitions-role saved-graph traversal",
+      "bytes": 4021,
+      "git_sha": "9e597e714c3c63d15b66661c1c88c3a4ddb33caf",
+      "sha256": "96e892d40c26a95c01f303f690037bd184532a5399830e68af710cd6b043e4a7",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-reuse-independent-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-reuse-independent-original.json",
+      "role": "Independent source/ilean graph traversal",
+      "bytes": 1679,
+      "git_sha": "84ee5917c85205c1075c9639f228bed66815d64e",
+      "sha256": "d937059374c4a8016634e7539092131818209c36eac9393e1821485988fc4efa",
+      "ends_with_LF": false
+    },
+    {
+      "name": "core-reuse-root-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-reuse-root-original.json",
+      "role": "Root actual saved-graph traversal",
+      "bytes": 2802,
+      "git_sha": "aab1131736ce9447e4a5229161d0a95e1b0daa06",
+      "sha256": "be5493a0b025b3d43f2b356e9611d67b9cd4bb23c7bfc946a12140f531afe3aa",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-reuse-root-reader.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-reuse-root-reader.py",
+      "role": "Data-only graph reader actually executed",
+      "bytes": 5701,
+      "git_sha": "b64546e571596b1b8ac576127d969741239257ba",
+      "sha256": "961b9e3fdb51f52af1e13d49ce5eded84fd294967d99fc18999a9ef491079e63",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-reuse-root-tool-return.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-reuse-root-tool-return.json",
+      "role": "Actual data-reader exit and full output",
+      "bytes": 3568,
+      "git_sha": "e0659317886374a57c7187c9e9c4e63b704b8dd3",
+      "sha256": "41dbba6dbcffed5fd46892bae2c893b92739f4f42a04283c2326c57c79f2abe7",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-tb07-manifest-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-tb07-manifest-original.json",
+      "role": "Upstream saved metadata manifest",
+      "bytes": 3016,
+      "git_sha": "1805c0b5b454d5622deccbd9a4ae82ce4e3b8dbd",
+      "sha256": "ca62f016bea4399435fe99cc2f5c504ce53e3fad6c42c69891007244e46eab07",
+      "ends_with_LF": true
+    },
+    {
+      "name": "core-with-implicit-Init-1656.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/core-with-implicit-Init-1656.txt",
+      "role": "Shared exact core module name list",
+      "bytes": 44831,
+      "git_sha": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+      "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97",
+      "ends_with_LF": true
+    },
+    {
+      "name": "global-legacy-cache-survey-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/global-legacy-cache-survey-original.json",
+      "role": "Definitions-role bounded upstream cache metadata survey",
+      "bytes": 3943,
+      "git_sha": "677ad2fa620b681f605d4920516a09f25f495a00",
+      "sha256": "5073817e3c71816b933e73c60f5088dbea984474a3aa8ab8b83a256f4c986f3d",
+      "ends_with_LF": false
+    },
+    {
+      "name": "global-legacy-root-readback.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/global-legacy-root-readback.json",
+      "role": "Root fresh upstream run/workflow/lakefile and observed incorrect-path error",
+      "bytes": 20759,
+      "git_sha": "ba45c3d1e1be407373d827f75725b06c621a0434",
+      "sha256": "4d3845ff2632d0ae015794c17ca271e22e779502113479af45a1ab58678378d1",
+      "ends_with_LF": true
+    },
+    {
+      "name": "fixed-api-root-actual-readback.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/fixed-api-root-actual-readback.json",
+      "role": "Actual local fixed-source hashes and inspected API excerpts",
+      "bytes": 5114,
+      "git_sha": "f351447fa42b5fb4f76477f27bbfe2fc2fdcf436",
+      "sha256": "9e302a018d5b2fcde457e521bb5b2872bd4aab58a346c9687606f106cbefa84c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "previous-publication-originals.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/previous-publication-originals.json",
+      "role": "Five complete previous originals, notice and independent notice check",
+      "bytes": 33134,
+      "git_sha": "b941428dbafff76be25fa6ef121a6ba78f75b9fe",
+      "sha256": "f6b59a909313645274b34e9983f2fb269aefd2cef9c47430ec575f69c41319c5",
+      "ends_with_LF": true
+    },
+    {
+      "name": "coordinator-data-completion-notice-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/coordinator-data-completion-notice-original.md",
+      "role": "Observed original coordinator notice, no native authorization inferred",
+      "bytes": 7194,
+      "git_sha": "47f435d4a1b26e7713300f16690868711a106172",
+      "sha256": "69ba81f32318af1cec2c8acf2a5aafdebcd834946a9da49110f9523946368d12",
+      "ends_with_LF": true
+    },
+    {
+      "name": "scope-and-claims.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/scope-and-claims.json",
+      "role": "Actual current owned-tree and control review",
+      "bytes": 9129,
+      "git_sha": "9b69b3bea086d48db6b779eeca4d1c54ce01d3b2",
+      "sha256": "3f5b74a0bbca0b18a5f90f2392cdb9a4e7d1ef25e7e25062d9842f390e8ee347",
+      "ends_with_LF": true
+    },
+    {
+      "name": "claim-renewal-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/claim-renewal-original.md",
+      "role": "Actual comment 7473982302, fully read back",
+      "bytes": 3342,
+      "git_sha": "2768ce95fc9c6561873042855a5fa578bd51e57b",
+      "sha256": "28b8a112775a8ae6436f55effcbb2c5aeccda7b03e5daf9130db6215e48bec7b",
+      "ends_with_LF": true
+    }
+  ],
+  "invariants": {
+    "source_bytes": 1109,
+    "query_bytes": 1453,
+    "head_bytes": 565,
+    "head_utf8_interval": [
+      74,
+      639
+    ],
+    "append_bytes": 344,
+    "private_declarations": 1,
+    "new_public_names": 0,
+    "new_accepted_names": 0,
+    "historical_public_names": 107,
+    "old_owned_leaves": 1200,
+    "old_owned_tree_objects": 141,
+    "canonical_changes": 0,
+    "source_native_exit": null,
+    "query_native_exit": null,
+    "actual_private_kernel_name": null,
+    "actual_full_type": null,
+    "actual_axioms": null,
+    "old_session_86928": "UNKNOWN",
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "Theorem1": "OPEN"
+  },
+  "publication_contract": "Actual latest-main single-parent expected_sha / force=false; independent complete PRE and actual complete POST on all files and preserved root/CE/owned tree. This manifest is not a native result or a main publication receipt."
+}

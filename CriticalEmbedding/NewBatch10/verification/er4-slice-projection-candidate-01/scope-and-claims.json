@@ -1,0 +1,230 @@
+{
+  "schema": "B10.ER4.candidate.scope.v1",
+  "utc": "2026-12-07 06:36:49 UTC",
+  "observed_main": "20003c076fab62f6702c456caa1e148918b1dd7a",
+  "root": "61b5072a4cfd43d39a72c59663b43938d359235a",
+  "CE": "62c2879a8f842237b4eea2b87249ef9b75886f7b",
+  "owned": "90a538f73afe50a462b6a0a854ed74fb8bed3b53",
+  "old_leaves": 1200,
+  "old_tree_objects": 141,
+  "new_prefix": "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/",
+  "existing_prefix_absent": true,
+  "controls": [
+    {
+      "path": "COORDINATION.md",
+      "bytes": 2276,
+      "git_sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "bytes": 3843,
+      "git_sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    }
+  ],
+  "root_AGENTS_or_claims_present": false,
+  "owned_AGENTS_or_claims_present": false,
+  "advance_from_prior_publication": {
+    "base": "0fc9ec17324ea33c44277acb626598299ccfe0a7",
+    "commits": 2,
+    "changed_paths": [
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/README.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/README.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/author-micrograph-original.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/claim-body-original.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/claim-search.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/dependency-micrograph.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/head-comparison.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/independent-interface-review-original.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/interface.lean.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/manifest.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/native-verification-plan.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/reuse-review-original.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/root-interface-review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-independent-POST-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-independent-PRE-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-root-POST-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-root-PRE-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/source-identities.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/upstream-HG1-head.lean.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/README.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31CoordinateMathlibSourceIdentities.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31FixedCoordinateFloorIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview01.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview02.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview03.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurIndependentReview03.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PhysicalInputIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PhysicalInputReuseMap.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PositiveRadialScaleIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31SchurTransportReuseReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04BorderedMinorIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04BorderedMinorReuseReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04HighGroupAvoidanceIndependentReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04HighGroupAvoidanceReuseReview.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/README.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/SOURCES.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/prior-publication-originals.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/root-review.json",
+        "status": "added"
+      }
+    ],
+    "B10_owned_tree_unchanged": true
+  },
+  "claim": {
+    "original_comment": 7473263919,
+    "phase2_release_comment": 7473705179,
+    "current_renewal": 7473982302,
+    "current_renewal_identity": {
+      "bytes": 3342,
+      "git_sha": "2768ce95fc9c6561873042855a5fa578bd51e57b",
+      "sha256": "28b8a112775a8ae6436f55effcbb2c5aeccda7b03e5daf9130db6215e48bec7b"
+    }
+  },
+  "scope": "Append only this verification directory. No canonical Lean, existing evidence, shared configuration, public interface or other owner path change. General positive-rank Sard/chart/geometry ownership retained. Exactly original three direct agents, no descendants or schedules."
+}

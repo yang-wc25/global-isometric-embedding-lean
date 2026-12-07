@@ -1,0 +1,84 @@
+{
+  "schema": "B10.ER4.private.source.root.review.v1",
+  "utc": "2026-12-07 06:36:49 UTC",
+  "decision": "SOURCE_REVIEW_COMPLETE_NATIVE_UNOBSERVED",
+  "source": {
+    "bytes": 1109,
+    "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+    "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+  },
+  "query": {
+    "bytes": 1453,
+    "git_sha": "f2a52a45e798e7d655558d46e45f314a2813a227",
+    "sha256": "9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25"
+  },
+  "frozen_head": {
+    "bytes": 565,
+    "git_sha": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+    "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+  },
+  "head_byte_interval": [
+    74,
+    639
+  ],
+  "reversible_query": {
+    "prefix_bytes": 1109,
+    "append_bytes": 344,
+    "exact_source_prefix": true,
+    "tail": {
+      "bytes": 344,
+      "git_sha": "ad649a12aa32f922b58fcf0c9bffadd82b09c45d",
+      "sha256": "5e0ee68041f2b67dcb38dca5f77b3ccd8e349a9d9cb0b1b31019f47bfa0e63eb"
+    }
+  },
+  "declaration": {
+    "private_names": 1,
+    "public_names": 0,
+    "types": [
+      "P",
+      "X",
+      "K",
+      "F"
+    ],
+    "instances": 8,
+    "premises": [
+      "L.comp T = 0",
+      "Function.Surjective L",
+      "not surjective (L.comp (inr ℝ P X))"
+    ],
+    "conclusion": "not surjective ((fst ℝ P X).comp T)",
+    "extra_dimensional_or_completeness_assumptions": false
+  },
+  "source_math": "Assume projected T surjective. For arbitrary y choose u with L u = y, then k with (T k).1 = u.1. Evaluate L.comp T = 0 at k. Product subtraction gives (0,u.2-(T k).2)=u-T k. Apply L.map_sub to obtain a right-slice preimage of y and contradict hbad. Both the source head and proof retain arbitrary independent normed spaces, including zero spaces.",
+  "fixed_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "root_actual_source_reads": [
+    {
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "bytes": 46308,
+      "git": "3aa8a4b1764c8a47541336e448ad0af111121f0d",
+      "sha256": "c284f41e30b93676e25f733a55bf4d8478474a0b5ff3d056f519a795fc5e6bef"
+    },
+    {
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean",
+      "bytes": 16742,
+      "git": "fed3e38eeaca910d742a7f9c8c5a77532dfacc89",
+      "sha256": "5e963f64e5feb2548678fc4e17aa5f36e7284daeaffa2f3c9fd3f850075d4202"
+    }
+  ],
+  "APIs": "PiProd.lean:108/118 inr;139/153 fst. Basic.lean:325/328 zero;456/484 composition;809-810 protected map_sub. Whole physical files were read and hashed; the listed relevant ranges were inspected. Both hashes match the previously verified fixed Git tree.",
+  "integration": "Existing accepted T26 already proves this algebra inline. Its private K would be the parameter space P, not the graph center's kernel. Its hsur is applied at the actual moving point G u; center surjectivity alone is insufficient. No canonical replacement or new public producer is proposed.",
+  "native": {
+    "source_exit": null,
+    "query_exit": null,
+    "private_kernel_name": null,
+    "complete_type": null,
+    "axioms": null,
+    "accepted": false
+  },
+  "historical_public_names": 107,
+  "new_accepted_names": 0,
+  "T29": "UNACCEPTED",
+  "S1": "UNACCEPTED",
+  "session_86928": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

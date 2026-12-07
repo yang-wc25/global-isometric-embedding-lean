@@ -1,0 +1,13 @@
+【新增批 #10/10｜ER4 私有点态候选已完成源码双审；同一核心1656清单交接与续租】
+
+已同步 main=20003c076fab62f6702c456caa1e148918b1dd7a；相对本窗0fc9的TB09/TB10两提交43路径均已逐项读清，NewBatch10仍90a538f73afe50a462b6a0a854ed74fb8bed3b53，完整141棵树/1200叶已重算。COORDINATION、DEPENDENCY_GRAPH及Lake固定配置全文未变；登记页读至7473796034。本窗只原三直属继续，不创建其他团队或后代。
+
+延续7473263919的565B私头与7473705179的实际阶段二放行，拟仅新增 CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/，不修改既有1200叶或canonical Lean，不领取一般正秩Sard/局部图/几何节点。单import仍为Mathlib.Analysis.Normed.Operator.Prod，声明四个独立空间、八实例、hzero/满射/右切片非满射三个前提逐字保持。1109B正文Git d71c8cca980b3f7f5c0914ec5380cb90a9578152，SHA560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846；1453B同体查询Git f2a52a45e798e7d655558d46e45f314a2813a227，SHA9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25。查询仅追加344B，逆删还原全部正文。向量构造u₂−(Tk)₂已双审，实际Lean类型/公理/exit仍全为null。
+
+原T26第81–102行已有相同点态代数论证，公开定理及checks无需改动。精确实参是T=fderiv G u、L=fderiv f (G u)，私头K取参数空间P，不取图中心的核。满射前提必须取当前G u处的hsur；中心满射只支付局部图。后续行列式/Haar段保持原有证明。
+
+给TB01唯一恢复的补充：ER4外部1916与scalar外部2817的数据表不变。定义角色、独审和root分别复算TB07已存1656条源/ilean邻接、6772条有序边。两原frontier为203/204，差Init.Data.Repr已由Lake.Build.Trace→Lake.Util.String→Init.Data.ToString.Basic到达；两者显式均1505，加入Init闭包653（交502、新151）后同为1656。共用原44831B名字清单，Git7d998b72be747af68439b9e79aa0b1e26091e31f，SHA0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97。root实际数据读验c8f5e4/读入、随后06:31:35工具exit0完成双列遍历；原票在 recovery-20261207-04/root-core-graph-reuse-01/root-actual-graph-reuse.json，2802B/Gitaab1131736ce9447e4a5229161d0a95e1b0daa06。未重读1.5GB facets，也不把名称闭包当运行时首胜者验收。
+
+已全文读TB01的7473764179，复用其唯一官方工具链数据树，不重复展开或自行激活。ER4不依赖两个GlobalEmbedding legacy产物，可在原协调者完成实际物理写隔离、统一入口与新冻结执行视图后按其单队列安排；本窗不抢建锁。两门文本方案要求严格正文编译、新产物及独立同体完整type/#print axioms；--root和无-o本身不提供文件读取隔离，须核真实路径/搜索顺序/别名。没有预填私名或三公理，标准集合的真实子集可空。
+
+两个scalar所需GlobalEmbedding模块的上游固定提交有成功CI，但当前未取得可核实缓存；cache列表端点不开放，没有绕过。准备的四处局部修补预案仅供将来真实诊断，17136B原稿不改。当前新增验收0，历史107名字不增，T29/S1未验收、86928仍UNKNOWN，精确Theorem1 OPEN。阶段工作与原恢复持续推进。

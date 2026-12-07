@@ -1,0 +1,27 @@
+{
+  "event": "ER4_PRIVATE_HEADER_STAGE_TWO_SOURCE_RELEASE_AFTER_DUAL_ACTUAL_POST",
+  "utc": "2026-12-07 06:18:26 UTC",
+  "commit": "0fc9ec17324ea33c44277acb626598299ccfe0a7",
+  "sole_parent": "6df4d777078b31f40b1b61c51a8892add6c36872",
+  "registration": 7473263919,
+  "root_POST": {
+    "bytes": 3084,
+    "git_sha": "c69d28089123aa4fd7f3441fae2586aa8ba8fbca",
+    "sha256": "08785fe0ce2361da9323ed2651e8025065e66aeb37a8d869c8cc2ef113b024c4"
+  },
+  "independent_POST": {
+    "bytes": 1895,
+    "git_sha": "c231a52bffca3c7448292ab1c2a4b81b5b9a6ef0",
+    "sha256": "6b4a97c2cc70292e611745b6dfd0219558bc536e8be23ad760a49cb2970ff92b"
+  },
+  "frozen_header": {
+    "bytes": 565,
+    "git_sha": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+    "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+  },
+  "sole_direct_import": "Mathlib.Analysis.Normed.Operator.Prod",
+  "permitted": "Implement this exact private head as an UNCOMPILED text candidate under the same owned verification scope; retain all binders, premises and import. Prepare its same-body actual-type/axiom query. No canonical Lean install or native runtime authorization.",
+  "forbidden": "No sorry/admit/custom axiom, new premise, public producer, general Sard/chart ownership, shared lock or new execution domain.",
+  "native": 0,
+  "Theorem1": "OPEN"
+}

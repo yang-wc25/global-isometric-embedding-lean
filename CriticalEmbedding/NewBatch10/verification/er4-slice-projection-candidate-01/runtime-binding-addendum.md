@@ -1,0 +1,11 @@
+# Execution bindings for the unchanged two-gate plan
+
+The original 5796-byte plan remains byte-for-byte unchanged. Its independent review supplies the following execution requirements; this addendum records them explicitly without claiming any actual process.
+
+Both gates must use the original coordinator's frozen runnable domain and single queue. A new official data tree, an old busy return, a previously successful CI run or a name closure does not itself authorize or verify a Lean invocation. The current data completion is recorded in Issue 7473764179. The coordinator must establish the actual isolated writable roots and unified execution entry before any new native scheduling; B10 creates no substitute locks or runtime.
+
+For the query, set the actual working directory to its fresh I root. Freeze the effective dependency search order and built-in/sysroot paths. Reject empty or relative path entries and resolve symlinks/aliases to the real files. Verify each winning imported artifact and bound source/configuration. Neither `--root=I` nor omission of `-o` makes A/O unreadable. The required same-body check is obtained by elaborating the 1453-byte query under its distinct basename with the complete 1109-byte proof prefix and by excluding A/O from dependency resolution. A stronger assertion that the process cannot access A/O additionally requires those directories to be inaccessible in that process view; no such assertion has been verified here.
+
+Retain full actual stdout and stderr, true exit or signal, timing, argv, cwd, environment and produced file identities. Independently inspect the entire printed type: four independent universes/types, eight instances, both maps, all three premises and the exact conclusion. The axiom subject must be the observed query-module private declaration. Its report may contain any actual duplicate-free subset of propext, Classical.choice and Quot.sound, including none. No private kernel spelling or actual axiom list is pre-filled. Historical T28/P/S1 token checks cannot replace this review.
+
+Current runnable view, scheduling result, both execution results, artifacts, full type, axiom set and acceptance are all unobserved. This is a source candidate handoff, with zero new accepted names.

@@ -1,0 +1,67 @@
+{
+  "schema": "B10.ER4.private.micrograph.v1",
+  "phase_one": {
+    "head": {
+      "bytes": 565,
+      "git_sha": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+      "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+    },
+    "main": "0fc9ec17324ea33c44277acb626598299ccfe0a7",
+    "release": {
+      "bytes": 1338,
+      "git_sha": "9cab73c3519c3a24d10de7ec388d0f20217483b9",
+      "sha256": "9140e5b0659370096ba9f0d4f8377bd48070d0fa7b850f666be941396d792351"
+    }
+  },
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "nodes": [
+    {
+      "id": "ER4.L",
+      "inputs": [
+        "L.comp T = 0",
+        "surjective L",
+        "surjective (fst.comp T)"
+      ],
+      "output": "Every y has u and k with L u=y and (T k).1=u.1",
+      "uses": "Surjectivity witnesses"
+    },
+    {
+      "id": "ER4.C",
+      "inputs": [
+        "ER4.L"
+      ],
+      "output": "(0,u.2-(T k).2)=u-T k and L(T k)=0",
+      "uses": "Product subtraction and evaluation of hzero"
+    },
+    {
+      "id": "ER4.S",
+      "inputs": [
+        "ER4.C"
+      ],
+      "output": "surjective (L.comp inr)",
+      "uses": "L.map_sub"
+    },
+    {
+      "id": "ER4.N",
+      "inputs": [
+        "ER4.S",
+        "not surjective (L.comp inr)"
+      ],
+      "output": "not surjective (fst.comp T)",
+      "uses": "Contradiction"
+    },
+    {
+      "id": "ER4.V",
+      "inputs": [
+        "ER4.N",
+        "frozen runnable domain and dependencies"
+      ],
+      "output": "actual strict build, same-body full type and standard axiom subset",
+      "status": "NOT_RUN"
+    }
+  ],
+  "external_source_modules": 1916,
+  "core_module_names_with_implicit_Init": 1656,
+  "core_runtime_or_native_closure_verified": false,
+  "new_public_producer": false
+}

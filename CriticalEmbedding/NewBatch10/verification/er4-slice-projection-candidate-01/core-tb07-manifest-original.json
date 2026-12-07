@@ -1,0 +1,75 @@
+{
+  "files": {
+    "CORE-AND-CONFIG-BOUNDARIES.md": {
+      "bytes": 3325,
+      "git": "f5aa22acb821012669cfaac264a99c1657a62fae",
+      "sha256": "7341aec89f484aa8a59b34ddd66beefeae3d38b8858e9939888a38ae0c4aa596"
+    },
+    "Init-direct-44.jsonl": {
+      "bytes": 1569,
+      "git": "461b02fed3d6c40944fa0126b9d5e4c3346ad45f",
+      "sha256": "5f679e622ebf97580a80626982abb26b949f3e87dc2da160dff0a36899881bec"
+    },
+    "SUMMARY.json": {
+      "bytes": 912,
+      "git": "06169b4fd494069a4635f4940afb350ab37329e7",
+      "sha256": "2c64843e6cc9c2fa35b2c099b0901d9aacb41af858ae8b0f30003943a753cc9d"
+    },
+    "actual-core-source-and-ilean-1656.jsonl": {
+      "bytes": 960463,
+      "git": "5fe621c6ecc613b08aa05b6c53ee483ec45b7469",
+      "sha256": "fec80bb697e50b5695ba4a11be7824fe935da9a3d306030af617db3ec14f19a8"
+    },
+    "actual-read-only-recheck.json": {
+      "bytes": 1180,
+      "git": "8d603c39d765e5e300da360ff5c6bcd435d982e4",
+      "sha256": "397b9537d7499f82049f40c86ca25ac90bce63d62949ee14d800a9a0070f1a47"
+    },
+    "additional-Init-151.txt": {
+      "bytes": 3896,
+      "git": "5181fe7766bf525a0995ad1f5e7445d232c9a15f",
+      "sha256": "65fd7d579d71a6059e753f979777a54e938643727a836a164263f4c80809ad7b"
+    },
+    "core-facets-9936.jsonl": {
+      "bytes": 1578236,
+      "git": "de580ac1d936c45f4ac16adf940578f060889c6a",
+      "sha256": "bfcbe0dc63dbee584d9ded87f4a6313958b41cf3571cdf8174ccaecc92c7b017"
+    },
+    "core-source-and-facet-run.actual.json": {
+      "bytes": 3013,
+      "git": "e3d53ced547fec7d18b8f5bf486093f877b34d11",
+      "sha256": "adb735ceb94ecfd51242e0e066de646ec2a4d561d2cf77cd535566211b46180d"
+    },
+    "explicit-from-frontier-1505.txt": {
+      "bytes": 40935,
+      "git": "7c8d5c53dba8aea8e58d221d999af9f4c44ee96a",
+      "sha256": "45e18c91361a41653e7f8bbf0e0f8b786f76af2c4b4667a6af0b917fbdd41b96"
+    },
+    "from-Init-653.txt": {
+      "bytes": 17083,
+      "git": "399de7d93694744a217c3809187ef78c848c41de",
+      "sha256": "08826d78b130caa3f4459d601a3d785a40fd0cbe40fdd9d7741a13fcbc85bdb0"
+    },
+    "frontier-with-Init-1656.txt": {
+      "bytes": 44831,
+      "git": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+      "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+    },
+    "old-and-Init-502.txt": {
+      "bytes": 13187,
+      "git": "866622021ef0ab34ce78b7f0270504532305ff91",
+      "sha256": "fd34066cf233264f6e3170fa5ed12b5e4ddb2d96594c95f9abb7d004bc55febf"
+    },
+    "verify-core-implicit-init.py": {
+      "bytes": 6667,
+      "git": "0eca4d1d8b78c95083f5b974a8d2b12c536f36b4",
+      "sha256": "0527a59d93d519a195b598cb74dc4b07ff976c9292d75d7072741fa832734f0b"
+    },
+    "widget-source-vs-selected-view.json": {
+      "bytes": 13564,
+      "git": "db873e5e3db7f2bb4bb01180984573f0e0d85b52",
+      "sha256": "a4490307a1623ccf4d4aed03b714349192f502e457c0c9219616aff9c982dcd9"
+    }
+  },
+  "scope": "Separate R13 core implicit Init and real non-Lean package input comparison. Existing sealed evidence unchanged."
+}
