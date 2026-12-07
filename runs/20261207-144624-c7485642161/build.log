@@ -1,0 +1,102 @@
+$ lake build CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+[exit=1 duration=33.39s]
+⚠ [3791/3793] Built GlobalEmbedding.Paper.SchwartzLatticeJetBounds (3.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticeJetBounds.lean:67:0: 'GlobalEmbedding.Paper.schwartz_lattice_jet_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3792/3793] Built GlobalEmbedding.Paper.SchwartzLatticePeriodization (4.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SchwartzLatticePeriodization.lean:100:0: 'GlobalEmbedding.Paper.schwartz_lattice_periodization_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3793/3793] Building CriticalEmbedding.Endpoint.SpatialLatticeQuadrature (21s)
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Fourier.AddCircleMulti` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.ZLattice.Summable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.LinearAlgebra.Basis.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Module.Equiv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Group.FundamentalDomain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Group` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.setup.json --json
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:87:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:145:22: unexpected token 'where'; expected ':=' or '|'
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:145:7: Missing cases:
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:145:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:136:77: unsolved goals
+n : ℕ
+f : 𝓢(GridSpace n, ℂ)
+F : C(UnitAddTorus (Fin n), ℂ)
+hF : ∀ (x : GridSpace n), (F fun i => ↑(x.ofLp i)) = ∑' (z : Fin n → ℤ), f (x + intVec n z)
+k : Fin n → ℤ
+P : Type := Fin n → ℝ
+Z : Type := Fin n → ℤ
+castZ : Z → P := fun z i => ↑(z i)
+q : P → UnitAddTorus (Fin n) := fun x i => ↑(x i)
+χ : P → ℂ := fun x => (UnitAddTorus.mFourier (-k)) (q x)
+g : P → ℂ := fun x => χ x * f (WithLp.toLp 2 x)
+C₀ : Set P := {x | ∀ (i : Fin n), x i ∈ Ioc 0 1}
+this : AddAction Z P := nomatch
+⊢ UnitAddTorus.mFourierCoeff (⇑F) k = 𝓕 (⇑f) (intVec n k)
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:280:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:281:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:307:4: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le ℝ Real.instLE (‖w‖ ^ m * ‖𝓕 (⇑f) w‖)
+    (2 ^ m *
+      ∑ x ∈ Finset.range (m + 1), ∫ (v : GridSpace n), ‖iteratedFDeriv ℝ ((Function.Embedding.sectR 0 ℕ) x).2 (⇑f) v‖)
+but is expected to have type
+  @LE.le ℝ Real.instLE (‖w‖ ^ m * ‖𝓕 (⇑f) w‖)
+    (2 ^ m * ∑ j ∈ Finset.range (m + 1), ∫ (x : GridSpace n), ‖iteratedFDeriv ℝ j (⇑f) x‖)
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:368:4: Type mismatch: After simplification, term
+  Summable.hasSum hs
+ has type
+  HasSum (fun (k : I) => a ↑k) (∑' (k : I), a ↑k)
+but is expected to have type
+  HasSum (fun (k : { k // k ∉ {0} }) => a ↑k) (∑' (k : I), a ↑k)
+error: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:409:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+info: CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean:491:0: 'CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound' does not depend on any axioms
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+error: build failed
