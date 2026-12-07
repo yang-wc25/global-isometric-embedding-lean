@@ -35,7 +35,7 @@ private theorem compactCenter_plateau (K : Set X) (compact : IsCompact K) :
   linarith [all z hz,le_abs_self R]
 
 /-- All actual joint derivatives of a Gaussian multiplied by the early
-compact center plateau admit a common integrable Gaussian envelope. -/
+compact center plateau have a common integrable Gaussian envelope. -/
 private theorem plateau_gaussian_jets (η : ContDiffBump (0:X)) {c : ℝ} (hc : 0<c) (j : ℕ) :
     let H := fun p : X × X => η p.1*Real.exp (-c*‖p.2‖^2)
     ContDiff ℝ ∞ H ∧ ∃ A ≥ (0:ℝ),∀ z y,∀ k≤j,
