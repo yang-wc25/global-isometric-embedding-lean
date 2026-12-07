@@ -1,0 +1,151 @@
+{
+  "schema": "tb10-legacy-gates-input-review-manifest-v1",
+  "prepared_at_utc": "2026-12-07 02:19:44 UTC",
+  "preparation_base_commit": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "classification": "STATIC_AND_HISTORICAL_EVIDENCE_ONLY_NO_NEW_NATIVE_RESULT",
+  "existing_owned_tree": "d6586a16f4ea11f0c7a0bc7bd041251fe5d405d8",
+  "existing_owned_blob_leaves": 230,
+  "README_parent_identity": {
+    "bytes": 29383,
+    "git_blob": "291a9036f1956431ef40dcf7aedc8c9b5f447dd8",
+    "sha256": "f2b976f48b6cdbd7b10f63810bfbd87e42d6cd46454415e6ff0b6af16eb5784f"
+  },
+  "README_append_identity": {
+    "bytes": 1282,
+    "git_blob": "70d433ca8cd4818a53f403e648c98cb2adc88d19",
+    "sha256": "4551088d1b7d1dc385b117dd21740ce585d6c7015fd1f50993971248a45f5b48"
+  },
+  "unchanged_owned_leaves": 229,
+  "unchanged_subgraph": {
+    "bytes": 33834,
+    "git_blob": "96c37ffccc7644d133d9e987cb3592b97fe4a317",
+    "sha256": "0d00fdaf1abd7ae93dfdb4f410b1339a145731a6f64e75571768e13dae53d116"
+  },
+  "canonical_lean_changes": 0,
+  "new_claims": 0,
+  "new_native_commands": 0,
+  "new_acceptances": 0,
+  "accepted_public_theorems": 2,
+  "accepted_anonymous_consumers": 4,
+  "Theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-project-module-inputs.json",
+      "bytes": 94028,
+      "git_blob": "70c973a852cbcb859346e8d5348134933bfa87ea",
+      "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6",
+      "provenance": "retained complete root local read before executor loss"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-project-module-groups.md",
+      "bytes": 3776,
+      "git_blob": "a4b85a35f357710e3ff36d0caeea1e37614c6349",
+      "sha256": "798df63f6b421084d9c1e441120e4be3f28c0212cd912e3319e67e779911c6ff",
+      "provenance": "retained complete root local read before executor loss"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-six-project-historical-provenance.json",
+      "bytes": 39785,
+      "git_blob": "adea005885d84806ce19ca28ff8a5d10bf3872ba",
+      "sha256": "f62665c1e80beaa06fea920373ca888846d6149033acb968eb17a818a85ffd65",
+      "provenance": "retained complete root local read before executor loss"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-six-project-prestage-namespace.json",
+      "bytes": 9839,
+      "git_blob": "bddbf682cd4143a04a2ae27fdb2fc94ad873fd62",
+      "sha256": "547f337ddf95b3fa8b0174423b7257ba770741ce3702fb6949d7cf9bbce5b76e",
+      "provenance": "deterministic recovery of original serialization and previously recorded dual hashes; no new local census"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/materialize-legacy17-n02-cache-01.py.txt",
+      "bytes": 15429,
+      "git_blob": "32f025d3843317fbf945cb0736d789fbdd2e2c30",
+      "sha256": "3925e51bdead3d525a6ae796d3d26b8e7bb57ac5bcb1a9e5977b0c9ee3e00764",
+      "provenance": "full source recovered from original two-part agent record; both hashes equal pre-offline identity"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/tb10-legacy17-n02-cache-01-spec.json",
+      "bytes": 8593,
+      "git_blob": "fa560df8cd83d766ca16f5e0c18e37a88eb2d51f",
+      "sha256": "d776b2acc88a95a4b1a358513ecc2272a15106330dd6a42904c855362dcc1373",
+      "provenance": "deterministic recovery from original inventory and published original N02 records; both hashes equal pre-offline identity"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/SixSupplierReview.md",
+      "bytes": 4674,
+      "git_blob": "4c1c2225abd18ba2325b6c58985be454d80b0868",
+      "sha256": "3b630e7ac9b57408873b4f2f31bf7f98f6e9b1c090e48607ae289024cfa7a14e",
+      "provenance": "complete original independent six-supplier review; pre-offline local observations and fixed-commit source/log reads"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/N02MaterializerReview.md",
+      "bytes": 2385,
+      "git_blob": "756bb47ce5786bb03815ddbd7e69f2e7aeec9bb9",
+      "sha256": "6e0d49b7983bfd9313d99b69d00f6b9a380a301688da8456fcaab81bb2548eb6",
+      "provenance": "complete original independent static review from immutable Git blobs; no executor invocation"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/C3DenominatorReview.md",
+      "bytes": 3047,
+      "git_blob": "ed2ef2c1d54db85298308592b4e970ad72c99bc6",
+      "sha256": "b126873f5ccd0223b303cc36edd79859c4015342690b4f4fece8066707740e54",
+      "provenance": "recovered complete original static mathematical review with both pre-offline hashes"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/J6dUniformSegmentReview.md",
+      "bytes": 3604,
+      "git_blob": "0d33f736a749623a7353d0c2cbb19ed16dc4e5e9",
+      "sha256": "d83a9de783ac2c3bd8d69391dba89e5f1538f0dca1efaa15837ce70fc407d7dd",
+      "provenance": "new cloud static mathematical review; frozen 957-byte header embedded without change"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/J6dStrictResumptionPlan.md",
+      "bytes": 5947,
+      "git_blob": "0987d5f6146f9cdbd0fc2cbc30e632c8944b34dc",
+      "sha256": "1b6b264fbfc8067150dfd665bacaa22276e46378da87c596578542a149f209cd",
+      "provenance": "new cloud static plan; previous 5866-byte draft is losslessly recoverable with the one inverse substitution recorded in root-observation.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/J6eQuadraticScaleReview.md",
+      "bytes": 4237,
+      "git_blob": "9978241fc3080727c8dfbe7d6cb0226146905cc9",
+      "sha256": "ff150ddfd56d3c0a9964364b3161cd805908880cf9be9497eb5255f4c59b3c2c",
+      "provenance": "new cloud static review of the unchanged exact frozen head; the earlier 4151-byte wording is losslessly recoverable by the inverse substitution in root-observation.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/preceding-publication-and-strict-originals.json",
+      "bytes": 60963,
+      "git_blob": "cd770add39f173efbf4471af522e5511c7ee7979",
+      "sha256": "93982f82b0961f97bbe260d6d8c3491bc782eee950a8b8c3e69c4b4d70c80c78",
+      "provenance": "new container preserving ten exact earlier original texts"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/root-observation.json",
+      "bytes": 13026,
+      "git_blob": "bf3241ed31b6d9e8ad4182b9a3b70104e979273c",
+      "sha256": "b7ded85a9e52d9b7798c24d1420ea16def6f08c1db5bb55ebca07df7e8b8f3dc",
+      "provenance": "new root record separating historical and cloud observations from unperformed local work"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/README.md",
+      "bytes": 6838,
+      "git_blob": "0491758bdd0614a1cf14f0a82fd979ef613e8aca",
+      "sha256": "fee375718cd558c226fdab9a73648f01c50edd3c0ef96ba4aedd4b6fc18e8848",
+      "provenance": "new explanatory record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 30665,
+      "git_blob": "e90693ef5d374e3ecdc5a1efab48999c8fdd57d8",
+      "sha256": "9a838ee2db92d4d1a1820ae2da09f2c87ddcaff08423a3e4eae2f4872193d88a",
+      "provenance": "strict append to the complete 29383-byte parent README"
+    }
+  ],
+  "total_non_manifest_file_bytes": 306836,
+  "embedded_prior_originals": {
+    "count": 10,
+    "bytes": 55464
+  },
+  "preservation": "All older owned leaves except README must keep their exact mode/type/blob. README retains the entire parent prefix. Root and CriticalEmbedding sibling trees remain unchanged from the actual publication parent."
+}

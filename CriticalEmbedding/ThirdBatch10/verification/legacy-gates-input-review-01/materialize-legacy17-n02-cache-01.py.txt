@@ -1,0 +1,268 @@
+"""Copy the accepted N02 producer bundle to a private build tree; never run Lake or Lean."""
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+
+ROOT = Path('/workspace/scratch/e114f55accdf')
+NOTES = ROOT/'notes/reuse'
+TRANS = Path('/dev/shm/tb10-transports-e114f55accdf/reuse')
+VIEW = Path('/dev/shm/tb10-recovered-03-e114f55accdf')
+TAG = 'tb10-legacy17-n02-cache-01'
+OUT = ROOT/'logs'/TAG
+READY = 'LEGACY17_N02_READY.json'
+PENDING = 'LEGACY17_N02_READY.pending-01'
+INV = TRANS/'legacy17-project-module-inputs.json'
+HIST = TRANS/'legacy17-six-project-historical-provenance.json'
+NAMES = TRANS/'legacy17-six-project-prestage-namespace.json'
+OLD_RUN = NOTES/'run-tb10-c5-only-02.py.txt'
+OLD_SPEC = NOTES/'tb10-c5-only-02-spec-final.json'
+OLD_SHA = 'a8cd10d50785c6cf8ae282aee4ee31799f6f81493d1e8ce7d81594e19a12796a'
+OLD_SPEC_SHA = 'cc6b0a591b31b53223a8797a663e789d82bb644aaa9287946592ded86939c3be'
+INV_SHA = '5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6'
+HIST_SHA = 'f62665c1e80beaa06fea920373ca888846d6149033acb968eb17a818a85ffd65'
+NAMES_SHA = '547f337ddf95b3fa8b0174423b7257ba770741ce3702fb6949d7cf9bbce5b76e'
+N02 = 'CriticalEmbedding.ThirdBatch10.IntegerCarrierJets'
+BIND = TRANS/'tb10-legacy17-n02-cache-01-spec.json'
+TRACE_SHA = 'e4b597ba12978e53475756991e45f72f0c7f9069742439adf3c93889e1bf5740'
+TRACE_GIT = 'e89e264c1e1857f0a465f0635f5b3af1e1ad1eaf'
+ORDER = [N02]
+MODERN = {N02}
+EXTRA_EXT = ('olean.server','olean.private','ir','ir.sig')
+MIN_LOG = 8*1024*1024
+RESERVE = 64*1024*1024
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(str(why))
+
+def fixed_bytes(path, sha):
+    data = path.read_bytes()
+    check(hashlib.sha256(data).hexdigest()==sha,path)
+    return data
+
+def fixed_module(path, sha):
+    data = fixed_bytes(path,sha)
+    ns = {'__file__':str(path),'__name__':'_fixed_data_helper'}
+    exec(compile(data,str(path),'exec'),ns)
+    return ns
+
+def namespace(lib, names, extras):
+    # A complete name census protects the original file set without rereading
+    # the huge external package payloads whose data-stage indexes remain fixed.
+    regular = set()
+    links = {}
+    def fail(exc):
+        raise exc
+    for where,dirs,files in os.walk(VIEW,followlinks=False,onerror=fail):
+        for filename in dirs+files:
+            p = Path(where)/filename
+            rel = str(p.relative_to(VIEW))
+            mode = p.lstat().st_mode
+            if stat.S_ISREG(mode):
+                regular.add(rel)
+            elif stat.S_ISLNK(mode):
+                links[rel] = os.readlink(p)
+            else:
+                check(stat.S_ISDIR(mode),p)
+    added = {str(p) for p in extras}
+    check(added <= regular and links == names['symlinks'], 'missing staged files or different private links')
+    baseline = regular-added
+    digest = hashlib.sha256(''.join(p+'\n' for p in sorted(baseline)).encode()).hexdigest()
+    check(len(baseline)==names['regular_count']==60513 and digest==names['sorted_regular_relative_names_sha256'],
+          'private baseline namespace differs')
+    return {'regular_files':len(regular),'old_regular_name_sha256':digest,'links':links,'actual_additions':sorted(added)}
+
+def source_root(module):
+    check(module==N02,module)
+    return ROOT/'repo'
+
+def make_work(inv, lib, binding):
+    work = {}
+    for module in ORDER:
+        module_row = inv['project_inputs_not_in_private_with_donors'][module]
+        root = source_root(module)
+        row = module_row['observed_suppliers'][str(root)]
+        check(set(module_row['observed_suppliers'])=={str(root)} and row['same_actual_source'] and
+              row['same_three_controls'] and row['all_trace_outputs_and_sidecars_read'],module)
+        donor = lib['canonical'](root/'.lake/build')
+        stem = module.replace('.','/')
+        t = Path('lib/lean')/(stem+'.trace')
+        identities = row['actual_files']
+        check(identities == binding['supplier_files_relative_to_build'], 'independent 15-file spec mismatch')
+        check(identities[str(t)] == {'bytes':3350,'git':TRACE_GIT,'sha256':TRACE_SHA},
+              'supplier trace not identical to the original 4526 observation')
+        data = json.loads(fixed_bytes(lib['canonical'](donor/t),TRACE_SHA))
+        modern = module in MODERN
+        check(data['schemaVersion']=='2025-09-10' and data['synthetic'] is False and
+              data['outputs']==row['trace_declared_outputs'] and data['outputs']['m'] is modern,module)
+        check(row['trace_native_toolchain'] and row['trace_native_toolchain'] ==
+              [item for item in data['inputs'] if item[0].startswith('Lean 4.35.')],module)
+        check(any(item[0]=='Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
+                  for item in data['inputs']),module)
+        check(any(item[0]==str(root/(stem+'.lean')) for item in data['inputs']),module)
+        outs = data['outputs']
+        check(set(outs)==({'m','c','i','o','r','rs'} if modern else {'m','c','i','o'}),module)
+        refs = [outs['c'],outs['i'],*outs['o']]
+        if modern:
+            refs += [outs['r'],outs['rs']]
+        exts = {'c','ilean','olean'} | (set(EXTRA_EXT) if modern else set())
+        by_ext = {ref.split('.',1)[1]:ref.split('.',1)[0] for ref in refs}
+        check(len(refs)==len(by_ext) and set(by_ext)==exts and len(outs['o'])==(3 if modern else 1),module)
+        files = []
+        for ext,h in by_ext.items():
+            rel = Path('ir' if ext=='c' else 'lib/lean')/(stem+'.'+ext)
+            side = Path(str(rel)+'.hash')
+            check(re.fullmatch('[0-9a-f]{16}',h) and lib['canonical'](donor/side).read_bytes()==h.encode(),side)
+            files.extend((rel,side))
+        files.append(t)  # Every payload and its authentic sidecar precedes this module's trace.
+        check({str(p) for p in files}==set(identities) and len(files)==(15 if modern else 7),module)
+        for rel in files:
+            target = Path('repo/.lake/build')/rel
+            check(target not in work,target)
+            work[target]=(module,lib['canonical'](donor/rel),identities[str(rel)])
+    check(len(work)==15 and sum(e['bytes'] for m,p,e in work.values())==305927,'wrong total')
+    return work
+
+def factset(old,h,st,lib,spec,inv,hist,names,script,digest,binding,bs):
+    identity = lib['identity']
+    fixed = {str(p):identity(lib['canonical'](p)) for p in map(Path,names['immutable_additional_records'])}
+    check(fixed==names['immutable_additional_records'],'previous inputs, marker, index, setup or receipt changed')
+    check(identity(script)['sha256']==digest and identity(NAMES)['sha256']==NAMES_SHA and
+          identity(INV)['sha256']==INV_SHA and identity(HIST)['sha256']==HIST_SHA and
+          identity(OLD_RUN)['sha256']==OLD_SHA and identity(OLD_SPEC)['sha256']==OLD_SPEC_SHA,'stage context')
+    # Under the parent controller this helper only reads Git status/HEAD, source
+    # files and digests. It cannot launch Lean, fetch packages or acquire build locks.
+    baseline = old['facts'](spec,h,st,lib,'before')
+    prev = json.loads((ROOT/'logs/tb10-c5-02/receipt.json').read_bytes())
+    check(baseline['immutable']==prev['facts_after']['immutable'] and
+          baseline['regenerable']['observed']==prev['facts_after']['regenerable']['observed'] and
+          len(baseline['regenerable']['observed'])==72,'51 inputs, previous materializations or 72 products changed')
+    strict = json.loads((ROOT/'logs/tb10-c5-strict-01/receipt.json').read_bytes())
+    check(strict['wrapper_exit_code']==75 and strict['native_started'] is False and
+          strict['commands']==[] and strict['actual_children']==0,'different strict predecessor')
+    pin_map = {r['module']:r['same_remote_private_supplier_source_full_bytes'] for r in hist['six_supplier_modules']}
+    check(N02 in pin_map and pin_map[N02]==binding['source_identity'],'missing accepted source')
+    oldrow = next(r for r in hist['old_project_rows'] if r['module']==N02)
+    check(oldrow['original_4526_observed_trace'] and
+          oldrow['original_4526_trace_identity']=={'bytes':3350,'git':TRACE_GIT,'sha256':TRACE_SHA},
+          'historical trace mismatch')
+    evidence = {p:identity(lib['canonical'](Path(p))) for p in binding['additional_immutable']}
+    check(evidence==binding['additional_immutable'] and identity(BIND)['sha256']==bs,'N02-specific evidence')
+    supply = h['pkg_state'](ROOT/'repo')
+    priv = h['pkg_state'](VIEW/'repo')
+    check(supply==priv and {r['name']:r['head'] for r in priv}==binding['pins'] and
+          len(priv)==10 and all(r['tracked_clean'] for r in priv),'ten provider or private pins')
+    accepted = json.loads((ROOT/'logs/n02-author-02.json').read_bytes())
+    check(accepted['exit_code']==0 and accepted['inputs_unchanged'] and len(accepted['commands'])==5 and
+          all(c['exit_code']==0 for c in accepted['commands']),'original N02 gates')
+
+    sources = {}
+    for m in ORDER:
+        expect = inv['project_inputs_not_in_private_with_donors'][m]['expected_source_identity']
+        check(expect==pin_map[m],m)
+        for base in (ROOT/'repo',VIEW/'repo'):
+            path = base/(m.replace('.','/')+'.lean')
+            sources[str(path)] = identity(lib['canonical'](path))
+            check(sources[str(path)]==expect,path)
+    for name in ('lean-toolchain','lake-manifest.json','lakefile.lean'):
+        ids = []
+        for base in (ROOT/'repo',VIEW/'repo'):
+            path = base/name
+            sources[str(path)] = identity(lib['canonical'](path))
+            ids.append(sources[str(path)])
+        check(ids[0]==ids[1]==binding['three_controls'][name],name)
+    return {'old_verified_facts':baseline,'extra_fixed_source_and_evidence':fixed,
+            'same_n02_source_and_three_controls_actual':sources,'supplier_and_private_package_states':{'supplier':supply,'private':priv},'n02_history_and_extra':evidence,'materializer_sha256':digest,
+            'namespace_input_identity':identity(NAMES)}
+
+def main(script, spec_path, bs):
+    old = fixed_module(OLD_RUN,OLD_SHA)
+    h = old['load_checked'](old['COMBINED'],old['COMBINED_SHA'])
+    st = old['load_checked'](old['STAGE'],old['STAGE_SHA'])
+    lib = st['checked_helpers'](st['BASE'],st['BASE_SHA'])
+    ident = lib['identity']
+    check(spec_path==BIND and re.fullmatch('[0-9a-f]{64}',bs),'one explicit bound spec and its digest required')
+    binding = json.loads(fixed_bytes(lib['canonical'](spec_path),bs))
+    me = ident(lib['canonical'](script))
+    check(binding['runner']==me and binding['tag']==TAG and binding['view']==str(VIEW) and
+          binding['marker']==READY and binding['count']==15 and binding['logical_bytes']==305927,
+          'N02-only specification')
+    digest = me['sha256']
+    spec = old['validate'](OLD_SPEC,OLD_SPEC_SHA,h,st)
+    inv = json.loads(fixed_bytes(INV,INV_SHA))
+    hist = json.loads(fixed_bytes(HIST,HIST_SHA))
+    names = json.loads(fixed_bytes(NAMES,NAMES_SHA))
+    lib['canonical'](VIEW)
+    lib['canonical'](OUT.parent)
+    fs_log = os.statvfs(OUT.parent)
+    log_free = fs_log.f_bavail*fs_log.f_frsize
+    check(log_free>=MIN_LOG,f'log volume available {log_free}; minimum {MIN_LOG}')
+    os.mkdir(OUT,0o700)
+    try:
+        check(not any(os.path.lexists(VIEW/p) for p in (READY,PENDING)),'marker or pending already exists')
+        time0 = lib['now']()
+        before_names = namespace(lib,names,[])
+        work = make_work(inv,lib,binding)
+        dirs = lib['missing_parents'](work)
+        fs = os.statvfs(VIEW)
+        block = fs.f_frsize
+        rounded = sum((i['bytes']+block-1)//block*block for m,p,i in work.values())+len(dirs)*block
+        check(fs.f_bavail*block>=rounded+RESERVE,'insufficient private space')
+        before = factset(old,h,st,lib,spec,inv,hist,names,script,digest,binding,bs)
+        source_before = {str(rel):ident(src) for rel,(m,src,e) in work.items()}
+        check(all(source_before[str(rel)]==e for rel,(m,src,e) in work.items()),'source precheck')
+        lib['write_json'](OUT/'BEFORE.json',{'utc':time0,'protected':before,'namespace':before_names,
+            'source_before':source_before,'targets_confirmed_absent':len(work),'new_dirs':sorted(map(str,dirs)),
+            'private_free_bytes':fs.f_bavail*block,'rounded_increment':rounded,'workspace_log_free_bytes':log_free})
+        created = set()
+        with (OUT/'COPY.partial.jsonl').open('x') as journal:
+            for rel,(module,src,expected) in work.items():
+                lib['copy_exclusive'](rel,src,expected,dirs,created)
+                observed = lib['dest_identity'](rel)
+                check(observed==expected,rel)
+                journal.write(json.dumps({'module':module,'destination':str(rel),'identity':observed})+'\n')
+                journal.flush()
+                os.fsync(journal.fileno())
+        check(created==dirs,'unexpected directories')
+        for directory in created:
+            lib['fsync_dir'](VIEW/directory)
+            lib['fsync_dir']((VIEW/directory).parent)
+        rows = []
+        for rel,(m,src,expected) in work.items():
+            dst = lib['dest_identity'](rel)
+            source_after = ident(src)
+            check(dst==source_after==source_before[str(rel)]==expected,rel)
+            rows.append({'module':m,'source':str(src),'destination':str(rel),'source_before':source_before[str(rel)],
+                         'destination_after':dst,'source_after':source_after})
+        after_names = namespace(lib,names,work)
+        after = factset(old,h,st,lib,spec,inv,hist,names,script,digest,binding,bs)
+        check(before==after,'protected before/after differ')
+        lib['write_json'](OUT/'FILE_INDEX.json',{'utc':lib['now'](),'files':rows})
+        lib['write_json'](OUT/'AFTER.json',{'utc':lib['now'](),'protected':after,'namespace':after_names})
+        marker = {'status':'EXISTING_N02_PRODUCER_BUNDLE_COPIED_DATA_ONLY','utc':lib['now'](),'view':str(VIEW),
+                  'modules_in_complete_trace_last_order':ORDER,'file_count':len(rows),'logical_bytes':305927,
+                  'source_inventory':ident(INV),'public_historical_provenance':ident(HIST),'namespace_input':ident(NAMES),
+                  'materializer':ident(script),'bound_spec':ident(BIND),'evidence':{str(OUT/p):ident(OUT/p) for p in
+                     ('BEFORE.json','AFTER.json','COPY.partial.jsonl','FILE_INDEX.json')},
+                  'scope':'Authentic accepted N02 dependency artifacts only. No B06 dependency or setup, anonymous C5/successor output, or native command. C5 and all 17 gates retain their separate recorded results.'}
+        lib['write_json'](OUT/'READY_INTENT.json',marker)
+        lib['fsync_dir'](OUT)
+        rename=ctypes.CDLL(None,use_errno=True).renameat2
+        rename.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+        rename.restype=ctypes.c_int
+        lib['READY'],lib['PENDING']=READY,PENDING
+        lib['publish_marker'](marker,rename)
+        print(json.dumps({'marker':str(VIEW/READY),'identity':ident(VIEW/READY)}))
+    except BaseException as exc:
+        lib['write_json'](OUT/'FAILURE.json',{'utc':lib['now'](),'exception':repr(exc),
+                          'marker_present':os.path.lexists(VIEW/READY)})
+        raise
+if __name__=='__main__':
+    if len(sys.argv)!=3:
+        raise SystemExit('usage: python3 MATERIALIZER BOUND_SPEC EXPECTED_BOUND_SPEC_SHA256')
+    main(Path(sys.argv[0]).absolute(),Path(sys.argv[1]).absolute(),sys.argv[2])

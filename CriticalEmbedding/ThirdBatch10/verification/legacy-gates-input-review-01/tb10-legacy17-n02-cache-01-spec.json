@@ -1,0 +1,186 @@
+{
+  "schema": "one-independent-n02-project-data-stage-v1",
+  "tag": "tb10-legacy17-n02-cache-01",
+  "runner": {
+    "bytes": 15429,
+    "git": "32f025d3843317fbf945cb0736d789fbdd2e2c30",
+    "sha256": "3925e51bdead3d525a6ae796d3d26b8e7bb57ac5bcb1a9e5977b0c9ee3e00764"
+  },
+  "view": "/dev/shm/tb10-recovered-03-e114f55accdf",
+  "marker": "LEGACY17_N02_READY.json",
+  "count": 15,
+  "logical_bytes": 305927,
+  "source_identity": {
+    "bytes": 5752,
+    "git": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+    "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+  },
+  "canonical_source_commit": "ff8092bc7c110148c670df412abf8a82831fc7c7",
+  "supplied_module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+  "supplier_files_relative_to_build": {
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.trace": {
+      "bytes": 3350,
+      "git": "e89e264c1e1857f0a465f0635f5b3af1e1ad1eaf",
+      "sha256": "e4b597ba12978e53475756991e45f72f0c7f9069742439adf3c93889e1bf5740"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ir.sig": {
+      "bytes": 176,
+      "git": "dbd113db404584d8071abc7873a57e84c7072191",
+      "sha256": "b3c97f0ccde9c2eba054ee3cab92d366f055839e248366bbfc513efa40cc70ae"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ir.sig.hash": {
+      "bytes": 16,
+      "git": "1d15b7fb04c94633d4f25068f78661e90f076954",
+      "sha256": "f7d25b90fb58ed9e9c6112a8b3ab48777b354b18e0f3ce2d68be6f0a44339d41"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ir": {
+      "bytes": 2128,
+      "git": "bf4bf71f6da71595b6452795d7a70fd00ef6c96b",
+      "sha256": "3945c76e110654678f7644775716a1609d8f172a2239ab6af896a17b636bd4b5"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ir.hash": {
+      "bytes": 16,
+      "git": "be196bd73f56323ecf2d17b5cef7583420765aaf",
+      "sha256": "ee1189ffda515bcaf2182112d5d91fc2eba2b8dd6fadbaaf73c786bc0f579b5b"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean": {
+      "bytes": 54464,
+      "git": "d462d1b35237bd5d69a20036c304b267d137f6f6",
+      "sha256": "1c58142f9d06d94b337e6098804fb34b184e40c6e27725d23af1a62da3126ab5"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean.hash": {
+      "bytes": 16,
+      "git": "483fb41ea9df319387437bb58bad4976eb164b7c",
+      "sha256": "c7e945355d8a4754edec8a69db9523e7ae67321553c306be6fb1059a687397fd"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean.server": {
+      "bytes": 2056,
+      "git": "bc0669f4a8455550526ddaf7246953c68070b14c",
+      "sha256": "b778fd08c005a287a6d70326cfc4f6437d41408306e81449ac3038e0c03195ca"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean.server.hash": {
+      "bytes": 16,
+      "git": "ea160f006170979648eb43b8607e745d62bccc68",
+      "sha256": "a78d91b2158ac81783325d632c88cd58670ccb130efdef59c46a2a2f67387bfc"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean.private": {
+      "bytes": 208072,
+      "git": "f634400c90cffcd2ffd436863ca800a9f63bb48e",
+      "sha256": "0dee604fb37416d72f8fd03871c245dd874759a6735225c86ac6513214114088"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.olean.private.hash": {
+      "bytes": 16,
+      "git": "5bbc551dbd91234339c6b313c5b5d81f9876c59b",
+      "sha256": "e9b05a53ef637abeae708c8c221cefb62c518a3f39bbc069d4be02c9b26521f1"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ilean": {
+      "bytes": 31423,
+      "git": "10986c65c43d619fb6a33f651e85ac54a16234ea",
+      "sha256": "343e0e57f0b7ac12b8a96f5c0e79cfa70168edeb0faa4f9c993c39ef41f0590a"
+    },
+    "lib/lean/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.ilean.hash": {
+      "bytes": 16,
+      "git": "cdad3b9db3346edcda0cf10f3151995b5a45363e",
+      "sha256": "05a4dba4fb31f73559ea1c0f848b8549f9c678b0f0358a25ce4fcc52aa8d7920"
+    },
+    "ir/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.c": {
+      "bytes": 4146,
+      "git": "541277ec67760885df31ac00ef7be29e187b04bc",
+      "sha256": "deefd355b80457dc81d57e668661156146f1029f002cbf98f18203e7a45e7877"
+    },
+    "ir/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.c.hash": {
+      "bytes": 16,
+      "git": "ef64fe372ceb6a29c390f2ff6c0f97ab673f3725",
+      "sha256": "84b72f9f10214a1cd51b0b7e7e161ec22114df0a20c079929de5f1f5a040616f"
+    }
+  },
+  "three_controls": {
+    "lakefile.lean": {
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    }
+  },
+  "pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "additional_immutable": {
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02.json": {
+      "bytes": 22825,
+      "git": "7861b7f5c9b55eabdafa2565777e0ffa9309fc90",
+      "sha256": "8fb24725e15e1ce44d72682759227d6de139793f12aaa1d66f1d99af3e6d18a7"
+    },
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02-01.log": {
+      "bytes": 2173,
+      "git": "2c774d1b01357a3df9f24ec1d5b9c1feaec18e46",
+      "sha256": "d24bf0b418d44f2eaaab5824b4f790e680e67d05f702e55ab84c031aeb15fdcb"
+    },
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02-02.log": {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02-03.log": {
+      "bytes": 2846,
+      "git": "0882842d58666f70df33904e60a4d1d2301d8569",
+      "sha256": "d975812cedbd1dd066485dcb5752d8887569c7cf0c59ca433a811fc71c34262c"
+    },
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02-04.log": {
+      "bytes": 3367,
+      "git": "75d609a6e59eb93515757956897d2740ec4e85aa",
+      "sha256": "0d7cad0e0e3554f15e60d6e6b8681ec7a5298b031e4144834d030d54785e20a4"
+    },
+    "/workspace/scratch/e114f55accdf/logs/n02-author-02-05.log": {
+      "bytes": 1859,
+      "git": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539",
+      "sha256": "6292ce8f121b855381620d80d94436ea5a57e873ed86c73fd4366323a0d869e0"
+    },
+    "/workspace/scratch/e114f55accdf/recon/n02-success-full-readback.json": {
+      "bytes": 405764,
+      "git": "cdd724c058bb13a646146f3ac3ad4ad23318ab3c",
+      "sha256": "03da19297fd41abba4fa7ad50679b26bcdf7bef39a7ef4e9cf8aab3719a9263d"
+    },
+    "/workspace/scratch/e114f55accdf/notes/reuse/derived-native-closure-03.json": {
+      "bytes": 10916355,
+      "git": "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+      "sha256": "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+    }
+  },
+  "provenance_only": {
+    "six_source_record": {
+      "bytes": 39785,
+      "git": "adea005885d84806ce19ca28ff8a5d10bf3872ba",
+      "sha256": "f62665c1e80beaa06fea920373ca888846d6149033acb968eb17a818a85ffd65"
+    },
+    "frozen_namespace": {
+      "bytes": 9839,
+      "git": "bddbf682cd4143a04a2ae27fdb2fc94ad873fd62",
+      "sha256": "547f337ddf95b3fa8b0174423b7257ba770741ce3702fb6949d7cf9bbce5b76e"
+    },
+    "physical_supplier_inventory": {
+      "bytes": 94028,
+      "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+      "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+    }
+  },
+  "scope": "Do not stage B06 objects. The one N02 module had five registered zero gates in the source repository. This stage adds no new gate result. All target contents are independently read from the genuine supplier, and the historical 3350-byte trace is compared before any object is copied. Normal installed order puts the entire untouched trace last."
+}

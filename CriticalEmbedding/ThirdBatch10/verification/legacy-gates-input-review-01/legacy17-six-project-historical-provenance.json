@@ -1,0 +1,634 @@
+{
+  "scope": "Read-only provenance. The exact canonical public source and historical acceptance are distinguished from the identity of present build products; no assumption a remote report hashes these particular binary products. No private installation, lock or native commands.",
+  "original_4526_inventory": {
+    "bytes": 10916355,
+    "git": "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+    "sha256": "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+  },
+  "old_project_count": 15,
+  "old_project_trace_count": 10,
+  "old_project_rows": [
+    {
+      "module": "CriticalEmbedding",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 2609,
+        "git": "421ec8088b6c67a847bdadb2ecae417209076a74",
+        "sha256": "f6dddfcdbd343cb2946eae43af00d670827a733b1e6cb741ace0d880f790b2d8"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 2609,
+            "git": "421ec8088b6c67a847bdadb2ecae417209076a74",
+            "sha256": "f6dddfcdbd343cb2946eae43af00d670827a733b1e6cb741ace0d880f790b2d8"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 2609,
+            "git": "421ec8088b6c67a847bdadb2ecae417209076a74",
+            "sha256": "f6dddfcdbd343cb2946eae43af00d670827a733b1e6cb741ace0d880f790b2d8"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Target",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3177,
+        "git": "96020bf72c252cf54b698427f341414c06178a84",
+        "sha256": "10089e0e85be3e2be50846ab78f4890a9af94a3a153ae1bb36b7ee7cc0220be3"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3177,
+            "git": "96020bf72c252cf54b698427f341414c06178a84",
+            "sha256": "10089e0e85be3e2be50846ab78f4890a9af94a3a153ae1bb36b7ee7cc0220be3"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3177,
+            "git": "96020bf72c252cf54b698427f341414c06178a84",
+            "sha256": "10089e0e85be3e2be50846ab78f4890a9af94a3a153ae1bb36b7ee7cc0220be3"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch06.SpectralRatio",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": false,
+      "original_4526_trace_identity": null,
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/5af0eac9da0c/repo": {
+          "id": {
+            "bytes": 3709,
+            "git": "78996c0b40e7bb583211fb8951ba44abcee84932",
+            "sha256": "779803f7c0c262d29f641980dc5cb978252b92b133974a402e454c17a115f200"
+          },
+          "same_as_original_4526": false
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Boxes",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3002,
+        "git": "2c8319e76e643786608b642be0cfcdb54ae20461",
+        "sha256": "49f5fb6ba1d307988002832fbc22ff6d37ffcf9c35e798bafc50807dc83649bf"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3002,
+            "git": "2c8319e76e643786608b642be0cfcdb54ae20461",
+            "sha256": "49f5fb6ba1d307988002832fbc22ff6d37ffcf9c35e798bafc50807dc83649bf"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3002,
+            "git": "2c8319e76e643786608b642be0cfcdb54ae20461",
+            "sha256": "49f5fb6ba1d307988002832fbc22ff6d37ffcf9c35e798bafc50807dc83649bf"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3189,
+        "git": "d9a028bf481ee70bc56a5c8e6f2fb3f06c94ad0c",
+        "sha256": "e773a992ed00d401d7bf9bb95cd7965f023625b5898f72744d8b9a7da3d0455c"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3189,
+            "git": "d9a028bf481ee70bc56a5c8e6f2fb3f06c94ad0c",
+            "sha256": "e773a992ed00d401d7bf9bb95cd7965f023625b5898f72744d8b9a7da3d0455c"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3189,
+            "git": "d9a028bf481ee70bc56a5c8e6f2fb3f06c94ad0c",
+            "sha256": "e773a992ed00d401d7bf9bb95cd7965f023625b5898f72744d8b9a7da3d0455c"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Interpolation",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3985,
+        "git": "793b25cfcd73b5b0435889ca6d648adb3c1784b7",
+        "sha256": "b012abe5277843ec0565118ebe334e9cbe64a4a836ae6f9239981dcfc1ba3a94"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3985,
+            "git": "793b25cfcd73b5b0435889ca6d648adb3c1784b7",
+            "sha256": "b012abe5277843ec0565118ebe334e9cbe64a4a836ae6f9239981dcfc1ba3a94"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3985,
+            "git": "793b25cfcd73b5b0435889ca6d648adb3c1784b7",
+            "sha256": "b012abe5277843ec0565118ebe334e9cbe64a4a836ae6f9239981dcfc1ba3a94"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Measure",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3034,
+        "git": "9ad97da44df5396bcb490fd8d6cf092cab61b7ed",
+        "sha256": "e15959db5ee088690f2269d0c8e7399f2baa97863685e73e88519849cb4b98f0"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3034,
+            "git": "9ad97da44df5396bcb490fd8d6cf092cab61b7ed",
+            "sha256": "e15959db5ee088690f2269d0c8e7399f2baa97863685e73e88519849cb4b98f0"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3034,
+            "git": "9ad97da44df5396bcb490fd8d6cf092cab61b7ed",
+            "sha256": "e15959db5ee088690f2269d0c8e7399f2baa97863685e73e88519849cb4b98f0"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Packing",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 2972,
+        "git": "2776286df9d600794318c7853c4bcfc8fd8ac944",
+        "sha256": "aeaa8066517cbba5e26098da5e4e2a9ef171f89822902015d2b271cdccc68369"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 2972,
+            "git": "2776286df9d600794318c7853c4bcfc8fd8ac944",
+            "sha256": "aeaa8066517cbba5e26098da5e4e2a9ef171f89822902015d2b271cdccc68369"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 2972,
+            "git": "2776286df9d600794318c7853c4bcfc8fd8ac944",
+            "sha256": "aeaa8066517cbba5e26098da5e4e2a9ef171f89822902015d2b271cdccc68369"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Sublevel",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3968,
+        "git": "64b5771cea6d0136572afd8dea9552934a903c2f",
+        "sha256": "a3fee0e01b932e2185ab26431596689812f3ad2846879174b51d987c901addef"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3968,
+            "git": "64b5771cea6d0136572afd8dea9552934a903c2f",
+            "sha256": "a3fee0e01b932e2185ab26431596689812f3ad2846879174b51d987c901addef"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3968,
+            "git": "64b5771cea6d0136572afd8dea9552934a903c2f",
+            "sha256": "a3fee0e01b932e2185ab26431596689812f3ad2846879174b51d987c901addef"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.QuadraticPhase",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": false,
+      "original_4526_trace_identity": null,
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3350,
+        "git": "e89e264c1e1857f0a465f0635f5b3af1e1ad1eaf",
+        "sha256": "e4b597ba12978e53475756991e45f72f0c7f9069742439adf3c93889e1bf5740"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3350,
+            "git": "e89e264c1e1857f0a465f0635f5b3af1e1ad1eaf",
+            "sha256": "e4b597ba12978e53475756991e45f72f0c7f9069742439adf3c93889e1bf5740"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": false,
+      "original_4526_trace_identity": null,
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": false,
+      "original_4526_trace_identity": null,
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": false,
+      "original_4526_trace_identity": null,
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": null,
+          "same_as_original_4526": null
+        }
+      }
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+      "actual_source_matches_4526": true,
+      "original_4526_observed_trace": true,
+      "original_4526_trace_identity": {
+        "bytes": 3053,
+        "git": "b98d1828c807ea26ce54645a84c73a591abd83f3",
+        "sha256": "1f9acb341800be1229df6bf6c5c3d25c9459cdc4ba0663185583e0d6c2044dad"
+      },
+      "current_trace_by_repo_root": {
+        "/dev/shm/tb10-recovered-03-e114f55accdf/repo": {
+          "id": {
+            "bytes": 3053,
+            "git": "b98d1828c807ea26ce54645a84c73a591abd83f3",
+            "sha256": "1f9acb341800be1229df6bf6c5c3d25c9459cdc4ba0663185583e0d6c2044dad"
+          },
+          "same_as_original_4526": true
+        },
+        "/workspace/scratch/e114f55accdf/repo": {
+          "id": {
+            "bytes": 3053,
+            "git": "b98d1828c807ea26ce54645a84c73a591abd83f3",
+            "sha256": "1f9acb341800be1229df6bf6c5c3d25c9459cdc4ba0663185583e0d6c2044dad"
+          },
+          "same_as_original_4526": true
+        }
+      }
+    }
+  ],
+  "six_supplier_modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch06.SpectralRatio",
+      "pinned_first_group_or_N02_publication_commit": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+      "source_path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 6197,
+        "git": "3b50d716d522684150ce03b75f94220609168e6b",
+        "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/d75ef15b3be1ffb308fd2a1b7c8320c2634090d1/CriticalEmbedding/NewBatch06/SpectralRatio.lean"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch06.GramSpectrum",
+      "pinned_first_group_or_N02_publication_commit": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+      "source_path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 5609,
+        "git": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+        "sha256": "3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/d75ef15b3be1ffb308fd2a1b7c8320c2634090d1/CriticalEmbedding/NewBatch06/GramSpectrum.lean"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch06.GramEigenvaluePair",
+      "pinned_first_group_or_N02_publication_commit": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+      "source_path": "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 5111,
+        "git": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+        "sha256": "20b855252bbe29dc2cecc039cf89d43d819d5368998be332de4e66c6a314d01c"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/d75ef15b3be1ffb308fd2a1b7c8320c2634090d1/CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch06.GramTransport",
+      "pinned_first_group_or_N02_publication_commit": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+      "source_path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 4135,
+        "git": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+        "sha256": "a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/d75ef15b3be1ffb308fd2a1b7c8320c2634090d1/CriticalEmbedding/NewBatch06/GramTransport.lean"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch06.PhysicalGram",
+      "pinned_first_group_or_N02_publication_commit": "af9b4fe67dd755247e8c2466f095686384d8de0a",
+      "source_path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 3860,
+        "git": "3edb960d764b1677df311a55251b1e2071cb6867",
+        "sha256": "e8aaab0d933f01baa02bf80deafe80bc2eb9ff9f8ebfe88d2880bc82b9622720"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/af9b4fe67dd755247e8c2466f095686384d8de0a/CriticalEmbedding/NewBatch06/PhysicalGram.lean"
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+      "pinned_first_group_or_N02_publication_commit": "ff8092bc7c110148c670df412abf8a82831fc7c7",
+      "source_path": "CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean",
+      "same_remote_private_supplier_source_full_bytes": {
+        "bytes": 5752,
+        "git": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+        "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+      },
+      "remote_display_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/ff8092bc7c110148c670df412abf8a82831fc7c7/CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean"
+    }
+  ],
+  "modules_outside_original_4526_project_rows": [
+    "CriticalEmbedding.NewBatch06.GramEigenvaluePair",
+    "CriticalEmbedding.NewBatch06.GramSpectrum",
+    "CriticalEmbedding.NewBatch06.GramTransport",
+    "CriticalEmbedding.NewBatch06.PhysicalGram"
+  ],
+  "historical_result_boundaries": {
+    "N02": "The original five commands with zero exits are directly linked to local frozen source and its canonical published source at ff8092bc. The current supplier trace is byte-identical to the one captured in the 4526 inventory.",
+    "B06_first": "GramSpectrum, SpectralRatio, GramEigenvaluePair, GramTransport have byte-identical actual readbacks at d75ef15. Root explicit group, default and strict query are recorded at the source publication; its isolated 4/4 postpublication rerun is recorded separately.",
+    "B06_second": "PhysicalGram is byte-identical to the af9b4fe second publication source with its separate group verification and later isolated 4/4 owner rerun. No conclusion here about a new private-view target or any old17 candidate."
+  },
+  "owner_verification_documents_full": [
+    {
+      "ref": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+      "path": "CriticalEmbedding/NewBatch06/VERIFICATION.md",
+      "identity": {
+        "bytes": 4167,
+        "git": "281933df2f4e2504bf4067b8b4a51fdc693deb4e",
+        "sha256": "5fe6800f725aa70289d7310bb46682c696f58db66d8f49cd33eb8719cea4421e"
+      },
+      "utf8": "# First-group verification: actual commands and limits\n\n## Fixed environment\n\n- Lean 4.35.0, compiler commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`.\n- Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.\n- globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b`.\n- Existing `lean-toolchain`, `lakefile.lean`, manifest and root entry unchanged.\n- Original source fixed at `60a95780c6dbbfca98a43b67b6837965cf17ff1d`,\n  TeX blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`.\n\n## Successful prepublication sequence\n\nThe following sequence started at 16:59:31 UTC on 2026-12-05 and used one\nnon-nested acquisition of `/workspace/shared/critical-lean-build.lock`.\n`LEAN_NUM_THREADS=1` applied throughout; direct Lean explicitly used `-j1`.\n\n| Command | Exit | Actual elapsed | Report |\n|---|---:|---:|---|\n| `lean --version` | 0 | 0.065 s | Fixed version above |\n| `lake build CriticalEmbedding.NewBatch06.Checks` | 0 | 26.797 s | 2827 jobs |\n| `lake build` | 0 | 6.521 s | 2608 jobs |\n| `lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch06/Checks.lean` | 0 | 3.725 s | All 75 signatures and 60 theorem axiom reports |\n\nComplete unedited logs and machine-readable source hashes are in\n[the verification result](logs/20261205T165227.698309Z-prepublication-grouped/result.json),\n[the explicit build](logs/20261205T165227.698309Z-prepublication-grouped/lake-explicit.log),\n[the default build](logs/20261205T165227.698309Z-prepublication-grouped/lake-default.log), and\n[the strict axiom check](logs/20261205T165227.698309Z-prepublication-grouped/strict-axioms.log).\n\nAll ten source SHA-256 hashes were identical before and after the sequence.\nThere are 53 production theorems, seven independently proved concrete checks\nand 15 definitions. Every theorem has a distinct successful axiom query.\nThe axiom union is exactly `propext`, `Classical.choice`, `Quot.sound`.\nThe direct strict output has no errors or warnings. Lake also emitted\nlegacy/module-system import advisories; its full output is retained and is\nnot described as warning-free. Those advisories do not change its exit 0.\n\nThe separate independent audit started at 16:46:23 UTC, exited 0 in 3.930 s,\nand checked the same final sources. Its full signatures, individual axiom\nlists, exact hash comparison and mathematical review are recorded in `AUDIT.md`.\nThe nine production sources also each have a matching final-hash strict\ncompile in `logs/attempts/`.\n\n## Failed and interrupted attempts\n\nThe attempt directory retains development failures; their diagnostics,\nincluding any error-recovery axiom output, are not accepted proof evidence.\nEarlier frame-selection drafts were withdrawn from publication after the\noriginal team provided its producer; their old diagnostic logs are historical.\nThe current source list is precisely the ten files in `verify_first_batch.py`.\n\nOne root verification session completed only its version command, then was\ncanceled while still waiting for the Lake step. Its exit 130 and exact\nnot-started commands are recorded in\n[the interruption receipt](logs/20261205T163644.614836Z-prepublication/interruption.json).\nIt was replaced by the successful single-lock sequence above. No other\nteam's process, lock, source or output was changed.\n\n## Remaining proof obligations\n\nThis is a helper-group verification, not the repository's theorem release gate.\nThe default root imports a target proposition definition, not a proof of\n`PrescribedMetricTarget`. Original window 6 still supplies the actual physical\ndata, positive Lagrangian/Hessian production, true ordinary Schur opening and\nsmooth physical angular continuation. The actual real-pencil/K-theory argument\nand all other global dependencies remain their respective owners' work.\nNo success here changes the unrestricted manifold/metric quantifiers or proves\nthe global theorem from extra geometric assumptions.\n\nLater physical Gram/conjugation/restriction and quadratic-bracket consumers\nhave separate source groups and audits. Their pending state is never merged\ninto the first-group theorem count. Immutable publication/readback receipts\nare recorded separately after the relevant GitHub operations actually succeed.\n"
+    },
+    {
+      "ref": "af9b4fe67dd755247e8c2466f095686384d8de0a",
+      "path": "CriticalEmbedding/NewBatch06/CONTINUATION_VERIFICATION.md",
+      "identity": {
+        "bytes": 1840,
+        "git": "f73dbff72964ad8e573833d1e2e75b9a03b3e912",
+        "sha256": "4a1711b59a691b5e37c9216e05e723ae096d3691015a548f1f3e758e6b4008c9"
+      },
+      "utf8": "# Second-group actual verification\n\nThe group is exactly PhysicalGram, ConjugateInertia, PhysicalPairRestriction,\nQuadraticRatioBracket, SelectedFrame and ContinuationChecks. The fixed Lean,\nMathlib and globalEmbedding pins are unchanged from the first publication.\n\nEach production source has a matching successful strict Lean receipt.\nThe independent final audit of all 35 public declarations began at\n17:14:14.646789 UTC on 2026-12-05 and exited 0 in 3.078 seconds.\nThe exact names, source hashes, complete signatures and individual axiom lists\nare recorded in CONTINUATION_AUDIT.md and its linked raw audit log.\n\nThe root then ran the actual complete second-group sequence under one shared\ncompiler lock and LEAN_NUM_THREADS=1:\n\n| Command | Exit | Actual elapsed |\n|---|---:|---:|\n| lean --version | 0 | 0.066 s |\n| lake build CriticalEmbedding.NewBatch06.ContinuationChecks | 0 | 23.848 s |\n| lake build | 0 | 5.116 s |\n| lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch06/ContinuationChecks.lean | 0 | 3.078 s |\n\nThe before/after hashes of all six source files agree. The final process\nprinted 35 axiom reports, with exactly propext, Classical.choice and\nQuot.sound and no forbidden axiom. All command outputs are under\nlogs/20261205T171848.694945Z-continuation-prepublication/; result.json there\ncontains the exact commands, source hashes and axiom count. Reproduce with:\n\n```sh\npython CriticalEmbedding/NewBatch06/verify_continuation.py\n```\n\nOriginal frame production is consumed from the published original P04 module,\nnot copied. The positive Hessian existence and physical ordinary opening are\nstill upstream obligations. PhysicalPairSpectrum, SpectralCenter and subsequent\ncompatibility/election modules are not included in this 35-declaration count.\nNo statement here is a proof of the unrestricted embedding theorem.\n"
+    }
+  ],
+  "owner_issue_records": [
+    {
+      "id": 7441942823,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441942823",
+      "body": "【新增 B06 首包已发布并全文读回｜继续同一谱/物理输入链】\n\nmain提交 d75ef15b3be1ffb308fd2a1b7c8320c2634090d1，parent d3e8ba0e8e62c52473125ca63c3c8f55901abd39；expected_sha=该父、force=false成功，无分支。发布前main由bc6d移到B03的纯文档收据提交，逐项核了11个新blob及所有Lean blob完全不变，再以最新tree重建。本提交64个新增文件全部且仅NewBatch06；compare已验证。固定SHA下64/64完整UTF-8提交内容已逐字读回且Git blob核对；其中缓存下载进度日志的CR换行在UTF-8序列化时规范化，原始字节已base64保留并单独记serialization receipt，全部Lean源码和最终build/axiom日志保持字节完全一致。\n\n可正式消费：GramSpectrum/GramEigenvaluePair的实际UJUᴴ非零谱、符号根与ratio；SpectralRatio/Smooth的d'可变时零交叉导数与C¹正导数区间；TransversePlane/Restriction/Curve的同一raw frame实际Hermitian正定和整个二平面兼容、任意小非零参数；Inertia的rank≥9→某符号真实≥5维正子空间；GramTransport的实际sqrt权重/坐标谱运输。没有复制原选帧或接管正Lagrangian图。\n\n实证：10源=15定义+53生产定理+7具体检验；75签名、60逐项#print axioms，只有标准三公理；独立strict0。根显式Lake2827jobs、默认Lake2608jobs和新进程strict60项全exit0，源hash前后一致，完整日志/失败/130中断/审计随提交。默认入口仍仅Target定义，Theorem1未证。已将691个基线源/配置与实际读回的64文件放入隔离快照，读回后真实Lake/strict复编正在唯一共享队列，尚不预报结果。\n\n第二包PhysicalGram、ConjugateInertia（同一b₂'同时作用X/F）、PhysicalPairRestriction、QuadraticRatioBracket（真整系数二次式、共同正floor和同一平面闭区间）、SelectedFrame（直接调用原已发布producer）均已有严格exit0，35声明/28公理的联合独审待队列完成。G1e实际物理ratio germ与G7b唯一中心/反算界继续原两直属；原第三直属独审。所有上游physical/ordinary/K^0生产责任保留，无新团队/定时任务，发布不是停止条件。"
+    },
+    {
+      "id": 7442050404,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442050404",
+      "body": "【B06 后发布复验完成；同一物理兼容输入 R1/R2 细叶登记】\n\n首包d75ef15的实际64文件读回隔离快照已完成：显式Lake、默认Lake、新进程strict60公理及版本共4/4实际exit0，10源码哈希前后相同，标准三公理；完整postpublication-d75ef15日志和receipt待下一次本路径CAS归档。第二包五生产模块+独审35签名/35公理亦已strict0，显式/默认Lake在同一锁队列；G1e实际ratio germ与G7b唯一中心/逆界已各自strict0，下一独审继续。\n\n已只读查重原#6当前BinaryCompatibility/Continuation/Neighborhood和MarkedPhaseSpan/Pivots，新的精细消费者先落NEXT.md，仅NewBatch06：R1 PhysicalCompatibilityChart从同一实线性X,F及同一b₁,b₂真正构造原P,Q实收缩表，识别compatibilityChart为同一实际Xb+s·conjXb、Fb+s·conjFb的Ω₀₁，hermitianOffDiagonal为同一phaseRowGram₀₁，再消费原compatibility_simple_root。R2 PhysicalCompatibilityForms从同一Ω=XᵀF−FᵀX构造真实A=ReΩ、B=ImΩ，证明交替、实际实二列的A/B零读数⇒选定Ω矩阵为零，以及共轭保留三读数独立的符号运输。R2避免循环地从一个尚待构造的H推出兼容；不复制原quadratic expansion/IFT/phaseSymplectic语义或正H生产。\n\nmain上MarkedPhasePivots/Neighborhood仍未发布，故本窗只记录将来直接消费原exists_marked_phase_hessian的准确矩阵wrapper，不擅自引入未发布依赖或实现存在性。物理table从原pencil的生产、真正Schur开片与Gaussian全保留原组。仍只原三直属、唯一共享编译流，无孙代理/定时任务，继续推进。"
+    },
+    {
+      "id": 7442349371,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442349371",
+      "body": "【B06 第二组已发布且41/41完整读回，继续同一物理数据接合】main提交af9b4fe67dd755247e8c2466f095686384d8de0a，parent/expected_sha=a249026dce380858371e56fe2700fc467569c6f2，force=false实际成功。仅41项NewBatch06变更，完整内容与Git blob全部读回相等；tree/compare确认只本路径。发布前904份最新public源码/文档均逐blob同步，没有公共root/Lake/manifest变化。6源第二组为7定义+28定理（含2独立例），35精确公开签名/35公理仅标准3；实际显式Lake、默认Lake、fresh严格公理与版本4/4 exit0，源码hash前后一致。原frame只调用一次，同一表/列/谱比值保持；该包不是主定理。\n\n首包d75ef15的64文件全文读回和4/4隔离复编日志/回执已随本包归档。唯一历史cache进度日志CR→LF序列化差异与原始字节base64已透明记录，不涉及Lean源码或验证结果。第二包读回隔离快照已用904已核public baseline+100份累计本窗实际读回文件建立，.lake/build初始为空；postpublication复编尚待启动，不预报成功。\n\n后继仍原三直属：G1e实际谱germ/G7b唯一中心已strict及6项独审，完整Lake未开始；R1实际物理右图Lake/strict0，R2实际Ω选对等价和共轭三读数保持strict0，E1同一表一次选举在本窗当前共享锁队列，R3左右限制交换由proof继续。复右图z与实左参数τ分清；不把仿射图唯一根说成整条射影线唯一。Pivots尚未公开则不引入悬空依赖，原#6所有H/Schur生产归属保留。继续推进，无孙代理、并发团队、分支或定时任务。"
+    },
+    {
+      "id": 7442677406,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442677406",
+      "body": "【B06 H1/H2 原marked-Hessian的矩阵语义适配｜先图，等待原公开】已只读核原#6 MarkedPhasePivots/Neighborhood精确出口，原7442474274第三包尚未发布；本窗不复制或提前import候选。仅预登记NewBatch06/PhysicalHessian.lean两薄消费者，NEXT.md已先定：把同一X,F的列配成Z_j，直接用markedPhaseGram_eq_matrix识别本窗phaseRowGram，用同一Ω条目识别pairwise phaseSymplectic。H1只调用原exists_marked_phase_hessian，转为同一H的Hᵀ=H、HX=F及已证phaseImaginaryWeight_posDef_of_real_test给实际复权重PosDef。H2直接调用原exists_smooth_marked_phase_hessian，保留同一G与原eventual C∞/附近相容输入，给同一矩阵等式和附近实际正权重。全部存在性/正延拓/光滑图仍归原组，不假设sqrt光滑、不重选帧、不生产真实Schur数据。\n\n原两源公开后再实施/编译；当前继续R3/R4/R5与E2。R3二轮为mulRightLinearMap_apply未默认simp导致坐标等式待解，已准确补API、第三轮排队，失败均留；不让此叶挡住已独审6名谱germ/唯一中心，先跑其独立完整Lake门。第二af9b4fe远端读回4/4复编已实际完成、35标准公理，下一提交归档。仍同三直属，主定理开放，继续。"
+    },
+    {
+      "id": 7442915903,
+      "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442915903",
+      "body": "【B06 第三组已发布并26/26全文读回；原H出口已直接接入实施】main提交6956dcbb70a8aac73a281b83a940c283be57aab1，parent/expected_sha=b4664b32c378f24a97842aee77c39a096b313f22、force=false实际成功。head前移时先核并同步原#6/B09/B03增量；995公开源码/文档全部Gitblob匹配，公共root/Lake/pins与本窗旧公开路径无变化。精确26项全部且仅NewBatch06，commit compare与允许清单完全一致；固定SHA每份完整UTF-8及Gitblob26/26相等。\n\n可直接消费PhysicalPairSpectrum / SpectralCenter：同一sqrt-weighted物理U的真实有符号谱及ratio；eventual对同一两列插值给真实ratio germ与导数相等，无sqrt光滑假设；同一闭区间的唯一内点二次无理数中心及误差逆界。一def+五theorem，独审精确6名/6公理全standard3。实际version、explicit Lake、default Lake、fresh严格6名共4/4 exit0，时长0.064/7.747/1.622/1.970s；3源hash始终一致，报告/原始日志均随包。af9第二包41/41读回与4/4后发布复验也已正式归档。当前新读回快照用995public baseline+120累计本窗真读回文件、空本地build目录建立，post6956复编已排队，尚未预报成功。\n\n后继同原三直属持续：E1同一物理表选举strict0，R4给定实际右对从rank(ReT)>0得LI strict0；R3再次精确收窄为矩阵级rfl求值后展开，旧失败保留，R3→R5顺序队列；E2等R3。H1/H2已按7442677406登记，现原MarkedPhasePivots/Neighborhood公开后直接调用同一H/G生产者，PhysicalHessian在单锁Lake→strict队列，不复制存在性或提前计数。真正Schur、物理speed与全局Theorem1仍按原图推进，不以发布停止，无新队/孙代理/分支/定时任务。"
+    }
+  ],
+  "N02_original_local_five_zero_exits": {
+    "receipt": {
+      "bytes": 22825,
+      "git": "7861b7f5c9b55eabdafa2565777e0ffa9309fc90",
+      "sha256": "8fb24725e15e1ce44d72682759227d6de139793f12aaa1d66f1d99af3e6d18a7"
+    },
+    "raw_logs": {
+      "1": {
+        "bytes": 2173,
+        "git": "2c774d1b01357a3df9f24ec1d5b9c1feaec18e46",
+        "sha256": "d24bf0b418d44f2eaaab5824b4f790e680e67d05f702e55ab84c031aeb15fdcb"
+      },
+      "2": {
+        "bytes": 0,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "3": {
+        "bytes": 2846,
+        "git": "0882842d58666f70df33904e60a4d1d2301d8569",
+        "sha256": "d975812cedbd1dd066485dcb5752d8887569c7cf0c59ca433a811fc71c34262c"
+      },
+      "4": {
+        "bytes": 3367,
+        "git": "75d609a6e59eb93515757956897d2740ec4e85aa",
+        "sha256": "0d7cad0e0e3554f15e60d6e6b8681ec7a5298b031e4144834d030d54785e20a4"
+      },
+      "5": {
+        "bytes": 1859,
+        "git": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539",
+        "sha256": "6292ce8f121b855381620d80d94436ea5a57e873ed86c73fd4366323a0d869e0"
+      }
+    },
+    "commands": [
+      {
+        "command": [
+          "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck"
+        ],
+        "cwd": "/workspace/scratch/e114f55accdf/repo",
+        "start_utc": "2026-12-06T21:13:53Z",
+        "log": "n02-author-02-01.log",
+        "exit_code": 0,
+        "finish_utc": "2026-12-06T21:15:02Z",
+        "bytes": 2173,
+        "git_blob": "2c774d1b01357a3df9f24ec1d5b9c1feaec18e46",
+        "sha256": "d24bf0b418d44f2eaaab5824b4f790e680e67d05f702e55ab84c031aeb15fdcb"
+      },
+      {
+        "command": [
+          "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean"
+        ],
+        "cwd": "/workspace/scratch/e114f55accdf/repo",
+        "start_utc": "2026-12-06T21:15:02Z",
+        "log": "n02-author-02-02.log",
+        "exit_code": 0,
+        "finish_utc": "2026-12-06T21:15:13Z",
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierNativeVerification.lean"
+        ],
+        "cwd": "/workspace/scratch/e114f55accdf/repo",
+        "start_utc": "2026-12-06T21:15:13Z",
+        "log": "n02-author-02-03.log",
+        "exit_code": 0,
+        "finish_utc": "2026-12-06T21:15:42Z",
+        "bytes": 2846,
+        "git_blob": "0882842d58666f70df33904e60a4d1d2301d8569",
+        "sha256": "d975812cedbd1dd066485dcb5752d8887569c7cf0c59ca433a811fc71c34262c"
+      },
+      {
+        "command": [
+          "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierTreeNativeVerification.lean"
+        ],
+        "cwd": "/workspace/scratch/e114f55accdf/repo",
+        "start_utc": "2026-12-06T21:15:42Z",
+        "log": "n02-author-02-04.log",
+        "exit_code": 0,
+        "finish_utc": "2026-12-06T21:16:14Z",
+        "bytes": 3367,
+        "git_blob": "75d609a6e59eb93515757956897d2740ec4e85aa",
+        "sha256": "0d7cad0e0e3554f15e60d6e6b8681ec7a5298b031e4144834d030d54785e20a4"
+      },
+      {
+        "command": [
+          "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build"
+        ],
+        "cwd": "/workspace/scratch/e114f55accdf/repo",
+        "start_utc": "2026-12-06T21:16:15Z",
+        "log": "n02-author-02-05.log",
+        "exit_code": 0,
+        "finish_utc": "2026-12-06T21:16:27Z",
+        "bytes": 1859,
+        "git_blob": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539",
+        "sha256": "6292ce8f121b855381620d80d94436ea5a57e873ed86c73fd4366323a0d869e0"
+      }
+    ],
+    "source_id": {
+      "bytes": 5752,
+      "git": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+      "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8"
+    }
+  }
+}

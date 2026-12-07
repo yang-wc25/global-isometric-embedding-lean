@@ -313,3 +313,11 @@ The frozen buffered-law contract at `4aeafd154522337ffeb11e53c3cb278ccea04c49` h
 No new theorem is accepted. C5-01 actually timed out (wrapper 124) while rebuilding DifferenceBound. After an independently verified copy of nine authentic prerequisite bundles (63 files, 1301832 bytes), C5-02 actually replayed six B07 modules and N01, generated the C5 setup, and ended with Lake leader -9 / wrapper 137 after 123.451448 seconds, before the controller deadline. There is no C5 source diagnostic, olean, public-type result or axiom output. All three subsequent gates were unrun in each attempt; the supervisor's nonzero-exit descendant limitation is documented without asserting an OOM cause or a surviving orphan.
 
 The packet contains the exact candidate and public query, complete native receipts/raw logs, all data-stage originals, independent reviews and full setup snapshots. Its deterministic gzip preserves 55 original records totaling 1236617 bytes; the earlier 18 phase-one recovery originals remain referenced in their existing archive. A separate bounded execution of the original single-thread strict-source command is being prepared; it is not a substitute for the outstanding Lake, public-axiom or default gates. The older 17-command backlog is unchanged. Acceptance remains two public theorems plus four anonymous consumers, and the exact Theorem 1 remains OPEN.
+
+## 旧门输入复核与离线证据保全（2026-12-07 UTC）
+
+[完整原件与审查](verification/legacy-gates-input-review-01/README.md) 保存离线前旧 17 门的依赖盘点、六束供件来源、N02 专用 15 文件物化程序及绑定规格、原 9,839 字节私有视图清单，并归档 f314 发布及 strict01 的 10 份完整记录。三份恢复原件均与离线前 Git/SHA-256 相同；现场物化尚未运行。B06 的 43 件候选继续待核，当前供方的部分依赖不可读，历史严格源码通过不能代替现产物的完整来源证据。
+
+C3、J6d、J6e 增加固定源码数学静审：谱比值导数的分母与芽方向、闭线段统一 4H、同一实二次载波的 d² 抵消及算子范数。冻结头和候选正文均未改。J6d 后续只可按原第 2 门作独立严格源码观察，其余原门与 C5 各门仍须真实检查；没有最终新运行规格。原执行环境 offline，继续原三直属的云侧复核，不重开团队或排自动重试。
+
+本次没有 canonical Lean、公共配置、既有 subgraph 或他人路径变动，没有新公理输出与原生验收。计数仍为 2 个公开定理、4 个匿名消费者。旧 UNKNOWN、C5 超时/非零与 busy 历史逐字保留，精确 Theorem 1 仍 OPEN。
