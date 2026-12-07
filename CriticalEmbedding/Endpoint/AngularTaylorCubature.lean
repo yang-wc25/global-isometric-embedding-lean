@@ -143,7 +143,10 @@ theorem PositiveMomentRule.scalar_polynomial_smul_exact (R : PositiveMomentRule 
   change (∑ i, R.weight i • L (MvPolynomial.eval (coordinates (R.node i)) p)) =
     ∫ θ, L (MvPolynomial.eval (coordinates θ) p) ∂μ
   rw [L.integral_comp_comm integral,← exactRow]
-  simp only [map_sum,map_smul,smul_eq_mul]
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact (map_smul L (R.weight i) (MvPolynomial.eval (coordinates (R.node i)) p)).symm
 
 /-- Positive moments integrate every actual multilinear diagonal of
 degree at most the early precision. -/
@@ -195,7 +198,8 @@ theorem angular_taylor_continuous (hc : Continuous coordinates) (f : X → B) (x
   apply continuous_finset_sum
   intro k _
   exact continuous_const.smul ((iteratedFDeriv ℝ k f x).cont.comp
-    (continuous_pi fun _ => continuous_const.smul (angularVector_continuous coordinates hc)))
+    (continuous_pi fun _ => (continuous_const : Continuous (fun _ : Θ => r)).smul
+      (angularVector_continuous coordinates hc)))
 
 /-- The actual Fréchet Taylor polynomial is integrated exactly by this
 same rule. No smoothness of f is needed for exactness alone. -/
@@ -207,7 +211,8 @@ theorem PositiveMomentRule.angular_taylor_exact (R : PositiveMomentRule μ momen
     iteratedFDeriv ℝ k f x (fun _ => r • angularVector coordinates θ)
   have integral (k : ℕ) : Integrable (term k) μ := compact_source_integrable μ _
     (continuous_const.smul ((iteratedFDeriv ℝ k f x).cont.comp
-      (continuous_pi fun _ => continuous_const.smul (angularVector_continuous coordinates hc))))
+      (continuous_pi fun _ => (continuous_const : Continuous (fun _ : Θ => r)).smul
+        (angularVector_continuous coordinates hc))))
   change (∑ i, R.weight i • ∑ k ∈ Finset.range (P+1), term k (R.node i)) =
     ∫ θ, ∑ k ∈ Finset.range (P+1), term k θ ∂μ
   simp_rw [Finset.smul_sum]

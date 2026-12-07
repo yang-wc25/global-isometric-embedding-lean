@@ -186,6 +186,7 @@ theorem donor_principal_rank {O : Type*} (a b : Fin 2) (pair : Fin m ↪ FundedP
     (fundedFormalCombination (fun i ↦ (FundedMeasurement.donor a b (pair i)).matrix shift
       (donorPrivateCoordinates (O := O) a b pair)) c).rank = nonzeroAtomCount c := by
   rw [donor_principal_combination,Matrix.rank_diagonal]
+  rfl
 
 /-- There are at least 10001 different pair donors already in one copy
 on the absolute material tail. For each group use its two distinct
@@ -210,7 +211,7 @@ def distinctGroupDonors (r : ℕ) (hr : r ≤ fundedGroups n) : Fin r ↪ Funded
   intro i j h
   have hmem : (group i, (0 : Fin 3)) ∈ (pair j).val := by rw [← h]; simp [pair]
   have eq : group i = group j := by simpa [pair] using hmem
-  exact Fin.ext (congrArg Fin.val eq)
+  exact Fin.ext (congrArg (fun k : Fin (fundedGroups n) ↦ k.val) eq)
 
 /-- A short unrelated support can coexist with a 10001-dimensional
 formal donor matrix. This algebraic example concerns the inputs to the
@@ -310,6 +311,7 @@ theorem faithful_named_sublist (B : Fin q → Matrix V V ℝ) (faith : Function.
     apply linearIndependent_iff_injective_fintypeLinearCombination.mpr
     intro x y h
     apply faith
+    change (∑ i, x i • B i) = ∑ i, y i • B i
     simpa only [Fintype.linearCombination_apply] using h
   have sub := full.comp pick pick.injective
   let e := Matrix.reindexLinearEquiv ℝ ℝ names.symm names.symm
@@ -317,7 +319,9 @@ theorem faithful_named_sublist (B : Fin q → Matrix V V ℝ) (faith : Function.
   have inj := linearIndependent_iff_injective_fintypeLinearCombination.mp ren
   intro x y hxy
   apply inj
-  simpa only [Fintype.linearCombination_apply] using hxy
+  simp only [Fintype.linearCombination_apply]
+  change (∑ i, x i • (B (pick i)).submatrix names names) = ∑ i, y i • (B (pick i)).submatrix names names
+  exact hxy
 
 variable {L A I Q T : Type*} {inc : L → A → Prop}
   [Fintype L] [Fintype A] [Fintype I] [Fintype Q] [Fintype T] [Fintype (Edge inc)]
@@ -407,7 +411,11 @@ theorem named_baseline_test_zero {b : ℕ} (F : NamedMaterialFamily n (f+1) k m 
   rw [hb,zero_add]
   apply Finset.sum_eq_zero
   intro a _
-  simp [combination]
+  rw [show F.C.mulVec ((0 : Fin 2 → Fin m → ℝ) a) = 0 by simp]
+  unfold combination
+  apply Finset.sum_eq_zero
+  intro i _
+  exact zero_smul ℝ _
 
 /-- The count on every true baseline relation, at one already designated
 scalar parameter. The nuisance mark and support cover in M1 are supplied
@@ -428,7 +436,9 @@ theorem ae_named_baseline_short_relations (F : NamedMaterialFamily n (f+1) k m E
     (dim : Module.finrank ℝ Y + f + 2*m < (n+1).choose 2) :
     ∀ᵐ u ∂(volume : Measure (Fin p → ℝ)), NamedBaselineShortRelations F A coords f₀ base u := by
   filter_upwards [F.ae_no_large_material_null A coords f₀ hf base foot hn dim] with u avoids
-  intro y hy b R read reading c hc
+  intro y hy
+  dsimp only
+  intro b R read reading c hc
   by_contra! count
   exact avoids y hy c count 0 (named_baseline_test_zero F y _ R read reading c hc)
 
