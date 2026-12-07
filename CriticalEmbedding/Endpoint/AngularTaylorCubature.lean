@@ -45,7 +45,8 @@ theorem spatial_slice_jet_smooth (f : P × X → B) (smooth : ContDiff ℝ ∞ f
     have path (y : X) : base+inclusion y=(t.1,y) := by simp [base,inclusion]
     have chart : (fun y : X => f (t.1,y)) = shifted ∘ inclusion :=
       funext fun y => congrArg f (path y).symm
-    have reg := smooth.comp (contDiff_const.add contDiff_id : ContDiff ℝ ∞ (fun s : P × X => base+s))
+    have reg : ContDiff ℝ ∞ shifted :=
+      smooth.comp (contDiff_const.add contDiff_id : ContDiff ℝ ∞ (fun s : P × X => base+s))
     rw [chart,inclusion.iteratedFDeriv_comp_right reg t.2 (by simp)]
     change (iteratedFDeriv ℝ k (fun s : P × X => f (base+s)) (inclusion t.2)).compContinuousLinearMap
       (fun _ => inclusion) = _
@@ -136,7 +137,8 @@ theorem PositiveMomentRule.scalar_polynomial_smul_exact (R : PositiveMomentRule 
     (∑ i, R.weight i • (MvPolynomial.eval (coordinates (R.node i)) p • v)) =
       ∫ θ, MvPolynomial.eval (coordinates θ) p • v ∂μ := by
   let L := ContinuousLinearMap.toSpanSingleton ℝ v
-  have integral := compact_source_integrable μ _ ((MvPolynomial.continuous_eval p).comp hc)
+  have integral : Integrable (fun θ => MvPolynomial.eval (coordinates θ) p) μ :=
+    compact_source_integrable μ _ ((MvPolynomial.continuous_eval p).comp hc)
   have exactRow := R.totalDegree_exact (polynomialMoments_integrable μ _ coordinates hc) p hp
   change (∑ i, R.weight i • L (MvPolynomial.eval (coordinates (R.node i)) p)) =
     ∫ θ, L (MvPolynomial.eval (coordinates θ) p) ∂μ
@@ -174,13 +176,17 @@ theorem PositiveMomentRule.scaled_angular_multilinear_exact (R : PositiveMomentR
       ∫ θ, L (fun _ => r • angularVector coordinates θ) ∂μ := by
   have homogeneous (θ : Θ) : L (fun _ => r • angularVector coordinates θ) =
       r^k • L (fun _ => angularVector coordinates θ) := by
-    simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-      L.toMultilinearMap.map_smul_univ (fun _ : Fin k => r) (fun _ => angularVector coordinates θ)
+    have h := L.toMultilinearMap.map_smul_univ
+      (fun _ : Fin k => r) (fun _ => angularVector coordinates θ)
+    change L (fun _ => r • angularVector coordinates θ) =
+      (∏ _ : Fin k, r) • L (fun _ => angularVector coordinates θ) at h
+    simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using h
   simp_rw [homogeneous]
   rw [integral_smul]
   calc
     _ = r^k • ∑ i, R.weight i • L (fun _ => angularVector coordinates (R.node i)) := by
-      simp only [Finset.smul_sum,smul_comm]
+      rw [Finset.smul_sum]
+      exact Finset.sum_congr rfl fun i _ => smul_comm _ _ _
     _ = _ := congrArg (fun b : B => r^k • b) (R.angular_multilinear_exact hc hk L)
 
 theorem angular_taylor_continuous (hc : Continuous coordinates) (f : X → B) (x : X) (r : ℝ) :
@@ -188,7 +194,7 @@ theorem angular_taylor_continuous (hc : Continuous coordinates) (f : X → B) (x
   unfold frechetTaylor
   apply continuous_finset_sum
   intro k _
-  exact continuous_const.smul ((iteratedFDeriv ℝ k f x).continuous.comp
+  exact continuous_const.smul ((iteratedFDeriv ℝ k f x).cont.comp
     (continuous_pi fun _ => continuous_const.smul (angularVector_continuous coordinates hc)))
 
 /-- The actual Fréchet Taylor polynomial is integrated exactly by this
@@ -200,7 +206,7 @@ theorem PositiveMomentRule.angular_taylor_exact (R : PositiveMomentRule μ momen
   let term := fun k θ => ((k.factorial : ℝ)⁻¹) •
     iteratedFDeriv ℝ k f x (fun _ => r • angularVector coordinates θ)
   have integral (k : ℕ) : Integrable (term k) μ := compact_source_integrable μ _
-    (continuous_const.smul ((iteratedFDeriv ℝ k f x).continuous.comp
+    (continuous_const.smul ((iteratedFDeriv ℝ k f x).cont.comp
       (continuous_pi fun _ => continuous_const.smul (angularVector_continuous coordinates hc))))
   change (∑ i, R.weight i • ∑ k ∈ Finset.range (P+1), term k (R.node i)) =
     ∫ θ, ∑ k ∈ Finset.range (P+1), term k θ ∂μ
@@ -214,7 +220,8 @@ theorem PositiveMomentRule.angular_taylor_exact (R : PositiveMomentRule μ momen
   calc
     _ = ((k.factorial : ℝ)⁻¹) • ∑ i, R.weight i •
         iteratedFDeriv ℝ k f x (fun _ => r • angularVector coordinates (R.node i)) := by
-      simp only [Finset.smul_sum,smul_comm]
+      rw [Finset.smul_sum]
+      exact Finset.sum_congr rfl fun i _ => smul_comm _ _ _
     _ = ((k.factorial : ℝ)⁻¹) • ∫ θ,
         iteratedFDeriv ℝ k f x (fun _ => r • angularVector coordinates θ) ∂μ :=
       congrArg (fun b : B => ((k.factorial : ℝ)⁻¹) • b)
@@ -284,7 +291,10 @@ theorem PositiveMomentRule.angular_taylor_error (R : PositiveMomentRule μ momen
       ∫ θ, f (x+radius • angularVector coordinates θ) ∂μ‖ ≤
         2*(bound*(radius*size)^(P+1)/(P.factorial : ℝ)) := by
   have observed : Continuous (fun θ => f (x+radius • angularVector coordinates θ)) :=
-    hf.continuous.comp (continuous_const.add (continuous_const.smul (angularVector_continuous coordinates hc)))
+    hf.continuous.comp
+      ((continuous_const : Continuous (fun _ : Θ => x)).add
+        ((continuous_const : Continuous (fun _ : Θ => radius)).smul
+          (angularVector_continuous coordinates hc)))
   apply R.error_of_exact_function _ _ (compact_source_integrable μ _ observed)
     (compact_source_integrable μ _ (angular_taylor_continuous hc f x radius))
     (R.angular_taylor_exact hc f x radius)
@@ -388,8 +398,12 @@ def nativeAngularJet (f : (A × Z) × X → B) (j : ℕ) (t : (A × Z) × X) : Z
 theorem nativeAngularJet_smooth (f : (A × Z) × X → B) (smooth : ContDiff ℝ ∞ f) (j : ℕ) :
     ContDiff ℝ ∞ (nativeAngularJet f j) := by
   let shuffled := fun t : (A × X) × Z => f ((t.1.1,t.2),t.1.2)
-  have sh : ContDiff ℝ ∞ shuffled := smooth.comp (by fun_prop)
-  exact (spatial_slice_jet_smooth shuffled sh j).comp (by fun_prop)
+  have forward : ContDiff ℝ ∞ (fun t : (A × X) × Z => ((t.1.1,t.2),t.1.2)) := by
+    fun_prop
+  have backward : ContDiff ℝ ∞ (fun t : (A × Z) × X => ((t.1.1,t.2),t.1.2)) := by
+    fun_prop
+  have sh : ContDiff ℝ ∞ shuffled := smooth.comp forward
+  exact (spatial_slice_jet_smooth shuffled sh j).comp backward
 
 /-- A single price pays every native derivative through m of the true
 joint observation. Derivatives are taken before the same angular rule

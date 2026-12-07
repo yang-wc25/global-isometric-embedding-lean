@@ -1,6 +1,6 @@
 import CriticalEmbedding.Endpoint.TerminalHeldStability
 import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
-import CriticalEmbedding.Installation.FiniteInstallationFamily
+import CriticalEmbedding.Installation.TerminalShapeBudget
 import CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows
 
 /-!

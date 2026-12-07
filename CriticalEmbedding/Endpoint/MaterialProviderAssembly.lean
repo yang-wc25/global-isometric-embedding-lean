@@ -100,7 +100,9 @@ theorem elect_registered_material_planes (hn : materialProviderThreshold ≤ n)
     A coords f₀ hf t₀.basis t₀.names
   have null := small t₀.plane le_rfl t₀.center t₀.label t₀.oldLeft t₀.oldRight
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp null] with t good
-  intro y hy D hsym hD supp lo hi zero
+  intro y hy D hsym hD supp lo hi
+  dsimp only
+  intro zero
   exact good ⟨(t,y), ⟨⟨mem_univ _,hy⟩,D,hsym,hD,supp,lo,hi,zero⟩,rfl⟩
 
 end Planes
