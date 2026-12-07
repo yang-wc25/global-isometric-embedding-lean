@@ -114,8 +114,12 @@ theorem physical_signed_exact_corank_arc
   have hξ : ContinuousAt ξ 0 := continuousAt_const.add (L.continuous.continuousAt.comp hγ.continuousAt)
   have hξ₀ : ξ 0 = ξ₀ := by simp [ξ, hγ₀]
   have hscore : ContinuousAt (fun t : ℝ => s * mixedStressPencil j C (ξ t) (ξ t) τ) 0 := by
-    have hpencil := ((mixedStressAngularPencil j C).continuous.continuousAt.comp hξ).clm_apply hξ
-    exact continuousAt_const.mul (hpencil.clm_apply continuousAt_const)
+    have hlin : ContinuousAt (fun t : ℝ => mixedStressAngularPencil j C (ξ t)) 0 :=
+      (mixedStressAngularPencil j C).continuous.continuousAt.comp hξ
+    have hpencil : ContinuousAt (fun t : ℝ => mixedStressAngularPencil j C (ξ t) (ξ t)) 0 :=
+      ContinuousAt.clm_apply (𝕜 := ℝ) (E := StrongDual ℝ V) (F := StrongDual ℝ C.ker) hlin hξ
+    exact continuousAt_const.mul
+      (ContinuousAt.clm_apply (𝕜 := ℝ) (E := C.ker) (F := ℝ) hpencil (continuousAt_const (y := τ)))
   have hpos : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < s * mixedStressPencil j C (ξ t) (ξ t) τ :=
     hscore.eventually (Ioi_mem_nhds (show 0 < s * mixedStressPencil j C (ξ 0) (ξ 0) τ by rw [hξ₀]; exact hsign))
   refine ⟨γ, hγ₀, hγ, ?_⟩

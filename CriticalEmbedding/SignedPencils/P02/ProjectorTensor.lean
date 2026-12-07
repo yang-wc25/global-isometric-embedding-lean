@@ -96,16 +96,29 @@ def tensorOperatorBilinear :
   LinearMap.mk₂ ℂ tensorOperator tensorOperator_add_left
     tensorOperator_smul_left tensorOperator_add_right tensorOperator_smul_right
 
+private theorem finiteComplexBilinear_continuous
+    {A D U : Type*} [NormedAddCommGroup A] [NormedSpace ℂ A] [FiniteDimensional ℂ A]
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
+    [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimensional ℂ U]
+    (L : A →ₗ[ℂ] D →ₗ[ℂ] U) :
+    Continuous (fun z : A × D => L z.1 z.2) := by
+  letI : IsModuleTopology ℂ A := isModuleTopologyOfFiniteDimensional
+  letI : IsModuleTopology ℂ D := isModuleTopologyOfFiniteDimensional
+  letI : IsModuleTopology ℂ U := isModuleTopologyOfFiniteDimensional
+  exact IsModuleTopology.continuous_bilinear_of_finite_left L
+
+set_option maxHeartbeats 800000 in
 theorem continuous_tensorOperator {B : Type*} [TopologicalSpace B]
     {S : B → E →L[ℂ] G} {T : B → F →L[ℂ] H}
     (hS : Continuous S) (hT : Continuous T) :
     Continuous (fun b => tensorOperator (S b) (T b)) := by
-  letI : IsModuleTopology ℂ (E →L[ℂ] G) := isModuleTopologyOfFiniteDimensional
-  letI : IsModuleTopology ℂ (F →L[ℂ] H) := isModuleTopologyOfFiniteDimensional
-  letI : IsModuleTopology ℂ (TensorCoordinates E F →L[ℂ] TensorCoordinates G H) :=
-    isModuleTopologyOfFiniteDimensional
-  exact (IsModuleTopology.continuous_bilinear_of_finite_left
-    (tensorOperatorBilinear (E := E) (F := F) (G := G) (H := H))).comp (hS.prodMk hT)
+  let pair (b : B) : (E →L[ℂ] G) × (F →L[ℂ] H) := (S b,T b)
+  let L := tensorOperatorBilinear (E := E) (F := F) (G := G) (H := H)
+  let f (z : (E →L[ℂ] G) × (F →L[ℂ] H)) := L z.1 z.2
+  have hpair : Continuous pair := hS.prodMk hT
+  have hf : Continuous f := finiteComplexBilinear_continuous L
+  change Continuous (f ∘ pair)
+  exact hf.comp (f := pair) hpair
 
 @[simp] theorem tensorOperator_id :
     tensorOperator (1 : E →L[ℂ] E) (1 : F →L[ℂ] F) = 1 := by

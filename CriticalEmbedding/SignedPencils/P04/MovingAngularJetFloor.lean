@@ -1,0 +1,230 @@
+import CriticalEmbedding.SignedPencils.P04.MovingOrdinaryHost
+import CriticalEmbedding.SignedPencils.P04.AmbientSpectralDirection
+import CriticalEmbedding.NewBatch01.ActualHosts.QuadraticFamilySublevel
+import CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness
+
+/-! # Persistence of the same finite tests under changes of the physical shape
+
+Only the angular variable is differentiated. The parameters consist of the
+complete shape at the mark and the coefficients of the original homogeneous
+quadratic. Compactness keeps the directions, orders and strict floor fixed.
+-/
+
+noncomputable section
+open Set Filter Module Topology GlobalEmbedding.Upgrade GlobalEmbedding.Paper
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch07.Sublevel CriticalEmbedding.Phase1
+open CriticalEmbedding.Coefficients.Continuation
+open scoped ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.SignedPencils.P04
+
+variable {C E Z : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+
+/-- The finite list and strict constant already obtained on one angular
+fiber persist simultaneously for every normalized quadratic and every
+point of the compact guard. -/
+theorem eventually_same_homogeneous_angular_menu (p₀ : C) (ψ : C × Z → E)
+    (K : Set Z) (hK : IsCompact K) (O : Set (C × Z)) (hO : IsOpen O)
+    (hKO : ∀ x ∈ K, (p₀,x) ∈ O) (hψ : ContDiffOn ℝ ∞ ψ O)
+    (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ)
+    (hfloor : ∀ Q : QuadraticForm ℝ (ℝ × E), homogeneousCoefficientNorm Q = 1 →
+      ∀ x ∈ K, ∃ k ∈ menu, k.1 ≤ n ∧
+        c < |iteratedFDeriv ℝ k.1 (fun w => Q (1,ψ (p₀,w))) x (fun _ => k.2)|) :
+    ∀ᶠ p in 𝓝 p₀, ∀ Q : QuadraticForm ℝ (ℝ × E), homogeneousCoefficientNorm Q = 1 →
+      ∀ x ∈ K, ∃ k ∈ menu, k.1 ≤ n ∧
+        c < |iteratedFDeriv ℝ k.1 (fun w => Q (1,ψ (p,w))) x (fun _ => k.2)| := by
+  let m := finrank ℝ (ℝ × E)
+  let χ := homogeneousCoordinateEquiv E
+  let Coeff := ((Fin m × Fin m) → ℝ) →L[ℝ] ℝ
+  let v := fun z : C × Z => χ (1,ψ z)
+  let f := fun z : (Coeff × C) × Z => z.1.1 (fun ij => v (z.1.2,z.2) ij.1 * v (z.1.2,z.2) ij.2)
+  let U := (fun z : (Coeff × C) × Z => (z.1.2,z.2)) ⁻¹' O
+  have hU : IsOpen U := hO.preimage ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
+  have hf : ContDiffOn ℝ ∞ f U := by
+    intro z hz
+    have hσ := ((hψ.contDiffAt (hO.mem_nhds hz)).comp z
+      ((contDiff_snd.comp contDiff_fst).contDiffAt.prodMk contDiffAt_snd))
+    have hv : ContDiffAt ℝ ∞ (fun w : (Coeff × C) × Z => v (w.1.2,w.2)) z :=
+      χ.contDiff.contDiffAt.comp z (contDiffAt_const.prodMk hσ)
+    have hfeat := contDiffAt_pi.mpr (fun ij : Fin m × Fin m =>
+      (contDiffAt_pi.mp hv ij.1).mul (contDiffAt_pi.mp hv ij.2))
+    exact (((contDiff_fst.comp contDiff_fst).contDiffAt).clm_apply hfeat).contDiffWithinAt
+  let read := fun (k : ℕ × Z) (z : (Coeff × C) × Z) =>
+    iteratedFDeriv ℝ k.1 (fun w => f (z.1,w)) z.2 (fun _ => k.2)
+  have hread (k : ℕ × Z) : ContinuousOn (read k) U := by
+    have hfin : ContDiffOn ℝ k.1 f U := hf.of_le (by simp)
+    apply (continuousOn_angular_iteratedDeriv_of_contDiffOn hU hfin k.2).congr
+    intro z hz
+    let cut := fun x : Z => (z.1,x)
+    have hc : ContDiff ℝ ∞ cut := contDiff_const.prodMk contDiff_id
+    have hopen : IsOpen (cut ⁻¹' U) := hU.preimage hc.continuous
+    have hs := hfin.comp (hc.of_le (by simp)).contDiffOn (mapsTo_preimage cut U)
+    exact (iteratedDeriv_affineLine_eq_diagonal_of_contDiffOn hopen hs hz k.2).symm
+  let swap := fun z : C × (Coeff × Z) => ((z.2.1,z.1),z.2.2)
+  have hswap : Continuous swap := ((continuous_fst.comp continuous_snd).prodMk continuous_fst).prodMk
+    (continuous_snd.comp continuous_snd)
+  let good := {a : C × (Coeff × Z) | ∃ k ∈ menu, k.1 ≤ n ∧ c < |read k (swap a)|}
+  have hval (q : QuadraticForm ℝ (Fin m → ℝ)) (p : C) (w : Z) :
+      f ((quadraticCoefficientFunctional q,p),w) = q (χ (1,ψ (p,w))) :=
+    quadraticCoefficientFunctional_apply_outer _ _
+  have hnear : good ∈ 𝓝ˢ (({p₀} : Set C) ×ˢ (quadraticCoefficientSphere m ×ˢ K)) := by
+    apply mem_nhdsSet_iff_forall.mpr
+    rintro ⟨p,ℓ,x⟩ ⟨(rfl : p = p₀),⟨hn,q,rfl⟩,hx⟩
+    let Q := q.comp χ.toLinearEquiv.toLinearMap
+    have hQ : homogeneousCoefficientNorm Q = 1 := by
+      have hid : Q.comp χ.symm.toLinearEquiv.toLinearMap = q := by ext w; simp [Q]
+      change ‖quadraticCoefficientFunctional (Q.comp χ.symm.toLinearEquiv.toLinearMap)‖ = 1
+      rw [hid]
+      simpa using hn
+    obtain ⟨k,hk,hle,hc⟩ := hfloor Q hQ x hx
+    have hgood : c < |read k (swap (p₀,quadraticCoefficientFunctional q,x))| := by
+      simpa only [read,swap,hval] using hc
+    have hc := ((hread k).continuousAt (hU.mem_nhds (hKO _ hx))).comp
+      (hswap.continuousAt (x := (p₀,quadraticCoefficientFunctional q,x)))
+    exact (hc.abs.eventually (Ioi_mem_nhds hgood)).mono fun z hz => ⟨k,hk,hle,hz⟩
+  rw [isCompact_singleton.nhdsSet_prod_eq ((isCompact_quadraticCoefficientSphere m).prod hK),nhdsSet_singleton] at hnear
+  obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hnear
+  filter_upwards [hA] with p hp
+  intro Q hQ x hx
+  let q := Q.comp χ.symm.toLinearEquiv.toLinearMap
+  have hq : quadraticCoefficientFunctional q ∈ quadraticCoefficientSphere m :=
+    ⟨by simpa using hQ,⟨q,rfl⟩⟩
+  obtain ⟨k,hk,hle,hc⟩ := hAB (mk_mem_prod hp (subset_of_mem_nhdsSet hB ⟨hq,hx⟩))
+  have he (w : Z) : f ((quadraticCoefficientFunctional q,p),w) = Q (1,ψ (p,w)) := by
+    rw [hval]
+    exact congrArg Q (χ.symm_apply_apply _)
+  exact ⟨k,hk,hle,by simpa only [read,swap,he] using hc⟩
+
+variable {V S N P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+
+/-- At an elected ordinary mark, the original analytic host supplies the
+menu. The same model, same directions and same positive threshold detect
+all original normalized quadratics for every nearby physical shape on a
+single smaller closed ball. Its nodes and transported stress are actual. -/
+def MovingOrdinaryQuadraticFloor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) : Prop :=
+  ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
+        finrank ℝ Z + 5 = finrank ℝ V ∧ ψ (C₀,z) = p₀ ∧ 0 < rad ∧ 0 < c ∧
+        ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ rankQKernelGraph C₀ C σ ∈ C.ker ∧
+          (∀ w ∈ Metric.closedBall z rad, ContDiffAt ℝ ∞ ψ (C,w) ∧
+            let ξ := chart (1,ψ (C,w))
+            finrank ℝ (mixedStressPencil j C ξ).ker = 2 ∧
+              0 < sign * mixedStressCovector j ξ ξ (rankQKernelGraph C₀ C σ)) ∧
+          ∀ Q : QuadraticForm ℝ (StrongDual ℝ V), homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 →
+            ∀ w ∈ Metric.closedBall z rad, ∃ k ∈ menu, k.1 ≤ n ∧
+              c < |iteratedFDeriv ℝ k.1 (fun t => Q (chart (1,ψ (C,t)))) w (fun _ => k.2)|
+
+theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,p₀)))).comp
+      ((mixedStressRieszPencil j C₀).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))))
+    (hhost : AmbientOrdinaryJetHost r j C₀ chart σ sign p₀) :
+    MovingOrdinaryQuadraticFloor r j C₀ chart σ sign p₀ := by
+  obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,hcompact,hsub,ha,hsign,hc,hfloor⟩ := hhost
+  let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+  let src := fun w : Z => (H w).val
+  obtain ⟨θ,hθ₀,hθ⟩ := exists_moving_angular_host j C₀ hC chart p₀ hn
+  let ψ := fun a : (S →L[ℝ] N) × Z => θ (a.1,src a.2)
+  have hsrc : ContinuousAt src z := (ha z hz).continuousAt
+  have href := hsrc.tendsto.eventually (hmark.symm ▸ hθ₀)
+  have hcen : ψ (C₀,z) = p₀ := href.self_of_nhds.trans hmark
+  let lift := fun a : (S →L[ℝ] N) × Z => (a.1,src a.2)
+  have hlift : Tendsto lift (𝓝 (C₀,z)) (𝓝 (C₀,p₀)) := by
+    simpa only [hmark] using (continuous_fst.continuousAt.prodMk
+      (hsrc.comp (continuous_snd.continuousAt (x := (C₀,z))))).tendsto
+  have hG := hlift.eventually hθ
+  have hzsrc : ∀ᶠ a : (S →L[ℝ] N) × Z in 𝓝 (C₀,z), a.2 ∈ H.source :=
+    continuous_snd.continuousAt.eventually (H.open_source.mem_nhds hz)
+  have hψ := (hG.and hzsrc).mono fun a h => (show ContDiffAt ℝ ∞ ψ a from
+    h.1.2.1.comp a (contDiffAt_fst.prodMk ((ha a.2 h.2).contDiffAt.comp a contDiffAt_snd)))
+  let ξ := fun a : (S →L[ℝ] N) × Z => chart (1,ψ a)
+  have hξ : ContDiffAt ℝ ∞ ξ (C₀,z) := chart.contDiff.contDiffAt.comp _ (contDiffAt_const.prodMk hψ.self_of_nhds)
+  have hi₀ : (rankQBlockA C₀ C₀).IsInvertible := by rw [rankQBlockA_self]; exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+  have hτ₀ : ContDiffAt ℝ ∞ (fun C => rankQKernelGraph C₀ C σ) C₀ :=
+    (schur_graphs_smooth_at_pivot C₀ C₀ hi₀).1.clm_apply contDiffAt_const
+  have hτ : ContDiffAt ℝ ∞ (fun a : (S →L[ℝ] N) × Z => rankQKernelGraph C₀ a.1 σ) (C₀,z) :=
+    hτ₀.comp (C₀,z) contDiffAt_fst
+  have hscore : ContinuousAt (fun a : (S →L[ℝ] N) × Z =>
+      sign * mixedStressCovector j (ξ a) (ξ a) (rankQKernelGraph C₀ a.1 σ)) (C₀,z) :=
+    continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hξ.continuousAt).clm_apply
+      hξ.continuousAt).clm_apply hτ.continuousAt)
+  have hpos := hscore.eventually (Ioi_mem_nhds (show 0 < sign * mixedStressCovector j
+    (ξ (C₀,z)) (ξ (C₀,z)) (rankQKernelGraph C₀ C₀ σ) by
+      simpa only [ξ,hcen,openedKernelGraph_self,← hmark] using hsign z (Metric.mem_closedBall_self hrad.le)))
+  have hgood := hG.and (hψ.and hpos)
+  rw [nhds_prod_eq] at hgood
+  obtain ⟨A,hA,B,hB,hAB⟩ := Filter.mem_prod_iff.mp hgood
+  obtain ⟨ε,hε,hεA⟩ := Metric.mem_nhds_iff.mp hA
+  obtain ⟨δ,hδ,hδB⟩ := Metric.mem_nhds_iff.mp (hB.and (eventually_eventually_nhds.mpr href))
+  let rad' := min δ rad / 2
+  have hrad' : 0 < rad' := half_pos (lt_min hδ hrad)
+  have hlt : rad' < δ := (half_lt_self (lt_min hδ hrad)).trans_le (min_le_left _ _)
+  have hle : rad' ≤ rad := (half_le_self (lt_min hδ hrad).le).trans (min_le_right _ _)
+  let K := Metric.closedBall z rad'
+  let O := Metric.ball C₀ ε ×ˢ Metric.ball z δ
+  have hKball (w : Z) (hw : w ∈ K) : w ∈ Metric.ball z δ :=
+    Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hw).trans_lt hlt)
+  have hO : IsOpen O := Metric.isOpen_ball.prod Metric.isOpen_ball
+  have hψO : ContDiffOn ℝ ∞ ψ O := fun a ha => (hAB ⟨hεA ha.1,(hδB ha.2).1⟩).2.1.contDiffWithinAt
+  have hfloor' (Q : QuadraticForm ℝ (ℝ × P)) (hQ : homogeneousCoefficientNorm Q = 1) (w : Z) (hw : w ∈ K) :
+      ∃ k ∈ menu, k.1 ≤ n ∧ c < |iteratedFDeriv ℝ k.1 (fun t => Q (1,ψ (C₀,t))) w (fun _ => k.2)| := by
+    let q := Q.comp chart.symm.toLinearMap
+    have hq : q.comp chart.toLinearMap = Q := by ext v; simp [q]
+    obtain ⟨k,hk,hn,hl⟩ := hfloor q (by simpa only [hq] using hQ)
+      w (Metric.closedBall_subset_closedBall hle hw)
+    have he : (fun t => Q (1,ψ (C₀,t))) =ᶠ[𝓝 w] (fun t => q (chart (1,src t))) := by
+      filter_upwards [(hδB (hKball w hw)).2] with t ht
+      change Q (1,θ (C₀,src t)) = Q (chart.symm (chart (1,src t)))
+      rw [ht,chart.symm_apply_apply]
+    exact ⟨k,hk,hn,by rw [(he.iteratedFDeriv (𝕜 := ℝ) k.1).self_of_nhds]; exact hl⟩
+  have hmenu := eventually_same_homogeneous_angular_menu C₀ ψ K (isCompact_closedBall _ _) O hO
+    (fun w hw => ⟨Metric.mem_ball_self hε,hKball w hw⟩) hψO menu n c hfloor'
+  have hpiv := ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
+  refine ⟨d,ψ,z,rad',menu,n,c,hsize,hcen,hrad',hc,?_⟩
+  filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu,hpiv] with C hCb hmenu hpiv
+  have hg (w : Z) (hw : w ∈ K) := hAB ⟨hεA hCb,(hδB (hKball w hw)).1⟩
+  have hzK : z ∈ K := Metric.mem_closedBall_self hrad'.le
+  refine ⟨(hg z hzK).1.1,?_,?_,?_⟩
+  · rw [← shape_kernel_graph_range C₀ C hC hpiv]; exact ⟨σ,rfl⟩
+  · intro w hw
+    exact ⟨(hg w hw).2.1,(hg w hw).1.2.2.2.trans (H w).property,(hg w hw).2.2⟩
+  · intro Q hQ w hw
+    exact hmenu (Q.comp chart.toLinearMap) hQ w hw
+
+variable {K ι κ : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+  [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+/-- The same marked ordinary point carries the spectral derivative and
+Gaussian, and is the center of the moving all-quadratics host. -/
+theorem exists_ambient_spectral_direction_with_moving_quadratic_floor {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (C : S →L[ℝ] N)
+    (dC : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ)
+    (hsign : 0 < sign * mixedStressPencil j C (chart (1,0)) (chart (1,0)) σ)
+    (hcor : finrank ℝ (mixedStressPencil j C (chart (1,0))).ker = r)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,0)))).comp
+      ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice))))
+    (b₁ b₂ : (mixedStressRieszPencil j C (chart (1,0))).ker)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ)
+    (hgood :
+      obtain ⟨p,t,phase,hn'⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
+    C dC hC hdim chart slice σ sign hsign hcor hn b₁ b₂ target hgood
+  refine ⟨p,t,phase,?_⟩
+  obtain ⟨b,Q,g₀,g,H,q,c,h,_⟩ := phase
+  exact exists_moving_ordinary_quadratic_floor r j C hC chart σ sign (slice (p t)) hn' h.1
+
+end CriticalEmbedding.SignedPencils.P04
+
+#print axioms CriticalEmbedding.SignedPencils.P04.eventually_same_homogeneous_angular_menu
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_moving_ordinary_quadratic_floor
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_ambient_spectral_direction_with_moving_quadratic_floor

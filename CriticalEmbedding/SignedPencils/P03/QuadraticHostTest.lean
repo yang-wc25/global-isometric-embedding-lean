@@ -52,8 +52,12 @@ theorem exists_signed_ordinary_quadratic_host {r : ℕ} (hr : 4 ≤ r)
   let score (p : P) := s * mixedStressPencil j C (ξ p) (ξ p) τ
   have hξ : Continuous ξ := e.continuous.comp (continuous_const.prodMk continuous_id)
   have hscore : Continuous score := by
-    have hpencil := ((mixedStressAngularPencil j C).continuous.comp hξ).clm_apply hξ
-    exact continuous_const.mul (hpencil.clm_apply continuous_const)
+    have hlin : Continuous (fun p : P => mixedStressAngularPencil j C (ξ p)) :=
+      (mixedStressAngularPencil j C).continuous.comp hξ
+    have hpencil : Continuous (fun p : P => mixedStressAngularPencil j C (ξ p) (ξ p)) :=
+      Continuous.clm_apply (𝕜 := ℝ) (E := StrongDual ℝ V) (F := StrongDual ℝ C.ker) hlin hξ
+    exact continuous_const.mul
+      (Continuous.clm_apply (𝕜 := ℝ) (E := C.ker) (F := ℝ) hpencil (continuous_const (y := τ)))
   obtain ⟨A, hA, hA₀, htest⟩ :=
     ordinary_test_of_physical_mixed_stress_pencil hr j C hC hdim e hrank hn
   obtain ⟨_, _, _, _, _, hacc, _⟩ :=

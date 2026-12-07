@@ -36,10 +36,10 @@ def ambientFrameRatio (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ
 the ordinary hit in the nominated slice. The witness includes the Gaussian,
 finite quadratic jet test, positive graph, and signed ordinary neighborhood
 at that same angle. -/
-def AmbientOrdinarySpectralDirection (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+def AmbientSpectralDirectionOn (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
-    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) : Prop :=
-  ∃ path : ℝ → K, ∃ t₀ : ℝ, ∃ b : P → Fin 2 → StrongDual ℝ V, ∃ Q : P → Fin 2 → S,
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) (path : ℝ → K) (t₀ : ℝ) : Prop :=
+  ∃ b : P → Fin 2 → StrongDual ℝ V, ∃ Q : P → Fin 2 → S,
     ∃ g₀ : ℂ, ∃ g : P → ℂ, ∃ H : P → Matrix ι ι ℂ, ∃ q : ℚ, ∃ c : ℝ,
       let x := fun t => slice (path t)
       let R := ambientFrameRatio j metric C dC e chart b Q g₀ g H
@@ -48,7 +48,12 @@ def AmbientOrdinarySpectralDirection (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquar
       (∀ᶠ t in 𝓝 t₀, finrank ℝ (mixedStressPencil j C (chart (1,x t))).ker = 2) ∧
       0 < deriv (fun t => R (x t)) t₀ ∧ 0 < fderiv ℝ R (x t₀) (deriv x t₀)
 
-theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+def AmbientOrdinarySpectralDirection (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) : Prop :=
+  ∃ path : ℝ → K, ∃ t₀ : ℝ, AmbientSpectralDirectionOn r j metric C dC e chart slice σ sign path t₀
+
+theorem transverse_ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
     (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V) (hC : Function.Surjective C)
     (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
@@ -58,7 +63,10 @@ theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] Symmetr
     (b₀ : Fin 2 → StrongDual ℝ V) (δ : ℝ)
     (win : FullShapeSpectralWindow j metric e C dC (chart (1,0)) (affineAngularSlice chart slice)
       σ sign b₀ δ ((fun v => (chart.symm v).2) ⁻¹' U)) :
-    AmbientOrdinarySpectralDirection r j metric C dC e chart slice σ sign := by
+    ∃ path : ℝ → K, ∃ t₀ : ℝ,
+      AmbientSpectralDirectionOn r j metric C dC e chart slice σ sign path t₀ ∧
+      Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,slice (path t₀))))).comp
+        ((mixedStressRieszPencil j C).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))) := by
   obtain ⟨p,b,Q,g,H,τ,q,L,T,η,ρ,μ,k,_,_,_,_,_,hρ,hμ,_,window⟩ := win
   let s := ρ/2
   let y := ((C,dC),s)
@@ -74,12 +82,12 @@ theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] Symmetr
     (isOpen_Ioo.mem_nhds hτ).mono fun t ht => ⟨ht.1.le,ht.2.le⟩
   have hpoint := point
   have h₀ := hpoint t₀ ⟨hτ.1.le,hτ.2.le⟩
-  obtain ⟨hθ,hbs,hQs,h₂,hsg,hb,hQ,hgs,hg,hΩ,hd,hdne,hHs,hs,hHU,hHpos,hgram,_,hslope,_,_,hguard⟩ := h₀
+  obtain ⟨hθ,hbs,hQs,h₂,hsg,hb,hQ,hgs,hg,hΩ,hd,hdne,hHs,hs,hHU,hHpos,hgram,_,hslope,hsmall,_,hguard⟩ := h₀
   have hz : ContDiff ℝ ∞ z := contDiff_const.prodMk contDiff_id
   have hθs : ContDiffAt ℝ ∞ θ t₀ := by
     simpa only [Function.comp_def,hang] using (hθ.comp t₀ hz.contDiffAt)
   have hx : ContDiffAt ℝ ∞ x t₀ := by
-    have hh := contDiff_snd.contDiffAt.comp t₀ (chart.symm.contDiffAt.comp t₀ hθs)
+    have hh := contDiff_snd.contDiffAt.comp t₀ (chart.symm.contDiff.contDiffAt.comp t₀ hθs)
     simpa only [θ,ContinuousLinearEquiv.symm_apply_apply] using hh
   have h₂' : finrank ℝ (mixedStressPencil j C (θ t₀)).ker = 2 := hang t₀ ▸ h₂
   have hU₀ : x t₀ ∈ U := by
@@ -171,11 +179,31 @@ theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] Symmetr
   have hf := ((hRR.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t₀
     (hx.differentiableAt (by simp)).hasDerivAt).deriv
   have hdf : deriv (fun t => R (x t)) t₀ = fderiv ℝ R (x t₀) (deriv x t₀) := hf
-  exact ⟨p ∘ z,t₀,b',Q',g₀,g',H',q,c,hphase,hx,hnode,hpos,hdf ▸ hpos⟩
+  refine ⟨p ∘ z,t₀,⟨b',Q',g₀,g',H',q,c,hphase,hx,hnode,hpos,hdf ▸ hpos⟩,?_⟩
+  intro M
+  have hs : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (θ t₀))).comp
+      ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice))) := by
+    simpa only [hang t₀] using hsmall
+  obtain ⟨v,hv⟩ := hs M
+  exact ⟨slice v,hv⟩
+theorem ambient_direction_of_guarded_window (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V) (hC : Function.Surjective C)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) (U : Set P)
+    (hosts : ∀ x ∈ U, finrank ℝ (mixedStressPencil j C (chart (1,x))).ker = 2 →
+      AmbientOrdinaryJetHost r j C chart σ sign x)
+    (b₀ : Fin 2 → StrongDual ℝ V) (δ : ℝ)
+    (win : FullShapeSpectralWindow j metric e C dC (chart (1,0)) (affineAngularSlice chart slice)
+      σ sign b₀ δ ((fun v => (chart.symm v).2) ⁻¹' U)) :
+    AmbientOrdinarySpectralDirection r j metric C dC e chart slice σ sign := by
+  obtain ⟨p,t,h,_⟩ := transverse_ambient_direction_of_guarded_window r j metric hm C dC e hC hdim
+    chart slice σ sign U hosts b₀ δ win
+  exact ⟨p,t,h⟩
 
 /-- The high-node rank and independent physical readings produce an ordinary
 angular direction with strictly positive ambient spectral derivative. -/
-theorem exists_ambient_spectral_direction_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r)
+theorem exists_transverse_ambient_spectral_direction_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (C : S →L[ℝ] N)
     (dC : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C)
@@ -212,8 +240,25 @@ theorem exists_ambient_spectral_direction_of_rank_and_readings {r : ℕ} (hr : 4
   have hmem : u ∈ guard := by simpa [guard,u] using hU₀
   obtain ⟨b,_,win⟩ := exists_full_shape_spectral_time_of_rank_and_readings_in j metric hm e C dC hC hdim
     u D σ sign hsign hn b₁ b₂ target hgood zero_lt_one guard (hopen.mem_nhds hmem)
-  exact ambient_direction_of_guarded_window r j metric hm C dC e hC hdim chart slice σ sign U
+  exact transverse_ambient_direction_of_guarded_window r j metric hm C dC e hC hdim chart slice σ sign U
     (fun x hx h₂ => hhost x ⟨hx,h₂⟩) _ 1 win
+
+theorem exists_ambient_spectral_direction_of_rank_and_readings {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (C : S →L[ℝ] N)
+    (dC : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C)
+    (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+    (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ)
+    (hsign : 0 < sign * mixedStressPencil j C (chart (1,0)) (chart (1,0)) σ)
+    (hcor : finrank ℝ (mixedStressPencil j C (chart (1,0))).ker = r)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,0)))).comp
+      ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice))))
+    (b₁ b₂ : (mixedStressRieszPencil j C (chart (1,0))).ker)
+    (target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ)
+    (hgood :
+      obtain ⟨p,t,h,_⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
+    C dC hC hdim chart slice σ sign hsign hcor hn b₁ b₂ target hgood
+  exact ⟨p,t,h⟩
 
 end CriticalEmbedding.SignedPencils.P04
 

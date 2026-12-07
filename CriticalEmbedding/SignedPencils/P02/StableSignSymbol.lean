@@ -83,13 +83,16 @@ theorem exists_stableSignSymbol (N : ℕ)
     have hs := DFunLike.congr_fun (f.source_support (q z)) (f.backward (q z) x)
     change f.forward (q z) (((L.copies N).directSum (trivial T.space)).projection
       (q z) (f.backward (q z) x)) = f.forward (q z) (f.backward (q z) x) at hs
-    calc
-      _ = f.forward (q z) (((L.copies N).directSum (trivial T.space)).projection
-            (q z) (f.backward (q z) x)) :=
-        congrArg (fun y : (Fin N → H) × T.space => f.forward (q z) y)
-          (hJR z (f.backward (q z) x))
-      _ = f.forward (q z) (f.backward (q z) x) := hs
-      _ = x := DFunLike.congr_fun (f.right_inv (q z)) x
+    have he : f.forward (q z) (f.backward (q z) x) =
+        ((I.copies N).directSum (trivial T.space)).projection (q z) x :=
+      DFunLike.congr_fun (f.right_inv (q z)) x
+    have hp : ((I.copies N).directSum (trivial T.space)).projection (q z) x = x := by
+      apply Prod.ext
+      · funext i
+        rfl
+      · rfl
+    exact (congrArg (fun y : (Fin N → H) × T.space => f.forward (q z) y)
+      (hJR z (f.backward (q z) x))).trans (hs.trans (he.trans hp))
   · intro z a w
     change f.forward (q (-z)) (J (-z) (-a,w)) = f.forward (q z) (J z (a,w))
     rw [hqneg]

@@ -90,7 +90,7 @@ theorem schur_lifted_pair_smooth {D : Type*} [NormedAddCommGroup D] [NormedSpace
   let D' := (InnerProductSpace.toDual ℝ H).symm.toContinuousLinearEquiv.toContinuousLinearMap
   refine ⟨(hR.comp x hC).clm_apply hb, ?_⟩
   change ContDiffAt ℝ ∞ (fun z => D' ((innerSL ℝ (a z)).comp (schurCokernelProjection B (C z)))) x
-  exact D'.contDiffAt.comp x (((innerSL ℝ).contDiffAt.comp x ha).clm_comp (hL.comp x hC))
+  exact D'.contDiff.contDiffAt.comp x (((innerSL ℝ).contDiff.contDiffAt.comp x ha).clm_comp (hL.comp x hC))
 
 /-- Prescribe both defect planes. The rank block is the quotient by the
 right plane followed by an isomorphism onto the perpendicular of the
@@ -171,7 +171,7 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
     ext k
     change s • Z k = 0 ↔ Z k = 0
     simp [hs']
-  have hsm : ContDiffAt ℝ ∞ C s := contDiffAt_const.add (D.contDiffAt.comp s hs.1)
+  have hsm : ContDiffAt ℝ ∞ C s := contDiffAt_const.add (D.contDiff.contDiffAt.comp s hs.1)
   refine ⟨(rankQSchurKernelEquiv B (C s) hpiv).finrank_eq.symm.trans (congrArg (finrank ℝ ·) hk'),
     hn,fun k hk => (rankQKernelGraph_mem_ker_iff B (C s) hpiv k).mpr (show k ∈ (rankQSchur B (C s)).ker by rwa [hk']),?_,?_,?_⟩
   · intro a ha z

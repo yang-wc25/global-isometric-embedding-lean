@@ -50,10 +50,10 @@ theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace
     (hQ : ∀ k, ContDiffAt ℝ ∞ (fun x => Q x k) y) :
     ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).1) y ∧
     ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).2) y := by
-  have hA := (contractionKernelCovectorOperator j.toLinearMap).contDiffAt.comp y hβ
+  have hA := (contractionKernelCovectorOperator j.toLinearMap).contDiff.contDiffAt.comp y hβ
   have he := (hξ.clm_comp hA).clm_comp ((metricRowRightInverse_smooth metric hm (C y) hC).comp y hCs)
   constructor <;> apply contDiffAt_pi.mpr <;> intro i <;> apply contDiffAt_pi.mpr <;> intro k
-  · exact (e.coord i).toContinuousLinearMap.contDiffAt.comp y (hA.clm_apply (hQ k))
+  · exact (e.coord i).toContinuousLinearMap.contDiff.contDiffAt.comp y (hA.clm_apply (hQ k))
   · exact he.clm_apply ((hD.clm_apply contDiffAt_const).clm_apply (hQ k))
 
 /-- Both complex matrices are still the real/imaginary encoding of two

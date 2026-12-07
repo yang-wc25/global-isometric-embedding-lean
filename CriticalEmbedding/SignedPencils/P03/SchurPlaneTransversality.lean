@@ -102,7 +102,7 @@ theorem pencilSchurDomain_smul_iff (A : X →L[ℝ] (V →L[ℝ] W)) (b : X)
 theorem pencilSchurEquation_smooth (A : X →L[ℝ] (V →L[ℝ] W)) (b : X) :
     ContDiffOn ℝ ∞ (pencilSchurEquation A b) (pencilSchurDomain A b) := by
   intro x hx
-  exact ((rankQSchur_contDiffAt (A b) (A x) hx).comp x A.contDiffAt).contDiffWithinAt
+  exact ((rankQSchur_contDiffAt (A b) (A x) hx).comp x A.contDiff.contDiffAt).contDiffWithinAt
 
 theorem pencilSchurEquation_smul (A : X →L[ℝ] (V →L[ℝ] W)) (b : X)
     (t : ℝ) (ht : t ≠ 0) (x : X) (hx : x ∈ pencilSchurDomain A b) :
@@ -222,7 +222,7 @@ theorem exists_linearFrame_transverse_actual_pencil {k : ℕ}
         Function.Surjective ((rankQNormalBlock (A (T w))).comp (A.comp T)) := by
   let κ := linearFrameCoordinates (Fin k → ℝ) X
   have hpos := (hO.preimage κ.continuous).measure_pos volume (hne.preimage κ.surjective)
-  obtain ⟨θ,hθ,hgood⟩ := exists_mem_of_measure_ne_zero_of_ae hpos.ne'
+  obtain ⟨θ,hθ,hgood⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae hpos.ne'
     (ae_restrict_of_ae (ae_linearFrame_transverse_actual_pencil (k := k) A))
   exact ⟨κ θ,hθ,hgood⟩
 

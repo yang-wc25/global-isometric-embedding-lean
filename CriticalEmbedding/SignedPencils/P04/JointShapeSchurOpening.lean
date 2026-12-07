@@ -56,7 +56,7 @@ private theorem exists_joint_target_section {Y P A : Type*}
     (by simpa only [hg₀] using hinv) hz
   refine ⟨R ∘ g,by change R (g center) = 0; simp [hg₀],?_⟩
   filter_upwards [hgs,hz] with z hs hz
-  exact ⟨R.contDiffAt.comp z hs,sub_eq_zero.mp hz⟩
+  exact ⟨R.contDiff.contDiffAt.comp z hs,sub_eq_zero.mp hz⟩
 
 variable {V S N P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -90,7 +90,7 @@ theorem exists_shape_schur_target_section (j : S ≃ₗ[ℝ] SymmetricSquare V)
   have hF : ∀ᶠ z in 𝓝 (C₀,(0:P)), ContDiffAt ℝ ∞ F z := by
     filter_upwards [hshape] with z hz
     exact (shapeTrivializedPencil_smooth j C₀ z.1 hz _).comp z
-      (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiffAt.comp z contDiffAt_snd)))
+      (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiff.contDiffAt.comp z contDiffAt_snd)))
   have hFB : F (C₀,0) = B := by simp [h₀]
   have hv := (hF.self_of_nhds.continuousAt).eventually
     (((rankQBlockA_contDiff B).continuous.continuousAt (x := F (C₀,0))).eventually
@@ -191,7 +191,7 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   have hs : ∀ᶠ z in 𝓝 o, ContDiffAt ℝ ∞ ξ z ∧ ContDiffAt ℝ ∞ A z ∧
       ContDiffAt ℝ ∞ τ z := by
     filter_upwards [hp,hshape] with z h hz
-    have hξ : ContDiffAt ℝ ∞ ξ z := contDiffAt_const.add (D.contDiffAt.comp z (h.1.comp z hw.contDiffAt))
+    have hξ : ContDiffAt ℝ ∞ ξ z := contDiffAt_const.add (D.contDiff.contDiffAt.comp z (h.1.comp z hw.contDiffAt))
     exact ⟨hξ,(shapeTrivializedPencil_smooth j C₀ (C z) hz _).comp z (hCs.contDiffAt.prodMk hξ),
       ((schur_graphs_smooth_at_pivot C₀ (C z) hz).1.comp z hCs.contDiffAt).clm_apply contDiffAt_const⟩
   have hanglim : Tendsto (fun z : J => (C z,ξ z)) (𝓝 o) (𝓝 (C₀,u)) := by

@@ -1,5 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Product
 import Mathlib.LinearAlgebra.ExteriorPower.WedgePairing
 import Mathlib.Data.Nat.Choose.Vandermonde
@@ -68,7 +70,7 @@ private theorem bidegree_mem (q : ℕ) (i : Fin (q+1)) (v : ExteriorBidegree E F
     change a.val * b.val ∈ ⋀[ℂ]^(i.val + (q-i.val)) (E × F) at hw
     rw [show i.val + (q-i.val) = q by omega] at hw
     rw [bidegreeToAlgebra_tmul]
-    exact hw
+    simpa only [a,b,exteriorPower.coe_map] using hw
   | add x y hx hy =>
     rw [map_add]
     exact Submodule.add_mem _ hx hy
@@ -150,8 +152,14 @@ theorem exteriorBidegreeInclude_natural (q : ℕ) (i : Fin (q+1)) (S : E →ₗ[
 
 variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 
+private theorem finite_exteriorBidegree (q : ℕ) (i : Fin (q+1)) :
+    FiniteDimensional ℂ (ExteriorBidegree E F q i) :=
+  ((finBasis ℂ (⋀[ℂ]^i.val E)).tensorProduct
+    (finBasis ℂ (⋀[ℂ]^(q-i.val) F))).finiteDimensional_of_finite
+
 private theorem exteriorBidegree_finrank (q : ℕ) :
     finrank ℂ ((i : Fin (q+1)) → ExteriorBidegree E F q i) = finrank ℂ (⋀[ℂ]^q (E × F)) := by
+  letI (i : Fin (q+1)) : FiniteDimensional ℂ (ExteriorBidegree E F q i) := finite_exteriorBidegree E F q i
   rw [Module.finrank_pi_fintype ℂ (M := ExteriorBidegree E F q)]
   have hterm (i : Fin (q+1)) : finrank ℂ (ExteriorBidegree E F q i) =
       (finrank ℂ E).choose i.val * (finrank ℂ F).choose (q-i.val) := by
@@ -164,14 +172,14 @@ private theorem exteriorBidegree_finrank (q : ℕ) :
 the endpoints with one exterior factor of degree zero. -/
 def exteriorBidegreeEquiv (q : ℕ) :
     ((i : Fin (q+1)) → ExteriorBidegree E F q i) ≃ₗ[ℂ] (⋀[ℂ]^q (E × F)) := by
+  letI (i : Fin (q+1)) : FiniteDimensional ℂ (ExteriorBidegree E F q i) := finite_exteriorBidegree E F q i
   let f := exteriorBidegreeSum E F q
   have hf : Function.Injective f := by
     intro x y h
     funext i
     exact (exteriorBidegreeSum_read E F q i x).symm.trans
       ((congrArg (exteriorBidegreeRead E F q i) h).trans (exteriorBidegreeSum_read E F q i y))
-  exact LinearEquiv.ofBijective f ⟨hf,
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f) (exteriorBidegree_finrank E F q)).mp hf⟩
+  exact f.linearEquivOfInjective hf (exteriorBidegree_finrank E F q)
 
 #print axioms exteriorBidegreeEquiv
 

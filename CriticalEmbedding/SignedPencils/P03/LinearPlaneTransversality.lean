@@ -115,7 +115,7 @@ theorem ae_linearPlaneAffine_transverse
     funext θ
     rw [hder]
     rfl
-  rw [hfun,E.toContinuousLinearMap.hasFDerivAt.fderiv]
+  rw [hfun,E.hasFDerivAt.fderiv]
   exact E.surjective
 
 section Families
@@ -126,6 +126,8 @@ variable {ι : Type*} [Countable ι] (Y₁ Z₁ : ι → Type*)
     (e : ∀ i, (ℝ × Y₁ i) ≃L[ℝ] V) (U : ι → Set X) (hU : ∀ i, IsOpen (U i))
     (ρ : ∀ i, X → Z₁ i) (hρ : ∀ i, ContDiffOn ℝ ∞ (ρ i) (U i))
     (hsub : ∀ i x, x ∈ U i → Function.Surjective (fderiv ℝ (ρ i) x))
+
+include hU hρ hsub
 
 /-- The same linear frame is transverse to the entire countable list of
 smooth zero charts. Its parameter may be required to lie in any given
@@ -140,7 +142,7 @@ theorem exists_linearFrame_transverse_in_open (O : Set (V →L[ℝ] X))
       Function.Surjective (fderiv ℝ (ρ i ∘ linearPlaneAffine (e i) (κ θ)) y) :=
     ae_all_iff.mpr fun i => ae_linearPlaneAffine_transverse (e i) (U i) (hU i) (ρ i) (hρ i) (hsub i)
   have hpos := (hO.preimage κ.continuous).measure_pos volume (hne.preimage κ.surjective)
-  obtain ⟨θ,hθ,hgoodθ⟩ := exists_mem_of_measure_ne_zero_of_ae hpos.ne' (ae_restrict_of_ae hgood)
+  obtain ⟨θ,hθ,hgoodθ⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae hpos.ne' (ae_restrict_of_ae hgood)
   exact ⟨κ θ,hθ,hgoodθ⟩
 
 end Families
@@ -154,36 +156,38 @@ abbrev linearFrameCoordinateKernel {k : ℕ} (i : Fin k) :=
 coordinates form the actual kernel of that coordinate projection. -/
 def linearFrameCoordinateSplit {k : ℕ} (i : Fin k) :
     (ℝ × linearFrameCoordinateKernel i) ≃L[ℝ] (Fin k → ℝ) :=
+  let δ : Fin k → ℝ := fun j => if j = i then 1 else 0
+  have hδ : δ i = 1 := if_pos rfl
   LinearEquiv.toContinuousLinearEquiv {
-    toFun := fun z => z.1 • Pi.single i 1 + (z.2 : Fin k → ℝ)
-    invFun := fun x => (x i,⟨x-x i • Pi.single i 1,by
-      change x i - x i * (Pi.single i (1 : ℝ)) i = 0
-      simp⟩)
+    toFun := fun z => z.1 • δ + (z.2 : Fin k → ℝ)
+    invFun := fun x => (x i,⟨x-x i • δ,by
+      change x i - x i * δ i = 0
+      rw [hδ,mul_one,sub_self]⟩)
     left_inv := by
       rintro ⟨t,z⟩
       have hz : (z : Fin k → ℝ) i = 0 := z.property
-      have h : (t • Pi.single i 1 + (z : Fin k → ℝ)) i = t := by simp [hz]
+      have h : (t • δ + (z : Fin k → ℝ)) i = t := by
+        change t * δ i + (z : Fin k → ℝ) i = t
+        rw [hδ,hz,mul_one,add_zero]
       apply Prod.ext
       · exact h
       · apply Subtype.ext
-        change t • Pi.single i 1 + (z : Fin k → ℝ) -
-          (t • Pi.single i 1 + (z : Fin k → ℝ)) i • Pi.single i 1 = _
+        change t • δ + (z : Fin k → ℝ) - (t • δ + (z : Fin k → ℝ)) i • δ = _
         rw [h]
         abel
     right_inv := by
       intro x
-      change x i • Pi.single i 1 + (x - x i • Pi.single i 1) = x
+      change x i • δ + (x - x i • δ) = x
       abel
     map_add' := by
       rintro ⟨t,z⟩ ⟨s,w⟩
-      change (t+s) • Pi.single i 1 + ((z:Fin k → ℝ)+(w:Fin k → ℝ)) =
-        (t • Pi.single i 1 + z) + (s • Pi.single i 1 + w)
+      change (t+s) • δ + ((z:Fin k → ℝ)+(w:Fin k → ℝ)) =
+        (t • δ + (z : Fin k → ℝ)) + (s • δ + (w : Fin k → ℝ))
       rw [add_smul]
       abel
     map_smul' := by
       rintro c ⟨t,z⟩
-      change (c*t) • Pi.single i 1 + c • (z : Fin k → ℝ) =
-        c • (t • Pi.single i 1 + (z : Fin k → ℝ))
+      change (c*t) • δ + c • (z : Fin k → ℝ) = c • (t • δ + (z : Fin k → ℝ))
       rw [smul_add,smul_smul] }
 
 theorem exists_linearFrame_projective_representative {k : ℕ} (x : Fin k → ℝ) (hx : x ≠ 0) :
@@ -217,8 +221,9 @@ theorem homogeneousChart_fderiv_smul
   have hρx := ((hρ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
   have hρt := ((hρ.contDiffAt (hU.mem_nhds htx)).differentiableAt (by simp)).hasFDerivAt
   have hs := (hasFDerivAt_id (𝕜 := ℝ) x).const_smul t
-  have he : (fun z => ρ (t • z)) =ᶠ[𝓝 x] (fun z => t^m • ρ z) :=
-    (hU.mem_nhds hx).mono fun z hz => hscale t ht z hz
+  have he : (fun z => ρ (t • z)) =ᶠ[𝓝 x] (fun z => t^m • ρ z) := by
+    filter_upwards [hU.mem_nhds hx] with z hz
+    exact hscale t ht z hz
   have h := (hρt.comp (f := fun z => t • z) x hs).unique
     ((hρx.const_smul (t^m)).congr_of_eventuallyEq he)
   exact DFunLike.congr_fun h v
@@ -248,6 +253,8 @@ theorem ae_linearFrame_transverse_conic_charts
       (linearFrameCoordinateSplit j.1) (U j.2) (hU j.2) (ρ j.2) (hρ j.2) (hsub j.2)
   filter_upwards [hgood] with θ hreg
   let T := κ θ
+  change ∀ i (w : Fin k → ℝ), w ≠ 0 → T w ∈ U i → ρ i (T w) = 0 →
+    Function.Surjective ((fderiv ℝ (ρ i) (T w)).comp T)
   intro i w hw hUi hz
   obtain ⟨j,y,t,ht,rfl⟩ := exists_linearFrame_projective_representative w hw
   let e := linearFrameCoordinateSplit j
@@ -290,7 +297,7 @@ theorem exists_linearFrame_transverse_conic_charts
   let κ := linearFrameCoordinates (Fin k → ℝ) X
   have hgood := ae_linearFrame_transverse_conic_charts (k := k) Z₁ U hU ρ hρ hsub m hcone hscale
   have hpos := (hO.preimage κ.continuous).measure_pos volume (hne.preimage κ.surjective)
-  obtain ⟨θ,hθ,ht⟩ := exists_mem_of_measure_ne_zero_of_ae hpos.ne' (ae_restrict_of_ae hgood)
+  obtain ⟨θ,hθ,ht⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae hpos.ne' (ae_restrict_of_ae hgood)
   exact ⟨κ θ,hθ,ht⟩
 
 end Projective

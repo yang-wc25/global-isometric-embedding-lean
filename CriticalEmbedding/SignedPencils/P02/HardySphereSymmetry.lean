@@ -20,13 +20,11 @@ section Surface
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
 
-def sphereRotation (e : E ≃ₗᵢ[ℝ] E) : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 where
-  toFun z := ⟨e z.val, by simpa [mem_sphere_zero_iff_norm] using z.property⟩
-  invFun z := ⟨e.symm z.val, by simpa [mem_sphere_zero_iff_norm] using z.property⟩
-  left_inv z := Subtype.ext (e.symm_apply_apply z.val)
-  right_inv z := Subtype.ext (e.apply_symm_apply z.val)
-  continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
+def sphereRotation (e : E ≃ₗᵢ[ℝ] E) : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 :=
+  e.toHomeomorph.subtype (p := fun x => x ∈ sphere (0 : E) 1)
+    (q := fun x => x ∈ sphere (0 : E) 1) (fun x => by
+      change x ∈ sphere (0 : E) 1 ↔ e x ∈ sphere (0 : E) 1
+      simp only [mem_sphere_zero_iff_norm,e.norm_map])
 
 private theorem preimage_radial_cone (e : E ≃ₗᵢ[ℝ] E) (s : Set (sphere (0 : E) 1)) :
     Ioo (0 : ℝ) 1 • (Subtype.val '' (sphereRotation e ⁻¹' s)) =
@@ -50,14 +48,14 @@ theorem sphereRotation_measurePreserving (ν : Measure E) [ν.IsAddHaarMeasure]
   have hball : e ⁻¹' ball (0 : E) 1 = ball (0 : E) 1 := by
     ext x
     simp [mem_ball, dist_zero_right]
-  have hscale := addHaar_preimage_linearEquiv ν e.toLinearEquiv (ball (0 : E) 1)
+  have hscale := Measure.addHaar_preimage_linearEquiv ν e.toLinearEquiv (ball (0 : E) 1)
   change ν (e ⁻¹' ball (0 : E) 1) = d * ν (ball (0 : E) 1) at hscale
   rw [hball] at hscale
   have hd : d = 1 := (ENNReal.mul_eq_right (measure_ball_pos ν 0 zero_lt_one).ne'
     measure_ball_lt_top.ne).mp hscale.symm
   have hν (t : Set E) : ν (e ⁻¹' t) = ν t := by
     change ν (e.toLinearEquiv ⁻¹' t) = ν t
-    rw [addHaar_preimage_linearEquiv]
+    rw [Measure.addHaar_preimage_linearEquiv]
     change d * ν t = ν t
     rw [hd,one_mul]
   refine ⟨(sphereRotation e).continuous.measurable, ?_⟩
@@ -89,7 +87,9 @@ private def diagonalRotation {m : ℕ} (w : Fin m → ℂ) (hw : ∀ j, ‖w j�
   map_smul' r x := by
     apply (WithLp.ext_iff 2).mpr
     funext j
-    exact mul_smul_comm _ _ _
+    change w j * (r • x j) = r • (w j * x j)
+    rw [Complex.real_smul,Complex.real_smul]
+    ring
   norm_map' x := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
@@ -103,7 +103,9 @@ def sphereMonomial {m : ℕ} (a : Fin m → ℕ) : C(HardySphere m, ℂ) :=
 
 theorem sphereMonomial_mem_polynomials {m : ℕ} (a : Fin m → ℕ) :
     sphereMonomial a ∈ sphereHolomorphicPolynomials m :=
-  Subalgebra.prod_mem _ fun j _ => Subalgebra.pow_mem _ (Algebra.subset_adjoin ⟨j,rfl⟩) _
+  (sphereHolomorphicPolynomials m).prod_mem (fun j _ =>
+    (sphereHolomorphicPolynomials m).pow_mem
+      (Algebra.subset_adjoin (Set.mem_range_self (hardySphereCoordinate m) j)) (a j))
 
 private theorem sphereMonomial_rotate {m : ℕ} (w : Fin m → ℂ) (hw : ∀ j, ‖w j‖ = 1)
     (a : Fin m → ℕ) (x : HardySphere m) :
@@ -144,7 +146,7 @@ theorem sphereMonomial_orthogonal {m : ℕ} {a b : Fin m → ℕ} (hab : a ≠ b
   have hF (x : HardySphere m) : F (sphereRotation e x) = t * F x := by
     dsimp only [F,e,t]
     rw [sphereMonomial_rotate, sphereMonomial_rotate, hχ, hχ]
-    simp only [RCLike.inner_apply', map_mul]
+    simp only [RCLike.inner_apply', map_mul,starRingEnd_apply]
     ring
   have hI : t * (∫ x, F x ∂μ) = ∫ x, F x ∂μ := by
     rw [← integral_const_mul]
@@ -154,6 +156,7 @@ theorem sphereMonomial_orthogonal {m : ℕ} {a b : Fin m → ℕ} (hab : a ≠ b
   have ht : t ≠ 1 := by
     intro ht
     have hu : star (ζ ^ a j) * ζ ^ a j = 1 := by
+      change (starRingEnd ℂ) (ζ ^ a j) * ζ ^ a j = 1
       rw [← RCLike.inner_apply', inner_self_eq_norm_sq_to_K, norm_pow, hζ.norm'_eq_one hk]
       simp
     have hn : ζ ^ a j ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mp (by simp [hζ.norm'_eq_one hk]))

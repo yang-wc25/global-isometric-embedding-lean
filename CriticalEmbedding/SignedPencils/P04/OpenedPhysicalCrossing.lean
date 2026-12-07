@@ -142,7 +142,7 @@ theorem exists_opened_physical_crossing_frames (B : V →L[ℝ] H)
     have hker := (continuous_snd.continuousAt (x := ((0,0):ℝ × ℝ))).tendsto.eventually hkerZ
     filter_upwards [hψ 0,hinv,hsurj,hker] with z hz hpiv hn hK
     have hSch : rankQSchur B (C z) = z.1 • Z z.2 := hz.2
-    have hsm : ContDiffAt ℝ ∞ C z := contDiffAt_const.add (D.contDiffAt.comp z hz.1)
+    have hsm : ContDiffAt ℝ ∞ C z := contDiffAt_const.add (D.contDiff.contDiffAt.comp z hz.1)
     have hbase (i : Fin 2) : ContDiff ℝ ∞ (fun z => leftBase z i) := by
       fin_cases i
       · exact contDiff_const

@@ -95,7 +95,7 @@ theorem exists_cubic_kernel_sections {ι : Type*} [Fintype ι]
   let b (i : ι) : B.ker := (coordinateKernelEquiv M u).symm (v i)
   let z (x : X) (i : ι) := rankQKernelGraph B (A x) (b i)
   have h (i : ι) := kernelGraph_continues_on_equal_rank B (b i)
-  refine ⟨z,fun i => (h i).1,fun i => (h i).2.1.comp u A.contDiffAt,?_⟩
+  refine ⟨z,fun i => (h i).1,fun i => (h i).2.1.comp u A.contDiff.contDiffAt,?_⟩
   have hall : ∀ᶠ x in 𝓝 u, ∀ i : ι, finrank ℝ (A x).ker = finrank ℝ B.ker →
       A x (z x i) = 0 := by
     apply Filter.eventually_all.mpr

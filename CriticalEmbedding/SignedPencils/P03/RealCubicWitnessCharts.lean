@@ -299,6 +299,71 @@ variable {X J η : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ
     (β : J → P) (mask : J → ℝ) (X₀ : Submodule ℝ W) (u : X)
     (R : η → X) (pick : Fin 2 ↪ η) (Q : Fin r → W)
 
+private theorem deficient_sample_in_real_pivot (b : Fin 2 → X)
+    (hmix : Function.Surjective (mixedCubicScores W P Q b))
+    (p e : ℕ) (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤)
+    (v : Fin r → frozenCubicRows W P X₀ u b)
+    (hv : span ℝ (range (stressCubicColumn W P β mask b (fun a => Q a + (v a : W)))) ≠ ⊤) :
+    let V := frozenCubicRows W P X₀ u b
+    ∃ (k : RealFrozenPivot W P β mask V r) (ts : RealPivotSource W P β mask V k),
+      ts ∈ pivotDomain W P β mask V b Q k ∧
+        pivotLift W P β mask V b Q k ts = realRowCoordinates (Fin r → V) v := by
+  classical
+  let V := frozenCubicRows W P X₀ u b
+  let I := RealFrozenPivot W P β mask V r
+  let A (k : I) := RealPivotSource W P β mask V k
+  let U (k : I) := pivotDomain W P β mask V b Q k
+  let f (k : I) := pivotLift W P β mask V b Q k
+  let Q' := fun a => Q a + (v a : W)
+  obtain ⟨Λ,hΛ,hzero⟩ := exists_matrixWitness_of_bad_stressCubicColumn W P β mask b Q' hv
+  obtain ⟨k₀,t,ht,hrec⟩ := every_real_witness_in_chart Λ hΛ
+  let pr := realCoordinatePivot (H := RealWitnessSpace r) k₀
+  let Λ' := pr.normalize Λ
+  have hzero' : cubicWitnessReadout W P β mask b Λ' Q' = 0 := by
+    funext j
+    change labelWitnessOffset W P β mask b Q' j ((pr.read Λ)⁻¹ • Λ) = 0
+    rw [map_smul,show labelWitnessOffset W P β mask b Q' j Λ = 0 from congrFun hzero j,smul_zero]
+  let M := mixedCubicScores W P Q b
+  obtain ⟨label,hli,hkeep⟩ := realSquareBasis_on_survivors W P β mask V M
+    hmix Λ' (pr.normalize_ne_zero Λ ht)
+    p e hgeneral hbudget herase
+  have hcomp (i) : ∃ a, Λ' (M (β (label i))) a ≠ 0 := by
+    by_contra! h
+    exact hkeep i (funext h)
+  choose a ha using hcomp
+  let k : I := ⟨(k₀,label,a),hli⟩
+  let E := scoreCoordinates W P β mask V label hli
+  let x := fun l => E (v l)
+  let ts : A k := (t,fun j : UnsolvedRealRows a => x j.val.2 j.val.1)
+  let w := fun i l => Λ' (M (β (label i))) l
+  let c := fun i => cubicWitnessReadout W P β mask b Λ' Q (label i)
+  have hw (i l) : pivotWeights W P β mask V b Q k ts i l = w i l := by
+    change labelWitnessWeight W P β b Q (label i) l (realWitnessParameter pr t) = _
+    rw [hrec] <;> rfl
+  have hc (i) : pivotOffsets W P β mask V b Q k ts i = c i := by
+    change labelWitnessOffset W P β mask b Q (label i) (realWitnessParameter pr t) = _
+    rw [hrec] <;> rfl
+  have hU : ts ∈ U k := fun i => (hw i (a i)).trans_ne (ha i)
+  have hsum (i) : c i + ∑ l, w i l * x l i = 0 := by
+    have eq := congrFun ((cubicWitnessReadout_add_frozen W P β mask X₀ u b Λ' Q v).symm.trans hzero')
+      (label i)
+    rw [Pi.add_apply,cubicWitnessVariation_apply] at eq
+    exact eq
+  have hre := solveRealRows_recovers a w c x ha hsum
+  have heq : f k ts = realRowCoordinates (Fin r → V) v := by
+    apply congrArg (realRowCoordinates (Fin r → V))
+    funext l
+    apply E.injective
+    change E (E.symm (solveRealRows a (pivotWeights W P β mask V b Q k ts)
+      (pivotOffsets W P β mask V b Q k ts) ts.2 l)) = x l
+    rw [E.apply_symm_apply,show pivotWeights W P β mask V b Q k ts = w from
+      funext fun i => funext (hw i),show pivotOffsets W P β mask V b Q k ts = c from funext hc]
+    exact congrFun hre l
+  exact ⟨k,ts,hU,heq⟩
+
 /-- Every deficient real frame belongs to one of finitely many real smooth
 images. The dimension on both sides is over the reals. -/
 theorem real_frozen_cubic_bad_finite_charts
@@ -331,51 +396,8 @@ theorem real_frozen_cubic_bad_finite_charts
       (contDiffOn_realPivotLift W P β mask V b Q k).comp (N k).contDiff.contDiffOn (fun _ hx => hx),
       realPivotSource_dim W P β mask V k⟩
   · intro v hv
-    let Q' := fun a => Q a + (v a : W)
-    obtain ⟨Λ,hΛ,hzero⟩ := exists_matrixWitness_of_bad_stressCubicColumn W P β mask b Q' hv
-    obtain ⟨k₀,t,ht,hrec⟩ := every_real_witness_in_chart Λ hΛ
-    let pr := realCoordinatePivot (H := RealWitnessSpace r) k₀
-    let Λ' := pr.normalize Λ
-    have hzero' : cubicWitnessReadout W P β mask b Λ' Q' = 0 := by
-      funext j
-      change labelWitnessOffset W P β mask b Q' j ((pr.read Λ)⁻¹ • Λ) = 0
-      rw [map_smul,show labelWitnessOffset W P β mask b Q' j Λ = 0 from congrFun hzero j,smul_zero]
-    let M := mixedCubicScores W P Q b
-    obtain ⟨label,hli,hkeep⟩ := realSquareBasis_on_survivors W P β mask V M
-      (mixedCubicScores_surjective W P Q R pick hschur) Λ' (pr.normalize_ne_zero Λ ht)
-      p e hgeneral hbudget herase
-    have hcomp (i) : ∃ a, Λ' (M (β (label i))) a ≠ 0 := by
-      by_contra! h
-      exact hkeep i (funext h)
-    choose a ha using hcomp
-    let k : I := ⟨(k₀,label,a),hli⟩
-    let E := scoreCoordinates W P β mask V label hli
-    let x := fun l => E (v l)
-    let ts : A k := (t,fun j : UnsolvedRealRows a => x j.val.2 j.val.1)
-    let w := fun i l => Λ' (M (β (label i))) l
-    let c := fun i => cubicWitnessReadout W P β mask b Λ' Q (label i)
-    have hw (i l) : pivotWeights W P β mask V b Q k ts i l = w i l := by
-      change labelWitnessWeight W P β b Q (label i) l (realWitnessParameter pr t) = _
-      rw [hrec] <;> rfl
-    have hc (i) : pivotOffsets W P β mask V b Q k ts i = c i := by
-      change labelWitnessOffset W P β mask b Q (label i) (realWitnessParameter pr t) = _
-      rw [hrec] <;> rfl
-    have hU : ts ∈ U k := fun i => (hw i (a i)).trans_ne (ha i)
-    have hsum (i) : c i + ∑ l, w i l * x l i = 0 := by
-      have eq := congrFun ((cubicWitnessReadout_add_frozen W P β mask X₀ u b Λ' Q v).symm.trans hzero')
-        (label i)
-      rw [Pi.add_apply,cubicWitnessVariation_apply] at eq
-      exact eq
-    have hre := solveRealRows_recovers a w c x ha hsum
-    have heq : f k ts = realRowCoordinates (Fin r → V) v := by
-      apply congrArg (realRowCoordinates (Fin r → V))
-      funext l
-      apply E.injective
-      change E (E.symm (solveRealRows a (pivotWeights W P β mask V b Q k ts)
-        (pivotOffsets W P β mask V b Q k ts) ts.2 l)) = x l
-      rw [E.apply_symm_apply,show pivotWeights W P β mask V b Q k ts = w from
-        funext fun i => funext (hw i),show pivotOffsets W P β mask V b Q k ts = c from funext hc]
-      exact congrFun hre l
+    obtain ⟨k,ts,hU,heq⟩ := deficient_sample_in_real_pivot W P β mask X₀ u Q b
+      (mixedCubicScores_surjective W P Q R pick hschur) p e hgeneral hbudget herase v hv
     refine ⟨k,(N k).symm ts,?_,?_⟩
     · change N k ((N k).symm ts) ∈ U k
       rwa [(N k).apply_symm_apply]
@@ -434,5 +456,181 @@ theorem intrinsic_failure_implies_real_stressCubicColumn_bad {r : ℕ}
   exact complexMaskedCubicColumn_real R Q (fun j => (β j : X)) mask b j i
 
 end ActualRealFailure
+
+section MovingReadings
+
+variable {X J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [Fintype J]
+    {r n : ℕ} (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
+    (β : J → P) (mask : J → ℝ) (V : Submodule ℝ W) (b : Fin 2 → X)
+    (Q : Fin r → W) (D : (Fin n → ℝ) →ₗ[ℝ] (Fin r → W))
+
+private def movingReadout (s : Fin n → ℝ) : Fin r → W := Q + D s
+
+private def mixedReadoutLinear (j : J) : (Fin r → W) →ₗ[ℝ] ((Fin 2 × Fin r) → ℝ) :=
+  LinearMap.pi fun t => ((W.subtype.flip (β j : X)).flip (b t.1)).comp (LinearMap.proj t.2)
+
+private theorem moving_mixed_smooth (j : J) :
+    ContDiff ℝ ∞ (fun s => mixedCubicScores W P (movingReadout W Q D s) b (β j)) := by
+  let M := mixedReadoutLinear W P β b (r := r) j
+  have h : (fun s => mixedCubicScores W P (movingReadout W Q D s) b (β j)) =
+      fun s => M Q + (M.comp D).toContinuousLinearMap s := by
+    funext s
+    exact map_add M Q (D s)
+  rw [h]
+  exact contDiff_const.add (M.comp D).toContinuousLinearMap.contDiff
+
+private theorem moving_square_smooth (j : J) (l : Fin r) :
+    ContDiff ℝ ∞ (fun s => heldCubicSquare W P β mask j (movingReadout W Q D s l)) := by
+  let H := (heldCubicSquare W P β mask j).comp (LinearMap.proj l : (Fin r → W) →ₗ[ℝ] W)
+  have h : (fun s => heldCubicSquare W P β mask j (movingReadout W Q D s l)) =
+      fun s => H Q + (H.comp D).toContinuousLinearMap s := funext fun s => map_add H Q (D s)
+  rw [h]
+  exact contDiff_const.add (H.comp D).toContinuousLinearMap.contDiff
+
+private theorem witness_clm_smooth (p : CubicWitnessPivot (RealWitnessSpace r) ℝ) :
+    ContDiff ℝ ∞ (fun t => (realWitnessParameter p t).toContinuousLinearMap) := by
+  let S := p.read.ker.subtype.comp (realRowCoordinates p.read.ker).symm.toLinearMap
+  let M : RealRowCoordinates p.read.ker →ₗ[ℝ] (((Fin 2 × Fin r) → ℝ) →L[ℝ] (Fin r → ℝ)) :=
+    LinearMap.toContinuousLinearMap.toLinearMap.comp S
+  have h : (fun t => (realWitnessParameter p t).toContinuousLinearMap) =
+      fun t => p.center.toContinuousLinearMap + M.toContinuousLinearMap t := by
+    funext t
+    apply ContinuousLinearMap.ext
+    intro y
+    rfl
+  rw [h]
+  exact contDiff_const.add M.toContinuousLinearMap.contDiff
+
+private abbrev MovingRealPivot (k : RealFrozenPivot W P β mask V r) (n : ℕ) :=
+  (Fin n → ℝ) × RealPivotSource W P β mask V k
+
+private theorem moving_weight_smooth (k : RealFrozenPivot W P β mask V r)
+    (i : Fin (finrank ℝ V)) (l : Fin r) :
+    ContDiff ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+      pivotWeights W P β mask V b (movingReadout W Q D z.1) k z.2 i l) := by
+  let j := k.val.2.1 i
+  let p := realCoordinatePivot (H := RealWitnessSpace r) k.val.1
+  have hw : ContDiff ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+      (realWitnessParameter p z.2.1).toContinuousLinearMap) :=
+    (witness_clm_smooth p).comp (contDiff_fst.comp contDiff_snd)
+  have hm : ContDiff ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+      mixedCubicScores W P (movingReadout W Q D z.1) b (β j)) :=
+    (moving_mixed_smooth W P β b Q D j).comp contDiff_fst
+  exact ((ContinuousLinearMap.proj l : (Fin r → ℝ) →L[ℝ] ℝ).contDiff).comp (hw.clm_apply hm)
+
+private theorem moving_offset_smooth (k : RealFrozenPivot W P β mask V r)
+    (i : Fin (finrank ℝ V)) :
+    ContDiff ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+      pivotOffsets W P β mask V b (movingReadout W Q D z.1) k z.2 i) := by
+  change ContDiff ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+    ∑ l, pivotWeights W P β mask V b (movingReadout W Q D z.1) k z.2 i l *
+      heldCubicSquare W P β mask (k.val.2.1 i) (movingReadout W Q D z.1 l))
+  exact ContDiff.sum fun l _ => (moving_weight_smooth W P β mask V b Q D k i l).mul
+    ((moving_square_smooth W P β mask Q D (k.val.2.1 i) l).comp contDiff_fst)
+
+private def movingRealDomain (k : RealFrozenPivot W P β mask V r) :
+    Set (MovingRealPivot W P β mask V k n) :=
+  {z | z.2 ∈ pivotDomain W P β mask V b (movingReadout W Q D z.1) k}
+
+private theorem movingRealDomain_open (k : RealFrozenPivot W P β mask V r) :
+    IsOpen (movingRealDomain W P β mask V b Q D k) := by
+  have h : movingRealDomain W P β mask V b Q D k = ⋂ i, {z : MovingRealPivot W P β mask V k n |
+      pivotWeights W P β mask V b (movingReadout W Q D z.1) k z.2 i (k.val.2.2 i) ≠ 0} := by
+    ext z
+    simp [movingRealDomain,pivotDomain]
+  rw [h]
+  exact isOpen_iInter_of_finite (fun i => isOpen_compl_singleton.preimage
+    (moving_weight_smooth W P β mask V b Q D k i (k.val.2.2 i)).continuous)
+
+/-- The same solved row system remains smooth jointly in the mixed
+readings, in the projective witness and in the free square coordinates. -/
+private theorem movingRealLift_smooth (k : RealFrozenPivot W P β mask V r) :
+    ContDiffOn ℝ ∞ (fun z : MovingRealPivot W P β mask V k n =>
+      pivotLift W P β mask V b (movingReadout W Q D z.1) k z.2) (movingRealDomain W P β mask V b Q D k) := by
+  classical
+  let A := MovingRealPivot W P β mask V k n
+  let h (z : A) := pivotWeights W P β mask V b (movingReadout W Q D z.1) k z.2
+  let c (z : A) := pivotOffsets W P β mask V b (movingReadout W Q D z.1) k z.2
+  let π := k.val.2.2
+  let U := movingRealDomain W P β mask V b Q D k
+  let x (z : A) := solveRealRows π (h z) (c z) z.2.2
+  have hcoord (j : UnsolvedRealRows π) : ContDiff ℝ ∞ (fun z : A => z.2.2 j) := by fun_prop
+  have hs : ContDiffOn ℝ ∞ x U := by
+    apply contDiffOn_pi.mpr
+    intro a
+    apply contDiffOn_pi.mpr
+    intro i
+    by_cases ha : a = π i
+    · subst a
+      simp only [x,solveRealRows,dif_pos rfl]
+      have hsum : ContDiff ℝ ∞ (fun z : A =>
+          ∑ l : {l : Fin r // l ≠ π i}, h z i l.val * z.2.2 ⟨(i,l.val),l.property⟩) :=
+        ContDiff.sum fun l _ => (moving_weight_smooth W P β mask V b Q D k i l.val).mul
+          (hcoord ⟨(i,l.val),l.property⟩)
+      exact ((moving_offset_smooth W P β mask V b Q D k i).add hsum).neg.contDiffOn.div
+        (moving_weight_smooth W P β mask V b Q D k i (π i)).contDiffOn (fun z hz => hz i)
+    · simp only [x,solveRealRows,dif_neg ha]
+      exact (hcoord ⟨(i,a),ha⟩).contDiffOn
+  let E := scoreCoordinates W P β mask V k.val.2.1 k.property
+  let write : (Fin r → Fin (finrank ℝ V) → ℝ) →L[ℝ] RealRowCoordinates (Fin r → V) :=
+    ((realRowCoordinates (Fin r → V)).toLinearMap.comp
+      (LinearEquiv.piCongrRight (fun _ : Fin r => E.symm)).toLinearMap).toContinuousLinearMap
+  exact write.contDiff.comp_contDiffOn hs
+
+end MovingReadings
+
+section MovingCover
+
+variable {X J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [Fintype J]
+    {r n : ℕ} (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (P : Submodule ℝ X)
+    (β : J → P) (mask : J → ℝ) (X₀ : Submodule ℝ W) (u : X) (b : Fin 2 → X)
+    (Q : Fin r → W) (D : (Fin n → ℝ) →ₗ[ℝ] (Fin r → W))
+
+/-- The mixed readings may vary in the actual affine row system. Every
+deficient full-mixed-rank sample is covered by one of the finite
+charts, jointly in its true base and frozen coordinates. -/
+theorem real_moving_reading_bad_finite_charts (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let V := frozenCubicRows W P X₀ u b
+    let I := RealFrozenPivot W P β mask V r
+    ∃ (m : I → ℕ) (O : (i : I) → Set (Fin (m i) → ℝ))
+      (f : (i : I) → (Fin (m i) → ℝ) → ((Fin n → ℝ) × RealRowCoordinates (Fin r → V))),
+      (∀ i, IsOpen (O i) ∧ ContDiffOn ℝ ∞ (f i) (O i) ∧
+        m i + finrank ℝ V + 1 = n + 2*r*r + r*finrank ℝ V) ∧
+      ∀ (s : Fin n → ℝ) (v : Fin r → V),
+        Function.Surjective (mixedCubicScores W P (Q+D s) b) →
+        span ℝ (range (stressCubicColumn W P β mask b (fun a => (Q+D s) a + (v a : W)))) ≠ ⊤ →
+        ∃ i, (s,realRowCoordinates (Fin r → V) v) ∈ f i '' O i := by
+  classical
+  let V := frozenCubicRows W P X₀ u b
+  let I := RealFrozenPivot W P β mask V r
+  let A (k : I) := MovingRealPivot W P β mask V k n
+  let N (k : I) := (realRowCoordinates (A k)).symm.toContinuousLinearEquiv
+  let U (k : I) := movingRealDomain W P β mask V b Q D k
+  let f (k : I) (z : A k) := (z.1,pivotLift W P β mask V b (Q+D z.1) k z.2)
+  refine ⟨fun k => finrank ℝ (A k),fun k => N k ⁻¹' U k,fun k => f k ∘ N k,?_,?_⟩
+  · intro k
+    have hdim := realPivotSource_dim W P β mask V k
+    have hd : finrank ℝ (A k) = n + finrank ℝ (RealPivotSource W P β mask V k) := by
+      rw [Module.finrank_prod,Module.finrank_pi,Fintype.card_fin]
+    exact ⟨(movingRealDomain_open W P β mask V b Q D k).preimage (N k).continuous,
+      (contDiff_fst.contDiffOn.prodMk (movingRealLift_smooth W P β mask V b Q D k)).comp
+        (N k).contDiff.contDiffOn (fun _ h => h),by omega⟩
+  · intro s v hmix hbad
+    obtain ⟨k,t,hU,ht⟩ := deficient_sample_in_real_pivot W P β mask X₀ u (Q+D s) b hmix
+      p e hgeneral hbudget herase v hbad
+    let z : A k := (s,t)
+    refine ⟨k,(N k).symm z,?_,?_⟩
+    · change N k ((N k).symm z) ∈ U k
+      rw [(N k).apply_symm_apply]
+      exact hU
+    · change f k (N k ((N k).symm z)) = _
+      rw [(N k).apply_symm_apply]
+      exact Prod.ext rfl ht
+
+end MovingCover
 
 end CriticalEmbedding.SignedPencils.P03

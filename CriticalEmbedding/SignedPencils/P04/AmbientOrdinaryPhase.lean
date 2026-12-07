@@ -59,7 +59,7 @@ theorem exists_ambient_ordinary_frames (j : S ≃ₗ[ℝ] SymmetricSquare V) (C 
   filter_upwards [hvers] with x hx
   have hr (i : Fin 2) := schur_lifted_pair_smooth B A (fun _ => Q₀ i) (fun _ => b₀ i) x
     hA.contDiffAt contDiffAt_const contDiffAt_const hx
-  refine ⟨fun i => (hr i).1,fun i => C.ker.subtypeL.contDiffAt.comp x (hr i).2,?_⟩
+  refine ⟨fun i => (hr i).1,fun i => C.ker.subtypeL.contDiff.contDiffAt.comp x (hr i).2,?_⟩
   intro hx₂
   have hnull : finrank ℝ (A x).ker = finrank ℝ B.ker := by
     change finrank ℝ (mixedStressRieszPencil j C (ξ x)).ker = finrank ℝ (mixedStressRieszPencil j C (ξ x₀)).ker
@@ -182,13 +182,13 @@ private theorem smooth_recenteredPhysicalTable (A : P → Fin 2 → Matrix ι (F
       simpa only [Z,openedRightTable,physicalRightColumns,Fintype.linearCombination_apply_single,one_smul] using
         (Complex.re_add_im (columnsOfRealImag (A y 0) (A y 1) i j)).symm
     rw [he]
-    exact (Complex.ofRealCLM.contDiffAt.comp x h0).add ((Complex.ofRealCLM.contDiffAt.comp x h1).mul contDiffAt_const)
+    exact (Complex.ofRealCLM.contDiff.contDiffAt.comp x h0).add ((Complex.ofRealCLM.contDiff.contDiffAt.comp x h1).mul contDiffAt_const)
   have hG (i j) : ContDiffAt ℝ ∞ (fun y => rightChartColumns (Z y) g i j) x :=
-    (hZ i j).add (contDiffAt_const.mul (Complex.conjCLE.contDiffAt.comp x (hZ i j)))
+    (hZ i j).add (contDiffAt_const.mul (Complex.conjCLE.contDiff.contDiffAt.comp x (hZ i j)))
   simp only [recenteredPhysicalTable,Fintype.linearCombination_apply_single,one_smul]
   fin_cases ν <;> apply contDiffAt_pi.mpr <;> intro i <;> apply contDiffAt_pi.mpr <;> intro j
-  · exact Complex.reCLM.contDiffAt.comp x (hG i j)
-  · exact Complex.imCLM.contDiffAt.comp x (hG i j)
+  · exact Complex.reCLM.contDiff.contDiffAt.comp x (hG i j)
+  · exact Complex.imCLM.contDiff.contDiffAt.comp x (hG i j)
 
 /-- The ambient ordinary neighborhood of an elected hit has a smooth
 simple-root graph and an interpolating positive Hessian anchored at the

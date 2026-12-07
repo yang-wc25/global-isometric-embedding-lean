@@ -86,45 +86,45 @@ end Projective
 
 section RowPivots
 
-variable {A E F : Type*}
-    [NormedAddCommGroup A] [NormedSpace ℂ A] [FiniteDimensional ℂ A]
-    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+variable {𝕂 : Type*} [RCLike 𝕂] {A E F : Type*}
+    [NormedAddCommGroup A] [NormedSpace 𝕂 A] [FiniteDimensional 𝕂 A]
+    [NormedAddCommGroup E] [NormedSpace 𝕂 E] [FiniteDimensional 𝕂 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕂 F] [FiniteDimensional 𝕂 F]
 
 /-- A smooth parametrization of all solutions, with the exact number of
 free row variables. The rank hypothesis is only at the center. -/
 theorem exists_affine_row_pivot_chart
-    (D : A → E →L[ℂ] F) (hD : ContDiff ℂ ∞ D) (c : A → F) (hc : ContDiff ℂ ∞ c)
+    (D : A → E →L[𝕂] F) (hD : ContDiff 𝕂 ∞ D) (c : A → F) (hc : ContDiff 𝕂 ∞ c)
     (a₀ : A) (hr : Function.Surjective (D a₀)) :
     ∃ (U : Set A) (lift : A × (D a₀).ker → E),
-      IsOpen U ∧ a₀ ∈ U ∧ ContDiffOn ℂ ∞ lift (U ×ˢ univ) ∧
+      IsOpen U ∧ a₀ ∈ U ∧ ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) ∧
       (∀ a ∈ U, ∀ k, D a (lift (a,k)) + c a = 0) ∧
       (∀ a ∈ U, ∀ v, D a v + c a = 0 → ∃ k, lift (a,k) = v) ∧
-      finrank ℂ (D a₀).ker + finrank ℂ F = finrank ℂ E := by
+      finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
   obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective hr
   let T := fun a => (D a).comp S
-  have hT : ContDiff ℂ ∞ T := hD.clm_comp contDiff_const
+  have hT : ContDiff 𝕂 ∞ T := hD.clm_comp contDiff_const
   let U := {a | (T a).IsInvertible}
   have hU : IsOpen U := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage hT.continuous
   have h₀ : a₀ ∈ U := by
     change ((D a₀).comp S).IsInvertible
     rw [hS]
-    exact ⟨ContinuousLinearEquiv.refl ℂ _,rfl⟩
+    exact ⟨ContinuousLinearEquiv.refl 𝕂 _,rfl⟩
   let kproj (v : E) : (D a₀).ker := ⟨v - S (D a₀ v),by
     change D a₀ (v - S (D a₀ v)) = 0
     rw [map_sub,show D a₀ (S (D a₀ v)) = D a₀ v from DFunLike.congr_fun hS _,sub_self]⟩
   let lift (z : A × (D a₀).ker) := (z.2 : E) + S ((T z.1).inverse (-c z.1 - D z.1 z.2))
-  have hlift : ContDiffOn ℂ ∞ lift (U ×ˢ univ) := by
+  have hlift : ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) := by
     intro z hz
     apply ContDiffAt.contDiffWithinAt
     have hu : (T z.1).IsInvertible := hz.1
     have hinv := hu.contDiffAt_map_inverse.comp z (hT.comp contDiff_fst).contDiffAt
-    have hk : ContDiff ℂ ∞ (fun w : A × (D a₀).ker => (w.2 : E)) :=
+    have hk : ContDiff 𝕂 ∞ (fun w : A × (D a₀).ker => (w.2 : E)) :=
       (D a₀).ker.subtypeL.contDiff.comp contDiff_snd
-    exact hk.contDiffAt.add (S.contDiffAt.comp z (hinv.clm_apply
+    exact hk.contDiffAt.add (S.contDiff.contDiffAt.comp z (hinv.clm_apply
       ((hc.comp contDiff_fst).contDiffAt.neg.sub
         (((hD.comp contDiff_fst).clm_apply hk).contDiffAt))))
-  have hd : finrank ℂ (D a₀).ker + finrank ℂ F = finrank ℂ E := by
+  have hd : finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
     have h := (D a₀).toLinearMap.finrank_range_add_finrank_ker
     rw [LinearMap.range_eq_top.mpr hr,finrank_top] at h
     omega

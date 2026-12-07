@@ -71,6 +71,10 @@ variable {X E : Type*}
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 
+local instance (S : Submodule ℝ (Module.Dual ℝ E)) :
+    AddCommGroup (earlierHeld W C S) :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
 abbrev EarlierHeldCoordinates (S : Submodule ℝ (Module.Dual ℝ E)) :=
   EuclideanSpace ℝ (Fin (finrank ℝ (earlierHeld W C S)))
 
@@ -127,6 +131,7 @@ theorem exists_independent_radical_vector (S : Submodule ℝ (Module.Dual ℝ E)
   refine ⟨⟨b,hb⟩,(LinearIndependent.pair_iff' hu).mpr ?_⟩
   intro a ha
   apply hnot
+  change a • u = b at ha
   rw [← ha]
   exact smul_mem _ a (subset_span (Set.mem_singleton u))
 
@@ -146,7 +151,7 @@ theorem exists_smooth_earlier_radical_section
   let k : B.ker := ⟨b₀,by rw [earlierCoordinatePencil_ker]; exact b₀.property⟩
   obtain ⟨hbase,hsm,hker⟩ := kernelGraph_continues_on_equal_rank B k
   let b : P → X := fun y => rankQKernelGraph B (A (u y)) k
-  have hA : ContDiffAt ℝ ∞ (fun y => A (u y)) x := A.contDiffAt.comp x hu
+  have hA : ContDiffAt ℝ ∞ (fun y => A (u y)) x := A.contDiff.contDiffAt.comp x hu
   refine ⟨b,hbase,hsm.comp x hA,?_⟩
   filter_upwards [hA.continuousAt.tendsto.eventually hker,hrank] with y hy hr
   rw [← earlierCoordinatePencil_ker]
@@ -173,8 +178,12 @@ theorem exists_smooth_independent_radical_section
     fin_cases i
     · exact hu.continuousAt
     · exact hsm.continuousAt
+  have hb' : ![u x,b x] ∈ {f : Fin 2 → X | LinearIndependent ℝ f} := by
+    change LinearIndependent ℝ ![u x,b x]
+    rw [hb]
+    exact hb₀
   have hind : ∀ᶠ y in 𝓝 x, LinearIndependent ℝ ![u y,b y] :=
-    hpair.eventually (isOpen_setOfPred_linearIndependent.mem_nhds (by simpa only [hb] using hb₀))
+    hpair.eventually (isOpen_setOfPred_linearIndependent.mem_nhds hb')
   exact ⟨b,hsm,hker,hind⟩
 
 /-- The manuscript's dimension bound for the weak-failure locus on a

@@ -83,7 +83,7 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
   have hcor := (rankQSchurKernelEquiv B A hpi).finrank_eq.symm
   change rankQSchur B A = 0 at hzero
   rw [hzero] at hcor
-  exact ⟨R.contDiffAt.comp y hy,hfy.comp y (contDiffAt_id.prodMk (R.contDiffAt.comp y hy)),
+  exact ⟨R.contDiff.contDiffAt.comp y hy,hfy.comp y (contDiffAt_id.prodMk (R.contDiff.contDiffAt.comp y hy)),
     hpi,hzero,by simpa using hcor⟩
 
 variable {S N : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -164,8 +164,8 @@ theorem shapeTrivializedPencil_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C�
   let E := (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
   let L := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip
   have hG := (schur_graphs_smooth_at_pivot C₀ C hp).1.comp (C,ξ) contDiffAt_fst
-  exact contDiffAt_const.clm_comp ((L.contDiffAt.comp (C,ξ) hG).clm_comp
-    ((ambientMixedAngularPencil j).contDiffAt.comp (C,ξ) contDiffAt_snd))
+  exact contDiffAt_const.clm_comp ((L.contDiff.contDiffAt.comp (C,ξ) hG).clm_comp
+    ((ambientMixedAngularPencil j).contDiff.contDiffAt.comp (C,ξ) contDiffAt_snd))
 
 
 /-- Continue the actual signed ordinary point and its nominated left and
@@ -206,7 +206,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
   have hF : ∀ᶠ z in 𝓝 (C₀,(0:P)), ContDiffAt ℝ ∞ F z := by
     filter_upwards [continuous_fst.continuousAt.tendsto.eventually hshape] with z hz
     exact (shapeTrivializedPencil_smooth j C₀ z.1 hz (angle z.2)).comp z
-      (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiffAt.comp z contDiffAt_snd)))
+      (contDiffAt_fst.prodMk (contDiffAt_const.add (D.contDiff.contDiffAt.comp z contDiffAt_snd)))
   have hbase (v : P) : F (C₀,v) = B + L v := by
     rw [show F (C₀,v) = mixedStressRieszPencil j C₀ (angle v) from shapeTrivializedPencil_self _ _ _]
     exact map_add _ _ _
@@ -219,7 +219,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
   let τ := fun C => rankQKernelGraph C₀ C σ
   have hA₀ : A C₀ = B := by simp [A,hp₀,hbase]
   have hξ₀ : ξ C₀ = ξ₀ := by simp [ξ,angle,hp₀]
-  have hθ : ContDiffAt ℝ ∞ ξ C₀ := contDiffAt_const.add (D.contDiffAt.comp C₀ hp.self_of_nhds.1)
+  have hθ : ContDiffAt ℝ ∞ ξ C₀ := contDiffAt_const.add (D.contDiff.contDiffAt.comp C₀ hp.self_of_nhds.1)
   have hτ : ContDiffAt ℝ ∞ τ C₀ := (schur_graphs_smooth_at_pivot C₀ C₀ hi).1.clm_apply contDiffAt_const
   have hread : ContinuousAt (fun C => s * mixedStressCovector j (ξ C) (ξ C) (τ C)) C₀ :=
     continuousAt_const.mul ((((ambientMixedAngularPencil j).continuous.continuousAt.comp hθ.continuousAt).clm_apply
@@ -240,7 +240,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
     (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
       contDiffAt_const contDiffAt_const hBi).2
   have him := shape_kernel_graph_range C₀ C hC hpi
-  refine ⟨hend,contDiffAt_const.add (D.contDiffAt.comp C hpc),fun i =>
+  refine ⟨hend,contDiffAt_const.add (D.contDiff.contDiffAt.comp C hpc),fun i =>
     (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
       contDiffAt_const contDiffAt_const hBi).1,
     fun i => (schur_graphs_smooth_at_pivot C₀ C hpi).1.clm_apply (hq i),

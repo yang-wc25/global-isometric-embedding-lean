@@ -173,15 +173,26 @@ def rightGapLarge (x : projectiveCut A k) : (V →L[ℝ] E) →L[ℝ] (V →L[�
 def leftGapLarge (x : projectiveCut A k) : F →L[ℝ] F :=
   1 - leftGapSmall A k x
 
+section LargeContinuity
+
+set_option maxHeartbeats 800000
+
 include hE in
 theorem continuous_rightGapLarge : Continuous (rightGapLarge A k) := by
-  let t : projectiveCut A k → ProjectiveTestPlane V := Subtype.val
-  let p : projectiveCut A k → (E →L[ℝ] E) := fun x => projectiveSmallProjector A k x.val
-  have ht : Continuous t := continuous_subtype_val
-  have hp : Continuous p := (continuousOn_projectiveSmallProjector A hE k).domRestrict
-  have hq : Continuous (fun x : projectiveCut A k => (1 : E →L[ℝ] E) - p x) :=
+  let pair (x : projectiveCut A k) : ProjectiveTestPlane V × (E →L[ℝ] E) :=
+    (x.val,(1 : E →L[ℝ] E) - projectiveSmallProjector A k x.val)
+  have hp : Continuous (fun x : projectiveCut A k => projectiveSmallProjector A k x.val) :=
+    (continuousOn_projectiveSmallProjector A hE k).domRestrict
+  have hq : Continuous (fun x : projectiveCut A k => (1 : E →L[ℝ] E) - projectiveSmallProjector A k x.val) :=
     continuous_const.sub hp
-  exact (continuous_projectiveTensorProjector (V := V) (E := E)).comp (ht.prodMk hq)
+  have hpair : Continuous pair := continuous_subtype_val.prodMk hq
+  let f (z : ProjectiveTestPlane V × (E →L[ℝ] E)) :=
+    projectiveTensorProjector (V := V) (E := E) z.2 z.1
+  have hf : Continuous f := continuous_projectiveTensorProjector (V := V) (E := E)
+  change Continuous (f ∘ pair)
+  exact hf.comp (f := pair) hpair
+
+end LargeContinuity
 
 private theorem one_sub_idem {R : Type*} [Ring R] {p : R} (hp : p * p = p) :
     (1 - p) * (1 - p) = 1 - p := by simp [sub_mul, mul_sub, hp]

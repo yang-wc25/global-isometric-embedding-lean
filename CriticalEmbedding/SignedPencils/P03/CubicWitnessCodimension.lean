@@ -48,6 +48,7 @@ theorem finrank_le_frozenCubicRows_add [FiniteDimensional K X]
     (X₀ : Submodule K W) (u : X) (b : Fin 2 → X) :
     finrank K (X₀ ⊓ (W.subtype.flip u).ker) ≤
       finrank K (frozenCubicRows W P X₀ u b) + 2 * finrank K P := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup K
   let H := X₀ ⊓ (W.subtype.flip u).ker
   let F := freezeCubicRows W P b
   have hsup := (H ⊔ F.ker).finrank_le
@@ -270,6 +271,7 @@ theorem cubicWitnessVariation_rank (β : J → P) (mask : J → K) (V : Submodul
     obtain ⟨v,hv⟩ := cubicWitnessVariation_onto_selected W P β mask V w pick hind
       (fun i => hw (pick i) (hp i)) y
     exact ⟨⟨M v,⟨v,rfl⟩⟩,hv⟩
+  letI : AddCommGroup M.range := Module.addCommMonoidToAddCommGroup K
   have hdim := readings.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hread,finrank_top] at hdim
   have hle : finrank K (D → K) ≤ finrank K M.range := by omega
@@ -308,6 +310,7 @@ theorem fixed_cubic_witness_codimension {η : Type*}
     (Finset.mem_filter.mp (hST hj)).2
   have hs := herase S hS fun j hj => (hgood j hj).1
   have hrank := cubicWitnessVariation_rank W P β mask V w S (fun j hj => (hgood j hj).2) hs
+  letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup K
   have hnull := M.finrank_range_add_finrank_ker
   change finrank K V ≤ finrank K M.range at hrank
   refine ⟨?_,cubicWitnessReadout_add_frozen W P β mask X₀ u b Λ Q⟩

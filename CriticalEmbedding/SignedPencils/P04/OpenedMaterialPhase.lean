@@ -114,7 +114,7 @@ theorem exists_signed_opened_material_frames (j : S ≃ₗ[ℝ] SymmetricSquare 
       simpa [e] using materialStressCoordinates_as_row B.rangeᗮ target (c₀+t • c₁)
   · filter_upwards [hnear,hsg] with z hz hpos
     obtain ⟨hψz,hr,hleft,_,hrker,hlker,hcorank⟩ := hz
-    refine ⟨contDiffAt_const.add (D.contDiffAt.comp z hψz),hr,fun i =>
+    refine ⟨contDiffAt_const.add (D.contDiff.contDiffAt.comp z hψz),hr,fun i =>
       (InnerProductSpace.toDual ℝ C.ker).toContinuousLinearEquiv.contDiffAt.comp z (hleft i),hpos,?_,?_,?_⟩
     · intro ν
       change r z ν ∈ (mixedStressPencil j C (ξ z)).ker

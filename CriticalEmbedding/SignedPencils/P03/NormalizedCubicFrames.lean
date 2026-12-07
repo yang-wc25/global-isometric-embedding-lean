@@ -95,7 +95,7 @@ variable {X E N G J κ : Type*} [AddCommGroup X] [Module ℝ X]
 private theorem cubicColumn_reframe
     (V : Submodule ℝ X) (b : Fin 2 → V) (Q : κ → LinearMap.BilinForm ℝ X) (β : X)
     (A : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ)) :
-    markedCubicColumn Q (fun i => (reframe b A i : X)) β =
+    markedCubicColumn Q (fun i => V.subtype (reframe b A i)) β =
       reframeLinear A (markedCubicColumn Q (fun i => (b i : X)) β) := by
   let L : V →ₗ[ℝ] Matrix κ κ ℝ :=
     LinearMap.pi fun c => LinearMap.pi fun a => (Q a β β) • ((Q c β).comp V.subtype)
@@ -144,7 +144,7 @@ theorem exists_normalized_cubic_frames
     let F : (Fin 2 → Matrix κ κ ℝ) →ₗ[ℝ] (Fin 2 → Matrix κ κ ℝ) := reframeLinear (A g)
     let old (j : J) := mask j • markedCubicColumn (Q g) (fun ν => (b g ν : X)) (β j)
     have hcol (j : J) : mask j • markedCubicColumn (Q g)
-        (fun ν => (reframe (b g) (A g) ν : X)) (β j) = F (old j) := by
+        (fun ν => (SignedPencilScratch.rightAt W C (u g)).subtype (reframe (b g) (A g) ν)) (β j) = F (old j) := by
       rw [cubicColumn_reframe]
       exact (map_smul F (mask j) _).symm
     simp_rw [hcol]

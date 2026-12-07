@@ -67,8 +67,8 @@ theorem pulledAngularFamily_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C
   let M := (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip
   let T := ContinuousLinearMap.compL ℝ (StrongDual ℝ V) (StrongDual ℝ S) C₀.ker
   have hg := (schur_graphs_smooth_at_pivot C₀ C hp).1
-  have h := (contDiffAt_const (c := sharp)).clm_comp (M.contDiffAt.comp C hg)
-  exact (T.contDiffAt.comp C h).clm_comp contDiffAt_const
+  have h := (contDiffAt_const (c := sharp)).clm_comp (M.contDiff.contDiffAt.comp C hg)
+  exact (T.contDiff.contDiffAt.comp C h).clm_comp contDiffAt_const
 
 /-- Each true pencil is related to the pulled pencil by the same
 invertible Riesz pullback for *every* angle at this shape. -/

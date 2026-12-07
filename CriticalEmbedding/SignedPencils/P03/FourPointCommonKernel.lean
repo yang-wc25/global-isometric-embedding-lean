@@ -20,23 +20,32 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Module Submodule Set SignedPencilScratch Topology
 
+variable {𝕂 : Type} [RCLike 𝕂]
+
+abbrev FourPointCoordinates (𝕂 : Type) [RCLike 𝕂] (H : Type*) [AddCommGroup H] [Module 𝕂 H] :=
+  Fin (finrank 𝕂 H) → 𝕂
+
+def fourPointCoordinates (𝕂 : Type) [RCLike 𝕂] (H : Type*) [AddCommGroup H] [Module 𝕂 H]
+    [FiniteDimensional 𝕂 H] : H ≃ₗ[𝕂] FourPointCoordinates 𝕂 H :=
+  (finBasis 𝕂 H).equivFun
+
 section FourAnnihilator
 
-variable {X E : Type*} [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
-    [AddCommGroup E] [Module ℂ E] {r : ℕ}
-    (W : Submodule ℂ (LinearMap.BilinForm ℂ X)) (C : W →ₗ[ℂ] E)
-    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) ℂ (rightAt W C (u i)))
+variable {X E : Type*} [AddCommGroup X] [Module 𝕂 X] [FiniteDimensional 𝕂 X]
+    [AddCommGroup E] [Module 𝕂 E] {r : ℕ}
+    (W : Submodule 𝕂 (LinearMap.BilinForm 𝕂 X)) (C : W →ₗ[𝕂] E)
+    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) 𝕂 (rightAt W C (u i)))
 
 abbrev FourCubicIndex (r : ℕ) := Fin 4 × Fin r
 
-def fourRightReadings : W →ₗ[ℂ] (FourCubicIndex r → ℂ) :=
+def fourRightReadings : W →ₗ[𝕂] (FourCubicIndex r → 𝕂) :=
   LinearMap.pi fun i => (W.subtype.flip (u i.1)).flip (R i.1 i.2 : X)
 
-def fourRightAnnihilator : Submodule ℂ W := (fourRightReadings W C u R).ker
+def fourRightAnnihilator : Submodule 𝕂 W := (fourRightReadings W C u R).ker
 
 theorem mem_fourRightAnnihilator (w : W) :
     w ∈ fourRightAnnihilator W C u R ↔
-      ∀ i t, (w : LinearMap.BilinForm ℂ X) (u i) (R i t) = 0 := by
+      ∀ i t, (w : LinearMap.BilinForm 𝕂 X) (u i) (R i t) = 0 := by
   constructor
   · intro h i t
     exact congrFun h (i,t)
@@ -50,23 +59,24 @@ theorem fourRightAnnihilator_contains_kernel : C.ker ≤ fourRightAnnihilator W 
   exact DFunLike.congr_fun (R i t).property (⟨w,hw⟩ : C.ker)
 
 theorem fourRightAnnihilator_finrank
-    (hi : LinearIndependent ℂ (fun i : FourCubicIndex r =>
+    (hi : LinearIndependent 𝕂 (fun i : FourCubicIndex r =>
       (W.subtype.flip (u i.1)).flip (R i.1 i.2 : X))) :
-    finrank ℂ (fourRightAnnihilator W C u R) + 4*r = finrank ℂ W := by
+    finrank 𝕂 (fourRightAnnihilator W C u R) + 4*r = finrank 𝕂 W := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup 𝕂
   let F := fourRightReadings W C u R
   let α := fun i : FourCubicIndex r => (W.subtype.flip (u i.1)).flip (R i.1 i.2 : X)
-  have hf : LinearIndependent ℂ (fun i w => α i w) :=
-    hi.map' (LinearMap.ltoFun ℂ W ℂ ℂ) (LinearMap.ker_eq_bot.mpr DFunLike.coe_injective)
+  have hf : LinearIndependent 𝕂 (fun i w => α i w) :=
+    hi.map' (LinearMap.ltoFun 𝕂 W 𝕂 𝕂) (LinearMap.ker_eq_bot.mpr DFunLike.coe_injective)
   have h := span_flip_eq_top_iff_linearIndependent.mpr hf
-  change span ℂ (F.range : Set (FourCubicIndex r → ℂ)) = ⊤ at h
+  change span 𝕂 (F.range : Set (FourCubicIndex r → 𝕂)) = ⊤ at h
   have hfull : F.range = ⊤ := by simpa only [Submodule.span_eq] using h
   have hnull := F.finrank_range_add_finrank_ker
   rw [hfull,finrank_top] at hnull
-  have hdim : finrank ℂ (FourCubicIndex r → ℂ) = 4*r := by simp [FourCubicIndex]
-  change finrank ℂ F.ker + 4*r = _
+  have hdim : finrank 𝕂 (FourCubicIndex r → 𝕂) = 4*r := by simp [FourCubicIndex]
+  change finrank 𝕂 F.ker + 4*r = _
   omega
 
-private def otherPointReadings (i : Fin 4) : W →ₗ[ℂ] (({k : Fin 4 // k ≠ i} × Fin r) → ℂ) :=
+private def otherPointReadings (i : Fin 4) : W →ₗ[𝕂] (({k : Fin 4 // k ≠ i} × Fin r) → 𝕂) :=
   LinearMap.pi fun k => (W.subtype.flip (u k.1.val)).flip (R k.1.val k.2 : X)
 
 private theorem fourRightAnnihilator_inf_ker (i : Fin 4) :
@@ -86,15 +96,16 @@ private theorem fourRightAnnihilator_inf_ker (i : Fin 4) :
 
 /-- The own direction costs no further right constraints on its left
 radical. The other three directions cost at most 3r in total. -/
-theorem fourPoint_frozen_dimension (P : Submodule ℂ X) (i : Fin 4) (b : Fin 2 → X) :
-    finrank ℂ W ≤ finrank ℂ X + 3*r + 2*finrank ℂ P +
-      finrank ℂ (frozenCubicRows W P (fourRightAnnihilator W C u R) (u i) b) := by
+theorem fourPoint_frozen_dimension (P : Submodule 𝕂 X) (i : Fin 4) (b : Fin 2 → X) :
+    finrank 𝕂 W ≤ finrank 𝕂 X + 3*r + 2*finrank 𝕂 P +
+      finrank 𝕂 (frozenCubicRows W P (fourRightAnnihilator W C u R) (u i) b) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup 𝕂
   let F := otherPointReadings W C u R i
   let L := W.subtype.flip (u i)
   have hcard : Fintype.card {k : Fin 4 // k ≠ i} = 3 := by fin_cases i <;> decide
-  have hF : finrank ℂ F.range ≤ 3*r := by
+  have hF : finrank 𝕂 F.range ≤ 3*r := by
     simpa only [Module.finrank_pi,Fintype.card_prod,Fintype.card_fin,hcard] using F.range.finrank_le
-  have hL : finrank ℂ L.range ≤ finrank ℂ X := by
+  have hL : finrank 𝕂 L.range ≤ finrank 𝕂 X := by
     simpa only [Subspace.dual_finrank_eq] using L.range.finrank_le
   have hkerF := F.finrank_range_add_finrank_ker
   have hkerL := L.finrank_range_add_finrank_ker
@@ -102,71 +113,71 @@ theorem fourPoint_frozen_dimension (P : Submodule ℂ X) (i : Fin 4) (b : Fin 2 
   have hinf := Submodule.finrank_sup_add_finrank_inf_eq F.ker L.ker
   have hc := finrank_le_frozenCubicRows_add W P (fourRightAnnihilator W C u R) (u i) b
   rw [fourRightAnnihilator_inf_ker] at hc
-  change finrank ℂ (F.ker ⊓ L.ker) ≤ _ at hc
+  change finrank 𝕂 (F.ker ⊓ L.ker) ≤ _ at hc
   omega
 
 end FourAnnihilator
 
 section KernelSplitting
 
-variable {I K V : Type*} [Fintype I] [AddCommGroup K] [Module ℂ K]
-    [AddCommGroup V] [Module ℂ V]
+variable {I K V : Type*} [Fintype I] [AddCommGroup K] [Module 𝕂 K]
+    [AddCommGroup V] [Module 𝕂 V]
 
 /-- Coordinates of the distinguished rows together with the unused
 completion space. The coordinate left inverse exists by their joint
 independence in the *one* original kernel. -/
-structure MarkedKernelCoordinates (q : I → K) where
-  read : K →ₗ[ℂ] (I → ℂ)
-  read_synthesis : read.comp (Fintype.linearCombination ℂ q) = LinearMap.id
+structure MarkedKernelCoordinates (q : I → K) (𝕂 : Type := ℂ) [RCLike 𝕂] [Module 𝕂 K] where
+  read : K →ₗ[𝕂] (I → 𝕂)
+  read_synthesis : read.comp (Fintype.linearCombination 𝕂 q) = LinearMap.id
 
-def markedKernelCoordinates (q : I → K) (hi : LinearIndependent ℂ q) : MarkedKernelCoordinates q :=
-  let H := (Fintype.linearCombination ℂ q).exists_leftInverse_of_injective
+def markedKernelCoordinates (q : I → K) (hi : LinearIndependent 𝕂 q) : MarkedKernelCoordinates q 𝕂 :=
+  let H := (Fintype.linearCombination 𝕂 q).exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr (linearIndependent_iff_injective_fintypeLinearCombination.mp hi))
   ⟨Classical.choose H,Classical.choose_spec H⟩
 
 namespace MarkedKernelCoordinates
 
-variable {q : I → K} (a : MarkedKernelCoordinates q)
+variable {q : I → K} (a : MarkedKernelCoordinates q 𝕂)
 
 @[simp] theorem read_mark [DecidableEq I] (i : I) : a.read (q i) = Pi.single i 1 := by
   have h := DFunLike.congr_fun a.read_synthesis (Pi.single i 1)
   simpa only [LinearMap.comp_apply,Fintype.linearCombination_apply_single,one_smul,LinearMap.id_apply] using h
 
-def freePart : K →ₗ[ℂ] a.read.ker :=
-  (LinearMap.id - (Fintype.linearCombination ℂ q).comp a.read).codRestrict _ (fun x => by
-    change a.read (x-Fintype.linearCombination ℂ q (a.read x)) = 0
-    rw [map_sub,show a.read (Fintype.linearCombination ℂ q (a.read x)) = a.read x from
+def freePart : K →ₗ[𝕂] a.read.ker :=
+  (LinearMap.id - (Fintype.linearCombination 𝕂 q).comp a.read).codRestrict _ (fun x => by
+    change a.read (x-Fintype.linearCombination 𝕂 q (a.read x)) = 0
+    rw [map_sub,show a.read (Fintype.linearCombination 𝕂 q (a.read x)) = a.read x from
       DFunLike.congr_fun a.read_synthesis _,sub_self])
 
 @[simp] theorem freePart_mark (i : I) : a.freePart (q i) = 0 := by
   classical
   apply Subtype.ext
-  change q i - Fintype.linearCombination ℂ q (a.read (q i)) = 0
+  change q i - Fintype.linearCombination 𝕂 q (a.read (q i)) = 0
   simp
 
 @[simp] theorem freePart_free (t : a.read.ker) : a.freePart (t : K) = t := by
   apply Subtype.ext
-  change (t : K) - Fintype.linearCombination ℂ q (a.read t) = t
+  change (t : K) - Fintype.linearCombination 𝕂 q (a.read t) = t
   rw [t.property,map_zero,sub_zero]
 
-theorem finrank_free [FiniteDimensional ℂ K] :
-    finrank ℂ a.read.ker + Fintype.card I = finrank ℂ K := by
-  have honto : Function.Surjective a.read := fun v => ⟨Fintype.linearCombination ℂ q v,
+theorem finrank_free [FiniteDimensional 𝕂 K] :
+    finrank 𝕂 a.read.ker + Fintype.card I = finrank 𝕂 K := by
+  have honto : Function.Surjective a.read := fun v => ⟨Fintype.linearCombination 𝕂 q v,
     DFunLike.congr_fun a.read_synthesis v⟩
   have h := a.read.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr honto,finrank_top,Module.finrank_pi] at h
   omega
 
 /-- Extend all marked displacements and one completion map at the same time. -/
-def displacement (v : I → V) (G : a.read.ker →ₗ[ℂ] V) : K →ₗ[ℂ] V :=
-  (Fintype.linearCombination ℂ v).comp a.read + G.comp a.freePart
+def displacement (v : I → V) (G : a.read.ker →ₗ[𝕂] V) : K →ₗ[𝕂] V :=
+  (Fintype.linearCombination 𝕂 v).comp a.read + G.comp a.freePart
 
-@[simp] theorem displacement_mark (v : I → V) (G : a.read.ker →ₗ[ℂ] V) (i : I) :
+@[simp] theorem displacement_mark (v : I → V) (G : a.read.ker →ₗ[𝕂] V) (i : I) :
     a.displacement v G (q i) = v i := by
   classical
   simp [displacement]
 
-@[simp] theorem displacement_free (v : I → V) (G : a.read.ker →ₗ[ℂ] V) (t : a.read.ker) :
+@[simp] theorem displacement_free (v : I → V) (G : a.read.ker →ₗ[𝕂] V) (t : a.read.ker) :
     a.displacement v G (t : K) = G t := by simp [displacement,t.property]
 
 end MarkedKernelCoordinates
@@ -174,22 +185,22 @@ end KernelSplitting
 
 section Motion
 
-variable {V E Θ I Y : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    [AddCommGroup E] [Module ℂ E] [AddCommGroup Θ] [Module ℂ Θ] [FiniteDimensional ℂ Θ]
-    [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ Y] [Fintype I]
+variable {V E Θ I Y : Type*} [AddCommGroup V] [Module 𝕂 V] [FiniteDimensional 𝕂 V]
+    [AddCommGroup E] [Module 𝕂 E] [AddCommGroup Θ] [Module 𝕂 Θ] [FiniteDimensional 𝕂 Θ]
+    [AddCommGroup Y] [Module 𝕂 Y] [FiniteDimensional 𝕂 Y] [Fintype I]
 
 /-- Independence is retained in an open parameter neighborhood when the
 same finite-dimensional parameter changes every one of the vectors. -/
-private theorem joint_linear_variations_open (x : I → Y) (T : I → Θ →ₗ[ℂ] Y)
-    (hx : LinearIndependent ℂ x) :
-    ∃ O : Set (RowCoordinates Θ), IsOpen O ∧ 0 ∈ O ∧
-      ∀ t, rowCoordinates Θ t ∈ O → LinearIndependent ℂ (fun i => x i + T i t) := by
-  let e := rowCoordinates Y
-  let h := rowCoordinates Θ
+private theorem joint_linear_variations_open (x : I → Y) (T : I → Θ →ₗ[𝕂] Y)
+    (hx : LinearIndependent 𝕂 x) :
+    ∃ O : Set (FourPointCoordinates 𝕂 Θ), IsOpen O ∧ 0 ∈ O ∧
+      ∀ t, fourPointCoordinates 𝕂 Θ t ∈ O → LinearIndependent 𝕂 (fun i => x i + T i t) := by
+  let e := fourPointCoordinates 𝕂 Y
+  let h := fourPointCoordinates 𝕂 Θ
   let F (i : I) := ((e.toLinearMap.comp (T i)).comp h.symm.toLinearMap).toContinuousLinearMap
-  let f := fun t : RowCoordinates Θ => fun i => e (x i) + F i t
+  let f := fun t : FourPointCoordinates 𝕂 Θ => fun i => e (x i) + F i t
   have hcont : Continuous f := continuous_pi fun i => continuous_const.add (F i).continuous
-  let O := {t | LinearIndependent ℂ (f t)}
+  let O := {t | LinearIndependent 𝕂 (f t)}
   have ho : IsOpen O := isOpen_setOfPred_linearIndependent.preimage hcont
   have h₀ : 0 ∈ O := by
     have he := hx.map' e.toLinearMap (LinearMap.ker_eq_bot.mpr e.injective)
@@ -203,30 +214,30 @@ private theorem joint_linear_variations_open (x : I → Y) (T : I → Θ →ₗ[
     rw [h.symm_apply_apply,map_add]
   exact hft ▸ ht
 
-def commonKernelRetract (C : V →ₗ[ℂ] E) : V →ₗ[ℂ] C.ker :=
+def commonKernelRetract (C : V →ₗ[𝕂] E) : V →ₗ[𝕂] C.ker :=
   C.ker.projectionOnto (Classical.choose C.ker.exists_isCompl) (Classical.choose_spec C.ker.exists_isCompl)
 
-@[simp] theorem commonKernelRetract_kernel (C : V →ₗ[ℂ] E) (k : C.ker) :
+@[simp] theorem commonKernelRetract_kernel (C : V →ₗ[𝕂] E) (k : C.ker) :
     commonKernelRetract C (k : V) = k := C.ker.projectionOnto_apply_left _ k
 
-def commonKernelMotion (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[ℂ] V) : V →ₗ[ℂ] V :=
+def commonKernelMotion (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[𝕂] V) : V →ₗ[𝕂] V :=
   LinearMap.id + D.comp (commonKernelRetract C)
 
-@[simp] theorem commonKernelMotion_on_kernel (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[ℂ] V) (k : C.ker) :
+@[simp] theorem commonKernelMotion_on_kernel (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[𝕂] V) (k : C.ker) :
     commonKernelMotion C D (k : V) = (k : V) + D k := by simp [commonKernelMotion]
 
 /-- The one ambient motion for all marked rows is invertible on a single
 open parameter neighborhood. -/
-theorem commonKernelMotion_open (C : V →ₗ[ℂ] E) (D : Θ →ₗ[ℂ] C.ker →ₗ[ℂ] V) :
-    ∃ O : Set (RowCoordinates Θ), IsOpen O ∧ 0 ∈ O ∧
-      ∀ t, rowCoordinates Θ t ∈ O → Function.Bijective (commonKernelMotion C (D t)) := by
-  let b := finBasis ℂ V
+theorem commonKernelMotion_open (C : V →ₗ[𝕂] E) (D : Θ →ₗ[𝕂] C.ker →ₗ[𝕂] V) :
+    ∃ O : Set (FourPointCoordinates 𝕂 Θ), IsOpen O ∧ 0 ∈ O ∧
+      ∀ t, fourPointCoordinates 𝕂 Θ t ∈ O → Function.Bijective (commonKernelMotion C (D t)) := by
+  let b := finBasis 𝕂 V
   obtain ⟨O,ho,h₀,h⟩ := joint_linear_variations_open (fun i => b i)
     (fun i => D.flip (commonKernelRetract C (b i))) b.linearIndependent
   refine ⟨O,ho,h₀,?_⟩
   intro t ht
   let A := commonKernelMotion C (D t)
-  have hi : LinearIndependent ℂ (fun i => A (b i)) := h t ht
+  have hi : LinearIndependent 𝕂 (fun i => A (b i)) := h t ht
   have hspan := hi.span_eq_top_of_card_eq_finrank' (Module.finrank_eq_card_basis b).symm
   have hsur : Function.Surjective A := by
     apply LinearMap.range_eq_top.mp
@@ -237,16 +248,16 @@ theorem commonKernelMotion_open (C : V →ₗ[ℂ] E) (D : Θ →ₗ[ℂ] C.ker 
 
 /-- The measurement is obtained by transporting the original map under
 the common ambient automorphism. Its kernel is exactly the graph image. -/
-def movedKernelMeasurement (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[ℂ] V)
-    (h : Function.Bijective (commonKernelMotion C D)) : V →ₗ[ℂ] E :=
+def movedKernelMeasurement (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[𝕂] V)
+    (h : Function.Bijective (commonKernelMotion C D)) : V →ₗ[𝕂] E :=
   C.comp (LinearEquiv.ofBijective (commonKernelMotion C D) h).symm.toLinearMap
 
-theorem movedKernelMeasurement_surjective (C : V →ₗ[ℂ] E) (hC : Function.Surjective C)
-    (D : C.ker →ₗ[ℂ] V) (h : Function.Bijective (commonKernelMotion C D)) :
+theorem movedKernelMeasurement_surjective (C : V →ₗ[𝕂] E) (hC : Function.Surjective C)
+    (D : C.ker →ₗ[𝕂] V) (h : Function.Bijective (commonKernelMotion C D)) :
     Function.Surjective (movedKernelMeasurement C D h) :=
   hC.comp (LinearEquiv.ofBijective (commonKernelMotion C D) h).symm.surjective
 
-theorem mem_movedKernelMeasurement_iff (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[ℂ] V)
+theorem mem_movedKernelMeasurement_iff (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[𝕂] V)
     (h : Function.Bijective (commonKernelMotion C D)) (w : V) :
     w ∈ (movedKernelMeasurement C D h).ker ↔ ∃ k : C.ker, (k : V)+D k = w := by
   let e := LinearEquiv.ofBijective (commonKernelMotion C D) h
@@ -261,9 +272,9 @@ theorem mem_movedKernelMeasurement_iff (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[�
     rw [← commonKernelMotion_on_kernel]
     exact (congrArg C (e.symm_apply_apply (k : V))).trans k.property
 
-theorem movedKernelMeasurement_finrank (C : V →ₗ[ℂ] E) (D : C.ker →ₗ[ℂ] V)
+theorem movedKernelMeasurement_finrank (C : V →ₗ[𝕂] E) (D : C.ker →ₗ[𝕂] V)
     (h : Function.Bijective (commonKernelMotion C D)) :
-    finrank ℂ (movedKernelMeasurement C D h).ker = finrank ℂ C.ker := by
+    finrank 𝕂 (movedKernelMeasurement C D h).ker = finrank 𝕂 C.ker := by
   let e := LinearEquiv.ofBijective (commonKernelMotion C D) h
   have he : (movedKernelMeasurement C D h).ker = C.ker.map e.toLinearMap := by
     ext w
@@ -280,27 +291,27 @@ end Motion
 
 section FourFrames
 
-variable {X E : Type*} [AddCommGroup X] [Module ℂ X] [FiniteDimensional ℂ X]
-    [AddCommGroup E] [Module ℂ E] {r : ℕ}
-    (W : Submodule ℂ (LinearMap.BilinForm ℂ X)) (C : W →ₗ[ℂ] E)
-    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) ℂ (rightAt W C (u i)))
-    (L : (i : Fin 4) → Basis (Fin r) ℂ (leftAt W C (u i)))
-    (P : Submodule ℂ X) (pick : Fin 2 ↪ Fin r)
+variable {X E : Type*} [AddCommGroup X] [Module 𝕂 X] [FiniteDimensional 𝕂 X]
+    [AddCommGroup E] [Module 𝕂 E] {r : ℕ}
+    (W : Submodule 𝕂 (LinearMap.BilinForm 𝕂 X)) (C : W →ₗ[𝕂] E)
+    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) 𝕂 (rightAt W C (u i)))
+    (L : (i : Fin 4) → Basis (Fin r) 𝕂 (leftAt W C (u i)))
+    (P : Submodule 𝕂 X) (pick : Fin 2 ↪ Fin r)
 
 def fourMarkedLeft (k : FourCubicIndex r) : C.ker := (L k.1 k.2 : C.ker)
 
-def fourFrozenRows (i : Fin 4) : Submodule ℂ W :=
+def fourFrozenRows (i : Fin 4) : Submodule 𝕂 W :=
   frozenCubicRows W P (fourRightAnnihilator W C u R) (u i) (fun ν => (R i (pick ν) : X))
 
-def fourFreeDirections : Submodule ℂ (fourRightAnnihilator W C u R) :=
+def fourFreeDirections : Submodule 𝕂 (fourRightAnnihilator W C u R) :=
   Classical.choose ((C.ker.comap (fourRightAnnihilator W C u R).subtype).exists_isCompl)
 
 theorem fourFreeDirections_isCompl :
     IsCompl (C.ker.comap (fourRightAnnihilator W C u R).subtype) (fourFreeDirections W C u R) :=
   Classical.choose_spec ((C.ker.comap (fourRightAnnihilator W C u R).subtype).exists_isCompl)
 
-private def kernelInsideFourAnnihilator :
-    C.ker ≃ₗ[ℂ] C.ker.comap (fourRightAnnihilator W C u R).subtype where
+def kernelInsideFourAnnihilator :
+    C.ker ≃ₗ[𝕂] C.ker.comap (fourRightAnnihilator W C u R).subtype where
   toFun k := ⟨⟨k,fourRightAnnihilator_contains_kernel W C u R k.property⟩,k.property⟩
   invFun k := ⟨k.val.val,k.property⟩
   left_inv k := rfl
@@ -309,8 +320,9 @@ private def kernelInsideFourAnnihilator :
   map_smul' _ _ := rfl
 
 theorem fourFreeDirections_finrank :
-    finrank ℂ C.ker + finrank ℂ (fourFreeDirections W C u R) =
-      finrank ℂ (fourRightAnnihilator W C u R) := by
+    finrank 𝕂 C.ker + finrank 𝕂 (fourFreeDirections W C u R) =
+      finrank 𝕂 (fourRightAnnihilator W C u R) := by
+  letI : AddCommGroup (fourRightAnnihilator W C u R) := Module.addCommMonoidToAddCommGroup 𝕂
   have h := fourFreeDirections_isCompl W C u R
   have hs := Submodule.finrank_sup_add_finrank_inf_eq
     (C.ker.comap (fourRightAnnihilator W C u R).subtype) (fourFreeDirections W C u R)
@@ -318,15 +330,15 @@ theorem fourFreeDirections_finrank :
     ← (kernelInsideFourAnnihilator W C u R).finrank_eq] at hs
   exact hs.symm
 
-variable (a : MarkedKernelCoordinates (fourMarkedLeft W C u L))
+variable (a : MarkedKernelCoordinates (fourMarkedLeft W C u L) 𝕂)
 
 /-- Independent changes of each of the 4r marked rows and the one
 completion from the unmarked part to the complement inside X₀. -/
 abbrev FourKernelParameter :=
   ((k : FourCubicIndex r) → fourFrozenRows W C u R P pick k.1) ×
-    (a.read.ker →ₗ[ℂ] fourFreeDirections W C u R)
+    (a.read.ker →ₗ[𝕂] fourFreeDirections W C u R)
 
-def fourDisplacement : FourKernelParameter W C u R L P pick a →ₗ[ℂ] C.ker →ₗ[ℂ] W where
+def fourDisplacement : FourKernelParameter W C u R L P pick a →ₗ[𝕂] C.ker →ₗ[𝕂] W where
   toFun t := a.displacement (fun k => (t.1 k : W))
     (((fourRightAnnihilator W C u R).subtype.comp (fourFreeDirections W C u R).subtype).comp t.2)
   map_add' d d' := by
@@ -349,15 +361,15 @@ def fourDisplacement : FourKernelParameter W C u R L P pick a →ₗ[ℂ] C.ker 
 
 theorem fourDisplacement_mem (t : FourKernelParameter W C u R L P pick a) (k : C.ker) :
     fourDisplacement W C u R L P pick a t k ∈ fourRightAnnihilator W C u R := by
-  change Fintype.linearCombination ℂ (fun j => (t.1 j : W)) (a.read k) +
+  change Fintype.linearCombination 𝕂 (fun j => (t.1 j : W)) (a.read k) +
     ((t.2 (a.freePart k) : fourRightAnnihilator W C u R) : W) ∈ _
   apply add_mem _ (t.2 (a.freePart k)).val.property
   rw [Fintype.linearCombination_apply]
   exact (fourRightAnnihilator W C u R).sum_mem
     (fun j _ => (fourRightAnnihilator W C u R).smul_mem _ (t.1 j).property.1.1)
 
-private theorem kernel_eval_range_finrank (C' : W →ₗ[ℂ] E) (x : X) :
-    finrank ℂ ((kernelForm W C').flip x).range + finrank ℂ (rightAt W C' x) = finrank ℂ X := by
+private theorem kernel_eval_range_finrank (C' : W →ₗ[𝕂] E) (x : X) :
+    finrank 𝕂 ((kernelForm W C').flip x).range + finrank 𝕂 (rightAt W C' x) = finrank 𝕂 X := by
   let G := (kernelForm W C').flip x
   have he : rightAt W C' x = G.range.dualCoannihilator := by
     ext b
@@ -373,18 +385,18 @@ private theorem kernel_eval_range_finrank (C' : W →ₗ[ℂ] E) (x : X) :
   exact Subspace.finrank_add_finrank_dualCoannihilator_eq G.range
 
 private theorem old_eval_rank_survives (i : Fin 4) :
-    ∃ O : Set (RowCoordinates (FourKernelParameter W C u R L P pick a)),
-      IsOpen O ∧ 0 ∈ O ∧ ∀ t, rowCoordinates _ t ∈ O →
+    ∃ O : Set (FourPointCoordinates 𝕂 (FourKernelParameter W C u R L P pick a)),
+      IsOpen O ∧ 0 ∈ O ∧ ∀ t, fourPointCoordinates 𝕂 _ t ∈ O →
         ∀ h : Function.Bijective (commonKernelMotion C (fourDisplacement W C u R L P pick a t)),
         let C' := movedKernelMeasurement C (fourDisplacement W C u R L P pick a t) h
-        finrank ℂ ((kernelForm W C).flip (u i)).range ≤ finrank ℂ ((kernelForm W C').flip (u i)).range := by
+        finrank 𝕂 ((kernelForm W C).flip (u i)).range ≤ finrank 𝕂 ((kernelForm W C').flip (u i)).range := by
   classical
   let B := W.subtype.flip (u i)
   let M := (kernelForm W C).flip (u i)
   let D := fourDisplacement W C u R L P pick a
-  let b := finBasis ℂ M.range
+  let b := finBasis 𝕂 M.range
   choose k hk using fun j => (b j).property
-  have hind : LinearIndependent ℂ (fun j => M (k j)) := by
+  have hind : LinearIndependent 𝕂 (fun j => M (k j)) := by
     simpa only [hk,Function.comp_def] using
       b.linearIndependent.map' M.range.subtype (LinearMap.ker_eq_bot.mpr M.range.subtype_injective)
   obtain ⟨O,ho,hO,h⟩ := joint_linear_variations_open (fun j => M (k j))
@@ -396,7 +408,7 @@ private theorem old_eval_rank_survives (i : Fin 4) :
   let w (j) : C'.ker := ⟨(k j : W)+D t (k j),
     (mem_movedKernelMeasurement_iff C (D t) hbij _).mpr ⟨k j,rfl⟩⟩
   let y (j) : M'.range := ⟨M' (w j),⟨w j,rfl⟩⟩
-  have hi : LinearIndependent ℂ y := by
+  have hi : LinearIndependent 𝕂 y := by
     apply LinearIndependent.of_comp M'.range.subtype
     have eq : M'.range.subtype ∘ y = fun j => M (k j) + (B.comp (D.flip (k j))) t := by
       funext j
@@ -409,18 +421,18 @@ private theorem old_eval_rank_survives (i : Fin 4) :
 /-- A *single* open parameter set supports all four rank pivots and the
 ambient automorphism extending all independent left-row changes. -/
 theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
-    ∃ O : Set (RowCoordinates (FourKernelParameter W C u R L P pick a)), IsOpen O ∧ 0 ∈ O ∧
-      ∀ t : FourKernelParameter W C u R L P pick a, rowCoordinates _ t ∈ O →
-        ∃ C' : W →ₗ[ℂ] E, Function.Surjective C' ∧ finrank ℂ C'.ker = finrank ℂ C.ker ∧
+    ∃ O : Set (FourPointCoordinates 𝕂 (FourKernelParameter W C u R L P pick a)), IsOpen O ∧ 0 ∈ O ∧
+      ∀ t : FourKernelParameter W C u R L P pick a, fourPointCoordinates 𝕂 _ t ∈ O →
+        ∃ C' : W →ₗ[𝕂] E, Function.Surjective C' ∧ finrank 𝕂 C'.ker = finrank 𝕂 C.ker ∧
           (∀ w : W, w ∈ C'.ker ↔ ∃ k : C.ker, (k : W)+fourDisplacement W C u R L P pick a t k = w) ∧
           C'.ker ≤ fourRightAnnihilator W C u R ∧
           (∀ i, rightAt W C' (u i) = rightAt W C (u i) ∧
-            finrank ℂ (leftAt W C' (u i)) = finrank ℂ (leftAt W C (u i))) ∧
-          (∀ i, ∃ L' : Basis (Fin r) ℂ (leftAt W C' (u i)), ∀ j,
+            finrank 𝕂 (leftAt W C' (u i)) = finrank 𝕂 (leftAt W C (u i))) ∧
+          (∀ i, ∃ L' : Basis (Fin r) 𝕂 (leftAt W C' (u i)), ∀ j,
             ((L' j : C'.ker) : W) = ((L i j : C.ker) : W) + (t.1 (i,j) : W)) ∧
           (∀ k : FourCubicIndex r, ∀ ν (p : P),
             ((((fourMarkedLeft W C u L k : C.ker) : W) + (t.1 k : W) : W) :
-              LinearMap.BilinForm ℂ X) p (R k.1 (pick ν)) =
+              LinearMap.BilinForm 𝕂 X) p (R k.1 (pick ν)) =
               kernelForm W C (fourMarkedLeft W C u L k) p (R k.1 (pick ν))) ∧
           ∀ z : a.read.ker, ((z : C.ker) : W) + ((t.2 z : fourRightAnnihilator W C u R) : W) ∈ C'.ker := by
   classical
@@ -441,12 +453,12 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
     exact add_mem (fourRightAnnihilator_contains_kernel W C u R k.property)
       (fourDisplacement_mem W C u R L P pick a t k)
   have hnewrank (i) : rightAt W C' (u i) = rightAt W C (u i) ∧
-      finrank ℂ (leftAt W C' (u i)) = finrank ℂ (leftAt W C (u i)) := by
+      finrank 𝕂 (leftAt W C' (u i)) = finrank 𝕂 (leftAt W C (u i)) := by
     have hle : rightAt W C (u i) ≤ rightAt W C' (u i) := by
       intro x hx
       apply LinearMap.ext
       intro w
-      let f := ((w : W) : LinearMap.BilinForm ℂ X) (u i)
+      let f := ((w : W) : LinearMap.BilinForm 𝕂 X) (u i)
       have hz : f.comp (rightAt W C (u i)).subtype = 0 := by
         apply (R i).ext
         intro j
@@ -458,11 +470,13 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
     have hmono := Submodule.finrank_mono hle
     have hsave : rightAt W C (u i) = rightAt W C' (u i) :=
       Submodule.eq_of_le_of_finrank_le hle (by omega)
+    letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup 𝕂
+    letI : AddCommGroup C'.ker := Module.addCommMonoidToAddCommGroup 𝕂
     have hn₁ := ((kernelForm W C).flip (u i)).finrank_range_add_finrank_ker
     have hn₂ := ((kernelForm W C').flip (u i)).finrank_range_add_finrank_ker
     refine ⟨hsave.symm,?_⟩
-    change finrank ℂ ((kernelForm W C').flip (u i)).ker = finrank ℂ ((kernelForm W C).flip (u i)).ker
-    change finrank ℂ C'.ker = finrank ℂ C.ker at hdim
+    change finrank 𝕂 ((kernelForm W C').flip (u i)).ker = finrank 𝕂 ((kernelForm W C).flip (u i)).ker
+    change finrank 𝕂 C'.ker = finrank 𝕂 C.ker at hdim
     omega
   have hmark (k : FourCubicIndex r) : ∃ q' : leftAt W C' (u k.1),
       ((q' : C'.ker) : W) = ((L k.1 k.2 : C.ker) : W) + (t.1 k : W) := by
@@ -479,9 +493,9 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
     choose y hy using fun j => hmark (i,j)
     let inc := C'.ker.subtype.comp (leftAt W C' (u i)).subtype
     let old := C.ker.subtype.comp (leftAt W C (u i)).subtype
-    have hold : LinearIndependent ℂ (fun j => old (L i j)) := (L i).linearIndependent.map' old
+    have hold : LinearIndependent 𝕂 (fun j => old (L i j)) := (L i).linearIndependent.map' old
       (LinearMap.ker_eq_bot.mpr (C.ker.subtype_injective.comp (leftAt W C (u i)).subtype_injective))
-    have hi : LinearIndependent ℂ y := by
+    have hi : LinearIndependent 𝕂 y := by
       apply LinearIndependent.of_comp inc
       have he : inc ∘ y = (commonKernelMotion C (D t)) ∘ (fun j => old (L i j)) := by
         funext j
@@ -496,7 +510,7 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
     exact ⟨b,fun j => by simpa [b] using hy j⟩
   · intro k ν p
     change kernelForm W C (fourMarkedLeft W C u L k) p (R k.1 (pick ν)) +
-      ((t.1 k : W) : LinearMap.BilinForm ℂ X) p (R k.1 (pick ν)) = _
+      ((t.1 k : W) : LinearMap.BilinForm 𝕂 X) p (R k.1 (pick ν)) = _
     rw [frozenCubicRows_mixed W P _ _ _ (t.1 k) p ν,add_zero]
   · intro z
     exact (hk _).mpr ⟨z,by rw [show D t (z : C.ker) = _ from fourDisplacement_free W C u R L P pick a t z]⟩
@@ -505,28 +519,28 @@ theorem fourPoint_common_kernel_neighborhood (hC : Function.Surjective C) :
 planes have been nominated. The dual readings are those of the same
 four right kernels. -/
 theorem four_completion_dimension
-    (hdual : LinearIndependent ℂ (fun i : FourCubicIndex r =>
+    (hdual : LinearIndependent 𝕂 (fun i : FourCubicIndex r =>
       (W.subtype.flip (u i.1)).flip (R i.1 i.2 : X))) {n h : ℕ}
-    (hker : finrank ℂ C.ker = n) (hW : finrank ℂ W = n+h) :
-    finrank ℂ (a.read.ker →ₗ[ℂ] fourFreeDirections W C u R) = (n-4*r)*(h-4*r) := by
+    (hker : finrank 𝕂 C.ker = n) (hW : finrank 𝕂 W = n+h) :
+    finrank 𝕂 (a.read.ker →ₗ[𝕂] fourFreeDirections W C u R) = (n-4*r)*(h-4*r) := by
   have hT := a.finrank_free
   have hX := fourRightAnnihilator_finrank W C u R hdual
   have hF := fourFreeDirections_finrank W C u R
   have hcount : Fintype.card (FourCubicIndex r) = 4*r := by simp [FourCubicIndex]
-  have h₁ : finrank ℂ a.read.ker = n-4*r := by omega
-  have h₂ : finrank ℂ (fourFreeDirections W C u R) = h-4*r := by omega
-  let B := finBasis ℂ a.read.ker
-  rw [← (B.constr (M' := fourFreeDirections W C u R) ℂ).finrank_eq]
+  have h₁ : finrank 𝕂 a.read.ker = n-4*r := by omega
+  have h₂ : finrank 𝕂 (fourFreeDirections W C u R) = h-4*r := by omega
+  let B := finBasis 𝕂 a.read.ker
+  rw [← (B.constr (M' := fourFreeDirections W C u R) 𝕂).finrank_eq]
   simp [Module.finrank_pi_fintype,h₁,h₂]
 
 /-- The four genuine difference spaces inherit their simultaneous lower
 budget from the chosen common annihilator. -/
 theorem four_frozen_dimension_sum {h n p : ℕ}
-    (hW : finrank ℂ W = n+h) (hn : finrank ℂ X = n) (hP : finrank ℂ P ≤ p) :
-    4*h ≤ (∑ i : Fin 4, finrank ℂ (fourFrozenRows W C u R P pick i)) + 4*(3*r+2*p) := by
-  have bound (i : Fin 4) : h ≤ finrank ℂ (fourFrozenRows W C u R P pick i) + (3*r+2*p) := by
+    (hW : finrank 𝕂 W = n+h) (hn : finrank 𝕂 X = n) (hP : finrank 𝕂 P ≤ p) :
+    4*h ≤ (∑ i : Fin 4, finrank 𝕂 (fourFrozenRows W C u R P pick i)) + 4*(3*r+2*p) := by
+  have bound (i : Fin 4) : h ≤ finrank 𝕂 (fourFrozenRows W C u R P pick i) + (3*r+2*p) := by
     have hrow := fourPoint_frozen_dimension W C u R P i (fun ν => (R i (pick ν) : X))
-    change finrank ℂ W ≤ finrank ℂ X + 3*r + 2*finrank ℂ P + finrank ℂ (fourFrozenRows W C u R P pick i) at hrow
+    change finrank 𝕂 W ≤ finrank 𝕂 X + 3*r + 2*finrank 𝕂 P + finrank 𝕂 (fourFrozenRows W C u R P pick i) at hrow
     omega
   simpa [Finset.sum_add_distrib] using Finset.sum_le_sum (s := (Finset.univ : Finset (Fin 4)))
     (fun i _ => bound i)

@@ -33,7 +33,9 @@ theorem radial_fderiv_at_conic_zero
     rw [hone]
     exact ((hρ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
   have hne : ({0}ᶜ : Set ℝ) ∈ 𝓝 1 := isClosed_singleton.isOpen_compl.mem_nhds one_ne_zero
-  have he : ρ ∘ line =ᶠ[𝓝 1] (fun _ : ℝ => (0 : Z)) := hne.mono fun t ht => hzero t ht
+  have he : ρ ∘ line =ᶠ[𝓝 1] (fun _ : ℝ => (0 : Z)) := by
+    filter_upwards [hne] with t ht
+    exact hzero t ht
   have h := (hd.comp (1 : ℝ) line.hasFDerivAt).unique
     ((hasFDerivAt_const (0 : Z) (1 : ℝ)).congr_of_eventuallyEq he)
   simpa only [ContinuousLinearMap.comp_apply,hone,ContinuousLinearMap.zero_apply] using

@@ -199,7 +199,7 @@ theorem exists_nested_definite_transverse_frames {ι κ : Type*} [Countable ι] 
     (fun i => regularConicDomain_smul_iff (U i) (hU i) (ρ i) (hρ i) (p i) (hconeU i) (hscale i))
     (fun i c hc x hx => hscale i c hc x hx.1)
   have hpos := (hO.preimage e.continuous).measure_pos volume (hne.preimage e.surjective)
-  obtain ⟨θ,hθ,hs,hb,hb'⟩ := exists_mem_of_measure_ne_zero_of_ae hpos.ne'
+  obtain ⟨θ,hθ,hs,hb,hb'⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae hpos.ne'
     (ae_restrict_of_ae (hsmall.and (hbig.and hB)))
   exact ⟨e θ,inc,hf,(hopen _ hθ).1,(hopen _ hθ).2,hb,hs,
     fun i w hw hi hz hr => hb' i w hw ⟨hi,hr⟩ hz⟩

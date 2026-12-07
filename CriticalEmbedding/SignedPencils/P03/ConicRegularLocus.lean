@@ -29,7 +29,8 @@ theorem isOpen_regularConicDomain (U : Set X) (hU : IsOpen U) (ρ : X → E)
     (hρ.contDiffAt (hU.mem_nhds hx)).continuousAt_fderiv (by simp)
   have hn : ∀ᶠ y in 𝓝 x, Function.Surjective (fderiv ℝ ρ y) :=
     hc.eventually (CriticalEmbedding.Stress.isOpen_surjective_finite_target.mem_nhds hs)
-  exact (hU.mem_nhds hx).and hn
+  filter_upwards [hU.mem_nhds hx,hn] with y hy hs
+  exact ⟨hy,hs⟩
 
 private theorem homogeneousChart_surjective_fderiv_scale
     (U : Set X) (hU : IsOpen U) (ρ : X → E) (hρ : ContDiffOn ℝ ∞ ρ U)

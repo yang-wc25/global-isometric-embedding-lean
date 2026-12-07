@@ -239,6 +239,7 @@ private theorem graph_unit_criterion (Q : QuadraticForm ℝ A) (s : ℝ) (D W : 
 
 /-- Strict definiteness is an open subset in the entire graph chart,
 including planes of dimension zero. -/
+set_option maxHeartbeats 800000 in
 theorem isOpen_definite_graphs (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submodule ℝ A)
     (h : IsCompl D W) :
     IsOpen {L : D →L[ℝ] W | ∀ v ∈ testPlaneGraph D W L, v ≠ 0 → 0 < s*Q v} := by
@@ -246,9 +247,11 @@ theorem isOpen_definite_graphs (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submod
   have hU : IsOpen U := by
     apply isOpen_lt continuous_const
     change Continuous (fun p : (D →L[ℝ] W) × D => s*Q ((p.2 : A)+(p.1 p.2 : A)))
+    have heval : Continuous (fun p : (D →L[ℝ] W) × D => p.1 p.2) :=
+      Continuous.clm_apply (𝕜 := ℝ) (E := D) (F := W) continuous_fst continuous_snd
     exact continuous_const.mul ((continuous_real_quadratic Q).comp
       ((continuous_subtype_val.comp continuous_snd).add
-        (continuous_subtype_val.comp (continuous_fst.clm_apply continuous_snd))))
+        (continuous_subtype_val.comp heval)))
   apply isOpen_iff_mem_nhds.mpr
   intro L hL
   have hprod : ({L} : Set (D →L[ℝ] W)) ×ˢ sphere (0 : D) 1 ⊆ U := by
