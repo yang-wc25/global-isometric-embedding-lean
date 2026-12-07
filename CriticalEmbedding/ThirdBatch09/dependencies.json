@@ -766,7 +766,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical; actual native producer failure minimally repaired; actual shape-map derivative consumer implemented; awaits Colab",
+      "status": "canonical actual row proof and minimally repaired producer/consumer; revised native gate pending",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -853,6 +853,16 @@
         "axioms_ran": false,
         "errors": "PI1 line 61 rewrite under an unreduced lambda; line 63 residual definitional equality for toLinearMap₁₂.",
         "repair": "Explicitly change the same chart derivative application before rewriting; close the same two-slot reading coercions by rfl. Public head unchanged."
+      },
+      "latest_consumer_native_execution": {
+        "request": 7478064390,
+        "reply": 7480074135,
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/51beceec2f782b3ec83455570b43907058acfa74/runs/20261207-110419-c7478064390",
+        "target_build_exit": 1,
+        "target_build_seconds": 20.51,
+        "axioms_ran": false,
+        "errors": "The old PI1 producer errors recur at that fixed revision; its consumer also fails at the implicit scalar in const_smul.",
+        "repair": "The producer fixes are already canonical. Replace the consumer's scalar placeholder by the actual real inverse spatial scale, with the public statement unchanged."
       }
     },
     {
@@ -861,7 +871,7 @@
       "file": "PhysicalStressImage.lean",
       "kind": "canonical-same-native-canonical-normal-strain-consumer",
       "public_constants_added": 1,
-      "status": "canonical original consumer; requires repaired PI1 and awaits public native gate",
+      "status": "canonical; actual consumer scalar-type failure repaired by explicit real inverse scale; awaits Colab",
       "contract_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
       "contract_git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0",
       "dependencies": [
@@ -973,7 +983,7 @@
       "file": "FullNormalStressKernel.lean",
       "kind": "canonical-same-comparison-complete-normal-kernel-to-full-strain",
       "public_constants_added": 1,
-      "status": "canonical original consumer; imported repaired PI1 and public native gate pending",
+      "status": "canonical; same scalar annotation made explicit in the identical native-smoothness expression; awaits Colab",
       "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
       "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
       "dependencies": [
@@ -1024,7 +1034,8 @@
       "historical_file": "FullNormalStressKernelChecks.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module."
+      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module.",
+      "scalar_annotation_note": "PI2's analogous line was not reported as a native error in the failed dependent request; this is the same explicit scalar clarification, not an asserted extra diagnostic."
     },
     {
       "id": "T3.09.PI3",
@@ -1033,7 +1044,7 @@
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_count_le_finrank_true_second_form_range",
       "claim": 7465852355,
       "claim_import_wording_correction": 7465859648,
-      "status": "canonical original producer awaits Colab",
+      "status": "canonical source unchanged; original host execution timed out; retry awaits Colab",
       "contract_sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
       "contract_git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4",
       "dependencies": [
@@ -1085,7 +1096,15 @@
         "canonical_file_present": false
       },
       "historical_status": "candidate-implemented-uncompiled-native-not-run",
-      "phase2_mainline": "same actual native row injection -> true second form rank"
+      "phase2_mainline": "same actual native row injection -> true second form rank",
+      "latest_native_execution": {
+        "request": 7477627007,
+        "infrastructure_reply": 7479832136,
+        "result": "Host git ls-tree timed out after 30 seconds; no Lean target or axiom result.",
+        "retry_request": 7479916393,
+        "retry_ref": "4df6067b5371c27ef4798cc2fc958dd8723248d3",
+        "source_unchanged": true
+      }
     },
     {
       "id": "T3.09.PI3.C",
@@ -1093,7 +1112,7 @@
       "file": "NativeRowTrueRankChecks.lean",
       "kind": "anonymous-same-comparison-onto-and-critical-kernel-dimension",
       "public_constants_added": 0,
-      "status": "canonical named original consumer awaits Colab",
+      "status": "canonical original named consumer unchanged; same PI3 retry awaits Colab",
       "contract_sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
       "contract_git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e",
       "dependencies": [

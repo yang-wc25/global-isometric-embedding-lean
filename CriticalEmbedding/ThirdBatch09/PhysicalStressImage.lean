@@ -176,7 +176,7 @@ theorem inImage_normal_strain_eqOn_of_physical_stress_annihilation
       contDiffAt_const.add (contDiffAt_id.const_smul (s : ℝ))
     change ContDiffWithinAt ℝ 2 (fun z : E n => (s : ℝ)⁻¹ •
       ((F ∘ (e.symm : E n → M)) (c + (s : ℝ) • z) - (F ∘ (e.symm : E n → M)) c)) O y
-    exact (((hcoord.comp y haff).sub contDiffAt_const).const_smul _).contDiffWithinAt
+    exact (((hcoord.comp y haff).sub contDiffAt_const).const_smul ((s : ℝ)⁻¹)).contDiffWithinAt
   apply inImage_normal_strain_eqOn μ f U W hO hf hU hn hrow hW hinj
   intro y hy
   let x := e.symm (c + (s : ℝ) • y)

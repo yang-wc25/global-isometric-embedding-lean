@@ -1445,3 +1445,6 @@ The intended price is `1 + ‖Jj‖ * ‖bilinearEntries n‖`, equivalently `1 
 
 
 PI1's first actual native build reported two proof-elaboration errors in the original producer: a rewrite under an unreduced function application, and the definitional equality between the curried continuous-linear reading and its linear-map coercions. The canonical source now explicitly changes that same application and closes the same reading equality by reflexivity. Both original public heads, the physical scale factors and all hypotheses remain unchanged.
+
+
+The next actual consumer build at the older PI1.C revision additionally reported an unresolved scalar-action type in its local native-position smoothness proof. That exact scalar is now written explicitly as `((s : ℝ)⁻¹)`; the identical PI2.C expression is also explicit. The old producer fixes and every public statement are retained. This is a proof-elaboration repair only; neither the new B estimate nor the consumers are marked native-successful.
