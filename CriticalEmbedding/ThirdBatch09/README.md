@@ -4385,3 +4385,87 @@ not itself quantify over arbitrary reached PhysicalIterationState.
 This is the exact reuse boundary, not a fatal mathematical
 counterexample or a proof that all reached states must form a compact
 set. Theorem1 and the whole repository build remain OPEN.
+
+## Early cover to actual material support: complete interface freeze
+
+Export36 still needs each retained cell's whole body in its actual
+material domain. Export29 separately needs the original pulled-back
+cutoff to vanish off the actual material support. The next whole
+consumer derives both from one fixed open cover of the early compact
+native images K_i. It chooses the radius before the grid and chooses
+the actual nonempty-cell templates before any later physical site or
+normal chart is supplied.
+
+Complete public head, fixed before its body; no new private head or import:
+
+~~~lean
+/-- One mesh radius and one enumeration of occupied cells select the original
+material templates before any later physical state or normal chart is supplied. -/
+theorem exists_early_grid_material_support_assignment
+    {n : ℕ} {ι κ M T : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {w : ℝ // 0 < w})
+    (V : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (V i t))
+    (cover : ∀ i, (A.nativeCharts c s i) '' tsupport (A.part i) ⊆ ⋃ t : T, V i t) :
+    ∃ radius : ℝ, 0 < radius ∧
+      ∀ (o : ι → E n) (b : {w : ℝ // 0 < w}) (box : Finset (Fin n → ℤ)),
+        2 * materialGridRadius n b ≤ radius →
+        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),
+          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧
+          (∀ c' : ↥cuts, (physicalGridSourceBody A c s o b c'.val.1 c'.val.2).Nonempty →
+            ∃ a : Fin cnt, slot a = c') ∧
+          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →
+          ∀ (rank : Fin cnt → ℕ)
+            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),
+            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩
+              V (slot a).val.1 (kind a) ⊆ (D a).support) →
+            ∀ a : Fin cnt,
+              let i := (slot a).val.1
+              let m := (slot a).val.2
+              let Q := D a
+              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m
+              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘
+                ((L.chart i).symm : E n → M)
+              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0
+~~~
+
+- early_support.fixed_compact_images: Each K_i is compact in the original native coordinates, before any cell grid, actual late site or normal chart.
+- early_support.one_early_radius: One positive radius works for all original owners, including an empty owner type, and is selected before o, b, box and any late physical site.
+- early_support.real_active_enumeration: Choose cnt, an injective slot covering every actual nonempty cut, and kind using only the early cover and actual grid anchors. No dummy template or physical state is needed.
+- early_support.actual_late_body: The whole original body lies in the selected actual D_a support and domain. The radius bound and two points' distances to the original center give a strict anchored-ball inclusion. No normal chart is required for unselected cells or templates.
+- early_support.original_cutoff_input: At every point of the same D_a domain outside its support, the original pulled-back physical mask is zero. These are exactly the retained source29 and target36 inputs.
+
+The support hypothesis is only on K_i intersect V_i,t. An ambient open
+representative thus suffices for a relative material core. Requiring
+the full open V_i,t to lie in a compact support would be unnecessarily
+strong. Conversely, merely covering K_i by closed supports cannot
+contain every small crossing cell; two closed half-intervals meeting
+at zero demonstrate that missing open-buffer issue.
+
+Only selected ranks and models are requested after L. Every selected
+cell has a real nonempty body; an empty manifold, template type or grid
+does not require a dummy point, model or state. The proof chooses each
+kind from its actual anchor and the early Lebesgue ball. The existing
+site-valued body_ball estimate is used only after the caller supplies
+the real L and the three original geometric identities. No atlas-only
+duplicate geometry lemma or surrogate reference map is introduced.
+
+The original raw book and actual grid remain fixed. A true mesh proof
+2*materialGridRadius n b <= radius is an input. The existing priced-grid
+and collared-grid APIs can buy such a restriction before h, or an early
+smaller amplitude cap can retain the same original grid spacing.
+They do not authorize changing a paid h, fraction or grid afterwards.
+The original enough/stencil coverage continues to come from that same
+grid purchase when calling source29 and target36.
+
+The actual material producer still must supply this early cover and
+the trace-support match for each reached comparison field. That
+cross-state uniformity is not a result of compactness at one late
+state. This is one additional consumer in the original owned MTJ node;
+no new module or completed node is registered. All 36 current exports
+remain UNVERIFIED, and no proof body or native result is included in
+this freeze.

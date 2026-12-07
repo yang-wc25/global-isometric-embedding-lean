@@ -5071,6 +5071,78 @@
         "remaining_same_cell": "Match each required reached state's actual D.row, D.frame, stress reader, xi/right/left and original angle law to one of the original D70 physical programs on the same chart, or use the existing true comparison geometry to control the entire real columns in one fixed kernel model. The D70 parameter by itself only varies the original rotation, not arbitrary reached p.",
         "remaining_uniform_margin": "To buy the Euclidean unit-read margin gamma before h, identify the actual unit-kernel coordinates and obtain uniform original integral mass/energy, or continuity of the full integrated/read columns on the same early compact cores. Alternatively supply the actual full-column/read perturbation bound for the already existing finite_positive_span_stable consumer. No assumption of compactness of all reached states is necessary merely to phrase that sufficient bound.",
         "ownership": "C71 already owns actual source families/laws and positive Taylor; TB07 records an actual initial same-app pivot/frame/strength-to-local-model caller as scratch and explicitly leaves integral two-sign and reached comparison open. This window adds no overlapping producer, no new import of C consumer modules and no edits of C/B/D paths."
+      },
+      "early_material_support_extension": {
+        "status": "Complete public head and five-step graph frozen before proof; canonical source still has 36 unverified exports.",
+        "public_name": "CriticalEmbedding.Endpoint.exists_early_grid_material_support_assignment",
+        "public_header": "/-- One mesh radius and one enumeration of occupied cells select the original\nmaterial templates before any later physical state or normal chart is supplied. -/\ntheorem exists_early_grid_material_support_assignment\n    {n : ℕ} {ι κ M T : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {w : ℝ // 0 < w})\n    (V : ι → T → Set (E n)) (opened : ∀ i t, IsOpen (V i t))\n    (cover : ∀ i, (A.nativeCharts c s i) '' tsupport (A.part i) ⊆ ⋃ t : T, V i t) :\n    ∃ radius : ℝ, 0 < radius ∧\n      ∀ (o : ι → E n) (b : {w : ℝ // 0 < w}) (box : Finset (Fin n → ℤ)),\n        2 * materialGridRadius n b ≤ radius →\n        let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box\n        ∃ (cnt : ℕ) (slot : Fin cnt ↪ ↥cuts) (kind : Fin cnt → T),\n          (∀ a, (physicalGridSourceBody A c s o b (slot a).val.1 (slot a).val.2).Nonempty) ∧\n          (∀ c' : ↥cuts, (physicalGridSourceBody A c s o b c'.val.1 c'.val.2).Nonempty →\n            ∃ a : Fin cnt, slot a = c') ∧\n          ∀ (L : MixedPhysicalSite κ ι n M), L.atlas = A → L.center = c → L.scale = s →\n          ∀ (rank : Fin cnt → ℕ)\n            (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope),\n            (∀ a, ((A.nativeCharts c s (slot a).val.1) '' tsupport (A.part (slot a).val.1)) ∩\n              V (slot a).val.1 (kind a) ⊆ (D a).support) →\n            ∀ a : Fin cnt,\n              let i := (slot a).val.1\n              let m := (slot a).val.2\n              let Q := D a\n              let B := physicalGridSourceBody L.atlas L.center L.scale o b i m\n              let cut := (physicalGridMask L.atlas L.center L.scale o b i m) ∘\n                ((L.chart i).symm : E n → M)\n              B ⊆ Q.support ∧ B ⊆ Q.domain ∧ ∀ z ∈ Q.domain, z ∉ Q.support → cut z = 0",
+        "new_imports": [],
+        "new_private_headers": [],
+        "dag": [
+          {
+            "id": "early_support.fixed_compact_images",
+            "needs": [
+              "Original buffered atlas and fixed native centers/scale",
+              "isClosed_tsupport and compact M",
+              "The same native chart continuousOn and A.subordinate"
+            ],
+            "gives": "Each K_i is compact in the original native coordinates, before any cell grid, actual late site or normal chart."
+          },
+          {
+            "id": "early_support.one_early_radius",
+            "needs": [
+              "lebesgue_number_lemma_of_metric on each fixed K_i and the given open cover",
+              "Finite owner set",
+              "Existing eventually_all and positive-neighborhood selection"
+            ],
+            "gives": "One positive radius works for all original owners, including an empty owner type, and is selected before o, b, box and any late physical site."
+          },
+          {
+            "id": "early_support.real_active_enumeration",
+            "needs": [
+              "Original physicalGridSourceBody and physicalGridMask_tsupport",
+              "Finite nonempty-body subtype of the original cuts",
+              "Fintype.equivFin and subtype embedding",
+              "A true anchor in each selected nonempty body"
+            ],
+            "gives": "Choose cnt, an injective slot covering every actual nonempty cut, and kind using only the early cover and actual grid anchors. No dummy template or physical state is needed."
+          },
+          {
+            "id": "early_support.actual_late_body",
+            "needs": [
+              "Only after selection: the actual late L with the original atlas/center/scale",
+              "Original physicalGridSourceBody_ball for that actual L",
+              "2*materialGridRadius <= the chosen radius",
+              "The selected actual D_a support contains K_owner intersect V_owner,kind"
+            ],
+            "gives": "The whole original body lies in the selected actual D_a support and domain. The radius bound and two points' distances to the original center give a strict anchored-ball inclusion. No normal chart is required for unselected cells or templates."
+          },
+          {
+            "id": "early_support.original_cutoff_input",
+            "needs": [
+              "The same actual D_a.inside and support containment",
+              "physicalGridMask_native_germ_off"
+            ],
+            "gives": "At every point of the same D_a domain outside its support, the original pulled-back physical mask is zero. These are exactly the retained source29 and target36 inputs."
+          }
+        ],
+        "source_reuse_pins": {
+          "canonical": "efab0d0ab782fd42f975c995381f53860a632fa8",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "inventory": "1c28ea5cac39bd7713d5ea36fd75c174f1f03126"
+        },
+        "exact_quantifier_order": "A,c,s,T,V/open cover -> one positive radius -> o,b,box with original radius inequality -> cnt/slot/kind and nonempty/complete enumeration -> any actual L with the same geometric fields -> only selected ranks/D_a and their true trace-support match -> actual whole-body support/domain and cutoff zero.",
+        "material_input": "Only K_owner intersect the early ambient-open V_owner,kind must lie in the selected actual D_a support. No full-grid model, unused template model, global frame, oriented/connected/nonempty manifold or nonempty template assumption.",
+        "no_fabricated_state": "The selection uses real body anchors and the early Lebesgue ball only. The original site-valued body_ball theorem is invoked after actual L is supplied. Do not construct a default or surrogate L to bypass that quantifier order.",
+        "grid_boundary": "The original original-grid enough/stencil coverage remains an existing purchased-grid input to source29 and target36. This assignment theorem needs no extra enough premise and makes no change to the chosen grid, source fields, raw book or h.",
+        "price_boundary": "The real mesh must satisfy 2*materialGridRadius n b <= radius. Buy this restriction before h through the original free fraction/amplitude cap or a smaller early threshold for the same original b. Existing collared_grid_spacing is reusable evidence for joint width/radius purchase, not proof that every already chosen grid fits a new material cover.",
+        "remaining": "The C/Installation material producer must still supply the same early open cover and show the selected trace-support inclusion for each actually reached field. A state-dependent late cover cannot be moved before h. Closed support coverage without an open relative cover is insufficient.",
+        "roles": {
+          "proof": "Compact K_i, common early radius, true finite enumeration, and full assembly after freeze",
+          "reuse_bridge": "Same-field geometry rewrites, original whole-body and cutoff proofs",
+          "audit": "Exact finite subtype/enumeration and independent empty-type/quantifier/price review"
+        },
+        "native_status": "No new native attempt or acceptance. All 36 current MTJ exports are unverified; earlier 22 canonical acceptances unchanged."
       }
     }
   ],
