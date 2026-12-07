@@ -448,6 +448,42 @@ private theorem exists_priced_shape_row_operators (q : ℕ) (Jj : S →L[ℝ] sh
       _ = ∑ i, (P.comp (L i)) (W i) := by
         simp only [map_sum, ContinuousLinearMap.comp_apply]
 
+private theorem exists_actual_shape_row_geometry {n q N : ℕ}
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (μ : ℝ) (Ω : Set (E n)) (F : E n → E N)
+    (frame : E n → E q →L[ℝ] E N) (strength : E n → E q →L[ℝ] E q)
+    (B : E n → S →L[ℝ] E q)
+    (hshape : ∀ y ∈ Ω, ∀ v z : E n,
+      B y (j.symm (symmetricSquareProduct (E n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z))) :
+    let U := fun (i : Fin q) (x : E n) =>
+      frame x (strength x (EuclideanSpace.single i (1 : ℝ)))
+    ∃ T : Fin q → shapeReadForm n →L[ℝ] (S →L[ℝ] E q),
+      (∀ (i : Fin q) (W : shapeReadForm n), ‖T i W‖ ≤
+        (1 + ‖actualStressMatrixReading j‖ * Real.sqrt (n : ℝ)) * ‖W‖) ∧
+      Set.EqOn B (fun y => ∑ i, T i (normalizedNormalShapeRow μ F (U i) y)) Ω := by
+  classical
+  intro U
+  let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
+  obtain ⟨T, hT, hrepr⟩ := exists_priced_shape_row_operators (n := n) q (actualStressMatrixReading j)
+  refine ⟨T, ?_, ?_⟩
+  · intro i W
+    exact ((T i).le_opNorm W).trans (mul_le_mul_of_nonneg_right (hT i) (norm_nonneg W))
+  · intro y hy
+    calc
+      B y = (normalRowEntryMap μ F U y).adjoint.comp (actualStressMatrixReading j) :=
+        actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
+      _ = ∑ i, T i (row i y) := by
+        apply hrepr (normalRowEntryMap μ F U y) (fun i => row i y)
+        intro v
+        rw [normalRowEntryMap_apply, map_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        exact (bilinearEntries n).map_smul (v i) (row i y)
+
+end FixedShapeOperators
+
 set_option maxHeartbeats 1000000 in
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -477,21 +513,10 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   refine ⟨K, hK, ?_⟩
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
-  obtain ⟨T, hT, hrepr⟩ := exists_priced_shape_row_operators (n := n) q Jj
-  have hsum : Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω := by
-    intro y hy
-    calc
-      B y = (normalRowEntryMap μ F U y).adjoint.comp Jj :=
-        actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
-      _ = ∑ i, T i (row i y) := by
-        apply hrepr (normalRowEntryMap μ F U y) (fun i => row i y)
-        intro v
-        rw [normalRowEntryMap_apply, map_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        exact (bilinearEntries n).map_smul (v i) (row i y)
-  exact finite_linear_rows_jet_bound (r := r) (K := K) hΩ hb B T row R hsum hT hrow hR
-
-end FixedShapeOperators
+  obtain ⟨T, hpoint, hsum⟩ := exists_actual_shape_row_geometry j μ Ω F frame strength B hshape
+  have hT (i : Fin q) : ‖T i‖ ≤ K := (T i).opNorm_le_bound hK.le (hpoint i)
+  exact finite_linear_rows_jet_bound
+    (X₀ := E n) (Y₀ := shapeReadForm n) (Z₀ := S →L[ℝ] E q)
+    (q := q) (r := r) (b := b) (K := K) hΩ hb B T row R hsum hT hrow hR
 
 end CriticalEmbedding.ThirdBatch09

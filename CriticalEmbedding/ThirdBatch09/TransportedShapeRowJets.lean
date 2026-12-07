@@ -122,7 +122,17 @@ theorem normalizedNormalShapeRow_transport_jetBudget
     (NewBatch09.normalizedNormalShapeRow μ f ν)
     (NewBatch09.normalizedNormalShapeRow μ (f + μ • u) (ShapeResponse.transportedColumn f u μ ν))
     V Q Rold Hf Hu (ShapeResponse.transportedColumn_eq f u hμ.ne' ν)
-    (transportedRow_eqOn_sum μ hμ.ne' f u ν O hO hf hu hn) hν hQ hold hHf hHu
+    (by
+      intro x hx
+      apply ContinuousLinearMap.ext
+      intro v
+      apply ContinuousLinearMap.ext
+      intro w
+      have h := transportedRow_eqOn_sum (n := n) (N := N)
+        μ hμ.ne' f u ν O hO hf hu hn hx
+      have hvw := congrArg (fun A : X →L[ℝ] X →L[ℝ] ℝ => A v w) h
+      simpa only [Pi.add_apply, ContinuousLinearMap.add_apply,
+        NewBatch09.normalHessianPair_apply] using hvw) hν hQ hold hHf hHu
 
 open Installation.FirstJetClass
 
