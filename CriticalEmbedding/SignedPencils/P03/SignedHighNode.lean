@@ -58,7 +58,7 @@ theorem mixedRieszMatrixPencil_rank_add_nullity {n : ℕ}
       finrank ℝ (StrongDual ℝ X) := by
   let B := mixedStressRieszPencil j C u
   change (LinearMap.toMatrix b e B.toLinearMap).rank + _ = _
-  rw [Matrix.rank_eq_finrank_range_toLin _ b e,Matrix.toLin_toMatrix,← mixedStressRieszPencil_ker]
+  rw [Matrix.rank_eq_finrank_range_toLin _ e b,Matrix.toLin_toMatrix,← mixedStressRieszPencil_ker]
   exact B.toLinearMap.finrank_range_add_finrank_ker
 
 /-- The intrinsic left stresses are exactly the orthogonal cokernel used

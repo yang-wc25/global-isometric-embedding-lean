@@ -66,6 +66,8 @@ the same dimension, by transposition in independently chosen finite bases. -/
 theorem held_left_right_finrank_eq {n : ℕ} (hn : finrank ℝ X = n)
     (hK : finrank ℝ C.ker = n) (u : X) :
     finrank ℝ (leftAt W C u) = finrank ℝ (rightAt W C u) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let bX := Module.finBasisOfFinrankEq ℝ X hn
   let bK := Module.finBasisOfFinrankEq ℝ C.ker hK
   let L : C.ker →ₗ[ℝ] Module.Dual ℝ X := (kernelForm W C).flip u
@@ -77,7 +79,7 @@ theorem held_left_right_finrank_eq {n : ℕ} (hn : finrank ℝ X = n)
     rw [LinearMap.toMatrix_apply, Basis.dualBasis_repr, heldMatrixPencil_entry]
     rfl
   have hr : M.transpose.rank = finrank ℝ L.range := by
-    rw [← ht, Matrix.rank_eq_finrank_range_toLin _ bK bX.dualBasis,
+    rw [← ht, Matrix.rank_eq_finrank_range_toLin _ bX.dualBasis bK,
       Matrix.toLin_toMatrix]
   have hleft := L.finrank_range_add_finrank_ker
   have hright := heldMatrixPencil_rank_add_right W C hn bX bK u
@@ -94,6 +96,8 @@ theorem heldStressPencil_highCorank {n c : ℕ} (hn : finrank ℝ X = n)
     (D : Submodule ℝ X) (hD : pencilTestDim c n + 1 ≤ finrank ℝ D) :
     ∃ u : D, u ≠ 0 ∧ c ≤ finrank ℝ (rightAt W C (u : X)) ∧
       c ≤ finrank ℝ (leftAt W C (u : X)) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   have hK := heldKernel_finrank W C hW hE hC
   let bX := Module.finBasisOfFinrankEq ℝ X hn
   let bK := Module.finBasisOfFinrankEq ℝ C.ker hK

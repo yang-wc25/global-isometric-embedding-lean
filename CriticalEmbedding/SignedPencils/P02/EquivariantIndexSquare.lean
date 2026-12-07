@@ -187,17 +187,24 @@ variable {E F : Type*} [AddCommGroup E] [Module ℂ E]
 /-- The difference of the characters of the two actual tensor operators.
 This is the exterior factor in the Fredholm commuting-square calculation. -/
 theorem exterior_tensor_index_difference :
-    linearIndexTrace (T.lTensor (parityExteriorSpace V true))
+    linearIndexTrace (K := ℂ) (E := parityExteriorSpace V true ⊗[ℂ] E)
+        (F := parityExteriorSpace V true ⊗[ℂ] F) (T.lTensor (parityExteriorSpace V true))
         (TensorProduct.map (parityExteriorAction V true) A)
         (TensorProduct.map (parityExteriorAction V true) B)
-        (tensor_intertwines T h (parityExteriorAction V true)) -
-      linearIndexTrace (T.lTensor (parityExteriorSpace V false))
+        (fun z : parityExteriorSpace V true ⊗[ℂ] E =>
+          tensor_intertwines (K := ℂ) (E := E) (F := F) (Q := parityExteriorSpace V true)
+            T (a := A) (b := B) h (parityExteriorAction V true) z) -
+      linearIndexTrace (K := ℂ) (E := parityExteriorSpace V false ⊗[ℂ] E)
+        (F := parityExteriorSpace V false ⊗[ℂ] F) (T.lTensor (parityExteriorSpace V false))
         (TensorProduct.map (parityExteriorAction V false) A)
         (TensorProduct.map (parityExteriorAction V false) B)
-        (tensor_intertwines T h (parityExteriorAction V false)) =
+        (fun z : parityExteriorSpace V false ⊗[ℂ] E =>
+          tensor_intertwines (K := ℂ) (E := E) (F := F) (Q := parityExteriorSpace V false)
+            T (a := A) (b := B) h (parityExteriorAction V false) z) =
       (2 : ℂ) ^ Module.finrank ℂ V * linearIndexTrace T A B h := by
-  rw [linearIndexTrace_lTensor, linearIndexTrace_lTensor, ← sub_mul,
-    exterior_even_sub_odd_trace]
+  rw [linearIndexTrace_lTensor (Q := parityExteriorSpace V true) T A B h (parityExteriorAction V true),
+    linearIndexTrace_lTensor (Q := parityExteriorSpace V false) T A B h (parityExteriorAction V false),
+    ← sub_mul, exterior_even_sub_odd_trace]
 
 end TensorCharacter
 

@@ -6,6 +6,8 @@ import CriticalEmbedding.SignedPencils.P03.SignedSheetAvoidance
 import CriticalEmbedding.SignedPencils.P03.LeftRadicalElection
 import CriticalEmbedding.SignedPencils.P03.DefinitePolynomialElection
 import CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint
+import CriticalEmbedding.SignedPencils.P03.IntrinsicCubicRank
+import CriticalEmbedding.SignedPencils.P03.WeakRankOpenElection
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase

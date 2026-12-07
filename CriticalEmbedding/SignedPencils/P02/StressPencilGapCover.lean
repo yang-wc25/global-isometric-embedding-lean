@@ -1,6 +1,7 @@
 import CriticalEmbedding.SignedPencils.Checks.Pointwise
 import CriticalEmbedding.SignedPencils.P02.TestPlaneGapCover
 import Mathlib.LinearAlgebra.Dual.Basis
+import Mathlib.Algebra.Module.NatInt
 
 /-!
 # The projective gap cover of the held stress pencil
@@ -80,7 +81,7 @@ theorem mem_heldLeft_iff {n : ℕ} (bX : Basis (Fin n) ℝ X) (u : X) (q : C.ker
 theorem heldMatrixPencil_rank {n : ℕ} (bX : Basis (Fin n) ℝ X)
     (bK : Basis (Fin n) ℝ C.ker) (u : X) :
     (heldMatrixPencil W C bX bK u).rank = finrank ℝ (pencilAt W C u).range := by
-  rw [Matrix.rank_eq_finrank_range_toLin _ bX bK.dualBasis]
+  rw [Matrix.rank_eq_finrank_range_toLin _ bK.dualBasis bX]
   change finrank ℝ ((Matrix.toLin bX bK.dualBasis)
     ((LinearMap.toMatrix bX bK.dualBasis) (heldPencil W C u))).range = _
   rw [Matrix.toLin_toMatrix] <;> rfl
@@ -100,7 +101,9 @@ and surjectivity of the actual residual measurement. -/
 theorem heldKernel_finrank {n : ℕ} (hW : finrank ℝ W = 2 * n - 1)
     (hE : finrank ℝ E = n - 1) (hC : Function.Surjective C) :
     finrank ℝ C.ker = n := by
-  have h := C.finrank_range_add_finrank_ker
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  have h : finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ W :=
+    LinearMap.finrank_range_add_finrank_ker C
   rw [LinearMap.range_eq_top.mpr hC] at h
   simp only [finrank_top, hE, hW] at h
   omega
@@ -142,6 +145,8 @@ theorem heldStressPencil_gapCover {n c : ℕ} (hn : finrank ℝ X = n)
       (⋃ j, Y j = univ) ∧ (∀ j, IsClosed (Y j) ∧ IsCompact (Y j)) ∧
         ∀ j, Y j ⊆ {x | singularGap n j (fun i =>
           projectiveSingularValue (coordinatePencil (heldMatrixPencil W C bX bK) D e) i x)} := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
   let bX := Module.finBasisOfFinrankEq ℝ X hn
   let bK := Module.finBasisOfFinrankEq ℝ C.ker (heldKernel_finrank W C hW hE hC)
   refine ⟨bX, bK, ?_⟩

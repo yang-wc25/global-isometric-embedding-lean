@@ -120,10 +120,7 @@ theorem whitened_gaussian_curl_solution (U : Matrix ι (Fin 2) ℂ)
         gaussianPolynomialDerivative m (W.col 0) g₂ - gaussianPolynomialDerivative m (W.col 1) g₁) ∧
       gaussianPolynomialDerivative m (W.col 0) (g₂ + gaussianPolynomialAdjoint m (W.col 1) Y) =
         gaussianPolynomialDerivative m (W.col 1) (g₁ + gaussianPolynomialAdjoint m (W.col 0) Y) := by
-  let hK := twoColumnOperator_isHermitian U
-  let V : Matrix ι ι ℂ := hK.eigenvectorUnitary
-  let W := Vᴴ * U
-  let e := fun i => (hK.eigenvalues i : ℂ)
+  intro hK V W e
   have hdg : polynomialCurlMatrix (W.col 0) (W.col 1) = Matrix.diagonal e :=
     polynomialCurlMatrix_in_eigenframe U
   have hrow (i j : ι) :

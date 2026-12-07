@@ -32,43 +32,39 @@ def sumComplementIso (P : FiniteProjectorBundle.{u,v} B) :
   let p := P.projection
   have hp (b : B) (x : P.space) : p b (p b x) = p b x :=
     DFunLike.congr_fun (P.idempotent b) x
-  refine
-    { forward := fun b => (p b).coprod (1 - p b)
-      backward := fun b => (p b).prod (1 - p b)
-      continuous_forward := ?_
-      continuous_backward := ?_
-      left_inv := ?_
-      right_inv := ?_
-      source_support := ?_
-      target_support := ?_ }
-  · apply continuous_clm_apply.mpr
+  let q (b : B) : P.space →L[ℂ] P.space := 1 - p b
+  let f (b : B) : (P.space × P.space) →L[ℂ] P.space := (p b).coprod (q b)
+  let g (b : B) : P.space →L[ℂ] (P.space × P.space) := (p b).prod (q b)
+  have hf : Continuous f := by
+    apply continuous_clm_apply.mpr
     intro x
-    exact (P.continuous_projection.clm_apply continuous_const).add
-      (continuous_const.sub (P.continuous_projection.clm_apply continuous_const))
-  · apply continuous_clm_apply.mpr
+    exact (P.continuous_projection.clm_apply (continuous_const (y := x.1))).add
+      ((continuous_const (y := x.2)).sub (P.continuous_projection.clm_apply (continuous_const (y := x.2))))
+  have hg : Continuous g := by
+    apply continuous_clm_apply.mpr
     intro x
-    exact (P.continuous_projection.clm_apply continuous_const).prodMk
-      (continuous_const.sub (P.continuous_projection.clm_apply continuous_const))
-  · intro b
-    apply ContinuousLinearMap.ext
-    rintro ⟨x,y⟩
+    exact (P.continuous_projection.clm_apply (continuous_const (y := x))).prodMk
+      ((continuous_const (y := x)).sub (P.continuous_projection.clm_apply (continuous_const (y := x))))
+  have hleft (b : B) (x y : P.space) :
+      g b (f b (x,y)) = (p b x,y - p b y) := by
     change (p b (p b x + (y - p b y)), p b x + (y - p b y) - p b (p b x + (y - p b y))) =
       (p b x, y - p b y)
-    simp [map_add, map_sub, hp] <;> congr 1 <;> abel
-  · intro b
-    apply ContinuousLinearMap.ext
-    intro x
+    apply Prod.ext <;> simp [map_add,map_sub,hp] <;> abel
+  have hright (b : B) (x : P.space) : f b (g b x) = x := by
     change p b (p b x) + ((x - p b x) - p b (x - p b x)) = x
-    simp [map_sub, hp] <;> abel
-  · intro b
-    apply ContinuousLinearMap.ext
-    rintro ⟨x,y⟩
+    simp [map_sub,hp] <;> abel
+  have hsource (b : B) (x y : P.space) : f b (p b x,y - p b y) = f b (x,y) := by
     change p b (p b x) + ((y - p b y) - p b (y - p b y)) = p b x + (y - p b y)
-    simp [map_sub, hp]
-  · intro b
-    apply ContinuousLinearMap.ext
-    intro x
-    rfl
+    simp [map_sub,hp]
+  exact
+    { forward := f
+      backward := g
+      continuous_forward := hf
+      continuous_backward := hg
+      left_inv := fun b => ContinuousLinearMap.ext fun x => hleft b x.1 x.2
+      right_inv := fun b => ContinuousLinearMap.ext (hright b)
+      source_support := fun b => ContinuousLinearMap.ext fun x => hsource b x.1 x.2
+      target_support := fun _ => ContinuousLinearMap.ext fun _ => rfl }
 
 abbrev KZero (B : Type u) [TopologicalSpace B] :=
   Algebra.GrothendieckAddGroup (IsoClass.{u,v} B)
@@ -99,7 +95,8 @@ theorem kClass_copies (P : FiniteProjectorBundle.{u,v} B) (n : ℕ) :
     have h : classOf (P.copies 0) = 0 :=
       (classOf_eq_iff _ zeroBundle).mpr ⟨Iso.ofAmbientEquiv
         ((LinearEquiv.ofSubsingleton (R := ℂ) (Fin 0 → P.space)
-          (ULift.{v} (Fin 0 → ℂ))).toContinuousLinearEquiv) (fun _ _ => Subsingleton.elim _ _)⟩
+          (ULift.{v} (Fin 0 → ℂ))).toContinuousLinearEquiv)
+          (fun _ _ => @Subsingleton.elim (ULift.{v} (Fin 0 → ℂ)) inferInstance _ _)⟩
     simp [kClass, h]
   | succ n ih =>
     have h : classOf (P.copies (n+1)) = classOf (P.directSum (P.copies n)) :=
