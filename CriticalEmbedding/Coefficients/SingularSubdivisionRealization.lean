@@ -305,7 +305,8 @@ theorem library_boundary (X : TopCat.{w}) (R : C) (k : ℕ) (c : SingularChain X
   refine on_atoms (L.comp (coordinatesToComplex X R (k+1)))
     ((coordinatesToComplex X R k).comp (differential X k)) ?_ c
   intro σ
-  change coordinatesToComplex X R (k+1) (atom σ) ≫ _=coordinatesToComplex X R k (differential X k (atom σ))
+  change coordinatesToComplex X R (k+1) (atom σ) ≫ ((TopCat.toSSet.obj X).chainComplex R).d (k+1) k=
+    coordinatesToComplex X R k (differential X k (atom σ))
   simp only [coordinatesToComplex_atom,SSet.ιChainComplex_d,differential_atom,map_sum,map_smul]
 
 end LibraryComplex

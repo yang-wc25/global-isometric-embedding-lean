@@ -111,11 +111,18 @@ theorem eq_of_subspace_homotopy {X Y : TopPair.{w}} (f g : X ⟶ Y) (R : C) (n :
     (h : TopCat.Homotopy (TopPair.Hom.snd f) (TopPair.Hom.snd g))
     (vanish : IsZero ((TopCat.toSSet.obj Y.fst).homology R (n+1))) :
     (relative R (n+1)).map f=(relative R (n+1)).map g := by
-  letI := boundary_mono Y R n vanish
-  apply (cancel_mono ((singularPair Y).homologyδ R (n+1) n)).mp
-  rw [← boundary_natural,← boundary_natural]
-  exact congrArg (fun e => (singularPair X).homologyδ R (n+1) n ≫ e)
-    (h.toSSet.congr_homologyMap R n)
+  let dX : (relative R (n+1)).obj X ⟶ (TopCat.toSSet.obj X.snd).homology R n :=
+    (singularPair X).homologyδ R (n+1) n rfl
+  let dY : (relative R (n+1)).obj Y ⟶ (TopCat.toSSet.obj Y.snd).homology R n :=
+    (singularPair Y).homologyδ R (n+1) n rfl
+  letI : Mono dY := boundary_mono Y R n vanish
+  apply (cancel_mono dY).mp
+  calc
+    (relative R (n+1)).map f ≫ dY =
+        dX ≫ SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd f)) R n := (boundary_natural f R n).symm
+    _ = dX ≫ SSet.homologyMap (TopCat.toSSet.map (TopPair.Hom.snd g)) R n :=
+      congrArg (fun e => dX ≫ e) (h.toSSet.congr_homologyMap R n)
+    _ = (relative R (n+1)).map g ≫ dY := boundary_natural g R n
 
 /-- In degree zero the quotient from ambient homology is always epi;
 no positive-degree vanishing is needed here. -/
