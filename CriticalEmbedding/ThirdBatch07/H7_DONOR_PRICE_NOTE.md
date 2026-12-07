@@ -185,3 +185,26 @@ The donor coefficients remain signed through aggregation by actual donor, formal
 Changing row r to -r leaves donor cosine coefficients unchanged and negates donor sine coefficients. For an already factored tangent symbol dtheta_r odot eta, the covector instead negates in the cosine case and stays unchanged in the sine case, because dtheta also reverses. A spatially variable phase offset must be absorbed into the true coefficient field and its old-width derivative budget. Equality used to transfer jets must hold on the actual open domain or observation germs.
 
 These are source-level reuse and pricing identifications. The original physical potential differentials, old normal fields, protected supports and same-history model errors remain required. The concurrent executor recovery and refused Q1 lock attempt in the linked archive add no mathematical acceptance and do not close H7.
+
+## Explicit price of one pulse-receiving H4 group
+
+Keep a fixed site sigma, its assigned color/type and one group l. Set h=delta_0 d_(i_sigma,l), epsilon>0, and lambda_t=(-1)^t binom(4,t)/24 for t=0,...,4. The three master occurrences are u_l, v_l and u_l+v_l; keep their labels even if material values coincide. There are at most two protected copies per five-slot payment. With the paper's fixed pulse amplitude one, each slow signed occurrence has the literal form
+
+    q_(b,t,c) = (-2 h lambda_t / epsilon^2) chi_sigma pi_c rho,
+    rho = norm(K_ref at the actual older pulse angle).
+
+The coefficient sign uses the negative normal-strain convention and remains in the physical field. It is not a bound. Fix X_sigma >= sup |chi_sigma| before C and use the reference interval ceiling, or the R13 ceiling B_K selected before the actual fiber and angle. The pre-C value price V_(b,t,c)=2 |h| |lambda_t| X_sigma B_K / epsilon^2 is valid on the observation set when the assigned copy weight lies in [0,1] on the relevant slow support. No global bound chi_sigma<=1 is assumed. The reference pulse inventory m_pulse is unrelated to the color/overlap integer also denoted m in the paper.
+
+Since sum_t |lambda_t|=16/24=2/3, the full 3*5*2 occurrence list has
+
+    sum_e V_e <= 8 |h| X_sigma B_K / epsilon^2.
+
+The two copies remain in this supremum sum: sum_copy sup pi_copy need not equal one. For grade g=J+1, choose the actual three terminal profile budgets on the same fixed compact chart data, and let P_* dominate those witnesses. Reusing the explicit R11 product-and-sum proof, this group's contribution to its occurrence price is at most
+
+    2^g P_* (30 + 8 |h| X_sigma B_K / epsilon^2).
+
+The R11 outer padding +1 is counted once per actual donor, not once per group or routed occurrence. For distinct chart data, first take a common bound over the finite actual chart/profile list. This is an available explicit choice of price; it is not an upper bound on an arbitrary opaque existential witness returned by R11. Zero rows may be omitted when the actual routing omits them; retaining them keeps their safe +1 occurrence costs. Pair and ordinary payments still require their own value prices and complete occurrence lists.
+
+For choosing pi, use the fixed envelope Khat_sigma=tsupport chi_sigma, distinct from a smaller site core. Original M2 and the common closed thickenings must supply a cover of this envelope by the actual good-copy opens. For any later rho the uncut coefficient g_t=(-2 h lambda_t/epsilon^2) chi_sigma rho has support contained in this envelope by multiplication alone. Incidence.exists_common_smooth_copy_partition chooses one partition before quantifying over all such coefficients; partition_decomposes_supported_coefficient also applies without a smoothness premise. No nonzero lower bound for rho or equality of supports is needed for this step. A full smooth partition has nonnegative weights at most one globally. If a supplied finite menu gives normalization only on the envelope, use that restricted bound. A chosen pi_C may depend on the already fixed C while retaining the pre-C value bound one. Its positive derivative price must be bought before all later histories and scales; changing the good-copy opens with that later history requires a common buffer or a separate uniform proof.
+
+TeX 339, 579-592, 695-717, 733-741, 800-810, 2067-2079, 2219-2227 and 2251-2256 supply the stated selection order. The missing source identity is still the actual unscaled b_j on the open native domain, equal to the signed sum of every occurrence routed to that very donor, with all its other payment types. SiteAmplitudeCoupling, MeasuringCoupling.measured_first_on_site, Funded.quintuple_payment and GoodCopyPartition already provide regrouping, the true five firsts, tensor payment and copy splitting. TerminalFourierData does not define the strong b_j. No new wrapper, public theorem, native result or H7 closure is asserted by this explicit accounting.
