@@ -336,7 +336,7 @@ private theorem exists_pulse_hessian_prices (J m : ℕ) (ψ : Xₕ → ℝ) (K �
     rw [eqZ]
     change iteratedFDeriv ℝ 2 (L ∘ joint) y ![v₁,w₁] =
       L (iteratedFDeriv ℝ 2 joint y ![v₁,w₁]) at expr
-    simpa only [iteratedFDeriv_two_apply] using expr
+    simpa [hessian,iteratedFDeriv_two_apply] using expr
   have actualSlot := ph_hessian_slot f u θ O hO rf ru rθ y v₁ w₁ hy
   change hessian Z y v₁ w₁ - purchase y v₁ w₁ = L ((F₁ y+F₂ y)+F₃ y)
   rw [slot, eqB hy]
@@ -1082,6 +1082,7 @@ private theorem pulse_raw_transfer (J : ℕ) (O S : Set Xᵣ) (hO : IsOpen O) (h
     intro y hy
     have dP := (hP.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
     have dU := (hU.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    change fderiv ℝ next (c+(s:ℝ) • y) = _
     rw [same y hy,fderiv_add dP (dU.const_smul μ),fderiv_const_smul dU] <;> rfl
   have native := ph_congr hO hSO pull priced
   refine ⟨native.2.1,?_⟩

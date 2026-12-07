@@ -2092,6 +2092,7 @@ private theorem meanValue_eq_packet (T : TerminalFourierData Reg Res Mode D W)
   rw [weak] at h
   unfold TerminalFourierData.meanValue
   rw [h, add_assoc]
+  rfl
 
 end InstalledPacket
 
@@ -2552,7 +2553,7 @@ theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fin
   have ppBase : w.main.eventPhase = materialEventPhase T base := by
     rw [pp]
     funext o x
-    simp only [materialEventPhase, sameRows]
+    cases o <;> simp only [materialEventPhase, sameRows]
   obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w phBase ppBase valid
   have hsmall := bounds history prices
   have hcost : lead / C ^ 2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
