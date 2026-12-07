@@ -672,5 +672,34 @@
     "preserved_prior_graph_nodes": 26,
     "old_session_43228": "UNKNOWN",
     "Theorem1": "OPEN"
+  },
+  "helper_leaf_lake_candidate_checkpoint": {
+    "status": "PREPARED_STATIC_CANDIDATE04_FOUR_NATIVE_PREDECESSORS_PENDING",
+    "archive": "Logs/helper-lake-candidates-01/README.md",
+    "immutable_history": "Candidate01,02,03 and their reviews retained in full; later corrections append separate records.",
+    "latest_runner": {
+      "bytes": 151926,
+      "git_blob": "1e398e7d8e51af0ceb574c93c3fbae8ec8784444",
+      "sha256": "7aa9dd9dc80c87b1285d0f087c1492ddd14736b0a8e89be86710db97a3575fb5"
+    },
+    "actual_helper_native02": {
+      "utc": "2026-12-07T01:12:10Z",
+      "tool_chunk": "528839",
+      "wrapper_exit": 72,
+      "status": "PRIMARY_BUSY_NO_WORKLOAD",
+      "Lean_commands": 0,
+      "session_created": false,
+      "queued_retry": false
+    },
+    "gates": "Four genuine strict native commands remain missing. A future single-use root decision, both original nonblocking leases, real production negative and actual transport/object evidence at L1/L2/L3 are mandatory.",
+    "mathematical_scope": "Only the already registered 3906-byte compact-to-open helper and 410-byte query; exact signature and all physical host/material/law obligations unchanged.",
+    "new_claims": 0,
+    "new_Lean_sources": 0,
+    "new_public_names": 0,
+    "new_native_acceptances": 0,
+    "preserved_prior_graph_nodes": 26,
+    "old_session_43228": "UNKNOWN",
+    "old_session_62332": "UNKNOWN",
+    "Theorem1": "OPEN"
   }
 }

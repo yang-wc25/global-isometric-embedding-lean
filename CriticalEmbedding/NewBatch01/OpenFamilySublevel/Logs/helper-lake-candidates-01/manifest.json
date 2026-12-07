@@ -1,0 +1,112 @@
+{
+  "schema": "B01_HELPER_LAKE_CANDIDATE_HISTORY_PUBLICATION_01",
+  "preparation_parent_observed": "8ae476a479f0df71e9f03c198eec8cd6da475c52",
+  "owned_prefix": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "files_excluding_this_manifest": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 24969,
+      "git_blob": "ee1a995b4350d14bce3ba35562b2f464c2f4128d",
+      "sha256": "2d251d7641fa76dd8160904b9e2927c3a5a7d506eb7e5e1b6a1c7531645642cf"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/README.md",
+      "bytes": 6484,
+      "git_blob": "337059bc920f705c9f6333c587ae9a772bcd3743",
+      "sha256": "adedeb392dd89969058b6f3646cbe742e757b129b91dd3b840f117ad83f38f3f"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/archive-control-records.json",
+      "bytes": 90927,
+      "git_blob": "8509a50a4967562a61dd8e86f5497be9f10c0b46",
+      "sha256": "26ca9da87c2576785bb462a54de10ccde8798c2e9b78afa2a124fce4ddff8fa9"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-01-source-and-reviews.json",
+      "bytes": 398883,
+      "git_blob": "b199edca9198464f7fdc3ae1b5dd264cd14fda65",
+      "sha256": "0c99f87b1fa510cb42fdad30f62fe109db895bb597622777aa0c7683e440634b"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-02-diffs.json",
+      "bytes": 300840,
+      "git_blob": "97a10ca85cfdab677abebcddc08ff694dfa0ae3f",
+      "sha256": "28a3959e9a9857cdd42d4639adcfc9af40f1f24507d2e9663283275bf352c66a"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-02-source-and-reviews.json",
+      "bytes": 292287,
+      "git_blob": "c5051ba633490dcf510f467e81f205c8bd7c7c66",
+      "sha256": "4417e8ad85ac66f705f98a6d0abf5eacaf46c2e29ed9996c54b4daddf2586e23"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-03-diffs.json",
+      "bytes": 189608,
+      "git_blob": "a155cac891cc586e7bd7987ef02f5da9cbbda667",
+      "sha256": "208c3ca2f4806315de6954e1407508ef077870a4dec0f979b2ba325fcd53626a"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-03-source-and-independent-review.json",
+      "bytes": 271774,
+      "git_blob": "1711fe920a04a6b8bddbea153f42e5b00b7d781c",
+      "sha256": "062e247338c8d50209b7c9430c3a5ee42ab6758620129a495e7a2dc588c3d2e5"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/candidate-04-source-diff-and-reviews.json",
+      "bytes": 192941,
+      "git_blob": "3e56e095f96a4822ddb0cbb46c3c4eb31921be9d",
+      "sha256": "614c0a45bc2d6fd27d9b47ea03e854b1b9c66d2ebeb0ef1001f0bf446acc81e5"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/history-locator-correction-documents.json",
+      "bytes": 43933,
+      "git_blob": "6d201bc6bcdb9820d79f44d5a142c744c1860ccd",
+      "sha256": "3852fb29834da7a907bbd0b2e9c751cf027c0670d9b75c3c6805b0b2bff3be49"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/native02-busy-evidence-and-review.json",
+      "bytes": 32013,
+      "git_blob": "a8e97686c87aab341b506848655f62037e8475a7",
+      "sha256": "f05519ef8a0d87129adf4c3ea314c607e455a9b7baa3be4b52fddbb0cc50a87c"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/supplement-01-warning-origin.json",
+      "bytes": 2502,
+      "git_blob": "1efce494c25facb4ce8009561895bcfb86170009",
+      "sha256": "26ff1a774b3b75403f72f94fd5bdcff7a4398cb50d655e0cfc124a0d299a624e"
+    },
+    {
+      "path": "Logs/helper-lake-candidates-01/supplement-02-candidate03-root-and-locator-reviews.json",
+      "bytes": 12369,
+      "git_blob": "4dd64aa54012b818519561dcb21e4a903061c34d",
+      "sha256": "902742ad673bdd60131fc328bfd1d6c4152bdbca464cf0aefbcdf2b3d6b6da42"
+    },
+    {
+      "path": "dag.json",
+      "bytes": 34044,
+      "git_blob": "3b857b721d835b5b89737aa75a7d93e159ac1426",
+      "sha256": "d63eeb3b79ee23d16f148afb499d44bc53a0394b7a570ca2a3f78ac96e731e91"
+    }
+  ],
+  "history": {
+    "containers": 9,
+    "unique_members": 93,
+    "member_bytes": 1628653
+  },
+  "native02_actual_evidence": {
+    "containers": 1,
+    "unique_members": 6,
+    "member_bytes": 27629,
+    "actual_wrapper_exit": 72,
+    "actual_Lean_commands": 0
+  },
+  "metadata": {
+    "full_originals": 12,
+    "member_bytes": 81021
+  },
+  "latest_candidate": "04 static root and independent PASS; no execution",
+  "new_claims": 0,
+  "canonical_Lean_changes": 0,
+  "new_native_acceptances": 0,
+  "Theorem1": "OPEN"
+}

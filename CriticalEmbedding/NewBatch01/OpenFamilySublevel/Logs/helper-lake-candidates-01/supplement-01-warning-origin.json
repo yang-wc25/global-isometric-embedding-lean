@@ -1,0 +1,15 @@
+{
+  "format": "utf8-file-contents-v1",
+  "path_base": "helper-leaf-lake-preparation-v1",
+  "source_count": 1,
+  "source_bytes": 2079,
+  "files": [
+    {
+      "path": "helper-warning-origin-source-check.md",
+      "bytes": 2079,
+      "git_blob": "a416def45c8821ad7c2f3b92e820920b45dd9111",
+      "sha256": "9d002cd56b779bfa819c86e71e3df751b7efec5060ceaafc4b27eb230c89fb24",
+      "content_utf8": "# Source check: strict Lean diagnostics and package import warnings\n\nThis is a read-only source distinction for the frozen 3,906-byte helper. It is not a new native or Lake result, warning waiver, or source revision.\n\nAt Lean commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, `Lake.fetchImportInfo` emits the package diagnostic about a missing `module` header while Lake inspects imports of a non-module source. Lines 416–424 distinguish the current package from an imported package whose library requires the module system. The installed source and a fresh full GitHub read at the pinned commit have the same 67,492 bytes, Git blob `2c82aefd2a2f0df17e438ef03d9cfc542e9e506d`, SHA-256 `c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69`. [Pinned Lake source](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/Build/Module.lean#L404-L424)\n\nThe Lean elaborator separately implements `warningAsError` in `Lean.logAt`, converting a warning severity to error when the option is enabled. The installed and freshly retrieved pinned source match at 7,914 bytes, Git blob `3d40ada008ff57e9c82568661f3c4ecf928f9280`, SHA-256 `02baad29b943ef9f7dbd26627b147c306505393a4578030c63d41d95816953ab`. [Pinned Lean source](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Lean/Log.lean#L105-L125)\n\nConsequently, an ordinary Lake build's package-header warning is not evidence that the separately specified direct Lean invocation must fail on that same warning. The four native commands still require the exact strict flag and actual successful exits; their complete streams and printed types/axioms remain subject to review. Package warnings retain the already registered policy and full raw review. This source distinction supplies no prediction that the unrun helper will compile.\n\nThe frozen helper, query, four native commands, three Lake gates and all acceptance requirements are unchanged. No Lean/Lake/bwrap/lock or candidate entrypoint was executed for this check. Theorem 1 remains OPEN.\n"
+    }
+  ]
+}
