@@ -97,7 +97,8 @@ theorem scheduled_embedding_of_same_return_estimates {S : Type v}
   have hFs (j : ℕ) : ContMDiff IM IV ∞ (F j) := by
     have heq : F j = μ • Werr j + Fbar j := sub_eq_iff_eq_add.mp (hdiff j)
     rw [heq]
-    exact ((herr j).const_smul μ).add (hbar j)
+    exact ((show ContDiff ℝ ∞ (fun z : V => μ • z) from
+      contDiff_id.const_smul μ).contMDiff.comp (herr j)).add (hbar j)
   have hFstep (j : ℕ) : F (j + 1) = F j + μ • returnMap j := by
     funext x
     simpa only [F, Pi.add_apply, hmove, Pi.smul_apply] using hstep j x
@@ -108,7 +109,8 @@ theorem scheduled_embedding_of_same_return_estimates {S : Type v}
     have hrec : μ⁻¹ • (F (j + 1) - F j) = returnMap j := by
       rw [heq, smul_smul, inv_mul_cancel₀ hμ.ne', one_smul]
     rw [← hrec]
-    exact ((hFs (j + 1)).sub (hFs j)).const_smul (μ⁻¹ : ℝ)
+    exact (show ContDiff ℝ ∞ (fun z : V => (μ⁻¹ : ℝ) • z) from
+      contDiff_id.const_smul (μ⁻¹ : ℝ)).contMDiff.comp ((hFs (j + 1)).sub (hFs j))
   have hpos (j : ℕ) : 0 < h j := by
     rw [amplitude_closed_form h h0 hnext j]
     exact Real.rpow_pos_of_pos h0 _
@@ -174,11 +176,11 @@ theorem scheduled_embedding_of_same_return_estimates {S : Type v}
       (by
         intro t ht
         obtain rfl : t = 0 := Nat.le_zero.mp ht
-        simpa only [pow_zero, one_mul, mul_one, Nat.sub_zero, norm_iteratedFDeriv_one] using herrJet)
+        simpa only [pow_zero, one_mul, mul_one, Nat.sub_zero, Nat.zero_add, norm_iteratedFDeriv_one] using herrJet)
       (by
         intro t ht
         obtain rfl : t = 0 := Nat.le_zero.mp ht
-        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_one] using hfirst x j)
+        simpa only [pow_zero, one_mul, Nat.zero_add, norm_iteratedFDeriv_one] using hfirst x j)
     refine ⟨CT + R + 2 * (‖v‖ * ‖w‖) * (2 : ℝ)^m * A * C r, ?_, hpaid⟩
     rw [hFstep j]
     simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hbnd
