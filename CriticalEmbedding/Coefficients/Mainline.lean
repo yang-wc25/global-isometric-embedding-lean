@@ -148,6 +148,14 @@ import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
 import CriticalEmbedding.Coefficients.InstalledMixedAngularRank
 import CriticalEmbedding.Coefficients.InstalledReferenceFourier
 import CriticalEmbedding.Coefficients.PhysicalDonorStrength
+import CriticalEmbedding.Coefficients.OriginalBasicStressRank
+import CriticalEmbedding.Coefficients.OriginalPrimitiveColumns
+import CriticalEmbedding.Coefficients.NativeHeldLineCancellation
+import CriticalEmbedding.Coefficients.NativeMainlineElection
+import CriticalEmbedding.Coefficients.NativeTerminalWindow
+import CriticalEmbedding.Coefficients.FixedNormalParameterChart
+import CriticalEmbedding.Coefficients.MovedAngularVariation
+import CriticalEmbedding.Coefficients.NativeTerminalElection
 
 /-!
 # Coefficients mainline exports
@@ -313,4 +321,16 @@ family preserves the installed energy and the exact four-part mean.
 The donor transition uses reciprocal interpolation: its inverse has a
 uniform 1/C error from the limiting left multiplier, and the already
 chosen protected partitions retain their exact constant weights.
+The unified native election now constructs its own subordinate atlas
+and combinatorial inventory from a fixed absolute dimension threshold.
+One raw tuple and one integer candidate provide all complex basic ranks,
+real cotangent pencil direction bounds, paid scalar jets, original metric
+floors and moving kernel geometry. The actual unordered stress columns
+identify the full held and optional residual operators in one material
+frame. Normal coefficient derivatives are computed at every parameter
+of the original sphere chart. One early normal ball therefore supplies
+the full mixed angular rank and exact terminal Fourier mean on the same
+later coefficient window. An explicit short-step line cancellation is
+available; constructing a global full-rank connecting homotopy remains
+separate from the stable comparison itself.
 -/

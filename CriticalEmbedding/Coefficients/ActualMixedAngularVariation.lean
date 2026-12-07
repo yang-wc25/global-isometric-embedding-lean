@@ -69,7 +69,7 @@ theorem UnitReferenceSeed.mixedParameterVariation_hasDerivAt (x : M) (row : ℝ 
   ring_nf
   <;> abel
 
-private theorem detect_of_span (row : OldLine n → Module.Dual ℝ W) (s : Finset (OldLine n))
+theorem detect_of_span (row : OldLine n → Module.Dual ℝ W) (s : Finset (OldLine n))
     (hs : Submodule.span ℝ (Set.range fun i : s => row i.val)=⊤) (w : W) (hw : ∀ i : s, row i.val w=0) : w=0 := by
   let ev : Module.Dual ℝ W →ₗ[ℝ] ℝ := {
     toFun := fun l => l w
@@ -84,7 +84,7 @@ private theorem detect_of_span (row : OldLine n → Module.Dual ℝ W) (s : Fins
   have hz : l w = 0 := hspan (by rw [hs]; exact Submodule.mem_top)
   exact one_ne_zero (hl.symm.trans hz)
 
-private theorem weighted_extension {ι : Type*} [Fintype ι] (s : Finset ι) (d : s → ℝ) (c : ι → ℝ) :
+theorem weighted_extension {ι : Type*} [Fintype ι] (s : Finset ι) (d : s → ℝ) (c : ι → ℝ) :
     (∑ i, c i * (if hi : i ∈ s then d ⟨i,hi⟩ else 0)) = ∑ i : s, c i.val*d i := by
   let g (i : ι) := c i*(if hi : i∈s then d ⟨i,hi⟩ else 0)
   change (∑ i,g i) = _

@@ -1,0 +1,157 @@
+import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
+import CriticalEmbedding.Coefficients.FixedNormalParameterChart
+
+/-! The parameter derivative on each original normal coefficient chart,
+evaluated at a prescribed parameter of that chart. Its angular derivative
+uses the current coefficient-sphere tangents at every old label. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open Set Function Matrix Manifold Stress GlobalEmbedding.Paper Incidence Incidence.OldRows Incidence.OldClassification
+open scoped ContDiff InnerProductSpace Classical BigOperators
+
+variable {n : ℕ} {E M W : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [IsManifold 𝓘(ℝ,E) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,E) M] [CompactSpace M] {f : M → ReferenceAmbient n}
+  [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+  (seed : UnitReferenceSeed (E := E) f)
+
+local notation "Sₓ" => normalSpace (I := 𝓘(ℝ,E)) f
+local notation "Param" => NormalCoefficientParameters n
+
+def UnitReferenceSeed.normalVelocity (a : Param) (x : M) : Param →ₗ[ℝ] (OldLine n → FourEnergy →ₗ[ℝ] Sₓ x) where
+  toFun v i := energyColumnEquiv.symm (fderiv ℝ (seed.parameterColumns x) (a i) (v i))
+  map_add' v w := by funext i; change energyColumnEquiv.symm (_ (v i + w i)) = _; rw [map_add,map_add]; rfl
+  map_smul' c v := by funext i; change energyColumnEquiv.symm (_ (c • v i)) = _; rw [map_smul,map_smul]; rfl
+
+theorem UnitReferenceSeed.normalVelocity_lifts (a : Param) (x : M)
+    (K : OldLine n → FourEnergy →ₗ[ℝ] Sₓ x) (h : K∈sphereCoefficientTangents (fun i => seed.parameterNormal x (a i))) :
+    ∃ v : Param, seed.normalVelocity a x v=K := by
+  choose v hv using fun i => seed.parameterColumns_lifts x (a i) (K i) (h i (Finset.mem_univ i))
+  refine ⟨v,funext fun i => ?_⟩
+  change energyColumnEquiv.symm (fderiv ℝ (seed.parameterColumns x) (a i) (v i))=K i
+  rw [hv]
+  exact energyColumnEquiv.symm_apply_apply _
+
+theorem UnitReferenceSeed.normalVelocity_hasDerivAt (a v : Param) (i : OldLine n) (x : M) (u : FourEnergy) :
+    HasDerivAt (fun s : ℝ => seed.parameterNormal x ((a+s•v) i) u) (seed.normalVelocity a x v i u) 0 := by
+  let ev : EnergyColumnSpace (Sₓ x) →L[ℝ] Sₓ x := ({
+    toFun := fun H => (energyColumnEquiv.symm H : FourEnergy →ₗ[ℝ] Sₓ x) u
+    map_add' := fun H K => by rw [map_add]; rfl
+    map_smul' := fun c H => by rw [map_smul]; rfl } : EnergyColumnSpace (Sₓ x) →ₗ[ℝ] Sₓ x).toContinuousLinearMap
+  have he (p) : ev (seed.parameterColumns x p) = seed.parameterNormal x p u :=
+    congrArg (fun H : FourEnergy →ₗ[ℝ] Sₓ x => H u) (energyColumnEquiv.symm_apply_apply (seed.parameterNormal x p))
+  have ray : HasDerivAt (fun s : ℝ => a i + s • v i) (v i) 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const (v i)).const_add (a i)
+  have d := (seed.parameterColumns_contDiff x).differentiable (by simp) (a i)
+  have base : HasFDerivAt (seed.parameterColumns x) (fderiv ℝ (seed.parameterColumns x) (a i)) (a i+(0:ℝ)•v i) := by
+    simpa only [zero_smul,add_zero] using d.hasFDerivAt
+  have hv := ev.hasFDerivAt.comp_hasDerivAt 0 (base.comp_hasDerivAt 0 ray)
+  simpa only [he] using hv
+
+theorem UnitReferenceSeed.moved_normal_rank (a : Param) (x : M) (i : OldLine n)
+    (rank : 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range) :
+    3≤Module.finrank ℝ (seed.parameterNormal x (a i)).range := by
+  let A := (seed.deformed a i x).toLinearMap
+  let B := seed.parameterNormal x (a i)
+  let U : A.range →ₗ[ℝ] Sₓ x := A.range.subtype.codRestrict (Sₓ x) (by rintro ⟨_,u,rfl⟩; exact seed.deformed_normal a i x u)
+  let e : A.range →ₗ[ℝ] B.range := U.codRestrict B.range (by rintro ⟨_,u,rfl⟩; exact ⟨u,rfl⟩)
+  have inject : Injective e := fun u v huv => Subtype.ext (congrArg (fun t : B.range => t.val.val) huv)
+  exact rank.trans (LinearMap.finrank_le_finrank_of_injective inject)
+
+def UnitReferenceSeed.movedReading (a : Param) (x : M) (row : OldLine n → Module.Dual ℝ W)
+    (l : Sₓ x) (r : OldLine n → FourEnergy) : Param →ₗ[ℝ] Module.Dual ℝ W :=
+  (scalarIncidenceVariation row l r).comp (seed.normalVelocity a x)
+
+theorem UnitReferenceSeed.movedReading_hasDerivAt (a v : Param) (x : M) (row : OldLine n → Module.Dual ℝ W)
+    (l : Sₓ x) (r : OldLine n → FourEnergy) (w : W) :
+    HasDerivAt (fun s : ℝ => ∑ i, row i w * inner ℝ l.val (seed.deformed (a+s•v) i x (r i)))
+      (seed.movedReading a x row l r v w) 0 := by
+  change HasDerivAt _ (scalarIncidenceVariation row l r (seed.normalVelocity a x v) w) 0
+  rw [scalarIncidenceVariation_apply]
+  apply HasDerivAt.fun_sum
+  intro i _
+  exact ((innerSL ℝ l).hasFDerivAt.comp_hasDerivAt 0 (seed.normalVelocity_hasDerivAt a v i x (r i))).const_mul (row i w)
+
+def UnitReferenceSeed.movedMixed (a : Param) (x : M) (row rowDot : OldLine n → Module.Dual ℝ W)
+    (l leftDot : Sₓ x) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ) : Param →ₗ[ℝ] Module.Dual ℝ W :=
+  seed.movedReading a x rowDot l (integerEnergyValue A θ) +
+    seed.movedReading a x row leftDot (integerEnergyValue A θ) + seed.movedReading a x row l (integerEnergyVelocity A θ ω)
+
+theorem UnitReferenceSeed.movedMixed_hasDerivAt (a : Param) (x : M) (row : ℝ → OldLine n → Module.Dual ℝ W)
+    (rowDot : OldLine n → Module.Dual ℝ W) (l : ℝ → Sₓ x) (leftDot : Sₓ x)
+    (hrow : ∀ i w, HasDerivAt (fun t => row t i w) (rowDot i w) 0) (hl : HasDerivAt l leftDot 0)
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ)
+    (v : Param) (w : W) :
+    HasDerivAt (fun t => seed.movedReading a x (row t) (l t) (integerEnergyValue A (torusLine θ ω t)) v w)
+      (seed.movedMixed a x (row 0) rowDot (l 0) leftDot A θ ω v w) 0 := by
+  let H := seed.normalVelocity a x v
+  have dv (i : OldLine n) := (H i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A θ ω i)
+  have h (i : OldLine n) := (hrow i w).mul (hl.inner ℝ (dv i))
+  change HasDerivAt (fun t => ∑ i, row t i w * inner ℝ (l t) (H i (integerEnergyValue A (torusLine θ ω t) i))) _ 0
+  convert HasDerivAt.fun_sum (u := Finset.univ) (fun i _ => h i) using 1
+  simp only [torusLine_zero,UnitReferenceSeed.movedMixed,UnitReferenceSeed.movedReading,
+    LinearMap.add_apply,LinearMap.comp_apply,scalarIncidenceVariation_apply,Finset.sum_add_distrib,mul_add,H]
+  ring_nf <;> abel
+
+theorem UnitReferenceSeed.moved_mixed_onto (a : Param) (x : M) (rank : ∀ i, 3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (row rowDot : OldLine n → Module.Dual ℝ W) (l leftDot : Sₓ x) (hl : l ≠ 0)
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (θ : Fin (n/20) → Real.Angle) (ω : Fin (n/20) → ℝ)
+    (hspan : Submodule.span ℝ (Set.range fun i : varyingTorusRows A ω => row i.val)=⊤) :
+    Surjective ((seed.movedReading a x row l (integerEnergyValue A θ)).prod (seed.movedMixed a x row rowDot l leftDot A θ ω)) := by
+  intro target
+  let F := seed.movedReading a x row l (integerEnergyValue A θ)
+  let G := seed.movedMixed a x row rowDot l leftDot A θ ω
+  let s := varyingTorusRows A ω
+  let B (i : OldLine n) := seed.parameterNormal x (a i)
+  have rankB (i) : 3≤Module.finrank ℝ (B i).range := seed.moved_normal_rank a x i (rank i)
+  obtain ⟨c,hc⟩ := exists_tensor_sum_of_detects row (fun w hw => detect_of_span row s hspan w (fun i => hw i.val)) target.1
+  choose K hK hv using fun i => exists_rank_three_scalar_reading (B i) l hl (integerEnergyValue A θ i)
+    ((fourHarmonic_energy_coordinates accelerationEnergyCoordinates).1 _) (rankB i) (c i)
+  obtain ⟨v,hv'⟩ := seed.normalVelocity_lifts a x K (fun i _ => hK i)
+  have hF : F v = target.1 := by
+    ext w
+    change scalarIncidenceVariation row l (integerEnergyValue A θ) (seed.normalVelocity a x v) w=target.1 w
+    rw [hv',scalarIncidenceVariation_apply]
+    exact (Finset.sum_congr rfl fun i _ => congrArg (fun d : ℝ => row i w * d) (hv i)).trans (hc w)
+  obtain ⟨e,he⟩ := exists_tensor_sum_of_detects (fun i : s => row i.val) (detect_of_span row s hspan) (target.2-G v)
+  let d (i : OldLine n) := if h : i∈s then e ⟨i,h⟩ else 0
+  let y (i : OldLine n) := (d i/‖l‖^2) • l
+  have hy (i) : inner ℝ l (y i) = d i := by
+    rw [y,real_inner_smul_right,real_inner_self_eq_norm_sq,div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr hl))]
+  obtain ⟨J,hJ,zero,velocity⟩ := varying_four_harmonic_variations A (fun _ => accelerationEnergyCoordinates) θ ω B rankB y
+  obtain ⟨u,hu⟩ := seed.normalVelocity_lifts a x J hJ
+  have first (i) : J i (integerEnergyValue A θ i)=0 := zero i
+  have second (i) : inner ℝ l (J i (integerEnergyVelocity A θ ω i)) = d i := by
+    by_cases hi : i∈s
+    · have h := (J i).toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt 0 (integerEnergyValue_hasDerivAt A θ ω i)
+      rw [h.unique (velocity i hi),hy]
+    · have hzero : markedIntegerRate (A i) ω=0 := by
+        by_contra hz
+        exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ i,hz⟩)
+      simp [integerEnergyVelocity,hzero,d,hi]
+  have Fzero : F u=0 := by
+    ext w
+    change scalarIncidenceVariation row l (integerEnergyValue A θ) (seed.normalVelocity a x u) w=0
+    simp only [hu,scalarIncidenceVariation_apply,first,inner_zero_right,mul_zero,Finset.sum_const_zero]
+  have Gpay : G u = target.2-G v := by
+    ext w
+    change scalarIncidenceVariation rowDot l (integerEnergyValue A θ) (seed.normalVelocity a x u) w +
+      scalarIncidenceVariation row leftDot (integerEnergyValue A θ) (seed.normalVelocity a x u) w +
+      scalarIncidenceVariation row l (integerEnergyVelocity A θ ω) (seed.normalVelocity a x u) w = _
+    simp only [hu,scalarIncidenceVariation_apply,first,inner_zero_right,mul_zero,Finset.sum_const_zero,zero_add,second]
+    exact (weighted_extension s e (fun i => row i w)).trans (he w)
+  refine ⟨v+u,Prod.ext ?_ ?_⟩
+  · change F (v+u)=target.1
+    rw [map_add,Fzero,add_zero,hF]
+  · change G (v+u)=target.2
+    rw [map_add,Gpay]
+    abel
+
+#print axioms UnitReferenceSeed.movedReading_hasDerivAt
+#print axioms UnitReferenceSeed.movedMixed_hasDerivAt
+#print axioms UnitReferenceSeed.moved_mixed_onto
+
+end CriticalEmbedding.Coefficients.FlagStarRows
