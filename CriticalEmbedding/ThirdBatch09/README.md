@@ -3289,3 +3289,58 @@ The three original direct agents cover purchase/construction, reuse
 of the exact original consumer, and independent review. The complete
 head was reviewed against export28 and both original constructors.
 All previous public heads and bodies are to remain unchanged.
+
+
+## Implemented original broad grid source consumer
+
+After the complete 130-line head/DAG freeze in
+`eff5e9ac8a06cf39898d859edb3646ec65a474c6` and Issue 3 comment
+`7497161657`, the canonical MTJ source adds
+the one actual broad grid consumer in 201 net lines, including its
+single import and 69-line proof. All twenty-eight previous public
+heads and bodies are retained byte for byte. No option is added and
+no other owner's Lean path is edited.
+
+The proof specializes export28 separately for every actual summand,
+with that summand's original rank, complete label equivalence,
+angular law, full raw data and original G/table/polarization.
+The common scalar and unit are obtained before the price book,
+grid parameters, physical site, mesh and actual materials.
+The first original price entry receives only this unit and loss
+zero. Its original geometric caps and multiplicity, and the entire
+second entry, remain unchanged.
+
+Each receipt concerns the same original smoothed demand and actual
+material difference. The original grid-body inclusion restricts its
+sample set at exactly Jm+1. The existing material constructor then
+gives the actual H, whose six specified fields are literal
+constructor equalities. The kernel compatibility is its original
+material-table compatibility; it is not an extra assumption.
+The old guard-slot positivity is retained only on the old
+observation window.
+
+For l=0, the original primitive envelope reduces to
+unit <= unit*delta^(-1), already proved in that same receipt.
+The original of_physicalGrid is called with rawBook and prices;
+it updates the book once, producing the same book used by the
+earlier grid-parameter choice. Its summand assignment, original
+placed global fields, true support/germs, row/frame floors and
+outgoing-reader caps are unchanged. The actual per-cell count
+is charged once. Empty summand sets need no nonempty hypothesis.
+
+The next existing MaterialGridMeanData constructor can consume
+these sources; it still requires actual movement and both
+comparison-error payments. The genuine early physical template
+coverage and original placed normal fields also remain producer
+obligations. This proof does not construct the fine neutral target
+or repair the separate fine-parameter reserve.
+
+Root, proof, reuse and the independent auditor completed source
+reviews of the assembled proof. This is not native acceptance:
+all twenty-nine expanded exports remain unverified, the original
+upstream failed run is preserved, and no repeated known-failing
+build or axiom query was submitted. MTJ is still one pending
+canonical node, the earlier 22 accepted nodes remain frozen, and
+exact Theorem1 and the whole build remain OPEN.
+
+The complete six-source comparison at `9942310d82edf7bb1dcdfe0f84f46febb037864e` found the four B sources and both retained A blocker sources unchanged from the 2985e1d5 review. No repair authorization is inferred from that check.
