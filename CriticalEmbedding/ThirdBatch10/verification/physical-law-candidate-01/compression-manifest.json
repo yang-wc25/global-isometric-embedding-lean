@@ -1,0 +1,62 @@
+{
+  "schema": "tb10-lossless-recovery-metadata-v1",
+  "compression": "gzip level 6, mtime 0",
+  "archives": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-native-closure-03.json.gz",
+      "bytes": 3829608,
+      "git_blob": "f134a61fb08c57b379ee7fbfbf29daf84db040b3",
+      "sha256": "118f6bd7a9ba366b84b4afa6483a1016cad9e4c90b344250c4e930608e14d9b3",
+      "encoding": "binary gzip",
+      "local_path": "/workspace/scratch/e114f55accdf/notes/root/physical-law-candidate-01/derived-native-closure-03.json.gz",
+      "raw": {
+        "bytes": 10916355,
+        "git_blob": "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+        "sha256": "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+      },
+      "source": "notes/reuse/derived-native-closure-03.json"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-file-index-03.json.gz",
+      "bytes": 5409052,
+      "git_blob": "ea8217b45cf86530e03b0fbd9b02c9b84df01de8",
+      "sha256": "6ca8c16d7631c9e46d72bd4b06d8038c298a782ff549b8f4315fff6a2c4f7ea5",
+      "encoding": "binary gzip",
+      "local_path": "/workspace/scratch/e114f55accdf/notes/root/physical-law-candidate-01/derived-file-index-03.json.gz",
+      "raw": {
+        "bytes": 51035814,
+        "git_blob": "bcdb8c543145a210fcb2470a424596ddb985bb77",
+        "sha256": "c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79"
+      },
+      "source": "logs/tb10-derived-03-materialization/FILE_INDEX.json"
+    }
+  ],
+  "actual_local_round_trip_full_equality": true,
+  "partial_failure_index": {
+    "source": "logs/tb10-derived-03-materialization/FILE_INDEX.partial.json",
+    "bytes": 51022463,
+    "git_blob": "17e80a1c324a2f96e0fee7ceb24196fa29ba5c28",
+    "sha256": "9f8b6c40e727c56f3ed337d0d112e22ba8f55bbfa2061d24af41d3eb0b586b65",
+    "exact_prefix_of": "derived-file-index-03.json.gz after decompression",
+    "disk_original_unchanged": true,
+    "closing_brace_was_added_in_memory_only_for_diagnostic": true
+  },
+  "facts": {
+    "inventory_modules": 4526,
+    "import_edges": 17975,
+    "package_payload_files": 19981,
+    "package_payload_bytes": 2471545779,
+    "materialized_regular_files": 57287,
+    "materialized_regular_bytes": 2659620210,
+    "all_destination_files_root_and_independently_hashed": true,
+    "ordered_relative_path_NUL_sha256_LF_digest": "4c44978cbabc1618dbbb86d4a2049d3af5976a007db4c96d6330754262ea0db8",
+    "internal_symlinks": 1,
+    "outgoing_write_symlinks": 0,
+    "regular_hardlinks": 0,
+    "private_package_pins": 10,
+    "private_input_files": 38,
+    "preserved_original_facts": 46,
+    "created_missing_git_directory_paths": 44
+  },
+  "scope": "The complete metadata and provenance are preserved here. This archive does not contain the 2.66 GB of copied build payloads and does not certify an old lost runtime image. The actual new view has not yet run any of its ten Lean/Lake validation commands."
+}

@@ -664,7 +664,7 @@
       "header_bytes": 1271,
       "header_git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
       "header_sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188",
-      "status": "phase_one_registered_not_implemented",
+      "status": "implemented_candidate_archived_uncompiled; no_C4_native_run",
       "implementation_gate": "requires_root_and_independent_complete_fixed_commit_readback",
       "plan": "PHYSICAL_RATIO_LAW_PLAN.md",
       "plan_bytes": 8136,
@@ -751,7 +751,27 @@
         "the actual drawn law, source density and uniform constants"
       ],
       "phase_one_evidence": "verification/physical-law-phase1-01/MANIFEST.json",
-      "predecessor_recovery_evidence": "verification/physical-law-phase1-01/restoration-observation.json"
+      "predecessor_recovery_evidence": "verification/physical-law-phase1-01/restoration-observation.json",
+      "phase_one_completed": {
+        "commit": "d16b9438de7a2bc567c054a4f393a1cec12b7ccb",
+        "root_and_independent_full_readback": true,
+        "root_received_independent_full_note_utc": "2026-12-06T23:28:24Z"
+      },
+      "candidate_snapshot": {
+        "directory": "verification/physical-law-candidate-01",
+        "source": "SpectralRatioLawCheck.lean.txt",
+        "source_bytes": 3724,
+        "source_git_blob": "dd83801e315638f1eada17e645973bd14de6bb3d",
+        "source_sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be",
+        "query": "SpectralRatioLawNativeVerificationV2.lean.txt",
+        "query_bytes": 5965,
+        "query_git_blob": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+        "query_sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351",
+        "query_v1_retained_unrun": true,
+        "canonical_installed": false,
+        "query_run": false,
+        "native_results": []
+      }
     }
   ]
 }

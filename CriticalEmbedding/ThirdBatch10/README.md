@@ -228,3 +228,42 @@ Its 38 inputs are recoverable from the published index, not evidence of a run.
 The previous C3 publication's four actual PRE/POST notes are preserved in this
 stage-one evidence. Accepted results remain 2 public theorems and 4 anonymous
 consumers; the exact Theorem 1 remains OPEN.
+
+## C4 candidate and actual recovery history
+
+C4 passed its complete phase-one gate at d16b9438de7a2bc567c054a4f393a1cec12b7ccb:
+root and the original independent reviewer had both read the fixed packet in full
+before implementation began. The 3724-byte anonymous candidate and 5965-byte v2
+private replay now appear as text under verification/physical-law-candidate-01/.
+The candidate strips back to the same 1271-byte head. The replay has the identical
+body, a full two-universe type, a separate complete anonymous application, and an
+actual private-name axiom command prepared for a later run. The earlier unrun v1
+is retained because it omitted that separate application. No C4 canonical source
+or native acceptance is installed by this archive; C3 remains uncompiled too.
+
+The physical handoff keeps the elected zero crossing: for b(t)=eta*t and
+ d(t)=D0+D1*t+D2*t^2, the numerator is eta*(2*D0+D1*t), so a sufficiently small
+buffer gives a floor when eta is nonzero and D0 is positive. On positive signed
+branches, 16*J=m^2*(p+m)*R-prime connects that numerator to the actual ratio.
+The same chart, positive opening and full closed-buffer derivative must be fixed
+before sampling. Joint measurable table extensions agree on the required buffer;
+AE equality alone does not transfer derivatives. Angular contraction pays its
+inverse scale once. The existing R03/E02 global height path already covers empty
+and disconnected M, so the ownership review adds no component-translation node.
+
+The original successor 01 terminal is still UNKNOWN. Restored attempt 02 actually
+exited 255 at its single missing cache-executable command; no theorem was checked.
+A separate, fully hashed private view was copied and finalized after preserving a
+real initial copy failure caused by 44 omitted Git directory paths. The complete
+4526-module inventory and 57287-file copy index are losslessly archived as gzip.
+This is a new derived context, not a reconstruction of the lost runtime history.
+Attempts 03, 04 and 06 each actually exited 75 on the original primary lock with
+zero child commands and no queue. Attempt 05 actually exited 1 at the argument
+check because the coordinator omitted the required spec hash; it never reached a
+lock or created a receipt. All failures, exact scripts/specs and original reviews
+remain separate. None of these attempts supplies native theorem or axiom output.
+
+Accepted results remain two public theorems and four anonymous consumers. The
+pending J6d/J6e/C2 ten-command sequence still precedes the separate C3/C4 native
+gates. The default Lake entry still defines only the target proposition. The
+exact Theorem 1, its physical producers and the public unfrozen DAG remain OPEN.

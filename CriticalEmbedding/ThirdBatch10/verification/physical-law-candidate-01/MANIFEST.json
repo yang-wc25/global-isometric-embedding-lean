@@ -1,0 +1,114 @@
+{
+  "schema": "tb10-c4-candidate-checkpoint-v1",
+  "scope": "CriticalEmbedding/ThirdBatch10/",
+  "phase_one_commit": "d16b9438de7a2bc567c054a4f393a1cec12b7ccb",
+  "claim": 7466616542,
+  "canonical_lean_changes": 0,
+  "new_public_names": 0,
+  "new_native_acceptances": 0,
+  "Theorem1": "OPEN",
+  "header_identity": {
+    "bytes": 1271,
+    "git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+    "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+  },
+  "source_identity": {
+    "bytes": 3724,
+    "git_blob": "dd83801e315638f1eada17e645973bd14de6bb3d",
+    "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be"
+  },
+  "query_v2_identity": {
+    "bytes": 5965,
+    "git_blob": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+    "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351"
+  },
+  "payloads": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 24963,
+      "git_blob": "14a166de712896539eaec2e0f56260db45fc63ab",
+      "sha256": "057670dbdbda863bb0c93527d67ea40ac82b564d4c1cdf54dfea07491a9dd668"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 27857,
+      "git_blob": "f3611e2864391f68373167e825694ebe6810fb11",
+      "sha256": "b2270dc1aa75b43e74c48e95a7f9757707bf0c7f17012bb0917f0a267876fac8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/candidate-reviews.json",
+      "bytes": 26391,
+      "git_blob": "1a4ada236fed0b178a8d0f88ce57c331e26b856e",
+      "sha256": "71ed2d536e66c55cdf22085aa5da12c7082ebfebff53d0411854dd7e5b1bc344"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/compression-manifest.json",
+      "bytes": 2996,
+      "git_blob": "f07c17d566e47e69443c12d5b7ebc01f574f518f",
+      "sha256": "c6446c639d2a312cfe9d486bd64a1316987a350db0440962229713f9aef48277"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-file-index-03.json.gz",
+      "bytes": 5409052,
+      "git_blob": "ea8217b45cf86530e03b0fbd9b02c9b84df01de8",
+      "sha256": "6ca8c16d7631c9e46d72bd4b06d8038c298a782ff549b8f4315fff6a2c4f7ea5",
+      "encoding": "binary gzip"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/derived-native-closure-03.json.gz",
+      "bytes": 3829608,
+      "git_blob": "f134a61fb08c57b379ee7fbfbf29daf84db040b3",
+      "sha256": "118f6bd7a9ba366b84b4afa6483a1016cad9e4c90b344250c4e930608e14d9b3",
+      "encoding": "binary gzip"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/phase-one-publication.json",
+      "bytes": 46166,
+      "git_blob": "a8e8b3701b415e5d7117062fb067f43668ca907d",
+      "sha256": "fe5e91fa772f639c0f485f38510ba19bd23ce82c500a6bc082306a95964ec7c7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/physical-floor-sources.json",
+      "bytes": 21922,
+      "git_blob": "6bf1216d57e9d025a330af04f53941de68083ef9",
+      "sha256": "cca8e627ad6751fc53f194e92d59da4100c5ffe4a70c00b05fdb3ee08143ca04"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/README.md",
+      "bytes": 6523,
+      "git_blob": "09164e63407acff662685ef30f0699f4d13b51a9",
+      "sha256": "f42086949e43771fd787e082413550b72d43a04a557c23e8438d7d67c71c7691"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/recovery-originals.json",
+      "bytes": 212294,
+      "git_blob": "fe987ed679c7e9cd88a7adf8c0ba72326a609bec",
+      "sha256": "b4d1a7f166e9f882e6c1de6f54021b4d199156b8f6799ae7e8c4f246addbf029"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/recovery-transcripts.json",
+      "bytes": 23975,
+      "git_blob": "b46bd7aa26ee38bdea165a2e9f78be7376029ed4",
+      "sha256": "7d0f397d2896b8c3e413d145803051a8d798a376c733d8f8b114d7e1cbb66d8c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt",
+      "bytes": 3724,
+      "git_blob": "dd83801e315638f1eada17e645973bd14de6bb3d",
+      "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV1.lean.txt",
+      "bytes": 4886,
+      "git_blob": "c7bf5808fd7517cb2b1a480d4d03dbec204a0ea5",
+      "sha256": "099f6cc71e33a417ced9891d30bdd707600570b30a28a1621784e6fbcb9d09da"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt",
+      "bytes": 5965,
+      "git_blob": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+      "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351"
+    }
+  ],
+  "manifest_excludes_itself": true
+}

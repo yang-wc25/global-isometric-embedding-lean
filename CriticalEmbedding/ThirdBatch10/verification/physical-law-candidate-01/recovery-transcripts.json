@@ -1,0 +1,180 @@
+{
+  "schema": "tb10-actual-executor-transcripts-v1",
+  "records": [
+    {
+      "name": "successorRecoveryActualEstimateLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "4625d3",
+        "wall_time_seconds": 1.00156283,
+        "session_id": 22139,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "successorRecoveryActualEstimateTerminalRaw",
+      "actual_tool_result": {
+        "chunk_id": "b910cd",
+        "wall_time_seconds": 0.000053951,
+        "exit_code": 0,
+        "original_token_count": 91,
+        "output": "{\"view\": \"/dev/shm/tb10-recovered-03-e114f55accdf\", \"files\": 57287, \"links\": 1, \"dirs\": 2936, \"volume_free\": 5225701376, \"estimated_allocated_bytes\": 2841559040, \"reserve_bytes\": 1073741824, \"inventory_sha256\": \"8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9\", \"spec_sha256\": \"3a361e154ffa382507af0bfc1e6cdb6ce331d0681b5fd15e253ac301dcc6cda3\"}\n"
+      }
+    },
+    {
+      "name": "successorRecoveryMaterializationLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "863bcb",
+        "wall_time_seconds": 1.001555604,
+        "session_id": 66006,
+        "original_token_count": 55,
+        "output": "{\"utc\": \"2026-12-06T23:37:23.462309+00:00\", \"action\": \"root private materialization admission\", \"MemAvailable\": 5464584192, \"volume_free\": 5225701376, \"estimated_bytes_plus_reserve\": 3915300864, \"native_commands\": 0}\n"
+      }
+    },
+    {
+      "name": "successorRecoveryMaterializationTerminalRaw",
+      "actual_tool_result": {
+        "status": "fulfilled",
+        "value": {
+          "chunk_id": "bddb71",
+          "wall_time_seconds": 3.537871636,
+          "exit_code": 1,
+          "original_token_count": 519,
+          "output": "{\"view\": \"/dev/shm/tb10-recovered-03-e114f55accdf\", \"files\": 57287, \"links\": 1, \"dirs\": 2936, \"volume_free\": 5225701376, \"estimated_allocated_bytes\": 2841559040, \"reserve_bytes\": 1073741824, \"inventory_sha256\": \"8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9\", \"spec_sha256\": \"3a361e154ffa382507af0bfc1e6cdb6ce331d0681b5fd15e253ac301dcc6cda3\"}\nfatal: not a git repository (or any parent up to mount point /dev)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nTraceback (most recent call last):\n  File \"/workspace/scratch/e114f55accdf/scripts/materialize_derived_native_03.py\", line 290, in <module>\n    main()\n  File \"/workspace/scratch/e114f55accdf/scripts/materialize_derived_native_03.py\", line 262, in main\n    verify_pin(dest / \"repo/.lake/packages\" / package, rev)\n  File \"/workspace/scratch/e114f55accdf/scripts/materialize_derived_native_03.py\", line 75, in verify_pin\n    require(git(directory, \"rev-parse\", \"HEAD\").decode().strip() == rev, directory)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e114f55accdf/scripts/materialize_derived_native_03.py\", line 56, in git\n    return subprocess.check_output([\"git\", \"-c\", \"core.fsmonitor=false\", \"-c\", \"core.hooksPath=/dev/null\",\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', '-c', 'gc.auto=0', '-C', '/dev/shm/tb10-recovered-03-e114f55accdf/repo/.lake/packages/globalEmbedding', 'rev-parse', 'HEAD']' returned non-zero exit status 128.\n"
+        }
+      }
+    },
+    {
+      "name": "successorRecoveryFailureDiagnosticLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "33db61",
+        "wall_time_seconds": 1.001048174,
+        "session_id": 22697,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "successorRecoveryFailureDiagnosticTerminalRaw",
+      "actual_tool_result": {
+        "chunk_id": "1cc4d3",
+        "wall_time_seconds": 0.000029205,
+        "exit_code": 0,
+        "original_token_count": 961,
+        "output": "{\"utc\": \"2026-12-06T23:39:31.886761+00:00\", \"partial\": {\"bytes\": 51022463, \"git_blob\": \"17e80a1c324a2f96e0fee7ceb24196fa29ba5c28\", \"sha256\": \"9f8b6c40e727c56f3ed337d0d112e22ba8f55bbfa2061d24af41d3eb0b586b65\"}, \"actual_prefix_parse\": \"one missing final object brace appended only in memory for diagnostic reading; original untouched\", \"file_rows\": 57287, \"unique_destinations\": 57287, \"before_evidence_rows\": 46, \"has_complete_index\": false, \"has_ready\": false, \"git_structure\": [{\"package\": \"globalEmbedding\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"mathlib\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"plausible\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/pack\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"LeanSearchClient\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/pack\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"importGraph\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"proofwidgets\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"aesop\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"4a174c490d8707121c4a9290800489f105d85e07\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"Qq\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/pack\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"batteries\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}, {\"package\": \"Cli\", \"source_git\": \"/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli/.git\", \"dest_git_exists\": true, \"HEAD_exists\": true, \"HEAD\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\", \"objects_exists\": true, \"refs_exists\": false, \"missing_source_dirs\": [\"refs\", \"objects/pack\", \"objects/info\", \"refs/tags\", \"refs/heads\"]}]}\n"
+      }
+    },
+    {
+      "name": "successorRecoveryFinalizationLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "c10895",
+        "wall_time_seconds": 1.001158723,
+        "session_id": 99910,
+        "original_token_count": 100,
+        "output": "{\"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\", \"/workspace/scratch/e114f55accdf/scripts/finalize_derived_native_03.py\", \"finalize\"], \"cwd\": \"/workspace/scratch/e114f55accdf\", \"started_utc\": \"2026-12-06T23:43:10.608899+00:00\", \"finalizer_sha256\": \"b0047a348230d4b246b78e93889a911812befc67155c9af721e20355d1f5231b\", \"native_commands\": 0, \"status\": \"RUNNING\"}\n"
+      }
+    },
+    {
+      "name": "successorRecoveryFinalizationTerminalRaw",
+      "actual_tool_result": {
+        "chunk_id": "d77d34",
+        "wall_time_seconds": 0.000027842,
+        "exit_code": 0,
+        "original_token_count": 178,
+        "output": "{\"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\", \"/workspace/scratch/e114f55accdf/scripts/finalize_derived_native_03.py\", \"finalize\"], \"cwd\": \"/workspace/scratch/e114f55accdf\", \"started_utc\": \"2026-12-06T23:43:10.608899+00:00\", \"finalizer_sha256\": \"b0047a348230d4b246b78e93889a911812befc67155c9af721e20355d1f5231b\", \"native_commands\": 0, \"status\": \"COMPLETED\", \"exit_code\": 0, \"finished_utc\": \"2026-12-06T23:43:29.933825+00:00\", \"log\": {\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-derived-03-finalization-01.log\", \"bytes\": 627, \"git_blob\": \"6803facb541dc429883600009eda7d8a948d704f\", \"sha256\": \"cd3ac6c0f7c7cda1d7738b0900e7fa344ad629342a4f812da444c4ce7f688b43\"}}\n"
+      }
+    },
+    {
+      "name": "successorRecoveryFinalizedRootReadLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "dc45a8",
+        "wall_time_seconds": 0.870480508,
+        "exit_code": 0,
+        "original_token_count": 1899,
+        "output": "{\"utc\": \"2026-12-06T23:44:15.232656+00:00\", \"ready\": {\"path\": \"/dev/shm/tb10-recovered-03-e114f55accdf/VIEW_READY.json\", \"bytes\": 5761, \"git_blob\": \"787efbda3a9d6e95e6c26152640e305e2b191c63\", \"sha256\": \"e654bdb4b9594250b83cbf0001aaf43a838e4d69d94fa2a444910b057684340d\", \"content\": \"{\\n  \\\"view\\\": \\\"/dev/shm/tb10-recovered-03-e114f55accdf\\\",\\n  \\\"files\\\": 57287,\\n  \\\"links\\\": 1,\\n  \\\"dirs\\\": 2936,\\n  \\\"volume_free\\\": 5225701376,\\n  \\\"estimated_allocated_bytes\\\": 2841559040,\\n  \\\"reserve_bytes\\\": 1073741824,\\n  \\\"inventory_sha256\\\": \\\"8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9\\\",\\n  \\\"spec_sha256\\\": \\\"3a361e154ffa382507af0bfc1e6cdb6ce331d0681b5fd15e253ac301dcc6cda3\\\",\\n  \\\"action\\\": \\\"materialize\\\",\\n  \\\"started_utc\\\": \\\"2026-12-06T23:37:40.881064+00:00\\\",\\n  \\\"source_packages\\\": \\\"/workspace/scratch/e114f55accdf/repo/.lake/packages\\\",\\n  \\\"status\\\": \\\"MATERIALIZED_PRIVATE_VIEW_NO_NATIVE\\\",\\n  \\\"finished_utc\\\": \\\"2026-12-06T23:43:29.628610+00:00\\\",\\n  \\\"finalization\\\": {\\n    \\\"action\\\": \\\"finalize_private_copy_after_missing_empty_git_directories\\\",\\n    \\\"failed_materializer_session\\\": 66006,\\n    \\\"failed_materializer_exit\\\": 1,\\n    \\\"started_utc\\\": \\\"2026-12-06T23:43:14.128708+00:00\\\",\\n    \\\"finished_utc\\\": \\\"2026-12-06T23:43:29.628610+00:00\\\",\\n    \\\"materializer_sha256\\\": \\\"8fac63a890c83d1bfce9ffaface2bb22a9304060109be77f71f2dac5d25b7a95\\\",\\n    \\\"finalizer_identity\\\": {\\n      \\\"bytes\\\": 9891,\\n      \\\"git\\\": \\\"a553fbba9984b1b4210bf8ba8299fa9a82eec9e9\\\",\\n      \\\"sha256\\\": \\\"b0047a348230d4b246b78e93889a911812befc67155c9af721e20355d1f5231b\\\"\\n    },\\n    \\\"partial_identity\\\": {\\n      \\\"bytes\\\": 51022463,\\n      \\\"git\\\": \\\"17e80a1c324a2f96e0fee7ceb24196fa29ba5c28\\\",\\n      \\\"sha256\\\": \\\"9f8b6c40e727c56f3ed337d0d112e22ba8f55bbfa2061d24af41d3eb0b586b65\\\"\\n    },\\n    \\\"new_empty_subtree_paths\\\": [\\n      \\\"repo/.lake/packages/globalEmbedding/.git/refs\\\",\\n      \\\"repo/.lake/packages/globalEmbedding/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/globalEmbedding/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/globalEmbedding/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/mathlib/.git/refs\\\",\\n      \\\"repo/.lake/packages/mathlib/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/mathlib/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/mathlib/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/plausible/.git/refs\\\",\\n      \\\"repo/.lake/packages/plausible/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/plausible/.git/objects/pack\\\",\\n      \\\"repo/.lake/packages/plausible/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/plausible/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/LeanSearchClient/.git/refs\\\",\\n      \\\"repo/.lake/packages/LeanSearchClient/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/LeanSearchClient/.git/objects/pack\\\",\\n      \\\"repo/.lake/packages/LeanSearchClient/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/LeanSearchClient/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/importGraph/.git/refs\\\",\\n      \\\"repo/.lake/packages/importGraph/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/importGraph/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/importGraph/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/proofwidgets/.git/refs\\\",\\n      \\\"repo/.lake/packages/proofwidgets/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/proofwidgets/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/proofwidgets/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/aesop/.git/refs\\\",\\n      \\\"repo/.lake/packages/aesop/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/aesop/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/aesop/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/Qq/.git/refs\\\",\\n      \\\"repo/.lake/packages/Qq/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/Qq/.git/objects/pack\\\",\\n      \\\"repo/.lake/packages/Qq/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/Qq/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/batteries/.git/refs\\\",\\n      \\\"repo/.lake/packages/batteries/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/batteries/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/batteries/.git/refs/tags\\\",\\n      \\\"repo/.lake/packages/Cli/.git/refs\\\",\\n      \\\"repo/.lake/packages/Cli/.git/objects/info\\\",\\n      \\\"repo/.lake/packages/Cli/.git/objects/pack\\\",\\n      \\\"repo/.lake/packages/Cli/.git/refs/heads\\\",\\n      \\\"repo/.lake/packages/Cli/.git/refs/tags\\\"\\n    ],\\n    \\\"rechecked_files\\\": 57287,\\n    \\\"rechecked_file_bytes\\\": 2659620210,\\n    \\\"ordered_relative_path_nul_sha256_lf_digest\\\": \\\"4c44978cbabc1618dbbb86d4a2049d3af5976a007db4c96d6330754262ea0db8\\\",\\n    \\\"packages\\\": [\\n      {\\n        \\\"name\\\": \\\"globalEmbedding\\\",\\n        \\\"head\\\": \\\"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"mathlib\\\",\\n        \\\"head\\\": \\\"56a005855ea17e0b0958f73ec801ae140b0a1679\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"plausible\\\",\\n        \\\"head\\\": \\\"dfa4f38190d07c37e315953e08b90fe2d95b3c24\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"LeanSearchClient\\\",\\n        \\\"head\\\": \\\"d6b4c7be5be75ec4917c873ac50c756dc1436372\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"importGraph\\\",\\n        \\\"head\\\": \\\"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"proofwidgets\\\",\\n        \\\"head\\\": \\\"df72b022e558978a1c50264cfc4d7fec86fa8e04\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"aesop\\\",\\n        \\\"head\\\": \\\"4a174c490d8707121c4a9290800489f105d85e07\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"Qq\\\",\\n        \\\"head\\\": \\\"dce0ad79c486cb1fb504af04f953c3466b0c6db8\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"batteries\\\",\\n        \\\"head\\\": \\\"66e469188fe07963e5cf666c7d4433f45b8131c5\\\",\\n        \\\"tracked_clean\\\": true\\n      },\\n      {\\n        \\\"name\\\": \\\"Cli\\\",\\n        \\\"head\\\": \\\"c24fe6078c630e89b489bffe59b3e20ac30d12c8\\\",\\n        \\\"tracked_clean\\\": true\\n      }\\n    ],\\n    \\\"originals_preserved\\\": true,\\n    \\\"view_inputs\\\": 38,\\n    \\\"native_commands\\\": 0\\n  },\\n  \\\"file_index\\\": {\\n    \\\"path\\\": \\\"/workspace/scratch/e114f55accdf/logs/tb10-derived-03-materialization/FILE_INDEX.json\\\",\\n    \\\"bytes\\\": 51035814,\\n    \\\"git\\\": \\\"bcdb8c543145a210fcb2470a424596ddb985bb77\\\",\\n    \\\"sha256\\\": \\\"c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79\\\"\\n  }\\n}\\n\"}, \"index\": {\"bytes\": 51035814, \"git_blob\": \"bcdb8c543145a210fcb2470a424596ddb985bb77\", \"sha256\": \"c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79\"}, \"partial_preserved\": {\"bytes\": 51022463, \"git_blob\": \"17e80a1c324a2f96e0fee7ceb24196fa29ba5c28\", \"sha256\": \"9f8b6c40e727c56f3ed337d0d112e22ba8f55bbfa2061d24af41d3eb0b586b65\"}, \"complete_prefix_and_46_after\": true, \"receipt_equals_ready\": true, \"log\": \"{\\\"status\\\": \\\"MATERIALIZED_PRIVATE_VIEW_NO_NATIVE\\\", \\\"file_index\\\": {\\\"path\\\": \\\"/workspace/scratch/e114f55accdf/logs/tb10-derived-03-materialization/FILE_INDEX.json\\\", \\\"bytes\\\": 51035814, \\\"git\\\": \\\"bcdb8c543145a210fcb2470a424596ddb985bb77\\\", \\\"sha256\\\": \\\"c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79\\\"}, \\\"view_ready\\\": {\\\"bytes\\\": 5761, \\\"git\\\": \\\"787efbda3a9d6e95e6c26152640e305e2b191c63\\\", \\\"sha256\\\": \\\"e654bdb4b9594250b83cbf0001aaf43a838e4d69d94fa2a444910b057684340d\\\"}, \\\"receipt\\\": {\\\"bytes\\\": 5761, \\\"git\\\": \\\"787efbda3a9d6e95e6c26152640e305e2b191c63\\\", \\\"sha256\\\": \\\"e654bdb4b9594250b83cbf0001aaf43a838e4d69d94fa2a444910b057684340d\\\"}}\\n\"}\n"
+      }
+    },
+    {
+      "name": "c4CandidateRecoveryGzipActualLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "82a119",
+        "wall_time_seconds": 1.001100056,
+        "session_id": 5927,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "c4CandidateRecoveryGzipActualTerminalRaw",
+      "actual_tool_result": {
+        "chunk_id": "adce44",
+        "wall_time_seconds": 0.000031688,
+        "exit_code": 0,
+        "original_token_count": 246,
+        "output": "{\"source\": \"notes/reuse/derived-native-closure-03.json\", \"path\": \"notes/root/physical-law-candidate-01/derived-native-closure-03.json.gz\", \"raw\": {\"bytes\": 10916355, \"git_blob\": \"40629f1ce0ab33d2a3ada554ccddb355d948fdeb\", \"sha256\": \"8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9\"}, \"gzip\": {\"bytes\": 3829608, \"git_blob\": \"f134a61fb08c57b379ee7fbfbf29daf84db040b3\", \"sha256\": \"118f6bd7a9ba366b84b4afa6483a1016cad9e4c90b344250c4e930608e14d9b3\"}, \"round_trip_exact\": true}\n{\"source\": \"logs/tb10-derived-03-materialization/FILE_INDEX.json\", \"path\": \"notes/root/physical-law-candidate-01/derived-file-index-03.json.gz\", \"raw\": {\"bytes\": 51035814, \"git_blob\": \"bcdb8c543145a210fcb2470a424596ddb985bb77\", \"sha256\": \"c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79\"}, \"gzip\": {\"bytes\": 5409052, \"git_blob\": \"ea8217b45cf86530e03b0fbd9b02c9b84df01de8\", \"sha256\": \"6ca8c16d7631c9e46d72bd4b06d8038c298a782ff549b8f4315fff6a2c4f7ea5\"}, \"round_trip_exact\": true}\n"
+      }
+    },
+    {
+      "name": "successor03ActualLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "6e9070",
+        "wall_time_seconds": 0.000025318,
+        "exit_code": 75,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "successor04ActualLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "e6dfb2",
+        "wall_time_seconds": 0.000024527,
+        "exit_code": 75,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "name": "successor05FrozenCopyAndResourcesRaw",
+      "actual_tool_result": {
+        "chunk_id": "3d9561",
+        "wall_time_seconds": 0.000029063,
+        "exit_code": 0,
+        "original_token_count": 231,
+        "output": "{\"utc\": \"2026-12-07T00:03:42.358263+00:00\", \"copies\": [{\"source\": \"notes/reuse/run-private-successors-05.py.txt\", \"destination\": \"scripts/run_private_successors_05.py\", \"bytes\": 12733, \"git_blob\": \"3a6573a623fff4545180f8d45cd16facdd6385f3\", \"sha256\": \"43583425fa7c5b23f72b187a751c7121bfed1fa3d21bdc0c2da421e4ba46ef05\", \"changed_offsets\": [570]}, {\"source\": \"notes/reuse/tb10-successors-05-spec.json\", \"destination\": \"recon/tb10-successors-05-spec.json\", \"bytes\": 18380, \"git_blob\": \"3b3d49748789ebf3abaea0663a76abbb4d3b98ae\", \"sha256\": \"96a490d4db6544c5091e5951bd8107d30a99120469c740d4551a69e9b089637f\", \"changed_offsets\": [79]}], \"resources\": {\"/workspace\": {\"total\": 20957446144, \"used\": 19731460096, \"free\": 135467008}, \"/tmp\": {\"total\": 5225701376, \"used\": 3740139520, \"free\": 1485561856}, \"/dev/shm\": {\"total\": 5225701376, \"used\": 2829529088, \"free\": 2396172288}}, \"MemAvailable_line\": [\"MemAvailable:    2237424 kB\"]}\n"
+      }
+    },
+    {
+      "name": "successor05ActualLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "db0ecd",
+        "wall_time_seconds": 0.000034001,
+        "exit_code": 1,
+        "original_token_count": 14,
+        "output": "usage: python RUNNER FINAL_SPEC EXPECTED_SPEC_SHA256\n"
+      }
+    },
+    {
+      "name": "successor06FrozenCopyRaw",
+      "actual_tool_result": {
+        "chunk_id": "eb73c9",
+        "wall_time_seconds": 0.000032429,
+        "exit_code": 0,
+        "original_token_count": 86,
+        "output": "{\"utc\": \"2026-12-07T00:05:48.013334+00:00\", \"copies\": [{\"path\": \"scripts/run_private_successors_06.py\", \"bytes\": 12733, \"sha256\": \"10d6a13fd8258ec59f0a5c329040c849ebdac8a03e82caefdd6e2f9a7c08d71e\"}, {\"path\": \"recon/tb10-successors-06-spec.json\", \"bytes\": 18380, \"sha256\": \"1c952c70d1a4b4208c8b7fa050ef946d422aff2c627e8edeb951ddd520323afe\"}]}\n"
+      }
+    },
+    {
+      "name": "successor06ActualLaunchRaw",
+      "actual_tool_result": {
+        "chunk_id": "89df94",
+        "wall_time_seconds": 0.000029245,
+        "exit_code": 75,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "corrected_06_actual_command": "python scripts/run_private_successors_06.py recon/tb10-successors-06-spec.json 1c952c70d1a4b4208c8b7fa050ef946d422aff2c627e8edeb951ddd520323afe",
+  "usage_05_actual_command": "python scripts/run_private_successors_05.py recon/tb10-successors-05-spec.json"
+}
