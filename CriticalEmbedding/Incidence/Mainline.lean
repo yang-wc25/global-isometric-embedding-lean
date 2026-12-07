@@ -1,6 +1,7 @@
 module
 
 public import CriticalEmbedding.Incidence.ActualMasterRows
+public import CriticalEmbedding.Incidence.AffineLargeSupportM1
 public import CriticalEmbedding.Incidence.AlgebraLemmas
 public import CriticalEmbedding.Incidence.BaselineDetectorElection
 public import CriticalEmbedding.Incidence.CodeDistance
@@ -22,7 +23,8 @@ public import CriticalEmbedding.Coefficients.Continuation.OldPlaneInventory
 This is the canonical import for the finite plane inventory, the actual old-row
 classification, finite flag-star buffers, protected-site cutoffs, funded master
 identities, the actual funded-register rank calculation, the common detecting
-code from actual baseline relation representatives, and the joint finite
+code from actual baseline relation representatives, actual affine large-support
+M1 elections, and the joint finite
 jet family. Theorems keep their existing
 namespaces so that consumers do not acquire duplicate definitions of a held
 row or of the actual measuring solution.

@@ -7,12 +7,17 @@ public import CriticalEmbedding.Coefficients.HeldInertia
 public import CriticalEmbedding.Coefficients.JointFirstRank
 public import CriticalEmbedding.Coefficients.MaskedSpan
 public import CriticalEmbedding.Coefficients.MaterialRawScores
+public import CriticalEmbedding.Coefficients.OptionalMaskBudget
+public import CriticalEmbedding.Coefficients.PencilStallStrata
 public import CriticalEmbedding.Coefficients.ProjectiveScoreCharts
+public import CriticalEmbedding.Coefficients.PurePointSites
 public import CriticalEmbedding.Coefficients.QuadraticIncidence
 public import CriticalEmbedding.Coefficients.RawScoreElection
 public import CriticalEmbedding.Coefficients.RealInertiaElection
+public import CriticalEmbedding.Coefficients.RetainedMaskElection
 public import CriticalEmbedding.Coefficients.SparseGramIncidence
 public import CriticalEmbedding.Coefficients.SparseGramWitness
+public import CriticalEmbedding.Coefficients.SparseRealExclusion
 public import CriticalEmbedding.Coefficients.SymmetricStressCharts
 public import CriticalEmbedding.Coefficients.Continuation.AbsoluteScoreBudgets
 public import CriticalEmbedding.Coefficients.Continuation.ActualJetIncidence
@@ -41,6 +46,9 @@ measured solution, held rows and masks.
 The sparse Gram exports compute the actual joint Schur/Gram normal derivative
 and the bounded-star witness coordinates; `exists_material_raw_election`
 uses the real scalar atlas and the exact symmetric tensor dimension.
+The bounded real sparse test now includes the genuine registered firsts and
+all ranks from 3 through 10000. Actual transition-mask costs and the regular
+and radical equations for an individual pencil stall are also exported.
 The raw sparse elections and the exclusion of eight square-root-many
 prefix stalls remain mathematical inputs to their respective consumers.
 -/

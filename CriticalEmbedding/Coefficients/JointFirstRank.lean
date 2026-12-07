@@ -33,14 +33,14 @@ theorem completeFirstPivot {r m : ℕ} (i : Fin r ↪ Fin m) :
   intro a
   rfl
 
-private noncomputable def orderedFirstBlock {r m n : ℕ}
+noncomputable def orderedFirstBlock {r m n : ℕ}
     (e : (Fin r ⊕ Fin (m - r)) ≃ Fin m) (f : (Fin r ⊕ Fin (n - r)) ≃ Fin n) :
     RectBlock m n →L[ℝ] RectangularData r (m-r) (n-r) :=
   (regroupRectangular r (m-r) (n-r)).comp (ContinuousLinearMap.pi fun i =>
     ContinuousLinearMap.pi fun j =>
       (ContinuousLinearMap.proj (f j) : (Fin n → ℝ) →L[ℝ] ℝ).comp (ContinuousLinearMap.proj (e i)))
 
-private theorem orderedFirstBlock_surjective {r m n : ℕ}
+theorem orderedFirstBlock_surjective {r m n : ℕ}
     (e : (Fin r ⊕ Fin (m-r)) ≃ Fin m) (f : (Fin r ⊕ Fin (n-r)) ≃ Fin n) :
     Function.Surjective (orderedFirstBlock e f) := by
   intro y
@@ -50,7 +50,7 @@ private theorem orderedFirstBlock_surjective {r m n : ℕ}
     (fun i j => a (e.symm (e i)) (f.symm (f j))) = y
   simpa only [Equiv.symm_apply_apply] using ha
 
-private theorem orderedFirstBlock_matrix {r m n : ℕ}
+theorem orderedFirstBlock_matrix {r m n : ℕ}
     (e : (Fin r ⊕ Fin (m-r)) ≃ Fin m) (f : (Fin r ⊕ Fin (n-r)) ≃ Fin n)
     (A : RectBlock m n) :
     let b := orderedFirstBlock e f A
