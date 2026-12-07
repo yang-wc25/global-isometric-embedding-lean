@@ -2279,3 +2279,355 @@ theorem exists_local_stabilized_normal_bubble_sections_with_pole_blocks {n : ℕ
       hcol neg (d⁻¹ • (h - inner ℝ α h • α)) (-α) (-d⁻¹ * inner ℝ α h) t
 
 end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+local notation "FrameEu" k:arg => EuclideanSpace ℝ (Fin k)
+local notation "FrameTail" k:arg => WithLp 2 (FrameEu k × ℝ)
+
+private def stabilizedTangentNormalFrame {n : ℕ}
+    (D B : FrameEu n →L[ℝ] FrameEu (2 * n)) :
+    (FrameEu n × FrameTail n) →L[ℝ] FrameTail (2 * n) :=
+  let hor := D.coprod (B.comp (WithLp.fstL 2 ℝ (FrameEu n) ℝ))
+  let ver := (WithLp.sndL 2 ℝ (FrameEu n) ℝ).comp
+    (ContinuousLinearMap.snd ℝ (FrameEu n) (FrameTail n))
+  (WithLp.prodContinuousLinearEquiv 2 ℝ (FrameEu (2 * n)) ℝ).symm.toContinuousLinearMap.comp
+    (hor.prod ver)
+
+private theorem stabilizedTangentNormalFrame_apply {n : ℕ}
+    (D B : FrameEu n →L[ℝ] FrameEu (2 * n)) (z : FrameEu n × FrameTail n) :
+    stabilizedTangentNormalFrame D B z = WithLp.toLp 2 (D z.1 + B z.2.fst, z.2.snd) := rfl
+
+private theorem stabilizedTangentNormalFrame_bijective {n : ℕ}
+    (D B : FrameEu n →L[ℝ] FrameEu (2 * n))
+    (hrange : B.toLinearMap.range = D.toLinearMap.rangeᗮ) :
+    Function.Bijective (stabilizedTangentNormalFrame D B) := by
+  have onto : Function.Surjective (stabilizedTangentNormalFrame D B) := by
+    intro g
+    obtain ⟨tv, ht, nv, hn, hd⟩ :=
+      Submodule.exists_add_mem_mem_orthogonal (K := D.toLinearMap.range) g.fst
+    rw [← hrange] at hn
+    obtain ⟨v, hv⟩ := ht
+    obtain ⟨w, hw⟩ := hn
+    change D v = tv at hv
+    change B w = nv at hw
+    refine ⟨(v, WithLp.toLp 2 (w, g.snd)), ?_⟩
+    apply (WithLp.equiv 2 _).injective
+    apply Prod.ext
+    · change D v + B w = g.fst
+      rw [hv, hw]
+      exact hd.symm
+    · rfl
+  have hdim : Module.finrank ℝ (FrameEu n × FrameTail n) =
+      Module.finrank ℝ (FrameTail (2 * n)) := by
+    rw [Module.finrank_prod, (WithLp.linearEquiv 2 ℝ (FrameEu n × ℝ)).finrank_eq,
+      (WithLp.linearEquiv 2 ℝ (FrameEu (2 * n) × ℝ)).finrank_eq]
+    simp only [Module.finrank_prod, finrank_euclideanSpace_fin]
+    omega
+  exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := (stabilizedTangentNormalFrame D B).toLinearMap) hdim).mpr onto, onto⟩
+
+private theorem continuousOn_stabilizedTangentNormalFrame {n : ℕ} {P : Type*}
+    [TopologicalSpace P] {U : Set P} {D B : P → FrameEu n →L[ℝ] FrameEu (2 * n)}
+    (hD : ContinuousOn D U) (hB : ContinuousOn B U) :
+    ContinuousOn (fun x ↦ stabilizedTangentNormalFrame (D x) (B x)) U := by
+  apply continuousOn_clm_apply.mpr
+  intro z
+  have hsum : ContinuousOn (fun x ↦ D x z.1 + B x z.2.fst) U :=
+    ((continuousOn_clm_apply.mp hD) z.1).add ((continuousOn_clm_apply.mp hB) z.2.fst)
+  exact (WithLp.prodContinuousLinearEquiv 2 ℝ (FrameEu (2 * n)) ℝ).symm.continuous.comp_continuousOn
+    (hsum.prodMk (continuousOn_const (c := z.2.snd)))
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+
+namespace CriticalEmbedding.Stress
+
+local notation "FrameEu" n:arg => EuclideanSpace ℝ (Fin n)
+
+/-- In a fixed chart of the immersed manifold, the actual coordinate differential,
+the given normal isometry and the last coordinate together form a continuous
+family of bijective linear maps on the specified chart domain. -/
+theorem exists_fixed_chart_stabilized_tangent_normal_frame {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (FrameEu n) M]
+    [IsManifold 𝓘(ℝ, FrameEu n) ∞ M]
+    (i : M → FrameEu (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, FrameEu n) 𝓘(ℝ, FrameEu (2 * n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, FrameEu n) 𝓘(ℝ, FrameEu (2 * n)) i m))
+    (m₀ : M) (U : Set (FrameEu n)) (hU : IsOpen U)
+    (hUt : U ⊆ (extChartAt 𝓘(ℝ, FrameEu n) m₀).target)
+    (S₀ : Submodule ℝ (FrameEu (2 * n))) (e : FrameEu n ≃ₗᵢ[ℝ] S₀)
+    (J : FrameEu n → S₀ →L[ℝ] FrameEu (2 * n)) (hJ : ContDiffOn ℝ ∞ J U)
+    (hk : ∀ z ∈ U, ∃ k : S₀ ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ, FrameEu n)) i
+      ((extChartAt 𝓘(ℝ, FrameEu n) m₀).symm z),
+      ∀ v : S₀, J z v = (k v : FrameEu (2 * n))) :
+    let κ := extChartAt 𝓘(ℝ, FrameEu n) m₀
+    let D := fderiv ℝ (i ∘ κ.symm)
+    let B := fun z ↦ (J z).comp e.toContinuousLinearEquiv.toContinuousLinearMap
+    ∃ Φ : FrameEu n → (FrameEu n × WithLp 2 (FrameEu n × ℝ)) →L[ℝ]
+          WithLp 2 (FrameEu (2 * n) × ℝ),
+      ContinuousOn Φ U ∧
+      (∀ z p, Φ z p = WithLp.toLp 2 (D z p.1 + B z p.2.fst, p.2.snd)) ∧
+      ∀ z ∈ U, Function.Injective (D z) ∧
+        (B z).toLinearMap.range = (D z).toLinearMap.rangeᗮ ∧ Function.Bijective (Φ z) := by
+  intro κ D B
+  have hc : ContDiffOn ℝ ∞ (i ∘ κ.symm) U :=
+    ((hi.comp_contMDiffOn (contMDiffOn_extChartAt_symm m₀)).contDiffOn).mono hUt
+  have hD : ContDiffOn ℝ ∞ D U := hc.fderiv_of_isOpen hU (by simp)
+  have hB : ContDiffOn ℝ ∞ B U := hJ.clm_comp contDiffOn_const
+  refine ⟨fun z ↦ stabilizedTangentNormalFrame (D z) (B z),
+    continuousOn_stabilizedTangentNormalFrame hD.continuousOn hB.continuousOn,
+    fun z p ↦ stabilizedTangentNormalFrame_apply (D z) (B z) p, ?_⟩
+  intro z hz
+  have hdi := hi.mdifferentiable (by simp) (κ.symm z)
+  have htrue := normalSpace_eq_fixed_chart_range_orthogonal i m₀ z (hUt hz) hdi
+  obtain ⟨k, hkz⟩ := hk z hz
+  have hBrange : (B z).toLinearMap.range =
+      normalSpace (I := 𝓘(ℝ, FrameEu n)) i (κ.symm z) := by
+    ext v
+    constructor
+    · rintro ⟨w, rfl⟩
+      change J z (e w) ∈ _
+      rw [hkz]
+      exact (k (e w)).property
+    · intro hv
+      let v' : normalSpace (I := 𝓘(ℝ, FrameEu n)) i (κ.symm z) := ⟨v, hv⟩
+      refine ⟨e.symm (k.symm v'), ?_⟩
+      change J z (e (e.symm (k.symm v'))) = v
+      rw [e.apply_symm_apply, hkz, k.apply_symm_apply]
+  have horth : (B z).toLinearMap.range = (D z).toLinearMap.rangeᗮ := hBrange.trans htrue
+  exact ⟨fixed_chart_derivative_injective i m₀ z (hUt hz) hdi (hinj _), horth,
+    stabilizedTangentNormalFrame_bijective (D z) (B z) horth⟩
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+private theorem exists_positive_connected_frame_reference
+    {P Y Z : Type*} [TopologicalSpace P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (s : Set P) (hs : IsPreconnected s) (F : P → Y →L[ℝ] Z)
+    (hF : ContinuousOn F s) (hbij : ∀ x ∈ s, Function.Bijective (F x))
+    (x₀ : P) (hx₀ : x₀ ∈ s) :
+    ∃ E : Y ≃L[ℝ] Z, E.toContinuousLinearMap = F x₀ ∧
+      ∀ x ∈ s, 0 < LinearMap.det
+        (E.symm.toLinearEquiv.toLinearMap.comp (F x).toLinearMap) := by
+  let E := (LinearEquiv.ofBijective (F x₀).toLinearMap (hbij x₀ hx₀)).toContinuousLinearEquiv
+  have hE : E.toContinuousLinearMap = F x₀ := by ext v; rfl
+  let G : P → Y →L[ℝ] Y := fun x ↦ E.symm.toContinuousLinearMap.comp (F x)
+  have hG : ContinuousOn G s := continuousOn_const.clm_comp hF
+  have hdet : ContinuousOn (fun x ↦ LinearMap.det (G x).toLinearMap) s :=
+    ContinuousLinearMap.continuous_det.comp_continuousOn hG
+  have hnz (x : P) (hx : x ∈ s) : LinearMap.det (G x).toLinearMap ≠ 0 := by
+    let e := (LinearEquiv.ofBijective (F x).toLinearMap (hbij x hx)).trans E.symm.toLinearEquiv
+    exact e.isUnit_det'.ne_zero
+  have hG₀ : G x₀ = ContinuousLinearMap.id ℝ Y := by
+    ext v
+    change E.symm (F x₀ v) = v
+    rw [← hE]
+    exact E.symm_apply_apply v
+  refine ⟨E, hE, ?_⟩
+  intro x hx
+  exact hs.lt_of_ne hdet hnz ⟨x₀, hx₀, by rw [hG₀]; simp⟩ hx
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+local notation "PoleX" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "PoleW" n:arg => WithLp 2 (PoleX n × ℝ)
+local notation "PoleY" n:arg => PoleX n × PoleW n
+
+private theorem exists_connected_stabilized_pole_blocks {n : ℕ} {P : Type*}
+    [TopologicalSpace P] (K : Set P) (hK : IsPreconnected K)
+    (Φ : P → (PoleY n) →L[ℝ] PoleW (2 * n)) (hΦ : ContinuousOn Φ K)
+    (hbij : ∀ x ∈ K, Function.Bijective (Φ x)) (ppos pneg : P)
+    (hppos : ppos ∈ K) (hpneg : pneg ∈ K) (Cpos Cneg : PoleW n ≃ₗ[ℝ] PoleW n)
+    (hdet : LinearMap.det Cneg.toLinearMap = (-1 : ℝ) ^ n * LinearMap.det Cpos.toLinearMap) :
+    ∃ (E : (PoleY n) ≃L[ℝ] PoleW (2 * n)) (Fpos Fneg : (PoleY n) ≃ₗ[ℝ] PoleW (2 * n))
+        (ρ : ℝ), E.toContinuousLinearMap = Φ ppos ∧
+      (∀ (v : PoleX n) (w : PoleW n), Fpos (v, w) = Φ ppos (v, Cpos w)) ∧
+      (∀ (v : PoleX n) (w : PoleW n), Fneg (v, w) = Φ pneg (v, Cneg w)) ∧
+      0 < ρ ∧
+      (E.symm.toLinearEquiv.toLinearMap.comp Fneg.toLinearMap).det =
+        ρ * ((-1 : ℝ) ^ n * (E.symm.toLinearEquiv.toLinearMap.comp Fpos.toLinearMap).det) ∧
+      (E.symm.toLinearEquiv.toLinearMap.comp Fpos.toLinearMap).det ≠ 0 ∧
+      (E.symm.toLinearEquiv.toLinearMap.comp Fneg.toLinearMap).det ≠ 0 := by
+  obtain ⟨E, hE, hpositive⟩ := exists_positive_connected_frame_reference K hK Φ hΦ hbij ppos hppos
+  let R (x : P) := E.symm.toLinearEquiv.toLinearMap.comp (Φ x).toLinearMap
+  let F (x : P) (hx : x ∈ K) (C : PoleW n ≃ₗ[ℝ] PoleW n) :=
+    ((LinearEquiv.refl ℝ (PoleX n)).prodCongr C).trans
+      (LinearEquiv.ofBijective (Φ x).toLinearMap (hbij x hx))
+  have hfactor (x : P) (hx : x ∈ K) (C : PoleW n ≃ₗ[ℝ] PoleW n) :
+      (E.symm.toLinearEquiv.toLinearMap.comp (F x hx C).toLinearMap).det =
+        (R x).det * C.toLinearMap.det := by
+    change LinearMap.det ((R x).comp
+      ((LinearMap.id : PoleX n →ₗ[ℝ] PoleX n).prodMap C.toLinearMap)) = _
+    rw [LinearMap.det_comp, LinearMap.det_prodMap, LinearMap.det_id, one_mul]
+  have hanchor : R ppos = LinearMap.id := by
+    apply LinearMap.ext
+    intro v
+    change E.symm (Φ ppos v) = v
+    rw [← hE]
+    exact E.symm_apply_apply v
+  have hpos : (E.symm.toLinearEquiv.toLinearMap.comp (F ppos hppos Cpos).toLinearMap).det =
+      Cpos.toLinearMap.det := by rw [hfactor ppos hppos Cpos, hanchor, LinearMap.det_id, one_mul]
+  refine ⟨E, F ppos hppos Cpos, F pneg hpneg Cneg, (R pneg).det, hE,
+    fun _ _ ↦ rfl, fun _ _ ↦ rfl, hpositive pneg hpneg, ?_, ?_, ?_⟩
+  · rw [hpos, hfactor pneg hpneg Cneg, hdet]
+  · rw [hpos]
+    exact Cpos.isUnit_det'.ne_zero
+  · exact ((F pneg hpneg Cneg).trans E.symm.toLinearEquiv).isUnit_det'.ne_zero
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open Manifold GlobalEmbedding.Paper Filter Set
+open scoped ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+local notation "ChartPoleEu" k:arg => EuclideanSpace ℝ (Fin k)
+local notation "ChartPoleStab" k:arg => WithLp 2 (ChartPoleEu k × ℝ)
+
+/-- In one material chart the two new zeros have full stabilized column determinants
+whose ratio has sign determined by the material dimension. -/
+theorem exists_fixed_chart_stabilized_normal_bubble_with_pole_determinants {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (ChartPoleEu n) M]
+    [IsManifold 𝓘(ℝ, ChartPoleEu n) ∞ M]
+    (i : M → ChartPoleEu (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, ChartPoleEu n) 𝓘(ℝ, ChartPoleEu (2 * n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, ChartPoleEu n)
+      𝓘(ℝ, ChartPoleEu (2 * n)) i m))
+    (s : M → ChartPoleEu (2 * n))
+    (hs : ContMDiff 𝓘(ℝ, ChartPoleEu n) 𝓘(ℝ, ChartPoleEu (2 * n)) ∞ s)
+    (hn : ∀ m, s m ∈ normalSpace (I := 𝓘(ℝ, ChartPoleEu n)) i m)
+    (m₀ : M) (hs₀ : s m₀ ≠ 0) :
+    let κ := extChartAt 𝓘(ℝ, ChartPoleEu n) m₀
+    let x₀ := κ m₀
+    let A := s ∘ κ.symm
+    let D := fderiv ℝ (i ∘ κ.symm)
+    let last := WithLp.toLp 2 ((0 : ChartPoleEu (2 * n)), (1 : ℝ))
+    ∃ (r : ℝ) (α : ChartPoleEu n) (N' S' : ChartPoleEu n → ChartPoleStab (2 * n)),
+      let pos := x₀ + (r / 12) • α
+      let neg := x₀ - (r / 12) • α
+      0 < r ∧ ‖α‖ = 1 ∧ Metric.closedBall x₀ r ⊆ κ.target ∧
+      (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧
+      ContDiffOn ℝ ∞ N' κ.target ∧ ContDiffOn ℝ ∞ S' κ.target ∧ (∀ x, ‖N' x‖ = 1) ∧
+      (∀ x ∈ κ.target, (N' x).fst ∈ normalSpace (I := 𝓘(ℝ, ChartPoleEu n)) i (κ.symm x) ∧
+        (S' x).fst ∈ normalSpace (I := 𝓘(ℝ, ChartPoleEu n)) i (κ.symm x)) ∧
+      (∀ x, inner ℝ (S' x) (N' x) = 0) ∧
+      (∀ x, x ∉ Metric.closedBall x₀ r → N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+      pos ∈ Metric.ball x₀ (r / 4) ∧ neg ∈ Metric.ball x₀ (r / 4) ∧ pos ≠ neg ∧
+      κ.symm pos ≠ κ.symm neg ∧ A pos ≠ 0 ∧ A neg ≠ 0 ∧
+      (∀ x, S' x = 0 ↔ A x = 0 ∨ x = pos ∨ x = neg) ∧
+      (∀ y, A y = 0 → ∀ᶠ x in 𝓝 y, N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+      (HasFDerivAt S' (fderiv ℝ S' pos) pos ∧ Function.Injective (fderiv ℝ S' pos)) ∧
+      (HasFDerivAt S' (fderiv ℝ S' neg) neg ∧ Function.Injective (fderiv ℝ S' neg)) ∧
+      ∃ (E : (ChartPoleEu n × ChartPoleStab n) ≃L[ℝ] ChartPoleStab (2 * n))
+        (Fpos Fneg : (ChartPoleEu n × ChartPoleStab n) ≃ₗ[ℝ] ChartPoleStab (2 * n)) (ρ : ℝ),
+        (∀ (v h : ChartPoleEu n) (t : ℝ), Fpos (v, WithLp.toLp 2 (h,t)) =
+          WithLp.toLp 2 (D pos v, (0 : ℝ)) + fderiv ℝ S' pos h + t • N' pos) ∧
+        (∀ (v h : ChartPoleEu n) (t : ℝ), Fneg (v, WithLp.toLp 2 (h,t)) =
+          WithLp.toLp 2 (D neg v, (0 : ℝ)) + fderiv ℝ S' neg h + t • N' neg) ∧
+        0 < ρ ∧
+        (E.symm.toLinearEquiv.toLinearMap.comp Fpos.toLinearMap).det ≠ 0 ∧
+        (E.symm.toLinearEquiv.toLinearMap.comp Fneg.toLinearMap).det ≠ 0 ∧
+        (E.symm.toLinearEquiv.toLinearMap.comp Fneg.toLinearMap).det =
+          ρ * ((-1 : ℝ) ^ n * (E.symm.toLinearEquiv.toLinearMap.comp Fpos.toLinearMap).det) := by
+  classical
+  intro κ x₀ A D last
+  have hO : IsOpen κ.target := isOpen_extChartAt_target (I := 𝓘(ℝ, ChartPoleEu n)) m₀
+  have ha : ContMDiffOn 𝓘(ℝ, ChartPoleEu n) 𝓘(ℝ, ChartPoleEu n) ∞ κ.symm κ.target :=
+    contMDiffOn_extChartAt_symm m₀
+  have hA : ContDiffOn ℝ ∞ A κ.target := (hs.comp_contMDiffOn ha).contDiffOn
+  have h₀ : A x₀ ≠ 0 := by
+    change s ((extChartAt 𝓘(ℝ, ChartPoleEu n) m₀).symm
+      (extChartAt 𝓘(ℝ, ChartPoleEu n) m₀ m₀)) ≠ 0
+    rwa [extChartAt_to_inv]
+  obtain ⟨U, hU, hxU, hUO, J, Q, hJ, _, hIso, r, χ, e, N, hfields⟩ :=
+    exists_local_stabilized_normal_bubble_sections_with_pole_blocks i hi hinj κ.symm κ.target hO
+      ha A hA (fun x _ ↦ hn (κ.symm x)) x₀ (mem_extChartAt_target m₀) h₀
+  let q := fun x ↦ Q x (A x)
+  let c := ‖q x₀‖⁻¹ • q x₀
+  let α := e.symm c
+  let d := r / 12
+  let z := fun x : ChartPoleEu n ↦ d⁻¹ • (x - x₀)
+  let north := WithLp.toLp 2 ((0 : ChartPoleEu n), (1 : ℝ))
+  let u := WithLp.toLp 2 (α, (0 : ℝ))
+  let P := fun w ↦ u - inner ℝ u (N w) • N w
+  let T := fun x (w : ChartPoleStab n) ↦ WithLp.toLp 2 (J x (e w.fst), w.snd)
+  let F₁ := fun x ↦ @ite (ChartPoleEu (2 * n)) (x ∈ U) (Classical.propDecidable _)
+    (J x (q x + (1 * χ x) • (c - q x))) (A x)
+  let N' := fun x ↦ last + T x (N (z x) - north)
+  let S' := fun x ↦ WithLp.toLp 2 (F₁ x, (0 : ℝ)) + T x (P (z x) - u)
+  obtain ⟨hr, _, _, hRU, hknz, hα, _, _, _, _, _, hN', hS', hnorm, hmem, hinner, _, _,
+    hout, hpoints, hzero, hgerm, hjets, Cpos, Cneg, _, _, _, _, hdet, hCp, hCm⟩ := hfields
+  refine ⟨r, α, N', S', ?_⟩
+  intro pos neg
+  let K := Metric.closedBall x₀ (r / 2)
+  have hsmall : Metric.ball x₀ (r / 4) ⊆ K :=
+    (Metric.ball_subset_ball (by linarith : r / 4 ≤ r / 2)).trans Metric.ball_subset_closedBall
+  have hKR : K ⊆ Metric.closedBall x₀ r := Metric.closedBall_subset_closedBall (half_le_self hr.le)
+  have hKU : K ⊆ U := hKR.trans hRU
+  have hpos : pos ∈ K := hsmall hpoints.1
+  have hneg : neg ∈ K := hsmall hpoints.2.1
+  have hmaterial : κ.symm pos ≠ κ.symm neg := by
+    intro he
+    exact hpoints.2.2 ((κ.right_inv (hUO (hKU hpos))).symm.trans
+      ((congrArg (fun m ↦ κ m) he).trans (κ.right_inv (hUO (hKU hneg)))))
+  have hjet (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
+      let x := x₀ + d • (σ • α)
+      HasFDerivAt S' (fderiv ℝ S' x) x ∧ Function.Injective (fderiv ℝ S' x) :=
+    ⟨(hjets σ hσ).1, (hjets σ hσ).2.2⟩
+  have hjp : HasFDerivAt S' (fderiv ℝ S' pos) pos ∧ Function.Injective (fderiv ℝ S' pos) := by
+    simpa only [one_smul] using hjet 1 (Or.inl rfl)
+  have hjm : HasFDerivAt S' (fderiv ℝ S' neg) neg ∧ Function.Injective (fderiv ℝ S' neg) := by
+    simpa only [neg_one_smul, smul_neg, ← sub_eq_add_neg] using hjet (-1) (Or.inr rfl)
+  refine ⟨hr, hα, hRU.trans hUO, hknz, hN', hS', hnorm, hmem, hinner, hout,
+    hpoints.1, hpoints.2.1, hpoints.2.2, hmaterial, hknz pos (hKR hpos), hknz neg (hKR hneg),
+    hzero, hgerm, hjp, hjm, ?_⟩
+  obtain ⟨Φ, hΦ, hΦval, hΦbij⟩ := exists_fixed_chart_stabilized_tangent_normal_frame
+    i hi hinj m₀ U hU hUO (normalSpace (I := 𝓘(ℝ, ChartPoleEu n)) i (κ.symm x₀)) e J hJ
+    (by
+      intro x hx
+      obtain ⟨k, hk, _⟩ := hIso x hx
+      exact ⟨k, hk⟩)
+  obtain ⟨E, Fpos, Fneg, ρ, _, hFp, hFm, hρ, hfactor, hnzp, hnzm⟩ :=
+    exists_connected_stabilized_pole_blocks K (convex_closedBall x₀ (r/2)).isPreconnected
+      Φ (hΦ.mono hKU) (fun x hx ↦ (hΦbij x (hKU hx)).2.2) pos neg hpos hneg Cpos Cneg
+      (by simpa only [finrank_euclideanSpace_fin] using hdet)
+  have hsplit (x v : ChartPoleEu n) (w : ChartPoleStab n) :
+      Φ x (v,w) = WithLp.toLp 2 (D x v, (0 : ℝ)) + T x w := by
+    rw [hΦval]
+    change WithLp.toLp 2 (D x v + J x (e w.fst), w.snd) =
+      WithLp.toLp 2 (D x v + J x (e w.fst), (0 : ℝ) + w.snd)
+    rw [zero_add]
+  have hcolp (h : ChartPoleEu n) (t : ℝ) :
+      T pos (Cpos (WithLp.toLp 2 (h,t))) = fderiv ℝ S' pos h + t • N' pos := hCp h t
+  have hcolm (h : ChartPoleEu n) (t : ℝ) :
+      T neg (Cneg (WithLp.toLp 2 (h,t))) = fderiv ℝ S' neg h + t • N' neg := hCm h t
+  refine ⟨E, Fpos, Fneg, ρ, ?_, ?_, hρ, hnzp, hnzm, hfactor⟩
+  · intro v h t
+    rw [hFp, hsplit, hcolp, add_assoc]
+  · intro v h t
+    rw [hFm, hsplit, hcolm, add_assoc]
+
+end CriticalEmbedding.Stress
