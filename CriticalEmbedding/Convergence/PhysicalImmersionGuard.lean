@@ -94,8 +94,12 @@ theorem physicalImmersionGuard_of_lowPosition (A : BufferedScalarAtlas ι n M) (
     rw [update]
     change ‖iteratedFDeriv ℝ j (f + fun z : X ↦ μ • centered z) y -
       iteratedFDeriv ℝ j f y‖ ≤ μ*(a/12)
-    rw [iteratedFDeriv_add_apply (hf.of_le (by simp)) (hwsub.const_smul μ),
-      iteratedFDeriv_const_smul_apply hwsub]
+    rw [iteratedFDeriv_add_apply (hf.of_le (by simp)) (hwsub.const_smul μ)]
+    have scaled : iteratedFDeriv ℝ j (fun z : X ↦ μ • centered z) y =
+        μ • iteratedFDeriv ℝ j centered y := by
+      change iteratedFDeriv ℝ j (μ • centered : X → Y) y = _
+      exact iteratedFDeriv_const_smul_apply hwsub
+    rw [scaled]
     dsimp only [centered]
     rw [iteratedFDeriv_sub_apply hwj contDiffAt_const,
       iteratedFDeriv_const_of_ne (by omega : j ≠ 0) (w 0), Pi.zero_apply, sub_zero,
