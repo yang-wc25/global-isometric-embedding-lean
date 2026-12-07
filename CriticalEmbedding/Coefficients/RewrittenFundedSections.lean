@@ -23,6 +23,41 @@ local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
 local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
 
+/-- The rectangular first matrix and the two reduced support kernels
+transform together under padding followed by reindexing. -/
+private theorem reduce_padded_tests {X Y : Type*} [Fintype X] [Fintype Y] (Δ : ℕ)
+    (e : Fin v ≃ Y) (f : X ↪ Y) (P : Matrix (Fin n) Y ℝ)
+    (D : (Fin q → ℝ) → Matrix X X ℝ) (small : (Fin q → ℝ) → Prop) :
+    let sample := P.submatrix id e
+    let R := fun u => (paddedSquare f (D u)).submatrix e e
+    (∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
+      (∀ u,(R u).IsSymm ∧ ∀ i j,j∉whole i → R u i j=0) ∧
+      ∀ u,small u → ∃ g : SparseStarMenu n v 6000000000 Δ,∀ i j,j∉g.val i → R u i j=0) →
+    (∀ g : SparseStarMenu n v 6000000000 Δ,∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm →
+      (∀ i j,j∉g.val i → Z i j=0) → sample*Z*sample.transpose=0 → Z.rank≤2) →
+    (∀ g : Fin v → Finset (Fin v),(∀ i,(g i).card≤Δ+1) → ∀ Z Y : Matrix (Fin v) (Fin v) ℝ,
+      Z.IsSymm → Y.IsSymm → Z.rank≤2 → Y.rank≤2 → (∀ i j,j∉g i → Z i j=0) →
+      (∀ i j,j∉g i → Y i j=0) →
+      Module.finrank ℝ (Funded.supportedFirstKernel sample (columnSet Z∪columnSet Y))≤1) →
+    (∀ u,small u → evaluate (P.submatrix id f) (D u)=0 → (D u).rank≤2) ∧
+    (∀ u w,(D u).rank≤2 → (D w).rank≤2 →
+      Module.finrank ℝ (Funded.supportedFirstKernel (P.submatrix id f) (columnSet (D u)∪columnSet (D w)))≤1) := by
+  intro sample R graph hshort hpair
+  obtain ⟨whole,hdeg,hfull,hsparse⟩ := graph
+  let Z (u : Fin q → ℝ) := paddedSquare f (D u)
+  have rank (u : Fin q → ℝ) : (R u).rank=(D u).rank :=
+    ((Z u).rank_submatrix e e).trans (paddedSquare_rank f (D u))
+  constructor
+  · intro u hu hz
+    obtain ⟨g,hg⟩ := hsparse u hu
+    have he : sample*(R u)*sample.transpose=0 :=
+      (congruence_reindex e P (Z u)).trans ((evaluate_paddedSquare f P (D u)).trans hz)
+    exact (rank u).ge.trans (hshort g (R u) (hfull u).1 hg he)
+  · intro u w hu hw
+    have hp := hpair whole hdeg (R u) (R w) (hfull u).1 (hfull w).1
+      ((rank u).le.trans hu) ((rank w).le.trans hw) (hfull u).2 (hfull w).2
+    exact (kernel_finrank_le f P (D u) (D w)).trans ((kernel_union_finrank e P (Z u) (Z w)).le.trans hp)
+
 /-- On the canonical full material sample, the formal rank and pair
 tests descend to the actual reduced graph with the identical coefficients. -/
 theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)
@@ -48,20 +83,10 @@ theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)
     (∀ u w, (D u).rank ≤ 2 → (D w).rank ≤ 2 →
       Module.finrank ℝ (Funded.supportedFirstKernel restricted (columnSet (D u) ∪ columnSet (D w))) ≤ 1) := by
   intro Δ layout f B sample hshort hpair D restricted
-  obtain ⟨whole,hdeg,hfull,hsparse⟩ := rewritten_row_graph hn pos e l r hl hr en c hc name o
-  let Z (u) := paddedSquare f (D u)
-  have hren (u : Fin q → ℝ) : (Z u).rank = (D u).rank := paddedSquare_rank f _
-  constructor
-  · intro u hu hz
-    obtain ⟨g,hg⟩ := hsparse u hu
-    have he : sample*(Z u).submatrix e e*sample.transpose = 0 :=
-      (congruence_reindex e P (Z u)).trans ((evaluate_paddedSquare f P (D u)).trans hz)
-    have hi := hshort g ((Z u).submatrix e e) (hfull u).1 hg he
-    rwa [(Z u).rank_submatrix e e,hren] at hi
-  · intro u w hu hw
-    have hp := hpair whole hdeg ((Z u).submatrix e e) ((Z w).submatrix e e) (hfull u).1 (hfull w).1
-      (by rwa [(Z u).rank_submatrix e e,hren]) (by rwa [(Z w).rank_submatrix e e,hren]) (hfull u).2 (hfull w).2
-    exact (kernel_finrank_le f P (D u) (D w)).trans ((kernel_union_finrank e P (Z u) (Z w)).le.trans hp)
+  apply reduce_padded_tests Δ e f P D (fun u => unrelatedCount (ordinarySlots name) u≤3*n)
+  · exact rewritten_row_graph hn pos e l r hl hr en c hc name o
+  · exact hshort
+  · exact hpair
 
 /-- Outputs on a fixed pair of selected cutoff arrays. The first matrix
 is expressed entirely through the same smooth effective material fields. -/
@@ -212,16 +237,20 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
     rw [ha]
     exact activeSupply_at ρ θ (fun a z => ((banklib.1 θ hθ a).2 ⟨z,rfl⟩).1) (center : M) x hx
   have h := hrow j center _ hy
-  let F' := effectiveAtoms layout c (physicalWeights w) ρ θ (act j) raw
-  let fields := characterPhysicalFields w (fun i => F' (allNames i))
-  let P := basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let atPattern (pattern : Supplies pos → Prop) :=
+    let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ pattern raw
+    let fields := characterPhysicalFields w (fun i => atoms (allNames i))
+    basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let P := atPattern (act j)
   have hid := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hb (act j) (center : M) t x hx b e
   change realSparseMaterialColumns ord w (fixedFirsts atlas coords f₀ (center : M) (act j) (slotBase layout c g w)
       (cut j) b allNames (t,extChartAt I (center : M) x)) = P.submatrix id e at hid
+  let actual := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬ en a)
+  have same : P=atPattern actual := congrArg atPattern ha
+  have table := hid.trans (congrArg (fun A => Matrix.submatrix A id e) same)
   dsimp only at h
-  rw [hid] at h
-  have result := reduced_sections (by omega) pos e l r hl hr en c hc name o P h.1 h.2
-  simpa only [programRowTests,P,fields,F',ha] using result
+  rw [table] at h
+  exact reduced_sections (by omega) pos e l r hl hr en c hc name o (atPattern actual) h.1 h.2
 
 #print axioms ae_funded_rewritten_sections
 

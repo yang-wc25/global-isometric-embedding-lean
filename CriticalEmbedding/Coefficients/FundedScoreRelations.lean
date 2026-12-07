@@ -249,6 +249,22 @@ private theorem retained_submatrix_independence (e : Fin v ≃ N)
   exact retained_independence protectedNames erased s name
     (fun i => (row i).submatrix e e) (fun j => (opt j).submatrix e e) hfull
 
+private theorem submatrix_ambient_combination (e : Fin v ≃ N) (name : Fin q ↪ K)
+    (row : K → Matrix N N ℝ) (w : Fin q → ℝ) :
+    (combination row (ambientCoefficient name w)).submatrix e e=
+      ∑ j,w j • (row (name j)).submatrix e e := by
+  have he := sum_ambientCoefficient name w row
+  ext i k
+  have h := congrArg (fun Z : Matrix N N ℝ => Z (e i) (e k)) he
+  simpa only [combination,Matrix.sum_apply,Matrix.smul_apply,Matrix.submatrix_apply] using h
+
+private theorem combination_submatrix_of_eq (e : Fin v ≃ N) (name : Fin q ↪ K)
+    (row : K → Matrix N N ℝ) (w : Fin q → ℝ) (D : Matrix N N ℝ)
+    (h : D=combination row (ambientCoefficient name w)) :
+    (∑ j,w j • (row (name j)).submatrix e e)=D.submatrix e e :=
+  (submatrix_ambient_combination e name row w).symm.trans
+    (congrArg (fun Z : Matrix N N ℝ => Z.submatrix e e) h).symm
+
 private theorem sparse_original_weights (protectedNames erased : Finset (Fin q))
     (ordinary : Finset (Fin q)) (hdis : Disjoint protectedNames ordinary)
     (u : (protectedNames \ erased : Finset (Fin q)) → ℝ) :
@@ -388,16 +404,8 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     change (∑ j, u j • row j) = _
     rw [hrow,retained_sum]
     congr 1
-    have he := padded_funded_table layout enabled c o reduced allName w
-    change (∑ j,w j • oldRow j)=D w
-    have pad : D w=(combination allRows (ambientCoefficient incl w)).submatrix e e :=
-      congrArg (fun Z : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => Z.submatrix e e) he
-    apply Eq.trans ?_ pad.symm
-    ext i k
-    have hsum := congrArg (fun Z : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => Z (e i) (e k))
-      (sum_ambientCoefficient incl w allRows)
-    symm
-    simpa only [combination,Matrix.sum_apply,Matrix.smul_apply,oldRow,Matrix.submatrix_apply] using hsum
+    exact combination_submatrix_of_eq e incl allRows w (paddedSquare f (combination B w))
+      (padded_funded_table layout enabled c o reduced allName w)
   have hsym : (F u).IsSymm := by
     ext i j
     change (∑ k, u k • row k) j i = (∑ k, u k • row k) i j

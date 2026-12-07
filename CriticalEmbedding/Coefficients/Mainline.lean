@@ -491,6 +491,8 @@ import CriticalEmbedding.Coefficients.NativeCubicHighNode
 import CriticalEmbedding.Coefficients.NativeMaterialSignedGroups
 import CriticalEmbedding.Coefficients.NativeGlobalThom
 import CriticalEmbedding.Coefficients.NativeOriginalGraphSelection
+import CriticalEmbedding.Coefficients.NativeHighSchurStrata
+import CriticalEmbedding.Coefficients.NativeOriginalFourDirectionSelection
 
 /-!
 # Coefficients mainline exports

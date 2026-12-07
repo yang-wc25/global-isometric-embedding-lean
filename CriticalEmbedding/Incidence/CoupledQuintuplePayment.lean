@@ -13,6 +13,7 @@ namespace CriticalEmbedding.Incidence.CoupledQuint
 
 open Matrix Set Function Manifold Filter Coefficients Coefficients.Continuation
   OldRows OldClassification MasterGroup FundedBaseline FundedInventory FundedGraph PhysicalRegister
+open Coefficients.FlagStarRows (oldIncidence)
 open scoped Classical BigOperators Topology ContDiff AtlasParameterInstances
 
 section Slots
@@ -87,14 +88,16 @@ theorem receiver_return (B D v β : X →ₗ[ℝ] ℝ) (ε pulse : ℝ) (hε : �
     pulse • square v =
       (∑ t, (pulse/ε^2 * weight t) • square (row t)) -
         (pulse/ε^2) • tangent β (primitive D v β ε) := by
-  apply eq_sub_iff_add_eq.mpr
-  calc
-    pulse • square v + (pulse/ε^2) • tangent β (primitive D v β ε) =
-        (pulse/ε^2) • (ε^2 • square v + tangent β (primitive D v β ε)) := by
-      rw [smul_add,smul_smul,div_mul_cancel₀ pulse (pow_ne_zero 2 hε)]
-    _ = _ := by
-      rw [← actual_fourth_difference B D v β ε row hr,Finset.smul_sum]
-      simp only [smul_smul]
+  ext x y
+  have read := congrArg (fun F : X →ₗ[ℝ] X →ₗ[ℝ] ℝ => F x y) (actual_fourth_difference B D v β ε row hr)
+  simp only [LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.add_apply,smul_eq_mul] at read
+  simp only [LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.sub_apply,smul_eq_mul]
+  have scaled : (∑ t, (pulse/ε^2 * weight t) * square (row t) x y)=
+      (pulse/ε^2) * ∑ t, weight t * square (row t) x y := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun t _ => mul_assoc _ _ _)
+  rw [scaled,read,mul_add,←mul_assoc,div_mul_cancel₀ pulse (pow_ne_zero 2 hε)]
+  ring
 
 end Slots
 
