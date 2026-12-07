@@ -1,6 +1,9 @@
 import CriticalEmbedding.NewBatch10.FirstJetRegularZeros
 import CriticalEmbedding.NewBatch10.SectionZeroDerivative
+import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
 import CriticalEmbedding.Reference.NearbyPlanePolar
+import GlobalEmbedding.Paper.ImmersionNormalRank
 import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
 import CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
 import CriticalEmbedding.Incidence.JointJetFamily
@@ -594,5 +597,198 @@ theorem exists_relative_transverse_normal_spacetime_map
     exact ⟨mfderiv I Im k x v, hv⟩
   · obtain ⟨c, hc, hxc⟩ := Set.mem_iUnion₂.mp (hcover (Set.mem_univ x))
     exact ha ⟨c, hc⟩ t x hxc heta hz
+
+open MeasureTheory GlobalEmbedding.Paper in
+/-- A smooth immersion into twice the source dimension admits a normal section
+transverse to zero with finitely many zeros. -/
+theorem exists_transverse_normal_section_finite_zero_set
+    {n : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = n) (i : M → EuclideanSpace ℝ (Fin (2 * n)))
+    (hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) i x)) :
+    ∃ s : M → EuclideanSpace ℝ (Fin (2 * n)),
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ s ∧
+      (∀ x, s x ∈ normalSpace (I := I) i x) ∧
+      (∀ x, s x = 0 →
+        (mvfderiv I s x).toLinearMap.range = normalSpace (I := I) i x) ∧
+      (s ⁻¹' {0}).Finite := by
+  classical
+  let A := EuclideanSpace ℝ (Fin (2 * n))
+  let B := Fin 1 → ℝ
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let ν (x : M) : Submodule ℝ A := normalSpace (I := I) i x
+  let P (x : M) : A →L[ℝ] A := (ν x).starProjection
+  have hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P := smooth_immersion_normal_projection i hi hinj
+  have hdimν (x : M) : Module.finrank ℝ (ν x) = n := by
+    have h := immersion_normal_rank (I := I) i x (hinj x)
+    change Module.finrank ℝ (ν x) = 2 * n - Module.finrank ℝ E at h
+    omega
+  obtain ⟨G, hG, hGin, _, hGrange⟩ := exists_relative_transverse_normal_spacetime_map
+    i hi hinj (fun _ ↦ (0 : A)) contMDiff_const (fun _ x ↦ (ν x).zero_mem)
+    (fun _ : ℝ ↦ (1 : ℝ)) contDiff_const Set.univ (fun _ _ _ h ↦ (one_ne_zero h).elim)
+  let ev : B →L[ℝ] ℝ := ContinuousLinearMap.proj (0 : Fin 1)
+  let inc : ℝ →L[ℝ] B := ContinuousLinearMap.pi fun _ ↦ ContinuousLinearMap.id ℝ ℝ
+  have hinc (a : B) : inc (ev a) = a := by
+    funext j
+    exact congrArg a (Subsingleton.elim 0 j)
+  let sect (a : B) (x : M) := G (ev a, x)
+  have hsect (a : B) : ContMDiff I 𝓘(ℝ, A) ∞ (sect a) := hG.comp (contMDiff_const.prodMk contMDiff_id)
+  have hinsect (a : B) (x : M) : sect a x ∈ ν x := hGin (ev a) x
+  have hupper (a : B) (x : M) (hz : sect a x = 0) :
+      (mvfderiv I (sect a) x).toLinearMap.range ≤ ν x := by
+    have hproj := mvfderiv_projected_map_at_zero (I := I) P (sect a) (x := x)
+      (hP.mdifferentiableAt (by simp)) ((hsect a).mdifferentiableAt (by simp))
+      (fun y ↦ (ν y).starProjection_eq_self_iff.mpr (hinsect a y)) hz
+    rintro _ ⟨v, rfl⟩
+    exact (ν x).starProjection_eq_self_iff.mp (DFunLike.congr_fun hproj.symm v)
+  let V (c : M) : Set M := (extChartAt I c).source ∩ P ⁻¹' Metric.ball (P c) 1
+  have hV (c : M) : V c ∈ 𝓝 c :=
+    Filter.inter_mem (extChartAt_source_mem_nhds (I := I) c)
+      (hP.continuous.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ zero_lt_one))
+  let Good (c : M) (a : B) := ∀ x ∈ V c, sect a x = 0 →
+    ν x ≤ (mvfderiv I (sect a) x).toLinearMap.range
+  have hlocal (c : M) : ∀ᵐ a : B ∂volume, Good c a := by
+    let e := extChartAt I c
+    let K := ν c
+    let πc : A →L[ℝ] K := K.orthogonalProjectionOnto
+    let r := πc ∘ G
+    have hr : ContMDiff Im 𝓘(ℝ, ↥K) ∞ r := πc.contDiff.contMDiff.comp hG
+    have hπG (q : ℝ × M) (u : TangentSpace Im q) :
+        mvfderiv Im r q u = πc (mvfderiv Im G q u) := by
+      change mvfderiv Im ((fun y : A ↦ πc y) ∘ G) q u = _
+      rw [mvfderiv_comp q (πc.contDiff.contMDiff.mdifferentiableAt (by simp))
+        (hG.mdifferentiableAt (by simp)), mvfderiv_eq_fderiv, πc.fderiv] <;> rfl
+    let W := e.target ∩ (fun y : E ↦ P (e.symm y)) ⁻¹' Metric.ball (P c) 1
+    let S := (Set.univ : Set B) ×ˢ W
+    let k (v : B × E) : ℝ × M := (ev v.1, e.symm v.2)
+    let f := r ∘ k
+    have he : IsOpen e.target := isOpen_extChartAt_target (I := I) c
+    have hW : IsOpen W := (fixed_chart_smooth_normal_projection i hi hinj c).continuousOn.isOpen_inter_preimage
+      he Metric.isOpen_ball
+    have hS : IsOpen S := isOpen_univ.prod hW
+    have hk : ContMDiffOn 𝓘(ℝ, B × E) Im ∞ k S := by
+      have h₁ : ContMDiffOn 𝓘(ℝ, B × E) 𝓘(ℝ, ℝ) ∞ (fun v : B × E ↦ ev v.1) S :=
+        (ev.contDiff.comp contDiff_fst).contMDiff.contMDiffOn
+      have h₂ : ContMDiffOn 𝓘(ℝ, B × E) 𝓘(ℝ, E) ∞ (Prod.snd : B × E → E) S :=
+        contDiff_snd.contMDiff.contMDiffOn
+      exact h₁.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp h₂ (fun hv ↦ hv.2.1))
+    have hf : ContDiffOn ℝ ∞ f S := (hr.comp_contMDiffOn hk).contDiffOn
+    have htotal (v : B × E) (hv : v ∈ S) (hz : f v = 0) : Function.Surjective (fderiv ℝ f v) := by
+      let x := e.symm v.2
+      let q := k v
+      have hx : x ∈ e.source := e.map_target hv.2.1
+      have hb : P x ∈ Metric.ball (P c) 1 := hv.2.2
+      have hgap : ‖(ν x).starProjection - K.starProjection‖ < 1 := by
+        simpa only [dist_eq_norm] using Metric.mem_ball.mp hb
+      have hbij := CriticalEmbedding.Reference.nearby_planeProjection_bijective (ν x) K hgap
+      have hsubzero : (⟨G q, hGin q.1 q.2⟩ : ν x) = 0 := by
+        apply hbij.injective
+        change f v = πc 0
+        rw [map_zero]
+        exact hz
+      have hzG : G q = 0 := congrArg Subtype.val hsubzero
+      have hGR : (mvfderiv Im G q).toLinearMap.range = ν x :=
+        hGrange q.1 q.2 (mem_univ _) hzG
+      have hrOnto : Function.Surjective (mvfderiv Im r q) := by
+        intro z
+        obtain ⟨b, hπb⟩ := hbij.surjective z
+        have hbmem : (b : A) ∈ (mvfderiv Im G q).toLinearMap.range := by
+          rw [hGR]
+          exact b.property
+        obtain ⟨u, hu⟩ := hbmem
+        refine ⟨u, (hπG q u).trans ?_⟩
+        exact (congrArg πc hu).trans hπb
+      let ψ (u : ℝ × M) : B × E := (inc u.1, e u.2)
+      have hψq : ψ q = v := Prod.ext (hinc v.1) (e.right_inv hv.2.1)
+      have hψ : ContMDiffAt Im 𝓘(ℝ, B × E) ∞ ψ q := by
+        have ht : ContMDiff Im 𝓘(ℝ, B) ∞ (fun u : ℝ × M ↦ inc u.1) :=
+          inc.contDiff.contMDiff.comp contMDiff_fst
+        have heAt : ContMDiffAt I 𝓘(ℝ, E) ∞ e q.2 :=
+          contMDiffAt_extChartAt' (I := I) (x := c) (by simpa only [extChartAt_source] using hx)
+        exact ht.contMDiffAt.prodMk_space (heAt.comp q contMDiff_snd.contMDiffAt)
+      have hnear : f ∘ ψ =ᶠ[𝓝 q] r := by
+        have hsrc : e.source ∈ 𝓝 q.2 := (isOpen_extChartAt_source (I := I) c).mem_nhds hx
+        filter_upwards [(continuous_snd : Continuous (Prod.snd : ℝ × M → M)).continuousAt.preimage_mem_nhds hsrc]
+          with u hu
+        change r (u.1, e.symm (e u.2)) = r u
+        exact congrArg (fun y : M ↦ r (u.1, y)) (e.left_inv hu)
+      have hD : mvfderiv Im (f ∘ ψ) q = mvfderiv Im r q := by
+        apply ContinuousLinearMap.ext
+        intro u
+        exact DFunLike.congr_fun (hnear.mfderiv_eq (I := Im) (I' := 𝓘(ℝ, ↥K))) u
+      have hfs : MDifferentiableAt 𝓘(ℝ, B × E) 𝓘(ℝ, ↥K) f (ψ q) := by
+        rw [hψq]
+        exact ((hf.contDiffAt (hS.mem_nhds hv)).differentiableAt (by simp)).mdifferentiableAt
+      rw [← hD, mvfderiv_comp q hfs (hψ.mdifferentiableAt (by simp)), mvfderiv_eq_fderiv] at hrOnto
+      have hsur : Function.Surjective (fderiv ℝ f (ψ q)) := by
+        intro z
+        obtain ⟨u, hu⟩ := hrOnto z
+        exact ⟨NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ q) (mfderiv Im 𝓘(ℝ, B × E) ψ q u), hu⟩
+      simpa only [hψq] using hsur
+    have hAE := ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq
+      (p := 1) (hdim.trans (hdimν c).symm) S hS f hf (fun v hv hz _ ↦ htotal v hv hz)
+    filter_upwards [hAE] with a ha
+    intro x hx hz
+    have hxy : e.symm (e x) = x := e.left_inv hx.1
+    have hw : e x ∈ W := by
+      refine ⟨e.map_source hx.1, ?_⟩
+      change P (e.symm (e x)) ∈ Metric.ball (P c) 1
+      rw [hxy]
+      exact hx.2
+    have hfzero : f (a, e x) = 0 := by
+      change πc (sect a (e.symm (e x))) = 0
+      rw [hxy, hz, map_zero]
+    let rr := πc ∘ sect a
+    have hrr : ContMDiff I 𝓘(ℝ, ↥K) ∞ rr := πc.contDiff.contMDiff.comp (hsect a)
+    have hchart : Function.Surjective (fderiv ℝ (rr ∘ e.symm) (e x)) :=
+      ha (e x) ⟨mem_univ _, hw⟩ hfzero
+    have hmc : Function.Surjective (mvfderiv 𝓘(ℝ, E) (rr ∘ e.symm) (e x)) := by
+      rw [mvfderiv_eq_fderiv]
+      exact hchart.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) (e x)).surjective
+    have hes : MDifferentiableAt 𝓘(ℝ, E) I e.symm (e x) :=
+      ((contMDiffOn_extChartAt_symm (I := I) (n := ∞) c).contMDiffAt
+        (he.mem_nhds hw.1)).mdifferentiableAt (by simp)
+    rw [mvfderiv_comp (e x) (hrr.mdifferentiableAt (by simp)) hes] at hmc
+    have hRead : Function.Surjective (mvfderiv I rr (e.symm (e x))) := by
+      intro z
+      obtain ⟨u, hu⟩ := hmc z
+      exact ⟨mfderiv 𝓘(ℝ, E) I e.symm (e x) u, hu⟩
+    rw [hxy] at hRead
+    have hπs (u : TangentSpace I x) : mvfderiv I rr x u = πc (mvfderiv I (sect a) x u) := by
+      change mvfderiv I ((fun y : A ↦ πc y) ∘ sect a) x u = _
+      rw [mvfderiv_comp x (πc.contDiff.contMDiff.mdifferentiableAt (by simp))
+        ((hsect a).mdifferentiableAt (by simp)), mvfderiv_eq_fderiv, πc.fderiv] <;> rfl
+    have hb : P x ∈ Metric.ball (P c) 1 := hx.2
+    have hgap : ‖(ν x).starProjection - K.starProjection‖ < 1 := by
+      simpa only [dist_eq_norm] using Metric.mem_ball.mp hb
+    intro z hzν
+    obtain ⟨u, hu⟩ := hRead (πc z)
+    have hmem : mvfderiv I (sect a) x u ∈ ν x := hupper a x hz ⟨u, rfl⟩
+    have hsame : (⟨mvfderiv I (sect a) x u, hmem⟩ : ν x) = ⟨z, hzν⟩ :=
+      (CriticalEmbedding.Reference.nearby_planeProjection_bijective (ν x) K hgap).injective
+        ((hπs u).symm.trans hu)
+    exact ⟨u, congrArg Subtype.val hsame⟩
+  obtain ⟨C, _, hcover⟩ := (isCompact_univ : IsCompact (Set.univ : Set M)).elim_nhds_subcover
+    V (fun x _ ↦ hV x)
+  have hall : ∀ᵐ a : B ∂volume, ∀ c : ↥C, Good (c : M) a :=
+    ae_all_iff.mpr (fun c ↦ hlocal c)
+  obtain ⟨a, ha⟩ := Filter.Eventually.exists hall
+  have hRange (x : M) (hz : sect a x = 0) : (mvfderiv I (sect a) x).toLinearMap.range = ν x := by
+    obtain ⟨c, hc, hxc⟩ := Set.mem_iUnion₂.mp (hcover (Set.mem_univ x))
+    exact le_antisymm (hupper a x hz) (ha ⟨c, hc⟩ x hxc hz)
+  refine ⟨sect a, hsect a, hinsect a, hRange, ?_⟩
+  apply finite_zeroSet_of_injective_mvfderiv (I := I) (sect a) ((hsect a).of_le (by simp))
+  intro x hz
+  let L := (mvfderiv I (sect a) x).toLinearMap
+  change Function.Injective L
+  apply LinearMap.ker_eq_bot.mp
+  apply Submodule.finrank_eq_zero.mp
+  have h := L.finrank_range_add_finrank_ker
+  have hd : Module.finrank ℝ (TangentSpace I x) = n := (tangentSpaceCastModel I x).toLinearEquiv.finrank_eq.trans hdim
+  have hR : L.range = ν x := hRange x hz
+  rw [hR, hdimν x, hd] at h
+  omega
 
 end CriticalEmbedding.NewBatch10
