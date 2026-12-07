@@ -121,4 +121,60 @@ theorem measure_diophantine_failure_le_of_affine_window
     _ ≤ _ := mul_le_mul_right (CriticalEmbedding.ThirdBatch08.volume_boundedRatioBadSet_le
       R hε₀ hε₁) _
 
+/-- Uses a center that is continuous on the material host, with the original
+spectral reading and draw on the restricted window. -/
+theorem measure_diophantine_failure_le_of_local_center
+    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [MeasurableSpace P] [BorelSpace P]
+    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B)
+    {lo hi a c : ℝ} (ha : 0 < a) (hc : 0 < c) {U : Set P} (hU : IsOpen U)
+    (p : Y → P) (hp : Measurable p) (hpU : MapsTo p B U) (τ : P → ℝ) (hτ : ContinuousOn τ U)
+    (r : P × ℝ → ℝ)
+    (hreg : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ContDiffAt ℝ 1 r (p y, τ (p y) + a * t))
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,
+      c ≤ |deriv (fun s : ℝ => r (p y, s)) (τ (p y) + a * t)|)
+    (Q : Measure (Y × ℝ)) (D : ℝ≥0∞) (R : ℕ) {ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) :
+    let ν := (μ.prod volume).restrict (B ×ˢ Icc lo hi)
+    let Φ := fun z : Y × ℝ => r (p z.1, τ (p z.1) + a * z.2)
+    let C := μ B * (ENNReal.ofReal (a * c))⁻¹
+    AEMeasurable Φ ν ∧ ν.map Φ ≤ C • volume ∧
+      (Q ≤ D • ν → (∀ᵐ z ∂Q, Φ z ∈ Icc (-(R : ℝ)) (R : ℝ)) →
+        Q {z | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ, |(j : ℝ) * Φ z - (i : ℝ)| < ε / (j : ℝ) ^ 2} ≤
+          D * C * ENNReal.ofReal (4 * (2 * (R : ℝ) + 3) * ε)) := by
+  intro ν Φ C
+  obtain ⟨g, hg, hgU⟩ :=
+    (MeasurableEmbedding.subtype_coe hU.measurableSet).exists_measurable_extend
+      hτ.domRestrict.measurable (fun _ => ⟨(0 : ℝ)⟩)
+  have hcenter (y : Y) (hy : y ∈ B) : g (p y) = τ (p y) :=
+    congrFun hgU ⟨p y, hpU hy⟩
+  let s₀ : Y → ℝ := g ∘ p
+  let Ψ := fun z : Y × ℝ => r (p z.1, s₀ z.1 + a * z.2)
+  have hs₀ : Measurable s₀ := hg.comp hp
+  have hreg' (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc lo hi) :
+      ContDiffAt ℝ 1 r (p y, s₀ y + a * t) := by
+    simpa only [s₀, Function.comp_apply, hcenter y hy] using hreg y hy t ht
+  have hfloor' (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc lo hi) :
+      c ≤ |deriv (fun s : ℝ => r (p y, s)) (s₀ y + a * t)| := by
+    simpa only [s₀, Function.comp_apply, hcenter y hy] using hfloor y hy t ht
+  have hbox : (B ×ˢ Icc lo hi).EqOn Φ Ψ := by
+    intro z hz
+    change r (p z.1, τ (p z.1) + a * z.2) = r (p z.1, g (p z.1) + a * z.2)
+    rw [hcenter z.1 hz.1]
+  have heq : Φ =ᵐ[ν] Ψ := hbox.aeEq_restrict (hB.prod measurableSet_Icc)
+  have hΨ : AEMeasurable Ψ ν ∧ ν.map Ψ ≤ C • volume :=
+    map_restrict_prod_Icc_le_of_affine_abs_deriv_ge μ hB ha hc p s₀ hp hs₀ r hreg' hfloor'
+  refine ⟨hΨ.1.congr heq.symm, (Measure.map_congr heq).le.trans hΨ.2, ?_⟩
+  intro hdom hrange
+  have heqQ : Φ =ᵐ[Q] Ψ := (Measure.absolutelyContinuous_of_le_smul hdom).ae_eq heq
+  have hrange' : ∀ᵐ z ∂Q, Ψ z ∈ Icc (-(R : ℝ)) (R : ℝ) := by
+    filter_upwards [heqQ, hrange] with z hz hzR
+    rwa [← hz]
+  let bad := {x : ℝ | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ, |(j : ℝ) * x - (i : ℝ)| < ε / (j : ℝ) ^ 2}
+  have hevent : Φ ⁻¹' bad =ᵐ[Q] Ψ ⁻¹' bad := by
+    filter_upwards [heqQ] with z hz
+    exact congrArg (fun x => x ∈ bad) hz
+  change Q (Φ ⁻¹' bad) ≤ _
+  rw [measure_congr hevent]
+  exact measure_diophantine_failure_le_of_affine_window
+    μ hB ha hc p s₀ hp hs₀ r hreg' hfloor' Q D R hε₀ hε₁ hdom hrange'
+
 end CriticalEmbedding.Correction.SpectralSampling
