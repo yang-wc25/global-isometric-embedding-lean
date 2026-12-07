@@ -1711,7 +1711,14 @@ theorem exists_ordinary_metric_budget (J : ℕ) (φ : Xₒ → ℝ) (K Ω : Set 
     change (μ^2)⁻¹ * (inner ℝ (fderiv ℝ next (pt y) v) (fderiv ℝ next (pt y) z) -
       inner ℝ (fderiv ℝ F (pt y) v) (fderiv ℝ F (pt y) z)) - _ = _
     rw [G,←first y hy]
-    change _ = (μ^2)⁻¹ * ((_ - _) - μ^2*(w (pt y))^2*fderiv ℝ φ (pt y) v*fderiv ℝ φ (pt y) z)
+    let newGram := NormalStrain.coordinateGram
+      (P + circlePosition (w ∘ pt) θ (e ∘ pt) (p ∘ pt) μ) y v z
+    let oldGram := NormalStrain.coordinateGram P y v z
+    let a₂ := (w (pt y))^2
+    let dv := fderiv ℝ φ (pt y) v
+    let dz := fderiv ℝ φ (pt y) z
+    change (μ^2)⁻¹*(newGram-oldGram) - a₂*(dv*dz) =
+      (μ^2)⁻¹*((newGram-oldGram) - μ^2*a₂*dv*dz)
     field_simp [nonsing] <;> ring
   · apply (JetBudget.const_smul hO Subset.rfl ((μ^2)⁻¹) tensor).le
     rw [abs_of_pos (inv_pos.mpr (sq_pos_of_pos hμ)),←mul_assoc,inv_mul_cancel₀ nonsing,one_mul]
@@ -4770,7 +4777,7 @@ theorem actualPrincipalGraphAxis_contMDiff (u : M → E d) (b : M → E (m+1)) (
       funext x
       apply Subtype.ext
       change G x = (2:ℝ)⁻¹ • (G x + star (G x))
-      rw [(hp x).isHermitian.eq,← two_smul ℝ _,smul_smul]
+      rw [Matrix.star_eq_conjTranspose (G x), (hp x).isHermitian.eq, ← two_smul ℝ _, smul_smul]
       norm_num
     rw [e]
     exact proj.contDiff.comp_contMDiff hG
@@ -4998,65 +5005,56 @@ private theorem initial_chart_shape_width (J : ℕ) (F : M → E d)
 
 end InitialShapeNorms
 
-/-- A single smaller physical radius initializes every open buffer of the
-finite atlas, for the same graph and its actual held/spare/weighted weak
-inventory. Only the value bounds of the physical coefficients and phase
-differentials enter the early price. Positive-order costs of the chosen
-map and material move the cutoff radius. -/
-theorem exists_initial_ordinary_starts (J : ℕ) (g : Reference.Draft.Metric n M)
+private theorem initial_physical_classes (g : Reference.Draft.Metric n M)
     (e : ι → OpenPartialHomeomorph M (E n)) (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
-    (K Ω : ι → Set (E n)) (hK : ∀ i, IsCompact (K i)) (hΩ : ∀ i, IsOpen (Ω i))
-    (hKΩ : ∀ i, K i ⊆ Ω i) (hΩe : ∀ i, Ω i ⊆ (e i).target)
-    (R : ℝ) (hR : 1 ≤ R) :
-    ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∀ (g' : Reference.Draft.Metric n M)
-      (H : Phase1.CovariantTwoTensorField n M) (κ η A ε : ℝ), 0<A → 0<ε → κ+η≤1/2 →
-      (∀ x v, g'.inner x v v ≤ g.inner x v v) → (∀ x v, |H x v v| ≤ κ*g'.inner x v v) →
-      ∀ (F : M → E (criticalDim n)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k),
+    (K : ι → Set (E n)) (hK : ∀ i, IsCompact (K i)) (hin : ∀ i, K i ⊆ (e i).target) :
+    ∃ B > (0 : ℝ), ∃ a > (0 : ℝ), ∀ F : M → E (criticalDim n),
       ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F →
-      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) →
-      (∀ x v, v ≠ 0 → 0 < originalResidual g F x v v - H x v v ∧
-        originalResidual g F x v v - H x v v < η*g'.inner x v v) →
-      cols.Valid (n:=n) data F →
-      (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (cols.measured j)) →
-      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ cols.spare →
-      (∀ i j, ContDiffOn ℝ ∞ (fun x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)) (Ω i)) →
-      (∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).amplitude j) (Ω i)) →
-      (∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).phase j) (Ω i)) →
-      (∀ i j x, x ∈ K i → |(data.inChart (e i)).amplitude j x| ≤ R) →
-      (∀ i j x, x ∈ K i → ‖fderiv ℝ ((data.inChart (e i)).phase j) x‖ ≤ R) →
-      ∃ t > (0:ℝ), t ≤ 1 ∧ ∀ r : Scale, (r:ℝ) ≤ t → ∀ i (O : Set (E n)), IsOpen O → O ⊆ K i →
-        OrdinaryStart J (data.inChart (e i)) (cols.inChart (e i))
-          (fun j x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x))
-          (F ∘ (e i).symm) O r (A/(r:ℝ)) B a (max B R+1) ε := by
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ) * g.inner x v v) →
+      ∀ i x, x ∈ K i →
+        fderiv ℝ (F ∘ ((e i).symm : E n → M)) x ∈ FirstJetClass.firstJets B a := by
+  obtain ⟨B, hB, a, ha, native⟩ := NativeEllipticity.exists_finite_native_firstJetClass g e he K hK hin
+  refine ⟨B, hB, a, ha, ?_⟩
+  intro F hF half i x hx
+  let f : E n → E (criticalDim n) := F ∘ ((e i).symm : E n → M)
+  let oneWidth : Scale := DonorGramJets.nativeScale
+  have center : x + (oneWidth : ℝ) • (0 : E n) = x := by rw [smul_zero, add_zero]
+  have atx : DifferentiableAt ℝ f x :=
+    (((hF ((e i).symm x)).comp x
+      (contMDiffAt_symm_of_mem_maximalAtlas (he i) (hin i hx))).contDiffAt).differentiableAt (by simp)
+  have hat : DifferentiableAt ℝ f (x + (oneWidth : ℝ) • (0 : E n)) := by
+    rw [center]
+    exact atx
+  have cls : fderiv ℝ (nativePosition f x oneWidth) (0 : E n) ∈ FirstJetClass.firstJets B a :=
+    native F hF half i x oneWidth 0 (by rw [center]; exact hx)
+  rw [fderiv_nativePosition f x oneWidth (0 : E n) hat, center] at cls
+  exact cls
+
+private theorem initial_chart_inventory
+    (e : ι → OpenPartialHomeomorph M (E n)) (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (K Ω : ι → Set (E n)) (hΩe : ∀ i, Ω i ⊆ (e i).target) (hKe : ∀ i, K i ⊆ (e i).target)
+    (U : ℝ) (one : 1 ≤ U)
+    (F : M → E (criticalDim n)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
+    (valid : cols.Valid (n:=n) data F)
+    (hm : ∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (cols.measured j))
+    (hs : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ cols.spare)
+    (hw : ∀ i j, ContDiffOn ℝ ∞ (fun x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)) (Ω i)) :
+    let weak := fun (i : ι) (j : Fin k) (x : E n) => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)
+    let inv := fun i => ordinaryInventory (cols.inChart (e i)) (weak i)
+    (∀ i, ContDiffOn ℝ ∞ (F ∘ ((e i).symm : E n → M)) (Ω i)) ∧
+    (∀ i j, ContDiffOn ℝ ∞ (inv i j) (Ω i)) ∧
+    (∀ i j x, ‖inv i j x‖ ≤ U) ∧
+    (∀ i j x, x∈K i → inv i j x ∈ firstJetNormal (fderiv ℝ (F ∘ ((e i).symm : E n → M)) x)) := by
   classical
-  have hKe (i : ι) := (hKΩ i).trans (hΩe i)
-  obtain ⟨B,hB,a,ha,first⟩ := NativeEllipticity.exists_finite_native_firstJetClass g e he K hK hKe
-  refine ⟨B,hB,a,ha,?_⟩
-  intro g' H κ η A ε hA hε small comp value F data cols hF hiF residual valid hm hs hw ham hphase aV pV
-  have half := NativeEllipticity.original_residual_half_bound_of_debit g g' F H κ η small comp value residual
-  let D := ordinaryGrade J m 0
-  let U := max B R
-  have hBU : B ≤ U := le_max_left _ _
-  have hRU : R ≤ U := le_max_right _ _
-  have hU := hB.le.trans hBU
-  let FC (i : ι) := F ∘ (e i).symm
-  let dat (i : ι) := data.inChart (e i)
-  let col (i : ι) := cols.inChart (e i)
-  let weak (i : ι) (j : Fin k) (x : E n) := data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)
-  let inv (i : ι) := ordinaryInventory (col i) (weak i)
+  intro weak inv
+  let FC (i : ι) : E n → E (criticalDim n) := F ∘ ((e i).symm : E n → M)
+  have hU : 0 ≤ U := zero_le_one.trans one
   have chartSmooth (G : M → E (criticalDim n))
       (hG : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ G) (i : ι) :
       ContDiffOn ℝ ∞ (G ∘ (e i).symm) (Ω i) := by
     intro x hx
     exact (((hG _).comp x (contMDiffAt_symm_of_mem_maximalAtlas (he i) (hΩe i hx))).contDiffAt).contDiffWithinAt
-  have regF (i : ι) := chartSmooth F hF i
-  have regD (i : ι) := (regF i).fderiv_of_isOpen (hΩ i) (m:=∞) (by simp)
-  have phys (i : ι) (x : E n) (hx : x∈K i) : fderiv ℝ (FC i) x ∈ FirstJetClass.firstJets B a := by
-    have native := first F hF half i x nativeScale 0 (by simpa using hx)
-    have hdiff : DifferentiableAt ℝ (FC i) (x+(nativeScale:ℝ) • (0:E n)) := by
-      simpa using ((regF i).contDiffAt ((hΩ i).mem_nhds (hKΩ i hx))).differentiableAt (by simp : (∞:ℕ∞ω)≠0)
-    rw [Convergence.Smoothing.nativePosition_fderiv _ _ _ _ hdiff,smul_zero,add_zero] at native
-    exact native
   have invReg (i : ι) (j) : ContDiffOn ℝ ∞ (inv i j) (Ω i) := by
     rcases j with j | (_ | j)
     · exact chartSmooth (cols.measured j) (hm j) i
@@ -5066,7 +5064,6 @@ theorem exists_initial_ordinary_starts (J : ℕ) (g : Reference.Draft.Metric n M
     rw [real_inner_self_eq_norm_sq] at h
     nlinarith [norm_nonneg w]
   have invBound (i : ι) (j) (x : E n) : ‖inv i j x‖ ≤ U := by
-    have one : (1:ℝ) ≤ U := hR.trans hRU
     rcases j with j | (_ | j)
     · exact (unitNorm (by simpa using valid.measured_inner j j ((e i).symm x))).le.trans one
     · exact (unitNorm (valid.spare_inner _)).le.trans one
@@ -5089,6 +5086,44 @@ theorem exists_initial_ordinary_starts (J : ℕ) (g : Reference.Draft.Metric n M
         rw [z,zero_smul]
         exact Submodule.zero_mem _
       · exact Submodule.smul_mem _ _ (valid.weak_mem j _ z)
+  exact ⟨chartSmooth F hF, invReg, invBound, invNormal⟩
+
+private theorem initial_starts_at_physical_class (J : ℕ)
+    (e : ι → OpenPartialHomeomorph M (E n)) (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (K Ω : ι → Set (E n)) (hK : ∀ i, IsCompact (K i)) (hΩ : ∀ i, IsOpen (Ω i))
+    (hKΩ : ∀ i, K i ⊆ Ω i) (hΩe : ∀ i, Ω i ⊆ (e i).target)
+    (B a R A ε : ℝ) (hB : 0 ≤ B) (hR : 1 ≤ R) (hA : 0 < A) (hε : 0 < ε)
+    (F : M → E (criticalDim n)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F)
+    (hiF : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x))
+    (phys : ∀ i x, x∈K i → fderiv ℝ (F ∘ ((e i).symm : E n → M)) x ∈ FirstJetClass.firstJets B a)
+    (valid : cols.Valid (n:=n) data F)
+    (hm : ∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (cols.measured j))
+    (hs : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ cols.spare)
+    (hw : ∀ i j, ContDiffOn ℝ ∞ (fun x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)) (Ω i))
+    (ham : ∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).amplitude j) (Ω i))
+    (hphase : ∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).phase j) (Ω i))
+    (aV : ∀ i j x, x ∈ K i → |(data.inChart (e i)).amplitude j x| ≤ R)
+    (pV : ∀ i j x, x ∈ K i → ‖fderiv ℝ ((data.inChart (e i)).phase j) x‖ ≤ R) :
+      ∃ t > (0:ℝ), t ≤ 1 ∧ ∀ r : Scale, (r:ℝ) ≤ t → ∀ i (O : Set (E n)), IsOpen O → O ⊆ K i →
+        OrdinaryStart J (data.inChart (e i)) (cols.inChart (e i))
+          (fun j x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x))
+          (F ∘ (e i).symm) O r (A/(r:ℝ)) B a (max B R+1) ε := by
+  classical
+  have hKe (i : ι) := (hKΩ i).trans (hΩe i)
+  let D := ordinaryGrade J m 0
+  let U := max B R
+  have hBU : B ≤ U := le_max_left _ _
+  have hRU : R ≤ U := le_max_right _ _
+  have hU := hB.trans hBU
+  let FC (i : ι) := F ∘ (e i).symm
+  let dat (i : ι) := data.inChart (e i)
+  let col (i : ι) := cols.inChart (e i)
+  let weak (i : ι) (j : Fin k) (x : E n) := data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)
+  let inv (i : ι) := ordinaryInventory (col i) (weak i)
+  obtain ⟨regF, invReg, invBound, invNormal⟩ :=
+    initial_chart_inventory e he K Ω hΩe hKe U (hR.trans hRU) F data cols hF valid hm hs hw
+  have regD (i : ι) := (regF i).fderiv_of_isOpen (hΩ i) (m:=∞) (by simp)
   obtain ⟨fd,hfd,hd1,dPrice⟩ := initial_table_width D U hU K Ω hK hΩ hKΩ
     (fun i (_ : Unit) => fderiv ℝ (FC i)) (fun i _ => regD i)
     (fun i _ x hx => (phys i x hx).1.trans hBU)
@@ -5126,6 +5161,43 @@ theorem exists_initial_ordinary_starts (J : ℕ) (g : Reference.Draft.Metric n M
     exact ⟨(ham i j).mono (inc.trans (hKΩ i)),restrict _ (aPrice r ha'.1 i j)⟩
   · intro j
     exact restrict _ (pPrice r hp'.1 i j)
+
+/-- A single smaller physical radius initializes every open buffer of the
+finite atlas, for the same graph and its actual held/spare/weighted weak
+inventory. Only the value bounds of the physical coefficients and phase
+differentials enter the early price. Positive-order costs of the chosen
+map and material move the cutoff radius. -/
+theorem exists_initial_ordinary_starts (J : ℕ) (g : Reference.Draft.Metric n M)
+    (e : ι → OpenPartialHomeomorph M (E n)) (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (K Ω : ι → Set (E n)) (hK : ∀ i, IsCompact (K i)) (hΩ : ∀ i, IsOpen (Ω i))
+    (hKΩ : ∀ i, K i ⊆ Ω i) (hΩe : ∀ i, Ω i ⊆ (e i).target)
+    (R : ℝ) (hR : 1 ≤ R) :
+    ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∀ (g' : Reference.Draft.Metric n M)
+      (H : Phase1.CovariantTwoTensorField n M) (κ η A ε : ℝ), 0<A → 0<ε → κ+η≤1/2 →
+      (∀ x v, g'.inner x v v ≤ g.inner x v v) → (∀ x v, |H x v v| ≤ κ*g'.inner x v v) →
+      ∀ (F : M → E (criticalDim n)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k),
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ F →
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) F x)) →
+      (∀ x v, v ≠ 0 → 0 < originalResidual g F x v v - H x v v ∧
+        originalResidual g F x v v - H x v v < η*g'.inner x v v) →
+      cols.Valid (n:=n) data F →
+      (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (cols.measured j)) →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ cols.spare →
+      (∀ i j, ContDiffOn ℝ ∞ (fun x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)) (Ω i)) →
+      (∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).amplitude j) (Ω i)) →
+      (∀ i j, ContDiffOn ℝ ∞ ((data.inChart (e i)).phase j) (Ω i)) →
+      (∀ i j x, x ∈ K i → |(data.inChart (e i)).amplitude j x| ≤ R) →
+      (∀ i j x, x ∈ K i → ‖fderiv ℝ ((data.inChart (e i)).phase j) x‖ ≤ R) →
+      ∃ t > (0:ℝ), t ≤ 1 ∧ ∀ r : Scale, (r:ℝ) ≤ t → ∀ i (O : Set (E n)), IsOpen O → O ⊆ K i →
+        OrdinaryStart J (data.inChart (e i)) (cols.inChart (e i))
+          (fun j x => data.weight j ((e i).symm x) • cols.weak j ((e i).symm x))
+          (F ∘ (e i).symm) O r (A/(r:ℝ)) B a (max B R+1) ε := by
+  obtain ⟨B,hB,a,ha,first⟩ := initial_physical_classes g e he K hK (fun i => (hKΩ i).trans (hΩe i))
+  refine ⟨B,hB,a,ha,?_⟩
+  intro g' H κ η A ε hA hε small comp value F data cols hF hiF residual valid hm hs hw ham hphase aV pV
+  have half := NativeEllipticity.original_residual_half_bound_of_debit g g' F H κ η small comp value residual
+  exact initial_starts_at_physical_class J e he K Ω hK hΩ hKΩ hΩe B a R A ε hB.le hR hA hε
+    F data cols hF hiF (first F hF half) valid hm hs hw ham hphase aV pV
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
@@ -5794,7 +5866,8 @@ private theorem displacement_bounds (U : Set Xδ) (hU : IsOpen U) (old next : X�
     ∀ x∈U, ‖next x-old x‖≤(s:ℝ)*μ*H ∧ ‖fderiv ℝ next x-fderiv ℝ old x‖≤μ*H := by
   let pt := fun y : Xδ => (0:Xδ)+(s:ℝ) • y
   let O := pt ⁻¹' U
-  have aff : Continuous pt := continuous_const.add (continuous_id.const_smul _)
+  have aff : Continuous pt := (show ContDiff ℝ ∞ pt from
+    contDiff_const.add (contDiff_id.const_smul (s:ℝ))).continuous
   have hO : IsOpen O := hU.preimage aff
   have reg := JetBudget.const_smul hO Subset.rfl ((s:ℝ)*μ) hprofile
   rw [abs_of_nonneg (mul_nonneg s.property.le hμ)] at reg
@@ -5832,7 +5905,8 @@ private theorem exists_circle_displacement_price (φ : Xδ → ℝ) (K Ω : Set 
   let pt := fun y : Xδ => (0:Xδ)+(s:ℝ) • y
   let O := pt ⁻¹' U
   let Z := circlePosition (b∘pt) (nativePhase φ 0 s) (e∘pt) (p∘pt) 1
-  have aff : Continuous pt := continuous_const.add (continuous_id.const_smul _)
+  have aff : Continuous pt := (show ContDiff ℝ ∞ pt from
+    contDiff_const.add (contDiff_id.const_smul (s:ℝ))).continuous
   have imageIn : pt '' O ⊆ U := by rintro _ ⟨y,hy,rfl⟩; exact hy
   have shrink {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : Xδ→G}
       (bf : WeightedJetBound 1 r U f R) : WeightedJetBound 1 r (pt '' O) f R :=
@@ -5890,8 +5964,9 @@ private theorem exists_pulse_displacement_price (ψ : Xδ→ℝ) (K Ω : Set Xδ
     intro j hj x hx
     cases j with
     | zero => exact (bjp.2.2 0 le_rfl x hx).trans (by linarith)
-    | succ j => simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using
-        df.2.2 j (by omega) x hx
+    | succ j =>
+      have bd := df.2.2 j (show j ≤ 0 by omega) x hx
+      simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using bd
   let read : (Vδ×Vδ) →L[ℝ] Vδ := ContinuousLinearMap.fst ℝ Vδ Vδ + μ • ContinuousLinearMap.snd ℝ Vδ Vδ
   have normRead : ‖read‖≤2 := by
     apply (norm_add_le _ _).trans
@@ -6080,7 +6155,8 @@ theorem exists_finite_history_c1_closeness
             (st.read (cols.measured ix)) (st.read cols.spare) (r ix) (L*(r ix:ℝ)) := by
           change (realize (n:=dn) data cols F r _ s _ (ix.val+1)).F=_
           rw [realize_ordinary,show realize (n:=dn) data cols F r (fun j => L*(r j:ℝ)) s (L*(s:ℝ)) ix.val=st by
-            simp only [realize,if_pos before.le,st]]
+            unfold realize
+            exact ite_eq_left ix.isLt.le]
           exact fold_step_map data cols st ix (r ix) _
         have prevEq : (stages i).F=st.F := by simp only [stages,realize,if_pos before.le,st]
         rw [stepEq,prevEq]
@@ -6121,9 +6197,9 @@ theorem exists_finite_history_c1_closeness
         exact ⟨c.1.trans num.1,c.2.trans num.2⟩
     have startEq : (stages 0).F=F := congrArg State.F (realize_zero data cols F r _ s _)
     have zero' := difference_chain (fun i => (stages i).F z) (m+1) (all*A*(r₀:ℝ))
-      (by positivity) (fun i hi => (each i hi).1) j hj
+      (mul_nonneg (mul_nonneg allPos.le hA.le) r₀.property.le) (fun i hi => (each i hi).1) j hj
     have one' := difference_chain (fun i => fderiv ℝ (stages i).F z) (m+1) (all*A)
-      (by positivity) (fun i hi => (each i hi).2) j hj
+      (mul_nonneg allPos.le hA.le) (fun i hi => (each i hi).2) j hj
     change ‖(stages j).F z-(stages 0).F z‖≤_ at zero'
     change ‖fderiv ℝ (stages j).F z-fderiv ℝ (stages 0).F z‖≤_ at one'
     rw [startEq] at zero' one'
@@ -7205,9 +7281,8 @@ theorem exists_bounded_four_part_debit
   have hdata : data.Smooth (n := n) :=
     ⟨sw,hD.ordinaryPhase,sa,se,hD.pulsePhase,hD.residualMask,hD.residualEnergy,
       hD.residualPhase,hD.cutoff,hD.primaryU,hD.primaryV⟩
-  have hbase := data.base_smooth hdata
-  refine ⟨⟨fun x => ⟨fun v w => congrArg (A^2 * ·) ((hbase.1 x).eq v w)⟩,
-    hbase.2.const_smul_section⟩, ?_⟩
+  obtain ⟨_,_,actualFamily⟩ := data.amplitude_family g hdata
+  refine ⟨(actualFamily A).1, ?_⟩
   intro x v
   let slope (f : M → ℝ) : ℝ := mvfderiv 𝓘(ℝ,E n) f x v
   have compare : |data.family A x v v| ≤ seed.family A x v v := by
@@ -7238,8 +7313,10 @@ theorem exists_bounded_four_part_debit
       intro lb _
       have b := debit_master_bound rTerm D.masterAmplitude (D.siteSum i x) (D.code i lb.1)
         (slope (D.masterPhase lb.1 lb.2)) ht
-      simpa only [data,seed,slope,FourPartData.siteSum,FourPartData.masterPhase,one_pow,one_mul]
-        using b
+      have dataPhase : data.masterPhase lb.1 lb.2 = D.masterPhase lb.1 lb.2 := rfl
+      have seedPhase : seed.masterPhase lb.1 lb.2 = D.masterPhase lb.1 lb.2 := rfl
+      simp only [dataPhase,seedPhase]
+      simpa only [data,seed,slope,FourPartData.siteSum,one_pow,one_mul] using b
   exact compare.trans ((le_abs_self _).trans ((pay A).2 x v))
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
