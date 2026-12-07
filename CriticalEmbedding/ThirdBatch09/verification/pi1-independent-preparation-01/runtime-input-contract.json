@@ -1,0 +1,2369 @@
+{
+ "version": 1,
+ "status": "STATIC_READ_ONLY_INPUT_CONTRACT_PROPOSAL_NO_RUNTIME_EXECUTION",
+ "created_utc": "2026-12-07T01:41:11.218583+00:00",
+ "earlier_gate_status": {
+  "21194": "canonical 137, controller/tool 75 FAILED",
+  "89980": "original terminal UNKNOWN",
+  "SC1_and_LG1_first_success_gates": "unfulfilled"
+ },
+ "roles": "Root selects new runtime paths and authors/approves all worker policies, layouts and controllers. This JSON is data only. It is not a stage permit or a successful execution record.",
+ "source_index": {
+  "path": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json.gz",
+  "bytes": 600718,
+  "sha256": "fe646d0cdc8748a3cb05147850ea422584759c138fc8c994ea7707e5a1dbd3a1",
+  "encoding": "gzip-compressed UTF-8 JSON",
+  "decompressed_bytes": 3195089,
+  "decompressed_sha256": "1f01db27660b899e088194c44ab66fb9ba2b2701db975fc48b3d273114a65aa0",
+  "top_level_keys": [
+   "status",
+   "project_commit",
+   "fixed_globalEmbedding_pin",
+   "fixed_mathlib_pin",
+   "package_pins",
+   "effective_producer",
+   "checks",
+   "source_totals",
+   "parser",
+   "notes",
+   "all_source_rows"
+  ],
+  "row_key": "all_source_rows[full Lean module name]",
+  "each_row_fields": [
+   "package",
+   "source",
+   "source_git",
+   "source_sha256",
+   "direct_imports",
+   "source_bytes",
+   "logical_source_relpath",
+   "pin"
+  ],
+  "optional_fields": [
+   "host_source_exists",
+   "matching_prior_3870_trace"
+  ],
+  "existing_source_byte_count": 48505834,
+  "source_files_rehashed_against_SHA_and_Git": 3758,
+  "module_counts": {
+   "aesop": 132,
+   "batteries": 73,
+   "root": 31,
+   "globalEmbedding": 72,
+   "importGraph": 35,
+   "LeanSearchClient": 4,
+   "mathlib": 3371,
+   "plausible": 13,
+   "proofwidgets": 13,
+   "Qq": 14
+  },
+  "producer_non_toolchain_modules": 3757,
+  "consumer_non_toolchain_modules": 3758,
+  "24_embedded_source_UTF8_roundtrips": 24
+ },
+ "inputs": {
+  "prior_PI1_plan": {
+   "path": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-artifact-plan.json",
+   "bytes": 543050,
+   "sha256": "db039641bb128e78c3907653179eff6e623a56fa527da58500bf2bea4e8e4569"
+  },
+  "missing_source_UTF8_archive": {
+   "path": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+   "bytes": 170910,
+   "sha256": "5708affc713dc2e22374ad341651e6414a10c67e8671646978dfe19636dd72e8"
+  },
+  "old_provider_order": {
+   "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/providers.json",
+   "bytes": 2825,
+   "sha256": "5ca7147911b303aa11e7024e63d44cb77e343a941cf867f5cc5a0ca5986ee65d"
+  },
+  "original_root_controls": {
+   "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/source-controls.json",
+   "bytes": 10495,
+   "sha256": "734fd9380d22304eb1ad72bffce22dc1eeb653c6ad65b9e65a523862a4177ec9"
+  },
+  "retained_21194_report": {
+   "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/attempt-01/report.json",
+   "bytes": 4795,
+   "sha256": "4c3d72ad04a84793221ddd40a813c4d0f2dc7a79e2600edd6f89ffb62bb5e324"
+  },
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "package_pins": {
+   "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+   "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+   "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+   "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+   "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+   "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+   "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+   "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+   "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  }
+ },
+ "path_variables": {
+  "{{ABS_WORKSPACE}}": "Canonical absolute logical project directory selected by root and used for the Lake process cwd; substitute this literal token in all path and argv values before freezing policy. Destination layout not created here.",
+  "{{NEW_PRIVATE_UPPER}}": "New private writable COW build/work directories distinct from the retained old build-up directories.",
+  "{{PI1_TENSOR_SEVEN_FILE_READONLY_LOWER}}": "New sparse read-only lower with only the seven named files selected from TB02. Do not mount the complete TB02 project build as a root lower."
+ },
+ "project_modules": {
+  "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds": {
+   "module": "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds",
+   "relative_source": "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+   "bytes": 7131,
+   "sha256": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024",
+   "git_blob": "fe61fe37738f8cba097be203bc3d8fd817b5cf47",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "actual_successful_21194_upper",
+    "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/root/build-up/lib/lean/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.trace",
+    "sha256": "0af5dc6871453dcbc6878413a12ae3b875aeaeaaa42fe0ed2c0dd986b060f44f",
+    "layer": 0
+   },
+   "imports": [
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Positivity"
+   ]
+  },
+  "CriticalEmbedding.Foundations.Phase1.TensorInterfaces": {
+   "module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+   "relative_source": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+   "bytes": 4170,
+   "sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+   "git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+    "also_verified_source_file": "/workspace/scratch/777bb40701e5/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "optional_lowest_tensor_sparse_group",
+    "group_module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces"
+   },
+   "imports": [
+    "CriticalEmbedding.Foundations.Target",
+    "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+    "GlobalEmbedding.Paper.SymmetricSquareLinearMap"
+   ]
+  },
+  "CriticalEmbedding.Foundations.Target": {
+   "module": "CriticalEmbedding.Foundations.Target",
+   "relative_source": "CriticalEmbedding/Foundations/Target.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Foundations/Target.lean",
+   "bytes": 1675,
+   "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+   "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Foundations/Target.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "actual_successful_21194_upper",
+    "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/root/build-up/lib/lean/CriticalEmbedding/Foundations/Target.trace",
+    "sha256": "6506dd543142deece1d048b43507f4deb4edc08aa3d142c27964d86f660b6579",
+    "layer": 0
+   },
+   "imports": [
+    "GlobalEmbedding.Paper.InducedMetric",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+   ]
+  },
+  "CriticalEmbedding.Installation.Bridges": {
+   "module": "CriticalEmbedding.Installation.Bridges",
+   "relative_source": "CriticalEmbedding/Installation/Bridges.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/Bridges.lean",
+   "bytes": 2012,
+   "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+   "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Installation/Bridges.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "actual_successful_21194_upper",
+    "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/root/build-up/lib/lean/CriticalEmbedding/Installation/Bridges.trace",
+    "sha256": "81fb055b75106849745a774b665cf0a3b60729422171b203ba183baa5ae0a1ec",
+    "layer": 0
+   },
+   "imports": [
+    "CriticalEmbedding.Foundations.Target",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries"
+   ]
+  },
+  "CriticalEmbedding.Installation.DonorJets": {
+   "module": "CriticalEmbedding.Installation.DonorJets",
+   "relative_source": "CriticalEmbedding/Installation/DonorJets.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/DonorJets.lean",
+   "bytes": 13795,
+   "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+   "git_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/DonorJets.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/DonorJets.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.Bridges",
+    "CriticalEmbedding.Installation.NormalStrain",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+   ]
+  },
+  "CriticalEmbedding.Installation.FirstJetClass": {
+   "module": "CriticalEmbedding.Installation.FirstJetClass",
+   "relative_source": "CriticalEmbedding/Installation/FirstJetClass.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/FirstJetClass.lean",
+   "bytes": 5390,
+   "sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+   "git_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/FirstJetClass.lean",
+    "also_verified_source_file": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/source-supplement/CriticalEmbedding/Installation/FirstJetClass.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "GlobalEmbedding.Paper.FrameProjectionGap",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension"
+   ]
+  },
+  "CriticalEmbedding.Installation.InitialShapeRadius": {
+   "module": "CriticalEmbedding.Installation.InitialShapeRadius",
+   "relative_source": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/InitialShapeRadius.lean",
+   "bytes": 11714,
+   "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+   "git_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.NativeShapeTransform",
+    "GlobalEmbedding.Paper.SmoothImmersionNormalProjection"
+   ]
+  },
+  "CriticalEmbedding.Installation.NativeJets": {
+   "module": "CriticalEmbedding.Installation.NativeJets",
+   "relative_source": "CriticalEmbedding/Installation/NativeJets.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeJets.lean",
+   "bytes": 8767,
+   "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+   "git_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Installation/NativeJets.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.NativeResidual",
+    "Initialization.Geometry.CenteredRescaling",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+   ]
+  },
+  "CriticalEmbedding.Installation.NativeNaturality": {
+   "module": "CriticalEmbedding.Installation.NativeNaturality",
+   "relative_source": "CriticalEmbedding/Installation/NativeNaturality.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeNaturality.lean",
+   "bytes": 10161,
+   "sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+   "git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/NativeNaturality.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeNaturality.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.NativeResidual",
+    "CriticalEmbedding.Installation.UniformPolar",
+    "GlobalEmbedding.Paper.NormalSpace",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas"
+   ]
+  },
+  "CriticalEmbedding.Installation.NativeResidual": {
+   "module": "CriticalEmbedding.Installation.NativeResidual",
+   "relative_source": "CriticalEmbedding/Installation/NativeResidual.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeResidual.lean",
+   "bytes": 5211,
+   "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+   "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/Installation/NativeResidual.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.Bridges",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+   ]
+  },
+  "CriticalEmbedding.Installation.NativeShapeTransform": {
+   "module": "CriticalEmbedding.Installation.NativeShapeTransform",
+   "relative_source": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeShapeTransform.lean",
+   "bytes": 8047,
+   "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+   "git_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeShapeTransform.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.NativeJets",
+    "CriticalEmbedding.Installation.NativeNaturality",
+    "GlobalEmbedding.Paper.TrueSecondFormChart"
+   ]
+  },
+  "CriticalEmbedding.Installation.NormalStrain": {
+   "module": "CriticalEmbedding.Installation.NormalStrain",
+   "relative_source": "CriticalEmbedding/Installation/NormalStrain.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NormalStrain.lean",
+   "bytes": 13779,
+   "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+   "git_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/NormalStrain.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NormalStrain.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+    "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+    "GlobalEmbedding.Paper.FixedChartNormalRange"
+   ]
+  },
+  "CriticalEmbedding.Installation.PolarGap": {
+   "module": "CriticalEmbedding.Installation.PolarGap",
+   "relative_source": "CriticalEmbedding/Installation/PolarGap.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/PolarGap.lean",
+   "bytes": 6728,
+   "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+   "git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/PolarGap.lean",
+    "also_verified_source_file": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/source-supplement/CriticalEmbedding/Installation/PolarGap.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "GlobalEmbedding.Paper.FrameProjectionGap",
+    "NormalPolar.ExplicitGapOperator",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring"
+   ]
+  },
+  "CriticalEmbedding.Installation.UniformPolar": {
+   "module": "CriticalEmbedding.Installation.UniformPolar",
+   "relative_source": "CriticalEmbedding/Installation/UniformPolar.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/UniformPolar.lean",
+   "bytes": 7195,
+   "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+   "git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/Installation/UniformPolar.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/UniformPolar.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.FirstJetClass",
+    "CriticalEmbedding.Installation.PolarGap",
+    "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+    "Mathlib.Analysis.Calculus.ContDiff.Comp"
+   ]
+  },
+  "CriticalEmbedding.NewBatch08.PacketFamilyJets": {
+   "module": "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+   "relative_source": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+   "bytes": 7021,
+   "sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+   "git_blob": "3e85dcd8156a4a22fc6d3f263970bd0701024540",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch08.PacketPairJets"
+   ]
+  },
+  "CriticalEmbedding.NewBatch08.PacketPairJets": {
+   "module": "CriticalEmbedding.NewBatch08.PacketPairJets",
+   "relative_source": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+   "bytes": 5747,
+   "sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+   "git_blob": "e1bbcb02428826aec8106eb3bb2ecbc47a3fa049",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketPairJets.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch08.PacketWeights",
+    "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds"
+   ]
+  },
+  "CriticalEmbedding.NewBatch08.PacketWeights": {
+   "module": "CriticalEmbedding.NewBatch08.PacketWeights",
+   "relative_source": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+   "bytes": 5121,
+   "sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+   "git_blob": "32dde9b9d2cae49628f1d5e4805654d19bb94f28",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketWeights.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "Mathlib.Analysis.Normed.Group.Basic",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.BilinearSeries": {
+   "module": "CriticalEmbedding.NewBatch09.BilinearSeries",
+   "relative_source": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+   "bytes": 5938,
+   "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+   "git_blob": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/BilinearSeries.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+    "Mathlib.Topology.Algebra.InfiniteSum.Module"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.GramOperators": {
+   "module": "CriticalEmbedding.NewBatch09.GramOperators",
+   "relative_source": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/GramOperators.lean",
+   "bytes": 5385,
+   "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+   "git_blob": "451a84118134958ab7d790fb54b216c3888a8750",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/GramOperators.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.BilinearSeries",
+    "Mathlib.Analysis.InnerProductSpace.LinearMap"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.BilinearEntries": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+   "bytes": 2306,
+   "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+   "git_blob": "9ca8184b4c41b0f86c825bb97ad830b290e63025",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Foundations.Target",
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.LinearAlgebra.BilinearForm.Hom"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+   "bytes": 6467,
+   "sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+   "git_blob": "d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+    "CriticalEmbedding.NewBatch08.PacketFamilyJets"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+   "bytes": 3865,
+   "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+   "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+    "CriticalEmbedding.Installation.DonorJets"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.HessianPair": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+   "bytes": 2548,
+   "sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+   "git_blob": "c1cb7282debc322a7ddc698166893ea359c3c106",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "Mathlib.Analysis.InnerProductSpace.LinearMap",
+    "Mathlib.Analysis.Normed.Operator.Bilinear"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+   "bytes": 2561,
+   "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+   "git_blob": "9a6461651a36cac6fdc0c59b4f893dab936a7300",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "GlobalEmbedding.Paper.FrameGramInverseIdentities",
+    "GlobalEmbedding.Paper.SmoothFrameGramCoefficients"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+   "bytes": 4754,
+   "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+   "git_blob": "271f2e18c8e814031977974148f304e672980786",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+    "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+   "bytes": 6304,
+   "sha256": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+   "git_blob": "1106f2defa6686c345c45b940c43181e6475993d",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+    "CriticalEmbedding.NewBatch09.GramOperators",
+    "CriticalEmbedding.Foundations.Target",
+    "CriticalEmbedding.Installation.NormalStrain",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+   "bytes": 2669,
+   "sha256": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+   "git_blob": "72c807b5d80234c5f62947ddd9a875051c150464",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+    "CriticalEmbedding.Installation.InitialShapeRadius"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+   "bytes": 5564,
+   "sha256": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+   "git_blob": "c62c1a162f53cfa2207a78343de50d0b2cea523e",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+    "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets"
+   ]
+  },
+  "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis": {
+   "module": "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+   "relative_source": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+   "bytes": 3563,
+   "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+   "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+   "original_source_provider": {
+    "kind": "missing_file_archived_in_JSON",
+    "archive": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-missing-host-source-supplement.json",
+    "key_under_files": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+    "also_verified_source_file": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+    "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows"
+   ]
+  },
+  "CriticalEmbedding.ThirdBatch09.PhysicalStressImage": {
+   "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+   "relative_source": "CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+   "bytes": 6681,
+   "sha256": "c517c59573b1736cc713af6a6b12e3fd9ae658bbb10f598e7fa75e3ac408f289",
+   "git_blob": "f465332c81f653c133fc30c0aa8287aef5a093e3",
+   "original_source_provider": {
+    "kind": "v2_candidate_body",
+    "source": "/workspace/scratch/5766e829245c/audit-notes/pi1-candidate-v2/PhysicalStressImage.lean",
+    "host_v1": {
+     "path": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+     "bytes": 6664,
+     "sha256": "100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299"
+    },
+    "host_v1_git": "5e7b5e258f43e631cdc1da18edc3c62de023566f"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.Installation.NativeShapeTransform",
+    "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+    "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+    "Mathlib.LinearAlgebra.Dual.Lemmas"
+   ]
+  },
+  "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks": {
+   "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks",
+   "relative_source": "CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+   "logical_source": "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+   "bytes": 3187,
+   "sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+   "git_blob": "f54e1d605c04127bd29624a39f0a69b89738f490",
+   "original_source_provider": {
+    "kind": "existing_project_file",
+    "source": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean"
+   },
+   "base_build_group_or_gap": {
+    "group": "one_of_32_structural_misses"
+   },
+   "imports": [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+    "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+   ]
+  }
+ },
+ "per_package_paths_and_order": {
+  "root": {
+   "pinned_source_checkout": "/workspace/scratch/5766e829245c/repo",
+   "pinned_source_revision": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+   "logical_package_root": "{{ABS_WORKSPACE}}",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "sparse_TB02_TensorInterfaces_seven_only",
+     "path": "{{PI1_TENSOR_SEVEN_FILE_READONLY_LOWER}}",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/root/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/root/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "sparse_TB02_TensorInterfaces_seven_only",
+     "path": "{{PI1_TENSOR_SEVEN_FILE_READONLY_LOWER}}",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/root/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/root/build-work",
+   "PI1_source_count": 31
+  },
+  "globalEmbedding": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding",
+   "pinned_source_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/globalEmbedding/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/globalEmbedding/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/globalEmbedding/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/globalEmbedding/build-work",
+   "PI1_source_count": 72
+  },
+  "mathlib": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib",
+   "pinned_source_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/mathlib",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/mathlib/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "materialized_Positive_fifteen_only",
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/mathlib/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/mathlib/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "materialized_Positive_fifteen_only",
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/mathlib/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/mathlib/build-work",
+   "PI1_source_count": 3371
+  },
+  "plausible": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible",
+   "pinned_source_revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/plausible",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/plausible/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/plausible/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/plausible/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/plausible/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/plausible/build-work",
+   "PI1_source_count": 13
+  },
+  "LeanSearchClient": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient",
+   "pinned_source_revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/LeanSearchClient",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/LeanSearchClient/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/LeanSearchClient/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/LeanSearchClient/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/LeanSearchClient/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/LeanSearchClient/build-work",
+   "PI1_source_count": 4
+  },
+  "importGraph": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph",
+   "pinned_source_revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/importGraph",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/importGraph/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/importGraph/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/importGraph/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/importGraph/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/importGraph/build-work",
+   "PI1_source_count": 35
+  },
+  "proofwidgets": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/proofwidgets",
+   "pinned_source_revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/proofwidgets",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/proofwidgets/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/proofwidgets/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/proofwidgets/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/proofwidgets/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/proofwidgets/build-work",
+   "PI1_source_count": 13
+  },
+  "aesop": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop",
+   "pinned_source_revision": "4a174c490d8707121c4a9290800489f105d85e07",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/aesop",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/aesop/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/aesop/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/aesop/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/aesop/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/aesop/build-work",
+   "PI1_source_count": 132
+  },
+  "Qq": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq",
+   "pinned_source_revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/Qq",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/Qq/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/Qq/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/Qq/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/Qq/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/Qq/build-work",
+   "PI1_source_count": 14
+  },
+  "batteries": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/batteries",
+   "pinned_source_revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/batteries",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/batteries/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/777bb40701e5/repo/.lake/packages/batteries/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/batteries/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/batteries/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/batteries/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/batteries/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/batteries/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/batteries/build-work",
+   "PI1_source_count": 73
+  },
+  "Cli": {
+   "pinned_source_checkout": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Cli",
+   "pinned_source_revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+   "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/Cli",
+   "logical_package_build_root": "{{ABS_WORKSPACE}}/.lake/packages/Cli/.lake/build",
+   "source_formula": "logical_package_root / all_source_rows[module].logical_source_relpath",
+   "original_lower_order_low_to_high": [
+    "/workspace/scratch/777bb40701e5/repo/.lake/packages/Cli/.lake/build"
+   ],
+   "overlay_src_order_low_to_high": [
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/Cli/.lake/build",
+     "access": "read_only"
+    },
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/Cli/build-up",
+     "access": "read_only"
+    }
+   ],
+   "effective_readonly_precedence_high_to_low": [
+    {
+     "kind": "previous_21194_build_up_now_ro",
+     "path": "/tmp/third-batch09-5766e829245c-recovery-01-lake/Cli/build-up",
+     "access": "read_only"
+    },
+    {
+     "kind": "original_frozen_lower",
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/Cli/.lake/build",
+     "access": "read_only"
+    }
+   ],
+   "new_highest_writable_upper": "{{NEW_PRIVATE_UPPER}}/Cli/build-up",
+   "new_exclusive_workdir": "{{NEW_PRIVATE_UPPER}}/Cli/build-work",
+   "PI1_source_count": 0
+  }
+ },
+ "source_path_semantics": "Every PI1 source path equals its logical package directory plus its indexed logical_source_relpath. All package source providers and all 31 root sources are specified. The 24 absent host sources recover from the exact archived UTF-8. Supply the body-only v2 producer independently of its preserved v1 host file.",
+ "supplement_artifacts": {
+  "file_count": 22,
+  "total_file_bytes": 2447000,
+  "all_22_read_regular_and_checked_against_prior_SHA_and_bytes": true,
+  "module_files_with_actual_source_path_and_build_relative_destination": {
+   "CriticalEmbedding.Foundations.Phase1.TensorInterfaces": [
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace",
+     "bytes": 3300,
+     "sha256": "f3f7b6a1bb0f14b287968fda5841f55eb34937510f80568ff29f5ba27dade2b5",
+     "relative_path_in_build_lower": "lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean",
+     "bytes": 279056,
+     "sha256": "e1f162a632ee6b71ee9d4297952e1911bee6d9d8f227fead3f22ebec7c1bb8ab",
+     "relative_path_in_build_lower": "lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash",
+     "bytes": 16,
+     "sha256": "145a969424a5432d0aea075588a130b23447dd872883975ee943e1e6e0335d64",
+     "relative_path_in_build_lower": "lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean",
+     "bytes": 14924,
+     "sha256": "62d9ea74c57fcc12c9bb3fbf6aa9eff99ec449b6dee9c54434099545d6f6b337",
+     "relative_path_in_build_lower": "lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash",
+     "bytes": 16,
+     "sha256": "6ba9c486681bb8b4d0b67c22fb8fa3a32d1502fbe181d7752179a6ee71b8c002",
+     "relative_path_in_build_lower": "lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c",
+     "bytes": 2171,
+     "sha256": "30f2acd105541e19a0ee91fe73a9c18c3915058606f03024e92e169a55cd97be",
+     "relative_path_in_build_lower": "ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c"
+    },
+    {
+     "path": "/workspace/scratch/777bb40701e5/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash",
+     "bytes": 16,
+     "sha256": "75545467255eb529414e56cc9a8c9682fbe2ceddd1b9ccde7a2b79dfe1733fb6",
+     "relative_path_in_build_lower": "ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash"
+    }
+   ],
+   "Mathlib.Analysis.InnerProductSpace.Positive": [
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace",
+     "bytes": 287,
+     "sha256": "673b2dfd1c2ac63b2224a0368e5361608529faf81e1b8c863c5b2425d7aadb2e",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+     "bytes": 469640,
+     "sha256": "58f4c78b15a5d34e65e3171f200781c36f89da4398b724c77a89f102979740ee",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+     "bytes": 16,
+     "sha256": "91e7ff44e12d121e87f83bf3057ce039d4be564e8e28a1f7911552dc8455bb16",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+     "bytes": 27056,
+     "sha256": "6ca4575c0ea533265f81df8562b0ffe080f384e61868aaa2c77b20ac192c84c0",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+     "bytes": 16,
+     "sha256": "095b8459c903a10682bfd3fc9226f6d4796180189407d54cc9fe76b7d6ae4bdb",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+     "bytes": 1427928,
+     "sha256": "1bf61bb414643594b663e4f1168d1ea2a1f810731a6ac5b915081d573ff68580",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+     "bytes": 16,
+     "sha256": "05884a94abc1b7f0309be089a0cc80978a36b7efaa8c3657a0a54f4797593ef9",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+     "bytes": 92807,
+     "sha256": "13171de70ba7a9c9c1e1c963ab122d523fd5ff7492a9b7a0d33edb3b29145203",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+     "bytes": 16,
+     "sha256": "eec7103270b0742caa7fda005dab53b779ee02c4291775a59d5f1a8d2d627550",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+     "bytes": 176,
+     "sha256": "79fc6a9fb08e39f8164bdfa2b90abaca43af8ffeb0b15e68a95d293473ff24e8",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+     "bytes": 16,
+     "sha256": "f75f0a5c828372874c66905b8e3e9cf2321fbe52adc4ae787bb00747d448fd97",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+     "bytes": 35848,
+     "sha256": "3f05335b6e0ef9c67fcc272dca63048effe92812c7636670d57d67436fec368c",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+     "bytes": 16,
+     "sha256": "22a09726a524b2479a52f1ec7a166091f97ba3ed377faea0a6888c8eb82b5c4b",
+     "relative_path_in_build_lower": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+     "bytes": 93647,
+     "sha256": "5f0eba22f393d09f1e473b40fa1582a456d176501dcadbc96b33e7d5404a2ce5",
+     "relative_path_in_build_lower": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c"
+    },
+    {
+     "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+     "bytes": 16,
+     "sha256": "057811678932ba0721efb27f46102b76c0f0b9bfac76c4b19e49bdd419dbcfd2",
+     "relative_path_in_build_lower": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash"
+    }
+   ]
+  },
+  "supply": "Use the 15 real Positive files as an existing read-only lowest Mathlib layer. Project only the 7 TensorInterfaces files into its sparse lowest project layer. Prior 21194 upper is the highest read-only lower for every package. No old upper or dependency group is copied in this task."
+ },
+ "canonical_target": {
+  "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks",
+  "producer": "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+  "command_template": [
+   "{{PINNED_LAKE}}",
+   "--no-cache",
+   "--fail-fast",
+   "build",
+   "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks"
+  ],
+  "32_structural_missing_module_names_in_source_topology": [
+   "CriticalEmbedding.Installation.FirstJetClass",
+   "CriticalEmbedding.Installation.NativeResidual",
+   "CriticalEmbedding.Installation.NormalStrain",
+   "CriticalEmbedding.Installation.PolarGap",
+   "CriticalEmbedding.NewBatch08.PacketWeights",
+   "CriticalEmbedding.NewBatch09.BilinearSeries",
+   "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+   "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+   "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+   "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+   "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+   "GlobalEmbedding.Paper.TrueSecondFormChart",
+   "CriticalEmbedding.Installation.DonorJets",
+   "CriticalEmbedding.Installation.NativeJets",
+   "CriticalEmbedding.Installation.UniformPolar",
+   "CriticalEmbedding.NewBatch08.PacketPairJets",
+   "CriticalEmbedding.NewBatch09.GramOperators",
+   "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+   "CriticalEmbedding.Installation.NativeNaturality",
+   "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+   "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+   "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+   "CriticalEmbedding.Installation.NativeShapeTransform",
+   "CriticalEmbedding.Installation.InitialShapeRadius",
+   "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+   "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+   "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+   "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+   "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+   "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+   "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+   "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks"
+  ],
+  "topological_levels": [
+   [
+    "CriticalEmbedding.Installation.FirstJetClass",
+    "CriticalEmbedding.Installation.NativeResidual",
+    "CriticalEmbedding.Installation.NormalStrain",
+    "CriticalEmbedding.Installation.PolarGap",
+    "CriticalEmbedding.NewBatch08.PacketWeights",
+    "CriticalEmbedding.NewBatch09.BilinearSeries",
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+    "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+    "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+    "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+    "GlobalEmbedding.Paper.TrueSecondFormChart"
+   ],
+   [
+    "CriticalEmbedding.Installation.DonorJets",
+    "CriticalEmbedding.Installation.NativeJets",
+    "CriticalEmbedding.Installation.UniformPolar",
+    "CriticalEmbedding.NewBatch08.PacketPairJets",
+    "CriticalEmbedding.NewBatch09.GramOperators",
+    "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection"
+   ],
+   [
+    "CriticalEmbedding.Installation.NativeNaturality",
+    "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+    "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+    "GlobalEmbedding.Paper.SmoothImmersionNormalProjection"
+   ],
+   [
+    "CriticalEmbedding.Installation.NativeShapeTransform"
+   ],
+   [
+    "CriticalEmbedding.Installation.InitialShapeRadius"
+   ],
+   [
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair"
+   ],
+   [
+    "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain"
+   ],
+   [
+    "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+   ],
+   [
+    "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+   ],
+   [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImage"
+   ],
+   [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks"
+   ]
+  ],
+  "per_module_worker_inputs_before_managed_resource_flags": {
+   "CriticalEmbedding.Installation.FirstJetClass": {
+    "module": "CriticalEmbedding.Installation.FirstJetClass",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/FirstJetClass.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/FirstJetClass.lean",
+    "source_sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/FirstJetClass.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/FirstJetClass.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/FirstJetClass.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.Installation.NativeResidual": {
+    "module": "CriticalEmbedding.Installation.NativeResidual",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/NativeResidual.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeResidual.lean",
+    "source_sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeResidual.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.Installation.NormalStrain": {
+    "module": "CriticalEmbedding.Installation.NormalStrain",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/NormalStrain.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NormalStrain.lean",
+    "source_sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NormalStrain.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NormalStrain.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NormalStrain.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.Installation.PolarGap": {
+    "module": "CriticalEmbedding.Installation.PolarGap",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/PolarGap.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/PolarGap.lean",
+    "source_sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/PolarGap.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.NewBatch08.PacketWeights": {
+    "module": "CriticalEmbedding.NewBatch08.PacketWeights",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+    "source_sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketWeights.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketWeights.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketWeights.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketWeights.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.NewBatch09.BilinearSeries": {
+    "module": "CriticalEmbedding.NewBatch09.BilinearSeries",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+    "source_sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/BilinearSeries.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/BilinearSeries.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/BilinearSeries.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.NewBatch09.Normal.BilinearEntries": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+    "source_sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.NewBatch09.Normal.HessianPair": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+    "source_sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HessianPair.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/HessianPair.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/HessianPair.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/HessianPair.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+    "source_sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "GlobalEmbedding.Paper.BoundarylessChartTargetOpen": {
+    "module": "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+    "package": "globalEmbedding",
+    "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+    "relative_source": "src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+    "source_sha256": "9fae2f71be9fe2679291f9674d1d08d433c829c01dd6c4319c3d9358d9413c5e",
+    "argv": [
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "GlobalEmbedding.Paper.FixedChartDerivativeInjective": {
+    "module": "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+    "package": "globalEmbedding",
+    "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+    "relative_source": "src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+    "source_sha256": "7b458c0cde73877fbe18d16d7afa5ace422c45cd4a8574d5692e514663e4ef31",
+    "argv": [
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartDerivativeInjective.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartDerivativeInjective.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartDerivativeInjective.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartDerivativeInjective.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "GlobalEmbedding.Paper.TrueSecondFormChart": {
+    "module": "GlobalEmbedding.Paper.TrueSecondFormChart",
+    "package": "globalEmbedding",
+    "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+    "relative_source": "src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean",
+    "source_sha256": "ccd3415369c4391523c503676e9021f227d8e1622cc9aa7ec67e031f8e2f2ec2",
+    "argv": [
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormChart.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormChart.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/TrueSecondFormChart.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/TrueSecondFormChart.setup.json",
+     "--json"
+    ],
+    "level": 1,
+    "direct_among_32": []
+   },
+   "CriticalEmbedding.Installation.DonorJets": {
+    "module": "CriticalEmbedding.Installation.DonorJets",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/DonorJets.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/DonorJets.lean",
+    "source_sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/DonorJets.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/DonorJets.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/DonorJets.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NormalStrain"
+    ]
+   },
+   "CriticalEmbedding.Installation.NativeJets": {
+    "module": "CriticalEmbedding.Installation.NativeJets",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/NativeJets.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeJets.lean",
+    "source_sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeJets.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJets.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJets.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeJets.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeJets.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NativeResidual"
+    ]
+   },
+   "CriticalEmbedding.Installation.UniformPolar": {
+    "module": "CriticalEmbedding.Installation.UniformPolar",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/UniformPolar.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/UniformPolar.lean",
+    "source_sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/UniformPolar.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.FirstJetClass",
+     "CriticalEmbedding.Installation.PolarGap"
+    ]
+   },
+   "CriticalEmbedding.NewBatch08.PacketPairJets": {
+    "module": "CriticalEmbedding.NewBatch08.PacketPairJets",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+    "source_sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketPairJets.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketPairJets.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch08.PacketWeights"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.GramOperators": {
+    "module": "CriticalEmbedding.NewBatch09.GramOperators",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "source_sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/GramOperators.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/GramOperators.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/GramOperators.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.BilinearSeries"
+    ]
+   },
+   "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection": {
+    "module": "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+    "package": "globalEmbedding",
+    "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+    "relative_source": "src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+    "source_sha256": "486cabd8310b79210fff5354f1ac6747dc6956f04541b67b17bb4ba9d705f4b3",
+    "argv": [
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.setup.json",
+     "--json"
+    ],
+    "level": 2,
+    "direct_among_32": [
+     "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+     "GlobalEmbedding.Paper.FixedChartDerivativeInjective"
+    ]
+   },
+   "CriticalEmbedding.Installation.NativeNaturality": {
+    "module": "CriticalEmbedding.Installation.NativeNaturality",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/NativeNaturality.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeNaturality.lean",
+    "source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeNaturality.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json",
+     "--json"
+    ],
+    "level": 3,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NativeResidual",
+     "CriticalEmbedding.Installation.UniformPolar"
+    ]
+   },
+   "CriticalEmbedding.NewBatch08.PacketFamilyJets": {
+    "module": "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+    "source_sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketFamilyJets.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch08/PacketFamilyJets.setup.json",
+     "--json"
+    ],
+    "level": 3,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch08.PacketPairJets"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+    "source_sha256": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.setup.json",
+     "--json"
+    ],
+    "level": 3,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+     "CriticalEmbedding.NewBatch09.GramOperators",
+     "CriticalEmbedding.Installation.NormalStrain"
+    ]
+   },
+   "GlobalEmbedding.Paper.SmoothImmersionNormalProjection": {
+    "module": "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+    "package": "globalEmbedding",
+    "logical_package_root": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding",
+    "relative_source": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+    "source_sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+    "argv": [
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.setup.json",
+     "--json"
+    ],
+    "level": 3,
+    "direct_among_32": [
+     "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection"
+    ]
+   },
+   "CriticalEmbedding.Installation.NativeShapeTransform": {
+    "module": "CriticalEmbedding.Installation.NativeShapeTransform",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeShapeTransform.lean",
+    "source_sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/NativeShapeTransform.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapeTransform.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapeTransform.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeShapeTransform.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/NativeShapeTransform.setup.json",
+     "--json"
+    ],
+    "level": 4,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NativeJets",
+     "CriticalEmbedding.Installation.NativeNaturality",
+     "GlobalEmbedding.Paper.TrueSecondFormChart"
+    ]
+   },
+   "CriticalEmbedding.Installation.InitialShapeRadius": {
+    "module": "CriticalEmbedding.Installation.InitialShapeRadius",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/InitialShapeRadius.lean",
+    "source_sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/Installation/InitialShapeRadius.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/InitialShapeRadius.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/Installation/InitialShapeRadius.setup.json",
+     "--json"
+    ],
+    "level": 5,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NativeShapeTransform",
+     "GlobalEmbedding.Paper.SmoothImmersionNormalProjection"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+    "source_sha256": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.setup.json",
+     "--json"
+    ],
+    "level": 6,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+     "CriticalEmbedding.Installation.InitialShapeRadius"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+    "source_sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.setup.json",
+     "--json"
+    ],
+    "level": 7,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+     "CriticalEmbedding.Installation.DonorJets"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+    "source_sha256": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.setup.json",
+     "--json"
+    ],
+    "level": 7,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+     "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+    "source_sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.setup.json",
+     "--json"
+    ],
+    "level": 8,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+     "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+     "CriticalEmbedding.NewBatch08.PacketFamilyJets"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+    "source_sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.setup.json",
+     "--json"
+    ],
+    "level": 8,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+     "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows"
+    ]
+   },
+   "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain": {
+    "module": "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+    "source_sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.setup.json",
+     "--json"
+    ],
+    "level": 9,
+    "direct_among_32": [
+     "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+     "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+     "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain"
+    ]
+   },
+   "CriticalEmbedding.ThirdBatch09.PhysicalStressImage": {
+    "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+    "source_sha256": "c517c59573b1736cc713af6a6b12e3fd9ae658bbb10f598e7fa75e3ac408f289",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.setup.json",
+     "--json"
+    ],
+    "level": 10,
+    "direct_among_32": [
+     "CriticalEmbedding.Installation.NativeShapeTransform",
+     "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+    ]
+   },
+   "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks": {
+    "module": "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks",
+    "package": "root",
+    "logical_package_root": "{{ABS_WORKSPACE}}",
+    "relative_source": "CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+    "cwd": "{{ABS_WORKSPACE}}",
+    "source": "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+    "source_sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+    "argv": [
+     "{{ABS_WORKSPACE}}/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+     "-o",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.olean",
+     "-i",
+     "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.ilean",
+     "-c",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.c",
+     "--setup",
+     "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.setup.json",
+     "--json"
+    ],
+    "level": 11,
+    "direct_among_32": [
+     "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+     "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+    ]
+   }
+  },
+  "meaning": "With two optional sparse groups available, 32 module groups are structurally absent. A future successful trace/freshness decision is for the approved Lake execution, which can legitimately request dispatch outside this estimate. Such a request does not expand any stage allowlist. Source path is the first argv word, followed by -o/-i/-c, --setup, --json. Managed worker -j1/-M are separate from this logged Lake argv.",
+  "pinned_actions": {
+   "path": "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/src/lean/lake/Lake/Build/Actions.lean",
+   "bytes": 7407,
+   "sha256": "9c7d7101f89eb1d0618d8a76b86c30d628932ed2d2088db29792fdf88fb1e870"
+  },
+  "pinned_module_build": {
+   "path": "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/src/lean/lake/Lake/Build/Module.lean",
+   "bytes": 67492,
+   "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+  },
+  "actual_root_lakefile": {
+   "path": "/workspace/scratch/5766e829245c/repo/lakefile.lean",
+   "bytes": 360,
+   "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+  },
+  "actual_GE_lakefile": {
+   "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/lakefile.lean",
+   "bytes": 2910,
+   "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+  }
+ },
+ "ordinary_default": {
+  "actual_project_entry": "@[default_target] lean_lib CriticalEmbedding",
+  "pinned_Lake_library_default": "roots := #[name]; globs := roots.map Glob.one; defaultFacets := #[LeanLib.leanArtsFacet]",
+  "pinned_Lake_LeanLibConfig_source": {
+   "path": "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/src/lean/lake/Lake/Config/LeanLibConfig.lean",
+   "bytes": 4831,
+   "sha256": "3e01dbc4184f934878350114d3596a9391e0e6fe03c0bb17cde3bbfbb306aaf9"
+  },
+  "lake_command_template": [
+   "{{PINNED_LAKE}}",
+   "--no-cache",
+   "--fail-fast",
+   "build"
+  ],
+  "wrapper_source": {
+   "path": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding.lean",
+   "bytes": 44,
+   "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+   "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+   "source_utf8": "import CriticalEmbedding.Foundations.Target\n"
+  },
+  "direct_imports": [
+   "CriticalEmbedding.Foundations.Target"
+  ],
+  "all_transitive_noncore_import_modules": 2590,
+  "transitive_core_terminal_name_count": 204,
+  "noncore_imports_by_package": {
+   "mathlib": 2308,
+   "aesop": 132,
+   "batteries": 72,
+   "importGraph": 35,
+   "plausible": 13,
+   "proofwidgets": 10,
+   "root": 1,
+   "globalEmbedding": 1,
+   "Qq": 14,
+   "LeanSearchClient": 4
+  },
+  "noncore_imports_names_sorted_LF_sha256": "90fc27c3a240b509420456e98790920e7c1022067bdbae9f642a93c8f9d3de8f",
+  "transitive_noncore_imports_missing_from_PI1": [],
+  "additional_source_modules_compared_to_PI1": [
+   "CriticalEmbedding"
+  ],
+  "default_noncore_closure_with_own_wrapper": 2591,
+  "distinct_PI1_and_default_noncore_sources": 3759,
+  "32_PI1_structural_misses_needed_for_default_imports": [],
+  "default_wrapper_trace_or_olean_in_original_root_upper": false,
+  "possible_additional_wrapper_worker_separate_from_32": {
+   "module": "CriticalEmbedding",
+   "package": "root",
+   "logical_package_root": "{{ABS_WORKSPACE}}",
+   "relative_source": "CriticalEmbedding.lean",
+   "cwd": "{{ABS_WORKSPACE}}",
+   "source": "{{ABS_WORKSPACE}}/CriticalEmbedding.lean",
+   "source_sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+   "argv": [
+    "{{ABS_WORKSPACE}}/CriticalEmbedding.lean",
+    "-o",
+    "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding.olean",
+    "-i",
+    "{{ABS_WORKSPACE}}/.lake/build/lib/lean/CriticalEmbedding.ilean",
+    "-c",
+    "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding.c",
+    "--setup",
+    "{{ABS_WORKSPACE}}/.lake/build/ir/CriticalEmbedding.setup.json",
+    "--json"
+   ]
+  },
+  "limit": "Counts cover fixed non-toolchain source modules. They are not a count of Lake package configuration/other facet jobs and do not imply successful default or PI1 verification."
+ },
+ "side_effects": {
+  "new_Lean_or_Lake_commands": 0,
+  "shared_lock_operations": 0,
+  "copied_old_upper": false,
+  "runtime_source_code_produced": false,
+  "future_success_receipt_created": false
+ }
+}

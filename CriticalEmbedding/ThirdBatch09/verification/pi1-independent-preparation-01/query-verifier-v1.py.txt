@@ -1,0 +1,132 @@
+"""Verify the two frozen PI1 probe transcripts. This module never starts Lean."""
+import hashlib
+import re
+from pathlib import Path
+
+
+P = "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation"
+B = "CriticalEmbedding.NewBatch09.inImage_normal_strain_eqOn"
+Q = "CriticalEmbedding.ThirdBatch09.auditPhysicalStressImageChecks"
+CONTRACT = {
+    "full-public": ([("type", P), ("axioms", P)],
+                    "a7d04f5946b58e0db056edd9c50312de2a4269ff33a08835a75f4a77efe7ee63"),
+    "private-same-body": ([("type", P), ("axioms", P), ("axioms", B),
+                           ("type", Q), ("axioms", Q)],
+                          "cdf03e633a15e00d9287c6564d24979d6269047f6da493a08885ad5bab7097bb"),
+}
+SPECS_SHA = "a5daabe86d8565d54ce21ecb0718b64be2c7338331ebd83111edb6ceec16e955"
+NAME = r"[A-Za-z_][A-Za-z0-9_'.]*"
+TYPE = re.compile(r"^@?(" + NAME + r")\s*:\s*(.*)$")
+AX = re.compile(r"^'(" + NAME + r")' (does not depend on any axioms|depends on axioms:\s*(.*))$")
+PRIVATE = re.compile(r"_private\.(?:[A-Za-z_][A-Za-z0-9_']*\.)+[0-9]+\." + re.escape(Q))
+DIAGNOSTIC = re.compile(r"\bsorryAx\b|\b(?:warning|error|panic):", re.I)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def pinned_specs(path):
+    path = Path(path)
+    raw = path.read_bytes()
+    require(sha(raw) == SPECS_SHA, "unrecognized original query_specs.py")
+    scope = {"__name__": "_pinned_pi1_query_specs", "__file__": str(path)}
+    exec(compile(raw, str(path), "exec"), scope)
+    return scope
+
+
+def require_label(observed, expected):
+    require(observed == expected or (expected == Q and PRIVATE.fullmatch(observed)),
+            f"unexpected declaration {observed!r}, expected {expected!r}")
+
+
+def transcript(kind, probe_path, stdout_path, stderr_path, specs_path):
+    """Use only the recorded streams of a successful, source-bound worker child."""
+    order, probe_sha = CONTRACT[kind]
+    require(sha(Path(probe_path).read_bytes()) == probe_sha, "changed query source")
+    spec = pinned_specs(specs_path)
+    paths = {"stdout": Path(stdout_path), "stderr": Path(stderr_path)}
+    streams = {k: p.read_bytes() for k, p in paths.items()}
+    present = [k for k, data in streams.items() if data.strip()]
+    require(len(present) == 1, "empty transcript or events split across two unordered streams")
+    channel = present[0]
+    text = streams[channel].decode("utf-8", errors="strict")
+    require(not spec["ELLIPSIS"].search(text) and not DIAGNOSTIC.search(text),
+            "abbreviated output, sorryAx, warning, error or panic")
+    lines = text.splitlines()
+    events = []
+    i = 0
+    for kind_expected, label in order:
+        while i < len(lines) and not lines[i].strip():
+            i += 1
+        require(i < len(lines), f"missing {kind_expected} for {label}")
+        start = i
+        match = (TYPE if kind_expected == "type" else AX).fullmatch(lines[i])
+        require(match, f"expected {kind_expected} for {label} at line {i + 1}")
+        printed = match.group(1)
+        require_label(printed, label)
+        i += 1
+        event = {"kind": kind_expected, "decl": label, "printed_decl": printed,
+                 "first_line": start + 1}
+        if kind_expected == "type":
+            parts = [match.group(2)]
+            while i < len(lines) and (not lines[i].strip() or lines[i][0].isspace()
+                                      or (not any(part.strip() for part in parts) and lines[i].startswith("∀"))):
+                nested = lines[i].lstrip()
+                require(not AX.fullmatch(nested) and not (nested.startswith("@") and TYPE.fullmatch(nested)),
+                        "unexpected nested output event")
+                parts.append(lines[i])
+                i += 1
+            expression = "\n".join(parts).strip()
+            require(expression.startswith("∀") and len(expression.split()) > 1,
+                    f"missing explicit quantified type for {label}")
+            event["full_type"] = "\n".join(lines[start:i]).rstrip()
+            event["expression"] = expression
+        elif match.group(2) == "does not depend on any axioms":
+            event["axioms"] = []
+        else:
+            body = match.group(3)
+            while "]" not in body and i < len(lines):
+                require(not AX.fullmatch(lines[i].strip()) and not TYPE.fullmatch(lines[i].strip()),
+                        f"event within unclosed axiom list for {label}")
+                body += "\n" + lines[i]
+                i += 1
+            content = re.fullmatch(r"\[([^\[\]]+)\]\s*", body.strip(), re.S)
+            require(content, f"malformed nonempty axiom list for {label}")
+            names = [v.strip() for v in content.group(1).split(",")]
+            require(all(n in spec["STANDARD"] for n in names) and len(names) == len(set(names)),
+                    f"unknown, missing or duplicate axioms for {label}: {names}")
+            event["axioms"] = names
+        event["last_line"] = i
+        events.append(event)
+    require(not any(line.strip() for line in lines[i:]), "extra output after last expected event")
+    # Keep the original probe verifier as an independent check of its own obligations.
+    primary = [P] if kind == "full-public" else [Q]
+    baseline = [] if kind == "full-public" else [P, B]
+    legacy = spec["verify_log"](paths[channel], primary, baseline)
+    require(legacy["raw_sha256"] == sha(streams[channel]), "raw stream changed under verification")
+    return {"probe_kind": kind, "source_sha256": probe_sha, "event_channel": channel,
+            "streams": {k: {"path": str(paths[k]), "bytes": len(v), "sha256": sha(v)}
+                        for k, v in streams.items()}, "events": events, "original_verifier": legacy}
+
+
+def compare_public_occurrences(public, private):
+    """The caller reparses both bound raw transcripts before final acceptance."""
+    require((public["probe_kind"], private["probe_kind"]) == ("full-public", "private-same-body"),
+            "wrong probe pair")
+    def projected(result):
+        return [(e["kind"], e["decl"]) for e in result["events"]]
+    require(projected(public) == CONTRACT["full-public"][0]
+            and projected(private) == CONTRACT["private-same-body"][0], "event order changed")
+    first, second = public["events"], private["events"]
+    body = " ".join(first[0]["expression"].split())
+    require(body == " ".join(second[0]["expression"].split()), "the two displayed public types differ")
+    require(set(first[1]["axioms"]) == set(second[1]["axioms"]), "public axiom sets differ")
+    return {"complete_public_type_whitespace_normalized": body,
+            "public_type_sha256": sha(body.encode()), "public_axioms": first[1]["axioms"],
+            "public_counts": [1, 1], "private_counts": [2, 3]}

@@ -1,0 +1,648 @@
+#!/usr/bin/python3
+"""Run the seven pinned PI1 stages under one nonblocking inherited host lease."""
+import ctypes
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import stat
+import subprocess
+import sys
+import time
+import uuid
+
+
+HERE = Path(__file__).resolve().parent
+BASE = Path('/workspace/scratch/5766e829245c')
+LOCK = Path('/workspace/shared/critical-lean-build.lock')
+LOCK_ID = (65040, 934756)
+STEPS = [('canonical-pi1-checks', 'lake'), ('readonly-effective-view', 'readonly'),
+         ('strict-pi1', 'direct'), ('strict-pi1-checks', 'direct'),
+         ('full-public', 'direct'), ('private-same-body', 'direct'), ('default-lake', 'lake')]
+GROUPS = {'83': 'b61c2052e9f3ea57273a65094a169b55304cc741cea44c3b6366e7bf3c616cf6',
+          '94': '4a2c734604b906e29460f6a8fb6fd657820706b8899774e8ad8bfcd34c11f5b5',
+          '132': '5df3b003932b324ecf3c57b9716845baaec305a35841e003f839b1a4e24c15fc'}
+OLD_HASHES = {'eadf3cd4fad2f92cbd689c16a4c46f9f4183881538496b34f9afa74c0dd5a241',
+              '4c3d72ad04a84793221ddd40a813c4d0f2dc7a79e2600edd6f89ffb62bb5e324',
+              '1d48ead8dc26b9cba1faf388f9957066fb20772eea4225898aef9d1ab9ebe473',
+              'c775427b369c2aa6f3f58ec3cad041b0df607b81fd54f338af78e9cf3e285227'}
+SOURCE_INDEX_SHA = 'fe646d0cdc8748a3cb05147850ea422584759c138fc8c994ea7707e5a1dbd3a1'
+SOURCE_RAW_SHA = '1f01db27660b899e088194c44ab66fb9ba2b2701db975fc48b3d273114a65aa0'
+WORKER_SHA = '030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de'
+SIGNALS = {signal.SIGTERM, signal.SIGINT}
+interrupted = None
+
+
+def signal_seen(number, _frame):
+    global interrupted
+    interrupted = number
+
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def stamp():
+    return {'utc_ns': time.time_ns(), 'monotonic_ns': time.monotonic_ns()}
+
+
+def sha_file(p):
+    p = Path(p)
+    check(p.is_file(), 'missing regular input ' + str(p))
+    with p.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def verify_files(files):
+    for path, want in files.items():
+        check(Path(path).is_absolute() and sha_file(path) == want, 'file identity: ' + path)
+
+
+def durable(directory, name, item, replace=False):
+    final = directory / name
+    temp = directory / ('.pending-' + uuid.uuid4().hex) if replace else final
+    with temp.open('x', encoding='utf-8') as out:
+        json.dump(item, out, ensure_ascii=False, indent=2)
+        out.write('\n')
+        out.flush()
+        os.fsync(out.fileno())
+    if replace:
+        os.replace(temp, final)
+    fd = os.open(directory, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def event(directory, kind, **fields):
+    with (directory / 'controller.jsonl').open('a', encoding='utf-8') as out:
+        out.write(json.dumps({**stamp(), 'event': kind, **fields}, ensure_ascii=False) + '\n')
+        out.flush()
+        os.fsync(out.fileno())
+
+
+def cancel_stage(stage, reason):
+    try:
+        durable(stage, 'STOP', {**stamp(), 'controller_pid': os.getpid(), 'reason': reason})
+    except FileExistsError:
+        pass
+
+
+def try_log(call, *args, **kwargs):
+    """During cleanup, a failed log write must never prevent signalling or reaping."""
+    try:
+        call(*args, **kwargs)
+    except OSError as e:
+        try:
+            os.write(2, ('controller evidence I/O: ' + repr(e) + '\n').encode())
+        except OSError:
+            pass
+
+
+def private(path):
+    path = Path(path)
+    check(path.is_absolute() and path != HERE and path.is_relative_to(HERE)
+          and path.resolve() == path, 'private path outside the new context: ' + str(path))
+    return path
+
+
+def git_head(package):
+    control = Path(package) / '.git'
+    if control.is_file():
+        line = control.read_text().strip()
+        check(line.startswith('gitdir: '), 'malformed Git worktree ' + str(package))
+        control = (control.parent / line[8:]).resolve(strict=True)
+    head = (control / 'HEAD').read_text().strip()
+    if not head.startswith('ref: '):
+        return head
+    ref = head[5:]
+    check(ref.startswith('refs/') and '..' not in Path(ref).parts, 'invalid Git ref')
+    common = control
+    if (control / 'commondir').is_file():
+        common = (control / (control / 'commondir').read_text().strip()).resolve(strict=True)
+    for directory in dict.fromkeys([control, common]):
+        if (directory / ref).is_file():
+            return (directory / ref).read_text().strip()
+        packed = directory / 'packed-refs'
+        if packed.is_file():
+            for row in packed.read_text().splitlines():
+                parts = row.split()
+                if len(parts) == 2 and parts[1] == ref:
+                    return parts[0]
+    raise ValueError('unresolved Git ref ' + ref)
+
+
+def full_inputs(plan):
+    verify_files(plan['fixed_files'])
+    verify_files(plan['old_evidence'])
+    verify_files(plan['source_snapshot'])
+    check(OLD_HASHES <= set(plan['old_evidence'].values()), 'old evidence incomplete')
+    registered = {**plan['fixed_files'], **plan['old_evidence']}
+    check(set(plan['original_fixed_groups']) == set(GROUPS), 'historical input group set')
+    for count, expected in GROUPS.items():
+        files = plan['original_fixed_groups'][count]
+        check(len(files) == int(count), 'historical input count ' + count)
+        paths = [p for p, h in registered.items() if h == expected]
+        check(paths, 'missing original policy ' + count)
+        original = json.loads(Path(paths[0]).read_bytes())['fixed_files']
+        expected_map = {str(BASE / p): h for p, h in original.items()}
+        check(files == expected_map, 'historical input mapping ' + count)
+        verify_files(files)
+    ix = plan['source_index']
+    check(ix['sha256'] == SOURCE_INDEX_SHA and ix['raw_sha256'] == SOURCE_RAW_SHA, 'index pins')
+    raw = Path(ix['path']).read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == SOURCE_INDEX_SHA, 'source index compressed')
+    raw = gzip.decompress(raw)
+    check(hashlib.sha256(raw).hexdigest() == SOURCE_RAW_SHA, 'source index raw')
+    index = json.loads(raw)
+    pins = index['package_pins']
+    check(len(pins) == 10 and set(plan['packages']) == set(pins), 'fixed package set')
+    for name, p in plan['packages'].items():
+        check(p['rev'] == pins[name] and git_head(p['path']) == pins[name], 'package HEAD ' + name)
+    rows = index['all_source_rows']
+    check(len(rows) == 3758, 'PI1 source closure count')
+    root_rows = [x for x in rows.values() if x['package'] == 'root']
+    workspace = Path(plan['steps'][0]['cwd'])
+    check(len(root_rows) == 31 and all(plan['source_snapshot'].get(str(workspace / x['logical_source_relpath']))
+                                     == x['source_sha256'] for x in root_rows),
+          'effective workspace does not mirror all 31 fixed PI1 source locations and bytes')
+    for module, record in rows.items():
+        b = Path(record['source']).read_bytes()
+        check(len(b) == record['source_bytes'] and hashlib.sha256(b).hexdigest() == record['source_sha256']
+              and hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest() == record['source_git'],
+              'PI1 effective source ' + module)
+    return {'source_modules': len(rows), 'package_pins': pins,
+            'fixed_files': len(plan['fixed_files']), 'source_snapshot': len(plan['source_snapshot']),
+            'historical_groups': list(GROUPS), **stamp()}
+
+
+def verify_plan(plan):
+    rows = plan['steps']
+    check([(s['label'], s['mode']) for s in rows] == STEPS, 'incorrect ordered native sequence')
+    check(plan['fixed_files'].get(str(HERE / 'lean-worker.py')) == WORKER_SHA, 'worker not frozen')
+    for script in ('controller.py', 'layout.py'):
+        check(str(HERE / script) in plan['fixed_files'], 'missing frozen ' + script)
+    private(plan['private_upper'])
+    for k in ('max_new_mathlib', 'max_upper_mib', 'min_free_mib', 'start_available_mib',
+              'running_host_reserve_mib', 'term_grace_ms'):
+        value = plan['limits'][k]
+        check(type(value) is int and value >= (0 if k == 'max_new_mathlib' else 1), 'invalid limit ' + k)
+    check(plan['limits']['running_host_reserve_mib'] <= plan['limits']['start_available_mib'],
+          'running reserve exceeds startup threshold')
+    dirs = set()
+    for step in rows:
+        label, mode = step['label'], step['mode']
+        check(type(step['wall_seconds']) is int and step['wall_seconds'] > 0, 'stage wall policy')
+        path = private(step['stage_dir'])
+        check(str(path) not in dirs and not path.exists(), 'stage reused ' + label)
+        dirs.add(str(path))
+        argv = step['argv']
+        check(len(argv) == 3 and Path(argv[0]).is_absolute() and Path(argv[0]).name.startswith('python')
+              and argv[1:] == [str(HERE / 'layout.py'), label], 'unexpected stage command')
+        need = step['required_successful']
+        check(isinstance(need, list) and len(need) == len(set(need)), 'required approvals')
+        check(Path(step['cwd']).is_absolute() and Path(step['cwd']).is_dir(), 'stage cwd')
+        if mode == 'readonly':
+            check(step.get('policy_path') is None and step.get('policy_sha256') is None and not need,
+                  'readonly step has compiler permission')
+        else:
+            fp, digest = step['policy_path'], step['policy_sha256']
+            check(plan['fixed_files'].get(fp) == digest and sha_file(fp) == digest, 'worker policy ' + label)
+            p = json.loads(Path(fp).read_bytes())
+            check(p['mode'] == mode and p['stage_id'] == label and p['stage_dir'] == str(path)
+                  and p['worker_sha256'] == WORKER_SHA and set(need) <= set(p['items']),
+                  'stage/policy mismatch ' + label)
+            check(p['limits']['host_reserve_mib'] == plan['limits']['running_host_reserve_mib']
+                  and p['limits']['start_available_mib'] == plan['limits']['start_available_mib']
+                  and p['limits']['term_grace_ms'] == plan['limits']['term_grace_ms'],
+                  'worker/controller resource policy mismatch ' + label)
+            check(p['limits']['wall_seconds'] is not None
+                  and p['limits']['wall_seconds'] < step['wall_seconds'], 'worker/stage wall order')
+
+def procinfo(pid):
+    text = Path(f'/proc/{pid}/stat').read_text()
+    f = text[text.rindex(')') + 2:].split()
+    return {'pid': pid, 'state': f[0], 'ppid': int(f[1]), 'pgid': int(f[2]),
+            'sid': int(f[3]), 'start_ticks': int(f[19])}
+
+
+def process_table():
+    table = {}
+    for entry in Path('/proc').iterdir():
+        if entry.name.isdigit():
+            try:
+                data = procinfo(int(entry.name))
+            except (ProcessLookupError, FileNotFoundError):
+                continue
+            table[data['pid']] = data
+    return table
+
+
+def owned_members(leader, known):
+    table = process_table()
+    owned = {p: d for p, d in table.items() if d['sid'] == leader
+             or d['ppid'] == os.getpid() or (p, d['start_ticks']) in known}
+    # The controller is single-threaded and has no other concurrent OS child.
+    # Capture descendants as well as session members, including subreaper adoptees.
+    prev = -1
+    while prev != len(owned):
+        prev = len(owned)
+        owned.update((p, d) for p, d in table.items() if d['ppid'] in owned)
+    known.update((p, d['start_ticks']) for p, d in owned.items())
+    return owned
+
+
+def still_waitable(pid):
+    return os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+
+
+def reap_orphans(stage, members, leader):
+    for pid, data in members.items():
+        if pid != leader and data['ppid'] == os.getpid() and data['state'] in {'Z', 'X'}:
+            try:
+                got, status, usage = os.wait4(pid, os.WNOHANG)
+                if got == pid:
+                    try_log(event, stage, 'adopted_reaped', child=data, raw_status=status,
+                            returncode=os.waitstatus_to_exitcode(status),
+                            signal=os.WTERMSIG(status) if os.WIFSIGNALED(status) else None,
+                            ru_maxrss_kib=usage.ru_maxrss, ru_utime=usage.ru_utime, ru_stime=usage.ru_stime)
+            except ChildProcessError:
+                pass
+
+
+def signal_member(stage, data, number, why):
+    pid = data['pid']
+    try:
+        fd = os.pidfd_open(pid)
+    except ProcessLookupError:
+        return
+    try:
+        try:
+            current = procinfo(pid)
+            if (current['start_ticks'], current['sid']) != (data['start_ticks'], data['sid']):
+                return
+            try_log(event, stage, 'outer_signal_intent', target=current, signo=int(number), reason=why)
+            signal.pidfd_send_signal(fd, number)
+        except (FileNotFoundError, ProcessLookupError):
+            try_log(event, stage, 'outer_signal_result', target=data, signo=int(number), disappeared=True)
+        except OSError as e:
+            try_log(event, stage, 'outer_signal_result', target=data, signo=int(number), sent=False, errno=e.errno)
+            raise
+        else:
+            try_log(event, stage, 'outer_signal_result', target=data, signo=int(number), sent=True)
+    finally:
+        os.close(fd)
+
+
+def finish_session(proc, stage, known, why, grace_s):
+    leader = proc.pid
+    started = time.monotonic()
+    sent = set()
+    try_log(event, stage, 'outer_drain_start', leader=leader, reason=why)
+    if why:
+        try_log(cancel_stage, stage, why)
+    # Let the still-running worker see STOP and reap/log its real child first.
+    # After grace, signal every verified remaining identity, covering all PGIDs.
+    while True:
+        members = owned_members(leader, known)
+        reap_orphans(stage, members, leader)
+        alive = [d for d in members.values() if d['state'] not in {'Z', 'X'}]
+        if not alive and still_waitable(leader):
+            members = owned_members(leader, known)
+            reap_orphans(stage, members, leader)
+            if all(p == leader for p in owned_members(leader, known)):
+                break
+        if not why and alive:
+            why = 'live descendants after stage leader terminated'
+            try_log(cancel_stage, stage, why)
+        age = time.monotonic() - started
+        number = (signal.SIGKILL if age >= 2 * grace_s else
+                  signal.SIGTERM if age >= grace_s else None)
+        if number is not None:
+            for d in alive:
+                key = (d['pid'], d['start_ticks'], int(number))
+                if key not in sent:
+                    try:
+                        signal_member(stage, d, number, why)
+                    except OSError:
+                        # Do not release the lease on a permission/namespace error.
+                        continue
+                    sent.add(key)
+        time.sleep(0.05)
+    # Popen owns only this session leader. The worker owns its own wait4 child.
+    code = proc.wait()
+    try_log(event, stage, 'outer_session_drained', leader=leader, leader_returncode=code,
+            observed_process_count=len(known), reason=why)
+    return code, why
+
+
+def available_kib():
+    for row in Path('/proc/meminfo').read_text().splitlines():
+        if row.startswith('MemAvailable:'):
+            _, number, unit = row.split()
+            check(unit == 'kB', 'invalid MemAvailable unit')
+            return int(number)
+    raise ValueError('no readable MemAvailable')
+
+
+def disk_usage(plan):
+    upper = private(plan['private_upper'])
+    roots = {upper / item for item in ('root/build-up', 'workspace-lake', 'fresh', 'foreign', 'stages', 'tmp')}
+    for name in plan['packages']:
+        roots.update(upper / 'packages' / name / item for item in ('build-up', 'source-up', 'owned-lake'))
+    if 'accounted_paths' in plan:
+        check({Path(p) for p in plan['accounted_paths']} == roots, 'new storage path inventory')
+    size = count = 0
+    pending = list(roots)
+    while pending:
+        path = pending.pop()
+        try:
+            entry = path.lstat()
+            size += entry.st_blocks * 512
+            if stat.S_ISDIR(entry.st_mode):
+                pending.extend(path.iterdir())
+            elif stat.S_ISREG(entry.st_mode) and path.suffix == '.olean':
+                if path.is_relative_to(upper / 'packages/mathlib/build-up'):
+                    count += 1
+        except FileNotFoundError:
+            # An uncreated root or a concurrently replaced temporary entry. Other
+            # errors propagate. The post-exit sample rechecks all surviving bytes.
+            continue
+    fs = os.statvfs(HERE)
+    return {'allocated_bytes': size, 'new_mathlib_oleans': count,
+            'free_bytes': fs.f_bavail * fs.f_frsize}
+
+
+def check_resources(plan, admission=False):
+    lim = plan['limits']
+    row = disk_usage(plan)
+    check(row['allocated_bytes'] <= lim['max_upper_mib'] * 1024**2,
+          f"new upper/stages storage budget: {row}, limit_mib={lim['max_upper_mib']}")
+    check(row['new_mathlib_oleans'] <= lim['max_new_mathlib'],
+          f"new Mathlib budget: {row}, limit={lim['max_new_mathlib']}")
+    check(row['free_bytes'] >= lim['min_free_mib'] * 1024**2,
+          f"private filesystem reserve: {row}, min_mib={lim['min_free_mib']}")
+    row['MemAvailable_kib'] = available_kib()
+    row['host_reserve_kind'] = 'admission' if admission else 'running'
+    row['host_reserve_mib'] = lim['start_available_mib'] if admission else lim['running_host_reserve_mib']
+    check(row['MemAvailable_kib'] >= row['host_reserve_mib'] * 1024,
+          f"host {row['host_reserve_kind']} reserve: {row}")
+    return row
+
+
+def check_stage_deadline(record):
+    now = time.monotonic_ns()
+    record['last_deadline_check_monotonic_ns'] = now
+    record['elapsed_since_launch_seconds'] = (now - record['launch_monotonic_ns']) / 10**9
+    check(now < record['deadline_monotonic_ns'], 'observed stage wall policy ' + record['label'])
+    return (record['deadline_monotonic_ns'] - now) / 10**9
+
+
+def validate_stage(stage, step):
+    check(not os.path.lexists(stage / 'STOP'), 'stage STOP is set')
+    ledger = json.loads((stage / 'admission.json').read_bytes())
+    check(ledger.get('stage_id') == step['label'] and ledger.get('phase') == 'READY',
+          'stage ledger not READY')
+    done = ledger.get('successful')
+    check(isinstance(done, list) and len(done) == len(set(done)), 'invalid completion ledger')
+    allowed = {}
+    if step['mode'] != 'readonly':
+        allowed = json.loads(Path(step['policy_path']).read_bytes())['items']
+    check(set(step['required_successful']) <= set(done) <= set(allowed), 'unsatisfied allowed items')
+    controller_events = [json.loads(row) for row in (stage / 'controller.jsonl').read_text().splitlines()]
+    outer = [row['leader'] for row in controller_events if row['event'] == 'outer_registered']
+    check(len(outer) == 1 and outer[0]['sid'] == outer[0]['pid'], 'missing outer session identity')
+    drained = [row for row in controller_events if row['event'] == 'outer_session_drained']
+    check(len(drained) == 1 and drained[0]['leader'] == outer[0]['pid']
+          and drained[0]['leader_returncode'] == 0 and drained[0]['reason'] is None,
+          'stage leader has no durable successful drain receipt')
+    witnessed = set()
+    for journal in stage.glob('worker-*.jsonl'):
+        seq = [json.loads(s) for s in journal.read_text().splitlines()]
+        check(seq and seq[0]['event'] == 'request' and seq[-1]['event'] == 'succeeded',
+              'worker journal lacks successful terminal: ' + journal.name)
+        item = seq[-1]['item']
+        check(item in allowed and item not in witnessed and seq[-1]['source_sha256'] == allowed[item]['source_sha256'],
+              'unknown/duplicate successful receipt')
+        born = [r for r in seq if r['event'] == 'child_registered']
+        reaped = [r for r in seq if r['event'] == 'reaped']
+        outputs = [r for r in seq if r['event'] == 'output_evidence']
+        check(len(born) == len(reaped) == len(outputs) == 1 and reaped[0]['pid'] == born[0]['child']['pid']
+              and reaped[0]['raw_status'] == 0 and reaped[0]['returncode'] == 0
+              and reaped[0]['reason'] is None and reaped[0]['exec_error'] is None
+              and isinstance(reaped[0]['rusage']['ru_maxrss'], int), 'invalid direct terminal receipt')
+        actual = born[0]['child']
+        check(actual['sid'] == outer[0]['sid'] and actual['pgid'] == actual['pid']
+              and actual['ppid'] == seq[0]['pid'] and type(actual['start_ticks']) is int
+              and actual['start_ticks'] >= outer[0]['start_ticks'], 'worker child/session provenance')
+        files = outputs[0]['files']
+        check(len(files) == 2 and {f['stream'] for f in files} == {'stdout', 'stderr'}, 'missing child streams')
+        for f in files:
+            target = journal.with_suffix('.' + f['stream'])
+            check(f['path'] == str(target) and target.stat().st_size == f['bytes']
+                  and sha_file(target) == f['sha256'], 'child stream identity')
+        witnessed.add(item)
+    check(witnessed == set(done), 'successful ledger and worker receipts differ')
+    output_ids = []
+    for item in step.get('required_outputs', []):
+        p = Path(item['path'])
+        check(p.is_absolute() and p.is_file() and p.stat().st_size >= item.get('minbytes', 1),
+              'missing stage output ' + str(p))
+        digest = sha_file(p)
+        check(item.get('expected_sha') in (None, digest), 'stage output digest ' + str(p))
+        output_ids.append({'path': str(p), 'bytes': p.stat().st_size, 'sha256': digest})
+    check(not os.path.lexists(stage / 'STOP'), 'late STOP')
+    return {'successful': done, 'required_outputs': output_ids}
+
+def run_stage(plan, step, lease, plan_sha, attempt, report):
+    label = step['label']
+    stage = private(step['stage_dir'])
+    stage.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    stage.mkdir(mode=0o700)
+    (stage / 'worker.lock').touch(mode=0o600, exist_ok=False)
+    durable(stage, 'admission.json', {'stage_id': label, 'phase': 'READY', 'successful': []})
+    record = {'label': label, 'mode': step['mode'], 'argv': step['argv'], 'cwd': step['cwd'],
+              'stage_dir': str(stage), 'registered': stamp(), 'state': 'PREFLIGHT'}
+    report['steps'].append(record)
+    durable(attempt, 'report.json', report, replace=True)
+    verify_files(plan['old_evidence'])
+    verify_files(plan['fixed_files'])
+    verify_files(plan['source_snapshot'])
+    record['preflight'] = check_resources(plan, admission=True)
+    env = os.environ.copy()
+    for key in ('TB09_POLICY', 'TB09_POLICY_SHA256', 'TB09_STAGE_SID', 'LEAN_PATH'):
+        env.pop(key, None)
+    env.update(TB09_LAKE_LEASE_FD=str(lease), TB09_LAKE_LEASE_INODE=str(LOCK_ID[1]),
+               TB09_STAGE_DIR=str(stage), TB09_EXECUTION_PLAN=str(HERE / 'execution-plan.json'),
+               TB09_EXECUTION_PLAN_SHA256=plan_sha)
+    if step['mode'] != 'readonly':
+        env.update(TB09_POLICY=step['policy_path'], TB09_POLICY_SHA256=step['policy_sha256'])
+    check(not os.path.lexists(stage / 'STOP') and interrupted is None, 'stopped before stage launch')
+    check(not any(d['ppid'] == os.getpid() for d in process_table().values()),
+          'unexpected existing controller child before stage')
+    proc = None
+    why = None
+    known = set()
+    try:
+        with (stage / 'stdout.log').open('xb') as out, (stage / 'stderr.log').open('xb') as err:
+            mask = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)
+            try:
+                began = time.monotonic_ns()
+                record.update(launch_monotonic_ns=began, wall_seconds=step['wall_seconds'],
+                              deadline_monotonic_ns=began + step['wall_seconds'] * 10**9)
+                proc = subprocess.Popen(step['argv'], cwd=step['cwd'], env=env, stdout=out, stderr=err,
+                                        pass_fds=(lease,), start_new_session=True,
+                                        preexec_fn=lambda: signal.pthread_sigmask(signal.SIG_SETMASK, mask - SIGNALS))
+                anchor = procinfo(proc.pid)
+                check(anchor['sid'] == anchor['pgid'] == proc.pid and anchor['ppid'] == os.getpid(),
+                      'stage session birth identity')
+                known.add((proc.pid, anchor['start_ticks']))
+                record.update(state='RUNNING', session_leader=anchor, started=stamp())
+                event(stage, 'outer_registered', leader=anchor, argv=step['argv'])
+                durable(attempt, 'report.json', report, replace=True)
+            finally:
+                signal.pthread_sigmask(signal.SIG_SETMASK, mask)
+            while not still_waitable(proc.pid):
+                check_stage_deadline(record)
+                if interrupted is not None:
+                    raise RuntimeError('controller received signal ' + str(interrupted))
+                if os.path.lexists(stage / 'STOP'):
+                    raise RuntimeError('worker/controller STOP ' + label)
+                lock_identity = LOCK.stat()
+                check((lock_identity.st_dev, lock_identity.st_ino) == LOCK_ID, 'shared lock path changed')
+                verify_files(plan['old_evidence'])
+                check_resources(plan)
+                remaining = check_stage_deadline(record)
+                time.sleep(min(2, remaining))
+            check_stage_deadline(record)
+            members = owned_members(proc.pid, known)
+            if any(d['pid'] != proc.pid and d['state'] not in {'Z', 'X'} for d in members.values()):
+                raise RuntimeError('unexpected live descendants of completed stage')
+            out.flush()
+            err.flush()
+            os.fsync(out.fileno())
+            os.fsync(err.fileno())
+    except BaseException as e:
+        why = repr(e)
+        try_log(cancel_stage, stage, why)
+    finally:
+        if proc is not None:
+            # Refuse to advance or unlock while inability to inspect/reap owned
+            # descendants leaves cleanup open. No PID selected by executable name.
+            while True:
+                try:
+                    code, why = finish_session(proc, stage, known, why, plan['limits']['term_grace_ms'] / 1000)
+                    record['layout_returncode'] = code
+                    break
+                except (OSError, ValueError) as e:
+                    why = why or 'own-session cleanup cannot yet be verified: ' + repr(e)
+                    try_log(cancel_stage, stage, why)
+                    try_log(event, stage, 'outer_cleanup_pending', reason=repr(e))
+                    time.sleep(1)
+        record['finished'] = stamp()
+        record['state'] = 'STAGE_EXITED'
+        record['cause_if_stopped'] = why
+        for stream in ('stdout', 'stderr'):
+            path = stage / (stream + '.log')
+            if path.exists():
+                record[stream] = {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha_file(path)}
+        durable(attempt, 'report.json', report, replace=True)
+    check(why is None and record.get('layout_returncode') == 0 and interrupted is None,
+          'stage failed ' + label + ': ' + str(why) + ' exit=' + str(record.get('layout_returncode')))
+    check_stage_deadline(record)
+    record['resources_at_end'] = check_resources(plan)
+    record['completion_evidence'] = validate_stage(stage, step)
+    check_stage_deadline(record)
+    record['state'] = 'COMPLETED_PENDING_INDEPENDENT_REVIEW'
+    verify_files(plan['old_evidence'])
+    check_stage_deadline(record)
+    durable(attempt, 'report.json', report, replace=True)
+
+
+def main():
+    check(len(sys.argv) == 2 and re.fullmatch(r'[0-9a-f]{64}', sys.argv[1]), 'expected reviewed plan digest')
+    plan_sha = sys.argv[1]
+    raw = (HERE / 'execution-plan.json').read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == plan_sha, 'execution-plan digest')
+    plan = json.loads(raw)
+    attempt = HERE / 'attempt-01'
+    attempt.mkdir(mode=0o700)
+    report = {'state': 'PREPARING', 'plan_sha256': plan_sha, 'controller_sha256': sha_file(__file__),
+              'started': stamp(), 'original_21194': 'FAILED canonical 137, executor/controller 75',
+              'original_89980': 'UNKNOWN', 'steps': []}
+    durable(attempt, 'report.json', report)
+    lease = None
+    acquired = False
+    rc = 75
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+    for sig in SIGNALS:
+        signal.signal(sig, signal_seen)
+    try:
+        verify_plan(plan)
+        report['prequeue_full_guard'] = full_inputs(plan)
+        report['resource_preflight'] = check_resources(plan, admission=True)
+        libc = ctypes.CDLL(None, use_errno=True)
+        is_subreaper = ctypes.c_int(0)
+        if (libc.prctl(36, 1, 0, 0, 0) != 0
+                or libc.prctl(37, ctypes.byref(is_subreaper), 0, 0, 0) != 0 or not is_subreaper.value):
+            raise OSError(ctypes.get_errno(), 'cannot verify own child subreaper')
+        fd = os.pidfd_open(os.getpid())
+        try:
+            signal.pidfd_send_signal(fd, 0)
+        finally:
+            os.close(fd)
+        check(interrupted is None, 'stopped before lock')
+        lease = os.open(LOCK, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        info = os.fstat(lease)
+        check(stat.S_ISREG(info.st_mode) and (info.st_dev, info.st_ino) == LOCK_ID, 'host lock identity')
+        try:
+            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            report.update(state='LOCK_BUSY_NO_NATIVE', busy=stamp())
+        else:
+            acquired = True
+            report.update(state='LEASE_ACQUIRED', acquired=stamp(), lock_dev=info.st_dev, lock_ino=info.st_ino)
+            durable(attempt, 'report.json', report, replace=True)
+            report['acquired_full_guard'] = full_inputs(plan)
+            report['resource_after_lease'] = check_resources(plan, admission=True)
+            for step in plan['steps']:
+                check(interrupted is None, 'controller cancelled')
+                try:
+                    run_stage(plan, step, lease, plan_sha, attempt, report)
+                except BaseException as e:
+                    stage = private(step['stage_dir'])
+                    if stage.is_dir():
+                        try_log(cancel_stage, stage, 'stage failed or its evidence did not validate: ' + repr(e))
+                    raise
+            report['terminal_full_guard'] = full_inputs(plan)
+            for step in plan['steps']:
+                validate_stage(Path(step['stage_dir']), step)
+            check(interrupted is None, 'controller cancelled at terminal gate')
+            report['state'] = 'NATIVE_SEQUENCE_COMPLETED_PENDING_INDEPENDENT_REVIEW'
+            rc = 0
+    except BaseException as e:
+        report.update(state='PI1_INDEPENDENT_SEQUENCE_STOPPED', failure=repr(e))
+        if interrupted is not None:
+            report['controller_signal'] = interrupted
+            rc = 128 + interrupted
+    finally:
+        if acquired:
+            fcntl.flock(lease, fcntl.LOCK_UN)
+            report['lease_released'] = stamp()
+        if lease is not None:
+            os.close(lease)
+        report.update(finished=stamp(), controller_exit=rc)
+        durable(attempt, 'report.json', report, replace=True)
+        print(json.dumps({'report': str(attempt / 'report.json'), 'state': report['state'],
+                          'controller_exit': rc}), flush=True)
+    return rc
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -1,0 +1,229 @@
+"""Materialize the already-reviewed PI1 input data. This program does not run Lean or Lake."""
+from datetime import datetime, timezone
+from pathlib import Path
+import ctypes
+import errno
+import hashlib
+import json
+import os
+import stat
+import tempfile
+import uuid
+
+WORK = Path('/workspace/scratch/5766e829245c')
+CTX = Path('/tmp/third-batch09-5766e829245c-pi1-independent-01')
+PRE = CTX / 'preparation'
+WS = CTX / 'workspace'
+TF = CTX / 'tensor-lower'
+RECEIPT_DIR = PRE / ('materialization-' + uuid.uuid4().hex)
+FULL_HASH = 'a7d04f5946b58e0db056edd9c50312de2a4269ff33a08835a75f4a77efe7ee63'
+PRIVATE_HASH = 'cdf03e633a15e00d9287c6564d24979d6269047f6da493a08885ad5bab7097bb'
+CONTRACT_HASH = '262294e3ea0de4a3c436032829d0a917bf83ddf3b8bfb359840dc926b1bb54d8'
+V1 = '100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299'
+V2 = 'c517c59573b1736cc713af6a6b12e3fd9ae658bbb10f598e7fae3ac408f289'
+CHECK = 'e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f'
+CAND = 'CriticalEmbedding.ThirdBatch09.PhysicalStressImage'
+TENSOR = 'CriticalEmbedding.Foundations.Phase1.TensorInterfaces'
+POS = 'Mathlib.Analysis.InnerProductSpace.Positive'
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def gitblob(b):
+    return hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+
+def require(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+def relative(s):
+    r = Path(s)
+    require(r.parts and not r.is_absolute() and '..' not in r.parts and str(r) == s, 'invalid relative name ' + s)
+    return r
+
+def stable_read(p):
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(fd, 'rb') as fp:
+        a = os.fstat(fp.fileno())
+        require(stat.S_ISREG(a.st_mode), 'not a regular file: ' + str(p))
+        data = fp.read()
+        b = os.fstat(fp.fileno())
+    require((a.st_dev, a.st_ino, a.st_size, a.st_mtime_ns) == (b.st_dev, b.st_ino, b.st_size, b.st_mtime_ns), 'source changed: ' + str(p))
+    require(len(data) == b.st_size, 'size differs: ' + str(p))
+    return data, b
+
+def fixed_json(p, expected):
+    b, _ = stable_read(p)
+    require(sha(b) == expected, 'input SHA mismatch: ' + str(p))
+    return json.loads(b)
+
+def ensure_parents(p, create=False):
+    require(p.is_relative_to(CTX), 'output outside independent context')
+    require(CTX.resolve(strict=True) == CTX and CTX.is_dir(), 'redirected or unavailable context')
+    d = CTX
+    for part in p.relative_to(CTX).parts:
+        d = d / part
+        if not os.path.lexists(d):
+            if not create:
+                continue
+            try:
+                d.mkdir(mode=0o700)
+            except FileExistsError:
+                pass
+        st = d.lstat()
+        require(stat.S_ISDIR(st.st_mode) and not d.is_symlink(), 'unsafe output directory: ' + str(d))
+
+def inspect_destination(p, data):
+    ensure_parents(p.parent)
+    if not os.path.lexists(p):
+        return None
+    b, st = stable_read(p)
+    require(st.st_nlink == 1 and b == data, 'existing destination differs or is linked: ' + str(p))
+    return {'dev':st.st_dev, 'ino':st.st_ino, 'nlink':st.st_nlink, 'mode':oct(stat.S_IMODE(st.st_mode))}
+
+def exact_install(p, data):
+    ensure_parents(p.parent, create=True)
+    existing = inspect_destination(p, data)
+    if existing is None:
+        fd, tmp = tempfile.mkstemp(prefix='.pi1-input-', dir=p.parent)
+        try:
+            with os.fdopen(fd, 'wb') as fp:
+                fp.write(data)
+                fp.flush()
+                os.fchmod(fp.fileno(), 0o444)
+                os.fsync(fp.fileno())
+            libc = ctypes.CDLL(None, use_errno=True)
+            fn = libc.renameat2
+            fn.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+            fn.restype = ctypes.c_int
+            result = fn(-100, os.fsencode(tmp), -100, os.fsencode(p), 1)
+            if result != 0:
+                err = ctypes.get_errno()
+                if err != errno.EEXIST:
+                    raise OSError(err, os.strerror(err), str(p))
+                require(inspect_destination(p, data) is not None, 'concurrent destination vanished')
+        finally:
+            if os.path.lexists(tmp):
+                os.unlink(tmp)
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(fd, 'rb') as fp:
+        st = os.fstat(fp.fileno())
+        require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and fp.read() == data, 'post-install content mismatch')
+        if stat.S_IMODE(st.st_mode) != 0o444:
+            os.fchmod(fp.fileno(), 0o444)
+        require(stat.S_IMODE(os.fstat(fp.fileno()).st_mode) == 0o444, 'post-install mode mismatch')
+
+def write_receipt(name, obj):
+    p = RECEIPT_DIR / name
+    with p.open('xb') as fp:
+        data = (json.dumps(obj, ensure_ascii=False, indent=1) + '\n').encode()
+        fp.write(data)
+        fp.flush()
+        os.fsync(fp.fileno())
+    require(stable_read(p)[0] == data, 'receipt bytes mismatch')
+    return {'path':str(p), 'bytes':len(data), 'sha256':sha(data)}
+
+def materialize():
+    contract = fixed_json(PRE / 'runtime-input-contract.json', CONTRACT_HASH)
+    supplement = fixed_json(Path(contract['inputs']['missing_source_UTF8_archive']['path']), contract['inputs']['missing_source_UTF8_archive']['sha256'])
+    controls = fixed_json(WORK/'runtime/recovery-01/source-controls.json', contract['inputs']['original_root_controls']['sha256'])
+    wanted = {}
+    data_by_dest = {}
+    original_inodes = set()
+    def add(p, data, kind, expected_sha, src, expected_git=None, expected_size=None, srcst=None):
+        require(p not in wanted and (p.is_relative_to(WS) or p.is_relative_to(TF)), 'duplicate or unapproved output')
+        require(sha(data) == expected_sha and (expected_git is None or gitblob(data) == expected_git) and (expected_size is None or len(data) == expected_size), 'input identity differs: ' + str(p))
+        wanted[p] = {'destination':str(p), 'kind':kind, 'source':src, 'bytes':len(data),'sha256':sha(data),'git_blob':gitblob(data)}
+        data_by_dest[p] = data
+        if srcst is not None:
+            original_inodes.add((srcst.st_dev,srcst.st_ino))
+    for m, row in contract['project_modules'].items():
+        r = relative(row['relative_source'])
+        require(r == Path(*m.split('.')).with_suffix('.lean'), 'module-path mismatch')
+        provider = row['original_source_provider']
+        if provider['kind']=='missing_file_archived_in_JSON':
+            f = supplement['files'][str(r)]
+            require(provider['key_under_files']==str(r), 'archive source key differs')
+            data = f['source_utf8'].encode()
+            add(WS/r, data, 'project_source_from_archive', row['sha256'], provider, row['git_blob'], row['bytes'])
+        else:
+            p = Path(provider['source'])
+            data, st = stable_read(p)
+            add(WS/r, data, 'project_source', row['sha256'], provider, row['git_blob'], row['bytes'], st)
+    own = contract['project_modules']
+    require(len(own)==31 and own[CAND]['sha256']==V2 and own[CAND+'Checks']['sha256']==CHECK, 'wrong own source set')
+    hv1 = WORK/'repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean'
+    require(sha(stable_read(hv1)[0]) == V1, 'historical host V1 changed')
+    for n in ['CriticalEmbedding.lean','lakefile.lean','lake-manifest.json','lean-toolchain']:
+        p = WORK/'repo'/n
+        data, st = stable_read(p)
+        add(WS/n, data, 'frozen_project_control', controls[n]['sha256'], str(p), controls[n]['git_blob'], srcst=st)
+    for n,h,sz in [('FullPublicTypes.lean',FULL_HASH,366),('PrivateConsumers.lean',PRIVATE_HASH,3490)]:
+        p = WORK/'audit-notes/pi1-candidate-v2/queries'/n
+        data,st=stable_read(p)
+        add(WS/n,data,'archived_PI1_query',h,str(p),expected_size=sz,srcst=st)
+    groups = contract['supplement_artifacts']['module_files_with_actual_source_path_and_build_relative_destination']
+    positive = []
+    for m in [TENSOR, POS]:
+        for f in groups[m]:
+            p = Path(f['path']); data,st=stable_read(p)
+            require((sha(data),len(data))==(f['sha256'],f['bytes']), 'supplement identity differs: '+str(p))
+            if m==TENSOR:
+                add(TF/relative(f['relative_path_in_build_lower']),data,'named_TensorInterfaces_artifact',f['sha256'],str(p),expected_size=f['bytes'],srcst=st)
+            else:
+                positive.append({**f,'git_blob':gitblob(data),'source_dev':st.st_dev,'source_ino':st.st_ino})
+                original_inodes.add((st.st_dev,st.st_ino))
+    require(len(wanted)==44 and sum(p.is_relative_to(WS) for p in wanted)==37 and len(positive)==15, 'materialization count differs')
+    if os.path.lexists(TF):
+        ensure_parents(TF)
+        allowed_dirs={a for p in wanted if p.is_relative_to(TF) for a in p.parents if a.is_relative_to(TF)}
+        for cur,dirs,files in os.walk(TF,followlinks=False):
+            for n in dirs:
+                p=Path(cur)/n
+                require(not p.is_symlink() and p in allowed_dirs, 'unplanned tensor directory: '+str(p))
+            for n in files:
+                require(Path(cur)/n in wanted, 'unplanned tensor file: '+str(Path(cur)/n))
+    before={}
+    for p, row in wanted.items():
+        previous=inspect_destination(p,data_by_dest[p])
+        if previous:
+            require((previous['dev'],previous['ino']) not in original_inodes,'target aliases original files')
+        before[str(p)]=previous
+    ensure_parents(PRE)
+    require(PRE.is_dir(), 'missing original preparation dir')
+    RECEIPT_DIR.mkdir(mode=0o700,exist_ok=False)
+    intent=write_receipt('intent.json',{'time':now(),'contract_sha256':CONTRACT_HASH,'targets':list(wanted.values()),'observed_before':before,'positive_read_only':positive,'native_commands':0})
+    completed=[]
+    try:
+        for p in wanted:
+            exact_install(p,data_by_dest[p])
+            completed.append(str(p))
+        identities=set()
+        written=[]
+        for p,row in wanted.items():
+            data,st=stable_read(p)
+            pair=(st.st_dev,st.st_ino)
+            require(data==data_by_dest[p] and gitblob(data)==row['git_blob'] and stat.S_IMODE(st.st_mode)==0o444 and st.st_nlink==1 and pair not in identities and pair not in original_inodes, 'final independent-file check failed: '+str(p))
+            identities.add(pair)
+            written.append({**row,'dev':st.st_dev,'ino':st.st_ino,'nlink':st.st_nlink,'mode':'0444','newly_installed':before[str(p)] is None})
+        require(sha(stable_read(hv1)[0])==V1,'host v1 changed')
+        for f in positive:
+            b,st=stable_read(Path(f['path']))
+            require(sha(b)==f['sha256'] and (st.st_dev,st.st_ino)==(f['source_dev'],f['source_ino']),'positive reference changed')
+        snapshot={str(p):wanted[p]['sha256'] for p in sorted(wanted) if p.is_relative_to(WS)}
+        tensor={str(p):wanted[p]['sha256'] for p in sorted(wanted) if p.is_relative_to(TF)}
+        actual=write_receipt('actual-input-materialization.json',{'status':'MATERIALIZED_PREPARATION_ONLY','time':now(),'intent':intent,'contract_sha256':CONTRACT_HASH,'workspace':str(WS),'tensor_lower':str(TF),'source_snapshot_absolute_sha':snapshot,'tensor_snapshot_absolute_sha':tensor,'installed_or_verified':written,'workspace_count':len(snapshot),'tensor_count':len(tensor),'positive_referenced_count':len(positive),'tensor_actual_bytes':sum(wanted[p]['bytes'] for p in wanted if p.is_relative_to(TF)),'workspace_actual_bytes':sum(wanted[p]['bytes'] for p in wanted if p.is_relative_to(WS)),'positive_reference_bytes':sum(f['bytes'] for f in positive),'positive_copied':0,'distinct_final_inodes':len(identities),'new_files':sum(v is None for v in before.values()),'preexisting_same_files':sum(v is not None for v in before.values()),'host_original_v1_sha256':V1,'effective_workspace_v2_sha256':V2,'new_Lean_Lake_commands':0,'shared_lock_operations':0,'state_or_attempt_writes':0})
+        print(json.dumps({'intent':intent,'actual':actual}))
+    except BaseException as exc:
+        failure=write_receipt('interrupted-input-materialization.json',{'time':now(),'intent':intent,'completed_paths':completed,'error':repr(exc)})
+        print(json.dumps({'intent':intent,'failure':failure}))
+        raise
+
+def gid_or_git(data):
+    return gitblob(data)
+
+if __name__=='__main__':
+    materialize()

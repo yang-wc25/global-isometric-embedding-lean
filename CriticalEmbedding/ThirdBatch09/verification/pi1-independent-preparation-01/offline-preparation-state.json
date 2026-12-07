@@ -1,0 +1,227 @@
+{
+  "schema": "TB09-independent-PI1-offline-preparation-01",
+  "observed_clock": "2026-12-07 02:23:16 UTC",
+  "publication_parent_at_preparation": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "scope": "CriticalEmbedding/ThirdBatch09 only; no new mathematical claim or canonical Lean changes.",
+  "environment": "OFFLINE as explicitly reported by user; current scratch/tmp contents unavailable to inspect.",
+  "previous_native": {
+    "session": 21194,
+    "canonical_exit": 137,
+    "controller_and_executor_exit": 75,
+    "following_six": "NOT_STARTED",
+    "prior_89980": "UNKNOWN; never silently closed",
+    "cause_of_old_signals": "UNDETERMINED"
+  },
+  "new_runtime": {
+    "controller_invocations": 0,
+    "worker_invocations": 0,
+    "lean_or_lake_commands": 0,
+    "shared_lease_attempts": 0,
+    "workspace_files_materialized": 0,
+    "workspace_files_planned": 37,
+    "tensor_files_materialized": 0,
+    "tensor_files_planned": 7,
+    "positive_files_planned_readonly": 15,
+    "physical_layout_or_execution_plan_created": false,
+    "source_index_complete_utf8_present_in_this_packet": false
+  },
+  "source_index": {
+    "path": "/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json.gz",
+    "bytes": 600718,
+    "sha256": "fe646d0cdc8748a3cb05147850ea422584759c138fc8c994ea7707e5a1dbd3a1",
+    "encoding": "gzip-compressed UTF-8 JSON",
+    "decompressed_bytes": 3195089,
+    "decompressed_sha256": "1f01db27660b899e088194c44ab66fb9ba2b2701db975fc48b3d273114a65aa0",
+    "top_level_keys": [
+      "status",
+      "project_commit",
+      "fixed_globalEmbedding_pin",
+      "fixed_mathlib_pin",
+      "package_pins",
+      "effective_producer",
+      "checks",
+      "source_totals",
+      "parser",
+      "notes",
+      "all_source_rows"
+    ],
+    "row_key": "all_source_rows[full Lean module name]",
+    "each_row_fields": [
+      "package",
+      "source",
+      "source_git",
+      "source_sha256",
+      "direct_imports",
+      "source_bytes",
+      "logical_source_relpath",
+      "pin"
+    ],
+    "optional_fields": [
+      "host_source_exists",
+      "matching_prior_3870_trace"
+    ],
+    "existing_source_byte_count": 48505834,
+    "source_files_rehashed_against_SHA_and_Git": 3758,
+    "module_counts": {
+      "aesop": 132,
+      "batteries": 73,
+      "root": 31,
+      "globalEmbedding": 72,
+      "importGraph": 35,
+      "LeanSearchClient": 4,
+      "mathlib": 3371,
+      "plausible": 13,
+      "proofwidgets": 13,
+      "Qq": 14
+    },
+    "producer_non_toolchain_modules": 3757,
+    "consumer_non_toolchain_modules": 3758,
+    "24_embedded_source_UTF8_roundtrips": 24,
+    "current_bytes_available_to_root": false,
+    "reason": "Complete gzip and decompressed text were not retained in root or reuse-agent V8; stored identities and historical reads do not recreate bytes."
+  },
+  "old_3870_recovery": {
+    "source": "executor-recovery-01/checks-source-provider-evidence.json.gz",
+    "bytes": 630112,
+    "sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+    "decompressed_bytes": 1900183,
+    "decompressed_sha256": "089e7f7bb6688f91be8b605fe09e950a40badb5ffdce6e6ec365e4d29908e768",
+    "status": "Reuse agent freshly retrieved fixed archive and inflated in V8. Does not fill all 3758 current source SHA/size/import metadata."
+  },
+  "static_session_30241": {
+    "kind": "Short Python static rehash, not native/controller/worker.",
+    "terminal_response_recovered": false,
+    "exit_code": null,
+    "observation": "UI exited after transport loss; actual write_stdin error is preserved in original controller independent receipt.",
+    "current_disk_receipt": "UNKNOWN"
+  },
+  "materializer_attempt": {
+    "new_process_created": false,
+    "reported_error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "error_provenance": "Original reuse agent reported pre-process failure. Not classified as Lean exit."
+  },
+  "versions": {
+    "worker": {
+      "bytes": 20750,
+      "sha256": "030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de",
+      "status": "Previously physically written, read and statically reviewed; never run."
+    },
+    "controller_v2": {
+      "bytes": 29655,
+      "sha256": "bb36a712d8d54509dd401b6d88926fe080f612f928b74524d65719936da93702",
+      "status": "Previously physically written and statically reviewed; exact full text reassembled and hash-checked from original-agent relay; never run."
+    },
+    "controller_v3": {
+      "bytes": 31436,
+      "sha256": "026e9c5628db74f05093de53dbbcf0e1b1be5562a03f4faf637973e6b466dc24",
+      "status": "New V8-only draft; no Python AST or execution; independent review pending at packet freeze.",
+      "change": "Add sampled running-host reserve and monotonic per-stage wall checks; preserve prior source/lease/STOP/drain sequence."
+    },
+    "materializer_v1": {
+      "bytes": 12376,
+      "sha256": "53d9cd7917d2f73ab71236466e383e0f49588181a6a51c2270748e793636f356",
+      "status": "V8-only erroneous 62-character constant; preserved by exact inverse from transmitted v2 and original full hash."
+    },
+    "materializer_v2": {
+      "bytes": 12378,
+      "sha256": "b26a02731fbfbbbaf72bfaaef83c1ae513e9e711af8286a02c314b0985fe14fb",
+      "status": "Only restores missing '75' in candidate SHA. Unexecuted."
+    },
+    "materializer_v3": {
+      "bytes": 12697,
+      "sha256": "56891f644a1b16c3d991b13b74c29f9429ae460c9d27f8cba387c98d84dff9d0",
+      "status": "Only records actual successful exclusive rename versus identical-file reuse. Unexecuted; no Python AST result."
+    },
+    "query_v1": {
+      "bytes": 6811,
+      "sha256": "80d51173cd802cf871f1e64e3aa8485bffc46d10e086921ec9386854c76bb5cd",
+      "status": "V8 text draft only."
+    },
+    "query_v2": {
+      "bytes": 6806,
+      "sha256": "54af53860208c1707df74b715f057e5174c0a930a356f9db9f8a2b429ffafcf9",
+      "status": "Only narrows optional private numeric component to 0; V8 text draft only."
+    }
+  },
+  "intended_paths": {
+    "workspace": "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace",
+    "state": "/tmp/third-batch09-5766e829245c-pi1-independent-01/state",
+    "tensor": "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower",
+    "oldUpper": "/tmp/third-batch09-5766e829245c-recovery-01-lake",
+    "originalToolchain": "/tmp/third-batch09-5766e829245c-pi1-independent-01/original-toolchain",
+    "fixedToolchain": "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux",
+    "python": "/usr/bin/python3"
+  },
+  "source_snapshot_37_planned": {
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/Bridges.lean": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/DonorJets.lean": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/FirstJetClass.lean": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/InitialShapeRadius.lean": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/NativeJets.lean": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/NativeNaturality.lean": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/NativeResidual.lean": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/NativeShapeTransform.lean": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/NormalStrain.lean": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/PolarGap.lean": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/Installation/UniformPolar.lean": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/BilinearSeries.lean": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/GramOperators.lean": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean": "c517c59573b1736cc713af6a6b12e3fd9ae658bbb10f598e7fa75e3ac408f289",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/FullPublicTypes.lean": "a7d04f5946b58e0db056edd9c50312de2a4269ff33a08835a75f4a77efe7ee63",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/workspace/PrivateConsumers.lean": "cdf03e633a15e00d9287c6564d24979d6269047f6da493a08885ad5bab7097bb"
+  },
+  "sparse_files_22_planned": {
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace": "f3f7b6a1bb0f14b287968fda5841f55eb34937510f80568ff29f5ba27dade2b5",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean": "e1f162a632ee6b71ee9d4297952e1911bee6d9d8f227fead3f22ebec7c1bb8ab",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash": "145a969424a5432d0aea075588a130b23447dd872883975ee943e1e6e0335d64",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean": "62d9ea74c57fcc12c9bb3fbf6aa9eff99ec449b6dee9c54434099545d6f6b337",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash": "6ba9c486681bb8b4d0b67c22fb8fa3a32d1502fbe181d7752179a6ee71b8c002",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c": "30f2acd105541e19a0ee91fe73a9c18c3915058606f03024e92e169a55cd97be",
+    "/tmp/third-batch09-5766e829245c-pi1-independent-01/tensor-lower/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash": "75545467255eb529414e56cc9a8c9682fbe2ceddd1b9ccde7a2b79dfe1733fb6",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace": "673b2dfd1c2ac63b2224a0368e5361608529faf81e1b8c863c5b2425d7aadb2e",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean": "58f4c78b15a5d34e65e3171f200781c36f89da4398b724c77a89f102979740ee",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash": "91e7ff44e12d121e87f83bf3057ce039d4be564e8e28a1f7911552dc8455bb16",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server": "6ca4575c0ea533265f81df8562b0ffe080f384e61868aaa2c77b20ac192c84c0",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash": "095b8459c903a10682bfd3fc9226f6d4796180189407d54cc9fe76b7d6ae4bdb",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private": "1bf61bb414643594b663e4f1168d1ea2a1f810731a6ac5b915081d573ff68580",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash": "05884a94abc1b7f0309be089a0cc80978a36b7efaa8c3657a0a54f4797593ef9",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean": "13171de70ba7a9c9c1e1c963ab122d523fd5ff7492a9b7a0d33edb3b29145203",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash": "eec7103270b0742caa7fda005dab53b779ee02c4291775a59d5f1a8d2d627550",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig": "79fc6a9fb08e39f8164bdfa2b90abaca43af8ffeb0b15e68a95d293473ff24e8",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash": "f75f0a5c828372874c66905b8e3e9cf2321fbe52adc4ae787bb00747d448fd97",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir": "3f05335b6e0ef9c67fcc272dca63048effe92812c7636670d57d67436fec368c",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash": "22a09726a524b2479a52f1ec7a166091f97ba3ed377faea0a6888c8eb82b5c4b",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c": "5f0eba22f393d09f1e473b40fa1582a456d176501dcadbc96b33e7d5404a2ce5",
+    "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash": "057811678932ba0721efb27f46102b76c0f0b9bfac76c4b19e49bdd419dbcfd2"
+  },
+  "remaining_actual_gates": [
+    "Restore and hash actual original source index and any other absent fixed inputs.",
+    "Materialize and fully verify 37 workspace and 7 sparse Tensor files, keeping 15 Positive files readonly.",
+    "Complete layout, final controller/policy joint review, actual environment/lock identity/resource checks.",
+    "Run exactly one explicitly authorized nonblocking original-lease attempt for seven independent PI1 stages; no queued or automatic retry.",
+    "Collect real executor terminal, original worker streams/types/axioms, cache origins and independent full-head review; ordinary default build also remains unpaid."
+  ],
+  "theorem1": "OPEN",
+  "acceptance_increment": 0
+}

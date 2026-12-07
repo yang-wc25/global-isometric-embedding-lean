@@ -1,0 +1,468 @@
+#!/usr/bin/python3
+"""Resource-accounted worker for one coordinator-approved, independently logged stage."""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import signal
+import shutil
+import stat
+import sys
+import time
+import uuid
+
+HOST_LOCK = Path('/workspace/shared/critical-lean-build.lock')
+HOST_ID = (65040, 934756)
+LEAN_SHA = 'bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38'
+SIGNALS = {signal.SIGTERM, signal.SIGINT}
+interrupted = None
+
+
+def receive(number, _):
+    global interrupted
+    interrupted = number
+
+
+def need(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def stamp():
+    return {'utc_ns': time.time_ns(), 'monotonic_ns': time.monotonic_ns()}
+
+
+def write_json(out, value):
+    out.write(json.dumps(value, ensure_ascii=False) + '\n')
+    out.flush()
+    os.fsync(out.fileno())
+
+
+def event(path, kind, **fields):
+    with path.open('a', encoding='utf-8') as out:
+        write_json(out, {**stamp(), 'event': kind, **fields})
+
+
+def sync_dir(path):
+    fd = os.open(path, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def state_write(stage, obj):
+    tmp = stage / ('.state-' + uuid.uuid4().hex)
+    with tmp.open('x', encoding='utf-8') as out:
+        write_json(out, obj)
+    os.replace(tmp, stage / 'admission.json')
+    sync_dir(stage)
+
+
+def latch(stage, reason):
+    try:
+        with (stage / 'STOP').open('x', encoding='utf-8') as out:
+            write_json(out, {**stamp(), 'worker': os.getpid(), 'reason': reason})
+    except FileExistsError:
+        pass
+    sync_dir(stage)
+
+
+def sha(path):
+    with path.open('rb') as inp:
+        return hashlib.file_digest(inp, 'sha256').hexdigest()
+
+
+def policy_for(stage):
+    path = Path(os.environ['TB09_POLICY'])
+    need(path.is_absolute(), 'relative policy path')
+    raw = path.read_bytes()
+    need(hashlib.sha256(raw).hexdigest() == os.environ['TB09_POLICY_SHA256'], 'policy digest')
+    p = json.loads(raw)
+    need(set(p) == {'version', 'mode', 'stage_id', 'stage_dir', 'worker_sha256',
+                    'lean_sha256', 'items', 'limits'}, 'policy fields')
+    need(type(p['version']) is int and p['version'] == 1 and p['mode'] in {'direct', 'lake'},
+         'policy version/mode')
+    need(isinstance(p['stage_id'], str) and p['stage_id'] and p['stage_dir'] == str(stage),
+         'policy stage')
+    need(p['worker_sha256'] == sha(Path(__file__)) and p['lean_sha256'] == LEAN_SHA, 'worker/Lean pin')
+    lim = p['limits']
+    keys = {'lean_memory_mib', 'rss_stop_mib', 'host_reserve_mib', 'start_available_mib',
+            'sample_ms', 'term_grace_ms', 'wall_seconds', 'address_space_mib'}
+    need(set(lim) == keys, 'policy limits')
+    for k, v in lim.items():
+        if k in {'wall_seconds', 'address_space_mib'} and v is None:
+            continue
+        need(type(v) is int and 0 < v < 2**43, 'invalid ' + k)
+    need(lim['rss_stop_mib'] > lim['lean_memory_mib'], 'RSS threshold order')
+    need(lim['start_available_mib'] >= lim['rss_stop_mib'] + lim['host_reserve_mib'], 'host budget')
+    need(isinstance(p['items'], dict) and p['items'], 'empty allowed item set')
+    for name, data in p['items'].items():
+        need(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', name) is not None, 'invalid item name')
+        need(set(data) == {'cwd', 'source', 'source_sha256', 'argv'}, 'item fields')
+        need(Path(data['cwd']).is_absolute() and Path(data['source']).is_absolute(), 'relative item path')
+        need(re.fullmatch(r'[0-9a-f]{64}', data['source_sha256']) is not None, 'item digest')
+        need(isinstance(data['argv'], list) and all(isinstance(a, str) for a in data['argv']), 'item argv')
+    return p
+
+
+def match_item(policy, args):
+    if policy['mode'] == 'direct':
+        # Restrict every switch spelling. This also rules out short option bundles,
+        # split -D forms, uncontrolled configuration files, -j and -M overrides.
+        for arg in args:
+            if arg.startswith('-'):
+                need(arg in {'-o', '-i', '-c', '--json'} or arg.startswith('--root=')
+                     or re.fullmatch(r'-D(?:warningAsError|pp\.[A-Za-z0-9_.]+)=[^\s]+', arg),
+                     'unmanaged direct option ' + arg)
+    else:
+        need(len(args) == 10 and args[1::2] == ['-o', '-i', '-c', '--setup', '--json']
+             and not any(s.startswith('-') for s in args[::2]), 'unmanaged Lake argv')
+    matches = [(k, d) for k, d in policy['items'].items()
+               if os.getcwd() == d['cwd'] and args == d['argv']]
+    need(len(matches) == 1, 'unlisted or ambiguous command')
+    key, data = matches[0]
+    src = Path(data['source'])
+    sources = [os.path.abspath(a) for a in args if not a.startswith('-') and a.endswith('.lean')]
+    need(sources == [str(src)] and sha(src) == data['source_sha256'], 'actual source identity')
+    if policy['mode'] == 'lake':
+        setup = json.loads(Path(args[8]).read_bytes())
+        need(setup['name'] == key, 'setup module identity')
+        need(not any(k in {'max_memory', 'numThreads'} for k in setup.get('options', {})),
+             'setup alters managed resources')
+    return key, data
+
+
+def verify_runtime():
+    fd = int(os.environ['TB09_LAKE_LEASE_FD'])
+    s = os.fstat(fd)
+    need((s.st_dev, s.st_ino) == HOST_ID and stat.S_ISREG(s.st_mode), 'inherited lease identity')
+    need(int(os.environ['TB09_LAKE_LEASE_INODE']) == HOST_ID[1], 'lease inode')
+    other = os.open(HOST_LOCK, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        s = os.fstat(other)
+        need((s.st_dev, s.st_ino) == HOST_ID, 'host lock replaced')
+        try:
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            pass
+        else:
+            raise ValueError('fresh descriptor found no parent lease')
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    finally:
+        os.close(other)
+    lean = Path(os.environ['TB09_LEAN_DIST']) / 'bin' / 'lean'
+    need(lean.is_absolute() and sha(lean) == LEAN_SHA, 'real Lean digest')
+    need(len(os.sched_getaffinity(0)) == 1 and os.environ.get('LEAN_NUM_THREADS') == '1', 'CPU guard')
+    need(os.getsid(0) == int(os.environ['TB09_STAGE_SID']), 'stage SID')
+    return lean, fd
+
+
+def fields(path):
+    return dict((k, v.strip()) for row in path.read_text().splitlines()
+                for k, sep, v in [row.partition(':')] if sep)
+
+
+def kib(data, key):
+    m = re.fullmatch(r'(\d+) kB', data.get(key, ''))
+    need(m is not None, 'unavailable ' + key)
+    return int(m.group(1))
+
+
+def host():
+    data = fields(Path('/proc/meminfo'))
+    obs = {k: kib(data, k) for k in ('MemAvailable', 'Shmem', 'SwapFree', 'SwapTotal')}
+    try:
+        obs['cgroup_membership'] = Path('/proc/self/cgroup').read_text().strip()
+    except OSError as exc:
+        obs['cgroup_membership'] = {'unavailable_errno': exc.errno}
+    cg = {}
+    for k in ('memory.max', 'memory.high', 'memory.current', 'memory.events'):
+        try:
+            cg[k] = (Path('/sys/fs/cgroup') / k).read_text().strip()
+        except OSError as e:
+            cg[k] = {'unavailable_errno': e.errno}
+    obs['visible_cgroup_root'] = cg
+    return obs
+
+
+def identity(pid):
+    raw = Path(f'/proc/{pid}/stat').read_text()
+    v = raw[raw.rindex(')') + 2:].split()
+    return {'pid': pid, 'state': v[0], 'ppid': int(v[1]), 'pgid': int(v[2]),
+            'sid': int(v[3]), 'start_ticks': int(v[19])}
+
+
+def group_has_others(owner):
+    for node in Path('/proc').iterdir():
+        if node.name.isdigit() and int(node.name) != owner['pid']:
+            try:
+                ident = identity(int(node.name))
+            except (FileNotFoundError, ProcessLookupError):
+                continue
+            if ident['pgid'] == owner['pid'] and ident['sid'] == owner['sid'] and ident['state'] not in {'Z', 'X'}:
+                return True
+    return False
+
+
+def signal_record(journal, kind, **data):
+    # Loss of evidence must not strand an already admitted live child during cleanup.
+    try:
+        event(journal, kind, **data)
+    except OSError as e:
+        try:
+            os.write(2, ('worker signal journal failure: ' + kind + ' ' + repr(e) + '\n').encode())
+        except OSError:
+            pass
+
+
+def group_signal(journal, owner, number, reason):
+    # The leader is not reaped until the final group signal, pinning its numeric PID.
+    now = identity(owner['pid'])
+    need(now['pgid'] == owner['pid'] and now['sid'] == owner['sid']
+         and now['start_ticks'] == owner['start_ticks'], 'owned group identity changed')
+    record = {'child': now, 'signal_number': int(number), 'reason': reason}
+    signal_record(journal, 'signal_intent', **record)
+    try:
+        os.killpg(owner['pid'], number)
+    except OSError as e:
+        signal_record(journal, 'signal_result', **record, sent=False, errno=e.errno)
+        if not isinstance(e, ProcessLookupError):
+            raise
+    else:
+        signal_record(journal, 'signal_result', **record, sent=True, errno=None)
+
+
+def preserve_output(path, destination):
+    marker = b'excessive memory consumption detected at'
+    tail = b''
+    matched = False
+    size = 0
+    hasher = hashlib.sha256()
+    with path.open('r+b') as source:
+        os.fsync(source.fileno())
+        while chunk := source.read(65536):
+            size += len(chunk)
+            hasher.update(chunk)
+            matched = matched or marker in tail + chunk
+            tail = chunk[-(len(marker) - 1):]
+    return {'path': str(path), 'bytes': size, 'sha256': hasher.hexdigest(),
+            'contains_lean_memory_exception_text': matched, 'stream': destination}
+
+
+def terminal(pid):
+    return os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+
+def monitored(stage, journal, state, command, lease, limits, gate):
+    avail = host()
+    original_as = resource.getrlimit(resource.RLIMIT_AS)
+    cap = limits['address_space_mib']
+    if cap is not None:
+        cap = min([cap * 1024**2] + [v for v in original_as if v != resource.RLIM_INFINITY])
+    event(journal, 'preflight', host_kib=avail, argv=command, limits=limits,
+          affinity=sorted(os.sched_getaffinity(0)), lean_num_threads=os.environ['LEAN_NUM_THREADS'],
+          original_as_limits=original_as, requested_effective_as_bytes=cap)
+    need(avail['MemAvailable'] >= limits['start_available_mib'] * 1024, 'initial host reserve')
+    need(not (stage / 'STOP').exists() and interrupted is None, 'stopped before fork')
+
+    # The child cannot exec before the parent has registered its group and start ticks.
+    stdout_path, stderr_path = journal.with_suffix('.stdout'), journal.with_suffix('.stderr')
+    for target in (stdout_path, stderr_path):
+        with target.open('xb'):
+            pass
+    sync_dir(stage)
+    launch_r, launch_w = os.pipe2(os.O_CLOEXEC)
+    error_r, error_w = os.pipe2(os.O_CLOEXEC)
+    prior = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)
+    try:
+        pid = os.fork()
+    except BaseException:
+        signal.pthread_sigmask(signal.SIG_SETMASK, prior)
+        for fd in (launch_r, launch_w, error_r, error_w):
+            os.close(fd)
+        raise
+    if pid == 0:
+        try:
+            os.close(gate)
+            os.close(launch_w)
+            os.close(error_r)
+            os.setpgid(0, 0)
+            if os.read(launch_r, 1) != b'G':
+                os._exit(125)
+            os.close(launch_r)
+            for target, number in ((stdout_path, 1), (stderr_path, 2)):
+                out = os.open(target, os.O_WRONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+                os.dup2(out, number)
+                if out != number:
+                    os.close(out)
+            for sig in SIGNALS | {signal.SIGPIPE, signal.SIGXFSZ}:
+                signal.signal(sig, signal.SIG_DFL)
+            signal.pthread_sigmask(signal.SIG_SETMASK, prior - SIGNALS)
+            os.set_inheritable(lease, True)
+            if cap is not None:
+                resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
+                need(resource.getrlimit(resource.RLIMIT_AS) == (cap, cap), 'child address-space cap')
+            os.execv(command[0], command)
+        except BaseException as e:
+            try:
+                os.write(error_w, repr(e).encode()[:2048])
+            finally:
+                os._exit(126)
+
+    os.close(launch_r)
+    os.close(error_w)
+    owner = None
+    reason = None
+    sent_term = None
+    sent_kill = False
+    try:
+        os.setpgid(pid, pid)
+        owner = identity(pid)
+        need(owner['ppid'] == os.getpid() and owner['pgid'] == pid and owner['sid'] == os.getsid(0),
+             'child birth identity')
+        state_write(stage, {**state, 'child': owner})
+        event(journal, 'child_registered', child=owner, effective_argv=command,
+              stdout_path=str(stdout_path), stderr_path=str(stderr_path))
+        signal.pthread_sigmask(signal.SIG_SETMASK, prior)
+        need(not (stage / 'STOP').exists() and interrupted is None, 'stopped at launch barrier')
+        began = time.monotonic()
+        os.write(launch_w, b'G')
+        os.close(launch_w)
+        launch_w = -1
+        while True:
+            if terminal(pid):
+                if not group_has_others(owner):
+                    break
+                reason = reason or 'live descendants after direct child exit'
+            else:
+                vals = fields(Path(f'/proc/{pid}/status'))
+                if 'VmRSS' not in vals and terminal(pid):
+                    continue
+                rss = {k: kib(vals, k) for k in ('VmRSS', 'VmHWM', 'VmSize', 'VmPeak')}
+                avail = host()
+                event(journal, 'sample', pid=pid, child_kib=rss, threads=vals.get('Threads'),
+                      cpus=vals.get('Cpus_allowed_list'), host_kib=avail)
+                if rss['VmRSS'] >= limits['rss_stop_mib'] * 1024:
+                    reason = reason or 'observed child RSS ceiling'
+                if avail['MemAvailable'] < limits['host_reserve_mib'] * 1024:
+                    reason = reason or 'observed running host reserve'
+                if limits['wall_seconds'] is not None and time.monotonic() - began >= limits['wall_seconds']:
+                    reason = reason or 'per-child wall policy'
+            if interrupted is not None or (stage / 'STOP').exists():
+                reason = reason or 'worker signal/controller stop'
+            if reason and sent_term is None:
+                latch(stage, reason)
+                group_signal(journal, owner, signal.SIGTERM, reason)
+                sent_term = time.monotonic()
+            elif sent_term is not None and not sent_kill and time.monotonic() - sent_term >= limits['term_grace_ms'] / 1000:
+                group_signal(journal, owner, signal.SIGKILL, reason)
+                sent_kill = True
+            time.sleep(limits['sample_ms'] / 1000)
+    except BaseException as e:
+        reason = reason or repr(e)
+        try:
+            latch(stage, reason)
+            event(journal, 'emergency_cleanup', child=owner, reason=reason)
+        finally:
+            # If registration failed, closing the launch gate forces pre-exec exit.
+            if launch_w != -1:
+                os.close(launch_w)
+                launch_w = -1
+            if owner and owner['pgid'] == pid and owner['sid'] == os.getsid(0):
+                group_signal(journal, owner, signal.SIGTERM, 'cleanup: ' + reason)
+                until = time.monotonic() + limits['term_grace_ms'] / 1000
+                while (not terminal(pid) or group_has_others(owner)) and time.monotonic() < until:
+                    time.sleep(0.05)
+                if not terminal(pid) or group_has_others(owner):
+                    group_signal(journal, owner, signal.SIGKILL, 'cleanup: ' + reason)
+                while not terminal(pid) or group_has_others(owner):
+                    time.sleep(0.1)
+    finally:
+        if launch_w != -1:
+            os.close(launch_w)
+        signal.pthread_sigmask(signal.SIG_SETMASK, prior)
+        got, status, usage = os.wait4(pid, 0)
+        need(got == pid, 'incorrect wait4 child')
+        try:
+            exec_error = os.read(error_r, 2048).decode(errors='replace')
+        finally:
+            os.close(error_r)
+        rc = os.waitstatus_to_exitcode(status)
+        usage = {k: getattr(usage, k) for k in ('ru_maxrss', 'ru_utime', 'ru_stime', 'ru_majflt', 'ru_minflt')}
+        event(journal, 'reaped', pid=pid, raw_status=status, returncode=rc,
+              signal=os.WTERMSIG(status) if os.WIFSIGNALED(status) else None,
+              rusage=usage, maxrss_unit='KiB', exec_error=exec_error or None, reason=reason)
+        outputs = [preserve_output(stdout_path, 'stdout'), preserve_output(stderr_path, 'stderr')]
+        event(journal, 'output_evidence', files=outputs)
+        # The original bytes survive Lake cancellation. Replay each channel to Lake
+        # or the direct-query harness without interpreting or reformatting its output.
+        for target, output in ((stdout_path, sys.stdout.buffer), (stderr_path, sys.stderr.buffer)):
+            with target.open('rb') as source:
+                shutil.copyfileobj(source, output, 65536)
+                output.flush()
+    need(not reason and not exec_error and rc == 0, f'child exit {rc}, exec={exec_error!r}, reason={reason!r}')
+
+
+def main():
+    # An inherited explicit SIG_IGN for SIGCHLD could auto-reap the child before wait4.
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+    for sig in SIGNALS:
+        signal.signal(sig, receive)
+    stage = Path(os.environ['TB09_STAGE_DIR'])
+    need(stage.is_absolute() and stage.resolve(strict=True) == stage, 'stage directory path')
+    st = stage.stat()
+    need(st.st_uid == os.geteuid() and stat.S_IMODE(st.st_mode) == 0o700, 'stage ownership/mode')
+    gate = os.open(stage / 'worker.lock', os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        journal = stage / ('worker-' + uuid.uuid4().hex + '.jsonl')
+        try:
+            args = sys.argv[1:]
+            event(journal, 'request', cwd=os.getcwd(), argv=args, pid=os.getpid())
+            policy = policy_for(stage)
+            ledger = json.loads((stage / 'admission.json').read_bytes())
+            need(ledger.get('stage_id') == policy['stage_id'], 'admission stage identity')
+            need(ledger.get('phase') == 'READY', 'prior phase ' + str(ledger.get('phase')))
+            need(not (stage / 'STOP').exists() and interrupted is None, 'stage already stopped')
+            successes = ledger.get('successful')
+            need(isinstance(successes, list) and len(successes) == len(set(successes))
+                 and set(successes) <= set(policy['items']), 'invalid successful item set')
+            item, data = match_item(policy, args)
+            need(item not in successes, 'repeated item ' + item)
+            lean, lease = verify_runtime()
+            active = {'stage_id': policy['stage_id'], 'phase': 'ACTIVE', 'successful': successes,
+                      'item': item, 'worker_pid': os.getpid(), 'journal': journal.name}
+            state_write(stage, active)
+            command = [str(lean), '-j1', '-M' + str(policy['limits']['lean_memory_mib']), *args]
+            monitored(stage, journal, active, command, lease, policy['limits'], gate)
+            need(not (stage / 'STOP').exists() and interrupted is None, 'late stop')
+            event(journal, 'succeeded', item=item, source_sha256=data['source_sha256'])
+            state_write(stage, {'stage_id': policy['stage_id'], 'phase': 'READY',
+                                'successful': [*successes, item]})
+            # STOP is a permanent, separate latch. Only the worker writes this
+            # ledger under the gate. The controller also checks STOP after exit.
+            need(not (stage / 'STOP').exists() and interrupted is None, 'stop after ledger commit')
+            return 0
+        except BaseException as e:
+            latch(stage, repr(e))
+            event(journal, 'stage_closed', reason=repr(e))
+            # Retain the ACTIVE record's child identity if this is a later queued
+            # wrapper discovering an interrupted predecessor.
+            try:
+                last = json.loads((stage / 'admission.json').read_bytes())
+            except (ValueError, OSError):
+                last = None
+            if isinstance(last, dict) and last.get('phase') != 'STOP':
+                state_write(stage, {**last, 'phase': 'STOP', 'prior_phase': last.get('phase'),
+                                    'stop_reason': repr(e)})
+            print('independent Lean admission stopped:', str(e), file=sys.stderr)
+            return 75
+    finally:
+        os.close(gate)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

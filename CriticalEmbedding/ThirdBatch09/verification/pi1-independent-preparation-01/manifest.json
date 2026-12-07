@@ -1,0 +1,147 @@
+{
+  "schema": "TB09-independent-PI1-preparation-packet-01",
+  "status": "SOURCE_AND_PREPARATION_ONLY_NO_NATIVE_ACCEPTANCE",
+  "entries": [
+    {
+      "path": "runtime-input-contract.json",
+      "bytes": 112092,
+      "sha256": "262294e3ea0de4a3c436032829d0a917bf83ddf3b8bfb359840dc926b1bb54d8",
+      "git_blob": "ebbefa3ae3b8a8c1be776bbad6f29d4a97f24982"
+    },
+    {
+      "path": "isolated-source-artifact-plan.json",
+      "bytes": 543050,
+      "sha256": "db039641bb128e78c3907653179eff6e623a56fa527da58500bf2bea4e8e4569",
+      "git_blob": "58aedf52d5f65e8d92e38f023ffe4ee90ff03a76"
+    },
+    {
+      "path": "missing-host-source-supplement.json",
+      "bytes": 170910,
+      "sha256": "5708affc713dc2e22374ad341651e6414a10c67e8671646978dfe19636dd72e8",
+      "git_blob": "6e20cb73fc51e6ab84506ce83e71820a6b238ac7"
+    },
+    {
+      "path": "lean-worker.py.txt",
+      "bytes": 20750,
+      "sha256": "030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de",
+      "git_blob": "15faedd17e5deca9bb5edb4dbad224d7662644d6"
+    },
+    {
+      "path": "worker-contract.md",
+      "bytes": 5476,
+      "sha256": "f39166331908474c6fb1b659ff0067f38ef00dec7dbb3fd295c29fb980b4e283",
+      "git_blob": "34dee46ff15a09abfb83c32411f3783c64f697b9"
+    },
+    {
+      "path": "controller-v2.py.txt",
+      "bytes": 29655,
+      "sha256": "bb36a712d8d54509dd401b6d88926fe080f612f928b74524d65719936da93702",
+      "git_blob": "710bbff465d565a517f8bc2fc8c39c702b56b47b"
+    },
+    {
+      "path": "controller-v3.py.txt",
+      "bytes": 31436,
+      "sha256": "026e9c5628db74f05093de53dbbcf0e1b1be5562a03f4faf637973e6b466dc24",
+      "git_blob": "45fb5b7b483aa719a7a186d078980cfe42459f68"
+    },
+    {
+      "path": "controller-v3-changes.json",
+      "bytes": 4259,
+      "sha256": "cda7058f1fa66ac091cc03d7e23c2d180806a1d691cb4a12b17b3f4540784650",
+      "git_blob": "184e1c40b23d46709ae40ca07d757ffd5998f2b3"
+    },
+    {
+      "path": "materialize-inputs-v1.py.txt",
+      "bytes": 12376,
+      "sha256": "53d9cd7917d2f73ab71236466e383e0f49588181a6a51c2270748e793636f356",
+      "git_blob": "6155dc6d249915dafb6f37236a5c055ab8e532a8"
+    },
+    {
+      "path": "materialize-inputs-v2.py.txt",
+      "bytes": 12378,
+      "sha256": "b26a02731fbfbbbaf72bfaaef83c1ae513e9e711af8286a02c314b0985fe14fb",
+      "git_blob": "3ec3f15742de5f8c12e79ea6ce1c25d75e7897c5"
+    },
+    {
+      "path": "materialize-inputs-v3.py.txt",
+      "bytes": 12697,
+      "sha256": "56891f644a1b16c3d991b13b74c29f9429ae460c9d27f8cba387c98d84dff9d0",
+      "git_blob": "977ee15f3c9a2a90620f1c4a6e9e7ce2a23e279f"
+    },
+    {
+      "path": "materialize-inputs-v3-changes.json",
+      "bytes": 1183,
+      "sha256": "8c9ac4b5c17f2eb19d2f5c8d4b64138bc0a36820bfda2349d998b94b89706e44",
+      "git_blob": "56d95067d64d95a56f4b140a87e7c2ad25cb73fe"
+    },
+    {
+      "path": "query-verifier-v1.py.txt",
+      "bytes": 6811,
+      "sha256": "80d51173cd802cf871f1e64e3aa8485bffc46d10e086921ec9386854c76bb5cd",
+      "git_blob": "b6246bfb41ac2f999cd460c431eef5947468423c"
+    },
+    {
+      "path": "query-verifier-v2.py.txt",
+      "bytes": 6806,
+      "sha256": "54af53860208c1707df74b715f057e5174c0a930a356f9db9f8a2b429ffafcf9",
+      "git_blob": "69c2df360739734113e009ebe4d3cb5f9776f5bc"
+    },
+    {
+      "path": "original-query-specs.py.txt",
+      "bytes": 5420,
+      "sha256": "a5daabe86d8565d54ce21ecb0718b64be2c7338331ebd83111edb6ceec16e955",
+      "git_blob": "814a227d223f9e36e040504a9734aa3cd568cf99"
+    },
+    {
+      "path": "worker-policy-drafts.json",
+      "bytes": 54732,
+      "sha256": "686e34d414eefd423bbd8fe5e7c78943dfc0f6bf2422ff0978cea8f460b6cc2e",
+      "git_blob": "8bea0ca4f485d9d58b557820e37042e23eb016f7"
+    },
+    {
+      "path": "source-index-recovery.md",
+      "bytes": 2857,
+      "sha256": "41ef74b6bf3de4dd64a1cf58160b1bb0eaa184daaddd53c797f636928de8c86f",
+      "git_blob": "d25a706577c79ef898c6f26af44cc81009a90d87"
+    },
+    {
+      "path": "materializer-static-review.md",
+      "bytes": 2130,
+      "sha256": "a4bcb1346ec376900ec881d52a6d9ebefa0a3677fbd34edfe10d775aae9db386",
+      "git_blob": "37b864aee05794aa146e50f0237ef33e749c3066"
+    },
+    {
+      "path": "import-query-cache-review.md",
+      "bytes": 5669,
+      "sha256": "809a4a173ea008928bbb64dbc936db56857ca05645df14e71787cb74f556982c",
+      "git_blob": "8e6e2997c6e3bdfbf446000d9574b511b3bb180f"
+    },
+    {
+      "path": "preserved-reviews-and-readbacks.json",
+      "bytes": 19324,
+      "sha256": "34f3da39725373ce3ad0657135e43a298d7a72b9a122d4c66df7e469338979e8",
+      "git_blob": "bcb2124732e7c18d61456ac74734be600592b9a9"
+    },
+    {
+      "path": "offline-preparation-state.json",
+      "bytes": 18725,
+      "sha256": "d61814bef4393612c771b93b2e215b1ecf5a15fb940255d088945d4440d92116",
+      "git_blob": "0f6920cd2289576f74ee98b5b6c36ebf876032a3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4333,
+      "sha256": "fa4a39e038928614d143ab0dd32fa4c67c5ce119c43f1d69116a4d7549a6a7e4",
+      "git_blob": "ce0aef53b33993de3ab21dd6d9791f838b2755c4"
+    }
+  ],
+  "files_excluding_manifest": 22,
+  "bytes_excluding_manifest": 1083069,
+  "not_included": [
+    "3758-row complete source index gzip or decompressed text",
+    "layout.py",
+    "final execution-plan.json",
+    "any new native or materialization receipt"
+  ],
+  "original_review_results_remain_historical": true
+}
