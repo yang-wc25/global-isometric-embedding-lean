@@ -258,7 +258,13 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
       _ = (EuclideanSpace.single i (1 : ℝ) : E q) i • row i := by
         apply Finset.sum_eq_single i
         · intro k _ hki
-          simp only [EuclideanSpace.single, PiLp.single_eq_of_ne 2 hki, zero_smul]
+          simp only [EuclideanSpace.single, PiLp.single_eq_of_ne 2 hki]
+          apply ContinuousLinearMap.ext
+          intro v
+          apply ContinuousLinearMap.ext
+          intro w
+          change (0 : ℝ) * (row k v w) = 0
+          exact zero_mul _
         · simp
       _ = _ := by simp only [EuclideanSpace.single, PiLp.single_eq_same, one_smul]
   have hpair (a b : Fin n) :
@@ -299,6 +305,54 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
   change B y (j.symm (j v)) = A.adjoint (actualStressMatrixReading j (j.symm (j v))) at h
   simpa only [j.symm_apply_apply, ContinuousLinearMap.comp_apply, A, U] using h
 
+private theorem finite_linear_rows_jet_bound
+    {X₀ Y₀ Z₀ : Type*} [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
+    [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
+    [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
+    {q r : ℕ} {b K : ℝ} {Ω : Set X₀} (hΩ : IsOpen Ω) (hb : 0 ≤ b)
+    (B : X₀ → Z₀) (T : Fin q → Y₀ →L[ℝ] Z₀) (row : Fin q → X₀ → Y₀)
+    (R : Fin q → ℝ) (hsum : Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω)
+    (hT : ∀ i, ‖T i‖ ≤ K) (hrow : ∀ i, ContDiffOn ℝ r (row i) Ω)
+    (hR : ∀ i, ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖ ≤ R i) :
+    ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
+  classical
+  let g (i : Fin q) (x : X₀) := T i (row i x)
+  have hg (i : Fin q) : ContDiffOn ℝ r (g i) Ω :=
+    (T i).contDiff.comp_contDiffOn (hrow i)
+  have hsumreg : ContDiffOn ℝ r (fun x => ∑ i, g i x) Ω := by
+    apply ContDiffOn.sum
+    intro i _
+    exact hg i
+  refine ⟨hsumreg.congr hsum, ?_⟩
+  intro y hy
+  have heq : iteratedFDeriv ℝ r B y = iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y :=
+    ((hsum.eventuallyEq_of_mem (hΩ.mem_nhds hy)).iteratedFDeriv ℝ r).eq_of_nhds
+  have htriangle : ‖iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y‖ ≤
+      ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ := by
+    have hs := NewBatch08.weighted_finset_sum_jet_le Finset.univ hΩ.uniqueDiffOn hy g
+      (fun i _ => hg i y hy) (δ := 1) zero_le_one
+      (fun i => ‖iteratedFDerivWithin ℝ r (g i) Ω y‖)
+      (fun i _ => by simp only [one_pow, one_mul, le_refl])
+    simpa only [one_pow, one_mul, iteratedFDerivWithin_of_isOpen _ hΩ hy] using hs
+  have hweight : 0 ≤ b^(r-1) := pow_nonneg hb _
+  have hi (i : Fin q) : b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ ≤ K * R i := by
+    have hd := (T i).norm_iteratedFDeriv_comp_left
+      ((hrow i).contDiffAt (hΩ.mem_nhds hy)) (n := r) le_rfl
+    have hRi : 0 ≤ R i := (mul_nonneg hweight (norm_nonneg _)).trans (hR i y hy)
+    calc
+      _ ≤ b^(r-1) * (‖T i‖ * ‖iteratedFDeriv ℝ r (row i) y‖) :=
+        mul_le_mul_of_nonneg_left hd hweight
+      _ = ‖T i‖ * (b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖) := by ring
+      _ ≤ ‖T i‖ * R i := mul_le_mul_of_nonneg_left (hR i y hy) (norm_nonneg _)
+      _ ≤ K * R i := mul_le_mul_of_nonneg_right (hT i) hRi
+  rw [heq]
+  calc
+    _ ≤ b^(r-1) * ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ :=
+      mul_le_mul_of_nonneg_left htriangle hweight
+    _ = ∑ i, b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ := Finset.mul_sum ..
+    _ ≤ ∑ i, K * R i := Finset.sum_le_sum fun i _ => hi i
+    _ = K * ∑ i, R i := (Finset.mul_sum ..).symm
+
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :
@@ -328,29 +382,15 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   letI : SeminormedAddCommGroup Form :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
-  letI : SeminormedAddCommGroup (Form →L[ℝ] Entries) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := Entries)
   let Jj := actualStressMatrixReading j
-  let K := 1 + ‖Jj‖ * ‖bilinearEntries n‖
+  let K := 1 + ‖Jj‖ * Real.sqrt (n : ℝ)
   have hK : 0 < K := add_pos_of_pos_of_nonneg zero_lt_one
-    (mul_nonneg Jj.opNorm_nonneg (bilinearEntries n).opNorm_nonneg)
+    (mul_nonneg (norm_nonneg Jj) (Real.sqrt_nonneg _))
   refine ⟨K, hK, ?_⟩
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
   letI : SeminormedAddCommGroup (E q →L[ℝ] Entries) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := E q) (F := Entries)
-  letI : SeminormedAddCommGroup (StrongDual ℝ (E q)) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := E q) (F := ℝ)
-  letI : SeminormedAddCommGroup (Entries →L[ℝ] E q →L[ℝ] Entries) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := Entries) (F := E q →L[ℝ] Entries)
-  letI : SeminormedAddCommGroup
-      (StrongDual ℝ (E q) →L[ℝ] Entries →L[ℝ] E q →L[ℝ] Entries) :=
-    ContinuousLinearMap.toSeminormedAddCommGroup
-      (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ (E q))
-      (F := Entries →L[ℝ] E q →L[ℝ] Entries)
   letI : SeminormedAddCommGroup (Form →L[ℝ] E q →L[ℝ] Entries) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := Form) (F := E q →L[ℝ] Entries)
@@ -376,30 +416,24 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   let coord : Fin q → E q →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin q => ℝ)
   let ins (i : Fin q) := ContinuousLinearMap.smulRightL ℝ (E q) Entries (coord i)
   let L (i : Fin q) := (ins i).comp (bilinearEntries n)
-  have hcoord (i : Fin q) : ‖coord i‖ ≤ 1 := by
-    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  have hL (i : Fin q) : ‖L i‖ ≤ Real.sqrt (n : ℝ) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+    intro W
+    apply ContinuousLinearMap.opNorm_le_bound _
+      (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg W))
     intro v
-    simpa only [one_mul, coord, PiLp.proj_apply] using PiLp.norm_apply_le v i
-  have hins (i : Fin q) : ‖ins i‖ ≤ 1 := by
-    calc
-      _ ≤ ‖ContinuousLinearMap.smulRightL ℝ (E q) Entries‖ * ‖coord i‖ :=
-        (ContinuousLinearMap.smulRightL ℝ (E q) Entries).le_opNorm (coord i)
-      _ ≤ 1 * 1 := mul_le_mul ContinuousLinearMap.norm_smulRightL_le (hcoord i)
-        (coord i).opNorm_nonneg zero_le_one
-      _ = 1 := one_mul _
-  have hL (i : Fin q) : ‖L i‖ ≤ ‖bilinearEntries n‖ := by
-    calc
-      _ ≤ ‖ins i‖ * ‖bilinearEntries n‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ 1 * ‖bilinearEntries n‖ := mul_le_mul_of_nonneg_right (hins i) (norm_nonneg _)
-      _ = _ := one_mul _
+    change ‖(v i) • (bilinearEntries n W)‖ ≤ (Real.sqrt (n : ℝ) * ‖W‖) * ‖v‖
+    rw [norm_smul]
+    exact (mul_le_mul (PiLp.norm_apply_le v i) (norm_bilinearEntries_le n W)
+      (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _)
   let T (i : Fin q) : Form →L[ℝ] (S →L[ℝ] E q) := P.comp (L i)
   let g (i : Fin q) (x : E n) := T i (row i x)
   have hT (i : Fin q) : ‖T i‖ ≤ K := by
     calc
       _ ≤ ‖P‖ * ‖L i‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖Jj‖ * ‖bilinearEntries n‖ :=
+      _ ≤ ‖Jj‖ * Real.sqrt (n : ℝ) :=
         mul_le_mul hP (hL i) (norm_nonneg _) (norm_nonneg _)
-      _ ≤ _ := by dsimp only [K]; linarith
+      _ ≤ _ := by dsimp only [K]; exact le_add_of_nonneg_left zero_le_one
   have hentry (x : E n) : normalRowEntryMap μ F U x = ∑ i, L i (row i x) := by
     apply ContinuousLinearMap.ext
     intro e
@@ -416,41 +450,6 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
       _ = ∑ i, g i y := by
         change P (∑ i, L i (row i y)) = ∑ i, P (L i (row i y))
         rw [map_sum]
-  have hg (i : Fin q) : ContDiffOn ℝ r (g i) Ω :=
-    (T i).contDiff.comp_contDiffOn (hrow i)
-  have hsumreg : ContDiffOn ℝ r (fun x => ∑ i, g i x) Ω := by
-    apply ContDiffOn.sum
-    intro i _
-    exact hg i
-  refine ⟨hsumreg.congr hsum, ?_⟩
-  intro y hy
-  have heq : iteratedFDeriv ℝ r B y = iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y := by
-    simpa only [iteratedFDerivWithin_of_isOpen _ hΩ hy] using
-      (iteratedFDerivWithin_congr (𝕜 := ℝ) hsum hy r)
-  have htriangle : ‖iteratedFDeriv ℝ r (fun x => ∑ i, g i x) y‖ ≤
-      ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ := by
-    have hs := NewBatch08.weighted_finset_sum_jet_le Finset.univ hΩ.uniqueDiffOn hy g
-      (fun i _ => hg i y hy) (δ := 1) zero_le_one
-      (fun i => ‖iteratedFDerivWithin ℝ r (g i) Ω y‖)
-      (fun i _ => by simp only [one_pow, one_mul, le_refl])
-    simpa only [one_pow, one_mul, iteratedFDerivWithin_of_isOpen _ hΩ hy] using hs
-  have hweight : 0 ≤ b^(r-1) := pow_nonneg hb _
-  have hi (i : Fin q) : b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ ≤ K * R i := by
-    have hd := (T i).norm_iteratedFDeriv_comp_left
-      ((hrow i).contDiffAt (hΩ.mem_nhds hy)) (n := r) le_rfl
-    have hRi : 0 ≤ R i := (mul_nonneg hweight (norm_nonneg _)).trans (hR i y hy)
-    calc
-      _ ≤ b^(r-1) * (‖T i‖ * ‖iteratedFDeriv ℝ r (row i) y‖) :=
-        mul_le_mul_of_nonneg_left hd hweight
-      _ = ‖T i‖ * (b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖) := by ring
-      _ ≤ ‖T i‖ * R i := mul_le_mul_of_nonneg_left (hR i y hy) (norm_nonneg _)
-      _ ≤ K * R i := mul_le_mul_of_nonneg_right (hT i) hRi
-  rw [heq]
-  calc
-    _ ≤ b^(r-1) * ∑ i, ‖iteratedFDeriv ℝ r (g i) y‖ :=
-      mul_le_mul_of_nonneg_left htriangle hweight
-    _ = ∑ i, b^(r-1) * ‖iteratedFDeriv ℝ r (g i) y‖ := Finset.mul_sum ..
-    _ ≤ ∑ i, K * R i := Finset.sum_le_sum fun i _ => hi i
-    _ = K * ∑ i, R i := (Finset.mul_sum ..).symm
+  exact finite_linear_rows_jet_bound (r := r) (K := K) hΩ hb B T row R hsum hT hrow hR
 
 end CriticalEmbedding.ThirdBatch09
