@@ -57,7 +57,10 @@ theorem atlasDirection_ext {F : Type*} [AddCommMonoid F] [Module ℝ F]
   apply (b.map T.symm.toLinearEquiv).ext
   intro i
   have hu : A.bump c x = 1 := hp.eq_of_nhds
-  simpa [atlasDirectionVector,hx,hu,T] using h (c,i)
+  change L (T.symm (b i)) = 0
+  have he : atlasDirectionVector A b x (c,i) = T.symm (b i) := by
+    simp only [atlasDirectionVector,dif_pos hx,hu,one_smul,T]
+  simpa only [he] using h (c,i)
 
 theorem atlasDirection_pair_ext (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (x : M)
     (B : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
@@ -72,11 +75,8 @@ theorem atlasScalarFirst_intrinsic (A : FiniteJetAtlas I M) (b : Module.Basis (F
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ,ℝ) ∞ f) (x : M) (s : AtlasDirection A n) :
     atlasScalarFirst A b f x s = mvfderiv I f x (atlasDirectionVector A b x s) := by
   by_cases hx : x ∈ (extChartAt I (s.1 : M)).source
-  · let T := (chart_tangent_equiv hx).choose
-    have hT := (chart_tangent_equiv hx).choose_spec
-    simp only [atlasDirectionVector,dif_pos hx,map_smul,smul_eq_mul,atlasScalarFirst]
-    rw [mvfderiv_eq_chart_first hx (hf.mdifferentiableAt (by simp)),← hT]
-    simp
+  · simp only [atlasDirectionVector,dif_pos hx,map_smul,smul_eq_mul,atlasScalarFirst]
+    exact congrArg (fun r : ℝ => A.bump s.1 x * r) (materialChartBasis_first b hx f hf s.2).symm
   · have hz : A.bump s.1 x = 0 := by
       by_contra h
       exact hx ((A.bump s.1).tsupport_subset_extChartAt_source (subset_tsupport _ h))
@@ -90,7 +90,8 @@ theorem atlasScalarFirst_contMDiff (A : FiniteJetAtlas I M) (b : Module.Basis (F
   have hd : ContDiffOn ℝ ∞ (fun y => fderiv ℝ (f ∘ e.symm) y) e.target :=
     hg.fderiv_of_isOpen (isOpen_extChartAt_target (I := I) _) (by simp)
   apply (A.bump s.1).contMDiff_smul
-  exact (hd.clm_apply contDiffOn_const).contMDiffOn.comp contMDiffOn_extChartAt (fun _ hx => e.map_source hx)
+  exact (hd.clm_apply contDiffOn_const).contMDiffOn.comp contMDiffOn_extChartAt (fun _ hx =>
+    e.map_source (by simpa only [e,extChartAt_source] using hx))
 
 def atlasFirstSection (A : FiniteJetAtlas I M) (b : Module.Basis (Fin n) ℝ E) (f : M → ℝ) (x : M) :
     EuclideanSpace ℝ (AtlasDirection A n) :=
@@ -239,13 +240,25 @@ theorem exists_intrinsic_scalar_sites (A : FiniteJetAtlas I M) (b : Module.Basis
     exact Fintype.linearIndependent_iff.mp (hcomp a x hx) w
       ((atlasSquareSection_relation A b (fun i : {j : Fin q // j ∉ funding a} => F i.val) (fun i => hF i.val) x w).mp hw)
   have hZ : materialLoss held = intrinsicSquareLoss (I := I) F := atlasSquareSection_loss A b F hF
-  obtain ⟨S₀,L₀,hS,hL,K,U,η,hη,hKU,hsep,hcov,hfloor,rest⟩ := exists_installed_retained_sites
-    (W := Bundle.Trivial M Y) (D := Bundle.Trivial M D) I htail c name held firsts hh hg
-    (fun x => by rw [hker]; exact hcor x)
-    (fun x w h => hformal x w ((atlasSquareSection_relation A b F hF x w).mp h))
-    (fun x u v hu hus huk hv hvs hvk => hshort x u v hu hus ((atlasFirstSection_relation A b G hG x u).mp huk)
-      hv hvs ((atlasFirstSection_relation A b G hG x v).mp hvk))
-    receiver disabled hD hdis funding hpoint hpay hsub (by rw [hZ]; exact hcolored)
+  have heldCorank (x : M) : Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1 := by
+    rw [hker]
+    exact hcor x
+  have heldFormal (x : M) (w : Fin q → ℝ) (hz : (∑ i, w i • held x i) = 0)
+      (hp : ∀ i ∉ range (oldPointSlot name), w i = 0) :
+      (combination (fun i => OldRows.formalRow c (name i)) w).rank ≤ 2 :=
+    hformal x w ((atlasSquareSection_relation A b F hF x w).mp hz) hp
+  have heldShort (x : M) (u v : OldRows.Vertex (RetainedOldLineName n) (RetainedPlanePoint n) O → ℝ)
+      (hu : u ≠ 0) (hus : supportCard u ≤ 3) (huk : (∑ i, u i • firsts x i) = 0)
+      (hv : v ≠ 0) (hvs : supportCard v ≤ 3) (hvk : (∑ i, v i • firsts x i) = 0) :
+      ∃ a : ℝ, a ≠ 0 ∧ v = a • u :=
+    hshort x u v hu hus ((atlasFirstSection_relation A b G hG x u).mp huk)
+      hv hvs ((atlasFirstSection_relation A b G hG x v).mp hvk)
+  have heldColored : HasColoredMaterialSites q (siteColorBound (2^retainedPlaneExponent n+1)) (materialLoss held) :=
+    hZ.symm ▸ hcolored
+  have selected := exists_installed_retained_sites (O := O) (E := E) (H := H) (M := M) (S := Y) (B := D)
+    (n := n) (q := q) (W := Bundle.Trivial M Y) (D := Bundle.Trivial M D) I htail c name held firsts
+    hh hg heldCorank heldFormal heldShort receiver disabled hD hdis funding hpoint hpay hsub heldColored
+  obtain ⟨S₀,L₀,hS,hL,K,U,η,hη,hKU,hsep,hcov,hfloor,rest⟩ := selected
   intro fb tag r P Z Vf
   refine ⟨S₀,L₀,hS,hL,K,U,η,hη,?_,hsep,?_,?_,rest⟩
   · simpa only [Z,←hZ] using hKU

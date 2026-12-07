@@ -230,8 +230,7 @@ theorem coordinateStress_radical_iff (D : RectBlock n n) (hs : (Matrix.of D).IsS
       Finset.mem_univ, if_true, Matrix.mulVec, dotProduct, Matrix.of_apply]
     apply Finset.sum_congr rfl
     intro j _
-    rw [hs.apply i j]
-    ring
+    exact congrArg (fun a : ℝ => a*x j) (show D j i = D i j from hs.apply i j)
   constructor
   · intro hz
     ext i
@@ -402,7 +401,9 @@ theorem pencilRegular_projection_null {E : Type*}
   have hq := (hQ.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
   have ha := (hfirst.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
   have hc := (((contDiff_jointPencilSquares (k := k) (E := E)).differentiable (by simp)
-    (Q z,first z)).hasFDerivAt.comp z (hq.hasFDerivAt.prodMk ha.hasFDerivAt)).fderiv
+    (Q z,first z)).hasFDerivAt.comp (g := jointPencilSquares (k := k) (E := E))
+      (f := fun w : (Fin p → ℝ) × X => (Q w,first w)) z
+      (hq.hasFDerivAt.prodMk ha.hasFDerivAt)).fderiv
   change fderiv ℝ F z = (fderiv ℝ (jointPencilSquares (k := k) (E := E))
     (Q z, first z)).comp ((fderiv ℝ Q z).prod (fderiv ℝ first z)) at hc
   have hsur : Function.Surjective (fderiv ℝ F z) := by

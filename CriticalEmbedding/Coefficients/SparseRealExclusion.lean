@@ -473,8 +473,11 @@ theorem electAffineBoundedRealSparseExclusion
   have hd := (hraw.1.contDiffAt ((isOpen_univ.prod hopen).mem_nhds
     (show (coords y.1,y.2) ∈ univ ×ˢ target from ⟨mem_univ _,hy.2⟩))).differentiableAt (by simp)
   have hfix := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords y.1) y.2).differentiableAt
+  have hfixed : DifferentiableAt ℝ (fun q => raw (q,y.2)) (coords y.1) :=
+    DifferentiableAt.comp (g := raw) (f := fun q => (q,y.2)) (coords y.1) hd hfix
   have hsmooth : DifferentiableAt ℝ (fun q => Q (S (raw (q,y.2)))) (coords y.1) :=
-    (Q.comp S).differentiableAt.comp (coords y.1) (hd.comp (coords y.1) hfix)
+    DifferentiableAt.comp (g := (Q.comp S)) (f := fun q => raw (q,y.2)) (coords y.1)
+      (Q.comp S).differentiableAt hfixed
   change Function.Surjective (fderiv ℝ ((fun q => Q (S (raw (q,y.2)))) ∘ fun q => coords q) y.1)
   rw [(hsmooth.hasFDerivAt.comp y.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]
   exact hs.comp coords.surjective
