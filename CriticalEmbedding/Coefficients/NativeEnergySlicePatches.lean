@@ -1,0 +1,148 @@
+import CriticalEmbedding.Coefficients.NativeEnergySliceCostalk
+import CriticalEmbedding.Coefficients.RealizedSlicePatches
+
+/-! Open neighborhoods in the two actual retained energy spaces and
+naturality for the original global map of pairs. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
+open CategoryTheory CategoryTheory.Limits HomologicalComplex ColorCarrier ColorCarrier.RelativeDisks
+  ColorCarrier.SingularCone SingularChainComparison SupportedSingular SingularSubdivision.Realization
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
+open ColorCarrier.SingularCone SingularSubdivision
+open NormalHomologyCostalk CostalkMapGerms NormalSlicePatches LocalRelativeHomology
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace
+
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+variable (R : OldLine n → ℝ)
+local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
+local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
+local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+
+local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
+
+local notation "SmallBad" => ({a : SphereFam | (a.val,(0:Pol))∈Bad IdP})
+local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
+
+
+local notation "SmallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "LargeG" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R IdP
+local notation "ZeroG" => ({v : LargeG | v.val.2=0})
+
+local notation "SmG" => ((Subtype.val : SmallBadᶜ → SphereFam) ⁻¹' SmallG)
+local notation "LgG" => ((Subtype.val : LargeBadᶜ → SphereFam×Pol) ⁻¹' LargeG)
+local notation "smallToBig" => deletedAmbientInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+
+local notation "oldPair" => TopPair.of (smallGoodIntoRetained D raw z m ρ sf θ d ds δ C code ε x s c R)
+  (smallGoodIntoRetained_embedding D raw z m ρ sf θ d ds δ C code ε x s c R)
+local notation "largeKeeps" => large_good_retained D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "newPair" => SupportedSingular.actualPair (X := TopCat.of (SphereFam×Pol)) largeKeeps
+local notation "Fpair" => nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R
+
+/-- Inclusion of the restricted source pair into the original good-pair
+presentation using the polynomial-zero subset inside the large good space. -/
+def sourcePatchIn (U : Set SmallBadᶜ) : neighborhoodPair SmG U ⟶ oldPair := by
+  let j : C({v : U | v.val∈SmG},ZeroG) :=
+    ⟨fun p => ⟨⟨(p.val.val.val,0),p.property⟩,rfl⟩,
+      ((((continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val)).prodMk
+        continuous_const).subtype_mk _).subtype_mk _)⟩
+  exact TopPair.ofHom (TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩) (TopCat.ofHom j) rfl
+
+/-- Inclusion of the restricted target pair into the original enlarged
+good subset and its retained ambient space. -/
+def targetPatchIn (U : Set LargeBadᶜ) : neighborhoodPair LgG U ⟶ newPair :=
+  TopPair.ofHom (TopCat.ofHom ⟨Subtype.val,continuous_subtype_val⟩)
+    (TopCat.ofHom ⟨fun p => ⟨p.val.val.val,p.property⟩,
+      (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _⟩) rfl
+
+local notation "pin" => sourcePatchIn D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "qin" => targetPatchIn D raw z m ρ sf θ d ds δ C code ε x s c R
+
+theorem original_patch_square {U : Set SmallBadᶜ} {V : Set LargeBadᶜ} (cut : MapsTo smallToBig U V) :
+    onPatch smallToBig.hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut ≫ qin V =
+      pin U ≫ Fpair := by
+  apply MorphismProperty.Arrow.Hom.ext <;> apply TopCat.ext <;> intro p <;> rfl
+
+/-- Every pair of neighborhoods of an original discriminant parameter and
+its zero-polynomial image contains an open comparison of pairs. The
+inclusions identify this local arrow with the restriction of the
+prescribed global relative homology map in each degree. -/
+theorem original_cofinal_open_slice
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (exc : q∉SmG) (N : Neighborhood q) (M' : Neighborhood (smallToBig q)) :
+    ∃ (U : Set SmallBadᶜ) (V : Set LargeBadᶜ), IsOpen U ∧ q∈U ∧ U⊆N.val ∧
+      IsOpen V ∧ smallToBig q∈V ∧ V⊆M'.val ∧ ∃ cut : MapsTo smallToBig U V,
+        let arrow := onPatch smallToBig.hom (show MapsTo smallToBig SmG LgG from fun _ h => h) cut
+        arrow ≫ qin V = pin U ≫ Fpair ∧ ∀ k,IsIso ((integral k).map arrow) ∧
+          (integral k).map arrow ≫ (integral k).map (qin V) = (integral k).map (pin U) ≫ (integral k).map Fpair := by
+  obtain ⟨U,V,uo,qu,us,vo,qv,vs,cut,iso⟩ :=
+    retained_energy_slice_open_patches D raw z m ρ sf θ d ds δ C code ε x s c b R metric
+      hn inj κ frames hR hf hsol q exc N M'
+  have sq := original_patch_square D raw z m ρ sf θ d ds δ C code ε x s c R cut
+  refine ⟨U,V,uo,qu,us,vo,qv,vs,cut,sq,?_⟩
+  intro k
+  exact ⟨iso k,by rw [←Functor.map_comp,←Functor.map_comp,sq]⟩
+
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

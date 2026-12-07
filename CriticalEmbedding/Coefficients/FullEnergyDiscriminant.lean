@@ -263,7 +263,7 @@ theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional
 counted exceptional locus, the full sphere-polynomial system and its
 fixed-polynomial slice share the same normal coordinates. With u=0
 these are the small and large spaces of the comparison. -/
-theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+theorem full_energy_discriminant_slice_with_frame (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -271,13 +271,19 @@ theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ 
     (u : Pol) (remaining : (a.val,u)∉Exceptional)
     (mark : Marks) (hit : AtMark a.val u mark) :
     ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
-        (read : FC →L[ℝ] Model) (m₀ : Par → Model) (F : Par → read.ker) (O : Set Par)
-        (big : ClosedIncidence.ResidualCoordinates F (0,u) O)
-        (small : ClosedIncidence.ResidualCoordinates (fun t : Tg => F (t,u)) 0 ((fun t => (t,u)) ⁻¹' O)),
-      IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ m₀ O ∧ ContDiffOn ℝ ∞ F O ∧
-      Module.finrank ℝ read.ker=n+1-n/20 ∧ chartMark z.oldRows basis idx.pivot (m₀ (0,u))=mark ∧
-      (∀ p∈O,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ F p=0) ∧
-        ∀ k' : Marks,(p,k')∈Graph → k'=chartMark z.oldRows basis idx.pivot (m₀ p)) ∧
+        (k : Model) (fr : Fr)
+        (G : RegularProjectionGerm (spherePolynomialEquation D raw z sf ds x s c b R a basis idx.pivot fr) (0,u) k)
+        (O : Set Par) (big : ClosedIncidence.ResidualCoordinates G.residual (0,u) O)
+        (small : ClosedIncidence.ResidualCoordinates (fun t : Tg => G.residual (t,u)) 0 ((fun t => (t,u)) ⁻¹' O)),
+      k∈(originalProjectorChart z.oldRows basis idx).source ∧
+      (∃ U : Set Host,IsOpen U ∧ yAt k.1∈U ∧ (∀ j,ContDiffOn ℝ ∞ (fr j) U) ∧
+        (∀ y∈U,LinearIndependent ℝ (fun j => fr j y) ∧
+          Submodule.span ℝ (range fun j => fr j y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker) ∧
+        (∀ i,ContDiffOn ℝ ∞ (Row fr i) U)) ∧
+      IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ G.mark O ∧ ContDiffOn ℝ ∞ G.residual O ∧
+      Module.finrank ℝ G.read.ker=n+1-n/20 ∧ chartMark z.oldRows basis idx.pivot (G.mark (0,u))=mark ∧
+      (∀ p∈O,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ G.residual p=0) ∧
+        ∀ k' : Marks,(p,k')∈Graph → k'=chartMark z.oldRows basis idx.pivot (G.mark p)) ∧
       (∀ t : Tg,(small.chart t).2=(big.chart (t,u)).2) ∧
       (∀ p∈big.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔
         (big.chart p).2=0)) ∧
@@ -293,8 +299,8 @@ theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ 
   have root := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
     (show AtMark a.val u (e k) from (e.right_inv hidx).symm ▸ hit)
   obtain ⟨rank,reg⟩ := not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining
-  obtain ⟨fr,G,Ω,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
-    physical_sphere_polynomial_normal D raw z m ρ sf θ d ds δ C code ε x s c b R a basis idx.pivot metric
+  obtain ⟨fr,G,Ω,frameData,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
+    physical_sphere_polynomial_normal_with_frame D raw z m ρ sf θ d ds δ C code ε x s c b R a basis idx.pivot metric
       hn κ frames hR hf hsol rank u k root (reg k.1 l hl root).2
   have chartEq := fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot
   have only (mark' : Marks) (h : ((0,u),mark')∈Graph) : mark'=mark := by
@@ -320,7 +326,7 @@ theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ 
   have bad (p : Par) (hp : p∈O) :
       (∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ G.residual p=0 :=
     (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis _ _).symm.trans (good hp.2).1
-  refine ⟨basis,idx,G.read,G.mark,G.residual,O,big,small,op,inO,sM.mono inter_subset_left,fs,size,?_,
+  refine ⟨basis,idx,k,fr,G,O,big,small,e.map_target hidx,frameData,op,inO,sM.mono inter_subset_left,fs,size,?_,
     fun p hp => ⟨bad p hp,(good hp.2).2⟩,?_,?_,?_⟩
   · rw [G.mark_at]
     exact e.right_inv hidx
@@ -333,6 +339,32 @@ theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ 
     rw [small.normal_coordinate]
     exact bad (t,u) (small.source_le ht)
 
+theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (u : Pol) (remaining : (a.val,u)∉Exceptional)
+    (mark : Marks) (hit : AtMark a.val u mark) :
+    ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+        (read : FC →L[ℝ] Model) (m₀ : Par → Model) (F : Par → read.ker) (O : Set Par)
+        (big : ClosedIncidence.ResidualCoordinates F (0,u) O)
+        (small : ClosedIncidence.ResidualCoordinates (fun t : Tg => F (t,u)) 0 ((fun t => (t,u)) ⁻¹' O)),
+      IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ m₀ O ∧ ContDiffOn ℝ ∞ F O ∧
+      Module.finrank ℝ read.ker=n+1-n/20 ∧ chartMark z.oldRows basis idx.pivot (m₀ (0,u))=mark ∧
+      (∀ p∈O,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ F p=0) ∧
+        ∀ k' : Marks,(p,k')∈Graph → k'=chartMark z.oldRows basis idx.pivot (m₀ p)) ∧
+      (∀ t : Tg,(small.chart t).2=(big.chart (t,u)).2) ∧
+      (∀ p∈big.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔
+        (big.chart p).2=0)) ∧
+      (∀ t∈small.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val t) u angle)) ↔
+        (small.chart t).2=0)) := by
+  obtain ⟨basis,idx,k,fr,G,O,big,small,_,_,verified⟩ :=
+    full_energy_discriminant_slice_with_frame D raw z m ρ sf θ d ds δ C code ε x s c b R a metric
+      hn hiRef κ frames hR hf hsol u remaining mark hit
+  exact ⟨basis,idx,G.read,G.mark,G.residual,O,big,small,verified⟩
+
+#print axioms full_energy_discriminant_slice_with_frame
 #print axioms fullEnergyRootGraph_closed
 #print axioms fullEnergy_failure_iff
 #print axioms not_exceptional_energy

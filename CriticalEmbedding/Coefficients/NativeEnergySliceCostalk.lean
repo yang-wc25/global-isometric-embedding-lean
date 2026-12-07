@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeGoodPairSequence
-import CriticalEmbedding.Coefficients.ResidualSliceCostalk
+import CriticalEmbedding.Coefficients.RealizedSlicePatches
 
 /-! Local integral homology of the actual small-to-large inclusion on the
 retained energy parameters. The same residual of the full Fourier system
@@ -106,20 +106,45 @@ local notation "nativeGerm" => energySliceGerm D raw z m ρ sf θ d ds δ C code
 theorem energySliceGerm_original (q : SmallBadᶜ) :
     (nativeGerm q).f = TopPair.Hom.fst (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R) := rfl
 
+local notation "Mod" => ProjectorModel n (n-1)
+local notation "Fr" => (Fin (2*n-1) → HeldChartMark E₀ (n/20) → StressCoordinateModel n)
+local notation "Host" => HeldChartMark E₀ (n/20)
+
+abbrev retainedSliceFrameData (k : Mod) (fr : Fr) : Prop :=
+  ∃ U : Set Host, IsOpen U ∧ (extChartAt I₀ x x,k.1,s.val)∈U ∧
+    (∀ j,ContDiffOn ℝ ∞ (fr j) U) ∧
+    (∀ y∈U,LinearIndependent ℝ (fun j => fr j y) ∧ Submodule.span ℝ (range fun j => fr j y)=
+      (nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker) ∧
+    (∀ i,ContDiffOn ℝ ∞ (frameOptionalRow D raw z sf ds b x fr i) U)
+
+local notation "FrData" => retainedSliceFrameData D raw z m ρ sf θ d ds δ C code ε x s b
+
+abbrev retainedOpenSlicePatches (q : SmallBadᶜ) : Prop :=
+  ∀ (N : Neighborhood q) (V : Neighborhood (smallToBig q)),
+    ∃ (U : Set SmallBadᶜ) (T : Set LargeBadᶜ),IsOpen U ∧ q∈U ∧ U⊆N.val ∧
+      IsOpen T ∧ smallToBig q∈T ∧ T⊆V.val ∧ ∃ cut : MapsTo smallToBig U T,
+      ∀ k,IsIso ((integral k).map (NormalSlicePatches.onPatch smallToBig.hom
+        (show MapsTo smallToBig SmG LgG from fun _ h => h) cut))
+
+local notation "patches" => retainedOpenSlicePatches D raw z m ρ sf θ d ds δ C code ε x s c R
+
 /-- In every degree the actual map between retained costalks is read as
 the identity in the common normal pair. The normal dimension is the one
 computed from the held rows and the original angular and line marks. -/
-theorem retained_energy_slice_read
+theorem retained_energy_slice_read_with_frame_and_open
     (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
     (q : SmallBadᶜ) (bad : q∉SmG) :
-    ∃ L : (Fin (2*n-1) → ℝ) →L[ℝ] ProjectorModel n (n-1),
-      Module.finrank ℝ L.ker=n+1-n/20 ∧ ∀ k,
-      ∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair L.ker))
-        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair L.ker)),
+    ∃ (mark : Marks) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+      (k₀ : Mod) (fr : Fr) (Z : RegularProjectionGerm
+        (spherePolynomialEquation D raw z sf ds x s c b R q.val basis idx.pivot fr) (0,(0:Pol)) k₀),
+      AtMark q.val.val 0 mark ∧ k₀∈(originalProjectorChart z.oldRows basis idx).source ∧
+      chartMark z.oldRows basis idx.pivot k₀=mark ∧ FrData k₀ fr ∧ Module.finrank ℝ Z.read.ker=n+1-n/20 ∧
+      patches q ∧ ∀ k,∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair Z.read.ker))
+        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair Z.read.ker)),
         ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
   classical
   let a := q.val
@@ -132,9 +157,10 @@ theorem retained_energy_slice_read
   let basis := Module.finBasisOfFinrankEq ℝ (Nrm x)
     (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
   obtain ⟨mark,hit⟩ := (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis a.val 0).mpr miss
-  obtain ⟨_,_,L,_,F,O,B,A,op,ctr,_,_,dim,_,equations,_,_,_⟩ :=
-    full_energy_discriminant_slice D raw z m ρ sf θ d ds δ C code ε x s c b R a metric
+  obtain ⟨basis₁,idx,k₀,fr,Z,O,B,A,atChart,data,op,ctr,_,_,dim,record,equations,_,_,_⟩ :=
+    full_energy_discriminant_slice_with_frame D raw z m ρ sf θ d ds δ C code ε x s c b R a metric
       hn inj κ frames hR hf hsol 0 q.property mark hit
+  let F := Z.residual
   let G : Set Tg := {t | F (t,0)≠0}
   let H : Set Par := {p | F p≠0}
   have ga : ∀ t∈A.chart.source,t∈G ↔ (A.chart t).2≠0 := fun t _ => by
@@ -185,7 +211,14 @@ theorem retained_energy_slice_read
     x s c b R metric hn inj κ frames hR hf hsol
   have lc := isClosed_energyExceptional D raw z m ρ sf θ d ds δ C code ε x s c b R metric
     hn inj κ frames hR hf hsol
-  refine ⟨L,dim,?_⟩
+  have opPatches : patches q := by
+    intro N T
+    exact NormalSlicePatches.cofinal_realized_slice A B ga hb h eqRes e e' q (smallToBig q) smallToBig.hom
+      (show MapsTo smallToBig SmG LgG from fun _ hg => hg) in0 inP e0 ep0
+      (sc.isOpen_compl.mem_nhds q.property) (lc.isOpen_compl.mem_nhds (smallToBig q).property)
+      (Eventually.of_forall fun _ _ => rfl) smallNear bigNear N T
+  refine ⟨mark,basis₁,idx,k₀,fr,Z,hit,atChart,?_,data,dim,opPatches,?_⟩
+  · simpa only [Z.mark_at] using record
   intro k
   let ul := AddEquiv.ofBijective (u.push k) (retained_bijective _ _ q (sc.isOpen_compl.mem_nhds q.property) k)
   let vr := AddEquiv.ofBijective (v.push k) (retained_bijective _ _ (smallToBig q)
@@ -203,6 +236,56 @@ theorem retained_energy_slice_read
   change costalkIso B H hb k (er.symm (vr ((nativeGerm q).push k w)))=costalkIso A G ga k w'
   rw [val]
   exact push_read A B ga hb h eqRes k w'
+
+theorem retained_energy_slice_read_with_frame
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (bad : q∉SmG) :
+    ∃ (mark : Marks) (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+      (k₀ : Mod) (fr : Fr) (Z : RegularProjectionGerm
+        (spherePolynomialEquation D raw z sf ds x s c b R q.val basis idx.pivot fr) (0,(0:Pol)) k₀),
+      AtMark q.val.val 0 mark ∧ k₀∈(originalProjectorChart z.oldRows basis idx).source ∧
+      chartMark z.oldRows basis idx.pivot k₀=mark ∧ FrData k₀ fr ∧ Module.finrank ℝ Z.read.ker=n+1-n/20 ∧
+      ∀ k,∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair Z.read.ker))
+        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair Z.read.ker)),
+        ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
+  obtain ⟨mark,basis,idx,k₀,fr,Z,hit,src,record,frameData,dim,_,read⟩ :=
+    retained_energy_slice_read_with_frame_and_open D raw z m ρ sf θ d ds δ C code ε x s c b R
+      metric hn inj κ frames hR hf hsol q bad
+  exact ⟨mark,basis,idx,k₀,fr,Z,hit,src,record,frameData,dim,read⟩
+
+theorem retained_energy_slice_open_patches
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (bad : q∉SmG) :
+    patches q := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,P,_⟩ :=
+    retained_energy_slice_read_with_frame_and_open D raw z m ρ sf θ d ds δ C code ε x s c b R
+      metric hn inj κ frames hR hf hsol q bad
+  exact P
+
+theorem retained_energy_slice_read
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (bad : q∉SmG) :
+    ∃ L : (Fin (2*n-1) → ℝ) →L[ℝ] ProjectorModel n (n-1),
+      Module.finrank ℝ L.ker=n+1-n/20 ∧ ∀ k,
+      ∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair L.ker))
+        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair L.ker)),
+        ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
+  obtain ⟨_,_,_,_,_,Z,_,_,_,_,dim,read⟩ :=
+    retained_energy_slice_read_with_frame D raw z m ρ sf θ d ds δ C code ε x s c b R
+      metric hn inj κ frames hR hf hsol q bad
+  exact ⟨Z.read,dim,read⟩
 
 /-- The local maps required by the original Thom comparison are the ones
 induced by the zero-polynomial inclusion on the retained spaces. -/

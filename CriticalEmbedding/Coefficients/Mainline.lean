@@ -1,4 +1,16 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.MarkedOrientationReadings
+import CriticalEmbedding.Coefficients.OrientationTotalPullback
+import CriticalEmbedding.Coefficients.PhysicalOrientationContinuity
+import CriticalEmbedding.Coefficients.DiscriminantMarkPullback
+import CriticalEmbedding.Coefficients.EnergyMarkedOrientation
+import CriticalEmbedding.Coefficients.RetainedEnergyMarkedSlice
+import CriticalEmbedding.Coefficients.NormalSlicePatches
+import CriticalEmbedding.Coefficients.RealizedSlicePatches
+import CriticalEmbedding.Coefficients.NativeEnergySlicePatches
+import CriticalEmbedding.Coefficients.NativeHomotopyClassCochain
+import CriticalEmbedding.Coefficients.NativeSphereObstructionFilling
+import CriticalEmbedding.Coefficients.RelativeCoverSequence
 import CriticalEmbedding.Coefficients.MarkedDerivativeNaturality
 import CriticalEmbedding.Coefficients.OrientationCoverNaturality
 import CriticalEmbedding.Coefficients.MarkedSplittingChange
@@ -705,4 +717,16 @@ The relative small-chain inclusion computes the original pair homology for
 arbitrary open covers and arbitrary relative subspaces, including degree
 zero. Its refinement maps are the original chain maps and commute with
 the actual ambient inclusion, preparing the relative gluing sequence.
+The original discriminant orientation spectrum is identified with the
+actual pullback of the marked cover, preserving its base, deck and integral
+generator. Strengthened energy slice statements retain the same held frame
+and residual chart, so the small-to-large costalk map preserves that exact
+generator. Cofinal open product patches realize the same map of original
+pairs and commute with its global relative homology map.
+The relative two-open quotient complexes form a proved short exact
+sequence; their connecting map is carried to the original topological
+pairs. The ordered sphere obstruction is invariant under the original
+singular prism and vanishes exactly when the supplied sphere fills.
+The global Thom map and the higher relative homology-to-disk construction
+remain the two outstanding comparisons in this continuation.
 -/

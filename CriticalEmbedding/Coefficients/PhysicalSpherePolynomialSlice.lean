@@ -206,7 +206,7 @@ theorem physical_mark_injective (hR : ∀ i,0<R i)
 have a single local normal system at each simple root. Freezing the
 polynomial gives the same marked graph and a surjective derivative to
 the same normal target. At u=0 this is the original small inclusion. -/
-theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+theorem physical_sphere_polynomial_normal_with_frame (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
     (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
     (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
@@ -215,6 +215,10 @@ theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric I�
     (simple : ∀ ω dl,Dir k.1 ω (chartLeft basis pivot k.2) dl u a.val →
       ω=0 ∧ dl∈Submodule.span ℝ {chartLeft basis pivot k.2}) :
     ∃ (fr : Fr) (G : RegularProjectionGerm (Eqn fr) (0,u) k) (O : Set Par),
+      (∃ U : Set Host, IsOpen U ∧ yAt k.1∈U ∧ (∀ j,ContDiffOn ℝ ∞ (fr j) U) ∧
+        (∀ y∈U,LinearIndependent ℝ (fun j => fr j y) ∧
+          Submodule.span ℝ (range fun j => fr j y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker) ∧
+        (∀ i,ContDiffOn ℝ ∞ (Row fr i) U)) ∧
       IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ G.mark O ∧ ContDiffOn ℝ ∞ G.residual O ∧
       Module.finrank ℝ G.read.ker=n+1-n/20 ∧ (∀ q∈O,Surjective (fderiv ℝ G.residual q)) ∧
       (∀ᶠ q : Par×Model in 𝓝 ((0,u),k),Root q.2.1 (chartLeft basis pivot q.2.2) q.1.2
@@ -262,7 +266,7 @@ theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric I�
   have lifted : Tendsto (fun q => (q,G.mark q)) (𝓝 (0,u)) (𝓝 ((0,u),k)) := by
     have h : ContinuousAt (fun q : Par => (q,G.mark q)) (0,u) := continuousAt_id.prodMk G.mark_smooth.continuousAt
     simpa only [G.mark_at] using h.tendsto
-  refine ⟨fr,G,O,hO,ctr,markO,resO,?_,all,?_,?_,small,norm⟩
+  refine ⟨fr,G,O,⟨U,hU,mem,hs,ker,sr⟩,hO,ctr,markO,resO,?_,all,?_,?_,small,norm⟩
   · have size := G.normal_dimension
     rw [projector_model_dimension,Module.finrank_fin_fun] at size
     omega
@@ -271,6 +275,29 @@ theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric I�
   · filter_upwards [lifted valid,G.section] with q hq hit
     exact (seen _ hq).symm.trans hit
 
+theorem physical_sphere_polynomial_normal (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (rank : ∀ i,3≤Module.finrank ℝ ((energyColumnEquiv (V := Nrm x)).symm (a.val i)).range)
+    (u : Pol) (k : Model) (root : Root k.1 (chartLeft basis pivot k.2) u a.val)
+    (simple : ∀ ω dl,Dir k.1 ω (chartLeft basis pivot k.2) dl u a.val →
+      ω=0 ∧ dl∈Submodule.span ℝ {chartLeft basis pivot k.2}) :
+    ∃ (fr : Fr) (G : RegularProjectionGerm (Eqn fr) (0,u) k) (O : Set Par),
+      IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ G.mark O ∧ ContDiffOn ℝ ∞ G.residual O ∧
+      Module.finrank ℝ G.read.ker=n+1-n/20 ∧ (∀ q∈O,Surjective (fderiv ℝ G.residual q)) ∧
+      (∀ᶠ q : Par×Model in 𝓝 ((0,u),k),Root q.2.1 (chartLeft basis pivot q.2.2) q.1.2
+          (energyHemisphereFamily R a.val q.1.1) ↔ q.2=G.mark q.1 ∧ G.residual q.1=0) ∧
+      (∀ᶠ q in 𝓝 (0,u),Root (G.mark q).1 (chartLeft basis pivot (G.mark q).2) q.2
+          (energyHemisphereFamily R a.val q.1) ↔ G.residual q=0) ∧
+      Surjective (fderiv ℝ (fun v : Tg => G.residual (v,u)) 0) ∧
+      fderiv ℝ (fun v : Tg => G.residual (v,u)) 0 =
+        G.normal_read.comp (fderiv ℝ (fun v : Tg => Eqn fr ((v,u),k)) 0) := by
+  obtain ⟨fr,G,O,_,verified⟩ := physical_sphere_polynomial_normal_with_frame D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pivot
+    metric hn κ frames hR hf hsol rank u k root simple
+  exact ⟨fr,G,O,verified⟩
+
+#print axioms physical_sphere_polynomial_normal_with_frame
 #print axioms RegularProjectionGerm.fixed_parameter
 #print axioms physical_sphere_polynomial_normal
 end Equatorial

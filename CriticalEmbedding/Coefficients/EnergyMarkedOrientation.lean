@@ -1,0 +1,207 @@
+import CriticalEmbedding.Coefficients.FullEnergyDiscriminant
+import CriticalEmbedding.Coefficients.PhysicalMarkedChartChange
+import CriticalEmbedding.Coefficients.MarkedNormalFrameReading
+
+/-!
+# The full energy-sphere and polynomial equation in its marked determinant
+
+The energy and polynomial variables give one intrinsic functional on
+the recorded projective line and the actual held kernel. Its coordinates
+are the original nominated rows on the entire hemisphere chart.
+At the center, the determinant is taken with the derivative of precisely
+these rows, first in the full space and then with polynomial fixed.
+-/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open Set Function Filter Manifold Module
+open scoped Topology Classical ContDiff
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Ang" => (Fin (n/20) → ℝ)
+local notation "Host" => HeldChartMark E₀ (n/20)
+local notation "Y₀" => StressCoordinateModel n
+local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "FC" => (Fin (2*n-1) → ℝ)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+
+local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
+local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Offset" => originalNominatedOffset x s c b
+local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
+local notation "Mark" => (Ang × Nrm x)
+local notation "FullMark" => (Mark × Pol)
+
+local notation "Model" => ProjectorModel n (n-1)
+local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+
+variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R)
+local notation "Tg" => EnergyTangentProduct a.val
+local notation "Par" => (Tg × Pol)
+variable (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pivot : Fin (n-1))
+
+local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Eqn" => spherePolynomialEquation D raw z sf ds x s c b R a basis pivot
+
+open IncidenceOrientation ResidualMarkedSplitting MarkedNormalFrameReading
+local notation "L₀" k => markLine z.oldRows k
+local notation "width" => Fin (2*n-1)
+local notation "ι" => Fin (n/20+(n-1-1))
+local notation "κ" => Fin (n+1-n/20)
+local notation "ephys" => originalStressFrame b x x (mem_extChartAt_source (I := I₀) x)
+
+/-- Both independent energy and arbitrary polynomial enter the very
+same original compression. -/
+def energyEquationFiber (B : HostCoeffs) (u : Pol) (k : Marks) : equationFiber z.oldRows K k :=
+  let L := fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c B u k.val.1
+  { toFun := fun l => ((innerSL ℝ (l:Nrm x)).toLinearMap).comp L
+    map_add' := by intro v w; ext Q; exact inner_add_left _ _ _
+    map_smul' := by intro t v; ext Q; exact real_inner_smul_left _ _ _ }
+
+local notation "physical" => energyEquationFiber D raw z m ρ sf θ d ds δ C code ε x s c
+
+theorem energyEquationFiber_value (B : HostCoeffs) (u : Pol) (k : Marks) (l : L₀ k) (Q : K k.val.1) :
+    physical B u k l Q=inner ℝ (l:Nrm x)
+      (originalFourierResidual D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) k.val.1 Q.val+
+        angularPolynomialValue c u k.val.1 Q.val) := rfl
+
+variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+
+theorem energy_equation_coordinates (fr : Fr) (t : Par) (k : Model) (m₀ : Marks)
+    (eq : chartMark z.oldRows basis pivot k=m₀) (W : Basis width ℝ (K m₀.val.1))
+    (actual : ∀ i,(W i : Old x)=ephys (fr i (yAt k.1))) :
+    equationAtRecord z.oldRows K basis pivot k m₀ eq W
+      (physical (energyHemisphereFamily R a.val t.1) t.2 m₀)=Eqn fr (t,k) := by
+  subst m₀
+  let B := energyHemisphereFamily R a.val t.1
+  let A := fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)
+  have coeff : (fun i => fourEnergyColumns (A i))=B := funext fun i => (energyColumnEquiv (V := Nrm x)).apply_symm_apply _
+  funext j
+  change chartEquationEquiv z.oldRows basis pivot k K W (physical B t.2 _) j=_
+  rw [chartEquation_value,energyEquationFiber_value,actual]
+  have full := originalNominated_entry D raw z sf ds x s c b hf fr k.1 (chartLeft basis pivot k.2) A t.2 j
+  rw [coeff] at full
+  exact full.symm
+
+variable (fr : Fr) (u : Pol) (k : Model)
+  (G : RegularProjectionGerm (Eqn fr) (0,u) k)
+
+def centerMarkDerivative := fderiv ℝ (fun z₀ => Eqn fr ((0,u),z₀)) k
+local notation "B₀" => centerMarkDerivative D raw z sf ds x s c b R a basis pivot fr u k
+
+theorem centerMarkRegular : Bijective (G.read.comp B₀) := by
+  have iden : G.read.comp B₀=ContinuousLinearMap.id ℝ Model :=
+    ContinuousLinearMap.ext fun v => G.read_mark_derivative v
+  rw [iden]
+  exact Function.bijective_id
+
+local notation "valid" => centerMarkRegular D raw z sf ds x s c b R a basis pivot fr u k G
+local notation "dim₀" => Module.finrank ℝ G.read.ker=n+1-n/20
+
+def energyNormalCoefficient (m₀ : Marks) (eq : chartMark z.oldRows basis pivot k=m₀)
+    (W : Basis width ℝ (K m₀.val.1)) (dim : dim₀) :
+    markOrientation z.oldRows K ι κ m₀ ≃+ OrientationLattice κ G.read.ker :=
+  let t := tangentAtRecord z.oldRows basis pivot k m₀ eq
+  let D₀ := equationAtRecord z.oldRows K basis pivot k m₀ eq W
+  let z₀ := (Module.finBasis ℝ Model).reindex (finCongr (projector_model_dimension n (n-1)))
+  let r₀ := (Module.finBasis ℝ G.read.ker).reindex (finCongr dim)
+  (relativeTransport t.symm D₀).trans (determinant G.read B₀ valid z₀ r₀)
+
+theorem energyNormalCoefficient_read (m₀ : Marks) (eq : chartMark z.oldRows basis pivot k=m₀)
+    (W : Basis width ℝ (K m₀.val.1)) (dim : dim₀)
+    (v : markOrientation z.oldRows K ι κ m₀) :
+    let z₀ := (Module.finBasis ℝ Model).reindex (finCongr (projector_model_dimension n (n-1)))
+    let r₀ := (Module.finBasis ℝ G.read.ker).reindex (finCongr dim)
+    let t := tangentAtRecord z.oldRows basis pivot k m₀ eq
+    let D₀ := equationAtRecord z.oldRows K basis pivot k m₀ eq W
+    (energyNormalCoefficient D raw z m ρ sf θ d ds δ C code ε x s c b R a basis pivot fr u k G m₀ eq W dim v).val r₀=
+      v.val (z₀.map t,(visible G.read B₀ valid z₀ r₀).map D₀.symm) := by
+  intro z₀ r₀ t D₀
+  exact read_visible G.read B₀ valid z₀ r₀ (relativeTransport t.symm D₀ v)
+
+/-- The two true parameter sources have the same marked quotient at
+the central sphere and polynomial. The fixed polynomial leaves the
+mark derivative and the held equation coordinates unchanged. -/
+theorem energy_normal_derivatives (v : Par) (w : Tg) :
+    trueQuotient G.read B₀ valid
+        (B₀.toLinearMap.range.mkQ (fderiv ℝ (fun p => Eqn fr (p,k)) (0,u) v))=
+        fderiv ℝ G.residual (0,u) v ∧
+      trueQuotient G.read B₀ valid
+        (B₀.toLinearMap.range.mkQ (fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0 w))=
+        fderiv ℝ (fun t : Tg => G.residual (t,u)) 0 w := by
+  have mv : G.mark (0,u)=k := G.mark_at
+  have regular : Bijective (G.read.comp (fderiv ℝ (fun v => Eqn fr ((0,u),v)) (G.mark (0,u)))) := by
+    rw [mv]; exact valid
+  have all := residual_on_quotient (Eqn fr) G.mark G.read G.residual (0,u)
+    (by rw [mv]; exact G.section_smooth.differentiableAt (by simp))
+    (G.mark_smooth.differentiableAt (by simp)) (G.residual_smooth.differentiableAt (by simp)) G.equation_on_graph regular
+  rw [mv] at all
+  refine ⟨all v,?_⟩
+  have incl := hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) u
+  have ds := (G.section_smooth.differentiableAt (by simp)).comp (0,u)
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0,u) k).differentiableAt
+  have hs₁ := (ds.hasFDerivAt.comp 0 incl).fderiv
+  have hs₂ := ((G.residual_smooth.differentiableAt (by simp)).hasFDerivAt.comp 0 incl).fderiv
+  rw [show fderiv ℝ (fun t : Tg => Eqn fr ((t,u),k)) 0=_ from hs₁,
+    show fderiv ℝ (fun t : Tg => G.residual (t,u)) 0=_ from hs₂]
+  exact all (w,0)
+
+#print axioms energy_equation_coordinates
+#print axioms energyNormalCoefficient_read
+#print axioms energy_normal_derivatives
+
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
