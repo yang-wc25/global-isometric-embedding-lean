@@ -171,17 +171,17 @@ theorem shapeTrivializedPencil_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C�
 /-- Continue the actual signed ordinary point and its nominated left and
 right rows under changes of the entire shape. The stress vectors now live
 in the kernel of the *new* shape; every null equation uses its own pencil. -/
-theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquare V)
+theorem exists_marked_frame_for_nearby_shapes {m : ℕ} {κ : Type*} (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀) (ξ₀ : StrongDual ℝ V)
     (D : P →L[ℝ] StrongDual ℝ V)
     (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ ξ₀)).comp
       ((mixedStressRieszPencil j C₀).comp D)))
-    (h₂ : finrank ℝ (mixedStressPencil j C₀ ξ₀).ker = 2)
+    (hm : finrank ℝ (mixedStressPencil j C₀ ξ₀).ker = m)
     (b : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).ker)
-    (a : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).rangeᗮ) (σ : C₀.ker) (s : ℝ)
+    (a : κ → (mixedStressRieszPencil j C₀ ξ₀).rangeᗮ) (σ : C₀.ker) (s : ℝ)
     (hsign : 0 < s * mixedStressPencil j C₀ ξ₀ ξ₀ σ) :
     ∃ p : (S →L[ℝ] N) → P, ∃ r : (S →L[ℝ] N) → Fin 2 → StrongDual ℝ V,
-      ∃ Q : (S →L[ℝ] N) → Fin 2 → S,
+      ∃ Q : (S →L[ℝ] N) → κ → S,
       let ξ := fun C => ξ₀ + D (p C)
       let τ := fun C => rankQKernelGraph C₀ C σ
       p C₀ = 0 ∧ (∀ i, r C₀ i = (b i : StrongDual ℝ V)) ∧
@@ -189,7 +189,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
       ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ ContDiffAt ℝ ∞ ξ C ∧
         (∀ i, ContDiffAt ℝ ∞ (fun C => r C i) C) ∧
         (∀ i, ContDiffAt ℝ ∞ (fun C => Q C i) C) ∧
-        finrank ℝ (mixedStressPencil j C (ξ C)).ker = 2 ∧
+        finrank ℝ (mixedStressPencil j C (ξ C)).ker = m ∧
         τ C ∈ C.ker ∧ 0 < s * mixedStressCovector j (ξ C) (ξ C) (τ C) ∧
         (∀ i, mixedStressPencil j C (ξ C) (r C i) = 0) ∧
         ∀ i, Q C i ∈ C.ker ∧ ∀ β, mixedStressCovector j (ξ C) β (Q C i) = 0 := by
@@ -233,15 +233,15 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
   obtain ⟨hpc,hAc,hBi,hZ,hdim⟩ := hC'
   have hK : (A C).ker = (mixedStressPencil j C (ξ C)).ker :=
     shapeTrivializedPencil_ker j C₀ C hC hpi (ξ C)
-  have hBr : finrank ℝ B.ker = 2 := by
-    change finrank ℝ (mixedStressRieszPencil j C₀ ξ₀).ker = 2
-    rw [mixedStressRieszPencil_ker,h₂]
-  have hq (i : Fin 2) : ContDiffAt ℝ ∞ (fun C => q C i) C :=
-    (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
+  have hBr : finrank ℝ B.ker = m := by
+    change finrank ℝ (mixedStressRieszPencil j C₀ ξ₀).ker = m
+    rw [mixedStressRieszPencil_ker,hm]
+  have hq (i : κ) : ContDiffAt ℝ ∞ (fun C => q C i) C :=
+    (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => (0 : B.ker)) C hAc
       contDiffAt_const contDiffAt_const hBi).2
   have him := shape_kernel_graph_range C₀ C hC hpi
   refine ⟨hend,contDiffAt_const.add (D.contDiff.contDiffAt.comp C hpc),fun i =>
-    (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
+    (schur_lifted_pair_smooth B A (fun _ => (0 : B.rangeᗮ)) (fun _ => b i) C hAc
       contDiffAt_const contDiffAt_const hBi).1,
     fun i => (schur_graphs_smooth_at_pivot C₀ C hpi).1.clm_apply (hq i),
     (congrArg (fun W : Submodule ℝ (StrongDual ℝ V) => finrank ℝ W) hK).symm.trans (hdim.trans hBr),him ▸ ⟨σ,rfl⟩,hpos,?_,?_⟩
@@ -257,6 +257,30 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
     change ⟪schurCokernelGraph B (A C) (a i),A C β⟫_ℝ = 0
     rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ hBi,hZ]
     simp
+
+theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ : S →L[ℝ] N) (hC : Function.Surjective C₀) (ξ₀ : StrongDual ℝ V)
+    (D : P →L[ℝ] StrongDual ℝ V)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ ξ₀)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (h₂ : finrank ℝ (mixedStressPencil j C₀ ξ₀).ker = 2)
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).ker)
+    (a : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).rangeᗮ) (σ : C₀.ker) (s : ℝ)
+    (hsign : 0 < s * mixedStressPencil j C₀ ξ₀ ξ₀ σ) :
+    ∃ p : (S →L[ℝ] N) → P, ∃ r : (S →L[ℝ] N) → Fin 2 → StrongDual ℝ V,
+      ∃ Q : (S →L[ℝ] N) → Fin 2 → S,
+      let ξ := fun C => ξ₀ + D (p C)
+      let τ := fun C => rankQKernelGraph C₀ C σ
+      p C₀ = 0 ∧ (∀ i, r C₀ i = (b i : StrongDual ℝ V)) ∧
+      (∀ i, Q C₀ i = ((a i : C₀.ker) : S)) ∧
+      ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ ContDiffAt ℝ ∞ ξ C ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun C => r C i) C) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun C => Q C i) C) ∧
+        finrank ℝ (mixedStressPencil j C (ξ C)).ker = 2 ∧
+        τ C ∈ C.ker ∧ 0 < s * mixedStressCovector j (ξ C) (ξ C) (τ C) ∧
+        (∀ i, mixedStressPencil j C (ξ C) (r C i) = 0) ∧
+        ∀ i, Q C i ∈ C.ker ∧ ∀ β, mixedStressCovector j (ξ C) β (Q C i) = 0 :=
+  exists_marked_frame_for_nearby_shapes j C₀ hC ξ₀ D hn h₂ b a σ s hsign
 
 end CriticalEmbedding.SignedPencils.P04
 

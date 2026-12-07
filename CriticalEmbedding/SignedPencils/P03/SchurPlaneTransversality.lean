@@ -120,10 +120,38 @@ theorem pencilSchurEquation_fderiv_self (A : X →L[ℝ] (V →L[ℝ] W)) (b : X
     (rankQSchur_hasFDerivAt_self (A b)) A.hasFDerivAt
   exact h.fderiv
 
-def RegularPencilPoint (A : X →L[ℝ] (V →L[ℝ] W)) (q : ℕ) :=
+abbrev RegularPencilPoint (A : X →L[ℝ] (V →L[ℝ] W)) (q : ℕ) :=
   {b : X // finrank ℝ (A b).ker = q ∧ Function.Surjective ((rankQNormalBlock (A b)).comp A)}
 
-set_option backward.isDefEq.respectTransparency false in
+private def regularPencilDomain (A : X →L[ℝ] (V →L[ℝ] W)) (b : X) : Set X :=
+  regularConicDomain (pencilSchurDomain A b) (pencilSchurEquation A b)
+
+private theorem regularPencilDomain_open (A : X →L[ℝ] (V →L[ℝ] W)) (b : X) :
+    IsOpen (regularPencilDomain A b) :=
+  isOpen_regularConicDomain _ (pencilSchurDomain_isOpen A b) _ (pencilSchurEquation_smooth A b)
+
+private theorem regularPencilDomain_self (A : X →L[ℝ] (V →L[ℝ] W)) (b : X)
+    (hb : Function.Surjective ((rankQNormalBlock (A b)).comp A)) :
+    b ∈ regularPencilDomain A b := by
+  refine ⟨pencilSchurDomain_self A b,?_⟩
+  rw [pencilSchurEquation_fderiv_self]
+  exact hb
+
+private theorem countable_regular_pencil_centers (A : X →L[ℝ] (V →L[ℝ] W)) (q : ℕ) :
+    ∃ S : Set (RegularPencilPoint A q), S.Countable ∧
+      ∀ x : RegularPencilPoint A q, ∃ b : S, x.val ∈ regularPencilDomain A b.val.val := by
+  classical
+  let O : RegularPencilPoint A q → Set X := fun b => regularPencilDomain A b.val
+  obtain ⟨S,hS,hcover⟩ := TopologicalSpace.isOpen_iUnion_countable O
+    (fun b => regularPencilDomain_open A b.val)
+  refine ⟨S,hS,?_⟩
+  intro x
+  have hx : x.val ∈ ⋃ b ∈ S,O b := by
+    rw [hcover]
+    exact mem_iUnion.mpr ⟨x,regularPencilDomain_self A x.val x.property.2⟩
+  obtain ⟨b,hbS,hb⟩ := mem_iUnion₂.mp hx
+  exact ⟨⟨b,hbS⟩,hb⟩
+
 /-- The countable pivot family is selected separately at each actual
 kernel dimension. Thus a point and its covering pivot have equal rank,
 which forces their literal Schur residual to be zero. -/
@@ -134,30 +162,14 @@ theorem exists_countable_regular_pencil_charts (A : X →L[ℝ] (V →L[ℝ] W))
           x ∈ regularConicDomain (pencilSchurDomain A b.val.val) (pencilSchurEquation A b.val.val) ∧
           pencilSchurEquation A b.val.val x = 0 := by
   classical
-  let O := fun (q : ℕ) (b : RegularPencilPoint A q) =>
-    regularConicDomain (pencilSchurDomain A b.val) (pencilSchurEquation A b.val)
-  have hopen (q : ℕ) (b : RegularPencilPoint A q) : IsOpen (O q b) :=
-    isOpen_regularConicDomain _ (pencilSchurDomain_isOpen A b.val) _
-      (pencilSchurEquation_smooth A b.val)
-  have hc (q : ℕ) : ∃ S : Set (RegularPencilPoint A q), S.Countable ∧
-      ⋃ b ∈ S, O q b = ⋃ b, O q b :=
-    TopologicalSpace.isOpen_iUnion_countable (O q) (hopen q)
-  choose S hS hcover using hc
+  choose S hS hcover using countable_regular_pencil_centers A
   refine ⟨S,hS,?_⟩
   intro x hx
   let q := finrank ℝ (A x).ker
   let b₀ : RegularPencilPoint A q := ⟨x,rfl,hx⟩
-  have hown : x ∈ O q b₀ := by
-    refine ⟨pencilSchurDomain_self A x,?_⟩
-    rw [pencilSchurEquation_fderiv_self]
-    exact hx
-  have hun : x ∈ ⋃ b ∈ S q, O q b := by
-    rw [hcover]
-    exact mem_iUnion.mpr ⟨b₀,hown⟩
-  obtain ⟨b,hb⟩ := mem_iUnion.mp hun
-  obtain ⟨hbS,hbx⟩ := mem_iUnion.mp hb
-  refine ⟨⟨b,hbS⟩,hbx,?_⟩
-  exact schur_zero_of_same_kernel_finrank (A b.val) (A x) hbx.1 b.property.1.symm
+  obtain ⟨b,hbx⟩ := hcover q b₀
+  refine ⟨b,hbx,?_⟩
+  exact schur_zero_of_same_kernel_finrank (A b.val.val) (A x) hbx.1 b.val.property.1.symm
 
 /-- Restricting a fixed pivot equation to a plane and then transporting
 its derivative returns the actual kernel-to-cokernel derivative at the

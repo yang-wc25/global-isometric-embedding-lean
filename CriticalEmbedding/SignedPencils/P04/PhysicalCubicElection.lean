@@ -34,7 +34,11 @@ private def testRow (i : Fin 3) : Matrix (Fin 96) (Fin 96) ℝ :=
   M - M.transpose
 
 private theorem testRow_transpose (i : Fin 3) : (testRow i).transpose = -(testRow i) := by
-  simp [testRow, neg_sub]
+  let M : Matrix (Fin 96) (Fin 96) ℝ := fun a b => if a = 0 ∧ b = markIndex i then 1 else 0
+  apply Matrix.ext
+  intro k l
+  change M l k - M k l = -(M k l - M l k)
+  ring
 
 private def successfulTable : RawCubic :=
   prescribedContractionTables (testRow 0) (testRow 1) (testRow 2) 1
@@ -48,8 +52,10 @@ private theorem successfulTable_values :
   · rfl
   · apply Matrix.ext
     intro i j
+    have ht (h : Fin 3) (k : Fin 96) : testRow h 0 k =
+        (if (0 : Fin 96) = 0 ∧ k = markIndex h then 1 else 0) - (if k = 0 ∧ 0 = markIndex h then 1 else 0) := rfl
     fin_cases i <;> fin_cases j <;>
-      norm_num [physicalEvaluationMinor, markIndex, columnsOfRealImag, testRow, Matrix.one_apply]
+      norm_num [physicalEvaluationMinor, markIndex, columnsOfRealImag, ht, Matrix.one_apply]
 
 private def tableLine (R Z : RawCubic) (t : ℝ) : RawCubic := (1-t) • R + t • Z
 
@@ -71,7 +77,7 @@ private theorem eventually_det_to_identity {κ : Type*} [Fintype κ] [DecidableE
     apply Matrix.ext
     intro i j
     change (evalRingHom t) (P i j) = _
-    simp [P]
+    simp [P] <;> ring
   have hP : P.det ≠ 0 := by
     intro hz
     have h := heval 1
@@ -129,7 +135,7 @@ theorem exists_successful_physical_table_at_fixed_values
   have hnear : ∀ᶠ t : ℝ in 𝓝[≠] 0, target t ∈ obs '' U :=
     (h0 ▸ (hc.continuousWithinAt (s := {0}ᶜ) (x := (0:ℝ))).tendsto).eventually himage
   obtain ⟨t, ⟨p,hp,heq⟩, hgood⟩ := (hnear.and (eventually_compatible_tableLine R)).exists
-  refine ⟨p,hp,congrArg Prod.fst heq,?_⟩
+  refine ⟨p,hp,(show (obs p).1 = (target t).1 from congrArg Prod.fst heq),?_⟩
   have hpR : (fun ν μ => (obs p).2 (g,μ) ν) = tableLine R successfulTable t := by
     funext ν μ
     rw [heq]
@@ -156,10 +162,10 @@ theorem exists_simultaneous_physical_tables_at_fixed_values
   have hmap := (hs.hasStrictFDerivAt (by simp)).map_nhds_eq_of_surj (LinearMap.range_eq_top.mpr hd)
   have himg : obs '' U ∈ 𝓝 (obs 0) := hmap ▸ Filter.image_mem_map hU
   have hnear : ∀ᶠ t : ℝ in 𝓝[≠] 0, target t ∈ obs '' U :=
-    (ht₀ ▸ ht.continuousWithinAt (s := {0}ᶜ) (x := (0:ℝ))).tendsto.eventually himg
+    (ht₀ ▸ (ht.continuousWithinAt (s := {0}ᶜ) (x := (0:ℝ))).tendsto).eventually himg
   have hall := eventually_all.2 (fun g : G => eventually_compatible_tableLine (fun ν μ => w₀ (g,μ) ν))
   obtain ⟨t,⟨p,hp,heq⟩,hgood⟩ := (hnear.and hall).exists
-  refine ⟨p,hp,congrArg Prod.fst heq,?_⟩
+  refine ⟨p,hp,(show (obs p).1 = (target t).1 from congrArg Prod.fst heq),?_⟩
   intro g
   have hv : (fun ν μ => (obs p).2 (g,μ) ν) = tableLine (fun ν μ => w₀ (g,μ) ν) successfulTable t := by
     funext ν μ
@@ -219,10 +225,10 @@ coefficient. It supplies the physical covectors after right conjugation. -/
 def markedCovectorMap {V : Type*} [AddCommGroup V] [Module ℝ V]
     (e : Basis ι ℝ X) (Q : Fin 96 → LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)
     (weak : V →ₗ[ℝ] Module.Dual ℝ E) (velocity : J → E) (held : V →ₗ[ℝ] Matrix ι (Fin 96) ℝ) :
-    V →ₗ[ℝ] Matrix ι (Fin 96) ℝ := held +
+    V →ₗ[ℝ] Matrix ι (Fin 96) ℝ := held + (show V →ₗ[ℝ] Matrix ι (Fin 96) ℝ from
   LinearMap.pi fun i => LinearMap.pi fun a =>
     ∑ j, (mask j * Q a (β j) (β j) * e.repr (β j) i) •
-      ((LinearMap.applyₗ (R := ℝ) (velocity j)).comp weak)
+      ((LinearMap.applyₗ (R := ℝ) (velocity j)).comp weak))
 
 theorem markedCovectorMap_apply {V : Type*} [AddCommGroup V] [Module ℝ V]
     (e : Basis ι ℝ X) (Q : Fin 96 → LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)
@@ -317,7 +323,7 @@ theorem exists_fixed_value_normalized_physical_phase
     funext ν μ
     fin_cases ν <;> fin_cases μ <;>
       simp [obs, physicalCubicObservation, Xr,Xi,Fr,Fi,Fp,markedCovectorMap_apply, Xp,
-        markedPositionMap, markedPositionTable, weak, b', val, vel]
+        markedPositionMap, markedPositionTable, weak, b', val, vel] <;> rfl
   dsimp only at hmin
   rw [hraw] at hmin
   obtain ⟨hr,hrow⟩ := physical_compatibility_of_contraction_minors Xr Xi Fr Fi hmin

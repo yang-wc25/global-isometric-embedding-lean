@@ -24,11 +24,16 @@ variable {V S N P ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Finite
 
 /-- The position and covector matrices of the actual full jet, evaluated
 at the two ambient stresses supplied by the moving true kernel. -/
+def fullShapeJetTableFor {κ : Type*} (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
+    (ξ β : StrongDual ℝ V) (Q : κ → S) : Matrix ι κ ℝ × Matrix ι κ ℝ :=
+  (fun i k => (e.coord i) (contractionKernelCovectorOperator j.toLinearMap β (Q k)),
+   fun i k => metricRowCoefficient metric z.1 (mixedStressCovector j ξ β) (z.2 (e i) (Q k)))
+
 def fullShapeJetTable (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (e : Basis ι ℝ V) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
     (ξ β : StrongDual ℝ V) (Q : Fin 2 → S) : Matrix ι (Fin 2) ℝ × Matrix ι (Fin 2) ℝ :=
-  (fun i k => (e.coord i) (contractionKernelCovectorOperator j.toLinearMap β (Q k)),
-   fun i k => metricRowCoefficient metric z.1 (mixedStressCovector j ξ β) (z.2 (e i) (Q k)))
+  fullShapeJetTableFor j metric e z ξ β Q
 
 theorem metricRowRightInverse_smooth (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (C : S →L[ℝ] N) (hC : Function.Surjective C) :
@@ -40,6 +45,22 @@ theorem metricRowRightInverse_smooth (metric : S ≃L[ℝ] StrongDual ℝ S)
   have hi := (metricRowGram_isInvertible metric hm C hC).contDiffAt_map_inverse.comp C hG.contDiffAt
   exact contDiffAt_const.clm_comp (hT.contDiffAt.clm_comp hi)
 
+theorem fullShapeJetTableFor_smooth {κ Y : Type*} [Fintype κ] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C : Y → S →L[ℝ] N) (D : Y → V →L[ℝ] S →L[ℝ] N)
+    (ξ β : Y → StrongDual ℝ V) (Q : Y → κ → S) (y : Y)
+    (hC : Function.Surjective (C y)) (hCs : ContDiffAt ℝ ∞ C y) (hD : ContDiffAt ℝ ∞ D y)
+    (hξ : ContDiffAt ℝ ∞ ξ y) (hβ : ContDiffAt ℝ ∞ β y)
+    (hQ : ∀ k, ContDiffAt ℝ ∞ (fun x => Q x k) y) :
+    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTableFor j metric e (C x,D x) (ξ x) (β x) (Q x)).1) y ∧
+    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTableFor j metric e (C x,D x) (ξ x) (β x) (Q x)).2) y := by
+  have hA := (contractionKernelCovectorOperator j.toLinearMap).contDiff.contDiffAt.comp y hβ
+  have he := (hξ.clm_comp hA).clm_comp ((metricRowRightInverse_smooth metric hm (C y) hC).comp y hCs)
+  constructor <;> apply contDiffAt_pi.mpr <;> intro i <;> apply contDiffAt_pi.mpr <;> intro k
+  · exact (e.coord i).toContinuousLinearMap.contDiff.contDiffAt.comp y (hA.clm_apply (hQ k))
+  · exact he.clm_apply ((hD.clm_apply contDiffAt_const).clm_apply (hQ k))
+
 theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
@@ -49,12 +70,8 @@ theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace
     (hξ : ContDiffAt ℝ ∞ ξ y) (hβ : ContDiffAt ℝ ∞ β y)
     (hQ : ∀ k, ContDiffAt ℝ ∞ (fun x => Q x k) y) :
     ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).1) y ∧
-    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).2) y := by
-  have hA := (contractionKernelCovectorOperator j.toLinearMap).contDiff.contDiffAt.comp y hβ
-  have he := (hξ.clm_comp hA).clm_comp ((metricRowRightInverse_smooth metric hm (C y) hC).comp y hCs)
-  constructor <;> apply contDiffAt_pi.mpr <;> intro i <;> apply contDiffAt_pi.mpr <;> intro k
-  · exact (e.coord i).toContinuousLinearMap.contDiff.contDiffAt.comp y (hA.clm_apply (hQ k))
-  · exact he.clm_apply ((hD.clm_apply contDiffAt_const).clm_apply (hQ k))
+    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).2) y :=
+  fullShapeJetTableFor_smooth j metric hm e C D ξ β Q y hC hCs hD hξ hβ hQ
 
 /-- Both complex matrices are still the real/imaginary encoding of two
 real rows. A compatible pair with nonzero imaginary Hermitian entry

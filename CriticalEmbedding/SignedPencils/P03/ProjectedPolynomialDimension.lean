@@ -2,6 +2,7 @@ import CriticalEmbedding.SignedPencils.P03.AnalyticSingularCharts
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Analysis.Complex.Basic
 
 /-! # Dimension of the real locus of a complex polynomial projection
 
@@ -22,7 +23,7 @@ open scoped ContDiff
 
 abbrev ComplexChartPolynomial (n : ℕ) := MvPolynomial (Fin n) ℂ
 
-def realChartInclusion {n : ℕ} (x : RealChartSpace n) : Fin n → ℂ := fun i => x i
+def realChartInclusion {n : ℕ} (x : RealChartSpace n) : Fin n → ℂ := fun i => Complex.ofRealHom (x i)
 
 def realLocusOfComplexIdeal {n : ℕ} (I : Ideal (ComplexChartPolynomial n)) : Set (RealChartSpace n) :=
   {x | I ≤ RingHom.ker (MvPolynomial.eval (realChartInclusion x))}
@@ -31,11 +32,14 @@ private theorem eval_complex_on_real_analytic {n : ℕ} (p : ComplexChartPolynom
     (x : RealChartSpace n) : AnalyticAt ℝ (fun y => eval (realChartInclusion y) p) x := by
   induction p using MvPolynomial.induction_on with
   | C a => simpa only [eval_C] using (analyticAt_const (𝕜 := ℝ) (x := x) (v := a))
-  | add p q hp hq => simpa only [map_add] using hp.add hq
+  | add p q hp hq =>
+    change AnalyticAt ℝ (fun y => eval (realChartInclusion y) p + eval (realChartInclusion y) q) x
+    exact hp.add hq
   | mul_X p i hp =>
     have hi : AnalyticAt ℝ (fun z : RealChartSpace n => realChartInclusion z i) x :=
       (Complex.ofRealCLM.analyticAt _).comp ((ContinuousLinearMap.proj i).analyticAt x)
-    simpa only [map_mul,eval_X] using hp.mul hi
+    change AnalyticAt ℝ (fun y => eval (realChartInclusion y) p * realChartInclusion y i) x
+    exact hp.mul hi
 
 /-- Hilbert's basis theorem reduces the entire ideal, including ideals
 defined by elimination, to finitely many real analytic equations. -/

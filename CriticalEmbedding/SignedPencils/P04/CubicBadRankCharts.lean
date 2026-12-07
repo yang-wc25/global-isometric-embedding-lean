@@ -80,7 +80,8 @@ theorem cubicAlternatingRankChart_smooth (e : CubicPairPivot) : ContDiff ℝ ∞
 theorem cubicAlternatingRankChart_transpose (e : CubicPairPivot) (p : CubicPairParameters) :
     (cubicAlternatingRankChart e p).transpose = -(cubicAlternatingRankChart e p) := by
   ext i j
-  simp only [Matrix.transpose_apply,Matrix.neg_apply,cubicAlternatingRankChart]
+  change cubicAlternatingRankChart e p j i = -(cubicAlternatingRankChart e p i j)
+  unfold cubicAlternatingRankChart
   ring
 
 private theorem skew_rows_pivot_relation (A : CubicRankMatrix) (hs : A.transpose = -A) (hr : A.rank ≤ 2)

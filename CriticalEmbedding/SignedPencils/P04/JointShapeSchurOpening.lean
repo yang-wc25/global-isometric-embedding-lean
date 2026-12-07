@@ -171,8 +171,8 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
   let Q := fun z i => rankQKernelGraph C₀ (C z) (q z i)
   let τ := fun z => rankQKernelGraph C₀ (C z) σ
   have hCs : ContDiff ℝ ∞ C := contDiff_fst.comp contDiff_fst
-  have hw : ContDiff ℝ ∞ w := hCs.prodMk ((contDiff_snd.comp contDiff_fst).smul (hsZ.comp contDiff_snd))
-  have hw₀ (t : ℝ) : w ((C₀,0),t) = (C₀,0) := by simp [w,C]
+  have hw : ContDiff ℝ ∞ w := hCs.prodMk (contDiff_real_smul_operator (contDiff_snd.comp contDiff_fst) (hsZ.comp contDiff_snd))
+  have hw₀ (t : ℝ) : w ((C₀,0),t) = (C₀,0) := Prod.ext rfl (zero_smul ℝ (Z t))
   have hp₀ (t : ℝ) : p ((C₀,0),t) = 0 := by simp [p,hw₀,hφ₀]
   have hξ₀ (t : ℝ) : ξ ((C₀,0),t) = u := by simp [ξ,hp₀]
   have hA₀ (t : ℝ) : A ((C₀,0),t) = B := by simp [A,C,hξ₀,shapeTrivializedPencil_self,B]
@@ -238,8 +238,11 @@ theorem exists_full_shape_opening_geometry {κ : Type*} [Fintype κ] [DecidableE
       change ⟪schurCokernelGraph B (A z) (v z i),A z β⟫_ℝ = 0
       rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ hpi,hSch]
       change ⟪v z i,z.1.2 • Z z.2 (rankQKernelProjection B β)⟫_ℝ = 0
-      fin_cases i <;> simp [v,real_inner_smul_right,(hlZ z.2 (rankQKernelProjection B β)).1,
-        (hlZ z.2 (rankQKernelProjection B β)).2]
+      have hleft : ⟪v z i,Z z.2 (rankQKernelProjection B β)⟫_ℝ = 0 := by
+        fin_cases i
+        · exact (hlZ z.2 (rankQKernelProjection B β)).1
+        · exact (hlZ z.2 (rankQKernelProjection B β)).2
+      rw [real_inner_smul_right,hleft,mul_zero]
     · intro hz
       have hker : (rankQSchur B (A z)).ker = (Z z.2).ker := by
         rw [hSch]

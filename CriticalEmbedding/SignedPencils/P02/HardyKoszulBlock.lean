@@ -32,8 +32,11 @@ theorem koszulFlip_self (i : ι) (s : KoszulFaces ι) : koszulFlip i (koszulFlip
 
 theorem koszulFlip_comm (i j : ι) (s : KoszulFaces ι) :
     koszulFlip i (koszulFlip j s) = koszulFlip j (koszulFlip i s) := by
-  funext k
-  by_cases hi : k = i <;> by_cases hj : k = j <;> simp [koszulFlip,hi,hj]
+  by_cases h : i = j
+  · subst j
+    rfl
+  · funext k
+    by_cases hi : k = i <;> by_cases hj : k = j <;> simp_all [koszulFlip]
 
 private def bitSign (b : Bool) : ℝ := if b then -1 else 1
 
@@ -80,7 +83,15 @@ theorem koszulFaceSign_flip (j i : ι) (s : KoszulFaces ι) :
 def koszulClifford (i : ι) : Module.End ℂ (KoszulFaceSpace ι) where
   toFun x := WithLp.toLp 2 (fun s => (koszulFaceSign i s : ℂ) * x (koszulFlip i s))
   map_add' x y := (WithLp.ext_iff 2).mpr (funext fun _ => mul_add _ _ _)
-  map_smul' c x := (WithLp.ext_iff 2).mpr (funext fun _ => mul_smul_comm _ _ _)
+  map_smul' c x := by
+    apply (WithLp.ext_iff 2).mpr
+    funext s
+    change (koszulFaceSign i s : ℂ) * (c * x (koszulFlip i s)) =
+      c * ((koszulFaceSign i s : ℂ) * x (koszulFlip i s))
+    exact mul_left_comm _ _ _
+
+private theorem koszulClifford_at (i : ι) (x : KoszulFaceSpace ι) (s : KoszulFaces ι) :
+    koszulClifford i x s = (koszulFaceSign i s : ℂ) * x (koszulFlip i s) := rfl
 
 theorem koszulClifford_involution (i : ι) :
     koszulClifford i * koszulClifford i = 1 := by
@@ -122,8 +133,11 @@ theorem koszulClifford_symmetric (i : ι) (x y : KoszulFaceSpace ι) :
       simp only [koszulFlip_self,koszulFaceSign_flip,if_neg (lt_irrefl _)]
       change inner ℂ ((koszulFaceSign i s : ℂ) • x (koszulFlip i s)) (y s) =
         inner ℂ (x (koszulFlip i s)) ((koszulFaceSign i s : ℂ) • y s)
-      simp [inner_smul_left,inner_smul_right]
-    _ = _ := e.sum_comp (fun s => inner ℂ (x s) (koszulClifford i y s))
+      rw [inner_smul_left (𝕜 := ℂ) _ _ (koszulFaceSign i s : ℂ),
+        inner_smul_right (𝕜 := ℂ) _ _ (koszulFaceSign i s : ℂ),Complex.conj_ofReal]
+    _ = _ := by
+      simpa only [e,koszulClifford_at,Equiv.coe_fn_mk] using
+        e.sum_comp (fun s => inner ℂ (x s) (koszulClifford i y s))
 
 def koszulCliffordVector (v : ι → ℝ) : Module.End ℂ (KoszulFaceSpace ι) :=
   ∑ i, (v i : ℂ) • koszulClifford i
@@ -135,8 +149,15 @@ theorem koszulCliffordVector_square (v : ι → ℝ) :
   let F (i j : ι) := ((v i : ℂ) * v j) • (koszulClifford i * koszulClifford j)
   let D := koszulCliffordVector v
   have hmul : D * D = ∑ i, ∑ j, F i j := by
-    simp [D,koszulCliffordVector,F,Finset.sum_mul,Finset.mul_sum,smul_mul_assoc,mul_smul_comm,
-      smul_smul]
+    change (∑ i, (v i : ℂ) • koszulClifford i) * (∑ j, (v j : ℂ) • koszulClifford j) = _
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    change ((v i : ℂ) • koszulClifford i) * ((v j : ℂ) • koszulClifford j) = _
+    rw [smul_mul_assoc,mul_smul_comm,smul_smul]
   have hpair (i j : ι) : F i j + F j i =
       if i = j then ((v i : ℂ)^2) • ((1 : Module.End ℂ (KoszulFaceSpace ι)) + 1) else 0 := by
     by_cases h : i = j
@@ -191,7 +212,11 @@ theorem koszulFaceParity_flip (i : ι) (s : KoszulFaces ι) :
 def koszulBlockParity : Module.End ℂ (KoszulFaceSpace ι) where
   toFun x := WithLp.toLp 2 (fun s => (koszulFaceParity s : ℂ) * x s)
   map_add' x y := (WithLp.ext_iff 2).mpr (funext fun _ => mul_add _ _ _)
-  map_smul' c x := (WithLp.ext_iff 2).mpr (funext fun _ => mul_smul_comm _ _ _)
+  map_smul' c x := by
+    apply (WithLp.ext_iff 2).mpr
+    funext s
+    change (koszulFaceParity s : ℂ) * (c * x s) = c * ((koszulFaceParity s : ℂ) * x s)
+    exact mul_left_comm _ _ _
 
 theorem koszulBlockParity_sq (x : KoszulFaceSpace ι) : koszulBlockParity (koszulBlockParity x) = x := by
   apply (WithLp.ext_iff 2).mpr
@@ -234,7 +259,10 @@ def koszulBlockWeight {m : ℕ} (γ : Fin m → ℕ) (i : KoszulSupport γ) : �
   Real.sqrt ((γ i.val : ℝ) / koszulBlockDegree γ)
 
 def hardyKoszulBlock {m : ℕ} (γ : Fin m → ℕ) : KoszulBlock γ →L[ℂ] KoszulBlock γ :=
-  (koszulCliffordVector (koszulBlockWeight γ)).toContinuousLinearMap
+  LinearMap.toContinuousLinearMap (koszulCliffordVector (koszulBlockWeight γ))
+
+private theorem hardyKoszulBlock_at {m : ℕ} (γ : Fin m → ℕ) (x : KoszulBlock γ) :
+    hardyKoszulBlock γ x = koszulCliffordVector (koszulBlockWeight γ) x := rfl
 
 theorem koszulBlockDegree_pos {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) : 0 < koszulBlockDegree γ := by
   obtain ⟨i,hi⟩ := Function.ne_iff.mp h
@@ -253,6 +281,7 @@ theorem hardyKoszulBlock_involution {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0
         ← Finset.sum_div]
       exact div_self hd.ne'
     exact_mod_cast hr
+  simp only [hardyKoszulBlock_at]
   change (koszulCliffordVector (koszulBlockWeight γ) *
     koszulCliffordVector (koszulBlockWeight γ)) x = x
   rw [koszulCliffordVector_square,hw,one_smul,Module.End.one_apply]
@@ -262,8 +291,9 @@ theorem hardyKoszulBlock_injective {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0)
   Function.LeftInverse.injective (hardyKoszulBlock_involution h)
 
 theorem hardyKoszulBlock_symmetric {m : ℕ} (γ : Fin m → ℕ) (x y : KoszulBlock γ) :
-    inner ℂ (hardyKoszulBlock γ x) y = inner ℂ x (hardyKoszulBlock γ y) :=
-  koszulCliffordVector_symmetric _ _ _
+    inner ℂ (hardyKoszulBlock γ x) y = inner ℂ x (hardyKoszulBlock γ y) := by
+  simp only [hardyKoszulBlock_at]
+  exact koszulCliffordVector_symmetric (koszulBlockWeight γ) x y
 
 theorem hardyKoszulBlock_norm {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) (x : KoszulBlock γ) :
     ‖hardyKoszulBlock γ x‖ = ‖x‖ := by
@@ -278,7 +308,7 @@ theorem hardyKoszulBlock_vacuum (m : ℕ) :
   letI : IsEmpty (KoszulSupport (0 : Fin m → ℕ)) := ⟨fun i => (Nat.lt_irrefl 0 i.property).elim⟩
   constructor
   · ext x : 1
-    simp [hardyKoszulBlock,koszulCliffordVector]
+    simp [hardyKoszulBlock_at,koszulCliffordVector]
   · simp [KoszulBlock,KoszulFaceSpace,KoszulFaces]
 
 end CriticalEmbedding.SignedPencils.P02

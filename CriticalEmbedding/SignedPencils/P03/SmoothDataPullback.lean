@@ -161,7 +161,9 @@ theorem actual_parameter_fiber_image_null {p m a k : ℕ}
       have hfull := ((hEq.contDiffAt (hO.mem_nhds hw.1)).differentiableAt (by simp)).hasFDerivAt.comp w.1.1 hemb
       have hparam := ((hF.contDiffAt (hD.mem_nhds hw.1.1)).differentiableAt (by simp)).hasFDerivAt.comp w.1.1 hpair
       have hd : HasFDerivAt (fun q : P => F (q,w.1.2) - fiber (w.1.2,w.2)) derivParam w.1.1 := by
-        simpa only [sub_zero] using hparam.sub (hasFDerivAt_const (fiber (w.1.2,w.2)) w.1.1)
+        have h := hparam.sub (hasFDerivAt_const (fiber (w.1.2,w.2)) w.1.1)
+        rw [sub_zero] at h
+        exact h
       change HasFDerivAt (fun q : P => F (q,w.1.2) - fiber (w.1.2,w.2))
         ((fderiv ℝ equation w).comp inc) w.1.1 at hfull
       exact hfull.unique hd
@@ -172,7 +174,7 @@ theorem actual_parameter_fiber_image_null {p m a k : ℕ}
     have hr : finrank ℝ (fderiv ℝ equation w).range = k := by
       rw [LinearMap.range_eq_top.mpr honto,finrank_top]
       simp
-    have hc : finrank ℝ E < finrank ℝ P + finrank ℝ (fderiv ℝ equation w).range := by
+    have hc : finrank ℝ E < p + finrank ℝ (fderiv ℝ equation w).range := by
       simp only [E,P,M,Z,Module.finrank_prod,Module.finrank_pi, Fintype.card_fin,
         Module.finrank_self,mul_one,hr]
       omega
@@ -211,7 +213,11 @@ theorem exists_parameter_avoiding_actual_fibers {p m k : ℕ} {I : Type*} [Count
     actual_parameter_fiber_image_null D hD F hF hsub (U i) (hU i) (fiber i) (hfiber i) (hcost i)
   have hgood (i : I) : ∀ᵐ q : Fin p → ℝ, q ∉ bad i := by
     apply ae_iff.mpr
-    simpa only [not_not] using hnull i
+    have he : {q : Fin p → ℝ | ¬ q ∉ bad i} = bad i := by
+      ext q
+      exact not_not
+    rw [he]
+    exact hnull i
   have hall : ∀ᵐ q : Fin p → ℝ, ∀ i, q ∉ bad i := ae_all_iff.mpr hgood
   obtain ⟨q,hq,havoid⟩ := MeasureTheory.Measure.exists_mem_of_measure_ne_zero_of_ae
     (hO.measure_pos volume hne).ne' (ae_restrict_of_ae hall)

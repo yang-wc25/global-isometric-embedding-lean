@@ -105,7 +105,12 @@ def tensorAssocIso (P Q R : FiniteProjectorBundle.{u,v} B) :
       R.projection b r) =
     (P.tensor (Q.tensor R)).projection b (e (tensorModelEquiv _ _ t ⊗ₜ[ℂ] r))
   induction t using TensorProduct.inductionOn with
-  | tmul p q => simp only [tensorOperator_tmul, he, outer, inner]
+  | tmul p q =>
+    simp only [tensorOperator_tmul, he]
+    let v := tensorModelEquiv Q.space R.space (q ⊗ₜ[ℂ] r)
+    let lift := fun w : (Q.tensor R).space =>
+      tensorModelEquiv P.space (Q.tensor R).space (P.projection b p ⊗ₜ[ℂ] w)
+    exact (congrArg lift (inner q r).symm).trans (outer p v).symm
   | add x y hx hy =>
     simp only [map_add, TensorProduct.add_tmul, hx, hy]
     all_goals exact (map_add ((P.tensor (Q.tensor R)).projection b) _ _).symm

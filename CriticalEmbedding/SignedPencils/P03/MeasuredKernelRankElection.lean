@@ -3,6 +3,7 @@ import CriticalEmbedding.SignedPencils.P03.WeakKernelContinuation
 import GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
 import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
 import Mathlib.MeasureTheory.Measure.OpenPos
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! # High corank exclusion for the original measured kernel
 
@@ -28,19 +29,31 @@ variable {W E Z : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
 
-def measuredStackLeft : (W →L[ℝ] E) →L[ℝ] (W →L[ℝ] E × Z) :=
-  (ContinuousLinearMap.compL ℝ W E (E × Z)) (ContinuousLinearMap.inl ℝ E Z)
+abbrev MeasuredStackTarget (E Z : Type*) [AddCommGroup E] [Module ℝ E]
+    [AddCommGroup Z] [Module ℝ Z] := EuclideanSpace ℝ (Fin (finrank ℝ (E × Z)))
 
-def measuredStackRight : (W →L[ℝ] Z) →L[ℝ] (W →L[ℝ] E × Z) :=
-  (ContinuousLinearMap.compL ℝ W Z (E × Z)) (ContinuousLinearMap.inr ℝ E Z)
+def measuredStackCoordinates : (E × Z) ≃L[ℝ] MeasuredStackTarget E Z :=
+  (finBasis ℝ (E × Z)).equivFun.toContinuousLinearEquiv.trans
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (finrank ℝ (E × Z)) => ℝ)).symm
 
-def measuredStack (C : W →L[ℝ] E) (R : W →L[ℝ] Z) : W →L[ℝ] E × Z :=
+def measuredStackLeft : (W →L[ℝ] E) →L[ℝ] (W →L[ℝ] MeasuredStackTarget E Z) :=
+  (ContinuousLinearMap.compL ℝ W E (MeasuredStackTarget E Z))
+    ((measuredStackCoordinates (E := E) (Z := Z)).toContinuousLinearMap.comp
+      (ContinuousLinearMap.inl ℝ E Z))
+
+def measuredStackRight : (W →L[ℝ] Z) →L[ℝ] (W →L[ℝ] MeasuredStackTarget E Z) :=
+  (ContinuousLinearMap.compL ℝ W Z (MeasuredStackTarget E Z))
+    ((measuredStackCoordinates (E := E) (Z := Z)).toContinuousLinearMap.comp
+      (ContinuousLinearMap.inr ℝ E Z))
+
+def measuredStack (C : W →L[ℝ] E) (R : W →L[ℝ] Z) : W →L[ℝ] MeasuredStackTarget E Z :=
   measuredStackLeft C + measuredStackRight R
 
 @[simp] theorem measuredStack_apply (C : W →L[ℝ] E) (R : W →L[ℝ] Z) (w : W) :
-    measuredStack C R w = (C w,R w) := by
-  change (C w,0)+(0,R w) = (C w,R w)
-  simp
+    measuredStack C R w = measuredStackCoordinates (C w,R w) := by
+  change measuredStackCoordinates (C w,0) + measuredStackCoordinates (0,R w) = _
+  rw [← map_add]
+  simp only [Prod.mk_add_mk,add_zero,zero_add]
 
 theorem measuredStack_ker (C : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     (measuredStack C R).ker = C.ker ⊓ R.ker := by
@@ -49,22 +62,26 @@ theorem measuredStack_ker (C : W →L[ℝ] E) (R : W →L[ℝ] Z) :
   rw [measuredStack_apply]
   constructor
   · intro h
-    exact ⟨congrArg Prod.fst h,congrArg Prod.snd h⟩
+    have hp : (C w,R w) = 0 :=
+      (measuredStackCoordinates (E := E) (Z := Z)).injective
+        (h.trans (map_zero _).symm)
+    exact ⟨congrArg Prod.fst hp,congrArg Prod.snd hp⟩
   · rintro ⟨hC,hR⟩
-    exact Prod.ext hC hR
+    rw [hC,hR]
+    exact map_zero _
 
 /-- The stack kernel and the evaluation kernel inside the original
 measurement kernel are identified by the unchanged ambient vector. -/
 def measuredStackKernelEquiv (C : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     (measuredStack C R).ker ≃ₗ[ℝ] (R.domRestrict C.ker).ker where
   toFun w := ⟨⟨w.val,by
-    have h := congrArg Prod.fst w.property
-    simpa only [measuredStack_apply] using h⟩,by
-      have h := congrArg Prod.snd w.property
-      simpa only [measuredStack_apply] using h⟩
+    have h : w.val ∈ C.ker ⊓ R.ker := (measuredStack_ker C R) ▸ w.property
+    exact h.1⟩,by
+      have h : w.val ∈ C.ker ⊓ R.ker := (measuredStack_ker C R) ▸ w.property
+      exact h.2⟩
   invFun w := ⟨w.val.val,by
-    rw [measuredStack_apply]
-    exact Prod.ext w.val.property w.property⟩
+    rw [measuredStack_ker]
+    exact ⟨w.val.property,w.property⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -79,15 +96,20 @@ theorem measuredStack_normal_surjective (C : W →L[ℝ] E) (R : W →L[ℝ] Z)
   obtain ⟨S,hS⟩ := R.exists_rightInverse_of_surjective hR
   apply (angular_normal_surjective_iff_decomposition _ _).mpr
   intro F
-  let A := S.comp ((ContinuousLinearMap.snd ℝ E Z).comp F)
-  let D := (ContinuousLinearMap.fst ℝ E Z).comp F - C.comp A
+  let e := measuredStackCoordinates (E := E) (Z := Z)
+  let F₀ := e.symm.toContinuousLinearMap.comp F
+  let A := S.comp ((ContinuousLinearMap.snd ℝ E Z).comp F₀)
+  let D := (ContinuousLinearMap.fst ℝ E Z).comp F₀ - C.comp A
   refine ⟨D,0,A,?_⟩
   ext w
+  apply e.symm.injective
+  change e.symm (e (D w,0) + 0 + measuredStack C R (A w)) = e.symm (F w)
+  rw [measuredStack_apply, map_add,map_add,map_zero,e.symm_apply_apply,e.symm_apply_apply,add_zero]
   apply Prod.ext
-  · change (F w).1-C (A w)+0+C (A w) = (F w).1
+  · change (F₀ w).1-C (A w)+C (A w) = (F₀ w).1
     abel
-  · change 0+0+R (S (F w).2) = (F w).2
-    simpa only [zero_add] using DFunLike.congr_fun hS (F w).2
+  · change 0+R (S (F₀ w).2) = (F₀ w).2
+    simpa only [zero_add] using DFunLike.congr_fun hS (F₀ w).2
 
 end Stack
 
@@ -182,9 +204,16 @@ theorem measuredStack_parameter_derivative {p : ℕ}
   let P := Fin p → ℝ
   let left := measuredStackLeft (W := W) (E := E) (Z := Z)
   let right := measuredStackRight (W := W) (E := E) (Z := Z)
-  have hfull : HasFDerivAt (fun z : P × M => measuredStack (C z) (R z.2))
-      (left.comp (fderiv ℝ C x)+right.comp (fderiv ℝ (fun z : P × M => R z.2) x)) x :=
-    (left.hasFDerivAt.comp x hC.hasFDerivAt).add (right.hasFDerivAt.comp x hR.hasFDerivAt)
+  have hleft := HasFDerivAt.comp (𝕜 := ℝ) (E := P × M) (F := W →L[ℝ] E)
+    (G := W →L[ℝ] MeasuredStackTarget E Z) (f := C) (f' := fderiv ℝ C x)
+    (g := left) (g' := left) x left.hasFDerivAt hC.hasFDerivAt
+  have hright := HasFDerivAt.comp (𝕜 := ℝ) (E := P × M) (F := W →L[ℝ] Z)
+    (G := W →L[ℝ] MeasuredStackTarget E Z) (f := fun z : P × M => R z.2)
+    (f' := fderiv ℝ (fun z : P × M => R z.2) x)
+    (g := right) (g' := right) x right.hasFDerivAt hR.hasFDerivAt
+  have hfull := hleft.add hright
+  change HasFDerivAt (fun z : P × M => measuredStack (C z) (R z.2))
+    (left.comp (fderiv ℝ C x)+right.comp (fderiv ℝ (fun z : P × M => R z.2) x)) x at hfull
   have hi : HasFDerivAt (fun q : P => (q,x.2)) (ContinuousLinearMap.inl ℝ P M) x.1 :=
     (hasFDerivAt_id x.1).prodMk (hasFDerivAt_const x.2 x.1)
   have hactual := hfull.comp x.1 hi
@@ -215,8 +244,8 @@ theorem measuredKernel_highCorank_projection_null {p : ℕ}
   have hF : ContDiffOn ℝ ∞ F O :=
     ((measuredStackLeft (W := W) (E := E) (Z := Z)).contDiff.comp_contDiffOn hC).add
       ((measuredStackRight (W := W) (E := E) (Z := Z)).contDiff.comp_contDiffOn hR)
-  have hsquare' : finrank ℝ W = finrank ℝ (E × Z) := by
-    rw [Module.finrank_prod]
+  have hsquare' : finrank ℝ W = finrank ℝ (MeasuredStackTarget E Z) := by
+    rw [← (measuredStackCoordinates (E := E) (Z := Z)).toLinearEquiv.finrank_eq,Module.finrank_prod]
     exact hsquare
   have hnormal (z : P × M) (hz : z ∈ O) :
       Function.Surjective ((rankQNormalBlock (F z)).comp (fderiv ℝ F z)) := by

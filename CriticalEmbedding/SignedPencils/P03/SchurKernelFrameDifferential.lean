@@ -141,14 +141,41 @@ theorem continuedSchurWitness_hasDerivAt (Q D T N : A →ₗ[ℝ] B →ₗ[ℝ] 
   simp_rw [hfun]
   simpa using (hasDerivAt_const (0 : ℝ) (T a b)).add ((hasDerivAt_id (0 : ℝ)).mul_const (N a b))
 
+def schurFramePivot (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : Prop :=
+  (rankQBlockA (bilinearKernelOperator Q) (bilinearKernelOperator F)).IsInvertible ∧
+  (rankQBlockA (bilinearKernelOperator Q.flip) (bilinearKernelOperator F.flip)).IsInvertible
+
+theorem schurFramePivot_self (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : schurFramePivot Q Q := by
+  constructor <;> rw [rankQBlockA_self] <;> exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
+
+theorem schurFramePivot_isOpen (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) :
+    IsOpen {z : HC (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) | schurFramePivot Q ((schurCoordinates _).symm z)} := by
+  let e := schurCoordinates (A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+  let D := (bilinearKernelOperator.toLinearMap.comp e.symm.toLinearMap).toContinuousLinearMap
+  let T := ((bilinearKernelOperator (A := B) (B := A)).toLinearMap.comp
+    (LinearMap.lflip.toLinearMap.comp e.symm.toLinearMap)).toContinuousLinearMap
+  exact (ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage
+    ((rankQBlockA_contDiff (bilinearKernelOperator Q)).continuous.comp D.continuous)).inter
+    (ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage
+      ((rankQBlockA_contDiff (bilinearKernelOperator Q.flip)).continuous.comp T.continuous))
+
+private theorem graph_contDiffAt_pivot {V H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (B A : V →L[ℝ] H) (x : B.ker) (hp : (rankQBlockA B A).IsInvertible) :
+    ContDiffAt ℝ ∞ (fun T => rankQKernelGraph B T x) A := by
+  have hi := hp.contDiffAt_map_inverse.comp A (rankQBlockA_contDiff B).contDiffAt
+  have hg : ContDiffAt ℝ ∞ (rankQKernelGraph B) A :=
+    contDiffAt_const.sub (contDiffAt_const.clm_comp (hi.clm_comp (rankQBlockN_contDiff B).contDiffAt))
+  exact hg.clm_apply contDiffAt_const
+
 /-- Smoothness of both genuine graphs and the evaluated reading on a
 parameter germ, with finite-dimensional coordinates on the algebraic
 bilinear spaces. -/
-theorem continuedSchurFrameReading_contDiffAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+theorem continuedSchurFrameReading_contDiffAt_pivot {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (z : Z) (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (F T : Z → A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
     (hF : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (F s)) z)
     (hT : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (T s)) z)
-    (h₀ : F z = Q) (a : Q.ker) (b : Q.flip.ker) :
+    (hp : schurFramePivot Q (F z)) (a : Q.ker) (b : Q.flip.ker) :
     ContDiffAt ℝ ∞ (fun s => continuedSchurFrameReading Q (F s) (T s) a b) z := by
   let E := schurCoordinates (A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
   let left := (bilinearKernelOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
@@ -178,14 +205,18 @@ theorem continuedSchurFrameReading_contDiffAt {Z : Type*} [NormedAddCommGroup Z]
     exact tests.contDiff.contDiffAt.comp z hT
   let i : (bilinearKernelOperator Q).ker := ⟨schurCoordinates A a,bilinearKernelOperator_kills Q _ a.property⟩
   let j : (bilinearKernelOperator Q.flip).ker := ⟨schurCoordinates B b,bilinearKernelOperator_kills Q.flip _ b.property⟩
-  have hi := (kernelGraph_continues_on_equal_rank (bilinearKernelOperator Q) i).2.1
-  have hj := (kernelGraph_continues_on_equal_rank (bilinearKernelOperator Q.flip) j).2.1
-  have hi' : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph (bilinearKernelOperator Q) T i)
-      (bilinearKernelOperator (F z)) := by simpa only [h₀] using hi
-  have hj' : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph (bilinearKernelOperator Q.flip) T j)
-      (bilinearKernelOperator (F z).flip) := by simpa only [h₀] using hj
+  have hi' := graph_contDiffAt_pivot _ _ i hp.1
+  have hj' := graph_contDiffAt_pivot _ _ j hp.2
   have hl' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q (F s) a) z := hi'.comp z hl
   have hr' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q.flip (F s).flip b) z := hj'.comp z hr
   exact (ht.clm_apply hl').clm_apply hr'
+
+theorem continuedSchurFrameReading_contDiffAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (z : Z) (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (F T : Z → A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (hF : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (F s)) z)
+    (hT : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (T s)) z)
+    (h₀ : F z = Q) (a : Q.ker) (b : Q.flip.ker) :
+    ContDiffAt ℝ ∞ (fun s => continuedSchurFrameReading Q (F s) (T s) a b) z :=
+  continuedSchurFrameReading_contDiffAt_pivot z Q F T hF hT (h₀.symm ▸ schurFramePivot_self Q) a b
 
 end CriticalEmbedding.SignedPencils.P03

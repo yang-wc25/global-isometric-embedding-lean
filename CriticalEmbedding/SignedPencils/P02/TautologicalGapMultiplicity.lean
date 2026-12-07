@@ -110,6 +110,8 @@ private theorem complexRows_twist {n : ℕ} (b : Basis (Fin n) ℝ E)
   | add q r hq hr =>
     simp only [map_add, Pi.add_apply, hq, hr]
 
+set_option maxRecDepth 16000 in
+set_option maxHeartbeats 800000 in
 /-- The entire twisted source is precisely one copy of the complex sign
 line per coefficient, by an ambient continuous linear equivalence. -/
 def tautologicalMultiplicityIso {n : ℕ} (hE : finrank ℝ E = n)
@@ -119,7 +121,11 @@ def tautologicalMultiplicityIso {n : ℕ} (hE : finrank ℝ E = n)
   apply Iso.ofAmbientEquiv (complexOutputRows (V := V) b).toContinuousLinearEquiv
   intro x w
   funext i
-  exact complexRows_twist b (t x) w i
+  change complexOutputRows (V := V) b
+      (complexifyMap (projectiveTensorProjector (1 : E →L[ℝ] E) (t x)).toLinearMap w) i =
+    complexifyMap (projectiveTensorProjector (1 : ℝ →L[ℝ] ℝ) (t x)).toLinearMap
+      (complexOutputRows (V := V) b w i)
+  exact complexRows_twist (V := V) (E := E) b (t x) w i
 
 theorem tautologicalMultiplicity_class {n : ℕ} (hE : finrank ℝ E = n)
     (t : B → ProjectiveTestPlane V) (ht : Continuous t) :

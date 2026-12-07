@@ -1,0 +1,348 @@
+import CriticalEmbedding.SignedPencils.P03.SchurKernelFrameDifferential
+
+/-! # The Jacobian of the joint normal and witness equations
+
+All directions of each material frame are coordinates of a single
+linear map. The numerical rank counts the differential of a single
+system. Its second component is expressed in the fixed dual of the
+tested plane after taking derivatives in finite real coordinates.
+-/
+
+noncomputable section
+
+namespace CriticalEmbedding.SignedPencils.P03
+
+open Module Submodule Set Filter Topology SignedPencilScratch
+open scoped ContDiff BigOperators
+
+variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+  [AddCommGroup E] [Module ℝ E] {G r : ℕ}
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (P : Submodule ℝ X)
+  (u : Fin G → X) (L : (i : Fin G) → Basis (Fin r) ℝ (leftAt W C (u i)))
+  (R : (i : Fin G) → Basis (Fin r) ℝ (rightAt W C (u i)))
+  (Λ : Fin G → Matrix (Fin r) (Fin r) ℝ)
+
+local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+
+private abbrev Shape := C.ker →ₗ[ℝ] W
+private abbrev Bil := C.ker →ₗ[ℝ] X →ₗ[ℝ] ℝ
+
+private def shapeReading (v : X) : Shape W C →ₗ[ℝ] Bil W C where
+  toFun T := (W.subtype.flip v).comp T
+  map_add' _ _ := by ext; simp
+  map_smul' _ _ := by ext; simp
+
+private def oldReading (v : X) : Bil W C := (kernelForm W C).flip v
+
+private theorem shapeReading_smooth (v : X) :
+    ContDiff ℝ ∞ (fun x : CubicKernelCoordinates (Shape W C) =>
+      cubicKernelCoordinatesEquiv (Bil W C) (shapeReading W C v
+        ((cubicKernelCoordinatesEquiv (Shape W C)).symm x))) :=
+  (((cubicKernelCoordinatesEquiv (Bil W C)).toLinearMap.comp (shapeReading W C v)).comp
+    (cubicKernelCoordinatesEquiv (Shape W C)).symm.toLinearMap).toContinuousLinearMap.contDiff
+
+/-- The original directions and matrix witnesses are used also away
+from the center, with each nominated left and right basis continued
+via its own true Schur graph. -/
+def movingSchurFrameEquations (T : Shape W C) (v : Fin G → X) :
+    SchurNormalArray G r × (Fin G → Fin (finrank ℝ P) → ℝ) :=
+  let Q := fun i => oldReading W C (u i)
+  let F := fun i => shapeReading W C (v i) T
+  (fun i a t => continuedSchurFrameReading (Q i) (F i) (F i) (L i a) (R i t),
+   fun i h => ∑ a, ∑ t, Λ i a t *
+     continuedSchurFrameReading (Q i) (F i) (shapeReading W C (finBasis ℝ P h : X) T) (L i a) (R i t))
+
+def jointSchurFrameEquations (T : Shape W C) :=
+  movingSchurFrameEquations W C P u L R Λ T u
+
+private def jointCoordinates :
+    (SchurNormalArray G r × (Fin G → Module.Dual ℝ P)) ≃ₗ[ℝ]
+      (SchurNormalArray G r × (Fin G → Fin (finrank ℝ P) → ℝ)) :=
+  (LinearEquiv.refl ℝ _).prodCongr (LinearEquiv.piCongrRight fun _ => ((finBasis ℝ P).constr ℝ).symm)
+
+private def rawSchurEquations (x : CubicKernelCoordinates (Shape W C)) :=
+  jointSchurFrameEquations W C P u L R Λ ((cubicKernelCoordinatesEquiv _).symm x)
+
+private def frameCenter : CubicKernelCoordinates (Shape W C) := cubicKernelCoordinatesEquiv _ C.ker.subtype
+
+theorem rawSchurEquations_smoothAt :
+    ContDiffAt ℝ ∞ (rawSchurEquations W C P u L R Λ) (frameCenter W C) := by
+  let c := frameCenter W C
+  let e := cubicKernelCoordinatesEquiv (Shape W C)
+  let F (v : X) (x : CubicKernelCoordinates (Shape W C)) := shapeReading W C v (e.symm x)
+  have h₀ (v : X) : F v c = oldReading W C v := by
+    change shapeReading W C v (e.symm (e C.ker.subtype)) = _
+    rw [e.symm_apply_apply]
+    rfl
+  have h (i : Fin G) (a t : Fin r) (v : X) : ContDiffAt ℝ ∞ (fun x =>
+      continuedSchurFrameReading (oldReading W C (u i)) (F (u i) x) (F v x) (L i a) (R i t)) c :=
+    continuedSchurFrameReading_contDiffAt c _ _ _ (shapeReading_smooth W C (u i)).contDiffAt
+      (shapeReading_smooth W C v).contDiffAt (h₀ (u i)) _ _
+  apply ContDiffAt.prodMk
+  · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t => h i a t (u i)
+  · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun j =>
+      ContDiffAt.sum fun a _ => ContDiffAt.sum fun t _ => contDiffAt_const.mul (h i a t (finBasis ℝ P j : X))
+
+/-- The actual joint derivative, with its output dual readings restored
+to the intrinsic tested plane. -/
+def jointSchurFrameJacobian : CubicKernelCoordinates (Shape W C) →ₗ[ℝ]
+    (SchurNormalArray G r × (Fin G → Module.Dual ℝ P)) :=
+  (jointCoordinates (G := G) (r := r) P).symm.toLinearMap.comp
+    (fderiv ℝ (rawSchurEquations W C P u L R Λ) (frameCenter W C)).toLinearMap
+
+private def shapeLine (δ : Shape W C) (t : ℝ) : CubicKernelCoordinates (Shape W C) :=
+  frameCenter W C + t • cubicKernelCoordinatesEquiv _ δ
+
+private theorem shapeLine_deriv (δ : Shape W C) :
+    HasDerivAt (shapeLine W C δ) (cubicKernelCoordinatesEquiv _ δ) 0 := by
+  simpa [shapeLine,Pi.add_def] using (hasDerivAt_const (0 : ℝ) (frameCenter W C)).add
+    ((hasDerivAt_id (0 : ℝ)).smul_const (cubicKernelCoordinatesEquiv _ δ))
+
+private theorem shapeLine_eval (δ : Shape W C) (v : X) (t : ℝ) :
+    shapeReading W C v ((cubicKernelCoordinatesEquiv _).symm (shapeLine W C δ t)) =
+      oldReading W C v + t • shapeReading W C v δ := by
+  simp only [shapeLine,frameCenter,map_add,map_smul,LinearEquiv.symm_apply_apply]
+  rfl
+
+private theorem jacobian_along (δ : Shape W C) :
+    HasDerivAt (fun t : ℝ => rawSchurEquations W C P u L R Λ (shapeLine W C δ t))
+      (jointCoordinates P (jointSchurFrameJacobian W C P u L R Λ (cubicKernelCoordinatesEquiv _ δ))) 0 := by
+  let f := rawSchurEquations W C P u L R Λ
+  have h := (rawSchurEquations_smoothAt W C P u L R Λ).differentiableAt (by simp)
+  have hc : shapeLine W C δ 0 = frameCenter W C := by simp [shapeLine]
+  have hf : HasFDerivAt f (fderiv ℝ f (frameCenter W C)) (shapeLine W C δ 0) := by
+    rw [hc]
+    exact h.hasFDerivAt
+  have hd := hf.comp_hasDerivAt 0 (shapeLine_deriv W C δ)
+  simpa only [jointSchurFrameJacobian,LinearMap.comp_apply,LinearEquiv.apply_symm_apply] using hd
+
+theorem jointSchurFrameJacobian_first (δ : Shape W C) :
+    (jointSchurFrameJacobian W C P u L R Λ (cubicKernelCoordinatesEquiv _ δ)).1 =
+      normalRowDisplacement W C u L R δ := by
+  ext i a t
+  let pr := (ContinuousLinearMap.proj t).comp ((ContinuousLinearMap.proj a).comp
+    ((ContinuousLinearMap.proj i).comp (ContinuousLinearMap.fst ℝ (SchurNormalArray G r)
+      (Fin G → Fin (finrank ℝ P) → ℝ))))
+  have hd := pr.hasFDerivAt.comp_hasDerivAt 0 (jacobian_along W C P u L R Λ δ)
+  let Q := oldReading W C (u i)
+  let D := shapeReading W C (u i) δ
+  have hn := continuedSchurNormal_hasDerivAt Q D (L i a) (R i t)
+  have he : (fun s => pr (rawSchurEquations W C P u L R Λ (shapeLine W C δ s))) =
+      (fun s => continuedSchurFrameReading Q (Q+s • D) (Q+s • D) (L i a) (R i t)) := by
+    funext s
+    change continuedSchurFrameReading _ (shapeReading W C (u i) _) (shapeReading W C (u i) _)
+      (L i a) (R i t) = _
+    rw [shapeLine_eval]
+  change HasDerivAt (fun s => pr (rawSchurEquations W C P u L R Λ (shapeLine W C δ s))) _ 0 at hd
+  rw [he] at hd
+  exact hd.unique hn
+
+theorem jointSchurFrameJacobian_witness (δ : Shape W C)
+    (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
+    (hr : ∀ q, jointSchurReadings W C u R (δ q) = 0)
+    (hl : ∀ i a, (W.subtype.flip (u i)) (δ (schurMarkedLeft W C u L (i,a))) = 0) :
+    (jointSchurFrameJacobian W C P u L R Λ (cubicKernelCoordinatesEquiv _ δ)).2 =
+      witnessRowDisplacement W C P u L R Λ δ := by
+  funext i
+  apply (finBasis ℝ P).ext
+  intro h
+  let v := (finBasis ℝ P h : X)
+  let Q := oldReading W C (u i)
+  let D := shapeReading W C (u i) δ
+  let V := oldReading W C v
+  let N := shapeReading W C v δ
+  have hD (t : Fin r) : D.flip (R i t) = 0 := by
+    ext q
+    exact congrFun (hr q) (i,t)
+  have heach (a t : Fin r) := continuedSchurWitness_hasDerivAt Q D V N (L i a) (R i t)
+    (hl i a) (hD t)
+  let f := fun s : ℝ => ∑ a, ∑ t, Λ i a t *
+    continuedSchurFrameReading Q (Q+s • D) (V+s • N) (L i a) (R i t)
+  have hf : HasDerivAt f (∑ a, ∑ t, Λ i a t * N (L i a) (R i t)) 0 :=
+    HasDerivAt.fun_sum fun a _ => HasDerivAt.fun_sum fun t _ => (heach a t).const_mul _
+  let pr := (ContinuousLinearMap.proj h).comp ((ContinuousLinearMap.proj i).comp
+    (ContinuousLinearMap.snd ℝ (SchurNormalArray G r) (Fin G → Fin (finrank ℝ P) → ℝ)))
+  have hd := pr.hasFDerivAt.comp_hasDerivAt 0 (jacobian_along W C P u L R Λ δ)
+  have he : (fun s => pr (rawSchurEquations W C P u L R Λ (shapeLine W C δ s))) = f := by
+    funext s
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro t _
+    change Λ i a t * continuedSchurFrameReading _ (shapeReading W C (u i) _) (shapeReading W C v _)
+      (L i a) (R i t) = _
+    rw [shapeLine_eval,shapeLine_eval]
+  change HasDerivAt (fun s => pr (rawSchurEquations W C P u L R Λ (shapeLine W C δ s))) _ 0 at hd
+  rw [he] at hd
+  refine (hd.unique hf).trans ?_
+  exact (schurWitnessEquation_apply W P (fun a => δ (schurMarkedLeft W C u L (i,a)))
+    (rightAt W C (u i)) (R i) (Λ i) (fun a => hsym _) (finBasis ℝ P h)).symm
+
+/-- No rank estimate is required of the physical incidence differential. -/
+theorem jointSchurFrameJacobian_budget
+    (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
+    (hL : LinearIndependent ℝ (schurMarkedLeft W C u L))
+    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (hW : finrank ℝ W = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
+    (hur : ∀ i, u i ∉ rightAt W C (u i)) (hne : ∀ i, Λ i ≠ 0) (J : ℕ)
+    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W v w) ≤ J) :
+    G*r*r + G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (jointSchurFrameJacobian W C P u L R Λ).range :=
+  jointSchurJacobian_dimension_budget W C P u L R Λ (jointSchurFrameJacobian W C P u L R Λ)
+    (cubicKernelCoordinatesEquiv _) (jointSchurFrameJacobian_first W C P u L R Λ)
+    (fun δ => jointSchurFrameJacobian_witness W C P u L R Λ δ hsym)
+    hL hR hW hn hur hne J hdouble
+
+private def rowShapePair : X →ₗ[ℝ] Shape W C →ₗ[ℝ] Bil W C where
+  toFun := shapeReading W C
+  map_add' x y := by ext T q v; change (T q : LinearMap.BilinForm ℝ X) (x+y) v = _; simp
+  map_smul' c x := by ext T q v; change (T q : LinearMap.BilinForm ℝ X) (c • x) v = _; simp
+
+private abbrev JointSource :=
+  CubicKernelCoordinates (Shape W C) × ((Fin G → CubicKernelCoordinates X) × SchurNormalArray G r)
+
+private def jointOrigin : JointSource (G := G) (r := r) W C :=
+  (frameCenter W C,fun i => cubicKernelCoordinatesEquiv X (u i),Λ)
+
+private def movingPencilAt (z : JointSource (G := G) (r := r) W C) (i : Fin G) : Bil W C :=
+  shapeReading W C ((cubicKernelCoordinatesEquiv X).symm (z.2.1 i))
+    ((cubicKernelCoordinatesEquiv (Shape W C)).symm z.1)
+
+private theorem movingPencilAt_smooth (i : Fin G) :
+    ContDiff ℝ ∞ (fun z : JointSource (G := G) (r := r) W C => cubicKernelCoordinatesEquiv _ (movingPencilAt W C z i)) := by
+  let eX := cubicKernelCoordinatesEquiv X
+  let eS := cubicKernelCoordinatesEquiv (Shape W C)
+  let eB := cubicKernelCoordinatesEquiv (Bil W C)
+  let eL := (eS.arrowCongr eB).trans LinearMap.toContinuousLinearMap
+  let T := ((eL.toLinearMap.comp (rowShapePair W C)).comp eX.symm.toLinearMap).toContinuousLinearMap
+  have h := (T.contDiff.comp ((ContinuousLinearMap.proj i).contDiff.comp (contDiff_fst.comp contDiff_snd))).clm_apply
+    (contDiff_fst : ContDiff ℝ ∞ (Prod.fst : JointSource (G := G) (r := r) W C → _))
+  exact h
+
+def movingJointSchurEquations (z : JointSource (G := G) (r := r) W C) :=
+  movingSchurFrameEquations W C P u L R z.2.2
+    ((cubicKernelCoordinatesEquiv _).symm z.1) (fun i => (cubicKernelCoordinatesEquiv _).symm (z.2.1 i))
+
+private def movingJointDomain : Set (JointSource (G := G) (r := r) W C) :=
+  ⋂ i, {z | schurFramePivot (oldReading W C (u i)) (movingPencilAt W C z i)}
+
+private theorem movingJointDomain_open : IsOpen (movingJointDomain (r := r) W C u) := by
+  apply isOpen_iInter_of_finite
+  intro i
+  have h := (schurFramePivot_isOpen (oldReading W C (u i))).preimage
+    (movingPencilAt_smooth (r := r) W C i).continuous
+  simpa only [Set.preimage_setOf_eq,LinearEquiv.symm_apply_apply] using h
+
+private theorem movingJointDomain_origin : jointOrigin W C u Λ ∈ movingJointDomain W C u := by
+  apply mem_iInter.mpr
+  intro i
+  change schurFramePivot (oldReading W C (u i)) (shapeReading W C
+    ((cubicKernelCoordinatesEquiv X).symm (cubicKernelCoordinatesEquiv X (u i)))
+    ((cubicKernelCoordinatesEquiv (Shape W C)).symm (cubicKernelCoordinatesEquiv _ C.ker.subtype)))
+  rw [LinearEquiv.symm_apply_apply,LinearEquiv.symm_apply_apply]
+  exact schurFramePivot_self _
+
+private theorem movingJointEquations_smooth :
+    ContDiffOn ℝ ∞ (movingJointSchurEquations W C P u L R) (movingJointDomain (r := r) W C u) := by
+  intro z hz
+  have hp (i : Fin G) := mem_iInter.mp hz i
+  have h (i : Fin G) (a t : Fin r) (T : JointSource W C → Bil W C)
+      (hT : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (T s)) z) :=
+    continuedSchurFrameReading_contDiffAt_pivot z (oldReading W C (u i))
+      (fun s => movingPencilAt W C s i) T (movingPencilAt_smooth W C i).contDiffAt hT (hp i) (L i a) (R i t)
+  apply ContDiffAt.contDiffWithinAt
+  apply ContDiffAt.prodMk
+  · exact contDiffAt_pi.mpr fun i => contDiffAt_pi.mpr fun a => contDiffAt_pi.mpr fun t =>
+      h i a t _ (movingPencilAt_smooth W C i).contDiffAt
+  · apply contDiffAt_pi.mpr
+    intro i
+    apply contDiffAt_pi.mpr
+    intro k
+    apply ContDiffAt.sum
+    intro a _
+    apply ContDiffAt.sum
+    intro t _
+    have hw : ContDiffAt ℝ ∞ (fun z : JointSource (G := G) (r := r) W C => z.2.2 i a t) z := by
+      fun_prop
+    exact hw.mul (h i a t _ ((shapeReading_smooth W C (finBasis ℝ P k : X)).comp contDiff_fst).contDiffAt)
+
+private def holdSchurAxes (x : CubicKernelCoordinates (Shape W C)) : JointSource (G := G) (r := r) W C :=
+  (x,fun i => cubicKernelCoordinatesEquiv X (u i),Λ)
+
+private theorem movingJointSchur_rank
+    (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
+    (hL : LinearIndependent ℝ (schurMarkedLeft W C u L))
+    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (hW : finrank ℝ W = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
+    (hur : ∀ i, u i ∉ rightAt W C (u i)) (hne : ∀ i, Λ i ≠ 0) (J : ℕ)
+    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W v w) ≤ J) :
+    G*r*r + G*(finrank ℝ P-(J+G*r+1)) ≤
+      finrank ℝ (fderiv ℝ (movingJointSchurEquations W C P u L R) (jointOrigin W C u Λ)).range := by
+  let f := movingJointSchurEquations W C P u L R
+  let g := holdSchurAxes W C u Λ
+  have hc := (movingJointEquations_smooth W C P u L R).contDiffAt
+    ((movingJointDomain_open (r := r) W C u).mem_nhds (movingJointDomain_origin W C u Λ))
+  have hg : DifferentiableAt ℝ g (frameCenter W C) := differentiableAt_id.prodMk differentiableAt_const
+  have he : f ∘ g = rawSchurEquations W C P u L R Λ := by
+    funext x
+    change movingSchurFrameEquations W C P u L R Λ _ (fun i =>
+      (cubicKernelCoordinatesEquiv X).symm (cubicKernelCoordinatesEquiv X (u i))) = _
+    simp only [LinearEquiv.symm_apply_apply]
+  have hr := jointSchurFrameJacobian_budget W C P u L R Λ hsym hL hR hW hn hur hne J hdouble
+  change _ ≤ finrank ℝ (((jointCoordinates (G := G) (r := r) P).symm.toLinearMap.comp
+    (fderiv ℝ (rawSchurEquations W C P u L R Λ) (frameCenter W C)).toLinearMap).range) at hr
+  rw [LinearMap.range_comp,LinearEquiv.finrank_map_eq,← he,fderiv_comp _ (hc.differentiableAt (by simp)) hg] at hr
+  exact hr.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
+
+/-- One chart covers all nearby zeros in the jointly varying kernel frame,
+all G directions and every witness coefficient. Its source cost is
+computed from the actual partial differential in the frame coordinate;
+the raw direction and witness coordinates include both scale freedoms. -/
+theorem movingJointSchur_incidence_chart
+    (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
+    (hL : LinearIndependent ℝ (schurMarkedLeft W C u L))
+    (hR : LinearIndependent ℝ (fun k : Fin G × Fin r => (W.subtype.flip (u k.1)).flip (R k.1 k.2 : X)))
+    (hW : finrank ℝ W = 2*finrank ℝ X-1) (hn : 1 ≤ finrank ℝ X)
+    (hur : ∀ i, u i ∉ rightAt W C (u i)) (hne : ∀ i, Λ i ≠ 0) (J : ℕ)
+    (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (schurDoubleStressKernel W v w) ≤ J)
+    (hbad : ∀ i, schurWitnessEquation W P (fun a => ((L i a : C.ker) : W)) (rightAt W C (u i)) (R i) (Λ i) = 0) :
+    ∃ (O : Set (JointSource (G := G) (r := r) W C)) (m : ℕ) (U : Set (Fin m → ℝ))
+      (γ : (Fin m → ℝ) → JointSource (G := G) (r := r) W C),
+      IsOpen O ∧ jointOrigin W C u Λ ∈ O ∧ IsOpen U ∧ ContDiffOn ℝ ∞ γ U ∧
+      m+G*(finrank ℝ P-(J+G*r+1)) ≤ finrank ℝ (Shape W C) + G*finrank ℝ X ∧
+      O ∩ (movingJointSchurEquations W C P u L R) ⁻¹' {0} ⊆ γ '' U := by
+  let f := movingJointSchurEquations W C P u L R
+  let c := jointOrigin W C u Λ
+  have hz : f c = 0 := by
+    have hv (i) : movingPencilAt W C c i = oldReading W C (u i) := by
+      simp only [c,jointOrigin,frameCenter,movingPencilAt,LinearEquiv.symm_apply_apply] <;> rfl
+    apply Prod.ext
+    · ext i a t
+      change continuedSchurFrameReading _ (movingPencilAt W C c i) (movingPencilAt W C c i) (L i a) (R i t) = 0
+      rw [hv,continuedSchurFrameReading_fixed _ _ _ _ _ (L i a).property (R i t).property]
+      exact DFunLike.congr_fun (L i a).property (R i t)
+    · ext i k
+      have hw := schurWitnessEquation_apply W P (fun a => ((L i a : C.ker) : W)) (rightAt W C (u i))
+        (R i) (Λ i) (fun a => hsym _) (finBasis ℝ P k)
+      rw [hbad] at hw
+      change (∑ a, ∑ t, Λ i a t * continuedSchurFrameReading _ (movingPencilAt W C c i)
+        (shapeReading W C (finBasis ℝ P k : X) ((cubicKernelCoordinatesEquiv _).symm (frameCenter W C)))
+        (L i a) (R i t)) = 0
+      refine Eq.trans (Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun t _ =>
+        congrArg (fun s => Λ i a t * s) ?_) hw.symm
+      change continuedSchurFrameReading _ (movingPencilAt W C c i)
+        (shapeReading W C (finBasis ℝ P k : X) ((cubicKernelCoordinatesEquiv _).symm (frameCenter W C)))
+        (L i a) (R i t) = _
+      rw [hv,continuedSchurFrameReading_fixed _ _ _ _ _ (L i a).property (R i t).property]
+      simp only [frameCenter,LinearEquiv.symm_apply_apply] <;> rfl
+  obtain ⟨O,m,U,γ,hO,hc,_,hU,hγ,hm,hcover,_⟩ := exists_actual_rank_zero_chart
+    (movingJointDomain (r := r) W C u) (movingJointDomain_open W C u) f
+    (movingJointEquations_smooth W C P u L R) c (movingJointDomain_origin W C u Λ) hz
+  have hd := movingJointSchur_rank W C P u L R Λ hsym hL hR hW hn hur hne J hdouble
+  have hdim : finrank ℝ (JointSource (G := G) (r := r) W C) =
+      finrank ℝ (Shape W C) + (G*finrank ℝ X + G*r*r) := by
+    simp [JointSource,SchurNormalArray,Matrix,Module.finrank_prod,Module.finrank_pi_fintype,
+      CubicKernelCoordinates,Nat.mul_assoc]
+  rw [hdim] at hm
+  exact ⟨O,m,U,γ,hO,hc,hU,hγ,by omega,hcover⟩
+
+end CriticalEmbedding.SignedPencils.P03

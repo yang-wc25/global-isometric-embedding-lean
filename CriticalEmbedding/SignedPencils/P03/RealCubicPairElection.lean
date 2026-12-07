@@ -169,8 +169,10 @@ private theorem maskedCubicColumns_span_of_minor (σ : CubicRow κ → J)
   classical
   let col (j : J) := mask j • markedCubicColumn Q
     (fun ν => (rightPairOfCoordinates (R := R) x ν : X)) (β j)
-  let M : Matrix (CubicRow κ) (CubicRow κ) ℝ := fun i k => col (σ k) i.1 i.2.1 i.2.2
-  have hM : M.det ≠ 0 := by simpa only [maskedCubicMinor_eval_real] using hx
+  let M : Matrix (CubicRow κ) (CubicRow κ) ℝ := Matrix.of (fun i k => col (σ k) i.1 i.2.1 i.2.2)
+  have hM : M.det ≠ 0 := by
+    rw [maskedCubicMinor_eval_real] at hx
+    exact hx
   have honto : Function.Surjective M.mulVec :=
     Matrix.mulVec_surjective_iff_isUnit.mpr ((Matrix.isUnit_iff_isUnit_det M).mpr
       (isUnit_iff_ne_zero.mpr hM))
@@ -213,12 +215,13 @@ theorem exists_complex_cubic_pair_iff_nonzero_minor :
     let b := rightPairOfCoordinates (R := R) x
     let z := fun ν => (1 : ℂ) ⊗ₜ[ℝ] b ν
     let col := complexMaskedCubicColumn R Q β mask z
-    let A : Matrix (CubicRow κ) (CubicRow κ) ℝ := fun i k =>
-      (mask (σ k) • markedCubicColumn Q (fun ν => (b ν : X)) (β (σ k))) i.1 i.2.1 i.2.2
+    let A : Matrix (CubicRow κ) (CubicRow κ) ℝ := Matrix.of (fun i k =>
+      (mask (σ k) • markedCubicColumn Q (fun ν => (b ν : X)) (β (σ k))) i.1 i.2.1 i.2.2)
     let M : Matrix (CubicRow κ) (CubicRow κ) ℂ := fun i k => col (σ k) i
     have hA : A.det ≠ 0 := by
       change MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) ≠ 0 at hn
-      simpa only [maskedCubicMinor_eval_real] using hn
+      rw [maskedCubicMinor_eval_real] at hn
+      exact hn
     have he : M = Complex.ofRealHom.mapMatrix A := by
       ext i k
       exact complexMaskedCubicColumn_real R Q β mask b (σ k) i
