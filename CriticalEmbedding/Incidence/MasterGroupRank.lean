@@ -82,13 +82,18 @@ coordinates and their sum. -/
 def primary (a : Fin 3) (x : Fin 2) : ℝ := if a.val = 2 ∨ a.val = x.val then 1 else 0
 
 theorem primary_nonzero (a : Fin 3) : ∃ x : Fin 2, primary a x ≠ 0 := by
-  fin_cases a <;> first | exact ⟨0, by norm_num [primary]⟩ | exact ⟨1, by norm_num [primary]⟩
+  fin_cases a
+  · exact ⟨0, by norm_num [primary]⟩
+  · exact ⟨1, by norm_num [primary]⟩
+  · exact ⟨0, by norm_num [primary]⟩
 
 private theorem distinct_primary_coefficients {a b : Fin 3} (hab : a ≠ b) (s t : ℝ)
     (h : ∀ x, s * primary a x + t * primary b x = 0) : s = 0 ∧ t = 0 := by
   have h0 := h 0
   have h1 := h 1
-  fin_cases a <;> fin_cases b <;> norm_num [primary] at hab h0 h1 ⊢ <;> constructor <;> linarith
+  fin_cases a <;> fin_cases b <;> first
+    | exact (hab rfl).elim
+    | (constructor <;> norm_num [primary] at h0 h1 <;> linarith)
 
 /-- Hessian of `cos(u) + cos(v) + cos(u+v)` in the two true elementary
 coordinates. Its mixed entry comes from the sum character. -/
@@ -171,8 +176,8 @@ def publicBlock [Fintype Q] [Fintype T] (A : Layout G Q T) (w : Q → Fin 5 → 
     (t : T → Fin 3 → ℝ) (h : G → ℝ) (u v : G → ℝ) (g : G) (x y : Fin 2) : ℝ :=
   h g * primaryHessian (u g) (v g) x y +
     (∑ q, moment (w q) 6 * inGroup (A.quint q) g x * inGroup (A.quint q) g y) +
-    ∑ i, t i 1 * inGroup (A.left i) g x * inGroup (A.left i) g y +
-      t i 2 * inGroup (A.right i) g x * inGroup (A.right i) g y
+    ∑ i, (t i 1 * inGroup (A.left i) g x * inGroup (A.left i) g y +
+      t i 2 * inGroup (A.right i) g x * inGroup (A.right i) g y)
 
 /-- The same formal register in the rank test, with old vertices and the
 other type omitted by principal restriction. -/
@@ -215,14 +220,18 @@ A nonzero entry, including a purely mixed `BD` entry, suffices. -/
 private def principalGroups [Fintype G] (A : Layout G Q T) (w : Q → Fin 5 → ℝ) : Finset G :=
   Finset.univ.filter fun g => ∃ q, (A.quint q).1 = g ∧ ∃ x y : Fin 2, moment (w q) (x.val+y.val) ≠ 0
 
+private theorem mem_principalGroups [Fintype G] (A : Layout G Q T) (w : Q → Fin 5 → ℝ) (g : G) :
+    g ∈ principalGroups A w ↔ ∃ q, (A.quint q).1 = g ∧ ∃ x y : Fin 2, moment (w q) (x.val+y.val) ≠ 0 := by
+  simp [principalGroups]
+
 private theorem principalGroups_card [Fintype G] [Fintype Q] [Fintype T] (A : Layout G Q T)
     (w : Q → Fin 5 → ℝ) (t : T → Fin 3 → ℝ) (h u v : G → ℝ)
     (hr : (register A w t h u v).rank ≤ 2) : (principalGroups A w).card ≤ 2 := by
   by_contra! hn
   obtain ⟨g₁,g₂,g₃,h₁,h₂,h₃,h₁₂,h₁₃,h₂₃⟩ := Finset.two_lt_card_iff.mp hn
-  obtain ⟨q₁,hq₁,x₁,y₁,he₁⟩ := (Finset.mem_filter.mp h₁).2
-  obtain ⟨q₂,hq₂,x₂,y₂,he₂⟩ := (Finset.mem_filter.mp h₂).2
-  obtain ⟨q₃,hq₃,x₃,y₃,he₃⟩ := (Finset.mem_filter.mp h₃).2
+  obtain ⟨q₁,hq₁,x₁,y₁,he₁⟩ := (mem_principalGroups A w _).mp h₁
+  obtain ⟨q₂,hq₂,x₂,y₂,he₂⟩ := (mem_principalGroups A w _).mp h₂
+  obtain ⟨q₃,hq₃,x₃,y₃,he₃⟩ := (mem_principalGroups A w _).mp h₃
   have hq₁₂ : q₁ ≠ q₂ := fun e => h₁₂ (hq₁.symm.trans ((congrArg (fun q => (A.quint q).1) e).trans hq₂))
   have hq₁₃ : q₁ ≠ q₃ := fun e => h₁₃ (hq₁.symm.trans ((congrArg (fun q => (A.quint q).1) e).trans hq₃))
   have hq₂₃ : q₂ ≠ q₃ := fun e => h₂₃ (hq₂.symm.trans ((congrArg (fun q => (A.quint q).1) e).trans hq₃))
@@ -239,7 +248,7 @@ private theorem quintuple_zero_outside [Fintype G] (A : Layout G Q T) (w : Q →
     (q : Q) (hq : (A.quint q).1 = g) : moment (w q) 6 = 0 := by
   have hp (x y : Fin 2) : moment (w q) (x.val+y.val) = 0 := by
     by_contra h
-    exact hg (Finset.mem_filter.mpr ⟨Finset.mem_univ _,q,hq,x,y,h⟩)
+    exact hg ((mem_principalGroups A w _).mpr ⟨q,hq,x,y,h⟩)
   obtain ⟨z,hz⟩ := primary_nonzero (A.quint q).2
   have hmixed (x : Fin 2) : moment (w q) (3+x.val) = 0 := by
     have h := hm (.inl (q,x)) z
@@ -288,8 +297,13 @@ private theorem publicBlock_outside [Fintype G] [Fintype Q] [Fintype T]
   have ht (i : T) : t i 1 * inGroup (A.left i) g x * inGroup (A.left i) g y +
       t i 2 * inGroup (A.right i) g x * inGroup (A.right i) g y = 0 := by
     obtain ⟨hl,hr⟩ := triple_zero_outside A w t hm i
-    by_cases h₁ : (A.left i).1 = g <;> by_cases h₂ : (A.right i).1 = g <;>
-      simp [inGroup,h₁,h₂,*]
+    by_cases h₁ : (A.left i).1 = g
+    · by_cases h₂ : (A.right i).1 = g
+      · simp [hl h₁,hr h₂]
+      · simp [hl h₁,inGroup,h₂]
+    · by_cases h₂ : (A.right i).1 = g
+      · simp [hr h₂,inGroup,h₁]
+      · simp [inGroup,h₁,h₂]
   simp only [publicBlock, hq, ht, Finset.sum_const_zero, add_zero]
 
 /-- The formal private/public rank obstruction in G04. Two mixed rows cover

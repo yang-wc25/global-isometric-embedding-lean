@@ -177,7 +177,9 @@ theorem appendedKernel_rank_balance (k : ℕ) (scores : List (V →ₗ[K] K))
       Module.finrank K L + largePrefixStalls k L scores := by
   classical
   induction scores generalizing L with
-  | nil => simp [appendedKernel, largePrefixStalls]
+  | nil =>
+    simpa only [appendedKernel, largePrefixStalls, List.length_nil, Nat.add_zero] using
+      (Nat.le_refl (Module.finrank K L))
   | cons f scores ih =>
     change k ≤ Module.finrank K (appendedKernel (L ⊓ f.ker) scores) at hk
     have h := ih (L ⊓ f.ker) hk
@@ -185,19 +187,24 @@ theorem appendedKernel_rank_balance (k : ℕ) (scores : List (V →ₗ[K] K))
       hk.trans (Submodule.finrank_mono
         (le_trans (appendedKernel_le (L ⊓ f.ker) scores) inf_le_left))
     change Module.finrank K (appendedKernel (L ⊓ f.ker) scores) +
-        (f :: scores).length ≤ Module.finrank K L + _
+        (f :: scores).length ≤ Module.finrank K L + largePrefixStalls k L (f :: scores)
+    have step : largePrefixStalls k L (f :: scores) =
+        (if k ≤ Module.finrank K L ∧ L ≤ f.ker then 1 else 0) +
+          largePrefixStalls k (L ⊓ f.ker) scores := by rw [largePrefixStalls]
+    rw [step, List.length_cons]
     by_cases hf : L ≤ f.ker
     · have heq : L ⊓ f.ker = L := inf_eq_left.mpr hf
-      simp only [largePrefixStalls, if_pos (And.intro hL hf), List.length_cons, heq] at *
+      rw [if_pos ⟨hL,hf⟩,heq]
+      rw [heq] at h
       omega
-    · have hstrict : Module.finrank K (L ⊓ f.ker) < Module.finrank K L := by
+    · have hstrict : Module.finrank K ↥(L ⊓ f.ker : Submodule K V) < Module.finrank K L := by
         apply lt_of_not_ge
         intro hge
         have heq : L ⊓ f.ker = L := Submodule.eq_of_le_of_finrank_le inf_le_left hge
         have hsub : L ⊓ f.ker ≤ f.ker := inf_le_right
         rw [heq] at hsub
         exact hf hsub
-      simp only [largePrefixStalls, hf, and_false, if_false, zero_add, List.length_cons]
+      rw [if_neg (fun h => hf h.2), zero_add]
       omega
 
 /-- The two possible endings of the prefix argument in lines 1381–1391.
@@ -364,7 +371,9 @@ theorem measuredRankExclusion [CompactSpace M]
             9 * (basic z).rank < 10 * ((basic z).transpose * Q * basic z).rank := by
   obtain ⟨δ, hδ, hall⟩ := measuredOrdinaryKernelAgreement A η b hη hb coordinate
   refine ⟨δ, hδ, ?_⟩
-  intro ε hε z Q hQ hsym hraw weight hnz hheld
+  intro ε hε
+  dsimp only
+  intro z Q hQ hsym hraw weight hnz hheld
   have hker := (hall ε hε).2 (base z) (live z) (hlive z)
   apply hraw Q _ hQ hsym
   rw [← hker]

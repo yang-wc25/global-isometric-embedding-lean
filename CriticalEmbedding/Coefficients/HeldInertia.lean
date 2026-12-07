@@ -50,8 +50,8 @@ private theorem zero_on_add_radical (Q : QuadraticForm ℝ V)
 The dimension of their sum pays for the radical just once. -/
 theorem twoIsotropicSpansInertia (Q : QuadraticForm ℝ V) (U W : Submodule ℝ V)
     (hU : ∀ x ∈ U, Q x = 0) (hW : ∀ x ∈ W, Q x = 0) :
-    Module.finrank ℝ (U ⊔ W) ≤ 2 * sigPos Q + Module.finrank ℝ Q.radical ∧
-    Module.finrank ℝ (U ⊔ W) ≤ 2 * sigNeg Q + Module.finrank ℝ Q.radical := by
+    Module.finrank ℝ ↥(U ⊔ W) ≤ 2 * sigPos Q + Module.finrank ℝ Q.radical ∧
+    Module.finrank ℝ ↥(U ⊔ W) ≤ 2 * sigNeg Q + Module.finrank ℝ Q.radical := by
   let A := U ⊔ Q.radical
   let B := W ⊔ Q.radical
   have hA := zero_on_add_radical Q U hU
@@ -72,10 +72,10 @@ theorem twoIsotropicSpansInertia (Q : QuadraticForm ℝ V) (U W : Submodule ℝ 
     intro x hx
     change -(Q x) ≤ 0
     rw [hB x hx, neg_zero]
-  have hrad : Module.finrank ℝ Q.radical ≤ Module.finrank ℝ (A ⊓ B) :=
+  have hrad : Module.finrank ℝ Q.radical ≤ Module.finrank ℝ ↥(A ⊓ B) :=
     Submodule.finrank_mono (le_inf (show Q.radical ≤ A from le_sup_right)
       (show Q.radical ≤ B from le_sup_right))
-  have hsum : Module.finrank ℝ (U ⊔ W) ≤ Module.finrank ℝ (A ⊔ B) :=
+  have hsum : Module.finrank ℝ ↥(U ⊔ W) ≤ Module.finrank ℝ ↥(A ⊔ B) :=
     Submodule.finrank_mono (sup_le_sup (show U ≤ A from le_sup_left)
       (show W ≤ B from le_sup_left))
   have hbalance := Submodule.finrank_sup_add_finrank_inf_eq A B
@@ -156,7 +156,7 @@ dimensions per omitted name across both batches. -/
 theorem rank_after_inertia_erasures (color : I → Bool) (x : I → V)
     (erasures : Finset (Finset I)) (hsize : ∀ name ∈ erasures, name.card ≤ 2) :
     Module.finrank ℝ (Submodule.span ℝ (Set.range x)) ≤
-      Module.finrank ℝ (retainedInertiaSpan color x erasures false ⊔
+      Module.finrank ℝ ↥(retainedInertiaSpan color x erasures false ⊔
         retainedInertiaSpan color x erasures true) + 2 * erasures.card := by
   classical
   let lost := erasedInertiaIndices erasures
@@ -183,7 +183,7 @@ theorem rank_after_inertia_erasures (color : I → Bool) (x : I → V)
   have hlost : Module.finrank ℝ D ≤ 2 * erasures.card := by
     have hR : Module.finrank ℝ D ≤ R.card := finrank_span_finset_le_card R
     exact hR.trans (Finset.card_image_le.trans (erasedInertiaIndices_card erasures hsize))
-  change _ ≤ Module.finrank ℝ (U ⊔ W) + 2 * erasures.card
+  change _ ≤ Module.finrank ℝ ↥(U ⊔ W) + 2 * erasures.card
   omega
 
 /-- Finite-dimensional estimate before any numerical tail is chosen. The
@@ -320,7 +320,9 @@ theorem isClosed_lowInertia (Q : Z → QuadraticForm ℝ E) (k : ℕ)
   have hneg : Continuous (fun w : Z × E => (-Q w.1) w.2) := hQ.neg
   have hp := isOpen_positiveIndexAtLeast Q k hQ
   have hm := isOpen_positiveIndexAtLeast (fun z => -Q z) k hneg
-  simpa only [sigPos_neg] using (hp.inter hm).isClosed_compl
+  convert (hp.inter hm).isClosed_compl using 1
+  ext z
+  simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_inter_iff, sigPos_neg]
 
 /-- Release the provisional pair identities in a single parameter
 neighborhood for every finite erasure list and every compact mark and

@@ -85,6 +85,7 @@ theorem jointFirstRankProjectionNull {p m n R : ℕ} {X : Type*}
       have hfix := (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
       have hslice : DifferentiableAt ℝ (fun q => read (q,z.2)) z.1 :=
         hdiff.comp z.1 hfix
+      change Function.Surjective (fderiv ℝ (fun q => chart r i j (read (q,z.2))) z.1)
       rw [show fderiv ℝ (fun q => chart r i j (read (q,z.2))) z.1 =
         (chart r i j).comp (fderiv ℝ (fun q => read (q,z.2)) z.1) from
         ((chart r i j).hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
@@ -156,8 +157,11 @@ theorem affineIndependentRankProjectionNull {R : ℕ}
     have hd : DifferentiableAt ℝ G (coords t,x) := (hG.contDiffAt
       ((isOpen_univ.prod he).mem_nhds (show (coords t,x) ∈ univ ×ˢ e.target from
         ⟨mem_univ _, hx⟩))).differentiableAt (by simp)
-    have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => G (q,x)) (coords t) :=
-      hd.comp (coords t) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x).differentiableAt
+    have hfix : HasFDerivAt (fun q : FiniteJetParameters A N => (q,x))
+        (ContinuousLinearMap.inl ℝ (FiniteJetParameters A N) E) (coords t) :=
+      hasFDerivAt_prodMk_left (coords t) x
+    have hs : DifferentiableAt ℝ (G ∘ fun q : FiniteJetParameters A N => (q,x)) (coords t) :=
+      hd.comp (coords t) hfix.differentiableAt
     have hls : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => L (G (q,x))) (coords t) :=
       L.differentiableAt.comp (coords t) hs
     have honto := surjective_fderiv_independentAffineFirsts A f₀ hf b names c (e.symm x)
@@ -188,8 +192,10 @@ theorem chartRank_le_materialFirstSpan
     rw [← hD]
     rfl
   let first (j : Fin n) := mvfderiv I (affineGlobalField A f₀ (coords t) (names j)) x
-  let read : (TangentSpace I x →L[ℝ] ℝ) →ₗ[ℝ] (Fin m → ℝ) := LinearMap.pi
-    fun a => (ContinuousLinearMap.apply ℝ ℝ (T.symm (b a))).toLinearMap
+  let read : (TangentSpace I x →L[ℝ] ℝ) →ₗ[ℝ] (Fin m → ℝ) :=
+    { toFun := fun g a => g (T.symm (b a))
+      map_add' := fun g h => rfl
+      map_smul' := fun s g => rfl }
   let B := Matrix.of (affineIndependentFirstMatrix A coords f₀ b names c (t, e x))
   have hcols : B.col = read ∘ first := by
     funext j a
@@ -274,7 +280,9 @@ theorem ae_basicFirstSpan
       n/20 - 1 ≤ Module.finrank ℝ (Submodule.span ℝ (Set.range fun i : Fin (n/20) =>
         mvfderiv I (affineGlobalField A f₀ (coords t) (names i)) x)) := by
   by_cases hsmall : n/20 < 2
-  · exact Filter.Eventually.of_forall (fun _ _ => by have : n/20 - 1 = 0 := by omega; omega)
+  · have hzero : n/20 - 1 = 0 := by omega
+    rw [hzero]
+    exact Filter.Eventually.of_forall (fun _ _ => Nat.zero_le _)
   let R := n/20 - 2
   have hdiff : n/20 - R = 2 := by dsimp [R]; omega
   have hfee : Module.finrank ℝ E < (n-R)*(n/20-R) := by

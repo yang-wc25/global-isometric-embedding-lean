@@ -230,18 +230,12 @@ def expandName : FullName (Name inc I) Q T ≃ Name inc (OldIsolates I Q T) wher
   left_inv := by rintro ((a | (e | i)) | p) <;> rfl
   right_inv := by rintro (a | (e | (i | p))) <;> rfl
 
-private def unitReading {V : Type*} (i j : V) : ℝ := if i = j then 1 else 0
-
 /-- Each old row is the square of an explicitly named first; the old
 plane coefficients are exactly the signed shifts in the mixed readings. -/
-def oldReading {J : Type*} (c : Edge inc → ℝ) : Name inc J → Vertex L A J → ℝ
-  | .inl a => unitReading (.inr (.inl a))
-  | .inr (.inl e) => fun j => unitReading (.inl e.val.1) j - c e * unitReading (.inr (.inl e.val.2)) j
-  | .inr (.inr i) => unitReading (.inr (.inr i))
+def oldReading {J : Type*} (c : Edge inc → ℝ) : Name inc J → Vertex L A J → ℝ := namedFirst c
 
 theorem square_oldReading {J : Type*} [Fintype J] (c : Edge inc → ℝ) (i : Name inc J) :
-    Funded.covectorSquare (oldReading c i) = formalRow c i := by
-  rcases i with a | (e | i) <;> rfl
+    Funded.covectorSquare (oldReading c i) = formalRow c i := (formalRow_eq_square c i).symm
 
 def old (c : Edge inc → ℝ) (j : Name inc I) : OldVertices L A I Q T → ℝ :=
   oldReading c (expandName (.inl j))

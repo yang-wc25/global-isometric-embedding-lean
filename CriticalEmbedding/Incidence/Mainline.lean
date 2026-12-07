@@ -1,24 +1,22 @@
-module
-
-public import CriticalEmbedding.Incidence.ActualMasterRows
-public import CriticalEmbedding.Incidence.AffineLargeSupportM1
-public import CriticalEmbedding.Incidence.AlgebraLemmas
-public import CriticalEmbedding.Incidence.BaselineDetectorElection
-public import CriticalEmbedding.Incidence.BaselineBlockClassification
-public import CriticalEmbedding.Incidence.CodeDistance
-public import CriticalEmbedding.Incidence.CommonCover
-public import CriticalEmbedding.Incidence.FlaggedStarRewrite
-public import CriticalEmbedding.Incidence.FundedRegisterRows
-public import CriticalEmbedding.Incidence.FundedBaselineFaithful
-public import CriticalEmbedding.Incidence.GoodCopyDerivative
-public import CriticalEmbedding.Incidence.JointJetFamily
-public import CriticalEmbedding.Incidence.MeasuringCoupling
-public import CriticalEmbedding.Incidence.MaterialTableElection
-public import CriticalEmbedding.Incidence.PairPayment
-public import CriticalEmbedding.Incidence.PulseReservation
-public import CriticalEmbedding.Incidence.SiteCost
-public import CriticalEmbedding.Coefficients.Continuation.FiniteOldPlane
-public import CriticalEmbedding.Coefficients.Continuation.OldPlaneInventory
+import CriticalEmbedding.Incidence.ActualMasterRows
+import CriticalEmbedding.Incidence.AffineLargeSupportM1
+import CriticalEmbedding.Incidence.AlgebraLemmas
+import CriticalEmbedding.Incidence.BaselineDetectorElection
+import CriticalEmbedding.Incidence.BaselineBlockClassification
+import CriticalEmbedding.Incidence.CodeDistance
+import CriticalEmbedding.Incidence.CommonCover
+import CriticalEmbedding.Incidence.FlaggedStarRewrite
+import CriticalEmbedding.Incidence.FundedRegisterRows
+import CriticalEmbedding.Incidence.FundedBaselineFaithful
+import CriticalEmbedding.Incidence.GoodCopyDerivative
+import CriticalEmbedding.Incidence.JointJetFamily
+import CriticalEmbedding.Incidence.MeasuringCoupling
+import CriticalEmbedding.Incidence.MaterialTableElection
+import CriticalEmbedding.Incidence.PairPayment
+import CriticalEmbedding.Incidence.PulseReservation
+import CriticalEmbedding.Incidence.SiteCost
+import CriticalEmbedding.Coefficients.Continuation.FiniteOldPlane
+import CriticalEmbedding.Coefficients.Continuation.OldPlaneInventory
 
 /-!
 # Incidence mainline exports

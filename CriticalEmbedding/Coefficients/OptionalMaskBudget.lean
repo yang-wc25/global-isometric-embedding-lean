@@ -53,7 +53,7 @@ theorem old_lines_turnoff_card (star : Point → Finset Line) (tag : Site → Po
     have h := Finset.card_biUnion_le_card_mul t
       (fun s => Sum.elim (fun _ : Point => (∅ : Finset Line)) (fun j => {j}) (tag s)) 1
       (fun s _ => by cases tag s <;> simp)
-    simpa only [Nat.mul_one] using h
+    simpa only [singletonTurnoffs, Nat.mul_one] using h
   exact (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add (Finset.card_biUnion_le_card_mul _ star Δ (fun p _ => hdegree p)) hd))
 
@@ -151,7 +151,7 @@ theorem oldOptionalMask_contMDiff (star : Point → Finset Line) (tag : Site →
     induction t using Finset.induction_on with
     | empty => simpa using hone
     | insert s t hst ih =>
-      simpa [Finset.prod_insert, hst] using (hone.sub (hs s)).mul ih
+      simpa only [Finset.prod_insert hst, Pi.mul_def, Pi.sub_def] using (hone.sub (hs s)).mul ih
   exact (hone.sub (hf i)).mul (hprod _)
 
 theorem oldOptionalMask_range {X : Type*} (star : Point → Finset Line) (tag : Site → Point ⊕ Line)
@@ -201,6 +201,10 @@ structure OldMaskLayout (star : Point → Finset Line) (tag : Site → Point ⊕
   selector_plateau : ∀ s, tsupport (donor s) ⊆ interior {x | switchDonor s x = 1}
   selector_incidence : ∀ t : Finset Site,
     (⋂ s ∈ t, tsupport (switchDonor s)) = ∅ ↔ (⋂ s ∈ t, K s) = ∅
+  selector_range : ∀ s, range (switchDonor s) ⊆ Icc 0 1
+  flag_selector_range : ∀ i, range (switchFlag i) ⊆ Icc 0 1
+  flag_selector_smooth : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (switchFlag i)
+  flag_selector_plateau : ∀ i, tsupport (flag i) ⊆ interior {x | switchFlag i x = 1}
 
 /-- The same countable menus are fixed before the point/edge site cores and
 old flag buffers are known. A nested selection makes each modification
@@ -243,7 +247,8 @@ theorem exists_oldOptionalMask_layouts {Color : Type*} [Fintype Color] :
       (fun s => (hSprop sw hsw s).1),
     oldOptionalMask_range star tag sf sw (fun i => (hLprop sf hsf i).2.1)
       (fun s => (hSprop sw hsw s).2.1), ?_, ?_, ?_, fun s => (hSprop sw hsw s).1,
-    fun s x hx => (hsa s hx).1, hincS⟩
+    fun s x hx => (hsa s hx).1, hincS, fun s => (hSprop sw hsw s).2.1,
+    fun i => (hLprop sf hsf i).2.1, fun i => (hLprop sf hsf i).1, fun i x hx => (hfb i hx).1⟩
   · intro s i hi x hx
     exact interior_mono (fun y hy => oldOptionalMask_zero_at_donor star tag sf sw i s y hi hy) (hsa s hx).1
   · intro i x hx
@@ -352,7 +357,7 @@ theorem exists_retained_old_masks {Site E H M : Type*} [Fintype Site]
   obtain ⟨f, h1, b, h2, a, h3, w, h4, h⟩ := hselect (retainedPointStar hn) tag Δ
     (retainedPointStar_card hn) K U F V color hKU hFV hc hf hp
   have hl : OldMaskLayout I (retainedPointStar hn) tag K U F V (retainedOldMaskLoss n) f b a w := by
-    simpa only [Fintype.card_fin] using h
+    simpa only [Fintype.card_fin, retainedOldMaskLoss, Δ] using h
   exact ⟨f, h1, b, h2, a, h3, w, h4, hl, oldMaskLayout_score_budget I htail tag K U F V f b a w hl id⟩
 
 end RetainedPlane

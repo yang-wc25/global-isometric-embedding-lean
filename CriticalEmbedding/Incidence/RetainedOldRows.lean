@@ -120,12 +120,17 @@ isolates from a positive rewrite. Optional line squares are absent. -/
 theorem formalRow_held (c : OldRows.Edge inc → ℝ) (hc : ∀ e, c e ≠ 0)
     (name : OldRows.Name inc O) : Held (inverseShifts c) (OldRows.formalRow c name) := by
   classical
+  rw [OldRows.formalRow_eq_square]
   rcases name with a | (e | o)
-  · exact point_square_held (inverseShifts c) (Sum.inl a)
-  · apply shifted_square_held (inverseShifts c) e.val.1 (Sum.inl e.val.2) (c e)
-    rw [inverseShifts_point c _ _ e.property]
-    exact inv_mul_cancel₀ (hc e)
-  · exact point_square_held (inverseShifts c) (Sum.inr o)
+  · simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, unitSlot] using
+      point_square_held (inverseShifts (O := O) c) (Sum.inl a)
+  · have he : inverseShifts (O := O) c e.val.1 (Sum.inl e.val.2) * c e = 1 := by
+      rw [inverseShifts_point c _ _ e.property]
+      exact inv_mul_cancel₀ (hc e)
+    simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, edgeFirst, unitSlot] using
+      shifted_square_held (inverseShifts (O := O) c) e.val.1 (Sum.inl e.val.2) (c e) he
+  · simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, unitSlot] using
+      point_square_held (inverseShifts (O := O) c) (Sum.inr o)
 
 /-- The symmetry used by the rank-two factorization holds for the actual
 named matrices and every combination of them. -/

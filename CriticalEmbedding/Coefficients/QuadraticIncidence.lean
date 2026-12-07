@@ -1,13 +1,11 @@
-module
-
-public import CriticalEmbedding.Coefficients.Continuation.CommonElection
-public import CriticalEmbedding.Coefficients.Continuation.AncillaryVerticalRank
-public import GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
-public import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
-public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.Tactic.Linarith
+import CriticalEmbedding.Coefficients.Continuation.CommonElection
+import CriticalEmbedding.Coefficients.Continuation.AncillaryVerticalRank
+import GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # Independent ordinary squares in the actual parameter family
@@ -24,8 +22,6 @@ includes all material and projective witness coordinates, so its full dimension
 must be paid.  The construction of the stress witness charts and the numerical
 bound on their dimensions remain separate upstream obligations.
 -/
-
-@[expose] public section
 
 noncomputable section
 

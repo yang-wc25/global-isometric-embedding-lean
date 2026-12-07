@@ -307,6 +307,32 @@ def formalRow (c : Edge inc → ℝ) : Name inc O → Matrix (Vertex L A O) (Ver
         (fun j => (basisTest j).line e.val.1 - c e * (basisTest j).point e.val.2))
       (fun o => Funded.covectorSquare (fun j => (basisTest j).isolated o)))
 
+/-- The elementary reading on a named vertex. The comparison is made
+before any substitution into a material frame. -/
+def elementaryCoordinate {V : Type*} (i j : V) : ℝ := by
+  classical
+  exact if i = j then 1 else 0
+
+/-- The old scalar assigned to each of the actual held positions. -/
+def namedFirst (c : Edge inc → ℝ) : Name inc O → Vertex L A O → ℝ
+  | .inl a => elementaryCoordinate (.inr (.inl a))
+  | .inr (.inl e) => fun j => elementaryCoordinate (.inl e.val.1) j -
+      c e * elementaryCoordinate (.inr (.inl e.val.2)) j
+  | .inr (.inr o) => elementaryCoordinate (.inr (.inr o))
+
+/-- The formal generator agrees with the named square independently of
+the decision procedure used to compare concrete sum-type coordinates. -/
+theorem formalRow_eq_square (c : Edge inc → ℝ) (s : Name inc O) :
+    formalRow c s = Funded.covectorSquare (namedFirst c s) := by
+  classical
+  have hl (j : Vertex L A O) (l : L) : (basisTest j).line l = elementaryCoordinate (.inl l) j := by
+    by_cases h : Sum.inl l = j <;> simp [basisTest,elementaryCoordinate,h]
+  have hp (j : Vertex L A O) (a : A) : (basisTest j).point a = elementaryCoordinate (.inr (.inl a)) j := by
+    by_cases h : Sum.inr (Sum.inl a) = j <;> simp [basisTest,elementaryCoordinate,h]
+  have ho (j : Vertex L A O) (o : O) : (basisTest j).isolated o = elementaryCoordinate (.inr (.inr o)) j := by
+    by_cases h : Sum.inr (Sum.inr o) = j <;> simp [basisTest,elementaryCoordinate,h]
+  rcases s with a | (e | o) <;> simp only [formalRow,Sum.elim_inl,Sum.elim_inr,namedFirst,hl,hp,ho]
+
 theorem linearCombination_formalRow (c : Edge inc → ℝ) (t : Name inc O → ℝ) :
     Fintype.linearCombination ℝ (formalRow c) t = formalMatrix (synth c (namesEquiv t)) := by
   unfold formalMatrix
@@ -338,3 +364,4 @@ theorem span_formalRow (c : Edge inc → ℝ) (hc : ∀ e, c e ≠ 0) :
     rw [linearCombination_formalRow, Equiv.apply_symm_apply, (synth_recover_iff c hc D).2 hD]
 
 end CriticalEmbedding.Incidence.OldRows
+

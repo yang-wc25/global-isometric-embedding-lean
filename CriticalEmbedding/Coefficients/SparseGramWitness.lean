@@ -130,7 +130,7 @@ theorem sparseCompletion_actual_pivot (M : Matrix (Fin v) (Fin v) K) (hM : M.IsS
     ext a b
     exact hM.apply _ _
   have hs : A.det ≠ 0 := hp
-  have h := reconstructRectangularAtPivot M i i hp hr
+  have h := Continuation.reconstructRectangularAtPivot M i i hp hr
   change M = M.submatrix id i * (A⁻¹ * R) at h
   rw [hcols, Matrix.inv_def, Ring.inverse_eq_inv, Matrix.smul_mul, Matrix.mul_smul] at h
   change R.transpose * ((sparseCentralPivot i R).adjugate * R) = A.det • M
@@ -160,7 +160,7 @@ theorem exists_projectiveSparseWitness (star : Fin v → Finset (Fin v))
       · exact hz ⟨a, ⟨b,hb⟩⟩
       · exact hsupp _ _ hb
     apply hnz
-    have heq := reconstructRectangularAtPivot D i i hp le_rfl
+    have heq := Continuation.reconstructRectangularAtPivot D i i hp le_rfl
     rw [hR, Matrix.mul_zero, Matrix.mul_zero] at heq
     exact heq
   obtain ⟨z, hz⟩ := hne
@@ -177,7 +177,9 @@ theorem exists_projectiveSparseWitness (star : Fin v → Finset (Fin v))
   have hR : R = M.submatrix i id := by
     ext a b
     by_cases hb : b ∈ star (i a)
-    · simpa only [R, sparseWitnessRows, dif_pos hb] using hread ⟨a, ⟨b,hb⟩⟩
+    · change sparseWitnessRows star i z u a b = c * D (i a) b
+      rw [sparseWitnessRows, dif_pos hb]
+      exact hread ⟨a,⟨b,hb⟩⟩
     · simp [R, sparseWitnessRows, M, hb, hsupp (i a) b hb]
   have hm : M.IsSymm := by
     ext a b
@@ -221,17 +223,22 @@ theorem sparseSampleLiftOnPivot {a : ℕ} (i : Fin r ↪ Fin v) (R : Matrix (Fin
   let E : Matrix (Fin v) (Fin r) K := fun b t => if b = i t then 1 else 0
   have he : R * E = A := by
     ext a t
-    simp [E, Matrix.mul_apply, A]
+    change (∑ j : Fin v, R a j * (if j = i t then (1 : K) else 0)) = R a (i t)
+    simp [mul_ite]
+  have ht : A.transpose.det ≠ 0 := by
+    rw [Matrix.det_transpose]
+    exact hp
   let L := Y * A.transpose⁻¹
   refine ⟨L * E.transpose, ?_, ?_⟩
   · rw [Matrix.mul_assoc, ← Matrix.transpose_mul, he]
     exact Matrix.nonsing_inv_mul_cancel_right A.transpose Y
-      (isUnit_iff_ne_zero.mpr (by simpa [A, Matrix.det_transpose] using hp))
+      (isUnit_iff_ne_zero.mpr ht)
   · intro b j hj
+    change ∑ t : Fin r, L b t * (if j = i t then (1 : K) else 0) = 0
     apply Finset.sum_eq_zero
     intro t _
     have hneq : j ≠ i t := fun h => hj ⟨t,h.symm⟩
-    simp [E, hneq]
+    simp [hneq]
 
 /-- The effective isotropic row span has dimension at most one half of
 the nondegenerate witness rank. This uses the ordinary transpose over
@@ -284,7 +291,8 @@ theorem sparseGramFee_below_sample {a r c : ℕ} (hr : r ≤ a) (hc : 2*c ≤ r)
   have ha₁ : a ≤ 2*(a-c) := by omega
   have hr₁ : r ≤ 2*(r-c) := by omega
   have h := Nat.mul_le_mul ha₁ hr₁
-  nlinarith
+  rw [show 2*(a-c)*(2*(r-c)) = 4*((a-c)*(r-c)) by ring] at h
+  omega
 
 /-- For formal rank above the sample dimension, the eighth-square fee
 also holds with the exact integral triangular term. -/
@@ -294,7 +302,9 @@ theorem sparseGramFee_above_sample {a r c : ℕ} (hr : a ≤ r) (hc : c ≤ a) :
   · have ha₁ : a ≤ 2*(a-c) := by omega
     have ha₂ : a ≤ 2*(r-c) := by omega
     have hprod := Nat.mul_le_mul ha₁ ha₂
-    nlinarith
+    rw [show 2*(a-c)*(2*(r-c)) = 4*((a-c)*(r-c)) by ring] at hprod
+    rw [pow_two]
+    omega
   · have ha₁ : a ≤ 2*c := by omega
     have hsq := Nat.pow_le_pow_left ha₁ 2
     have hdiv : c*(c+1) ≤ 2*(c*(c+1)/2) + 1 := by omega
@@ -306,19 +316,28 @@ section ActualDerivative
 /-- The effective sample with a fixed witness, as an actual continuous
 linear operator in the elementary firsts. -/
 def effectiveSampleRead {a : ℕ} (R : Matrix (Fin r) (Fin v) ℝ) :
-    Continuation.RectBlock a v →L[ℝ] Continuation.RectBlock a r := by
-  let L : Continuation.RectBlock a v →ₗ[ℝ] Continuation.RectBlock a r :=
-    { toFun := fun P => Matrix.of P * R.transpose
-      map_add' := fun X Y => Matrix.add_mul (Matrix.of X) (Matrix.of Y) R.transpose
-      map_smul' := fun s X => Matrix.smul_mul _ (Matrix.of X) R.transpose }
-  exact L.toContinuousLinearMap
+    Continuation.RectBlock a v →L[ℝ] Continuation.RectBlock a r :=
+  ContinuousLinearMap.pi fun b => ContinuousLinearMap.pi fun q =>
+    ∑ j : Fin v, R q j • ((ContinuousLinearMap.proj j : (Fin v → ℝ) →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.proj b))
+
+theorem effectiveSampleRead_apply {a : ℕ} (R : Matrix (Fin r) (Fin v) ℝ)
+    (P : Continuation.RectBlock a v) (b : Fin a) (q : Fin r) :
+    effectiveSampleRead R P b q = (Matrix.of P * R.transpose) b q := by
+  simp [effectiveSampleRead, ContinuousLinearMap.sum_apply, Matrix.mul_apply, mul_comm]
 
 theorem effectiveSampleRead_fderiv {a : ℕ} (R : Matrix (Fin r) (Fin v) ℝ)
     (P : Continuation.RectBlock a v) :
     fderiv ℝ (fun X : Continuation.RectBlock a v =>
       (fun b j => (Matrix.of X * R.transpose) b j : Continuation.RectBlock a r)) P =
-        effectiveSampleRead R :=
-  (effectiveSampleRead R).fderiv
+        effectiveSampleRead R := by
+  have he : (fun X : Continuation.RectBlock a v =>
+      (fun b j => (Matrix.of X * R.transpose) b j : Continuation.RectBlock a r)) =
+      (effectiveSampleRead R : Continuation.RectBlock a v → Continuation.RectBlock a r) := by
+    funext X b j
+    exact (effectiveSampleRead_apply R X b j).symm
+  rw [he]
+  exact (effectiveSampleRead R).fderiv
 
 /-- On the finite list of elementary names genuinely used by the pivot
 rows, arbitrary jet derivatives suffice for surjectivity of the effective
@@ -343,7 +362,8 @@ theorem surjective_effectiveSparseFrame_fderiv {a : ℕ} {T : Type*}
   obtain ⟨v₀, hv₀⟩ := hfree P
   refine ⟨v₀, ?_⟩
   funext b q
-  change (Matrix.of (fderiv ℝ jet t v₀) * R.transpose) b q = Y b q
+  change effectiveSampleRead R ((fderiv ℝ jet t) v₀) b q = Y b q
+  rw [effectiveSampleRead_apply]
   rw [← show (P * R.transpose) b q = Y b q from congrFun (congrFun hP b) q]
   simp only [Matrix.mul_apply, Matrix.transpose_apply]
   apply Finset.sum_congr rfl
@@ -357,17 +377,16 @@ private theorem smooth_sparseRowEntries (star : Fin v → Finset (Fin v))
     (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) (a : Fin r) (b : Fin v) :
     ContDiff ℝ ∞ (fun u : SparseWitnessCoordinates ℝ star i z => sparseWitnessRows star i z u a b) := by
   by_cases hb : b ∈ star (i a)
-  · let w : SparsePivotSlots star i := ⟨a, ⟨b,hb⟩⟩
+  · let w : SparsePivotSlots star i := ⟨a,⟨b,hb⟩⟩
+    simp only [sparseWitnessRows, dif_pos hb]
+    change ContDiff ℝ ∞ (fun u : SparseWitnessCoordinates ℝ star i z => sparsePivotRead star i z u w)
     by_cases hw : w = z
-    · simpa only [sparseWitnessRows, dif_pos hb, sparsePivotRead, show (⟨a, ⟨b,hb⟩⟩ :
-        SparsePivotSlots star i) = z from hw, dif_pos rfl] using
-        (contDiff_const : ContDiff ℝ ∞ (fun _ : SparseWitnessCoordinates ℝ star i z => (1 : ℝ)))
-    · change ContDiff ℝ ∞ (fun u : SparseWitnessCoordinates ℝ star i z =>
-        sparseWitnessRows star i z u a b)
-      simpa only [sparseWitnessRows, dif_pos hb, sparsePivotRead, dif_neg hw] using
-        (contDiff_apply ℝ (fun _ : {w : SparsePivotSlots star i // w ≠ z} => ℝ) ⟨w,hw⟩)
-  · simpa only [sparseWitnessRows, dif_neg hb] using
-      (contDiff_const : ContDiff ℝ ∞ (fun _ : SparseWitnessCoordinates ℝ star i z => (0 : ℝ)))
+    · simp only [sparsePivotRead, dif_pos hw]
+      exact contDiff_const
+    · simp only [sparsePivotRead, dif_neg hw]
+      exact contDiff_apply ℝ (fun _ : {w : SparsePivotSlots star i // w ≠ z} => ℝ) ⟨w,hw⟩
+  · simp only [sparseWitnessRows, dif_neg hb]
+    exact contDiff_const
 
 /-- Smoothness of all sparse row coordinates, also when the array has
 zero slots away from the selected pivot-row stars. -/
@@ -404,8 +423,7 @@ theorem contDiff_effectiveSparseFrame {a : ℕ} {T : Type*}
   intro b
   apply contDiff_pi.mpr
   intro q
-  change ContDiff ℝ ∞ (fun t => (Matrix.of (P t) * (sparseWitnessRows star i z (u t)).transpose) b q)
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
+  simp only [effectiveSampleRead_apply, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
   apply ContDiff.sum
   intro j _
   apply ContDiff.mul _ ((smooth_sparseRowEntries star i z q j).comp hu)

@@ -190,9 +190,9 @@ theorem masked_activation_and_completion (B : V →L[ℝ] F)
       (fun t ht => hf t ht v hv)
   · intro s hs
     refine ⟨completedListFloorOfNamedGram _ s m hs hm κ hfixed, ?_⟩
-    have h := Stress.second_mark_rank_of_named_gram (maskedRestriction B row mask)
-      s m hs hm κ hκ hfixed
-    omega
+    have he (a b c : ℕ) (hbc : b ≤ c) : a + b - c = a - (c - b) := by omega
+    rw [he _ _ _ hs]
+    exact Stress.second_mark_rank_of_named_gram (maskedRestriction B row mask) s m hs hm κ hκ hfixed
 
 /-- Prescribe the marked compression derivative and the second harmonic
 readout at once. The actual tangent returned by Stress generates an
@@ -503,7 +503,8 @@ theorem rawDeletionExclusion_of_projective_ordinary {M : Type*}
   apply hne
   rw [hrep]
   change old x i (a • v) = 0
-  rw [map_smul, ho i hi, smul_zero]
+  have hv0 : old x i v = 0 := ho i hi
+  rw [map_smul, hv0, smul_zero]
 
 end RawProjectiveScores
 
