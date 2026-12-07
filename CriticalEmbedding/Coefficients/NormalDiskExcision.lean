@@ -104,21 +104,32 @@ theorem clampHomotopy_fixes_disk (r : ℝ) (hr : 0<r) (t : unitInterval) (v : Di
     clampHomotopy r t (v:E)=(v:E) := by
   rw [clampHomotopy,clampScale,max_eq_left (norm_disk v),div_self hr.ne',mul_one,sub_add_cancel,one_smul]
 
+private def ambientClamp (r : ℝ) (hr : 0<r) : C(E,E) :=
+  ⟨clamp (E := E) r,clamp_continuous (E := E) hr⟩
+
+private def deletedClamp (r : ℝ) (hr : 0<r) : C(Deleted E,Deleted E) :=
+  ⟨fun x => ⟨clamp (E := E) r x.val,clamp_ne_zero (E := E) hr x.property⟩,
+    ((clamp_continuous (E := E) hr).comp continuous_subtype_val).subtype_mk _⟩
+
+private def ambientClampH (r : ℝ) (hr : 0<r) : (ambientClamp (E := E) r hr).Homotopy (ContinuousMap.id E) where
+  toFun p := clampHomotopy (E := E) r p.1 p.2
+  continuous_toFun := clampHomotopy_continuous (E := E) r hr
+  map_zero_left := clampHomotopy_zero (E := E) r
+  map_one_left := clampHomotopy_one (E := E) r
+
+private def deletedClampH (r : ℝ) (hr : 0<r) : (deletedClamp (E := E) r hr).Homotopy (ContinuousMap.id (Deleted E)) where
+  toFun p := ⟨clampHomotopy (E := E) r p.1 p.2.val,clampHomotopy_nonzero (E := E) hr p.1 p.2.property⟩
+  continuous_toFun := ((clampHomotopy_continuous (E := E) r hr).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left v := Subtype.ext (clampHomotopy_zero (E := E) r v.val)
+  map_one_left v := Subtype.ext (clampHomotopy_one (E := E) r v.val)
+
 /-- The restriction to the original disk stays fixed throughout the
 homotopy as the larger space retracts to that disk. -/
 def normal_roundtrip (r : ℝ) (hr : 0<r) :
     TopPair.Homotopy (diskRetraction E r hr ≫ diskInclusion E r) (𝟙 (normalPair E)) where
-  fst :=
-    { toFun := fun p : unitInterval × E => clampHomotopy r p.1 p.2
-      continuous_toFun := clampHomotopy_continuous (E := E) r hr
-      map_zero_left := clampHomotopy_zero r
-      map_one_left := clampHomotopy_one r }
-  snd :=
-    { toFun := fun p : unitInterval × Deleted E => ⟨clampHomotopy r p.1 p.2.val,clampHomotopy_nonzero hr p.1 p.2.property⟩
-      continuous_toFun := ((clampHomotopy_continuous (E := E) r hr).comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
-      map_zero_left := fun v => Subtype.ext (clampHomotopy_zero r v.val)
-      map_one_left := fun v => Subtype.ext (clampHomotopy_one r v.val) }
+  fst := ambientClampH (E := E) r hr
+  snd := deletedClampH (E := E) r hr
   w := by apply TopCat.ext; intro p; rfl
 
 /-- The map of full normal pairs induced by a linear isomorphism. -/

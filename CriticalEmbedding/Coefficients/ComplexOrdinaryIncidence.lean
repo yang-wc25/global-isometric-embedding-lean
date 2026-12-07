@@ -460,8 +460,8 @@ private theorem complexChartOrdinaryNull {r : ℕ}
         (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).fderiv
       have hg := (hddata.hasFDerivAt.comp z.1
         (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).fderiv
-      have hg0 : fderiv ℝ (fun t : Fin p → ℝ => D (t,z.2)) z.1 = 0 :=
-        (hasFDerivAt_const (complexStressRankChart e j z.2.2) z.1).fderiv
+      have hg0 : fderiv ℝ (D ∘ fun t : Fin p → ℝ => (t,z.2)) z.1 = 0 :=
+        (hasFDerivAt_const (𝕜 := ℝ) (D z : ComplexRectBlock n n) z.1).fderiv
       obtain ⟨t,ht⟩ := hsub z.1 z.2.1 hz.2.1 v
       refine ⟨t,?_,?_⟩
       · exact (DFunLike.congr_fun hf t).symm.trans ht
@@ -521,8 +521,12 @@ theorem lowComplexSymmetricRank_projection_null (R : ℕ) (hR : 2 ≤ R)
     let r : Fin (R+1) := ⟨P.rank,by omega⟩
     let D := complexStressRankChart e j w
     have hDzero (i : Fin m) : complexCoordinateSquare D (jet (t,x) i) = 0 := by
-      dsimp [D]
-      rw [hw,complexCoordinateSquare_smul,hzero i,mul_zero]
+      have array : (fun a b => D a b) = s • (fun a b => P a b : ComplexRectBlock n n) := by
+        funext a b
+        exact congrFun (congrFun hw a) b
+      change complexCoordinateSquare (fun a b => D a b) (jet (t,x) i)=0
+      have base : complexCoordinateSquare (fun a b => P a b) (jet (t,x) i)=0 := hzero i
+      rw [array,complexCoordinateSquare_smul,base,mul_zero]
     have him : complexImagPartMap n D ≠ 0 := by
       intro hdimag
       let A : Matrix (Fin n) (Fin n) ℝ := complexRealPartMap n D

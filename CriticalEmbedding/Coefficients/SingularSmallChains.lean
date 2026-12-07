@@ -179,17 +179,23 @@ def refineChain (X : TopCat) (r k : ℕ) : SingularChain X k →ₗ[ℤ] Singula
 def deformation (X : TopCat) (r k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain X (k+1) :=
   Nat.rec 0 (fun j h => (homotopy X k).comp (refineChain X j k)+h) r
 
+theorem refineChain_step (X : TopCat) (r k : ℕ) :
+    refineChain X (r+1) k=(subdivision X k).comp (refineChain X r k) := rfl
+
+theorem deformation_step (X : TopCat) (r k : ℕ) :
+    deformation X (r+1) k=(homotopy X k).comp (refineChain X r k)+deformation X r k := rfl
+
 theorem refineChain_read (X : TopCat) (σ : Simplex X d) (r k : ℕ) (c : Chain (Domain d) (k+1)) :
     refineChain X r k (read X σ k c)=read X σ k (iter (barycenters d) r (k+1) c) := by
   induction r with
   | zero => rfl
-  | succ r ih => simp only [refineChain,iter,LinearMap.comp_apply,ih,subdivision_read]
+  | succ r ih => simp only [refineChain_step,iter,LinearMap.comp_apply,ih,subdivision_read]
 
 theorem refineChain_boundary (X : TopCat) (r k : ℕ) (c : SingularChain X (k+1)) :
     differential X k (refineChain X r (k+1) c)=refineChain X r k (differential X k c) := by
   induction r with
   | zero => rfl
-  | succ r ih => simp only [refineChain,LinearMap.comp_apply,subdivision_is_chain_map,ih]
+  | succ r ih => simp only [refineChain_step,LinearMap.comp_apply,subdivision_is_chain_map,ih]
 
 theorem refineChain_small {J : Type*} (X : TopCat) (U : J → Set X) (r k : ℕ) (c : SingularChain X k)
     (hc : c∈small X U k) : refineChain X r k c∈small X U k := by
@@ -208,7 +214,7 @@ theorem deformation_zero (X : TopCat) (r : ℕ) (c : SingularChain X 0) :
   induction r with
   | zero => simp [deformation,refineChain]
   | succ r ih =>
-    simp only [deformation,refineChain,LinearMap.add_apply,LinearMap.comp_apply,map_add,homotopy_at_zero,ih]
+    simp only [deformation_step,refineChain_step,LinearMap.add_apply,LinearMap.comp_apply,map_add,homotopy_at_zero,ih]
     abel
 
 theorem deformation_succ (X : TopCat) (r k : ℕ) (c : SingularChain X (k+1)) :
@@ -217,7 +223,7 @@ theorem deformation_succ (X : TopCat) (r k : ℕ) (c : SingularChain X (k+1)) :
   induction r with
   | zero => simp [deformation,refineChain]
   | succ r ih =>
-    simp only [deformation,refineChain,LinearMap.add_apply,LinearMap.comp_apply,map_add]
+    simp only [deformation_step,refineChain_step,LinearMap.add_apply,LinearMap.comp_apply,map_add]
     rw [← refineChain_boundary]
     calc
       _ = (differential X (k+1) (homotopy X (k+1) (refineChain X r (k+1) c))+

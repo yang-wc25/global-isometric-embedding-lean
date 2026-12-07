@@ -133,8 +133,7 @@ theorem outsideRowNormal_surjective_fderiv (e : (Fin b ⊕ Fin m) ≃ Fin a)
     ((smoothOutsideRowNormal e K hK).differentiable (by simp) (lift 0))
     (hlift.differentiable (by simp) 0)
   have htranslation : HasFDerivAt (fun W : T => D*K B + W) (ContinuousLinearMap.id ℂ T) 0 := by
-    simpa only [zero_add] using (hasFDerivAt_const (𝕜 := ℂ) (0 : T) (D*K B)).add
-      (hasFDerivAt_id (𝕜 := ℂ) (0 : T))
+    exact (hasFDerivAt_id (𝕜 := ℂ) (0 : T)).const_add (D*K B)
   rw [hcomp,htranslation.fderiv,hzero] at chain
   intro W
   refine ⟨fderiv ℂ lift 0 W,?_⟩
@@ -476,6 +475,18 @@ theorem projectedEffectiveFrame_surjective {V : Type*} [Fintype V] (ord : Fin v 
     simp
   rw [he,hP]
 
+private theorem surjective_normal_pull {E H P W : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup H] [NormedSpace ℂ H] [NormedAddCommGroup P] [NormedSpace ℂ P]
+    [NormedAddCommGroup W] [NormedSpace ℂ W] (X : E → H) (L : H →L[ℂ] P) (N : P → W) (w : E)
+    (hX : DifferentiableAt ℂ X w) (hN : DifferentiableAt ℂ N (L (X w)))
+    (ontoX : Function.Surjective (fderiv ℂ X w)) (ontoL : Function.Surjective L)
+    (ontoN : Function.Surjective (fderiv ℂ N (L (X w)))) :
+    Function.Surjective (fderiv ℂ (fun t => N (L (X t))) w) := by
+  have h := (hN.hasFDerivAt.comp w (L.hasFDerivAt.comp w hX.hasFDerivAt)).fderiv
+  change Function.Surjective (fderiv ℂ (N ∘ (fun y => L y) ∘ X) w)
+  rw [h]
+  exact ontoN.comp (ontoL.comp ontoX)
+
 /-- On the finite common projected register chart the actual joint
 numerical-and-raw variables supply every normal direction. One normalized
 sparse pivot fixes the form, the sample and the charged complex witness
@@ -527,21 +538,16 @@ theorem projectedJointLargeSparseChart
   have hXd : DifferentiableAt ℂ X w := by
     let C₀ := projectedJointRegisterRead (O := O) (A := A) (B := B) (J := J) T old left right
     change DifferentiableAt ℂ (fun t : U₀ => _ + C₀ t) w
-    exact differentiableAt_const.add C₀.differentiableAt
+    exact C₀.differentiableAt.const_add _
   have hL : Function.Surjective L₀ := projectedEffectiveFrame_surjective ord S i hpivot
   have hN : ContDiff ℂ ∞ (largeSparseNormal s F) :=
     (contDiff_largeSparseNormal s).comp (contDiff_const.prodMk contDiff_id)
-  have hnD := hN.differentiable (by simp) (L₀ (X w))
-  let G := largeSparseNormal s F ∘ (fun y => L₀ y) ∘ X
-  have he : fderiv ℂ G w = (fderiv ℂ (largeSparseNormal s F) (L₀ (X w))).comp
-      (L₀.comp (fderiv ℂ X w)) := (hnD.hasFDerivAt.comp w
-        (L₀.hasFDerivAt.comp w hXd.hasFDerivAt)).fderiv
-  refine ⟨i,z,u,s,?_,?_,hfee⟩
-  · change largeSparseNormal s F (L₀ (X w)) = 0
-    rwa [hread]
-  · change Function.Surjective (fderiv ℂ G w)
-    rw [he,hread]
-    exact hsub.comp (hL.comp hX)
+  have hNY : Function.Surjective (fderiv ℂ (largeSparseNormal s F) (L₀ (X w))) := by
+    rw [hread]
+    exact hsub
+  have hzN : largeSparseNormal s F (L₀ (X w))=0 := hread.symm ▸ hs
+  exact ⟨i,z,u,s,hzN,surjective_normal_pull X L₀ (largeSparseNormal s F) w hXd
+    (hN.differentiable (by simp) _) hX hL hNY,hfee⟩
 
 end JointNumerical
 
