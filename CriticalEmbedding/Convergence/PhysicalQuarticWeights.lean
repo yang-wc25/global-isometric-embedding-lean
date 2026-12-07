@@ -48,18 +48,18 @@ def QuarticPacketFamily.ofWeights (weights : Fin 4 → QuarticWeight n M) : Quar
 side. Agreement of the already installed prefix suffices even when every
 future field and its mode count are different. -/
 theorem QuarticPacketFamily.forcing_eq_of_prefix (Q P : QuarticPacketFamily n M)
-    (T : SymTensor) (i : Fin 4) (prefix : ∀ j : Fin 4, j.val < i.val → Q.field j = P.field j) :
+    (T : SymTensor) (i : Fin 4) (earlierFields : ∀ j : Fin 4, j.val < i.val → Q.field j = P.field j) :
     Q.forcing T i = P.forcing T i := by
   fin_cases i
   · rfl
   · change T.val - inducedMetric (I := IM) (Q.field 0) = T.val - inducedMetric (I := IM) (P.field 0)
-    rw [prefix 0 (by decide)]
+    rw [earlierFields 0 (by decide)]
   · change -metricCrossTerm (I := IM) (Q.field 0) (Q.field 1) =
       -metricCrossTerm (I := IM) (P.field 0) (P.field 1)
-    rw [prefix 0 (by decide), prefix 1 (by decide)]
+    rw [earlierFields 0 (by decide), earlierFields 1 (by decide)]
   · change -(metricCrossTerm (I := IM) (Q.field 0) (Q.field 2) + inducedMetric (I := IM) (Q.field 1)) =
       -(metricCrossTerm (I := IM) (P.field 0) (P.field 2) + inducedMetric (I := IM) (P.field 1))
-    rw [prefix 0 (by decide), prefix 2 (by decide), prefix 1 (by decide)]
+    rw [earlierFields 0 (by decide), earlierFields 2 (by decide), earlierFields 1 (by decide)]
 
 /-- A single-weight solver records the raw carrier identity and the
 measured forcing-minus-mean-minus-principal error in the supplied tensor

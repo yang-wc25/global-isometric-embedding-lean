@@ -117,7 +117,7 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
     rw [show P = F 0 + (fun y ↦ ∑' j, U j y) from rfl,
       iteratedFDerivWithin_add_apply ((first z hz).of_le (by simp)) ((smooth z hz).of_le (by simp)) hO.uniqueDiffOn hz,
       identity k z hz]
-  have partial (N : ℕ) (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k (F N) O z =
+  have partialJet (N : ℕ) (z : Z) (hz : z ∈ O) : iteratedFDerivWithin ℝ k (F N) O z =
       iteratedFDerivWithin ℝ k (F 0) O z + ∑ j ∈ Finset.range N, D j z := by
     have hpartial : ContDiffWithinAt ℝ k (fun y ↦ ∑ j ∈ Finset.range N, U j y) O z :=
       ContDiffWithinAt.sum (s := Finset.range N) (f := U) (fun j _ ↦ (reg j z hz).of_le (by simp))
@@ -134,11 +134,11 @@ theorem physical_chart_prefix_series {O : Set Z} (hO : IsOpen O)
     intro ε hε
     filter_upwards [jetUniform ε hε] with N hn
     intro z hz
-    simpa only [partial N z hz, final z hz, dist_eq_norm, add_sub_add_left_eq_sub] using hn z hz
+    simpa only [partialJet N z hz, final z hz, dist_eq_norm, add_sub_add_left_eq_sub] using hn z hz
   · intro N hN z hz
     have split := (absSum z hz).of_norm.sum_add_tsum_nat_add N
     have diff : iteratedFDerivWithin ℝ k P O z - iteratedFDerivWithin ℝ k (F N) O z =
-        ∑' l, D (l+N) z := by rw [final z hz, partial N z hz, ← split]; abel
+        ∑' l, D (l+N) z := by rw [final z hz, partialJet N z hz, ← split]; abel
     rw [diff]
     have tails := (summable_nat_add_iff N).mpr (absSum z hz)
     have big := (summable_nat_add_iff N).mpr hs
@@ -153,14 +153,14 @@ private theorem norm_limit_sub_prefix {V : Type*} [NormedAddCommGroup V] [Comple
     ‖v - f N‖ ≤ K*physicalRunTail t N := by
   have hu : Summable u := (hs.mul_left K).of_norm_bounded cost
   have absSum : Summable (fun j ↦ ‖u j‖) := (hs.mul_left K).of_nonneg_of_le (fun j ↦ norm_nonneg _) cost
-  have prefix (n : ℕ) : f n = f 0 + ∑ j ∈ Finset.range n, u j := by
+  have finiteSum (n : ℕ) : f n = f 0 + ∑ j ∈ Finset.range n, u j := by
     induction n with
     | zero => simp
     | succ n ih => rw [step, ih, Finset.sum_range_succ, add_assoc]
   have actual : v = f 0 + ∑' j, u j := tendsto_nhds_unique limit
-    ((hu.hasSum.tendsto_sum_nat.const_add (f 0)).congr' (Eventually.of_forall fun n ↦ (prefix n).symm))
+    ((hu.hasSum.tendsto_sum_nat.const_add (f 0)).congr' (Eventually.of_forall fun n ↦ (finiteSum n).symm))
   have diff : v - f N = ∑' l, u (l+N) := by
-    rw [actual, prefix N, ← hu.sum_add_tsum_nat_add N]
+    rw [actual, finiteSum N, ← hu.sum_add_tsum_nat_add N]
     abel
   rw [diff]
   have tails := (summable_nat_add_iff N).mpr absSum
@@ -203,13 +203,13 @@ private theorem physical_height_prefix_and_tail {M : Type*} [TopologicalSpace M]
       (P x-P y) pairStep ((limit x).sub (limit y)) t hs (chord*d x y) paid N
     rwa [show (P x - P y) - (H N x - H N y) = (P x - H N x) - (P y - H N y) by abel,
       mul_right_comm chord] at h
-  have prefix (K : ℝ) (hK : 0 ≤ K) (N : ℕ) : ∑ j ∈ Finset.range N, K*t j ≤ K*budget := by
+  have finiteCost (K : ℝ) (hK : 0 ≤ K) (N : ℕ) : ∑ j ∈ Finset.range N, K*t j ≤ K*budget := by
     rw [← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left ((hs.sum_le_tsum _ (fun j _ ↦ ht j)).trans total) hK
   have lips := Endpoint.finiteHeightBudgets H (fun x y ↦ y ∈ connectedComponent x) d
     (fun j ↦ chord*t j) (fun j ↦ value*t j) (fun x y _ ↦ hd x y)
     (fun j x y hy ↦ by simpa only [step, add_sub_cancel_left] using ch j x y hy)
-    (fun j x ↦ by simpa only [step, add_sub_cancel_left] using val j x) (prefix chord hc) (prefix value hv)
+    (fun j x ↦ by simpa only [step, add_sub_cancel_left] using val j x) (finiteCost chord hc) (finiteCost value hv)
   have z : physicalRunTail t 0 ≤ budget := by simpa only [physicalRunTail, Nat.add_zero] using total
   refine ⟨fun N ↦ Endpoint.heightMargins_of_perturbation _ _ d initial hr hdist (lips.1 N) (lips.2 N),
     Endpoint.heightMargins_of_perturbation _ _ d initial hr hdist
