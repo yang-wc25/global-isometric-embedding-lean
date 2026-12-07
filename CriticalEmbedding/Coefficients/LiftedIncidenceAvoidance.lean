@@ -51,7 +51,7 @@ theorem liftMarkedTrack_zero (H : C(unitInterval×X,Y)) (F : C(X,MarkFiber m π)
   apply Subtype.ext
   exact Prod.ext (initial x) (cov.liftHomotopy_zero (m.comp H) ((sheetMap m π).comp F) _ x)
 
-private theorem track_agrees (H H' : C(unitInterval×X,MarkFiber m π)) (x : X)
+theorem track_agrees (H H' : C(unitInterval×X,MarkFiber m π)) (x : X)
     (base : ∀ t,(H (t,x)).val.1=(H' (t,x)).val.1) (init : H (0,x)=H' (0,x)) (t) :
     H (t,x)=H' (t,x) := by
   let bar : C(unitInterval,unitInterval×X) := ⟨fun s => (s,x),continuous_id.prodMk continuous_const⟩

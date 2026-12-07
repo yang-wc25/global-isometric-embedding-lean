@@ -44,6 +44,7 @@ structure RegularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) where
   section : ∀ᶠ p in 𝓝 a,S (p,mark p)=0 ↔ residual p=0
   read_mark_derivative : ∀ v,read (fderiv ℝ (fun z => S (a,z)) u v)=v
   equation_on_graph : (fun p => (residual p : Y)) =ᶠ[𝓝 a] (fun p => S (p,mark p))
+  section_smooth : ContDiffAt ℝ ∞ S (a,u)
 
 /-- A smooth defining submersion in the actual parameter space, obtained
 by eliminating the mark through the inverse function theorem. -/
@@ -190,7 +191,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
   have ran : T.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr fun v => ⟨B v,left v⟩
   rw [ran,finrank_top] at dim
   refine ⟨⟨T,m,G,point,by change R (S (a,m a))=0; rw [point,zero,map_zero],
-    mSm,sg,epi,R,Rfull,RB,ContinuousLinearMap.ext formula,uniform,by omega,graph,controlled,left,?_⟩⟩
+    mSm,sg,epi,R,Rfull,RB,ContinuousLinearMap.ext formula,uniform,by omega,graph,controlled,left,?_,sm⟩⟩
   filter_upwards [identity] with p fixed
   change S (p,m p)-B (T (S (p,m p)))=S (p,m p)
   rw [fixed,map_zero,sub_zero]
@@ -320,7 +321,7 @@ local notation "Model" => Equatorial.ProjectorModel n (n-1)
 physical root condition defines the graph of a smooth mark over a
 regular zero set in the same coefficient parameters. The residual
 codimension is precisely n+1−p. -/
-theorem NativeOptionalFramesOn.regular_projected_root_open (hn : 100≤n) (κ : ℝ)
+theorem NativeOptionalFramesOn.regular_projected_root_with_frame (hn : 100≤n) (κ : ℝ)
     (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
     (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1)) (a : Par) (k : Model)
     (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
@@ -329,6 +330,9 @@ theorem NativeOptionalFramesOn.regular_projected_root_open (hn : 100≤n) (κ : 
     ∃ (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
       (G : RegularProjectionGerm (fun p : Par×Model => markedFrameSection seed D raw z sf ds b lo hi x pulse
         p.1 fr (Equatorial.normalizedMarkLift basis j p.2)) a k),
+      (∃ U : Set Host,IsOpen U ∧ (extChartAt Iₘ x x,k.1,pulse.val)∈U ∧
+        (∀ t,ContDiffOn ℝ ∞ (fr t) U) ∧ ∀ y∈U,LinearIndependent ℝ (fun t => fr t y) ∧
+          Submodule.span ℝ (range fun t => fr t y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker) ∧
       Module.finrank ℝ G.read.ker=n+1-n/20 ∧
       (∀ᶠ p in 𝓝 (a,k),Root p.1 (Equatorial.normalizedMarkLift basis j p.2) ↔
         p.2=G.mark p.1 ∧ G.residual p.1=0) ∧
@@ -387,7 +391,7 @@ theorem NativeOptionalFramesOn.regular_projected_root_open (hn : 100≤n) (κ : 
   have onGraph : Tendsto (fun p => (p,G.mark p)) (𝓝 a) (𝓝 (a,k)) := by
     have h : ContinuousAt (fun p : Par => (p,G.mark p)) a := continuousAt_id.prodMk G.mark_smooth.continuousAt
     simpa only [G.mark_at] using h.tendsto
-  refine ⟨fr,G,?_,?_,?_,?_⟩
+  refine ⟨fr,G,⟨U,ho,hy,hs,ker⟩,?_,?_,?_,?_⟩
   · have dim := G.normal_dimension
     rw [Equatorial.projector_model_dimension,Module.finrank_fin_fun] at dim
     omega
@@ -401,6 +405,25 @@ theorem NativeOptionalFramesOn.regular_projected_root_open (hn : 100≤n) (κ : 
       (footSm.continuous.comp global.continuous).continuousAt (ho.mem_nhds hy)
     filter_upwards [nh] with q hq
     exact (hsH.contDiffAt ((ho.preimage footSm.continuous).mem_nhds hq)).comp q global.contDiffAt
+
+theorem NativeOptionalFramesOn.regular_projected_root_open (hn : 100≤n) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1)) (a : Par) (k : Model)
+    (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a i x).toLinearMap.range)
+    (regular : regularProjectiveRoots seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a)
+    (root : Root a (Equatorial.normalizedMarkLift basis j k)) :
+    ∃ (fr : Fin (2*n-1) → Host → StressCoordinateModel n)
+      (G : RegularProjectionGerm (fun p : Par×Model => markedFrameSection seed D raw z sf ds b lo hi x pulse
+        p.1 fr (Equatorial.normalizedMarkLift basis j p.2)) a k),
+      Module.finrank ℝ G.read.ker=n+1-n/20 ∧
+      (∀ᶠ p in 𝓝 (a,k),Root p.1 (Equatorial.normalizedMarkLift basis j p.2) ↔
+        p.2=G.mark p.1 ∧ G.residual p.1=0) ∧
+      (∀ᶠ p in 𝓝 a,Root p (Equatorial.normalizedMarkLift basis j (G.mark p)) ↔ G.residual p=0) ∧
+      ∃ O : Set Par, IsOpen O ∧ a∈O ∧ ContDiffOn ℝ ∞ G.mark O ∧ ContDiffOn ℝ ∞ G.residual O ∧
+        ∀ p∈O,Surjective (fderiv ℝ G.residual p) := by
+  obtain ⟨fr,G,_,data⟩ := NativeOptionalFramesOn.regular_projected_root_with_frame seed D raw z m ρ sf θ d ds
+    b g lo hi ε δ C code x pulse hn κ frames basis j a k rank regular root
+  exact ⟨fr,G,data⟩
 
 theorem NativeOptionalFramesOn.regular_projected_root (hn : 100≤n) (κ : ℝ)
     (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)

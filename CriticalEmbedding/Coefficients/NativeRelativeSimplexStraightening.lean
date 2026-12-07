@@ -104,9 +104,8 @@ private theorem elementary_step {A : Set X} {d n : ℕ} (remove : SimplexRemoval
 /-- Assign tracks to all singular simplices of the two adjacent degrees,
 with common tracks on double faces. Every upper simplex ends in the
 subspace and every simplex already there stays fixed. -/
-theorem coherent_relative_skeleton {d : ℕ} (A : Set X) (rel : RelativeDiskContractions d A) (n : ℕ) (fee : n≤d) :
+theorem coherent_skeleton_of_simplexRemoval {d : ℕ} (A : Set X) (remove : SimplexRemoval Aᶜ (d+1)) (n : ℕ) (fee : n≤d) :
     ∃ P : AdjacentTracks A n,endsIn A P.upper := by
-  let remove := simplexRemoval_of_relative_disks A rel
   induction n with
   | zero =>
     let U : Assignment X 0 := fun f => constantTrack f
@@ -121,6 +120,57 @@ theorem coherent_relative_skeleton {d : ℕ} (A : Set X) (rel : RelativeDiskCont
     obtain ⟨Q,_,endQ⟩ := elementary_step remove fee P.upper finish P.upper_start P.upper_fixed
       (adjacent_double_faces P)
     exact ⟨Q,endQ⟩
+
+theorem coherent_relative_skeleton {d : ℕ} (A : Set X) (rel : RelativeDiskContractions d A) (n : ℕ) (fee : n≤d) :
+    ∃ P : AdjacentTracks A n,endsIn A P.upper :=
+  coherent_skeleton_of_simplexRemoval A (simplexRemoval_of_relative_disks A rel) n fee
+
+/-- Identify a simplex with face zero of one higher simplex with the
+same image. The retraction merges the two first named vertices. -/
+private theorem as_zero_face {n : ℕ} (f : C(Dom (n+1),X)) :
+    ∃ g : C(Dom (n+2),X),g.comp (faceMap 0)=f ∧ ∀ v,∃ w,g v=f w := by
+  let drop : Fin (n+2) → Fin (n+1) := Fin.cases 0 id
+  let r : C(Dom (n+2),Dom (n+1)) := ⟨fun v => v.map drop,StdSimplex.continuous_map ℝ drop⟩
+  refine ⟨f.comp r,?_,fun v => ⟨r v,rfl⟩⟩
+  apply ContinuousMap.ext
+  intro w
+  apply congrArg f
+  change (w.map (0 : Fin (n+2)).succAbove).map drop=w
+  rw [StdSimplex.map_map]
+  have eq : drop ∘ (0 : Fin (n+2)).succAbove=id := funext fun j => by simp [drop,Fin.zero_succAbove]
+  rw [eq,StdSimplex.map_id]
+
+theorem AdjacentTracks.lower_start {A : Set X} (P : AdjacentTracks A m) : beginAt P.lower := by
+  cases m with
+  | zero => exact fun _ v => Fin.elim0 v.nonempty.some
+  | succ n =>
+    intro f v
+    obtain ⟨g,eq,_⟩ := as_zero_face f
+    have h := P.faces g 0 0 v
+    rw [eq] at h
+    exact h.symm.trans ((P.upper_start g _).trans (ContinuousMap.congr_fun eq v))
+
+theorem AdjacentTracks.lower_fixed {A : Set X} (P : AdjacentTracks A m) : fixesIn A P.lower := by
+  cases m with
+  | zero => exact fun _ _ _ v => Fin.elim0 v.nonempty.some
+  | succ n =>
+    intro f held t v
+    obtain ⟨g,eq,inside⟩ := as_zero_face f
+    have stays (w) : g w∈A := by obtain ⟨z,h⟩ := inside w; rw [h]; exact held z
+    have h := P.faces g t 0 v
+    rw [eq] at h
+    exact h.symm.trans ((P.upper_fixed g stays t _).trans (ContinuousMap.congr_fun eq v))
+
+theorem AdjacentTracks.lower_end {A : Set X} (P : AdjacentTracks A m) (paid : endsIn A P.upper) : endsIn A P.lower := by
+  cases m with
+  | zero => exact fun _ v => Fin.elim0 v.nonempty.some
+  | succ n =>
+    intro f v
+    obtain ⟨g,eq,_⟩ := as_zero_face f
+    have h := P.faces g 1 0 v
+    rw [eq] at h
+    rw [← h]
+    exact paid _ _
 
 /-- After the lower skeleton has moved, extend face tracks in the next
 two degrees without forcing their interiors into the subspace. A

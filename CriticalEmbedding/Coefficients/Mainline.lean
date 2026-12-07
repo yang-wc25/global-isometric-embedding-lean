@@ -1,4 +1,21 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.ComplementHomologyComparison
+import CriticalEmbedding.Coefficients.ResidualMarkedSplitting
+import CriticalEmbedding.Coefficients.ResidualMarkedGerm
+import CriticalEmbedding.Coefficients.OriginalMarkedNormalPatch
+import CriticalEmbedding.Coefficients.ProjectorMarkedCoordinates
+import CriticalEmbedding.Coefficients.PhysicalMarkSectionCoordinates
+import CriticalEmbedding.Coefficients.IntrinsicMarkedNormalPatch
+import CriticalEmbedding.Coefficients.ContinuousProjectorTangent
+import CriticalEmbedding.Coefficients.MarkedNormalFrameReading
+import CriticalEmbedding.Coefficients.NativeRelativeDiskClasses
+import CriticalEmbedding.Coefficients.NativeCubicalDiskClasses
+import CriticalEmbedding.Coefficients.SingularPrismNaturality
+import CriticalEmbedding.Coefficients.DeletionStraighteningPrism
+import CriticalEmbedding.Coefficients.DeletionHomologyComparison
+import CriticalEmbedding.Coefficients.MarkedDeletionTracks
+import CriticalEmbedding.Coefficients.DeletedSignedInclusion
+import CriticalEmbedding.Coefficients.NativeDeletedMarkComparison
 import CriticalEmbedding.Coefficients.SignedCoverNaturality
 import CriticalEmbedding.Coefficients.IntegralOrientationCover
 import CriticalEmbedding.Coefficients.ResidualOrientationCover
@@ -638,4 +655,19 @@ homology boundary to a chain whose double faces lie in the small space.
 The higher geometric face relation, relative Hurewicz comparison and
 global Thom identification still require proof before obtaining the
 continuous good section and the unconditional prescribed-metric target.
+The original projected-incidence germ now retains its same smooth
+held-kernel frame and the exact nearby graph equation. Its derivative
+identifies the intrinsic marked normal quotient with the actual residual
+and hence its local homology. Continuous adapted frames read this map.
+Coherent actual simplex tracks have an integral prism identity, which
+descends to the signed quotient when the original deck commutes. This
+proves the original integral and orientation-coefficient deletion maps
+are homology isomorphisms in their stated ranges. Their natural square
+transfers the original equatorial comparison to the deleted mark spaces.
+Relative simplex classes use the actual homotopy group of a single path
+fiber. Cubical representatives retain all original faces, while the
+higher boundary relation remains to be supplied. The actual pair long
+exact sequence converts a proved Thom comparison and ambient vanishing
+to relative vanishing for the good inclusion, with degree zero paid by
+the original augmentation and disk fillings.
 -/

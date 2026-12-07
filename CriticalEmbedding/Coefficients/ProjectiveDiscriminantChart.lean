@@ -154,7 +154,7 @@ theorem mem_leftRecord_iff (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
 ambient parameter space. In the whole neighborhood every failed
 compression has the same projected mark obtained from its implicit
 smooth extension. The marked extension also exists off the zero set. -/
-theorem original_discriminant_projector_chart_open (hn : 100≤n)
+theorem original_discriminant_projector_with_frame (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (κ : ℝ)
     (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
     (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -164,6 +164,9 @@ theorem original_discriminant_projector_chart_open (hn : 100≤n)
         (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (k : Model)
         (G : RegularProjectionGerm (fun y : Par×Model => markedFrameSection seed D raw z sf ds b lo hi x pulse
           y.1 fr (Equatorial.normalizedMarkLift basis d₀.pivot y.2)) a.val.val k),
+      (∃ U : Set Host,IsOpen U ∧ (extChartAt Iₘ x x,k.1,pulse.val)∈U ∧
+        (∀ t,ContDiffOn ℝ ∞ (fr t) U) ∧ ∀ y∈U,LinearIndependent ℝ (fun t => fr t y) ∧
+          Submodule.span ℝ (range fun t => fr t y)=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε y).ker) ∧
       k∈(Equatorial.originalProjectorChart z.oldRows basis d₀).source ∧
       Equatorial.chartMark z.oldRows basis d₀.pivot k=unique a ∧
       Module.finrank ℝ G.read.ker=n+1-n/20 ∧
@@ -193,7 +196,7 @@ theorem original_discriminant_projector_chart_open (hn : 100≤n)
     apply (equiv _ _).mp
     rw [kEq]
     exact uniqueMark_graph seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse a
-  obtain ⟨fr,G,normal,graph,section,Us,hUs,atUs,smM,smG,ongoing⟩ := NativeOptionalFramesOn.regular_projected_root_open seed D raw z m ρ sf θ d ds
+  obtain ⟨fr,G,held,normal,graph,section,Us,hUs,atUs,smM,smG,ongoing⟩ := NativeOptionalFramesOn.regular_projected_root_with_frame seed D raw z m ρ sf θ d ds
     b g lo hi ε δ C code x pulse hn κ frames basis d₀.pivot a.val.val k rank a.val.property root
   have all := descend_projected_germ Roots (rootSet_closed seed D raw z m ρ sf θ d ds b g lo hi ε δ C code
     x pulse κ frames) a.val.val k₀
@@ -209,7 +212,7 @@ theorem original_discriminant_projector_chart_open (hn : 100≤n)
         G.residual p=0) ∧ ∀ q : Marks,(p,q)∈Roots → q=e (G.mark p) := by
     filter_upwards [window,all] with p hw h
     exact ⟨hw,(rootSet_nonempty_iff seed D raw z m ρ sf θ d ds b lo hi ε δ C code x pulse hf hs p).symm.trans h.1,h.2⟩
-  refine ⟨basis,d₀,fr,k,G,kSrc,kEq,normal,uniform,?_,?_⟩
+  refine ⟨basis,d₀,fr,k,G,held,kSrc,kEq,normal,uniform,?_,?_⟩
   · filter_upwards [continuous_subtype_val.continuousAt all] with p hp
     constructor
     · intro inDisc
@@ -221,6 +224,34 @@ theorem original_discriminant_projector_chart_open (hn : 100≤n)
   · obtain ⟨U,inside,op,atU⟩ := mem_nhds_iff.mp uniform
     exact ⟨Us∩U,hUs.inter op,⟨atUs,atU⟩,smM.mono inter_subset_left,smG.mono inter_subset_left,
       fun p hp => ⟨ongoing p hp.1,inside hp.2⟩⟩
+
+theorem original_discriminant_projector_chart_open (hn : 100≤n)
+    (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ)
+    (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (terminalSolvedScalars D raw z m ρ θ ds ε))
+    (a : Disc) (rank : ∀ i,3≤Module.finrank ℝ (seed.deformed a.val.val i x).toLinearMap.range) :
+    ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (d₀ : Equatorial.ProjectorChartIndex n (n-1) (Nrm x))
+        (fr : Fin (2*n-1) → Host → StressCoordinateModel n) (k : Model)
+        (G : RegularProjectionGerm (fun y : Par×Model => markedFrameSection seed D raw z sf ds b lo hi x pulse
+          y.1 fr (Equatorial.normalizedMarkLift basis d₀.pivot y.2)) a.val.val k),
+      k∈(Equatorial.originalProjectorChart z.oldRows basis d₀).source ∧
+      Equatorial.chartMark z.oldRows basis d₀.pivot k=unique a ∧
+      Module.finrank ℝ G.read.ker=n+1-n/20 ∧
+      (∀ᶠ p in 𝓝 a.val.val,
+        (G.mark p∈(Equatorial.originalProjectorChart z.oldRows basis d₀).source) ∧
+        ((∃ v : Ang,¬Surjective (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse p v)) ↔
+          G.residual p=0) ∧
+        ∀ q : Marks,(p,q)∈Roots → q=Equatorial.chartMark z.oldRows basis d₀.pivot (G.mark p)) ∧
+      (∀ᶠ p in 𝓝 a.val,p∈Disc ↔ G.residual p.val=0) ∧
+      ∃ O : Set Par, IsOpen O ∧ a.val.val∈O ∧ ContDiffOn ℝ ∞ G.mark O ∧ ContDiffOn ℝ ∞ G.residual O ∧
+        ∀ p∈O,Surjective (fderiv ℝ G.residual p) ∧
+          G.mark p∈(Equatorial.originalProjectorChart z.oldRows basis d₀).source ∧
+          ((∃ v : Ang,¬Surjective (fixedSlowCompression seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse p v)) ↔
+            G.residual p=0) ∧ ∀ q : Marks,(p,q)∈Roots → q=Equatorial.chartMark z.oldRows basis d₀.pivot (G.mark p) := by
+  obtain ⟨basis,d₀,fr,k,G,_,data⟩ := original_discriminant_projector_with_frame seed D raw z m ρ sf θ d ds b g
+    lo hi ε δ C code x pulse hn hiRef κ frames hf hs a rank
+  exact ⟨basis,d₀,fr,k,G,data⟩
 
 theorem original_discriminant_projector_chart (hn : 100≤n)
     (hiRef : Injective (mfderiv Iₘ 𝓘(ℝ,ReferenceAmbient n) f x)) (κ : ℝ)
