@@ -4,6 +4,7 @@ import CriticalEmbedding.SignedPencils.P03.MeasuredSignedInertia
 import CriticalEmbedding.SignedPencils.P03.MeasuredComplexStressRank
 import CriticalEmbedding.SignedPencils.P03.MeasuredDirectionKernel
 import CriticalEmbedding.SignedPencils.P03.PhysicalMasterTensorRows
+import CriticalEmbedding.SignedPencils.P03.MeasuredPencilCoordinateChange
 import CriticalEmbedding.SignedPencils.P03.MeasuredCubicErasure
 import CriticalEmbedding.SignedPencils.P03.PhysicalMarkedStressCharts
 import CriticalEmbedding.SignedPencils.P03.MovingMaterialSchurEquations
