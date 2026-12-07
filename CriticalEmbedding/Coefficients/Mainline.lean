@@ -1,4 +1,11 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.NestedNormalFlags
+import CriticalEmbedding.Coefficients.NestedNormalFlagFiltration
+import CriticalEmbedding.Coefficients.NativeMovingMaterialRows
+import CriticalEmbedding.Coefficients.EnergyOrientationContinuity
+import CriticalEmbedding.Coefficients.OrientationChartRefinement
+import CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover
+import CriticalEmbedding.Coefficients.SignedFiniteNaturality
 import CriticalEmbedding.Coefficients.SignedFiniteSupports
 import CriticalEmbedding.Coefficients.SignedFiniteDescent
 import CriticalEmbedding.Coefficients.NormalCycleTruncation
@@ -796,4 +803,12 @@ and distinct energy charts preserve the same physical costalk class.
 The subcritical native relative groups vanish. The elected physical
 spray also supplies its genuine moving kernel charts and raw submersion.
 Constructing the compatible global Thom family remains required.
+The actual retained energy costalks now have their generator cover
+identified with the same pulled-back marked cover, preserving the
+primitive, base point and deck map. Moving physical kernel charts keep
+the original stress anchor and measured rows. Nested rectangle flags
+have an alternating differential and recursively chosen higher fillers.
+Finite supported natural squares descend to the original signed map
+and the actual relative pair comparison; the finite generator and
+kernel assertions still need the global carrier resolution.
 -/

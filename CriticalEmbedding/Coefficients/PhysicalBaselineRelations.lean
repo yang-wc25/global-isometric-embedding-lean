@@ -305,10 +305,14 @@ theorem ae_fundedBaseline_long {hn : 0 < n} (hn₂ : 2 ≤ n) (hq : f+1 = (n-1).
   have empty (A : Fin 0 → Matrix (Fin n) (Fin n) ℝ) (u : Fin 0 → ℝ) : combination A u = 0 := by
     simp only [combination,Finset.univ_eq_empty,Finset.sum_empty]
   unfold materialM1
-  rw [Finset.sum_eq_zero (fun a _ => empty _ _),add_zero]
-  change combination (fun i => Funded.covectorSquare (fundedFirstReadout b names w oL oR layout enabled c name z i))
-    (fun i => 1 * u i)=0
-  simpa only [one_mul,hmaterial] using hz
+  calc
+    _ = combination (actualRows P B) u + 0 := by
+      apply congrArg₂ (· + ·)
+      · change combination (fun i => Funded.covectorSquare (fundedFirstReadout b names w oL oR layout enabled c name z i))
+          (fun i => 1 * u i)=combination (actualRows P B) u
+        simp only [one_mul,hmaterial]
+      · exact Finset.sum_eq_zero (fun a _ => empty _ _)
+    _ = 0 := by rw [add_zero,hz]
 
 /-- The two transversality tests and the conditional bank test on a
 single material matrix. The enabled tests read the two actual basic

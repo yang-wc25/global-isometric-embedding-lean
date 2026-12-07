@@ -95,13 +95,33 @@ def fixedCoords {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 def rewriteOpen (center : M) (act : S → Prop) (ρ : S → M → ℝ) : Set E :=
   (extChartAt I center).target ∩ ⋂ i : {i : S // act i}, {x | 0 < ρ i.val ((extChartAt I center).symm x)}
 
+private def fixedFirstRead (b : Module.Basis (Fin n) ℝ E) (names : RegisteredInputs L R U J ↪ D ⊕ S) :
+    FirstTuple (Fin 0 → ℝ) D S E →L[ℝ] (RegisteredInputs L R U J → Fin n → ℝ) :=
+  (ContinuousLinearMap.snd ℝ (Fin 0 → ℝ) (RegisteredInputs L R U J → Fin n → ℝ)).comp
+    (orderedFirstRead (W := Fin 0 → ℝ) b names)
+
+private theorem fixedFirstRead_onto (b : Module.Basis (Fin n) ℝ E) (names : RegisteredInputs L R U J ↪ D ⊕ S) :
+    Surjective (fixedFirstRead b names) := by
+  intro j
+  obtain ⟨v,hv⟩ := orderedFirstRead_surjective (W := Fin 0 → ℝ) b names (0,j)
+  exact ⟨v,congrArg Prod.snd hv⟩
+
+private theorem postRead_on_region {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (V : Set X) (F : (Fin p → ℝ) × X → Y) (T : Y →L[ℝ] Z) (onto : Surjective T)
+    (data : IsOpen V ∧ ContDiffOn ℝ ∞ F (univ ×ˢ V) ∧
+      ∀ t x, x∈V → Surjective (fderiv ℝ (fun u => F (u,x)) t)) :
+    IsOpen V ∧ ContDiffOn ℝ ∞ (T ∘ F) (univ ×ˢ V) ∧
+      ∀ t x, x∈V → Surjective (fderiv ℝ (fun u => T (F (u,x))) t) :=
+  ⟨data.1,postRead_regular V data.1 F data.2.1 data.2.2 T onto⟩
+
 /-- At a fixed numerical point the parameter remains just the one
 original affine scalar array on raw and supply slots. -/
 def fixedFirsts (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (D ⊕ S))
     (f₀ : D ⊕ S → M → ℝ) (center : M) (act : S → Prop) (base : ScalarJets D E → S → E →L[ℝ] ℝ)
     (ρ : S → M → ℝ) (b : Module.Basis (Fin n) ℝ E) (names : RegisteredInputs L R U J ↪ D ⊕ S)
     (z : (Fin p → ℝ) × E) : RegisteredInputs L R U J → Fin n → ℝ :=
-  (orderedFirstRead b names (affineRewriteRaw atlas (fixedCoords coords) f₀ center act (fun _ => base) ρ z)).2
+  fixedFirstRead b names (affineRewriteRaw atlas (fixedCoords coords) f₀ center act (fun _ => base) ρ z)
 
 theorem fixedFirsts_regular (atlas : FiniteJetAtlas I M)
     (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (D ⊕ S))
@@ -113,15 +133,17 @@ theorem fixedFirsts_regular (atlas : FiniteJetAtlas I M)
     let F := fixedFirsts atlas coords f₀ center act base ρ b names
     IsOpen V ∧ ContDiffOn ℝ ∞ F (univ ×ˢ V) ∧ ∀ t x, x ∈ V → Surjective (fderiv ℝ (fun u => F (u,x)) t) := by
   intro V F
-  let F₀ := affineRewriteRaw atlas (fixedCoords coords) f₀ center act (fun _ => base) ρ
-  let T := (ContinuousLinearMap.snd ℝ (Fin 0 → ℝ) _).comp (orderedFirstRead b names)
-  obtain ⟨ho,hs,hl⟩ := affineRewriteRaw_regular atlas (fixedCoords coords) f₀ hf center act
-    (fun _ => base) (fun i => (hb i).comp contDiff_snd) ρ hρ
-  have onto : Surjective T := by
-    intro j
-    obtain ⟨v,hv⟩ := orderedFirstRead_surjective (W := Fin 0 → ℝ) b names (0,j)
-    exact ⟨v,congrArg Prod.snd hv⟩
-  exact ⟨ho,postRead_regular V ho F₀ hs hl T onto⟩
+  let W := Fin 0 → ℝ
+  let c₀ : (Fin p → ℝ) ≃L[ℝ] (W × FiniteJetParameters atlas (D ⊕ S)) := fixedCoords coords
+  let B₀ (_ : W) := base
+  let F₀ : (Fin p → ℝ) × E → FirstTuple W D S E := affineRewriteRaw atlas c₀ f₀ center act B₀ ρ
+  let T := fixedFirstRead b names
+  have smooth (i : S) : ContDiff ℝ ∞ (fun z : W × ScalarJets D E => B₀ z.1 z.2 i) :=
+    ContDiff.comp (g := fun j : ScalarJets D E => base j i) (f := Prod.snd) (hb i) contDiff_snd
+  have data : IsOpen V ∧ ContDiffOn ℝ ∞ F₀ (univ ×ˢ V) ∧
+      ∀ t x, x∈V → Surjective (fderiv ℝ (fun u => F₀ (u,x)) t) :=
+    affineRewriteRaw_regular atlas c₀ f₀ hf center act B₀ smooth ρ hρ
+  exact postRead_on_region V F₀ T (fixedFirstRead_onto b names) data
 
 def sparseFrame (ord : Fin v ≃ RegisteredNames O A B J) (w : JointNumberSpace O U A L B R) :
     (RegisteredInputs L R U J → Fin n → ℝ) →L[ℝ] RectBlock n v :=
@@ -160,7 +182,8 @@ theorem rewritten_bounded_sparse_null (C : ℕ) (hn : (absoluteBoundedSparseGram
   obtain ⟨ho,hl',hr'⟩ := hw used hsize
   have hdiff := (hs.contDiffAt ((isOpen_univ.prod hV).mem_nhds hy)).differentiableAt (by simp)
   have hslice : DifferentiableAt ℝ (fun t => F (t,y.2)) y.1 :=
-    hdiff.comp y.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) y.1 y.2).differentiableAt
+    DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,y.2)) (g := F) y.1 hdiff
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) y.1 y.2).differentiableAt
   let G := effectiveSampleRead (sparseWitnessRows star i z u)
   have he (t : Fin p → ℝ) : T (F (t,y.2)) = fun a j => registerSynthesis
       (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) (fun i j => w (.inr (.inr (.inl (i,j)))))

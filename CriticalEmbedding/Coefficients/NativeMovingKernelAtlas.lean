@@ -158,7 +158,13 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   open_source : IsOpen source
   open_support : IsOpen support
   within_support : ∀ p∈source,p.2∈support
+  anchor : M
+  anchor_model : SF ≃L[ℝ] StressModel
+  anchor_mem : ∀ x∈support,(μ x).1.1∈(trivializationAt SF (fun y : M => Old y) anchor).baseSet
+  mark_smooth : ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ μ support
   ambient : (x : ChartSpace) → x∈support → Old (μ x).1.1 ≃L[ℝ] StressModel
+  ambient_eq : ∀ x (hx : x∈support) Q,ambient x hx Q=anchor_model
+    ((trivializationAt SF (fun y : M => Old y) anchor).continuousLinearEquivAt ℝ (μ x).1.1 (anchor_mem x hx) Q)
   inclusion : ChartSpace → domain →L[ℝ] StressModel
   inclusion_smooth : ContDiffOn ℝ ∞ inclusion support
   heldCoord : (x : ChartSpace) → x∈support → domain ≃ₗ[ℝ] Pressed ord (μ x)
@@ -368,9 +374,11 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
       refine ⟨{ domain := D₀ i,center := i.val.val,source := patch i,support := U i,
         mem_source := hcenter,open_source := hopen,open_support := (frames i).1,
         within_support := fun p hp => (hDU i hp).2,
+        anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
+        mark_smooth := ((μSm b.val).2).mono (hU i),
         ambient := fun x hx => ((trivializationAt SF (fun t : M => Old t) b.val.2).continuousLinearEquivAt
           ℝ (foot x).1.1 (hU i hx).2).trans I₀,
-        inclusion := J i,inclusion_smooth := (frames i).2.2.1,
+        ambient_eq := fun _ _ _ => rfl,inclusion := J i,inclusion_smooth := (frames i).2.2.1,
         heldCoord := fun x hx => (eW i x hx).toLinearEquiv.trans (castHeld ord (foot x)),
         inclusion_eq := (frames i).2.2.2.1,
         compression := op i,center_onto := onto i,compression_smooth := opSmooth,
@@ -402,6 +410,7 @@ theorem materialChartSpace_finrank : Module.finrank ℝ ChartSpace=n+1+n/20 := b
 
 section RawCoordinates
 
+variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
 

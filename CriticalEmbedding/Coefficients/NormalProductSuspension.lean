@@ -107,16 +107,20 @@ theorem continuous_shift (b : ℝ) (hb : b≠0) :
     shift E b hb 0 x=sectionAt E b hb x.val.val.1 := by
   apply Subtype.ext
   apply Subtype.ext
-  apply Prod.ext rfl
-  change (0:ℝ)*x.val.val.2+(1-0)*b=b
-  ring
+  change (x.val.val.1,height b 0 x.val.val.2)=(x.val.val.1,b)
+  apply Prod.ext
+  · rfl
+  · change (0:ℝ)*x.val.val.2+(1-0)*b=b
+    ring
 
 @[simp] theorem shift_one (b : ℝ) (hb : b≠0) (x : side E b) : shift E b hb 1 x=x := by
   apply Subtype.ext
   apply Subtype.ext
-  apply Prod.ext rfl
-  change (1:ℝ)*x.val.val.2+(1-1)*b=x.val.val.2
-  ring
+  change (x.val.val.1,height b 1 x.val.val.2)=x.val.val
+  apply Prod.ext
+  · rfl
+  · change (1:ℝ)*x.val.val.2+(1-1)*b=x.val.val.2
+    ring
 
 def sideRetraction (b : ℝ) (hb : b≠0) :
     ((slice E b hb).comp (coordinate E b)).Homotopy (ContinuousMap.id (side E b)) where
@@ -174,10 +178,16 @@ def pairRetraction : TopPair.Homotopy (projectPair E ≫ slicePair E) (𝟙 (low
   snd := {
     toFun := fun p => shiftDeleted E p.1 p.2
     continuous_toFun := deletedShift_continuous E
-    map_zero_left x := Subtype.ext (congrArg Subtype.val (shift_zero E (-1) (by norm_num)
-      (nested (inter_subset_left : both E⊆lower E) x)))
-    map_one_left x := Subtype.ext (congrArg Subtype.val (shift_one E (-1) (by norm_num)
-      (nested (inter_subset_left : both E⊆lower E) x))) }
+    map_zero_left x := by
+      apply Subtype.ext
+      change (shift E (-1) (by norm_num) 0 (nested (inter_subset_left : both E⊆lower E) x)).val=_
+      exact congrArg (fun v : side E (-1) => v.val)
+        (shift_zero E (-1) (by norm_num) (nested (inter_subset_left : both E⊆lower E) x))
+    map_one_left x := by
+      apply Subtype.ext
+      change (shift E (-1) (by norm_num) 1 (nested (inter_subset_left : both E⊆lower E) x)).val=_
+      exact congrArg (fun v : side E (-1) => v.val)
+        (shift_one E (-1) (by norm_num) (nested (inter_subset_left : both E⊆lower E) x)) }
   w := rfl
 
 theorem side_acyclic (b : ℝ) (hb : b≠0) (k : ℕ) :
@@ -201,21 +211,20 @@ degree. The constant map back to its slice point is a retraction on
 homology by the explicit contraction of the upper side. -/
 theorem upper_inclusion_mono (k : ℕ) :
     Mono (SSet.homologyMap (singularPair (TopPair.ofSubset (upper E))).hom IntObject k) := by
-  let P := TopPair.ofSubset (upper E)
+  let inc : TopCat.of (upper E) ⟶ Space E := SupportedSingular.embed (upper E)
   let H := (AlgebraicTopology.singularHomologyFunctor IntMod k).obj IntObject
   let point : upper E := sectionAt E 1 one_ne_zero 0
   let back : Space E ⟶ TopCat.of (upper E) := TopCat.ofHom (ContinuousMap.const (Space E) point)
-  have hom : TopCat.Homotopy (P.map ≫ back) (𝟙 P.snd) := contraction E 1 one_ne_zero
-  have split : H.map P.map ≫ H.map back=𝟙 (H.obj P.snd) := by
-    rw [← H.map_comp,← H.map_id]
-    exact hom.congr_homologyMap_singularChainComplexFunctor IntObject k
-  change Mono (H.map P.map)
+  have hom : TopCat.Homotopy (inc ≫ back) (𝟙 (TopCat.of (upper E))) := contraction E 1 one_ne_zero
+  have split : H.map inc ≫ H.map back=𝟙 (H.obj (TopCat.of (upper E))) := calc
+    H.map inc ≫ H.map back=H.map (inc ≫ back) := (H.map_comp inc back).symm
+    _=H.map (𝟙 (TopCat.of (upper E))) := hom.congr_homologyMap_singularChainComplexFunctor IntObject k
+    _=_ := H.map_id _
+  change Mono (H.map inc)
   constructor
   intro Z f g eq
-  calc
-    f = f ≫ (H.map P.map ≫ H.map back) := by rw [split,Category.comp_id]
-    _ = g ≫ (H.map P.map ≫ H.map back) := by rw [← Category.assoc,eq,Category.assoc]
-    _ = g := by rw [split,Category.comp_id]
+  have same := congrArg (fun u : Z ⟶ H.obj (Space E) => u ≫ H.map back) eq
+  simpa only [Category.assoc,split,Category.comp_id] using same
 
 /-- For a punctured product relative to its upper side the quotient map
 from absolute homology is invertible in all positive degrees, including
@@ -226,7 +235,7 @@ theorem upper_projection_isIso (k : ℕ) :
   letI : Mono (SSet.homologyMap Q.hom IntObject k) := upper_inclusion_mono E k
   have hδ : Q.homologyδ IntObject (k+1) k=0 := by
     apply (cancel_mono (SSet.homologyMap Q.hom IntObject k)).mp
-    rw [Q.homologyδ_comp,zero_comp]
+    rw [Q.homologyδ_comp IntObject (k+1) k rfl,zero_comp]
   have old : SSet.homologyMap Q.hom IntObject (k+1)=0 :=
     (side_acyclic E 1 one_ne_zero k).eq_of_src _ _
   letI : Mono (Q.homologyπ IntObject (k+1)) := (Q.homology_exact₂ IntObject (k+1)).mono_g old
@@ -238,12 +247,12 @@ relative boundary in the product, upper-side quotient, open excision
 and the lower-side deformation. -/
 def suspensionIso (k : ℕ) :
     (integral (k+2)).obj (normalPair (E×ℝ)) ≅ (integral (k+1)).obj (normalPair E) := by
-  letI := upper_projection_isIso E k
-  letI := open_excision (lower E) (upper E) (side_open E (-1)) (side_open E 1) (cover E) (k+1)
-  exact normal_boundary_iso (F := E×ℝ) IntObject k ≪≫
-    asIso ((singularPair (TopPair.ofSubset (upper E))).homologyπ IntObject (k+1)) ≪≫
-    (asIso ((integral (k+1)).map (openPairInclusion (lower E) (upper E)))).symm ≪≫
-    lowerPairIso E (k+1)
+  let π := (singularPair (TopPair.ofSubset (upper E))).homologyπ IntObject (k+1)
+  let j := (integral (k+1)).map (openPairInclusion (lower E) (upper E))
+  let e := @asIso _ _ _ _ π (upper_projection_isIso E k)
+  let v := @asIso _ _ _ _ j (open_excision (lower E) (upper E)
+    (side_open E (-1)) (side_open E 1) (cover E) (k+1))
+  exact normal_boundary_iso (F := E×ℝ) IntObject k ≪≫ e ≪≫ v.symm ≪≫ lowerPairIso E (k+1)
 
 /-- Append one normal line, keeping the first coordinate separate
 and all remaining coordinates in their relative order. -/
@@ -252,7 +261,12 @@ def coordinateSplit (n : ℕ) : (Fin (n+1) → ℝ) ≃L[ℝ] ((Fin n → ℝ)×
     { toFun := fun v => (Fin.tail v,v 0)
       invFun := fun h => Fin.cons (α := fun _ => ℝ) h.2 h.1
       left_inv := fun v => Fin.cons_self_tail v
-      right_inv := fun h => Prod.ext (Fin.tail_cons h.2 h.1) (Fin.cons_zero h.2 h.1)
+      right_inv := by
+        intro h
+        change (Fin.tail (Fin.cons (α := fun _ => ℝ) h.2 h.1),Fin.cons (α := fun _ => ℝ) h.2 h.1 0)=h
+        apply Prod.ext
+        · exact Fin.tail_cons (α := fun _ => ℝ) h.2 h.1
+        · rfl
       map_add' := fun v w => rfl
       map_smul' := fun a v => rfl }
 

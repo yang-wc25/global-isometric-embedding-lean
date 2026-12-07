@@ -130,17 +130,12 @@ theorem chain_isIso {K L : ChainComplex IntMod ℕ} (f : K ⟶ L) (k : ℕ)
     (h : IsIso (ShortComplex.homologyMap (chainArrow f k))) :
     IsIso (HomologicalComplex.homologyMap f k) := by
   letI : IsIso (ShortComplex.homologyMap (chainArrow f k)) := h
-  let e := ShortComplex.homologyMapIso (chainAt K k)
-  let q := ShortComplex.homologyMapIso (chainAt L k)
-  have hf : HomologicalComplex.homologyMap f k=
-      e.hom ≫ ShortComplex.homologyMap (chainArrow f k) ≫ q.inv := by
-    apply (cancel_mono q.hom).mp
-    calc
-      _ = e.hom ≫ ShortComplex.homologyMap (chainArrow f k) := chain_natural f k
-      _ = _ := by simp only [Category.assoc,q.inv_hom_id,Category.comp_id]
-  rw [hf]
-  change IsIso ((ShortComplex.homologyMapIso (chainAt K k)).hom ≫
-    ShortComplex.homologyMap (chainArrow f k) ≫ (ShortComplex.homologyMapIso (chainAt L k)).inv)
+  let g : K.sc k ⟶ L.sc k := (HomologicalComplex.shortComplexFunctor IntMod _ k).map f
+  change IsIso (ShortComplex.homologyMap g)
+  have eq : g=(chainAt K k).hom ≫ chainArrow f k ≫ (chainAt L k).inv := by
+    simp [g,chainArrow]
+  rw [eq]
+  simp only [ShortComplex.homologyMap_comp]
   infer_instance
 
 #print axioms represented_eq

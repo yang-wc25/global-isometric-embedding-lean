@@ -120,6 +120,7 @@ structure EnergyOrientationPatch where
   records : ∀ p∈domain,∀ μ : Mk,AtMark (energyHemisphereFamily R a.val p.1) p.2 μ →
     chartMark z.oldRows basis idx.pivot (germ.mark p)=μ
   material : ∀ p∈domain,win fr (germ.mark p).1
+  section_C1 : ∀ p∈domain,ContDiffAt ℝ 1 (Eqs basis idx.pivot fr) (p,germ.mark p)
   sm : ∀ p∈domain,DifferentiableAt ℝ (Eqs basis idx.pivot fr) (p,germ.mark p)
   eqn : ∀ p∈domain,(germ.residual p).val=(Eqs basis idx.pivot fr) (p,germ.mark p)
   reg : ∀ p∈domain,Bijective (germ.read.comp (markD germ p))
@@ -166,7 +167,7 @@ theorem energy_orientation_patches
   let inv (p : Par) (hp : p∈V) := (valid hp).2.2.2.2.2.choose
   refine ⟨⟨basis,idx,fr,k,G,O,H,dim,good,V,op,center,fun _ hp => (valid hp).1,
     fun _ hp => (valid hp).2.1,
-    mSmooth.mono (fun _ hp => H.source_le (valid hp).1),?_,?_,?_,?_,inv,?_⟩⟩
+    mSmooth.mono (fun _ hp => H.source_le (valid hp).1),?_,?_,fun _ hp => (valid hp).2.2.2.1,?_,?_,inv,?_⟩⟩
   · intro p hp μ hμ
     exact ((records p (H.source_le (valid hp).1)).2 μ hμ).symm
   · intro p hp

@@ -171,20 +171,42 @@ private theorem finiteSparseGraphWindow {P X : Type*} [PseudoMetricSpace P] [Top
   let j : T := (g,⟨⟨a,by omega⟩,ha⟩)
   exact hball j w (Metric.ball_subset_closedBall (mem_iInter.mp hw j)) x H hr
 
+private theorem sparseRank_of_real_columns (g : Fin v → Finset (Fin v))
+    (P : Matrix (Fin n) (Fin v) ℝ) (Q : Matrix (Fin n) (Fin v) ℂ)
+    (complexify : P.map (algebraMap ℝ ℂ) = Q) (seed : realTwoComplexSixteen g P)
+    (a : ℕ) (ha : n-2 ≤ a) (H : Matrix (Fin a) (Fin n) ℂ) (hr : H.rank = a)
+    (D : Matrix (Fin v) (Fin v) ℂ) (hD : D ∈ graphStressSpace g)
+    (eq : (H*Q)*D*(H*Q).transpose=0) : D.rank ≤ 16 := by
+  subst Q
+  exact seed.2 a ha H hr D hD.1 hD.2 eq
+
+private theorem finiteNumericalColumnWindow {K Y X : Type*} [Fintype K]
+    [TopologicalSpace Y] [TopologicalSpace X] [CompactSpace X] (C Δ : ℕ) (w₀ : K → ℝ)
+    (realCol : (K → ℝ) → Y → Matrix (Fin n) (Fin v) ℝ)
+    (col : (K → ℝ) × Y → Matrix (Fin n) (Fin v) ℂ) (hc : Continuous col)
+    (same : ∀ w y, (realCol w y).map (algebraMap ℝ ℂ) = col (w,y))
+    (data : X → Y) (hd : Continuous data)
+    (seed : ∀ x : X,∀ g : SparseStarMenu n v C Δ,realTwoComplexSixteen g.val (realCol w₀ (data x))) :
+    ∃ W : Set (K → ℝ),IsOpen W ∧ w₀∈W ∧
+      ∀ w∈W,∀ x : X,∀ g : SparseStarMenu n v C Δ,∀ a ≥ n-2,∀ H : Matrix (Fin a) (Fin n) ℂ,
+        H.rank=a → sampledGraphNullity g.val (H*col (w,data x))≤16*(Δ+1) := by
+  let F (z : (K → ℝ) × X) := col (z.1,data z.2)
+  have hF : Continuous F := hc.comp (continuous_fst.prodMk (hd.comp continuous_snd))
+  exact finiteSparseGraphWindow (P := K → ℝ) (X := X) C Δ w₀ F hF
+    (fun x g => sparseRank_of_real_columns g.val (realCol w₀ (data x))
+      (col (w₀,data x)) (same w₀ (data x)) (seed x g))
+
 private theorem registeredNumbersWindow {X : Type*} [TopologicalSpace X] [CompactSpace X]
     (ord : Fin v ≃ RegisteredNames O A B J) (w₀ : JointNumberSpace O U A L B R)
     (data : X → RegisteredInputs L R U J → Fin n → ℝ) (hd : Continuous data) (C Δ : ℕ)
     (seed : ∀ x : X,∀ g : SparseStarMenu n v C Δ,realTwoComplexSixteen g.val (realSparseMaterialColumns ord w₀ (data x))) :
     ∃ W : Set (JointNumberSpace O U A L B R),IsOpen W ∧ w₀∈W ∧
       ∀ w∈W,∀ x : X,∀ g : SparseStarMenu n v C Δ,∀ a ≥ n-2,∀ H : Matrix (Fin a) (Fin n) ℂ,
-        H.rank=a → sampledGraphNullity g.val (H*actualSparseColumns ord w (data x))≤16*(Δ+1) := by
-  let A₀ (z : JointNumberSpace O U A L B R × X) := actualSparseColumns ord z.1 (data z.2)
-  have hA : Continuous A₀ := (continuous_actualSparseColumns ord).comp (continuous_fst.prodMk (hd.comp continuous_snd))
-  apply finiteSparseGraphWindow C Δ w₀ A₀ hA
-  intro x g a ha H hr D hD eq
-  have h := (seed x g).2 a ha H hr D hD.1 hD.2
-  rw [realSparseMaterialColumns_map] at h
-  exact h eq
+        H.rank=a → sampledGraphNullity g.val (H*actualSparseColumns ord w (data x))≤16*(Δ+1) :=
+  finiteNumericalColumnWindow (K := JointNumericalCells O U A L B R)
+    (Y := RegisteredInputs L R U J → Fin n → ℝ) (X := X) C Δ w₀
+    (realSparseMaterialColumns ord) (fun z => actualSparseColumns ord z.1 z.2)
+    (continuous_actualSparseColumns ord) (realSparseMaterialColumns_map ord) data hd seed
 
 private theorem continuous_fixed_core_comp {P X Y Z : Type*} [TopologicalSpace P] [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] (read : P × Y → Z) (u : Set X) (v : Set Y)
