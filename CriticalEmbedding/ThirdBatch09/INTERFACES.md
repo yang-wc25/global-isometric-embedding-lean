@@ -1403,3 +1403,10 @@ The same `f = nativePosition (F ∘ e.symm) c s`, `U`, `W` and `inImageNormalCoe
 `CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound` resides in the existing `SmoothedComparisonShapeFloor.lean`. The original AC1 statement, including every quantifier and all assumptions on the actual pair, columns and forcing, is retained. The low `ρ` is chosen before `M₀`, `J` and the high observer prices. `KH` and `KP` are then chosen before the actual fields and forcing. The same new synthesis floor and actual transported-row prices feed the original B09 coefficient theorem.
 
 This public name consumes the pre-existing AC1 node. It does not claim the forcing lies in the row image, supply the pure/mixed/mean forcing, establish cross-chart support, or prove a quartic residual. Those mathematical obligations remain in the upstream main chain. Original SF1 keeps its public head. The two scalar-composition sites and AC1's concrete local CLM instances only change elaboration. Native compilation and actual public axiom queries remain pending.
+
+
+## Phase 2: canonical name for the original WSR1.RC
+
+`CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound` is the original WSR1.RC statement and proof, named inside `TransportedShapeRowJets.lean`. Its `p ≥ 1`, low slope guard, old normality, four refined input tables, same transported column and exact output price are preserved. The constant is chosen before the later budgets, width, amplitude and fields. The auxiliary weight does not enter the public hypotheses.
+
+The positive-order observation-scale gain serves the existing actual mixed-symbol quantitative edge, subject to the separately supplied scale-to-gap relation and complete physical row identification. It is not a zero-order smallness or an inverse/forcing estimate. The original WSR1 producer remains unchanged; both public names are available from the same canonical module. Native validation of the newly named consumer is pending.

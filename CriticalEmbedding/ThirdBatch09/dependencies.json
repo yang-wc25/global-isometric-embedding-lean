@@ -1085,11 +1085,11 @@
     {
       "id": "T3.09.WSR1.RC",
       "parent": "T3.09.WSR1 / WPR1 refined material row handoff",
-      "file": "RefinedShapeRowChecks.lean",
-      "kind": "anonymous-same-field-refined-positive-order-row-consumer",
+      "file": "TransportedShapeRowJets.lean",
+      "kind": "canonical-existing-same-field-refined-positive-order-row-consumer",
       "claim": 7472818205,
-      "status": "implementation-uncompiled-source-reviewed",
-      "public_constants_added": 0,
+      "status": "canonical original head and proof named; awaits Colab",
+      "public_constants_added": 1,
       "contract_bytes": 1595,
       "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
       "contract_git_blob": "5e2624d70181c95153283b38bb9642d7c6d4a7c8",
@@ -1175,7 +1175,7 @@
         "source installation, genuine forcing/image/mean equations, exact Theorem1",
         "native verification of WPR1/WSR1 and this same anonymous body"
       ],
-      "canonical_file_present": false,
+      "canonical_file_present": true,
       "proof_body_started": true,
       "native_execution_count": 0,
       "phase1_commit": "c260fa11615315c4cb16bdb68c2e2974a26d193f",
@@ -1201,7 +1201,11 @@
       },
       "actual_type": null,
       "actual_axioms": null,
-      "actual_native_exit": null
+      "actual_native_exit": null,
+      "historical_file": "RefinedShapeRowChecks.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound",
+      "historical_status": "implementation-uncompiled-source-reviewed",
+      "phase2_mainline": "The original anonymous proof is named inside the existing WSR1 producer. Same fields and transported column; for positive derivative orders a smaller observation scale yields a linear observation-scale gain. Actual symbol zero-order/inverse bounds and the full physical B calibration remain upstream."
     },
     {
       "id": "T3.09.HG1.R",
