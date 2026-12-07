@@ -321,3 +321,13 @@ The packet contains the exact candidate and public query, complete native receip
 C3、J6d、J6e 增加固定源码数学静审：谱比值导数的分母与芽方向、闭线段统一 4H、同一实二次载波的 d² 抵消及算子范数。冻结头和候选正文均未改。J6d 后续只可按原第 2 门作独立严格源码观察，其余原门与 C5 各门仍须真实检查；没有最终新运行规格。原执行环境 offline，继续原三直属的云侧复核，不重开团队或排自动重试。
 
 本次没有 canonical Lean、公共配置、既有 subgraph 或他人路径变动，没有新公理输出与原生验收。计数仍为 2 个公开定理、4 个匿名消费者。旧 UNKNOWN、C5 超时/非零与 busy 历史逐字保留，精确 Theorem 1 仍 OPEN。
+
+## C2 候选 02 与 C4 全域可测静审
+
+原 C2 的两处 `<;> ring` 按固定 FieldSimp/UnusedTactic 实现调整，生成新的 4510B 匿名源与 5616B 同体私验。只有两处可逆战术编辑，878B 已公布无体头、数学前提、查询完整类型与四条公理请求均保持。未观测旧稿实际 linter 失败，新稿尚未执行 Lean。原17门输入与忙锁实录仍使用旧稿，不能回填为候选02结果。
+
+见 [候选02及静审](verification/spectral-ratio-candidate-02/README.md)。C2 只需单独重建 B06.SpectralRatio 这一新增项目叶；它的九项目导入图含消费者、N01及六个B07，不用N02或209增量。八个既有源码与新候选共43248B已全文核对；此前私有输出状态仅为历史观察，B06的43件供件仍待核。单叶构建后须实际执行候选目标、严格源码、同体私验三门，默认入口等未付验收保持原状。
+
+C4 原3724B源码及5965B私验不改。[全域可测审查](reviews/physical-law-raw-measurability.md)逐步核对全域raw、同一限制测度下的AE Gram身份和map转移；[代数样例](reviews/physical-law-discontinuity-example.md)说明raw未必连续，同时明确样例不满足物理AE相位前提，非论文反例。两个既有节点仅追加上述版本或审查指针，没有更改既有依赖和原生结果。
+
+原执行器最新只读恢复检查仍在启动前HTTP502。此包无原生编译、无数据暂存或新marker，无canonical Lean安装。仍为2公名+4匿名消费者，精确Theorem1 OPEN。原三直属继续原分工，不新增团队或自动唤醒。

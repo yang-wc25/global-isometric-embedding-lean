@@ -1,0 +1,182 @@
+{
+  "scope": "Independent source-only reuse audit and future C2 V2 prerequisite plan. No native run, data stage, new theorem, scheduled task or new source-tree publication.",
+  "fixed_repository": "yang-wc25/global-isometric-embedding-lean",
+  "fixed_commit": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+  "fixed_root_tree": "606d72ea9cb79ae7991bfc52db216b8a13fa3798",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0 / eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "reading": "Full GET of eight canonical UTF-8 dependency sources at the fixed commit; recomputed Git and SHA-256 independently. Ninth source is the exact reviewed V2 candidate Git blob. The imports array preserves order and keyword visibility as written; the implicit Lean Init import is not an explicit source line.",
+  "bytes_of_nine_utf8_sources": 43248,
+  "sources": [
+    {
+      "module": "CriticalEmbedding.NewBatch06.SpectralRatio",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 6197,
+      "git": "3b50d716d522684150ce03b75f94220609168e6b",
+      "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31",
+      "imports": [
+        "public import Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "public import Mathlib.Analysis.Calculus.Deriv.Add",
+        "public import Mathlib.Analysis.Calculus.Deriv.Inv",
+        "public import Mathlib.Tactic.FieldSimp",
+        "public import Mathlib.Tactic.Linarith",
+        "public import Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 2831,
+      "git": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+      "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed",
+      "imports": [
+        "import Mathlib.Basic.Real.Basic",
+        "import Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "import Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Interpolation",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 6882,
+      "git": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948",
+      "imports": [
+        "import Mathlib.Analysis.Calculus.ContDiff.Polynomial",
+        "import Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "import Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+        "import Mathlib.Data.Fin.Tuple.Sort",
+        "import Mathlib.LinearAlgebra.Lagrange",
+        "import Mathlib.Order.Fin.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Packing",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 2528,
+      "git": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+      "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629",
+      "imports": [
+        "import Mathlib.Data.Set.Card",
+        "import Mathlib.Topology.MetricSpace.CoveringNumbers"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Measure",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 3430,
+      "git": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+      "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.Packing",
+        "import Mathlib.MeasureTheory.Measure.Lebesgue.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Sublevel",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 7560,
+      "git": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.Interpolation",
+        "import CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound",
+        "import CriticalEmbedding.NewBatch07.Sublevel.Measure",
+        "import Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "import Mathlib.Tactic.FieldSimp",
+        "import Mathlib.Tactic.Linarith",
+        "import Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch07.Sublevel.Boxes",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 4825,
+      "git": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.Sublevel",
+        "import Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "bytes": 4485,
+      "git": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef",
+      "imports": [
+        "import CriticalEmbedding.NewBatch07.Sublevel.Boxes",
+        "import Mathlib.MeasureTheory.Function.JacobianOneDim"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck",
+      "ref": "exact candidate blob",
+      "bytes": 4510,
+      "git": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+      "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d",
+      "imports": [
+        "import CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "import CriticalEmbedding.NewBatch06.SpectralRatio"
+      ]
+    }
+  ],
+  "public_b06_source": {
+    "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/blob/29351dba8920dc806f96f2702897a6ad2dbf48f9/CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+    "first_accepted_source_commit": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+    "source_comparison": "Full current fixed-commit bytes equal full first accepted source bytes. Module lines 28, 30 and 76 define spectralRatio, spectral_gap, spectralRatio_eq_square respectively."
+  },
+  "project_edges_verified": "Each of nine programmatically extracted project import sets equals the corresponding earlier inventory graph. Including the anonymous consumer, the fixed-graph closure has nine project modules, 4455 transitive source modules in total, and no module from the 209-module increment.",
+  "counts": {
+    "platform": 1656,
+    "mathlib": 2510,
+    "aesop": 132,
+    "batteries": 72,
+    "importGraph": 35,
+    "Qq": 14,
+    "proofwidgets": 10,
+    "LeanSearchClient": 4,
+    "plausible": 13,
+    "project": 9
+  },
+  "action_contract": [
+    "Preserve original V1 inputs/receipts. Use a separate root-approved context when available. Verify the fixed 6197-byte B06 source, exact six direct Mathlib imports, compiler/manifest/pins and required transitive package inputs; independently check N01 and six B07 modules on the recovered private context. Their previous private objects are historical observations.",
+    "In that validation context ensure the B06.SpectralRatio private project outputs are absent before the attempted source build (or use a fresh separate context). No foreign B06 bundle is installed. Use lake build CriticalEmbedding.NewBatch06.SpectralRatio and retain its raw log, successful real module compilation, exact inputs/outputs and authentic trace. A cached replay alone does not establish a fresh source build.",
+    "After successful prerequisite compilation and actual V2 input materialization, run the three checked logical argv below separately. Preserve terminal results/raw output per argv and the private query output. Do not add this preparatory B06 target to the V2 results or overwrite V1 gates. Existing 43-file B06 supply hold remains unchanged."
+  ],
+  "prerequisite_argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch06.SpectralRatio"
+  ],
+  "v2_argv": [
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-R",
+      "../notes/audit",
+      "../notes/audit/RatioNativeVerification.lean"
+    ]
+  ],
+  "status": "UNEXECUTED. No claimed current filesystem state, fresh marker, new runner/spec binding or accepted C2 result."
+}

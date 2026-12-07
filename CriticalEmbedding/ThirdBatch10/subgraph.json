@@ -471,6 +471,28 @@
   "additional_anonymous_consumers": [
     {
       "id": "TB10.N01.C2",
+      "candidate_revision_02": {
+        "status": "STATIC_REVISED_CANDIDATE_UNCOMPILED",
+        "directory": "verification/spectral-ratio-candidate-02",
+        "source": {
+          "file": "SpectralRatioMeasureCheck.lean.txt",
+          "bytes": 4510,
+          "git_blob": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+          "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d"
+        },
+        "private_query": {
+          "file": "RatioNativeVerification.lean.txt",
+          "bytes": 5616,
+          "git_blob": "b93ef92e0ccc3128b99e4898af957f8bf80fd16b",
+          "sha256": "3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1"
+        },
+        "frozen_header_unchanged": true,
+        "reversible_source_edits": 2,
+        "previous_candidate_inputs_preserved": true,
+        "previous_17_gate_results_unchanged": true,
+        "new_native_results": [],
+        "dependency_plan": "C2SingleLeafPrerequisiteReview.json"
+      },
       "claim": 7464546208,
       "new_public_declarations": 0,
       "path": "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean",
@@ -656,6 +678,15 @@
     },
     {
       "id": "TB10.N01.C4",
+      "static_review_02": {
+        "status": "STATIC_REVIEW_ONLY_NO_SOURCE_CHANGE",
+        "source_and_query_unchanged": true,
+        "review": "reviews/physical-law-raw-measurability.md",
+        "calculation": "reviews/physical-law-discontinuity-example.md",
+        "review_sha256": "5bf679fe72f05090f0e32e7f278e20565be9c5b598d32b50884ebfe4a119cedd",
+        "calculation_sha256": "5391d3a4565b490107ffb227d76070a80d9aacefd255dfcc6abf31efc16b4cbb",
+        "native_runs": 0
+      },
       "claim": 7466616542,
       "parent": "Q02.03",
       "new_public_declarations": 0,

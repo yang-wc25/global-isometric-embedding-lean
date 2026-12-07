@@ -1,0 +1,541 @@
+{
+  "schema": "tb10-c2-revision-02-root-observation-v1",
+  "utc": "2026-12-07 02:58:06 UTC",
+  "preparation_base_commit": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+  "status": "STATIC_SOURCE_CANDIDATES_AND_REVIEW_NO_NEW_NATIVE_RESULT",
+  "existing_claims": [
+    {
+      "node": "TB10.N01.C2",
+      "issue_comment": 7464546208,
+      "phase_one_commit": "30daa3f4b210b2d951bbcfdd97e281a029ebb6c2"
+    },
+    {
+      "node": "TB10.N01.C4",
+      "issue_comment": 7466616542,
+      "phase_one_commit": "d16b9438de7a2bc567c054a4f393a1cec12b7ccb"
+    }
+  ],
+  "C2_structural": {
+    "schema": "tb10-c2-v2-root-structural-precheck-v1",
+    "utc": "2026-12-07 02:30:45 UTC",
+    "source": {
+      "bytes": 4510,
+      "git_blob": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+      "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d"
+    },
+    "query": {
+      "bytes": 5616,
+      "git_blob": "b93ef92e0ccc3128b99e4898af957f8bf80fd16b",
+      "sha256": "3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1"
+    },
+    "old_source": {
+      "bytes": 4519,
+      "git_blob": "2edbedba56f3f4551978907563209d9f9d90fc6a",
+      "sha256": "ee79e4cd301b74f3894b131e20dfae61451ff07cfc38e6dbbf5f604168345f79"
+    },
+    "old_query": {
+      "bytes": 5625,
+      "git_blob": "8491be2993359cbd7e23b0075cb39f565c9cd807",
+      "sha256": "3f6e929ff25edc32cee0dcc86d1af00a5e76053b1926acdd3aed6078b286838d"
+    },
+    "frozen_header": {
+      "bytes": 878,
+      "git_blob": "ce6bdb92464868decf6198dd75ea8912c8731953",
+      "sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5"
+    },
+    "new_body": {
+      "bytes": 3632,
+      "git_blob": "5d2047474a2bf3657fafb9753a41c920ab9c5e82",
+      "sha256": "29ad9235a17916748e2432ff498844c2bd840c3b1dd5412298443687068f1e50"
+    },
+    "query_tail": {
+      "bytes": 1107,
+      "git_blob": "545299251c8d563410891ecf7434b9269d8037a2",
+      "sha256": "4d3499934ffc7d7cbc1e826b280cf1d02c2e10b7c7bfcb5611317c5d2eefb2df"
+    },
+    "forward_and_inverse_replacements": [
+      [
+        "    field_simp [(hs v).ne'] <;> ring\n",
+        "    field_simp [(hs v).ne']\n    ring\n"
+      ],
+      [
+        "        field_simp [hU₁.ne'] <;> ring\n",
+        "        field_simp [hU₁.ne']\n"
+      ]
+    ],
+    "unique_body_replay": 1,
+    "query_tail_unchanged": true,
+    "all_frozen_mathematical_premises_unchanged": true,
+    "current_legacy17_inputs": "unchanged V1",
+    "actual_Lean_or_Lake_runs": 0,
+    "observed_V1_linter_failure": false,
+    "observed_V2_success": false
+  },
+  "C2_full_new_blob_readbacks": {
+    "source": {
+      "bytes": 4510,
+      "git_blob": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+      "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d"
+    },
+    "private_query": {
+      "bytes": 5616,
+      "git_blob": "b93ef92e0ccc3128b99e4898af957f8bf80fd16b",
+      "sha256": "3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1"
+    },
+    "full_text_equal": true
+  },
+  "C2_alternate_byte_cuts": {
+    "source_body_ranges": [
+      [
+        842,
+        4474
+      ],
+      [
+        841,
+        4473
+      ]
+    ],
+    "each_gives_same_frozen_head": true,
+    "query_instrumentation_range": [
+      4508,
+      5579
+    ],
+    "query_private_prefix": "private theorem spectralRatioMeasureReplay",
+    "query_restore_prefix": "example",
+    "query_then_exact_entire_source": true
+  },
+  "C2_project_source_verification": {
+    "fixed_commit": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+    "canonical_full_GETs": 8,
+    "candidate_full_blob_GETs": 1,
+    "complete_bytes": 43248,
+    "ordered_imports_verified": true,
+    "each_project_edge_equals_original_inventory": true,
+    "project_modules": 9,
+    "transitive_source_modules": 4455,
+    "additional_209_modules_needed": 0,
+    "B06_leaves_needed": [
+      "CriticalEmbedding.NewBatch06.SpectralRatio"
+    ],
+    "N02_needed": false,
+    "source_status": "new C2 source is an uncompiled candidate blob, not a canonical file at this fixed commit"
+  },
+  "C4_structural": {
+    "source": {
+      "bytes": 3724,
+      "git_blob": "dd83801e315638f1eada17e645973bd14de6bb3d",
+      "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be"
+    },
+    "query": {
+      "bytes": 5965,
+      "git_blob": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+      "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351"
+    },
+    "header": {
+      "bytes": 1271,
+      "git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+      "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+    },
+    "body": {
+      "bytes": 2453,
+      "git_blob": "5af0fd841c06bcace12771da0065d3d9ff2f4207",
+      "sha256": "3be58484e4e3991f14946d46a64a0bd479abb005a4d00991a020d1815e9f9fab"
+    },
+    "source_body_range": [
+      1234,
+      3687
+    ],
+    "query_body_range": [
+      1265,
+      3718
+    ],
+    "exact_head": true,
+    "same_body_once": true,
+    "source_changes": 0,
+    "native_checks": 0
+  },
+  "review_text_revisions": [
+    {
+      "file": "reviews/physical-law-raw-measurability.md",
+      "old": {
+        "bytes": 6398,
+        "git_blob": "6c7cd99fe75ad18464336c3db6e340045b25cc96",
+        "sha256": "4947382bf5a8deb2cc9a4ea3abfbd185460f3e5dfbf594410e8f3b09815f3f45"
+      },
+      "revised": {
+        "bytes": 6464,
+        "git_blob": "270dfe8470d911f130463b9418d6c99801aaff89",
+        "sha256": "5bf679fe72f05090f0e32e7f278e20565be9c5b598d32b50884ebfe4a119cedd"
+      },
+      "replacement": [
+        "`Basic/Complex/Basic.lean:500`",
+        "`Mathlib/Basic/Complex/Basic.lean:500–501`（Git `0bd1c511d5e6483c9819496d644820b6d4b0545a`）"
+      ],
+      "kind": "expand correct pinned source path and add exact blob; no mathematical edit"
+    },
+    {
+      "file": "reviews/physical-law-discontinuity-example.md",
+      "old": {
+        "bytes": 1533,
+        "git_blob": "a7876b95def551a1ea0744f796c2c07dd03db714",
+        "sha256": "f3364f4a1a767d24b6a1368f31963ef1a14fd6db6e5a83ecbf85b3635b4bc3c1"
+      },
+      "revised": {
+        "bytes": 1587,
+        "git_blob": "0c49dd88d53d4115d5ea468da4319b6e2cd5ac4e",
+        "sha256": "5391d3a4565b490107ffb227d76070a80d9aacefd255dfcc6abf31efc16b4cbb"
+      },
+      "replacement": [
+        "定义正根 2(b+√(b²+d))、负根 2(b−√(b²+d))，并用正根除以负根的绝对值。",
+        "定义两支 spectralPlus=2(b+√(b²+d))、spectralMinus=2(b−√(b²+d))，并用前者除以后者的绝对值。d>0 时两支分别为正和负。"
+      ],
+      "kind": "name total branches and state sign restriction d>0; no counterexample to theorem"
+    },
+    {
+      "file": "reviews/normalized-spectral-window-constants.md",
+      "old": {
+        "bytes": 4873,
+        "git_blob": "e0cd8f8dcc16d30902fde061be2513faa2cff7f9",
+        "sha256": "52bff17738d8c64470c46c0dd6152f53fb310cc676f09d0d72d3688386d25d72"
+      },
+      "revised": {
+        "bytes": 5206,
+        "git_blob": "b2637305005d080b6039651b4a70aab7ce8a736d",
+        "sha256": "6b63c2c71d5081fb8b51fcd3176774488d1805328f2797bbb35ed58ec2fab929"
+      },
+      "replacement": [
+        "设 0<δ≤D、B≥0、γ>0，且原始源盒每个点均满足 δ≤d≤D、|b|≤B、|J|≥γ。于是同一闭窗可取",
+        "本节两条估计都要求：对原横向可测基集中的每个 y 和闭区间中的每个 t，同一实参数上的 b_y、d_y 在 t 均有实际的环境 HasDerivAt，J 中的 b′、d′ 正是这两条实际导数值；仅给总化 deriv 表达式的数值界不够。用于推前时另要求 b,d 在原积空间联合可测。设 0<δ≤D、B≥0、γ>0，且原始源盒每个点均满足 δ≤d≤D、|b|≤B、|J|≥γ。于是同一闭窗可取"
+      ],
+      "kind": "explicit actual HasDerivAt at every box point and joint measurability for the law; no new formal statement"
+    },
+    {
+      "file": "verification/spectral-ratio-candidate-02/README.md",
+      "old": {
+        "bytes": 4115,
+        "git_blob": "33f4a40b997d92b815ebcc4d0e4f52c6ba01502b",
+        "sha256": "a20efda871b5ff5dea8a5f03bf5e4d5f90e69d29cf1016c2f105a65a537e77d5"
+      },
+      "revised": {
+        "bytes": 4163,
+        "git_blob": "751606fdcef21c78551f136ece03f0674218b6eb",
+        "sha256": "4b0d7a6adc45f163ec8ba78db435cd044d0beca34db81c9428279a8efce488ce"
+      },
+      "replacement": [
+        "原头仍要求 u 在积空间联合可测、|u|≤U、原环境切片导数在整个闭区间上至少α>0；由同一实际函数得到地板α/(1+U)³。",
+        "原头要求 u 在积空间联合可测，并对每个 y∈B、t∈Icc lo hi 要求 |u(y,t)|≤U 和 |deriv (s↦u(y,s)) t|≥α>0；因此同一复合函数的切片导数绝对值至少为 α/(1+U)^3。"
+      ],
+      "kind": "Independent fixed-candidate PRE restored the exact box quantifiers and absolute derivative floor. Candidate Lean source/query and frozen heads unchanged."
+    }
+  ],
+  "root_fresh_primary_full_GETs": [
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+      "bytes": 6197,
+      "git_blob": "3b50d716d522684150ce03b75f94220609168e6b",
+      "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean",
+      "bytes": 2831,
+      "git_blob": "1b5717e281aa9a7d039f6a21d0f5870a98aef29d",
+      "sha256": "43df203b2901a6f0c2a45d68354decc7f4f2a67e8502b6deb209efe5a0fb01ed"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+      "bytes": 6882,
+      "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Packing.lean",
+      "bytes": 2528,
+      "git_blob": "b52f20d0f9db942c6fa37a517e74f3beb8076207",
+      "sha256": "06fbfec96e4b503186a3fc3440cbaef8b554665d3b0ae9651ba54d9f349b2629"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Measure.lean",
+      "bytes": 3430,
+      "git_blob": "3e25562e646111abd6d6c16e1e4940fb0016efe2",
+      "sha256": "b0fd73fe1278376f28eff030649ad097a99a8427ae77855599babe82526b6a04"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+      "bytes": 7560,
+      "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+      "bytes": 4825,
+      "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01PhysicalLaw.lean.txt",
+      "bytes": 1271,
+      "git_blob": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+      "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+    },
+    {
+      "repo": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt",
+      "bytes": 5965,
+      "git_blob": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+      "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Basic/Complex/Basic.lean",
+      "bytes": 29909,
+      "git_blob": "0bd1c511d5e6483c9819496d644820b6d4b0545a",
+      "sha256": "2b8d7a4b65fd6118967bc1c62a1d628aceadb8926549cc1de2d3f38a0e90d15b"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Complex.lean",
+      "bytes": 726,
+      "git_blob": "0c1ee39dfc2a78f966b2549d90738c4fcc2bf753",
+      "sha256": "f8d01a105d33c2b0e98a649d1beaeb2f917b261f32f77dac8f105a0b22e80b30"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "bytes": 34536,
+      "git_blob": "a7ed6e2bc514a11e0020534b4fdcbbcaeee21481",
+      "sha256": "cce89ada259b3f3c7c03c5cb707f96a70419ed6d8c4af62bfeb1fb3152df1978"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Group/Arithmetic.lean",
+      "bytes": 37803,
+      "git_blob": "9cd07d4a888f8f3caf3c922495f83384b7e2c0df",
+      "sha256": "d9e37392e603459e76d9799dd8cc59d62a514a0c79716098d0352e1455f7c200"
+    },
+    {
+      "repo": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/Lean/Language/Lean.lean",
+      "bytes": 43168,
+      "git_blob": "889378c986c99f6b1a9eee32f86de09e5e648588",
+      "sha256": "90abb52c6f84836fce3606d2f4e03c9f717992b842c98e0283cddeb8a1611d86"
+    },
+    {
+      "repo": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Tactic/FieldSimp/Attr.lean",
+      "bytes": 552,
+      "git_blob": "a8d460480067d98aa6bb3393d728add579178d03",
+      "sha256": "f30a3d80595992c9c6ff4a58613e426550984f2cc92832f5d04e82a3b7d22113"
+    }
+  ],
+  "root_fresh_primary_total_bytes": 192668,
+  "original_C2_linter_primary_sources": [
+    [
+      "Mathlib/Tactic/Linter/UnusedTactic.lean",
+      8906,
+      "cc8a81c3a6e88ce873fd14a6b2ea7aab7484e9f0",
+      "25ef3440491250b9e6030d54f82bb6a7295a3e3d4364c1d1ffb3fa87589a7f04"
+    ],
+    [
+      "Mathlib/Tactic/FieldSimp.lean",
+      42079,
+      "7426a0dbfc80be50304468f645f8865730ad5163",
+      "32d457cf51c4a183dda5176858134e5d711647ba01ec0ce6dceb46f1ace6a02b"
+    ],
+    [
+      "Mathlib/Init.lean",
+      7162,
+      "fc2bf6c5a0f86e066cf1bb2e72e00f122a4e1d43",
+      "d20bae581b7e2a3fc75441316e2193999fb66fb873b4f31179a97e35096f4ba5"
+    ]
+  ],
+  "source_pin": "Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "subgraph": {
+    "original": {
+      "bytes": 33834,
+      "git_blob": "96c37ffccc7644d133d9e987cb3592b97fe4a317",
+      "sha256": "0d00fdaf1abd7ae93dfdb4f410b1339a145731a6f64e75571768e13dae53d116"
+    },
+    "revised": {
+      "bytes": 35305,
+      "git_blob": "8ed769ed548d3516f9f0121d6db35aa6694810f8",
+      "sha256": "b13d427f4fa2d3840b7e4369973f8f4a03159482970fff61f33a30055acb05fb"
+    },
+    "exact_inverse_replacements": [
+      {
+        "node": "TB10.N01.C2",
+        "from": "      \"id\": \"TB10.N01.C2\",\n",
+        "to": "      \"id\": \"TB10.N01.C2\",\n      \"candidate_revision_02\": {\n        \"status\": \"STATIC_REVISED_CANDIDATE_UNCOMPILED\",\n        \"directory\": \"verification/spectral-ratio-candidate-02\",\n        \"source\": {\n          \"file\": \"SpectralRatioMeasureCheck.lean.txt\",\n          \"bytes\": 4510,\n          \"git_blob\": \"19feae16c3b95fb42b29db383420e8cd8adfffa5\",\n          \"sha256\": \"53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d\"\n        },\n        \"private_query\": {\n          \"file\": \"RatioNativeVerification.lean.txt\",\n          \"bytes\": 5616,\n          \"git_blob\": \"b93ef92e0ccc3128b99e4898af957f8bf80fd16b\",\n          \"sha256\": \"3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1\"\n        },\n        \"frozen_header_unchanged\": true,\n        \"reversible_source_edits\": 2,\n        \"previous_candidate_inputs_preserved\": true,\n        \"previous_17_gate_results_unchanged\": true,\n        \"new_native_results\": [],\n        \"dependency_plan\": \"C2SingleLeafPrerequisiteReview.json\"\n      },\n"
+      },
+      {
+        "node": "TB10.N01.C4",
+        "from": "      \"id\": \"TB10.N01.C4\",\n",
+        "to": "      \"id\": \"TB10.N01.C4\",\n      \"static_review_02\": {\n        \"status\": \"STATIC_REVIEW_ONLY_NO_SOURCE_CHANGE\",\n        \"source_and_query_unchanged\": true,\n        \"review\": \"reviews/physical-law-raw-measurability.md\",\n        \"calculation\": \"reviews/physical-law-discontinuity-example.md\",\n        \"review_sha256\": \"5bf679fe72f05090f0e32e7f278e20565be9c5b598d32b50884ebfe4a119cedd\",\n        \"calculation_sha256\": \"5391d3a4565b490107ffb227d76070a80d9aacefd255dfcc6abf31efc16b4cbb\",\n        \"native_runs\": 0\n      },\n"
+      }
+    ],
+    "all_previous_JSON_fields_preserved": true,
+    "all_existing_native_results_unchanged": true
+  },
+  "README": {
+    "parent": {
+      "bytes": 30665,
+      "git_blob": "e90693ef5d374e3ecdc5a1efab48999c8fdd57d8",
+      "sha256": "9a838ee2db92d4d1a1820ae2da09f2c87ddcaff08423a3e4eae2f4872193d88a"
+    },
+    "append": {
+      "bytes": 1615,
+      "git_blob": "68440395f718a4c80ba47454b7b881bb62722d4b",
+      "sha256": "833f6c8fc9697e34993093c15a4c906b994a9d72bbf379114932ed5610c10ab0"
+    },
+    "whole_parent_prefix": true
+  },
+  "previous_publication": {
+    "commit": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+    "original_record_count": 11,
+    "original_record_bytes": 60326,
+    "issue_comment": {
+      "id": 7470143954,
+      "bytes": 47187,
+      "git_blob": "702c77fe0e5ccb199d8a018a2fbb6de245733514",
+      "sha256": "b572f9c83f43f80dab59a5e285b8b4bea60b2c00366a5cd66e8211f15a60f89c",
+      "actual_complete_readback_exact": true
+    },
+    "issue_comment_originals_scope": "The 47187-byte Issue comment contains all eleven identities, the last seven complete original texts, and only identity rows for the first four. This checkpoint's preceding container contains all eleven complete original texts."
+  },
+  "executor_recovery_check": {
+    "utc": "2026-12-07 02:45:04 UTC",
+    "cwd": "/workspace/scratch/e114f55accdf",
+    "read_only_command": "pwd",
+    "result": "CreateProcess failed before obtaining exec-server capabilities; HTTP error: 502 Bad Gateway",
+    "error_excerpt": "Internal transport address omitted from this public record.",
+    "command_result_observed": false,
+    "Lean_Lake_or_lock_calls": 0
+  },
+  "runtime": {
+    "N02_only_materializer_invocations": 0,
+    "N02_new_markers": 0,
+    "B06_43_supply_files_status": "HOLD; no copies in this stage",
+    "C2_V2_native_invocations": 0,
+    "C4_new_native_invocations": 0,
+    "legacy17_state": "all UNRUN_IN_COMBINED_01_BUSY; no historical result replaced",
+    "C5_latest_actual_strict01": "primary-lock busy75, zero children and zero commands",
+    "new_runner_final_spec_created": false,
+    "expected_future_contract": "single B06 leaf from exact source, then C2 V2 explicit target, strict source, private replay; original defaults remain outstanding"
+  },
+  "acceptance": {
+    "public_theorems": 2,
+    "anonymous_consumers": 4,
+    "new_acceptances": 0,
+    "canonical_Lean_changes": 0,
+    "new_claims": 0,
+    "Theorem1": "OPEN"
+  },
+  "ownership": "Only own ThirdBatch10 paths. Two metadata insertions in existing subgraph, complete old README prefix; no other existing leaf changes. Preserve latest actual parent siblings before non-force expected_sha CAS and perform fresh full POST.",
+  "revision_utc": "2026-12-07 03:08:47 UTC",
+  "superseded_candidate": {
+    "commit": "8190b49af8bf1f5429b5001184fb6d58618c294c",
+    "status": "NEVER_UPDATED_MAIN; superseded before CAS after independent prose correction",
+    "root": "38fb0474f0fae11b450a376acdd71b1161badb12",
+    "CE": "b41bffdbc5d193d0c13890567dfec4d204373942",
+    "owned": "4726138e927d874f78be1b1ef1b320e9b955f296",
+    "payload_files": 14,
+    "payload_bytes": 202783,
+    "records": [
+      {
+        "role": "root_actual_full_PRE",
+        "bytes": 10679,
+        "git_blob": "75fedef12be0f3c9b0da227afdd9e120aef2ac27",
+        "sha256": "cca8757ce5a6e19b1705f986dc9f3022c3f405396918315b81a5361e7886bf68",
+        "content": "{\n  \"schema\": \"tb10-c2-revision-02-root-pre-v1\",\n  \"phase\": \"ACTUAL_FIXED_CANDIDATE_FULL_PRE_READS_NOT_PUBLICATION\",\n  \"utc\": \"2026-12-07 03:00:34 UTC\",\n  \"commit\": \"8190b49af8bf1f5429b5001184fb6d58618c294c\",\n  \"sole_parent\": \"29351dba8920dc806f96f2702897a6ad2dbf48f9\",\n  \"trees\": {\n    \"root\": \"38fb0474f0fae11b450a376acdd71b1161badb12\",\n    \"CE\": \"b41bffdbc5d193d0c13890567dfec4d204373942\",\n    \"owned\": \"4726138e927d874f78be1b1ef1b320e9b955f296\"\n  },\n  \"actual_full_payload_files\": 14,\n  \"actual_full_payload_bytes\": 202783,\n  \"actual_supporting_full_files\": 7,\n  \"actual_API_objects\": 9,\n  \"recursive_tree_positions_verified\": 31,\n  \"root_siblings_preserved\": 12,\n  \"CE_siblings_preserved\": 29,\n  \"owned_before\": 246,\n  \"owned_after\": 258,\n  \"unchanged_old\": 244,\n  \"modified\": [\n    \"README.md\",\n    \"subgraph.json\"\n  ],\n  \"added\": [\n    \"reviews/physical-law-discontinuity-example.md\",\n    \"reviews/physical-law-raw-measurability.md\",\n    \"verification/spectral-ratio-candidate-02/C2IndependentSourceReview.md\",\n    \"verification/spectral-ratio-candidate-02/C2MathematicalReview.md\",\n    \"verification/spectral-ratio-candidate-02/C2ReuseAndNativeContract.md\",\n    \"verification/spectral-ratio-candidate-02/C2SingleLeafPrerequisiteReview.json\",\n    \"verification/spectral-ratio-candidate-02/MANIFEST.json\",\n    \"verification/spectral-ratio-candidate-02/README.md\",\n    \"verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt\",\n    \"verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt\",\n    \"verification/spectral-ratio-candidate-02/preceding-legacy-publication-originals.json\",\n    \"verification/spectral-ratio-candidate-02/root-observation.json\"\n  ],\n  \"deleted\": [],\n  \"README_parent_bytes\": 30665,\n  \"README_append_bytes\": 1615,\n  \"subgraph_parent_bytes\": 33834,\n  \"subgraph_revised_bytes\": 35305,\n  \"subgraph_exact_two_inverse_insertions\": true,\n  \"manifest\": {\n    \"bytes\": 5928,\n    \"git_blob\": \"9438674ed92062cdd0b3041db01354aa31102c89\",\n    \"sha256\": \"0d5a3cd62d6cf817a76380b1597d6e81fd9bef84502f289adbb2e7c7d06b1cc4\"\n  },\n  \"previous_original_count\": 11,\n  \"previous_original_bytes\": 60326,\n  \"all_previous_original_texts_hash_verified\": true,\n  \"C2_original_source_and_query_inverse_exact\": true,\n  \"C2_frozen_head_878_exact\": true,\n  \"C2_entire_query_strip_exact\": true,\n  \"C2_public_names_added\": 0,\n  \"C2_actual_query_output\": false,\n  \"C4_source_query_and_head_unchanged\": true,\n  \"C4_frozen_head_1271_exact\": true,\n  \"C4_document_revisions_reverse_exact\": true,\n  \"nine_source_review_matches_existing_project_graph\": true,\n  \"files\": [\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt\",\n      \"bytes\": 4510,\n      \"git_blob\": \"19feae16c3b95fb42b29db383420e8cd8adfffa5\",\n      \"sha256\": \"53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt\",\n      \"bytes\": 5616,\n      \"git_blob\": \"b93ef92e0ccc3128b99e4898af957f8bf80fd16b\",\n      \"sha256\": \"3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2MathematicalReview.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2MathematicalReview.md\",\n      \"bytes\": 5235,\n      \"git_blob\": \"b48d9c49d31adc1eaf46143c30d337324ce4fe98\",\n      \"sha256\": \"86a5be347d64ec75c98ef15ba02e7c6fea24801bbdd6ffdfdd85e7a8cdf87e76\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2IndependentSourceReview.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2IndependentSourceReview.md\",\n      \"bytes\": 2045,\n      \"git_blob\": \"9124887cf1b0fe644607af671da1dd52a6b23034\",\n      \"sha256\": \"14e9bb4dc60ab5ffead3db98e4ffc2063d2420c00c1f5e3bfd366ec156cf3ba0\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2ReuseAndNativeContract.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2ReuseAndNativeContract.md\",\n      \"bytes\": 5030,\n      \"git_blob\": \"9455c13444833d5665c58980ae4a7cb274be48d0\",\n      \"sha256\": \"a01702121f7638f740b6b37b2d4824e5f5762bdc2f8edaff7e1f59153c8d646b\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2SingleLeafPrerequisiteReview.json\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2SingleLeafPrerequisiteReview.json\",\n      \"bytes\": 8595,\n      \"git_blob\": \"742344a5a936e7142f66a52d9adf590a1cfc056b\",\n      \"sha256\": \"4c6d463f4bb1bd16f55d82ae95c0da2c265c8fb8af450f4a301df6185256f5bb\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/reviews/physical-law-raw-measurability.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/reviews/physical-law-raw-measurability.md\",\n      \"bytes\": 6464,\n      \"git_blob\": \"270dfe8470d911f130463b9418d6c99801aaff89\",\n      \"sha256\": \"5bf679fe72f05090f0e32e7f278e20565be9c5b598d32b50884ebfe4a119cedd\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/reviews/physical-law-discontinuity-example.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/reviews/physical-law-discontinuity-example.md\",\n      \"bytes\": 1587,\n      \"git_blob\": \"0c49dd88d53d4115d5ea468da4319b6e2cd5ac4e\",\n      \"sha256\": \"5391d3a4565b490107ffb227d76070a80d9aacefd255dfcc6abf31efc16b4cbb\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/preceding-legacy-publication-originals.json\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/preceding-legacy-publication-originals.json\",\n      \"bytes\": 68041,\n      \"git_blob\": \"21d9729c8746a7a038e1d1169d39bca6cd2e2094\",\n      \"sha256\": \"19fd94db34fbc40e8a85c7c259bff64b2b6c0a5733962f3d12a7fa654674d951\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/root-observation.json\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/root-observation.json\",\n      \"bytes\": 18032,\n      \"git_blob\": \"38443a3840f529ad884d171cf7d890d181bc5e7d\",\n      \"sha256\": \"a9740981e33058617159211e4b4e8bc6cbc8b096926a9087138cc77267daa7a8\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/README.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/README.md\",\n      \"bytes\": 4115,\n      \"git_blob\": \"33f4a40b997d92b815ebcc4d0e4f52c6ba01502b\",\n      \"sha256\": \"a20efda871b5ff5dea8a5f03bf5e4d5f90e69d29cf1016c2f105a65a537e77d5\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/README.md\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/README.md\",\n      \"bytes\": 32280,\n      \"git_blob\": \"93f3e9a0bf8bd609018617b741099bc3c5c7689e\",\n      \"sha256\": \"d3c3a0f625087adfcfd8d8e28e90c10045f9cbbbcce047acfbd949003de5eccc\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/subgraph.json\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/subgraph.json\",\n      \"bytes\": 35305,\n      \"git_blob\": \"8ed769ed548d3516f9f0121d6db35aa6694810f8\",\n      \"sha256\": \"b13d427f4fa2d3840b7e4369973f8f4a03159482970fff61f33a30055acb05fb\"\n    },\n    {\n      \"key\": \"file:CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/MANIFEST.json\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/MANIFEST.json\",\n      \"bytes\": 5928,\n      \"git_blob\": \"9438674ed92062cdd0b3041db01354aa31102c89\",\n      \"sha256\": \"0d5a3cd62d6cf817a76380b1597d6e81fd9bef84502f289adbb2e7c7d06b1cc4\"\n    }\n  ],\n  \"supporting_files\": [\n    {\n      \"key\": \"parentREADME\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/README.md\",\n      \"bytes\": 30665,\n      \"git_blob\": \"e90693ef5d374e3ecdc5a1efab48999c8fdd57d8\",\n      \"sha256\": \"9a838ee2db92d4d1a1820ae2da09f2c87ddcaff08423a3e4eae2f4872193d88a\"\n    },\n    {\n      \"key\": \"parentSubgraph\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/subgraph.json\",\n      \"bytes\": 33834,\n      \"git_blob\": \"96c37ffccc7644d133d9e987cb3592b97fe4a317\",\n      \"sha256\": \"0d00fdaf1abd7ae93dfdb4f410b1339a145731a6f64e75571768e13dae53d116\"\n    },\n    {\n      \"key\": \"C2Head\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/interfaces/N01SpectralRatio.lean.txt\",\n      \"bytes\": 878,\n      \"git_blob\": \"ce6bdb92464868decf6198dd75ea8912c8731953\",\n      \"sha256\": \"99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5\"\n    },\n    {\n      \"key\": \"C4Head\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/interfaces/N01PhysicalLaw.lean.txt\",\n      \"bytes\": 1271,\n      \"git_blob\": \"10f3b129059bd1d619712927b8f4243f34ae67e5\",\n      \"sha256\": \"f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188\"\n    },\n    {\n      \"key\": \"oldC2Snapshot\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json\",\n      \"bytes\": 62520,\n      \"git_blob\": \"deb3995b9784f745fa4029426a6d917c5ff520e5\",\n      \"sha256\": \"20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f\"\n    },\n    {\n      \"key\": \"C4Source\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt\",\n      \"bytes\": 3724,\n      \"git_blob\": \"dd83801e315638f1eada17e645973bd14de6bb3d\",\n      \"sha256\": \"45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be\"\n    },\n    {\n      \"key\": \"C4Query\",\n      \"path\": \"CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt\",\n      \"bytes\": 5965,\n      \"git_blob\": \"bcdb43bea3641b5af51e109f5c8678f4ddd269ca\",\n      \"sha256\": \"eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351\"\n    }\n  ],\n  \"accepted_public_theorems\": 2,\n  \"accepted_anonymous_consumers\": 4,\n  \"new_native_calls\": 0,\n  \"new_native_acceptances\": 0,\n  \"canonical_Lean_changes\": 0,\n  \"new_claims\": 0,\n  \"legacy17\": \"UNRUN_IN_COMBINED_01_BUSY\",\n  \"C5_latest_actual_strict01\": \"busy75; zero children and zero commands\",\n  \"Theorem1\": \"OPEN\",\n  \"operations\": {\n    \"create_tree\": 1,\n    \"create_commit\": 1,\n    \"actual_ref_update\": 0\n  },\n  \"actual_update\": null,\n  \"actual_update_result\": null\n}\n"
+      },
+      {
+        "role": "independent_actual_full_PRE_with_correction_request",
+        "bytes": 1722,
+        "git_blob": "2e6b4e2a172cefffa2f149d0547a54f8878bba1c",
+        "sha256": "f76defd4ec98711b696093ec73d7274201fe2a519cbccf86a59dc794924adf2b",
+        "content": "# C2 检查点第一候选的独立全文 PRE\n\n固定8190b49af8bf1f5429b5001184fb6d58618c294c，唯一父29351dba8920dc806f96f2702897a6ad2dbf48f9。实际按14条路径全文GET，共202783B，重新计算所有Git及SHA256。清单5928B Git 9438674ed92062cdd0b3041db01354aa31102c89，13行相符。父子35个树位置、23个不同树对象独立重算。12根、29个CE旁支保全，246→258叶，12新增，仅README与subgraph修改，244旧叶的mode/type/blob逐项相同，包括23份manifest类JSON。\n\nREADME保留30665B旧前缀、追加1615B。两处唯一指针逆变换后精确恢复33834B旧subgraph。两个C2文件只改同样的两处战术，双向还原4519/5625B原件，源码及查询同体复演保878B头。八个固定上游源码连同4510B新候选共九源43248B，其三重身份及有序直接import均核对，闭包只缺一个B06项目叶。C4旧源码、查询与冻结头3724/5965/1271B保持身份，2453B原体同字节回放，两份静审可逆还原6398/1533B。矩阵例在e=0给0，正侧发散如4/e；HX=F会迫使H非对称，因此它只检验未加相位限制的raw连续性。\n\n68041B历史容器确实保存11原票全文60326B；实际重取Issue 7470143954的47187B正文，11条均列Git及SHA，后7条附全文，前4条仅身份。我的五份原票同原云文本逐字一致。源码未编译；两项公名和四匿名维持原已验范围。\n\n本次发布前发现目录说明把原切片导数的绝对值下界写成了导数本身的下界，并遗漏两个局部界共同限定于y∈B、t∈Icc的量词。已请求主控改句，第一候选未更新ref。新说明及另入的归一化交接需在下一固定包复核；本票只记实读的14件。\n"
+      }
+    ],
+    "total_original_bytes": 12401
+  },
+  "C3_C2_handoff": {
+    "path": "reviews/normalized-spectral-window-constants.md",
+    "original": {
+      "bytes": 4873,
+      "git_blob": "e0cd8f8dcc16d30902fde061be2513faa2cff7f9",
+      "sha256": "52bff17738d8c64470c46c0dd6152f53fb310cc676f09d0d72d3688386d25d72"
+    },
+    "revised": {
+      "bytes": 5206,
+      "git_blob": "b2637305005d080b6039651b4a70aab7ce8a736d",
+      "sha256": "6b63c2c71d5081fb8b51fcd3176774488d1805328f2797bbb35ed58ec2fab929"
+    },
+    "revision": "one exact paragraph replacement makes both routes' actual closed-box ambient HasDerivAt and measurability inputs explicit; original author confirmed the scope",
+    "new_Lean_declarations": 0,
+    "new_claims": 0,
+    "native_runs": 0,
+    "independent_static_review": {
+      "bytes": 3005,
+      "git_blob": "341d4d5f4ad33d9342ffa839e876171c10aff9a8",
+      "sha256": "f811636b3ee4dc4939b642f9c22d35ba7e04df4093d8fa506b555a58186c98ec",
+      "content": "# Mathematical review of the C3 to C2 handoff\n\nReviewer: original TB10 definition/reuse reviewer. This is a static review of the existing handoff.\n\nOn one actual longitudinal slice let q=sqrt(b^2+d) and J=2d b'-b d'. For d>0, q>|b| and (q+b)(q-b)=d. B06's positive quotient is rho=(q+b)/(q-b). With u=2b/sqrt(d), sqrt(u^2+4)=2q/sqrt(d) gives rho(b,d)=rho(u,4). The two-sided chain rule gives u'=J/(d sqrt(d)). Also q'=(2b b'+d')/(2q), so (log rho)'=(2q b'-2b q')/d=J/(dq) and rho'=rho J/(dq).\n\nBoth estimates require, for every y in the measurable base and every t in the closed Icc, genuine ambient HasDerivAt of b_y and d_y in the same real parameter. The primes in J are those actual derivatives. For the normalized estimate give B>=0, gamma>0, 0<delta<=D, and throughout the box delta<=d<=D, |b|<=B, |J|>=gamma. Then |u|<=U=2B/sqrt(delta) and |u'|>=alpha=gamma/(D sqrt(D))>0. C2 gives G=alpha/(1+U)^3. For the direct estimate give B>=0, D>0, gamma>0, and throughout the box 0<d<=D, |b|<=B, |J|>=gamma. Since rho/(dq)=1/[q(q-b)^2], with Q=sqrt(B^2+D)>0 one has 0<q<=Q and 0<q-b<=Q+B. Thus |rho'|>=gamma/[Q(Q+B)^2]>0, with no uniform lower bound on d. Explicit positivity of the denominator constants also handles an empty box.\n\nThe quantitative bounds are needed only on the box. Positive d and slice continuity give the positive neighborhood needed for differentiation at each point, including endpoints. A pushforward application needs a jointly measurable raw scalar representative and the raw pointwise floor on the entire closed interval. It can then transport the law via equality almost everywhere under the same restricted product measure; to transfer pointwise ambient derivatives of a second representative one instead needs equality on a longitudinal neighborhood of the point. The transverse measure can be arbitrary; a finite numerical law bound additionally needs finite transverse mass. An empty or zero-length interval gives zero source mass.\n\nFor the folding test take b=1+t, d=1+|t| on [-1,1]. With Lean's total deriv d(0)=0, the formal J is 3-t on t<0, 2 at zero, and 1+t on t>0. Thus delta=1,D=2,B=2,gamma=1 satisfy all four numerical inequalities, but u has left derivative 3 and right derivative 1 at zero. No HasDerivAt exists there and Lean's total deriv u(0)=0. The handoff's C2-input paragraph should explicitly inherit the genuine b,d slice derivatives at every box point and joint measurability for the law. This test lacks C3's actual jets.\n\nFor actual Gram tests set H=iI, F=iX, so T=X^*X. For X=[[1,i b],[0,1]], Im T01=b and det T=1. On [0,1], b_N=t-N for N>=1 has b_N<=0 and J=2, yet |u_N(0)|=2N and |rho'_N(0)|<=1/(2N^3). The family b_N=sin(Nt)/N has b_N(0)=0, b'_N(0)=1 and J(0)=2, but J(pi/(2N))=0 in every fixed positive-length interval from zero for all sufficiently large N. Finally X=(1+t)[[1,i],[0,1]] on [0,1] has b=(1+t)^2, d=(1+t)^4, J=0 and b'>=2; rho is constant. The tests isolate omitted hypotheses. No claim about failure of the paper's theorem follows.\n"
+    },
+    "additional_fixed_primary_reads": [
+      {
+        "path": "old_bridge",
+        "bytes": 5335,
+        "git_blob": "6c4fcbd3d87fa5a81e95f072449427794fd0ba42",
+        "sha256": "03ec60ec50e4dc88185c2fb75a9ec35915bb76e1eefd7f32eec97b915465b86f"
+      },
+      {
+        "path": "Mathlib/Analysis/SpecialFunctions/Sqrt.lean",
+        "bytes": 6406,
+        "git_blob": "97eb457d12cd8d572257fca6f330c5b3788f7dd9",
+        "sha256": "38c916b763ade8ed7174488bad31aee40735d03877a1bf9e540c1cf0107ec1ab"
+      },
+      {
+        "path": "Mathlib/Analysis/Calculus/Deriv/Inv.lean",
+        "bytes": 9562,
+        "git_blob": "cd1bbe7a664d50fd77e5cbbcb03c4c3954d068c8",
+        "sha256": "97bf4871f60ae5571aa9e1f84be6ccdc5bb7dfbfee5517fb7c927e9d5591947d"
+      },
+      {
+        "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+        "bytes": 41752,
+        "git_blob": "64a3edebd48743d74c55c3c4c5df9066505f13b5",
+        "sha256": "dd352fffb359617554c964789280b3011c34161aff36f6dec249ae765c73fbb4"
+      }
+    ],
+    "folding_example_scope": "b=1+t,d=1+abs t has totalized J>=1 but u is not differentiable at zero; it fails the actual derivative assumptions and is not a counterexample to C3 or the paper"
+  }
+}
