@@ -1,0 +1,74 @@
+{
+  "schema": "B10.T29.native-error-repair.manifest.v1",
+  "scope": "CriticalEmbedding/NewBatch10/",
+  "new_canonical_files": 0,
+  "new_public_names": 0,
+  "accepted_B10": 107,
+  "T29": "UNACCEPTED",
+  "Theorem1": "OPEN",
+  "producer_header": {
+    "bytes": 593,
+    "git_sha": "5cc06d5c6b5049c9bfd5a240ab013dc23caebcb7",
+    "sha256": "821ddc1ca5ec1169e09bd97bc4d7c9ebb268c113a0988563576caa756a74a7d7"
+  },
+  "reused_unchanged_files": [
+    {
+      "name": "FlatJetImageChecks.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/FlatJetImageChecks.lean.source.txt",
+      "role": "T29 two anonymous canonical consumers candidate",
+      "bytes": 1437,
+      "git_sha": "da9a713582fe42315cb4a2c618de10db29a7762e",
+      "sha256": "1c9c25fa67b5b9fc1df1fb8fdc44a9081cd791361e8ed61005519dbba9b05e79",
+      "ends_with_LF": true
+    },
+    {
+      "name": "T29PrivateAudit.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PrivateAudit.lean.source.txt",
+      "role": "T29 two private proof-preserving audit copies",
+      "bytes": 1785,
+      "git_sha": "4466809238a8bae16f4d84fd81c88634240b4f04",
+      "sha256": "2b0e1d01612c9a552a929f1e87a912b7ab314c752ce2afadba1b66347e9c2297",
+      "ends_with_LF": true
+    },
+    {
+      "name": "T29PublicAudit.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PublicAudit.lean.source.txt",
+      "role": "T29 complete public signature and axiom query",
+      "bytes": 874,
+      "git_sha": "22f73286a342c26f08c0ad899bd762e7b96dd7bf",
+      "sha256": "b1d3ebaf684fcf13e9c0a8b4d28f070ffbea56447db962294836e83bd7120374",
+      "ends_with_LF": true
+    }
+  ],
+  "files": [
+    {
+      "name": "FlatJetImage.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-error-repair-01/FlatJetImage.lean.source.txt",
+      "role": "original T29 producer with one five-line proof repair",
+      "bytes": 4542,
+      "git_sha": "56051db60c2a6e2c169a82f6bacc30c8b21b00fb",
+      "sha256": "85f70a07a95df9fb57b1f6a64d87fabe8a0f80bbb5f96d3ec0e7573196d8afaa",
+      "ends_with_LF": true
+    },
+    {
+      "name": "evidence.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-error-repair-01/evidence.json",
+      "role": "nine complete actual native/source records and unchanged-input references",
+      "bytes": 46088,
+      "git_sha": "e6b48c04d3582a628ca591513d7a758b6e3408d3",
+      "sha256": "a193f81cf770c390c81d4addb15df4a02819686fe37c46d238a59d976675f699",
+      "ends_with_LF": true
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-native-error-repair-01/README.md",
+      "role": "specific error, unchanged contract, reused consumers and pending native checks",
+      "bytes": 1846,
+      "git_sha": "d157186cb7c7c32c6d60f66e9c1192e3e3baf90a",
+      "sha256": "c9846e873b3b0fada2f38186c67d2f4243dbd569489c09855d771211cd4acec1",
+      "ends_with_LF": true
+    }
+  ],
+  "payload_files": 3,
+  "payload_bytes": 52476
+}
