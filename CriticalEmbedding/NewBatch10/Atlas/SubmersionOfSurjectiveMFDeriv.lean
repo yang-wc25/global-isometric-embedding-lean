@@ -1054,18 +1054,23 @@ private theorem continuation_spacetime_chart
   have hgd := (hG ((0 : ℝ),x)).mdifferentiableAt (by simp)
   let Dt := mfderiv 𝓘(ℝ,ℝ) 𝓘(ℝ,F) (fun t : ℝ ↦ G (t,x)) 0
   rintro ⟨s,w⟩
-  obtain ⟨v,hv⟩ := hs (w - Dt s)
-  refine ⟨(s,v), ?_⟩
-  change mfderiv Im J (fun q : ℝ × M ↦ (q.1,G q)) (0,x) (s,v) = (s,w)
+  let st : TangentSpace 𝓘(ℝ,ℝ) (0 : ℝ) := (tangentSpaceCastModel 𝓘(ℝ,ℝ) (0 : ℝ)).symm s
+  let wt : TangentSpace 𝓘(ℝ,F) (G (0,x)) := (tangentSpaceCastModel 𝓘(ℝ,F) (G (0,x))).symm w
+  obtain ⟨v,hv⟩ := hs (wt - Dt st)
+  let u : TangentSpace Im ((0 : ℝ),x) :=
+    (tangentSpaceCastModel Im ((0 : ℝ),x)).symm (s,tangentSpaceCastModel I x v)
+  refine ⟨u, ?_⟩
+  change mfderiv Im J (fun q : ℝ × M ↦ (q.1,G q)) (0,x) u = (s,w)
   rw [mfderiv_prodMk mdifferentiableAt_fst hgd]
   apply Prod.ext
-  · change mfderiv Im 𝓘(ℝ,ℝ) Prod.fst (0,x) (s,v) = s
+  · change mfderiv Im 𝓘(ℝ,ℝ) Prod.fst (0,x) u = st
     rw [mfderiv_fst] <;> rfl
-  · change mfderiv Im 𝓘(ℝ,F) G (0,x) (s,v) = w
-    rw [mfderiv_prod_eq_add_apply hgd]
-    change Dt s + mfderiv I 𝓘(ℝ,F) (fun y ↦ G (0,y)) x v = w
-    rw [hv]
-    abel
+  · change mfderiv Im 𝓘(ℝ,F) G (0,x) u = wt
+    calc
+      _ = Dt st + mfderiv I 𝓘(ℝ,F) (fun y ↦ G (0,y)) x v :=
+        mfderiv_prod_eq_add_apply (I := 𝓘(ℝ,ℝ)) (I' := I) (I'' := 𝓘(ℝ,F))
+          (f := G) (p := ((0 : ℝ),x)) (v := u) hgd
+      _ = wt := by rw [hv]; abel
 
 /-- Restrict the material variable to the compact set only for the proper-map argument.
 Local smooth coordinates are supplied in the ambient manifold. -/
@@ -1212,7 +1217,9 @@ theorem exists_smooth_zero_continuation_on_compact_set
       have hz : G ((e z).symm (line t)) = 0 := congrArg Prod.snd hm
       refine ⟨interior_subset ht.2, ?_⟩
       change G (t,((e z).symm (line t)).2) = 0
-      exact (congrArg G (Prod.ext htime.symm rfl)).trans hz
+      have hp : (t,((e z).symm (line t)).2) = (e z).symm (line t) :=
+        Prod.ext htime.symm rfl
+      exact (congrArg G hp).trans hz
   choose O ho h0 hsm hm using hbranch
   letI : Finite ↥(Z 0) := hfin
   have hat (z : ↥(Z 0)) : ContinuousAt (β z) 0 :=
