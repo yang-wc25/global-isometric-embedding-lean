@@ -1,0 +1,552 @@
+{
+  "schema": "B06-pinned-lake-configuration-inputs/v2",
+  "role": "Static normative bytes and earlier derived observations; the current executor has no original site.",
+  "selector_manifest": {
+    "bytes": 3531,
+    "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+    "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+  },
+  "pinned_sources": [
+    {
+      "package": "globalEmbedding",
+      "path": "lake-manifest.json",
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "identity": {
+        "bytes": 3544,
+        "git": "717d130f78c10143792744e19edeba7f2252b8e1",
+        "sha256": "8ba6194b6e04c53fa0a759c63f9fb76c085809c7f9d2262dcf0854026b9af059"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/yang-wc25/global-embedding-lean/git/blobs/717d130f78c10143792744e19edeba7f2252b8e1"
+    },
+    {
+      "package": "globalEmbedding",
+      "path": "lakefile.lean",
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "identity": {
+        "bytes": 2910,
+        "git": "13f8d8089b864257387440640f91afa503cb941b",
+        "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/yang-wc25/global-embedding-lean/git/blobs/13f8d8089b864257387440640f91afa503cb941b"
+    },
+    {
+      "package": "mathlib",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "identity": {
+        "bytes": 2811,
+        "git": "2ab1e1ec496feeb59ff237306fd57620d6d971c0",
+        "sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/mathlib4/git/blobs/2ab1e1ec496feeb59ff237306fd57620d6d971c0"
+    },
+    {
+      "package": "mathlib",
+      "path": "lakefile.lean",
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "identity": {
+        "bytes": 8589,
+        "git": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+        "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/mathlib4/git/blobs/cacb203e8896829b8fe31702e2e23db0cd6e0a28"
+    },
+    {
+      "package": "plausible",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/plausible",
+      "pin": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "identity": {
+        "bytes": 115,
+        "git": "7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251",
+        "sha256": "99a17603b60cd9af445e5689b572b8441aaeaed149f3760dc52595a0c4b128db"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/plausible/git/blobs/7cbf64a0846c63a0bb6fc001a4bd0f4ac04c2251"
+    },
+    {
+      "package": "plausible",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/plausible",
+      "pin": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "identity": {
+        "bytes": 167,
+        "git": "cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70",
+        "sha256": "4147957012320a3afe8f041662202b7a3453c8a0df4311c1698da029a3b4834f"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/plausible/git/blobs/cd53ec7948ae135e2fc0a3180e3b8c09bfc63b70"
+    },
+    {
+      "package": "LeanSearchClient",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/LeanSearchClient",
+      "pin": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "identity": {
+        "bytes": 122,
+        "git": "d35842e496c7454fa8d74bef7aec17e8677d56dc",
+        "sha256": "a9b5fc5e76254f415e49b04b7049f58c6cb42e76a0e31b0aed2ddf4af6882033"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/LeanSearchClient/git/blobs/d35842e496c7454fa8d74bef7aec17e8677d56dc"
+    },
+    {
+      "package": "LeanSearchClient",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/LeanSearchClient",
+      "pin": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "identity": {
+        "bytes": 184,
+        "git": "ad1d0ac11df8f2f383366c2cc8dfc7581520be7c",
+        "sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/LeanSearchClient/git/blobs/ad1d0ac11df8f2f383366c2cc8dfc7581520be7c"
+    },
+    {
+      "package": "importGraph",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/import-graph",
+      "pin": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "identity": {
+        "bytes": 453,
+        "git": "e4c7448167c983a1aad6ac0d8c704b8948c7e07f",
+        "sha256": "f571382e971fb4c63889189e7e560a9a7942b16041df16c70ee6c58ca65197bc"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/import-graph/git/blobs/e4c7448167c983a1aad6ac0d8c704b8948c7e07f"
+    },
+    {
+      "package": "importGraph",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/import-graph",
+      "pin": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "identity": {
+        "bytes": 1380,
+        "git": "663573dc62fe37b9461a553295a0229da4aa7699",
+        "sha256": "022463f7dbaaba8273aa66a4e86a8004ed678b162cb14bf08f74011cb7c812ff"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/import-graph/git/blobs/663573dc62fe37b9461a553295a0229da4aa7699"
+    },
+    {
+      "package": "proofwidgets",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/ProofWidgets4",
+      "pin": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "identity": {
+        "bytes": 118,
+        "git": "f3d250716b1ffb8430acbd64b642e0307671061d",
+        "sha256": "cfa8a1535cd79fbd868bcc67eb22efdab57568248a437fa5dda567234f1f03e2"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/ProofWidgets4/git/blobs/f3d250716b1ffb8430acbd64b642e0307671061d"
+    },
+    {
+      "package": "proofwidgets",
+      "path": "lakefile.lean",
+      "repository": "leanprover-community/ProofWidgets4",
+      "pin": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "identity": {
+        "bytes": 3486,
+        "git": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+        "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/ProofWidgets4/git/blobs/bf4cc987afca64eeb8957597421b4d133dc4d809"
+    },
+    {
+      "package": "aesop",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/aesop",
+      "pin": "4a174c490d8707121c4a9290800489f105d85e07",
+      "identity": {
+        "bytes": 473,
+        "git": "c3367ea14cfac2de893094e6423d256d533648aa",
+        "sha256": "c138ac5b8a9610a9ded30fbb5417a57b393b922e863c2fbb3c7b69be4e60f0b9"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/aesop/git/blobs/c3367ea14cfac2de893094e6423d256d533648aa"
+    },
+    {
+      "package": "aesop",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/aesop",
+      "pin": "4a174c490d8707121c4a9290800489f105d85e07",
+      "identity": {
+        "bytes": 398,
+        "git": "9f545946081085defdc588a585ca2f5f42cea940",
+        "sha256": "17a39597618a5b30440ce9d1fb62267a23b7134327a6df0ce46f243f25a03f00"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/aesop/git/blobs/9f545946081085defdc588a585ca2f5f42cea940"
+    },
+    {
+      "package": "Qq",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/quote4",
+      "pin": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "identity": {
+        "bytes": 108,
+        "git": "4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a",
+        "sha256": "460e7ce76c58edfd8ba59428f23e908c5860e8bbca8883ff6c1262980e364d30"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/quote4/git/blobs/4b43f7ccc9dab593f2f4a9a50d02ac2303f3b03a"
+    },
+    {
+      "package": "Qq",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/quote4",
+      "pin": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "identity": {
+        "bytes": 135,
+        "git": "1814352b329fd3ccaed8bf4b9e1bb778771edb63",
+        "sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/quote4/git/blobs/1814352b329fd3ccaed8bf4b9e1bb778771edb63"
+    },
+    {
+      "package": "batteries",
+      "path": "lake-manifest.json",
+      "repository": "leanprover-community/batteries",
+      "pin": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "identity": {
+        "bytes": 141,
+        "git": "60712393038aab858602073f47facfda8829537b",
+        "sha256": "67a8bbfcd0c742e05e198714b2d0f3602a3103d838e7427d773a5587555f88a2"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/batteries/git/blobs/60712393038aab858602073f47facfda8829537b"
+    },
+    {
+      "package": "batteries",
+      "path": "lakefile.toml",
+      "repository": "leanprover-community/batteries",
+      "pin": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "identity": {
+        "bytes": 424,
+        "git": "18abb8a007ca335e88775a0ea996f324ef8f9940",
+        "sha256": "acadcd8beb13a53a4ac9399e6706c829309d2380f338d13b037886666f978015"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover-community/batteries/git/blobs/18abb8a007ca335e88775a0ea996f324ef8f9940"
+    },
+    {
+      "package": "Cli",
+      "path": "lake-manifest.json",
+      "repository": "leanprover/lean4-cli",
+      "pin": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "identity": {
+        "bytes": 109,
+        "git": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+        "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover/lean4-cli/git/blobs/72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198"
+    },
+    {
+      "package": "Cli",
+      "path": "lakefile.toml",
+      "repository": "leanprover/lean4-cli",
+      "pin": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "identity": {
+        "bytes": 182,
+        "git": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+        "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+      },
+      "fixed_blob_url": "https://api.github.com/repos/leanprover/lean4-cli/git/blobs/0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473"
+    },
+    {
+      "package": "globalEmbedding",
+      "path": "lean-toolchain",
+      "repository": "yang-wc25/global-embedding-lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "mathlib",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/mathlib4",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "plausible",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/plausible",
+      "pin": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "LeanSearchClient",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/LeanSearchClient",
+      "pin": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "importGraph",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/import-graph",
+      "pin": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "proofwidgets",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/ProofWidgets4",
+      "pin": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "aesop",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/aesop",
+      "pin": "4a174c490d8707121c4a9290800489f105d85e07",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "Qq",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/quote4",
+      "pin": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "batteries",
+      "path": "lean-toolchain",
+      "repository": "leanprover-community/batteries",
+      "pin": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    },
+    {
+      "package": "Cli",
+      "path": "lean-toolchain",
+      "repository": "leanprover/lean4-cli",
+      "pin": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "fixed_tree_source": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  ],
+  "package_config_trees": [
+    {
+      "package": "globalEmbedding",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "selected": "lakefile.lean",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    {
+      "package": "mathlib",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "selected": "lakefile.lean",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "package": "plausible",
+      "ref": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "package": "LeanSearchClient",
+      "ref": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "package": "importGraph",
+      "ref": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "package": "proofwidgets",
+      "ref": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "selected": "lakefile.lean",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "package": "aesop",
+      "ref": "4a174c490d8707121c4a9290800489f105d85e07",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "package": "Qq",
+      "ref": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "package": "batteries",
+      "ref": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "package": "Cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "selected": "lakefile.toml",
+      "manifest": "lake-manifest.json",
+      "response_sha_as_returned_by_fixed_ref_tree_endpoint": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "compiled_configuration_sources": {
+    "0": "root",
+    "1": "globalEmbedding",
+    "2": "mathlib",
+    "6": "proofwidgets"
+  },
+  "historical_compiled_configs": {
+    ".lake/config/0/lakefile.olean": {
+      "bytes": 120168,
+      "git": "0906a2f3aed0afc1b719bc376b6f7b124d2a5bcd",
+      "sha256": "ec34fe0e51d09a50784d31a141a568206988d68c6c314d8f3c17405ff5df82e8"
+    },
+    ".lake/config/0/lakefile.olean.trace": {
+      "bytes": 184,
+      "git": "2cabbdb11053b96e396a4700a7fd51dbf82f962a",
+      "sha256": "2710de4256fdcaff59334de5a354d40983efed36d9064c647e41f5488bef9ceb"
+    },
+    ".lake/config/1/lakefile.olean": {
+      "bytes": 478696,
+      "git": "082c0496010fef4d40ac31652c62527db8dce90c",
+      "sha256": "38da6c16cf12616f00974fe2ad6a267ae80e6f7ccf6cd4bd4502ec417eadc884"
+    },
+    ".lake/config/1/lakefile.olean.trace": {
+      "bytes": 188,
+      "git": "de30f16251de88c647a46aed8a79b83d4d024d5e",
+      "sha256": "1dfded87041326ef0d37678173ce43649244817441ad62f045f3724094660546"
+    },
+    ".lake/config/2/lakefile.olean": {
+      "bytes": 727752,
+      "git": "d0b6836c87e173dbe61b264d5a9508ab40f4eaae",
+      "sha256": "923bf73b6d510ea435ca7f4b26851da26e8f2139fde5c06438485c9db0ef17cb"
+    },
+    ".lake/config/2/lakefile.olean.trace": {
+      "bytes": 180,
+      "git": "c4a42f204caca03937370d3d9c706f187f451b41",
+      "sha256": "ce2aa173aca6ed30fca553472413c12387a13672e417fadf7a8f43b2632410bf"
+    },
+    ".lake/config/6/lakefile.olean": {
+      "bytes": 763400,
+      "git": "ef8818e3c8e2e33330cac92ebf4de747b5884e87",
+      "sha256": "2672c5266e6c7c6766e75cce0a4158d19a5150de2a292ca52b18af12d06f9b51"
+    },
+    ".lake/config/6/lakefile.olean.trace": {
+      "bytes": 297,
+      "git": "5271280f2bc1b090db40ab798832f45bb37a0287",
+      "sha256": "412beb5c6adeea95e773ad1c27ef904144a3bd32c162465f135174b55b126849"
+    }
+  },
+  "derived_observation_sources": [
+    {
+      "origin": "notes/reuse/c5-first-target-observations.json",
+      "identity": {
+        "bytes": 3948,
+        "git": "d4d36a290bc4718a2f038911abae093eb757b283",
+        "sha256": "ca501f697583e8d8b65d4b2ccc69f1bd7069d41defa195e70f92c12b455fed89"
+      }
+    },
+    {
+      "origin": "logs/tb10-c5-02/receipt.json",
+      "identity": {
+        "bytes": 211004,
+        "git": "7c07ff6ce137b7174d4dc2859f36df26bf0919c2",
+        "sha256": "e24ceb0491c00ecb5af12a16deb474c61acba55587f138c20bbaef8e9d867c1c"
+      },
+      "applicable_fields": [
+        "facts_before.regenerable.observed",
+        "facts_after.regenerable.observed"
+      ]
+    }
+  ],
+  "capacity_source": {
+    "origin": "legacy-17 source/supplier inventory",
+    "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+    "normal_output_bytes": 560499,
+    "normal_output_sizes": {
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.trace": 3709,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ir.sig": 176,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ir.sig.hash": 16,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ir": 2360,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ir.hash": 16,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean": 33824,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean.hash": 16,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean.server": 5912,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean.server.hash": 16,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean.private": 487040,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.olean.private.hash": 16,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ilean": 21954,
+      "lib/lean/CriticalEmbedding/NewBatch06/SpectralRatio.ilean.hash": 16,
+      "ir/CriticalEmbedding/NewBatch06/SpectralRatio.c": 5412,
+      "ir/CriticalEmbedding/NewBatch06/SpectralRatio.c.hash": 16
+    },
+    "note": "File sizes for preflight planning only; the donor is held, and no donor target is staged."
+  },
+  "built_in_lake_source": {
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "basis": [
+      "src/lake/Lake/Config/Env.lean:176-203",
+      "src/lake/Lake/Config/Monad.lean:192-204",
+      "src/lake/Lake/Load/Toml.lean:586-591",
+      "src/lake/Lake/Load/Lean/Elab.lean:176-277",
+      "src/lake/Lake/Config/Module.lean:149-150",
+      "src/lake/Lake/Build/Common.lean:310-327",
+      "src/lake/Lake/Build/Module.lean:497-532",
+      "src/lake/Lake/Build/Module.lean:1026-1114",
+      "src/Lean/Setup.lean:65-85"
+    ]
+  },
+  "shared_toolchain_content": "leanprover/lean4:v4.35.0\n",
+  "package_source_count": 30
+}

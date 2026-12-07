@@ -1,0 +1,885 @@
+"""Single-use source build of the pinned B06 spectral-ratio leaf."""
+import ctypes
+from collections import Counter
+from datetime import datetime, timezone
+import errno
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path('/workspace/scratch/e114f55accdf')
+VIEW = Path('/dev/shm/tb10-recovered-03-e114f55accdf')
+REPO = VIEW / 'repo'
+PACKAGES = REPO / '.lake/packages'
+ORIGINAL = ROOT / 'repo'
+RUNTIME = Path('/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin')
+GRAPH = ROOT / 'notes/reuse/derived-native-closure-03.json'
+MODULE = 'CriticalEmbedding.NewBatch06.SpectralRatio'
+STEM = Path('CriticalEmbedding/NewBatch06/SpectralRatio')
+SOURCE = Path(str(STEM) + '.lean')
+CMD = ['lake', 'build', MODULE]
+TAG = 'tb10-b06-spectral-ratio-01'
+OUT = ROOT / 'logs' / TAG
+LOCKS = [
+    {'path':'/workspace/shared/critical-lean-build.lock', 'dev':65040, 'inode':934756},
+    {'path':'/workspace/shared/lean435-build.lock', 'dev':65040, 'inode':934757},
+]
+COUNTS = dict(project=1, platform=1656, mathlib=1794, aesop=132, batteries=71,
+              importGraph=35, Qq=14, proofwidgets=10, LeanSearchClient=4, plausible=13)
+NAMES_SHA = '55bd62b77a31fc70bccef21e1ca80f283e9eca7868b6f08331d4cea369c47911'
+GRAPH_SHA = '8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9'
+SOURCE_SHA = 'e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31'
+LEAN_ID = 'Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
+DIRECT = ('Mathlib.Analysis.SpecialFunctions.Sqrt', 'Mathlib.Analysis.Calculus.Deriv.Add',
+          'Mathlib.Analysis.Calculus.Deriv.Inv', 'Mathlib.Tactic.FieldSimp',
+          'Mathlib.Tactic.Linarith', 'Mathlib.Tactic.Ring')
+EXTS = ('olean','olean.server','olean.private','ilean','ir','ir.sig','c')
+FLAGS = os.WEXITED | os.WNOHANG | os.WNOWAIT
+TIMEOUT = 300
+CLEANUP = 15
+MIN_FREE = 8 * 1024 * 1024
+STOP = []
+
+def check(ok, why):
+    if not ok:
+        raise ValueError(str(why))
+
+require = check
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def identity(path):
+    before = path.stat()
+    def fingerprint(st):
+        return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+    size = before.st_size
+    protocol = hashlib.sha1(f"blob {size}\0".encode())
+    sha = hashlib.sha256()
+    count = 0
+    with path.open("rb") as stream:
+        while chunk := stream.read(1024 * 1024):
+            count += len(chunk)
+            protocol.update(chunk)
+            sha.update(chunk)
+        require(fingerprint(os.fstat(stream.fileno())) == fingerprint(before), path)
+    require(count == size and fingerprint(path.stat()) == fingerprint(before), f"unstable source: {path}")
+    return {"bytes": count, "git": protocol.hexdigest(), "sha256": sha.hexdigest()}
+
+
+def persist(record):
+    with tempfile.NamedTemporaryFile("w", dir=OUT, delete=False) as tmp:
+        json.dump(record, tmp, ensure_ascii=False, indent=2)
+        tmp.write("\n")
+        tmp.flush()
+        os.fsync(tmp.fileno())
+    os.replace(tmp.name, OUT / "receipt.json")
+
+
+def lock_once(files):
+    for wanted in LOCKS:
+        fd = os.open(wanted["path"], os.O_RDWR | os.O_NOFOLLOW)
+        files.append(fd)
+        actual = os.fstat(fd)
+        required = (wanted["dev"], wanted["inode"])
+        require(stat.S_ISREG(actual.st_mode) and (actual.st_dev, actual.st_ino) == required, wanted)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return wanted["path"]
+        linked = os.lstat(wanted["path"])
+        require((linked.st_dev, linked.st_ino) == required, "lock pathname changed")
+    return None
+
+
+def stop(signum, frame):
+    if not STOP:
+        STOP.append({'signal': signal.Signals(signum).name, 'utc':utc()})
+def detail(info):
+    if info is None:
+        return None
+    return {'pid':info.si_pid, 'code':info.si_code, 'status':info.si_status, 'uid':info.si_uid}
+def direct_children():
+    # The supervisor is single-threaded; confirm this assumption from procfs.
+    task = Path('/proc/self/task')
+    check([t.name for t in task.iterdir()] == [str(os.getpid())], 'unexpected supervisor thread')
+    return list(map(int, (task/str(os.getpid())/'children').read_text().split()))
+def enable_subreaper():
+    check(sys.platform == 'linux' and signal.getsignal(signal.SIGCHLD) == signal.SIG_DFL, 'SIGCHLD disposition')
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(36, 1, 0, 0, 0) or not hasattr(os, 'pidfd_open') or not hasattr(signal, 'pidfd_send_signal'):
+        raise RuntimeError(('subreaper/pidfd', ctypes.get_errno()))
+    val = ctypes.c_int()
+    check(libc.prctl(37, ctypes.byref(val), 0, 0, 0) == 0 and val.value == 1, 'GET_CHILD_SUBREAPER')
+    check(not direct_children(), 'preexisting direct children')
+    try:
+        os.waitid(os.P_ALL, 0, FLAGS)
+    except ChildProcessError as exc:
+        check(exc.errno == errno.ECHILD, exc)
+        return {'subreaper':val.value, 'empty_kernel_child_table':'ECHILD', 'utc':utc()}
+    raise RuntimeError('subreaper initial child table nonempty')
+def supervisor(child, rec, checkpoint):
+    # Only routine output writes use checkpoint. I/O failure requests shutdown; it
+    # may not bypass process-group cleanup. Diagnostics also remain on wrapper stderr.
+    def event(action, **fields):
+        row['events'].append({'utc':utc(), 'action':action, **fields})
+    def safe_checkpoint():
+        try:
+            checkpoint(rec)
+        except Exception as exc:
+            row['receipt_io_error'] = repr(exc)
+            print('receipt_io_error', repr(exc), file=sys.stderr, flush=True)
+    def anchored_signal(sig):
+        # No reaper runs in parallel. waitid with WNOWAIT preserves the original PID.
+        pending = os.waitid(os.P_PID, child.pid, FLAGS)
+        check(os.getpgid(child.pid) == os.getsid(child.pid) == child.pid, 'new session anchor mismatch')
+        try:
+            os.killpg(child.pid, sig)
+            result = 'sent'
+        except ProcessLookupError:
+            result = 'ESRCH'
+        event('anchored_group_signal', signal=sig.name, pgid=child.pid, result=result, waitid=detail(pending))
+    row = rec['commands'][0]
+    deadline = child_start = time.monotonic()
+    deadline += TIMEOUT
+    try:
+        row.update(spawned=True, leader=child.pid, session=child.pid, start_utc=utc())
+        rec.update(native_started=True, status='B06_TARGET_RUNNING')
+        safe_checkpoint()
+        while True:
+            observation = os.waitid(os.P_PID, child.pid, FLAGS)
+            if observation:
+                event('leader_exited_unreaped', waitid=detail(observation))
+                break
+            if STOP or 'receipt_io_error' in row:
+                event('stop_requested', signals=list(STOP))
+                break
+            if time.monotonic() >= deadline:
+                row['timed_out'] = True
+                event('command_deadline', elapsed_seconds=time.monotonic()-child_start)
+                break
+            time.sleep(0.1)
+    except BaseException as exc:
+        row['observation_error'] = repr(exc)
+    finally:
+        cleanup_start = time.monotonic()
+        row['cleanup_start_monotonic'] = cleanup_start
+        # Retain the leader as a live/zombie PID anchor until both signals are done.
+        # On an unexpected syscall error, root gets diagnostic evidence; no fallback
+        # ever targets an old PGID or a group after the leader was harvested.
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            try:
+                anchored_signal(sig)
+            except Exception as exc:
+                event('group_signal_error', signal=sig.name, error=repr(exc))
+                row['cleanup_call_error'] = True
+            if sig == signal.SIGTERM:
+                time.sleep(0.5)
+        # An adopted child in another session can be addressed by its own pidfd,
+        # after confirming it belongs directly to this subreaper. No PID-based kill.
+        killed = set()
+        bounded_end = cleanup_start + CLEANUP
+        overdue = False
+        while True:
+            try:
+                info = os.waitid(os.P_ALL, 0, FLAGS)
+            except ChildProcessError as exc:
+                if exc.errno != errno.ECHILD:
+                    raise
+                event('waitid_P_ALL_ECHILD', direct_children=direct_children())
+                row['kernel_ECHILD'] = True
+                break
+            if time.monotonic() >= bounded_end and not overdue:
+                overdue = True
+                rec['status'] = 'CLEANUP_UNCONFIRMED_LOCKS_RETAINED'
+                row['cleanup_deadline_exceeded'] = True
+                event('active_cleanup_budget_expired', direct_children=direct_children())
+                safe_checkpoint()
+            if info is not None:
+                # Positive observed child and no concurrent waiters. Also record
+                # leader via waitpid with the status which waitid left in place.
+                got, raw = os.waitpid(info.si_pid, os.WNOHANG)
+                check(got == info.si_pid, 'lost observed wait status')
+                code = os.waitstatus_to_exitcode(raw)
+                event('waitpid_reap', pid=got, raw_wait_status=raw, returncode=code, waitid=detail(info))
+                killed.discard(got)
+                if got == child.pid:
+                    child.returncode = code
+                    row['actual_returncode'] = code
+                continue
+            if overdue:
+                time.sleep(0.25)
+                continue
+            for pid in direct_children():
+                if pid in killed:
+                    continue
+                # A numeric PID is a safe memo key until its status is reaped.
+                # Drop that key after reaping (the current PID may be reused).
+                fd = None
+                try:
+                    fd = os.pidfd_open(pid, 0)
+                    status = Path(f'/proc/{pid}/status').read_text()
+                    ppid = next(int(v.split()[1]) for v in status.splitlines() if v.startswith('PPid:'))
+                    check(ppid == os.getpid(), 'pidfd candidate is not an adopted child')
+                    signal.pidfd_send_signal(fd, signal.SIGKILL)
+                    killed.add(pid)
+                    event('owned_pidfd_signal', pid=pid, signal='SIGKILL', supervised_ppid=ppid)
+                except (FileNotFoundError, ProcessLookupError):
+                    event('owned_pidfd_disappeared', pid=pid)
+                except Exception as exc:
+                    row['cleanup_call_error'] = True
+                    event('adopted_signal_error', pid=pid, error=repr(exc))
+                finally:
+                    if fd is not None:
+                        os.close(fd)
+            time.sleep(0.1 if not overdue else 1.0)
+        row['cleanup_elapsed_seconds'] = time.monotonic()-cleanup_start
+        row['finish_utc'] = utc()
+        check(child.returncode is not None, 'missing actual leader wait status')
+def emergency_barrier(proc, row, receipt, persist):
+    # A failure in observation or the filesystem must never turn into a guessed
+    # ECHILD. The group may no longer be anchored: address only confirmed direct
+    # children using pidfds. Each adopted generation is handled after reparenting.
+    unexpected = not row.get('kernel_ECHILD')
+    active_until = row.setdefault('cleanup_start_monotonic', time.monotonic()) + CLEANUP
+    while True:
+        try:
+            pid, status = os.waitpid(-1, os.WNOHANG)
+            if pid:
+                value = os.waitstatus_to_exitcode(status)
+                row['events'].append({'utc':utc(),'action':'final_waitpid_reap','pid':pid,'status':status,'exit':value})
+                if pid == proc.pid:
+                    proc.returncode = value
+                    row['actual_returncode'] = value
+            elif not unexpected:
+                unexpected = True
+            if unexpected and not row.get('emergency_barrier'):
+                row['emergency_barrier'] = True
+                receipt['status'] = 'CLEANUP_UNCONFIRMED_LOCKS_RETAINED'
+                try:
+                    persist(receipt)
+                except OSError as exc:
+                    print('cannot persist emergency state:', repr(exc), file=sys.stderr, flush=True)
+            if not pid and time.monotonic() >= active_until:
+                if not row.get('cleanup_deadline_exceeded'):
+                    row['cleanup_deadline_exceeded'] = True
+                    row['events'].append({'utc':utc(),'action':'emergency_active_budget_expired_passive_only'})
+                    try:
+                        persist(receipt)
+                    except OSError as exc:
+                        print('cannot persist passive custody:', repr(exc), file=sys.stderr, flush=True)
+                time.sleep(0.25)
+                continue
+            if not pid:
+                for p in direct_children():
+                    fd = None
+                    try:
+                        fd = os.pidfd_open(p, 0)
+                        if p in direct_children():
+                            signal.pidfd_send_signal(fd, signal.SIGKILL)
+                            row['events'].append({'utc':utc(),'action':'emergency_owned_pidfd_SIGKILL','pid':p})
+                    except ProcessLookupError:
+                        pass
+                    finally:
+                        if fd is not None:
+                            os.close(fd)
+                time.sleep(0.25)
+        except ChildProcessError as exc:
+            check(exc.errno == errno.ECHILD, exc)
+            row['events'].append({'utc':utc(),'action':'final_waitpid_minus_one_ECHILD'})
+            row['kernel_ECHILD'] = True
+            if unexpected:
+                row['emergency_barrier'] = True
+            return
+        except Exception as exc:
+            row['emergency_barrier'] = True
+            print('cleanup barrier retaining existing locks:', repr(exc), file=sys.stderr, flush=True)
+            time.sleep(1)
+
+def private_file(path):
+    check(path.is_relative_to(REPO) and path.resolve(strict=True) == path, path)
+    st = path.lstat()
+    check(stat.S_ISREG(st.st_mode) and st.st_nlink == 1, path)
+    return path
+
+def private_tree():
+    check(REPO.resolve(strict=True) == REPO, REPO)
+    allowed = PACKAGES / 'batteries/docs/README.md'
+    def onerror(exc):
+        raise exc
+    for directory, dirs, files in os.walk(REPO, followlinks=False, onerror=onerror):
+        for name in dirs + files:
+            p = Path(directory) / name
+            st = p.lstat()
+            if stat.S_ISLNK(st.st_mode):
+                check(p == allowed and os.readlink(p) == '../README.md'
+                      and p.resolve(strict=True).is_relative_to(PACKAGES/'batteries'), p)
+            elif not stat.S_ISDIR(st.st_mode):
+                check(stat.S_ISREG(st.st_mode) and st.st_nlink == 1, p)
+
+def private_git(package):
+    from configparser import RawConfigParser
+    dot = package/'.git'
+    check(dot.is_dir() and not os.path.lexists(dot/'objects/info/alternates'), dot)
+    cfg = RawConfigParser()
+    with private_file(dot/'config').open() as stream:
+        cfg.read_file(stream)
+    for sec in cfg.sections():
+        check(not sec.lower().startswith(('include','extensions')), (dot,sec))
+        if sec.lower() == 'core':
+            check(not set(cfg.options(sec)) & {'worktree','fsmonitor','hookspath'}, dot)
+    check(all(h.is_file() and h.name.endswith('.sample') for h in (dot/'hooks').glob('*')), dot)
+
+def read_pin(package):
+    dot = package / '.git'
+    head = (dot/'HEAD').read_text().strip()
+    if head.startswith('ref: '):
+        ref = head[5:]
+        check(ref.startswith('refs/') and '..' not in Path(ref).parts, ref)
+        path = dot / ref
+        if path.is_file():
+            head = path.read_text().strip()
+        else:
+            pairs = [line.split() for line in (dot/'packed-refs').read_text().splitlines()
+                     if line and line[0] not in '#^']
+            head, = [sha for sha, name in pairs if name == ref]
+    check(re.fullmatch('[0-9a-f]{40}', head), (dot, head))
+    return head
+
+def rowid(row):
+    return {k:row[k] for k in ('bytes','git','sha256')}
+
+def closure(spec):
+    check(identity(GRAPH) == spec['closure'] and spec['closure']['sha256'] == GRAPH_SHA, GRAPH)
+    inventory = json.loads(GRAPH.read_bytes())
+    by = {r['module']:r for r in inventory['records']}
+    check(len(by) == len(inventory['records']) == 4526 and
+          inventory['package_pins'] == spec['package_pins'], 'closure/pins')
+    seen, pending = set(), [MODULE]
+    while pending:
+        name = pending.pop()
+        if name not in seen:
+            seen.add(name)
+            pending.extend(by[name]['imports'])
+    names = sorted(seen)
+    check(Counter(by[n]['package'] for n in names) == COUNTS and
+          hashlib.sha256(('\n'.join(names)+'\n').encode()).hexdigest() == NAMES_SHA,
+          'transitive dependency graph')
+    check(by[MODULE]['imports'] == [*DIRECT, 'Init'] and
+          by[MODULE]['source_id'] == spec['source'], 'direct imports/source')
+    return {n:by[n] for n in names}, inventory['proofwidgets_additional_derived_files']
+
+def safe_relative(name):
+    p = Path(name)
+    check(not p.is_absolute() and '..' not in p.parts and p.parts, name)
+    return p
+
+def fold(digest, name, value):
+    digest.update(json.dumps([name,value], sort_keys=True, separators=(',',':')).encode()+b'\n')
+
+def facts(spec, rows, widgets, phase):
+    private_tree()
+    pins = {}
+    for pkg, expected in spec['package_pins'].items():
+        private_git(PACKAGES/pkg)
+        pin = read_pin(PACKAGES/pkg)
+        check(pin == read_pin(ORIGINAL/'.lake/packages'/pkg) == expected, ('pin',pkg))
+        pins[pkg] = pin
+    controls = {}
+    for key, expected in spec['controls'].items():
+        lhs, rhs = identity(ORIGINAL/key), identity(private_file(REPO/key))
+        check(lhs == rhs == expected, ('project control',key))
+        controls[key] = lhs
+    bins = {name:identity(RUNTIME/name) for name in ('lean','lake')}
+    check(bins == spec['binaries'], 'runtime binaries')
+    check(identity(ORIGINAL/SOURCE) == identity(private_file(REPO/SOURCE)) ==
+          spec['source'] and spec['source']['sha256'] == SOURCE_SHA, 'B06 source')
+    srcs, arts, platform = (hashlib.sha256() for _ in range(3))
+    changed = {}
+    packages = facet_n = side_n = trace_n = platform_n = 0
+    platlog = OUT / ('platform-'+phase+'.jsonl.gz')
+    with platlog.open('xb') as pf, gzip.GzipFile(fileobj=pf, mode='wb', mtime=0) as pl:
+        for name, row in rows.items():
+            pkg, stem = row['package'], Path(*name.split('.'))
+            if pkg == 'project':
+                source = REPO/SOURCE
+            elif pkg == 'platform':
+                source = Path(row['source'])
+            else:
+                source = private_file(PACKAGES/pkg/(str(stem)+'.lean'))
+            actual = identity(source)
+            check(actual == rowid(row['source_id']), ('source',name))
+            fold(srcs, name, actual)
+            if pkg == 'platform':
+                check(set(row['preinstalled_facets']) == {'olean','olean.private','olean.server','ir'},
+                      ('platform facets',name))
+                for ext in sorted(row['preinstalled_facets']):
+                    p = RUNTIME.parent/'lib/lean'/(str(stem)+'.'+ext)
+                    v = identity(p)
+                    fold(platform, str(p), v)
+                    pl.write(json.dumps([str(p),v], separators=(',',':')).encode()+b'\n')
+                    platform_n += 1
+            elif pkg != 'project':
+                packages += 1
+                root = PACKAGES/pkg/'.lake/build'
+                tr = row['trace']
+                entries = [(tr['path'],tr['identity'])]
+                trace_n += 1
+                check(len(row['outputs']) == 7, ('facets',name))
+                for o in row['outputs']:
+                    entries += [(o['path'],o['payload']), (o['path']+'.hash',o['sidecar'])]
+                    facet_n += 1
+                    side_n += 1
+                for rel, old in entries:
+                    p = private_file(root/safe_relative(rel))
+                    v = identity(p)
+                    fold(arts, str(p), v)
+                    if v != rowid(old):
+                        changed[str(p)] = {'expected':rowid(old),'seen':v}
+        for item in widgets:
+            p = private_file(PACKAGES/'proofwidgets'/safe_relative(item['path']))
+            got = identity(p)
+            if got != rowid(item['identity']):
+                changed[str(p)] = {'expected':rowid(item['identity']),'seen':got}
+            fold(arts, str(p), got)
+    check((packages,facet_n,side_n,trace_n,platform_n) == (2073,14511,14511,2073,6624), 'file counts')
+    return {'source':spec['source'],'controls':controls,'pins':pins,'binaries':bins,
+            'source_digest':srcs.hexdigest(),'external_digest':arts.hexdigest(),
+            'platform_observation_digest':platform.hexdigest(),'platform_observation_file':identity(platlog),
+            'external_differences':changed,'module_counts':COUNTS,'facet_count':facet_n,
+            'sidecar_count':side_n,'trace_count':trace_n,'widget_count':len(widgets),
+            'platform_facets_observed_without_historical_payload_hash':platform_n}
+
+def target_paths():
+    lib, ir = REPO/'.lake/build/lib/lean', REPO/'.lake/build/ir'
+    result = {'trace':lib/(str(STEM)+'.trace'),'setup':ir/(str(STEM)+'.setup.json')}
+    for e in EXTS:
+        path = (ir if e=='c' else lib)/(str(STEM)+'.'+e)
+        result[e] = path
+        result[e+'.hash'] = Path(str(path)+'.hash')
+    return result
+
+def observe(paths):
+    state = {}
+    for name,p in paths.items():
+        safe_parent = p.parent.resolve() == p.parent and p.is_relative_to(REPO/'.lake/build')
+        item = state[name] = {'path':str(p),'safe':safe_parent,'present':None}
+        if not safe_parent:
+            continue
+        if not os.path.lexists(p):
+            item['present'] = False
+            continue
+        st = p.lstat()
+        item.update(present=True,dev=st.st_dev,inode=st.st_ino,uid=st.st_uid,
+                    nlink=st.st_nlink,mode=st.st_mode,safe=stat.S_ISREG(st.st_mode) and st.st_nlink==1)
+        if item['safe']:
+            item['identity'] = identity(private_file(p))
+        elif stat.S_ISLNK(st.st_mode):
+            item['link_target'] = os.readlink(p)
+    return state
+
+def archive_bytes(paths, state, name, phase):
+    if state[name]['present']:
+        src = private_file(paths[name])
+        dst = OUT/(name+'-'+phase+'.json')
+        with src.open('rb') as f, dst.open('xb') as g:
+            shutil.copyfileobj(f,g)
+            g.flush()
+            os.fsync(g.fileno())
+        check(identity(src) == identity(dst) == state[name]['identity'], (name,'backup'))
+        state[name]['archived_as'] = str(dst)
+
+def capacity():
+    out = {}
+    for key,p in (('log',OUT.parent),('private',VIEW)):
+        fs = os.statvfs(p)
+        out[key] = {'available_bytes':fs.f_bavail*fs.f_frsize,'available_inodes':fs.f_favail,
+                    'total_inodes':fs.f_files}
+    out['meminfo'] = [line for line in Path('/proc/meminfo').read_text().splitlines()
+                      if line.startswith(('MemAvailable:','SwapFree:'))]
+    out['cgroup'] = {}
+    base = Path('/sys/fs/cgroup')
+    for name in ('memory.max','memory.current','memory.high'):
+        p = base/name
+        try:
+            out['cgroup'][name] = p.read_text().strip()
+        except OSError as exc:
+            out['cgroup'][name] = repr(exc)
+    return out
+
+def lake_hash(data):
+    # hash.cpp: MurmurHash64A(seed=11). hash.h: mixHash(1723, hash).
+    m = 0xc6a4a7935bd1e995
+    mask = (1 << 64) - 1
+    h = 11 ^ ((len(data)*m) & mask)
+    end = len(data) - len(data)%8
+    for i in range(0,end,8):
+        k = (int.from_bytes(data[i:i+8],'little') * m) & mask
+        k ^= k >> 47
+        k = (k*m) & mask
+        h = ((h ^ k)*m) & mask
+    if end < len(data):
+        h = ((h ^ int.from_bytes(data[end:],'little'))*m) & mask
+    h ^= h >> 47
+    h = (h*m) & mask
+    h ^= h >> 47
+    k = (h*m) & mask
+    k ^= k >> 47
+    k ^= m
+    return f'{((1723 ^ k)*m) & mask:016x}'
+
+
+def configuration(spec, cfg, phase):
+    """Pin the loader's source inputs separately from the configuration artifacts it may regenerate."""
+    manifest = json.loads((REPO/'lake-manifest.json').read_bytes())
+    by_package = {e['name']: e for e in manifest['packages']}
+    check(set(by_package)==set(spec['package_pins']), 'root selection of dependencies')
+    source_ids = {}
+    for item in cfg['pinned_sources']:
+        name, relative, expected = item['package'], safe_relative(item['path']), item['identity']
+        entry = by_package[name]
+        check(entry['rev']==item['pin']==spec['package_pins'][name] and
+              str(relative) in (entry['configFile'],entry['manifestFile'],'lean-toolchain'),
+              ('configuration not selected by manifest',name,relative))
+        original = ORIGINAL/'.lake/packages'/name/relative
+        copy = private_file(PACKAGES/name/relative)
+        check(identity(original)==identity(copy)==expected, ('package configuration source',name,relative))
+        source_ids[name+'/'+str(relative)] = expected
+    check(len(source_ids)==30,'ten selected project lakefiles, manifests and toolchains')
+    history = cfg['historical_compiled_configs']
+    selected = cfg['compiled_configuration_sources']
+    expected_files = {str(Path('.lake/config')/n/f) for n in selected
+                      for f in ('lakefile.olean','lakefile.olean.trace')}
+    check(set(history)==expected_files,'configuration historical coverage')
+    derived, differences, traces = {}, {}, {}
+    for rel, expected in history.items():
+        p = private_file(REPO/rel)
+        actual = identity(p)
+        derived[rel] = actual
+        if actual!=expected:
+            differences[rel] = {'historical':expected,'observed':actual}
+        if rel.endswith('.trace'):
+            slot = p.parent.name
+            name = selected[slot]
+            src = REPO/'lakefile.lean' if name=='root' else PACKAGES/name/'lakefile.lean'
+            obj = json.loads(p.read_bytes())
+            check(obj['idx']==int(slot) and obj['leanHash']==LEAN_ID.split()[-1] and
+                  obj['configHash']==lake_hash(src.read_bytes().replace(b'\r\n',b'\n')),
+                  ('configuration trace input',rel))
+            traces[rel] = obj
+    system_config = OUT/'absent-lake-config.toml'
+    check(not os.path.lexists(system_config),'explicit Lake system config must stay absent')
+    return {'source_ids':source_ids,'compiled_ids':derived,'compiled_differences':differences,
+            'config_traces':traces,'explicit_absent_system_config':str(system_config)}
+
+def guarded_paths(paths):
+    """Lake can consume or remove the module archive and an older nobuild diagnostic."""
+    archive = paths['c'].with_suffix('.ltar')
+    bitcode = paths['c'].with_suffix('.bc')
+    return {'archive':archive,'archive_hash':Path(str(archive)+'.hash'),
+            'nobuild':Path(str(paths['trace'])+'.nobuild'),
+            'bitcode':bitcode,'bitcode_hash':Path(str(bitcode)+'.hash')}
+
+class GateBlocked(Exception):
+    pass
+
+def planned_storage(cfg, rows, paths, before, capacity_report):
+    """Screen available space for products and setup; this is not a compiler peak estimate."""
+    unit = os.statvfs(VIEW).f_frsize
+    log_unit = os.statvfs(OUT.parent).f_frsize
+    def rounded(n,u):
+        return ((n+u-1)//u)*u
+    sizes = cfg['capacity_source']['normal_output_sizes']
+    root = REPO/'.lake/build'
+    check(set(sizes)=={str(p.relative_to(root)) for k,p in paths.items() if k!='setup'}
+          and sum(sizes.values())==560499, 'fifteen reference output sizes')
+    dirs = set()
+    for p in paths.values():
+        q = p.parent
+        while q!=root and not os.path.lexists(q):
+            dirs.add(q)
+            q=q.parent
+    # Model every non-target row at the largest layout this Lake can export.
+    # Actual importArts is a selected subset. No supposed B06 setup byte count is frozen.
+    arts = {}
+    for mod,row in rows.items():
+        if mod==MODULE:
+            continue
+        base = (RUNTIME.parent/'lib/lean' if row['package']=='platform'
+                else PACKAGES/row['package']/'.lake/build/lib/lean')
+        stem = str(base/Path(*mod.split('.')))
+        arts[mod] = [[stem+'.olean',stem+'.olean.server',stem+'.olean.private'],
+                     [stem+'.ir.sig',stem+'.ir']]
+    model = {'plugins':[],'package':'criticalEmbedding','options':{},'name':MODULE,
+             'isModule':True,'importArts':arts,'dynlibs':[]}
+    setup_budget = max(len(json.dumps(model,indent=2,ensure_ascii=False).encode())+1,
+                       before['setup'].get('identity',{}).get('bytes',0))
+    allocated = sum(rounded(n,unit) for n in sizes.values())
+    private_need = allocated + rounded(setup_budget,unit) + len(dirs)*unit
+    # Reserve one inode for a new or replacement setup even when one already exists.
+    inode_need = len(sizes)+1+len(dirs)
+    before_size = before['setup'].get('identity',{}).get('bytes',0)
+    log_need = MIN_FREE + rounded(before_size,log_unit) + rounded(setup_budget,log_unit)
+    return {'screen_only':True,'historical_fifteen_payload_bytes':sum(sizes.values()),
+            'historical_fifteen_rounded_bytes':allocated,'planned_setup_bytes':setup_budget,
+            'absent_parent_directories':sorted(map(str,dirs)),'private_bytes_required':private_need,
+            'private_inodes_required':inode_need,'log_bytes_required':log_need,
+            'private_sufficient':capacity_report['private']['available_bytes']>=private_need and
+                                 capacity_report['private']['available_inodes']>=inode_need,
+            'log_sufficient':capacity_report['log']['available_bytes']>=log_need and
+                             capacity_report['log']['available_inodes']>=8}
+
+def verify_build(paths, post, rows):
+    check(all(s.get('identity',{}).get('bytes',0)>0 for s in post.values()),
+          'target output/sidecar/trace/setup incomplete')
+    tr = json.loads(paths['trace'].read_bytes())
+    check(tr['schemaVersion'] == '2025-09-10' and tr['synthetic'] is False and
+          re.fullmatch('[0-9a-f]{16}',tr['depHash']), 'authentic target trace')
+    normalized = (REPO/SOURCE).read_bytes().replace(b'\r\n',b'\n')
+    input_pairs = tr['inputs']
+    src_path, src_value = REPO/SOURCE, '5a05c30a52617cba'
+    source_leaf = [value for label,value in input_pairs
+                   if (REPO/Path(label)).resolve() == src_path]
+    toolchain_leaf = [value for label,value in input_pairs if label==LEAN_ID]
+    check(lake_hash(normalized)==src_value and source_leaf==[src_value] and
+          toolchain_leaf==['407ce514b71d5a10'], 'unique trace source and fixed toolchain')
+    compiler_records = []
+    for entry in tr['log']:
+        if entry['level'] != 'trace' or '\n' in entry['message']:
+            continue
+        tokens = entry['message'].split()
+        matches = [i for i, token in enumerate(tokens) if Path(token) == RUNTIME/'lean']
+        if len(matches)!=1:
+            continue
+        args = tokens[matches[0]+1:]
+        if not any((REPO/arg).resolve()==src_path for arg in args) or args.count('--json')!=1:
+            continue
+        required = [('-o','olean'),('-i','ilean'),('-c','c'),('--setup','setup')]
+        if all(args.count(flag)==1 and args.index(flag)+1<len(args) and
+               (REPO/args[args.index(flag)+1]).resolve() == paths[ext] for flag,ext in required):
+            compiler_records.append(entry['message'])
+    check(len(compiler_records)==1,'target compiler invocation in genuine trace')
+    o = tr['outputs']
+    check(set(o) == {'m','o','i','rs','r','c'} and o['m'] is True and len(o['o']) == 3,
+          'modern trace output keys')
+    expected_refs = dict(zip(('olean','olean.server','olean.private'),o['o']))
+    expected_refs.update(ilean=o['i'], ir=o['r'], c=o['c'])
+    expected_refs['ir.sig'] = o['rs']
+    for ext,descriptor in expected_refs.items():
+        data = paths[ext].read_bytes()
+        h = lake_hash(data)
+        check(descriptor == h+'.'+ext and paths[ext+'.hash'].read_bytes() == h.encode('ascii')
+              and hashlib.sha256(data).hexdigest() == post[ext]['identity']['sha256'],
+              ('facet/sidecar/trace mismatch',ext))
+    setup = json.loads(paths['setup'].read_bytes())
+    check(setup['name']==MODULE and setup['package']=='criticalEmbedding' and setup['isModule'] is True,
+          'target setup identity')
+    check(not setup['plugins'] and not setup['dynlibs'] and not setup['options'], 'unexpected setup options')
+    actual = setup['importArts']
+    check(set(DIRECT).issubset(actual) and set(actual).issubset(set(rows)-{MODULE}),
+          'actual setup direct or transitive imports')
+    refs_count = 0
+    for name, arrays in actual.items():
+        row = rows[name]
+        source_stem = Path(*name.split('.'))
+        base = (RUNTIME.parent/'lib/lean' if row['package']=='platform'
+                else PACKAGES/row['package']/'.lake/build/lib/lean')
+        stem = str(base/source_stem)
+        o, s, p, sig, ir = (stem+'.'+f for f in ('olean','olean.server','olean.private','ir.sig','ir'))
+        layouts = ([[o]], [[o,s],[sig,ir]], [[o,s,p],[sig,ir]])
+        check(arrays in layouts, ('setup import artifact groups and slot order',name))
+        paths_seen = [Path(file) for group in arrays for file in group]
+        for path in paths_seen:
+            if row['package']=='platform':
+                check(path.is_file(),path)
+            else:
+                private_file(path)
+            refs_count += 1
+    raw = (OUT/'01.log').read_text(errors='replace')
+    raw = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', raw)
+    caption = re.compile(r'^[ \t]*(?:[✔⚠ℹ]\ufe0f?[ \t]*)?(?:\[[ \t]*\d+[ \t]*/[ \t]*\d+\][ \t]*)?Built '+re.escape(MODULE)
+                         +r'(?:\s+\([^)\r\n]*\))?\s*$', re.MULTILINE)
+    m = caption.search(raw)
+    check(m is not None,'no fresh target Built caption')
+    return {'target_built_line':m.group().strip(),'outputs_verified':list(EXTS),
+            'target_compiler_log':compiler_records[0],
+            'setup_import_modules':len(actual),'setup_referenced_files':refs_count,
+            'depHash':tr['depHash'],'schemaVersion':tr['schemaVersion']}
+
+def contract(path,digest):
+    check(re.fullmatch('[0-9a-f]{64}',digest) and identity(path)['sha256']==digest,'spec SHA')
+    spec = json.loads(path.read_bytes())
+    check(spec['status']=='ROOT_BOUND_FOR_ONE_LAUNCH' and spec['tag']==TAG and
+          spec['commands']==[CMD] and spec['runner']==identity(Path(__file__)) and
+          spec['locks']==LOCKS and spec['timeout_seconds']==TIMEOUT and
+          spec['cleanup_seconds']==CLEANUP and spec['cwd']==str(REPO) and
+          spec['output_directory']==str(OUT) and spec['closure_names_sha256']==NAMES_SHA,
+          'single-target contract')
+    check(set(spec['controls'])=={'lean-toolchain','lakefile.lean','lake-manifest.json'} and
+          set(spec['binaries'])=={'lean','lake'} and len(spec['package_pins'])==10,'required binding keys')
+    cfgpath = path.with_name('b06-config-inputs-v2.json')
+    cfgid = identity(cfgpath)
+    check(cfgid==spec['configuration_inventory'] and
+          cfgid['sha256']=='d146924f1cc625c043fc9fe940de1a794cf112a27d4c61211a2040d2067678f7',
+          'historical configuration and package-source inventory')
+    return spec, cfgpath, json.loads(cfgpath.read_bytes())
+
+def run(path,digest):
+    spec, cfgpath, cfg = contract(path,digest)
+    check(OUT.parent.resolve(strict=True)==OUT.parent,OUT.parent)
+    fs = os.statvfs(OUT.parent)
+    check(fs.f_bavail*fs.f_frsize>=MIN_FREE and fs.f_favail>0,'log resources')
+    OUT.mkdir(mode=0o700,exist_ok=False)
+    r = {'tag':TAG,'status':'CLAIMING_ORIGINAL_LOCKS','invoked_utc':utc(),'spec':identity(path),
+         'runner':identity(Path(__file__)),'cwd':str(REPO),'locks':LOCKS,'commands':[],
+         'unrun_commands':[CMD],'native_started':False,'actual_children':0,'no_waiter':True}
+    persist(r)
+    fds, proc, row = [], None, None
+    checked_inputs = False
+    paths = target_paths()
+    guarded = guarded_paths(paths)
+    code = 1
+    try:
+        if (busy:=lock_once(fds)) is not None:
+            r.update(status='NO_NATIVE_BUSY',busy_lock=busy)
+            code = 75
+        else:
+            r['locks_acquired_utc'] = utc()
+            r['resources_before'] = cap = capacity()
+            r['target_before'] = bef = observe(paths)
+            r['auxiliary_before'] = auxiliary = observe(guarded)
+            persist(r)
+            monitored = list(bef.values()) + list(auxiliary.values())
+            if any(not x['safe'] for x in monitored):
+                raise GateBlocked('NO_NATIVE_UNSAFE_TARGET')
+            if bef['setup']['present']:
+                size = bef['setup']['identity']['bytes']
+                if cap['log']['available_bytes'] < size+MIN_FREE:
+                    raise GateBlocked('NO_NATIVE_SETUP_BACKUP_SPACE')
+                archive_bytes(paths,bef,'setup','before')
+            if any(v['present'] for k,v in bef.items() if k!='setup'):
+                raise GateBlocked('NO_NATIVE_PREEXISTING_TARGET')
+            if any(v['present'] for v in auxiliary.values()):
+                raise GateBlocked('NO_NATIVE_PREEXISTING_AUXILIARY')
+            rows, widgets = closure(spec)
+            r['admission'] = budget = planned_storage(cfg,rows,paths,bef,cap)
+            persist(r)
+            if not budget['log_sufficient'] or not budget['private_sufficient']:
+                raise GateBlocked('NO_NATIVE_INSUFFICIENT_SPACE_OR_INODES')
+            r['config_before']=configuration(spec,cfg,'before')
+            persist(r)
+            if r['config_before']['compiled_differences']:
+                raise GateBlocked('NO_NATIVE_PREEXISTING_CONFIGURATION_DIFFERENCE')
+            r['before'] = pre = facts(spec,rows,widgets,'before')
+            check(not pre['external_differences'],'external input differs before launch')
+            checked_inputs = True
+            r['capabilities'] = enable_subreaper()
+            for sig in (signal.SIGINT,signal.SIGHUP,signal.SIGTERM):
+                signal.signal(sig,stop)
+            now = observe(paths)
+            r['target_at_spawn_check'] = now
+            aux_now = observe(guarded)
+            r['auxiliary_at_spawn_check'] = aux_now
+            if not all(x['safe'] for x in list(now.values())+list(aux_now.values())):
+                raise GateBlocked('NO_NATIVE_UNSAFE_TARGET')
+            if (any(x['present'] for k,x in now.items() if k!='setup') or
+                any(x['present'] for x in aux_now.values()) or
+                now['setup']!={k:v for k,v in bef['setup'].items() if k!='archived_as'}):
+                raise GateBlocked('NO_NATIVE_INPUT_CHANGED_DURING_PREFLIGHT')
+            env = {k:os.environ[k] for k in ('HOME','LANG','LC_ALL','TZ') if k in os.environ}
+            env.update(PATH=str(RUNTIME)+os.pathsep+os.defpath,LEAN_NUM_THREADS='1',
+                       GIT_OPTIONAL_LOCKS='0',GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL='/dev/null')
+            env.update(LAKE_CONFIG=str(OUT/'absent-lake-config.toml'), LAKE_NO_CACHE='true',
+                       LAKE_CACHE_DIR='',LAKE_ARTIFACT_CACHE='false')
+            check(not os.path.lexists(env['LAKE_CONFIG']), 'specified Lake configuration appeared')
+            r['effective_child_environment'] = env.copy()
+            exe = [str(RUNTIME/'lake'),*CMD[1:]]
+            row = {'command':CMD,'executed_argv':exe,'cwd':str(REPO),'spawned':False,'timed_out':False,
+                   'events':[],'log':'01.log','kernel_ECHILD':False}
+            r['commands'].append(row)
+            with (OUT/'01.log').open('xb') as raw:
+                persist(r)
+                check(not STOP,'stop requested before spawn')
+                proc = subprocess.Popen(exe,cwd=REPO,env=env,stdin=subprocess.DEVNULL,stdout=raw,
+                                        stderr=subprocess.STDOUT,start_new_session=True)
+                supervisor(proc,r,persist)
+                raw.flush()
+                os.fsync(raw.fileno())
+            row['raw_identity'] = identity(OUT/'01.log')
+            rc = row['actual_returncode']
+            if row['timed_out']:
+                r['status'],code = 'CHILD_TIMEOUT',124
+            elif STOP or any(k in row for k in ('observation_error','receipt_io_error',
+                                                'cleanup_call_error','cleanup_deadline_exceeded')):
+                r['status'] = 'SUPERVISION_EXCEPTION'
+            elif rc:
+                r['status'],code = 'CHILD_NONZERO',(rc if rc>0 else 128-rc)
+            else:
+                r['status'],code = 'VERIFYING_FRESH_TARGET',0
+    except GateBlocked as exc:
+        r.update(status=str(exc),native_started=False)
+        code = 1
+    except BaseException as exc:
+        r.update(status='RUNNER_EXCEPTION',error=repr(exc))
+        code = 1
+    finally:
+        if proc is not None:
+            emergency_barrier(proc,row,r,persist)
+            if row.get('emergency_barrier'):
+                r['status'],code = 'SUPERVISION_EXCEPTION',1
+        try:
+            if checked_inputs:
+                r['auxiliary_after'] = observe(guarded)
+                r['target_after'] = post = observe(paths)
+                archive_bytes(paths,post,'setup','after')
+                if post['trace']['safe']:
+                    archive_bytes(paths,post,'trace','after')
+                r['config_after']=configuration(spec,cfg,'after')
+                r['after'] = after = facts(spec,rows,widgets,'after')
+                for k in ('source','controls','pins','binaries','source_digest','platform_observation_digest'):
+                    check(pre[k]==after[k],('immutable input changed',k))
+                check(identity(path)==r['spec'] and identity(Path(__file__))==r['runner'] and
+                      identity(GRAPH)==spec['closure'] and identity(cfgpath)==spec['configuration_inventory'],
+                      'bound input changed')
+                if proc is not None:
+                    row['raw_identity'] = identity(OUT/'01.log')
+                if code==0:
+                    check(all(a['safe'] for a in r['auxiliary_after'].values()),'unsafe auxiliary target')
+                    check(not r['config_after']['compiled_differences'],
+                          'post-run compiled configuration changed; recorded for separate review')
+                    r['fresh_target_evidence']=verify_build(paths,post,rows)
+                    r['status']='B06_TARGET_BUILT_CONFIRMED'
+            if 'locks_acquired_utc' in r:
+                r['resources_after']=capacity()
+                check(all((os.lstat(w['path']).st_dev,os.lstat(w['path']).st_ino)
+                          == (w['dev'],w['inode']) for w in LOCKS),'lock path changed')
+        except BaseException as exc:
+            previous = r['status']
+            status = 'B06_FRESH_BUILD_UNCONFIRMED' if previous=='VERIFYING_FRESH_TARGET' else 'POSTCHECK_FAILED'
+            r.update(status_before_postcheck=previous,status=status,postcheck_error=repr(exc))
+            code = 1
+        for fd in reversed(fds):
+            os.close(fd)
+        if 'locks_acquired_utc' in r:
+            r['released_locks_utc']=utc()
+        r.update(actual_children=int(proc is not None),unrun_commands=[] if proc is not None else [CMD],
+                 finish_utc=utc(),wrapper_exit_code=code,controller_stop_signals=STOP)
+        persist(r)
+    return code
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3:
+        raise SystemExit('usage: python3 RUNNER SPEC EXPECTED_SPEC_SHA256')
+    raise SystemExit(run(Path(sys.argv[1]),sys.argv[2]))

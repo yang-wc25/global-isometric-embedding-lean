@@ -1,0 +1,86 @@
+{
+  "schema": "B06-official-platform-index-root-review/v1",
+  "UTC": "2026-12-07T05:24:15.724256+00:00",
+  "scope": "Read-only index coverage. No target member payload was read or hashed, no unpacking, runtime assembly, locking, loading or native execution.",
+  "index_path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/official-assets-01/member-index.json",
+  "index_identity": {
+    "bytes": 1524978,
+    "git_blob": "a79a2defa8b564e0582a04aa5a3ba3408e9ad6dd",
+    "sha256": "cf857b188b262fae3a946b994e74e3f4957f449674c186893f1cbb7360104f8a"
+  },
+  "index_rows": 18571,
+  "unique_index_paths": 18571,
+  "fixed_platform_name_identity": {
+    "bytes": 44831,
+    "git_blob": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+    "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+  },
+  "module_count": 1656,
+  "module_namespace_counts": {
+    "Init": 653,
+    "Lake": 5,
+    "Lean": 790,
+    "Std": 208
+  },
+  "official_source_layout": "Init/Lean/Std under src/lean; Lake under src/lean/lake. All four facets use lib/lean. These archive paths do not by themselves establish compatibility with historical materialized paths.",
+  "Lake_source_members": [
+    {
+      "module": "Lake.Build.Trace",
+      "member": "lean-4.35.0-linux/src/lean/lake/Lake/Build/Trace.lean"
+    },
+    {
+      "module": "Lake.Config.Glob",
+      "member": "lean-4.35.0-linux/src/lean/lake/Lake/Config/Glob.lean"
+    },
+    {
+      "module": "Lake.Util.Date",
+      "member": "lean-4.35.0-linux/src/lean/lake/Lake/Util/Date.lean"
+    },
+    {
+      "module": "Lake.Util.String",
+      "member": "lean-4.35.0-linux/src/lean/lake/Lake/Util/String.lean"
+    },
+    {
+      "module": "Lake.Util.Version",
+      "member": "lean-4.35.0-linux/src/lean/lake/Lake/Util/Version.lean"
+    }
+  ],
+  "exact_coverage": {
+    "source": {
+      "count": 1656,
+      "indexed_bytes": 22321971
+    },
+    "olean": {
+      "count": 1656,
+      "indexed_bytes": 269226504
+    },
+    "olean.private": {
+      "count": 1656,
+      "indexed_bytes": 934012760
+    },
+    "olean.server": {
+      "count": 1656,
+      "indexed_bytes": 25595736
+    },
+    "ir": {
+      "count": 1656,
+      "indexed_bytes": 237779856
+    }
+  },
+  "matching_rows": 8280,
+  "missing_or_duplicate_or_nonregular_or_link_or_empty": 0,
+  "canonical_matching_order": "category source, olean, olean.private, olean.server, ir; then exact sorted module names; compact UTF-8 JSON with no terminal LF",
+  "matching_index_rows_identity": {
+    "bytes": 688213,
+    "git_blob": "85cf561d086b94837fb150ea8290eec3f3bde679",
+    "sha256": "46d3521c9278a748ef004477e91cc7357e87ff27e120db8230f2f8443a279c52"
+  },
+  "initial_root_literal_source_layout_probe": "The first direct src/lean/Lake mapping assertion failed at Lake.Build.Trace before report creation. Root then read the five actual Lake source members and used the explicit release-layout mapping above. This was no native run.",
+  "actual_payload_hashes_verified": 0,
+  "external_package_modules_covered": 0,
+  "external_package_modules_required": 2073,
+  "old_runtime_generation": "UNKNOWN",
+  "old_lock_release": "UNKNOWN",
+  "Lean_Lake_executions": 0,
+  "native_acceptances": 0
+}

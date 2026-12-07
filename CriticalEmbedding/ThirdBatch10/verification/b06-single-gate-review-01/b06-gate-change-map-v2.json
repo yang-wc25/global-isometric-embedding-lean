@@ -1,0 +1,230 @@
+{
+  "schema": "tb10-b06-source-review/2",
+  "status": "SOURCE_DRAFT_ONLY",
+  "controller": {
+    "bytes": 43839,
+    "git": "20f760b4098c038cb1def656f5a84cf142473204",
+    "sha256": "e6f808460de8509ca14d97720e740795f67d741c3739781f22b21089d5dc6b5c"
+  },
+  "spec": {
+    "bytes": 4534,
+    "git": "44bebfe578ff161395a175393f0ac022f93fc7d7",
+    "sha256": "3dc37648b0f100e8b414664f70c62fbfac8d46a9006f2f1c75bd3e4c157e6f0c"
+  },
+  "strict_parent": {
+    "bytes": 19612,
+    "git": "f925c1255d938fa867bc1d908fa399a4870d63ea",
+    "sha256": "00dbabb4e998e023d611bb791588d2b1dea5b6b56727b6196ec777082f3de2f7"
+  },
+  "combined_parent": {
+    "bytes": 17911,
+    "git": "d28f228ea32b376c261e5b815ff92304c0d53198",
+    "sha256": "3ac88bfc55bb5c25fc1807a2ce86890fb167562b824d69cf3abc3549d4e3ccb9"
+  },
+  "safety_core": [
+    {
+      "description": "signal and Linux prelaunch capabilities",
+      "donor": "f925c1255d938fa867bc1d908fa399a4870d63ea",
+      "donor_span": {
+        "start_line": 49,
+        "end_line": 74,
+        "identity": {
+          "bytes": 1423,
+          "git": "a1209ccd1ae0e71f0c8c48d9c04bb44d9543c856",
+          "sha256": "eb9a2aae84ae5a633c41100db09b1b56e8281eaa21f297ad9649e39a6d253654"
+        }
+      },
+      "new_span": {
+        "start_line": 107,
+        "end_line": 132,
+        "identity": {
+          "bytes": 1423,
+          "git": "a1209ccd1ae0e71f0c8c48d9c04bb44d9543c856",
+          "sha256": "eb9a2aae84ae5a633c41100db09b1b56e8281eaa21f297ad9649e39a6d253654"
+        }
+      },
+      "change": "exact bytes"
+    },
+    {
+      "description": "leader, group, pidfds and ECHILD after 300+15 s",
+      "donor": "f925c1255d938fa867bc1d908fa399a4870d63ea",
+      "donor_span": {
+        "start_line": 86,
+        "end_line": 203,
+        "identity": {
+          "bytes": 5879,
+          "git": "329ea817f3fc6119945d5fb358eefa527c70e3e0",
+          "sha256": "f48c92f5f02558a2fa43598b322d1cbbf647e2d269612e8c07f4200bf3a6f94c"
+        }
+      },
+      "new_span": {
+        "start_line": 133,
+        "end_line": 250,
+        "identity": {
+          "bytes": 5879,
+          "git": "811578b2c59e879d837cc7fc630fc79e34e80d96",
+          "sha256": "d2731f0f3a5a90eddc30bf594459c1b8be493b09158bb7c628c68f0f2da69dc2"
+        }
+      },
+      "change": "only status RAW_STRICT_RUNNING -> B06_TARGET_RUNNING"
+    },
+    {
+      "description": "final ECHILD barrier",
+      "donor": "f925c1255d938fa867bc1d908fa399a4870d63ea",
+      "donor_span": {
+        "start_line": 322,
+        "end_line": 380,
+        "identity": {
+          "bytes": 3013,
+          "git": "04cb161de1eedd188540316ac9a87b4b546dc3f5",
+          "sha256": "e9e8f7f03673c316e6c9387c45f3d3a27641208ab803df0a194e188d7990c3f9"
+        }
+      },
+      "new_span": {
+        "start_line": 251,
+        "end_line": 309,
+        "identity": {
+          "bytes": 3013,
+          "git": "04cb161de1eedd188540316ac9a87b4b546dc3f5",
+          "sha256": "e9e8f7f03673c316e6c9387c45f3d3a27641208ab803df0a194e188d7990c3f9"
+        }
+      },
+      "change": "exact bytes"
+    },
+    {
+      "description": "UTC/stable file identity/atomic receipt",
+      "donor": "d28f228ea32b376c261e5b815ff92304c0d53198",
+      "donor_span": {
+        "start_line": 49,
+        "end_line": 77,
+        "identity": {
+          "bytes": 1074,
+          "git": "5f861b2606f9144dfb0290bf0172af8b328c9c78",
+          "sha256": "425fe79229807fabf852eeece5aee0afbf9b4a8d436ecd158e853cd33cae0bb5"
+        }
+      },
+      "new_span": {
+        "start_line": 60,
+        "end_line": 88,
+        "identity": {
+          "bytes": 1074,
+          "git": "5f861b2606f9144dfb0290bf0172af8b328c9c78",
+          "sha256": "425fe79229807fabf852eeece5aee0afbf9b4a8d436ecd158e853cd33cae0bb5"
+        }
+      },
+      "change": "exact bytes"
+    },
+    {
+      "description": "two original locks, nonblocking once",
+      "donor": "d28f228ea32b376c261e5b815ff92304c0d53198",
+      "donor_span": {
+        "start_line": 221,
+        "end_line": 234,
+        "identity": {
+          "bytes": 602,
+          "git": "fabf87e61178e4af7caa895dfefc4d25edadd739",
+          "sha256": "ba25efbaaee48bbbf8dc922ea1e2838d2803981513043afe192a0ac9e8185c64"
+        }
+      },
+      "new_span": {
+        "start_line": 91,
+        "end_line": 104,
+        "identity": {
+          "bytes": 602,
+          "git": "fabf87e61178e4af7caa895dfefc4d25edadd739",
+          "sha256": "ba25efbaaee48bbbf8dc922ea1e2838d2803981513043afe192a0ac9e8185c64"
+        }
+      },
+      "change": "exact bytes"
+    }
+  ],
+  "removed": [
+    "C5 prerequisite status, receipts, old facts()/validate(), old second command, strict-source/axioms/default correctness labels, predecessor setup, old helper imports and nested validators"
+  ],
+  "added": [
+    "One allowed target, all new source/type/product observations, 3 control bytes, 10 pins read from Git metadata without subprocesses, 2 historical binary identities checked afresh. Fixed 3730-name DFS with 14511 external facets/14511 sidecars/2073 traces; 6624 platform file identities freshly observed and compared between checkpoints. Original context otherwise unconfirmed.",
+    "15 target entries individually reported before spawn; one existing entry stops the gate. Setup is recorded separately and copied in full before and after if present. Trace after is copied verbatim.",
+    "Once-only B06 target child and safe custody. Natural rc0 + exact Built caption in current raw + fresh seven pairs and one nonsynthetic trace with exact slot mapping and checks of actual compiler invocation. A status without a Built witness is explicitly unconfirmed.",
+    "Independent source/package/closure, private-tree and resource observations; no gate payment to C2, C5, previously frozen seventeen gates, foreign bundles, private query or default build."
+  ],
+  "hash_reference_vectors": [
+    [
+      "",
+      "21c42906adea99f5"
+    ],
+    [
+      "00",
+      "0a3709df87e5625c"
+    ],
+    [
+      "616263",
+      "4ee8255398c6e574"
+    ],
+    [
+      "000102030405060708090a0b0c0d0e0f",
+      "53dbe9afa39431d9"
+    ],
+    [
+      "000102030405060708090a0b0c0d0e0f101112",
+      "a43f45885016a82c"
+    ]
+  ],
+  "authority": "No runs or physical phase recorded here. Draft status is rejected by the controller.",
+  "previous_draft": {
+    "controller": {
+      "bytes": 35836,
+      "git": "e22789dcf77b0a98fda71fc10f8a208173caa0fb",
+      "sha256": "c8d952b780d7f52f3ef6956e790630cd58d3a3af48a16998b509fc7fa3ebd71e"
+    },
+    "spec": {
+      "bytes": 3442,
+      "git": "5bee5b32bdae62d031649c9de8267c9da7ef25cc",
+      "sha256": "ccab393ba267bbfc262c117ad3a1e65afe59b1af8f2ae6f718afe23158885633"
+    },
+    "change_map": {
+      "bytes": 6273,
+      "git": "20afffbeaf0837aa5247f4ec15422d841ca09aa8",
+      "sha256": "05c3336bb3d9c0ff9a30c19f1990a913b13161ce0c183e254494926331278ebb"
+    }
+  },
+  "configuration_inventory": {
+    "bytes": 22695,
+    "git": "967a7d4638b8088e076a7e5d610cb57bff925111",
+    "sha256": "d146924f1cc625c043fc9fe940de1a794cf112a27d4c61211a2040d2067678f7"
+  },
+  "v2_adjustments": [
+    "Allow official Unicode success/info symbol ℹ; strict full module caption cannot match Building, Replayed, Reused, Fetched or Unpacked.",
+    "Resolve target source caption against frozen cwd; unique source hash 5a05c30a52617cba and toolchain caption/hash 407ce514b71d5a10. Compiler record includes -o/-i/-c/--setup/--json.",
+    "Lean/Setup and Lake/Build/Module demand exact order and nesting for legacy, modern direct, and modern full import artifacts; independent count observation.",
+    "Read 30 selected package sources on both original/private sides, independently bind 8 historical derived configurations and parse their 4 input traces. Changed post-run configuration artifacts remain visible with independent difference records; separate review before acceptance.",
+    "Effective child environment retains HOME when provided. Bind absent absolute LAKE_CONFIG, LAKE_CACHE_DIR empty, LAKE_NO_CACHE true, LAKE_ARTIFACT_CACHE false; materialization or downloads are not requested by this controller.",
+    "Observe SpectralRatio.ltar/.ltar.hash/.trace.nobuild/.bc/.bc.hash separately; if any pre-exists, record/no spawn. Explicit unsafe-object exit.",
+    "Separate explicit storage and inode screen derived from reference 560499B/15 outputs, all 3729 dependency names/paths for the largest planned setup layout, and actual missing parents; not a computational peak guarantee."
+  ],
+  "review_basis": {
+    "before_config_origins": [
+      {
+        "origin": "notes/reuse/c5-first-target-observations.json",
+        "identity": {
+          "bytes": 3948,
+          "git": "d4d36a290bc4718a2f038911abae093eb757b283",
+          "sha256": "ca501f697583e8d8b65d4b2ccc69f1bd7069d41defa195e70f92c12b455fed89"
+        }
+      },
+      {
+        "origin": "logs/tb10-c5-02/receipt.json",
+        "identity": {
+          "bytes": 211004,
+          "git": "7c07ff6ce137b7174d4dc2859f36df26bf0919c2",
+          "sha256": "e24ceb0491c00ecb5af12a16deb474c61acba55587f138c20bbaef8e9d867c1c"
+        },
+        "applicable_fields": [
+          "facts_before.regenerable.observed",
+          "facts_after.regenerable.observed"
+        ]
+      }
+    ],
+    "direct_upstream_config_bytes": 25849,
+    "source_ledger": "b06-config-inputs-v2.json"
+  }
+}

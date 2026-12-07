@@ -1,0 +1,91 @@
+{
+  "schema": "TB10-B06-single-gate-root-source-review/v3",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "source_observation_base": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+  "sole_proposed_command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch06.SpectralRatio"
+  ],
+  "exact_v3_files": [
+    {
+      "path": "b06-single-gate-v3.py.txt",
+      "bytes": 47342,
+      "git_blob": "9be5a2317a2159c429270ba344e1ea1b2e7c90dc",
+      "sha256": "965a9fbf9a1ef16457dba4ae2111150721c868d872f1fada2e9c942c234d4de5"
+    },
+    {
+      "path": "b06-single-gate-spec-v3.json",
+      "bytes": 5437,
+      "git_blob": "6632051c73503f4e517b0b69c34543fe67962b6d",
+      "sha256": "ad71be18fc2fbdd2aac4487b064f6baf37b0c6e20fe54fec1f9d51d35ee2fc1f"
+    },
+    {
+      "path": "b06-gate-change-map-v3.json",
+      "bytes": 11806,
+      "git_blob": "589ae7e560637ba9f2c2eac15a3f4498bb179821",
+      "sha256": "b17075d71ebdbed0e07c43eb9db072a60dd2dcc46b9b41787ec69d3b714cfd66"
+    },
+    {
+      "path": "b06-config-inputs-v3.json",
+      "bytes": 25151,
+      "git_blob": "35d42b12c8606265b7ced96f0748d1ec4d7bc497",
+      "sha256": "fd6509adbb8c5d719674b5276db08752355bc6c590c63827ae25dd46ea1496db"
+    },
+    {
+      "path": "controller-independent-review-03.md",
+      "bytes": 2522,
+      "git_blob": "aff0d0f4ff37c3209f6f463c60d5648d90c56b22",
+      "sha256": "0bb0cfedb23abe16ad243d6e44e472442260e547734b66065b60a4eec239180e"
+    }
+  ],
+  "retained_history": "v1 and v2 originals and their independent reviews remain byte-for-byte. v3 is the reviewed draft, not an executed or authorized successor.",
+  "original_supervision_core": "The checked once-only original inode locks, subreaper/ECHILD protocol, WNOWAIT leader anchor, owned descendants, bounded active cleanup and passive retained-lock emergency barrier remain. No process/lock action was performed by these source reviews.",
+  "first_leaf_scope": "3730 source closure, including 1 project source, 1656 platform and 2073 external package modules. No missing C2, N01, B07, N02 or extra 209-module source staging is needed for this first target. Held foreign B06 target outputs remain held.",
+  "fresh_target_gate": "All 15 target artifacts absent before launch; setup observed and backed up separately; five extra target/cache guards reject pre-existing artifacts. A natural rc0 plus actual Built, current source/toolchain trace, real Lean command and setup, seven real payload hashes, sidecars and trace declarations are all required.",
+  "direct_import_gate": "Six direct Mathlib imports must use modern ordered artifact layout. Actual setup need not enumerate the entire 3730 source closure. Fixed native setup permits no plugins, dynlibs or options.",
+  "compiled_configuration": "Each pair in slots 0/1/2/6 may be fully absent and generated from fixed sources, or fully present with known historical identity and exact trace semantics. Partial/unknown/unsafe pre-existence aborts before spawn. Newly generated pairs require nonempty observed olean and exact canonical six-field trace; existing pairs must remain unchanged. The old C5 attempt is not a prerequisite.",
+  "fixed_source_review": {
+    "official_count": 31,
+    "official_bytes": 866008,
+    "configuration_count": 31,
+    "configuration_bytes": 29630,
+    "additional_root_lakefile_bytes": 360,
+    "historical_identity_rows_checked": 16,
+    "trace_contents_verified": 4,
+    "trace_bytes": 849
+  },
+  "hash_review": "Pure isolated AST extraction and seven Python vectors only; the same 616-byte Lake hash function is unchanged v1/v2/v3. Root independently recomputed source, toolchain and four config hashes from fixed texts. This is not Lean execution or mathematical acceptance.",
+  "capacity": "The 15 historical B06 target sizes total 560499 bytes and match the held source/supplier inventory. Plans round filesystem blocks and include setup, missing directories, compiled configurations and logs. They are lower bounds/estimates, not a peak-memory or complete resource guarantee.",
+  "environment": "HOME is preserved. Explicit nonexisting LAKE_CONFIG, LAKE_NO_CACHE=true, empty LAKE_CACHE_DIR and LAKE_ARTIFACT_CACHE=false block artifact replay paths under the fixed package configuration. No new runtime or shared locks were created.",
+  "current_physical_observation": "2026-12-07T05:06:37.443235+00:00",
+  "actual_results": {
+    "native_started": false,
+    "actual_gated_children": 0,
+    "wrapper_invoked": false,
+    "controller_imported": false,
+    "Lean_or_Lake_version_probe": false,
+    "old_process_terminal": "UNKNOWN",
+    "old_lock_release": "UNKNOWN",
+    "target_build": null
+  },
+  "scope_limit": "B06 prerequisite success, if later obtained, would not pay C2/C3/C4/C5/A1, their exact type/axiom gates, default-root acceptance, or Theorem 1.",
+  "exact_Theorem1": "OPEN",
+  "subsequent_platform_index": {
+    "root_receipt": {
+      "bytes": 3187,
+      "git_blob": "962bad058081bdef565cc77e58ed028181dc2504",
+      "sha256": "84ad7cbceee1070688cd27e8b74905988d8936766863a477f1addd17c53e5203"
+    },
+    "exact_platform_names": {
+      "bytes": 44831,
+      "git_blob": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+      "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+    },
+    "source_rows": 1656,
+    "facet_rows": 6624,
+    "actual_payload_hashes": 0,
+    "actual_native_runs": 0,
+    "layout": "The five Lake sources are under src/lean/lake/Lake; other platform sources under src/lean. Index coverage does not pay source or artifact content identities, materialization paths or runtime generation."
+  }
+}

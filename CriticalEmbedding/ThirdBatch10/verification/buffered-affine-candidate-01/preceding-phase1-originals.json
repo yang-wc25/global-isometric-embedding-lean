@@ -1,0 +1,107 @@
+{
+  "schema": "TB10-C5-A1-preceding-real-publication-originals/v1",
+  "phase_one": {
+    "commit": "8b71041425718dd95b0fa25608e907258570cabb",
+    "root_POST": {
+      "bytes": 2066,
+      "git_blob": "8726650b73837f054ceb0c0137e8880a3439f955",
+      "sha256": "9965e86b3bfc1f78c351850f8d063a27eef63f929df6cb6be24db451980cc31f"
+    },
+    "independent_POST": {
+      "bytes": 2359,
+      "git_blob": "1bde9712a94a117da395b403b2f1404aa5548e06",
+      "sha256": "420b23fa1b2234c4410fdabb3556e16b12eb5c677fb667dbdd60774249012b34"
+    },
+    "root_received_full_independent_POST": "2026-12-07 05:03:01 UTC",
+    "proof_body_may_begin": true
+  },
+  "claim_issue_comment": 7472126042,
+  "claim_identity": {
+    "bytes": 5430,
+    "git_blob": "d2a7e5808c686c55dcb992b061f469513deb61f8",
+    "sha256": "80e1313d12ce2c582f9d1a2cab2bc5fe236094a727b0766ca80b1dd521b19ffa"
+  },
+  "publication_issue_comment": 7472366448,
+  "publication_identity": {
+    "bytes": 20485,
+    "git_blob": "cf68121689ce07e4551b25a1333c447d7834becd",
+    "sha256": "2eba5f10294e51fdfa17940f8f851672e369c9fb02e7dc7e1dddf74c7078e06a"
+  },
+  "comment_content_scope": "Comment identities are references; the eight complete original receipt texts below are retained byte-for-byte.",
+  "original_count": 8,
+  "original_bytes": 14401,
+  "originals": [
+    {
+      "label": "first root full PRE",
+      "text": "{\n  \"decision\": \"PASS_ACTUAL_PHASE_ONE_PRE\",\n  \"phase\": \"PRE\",\n  \"utc\": [\n    \"2026-12-07 04:57:48 UTC\",\n    \"2026-12-07 04:57:48 UTC\"\n  ],\n  \"candidate\": \"2cf132eaa180e8406404da8fca3789e135a28529\",\n  \"sole_parent\": \"2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2\",\n  \"root\": \"56a579063b0c32abbfe64e210e2a885435a0502d\",\n  \"CE\": \"89824ee3390972e638dc6da7b6a0dd0c145f9c32\",\n  \"owned\": \"85d6be7fbaa113ffcac6e553b4dae25178b245d1\",\n  \"observed_main\": \"f9ada1c55d5b6243dc766095c5af60c767a37535\",\n  \"method\": \"Fresh complete connector GETs of all eleven payloads, both parent text files, both commit objects and six tree resources plus main; independent V8 byte hashes and every returned tree object rederived.\",\n  \"payloads\": 11,\n  \"payload_bytes\": 116853,\n  \"manifest_identity\": {\n    \"bytes\": 3761,\n    \"git_blob\": \"7b2f445c678614564a6991fc23ae1231ece610c0\",\n    \"sha256\": \"8eb7442b9398f5af9dc53798314eb0a9e25b75a9cec1b7672078d4feb9c354c5\"\n  },\n  \"preservation\": {\n    \"old_leaves\": 268,\n    \"new_leaves\": 277,\n    \"old_unchanged\": 266,\n    \"added\": 9,\n    \"modified\": 2,\n    \"root_siblings\": 12,\n    \"CE_siblings\": 29,\n    \"owned_tree_objects\": [\n      17,\n      18\n    ],\n    \"README_prefix_bytes\": 33790,\n    \"README_append_bytes\": 1643,\n    \"graph_before_bytes\": 35305,\n    \"graph_insertion_bytes\": 3582,\n    \"graph_after_bytes\": 38887,\n    \"exact_graph_inverse\": true,\n    \"all_prior_graph_values_retained\": true\n  },\n  \"frozen_head_bytes\": 954,\n  \"plan_bytes\": 9039,\n  \"independent_note_bytes\": 2738,\n  \"claim_full_body_bytes\": 5430,\n  \"source_records\": 31,\n  \"source_total_bytes\": 812787,\n  \"new_external_source_GETs_during_this_readback\": 0,\n  \"source_check_scope\": \"Roster compared with root's prior complete fixed source GETs in this same phase; no renewed 31-source download is claimed.\",\n  \"new_proof_bodies\": 0,\n  \"new_canonical_Lean_files\": 0,\n  \"new_public_declarations\": 0,\n  \"new_native_commands\": 0,\n  \"new_axiom_outputs\": 0,\n  \"C5_accepted\": false,\n  \"Theorem1\": \"OPEN\",\n  \"independent_actual_POST\": \"AWAITED\",\n  \"proof_body_release\": \"NOT_YET_GRANTED\"\n}\n",
+      "identity": {
+        "bytes": 2064,
+        "git_blob": "93ccf6409eaf4e81b57e81a616a429558e9efc26",
+        "sha256": "dff7b4b36770f34b2bc931c487662891964ad00251c4b2a4a136712ed6ef15e7"
+      }
+    },
+    {
+      "label": "first independent full PRE",
+      "text": "# C5.A1 阶段一，固定提交发布前独立复核\n\n固定候选 2cf132eaa180e8406404da8fca3789e135a28529 的唯一父为 2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2。重新取得该候选 11 份完整 UTF-8 文件，共 116853 B。10 份非清单正文 113092 B 的字节、Git blob、SHA256 与清单逐项一致。清单本身 3761 B，Git 7b2f445c678614564a6991fc23ae1231ece610c0，SHA256 8eb7442b9398f5af9dc53798314eb0a9e25b75a9cec1b7672078d4feb9c354c5。954 B 无体头、9039 B 五项计划、2738 B 独审票分别与工作区原文逐字相同。\n\n我另行全文取了父提交两份被改文件、Issue #1 原登记 7472126042 和 SOURCES 的 31 个固定原件（812787 B）。31 件各自的字节、Git、SHA256 均吻合。登记正文 5430 B，与 claim.json 的 body 完全相等，Git d2a7e5808c686c55dcb992b061f469513deb61f8。README 的原 33790 B 全前缀保留，追加 1643 B。subgraph 增量为 3582 B，Git b771a68fbc5cff2f393e78615d3df16129e54d48；删去后逐字恢复原 35305 B，Git 8ed769ed548d3516f9f0121d6db35aa6694810f8。解析后亦仅在 additional_anonymous_consumers 末尾增加 TB10.N01.C5.A1，含 A1.1 至 A1.5，其他对象完全相同。\n\n根 56a579063b0c32abbfe64e210e2a885435a0502d、CriticalEmbedding 89824ee3390972e638dc6da7b6a0dd0c145f9c32、自有 85d6be7fbaa113ffcac6e553b4dae25178b245d1。依取得的 Git mode、名称与原始对象 SHA 重构父子 17+18 个自有树和 4 个 root/CE 树，39 个位置全部吻合。实际 compare 为 9 新、2 改、0 删；268→277 个自有叶，266 旧叶保全，含原 25 个名称带 manifest 的 JSON；根 12 旁支及 CE 29 旁支保全。该树无 BufferedAffineCheck.lean 或规范 BufferedSubmersion.lean。ownership 已注明原 TB08 固定参数与单位横参的一维方案，以及真实图、原抽样法、固定时间切片与统一余量的责任边界。\n\n本票只对应 2cf132e… 的实际完整 PRE。此候选尚未更新 main；未写证明体或运行 Lean，本轮无新增规范 Lean、公名、原生结果或公理输出。C5 仍是归档候选，精确主定理未完成。\n",
+      "identity": {
+        "bytes": 2107,
+        "git_blob": "f2a9819f33d1c87b8c06f71add82d58cb51d4e4b",
+        "sha256": "7ee6a9497922c874209566ed21484d23e8485db2611715d5459a88f3cb080588"
+      }
+    },
+    {
+      "label": "second root tree PRE",
+      "text": "{\n  \"decision\": \"PASS_REBASE_TREE_PRE\",\n  \"phase\": \"PRE_REBASE\",\n  \"utc\": \"2026-12-07 04:59:42 UTC\",\n  \"candidate\": \"7c684cd2289f6b42aecbc4045f7e74f123b8cd3e\",\n  \"sole_parent\": \"f9ada1c55d5b6243dc766095c5af60c767a37535\",\n  \"root\": \"db6e3f64c8a319722338c443e30dc946e6563a3c\",\n  \"CE\": \"1e0ce7739f9fb4aa227ab6deeafbc80bc38f8cfa\",\n  \"owned\": \"85d6be7fbaa113ffcac6e553b4dae25178b245d1\",\n  \"main_observed\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"method\": \"Fresh complete GET of both commits, four root/CE trees and current main. No new payload GET in this rebase check. Four tree hashes and all 12/29 unaffected siblings were checked.\",\n  \"new_payload_GETs\": 0,\n  \"payload_reused_from_full_PRE\": {\n    \"candidate\": \"2cf132eaa180e8406404da8fca3789e135a28529\",\n    \"root_full_PRE_identity\": {\n      \"bytes\": 2064,\n      \"git_blob\": \"93ccf6409eaf4e81b57e81a616a429558e9efc26\",\n      \"sha256\": \"dff7b4b36770f34b2bc931c487662891964ad00251c4b2a4a136712ed6ef15e7\"\n    },\n    \"payload_count\": 11,\n    \"payload_bytes\": 116853,\n    \"owned\": \"85d6be7fbaa113ffcac6e553b4dae25178b245d1\"\n  },\n  \"parent_change\": {\n    \"from\": \"2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2\",\n    \"to\": \"f9ada1c55d5b6243dc766095c5af60c767a37535\",\n    \"complete_compare_files\": 22,\n    \"scope\": \"CriticalEmbedding/ThirdBatch09/\",\n    \"owned_before_unchanged\": \"7bbc6265fa3d39e8f74d5beeea2bf05d4d771554\"\n  },\n  \"new_native_commands\": 0,\n  \"new_proof_bodies\": 0,\n  \"proof_body_release\": \"NOT_YET_GRANTED\",\n  \"first_candidate_was_not_published\": true,\n  \"actual_ref_updates_so_far\": 0\n}\n",
+      "identity": {
+        "bytes": 1548,
+        "git_blob": "c33bf8c70bf4eaa04c3da22344a403fed4eb6127",
+        "sha256": "eb3b71319216b1bd6040de6fda3a9b24c908fdd5ff47b9f956f2d133d29d612e"
+      }
+    },
+    {
+      "label": "second independent tree PRE",
+      "text": "# C5.A1 second candidate, tree-only prepublication review\n\nCommit 7c684cd2289f6b42aecbc4045f7e74f123b8cd3e has sole parent f9ada1c55d5b6243dc766095c5af60c767a37535. I freshly read both commit records, the parent and candidate root/CriticalEmbedding tree objects, and both Git comparisons. Parent root 3a8708943eff5726b582b2583cf651a96c770f17 and CE 2ccbd4e062cb119c79e6fdd3518cd707e50e4b37 become root db6e3f64c8a319722338c443e30dc946e6563a3c and CE 1e0ce7739f9fb4aa227ab6deeafbc80bc38f8cfa. All four directly fetched tree hashes recompute. The 22 paths between the old parent and f9ada1c are all under ThirdBatch09. Its new tree b126cd404e56705d8bcde7a575aac054e5d464e3 is preserved. The 12 root and 29 CE siblings match the new parent. The candidate's own subtree is the same 85d6be7fbaa113ffcac6e553b4dae25178b245d1 as the first candidate; the comparison still has nine additions and two modifications, all ThirdBatch10.\n\nNew full payload GET count for this rebase is zero. The byte anchor is my preceding actual 11/11-file, 116853-byte review at 2cf132eaa180e8406404da8fca3789e135a28529, retained as 2107 bytes, Git f2a9819f33d1c87b8c06f71add82d58cb51d4e4b. This tree-level PRE supports the same candidate contents at the new parent; it is not a publication, a POST or a proof-body authorization.\n",
+      "identity": {
+        "bytes": 1301,
+        "git_blob": "3125ca55870392c7a2dce10a4b7263d9f8833bbd",
+        "sha256": "9478643c478bf74fcf5058afce6ceebb68e3ccefd1d5f616943fb67d5f071237"
+      }
+    },
+    {
+      "label": "final root full PRE",
+      "text": "{\n  \"decision\": \"PASS_ACTUAL_PHASE_ONE_PRE_FINAL\",\n  \"phase\": \"PRE_FINAL\",\n  \"utc\": [\n    \"2026-12-07 05:00:37 UTC\",\n    \"2026-12-07 05:00:37 UTC\"\n  ],\n  \"candidate\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"sole_parent\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"root\": \"d683499becf84284e19b3c394b5118e5e5324a4f\",\n  \"CE\": \"442a0b6ac60166f24a01f72ade64f2ac43523f7a\",\n  \"owned\": \"85d6be7fbaa113ffcac6e553b4dae25178b245d1\",\n  \"observed_main\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"method\": \"Fresh complete connector GETs of all eleven payloads, both parent text files, both commit objects and six tree resources plus main; independent V8 byte hashes and every returned tree object rederived.\",\n  \"payloads\": 11,\n  \"payload_bytes\": 116853,\n  \"manifest_identity\": {\n    \"bytes\": 3761,\n    \"git_blob\": \"7b2f445c678614564a6991fc23ae1231ece610c0\",\n    \"sha256\": \"8eb7442b9398f5af9dc53798314eb0a9e25b75a9cec1b7672078d4feb9c354c5\"\n  },\n  \"preservation\": {\n    \"old_leaves\": 268,\n    \"new_leaves\": 277,\n    \"old_unchanged\": 266,\n    \"added\": 9,\n    \"modified\": 2,\n    \"root_siblings\": 12,\n    \"CE_siblings\": 29,\n    \"owned_tree_objects\": [\n      17,\n      18\n    ],\n    \"README_prefix_bytes\": 33790,\n    \"README_append_bytes\": 1643,\n    \"graph_before_bytes\": 35305,\n    \"graph_insertion_bytes\": 3582,\n    \"graph_after_bytes\": 38887,\n    \"exact_graph_inverse\": true,\n    \"all_prior_graph_values_retained\": true\n  },\n  \"frozen_head_bytes\": 954,\n  \"plan_bytes\": 9039,\n  \"independent_note_bytes\": 2738,\n  \"claim_full_body_bytes\": 5430,\n  \"source_records\": 31,\n  \"source_total_bytes\": 812787,\n  \"new_external_source_GETs_during_this_readback\": 0,\n  \"source_check_scope\": \"Roster compared with root's prior complete fixed source GETs in this same phase; no renewed 31-source download is claimed.\",\n  \"new_proof_bodies\": 0,\n  \"new_canonical_Lean_files\": 0,\n  \"new_public_declarations\": 0,\n  \"new_native_commands\": 0,\n  \"new_axiom_outputs\": 0,\n  \"C5_accepted\": false,\n  \"Theorem1\": \"OPEN\",\n  \"independent_actual_POST\": \"AWAITED\",\n  \"proof_body_release\": \"NOT_YET_GRANTED\"\n}\n",
+      "identity": {
+        "bytes": 2076,
+        "git_blob": "7952e97ccaa4790b7ebd38afd8c1e25300cf742f",
+        "sha256": "6e7a36a1482aeb683ea15cad6f9bf6099627a688875799480ea134ee7ed984d2"
+      }
+    },
+    {
+      "label": "final independent tree PRE",
+      "text": "C5.A1 第三固定候选树级 PRE。实际读取 8b71041425718dd95b0fa25608e907258570cabb 及其唯一父 a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1 的提交、四棵根/CE树及两段 compare，并重算四个树哈希。父树 b982b405f4da1642bdcad89a4afe91f7054fa9d4 / b0e9b461a3ea9f1217fa8b056532abfc6cf52355；候选树 d683499becf84284e19b3c394b5118e5e5324a4f / 442a0b6ac60166f24a01f72ade64f2ac43523f7a。f9ada1c→a2b7aa5 的16路径全在 ThirdBatch01，新TB01树 b7a8d217b377513a6ba010b0da0beb5311d3c54f 保留。根12、CE29旁支均与新父一致。自有树仍从 7bbc6265fa3d39e8f74d5beeea2bf05d4d771554 变为 85d6be7fbaa113ffcac6e553b4dae25178b245d1，比较9增2改。本次新增正文 GET=0，正文锚为首候选2cf132e的11/11、116853B实际全读票，Git f2a9819f33d1c87b8c06f71add82d58cb51d4e4b。仅树级 PRE；仍无 main 发布或证明体授权。\n",
+      "identity": {
+        "bytes": 880,
+        "git_blob": "d8f0521d0e66f5f4abf2dbcea5feeb38e062e542",
+        "sha256": "a243983d1807bbc1168400782c62cdb17ca0d7ffb47eeef1eb8d3fad2d92827c"
+      }
+    },
+    {
+      "label": "root actual POST",
+      "text": "{\n  \"decision\": \"PASS_ACTUAL_PHASE_ONE_POST\",\n  \"phase\": \"POST\",\n  \"utc\": [\n    \"2026-12-07 05:01:25 UTC\",\n    \"2026-12-07 05:01:26 UTC\"\n  ],\n  \"candidate\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"sole_parent\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"root\": \"d683499becf84284e19b3c394b5118e5e5324a4f\",\n  \"CE\": \"442a0b6ac60166f24a01f72ade64f2ac43523f7a\",\n  \"owned\": \"85d6be7fbaa113ffcac6e553b4dae25178b245d1\",\n  \"observed_main\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"method\": \"Fresh complete connector GETs of all eleven payloads, both parent text files, both commit objects and six tree resources plus main; independent V8 byte hashes and every returned tree object rederived.\",\n  \"payloads\": 11,\n  \"payload_bytes\": 116853,\n  \"manifest_identity\": {\n    \"bytes\": 3761,\n    \"git_blob\": \"7b2f445c678614564a6991fc23ae1231ece610c0\",\n    \"sha256\": \"8eb7442b9398f5af9dc53798314eb0a9e25b75a9cec1b7672078d4feb9c354c5\"\n  },\n  \"preservation\": {\n    \"old_leaves\": 268,\n    \"new_leaves\": 277,\n    \"old_unchanged\": 266,\n    \"added\": 9,\n    \"modified\": 2,\n    \"root_siblings\": 12,\n    \"CE_siblings\": 29,\n    \"owned_tree_objects\": [\n      17,\n      18\n    ],\n    \"README_prefix_bytes\": 33790,\n    \"README_append_bytes\": 1643,\n    \"graph_before_bytes\": 35305,\n    \"graph_insertion_bytes\": 3582,\n    \"graph_after_bytes\": 38887,\n    \"exact_graph_inverse\": true,\n    \"all_prior_graph_values_retained\": true\n  },\n  \"frozen_head_bytes\": 954,\n  \"plan_bytes\": 9039,\n  \"independent_note_bytes\": 2738,\n  \"claim_full_body_bytes\": 5430,\n  \"source_records\": 31,\n  \"source_total_bytes\": 812787,\n  \"new_external_source_GETs_during_this_readback\": 0,\n  \"source_check_scope\": \"Roster compared with root's prior complete fixed source GETs in this same phase; no renewed 31-source download is claimed.\",\n  \"new_proof_bodies\": 0,\n  \"new_canonical_Lean_files\": 0,\n  \"new_public_declarations\": 0,\n  \"new_native_commands\": 0,\n  \"new_axiom_outputs\": 0,\n  \"C5_accepted\": false,\n  \"Theorem1\": \"OPEN\",\n  \"independent_actual_POST\": \"AWAITED\",\n  \"proof_body_release\": \"NOT_YET_GRANTED\"\n}\n",
+      "identity": {
+        "bytes": 2066,
+        "git_blob": "8726650b73837f054ceb0c0137e8880a3439f955",
+        "sha256": "9965e86b3bfc1f78c351850f8d063a27eef63f929df6cb6be24db451980cc31f"
+      }
+    },
+    {
+      "label": "independent actual POST",
+      "text": "# C5.A1 已发布阶段一，独立完整回读\n\n主控报告 05:01:17 UTC 对 main 的非强推 CAS 成功后，我重新从固定 8b71041425718dd95b0fa25608e907258570cabb 读取全部 11 件正文，共 116853 B。未把前三份 PRE 计为本次读取。每件与其冻结全文逐字相同；10 项非清单正文共 113092 B，各自 Git blob、SHA256、字节数与本次返回的清单完全匹配。清单 3761 B，Git 7b2f445c678614564a6991fc23ae1231ece610c0，SHA256 8eb7442b9398f5af9dc53798314eb0a9e25b75a9cec1b7672078d4feb9c354c5。\n\n我另行重新读取唯一父 a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1 的两个完整旧文。新 README 保留 33790 B 原始前缀并追加 1643 B。新 subgraph.json 增加的是 3582 B 的单一对象；按原字删除精确恢复 35305 B 旧图（8ed769ed548d3516f9f0121d6db35aa6694810f8）。按 JSON 删除后也仅少 TB10.N01.C5.A1，含 A1.1 至 A1.5 五个子目标。无体头 954 B，Git 5194dbe56a76a92532e8837d742ef9f873aa105c；原计划 9039 B，独审票 2738 B，两者保持原字。还重新读取 Issue 登记 7472126042，全文 5430 B，Git d2a7e5808c686c55dcb992b061f469513deb61f8；与 claim.json 的正文相等且包含同一头。31 个外部来源在首轮 PRE 已实际完整读取 812787 B。本轮对这些来源新增 GET=0；其已发布列表及三项身份随本包重新逐字验证。\n\n本次重新读取父子提交、4 份直接根及 CriticalEmbedding 树、2 份完整未截断自有递归列表、父子 compare。我用 Git 对象编码重算所有自有父 17、子 18，加 4 个上层位置，合计 39 个树哈希。发布树依次为 d683499becf84284e19b3c394b5118e5e5324a4f、442a0b6ac60166f24a01f72ade64f2ac43523f7a、85d6be7fbaa113ffcac6e553b4dae25178b245d1。变动仅 9 新、2 改，268→277 叶，266 旧叶全同，其中包括 25 个旧 manifest 类 JSON；12 个根旁支及 29 个 CE 旁支保持。两早期候选 2cf132e 和 7c684cd 的审查票独立保留；协调者记录共 3 次建树、3 次建提交、仅 1 次真实 ref 更新。\n\n阶段一内容回读通过。发布树不含规范 BufferedAffineCheck.lean 或 BufferedSubmersion.lean、任何新证明正文或原生结果。C5 继续为归档候选，A1 的源级实施与编译各有后续门，真实抽样坐标及测度仍需其原负责人给出。精确 Theorem 1 未完成。\n",
+      "identity": {
+        "bytes": 2359,
+        "git_blob": "1bde9712a94a117da395b403b2f1404aa5548e06",
+        "sha256": "420b23fa1b2234c4410fdabb3556e16b12eb5c677fb667dbdd60774249012b34"
+      }
+    }
+  ]
+}

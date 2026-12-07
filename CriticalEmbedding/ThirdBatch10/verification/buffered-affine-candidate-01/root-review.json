@@ -1,0 +1,100 @@
+{
+  "schema": "TB10-C5-A1-root-source-review/v1",
+  "status": "CANDIDATE_SOURCE_REVIEWED_NATIVE_UNRUN",
+  "source_observation_base": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+  "phase_one_commit": "8b71041425718dd95b0fa25608e907258570cabb",
+  "phase_one_actual_CAS_UTC": "2026-12-07 05:01:17 UTC",
+  "full_independent_POST_received_UTC": "2026-12-07 05:03:01 UTC",
+  "proof_body_authorized_only_after_both_actual_POSTs": true,
+  "mechanical": {
+    "head": {
+      "bytes": 954,
+      "git_blob": "5194dbe56a76a92532e8837d742ef9f873aa105c",
+      "sha256": "e247972dcbe14400b22fc33bfe33a4b365f0978fc21d3572218c1cd66ae161eb"
+    },
+    "body_insertion": {
+      "bytes": 2540,
+      "git_blob": "e340c8101548635e26d58ad29ebbf6158a9d9190",
+      "sha256": "45aa591f7acea824bffa0aa2717fa5984d1330947b6fa9f23bfa5ebab5fc8719"
+    },
+    "source": {
+      "bytes": 3494,
+      "git_blob": "f489806c147db735cc3675f4e0b650a427e72e6c",
+      "sha256": "cb0d44aa89434185647e9310b7ad837ad0fc258362d7e0184c808fa012e66040"
+    },
+    "query": {
+      "bytes": 5815,
+      "git_blob": "67420157c3c34314328c6de458e56cc3f3a0876f",
+      "sha256": "0c0c2a4d1873ed392ffbaf4bd03c38fe5fb2d65a6543dfc5cb117d654d30c1c1"
+    },
+    "query_exact_body": true,
+    "head_exact": true
+  },
+  "same_type_checks": {
+    "two_independent_type_universes": true,
+    "explicit_application_arguments_and_instances": 23,
+    "complete_ascribed_type": true,
+    "private_replay_same_body": true
+  },
+  "source_review": {
+    "joint_Psi": "Only hp and hs0 plus the real continuous affine sum; Y carries no topology.",
+    "regularity": "O is the interior of the finite C1 locus. ContDiffAt.eventually at order 1 puts the entire closed-box image in O.",
+    "measurable_product": "The real right factor is second countable. P remains an arbitrary natural Borel normed space.",
+    "restriction": "ContinuousOn.domRestrict followed by Measurable.subtype_mk composes W -> O -> real; actual source API refines the phase-one subtype_map plan without changing its mathematical goal.",
+    "time_germs": "The full real curve at each fixed y is continuous. Both endpoints use ambient neighborhoods, not one-sided restrictions or AE derivative transfer.",
+    "derivative": "c>0 excludes the totalized zero derivative, giving genuine differentiability; outer derivative times a yields exactly a*c.",
+    "same_source": "The final C5 application receives the same mu, B, Icc, Phi, W and threshold a*c. Both outputs use the same sigma."
+  },
+  "imported_parent": {
+    "module": "CriticalEmbedding.ThirdBatch10.BufferedSubmersion",
+    "candidate_bytes": 1814,
+    "candidate_git_blob": "992068d1a593bb67c255d200415579bb4af42cbc",
+    "canonical_installed": false,
+    "native_accepted": false
+  },
+  "source_provenance": "The 31 fixed source identities and full phase-one source review are unchanged in verification/buffered-affine-phase1-01/SOURCES.json; no claim of a new native import is made.",
+  "actual_native": {
+    "target_build": null,
+    "strict_source": null,
+    "private_replay": null,
+    "printed_full_type": null,
+    "axiom_output": null,
+    "default_build": null
+  },
+  "remaining": [
+    "C5 itself must first be built and independently accepted.",
+    "A1 requires the target, exact-source, full same-body type/axiom and required default gates.",
+    "Physical chart, original draw, full-box guard, actual source domination and uniformity remain with their original owners."
+  ],
+  "accepted_own_public_theorems": 2,
+  "accepted_own_anonymous_consumers": 4,
+  "new_public_names": 0,
+  "new_native_results": 0,
+  "exact_Theorem1": "OPEN",
+  "fatal_manuscript_counterexample_validated": false,
+  "H31_handoff": {
+    "files": [
+      {
+        "path": "H31AffineSourceLawHandoff.md",
+        "bytes": 4559,
+        "git_blob": "5e070e27b8043fd4bb4a96552a4a5a0998e08c26",
+        "sha256": "56b10d624952b7c6192517d0935e1ab177d9de3a48e3771358d9e736ee5d9125"
+      },
+      {
+        "path": "H31UniformSamplingConstantsReview.md",
+        "bytes": 4636,
+        "git_blob": "036e0b055d7f380a3c0036a5f8f2a516392f9620",
+        "sha256": "82867a4ff99eb4bf296387904c373989401cff3496b8450dc3e7a0e690f42acf"
+      },
+      {
+        "path": "H31UniformSamplingIndependentReview.md",
+        "bytes": 3016,
+        "git_blob": "c129d5d12a7aa98469b5bede8fb34a40aeb70d38",
+        "sha256": "6e926c92ffe56daa677032122e4265d6add3441d7b040ea91f9aab36b7e2f9ce"
+      }
+    ],
+    "precise_use": "Endpoint gaps strictly greater than e and a uniform Lipschitz M on the same time segments give margins strictly greater than e/M. If only a local common time radius r0 is justified, take any 0<w<min(r0,e/M). Convert angular radius and Lipschitz constants using the actual uniform curve speed. The short-endpoint segments must lie in that domain.",
+    "density": "Q<=D*sigma, including D=0/infinity, and the same Q0/T/G composition require the stated same-source AE identities. Uniform finite event prices require a uniform product bound. Reconditioning on an h-dependent subset incurs its actual inverse mass.",
+    "unchanged_first_geometric_gap": "A fixed positive opening, the actual columns and a genuine neighborhood identity between the H31 scalar and the original sampling-chart scalar; no new physical producer is claimed."
+  }
+}

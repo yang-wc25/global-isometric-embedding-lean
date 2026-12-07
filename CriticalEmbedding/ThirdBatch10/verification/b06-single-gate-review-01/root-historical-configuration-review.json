@@ -1,0 +1,319 @@
+{
+  "historical_rows": [
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/0/lakefile.olean",
+      "identity": {
+        "bytes": 120168,
+        "git": "0906a2f3aed0afc1b719bc376b6f7b124d2a5bcd",
+        "sha256": "ec34fe0e51d09a50784d31a141a568206988d68c6c314d8f3c17405ff5df82e8"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/0/lakefile.olean",
+      "identity": {
+        "bytes": 120168,
+        "git": "0906a2f3aed0afc1b719bc376b6f7b124d2a5bcd",
+        "sha256": "ec34fe0e51d09a50784d31a141a568206988d68c6c314d8f3c17405ff5df82e8"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/0/lakefile.olean.trace",
+      "identity": {
+        "bytes": 184,
+        "git": "2cabbdb11053b96e396a4700a7fd51dbf82f962a",
+        "sha256": "2710de4256fdcaff59334de5a354d40983efed36d9064c647e41f5488bef9ceb"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/0/lakefile.olean.trace",
+      "identity": {
+        "bytes": 184,
+        "git": "2cabbdb11053b96e396a4700a7fd51dbf82f962a",
+        "sha256": "2710de4256fdcaff59334de5a354d40983efed36d9064c647e41f5488bef9ceb"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/1/lakefile.olean",
+      "identity": {
+        "bytes": 478696,
+        "git": "082c0496010fef4d40ac31652c62527db8dce90c",
+        "sha256": "38da6c16cf12616f00974fe2ad6a267ae80e6f7ccf6cd4bd4502ec417eadc884"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/1/lakefile.olean",
+      "identity": {
+        "bytes": 478696,
+        "git": "082c0496010fef4d40ac31652c62527db8dce90c",
+        "sha256": "38da6c16cf12616f00974fe2ad6a267ae80e6f7ccf6cd4bd4502ec417eadc884"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/1/lakefile.olean.trace",
+      "identity": {
+        "bytes": 188,
+        "git": "de30f16251de88c647a46aed8a79b83d4d024d5e",
+        "sha256": "1dfded87041326ef0d37678173ce43649244817441ad62f045f3724094660546"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/1/lakefile.olean.trace",
+      "identity": {
+        "bytes": 188,
+        "git": "de30f16251de88c647a46aed8a79b83d4d024d5e",
+        "sha256": "1dfded87041326ef0d37678173ce43649244817441ad62f045f3724094660546"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/2/lakefile.olean",
+      "identity": {
+        "bytes": 727752,
+        "git": "d0b6836c87e173dbe61b264d5a9508ab40f4eaae",
+        "sha256": "923bf73b6d510ea435ca7f4b26851da26e8f2139fde5c06438485c9db0ef17cb"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/2/lakefile.olean",
+      "identity": {
+        "bytes": 727752,
+        "git": "d0b6836c87e173dbe61b264d5a9508ab40f4eaae",
+        "sha256": "923bf73b6d510ea435ca7f4b26851da26e8f2139fde5c06438485c9db0ef17cb"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/2/lakefile.olean.trace",
+      "identity": {
+        "bytes": 180,
+        "git": "c4a42f204caca03937370d3d9c706f187f451b41",
+        "sha256": "ce2aa173aca6ed30fca553472413c12387a13672e417fadf7a8f43b2632410bf"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/2/lakefile.olean.trace",
+      "identity": {
+        "bytes": 180,
+        "git": "c4a42f204caca03937370d3d9c706f187f451b41",
+        "sha256": "ce2aa173aca6ed30fca553472413c12387a13672e417fadf7a8f43b2632410bf"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/6/lakefile.olean",
+      "identity": {
+        "bytes": 763400,
+        "git": "ef8818e3c8e2e33330cac92ebf4de747b5884e87",
+        "sha256": "2672c5266e6c7c6766e75cce0a4158d19a5150de2a292ca52b18af12d06f9b51"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/6/lakefile.olean",
+      "identity": {
+        "bytes": 763400,
+        "git": "ef8818e3c8e2e33330cac92ebf4de747b5884e87",
+        "sha256": "2672c5266e6c7c6766e75cce0a4158d19a5150de2a292ca52b18af12d06f9b51"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_before",
+      "path": ".lake/config/6/lakefile.olean.trace",
+      "identity": {
+        "bytes": 297,
+        "git": "5271280f2bc1b090db40ab798832f45bb37a0287",
+        "sha256": "412beb5c6adeea95e773ad1c27ef904144a3bd32c162465f135174b55b126849"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    },
+    {
+      "phase": "facts_after",
+      "path": ".lake/config/6/lakefile.olean.trace",
+      "identity": {
+        "bytes": 297,
+        "git": "5271280f2bc1b090db40ab798832f45bb37a0287",
+        "sha256": "412beb5c6adeea95e773ad1c27ef904144a3bd32c162465f135174b55b126849"
+      },
+      "kind": "regular",
+      "nlink": 1,
+      "private_direct": true
+    }
+  ],
+  "trace_rows": [
+    {
+      "slot": "0",
+      "source": "root",
+      "trace_identity": {
+        "bytes": 184,
+        "git_blob": "2cabbdb11053b96e396a4700a7fd51dbf82f962a",
+        "sha256": "2710de4256fdcaff59334de5a354d40983efed36d9064c647e41f5488bef9ceb"
+      },
+      "source_identity": {
+        "bytes": 360,
+        "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "lake_source_hash": "5ad43cdabefba8e4",
+      "fields": {
+        "platform": "x86_64-unknown-linux-gnu",
+        "options": {},
+        "name": "[anonymous]",
+        "leanHash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "idx": 0,
+        "configHash": "5ad43cdabefba8e4"
+      }
+    },
+    {
+      "slot": "1",
+      "source": "globalEmbedding",
+      "trace_identity": {
+        "bytes": 188,
+        "git_blob": "de30f16251de88c647a46aed8a79b83d4d024d5e",
+        "sha256": "1dfded87041326ef0d37678173ce43649244817441ad62f045f3724094660546"
+      },
+      "source_identity": {
+        "bytes": 2910,
+        "git_blob": "13f8d8089b864257387440640f91afa503cb941b",
+        "sha256": "646e6b8222b9dbb96df7783a78d4db5054e44552ed27314872605302d28455bd"
+      },
+      "lake_source_hash": "c7fbf9f55e47d379",
+      "fields": {
+        "platform": "x86_64-unknown-linux-gnu",
+        "options": {},
+        "name": "globalEmbedding",
+        "leanHash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "idx": 1,
+        "configHash": "c7fbf9f55e47d379"
+      }
+    },
+    {
+      "slot": "2",
+      "source": "mathlib",
+      "trace_identity": {
+        "bytes": 180,
+        "git_blob": "c4a42f204caca03937370d3d9c706f187f451b41",
+        "sha256": "ce2aa173aca6ed30fca553472413c12387a13672e417fadf7a8f43b2632410bf"
+      },
+      "source_identity": {
+        "bytes": 8589,
+        "git_blob": "cacb203e8896829b8fe31702e2e23db0cd6e0a28",
+        "sha256": "6083173bc380adea0cfd26f9a7813637ae0fd2c38c6a0d4536626e82a9538ef6"
+      },
+      "lake_source_hash": "0fc9f7ba58e2d0a1",
+      "fields": {
+        "platform": "x86_64-unknown-linux-gnu",
+        "options": {},
+        "name": "mathlib",
+        "leanHash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "idx": 2,
+        "configHash": "0fc9f7ba58e2d0a1"
+      }
+    },
+    {
+      "slot": "6",
+      "source": "proofwidgets",
+      "trace_identity": {
+        "bytes": 297,
+        "git_blob": "5271280f2bc1b090db40ab798832f45bb37a0287",
+        "sha256": "412beb5c6adeea95e773ad1c27ef904144a3bd32c162465f135174b55b126849"
+      },
+      "source_identity": {
+        "bytes": 3486,
+        "git_blob": "bf4cc987afca64eeb8957597421b4d133dc4d809",
+        "sha256": "0a319fffbf511dab4c3307dc105f8e8fdb4f6160020995cef5f442061cc0abca"
+      },
+      "lake_source_hash": "a4f8a6ba6807ecfe",
+      "fields": {
+        "platform": "x86_64-unknown-linux-gnu",
+        "options": {
+          "errorOnBuild": "ProofWidgets failed to reuse pre-built JS code. Please report this issue on the Lean Zulip."
+        },
+        "name": "proofwidgets",
+        "leanHash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "idx": 6,
+        "configHash": "a4f8a6ba6807ecfe"
+      }
+    }
+  ],
+  "trace_bytes": 849,
+  "capacity_matches": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-six-project-prestage-namespace.json/immutable_additional_records//dev/shm/tb10-transports-e114f55accdf/reuse/legacy17-project-module-inputs.json",
+      "value": {
+        "bytes": 94028,
+        "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+        "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/tb10-legacy17-n02-cache-01-spec.json/provenance_only/physical_supplier_inventory",
+      "value": {
+        "bytes": 94028,
+        "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+        "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+      }
+    }
+  ],
+  "capacity_self_sum": 560499,
+  "capacity_all15_match_published_inventory": true,
+  "capacity_inventory_identity": {
+    "bytes": 94028,
+    "git_blob": "70c973a852cbcb859346e8d5348134933bfa87ea",
+    "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+  },
+  "capacity_donor_held": true
+}

@@ -1,0 +1,111 @@
+{
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "tag": "tb10-b06-spectral-ratio-01",
+  "scope": "One B06 single-leaf source build. No C5 predecessor, C2 result, V1 gate or default gate.",
+  "runner": {
+    "bytes": 43839,
+    "git": "20f760b4098c038cb1def656f5a84cf142473204",
+    "sha256": "e6f808460de8509ca14d97720e740795f67d741c3739781f22b21089d5dc6b5c"
+  },
+  "commands": [
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch06.SpectralRatio"
+    ]
+  ],
+  "cwd": "/dev/shm/tb10-recovered-03-e114f55accdf/repo",
+  "output_directory": "/workspace/scratch/e114f55accdf/logs/tb10-b06-spectral-ratio-01",
+  "source": {
+    "bytes": 6197,
+    "git": "3b50d716d522684150ce03b75f94220609168e6b",
+    "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31"
+  },
+  "closure": {
+    "bytes": 10916355,
+    "git": "40629f1ce0ab33d2a3ada554ccddb355d948fdeb",
+    "sha256": "8973bac006f3e12ae19be4ed1dcccc3ee24341eeba8c6cad3bb1be9a1266fae9"
+  },
+  "closure_names_sha256": "55bd62b77a31fc70bccef21e1ca80f283e9eca7868b6f08331d4cea369c47911",
+  "controls": {
+    "lean-toolchain": {
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    }
+  },
+  "package_pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "binaries": {
+    "lean": {
+      "bytes": 9024,
+      "git": "e5c0a08275c58622ce07c9481a022b205363ae78",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "lake": {
+      "bytes": 13416,
+      "git": "949dd7614aa9ad4a91c86819b02d88ef32b95de9",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    }
+  },
+  "locks": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "dev": 65040,
+      "inode": 934756
+    },
+    {
+      "path": "/workspace/shared/lean435-build.lock",
+      "dev": 65040,
+      "inode": 934757
+    }
+  ],
+  "timeout_seconds": 300,
+  "cleanup_seconds": 15,
+  "observed_local_state": "Expected original workspace, private view, binaries and both original locks were absent at root's 04:31 UTC inspection of the replacement executor. Complete original-context preflight is mandatory before any launch.",
+  "historical_versions_are_not_current_probes": true,
+  "prelaunch_precondition": "Root and audit review of exact artifacts followed by an explicit root-bound successor spec. Old native attempts are historical and independent.",
+  "configuration_inventory": {
+    "bytes": 22695,
+    "git": "967a7d4638b8088e076a7e5d610cb57bff925111",
+    "sha256": "d146924f1cc625c043fc9fe940de1a794cf112a27d4c61211a2040d2067678f7"
+  },
+  "environment": {
+    "preserve_when_present": [
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "TZ"
+    ],
+    "LAKE_NO_CACHE": "true",
+    "LAKE_CACHE_DIR": "",
+    "LAKE_ARTIFACT_CACHE": "false",
+    "LAKE_CONFIG": "/workspace/scratch/e114f55accdf/logs/tb10-b06-spectral-ratio-01/absent-lake-config.toml",
+    "LEAN_NUM_THREADS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "PATH": "bound runtime bin, path separator, os.defpath"
+  },
+  "private_admission": "Actual 15 recorded sizes sum to 560499B. Round each to statvfs.f_frsize, add setup planning for all rows at widest modeled layout and all missing parent dirs. 16 fresh file inodes including a possible replacement setup, plus missing dirs. Separate 8 MiB persistent log floor plus both setup backup budgets and at least 8 log inodes. No claim about peak memory/disk."
+}

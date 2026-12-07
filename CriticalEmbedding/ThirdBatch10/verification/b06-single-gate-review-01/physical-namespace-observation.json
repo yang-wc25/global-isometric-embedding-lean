@@ -1,0 +1,55 @@
+{
+  "schema": "TB10-current-visible-namespace-observation/v1",
+  "actual_tool_chunk": "c68aa0",
+  "actual_exit_code": 0,
+  "command_scope": "Python isolated read-only lstat of the seven exact historical anchors, workdir /, bash login=false.",
+  "observation": {
+    "utc": "2026-12-07T05:06:37.443235+00:00",
+    "readonly_lstat": [
+      {
+        "path": "/workspace/scratch/e114f55accdf",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/e114f55accdf'"
+      },
+      {
+        "path": "/workspace/scratch/e114f55accdf/repo",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/e114f55accdf/repo'"
+      },
+      {
+        "path": "/dev/shm/tb10-recovered-03-e114f55accdf",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/dev/shm/tb10-recovered-03-e114f55accdf'"
+      },
+      {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/shared/critical-lean-build.lock'"
+      },
+      {
+        "path": "/workspace/shared/lean435-build.lock",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/shared/lean435-build.lock'"
+      },
+      {
+        "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean'"
+      },
+      {
+        "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+        "exists": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake'"
+      }
+    ]
+  },
+  "interpretation": "All seven names were ENOENT in the currently visible namespace. This is not evidence that old processes terminated or that the original inode-bound locks were released. No original lock was opened, replaced, recreated or removed. No Lean, Lake or controller was invoked.",
+  "source_review_directory": "/workspace/scratch/tb10-source-review-e114f55accdf-0432"
+}

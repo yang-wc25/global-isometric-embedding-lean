@@ -1,0 +1,50 @@
+"""Replay the pure B06 hash check. Pass the v2 controller text and the pinned source (or -)."""
+import ast
+import hashlib
+from pathlib import Path
+import sys
+
+
+def identity(data):
+    return (
+        len(data),
+        hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest(),
+        hashlib.sha256(data).hexdigest(),
+    )
+
+
+runner = Path(sys.argv[1]).read_bytes()
+spectral = sys.stdin.buffer.read() if sys.argv[2] == "-" else Path(sys.argv[2]).read_bytes()
+expected_runner = (43839, "20f760b4098c038cb1def656f5a84cf142473204",
+                   "e6f808460de8509ca14d97720e740795f67d741c3739781f22b21089d5dc6b5c")
+expected_spectral = (6197, "3b50d716d522684150ce03b75f94220609168e6b",
+                     "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31")
+assert identity(runner) == expected_runner and identity(spectral) == expected_spectral
+parsed = ast.parse(runner)
+node, = [n for n in parsed.body if isinstance(n, ast.FunctionDef) and n.name == "lake_hash"]
+assert (node.lineno, node.end_lineno) == (522, 541)
+piece = b"".join(runner.splitlines(keepends=True)[node.lineno - 1:node.end_lineno])
+assert identity(piece) == (616, "41fb0d816b33fb1324309991dd311300e60a4c6d",
+                           "4fc81f2de84d2b4b887b1409c46aff69a375c50c27b5b10444283f73084aaba8")
+assert not node.decorator_list and not node.args.defaults and node.returns is None
+names = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+assert names == {"len", "int", "range", "data", "h", "m", "mask", "k", "i", "end"}
+assert {n.attr for n in ast.walk(node) if isinstance(n, ast.Attribute)} == {"from_bytes"}
+namespace = {"__builtins__": {"len": len, "int": int, "range": range}}
+exec(compile(ast.Module(body=[node], type_ignores=[]), "isolated_lake_hash", "exec"), namespace)
+vectors = [
+    ("empty", b"", "21c42906adea99f5"),
+    ("single-00", bytes([0]), "0a3709df87e5625c"),
+    ("abc", b"abc", "4ee8255398c6e574"),
+    ("00-through-0f", bytes(range(16)), "53dbe9afa39431d9"),
+    ("00-through-12", bytes(range(19)), "a43f45885016a82c"),
+    ("SpectralRatio-source", spectral.replace(b"\r\n", b"\n"), "5a05c30a52617cba"),
+    ("toolchain-commit", b"eb6cafb7290e8bd5f2937522d8d804f58f02bafc", "407ce514b71d5a10"),
+]
+print("controller", *identity(runner))
+print("function-lines-522-541-with-LF", *identity(piece))
+print("pinned-B06", *identity(spectral))
+for name, data, expected in vectors:
+    actual = namespace["lake_hash"](data)
+    assert actual == expected, (name, actual, expected)
+    print(name, len(data), actual)

@@ -817,8 +817,8 @@
       "plan": "BUFFERED_AFFINE_PLAN.md",
       "plan_bytes": 9039,
       "plan_git_blob": "6d6c86495973277641154bee7e315e387586ef53",
-      "status": "phase_one_interface_and_microdag; implementation_not_started",
-      "implementation_gate": "Root and original independent reviewer must fully read back the actual main phase-one commit after successful CAS before any proof body is written.",
+      "status": "candidate_source_reviewed_native_unrun; zero_new_acceptance",
+      "implementation_gate": "Both actual phase-one main POSTs completed; full independent receipt received by root at 2026-12-07 05:03:01 UTC before the original proof agent began.",
       "direct_imports": [
         "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
       ],
@@ -886,7 +886,37 @@
         "same-body private replay with full two-type-universe statement and actual standard-axiom output",
         "the required default Lake gate"
       ],
-      "phase_one_evidence": "verification/buffered-affine-phase1-01/"
+      "phase_one_evidence": "verification/buffered-affine-phase1-01/",
+      "phase_one_frozen_status": "phase_one_interface_and_microdag; implementation_not_started",
+      "phase_one_published_commit": "8b71041425718dd95b0fa25608e907258570cabb",
+      "implementation_checkpoint": {
+        "directory": "verification/buffered-affine-candidate-01",
+        "source": "verification/buffered-affine-candidate-01/BufferedAffineCheck.lean.txt",
+        "source_identity": {
+          "bytes": 3494,
+          "git_blob": "f489806c147db735cc3675f4e0b650a427e72e6c",
+          "sha256": "cb0d44aa89434185647e9310b7ad837ad0fc258362d7e0184c808fa012e66040"
+        },
+        "query": "verification/buffered-affine-candidate-01/BufferedAffineNativeVerification.lean.txt",
+        "query_identity": {
+          "bytes": 5815,
+          "git_blob": "67420157c3c34314328c6de458e56cc3f3a0876f",
+          "sha256": "0c0c2a4d1873ed392ffbaf4bd03c38fe5fb2d65a6543dfc5cb117d654d30c1c1"
+        },
+        "frozen_header_recovered_by_removing_utf8_half_open_interval": [
+          917,
+          3457
+        ],
+        "body_identity": {
+          "bytes": 2540,
+          "git_blob": "e340c8101548635e26d58ad29ebbf6158a9d9190",
+          "sha256": "45aa591f7acea824bffa0aa2717fa5984d1330947b6fa9f23bfa5ebab5fc8719"
+        },
+        "actual_subtype_API": "Measurable.subtype_mk",
+        "canonical_lean_file_published": false,
+        "actual_axiom_output": null,
+        "new_native_results": 0
+      }
     }
   ],
   "additional_public_consumers": [
