@@ -1,3 +1,11 @@
+import CriticalEmbedding.Coefficients.NativeGaugedSchurSource
+import CriticalEmbedding.Coefficients.NativeSimultaneousSchurCover
+import CriticalEmbedding.Coefficients.NativeSignedGraphElection
+import CriticalEmbedding.Coefficients.NativeElectedMetricHistory
+import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
+import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
+import CriticalEmbedding.Coefficients.NativeElectedPencilLifts
+import CriticalEmbedding.Coefficients.NativeNormalCoefficientVariation
 import CriticalEmbedding.Coefficients.NativeMarkedSchurGraphElection
 import CriticalEmbedding.Coefficients.NativeMarkedSchurCharts
 import CriticalEmbedding.Coefficients.NativeMovingSchurReadings
@@ -989,6 +997,14 @@ donor prices use that same candidate. The actual critical graph has a
 surjective normal split, and a quantitative projection door compares
 later H2 responses to one smooth reference chosen earlier. These new
 source bridges await native validation. The preliminary radial bad
-sets have countable image covers; the registered 64-direction Schur
-escape remains a separate mathematical obligation.
+sets have countable image covers. On each original moving chart the
+64-direction Schur escape now has a source proof using the actual
+raw velocity, the actual register of rank at least p-1 and one absolute
+threshold. The simultaneous atlas election is being assembled.
+Actual metric histories keep the original mean field, all stage
+errors and the terminal map. The dimension equality transports that
+same history to the literal critical Euclidean space. The original
+transpose lift and its differentiated kernel identity retain their
+unique physical normal coefficients. These additions still require
+native verification before they can close the endpoint.
 -/

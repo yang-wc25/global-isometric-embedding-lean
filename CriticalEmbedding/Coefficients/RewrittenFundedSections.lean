@@ -192,6 +192,7 @@ theorem original_flag_read (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
     characterReadingMatrix,registerCoefficientMatrix,Fintype.sum_sum_type,channel,linePointKey,
     materialInputOrder,supplyRawOrder,baseNameInclusion,Function.Embedding.sumMap,Pi.single_apply]
 
+set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- The order of choices is explicit. Both countable libraries and the
 numerical generic section precede the material tuple, then the actual
@@ -219,6 +220,7 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
           ∃ ρ ∈ oldMenu, ∃ sf ∈ oldMenu, MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf ∧
             ∀ θ ∈ bankMenu, ∀ center : atlas.centers, ∀ x (hx : x ∈ (extChartAt I (center : M)).source),
               programRowTests (I := I) pos l r hl hr c name (num u) ρ θ raw x (materialChartBasis b hx) := by
+  run_tac Lean.logInfo "ae_funded_rewritten_sections start"
   obtain ⟨old,hold,hselect⟩ := exists_material_flag_program (L := OldLine n) (A := RetainedPlanePoint n) atlas b
   obtain ⟨bank,hbank,banklib⟩ := exists_bank_cutoff_library (I := I) (M := M)
   refine ⟨old,hold,bank,hbank,banklib,?_⟩
@@ -233,13 +235,14 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
   let Δ := extendedDegree (oldDegree n)
   let g (w : CharacterNumbers n U V (Bank n)) := physicalWeights (I₀ := I₀) w
   let ord := e.trans channel
-  have hΔ : Δ ≤ 6000000000*(Nat.sqrt n+1) := (retained_extendedDegree pos).trans (Nat.mul_le_mul_right _ (by norm_num))
+  have hΔ : Δ ≤ 6000000000*(Nat.sqrt n+1) := (retained_extendedDegree pos).trans (Nat.mul_le_mul_right _ (by decide))
   have joint := ae_joint_rewritten_sparse_sections 6000000000 hnL hnS Δ hΔ hsize idx ord u₀ v₀ v₀ atlas coords num f₀ hf b
     allNames act (fun _ => slotBase layout c g) (fun _ i => slotBase_smooth layout c g physicalWeights_smooth i) cut (by
       intro j i
       rcases i with t | z
       · exact j.1.1.property.2 _
       · exact (banklib.1 _ j.1.2.property _).1)
+  run_tac Lean.logInfo "ae_funded_rewritten_sections joint"
   filter_upwards [joint] with u hu
   intro hw
   let w := num u
@@ -247,8 +250,11 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
   let oL := fun i k => w (.inl (i,k))
   let oR := fun i k => w (.inr (.inl (i,k)))
   let key := (linePointKey (I₀ := I₀) pos).trans ord.symm.toEmbedding
+  have six : 6 ≤ 10000*(Δ+1) := (show 6 ≤ 10000 by decide).trans (by
+    simpa only [Nat.mul_one] using Nat.mul_le_mul_left 10000 (Nat.succ_le_succ (Nat.zero_le Δ)))
   have short := ae_registered_firsts_proportional hn atlas coords f₀ hf b oL oR reg (d := 10000*(Δ+1))
-    (by dsimp [Δ]; omega) hw allNames ord key
+    six hw allNames ord key
+  run_tac Lean.logInfo "ae_funded_rewritten_sections short"
   filter_upwards [hu hw,short] with t hrow hshort
   intro raw G
   have hraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
@@ -273,6 +279,7 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
     rw [ha]
     exact activeSupply_at ρ θ (fun a z => ((banklib.1 θ hθ a).2 ⟨z,rfl⟩).1) (center : M) x hx
   have h := hrow j center _ hy
+  run_tac Lean.logInfo "ae_funded_rewritten_sections atPattern"
   let atPattern (pattern : Supplies pos → Prop) :=
     let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ pattern raw
     let fields := characterPhysicalFields w (fun i => atoms (allNames i))
@@ -286,7 +293,9 @@ theorem ae_funded_rewritten_sections (pos : 0 < n) (hn : 12 ≤ n)
   have table := hid.trans (congrArg (fun A => Matrix.submatrix A id e) same)
   dsimp only at h
   rw [table] at h
-  exact reduced_sections (by omega) pos e l r hl hr en c hc name o (atPattern actual) h.1 h.2
+  run_tac Lean.logInfo "ae_funded_rewritten_sections reduced"
+  exact reduced_sections (n := n) (v := v) (q := q) (I₀ := I₀)
+    ((show 9 ≤ 12 by decide).trans hn) pos e l r hl hr en c hc name o (atPattern actual) h.1 h.2
 
 #print axioms ae_funded_rewritten_sections
 

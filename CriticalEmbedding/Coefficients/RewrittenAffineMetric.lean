@@ -312,6 +312,7 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- At every admitted material point the physical fields are the globally
 rewritten scalar fields from the elected perturbation. The metric leaves
@@ -351,6 +352,7 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
       let Y := (H₀*P).submatrix id f
       H₀*metric center (extChartAt I (center : M) x)*H₀.transpose ∉
         Submodule.span ℝ (Set.range (fun i : J₀ => actualRows Y B (j i))) := by
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan start"
   let layout := fun (k : K) s => namedLayout (count n) (colors n) (l k s) (r k s) (hl k s) (hr k s)
   let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
   let cutoff := fun k => slotCutoff (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) (ρ k) (θ k)
@@ -358,12 +360,14 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
   let base (k : K) := slotBase (E := E) (layout k) (c k) g₀ (weights k)
   have hbase (k : K) (s : Supplies pos) : ContDiff ℝ ∞ (fun z : ScalarJets (Original n I₀ V U) E => base k z s) :=
     (slotBase_smooth (layout k) (c k) g₀ physicalWeights_smooth s).comp (contDiff_const.prodMk contDiff_id)
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan base smoothness"
   have hcut (k : K) (s : Supplies pos) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (cutoff k s) := by
     rcases s with i | ⟨a,j⟩
     · exact hρ k i.val.1
     · exact hθ k a
   have hall := ae_rewrittenAffineMetric 6000000000 hn ha han (ord.trans channel) input weights atlas coords
     f₀ hf act base hbase cutoff hcut b names metric hgs hg hpos
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan raw exclusion"
   filter_upwards [hall] with t ht
   intro k center x hx hallowed H₀ hH name o enabled j hj
   let y := extChartAt I (center : M) x
@@ -376,6 +380,7 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
   have hP : Y = P.submatrix id ord :=
     physical_effective_table pos atlas coords f₀ hf (layout k) (c k) (weights k) (ρ k) (θ k) (hρ k) (hθ k)
       (act k) (center : M) t x hx b ord
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan physical table"
   have hY : (H₀*Y).submatrix id ord.symm = H₀*P := by
     rw [hP]
     have hh := (Matrix.submatrix_mul_equiv H₀ (P.submatrix id ord) id (Equiv.refl _) ord.symm).symm
@@ -384,7 +389,8 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
     congr 1
     ext i s
     simp
-  have h₀ : 9 ≤ n := by have := (le_max_left _ _).trans hn; omega
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan projected table"
+  have h₀ : 9 ≤ n := (show 9 ≤ 600 by decide).trans ((le_max_left _ _).trans hn)
   have hr := rewrittenFundedAffine_span h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k)
     name o (H₀*Y) (H₀*metric center y*H₀.transpose) (ht k center y hallowed H₀ hH) j hj
   let segment := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n)
@@ -394,6 +400,7 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
     H₀*metric center y*H₀.transpose ∉ Submodule.span ℝ
       (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
   have before : outside ((H₀*Y).submatrix id ord.symm) := hr
+  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan span transport"
   exact (congrArg outside hY).mp before
 
 end GlobalMaterial
