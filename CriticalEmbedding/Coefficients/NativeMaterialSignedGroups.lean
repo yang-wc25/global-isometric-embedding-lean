@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeCubicHighNode
+import CriticalEmbedding.Coefficients.NativeRegularSignedGroups
 
 /-! # The two signed group elections for the original material pencil
 
@@ -196,6 +196,52 @@ theorem MaterialKernelPatch.original_material_signed_indices
   · rw [signedInertiaIndex_neg_one_eq_sigNeg] at transfer
     exact (hk.trans hn).trans transfer
 
+/-- On the original compression, the elected directions belong to the
+parametrized sheet where the restricted and registered Schur maps are
+submersions. Both incidences use the same original raw rotation. -/
+theorem MaterialKernelPatch.original_material_regular_groups
+    (tail : 1000000000000≤n) (topology : signedHighNodeThreshold96≤n)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) {κ : ℝ} (geom : Runtime κ)
+    (signs : originalMaterialSigns D raw z m ρ θ d ds δ C code (lo := lo) (hi := hi) ε)
+    (q : Parameter) (s : Point P) (hq : (q,s.1)∈P.rawSource) (second : (P.rawRead (q,s.1)).2=s.2)
+    (onto : Surjective (MC radius B (materialRawDecode q) (Kmark s)))
+    (fiber : ∀ (T : Set (Fin 4 → RealChartSpace Dim₄))
+      (φ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (z : Fin 4 → RealChartSpace Dim₄),
+      IsOpen T → z∈T → ContDiffAt ℝ ∞ φ z → Injective (fderiv ℝ φ z) →
+        ∃ w∈T,∀ j : Fin (finrank ℝ Cov),(q,φ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm)
+    {a : ℕ} (fee : a+(pencilTestDim 96 n+1)≤n) :
+    let W := Forms b P s
+    let hs := P.within_support (materialRawDecode q,s.1) hq
+    let C₀ := P.cubicCompression b q s hs imm
+    (∀ j : Fin (finrank ℝ Cov),differentiableImageCover
+      (highRegisteredSchurFailure W C₀ (RegSpace P s) (originalMaterialPivot j) 96) a) →
+    ∃ hC : Surjective C₀,∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+      ∃ (A : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),finrank ℝ A=n/9 ∧
+      Nonempty (RegularSignedGroupFamily W C₀ hC τ sign A (RegSpace P s) (originalMaterialPivot j)
+        (P.cubicBeta s) (P.cubicMask s) n) := by
+  intro W hs C₀ high
+  obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
+  have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
+    (materialRawDecode q) s hs onto)
+  have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
+      (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
+    apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
+    intro U φ openU analytic immersed regular
+    have one (T : Set (Fin 4 → RealChartSpace Dim₄)) (ψ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (v : Fin 4 → RealChartSpace Dim₄)
+        (op : IsOpen T) (hv : v∈T) (smooth : ContDiffAt ℝ ∞ ψ v) (inj : Injective (fderiv ℝ ψ v)) :
+        ∃ w∈T,(q,ψ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm := by
+      obtain ⟨w,hw,all⟩ := fiber T ψ v op hv smooth inj
+      exact ⟨w,hw,all j⟩
+    exact P.original_intrinsic_cubic_bad_charts b g (by omega) imm geom q s hq second onto _ one U openU φ
+      analytic immersed (fun y hy => (regular y hy).1) (fun y hy => (regular y hy).2.1)
+      (fun y hy => (regular y hy).2.2)
+  have dimension : finrank ℝ (Fin (n-1) → ℝ)=n-1 := by simp
+  refine ⟨hC,?_⟩
+  intro τ ht sign choice
+  have definite := P.original_material_signed_indices b signs imm q s hq τ ht sign choice
+  exact original_regular_groups_of_two_incidence_covers W C₀ tail topology dimX dimW dimension square hC (RegSpace P s)
+    (P.cubicBeta s) (P.cubicMask s) symm double minrank τ sign definite high fee cubic
+
 /-- All actual signed group data at one elected compression. The only
 remaining exceptional-image input concerns the normalized high
 directions where the registered normal fails. The cubic image cover,
@@ -221,33 +267,19 @@ theorem MaterialKernelPatch.original_material_signed_groups
       signedCubicGroups W C₀ hC τ sign (univ∩(A:Set Cov)∩{x | (originalMaterialPivot j).read x=1})
         (P.cubicBeta s) (P.cubicMask s) n := by
   intro W hs C₀ high
-  obtain ⟨dimX,dimW,square,symm,_,double,minrank⟩ := P.original_direction_geometry b g (by omega) imm geom q s hq onto
-  have hC : Surjective C₀ := (P.normalCoord s imm).surjective.comp (P.formCompression_onto b
-    (materialRawDecode q) s hs onto)
-  have cubic (j : Fin (finrank ℝ Cov)) : differentiableImageCover
-      (regularCubicFailures W C₀ (RegSpace P s) (originalMaterialPivot j) 96 (P.cubicBeta s) (P.cubicMask s)) Dim₄ := by
-    apply ambient_regular_cubic_image_cover W C₀ (RegSpace P s) _ 96 _ _ (square.trans dimX.symm) (by omega)
-    intro U φ openU analytic immersed regular
-    have one (T : Set (Fin 4 → RealChartSpace Dim₄)) (ψ : (Fin 4 → RealChartSpace Dim₄) → Dirs) (v : Fin 4 → RealChartSpace Dim₄)
-        (op : IsOpen T) (hv : v∈T) (smooth : ContDiffAt ℝ ∞ ψ v) (inj : Injective (fderiv ℝ ψ v)) :
-        ∃ w∈T,(q,ψ w)∉P.ambientFailures b (fun _ => originalMaterialPivot j) univ imm := by
-      obtain ⟨w,hw,all⟩ := fiber T ψ v op hv smooth inj
-      exact ⟨w,hw,all j⟩
-    exact P.original_intrinsic_cubic_bad_charts b g (by omega) imm geom q s hq second onto _ one U openU φ
-      analytic immersed (fun y hy => (regular y hy).1) (fun y hy => (regular y hy).2.1)
-      (fun y hy => (regular y hy).2.2)
-  have dimension : finrank ℝ (Fin (n-1) → ℝ)=n-1 := by simp
+  obtain ⟨hC,elect⟩ := P.original_material_regular_groups b g tail topology imm geom signs q s hq second onto
+    fiber fee high
   refine ⟨hC,?_⟩
   intro τ ht sign choice
-  have definite := P.original_material_signed_indices b signs imm q s hq τ ht sign choice
-  exact original_groups_of_two_incidence_covers W C₀ tail topology dimX dimW dimension square hC (RegSpace P s)
-    (P.cubicBeta s) (P.cubicMask s) symm double minrank τ sign definite high fee cubic
+  obtain ⟨A,i,d,⟨marks⟩⟩ := elect τ ht sign choice
+  exact ⟨A,i,d,marks.to_signed⟩
 
 end Patch
 
 #print axioms signed_index_of_reindex
 #print axioms original_material_signature_window
 #print axioms MaterialKernelPatch.original_material_signed_indices
+#print axioms MaterialKernelPatch.original_material_regular_groups
 #print axioms MaterialKernelPatch.original_material_signed_groups
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

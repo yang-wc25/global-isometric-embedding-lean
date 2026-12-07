@@ -223,6 +223,27 @@ def rewrittenSpanAvoidance
     (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ) {J₀ : Type*} (j : J₀ ↪ Fin q) : Prop :=
   g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => rewrittenRegisteredActualRows e layout en c name o P (j i)))
 
+/-- Physical vertex order after projection, with no registered-coordinate
+matrix or jet expression in the head. -/
+private def physicalSpanOutside (layout : Fin 2 → Layout (Fin (m+12)) Q T)
+    (en : Fin 2 → Prop) (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (N : Matrix (Fin a) (FundingVertex L A (I₀ ⊕ Edge inc) Q T m) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) {J₀ : Type*} (j : J₀ ↪ Fin q) : Prop :=
+  let segment := vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o
+  let rows := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+  g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
+
+private theorem transport_registered_span
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (C₁ : Matrix (Fin a) (Fin v) ℝ) (N : Matrix (Fin a) (FundingVertex L A (I₀ ⊕ Edge inc) Q T m) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) {J₀ : Type*} (j : J₀ ↪ Fin q)
+    (relabel : C₁.submatrix id e.symm=N) (h : rewrittenSpanAvoidance e layout en c name o C₁ g j) :
+    physicalSpanOutside layout en c name o N g j := by
+  subst N
+  exact h
+
 private theorem registered_span_of_short {J₀ : Type*} [Fintype J₀]
     (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
     (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
@@ -301,7 +322,34 @@ theorem rewrittenFundedAffine_span (hn : 9 ≤ n) (pos : 0 < n)
     enabled c name o P g j hsize (rewrittenFundedAffine_short (I₀ := I₀) (n := n) (a := a) (v := v) (q := q)
       hn pos e l r hl hr enabled c hc name o P g he)
 
+private theorem physical_span_of_sparse
+    (hn : 9 ≤ n) (pos : 0 < n) (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j,c j≠0)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n))
+    (C₁ : Matrix (Fin a) (Fin v) ℝ) (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) (j : J₀ ↪ Fin q)
+    (hsize : (ordinarySlots name ∩ Finset.univ.map j).card ≤ 3*n) (relabel : C₁.submatrix id e.symm=N)
+    (bad : ∀ star : Fin v → Finset (Fin v), (∑ i,(star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
+      ∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm → (∀ i j,j∉star i → Z i j=0) → C₁*Z*C₁.transpose ≠ -g) :
+    physicalSpanOutside (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n)
+      (fun s => namedLayout (count n) (colors n) (l s) (r s) (hl s) (hr s)) enabled c name o N g j :=
+  transport_registered_span (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n)
+    e (fun s => namedLayout (count n) (colors n) (l s) (r s) (hl s) (hr s)) enabled c name o C₁ N g j relabel
+    (rewrittenFundedAffine_span (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
+      hn pos e l r hl hr enabled c hc name o C₁ g bad j hsize)
+
 end IssuedTable
+
+private theorem project_reindexed_columns {ι : Type*} {n a v : ℕ} (e : Fin v ≃ ι)
+    (H : Matrix (Fin a) (Fin n) ℝ) (Y : Matrix (Fin n) (Fin v) ℝ) (P : Matrix (Fin n) ι ℝ)
+    (relabel : Y=P.submatrix id e) : (H*Y).submatrix id e.symm=H*P := by
+  subst Y
+  have hh := (Matrix.submatrix_mul_equiv H (P.submatrix id e) id (Equiv.refl _) e.symm).symm
+  rw [hh]
+  congr 1
+  ext i s
+  simp
 
 section GlobalMaterial
 
@@ -381,37 +429,14 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
     physical_effective_table pos atlas coords f₀ hf (layout k) (c k) (weights k) (ρ k) (θ k) (hρ k) (hθ k)
       (act k) (center : M) t x hx b ord
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan physical table"
-  have hY : (H₀*Y).submatrix id ord.symm = H₀*P := by
-    rw [hP]
-    have hh := (Matrix.submatrix_mul_equiv H₀ (P.submatrix id ord) id (Equiv.refl _) ord.symm).symm
-    change (H₀*P.submatrix id ord).submatrix id ord.symm = H₀*P
-    rw [hh]
-    congr 1
-    ext i s
-    simp
+  have hY := project_reindexed_columns ord H₀ Y P hP
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan projected table"
   have h₀ : 9 ≤ n := (show 9 ≤ 600 by decide).trans ((le_max_left _ _).trans hn)
-  let segment := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n)
-    (T := Triples n) (m := colors n) o
-  let rows := fundedSquares (layout k) enabled (keptScale (c k) o) (name.trans (fullEquiv o))
-  let outside (g : Matrix (Fin a) (Fin a) ℝ)
-      (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ) : Prop :=
-    g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
-  have finish (C₁ : Matrix (Fin a) (Fin v) ℝ)
-      (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ)
-      (g : Matrix (Fin a) (Fin a) ℝ) (relabel : C₁.submatrix id ord.symm = N)
-      (bad : ∀ star : Fin v → Finset (Fin v), (∑ i,(star i).card) ≤ 6000000000*n*(Nat.sqrt n+1) →
-        ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j,j ∉ star i → Z i j=0) →
-          C₁*Z*C₁.transpose ≠ -g) : outside g N := by
-    have sp := rewrittenFundedAffine_span (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
-      h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k) name o C₁ g bad j hj
-    have registered : outside g (C₁.submatrix id ord.symm) := by
-      simpa only [outside,segment,rows,layout,rewrittenSpanAvoidance,rewrittenRegisteredActualRows] using sp
-    exact (congrArg (outside g) relabel).mp registered
-  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan free matrix transport"
   have paid := ht k center y hallowed H₀ hH
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan raw matrix specialization"
-  exact finish (H₀*Y) (H₀*P) (H₀*metric center y*H₀.transpose) hY paid
+  exact physical_span_of_sparse (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
+    h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k) name o
+    (H₀*Y) (H₀*P) (H₀*metric center y*H₀.transpose) j hj hY paid
 
 end GlobalMaterial
 

@@ -1,3 +1,11 @@
+import CriticalEmbedding.Coefficients.NativeIntrinsicSignedGroups
+import CriticalEmbedding.Coefficients.NativeRegularSignedGroups
+import CriticalEmbedding.Coefficients.NativeFixedValueCubicElection
+import CriticalEmbedding.Coefficients.NativePaidCubicMinors
+import CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed
+import CriticalEmbedding.Coefficients.NativeInvoiceEventBounds
+import CriticalEmbedding.Coefficients.NativeElectedInitialCharge
+import CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
 import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 import CriticalEmbedding.Coefficients.NativeSignedSchurElection
 import CriticalEmbedding.Coefficients.NativeSignedSchurHistory
@@ -557,12 +565,16 @@ the retained subset-pair arrow. Its path-fiber consequence is consumed
 by the original graph and rotation selections. The moving Schur cover
 uses the actual raw velocity and an absolute dimension threshold;
 `NativeElectedSchurGroups` elects the two signed groups on one atlas and
-one raw parameter. `NativeSignedSchurHistory` preserves that choice in
-the responding metric history.
+one raw parameter. The regular group export also retains every point
+in its original Schur chart and both surjective derivatives.
+`NativeSignedSchurHistory` preserves the same parameter in the
+responding metric history.
 
 The normal coefficient and cubic modules keep the unique lift of the
 original transpose equation, its held and weak components, and the
-actual raw and fast derivatives. The history and terminal modules
+actual raw and fast derivatives. `NativeSmoothNormalCoefficients`
+recovers the unique original coefficients smoothly, independently of
+stress coordinates, with compact finite-order bounds. The history and terminal modules
 retain the original mean, installed map, stage errors, and literal
 critical Euclidean target. `NativeElectedCorrectionEntry` passes that
 history to the published installation consumer with its remaining

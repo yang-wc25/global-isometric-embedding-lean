@@ -158,6 +158,26 @@ def MaterialKernelPatch.signedGroupFiber (imm : ∀ x,Injective (mfderiv IM 𝓘
       signedCubicGroups W C₀ sur τ sign (univ∩(A:Set Cov)∩{x | (originalMaterialPivot j).read x=1})
         (P.cubicBeta s) (P.cubicMask s) n
 
+/-- Keep the original sheet parameter and both Schur differentials of every group. -/
+def MaterialKernelPatch.regularSignedGroupFiber (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
+    (s : Point P) (h : (q,s.1)∈P.rawSource) : Prop :=
+  let W := Forms b P s
+  let C₀ := P.cubicCompression b q s (P.within_support (materialRawDecode q,s.1) h) imm
+  ∃ sur : Surjective C₀,∀ τ : C₀.ker,τ≠0 → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
+    ∃ (A : Submodule ℝ Cov) (j : Fin (finrank ℝ Cov)),finrank ℝ A=n/9 ∧
+      Nonempty (RegularSignedGroupFamily W C₀ sur τ sign A (Reg s) (originalMaterialPivot j)
+        (P.cubicBeta s) (P.cubicMask s) n)
+
+theorem MaterialKernelPatch.signed_groups_of_regular
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) (s : Point P)
+    (h : (q,s.1)∈P.rawSource) (groups : P.regularSignedGroupFiber b imm q s h) :
+    P.signedGroupFiber b imm q s h := by
+  obtain ⟨sur,all⟩ := groups
+  refine ⟨sur,?_⟩
+  intro τ hτ sign hs
+  obtain ⟨A,j,dimA,⟨family⟩⟩ := all τ hτ sign hs
+  exact ⟨A,j,dimA,family.to_signed⟩
+
 end Patch
 
 section Elected
@@ -182,10 +202,33 @@ def OriginalSignedGroupRotation (ord : lo≤hi) (radius : OldLine n → M×ℝ �
     ∀ (j : ↥centers) (i : L j) (x : ChartSpace) (h : (q,x)∈(chart j i).rawSource),
       (chart j i).signedGroupFiber b imm q (x,((chart j i).rawRead (q,x)).2) h
 
+/-- The same marked covering condition, with the exact coordinates of
+all finite groups on their common regular signed sheet. -/
+def OriginalRegularSignedGroupRotation (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter) : Prop :=
+  ∃ (centers : Finset ((M×Angles)×M)) (U : (↥centers) → Set ChartSpace)
+    (μ : (↥centers) → ChartSpace → UnitMark) (L : (↥centers) → Type) (_ : ∀ j,Countable (L j))
+    (chart : ∀ j,L j → Patch ord radius B (μ j)),
+    (∀ j,IsOpen (U j) ∧ ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ (μ j) (U j)) ∧
+    (∀ k : PaidMark n M lo hi,∃ j : ↥centers,∃ x∈U j,∃ i : L j,sprayMark ord (μ j x)=k ∧
+      (q,x)∈(chart j i).rawSource) ∧
+    ∀ (j : ↥centers) (i : L j) (x : ChartSpace) (h : (q,x)∈(chart j i).rawSource),
+      (chart j i).regularSignedGroupFiber b imm q (x,((chart j i).rawRead (q,x)).2) h
+
+theorem OriginalRegularSignedGroupRotation.to_signed (ord : lo≤hi)
+    (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (q : Parameter)
+    (groups : OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q) :
+    OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+  obtain ⟨centers,U,μ,L,count,P,charts,cover,atMark⟩ := groups
+  refine ⟨centers,U,μ,L,count,P,charts,cover,?_⟩
+  intro j i x hx
+  exact (P j i).signed_groups_of_regular b imm q _ hx (atMark j i x hx)
+
 /-- The chart witnesses are fixed before intersecting the two families
 of conull events. Any actual selector may subsequently require this
 event on its own raw parameter, using the displayed neighborhood. -/
-theorem ae_original_signed_group_rotation_near (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+theorem ae_original_regular_group_rotation_near (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
     (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (large : physicalSchurThreshold≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
@@ -194,7 +237,7 @@ theorem ae_original_signed_group_rotation_near (ord : lo≤hi) (radius : OldLine
     (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
     (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
     ∃ V : Set Parameter,IsOpen V ∧ 0∈V ∧
-      ∀ᵐ q : Parameter,q∈V → OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+      ∀ᵐ q : Parameter,q∈V → OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
   obtain ⟨a,ha,physical,centers,U,μ,chartSm,_,rep,charts⟩ := atlas
   choose L count P cover using charts
   letI (j : ↥centers) : Countable (L j) := count j
@@ -234,10 +277,28 @@ theorem ae_original_signed_group_rotation_near (ord : lo≤hi) (radius : OldLine
       have room : n-(pencilTestDim 96 n+1)+(pencilTestDim 96 n+1)≤n := by
         have := (signedHighNodeThreshold96_spec top).2
         omega
-      apply p.original_material_signed_groups b g tail top imm geom signs q s hx rfl onto _ room hi
+      apply p.original_material_regular_groups b g tail top imm geom signs q s hx rfl onto _ room hi
       intro T F t op ht sm fd
       obtain ⟨y,hy,allOut⟩ := avoid T F t op ht sm fd
       exact ⟨y,hy,fun l => allOut (⟨j,i⟩,l)⟩
+
+theorem ae_original_signed_group_rotation_near (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ)
+    (B : M×ℝ → Arr) (atlas : NativeMovingKernelAtlas D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (large : physicalSchurThreshold≤n) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) {κ κframe : ℝ} (hκ : 0<κ)
+    (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
+    (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    ∃ V : Set Parameter,IsOpen V ∧ 0∈V ∧
+      ∀ᵐ q : Parameter,q∈V → OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+  obtain ⟨V,op,zero,ae⟩ := ae_original_regular_group_rotation_near b D raw z m ρ sf θ d ds ε δ C code g
+    ord radius B atlas large imm hf hflag hsite hκ geom floor signs numeric sw K O η installed
+  refine ⟨V,op,zero,?_⟩
+  filter_upwards [ae] with q hq
+  intro hV
+  exact OriginalRegularSignedGroupRotation.to_signed b D raw z m ρ sf θ d ds ε δ C code
+    ord radius B imm q (hq hV)
 
 local notation "Rads" radius ord => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (y.1,(sprayPulse lo hi ord y.2).val))
 local notation "At" B radius ord => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
@@ -279,6 +340,36 @@ theorem original_spray_base_rank_onto (ord : lo≤hi) (radius : OldLine n → M�
 /-- Use the actual sphere spray attached to the field selected by a
 downstream mean or history theorem. The parameter is chosen once by
 that theorem, after the countable patch conditions are available. -/
+theorem elect_original_regular_groups_on_same_spray
+    (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (V : Set (M×ℝ))
+    (slab : (univ:Set M) ×ˢ Icc lo hi ⊆ V) (smooth : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V)
+    (normal : ∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y)
+    (rad : ∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) (posR : ∀ i (y : M×Icc lo hi),0<radius i (y.1,y.2.val))
+    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (large : physicalSchurThreshold≤n) (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol)
+    {κ κframe : ℝ} (hκ : 0<κ) (geom : Runtime κframe) (floor : C05 κ) (signs : OriginalSigns)
+    (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η)
+    (retain : Parameter → Prop)
+    (pick : ∀ extra : Parameter → Prop,(∀ᵐ q : Parameter,extra q) → ∀ U : Set Parameter,IsOpen U →
+      0∈U → ∃ q∈U,extra q ∧ retain q) (extra : Parameter → Prop) (ae : ∀ᵐ q : Parameter,extra q)
+    (U : Set Parameter) (oU : IsOpen U) (zU : 0∈U) :
+    ∃ q∈U,extra q ∧ retain q ∧ OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
+  have tail := (physicalSchurThreshold_spec large).1
+  obtain ⟨rank,onto⟩ := original_spray_base_rank_onto D raw z m ρ sf θ d ds ε δ C code ord radius B spray
+  have atlas := moving_atlas_of_elected_field D raw z m ρ sf θ d ds ε δ C code g ord (by omega) radius B V
+    slab smooth normal rank onto posR rad href imm hf hflag hsite hinner hsol geom.1.1 hκ floor
+  obtain ⟨N,hN,origin,high⟩ := ae_original_regular_group_rotation_near b D raw z m ρ sf θ d ds ε δ C code g
+    ord radius B atlas large imm hf hflag hsite hκ geom floor signs numeric sw K O η installed
+  let event := fun q : Parameter => extra q ∧ (q∈N →
+    OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
+  obtain ⟨q,hq,both,selected⟩ := pick event (ae.and high) (U∩N) (oU.inter hN) ⟨zU,origin⟩
+  exact ⟨q,hq.1,both.1,selected,both.2 hq.2⟩
+
 theorem elect_original_signed_groups_on_same_spray
     (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr) (V : Set (M×ℝ))
     (slab : (univ:Set M) ×ˢ Icc lo hi ⊆ V) (smooth : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V)
@@ -298,21 +389,17 @@ theorem elect_original_signed_groups_on_same_spray
       0∈U → ∃ q∈U,extra q ∧ retain q) (extra : Parameter → Prop) (ae : ∀ᵐ q : Parameter,extra q)
     (U : Set Parameter) (oU : IsOpen U) (zU : 0∈U) :
     ∃ q∈U,extra q ∧ retain q ∧ OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q := by
-  have tail := (physicalSchurThreshold_spec large).1
-  obtain ⟨rank,onto⟩ := original_spray_base_rank_onto D raw z m ρ sf θ d ds ε δ C code ord radius B spray
-  have atlas := moving_atlas_of_elected_field D raw z m ρ sf θ d ds ε δ C code g ord (by omega) radius B V
-    slab smooth normal rank onto posR rad href imm hf hflag hsite hinner hsol geom.1.1 hκ floor
-  obtain ⟨N,hN,origin,high⟩ := ae_original_signed_group_rotation_near b D raw z m ρ sf θ d ds ε δ C code g
-    ord radius B atlas large imm hf hflag hsite hκ geom floor signs numeric sw K O η installed
-  let event := fun q : Parameter => extra q ∧ (q∈N →
-    OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code ord radius B imm q)
-  obtain ⟨q,hq,both,selected⟩ := pick event (ae.and high) (U∩N) (oU.inter hN) ⟨zU,origin⟩
-  exact ⟨q,hq.1,both.1,selected,both.2 hq.2⟩
+  obtain ⟨q,hq,hx,keep,groups⟩ := elect_original_regular_groups_on_same_spray b D raw z m ρ sf θ d ds ε δ C code g
+    ord radius B V slab smooth normal rad posR spray large href imm hf hflag hsite hinner hsol hκ geom floor
+    signs numeric sw K O η installed retain pick extra ae U oU zU
+  exact ⟨q,hq,hx,keep,OriginalRegularSignedGroupRotation.to_signed b D raw z m ρ sf θ d ds ε δ C code
+    ord radius B imm q groups⟩
 
 end Elected
 
 #print axioms original_spray_base_rank_onto
 #print axioms elect_original_signed_groups_on_same_spray
+#print axioms elect_original_regular_groups_on_same_spray
 
 #print axioms ae_original_signed_group_rotation_near
 

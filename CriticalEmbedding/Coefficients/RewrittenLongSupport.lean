@@ -71,7 +71,8 @@ theorem extraJet_smooth {S N J : Type*} [Fintype S] [Fintype N] [Fintype J]
     let zval := (contDiff_apply ℝ _ (pick i).val).comp (contDiff_fst.comp (contDiff_snd : ContDiff ℝ ∞ (@Prod.snd E (Companion ord E))))
     let zfirst := (contDiff_apply ℝ _ (pick i)).comp (contDiff_snd.comp (contDiff_snd : ContDiff ℝ ∞ (@Prod.snd E (Companion ord E))))
     have hc := (hk i).comp contDiff_fst.contDiffOn (fun z (hz : z ∈ W ×ˢ (univ : Set (Companion ord E))) => hz.1)
-    have hd := ((hk i).fderiv_of_isOpen hW (by simp)).comp contDiff_fst.contDiffOn
+    have hκd : ContDiffOn ℝ ∞ (fderiv ℝ (κ i)) W := (hk i).fderiv_of_isOpen hW (by simp)
+    have hd := hκd.comp contDiff_fst.contDiffOn
       (fun z (hz : z ∈ W ×ˢ (univ : Set (Companion ord E))) => hz.1)
     let ev := ContinuousLinearMap.apply ℝ ℝ (b k)
     exact (hc.mul (ev.contDiff.comp zfirst).contDiffOn).add (zval.contDiffOn.mul (ev.contDiff.comp_contDiffOn hd))
@@ -131,21 +132,37 @@ theorem rewrittenFamily_firsts (pos : 0 < n) (b : Module.Basis (Fin n) ℝ E) (c
     ∀ i, (rewrittenFamily pos b center num layout c name κ hk).firsts x z i =
       H i + extraJet b (fun s => κ s ∘ e.symm) x (fun s => z (.inr s)) (supplyOf (name i)) := by
   intro e H i
-  have hb := congrFun (fundedBaselineFamily_firsts b Function.Embedding.inl (fun j => num (.inr (.inr j)))
-    (fun i j => num (.inl (i,j))) (fun i j => num (.inr (.inl (i,j)))) layout (fun _ => True) c name
+  let B := fundedBaselineFamily b (Function.Embedding.inl : Original n I₀ V U ↪ _)
+    (fun j => num (.inr (.inr j))) (fun i j => num (.inl (i,j)))
+    (fun i j => num (.inr (.inl (i,j)))) layout (fun _ => True) c name
+    e.target (isOpen_extChartAt_target (I := I) center)
+  let R := rewrittenFamily pos b center num layout c name κ hk
+  have hb : B.firsts x z i = H i := congrFun (fundedBaselineFamily_firsts b Function.Embedding.inl
+    (fun j => num (.inr (.inr j))) (fun i j => num (.inl (i,j)))
+    (fun i j => num (.inr (.inl (i,j)))) layout (fun _ => True) c name
     e.target (isOpen_extChartAt_target (I := I) center) x z) i
+  have selected (F : NamedMaterialFamily n (f+1) 0 0 E (Original n I₀ V U ⊕ Supplies pos) E)
+      (hi : i∈F.unrelated) :
+      F.firsts x z i = ordinaryRead F.basis F.names z ⟨i,hi⟩ := by
+    unfold NamedMaterialFamily.firsts
+    exact dif_pos hi
+  have other (F : NamedMaterialFamily n (f+1) 0 0 E (Original n I₀ V U ⊕ Supplies pos) E)
+      (hi : i∉F.unrelated) :
+      F.firsts x z i = F.other (x,companionRead F.names z) ⟨i,hi⟩ := by
+    unfold NamedMaterialFamily.firsts
+    exact dif_neg hi
   by_cases hi : i ∈ ordinarySlots name
   · obtain ⟨a,_,hai⟩ := Finset.mem_map.mp hi
     have hn : name i = ordinaryName a := by rw [← hai]; exact name.apply_symm_apply _
-    simpa only [rewrittenFamily,NamedMaterialFamily.firsts,fundedBaselineFamily,dif_pos hi,hn,ordinaryName,supplyOf,extraJet,add_zero] using hb
-  · have h₀ : (fundedBaselineFamily b Function.Embedding.inl (fun j => num (.inr (.inr j)))
-        (fun i j => num (.inl (i,j))) (fun i j => num (.inr (.inl (i,j)))) layout (fun _ => True) c name
-        e.target (isOpen_extChartAt_target (I := I) center)).other (x,companionRead
-          (ordinaryPhysicalNames name Function.Embedding.inl) z) ⟨i,hi⟩ = H i := by
-      simpa only [NamedMaterialFamily.firsts,fundedBaselineFamily,dif_neg hi] using hb
-    change dite (i ∈ ordinarySlots name) _ _ = _
-    rw [dif_neg hi]
-    exact congrArg (fun q => q + extraJet b (fun s => κ s ∘ e.symm) x (fun s => z (.inr s)) (supplyOf (name i))) h₀
+    have no : supplyOf (name i) = none := by rw [hn]; rfl
+    rw [no]
+    change R.firsts x z i = H i + 0
+    rw [add_zero,selected R hi]
+    exact (selected B hi).symm.trans hb
+  · change R.firsts x z i = _
+    rw [other R hi]
+    exact congrArg (fun q => q + extraJet b (fun s => κ s ∘ e.symm) x
+      (fun s => z (.inr s)) (supplyOf (name i))) ((other B hi).symm.trans hb)
 
 /-- At a true affine jet the family just constructed is the differential
 of the complete global row. No assertion about rank of the old frame
@@ -174,27 +191,30 @@ theorem rewrittenFamily_chart_first (pos : 0 < n) (b : Module.Basis (Fin n) ℝ 
   have hat a : ContMDiff I 𝓘(ℝ,ℝ) ∞ (atoms a) := hraw _
   have hG a : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G a) := linearMaterialPotential_smooth _ atoms hat
   let α := ordinaryRead b (Function.Embedding.inl : Original n I₀ V U ↪ _) jet
-  let reg := fun j => num (.inr (.inr j))
-  let left := fun i j => num (.inl (i,j))
-  let right := fun i j => num (.inr (.inl (i,j)))
-  let oU := fun i j => num (.inr (.inr (.inl (i,j))))
-  let ml := fun i j => num (.inr (.inr (.inr (.inl (i,j)))))
-  let mr := fun i j => num (.inr (.inr (.inr (.inr (i,j)))))
+  let reg : Cells n V V U → ℝ := fun j => num (.inr (.inr j))
+  let left : Matrix (OldLine n) V ℝ := fun i j => num (.inl (i,j))
+  let right : Matrix (OldLine n) V ℝ := fun i j => num (.inr (.inl (i,j)))
+  let oU : Matrix (OldLine n) U ℝ := fun i j => num (.inr (.inr (.inl (i,j))))
+  let ml : Matrix (Bank n) V ℝ := fun i j => num (.inr (.inr (.inr (.inl (i,j)))))
+  let mr : Matrix (Bank n) V ℝ := fun i j => num (.inr (.inr (.inr (.inr (i,j)))))
+  let weights : Matrix (RegisteredNames (OldLine n) (Bank n) (Bank n) (Free n I₀)) (Original n I₀ V U) ℝ :=
+    characterReadingMatrix (J := Free n I₀) num
   let P := frame reg left right α
   have hP (s : PhysicalVertices n I₀) : P k s = fderiv ℝ (G s ∘ e.symm) x (b k) := by
     have hmat := congrFun (congrFun (registerCoefficientMatrix_mul (n := n) left right oU ml mr α) (channel s)) k
     have hder := DFunLike.congr_fun (chart_first_sum (physicalWeights num s) atoms hat center hx) (b k)
     change registerSynthesis left right oU ml mr α (channel s) k = _
     refine hmat.symm.trans ?_
-    change (characterReadingMatrix num * Matrix.of α) (channel s) k = fderiv ℝ (G s ∘ e.symm) x (b k)
+    change (weights * (Matrix.of α : Matrix (Original n I₀ V U) (Fin n) ℝ)) (channel s) k = fderiv ℝ (G s ∘ e.symm) x (b k)
     rw [show fderiv ℝ (G s ∘ e.symm) x (b k) = _ from hder]
-    simp only [Matrix.mul_apply,Matrix.of_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul]
-    rfl
+    simp only [Matrix.mul_apply,Matrix.of_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul] <;> rfl
   let a := tableFirst layout (fun _ => True) (old c) (fallback c) (name i)
   let base := linearMaterialPotential a G
   have hbase : fundedFirstReadout b Function.Embedding.inl reg left right layout (fun _ => True) c name jet i k =
       fderiv ℝ (base ∘ e.symm) x (b k) := by
-    rw [fundedFirstReadout_apply]
+    have row := congrFun (fundedFirstReadout_apply b Function.Embedding.inl reg left right layout
+      (fun _ => True) c name jet i) k
+    refine row.trans ?_
     have hd := DFunLike.congr_fun (chart_first_sum a G hG center hx) (b k)
     rw [show fderiv ℝ (base ∘ e.symm) x (b k) = _ from hd]
     change ∑ s, P k s * a s = _
@@ -202,20 +222,31 @@ theorem rewrittenFamily_chart_first (pos : 0 < n) (b : Module.Basis (Fin n) ℝ 
     exact Finset.sum_congr rfl fun s _ => by rw [hP,mul_comm]
   let s := supplyOf (name i)
   let extra := extraPotential ρ θ sup s
-  have hex : ContMDiff I 𝓘(ℝ,ℝ) ∞ extra := by
-    cases hs : s with
-    | none => simpa only [extra,hs,extraPotential] using (contMDiff_const : ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => (0 : ℝ)))
-    | some j => simpa only [extra,hs,extraPotential] using (hk j).mul (hraw (.inr j))
+  have smoothExtra (o : Option (Supplies pos)) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (extraPotential ρ θ sup o) := by
+    cases o with
+    | none =>
+      change ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun _ : M => (0:ℝ))
+      exact contMDiff_const
+    | some j =>
+      change ContMDiff I 𝓘(ℝ,ℝ) ∞ (fun y => κ j y*sup j y)
+      exact (hk j).mul (hraw (.inr j))
+  have hex : ContMDiff I 𝓘(ℝ,ℝ) ∞ extra := smoothExtra s
   have hmore : extraJet b (fun j => κ j ∘ e.symm) x (fun j => jet (.inr j)) s k =
       fderiv ℝ (extra ∘ e.symm) x (b k) := by
-    have h := extraJet_exact b κ sup hk (fun j => hraw (.inr j)) center x hx s k
-    cases hs : s <;> simpa only [extra,hs,extraPotential,Option.elim] using h
+    have hsup : (fun j : Supplies pos => jet (.inr j)) =
+        fun j => (sup j (e.symm x),fderiv ℝ (sup j ∘ e.symm) x) := rfl
+    have expand (o : Option (Supplies pos)) : extraPotential ρ θ sup o =
+        fun y => Option.elim o (0:ℝ) (fun j => κ j y*sup j y) := by
+      cases o <;> rfl
+    rw [hsup,show extra = _ from expand s]
+    exact extraJet_exact b κ sup hk (fun j => hraw (.inr j)) center x hx s k
   have diff (g : M → ℝ) (hg : ContMDiff I 𝓘(ℝ,ℝ) ∞ g) : DifferentiableAt ℝ (g ∘ e.symm) x :=
     (((hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm center)).contDiffOn).contDiffAt
       ((isOpen_extChartAt_target (I := I) center).mem_nhds hx)).differentiableAt (by simp)
   have h := congrFun (rewrittenFamily_firsts pos b center num layout c name κ hk x jet i) k
-  change _ = _ + _ at h
-  rw [h,hbase,hmore,show F (name i) = base + extra from scalar_eq_base_add_extra layout c G ρ θ sup (name i)]
+  simp only [Pi.add_apply] at h
+  refine h.trans ?_
+  rw [hbase,hmore,show F (name i) = base + extra from scalar_eq_base_add_extra layout c G ρ θ sup (name i)]
   exact (DFunLike.congr_fun (fderiv_fun_add (diff base (linearMaterialPotential_smooth a G hG)) (diff extra hex)) (b k)).symm
 
 /-- Long original-ordinary support cannot give a tensor relation in
@@ -273,8 +304,17 @@ theorem ae_rewritten_long (pos : 0 < n) (hn : 2 ≤ n) (hq : f+1 = (n-1).choose 
     have hz' := congrArg (fun T : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ => T (β i) (β j)) hz
     simp only [intrinsicScalarSquare,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul] at hz'
     simpa only [combination,Matrix.sum_apply,Matrix.smul_apply,Funded.covectorSquare,smul_eq_mul,hfirst,
-      Matrix.zero_apply,LinearMap.zero_apply,mul_assoc] using hz'
-  simpa [Fam,rewrittenFamily,fundedBaselineFamily,materialM1] using he
+      Matrix.of_apply,Matrix.zero_apply,LinearMap.zero_apply,mul_assoc] using hz'
+  have empty (rows : Fin 0 → Matrix (Fin n) (Fin n) ℝ) (w : Fin 0 → ℝ) : combination rows w = 0 := by
+    simp only [combination,Finset.univ_eq_empty,Finset.sum_empty]
+  unfold materialM1
+  calc
+    _ = combination (fun i => Funded.covectorSquare ((Fam z).firsts y jet i)) u + 0 := by
+      apply congrArg₂ (· + ·)
+      · change combination _ (fun i => 1*u i) = _
+        simp only [one_mul]
+      · exact Finset.sum_eq_zero (fun a _ => empty _ _)
+    _ = 0 := by rw [add_zero,he]
 
 #print axioms ae_rewritten_long
 
