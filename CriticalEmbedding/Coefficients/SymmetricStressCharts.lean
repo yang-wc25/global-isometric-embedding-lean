@@ -209,23 +209,69 @@ theorem contDiff_stressRankChart {n r : ℕ} (e : (Fin r ⊕ Fin (n-r)) ≃ Fin 
   intro t _
   exact (ContDiff.sum fun u _ => (hC u (e.symm a)).mul (hA u t)).mul (hC t (e.symm b))
 
-local instance (n : ℕ) : AddCommMonoid
-    (RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ)) :=
-  (inferInstance : NormedAddCommGroup
-    (RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ))).toAddCommMonoid
+/-- Rebuild a finite-dimensional linear reader from its actual values.
+This fixes the normed-space structures before specializing the coordinates. -/
+noncomputable def finiteCoordinateLinearMap {K D C : Type*} [NontriviallyNormedField K]
+    [NormedAddCommGroup D] [NormedSpace K D] [FiniteDimensional K D]
+    [NormedAddCommGroup C] [NormedSpace K C]
+    (f : D → C) (ha : ∀ u v, f (u+v) = f u + f v)
+    (hs : ∀ (c : K) u, f (c • u) = c • f u) : D →L[K] C :=
+  ({toFun := f, map_add' := ha, map_smul' := hs} : D →ₗ[K] C).toContinuousLinearMap
 
-/-- A matrix as an actual continuous bilinear stress on the coordinate
-covectors. This uses the sums of coordinate readings in both arguments. -/
+private noncomputable def stressLastSlot (n : ℕ) (D : RectBlock n n) (u : Fin n → ℝ) :
+    (Fin n → ℝ) →L[ℝ] ℝ :=
+  finiteCoordinateLinearMap (fun v => ∑ i, ∑ j, D i j * (u i * v j))
+    (by intro v w; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib])
+    (by
+      intro c v
+      simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring)
+
+private noncomputable def stressBothSlots (n : ℕ) (D : RectBlock n n) :
+    OrdinaryBilinearForm (Fin n → ℝ) :=
+  finiteCoordinateLinearMap (stressLastSlot n D)
+    (by
+      intro u v
+      ext w
+      change (∑ i, ∑ j, D i j * ((u i+v i)*w j)) =
+        (∑ i, ∑ j, D i j*(u i*w j)) + ∑ i, ∑ j, D i j*(v i*w j)
+      simp only [add_mul, mul_add, Finset.sum_add_distrib])
+    (by
+      intro c u
+      ext v
+      change (∑ i, ∑ j, D i j*((c*u i)*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring)
+
+/-- The genuine coordinate stress, linear in the matrix and both firsts. -/
 noncomputable def coordinateStress (n : ℕ) : RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ) :=
-  ∑ i : Fin n, ∑ j : Fin n,
-    ((ContinuousLinearMap.proj j : (Fin n → ℝ) →L[ℝ] ℝ).comp
-      (ContinuousLinearMap.proj i : RectBlock n n →L[ℝ] (Fin n → ℝ))).smulRight
-      ((ContinuousLinearMap.proj i : (Fin n → ℝ) →L[ℝ] ℝ).smulRight
-        (ContinuousLinearMap.proj j : (Fin n → ℝ) →L[ℝ] ℝ))
+  finiteCoordinateLinearMap (stressBothSlots n)
+    (by
+      intro D C
+      ext u v
+      change (∑ i, ∑ j, (D i j+C i j)*(u i*v j)) =
+        (∑ i, ∑ j, D i j*(u i*v j)) + ∑ i, ∑ j, C i j*(u i*v j)
+      simp only [add_mul, Finset.sum_add_distrib])
+    (by
+      intro c D
+      ext u v
+      change (∑ i, ∑ j, (c*D i j)*(u i*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
+      simp only [Finset.mul_sum, mul_assoc])
 
 theorem coordinateStress_apply {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) (u v : Fin n → ℝ) :
-    coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := by
-  simp [coordinateStress, ContinuousLinearMap.sum_apply, Finset.sum_apply, smul_eq_mul, mul_assoc]
+    coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := rfl
+
+theorem contDiff_coordinateStress (n : ℕ) : ContDiff ℝ ∞ (fun D : RectBlock n n => coordinateStress n D) :=
+  (finiteCoordinateLinearMap (fun D : RectBlock n n => coordinateStress n D)
+    (coordinateStress n).map_add (fun c D => (coordinateStress n).map_smul c D)).contDiff
 
 theorem coordinateStress_injective (n : ℕ) : Function.Injective (coordinateStress n) := by
   intro A B h
@@ -266,7 +312,7 @@ private theorem chartOrdinaryRankLossNull {r : ℕ}
     {z | z.2.1 ∈ O ∧ stressRankChart e j z.2.2 ≠ 0 ∧
       ∀ i, Q z.2 (f z i) (f z i) = 0}
   have hQ : ContDiffOn ℝ ∞ Q T :=
-    by exact ((coordinateStress n).contDiff.comp
+    ((contDiff_coordinateStress n).comp
       ((contDiff_stressRankChart e j).comp contDiff_snd)).contDiffOn
   have hread : ContDiffOn ℝ ∞ f (univ ×ˢ T) := by
     apply hjet.comp (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)).contDiffOn
@@ -398,7 +444,12 @@ theorem affineOrdinaryInertia_projection_null {p n m : ℕ}
   have hfixed : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => (q,x)) (coords t) :=
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x).differentiableAt
   have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => G (q,x)) (coords t) :=
-    hd.comp (coords t) hfixed
+    by
+      have hc := hd.hasFDerivAt.comp (coords t)
+        (show HasFDerivAt (fun q : FiniteJetParameters A N => (q,x))
+          (ContinuousLinearMap.inl ℝ (FiniteJetParameters A N) E) (coords t) from
+          hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x)
+      simpa only [Function.comp_def] using! hc.differentiableAt
   have hls : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => L (G (q,x))) (coords t) :=
     L.differentiableAt.comp (coords t) hs
   let slice := fun q : FiniteJetParameters A N => L (G (q,x))

@@ -53,7 +53,7 @@ theorem contDiff_complexRealSquareForms (n : ℕ) :
     ContDiff ℝ ∞ (complexRealSquareForms (n := n)) := by
   apply contDiff_pi.mpr
   intro i
-  exact (coordinateStress n).contDiff.comp
+  exact (contDiff_coordinateStress n).comp
     ((contDiff_apply ℝ (fun _ : Fin 2 => RectBlock n n) i).comp (contDiff_complexRealPair n))
 
 theorem complexRealSquareForms_zero {n : ℕ} (D : ComplexRectBlock n n)

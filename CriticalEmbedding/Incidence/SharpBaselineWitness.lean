@@ -400,7 +400,7 @@ theorem retained_baseline_exit (hn : 0 < n)
       Module.finrank ℝ (Funded.supportedFirstKernel P (S t ∪ S s)) ≤ 1) →
     (∀ j, Issued r j → flagReading r j (P.submatrix id Sum.inl) ≠ 0) →
     (∀ t, combination actual t = 0 → t ≠ 0 → ∀ a, enabled a →
-      LinearIndependent ℝ (fun i : S t ∩ {i | tag i = some a} => P.col i.val)) →
+      LinearIndependent ℝ (fun i : {i // i ∈ S t ∧ tag i = some a} => P.col i.val)) →
     BaselineCorankAtMostOne actual ∧
       (∀ t, t ≠ 0 → combination actual t = 0 →
         JointDetector.ShortWitness (siteColorBound Δ) (fun a j => P a (e j))) := by

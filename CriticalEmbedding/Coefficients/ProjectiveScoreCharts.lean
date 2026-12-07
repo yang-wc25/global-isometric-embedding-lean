@@ -101,9 +101,10 @@ theorem contDiffOn_scoreMinorChart (A : X → RectBlock r r) (B : X → RectBloc
   have hmat : ContDiffOn ℝ ∞ mat O := by
     apply ((contDiffOn_rectangularNormal r r d).comp hg (fun x hx => hp x hx)).congr
     intro x _
-    change -((Matrix.of (A x))⁻¹ * Matrix.of (B x)) =
-      (0 : Matrix (Fin r) (Fin d) ℝ) - 1 * ((Matrix.of (A x))⁻¹ * Matrix.of (B x))
-    simp
+    funext i l
+    change -(((Matrix.of (A x))⁻¹ * Matrix.of (B x)) i l) =
+      (0 : ℝ) - ((1 : Matrix (Fin r) (Fin r) ℝ) * ((Matrix.of (A x))⁻¹ * Matrix.of (B x))) i l
+    rw [Matrix.one_mul,zero_sub]
   let Y := X × FreeScoreDirection j
   let U : Set Y := O ×ˢ univ
   let y (z : Y) := freeScoreVector j z.2
@@ -122,6 +123,24 @@ theorem contDiffOn_scoreMinorChart (A : X → RectBlock r r) (B : X → RectBloc
 
 private theorem scoreLinear_smooth {S T : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [NormedAddCommGroup T] [NormedSpace ℝ T] (f : S →L[ℝ] T) : ContDiff ℝ ∞ (fun x => f x) := f.contDiff
+
+private def packedScoreCLM {S T : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (f : S → T) (ha : ∀ u v, f (u+v) = f u+f v) (hs : ∀ (c : ℝ) u, f (c • u) = c • f u) :
+    S →L[ℝ] T :=
+  ({ toFun := f, map_add' := ha, map_smul' := hs } : S →ₗ[ℝ] T).toContinuousLinearMap
+
+private theorem packedScore_contDiff {S T : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (f : S → T) (ha : ∀ u v, f (u+v) = f u+f v) (hs : ∀ (c : ℝ) u, f (c • u) = c • f u) :
+    ContDiff ℝ ∞ f := (packedScoreCLM f ha hs).contDiff
+
+private theorem packedScore_chain {S T R : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup T] [NormedSpace ℝ T] [NormedAddCommGroup R] [NormedSpace ℝ R]
+    (f : S → T) (ha : ∀ u v, f (u+v) = f u+f v) (hs : ∀ (c : ℝ) u, f (c • u) = c • f u)
+    (g : R → S) (x h : R) (hg : DifferentiableAt ℝ g x) :
+    fderiv ℝ (fun y => f (g y)) x h = f (fderiv ℝ g x h) :=
+  DFunLike.congr_fun (((packedScoreCLM f ha hs).hasFDerivAt.comp x hg.hasFDerivAt).fderiv) h
 
 section OrdinaryElimination
 
@@ -157,8 +176,10 @@ theorem specialScoreMinor_ordinary_projection_null {p : ℕ}
   let R (j : Fin d) : Set ((Fin p → ℝ) × Y j) :=
     {z | z.2 ∈ O' j ∧ ∀ i : J, Q j z.2 (jets j z i) (jets j z i) = 0}
   have hnull (j : Fin d) : volume (Prod.fst '' R j) = 0 := by
-    have hQ : ContDiffOn ℝ ∞ (Q j) (O' j) :=
-      (scoreLinear_smooth (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E) pack).comp_contDiffOn (contDiffOn_scoreMinorChart A B O hA hB hp j)
+    have hpck := packedScore_contDiff (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E)
+      (fun v => pack v) pack.map_add (fun c v => pack.map_smul c v)
+    have hQ := hpck.comp_contDiffOn (contDiffOn_scoreMinorChart A B O hA hB hp j)
+    change ContDiffOn ℝ ∞ (Q j) (O' j) at hQ
     have hread : ContDiffOn ℝ ∞ (jets j) (univ ×ˢ O' j) := by
       let pull (z : (Fin p → ℝ) × Y j) : (Fin p → ℝ) × X := (z.1, z.2.1)
       have hreg : ContDiff ℝ ∞ pull := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
@@ -357,7 +378,10 @@ theorem movingSpecialScoreMinor_projection_null {p : ℕ}
     have hchart := contDiffOn_scoreMinorChart A B U hA hB hp j
     have hG := hchart.comp hassoc.contDiffOn hmap
     change ContDiffOn ℝ ∞ (G j) (Ω j) at hG
-    have hQ : ContDiffOn ℝ ∞ (Q j) (Ω j) := (scoreLinear_smooth (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E) pack).comp_contDiffOn hG
+    have hpck := packedScore_contDiff (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E)
+      (fun v => pack v) pack.map_add (fun c v => pack.map_smul c v)
+    have hQ := hpck.comp_contDiffOn hG
+    change ContDiffOn ℝ ∞ (Q j) (Ω j) at hQ
     have hjs : ContDiffOn ℝ ∞ (jets j) (Ω j) := hjet.comp hfoot.contDiffOn (fun _ hz => hz)
     apply independentOrdinaryQuadrics_projection_null_of_fixed_form_lifts basis (Q j) (jets j)
       (Ω j) hΩ hQ hjs (R j)
@@ -378,14 +402,15 @@ theorem movingSpecialScoreMinor_projection_null {p : ℕ}
         hbase.differentiableAt
       have hzG : fderiv ℝ (fun t => G j (t, z.2)) z.1 v = 0 :=
         fderiv_scoreMinorChart_fixed (fun t => A (t, z.2.1)) (fun t => B (t, z.2.1))
-          j (fun _ => z.2.2) z.1 v (hp _ hz.1) hAs hBs differentiableAt_const hva hvb (by simp)
-      have hder := (pack.hasFDerivAt.comp z.1
-        (hGd.comp z.1 hslice.differentiableAt).hasFDerivAt).fderiv
+          j (fun _ => z.2.2) z.1 v (hp _ hz.1) hAs hBs (differentiableAt_const z.2.2) hva hvb (by simp)
+      have hgs := hGd.comp z.1 hslice.differentiableAt
+      have hder := packedScore_chain (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E)
+        (fun y => pack y) pack.map_add (fun c u => pack.map_smul c u) (fun t => G j (t,z.2)) z.1 v hgs
       refine ⟨v, ?_, ?_⟩
       · calc
           _ = fderiv ℝ (fun t => Q j (t, z.2)) z.1 v :=
             (score_fderiv_slice (Q j) z.1 z.2 hQd v).symm
-          _ = pack (fderiv ℝ (fun t => G j (t, z.2)) z.1 v) := DFunLike.congr_fun hder v
+          _ = pack (fderiv ℝ (fun t => G j (t, z.2)) z.1 v) := hder
           _ = 0 := by rw [hzG, map_zero]
       · exact (score_fderiv_slice (jets j) z.1 z.2 hjd v).symm.trans hfirst
     · change Module.finrank ℝ (X × FreeScoreDirection j) < Fintype.card J
@@ -456,7 +481,7 @@ theorem namedJetSpecialScore_projection_null {p : ℕ}
         DFunLike.congr_fun hinner.fderiv v
       _ = 0 := by rw [hspecial]; rfl
   have hD : DifferentiableAt ℝ (fun q => input (q, z.2)) z.1 := hinner.differentiableAt
-  have chain {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+  have chain {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
       (T : X × (K → ℝ × E) → Z) (hT : ContDiffOn ℝ ∞ T O) :
       fderiv ℝ (fun q => T (input (q, z.2))) z.1 v = 0 := by
     have hd := (hT.contDiffAt (hO.mem_nhds (hmap z hz))).differentiableAt (by simp)

@@ -374,7 +374,7 @@ variable [Fintype Q] [Fintype T] [Fintype G]
 private theorem hessian_swap (a b : ℝ) (x y : Fin 2) : primaryHessian a b y x = primaryHessian a b x y := by
   by_cases he : x = y
   · subst y; rfl
-  · simp [primaryHessian,he,he.symm]
+  · simp [primaryHessian,he,Ne.symm he]
 
 theorem tableHessian_symm (u v : Fin 2 → G → ℝ) (a : Fin 2) (g : G) :
     (tableHessian (O := O) (Q := Q) (T := T) u v a g).IsSymm := by

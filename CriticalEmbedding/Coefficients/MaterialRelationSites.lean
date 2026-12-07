@@ -196,7 +196,7 @@ theorem eligibleHeld_cover (slot : A ↪ Fin q) (V : A → Set M) (receiver : Fi
     (held : (x : M) → Fin q → W x)
     (hcor : ∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1)
     (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
-    (hcover : ∀ x w, w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
+    (hcover : ∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
     (hstrong : ∀ a x, x ∈ V a → ∀ w, (x,w) ∈ normalizedHeldRelations held → w (slot a) ≠ 0) :
     materialLoss held ⊆ ⋃ i, eligibleHeld slot V receiver disabled held i := by
   rintro _ ⟨⟨x,w⟩,hw,rfl⟩
@@ -255,7 +255,7 @@ theorem exists_colored_eligible_held_sites (slot : A ↪ Fin q) (V : A → Set M
     (held : (x : M) → Fin q → W x) (hh : ∀ i, Continuous (fun x => TotalSpace.mk' S x (held x i)))
     (hcor : ∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1)
     (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
-    (hcover : ∀ x w, w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
+    (hcover : ∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
     (hstrong : ∀ a x, x ∈ V a → ∀ w, (x,w) ∈ normalizedHeldRelations held → w (slot a) ≠ 0)
     (hcolored : HasColoredMaterialSites q d (materialLoss held)) :
     ∃ core allowed : UpperSite q d → Set M, ∃ η : ℝ, 0 < η ∧

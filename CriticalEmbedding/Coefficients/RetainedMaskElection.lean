@@ -70,7 +70,9 @@ theorem fiberHeldRows_combination_iff (R : Fin q → W) (t : Fin q → ℝ) :
 theorem fiberHeldRows_ker (R : Fin q → W) :
     (combinationLinearMap (fiberHeldRows R)).ker = (Fintype.linearCombination ℝ R).ker := by
   ext t
-  simpa only [LinearMap.mem_ker, Fintype.linearCombination_apply] using fiberHeldRows_combination_iff R t
+  change combination (fiberHeldRows R) t = 0 ↔ Fintype.linearCombination ℝ R t = 0
+  rw [Fintype.linearCombination_apply]
+  exact fiberHeldRows_combination_iff R t
 
 end Gram
 
@@ -124,14 +126,19 @@ theorem physical_flag_cores {L A : Type*} [Fintype L] [Fintype A]
     exact (hkeep i hxi) t (fun h => hij (h.symm.trans ht)) hissued hz
   · intro i x
     rw [mem_criticalLine]
-    simp_rw [← mulVec_flagVector, fiberGram_mulVec_eq_zero_iff]
-
-variable {H : Type*} [TopologicalSpace H] [SecondCountableTopology H] [ChartedSpace H M]
+    constructor
+    · rintro ⟨j,hj,hissued,hzero⟩
+      exact ⟨j,hj,hissued,(fiberGram_mulVec_eq_zero_iff (R x) (flagVector r j)).mp
+        ((mulVec_flagVector (fiberGram (R x)) r j).trans hzero)⟩
+    · rintro ⟨j,hj,hissued,hzero⟩
+      exact ⟨j,hj,hissued,(mulVec_flagVector (fiberGram (R x)) r j).symm.trans
+        ((fiberGram_mulVec_eq_zero_iff (R x) (flagVector r j)).mpr hzero)⟩
 
 /-- Actual bundle rows give point-eligibility neighborhoods, with no
 global material chart or trivialization. Equality of their relation
 spaces with the global Gram observations is derived above. -/
-theorem physical_point_neighborhoods {L A O : Type*} [Fintype L] [Fintype A] [Fintype O]
+theorem physical_point_neighborhoods {H : Type*} [TopologicalSpace H] [SecondCountableTopology H]
+    [ChartedSpace H M] {L A O : Type*} [Fintype L] [Fintype A] [Fintype O]
     {inc : L → A → Prop} [Fintype (OldRows.Edge inc)] {q : ℕ}
     (name : Fin q ≃ OldRows.Name inc O) (c : OldRows.Edge inc → ℝ) (R : (x : M) → Fin q → W x)
     (hc : ∀ i, Continuous (fun x => TotalSpace.mk' S x (R x i)))
@@ -142,7 +149,7 @@ theorem physical_point_neighborhoods {L A O : Type*} [Fintype L] [Fintype A] [Fi
     (hcore : ∀ a, purePointCore (oldPointSlot name) (fun x => fiberHeldRows (R x)) a ⊆ U a) :
     ∃ V : A → Set M,
       (∀ a, IsOpen (V a) ∧ closure (V a) ⊆ U a) ∧
-      (∀ x w, w ≠ 0 → (∑ i, w i • R x i) = 0 → (∀ i ∉ range (oldPointSlot name), w i = 0) →
+      (∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • R x i) = 0 → (∀ i ∉ range (oldPointSlot name), w i = 0) →
         ∃ a, x ∈ V a) ∧
       (∀ x, (siteCoreNames (fun a => closure (V a)) x).card ≤ 2) ∧
       ∀ a x, x ∈ closure (V a) → ∀ w : Fin q → ℝ,
@@ -210,7 +217,7 @@ theorem exists_physical_retained_masks {n q d : ℕ} (htail : 6400*(2048+1) ≤ 
     ∃ S₀ : Set (Site → M → ℝ), ∃ L₀ : Set (RetainedOldLineName n → M → ℝ),
       S₀.Countable ∧ L₀.Countable ∧ ∃ A : RetainedPlanePoint n → Set M,
       (∀ p, IsOpen (A p) ∧ closure (A p) ⊆ Upt p) ∧
-      (∀ x w, w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range (oldPointSlot name), w i = 0) →
+      (∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range (oldPointSlot name), w i = 0) →
         ∃ p, x ∈ A p) ∧
       (∀ p x, x ∈ closure (A p) → ∀ w : Fin q → ℝ, (∀ i, |w i| ≤ 1) →
         (∃ j, |w j| = 1) → (∑ i, w i • held x i) = 0 → 1/2 < |w (oldPointSlot name p)|) ∧

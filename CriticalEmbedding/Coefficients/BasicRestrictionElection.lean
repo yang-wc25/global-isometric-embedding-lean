@@ -110,7 +110,7 @@ private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪
   obtain ⟨hT,hD,hread,hfull⟩ := basicMarkedLifts e j f B jet U hU hB hj hlift
   have hnull : volume (Prod.fst '' bad) = 0 := by
     apply independentOrdinaryQuadrics_projection_null_of_fixed_form_lifts (Pi.basisFun ℝ (Fin n))
-      Q read T hT ((coordinateStress n).contDiff.comp_contDiffOn hD) hread bad
+      Q read T hT ((contDiff_coordinateStress n).comp_contDiffOn hD) hread bad
     · rintro z ⟨hz,hn,hq⟩
       exact ⟨hz,fun hh => hn (coordinateStress_injective n (hh.trans (map_zero _).symm)),
         coordinateStress_symm _ (basicRestrictionChart_symm _ _ _ _ _),hq⟩

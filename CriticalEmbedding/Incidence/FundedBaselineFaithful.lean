@@ -37,14 +37,15 @@ theorem primary_pair_independent (p q : G × Fin 3) (hne : p ≠ q) (s t : ℝ)
   by_cases hgroup : g = g'
   · subst g'
     have hab : a ≠ b := fun e => hne (e ▸ rfl)
-    have h₀ := h g 0
-    have h₁ := h g 1
-    fin_cases a <;> fin_cases b <;> norm_num [inGroup,primary] at hab h₀ h₁ ⊢ <;> constructor <;> linarith
+    have h₀ : s*primary a 0+t*primary b 0=0 := by simpa [inGroup] using h g 0
+    have h₁ : s*primary a 1+t*primary b 1=0 := by simpa [inGroup] using h g 1
+    fin_cases a <;> fin_cases b <;> first
+      | exact (hab rfl).elim
+      | (constructor <;> norm_num [primary] at h₀ h₁ <;> linarith)
   · obtain ⟨x,hx⟩ := primary_nonzero a
     obtain ⟨y,hy⟩ := primary_nonzero b
-    have hx' := h g x
-    have hy' := h g' y
-    simp only [inGroup,if_pos rfl,if_neg hgroup.symm,if_neg hgroup,mul_zero,add_zero,zero_add] at hx' hy'
+    have hx' : s * primary a x = 0 := by simpa [inGroup,hgroup,Ne.symm hgroup] using h g x
+    have hy' : t * primary b y = 0 := by simpa [inGroup,hgroup,Ne.symm hgroup] using h g' y
     exact ⟨(mul_eq_zero.mp hx').resolve_right hx,(mul_eq_zero.mp hy').resolve_right hy⟩
 
 /-- Only the private coordinates assigned to this quintuple and their
@@ -348,7 +349,7 @@ theorem funded_baseline_corank (layout : Fin 2 → Layout (Fin (m+12)) Q T) (ena
       Module.finrank ℝ (Funded.supportedFirstKernel P (S t ∪ S s)) ≤ 1) →
     (∀ w, Flag r w → (P.submatrix id Sum.inl).mulVec w ≠ 0) →
     (∀ t, combination actual t = 0 → t ≠ 0 → ∀ a, enabled a →
-      LinearIndependent ℝ (fun i : S t ∩ {i | tag i = some a} => P.col i.val)) →
+      LinearIndependent ℝ (fun i : {i // i ∈ S t ∧ tag i = some a} => P.col i.val)) →
     BaselineCorankAtMostOne actual := by
   intro r B actual S hrank hunion hflag hbank
   have hold (a : Name inc I) : Held r (Funded.covectorSquare (old (I := I) (Q := Q) (T := T) c a)) := by
@@ -392,7 +393,7 @@ theorem retained_funded_baseline_corank (hn : 0 < n)
       Module.finrank ℝ (Funded.supportedFirstKernel P (S t ∪ S s)) ≤ 1) →
     (∀ j, Issued r j → flagReading r j (P.submatrix id Sum.inl) ≠ 0) →
     (∀ t, combination actual t = 0 → t ≠ 0 → ∀ a, enabled a →
-      LinearIndependent ℝ (fun i : S t ∩ {i | tag i = some a} => P.col i.val)) →
+      LinearIndependent ℝ (fun i : {i // i ∈ S t ∧ tag i = some a} => P.col i.val)) →
     BaselineCorankAtMostOne actual := by
   intro r B actual S hrank hunion hflag hbank
   apply funded_baseline_corank layout enabled c hc

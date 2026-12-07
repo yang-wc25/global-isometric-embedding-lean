@@ -25,23 +25,60 @@ open scoped BigOperators ContDiff Classical
 abbrev BilinearForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] :=
   E →L[ℂ] E →L[ℂ] ℂ
 
-local instance (n : ℕ) : AddCommMonoid
-    (ComplexRectBlock n n →L[ℂ] BilinearForm (Fin n → ℂ)) :=
-  (inferInstance : NormedAddCommGroup
-    (ComplexRectBlock n n →L[ℂ] BilinearForm (Fin n → ℂ))).toAddCommMonoid
+private noncomputable def stressLastSlot (n : ℕ) (D : ComplexRectBlock n n) (u : Fin n → ℂ) :
+    (Fin n → ℂ) →L[ℂ] ℂ :=
+  finiteCoordinateLinearMap (fun v => ∑ i, ∑ j, D i j * (u i * v j))
+    (by intro v w; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib])
+    (by
+      intro c v
+      simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring)
 
-/-- A matrix as an actual continuous bilinear stress on the coordinate
-covectors. This uses the sums of coordinate readings in both arguments. -/
+private noncomputable def stressBothSlots (n : ℕ) (D : ComplexRectBlock n n) :
+    BilinearForm (Fin n → ℂ) :=
+  finiteCoordinateLinearMap (stressLastSlot n D)
+    (by
+      intro u v
+      ext w
+      change (∑ i, ∑ j, D i j * ((u i+v i)*w j)) =
+        (∑ i, ∑ j, D i j*(u i*w j)) + ∑ i, ∑ j, D i j*(v i*w j)
+      simp only [add_mul, mul_add, Finset.sum_add_distrib])
+    (by
+      intro c u
+      ext v
+      change (∑ i, ∑ j, D i j*((c*u i)*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring)
+
+/-- The genuine coordinate stress, linear in the matrix and both firsts. -/
 noncomputable def coordinateStress (n : ℕ) : ComplexRectBlock n n →L[ℂ] BilinearForm (Fin n → ℂ) :=
-  ∑ i : Fin n, ∑ j : Fin n,
-    ((ContinuousLinearMap.proj j : (Fin n → ℂ) →L[ℂ] ℂ).comp
-      (ContinuousLinearMap.proj i : ComplexRectBlock n n →L[ℂ] (Fin n → ℂ))).smulRight
-      ((ContinuousLinearMap.proj i : (Fin n → ℂ) →L[ℂ] ℂ).smulRight
-        (ContinuousLinearMap.proj j : (Fin n → ℂ) →L[ℂ] ℂ))
+  finiteCoordinateLinearMap (stressBothSlots n)
+    (by
+      intro D C
+      ext u v
+      change (∑ i, ∑ j, (D i j+C i j)*(u i*v j)) =
+        (∑ i, ∑ j, D i j*(u i*v j)) + ∑ i, ∑ j, C i j*(u i*v j)
+      simp only [add_mul, Finset.sum_add_distrib])
+    (by
+      intro c D
+      ext u v
+      change (∑ i, ∑ j, (c*D i j)*(u i*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
+      simp only [Finset.mul_sum, mul_assoc])
 
 theorem coordinateStress_apply {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ) (u v : Fin n → ℂ) :
-    coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := by
-  simp [coordinateStress, ContinuousLinearMap.sum_apply, Finset.sum_apply, smul_eq_mul, mul_assoc]
+    coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := rfl
+
+theorem contDiff_coordinateStress (n : ℕ) : ContDiff ℂ ∞ (fun D : ComplexRectBlock n n => coordinateStress n D) :=
+  (finiteCoordinateLinearMap (fun D : ComplexRectBlock n n => coordinateStress n D)
+    (coordinateStress n).map_add (fun c D => (coordinateStress n).map_smul c D)).contDiff
 
 theorem coordinateStress_injective (n : ℕ) : Function.Injective (coordinateStress n) := by
   intro A B h
@@ -418,7 +455,7 @@ theorem contDiff_equation (b : Branch k n R) :
           fun i => coordinateStress n (z.1 i)) := by
         apply contDiff_pi.mpr
         intro i
-        exact (coordinateStress n).contDiff.comp
+        exact (contDiff_coordinateStress n).comp
           ((contDiff_apply ℂ (fun _ : Fin k => ComplexRectBlock n n) i).comp contDiff_fst)
       exact contDiff_jointPencilSquares.comp (hf.prodMk (contDiff_snd.comp contDiff_snd))
   | some c =>
