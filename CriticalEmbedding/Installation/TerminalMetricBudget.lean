@@ -2824,7 +2824,7 @@ theorem contDiffOn_displacement_of_paid_materials
     apply Finset.sum_congr rfl
     intro e _
     rw [Finset.sum_eq_single_of_mem (w.plan.payName e) (Finset.mem_univ _)]
-    · simp only [if_pos rfl, smul_smul, mul_comm]
+    · simp only [ite_true, smul_smul, mul_comm]
     · intro j _ hne
       rw [if_neg (Ne.symm hne), zero_smul]
   have strong : ContDiffOn ℝ ∞ (packetPosition Finset.univ w.b w.donorColumn) w.domain := by
