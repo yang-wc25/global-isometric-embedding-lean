@@ -53,7 +53,7 @@ abbrev Support (U : Finset (Fin (f+1))) (n : ℕ) := {s : Finset (Fin (f+1)) // 
 
 def selectedNames (s : Support F.unrelated n) : s.val ↪ N :=
   (show s.val ↪ F.unrelated from
-    ⟨fun i => ⟨i.val,s.property.1 i.property⟩,fun _ _ h => Subtype.ext (congrArg Subtype.val h)⟩).trans F.names
+    ⟨fun i => ⟨i.val,s.property.1 i.property⟩,fun _ _ h => Subtype.ext (congrArg (fun j : F.unrelated => (j.val : Fin (f+1))) h)⟩).trans F.names
 
 private theorem selectedName_not_other (s : Support F.unrelated n) (i : {a : N // a ∉ Set.range F.names}) :
     i.val ∉ Set.range (F.selectedNames s) := by
@@ -118,14 +118,14 @@ private theorem complementFirst_smooth (s : Support F.unrelated n) :
   apply contDiffOn_pi.mpr
   intro i
   by_cases hi : i.val ∈ F.unrelated
-  · simpa only [complementFirst,dif_pos hi] using
+  · simpa only [complementFirst,dif_pos hi,Function.comp_def] using
       ((F.ordinaryOutside s ⟨i.val,hi⟩ i.property).contDiff.comp contDiff_snd).contDiffOn
-  · simpa only [complementFirst,dif_neg hi] using
+  · simpa only [complementFirst,dif_neg hi,Function.comp_def] using
       ((contDiffOn_pi.mp F.otherSmooth) (⟨i.val,hi⟩ : {i : Fin (f+1) // i ∉ F.unrelated})).comp
         (F.inputProjection s).contDiff.contDiffOn (F.input_maps s)
 
 private theorem normalized_smooth (pivot : Fin (f+1)) :
-    ContDiff ℝ ∞ (fun x : ProjectiveMark Y f m => pivot.insertNth (1 : ℝ) x.2.1) := by
+    ContDiff ℝ ∞ (fun x : ProjectiveMark Y f m => (pivot.insertNth (1 : ℝ) x.2.1 : Fin (f+1) → ℝ)) := by
   apply contDiff_pi.mpr
   intro i
   rcases pivot.eq_self_or_eq_succAbove i with rfl | ⟨j,rfl⟩
@@ -210,7 +210,11 @@ theorem ae_no_large_material_null (A : FiniteJetAtlas I M) (coords : (Fin p → 
   let S (j : K) := F.supportChart j.1 j.2
   have hdim' : Module.finrank ℝ (ProjectiveMark Y f m) < (n+1).choose 2 := by
     have he : Module.finrank ℝ (ProjectiveMark Y f m) = Module.finrank ℝ Y + f + 2*m := by
-      simp [ProjectiveMark,Module.finrank_prod,Module.finrank_pi] <;> ring
+      have h₂ : Module.finrank ℝ (Fin 2 → Fin m → ℝ) = 2*m := by
+        rw [Module.finrank_pi_fintype]
+        simp [Module.finrank_fin_fun,two_mul]
+      simp only [ProjectiveMark,Module.finrank_prod,Module.finrank_fin_fun,h₂]
+      omega
     rwa [he]
   have common := (elect_material_support_charts A coords f₀ hf (fun _ : K => c) S hn
     (fun _ _ hx => hfoot hx.1) (fun _ => hdim')).1
@@ -222,7 +226,7 @@ theorem ae_no_large_material_null (A : FiniteJetAtlas I M) (coords : (Fin p → 
     simp [unrelatedCount] at hlarge
   obtain ⟨pivot,coef,v',hzero,hsupp⟩ := exists_normalized_M1_null (F.firsts y field)
     (F.H (y,companionRead F.names field)) F.C (F.D y) t v F.unrelated ht hnull
-  obtain ⟨s,hs⟩ := F.support_of_large (fun i => F.D y i*pivot.insertNth 1 coef i) ∅ (by simp) (by rw [hsupp]; exact hlarge)
+  obtain ⟨s,hs⟩ := F.support_of_large (fun i => F.D y i*(pivot.insertNth 1 coef : Fin (f+1) → ℝ) i) ∅ (by simp) (by rw [hsupp]; exact hlarge)
   let x : ProjectiveMark Y f m := (y,coef,v')
   have host : x ∈ (S (s,pivot)).host := ⟨hy,mem_univ _⟩
   have active : (S (s,pivot)).active x := fun j => (hs j.val j.property).1
@@ -424,16 +428,22 @@ def publicBlocks (y : Y) (z : ScalarJets N E) (a : Fin 2) (g : Fin (m+12)) :
 
 theorem first_eq (y : Y) (z : ScalarJets N E) (i : Fin (f+1)) :
     (G.frame y z).mulVec (G.rowFirst i) = G.family.firsts y z i := by
+  change (G.frame y z).mulVec (G.rowFirst i) =
+    (if h : i ∈ G.U then ordinaryRead G.basis G.raw z ⟨i,h⟩ else G.otherFirst (y,companionRead G.raw z) ⟨i,h⟩)
   by_cases hi : i ∈ G.U
-  · simp only [NamedMaterialFamily.firsts,family,dif_pos hi,rowFirst,G.ordinaryName ⟨i,hi⟩]
-    exact pull_ordinary _ _ _ _ _ _ _
+  · rw [dif_pos hi]
+    unfold rowFirst
+    rw [G.ordinaryName (⟨i,hi⟩ : G.U)]
+    exact pull_ordinary (ordinaryRead G.basis G.raw z) (G.A (y,companionRead G.raw z))
+      G.layout G.enabled G.old G.fallback (⟨i,hi⟩ : G.U)
   · have hsid (u : G.U) : G.name i ≠ .inl (.inl u) := by
       intro h
       apply hi
       rw [G.name.injective (h.trans (G.ordinaryName u).symm)]
       exact u.property
-    simp only [NamedMaterialFamily.firsts,family,dif_neg hi,rowFirst,otherFirst,frame]
-    exact pull_other _ _ _ _ _ _ _ hsid
+    rw [dif_neg hi]
+    exact pull_other (ordinaryRead G.basis G.raw z) (G.A (y,companionRead G.raw z))
+      G.layout G.enabled G.old G.fallback (G.name i) hsid
 
 theorem test_eq (y : Y) (z : ScalarJets N E) (t : Fin (f+1) → ℝ) (v : Fin 2 → Fin m → ℝ) :
     evaluate (G.frame y z) (combination (fun i => Funded.covectorSquare (G.rowFirst i)) (fun i => G.D y i*t i) +

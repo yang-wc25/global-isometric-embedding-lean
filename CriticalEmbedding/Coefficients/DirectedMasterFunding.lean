@@ -207,6 +207,56 @@ theorem move_master_seed (pos : 0<n) (A : FiniteJetAtlas I M) (b : Module.Basis 
 /-- All raw, integral, compact row, and sparse graph choices give
 the true finite payments in the same conclusion. The given real
 seed may itself lie on any of the first-harmonic walls. -/
+theorem ae_paid_rewritten_graph_and_prefix_in_menu (C Δ Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
+    (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
+    (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
+    (name : Fin q ≃ FullPositions n pos W) (e : Fin v ≃ PhysicalVertices n W)
+    (names : RawNames n W L L U ↪ N) (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ W)
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E) :
+    ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ w₀ : AllCoordinates n pos U L,
+      ∀ (ρ : OldLine n → M → ℝ) (supply : RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos) → M → ℝ)
+        (θ : Fin 2 → M → ℝ) (bank : Fin 2 → PaidName (Quints n) (Triples n) → M → ℝ),
+      (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ i)) → (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (supply i)) →
+      (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ i)) → (∀ i j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (bank i j)) →
+      ∀ (D : Fin 2 → Set M), (∀ a, IsClosed (D a)) → ∀ V : Set (AllCoordinates n pos U L), IsOpen V → w₀ ∈ V →
+      let atoms := fun i => affineGlobalField A f₀ (coords t) (names i)
+      let read (k : A.centers) (x : E) := affineRestrictedElementaryReadings A f₀ b names
+        (Equiv.refl (Fin n)).toEmbedding (k : M) (coords t,x)
+      let F (m : MasterChoices n) w sh es bs := fun i =>
+        FlagStarRows.scalar (layout m) sh (characterPhysicalFields w atoms) ρ es θ bs (name i)
+      (∀ (k : A.centers) x, x ∈ (extChartAt I (k : M)).target → ∀ g : SparseStarMenu n v C Δ,
+        realTwoComplexSixteen g.val (realSparseMaterialColumns (e.trans channel) w₀.1.1 (read k x))) →
+      rewrittenRowsGood (I := I) (F w₀.2 w₀.1.1 w₀.1.2 supply bank) name D →
+      ∃ (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n),
+        IsCandidatePair pos axis T Nmin z m ∧ ((z.normalized axis,z.normalizedShift),m) ∈ V ∧ Good m ∧
+        Pass Cdrop pos name e names reserve A coords f₀ b t (layout m) z.actualShift (z.integerRead axis) ∧
+        rewrittenRowsGood (I := I) (F m (z.integerRead axis) z.actualShift
+          (fun j x => oldBatchScale z.oldScale₁ z.oldScale₂ j.val.1 * supply j x)
+          (fun a j x => (z.masterScale a : ℝ) * bank a j x)) name D ∧
+        ∀ x : M, ∃ k : A.centers, x ∈ (extChartAt I (k : M)).source ∧
+          ∀ g : SparseStarMenu n v C Δ, ∀ a ≥ n-2, ∀ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank=a →
+            sampledGraphNullity g.val (H₀ * actualSparseColumns (e.trans channel) (z.integerRead axis)
+              (read k (extChartAt I (k : M) x))) ≤ 16*(Δ+1) := by
+  filter_upwards [ae_rewritten_graph_and_prefix_in_menu C Δ Cdrop hn hreserve pos axis T Nmin name e names reserve
+    A coords f₀ hf b] with t ht
+  intro w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv atoms read F hsparse hseed
+  let G := characterPhysicalFields w₀.1.1 atoms
+  have hat (i : RawNames n W L L U) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (atoms i) :=
+    (hf (names i)).add (finiteJetField_contMDiff A (coords t) (names i))
+  have hG (i : PhysicalVertices n W) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) :=
+    linearMaterialPotential_smooth _ atoms hat
+  let slice := (fun m : MasterChoices n => (w₀.1,m)) ⁻¹' V
+  have hopen : IsOpen slice := hV.preimage (continuous_const.prodMk continuous_id)
+  obtain ⟨m₁,hm₁,hden₁,hrow₁⟩ := move_master_seed pos A b name G hG w₀.1.2 ρ supply θ bank
+    hρ hsup hθ hb D hD w₀.2 slice hopen hv hseed
+  let V₁ : Set (AllCoordinates n pos U L) := V ∩ Prod.snd ⁻¹' {m : MasterChoices n | Good m}
+  have hV₁ : IsOpen V₁ := hV.inter (good_open.preimage continuous_snd)
+  obtain ⟨z,m,hpair,hzm,hpass,hrows,hgraph⟩ := ht (w₀.1,m₁) ρ supply θ bank hρ hsup hθ hb
+    D hD V₁ hV₁ ⟨hm₁,hden₁⟩ hsparse hrow₁
+  exact ⟨z,m,hpair,hzm.1,hzm.2,hpass,hrows,hgraph⟩
+
+/-- The same election with the arithmetic data in their original types. -/
 theorem ae_paid_rewritten_graph_and_prefix (C Δ Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
     (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
     (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
@@ -238,23 +288,10 @@ theorem ae_paid_rewritten_graph_and_prefix (C Δ Cdrop : ℕ) (hn : (absoluteCom
           ∀ g : SparseStarMenu n v C Δ, ∀ a ≥ n-2, ∀ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank=a →
             sampledGraphNullity g.val (H₀ * actualSparseColumns (e.trans channel) (z.integerRead axis)
               (read k (extChartAt I (k : M) x))) ≤ 16*(Δ+1) := by
-  filter_upwards [ae_rewritten_graph_and_prefix C Δ Cdrop hn hreserve pos axis T Nmin name e names reserve
-    A coords f₀ hf b] with t ht
+  filter_upwards [ae_paid_rewritten_graph_and_prefix_in_menu C Δ Cdrop hn hreserve pos axis T Nmin name e names reserve A coords f₀ hf b] with t ht
   intro w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv atoms read F hsparse hseed
-  let G := characterPhysicalFields w₀.1.1 atoms
-  have hat (i : RawNames n W L L U) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (atoms i) :=
-    (hf (names i)).add (finiteJetField_contMDiff A (coords t) (names i))
-  have hG (i : PhysicalVertices n W) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) :=
-    linearMaterialPotential_smooth _ atoms hat
-  let slice := (fun m : MasterChoices n => (w₀.1,m)) ⁻¹' V
-  have hopen : IsOpen slice := hV.preimage (continuous_const.prodMk continuous_id)
-  obtain ⟨m₁,hm₁,hden₁,hrow₁⟩ := move_master_seed pos A b name G hG w₀.1.2 ρ supply θ bank
-    hρ hsup hθ hb D hD w₀.2 slice hopen hv hseed
-  let V₁ : Set (AllCoordinates n pos U L) := V ∩ Prod.snd ⁻¹' {m : MasterChoices n | Good m}
-  have hV₁ : IsOpen V₁ := hV.inter (good_open.preimage continuous_snd)
-  obtain ⟨z,m,hzm,hpass,hrows,hgraph⟩ := ht (w₀.1,m₁) ρ supply θ bank hρ hsup hθ hb
-    D hD V₁ hV₁ ⟨hm₁,hden₁⟩ hsparse hrow₁
-  exact ⟨z,m,hzm.1,hzm.2,hpass,hrows,hgraph⟩
+  obtain ⟨z,m,_,h⟩ := ht w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv hsparse hseed
+  exact ⟨z,m,h⟩
 
 end Actual
 

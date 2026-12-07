@@ -225,7 +225,7 @@ theorem coordinateStress_radical_iff (D : RectBlock n n) (hs : (Matrix.of D).IsS
     (x : Fin n → ℝ) : coordinateStress n D x = 0 ↔ (Matrix.of D).mulVec x = 0 := by
   have hrow (i : Fin n) : coordinateStress n D x (Pi.single i 1) =
       (Matrix.of D).mulVec x i := by
-    change (∑ j, ∑ l, D j l * (x j * Pi.single i (1 : ℝ) l)) = _
+    change (∑ j, ∑ l, D j l * (x j * (Pi.single i (1 : ℝ) : Fin n → ℝ) l)) = _
     simp only [Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
       Finset.mem_univ, if_true, Matrix.mulVec, dotProduct, Matrix.of_apply]
     apply Finset.sum_congr rfl
@@ -345,6 +345,14 @@ theorem pencilRadical_projection_null (i j : Fin r ↪ Fin n)
   refine ⟨V, hV, hzV, measure_mono_null ?_ hnull⟩
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨w, ⟨hw.2, (hrelevant w hw.1).2.2⟩, rfl⟩
+
+local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    Module ℝ (Fin k → OrdinaryBilinearForm E) :=
+  (inferInstance : NormedSpace ℝ (Fin k → OrdinaryBilinearForm E)).toModule
+
+local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    Module ℝ ((Fin k → OrdinaryBilinearForm E) × E) :=
+  (inferInstance : NormedSpace ℝ ((Fin k → OrdinaryBilinearForm E) × E)).toModule
 
 def jointPencilSquares {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (z : (Fin k → OrdinaryBilinearForm E) × E) : Fin k → ℝ := pencilSquares z.1 z.2

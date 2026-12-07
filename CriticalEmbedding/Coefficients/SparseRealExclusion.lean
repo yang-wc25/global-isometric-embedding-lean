@@ -120,6 +120,73 @@ section Sparse
 variable {p a v r : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X]
 
+private theorem effectiveSample_smoothOn {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i)
+    (V : Set T) (u : T → SparseWitnessCoordinates ℝ star i z) (P : T → RectBlock a v)
+    (hu : ContDiffOn ℝ ∞ u V) (hP : ContDiffOn ℝ ∞ P V) :
+    ContDiffOn ℝ ∞ (fun t => effectiveSampleRead (sparseWitnessRows star i z (u t)) (P t)) V := by
+  apply contDiffOn_pi.mpr
+  intro b
+  apply contDiffOn_pi.mpr
+  intro q
+  simp only [effectiveSampleRead_apply,Matrix.mul_apply,Matrix.of_apply,Matrix.transpose_apply]
+  apply ContDiffOn.sum
+  intro j _
+  have hr : ContDiff ℝ ∞ (fun w : SparseWitnessCoordinates ℝ star i z => sparseWitnessRows star i z w q j) :=
+    contDiff_pi.mp (contDiff_pi.mp (contDiff_sparseWitnessRows star i z) q) j
+  exact (contDiffOn_pi.mp (contDiffOn_pi.mp hP b) j).mul (hr.comp_contDiffOn hu)
+
+private def sparsePivotZeroSet (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v)
+    (z : SparsePivotSlots star i) (U : Set ((Fin p → ℝ) × X))
+    (P : (Fin p → ℝ) × X → RectBlock a v) :
+    Set ((Fin p → ℝ) × (X × SparseWitnessCoordinates ℝ star i z)) :=
+  {w | let R := sparseWitnessRows star i z w.2.2
+       let F := sparseCentralForm i R
+       let Y := Matrix.of (P (w.1,w.2.1)) * R.transpose
+       (w.1,w.2.1) ∈ U ∧ (R.submatrix id i).det ≠ 0 ∧ F.det ≠ 0 ∧ Y * F * Y.transpose = 0}
+
+private theorem sparsePivotZeroSet_null (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v)
+    (z : SparsePivotSlots star i) (Δ : ℕ) (hdegree : ∀ j, (star j).card ≤ Δ+1)
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (P : (Fin p → ℝ) × X → RectBlock a v) (hP : ContDiffOn ℝ ∞ P U)
+    (hsub : ∀ u : SparseWitnessCoordinates ℝ star i z,
+      ((sparseWitnessRows star i z u).submatrix id i).det ≠ 0 → ∀ w ∈ U,
+        Function.Surjective (fderiv ℝ (fun t => effectiveSampleRead (sparseWitnessRows star i z u) (P (t,w.2))) w.1))
+    (hfee : ∀ c ≤ a, 2*c ≤ r → Module.finrank ℝ X + (r*(Δ+1)-1) < (a-c)*(r-c) + (c+1).choose 2) :
+    volume (Prod.fst '' sparsePivotZeroSet star i z U P) = 0 := by
+  let X' := X × SparseWitnessCoordinates ℝ star i z
+  let R := sparseWitnessRows star i z (K := ℝ)
+  let π := fun w : (Fin p → ℝ) × X' => (w.1,w.2.1)
+  let ν := fun w : (Fin p → ℝ) × X' => w.2.2
+  let V := π ⁻¹' U
+  let D := fun x : X' => sparseCentralForm i (R x.2)
+  let Y := fun w : (Fin p → ℝ) × X' => effectiveSampleRead (R (ν w)) (P (π w))
+  have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
+  have hν : ContDiff ℝ ∞ ν := contDiff_snd.comp contDiff_snd
+  have hV : IsOpen V := hU.preimage hπ.continuous
+  have hproj : ContDiffOn ℝ ∞ (fun w => P (π w)) V :=
+    hP.comp hπ.contDiffOn fun _ h => h
+  have hY : ContDiffOn ℝ ∞ Y V :=
+    effectiveSample_smoothOn star i z V ν (fun w => P (π w)) hν.contDiffOn hproj
+  have hD : ContDiffOn ℝ ∞ (fun w : (Fin p → ℝ) × X' => fun i j => D w.2 i j) V :=
+    ((contDiff_sparseCentralForm star i z).comp hν).contDiffOn
+  refine allEffectiveGramPivots_projection_null (p := p) (a := a) (r := r) (X := X') V hV Y D
+    (fun x => sparseCentralForm_symm i (R x.2)) hY hD (sparsePivotZeroSet star i z U P) ?_ ?_ ?_
+  · intro w hw
+    have hm : Matrix.of (Y w) = Matrix.of (P (π w)) * (R (ν w)).transpose := by
+      ext i j
+      exact effectiveSampleRead_apply _ _ i j
+    exact ⟨hw.1,hw.2.2.1,by rw [hm]; exact hw.2.2.2⟩
+  · intro w hw
+    exact hsub w.2.2 hw.2.1 (w.1,w.2.1) hw.1
+  · intro c hc hcr
+    have hb := sparseWitnessCoordinateBudget (K := ℝ) star i z Δ hdegree
+    change Module.finrank ℝ (X × SparseWitnessCoordinates ℝ star i z) < _
+    rw [Module.finrank_prod]
+    specialize hfee c hc hcr
+    change Module.finrank ℝ (SparseWitnessCoordinates ℝ star i z) + 1 ≤ r*(Δ+1) at hb
+    omega
+
 /-- Eliminate a fixed formal rank after storing precisely its sparse
 pivot rows. The sample derivative is only tested with the sparse
 witness fixed. All coordinates of that witness are paid here. -/
@@ -137,49 +204,9 @@ theorem fixedSparseGramRank_projection_null
       D.IsSymm ∧ D ≠ 0 ∧ (∀ j l, l ∉ star j → D j l = 0) ∧ D.rank = r ∧
       Matrix.of (P w) * D * (Matrix.of (P w)).transpose = 0}) = 0 := by
   classical
-  let W (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) := SparseWitnessCoordinates ℝ star i z
-  let bad (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) :
-      Set ((Fin p → ℝ) × (X × W i z)) :=
-    {w | let R := sparseWitnessRows star i z w.2.2
-         let F := sparseCentralForm i R
-         let Y := Matrix.of (P (w.1,w.2.1)) * R.transpose
-         (w.1,w.2.1) ∈ U ∧ (R.submatrix id i).det ≠ 0 ∧ F.det ≠ 0 ∧ Y * F * Y.transpose = 0}
-  have hnull (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) : volume (Prod.fst '' bad i z) = 0 := by
-    let X' := X × W i z
-    let R := sparseWitnessRows star i z (K := ℝ)
-    let π := fun w : (Fin p → ℝ) × X' => (w.1,w.2.1)
-    let ν := fun w : (Fin p → ℝ) × X' => w.2.2
-    let V := π ⁻¹' U
-    let D := fun x : X' => sparseCentralForm i (R x.2)
-    let Y := fun w : (Fin p → ℝ) × X' => effectiveSampleRead (R (ν w)) (P (π w))
-    have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
-    have hν : ContDiff ℝ ∞ ν := contDiff_snd.comp contDiff_snd
-    have hV : IsOpen V := hU.preimage hπ.continuous
-    have hproj : ContDiffOn ℝ ∞ (fun w => P (π w)) V :=
-      hP.comp hπ.contDiffOn fun _ h => h
-    have hY : ContDiffOn ℝ ∞ Y V := by
-      let Y₀ := fun w : RectBlock a v × W i z => effectiveSampleRead (R w.2) w.1
-      have hY₀ : ContDiff ℝ ∞ Y₀ :=
-        contDiff_effectiveSparseFrame star i z Prod.snd Prod.fst contDiff_fst contDiff_snd
-      exact hY₀.comp_contDiffOn (hproj.prodMk hν.contDiffOn)
-    have hD : ContDiffOn ℝ ∞ (fun w : (Fin p → ℝ) × X' => fun i j => D w.2 i j) V :=
-      ((contDiff_sparseCentralForm star i z).comp hν).contDiffOn
-    apply allEffectiveGramPivots_projection_null (p := p) (a := a) (r := r) (X := X') V hV Y D
-      (fun x => sparseCentralForm_symm i (R x.2)) hY hD (bad i z)
-    · intro w hw
-      have hm : Matrix.of (Y w) = Matrix.of (P (π w)) * (R (ν w)).transpose := by
-        ext i j
-        exact effectiveSampleRead_apply _ _ i j
-      exact ⟨hw.1,hw.2.2.1,by rw [hm]; exact hw.2.2.2⟩
-    · intro w hw
-      exact hsub i z w.2.2 hw.2.1 (w.1,w.2.1) hw.1
-    · intro c hc hcr
-      have hb := sparseWitnessCoordinateBudget (K := ℝ) star i z Δ hdegree
-      change Module.finrank ℝ (X × W i z) < _
-      rw [Module.finrank_prod]
-      specialize hfee c hc hcr
-      change Module.finrank ℝ (W i z) + 1 ≤ r*(Δ+1) at hb
-      omega
+  let bad := fun (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) => sparsePivotZeroSet star i z U P
+  have hnull (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) : volume (Prod.fst '' bad i z) = 0 :=
+    sparsePivotZeroSet_null star i z Δ hdegree U hU P hP (hsub i z) hfee
   apply measure_mono_null (t := ⋃ (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i), Prod.fst '' bad i z)
   · rintro _ ⟨w,⟨hw,D,hs,hn,hstar,hr,hz⟩,rfl⟩
     subst r
@@ -447,7 +474,7 @@ theorem electAffineBoundedRealSparseExclusion
     (show (coords y.1,y.2) ∈ univ ×ˢ target from ⟨mem_univ _,hy.2⟩))).differentiableAt (by simp)
   have hfix := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords y.1) y.2).differentiableAt
   have hsmooth : DifferentiableAt ℝ (fun q => Q (S (raw (q,y.2)))) (coords y.1) :=
-    (Q.comp S).differentiableAt.comp _ (hd.comp _ hfix)
+    (Q.comp S).differentiableAt.comp (coords y.1) (hd.comp (coords y.1) hfix)
   change Function.Surjective (fderiv ℝ ((fun q => Q (S (raw (q,y.2)))) ∘ fun q => coords q) y.1)
   rw [(hsmooth.hasFDerivAt.comp y.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]
   exact hs.comp coords.surjective

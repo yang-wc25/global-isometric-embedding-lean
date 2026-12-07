@@ -91,6 +91,12 @@ import CriticalEmbedding.Coefficients.RewrittenBankCores
 import CriticalEmbedding.Coefficients.RewrittenComplementElection
 import CriticalEmbedding.Coefficients.RewrittenFundingSeed
 import CriticalEmbedding.Coefficients.RewrittenCommonSeed
+import CriticalEmbedding.Coefficients.IntegerMetricElection
+import CriticalEmbedding.Coefficients.PrescribedMetricCoordinates
+import CriticalEmbedding.Coefficients.PrescribedMetricIntegerTransfer
+import CriticalEmbedding.Coefficients.RawScoreKernelWindow
+import CriticalEmbedding.Coefficients.RewrittenShortWitness
+import CriticalEmbedding.Coefficients.RewrittenSiteMasks
 
 /-!
 # Coefficients mainline exports
@@ -181,4 +187,10 @@ material point. No uniform norm or smooth global stress is inferred
 from that pointwise separation. The integer geometry election retains
 the same material fields, real shifts, compact disabled sets, full row
 corank, complementary independence and chronological prefix bounds.
+The original smooth Riemannian metric now enters the same integer
+election directly. Actual row scales preserve its intrinsic separation.
+C05 uses compact bounds for the actual score-relation spaces and the
+same countable numerical library. The rewritten scalar loss has its
+actual finite colored sites, with the original flag cutoffs retained
+when choosing the later donor masks.
 -/

@@ -368,20 +368,21 @@ def scalarMetricSeparation {pos : 0 < n} (name : Fin q ≃ FullPositions n pos I
 issued scalar rows entry by entry, including the old intervention and
 each disabled bank. Equality of their zero sets alone would not imply
 this fixed-right-side assertion. -/
-theorem prescribedMetricStress_on_scalarProgram (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
+theorem prescribedMetricStress_on_cutoffs (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
     (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
     (c : Edge (oldIncidence pos) → ℝ) (name : Fin q ≃ FullPositions n pos I₀)
-    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a))
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a))
+    (hρ : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ l)) (hnρ : ∀ l y, 0 ≤ ρ l y)
+    (hd : ∀ l k, l ≠ k → Disjoint (tsupport (ρ l)) (tsupport (ρ k)))
     (hn : ∀ a y, 0 ≤ θ a y) (raw : Original n I₀ V U ⊕ Supplies pos → M → ℝ)
     (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
     (x : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (g : Matrix (Fin n) (Fin n) ℝ) :
     let G := characterPhysicalFields w (fun i => raw (.inl i))
     let supp := fun j => raw (.inr (.inl j))
     let bank := fun a j => raw (.inr (.inr (a,j)))
-    MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf →
     measuredMetricSeparation (I := I) pos w layout c name ρ θ raw x b g →
     scalarMetricSeparation (I := I) name (scalar layout c G ρ supp θ bank) x b g := by
-  intro G supp bank prog htest
+  intro G supp bank htest
   let o := activeLine ρ x
   let en a := θ a x = 0
   let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
@@ -395,12 +396,12 @@ theorem prescribedMetricStress_on_scalarProgram (pos : 0 < n) (w : CharacterNumb
   let r := fun i => tableFirst layout en (old (keptScale c o)) (fallback (keptScale c o)) ((name.trans (fullEquiv o)) i)
   let issued := scalar layout c G ρ supp θ bank
   have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
-  have hS := starFields_smooth o c G ρ supp hG prog.smooth (fun i => hraw (.inr (.inl i)))
+  have hS := starFields_smooth o c G ρ supp hG hρ (fun i => hraw (.inr (.inl i)))
   have hcol (i) (hi : live en i) : P.col i = (basisFirstMatrix b α).col i := by
     have he := live_material_potentials pos w layout c ρ θ o en raw i hi
     exact congrArg (fun φ => fun k => intrinsicScalarFirst (I := I) φ x (b k)) he
   have hfirst (i : Fin q) : intrinsicScalarFirst (I := I) (issued (name i)) x = linearMaterialFirst (r i) α :=
-    (scalar_first_on_graph layout c G ρ sf supp θ bank prog hG (fun _ => hraw _) x (name i)).trans
+    (scalar_first_on_graph_of_cutoffs layout c G ρ supp θ bank hρ hnρ hd hG (fun _ => hraw _) x (name i)).trans
       (rewrittenFundedScalar_first layout (keptScale c o) S θ bank hS hθ (fun _ _ => hraw _) hn x
         ((name.trans (fullEquiv o)) i))
   have hread (i : Fin q) : P.mulVec (r i) = fun k => intrinsicScalarFirst (I := I) (issued (name i)) x (b k) := by
@@ -423,6 +424,24 @@ theorem prescribedMetricStress_on_scalarProgram (pos : 0 < n) (w : CharacterNumb
       ∀ i, realMetricPair (actualRows P B i) Q = 0 at htest
   rw [he] at htest
   exact htest
+
+/-- A geometric flag program supplies the same cutoff properties. -/
+theorem prescribedMetricStress_on_scalarProgram (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
+    (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (c : Edge (oldIncidence pos) → ℝ) (name : Fin q ≃ FullPositions n pos I₀)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a))
+    (hn : ∀ a y, 0 ≤ θ a y) (raw : Original n I₀ V U ⊕ Supplies pos → M → ℝ)
+    (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
+    (x : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (g : Matrix (Fin n) (Fin n) ℝ) :
+    let G := characterPhysicalFields w (fun i => raw (.inl i))
+    let supp := fun j => raw (.inr (.inl j))
+    let bank := fun a j => raw (.inr (.inr (a,j)))
+    MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf →
+    measuredMetricSeparation (I := I) pos w layout c name ρ θ raw x b g →
+    scalarMetricSeparation (I := I) name (scalar layout c G ρ supp θ bank) x b g := by
+  intro G supp bank prog
+  exact prescribedMetricStress_on_cutoffs pos w layout c name ρ θ hθ prog.smooth
+    (fun l y => (prog.range l ⟨y,rfl⟩).1) prog.disjoint hn raw hraw x b g
 
 /-- The metric detector is obtained on the same conull raw event as all
 the fixed candidates. A subsequent election of an admissible flag

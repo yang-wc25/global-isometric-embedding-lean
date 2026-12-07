@@ -6,6 +6,7 @@ import CriticalEmbedding.Incidence.BaselineDetectorElection
 import CriticalEmbedding.Incidence.BaselineBlockClassification
 import CriticalEmbedding.Incidence.CodeDistance
 import CriticalEmbedding.Incidence.CommonCover
+import CriticalEmbedding.Incidence.CoupledQuintuplePayment
 import CriticalEmbedding.Incidence.FlaggedStarRewrite
 import CriticalEmbedding.Incidence.FundedRegisterRows
 import CriticalEmbedding.Incidence.FundedBaselineFaithful
@@ -48,5 +49,8 @@ family with total sparse witness cost O(nS). The released inventory is
 an exact count of the original ordinary measurement names.
 The registered physical frame now identifies its two actual banks and its
 funded names with that inventory. The same affine family supplies the bounded
-baseline tests and an actual short relation witness.
+baseline tests and an actual short relation witness. The five-slot
+identity now uses the actual finite measuring inverse, the same solved
+scalar family and its full positive coupling. Its tangent primitive and
+receiver square share a positive interval with all compact strict windows.
 -/

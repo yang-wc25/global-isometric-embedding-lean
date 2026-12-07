@@ -162,9 +162,41 @@ variable {W L U N Mark E H M : Type*} [Fintype W] [Fintype L] [Fintype U] [Finty
 abbrev AllCoordinates (n : ℕ) (pos : 0<n) (U L : Type*) :=
   RegionSpace n pos U L (Bank n) × MasterChoices n
 
+/-- The arithmetic candidate and both sets of directed shifts have
+indices in the fixed countable library used by the raw transversality
+statements. -/
+def IsCandidatePair (pos : 0<n) (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20))
+    (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
+    (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n) : Prop :=
+  ∃ (i : RegionIndex n pos U L (Bank n)) (j : MasterIndex n),
+    z = candidate pos axis T Nmin i ∧ m = masterCandidate j
+
 /-- Almost every single raw tuple supports choices in *every* later
 open region even if both sets of directed master shifts are selected
 only after the raw tuple. -/
+theorem ae_joint_windows_in_menu (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
+    (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
+    (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
+    (name : Fin q ≃ FullPositions n pos W) (e : Fin v ≃ PhysicalVertices n W)
+    (names : RawNames n W L L U ↪ N) (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ W)
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (basis : Module.Basis (Fin n) ℝ E) :
+    ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ V : Set (AllCoordinates n pos U L), IsOpen V → V.Nonempty →
+      ∃ (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n),
+        IsCandidatePair pos axis T Nmin z m ∧ ((z.normalized axis,z.normalizedShift),m) ∈ V ∧
+        Pass Cdrop pos name e names reserve A coords f₀ basis t (layout m) z.actualShift (z.integerRead axis) := by
+  have hall : ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ j : MasterIndex n, ∀ i : RegionIndex n pos U L (Bank n),
+      let z := candidate pos axis T Nmin i
+      Pass Cdrop pos name e names reserve A coords f₀ basis t (layout (masterCandidate j))
+        z.actualShift (z.integerRead axis) :=
+    ae_all_iff.mpr fun j => ae_candidates Cdrop hn hreserve pos axis T Nmin name e names reserve
+      A coords f₀ hf basis (fun _ => layout (masterCandidate j))
+  filter_upwards [hall] with t ht
+  intro V hV hne
+  obtain ⟨i,j,hij⟩ := paired_candidates_dense pos axis T Nmin V hV hne
+  exact ⟨candidate pos axis T Nmin i,masterCandidate j,⟨i,j,rfl,rfl⟩,hij,ht j i⟩
+
+/-- The same election with the arithmetic data in their original types. -/
 theorem ae_joint_windows (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
     (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
     (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
@@ -176,16 +208,10 @@ theorem ae_joint_windows (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).cho
       ∃ (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n),
         ((z.normalized axis,z.normalizedShift),m) ∈ V ∧
         Pass Cdrop pos name e names reserve A coords f₀ basis t (layout m) z.actualShift (z.integerRead axis) := by
-  have hall : ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ j : MasterIndex n, ∀ i : RegionIndex n pos U L (Bank n),
-      let z := candidate pos axis T Nmin i
-      Pass Cdrop pos name e names reserve A coords f₀ basis t (layout (masterCandidate j))
-        z.actualShift (z.integerRead axis) :=
-    ae_all_iff.mpr fun j => ae_candidates Cdrop hn hreserve pos axis T Nmin name e names reserve
-      A coords f₀ hf basis (fun _ => layout (masterCandidate j))
-  filter_upwards [hall] with t ht
+  filter_upwards [ae_joint_windows_in_menu Cdrop hn hreserve pos axis T Nmin name e names reserve A coords f₀ hf basis] with t ht
   intro V hV hne
-  obtain ⟨i,j,hij⟩ := paired_candidates_dense pos axis T Nmin V hV hne
-  exact ⟨candidate pos axis T Nmin i,masterCandidate j,hij,ht j i⟩
+  obtain ⟨z,m,_,h⟩ := ht V hV hne
+  exact ⟨z,m,h⟩
 
 variable [CompactSpace M]
 
@@ -195,6 +221,90 @@ intersect these open tests with every compact sparse graph chart.
 The integral restoration acts on the entire scalar potential, including
 its correction fields. The eventual integer table also satisfies all
 prefix counts there, with these very same selected master shifts. -/
+theorem ae_rewritten_graph_and_prefix_in_menu (C Δ Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
+    (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
+    (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
+    (name : Fin q ≃ FullPositions n pos W) (e : Fin v ≃ PhysicalVertices n W)
+    (names : RawNames n W L L U ↪ N) (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ W)
+    (A : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E) :
+    ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ w₀ : AllCoordinates n pos U L,
+      ∀ (ρ : OldLine n → M → ℝ) (supply : RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos) → M → ℝ)
+        (θ : Fin 2 → M → ℝ) (bank : Fin 2 → PaidName (Quints n) (Triples n) → M → ℝ),
+      (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ i)) → (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (supply i)) →
+      (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ i)) → (∀ i j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (bank i j)) →
+      ∀ (D : Fin 2 → Set M), (∀ a, IsClosed (D a)) → ∀ V : Set (AllCoordinates n pos U L), IsOpen V → w₀ ∈ V →
+      let atoms := fun i => affineGlobalField A f₀ (coords t) (names i)
+      let read (k : A.centers) (x : E) := affineRestrictedElementaryReadings A f₀ b names
+        (Equiv.refl (Fin n)).toEmbedding (k : M) (coords t,x)
+      let F (m : MasterChoices n) w sh es bs := fun i =>
+        FlagStarRows.scalar (layout m) sh (characterPhysicalFields w atoms) ρ es θ bs (name i)
+      (∀ (k : A.centers) x, x ∈ (extChartAt I (k : M)).target → ∀ g : SparseStarMenu n v C Δ,
+        realTwoComplexSixteen g.val (realSparseMaterialColumns (e.trans channel) w₀.1.1 (read k x))) →
+      rewrittenRowsGood (I := I) (F w₀.2 w₀.1.1 w₀.1.2 supply bank) name D →
+      ∃ (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n),
+        IsCandidatePair pos axis T Nmin z m ∧ ((z.normalized axis,z.normalizedShift),m) ∈ V ∧
+        Pass Cdrop pos name e names reserve A coords f₀ b t (layout m) z.actualShift (z.integerRead axis) ∧
+        rewrittenRowsGood (I := I) (F m (z.integerRead axis) z.actualShift
+          (fun j x => oldBatchScale z.oldScale₁ z.oldScale₂ j.val.1 * supply j x)
+          (fun a j x => (z.masterScale a : ℝ) * bank a j x)) name D ∧
+        ∀ x : M, ∃ k : A.centers, x ∈ (extChartAt I (k : M)).source ∧
+          ∀ g : SparseStarMenu n v C Δ, ∀ a ≥ n-2, ∀ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank=a →
+            sampledGraphNullity g.val (H₀ * actualSparseColumns (e.trans channel) (z.integerRead axis)
+              (read k (extChartAt I (k : M) x))) ≤ 16*(Δ+1) := by
+  filter_upwards [ae_joint_windows_in_menu Cdrop hn hreserve pos axis T Nmin name e names reserve A coords f₀ hf b] with t ht
+  intro w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv atoms read F hsparse hseed
+  let P := AllCoordinates n pos U L
+  have hat (i : RawNames n W L L U) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (atoms i) :=
+    (hf (names i)).add (finiteJetField_contMDiff A (coords t) (names i))
+  let G (i : PhysicalVertices n W) (z : P) := characterPhysicalFields z.1.1 atoms i
+  have hG (i) : AtlasFirstFamily A b (G i) := numericalScalar_atlasFirstFamily A b
+    (fun z : P => z.1.1) (continuous_fst.comp continuous_fst) atoms hat (channel i)
+  let sh (z : P) := z.1.2
+  have hc (j) : Continuous (fun z : P => sh z j) := (continuous_apply j).comp (continuous_snd.comp continuous_fst)
+  have hFam := rewritten_family pos A b (fun z : P => z.2) continuous_snd sh hc G hG ρ supply θ bank hρ hsup hθ hb
+  let fields (z : P) := F z.2 z.1.1 z.1.2 supply bank
+  obtain ⟨V₀,hV₀,hbase,hrows⟩ := compact_row_window pos A b name D hD fields (fun i => hFam (name i)) w₀ hseed
+  obtain ⟨K,hK,hsrc,hcover⟩ := compactSparseAtlasCores A
+  have each (j : A.centers) := numericalSparseCoreNeighborhood C Δ A f₀ hf b names (e.trans channel) (j : M)
+    (K j) (hK j) (hsrc j) (coords t) w₀.1.1 (fun x hx => hsparse j _
+      ((extChartAt I (j : M)).map_source (hsrc j hx)))
+  choose O hO hmem works using each
+  let region : Set P := (V ∩ V₀) ∩ (fun z : P => z.1.1) ⁻¹' (⋂ j, O j)
+  have hopen : IsOpen region := (hV.inter hV₀).inter ((isOpen_iInter_of_finite hO).preimage
+    (continuous_fst.comp continuous_fst))
+  obtain ⟨z,m,hpair,hz,hpass⟩ := ht region hopen ⟨w₀,⟨hv,hbase⟩,mem_iInter.mpr hmem⟩
+  let w' := z.normalized axis
+  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let d (a : Fin 2) := (z.masterScale a : ℝ)
+  let scl (i : Fin q) := heldScalarScale s d (name i)
+  have hnz (i : Fin q) : scl i ≠ 0 := by
+    rcases h : name i with (a | (j | k)) | ⟨a,k⟩
+    · simp [scl,h,heldScalarScale]
+    · simpa [scl,h,heldScalarScale,s] using (oldBatchScale_pos z.oldPositive.1 z.oldPositive.2 j.val.1).ne'
+    · simp [scl,h,heldScalarScale]
+    · simpa [scl,h,heldScalarScale,d] using (z.masterPositive a).1.ne'
+  have restore : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
+  have vf : characterPhysicalFields (z.integerRead axis) atoms = fun i x =>
+      vertexScalarScale s d i * characterPhysicalFields w' atoms i x := funext (characterPhysicalFields_integer z axis atoms)
+  have heq : F m (z.integerRead axis) z.actualShift (fun j x => s j.val.1 * supply j x) (fun a j x => d a * bank a j x) =
+      fun i x => scl i * F m w' z.normalizedShift supply bank i x := by
+    dsimp only [F]
+    rw [vf,restore]
+    funext i
+    exact rewrittenScalar_scaled (layout m) z.normalizedShift (characterPhysicalFields w' atoms) ρ supply θ bank s d (name i)
+  refine ⟨z,m,hpair,hz.1.1,hpass,?_,?_⟩
+  · rw [heq]
+    exact rewrittenRowsGood_scale _ (fun i => (hFam (name i)).1 ((w',z.normalizedShift),m))
+      scl hnz name D (hrows _ hz.1.2)
+  · intro x
+    obtain ⟨k,hk⟩ := hcover x
+    refine ⟨k,hsrc k hk,?_⟩
+    intro g a ha H₀ hr
+    exact (z.integerNullity_le_normalized axis (e.trans channel) g.val H₀ _).trans
+      (works k w' (mem_iInter.mp hz.2 k) x hk g a ha H₀ hr)
+
+/-- The same election with the arithmetic data in their original types. -/
 theorem ae_rewritten_graph_and_prefix (C Δ Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose ≤ n)
     (hreserve : max 36 (4*Cdrop+4) ≤ n) (pos : 0<n)
     (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20)) (T : Fin 2 → Matrix Mark (Bank n) ℚ) (Nmin : Fin 2 → ℕ)
@@ -226,57 +336,10 @@ theorem ae_rewritten_graph_and_prefix (C Δ Cdrop : ℕ) (hn : (absoluteComplexS
           ∀ g : SparseStarMenu n v C Δ, ∀ a ≥ n-2, ∀ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank=a →
             sampledGraphNullity g.val (H₀ * actualSparseColumns (e.trans channel) (z.integerRead axis)
               (read k (extChartAt I (k : M) x))) ≤ 16*(Δ+1) := by
-  filter_upwards [ae_joint_windows Cdrop hn hreserve pos axis T Nmin name e names reserve A coords f₀ hf b] with t ht
+  filter_upwards [ae_rewritten_graph_and_prefix_in_menu C Δ Cdrop hn hreserve pos axis T Nmin name e names reserve A coords f₀ hf b] with t ht
   intro w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv atoms read F hsparse hseed
-  let P := AllCoordinates n pos U L
-  have hat (i : RawNames n W L L U) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (atoms i) :=
-    (hf (names i)).add (finiteJetField_contMDiff A (coords t) (names i))
-  let G (i : PhysicalVertices n W) (z : P) := characterPhysicalFields z.1.1 atoms i
-  have hG (i) : AtlasFirstFamily A b (G i) := numericalScalar_atlasFirstFamily A b
-    (fun z : P => z.1.1) (continuous_fst.comp continuous_fst) atoms hat (channel i)
-  let sh (z : P) := z.1.2
-  have hc (j) : Continuous (fun z : P => sh z j) := (continuous_apply j).comp (continuous_snd.comp continuous_fst)
-  have hFam := rewritten_family pos A b (fun z : P => z.2) continuous_snd sh hc G hG ρ supply θ bank hρ hsup hθ hb
-  let fields (z : P) := F z.2 z.1.1 z.1.2 supply bank
-  obtain ⟨V₀,hV₀,hbase,hrows⟩ := compact_row_window pos A b name D hD fields (fun i => hFam (name i)) w₀ hseed
-  obtain ⟨K,hK,hsrc,hcover⟩ := compactSparseAtlasCores A
-  have each (j : A.centers) := numericalSparseCoreNeighborhood C Δ A f₀ hf b names (e.trans channel) (j : M)
-    (K j) (hK j) (hsrc j) (coords t) w₀.1.1 (fun x hx => hsparse j _
-      ((extChartAt I (j : M)).map_source (hsrc j hx)))
-  choose O hO hmem works using each
-  let region : Set P := (V ∩ V₀) ∩ (fun z : P => z.1.1) ⁻¹' (⋂ j, O j)
-  have hopen : IsOpen region := (hV.inter hV₀).inter ((isOpen_iInter_of_finite hO).preimage
-    (continuous_fst.comp continuous_fst))
-  obtain ⟨z,m,hz,hpass⟩ := ht region hopen ⟨w₀,⟨hv,hbase⟩,mem_iInter.mpr hmem⟩
-  let w' := z.normalized axis
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
-  let d (a : Fin 2) := (z.masterScale a : ℝ)
-  let scl (i : Fin q) := heldScalarScale s d (name i)
-  have hnz (i : Fin q) : scl i ≠ 0 := by
-    rcases h : name i with (a | (j | k)) | ⟨a,k⟩
-    · simp [scl,h,heldScalarScale]
-    · simpa [scl,h,heldScalarScale,s] using (oldBatchScale_pos z.oldPositive.1 z.oldPositive.2 j.val.1).ne'
-    · simp [scl,h,heldScalarScale]
-    · simpa [scl,h,heldScalarScale,d] using (z.masterPositive a).1.ne'
-  have restore : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
-  have vf : characterPhysicalFields (z.integerRead axis) atoms = fun i x =>
-      vertexScalarScale s d i * characterPhysicalFields w' atoms i x := funext (characterPhysicalFields_integer z axis atoms)
-  have heq : F m (z.integerRead axis) z.actualShift (fun j x => s j.val.1 * supply j x) (fun a j x => d a * bank a j x) =
-      fun i x => scl i * F m w' z.normalizedShift supply bank i x := by
-    dsimp only [F]
-    rw [vf,restore]
-    funext i
-    exact rewrittenScalar_scaled (layout m) z.normalizedShift (characterPhysicalFields w' atoms) ρ supply θ bank s d (name i)
-  refine ⟨z,m,hz.1.1,hpass,?_,?_⟩
-  · rw [heq]
-    exact rewrittenRowsGood_scale _ (fun i => (hFam (name i)).1 ((w',z.normalizedShift),m))
-      scl hnz name D (hrows _ hz.1.2)
-  · intro x
-    obtain ⟨k,hk⟩ := hcover x
-    refine ⟨k,hsrc k hk,?_⟩
-    intro g a ha H₀ hr
-    exact (z.integerNullity_le_normalized axis (e.trans channel) g.val H₀ _).trans
-      (works k w' (mem_iInter.mp hz.2 k) x hk g a ha H₀ hr)
+  obtain ⟨z,m,_,h⟩ := ht w₀ ρ supply θ bank hρ hsup hθ hb D hD V hV hv hsparse hseed
+  exact ⟨z,m,h⟩
 
 end Election
 

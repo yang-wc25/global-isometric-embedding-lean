@@ -137,10 +137,11 @@ theorem starFields_smooth (o : Option L) (c : Edge inc → ℝ) (G : FundingVert
 
 /-- At the material point the globally smooth scalar and the scalar
 built from the one selected finite graph have equal true differentials. -/
-theorem scalar_first_on_graph (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c : Edge inc → ℝ)
-    (G : FundingVertex L A I₀ Q T m → M → ℝ) (ρ sf : L → M → ℝ) (supply : Edge inc → M → ℝ)
+theorem scalar_first_on_graph_of_cutoffs (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c : Edge inc → ℝ)
+    (G : FundingVertex L A I₀ Q T m → M → ℝ) (ρ : L → M → ℝ) (supply : Edge inc → M → ℝ)
     (θ : Fin 2 → M → ℝ) (bank : Fin 2 → PaidName Q T → M → ℝ)
-    (p : MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf)
+    (hρ : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ l)) (hn : ∀ l y, 0 ≤ ρ l y)
+    (hd : ∀ l k, l ≠ k → Disjoint (tsupport (ρ l)) (tsupport (ρ k)))
     (hG : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i)) (hs : ∀ e, ContMDiff I 𝓘(ℝ,ℝ) ∞ (supply e))
     (x : M) (name : FullName (Name inc I₀) Q T) :
     let o := activeLine ρ x
@@ -153,14 +154,35 @@ theorem scalar_first_on_graph (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c : 
   · by_cases h : some e.val.1 = o
     · rw [fullEquiv_edge,dif_pos h] <;> rfl
     · let l : Kept (activeLine ρ x) := ⟨e.val.1,h⟩
-      have hz := kept_zero p x l
+      have hz : ρ l.val x = 0 := by
+        by_cases hex : ∃ j, 0 < ρ j x
+        · have hne : l.val ≠ hex.choose := by
+            simpa only [activeLine,dif_pos hex,Option.some.injEq] using l.property
+          by_contra hbad
+          exact Set.disjoint_left.mp (hd _ _ hne) (subset_tsupport _ hbad)
+            (subset_tsupport _ hex.choose_spec.ne')
+        · exact le_antisymm (le_of_not_gt (fun h => hex ⟨l.val,h⟩)) (hn _ _)
       have hjet := (cutoff_rewrite_first_jet_at_zero ((edgeBase_smooth c G hG e).mdifferentiableAt (by simp))
-        ((p.smooth e.val.1).mdifferentiableAt (by simp)) ((hs e).mdifferentiableAt (by simp))
-        (fun y => (p.range e.val.1 ⟨y,rfl⟩).1) hz).2
+        ((hρ e.val.1).mdifferentiableAt (by simp)) ((hs e).mdifferentiableAt (by simp))
+        (hn e.val.1) hz).2
       rw [fullEquiv_edge,dif_neg h]
       exact congrArg ContinuousLinearMap.toLinearMap hjet
   · rfl
   · rfl
+
+/-- The elected flag program supplies the geometric cutoff properties. -/
+theorem scalar_first_on_graph (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c : Edge inc → ℝ)
+    (G : FundingVertex L A I₀ Q T m → M → ℝ) (ρ sf : L → M → ℝ) (supply : Edge inc → M → ℝ)
+    (θ : Fin 2 → M → ℝ) (bank : Fin 2 → PaidName Q T → M → ℝ)
+    (p : MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf)
+    (hG : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i)) (hs : ∀ e, ContMDiff I 𝓘(ℝ,ℝ) ∞ (supply e))
+    (x : M) (name : FullName (Name inc I₀) Q T) :
+    let o := activeLine ρ x
+    intrinsicScalarFirst (I := I) (scalar layout c G ρ supply θ bank name) x =
+      intrinsicScalarFirst (I := I) (rewrittenFundedScalar layout (keptScale c o)
+        (starFields o c G ρ supply) θ bank (fullEquiv o name)) x :=
+  scalar_first_on_graph_of_cutoffs layout c G ρ supply θ bank p.smooth
+    (fun l x => (p.range l ⟨x,rfl⟩).1) p.disjoint hG hs x name
 
 /-- The edge renaming preserves all true square relations in the very
 same held positions. The new matrix uses the actual material firsts

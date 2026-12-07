@@ -144,7 +144,7 @@ theorem oldOptionalMask_le_actual (star : A → Finset L) (fallback : L)
   intro tag
   unfold oldOptionalMask
   apply mul_le_mul_of_nonneg_left _ (sub_nonneg.mpr (hf i (mem_range_self x)).2)
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro s _
     exact sub_nonneg.mpr (hs s (mem_range_self x)).2
   · intro s _
