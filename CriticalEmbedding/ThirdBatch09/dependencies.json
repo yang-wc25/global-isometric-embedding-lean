@@ -274,7 +274,7 @@
       "parent": "I04/L01 high-order actual normal response",
       "file": "WeightedPolarResponse.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
-      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
+      "status": "canonical; Colab target build exit0; public standard axioms exit0; full type evidence recorded",
       "contract_sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
       "contract_git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22",
       "claim": 7462721854,
@@ -372,7 +372,30 @@
       "last_native_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/680feb6053ddc46beee90ffbf3a3e5e6cf90a282/runs/20261207-080959-c7475756619",
       "historical_status": "second-native-failed; third-proof-only-repair-awaits-Colab",
       "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
-      "selected_build_request": 7476748178
+      "selected_build_request": 7476748178,
+      "native_acceptance": {
+        "request_comment_id": 7476748178,
+        "receipt_comment_id": 7478307623,
+        "source_ref": "bc16316e35f1863c3ff0d49edd5940b5806b5568",
+        "receipt_ref": "126db43d68c03f4722175ac65d71d831fb7231ed",
+        "receipt_directory": "runs/20261207-095415-c7476748178/",
+        "lake_build_exit": 0,
+        "lake_build_seconds": 3.98,
+        "public_query_exit": 0,
+        "public_query_seconds": 5.47,
+        "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "source_note": "The previously queued fixed-revision request used its existing overlays. The same source texts were already copied to canonical modules in 5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1. No new overlay or companion file was created for this acceptance.",
+        "full_type_evidence": {
+          "request_comment_id": 7476748178,
+          "note": "The latest public query prints this full type without elisions."
+        }
+      }
     },
     {
       "id": "T3.09.WPR1.C",
@@ -517,7 +540,7 @@
       "file": "SmoothedComparisonHessianJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
       "claim": 7463250213,
-      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
+      "status": "canonical; Colab target build exit0; public standard axioms exit0; full type evidence recorded",
       "contract_sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
       "contract_git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc",
       "quantifier_order": "fixed n,M and instances,M0,J,L,P,T -> K>0 -> B>=0 -> actual scales and global data",
@@ -585,7 +608,35 @@
       "last_native_module_event": "Second run Built this exact module in 15s with two style warnings; combined build failed elsewhere and all queries failed imports.",
       "historical_status": "ordinary-module-built; actual-axiom-query-pending",
       "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
-      "selected_build_request": 7476748178
+      "selected_build_request": 7476748178,
+      "native_acceptance": {
+        "request_comment_id": 7476748178,
+        "receipt_comment_id": 7478307623,
+        "source_ref": "bc16316e35f1863c3ff0d49edd5940b5806b5568",
+        "receipt_ref": "126db43d68c03f4722175ac65d71d831fb7231ed",
+        "receipt_directory": "runs/20261207-095415-c7476748178/",
+        "lake_build_exit": 0,
+        "lake_build_seconds": 3.98,
+        "public_query_exit": 0,
+        "public_query_seconds": 5.47,
+        "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "source_note": "The previously queued fixed-revision request used its existing overlays. The same source texts were already copied to canonical modules in 5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1. No new overlay or companion file was created for this acceptance.",
+        "full_type_evidence": {
+          "request_comment_id": 7476257101,
+          "receipt_ref": "2d7ec87139c8d9ab0a492b59040b9ad416319012",
+          "receipt_directory": "runs/20261207-084535-c7476257101/",
+          "command": "lake env lean CriticalEmbedding/ThirdBatch09/verification/native-repair-03/SmoothedComparisonHessianQuery.lean",
+          "exit_code": 0,
+          "duration_seconds": 6.59,
+          "note": "This prior query prints the full same-source HG1 type without elisions. The latest default query has nine display elisions but its actual axiom query succeeds."
+        }
+      }
     },
     {
       "id": "T3.09.HG1.C",
@@ -1311,7 +1362,7 @@
       "parent": "T3.09.WPR1 / same-response amplitude retention",
       "file": "WeightedPolarResponseAmplitude.lean",
       "kind": "same-divided-polar-response-all-positive-amplitudes",
-      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
+      "status": "canonical; Colab target build exit0; public standard axioms exit0; full type evidence recorded",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude"
       ],
@@ -1477,7 +1528,30 @@
       },
       "historical_status": "revised-source-reviewed-uncompiled",
       "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
-      "selected_build_request": 7476748178
+      "selected_build_request": 7476748178,
+      "native_acceptance": {
+        "request_comment_id": 7476748178,
+        "receipt_comment_id": 7478307623,
+        "source_ref": "bc16316e35f1863c3ff0d49edd5940b5806b5568",
+        "receipt_ref": "126db43d68c03f4722175ac65d71d831fb7231ed",
+        "receipt_directory": "runs/20261207-095415-c7476748178/",
+        "lake_build_exit": 0,
+        "lake_build_seconds": 3.98,
+        "public_query_exit": 0,
+        "public_query_seconds": 5.47,
+        "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "source_note": "The previously queued fixed-revision request used its existing overlays. The same source texts were already copied to canonical modules in 5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1. No new overlay or companion file was created for this acceptance.",
+        "full_type_evidence": {
+          "request_comment_id": 7476748178,
+          "note": "The latest public query prints this full type without elisions."
+        }
+      }
     },
     {
       "id": "T3.09.HG1.RG",
