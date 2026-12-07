@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:11:13Z",
+  "commit_sha": "a8039f55f886b03ea0904b7564270d2f808ac081",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 11
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.RealSliceDimension",
+    "CriticalEmbedding.Endpoint.ElectedTerminalPayments"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.ae_realSliceOrdinaryPolarRank",
+    "CriticalEmbedding.Endpoint.ae_realSliceRankInertia",
+    "CriticalEmbedding.Endpoint.elected_terminal_receiver_payments",
+    "CriticalEmbedding.Endpoint.elected_all_terminal_payments",
+    "CriticalEmbedding.Endpoint.WholePaymentFirsts.native_window",
+    "CriticalEmbedding.Endpoint.absoluteTerminalPayment_tails",
+    "CriticalEmbedding.Endpoint.absoluteTerminalPayment_dimensions",
+    "CriticalEmbedding.Endpoint.absolute_elected_terminal_payments",
+    "CriticalEmbedding.Endpoint.absolute_horizontal_terminal_payments"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/RealSliceDimension.lean": {
+      "bytes": 31537,
+      "git_blob_sha": "9e494c0a7184d5d0738507621178356c11ad0820"
+    },
+    "CriticalEmbedding/Endpoint/ElectedTerminalPayments.lean": {
+      "bytes": 27448,
+      "git_blob_sha": "8e20676f8757cc7cc4b674f3bae0d6175ed69dcc"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.RealSliceDimension CriticalEmbedding.Endpoint.ElectedTerminalPayments",
+      "exit_code": 1,
+      "duration_sec": 388.91,
+      "output_bytes": 1342384
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 402.99
+}
