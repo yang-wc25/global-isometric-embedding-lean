@@ -264,13 +264,13 @@ theorem exists_scheduled_history_of_local_corrections
         C r * amplitude (state i) ^ (1 / 3 : ℝ) := by
     have idx := (stageIndex_eq_iff entry he hz i r).2 ⟨hleft, hright⟩
     simpa only [idx] using stepPrice i
-  have prefix := finite_prefix_movement_of_recurrence (fun i ↦ position (state i))
+  have travelBound := finite_prefix_movement_of_recurrence (fun i ↦ position (state i))
     R entry hz (fun r _ ↦ he.monotone (Nat.le_succ r))
     (fun i ↦ amplitude (state i)) C hρ h0 h1 (fun r _ ↦ hC r)
     (fun i _ ↦ amplitudeNext i) paid localPrice j
     (stageIndex_before_next entry he j).le
-  rw [first] at prefix
-  exact prefix.2
+  rw [first] at travelBound
+  exact travelBound.2
 
 /-- The schedule above is a schedule of the original physical maps and moves.
 There is no second choice of a sequence when passing to the endpoint. -/

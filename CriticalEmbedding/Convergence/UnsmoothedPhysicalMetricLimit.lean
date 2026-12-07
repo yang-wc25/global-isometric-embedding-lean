@@ -274,6 +274,14 @@ theorem accumulatedPosition_smooth (W V : ℕ → M → Y) (hW0 : ContMDiff IM I
   | zero => exact hW0
   | succ j ih => rw [step j]; exact ih.add (hV j)
 
+/-- Real homogeneity of the operator norm, with the jet codomain explicit.
+This lets scalar normalization use the same seminorm and scalar action as
+the Fréchet derivative of the full bilinear tensor. -/
+private theorem real_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
+    (c : ℝ) (L : U [×k]→L[ℝ] Z) : ‖c • L‖ = |c| * ‖L‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
+
 /-- Bounds on one observation chart may be consumed at any later chart
 or center for which that operation has the stated local prices. -/
 theorem unsmoothedPhysicalSeries_jet (g : MetricData) (Fstar : M → Y) (W V : ℕ → M → Y)
@@ -321,7 +329,8 @@ theorem unsmoothedPhysicalSeries_jet (g : MetricData) (Fstar : M → Y) (W V : �
     apply congrArg (chartTensorField e)
     funext x
     simp only [physicalDividedResidual, Pi.smul_apply, mul_inv_rev, smul_smul]
-  rw [scale, iteratedFDeriv_const_smul_apply hT, norm_smul, Real.norm_eq_abs,
+  rw [scale, iteratedFDeriv_const_smul_apply hT,
+    real_jet_norm_smul (h (j + 1))⁻¹ (iteratedFDeriv ℝ k T z),
     abs_of_pos (inv_pos.mpr (hpos (j + 1))), hnext j]
   simpa only [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
     unsmoothedTransfer_normalize A b (hpos j) hentry hout

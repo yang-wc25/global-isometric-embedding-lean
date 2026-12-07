@@ -293,7 +293,7 @@ theorem smoothMap_eq_physical (c : ι → X) (s : {r : ℝ // 0 < r}) (m : ℕ)
       A.part A.chart A.cutoff u :=
   chartSmoothing_nativeOuterCutoff volume (smoothingKernel n m) A.part A.chart A.cutoff u c s hb
 
-variable [IsManifold IM ∞ M]
+variable [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 theorem smoothMap_contMDiff (c : ι → X) (s : {r : ℝ // 0 < r}) (m : ℕ) (b : ℝ)
     {u : M → V} (hu : ContMDiff IM 𝓘(ℝ,V) ∞ u) : ContMDiff IM 𝓘(ℝ,V) ∞ (A.smoothMap c s m b u) :=
