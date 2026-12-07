@@ -1,0 +1,160 @@
+{
+  "schema": "tb10-c5-phase1-native-history-manifest-v1",
+  "archive": {
+    "name": "c3-c4-increment-and-combined01.json.gz",
+    "bytes": 780114,
+    "git": "11ff38f98b4716ad3409f5a766686ef050399ffe",
+    "sha256": "38dd35931bd5b54b548554437d59d47e3c8e5d2065842216e75deca9aea947b2"
+  },
+  "uncompressed_json": {
+    "reconstructed_name": "c3-c4-increment-and-combined01.json",
+    "bytes": 5765539,
+    "git": "8897226be4e722dae5856604f85ae5a319fd49c7",
+    "sha256": "cde4ed147390c66712b5f470c65283c58db8a15e10deac8a93f1b72998c5ae76"
+  },
+  "gzip": {
+    "compression_level": 9,
+    "mtime": 0,
+    "stored_filename": false,
+    "second_encode_matched": true
+  },
+  "files_verified": 18,
+  "total_original_bytes": 5379727,
+  "actual_materialization_marker": {
+    "absolute_path": "/dev/shm/tb10-recovered-03-e114f55accdf/C3_C4_READY.json",
+    "exact_duplicate_of_archived_input": "logs/tb10-c3-c4-incremental-01/READY_INTENT.json",
+    "bytes": 1705,
+    "git": "8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58",
+    "sha256": "22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956"
+  },
+  "inclusions": "18 requested originals; UTF-8 source, scripts, planning and actual metadata only. Five materialization logs include the complete three-way file index and append journal. Data for the recovered materialization marker is identical to the archived READY_INTENT row. Coordinator command transcripts will be separate.",
+  "readback": "Reopened gzip from disk, decompressed it, re-encoded each original in UTF-8, checked all paths against successive independent reads of the current source files and their byte counts/Git blobs/SHA-256. Re-serialized the uncompressed JSON and regenerated identical gzip bytes with zero UTC mtime and no filename.",
+  "files": [
+    {
+      "path": "notes/reuse/c3-c4-successor-48-inputs.json",
+      "role": "increment_inputs_48",
+      "bytes": 27841,
+      "git": "af35f782874845b0e55b25eb0d1d1a8e85548ef1",
+      "sha256": "38627a3599be7bdc9fe6a42c05daf38f9b27384f894bb24092887941a1f2ca43"
+    },
+    {
+      "path": "notes/reuse/c3-c4-successor-209-modules.json",
+      "role": "increment_import_sources_209",
+      "bytes": 130789,
+      "git": "35f9ef197d27d5f9d2e029f1e387e4e88f26feed",
+      "sha256": "3cf2d7743ab8ca3e41b026b5f3811ec1ee6a80f9f4a374364c4999ce189b0fb0"
+    },
+    {
+      "path": "notes/reuse/c3-c4-successor-209-facets.json",
+      "role": "increment_provider_files_3135",
+      "bytes": 1641232,
+      "git": "d3b7b4dc7b66954cb405a6b02d24700a645a7ff2",
+      "sha256": "17fe1ab95f94d3800c8305c77530ae6d7e260ece77bae7bb082b364dab444d2a"
+    },
+    {
+      "path": "notes/reuse/materialize-c3-c4-increment-01.py.txt",
+      "role": "increment_materializer",
+      "bytes": 15880,
+      "git": "8404cd593e8b2f8a9fc44ea287f923af2f885dab",
+      "sha256": "fcb0417fce94ef7c6f00550349b6578b1e555126a8ea891b8310305a3ad9ad0f"
+    },
+    {
+      "path": "logs/tb10-c3-c4-incremental-01/BEFORE.json",
+      "role": "increment_before_facts",
+      "bytes": 29193,
+      "git": "8b8e652f074f3d5fc3dd7f60291fa13874facf3b",
+      "sha256": "c07efd407781bad83e01dd450eda8b143bd8f827fe474aad175fdec1844407cf"
+    },
+    {
+      "path": "logs/tb10-c3-c4-incremental-01/COPY.partial.jsonl",
+      "role": "increment_actual_copy_journal",
+      "bytes": 609448,
+      "git": "8668a0b48c71509e1b06f87b060de1d17523bbad",
+      "sha256": "cfddd52a760e2460bf48dfa8e49a013f63190ed7dc832d177d63403ce3690267"
+    },
+    {
+      "path": "logs/tb10-c3-c4-incremental-01/INCREMENTAL_FILE_INDEX.json",
+      "role": "increment_full_source_destination_source_index",
+      "bytes": 2816378,
+      "git": "913fea60ee70ec9335a21fc1d8def153db6ed712",
+      "sha256": "f3f5e3c49f19370e49b03d676da0c8ef20a386319b94192d238891d28d24c240"
+    },
+    {
+      "path": "logs/tb10-c3-c4-incremental-01/AFTER.json",
+      "role": "increment_after_facts",
+      "bytes": 29123,
+      "git": "c357281bf919f9805cb1c7134409a33e527bd3ab",
+      "sha256": "d2371450ac7242ef45cb62b4cd0a45e2e6d6156201d23f65e22af0c6111201cb"
+    },
+    {
+      "path": "logs/tb10-c3-c4-incremental-01/READY_INTENT.json",
+      "role": "increment_ready_marker_bytes_as_durable_intent",
+      "bytes": 1705,
+      "git": "8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58",
+      "sha256": "22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956"
+    },
+    {
+      "path": "notes/audit/c3-c4-increment-materialization-preflight.md",
+      "role": "increment_independent_preflight",
+      "bytes": 2396,
+      "git": "9f88c1ad6f34e9e74285b96fc087776419e2e138",
+      "sha256": "e28771921dae2415470080a79b23aa7c8cc0578ed2bfa4448e105b1777bcf549"
+    },
+    {
+      "path": "notes/audit/c3-c4-increment-materialization-readback.md",
+      "role": "increment_independent_full_readback",
+      "bytes": 2279,
+      "git": "dec454b2a4f657d1d3766308ce613eb61d1ad266",
+      "sha256": "d5d3f0dff4ece65a4ca71ddad7ce8fe0a01a3a7e903fef7987b725e48f4fec69"
+    },
+    {
+      "path": "notes/reuse/run-tb10-combined-01.py.txt",
+      "role": "combined_runner",
+      "bytes": 17911,
+      "git": "d28f228ea32b376c261e5b815ff92304c0d53198",
+      "sha256": "3ac88bfc55bb5c25fc1807a2ce86890fb167562b824d69cf3abc3549d4e3ccb9"
+    },
+    {
+      "path": "notes/reuse/tb10-combined-01-spec.json",
+      "role": "combined_bound_spec",
+      "bytes": 41888,
+      "git": "c4e781cd48a17d33466a9f8c2356c8a1fad6e481",
+      "sha256": "8a08a5ee1244cfcc5d56693e4eead63918992a998c457b02a84012fc0e1e8588"
+    },
+    {
+      "path": "notes/reuse/c3-c4-seven-native-gates-plan.json",
+      "role": "combined_seven_new_gates_plan",
+      "bytes": 3286,
+      "git": "c72df1b205babf23438c3f512712469eaa138b7d",
+      "sha256": "62d4c577a46cd26da47d18c3b6edbce081f295dd3fdc0d9aaec9662beaa71069"
+    },
+    {
+      "path": "notes/audit/combined-01-runner-preflight.md",
+      "role": "combined_independent_preflight",
+      "bytes": 2118,
+      "git": "961cf3be205729271c0e0d2e71a9a0d531c4d4ea",
+      "sha256": "c290f9fd233702ccc8cc8155b1496fde2bb05ce6c072b51b2a4e7004e19fa89a"
+    },
+    {
+      "path": "logs/tb10-combined-01/receipt.json",
+      "role": "combined_actual_busy_receipt",
+      "bytes": 4619,
+      "git": "3d12c66b1da01eff4784e9b96da780052149485b",
+      "sha256": "574530e33d3ac96973e2cf38ff61adcdc2947fa14d00a61f90ce15931330c59c"
+    },
+    {
+      "path": "notes/audit/combined-01-busy-receipt.md",
+      "role": "combined_independent_busy_receipt_check",
+      "bytes": 1042,
+      "git": "7bbca908e8da9835e82fc8a7e12ef663c23336ad",
+      "sha256": "ae814bacdd510089c656255ff5c627f8f9276a8f0bc3f4e59d141c1d40d896e8"
+    },
+    {
+      "path": "notes/reuse/combined-native-lean435-concurrency.md",
+      "role": "combined_runtime_concurrency_source_check",
+      "bytes": 2599,
+      "git": "712fbe99f3fd940998972a5e500551903a11b3b5",
+      "sha256": "6f1173430cc63a02f25327e99c49e1cc84eb0e2090e9c1ba324f3b365624bb65"
+    }
+  ]
+}

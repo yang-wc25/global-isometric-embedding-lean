@@ -773,5 +773,104 @@
         "native_results": []
       }
     }
+  ],
+  "additional_public_consumers": [
+    {
+      "id": "TB10.N01.C5",
+      "parent": "TB10.N01",
+      "claim": 7468260132,
+      "new_public_declarations": 1,
+      "accepted_new_public_declarations": 0,
+      "declaration": "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer",
+      "path": "CriticalEmbedding/ThirdBatch10/BufferedSubmersion.lean",
+      "header": "interfaces/N01BufferedLaw.lean.txt",
+      "header_bytes": 826,
+      "header_git_blob": "c346d9dcdccecb129e07d5da8c3651aa11ca842b",
+      "header_sha256": "f693e501741aabe0f1a36702b3dc65af15bf2616e655a1d2d005bf6acae598e6",
+      "plan": "BUFFERED_SUBMERSION_PLAN.md",
+      "plan_bytes": 5026,
+      "plan_git_blob": "620508635a0142cf40f98f830d5972766d9b9a6c",
+      "plan_sha256": "131edbc07431588713ba564b10068982cf94ff67633c1c5bb9a31677c2770b60",
+      "status": "phase_one_frozen_interface_and_microdag; implementation_not_started",
+      "implementation_gate": "main_published_and_fully_read_back_by_root_and_original_independent_reviewer",
+      "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "source_relation": "Formalizes the previously documented scalar measurable-extension route below N01; it is not an additional physical-chart producer.",
+      "direct_imports": [
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing"
+      ],
+      "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "native_results": [],
+      "main_theorem_proved": false,
+      "nodes": [
+        {
+          "id": "C5.1",
+          "requires": [
+            "Mathlib.MeasurableEmbedding.subtype_coe",
+            "Mathlib.MeasurableEmbedding.exists_measurable_extend"
+          ],
+          "goal": "one jointly measurable ambient extension agreeing pointwise on the same measurable buffer"
+        },
+        {
+          "id": "C5.2",
+          "requires": [
+            "C5.1",
+            "vertical_neighborhood_guard",
+            "Mathlib.Filter.EventuallyEq.deriv_eq"
+          ],
+          "goal": "transfer the actual original scalar derivative floor on the entire same closed slice, including endpoints"
+        },
+        {
+          "id": "C5.3",
+          "requires": [
+            "C5.1",
+            "C5.2",
+            "TB10.N01"
+          ],
+          "goal": "apply the accepted N01 pushforward bound to the measurable extension under exactly the same restricted product measure"
+        },
+        {
+          "id": "C5.4",
+          "requires": [
+            "C5.1",
+            "Mathlib.Filter.Eventually.self_of_nhds",
+            "Mathlib.Set.EqOn.aeEq_restrict"
+          ],
+          "goal": "derive box inclusion and the equality of original scalar and extension almost everywhere for that same source"
+        },
+        {
+          "id": "C5.5",
+          "requires": [
+            "C5.3",
+            "C5.4",
+            "Mathlib.AEMeasurable.congr",
+            "Mathlib.Measure.map_congr"
+          ],
+          "goal": "obtain original-scalar AE measurability and its actual pushforward domination with the original N01 coefficient"
+        },
+        {
+          "id": "C5.6",
+          "requires": [
+            "C5.5"
+          ],
+          "goal": "actual target build, strict exact-source elaboration, separately importing full public type and explicit application, actual named axiom output and default Lake gate"
+        }
+      ],
+      "existing_consumer": "CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_le_of_map_le_smul",
+      "consumer_extra_premises": [
+        "actual density rho on the same source",
+        "a finite nonnegative real D bounding rho almost everywhere"
+      ],
+      "remaining_owner_obligations": [
+        "actual jointly measurable buffer",
+        "elected physical direction",
+        "full closed-box original derivative floor",
+        "actual source sampling law and density bound",
+        "all same-map geometric and global theorem obligations"
+      ],
+      "phase_one_evidence": "verification/buffered-law-phase1-01/",
+      "sufficient_not_necessary_guard": true,
+      "no_derivative_transport_by_ae_equality": true,
+      "no_global_measurability_conclusion": true
+    }
   ]
 }

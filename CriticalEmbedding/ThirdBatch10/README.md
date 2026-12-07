@@ -267,3 +267,41 @@ Accepted results remain two public theorems and four anonymous consumers. The
 pending J6d/J6e/C2 ten-command sequence still precedes the separate C3/C4 native
 gates. The default Lake entry still defines only the target proposition. The
 exact Theorem 1, its physical producers and the public unfrozen DAG remain OPEN.
+
+## TB10.N01.C5 — original scalar law from a common measurable buffer
+
+Issue #1 comment 7468260132 registers one public scalar corollary of the accepted
+N01 theorem. Its complete 826-byte head is in interfaces/N01BufferedLaw.lean.txt;
+BUFFERED_SUBMERSION_PLAN.md and the existing subgraph give six small obligations.
+The original total scalar f need only be jointly measurable on the same measurable
+buffer W. Every point of the original closed slicing box has a vertical ambient
+neighborhood contained in W, and the original f has the positive derivative floor
+there. A measurable extension preserves these full germs, allowing one application
+of N01 including both endpoints. Equality almost everywhere for the same restricted
+source then returns AE measurability and the actual pushforward bound for f itself.
+
+The sole proposed public name is map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer.
+B07's existing map_withDensity_le_of_map_le_smul consumes precisely those two
+conclusions for the same f and source. A downstream caller still supplies its
+density bound. The earlier suggestion to use an anonymous check is preserved
+unchanged, alongside this concrete public-consumer rationale and both role reviews.
+This result does not imply T8-B's full-domain measurability input. The germ guard
+is sufficient for the single closed-interval proof, not a claim of minimal
+hypotheses for the final measure inequality. Physical buffers, elected directions,
+whole-box floors and the true sampling law remain their owners' obligations.
+
+This publication is phase one: no BufferedSubmersion.lean body or C5 native result
+is included. Root and the original independent reviewer must each completely read
+the final main commit before proof implementation starts. The proposed source
+imports only SubmersionSlicing; no packages, pins or Lake settings change.
+
+The recovery archive preserves all 18 actual C3/C4 incremental and combined-01
+inputs as lossless gzip, plus 13 exact orchestration records. Incremental copying
+really completed with exit 0 and all 3145 regular files (184139403 bytes) were
+fully read back by root and independently. Combined-01 really exited 75 on the
+original primary lock: all 17 commands remained unrun, no gated child started,
+and no waiting task was created. These data and admission outcomes establish no
+Lean proof. Successor-01 remains UNKNOWN; all earlier failure and busy histories
+remain unchanged. The previous C4 publication's six full PRE/POST notes and its
+actual Issue notice are retained as original text. Accepted results remain two
+public theorems and four anonymous consumers; the exact Theorem 1 remains OPEN.

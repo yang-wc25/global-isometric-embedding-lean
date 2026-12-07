@@ -1,0 +1,87 @@
+{
+  "schema": "TB10_C5_PHASE_ONE_PUBLICATION_MANIFEST_V1",
+  "claim": 7468260132,
+  "source_base": "4b9c42699ed2865d54b6d3bda33b28c3c757e3df",
+  "owned_scope": "CriticalEmbedding/ThirdBatch10/",
+  "phase": "body_free_interface_and_existing_graph_extension",
+  "canonical_Lean_changes": 0,
+  "new_native_acceptance": 0,
+  "accepted_public_theorems": 2,
+  "accepted_anonymous_consumers": 4,
+  "Theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 27616,
+      "git_blob": "3844e39a81c35a887f2c8e7ac9127517dd46c20c",
+      "sha256": "bfdedbb32b1edd13f44c9c3b7fbf31a504f12dae56991fcd79da81c77e8788eb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 32049,
+      "git_blob": "8c92ee5800fce255374c767866e83711c9a1b4e3",
+      "sha256": "76fb683fae68aea7076ceb12454c3928fe88a26631d039adfcc9cc858b792c51"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BUFFERED_SUBMERSION_PLAN.md",
+      "bytes": 5026,
+      "git_blob": "620508635a0142cf40f98f830d5972766d9b9a6c",
+      "sha256": "131edbc07431588713ba564b10068982cf94ff67633c1c5bb9a31677c2770b60"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01BufferedLaw.lean.txt",
+      "bytes": 826,
+      "git_blob": "c346d9dcdccecb129e07d5da8c3651aa11ca842b",
+      "sha256": "f693e501741aabe0f1a36702b3dc65af15bf2616e655a1d2d005bf6acae598e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/README.md",
+      "bytes": 3276,
+      "git_blob": "2c912d9edf87cab351e0faa8826428971a15a3cc",
+      "sha256": "9c97f5d5e4f07d15cfa1d8a0b2a1a3afb08657f3ec9ed604d82f7c9093abf255"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/phase-one-originals.json",
+      "bytes": 28949,
+      "git_blob": "b63ea4659996f3b9245d24c0618776922bfa5d53",
+      "sha256": "80bbe9b83bd284fc08aac3e0346e8d031dc8f2eea91c61ca87e1f1d2a85e64bb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-transcripts.json",
+      "bytes": 38016,
+      "git_blob": "8730a51aefcd1f69692054894b8117e2ebeb9643",
+      "sha256": "5268267c16ee94aea00d46f5c662feefd8c8363f8d7a0ad1c33b47c65b12fd83"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-manifest.json",
+      "bytes": 6917,
+      "git_blob": "7745520eb8d02ae6678a4e62193be9b8959aab99",
+      "sha256": "fe9aa7089ac3672dc604abdd3bef0dd822aae5e00e31505053afa55016b2e702"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-readbacks.json",
+      "bytes": 7050,
+      "git_blob": "17996921c5d8b98f229f214778dcf2835341e19a",
+      "sha256": "4ff9434403f286125acf12d8df718a2dc77489d84b024984811c926dc60cbd59"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/previous-publication-readbacks.json",
+      "bytes": 67943,
+      "git_blob": "81796c8958e8dae3d4fe8e37e91b942803be681c",
+      "sha256": "3c4db2033967683e35cb5535c15ecab880c4f4424af1110af0fe9135ea085e74"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/c3-c4-increment-and-combined01.json.gz",
+      "local_path": "notes/reuse/c5-phase1-recovery-archive/c3-c4-increment-and-combined01.json.gz",
+      "bytes": 780114,
+      "git_blob": "11ff38f98b4716ad3409f5a766686ef050399ffe",
+      "sha256": "38dd35931bd5b54b548554437d59d47e3c8e5d2065842216e75deca9aea947b2",
+      "encoding": "base64"
+    }
+  ],
+  "self_excluded": true,
+  "old_own_leaves": 212,
+  "old_readme_prefix_bytes": 24963,
+  "graph_only_new_top_level_field": "additional_public_consumers",
+  "proof_start_requires": "actual complete final-main readbacks by coordinator and original independent auditor"
+}

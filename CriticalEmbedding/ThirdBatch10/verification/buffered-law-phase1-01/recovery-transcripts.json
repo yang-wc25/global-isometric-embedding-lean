@@ -1,0 +1,283 @@
+{
+  "schema": "TB10_C5_PHASE1_ACTUAL_RECOVERY_TRANSCRIPTS_V1",
+  "entries": [
+    {
+      "store_key": "c3c4IncrementRootPreflightRaw",
+      "value": {
+        "chunk_id": "02b2f4",
+        "wall_time_seconds": 0.010715595,
+        "exit_code": 0,
+        "original_token_count": 1658,
+        "output": "{\"utc\": \"2026-12-07T00:20:00.307658+00:00\", \"records\": [{\"path\": \"notes/reuse/c3-c4-successor-48-inputs.json\", \"bytes\": 27841, \"git_blob\": \"af35f782874845b0e55b25eb0d1d1a8e85548ef1\", \"sha256\": \"38627a3599be7bdc9fe6a42c05daf38f9b27384f894bb24092887941a1f2ca43\"}, {\"path\": \"notes/reuse/c3-c4-successor-209-modules.json\", \"bytes\": 130789, \"git_blob\": \"35f9ef197d27d5f9d2e029f1e387e4e88f26feed\", \"sha256\": \"3cf2d7743ab8ca3e41b026b5f3811ec1ee6a80f9f4a374364c4999ce189b0fb0\"}, {\"path\": \"notes/reuse/c3-c4-successor-209-facets.json\", \"bytes\": 1641232, \"git_blob\": \"d3b7b4dc7b66954cb405a6b02d24700a645a7ff2\", \"sha256\": \"17fe1ab95f94d3800c8305c77530ae6d7e260ece77bae7bb082b364dab444d2a\"}, {\"path\": \"notes/reuse/materialize-c3-c4-increment-01.py.txt\", \"bytes\": 15880, \"git_blob\": \"8404cd593e8b2f8a9fc44ea287f923af2f885dab\", \"sha256\": \"fcb0417fce94ef7c6f00550349b6578b1e555126a8ea891b8310305a3ad9ad0f\"}, {\"path\": \"notes/audit/c3-c4-increment-materialization-preflight.md\", \"bytes\": 2396, \"git_blob\": \"9f88c1ad6f34e9e74285b96fc087776419e2e138\", \"sha256\": \"e28771921dae2415470080a79b23aa7c8cc0578ed2bfa4448e105b1777bcf549\"}], \"first_38_order_matches\": true, \"inputs\": 48, \"increment_inputs\": [{\"path\": \"repo/CriticalEmbedding/NewBatch06/GramSpectrum.lean\", \"role\": \"existing_upstream_canonical_source\", \"identity\": {\"bytes\": 5609, \"git\": \"d5b50c454dd4be3ed2546e8b99b10eeee39aaa00\", \"sha256\": \"3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720\"}}, {\"path\": \"repo/CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean\", \"role\": \"existing_upstream_canonical_source\", \"identity\": {\"bytes\": 5111, \"git\": \"8fc59620f870a7b902f93f64cd2b4fae77cfaaaa\", \"sha256\": \"20b855252bbe29dc2cecc039cf89d43d819d5368998be332de4e66c6a314d01c\"}}, {\"path\": \"repo/CriticalEmbedding/NewBatch06/GramTransport.lean\", \"role\": \"existing_upstream_canonical_source\", \"identity\": {\"bytes\": 4135, \"git\": \"de1cbbf1e5975d32360101686cbddb2e2c3c15a5\", \"sha256\": \"a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09\"}}, {\"path\": \"repo/CriticalEmbedding/NewBatch06/PhysicalGram.lean\", \"role\": \"existing_upstream_canonical_source\", \"identity\": {\"bytes\": 3860, \"git\": \"3edb960d764b1677df311a55251b1e2071cb6867\", \"sha256\": \"e8aaab0d933f01baa02bf80deafe80bc2eb9ff9f8ebfe88d2880bc82b9622720\"}}, {\"path\": \"repo/CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean\", \"role\": \"uncompiled_C3_candidate_02\", \"identity\": {\"bytes\": 5374, \"git\": \"3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e\", \"sha256\": \"a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32\"}}, {\"path\": \"notes/audit/SpectralRatioColumnJetNativeVerification.lean\", \"role\": \"unrun_C3_same_body_query_02\", \"identity\": {\"bytes\": 6677, \"git\": \"aa205ad2025b504d5a6d3b83b324a387c4320d0b\", \"sha256\": \"f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436\"}}, {\"path\": \"repo/CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean\", \"role\": \"uncompiled_C4_candidate\", \"identity\": {\"bytes\": 3724, \"git\": \"dd83801e315638f1eada17e645973bd14de6bb3d\", \"sha256\": \"45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be\"}}, {\"path\": \"notes/reuse/SpectralRatioLawNativeVerificationV2.lean\", \"role\": \"unrun_C4_same_body_query_v2\", \"identity\": {\"bytes\": 5965, \"git\": \"bcdb43bea3641b5af51e109f5c8678f4ddd269ca\", \"sha256\": \"eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351\"}}, {\"path\": \"repo/CriticalEmbedding/ThirdBatch10/interfaces/N01ColumnJet.lean.txt\", \"role\": \"published_frozen_C3_type\", \"identity\": {\"bytes\": 1171, \"git\": \"baef2f72ed9e0bf61c02b2f45846cf02fe38ccab\", \"sha256\": \"2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc\"}}, {\"path\": \"repo/CriticalEmbedding/ThirdBatch10/interfaces/N01PhysicalLaw.lean.txt\", \"role\": \"published_frozen_C4_type\", \"identity\": {\"bytes\": 1271, \"git\": \"10f3b129059bd1d619712927b8f4243f34ae67e5\", \"sha256\": \"f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188\"}}], \"modules\": 209, \"artifact_files\": 3135, \"memory\": {\"MemAvailable\": 2245230592, \"SwapTotal\": 0}, \"shm_free\": 2396172288, \"required_space_and_memory\": 1268244480, \"existing_current_derived_native_attempts_terminal\": true, \"original01_still_UNKNOWN_distinct_original_view\": true, \"out_and_markers_absent\": true, \"audit_full_text\": \"# C3/C4 private-view increment preflight\\n\\nI read the 15880-byte materializer, Git 8404cd593e8b2f8a9fc44ea287f923af2f885dab, SHA-256 fcb0417fce94ef7c6f00550349b6578b1e555126a8ea891b8310305a3ad9ad0f. Its command requires both stage and its exact expected SHA before output creation. I rehashed the frozen 48-input, 209-module and 209-facet inventories, respectively 27841, 130789 and 1641232 bytes. Their Git blobs are af35f782874845b0e55b25eb0d1d1a8e85548ef1, 35f9ef197d27d5f9d2e029f1e387e4e88f26feed and d3b7b4dc7b66954cb405a6b02d24700a645a7ff2. Traversing the four new direct roots through their recorded imports reached all 209 new modules, each distinct from the original 4526. All imports terminated in the combined inventory.\\n\\nI independently opened all 3135 selected files from the single sharedrt mathlib checkout and recomputed byte count, Git blob and SHA-256. All match their recorded identities. The 209 donor Lean sources match both their private package sources and pinned source identities. All ten extra input originals match, including the separately recovered C3 candidate, C3 replay and frozen C4 type. The destination paths are distinct, absent and traversed through their expected 63 missing parent directories. I checked the original/private ten Git revisions and tracked-clean states, and the selected donor's exact mathlib HEAD. The 46 original facts and original 38 private inputs matched.\\n\\nThe 3145 proposed regular files total 184139403 logical bytes and need an estimated 194502656 allocated bytes including new directories, plus the requested 1 GiB reserve. I observed 2396172288 bytes free on the private volume and MemAvailable 1883736 kB. The script checks the private-volume reserve. Recheck RAM and volume at actual launch. File creation uses exclusive no-follow opens anchored to private parent directory file descriptors. It verifies source before, during and after copying, re-reads every destination, verifies all 48 inputs, repeats the protected evidence and pin checks, and publishes its separate fully written marker with RENAME_NOREPLACE. A failed staging attempt can leave new partial files and a journal; a success requires the actual terminal outcome, index and marker. The prior 03 marker and index retain their original scope. This is static admission for one additive, private data-preparation call. No lock or native program was run by this audit.\\n\"}\n"
+      }
+    },
+    {
+      "store_key": "c3c4IncrementActualCommand",
+      "value": "python3 /workspace/scratch/e114f55accdf/notes/reuse/materialize-c3-c4-increment-01.py.txt stage fcb0417fce94ef7c6f00550349b6578b1e555126a8ea891b8310305a3ad9ad0f"
+    },
+    {
+      "store_key": "c3c4IncrementMaterializationLaunchRaw",
+      "value": {
+        "chunk_id": "0132ed",
+        "wall_time_seconds": 1.001537893,
+        "session_id": 89134,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "store_key": "c3c4IncrementMaterializationPoll01Raw",
+      "value": {
+        "chunk_id": "384e53",
+        "wall_time_seconds": 0.000025269,
+        "exit_code": 0,
+        "original_token_count": 71,
+        "output": "{\"status\": \"C3_C4_INCREMENT_MATERIALIZED_NO_NATIVE\", \"marker\": \"/dev/shm/tb10-recovered-03-e114f55accdf/C3_C4_READY.json\", \"identity\": {\"bytes\": 1705, \"git\": \"8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58\", \"sha256\": \"22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956\"}}\n"
+      }
+    },
+    {
+      "store_key": "c3c4IncrementMaterializationTerminalRaw",
+      "value": {
+        "chunk_id": "384e53",
+        "wall_time_seconds": 0.000025269,
+        "exit_code": 0,
+        "original_token_count": 71,
+        "output": "{\"status\": \"C3_C4_INCREMENT_MATERIALIZED_NO_NATIVE\", \"marker\": \"/dev/shm/tb10-recovered-03-e114f55accdf/C3_C4_READY.json\", \"identity\": {\"bytes\": 1705, \"git\": \"8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58\", \"sha256\": \"22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956\"}}\n"
+      }
+    },
+    {
+      "store_key": "c3c4IncrementRootAllFilesReadLaunchRaw",
+      "value": {
+        "chunk_id": "a80d26",
+        "wall_time_seconds": 1.001909169,
+        "session_id": 40200,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "store_key": "c3c4IncrementRootAllFilesReadTerminalRaw",
+      "value": {
+        "chunk_id": "5f0efb",
+        "wall_time_seconds": 0.000023796,
+        "exit_code": 0,
+        "original_token_count": 2381,
+        "output": "{\"utc\": \"2026-12-07T00:21:09.389439+00:00\", \"status\": \"ROOT_ACTUAL_INCREMENT_ALL_3145_REHASH_PASS_NO_NATIVE\", \"files\": [{\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/AFTER.json\", \"bytes\": 29123, \"git\": \"c357281bf919f9805cb1c7134409a33e527bd3ab\", \"sha256\": \"d2371450ac7242ef45cb62b4cd0a45e2e6d6156201d23f65e22af0c6111201cb\"}, {\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/BEFORE.json\", \"bytes\": 29193, \"git\": \"8b8e652f074f3d5fc3dd7f60291fa13874facf3b\", \"sha256\": \"c07efd407781bad83e01dd450eda8b143bd8f827fe474aad175fdec1844407cf\"}, {\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/COPY.partial.jsonl\", \"bytes\": 609448, \"git\": \"8668a0b48c71509e1b06f87b060de1d17523bbad\", \"sha256\": \"cfddd52a760e2460bf48dfa8e49a013f63190ed7dc832d177d63403ce3690267\"}, {\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/INCREMENTAL_FILE_INDEX.json\", \"bytes\": 2816378, \"git\": \"913fea60ee70ec9335a21fc1d8def153db6ed712\", \"sha256\": \"f3f5e3c49f19370e49b03d676da0c8ef20a386319b94192d238891d28d24c240\"}, {\"path\": \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/READY_INTENT.json\", \"bytes\": 1705, \"git\": \"8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58\", \"sha256\": \"22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956\"}], \"marker_identity\": {\"bytes\": 1705, \"git\": \"8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58\", \"sha256\": \"22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956\"}, \"marker\": {\"status\": \"C3_C4_INCREMENT_MATERIALIZED_NO_NATIVE\", \"verified_utc\": \"2026-12-07T00:20:17.305360+00:00\", \"view\": \"/dev/shm/tb10-recovered-03-e114f55accdf\", \"existing_view_ready_sha256\": \"e654bdb4b9594250b83cbf0001aaf43a838e4d69d94fa2a444910b057684340d\", \"old_file_index_sha256\": \"c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79\", \"new_input_count\": 10, \"private_inputs\": 48, \"new_mathlib_modules\": 209, \"new_artifact_files\": 3135, \"new_parent_directory_count\": 63, \"classification\": \"Independent additive stage. Prior VIEW_READY only covers the original materialization. No Lean or Lake command executed.\", \"evidence\": {\"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/BEFORE.json\": {\"bytes\": 29193, \"git\": \"8b8e652f074f3d5fc3dd7f60291fa13874facf3b\", \"sha256\": \"c07efd407781bad83e01dd450eda8b143bd8f827fe474aad175fdec1844407cf\"}, \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/AFTER.json\": {\"bytes\": 29123, \"git\": \"c357281bf919f9805cb1c7134409a33e527bd3ab\", \"sha256\": \"d2371450ac7242ef45cb62b4cd0a45e2e6d6156201d23f65e22af0c6111201cb\"}, \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/INCREMENTAL_FILE_INDEX.json\": {\"bytes\": 2816378, \"git\": \"913fea60ee70ec9335a21fc1d8def153db6ed712\", \"sha256\": \"f3f5e3c49f19370e49b03d676da0c8ef20a386319b94192d238891d28d24c240\"}, \"/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/COPY.partial.jsonl\": {\"bytes\": 609448, \"git\": \"8668a0b48c71509e1b06f87b060de1d17523bbad\", \"sha256\": \"cfddd52a760e2460bf48dfa8e49a013f63190ed7dc832d177d63403ce3690267\"}}}, \"began\": \"2026-12-07T00:20:11.454613+00:00\", \"ended\": \"2026-12-07T00:20:17.303549+00:00\", \"copied_regular_files\": 3145, \"logical_bytes\": 184139403, \"ordered_destination_NUL_sha256_LF_digest\": \"81778dfbb0ee5d486a856ee81d8a21f75acd4a7e89d584d6fd0d883e7dca7d95\", \"original46_and_private38_unchanged\": true, \"private48_all_exact\": true, \"old_protected_evidence_exact\": true, \"ready_equals_intent\": true, \"created_directories\": [\"notes/reuse\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Module/LocalizedModule\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Matrix\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Operator/Compact\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/PosPart\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Galois\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IntermediateField\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IntermediateField/Adjoin\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IsAlgClosed\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Minpoly\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Normal\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/SplittingField\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Charpoly\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Eigenspace\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Matrix/Charpoly\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/QuadraticForm\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/SModEq\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Algebraic\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Derivation\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/Algebra\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/IsIntegral\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/IsIntegralClosure\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Localization/Away\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/MvPolynomial\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/MvPolynomial/Symmetric\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Norm\", \"repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Star\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Compact\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/PosPart\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Galois\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IntermediateField\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IntermediateField/Adjoin\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IsAlgClosed\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Minpoly\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Normal\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/SplittingField\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Charpoly\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Eigenspace\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Charpoly\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/SModEq\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Algebraic\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Derivation\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/Algebra\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/IsIntegral\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/IsIntegralClosure\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Symmetric\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Norm\", \"repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Star\"], \"failure_absent\": true, \"package_pin_snapshot\": {\"globalEmbedding\": \"3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\", \"mathlib\": \"56a005855ea17e0b0958f73ec801ae140b0a1679\", \"plausible\": \"dfa4f38190d07c37e315953e08b90fe2d95b3c24\", \"LeanSearchClient\": \"d6b4c7be5be75ec4917c873ac50c756dc1436372\", \"importGraph\": \"a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93\", \"proofwidgets\": \"df72b022e558978a1c50264cfc4d7fec86fa8e04\", \"aesop\": \"4a174c490d8707121c4a9290800489f105d85e07\", \"Qq\": \"dce0ad79c486cb1fb504af04f953c3466b0c6db8\", \"batteries\": \"66e469188fe07963e5cf666c7d4433f45b8131c5\", \"Cli\": \"c24fe6078c630e89b489bffe59b3e20ac30d12c8\"}}\n"
+      }
+    },
+    {
+      "store_key": "c3c4IncrementRootAllFilesReport",
+      "value": {
+        "utc": "2026-12-07T00:21:09.389439+00:00",
+        "status": "ROOT_ACTUAL_INCREMENT_ALL_3145_REHASH_PASS_NO_NATIVE",
+        "files": [
+          {
+            "path": "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/AFTER.json",
+            "bytes": 29123,
+            "git": "c357281bf919f9805cb1c7134409a33e527bd3ab",
+            "sha256": "d2371450ac7242ef45cb62b4cd0a45e2e6d6156201d23f65e22af0c6111201cb"
+          },
+          {
+            "path": "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/BEFORE.json",
+            "bytes": 29193,
+            "git": "8b8e652f074f3d5fc3dd7f60291fa13874facf3b",
+            "sha256": "c07efd407781bad83e01dd450eda8b143bd8f827fe474aad175fdec1844407cf"
+          },
+          {
+            "path": "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/COPY.partial.jsonl",
+            "bytes": 609448,
+            "git": "8668a0b48c71509e1b06f87b060de1d17523bbad",
+            "sha256": "cfddd52a760e2460bf48dfa8e49a013f63190ed7dc832d177d63403ce3690267"
+          },
+          {
+            "path": "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/INCREMENTAL_FILE_INDEX.json",
+            "bytes": 2816378,
+            "git": "913fea60ee70ec9335a21fc1d8def153db6ed712",
+            "sha256": "f3f5e3c49f19370e49b03d676da0c8ef20a386319b94192d238891d28d24c240"
+          },
+          {
+            "path": "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/READY_INTENT.json",
+            "bytes": 1705,
+            "git": "8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58",
+            "sha256": "22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956"
+          }
+        ],
+        "marker_identity": {
+          "bytes": 1705,
+          "git": "8308fbd1ff9e9035a9f3b7af62a4c2adf3117b58",
+          "sha256": "22fb5f404b2f4f7f80ede57332a217eeeb6eacbcd5d7fd2e4c6fa002b4d79956"
+        },
+        "marker": {
+          "status": "C3_C4_INCREMENT_MATERIALIZED_NO_NATIVE",
+          "verified_utc": "2026-12-07T00:20:17.305360+00:00",
+          "view": "/dev/shm/tb10-recovered-03-e114f55accdf",
+          "existing_view_ready_sha256": "e654bdb4b9594250b83cbf0001aaf43a838e4d69d94fa2a444910b057684340d",
+          "old_file_index_sha256": "c735580938aa4bb8d413c0c3a21631c0c358053e180765491dcb509ef674eb79",
+          "new_input_count": 10,
+          "private_inputs": 48,
+          "new_mathlib_modules": 209,
+          "new_artifact_files": 3135,
+          "new_parent_directory_count": 63,
+          "classification": "Independent additive stage. Prior VIEW_READY only covers the original materialization. No Lean or Lake command executed.",
+          "evidence": {
+            "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/BEFORE.json": {
+              "bytes": 29193,
+              "git": "8b8e652f074f3d5fc3dd7f60291fa13874facf3b",
+              "sha256": "c07efd407781bad83e01dd450eda8b143bd8f827fe474aad175fdec1844407cf"
+            },
+            "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/AFTER.json": {
+              "bytes": 29123,
+              "git": "c357281bf919f9805cb1c7134409a33e527bd3ab",
+              "sha256": "d2371450ac7242ef45cb62b4cd0a45e2e6d6156201d23f65e22af0c6111201cb"
+            },
+            "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/INCREMENTAL_FILE_INDEX.json": {
+              "bytes": 2816378,
+              "git": "913fea60ee70ec9335a21fc1d8def153db6ed712",
+              "sha256": "f3f5e3c49f19370e49b03d676da0c8ef20a386319b94192d238891d28d24c240"
+            },
+            "/workspace/scratch/e114f55accdf/logs/tb10-c3-c4-incremental-01/COPY.partial.jsonl": {
+              "bytes": 609448,
+              "git": "8668a0b48c71509e1b06f87b060de1d17523bbad",
+              "sha256": "cfddd52a760e2460bf48dfa8e49a013f63190ed7dc832d177d63403ce3690267"
+            }
+          }
+        },
+        "began": "2026-12-07T00:20:11.454613+00:00",
+        "ended": "2026-12-07T00:20:17.303549+00:00",
+        "copied_regular_files": 3145,
+        "logical_bytes": 184139403,
+        "ordered_destination_NUL_sha256_LF_digest": "81778dfbb0ee5d486a856ee81d8a21f75acd4a7e89d584d6fd0d883e7dca7d95",
+        "original46_and_private38_unchanged": true,
+        "private48_all_exact": true,
+        "old_protected_evidence_exact": true,
+        "ready_equals_intent": true,
+        "created_directories": [
+          "notes/reuse",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Module/LocalizedModule",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Matrix",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Operator/Compact",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/PosPart",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Galois",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IntermediateField",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IntermediateField/Adjoin",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/IsAlgClosed",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Minpoly",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/Normal",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/FieldTheory/SplittingField",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Charpoly",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Eigenspace",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/Matrix/Charpoly",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/QuadraticForm",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/LinearAlgebra/SModEq",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Algebraic",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Derivation",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/Algebra",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/IsIntegral",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/IntegralClosure/IsIntegralClosure",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Localization/Away",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/MvPolynomial",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/MvPolynomial/Symmetric",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Norm",
+          "repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Star",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Compact",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/PosPart",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Galois",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IntermediateField",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IntermediateField/Adjoin",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/IsAlgClosed",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Minpoly",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/Normal",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/FieldTheory/SplittingField",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Charpoly",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Eigenspace",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Charpoly",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/SModEq",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Algebraic",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Derivation",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/Algebra",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/IsIntegral",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/IntegralClosure/IsIntegralClosure",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Away",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Symmetric",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Norm",
+          "repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Star"
+        ],
+        "failure_absent": true,
+        "package_pin_snapshot": {
+          "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+          "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+          "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+          "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+          "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+          "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+          "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+          "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+        }
+      }
+    },
+    {
+      "store_key": "combined01RootFinalLaunchPreflightRaw",
+      "value": {
+        "chunk_id": "91c20e",
+        "wall_time_seconds": 0.1868168,
+        "exit_code": 0,
+        "original_token_count": 139,
+        "output": "{\"utc\": \"2026-12-07T00:30:40.595856+00:00\", \"runner_sha256\": \"3ac88bfc55bb5c25fc1807a2ce86890fb167562b824d69cf3abc3549d4e3ccb9\", \"spec_sha256\": \"8a08a5ee1244cfcc5d56693e4eead63918992a998c457b02a84012fc0e1e8588\", \"frozen_bound_files\": 25, \"inputs\": 48, \"commands\": 17, \"output_absent\": true, \"memory\": {\"MemAvailable\": 1666027520, \"SwapTotal\": 0}, \"shm_free\": 2201923584, \"workspace_free\": 89436160, \"root_current_native_request\": \"none; historical original01 remains UNKNOWN in original view\", \"external_lake_concurrency_not_claimed_single_process\": true}\n"
+      }
+    },
+    {
+      "store_key": "combined01ActualCommand",
+      "value": "python3 /workspace/scratch/e114f55accdf/notes/reuse/run-tb10-combined-01.py.txt /workspace/scratch/e114f55accdf/notes/reuse/tb10-combined-01-spec.json 8a08a5ee1244cfcc5d56693e4eead63918992a998c457b02a84012fc0e1e8588"
+    },
+    {
+      "store_key": "combined01ActualLaunchRaw",
+      "value": {
+        "chunk_id": "95d8bb",
+        "wall_time_seconds": 0.000023996,
+        "exit_code": 75,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "store_key": "combined01ActualTerminalRaw",
+      "value": {
+        "chunk_id": "95d8bb",
+        "wall_time_seconds": 0.000023996,
+        "exit_code": 75,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "store_key": "combined01ActualReceiptRecord",
+      "value": {
+        "path": "logs/tb10-combined-01/receipt.json",
+        "bytes": 4619,
+        "git_blob": "3d12c66b1da01eff4784e9b96da780052149485b",
+        "sha256": "574530e33d3ac96973e2cf38ff61adcdc2947fa14d00a61f90ce15931330c59c",
+        "content": "{\n  \"tag\": \"tb10-combined-01\",\n  \"status\": \"NO_NATIVE_BUSY\",\n  \"invoked_utc\": \"2026-12-07T00:30:44.773165+00:00\",\n  \"cwd\": \"/dev/shm/tb10-recovered-03-e114f55accdf/repo\",\n  \"spec\": \"/workspace/scratch/e114f55accdf/notes/reuse/tb10-combined-01-spec.json\",\n  \"spec_identity\": {\n    \"bytes\": 41888,\n    \"git\": \"c4e781cd48a17d33466a9f8c2356c8a1fad6e481\",\n    \"sha256\": \"8a08a5ee1244cfcc5d56693e4eead63918992a998c457b02a84012fc0e1e8588\"\n  },\n  \"runner_identity\": {\n    \"bytes\": 17911,\n    \"git\": \"d28f228ea32b376c261e5b815ff92304c0d53198\",\n    \"sha256\": \"3ac88bfc55bb5c25fc1807a2ce86890fb167562b824d69cf3abc3549d4e3ccb9\"\n  },\n  \"locks\": [\n    {\n      \"path\": \"/workspace/shared/critical-lean-build.lock\",\n      \"dev\": 65040,\n      \"inode\": 934756\n    },\n    {\n      \"path\": \"/workspace/shared/lean435-build.lock\",\n      \"dev\": 65040,\n      \"inode\": 934757\n    }\n  ],\n  \"native_started\": false,\n  \"cache_command_executed\": false,\n  \"commands\": [],\n  \"busy_lock\": \"/workspace/shared/critical-lean-build.lock\",\n  \"unrun_commands\": [\n    {\n      \"number\": 1,\n      \"command\": [\n        \"lake\",\n        \"build\",\n        \"CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck\"\n      ]\n    },\n    {\n      \"number\": 2,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-DwarningAsError=true\",\n        \"CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean\"\n      ]\n    },\n    {\n      \"number\": 3,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-R\",\n        \"../notes/audit\",\n        \"../notes/audit/CarrierSegmentNativeVerification.lean\"\n      ]\n    },\n    {\n      \"number\": 4,\n      \"command\": [\n        \"lake\",\n        \"build\",\n        \"CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck\"\n      ]\n    },\n    {\n      \"number\": 5,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-DwarningAsError=true\",\n        \"CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean\"\n      ]\n    },\n    {\n      \"number\": 6,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-R\",\n        \"../notes/audit\",\n        \"../notes/audit/CarrierQuadraticNativeVerification.lean\"\n      ]\n    },\n    {\n      \"number\": 7,\n      \"command\": [\n        \"lake\",\n        \"build\",\n        \"CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck\"\n      ]\n    },\n    {\n      \"number\": 8,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-DwarningAsError=true\",\n        \"CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean\"\n      ]\n    },\n    {\n      \"number\": 9,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-R\",\n        \"../notes/audit\",\n        \"../notes/audit/RatioNativeVerification.lean\"\n      ]\n    },\n    {\n      \"number\": 10,\n      \"command\": [\n        \"lake\",\n        \"build\"\n      ]\n    },\n    {\n      \"number\": 11,\n      \"command\": [\n        \"lake\",\n        \"build\",\n        \"CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck\"\n      ]\n    },\n    {\n      \"number\": 12,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-DwarningAsError=true\",\n        \"CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean\"\n      ]\n    },\n    {\n      \"number\": 13,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-R\",\n        \"../notes/audit\",\n        \"../notes/audit/SpectralRatioColumnJetNativeVerification.lean\"\n      ]\n    },\n    {\n      \"number\": 14,\n      \"command\": [\n        \"lake\",\n        \"build\",\n        \"CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck\"\n      ]\n    },\n    {\n      \"number\": 15,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-DwarningAsError=true\",\n        \"CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean\"\n      ]\n    },\n    {\n      \"number\": 16,\n      \"command\": [\n        \"lake\",\n        \"env\",\n        \"lean\",\n        \"-j\",\n        \"1\",\n        \"-R\",\n        \"../notes/reuse\",\n        \"../notes/reuse/SpectralRatioLawNativeVerificationV2.lean\"\n      ]\n    },\n    {\n      \"number\": 17,\n      \"command\": [\n        \"lake\",\n        \"build\"\n      ]\n    }\n  ],\n  \"no_waiter\": true,\n  \"finish_utc\": \"2026-12-07T00:30:44.777375+00:00\",\n  \"wrapper_exit_code\": 75,\n  \"actual_children\": 0,\n  \"child_count_scope\": \"the seventeen gated command groups; separate tool version queries recorded\"\n}\n",
+        "directory": [
+          "receipt.json"
+        ]
+      }
+    }
+  ],
+  "classification": "Actual recorded orchestration returns, not native proof acceptance. Incremental data copy exited zero. Combined01 exited 75 before every one of seventeen native commands; successor01 remains unknown."
+}
