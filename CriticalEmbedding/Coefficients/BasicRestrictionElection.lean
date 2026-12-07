@@ -19,6 +19,25 @@ section Numeric
 def basicRestrictionThreshold (C : ℕ) : ℕ :=
   max (absoluteComplexRankThreshold C) (max 1000 (inertiaSquareRootReserve (1000000*(C+1))).choose)
 
+private theorem basicTail_le_reserve (s t : ℕ) : t ≤ 80*(1+s+2*t) := by omega
+
+private theorem basicDeficit_lower (n t r : ℕ) (large : 1000 ≤ n) (small : n/20-1 ≤ t)
+    (rank : r ≤ 9*t/10) : n ≤ 400*(t-r) := by omega
+
+private theorem basicDeficit_pays (C n S d : ℕ) (positive : 1000 ≤ n) (root : 1 ≤ S)
+    (tail : 1000000*(C+1)*S ≤ n) (deficit : n ≤ 400*d) :
+    C*n*S+n < (d+1).choose 2 := by
+  have hh := Nat.mul_le_mul deficit deficit
+  have hmul := Nat.mul_le_mul_right n tail
+  have hs : d*d ≤ 2*(d+1).choose 2+1 := by
+    rw [Nat.choose_two_right,Nat.add_sub_cancel]
+    have h : d*d ≤ (d+1)*d := by nlinarith
+    omega
+  have hnS : n ≤ n*S := by simpa using Nat.mul_le_mul_left n root
+  have hpay : C*n*S+n ≤ (C+1)*n*S := by nlinarith only [hnS]
+  have hpos : 1 ≤ (C+1)*n*S := by omega
+  nlinarith only [hh,hmul,hs,hpay,hpos]
+
 theorem basicRestrictionChartFee {C n m t r : ℕ}
     (hn : basicRestrictionThreshold C ≤ n) (hinv : (n+1).choose 2 ≤ m+C*n*(Nat.sqrt n+1))
     (hlo : n/20-1 ≤ t) (ht : t ≤ n) (hr : r ≤ 9*t/10) :
@@ -30,21 +49,10 @@ theorem basicRestrictionChartFee {C n m t r : ℕ}
   let S := Nat.sqrt n+1
   let d := t-r
   have htail : 1000000*(C+1)*S ≤ n := by
-    have h := (inertiaSquareRootReserve (1000000*(C+1))).choose_spec n hn₂
-      (1000000*(C+1)*S) le_rfl
-    omega
-  have h₁ : n ≤ 400*d := by dsimp [d]; omega
-  have hh := Nat.mul_le_mul h₁ h₁
-  have hmul := Nat.mul_le_mul_right n htail
-  have hs : d*d ≤ 2*(d+1).choose 2+1 := by
-    rw [Nat.choose_two_right,Nat.add_sub_cancel]
-    have h : d*d ≤ (d+1)*d := by nlinarith
-    omega
-  have hS : 1 ≤ S := by dsimp [S]; omega
-  have hnS : n ≤ n*S := by simpa using Nat.mul_le_mul_left n hS
-  have hpay : C*n*S+n ≤ (C+1)*n*S := by nlinarith
-  have hpos : 1 ≤ (C+1)*n*S := by omega
-  have hcost : C*n*S+n < (d+1).choose 2 := by nlinarith only [hh,hmul,hs,hpay,hpos]
+    exact (basicTail_le_reserve S _).trans
+      ((inertiaSquareRootReserve (1000000*(C+1))).choose_spec n hn₂ _ le_rfl)
+  have hcost := basicDeficit_pays C n S d hn₁ (Nat.le_add_left 1 (Nat.sqrt n)) htail
+    (basicDeficit_lower n t r hn₁ hlo hr)
   have hdim := basicRestrictionParameters_codimension ℝ (u := n-t) (show r ≤ t by omega)
   rw [Nat.add_sub_of_le ht] at hdim
   change _ + (d+1).choose 2 = _ at hdim
@@ -52,6 +60,14 @@ theorem basicRestrictionChartFee {C n m t r : ℕ}
   omega
 
 end Numeric
+
+private local instance electionMatrixNorm {I J K : Type*} [Fintype I] [Fintype J]
+    [NormedAddCommGroup K] : NormedAddCommGroup (Matrix I J K) :=
+  inferInstanceAs (NormedAddCommGroup (I → J → K))
+
+private local instance electionMatrixSpace {I J K : Type*} [Fintype I] [Fintype J]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] : NormedSpace ℝ (Matrix I J K) :=
+  inferInstanceAs (NormedSpace ℝ (I → J → K))
 
 section RealOrComplexChart
 
@@ -76,14 +92,16 @@ private theorem basicMarkedLifts (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ F
   have hT := hU.preimage pull.continuous
   have hdata : ContDiffOn ℝ ∞ data T :=
     (hB.comp pull.contDiff.contDiffOn (fun _ hz => hz)).prodMk (by fun_prop)
-  have hchart := contDiff_basicRestrictionChart (K := K) e j f
+  let chart := fun q : Matrix (Fin n) (Fin k) K × W => basicRestrictionChart e j f q.1 q.2
+  have hchart : ContDiff ℝ ∞ chart := contDiff_basicRestrictionChart (K := K) e j f
   refine ⟨hT,hchart.comp_contDiffOn hdata,hj.comp pull.contDiff.contDiffOn (fun _ hz => hz),?_⟩
   intro z hz v
   have hh := ordinary_lift_with_extra_witness (W := W) jet B z
     ((hj.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
     ((hB.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)) (hlift (pull z) hz) v
   obtain ⟨y,hy,hd⟩ := hh
-  have hD := (hchart.differentiableAt (by simp)).hasFDerivAt.comp z
+  have hdiff : DifferentiableAt ℝ chart (data z) := hchart.differentiable (by simp) _
+  have hD := HasFDerivAt.comp (g := chart) (f := data) z hdiff.hasFDerivAt
     ((hdata.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
   refine ⟨y,hy,?_⟩
   rw [show fderiv ℝ D z = _ from hD.fderiv]
@@ -117,11 +135,16 @@ private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪
     · rintro z ⟨hz,_,_⟩ v
       obtain ⟨y,hy,hd⟩ := hfull z hz v
       refine ⟨y,?_,hy⟩
-      have h := ((coordinateStress n).hasFDerivAt.comp z ((hD.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt).fderiv
-      rw [show fderiv ℝ Q z = _ from h]
-      change coordinateStress n (fderiv ℝ D z (y,0)) = 0
+      let pack := fun a : RectBlock n n => coordinateStress n a
+      have hpack : DifferentiableAt ℝ pack (D z) :=
+        (contDiff_coordinateStress n).differentiable (by simp) _
+      have h := HasFDerivAt.comp (g := pack) (f := D) z hpack.hasFDerivAt
+        ((hD.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
+      rw [show fderiv ℝ Q z = _ from h.fderiv]
+      change fderiv ℝ pack (D z) (fderiv ℝ D z (y,0)) = 0
       rw [show fderiv ℝ D z (y,0) = 0 from hd,map_zero]
-    · simpa only [Module.finrank_prod,Fintype.card_fin] using hfee
+    · rw [Module.finrank_prod]
+      exact hfee
   apply measure_mono_null _ hnull
   rintro y ⟨x,hx,w,hn,hz⟩
   exact ⟨(y,x,w),⟨hx,hn,hz⟩,rfl⟩
@@ -154,7 +177,8 @@ private theorem complexBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t 
       exact ⟨hz,hsym,complexWitness_realPencil_reserve (D z) hsym a b hu hi (read z) hzero
         (hreserve (pull z) hz he),hzero⟩
     · exact fun z hz => hfull z hz.2.1
-    · simpa only [Module.finrank_prod] using hfee
+    · rw [Module.finrank_prod]
+      exact hfee
   apply measure_mono_null _ hnull
   rintro y ⟨he,x,hx,w,hab,hi,hz⟩
   exact ⟨(y,x,w),⟨he,hx,hab,hi,hz⟩,rfl⟩
@@ -179,7 +203,9 @@ theorem complexifyMatrix_rank {I J : Type*} [Fintype I] [Fintype J] (P : Matrix 
 
 def complexifyBasicRead (n k : ℕ) : RectBlock n k →L[ℝ] ComplexRectBlock n k :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    Complex.ofRealCLM.comp ((ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i))
+    let row : RectBlock n k →L[ℝ] (Fin k → ℝ) := ContinuousLinearMap.proj i
+    let entry : (Fin k → ℝ) →L[ℝ] ℝ := ContinuousLinearMap.proj j
+    Complex.ofRealCLM.comp (entry.comp row)
 
 private theorem restriction_smul {K : Type*} [Field K] {n k : ℕ} (P : Matrix (Fin n) (Fin k) K)
     (c : K) (Q : Matrix (Fin n) (Fin n) K) :
@@ -190,6 +216,77 @@ private theorem restriction_complexify {n k : ℕ} (P : Matrix (Fin n) (Fin k) �
     (basicStressRestriction P A).map (algebraMap ℝ ℂ) =
       basicStressRestriction (P.map (algebraMap ℝ ℂ)) (A.map (algebraMap ℝ ℂ)) := by
   simp only [basicStressRestriction,Matrix.map_mul] <;> rfl
+
+private def realChartZero {m n : ℕ} (jets : Fin m → Fin n → ℝ)
+    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=
+  A ≠ 0 ∧ ∀ i, coordinateStress n A (jets i) (jets i) = 0
+
+private def complexChartZero {m n : ℕ} (jets : Fin m → Fin n → ℝ)
+    (D : Matrix (Fin n) (Fin n) ℂ) : Prop :=
+  (∃ a b, D a b = 1) ∧ complexImagPartMap n D ≠ 0 ∧ ∀ i, complexCoordinateSquare D (jets i) = 0
+
+/-- At a fixed real basic matrix the same pivot works over both fields. The
+entry normalization separates a real witness from a genuinely complex one. -/
+private theorem basicRank_of_chart_exclusions {n k m : ℕ} (P : Matrix (Fin n) (Fin k) ℝ)
+    (jets : Fin m → Fin n → ℝ)
+    (excludeReal : ∀ r ≤ 9*P.rank/10, ∀ (e : BasicSplit P.rank (n-P.rank) ≃ Fin n)
+      (j : Fin P.rank ↪ Fin k) (f : (Fin r ⊕ Fin (P.rank-r)) ≃ Fin P.rank)
+      (w : BasicRestrictionParameters ℝ P.rank (n-P.rank) r),
+      ¬ realChartZero jets (basicRestrictionChart e j f P w))
+    (excludeComplex : ∀ r ≤ 9*P.rank/10, ∀ (e : BasicSplit P.rank (n-P.rank) ≃ Fin n)
+      (j : Fin P.rank ↪ Fin k) (f : (Fin r ⊕ Fin (P.rank-r)) ≃ Fin P.rank)
+      (w : BasicRestrictionParameters ℂ P.rank (n-P.rank) r),
+      ¬ complexChartZero jets (basicRestrictionChart e j f (P.map (algebraMap ℝ ℂ)) w)) :
+    ∀ Q : Matrix (Fin n) (Fin n) ℂ, Q ≠ 0 → Q.IsSymm →
+      (∀ i, complexCoordinateSquare Q (jets i) = 0) →
+      9*P.rank < 10*(basicStressRestriction (P.map (algebraMap ℝ ℂ)) Q).rank := by
+  classical
+  intro Q hne hs hz
+  let φ := algebraMap ℝ ℂ
+  change 9*P.rank < 10*(basicStressRestriction (P.map φ) Q).rank
+  by_contra! hlo
+  have hbound : (basicStressRestriction (P.map φ) Q).rank ≤ 9*P.rank/10 := by omega
+  obtain ⟨e,j,hp,hpc,_⟩ := exists_sharedRealBasicPivot P
+  obtain ⟨a,b,hentry⟩ : ∃ a b, Q a b ≠ 0 := by by_contra! h; exact hne (by ext a b; exact h a b)
+  let s := (Q a b)⁻¹
+  let D := s • Q
+  have hs₀ : s ≠ 0 := inv_ne_zero hentry
+  have hD : D.IsSymm := by ext i l; exact congrArg (fun c : ℂ => s*c) (hs.apply i l)
+  have hunit : D a b = 1 := inv_mul_cancel₀ hentry
+  have hsmall : (basicStressRestriction (P.map φ) D).rank ≤ 9*P.rank/10 := by
+    change (basicStressRestriction (P.map φ) (s • Q)).rank ≤ _
+    rwa [restriction_smul,Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hs₀)]
+  have hzD i : complexCoordinateSquare D (jets i) = 0 := by
+    calc
+      _ = s * complexCoordinateSquare Q (jets i) :=
+        complexCoordinateSquare_smul s (fun a b => Q a b) (jets i)
+      _ = 0 := by rw [hz i,mul_zero]
+  by_cases him : complexImagPartMap n D = 0
+  · let A : Matrix (Fin n) (Fin n) ℝ := complexRealPartMap n D
+    have hmap : A.map φ = D := by
+      ext i l
+      apply Complex.ext
+      · rfl
+      · exact (congrFun (congrFun him i) l).symm
+    have hAn : A ≠ 0 := by
+      intro h
+      have hh := congrFun (congrFun h a) b
+      change (D a b).re = 0 at hh
+      rw [hunit] at hh
+      norm_num at hh
+    have hAr : (basicStressRestriction P A).rank ≤ 9*P.rank/10 := by
+      have h := realMatrixRank_le_complexRank (basicStressRestriction P A)
+      rw [restriction_complexify,hmap] at h
+      exact h.trans hsmall
+    obtain ⟨r,hr,f,w,hw⟩ := exists_basicRestrictionChart P A (complexRealPart_symm D hD) e j hp
+    apply excludeReal r (hr.trans hAr) e j f w
+    rw [hw]
+    exact ⟨hAn,fun i => ((complexCoordinateSquare_zero_parts D (jets i)).mp (hzD i)).1⟩
+  · obtain ⟨r,hr,f,w,hw⟩ := exists_basicRestrictionChart (P.map φ) D hD e j hpc
+    apply excludeComplex r (hr.trans hsmall) e j f w
+    change complexChartZero jets (basicRestrictionChart e j f (P.map φ) w)
+    rw [hw]
+    exact ⟨⟨a,b,hunit⟩,him,hzD⟩
 
 section Joint
 
@@ -254,58 +351,28 @@ theorem ae_basicRestriction_of_fixed_lifts_ge (minRank : ℕ) (B : (Fin p → �
     apply Filter.Eventually.and
     · exact measure_eq_zero_iff_ae_notMem.mp (realBasicChartNull e j f B jet U hU hB hj hlift fee)
     · apply measure_eq_zero_iff_ae_notMem.mp
-      apply complexBasicChartNull e j f C jet U hU hC hj hcLift _ except
-      · omega
-      · intro z hz he
-        exact (not_not.mp he) z.2 hz
-  filter_upwards [hnot,hgood] with y hy hgood
-  intro x hx P ht Q hne hs hz
-  by_contra! hlo
-  have hbound : (basicStressRestriction (P.map φ) Q).rank ≤ 9*P.rank/10 := by omega
+      have complexFee : Module.finrank ℝ X +
+          Module.finrank ℝ (BasicRestrictionParameters ℂ t.val.val (n-t.val.val) r.val) < 2*m := by
+        rw [hfin]
+        omega
+      apply complexBasicChartNull e j f C jet U hU hC hj hcLift complexFee except
+      intro z hz he
+      exact (not_not.mp he) z.2 hz
+  filter_upwards [hnot,hgood] with y hy avoid
+  intro x hx P ht
   let t : T := ⟨⟨P.rank,Nat.lt_succ_of_le P.rank_le_height⟩,ht⟩
-  obtain ⟨e,j,hp,hpc,_⟩ := exists_sharedRealBasicPivot P
-  obtain ⟨a,b,hentry⟩ : ∃ a b, Q a b ≠ 0 := by by_contra! h; exact hne (by ext a b; exact h a b)
-  let s := (Q a b)⁻¹
-  let D := s • Q
-  have hs₀ : s ≠ 0 := inv_ne_zero hentry
-  have hD : D.IsSymm := by ext i l; exact congrArg (fun c : ℂ => s*c) (hs.apply i l)
-  have hunit : D a b = 1 := inv_mul_cancel₀ hentry
-  have hsmall : (basicStressRestriction (P.map φ) D).rank ≤ 9*P.rank/10 := by
-    change (basicStressRestriction (P.map φ) (s • Q)).rank ≤ _
-    rwa [restriction_smul,Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hs₀)]
-  have hzD i : complexCoordinateSquare D (jet (y,x) i) = 0 := by
-    rw [show D = s • Q from rfl,complexCoordinateSquare_smul,hz i,mul_zero]
-  by_cases him : complexImagPartMap n D = 0
-  · let A : Matrix (Fin n) (Fin n) ℝ := complexRealPartMap n D
-    have hmap : A.map φ = D := by
-      ext i l
-      apply Complex.ext
-      · rfl
-      · exact (congrFun (congrFun him i) l).symm
-    have hAn : A ≠ 0 := by
-      intro h
-      have hh := congrFun (congrFun h a) b
-      change (D a b).re = 0 at hh
-      rw [hunit] at hh
-      norm_num at hh
-    have hAr : (basicStressRestriction P A).rank ≤ 9*P.rank/10 := by
-      have h := realMatrixRank_le_complexRank (basicStressRestriction P A)
-      rw [restriction_complexify,hmap] at h
-      exact h.trans hsmall
-    obtain ⟨r,hr,f,w,hw⟩ := exists_basicRestrictionChart P A (complexRealPart_symm D hD) e j hp
-    let ri : Fin (9*t.val.val/10+1) := ⟨r,Nat.lt_succ_of_le (hr.trans hAr)⟩
-    apply (hgood t ri e j f).1
-    refine ⟨x,hx,w,?_⟩
-    change basicRestrictionChart e j f P w ≠ 0 ∧ _
-    rw [hw]
-    exact ⟨hAn,fun i => ((complexCoordinateSquare_zero_parts D (jet (y,x) i)).mp (hzD i)).1⟩
-  · obtain ⟨r,hr,f,w,hw⟩ := exists_basicRestrictionChart (P.map φ) D hD e j hpc
-    let ri : Fin (9*t.val.val/10+1) := ⟨r,Nat.lt_succ_of_le (hr.trans hsmall)⟩
-    apply (hgood t ri e j f).2
-    refine ⟨hy,x,hx,w,?_⟩
-    change (∃ a b, basicRestrictionChart e j f (P.map φ) w a b = 1) ∧ _
-    rw [hw]
-    exact ⟨⟨a,b,hunit⟩,him,hzD⟩
+  apply basicRank_of_chart_exclusions P (jet (y,x))
+  · intro r hr e j f w bad
+    let ri : Fin (9*t.val.val/10+1) := ⟨r,Nat.lt_succ_of_le hr⟩
+    exact (avoid t ri e j f).1 ⟨x,hx,w,bad⟩
+  · intro r hr e j f w bad
+    let ri : Fin (9*t.val.val/10+1) := ⟨r,Nat.lt_succ_of_le hr⟩
+    have eqC : Matrix.of (C (y,x)) = P.map (algebraMap ℝ ℂ) := by ext a b; rfl
+    let Bc : Matrix (Fin n) (Fin k) ℂ := Matrix.of (C (y,x))
+    have moved : complexChartZero (jet (y,x)) (basicRestrictionChart e j f Bc w) := by
+      rw [show Bc = P.map (algebraMap ℝ ℂ) from eqC]
+      exact bad
+    exact (avoid t ri e j f).2 ⟨hy,x,hx,w,moved⟩
 
 /-- The full public-register specialization. -/
 theorem ae_basicRestriction_of_fixed_lifts (B : (Fin p → ℝ) × X → RectBlock n k)
@@ -340,7 +407,9 @@ private def joinBasicOrdinary {A B N : Type*} (a : A ↪ N) (b : B ↪ N) (h : D
 private theorem complexify_square_zero {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ)
     (h : coordinateStress n A x x = 0) : complexCoordinateSquare (A.map (algebraMap ℝ ℂ)) x = 0 := by
   let D := A.map (algebraMap ℝ ℂ)
-  have hi : complexImagPartMap n D = 0 := by ext a b; exact Complex.ofReal_im _
+  have hi : complexImagPartMap n D = 0 := by
+    funext a b
+    exact Complex.ofReal_im (A a b)
   apply (complexCoordinateSquare_zero_parts D x).mpr
   refine ⟨h,?_⟩
   rw [hi,map_zero]
@@ -387,7 +456,8 @@ theorem actualBasicOrdinaryJets_regular (A : FiniteJetAtlas I M)
   let raw := affineMaterialReadings A coords f₀ b c
   let S := specialJetReadout (E := Fin n → ℝ) names
   let J := ordinaryFirstReadout (E := Fin n → ℝ) names
-  let L := basicColumnRead (ContinuousLinearMap.id ℝ ℝ) n k
+  let L : (Fin k → ℝ × (Fin n → ℝ)) →L[ℝ] RectBlock n k :=
+    basicColumnRead (ContinuousLinearMap.id ℝ ℝ) n k
   have h := affineMaterialReadings_regular A coords f₀ hf b c
   change ContDiffOn ℝ ∞ (fun z => L (S (raw z))) U ∧ ContDiffOn ℝ ∞ (fun z => J (raw z)) U ∧ _
   refine ⟨L.contDiff.comp_contDiffOn (S.contDiff.comp_contDiffOn h.1),J.contDiff.comp_contDiffOn h.1,?_⟩
@@ -395,15 +465,29 @@ theorem actualBasicOrdinaryJets_regular (A : FiniteJetAtlas I M)
   have hd : DifferentiableAt ℝ raw z := (h.1.contDiffAt
     ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds hz)).differentiableAt (by simp)
   let spec := fun y => S (raw y)
-  have hdS : DifferentiableAt ℝ spec z := S.differentiableAt.comp z hd
-  have hdJ : DifferentiableAt ℝ jet z := J.differentiableAt.comp z hd
-  have hs := hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
-  obtain ⟨y,hfix,hord⟩ := selectOrdinaryFirsts_fix_special names (fun a => raw (a,z.2)) z.1
-    (hd.comp z.1 hs.differentiableAt) (h.2 z hz) v
-  have hs0 : fderiv ℝ spec z (y,0) = 0 :=
-    (DFunLike.congr_fun (hdS.hasFDerivAt.comp z.1 hs).fderiv y).symm.trans hfix
-  refine ⟨y,(DFunLike.congr_fun (hdJ.hasFDerivAt.comp z.1 hs).fderiv y).symm.trans hord,?_⟩
-  rw [show fderiv ℝ B z = _ from (L.hasFDerivAt.comp z hdS.hasFDerivAt).fderiv]
+  have hdS : DifferentiableAt ℝ spec z :=
+    DifferentiableAt.comp (g := fun q => S q) (f := raw) z S.differentiableAt hd
+  have hdJ : DifferentiableAt ℝ jet z :=
+    DifferentiableAt.comp (g := fun q => J q) (f := raw) z J.differentiableAt hd
+  let incl (v : Fin p → ℝ) := (v,z.2)
+  let iL := ContinuousLinearMap.inl ℝ (Fin p → ℝ) E
+  have hs : HasFDerivAt incl iL z.1 := hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2
+  have sliced : DifferentiableAt ℝ (raw ∘ incl) z.1 :=
+    DifferentiableAt.comp (g := raw) (f := incl) z.1 hd hs.differentiableAt
+  obtain ⟨y,hfix,hord⟩ := selectOrdinaryFirsts_fix_special names (raw ∘ incl) z.1 sliced (h.2 z hz) v
+  have specSlice : HasFDerivAt (spec ∘ incl) ((fderiv ℝ spec z).comp iL) z.1 :=
+    HasFDerivAt.comp (g := spec) (f := incl) z.1 hdS.hasFDerivAt hs
+  have jetSlice : HasFDerivAt (jet ∘ incl) ((fderiv ℝ jet z).comp iL) z.1 :=
+    HasFDerivAt.comp (g := jet) (f := incl) z.1 hdJ.hasFDerivAt hs
+  change fderiv ℝ (spec ∘ incl) z.1 y = 0 at hfix
+  change fderiv ℝ (jet ∘ incl) z.1 y = v at hord
+  rw [specSlice.fderiv] at hfix
+  rw [jetSlice.fderiv] at hord
+  have hs0 : fderiv ℝ spec z (y,0) = 0 := hfix
+  refine ⟨y,hord,?_⟩
+  have hbase : HasFDerivAt B (L.comp (fderiv ℝ spec z)) z :=
+    HasFDerivAt.comp (g := fun q => L q) (f := spec) z L.hasFDerivAt hdS.hasFDerivAt
+  rw [hbase.fderiv]
   change L (fderiv ℝ spec z (y,0)) = _
   rw [hs0,map_zero]
 
