@@ -53,6 +53,10 @@ private theorem comparison_native_position (A : BufferedScalarAtlas ι n M) (c :
       (s : ℝ)⁻¹ • Fbar (e.symm (c a))
   rw [smul_sub,smul_add,smul_smul,← mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul]
 
+private theorem comparison_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ} (c : ℝ) (L : U [×k]→L[ℝ] Z) :
+    ‖c • L‖ = |c|*‖L‖ := by rw [norm_smul,Real.norm_eq_abs]
+
 /-- Estimate on the full ordered multilinear jet before multiplying by
 a width. The term from the constant target translation vanishes. -/
 private theorem comparison_first_array_jet (A : BufferedScalarAtlas ι n M) (c : ι → X)
@@ -74,15 +78,28 @@ private theorem comparison_first_array_jet (A : BufferedScalarAtlas ι n M) (c :
   have hr : ContDiffAt ℝ (j+1 : ℕ) ref z := (nativeReferenceMap_smooth A c s F hF a z hz).of_le (by simp)
   have hp : (smoothedCorrectionPair m ((s : ℝ)*b) A.part A.chart A.cutoff W D).1 = U :=
     (A.smoothMap_eq_physical c s m hb W).symm
-  unfold physicalComparisonFirstArray
-  rw [hp,norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv,comparison_native_position]
   let k := (s : ℝ)⁻¹ • installedPosition F U ((s : ℝ)*μ) ((A.chart a).symm (c a))
-  change ‖iteratedFDeriv ℝ (j+1) (ref + μ • w - fun _ => k) z‖ ≤ _
+  have array : physicalComparisonFirstArray A c s m b μ F W D a =
+      fderiv ℝ (ref + μ • w - fun _ => k) := by
+    change fderiv ℝ (nativePosition
+      (installedPosition F (smoothedCorrectionPair m ((s:ℝ)*b) A.part A.chart A.cutoff W D).1 ((s:ℝ)*μ) ∘
+        ((A.chart a).symm : X → M)) (c a) s) = _
+    rw [hp,comparison_native_position A c s μ F U a]
+  rw [array,norm_iteratedFDeriv_fderiv,norm_iteratedFDeriv_fderiv]
+  change ‖iteratedFDeriv ℝ (j+1) (ref + μ • w - fun _ => k) z‖ ≤
+    ‖iteratedFDeriv ℝ (j+1) ref z‖ + μ*‖iteratedFDeriv ℝ (j+1) w z‖
   rw [iteratedFDeriv_sub_apply (hr.add (hw.const_smul μ)) contDiffAt_const,
     iteratedFDeriv_const_of_ne (by omega : j+1 ≠ 0) k,Pi.zero_apply,sub_zero,
     iteratedFDeriv_add_apply hr (hw.const_smul μ),iteratedFDeriv_const_smul_apply hw]
-  exact (norm_add_le _ _).trans_eq (by rw [norm_smul,Real.norm_of_nonneg hμ])
+  exact (norm_add_le _ _).trans_eq (by rw [comparison_jet_norm_smul,abs_of_nonneg hμ])
 
+private theorem comparison_fee_le_sum (f : ℕ → ℝ) {j J : ℕ} (hj : j ≤ J) :
+    f j ≤ ∑ i : Fin (J+1), max 0 (f i.val) := by
+  let i : Fin (J+1) := ⟨j,by omega⟩
+  exact (le_max_right 0 (f j)).trans (Finset.single_le_sum
+    (f := fun l : Fin (J+1) ↦ max 0 (f l.val)) (fun _ _ ↦ le_max_left _ _) (Finset.mem_univ i))
+
+set_option maxHeartbeats 1400000 in
 /-- The finite price depends on the atlas, the elected grade and the actual
 moment kernel. It precedes the material scale, input map and incoming high
 norms. This is precisely the gain of three derivatives on the displacement. -/
@@ -108,10 +125,7 @@ theorem exists_smoothed_displacement_first_array_gain (A : BufferedScalarAtlas �
   have exactGain := estimate k c s hs m b hb hb1 hbr W hW R hR
     (fun i t ht y hy => visits i t ht y (A.native_window_subset_cutoff c s hs i (subset_closure hy))) a z hz
   have order : j+1 = 3+k := by dsimp [k]; omega
-  have feeBound : fee k ≤ C := by
-    let ix : Fin (J+1) := ⟨k,by dsimp [k]; omega⟩
-    exact (le_max_right 0 _).trans (Finset.single_le_sum
-      (f := fun i : Fin (J+1) => max 0 (fee i.val)) (fun _ _ => le_max_left _ _) (Finset.mem_univ ix))
+  have feeBound : fee k ≤ C := comparison_fee_le_sum fee (by dsimp [k]; omega)
   have cancel : b^k*(b⁻¹)^k = 1 := by rw [← mul_pow,mul_inv_cancel₀ hb.ne',one_pow]
   rw [order]
   calc
@@ -142,7 +156,7 @@ theorem exists_physicalComparisonFirstArray_weighted_bound (A : BufferedScalarAt
   calc
     _ ≤ b^(j-1)*(R + μ*V) := mul_le_mul_of_nonneg_left summed (pow_nonneg hb.le _)
     _ = b^(j-1)*R + (b*μ)*(b^(j-2)*V) := by rw [order,pow_succ]; ring
-    _ ≤ _ := add_le_add_left (mul_le_mul_of_nonneg_left remainder (mul_nonneg hb.le hμ)) _
+    _ ≤ _ := add_le_add le_rfl (mul_le_mul_of_nonneg_left remainder (mul_nonneg hb.le hμ))
 
 /-- Reserve the perturbation share before choosing the material coordinates,
 scale, reference or installation. Every incoming map in the same low ball

@@ -34,6 +34,11 @@ variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
 
 local notation "X" => E n
+local instance : NormedAddCommGroup (ChartForm X) :=
+  inferInstanceAs (NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ))
+local instance : NormedSpace ℝ (ChartForm X) :=
+  inferInstanceAs (NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ))
+
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
@@ -52,17 +57,20 @@ theorem exists_physicalAtlasMetricFloor (A : BufferedScalarAtlas ι n M) (g : Me
     (fun i ↦ tsupport (A.cutoff i)) A.compactCutoff A.supportCutoff
   exact ⟨l,hl,fun i z hz v ↦ (prices i z hz v).1⟩
 
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
+private theorem elliptic_real_norm_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (a : ℝ) (v : V) : ‖a • v‖ = |a| * ‖v‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
 
 /-- On every true outer sampling window the complete physical chart
 operator norm of μ⁻² times the original metric residual is at most h.
 The proof only uses the k=0 standard row; the inherited width is arbitrary. -/
-theorem StandardPhysicalClass.physical_history_zero (b : TransferBlock) (g : MetricData)
+theorem StandardPhysicalClass.physical_history_zero (A : BufferedScalarAtlas ι n M)
+    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : TransferBlock) (g : MetricData)
     (Fstar W : M → Y) (μ h u : ℝ) (hh : 0 < h)
-    (standard : StandardPhysicalClass G b g Fstar W ((s : ℝ)*μ) h u)
+    (standard : StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) b g Fstar W ((s : ℝ)*μ) h u)
     (i : ι) (y : X) (hy : y ∈ atlasTaylorWindow A.part (A.nativeCharts c s) i A.radius) :
     ‖chartHistoryTensor g μ (installedPosition Fstar W ((s : ℝ)*μ)) (A.chart i) (c i + (s : ℝ) • y)‖ ≤ h := by
+  let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
   let F := installedPosition Fstar W ((s : ℝ)*μ)
   have row := standard.tensor i y hy 0 (Nat.zero_le _)
   simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero] at row
@@ -74,7 +82,7 @@ theorem StandardPhysicalClass.physical_history_zero (b : TransferBlock) (g : Met
     change h⁻¹ • chartHistoryTensor g ((s : ℝ)*μ) F (nativeChart (A.chart i) (c i) s) y = _
     rw [physicalMultiplier_nativeHistory g F μ (A.chart i) (A.smoothChart i) (c i) s target]
   change ‖chartTensorField ((G).chart i) (originalTransferDemand g F ((s : ℝ)*μ) h).val y‖ ≤ 1 at row
-  rw [eq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hh), ← div_eq_inv_mul] at row
+  rw [eq, elliptic_real_norm_smul, abs_of_pos (inv_pos.mpr hh), ← div_eq_inv_mul] at row
   exact ((div_le_iff₀ hh).mp row).trans_eq (one_mul h)
 
 /-- From the norm of the actual physical chart residual and its prescribed
@@ -114,9 +122,10 @@ theorem physical_relative_at_chart (g : MetricData) (F : M → Y) {μ h l : ℝ}
 /-- The windows cover M pointwise. On each chosen physical chart the
 inverse chart differential is onto, so the chart price applies to every
 tangent vector at the given manifold point. -/
-theorem StandardPhysicalClass.relative_original (b : TransferBlock) (g : MetricData)
+theorem StandardPhysicalClass.relative_original (A : BufferedScalarAtlas ι n M)
+    (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1) (b : TransferBlock) (g : MetricData)
     (Fstar W : M → Y) (μ h u : ℝ) (hμ : 0 < μ) (hh : 0 < h)
-    (standard : StandardPhysicalClass G b g Fstar W ((s : ℝ)*μ) h u)
+    (standard : StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) b g Fstar W ((s : ℝ)*μ) h u)
     (l : ℝ) (hl : 0 < l) (floor : PhysicalAtlasMetricFloor A g l) :
     ∀ x p, |originalResidual g (installedPosition Fstar W ((s : ℝ)*μ)) x p p| ≤
       ((l^2)⁻¹*μ^2*h)*g.inner x p p := by

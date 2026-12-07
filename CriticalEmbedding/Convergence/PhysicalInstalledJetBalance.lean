@@ -23,11 +23,16 @@ open scoped ContDiff Topology BigOperators
 namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
+set_option synthInstance.maxHeartbeats 160000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local instance (priority := 2100) installedBalanceSeminorm {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
+
+local instance (priority := 2200) installedBalanceAddGroup {X : Type*} [NormedAddCommGroup X]
+    [NormedSpace ℝ X] : AddGroup (ChartForm X) :=
+  (installedBalanceSeminorm (X := X)).toAddCommGroup.toAddGroup
 
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype ι]
@@ -154,7 +159,7 @@ theorem nativeInstallation_balance_jet (g : MetricData) (F : ℕ → M → Y) (H
   let E := fun i ↦ nativeInstallationStage F H slope i e c s
   let weight := fun i ↦ (slope i / μ)^2
   have aff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (s : ℝ) • z) y :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
+    (contDiff_const.add (((s : ℝ) • ContinuousLinearMap.id ℝ X).contDiff)).contDiffAt
   have hz : c + (s : ℝ) • y ∈ e.target := hy
   have Rreg (i : ℕ) (hi : i ≤ m) : ContDiffAt ℝ k (nativeInstallationMetric g (F i) e c s) y :=
     (((chartTensorField_originalResidual_contDiffOn e he g (F i) (hF i hi)).contDiffAt

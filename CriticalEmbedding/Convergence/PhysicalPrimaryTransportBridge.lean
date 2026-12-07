@@ -1,0 +1,694 @@
+import CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets
+import CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
+import Mathlib.Analysis.Calculus.Taylor
+
+/-! Source projection of the two original finite Gaussian position envelopes.
+The cutoff and quadratic chirp stay inside the real and imaginary amplitudes.
+The tangent, normal and phase readings retain their signs when their
+finite coefficients are combined before estimating the remaining jets. -/
+noncomputable section
+open Set Filter Function Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped ContDiff Topology BigOperators NNReal Classical
+namespace CriticalEmbedding.Convergence
+open Endpoint Installation Correction.Phase1 CriticalEmbedding.Phase1 Smoothing
+variable {n : ℕ}
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "Pos" => {t : ℝ // 0 < t}
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+section Euclidean
+
+/-- Lower the original ambient envelope with the derivative of the actual
+reference. All fields in the identity below are determined before any
+Taylor coefficients are chosen. -/
+def primaryLowered (G P : X → Y) (x : X) : X := (fderiv ℝ G x).adjoint (P x)
+
+def primaryNormal (G P : X → Y) (x : X) : Y :=
+  P x - freeGramRightInverse (fderiv ℝ G x) (primaryLowered G P x)
+
+theorem primaryNormal_orthogonal (G P : X → Y) (x : X) (imm : Injective (fderiv ℝ G x)) :
+    primaryNormal G P x ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ := by
+  let A := fderiv ℝ G x
+  rw [ContinuousLinearMap.orthogonal_range]
+  change A.adjoint (P x - A ((A.adjoint.comp A).inverse (A.adjoint (P x)))) = 0
+  rw [map_sub]
+  exact sub_eq_zero.mpr ((frame_gram_positive_invertible A imm).2.2.self_apply_inverse _).symm
+
+def primaryChristoffel (G : X → Y) (x u v : X) : X :=
+  let A := fderiv ℝ G x
+  (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ G) x u v))
+
+def primaryNormalHessian (G : X → Y) (x u v : X) : Y :=
+  let A := fderiv ℝ G x
+  (LinearMap.range A.toLinearMap)ᗮ.starProjection (fderiv ℝ (fderiv ℝ G) x u v)
+
+def primaryLCPair (G P : X → Y) (u v x : X) : ℝ :=
+  fderiv ℝ (fun y ↦ inner ℝ (fderiv ℝ G y v) (P y)) x u +
+  fderiv ℝ (fun y ↦ inner ℝ (fderiv ℝ G y u) (P y)) x v -
+  2*inner ℝ (primaryChristoffel G x u v) (primaryLowered G P x)
+
+def primaryIIPair (G P : X → Y) (u v x : X) : ℝ :=
+  -2*inner ℝ (primaryNormalHessian G x u v) (primaryNormal G P x)
+
+def primaryPhasePair (G P : X → Y) (ξ : StrongDual ℝ X) (w : ℝ) (u v x : X) : ℝ :=
+  (ξ u/w)*inner ℝ (fderiv ℝ G x v) (P x)+(ξ v/w)*inner ℝ (fderiv ℝ G x u) (P x)
+
+/-- The exact two real metric terms of any actual envelope, including
+the cutoff derivative in both differentiated lowerings. -/
+theorem primary_metric_lc_normal (G P : X → Y) (x u v : X) (smooth : ContDiffAt ℝ 2 G x)
+    (imm : Injective (fderiv ℝ G x)) (diff : DifferentiableAt ℝ P x) :
+    incrementsCoordinateMetricVariation G P x u v = primaryLCPair G P u v x + primaryIIPair G P u v x := by
+  have h := increments_hessian_pairing_gram_normal G x u v (primaryLowered G P x) (primaryNormal G P x)
+    imm (primaryNormal_orthogonal G P x imm)
+  have same : freeGramRightInverse (fderiv ℝ G x) (primaryLowered G P x)+primaryNormal G P x = P x := by
+    unfold primaryNormal
+    abel
+  change inner ℝ (fderiv ℝ (fderiv ℝ G) x u v)
+      (freeGramRightInverse (fderiv ℝ G x) (primaryLowered G P x)+primaryNormal G P x) =
+    inner ℝ (primaryChristoffel G x u v) (primaryLowered G P x) +
+      inner ℝ (primaryNormalHessian G x u v) (primaryNormal G P x) at h
+  rw [same] at h
+  rw [show incrementsCoordinateMetricVariation G P x u v = _ from
+    increments_metric_variation_lowered_pairings G P x u v smooth diff,h]
+  unfold primaryLCPair primaryIIPair
+  ring
+
+/-- In familiar covector coordinates the two ordinary directional readings
+are those of the original lowered covector. -/
+theorem primaryLCPair_eq_covariant (G P : X → Y) (u v x : X)
+    (diff : DifferentiableAt ℝ (primaryLowered G P) x) :
+    primaryLCPair G P u v x = inner ℝ (fderiv ℝ (primaryLowered G P) x u) v +
+      inner ℝ (fderiv ℝ (primaryLowered G P) x v) u -
+      2*inner ℝ (primaryChristoffel G x u v) (primaryLowered G P x) := by
+  have row (s : X) : (fun y ↦ inner ℝ (fderiv ℝ G y s) (P y)) =
+      (fun y ↦ inner ℝ (primaryLowered G P y) s) := by
+    funext y
+    exact (real_inner_comm _ _).trans ((fderiv ℝ G y).adjoint_inner_left s (P y)).symm
+  unfold primaryLCPair
+  rw [row v,row u,fderiv_inner_apply ℝ diff (differentiableAt_const v),
+    fderiv_inner_apply ℝ diff (differentiableAt_const u)]
+  simp
+
+end Euclidean
+
+section Physical
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+
+def primaryGaussianEnvelope (S : FixedGaussianSite n M) (im : Bool) : X → Y :=
+  GaussianPrimary.positionAmplitude (if im then S.imagProfile else S.realProfile) S.center S.width
+
+theorem primaryGaussianEnvelope_smooth (S : FixedGaussianSite n M) (im : Bool) :
+    ContDiff ℝ ∞ (primaryGaussianEnvelope S im) := by
+  have offset : ContDiff ℝ ∞ (GaussianPrimary.offset S.center (S.width:ℝ)) :=
+    (contDiff_id.sub contDiff_const).const_smul _
+  have shape : ContDiff ℝ ∞ (if im then S.imagProfile else S.realProfile) := by
+    cases im
+    · exact S.smoothCutoff.smul S.smoothReal
+    · exact S.smoothCutoff.smul S.smoothImag
+  exact ((GaussianPrimary.envelope_smooth.smul shape).comp offset).const_smul _
+
+theorem primaryGaussianProjection_metric (S : FixedGaussianSite n M) (F : M → Y)
+    (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (x u v : X) (hx : x ∈ S.chart.target) :
+    S.sourceProjection F σ u v x = σ⁻¹ *
+      incrementsCoordinateMetricVariation (F ∘ (S.chart.symm : X → M)) S.localReal x u v := by
+  let G := F ∘ (S.chart.symm : X → M)
+  have g : DifferentiableAt ℝ G x :=
+    (((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x hx).contDiffAt
+      (S.chart.open_target.mem_nhds hx)).differentiableAt (by simp)
+  have h := (increments_inducedMetric_hasDerivAt G S.localReal x u v g (S.local_smooth.1.differentiable (by simp) x)).deriv
+  change incrementsCoordinateMetricVariation G S.localReal x u v = _ at h
+  rw [h,← (S.sourceProjection_eqOn F σ u v hx)]
+  change σ⁻¹*(inner ℝ (weightChartVelocity S.chart F x u) (weightChartVelocity S.chart S.realPosition x v) +
+    inner ℝ (weightChartVelocity S.chart S.realPosition x u) (weightChartVelocity S.chart F x v)) = _
+  have vr (a : X) : weightChartVelocity S.chart S.realPosition x a = fderiv ℝ S.localReal x a := by
+    unfold weightChartVelocity
+    rw [← fderiv_chart_repr_apply _ S.chart S.maximal hx
+      (S.real_placement.1.contMDiffAt.mdifferentiableAt (by simp)),(S.real_placement.2.2 x hx).fderiv_eq]
+  have vf (a : X) : weightChartVelocity S.chart F x a = fderiv ℝ G x a :=
+    (fderiv_chart_repr_apply _ S.chart S.maximal hx (smooth.contMDiffAt.mdifferentiableAt (by simp)) a).symm
+  rw [vr u,vr v,vf u,vf v]
+
+private theorem primary_undo_rotation (θ a b p q g h : ℝ)
+    (frame : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((a:ℂ)+Complex.I*(b:ℂ)) =
+      (p:ℂ)+Complex.I*(q:ℂ)+Complex.I*((g:ℂ)+Complex.I*(h:ℂ))) :
+    a = Real.cos θ*(p-h)-Real.sin θ*(q+g) := by
+  let c := Complex.exp (((θ:ℝ):ℂ)*Complex.I)
+  have phase : c*(Complex.exp (-((θ:ℝ):ℂ)*Complex.I)) = 1 := by
+    dsimp [c]
+    rw [neg_mul,Complex.exp_neg,mul_inv_cancel₀ (Complex.exp_ne_zero _)]
+  have rot := congrArg (fun t : ℂ ↦ c*t) frame
+  change c*(Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*_) = c*_ at rot
+  rw [← mul_assoc,phase,one_mul] at rot
+  have real := congrArg Complex.re rot
+  simp only [c,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,Complex.I_re,Complex.I_im,
+    Complex.ofReal_re,Complex.ofReal_im,Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im] at real
+  linarith only [real]
+
+/-- The three terms used in the finite homogeneous transport equation.
+The phase contribution uses the opposite quadrature in each slot. -/
+def primaryGaussianTransportPiece (S : FixedGaussianSite n M) (F : M → Y) (σ : ℝ)
+    (im : Bool) (k : Fin 3) (u v x : X) : ℝ :=
+  let G := F ∘ (S.chart.symm : X → M)
+  let w := (S.width:ℝ)^2
+  match k with
+  | 0 => σ⁻¹*primaryLCPair G (primaryGaussianEnvelope S im) u v x
+  | 1 => σ⁻¹*primaryIIPair G (primaryGaussianEnvelope S im) u v x
+  | 2 => if im then σ⁻¹*primaryPhasePair G (primaryGaussianEnvelope S false) S.covector w u v x
+         else -σ⁻¹*primaryPhasePair G (primaryGaussianEnvelope S true) S.covector w u v x
+
+/-- Directly conjugate the metric of the same two original manifold
+fields. Neither the lowered covectors nor the normal components are
+independently prescribed, even when the characteristic pencil is singular. -/
+theorem primaryGaussianProjection_transport (S : FixedGaussianSite n M)
+    (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (σ : ℝ) (u v x : X) (hx : x ∈ S.chart.target)
+    (imm : Injective (fderiv ℝ (F ∘ (S.chart.symm : X → M)) x)) :
+    let θ := GaussianPrimary.phase S.covector S.center x/(S.width:ℝ)^2
+    S.sourceProjection F σ u v x =
+      Real.cos θ*(∑ k, primaryGaussianTransportPiece S F σ false k u v x) -
+      Real.sin θ*(∑ k, primaryGaussianTransportPiece S F σ true k u v x) := by
+  intro θ
+  let G := F ∘ (S.chart.symm : X → M)
+  let P := primaryGaussianEnvelope S false
+  let Q := primaryGaussianEnvelope S true
+  let w := (S.width:ℝ)^2
+  let ψ := GaussianPrimary.phase S.covector S.center
+  have g : ContDiffAt ℝ ∞ G x :=
+    (((smooth.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas S.maximal)).contDiffOn x hx).contDiffAt
+      (S.chart.open_target.mem_nhds hx))
+  have hp : DifferentiableAt ℝ P x := (primaryGaussianEnvelope_smooth S false).differentiable (by simp) x
+  have hq : DifferentiableAt ℝ Q x := (primaryGaussianEnvelope_smooth S true).differentiable (by simp) x
+  have deriv : HasFDerivAt ψ S.covector x := by
+    simpa [ψ,GaussianPrimary.phase] using
+      S.covector.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const S.center)
+  have oscillation := increments_scaled_oscillatory_metric_conjugation G P Q ψ w x u v
+    (g.differentiableAt (by simp)) hp hq deriv.differentiableAt
+  let variation (f : X → Y) := incrementsCoordinateMetricVariation G f x u v
+  have phaseRead : Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((variation S.localReal:ℂ)+Complex.I*(variation S.localImag:ℂ)) =
+      (variation P:ℂ)+Complex.I*(variation Q:ℂ)+Complex.I*((primaryPhasePair G P S.covector w u v x:ℂ)+
+        Complex.I*(primaryPhasePair G Q S.covector w u v x:ℂ)) := by
+    change Complex.exp (-((θ:ℝ):ℂ)*Complex.I)*((variation S.localReal:ℂ)+Complex.I*(variation S.localImag:ℂ)) = _ at oscillation
+    rw [oscillation,deriv.fderiv]
+    unfold primaryPhasePair
+    push_cast
+    ring
+  have real := primary_undo_rotation θ (variation S.localReal) (variation S.localImag) (variation P) (variation Q)
+    (primaryPhasePair G P S.covector w u v x) (primaryPhasePair G Q S.covector w u v x) phaseRead
+  have re := primary_metric_lc_normal G P x u v (g.of_le (by simp)) imm hp
+  have im := primary_metric_lc_normal G Q x u v (g.of_le (by simp)) imm hq
+  rw [primaryGaussianProjection_metric S F smooth σ x u v hx]
+  change σ⁻¹*variation S.localReal = _
+  rw [real]
+  change variation P = _ at re
+  change variation Q = _ at im
+  rw [re,im]
+  simp only [Fin.sum_univ_three, primaryGaussianTransportPiece, Bool.false_eq_true, if_false, if_true]
+  change σ⁻¹*(Real.cos θ*(_-_)-Real.sin θ*(_+_)) = _
+  ring
+
+end Physical
+
+section Coefficients
+variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+
+/-- Cancel each low polynomial coefficient after summing the three
+physical readings, at the level of a full spatial derivative tensor.
+Width derivatives at the endpoint are one-sided. The top derivative
+comes from the unfactored primitive terms on the whole width segment. -/
+theorem primaryTransport_taylor_price (S : ℕ) {t : ℝ} (ht : 0 < t)
+    (f : Fin 3 → ℝ → A) (C : Fin 3 → ℝ≥0)
+    (smooth : ∀ i, ContDiffOn ℝ (S+1) (f i) (Icc 0 t))
+    (cancel : ∀ k ≤ S, ∑ i, iteratedDerivWithin k (f i) (Icc 0 t) 0 = 0)
+    (top : ∀ i, ∀ s ∈ Icc 0 t, ‖iteratedDerivWithin (S+1) (f i) (Icc 0 t) s‖ ≤ C i) :
+    ‖∑ i, f i t‖ ≤ t^(S+1)*(∑ i, (C i:ℝ)) := by
+  classical
+  let F := fun s ↦ ∑ i, f i s
+  have reg : ContDiffOn ℝ (S+1) F (Icc 0 t) := ContDiffOn.sum (fun i _ ↦ smooth i)
+  have derivative (q : ℕ) (hq : q ≤ S+1) (s : ℝ) (hs : s ∈ Icc 0 t) :
+      iteratedDerivWithin q F (Icc 0 t) s = ∑ i, iteratedDerivWithin q (f i) (Icc 0 t) s := by
+    exact iteratedDerivWithin_fun_sum hs (uniqueDiffOn_Icc ht)
+      (fun i _ ↦ (smooth i s hs).of_le (by exact_mod_cast hq))
+  have end0 : (0:ℝ) ∈ Icc 0 t := ⟨le_rfl,ht.le⟩
+  have empty : taylorWithinEval F S (Icc 0 t) 0 t = 0 := by
+    rw [taylor_within_apply]
+    exact Finset.sum_eq_zero (fun j hj ↦ by
+      have hj' := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+      rw [derivative j (by omega) 0 end0,cancel j hj',smul_zero])
+  have cap (s : ℝ) (hs : s ∈ Icc 0 t) :
+      ‖iteratedDerivWithin (S+1) F (Icc 0 t) s‖ ≤ ∑ i, (C i:ℝ) := by
+    rw [derivative _ le_rfl s hs]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum (fun i _ ↦ top i s hs))
+  have bound := taylor_mean_remainder_bound ht.le reg (right_mem_Icc.mpr ht.le) cap
+  rw [empty,sub_zero,sub_zero] at bound
+  have one : (1:ℝ) ≤ S.factorial := by exact_mod_cast Nat.factorial_pos S
+  exact bound.trans ((div_le_self (by positivity) one).trans_eq (mul_comm _ _))
+
+end Coefficients
+
+section Remainder
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+
+/-- The two finite sums are unmodulated stress residuals. Rotation is
+performed exactly once with the affine carrier of the original field. -/
+def primaryTransportRotated (S : FixedGaussianSite n M) (row : Bool → X → X → X → ℝ)
+    (a b x : X) : ℝ :=
+  let θ := GaussianPrimary.phase S.covector S.center x/(S.width:ℝ)^2
+  Real.cos θ*row false a b x - Real.sin θ*row true a b x
+
+def primaryTransportPrice (m : ℕ) (freq re im : ℝ) : ℝ :=
+  (2:ℝ)^m*(max 1 freq)^m*(re+im)
+
+/-- A slow terminal envelope is remodulated on the actual fast receiver
+width. The exact numerical fee comes from the two paid real terminal
+rows and the affine phase; its exponent is the full requested m. -/
+theorem primaryTransport_rotated_jet (S : FixedGaussianSite n M) (row : Bool → X → X → X → ℝ)
+    (m : ℕ) (ell δ : Pos) (slow : (δ:ℝ) ≤ ell) (fast : (δ:ℝ) ≤ (S.width:ℝ)^2)
+    (Ω Z : Set X) (op : IsOpen Ω) (inside : Z ⊆ Ω) (a b : X) (fee : Bool → ℝ)
+    (jets : ∀ im, ForcingJet m ell Ω Z (row im a b) (fee im*(‖a‖*‖b‖))) :
+    ForcingJet m δ Ω Z (primaryTransportRotated S row a b)
+      (primaryTransportPrice m ‖S.covector‖ (fee false) (fee true)*(‖a‖*‖b‖)) := by
+  let w : Pos := ⟨(S.width:ℝ)^2,sq_pos_of_pos S.width.property⟩
+  let θ := fun x ↦ GaussianPrimary.phase S.covector S.center x/(w:ℝ)
+  have shrink {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] {f : X → U} {C : ℝ}
+      {d : Pos} (le : (δ:ℝ) ≤ d) (j : ForcingJet m d Ω Z f C) : ForcingJet m δ Ω Z f C := by
+    simpa only [max_eq_left ((div_le_one d.property).2 le),one_pow,one_mul] using
+      j.change_width (v:=δ) (U':=Ω) (Z':=Z) (le_refl m) Subset.rfl Subset.rfl
+  have cs := shrink (d:=w) fast (spatialPrimary_affine_trig Real.cos Real.contDiff_cos
+    Real.abs_iteratedDeriv_cos_le_one S.covector S.center w m Ω Z)
+  have sn := shrink (d:=w) fast (spatialPrimary_affine_trig Real.sin Real.contDiff_sin
+    Real.abs_iteratedDeriv_sin_le_one S.covector S.center w m Ω Z)
+  have product := ForcingJet.sub op inside (ForcingJet.product op inside cs (shrink slow (jets false)))
+    (ForcingJet.product op inside sn (shrink slow (jets true)))
+  apply product.increase
+  unfold primaryTransportPrice
+  exact le_of_eq (by ring)
+
+/-- The physical scale t=d/b stays positive throughout the operation.
+Use normalized width jets of the explicit primitive functions before
+taking the terminal quotient. The lower coefficient identities are on
+the sum of LC, normal-Hessian and cross-phase terms, not on each in
+isolation. -/
+def primaryTransportNormalized (field : Bool → Fin 3 → ℝ → X → X → X → ℝ)
+    (t : ℝ) (steps : ℕ) (im : Bool) (u v x : X) : ℝ :=
+  (t^steps)⁻¹ * (∑ i, field im i t u v x)
+
+theorem primaryTransport_normalized_jets (field : Bool → Fin 3 → ℝ → X → X → X → ℝ)
+    (t : Pos) (S m : ℕ) (ell : Pos) (Ω Z : Set X) (op : IsOpen Ω) (inside : Z ⊆ Ω)
+    (price : Bool → Fin 3 → ℝ≥0) (im : Bool) (a b : X)
+    (regular : ∀ i, ContDiffOn ℝ ∞ (field im i t a b) Ω)
+    (widthReg : ∀ i x, x ∈ Z → ∀ q ≤ m, ContDiffOn ℝ (S+1)
+      (fun s ↦ iteratedFDeriv ℝ q (field im i s a b) x) (Icc 0 (t:ℝ)))
+    (cancel : ∀ x ∈ Z, ∀ q ≤ m, ∀ j ≤ S,
+      ∑ i, iteratedDerivWithin j (fun s ↦ iteratedFDeriv ℝ q (field im i s a b) x) (Icc 0 (t:ℝ)) 0 = 0)
+    (highest : ∀ i x, x ∈ Z → ∀ q ≤ m, ∀ s ∈ Icc 0 (t:ℝ),
+      (ell:ℝ)^q*‖iteratedDerivWithin (S+1) (fun p ↦ iteratedFDeriv ℝ q (field im i p a b) x) (Icc 0 (t:ℝ)) s‖ ≤
+        (price im i:ℝ)*(‖a‖*‖b‖)) :
+    ForcingJet m ell Ω Z (primaryTransportNormalized field t (S+1) im a b)
+      ((∑ i, (price im i:ℝ))*(‖a‖*‖b‖)) := by
+  classical
+  let total := fun x ↦ ∑ i, field im i t a b x
+  have smooth : ContDiffOn ℝ ∞ total Ω := ContDiffOn.sum (fun i _ ↦ regular i)
+  have full : ContDiffOn ℝ ∞ (primaryTransportNormalized field t (S+1) im a b) Ω := smooth.const_smul _
+  refine ⟨full,full.of_le (by simp),mul_nonneg (Finset.sum_nonneg (fun i _ ↦ (price im i).2))
+    (mul_nonneg (norm_nonneg _) (norm_nonneg _)),?_⟩
+  intro q hq x hx
+  let funs := fun i (s : ℝ) ↦ iteratedFDeriv ℝ q (field im i s a b) x
+  let amount := fun i ↦ (price im i:ℝ)*(‖a‖*‖b‖)/(ell:ℝ)^q
+  have quo : 0 < (ell:ℝ)^q := pow_pos ell.property _
+  let C : Fin 3 → ℝ≥0 := fun i ↦ ⟨amount i,div_nonneg (mul_nonneg (price im i).2
+    (mul_nonneg (norm_nonneg _) (norm_nonneg _))) quo.le⟩
+  have localTaylor := primaryTransport_taylor_price S t.property funs C
+    (fun i ↦ widthReg i x hx q hq) (cancel x hx q hq) (fun i s hs ↦
+      (le_div_iff₀ quo).mpr (by simpa only [mul_comm ((ell:ℝ)^q)] using highest i x hx q hq s hs))
+  have atX := op.mem_nhds (inside hx)
+  have smoothX : ContDiffAt ℝ q total x := (smooth.contDiffAt atX).of_le (by simp)
+  change (ell:ℝ)^q * ‖iteratedFDeriv ℝ q (((t:ℝ)^(S+1))⁻¹ • total) x‖ ≤ _
+  rw [iteratedFDeriv_const_smul_apply' smoothX,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr (pow_pos t.property _))]
+  have totalJets : iteratedFDeriv ℝ q total x = ∑ i, funs i t := by
+    rw [show total = ∑ i, field im i t a b by funext y; simp only [total,Finset.sum_apply]]
+    exact iteratedFDeriv_sum_apply (fun i _ ↦ ((regular i).contDiffAt atX).of_le (by simp))
+  rw [totalJets]
+  have divided := mul_le_mul_of_nonneg_left localTaylor (inv_nonneg.mpr (pow_nonneg t.property.le _))
+  rw [← mul_assoc,inv_mul_cancel₀ (pow_ne_zero _ t.property.ne'),one_mul] at divided
+  apply (mul_le_mul_of_nonneg_left divided quo.le).trans_eq
+  dsimp only [C,amount]
+  rw [← Finset.sum_div,← Finset.sum_mul]
+  field_simp [quo.ne']
+
+/-- Each primitive width extension is tested at the original mark
+before differentiating. Its signed sum gives the C projection germ
+and the exact scale w(d/b)^(S+1). This identity also holds outside
+the compact footprint as long as the source equalities hold there. -/
+theorem primaryTransport_projection_germ (S : FixedGaussianSite n M) (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
+    (σ : ℝ) (buffer : Pos) (steps : ℕ) (Ω : Set X) (op : IsOpen Ω) (inChart : Ω ⊆ S.chart.target)
+    (imm : ∀ x ∈ Ω, Injective (fderiv ℝ (F ∘ (S.chart.symm : X → M)) x))
+    (field : Bool → Fin 3 → ℝ → X → X → X → ℝ)
+    (atMark : ∀ im i x, x ∈ Ω → ∀ u v, primaryGaussianTransportPiece S F σ im i u v x =
+      (S.width:ℝ)^2*field im i ((S.width:ℝ)/buffer) u v x) (x : X) (hx : x ∈ Ω) (u v : X) :
+    let t := (S.width:ℝ)/buffer
+    S.sourceProjection F σ u v =ᶠ[𝓝 x]
+      (((S.width:ℝ)^2*t^steps) • primaryTransportRotated S (primaryTransportNormalized field t steps) u v) := by
+  intro t
+  filter_upwards [op.mem_nhds hx] with y hy
+  rw [primaryGaussianProjection_transport S F smooth σ u v y (inChart hy) (imm y hy)]
+  have pieces (im : Bool) : (∑ i, primaryGaussianTransportPiece S F σ im i u v y) =
+      (S.width:ℝ)^2 * ∑ i, field im i t u v y := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ ↦ atMark im i y hy u v)
+  rw [pieces false,pieces true]
+  simp only [primaryTransportRotated,primaryTransportNormalized,Pi.smul_apply,smul_eq_mul]
+  have nz : t^steps ≠ 0 := pow_ne_zero _ (div_pos S.width.property buffer.property).ne'
+  field_simp [nz] <;> ring
+
+end Remainder
+
+section Purchase
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+
+/-- The row actually passed to both reconstruction consumers. The
+normalization uses the same positive buffer as the nominal expansion;
+it does not involve the error price or a supremum over future marks. -/
+def primaryTransportFinalRow (D : FixedGaussianSite n M) (buffer : Pos) (steps : ℕ)
+    (fields : Bool → Fin 3 → ℝ → X → X → X → ℝ) : X → X → X → ℝ :=
+  primaryTransportRotated D (primaryTransportNormalized fields ((D.width:ℝ)/buffer) steps)
+
+/-- A single producer for the three primitive inputs of the spatial
+first-weight consumer. Form each positive-width residual only after
+all its low coefficients have cancelled; the last supplied prices are
+mixed derivatives of the primitive, unfactored deformation. -/
+theorem primaryTransportFinalRow_spec (D : FixedGaussianSite n M) (F : M → Y) (smooth : ContMDiff IM IY ∞ F)
+    (σ : ℝ) (buffer ell δ : Pos) (S m : ℕ) (Ω : Set X) (op : IsOpen Ω) (inside : D.footprint ⊆ Ω)
+    (target : Ω ⊆ D.chart.target) (imm : ∀ x ∈ Ω, Injective (fderiv ℝ (F ∘ (D.chart.symm : X → M)) x))
+    (slower : (δ:ℝ) ≤ ell) (fast : (δ:ℝ) ≤ (D.width:ℝ)^2)
+    (field : Bool → Fin 3 → ℝ → X → X → X → ℝ) (price : Bool → Fin 3 → ℝ≥0)
+    (freq : ℝ≥0) (freqBound : ‖D.covector‖ ≤ freq) :
+    let t : Pos := ⟨(D.width:ℝ)/buffer,div_pos D.width.property buffer.property⟩
+    let I := Icc 0 (t:ℝ)
+    let jets := fun im i (x a b : X) (q : ℕ) (s : ℝ) ↦ iteratedFDeriv ℝ q (field im i s a b) x
+    let E₀ := primaryTransportPrice m freq (∑ j, (price false j:ℝ)) (∑ j, (price true j:ℝ))
+    let row := primaryTransportFinalRow D buffer (S+1) field
+    (∀ im i x, x ∈ Ω → ∀ a b, primaryGaussianTransportPiece D F σ im i a b x = (D.width:ℝ)^2*field im i t a b x) →
+    (∀ im i a b, ContDiffOn ℝ ∞ (field im i t a b) Ω) →
+    (∀ im i x, x ∈ D.footprint → ∀ a b q, q ≤ m → ContDiffOn ℝ (S+1) (jets im i x a b q) I) →
+    (∀ im x, x ∈ D.footprint → ∀ a b q, q ≤ m → ∀ j ≤ S,
+      ∑ i, iteratedDerivWithin j (jets im i x a b q) I 0 = 0) →
+    (∀ im i x, x ∈ D.footprint → ∀ a b q, q ≤ m → ∀ s ∈ I,
+      (ell:ℝ)^q*‖iteratedDerivWithin (S+1) (jets im i x a b q) I s‖ ≤ (price im i:ℝ)*(‖a‖*‖b‖)) →
+    (∀ x ∈ D.footprint, ∀ a b, D.sourceProjection F σ a b =ᶠ[𝓝 x]
+      (((D.width:ℝ)^2*(t:ℝ)^(S+1)) • row a b)) ∧
+    (∀ x ∈ D.footprint, ∀ a b, ContDiffAt ℝ m (row a b) x) ∧
+    ∀ x ∈ D.footprint, ∀ q ≤ m, ∀ a b, (δ:ℝ)^q*‖iteratedFDeriv ℝ q (row a b) x‖ ≤ E₀*‖a‖*‖b‖ := by
+  intro t I jets E₀ row placed reg widthReg cancel highest
+  have remJets (a b : X) (im : Bool) := primaryTransport_normalized_jets field t S m ell Ω D.footprint op
+    inside price im a b (fun i ↦ reg im i a b)
+    (fun i x hx q hq ↦ widthReg im i x hx a b q hq)
+    (fun x hx q hq ↦ cancel im x hx a b q hq)
+    (fun i x hx q hq s hs ↦ highest im i x hx a b q hq s hs)
+  have paid (a b : X) := primaryTransport_rotated_jet D (primaryTransportNormalized field t (S+1))
+    m ell δ slower fast Ω D.footprint op inside a b (fun im ↦ ∑ i, (price im i:ℝ)) (remJets a b)
+  refine ⟨fun x hx a b ↦ primaryTransport_projection_germ D F smooth σ buffer (S+1) Ω op target imm
+    field placed x (inside hx) a b,fun x hx a b ↦ ((paid a b).smooth.contDiffAt (op.mem_nhds (inside hx))).of_le (by simp),?_⟩
+  intro x hx q hq a b
+  have h := (paid a b).budget.2.2 q hq x hx
+  have phaseCost := pow_le_pow_left₀ (show 0 ≤ max 1 ‖D.covector‖ by positivity) (max_le_max_left 1 freqBound) m
+  have fees : 0 ≤ (∑ i, (price false i:ℝ)) + (∑ i, (price true i:ℝ)) := by positivity
+  have early := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left phaseCost (show 0 ≤ (2:ℝ)^m by positivity)) fees
+  exact h.trans ((mul_le_mul_of_nonneg_right early (mul_nonneg (norm_nonneg _) (norm_nonneg _))).trans_eq (by
+    dsimp only [E₀,primaryTransportPrice]
+    ring))
+
+end Purchase
+
+section KernelCoefficients
+open PrimaryGaussianTransport
+variable {M H : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k : ℕ}
+local notation "Nrm" => E k
+
+/-- Stress reading after the normal part in the same pencil has been eliminated.
+The dual coefficient and the source of its argument therefore come from
+different operations. Their prices can be purchased separately. -/
+def primaryKernelArgument (j : H ≃ₗ[ℝ] SymmetricSquare X) (B : X → H →L[ℝ] Nrm)
+    (u v x : X) : H :=
+  let t := j.symm (symmetricSquareProduct X u v)
+  t - metricRowRightInverse (InnerProductSpace.toDual ℝ H).toContinuousLinearEquiv (B x) (B x t)
+
+def primaryHighCoefficients (length steps : ℕ) : Finset (Fin length) :=
+  Finset.univ.filter fun i ↦ steps ≤ i.val
+
+/-- This terminal row uses only the surviving coefficients. Both its width
+powers and the shape projection act on the original stress coefficients. -/
+def primaryFiniteKernelRow {length : ℕ} (coeff : Fin length → X → StrongDual ℝ H)
+    (argument : X → X → X → H) (steps : ℕ) (t : ℝ) (u v x : X) : ℝ :=
+  ∑ i ∈ primaryHighCoefficients length steps, t^(i.val-steps)*coeff i x (argument u v x)
+
+private theorem primaryFiniteKernel_factor {length steps : ℕ} (t : ℝ) (a : Fin length → ℝ)
+    (cancel : ∀ i, i.val < steps → a i = 0) :
+    ∑ i, t^i.val*a i = t^steps*∑ i ∈ primaryHighCoefficients length steps, t^(i.val-steps)*a i := by
+  classical
+  rw [Finset.mul_sum]
+  unfold primaryHighCoefficients
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases h : steps ≤ i.val
+  · rw [if_pos h,← mul_assoc,← pow_add,Nat.add_sub_of_le h]
+  · rw [if_neg h,cancel i (Nat.lt_of_not_ge h),mul_zero]
+
+/-- The initial terms need no individual norm estimate. Their restriction
+to the stress kernel vanishes on the original open buffer. The surviving
+terms are bounded as full duals, before testing on this particular kernel
+or on any particular two tangent vectors. -/
+theorem primaryFiniteKernelRow_jet {length : ℕ} (coeff : Fin length → X → StrongDual ℝ H)
+    (argument : X → X → X → H) (steps m : ℕ) (t δ : Pos) (small : (t:ℝ) ≤ 1)
+    (Ω Z : Set X) (op : IsOpen Ω) (seen : Z ⊆ Ω) (price : Fin length → ℝ≥0) (K : ℝ≥0)
+    (high : ∀ i, steps ≤ i.val → ForcingJet m δ Ω Z (coeff i) (price i))
+    (kernel : ∀ u v, ForcingJet m δ Ω Z (argument u v) ((K:ℝ)*(‖u‖*‖v‖))) (u v : X) :
+    ForcingJet m δ Ω Z (primaryFiniteKernelRow coeff argument steps t u v)
+      (((2:ℝ)^m * (∑ i ∈ primaryHighCoefficients length steps, (price i:ℝ)) * K) * (‖u‖*‖v‖)) := by
+  classical
+  let indices := primaryHighCoefficients length steps
+  let E : StrongDual ℝ H →L[ℝ] H →L[ℝ] ℝ := ContinuousLinearMap.id ℝ _
+  have contract : ‖E‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro f
+    change ‖f‖ ≤ 1*‖f‖
+    simp
+  have part (i : Fin length) (hi : i ∈ indices) :
+      ForcingJet m δ Ω Z (fun x ↦ (t:ℝ)^(i.val-steps)*coeff i x (argument u v x))
+        ((price i:ℝ)*((2:ℝ)^m*K*(‖u‖*‖v‖))) := by
+    have h : steps ≤ i.val := (Finset.mem_filter.mp hi).2
+    have ev := ForcingJet.bilinear op seen E contract (high i h) (kernel u v)
+    have term := ForcingJet.scale op seen ((t:ℝ)^(i.val-steps)) ev
+    apply term.increase
+    rw [abs_of_nonneg (pow_nonneg t.property.le _)]
+    exact (mul_le_of_le_one_left ev.budget.2.1 (pow_le_one₀ t.property.le small)).trans_eq (by ring)
+  have total := ForcingJet.sum op seen indices _ _ part
+  apply total.increase
+  rw [← Finset.sum_mul]
+  dsimp only [indices]
+  exact le_of_eq (by ring)
+
+/-- The expansion of the full stress is obtained by differentiating the
+actual finite covector polynomial. The identity is valid before reading
+a kernel direction and before imposing any homogeneous equation. -/
+theorem primaryStress_of_finite_covector (j : H ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y)
+    (C : X → X) (length : ℕ) (w t : ℝ) (p : Fin length → X → X)
+    (Ω : Set X) (op : IsOpen Ω) (smooth : ∀ i, ContDiffOn ℝ ∞ (p i) Ω)
+    (placed : EqOn C (fun y ↦ ∑ i, (w*t^i.val) • p i y) Ω) {x : X} (hx : x ∈ Ω) :
+    (2:ℝ) • homogeneousStress j G C x =
+      w • ∑ i, t^i.val • ((2:ℝ) • homogeneousStress j G (p i) x) := by
+  classical
+  let l := fun i : Fin length ↦ w*t^i.val
+  have loc := op.mem_nhds hx
+  have reg (i : Fin length) : DifferentiableAt ℝ (p i) x := ((smooth i).contDiffAt loc).differentiableAt (by simp)
+  have dx : fderiv ℝ C x = ∑ i, l i • fderiv ℝ (p i) x := by
+    rw [(placed.eventuallyEq_of_mem loc).fderiv_eq]
+    exact (HasFDerivAt.fun_sum (fun i _ ↦ (reg i).hasFDerivAt.const_smul (l i))).fderiv
+  have atx : C x = ∑ i, l i • p i x := placed hx
+  have forms : packetLeviCivitaForm G C x = ∑ i, l i • packetLeviCivitaForm G (p i) x := by
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    let Γ := primaryChristoffel G x u v
+    change inner ℝ (fderiv ℝ C x u) v + inner ℝ (fderiv ℝ C x v) u - 2*inner ℝ Γ (C x) = _
+    rw [dx,atx]
+    simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,sum_inner,inner_sum,
+      real_inner_smul_left,real_inner_smul_right,smul_eq_mul]
+    rw [← Finset.sum_add_distrib,Finset.mul_sum,← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    change _ = l i*(inner ℝ (fderiv ℝ (p i) x u) v + inner ℝ (fderiv ℝ (p i) x v) u -
+      2*inner ℝ Γ (p i x))
+    ring
+  have two (c : X → X) : (2:ℝ) • homogeneousStress j G c x =
+      integerFeedbackStressRead j (packetLeviCivitaForm G c x) := by
+    unfold homogeneousStress
+    rw [smul_smul]
+    norm_num
+  simp only [two,forms,map_sum,map_smul,Finset.smul_sum,smul_smul,l]
+
+/-- The homogeneous equations can be handed over as the complete finite
+expansion of the *uncorrected full dual* of the chosen covector. Normal
+reconstruction projects each coefficient with the actual kernel of the
+same shape map. Low coefficients need only annihilate that kernel.
+The bound on the surviving duals contains no inverse power of d/b. -/
+theorem placed_primary_projection_of_kernel_coefficients (D : FixedGaussianSite n M)
+    (F : M → Y) (smooth : ContMDiff IM IY ∞ F) (j : H ≃ₗ[ℝ] SymmetricSquare X)
+    (σ α : ℝ) (nonzero : σ ≠ 0) (C : X → X)
+    (frame : X → Nrm →L[ℝ] Y) (strength : X → Nrm →L[ℝ] Nrm)
+    (Ω : Set X) (op : IsOpen Ω) (seen : D.footprint ⊆ Ω) (inside : Ω ⊆ D.chart.target)
+    (length steps m : ℕ) (buffer δ : Pos) (narrow : (D.width:ℝ) ≤ buffer)
+    (coeff : Fin length → X → StrongDual ℝ H) (price : Fin length → ℝ≥0) (K : ℝ≥0) :
+    let G := F ∘ (D.chart.symm : X → M)
+    let B := physicalMaterialShapeRow j σ G frame strength
+    let argument := primaryKernelArgument j B
+    let t := (D.width:ℝ)/buffer
+    let row := primaryFiniteKernelRow coeff argument steps t
+    let E₀ := (2:ℝ)^m*(∑ i ∈ primaryHighCoefficients length steps, (price i:ℝ))*K
+    PhysicalShapeRowSource σ α G frame strength Ω →
+    (∀ x ∈ Ω, Injective (fderiv ℝ G x)) →
+    ContDiffOn ℝ ∞ C Ω → ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    (∀ x ∈ Ω, ∀ a : Nrm, frame x (strength x a) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ) →
+    EqOn D.localReal (reconstructedPosition j σ G C frame strength) Ω →
+    (∀ x ∈ Ω, (2:ℝ) • homogeneousStress j G C x =
+      (D.width:ℝ)^2 • ∑ i, t^i.val • coeff i x) →
+    (∀ i, i.val < steps → ∀ x ∈ Ω, ∀ u v, coeff i x (argument u v x) = 0) →
+    (∀ i, steps ≤ i.val → ForcingJet m δ Ω D.footprint (coeff i) (price i)) →
+    (∀ u v, ForcingJet m δ Ω D.footprint (argument u v) ((K:ℝ)*(‖u‖*‖v‖))) →
+    (∀ x ∈ D.footprint, ∀ u v, D.sourceProjection F σ u v =ᶠ[𝓝 x]
+      (((D.width:ℝ)^2*t^steps) • row u v)) ∧
+    (∀ x ∈ D.footprint, ∀ u v, ContDiffAt ℝ m (row u v) x) ∧
+    ∀ x ∈ D.footprint, ∀ q ≤ m, ∀ u v, (δ:ℝ)^q*‖iteratedFDeriv ℝ q (row u v) x‖ ≤ E₀*‖u‖*‖v‖ := by
+  intro G B argument t row E₀ source imm hc hf hs normal placed expansion annihilates high kernel
+  let tt : Pos := ⟨t,div_pos D.width.property buffer.property⟩
+  have paid (u v : X) := primaryFiniteKernelRow_jet coeff argument steps m tt δ
+    ((div_le_one buffer.property).mpr narrow) Ω D.footprint op seen price K high kernel u v
+  refine ⟨?_,fun x hx u v ↦ ((paid u v).smooth.contDiffAt (op.mem_nhds (seen hx))).of_le (by simp),?_⟩
+  · intro x hx u v
+    have germ := placed_source_projection_eq_kernel D F smooth j σ α nonzero C frame strength
+      op seen inside source imm hc hf hs normal placed x hx u v
+    apply germ.trans
+    filter_upwards [op.mem_nhds (seen hx)] with y hy
+    let a := argument u v y
+    have dual := congrArg (fun f : StrongDual ℝ H ↦ f a) (expansion y hy)
+    simp only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,smul_eq_mul] at dual
+    change 2*homogeneousStress j G C y a = ((D.width:ℝ)^2*t^steps)*row u v y
+    rw [dual,primaryFiniteKernel_factor t (fun i ↦ coeff i y a)
+      (fun i hi ↦ annihilates i hi y hy u v)]
+    dsimp only [row,primaryFiniteKernelRow,a]
+    ring
+  · intro x hx q hq u v
+    exact ((paid u v).budget.2.2 q hq x hx).trans_eq (by dsimp only [E₀]; ring)
+
+end KernelCoefficients
+
+section Atlas
+variable {M Θ V P ι : Type*} [TopologicalSpace M] [ChartedSpace X M] [IsManifold IM ∞ M] [T2Space M]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [Fintype ι] [MeasurableSpace Θ]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {μ : Measure Θ} {φ : Θ → V} {N : ℕ}
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+variable {model : GaussianPacketModel n P} {L : Site}
+
+/-- Fill the C endpoint structure itself for the sampled marks. The
+angular measure and its nodes are exactly those selected by the caller. -/
+def gaussianProjectionRemainder_of_transportCoefficients (D : GaussianAtlasMarks model L Θ)
+    (R : PositiveMomentRule μ φ N) (m S : ℕ) (buffer : Pos) (ell : Fin N → Pos)
+    (Ω : Fin N → Set X) (op : ∀ i, IsOpen (Ω i))
+    (field : Fin N → Bool → Fin 3 → ℝ → X → X → X → ℝ) (price : Bool → Fin 3 → ℝ≥0) (freq : ℝ≥0) :
+    let B := fun i ↦ D.material (R.node i)
+    let t := fun i ↦ (((B i).width:ℝ)/buffer)
+    let I := fun i ↦ Icc 0 (t i)
+    let jet := fun i im j (x a b : X) (q : ℕ) (p : ℝ) ↦ iteratedFDeriv ℝ q (field i im j p a b) x
+    let E₀ := primaryTransportPrice m freq (∑ j, (price false j:ℝ)) (∑ j, (price true j:ℝ))
+    (∀ i, (B i).footprint ⊆ Ω i) → (∀ i, Ω i ⊆ (B i).chart.target) →
+    (∀ i x, x ∈ Ω i → Injective (fderiv ℝ (L.reference ∘ ((B i).chart.symm : X → M)) x)) →
+    (∀ i, L.δ ≤ ell i) → (∀ i, L.δ ≤ ((B i).width:ℝ)^2) → (∀ i, ‖(B i).covector‖ ≤ freq) →
+    (∀ i im j x, x ∈ Ω i → ∀ a b, primaryGaussianTransportPiece (B i) L.reference L.σ im j a b x =
+      ((B i).width:ℝ)^2*field i im j (t i) a b x) →
+    (∀ i im j a b, ContDiffOn ℝ ∞ (field i im j (t i) a b) (Ω i)) →
+    (∀ i im j x, x ∈ (B i).footprint → ∀ a b q, q ≤ m → ContDiffOn ℝ (S+1) (jet i im j x a b q) (I i)) →
+    (∀ i im x, x ∈ (B i).footprint → ∀ a b q, q ≤ m → ∀ k ≤ S, ∑ j, iteratedDerivWithin k (jet i im j x a b q) (I i) 0 = 0) →
+    (∀ i im j x, x ∈ (B i).footprint → ∀ a b q, q ≤ m → ∀ s ∈ I i,
+      ((ell i):ℝ)^q*‖iteratedDerivWithin (S+1) (jet i im j x a b q) (I i) s‖ ≤ (price im j:ℝ)*(‖a‖*‖b‖)) →
+    D.ProjectionRemainder R m (S+1) buffer E₀ := by
+  intro B t I jet E₀ seen fit imm slow fast frequency placed smooth widthReg coefficients last
+  let δ : Pos := ⟨L.δ,Real.rpow_pos_of_pos L.positive _⟩
+  have all (i : Fin N) := primaryTransportFinalRow_spec (B i) L.reference L.smooth L.σ buffer (ell i) δ
+    S m (Ω i) (op i) (seen i) (fit i) (imm i) (slow i) (fast i) (field i) price freq (frequency i)
+    (placed i) (smooth i) (widthReg i) (coefficients i) (last i)
+  exact { row := fun i ↦ primaryTransportFinalRow (B i) buffer (S+1) (field i)
+          reconstructed := fun i ↦ (all i).1
+          smooth := fun i ↦ (all i).2.1
+          cost := fun i ↦ (all i).2.2 }
+
+
+open PrimaryGaussianTransport in
+/-- The purchased two-row primitive is used at the original angular nodes.
+This version takes the finite expansion of the covector itself and the actual
+coefficient equations on the characteristic kernel, prior to any projection
+of the Gaussian position. It reuses C's normal reconstruction at each node. -/
+def gaussianProjectionRemainder_of_kernel_covectors {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] {k : ℕ}
+    (D : GaussianAtlasMarks model L Θ) (R : PositiveMomentRule μ φ N)
+    (j : H ≃ₗ[ℝ] SymmetricSquare X) (α : ℝ) (nz : L.σ ≠ 0)
+    (length steps m : ℕ) (buffer : Pos) (Ω : Fin N → Set X) (op : ∀ i, IsOpen (Ω i))
+    (C : Fin N → X → X) (p : Fin N → Fin length → X → X)
+    (frame : Fin N → X → E k →L[ℝ] Y) (strength : Fin N → X → E k →L[ℝ] E k)
+    (price : Fin length → ℝ≥0) (K : ℝ≥0) :
+    let D₀ := fun i ↦ D.material (R.node i)
+    let d := fun i ↦ ((D₀ i).width:ℝ)
+    let t := fun i ↦ d i/buffer
+    let G := fun i ↦ L.reference ∘ ((D₀ i).chart.symm : X → M)
+    let B := fun i ↦ physicalMaterialShapeRow j L.σ (G i) (frame i) (strength i)
+    let arg := fun i ↦ primaryKernelArgument j (B i)
+    let coeff := fun i l x ↦ (2:ℝ) • homogeneousStress j (G i) (p i l) x
+    let δ : Pos := ⟨L.δ,Real.rpow_pos_of_pos L.positive _⟩
+    let E₀ := (2:ℝ)^m*(∑ l ∈ primaryHighCoefficients length steps, (price l:ℝ))*K
+    (∀ i, d i ≤ buffer) → (∀ i, (D₀ i).footprint ⊆ Ω i) → (∀ i, Ω i ⊆ (D₀ i).chart.target) →
+    (∀ i, PhysicalShapeRowSource L.σ α (G i) (frame i) (strength i) (Ω i)) →
+    (∀ i x, x ∈ Ω i → Injective (fderiv ℝ (G i) x)) →
+    (∀ i, ContDiffOn ℝ ∞ (C i) (Ω i)) → (∀ i, ContDiffOn ℝ ∞ (frame i) (Ω i)) →
+    (∀ i, ContDiffOn ℝ ∞ (strength i) (Ω i)) →
+    (∀ i x, x ∈ Ω i → ∀ z : E k, frame i x (strength i x z) ∈ (LinearMap.range (fderiv ℝ (G i) x).toLinearMap)ᗮ) →
+    (∀ i, EqOn (D₀ i).localReal (reconstructedPosition j L.σ (G i) (C i) (frame i) (strength i)) (Ω i)) →
+    (∀ i l, ContDiffOn ℝ ∞ (p i l) (Ω i)) →
+    (∀ i, EqOn (C i) (fun x ↦ ∑ l, ((d i)^2*(t i)^l.val) • p i l x) (Ω i)) →
+    (∀ i l, l.val < steps → ∀ x ∈ Ω i, ∀ u v, coeff i l x (arg i u v x) = 0) →
+    (∀ i l, steps ≤ l.val → ForcingJet m δ (Ω i) (D₀ i).footprint (coeff i l) (price l)) →
+    (∀ i u v, ForcingJet m δ (Ω i) (D₀ i).footprint (arg i u v) ((K:ℝ)*(‖u‖*‖v‖))) →
+    D.ProjectionRemainder R m steps buffer E₀ := by
+  intro D₀ d t G B arg coeff δ E₀ narrow seen chart source imm hc hf hs orth same smooth poly low high kernel
+  have all (i : Fin N) := placed_primary_projection_of_kernel_coefficients (D₀ i) L.reference L.smooth
+    j L.σ α nz (C i) (frame i) (strength i) (Ω i) (op i) (seen i) (chart i)
+    length steps m buffer δ (narrow i) (coeff i) price K (source i) (imm i) (hc i) (hf i) (hs i)
+    (orth i) (same i) (fun _ hx ↦ primaryStress_of_finite_covector j (G i) (C i) length ((d i)^2)
+      (t i) (p i) (Ω i) (op i) (smooth i) (poly i) hx) (low i) (high i) (kernel i)
+  exact { row := fun i ↦ primaryFiniteKernelRow (coeff i) (arg i) steps (t i)
+          reconstructed := fun i ↦ (all i).1
+          smooth := fun i ↦ (all i).2.1
+          cost := fun i ↦ (all i).2.2 }
+
+end Atlas
+
+#print axioms primary_metric_lc_normal
+#print axioms primaryGaussianProjection_transport
+#print axioms primaryTransport_taylor_price
+#print axioms primaryTransport_normalized_jets
+#print axioms primaryStress_of_finite_covector
+#print axioms primaryFiniteKernelRow_jet
+#print axioms placed_primary_projection_of_kernel_coefficients
+#print axioms primaryTransportFinalRow_spec
+#print axioms gaussianProjectionRemainder_of_transportCoefficients
+#print axioms gaussianProjectionRemainder_of_kernel_covectors
+
+end CriticalEmbedding.Convergence
+end

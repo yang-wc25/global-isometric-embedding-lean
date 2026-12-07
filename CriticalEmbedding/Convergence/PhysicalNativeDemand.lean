@@ -36,6 +36,11 @@ variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
 
 local notation "X" => E n
+local instance : NormedAddCommGroup (ChartForm X) :=
+  inferInstanceAs (NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ))
+local instance : NormedSpace ℝ (ChartForm X) :=
+  inferInstanceAs (NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ))
+
 local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
@@ -54,7 +59,7 @@ theorem chartComparisonDemand_original_eq (g : Reference.Draft.Metric n M)
     simp only [chartTensorField_smul, chartHistoryTensor]
   unfold chartComparisonDemand
   rw [eq]
-  change h • (h⁻¹ • _) = _
+  change h • (h⁻¹ • chartHistoryTensor g μ F e z) = chartHistoryTensor g μ F e z
   rw [smul_smul, mul_inv_cancel₀ hh.ne', one_smul]
 
 /-- Both covariant slots are retained. In native coordinates the actual
@@ -109,6 +114,11 @@ theorem physicalNativeDemand_pair_units (A : BufferedScalarAtlas ι n M)
     rw [congrArg Prod.snd same]
     exact chartComparisonDemand_rescale h ((s : ℝ)^2) e native.2 z
 
+private theorem nativeDemand_jet_norm_smul {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {k : ℕ} (a : ℝ) (T : U [×k]→L[ℝ] V) : ‖a • T‖ = |a| * ‖T‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
+
 /-- The amplitude factor is exact in every tensor jet. -/
 theorem chartComparisonDemand_jet_norm (h : ℝ) (hh : 0 ≤ h)
     (D : Demand) (e : OpenPartialHomeomorph M X) (z : X) (k : ℕ)
@@ -116,7 +126,7 @@ theorem chartComparisonDemand_jet_norm (h : ℝ) (hh : 0 ≤ h)
     ‖iteratedFDeriv ℝ k (fun y ↦ chartComparisonDemand h e D y) z‖ =
       h * ‖iteratedFDeriv ℝ k (chartTensorField e D.val) z‖ := by
   change ‖iteratedFDeriv ℝ k (h • chartTensorField e D.val) z‖ = _
-  rw [iteratedFDeriv_const_smul_apply regular, norm_smul, Real.norm_of_nonneg hh]
+  rw [iteratedFDeriv_const_smul_apply regular, nativeDemand_jet_norm_smul, abs_of_nonneg hh]
 
 /-- The complete normalized native demand table is generated from the
 actual incoming class. The same finite price applies at every spatial
@@ -159,7 +169,12 @@ theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas ι n M)
     smoothedCorrectionPair_eq_physical A c s B.grade hwidth W D
   have paid : ∀ k ≤ m, width^k * ‖iteratedFDeriv ℝ k
       (chartTensorField (G.chart i) pair.2.val) z‖ ≤ exitGainPrice (n := n) B m L := by
-    simpa only [pair_eq] using estimates.2.1
+    intro k hk
+    have raw := estimates.2.1 k hk
+    change width^k * ‖iteratedFDeriv ℝ k (chartTensorField (G.chart i)
+      (smoothedCorrectionPair B.grade width G.part G.chart G.cutoff W D).2.val) z‖ ≤
+        exitGainPrice (n := n) B m L at raw
+    rwa [pair_eq] at raw
   have current : ContMDiff IM IY ∞ (installedPosition F W ((s : ℝ)*μ)) :=
     hF.add (contMDiff_const_rescale W hW ((s : ℝ)*μ))
   have inputRegular := incoming_tensor_total_contMDiff g _ current hh.ne' D
@@ -170,6 +185,8 @@ theorem nativeComparisonDemand_high_jets (A : BufferedScalarAtlas ι n M)
   have chartRegular := (chartTensorField_contDiffOn (G.chart i) (G.maximal i)
     pair.2.val outputRegular).contDiffAt ((G.chart i).open_target.mem_nhds target)
   intro k hk
+  change width^k * ‖iteratedFDeriv ℝ k
+    (fun y ↦ chartComparisonDemand h (G.chart i) pair.2 y) z‖ ≤ h * exitGainPrice (n := n) B m L
   rw [chartComparisonDemand_jet_norm h hh.le pair.2 (G.chart i) z k
     (chartRegular.of_le (by simp))]
   calc

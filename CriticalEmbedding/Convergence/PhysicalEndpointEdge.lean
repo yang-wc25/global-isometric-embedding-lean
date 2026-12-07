@@ -19,6 +19,9 @@ open scoped ContDiff Topology NNReal
 namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 120000
+
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
 local notation "X" => E n
@@ -27,15 +30,15 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
-variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
-  {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M} {Fstar : M → Y} {μ : ℝ} {r : ℕ}
-  {β threshold : ℕ → ℝ} {ρ : ℝ} {p q : State}
+variable {A : BufferedScalarAtlas ι n M} {c : ι → E n} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
+  {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M} {Fstar : M → E (criticalDim n)} {μ : ℝ} {r : ℕ}
+  {β threshold : ℕ → ℝ} {ρ : ℝ} {p q : PhysicalIterationState (n := n) (M := M)}
 
 /-- Take a partition chart covering the given point. In that chart the
 germ is the actual velocity composed with the inverse native chart. Its
 zeroth and all requested higher jet prices are fields of the same step. -/
 noncomputable def PhysicalFiniteStep.movingVelocityGerm
-    (op : PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
+    (op : PhysicalFiniteStep (n := n) (M := M) A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
     (grade : (B (r+1)).grade = Checks.outputGrade (blockExponent (r+1))) (x : M) :
     Endpoint.MovingVelocityGerm (n := n) (N := criticalDim n) (M := M)
       A.chart A.observationBody (μ • ((s : ℝ) • PhysicalIterationState.move p q))
@@ -72,7 +75,7 @@ noncomputable def PhysicalFiniteStep.movingVelocityGerm
 components of the physical coupled smoothing at the very input width,
 and the update, chart germs and comparison all use `q.position-p.position`. -/
 noncomputable def PhysicalFiniteStep.localPhysicalPairEdge
-    (op : PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
+    (op : PhysicalFiniteStep (n := n) (M := M) A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
     (hμ : μ ≠ 0) (grades : ∀ j, (B j).grade = Checks.outputGrade (blockExponent j))
     (heps : (B r).ε = blockExponent r/2048) (hβ0 : 0 ≤ β r) (hβ : 2*β r ≤ blockExponent r/4096) :
     Endpoint.LocalPhysicalPairEdge (n := n) (M := M)
@@ -81,7 +84,8 @@ noncomputable def PhysicalFiniteStep.localPhysicalPairEdge
   let V : M → Y := PhysicalIterationState.move p q
   have hV : ContMDiff IM IY ∞ V := p.move_smooth q
   have hm : (B r).grade ≤ (B (r+1)).grade := by rw [grades,grades]; exact physicalOutputGrade_mono r
-  have decay := operation_decay_powers p.positive p.small.le hβ0 hβ op.input.2
+  have decay := operation_decay_powers (r := r) (h := p.amplitude)
+    (B := p.incomingExponent) (β := β r) p.positive p.small.le hβ0 hβ op.input.2
   have ratio : q.width/p.width ≤ p.amplitude^(B r).ε := by
     apply (show q.width/p.width ≤ p.amplitude^(blockExponent r/2) by
       rw [op.outgoing]

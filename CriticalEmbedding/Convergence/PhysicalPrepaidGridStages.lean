@@ -1,6 +1,7 @@
 import CriticalEmbedding.Convergence.PhysicalFoldedCellSeeds
 import CriticalEmbedding.Convergence.PhysicalPrepaidFourierGrid
 import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
+import CriticalEmbedding.Convergence.PhysicalSamplingParameterChoice
 
 /-! The three nonzero-mode stages use the actual native partition. Its
 overlap counts the active folded bodies even when the geometric outer
@@ -195,12 +196,21 @@ theorem nativeGridFeedbackDepth_spec (n r : ℕ) :
       3 ≤ physicalFeedbackGain r*((nativeGridFeedbackDepth n r+1:ℕ):ℝ) :=
   ⟨(exists_seed_feedback_parameters n r).choose_spec.1,(exists_seed_feedback_parameters n r).choose_spec.2.1⟩
 
-/-- Choose the single beta and eta used both by the physical determinant
-floor and by every rate in the three-stage native source book. -/
+/-- The complete three-stage finite loss inventory is known before
+either sampling exponent or the amplitude is chosen. -/
+def nativeGridParameterLoss (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
+    (count : ℝ≥0) : Fin 3 → ℝ :=
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m (nativeGridFeedbackDepth n r) R K count
+  fun i ↦ ((i.val+2:ℕ):ℝ)*(K.primaryCount.loss:ℝ)+((book.1 i).loss:ℝ)
+
+/-- Choose the single beta and eta used by the physical determinant,
+the three-stage book and the original simultaneous sampling. Beta is
+strictly smaller than eta; their equality would erase the ordinary
+small-ball exponent. -/
 def nativeGridFeedbackParameters (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
     (count : ℝ≥0) : PhysicalFeedbackParameters n r :=
-  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m (nativeGridFeedbackDepth n r) R K count
-  ((exists_seed_feedback_parameters n r).choose_spec.2.2 K.primaryCount.loss (fun _ ↦ 0) book.1).choose
+  let loss := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+  physicalSamplingParameters n r (feedbackLossTotal Finset.univ loss) (feedbackLossTotal_nonneg Finset.univ loss)
 
 theorem nativeGridFeedbackParameters_reserve (r m : ℕ) (R : Fin 3 → MixedInverseRates) (K : NativeGridSeedCosts)
     (count : ℝ≥0) (i : Fin 3) :
@@ -211,12 +221,46 @@ theorem nativeGridFeedbackParameters_reserve (r m : ℕ) (R : Fin 3 → MixedInv
       (rates i).cutLoss+((i.val+2:ℕ):ℝ)*loss+(rates i).seedLoss ≤ 1/40 := by
   intro d P rates loss hl
   let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis m d R K count
-  let buy := (exists_seed_feedback_parameters n r).choose_spec.2.2 K.primaryCount.loss (fun _ ↦ 0) book.1
-  have p := buy.choose_spec i
+  let inventory := nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+  have p := physicalSamplingParameters_fee n r Finset.univ inventory (Finset.mem_univ i)
+  change (((i.val+2:ℕ):ℝ)*(K.primaryCount.loss:ℝ)+((book.1 i).loss:ℝ))*(P.β+P.η) ≤ 1/160 at p
   have cap : 0+((i.val+2:ℕ):ℝ)*((K.primaryCount.loss:ℝ)*(P.β+P.η))+
-      ((book.1 i).loss:ℝ)*(P.β+P.η) ≤ 1/40 := by simpa only [NNReal.coe_zero,zero_mul] using p
+      ((book.1 i).loss:ℝ)*(P.β+P.η) ≤ 1/40 := by nlinarith only [p]
   exact (add_le_add_right (add_le_add_left (mul_le_mul_of_nonneg_left hl (by positivity : 0 ≤ ((i.val+2:ℕ):ℝ))) 0)
     (((book.1 i).loss:ℝ)*(P.β+P.η))).trans cap
+
+theorem nativeGridFeedbackParameters_separated (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (K : NativeGridSeedCosts) (count : ℝ≥0) :
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    P.β < P.η :=
+  physicalSamplingParameters_separated _ _ _ _
+
+theorem nativeGridParameterLoss_primary (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (K : NativeGridSeedCosts) (count : ℝ≥0) :
+    (K.primaryCount.loss:ℝ) ≤ feedbackLossTotal Finset.univ
+      (nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count) := by
+  let book := prepaidGridBook (κ := κ) (ι := ι) (q := q) (M := M) j β basis
+    m (nativeGridFeedbackDepth n r) R K count
+  have term := feedbackLossTotal_term Finset.univ
+    (nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count)
+    (Finset.mem_univ (0:Fin 3))
+  have paid : (K.primaryCount.loss:ℝ) ≤
+      nativeGridParameterLoss (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count 0 := by
+    change (K.primaryCount.loss:ℝ) ≤ (2:ℝ)*(K.primaryCount.loss:ℝ)+((book.1 0).loss:ℝ)
+    linarith only [K.primaryCount.loss.property, (book.1 0).loss.property]
+  exact paid.trans term
+
+/-- An early enlargement of the primary loss budget can pay the
+sublevel exponent of the same original angular sampling law. -/
+theorem nativeGridFeedbackParameters_spectral_gap (r m : ℕ) (R : Fin 3 → MixedInverseRates)
+    (K : NativeGridSeedCosts) (count : ℝ≥0) (c : {v:ℝ // 0<v}) (dv : ℕ)
+    (calibration : spectralCalibration n dv c ≤ K.primaryCount.loss) :
+    let P := nativeGridFeedbackParameters (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count
+    12*(n:ℝ)*(P.β+P.β+P.β) < min (P.η-P.β) ((c:ℝ)*P.η-2*(dv:ℝ)*P.β) := by
+  intro P
+  apply physicalSamplingParameters_spectral_gap n r _ _ c c.property dv
+  exact (show (spectralCalibration n dv c:ℝ) ≤ K.primaryCount.loss from calibration).trans
+    (nativeGridParameterLoss_primary (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m R K count)
 
 /-- The preselected slow return used in the recursive rates is the
 one actually available for the purchased word at any block amplitude
