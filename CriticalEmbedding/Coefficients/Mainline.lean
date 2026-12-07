@@ -648,6 +648,13 @@ import CriticalEmbedding.Coefficients.NativeBufferedWindowBook
 import CriticalEmbedding.Coefficients.NativePhysicalChartRates
 import CriticalEmbedding.Coefficients.NativeOriginalInstalledCorrection
 
+import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
+import CriticalEmbedding.Coefficients.NativeMovingGaussianPrices
+import CriticalEmbedding.Coefficients.NativeGaussianOriginalDirections
+import CriticalEmbedding.Coefficients.NativeGaussianSuccessNeighborhood
+import CriticalEmbedding.Coefficients.NativeElectedBlockProgram
+import CriticalEmbedding.Coefficients.NativeInstalledBlockElection
+
 /-!
 # Incidence and coefficient mainline
 

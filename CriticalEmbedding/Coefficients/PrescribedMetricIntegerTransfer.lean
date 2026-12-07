@@ -140,14 +140,19 @@ theorem normalizedMetric_iff_restored (pos : 0 < n) (axis : V ⊕ (V ⊕ U) ≃ 
     · simpa [t,d,h,heldScalarScale] using (z.masterPositive a).1.ne'
   have hshift : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
   have hG : characterPhysicalFields (Iso := I₀) (z.integerRead axis) (fun i => raw (.inl i)) =
-      fun i x => vertexScalarScale s d i * G i x :=
-    funext (characterPhysicalFields_integer z axis (fun i => raw (.inl i)))
+      fun i x => vertexScalarScale s d i * G i x := by
+    funext i y
+    let atPoint (j : Original n I₀ V U) (_ : Unit) := raw (.inl j) y
+    exact congrFun (characterPhysicalFields_integer z axis atPoint i) ()
   have he : restoredScalarList pos axis z m name ρ θ raw = fun i y => t i * F (name i) y := by
-    unfold restoredScalarList
-    rw [hshift,hG]
     funext i
-    exact rewrittenScalar_scaled (DenseRewrittenFunding.layout m) z.normalizedShift G ρ (fun e => raw (.inr (.inl e)))
-      θ (fun a j => raw (.inr (.inr (a,j)))) s d (name i)
+    let assemble (shift : PhysicalShift n pos) (fields : PhysicalVertices n I₀ → M → ℝ) : M → ℝ :=
+      scalar (m := codeDimension (oldDegree n)) (DenseRewrittenFunding.layout m) shift fields ρ
+        (fun e x => s e.val.1 * raw (.inr (.inl e)) x) θ
+        (fun a j x => d a * raw (.inr (.inr (a,j))) x) (name i)
+    have transfer := congrArg₂ assemble hshift hG
+    exact transfer.trans (rewrittenScalar_scaled (DenseRewrittenFunding.layout m) z.normalizedShift G ρ
+      (fun e => raw (.inr (.inl e))) θ (fun a j => raw (.inr (.inr (a,j)))) s d (name i))
   have hsG (i) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
   have hFs (j) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (F j) := by
     rcases j with (l | (e | i)) | ⟨a,j⟩

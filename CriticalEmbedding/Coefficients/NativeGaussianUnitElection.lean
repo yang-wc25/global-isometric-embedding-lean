@@ -173,10 +173,52 @@ def OriginalGaussianUnitAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → �
             ∀ ξ : (Fin n → ℝ) →L[ℝ] ℝ,HasMarkedPhysicalPhase (physicalPairMap pair.1) (physicalPairMap pair.2)
               (Pi.single 0 1) (Pi.single 1 1) ξ
 
+def OriginalGaussianNeighborhoodAt (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) (base : Parameter) (sign : ℝ) (y : Moving radius B) : Prop :=
+  ∃ (μ : ChartSpace → UnitMark) (P : Patch ord radius B μ) (a : ChartSpace) (ha : (base,a)∈P.rawSource),
+    let s := S P base a
+    let cmp := Cmp P base a ha imm
+    ∃ (onto : Surjective cmp) (τ : cmp.ker) (plane : Submodule ℝ Cov) (pivot : Fin (finrank ℝ Cov)),
+      finrank ℝ plane=n/9 ∧
+      ∃ (F : RegularSignedGroupFamily (Forms P s) cmp onto τ sign plane (Register P s) (originalMaterialPivot pivot)
+        (P.cubicBeta s) (P.cubicMask s) n) (prog : P.RawSignedProgram b base a ha imm F)
+        (w : P.rawSource × CubicKernelCoordinates cmp.ker),
+        let t := (w.1.val,w.2)
+        t∈prog.region ∧ P.movingStressMarkMap b base a ha imm w=y ∧ ∃ j : Fin (n/(17*96)),
+          let pair := prog.gaussianMatrices b P Names (NB imm μ) (TC μ) t j
+          let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+          let A := columnsOfRealImag (pair.2 0) (pair.2 1)
+          let s' := S P w.1.val.1 w.1.val.2
+          let W' := Forms P s'
+          let C' := Cmp P w.1.val.1 w.1.val.2 w.1.property imm
+          Surjective (intrinsicTerminalSchur W' (plane ⊓ (originalMaterialPivot pivot).read.ker) C' (prog.u j t)) ∧
+            Surjective (intrinsicTerminalSchur W' (Register P s') C' (prog.u j t)) ∧
+            9≤((phaseRowGram X A).map Complex.re).rank ∧
+            (∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun k => physicalReadingForms X A k v)) ∧
+            (∃ V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates cmp.ker),IsOpen V ∧ t∈V ∧
+              V⊆prog.region ∧ ∀ t'∈V,∃ hx : t'.1∈P.rawSource,
+                let s'' := S P t'.1.1 t'.1.2
+                let W'' := Forms P s''
+                let C'' := Cmp P t'.1.1 t'.1.2 hx imm
+                Surjective (intrinsicTerminalSchur W'' (plane⊓(originalMaterialPivot pivot).read.ker) C'' (prog.u j t')) ∧
+                  Surjective (intrinsicTerminalSchur W'' (Register P s'') C'' (prog.u j t'))) ∧
+            ∀ ξ : (Fin n → ℝ) →L[ℝ] ℝ,HasMarkedPhysicalPhase (physicalPairMap pair.1) (physicalPairMap pair.2)
+              (Pi.single 0 1) (Pi.single 1 1) ξ
+
 local notation "Success" ord radius B imm q sign y => OriginalGaussianUnitAt b D raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
-theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
+local notation "Stable" ord radius B imm q sign y => OriginalGaussianNeighborhoodAt b D raw z m ρ sf θ d ds ε δ C code
+  ord radius B imm q sign y
+
+variable {D raw z m ρ sf θ d ds ε δ C code} in
+theorem OriginalGaussianNeighborhoodAt.to_point {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
+    {imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y)} {q : Parameter} {sign : ℝ} {y : Moving radius B}
+    (stable : Stable ord radius B imm q sign y) : Success ord radius B imm q sign y := by
+  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,j,schur,reg,rank,ind,_,phase⟩ := stable
+  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,j,schur,reg,rank,ind,phase⟩
+
+theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign
     (hn : 16320≤n) (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (q : Parameter)
@@ -187,13 +229,13 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
     (elected : OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
     (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
     ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r →
-      ∀ y∈UnitAt radius B,y.val.1=p → Success width.le radius B imm q sign y := by
+      ∀ y∈UnitAt radius B,y.val.1=p → Stable width.le radius B imm q sign y := by
   classical
   let Y := Moving radius B
   let K := UnitAt radius B
   let J := {y : Y // y∈K ∧ y.val.1=q}
   have localChart (j₀ : J) : ∃ O : Set Y,IsOpen O ∧ j₀.val∈O ∧
-      ∀ᵐ p : Parameter,∀ y∈O,y.val.1=p → Success width.le radius B imm q sign y := by
+      ∀ᵐ p : Parameter,∀ y∈O,y.val.1=p → Stable width.le radius B imm q sign y := by
     let y := j₀.val
     let k : Marks := (y.val.2.1.proj,y.val.2.2)
     obtain ⟨_,_,μ,_,_,P,_,covers,good⟩ := elected
@@ -211,7 +253,7 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
     let c : CubicKernelCoordinates cmp.ker := cubicKernelCoordinatesEquiv _ τ
     obtain ⟨U,opened,center,within,ae⟩ := prog.ae_gaussian_chart b T Names (NB imm (μ h)) (TC (μ h))
       hn width spray regular hf hflag hsite hinner hsol gonto
-    obtain ⟨Uₛ,openS,centerS,_,schur⟩ := prog.regular_schur_window width spray hf hflag hsite
+    obtain ⟨Uₛ,openS,centerS,subS,schur⟩ := prog.regular_schur_window width spray hf hflag hsite
     let strip (w : T.rawSource × CubicKernelCoordinates cmp.ker) := (w.1.val,w.2)
     let π := T.movingStressMarkMap b q a ha imm
     let x : T.rawSource := ⟨(q,a),ha⟩
@@ -234,13 +276,16 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
     obtain ⟨index,rank,ind⟩ := goodHere
     obtain ⟨_,atRows⟩ := schur (strip w) hw.2
     refine ⟨μ h,T,a,ha,onto,τ,plane,piv,dim,F,prog,w,within hw.1,hwpt,index,
-      (atRows index).1,(atRows index).2,rank,ind,?_⟩
-    intro ξ
-    let pair := prog.gaussianMatrices b T Names (NB imm (μ h)) (TC (μ h)) (strip w) index
-    apply exists_elected_scalar_phase_and_correction (physicalPairMap pair.1) (physicalPairMap pair.2)
-      (Pi.single 0 1) (Pi.single 1 1) ξ
-    · simpa only [physicalPairMap_single] using rank
-    · simpa only [physicalPairMap_single] using ind
+      (atRows index).1,(atRows index).2,rank,ind,⟨Uₛ,openS,hw.2,subS,?_⟩,?_⟩
+    · intro t' ht
+      obtain ⟨hx,st⟩ := schur t' ht
+      exact ⟨hx,st index⟩
+    · intro ξ
+      let pair := prog.gaussianMatrices b T Names (NB imm (μ h)) (TC (μ h)) (strip w) index
+      apply exists_elected_scalar_phase_and_correction (physicalPairMap pair.1) (physicalPairMap pair.2)
+        (Pi.single 0 1) (Pi.single 1 1) ξ
+      · simpa only [physicalPairMap_single] using rank
+      · simpa only [physicalPairMap_single] using ind
   choose O op atCenter rules using localChart
   have cover (y : Y) (hy : y∈K) (hq : y.val.1=q) : ∃ j : J,y∈O j := ⟨⟨y,hy,hq⟩,atCenter _⟩
   obtain ⟨s,r,hr,over⟩ := movingUnitStressMarks_finite_window b D raw z m ρ sf θ d ds ε δ C code g
@@ -251,6 +296,47 @@ theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
   intro small y hy key
   obtain ⟨j,mem,hj⟩ := over y hy (by simpa only [key] using small)
   exact ok ⟨j,mem⟩ y hj key
+
+theorem OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_both
+    (hn : 16320≤n) (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (q : Parameter)
+    (regular : MaterialPairRegular z (f := f) width.le radius B q)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (elected : OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code width.le radius B imm q) :
+    ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r → ∀ y∈UnitAt radius B,
+      y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 → Stable width.le radius B imm q sign y := by
+  let result := OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign b D raw z m ρ sf θ d ds ε δ C code g
+    hn width radius B spray imm q regular hf hflag hsite hinner hsol gonto elected
+  obtain ⟨rp,hp,pos⟩ := result 1 (Or.inl rfl)
+  obtain ⟨rm,hm,neg⟩ := result (-1) (Or.inr rfl)
+  refine ⟨min rp rm,lt_min hp hm,?_⟩
+  filter_upwards [pos,neg] with p yes no
+  intro inside y hy eq sign hs
+  rcases hs with rfl | rfl
+  · exact yes (Metric.closedBall_subset_closedBall (min_le_left _ _) inside) y hy eq
+  · exact no (Metric.closedBall_subset_closedBall (min_le_right _ _) inside) y hy eq
+
+theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_sign
+    (hn : 16320≤n) (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+    (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t)) (q : Parameter)
+    (regular : MaterialPairRegular z (f := f) width.le radius B q)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (elected : OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code width.le radius B imm q)
+    (sign : ℝ) (hsign : sign=1 ∨ sign= -1) :
+    ∃ r : ℝ,0<r ∧ ∀ᵐ p : Parameter,p∈Metric.closedBall q r →
+      ∀ y∈UnitAt radius B,y.val.1=p → Success width.le radius B imm q sign y := by
+
+  obtain ⟨r,hr,all⟩ := OriginalRegularSignedGroupRotation.ae_gaussian_neighborhood_sign b D raw z m ρ sf θ d ds
+    ε δ C code g hn width radius B spray imm q regular hf hflag hsite hinner hsol gonto elected sign hsign
+  refine ⟨r,hr,all.mono ?_⟩
+  intro p atP inside y hy hp
+  exact OriginalGaussianNeighborhoodAt.to_point b (atP inside y hy hp)
 
 theorem OriginalRegularSignedGroupRotation.ae_gaussian_unit_both
     (hn : 16320≤n) (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)

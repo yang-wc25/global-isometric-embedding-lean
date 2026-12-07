@@ -53,7 +53,7 @@ theorem banks_are_compact [CompactSpace M] (pos : 0 < n) (atlas : FiniteJetAtlas
   have hb : intrinsicBankLoss (I := I) pos raw a = {x : M | ((A x).transpose).rank = Fintype.card V}ᶜ := by
     ext x
     change (¬ LinearIndependent ℝ (fun i => intrinsicScalarFirst (I := I) (G i) x)) ↔ ¬ _
-    rw [← eq,linearIndependent_iff_card_eq_finrank_span,← Matrix.rank_eq_finrank_span_cols,Matrix.rank_transpose]
+    rw [← eq,linearIndependent_iff_card_eq_finrank_span,Set.finrank,← Matrix.rank_eq_finrank_span_cols,Matrix.rank_transpose]
     exact not_congr eq_comm
   rw [hb]
   exact hopen.isClosed_compl.isCompact
@@ -86,7 +86,7 @@ theorem bankLoss_chart_iff (pos : 0 < n) (atlas : FiniteJetAtlas I M)
     · intro hz
       exact funext fun k => (h k).trans (by rw [hz]; rfl)
   change (¬ LinearIndependent ℝ (fun i => intrinsicScalarFirst (I := I) (G i) x)) ↔ B.rank < Fintype.card V
-  rw [← eq,linearIndependent_iff_card_eq_finrank_span,← Matrix.rank_eq_finrank_span_cols]
+  rw [← eq,linearIndependent_iff_card_eq_finrank_span,Set.finrank,← Matrix.rank_eq_finrank_span_cols]
   have hle := B.rank_le_card_width
   omega
 
@@ -129,7 +129,8 @@ theorem ae_disjoint_bank_loss (pos : 0 < n) (hwidth : 2*Fintype.card V ≤ n+1)
     intro z hz
     have hd := (reg.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) (c : M))).mem_nhds hz)).differentiableAt (by simp)
     have hslice : DifferentiableAt ℝ (fun t => jet c (t,z.2)) z.1 :=
-      hd.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+      DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,z.2)) (g := jet c) z.1 hd
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
     rw [(banks.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
     exact (readBothBasics_surjective pos ord).comp (reg.2 z hz)
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hbad)] with t ht
