@@ -223,6 +223,7 @@ private theorem spatialGrid_mFourierCoeff_periodization (n : ℕ) (f : 𝓢(Grid
     _ = ∫ x in C₀, ∑' z : Z, g (z +ᵥ x) := by
       apply setIntegral_congr_fun hC
       intro x _
+      change χ x * F (q x) = ∑' z : Z, g (z +ᵥ x)
       rw [hs x, ← tsum_mul_left]
       apply tsum_congr
       intro z
@@ -307,8 +308,8 @@ private theorem fourier_tail_intVec (n N : ℕ) :
       (K := ⊤) (N := ⊤) (f.smooth ⊤)
       (fun k j _ _ => SchwartzMap.integrable_pow_mul_iteratedFDeriv volume f k j)
       (k := 0) (n := m) le_top le_top w
-    simpa [D, Finset.sum_product, norm_iteratedFDeriv_zero,
-      Function.Embedding.sectR] using h
+    rw [Finset.sum_product] at h
+    simpa [D, norm_iteratedFDeriv_zero] using h
   let c := (2:ℝ)^m * D * δ^N
   have hc : 0 ≤ c := by dsimp [c]; positivity
   let F : I → ℝ := fun k => ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖
@@ -431,7 +432,8 @@ private theorem hasSum_translated_scaled_lattice (n : ℕ)
       (hbound₀ g 1 zero_lt_one le_rfl).1
   have hgFourier : Summable
       (fun k : Fin n → ℤ => 𝓕 (g : GridSpace n → ℂ) (intVec n k)) :=
-    (lattice_zero_split n _ hgTail).1
+    (lattice_zero_split n
+      (fun k : Fin n → ℤ => 𝓕 (g : GridSpace n → ℂ) (intVec n k)) hgTail).1
   obtain ⟨P, hP⟩ := exists_torus_periodization n g
   have hPoisson := spatialGrid_hasSum_fourier n g P hP hgFourier (δ⁻¹ • t)
   let x₀ : UnitAddTorus (Fin n) :=
