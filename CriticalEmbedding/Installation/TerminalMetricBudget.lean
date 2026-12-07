@@ -2723,3 +2723,132 @@ theorem Valid.restrict {w : Window Reg ι κ G n d N} {J Jmax : ℕ}
 
 end CriticalEmbedding.Installation.TerminalMetricBudget.Window
 end
+
+noncomputable section
+
+open Set GlobalEmbedding.Paper
+open scoped BigOperators ContDiff
+
+namespace CriticalEmbedding.Installation.TerminalMetricBudget.MainPacket
+
+/-- Move the whole masked transport inside the primitive before differentiating.
+Only the four transported slots and their common angle require smoothness. -/
+private theorem contDiffOn_position_of_masked_slots {Reg ι : Type*} {n d N : ℕ} [Fintype ι]
+    (p : MainPacket Reg ι n d N) (c : E n) (s : Scale) (O : Set (E n))
+    (phase : ∀ i, ContDiffOn ℝ ∞ (nativePhase (p.phase i) c s) O)
+    (cosine : ∀ i (h : Fin 2), ContDiffOn ℝ ∞ (fun y =>
+      p.mask i (materialPoint c s y) • p.transport i (materialPoint c s y)
+        ((p.accel i (materialPoint c s y)).1 h)) O)
+    (sine : ∀ i (h : Fin 2), ContDiffOn ℝ ∞ (fun y =>
+      p.mask i (materialPoint c s y) • p.transport i (materialPoint c s y)
+        ((p.accel i (materialPoint c s y)).2 h)) O) :
+    ContDiffOn ℝ ∞ (p.position c s) O := by
+  classical
+  let row (i : ι) (y : E n) :=
+    let x := materialPoint c s y
+    harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (fun h => p.mask i x • p.transport i x ((p.accel i x).1 h))
+      (fun h => p.mask i x • p.transport i x ((p.accel i x).2 h))
+      (nativePhase (p.phase i) c s y)
+  have regular (i : ι) : ContDiffOn ℝ ∞ (row i) O := by
+    unfold row harmonicPrimitive trigWave
+    apply ContDiffOn.sum
+    intro h _
+    let k : ℝ := (TerminalFourierData.harmonicOrder h : ℝ)
+    have angle : ContDiffOn ℝ ∞ (fun y => k * nativePhase (p.phase i) c s y) O :=
+      (contDiffOn_const (c := k)).mul (phase i)
+    exact (angle.cos.smul ((cosine i h).const_smul (-(k⁻¹ ^ 2)))).add
+      (angle.sin.smul ((sine i h).const_smul (-(k⁻¹ ^ 2))))
+  have read : p.position c s = fun y => ∑ i : ι, row i y := by
+    funext y
+    unfold MainPacket.position
+    apply Finset.sum_congr rfl
+    intro i _
+    let x := materialPoint c s y
+    let L : E d →L[ℝ] E N := p.mask i x • p.transport i x
+    exact (InstalledPacket.primitive_map L (p.accel i x).1 (p.accel i x).2
+      (nativePhase (p.phase i) c s y)).symm
+  rw [read]
+  exact ContDiffOn.sum (fun i _ => regular i)
+
+end CriticalEmbedding.Installation.TerminalMetricBudget.MainPacket
+end
+
+noncomputable section
+namespace CriticalEmbedding.Installation.TerminalMetricBudget.Window
+
+open GlobalEmbedding.Paper
+open CriticalEmbedding.Installation.NativeCircleJets
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open scoped BigOperators ContDiff
+
+/-- Smoothness of the actual window displacement from its masked acceleration
+slots, signed donor entries, and lifted tangent covectors. -/
+theorem contDiffOn_displacement_of_paid_materials
+    {Reg ι κ G : Type*} {n d N : ℕ} [Fintype ι] [Fintype κ] [Fintype G]
+    (w : Window Reg ι κ G n d N)
+    (phase : ∀ i, ContDiffOn ℝ ∞ (nativePhase (w.main.phase i) w.center w.scale) w.domain)
+    (event : ∀ o, ContDiffOn ℝ ∞ (nativePhase (w.main.eventPhase o) w.center w.scale) w.domain)
+    (cosine : ∀ i (h : Fin 2), ContDiffOn ℝ ∞ (fun y =>
+      w.main.mask i (w.point y) • w.main.transport i (w.point y)
+        ((w.main.accel i (w.point y)).1 h)) w.domain)
+    (sine : ∀ i (h : Fin 2), ContDiffOn ℝ ∞ (fun y =>
+      w.main.mask i (w.point y) • w.main.transport i (w.point y)
+        ((w.main.accel i (w.point y)).2 h)) w.domain)
+    (donor : ∀ e : w.plan.Entry, ContDiffOn ℝ ∞ (fun y =>
+      w.plan.slowCharge (w.main.amplitude w.receiverSize) e (w.point y) •
+        w.donorColumn (w.plan.payName e) y) w.domain)
+    (tangent : ∀ o, ContDiffOn ℝ ∞ (fun y =>
+      w.lift (w.point y) ((InnerProductSpace.toDual ℝ (E n)).symm
+        (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o (w.point y)))) w.domain) :
+    ContDiffOn ℝ ∞ w.Z w.domain ∧ ContDiffOn ℝ ∞ (w.μ⁻¹ • w.Z) w.domain := by
+  classical
+  have main := MainPacket.contDiffOn_position_of_masked_slots w.main w.center w.scale
+    w.domain phase cosine sine
+  have carrier (o : MainPacket.Event ι d) :
+      ContDiffOn ℝ ∞ (w.main.carrier o w.center w.scale) w.domain := by
+    change ContDiffOn ℝ ∞ (fun y => if MainPacket.eventSine o then
+      Real.sin (nativePhase (w.main.eventPhase o) w.center w.scale y) else
+      Real.cos (nativePhase (w.main.eventPhase o) w.center w.scale y)) w.domain
+    by_cases tag : MainPacket.eventSine o = true
+    · simpa only [if_pos tag] using (event o).sin
+    · simpa only [if_neg tag] using (event o).cos
+  have regroup : packetPosition Finset.univ w.b w.donorColumn = fun y =>
+      ∑ e : w.plan.Entry, w.main.carrier e.1 w.center w.scale y •
+        (w.plan.slowCharge (w.main.amplitude w.receiverSize) e (w.point y) •
+          w.donorColumn (w.plan.payName e) y) := by
+    funext y
+    simp only [packetPosition, rowPosition, Window.b, MainPacket.donors, CopyPlan.donor,
+      Incidence.siteAmplitude, Finset.sum_smul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro e _
+    rw [Finset.sum_eq_single_of_mem (w.plan.payName e) (Finset.mem_univ _)]
+    · simp only [if_pos rfl, smul_smul, mul_comm]
+    · intro j _ hne
+      rw [if_neg (Ne.symm hne), zero_smul]
+  have strong : ContDiffOn ℝ ∞ (packetPosition Finset.univ w.b w.donorColumn) w.domain := by
+    rw [regroup]
+    exact ContDiffOn.sum (fun e _ => (carrier e.1).smul (donor e))
+  have slots (o : MainPacket.Event ι d) (h : Fin 2) :
+      ContDiffOn ℝ ∞ (fun y => w.tangent.mask o (w.point y) • w.tangent.transport o (w.point y)
+        ((w.tangent.accel o (w.point y)).1 h)) w.domain ∧
+      ContDiffOn ℝ ∞ (fun y => w.tangent.mask o (w.point y) • w.tangent.transport o (w.point y)
+        ((w.tangent.accel o (w.point y)).2 h)) w.domain := by
+    have plus := (tangent o).const_smul ((2 : ℝ)⁻¹)
+    have minus := (tangent o).const_smul (-(2 : ℝ)⁻¹)
+    have zero : ContDiffOn ℝ ∞ (fun _ : E n => (0 : E N)) w.domain := contDiffOn_const
+    cases tag : MainPacket.eventSine o <;> fin_cases h <;> constructor <;>
+      first
+      | simpa [Window.tangent, MainPacket.tangent, tag, map_smul] using zero
+      | simpa [Window.tangent, MainPacket.tangent, tag, map_smul] using plus
+      | simpa [Window.tangent, MainPacket.tangent, tag, map_smul] using minus
+  have tang := MainPacket.contDiffOn_position_of_masked_slots w.tangent w.center w.scale
+    w.domain event (fun o h => (slots o h).1) (fun o h => (slots o h).2)
+  have smooth : ContDiffOn ℝ ∞ w.Z w.domain := by
+    exact ((main.const_smul w.μ).add (strong.const_smul (w.μ / (2 * w.C)))).add
+      (tang.const_smul (w.μ ^ 2))
+  exact ⟨smooth, smooth.const_smul w.μ⁻¹⟩
+
+end CriticalEmbedding.Installation.TerminalMetricBudget.Window
+end
