@@ -75,4 +75,29 @@ theorem signedGroupDimension_earlier_spans {n J : ℕ} (h : SignedGroupDimension
   exact ⟨(Nat.sub_le_sub_right (Nat.add_le_add_left hH _) 2).trans_lt hleft,
     (Nat.add_le_add_right ht J).trans_lt hweak⟩
 
+/-- The same explicit dimension threshold absorbs the two affine parameters
+in the incidence of an earlier stress and its radical vector. -/
+theorem signedGroupDimension_affine_left {n H : ℕ}
+    (hn : 1000*(96^2+17*96+1) ≤ n) (hH : H ≤ 96*(n/(17*96))) :
+    n - (97*n)/100 + H + 2 < n/9 - 1 - 96^2 ∧
+    H + n < (n/9 - 1 - 96^2) + (97*n)/100 := by
+  norm_num1 at hn hH ⊢
+  constructor <;> omega
+
+/-- The absolute threshold can be used simultaneously for the full affine
+incidence and every earlier weak span with the fixed square-root allowance. -/
+theorem absoluteSignedGroupDimension_affine (C : ℝ) (hC : 0 ≤ C) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      96 ≤ n ∧ pencilTestDim 96 n + 1 ≤ n / 9 ∧
+      (∀ H : ℕ, H ≤ 96*(n/(17*96)) →
+        n - (97*n)/100 + H + 2 < n/9 - 1 - 96^2 ∧
+        H + n < (n/9 - 1 - 96^2) + (97*n)/100) ∧
+      ∀ J : ℕ, (J : ℝ) ≤ C * Real.sqrt (n : ℝ) → SignedGroupDimensionBounds n J := by
+  obtain ⟨N₀,h₀⟩ := absoluteSignedGroupDimension C hC
+  let K : ℕ := 1000*(96^2+17*96+1)
+  refine ⟨max N₀ K,?_⟩
+  intro n hn
+  obtain ⟨hr,hd,hJ⟩ := h₀ n ((le_max_left _ _).trans hn)
+  exact ⟨hr,hd,fun _ hH => signedGroupDimension_affine_left ((le_max_right _ _).trans hn) hH,hJ⟩
+
 end CriticalEmbedding.SignedPencils.P03

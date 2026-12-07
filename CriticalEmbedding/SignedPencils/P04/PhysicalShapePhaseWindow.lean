@@ -1,0 +1,228 @@
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation
+import CriticalEmbedding.NewBatch06.PhysicalRootSpectrum
+import CriticalEmbedding.NewBatch06.PhysicalSpectralSmooth
+
+/-! # Physical phase and endpoint guards under joint full-shape jet variation
+
+The angular pivots continue an ordinary signed pencil when the complete
+shape changes. Its actual kernel stresses are used for the position and
+weighted covector tables of the same shape jet. A simple root, positive
+graph and any open guard on the actual spectral ratio then persist.
+-/
+
+noncomputable section
+open Module Filter Topology Set Matrix GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Phase1
+open scoped ContDiff InnerProductSpace ComplexOrder Matrix.Norms.Elementwise
+
+namespace CriticalEmbedding.SignedPencils.P04
+
+variable {V S N P ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [Fintype ι] [DecidableEq ι]
+
+/-- The position and covector matrices of the actual full jet, evaluated
+at the two ambient stresses supplied by the moving true kernel. -/
+def fullShapeJetTable (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
+    (ξ β : StrongDual ℝ V) (Q : Fin 2 → S) : Matrix ι (Fin 2) ℝ × Matrix ι (Fin 2) ℝ :=
+  (fun i k => (e.coord i) (contractionKernelCovectorOperator j.toLinearMap β (Q k)),
+   fun i k => metricRowCoefficient metric z.1 (mixedStressCovector j ξ β) (z.2 (e i) (Q k)))
+
+theorem metricRowRightInverse_smooth (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (C : S →L[ℝ] N) (hC : Function.Surjective C) :
+    ContDiffAt ℝ ∞ (metricRowRightInverse metric) C := by
+  let L := (ContinuousLinearMap.compL ℝ S N ℝ).flip
+  have hT : ContDiff ℝ ∞ (metricRowTranspose (V := S) (W := N)) := L.contDiff
+  have hG : ContDiff ℝ ∞ (metricRowGram metric (W := N)) :=
+    contDiff_id.clm_comp (contDiff_const.clm_comp hT)
+  have hi := (metricRowGram_isInvertible metric hm C hC).contDiffAt_map_inverse.comp C hG.contDiffAt
+  exact contDiffAt_const.clm_comp (hT.contDiffAt.clm_comp hi)
+
+private theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
+    (C : Y → S →L[ℝ] N) (D : Y → V →L[ℝ] S →L[ℝ] N)
+    (ξ β : Y → StrongDual ℝ V) (Q : Y → Fin 2 → S) (y : Y)
+    (hC : Function.Surjective (C y)) (hCs : ContDiffAt ℝ ∞ C y) (hD : ContDiffAt ℝ ∞ D y)
+    (hξ : ContDiffAt ℝ ∞ ξ y) (hβ : ContDiffAt ℝ ∞ β y)
+    (hQ : ∀ k, ContDiffAt ℝ ∞ (fun x => Q x k) y) :
+    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).1) y ∧
+    ContDiffAt ℝ ∞ (fun x => (fullShapeJetTable j metric e (C x,D x) (ξ x) (β x) (Q x)).2) y := by
+  have hA := (contractionKernelCovectorOperator j.toLinearMap).contDiffAt.comp y hβ
+  have he := (hξ.clm_comp hA).clm_comp ((metricRowRightInverse_smooth metric hm (C y) hC).comp y hCs)
+  constructor <;> apply contDiffAt_pi.mpr <;> intro i <;> apply contDiffAt_pi.mpr <;> intro k
+  · exact (e.coord i).toContinuousLinearMap.contDiffAt.comp y (hA.clm_apply (hQ k))
+  · exact he.clm_apply ((hD.clm_apply contDiffAt_const).clm_apply (hQ k))
+
+/-- Both complex matrices are still the real/imaginary encoding of two
+real rows. A compatible pair with nonzero imaginary Hermitian entry
+has a nonzero root derivative in its own recentered complex chart. -/
+theorem simple_root_at_recentered_columns (U F : Matrix ι (Fin 2) ℂ)
+    (hΩ : phaseCompatibilityMatrix U F = 0) (hi : (phaseRowGram U F 0 1).im ≠ 0) :
+    let d : ℂ := ((-4 * (phaseRowGram U F 0 1).im : ℝ) : ℂ)
+    HasDerivAt (physicalCompatibilityCurve U F) d 0 ∧ d ≠ 0 := by
+  let b := fun ν : Fin 2 => Pi.single ν (1 : ℝ)
+  let M := fun A : Matrix ι (Fin 2) ℂ =>
+    Fintype.linearCombination ℝ ![A.map Complex.re,A.map Complex.im]
+  have hM (A : Matrix ι (Fin 2) ℂ) : physicalRightColumns (M A) b = A := by
+    unfold physicalRightColumns
+    simp only [M,b,Fintype.linearCombination_apply_single,one_smul] <;> rfl
+  have hr : phaseCompatibilityMatrix (physicalRightColumns (M U) b) (physicalRightColumns (M F) b) 0 1 = 0 :=
+    by rw [hM,hM,hΩ] <;> rfl
+  obtain ⟨hd,hn,_⟩ := physicalCompatibility_simple_root (M U) (M F) b hr (by simpa only [hM] using hi)
+  simpa only [hM] using And.intro hd hn
+
+/-- A point of the continued physical phase in an open spectral interval.
+The same jet and left/right null rows determine the returned positive
+Hessian, material phase, recentered simple compatibility root and spectrum. -/
+def OrdinaryShapePhaseIn (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (z : (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
+    (ξ₀ : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V) (τ : S) (s : ℝ) (G : Set ℝ) : Prop :=
+  ∃ p : P, ∃ r : Fin 2 → StrongDual ℝ V, ∃ Q : Fin 2 → S, ∃ root : ℂ, ∃ H : Matrix ι ι ℂ,
+    let ξ := ξ₀ + D p
+    let tab := fun ν => fullShapeJetTable j metric e z ξ (r ν) Q
+    let U := rightChartColumns (openedRightTable fun ν => (tab ν).1) root
+    let F := rightChartColumns (openedRightTable fun ν => (tab ν).2) root
+    let Z := sqrtWeightedColumns (phaseImaginaryWeight H) U
+    let d : ℂ := ((-4 * (phaseRowGram U F 0 1).im : ℝ) : ℂ)
+    let grad := ξ.comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
+    let φ := materialScalarPhase grad H
+    finrank ℝ (mixedStressPencil j z.1 ξ).ker = 2 ∧ τ ∈ z.1.ker ∧
+      0 < s * mixedStressCovector j ξ ξ τ ∧ (∀ i, mixedStressPencil j z.1 ξ (r i) = 0) ∧
+      (∀ i, Q i ∈ z.1.ker ∧ ∀ β, mixedStressCovector j ξ β (Q i) = 0) ∧
+      ‖root‖ < 1 ∧ phaseCompatibilityMatrix U F = 0 ∧ (phaseRowGram U F).PosDef ∧
+      HasDerivAt (physicalCompatibilityCurve U F) d 0 ∧ d ≠ 0 ∧
+      H.transpose = H ∧ H * U = F ∧ (phaseImaginaryWeight H).PosDef ∧ twoColumnGram Z = phaseRowGram U F ∧
+      fderiv ℝ φ 0 = Complex.ofRealCLM.comp grad ∧
+      (∀ v, fderiv ℝ (fderiv ℝ φ) v = materialPhaseBilinear H) ∧
+      spectralPlus (gramCross Z) (gramDet Z) / |spectralMinus (gramCross Z) (gramDet Z)| ∈ G
+
+/-- Continue an endpoint of the physical window for all nearby complete
+shape jets. The pivot adjusts the actual angular mark in the allowed plane
+and the shape-kernel graph supplies the transported signed stress. -/
+theorem eventually_ordinary_shape_phase_in (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (e : Basis ι ℝ V) (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (ξ₀ : StrongDual ℝ V) (D : P →L[ℝ] StrongDual ℝ V)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ ξ₀)).comp
+      ((mixedStressRieszPencil j C₀).comp D)))
+    (h₂ : finrank ℝ (mixedStressPencil j C₀ ξ₀).ker = 2)
+    (b : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).ker)
+    (a : Fin 2 → (mixedStressRieszPencil j C₀ ξ₀).rangeᗮ) (σ : C₀.ker) (s : ℝ)
+    (hsign : 0 < s * mixedStressPencil j C₀ ξ₀ ξ₀ σ) (G : Set ℝ) (hG : IsOpen G)
+    (hphase :
+      let tab := fun ν => fullShapeJetTable j metric e (C₀,d₀) ξ₀ (b ν) (fun i => ((a i : C₀.ker) : S))
+      let U := openedRightTable fun ν => (tab ν).1
+      let F := openedRightTable fun ν => (tab ν).2
+      let T := phaseRowGram U F
+      phaseCompatibilityMatrix U F 0 1 = 0 ∧ (T 0 1).im ≠ 0 ∧ T.PosDef ∧ spectralRatio (T 0 1).im T.det.re ∈ G) :
+    ∀ᶠ z in 𝓝 (C₀,d₀), OrdinaryShapePhaseIn j metric e z ξ₀ D (rankQKernelGraph C₀ z.1 σ) s G := by
+  obtain ⟨p,r,Q,hp,hr₀,hQ₀,htrue⟩ := exists_ordinary_mark_for_nearby_shapes j C₀ hC ξ₀ D hn h₂ b a σ s hsign
+  let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+  let z₀ : J := (C₀,d₀)
+  let ξ := fun C => ξ₀ + D (p C)
+  let tab := fun (z : J) ν => fullShapeJetTable j metric e z (ξ z.1) (r z.1 ν) (Q z.1)
+  let X := fun (z : J) => Fintype.linearCombination ℝ (fun ν => (tab z ν).1)
+  let F := fun (z : J) => Fintype.linearCombination ℝ (fun ν => (tab z ν).2)
+  let b' := fun ν : Fin 2 => Pi.single ν (1 : ℝ)
+  have hx (z : J) (ν : Fin 2) : X z (b' ν) = (tab z ν).1 :=
+    (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
+  have hf (z : J) (ν : Fin 2) : F z (b' ν) = (tab z ν).2 :=
+    (Fintype.linearCombination_apply_single ℝ _ ν 1).trans (one_smul ℝ _)
+  have hgeom := (continuous_fst.continuousAt (x := z₀)).tendsto.eventually htrue
+  have htab (ν : Fin 2) : ∀ᶠ z in 𝓝 z₀,
+      ContDiffAt ℝ ∞ (fun y => (tab y ν).1) z ∧ ContDiffAt ℝ ∞ (fun y => (tab y ν).2) z := by
+    filter_upwards [hgeom] with z hz
+    exact fullShapeJetTable_smooth j metric hm e Prod.fst Prod.snd (fun y : J => ξ y.1) (fun y : J => r y.1 ν)
+      (fun y : J => Q y.1) z hz.1 contDiffAt_fst contDiffAt_snd (hz.2.1.comp z contDiffAt_fst)
+      ((hz.2.2.1 ν).comp z contDiffAt_fst) (fun i => (hz.2.2.2.1 i).comp z contDiffAt_fst)
+  have hX (ν : Fin 2) : ∀ᶠ z in 𝓝 z₀, ContDiffAt ℝ ∞ (fun y => X y (b' ν)) z := by
+    simpa only [hx] using (htab ν).mono fun _ h => h.1
+  have hF (ν : Fin 2) : ∀ᶠ z in 𝓝 z₀, ContDiffAt ℝ ∞ (fun y => F y (b' ν)) z := by
+    simpa only [hf] using (htab ν).mono fun _ h => h.2
+  let U₀ := physicalRightColumns (X z₀) b'
+  let F₀ := physicalRightColumns (F z₀) b'
+  have hQfun : Q C₀ = fun i => ((a i : C₀.ker) : S) := funext hQ₀
+  have hξ₀ : ξ C₀ = ξ₀ := by simp [ξ,hp]
+  have hbase : phaseCompatibilityMatrix U₀ F₀ 0 1 = 0 ∧ (phaseRowGram U₀ F₀ 0 1).im ≠ 0 ∧
+      (phaseRowGram U₀ F₀).PosDef ∧ spectralRatio (phaseRowGram U₀ F₀ 0 1).im (phaseRowGram U₀ F₀).det.re ∈ G := by
+    change phaseCompatibilityMatrix (openedRightTable fun ν => (tab z₀ ν).1)
+      (openedRightTable fun ν => (tab z₀ ν).2) 0 1 = 0 ∧ _
+    simpa only [U₀,F₀,X,F,b',tab,z₀,hξ₀,hr₀,hQfun,openedRightTable] using hphase
+  obtain ⟨g,H,hg₀,hwin,_⟩ := exists_nearby_physical_root_spectrum X F b' z₀ hX hF hbase.1 hbase.2.1 hbase.2.2.1
+  let U := fun z => rightChartColumns (physicalRightColumns (X z) b') (g z)
+  let W := fun z => rightChartColumns (physicalRightColumns (F z) b') (g z)
+  let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (U z)
+  let ratio := fun z => spectralPlus (gramCross (Z z)) (gramDet (Z z)) / |spectralMinus (gramCross (Z z)) (gramDet (Z z))|
+  have hU₀ : U z₀ = U₀ := by simp [U,U₀,hg₀,rightChartColumns]
+  have hW₀ : W z₀ = F₀ := by simp [W,F₀,hg₀,rightChartColumns]
+  have base := hwin.self_of_nhds
+  obtain ⟨_,_,hUs,hWs,_,_,_,_,_,_,_,_,hdet,_,_,_,_,hR,_⟩ := base
+  have heq : ratio z₀ = spectralRatio (phaseRowGram U₀ F₀ 0 1).im (phaseRowGram U₀ F₀).det.re := by
+    simpa only [← hU₀,← hW₀] using hR
+  have hgraph : ∀ᶠ z in 𝓝 z₀, (H z).transpose = H z ∧ H z * U z = W z ∧ (phaseImaginaryWeight (H z)).PosSemidef := by
+    filter_upwards [hwin] with z hz
+    obtain ⟨_,_,_,_,_,_,hs,hx,hp,_⟩ := hz
+    exact ⟨hs,hx,hp.posSemidef⟩
+  have hratio := (contDiffAt_physical_signed_spectrum_and_ratio U W H z₀ hUs hWs hgraph hdet).2.2
+  have hguard : ∀ᶠ z in 𝓝 z₀, ratio z ∈ G :=
+    hratio.continuousAt.eventually (hG.mem_nhds (heq.symm ▸ hbase.2.2.2))
+  have hτ : ContinuousAt (fun z => phaseRowGram (U z) (W z)) z₀ := by
+    change ContinuousAt (fun z => (2 * Complex.I)⁻¹ • ((U z)ᴴ * W z - (W z)ᴴ * U z)) z₀
+    fun_prop (disch := first | exact hUs.continuousAt | exact hWs.continuousAt)
+  have him : ∀ᶠ z in 𝓝 z₀, (phaseRowGram (U z) (W z) 0 1).im ≠ 0 := by
+    have hcont := Complex.continuous_im.continuousAt.comp ((hτ.apply (0:Fin 2)).apply (1:Fin 2))
+    exact hcont.eventually_ne (by simpa only [hU₀,hW₀] using hbase.2.1)
+  filter_upwards [hgeom,hwin,hguard,him] with z hz hw hrat hij
+  obtain ⟨_,_,_,_,h₂,hσ,hsg,hr,hq⟩ := hz
+  obtain ⟨_,hroot,_,_,hΩ,_,hs,hXF,hpos,_,hT,hGram,_⟩ := hw
+  obtain ⟨hder,hnz⟩ := simple_root_at_recentered_columns (U z) (W z) hΩ hij
+  let grad := (ξ z.1).comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  obtain ⟨_,hgrad,hess,_,_⟩ := materialScalarPhase_jet_and_decay grad (H z) hs hpos
+  exact ⟨p z.1,r z.1,Q z.1,g z,H z,h₂,hσ,hsg,hr,hq,hroot,hΩ,hT,hder,hnz,hs,hXF,hpos,hGram,hgrad,hess,hrat⟩
+
+
+/-- Intersect the two actual endpoint germs in the *same full jet space*.
+The nominated target and its two strict margins stay fixed. Each endpoint
+is an actual signed ordinary mark with its continued phase and spectrum. -/
+theorem eventually_full_shape_spectral_endpoints (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (e : Basis ι ℝ V) (C₀ : S →L[ℝ] N) (d₀ : V →L[ℝ] S →L[ℝ] N) (hC : Function.Surjective C₀)
+    (u : Fin 2 → StrongDual ℝ V) (D : Fin 2 → P →L[ℝ] StrongDual ℝ V)
+    (hn : ∀ i, Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (u i))).comp
+      ((mixedStressRieszPencil j C₀).comp (D i))))
+    (h₂ : ∀ i, finrank ℝ (mixedStressPencil j C₀ (u i)).ker = 2)
+    (b : (i : Fin 2) → Fin 2 → (mixedStressRieszPencil j C₀ (u i)).ker)
+    (a : (i : Fin 2) → Fin 2 → (mixedStressRieszPencil j C₀ (u i)).rangeᗮ)
+    (σ : C₀.ker) (s : ℝ) (hs : ∀ i, 0 < s * mixedStressPencil j C₀ (u i) (u i) σ)
+    (q : ℚ) (η : ℝ) (hη : 0 < η)
+    (hphase : ∀ i : Fin 2,
+      let tab := fun ν => fullShapeJetTable j metric e (C₀,d₀) (u i) (b i ν) (fun h => ((a i h : C₀.ker) : S))
+      let U := openedRightTable fun ν => (tab ν).1
+      let F := openedRightTable fun ν => (tab ν).2
+      let T := phaseRowGram U F
+      let R := spectralRatio (T 0 1).im T.det.re
+      phaseCompatibilityMatrix U F 0 1 = 0 ∧ (T 0 1).im ≠ 0 ∧ T.PosDef ∧
+        (if i = 0 then R + η < quadraticSurd q else quadraticSurd q + η < R)) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ z ∈ Metric.ball (C₀,d₀) ε,
+      let τ := rankQKernelGraph C₀ z.1 σ
+      OrdinaryShapePhaseIn j metric e z (u 0) (D 0) τ s (Set.Iio (quadraticSurd q - η)) ∧
+      OrdinaryShapePhaseIn j metric e z (u 1) (D 1) τ s (Set.Ioi (quadraticSurd q + η)) := by
+  obtain ⟨hl₀,hl₁,hl₂,hl⟩ := hphase 0
+  obtain ⟨hr₀,hr₁,hr₂,hr⟩ := hphase 1
+  have hL := eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u 0) (D 0) (hn 0) (h₂ 0)
+    (b 0) (a 0) σ s (hs 0) (Set.Iio (quadraticSurd q - η)) isOpen_Iio
+    ⟨hl₀,hl₁,hl₂,lt_sub_iff_add_lt.mpr (by simpa using hl)⟩
+  have hR := eventually_ordinary_shape_phase_in j metric hm e C₀ d₀ hC (u 1) (D 1) (hn 1) (h₂ 1)
+    (b 1) (a 1) σ s (hs 1) (Set.Ioi (quadraticSurd q + η)) isOpen_Ioi
+    ⟨hr₀,hr₁,hr₂,by simpa using hr⟩
+  obtain ⟨ε,hε,hball⟩ := Metric.mem_nhds_iff.mp (hL.and hR)
+  exact ⟨ε,hε,fun _ hz => hball hz⟩
+
+end CriticalEmbedding.SignedPencils.P04
+
+#print axioms CriticalEmbedding.SignedPencils.P04.metricRowRightInverse_smooth
+#print axioms CriticalEmbedding.SignedPencils.P04.eventually_ordinary_shape_phase_in
+#print axioms CriticalEmbedding.SignedPencils.P04.eventually_full_shape_spectral_endpoints

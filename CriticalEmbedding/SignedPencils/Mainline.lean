@@ -5,11 +5,14 @@ import CriticalEmbedding.SignedPencils.P03.WeakKernelContinuation
 import CriticalEmbedding.SignedPencils.P03.SignedSheetAvoidance
 import CriticalEmbedding.SignedPencils.P03.LeftRadicalElection
 import CriticalEmbedding.SignedPencils.P03.DefinitePolynomialElection
+import CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase
 import CriticalEmbedding.SignedPencils.P04.ActualCubicShapeDerivative
 import CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
+import CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic
 
 /-!
 # Signed-pencil mainline
