@@ -45,7 +45,7 @@ theorem immersed_data_pullback_countable_charts {a k : ℕ}
   classical
   choose c V' O ρ π hdim hV' hcenter hsub hO hρ honto himage hπ hleft using
     fun z : V => immersed_branch_local_coordinates V hV γ hγ z.property (hi z z.property)
-  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable V' hV'
+  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V' hV'
   let θ (i : V) (w : M × (Fin k → ℝ)) := (π i (data w.1),w.2)
   let U (i : V) : Set (M × (Fin k → ℝ)) :=
     {w | w.1 ∈ D ∧ data w.1 ∈ O i ∧ θ i w ∈ B}

@@ -89,16 +89,20 @@ def tensorAssocIso (P Q R : FiniteProjectorBundle.{u,v} B) :
   obtain ⟨t, rfl⟩ := (tensorModelEquiv P.space Q.space).surjective z
   have he (p : P.space) (q : Q.space) (w : R.space) :
       e (tensorModelEquiv _ _ (p ⊗ₜ[ℂ] q) ⊗ₜ[ℂ] w) =
-        tensorModelEquiv _ _ (p ⊗ₜ[ℂ] tensorModelEquiv _ _ (q ⊗ₜ[ℂ] w)) := by
+        tensorModelEquiv P.space (Q.tensor R).space
+          (p ⊗ₜ[ℂ] tensorModelEquiv Q.space R.space (q ⊗ₜ[ℂ] w)) := by
     simp only [e, LinearEquiv.trans_apply, TensorProduct.congr_tmul,
-      LinearEquiv.symm_apply_apply, TensorProduct.assoc_tmul, LinearEquiv.refl_apply]
+      LinearEquiv.symm_apply_apply, TensorProduct.assoc_tmul, LinearEquiv.refl_apply] <;> rfl
   change e (tensorOperator (P.projection b) (Q.projection b) (tensorModelEquiv _ _ t) ⊗ₜ[ℂ]
       R.projection b r) =
     tensorOperator (P.projection b) (tensorOperator (Q.projection b) (R.projection b))
       (e (tensorModelEquiv _ _ t ⊗ₜ[ℂ] r))
   induction t using TensorProduct.inductionOn with
-  | tmul p q => simp only [tensorOperator_tmul, he]
-  | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, hx, hy]
+  | tmul p q => simp only [tensorOperator_tmul, he] <;> rfl
+  | add x y hx hy =>
+    simp only [map_add, TensorProduct.add_tmul, hx, hy]
+    all_goals exact (map_add (tensorOperator (P.projection b)
+      (tensorOperator (Q.projection b) (R.projection b))) _ _).symm
 
 def tensorUnit : FiniteProjectorBundle.{u,v} B := trivial (ULift.{v} ℂ)
 
@@ -149,7 +153,7 @@ def tensorZeroRightIso (P : FiniteProjectorBundle.{u,v} B) :
     apply tensorModel_ext
     intro x y
     have hy : y = 0 := @Subsingleton.elim (ULift.{v} (Fin 0 → ℂ)) inferInstance _ _
-    simp only [tensorOperator_tmul, hy, map_zero, TensorProduct.tmul_zero, ContinuousLinearMap.zero_apply]
+    simp only [tensorOperator_tmul, hy, map_zero, TensorProduct.tmul_zero, zero_apply] <;> rfl
   right_inv _ := by
     apply ContinuousLinearMap.ext
     intro x

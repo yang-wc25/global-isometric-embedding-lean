@@ -148,7 +148,7 @@ theorem immersedProjectiveStratum_countable_conic_equations {a : ℕ} (l : Stron
   classical
   choose c V' U eqn hdim ho hcenter hsub hU heq hsur him using fun z : V =>
     immersed_branch_local_equations V hV γ hγ z.property (hi _ z.property)
-  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable V' ho
+  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V' ho
   have hott : Function.Surjective l := fun t => ⟨t • v,by rw [map_smul,hv,smul_eq_mul,mul_one]⟩
   have hdimX := l.toLinearMap.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hott,finrank_top,Module.finrank_self] at hdimX

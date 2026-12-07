@@ -120,7 +120,7 @@ theorem normalizedPlaneZero_countable_images (hU : IsOpen U) (hρ : ContDiffOn �
   classical
   choose V A g ho hcenter hop hsm hdim him using
     local_normalizedPlaneZero_image T l U ρ hU hρ hray htrans
-  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable V ho
+  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V ho
   refine ⟨S,fun i => A i.val,fun i => g i.val,hS,fun i => ⟨hop _,hsm _,hdim _⟩,?_⟩
   ext x
   constructor

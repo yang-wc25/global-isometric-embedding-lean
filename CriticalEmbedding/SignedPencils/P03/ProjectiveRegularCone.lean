@@ -97,7 +97,11 @@ theorem projectiveRegularConeDomain_ray (O : Set l.ker) (c : ℝ) (hc : c ≠ 0)
   change (l (c • x) ≠ 0 ∧ projectiveAffineCoordinates l v hv (c • x) ∈ O) ↔
     (l x ≠ 0 ∧ projectiveAffineCoordinates l v hv x ∈ O)
   rw [map_smul,smul_eq_mul,projectiveAffineCoordinates_ray l v hv c hc x]
-  simp only [mul_ne_zero_iff,hc,true_and]
+  constructor
+  · rintro ⟨hne,ho⟩
+    exact ⟨(mul_ne_zero_iff.mp hne).2,ho⟩
+  · rintro ⟨hne,ho⟩
+    exact ⟨mul_ne_zero hc hne,ho⟩
 
 theorem projectiveRegularConeEquation_ray (f : l.ker → Z) (c : ℝ) (hc : c ≠ 0) (x : X) :
     projectiveRegularConeEquation l v hv f (c • x) = projectiveRegularConeEquation l v hv f x := by

@@ -121,10 +121,13 @@ private theorem exteriorDirectSumCoordinates_natural (q : ℕ) (S : E →L[ℂ] 
     (exteriorDirectSumCoordinates_apply E F q v)
   rw [hp, exteriorDirectSumCoordinates_apply, hcoord, exteriorOperator_apply]
   apply congrArg (exteriorCoordinatesEquiv q (E × F))
-  change (∑ i, exteriorBidegreeInclude E F q i (a i)) =
-    exteriorPower.map q (S.toLinearMap.prodMap T.toLinearMap)
-      (∑ i, exteriorBidegreeInclude E F q i (v i))
-  rw [map_sum]
+  have hst : (S.prodMap T).toLinearMap = S.toLinearMap.prodMap T.toLinearMap := by
+    apply LinearMap.ext
+    intro x
+    exact Prod.ext rfl rfl
+  rw [hst]
+  simp only [exteriorBidegreeSum,LinearMap.lsum_apply,LinearMap.sum_apply,
+    LinearMap.comp_apply,LinearMap.proj_apply,map_sum]
   exact Finset.sum_congr rfl fun i _ =>
     exteriorBidegreeInclude_natural E F q i S.toLinearMap T.toLinearMap (v i)
 

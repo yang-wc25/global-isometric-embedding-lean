@@ -175,7 +175,7 @@ private theorem countable_regular_jet_branches {n : ℕ} {U : Set (RealChartSpac
   let R := {x : RealChartSpace n | x ∈ U ∧ q x = 0 ∧ Function.Surjective (fderiv ℝ q x)}
   choose V B hopen hcenter hsub hdim him using fun x : R =>
     analytic_hypersurface_branch hU hq x.property.1 x.property.2.1 x.property.2.2
-  obtain ⟨S,hS,hu⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable V hopen
+  obtain ⟨S,hS,hu⟩ := TopologicalSpace.isOpen_iUnion_countable V hopen
   refine ⟨S,hS.to_subtype,fun i => B i.val,fun i => ⟨hdim i.val,?_⟩,?_⟩
   · rw [him i.val]
     exact fun y hy => hsub i.val hy.1

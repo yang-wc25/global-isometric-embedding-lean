@@ -52,7 +52,7 @@ theorem normalized_pencil_kernel_stratum_branches {n : ℕ}
   let R := {x : RealChartSpace n | x j = 1 ∧ finrank ℝ (A x).ker = k}
   let U := fun x : R => pencilSchurDomain A x.val
   have hU (x : R) : IsOpen (U x) := pencilSchurDomain_isOpen A x.val
-  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable U hU
+  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable U hU
   letI : Countable S := hS.to_subtype
   let B := fun i : S => A i.val.val
   let F := fun i : S => ℝ × ((B i).ker →L[ℝ] (B i).rangeᗮ)

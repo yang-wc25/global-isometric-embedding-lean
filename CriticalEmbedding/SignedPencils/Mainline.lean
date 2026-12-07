@@ -20,6 +20,7 @@ import CriticalEmbedding.SignedPencils.P03.ImmersedProjectiveStrata
 import CriticalEmbedding.SignedPencils.P03.RealProjectiveEquations
 import CriticalEmbedding.SignedPencils.P03.AnalyticSingularCharts
 import CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification
+import CriticalEmbedding.SignedPencils.P03.SchurFailureStratification
 import CriticalEmbedding.SignedPencils.P03.ProjectedPolynomialDimension
 import CriticalEmbedding.SignedPencils.P03.DirectionReadingStrata
 import CriticalEmbedding.SignedPencils.P03.DirectionTupleElection
@@ -34,6 +35,7 @@ import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
 import CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages
 import CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension
 import CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes
+import CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery
 import CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts
 import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames

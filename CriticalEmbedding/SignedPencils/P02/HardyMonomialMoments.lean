@@ -26,6 +26,7 @@ private theorem pairCoordinate_inverse {m : ℕ} {i j : Fin m} (hij : i ≠ j)
     pairCoordinate i j (-t) (pairCoordinate i j t x) k = x k := by
   have hc : (Real.cos t : ℂ)^2 + (Real.sin t : ℂ)^2 = 1 := by
     exact_mod_cast Real.cos_sq_add_sin_sq t
+  rw [Complex.ofReal_cos,Complex.ofReal_sin] at hc
   by_cases hki : k = i
   · subst k
     simp [pairCoordinate,hij,Ne.symm hij]
@@ -55,12 +56,12 @@ private def pairRotation {m : ℕ} {i j : Fin m} (hij : i ≠ j) (t : ℝ) :
     apply (WithLp.ext_iff 2).mpr
     funext k
     by_cases hi : k = i <;> by_cases hj : k = j <;>
-      simp [pairCoordinate,hi,hj, mul_add] <;> ring
+      simp [pairCoordinate,hi,hj,hij,Ne.symm hij,mul_add] <;> ring
   map_smul' r x := by
     apply (WithLp.ext_iff 2).mpr
     funext k
     by_cases hi : k = i <;> by_cases hj : k = j <;>
-      simp [pairCoordinate,hi,hj,Complex.real_smul] <;> ring
+      simp [pairCoordinate,hi,hj,hij,Ne.symm hij,Complex.real_smul] <;> ring
   norm_map' x := by
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
@@ -72,7 +73,7 @@ private def pairRotation {m : ℕ} {i j : Fin m} (hij : i ≠ j) (t : ℝ) :
         add_assoc]
     rw [hdecomp, hdecomp (fun k => ‖x k‖^2)]
     apply congrArg₂ (· + ·)
-    · simpa only [pairCoordinate,if_pos rfl,if_neg (Ne.symm hij)] using pair_norm_sq t (x i) (x j)
+    · simpa only [pairCoordinate,if_pos rfl,if_neg (Ne.symm hij),if_true] using pair_norm_sq t (x i) (x j)
     · apply Finset.sum_congr rfl
       intro k hk
       obtain ⟨hkj, hki, _⟩ := (by simpa [s,Finset.mem_erase] using hk :
@@ -121,11 +122,16 @@ private theorem rotatedPolynomial_apply {m : ℕ} (a : Fin m → ℕ) {i j : Fin
   change _ = sphereMonomial (outsideIndex a i j) (sphereRotation (pairRotation hij v) x) *
     (pairCoordinate i j v x.val i)^s * (pairCoordinate i j v x.val j)^t
   rw [outside_rotate]
-  simp [rotatedPolynomial,pairCoordinate,hij,Ne.symm hij,Complex.real_smul,hardySphereCoordinate]
+  simp [rotatedPolynomial,pairCoordinate,hij,Ne.symm hij,Complex.real_smul,hardySphereCoordinate] <;> rfl
+
+private theorem real_zero_smul_sphere {m : ℕ} (f : C(HardySphere m,ℂ)) : (0 : ℝ) • f = 0 := by
+  ext x
+  change (0 : ℝ) • f x = (0 : ℂ)
+  exact zero_smul ℝ (f x)
 
 private theorem rotatedPolynomial_zero {m : ℕ} (a : Fin m → ℕ) (i j : Fin m) (s t : ℕ) :
     rotatedPolynomial a i j s t 0 = sphereMonomial (pairIndex a i j s t) := by
-  simp [rotatedPolynomial,pairIndex_polynomial]
+  simp [rotatedPolynomial,pairIndex_polynomial,real_zero_smul_sphere]
 
 private theorem rotatedPolynomial_deriv {m : ℕ} (a : Fin m → ℕ) (i j : Fin m) (s t : ℕ) :
     HasDerivAt (rotatedPolynomial a i j s t)
@@ -135,11 +141,11 @@ private theorem rotatedPolynomial_deriv {m : ℕ} (a : Fin m → ℕ) (i j : Fin
   let Y := hardySphereCoordinate m j
   let G := sphereMonomial (outsideIndex a i j)
   have hx : HasDerivAt (fun v : ℝ => Real.cos v • X + Real.sin v • Y) Y 0 := by
-    simpa using ((Real.hasDerivAt_cos 0).smul_const X).add ((Real.hasDerivAt_sin 0).smul_const Y)
+    simpa [real_zero_smul_sphere] using ((Real.hasDerivAt_cos 0).smul_const X).add ((Real.hasDerivAt_sin 0).smul_const Y)
   have hy : HasDerivAt (fun v : ℝ => Real.cos v • Y - Real.sin v • X) (-X) 0 := by
-    simpa using ((Real.hasDerivAt_cos 0).smul_const Y).sub ((Real.hasDerivAt_sin 0).smul_const X)
+    simpa [real_zero_smul_sphere] using ((Real.hasDerivAt_cos 0).smul_const Y).sub ((Real.hasDerivAt_sin 0).smul_const X)
   apply (((hasDerivAt_const (0:ℝ) G).mul (hx.pow s)).mul (hy.pow t)).congr_deriv
-  simp [G,X,Y,pairIndex_polynomial,nsmul_eq_mul,pow_succ] <;> ring
+  simp [G,X,Y,pairIndex_polynomial,nsmul_eq_mul,pow_succ,real_zero_smul_sphere] <;> ring
 
 private theorem inner_toLp_pair {m : ℕ} (f g : C(HardySphere m,ℂ)) :
     inner ℂ (ContinuousMap.toLp 2 (hardySurfaceMeasure m) ℂ f)
@@ -165,6 +171,7 @@ private theorem rotated_pair_inner_zero {m : ℕ} (a : Fin m → ℕ) {i j : Fin
     exact hsp (by simpa only [pairIndex_at_first a hij] using congrFun h i)
   let f := sphereMonomial (pairIndex a i j s t)
   let g := sphereMonomial (pairIndex a i j p q)
+  dsimp only
   rw [inner_toLp_pair]
   calc
     _ = ∫ x, inner ℂ (f (sphereRotation (pairRotation hij v) x))
@@ -210,6 +217,8 @@ private theorem pairMoment_exchange {m : ℕ} (a : Fin m → ℕ) {i j : Fin m} 
     linear_combination he
   have hr : ((s+1 : ℕ) : ℝ) * ‖M s (t+1)‖^2 =
       ((t+1 : ℕ) : ℝ) * ‖M (s+1) t‖^2 := by exact_mod_cast hc
+  have hnorm (p q : ℕ) : ‖M p q‖ ^ 2 = sphereMonomialMoment (pairIndex a i j p q) := rfl
+  rw [hnorm,hnorm] at hr
   simpa only [Nat.cast_add,Nat.cast_one] using hr
 
 private theorem pairIndex_succ_first {m : ℕ} (a : Fin m → ℕ) {i j : Fin m} (hij : i ≠ j) :

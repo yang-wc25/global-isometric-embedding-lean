@@ -93,6 +93,7 @@ abbrev GraphCoordinate (D W : Submodule ℝ A) := Fin (finrank ℝ (D →L[ℝ] 
 def graphCoordinateBasis (D W : Submodule ℝ A) : Basis (GraphCoordinate D W) ℝ (D →L[ℝ] W) :=
   Module.finBasis ℝ _
 
+set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
 /-- Complex polynomial nonvanishing is achieved at real graph parameters
 inside any given definite real chart. -/
@@ -103,10 +104,18 @@ theorem exists_complex_polynomial_election_on_definite_chart
     ∃ L : D →L[ℝ] W, (∀ x ∈ testPlaneGraph D W L, x ≠ 0 → 0 < s*Q x) ∧
       ∀ j ∈ F, MvPolynomial.eval (fun i => ((graphCoordinateBasis D W).repr L i : ℂ)) (p j) ≠ 0 := by
   let U : Set (D →L[ℝ] W) := {L | ∀ x ∈ testPlaneGraph D W L, x ≠ 0 → 0 < s*Q x}
-  have hU : U.Nonempty := ⟨0,by simpa [U,testPlaneGraph_zero] using hD⟩
-  exact exists_simultaneous_nonzero_on_real_open F (graphCoordinateBasis D W) Complex.ofRealHom
-    Complex.ofReal_injective U (isOpen_definite_graphs Q s D W h) hU p hp
+  have hU : U.Nonempty := by
+    refine ⟨0,?_⟩
+    change ∀ x ∈ testPlaneGraph D W 0, x ≠ 0 → 0 < s*Q x
+    rw [testPlaneGraph_zero]
+    exact hD
+  have hO : IsOpen U := isOpen_definite_graphs Q s D W h
+  obtain ⟨L,hL,hpL⟩ := exists_simultaneous_nonzero_on_real_open
+    (E := D →L[ℝ] W) (ι := GraphCoordinate D W) (K := ℂ)
+    F (graphCoordinateBasis D W) Complex.ofRealHom Complex.ofReal_injective U hO hU p hp
+  exact ⟨L,hL,hpL⟩
 
+set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
 theorem exists_real_polynomial_election_on_definite_chart
     (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submodule ℝ A) (h : IsCompl D W)
@@ -115,9 +124,16 @@ theorem exists_real_polynomial_election_on_definite_chart
     ∃ L : D →L[ℝ] W, (∀ x ∈ testPlaneGraph D W L, x ≠ 0 → 0 < s*Q x) ∧
       ∀ j ∈ F, MvPolynomial.eval ((graphCoordinateBasis D W).repr L) (p j) ≠ 0 := by
   let U : Set (D →L[ℝ] W) := {L | ∀ x ∈ testPlaneGraph D W L, x ≠ 0 → 0 < s*Q x}
-  have hU : U.Nonempty := ⟨0,by simpa [U,testPlaneGraph_zero] using hD⟩
-  exact exists_simultaneous_nonzero_on_real_open F (graphCoordinateBasis D W) (RingHom.id ℝ)
-    Function.injective_id U (isOpen_definite_graphs Q s D W h) hU p hp
+  have hU : U.Nonempty := by
+    refine ⟨0,?_⟩
+    change ∀ x ∈ testPlaneGraph D W 0, x ≠ 0 → 0 < s*Q x
+    rw [testPlaneGraph_zero]
+    exact hD
+  have hO : IsOpen U := isOpen_definite_graphs Q s D W h
+  obtain ⟨L,hL,hpL⟩ := exists_simultaneous_nonzero_on_real_open
+    (E := D →L[ℝ] W) (ι := GraphCoordinate D W) (K := ℝ)
+    F (graphCoordinateBasis D W) (RingHom.id ℝ) Function.injective_id U hO hU p hp
+  exact ⟨L,hL,hpL⟩
 
 variable {I J : Type*} (D W : Submodule ℝ A) (B : A →ₗ[ℝ] Matrix I J ℝ) (u : D)
 

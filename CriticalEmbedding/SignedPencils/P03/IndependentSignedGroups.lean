@@ -97,6 +97,34 @@ theorem basis_independent_mod_disjoint {Y : Type*} [AddCommGroup Y] [Module ℝ 
     exact Submodule.disjoint_def.mp hd (x : Y) hxH x.property
   exact b.linearIndependent.map' F hker
 
+/-- Independent tuples can be enlarged using only independence in each
+of the two quotients by the preceding spans. -/
+private theorem elect_group_tuples {M Y Z : Type*} [AddCommGroup Y] [Module ℝ Y]
+    [AddCommGroup Z] [Module ℝ Z] {r G : ℕ} (f : M → Fin r → Y) (q : M → Fin 2 → Z)
+    (chooseNext : ∀ g < G, ∀ (H : Submodule ℝ Y) (S : Submodule ℝ Z),
+      finrank ℝ H ≤ r*g → finrank ℝ S ≤ 2*g →
+      ∃ v : M, LinearIndependent ℝ (fun i => H.mkQ (f v i)) ∧
+        LinearIndependent ℝ (fun i => S.mkQ (q v i))) :
+    ∀ g ≤ G, ∃ v : Fin g → M,
+      LinearIndependent ℝ (fun z : Fin g × Fin r => f (v z.1) z.2) ∧
+      LinearIndependent ℝ (fun z : Fin g × Fin 2 => q (v z.1) z.2) := by
+  classical
+  intro g
+  induction g with
+  | zero =>
+    intro _
+    exact ⟨Fin.elim0,linearIndependent_empty_type ..,linearIndependent_empty_type ..⟩
+  | succ g ih =>
+    intro hg
+    obtain ⟨old,hl,hw⟩ := ih (Nat.le_of_succ_le hg)
+    let H := span ℝ (Set.range (fun z : Fin g × Fin r => f (old z.1) z.2))
+    let S := span ℝ (Set.range (fun z : Fin g × Fin 2 => q (old z.1) z.2))
+    have hH : finrank ℝ H = r*g := by simpa [H,Nat.mul_comm] using finrank_span_eq_card hl
+    have hS : finrank ℝ S = 2*g := by simpa [S,Nat.mul_comm] using finrank_span_eq_card hw
+    obtain ⟨v,hv,hs⟩ := chooseNext g hg H S hH.le hS.le
+    exact ⟨Fin.cons (α := fun _ : Fin (g+1) => M) v old,
+      prepend_group f v old hl hv,prepend_group q v old hw hs⟩
+
 /-- The two span dimensions at stage `g` equal the cardinalities of the
 already independent families, so the next election is available. -/
 theorem exists_independent_signed_groups
@@ -106,32 +134,15 @@ theorem exists_independent_signed_groups
     ∃ v : Fin G → SignedGroupMark W C τ s sheet β mask r,
       LinearIndependent ℝ (fun z : Fin G × Fin r => (v z.1).leftVector z.2) ∧
       LinearIndependent ℝ (fun z : Fin G × Fin 2 => (v z.1).reading hC z.2) := by
-  classical
-  have elect : ∀ g : ℕ, g ≤ G →
-      ∃ v : Fin g → SignedGroupMark W C τ s sheet β mask r,
-        LinearIndependent ℝ (fun z : Fin g × Fin r => (v z.1).leftVector z.2) ∧
-        LinearIndependent ℝ (fun z : Fin g × Fin 2 => (v z.1).reading hC z.2) := by
-    intro g
-    induction g with
-    | zero =>
-      intro _
-      exact ⟨Fin.elim0,linearIndependent_empty_type ..,linearIndependent_empty_type ..⟩
-    | succ g ih =>
-      intro hg
-      obtain ⟨old,hl,hw⟩ := ih (Nat.le_of_succ_le hg)
-      let H := span ℝ (Set.range (fun z : Fin g × Fin r => (old z.1).leftVector z.2))
-      let S := span ℝ (Set.range (fun z : Fin g × Fin 2 => (old z.1).reading hC z.2))
-      have hH : finrank ℝ H = r*g := by
-        simpa [H,Nat.mul_comm] using finrank_span_eq_card hl
-      have hS : finrank ℝ S = 2*g := by
-        simpa [S,Nat.mul_comm] using finrank_span_eq_card hw
-      obtain ⟨v,hdis,hquot⟩ := step g hg H S hH.le hS.le
-      exact ⟨Fin.cons v old,
-        prepend_group (fun m : SignedGroupMark W C τ s sheet β mask r => m.leftVector)
-          v old hl (basis_independent_mod_disjoint v.leftBasis hdis),
-        prepend_group (fun m : SignedGroupMark W C τ s sheet β mask r => m.reading hC)
-          v old hw hquot⟩
-  exact elect G le_rfl
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  let M := SignedGroupMark W C τ s sheet β mask r
+  let f : M → Fin r → C.ker := fun v => v.leftVector
+  let q : M → Fin 2 → Module.Dual ℝ E := fun v => v.reading hC
+  refine elect_group_tuples (G := G) f q ?_ G le_rfl
+  intro g hg H S hH hS
+  obtain ⟨v,hdis,hquot⟩ := step g hg H S hH hS
+  refine ⟨v,?_,hquot⟩
+  exact basis_independent_mod_disjoint (Y := C.ker) (H := H) v.leftBasis hdis
 
 section Physical
 

@@ -19,6 +19,7 @@ namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Module Filter Topology MeasureTheory GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01
+open scoped ContDiff
 
 private theorem scalar_operator_inverse {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (F : H →L[ℝ] H) (hF : F.IsInvertible) (t : ℝ) (ht : t ≠ 0) :
@@ -112,8 +113,11 @@ theorem pencilSchurEquation_smul (A : X →L[ℝ] (V →L[ℝ] W)) (b : X)
   exact rankQSchur_smul (A b) (A x) hx t ht
 
 theorem pencilSchurEquation_fderiv_self (A : X →L[ℝ] (V →L[ℝ] W)) (b : X) :
-    fderiv ℝ (pencilSchurEquation A b) b = (rankQNormalBlock (A b)).comp A :=
-  ((rankQSchur_hasFDerivAt_self (A b)).comp b A.hasFDerivAt).fderiv
+    fderiv ℝ (pencilSchurEquation A b) b = (rankQNormalBlock (A b)).comp A := by
+  have h : HasFDerivAt (fun x : X => rankQSchur (A b) (A x))
+      ((rankQNormalBlock (A b)).comp A) b :=
+    (rankQSchur_hasFDerivAt_self (A b)).comp b A.hasFDerivAt
+  exact h.fderiv
 
 def RegularPencilPoint (A : X →L[ℝ] (V →L[ℝ] W)) (q : ℕ) :=
   {b : X // finrank ℝ (A b).ker = q ∧ Function.Surjective ((rankQNormalBlock (A b)).comp A)}
@@ -135,7 +139,7 @@ theorem exists_countable_regular_pencil_charts (A : X →L[ℝ] (V →L[ℝ] W))
       (pencilSchurEquation_smooth A b.val)
   have hc (q : ℕ) : ∃ S : Set (RegularPencilPoint A q), S.Countable ∧
       ⋃ b ∈ S, O q b = ⋃ b, O q b :=
-    TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable (O q) (hopen q)
+    TopologicalSpace.isOpen_iUnion_countable (O q) (hopen q)
   choose S hS hcover using hc
   refine ⟨S,hS,?_⟩
   intro x hx

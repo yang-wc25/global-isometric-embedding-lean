@@ -222,7 +222,7 @@ theorem schur_failure_real_countable_charts
   let Z := {Λ : Matrix (Fin r) (Fin r) ℝ // Λ ≠ 0}
   choose O m U f hO hcenter hU hsm hdim hcover using fun Λ : Z =>
     exists_real_schur_witness_neighborhood W P H D Q R b d hrank Λ.val Λ.property
-  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable O hO
+  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable O hO
   refine ⟨T,fun i => m i.val,fun i => U i.val,fun i => f i.val,hT,
     fun i => ⟨hU i.val,hsm i.val,hdim i.val⟩,?_⟩
   intro z hz

@@ -12,7 +12,7 @@ so the two rows used by the phase may be chosen before opening.
 
 noncomputable section
 open Module Filter Set Topology GlobalEmbedding.Upgrade
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P03
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.Phase1
 open scoped InnerProductSpace ContDiff
 
 namespace CriticalEmbedding.SignedPencils.P04
@@ -118,6 +118,7 @@ theorem exists_schur_block_with_planes (B : V →L[ℝ] H)
       obtain ⟨k,hk⟩ := K.mkQ_surjective q
       exact ⟨k,by change (e (K.mkQ k) : B.rangeᗮ) = y; rw [hk,hq']⟩
 
+open scoped Matrix.Norms.Frobenius in
 /-- In the actual allowed pencil, any named right/left pair of equally
 dimensional planes occurs along a smooth opening. The lifted vectors
 annihilate the full opened operator on their respective sides, and the
@@ -139,19 +140,27 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
   have hA : (rankQBlockA B B).IsInvertible := by
     rw [rankQBlockA_self]
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
-  obtain ⟨ψ,hbase,hψ⟩ := exists_smooth_schur_family_lift S ((rankQNormalBlock B).comp D)
-    (by simp [S]) ((analyticAt_rankQSchur B B hA).comp_of_eq (analyticAt_const.add (D.analyticAt 0)) (by simp))
-    (rankQSchur_hasFDerivAt_add_packet B D) honto ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight Z)
-    ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight Z).contDiff
-    (fun _ => zero_smul ℝ Z)
-  let param (s : ℝ) := (s,(0:ℝ))
-  let γ := ψ ∘ param
-  have hp : ContDiff ℝ ∞ param := contDiff_id.prodMk contDiff_const
+  let k := finrank ℝ B.ker
+  let b := finBasis ℝ B.ker
+  let c := finBasisOfFinrankEq ℝ B.rangeᗮ heq.symm
+  let e := schurOperatorCoordinates B b c
+  let T := e.toContinuousLinearMap.comp ((rankQNormalBlock B).comp D)
+  let coord := fun x : P => e (S x)
+  obtain ⟨h0,ha,hd'⟩ := actual_pencil_schur_data B b c D
+  obtain ⟨_,φ,ε,hε,_,hφ₀,_,hφan,hright,_⟩ :=
+    exists_analytic_submersion_chart coord T h0 ha hd' (e.surjective.comp honto)
+  let line : ℝ →L[ℝ] Matrix (Fin k) (Fin k) ℝ := (ContinuousLinearMap.id ℝ ℝ).smulRight (e Z)
+  let z : ℝ →L[ℝ] Matrix (Fin k) (Fin k) ℝ × (Fin (finrank ℝ T.ker) → ℝ) := line.prod 0
+  let γ := φ ∘ z
+  have hγ₀ : γ 0 = 0 := by simp [γ,hφ₀]
+  have hball : ∀ᶠ s in 𝓝 (0:ℝ), z s ∈ Metric.ball 0 ε :=
+    z.continuous.continuousAt.eventually (by rw [map_zero]; exact Metric.ball_mem_nhds 0 hε)
   have hnear : ∀ᶠ s in 𝓝 (0:ℝ), ContDiffAt ℝ ∞ γ s ∧ S (γ s) = s • Z := by
-    have ht : Tendsto param (𝓝 0) (𝓝 ((0,0):ℝ × ℝ)) := hp.continuous.continuousAt
-    filter_upwards [ht.eventually (hψ 0)] with s hs
-    exact ⟨hs.1.comp s hp.contDiffAt,hs.2⟩
-  have hγ₀ : γ 0 = 0 := hbase 0
+    filter_upwards [hball] with s hs
+    refine ⟨((hφan (z s) hs).comp (z.analyticAt s)).contDiffAt,?_⟩
+    apply e.injective
+    rw [map_smul]
+    exact congrArg Prod.fst (hright (z s) hs)
   have hγ := hnear.self_of_nhds.1
   let C := fun s => B + D (γ s)
   have hc₀ : C 0 = B := by simp [C,hγ₀]

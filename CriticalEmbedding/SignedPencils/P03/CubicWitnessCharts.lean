@@ -2,6 +2,7 @@ import CriticalEmbedding.SignedPencils.P03.CubicWitnessCodimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Bases
+import GlobalEmbedding.Paper.RegularLevelLocalGraph
 
 /-!
 # Projective witness charts for the frozen cubic incidence
@@ -153,6 +154,295 @@ theorem exists_affine_row_pivot_chart
     exact sub_add_cancel v _
 
 end RowPivots
+
+section LocalRowPivots
+
+variable {𝕂 : Type*} [RCLike 𝕂] {A E F : Type*}
+    [NormedAddCommGroup A] [NormedSpace 𝕂 A] [FiniteDimensional 𝕂 A]
+    [NormedAddCommGroup E] [NormedSpace 𝕂 E] [FiniteDimensional 𝕂 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕂 F] [FiniteDimensional 𝕂 F]
+
+/-- A row pivot on its actual open domain. Moving kernel frames are only
+smooth on their pivot neighborhoods, so no extension outside that domain
+is assumed. The lifted solution keeps the original base coordinate. -/
+theorem exists_affine_row_pivot_chart_on
+    (O : Set A) (hO : IsOpen O) (D : A → E →L[𝕂] F)
+    (hD : ContDiffOn 𝕂 ∞ D O) (c : A → F) (hc : ContDiffOn 𝕂 ∞ c O)
+    (a₀ : A) (ha₀ : a₀ ∈ O) (hr : Function.Surjective (D a₀)) :
+    ∃ (U : Set A) (lift : A × (D a₀).ker → E),
+      IsOpen U ∧ a₀ ∈ U ∧ U ⊆ O ∧ ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) ∧
+      (∀ a ∈ U, ∀ k, D a (lift (a,k)) + c a = 0) ∧
+      (∀ a ∈ U, ∀ v, D a v + c a = 0 → ∃ k, lift (a,k) = v) ∧
+      finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
+  obtain ⟨S,hS⟩ := (D a₀).exists_rightInverse_of_surjective hr
+  let T := fun a => (D a).comp S
+  have hT : ContDiffOn 𝕂 ∞ T O := hD.clm_comp contDiffOn_const
+  let U := O ∩ {a | (T a).IsInvertible}
+  have hU : IsOpen U := hT.continuousOn.isOpen_inter_preimage hO
+    ContinuousLinearMap.isOpen_setOfPred_isInvertible
+  have h₀ : a₀ ∈ U := by
+    refine ⟨ha₀,?_⟩
+    change ((D a₀).comp S).IsInvertible
+    rw [hS]
+    exact ⟨ContinuousLinearEquiv.refl 𝕂 _,rfl⟩
+  let kproj (v : E) : (D a₀).ker := ⟨v-S (D a₀ v),by
+    change D a₀ (v-S (D a₀ v)) = 0
+    rw [map_sub,show D a₀ (S (D a₀ v)) = D a₀ v from DFunLike.congr_fun hS _,sub_self]⟩
+  let lift (z : A × (D a₀).ker) :=
+    (z.2 : E) + S ((T z.1).inverse (-c z.1-D z.1 z.2))
+  have hlift : ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) := by
+    intro z hz
+    have hDz : ContDiffAt 𝕂 ∞ (fun w : A × (D a₀).ker => D w.1) z :=
+      (hD.contDiffAt (hO.mem_nhds hz.1.1)).comp z contDiffAt_fst
+    have hcz : ContDiffAt 𝕂 ∞ (fun w : A × (D a₀).ker => c w.1) z :=
+      (hc.contDiffAt (hO.mem_nhds hz.1.1)).comp z contDiffAt_fst
+    have hTz : ContDiffAt 𝕂 ∞ (fun w : A × (D a₀).ker => T w.1) z :=
+      (hT.contDiffAt (hO.mem_nhds hz.1.1)).comp z contDiffAt_fst
+    have hk : ContDiff 𝕂 ∞ (fun w : A × (D a₀).ker => (w.2 : E)) :=
+      (D a₀).ker.subtypeL.contDiff.comp contDiff_snd
+    have hinv := hz.1.2.contDiffAt_map_inverse.comp z hTz
+    exact (hk.contDiffAt.add (S.contDiff.contDiffAt.comp z
+      (hinv.clm_apply (hcz.neg.sub (hDz.clm_apply hk.contDiffAt))))).contDiffWithinAt
+  have hdim : finrank 𝕂 (D a₀).ker + finrank 𝕂 F = finrank 𝕂 E := by
+    have h := (D a₀).toLinearMap.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr hr,finrank_top] at h
+    omega
+  refine ⟨U,lift,hU,h₀,fun _ h => h.1,hlift,?_,?_,hdim⟩
+  · intro a ha k
+    have hu : (T a).IsInvertible := ha.2
+    have hsur : Function.Surjective (T a) := by
+      obtain ⟨e,he⟩ := hu
+      simpa only [← he] using e.surjective
+    have hinv (y : F) : T a ((T a).inverse y) = y := by
+      obtain ⟨v,rfl⟩ := hsur y
+      rw [hu.inverse_apply_self]
+    change D a ((k : E)+S ((T a).inverse (-c a-D a k)))+c a = 0
+    rw [map_add,show D a (S ((T a).inverse (-c a-D a k))) = -c a-D a k from hinv _]
+    abel
+  · intro a ha v hv
+    let k := kproj v
+    have hm : D a v = -c a := eq_neg_of_add_eq_zero_left hv
+    have hsub : -c a-D a (k : E) = T a (D a₀ v) := by
+      change -c a-D a (v-S (D a₀ v)) = D a (S (D a₀ v))
+      rw [map_sub,← hm]
+      abel
+    refine ⟨k,?_⟩
+    change (k : E)+S ((T a).inverse (-c a-D a k)) = v
+    rw [hsub,ha.2.inverse_apply_self]
+    exact sub_add_cancel v _
+
+/-- The actual derivative image supplies the independent equations.
+Ranks may increase away from the center: every original solution is
+still covered by the chart for its projected equations. -/
+theorem exists_smooth_row_rank_chart_on
+    (O : Set A) (hO : IsOpen O) (D : A → E →L[𝕂] F)
+    (hD : ContDiffOn 𝕂 ∞ D O) (c : A → F) (hc : ContDiffOn 𝕂 ∞ c O)
+    (a₀ : A) (ha₀ : a₀ ∈ O) :
+    ∃ (U : Set A) (k : ℕ) (lift : A × (Fin k → 𝕂) → E),
+      IsOpen U ∧ a₀ ∈ U ∧ U ⊆ O ∧ ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) ∧
+      k + finrank 𝕂 (D a₀).range = finrank 𝕂 E ∧
+      ∀ a ∈ U, ∀ v, D a v+c a = 0 → ∃ t, lift (a,t) = v := by
+  classical
+  let R := (D a₀).range
+  obtain ⟨N,hN⟩ := R.exists_isCompl
+  let π : F →L[𝕂] R := (R.projectionOnto N hN).toContinuousLinearMap
+  let D' : A → E →L[𝕂] R := fun a => π.comp (D a)
+  let c' : A → R := fun a => π (c a)
+  have hD' : ContDiffOn 𝕂 ∞ D' O := contDiffOn_const.clm_comp hD
+  have hc' : ContDiffOn 𝕂 ∞ c' O := π.contDiff.comp_contDiffOn hc
+  have hr : Function.Surjective (D' a₀) := by
+    intro y
+    obtain ⟨v,hv⟩ := y.property
+    refine ⟨v,?_⟩
+    change π (D a₀ v) = y
+    rw [hv]
+    exact R.projectionOnto_apply_left hN y
+  obtain ⟨U,ψ,hU,ha,hsub,hψ,_,hcover,hdim⟩ :=
+    exists_affine_row_pivot_chart_on O hO D' hD' c' hc' a₀ ha₀ hr
+  let K := (D' a₀).ker
+  let e := (finBasis 𝕂 K).equivFun.toContinuousLinearEquiv
+  let pair := fun z : A × (Fin (finrank 𝕂 K) → 𝕂) => (z.1,e.symm z.2)
+  have hpair : ContDiff 𝕂 ∞ pair := contDiff_fst.prodMk (e.symm.contDiff.comp contDiff_snd)
+  refine ⟨U,finrank 𝕂 K,ψ ∘ pair,hU,ha,hsub,
+    hψ.comp hpair.contDiffOn (fun _ hz => ⟨hz.1,mem_univ _⟩),hdim,?_⟩
+  intro a ha v hv
+  have hproj : D' a v+c' a = 0 := by
+    change π (D a v)+π (c a) = 0
+    rw [← map_add,hv,map_zero]
+  obtain ⟨t,ht⟩ := hcover a ha v hproj
+  exact ⟨e t,by simpa only [Function.comp_apply,pair,e.symm_apply_apply] using ht⟩
+
+/-- Joint charts for every qualifying moving base point and every row
+solution. The cost is paid by the original row rank at each chosen
+center, while all base variables remain free. -/
+theorem smooth_row_zero_set_countable_charts
+    (O : Set A) (hO : IsOpen O) (D : A → E →L[𝕂] F)
+    (hD : ContDiffOn 𝕂 ∞ D O) (c : A → F) (hc : ContDiffOn 𝕂 ∞ c O)
+    (B : Set A) (hB : B ⊆ O) (d : ℕ)
+    (hrank : ∀ a ∈ B, d ≤ finrank 𝕂 (D a).range) :
+    ∃ (T : Set B) (m : T → ℕ) (U : ∀ i, Set (Fin (m i) → 𝕂))
+      (f : ∀ i, (Fin (m i) → 𝕂) → A × E),
+      T.Countable ∧
+      (∀ i, IsOpen (U i) ∧ ContDiffOn 𝕂 ∞ (f i) (U i) ∧
+        m i+d ≤ finrank 𝕂 A+finrank 𝕂 E) ∧
+      ∀ a ∈ B, ∀ v, D a v+c a = 0 → ∃ i, (a,v) ∈ f i '' U i := by
+  classical
+  choose V k lift hV hcenter hsub hlift hdim hcover using fun a : B =>
+    exists_smooth_row_rank_chart_on O hO D hD c hc a.val (hB a.property)
+  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V hV
+  let Z (i : B) := A × (Fin (k i) → 𝕂)
+  let coord (i : B) := (finBasis 𝕂 (Z i)).equivFun.toContinuousLinearEquiv
+  let U (i : B) := (coord i).symm ⁻¹' (V i ×ˢ univ)
+  let image (i : B) (z : Z i) : A × E := (z.1,lift i z)
+  let f (i : B) := image i ∘ (coord i).symm
+  have hU (i : B) : IsOpen (U i) :=
+    ((hV i).prod isOpen_univ).preimage (coord i).symm.continuous
+  have hf (i : B) : ContDiffOn 𝕂 ∞ (f i) (U i) :=
+    (contDiff_fst.contDiffOn.prodMk (hlift i)).comp (coord i).symm.contDiff.contDiffOn
+      (fun _ hz => hz)
+  have hcost (i : B) : finrank 𝕂 (Z i)+d ≤ finrank 𝕂 A+finrank 𝕂 E := by
+    have h₁ := hrank i.val i.property
+    have h₂ := hdim i
+    have hZ : finrank 𝕂 (Z i) = finrank 𝕂 A+k i := by
+      change finrank 𝕂 (A × (Fin (k i) → 𝕂)) = _
+      simp [Module.finrank_prod,Module.finrank_pi_fintype]
+    omega
+  refine ⟨T,fun i => finrank 𝕂 (Z i.val),fun i => U i.val,fun i => f i.val,hT,
+    fun i => ⟨hU i.val,hf i.val,hcost i.val⟩,?_⟩
+  intro a ha v hv
+  have haV : a ∈ ⋃ i ∈ T,V i := by
+    rw [hunion]
+    exact mem_iUnion.mpr ⟨⟨a,ha⟩,hcenter ⟨a,ha⟩⟩
+  obtain ⟨i,hi⟩ := mem_iUnion.mp haV
+  obtain ⟨hiT,hai⟩ := mem_iUnion.mp hi
+  obtain ⟨t,ht⟩ := hcover i a hai v hv
+  refine ⟨⟨i,hiT⟩,(coord i) (a,t),?_,?_⟩
+  · change (coord i).symm ((coord i) (a,t)) ∈ V i ×ˢ univ
+    rw [ContinuousLinearEquiv.symm_apply_apply]
+    exact ⟨hai,mem_univ _⟩
+  · change image i ((coord i).symm ((coord i) (a,t))) = (a,v)
+    rw [ContinuousLinearEquiv.symm_apply_apply]
+    exact Prod.ext rfl ht
+
+end LocalRowPivots
+
+section RealIncidenceRank
+
+variable {A F : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+/-- Independent equations are selected from the actual differential at
+the given incidence point. Their regular level contains every original
+zero nearby and has the exact complementary dimension. -/
+theorem exists_actual_rank_zero_chart
+    (O : Set A) (hO : IsOpen O) (f : A → F) (hf : ContDiffOn ℝ ∞ f O)
+    (x : A) (hx : x ∈ O) (hz : f x = 0) :
+    ∃ (V : Set A) (m : ℕ) (U : Set (Fin m → ℝ)) (g : (Fin m → ℝ) → A),
+      IsOpen V ∧ x ∈ V ∧ V ⊆ O ∧ IsOpen U ∧ ContDiffOn ℝ ∞ g U ∧
+      m + finrank ℝ (fderiv ℝ f x).range = finrank ℝ A ∧
+      V ∩ f ⁻¹' {0} ⊆ g '' U ∧ g '' U ⊆ O := by
+  classical
+  let L := fderiv ℝ f x
+  let R := L.range
+  obtain ⟨N,hN⟩ := R.exists_isCompl
+  let π : F →L[ℝ] R := (R.projectionOnto N hN).toContinuousLinearMap
+  let q := π ∘ f
+  have hd : HasFDerivAt f L x :=
+    ((hf.contDiffAt (hO.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+  have hdq : fderiv ℝ q x = π.comp L := (π.hasFDerivAt.comp x hd).fderiv
+  have hsur : Function.Surjective (fderiv ℝ q x) := by
+    rw [hdq]
+    intro y
+    obtain ⟨v,hv⟩ := y.property
+    refine ⟨v,?_⟩
+    change π (L v) = y
+    rw [hv]
+    exact R.projectionOnto_apply_left hN y
+  have hq : ContDiffOn ℝ ∞ q O := π.contDiff.comp_contDiffOn hf
+  have hqzero : q x = 0 := by simp [q,hz]
+  obtain ⟨hdim,V,W,φ,hV,hxV,hVO,hW,_,hφ,himage⟩ :=
+    GlobalEmbedding.Paper.regular_level_local_graph hO hq hx hqzero hsur
+  let K := (fderiv ℝ q x).ker
+  let e := (finBasis ℝ K).equivFun.toContinuousLinearEquiv
+  let U := e.symm ⁻¹' W
+  let g := φ ∘ e.symm
+  have hU : IsOpen U := hW.preimage e.symm.continuous
+  have hg : ContDiffOn ℝ ∞ g U := hφ.comp e.symm.contDiff.contDiffOn (fun _ hy => hy)
+  have heq : g '' U = φ '' W := by
+    ext y
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      exact ⟨e.symm z,hz,rfl⟩
+    · rintro ⟨z,hz,rfl⟩
+      refine ⟨e z,?_,?_⟩
+      · change e.symm (e z) ∈ W
+        rwa [e.symm_apply_apply]
+      · exact congrArg φ (e.symm_apply_apply z)
+  refine ⟨V,finrank ℝ K,U,g,hV,hxV,hVO,hU,hg,hdim,?_,?_⟩
+  · intro y hy
+    rw [heq,himage]
+    refine ⟨hy.1,?_⟩
+    change π (f y) = 0
+    rw [hy.2,map_zero]
+  · rw [heq,himage]
+    exact fun _ hy => hVO hy.1
+
+/-- Every point of an arbitrary qualifying subset of the original
+incidence is covered by countably many ordinary smooth images. Only
+the original Jacobian rank is used; the subset need not be measurable,
+closed, a manifold, or of constant rank. -/
+theorem smooth_zero_set_rank_countable_charts
+    (O : Set A) (hO : IsOpen O) (f : A → F) (hf : ContDiffOn ℝ ∞ f O)
+    (B : Set A) (hB : B ⊆ O ∩ f ⁻¹' {0}) (d : ℕ)
+    (hrank : ∀ x ∈ B, d ≤ finrank ℝ (fderiv ℝ f x).range) :
+    ∃ (T : Set B) (m : T → ℕ) (U : ∀ i, Set (Fin (m i) → ℝ))
+      (g : ∀ i, (Fin (m i) → ℝ) → A),
+      T.Countable ∧
+      (∀ i, IsOpen (U i) ∧ ContDiffOn ℝ ∞ (g i) (U i) ∧
+        m i+d ≤ finrank ℝ A ∧ g i '' U i ⊆ O) ∧ B ⊆ ⋃ i, g i '' U i := by
+  classical
+  choose V m U g hV hcenter hVO hU hg hdim hcover hmaps using fun x : B =>
+    exists_actual_rank_zero_chart O hO f hf x.val (hB x.property).1 (hB x.property).2
+  obtain ⟨T,hT,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable V hV
+  refine ⟨T,fun i => m i.val,fun i => U i.val,fun i => g i.val,hT,?_,?_⟩
+  · intro i
+    have h₁ := hdim i.val
+    have h₂ := hrank i.val.val i.val.property
+    exact ⟨hU i.val,hg i.val,by omega,hmaps i.val⟩
+  · intro x hx
+    have hxV : x ∈ ⋃ i ∈ T,V i := by
+      rw [hunion]
+      exact mem_iUnion.mpr ⟨⟨x,hx⟩,hcenter ⟨x,hx⟩⟩
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hxV
+    obtain ⟨hiT,hxi⟩ := mem_iUnion.mp hi
+    exact mem_iUnion.mpr ⟨⟨i,hiT⟩,hcover i ⟨hxi,(hB hx).2⟩⟩
+
+/-- A genuine smooth projection of the original incidence preserves
+the source cost. This is the chart output used before recovering
+direction fibers and before pulling back slow material data. -/
+theorem projected_zero_set_rank_countable_charts
+    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (O : Set A) (hO : IsOpen O) (f : A → F) (hf : ContDiffOn ℝ ∞ f O)
+    (B : Set A) (hB : B ⊆ O ∩ f ⁻¹' {0}) (d : ℕ)
+    (hrank : ∀ x ∈ B, d ≤ finrank ℝ (fderiv ℝ f x).range)
+    (projection : A → Y) (hprojection : ContDiffOn ℝ ∞ projection O) :
+    ∃ (T : Set B) (m : T → ℕ) (U : ∀ i, Set (Fin (m i) → ℝ))
+      (g : ∀ i, (Fin (m i) → ℝ) → Y),
+      T.Countable ∧
+      (∀ i, IsOpen (U i) ∧ ContDiffOn ℝ ∞ (g i) (U i) ∧ m i+d ≤ finrank ℝ A) ∧
+      projection '' B ⊆ ⋃ i, g i '' U i := by
+  obtain ⟨T,m,U,g,hT,hg,hcover⟩ :=
+    smooth_zero_set_rank_countable_charts O hO f hf B hB d hrank
+  refine ⟨T,m,U,fun i => projection ∘ g i,hT,?_,?_⟩
+  · intro i
+    exact ⟨(hg i).1,hprojection.comp (hg i).2.1
+      (fun x hx => (hg i).2.2.2 (mem_image_of_mem _ hx)),(hg i).2.2.1⟩
+  · rintro y ⟨x,hx,rfl⟩
+    obtain ⟨i,z,hz,he⟩ := mem_iUnion.mp (hcover hx)
+    exact mem_iUnion.mpr ⟨i,z,hz,congrArg projection he⟩
+
+end RealIncidenceRank
 
 section SolveIncidence
 
@@ -462,7 +752,7 @@ theorem frozen_cubic_bad_countable_charts {η : Type*}
   choose O m U f ho hcenter hopen hs hdim hcover using fun z : Z =>
     exists_frozen_chart_in_witness_neighborhood W P β mask X₀ u R pick Q hschur p e hgeneral
       hbudget herase z.val z.property
-  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.SecondCountableTopology.isOpen_iUnion_countable O ho
+  obtain ⟨S,hS,hunion⟩ := TopologicalSpace.isOpen_iUnion_countable O ho
   refine ⟨S,fun i => m i.val,fun i => U i.val,fun i => f i.val,hS,
     fun i => ⟨hopen i.val,hs i.val,hdim i.val⟩,?_⟩
   intro v hv
@@ -479,3 +769,8 @@ theorem frozen_cubic_bad_countable_charts {η : Type*}
 end ActualFrozenRows
 
 end CriticalEmbedding.SignedPencils.P03
+
+#print axioms CriticalEmbedding.SignedPencils.P03.exists_affine_row_pivot_chart_on
+#print axioms CriticalEmbedding.SignedPencils.P03.smooth_row_zero_set_countable_charts
+#print axioms CriticalEmbedding.SignedPencils.P03.smooth_zero_set_rank_countable_charts
+#print axioms CriticalEmbedding.SignedPencils.P03.projected_zero_set_rank_countable_charts

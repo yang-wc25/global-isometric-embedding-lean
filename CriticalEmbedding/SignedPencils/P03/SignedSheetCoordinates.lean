@@ -126,6 +126,7 @@ theorem exists_exact_corank_sheet_coordinates
     · intro x hx
       exact ⟨read x, hx.1.2, hback x hx.1 hx.2⟩
 
+set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
 /-- The signed physical sheet obtained from the high node is an actual
 open patch in the allowed real affine plane. Each sufficiently small
@@ -157,8 +158,10 @@ theorem physical_signed_exact_corank_sheet_coordinates
           ∀ p ∈ O, 0 < s * mixedStressPencil j C (ξ + p) (ξ + p) τ ∧
             Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ + p))).comp
               ((mixedStressRieszPencil j C).comp P.subtypeL)) := by
-  obtain ⟨γ, hγ, ha, hnear⟩ := physical_signed_transverse_exact_corank_arc hr j C hC hdim
-    ξ₀ P.subtypeL τ s hsign hhigh hn
+  have harc := physical_signed_transverse_exact_corank_arc
+    (X := X) (S := S) (E := E) (P := P) (k := k) (r := r)
+    hr j C hC hdim ξ₀ P.subtypeL τ s hsign hhigh hn
+  obtain ⟨γ, hγ, ha, hnear⟩ := harc
   have hc : finrank ℝ C.range = finrank ℝ E := by
     rw [show C.range = ⊤ from LinearMap.range_eq_top.mpr hC, finrank_top]
   have hnull : finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ S :=
