@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T19:26:03Z",
+  "commit_sha": "87c07c1baf8cf1be2c95f202ceabaa77b63bc551",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 52,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedCoverCone",
+    "CriticalEmbedding.Coefficients.NativePhysicalSphereSpray",
+    "CriticalEmbedding.Coefficients.OriginalRectangleThom",
+    "CriticalEmbedding.Coefficients.EnergyMarkedChartTransition",
+    "CriticalEmbedding.Coefficients.HigherNormalChainFillings"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.RelativeCoverCone.collapse_homology",
+    "CriticalEmbedding.Coefficients.SignedCoverCone.original_square",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_physical_spray_from_original_comparison",
+    "CriticalEmbedding.Coefficients.OriginalRectangleThom.original_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.energy_marked_change",
+    "CriticalEmbedding.Coefficients.HigherNormalChainFillings.compare_comparisons"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedCoverCone.lean": {
+      "bytes": 5431,
+      "git_blob_sha": "58c998df00df065c164abca0b5e20bee8f502628"
+    },
+    "CriticalEmbedding/Coefficients/NativePhysicalSphereSpray.lean": {
+      "bytes": 20943,
+      "git_blob_sha": "5290e32fee67cc2c6312117802fdfadca7b31478"
+    },
+    "CriticalEmbedding/Coefficients/OriginalRectangleThom.lean": {
+      "bytes": 11190,
+      "git_blob_sha": "f9d2b3876e897164488cc2fc0c3d64985a72d7c9"
+    },
+    "CriticalEmbedding/Coefficients/EnergyMarkedChartTransition.lean": {
+      "bytes": 11937,
+      "git_blob_sha": "c339dcc6d9c4e0d7a5953e3c079cae9086b69146"
+    },
+    "CriticalEmbedding/Coefficients/HigherNormalChainFillings.lean": {
+      "bytes": 6862,
+      "git_blob_sha": "b0f69a8cb8a45db803941fe5e0427b2033990c5d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedCoverCone CriticalEmbedding.Coefficients.NativePhysicalSphereSpray CriticalEmbedding.Coefficients.OriginalRectangleThom CriticalEmbedding.Coefficients.EnergyMarkedChartTransition CriticalEmbedding.Coefficients.HigherNormalChainFillings",
+      "exit_code": 1,
+      "duration_sec": 53.91,
+      "output_bytes": 620766
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 78.78
+}
