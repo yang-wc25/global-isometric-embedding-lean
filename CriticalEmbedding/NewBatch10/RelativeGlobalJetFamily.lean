@@ -12,6 +12,7 @@ import CriticalEmbedding.Incidence.JointJetFamily
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+import CriticalEmbedding.NewBatch10.Atlas.OneDimensional
 
 /-! A relative homotopy with a single finite space of perturbation parameters. -/
 
@@ -1321,5 +1322,137 @@ theorem exists_normal_homotopy_zero_set_manifold_with_regular_time_ends
         (Module.finrank_self ℝ).symm
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
     (f := D.toLinearMap)).mpr hsur, hsur⟩
+
+/-- The two end sections of a regular homotopy between equal-dimensional source and
+target have finite zero sets of the same parity. The homotopy is fixed on both end collars. -/
+theorem finite_even_zero_sets_of_compact_regular_homotopy
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) (G : ℝ × M → F)
+    (hG : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, F) ∞ G)
+    (hreg : ∀ q, G q = 0 → Function.Surjective (mvfderiv ((𝓘(ℝ, ℝ)).prod I) G q))
+    (s₀ s₁ : M → F)
+    (hleft : ∀ t, t ≤ (1/6 : ℝ) → ∀ x, G (t,x) = s₀ x)
+    (hright : ∀ t, (5/6 : ℝ) ≤ t → ∀ x, G (t,x) = s₁ x) :
+    {x : M | s₀ x = 0}.Finite ∧ {x : M | s₁ x = 0}.Finite ∧
+      Even ({x : M | s₀ x = 0}.ncard + {x : M | s₁ x = 0}.ncard) := by
+  classical
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let IZ := 𝓘(ℝ, EuclideanSpace ℝ (Fin 1))
+  let Z : Set (ℝ × M) := {q | G q = 0}
+  let j : ↥Z → ℝ × M := Subtype.val
+  have hdimW : Module.finrank ℝ (ℝ × E) = 1 + Module.finrank ℝ F := by
+    rw [Module.finrank_prod, Module.finrank_self, hdim]
+  have hdimZ : Module.finrank ℝ (ℝ × E) =
+      Module.finrank ℝ F + Module.finrank ℝ (EuclideanSpace ℝ (Fin 1)) := by
+    rw [hdimW, finrank_euclideanSpace_fin, Nat.add_comm]
+  obtain ⟨cs, hm, hj, hji⟩ :=
+    exists_chartedSpace_of_locally_regular_zero_set (I := Im) (F := F)
+      (K := EuclideanSpace ℝ (Fin 1)) Z hdimZ (fun z ↦
+        ⟨Set.univ, G, isOpen_univ, Set.mem_univ _, hG.contMDiffOn, hreg z.val z.property,
+          fun _ _ ↦ Iff.rfl⟩)
+  letI : ChartedSpace (EuclideanSpace ℝ (Fin 1)) ↥Z := cs
+  letI : IsManifold IZ ∞ ↥Z := hm
+  have hzero : G ∘ j = fun _ : ↥Z ↦ (0 : F) := funext fun z ↦ z.property
+  have hker (z : ↥Z) : (mfderiv IZ Im j z).toLinearMap.range =
+      (mvfderiv Im G (j z)).toLinearMap.ker := by
+    let A := (mvfderiv Im G (j z)).toLinearMap
+    let B := (mfderiv IZ Im j z).toLinearMap
+    change B.range = A.ker
+    have hc := mvfderiv_comp (f := j) (g := G) z
+      ((hG (j z)).mdifferentiableAt (by simp)) ((hj z).mdifferentiableAt (by simp))
+    rw [hzero, mvfderiv_const] at hc
+    have hle : B.range ≤ A.ker := by
+      rintro _ ⟨v, rfl⟩
+      exact DFunLike.congr_fun hc.symm v
+    have hr : A.range = ⊤ := LinearMap.range_eq_top.mpr (hreg z.val z.property)
+    have hTW : Module.finrank ℝ (TangentSpace Im (j z)) = 1 + Module.finrank ℝ F :=
+      (tangentSpaceCastModel Im (j z)).toLinearEquiv.finrank_eq.trans hdimW
+    have hTZ : Module.finrank ℝ (TangentSpace IZ z) = 1 :=
+      (tangentSpaceCastModel IZ z).toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+    have hrank := A.finrank_range_add_finrank_ker
+    rw [hr, finrank_top, hTW] at hrank
+    apply Submodule.eq_of_le_of_finrank_eq hle
+    rw [LinearMap.finrank_range_of_inj (f := B) (hji z), hTZ]
+    omega
+  let timeProj : ℝ × M → ℝ := Prod.fst
+  let time : ↥Z → ℝ := timeProj ∘ j
+  have hproj : ContMDiff Im 𝓘(ℝ, ℝ) ∞ timeProj := contMDiff_fst
+  have htime : ContMDiff IZ 𝓘(ℝ, ℝ) ∞ time := hproj.comp hj
+  have hregTime (z : ↥Z) (hend : time z = 0 ∨ time z = 1) : mvfderiv IZ time z ≠ 0 := by
+    let t := z.val.1
+    let x := z.val.2
+    let γ (s : ℝ) : ℝ × M := (s, x)
+    have hγ : ContMDiff 𝓘(ℝ, ℝ) Im ∞ γ := contMDiff_id.prodMk contMDiff_const
+    have hnear : ∃ v : F, G ∘ γ =ᶠ[𝓝 t] fun _ ↦ v := by
+      rcases hend with ht | ht
+      · have hl : t < (1/6 : ℝ) := by change time z < _; rw [ht]; norm_num
+        refine ⟨s₀ x, ?_⟩
+        filter_upwards [Iio_mem_nhds hl] with u hu
+        exact hleft u (le_of_lt hu) x
+      · have hr : (5/6 : ℝ) < t := by change _ < time z; rw [ht]; norm_num
+        refine ⟨s₁ x, ?_⟩
+        filter_upwards [Ioi_mem_nhds hr] with u hu
+        exact hright u (le_of_lt hu) x
+    obtain ⟨v, hv⟩ := hnear
+    have hflat : mvfderiv 𝓘(ℝ, ℝ) (G ∘ γ) t = 0 := by
+      rw [mvfderiv_eq_fderiv, hv.fderiv_eq (𝕜 := ℝ), fderiv_const_apply] <;> simp
+    have hkill := mvfderiv_comp (f := γ) (g := G) t
+      ((hG (γ t)).mdifferentiableAt (by simp)) ((hγ t).mdifferentiableAt (by simp))
+    rw [hflat] at hkill
+    have hsur : Function.Surjective (mvfderiv 𝓘(ℝ, ℝ) (timeProj ∘ γ) t) := by
+      change Function.Surjective (mvfderiv 𝓘(ℝ, ℝ) (id : ℝ → ℝ) t)
+      rw [mvfderiv_eq_fderiv, fderiv_id]
+      exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).surjective
+    obtain ⟨d, hd⟩ := hsur (1 : ℝ)
+    let w := mfderiv 𝓘(ℝ, ℝ) Im γ t d
+    have hw : w ∈ (mvfderiv Im G (j z)).toLinearMap.ker := DFunLike.congr_fun hkill.symm d
+    obtain ⟨u, hu⟩ := (hker z).ge hw
+    have hu1 : mvfderiv IZ time z u = 1 := calc
+      mvfderiv IZ time z u = mvfderiv Im timeProj (j z) (mfderiv IZ Im j z u) :=
+        mvfderiv_comp_apply (f := j) (g := timeProj) z
+          ((hproj (j z)).mdifferentiableAt (by simp)) ((hj z).mdifferentiableAt (by simp)) u
+      _ = mvfderiv Im timeProj (j z) w := congrArg (mvfderiv Im timeProj (j z)) hu
+      _ = mvfderiv 𝓘(ℝ, ℝ) (timeProj ∘ γ) t d :=
+        (mvfderiv_comp_apply (f := γ) (g := timeProj) t
+          ((hproj (γ t)).mdifferentiableAt (by simp)) ((hγ t).mdifferentiableAt (by simp)) d).symm
+      _ = 1 := hd
+    intro h
+    rw [h] at hu1
+    exact zero_ne_one (by simpa using hu1)
+  have hclosed : IsClosed Z := isClosed_eq hG.continuous continuous_const
+  have hbox : IsCompact (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set M)) :=
+    isCompact_Icc.prod isCompact_univ
+  have hcompact : IsCompact (time ⁻¹' Set.Icc (0 : ℝ) 1) := by
+    have he : time ⁻¹' Set.Icc (0 : ℝ) 1 = j ⁻¹' (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set M)) := by
+      ext z
+      change z.val.1 ∈ Set.Icc (0 : ℝ) 1 ↔ z.val.1 ∈ Set.Icc (0 : ℝ) 1 ∧ z.val.2 ∈ Set.univ
+      exact ⟨fun h ↦ ⟨h, Set.mem_univ _⟩, And.left⟩
+    rw [he]
+    exact hclosed.isClosedEmbedding_subtypeVal.isCompact_preimage hbox
+  obtain ⟨h₀, h₁, hpar⟩ := finite_even_endpoint_levels_of_compact_regular_interval
+    time htime hregTime hcompact
+  let endEquiv (t : ℝ) (s : M → F) (hs : ∀ x, G (t,x) = s x) :
+      ↥(time ⁻¹' ({t} : Set ℝ)) ≃ ↥{x : M | s x = 0} := {
+    toFun := fun ⟨⟨⟨r,x⟩, hx⟩, ht⟩ ↦ ⟨x, by
+      change r = t at ht
+      change G (r,x) = 0 at hx
+      rw [ht] at hx
+      exact (hs x).symm.trans hx⟩
+    invFun := fun x ↦ ⟨⟨(t,x.1), (hs x.1).trans x.2⟩, rfl⟩
+    left_inv := by
+      rintro ⟨⟨⟨r,x⟩, hx⟩, ht⟩
+      have h : r = t := ht
+      apply Subtype.ext
+      apply Subtype.ext
+      exact Prod.ext h.symm rfl
+    right_inv := fun _ ↦ rfl }
+  let e₀ := endEquiv 0 s₀ (hleft 0 (by norm_num))
+  let e₁ := endEquiv 1 s₁ (hright 1 (by norm_num))
+  have n₀ : (time ⁻¹' ({0} : Set ℝ)).ncard = {x : M | s₀ x = 0}.ncard := Nat.card_congr e₀
+  have n₁ : (time ⁻¹' ({1} : Set ℝ)).ncard = {x : M | s₁ x = 0}.ncard := Nat.card_congr e₁
+  exact ⟨e₀.set_finite_iff.mp h₀, e₁.set_finite_iff.mp h₁, by simpa only [n₀,n₁] using hpar⟩
 
 end CriticalEmbedding.NewBatch10
