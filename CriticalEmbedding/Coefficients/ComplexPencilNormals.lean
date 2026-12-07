@@ -27,7 +27,7 @@ abbrev BilinearForm (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] :=
 
 private noncomputable def stressLastSlot (n : ℕ) (D : ComplexRectBlock n n) (u : Fin n → ℂ) :
     (Fin n → ℂ) →L[ℂ] ℂ :=
-  finiteCoordinateLinearMap (fun v => ∑ i, ∑ j, D i j * (u i * v j))
+  finiteCoordinateLinearMap (K := ℂ) (fun v => ∑ i, ∑ j, D i j * (u i * v j))
     (by intro v w; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib])
     (by
       intro c v
@@ -40,7 +40,7 @@ private noncomputable def stressLastSlot (n : ℕ) (D : ComplexRectBlock n n) (u
 
 private noncomputable def stressBothSlots (n : ℕ) (D : ComplexRectBlock n n) :
     BilinearForm (Fin n → ℂ) :=
-  finiteCoordinateLinearMap (stressLastSlot n D)
+  finiteCoordinateLinearMap (K := ℂ) (stressLastSlot n D)
     (by
       intro u v
       ext w
@@ -60,7 +60,8 @@ private noncomputable def stressBothSlots (n : ℕ) (D : ComplexRectBlock n n) :
 
 /-- The genuine coordinate stress, linear in the matrix and both firsts. -/
 noncomputable def coordinateStress (n : ℕ) : ComplexRectBlock n n →L[ℂ] BilinearForm (Fin n → ℂ) :=
-  finiteCoordinateLinearMap (stressBothSlots n)
+  finiteCoordinateLinearMap (K := ℂ)
+    (C := (Fin n → ℂ) →L[ℂ] (Fin n → ℂ) →L[ℂ] ℂ) (stressBothSlots n)
     (by
       intro D C
       ext u v
@@ -70,6 +71,7 @@ noncomputable def coordinateStress (n : ℕ) : ComplexRectBlock n n →L[ℂ] Bi
     (by
       intro c D
       ext u v
+      simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
       change (∑ i, ∑ j, (c*D i j)*(u i*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
       simp only [Finset.mul_sum, mul_assoc])
 
@@ -77,7 +79,7 @@ theorem coordinateStress_apply {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ) (u v :
     coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := rfl
 
 theorem contDiff_coordinateStress (n : ℕ) : ContDiff ℂ ∞ (fun D : ComplexRectBlock n n => coordinateStress n D) :=
-  (finiteCoordinateLinearMap (fun D : ComplexRectBlock n n => coordinateStress n D)
+  (finiteCoordinateLinearMap (K := ℂ) (fun D : ComplexRectBlock n n => coordinateStress n D)
     (coordinateStress n).map_add (fun c D => (coordinateStress n).map_smul c D)).contDiff
 
 theorem coordinateStress_injective (n : ℕ) : Function.Injective (coordinateStress n) := by

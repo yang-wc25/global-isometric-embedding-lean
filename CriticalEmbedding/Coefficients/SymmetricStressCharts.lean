@@ -221,7 +221,7 @@ noncomputable def finiteCoordinateLinearMap {K D C : Type*} [NontriviallyNormedF
 
 private noncomputable def stressLastSlot (n : ℕ) (D : RectBlock n n) (u : Fin n → ℝ) :
     (Fin n → ℝ) →L[ℝ] ℝ :=
-  finiteCoordinateLinearMap (fun v => ∑ i, ∑ j, D i j * (u i * v j))
+  finiteCoordinateLinearMap (K := ℝ) (fun v => ∑ i, ∑ j, D i j * (u i * v j))
     (by intro v w; simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib])
     (by
       intro c v
@@ -234,7 +234,7 @@ private noncomputable def stressLastSlot (n : ℕ) (D : RectBlock n n) (u : Fin 
 
 private noncomputable def stressBothSlots (n : ℕ) (D : RectBlock n n) :
     OrdinaryBilinearForm (Fin n → ℝ) :=
-  finiteCoordinateLinearMap (stressLastSlot n D)
+  finiteCoordinateLinearMap (K := ℝ) (stressLastSlot n D)
     (by
       intro u v
       ext w
@@ -254,7 +254,8 @@ private noncomputable def stressBothSlots (n : ℕ) (D : RectBlock n n) :
 
 /-- The genuine coordinate stress, linear in the matrix and both firsts. -/
 noncomputable def coordinateStress (n : ℕ) : RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ) :=
-  finiteCoordinateLinearMap (stressBothSlots n)
+  finiteCoordinateLinearMap (K := ℝ)
+    (C := (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) →L[ℝ] ℝ) (stressBothSlots n)
     (by
       intro D C
       ext u v
@@ -264,6 +265,7 @@ noncomputable def coordinateStress (n : ℕ) : RectBlock n n →L[ℝ] OrdinaryB
     (by
       intro c D
       ext u v
+      simp only [ContinuousLinearMap.smul_apply, smul_eq_mul]
       change (∑ i, ∑ j, (c*D i j)*(u i*v j)) = c * ∑ i, ∑ j, D i j*(u i*v j)
       simp only [Finset.mul_sum, mul_assoc])
 
@@ -271,7 +273,7 @@ theorem coordinateStress_apply {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) (u v :
     coordinateStress n P u v = ∑ i, ∑ j, P i j * (u i * v j) := rfl
 
 theorem contDiff_coordinateStress (n : ℕ) : ContDiff ℝ ∞ (fun D : RectBlock n n => coordinateStress n D) :=
-  (finiteCoordinateLinearMap (fun D : RectBlock n n => coordinateStress n D)
+  (finiteCoordinateLinearMap (K := ℝ) (fun D : RectBlock n n => coordinateStress n D)
     (coordinateStress n).map_add (fun c D => (coordinateStress n).map_smul c D)).contDiff
 
 theorem coordinateStress_injective (n : ℕ) : Function.Injective (coordinateStress n) := by
