@@ -665,7 +665,7 @@ theorem exists_mixed_feedback_envelope_table (R : MixedInverseRates) (m d : ℕ)
 /-- Compare two slow widths explicitly at order N. An enlarged width
 can consume a factor per derivative; a smaller width uses the same
 coins. This applies uniformly to the two quadratures and their jets. -/
-theorem ForcingJet.change_width {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {N : ℕ}
+theorem ForcingJet.change_width_of_le_mul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {N : ℕ}
     {ell delta : {v : ℝ // 0 < v}} {U Z : Set X} {f : X → V} {C B : ℝ} (raw : ForcingJet N ell U Z f C)
     (hB : 1 ≤ B) (compare : (delta:ℝ) ≤ B*(ell:ℝ)) : ForcingJet N delta U Z f (B^N*C) := by
   have b := zero_le_one.trans hB

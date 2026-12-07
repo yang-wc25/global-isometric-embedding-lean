@@ -89,12 +89,15 @@ theorem physicalImmersionGuard_of_lowPosition (A : BufferedScalarAtlas ι n M) (
   have hjets (j : ℕ) (hj : 1 ≤ j) (hj3 : j ≤ 3) :
       ‖iteratedFDeriv ℝ j f' y - iteratedFDeriv ℝ j f y‖ ≤ μ*(a/12) := by
     have hwj : ContDiffAt ℝ j w y := hw.of_le (by simp)
-    have hwsub : ContDiffAt ℝ j (w - fun _ => w 0) y := hwj.sub contDiffAt_const
+    let centered : X → Y := w - fun _ : X => w 0
+    have hwsub : ContDiffAt ℝ j centered y := hwj.sub contDiffAt_const
     rw [update]
-    change ‖iteratedFDeriv ℝ j (f + fun z ↦ μ • (w - fun _ ↦ w 0) z) y -
+    change ‖iteratedFDeriv ℝ j (f + fun z : X ↦ μ • centered z) y -
       iteratedFDeriv ℝ j f y‖ ≤ μ*(a/12)
     rw [iteratedFDeriv_add_apply (hf.of_le (by simp)) (hwsub.const_smul μ),
-      iteratedFDeriv_const_smul_apply hwsub, iteratedFDeriv_sub_apply hwj contDiffAt_const,
+      iteratedFDeriv_const_smul_apply hwsub]
+    dsimp only [centered]
+    rw [iteratedFDeriv_sub_apply hwj contDiffAt_const,
       iteratedFDeriv_const_of_ne (by omega : j ≠ 0) (w 0), Pi.zero_apply, sub_zero,
       add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hμ]
     exact mul_le_mul_of_nonneg_left (hlow j hj3) hμ.le

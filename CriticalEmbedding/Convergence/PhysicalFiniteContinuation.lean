@@ -200,21 +200,32 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 
 /-- The current class consists of actual tensor/position tables and the
 inherited exponent's numerical bound. The two scale bounds are state data. -/
-def PhysicalIterationStandard (r : ℕ) (p : State) : Prop :=
+def PhysicalIterationStandard (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (μ : ℝ) (r : ℕ)
+    (p : PhysicalIterationState (n := n) (M := M)) : Prop :=
   StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b r) g Fstar p.position μ p.amplitude p.width ∧
     p.incomingExponent ≤ blockExponent r * ((64 / 129) * (1 + 1 / 4096))
 
-def physicalIterationResidual (r : ℕ) (p : State) : ℝ :=
+def physicalIterationResidual (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (μ : ℝ) (r : ℕ)
+    (p : PhysicalIterationState (n := n) (M := M)) : ℝ :=
   physicalResidualMeasurement (TransferAtlas.ofBufferedScalarAtlas A c s hs) (A.observationSet c s) (b (r + 1)).grade
     g Fstar p.position μ p.amplitude p.width
 
-def physicalIterationPlacement (r : ℕ) (p : State) : ℝ :=
+def physicalIterationPlacement (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (r : ℕ)
+    (p : PhysicalIterationState (n := n) (M := M)) : ℝ :=
   physicalPositionMeasurement (TransferAtlas.ofBufferedScalarAtlas A c s hs) (A.observationSet c s) (b (r + 1)).grade p.position p.width
 
 /-- The raw relation contains the original finite correction's estimates,
 and its actual local domain of definition. No output standard class, low
 movement estimate, or exit estimate is stipulated here. -/
-structure PhysicalFiniteStep (β threshold : ℕ → ℝ) (ρ : ℝ) (r : ℕ) (p q : State) : Prop where
+structure PhysicalFiniteStep (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {v : ℝ // 0 < v}) (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock)
+    (g : MetricData) (Fstar : M → Y) (μ : ℝ) (β threshold : ℕ → ℝ) (ρ : ℝ) (r : ℕ)
+    (p q : PhysicalIterationState (n := n) (M := M)) : Prop where
   input : PhysicalIterationStandard A c s hs b g Fstar μ r p
   entry : p.amplitude ≤ threshold r
   low : ‖p.low A c s‖ < ρ

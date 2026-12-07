@@ -1,0 +1,680 @@
+import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
+import CriticalEmbedding.Convergence.PhysicalMixedQuarticChain
+
+/-! Prices of the original two folded stress-dual rows before the mixed
+solve. The normalized slow velocity of a returned mode costs one power
+of the inverse physical wavelength and one inverse determinant. The
+band supplies both at delta to the power minus three halves. A separate
+loss pays changes of slow observation width and local multiplicities. -/
+
+noncomputable section
+open Set Function Manifold IsManifold GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators ContDiff Topology NNReal
+namespace CriticalEmbedding.Convergence
+open Smoothing Endpoint Installation Correction.Phase1
+variable {κ M : Type*} {n : ℕ} [DecidableEq κ] [TopologicalSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Label" => κ →₀ ℤ
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 100000
+
+/-- Both numbers are selected before the block amplitude. The actual
+height loss is this coefficient multiplied by the sum of beta and eta. The separate
+integer degree counts the previous mixed velocity factors. -/
+structure ForcingSeedRate where
+  coefficient : ℝ≥0
+  loss : ℝ≥0
+
+namespace ForcingSeedRate
+
+def fixed (C : ℝ≥0) : ForcingSeedRate := ⟨C,0⟩
+def times (A B : ForcingSeedRate) : ForcingSeedRate := ⟨A.coefficient*B.coefficient,A.loss+B.loss⟩
+def plus (A B : ForcingSeedRate) : ForcingSeedRate := ⟨A.coefficient+B.coefficient,max A.loss B.loss⟩
+def value (A : ForcingSeedRate) (h δ τ : ℝ) (d : ℕ) : ℝ :=
+  (A.coefficient:ℝ)*h^(-(A.loss:ℝ)*τ)*δ^(-3*(d:ℝ)/2)
+
+structure Pays (A : ForcingSeedRate) (h δ τ : ℝ) (d : ℕ) (x : ℝ) : Prop where
+  nonneg : 0 ≤ x
+  bound : x ≤ A.value h δ τ d
+
+theorem value_nonneg (A : ForcingSeedRate) {h δ : ℝ} (hh : 0 ≤ h) (hδ : 0 ≤ δ) (τ : ℝ) (d : ℕ) :
+    0 ≤ A.value h δ τ d := mul_nonneg (mul_nonneg A.coefficient.2 (Real.rpow_nonneg hh _)) (Real.rpow_nonneg hδ _)
+
+theorem fixed_pays {C : ℝ≥0} {h δ τ x : ℝ} (hx : 0 ≤ x) (cap : x ≤ C) :
+    (fixed C).Pays h δ τ 0 x :=
+  ⟨hx,by simpa [value,fixed] using cap⟩
+
+theorem Pays.down {A : ForcingSeedRate} {h δ τ x y : ℝ} {d : ℕ}
+    (paid : A.Pays h δ τ d x) (hy : 0 ≤ y) (bound : y ≤ x) : A.Pays h δ τ d y :=
+  ⟨hy,bound.trans paid.bound⟩
+
+theorem value_times (A B : ForcingSeedRate) {h δ : ℝ} (hh : 0 < h) (hδ : 0 < δ) (τ : ℝ) (a b : ℕ) :
+    (A.times B).value h δ τ (a+b) = A.value h δ τ a * B.value h δ τ b := by
+  simp only [value,times,NNReal.coe_mul,NNReal.coe_add,Nat.cast_add]
+  rw [show -((A.loss:ℝ)+(B.loss:ℝ))*τ = -(A.loss:ℝ)*τ + -(B.loss:ℝ)*τ by ring,Real.rpow_add hh,
+    show -3*((a:ℝ)+(b:ℝ))/2 = -3*(a:ℝ)/2 + -3*(b:ℝ)/2 by ring,Real.rpow_add hδ]
+  ring
+
+theorem Pays.mul {A B : ForcingSeedRate} {h δ τ x y : ℝ} {a b : ℕ} (hh : 0 < h) (hδ : 0 < δ)
+    (p : A.Pays h δ τ a x) (q : B.Pays h δ τ b y) : (A.times B).Pays h δ τ (a+b) (x*y) := by
+  refine ⟨mul_nonneg p.nonneg q.nonneg,?_⟩
+  rw [value_times A B hh hδ]
+  exact mul_le_mul p.bound q.bound q.nonneg (A.value_nonneg hh.le hδ.le _ _)
+
+theorem Pays.add {A B : ForcingSeedRate} {h δ τ x y : ℝ} {d : ℕ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (p : A.Pays h δ τ d x) (q : B.Pays h δ τ d y) : (A.plus B).Pays h δ τ d (x+y) := by
+  let e := (max A.loss B.loss : ℝ≥0)
+  have up (C : ForcingSeedRate) (side : C.loss ≤ e) :
+      C.value h δ τ d ≤ (C.coefficient:ℝ)*h^(-(e:ℝ)*τ)*δ^(-3*(d:ℝ)/2) := by
+    have le : (C.loss:ℝ) ≤ e := side
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hh small (by nlinarith [mul_le_mul_of_nonneg_right le hτ])) C.coefficient.2)
+      (Real.rpow_nonneg hδ.le _)
+  refine ⟨add_nonneg p.nonneg q.nonneg,(add_le_add (p.bound.trans (up A (le_max_left _ _)))
+    (q.bound.trans (up B (le_max_right _ _)))).trans_eq ?_⟩
+  change _ = (((A.coefficient+B.coefficient:ℝ≥0):ℝ)*h^(-(e:ℝ)*τ))*δ^(-3*(d:ℝ)/2)
+  rw [NNReal.coe_add]
+  ring
+
+end ForcingSeedRate
+
+/-- Selecting one integer label in the actual full velocity expansion
+never costs more than both ordered branches of all the physical pairs.
+The bound uses sums over original slots, not the number of net labels. -/
+theorem integerGramSourcePrice_le_slot_mass {A B : QuarticWeight n M}
+    {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
+    (ka : LiftedWeightCarriers pa Label) (kb : LiftedWeightCarriers pb Label) (N : ℕ)
+    (p : Option (Fin A.count) → ℝ) (q : Option (Fin B.count) → ℝ)
+    (pp : ∀ i, 0 ≤ p i) (pq : ∀ j, 0 ≤ q j) (m : Label) :
+    0 ≤ integerGramSourcePrice ka kb N p q m ∧
+      integerGramSourcePrice ka kb N p q m ≤ (2*(2:ℝ)^N)*(∑ i,p i)*(∑ j,q j) := by
+  let I := Option (Fin A.count) ⊕ Option (Fin B.count)
+  let P : I → ℝ := Sum.elim p (fun _ ↦ 0)
+  let Q : I → ℝ := Sum.elim (fun _ ↦ 0) q
+  let label := jointVelocityLabels ka kb
+  have p0 (i : I) : 0 ≤ P i := by cases i with | inl l => exact pp l | inr _ => exact le_rfl
+  have q0 (i : I) : 0 ≤ Q i := by cases i with | inl _ => exact le_rfl | inr l => exact pq l
+  have one (i j : I) : let t := (2:ℝ)^N*P i*Q j
+      let x := (if label i-label j=m then t else 0)+(if label i+label j=m then t else 0)
+      0 ≤ x ∧ x ≤ (2*(2:ℝ)^N*P i)*Q j := by
+    intro t x
+    have pos : 0 ≤ t := mul_nonneg (mul_nonneg (by positivity) (p0 _)) (q0 _)
+    have clip (b : Prop) [Decidable b] : 0 ≤ (if b then t else 0) ∧ (if b then t else 0) ≤ t := by
+      by_cases hb : b <;> simp [hb,pos]
+    exact ⟨add_nonneg (clip _).1 (clip _).1, (add_le_add (clip _).2 (clip _).2).trans_eq (by dsimp [t]; ring)⟩
+  have lsum : ∑ i, P i = ∑ i, p i := by simp [P,Fintype.sum_sum_type]
+  have rsum : ∑ i, Q i = ∑ i, q i := by simp [Q,Fintype.sum_sum_type]
+  constructor
+  · exact Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ (one i j).1
+  · calc
+      _ ≤ ∑ i, ∑ j, (2*(2:ℝ)^N*P i)*Q j :=
+        Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦ (one i j).2
+      _ = (∑ i, 2*(2:ℝ)^N*P i)*(∑ j,Q j) := by
+        rw [Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.mul_sum]
+      _ = _ := by rw [← Finset.mul_sum,lsum,rsum]
+
+def seedGramRate (N : ℕ) (A B : ForcingSeedRate) : ForcingSeedRate :=
+  ((ForcingSeedRate.fixed (2*(2:ℝ≥0)^N)).times A).times B
+
+private theorem integerGramSourcePrice_pays {A B : QuarticWeight n M}
+    {pa : WeightCarrierTable A} {pb : WeightCarrierTable B} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (N : ℕ) (m : Label)
+    (p : Option (Fin A.count) → ℝ) (q : Option (Fin B.count) → ℝ)
+    (p0 : ∀ l, 0 ≤ p l) (q0 : ∀ l, 0 ≤ q l) {h δ τ : ℝ} (hh : 0 < h) (hδ : 0 < δ)
+    {R T : ForcingSeedRate} {a b : ℕ} (u : R.Pays h δ τ a (∑ i,p i)) (v : T.Pays h δ τ b (∑ j,q j)) :
+    (seedGramRate N R T).Pays h δ τ (a+b) (integerGramSourcePrice ka kb N p q m) := by
+  let two : ℝ≥0 := 2*(2:ℝ≥0)^N
+  have c : (ForcingSeedRate.fixed two).Pays h δ τ 0 (2*(2:ℝ)^N) :=
+    ForcingSeedRate.fixed_pays (by positivity) (by simp [two])
+  have acc := ((c.mul hh hδ u).mul hh hδ v)
+  have raw := integerGramSourcePrice_le_slot_mass ka kb N p q p0 q0 m
+  simpa only [Nat.zero_add,seedGramRate,two] using acc.down raw.1 raw.2
+
+/-- Only the earlier weights entering the original Fourier table contribute
+to the rate. A uses degree zero, B degree one and C degree two. -/
+def quarticGramSeedRate (N : ℕ) (A B C : ForcingSeedRate) : Fin 3 → ForcingSeedRate
+  | 0 => seedGramRate N A A
+  | 1 => (seedGramRate N A B).plus (seedGramRate N B A)
+  | 2 => ((seedGramRate N A C).plus (seedGramRate N C A)).plus (seedGramRate N B B)
+
+theorem quarticSourcePrice_pays {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label) (N : ℕ) (i : Fin 3) (m : Label)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
+    {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    {U V W : ForcingSeedRate} (ua : (∀ l, 0 ≤ a l) ∧ U.Pays h δ τ 0 (∑ l,a l))
+    (vb : 1 ≤ i.val → (∀ l, 0 ≤ b l) ∧ V.Pays h δ τ 1 (∑ l,b l))
+    (wc : 2 ≤ i.val → (∀ l, 0 ≤ c l) ∧ W.Pays h δ τ 2 (∑ l,c l)) :
+    (quarticGramSeedRate N U V W i).Pays h δ τ i.val (quarticSourcePrice ka kb kc N a b c m i) := by
+  fin_cases i
+  · exact integerGramSourcePrice_pays ka ka N m a a ua.1 ua.1 hh hδ ua.2 ua.2
+  · have b' := vb (by decide)
+    exact (integerGramSourcePrice_pays ka kb N m a b ua.1 b'.1 hh hδ ua.2 b'.2).add hh small hδ hτ
+      (integerGramSourcePrice_pays kb ka N m b a b'.1 ua.1 hh hδ b'.2 ua.2)
+  · have b' := vb (by decide)
+    have c' := wc (by decide)
+    exact ((integerGramSourcePrice_pays ka kc N m a c ua.1 c'.1 hh hδ ua.2 c'.2).add hh small hδ hτ
+      (integerGramSourcePrice_pays kc ka N m c a c'.1 ua.1 hh hδ c'.2 ua.2)).add hh small hδ hτ
+      (integerGramSourcePrice_pays kb kb N m b b b'.1 b'.1 hh hδ b'.2 b'.2)
+
+/-- Rates of the two-chart tensor reader, the cutoff product, both signs
+of the selected character and each actual ordered lower-weight Gram. -/
+def foldedPhysicalSeedRate {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : ℕ) (T : ℝ≥0) (mask U V W : ForcingSeedRate) (i : Fin 3) :
+    ForcingSeedRate :=
+  let Q := quarticGramSeedRate N U V W i
+  let C := (2:ℝ)^N*‖integerFeedbackStressRead j‖*forcingTransitionPrice (T:ℝ) N
+  ((ForcingSeedRate.fixed C.toNNReal).times mask).times (Q.plus Q)
+
+/-- Compute the seed of the two actual StrongDual fields and at the
+same time prove the mixed-stage upper bound on that seed. Future
+weight slots need no estimates before their first use. -/
+theorem quarticFoldedSourceRows_prepaid_seed
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (e ob : OpenPartialHomeomorph M X) (m : Label) (i : Fin 3) (mask : X → ℝ)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U Ω Z K : Set X)
+    (openU : IsOpen U) (openΩ : IsOpen Ω) (inside : Z ⊆ Ω)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell Ω Z mask P) (off : ∀ y ∈ Ω, y ∉ K → mask y = 0)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (maskPaid : cut.Pays h δ τ 0 P) :
+    let R := (ob : M → X) ∘ (e.symm : X → M)
+    let Q := quarticSourcePrice ka kb kc N a b c
+    let seed := (2:ℝ)^N*P*(‖integerFeedbackStressRead j‖*
+      (forcingTransitionPrice (T:ℝ) N*(Q m i+Q (-m) i)))
+    let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ i
+    ContDiffOn ℝ ∞ R Ω → MapsTo R Ω U →
+    (∀ z ∈ Z, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' Z) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    (1 ≤ i.val → FullVelocityJetTable pb ob N ell U (R '' Z) b ∧ R₂.Pays h δ τ 1 (∑ l,b l)) →
+    (2 ≤ i.val → FullVelocityJetTable pc ob N ell U (R '' Z) c ∧ R₃.Pays h δ τ 2 (∑ l,c l)) →
+    IntegerReturnInput Ω Z K ell N seed (quarticFoldedSourceRows j ka kb kc e ob m i mask) ∧
+      rate.Pays h δ τ i.val seed := by
+  intro R Q seed rate reg maps transition first aMass second third
+  have input := quarticFoldedSourceRows_input j ka kb kc e ob m i mask N ell one U Ω Z K openU openΩ inside
+    a b c (T:ℝ) P T.2 cutoff off reg maps transition first (fun ord ↦ (second ord).1) (fun ord ↦ (third ord).1)
+  have price (m' : Label) := quarticSourcePrice_pays ka kb kc N i m' a b c hh small hδ hτ
+    ⟨fun l ↦ (first l).1.budget.2.1,aMass⟩
+    (fun hi ↦ ⟨fun l ↦ ((second hi).1 l).1.budget.2.1,(second hi).2⟩)
+    (fun hi ↦ ⟨fun l ↦ ((third hi).1 l).1.budget.2.1,(third hi).2⟩)
+  let Cst := (2:ℝ)^N*‖integerFeedbackStressRead j‖*forcingTransitionPrice (T:ℝ) N
+  have t0 : 0 ≤ forcingTransitionPrice (T:ℝ) N := by unfold forcingTransitionPrice packetTransportPrice; positivity
+  have c0 : 0 ≤ Cst := mul_nonneg (mul_nonneg (by positivity) (norm_nonneg _)) t0
+  have fixed : (ForcingSeedRate.fixed Cst.toNNReal).Pays h δ τ 0 Cst :=
+    ForcingSeedRate.fixed_pays c0 (by rw [Real.coe_toNNReal _ c0])
+  have both := (price m).add hh small hδ hτ (price (-m))
+  have all := (fixed.mul hh hδ maskPaid).mul hh hδ both
+  have eq : Cst*P*(Q m i+Q (-m) i) = seed := by dsimp [Cst,Q,seed]; ring
+  rw [eq] at all
+  exact ⟨input,by simpa only [Nat.zero_add] using all⟩
+
+/-- The ratio between any two allowed slow widths is at most h to
+minus beta. Taking all N derivatives costs at most N times beta,
+even when a fast primary cancels in the new word. -/
+theorem forcingSeed_width_ratio {h a β η x y : ℝ} (hh : 0 < h) (small : h ≤ 1)
+    (hβ : 0 ≤ β) (hη : 0 ≤ η) (old : x = a ∨ x = a+2*β) (next : y = a ∨ y = a+2*β) (N : ℕ) :
+    (max 1 (Real.sqrt (h^y)/Real.sqrt (h^x)))^N ≤ h^(-(N:ℝ)*(β+η)) := by
+  have sqrtEq (z : ℝ) : Real.sqrt (h^z) = h^(z/2) := by
+    rw [Real.sqrt_eq_rpow,← Real.rpow_mul hh.le]; congr 1 <;> ring
+  have exps : -β ≤ y/2-x/2 := by rcases old with rfl | rfl <;> rcases next with rfl | rfl <;> linarith
+  have ratio : Real.sqrt (h^y)/Real.sqrt (h^x) ≤ h^(-β) := by
+    rw [sqrtEq,sqrtEq,← Real.rpow_sub hh]
+    exact Real.rpow_le_rpow_of_exponent_ge hh small exps
+  have one : 1 ≤ h^(-β) := by
+    rw [← Real.rpow_zero h]
+    exact Real.rpow_le_rpow_of_exponent_ge hh small (by linarith)
+  calc
+    _ ≤ (h^(-β))^N := pow_le_pow_left₀ (zero_le_one.trans (le_max_left _ _)) (max_le one ratio) N
+    _ = h^((-β)*(N:ℝ)) := by rw [Real.rpow_mul hh.le,Real.rpow_natCast]
+    _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge hh small (by nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) N) hη])
+
+/-- There are at most four normalized material derivatives in the
+one-word logarithmic derivative, including repeated primary indices.
+All wavelength ratios are retained until their individual fast bound. -/
+theorem forcingSeed_phase_sum (m : Label) (λ₀ : κ → ℝ) {w P : ℝ} (hw : 0 < w) (hP : 0 ≤ P)
+    (fast : ∀ l ∈ m.support, w ≤ λ₀ l) (mass : (∑ l ∈ m.support, |(m l:ℝ)|) ≤ 4) :
+    ∑ l ∈ m.support, |(m l:ℝ)*(w/λ₀ l)|*P ≤ 4*P := by
+  calc
+    _ ≤ ∑ l ∈ m.support, |(m l:ℝ)|*P := by
+      apply Finset.sum_le_sum
+      intro l hl
+      have hp := hw.trans_le (fast l hl)
+      rw [abs_mul,abs_of_nonneg (div_nonneg hw.le hp.le)]
+      exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (abs_nonneg _) ((div_le_one hp).2 (fast l hl))) hP
+    _ ≤ _ := by rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right mass hP
+
+/-- The sharp slow velocity fee of the returned P and Q. Each feedback
+uses its own decaying source size. The determinant and wavelength are
+paid using the actual two window inequalities. -/
+theorem forcingSeed_return_velocity_sum
+    (N L : ℕ) {w δ Δ C Ct Cn phase μ seed : ℝ}
+    (hδ : 0 < δ) (dw : δ ≤ w) (w1 : w ≤ 1) (hΔ : 0 < Δ) (hC : 0 ≤ C)
+    (floor : δ^(1/2:ℝ) ≤ C*Δ) (hCt : 0 ≤ Ct) (hCn : 0 ≤ Cn) (hμ : |μ| ≤ 1)
+    (hphase : 0 ≤ phase) (hs : 0 ≤ seed) (gain : ℝ) (hg : 0 ≤ gain) (small : gain ≤ 1) :
+    let p := fun d : Fin (L+1) ↦ gain^d.val*seed*((|μ|*w*Ct+Cn)/Δ)
+    let amp := ∑ d, w⁻¹*p d
+    let der := ∑ d, (Real.sqrt w)⁻¹*p d
+    der+(2:ℝ)^N*phase*amp ≤
+      ((1+(2:ℝ)^N*phase)*((L+1:ℕ):ℝ)*((Ct+Cn)*C))*δ^(-3/2:ℝ)*seed := by
+  intro p amp der
+  have hw := hδ.trans_le dw
+  have sqpos := Real.sqrt_pos.2 hw
+  have sq := Real.sq_sqrt hw.le
+  have ws : w ≤ Real.sqrt w := by nlinarith [mul_nonneg hw.le (sub_nonneg.mpr w1),Real.sqrt_nonneg w]
+  have positive (d : Fin (L+1)) : 0 ≤ p d :=
+    mul_nonneg (mul_nonneg (pow_nonneg hg _) hs)
+      (div_nonneg (add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw.le) hCt) hCn) hΔ.le)
+  have each (d : Fin (L+1)) : w⁻¹*p d ≤ (Ct+Cn)*C*δ^(-3/2:ℝ)*seed := by
+    let u := gain^d.val*seed
+    have hu : 0 ≤ u := mul_nonneg (pow_nonneg hg _) hs
+    have size : u ≤ seed := by simpa using mul_le_mul_of_nonneg_right (pow_le_one₀ hg small _) hs
+    have b := integerReturn_raw_velocity_bound (μ := μ) (fast := 1) hδ dw w1 hΔ hC floor zero_le_one hCt hCn hu
+    have bound : (|μ|*Ct+Cn)*C ≤ (Ct+Cn)*C := mul_le_mul_of_nonneg_right
+      (add_le_add_right (mul_le_of_le_one_left hCt hμ) _) hC
+    calc
+      _ = integerReturnRawVelocity μ w Δ 1 Ct Cn u := by
+          dsimp [integerReturnRawVelocity,p,u]; field_simp [hw.ne',hΔ.ne'] <;> ring
+      _ ≤ (1*(|μ|*Ct+Cn)*C)*δ^(-3/2:ℝ)*u := b
+      _ ≤ _ := by
+        rw [one_mul]
+        exact mul_le_mul (mul_le_mul_of_nonneg_right bound (Real.rpow_nonneg hδ.le _)) size hu
+          (mul_nonneg (mul_nonneg (add_nonneg hCt hCn) hC) (Real.rpow_nonneg hδ.le _))
+  have all : amp ≤ ((L+1:ℕ):ℝ)*((Ct+Cn)*C*δ^(-3/2:ℝ)*seed) := by
+    apply (Finset.sum_le_sum fun d _ ↦ each d).trans_eq
+    simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have d' : der ≤ amp := Finset.sum_le_sum fun d _ ↦ mul_le_mul_of_nonneg_right
+    (inv_anti₀ hw ws) (positive d)
+  exact (add_le_add (d'.trans all) (mul_le_mul_of_nonneg_left all (mul_nonneg (by positivity) hphase))).trans_eq (by ring)
+
+/-- Count the localized primary pieces with their full multiplicity.
+The real mean has its own price, including when no nonzero slot is active. -/
+theorem forcingSeed_primary_mass {I : Type*} [Fintype I] (s : Finset I) (f : I → ℝ)
+    {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (cut mode mean : ForcingSeedRate) (meanFee : ℝ)
+    (count : cut.Pays h δ τ 0 (s.card:ℝ)) (piece : ∀ i ∈ s, mode.Pays h δ τ 0 (f i))
+    (meanReal : mean.Pays h δ τ 0 meanFee) :
+    (mean.plus (cut.times mode)).Pays h δ τ 0 (meanFee + ∑ i ∈ s,f i) := by
+  have z : 0 ≤ ∑ i ∈ s,f i := Finset.sum_nonneg fun i hi ↦ (piece i hi).nonneg
+  have capped : (∑ i ∈ s,f i) ≤ (s.card:ℝ)*mode.value h δ τ 0 := by
+    apply (Finset.sum_le_sum fun i hi ↦ (piece i hi).bound).trans_eq
+    simp only [Finset.sum_const,nsmul_eq_mul]
+  have self : mode.Pays h δ τ 0 (mode.value h δ τ 0) :=
+    ⟨mode.value_nonneg hh.le hδ.le _ _,le_rfl⟩
+  exact meanReal.add hh small hδ hτ ((count.mul hh hδ self).down z capped)
+
+
+/-- Rate of a single mixed velocity at the new label's slow width.
+The coefficient contains the length of the original feedback word, the
+four material derivatives and the measured determinant rate. -/
+def mixedVelocitySeedRate (N depth : ℕ) (phase Ct Cn det : ℝ≥0) : ForcingSeedRate :=
+  ⟨(1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det), N⟩
+
+private theorem returned_fee_seed_rate (N depth : ℕ) (phase Ct Cn det : ℝ≥0)
+    {h δ β η x y a μ Δ seed gain phaseSum : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ)
+    (hβ : 0 ≤ β) (hη : 0 ≤ η) (old : x = a ∨ x = a+2*β) (next : y = a ∨ y = a+2*β)
+    (dw : δ ≤ h^x) (w1 : h^x ≤ 1) (hΔ : 0 < Δ) (floor : δ^(1/2:ℝ) ≤ (det:ℝ)*Δ)
+    (hμ : |μ| ≤ 1) (phase0 : 0 ≤ phaseSum) (phasePaid : phaseSum ≤ 4*(phase:ℝ))
+    (gain0 : 0 ≤ gain) (gain1 : gain ≤ 1) {R : ForcingSeedRate} {r : ℕ}
+    (oldSeed : R.Pays h δ (β+η) r seed) :
+    let w := h^x
+    let p := fun d : Fin (depth+1) ↦ gain^d.val*seed*((|μ|*w*(Ct:ℝ)+(Cn:ℝ))/Δ)
+    let fee := (∑ d, (Real.sqrt w)⁻¹*p d)+(2:ℝ)^N*phaseSum*(∑ d, w⁻¹*p d)
+    let moved := (max 1 (Real.sqrt (h^y)/Real.sqrt w))^N*fee
+    (R.times (mixedVelocitySeedRate N depth phase Ct Cn det)).Pays h δ (β+η) (r+1) moved := by
+  intro w p fee moved
+  have base := forcingSeed_return_velocity_sum N depth hδ dw w1 hΔ det.2 floor Ct.2 Cn.2 hμ phase0
+    oldSeed.nonneg gain gain0 gain1
+  let step := mixedVelocitySeedRate N depth phase Ct Cn det
+  have coeff : (1+(2:ℝ)^N*phaseSum)*((depth+1:ℕ):ℝ)*(((Ct:ℝ)+(Cn:ℝ))*(det:ℝ)) ≤ step.coefficient := by
+    change _ ≤ (((1+(2:ℝ≥0)^N*(4*phase))*((depth+1:ℕ):ℝ≥0)*((Ct+Cn)*det):ℝ≥0):ℝ)
+    push_cast
+    gcongr <;> first | exact phasePaid | positivity
+  have fee0 : 0 ≤ fee := by
+    have hw := Real.rpow_nonneg hh.le x
+    have ep : 0 ≤ (|μ|*w*(Ct:ℝ)+(Cn:ℝ))/Δ := div_nonneg
+      (add_nonneg (mul_nonneg (mul_nonneg (abs_nonneg _) hw) Ct.2) Cn.2) hΔ.le
+    have p0 (d : Fin (depth+1)) : 0 ≤ p d := mul_nonneg (mul_nonneg (pow_nonneg gain0 _) oldSeed.nonneg) ep
+    exact add_nonneg (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (p0 d))
+      (mul_nonneg (mul_nonneg (by positivity) phase0)
+        (Finset.sum_nonneg fun d _ ↦ mul_nonneg (inv_nonneg.mpr hw) (p0 d)))
+  have normed : fee ≤ (step.coefficient:ℝ)*δ^(-3/2:ℝ)*seed := base.trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hδ.le _)) oldSeed.nonneg)
+  have ratio := forcingSeed_width_ratio hh small hβ hη old next N
+  have pay : moved ≤ seed*step.value h δ (β+η) 1 := by
+    apply (mul_le_mul ratio normed fee0 (Real.rpow_nonneg hh.le _)).trans_eq
+    simp only [ForcingSeedRate.value,step,mixedVelocitySeedRate,NNReal.coe_natCast,Nat.cast_one,mul_one]
+    ring
+  have allowance : step.Pays h δ (β+η) 1 (step.value h δ (β+η) 1) :=
+    ⟨step.value_nonneg hh.le hδ.le _ _,le_rfl⟩
+  exact (oldSeed.mul hh hδ allowance).down
+    (mul_nonneg (pow_nonneg (zero_le_one.trans (le_max_left _ _)) _) fee0) pay
+
+section Returned
+open CriticalEmbedding.Phase1
+variable {ι J S V : Type*} {q : ℕ} [Fintype J] [DecidableEq J] [Fintype ι] [T2Space M]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+local notation "Word" => MixedIntegerWord κ ι S V n q
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ,X)
+
+/-- From a purchased physical word to a slow jet receipt for each of
+its actual velocity quadratures. All shape, Gram and feedback constants
+are selected before h, the two physical exponents and the incoming seed. -/
+theorem exists_purchasedWord_seed_rate
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (basisX : Module.Basis J ℝ (StrongDual ℝ X)) (basis : Module.Basis J ℝ V)
+    (R : MixedInverseRates) (m L : ℕ) (det : ℝ≥0) :
+    ∃ gain : ℝ, ∃ slot : ForcingSeedRate, 1 ≤ gain ∧ slot.loss = (m+2:ℕ) ∧
+      ∀ (D : Word) (e : OpenPartialHomeomorph M X) (he : e ∈ maximalAtlas IM ∞ M)
+      (G : M → Y), ContMDiff IM 𝓘(ℝ,Y) ∞ G → ∀ (μ h δ a β η y : ℝ), |μ| ≤ 1 →
+      ∀ (hh : 0 < h), h ≤ 1 → 0 < δ → 0 ≤ β → 0 ≤ η →
+      (D.exponent = a ∨ D.exponent = a+2*β) → (y = a ∨ y = a+2*β) →
+      let w := h^D.exponent
+      δ ≤ w → w ≤ 1 → 0 < D.determinant → δ^(1/2:ℝ) ≤ (det:ℝ)*D.determinant →
+      gain*(w/(Real.sqrt w*D.determinant)) ≤ 1 →
+      ∀ raw : R.words j basisX basis D e G μ h (m+3+L),
+      ∀ C K (paid : D.sourcePlaced j e G m L μ h C K),
+      let piece := D.purchasedPiece j e G m L μ h C K raw.openDomain raw.inChart paid
+      ∀ (W : QuarticWeight n M) (tab : WeightCarrierTable W) (i : Fin W.count),
+      W.realField i = piece.paid.mode.realField → W.imagField i = piece.paid.mode.imagField →
+      tab.phase i = materialIntegerPhase D.label D.phase D.wavelength →
+      ∀ (old : ForcingSeedRate) (degree : ℕ), old.Pays h δ (β+η) degree D.seed →
+      ∃ fee : ℝ, let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee ∧
+      ForcingJet (m+2) v D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee ∧
+      (old.times slot).Pays h δ (β+η) (degree+1) fee := by
+  obtain ⟨gain,Ct,Cn,hgain,hCt,hCn,select⟩ := exists_mixedWord_feedback_forcing_envelopes
+    (κ := κ) (M := M) (ι := ι) (q := q) j basisX basis m L R.phase R.phaseJet R.shapeJet R.kernel
+    R.rightInverse R.frame R.strength R.immersion R.position R.phase.2 R.phaseJet.2 R.shapeJet.2
+    R.kernel.2 R.rightInverse.2 R.frame.2 R.strength.2 R.immersion.2 R.position.2
+  let P := max R.phase R.phaseJet
+  let t : ℝ≥0 := ⟨Ct,hCt⟩
+  let c : ℝ≥0 := ⟨Cn,hCn⟩
+  refine ⟨gain,mixedVelocitySeedRate (m+2) L P t c det,hgain,rfl,?_⟩
+  intro D e he G smooth μ h δ a β η y hμ hh h1 hδ hβ hη oldWidth nextWidth w dw w1 hΔ floor small
+    raw C K paid piece W tab i hr hi same old degree seed
+  let ell : {s : ℝ // 0 < s} := ⟨Real.sqrt w,Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+  let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (h^y),Real.sqrt_pos.2 (Real.rpow_pos_of_pos hh _)⟩
+  let ratio := gain*(w/((ell:ℝ)*D.determinant))
+  let ep := (|μ|*w*Ct+Cn)/D.determinant
+  let p (d : Fin (L+1)) := ratio^d.val*D.seed*ep
+  let amp (d : Fin (L+1)) := w⁻¹*p d
+  let der (d : Fin (L+1)) := (ell:ℝ)⁻¹*p d
+  let N := m+2
+  have hw := hδ.trans_le dw
+  have phase (l : κ) (hl : l ∈ D.label.support) : ForcingJet N ell D.domain D.samples (fderiv ℝ (D.phase l)) P := by
+    apply ForcingJet.derivative raw.openDomain (raw.phaseSmooth l hl) P.2
+    intro k hk z hz
+    cases k with
+    | zero =>
+      simp only [pow_zero,one_mul,zero_add,norm_iteratedFDeriv_one]
+      exact (raw.phaseValue z hz l hl).trans (le_max_left _ _)
+    | succ k =>
+      have result := raw.phaseJet (k+1) (by omega) (by dsimp [N] at hk; omega) z hz l hl
+      exact result.trans ((mul_le_of_le_one_right R.phaseJet.2 raw.determinant_le_one).trans (le_max_right _ _))
+  have env := select D e he G smooth μ h hh hΔ w1 raw
+  have both := piece.full_velocity_jets he tab i hr hi same hw raw.fastest N ell
+    D.domain D.samples raw.openDomain raw.sample Subset.rfl (fun _ ↦ (P:ℝ)) raw.phaseSmooth phase amp der env
+  let phaseSum := ∑ l ∈ D.label.support, |(D.label l:ℝ)*(w/D.wavelength l)|*(P:ℝ)
+  let fee := (∑ d,der d)+(2:ℝ)^N*phaseSum*(∑ d,amp d)
+  have re : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).1) fee := both.1
+  have im : ForcingJet N ell D.domain D.samples (fun z ↦ (fullIntegerVelocityOperators tab e z (some i)).2) fee := both.2
+  have zero : 0 ≤ phaseSum := Finset.sum_nonneg fun l _ ↦ mul_nonneg (abs_nonneg _) P.2
+  have pBound := forcingSeed_phase_sum D.label D.wavelength hw P.2 raw.fastest raw.mass
+  have gain0 : 0 ≤ ratio := mul_nonneg (zero_le_one.trans hgain) (div_nonneg hw.le (mul_nonneg ell.property.le hΔ.le))
+  refine ⟨(max 1 ((v:ℝ)/(ell:ℝ)))^N*fee,re.change_width le_rfl Subset.rfl Subset.rfl,
+    im.change_width le_rfl Subset.rfl Subset.rfl,?_⟩
+  exact returned_fee_seed_rate N L P t c det hh h1 hδ hβ hη oldWidth nextWidth dw w1 hΔ floor hμ
+    zero pBound gain0 small seed
+
+end Returned
+
+/-- A local sum over mixed pieces pays both the old primary overlap and
+the actual number of occupied cut cells. Empty and repeated labels are
+handled by the finite pair injection, before the velocity fees are added. -/
+def mixedActiveSeedRate (degree : ℕ) (primary cuts word : ForcingSeedRate) : ForcingSeedRate :=
+  ⟨cuts.coefficient*(1+2*primary.coefficient)^degree*word.coefficient,
+    cuts.loss+(degree:ℝ≥0)*primary.loss+word.loss⟩
+
+theorem forcingSeed_mixed_slot_mass {I Cut : Type*} [DecidableEq I] [DecidableEq Cut]
+    (active : Finset I) (cells : Finset Cut) (cut : I → Cut) (labels : I → Label) (P : Finset κ)
+    (degree r : ℕ) (f : I → ℝ) {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (primary pieces source : ForcingSeedRate) (many : primary.Pays h δ τ 0 (P.card:ℝ))
+    (held : pieces.Pays h δ τ 0 (cells.card:ℝ)) (inCut : ∀ i ∈ active, cut i ∈ cells)
+    (supported : ∀ i ∈ active, labels i ∈ integerPrimaryWords P degree)
+    (unique : Set.InjOn (fun i ↦ (cut i,labels i)) (active:Set I))
+    (single : ∀ i ∈ active, source.Pays h δ τ r (f i)) :
+    (mixedActiveSeedRate degree primary pieces source).Pays h δ τ r (∑ i ∈ active,f i) := by
+  have capCount (A : ForcingSeedRate) {x : ℝ} (p : A.Pays h δ τ 0 x) :
+      x ≤ (A.coefficient:ℝ)*h^(-((A.loss:ℝ)*τ)) := by
+    simpa only [ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one,neg_mul] using p.bound
+  have sum := mixedWord_active_source_price active cells cut labels P degree r f hh small hδ
+    primary.coefficient.2 source.coefficient.2 pieces.coefficient.2 (mul_nonneg primary.loss.2 hτ)
+    (capCount primary many) (capCount pieces held) inCut supported unique
+    (fun i hi ↦ by simpa only [ForcingSeedRate.value,neg_mul] using (single i hi).bound)
+  refine ⟨Finset.sum_nonneg (fun i hi ↦ (single i hi).nonneg),?_⟩
+  convert sum using 1
+  unfold ForcingSeedRate.value mixedActiveSeedRate
+  push_cast
+  ring_nf
+
+/-- Adding the actual mean and dropping the zero-germ exterior yields
+the mass of the same list of velocity slots used in the Gram. -/
+theorem forcingSeed_weight_mass {I : Type*} [Fintype I] [DecidableEq I]
+    (active : Finset I) (fees : Option I → ℝ) (outside : ∀ i, i ∉ active → fees (some i) = 0)
+    {h δ τ : ℝ} (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (r : ℕ)
+    (mean modes : ForcingSeedRate) (smoothPart : mean.Pays h δ τ r (fees none))
+    (finitePart : modes.Pays h δ τ r (∑ i ∈ active,fees (some i))) :
+    (mean.plus modes).Pays h δ τ r (∑ i,fees i) := by
+  have all : (∑ i, fees (some i)) = ∑ i ∈ active,fees (some i) :=
+    (Finset.sum_subset (Finset.subset_univ active) (fun i _ hi ↦ outside i hi)).symm
+  rw [Fintype.sum_option,all]
+  first | exact smoothPart.add hh small hδ hτ finitePart
+        | simpa only [add_comm] using smoothPart.add hh small hδ hτ finitePart
+
+/-- A strictly positive majorant can be elected for all words including
+dormant ones. This adds one to the fixed coefficient and keeps the same
+loss coefficient and physical degree. -/
+def ForcingSeedRate.positiveRate (A : ForcingSeedRate) : ForcingSeedRate := ⟨1+A.coefficient,A.loss⟩
+
+theorem ForcingSeedRate.positiveRate_spec (A : ForcingSeedRate) {h δ τ : ℝ} (hh : 0 < h) (hδ : 0 < δ)
+    (d : ℕ) : 0 < A.positiveRate.value h δ τ d ∧ A.value h δ τ d ≤ A.positiveRate.value h δ τ d := by
+  have coef : (0:ℝ) < (1+(A.coefficient:ℝ)) := by positivity
+  have hp := Real.rpow_pos_of_pos hh (-(A.loss:ℝ)*τ)
+  have dp := Real.rpow_pos_of_pos hδ (-3*(d:ℝ)/2)
+  constructor
+  · exact mul_pos (mul_pos (by simpa [positiveRate] using coef) hp) dp
+  · apply mul_le_mul_of_nonneg_right _ dp.le
+    apply mul_le_mul_of_nonneg_right _ hp.le
+    change (A.coefficient:ℝ) ≤ ((1+A.coefficient:ℝ≥0):ℝ)
+    simp
+
+/-- Elect precisely the two rate fields used in MixedStageInput.seedBound
+once the raw geometric losses are fixed. The determinant, angular and
+mean entries continue to be those selected for this stage. -/
+def ForcingSeedRate.stageRates (A : ForcingSeedRate) (base : MixedStageRates) (τ : ℝ) : MixedStageRates :=
+  { base with seed := A.positiveRate.coefficient, seedLoss := (A.loss:ℝ)*τ }
+
+section Elected
+variable {ι S V : Type*} {q : ℕ}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+local notation "Word" => MixedIntegerWord κ ι S V n q
+local notation "Rows" => (X → StrongDual ℝ S) × (X → StrongDual ℝ S)
+
+/-- Create the two input fields and price before invoking the mixed
+inverse. The body remains the true nonzero support of these very fields.
+The window, old phases, determinant and shape geometry are inherited
+from the geometric cell. -/
+def MixedIntegerWord.withFoldedSeed (D : Word) (rows : Rows) (rate : ForcingSeedRate)
+    (h δ τ : ℝ) (i : Fin 3) : Word :=
+  { D with forcing := rows, seed := rate.positiveRate.value h δ τ i.val }
+
+/-- The algebraic stage bound and the genuine dual jet input hold for
+the same elected word. The computed seed did not have to be known
+before differentiating the old fields. -/
+theorem MixedIntegerWord.withFoldedSeed_input (D : Word) (rows : Rows) (N : ℕ) (ell : ℝ)
+    {h δ τ actual : ℝ} (hh : 0 < h) (hδ : 0 < δ) (i : Fin 3)
+    (rate : ForcingSeedRate) (template : MixedStageRates)
+    (computed : IntegerReturnInput D.domain D.samples D.outerBody ell N actual rows)
+    (price : rate.Pays h δ τ i.val actual) :
+    let out := D.withFoldedSeed rows rate h δ τ i
+    let chosen := rate.stageRates template τ
+    0 < out.seed ∧ IntegerReturnInput out.domain out.samples out.outerBody ell N out.seed out.forcing ∧
+      out.seed ≤ (chosen.seed:ℝ)*h^(-chosen.seedLoss)*δ^(-3*(i.val:ℝ)/2) := by
+  intro out chosen
+  have hp := rate.positiveRate_spec hh hδ i.val
+  have lift : actual ≤ out.seed := price.bound.trans hp.2
+  refine ⟨hp.1,⟨computed.1,computed.2.1,computed.2.2.1,?_⟩,?_⟩
+  · intro k hk z hz
+    exact ⟨(computed.2.2.2 k hk z hz).1.trans lift,(computed.2.2.2 k hk z hz).2.trans lift⟩
+  · apply le_of_eq
+    dsimp only [out,chosen,withFoldedSeed,ForcingSeedRate.stageRates,ForcingSeedRate.positiveRate,ForcingSeedRate.value]
+    rw [neg_mul]
+
+/-- Elect the actual word used by MixedStageInput. Both folded rows
+and the positive seed are computed from the old velocity tables on the
+same geometric cell. No bound on a preexisting outgoing seed is supplied. -/
+theorem elected_folded_word_from_velocity_tables
+    (D : Word) (j : S ≃ₗ[ℝ] SymmetricSquare X) {A B C : QuarticWeight n M} {pa : WeightCarrierTable A}
+    {pb : WeightCarrierTable B} {pc : WeightCarrierTable C} (ka : LiftedWeightCarriers pa Label)
+    (kb : LiftedWeightCarriers pb Label) (kc : LiftedWeightCarriers pc Label)
+    (e ob : OpenPartialHomeomorph M X) (i : Fin 3) (mask : X → ℝ)
+    (N : ℕ) (ell : {s : ℝ // 0 < s}) (one : (ell:ℝ) ≤ 1) (U : Set X)
+    (openU : IsOpen U) (openΩ : IsOpen D.domain) (inside : D.samples ⊆ D.domain)
+    (a : Option (Fin A.count) → ℝ) (b : Option (Fin B.count) → ℝ) (c : Option (Fin C.count) → ℝ)
+    (T : ℝ≥0) (P : ℝ) (cutoff : ForcingJet N ell D.domain D.samples mask P)
+    (off : ∀ y ∈ D.domain, y ∉ D.outerBody → mask y = 0)
+    (cut R₁ R₂ R₃ : ForcingSeedRate) (base : MixedStageRates) {h δ τ : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ) (maskPaid : cut.Pays h δ τ 0 P) :
+    let R := (ob : M → X) ∘ (e.symm : X → M)
+    let rows := quarticFoldedSourceRows j ka kb kc e ob D.label i mask
+    let rate := foldedPhysicalSeedRate j N T cut R₁ R₂ R₃ i
+    let out := D.withFoldedSeed rows rate h δ τ i
+    let prices := rate.stageRates base τ
+    ContDiffOn ℝ ∞ R D.domain → MapsTo R D.domain U →
+    (∀ z ∈ D.samples, ∀ k, 1 ≤ k → k ≤ N+1 → ‖iteratedFDeriv ℝ k R z‖ ≤ (T:ℝ)^k) →
+    FullVelocityJetTable pa ob N ell U (R '' D.samples) a → R₁.Pays h δ τ 0 (∑ l,a l) →
+    (1 ≤ i.val → FullVelocityJetTable pb ob N ell U (R '' D.samples) b ∧ R₂.Pays h δ τ 1 (∑ l,b l)) →
+    (2 ≤ i.val → FullVelocityJetTable pc ob N ell U (R '' D.samples) c ∧ R₃.Pays h δ τ 2 (∑ l,c l)) →
+    out.forcing = rows ∧ out.label = D.label ∧ 0 < out.seed ∧
+      IntegerReturnInput D.domain D.samples D.outerBody ell N out.seed out.forcing ∧
+      out.seed ≤ (prices.seed:ℝ)*h^(-prices.seedLoss)*δ^(-3*(i.val:ℝ)/2) := by
+  intro R rows rate out prices reg maps tr first primary second third
+  have both := quarticFoldedSourceRows_prepaid_seed j ka kb kc e ob D.label i mask N ell one U
+    D.domain D.samples D.outerBody openU openΩ inside a b c T P cutoff off cut R₁ R₂ R₃ hh small hδ hτ
+    maskPaid reg maps tr first primary second third
+  exact ⟨rfl,rfl,D.withFoldedSeed_input rows N ell hh hδ i rate base both.1 both.2⟩
+
+end Elected
+
+/-- A cutoff selected on cells of size h to the power of its geometric
+loss has one such factor per derivative. The unscaled derivative table
+and the observation radius determine its Nth order rate. -/
+theorem forcingSeed_cutoff_rate (N : ℕ) (ell : {s : ℝ // 0 < s}) (smallWidth : (ell:ℝ) ≤ 1)
+    (Ω Z : Set X) (mask : X → ℝ) (smooth : ContDiffOn ℝ ∞ mask Ω)
+    (C b : ℝ≥0) (h δ τ : ℝ) (hh : 0 < h) (small : h ≤ 1) (hτ : 0 ≤ τ)
+    (raw : ∀ k ≤ N, ∀ y ∈ Z, ‖iteratedFDeriv ℝ k mask y‖ ≤ (C:ℝ)*h^(-(k:ℝ)*(b:ℝ)*τ)) :
+    let rate : ForcingSeedRate := ⟨C,(N:ℝ≥0)*b⟩
+    ForcingJet N ell Ω Z mask (rate.value h δ τ 0) ∧ rate.Pays h δ τ 0 (rate.value h δ τ 0) := by
+  intro rate
+  have eq : rate.value h δ τ 0 = (C:ℝ)*h^(-(N:ℝ)*(b:ℝ)*τ) := by
+    simp [rate,ForcingSeedRate.value,neg_mul]
+  have fee : 0 ≤ rate.value h δ τ 0 := by rw [eq]; exact mul_nonneg C.2 (Real.rpow_nonneg hh.le _)
+  refine ⟨⟨smooth,smooth.of_le (by simp),fee,?_⟩,⟨fee,le_rfl⟩⟩
+  intro k hk z hz
+  have order : (k:ℝ)*(b:ℝ)*τ ≤ (N:ℝ)*(b:ℝ)*τ :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by exact_mod_cast hk) b.2) hτ
+  rw [eq]
+  exact ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ ell.property.le smallWidth)).trans
+    (raw k hk z hz)).trans (mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_ge hh small (by linarith only [order])) C.2)
+
+/-- Apply a fixed chart transport tariff to an actual slot receipt.
+It changes the coefficient while keeping the physical delta degree. -/
+theorem ForcingSeedRate.Pays.chart {A : ForcingSeedRate} {h δ τ x y : ℝ} {r : ℕ}
+    (hh : 0 < h) (hδ : 0 < δ) (fee : A.Pays h δ τ r x) (T : ℝ≥0)
+    (pos : 0 ≤ y) (read : y ≤ (T:ℝ)*x) :
+    ((ForcingSeedRate.fixed T).times A).Pays h δ τ r y := by
+  have unit : (ForcingSeedRate.fixed T).Pays h δ τ 0 (T:ℝ) :=
+    ForcingSeedRate.fixed_pays T.2 le_rfl
+  simpa only [Nat.zero_add] using ((unit.mul hh hδ fee).down pos read)
+
+/-- The slot list below is exactly one physical mean and the original
+localized positions, each at its previously purchased fee. A chart
+transition may have its own fixed tariff. -/
+theorem forcingSeed_observed_mixed_weight_mass {I Cut : Type*} [Fintype I] [DecidableEq I] [DecidableEq Cut]
+    (active : Finset I) (cells : Finset Cut) (cut : I → Cut) (labels : I → Label) (P : Finset κ)
+    (degree r : ℕ) (fees : Option I → ℝ) (native : I → ℝ) {h δ τ : ℝ}
+    (hh : 0 < h) (small : h ≤ 1) (hδ : 0 < δ) (hτ : 0 ≤ τ)
+    (primary pieces word mean : ForcingSeedRate) (T : ℝ≥0)
+    (many : primary.Pays h δ τ 0 (P.card:ℝ)) (held : pieces.Pays h δ τ 0 (cells.card:ℝ))
+    (inCut : ∀ i ∈ active, cut i ∈ cells) (support : ∀ i ∈ active, labels i ∈ integerPrimaryWords P degree)
+    (unique : Set.InjOn (fun i ↦ (cut i,labels i)) (active:Set I))
+    (nativePaid : ∀ i ∈ active, word.Pays h δ τ r (native i))
+    (transferred : ∀ i ∈ active, 0 ≤ fees (some i) ∧ fees (some i) ≤ (T:ℝ)*native i)
+    (off : ∀ i, i ∉ active → fees (some i) = 0) (meanPaid : mean.Pays h δ τ r (fees none)) :
+    (mean.plus (mixedActiveSeedRate degree primary pieces ((ForcingSeedRate.fixed T).times word))).Pays
+      h δ τ r (∑ i,fees i) := by
+  apply forcingSeed_weight_mass active fees off hh small hδ hτ r _ _ meanPaid
+  apply forcingSeed_mixed_slot_mass active cells cut labels P degree r (fun i ↦ fees (some i))
+    hh small hδ hτ primary pieces _ many held inCut support unique
+  intro i hi
+  exact (nativePaid i hi).chart hh hδ T (transferred i hi).1 (transferred i hi).2
+
+/-- Propagate the actual source receipts in chronological weight order.
+The first prior source feeds the second velocity list, then the second
+source feeds the third list. The mean and occupied-cell rates are supplied
+separately from the unit inverse and its material partitions. -/
+def quarticSuccessiveSeedRates {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (N : Fin 3 → ℕ) (T : Fin 3 → ℝ≥0)
+    (mask : Fin 3 → ForcingSeedRate) (primary : ForcingSeedRate)
+    (primaryCount : ForcingSeedRate) (cuts word mean : Fin 2 → ForcingSeedRate) (chart : Fin 2 → ℝ≥0) :
+    (Fin 3 → ForcingSeedRate) × (Fin 3 → ForcingSeedRate) :=
+  let z := ForcingSeedRate.fixed 0
+  let first := foldedPhysicalSeedRate j (N 0) (T 0) (mask 0) primary z z 0
+  let secondVel := (mean 0).plus (mixedActiveSeedRate 2 primaryCount (cuts 0) ((ForcingSeedRate.fixed (chart 0)).times (first.positiveRate.times (word 0))))
+  let second := foldedPhysicalSeedRate j (N 1) (T 1) (mask 1) primary secondVel z 1
+  let thirdVel := (mean 1).plus (mixedActiveSeedRate 3 primaryCount (cuts 1) ((ForcingSeedRate.fixed (chart 1)).times (second.positiveRate.times (word 1))))
+  let third := foldedPhysicalSeedRate j (N 2) (T 2) (mask 2) primary secondVel thirdVel 2
+  (![first,second,third],![primary,secondVel,thirdVel])
+
+/-- Choose beta and eta only after the finite grade-dependent source
+and count loss coefficients have been computed. Each stage's full
+MixedStageInput.reserve then fits in its paper allowance. -/
+theorem exists_seed_feedback_parameters (n r : ℕ) :
+    ∃ L : ℕ, 4 < ((L+1:ℕ):ℝ)*physicalFeedbackMargin r ∧ 3 ≤ physicalFeedbackGain r*((L+1:ℕ):ℝ) ∧
+      ∀ (primary : ℝ≥0) (cuts : Fin 3 → ℝ≥0) (seed : Fin 3 → ForcingSeedRate),
+      ∃ P : PhysicalFeedbackParameters n r, ∀ i : Fin 3,
+        (cuts i:ℝ)*(P.β+P.η)+((i.val+2:ℕ):ℝ)*((primary:ℝ)*(P.β+P.η))+
+          ((seed i).loss:ℝ)*(P.β+P.η) ≤ 1/40 := by
+  obtain ⟨L,d,gain,buy⟩ := exists_physicalFeedback_parameters n r
+  refine ⟨L,d,gain,?_⟩
+  intro primary cuts seed
+  let total := fun i : Fin 3 ↦ (cuts i:ℝ)+((i.val+2:ℕ):ℝ)*(primary:ℝ)+((seed i).loss:ℝ)
+  obtain ⟨P,paid⟩ := buy Finset.univ total
+  refine ⟨P,?_⟩
+  intro i
+  have less := paid i (Finset.mem_univ i)
+  unfold total at less
+  linarith only [show (cuts i:ℝ)*(P.β+P.η)+((i.val+2:ℕ):ℝ)*((primary:ℝ)*(P.β+P.η))+
+    ((seed i).loss:ℝ)*(P.β+P.η) =
+    ((cuts i:ℝ)+((i.val+2:ℕ):ℝ)*(primary:ℝ)+((seed i).loss:ℝ))*(P.β+P.η) by ring,less]
+
+#print axioms elected_folded_word_from_velocity_tables
+#print axioms forcingSeed_observed_mixed_weight_mass
+#print axioms quarticFoldedSourceRows_prepaid_seed
+#print axioms exists_purchasedWord_seed_rate
+#print axioms forcingSeed_mixed_slot_mass
+#print axioms MixedIntegerWord.withFoldedSeed_input
+#print axioms exists_seed_feedback_parameters
+end CriticalEmbedding.Convergence
+end
