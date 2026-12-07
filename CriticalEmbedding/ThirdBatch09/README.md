@@ -498,3 +498,74 @@ degree zero. Actual global means, support, local identities and the
 previously selected primitive bound remain real obligations. In particular,
 the new fee is chosen after G/T/history, so it is not a uniform fee before
 all later physical scales. Work continues on that same-family distinction.
+
+## MTJ1 continued: finite degree-zero affine source (frozen interface)
+
+This continues the same C-delegated MTJ1 node and sole canonical path. No
+other source path or node is claimed. The four interfaces below are frozen
+before their implementations. The original six interfaces and failed
+upstream build record remain unchanged.
+
+Use the existing section parameters, with X=E n, Cov=StrongDual ℝ S,
+IM=𝓘(ℝ,X), Pos={v:ℝ // 0<v}, and Ω carrying its original measurable space.
+The actual definitions are:
+
+~~~lean
+def NormalMeanChart.zeroMeanOffset
+    (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+    (z : X) : Cov
+
+def NormalMeanChart.zeroMeanResponse
+    (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+    (z : X) : Cov →L[ℝ] Cov
+
+theorem NormalMeanChart.materialMeanDifference_zero_eq_affine
+    (D : NormalMeanChart S k F e σ)
+    (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω)
+    (table : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := IM) (M := M)) (C : ℝ) :
+    D.materialMeanDifference A table T C 0 =
+      fun z ↦ C • D.zeroMeanOffset A z +
+        D.zeroMeanResponse A z (D.readGlobalMeanTensor T z)
+
+theorem MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response
+    (table : MaterialPrimaryTable A)
+    (T : SymmetricTensorSection (I := IM) (M := M))
+    (C : ℝ) (N : ℕ) (v : Pos) (Z : Set X) (inside : Z ⊆ D.domain)
+    (C_Z C_U C_T : ℝ)
+    (off : ForcingJet N v D.domain Z (D.zeroMeanOffset A) C_Z)
+    (resp : ForcingJet N v D.domain Z (D.zeroMeanResponse A) C_U)
+    (tensor : ForcingJet N v D.domain Z (chartTensorField e T.val) C_T) :
+    ForcingJet N v D.domain Z (D.materialMeanDifference A table T C 0)
+      (|C| * C_Z + (2:ℝ)^N * C_U *
+        (‖integerFeedbackStressRead D.stress‖ * C_T))
+~~~
+
+Inside the actual domain, let B be A at that same point. The offset is
+B.leading (B.selected 0 1 0); the response sends H to
+B.leading (B.selected 1 0 H) - H. Both are zero outside the domain. The
+response is linear because the original projection, coordinates, Gram
+inverse, inner-product functional and finite column synthesis are linear
+in H. Its continuity uses the already finite-dimensional covector space.
+The positive offset contains exactly the original guard-squared weights;
+the response contains exactly the original mask-squared signed solve.
+Neither contains the later tensor T or the scalar C.
+
+The reuse DAG is the original finite menu linearity, then
+MaterialPrimaryTable.operator_zero and constructedMeanGrade_initial, then
+the full degree-zero field identity, then the existing fixed stress
+reader, ForcingJet.linear/scale/bilinear/add/congr. The bilinear map is
+ContinuousLinearMap.id on Cov →L[ℝ] Cov, with norm_id_le. This keeps arbitrary
+N, empty Z, zero-dimensional fibers and arbitrary real C. The identity
+applies to every original material table and hence to G.table pol with
+the same native volume and degree-zero history.
+
+The new route consumes actual offset/response budgets on the same open
+domain, priced on Z; it does not ask for the complete difference's
+smoothness or derivative budget. To buy those component prices before
+physical scales, the existing normalized compact-profile theorem still
+needs the same joint material family, its controlled inverse and a true
+local field identity. Individually chosen menus or pointwise bounds do not
+supply these derivative or uniformity obligations.

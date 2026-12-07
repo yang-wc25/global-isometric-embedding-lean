@@ -2943,7 +2943,28 @@
         7488799581,
         7488857188
       ],
-      "import_blocker_analysis": "SpatialMaterialRows already imports all four other direct roots through the existing material/physical chains. Removing their redundant direct imports would not shrink this target's actual dependency closure, so it is not a repair."
+      "import_blocker_analysis": "SpatialMaterialRows already imports all four other direct roots through the existing material/physical chains. Removing their redundant direct imports would not shrink this target's actual dependency closure, so it is not a repair.",
+      "affine_degree_zero_extension": {
+        "status": "phase-one interfaces and DAG frozen before implementation; same MTJ1 path and node",
+        "purpose": "Derive the actual degree-zero full covector difference from T-independent original finite menu offset and response prices, with no external difference smoothness or G.Coefficients assumption.",
+        "definitions": {
+          "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanOffset": "(D : NormalMeanChart S k F e sigma) (A : (z : D.domain) -> PhysicalMeanCover D z.1 z.2 Omega) (z : E n) : StrongDual Real S; inside D.domain use the original (A z).leading ((A z).selected 0 1 0), else zero.",
+          "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse": "Same D/A/z; result (StrongDual Real S) ->L[Real] (StrongDual Real S). Inside the domain its action is exactly H |-> (A z).leading ((A z).selected 1 0 H) - H, else the zero continuous linear map."
+        },
+        "public_theorems": {
+          "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine": "For the same D, A, table, T and arbitrary real C, the original materialMeanDifference A table T C 0 equals the full function z |-> C smul zeroMeanOffset A z + zeroMeanResponse A z (readGlobalMeanTensor T z). No new hypotheses.",
+          "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response": "For arbitrary N, positive v, Z subset D.domain, and actual ForcingJet N v D.domain Z prices C_Z/C_U/C_T on the offset/response/original chartTensorField, derive the ForcingJet of the same materialMeanDifference at degree zero with price abs(C)*C_Z + 2^N*C_U*(norm(integerFeedbackStressRead D.stress)*C_T)."
+        },
+        "dependencies": [
+          "Existing PhysicalMeanCover.selected/leading and PhysicalMeanMenu.intensity/gramCoefficient/fullMean/column; use the original actual angular columns.",
+          "Existing NormalMeanChart.projectMean, original coordinates and matrixExponentialHessian inverse are linear in the target. The finite sum minus identity is a real linear map; finite-dimensional domain supplies continuity.",
+          "MaterialPrimaryTable.operator_zero and constructedMeanGrade_initial identify the actual degree-zero recursion with the same original leading field.",
+          "Existing readGlobalMeanTensor_eq_fixedStressRead plus ForcingJet.linear, scale, bilinear, add and congr.",
+          "ContinuousLinearMap.id on the covector endomorphism space is the actual evaluation bilinear map; norm_id_le holds also in zero dimension."
+        ],
+        "quantifier_limits": "Offset/response are independent of T and C. Their actual ForcingJet budgets remain supplied on the same open domain and possibly smaller Z. A pointwise menu, signs, or a per-family fee is not a uniform cross-scale derivative budget.",
+        "remaining": "Use existing compact normalized profile fees only after the real joint family/window identity and inverse control have been proved; no choice of a new late-stage primitive constant."
+      }
     }
   ],
   "additional_claims": [
