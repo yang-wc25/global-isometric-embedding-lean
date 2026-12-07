@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:48:30Z",
+  "commit_sha": "366827ae16d61901b78f26b4062aa3c500897afc",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSphereFamily",
+    "CriticalEmbedding.Stress.ReferenceNormalSphereFamilyChecks"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_parameter_hasDerivAt",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_eq_coefficientSpherePath",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_hasFDerivAt_parameter",
+    "CriticalEmbedding.Stress.referenceNormalSphereSpray_contMDiff_operator"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/Stress/ReferenceNormalSphereFamily.lean": {
+      "bytes": 11415,
+      "git_blob_sha": "9e3bd08c7b4c295bb5e699fab4d15cdb7d3e4144"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSphereFamilyChecks.lean": {
+      "bytes": 736,
+      "git_blob_sha": "ee0c9496b0ae4484f5635d3831922b43e7059e7f"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSphereFamily CriticalEmbedding.Stress.ReferenceNormalSphereFamilyChecks",
+      "exit_code": 0,
+      "duration_sec": 41.14,
+      "output_bytes": 29942
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.51,
+      "output_bytes": 5646
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 69.64
+}
