@@ -128,6 +128,12 @@ import CriticalEmbedding.Coefficients.NativeFullRankElection
 import CriticalEmbedding.Coefficients.CoupledFundedInertia
 import CriticalEmbedding.Coefficients.CoupledMasterRank
 import CriticalEmbedding.Coefficients.InstalledPhaseBudgets
+import CriticalEmbedding.Coefficients.RewrittenComplexSection
+import CriticalEmbedding.Coefficients.RewrittenPrefixElection
+import CriticalEmbedding.Coefficients.NativeAngularReadings
+import CriticalEmbedding.Coefficients.NativeGammaKernel
+import CriticalEmbedding.Coefficients.NativeRewrittenSeed
+import CriticalEmbedding.Coefficients.NativeNormalEnergySeed
 
 /-!
 # Coefficients mainline exports
@@ -261,4 +267,11 @@ all deletion bounds, every finite jet order and the exact G05 returns.
 The real old characters and three public phases pay one common finite
 derivative budget on the chosen C05 chart buffers, including all fitted
 master detector envelopes.
+The same raw election now includes the full effective graph's complex
+rank-sixteen tests and the actual restored scalar prefixes with all
+cutoff derivative terms. Original symmetric-product evaluations turn
+the true coupled master independence into surjectivity of the original
+held map and its exact kernel dimension 2n-1. Angular variation uses
+the same integer characters on the original torus, and the strengthened
+seed keeps these conclusions together with both inertia bounds.
 -/
