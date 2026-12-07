@@ -1410,3 +1410,13 @@ LG1匿名消费原linarith only漏选原ha₀。两名独立审读确认负赋�
 LG1固定图3899源，相对前两图并集3905新增79；12lower的71份新trace/409出口只做存在与sidecar比对，不能写成freshness或全payload验证。另15件Positive供方确已全SHA复核，2147501B，仍仅隔离补层计划。五份旧项目源的缺席/同Git供方，以及v2生效source/query身份边界均明确归档。主定理端到端OPEN，持续推进。
 
 LG1 v2两查询也已依原生成器在隔离根准备，私名副本精确逆还原5235B；公开1型/1公理、私有2型/8公理，原1451B机械证明片段同字。另存完整查询契约3a91e464…与1306B独审票；仍0原生输出。
+
+## LG1 prepared runtime and exact forcing/endpoint review
+
+See [verification/lg1-runtime-preparation-01/README.md](verification/lg1-runtime-preparation-01/README.md). This is additive evidence only: 0 canonical Lean changes, 0 new mathematical claims and 0 new native acceptances.
+
+The new LG1 controller is 25104 bytes, SHA-256 `d13489618beee7298b75fd923f1986475010c90ab1d83d9466ed0f43b892b84d`; the 132-input prepared policy is 21851 bytes, SHA-256 `5df3b003932b324ecf3c57b9716845baaec305a35841e003f839b1a4e24c15fc`. Both have root and original independent source reviews. Their six-command plan, actual predecessor gates, original shared-lock identity, inherited descendant cleanup, same v2 source binding, 39 foreign products and complete 1/1 then 2/8 type/axiom inventories are explicit. Future approval fields remain null.
+
+The isolated supplement contains 15 cache files and five pinned source files, all actually checked. None of those five host modules was restored at this checkpoint. First-suite session 21194 was still RUNNING at 2026-12-07T00:48:43.534946+00:00; the archived report and full observed growing prefixes are not a terminal result. Historical 89980 stays UNKNOWN and its original evidence is unchanged.
+
+Independent mathematical source checks distinguish the projected general forcing from the exact mixed and mean image inputs, and confirm the public target's original-g and topological quantifiers. The current endpoint remains conditional on a common actual history and all displayed budgets. Theorem 1 remains OPEN; the original three direct agents continue within the existing scope.

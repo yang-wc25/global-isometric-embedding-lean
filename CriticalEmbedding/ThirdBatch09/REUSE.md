@@ -484,3 +484,11 @@ LG1仅补用原ha₀来完成匿名消费里的线性比较，不添任何数学
 LG1固定源码增量79=7CE+22GE+50Mathlib，有5份旧CE本地缺文件待原字恢复。新39 foreign CE/6直接源图和12旧lower的trace/sidecar清单已归档，后者只证存在不证Lake新鲜度。唯一未在12lower中的Positive已有同pin15文件、2147501B可复用；只计划最低优先级的最小补层，不动原provider票或在途upper。未来canonical/direct/query须明确绑定同一个LG1 v2候选，宿主旧5228B和有效5235B分别记录。
 
 以上全部属于实际编译前的复用/修补准备；首包仍在运行，后继未排队。上一a4d59837的双全文读回原票随包保留，完整主定理与上游actual forcing/residual支付仍OPEN。
+
+## LG1 prepared continuation and exact image/endpoint reuse
+
+The additive [LG1 runtime checkpoint](verification/lg1-runtime-preparation-01/README.md) reuses the reviewed recovery workspace and the exact SC1 predecessor instead of changing their fixed inputs. The LG1 strict view uses the same package upper and bottom-to-top lowers as canonical; only the reviewed Positive supplement is added below the two existing Mathlib lowers. Its 39 foreign CE module paths and six direct imports are fixed from source. New-cache existence is not a freshness or native proof claim.
+
+For original Q01 pure returns, B08's row-coefficient decomposition supplies an image functional with the complementary stress error retained. PI2.C receives the correctly normalized physical two-slot image part, while mixed and mean producers must supply their own exact full-kernel equations on the same Fbar. The source review preserves the factor of two for mixed forcing and the existing half in the mean normal coefficient.
+
+The endpoint review reuses the established B10/TB10 and original Endpoint analysis, and adds current complete declaration heads plus the actual original-g residual and auxiliary-distance roles. It preserves empty and arbitrary finite-component sources, nonorientability and the one-map conclusion. The absolute geometry constant and the common actual construction history remain upstream obligations. No new node or weakened theorem was introduced.
