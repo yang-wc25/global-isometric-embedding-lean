@@ -102,6 +102,22 @@ theorem compactSparseAtlasCores (atlas : FiniteJetAtlas I M) :
     (u := U) (fun c => isOpen_extChartAt_source (I := I) (c : M)) (fun _ => Set.toFinite _) cover
   exact ⟨K,fun c => (hclosed c).isCompact,hsub,fun x => mem_iUnion.mp (hKC.ge (mem_univ x))⟩
 
+private def namedSparseEntry (w : JointNumberSpace O U A L B R)
+    (α : RegisteredInputs L R U J → Fin n → ℝ) (k : Fin n) : RegisteredNames O A B J → ℂ
+  | .inl i => ((∑ t : L, (w (.inl (i,t)) : ℂ) * (α (.inl t) k : ℂ)) +
+      ∑ t : R, (w (.inr (.inl (i,t))) : ℂ) * (α (.inr (.inl t)) k : ℂ)) +
+      ∑ t : U, (w (.inr (.inr (.inl (i,t)))) : ℂ) * (α (.inr (.inr (.inl t))) k : ℂ)
+  | .inr (.inl i) => ∑ t : L, (w (.inr (.inr (.inr (.inl (i,t))))) : ℂ) * (α (.inl t) k : ℂ)
+  | .inr (.inr (.inl i)) => ∑ t : R, (w (.inr (.inr (.inr (.inr (i,t))))) : ℂ) * (α (.inr (.inl t)) k : ℂ)
+  | .inr (.inr (.inr i)) => α (.inr (.inr (.inr i))) k
+
+private theorem actualSparseColumns_entry (ord : Fin v ≃ RegisteredNames O A B J)
+    (w : JointNumberSpace O U A L B R) (α : RegisteredInputs L R U J → Fin n → ℝ)
+    (k : Fin n) (j : Fin v) : actualSparseColumns ord w α k j = namedSparseEntry w α k (ord j) := by
+  unfold actualSparseColumns
+  simp only [Matrix.of_apply]
+  rcases ord j with i | (i | (i | i)) <;> rfl
+
 /-- Entrywise continuity of the real numerical matrices and original
 firsts in the complexified material frame. -/
 theorem continuous_actualSparseColumns (ord : Fin v ≃ RegisteredNames O A B J) :
@@ -116,20 +132,44 @@ theorem continuous_actualSparseColumns (ord : Fin v ≃ RegisteredNames O A B J)
   intro k
   apply continuous_pi
   intro j
-  rcases he : ord j with o | (l | (r | i))
-  · simp only [actualSparseColumns,Matrix.of_apply,he,registerSynthesis,Sum.elim_inl,Matrix.add_apply,
-      Matrix.mul_apply,Matrix.map_apply]
-    exact ((continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inl t) k))).add
+  simp only [actualSparseColumns_entry]
+  rcases ord j with i | (i | (i | i))
+  · exact ((continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inl t) k))).add
       (continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inr (.inl t)) k)))).add
       (continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inr (.inr (.inl t))) k)))
-  · simp only [actualSparseColumns,Matrix.of_apply,he,registerSynthesis,Sum.elim_inr,Sum.elim_inl,
-      Matrix.mul_apply,Matrix.map_apply]
-    exact continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inl t) k))
-  · simp only [actualSparseColumns,Matrix.of_apply,he,registerSynthesis,Sum.elim_inr,Sum.elim_inl,
-      Matrix.mul_apply,Matrix.map_apply]
-    exact continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inr (.inl t)) k))
-  · simpa only [actualSparseColumns,Matrix.of_apply,he,registerSynthesis,Sum.elim_inr] using
-      ha (.inr (.inr (.inr i))) k
+  · exact continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inl t) k))
+  · exact continuous_finsetSum _ (fun t _ => (hw _).mul (ha (.inr (.inl t)) k))
+  · exact ha (.inr (.inr (.inr i))) k
+
+private theorem finiteSparseGraphWindow {P X : Type*} [PseudoMetricSpace P] [TopologicalSpace X] [CompactSpace X]
+    (C Δ : ℕ) (w₀ : P) (A₀ : P × X → Matrix (Fin n) (Fin v) ℂ) (hA : Continuous A₀)
+    (seed : ∀ x : X, ∀ g : SparseStarMenu n v C Δ, ∀ a ≥ n-2,
+      ∀ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank=a →
+        ∀ D : Matrix (Fin v) (Fin v) ℂ,D∈graphStressSpace g.val →
+          (H₀*A₀ (w₀,x))*D*(H₀*A₀ (w₀,x)).transpose=0 → D.rank≤16) :
+    ∃ W : Set P,IsOpen W ∧ w₀∈W ∧ ∀ w∈W,∀ x : X,∀ g : SparseStarMenu n v C Δ,∀ a ≥ n-2,
+      ∀ H₀ : Matrix (Fin a) (Fin n) ℂ,H₀.rank=a → sampledGraphNullity g.val (H₀*A₀ (w,x))≤16*(Δ+1) := by
+  let T := SparseStarMenu n v C Δ × {i : Fin (n+1) // n-2 ≤ i.val}
+  have each (j : T) : ∃ δ : ℝ, 0 < δ ∧ ∀ w ∈ Metric.closedBall w₀ δ, ∀ x : X,
+      ∀ H₀ : Matrix (Fin j.2.val.val) (Fin n) ℂ, H₀.rank = j.2.val.val →
+        sampledGraphNullity j.1.val (H₀*A₀ (w,x)) ≤ 16*(Δ+1) := by
+    let g := j.1.val
+    let F := graphStressDecode g
+    have hh := compactAllPlanes_sparseRelationWindow (a := j.2.val.val) (m := graphStressDimension g)
+      (univ : Set X) isCompact_univ w₀ A₀ hA (fun _ => F) (fun _ => continuous_const) g Δ j.1.property.1
+      (fun _ _ => graphStressDecode_injective g) (fun _ _ u => (graphStressDecode_mem g u).1)
+      (fun _ _ u => (graphStressDecode_mem g u).2) (fun x _ H hr D hs ht =>
+        seed x j.1 _ j.2.property H hr D ⟨hs,ht⟩)
+    obtain ⟨δ,hδ,hwindow⟩ := hh
+    exact ⟨δ,hδ,fun w hw x => hwindow w hw x (mem_univ _)⟩
+  choose δ hδ hball using each
+  let W := ⋂ j : T, Metric.ball w₀ (δ j)
+  refine ⟨W,isOpen_iInter_of_finite (fun _ => Metric.isOpen_ball),
+    mem_iInter.mpr (fun j => Metric.mem_ball_self (hδ j)),?_⟩
+  intro w hw x g a ha H hr
+  have dim : a≤n := by simpa [hr] using H.rank_le_card_width
+  let j : T := (g,⟨⟨a,by omega⟩,ha⟩)
+  exact hball j w (Metric.ball_subset_closedBall (mem_iInter.mp hw j)) x H hr
 
 /-- For one genuine parameter and chart core, the free numerical tuple
 has an open neighborhood valid on every material plane and every sparse
@@ -148,8 +188,8 @@ theorem numericalSparseCoreNeighborhood
           sampledGraphNullity g.val (H₀*actualSparseColumns ord w (read (t,extChartAt I center x))) ≤ 16*(Δ+1) := by
   intro read hseed
   let e := extChartAt I center
-  let X := K
-  haveI : CompactSpace X := hK.compactSpace
+  let X := ↥K
+  letI : CompactSpace X := isCompact_iff_compactSpace.mp hK
   let data (x : X) := read (t,e x.val)
   have hread := (affineRestrictedElementaryReadings_regular atlas f₀ hf b names
     (Equiv.refl (Fin n)).toEmbedding center).1.continuousOn
@@ -159,34 +199,18 @@ theorem numericalSparseCoreNeighborhood
     have hh := hread.continuousAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) center)).mem_nhds
       (show (t,e x.val) ∈ univ ×ˢ e.target from ⟨mem_univ _,e.map_source (hsrc x.property)⟩))
     have hchart := ((continuousOn_extChartAt (I := I) center).continuousAt
-      ((isOpen_extChartAt_source (I := I) center).mem_nhds (hsrc x.property))).comp x continuous_subtype_val.continuousAt
+      ((isOpen_extChartAt_source (I := I) center).mem_nhds (hsrc x.property))).comp continuous_subtype_val.continuousAt
     have hinput : ContinuousAt (fun y : X => (t,e y.val)) x := continuousAt_const.prodMk hchart
-    exact hh.comp x hinput
+    exact hh.comp hinput
   let P := JointNumberSpace O U A L B R
   let A₀ (z : P × X) := actualSparseColumns ord z.1 (data z.2)
   have hA : Continuous A₀ := (continuous_actualSparseColumns ord).comp (continuous_fst.prodMk (hd.comp continuous_snd))
-  let T := SparseStarMenu n v C Δ × {i : Fin (n+1) // n-2 ≤ i.val}
-  have each (j : T) : ∃ δ : ℝ, 0 < δ ∧ ∀ w ∈ Metric.closedBall w₀ δ, ∀ x : X,
-      ∀ H₀ : Matrix (Fin j.2.val.val) (Fin n) ℂ, H₀.rank = j.2.val.val →
-        sampledGraphNullity j.1.val (H₀*A₀ (w,x)) ≤ 16*(Δ+1) := by
-    let g := j.1.val
-    let F := graphStressDecode g
-    have hh := compactAllPlanes_sparseRelationWindow (a := j.2.val.val) (univ : Set X) isCompact_univ
-      w₀ A₀ hA (fun _ => F) (fun _ => continuous_const) g Δ j.1.property.1
-      (fun _ _ => graphStressDecode_injective g) (fun _ _ u => (graphStressDecode_mem g u).1)
-      (fun _ _ u => (graphStressDecode_mem g u).2) (fun x _ H₀ hr => by
-        have hs := (hseed x.val x.property j.1).2 j.2.val.val j.2.property H₀ hr
-        rwa [realSparseMaterialColumns_map] at hs)
-    obtain ⟨δ,hδ,htt⟩ := hh
-    exact ⟨δ,hδ,fun w hw x => htt w hw x (mem_univ _)⟩
-  choose δ hδ hball using each
-  let W := ⋂ j : T, Metric.ball w₀ (δ j)
-  refine ⟨W,isOpen_iInter_of_finite (fun _ => Metric.isOpen_ball),
-    mem_iInter.mpr (fun j => Metric.mem_ball_self (hδ j)),?_⟩
-  intro w hw x hx g a ha H₀ hr
-  have hdim : a ≤ n := by simpa [hr] using H₀.rank_le_card_width
-  let j : T := (g,⟨⟨a,by omega⟩,ha⟩)
-  exact hball j w (Metric.ball_subset_closedBall (mem_iInter.mp hw j)) ⟨x,hx⟩ H₀ hr
+  obtain ⟨W,op,hw,all⟩ := finiteSparseGraphWindow C Δ w₀ A₀ hA (by
+    intro x g a ha H₀ hr D hD eq
+    have h := (hseed x.val x.property g).2 a ha H₀ hr D hD.1 hD.2
+    rw [realSparseMaterialColumns_map] at h
+    exact h eq)
+  exact ⟨W,op,hw,fun w hw x hx => all w hw (⟨x,hx⟩ : X)⟩
 
 /-- The actual affine material fields are fixed before a nonempty open
 joint numerical region is produced. All numerical points of this region
@@ -311,8 +335,8 @@ theorem electIntegerCharactersInRegion {hn : 0 < n} (axis : L ⊕ (L ⊕ U) ≃ 
   have hseed : HasNumericalSeed n T W := by
     refine ⟨old,basic,(0 : Shift),?_⟩
     change packCharacterNumbers axis old basic ∈ V
-    rw [he]
-    exact hw
+    change packCharacterNumbers axis old basic = w at he
+    exact he.symm ▸ hw
   obtain ⟨N₁,N₂,A,N,a,b,z,c,h₁,h₂,hA,hN,hmem,hexact,hscale,hc,hpair⟩ :=
     electInFiniteOldPlane hn T W hW hseed Nmin
   let elected : SparseIntegerCharacters n hn B L Name T Nmin :=
@@ -329,7 +353,12 @@ relation on the normalized sampling. -/
 def graphDiagonal (g : Fin v → Finset (Fin v)) (s : Fin v → ℂ) :
     graphStressSpace g →ₗ[ℂ] graphStressSpace g where
   toFun D := ⟨fun i j => s i*D.val i j*s j,by
-    refine ⟨?_,fun i j h => by rw [D.property.2 i j h,mul_zero,zero_mul]⟩
+    refine ⟨?_,?_⟩
+    swap
+    · intro i j h
+      change s i * D.val i j * s j = 0
+      have dz : D.val i j=0 := D.property.2 i j h
+      rw [dz,mul_zero,zero_mul]
     ext i j
     change s j*D.val j i*s i = s i*D.val i j*s j
     rw [D.property.1.apply i j]
@@ -396,10 +425,9 @@ theorem physicalStretch_columns (ord : Fin v ≃ RegisteredNames O A B J) (w : J
     actualSparseColumns ord (stretchNumbers w s l r) α =
       rescaleSampling (actualSparseColumns ord w α) (fun j => formalScale s l r (ord j)) := by
   ext k j
-  obtain ⟨j,rfl⟩ := ord.symm.surjective j
-  rcases j with o | (i | (i | i)) <;>
-    simp [actualSparseColumns,registerSynthesis,stretchNumbers,formalScale,rescaleSampling,Matrix.mul_diagonal,
-      Matrix.mul_apply,Sum.elim_inl,Sum.elim_inr,Finset.sum_mul,add_mul,mul_assoc,mul_left_comm,mul_comm]
+  rw [rescaleSampling,Matrix.mul_diagonal,actualSparseColumns_entry,actualSparseColumns_entry]
+  rcases ord j with i | (i | (i | i)) <;>
+    simp [namedSparseEntry,stretchNumbers,formalScale,Finset.sum_mul,add_mul,mul_assoc,mul_left_comm,mul_comm]
 
 end Scaling
 

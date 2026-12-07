@@ -330,8 +330,8 @@ open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedG
   CriticalEmbedding.Incidence.OldClassification CriticalEmbedding.Incidence.OldRows
   CriticalEmbedding.Incidence.SharpBaseline CriticalEmbedding.Incidence.BaselineBlocks
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+local instance commonSparsePoints (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance commonSparseFlags (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
 
 variable {n v q h d p qjet : ℕ} {I₀ L R U N E H M : Type*} [Fintype I₀] [Fintype L] [Fintype R]

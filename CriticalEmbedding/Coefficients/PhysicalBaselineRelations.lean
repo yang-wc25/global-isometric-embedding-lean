@@ -25,8 +25,8 @@ open scoped Classical BigOperators Topology ContDiff AtlasParameterInstances
 variable {n f q p h d v qjet : ℕ} {I₀ L R U E H M N : Type*} [Fintype I₀] [Fintype L]
   [Fintype R] [Fintype U] [Fintype N] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+local instance physicalBaselinePoints (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance physicalBaselineFlags (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
 
 /-- The distinct genuine raw coordinates used by unrelated scalar fields. -/
@@ -71,7 +71,11 @@ def eraseOrdinaryFirsts {J : Type*} (ord : J ↪ N) :
 theorem eraseOrdinaryFirsts_companion_outside {J : Type*} (ord : J ↪ N)
     (z : ScalarJets N E) (i : N) (hi : i ∉ Set.range ord) :
     (eraseOrdinaryFirsts ord (companionRead ord z) i).2 = (z i).2 := by
-  simp [eraseOrdinaryFirsts,companionRead,hi]
+  change ((if h : i∈Set.range ord then 0 else
+    (ContinuousLinearMap.proj (⟨i,h⟩ : {j : N // j∉Set.range ord})).comp
+      (ContinuousLinearMap.snd ℝ _ _)) (companionRead ord z))=(z i).2
+  rw [dif_neg hi]
+  rfl
 
 /-- The funded first at each held position as a continuous linear map
 on the actual unrestricted scalar jets, before selecting a support. -/
@@ -96,7 +100,21 @@ theorem fundedFirstReadout_apply {hn : 0 < n} (b : Module.Basis (Fin n) ℝ E) (
       (frame w oL oR (ordinaryRead b names z)).mulVec
         (tableFirst layout enabled (old c) (fallback c) (name i)) := by
   funext k
-  simp [fundedFirstReadout,frame,registeredSampleMap_apply,Matrix.mulVec,dotProduct,mul_comm]
+  let read := (registeredSampleMap n oL oR (fun j t => w (.inl (j,t)))
+    (fun j t => w (.inr (.inl (j,t)))) (fun j t => w (.inr (.inr (j,t))))).comp (ordinaryRead b names)
+  let a := tableFirst layout enabled (old c) (fallback c) (name i)
+  change (∑ s : PhysicalVertices n I₀,a s • ((ContinuousLinearMap.proj k).comp
+    ((ContinuousLinearMap.proj (channel s)).comp read))) z =
+      ∑ s : PhysicalVertices n I₀,frame w oL oR (ordinaryRead b names z) k s * a s
+  rw [ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro s _
+  change a s * read z (channel s) k=_
+  have hv := congrFun (congrFun (registeredSampleMap_apply oL oR (fun j t => w (.inl (j,t)))
+    (fun j t => w (.inr (.inl (j,t)))) (fun j t => w (.inr (.inr (j,t)))) (ordinaryRead b names z)) (channel s)) k
+  calc
+    _ = a s * frame w oL oR (ordinaryRead b names z) k s := congrArg (fun t : ℝ => a s*t) hv
+    _ = _ := mul_comm _ _
 
 /-- Every isolated ordinary row has exactly one formal coefficient. -/
 theorem ordinaryPhysicalFirst {hn : 0 < n}
@@ -106,8 +124,15 @@ theorem ordinaryPhysicalFirst {hn : 0 < n}
     tableFirst layout enabled (old c) (fallback c) (ordinaryName i) s =
       if s = ordinaryVertex i then 1 else 0 := by
   rcases s with s | s
-  · simp [ordinaryName,ordinaryVertex,tableFirst,old,oldReading,expandName,namedFirst,elementaryCoordinate,eq_comm]
-  · simp [ordinaryName,ordinaryVertex,tableFirst]
+  · let v : OldVertices (OldLine n) (RetainedPlanePoint n) I₀ (Quints n) (Triples n) :=
+      .inr (.inr (.inl i))
+    change elementaryCoordinate v s = if (Sum.inl s : PhysicalVertices n I₀) = Sum.inl v then 1 else 0
+    unfold elementaryCoordinate
+    by_cases h : v=s
+    · rw [if_pos h,if_pos (congrArg Sum.inl h.symm)]
+    · rw [if_neg h,if_neg (fun e => h (Sum.inl.inj e).symm)]
+  · change 0=if (Sum.inr s : PhysicalVertices n I₀)=ordinaryVertex i then 1 else 0
+    rw [if_neg (by intro e; cases e)]
 
 theorem fundedFirstReadout_ordinary {hn : 0 < n} (b : Module.Basis (Fin n) ℝ E)
     (names : RawNames n I₀ L R U ↪ N) (w : Cells n L R U → ℝ)
@@ -118,8 +143,18 @@ theorem fundedFirstReadout_ordinary {hn : 0 < n} (b : Module.Basis (Fin n) ℝ E
     fundedFirstReadout b names w oL oR layout enabled c name z (ordinarySlot name i) =
       ordinaryRead b names z (ordinaryRawInput i) := by
   rw [fundedFirstReadout_apply]
-  funext k
-  simp [Matrix.mulVec,dotProduct,ordinarySlot,ordinaryPhysicalFirst,mul_ite] <;> rfl
+  have idx : name (ordinarySlot name i)=ordinaryName i := name.apply_symm_apply _
+  rw [idx]
+  have single : tableFirst layout enabled (old c) (fallback c) (ordinaryName i) =
+      (Pi.single (ordinaryVertex i) 1 : PhysicalVertices n I₀ → ℝ) := by
+    funext s
+    rw [ordinaryPhysicalFirst]
+    by_cases h : s=ordinaryVertex i
+    · subst s
+      rw [if_pos rfl,Pi.single_eq_same]
+    · rw [if_neg h,Pi.single_eq_of_ne h]
+  rw [single,Matrix.mulVec_single_one]
+  rfl
 
 /-- Removing independent isolates changes none of the old-line or bank
 registers, none of the old points and none of the fallback firsts. -/
@@ -135,12 +170,12 @@ theorem registeredFrame_agrees_outside_ordinary (w : Cells n L R U → ℝ)
     ha _ (by rintro ⟨i,hi⟩; cases hi)
   rcases s with (l | (a | (i | t))) | ⟨g,j⟩
   · funext k
-    simp [frame,channel,registerSynthesis,Matrix.col,Matrix.mul_apply,hl,hr,hu]
+    simp [frame,channel,registerSynthesis,Matrix.col,Matrix.mul_apply,hl,hr,hu] <;> rfl
   · exact ha _ (by rintro ⟨i,hi⟩; cases hi)
   · exact (hs ⟨i,rfl⟩).elim
   · exact ha _ (by rintro ⟨i,hi⟩; cases hi)
   · funext k
-    fin_cases g <;> simp [frame,channel,registerSynthesis,Matrix.col,Matrix.mul_apply,hl,hr]
+    fin_cases g <;> simp [frame,channel,registerSynthesis,Matrix.col,Matrix.mul_apply,hl,hr] <;> rfl
 
 theorem fundedFirstReadout_erase {hn : 0 < n} (b : Module.Basis (Fin n) ℝ E)
     (names : RawNames n I₀ L R U ↪ N) (w : Cells n L R U → ℝ)
@@ -213,17 +248,19 @@ theorem fundedBaselineFamily_firsts {hn : 0 < n} (b : Module.Basis (Fin n) ℝ E
     (fundedBaselineFamily b names w oL oR layout enabled c name W hW).firsts x z =
       fundedFirstReadout b names w oL oR layout enabled c name z := by
   funext i
-  by_cases hi : i ∈ ordinarySlots name
-  · let j := (ordinaryPhysicalSlots name).symm ⟨i,hi⟩
+  unfold NamedMaterialFamily.firsts
+  split
+  next hi =>
+    change i∈ordinarySlots name at hi
+    let j := (ordinaryPhysicalSlots name).symm ⟨i,hi⟩
     have hslot : ordinarySlot name j = i := congrArg Subtype.val ((ordinaryPhysicalSlots name).apply_symm_apply ⟨i,hi⟩)
-    simp only [NamedMaterialFamily.firsts,fundedBaselineFamily,dif_pos hi]
     calc
       _ = ordinaryRead b names z (ordinaryRawInput j) := rfl
       _ = fundedFirstReadout b names w oL oR layout enabled c name z (ordinarySlot name j) :=
         (fundedFirstReadout_ordinary b names w oL oR layout enabled c name z j).symm
       _ = _ := congrArg (fundedFirstReadout b names w oL oR layout enabled c name z) hslot
-  · simpa only [NamedMaterialFamily.firsts,fundedBaselineFamily,dif_neg hi] using
-      fundedFirstReadout_erase b names w oL oR layout enabled c name z i hi
+  next hi =>
+    exact fundedFirstReadout_erase b names w oL oR layout enabled c name z i hi
 
 section Affine
 
@@ -265,7 +302,9 @@ theorem ae_fundedBaseline_long {hn : 0 < n} (hn₂ : 2 ≤ n) (hq : f+1 = (n-1).
         actualRows P B i := by
     rw [fundedFirstReadout_apply]
     exact (FundedMaterial.evaluate_square P _).symm
-  simpa [materialM1,F,fundedBaselineFamily,hmaterial] using hz
+  have empty (A : Fin 0 → Matrix (Fin n) (Fin n) ℝ) (u : Fin 0 → ℝ) : combination A u = 0 := by
+    simp only [combination,Finset.univ_eq_empty,Finset.sum_empty]
+  simpa [materialM1,F,fundedBaselineFamily,hmaterial,empty] using hz
 
 /-- The two transversality tests and the conditional bank test on a
 single material matrix. The enabled tests read the two actual basic
@@ -284,7 +323,12 @@ def baselineRankTests {hn : 0 < n} (w : Cells n L R U → ℝ)
   ((enabled 0 → (Matrix.of fun j (l : L) => α (.inl l) j).rank = Fintype.card L) →
     (enabled 1 → (Matrix.of fun j (r : R) => α (.inr (.inl r)) j).rank = Fintype.card R) →
     ∀ u, null u → ∀ a, enabled a → LinearIndependent ℝ
-      (fun j : supp u ∩ {i | tag i = some a} => P.col j.val))
+      (fun j : {i : PhysicalVertices n I₀ // i∈supp u ∧ tag i=some a} => P.col j.val))
+
+private theorem physical_combination_zero {Z : Type*} [Fintype Z] (P : Matrix (Fin n) Z ℝ)
+    (B : Fin q → Matrix Z Z ℝ) (t : Fin q → ℝ) (null : combination (actualRows P B) t=0) :
+    evaluate P (combination B t)=0 := by
+  simpa only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using null
 
 /-- The geometric short/long split leaves at most two formal ranks.
 The pair and enabled-bank tests use this bound at the same parameter
@@ -314,8 +358,7 @@ theorem fundedBaselineTests_of_physical_branches {hn : 0 < n} {k : ℕ}
   let S (u : Fin q → ℝ) := baselineMark enabled c hc name u
   have table (u : Fin q → ℝ) : (S u).table layout = combination B u := baselineMark_table _ _ _ _ _ _
   have congruence (u) (hu : combination (actualRows P B) u = 0) : evaluate P (combination B u) = 0 := by
-    change P*(∑ i, u i • B i)*P.transpose = 0
-    simpa only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hu
+    exact physical_combination_zero P B u hu
   have bound (u) (hu : combination (actualRows P B) u = 0) : (combination B u).rank ≤ 2 := by
     have hs : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
       by_contra! hn'

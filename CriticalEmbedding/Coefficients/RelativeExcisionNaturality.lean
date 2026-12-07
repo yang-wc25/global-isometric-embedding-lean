@@ -86,7 +86,7 @@ theorem original_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') :
   apply (cancel_epi (originalProjection a)).mp
   change originalProjection a ≫ G ≫ _=originalProjection a ≫ (actualRelativeIso a).hom ≫ _
   calc
-    _ = F ≫ originalProjection b ≫ (actualRelativeIso b).hom := by rw [← Category.assoc,h,Category.assoc]
+    _ = F ≫ originalProjection b ≫ (actualRelativeIso b).hom := by rw [← Category.assoc,← h,Category.assoc]
     _ = (chainIso (TopCat.of U)).inv ≫ mapComplex (nested u) ≫ (supportedIso U').hom ≫ quotientProjection U' V' := by
       rw [original_projection,← Category.assoc]; dsimp [F]; rw [chainIso_inv_natural,Category.assoc]
     _ = (chainIso (TopCat.of U)).inv ≫ (supportedIso U).hom ≫ quotientProjection U V ≫ quotientArrow u v := by
@@ -168,8 +168,14 @@ theorem class_natural (u : U⊆U') (v : V⊆V') (k : ℕ) :
   obtain ⟨c,rfl⟩ := (cycleBoundaries X U V k).mkQ_surjective q
   change ShortComplex.homologyMap (shortArrow u v k) ((classIso U V k).hom ((cycleBoundaries X U V k).mkQ c))=
     (classIso U' V' k).hom ((cycleBoundaries X U' V' k).mkQ (cycleMove u v k c))
-  rw [classIso_mk,classIso_mk,← represented_quotient,← represented_quotient]
-  exact represented_natural _ _ _ rfl
+  rw [classIso_mk,classIso_mk]
+  let x : (short U V k).g.hom.ker := cycleMap U V k c
+  let y : (short U' V' k).g.hom.ker := cycleMap U' V' k (cycleMove u v k c)
+  calc
+    _ = ShortComplex.homologyMap (shortArrow u v k) (represented (short U V k) x) :=
+      congrArg (ShortComplex.homologyMap (shortArrow u v k)) (represented_quotient (short U V k) x).symm
+    _ = represented (short U' V' k) y := represented_natural _ x y rfl
+    _ = _ := represented_quotient (short U' V' k) y
 
 theorem nativeClass_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') (k : ℕ) :
     (LocalRelativeHomology.integral k).map (pairArrow a b u v) ≫ (nativeClassIso b k).hom=
@@ -178,9 +184,13 @@ theorem nativeClass_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') 
   let Q := quotientArrow u v
   have hn : G ≫ (actualHomologyIso b k).hom=
       (actualHomologyIso a k).hom ≫ HomologicalComplex.homologyMap Q k := by
-    change HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k=
-      HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k
-    rw [← HomologicalComplex.homologyMap_comp,← HomologicalComplex.homologyMap_comp,original_natural]
+    change HomologicalComplex.homologyMap (nativeMap (pairArrow a b u v)) k ≫
+        HomologicalComplex.homologyMap (actualRelativeIso b).hom k=
+      HomologicalComplex.homologyMap (actualRelativeIso a).hom k ≫
+        HomologicalComplex.homologyMap (quotientArrow u v) k
+    rw [← HomologicalComplex.homologyMap_comp,← HomologicalComplex.homologyMap_comp]
+    exact congrArg (fun f : nativeRelative (actualPair a) ⟶ quotientComplex U' V' =>
+      HomologicalComplex.homologyMap f k) (original_natural a b u v)
   have hc : ShortComplex.homologyMap (shortArrow u v k) ≫ (classIso U' V' k).inv=
       (classIso U V k).inv ≫ ModuleCat.ofHom (classMove u v k) := by
     apply (cancel_mono (classIso U' V' k).hom).mp

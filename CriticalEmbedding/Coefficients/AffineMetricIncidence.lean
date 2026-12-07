@@ -157,7 +157,10 @@ theorem realJointFrame_onto (idx : FullJointCells O U A L B R J n ≃ Fin q)
   have he : (fun z => F (realCoefficientSlice q (id z))) = C₀ ∘ G :=
     funext fun z => (realJointFrame_cast idx ord T z).symm
   have hD := ((smooth_realJointFrame idx ord T).differentiable (by simp) t).hasFDerivAt
-  rw [LinearMap.range_eq_top.mpr honto,finrank_top,he,(C₀.hasFDerivAt.comp t hD).fderiv] at hnorm
+  have htop : LinearMap.range (fderiv ℂ F (realCoefficientSlice q (id t))).toLinearMap=⊤ :=
+    LinearMap.range_eq_top.mpr honto
+  have hCD : fderiv ℝ (C₀ ∘ G) t=C₀.comp D := (C₀.hasFDerivAt.comp t hD).fderiv
+  rw [htop,finrank_top,he,hCD] at hnorm
   have hrange : LinearMap.range (C₀.comp D).toLinearMap = (LinearMap.range D.toLinearMap).map C₀.toLinearMap := by
     apply le_antisymm
     · rintro _ ⟨u,rfl⟩
@@ -317,7 +320,7 @@ theorem markedAffineMetric_projection_null {Mark : Type*} [NormedAddCommGroup Ma
     refine Sym2.ind ?_ q
     intro i j
     change frameGram _ _ (Y (π z)) (Sym2.mk i j) + g z.2.1 i j = 0
-    rw [gram_entry,hz.2.2.2]
+    rw [gram_entry (Y (π z)) (W z.2.2) (Dsym z.2.2) i j,hz.2.2.2]
     exact neg_add_cancel _
   have hnull : volume (Prod.fst '' bad) = 0 := by
     apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume bad Prod.fst
@@ -593,12 +596,13 @@ theorem ae_physicalAffineMetricLibrary (C : ℕ)
     ae_all_iff.mpr fun c => ae_all_iff.mpr fun j => ae_all_iff.mpr fun s =>
       measure_eq_zero_iff_ae_notMem.mp (hbad c j s)
   filter_upwards [all] with t ht
-  intro c x hx j star hstar D hD hsupport hzero
+  intro c x hx j star hstar α y D hD hsupport hzero
   apply ht c j ⟨star,hstar⟩
   refine ⟨(t,x),⟨⟨mem_univ _,hx⟩,D,hD,hsupport,?_⟩,rfl⟩
-  change realJointFrame idx ord (plane j) (assemblePhysicalJet idx _)*D*
-    (realJointFrame idx ord (plane j) (assemblePhysicalJet idx _)).transpose = _
-  simpa only [realJointFrame_physical] using hzero
+  change realJointFrame idx ord (plane j) (assemblePhysicalJet idx ((coords t).1,α))*D*
+    (realJointFrame idx ord (plane j) (assemblePhysicalJet idx ((coords t).1,α))).transpose = _
+  rw [realJointFrame_physical]
+  exact hzero
 
 end Physical
 
