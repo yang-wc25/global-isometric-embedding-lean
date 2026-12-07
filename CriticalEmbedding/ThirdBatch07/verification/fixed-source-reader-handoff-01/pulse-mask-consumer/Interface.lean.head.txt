@@ -1,0 +1,25 @@
+import CriticalEmbedding.ThirdBatch07.PulseReceiverLength
+
+open scoped BigOperators ContDiff
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+
+example (m g : ℕ) (R : ℝ) (hR : 0 ≤ R) :
+    ∃ H > (0 : ℝ), ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X],
+    ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],
+    ∀ (Ω S : Set X), IsOpen Ω → S ⊆ Ω →
+    ∀ (r : {t : ℝ // 0 < t}) (offset A : ℝ) (a q : X → ℝ)
+      (p : X → F) (w : X → Fin m → ℝ) (v : Fin m → X → F) (ψ : X → ℝ),
+      JetBudget g r Ω S a A →
+      ContDiffOn ℝ g w Ω → ContDiffOn ℝ g ψ Ω →
+      (∀ x ∈ Ω, ∀ i, |w x i| ≤ 1) →
+      (∀ x ∈ Ω, a x ≠ 0 → inner ℝ (p x) (p x) = 1) →
+      (∀ x ∈ Ω, a x ≠ 0 → ∀ i, w x i ≠ 0 →
+        inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+      (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,
+        (r : ℝ)^j * ‖iteratedFDeriv ℝ j w x‖ ≤ R) →
+      (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,
+        (r : ℝ)^(j-1) * ‖iteratedFDeriv ℝ j ψ x‖ ≤ R) →
+      Set.EqOn q (fun x => a x *
+        ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x)
+          (offset + ψ x / (r : ℝ))‖) Ω →
+      JetBudget g r Ω S q ((2 : ℝ)^g * A * H)

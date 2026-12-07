@@ -1,0 +1,8 @@
+import CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget

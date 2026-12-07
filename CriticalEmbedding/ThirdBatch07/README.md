@@ -65,3 +65,11 @@ The [cloud recovery checkpoint](verification/pulse-receiver-cloud-recovery-01/RE
 The second collected native attempt reached environment and cache checks with exit 0, then a singleton dependency build whose Lake leader returned -9. The compiler's final status was not observed; the other 39 commands and all R13/R14 native gates were not reached. The recovered review retains the controller's process-reaping limitation and the independently unchanged post-sandbox output inventory. Four older queued outcomes remain UNKNOWN.
 
 The same checkpoint binds Q2's 23 fixed project sources, its previously successful producer, unchanged independent reader and exact public type/axiom query. The reader/query remain unexecuted. It also retains source-only square-price reuse and reviewed, unexecuted compiler-selection and descendant-reaping proposals. No acceptance count or canonical Lean import changes here: ten public theorems and five definitions remain accepted; R13/R14, the remaining private continuations, H7 and the exact Theorem 1 remain open. The original three direct agents continue.
+
+## Fixed readers and the masked R14 application
+
+[This checkpoint](verification/fixed-source-reader-handoff-01/README.md) preserves complete fixed-source comparisons for Q1–Q3/R4–R9, nine unrun single-producer queries and the Q2/R4/R6 source-input index. Q1 selects the 10,440-byte repaired source. Historical producer records and the pending independent gates remain separate; the shared 21-project-source closure does not assert current artifact availability.
+
+The source reviews retain R9's constant/type order, the full signed occurrence table for R11–R12 and the actual cosine/sine cancellation equations still needed for H7. The original geometric and same-history obligations remain with their owners.
+
+The same checkpoint freezes the complete anonymous masked R14 interface and five existing-API steps, registered in Issue #1 comment 7470645512. The actual scalar row is identified on its whole open domain; the mark hypotheses are required only at nonzero mask values. The frozen file has no proof body. Its original R14 dependency, the new consumer, all outstanding reader/query gates and the exact global theorem still require actual native evidence. No canonical source or acceptance changes here.

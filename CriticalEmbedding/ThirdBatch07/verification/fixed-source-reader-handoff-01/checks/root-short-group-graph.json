@@ -1,0 +1,33 @@
+{
+  "node_count": 154,
+  "acyclic": true,
+  "all_referenced_ids_exist": true,
+  "closures": {
+    "q2": {
+      "p": 23,
+      "g": 68,
+      "m": 56
+    },
+    "r4": {
+      "p": 23,
+      "g": 68,
+      "m": 60
+    },
+    "r6": {
+      "p": 23,
+      "g": 68,
+      "m": 60
+    }
+  },
+  "union_count": 154,
+  "union_project": 26,
+  "common_project": 21,
+  "q2_to_r4_new_project": [
+    "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity",
+    "CriticalEmbedding.Installation.FourierMeanDebit"
+  ],
+  "q2_r4_to_r6_new_project": [
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity"
+  ],
+  "all_nodes_reached": true
+}
