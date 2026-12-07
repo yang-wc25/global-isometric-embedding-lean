@@ -1,0 +1,79 @@
+$ lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck
+[exit=0 duration=11.52s]
+⚠ [2488/2489] Built CriticalEmbedding.SignedPencils.P04.QuadraticPhase (4.3s)
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:75:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:76:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:77:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:78:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:79:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:80:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2489/2489] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck (4.4s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean: imports `Mathlib.Analysis.Complex.OperatorNorm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2489 jobs).
+
+
+$ lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierJets CriticalEmbedding.SignedPencils.P04.QuadraticPhase
+[exit=0 duration=2.83s]
+⚠ [2193/2194] Replayed CriticalEmbedding.SignedPencils.P04.QuadraticPhase
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:75:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:76:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:77:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:78:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:79:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:80:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2194 jobs).
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_CarrierQuadraticNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/CarrierQuadraticNativeVerification.lean.txt
+[exit=0 duration=5.98s]
+@quadraticRealCarrierReplay.{uModel} : ∀ {E : Type uModel} [inst : NormedAddCommGroup.{uModel} E]
+  [inst_1 : NormedSpace.{0, uModel} ℝ E] (ξ : ContinuousLinearMap.{0, 0, uModel, 0} (RingHom.id.{0} ℝ) E ℝ)
+  (H :
+    ContinuousLinearMap.{0, 0, uModel, uModel} (RingHom.id.{0} ℝ) E
+      (ContinuousLinearMap.{0, 0, uModel, 0} (RingHom.id.{0} ℝ) E ℂ)),
+  (∀ (u v : E), Eq.{1} ((H u) v) ((H v) u)) →
+    ∀ (p : E) {d : ℝ},
+      LT.lt.{0} 0 d →
+        have a := fun x =>
+          Complex.exp
+            (HMul.hMul.{0, 0, 0} Complex.I
+              ↑(HDiv.hDiv.{0, 0, 0}
+                  (SignedPencils.P04.quadraticPhase.{uModel} ξ H (HSub.hSub.{uModel, uModel, uModel} x p)).re
+                  (HPow.hPow.{0, 0, 0} d 2)));
+        have κ := fun x =>
+          HSMul.hSMul.{0, uModel, uModel}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} Complex.I) ↑(HPow.hPow.{0, 0, 0} d 2))
+              (Inv.inv.{0} (a x)))
+            (fderiv.{0, uModel, 0} ℝ a x);
+        (∀ (x : E),
+            Eq.{uModel + 1} (κ x)
+              (ContinuousLinearMap.comp.{0, 0, 0, uModel, 0, 0} Complex.ofRealCLM
+                (HAdd.hAdd.{uModel, uModel, uModel} ξ
+                  (ContinuousLinearMap.comp.{0, 0, 0, uModel, 0, 0} Complex.reCLM
+                    (H (HSub.hSub.{uModel, uModel, uModel} x p)))))) ∧
+          ∀ (x y : E),
+            LE.le.{0} (norm.{uModel} (HSub.hSub.{uModel, uModel, uModel} (κ x) (κ y)))
+              (HMul.hMul.{0, 0, 0} (norm.{uModel} H) (dist.{uModel} x y))
+'_private._stdin.0.CriticalEmbedding.ThirdBatch10.quadraticRealCarrierReplay' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
