@@ -84,7 +84,8 @@ theorem chartSmoothing_const_smul (ν : Measure X) (K : X → ℝ)
   change part i x • chartKernelIntegral ν K (cutoffCoordinateInput (e i) (θ i) (t • W)) (e i x) =
     t • (part i x • chartKernelIntegral ν K (cutoffCoordinateInput (e i) (θ i) W) (e i x))
   rw [input,chartKernelIntegral_const_smul]
-  exact smul_comm _ _ _
+  exact smul_comm (part i x : ℝ) t
+    (chartKernelIntegral ν K (cutoffCoordinateInput (e i) (θ i) W) (e i x))
 
 private theorem maximalChartTensorSmoothing_rescaleDemand (ν : Measure X) (K : X → ℝ)
     (part : SmoothPartitionOfUnity ι IM M univ) (e : ι → OpenPartialHomeomorph M X)
@@ -208,8 +209,12 @@ private theorem iteratedFDeriv_positive_smul {Z : Type*} [NormedAddCommGroup Z] 
         invFun := fun y => a⁻¹ • y
         map_add' := fun y w => smul_add a y w
         map_smul' := fun t y => smul_comm a t y
-        left_inv := fun y => by rw [smul_smul,inv_mul_cancel₀ ha.ne',one_smul]
-        right_inv := fun y => by rw [smul_smul,mul_inv_cancel₀ ha.ne',one_smul] }
+        left_inv := fun y => by
+          change a⁻¹ • (a • y) = y
+          rw [smul_smul,inv_mul_cancel₀ ha.ne',one_smul]
+        right_inv := fun y => by
+          change a • (a⁻¹ • y) = y
+          rw [smul_smul,mul_inv_cancel₀ ha.ne',one_smul] }
       continuous_toFun := continuous_const.smul continuous_id
       continuous_invFun := continuous_const.smul continuous_id }
   change iteratedFDeriv ℝ k (L ∘ f) z = _

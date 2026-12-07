@@ -46,7 +46,7 @@ theorem quartic_prices_of_degree_bounds {h K : ℝ} (hh : 0 < h) (h1 : h ≤ 1)
       quarticTailPrice t (p 0) (p 1) (p 2) (p 3) ≤ 10 * K^2 * h ^ (2 + 1 / 8 : ℝ) := by
   have single (i : Fin 4) : |t| ^ (i.val+1) * p i ≤ K * h ^ (2 / 5 : ℝ) :=
     (book i).trans (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hh h1
-      (by linarith only [Nat.cast_nonneg (R := ℝ) i.val])) hK)
+      (by linarith only [Nat.cast_nonneg (α := ℝ) i.val])) hK)
   have pair (i j : Fin 4) (d : 3 ≤ i.val + j.val) :
       |t| ^ (i.val+1+j.val+1) * (p i * p j) ≤ K^2 * h ^ (2 + 1 / 8 : ℝ) := by
     let e := fun l : Fin 4 ↦ ((l.val : ℝ)+1)/2-1/20
@@ -265,8 +265,9 @@ theorem quartic_operation_of_finite_errors [Fintype ι]
     calc
       _ ≤ 4 * L * H + 2^k * (10 * K^2 * H) :=
         add_le_add hs (mul_le_mul_of_nonneg_left books.2 (by positivity))
-      _ ≤ 4 * L * H + 2^m * (10 * K^2 * H) := add_le_add_left
-        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hk) (by positivity)) _
+      _ ≤ 4 * L * H + 2^m * (10 * K^2 * H) := add_le_add le_rfl
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) hk)
+          (show 0 ≤ 10 * K^2 * H by positivity))
       _ = (4 * L + 2^m * (10 * K^2)) * H := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right pc hH
   have ret := quartic_material_full_return e he z hz m t μ v hv pair.2 Fs hFs Φ smooth hT p hp point vel
@@ -275,7 +276,11 @@ theorem quartic_operation_of_finite_errors [Fintype ι]
   obtain ⟨hpos, hvel, hcmp⟩ := ret
   have hcomp (k : ℕ) (hk : k ≤ m) : v^k * ‖iteratedFDeriv ℝ k
       (chartTensorField e (comparisonResidual (I := IM) h μ pair.2 Fs V)) z‖ ≤
-      b.comparisonPrice * h ^ (2 + 1 / 8 : ℝ) := by simpa only [ht] using hcmp k hk
+      b.comparisonPrice * h ^ (2 + 1 / 8 : ℝ) := by
+    dsimp only [V]
+    have charged := hcmp k hk
+    rw [ht] at charged
+    exact charged
   have high : ExitCorrectionAt A b m g Fstar W V μ h u v e z := ⟨hcomp, hvel⟩
   exact ⟨hpos, high, ExitCorrectionAt.current A b high hm⟩
 
@@ -389,7 +394,11 @@ def quartic_material_operation_windows {S : Type*} {x : M} (obs : MaterialObserv
   intro w _
   change μ • move r p q (obs.material.symm w) =
     ((s : ℝ) * μ) • f ((s : ℝ)⁻¹ • (w - c))
-  rw [actual, cancel, smul_smul, show ((s : ℝ) * μ) * (s : ℝ)⁻¹ = μ by field_simp]
+  have restore : ((s : ℝ)*μ)*(s : ℝ)⁻¹ = μ := by
+    calc
+      _ = μ*((s : ℝ)*(s : ℝ)⁻¹) := by ring
+      _ = μ := by rw [mul_inv_cancel₀ s.property.ne',mul_one]
+  rw [actual,cancel,smul_smul,restore]
 
 #print axioms quartic_material_operation_windows
 
@@ -422,7 +431,10 @@ theorem deriv_actual_metric_path (F U : M → Y) (hF : ContMDiff IM IY ∞ F)
   rw [poly]
   have hd := ((((hasDerivAt_id (0 : ℝ)).mul_const b).const_add a).add
     ((hasDerivAt_pow 2 (0 : ℝ)).mul_const c)).deriv
-  simpa only [id_eq, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_zero, zero_mul, one_mul, add_zero] using hd
+  have evaluated : deriv ((fun x : ℝ ↦ a+x*b) + fun y : ℝ ↦ y^2*c) (0:ℝ) = b := by
+    simpa only [id_eq,Nat.cast_ofNat,Nat.reduceSub,pow_one,mul_zero,zero_mul,one_mul,add_zero] using hd
+  change deriv (fun t : ℝ ↦ a+t*b+t^2*c) (0:ℝ) = b
+  exact evaluated
 
 /-- Undo the carrier phase and take the real field. The spatially oscillatory
 principal forcing and the wavelength-times-transport error acquire the same
@@ -432,21 +444,21 @@ theorem real_packet_strain_of_demodulation (F WR WI : M → Y)
     (x : M) (v w : TangentSpace IM x) {μ : ℝ} (hμ : μ ≠ 0)
     (frequencyScale : ℝ) {carrier : ℂ} (hc : carrier ≠ 0) (principal transport : ℂ) :
     let γ := fun (U : M → Y) (t : ℝ) ↦ inducedMetric (I := IM) (fun y ↦ F y + t • U y) x v w
-    carrier⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+    carrier⁻¹ * ((Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ))) + Complex.I * (Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ)))) =
       (μ : ℂ) * (principal + (frequencyScale : ℂ) * transport) →
     linearStrain (I := IM) μ F WR x v w =
       (carrier * principal).re + frequencyScale * (carrier * transport).re := by
   intro γ packet
-  let Z : ℂ := (deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)
+  let Z : ℂ := (Complex.ofReal (deriv (γ WR : ℝ → ℝ) (0 : ℝ))) + Complex.I * (Complex.ofReal (deriv (γ WI : ℝ → ℝ) (0 : ℝ)))
   have full : Z = (μ : ℂ) * (carrier * (principal + (frequencyScale : ℂ) * transport)) := by
     calc
       _ = carrier * (carrier⁻¹ * Z) := by rw [← mul_assoc, mul_inv_cancel₀ hc, one_mul]
       _ = _ := by rw [show carrier⁻¹ * Z = _ from packet]; ring
-  have hr : deriv (γ WR) 0 = μ * (carrier * (principal + (frequencyScale : ℂ) * transport)).re := by
+  have hr : deriv (γ WR : ℝ → ℝ) (0 : ℝ) = μ * (carrier * (principal + (frequencyScale : ℂ) * transport)).re := by
     simpa [Z, Complex.mul_re] using congrArg Complex.re full
   change μ⁻¹ * metricCrossTerm (I := IM) F WR x v w = _
   rw [← deriv_actual_metric_path F WR hF hWR x v w]
-  change μ⁻¹ * deriv (γ WR) 0 = _
+  change μ⁻¹ * deriv (γ WR : ℝ → ℝ) (0 : ℝ) = _
   rw [hr, ← mul_assoc, inv_mul_cancel₀ hμ, one_mul, mul_add,
     show carrier * ((frequencyScale : ℂ) * transport) = (frequencyScale : ℂ) * (carrier * transport) by ring]
   simp [Complex.mul_re]
@@ -463,7 +475,7 @@ theorem finite_real_packet_strain {J : Type*} (S : Finset J)
     (wavelength : J → ℝ) (carrier principal transport : J → ℂ) (hcarrier : ∀ i ∈ S, carrier i ≠ 0)
     (packet : ∀ i ∈ S,
       let γ := fun (U : M → Y) (t : ℝ) ↦ inducedMetric (I := IM) (fun y ↦ F y + t • U y) x v w
-      (carrier i)⁻¹ * ((deriv (γ (WR i)) 0 : ℂ) + Complex.I * (deriv (γ (WI i)) 0 : ℂ)) =
+      (carrier i)⁻¹ * ((Complex.ofReal (deriv (γ (WR i) : ℝ → ℝ) (0 : ℝ))) + Complex.I * (Complex.ofReal (deriv (γ (WI i) : ℝ → ℝ) (0 : ℝ)))) =
         (μ : ℂ) * (principal i + (wavelength i : ℂ) * transport i)) :
     let D := mean + ∑ i ∈ S, WR i
     ContMDiff IM IY ∞ D ∧ linearStrain (I := IM) μ F D x v w =
@@ -529,7 +541,7 @@ theorem quartic_fourth_error_from_packets {J : Type*} (S : Finset J)
     let err := fun i y ↦ wavelength i * (carrier i y * transport i y).re
     (∀ y ∈ O, ∀ i ∈ S,
       let γ := fun (U : M → Y) (t : ℝ) ↦ slot (inducedMetric (I := IM) (fun p ↦ F p + t • U p)) y
-      (carrier i y)⁻¹ * ((deriv (γ (WR i)) 0 : ℂ) + Complex.I * (deriv (γ (WI i)) 0 : ℂ)) =
+      (carrier i y)⁻¹ * ((Complex.ofReal (deriv (γ (WR i) : ℝ → ℝ) (0 : ℝ))) + Complex.I * (Complex.ofReal (deriv (γ (WI i) : ℝ → ℝ) (0 : ℝ)))) =
         (μ : ℂ) * (principal i y + (wavelength i : ℂ) * transport i y)) →
     ContDiffWithinAt ℝ k meanError O z →
     (∀ i ∈ S, ContDiffWithinAt ℝ k (err i) O z) →

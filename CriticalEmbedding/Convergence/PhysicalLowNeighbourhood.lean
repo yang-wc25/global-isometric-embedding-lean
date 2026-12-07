@@ -17,27 +17,29 @@ and zero offset (TeX 3413–3422, 3450–3462, 3567–3587 and 3636–3646).
 -/
 
 noncomputable section
-open Set Manifold IsManifold Metric Filter
+open Set Manifold IsManifold Metric Filter GlobalEmbedding.Offline
 open scoped Topology ContDiff BoundedContinuousFunction
 
-namespace CriticalEmbedding.Convergence
-open Smoothing
+namespace CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas
+
+open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 
 variable {n : ℕ} {M ι F : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι] [NormedAddCommGroup F] [NormedSpace ℝ F]
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ,X)
 
-namespace Smoothing.BufferedScalarAtlas
 
-variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {r : ℝ // 0 < r})
+variable (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {r : ℝ // 0 < r})
 
 /-- The full outer supports are compact, including a chart with empty support. -/
-abbrev observationSet (i : ι) : Set X := tsupport (A.nativeCutoffs c s i)
+abbrev observationSet (A : BufferedScalarAtlas ι n M) (c : ι → E n)
+    (s : {r : ℝ // 0 < r}) (i : ι) : Set (E n) := tsupport (A.nativeCutoffs c s i)
 
 /-- The finite supremum norm runs over the chart index and the derived order.
 Each component is the genuine supremum norm on bounded continuous functions. -/
-abbrev JetSpace (offset order : ℕ) (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :=
+abbrev JetSpace (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {r : ℝ // 0 < r})
+    (offset order : ℕ) (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :=
   (i : ι) → (k : Fin (order+1)) → (A.observationSet c s i) →ᵇ
     ContinuousMultilinearMap ℝ (fun _ : Fin (k.val+offset) => X) V
 
@@ -46,7 +48,7 @@ observation region and take the bounded continuous realization. -/
 def compactJetComponent (i : ι) (j : ℕ) (f : X → F)
     (hf : ContDiffOn ℝ ∞ f (A.nativeCharts c s i).target) :
     (A.observationSet c s i) →ᵇ ContinuousMultilinearMap ℝ (fun _ : Fin j => X) F := by
-  let K := A.observationSet c s i
+  let K : Set (E n) := A.observationSet c s i
   have hc : IsCompact K := nativeOuterCutoff_hasCompactSupport (A.compactCutoff i) (c i) s
   letI : CompactSpace K := isCompact_iff_compactSpace.mp hc
   have hsub : K ⊆ (A.nativeCharts c s i).target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) _ _
@@ -297,6 +299,5 @@ theorem exists_paid_lowPosition_guard [CompleteSpace F] {S : Type*}
   intro m b hb' hbτ
   exact (hguard c s hs m b hb' hbτ (W x) (hW x) hnear).2
 
-end Smoothing.BufferedScalarAtlas
-end CriticalEmbedding.Convergence
+end CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas
 end

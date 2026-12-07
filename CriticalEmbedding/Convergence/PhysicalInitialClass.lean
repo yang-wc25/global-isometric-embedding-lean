@@ -41,6 +41,11 @@ local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 local notation "MetricData" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
 
+private theorem initial_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
+    (r : ℝ) (L : U [×k]→L[ℝ] Z) : ‖r • L‖ = |r| * ‖L‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
+
 /-- The pullback of the actual divided terminal defect has both covariant
 slot factors at the same physical observation point. -/
 theorem initialHistory_nativeChart (g : MetricData) (F : M → Y) (μ : ℝ)
@@ -90,11 +95,11 @@ theorem initialHistory_chart_jet_le (g : MetricData) (F : M → Y) (hF : ContMDi
       (fun _ hz ↦ initialHistory_nativeChart g F μ e he c s hz)
   have physical : c + (s : ℝ) • y ∈ e.target := hy
   have hf := (chartHistoryTensor_contDiffOn g μ F hF e he).contDiffAt (e.open_target.mem_nhds physical)
-  have affine : ContDiffAt ℝ ∞ (fun z : X ↦ c + (s : ℝ) • z) y :=
-    contDiffAt_const.add (contDiffAt_const.smul contDiffAt_id)
-  have hR : ContDiffAt ℝ k R y := (hf.comp y affine).of_le (by simp)
-  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_const_smul_apply hR, norm_smul,
-    Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (s : ℝ))]
+  have affine : ContDiff ℝ ∞ (fun z : X ↦ c + (s : ℝ) • z) :=
+    contDiff_const.add (contDiff_id.const_smul (s : ℝ))
+  have hR : ContDiffAt ℝ k R y := (hf.comp y affine.contDiffAt).of_le (by simp)
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_const_smul_apply hR,
+    initial_jet_norm_smul ((s : ℝ)^2) (iteratedFDeriv ℝ k R y), abs_of_nonneg (sq_nonneg (s : ℝ))]
   exact mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le hs)
 
 /-- Fix the actual installed map, the physical slope and the original
@@ -176,7 +181,9 @@ theorem initial_physical_class_at_fixed_scale (A : BufferedScalarAtlas ι n M)
     have eq := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
       (chartHistoryTensor g μ F (A.chart a)) (c a) (inv_ne_zero s.property.ne') (k + 1) y
     simp only [inv_inv] at eq
-    rw [eq, norm_smul, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg s.property.le _)]
+    rw [eq, initial_jet_norm_smul ((s : ℝ)^(k+1))
+      (iteratedFDeriv ℝ (k+1) (chartHistoryTensor g μ F (A.chart a)) (c a + (s : ℝ) • y)),
+      abs_of_nonneg (pow_nonneg s.property.le _)]
     exact (mul_le_mul_of_nonneg_left (physicalJets a _ hz (k + 1) (by omega) hk)
       (pow_nonneg s.property.le _)).trans (paid a (k + 1) (by omega) hk)
 
