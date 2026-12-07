@@ -106,14 +106,17 @@ theorem effectiveAtoms_chart_first (atlas : FiniteJetAtlas I M)
     (hy : y ∈ (extChartAt I center).target) (i : D ⊕ SupplyName inc Q T) :
     let raw := affineGlobalField atlas f₀ (coords t)
     let F := effectiveAtoms layout c g ρ θ act raw
-    (affineRewriteRaw atlas (fixedCoords coords) f₀ center act (slotBase layout c (fun _ => g))
-      (slotCutoff ρ θ) (t,y)).2 i = fderiv ℝ (F i ∘ (extChartAt I center).symm) y := by
+    (affineRewriteRaw (I := I) (W := Fin 0 → ℝ) (D := D) (S := SupplyName inc Q T) atlas
+      (fixedCoords (P := FiniteJetParameters atlas (D ⊕ SupplyName inc Q T)) coords) f₀ center act
+      (slotBase (I₀ := I₀) (D := D) (E := E) layout c (fun _ : Fin 0 → ℝ => g)) (slotCutoff ρ θ) (t,y)).2 i = fderiv ℝ (F i ∘ (extChartAt I center).symm) y := by
   intro raw F
   rcases i with d | s
   · rfl
   · by_cases hs : act s
     · simpa only [F,effectiveAtoms,Sum.elim_inr,if_pos hs] using
-        affineRewriteRaw_active_first atlas (fixedCoords coords) f₀ hf layout c (fun _ => g) ρ θ hρ hθ act s hs center t y hy
+        affineRewriteRaw_active_first (I := I) (D := D) (W := Fin 0 → ℝ) (I₀ := I₀) atlas
+          (fixedCoords (P := FiniteJetParameters atlas (D ⊕ SupplyName inc Q T)) coords) f₀ hf layout c
+          (fun _ : Fin 0 → ℝ => g) ρ θ hρ hθ act s hs center t y hy
     · simp only [F,effectiveAtoms,Sum.elim_inr,if_neg hs,affineRewriteRaw,rewriteRead,affineGlobalChartJets] <;> rfl
 
 /-- The auxiliary first reader, in any fixed numeric order, is exactly
@@ -173,7 +176,10 @@ theorem physical_effective_table (pos : 0 < n)
   have hraw j : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw j) := (hf j).add (finiteJetField_contMDiff atlas (coords t) j)
   have hF i := effectiveAtoms_smooth layout c (physicalWeights w) ρ θ act raw hraw hρ hθ (names i)
   have hid := fixedFirsts_material atlas coords f₀ hf layout c (physicalWeights w) ρ θ hρ hθ act center t x hx b names
-  let α := read (t,extChartAt I center x)
+  let J := Free n (I₀ ⊕ Edge (oldIncidence pos))
+  let α : RegisteredInputs V V U J → Fin n → ℝ := read (t,extChartAt I center x)
+  let weights : Matrix (RegisteredNames (CharacterLine n) (Bank n) (Bank n) J) (RegisteredInputs V V U J) ℝ :=
+    characterReadingMatrix (J := J) w
   have eq := registerCoefficientMatrix_mul (n := n) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j))))
     (fun i j => w (.inr (.inr (.inl (i,j))))) (fun i j => w (.inr (.inr (.inr (.inl (i,j))))))
     (fun i j => w (.inr (.inr (.inr (.inr (i,j)))))) α
@@ -183,10 +189,10 @@ theorem physical_effective_table (pos : 0 < n)
   change registerSynthesis _ _ _ _ _ α (channel (e j)) k = _
   refine he.trans ?_
   have hf₁ := linearMaterialPotential_first (I := I) (characterReadingMatrix w (channel (e j))) (fun i => F (names i)) hF x
-  change (characterReadingMatrix w * Matrix.of α) (channel (e j)) k =
+  change (weights * (Matrix.of α : Matrix (RegisteredInputs V V U J) (Fin n) ℝ)) (channel (e j)) k =
     intrinsicScalarFirst (I := I) (linearMaterialPotential (characterReadingMatrix w (channel (e j))) (fun i => F (names i))) x (materialChartBasis b hx k)
   rw [hf₁]
-  simp only [Matrix.mul_apply,Matrix.of_apply,linearMaterialFirst,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
+  simp only [weights,Matrix.mul_apply,Matrix.of_apply,linearMaterialFirst,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]
   exact Finset.sum_congr rfl fun i _ => congrArg (fun z => characterReadingMatrix w (channel (e j)) i * z) (hid k i)
 
 #print axioms activeSupply_at

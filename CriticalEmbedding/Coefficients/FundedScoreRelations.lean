@@ -34,8 +34,14 @@ private theorem material_pair_probe (i j : Fin n) :
   obtain ⟨w,hw⟩ := materialStress_represents Q hs
   refine ⟨w,fun α => ?_⟩
   rw [materialSquareRow_apply,hw,coordinateStress_apply]
-  simp only [Q,Matrix.add_apply,Matrix.single_apply,add_mul,Finset.sum_add_distrib,
-    ite_and,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
+  have single_read (a b : Fin n) :
+      (∑ x,∑ y,Matrix.single a b (1 : ℝ) x y*(α x*α y))=α a*α b := by
+    rw [Finset.sum_eq_single a]
+    · simp [Matrix.single_apply]
+    · intro x _ ne
+      simp [Matrix.single_apply,ne,Ne.symm ne]
+    · simp
+  simp only [Q,Matrix.add_apply,add_mul,Finset.sum_add_distrib,single_read]
   ring
 
 /-- A linear relation among actual material scores kills precisely the
@@ -67,8 +73,10 @@ theorem scoreKernel_iff_squareCombination (α : Fin q → Fin n → ℝ) (u : Fi
     change (∑ k, u k • materialSquareRow (α k)) b = 0
     simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
     change (∑ k, u k*coordinateStress n Z (α k) (α k)) = 0
-    simp only [coordinateStress_apply,Finset.mul_sum]
     calc
+      (∑ k,u k*coordinateStress n Z (α k) (α k))=
+          ∑ k,∑ i,∑ j,u k*(Z i j*(α k i*α k j)) := by
+        simp only [coordinateStress_apply,Finset.mul_sum]
       _ = ∑ i, ∑ j, ∑ k, u k*(Z i j*(α k i*α k j)) := by
         rw [Finset.sum_comm]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
@@ -119,7 +127,9 @@ def ambientLine {A V : Type*} (l : L) : TableVertex (L ⊕ A) V → ℝ := Pi.si
 
 private theorem test_ambientLine (r : L → A → ℝ) (l j : L) :
     optionalLineTest (V := V) r l (Funded.covectorSquare (ambientLine j)) = if j=l then 1 else 0 := by
-  by_cases h : j=l <;> simp [h,optionalLineTest,Funded.covectorSquare,ambientLine,Pi.single_apply]
+  by_cases h : j=l
+  · simp [h,optionalLineTest,Funded.covectorSquare,ambientLine,Pi.single_apply]
+  · simp [h,Ne.symm h,optionalLineTest,Funded.covectorSquare,ambientLine,Pi.single_apply]
 
 private theorem independent_adjoin_tested {X B C : Type*} [Fintype B] [Fintype C]
     [AddCommGroup X] [Module ℝ X] (F : B → X) (G : C → X) (hF : LinearIndependent ℝ F)
@@ -250,7 +260,8 @@ private theorem optional_sum_off_star (e : Fin v ≃ TableVertex (L ⊕ K) N) (s
     apply hk
     rw [hi,ht]
     exact h j.val
-  change t j * (Pi.single p (1:ℝ) (e i) * Pi.single p (1:ℝ) (e k)) = 0
+  change t j * ((Pi.single p 1 : TableVertex (L ⊕ K) N → ℝ) (e i) *
+    (Pi.single p 1 : TableVertex (L ⊕ K) N → ℝ) (e k)) = 0
   rcases hout with hi|hk'
   · simp [Pi.single_eq_of_ne hi]
   · simp [Pi.single_eq_of_ne hk']
@@ -316,7 +327,7 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
   have hrow : row = retainedReading protectedNames erased s oldRow optional := by
     funext j
     rw [show row j = Funded.covectorSquare (retainedReading protectedNames erased s read first j) from rfl,
-      retainedReading_map]
+      retainedReading_map protectedNames erased s (fun x : Fin v → ℝ => Funded.covectorSquare x) read first j]
     simp only [hold] <;> rfl
   have hind : LinearIndependent ℝ row := by
     let fam := Sum.elim allRows (fun j : OldLine n => Funded.covectorSquare (ambientLine j))
@@ -324,9 +335,8 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     have he : (fun j => (fam j).submatrix e e) = Sum.elim (fun k => (allRows k).submatrix e e) optional := by
       funext j
       cases j <;> rfl
-    rw [he] at h
-    rw [hrow]
-    exact retained_independence protectedNames erased s incl _ optional h
+    have hh : LinearIndependent ℝ (Sum.elim (fun k => (allRows k).submatrix e e) optional) := he ▸ h
+    exact hrow.symm ▸ retained_independence protectedNames erased s incl _ optional hh
   have hopt (j : OldLine n) : P.mulVec (first j) = opt j := by
     funext i
     let a₀ := e.symm (.inl (.inl j))
@@ -362,8 +372,10 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     rw [hrow,retained_sum]
     congr 1
     have he := padded_funded_table layout enabled c o reduced allName w
-    change _ = (paddedSquare f (combination B w)).submatrix e e
-    rw [he]
+    change (∑ j,w j • oldRow j)=D w
+    have pad : D w=(combination allRows (ambientCoefficient incl w)).submatrix e e :=
+      congrArg (fun Z : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => Z.submatrix e e) he
+    apply Eq.trans ?_ pad.symm
     ext i k
     have hsum := congrArg (fun Z : Matrix (PhysicalVertices n W) (PhysicalVertices n W) ℝ => Z (e i) (e k))
       (sum_ambientCoefficient incl w allRows)
@@ -382,7 +394,7 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     exact optional_sum_off_star e s b T ht i k hk
   have hz : unrelatedCount (ordinarySlots name) w = 0 :=
     sparse_original_weights protectedNames erased (ordinarySlots name) hdis _
-  obtain ⟨g,hgl,hg⟩ := hmenu w (by rw [hz]; omega)
+  obtain ⟨g,hgl,hg⟩ := hmenu w (hz.le.trans (Nat.zero_le _))
   exact ⟨hsym,hall g (F u) hsym (hsupp g.val hgl hg) hu,hsupp star hline (hD w).2⟩
 
 /-- On the original special inventory the fixed-plane test pays the same two

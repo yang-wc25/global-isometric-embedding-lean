@@ -103,7 +103,23 @@ theorem original_projection (A : Set X) :
     nativeProjection (TopPair.ofSubset A) ≫ (nativeIso A).hom=(chainIso X).inv ≫ fullChainProjection A := by
   let P := TopPair.ofSubset A
   change nativeProjection P ≫ (nativeToRelative P).val ≫ (quotientIso A).hom=_
-  rw [← Category.assoc,(nativeToRelative P).property,Category.assoc,quotient_projection]
+  rw [← Category.assoc,(nativeToRelative P).property]
+  change ((chainIso X).inv ≫ cokernel.π (mapComplex (SupportedSingular.embed A))) ≫
+    (quotientIso A).hom=(chainIso X).inv ≫ fullChainProjection A
+  exact (Category.assoc _ _ _).trans
+    (congrArg (fun q : complex X ⟶ fullComplex A => (chainIso X).inv ≫ q) (quotient_projection A))
+
+private theorem descend_square {C : Type*} [Category C] {A B P Q R S T U : C}
+    (p : A ⟶ P) [Epi p] (q : B ⟶ Q) (a : A ⟶ R) (b : B ⟶ S)
+    (r : R ⟶ T) (s : S ⟶ U) (u : P ⟶ T) (v : Q ⟶ U)
+    (f : A ⟶ B) (g : P ⟶ Q) (h : R ⟶ S) (j : T ⟶ U)
+    (pg : f ≫ q=p ≫ g) (ab : f ≫ b=a ≫ h) (rs : h ≫ s=r ≫ j)
+    (pu : p ≫ u=a ≫ r) (qv : q ≫ v=b ≫ s) : g ≫ v=u ≫ j := by
+  apply (cancel_epi p).mp
+  calc
+    p ≫ g ≫ v = f ≫ q ≫ v := by rw [←Category.assoc,←pg,Category.assoc]
+    _ = a ≫ h ≫ s := by rw [qv,←Category.assoc,ab,Category.assoc]
+    _ = p ≫ u ≫ j := by rw [rs,←Category.assoc,←pu,Category.assoc]
 
 /-- Naturality is checked before passing to homology, using the
 epimorphism from the original ambient singular chain complex. -/
@@ -114,19 +130,14 @@ theorem original_natural :
   let Q := TopPair.ofSubset B
   letI : Epi (nativeProjection P) := Cofork.IsColimit.epi
     ((LocalRelativeHomology.singularPair P).isColimitCokernelCoforkChainComplex IntObject)
-  have h : SSet.chainComplexMap (TopCat.toSSet.map f) IntObject ≫ nativeProjection Q=
-      nativeProjection P ≫ nativeMap (pairMap f A B hA) := nativeProjection_natural (pairMap f A B hA)
-  apply (cancel_epi (nativeProjection P)).mp
-  change nativeProjection P ≫ nativeMap (pairMap f A B hA) ≫ (nativeIso B).hom=
-    nativeProjection P ≫ (nativeIso A).hom ≫ fullComplexMap f A B hA
-  calc
-    _ = SSet.chainComplexMap (TopCat.toSSet.map f) IntObject ≫ nativeProjection Q ≫ (nativeIso B).hom := by
-      rw [← Category.assoc,← h,Category.assoc]
-    _ = (chainIso X).inv ≫ mapComplex f ≫ fullChainProjection B := by
-      rw [original_projection,← Category.assoc,chainIso_inv_natural,Category.assoc]
-    _ = (chainIso X).inv ≫ fullChainProjection A ≫ fullComplexMap f A B hA := by
-      rw [fullProjection_natural]
-    _ = _ := by rw [← Category.assoc (nativeProjection P),original_projection]; rfl
+  exact descend_square (C := ChainComplex IntMod ℕ)
+    (A := Native X) (B := Native Y) (P := nativeRelative P) (Q := nativeRelative Q)
+    (R := complex X) (S := complex Y) (T := fullComplex A) (U := fullComplex B)
+    (nativeProjection P) (nativeProjection Q) (chainIso X).inv (chainIso Y).inv
+    (fullChainProjection A) (fullChainProjection B) (nativeIso A).hom (nativeIso B).hom
+    (SSet.chainComplexMap (TopCat.toSSet.map f) IntObject) (nativeMap (pairMap f A B hA))
+    (mapComplex f) (fullComplexMap f A B hA) (nativeProjection_natural (pairMap f A B hA))
+    (chainIso_inv_natural f) (fullProjection_natural f A B hA) (original_projection A) (original_projection B)
 
 def originalHomologyIso (A : Set X) (k : ℕ) :
     (LocalRelativeHomology.integral k).obj (TopPair.ofSubset A) ≅ (fullComplex A).homology k :=
@@ -135,8 +146,14 @@ def originalHomologyIso (A : Set X) (k : ℕ) :
 theorem originalHomology_natural (k : ℕ) :
     (LocalRelativeHomology.integral k).map (pairMap f A B hA) ≫ (originalHomologyIso B k).hom=
       (originalHomologyIso A k).hom ≫ homologyMap (fullComplexMap f A B hA) k := by
-  change homologyMap _ k ≫ homologyMap _ k=homologyMap _ k ≫ homologyMap _ k
-  rw [← homologyMap_comp,← homologyMap_comp,original_natural]
+  let P := nativeRelative (TopPair.ofSubset A)
+  let g : P ⟶ nativeRelative (TopPair.ofSubset B) := nativeMap (pairMap f A B hA)
+  let u := (nativeIso A).hom
+  let v := (nativeIso B).hom
+  let j := fullComplexMap f A B hA
+  have sq : g ≫ v=u ≫ j := original_natural f A B hA
+  exact (homologyMap_comp g v k).symm.trans
+    ((congrArg (fun F : P ⟶ fullComplex B => homologyMap F k) sq).trans (homologyMap_comp u j k))
 
 /-- A homological comparison on two covering small complexes compares
 the same map on the full relative quotient complexes. -/

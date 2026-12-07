@@ -30,6 +30,26 @@ namespace CarrierGrid
 open scoped Classical BigOperators
 variable (D : CarrierGrid)
 
+/- The scalar multiplication used by the integral differential is the
+additive group's integer action. A bundled ModuleCat object can also
+offer its own module structure, so the identities below select the
+integer action before applying them to a cell. -/
+private theorem integer_add {A : Type*} [AddCommGroup A] (n : ℤ) (x y : A) :
+    n • (x+y)=n • x+n • y := smul_add n x y
+
+private theorem integer_zero {A : Type*} [AddCommGroup A] (n : ℤ) :
+    n • (0 : A)=0 := smul_zero n
+
+private theorem integer_comm {A : Type*} [AddCommGroup A] (m n : ℤ) (x : A) :
+    m • (n • x)=n • (m • x) := smul_comm m n x
+
+private theorem integer_neg {A : Type*} [AddCommGroup A] (n : ℤ) (x : A) :
+    (-n) • x= -(n • x) := neg_smul n x
+
+private theorem integer_map {A B : ModuleCat ℤ} (f : A →ₗ[ℤ] B) (n : ℤ) (x : A) :
+    f (n • x)=n • f x := by
+  exact map_zsmul f.toAddMonoidHom _ _
+
 def RowCycle : (s k : ℕ) → D.Cell s k → Prop
   | 0,_,_ => True
   | s+1,k,x => D.h s k x=0
@@ -49,25 +69,25 @@ def differential : Grid D →ₗ[ℤ] Grid D where
   map_add' x y := by
     funext s k
     change (h D s k (_+_)+_ • v D s k (_+_))=(_+_)+(_+_)
-    rw [map_add,map_add,smul_add]
+    rw [map_add,map_add,integer_add]
     abel
   map_smul' a x := by
     funext s k
     change h D s k (a • _)+_ • v D s k (a • _)=a • (_+_)
-    rw [map_smul,map_smul,smul_add,smul_comm a]
+    rw [integer_map,integer_map,integer_add,integer_comm a]
 
 theorem differential_degree {n : ℕ} {x : Grid D} (hx : degree D (n+1) x) :
     degree D n (differential D x) := by
   intro s k off
   change h D s k (x (s+1) k)+((-1:ℤ)^s) • v D s k (x s (k+1))=0
-  rw [hx _ _ (by omega),hx _ _ (by omega),map_zero,map_zero,smul_zero,add_zero]
+  rw [hx _ _ (by omega),hx _ _ (by omega),map_zero,map_zero,integer_zero,add_zero]
 
 theorem differential_squared (x : Grid D) : differential D (differential D x)=0 := by
   funext s k
   change h D s k (h D (s+1) k (x (s+2) k)+((-1:ℤ)^(s+1)) • v D (s+1) k (x (s+1) (k+1)))+
     ((-1:ℤ)^s) • v D s k (h D s (k+1) (x (s+1) (k+1))+((-1:ℤ)^s) • v D s (k+1) (x s (k+2)))=0
-  rw [map_add,map_smul,hh,zero_add,map_add,map_smul,vv,smul_zero,add_zero,hv,pow_succ,
-    mul_neg_one,neg_smul,neg_add_cancel]
+  rw [map_add,integer_map,hh,zero_add,map_add,integer_map,vv,integer_zero,add_zero,hv,pow_succ,
+    mul_neg_one,integer_neg,neg_add_cancel]
 
 def refineGrid (m : ℕ) (x : Grid D) : Grid D := fun s k => refine D m s k (x s k)
 
@@ -86,7 +106,7 @@ theorem prism_degree (m : ℕ) {n : ℕ} {x : Grid D} (hx : degree D n x) :
   intro s k off
   cases k with
   | zero => rfl
-  | succ k => simp only [prismGrid,hx _ _ (show s+k≠n by omega),map_zero,smul_zero]
+  | succ k => simp only [prismGrid,hx _ _ (show s+k≠n by omega),map_zero,integer_zero]
 
 theorem refine_closed (m : ℕ) {x : Grid D} (closed : differential D x=0) :
     differential D (refineGrid D m x)=0 := by
@@ -94,7 +114,7 @@ theorem refine_closed (m : ℕ) {x : Grid D} (closed : differential D x=0) :
   have eq := congrFun (congrFun closed s) k
   change h D s k (x (s+1) k)+((-1:ℤ)^s) • v D s k (x s (k+1))=0 at eq
   change h D s k (refine D m (s+1) k _)+((-1:ℤ)^s) • v D s k (refine D m s (k+1) _)=0
-  rw [h_refine,v_refine,← map_smul,← map_add,eq,map_zero]
+  rw [h_refine,v_refine,← integer_map,← map_add,eq,map_zero]
 
 private theorem twice_sign {B : Type*} [AddCommGroup B] (s : ℕ) (a : B) :
     ((-1:ℤ)^s) • (((-1:ℤ)^s) • a)=a := by
@@ -107,14 +127,14 @@ theorem prism_identity (m : ℕ) (x : Grid D) :
   cases k with
   | zero =>
     change (h D s 0 0+((-1:ℤ)^s) • v D s 0 (((-1:ℤ)^s) • deform D m s 0 _))+0=_
-    rw [map_zero,zero_add,add_zero,map_smul,twice_sign,v_deform_zero] <;> rfl
+    rw [map_zero,zero_add,add_zero,integer_map,twice_sign,v_deform_zero] <;> rfl
   | succ k =>
     change (h D s (k+1) (((-1:ℤ)^(s+1)) • deform D m (s+1) k (x (s+1) k))+
         ((-1:ℤ)^s) • v D s (k+1) (((-1:ℤ)^s) • deform D m s (k+1) (x s (k+1))))+
       ((-1:ℤ)^s) • deform D m s k
         (h D s k (x (s+1) k)+((-1:ℤ)^s) • v D s k (x s (k+1)))=_
-    rw [map_smul,map_smul,twice_sign,map_add,map_smul,smul_add,twice_sign,pow_succ,mul_neg_one,
-      neg_smul,h_deform]
+    rw [integer_map,integer_map,twice_sign,map_add,integer_map,integer_add,twice_sign,pow_succ,mul_neg_one,
+      integer_neg,h_deform]
     change (-_+_)+(_+_)=x s (k+1)-refine D m s (k+1) (x s (k+1))
     rw [← v_deform_succ D m s k (x s (k+1))]
     abel
@@ -123,7 +143,7 @@ theorem prism_of_closed (m : ℕ) {x : Grid D} (closed : differential D x=0) :
     differential D (prismGrid D m x)=x-refineGrid D m x := by
   have hz : prismGrid D m 0=0 := by
     funext s k
-    cases k <;> simp [prismGrid]
+    cases k <;> simp only [prismGrid,map_zero,integer_zero] <;> rfl
   simpa only [closed,hz,add_zero] using prism_identity D m x
 
 def single (a b : ℕ) (y : Cell D a b) : Grid D :=
@@ -149,13 +169,13 @@ theorem single_boundary_top (s k : ℕ) (y : Cell D (s+1) k) :
     differential D (single D (s+1) k y) s k=h D s k y := by
   change h D s k (single D (s+1) k y (s+1) k)+
     ((-1:ℤ)^s) • v D s k (single D (s+1) k y s (k+1))=_
-  rw [single_self,single_off _ _ (Or.inl (Nat.ne_of_lt (Nat.lt_succ_self s))),map_zero,smul_zero,add_zero]
+  rw [single_self,single_off _ _ (Or.inl (Nat.ne_of_lt (Nat.lt_succ_self s))),map_zero,integer_zero,add_zero]
 
 theorem single_boundary_above {a b k : ℕ} (y : Cell D a b) (s : ℕ) (above : b<k) :
     differential D (single D a b y) s k=0 := by
   change h D s k (single D a b y (s+1) k)+
     ((-1:ℤ)^s) • v D s k (single D a b y s (k+1))=0
-  rw [single_off _ _ (Or.inr (Nat.ne_of_gt above)),single_off _ _ (Or.inr (by omega)),map_zero,map_zero,smul_zero,add_zero]
+  rw [single_off _ _ (Or.inr (Nat.ne_of_gt above)),single_off _ _ (Or.inr (by omega)),map_zero,map_zero,integer_zero,add_zero]
 
 def Below (j : ℕ) (x : Grid D) : Prop := ∀ s k,j≤k → x s k=0
 
@@ -180,7 +200,7 @@ theorem fill_below_of_rows (n j : ℕ) (x : Grid D) (deg : degree D n x) (closed
         | succ t =>
           have eq := congrFun (congrFun closed t) j
           change h D t j (x (t+1) j)+((-1:ℤ)^t) • v D t j (x t (j+1))=0 at eq
-          rw [band _ _ le_rfl,map_zero,smul_zero,add_zero] at eq
+          rw [band _ _ le_rfl,map_zero,integer_zero,add_zero] at eq
           exact eq
       obtain ⟨N,fills⟩ := rows s j (x s j) cyc
       obtain ⟨u,hu⟩ := fills N le_rfl
