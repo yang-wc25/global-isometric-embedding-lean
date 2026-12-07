@@ -2223,3 +2223,116 @@ inputs for the same T and labels. Original A/C retain the full source
 construction and early uniform-family obligations. All MTJ exports remain
 unverified natively, the unanswered upstream B scope remains untouched,
 and PrescribedMetricTarget and the whole build remain OPEN.
+
+## Canonical complete named-column geometry prices
+
+The interface frozen at 2dec0ea954b43b07258adb947d8ebe42fb5eb49c,
+Issue 3 comment 7494543662, now has a complete body appended to
+MaterialTargetJets.lean. The file has 1573 lines and twenty-three public
+exports, still one pending MTJ1 node. The old twenty-two-export source
+is unchanged; no new import or option is needed. The existing import
+path through PhysicalForcingSourceJets, PhysicalMixedWeightAssembly and
+PhysicalFeedbackWindows already reaches ReferenceCoefficientThresholds.
+
+The proof constructs exactly the original finite offset sum and the
+original finite rank-one response sum minus the identity. It retains
+the original complete columns, proves equality of the whole response
+CLM, and pays both fields on Kx before observation widths. Existing
+ForcingJet.congr transfers their actual open-domain germs. Empty label
+types and empty compact sets do not require extra assumptions.
+
+### Original C71 input application
+
+Use each label's original inputs to
+exists_selectedLabelGeometry_of_native_graph. In the following partial
+application, obtained a is that original result, D0 is precisely its
+original restricted D, and column, label, named and sameColumn are the
+inputs retained from that same construction. No new source record or
+full-column reconstruction from projected data is used.
+
+~~~lean
+  classical
+  let geo (a : L) : G.SelectedLabelGeometry a := Classical.choice (obtained a)
+  let W : Set X := ⋂ a : L, O a
+  have openW : IsOpen W := isOpen_iInter_of_finite opO
+  have wSub (a : L) : W ⊆ O a := Set.iInter_subset O a
+  have inW : closure U ⊆ W := by
+    intro x hx
+    exact Set.mem_iInter.mpr fun a ↦ buffered a hx
+  have cover : D₀.domain ⊆ closure U := by
+    change U ⊆ closure U
+    exact subset_closure
+  exact G.exists_zeroMean_geometry_prices_of_named_columns W openW (closure U) closedU cover inW
+    (fun a x ↦ column a x (label a)) (fun a ↦ (geo a).extendedOffset)
+    (fun a ↦ (geo a).extendedResponse)
+    (fun a ↦ (smoothColumn a (label a)).mono (wSub a))
+    (fun a ↦ (geo a).extendedOffset_smooth.contDiffOn)
+    (fun a ↦ (geo a).extendedResponse_smooth.contDiffOn)
+    (fun z a ↦ by
+      have h := sameColumn a z (label a)
+      rw [named a z] at h
+      exact h)
+    (fun z a ↦ (geo a).extendedOffset_same z)
+    (fun z a H ↦ (geo a).extendedResponse_same z H) N
+~~~
+
+This application uses the original compact closure U. The selected
+geometry's global extended fields do not need their chosen internal
+domain to be definitionally equal to the caller's O a. Their already
+proved same-label identities retain the original selected coefficients.
+The finite open intersection works for an empty index type as well.
+
+### Original physical output application
+
+Here A is the original BufferedScalarAtlas, familyCover is the same
+physical mean cover on D, site and v are exactly the lets in
+physicalMixedSite_demand_forcingJet_on_normalGrid, and C is the already
+chosen original broad intensity. Keep all physical parameters from
+that theorem unchanged.
+
+~~~lean
+  let N := quarticFeedbackBase m depth l.castSucc + 3
+  let Z := D.domain ∩ physicalGridSourceBody A c s o gridWidth i cell
+  let C_T := exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ
+  obtain ⟨C₀, Cᵤ, _, _, geo⟩ :=
+    G.exists_zeroMean_geometry_prices_of_named_columns (site := site) (i := i) (D := D)
+      W hW Kx compact contains inside column offset response smoothColumn smoothOffset
+      smoothResponse sameColumn sameOffset sameResponse N
+  have hv : (v : ℝ) ≤ 1 := by
+    change Real.sqrt (p.amplitude ^ blockExponent r) ≤ 1
+    rw [Real.sqrt_eq_rpow]
+    exact Real.rpow_le_one (Real.rpow_nonneg p.positive.le _)
+      (Real.rpow_le_one p.positive.le p.small.le (blockExponent_pos r).le) (by norm_num)
+  obtain ⟨offD, respD⟩ := geo v hv
+  have gridIn : Z ⊆ D.domain := fun _ hz ↦ hz.1
+  have restrictSample {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+      {f : E n → Y} {cost : ℝ} (q : ForcingJet N v D.domain D.domain f cost) :
+      ForcingJet N v D.domain Z f cost :=
+    ⟨q.smooth, q.budget.1, q.budget.2.1, fun j hj z hz ↦ q.budget.2.2 j hj z (gridIn hz)⟩
+  have tensor : ForcingJet N v D.domain Z
+      (chartTensorField (site.chart i) site.demand.val) C_T :=
+    physicalMixedSite_demand_forcingJet_on_normalGrid A win c s hs B g Fstar hF μ hμ hμ₁
+      r m depth fine hFine smallFine p R α ρ exponent standard source phase wavelength
+      l i o gridWidth cell Fchart slope D
+  have actual : ForcingJet N v D.domain Z
+      (D.materialMeanDifference familyCover (G.table pol) site.demand C 0)
+      (|C| * C₀ + (2:ℝ)^N * Cᵤ * (‖integerFeedbackStressRead D.stress‖ * C_T)) :=
+    (G.table pol).zeroDifference_forcingJet_of_offset_response site.demand C N v Z gridIn
+      C₀ Cᵤ C_T (restrictSample offD) (restrictSample respD) tensor
+~~~
+
+The actual site.demand is the same smoothing pair's second tensor.
+D still belongs to its actual Fchart and slope; neither is replaced by
+Fstar or the iteration scale. The original positive amplitude is
+cancelled once inside the existing physical tensor theorem. This
+application therefore uses its original exitGainPrice directly and
+introduces neither a new free tensor price nor a reciprocal amplitude.
+Only the sampling set is restricted; all three fields remain smooth on
+the entire original D.domain.
+
+Both applications are explicit source-level consumers and remain
+uncompiled. They are not extra accepted nodes. The new source does not
+claim uniformity over a later-changing geometric family, resolve the
+full higher-grade material source, or repair another owner's imports.
+The earlier native upstream failure and OPEN main theorem/whole-build
+status remain unchanged.

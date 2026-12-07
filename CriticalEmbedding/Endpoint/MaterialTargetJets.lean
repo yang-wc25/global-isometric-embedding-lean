@@ -1452,4 +1452,121 @@ theorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell
       rw [lawEq, markEq]
     exact ⟨P₀,j,rfl,HEq.rfl,lawEq,markEq,fullColumn⟩
 
+/-- Price the original complete degree-zero mean fields from their same named columns.
+The compact collar and all original geometry are fixed before later targets and widths. -/
+theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns
+    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P]
+    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}
+    {σ : ℝ} {F : M → E (criticalDim n)}
+    {D : NormalMeanChart S k F (site.chart i) σ}
+    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+    (G : SpatialGaussianFamily A I)
+    (W : Set (E n)) (hW : IsOpen W) (Kx : Set (E n))
+    (compact : IsCompact Kx) (contains : D.domain ⊆ Kx) (inside : Kx ⊆ W)
+    (column : I → E n → StrongDual ℝ S)
+    (offset : I → E n → ℝ)
+    (response : I → E n → StrongDual ℝ S →L[ℝ] ℝ)
+    (smoothColumn : ∀ a, ContDiffOn ℝ ∞ (column a) W)
+    (smoothOffset : ∀ a, ContDiffOn ℝ ∞ (offset a) W)
+    (smoothResponse : ∀ a, ContDiffOn ℝ ∞ (response a) W)
+    (sameColumn : ∀ (z : D.domain) (a : I),
+      column a z.1 = ((A z).menu (G.labels z a).1).column (G.labels z a).2)
+    (sameOffset : ∀ (z : D.domain) (a : I),
+      offset a z.1 = (A z).selected 0 1 (0 : StrongDual ℝ S)
+        (G.labels z a).1 (G.labels z a).2)
+    (sameResponse : ∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),
+      response a z.1 H = (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2)
+    (N : ℕ) :
+    ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+      ∀ v : {r : ℝ // 0 < r}, (v : ℝ) ≤ 1 →
+        ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
+        ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ := by
+  classical
+  let off : E n → StrongDual ℝ S := fun x ↦ ∑ a : I, offset a x • column a x
+  let resp : E n → StrongDual ℝ S →L[ℝ] StrongDual ℝ S := fun x ↦
+    (∑ a : I, (response a x).smulRight (column a x)) -
+      ContinuousLinearMap.id ℝ (StrongDual ℝ S)
+  have soff : ContDiffOn ℝ ∞ off W :=
+    ContDiffOn.sum (s := Finset.univ) (f := fun a x ↦ offset a x • column a x)
+      (fun a _ ↦ (smoothOffset a).smul (smoothColumn a))
+  have rankOneSmooth (a : I) :
+      ContDiffOn ℝ ∞ (fun x ↦ (response a x).smulRight (column a x)) W := by
+    let L := ContinuousLinearMap.smulRightL ℝ (StrongDual ℝ S) (StrongDual ℝ S)
+    have h : ContDiffOn ℝ ∞ (fun x ↦ L (response a x) (column a x)) W :=
+      (L.contDiff.comp_contDiffOn (smoothResponse a)).clm_apply (smoothColumn a)
+    apply h.congr
+    intro x _
+    apply ContinuousLinearMap.ext
+    intro H
+    rfl
+  have sresp : ContDiffOn ℝ ∞ resp W :=
+    (ContDiffOn.sum (s := Finset.univ)
+      (f := fun a x ↦ (response a x).smulRight (column a x)) (fun a _ ↦ rankOneSmooth a)).sub
+      (contDiffOn_const (c := ContinuousLinearMap.id ℝ (StrongDual ℝ S)))
+  have namedLeading (z : D.domain)
+      (t : (b : Fin (A z).count) → Fin ((A z).menu b).count → ℝ) :
+      (A z).leading t = ∑ a : I, t (G.labels z a).1 (G.labels z a).2 • column a z.1 := by
+    let term (u : (i : Fin (A z).count) × Fin ((A z).menu i).count) : StrongDual ℝ S :=
+      t u.1 u.2 • ((A z).menu u.1).column u.2
+    calc
+      (A z).leading t = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a : I, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        dsimp only [term]
+        rw [sameColumn z a]
+  have offSame : EqOn (D.zeroMeanOffset A) off D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanOffset, dif_pos hx]
+    change (A z).leading ((A z).selected 0 1 (0 : StrongDual ℝ S)) =
+      ∑ a : I, offset a z.1 • column a z.1
+    rw [namedLeading]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [sameOffset z a]
+  have respSame : EqOn (D.zeroMeanResponse A) resp D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanResponse, dif_pos hx]
+    apply ContinuousLinearMap.ext
+    intro H
+    change (A z).leading ((A z).selected 1 0 H) - H =
+      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
+        (∑ a : I, (response a z.1).smulRight (column a z.1)) - H
+    rw [map_sum, namedLeading]
+    apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
+    apply Finset.sum_congr rfl
+    intro a _
+    change (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2 • column a z.1 =
+      response a z.1 H • column a z.1
+    rw [sameResponse z a H]
+  have buy {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+      (model actual : E n → Y) (sf : ContDiffOn ℝ ∞ model W)
+      (same : EqOn actual model D.domain) :
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ v : {r : ℝ // 0 < r}, (v : ℝ) ≤ 1 →
+        ForcingJet N v D.domain D.domain actual C := by
+    obtain ⟨C, hC, cost⟩ := exists_compact_coefficient_jet_price (fun _ : Unit ↦ Kx)
+      (fun _ ↦ compact) (fun _ : Unit ↦ model)
+      (fun _ z hz ↦ sf.contDiffAt (hW.mem_nhds (inside hz))) 0 N
+    have sfD : ContDiffOn ℝ ∞ model D.domain := sf.mono (contains.trans inside)
+    refine ⟨C, hC, ?_⟩
+    intro v hv
+    have modelPaid : ForcingJet N v D.domain D.domain model C := by
+      refine ⟨sfD, sfD.of_le (by simp), hC, ?_⟩
+      intro j hj z hz
+      have raw : ‖iteratedFDeriv ℝ j model z‖ ≤ C := by
+        simpa only [Nat.add_zero] using cost () j hj z (contains hz)
+      exact (mul_le_of_le_one_left (norm_nonneg _)
+        (pow_le_one₀ v.property.le hv)).trans raw
+    exact ForcingJet.congr D.openDomain Set.Subset.rfl modelPaid same
+  obtain ⟨C₀, hC₀, pay₀⟩ := buy off (D.zeroMeanOffset A) soff offSame
+  obtain ⟨Cᵤ, hCᵤ, payᵤ⟩ := buy resp (D.zeroMeanResponse A) sresp respSame
+  exact ⟨C₀, Cᵤ, hC₀, hCᵤ, fun v hv ↦ ⟨pay₀ v hv, payᵤ v hv⟩⟩
+
 end CriticalEmbedding.Endpoint

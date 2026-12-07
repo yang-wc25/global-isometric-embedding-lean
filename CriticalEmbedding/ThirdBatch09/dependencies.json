@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. The single pending MTJ1 node now implements 22 public exports, including same-original-cell physical slicing and growing-primary assembly with all-real-width mark identities. C's canonical selected-coefficient module consumes MTJ's coordinate invariance and finite-test geometry price. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. The single pending MTJ1 node now implements 23 public exports. Its newest whole degree-zero geometry-price producer preserves the same original complete named columns and has explicit original C71 input and actual physical pair.2 output applications. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded exports remain unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2889,7 +2889,8 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
-        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell"
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2902,7 +2903,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "twenty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-three canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2924,8 +2925,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 75359,
-        "lines": 1456,
+        "chars": 81235,
+        "lines": 1573,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -3562,7 +3563,7 @@
         "status": "Actual canonical calls read from source. This is source integration evidence, not a native acceptance."
       },
       "named_full_columns_extension": {
-        "status": "Exact public interface and four-step DAG frozen before implementation; prior twenty-two-export canonical source unchanged.",
+        "status": "The exact frozen public interface now has its complete body appended to the same canonical MTJ module; native pending.",
         "reuse_ref": "2fa388a01823e5f5b1c2a1bf2acdda8a19f87e78",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
         "public_lean_interface": "theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P]\n    {Kθ : Set P} {site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M} {i : ι}\n    {σ : ℝ} {F : M → E (criticalDim n)}\n    {D : NormalMeanChart S k F (site.chart i) σ}\n    {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}\n    (G : SpatialGaussianFamily A I)\n    (W : Set (E n)) (hW : IsOpen W) (Kx : Set (E n))\n    (compact : IsCompact Kx) (contains : D.domain ⊆ Kx) (inside : Kx ⊆ W)\n    (column : I → E n → StrongDual ℝ S)\n    (offset : I → E n → ℝ)\n    (response : I → E n → StrongDual ℝ S →L[ℝ] ℝ)\n    (smoothColumn : ∀ a, ContDiffOn ℝ ∞ (column a) W)\n    (smoothOffset : ∀ a, ContDiffOn ℝ ∞ (offset a) W)\n    (smoothResponse : ∀ a, ContDiffOn ℝ ∞ (response a) W)\n    (sameColumn : ∀ (z : D.domain) (a : I),\n      column a z.1 = ((A z).menu (G.labels z a).1).column (G.labels z a).2)\n    (sameOffset : ∀ (z : D.domain) (a : I),\n      offset a z.1 = (A z).selected 0 1 (0 : StrongDual ℝ S)\n        (G.labels z a).1 (G.labels z a).2)\n    (sameResponse : ∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n      response a z.1 H = (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2)\n    (N : ℕ) :\n    ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧\n      ∀ v : {r : ℝ // 0 < r}, (v : ℝ) ≤ 1 →\n        ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧\n        ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ",
@@ -3575,7 +3576,8 @@
               "PhysicalMeanCover.leading/selected",
               "existing zeroMeanOffset/zeroMeanResponse"
             ],
-            "goal": "Reindex the original double finite sum. Offset is sum offset_a smul fullColumn_a. Response is sum response_a.smulRight(fullColumn_a) minus the identity CLM. Prove equalities on the original D.domain, including the exact full CLM equality."
+            "goal": "Reindex the original double finite sum. Offset is sum offset_a smul fullColumn_a. Response is sum response_a.smulRight(fullColumn_a) minus the identity CLM. Prove equalities on the original D.domain, including the exact full CLM equality.",
+            "status": "Complete canonical proof body; native pending."
           },
           {
             "id": "MTJ1.NAMED.SMOOTH",
@@ -3584,7 +3586,8 @@
               "ContinuousLinearMap.smulRightL",
               "finite sums"
             ],
-            "goal": "Prove smoothness of these same complete finite fields on W without an inner product on S, nonempty index, basis tests or a whole-difference smoothness assumption."
+            "goal": "Prove smoothness of these same complete finite fields on W without an inner product on S, nonempty index, basis tests or a whole-difference smoothness assumption.",
+            "status": "Complete canonical proof body; native pending."
           },
           {
             "id": "MTJ1.NAMED.PRICE",
@@ -3592,7 +3595,8 @@
               "exists_compact_coefficient_jet_price",
               "D.domain subset compact Kx subset W"
             ],
-            "goal": "Purchase the two complete fields' raw jets once on Kx at offset 0 and order N. Convert to all positive widths at most 1. Prices precede all such widths, targets and amplitudes."
+            "goal": "Purchase the two complete fields' raw jets once on Kx at offset 0 and order N. Convert to all positive widths at most 1. Prices precede all such widths, targets and amplitudes.",
+            "status": "Complete canonical proof body; native pending."
           },
           {
             "id": "MTJ1.NAMED.GERM",
@@ -3602,7 +3606,8 @@
               "MTJ1.NAMED.FINITE",
               "MTJ1.NAMED.PRICE"
             ],
-            "goal": "Transfer all derivative budgets by equality on the original open chart domain to exactly D.zeroMeanOffset A and D.zeroMeanResponse A; give the existing degree-zero affine difference consumer its original two inputs."
+            "goal": "Transfer all derivative budgets by equality on the original open chart domain to exactly D.zeroMeanOffset A and D.zeroMeanResponse A; give the existing degree-zero affine difference consumer its original two inputs.",
+            "status": "Complete canonical proof body; native pending."
           }
         ],
         "roles": {
@@ -3617,7 +3622,26 @@
           "For a fixed G and collar the constants are independent of later observation width, tensor and amplitude. Existence here does not assert a uniform constant across later-changing G or geometric choices.",
           "The same source may still require full all-width Coefficients for positive Taylor grades and raw material estimates. This theorem only discharges the actual degree-zero geometry prices."
         ],
-        "native_status": "No native run for the expanded source. The sole earlier six-head run failed before MTJ or any query; known unchanged ancestor repairs remain separate."
+        "native_status": "Twenty-three exports pending. Both exact caller fragments are source-level applications, not standalone accepted declarations or native evidence.",
+        "claim_comment": 7494543662,
+        "interface_freeze_commit": "2dec0ea954b43b07258adb947d8ebe42fb5eb49c",
+        "implementation": {
+          "old_twenty_two_export_source_preserved": true,
+          "new_imports": [],
+          "new_options": [],
+          "source_placeholder_tokens": [],
+          "method": "Use the same G.labels to reindex the original leading double sum. Smooth actual complete offset and rank-one response fields, subtract the identity response, buy raw compact jets, and transfer by open-domain EqOn using ForcingJet.congr."
+        },
+        "existing_price_import_path": [
+          "Endpoint/MaterialTargetJets",
+          "Convergence/PhysicalForcingSourceJets",
+          "Convergence/PhysicalMixedWeightAssembly",
+          "Convergence/PhysicalFeedbackWindows",
+          "Convergence/ReferenceCoefficientThresholds"
+        ],
+        "actual_C_partial_application": "  classical\n  let geo (a : L) : G.SelectedLabelGeometry a := Classical.choice (obtained a)\n  let W : Set X := ⋂ a : L, O a\n  have openW : IsOpen W := isOpen_iInter_of_finite opO\n  have wSub (a : L) : W ⊆ O a := Set.iInter_subset O a\n  have inW : closure U ⊆ W := by\n    intro x hx\n    exact Set.mem_iInter.mpr fun a ↦ buffered a hx\n  have cover : D₀.domain ⊆ closure U := by\n    change U ⊆ closure U\n    exact subset_closure\n  exact G.exists_zeroMean_geometry_prices_of_named_columns W openW (closure U) closedU cover inW\n    (fun a x ↦ column a x (label a)) (fun a ↦ (geo a).extendedOffset)\n    (fun a ↦ (geo a).extendedResponse)\n    (fun a ↦ (smoothColumn a (label a)).mono (wSub a))\n    (fun a ↦ (geo a).extendedOffset_smooth.contDiffOn)\n    (fun a ↦ (geo a).extendedResponse_smooth.contDiffOn)\n    (fun z a ↦ by\n      have h := sameColumn a z (label a)\n      rw [named a z] at h\n      exact h)\n    (fun z a ↦ (geo a).extendedOffset_same z)\n    (fun z a H ↦ (geo a).extendedResponse_same z H) N",
+        "actual_physical_partial_application": "  let N := quarticFeedbackBase m depth l.castSucc + 3\n  let Z := D.domain ∩ physicalGridSourceBody A c s o gridWidth i cell\n  let C_T := exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ\n  obtain ⟨C₀, Cᵤ, _, _, geo⟩ :=\n    G.exists_zeroMean_geometry_prices_of_named_columns (site := site) (i := i) (D := D)\n      W hW Kx compact contains inside column offset response smoothColumn smoothOffset\n      smoothResponse sameColumn sameOffset sameResponse N\n  have hv : (v : ℝ) ≤ 1 := by\n    change Real.sqrt (p.amplitude ^ blockExponent r) ≤ 1\n    rw [Real.sqrt_eq_rpow]\n    exact Real.rpow_le_one (Real.rpow_nonneg p.positive.le _)\n      (Real.rpow_le_one p.positive.le p.small.le (blockExponent_pos r).le) (by norm_num)\n  obtain ⟨offD, respD⟩ := geo v hv\n  have gridIn : Z ⊆ D.domain := fun _ hz ↦ hz.1\n  have restrictSample {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n      {f : E n → Y} {cost : ℝ} (q : ForcingJet N v D.domain D.domain f cost) :\n      ForcingJet N v D.domain Z f cost :=\n    ⟨q.smooth, q.budget.1, q.budget.2.1, fun j hj z hz ↦ q.budget.2.2 j hj z (gridIn hz)⟩\n  have tensor : ForcingJet N v D.domain Z\n      (chartTensorField (site.chart i) site.demand.val) C_T :=\n    physicalMixedSite_demand_forcingJet_on_normalGrid A win c s hs B g Fstar hF μ hμ hμ₁\n      r m depth fine hFine smallFine p R α ρ exponent standard source phase wavelength\n      l i o gridWidth cell Fchart slope D\n  have actual : ForcingJet N v D.domain Z\n      (D.materialMeanDifference familyCover (G.table pol) site.demand C 0)\n      (|C| * C₀ + (2:ℝ)^N * Cᵤ * (‖integerFeedbackStressRead D.stress‖ * C_T)) :=\n    (G.table pol).zeroDifference_forcingJet_of_offset_response site.demand C N v Z gridIn\n      C₀ Cᵤ C_T (restrictSample offD) (restrictSample respD) tensor",
+        "physical_identity": "The same physicalMixedSite's demand is the actual second member of the original smoothing pair, with the last feedback order quarticFeedbackBase+3 and original exitGainPrice. Its single original amplitude cancellation already occurs in export 12; the degree-zero assembly introduces no reciprocal amplitude or freely chosen replacement tensor price."
       },
       "actual_unit_coefficients_caller": {
         "existing_api": "SpatialGaussianFamily.coefficientsOfGrowing in SpatialMaterialRows.lean, with centeredMenuOfGrowing; reuse directly, no duplicate reparameterization API.",
