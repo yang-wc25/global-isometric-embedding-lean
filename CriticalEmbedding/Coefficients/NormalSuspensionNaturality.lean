@@ -23,8 +23,10 @@ open scoped Classical
 variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-def horizontal (A : E ≃L[ℝ] F) : E×ℝ ≃L[ℝ] F×ℝ :=
-  A.prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
+def horizontal (A : E ≃L[ℝ] F) : (E×ℝ) ≃L[ℝ] (F×ℝ) where
+  toLinearEquiv := A.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ℝ)
+  continuous_toFun := (A.continuous.comp continuous_fst).prodMk continuous_snd
+  continuous_invFun := (A.symm.continuous.comp continuous_fst).prodMk continuous_snd
 
 def deletedMap (A : E ≃L[ℝ] F) : Space E ⟶ Space F :=
   TopPair.Hom.snd (normalLinear (horizontal A))
@@ -70,13 +72,14 @@ private theorem inverse_sq {T : Type*} [Category T] {X₁ X₂ Y₁ Y₂ : T}
 
 def upperIso (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ℕ) :
     (TopCat.toSSet.obj (Space E)).homology IntObject (k+1) ≅ (integral (k+1)).obj (TopPair.ofSubset (upper E)) := by
-  letI := upper_projection_isIso E k
-  exact asIso ((singularPair (TopPair.ofSubset (upper E))).homologyπ IntObject (k+1))
+  let π := (singularPair (TopPair.ofSubset (upper E))).homologyπ IntObject (k+1)
+  exact @asIso _ _ _ _ π (upper_projection_isIso E k)
 
 def excisionIso (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (k : ℕ) :
     (integral (k+1)).obj (lowerPair E) ≅ (integral (k+1)).obj (TopPair.ofSubset (upper E)) := by
-  letI := open_excision (lower E) (upper E) (side_open E (-1)) (side_open E 1) (cover E) (k+1)
-  exact asIso ((integral (k+1)).map (openPairInclusion (lower E) (upper E)))
+  let j := (integral (k+1)).map (openPairInclusion (lower E) (upper E))
+  exact @asIso _ _ _ _ j (open_excision (lower E) (upper E)
+    (side_open E (-1)) (side_open E 1) (cover E) (k+1))
 
 def absMap (A : E ≃L[ℝ] F) (k : ℕ) :=
   SSet.homologyMap (TopCat.toSSet.map (deletedMap A)) IntObject (k+1)
@@ -94,8 +97,10 @@ theorem excision_square (A : E ≃L[ℝ] F) (k : ℕ) :
     (integral (k+1)).map (upperPairMap A) ≫ (excisionIso F k).inv=
       (excisionIso E k).inv ≫ (integral (k+1)).map (lowerPairMap A) := by
   apply inverse_sq
-  change (integral (k+1)).map _ ≫ (integral (k+1)).map _=(integral (k+1)).map _ ≫ (integral (k+1)).map _
-  rw [← Functor.map_comp,← Functor.map_comp,inclusion_square]
+  let H := integral (k+1)
+  exact (H.map_comp (lowerPairMap A) (openPairInclusion (lower F) (upper F))).symm.trans
+    ((congrArg (fun g => H.map g) (inclusion_square A)).trans
+      (H.map_comp (openPairInclusion (lower E) (upper E)) (upperPairMap A)))
 
 theorem lower_square (A : E ≃L[ℝ] F) (k : ℕ) :
     (integral k).map (lowerPairMap A) ≫ (lowerPairIso F k).hom=
@@ -138,8 +143,10 @@ theorem conjugate_square (C : E ≃L[ℝ] F) (A : F ≃L[ℝ] F) :
 theorem homology_conjugate (C : E ≃L[ℝ] F) (A : F ≃L[ℝ] F) (k : ℕ) :
     (integral k).map (normalLinear (conjugate C A)) ≫ ((integral k).mapIso (normalLinearIso C)).hom=
       ((integral k).mapIso (normalLinearIso C)).hom ≫ (integral k).map (normalLinear A) := by
-  change (integral k).map _ ≫ (integral k).map _=(integral k).map _ ≫ (integral k).map _
-  rw [← Functor.map_comp,← Functor.map_comp,conjugate_square]
+  let H := integral k
+  exact (H.map_comp (normalLinear (conjugate C A)) (normalLinear C)).symm.trans
+    ((congrArg (fun g : normalPair E ⟶ normalPair F => H.map g) (conjugate_square C A)).trans
+      (H.map_comp (normalLinear C) (normalLinear A)))
 
 /-- Insert a normal-line automorphism on the last coordinate, preserving
 every other coordinate. The recursive description also specifies an
@@ -162,7 +169,7 @@ theorem last_action (A : ℝ ≃L[ℝ] ℝ) (n : ℕ) (x : (integral (n+1)).obj 
     have h := congrArg (fun k : (integral 1).obj (normalPair (Fin 1 → ℝ)) ⟶ (integral 1).obj (normalPair ℝ) => k x)
       (homology_conjugate oneCoordinate A 1)
     change D.hom ((integral 1).map (normalLinear (lastAction A 0)) x)=(integral 1).map (normalLinear A) (D.hom x) at h
-    change NormalLineGenerator.normalLineIntegral.hom (D.hom (_ x))=
+    change NormalLineGenerator.normalLineIntegral.hom (D.hom ((integral 1).map (normalLinear (lastAction A 0)) x))=
       IncidenceOrientation.sign _*NormalLineGenerator.normalLineIntegral.hom (D.hom x)
     rw [h,line_action]
   | succ n ih =>
@@ -179,7 +186,7 @@ theorem last_action (A : ℝ ≃L[ℝ] ℝ) (n : ℕ) (x : (integral (n+1)).obj 
       (integral (n+2)).map (normalLinear (horizontal B)) (D.hom x) at h
     change S.hom ((integral (n+2)).map (normalLinear (horizontal B)) (D.hom x))=
       (integral (n+1)).map (normalLinear B) (S.hom (D.hom x)) at j
-    change (coordinateGenerator n).hom (S.hom (D.hom (_ x)))=
+    change (coordinateGenerator n).hom (S.hom (D.hom ((integral (n+2)).map (normalLinear (lastAction A (n+1))) x)))=
       IncidenceOrientation.sign _*(coordinateGenerator n).hom (S.hom (D.hom x))
     rw [h,j]
     exact ih (S.hom (D.hom x))

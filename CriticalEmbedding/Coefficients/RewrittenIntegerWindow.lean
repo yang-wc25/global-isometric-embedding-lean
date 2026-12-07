@@ -324,9 +324,9 @@ theorem numericalScalar_registered {N : Type*} [Fintype N] (raw : N → M → �
   let A₀ : Matrix (RegisteredNames (CharacterLine n) B B J) (RegisteredInputs L L U J) ℝ :=
     characterReadingMatrix w
   have col := registeredScalarRead_column oL oR (fun t => w (.inr (.inr t))) i F 0
-  rw [registeredSampleMap_apply] at col
+  have value := congrFun (congrFun (registeredSampleMap_apply oL oR oU left right F) i) 0
   change (∑ j, A₀ i j*F j 0)=registeredScalarRead oL oR (fun t => w (.inr (.inr t))) i (fun j => F j 0)
-  exact h.trans col.symm
+  exact h.trans (value.symm.trans col.symm)
 
 theorem numericalScalar_atlasFirstFamily {S : Type*} [TopologicalSpace S] (atlas : FiniteJetAtlas I M)
     (b : Module.Basis (Fin n) ℝ E) (read : S → CharacterNumbers n U L B) (hr : Continuous read)
@@ -473,27 +473,53 @@ def characterPhysicalFields (w : CharacterNumbers n U L (Bank n))
     (raw : RawNames n Iso L L U → M → ℝ) (i : PhysicalVertices n Iso) : M → ℝ :=
   numericalScalar w raw (channel i)
 
+private def characterRowScale {A₀ B₀ J₀ : Type*} (s : CharacterLine n → ℝ) (l r : ℝ) :
+    RegisteredNames (CharacterLine n) A₀ B₀ J₀ → ℝ :=
+  Sum.elim s (Sum.elim (fun _ => l) (Sum.elim (fun _ => r) (fun _ => 1)))
+
+private theorem characterReading_stretch {B₀ J₀ : Type*} [Fintype B₀] [Fintype J₀]
+    (w : CharacterNumbers n U L B₀) (s : CharacterLine n → ℝ) (l r : ℝ)
+    (i : RegisteredNames (CharacterLine n) B₀ B₀ J₀) (j : RegisteredInputs L L U J₀) :
+    characterReadingMatrix (stretchNumbers w s l r) i j=characterRowScale s l r i*characterReadingMatrix w i j := by
+  rcases i with i | (i | (i | i)) <;> rcases j with j | (j | (j | j)) <;>
+    simp only [characterReadingMatrix,registerCoefficientMatrix,stretchNumbers,characterRowScale,Sum.elim_inl,
+      Sum.elim_inr,Pi.zero_apply,zero_mul,mul_zero,one_mul] <;> first | rfl | exact mul_comm _ _
+
+private theorem numericalScalar_stretch {B₀ J₀ : Type*} [Fintype B₀] [Fintype J₀]
+    (w : CharacterNumbers n U L B₀) (s : CharacterLine n → ℝ) (l r : ℝ)
+    (F : RegisteredInputs L L U J₀ → M → ℝ) (i : RegisteredNames (CharacterLine n) B₀ B₀ J₀) (x : M) :
+    numericalScalar (stretchNumbers w s l r) F i x=characterRowScale s l r i*numericalScalar w F i x := by
+  unfold numericalScalar linearMaterialPotential
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [characterReading_stretch,mul_assoc]
+
+private theorem physicalRowScale (s : CharacterLine n → ℝ) (d : Fin 2 → ℝ) (i : PhysicalVertices n Iso) :
+    characterRowScale s (d 0) (d 1) (channel i)=vertexScalarScale s d i := by
+  rcases i with (i | i) | ⟨a,i⟩
+  · rfl
+  · rfl
+  · by_cases h : a=0
+    · subst a
+      rfl
+    · have eq : a=1 := by omega
+      subst a
+      rfl
+
 theorem characterPhysicalFields_integer {pos : 0 < n} {T : Fin 2 → Matrix Mark (Bank n) ℚ} {Nmin : Fin 2 → ℕ}
     (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (axis : L ⊕ (L ⊕ U) ≃ Fin (n/20))
     (raw : RawNames n Iso L L U → M → ℝ) (i : PhysicalVertices n Iso) :
     characterPhysicalFields (z.integerRead axis) raw i = fun x =>
       vertexScalarScale (oldBatchScale z.oldScale₁ z.oldScale₂) (fun a => (z.masterScale a : ℝ)) i *
       characterPhysicalFields (z.normalized axis) raw i x := by
-  let w := z.normalized axis
-  let s : CharacterLine n → ℝ := oldBatchScale z.oldScale₁ z.oldScale₂
   funext x
   rw [z.integerRead_stretch]
-  simp only [characterPhysicalFields,numericalScalar,linearMaterialPotential,Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro t _
-  rcases i with (o | j) | ⟨a,b⟩
-  · rcases t with l | (r | (u | j)) <;> simp [characterReadingMatrix,registerCoefficientMatrix,stretchNumbers,vertexScalarScale,
-      channel,Sum.elim_inl,Sum.elim_inr,mul_assoc,mul_comm,mul_left_comm]
-  · rcases t with l | (r | (u | j')) <;> simp [characterReadingMatrix,registerCoefficientMatrix,stretchNumbers,vertexScalarScale,
-      channel,Sum.elim_inl,Sum.elim_inr]
-  · fin_cases a <;> rcases t with l | (r | (u | j)) <;>
-      simp [characterReadingMatrix,registerCoefficientMatrix,stretchNumbers,vertexScalarScale,channel,
-        Sum.elim_inl,Sum.elim_inr,mul_assoc,mul_comm,mul_left_comm]
+  let s : CharacterLine n → ℝ := oldBatchScale z.oldScale₁ z.oldScale₂
+  let d (a : Fin 2) : ℝ := z.masterScale a
+  have h := numericalScalar_stretch (z.normalized axis) s (d 0) (d 1) raw (channel i) x
+  rw [physicalRowScale s d i] at h
+  exact h
 
 def rewrittenRowsGood {pos : 0 < n} (F : Fin q → M → ℝ) (name : Fin q ≃ FullPositions n pos Iso)
     (disabled : Fin 2 → Set M) : Prop :=
@@ -501,22 +527,30 @@ def rewrittenRowsGood {pos : 0 < n} (F : Fin q → M → ℝ) (name : Fin q ≃ 
   ∀ a, ∀ x ∈ disabled a, LinearIndependent ℝ
     (fun j : {i : Fin q // i ∉ fundedPositions name a} => intrinsicScalarSquare (I := I) (F j.val) x)
 
+private theorem intrinsicScaledKernel {J₀ : Type*} [Fintype J₀]
+    (F : J₀ → M → ℝ) (hf : ∀ j,ContMDiff I 𝓘(ℝ,ℝ) ∞ (F j)) (s : J₀ → ℝ)
+    (hs : ∀ j,s j≠0) (x : M) :
+    Module.finrank ℝ (Fintype.linearCombination ℝ (fun j => intrinsicScalarSquare (I := I) (fun y => s j*F j y) x)).ker =
+      Module.finrank ℝ (Fintype.linearCombination ℝ (fun j => intrinsicScalarSquare (I := I) (F j) x)).ker := by
+  let b := fun j => intrinsicScalarSquare (I := I) (F j) x
+  have eq : (fun j => intrinsicScalarSquare (I := I) (fun y => s j*F j y) x)=(fun j => s j^2 • b j) :=
+    funext (fun j => intrinsicSquare_const_mul (I := I) (F j) (hf j) (s j) x)
+  rw [eq]
+  exact scaledRowKernel_finrank (fun j => s j^2) (fun j => pow_ne_zero 2 (hs j)) b
+
 theorem rewrittenRowsGood_scale {pos : 0 < n} (F : Fin q → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F j))
     (s : Fin q → ℝ) (hs : ∀ j, s j ≠ 0) (name : Fin q ≃ FullPositions n pos Iso) (disabled : Fin 2 → Set M)
     (h : rewrittenRowsGood (I := I) F name disabled) :
     rewrittenRowsGood (I := I) (fun i x => s i*F i x) name disabled := by
-  have hh (j) (x : M) := intrinsicSquare_const_mul (I := I) (F j) (hf j) (s j) x
   constructor
   · intro x
-    simp_rw [hh]
-    rw [scaledRowKernel_finrank _ (fun j => pow_ne_zero 2 (hs j))]
-    exact h.1 x
+    exact (intrinsicScaledKernel F hf s hs x).le.trans (h.1 x)
   · intro a x hx
-    simp_rw [hh]
-    have hold := h.2 a x hx
+    let J₀ := {i : Fin q // i ∉ fundedPositions name a}
     apply (finiteRowKernel_zero_iff _).mp
-    rw [scaledRowKernel_finrank _ (fun j => pow_ne_zero 2 (hs j.val))]
-    exact (finiteRowKernel_zero_iff _).mpr hold
+    have eq := intrinsicScaledKernel (fun j : J₀ => F j.val) (fun j => hf j.val)
+      (fun j => s j.val) (fun j => hs j.val) x
+    exact eq.trans ((finiteRowKernel_zero_iff _).mpr (h.2 a x hx))
 
 /-- On a genuine common material seed, intersect all sparse graph
 windows with the full-corank and both closed-complement windows before

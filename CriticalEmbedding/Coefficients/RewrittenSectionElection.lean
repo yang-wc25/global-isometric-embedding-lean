@@ -9,7 +9,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows
 
-open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.LargeSupport Continuation
+open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.LargeSupport Incidence.OldClassification Continuation
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
 variable {D S O U A L B R J E H M T : Type*} [Fintype D] [Fintype S] [Fintype O] [Fintype U]
@@ -97,14 +97,16 @@ theorem ae_joint_rewritten_sparse_sections
     rw [hout,jointFullMaterial_eq_actualSparseColumns]
     exact (realSparseMaterialColumns_map _ _ _).symm
   have hz' : (P j c (t,y)).map e * Z.map e * ((P j c (t,y)).map e).transpose = 0 := by
-    have hh := congrArg (fun B : Matrix (Fin n) (Fin n) ℝ => B.map e) hz
-    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hh
+    let P₀ := P j c (t,y)
+    change P₀*Z*P₀.transpose=0 at hz
+    change P₀.map e * Z.map e * (P₀.map e).transpose=0
+    rw [show (P₀.map e).transpose=P₀.transpose.map e from rfl,←Matrix.map_mul,←Matrix.map_mul,hz,Matrix.map_zero _ (map_zero _)]
   have hs : (Z.map e).IsSymm := by ext a k; exact congrArg e (hZ.apply a k)
   have hbound : Z.rank ≤ 10000 := by
     by_contra! h
     apply hL (mem_iUnion.mpr ⟨((j,c),g),(z,y),⟨⟨mem_univ _,hy⟩,1,by simp,Z.map e,hs,
       h.trans_le (realMatrixRank_le_complexRank Z),fun a k hh => by simp [Matrix.map_apply,hg a k hh],?_⟩,rfl⟩)
-    simpa only [one_mul,heq] using hz'
+    simpa only [Matrix.one_mul,heq] using hz'
   by_contra! h
   have hnz : Z ≠ 0 := by rintro rfl; simp at h
   exact hS (mem_iUnion.mpr ⟨((j,c),g),(t,y),⟨⟨mem_univ _,hy⟩,Z,hZ,hnz,hg,by omega,hbound,hz⟩,rfl⟩)

@@ -111,18 +111,20 @@ def markInclusion : C(SM,LG) :=
 /-- Reassociation of the two actual fiber products. This commutes
 strictly with forgetting the small base point. -/
 def composePullback : SM ≃ₜ PullbackTotal T f where
-  toFun a := ⟨(a.val.1,e (markInclusion f cf P μ a)),(proj _).symm⟩
+  toFun a := ⟨(a.val.1,e (markInclusion f cf P μ a)),by
+    change f a.val.1=T.proj (e (markInclusion f cf P μ a))
+    exact (proj (markInclusion f cf P μ a)).symm⟩
   invFun a := by
     let v := e.symm a.val.2
     have q : v.val.1=f a.val.1 := (proj v).symm.trans ((congrArg T.proj (e.apply_symm_apply a.val.2)).trans a.property.symm)
     exact ⟨(a.val.1,v.val.2),(congrArg μ q.symm).trans v.property⟩
   left_inv a := by
-    apply Subtype.ext
-    apply Prod.ext rfl
-    exact congrArg (fun v : LG => v.val.2) (e.symm_apply_apply _)
+    refine Subtype.ext (Prod.ext ?_ ?_)
+    · rfl
+    · change (e.symm (e (markInclusion f cf P μ a))).val.2=a.val.2
+      exact congrArg (fun v : LG => v.val.2) (e.symm_apply_apply (markInclusion f cf P μ a))
   right_inv a := by
-    apply Subtype.ext
-    apply Prod.ext rfl
+    refine Subtype.ext (Prod.ext rfl ?_)
     apply e.symm.injective
     rw [e.symm_apply_apply]
     apply Subtype.ext

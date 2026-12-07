@@ -63,11 +63,14 @@ theorem rawElementary_physicalColumns (e : Fin d ≃ RegisteredInputs L R U J)
   let P := registerSynthesis l₀ r₀ u₀ l₁ r₁ α
   have hC : C₀*Matrix.of α = Matrix.of P := registerCoefficientMatrix_mul l₀ r₀ u₀ l₁ r₁ α
   ext i j
-  change (∑ u : Fin d, α (e u) i*C₀ (ord j) (e u)) = registeredSampleMap n l₀ r₀ u₀ l₁ r₁ α (ord j) i
-  rw [registeredSampleMap_apply]
-  have hsum := e.sum_comp (fun u => α u i*C₀ (ord j) u)
-  rw [hsum]
-  simpa only [Matrix.mul_apply,Matrix.of_apply,mul_comm] using congrFun (congrFun hC (ord j)) i
+  have hrow := congrArg (fun Z : Matrix (RegisteredNames O A B J) (Fin n) ℝ => Z (ord j) i) hC
+  have hsample := congrArg (fun y : RegisteredNames O A B J → Fin n → ℝ => y (ord j) i)
+    (registeredSampleMap_apply l₀ r₀ u₀ l₁ r₁ α)
+  calc
+    _ = ∑ u : Fin d, α (e u) i*C₀ (ord j) (e u) := rfl
+    _ = ∑ u, α u i*C₀ (ord j) u := e.sum_comp _
+    _ = P (ord j) i := by simpa only [Matrix.mul_apply,Matrix.of_apply,mul_comm] using hrow
+    _ = _ := hsample.symm
 
 end Realization
 
@@ -95,6 +98,7 @@ private theorem smoothFrameProduct {b c d : ℕ} (U : Set X)
   intro i
   apply contDiffOn_pi.mpr
   intro j
+  change ContDiffOn ℝ ∞ (fun x => ∑ u : Fin c,F x i u*G x u j) U
   exact ContDiffOn.sum fun u _ => (contDiffOn_pi.mp (contDiffOn_pi.mp hF i) u).mul
     (contDiffOn_pi.mp (contDiffOn_pi.mp hG u) j)
 
@@ -192,11 +196,15 @@ theorem fixedMetric_allRealPlanes_projection_null (C₀ : Matrix (Fin d) (Fin v)
     have h := affineGraphWitness_symm star u
     change (affineGraphWitness star u).transpose = affineGraphWitness star u at h
     change (C₀*affineGraphWitness star u*C₀.transpose).transpose = _
-    simp only [Matrix.transpose_mul,Matrix.transpose_transpose,h,Matrix.mul_assoc]
+    simp only [E,Matrix.transpose_mul,Matrix.transpose_transpose,h,Matrix.mul_assoc]
   have hsmE : ContDiff ℝ ∞ E := by
     rw [← contDiffOn_univ]
-    exact smoothFrameProduct _ _ _ (smoothFrameProduct _ _ _ contDiffOn_const
-      (smooth_affineGraphWitness star).contDiffOn) contDiffOn_const
+    let U : Set (AffineGraphSlot star → ℝ) := univ
+    have sW : ContDiffOn ℝ ∞ (fun t : AffineGraphSlot star → ℝ => affineGraphWitness star t) U :=
+      (smooth_affineGraphWitness star).contDiffOn
+    have left : ContDiffOn ℝ ∞ (fun t : AffineGraphSlot star → ℝ => C₀*affineGraphWitness star t) U :=
+      smoothFrameProduct U (fun _ => C₀) (affineGraphWitness star) contDiffOn_const sW
+    exact smoothFrameProduct U (fun t => C₀*affineGraphWitness star t) (fun _ => C₀.transpose) left contDiffOn_const
   have hcost : Module.finrank ℝ (X × Grass) + Module.finrank ℝ (AffineGraphSlot star → ℝ) < (a+1).choose 2 := by
     have hgrass : Module.finrank ℝ Grass = a*(n-a) := by
       change Module.finrank ℝ (Matrix (Fin a) (Fin (n-a)) ℝ) = _
@@ -207,7 +215,7 @@ theorem fixedMetric_allRealPlanes_projection_null (C₀ : Matrix (Fin d) (Fin v)
       have h := hgs x.1
       change (g x.1).transpose = g x.1 at h
       change (T j x.2*g x.1*(T j x.2).transpose).transpose = _
-      simp only [Matrix.transpose_mul,Matrix.transpose_transpose,h,Matrix.mul_assoc]
+      simp only [G,Matrix.transpose_mul,Matrix.transpose_transpose,h,Matrix.mul_assoc]
     have ht := (hT j).comp (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : X × Grass → Grass))
     have hG := smoothFrameProduct W _ _ (smoothFrameProduct W _ _ ht.contDiffOn
       (hg.comp contDiff_fst.contDiffOn (fun _ hx => hx.1))) (smoothFrameTranspose W _ ht.contDiffOn)
@@ -331,9 +339,9 @@ theorem ae_fixedNumericalMetricLibrary {K : Type*} [Countable K]
   apply ht
   refine mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨c,mem_iUnion.mpr ⟨⟨star,hstar⟩,(t,x),⟨⟨mem_univ _,hx⟩,
     H₀,hH,D,hD,hsupport,?_⟩,rfl⟩⟩⟩
-  change (H₀*(rawElementaryMatrix e _*physicalCoefficientColumns e ord (weights k)))*D*
-      (H₀*(rawElementaryMatrix e _*physicalCoefficientColumns e ord (weights k))).transpose = _
-  simpa only [rawElementary_physicalColumns] using he
+  have hcol : raw c (t,x)*Cw k=realSparseMaterialColumns ord (weights k) α :=
+    rawElementary_physicalColumns e ord (weights k) α
+  exact (congrArg (fun P : Matrix (Fin n) (Fin v) ℝ => (H₀*P)*D*(H₀*P).transpose) hcol).trans he
 
 end PhysicalElection
 

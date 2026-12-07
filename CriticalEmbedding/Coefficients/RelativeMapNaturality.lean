@@ -18,6 +18,7 @@ namespace CriticalEmbedding.Coefficients.RelativeMapNaturality
 open CategoryTheory CategoryTheory.Limits HomologicalComplex Function Set
 open SingularSubdivision.Realization SingularSubdivision.SmallChains TwoOpenExcision
 open SingularChainComparison RelativeSmallChains
+open SignedSingular
 
 variable {X Y : TopCat.{0}} {J : Type*} {k : ℕ}
 variable (f : X ⟶ Y) (A : Set X) (B : Set Y) (hA : MapsTo f A B)

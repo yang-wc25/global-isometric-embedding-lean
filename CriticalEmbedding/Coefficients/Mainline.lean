@@ -1,4 +1,13 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
+import CriticalEmbedding.Coefficients.MarkedSliceProduct
+import CriticalEmbedding.Coefficients.OriginalEnergySliceProduct
+import CriticalEmbedding.Coefficients.RealizedEnergySliceProduct
+import CriticalEmbedding.Coefficients.NestedCarrierRefinements
+import CriticalEmbedding.Coefficients.NestedCarrierContractions
+import CriticalEmbedding.Coefficients.NestedCarrierSubdivision
+import CriticalEmbedding.Coefficients.NativeCubicLabelBudget
+import CriticalEmbedding.Coefficients.NativeOriginalCubicElection
 import CriticalEmbedding.Coefficients.OriginalFiniteRelativeHomology
 import CriticalEmbedding.Coefficients.OrientationRestrictionArrow
 import CriticalEmbedding.Coefficients.SignedCoverArrows
@@ -825,4 +834,12 @@ original marked inclusion. The carrier resolution now has its real
 signed double complex and augmentation; the augmentation comparison
 and global Thom assembly remain to be completed. Actual moving cubic
 forms retain the same physical compression kernel and measured rows.
+The original retained pair presentations now commute with the genuine
+zero-polynomial arrow. Cofinal normal product squares preserve the same
+mark and costalk generator. Finite lifted simplices admit common lower
+rectangles after one subdivision, and signed horizontal cycles have
+actual cone fillings. The carrier augmentation comparison remains open.
+The same physical cubic form has its original register label budget and
+local four-direction genericity near a fixed actual independent mark;
+this is not yet uniform avoidance over all marks.
 -/

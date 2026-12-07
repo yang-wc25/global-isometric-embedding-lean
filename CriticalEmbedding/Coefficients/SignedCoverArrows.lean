@@ -21,16 +21,25 @@ def equivariant {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 def chainMap (f : C(X,Y)) (h : ∀ x,f (τ x)=σ (f x)) :=
   mapComplex (TopCat.ofHom τ) (TopCat.ofHom σ) (TopCat.ofHom f) (equivariant τ σ f h)
 
+private theorem chainMap_congr (f g : C(X,Y)) (hf : ∀ x,f (τ x)=σ (f x))
+    (hg : ∀ x,g (τ x)=σ (g x)) (eq : f=g) :
+    chainMap τ σ f hf=chainMap τ σ g hg := by
+  subst g
+  rfl
+
 theorem compose {P : Type} [TopologicalSpace P] (θ : C(P,P)) (f : C(X,Y)) (g : C(Y,P))
     (hf : ∀ x,f (τ x)=σ (f x)) (hg : ∀ y,g (σ y)=θ (g y)) :
     chainMap τ σ f hf ≫ chainMap σ θ g hg=
       chainMap τ θ (g.comp f) (fun x => (congrArg g (hf x)).trans (hg _)) :=
   (mapComplex_comp _ _ _ _ _ _ _ _).symm
 
+private def continuousMapOfHomeomorph {S T : Type} [TopologicalSpace S] [TopologicalSpace T]
+    (e : S ≃ₜ T) : C(S,T) := ⟨e,e.continuous⟩
+
 def iso (e : X ≃ₜ Y) (h : ∀ x,e (τ x)=σ (e x)) :
     complex (TopCat.ofHom τ) ≅ complex (TopCat.ofHom σ) := by
-  let f := e.toContinuousMap
-  let g := e.symm.toContinuousMap
+  let f := (continuousMapOfHomeomorph e)
+  let g := (continuousMapOfHomeomorph e.symm)
   have hg (y : Y) : g (σ y)=τ (g y) := by
     apply e.injective
     change e (e.symm (σ y))=e (τ (e.symm y))
@@ -38,12 +47,10 @@ def iso (e : X ≃ₜ Y) (h : ∀ x,e (τ x)=σ (e x)) :
   refine ⟨chainMap τ σ f h,chainMap σ τ g hg,?_,?_⟩
   · rw [compose]
     have eq : g.comp f=ContinuousMap.id X := ContinuousMap.ext e.symm_apply_apply
-    simp only [chainMap,eq]
-    apply mapComplex_id
+    exact (chainMap_congr τ τ _ (ContinuousMap.id X) _ (fun _ => rfl) eq).trans (mapComplex_id _ _)
   · rw [compose]
     have eq : f.comp g=ContinuousMap.id Y := ContinuousMap.ext e.apply_symm_apply
-    simp only [chainMap,eq]
-    apply mapComplex_id
+    exact (chainMap_congr σ σ _ (ContinuousMap.id Y) _ (fun _ => rfl) eq).trans (mapComplex_id _ _)
 
 variable (f : C(X,Y)) (g : C(U,V)) (e : X ≃ₜ U) (d : Y ≃ₜ V)
   (hf : ∀ x,f (τ x)=σ (f x)) (hg : ∀ x,g (δ x)=γ (g x))
@@ -52,15 +59,17 @@ variable (f : C(X,Y)) (g : C(U,V)) (e : X ≃ₜ U) (d : Y ≃ₜ V)
 
 /-- The equal maps send every simplex to the same actual topological
 map and hence induce equal maps on the signed coinvariant chains. -/
+include sq in
 theorem chain_square :
     chainMap τ σ f hf ≫ (iso σ γ d hd).hom =
       (iso τ δ e he).hom ≫ chainMap δ γ g hg := by
-  change chainMap τ σ f hf ≫ chainMap σ γ d.toContinuousMap hd=
-    chainMap τ δ e.toContinuousMap he ≫ chainMap δ γ g hg
+  change chainMap τ σ f hf ≫ chainMap σ γ (continuousMapOfHomeomorph d) hd=
+    chainMap τ δ (continuousMapOfHomeomorph e) he ≫ chainMap δ γ g hg
   rw [compose,compose]
-  have same : d.toContinuousMap.comp f=g.comp e.toContinuousMap := ContinuousMap.ext sq
-  simp only [same]
+  have same : (continuousMapOfHomeomorph d).comp f=g.comp (continuousMapOfHomeomorph e) := ContinuousMap.ext sq
+  exact chainMap_congr τ γ _ _ _ _ same
 
+include sq in
 theorem homology_square (k : ℕ) :
     homologyMap (chainMap τ σ f hf) k ≫ homologyMap (iso σ γ d hd).hom k =
       homologyMap (iso τ δ e he).hom k ≫ homologyMap (chainMap δ γ g hg) k := by
@@ -68,6 +77,7 @@ theorem homology_square (k : ℕ) :
 
 /-- If the retained marked arrow induces the given isomorphism, the
 same holds for the horizontal arrow of true normal generators. -/
+include he hd sq in
 theorem transfer (k : ℕ) (source : IsIso (homologyMap (chainMap τ σ f hf) k)) :
     IsIso (homologyMap (chainMap δ γ g hg) k) := by
   let E := (homologyFunctor SingularChainComparison.IntMod _ k).mapIso (iso τ δ e he)

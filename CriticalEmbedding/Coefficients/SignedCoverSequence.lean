@@ -49,7 +49,9 @@ def addMap (k : ℕ) : DoubleGroup τ U V k →ₗ[ℤ] smallGroup τ (TwoOpenEx
   toFun q := ⟨q.1.val+q.2.val,by
     rw [SignedExcision.small_pair]
     exact Submodule.mem_sup.mpr ⟨q.1.val,q.1.property,q.2.val,q.2.property,rfl⟩⟩
-  map_add' q r := Subtype.ext (by change (q.1.val+r.1.val)+(q.2.val+r.2.val)=_; abel)
+  map_add' q r := Subtype.ext (by
+    change (q.1.val+r.1.val)+(q.2.val+r.2.val)=(q.1.val+q.2.val)+(r.1.val+r.2.val)
+    abel)
   map_smul' z q := Subtype.ext (by change z • q.1.val+z • q.2.val=z • (q.1.val+q.2.val); rw [smul_add])
 
 theorem add_overlap (k : ℕ) (q : inside τ (U∩V) k) :
@@ -63,7 +65,8 @@ theorem overlap_injective (k : ℕ) : Injective (overlapMap τ U V k) := by
 
 theorem add_surjective (k : ℕ) : Surjective (addMap τ U V k) := by
   intro q
-  have h := q.property
+  let z : ChainGroup τ k := q.val
+  have h : z∈smallGroup τ (TwoOpenExcision.pairCover U V) k := q.property
   rw [SignedExcision.small_pair] at h
   obtain ⟨a,ha,b,hb,eq⟩ := Submodule.mem_sup.mp h
   exact ⟨(⟨a,ha⟩,⟨b,hb⟩),Subtype.ext eq⟩

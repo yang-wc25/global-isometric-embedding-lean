@@ -223,6 +223,9 @@ local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
 local instance (n : ℕ) (hn : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
 
+private theorem twice_le_succ_of_reserve {n s a : ℕ} (h : 80*(1+s+2*a)≤n) : 2*a≤n+1 := by
+  omega
+
 /-- A single reserve of the required cardinality can be fixed on one
 absolute tail, before any point, mark, perturbation, or erased list. -/
 theorem exists_full_reserve :
@@ -234,7 +237,7 @@ theorem exists_full_reserve :
   intro n hn₀ hn W _ q hq name
   let S := Nat.sqrt n+1
   have hs := h₀ n hn₀ (7000024*S) le_rfl
-  have hsmall : 2*(7000024*S) ≤ n+1 := by dsimp [S] at *; omega
+  have hsmall : 2*(7000024*S) ≤ n+1 := twice_le_succ_of_reserve hs
   have hprod : 2*(7000024*n*S) ≤ (n+1)*n := by
     calc
       _ = (2*(7000024*S))*n := by ring

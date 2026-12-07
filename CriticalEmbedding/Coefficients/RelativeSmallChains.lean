@@ -253,13 +253,12 @@ theorem inclusion_homology_isIso (U : J → Set X) (A : Set X)
     obtain ⟨a,ha,ea⟩ := relative_filling U A hU cover c.val c.property dc b err
     refine ⟨smallProjection U A (k+1) ⟨a,ha⟩,?_⟩
     change (smallComplex U A).d (k+1) k (smallProjection U A (k+1) ⟨a,ha⟩)=x₀
-    calc
-      (smallComplex U A).d (k+1) k (smallProjection U A (k+1) ⟨a,ha⟩)=
-          smallProjection U A k (subBoundary U k ⟨a,ha⟩) := small_d_apply U A k _
-      _ = smallProjection U A k c := by
-        have member : subBoundary U k ⟨a,ha⟩-c∈dropped U A k := ea
-        exact (Submodule.Quotient.eq (dropped U A k)).mpr member
-      _ = x₀ := hc
+    have member : subBoundary U k ⟨a,ha⟩-c∈dropped U A k := ea
+    have eqc : smallProjection U A k (subBoundary U k ⟨a,ha⟩)=
+        smallProjection U A k c := (Submodule.Quotient.eq (dropped U A k)).mpr member
+    have fill : smallBoundary U A k (smallProjection U A (k+1) ⟨a,ha⟩)=x₀ :=
+      eqc.trans hc
+    exact (small_d_apply U A k _).trans fill
 
 def smallHomologyIso (U : J → Set X) (A : Set X)
     (hU : ∀ j,IsOpen (U j)) (cover : ∀ x,∃ j,x∈U j) (k : ℕ) :
