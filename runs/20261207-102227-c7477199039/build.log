@@ -1,0 +1,137 @@
+$ lake build CriticalEmbedding.Correction.SpectralSampling
+[exit=0 duration=9.93s]
+⚠ [2696/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2697/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2701/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2702/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2703/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2704/2775] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2944] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2840/2944] Replayed CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2841/2944] Replayed CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2842/2944] Replayed CriticalEmbedding.ThirdBatch10.Checks
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:4:0: CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c) {f : Y × ℝ → ℝ}
+  (hf : Measurable f) (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun u => f (y, u)) t|) :
+  MeasureTheory.Measure.map f ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤
+    (μ B * (ENNReal.ofReal c)⁻¹) • MeasureTheory.volume
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:5:0: 'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2960/3067] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3063/3067] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3066/3067] Replayed CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck
+warning: CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3067/3067] Built CriticalEmbedding.Correction.SpectralSampling (5.4s)
+Build completed successfully (3067 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.58s]
+@CriticalEmbedding.Correction.SpectralSampling.map_restrict_prod_Icc_le_of_affine_abs_deriv_ge : ∀ {P : Type u_1}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : MeasurableSpace P] [BorelSpace P] {Y : Type u_2}
+  [inst_4 : MeasurableSpace Y] (μ : MeasureTheory.Measure Y) {B : Set Y},
+  MeasurableSet B →
+    ∀ {lo hi a c : ℝ},
+      0 < a →
+        0 < c →
+          ∀ (p : Y → P) (s₀ : Y → ℝ),
+            Measurable p →
+              Measurable s₀ →
+                ∀ (r : P × ℝ → ℝ),
+                  (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, ContDiffAt ℝ 1 r (p y, s₀ y + a * t)) →
+                    (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun s => r (p y, s)) (s₀ y + a * t)|) →
+                      have σ := (μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi);
+                      have Φ := fun z => r (p z.1, s₀ z.1 + a * z.2);
+                      AEMeasurable Φ σ ∧
+                        MeasureTheory.Measure.map Φ σ ≤ (μ B * (ENNReal.ofReal (a * c))⁻¹) • MeasureTheory.volume
+'CriticalEmbedding.Correction.SpectralSampling.map_restrict_prod_Icc_le_of_affine_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Correction.SpectralSampling.measure_diophantine_failure_le_of_affine_window : ∀ {P : Type u_1}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : MeasurableSpace P] [BorelSpace P] {Y : Type u_2}
+  [inst_4 : MeasurableSpace Y] (μ : MeasureTheory.Measure Y) {B : Set Y},
+  MeasurableSet B →
+    ∀ {lo hi a c : ℝ},
+      0 < a →
+        0 < c →
+          ∀ (p : Y → P) (s₀ : Y → ℝ),
+            Measurable p →
+              Measurable s₀ →
+                ∀ (r : P × ℝ → ℝ),
+                  (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, ContDiffAt ℝ 1 r (p y, s₀ y + a * t)) →
+                    (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun s => r (p y, s)) (s₀ y + a * t)|) →
+                      ∀ (Q : MeasureTheory.Measure (Y × ℝ)) (D : ENNReal) (R : ℕ) {ε : ℝ},
+                        0 ≤ ε →
+                          ε ≤ 1 →
+                            have ν := (μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi);
+                            have Φ := fun z => r (p z.1, s₀ z.1 + a * z.2);
+                            Q ≤ D • ν →
+                              (∀ᵐ (z : Y × ℝ) ∂Q, Φ z ∈ Set.Icc (-↑R) ↑R) →
+                                Q {z | ∃ j, 0 < j ∧ ∃ i, |↑j * Φ z - ↑i| < ε / ↑j ^ 2} ≤
+                                  D * (μ B * (ENNReal.ofReal (a * c))⁻¹) * ENNReal.ofReal (4 * (2 * ↑R + 3) * ε)
+'CriticalEmbedding.Correction.SpectralSampling.measure_diophantine_failure_le_of_affine_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Correction.SpectralSampling.measure_diophantine_failure_le_of_local_center : ∀ {P : Type u_1}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : MeasurableSpace P] [BorelSpace P] {Y : Type u_2}
+  [inst_4 : MeasurableSpace Y] (μ : MeasureTheory.Measure Y) {B : Set Y},
+  MeasurableSet B →
+    ∀ {lo hi a c : ℝ},
+      0 < a →
+        0 < c →
+          ∀ {U : Set P},
+            IsOpen U →
+              ∀ (p : Y → P),
+                Measurable p →
+                  Set.MapsTo p B U →
+                    ∀ (τ : P → ℝ),
+                      ContinuousOn τ U →
+                        ∀ (r : P × ℝ → ℝ),
+                          (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, ContDiffAt ℝ 1 r (p y, τ (p y) + a * t)) →
+                            (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun s => r (p y, s)) (τ (p y) + a * t)|) →
+                              ∀ (Q : MeasureTheory.Measure (Y × ℝ)) (D : ENNReal) (R : ℕ) {ε : ℝ},
+                                0 ≤ ε →
+                                  ε ≤ 1 →
+                                    have ν := (μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi);
+                                    have Φ := fun z => r (p z.1, τ (p z.1) + a * z.2);
+                                    have C := μ B * (ENNReal.ofReal (a * c))⁻¹;
+                                    AEMeasurable Φ ν ∧
+                                      MeasureTheory.Measure.map Φ ν ≤ C • MeasureTheory.volume ∧
+                                        (Q ≤ D • ν →
+                                          (∀ᵐ (z : Y × ℝ) ∂Q, Φ z ∈ Set.Icc (-↑R) ↑R) →
+                                            Q {z | ∃ j, 0 < j ∧ ∃ i, |↑j * Φ z - ↑i| < ε / ↑j ^ 2} ≤
+                                              D * C * ENNReal.ofReal (4 * (2 * ↑R + 3) * ε))
+'CriticalEmbedding.Correction.SpectralSampling.measure_diophantine_failure_le_of_local_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
