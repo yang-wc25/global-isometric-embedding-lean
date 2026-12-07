@@ -975,4 +975,102 @@ theorem exists_transverse_normal_bundle_section_finite_zero_set
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank heqdim (f := D.toLinearMap)).mpr hsur,
     hsur⟩
 
+open Bundle GlobalEmbedding.Paper in
+/-- Two transverse sections of the normal bundle of the same immersion are joined by a
+smooth normal homotopy, constant on closed end collars and transverse at its zeros. -/
+theorem exists_transverse_normal_bundle_homotopy
+    {n m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ, E n) ∞ M] (i : M → E m)
+    (hi : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E m) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E m) i x)) :
+    let I := 𝓘(ℝ, E n)
+    let Im := (𝓘(ℝ, ℝ)).prod I
+    let K := Phase1.KernelAtlasModel (E m) (StrongDual ℝ (E n))
+    let ν := fun y : M ↦ ↥(normalSpace (I := I) i y)
+    let p := Phase1.immersionNormalPrebundle (I := I) i hi hinj
+    letI := p.totalSpaceTopology
+    letI := p.toFiberBundle
+    letI := p.toVectorBundle
+    ∀ s₀ s₁ : (x : M) → ν x,
+      ContMDiff I (I.prod 𝓘(ℝ, K)) ∞ (fun x ↦ TotalSpace.mk' K (E := ν) x (s₀ x)) →
+      ContMDiff I (I.prod 𝓘(ℝ, K)) ∞ (fun x ↦ TotalSpace.mk' K (E := ν) x (s₁ x)) →
+      (∀ x, s₀ x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet →
+        Function.Surjective ((e.symmL ℝ x).comp
+          (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s₀ y))).2) x))) →
+      (∀ x, s₁ x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet →
+        Function.Surjective ((e.symmL ℝ x).comp
+          (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s₁ y))).2) x))) →
+      ∃ S : ℝ → (x : M) → ν x,
+        ContMDiff Im (I.prod 𝓘(ℝ, K)) ∞
+          (fun q : ℝ × M ↦ TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2)) ∧
+        (∀ t, t ≤ (1/6 : ℝ) → S t = s₀) ∧ (∀ t, (5/6 : ℝ) ≤ t → S t = s₁) ∧
+        ∀ t x, S t x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+          [MemTrivializationAtlas e], x ∈ e.baseSet →
+          Function.Surjective ((e.symmL ℝ x).comp (mvfderiv Im
+            (fun q : ℝ × M ↦ (e (TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2))).2) (t, x))) := by
+  classical
+  intro I Im K ν p
+  let _ := p.totalSpaceTopology
+  let _ := p.toFiberBundle
+  let _ := p.toVectorBundle
+  let _ : p.IsContMDiff I ∞ := Phase1.immersionNormalPrebundle_isContMDiff (I := I) i hi hinj
+  let _ := p.contMDiffVectorBundle (n := ∞) I
+  intro s₀ s₁ hs₀ hs₁ hreg₀ hreg₁
+  have ht : ContMDiff (I.prod 𝓘(ℝ, K)) (I.prod 𝓘(ℝ, E m)) ∞
+      (fun z : TotalSpace K ν ↦ TotalSpace.mk' (E m) (E := Bundle.Trivial M (E m))
+        z.proj (z.2 : E m)) :=
+    contMDiff_normalTotalInclusion (n := n) i hi hinj
+  have hinc : ContMDiff (I.prod 𝓘(ℝ, K)) 𝓘(ℝ, E m) ∞ (fun z : TotalSpace K ν ↦ (z.2 : E m)) :=
+    fun z ↦ (Bundle.contMDiffAt_totalSpace.mp (ht z)).2
+  have hrange (s : (x : M) → ν x)
+      (hs : ContMDiff I (I.prod 𝓘(ℝ, K)) ∞ (fun x ↦ TotalSpace.mk' K (E := ν) x (s x)))
+      (hr : ∀ x, s x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet → Function.Surjective ((e.symmL ℝ x).comp
+          (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s y))).2) x)))
+      (x : M) (hx : (s x : E m) = 0) :
+      (mvfderiv I (fun y ↦ (s y : E m)) x).toLinearMap.range = normalSpace (I := I) i x := by
+    let e := trivializationAt K ν x
+    have he : x ∈ e.baseSet := mem_baseSet_trivializationAt K ν x
+    have hz : s x = 0 := Subtype.ext hx
+    let D := (e.symmL ℝ x).comp (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s y))).2) x)
+    have hD : mvfderiv I (fun y ↦ (s y : E m)) x = (normalSpace (I := I) i x).subtypeL.comp D :=
+      mvfderiv_bundleMap_apply_at_section_zero (I := I) (F := K) (E := ν) (Z := E m)
+        e (fun y ↦ (normalSpace (I := I) i y).subtypeL) s he hz (hs.mdifferentiableAt (by simp))
+        ((hinc (TotalSpace.mk' K x (0 : ν x))).mdifferentiableAt (by simp))
+    apply le_antisymm
+    · rintro _ ⟨v, rfl⟩
+      change mvfderiv I (fun y ↦ (s y : E m)) x v ∈ normalSpace (I := I) i x
+      rw [hD]
+      exact (D v).property
+    · intro z hzmem
+      obtain ⟨v, hv⟩ := hr x hz e he ⟨z, hzmem⟩
+      refine ⟨v, (DFunLike.congr_fun hD v).trans ?_⟩
+      exact congrArg (fun u : ν x ↦ (u : E m)) hv
+  obtain ⟨G, hG, hGν, hleft, hright, hreg⟩ := exists_transverse_normal_homotopy i hi hinj
+    (fun x ↦ (s₀ x : E m)) (fun x ↦ (s₁ x : E m)) (hinc.comp hs₀) (hinc.comp hs₁)
+    (fun x ↦ (s₀ x).property) (fun x ↦ (s₁ x).property) (hrange s₀ hs₀ hreg₀) (hrange s₁ hs₁ hreg₁)
+  let S (t : ℝ) (x : M) : ν x := ⟨G (t, x), hGν t x⟩
+  let σ (q : ℝ × M) : TotalSpace K ν := TotalSpace.mk' K q.2 (S q.1 q.2)
+  have hσ : ContMDiff Im (I.prod 𝓘(ℝ, K)) ∞ σ :=
+    contMDiff_normalLift_of_contMDiff (n := n) (J := Im) i hi hinj Prod.snd contMDiff_snd
+      G hG (fun q ↦ hGν q.1 q.2)
+  refine ⟨S, hσ, fun t ht' ↦ funext (fun x ↦ Subtype.ext (hleft t ht' x)),
+    fun t ht' ↦ funext (fun x ↦ Subtype.ext (hright t ht' x)), ?_⟩
+  intro t x hz e heAtlas he
+  let D := (e.symmL ℝ x).comp (mvfderiv Im (fun q ↦ (e (σ q)).2) (t, x))
+  have hD : mvfderiv Im G (t, x) = (normalSpace (I := I) i x).subtypeL.comp D :=
+    mvfderiv_bundleMap_apply_at_param_zero (I := I) (IY := Im) (F := K) (E := ν) (Z := E m)
+      (y := (t, x)) e (fun y ↦ (normalSpace (I := I) i y).subtypeL) σ he hz
+      (hσ.mdifferentiableAt (by simp)) ((hinc (TotalSpace.mk' K x (0 : ν x))).mdifferentiableAt (by simp))
+  have hzero : G (t, x) = 0 := congrArg (fun u : ν x ↦ (u : E m)) hz
+  intro z
+  have hmem : (z : E m) ∈ (mvfderiv Im G (t, x)).toLinearMap.range := by
+    rw [hreg t x hzero]
+    exact z.property
+  obtain ⟨v, hv⟩ := hmem
+  refine ⟨v, Subtype.ext ?_⟩
+  exact (DFunLike.congr_fun hD v).symm.trans hv
+
 end CriticalEmbedding.NewBatch10
