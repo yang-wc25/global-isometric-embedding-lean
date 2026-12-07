@@ -139,6 +139,15 @@ import CriticalEmbedding.Coefficients.RewrittenDirectionBound
 import CriticalEmbedding.Coefficients.NativeRewrittenDirectionSeed
 import CriticalEmbedding.Coefficients.NativeHeldKernelCharts
 import CriticalEmbedding.Coefficients.NormalCoefficientParameters
+import CriticalEmbedding.Coefficients.OriginalHeldPencil
+import CriticalEmbedding.Coefficients.CoupledRewrittenDirection
+import CriticalEmbedding.Coefficients.NativeBasicStressRank
+import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
+import CriticalEmbedding.Coefficients.NativeStableHeld
+import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
+import CriticalEmbedding.Coefficients.InstalledMixedAngularRank
+import CriticalEmbedding.Coefficients.InstalledReferenceFourier
+import CriticalEmbedding.Coefficients.PhysicalDonorStrength
 
 /-!
 # Coefficients mainline exports
@@ -288,4 +297,20 @@ on every held stack retaining those squares. Original held-kernel
 charts use the actual solved tensor rows. The finite normal coefficient
 parameter family preserves the same reference immersion and its unit
 energy normalization while providing the true first variations.
+The common raw election also supplies the global complex rank bound and
+the rank of every actual basic restriction. Both directional bounds hold
+on the same positive coupling interval as the exact original kernel,
+its signature and its measured masked-square floor. Smooth kernel frames
+retain the actual integer-angle derivatives and their full mixed rank.
+The original quotient stress maps injectively into symmetric bilinear
+forms on the cotangent fiber; this identifies all kernel, residual and
+directional subspaces without changing their readings. The metric
+orthogonal lift supplies a smooth stable comparison through the original
+stress bundle. Cancellation of the stable summand is a later obligation.
+The actual terminal Fourier table uses the same master slow map and
+integer rows. Changing its normal coefficients by the reference sphere
+family preserves the installed energy and the exact four-part mean.
+The donor transition uses reciprocal interpolation: its inverse has a
+uniform 1/C error from the limiting left multiplier, and the already
+chosen protected partitions retain their exact constant weights.
 -/

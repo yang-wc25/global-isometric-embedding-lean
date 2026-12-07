@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeAngularReadings
 import CriticalEmbedding.Stress.ReferenceSeedEnergy
+import CriticalEmbedding.Stress.ReferenceNormalSprayFourierEnergy
 import CriticalEmbedding.Installation.CoefficientSphereRotation
 
 /-! The prescribed residual energy is one. An orthonormal coefficient
@@ -24,33 +25,15 @@ private theorem residualFrequency_pos (i : Fin 4) : 0 < residualFrequency i := b
 
 def energyReadScale (i : Fin 4) : ℝ := Real.sqrt 2 * residualFrequency i
 
-private theorem energyReadScale_ne (i : Fin 4) : energyReadScale i ≠ 0 :=
-  (mul_pos (Real.sqrt_pos.mpr (by norm_num)) (residualFrequency_pos i)).ne'
+/-- The same orthonormal change of coordinates used by the terminal
+Fourier acceleration reader of the reference-normal family. -/
+abbrev accelerationEnergyCoordinates : FourEnergy ≃ₗ[ℝ] FourEnergy :=
+  Stress.fourHarmonicAccelerationCoordinates
 
-/-- The change of coordinates from the two real Fourier pairs to the
-orthonormal metric of the primitive energy. -/
-def accelerationEnergyCoordinates : FourEnergy ≃ₗ[ℝ] FourEnergy where
-  toFun x := WithLp.toLp 2 (fun i => energyReadScale i * x i)
-  invFun x := WithLp.toLp 2 (fun i => (energyReadScale i)⁻¹ * x i)
-  left_inv x := by
-    apply PiLp.ext
-    intro i
-    change (energyReadScale i)⁻¹ * (energyReadScale i * x i) = x i
-    rw [← mul_assoc,inv_mul_cancel₀ (energyReadScale_ne i),one_mul]
-  right_inv x := by
-    apply PiLp.ext
-    intro i
-    change energyReadScale i * ((energyReadScale i)⁻¹ * x i) = x i
-    rw [← mul_assoc,mul_inv_cancel₀ (energyReadScale_ne i),one_mul]
-  map_add' x y := by
-    apply PiLp.ext
-    intro i
-    exact mul_add _ _ _
-  map_smul' c x := by
-    apply PiLp.ext
-    intro i
-    change energyReadScale i * (c * x i) = c * (energyReadScale i * x i)
-    ring
+theorem energyCoordinates_apply (u : FourEnergy) (j : Fin 4) :
+    accelerationEnergyCoordinates u j = energyReadScale j * u j := by
+  rw [Stress.fourHarmonicAccelerationCoordinates_apply]
+  by_cases h : j.val < 2 <;> simp [energyReadScale,residualFrequency,h,mul_comm]
 
 def accelerationColumn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : FourEnergy →ₗ[ℝ] F) (i : Fin 4) : F :=
@@ -60,10 +43,12 @@ theorem accelerationEnergyCoordinates_single (i : Fin 4) :
     accelerationEnergyCoordinates (EuclideanSpace.single i 1) = energyReadScale i • EuclideanSpace.single i 1 := by
   apply PiLp.ext
   intro j
+  rw [energyCoordinates_apply]
+  change energyReadScale j * EuclideanSpace.single i (1:ℝ) j =
+    energyReadScale i * EuclideanSpace.single i (1:ℝ) j
   by_cases h : i = j
-  · subst j
-    simp [accelerationEnergyCoordinates,EuclideanSpace.single_apply]
-  · simp [accelerationEnergyCoordinates,EuclideanSpace.single_apply,h,Ne.symm h]
+  · rw [h]
+  · simp [EuclideanSpace.single_apply,h,Ne.symm h]
 
 theorem acceleration_energy_identity {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : FourEnergy →ₗ[ℝ] F) :

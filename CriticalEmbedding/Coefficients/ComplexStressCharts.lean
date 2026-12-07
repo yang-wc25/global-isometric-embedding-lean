@@ -124,7 +124,8 @@ theorem exists_complexStressRankChart {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ)
   let v := complexSymmetricEntries A hAs
   have hv : complexSymPivot v = A := complexSymPivot_complexSymmetricEntries A hAs
   let X := A⁻¹ * Z
-  let C := complexStressGraphRows X
+  let XP : ComplexRectBlock P.rank (n-P.rank) := fun a b => X a b
+  let C := complexStressGraphRows XP
   have hAC : A * C = R := by
     change A * Matrix.fromCols 1 X = R
     rw [Matrix.mul_fromCols, Matrix.mul_one, show A * X = Z from
@@ -136,7 +137,7 @@ theorem exists_complexStressRankChart {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ)
     exact hs.apply _ _
   have hAinv : A⁻¹ * R = C := by
     rw [← hAC, Matrix.nonsing_inv_mul_cancel_left A C (isUnit_iff_ne_zero.mpr hp)]
-  have hB : B = complexStressGraph v X := by
+  have hB : B = complexStressGraph v XP := by
     have h := reconstructRectangularAtPivot B Function.Embedding.inl Function.Embedding.inl
       hp (P.rank_submatrix_le e e)
     change B = U * (A⁻¹ * R) at h
@@ -160,8 +161,8 @@ theorem exists_complexStressRankChart {n : ℕ} (P : Matrix (Fin n) (Fin n) ℂ)
     · subst a
       simp [complexNormalizedPivot, s, hj]
     · simp [complexNormalizedPivot, c, ha, Pi.smul_apply, smul_eq_mul]
-  refine ⟨e, j, (c,X), s, inv_ne_zero hj, ?_⟩
-  change (complexStressGraph (complexNormalizedPivot j c) X).submatrix e.symm e.symm = s • P
+  refine ⟨e, j, (c,XP), s, inv_ne_zero hj, ?_⟩
+  change (complexStressGraph (complexNormalizedPivot j c) XP).submatrix e.symm e.symm = s • P
   rw [hc, complexStressGraph_smul, ← hB]
   ext a b
   change s * P (e (e.symm a)) (e (e.symm b)) = s * P a b
@@ -183,7 +184,7 @@ theorem contDiff_complexStressRankChart {n r : ℕ} (e : (Fin r ⊕ Fin (n-r)) �
     by_cases h : Sym2.mk a b = j
     · simpa only [complexSymPivot, complexNormalizedPivot, dif_pos h] using
         (contDiff_const : ContDiff ℝ ∞ (fun _ : W => (1 : ℂ)))
-    · simpa only [complexSymPivot, complexNormalizedPivot, dif_neg h] using
+    · simpa only [complexSymPivot, complexNormalizedPivot, dif_neg h,Function.comp_def] using!
         (contDiff_apply ℝ (fun _ : {i : Sym2 (Fin r) // i ≠ j} => ℂ)
           ⟨Sym2.mk a b,h⟩).comp (contDiff_fst : ContDiff ℝ ∞ (fun w : W => w.1))
   have hC (a : Fin r) (d : Fin r ⊕ Fin (n-r)) :
@@ -213,7 +214,8 @@ theorem complexStressRankParameters_realDimension {r k : ℕ} (j : Sym2 (Fin r))
 private theorem complexStressGraph_pivot {r k : ℕ}
     (v : ComplexSymmetricCoordinates r) (X : ComplexRectBlock r k) (a b : Fin r) :
     complexStressGraph v X (.inl a) (.inl b) = complexSymPivot v a b := by
-  simp [complexStressGraph,complexStressGraphRows,Matrix.mul_apply,Matrix.transpose_apply]
+  simp [complexStressGraph,complexStressGraphRows,Matrix.mul_apply,Matrix.transpose_apply,
+    Matrix.one_apply,ite_mul,mul_ite]
 
 /-- The chosen projective chart has a genuine unit matrix entry. This
 will distinguish a real witness from a two-dimensional real pencil. -/
@@ -229,13 +231,18 @@ theorem complexStressRankChart_unit_entry {r n : ℕ}
   rw [e.symm_apply_apply,e.symm_apply_apply,complexStressGraph_pivot]
   simp [complexSymPivot,complexNormalizedPivot]
 
+private def complexEntryPart (n : ℕ) (part : ℂ →L[ℝ] ℝ) :
+    ComplexRectBlock n n →L[ℝ] RectBlock n n :=
+  finiteCoordinateLinearMap (K := ℝ) (D := ComplexRectBlock n n) (C := RectBlock n n)
+    (fun D i j => part (D i j))
+    (by intro A B; funext i j; exact part.map_add _ _)
+    (by intro t A; funext i j; exact part.map_smul t _)
+
 def complexRealPartMap (n : ℕ) : ComplexRectBlock n n →L[ℝ] RectBlock n n :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    Complex.reCLM.comp ((ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i))
+  complexEntryPart n Complex.reCLM
 
 def complexImagPartMap (n : ℕ) : ComplexRectBlock n n →L[ℝ] RectBlock n n :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    Complex.imCLM.comp ((ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i))
+  complexEntryPart n Complex.imCLM
 
 @[simp] theorem complexRealPartMap_apply {n : ℕ} (D : ComplexRectBlock n n) (i j : Fin n) :
     complexRealPartMap n D i j = (D i j).re := rfl
@@ -264,7 +271,8 @@ theorem complexRealPencil_symm {n : ℕ} (D : ComplexRectBlock n n) (hs : (Matri
     (t : Fin 2 → ℝ) : (Matrix.of (complexRealPencil D t)).IsSymm := by
   ext i j
   change t 0 * (D j i).re + t 1 * (D j i).im = t 0 * (D i j).re + t 1 * (D i j).im
-  rw [hs.apply i j]
+  have hh : D j i = D i j := hs.apply i j
+  rw [hh]
 
 /-- At a unit entry, any dependence first kills the real coefficient.
 Consequently the real pencil is injective unless the whole witness is
@@ -297,8 +305,9 @@ theorem complexCoordinateSquare_smul {n : ℕ} (s : ℂ) (D : ComplexRectBlock n
 
 theorem complexCoordinateSquare_real {n : ℕ} (D : ComplexRectBlock n n) (x : Fin n → ℝ) :
     (complexCoordinateSquare D x).re = coordinateStress n (complexRealPartMap n D) x x := by
-  change Complex.reCLM (∑ i, ∑ j, D i j * (x i : ℂ) * (x j : ℂ)) = _
-  rw [map_sum,coordinateStress_apply]
+  change Complex.reCLM (∑ i, ∑ j, D i j * (x i : ℂ) * (x j : ℂ)) =
+    ∑ i, ∑ j, (D i j).re * (x i * x j)
+  rw [map_sum]
   apply Finset.sum_congr rfl
   intro i _
   rw [map_sum]
@@ -311,8 +320,9 @@ theorem complexCoordinateSquare_real {n : ℕ} (D : ComplexRectBlock n n) (x : F
 
 theorem complexCoordinateSquare_imag {n : ℕ} (D : ComplexRectBlock n n) (x : Fin n → ℝ) :
     (complexCoordinateSquare D x).im = coordinateStress n (complexImagPartMap n D) x x := by
-  change Complex.imCLM (∑ i, ∑ j, D i j * (x i : ℂ) * (x j : ℂ)) = _
-  rw [map_sum,coordinateStress_apply]
+  change Complex.imCLM (∑ i, ∑ j, D i j * (x i : ℂ) * (x j : ℂ)) =
+    ∑ i, ∑ j, (D i j).im * (x i * x j)
+  rw [map_sum]
   apply Finset.sum_congr rfl
   intro i _
   rw [map_sum]

@@ -255,8 +255,10 @@ theorem complementaryRankLoss_projection_null
   rintro _ ⟨w,⟨hw,hA,hB⟩,rfl⟩
   obtain ⟨i,u,hu⟩ := deficientColumns_have_kernelChart _ hA
   obtain ⟨j,v,hv⟩ := deficientColumns_have_kernelChart _ hB
-  refine mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨j,(w.1,w.2,u,v),hw,?_,rfl⟩⟩
-  exact Prod.ext ((kernelRead_apply _ _).trans hu) ((kernelRead_apply _ _).trans hv)
+  apply mem_iUnion.mpr
+  refine ⟨i,mem_iUnion.mpr ⟨j,?_⟩⟩
+  refine ⟨(w.1,w.2,u,v),?_,rfl⟩
+  exact ⟨hw,Prod.ext ((kernelRead_apply _ _).trans hu) ((kernelRead_apply _ _).trans hv)⟩
 
 end DoubleLoss
 
@@ -453,9 +455,9 @@ theorem electAffineComplementaryLowSparseExclusion
   have hF : Function.Surjective F := by
     apply frozenRegister_and_complement_surjective e idx oL oR old rig
     · change (old.submatrix (fun i : {j : O // Sum.inl j ∈ used} => i.val) id).rank = _
-      simpa only [old,Matrix.submatrix,Matrix.of_apply,id_eq] using! ho
+      simpa only [old,used,Matrix.submatrix,Matrix.of_apply,id_eq,← Nat.card_eq_fintype_card] using! ho
     · change (rig.submatrix (fun i : {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ used} => i.val) id).rank = _
-      simpa only [rig,Matrix.submatrix,Matrix.of_apply,id_eq] using! hr
+      simpa only [rig,used,Matrix.submatrix,Matrix.of_apply,id_eq,← Nat.card_eq_fintype_card] using! hr
   intro z hz
   have hdiff := (hraw.1.contDiffAt ((isOpen_univ.prod hopen).mem_nhds
     (show (coords z.1,z.2) ∈ univ ×ˢ target from ⟨mem_univ _,hz.2⟩))).differentiableAt (by simp)

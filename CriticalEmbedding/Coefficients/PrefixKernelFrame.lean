@@ -80,7 +80,8 @@ theorem prefixPivotRows_killFrame (i : Fin r ↪ Fin h) (e : (Fin r ⊕ Fin d) �
       rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_id_id]
     _ = Matrix.fromCols A B * G.submatrix id w := by rw [hrows,hG]
     _ = (Matrix.fromCols A B * G).submatrix id w := by
-      simpa only [Equiv.refl_apply,Matrix.submatrix_id_id] using
+      have he : (⇑(Equiv.refl (Fin r ⊕ Fin d)) : _ → _) = id := rfl
+      simpa only [he,Matrix.submatrix_id_id] using
         (Matrix.submatrix_mul_equiv (Matrix.fromCols A B) G id
           (Equiv.refl (Fin r ⊕ Fin d)) w)
     _ = 0 := by rw [hcancel]; rfl
@@ -437,12 +438,12 @@ theorem truePrefixPencil_nextVariation {p : ℕ} {N : Type*} [Fintype N]
   let D : N → ℝ × E := Pi.single (names (.inr ())) (0,v)
   have hfix : special D = 0 := by
     funext i
-    change Pi.single (names (.inr ())) (0,v) (names (.inl i)) = (0 : ℝ × E)
+    change D (names (.inl i)) = (0 : ℝ × E)
     have hne : names (.inl i) ≠ names (.inr ()) := fun h => Sum.noConfusion (names.injective h)
-    simp [Pi.single_apply,hne,Ne.symm hne]
+    simp [D,Pi.single_apply,hne,Ne.symm hne]
   have hlast : last D = v := by
-    change (Pi.single (names (.inr ())) (0,v) (names (.inr ()))).2 = v
-    simp
+    change (D (names (.inr ()))).2 = v
+    simp [D]
   obtain ⟨t,ht⟩ := honto D
   have hslice := (hraw.hasFDerivAt.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).fderiv
   have hactual : fderiv ℝ raw z (t,0) = D := (DFunLike.congr_fun hslice t).symm.trans ht
@@ -456,6 +457,7 @@ theorem truePrefixPencil_nextVariation {p : ℕ} {N : Type*} [Fintype N]
   refine ⟨t,?_,?_⟩
   · have hdI : HasFDerivAt input (fderiv ℝ input z) z := hi.differentiableAt.hasFDerivAt
     have hh := (hdQ.hasFDerivAt.comp z (hdT.hasFDerivAt.comp z hdI)).fderiv
+    change fderiv ℝ (prefixMaterialPencil chart ∘ actualPrefixScoreTable base ∘ input) z (t,0) = 0
     rw [hh]
     change fderiv ℝ (prefixMaterialPencil chart) (actualPrefixScoreTable base (input z))
       (fderiv ℝ (actualPrefixScoreTable base) (input z) (fderiv ℝ input z (t,0))) = 0
@@ -519,7 +521,7 @@ theorem contDiff_causalPrefixScoreTable (base : X → RectBlock h ((n+1).choose 
   cases j with
   | inl j =>
     simpa only [causalPrefixScoreTable,Equiv.symm_apply_apply,Sum.elim_inl,
-      Function.comp_apply] using (contDiff_pi.mp hb j).comp contDiff_fst
+      Function.comp_def] using (contDiff_pi.mp hb j).comp contDiff_fst
   | inr j =>
     apply contDiff_pi.mpr
     intro a

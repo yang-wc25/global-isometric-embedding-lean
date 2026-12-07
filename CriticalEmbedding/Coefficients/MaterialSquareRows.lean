@@ -165,7 +165,17 @@ theorem atlasSquareSection_linearIndependent (A : FiniteJetAtlas I M) (b : Modul
     (F : J → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i)) (x : M) :
     LinearIndependent ℝ (fun i => atlasSquareSection A b (F i) x) ↔
       LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) := by
-  simp only [Fintype.linearIndependent_iff,atlasSquareSection_relation A b F hf x]
+  constructor
+  · intro independent
+    apply Fintype.linearIndependent_iff.mpr
+    intro a ha
+    exact (Fintype.linearIndependent_iff.mp independent) a
+      ((atlasSquareSection_relation A b F hf x a).mpr ha)
+  · intro independent
+    apply Fintype.linearIndependent_iff.mpr
+    intro a ha
+    exact (Fintype.linearIndependent_iff.mp independent) a
+      ((atlasSquareSection_relation A b F hf x a).mp ha)
 
 end MaterialFrame
 

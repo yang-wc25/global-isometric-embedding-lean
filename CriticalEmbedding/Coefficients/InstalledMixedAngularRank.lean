@@ -1,0 +1,187 @@
+import CriticalEmbedding.Coefficients.ActualMixedAngularVariation
+import CriticalEmbedding.Coefficients.NativeOptionalKernelCharts
+
+/-! The genuine optional rows in an installed moving kernel frame give
+the full mixed rank on one common coupling interval. The angular line
+has zero material and pulse velocity. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open MeasureTheory Set Bundle Function Manifold Matrix GlobalEmbedding.Paper Stress Continuation
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.FundedBaseline Incidence.MasterGroup
+  Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister Incidence.BaselineBlocks
+  FundedInertia Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped ContDiff BigOperators InnerProductSpace Classical Topology AtlasParameterInstances
+
+variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [IsManifold 𝓘(ℝ,E) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ,E) M] [CompactSpace M] {f : M → ReferenceAmbient n}
+
+local notation "X" => HeldChartMark E (n/20)
+local notation "Y" => StressCoordinateModel n
+local notation "FrameCoord" => (Fin (2*n-1) → ℝ)
+
+def MixedOnFrame (seed : UnitReferenceSeed (E := E) f) (A : Matrix (OldLine n) (Fin (n/20)) ℤ)
+    (x : M) (y : X) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ) : Prop :=
+  ∀ (ω : Fin (n/20) → ℝ), ω≠0 →
+    let θ := fun j => (y.2.1 j : Real.Angle)
+    let r := fun j => (R j y).toLinearMap
+    let rd := fun j => (fderiv ℝ (R j) y (0,ω,0)).toLinearMap
+    ∀ (l leftDot : normalSpace (I := 𝓘(ℝ,E)) f x), l≠0 →
+      let J₀ := seed.scalarParameterVariation x r l (integerEnergyValue A θ)
+      let J₁ := seed.mixedParameterVariation x r rd l leftDot A θ ω
+      Surjective (J₀.prod J₁) ∧ Module.finrank ℝ (J₀.prod J₁).range = 2*(2*n-1) ∧
+      ∀ (leftPath : ℝ → normalSpace (I := 𝓘(ℝ,E)) f x), leftPath 0 = l → HasDerivAt leftPath leftDot 0 →
+      ∀ (a : NormalCoefficientParameters n) (w : FrameCoord),
+        HasDerivAt (fun t => seed.scalarParameterVariation x
+          (fun j => (R j (kernelFrameAngleLine y ω t)).toLinearMap) (leftPath t)
+          (integerEnergyValue A (fun j => ((kernelFrameAngleLine y ω t).2.1 j : Real.Angle))) a w) (J₁ a w) 0
+
+theorem mixedOnFrame_of_span (seed : UnitReferenceSeed (E := E) f)
+    (A : Matrix (OldLine n) (Fin (n/20)) ℤ) (x : M) (y : X)
+    (U : Set X) (hU : IsOpen U) (hy : y∈U) (R : OldLine n → X → FrameCoord →L[ℝ] ℝ)
+    (hs : ∀ j, ContDiffOn ℝ ∞ (R j) U)
+    (span : ∀ ω : Fin (n/20) → ℝ, ω≠0 →
+      Submodule.span ℝ (range fun i : varyingTorusRows A ω => (R i.val y).toLinearMap)=⊤) :
+    MixedOnFrame seed A x y R := by
+  intro ω hn θ r rd l dl hl J₀ J₁
+  have hr := seed.mixed_rank x r rd l dl hl A θ ω (span ω hn)
+  refine ⟨seed.full_mixed_parameter_surjective x r rd l dl hl A θ ω (span ω hn),
+    by simpa only [Module.finrank_fin_fun] using hr,?_⟩
+  intro line hline hder a w
+  let rt (t : ℝ) (j : OldLine n) := (R j (kernelFrameAngleLine y ω t)).toLinearMap
+  have hd (j : OldLine n) (u : FrameCoord) : HasDerivAt (fun t => rt t j u) (rd j u) 0 :=
+    kernelFrameAngleLine_optional_derivative hU y hy ω R hs j u
+  have h := seed.mixedParameterVariation_hasDerivAt x rt rd line dl hd hder A θ ω a w
+  have angle (t : ℝ) : (fun j => ((kernelFrameAngleLine y ω t).2.1 j : Real.Angle)) = torusLine θ ω t :=
+    funext (kernelFrameAngleLine_coe y ω t)
+  simpa only [J₁,r,rt,kernelFrameAngleLine_zero,hline,angle] using h
+
+local instance : CompactSpace Real.Angle := by
+  letI : Fact (0 < 2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
+  Fintype.ofFinite _
+
+variable {pos : 0<n} (D : NativeInventory 𝓘(ℝ,E) M n pos) {Nmin : Fin 2 → ℕ}
+  (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (sf : OldLine n → M → ℝ) (ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+  (b : Module.Basis (Fin n) ℝ E) (m : MasterChoices n) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d : RetainedSite n (D.beforePulse+1) → M → ℝ)
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _)) (lo hi δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+
+def InstalledMixedFrames (seed : UnitReferenceSeed (E := E) f) (ε : ℝ) : Prop :=
+  ∀ (c x : M) (hx : x∈(extChartAt 𝓘(ℝ,E) c).source) (v : Fin (n/20) → ℝ) (p : Icc lo hi),
+    let y : X := (extChartAt 𝓘(ℝ,E) c x,v,p.val)
+    let H₀ := nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
+    ∃ U : Set X, IsOpen U ∧ y∈U ∧ U⊆(extChartAt 𝓘(ℝ,E) c).target ×ˢ univ ∧
+      ∃ frame : Fin (2*n-1) → X → Y, (∀ i, ContDiffOn ℝ ∞ (frame i) U) ∧
+        (∀ t∈U,LinearIndependent ℝ (fun i => frame i t) ∧ Submodule.span ℝ (range fun i => frame i t)=(H₀ t).ker) ∧
+        MixedOnFrame seed z.oldRows x y (frameOptionalRow D raw z sf ds b c frame)
+
+theorem NativeOptionalFramesOn.mixed (seed : UnitReferenceSeed (E := E) f) (ε κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ) :
+    InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε := by
+  intro c x hx v p y H₀
+  obtain ⟨U,hU,hy,sub,frame,hrank,hold,hs,_,_,hlive,_,_⟩ := frames c x hx v p
+  exact ⟨U,hU,hy,sub,frame,hrank,hold,mixedOnFrame_of_span seed z.oldRows x y U hU hy
+    (frameOptionalRow D raw z sf ds b c frame) hs hlive⟩
+
+theorem NativeExactHeldWindow.mixed_angular_frame (seed : UnitReferenceSeed (E := E) f) (hn : 100≤n)
+    (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (raw i)) (hsf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hds : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (ds i)) (hd : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (d i))
+    (win : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code) :
+    ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε ∈ Ioc 0 a,
+      NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ ∧
+      InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε := by
+  obtain ⟨a,κ,ha,hκ,frames⟩ := NativeExactHeldWindow.optional_frames D raw z sf ds b m ρ θ d metric lo hi δ C code
+    hn hf hsf hds hd win
+  refine ⟨a,κ,ha,hκ,fun ε hε => ⟨frames ε hε,?_⟩⟩
+  exact NativeOptionalFramesOn.mixed D raw z sf ds b m ρ θ d metric lo hi δ C code seed ε κ (frames ε hε)
+
+def NativeMixedAngularFiber (seed : UnitReferenceSeed (E := E) f) (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) : Prop :=
+  let raw := affineGlobalField D.atlas f₀ (D.jetCoordinates t)
+  let base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n) := ((w,fun _ => 1),initialMasterChoices n)
+  ∃ ρ ∈ old, ∃ sf ∈ old, ∃ θ ∈ bank, ∃ sw ∈ bank,
+    MaterialFlagProgram (I := 𝓘(ℝ,E)) (pointShift base.1.2) (originalFields (characterPhysicalFields w (fun j => raw (.inl j)))) ρ sf ∧
+    NestedBankTubes (intrinsicBankLoss (I := 𝓘(ℝ,E)) pos raw) (fun _ => univ) θ sw ∧
+    rewrittenRowsGood (I := 𝓘(ℝ,E)) (rewrittenList pos D.name raw ρ θ base) D.name (fun a => tsupport (sw a)) ∧
+    ∃ K O d ds η, InstalledRewrittenSites (I := 𝓘(ℝ,E)) pos D.name raw base ρ sf θ sw K O d ds η ∧
+    ClosedCopyPrograms D.name K d ds ∧ ∃ code ∈ region,
+      DetectsScalarRows 𝓘(ℝ,E) (rewrittenList pos D.name raw ρ θ base) (fundedReceiver D.name) (Fin.last D.beforePulse)
+        (siteAmplitude upperSiteLabel d) (rowCode code) ∧
+      ∀ δ : ℝ, 0<δ → ∀ J : Set (AllCoordinates n pos (RemainingRegister n) (MasterRegister n)), IsOpen J → base ∈ J →
+        ∃ (z : NativeInteger n pos Nmin) (m : MasterChoices n),
+          ((z.normalized (fundedTorusAxis n),z.normalizedShift),m) ∈ J ∧
+          NativeFourierCandidate D Cdrop f₀ t b g ρ sf θ sw d ds lo hi C code z m ∧
+          NativeExactHeldWindow D raw z m ρ sf θ d ds b g lo hi δ C code ∧
+          ∃ a κ : ℝ, 0<a ∧ 0<κ ∧ ∀ ε ∈ Ioc 0 a,
+            NativeOptionalFramesOn D raw z sf ds b m ρ θ d g lo hi δ C code ε κ ∧
+            InstalledMixedFrames D raw z sf ds b m ρ θ d lo hi δ C code seed ε
+
+theorem NativeExactHeldFiber.mixed_angular (seed : UnitReferenceSeed (E := E) f) (Cdrop : ℕ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ E)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (lo hi : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (full : NativeExactHeldFiber D Cdrop Nmin f₀ t b g old bank w region lo hi C) :
+    NativeMixedAngularFiber D seed Cdrop Nmin f₀ t b g old bank w region lo hi C := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,choose⟩ := full
+  unfold NativeMixedAngularFiber
+  intro raw base
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,code,hcode,hdet,?_⟩
+  intro δ hδ J hJ hbase
+  obtain ⟨z,m,hJz,cand,win⟩ := choose δ hδ J hJ hbase
+  obtain ⟨hn,_⟩ := cand.2.2.2.2.2
+  exact ⟨z,m,hJz,cand,win,NativeExactHeldWindow.mixed_angular_frame D raw z sf ds b m ρ θ d g lo hi δ C code
+    seed hn (fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i)) prog.switch_smooth
+    sites.layout.selector_smooth sites.layout.donor_smooth win⟩
+
+theorem NativeInventory.elect_mixed_angular (f : M → ReferenceAmbient n)
+    (hfRef : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) ∞ f)
+    (hinj : ∀ x, Injective (mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ReferenceAmbient n) f x)) (Cdrop : ℕ)
+    (hn : max (nativeCoefficientThreshold Cdrop) (fundedInertiaThreshold 35) ≤ n)
+    (hd : Module.finrank ℝ E = n) (g : ContMDiffRiemannianMetric 𝓘(ℝ,E) ∞ E (TangentSpace 𝓘(ℝ,E) : M → Type _))
+    (f₀ : D.Inputs → M → ℝ) (hf : ∀ i, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (f₀ i)) (Nmin : Fin 2 → ℕ)
+    (lo hi : ℝ) (hl : 0<lo)
+    (W : Set (CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))) (hW : IsOpen W)
+    (hw : W.Nonempty) :
+    let b := (Module.finBasis ℝ E).reindex (finCongr hd)
+    ∃ seed : UnitReferenceSeed (E := E) f, ∃ C : Matrix (Fin (count n)) (Fin (colors n)) ℝ, CodeMinorsNonzero C ∧
+      (∀ v, v ≠ 0 → 13 ≤ supportCard (C.mulVec v)) ∧
+    ∃ old : Set (OldLine n → M → ℝ), old.Countable ∧
+    ∃ bank : Set (Fin 2 → M → ℝ), bank.Countable ∧ BankCutoffLibrary (I := 𝓘(ℝ,E)) bank ∧
+    ∃ w ∈ W, ∃ t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ,
+      ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0 < volume region →
+        NativeMixedAngularFiber D seed Cdrop Nmin f₀ t b g old bank w region lo hi C := by
+  intro b
+  have hn' : 11≤n := by
+    have ht := (le_max_left (nativeCoefficientThreshold Cdrop) (fundedInertiaThreshold 35)).trans hn
+    unfold nativeCoefficientThreshold at ht
+    omega
+  obtain ⟨seed⟩ := exists_unitReferenceSeed hn' hd f hfRef hinj
+  obtain ⟨C,hC,dist,old,hold,bank,hbank,library,w,hw',t,hit⟩ := NativeInventory.elect_exact_kernel
+    D Cdrop hn hd g f₀ hf Nmin lo hi hl W hW hw
+  refine ⟨seed,C,hC,dist,old,hold,bank,hbank,library,w,hw',t,?_⟩
+  intro region hreg
+  exact NativeExactHeldFiber.mixed_angular D seed Cdrop Nmin f₀ hf t b g old bank w region lo hi C (hit region hreg)
+
+#print axioms NativeExactHeldWindow.mixed_angular_frame
+#print axioms NativeInventory.elect_mixed_angular
+
+end CriticalEmbedding.Coefficients.FlagStarRows
