@@ -800,7 +800,35 @@
       ],
       "implementation_sha256": "100f1b7b47d3ab6e133873eb4821a692cd58adf585f4a55cfe69ae44076fd299",
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "same physical selected-row image iff stress-annihilation; recovered v2 arity fix"
+      "phase2_mainline": "same physical selected-row image iff stress-annihilation; recovered v2 arity fix",
+      "phase2_actual_row_consumer": {
+        "public_name": "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
+        "file": "PhysicalStressImage.lean",
+        "parent_goal": "T3.09.PI1.2",
+        "status": "phase-1 type and dependency boundary frozen; proof not yet written",
+        "same_fields": "Actual TB10 hshape; same F, B, frame, strength, ordered columns and amplitude",
+        "quantifier_order": "n, the given normed finite-dimensional S and fixed j -> positive K -> q,N,r,b,mu,open domain and actual fields",
+        "dependencies": [
+          "Phase1.mixedStressCovector",
+          "NewBatch09.normalizedNormalShapeRow_frame_apply",
+          "NewBatch09.contDiffOn_normalRowEntryMap",
+          "NewBatch08.weighted_finset_sum_jet_le",
+          "ContinuousLinearMap.norm_iteratedFDeriv_comp_left",
+          "real adjoint linear isometry and composition",
+          "symmetricSquareRelations.linearMap_qext and TensorProduct.ext'"
+        ],
+        "retained_obligations": [
+          "actual projected-Hessian hshape on the same open domain",
+          "actual single-order normalized-row regularity and weighted prices",
+          "fixed j on that domain"
+        ],
+        "not_supplied": [
+          "full mixed-symbol xi block",
+          "zero-order symbol or inverse estimate",
+          "forcing or global quartic residual"
+        ],
+        "node_count_change": 0
+      }
     },
     {
       "id": "T3.09.PI1.C",

@@ -1410,3 +1410,35 @@ This public name consumes the pre-existing AC1 node. It does not claim the forci
 `CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound` is the original WSR1.RC statement and proof, named inside `TransportedShapeRowJets.lean`. Its `p ≥ 1`, low slope guard, old normality, four refined input tables, same transported column and exact output price are preserved. The constant is chosen before the later budgets, width, amplitude and fields. The auxiliary weight does not enter the public hypotheses.
 
 The positive-order observation-scale gain serves the existing actual mixed-symbol quantitative edge, subject to the separately supplied scale-to-gap relation and complete physical row identification. It is not a zero-order smallness or an inverse/forcing estimate. The original WSR1 producer remains unchanged; both public names are available from the same canonical module. Native validation of the newly named consumer is pending.
+
+
+## Phase 1: PI1.2 actual shape-map positive-order consumer
+
+This fills the existing physical-row calibration goal in `PhysicalStressImage.lean`; it does not create a new node or occupy another window's source path. The old PI1 and PI1.C public statements remain unchanged. The following complete public head is frozen before its implementation:
+
+```lean
+theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (q N r : ℕ) (b μ : ℝ), 1 ≤ r → 0 ≤ b →
+      ∀ (Ω : Set (E n)), IsOpen Ω → ∀ (F : E n → E N)
+        (frame : E n → E q →L[ℝ] E N) (strength : E n → E q →L[ℝ] E q)
+        (B : E n → S →L[ℝ] E q),
+      (∀ y ∈ Ω, ∀ v z : E n,
+        B y (j.symm (symmetricSquareProduct (E n) v z)) =
+          μ⁻¹ • ((frame y).comp (strength y)).adjoint
+            ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+              (fderiv ℝ (fderiv ℝ F) y v z))) →
+      let U := fun (i : Fin q) (y : E n) =>
+        frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
+      ∀ R : Fin q → ℝ,
+        (∀ i, ContDiffOn ℝ r (normalizedNormalShapeRow μ F (U i)) Ω) →
+        (∀ i, ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r
+          (normalizedNormalShapeRow μ F (U i)) y‖ ≤ R i) →
+        ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω,
+          b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i
+```
+
+The constant is chosen before `q`, `N`, the derivative grade and every actual field. The proof must derive the same `B` from the actual `hshape`, not assume an operator identity or derivative budget for `B`. The fixed reading `Jj` has coordinates `Phase1.mixedStressCovector j πa πb`. `hshape` forces each actual row to be symmetric, so the ordered-entry pairing gives `B = entryMap.adjoint.comp Jj` only on the supplied open domain. No inner-product structure on `S`, full-normal spanning, immersion, nonzero amplitude, additional field smoothness or nonempty-domain premise is to be introduced.
+
+The intended price is `1 + ‖Jj‖ * ‖bilinearEntries n‖`, equivalently `1 + ‖Jj‖ * Real.sqrt n`. The same-order finite-sum and fixed-linear-map bounds preserve `b ^ (r - 1)` without dividing by `b` or assuming any lower-order price. Negative row prices are excluded locally by the given inequality at a conclusion point; an empty observation domain adds no premise. The full symbol's carrier block, value/inverse prices and genuine forcing remain upstream. This section freezes an interface only; no new Lean declaration or native success is asserted here.
