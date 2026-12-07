@@ -92,6 +92,12 @@ import CriticalEmbedding.SignedPencils.P03.MeasuredMaterialCubicCone
 import CriticalEmbedding.SignedPencils.P03.OriginalSignedProjectiveSheet
 import CriticalEmbedding.SignedPencils.P03.ParallelSquareElection
 import CriticalEmbedding.SignedPencils.P03.ParallelSquareBranches
+import CriticalEmbedding.SignedPencils.P03.MovingMeasuredStressForms
+import CriticalEmbedding.SignedPencils.P03.AngularFailureBranchElection
+import CriticalEmbedding.SignedPencils.P03.MaterialAngularFailureCover
+import CriticalEmbedding.SignedPencils.P03.MaterialSignedGroupAssembly
+import CriticalEmbedding.SignedPencils.P03.MeasuredSecondSchurElection
+import CriticalEmbedding.SignedPencils.P03.MeasuredSecondSquareElection
 
 /-!
 # Signed-pencil mainline
