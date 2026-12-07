@@ -145,6 +145,27 @@ private theorem ambient_combination_symmetric {W : Type*} [Fintype W]
   simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   exact Finset.sum_congr rfl (fun k _ => congrArg (fun z : ℝ => w k*z) (mul_comm _ _))
 
+def rewrittenLineGraph {L' R : Type*} (n Δ : ℕ) (diag : L' → Fin v)
+    (M : R → Matrix (Fin v) (Fin v) ℝ) (short : R → Prop) : Prop :=
+  ∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
+    (∀ j,diag j∈whole (diag j)) ∧
+    (∀ w,(M w).IsSymm ∧ ∀ i j,j∉whole i → M w i j=0) ∧
+    ∀ w,short w → ∃ g : SparseStarMenu n v 6000000000 Δ,
+      (∀ j,diag j∈g.val (diag j)) ∧ ∀ i j,j∉g.val i → M w i j=0
+
+/-- The untrimmed formal combination in the full physical register. -/
+def fullRegisteredMatrix (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
+    (c : Edge inc → ℝ) {I : Type*} [Fintype I] (full : Fin s ≃ FullName (Name inc I) Q T)
+    (e : Fin v → FundingVertex L A I Q T m) (w : Fin s → ℝ) : Matrix (Fin v) (Fin v) ℝ :=
+  (combination (fundedSquares layout enabled c full) w).submatrix e e
+
+/-- The actual zero-padded rewritten matrix on the same ambient positions. -/
+def rewrittenRegisteredMatrix (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
+    (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (e : Fin v → FundingVertex L A (I₀ ⊕ Edge inc) Q T m) (w : Fin q → ℝ) : Matrix (Fin v) (Fin v) ℝ :=
+  (paddedSquare (vertexEmbedding o) (combination (fundedSquares layout enabled (keptScale c o)
+    (name.trans (fullEquiv o))) w)).submatrix e e
+
 private theorem ambient_graph_rows {W : Type*} [Fintype W]
     (hn : 9≤n) (pos : 0<n) (e : Fin v ≃ PhysicalVertices n W)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
@@ -152,16 +173,10 @@ private theorem ambient_graph_rows {W : Type*} [Fintype W]
     (name : Fin s ≃ FullPositions n pos W) :
     let Δ := extendedDegree (oldDegree n)
     let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    let B := fundedSquares layout enabled c name
-    ∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
-      (∀ j : OldLine n,e.symm (.inl (.inl j))∈whole (e.symm (.inl (.inl j)))) ∧
-      (∀ w : Fin s → ℝ,((combination B w).submatrix e e).IsSymm ∧
-        ∀ i j,j∉whole i → combination B w (e i) (e j)=0) ∧
-      ∀ w : Fin s → ℝ,(activeOrdinary name w).card≤39*n →
-        ∃ g : SparseStarMenu n v 6000000000 Δ,
-          (∀ j : OldLine n,e.symm (.inl (.inl j))∈g.val (e.symm (.inl (.inl j)))) ∧
-          ∀ i j,j∉g.val i → combination B w (e i) (e j)=0 := by
-  intro Δ layout B
+    rewrittenLineGraph n Δ (fun j : OldLine n => e.symm (.inl (.inl j)))
+      (fullRegisteredMatrix layout enabled c name e) (fun w => (activeOrdinary name w).card≤39*n) := by
+  intro Δ layout
+  let B := fundedSquares layout enabled c name
   let S : PhysicalVertices n W → Finset (PhysicalVertices n W) := fullStar (oldStar (oldIncidence pos)) layout
   let whole (i : Fin v) := (S (e i)).map e.symm.toEmbedding
   have degree (i : Fin v) : (whole i).card≤Δ+1 := by
@@ -192,19 +207,11 @@ private theorem ambient_graph_rows {W : Type*} [Fintype W]
     rw [eq]
     exact inactive_funded_row layout enabled c name w z hz (e j)
 
-private def graphWithLines {L' R : Type*} (n Δ : ℕ) (diag : L' → Fin v)
-    (M : R → Matrix (Fin v) (Fin v) ℝ) (short : R → Prop) : Prop :=
-  ∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
-    (∀ j,diag j∈whole (diag j)) ∧
-    (∀ w,(M w).IsSymm ∧ ∀ i j,j∉whole i → M w i j=0) ∧
-    ∀ w,short w → ∃ g : SparseStarMenu n v 6000000000 Δ,
-      (∀ j,diag j∈g.val (diag j)) ∧ ∀ i j,j∉g.val i → M w i j=0
-
 private theorem pull_graph_with_lines {L' R S : Type*} (diag : L' → Fin v) (Δ : ℕ)
     (M : R → Matrix (Fin v) (Fin v) ℝ) (N : S → Matrix (Fin v) (Fin v) ℝ)
     (p : R → Prop) (t : S → Prop) (u : R → S) (same : ∀ w,M w=N (u w))
-    (short : ∀ w,p w → t (u w)) (graph : graphWithLines n Δ diag N t) :
-    graphWithLines n Δ diag M p := by
+    (short : ∀ w,p w → t (u w)) (graph : rewrittenLineGraph n Δ diag N t) :
+    rewrittenLineGraph n Δ diag M p := by
   obtain ⟨whole,degrees,closed,full,small⟩ := graph
   refine ⟨whole,degrees,closed,?_,?_⟩
   · intro w
@@ -245,11 +252,10 @@ private theorem padded_registered_graph (Δ : ℕ) (diag : L → Fin v)
     (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
     (e : Fin v → FundingVertex L A (I₀ ⊕ Edge inc) Q T m) (hA : Fintype.card A≤36*n)
     (graph : ∀ {s : ℕ} (full : Fin s ≃ FullName (Name inc (I₀ ⊕ Edge inc)) Q T),
-      graphWithLines n Δ diag (fun w => (combination (fundedSquares layout enabled c full) w).submatrix e e)
+      rewrittenLineGraph n Δ diag (fullRegisteredMatrix layout enabled c full e)
         (fun w => (activeOrdinary full w).card≤39*n)) :
-    graphWithLines n Δ diag (fun w =>
-      (paddedSquare (vertexEmbedding o) (combination (fundedSquares layout enabled (keptScale c o)
-        (name.trans (fullEquiv o))) w)).submatrix e e) (fun w => unrelatedCount (ordinarySlots name) w≤3*n) := by
+    rewrittenLineGraph n Δ diag (rewrittenRegisteredMatrix layout enabled c name o e)
+      (fun w => unrelatedCount (ordinarySlots name) w≤3*n) := by
   let J := FullName (Name inc (I₀ ⊕ Edge inc)) Q T
   let s := Fintype.card J
   let full : Fin s ≃ J := (Fintype.equivFin J).symm
@@ -267,25 +273,26 @@ theorem rewritten_row_graph_with_line_diagonals (hn : 9 ≤ n) (pos : 0 < n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
     (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0)
     (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) :
-    let Δ := extendedDegree (oldDegree n)
-    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
-    let D := fun w => (paddedSquare f (combination B w)).submatrix e e
-    ∃ whole : Fin v → Finset (Fin v), (∀ i, (whole i).card ≤ Δ+1) ∧
-      (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ whole (e.symm (.inl (.inl j)))) ∧
-      (∀ w : Fin q → ℝ, (D w).IsSymm ∧ ∀ i k, k ∉ whole i → D w i k = 0) ∧
-      ∀ w : Fin q → ℝ, unrelatedCount (ordinarySlots name) w ≤ 3*n →
-        ∃ g : SparseStarMenu n v 6000000000 Δ,
-          (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ g.val (e.symm (.inl (.inl j)))) ∧
-          ∀ i k, k ∉ g.val i → D w i k = 0 := by
-  intro Δ layout f B D
-  let diag (j : OldLine n) : Fin v := e.symm (.inl (.inl j))
-  apply padded_registered_graph (A := RetainedPlanePoint n) (L := OldLine n) (I₀ := I₀)
+    rewrittenLineGraph n (extendedDegree (oldDegree n)) (fun j : OldLine n => e.symm (.inl (.inl j)))
+      (rewrittenRegisteredMatrix (m := colors n)
+        (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)) enabled c name o e)
+      (fun w => unrelatedCount (ordinarySlots name) w≤3*n) :=
+  padded_registered_graph (A := RetainedPlanePoint n) (L := OldLine n) (I₀ := I₀)
     (Q := Quints n) (T := Triples n) (inc := oldIncidence pos) (m := colors n)
-    Δ diag layout enabled c name o e (old_point_allowance pos)
-  intro s full
-  exact ambient_graph_rows (s := s) hn pos e l r hl hr enabled c hc full
+    (extendedDegree (oldDegree n)) (fun j : OldLine n => e.symm (.inl (.inl j)))
+    (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)) enabled c name o e
+    (old_point_allowance pos) (fun {s} full => ambient_graph_rows (s := s) hn pos e l r hl hr enabled c hc full)
+
+private theorem forget_graph_lines {L' R : Type*} (diag : L' → Fin v) (Δ : ℕ)
+    (M : R → Matrix (Fin v) (Fin v) ℝ) (p : R → Prop) (h : rewrittenLineGraph n Δ diag M p) :
+    ∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
+      (∀ w,(M w).IsSymm ∧ ∀ i j,j∉whole i → M w i j=0) ∧
+      ∀ w,p w → ∃ g : SparseStarMenu n v 6000000000 Δ,∀ i j,j∉g.val i → M w i j=0 := by
+  obtain ⟨whole,degrees,_,full,small⟩ := h
+  refine ⟨whole,degrees,full,?_⟩
+  intro w hw
+  obtain ⟨g,_,hg⟩ := small w hw
+  exact ⟨g,hg⟩
 
 /-- The original graph interface with the same absolute inventory. -/
 theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
@@ -295,20 +302,15 @@ theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
     (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) :
     let Δ := extendedDegree (oldDegree n)
     let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
-    let D := fun w => (paddedSquare f (combination B w)).submatrix e e
+    let D := rewrittenRegisteredMatrix (m := colors n) layout enabled c name o e
     ∃ whole : Fin v → Finset (Fin v), (∀ i, (whole i).card ≤ Δ+1) ∧
       (∀ w : Fin q → ℝ, (D w).IsSymm ∧ ∀ i k, k ∉ whole i → D w i k = 0) ∧
       ∀ w : Fin q → ℝ, unrelatedCount (ordinarySlots name) w ≤ 3*n →
         ∃ g : SparseStarMenu n v 6000000000 Δ, ∀ i k, k ∉ g.val i → D w i k = 0 := by
-  intro Δ layout f B D
-  obtain ⟨whole,degree,_,hs,hm⟩ := rewritten_row_graph_with_line_diagonals
-    (I₀ := I₀) hn pos e l r hl hr enabled c hc name o
-  refine ⟨whole,degree,hs,?_⟩
-  intro w hw
-  obtain ⟨g,_,hg⟩ := hm w hw
-  exact ⟨g,hg⟩
+  intro Δ layout D
+  exact forget_graph_lines (n := n) (fun j : OldLine n => e.symm (.inl (.inl j))) Δ D
+    (fun w => unrelatedCount (ordinarySlots name) w≤3*n)
+    (rewritten_row_graph_with_line_diagonals hn pos e l r hl hr enabled c hc name o)
 
 #print axioms rewritten_row_graph_with_line_diagonals
 #print axioms rewritten_row_graph

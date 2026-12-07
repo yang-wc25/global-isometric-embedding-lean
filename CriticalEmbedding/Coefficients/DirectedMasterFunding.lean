@@ -101,7 +101,10 @@ def publicFirst (u : Fin (count n) × Fin 3) : Bank n → ℝ
 theorem triple_zero (m : MasterChoices n) (a : Fin 2) (j : Triples n) :
     paidFirst (layout m a) (.inr (j,0)) = donor j := by
   funext x
-  rcases x with (⟨o,b⟩ | i) | ⟨g,b⟩ <;> rfl
+  rcases x with (⟨o,b⟩ | i) | ⟨g,b⟩
+  · rfl
+  · by_cases h : j=i <;> simp [paidFirst,tripleSlot,donor,h] <;> rfl
+  · rfl
 
 theorem triple_left (m : MasterChoices n) (a : Fin 2) (j : Triples n) :
     paidFirst (layout m a) (.inr (j,1)) =
@@ -110,10 +113,12 @@ theorem triple_left (m : MasterChoices n) (a : Fin 2) (j : Triples n) :
   rcases i with (⟨l,k⟩ | i) | ⟨g,k⟩
   · change 0 = 0 - _*0
     ring
-  · change (if j=i then -m.val.1 a j else 0) = 0 - m.val.1 a j * (if j=i then 1 else 0)
-    by_cases h : j=i <;> simp [h]
-  · change inGroup ((layout m a).left j) g k = _ - _*0
-    ring
+  · by_cases h : j=i
+    · subst i
+      simp [paidFirst,tripleSlot,donor,publicFirst,layout,namedLayout] <;> rfl
+    · simp [paidFirst,tripleSlot,donor,publicFirst,h]
+  · change inGroup ((layout m a).left j) g k = publicFirst ((layout m a).left j) (.inr (g,k)) - _*0
+    rw [mul_zero,sub_zero] <;> rfl
 
 theorem triple_right (m : MasterChoices n) (a : Fin 2) (j : Triples n) :
     paidFirst (layout m a) (.inr (j,2)) =
@@ -122,10 +127,12 @@ theorem triple_right (m : MasterChoices n) (a : Fin 2) (j : Triples n) :
   rcases i with (⟨l,k⟩ | i) | ⟨g,k⟩
   · change 0 = 0 - _*0
     ring
-  · change (if j=i then -m.val.2 a j else 0) = 0 - m.val.2 a j * (if j=i then 1 else 0)
-    by_cases h : j=i <;> simp [h]
-  · change inGroup ((layout m a).right j) g k = _ - _*0
-    ring
+  · by_cases h : j=i
+    · subst i
+      simp [paidFirst,tripleSlot,donor,publicFirst,layout,namedLayout] <;> rfl
+    · simp [paidFirst,tripleSlot,donor,publicFirst,h]
+  · change inGroup ((layout m a).right j) g k = publicFirst ((layout m a).right j) (.inr (g,k)) - _*0
+    rw [mul_zero,sub_zero] <;> rfl
 
 theorem material_shift {I J : Type*} [Fintype J] (P : Matrix I J ℝ) (u e : J → ℝ) (c : ℝ) :
     P.mulVec (fun i => u i - c*e i) = fun i => P.mulVec u i - c*(P.mulVec e i) := by

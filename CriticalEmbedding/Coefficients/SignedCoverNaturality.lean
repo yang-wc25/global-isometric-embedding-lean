@@ -28,6 +28,7 @@ theorem ordinary_push_inside (f : X ⟶ Y) (U : Set X) (V : Set Y) (h : MapsTo f
   intro σ _ hσ
   rw [push_atom]
   apply Finsupp.single_mem_supported ℤ 1
+  change range (TopCat.toSSetObjEquiv Y _ (post f σ))⊆V
   rw [range_subset_iff]
   intro t
   rw [post_map]
@@ -94,9 +95,13 @@ section TwoSets
 
 variable (U V : Set X) (U' V' : Set Y) (hU : MapsTo f U U') (hV : MapsTo f V V')
 
+include hU hV in
 theorem pair_preserved : ∀ j,MapsTo f (TwoOpenExcision.pairCover U V j)
     (TwoOpenExcision.pairCover U' V' j) := by
-  rintro (_|_) <;> assumption
+  intro j
+  cases j with
+  | false => exact hU
+  | true => exact hV
 
 def doubleMap (k : ℕ) : DoubleGroup τ U V k →ₗ[ℤ] DoubleGroup υ U' V' k :=
   (supportMap τ υ f hf U U' hU k).prodMap (supportMap τ υ f hf V V' hV k)
@@ -109,6 +114,7 @@ def doubleComplexMap : doubleComplex τ U V ⟶ doubleComplex υ U' V' :=
       (Subtype.ext (map_boundary τ υ f hf q.1.val).symm)
       (Subtype.ext (map_boundary τ υ f hf q.2.val).symm))
 
+include f hf hU hV in
 /-- The diagram is induced by the same original map on every summand. -/
 def sequenceMap : sequence τ U V ⟶ sequence υ U' V' where
   τ₁ := supportComplexMap τ υ f hf (U∩V) (U'∩V') (fun _ hx => ⟨hU hx.1,hV hx.2⟩)
@@ -123,13 +129,13 @@ def sequenceMap : sequence τ U V ⟶ sequence υ U' V' where
     intro q
     apply Prod.ext <;> apply Subtype.ext
     · rfl
-    · exact map_neg (SignedSingular.map τ υ f hf k) q.val
+    · exact (map_neg (SignedSingular.map τ υ f hf k) q.val).symm
   comm₂₃ := by
     apply HomologicalComplex.hom_ext
     intro k
     apply ModuleCat.hom_ext
     exact LinearMap.ext fun q => Subtype.ext
-      (map_add (SignedSingular.map τ υ f hf k) q.1.val q.2.val)
+      (map_add (SignedSingular.map τ υ f hf k) q.1.val q.2.val).symm
 
 theorem connecting_natural (iU : Invariant τ U) (iU' : Invariant υ U') (k : ℕ) :
     homologyMap (sequenceMap τ υ f hf U V U' V' hU hV).τ₃ (k+1) ≫ connecting υ U' V' iU' k=
