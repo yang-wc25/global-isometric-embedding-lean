@@ -1,3 +1,24 @@
+import CriticalEmbedding.Coefficients.NestedThomTargetLifts
+import CriticalEmbedding.Coefficients.CarrierGridFilling
+import CriticalEmbedding.Coefficients.RelativeCarrierRows
+import CriticalEmbedding.Coefficients.RelativeCarrierAugmentation
+import CriticalEmbedding.Coefficients.FullEnergyRelativeAugmentation
+import CriticalEmbedding.Coefficients.RelativeCarrierPieces
+import CriticalEmbedding.Coefficients.RelativeVerticalNormalization
+import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
+import CriticalEmbedding.Coefficients.RelativeTruncatedAugmentation
+import CriticalEmbedding.Coefficients.NestedResolutionMaps
+import CriticalEmbedding.Coefficients.NestedEvaluationNaturality
+import CriticalEmbedding.Coefficients.NativeLinkedEvaluation
+import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
+import CriticalEmbedding.Coefficients.RealizedPrimitiveEvaluation
+import CriticalEmbedding.Coefficients.PrimitiveSheetCoordinates
+import CriticalEmbedding.Coefficients.CalibratedRectangleHomology
+import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
+import CriticalEmbedding.Coefficients.NativeLinkedThomComparison
+import CriticalEmbedding.Coefficients.NativeSignedCubicDescent
+import CriticalEmbedding.Coefficients.NativeCubicPlaneSlices
+import CriticalEmbedding.Coefficients.NativeSignedCubicGroups
 import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
 import CriticalEmbedding.Coefficients.SplitRoomHomology
 import CriticalEmbedding.Coefficients.FullEnergyRoomHomology
@@ -903,4 +924,15 @@ comparison remain under construction, so no global Thom isomorphism
 or unconditional endpoint is asserted here. Original regular cubic
 pencils produce their own normalized analytic sheets from actual Schur
 points; existence inside each required signed test plane remains open.
+Both original relative carrier augmentations now have explicit source
+proofs, and the target truncation retains the original degree-c cycles.
+The linked small-side local isomorphism uses its complete tangent ball
+and actual primitive costalk readings. The retained original pair arrow
+is reduced to the two specified total evaluations through an explicit
+homotopy square. The prefix-tail lift has the required total signs and
+recovers the same ambient evaluation under augmentation. Its full chain
+identity and the filtered homology comparison remain to be supplied.
+The physical signed cubic groups retain a single chosen parameter and
+actual test plane, with the high node and registered Schur regularity
+still genuine geometric prerequisites.
 -/

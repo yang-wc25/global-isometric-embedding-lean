@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.AugmentedCarrierRows
+import CriticalEmbedding.Coefficients.CarrierGridFilling
 
 /-!
 # Filling the mapping cone by the highest singular degree
@@ -20,130 +21,92 @@ open scoped Classical BigOperators
 
 variable {X M : TopCat.{0}} (τ : X ⟶ X) {I : Type} [Preorder I] (nodes : I →o Carrier τ M)
 
-abbrev Grid := (s k : ℕ) → Cell τ nodes s k
+def signedGrid : CarrierGrid where
+  Cell := Cell τ nodes
+  h := h τ nodes
+  v := v τ nodes
+  refine := refine τ nodes
+  deform := deform τ nodes
+  hh := hh τ nodes
+  vv := vv τ nodes
+  hv := hv τ nodes
+  h_refine := h_refine τ nodes
+  v_refine := v_refine τ nodes
+  h_deform := h_deform τ nodes
+  v_deform_zero := v_deform_zero τ nodes
+  v_deform_succ := v_deform_succ τ nodes
 
-def degree (n : ℕ) (x : Grid τ nodes) : Prop := ∀ s k,s+k≠n → x s k=0
+abbrev Grid := CarrierGrid.Grid (signedGrid τ nodes)
+
+def degree (n : ℕ) (x : Grid τ nodes) : Prop :=
+  CarrierGrid.degree (signedGrid τ nodes) n x
 
 theorem degree_add {n : ℕ} {x y : Grid τ nodes} (hx : degree τ nodes n x) (hy : degree τ nodes n y) :
-    degree τ nodes n (x+y) := fun s k h => by change x s k+y s k=0; rw [hx _ _ h,hy _ _ h,add_zero]
+    degree τ nodes n (x+y) :=
+  CarrierGrid.degree_add (signedGrid τ nodes) hx hy
 
 theorem degree_sub {n : ℕ} {x y : Grid τ nodes} (hx : degree τ nodes n x) (hy : degree τ nodes n y) :
-    degree τ nodes n (x-y) := fun s k h => by change x s k-y s k=0; rw [hx _ _ h,hy _ _ h,sub_self]
+    degree τ nodes n (x-y) :=
+  CarrierGrid.degree_sub (signedGrid τ nodes) hx hy
 
-def differential : Grid τ nodes →ₗ[ℤ] Grid τ nodes where
-  toFun x s k := h τ nodes s k (x (s+1) k)+((-1:ℤ)^s) • v τ nodes s k (x s (k+1))
-  map_add' x y := by
-    funext s k
-    change (h τ nodes s k (_+_)+_ • v τ nodes s k (_+_))=(_+_)+(_+_)
-    rw [map_add,map_add,smul_add]
-    abel
-  map_smul' a x := by
-    funext s k
-    change h τ nodes s k (a • _)+_ • v τ nodes s k (a • _)=a • (_+_)
-    rw [map_smul,map_smul,smul_add,smul_comm a]
+def differential : Grid τ nodes →ₗ[ℤ] Grid τ nodes :=
+  CarrierGrid.differential (signedGrid τ nodes) 
 
 theorem differential_degree {n : ℕ} {x : Grid τ nodes} (hx : degree τ nodes (n+1) x) :
-    degree τ nodes n (differential τ nodes x) := by
-  intro s k off
-  change h τ nodes s k (x (s+1) k)+((-1:ℤ)^s) • v τ nodes s k (x s (k+1))=0
-  rw [hx _ _ (by omega),hx _ _ (by omega),map_zero,map_zero,smul_zero,add_zero]
+    degree τ nodes n (differential τ nodes x) :=
+  CarrierGrid.differential_degree (signedGrid τ nodes) hx
 
-theorem differential_squared (x : Grid τ nodes) : differential τ nodes (differential τ nodes x)=0 := by
-  funext s k
-  change h τ nodes s k (h τ nodes (s+1) k (x (s+2) k)+((-1:ℤ)^(s+1)) • v τ nodes (s+1) k (x (s+1) (k+1)))+
-    ((-1:ℤ)^s) • v τ nodes s k (h τ nodes s (k+1) (x (s+1) (k+1))+((-1:ℤ)^s) • v τ nodes s (k+1) (x s (k+2)))=0
-  rw [map_add,map_smul,hh,zero_add,map_add,map_smul,vv,smul_zero,add_zero,hv,pow_succ,
-    mul_neg_one,neg_smul,neg_add_cancel]
+theorem differential_squared (x : Grid τ nodes) : differential τ nodes (differential τ nodes x)=0 :=
+  CarrierGrid.differential_squared (signedGrid τ nodes) x
 
-def refineGrid (m : ℕ) (x : Grid τ nodes) : Grid τ nodes := fun s k => refine τ nodes m s k (x s k)
+def refineGrid (m : ℕ) (x : Grid τ nodes) : Grid τ nodes :=
+  CarrierGrid.refineGrid (signedGrid τ nodes) m x
 
-def prismGrid (m : ℕ) (x : Grid τ nodes) : Grid τ nodes := fun s k =>
-  match k with
-  | 0 => 0
-  | k+1 => ((-1:ℤ)^s) • deform τ nodes m s k (x s k)
+def prismGrid (m : ℕ) (x : Grid τ nodes) : Grid τ nodes :=
+  CarrierGrid.prismGrid (signedGrid τ nodes) m x
 
 theorem refine_degree (m : ℕ) {n : ℕ} {x : Grid τ nodes} (hx : degree τ nodes n x) :
-    degree τ nodes n (refineGrid τ nodes m x) := by
-  intro s k h
-  simp only [refineGrid,hx _ _ h,map_zero]
+    degree τ nodes n (refineGrid τ nodes m x) :=
+  CarrierGrid.refine_degree (signedGrid τ nodes) m hx
 
 theorem prism_degree (m : ℕ) {n : ℕ} {x : Grid τ nodes} (hx : degree τ nodes n x) :
-    degree τ nodes (n+1) (prismGrid τ nodes m x) := by
-  intro s k off
-  cases k with
-  | zero => rfl
-  | succ k => simp only [prismGrid,hx _ _ (show s+k≠n by omega),map_zero,smul_zero]
+    degree τ nodes (n+1) (prismGrid τ nodes m x) :=
+  CarrierGrid.prism_degree (signedGrid τ nodes) m hx
 
 theorem refine_closed (m : ℕ) {x : Grid τ nodes} (closed : differential τ nodes x=0) :
-    differential τ nodes (refineGrid τ nodes m x)=0 := by
-  funext s k
-  have eq := congrFun (congrFun closed s) k
-  change h τ nodes s k (x (s+1) k)+((-1:ℤ)^s) • v τ nodes s k (x s (k+1))=0 at eq
-  change h τ nodes s k (refine τ nodes m (s+1) k _)+((-1:ℤ)^s) • v τ nodes s k (refine τ nodes m s (k+1) _)=0
-  rw [h_refine,v_refine,← map_smul,← map_add,eq,map_zero]
-
-private theorem twice_sign {B : Type*} [AddCommGroup B] (s : ℕ) (a : B) :
-    ((-1:ℤ)^s) • (((-1:ℤ)^s) • a)=a := by
-  rw [smul_smul,← mul_pow]
-  norm_num
+    differential τ nodes (refineGrid τ nodes m x)=0 :=
+  CarrierGrid.refine_closed (signedGrid τ nodes) m closed
 
 theorem prism_identity (m : ℕ) (x : Grid τ nodes) :
-    differential τ nodes (prismGrid τ nodes m x)+prismGrid τ nodes m (differential τ nodes x)=x-refineGrid τ nodes m x := by
-  funext s k
-  cases k with
-  | zero =>
-    change (h τ nodes s 0 0+((-1:ℤ)^s) • v τ nodes s 0 (((-1:ℤ)^s) • deform τ nodes m s 0 _))+0=_
-    rw [map_zero,zero_add,add_zero,map_smul,twice_sign,v_deform_zero] <;> rfl
-  | succ k =>
-    change (h τ nodes s (k+1) (((-1:ℤ)^(s+1)) • deform τ nodes m (s+1) k (x (s+1) k))+
-        ((-1:ℤ)^s) • v τ nodes s (k+1) (((-1:ℤ)^s) • deform τ nodes m s (k+1) (x s (k+1))))+
-      ((-1:ℤ)^s) • deform τ nodes m s k
-        (h τ nodes s k (x (s+1) k)+((-1:ℤ)^s) • v τ nodes s k (x s (k+1)))=_
-    rw [map_smul,map_smul,twice_sign,map_add,map_smul,smul_add,twice_sign,pow_succ,mul_neg_one,
-      neg_smul,h_deform]
-    change (-_+_)+(_+_)=x s (k+1)-refine τ nodes m s (k+1) (x s (k+1))
-    rw [← v_deform_succ τ nodes m s k (x s (k+1))]
-    abel
+    differential τ nodes (prismGrid τ nodes m x)+prismGrid τ nodes m (differential τ nodes x)=x-refineGrid τ nodes m x :=
+  CarrierGrid.prism_identity (signedGrid τ nodes) m x
 
 theorem prism_of_closed (m : ℕ) {x : Grid τ nodes} (closed : differential τ nodes x=0) :
-    differential τ nodes (prismGrid τ nodes m x)=x-refineGrid τ nodes m x := by
-  have hz : prismGrid τ nodes m 0=0 := by
-    funext s k
-    cases k <;> simp [prismGrid]
-  simpa only [closed,hz,add_zero] using prism_identity τ nodes m x
+    differential τ nodes (prismGrid τ nodes m x)=x-refineGrid τ nodes m x :=
+  CarrierGrid.prism_of_closed (signedGrid τ nodes) m closed
 
 def single (a b : ℕ) (y : Cell τ nodes a b) : Grid τ nodes :=
-  Function.update (fun _ => 0) a (Function.update (fun _ => 0) b y)
+  CarrierGrid.single (signedGrid τ nodes) a b y
 
-theorem single_self (a b : ℕ) (y : Cell τ nodes a b) : single τ nodes a b y a b=y := by
-  simp [single]
+theorem single_self (a b : ℕ) (y : Cell τ nodes a b) : single τ nodes a b y a b=y :=
+  CarrierGrid.single_self (signedGrid τ nodes) a b y
 
-theorem single_off {a b s k : ℕ} (y : Cell τ nodes a b) (off : s≠a ∨ k≠b) : single τ nodes a b y s k=0 := by
-  rcases off with hs|hk
-  · simp [single,Function.update_of_ne hs]
-  · by_cases eq : s=a
-    · subst s
-      simp [single,Function.update_of_ne hk]
-    · simp [single,Function.update_of_ne eq]
+theorem single_off {a b s k : ℕ} (y : Cell τ nodes a b) (off : s≠a ∨ k≠b) : single τ nodes a b y s k=0 :=
+  CarrierGrid.single_off (signedGrid τ nodes) y off
 
-theorem single_degree {a b n : ℕ} (y : Cell τ nodes a b) (sum : a+b=n) : degree τ nodes n (single τ nodes a b y) := by
-  intro s k off
-  apply single_off
-  omega
+theorem single_degree {a b n : ℕ} (y : Cell τ nodes a b) (sum : a+b=n) : degree τ nodes n (single τ nodes a b y) :=
+  CarrierGrid.single_degree (signedGrid τ nodes) y sum
 
 theorem single_boundary_top (s k : ℕ) (y : Cell τ nodes (s+1) k) :
-    differential τ nodes (single τ nodes (s+1) k y) s k=h τ nodes s k y := by
-  change h τ nodes s k (single τ nodes (s+1) k y (s+1) k)+
-    ((-1:ℤ)^s) • v τ nodes s k (single τ nodes (s+1) k y s (k+1))=_
-  rw [single_self,single_off _ _ _ (Or.inl (Nat.ne_of_lt (Nat.lt_succ_self s))),map_zero,smul_zero,add_zero]
+    differential τ nodes (single τ nodes (s+1) k y) s k=h τ nodes s k y :=
+  CarrierGrid.single_boundary_top (signedGrid τ nodes) s k y
 
 theorem single_boundary_above {a b k : ℕ} (y : Cell τ nodes a b) (s : ℕ) (above : b<k) :
-    differential τ nodes (single τ nodes a b y) s k=0 := by
-  change h τ nodes s k (single τ nodes a b y (s+1) k)+
-    ((-1:ℤ)^s) • v τ nodes s k (single τ nodes a b y s (k+1))=0
-  rw [single_off _ _ _ (Or.inr (Nat.ne_of_gt above)),single_off _ _ _ (Or.inr (by omega)),map_zero,map_zero,smul_zero,add_zero]
+    differential τ nodes (single τ nodes a b y) s k=0 :=
+  CarrierGrid.single_boundary_above (signedGrid τ nodes) y s above
 
-def Below (j : ℕ) (x : Grid τ nodes) : Prop := ∀ s k,j≤k → x s k=0
+def Below (j : ℕ) (x : Grid τ nodes) : Prop :=
+  CarrierGrid.Below (signedGrid τ nodes) j x
 
 variable (rows : ∀ s k (x : Cell τ nodes s k),RowCycle τ nodes s k x →
   ∃ N : ℕ,∀ m≥N,∃ y,h τ nodes s k y=refine τ nodes m s k x)
@@ -151,50 +114,10 @@ variable (rows : ∀ s k (x : Cell τ nodes s k),RowCycle τ nodes s k x →
 include rows in
 theorem fill_below_of_rows (n j : ℕ) (x : Grid τ nodes) (deg : degree τ nodes n x) (closed : differential τ nodes x=0)
     (band : Below τ nodes j x) : ∃ y : Grid τ nodes,degree τ nodes (n+1) y ∧ differential τ nodes y=x := by
-  induction j generalizing x with
-  | zero =>
-    refine ⟨0,fun _ _ _ => rfl,?_⟩
-    rw [map_zero]
-    exact funext fun s => funext fun k => (band s k (Nat.zero_le k)).symm
-  | succ j ih =>
-    by_cases le : j≤n
-    · let s := n-j
-      have eqn : s+j=n := by dsimp [s]; omega
-      have cyc : RowCycle τ nodes s j (x s j) := by
-        cases e : s with
-        | zero => trivial
-        | succ t =>
-          have eq := congrFun (congrFun closed t) j
-          change h τ nodes t j (x (t+1) j)+((-1:ℤ)^t) • v τ nodes t j (x t (j+1))=0 at eq
-          rw [band _ _ le_rfl,map_zero,smul_zero,add_zero] at eq
-          exact eq
-      obtain ⟨N,fills⟩ := rows s j (x s j) cyc
-      obtain ⟨u,hu⟩ := fills N le_rfl
-      let w := single τ nodes (s+1) j u
-      let x' := refineGrid τ nodes N x-differential τ nodes w
-      have dw : degree τ nodes (n+1) w := single_degree τ nodes u (by omega)
-      have dx' : degree τ nodes n x' := degree_sub τ nodes (refine_degree τ nodes N deg) (differential_degree τ nodes dw)
-      have cx' : differential τ nodes x'=0 := by
-        change differential τ nodes (_-differential τ nodes w)=0
-        rw [map_sub,refine_closed _ _ _ closed,differential_squared,sub_self]
-      have bx' : Below τ nodes j x' := by
-        intro t k hk
-        by_cases up : j<k
-        · change refine τ nodes N t k (x t k)-differential τ nodes w t k=0
-          rw [band _ _ (by omega),map_zero,single_boundary_above _ _ _ _ up,sub_self]
-        · have ek : k=j := by omega
-          subst k
-          by_cases et : t=s
-          · subst t
-            change refine τ nodes N s j (x s j)-differential τ nodes (single τ nodes (s+1) j u) s j=0
-            rw [single_boundary_top,hu,sub_self]
-          · exact dx' t j (by omega)
-      obtain ⟨y,hy,ey⟩ := ih x' dx' cx' bx'
-      refine ⟨prismGrid τ nodes N x+w+y,degree_add τ nodes (degree_add τ nodes (prism_degree τ nodes N deg) dw) hy,?_⟩
-      rw [map_add,map_add,prism_of_closed τ nodes N closed,ey]
-      change (x-refineGrid τ nodes N x+differential τ nodes w)+(refineGrid τ nodes N x-differential τ nodes w)=x
-      abel
-    · exact ih x deg closed (fun s k hk => deg s k (by omega))
+  apply CarrierGrid.fill_below_of_rows (signedGrid τ nodes) _ n j x deg closed band
+  intro a b q hq
+  apply rows a b q
+  cases a <;> exact hq
 
 include rows in
 theorem cycles_bound_of_rows (n : ℕ) (x : Grid τ nodes) (deg : degree τ nodes n x)

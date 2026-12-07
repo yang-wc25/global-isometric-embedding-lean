@@ -140,9 +140,9 @@ def sequenceMap : sequence τ U V ⟶ sequence υ U' V' where
 theorem connecting_natural (iU : Invariant τ U) (iU' : Invariant υ U') (k : ℕ) :
     homologyMap (sequenceMap τ υ f hf U V U' V' hU hV).τ₃ (k+1) ≫ connecting υ U' V' iU' k=
       connecting τ U V iU k ≫ homologyMap (sequenceMap τ υ f hf U V U' V' hU hV).τ₁ k :=
-  HomologicalComplex.HomologySequence.δ_naturality
+  (HomologicalComplex.HomologySequence.δ_naturality
     (sequenceMap τ υ f hf U V U' V' hU hV)
-    (sequence_shortExact τ U V iU) (sequence_shortExact υ U' V' iU') (k+1) k rfl
+    (sequence_shortExact τ U V iU) (sequence_shortExact υ U' V' iU') (k+1) k rfl).symm
 
 /-- A comparison on the intersection and the two actual support
 complexes gives the comparison on the covering small complex. -/
@@ -158,6 +158,14 @@ theorem cover_comparison (iU : Invariant τ U) (iU' : Invariant υ U') (k : ℕ)
     (sequenceMap τ υ f hf U V U' V' hU hV)
     (sequence_shortExact τ U V iU) (sequence_shortExact υ U' V' iU') k h₁ h₂ h₃ h₄
 
+private theorem transport_iso {C : Type*} [Category C] {A B T S : C}
+    (a : A ≅ T) (b : B ≅ S) (lifted : A ≅ B) (original : T ⟶ S)
+    (square : a.hom ≫ original=lifted.hom ≫ b.hom) : IsIso original := by
+  have one : original=a.inv ≫ (a.hom ≫ original) := (a.inv_hom_id_assoc original).symm
+  have two := congrArg (fun v : A ⟶ S => a.inv ≫ v) square
+  have comp : original=(a.symm ≪≫ (lifted ≪≫ b)).hom := one.trans two
+  exact comp.symm ▸ (inferInstance : IsIso (a.symm ≪≫ (lifted ≪≫ b)).hom)
+
 /-- The final comparison is the actual equivariant continuous map on
 the original signed singular complexes, not an unspecified isomorphism. -/
 theorem original_cover_comparison (iU : Invariant τ U) (iU' : Invariant υ U')
@@ -170,26 +178,21 @@ theorem original_cover_comparison (iU : Invariant τ U) (iU' : Invariant υ U')
     (h₄ : ∀ j,(ComplexShape.down ℕ).Rel k j →
       Mono (homologyMap (sequenceMap τ υ f hf U V U' V' hU hV).τ₂ j)) :
     IsIso (homologyMap (SignedChainComplex.mapComplex τ υ f hf) k) := by
-  let φ := sequenceMap τ υ f hf U V U' V' hU hV
-  let e := smallHomologyIso τ (TwoOpenExcision.pairCover U V)
-    (pair_open U V oU oV) (pair_cover U V cover) k
-  let e' := smallHomologyIso υ (TwoOpenExcision.pairCover U' V')
-    (pair_open U' V' oU' oV') (pair_cover U' V' cover') k
-  letI : IsIso (homologyMap φ.τ₃ k) :=
-    cover_comparison τ υ f hf U V U' V' hU hV iU iU' k h₁ h₂ h₃ h₄
-  have hn : homologyMap φ.τ₃ k ≫ e'.hom=
-      e.hom ≫ homologyMap (SignedChainComplex.mapComplex τ υ f hf) k := by
-    change homologyMap _ k ≫ homologyMap _ k=homologyMap _ k ≫ homologyMap _ k
-    rw [← homologyMap_comp,← homologyMap_comp]
-    exact congrArg (fun g => homologyMap g k)
-      (inclusion_natural τ υ f hf (TwoOpenExcision.pairCover U V)
-        (TwoOpenExcision.pairCover U' V') (pair_preserved f U V U' V' hU hV))
-  have he : homologyMap (SignedChainComplex.mapComplex τ υ f hf) k=
-      e.inv ≫ homologyMap φ.τ₃ k ≫ e'.hom := by
-    apply (cancel_epi e.hom).mp
-    simpa only [← Category.assoc,Iso.hom_inv_id,Category.id_comp] using hn.symm
-  rw [he]
-  infer_instance
+  let A := TwoOpenExcision.pairCover U V
+  let B := TwoOpenExcision.pairCover U' V'
+  let h := pair_preserved f U V U' V' hU hV
+  let g : smallComplex τ A ⟶ smallComplex υ B := coverComplexMap τ υ f hf A B h
+  let m := SignedChainComplex.mapComplex τ υ f hf
+  let a := SignedCoverHomology.inclusion τ A
+  let b := SignedCoverHomology.inclusion υ B
+  let e := smallHomologyIso τ A (pair_open U V oU oV) (pair_cover U V cover) k
+  let e' := smallHomologyIso υ B (pair_open U' V' oU' oV') (pair_cover U' V' cover') k
+  haveI : IsIso (homologyMap g k) := cover_comparison τ υ f hf U V U' V' hU hV iU iU' k h₁ h₂ h₃ h₄
+  have comm : g ≫ b=a ≫ m := inclusion_natural τ υ f hf A B h
+  have mid := congrArg (fun q : smallComplex τ A ⟶ SignedChainComplex.complex υ => homologyMap q k) comm
+  have sq : homologyMap g k ≫ homologyMap b k=homologyMap a k ≫ homologyMap m k :=
+    (homologyMap_comp g b k).symm.trans (mid.trans (homologyMap_comp a m k))
+  exact transport_iso e e' (asIso (homologyMap g k)) (homologyMap m k) sq.symm
 
 end TwoSets
 

@@ -326,11 +326,15 @@ theorem fullEnergyRoom_vertex_read (σ : Simplex (X₀ i) 0) :
     map_zsmul,AddEquiv.apply_symm_apply,zsmul_eq_mul,mul_one]
   exact fullRoomSheet_at D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames H S i w
 
-theorem fullRoom_off (k : ℕ) (high : cDim<k) :
+theorem fullRoom_off_degree (k : ℕ) (neq : k≠cDim) :
     IsZero (Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
-  IsZero.of_iso (original_off (H j₀).germ.read.ker cDim (by omega) (H j₀).dim k high.ne')
+  IsZero.of_iso (original_off (H j₀).germ.read.ker cDim (by omega) (H j₀).dim k neq)
     ((integral k).mapIso actualIso.symm ≪≫ fullIso H₀' U₀ (H j₀).good i.radii.s i.radii.r i.radii.hs
       i.radii.hr i.radii.box k)
+
+theorem fullRoom_off (k : ℕ) (high : cDim<k) :
+    IsZero (Group (NestedNormalFlags.region deckFull trueGood (carrier i)) k) :=
+  fullRoom_off_degree D raw z m ρ sf θ d ds δ C code ε x s c b R hR hf hs metric hn inj η frames H i k high.ne'
 
 local notation "off" => fullRoom_off D raw z m ρ sf θ d ds δ C code ε x s c b R
   hR hf hs metric hn inj η frames H

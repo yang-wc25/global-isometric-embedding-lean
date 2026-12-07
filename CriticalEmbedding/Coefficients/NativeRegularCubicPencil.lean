@@ -219,7 +219,7 @@ theorem original_regular_normalized_sheet (square : finrank ℝ C.ker=finrank �
   · intro v hv
     exact (original_schur_normal_onto_iff W C square P (shift v)).mp (good hv)
 
-private theorem normalized_sheet_immersion {V T : Type*}
+theorem normalized_sheet_immersion {V T : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup T] [NormedSpace ℝ T]
     {U : Set T} (openU : IsOpen U) (H : Submodule ℝ V) (u : V)
     (ψ : T → H) (read : H →L[ℝ] T) (an : AnalyticOnNhd ℝ ψ U)

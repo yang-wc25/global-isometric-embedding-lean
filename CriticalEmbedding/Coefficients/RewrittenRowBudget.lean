@@ -261,8 +261,13 @@ private theorem padded_registered_graph (Δ : ℕ) (diag : L → Fin v)
   let full : Fin s ≃ J := (Fintype.equivFin J).symm
   let red := name.trans (fullEquiv (inc := inc) o)
   let u (w : Fin q → ℝ) := ambientCoefficient (nameInclusion o red full) w
-  exact pull_graph_with_lines diag Δ _ _ _ _ u (padded_submatrix_identity layout enabled c o red full e)
-    (fun w hw => compensated_count o name full w hA hw) (graph full)
+  let M := rewrittenRegisteredMatrix layout enabled c name o e
+  let N := fullRegisteredMatrix layout enabled c full e
+  let p (w : Fin q → ℝ) := unrelatedCount (ordinarySlots name) w≤3*n
+  let t (w : Fin s → ℝ) := (activeOrdinary full w).card≤39*n
+  have same (w : Fin q → ℝ) : M w=N (u w) :=
+    padded_submatrix_identity layout enabled c o red full e w
+  exact pull_graph_with_lines diag Δ M N p t u same (fun w hw => compensated_count o name full w hA hw) (graph full)
 
 /-- The graph used in the actual registered sparse-jet test. The
 short branch bounds the number of original unrelated positions.

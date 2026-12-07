@@ -1,0 +1,280 @@
+import CriticalEmbedding.Coefficients.SignedNormalTotals
+import CriticalEmbedding.Coefficients.RelativeCarrierResolution
+
+/-!
+# Lifting the same normal operators to the actual target resolution
+
+A cut of an original flag evaluates its initial part and retains its
+remaining part as target carrier labels. The coefficient is the actual
+total-complex sign. The last cut is precisely the original ambient
+evaluation after augmentation, and the first cut is the original local
+normal operator. No homological invertibility is assumed in this construction.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace CriticalEmbedding.Coefficients.NestedThomTargetLifts
+
+open CategoryTheory CategoryTheory.Limits HomologicalComplex Set Function
+open NestedNormalFlags NestedCarrierResolution NestedFlagHomotopies
+open SingularSubdivision.Realization SignedSingular SignedSubspaceChains SingularChainComparison
+open scoped Classical BigOperators
+
+variable {I : Type} [Preorder I] {a b r k m : ℕ}
+
+def front (a b : ℕ) (v : Flag I (a+b)) : Flag I a where
+  toFun i := v ⟨i.val,by omega⟩
+  monotone' _ _ h := v.monotone (show _≤_ from h)
+
+def tailFlag (a b : ℕ) (v : Flag I (a+b)) : Flag I b where
+  toFun j := v ⟨a+j.val,by omega⟩
+  monotone' _ _ h := v.monotone (show _≤_ by exact Nat.add_le_add_left h a)
+
+theorem front_first (v : Flag I (a+b)) : front a b v 0=v 0 := rfl
+
+theorem cut_point (v : Flag I (a+b)) : front a b v (Fin.last a)=tailFlag a b v 0 := rfl
+
+theorem tail_last (v : Flag I (a+b)) : tailFlag a b v (Fin.last b)=v (Fin.last (a+b)) := rfl
+
+theorem front_all (v : Flag I (a+0)) : front a 0 v=v := by
+  apply OrderHom.ext
+  intro i
+  rfl
+
+variable {X M : TopCat.{0}} (τ : X ⟶ X) (G : Set M) (N : I →o Carrier τ M)
+
+def rooms : I →o Set M where
+  toFun i := (N i).val.2
+  monotone' _ _ h := (N.monotone h).2
+
+local notation "R" => rooms τ N
+local notation "P" => TopPair.ofSubset G
+local notation "TG" r k => RelativeCarrierResolution.Group G R r k
+
+/-- Each cut uses the first actual lifted simplex and the actual last
+rectangle of its initial flag. Its output keeps the remaining flag. -/
+def splitAt (A : Array τ G N a k m) (v : Flag I (a+b)) :
+    SingularChain (SheetAt τ N v) k →ₗ[ℤ] TG b m :=
+  (RelativeCarrierResolution.relativeInsert G R (tailFlag a b v) m).comp
+    ((A (front a b v)).hom.comp (projection (sideDeck τ N v) k))
+
+def splitRaw (A : Array τ G N a k m) : Raw τ N (a+b) k →ₗ[ℤ] TG b m :=
+  Finsupp.linearCombination ℤ fun s => splitAt τ G N A s.labels (atom (liftAtom τ N s))
+
+theorem splitRaw_attach (A : Array τ G N a k m) (v : Flag I (a+b))
+    (z : SingularChain (SheetAt τ N v) k) :
+    splitRaw τ G N A (attach τ N v k z)=splitAt τ G N A v z := by
+  refine on_atoms ((splitRaw τ G N A).comp (attach τ N v k)) (splitAt τ G N A v) ?_ z
+  intro σ
+  rw [LinearMap.comp_apply,attach_atom]
+  simp only [splitRaw,gen,Finsupp.linearCombination_single,one_smul,lift_label]
+
+theorem splitRaw_flip (A : Array τ G N a k m) (z : Raw τ N (a+b) k) :
+    splitRaw τ G N A (NestedCarrierResolution.flip τ N (a+b) k z)= -splitRaw τ G N A z := by
+  have eq : (splitRaw τ G N A).comp (NestedCarrierResolution.flip τ N (a+b) k)= -splitRaw τ G N A := by
+    apply equal_on_labels
+    intro v q
+    simp only [LinearMap.comp_apply,attach_flip,splitRaw_attach,LinearMap.neg_apply]
+    change RelativeCarrierResolution.relativeInsert G R (tailFlag a b v) m
+        (A (front a b v) (projection (sideDeck τ N v) k (push (sideDeck τ N v) k q)))= -_
+    rw [deck_changes_sign,map_neg,map_neg]
+  exact DFunLike.congr_fun eq z
+
+def splitSigned (A : Array τ G N a k m) : Signed τ N (a+b) k →ₗ[ℤ] TG b m :=
+  (SignedCoinvariant.relation (NestedCarrierResolution.flip τ N (a+b) k)).liftQ
+    (splitRaw τ G N A) (by
+      rintro _ ⟨z,rfl⟩
+      change splitRaw τ G N A (NestedCarrierResolution.flip τ N (a+b) k z+z)=0
+      rw [map_add,splitRaw_flip,neg_add_cancel])
+
+theorem splitSigned_project (A : Array τ G N a k m) (z : Raw τ N (a+b) k) :
+    splitSigned τ G N A (project τ N (a+b) k z)=splitRaw τ G N A z := rfl
+
+theorem splitSigned_flag (A : Array τ G N a k m) (v : Flag I (a+b))
+    (z : SingularChain (SheetAt τ N v) k) :
+    splitSigned τ G N A (project τ N (a+b) k (attach τ N v k z))=splitAt τ G N A v z :=
+  splitRaw_attach τ G N A v z
+
+abbrev Grid := (r k : ℕ) → TG r k
+
+def put (r k : ℕ) : TG r k →ₗ[ℤ] Grid τ G N :=
+  (LinearMap.single ℤ (fun i => (j : ℕ) → TG i j) r).comp
+    (LinearMap.single ℤ (fun j => TG r j) k)
+
+theorem put_same (r k : ℕ) (z : TG r k) : put τ G N r k z r k=z := by simp [put]
+
+theorem put_row_ne (r k i j : ℕ) (ne : i≠r) (z : TG r k) : put τ G N r k z i j=0 := by
+  simp [put,ne]
+
+theorem put_degree_ne (r k j : ℕ) (ne : j≠k) (z : TG r k) : put τ G N r k z r j=0 := by
+  simp [put,ne]
+
+theorem put_support (r k i j : ℕ) (ne : i+j≠r+k) (z : TG r k) : put τ G N r k z i j=0 := by
+  by_cases row : i=r
+  · subst i
+    exact put_degree_ne τ G N r k j (by omega) z
+  · exact put_row_ne τ G N r k i j row z
+
+def splitGraded (A : Array τ G N a k m) : Signed τ N (a+b) k →ₗ[ℤ] Grid τ G N :=
+  (put τ G N b m).comp (splitSigned τ G N A)
+
+theorem splitGraded_support (A : Array τ G N a k m) (q : Signed τ N (a+b) k)
+    (i j : ℕ) (ne : i+j≠b+m) : splitGraded τ G N A q i j=0 :=
+  put_support τ G N b m i j ne _
+
+theorem splitGraded_degree_ne (A : Array τ G N a k m) (q : Signed τ N (a+b) k)
+    (i j : ℕ) (ne : j≠m) : splitGraded τ G N A q i j=0 := by
+  by_cases row : i=b
+  · subst i
+    exact put_degree_ne τ G N b m j ne _
+  · exact put_row_ne τ G N b m i j row _
+
+def fullIso : relative P ≅ RelativeSmallChains.fullComplex G :=
+  relativeIso P ≪≫ RelativeSmallChains.nativeIso G
+
+theorem fullIso_inv_hom (j : ℕ) (z : RelativeSmallChains.FullGroup G j) :
+    (fullIso G).hom.f j ((fullIso G).inv.f j z)=z := by
+  have e := congrArg (fun f : RelativeSmallChains.fullComplex G ⟶ RelativeSmallChains.fullComplex G => f.f j)
+    (fullIso G).inv_hom_id
+  exact congrArg (fun f : (RelativeSmallChains.fullComplex G).X j ⟶
+    (RelativeSmallChains.fullComplex G).X j => f z) e
+
+def forgetGrid : Grid τ G N →ₗ[ℤ] NestedThomEvaluation.Graded P :=
+  LinearMap.pi fun j => (((fullIso G).inv.f j).hom.comp (RelativeCarrierResolution.forget G R j)).comp
+    ((LinearMap.proj j).comp (LinearMap.proj 0))
+
+theorem forgetGrid_put_zero (j : ℕ) (z : TG 0 j) :
+    forgetGrid τ G N (put τ G N 0 j z)=
+      NestedThomEvaluation.put P j ((fullIso G).inv.f j (RelativeCarrierResolution.forget G R j z)) := by
+  funext k
+  by_cases eq : k=j
+  · subst k
+    simp [forgetGrid,put,NestedThomEvaluation.put]
+  · simp [forgetGrid,put,NestedThomEvaluation.put,eq]
+
+theorem forgetGrid_put_succ (i j : ℕ) (z : TG (i+1) j) :
+    forgetGrid τ G N (put τ G N (i+1) j z)=0 := by
+  funext k
+  simp [forgetGrid,put]
+
+theorem forget_splitSigned (A : Array τ G N a k m) (q : Signed τ N (a+0) k) :
+    RelativeCarrierResolution.forget G R m (splitSigned τ G N (b := 0) A q)=
+      (fullIso G).hom.f m (NestedThomEvaluation.evaluate τ G N A q) := by
+  have eq : (RelativeCarrierResolution.forget G R m).comp (splitRaw τ G N (b := 0) A)=
+      ((fullIso G).hom.f m).hom.comp (NestedThomEvaluation.raw τ G N A) := by
+    apply equal_on_labels
+    intro v z
+    simp only [LinearMap.comp_apply,splitRaw_attach,NestedThomEvaluation.raw_attach]
+    change RelativeCarrierResolution.forget G R m
+      (RelativeCarrierResolution.relativeInsert G R (tailFlag a 0 v) m
+        (A (front a 0 v) (projection (sideDeck τ N v) k z)))=_
+    rw [front_all,RelativeCarrierResolution.forget_relativeInsert]
+    rfl
+  obtain ⟨z,rfl⟩ := SignedCoinvariant.project_surjective _ q
+  exact DFunLike.congr_fun eq z
+
+theorem forget_splitGraded_zero (A : Array τ G N a k m) (q : Signed τ N (a+0) k) :
+    forgetGrid τ G N (splitGraded τ G N (b := 0) A q)=NestedThomEvaluation.graded τ G N A q := by
+  rw [show splitGraded τ G N (b := 0) A q=put τ G N 0 m (splitSigned τ G N A q) from rfl,
+    forgetGrid_put_zero,forget_splitSigned]
+  apply congrArg (NestedThomEvaluation.put P m)
+  have e := congrArg (fun f : relative P ⟶ relative P => f.f m) (fullIso G).hom_inv_id
+  exact congrArg (fun f : (relative P).X m ⟶ (relative P).X m =>
+    f (NestedThomEvaluation.evaluate τ G N A q)) e
+
+theorem forget_splitGraded_succ (A : Array τ G N a k m) (q : Signed τ N (a+(b+1)) k) :
+    forgetGrid τ G N (splitGraded τ G N (b := b+1) A q)=0 :=
+  forgetGrid_put_succ τ G N b m _
+
+def castSource {r s : ℕ} (h : r=s) (k : ℕ) : Signed τ N r k →ₗ[ℤ] Signed τ N s k := by
+  subst s
+  exact LinearMap.id
+
+theorem castSource_refl (r k : ℕ) (q : Signed τ N r k) : castSource τ N rfl k q=q := rfl
+
+variable {c : ℕ} (A : System τ G N c)
+
+def liftAt (r k : ℕ) : Signed τ N r k →ₗ[ℤ] Grid τ G N :=
+  ∑ i : Fin (r+1), ((-1:ℤ)^(i.val*(r-i.val))) •
+    ((splitGraded τ G N (b := r-i.val) (A.value i.val k (c+i.val+k) rfl)).comp
+      (castSource τ N (show r=i.val+(r-i.val) by omega) k))
+
+theorem liftAt_support (r k : ℕ) (q : Signed τ N r k) (i j : ℕ)
+    (ne : i+j≠c+r+k) : liftAt τ G N A r k q i j=0 := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
+  apply Finset.sum_eq_zero
+  intro p _
+  rw [splitGraded_support τ G N _ _ i j (by omega),smul_zero]
+
+theorem liftAt_below (r k : ℕ) (q : Signed τ N r k) (i j : ℕ) (low : j<c) :
+    liftAt τ G N A r k q i j=0 := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,Finset.sum_apply,Pi.smul_apply]
+  apply Finset.sum_eq_zero
+  intro p _
+  rw [splitGraded_degree_ne τ G N _ _ i j (by omega),smul_zero]
+
+theorem forget_liftAt (r k : ℕ) (q : Signed τ N r k) :
+    forgetGrid τ G N (liftAt τ G N A r k q)=
+      SignedNormalTotals.terms τ G N A r k q := by
+  simp only [liftAt,LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,map_sum,map_smul]
+  rw [Finset.sum_eq_single (Fin.last r)]
+  · simpa only [Fin.val_last,Nat.sub_self,Nat.mul_zero,pow_zero,one_smul,castSource_refl] using
+      forget_splitGraded_zero τ G N (A.value r k (c+r+k) rfl) q
+  · intro p _ ne
+    have lt : p.val<r := by
+      have neq : p.val≠r := fun e => ne (Fin.ext e)
+      omega
+    obtain ⟨b,hb⟩ := Nat.exists_eq_succ_of_ne_zero (show r-p.val≠0 by omega)
+    simp only [hb,forget_splitGraded_succ,smul_zero]
+  · simp
+
+def liftTotal (n : ℕ) : diagonal τ N n →ₗ[ℤ] Grid τ G N :=
+  ∑ p∈Finset.Nat.antidiagonal n,(liftAt τ G N A p.1 p.2).comp
+    (((LinearMap.proj p.2).comp (LinearMap.proj p.1)).comp (diagonal τ N n).subtype)
+
+theorem liftTotal_support (n : ℕ) (z : diagonal τ N n) (i j : ℕ) (ne : i+j≠c+n) :
+    liftTotal τ G N A n z i j=0 := by
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+  apply Finset.sum_eq_zero
+  intro p hp
+  have sum := Finset.Nat.mem_antidiagonal.mp hp
+  exact liftAt_support τ G N A p.1 p.2 (z.val p.1 p.2) i j (by omega)
+
+theorem liftTotal_below (n : ℕ) (z : diagonal τ N n) (i j : ℕ) (low : j<c) :
+    liftTotal τ G N A n z i j=0 := by
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,Finset.sum_apply]
+  apply Finset.sum_eq_zero
+  intro p _
+  exact liftAt_below τ G N A p.1 p.2 (z.val p.1 p.2) i j low
+
+/-- This is a graded map into the original target resolution in degree
+c+n. Its chain identity is proved after the cut-face cancellation. -/
+def targetValue (n : ℕ) : diagonal τ N n →ₗ[ℤ] RelativeCarrierResolution.diagonal G R (c+n) :=
+  (liftTotal τ G N A n).codRestrict _ (liftTotal_support τ G N A n)
+
+theorem forget_liftTotal (n : ℕ) (z : diagonal τ N n) :
+    forgetGrid τ G N (liftTotal τ G N A n z)=
+      SignedNormalTotals.diagonalSum τ G N (SignedNormalTotals.terms τ G N A) n z := by
+  simp only [liftTotal,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply,
+    Submodule.subtype_apply,map_sum,forget_liftAt,SignedNormalTotals.diagonalSum]
+
+/-- Augmentation recovers precisely the previous evaluation, including
+its original relative quotient identification. -/
+theorem targetValue_augmentation (n : ℕ) (z : diagonal τ N n) :
+    RelativeCarrierResolution.augmentAt G R (c+n) (targetValue τ G N A n z)=
+      (fullIso G).hom.f (c+n) (SignedNormalTotals.component τ G N A n z) := by
+  have h := congrArg (fun v : NestedThomEvaluation.Graded P => (fullIso G).hom.f (c+n) (v (c+n)))
+    (forget_liftTotal τ G N A n z)
+  change (fullIso G).hom.f (c+n) ((fullIso G).inv.f (c+n)
+    (RelativeCarrierResolution.forget G R (c+n) (liftTotal τ G N A n z 0 (c+n))))=_ at h
+  rw [fullIso_inv_hom] at h
+  exact h
+
+#print axioms splitSigned
+#print axioms liftTotal_below
+#print axioms targetValue_augmentation
+
+end CriticalEmbedding.Coefficients.NestedThomTargetLifts
