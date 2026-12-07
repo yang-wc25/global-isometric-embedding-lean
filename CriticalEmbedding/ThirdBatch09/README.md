@@ -1807,3 +1807,127 @@ guard/support padding and early uniform pricing remain separate actual
 producer obligations. The additional import may expose further existing
 upstream build failures; it does not certify any import closure. The
 main theorem and whole build remain OPEN.
+
+## Canonical native Gram and original-column positivity
+
+The two exact heads frozen at ca8e0d045ff988a361f2193b6f05383b718cd581
+now have proof bodies in the same MaterialTargetJets.lean. There are
+nineteen public exports and 1136 lines. The earlier 1017-line body
+is unchanged. The only further direct project import is
+CriticalEmbedding.Endpoint.SpatialPrimaryPolarization; no option or
+budget was added. Source contains no placeholder or custom axiom.
+This is source implementation, not a native build or axiom acceptance.
+
+The local frameZero argument uses nativeSlotMap_injective, the actual
+shape identity, the original frame adjoint and onto. A zero frame output
+makes its row covector zero on every original native basis slot; onto
+then tests it on the same coefficient itself. The two resulting zero
+metricRowCoefficient covectors make the actual second opened-right matrix
+zero. The Gram would be zero, contrary to its positive diagonal. The
+argument retains all original coefficients and never divides by sigma.
+
+For the original integral, continuous evaluation at tau preserves
+integrability. complexColumnMark_value gives the actual physical mass
+times one half times the original energy times the same stress reading.
+An integral equal to zero would force this nonnegative integrand to
+vanish almost everywhere. The original measure is nonzero, so its
+a.e. filter is nontrivial and this contradicts strict positivity.
+
+### Exact original fiberMenu consumer
+
+The following is an uncompiled caller fragment for the existing C
+construction point, with the original fiberMenu parameter names. It
+assumes hKmu (written hKμ in Lean) proves 0 < mu K; hweight proves that
+the original NNReal weight is positive almost everywhere for
+compactMaterialHaar K mu; hJ proves 0 < J. After defining P, j and pt,
+hscalar and hsigned are the almost-everywhere positive original scalar
+and original stress reading under P.law j. These hypotheses belong only
+to a selected active column. The general original constructor still
+allows a zero law. If nonzero of P.law j is already known, omit the
+intermediate beta argument. The weaker exact criterion is that the
+original measurable density is not almost everywhere zero.
+
+~~~lean
+  let P := G.fiberMenu (μ := μ) K compact x hx b a maps weight cw scalar cs coord frame J
+  let j : Fin P.count := ⟨0, one_pos⟩
+  have info := G.fiberMenu_column (μ := μ) K compact x hx b a maps weight cw scalar cs coord frame J
+  let β := compactMaterialHaar K μ
+  have hβ : β ≠ 0 := by
+    intro zero
+    have push := (compactMaterialHaar_spec K μ compact).2
+    change β.map ((↑) : K → Z) = μ.restrict K at push
+    rw [zero, Measure.map_zero] at push
+    exact hKμ.ne' (Measure.restrict_eq_zero.mp push.symm)
+  have nonzero : P.law j ≠ 0 := by
+    rw [info.1]
+    intro zero
+    have meas : AEMeasurable (fun θ : K ↦ (weight θ : ℝ≥0∞)) β :=
+      (measurable_coe_nnreal_ennreal.comp cw.measurable).aemeasurable
+    have he := (withDensity_eq_zero_iff meas).mp zero
+    letI : (ae β).NeBot := ae_neBot.2 hβ
+    obtain ⟨θ, hpos, hzero⟩ := (hweight.and he).exists
+    exact (ENNReal.coe_ne_zero.mpr hpos.ne') hzero
+  let pt : K → X × Z := fun θ ↦ (x, b + a • θ.val)
+  let Q := fun θ : K ↦ markHessianForm (G.hessian (pt θ)) coord Complex.imCLM
+  let m : K → ℝ := fun θ ↦ J * nativeGaussianMass (Q θ) * scalar θ
+  have inside (θ : K) : pt θ ∈ G.guard := maps θ.property
+  have same : P.mark j = fun θ ↦ D.complexColumnMark x (ξ (pt θ))
+      (G.right (pt θ) 0) (G.right (pt θ) 1) (m θ) :=
+    funext info.2.1
+  have paid := P.integrable j
+  rw [same] at paid
+  have positive : 0 < P.column j τ := by
+    change 0 < (D.primaryColumn x (P.law j) (P.mark j)) τ
+    rw [same]
+    apply D.primaryColumn_pos_of_native_gram x hx basis (dC x) (P.law j) nonzero
+      (fun θ ↦ ξ (pt θ)) (fun θ ↦ G.right (pt θ)) (fun θ ↦ G.left (pt θ)) m τ
+    · exact ae_of_all _ fun θ ↦ (G.physical (pt θ) (inside θ)).2.2.2.2.2.2.1
+    · exact hscalar.mono fun θ hθ ↦ mul_pos (mul_pos hJ
+        (nativeGaussianMass_pos (Q θ) (G.damping_definite coord (inside θ)))) hθ
+    · exact hsigned
+    · exact paid
+~~~
+
+The original scalar and law weight occur in their distinct original
+places, and the Jacobian and Gaussian mass each occur exactly once.
+The caller uses the full original mark identity, not merely its values
+on diagonal slots. G.guard supplies Gram and damping; a signed stress
+reading on every paid angle still comes from the actual signed window.
+Positivity at one original section point extends to a sufficiently
+small original affine angle body by continuity and the existing
+exists_native_affine_body_scale. A previously chosen radius must
+actually satisfy that bound; shrinking a later unrelated object is not
+a proof for the previously fixed source.
+
+### Actual full-direction and finite-menu reuse boundary
+
+The existing A RegisteredSignedGroupPair already quantifies over every
+nonzero stress in the same full installed-row kernel. Its registered
+pair-to-cubic producer and normalizedStressGraph_surjective supply the
+original signed candidates in a fixed reference-kernel model. A single
+reference unit sphere with constant positive sign suffices, because
+negative unit directions lie on that same sphere. With the full row,
+the existing critical kernel dimension is n, so the compact material
+parameter X times that sphere sits in ambient dimension 2*n. The
+existing allGroups strict inequality already pays this count; no new
+dimension threshold is asserted. The actual Schur pivot collar must be
+fixed uniformly before the one native election, including its final q.
+
+At a fixed center, reuse exists_finite_centered_moment_menu on the
+original candidate index, retaining every candidate's cell, compact
+angle body, law, mark and slot. Its returned node : Fin N -> Theta is
+then fixed for all test directions. The dimension-zero case retains the
+constructor's original Nonempty filler. Apply originalAngularProduct_columns
+to those very same selected finite factor laws and marks, preserving
+complete covector columns. Reuse nativeComplexMenu and the existing
+same-menu signed criterion; no independent repeated election or new
+parallel source record is required. Each actual activity patch still
+needs its own full signed menu.
+
+The only actual MTJ run remains the earlier six-export FAIL 7488626906,
+before this module or its queries. Known four B and two A repairs still
+need their respective owners; the added import may expose further
+existing failures. The nineteen-head batch will be sent through the
+same Issue 2 service after those real source blockers change. Original
+22 accepted nodes are frozen. Theorem 1 and whole-repository build remain
+OPEN and work continues on the original material and endpoint chain.

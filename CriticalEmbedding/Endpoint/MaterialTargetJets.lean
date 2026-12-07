@@ -1,4 +1,5 @@
 import CriticalEmbedding.Endpoint.SpatialMaterialRows
+import CriticalEmbedding.Endpoint.SpatialPrimaryPolarization
 import CriticalEmbedding.Convergence.PhysicalIntegerFeedback
 import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
@@ -1012,5 +1013,123 @@ theorem PhysicalMeanMenu.signed_iff_kernel_column
     rw [← hy, read]
     exact hi
 
+
+/-- The positive Gram of the actual full native jet excludes zero physical
+energy in the original normal frame. -/
+open scoped ComplexOrder MatrixOrder in
+theorem NormalMeanChart.groundEnergy_pos_of_native_gram
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) {z : E n} (hz : z ∈ D.domain)
+    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)
+    (ξ : StrongDual ℝ (E n)) (right : Fin 2 → StrongDual ℝ (E n)) (left : Fin 2 → S)
+    (gram :
+      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair
+        D.stress (D.metric z) basis (D.row z) dC ξ right left
+      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef) :
+    0 < D.groundEnergy z ξ (right 0) (right 1) := by
+  classical
+  have frameZero (a : E k) (ha : D.frame z a = 0) : a = 0 := by
+    have rowZero : (InnerProductSpace.toDual ℝ (E k) a).comp (D.row z) = 0 := by
+      apply D.nativeSlotMap_injective
+      funext i
+      let v := nativeSlotBasis n i.1
+      let w := nativeSlotBasis n i.2
+      change inner ℝ a (D.row z (D.stress.symm (symmetricSquareProduct (E n) v w))) = 0
+      rw [D.shape z hz v w, real_inner_smul_right, (D.frame z).adjoint_inner_right,
+        ha, inner_zero_left, mul_zero]
+    obtain ⟨q, hq⟩ := D.onto z hz a
+    have h := congrArg (fun c : StrongDual ℝ S ↦ c q) rowZero
+    change inner ℝ a (D.row z q) = 0 at h
+    rw [hq] at h
+    exact (inner_self_eq_zero (𝕜 := ℝ)).mp h
+  by_contra! henergy
+  change ‖D.groundVector z ξ (right 0)‖ ^ 2 + ‖D.groundVector z ξ (right 1)‖ ^ 2 ≤ 0 at henergy
+  have small (i : Fin 2) : ‖D.groundVector z ξ (right i)‖ ^ 2 ≤ 0 := by
+    fin_cases i
+    · exact (le_add_of_nonneg_right (sq_nonneg _)).trans henergy
+    · exact (le_add_of_nonneg_left (sq_nonneg _)).trans henergy
+  have groundZero (i : Fin 2) : D.groundVector z ξ (right i) = 0 := by
+    by_contra nz
+    exact (not_lt_of_ge (small i)) (pow_pos (norm_pos_iff.mpr nz) 2)
+  let coeff (i : Fin 2) : StrongDual ℝ (E k) :=
+    metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress ξ (right i))
+  have coeffZero (i : Fin 2) : coeff i = 0 := by
+    have hground := groundZero i
+    change D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm (coeff i)) = 0 at hground
+    apply (InnerProductSpace.toDual ℝ (E k)).symm.injective
+    rw [map_zero]
+    exact frameZero _ hground
+  let tab (i : Fin 2) : Matrix (Fin n) (Fin 2) ℝ :=
+    (CriticalEmbedding.SignedPencils.P04.fullShapeJetTable D.stress (D.metric z)
+      basis (D.row z, dC) ξ (right i) left).2
+  have tabZero (i : Fin 2) : tab i = 0 := by
+    funext a b
+    change coeff i (dC (basis a) (left b)) = 0
+    exact congrArg (fun c : StrongDual ℝ (E k) ↦ c (dC (basis a) (left b))) (coeffZero i)
+  let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair D.stress (D.metric z)
+    basis (D.row z) dC ξ right left
+  have secondZero : T.2 = 0 := by
+    change CriticalEmbedding.NewBatch06.columnsOfRealImag
+      (Fintype.linearCombination ℝ tab (Pi.single 0 1))
+      (Fintype.linearCombination ℝ tab (Pi.single 1 1)) = 0
+    simp only [Fintype.linearCombination_apply_single, one_smul, tabZero] <;> rfl
+  have positive : (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef := gram
+  have emptyGram : CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2 = 0 := by
+    rw [secondZero]
+    simp [CriticalEmbedding.NewBatch06.phaseRowGram]
+  rw [emptyGram] at positive
+  exact (lt_irrefl (0 : ℂ)) (positive.diag_pos (i := (0 : Fin 2)))
+
+/-- Strict sign of the whole original angular column, with its original
+measure and every physical mass factor retained. -/
+open scoped ComplexOrder MatrixOrder in
+theorem NormalMeanChart.primaryColumn_pos_of_native_gram
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (z : E n) (hz : z ∈ D.domain)
+    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)
+    (ν : Measure Ω) (hν : ν ≠ 0) (ξ : Ω → StrongDual ℝ (E n))
+    (right : Ω → Fin 2 → StrongDual ℝ (E n)) (left : Ω → Fin 2 → S)
+    (mass : Ω → ℝ) (τ : S)
+    (gram : ∀ᵐ θ ∂ν,
+      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair
+        D.stress (D.metric z) basis (D.row z) dC (ξ θ) (right θ) (left θ)
+      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef)
+    (mass_pos : ∀ᵐ θ ∂ν, 0 < mass θ)
+    (mixed_pos : ∀ᵐ θ ∂ν, 0 < mixedStressCovector D.stress (ξ θ) (ξ θ) τ)
+    (integrable : Integrable (fun θ ↦ D.primaryIntegrand z
+      (D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) ν) :
+    0 < (D.primaryColumn z ν (fun θ ↦
+      D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) τ := by
+  let f : Ω → StrongDual ℝ S := fun θ ↦ D.primaryIntegrand z
+    (D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))
+  have hf : Integrable f ν := integrable
+  have hfτ : Integrable (fun θ ↦ f θ τ) ν :=
+    (ContinuousLinearMap.apply ℝ ℝ τ).integrable_comp hf
+  have positive : ∀ᵐ θ ∂ν, 0 < f θ τ := by
+    filter_upwards [gram, mass_pos, mixed_pos] with θ hg hm hs
+    have he := D.groundEnergy_pos_of_native_gram hz basis dC (ξ θ) (right θ) (left θ) hg
+    change 0 < (D.primaryIntegrand z
+      (D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) τ
+    rw [D.complexColumnMark_value]
+    change 0 < (mass θ * (1 / 2 : ℝ) * D.groundEnergy z (ξ θ) (right θ 0) (right θ 1)) *
+      (mixedStressCovector D.stress (ξ θ) (ξ θ) τ)
+    exact mul_pos (mul_pos (mul_pos hm (by norm_num)) he) hs
+  change 0 < (∫ θ, f θ ∂ν) τ
+  rw [ContinuousLinearMap.integral_apply hf τ]
+  have nonneg : 0 ≤ᵐ[ν] (fun θ ↦ f θ τ) := positive.mono fun _ h ↦ h.le
+  apply lt_of_le_of_ne (integral_nonneg_of_ae nonneg)
+  intro h
+  have hzτ := (integral_eq_zero_iff_of_nonneg_ae nonneg hfτ).mp h.symm
+  letI : (ae ν).NeBot := ae_neBot.2 hν
+  obtain ⟨θ, hp, heq⟩ := (positive.and hzτ).exists
+  exact hp.ne' heq
 
 end CriticalEmbedding.Endpoint

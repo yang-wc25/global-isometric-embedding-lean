@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements seventeen canonical exports, now including exact original angular-product laws/full columns and the same-menu intrinsic kernel sign criterion. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; the expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. Two complementary native-Gram/actual-column positivity interfaces are now frozen for the same delegated MTJ1 node; no additional acceptance is claimed.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements nineteen canonical exports, including exact original angular-product laws/full columns, the same-menu intrinsic kernel sign criterion, actual native Gram-to-ground-energy positivity and strict positivity of the same full original angular column. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2884,7 +2884,9 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
         "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
         "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
-        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column"
+        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2897,7 +2899,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "seventeen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "nineteen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2919,12 +2921,13 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 51552,
-        "lines": 1017,
+        "chars": 57911,
+        "lines": 1136,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
-          "Mathlib.MeasureTheory.Constructions.Pi"
+          "Mathlib.MeasureTheory.Constructions.Pi",
+          "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization"
         ],
         "source_placeholders": [],
         "old_source_preserved": true
@@ -3079,7 +3082,7 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "c3ec8dc1849df1eea92c43b269567d50df3b96fb",
+        "ref": "4999b8651704e0f32020889a7ac855626fd334be",
         "B_paths": [
           "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
           "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
@@ -3092,12 +3095,12 @@
           "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean"
         ],
         "A_all_unchanged_from_c0e090e": true,
-        "A_comparison_ref": "c0e090e32db23a0f248b33e8d9cb252bc654b04f",
+        "A_comparison_ref": "c3ec8dc1849df1eea92c43b269567d50df3b96fb",
         "B_scope_request": 7489432577,
         "B_complete_repair_handoff": 7491313540,
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
-        "consequence": "All four B files and the two confirmed A blockers remain unchanged; do not resubmit MTJ against this unchanged failing import closure. Seventeen public exports await one full native target and named axiom batch after repairs."
+        "consequence": "All four B files and the two confirmed A blockers remain unchanged at the recorded comparison. Do not resubmit MTJ against an unchanged failing closure. Nineteen implemented public exports await a full native target and named axiom batch; the new polarization import may expose additional upstream failures."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -3264,7 +3267,7 @@
         }
       },
       "native_gram_positivity_extension": {
-        "status": "Exact public interfaces and dependency order frozen; no proof body or native acceptance yet.",
+        "status": "Both exact frozen heads now have canonical proof bodies in the same module; no native acceptance claimed.",
         "claim_comment": 7493262408,
         "reuse_ref": "7d389cccc7e9605f3af77180973a5631d3f15bc0",
         "public_names": [
@@ -3284,7 +3287,8 @@
               "NormalMeanChart.onto",
               "NormalMeanChart.entry_injective"
             ],
-            "goal": "Use the same actual normal frame; establish the injective implication required to recover both metric row coefficients from the two zero ground vectors."
+            "goal": "Use the same actual normal frame; establish the injective implication required to recover both metric row coefficients from the two zero ground vectors.",
+            "status": "Canonical proof body implemented; actual native compilation pending."
           },
           {
             "id": "MTJ1.GRAM.ENERGY",
@@ -3295,7 +3299,8 @@
               "openedRightTable",
               "phaseRowGram.PosDef"
             ],
-            "goal": "Zero original ground energy forces the actual second matrix to vanish, contradicting positive definite phaseRowGram. Retain the original pointwise metric, row and dC."
+            "goal": "Zero original ground energy forces the actual second matrix to vanish, contradicting positive definite phaseRowGram. Retain the original pointwise metric, row and dC.",
+            "status": "Canonical proof body implemented; actual native compilation pending."
           },
           {
             "id": "MTJ1.GRAM.INTEGRAND",
@@ -3303,7 +3308,8 @@
               "MTJ1.GRAM.ENERGY",
               "NormalMeanChart.complexColumnMark_value"
             ],
-            "goal": "Evaluate the full original physical covector at the same stress. Preserve the complete original mass, including Jacobian, Gaussian mass and packet weight."
+            "goal": "Evaluate the full original physical covector at the same stress. Preserve the complete original mass, including Jacobian, Gaussian mass and packet weight.",
+            "status": "Canonical proof body implemented; actual native compilation pending."
           },
           {
             "id": "MTJ1.GRAM.INTEGRAL",
@@ -3313,7 +3319,8 @@
               "MeasureTheory.integral_eq_zero_iff_of_nonneg_ae",
               "MeasureTheory.ae_neBot"
             ],
-            "goal": "Integrate the almost-everywhere strict positive evaluation against the same nonzero original measure, using only the given full integrand integrability."
+            "goal": "Integrate the almost-everywhere strict positive evaluation against the same nonzero original measure, using only the given full integrand integrability.",
+            "status": "Canonical proof body implemented; actual native compilation pending."
           }
         ],
         "roles": {
@@ -3340,7 +3347,25 @@
           "Original support and guard padding",
           "Early uniform primitive prices and final endpoint assembly"
         ],
-        "source_status": "The 1017-line seventeen-export canonical source is unchanged by this interface freeze. The earlier six-export upstream failure remains the only MTJ native attempt."
+        "source_status": "The old 1017-line body is preserved, with one additional project import and the two frozen theorem bodies appended. All nineteen exports await one useful full native target and named axiom batch.",
+        "interface_freeze_commit": "ca8e0d045ff988a361f2193b6f05383b718cd581",
+        "actual_implementation": {
+          "frame": "The local frameZero proof applies nativeSlotMap_injective to the original row covector, then shape, the true frame adjoint, and row surjectivity at the same point. No division by sigma.",
+          "energy": "Two zero ground vectors force both original metricRowCoefficient covectors to vanish. The second fullShapeJetTable matrices vanish entrywise, so nativePhysicalPair's second openedRightTable is zero. phaseRowGram then vanishes, contradicting its positive diagonal at Fin 2 index zero.",
+          "integral": "The given full integrand remains integrable after applying the continuous evaluation map. complexColumnMark_value gives the original mass times one half times groundEnergy times the same stress reading. A zero nonnegative integral would imply almost-everywhere zero, contradicting strict positivity and ae_neBot from the original measure's nonzero hypothesis.",
+          "original_source_preserved": true,
+          "new_options": false,
+          "new_custom_axioms": false,
+          "native_status": "Not compiled; no new native request against unchanged known failing ancestors."
+        },
+        "actual_caller": {
+          "source": "CriticalEmbedding/Endpoint/NativeAngularGround.lean: fiberMenu and fiberMenu_column",
+          "location": "Existing ThirdBatch09/README.md, Canonical native Gram and original-column positivity",
+          "objects": "Same original P, singleton label, compact K, Haar mu, weight, scalar, affine angle point, Jacobian, Hessian and frame. P.integrable j and the full pointwise mark identity supply the actual integrability.",
+          "nonzero": "For a selected active label, positive original Haar mass and original density almost everywhere positive suffice. More generally the measurable original density need only not vanish almost everywhere; the original zero-law general constructors remain unchanged.",
+          "pointwise": "G.physical supplies the actual phaseRowGram condition. G.damping_definite pays nativeGaussianMass_pos. Original J, scalar and signed-window stress reading still pay strict positivity.",
+          "status": "Concrete uncompiled original C caller fragment, no C source modification or duplicate wrapper."
+        }
       }
     }
   ],
