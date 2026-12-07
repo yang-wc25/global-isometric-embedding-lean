@@ -345,8 +345,8 @@ A finite subdivision then gives an actual smooth kernel comparison
 with the frozen original kernel, removing the full stable summand.
 Primitive coordinates in each moving frame retain the original
 masked rows, harmonic residual and normal-sphere variation. Fixed slow
-points admit good normal parameters for every angle, and compact slow
-sets admit finitely many open buffers with locally constant choices.
+points have good normal parameters for every angle, and compact slow
+sets have finitely many open buffers with locally constant choices.
 These local choices do not yet constitute a global continuous choice.
 The same moved normal parameter pays the two distinct-mark rank tests.
 On finite compact material and angle buffers, the actual kernel frames

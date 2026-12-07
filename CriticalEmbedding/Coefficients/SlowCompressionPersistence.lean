@@ -160,7 +160,7 @@ theorem isOpen_lifted_originalCompression
       exact (cr.clm_apply continuousAt_const).smul ((Nrm c).orthogonalProjectionOnto.continuous.comp ev).continuousAt
     have finite (s : Finset (OldLine n)) : ContinuousAt (fun q => ∑ i∈s,term i q) t := by
       induction s using Finset.induction_on with
-      | empty => simpa only [Finset.sum_empty] using (continuousAt_const (c := (0 : Nrm c)) (x := t))
+      | empty => simpa only [Finset.sum_empty] using (continuousAt_const (y := (0 : Nrm c)) (x := t))
       | @insert i s hi ih => simpa only [Finset.sum_insert hi] using (each i).add ih
     simpa only [F,frameProjectedCompression,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,term,loc] using finite Finset.univ
   have center := projectedFrame_onto_iff seed D raw z m ρ sf θ d ds b lo hi ε δ C code c c c hx fr t.1.1 t.2 t.1.2.2 hf hs (ker _ htU).2

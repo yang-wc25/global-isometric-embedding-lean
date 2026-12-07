@@ -75,6 +75,7 @@ theorem graphKernelNormal_surjective (e : (Fin b ⊕ Fin (r-b)) ≃ Fin r)
   obtain ⟨R,hR⟩ := materialGraphPlane_rightInverse e T
   intro W
   refine ⟨W*R.transpose,?_⟩
+  change (W * R.transpose) * (materialGraphPlane e T).transpose = W
   rw [Matrix.mul_assoc,← Matrix.transpose_mul,hR,Matrix.transpose_one,Matrix.mul_one]
 
 end KernelPlane
@@ -121,9 +122,12 @@ theorem registerCoefficientMatrix_mul {n : ℕ}
       Matrix.of (registerSynthesis oL oR oU left right raw) := by
   classical
   ext i j
+  change (∑ h : RegisteredInputs L R U J, registerCoefficientMatrix oL oR oU left right i h * raw h j) =
+    registerSynthesis oL oR oU left right raw i j
+  rw [Fintype.sum_sum_type,Fintype.sum_sum_type,Fintype.sum_sum_type]
   rcases i with i | (i | (i | i)) <;>
-    simp [registerCoefficientMatrix,registerSynthesis,Matrix.mul_apply,Fintype.sum_sum_type,
-      Pi.single_apply, add_assoc]
+    simp [registerCoefficientMatrix,registerSynthesis,Sum.elim_inl,Sum.elim_inr,Matrix.add_apply,
+      Matrix.mul_apply,Pi.single_apply,add_assoc]
 
 end RegisterMatrix
 
@@ -133,29 +137,29 @@ variable {I O : Type*} [Fintype I] [Fintype O] {p n v a r : ℕ}
 
 abbrev ComplexNineMarks (n a : ℕ) (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v)
     (z : SparsePivotSlots star i) :=
-  Matrix (Fin a) (Fin (n-a)) ℂ ×
-    (SparseWitnessCoordinates ℂ star i z × Matrix (Fin 9) (Fin (r-9)) ℂ)
+  (Fin a → Fin (n-a) → ℂ) ×
+    (SparseWitnessCoordinates ℂ star i z × (Fin 9 → Fin (r-9) → ℂ))
 
 private def unpackComplexRows (idx : I × Fin n ≃ Fin p) :
-    (Fin p → ℂ) →L[ℂ] Matrix I (Fin n) ℂ :=
+    (Fin p → ℂ) →L[ℂ] (I → Fin n → ℂ) :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j => ContinuousLinearMap.proj (idx (i,j))
 
 private def complexRowsInOrder (ord : Fin v ≃ O) :
-    Matrix O (Fin n) ℂ →L[ℂ] Matrix (Fin n) (Fin v) ℂ :=
+    (O → Fin n → ℂ) →L[ℂ] (Fin n → Fin v → ℂ) :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
     (ContinuousLinearMap.proj i : (Fin n → ℂ) →L[ℂ] ℂ).comp (ContinuousLinearMap.proj (ord j))
 
 private def mulComplexLeft {u w t : Type*} [Fintype u] [Fintype w] [Fintype t]
-    (A : Matrix u w ℂ) : Matrix w t ℂ →L[ℂ] Matrix u t ℂ :=
-  ({ toFun := fun X => A*X
+    (A : Matrix u w ℂ) : (w → t → ℂ) →L[ℂ] (u → t → ℂ) :=
+  ({ toFun := fun X => A * Matrix.of X
      map_add' := fun X Y => Matrix.mul_add A X Y
-     map_smul' := fun s X => Matrix.mul_smul A s X } : Matrix w t ℂ →ₗ[ℂ] Matrix u t ℂ).toContinuousLinearMap
+     map_smul' := fun s X => Matrix.mul_smul A s X } : (w → t → ℂ) →ₗ[ℂ] (u → t → ℂ)).toContinuousLinearMap
 
 private def mulComplexRight {u w t : Type*} [Fintype u] [Fintype w] [Fintype t]
-    (A : Matrix w t ℂ) : Matrix u w ℂ →L[ℂ] Matrix u t ℂ :=
-  ({ toFun := fun X => X*A
+    (A : Matrix w t ℂ) : (u → w → ℂ) →L[ℂ] (u → t → ℂ) :=
+  ({ toFun := fun X => Matrix.of X * A
      map_add' := fun X Y => Matrix.add_mul X Y A
-     map_smul' := fun s X => Matrix.smul_mul s X A } : Matrix u w ℂ →ₗ[ℂ] Matrix u t ℂ).toContinuousLinearMap
+     map_smul' := fun s X => Matrix.smul_mul s X A } : (u → w → ℂ) →ₗ[ℂ] (u → t → ℂ)).toContinuousLinearMap
 
 /-- The nine complex normal columns, as a true continuous complex-linear
 map on the original uncompressed array at a fixed graph and witness. -/
@@ -163,7 +167,7 @@ def complexNineNormal (idx : I × Fin n ≃ Fin p) (ord : Fin v ≃ O) (C : Matr
     (e : (Fin a ⊕ Fin (n-a)) ≃ Fin n) (f : (Fin 9 ⊕ Fin (r-9)) ≃ Fin r)
     (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i)
     (m : ComplexNineMarks n a star i z) :
-    (Fin p → ℂ) →L[ℂ] Matrix (Fin a) (Fin 9) ℂ :=
+    (Fin p → ℂ) →L[ℂ] (Fin a → Fin 9 → ℂ) :=
   (mulComplexRight (materialGraphPlane f m.2.2).transpose).comp
     ((mulComplexRight (sparseWitnessRows star i z m.2.1).transpose).comp
       ((mulComplexLeft (materialGraphPlane e m.1)).comp ((complexRowsInOrder ord).comp
@@ -179,7 +183,8 @@ theorem complexNineNormal_apply (idx : I × Fin n ≃ Fin p) (ord : Fin v ≃ O)
 
 theorem contDiff_complexProduct {X u w t : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
     [Fintype u] [Fintype w] [Fintype t] (A : X → Matrix u w ℂ) (B : X → Matrix w t ℂ)
-    (hA : ContDiff ℂ ∞ A) (hB : ContDiff ℂ ∞ B) : ContDiff ℂ ∞ (fun x => A x * B x) := by
+    (hA : ContDiff ℂ ∞ (fun x i j => A x i j)) (hB : ContDiff ℂ ∞ (fun x i j => B x i j)) :
+    ContDiff ℂ ∞ (fun x i j => (A x * B x) i j) := by
   apply contDiff_pi.mpr
   intro j
   apply contDiff_pi.mpr
@@ -189,7 +194,7 @@ theorem contDiff_complexProduct {X u w t : Type*} [NormedAddCommGroup X] [Normed
     (contDiff_pi.mp (contDiff_pi.mp hB t) l)
 
 theorem contDiff_complexGraph {n a d : ℕ} (e : (Fin a ⊕ Fin d) ≃ Fin n) :
-    ContDiff ℂ ∞ (fun T : Matrix (Fin a) (Fin d) ℂ => materialGraphPlane e T) := by
+    ContDiff ℂ ∞ (fun (T : Fin a → Fin d → ℂ) i j => materialGraphPlane e (Matrix.of T) i j) := by
   apply contDiff_pi.mpr
   intro s
   apply contDiff_pi.mpr
@@ -206,7 +211,7 @@ theorem contDiff_complexGraph {n a d : ℕ} (e : (Fin a ⊕ Fin d) ≃ Fin n) :
 
 theorem contDiff_complexSparseRows (star : Fin v → Finset (Fin v))
     (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) :
-    ContDiff ℂ ∞ (fun u : SparseWitnessCoordinates ℂ star i z => sparseWitnessRows star i z u) := by
+    ContDiff ℂ ∞ (fun (u : SparseWitnessCoordinates ℂ star i z) b j => sparseWitnessRows star i z u b j) := by
   apply contDiff_pi.mpr
   intro b
   apply contDiff_pi.mpr
@@ -224,8 +229,8 @@ theorem contDiff_complexSparseRows (star : Fin v → Finset (Fin v))
     exact contDiff_const
 
 theorem contDiff_complexTranspose {X u w : Type*} [Fintype u] [Fintype w]
-    [NormedAddCommGroup X] [NormedSpace ℂ X] (A : X → Matrix u w ℂ) (h : ContDiff ℂ ∞ A) :
-    ContDiff ℂ ∞ (fun x => (A x).transpose) :=
+    [NormedAddCommGroup X] [NormedSpace ℂ X] (A : X → Matrix u w ℂ) (h : ContDiff ℂ ∞ (fun x i j => A x i j)) :
+    ContDiff ℂ ∞ (fun x i j => (A x).transpose i j) :=
   contDiff_pi.mpr fun j => contDiff_pi.mpr fun l => contDiff_pi.mp (contDiff_pi.mp h l) j
 
 /-- All material-graph, projective sparse and kernel-graph coefficients
@@ -238,12 +243,12 @@ theorem contDiff_complexNineNormal (idx : I × Fin n ≃ Fin p) (ord : Fin v ≃
       complexNineNormal idx ord C e f star i z x.1 x.2) := by
   let X := ComplexNineMarks n a star i z × (Fin p → ℂ)
   let L := (complexRowsInOrder ord).comp ((mulComplexLeft C).comp (unpackComplexRows idx))
-  have h₁ : ContDiff ℂ ∞ (fun x : X => materialGraphPlane e x.1.1) :=
+  have h₁ : ContDiff ℂ ∞ (fun (x : X) j l => materialGraphPlane e x.1.1 j l) :=
     (contDiff_complexGraph e).comp (contDiff_fst.comp contDiff_fst)
-  have h₂ : ContDiff ℂ ∞ (fun x : X => (sparseWitnessRows star i z x.1.2.1).transpose) :=
+  have h₂ : ContDiff ℂ ∞ (fun (x : X) j l => (sparseWitnessRows star i z x.1.2.1).transpose j l) :=
     contDiff_complexTranspose _ ((contDiff_complexSparseRows star i z).comp
       (contDiff_fst.comp (contDiff_snd.comp contDiff_fst)))
-  have h₃ : ContDiff ℂ ∞ (fun x : X => (materialGraphPlane f x.1.2.2).transpose) :=
+  have h₃ : ContDiff ℂ ∞ (fun (x : X) j l => (materialGraphPlane f x.1.2.2).transpose j l) :=
     contDiff_complexTranspose _ ((contDiff_complexGraph f).comp (contDiff_snd.comp (contDiff_snd.comp contDiff_fst)))
   exact contDiff_complexProduct _ _ (contDiff_complexProduct _ _
     (contDiff_complexProduct _ _ h₁ (L.contDiff.comp contDiff_snd)) h₂) h₃
@@ -276,11 +281,9 @@ theorem registeredComplexNineNormal_surjective
           (right.submatrix (fun j : {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ S} => j.val) id).rank =
             Fintype.card {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ S}) :
     let φ := algebraMap ℝ ℂ
-    let C := registerCoefficientMatrix (oL.map φ) (oR.map φ) (oU.map φ) (left.map φ) (right.map φ)
+    let C := registerCoefficientMatrix (J := J) (oL.map φ) (oR.map φ) (oU.map φ) (left.map φ) (right.map φ)
     Function.Surjective (complexNineNormal idx ord C e f star i z m) := by
-  let φ := algebraMap ℝ ℂ
-  let C := registerCoefficientMatrix (oL.map φ) (oR.map φ) (oU.map φ) (left.map φ) (right.map φ)
-  intro W
+  intro φ C W
   obtain ⟨Y,hY⟩ := graphKernelNormal_surjective f m.2.2 W
   obtain ⟨V,hV⟩ := registeredComplexGraphEffective_surjective e m.1 star i z m.2.1 ord
     oL oR oU left right hp ho hl hr Y
@@ -290,7 +293,9 @@ theorem registeredComplexNineNormal_surjective
   have hh : (Matrix.of fun j b => t (idx (j,b))) = Matrix.of V := by
     ext j b
     simp [t]
-  rw [hh,registerCoefficientMatrix_mul]
+  rw [hh]
+  dsimp only [C]
+  rw [registerCoefficientMatrix_mul]
   exact (congrArg (fun M : Matrix (Fin a) (Fin r) ℂ => M * (materialGraphPlane f m.2.2).transpose) hV).trans hY
 
 end NormalRank
@@ -308,7 +313,7 @@ def complexRegisteredMaterialColumns
     (oL : Matrix O L ℝ) (oR : Matrix O R ℝ) (old : Matrix O U ℝ)
     (left : Matrix A L ℝ) (right : Matrix B R ℝ) (x : Fin q → ℝ) : Matrix (Fin n) (Fin v) ℂ :=
   let φ := algebraMap ℝ ℂ
-  let C := registerCoefficientMatrix (oL.map φ) (oR.map φ) (old.map φ) (left.map φ) (right.map φ)
+  let C := registerCoefficientMatrix (J := J) (oL.map φ) (oR.map φ) (old.map φ) (left.map φ) (right.map φ)
   let P := Matrix.of fun j b => realCoefficientSlice q x (idx (j,b))
   (C*P).transpose.submatrix id ord
 
@@ -338,9 +343,9 @@ theorem allComplexPlanes_boundedSparse_projection_null
       ∃ D : Matrix (Fin v) (Fin v) ℂ, D.IsSymm ∧ D ≠ 0 ∧ (∀ i j, j ∉ star i → D i j = 0) ∧
         17 ≤ D.rank ∧ D.rank ≤ 10000 ∧ (H*P z)*D*(H*P z).transpose = 0}) = 0 := by
   classical
-  let P := fun z => complexRegisteredMaterialColumns idx ord oL oR old left right (raw z)
+  intro P
   let φ := algebraMap ℝ ℂ
-  let C := registerCoefficientMatrix (oL.map φ) (oR.map φ) (old.map φ) (left.map φ) (right.map φ)
+  let C := registerCoefficientMatrix (J := J) (oL.map φ) (oR.map φ) (old.map φ) (left.map φ) (right.map φ)
   let T := {r : Fin 10001 // 17 ≤ r.val}
   let bad (r : T) (s : Fin a ↪ Fin n) (i : Fin r.val.val ↪ Fin v) (z : SparsePivotSlots star i)
       (j : Fin 9 ↪ Fin r.val.val) : Set ((Fin p → ℝ) × (X × ComplexNineMarks n a star i z)) :=
@@ -357,7 +362,7 @@ theorem allComplexPlanes_boundedSparse_projection_null
     let V := π ⁻¹' W
     let e := (completeFirstPivot s).choose
     let f := (completeFirstPivot j).choose
-    let G := fun y : X × M => (complexNineNormal idx ord C e f star i z y.2 : (Fin q → ℂ) → Matrix (Fin a) (Fin 9) ℂ)
+    let G := fun y : X × M => (complexNineNormal idx ord C e f star i z y.2 : (Fin q → ℂ) → Fin a → Fin 9 → ℂ)
     have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
     have hraw := hs.comp hπ.contDiffOn (show MapsTo π V W from fun _ hx => hx)
     have hm : ContDiff ℝ ∞ (fun y : Z => y.2.2) := contDiff_snd.comp contDiff_snd
@@ -383,22 +388,22 @@ theorem allComplexPlanes_boundedSparse_projection_null
         (fderiv ℂ (fun t => complexNineNormal idx ord C e f star i z y.2.2 t) _).toLinearMap)
       rw [hD,LinearMap.range_eq_top.mpr hsur,finrank_top]
       have hmark := complexPlaneWitness_realDimension (a := a) (d := n-a) star i z Δ hdegree
-      have hker : Module.finrank ℝ (Matrix (Fin 9) (Fin (r₀-9)) ℂ) = 2*(9*(r₀-9)) := by
+      have hker : Module.finrank ℝ (Fin 9 → Fin (r₀-9) → ℂ) = 2*(9*(r₀-9)) := by
         rw [finrank_real_of_complex]
         congr 1
         change Module.finrank ℂ (Fin 9 → Fin (r₀-9) → ℂ) = _
         rw [Module.finrank_pi_fintype]
         simp [Module.finrank_fin_fun]
-      have hnorm : Module.finrank ℂ (Matrix (Fin a) (Fin 9) ℂ) = a*9 := by
+      have hnorm : Module.finrank ℂ (Fin a → Fin 9 → ℂ) = a*9 := by
         change Module.finrank ℂ (Fin a → Fin 9 → ℂ) = _
         rw [Module.finrank_pi_fintype]
         simp [Module.finrank_fin_fun]
       have hfee := (nineGraph_realBudget C₀).choose_spec n hn a ha ha' Δ hΔ r₀ hr
-      change Module.finrank ℝ (X × (Matrix (Fin a) (Fin (n-a)) ℂ ×
-        (SparseWitnessCoordinates ℂ star i z × Matrix (Fin 9) (Fin (r₀-9)) ℂ))) < _
+      change Module.finrank ℝ (X × ((Fin a → Fin (n-a) → ℂ) ×
+        (SparseWitnessCoordinates ℂ star i z × (Fin 9 → Fin (r₀-9) → ℂ)))) < _
       rw [Module.finrank_prod,Module.finrank_prod,Module.finrank_prod,hker,hnorm]
       rw [Module.finrank_prod] at hmark
-      change Module.finrank ℝ (Matrix (Fin a) (Fin (n-a)) ℂ) + Module.finrank ℝ
+      change Module.finrank ℝ (Fin a → Fin (n-a) → ℂ) + Module.finrank ℝ
         (SparseWitnessCoordinates ℂ star i z) ≤ 2*(a*(n-a))+2*(r₀*(Δ+1)-1) at hmark
       omega
   apply measure_mono_null (t := ⋃ (r : T) (s : Fin a ↪ Fin n) (i : Fin r.val.val ↪ Fin v)
@@ -499,8 +504,9 @@ theorem electAffine_allComplexPlanes_boundedSparse
   · intro z hz
     have hd := (h.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds
       (show π z ∈ univ ×ˢ (extChartAt I c).target from ⟨mem_univ _,hz.2⟩))).differentiableAt (by simp)
+    have hfix := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords z.1) z.2).differentiableAt
     have hf₀ : DifferentiableAt ℝ (fun t => read (t,z.2)) (coords z.1) :=
-      hd.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) _ z.2).differentiableAt
+      DifferentiableAt.comp (g := read) (f := fun t => (t,z.2)) (coords z.1) hd hfix
     have hc := ((L₀.hasFDerivAt.comp _ hf₀.hasFDerivAt).comp z.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv
     change Function.Surjective (fderiv ℝ (((fun u => L₀ u) ∘ fun t => read (t,z.2)) ∘ fun t => coords t) z.1)
     rw [hc]

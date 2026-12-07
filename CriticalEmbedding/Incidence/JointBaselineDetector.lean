@@ -43,7 +43,7 @@ def pack (V : Fin q → Fin m → ℝ) (j : Fin (q*m)) : ℝ := V (finProdFinEqu
 
 theorem pack_rowCode (u : Fin (q*m) → ℝ) : pack (rowCode u) = u := by
   funext j
-  simp [pack,rowCode]
+  exact congrArg u (finProdFinEquiv.apply_symm_apply j)
 
 /-- Every actual code at which the detector equation vanishes is the
 image of this explicit completion, including all signs of the weights. -/
@@ -75,8 +75,18 @@ private theorem jointCoordinates_smooth :
   intro i
   obtain ⟨i,rfl⟩ := finSumFinEquiv.surjective i
   rcases i with i | i
-  · simp only [jointParameterCoordinates_apply,Sum.elim_inl]; fun_prop
-  · simp only [jointParameterCoordinates_apply,Sum.elim_inr]; fun_prop
+  · have eq : (fun z : (Fin p → ℝ) × (Fin (q*m) → ℝ) =>
+        jointParameterCoordinates p (q*m) z (finSumFinEquiv (Sum.inl i)))=(fun z => z.1 i) := by
+      funext z
+      exact jointParameterCoordinates_apply z.1 z.2 (Sum.inl i)
+    rw [eq]
+    fun_prop
+  · have eq : (fun z : (Fin p → ℝ) × (Fin (q*m) → ℝ) =>
+        jointParameterCoordinates p (q*m) z (finSumFinEquiv (Sum.inr i)))=(fun z => z.2 i) := by
+      funext z
+      exact jointParameterCoordinates_apply z.1 z.2 (Sum.inr i)
+    rw [eq]
+    fun_prop
 
 section Local
 
@@ -106,9 +116,8 @@ private theorem firstEquation_smooth (j : Fin k) (pivot : Fin q) (read : (Fin p 
     (contDiff_normalizedPencilCoefficients j).comp (by fun_prop)
   apply contDiffOn_pi.mpr
   intro a
-  apply ContDiffOn.sum
-  intro l _
-  exact ((contDiffOn_pi.mp ((contDiffOn_pi.mp hs) a)) l).mul ((contDiff_pi.mp hu l).contDiffOn)
+  change ContDiffOn ℝ ∞ (fun x => ∑ l : Fin k, read (π x) a l * normalizedPencilCoefficients j x.2.2.1 l) (π ⁻¹' U)
+  exact ContDiffOn.sum fun l _ => ((contDiffOn_pi.mp ((contDiffOn_pi.mp hs) a)) l).mul ((contDiff_pi.mp hu l).contDiffOn)
 
 private theorem detectorProjection_smooth (j : Fin k) (pivot : Fin q) (weight : (Fin p → ℝ) × X → Fin q → ℝ)
     (U : Set ((Fin p → ℝ) × X)) (hg : ContDiffOn ℝ ∞ weight U) (hn : ∀ y ∈ U, weight y pivot ≠ 0) :
@@ -125,7 +134,8 @@ private theorem detectorProjection_smooth (j : Fin k) (pivot : Fin q) (weight : 
       apply ContDiffOn.sum
       intro l _
       by_cases hl : l = pivot
-      · simp [hl]
+      · simp only [dif_pos hl]
+        exact contDiffOn_const
       · simp only [dif_neg hl]
         exact ((contDiffOn_pi.mp hs) l).mul (by fun_prop)
     · simp only [finishCode,dif_neg hi]
@@ -271,7 +281,14 @@ private theorem actual_weight_zero {Y : Type*} (rows : Y → Fin q → Matrix (F
   intro a
   have ha : ∑ i, (if receiver i = receiver p then (w i * amp z i / D z i) * rowCode d i a else 0) = 0 := by
     have hs := congrFun fail a
-    simpa [aggregate,Finset.sum_apply,apply_ite,smul_eq_mul] using hs
+    unfold aggregate at hs
+    rw [Finset.sum_apply] at hs
+    calc
+      _ = ∑ i, (if receiver i = receiver p then (w i * amp z i / D z i) • rowCode d i else 0) a := by
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases h : receiver i = receiver p <;> simp [h,Pi.smul_apply,smul_eq_mul]
+      _ = 0 := hs
   have multerm (i : Fin q) : trueWeight rows receiver D amp p z i * rowCode d i a =
       c * (if receiver i = receiver p then (w i * amp z i / D z i) * rowCode d i a else 0) := by
     by_cases h : receiver i = receiver p <;> simp [trueWeight,rep,h,div_eq_mul_inv] <;> ring
@@ -301,7 +318,8 @@ theorem baseline_short_list_null (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U
     intro j
     by_cases h : receiver j = receiver i
     · simpa [weight,trueWeight,h] using (smooth_probe_on U rows hrows i j).mul (hgain j)
-    · simp [weight,trueWeight,h]
+    · simp only [weight,trueWeight,if_neg h]
+      exact contDiffOn_const
   have hz (i : Fin q) : volume (bad i) = 0 := joint_bad_null U hU read hr hsub (weight i) (hreg i) i hfee
   apply measure_mono_null (t := ⋃ i, bad i) _ (measure_iUnion_null hz)
   rintro _ ⟨⟨r,d⟩,⟨x,hx,hs,hco,hD,w,hw,⟨i,hi⟩,hf⟩,rfl⟩
@@ -398,15 +416,17 @@ theorem ae_ae_detects_short_witness (U : Set ((Fin p → ℝ) × X)) (hU : IsOpe
   have hnull := measure_iUnion_null fun s => measure_iUnion_null (hz s)
   have hjoint := (measurePreserving_jointParameterCoordinates p (q*m)).quasiMeasurePreserving.ae
     (measure_eq_zero_iff_ae_notMem.mp hnull)
-  apply Measure.ae_ae_of_ae_prod
-  filter_upwards [hjoint] with z hgood
+  have slices := Measure.ae_ae_of_ae_prod (p := fun z =>
+    jointParameterCoordinates p (q*m) z ∉ ⋃ s, ⋃ i, bad s i) hjoint
+  filter_upwards [slices] with r hr
+  filter_upwards [hr] with d hgood
   intro x hx hcorank hpos hlive
   refine ⟨hpos,?_⟩
   intro w hne hw
   by_contra! hnone
   obtain ⟨⟨s,i,hfirst⟩,hactive⟩ := hlive w hne hw
   exact hgood (mem_iUnion.mpr ⟨s,mem_iUnion.mpr ⟨i,
-    ⟨z,⟨x,hx,hfirst,hcorank,hpos,w,hw,hactive,hnone⟩,rfl⟩⟩⟩)
+    ⟨(r,d),⟨x,hx,hfirst,hcorank,hpos,w,hw,hactive,hnone⟩,rfl⟩⟩⟩)
 
 end ActualShortWitness
 

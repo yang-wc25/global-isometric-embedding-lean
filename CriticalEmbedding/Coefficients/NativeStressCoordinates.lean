@@ -338,7 +338,8 @@ private theorem continuousAt_stressMetric_inverse
   apply hs.congr_of_eventuallyEq
   filter_upwards [(trivializationAt S (stressBundleCore I M).Fiber c).open_baseSet.mem_nhds
     (mem_baseSet_trivializationAt S (stressBundleCore I M).Fiber c)] with x hx
-  simpa only [Trivialization.symmL_apply _ hx] using
+  simpa only [Trivialization.symmL_apply _ hx,Trivial.fiberBundle_trivializationAt',
+    Trivial.linearMapAt_trivialization,LinearMap.id_coe,id_eq] using
     (inCoordinates_apply_eq₂ (F₃ := ℝ) (E₃ := fun _ : M => ℝ)
       (ϕ := stressMetricCLM g x) (v := q) (w := r) hx hx (Set.mem_univ x)).symm
 
@@ -375,7 +376,8 @@ theorem continuous_metricInner
       (fun w : ℝ × Mark => foot w.2) (hfoot.comp continuous_snd) z₀ z hz v
   calc
     _ = metricInner g b foot hfoot z (new.symmL ℝ z u) (new.symmL ℝ z v) := by
-      simpa only [new.symmL_apply hn] using
+      simpa only [new.symmL_apply hn,new,Trivial.fiberBundle_trivializationAt',
+        Trivial.linearMapAt_trivialization,LinearMap.id_coe,id_eq] using
         (inCoordinates_apply_eq₂ (F₃ := ℝ) (E₃ := fun _ : ℝ × Mark => ℝ)
           (ϕ := metricInner g b foot hfoot z) (v := u) (w := v) hn hn (Set.mem_univ z))
     _ = stressMetricForm g (foot z.2)
