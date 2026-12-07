@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:49:00Z",
+  "commit_sha": "99952f78424abb77ebfaae0c462c84231bff1af4",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 1
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.PulseStageMetricBudget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_smooth",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointDeriv_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.joint_chain_on",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.buy_joint_reading",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_joint_prices",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_material_lift_price",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.vertical_velocity",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_physical_pulse_metric_budget",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_actual_pulse_stage_metric_budget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_prepaid_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.actual_stage_metric_jets_at_terminal_width",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget_with_terminal_error",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/PulseStageMetricBudget.lean": {
+      "bytes": 62167,
+      "git_blob_sha": "e0ca1be653c51a8fb6f5dd002f809aa2a7d7f91c"
+    },
+    "CriticalEmbedding/Installation/FiniteStageMetricBudget.lean": {
+      "bytes": 27855,
+      "git_blob_sha": "480db45667b7c1156b6e00e3e9e32141e30b8bc9"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.FiniteStageMetricBudget",
+      "exit_code": 0,
+      "duration_sec": 46.58,
+      "output_bytes": 131142
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.58,
+      "output_bytes": 43991
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 72.72
+}
