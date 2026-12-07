@@ -31,6 +31,13 @@ local instance (priority := 2100) runResidualFormSeminorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] : SeminormedAddCommGroup (ChartForm X) :=
   inferInstanceAs (SeminormedAddCommGroup (X →L[ℝ] (X →L[ℝ] ℝ)))
 
+private theorem runResidual_real_jet_norm_smul {U Z : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
+    (a : ℝ) (D : U [×k]→L[ℝ] Z) :
+    ‖a • D‖ = |a| * ‖D‖ := by
+  rw [norm_smul,Real.norm_eq_abs]
+
 variable {n : ℕ} {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
 
@@ -56,7 +63,7 @@ theorem originalResidual_jet_norm_eq (g : MetricData) (F : M → Y)
       (μ^2)⁻¹ • iteratedFDeriv ℝ k (chartTensorField e (originalResidual g F)) z := by
     change iteratedFDeriv ℝ k ((μ^2)⁻¹ • chartTensorField e (originalResidual g F)) z = _
     exact iteratedFDeriv_const_smul_apply regular
-  rw [same,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr (sq_nonneg μ)),
+  rw [same,runResidual_real_jet_norm_smul,abs_of_nonneg (inv_nonneg.mpr (sq_nonneg μ)),
     ← mul_assoc,mul_inv_cancel₀ (pow_ne_zero 2 hμ),one_mul]
 
 variable (A : BufferedScalarAtlas ι n M) (c : ι → X) (s : {t : ℝ // 0 < t})
@@ -118,7 +125,7 @@ theorem PhysicalIterationStandard.original_residual_jet_le
   have native := PhysicalIterationStandard.native_history_jet_le A c s hs B g Fstar μ
     hstar grades standard k hk i y hy
   rw [physicalMultiplier_nativeHistory_gain g F μ (A.chart i) (A.smoothChart i)
-    (c i) s target k,norm_smul,Real.norm_of_nonneg (pow_nonneg s.property.le k)] at native
+    (c i) s target k,runResidual_real_jet_norm_smul,abs_of_nonneg (pow_nonneg s.property.le k)] at native
   have divided : ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ F (A.chart i))
       (c i + (s : ℝ) • y)‖ ≤ p.amplitude^(1/2 : ℝ)/(s : ℝ)^k := by
     apply (le_div_iff₀ (pow_pos s.property k)).mpr
@@ -203,12 +210,97 @@ theorem physical_run_original_residual_jets_summable (k : ℕ) (i : ι) (y : X)
     grades β threshold ρ entry strict state legal k] with j hj
   simpa only [Real.norm_of_nonneg (norm_nonneg _)] using hj i y hy
 
+/-- After a fixed order has become observable, every suffix of the original
+residual has a quantitative absolute budget. The starting amplitude is the
+amplitude of that actual suffix, and the waiting index is shared by all
+points and all the covering chart windows. -/
+theorem physical_run_original_residual_jets_tail (k : ℕ) :
+    ∃ J : ℕ, ∀ N ≥ J,
+      0 < 1 - (state N).amplitude^((1/2 : ℝ)*((65/32 : ℝ)-1)) ∧
+      ∀ i : ι, ∀ y ∈ atlasTaylorWindow A.part (A.nativeCharts c s) i A.radius,
+        (∑' l : ℕ, ‖iteratedFDeriv ℝ k
+          (chartTensorField (A.chart i)
+            (originalResidual g (installedPosition Fstar (state (l+N)).position ((s : ℝ)*μ))))
+          (c i + (s : ℝ) • y)‖) ≤
+          (μ^2/(s : ℝ)^k) * ((state N).amplitude^(1/2 : ℝ) /
+            (1 - (state N).amplitude^((1/2 : ℝ)*((65/32 : ℝ)-1)))) := by
+  obtain ⟨J,paid⟩ := eventually_atTop.mp
+    (physical_run_original_residual_jet_bound A c s hs B g Fstar μ hstar hμ
+      grades β threshold ρ entry strict state legal k)
+  refine ⟨J,?_⟩
+  intro N hN
+  have gap : 0 < 1 - (state N).amplitude^((1/2 : ℝ)*((65/32 : ℝ)-1)) :=
+    sub_pos.mpr (Real.rpow_lt_one (state N).positive.le (state N).small (by norm_num))
+  refine ⟨gap,?_⟩
+  intro i y hy
+  let h := fun j ↦ (state j).amplitude
+  let C := μ^2/(s : ℝ)^k
+  have positive : 0 ≤ C := div_nonneg (sq_nonneg μ) (pow_pos s.property k).le
+  have hpowers : Summable (fun j ↦ h j^(1/2 : ℝ)) :=
+    amplitude_power_summable h (state 0).positive (state 0).small
+      (fun j ↦ (legal j).amplitude) (1/2 : ℝ) (by norm_num)
+  have big : Summable (fun l ↦ h (l+N)^(1/2 : ℝ)) :=
+    (summable_nat_add_iff N).mpr hpowers
+  have absolute := physical_run_original_residual_jets_summable A c s hs B g Fstar μ
+    hstar hμ grades β threshold ρ entry strict state legal k i y hy
+  have tailSum := (summable_nat_add_iff N).mpr absolute
+  calc
+    _ ≤ ∑' l : ℕ, C * h (l+N)^(1/2 : ℝ) :=
+      tailSum.tsum_le_tsum (fun l ↦ paid (l+N) (by omega) i y hy) (big.mul_left C)
+    _ = C * ∑' l : ℕ, h (l+N)^(1/2 : ℝ) := big.tsum_mul_left C
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (amplitude_power_tail h (state 0).positive (state 0).small
+        (fun j ↦ (legal j).amplitude) (1/2 : ℝ) (by norm_num) N) positive
+
+/-- The original residual jet series itself is summable, in the same
+continuous multilinear operator space used to measure each of its terms.
+The vector-valued suffix is bounded by the absolute suffix above. -/
+theorem physical_run_original_residual_jet_series (k : ℕ) (i : ι) (y : X)
+    (hy : y ∈ atlasTaylorWindow A.part (A.nativeCharts c s) i A.radius) :
+    Summable (fun j ↦ iteratedFDeriv ℝ k
+      (chartTensorField (A.chart i)
+        (originalResidual g (installedPosition Fstar (state j).position ((s : ℝ)*μ))))
+      (c i + (s : ℝ) • y)) :=
+  (physical_run_original_residual_jets_summable A c s hs B g Fstar μ hstar hμ
+    grades β threshold ρ entry strict state legal k i y hy).of_norm
+
+/-- Uniform absolute convergence over the disjoint collection of all fixed
+sampling windows. The same scalar majorant controls the norm series and
+the vector series, so both use one waiting index for every chart and point. -/
+theorem physical_run_original_residual_jet_series_uniform (k : ℕ) :
+    let jets := fun j (q : ι × X) ↦ iteratedFDeriv ℝ k
+      (chartTensorField (A.chart q.1)
+        (originalResidual g (installedPosition Fstar (state j).position ((s : ℝ)*μ))))
+      (c q.1 + (s : ℝ) • q.2)
+    let windows := {q : ι × X | q.2 ∈ atlasTaylorWindow A.part (A.nativeCharts c s) q.1 A.radius}
+    TendstoUniformlyOn (fun N q ↦ ∑ j ∈ Finset.range N, jets j q)
+      (fun q ↦ ∑' j, jets j q) atTop windows ∧
+      TendstoUniformlyOn (fun N q ↦ ∑ j ∈ Finset.range N, ‖jets j q‖)
+        (fun q ↦ ∑' j, ‖jets j q‖) atTop windows := by
+  intro jets windows
+  let C := μ^2/(s : ℝ)^k
+  let h := fun j ↦ (state j).amplitude^(1/2 : ℝ)
+  have summable : Summable h := amplitude_power_summable (fun j ↦ (state j).amplitude)
+    (state 0).positive (state 0).small (fun j ↦ (legal j).amplitude) (1/2 : ℝ) (by norm_num)
+  have major : ∀ᶠ j in atTop, ∀ q ∈ windows, ‖jets j q‖ ≤ C*h j := by
+    filter_upwards [physical_run_original_residual_jet_bound A c s hs B g Fstar μ hstar hμ
+      grades β threshold ρ entry strict state legal k] with j bound
+    exact fun q hq ↦ bound q.1 q.2 hq
+  refine ⟨tendstoUniformlyOn_tsum_nat_eventually (summable.mul_left C) major,?_⟩
+  apply tendstoUniformlyOn_tsum_nat_eventually (summable.mul_left C)
+  filter_upwards [major] with j bound
+  intro q hq
+  simpa only [norm_norm] using bound q hq
+
 #print axioms PhysicalIterationStandard.native_history_jet_le
 #print axioms PhysicalIterationStandard.original_residual_jet_le
 #print axioms physical_run_original_residual_jet_bound
 #print axioms physical_run_original_residual_jets_uniform
 #print axioms physical_run_original_residual_jets_tendsto
 #print axioms physical_run_original_residual_jets_summable
+#print axioms physical_run_original_residual_jets_tail
+#print axioms physical_run_original_residual_jet_series
+#print axioms physical_run_original_residual_jet_series_uniform
 
 end CriticalEmbedding.Convergence
 end
