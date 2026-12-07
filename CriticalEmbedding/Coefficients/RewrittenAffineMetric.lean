@@ -312,6 +312,7 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+set_option maxHeartbeats 800000 in
 /-- At every admitted material point the physical fields are the globally
 rewritten scalar fields from the elected perturbation. The metric leaves
 the span of the actual retained row sublist in every real test plane.

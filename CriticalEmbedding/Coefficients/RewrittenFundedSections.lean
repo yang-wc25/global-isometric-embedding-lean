@@ -192,6 +192,7 @@ theorem original_flag_read (pos : 0 < n) (w : CharacterNumbers n U V (Bank n))
     characterReadingMatrix,registerCoefficientMatrix,Fintype.sum_sum_type,channel,linePointKey,
     materialInputOrder,supplyRawOrder,baseNameInclusion,Function.Embedding.sumMap,Pi.single_apply]
 
+set_option maxHeartbeats 800000 in
 /-- The order of choices is explicit. Both countable libraries and the
 numerical generic section precede the material tuple, then the actual
 closed old critical sets elect their cutoffs. All qualifying later bank
