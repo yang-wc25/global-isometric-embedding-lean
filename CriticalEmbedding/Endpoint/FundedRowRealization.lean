@@ -362,12 +362,18 @@ theorem quintupleCoefficients_of_privateRows {n : ℕ} {O : Type*} (shift : Fund
     smul_eq_mul, five_private_zero, five_private_one, five_public_pivot] at h₀ h₁ h₂ h₃ h₄
   norm_num [Fin.sum_univ_succ] at h₀ h₁ h₂ h₃ h₄
   funext t
+  change w t = (0 : ℂ)
   fin_cases t
-  · linear_combination h₀ - (25/12 : ℂ) * h₁ + (35/24 : ℂ) * h₂ - (5/12 : ℂ) * h₃ + (1/24 : ℂ) * h₄
-  · linear_combination 4 * h₁ - (13/3 : ℂ) * h₂ + (3/2 : ℂ) * h₃ - (1/6 : ℂ) * h₄
-  · linear_combination -3 * h₁ + (19/4 : ℂ) * h₂ - 2 * h₃ + (1/4 : ℂ) * h₄
-  · linear_combination (4/3 : ℂ) * h₁ - (7/3 : ℂ) * h₂ + (7/6 : ℂ) * h₃ - (1/6 : ℂ) * h₄
-  · linear_combination -(1/4 : ℂ) * h₁ + (11/24 : ℂ) * h₂ - (1/4 : ℂ) * h₃ + (1/24 : ℂ) * h₄
+  · change w 0 = 0
+    linear_combination h₀ - (25/12 : ℂ) * h₁ + (35/24 : ℂ) * h₂ - (5/12 : ℂ) * h₃ + (1/24 : ℂ) * h₄
+  · change w 1 = 0
+    linear_combination 4 * h₁ - (13/3 : ℂ) * h₂ + (3/2 : ℂ) * h₃ - (1/6 : ℂ) * h₄
+  · change w 2 = 0
+    linear_combination -3 * h₁ + (19/4 : ℂ) * h₂ - 2 * h₃ + (1/4 : ℂ) * h₄
+  · change w 3 = 0
+    linear_combination (4/3 : ℂ) * h₁ - (7/3 : ℂ) * h₂ + (7/6 : ℂ) * h₃ - (1/6 : ℂ) * h₄
+  · change w 4 = 0
+    linear_combination -(1/4 : ℂ) * h₁ + (11/24 : ℂ) * h₂ - (1/4 : ℂ) * h₃ + (1/24 : ℂ) * h₄
 
 private def primaryEntry (b : Fin 3) (j : Fin 2) : ℂ :=
   if b.val = 2 ∨ b.val = j.val then 1 else 0
@@ -395,8 +401,11 @@ private theorem distinctPrimary_coefficients {n : ℕ} (p q : FundedPrimary n) (
   · subst gq
     have h₀ := h gp 0
     have h₁ := h gp 1
-    fin_cases b <;> fin_cases d <;> norm_num [primaryEntry] at hpq h₀ h₁ ⊢
-    all_goals constructor <;> first | exact h₀ | exact h₁ | linear_combination h₀ - h₁ | linear_combination h₁ - h₀
+    fin_cases b <;> fin_cases d
+    all_goals first
+      | exact (hpq rfl).elim
+      | norm_num [primaryEntry] at h₀ h₁
+        constructor <;> first | exact h₀ | exact h₁ | linear_combination h₀ - h₁ | linear_combination h₁ - h₀
   · have hb := h gp (if b = 1 then 1 else 0)
     have hd := h gq (if d = 1 then 1 else 0)
     fin_cases b <;> fin_cases d <;> norm_num [he, Ne.symm he, primaryEntry] at hb hd <;> exact ⟨hb,hd⟩
@@ -431,9 +440,10 @@ theorem tripleCoefficients_of_privateRow {n : ℕ} {O : Type*} (shift : FundedSh
     (a c : Fin 2) (p q : FundedPrimary n) (hpq : p ≠ q)
     (hc : shift a c p q ≠ 0) (hd : shift a c q p ≠ 0) (w₀ w₁ w₂ : ℂ)
     (h : ∀ x : FundedVertex n O,
-      (w₀ • (FundedMeasurement.donor a c (fundedPrivatePair p q hpq)).matrix shift id +
-       w₁ • (FundedMeasurement.shifted a c p q hpq).matrix shift id +
-       w₂ • (FundedMeasurement.shifted a c q p (Ne.symm hpq)).matrix shift id)
+      (w₀ • (FundedMeasurement.donor a c (fundedPrivatePair p q hpq)).matrix shift (id : FundedVertex n O → _) +
+       w₁ • (FundedMeasurement.shifted a c p q hpq).matrix shift (id : FundedVertex n O → _) +
+       w₂ • (FundedMeasurement.shifted a c q p (Ne.symm hpq)).matrix shift (id : FundedVertex n O → _) :
+         Matrix (FundedVertex n O) (FundedVertex n O) ℂ)
          (.pairPrivate a c (fundedPrivatePair p q hpq)) x = 0) : w₀ = 0 ∧ w₁ = 0 ∧ w₂ = 0 := by
   have he : fundedPrivatePair p q hpq = fundedPrivatePair q p (Ne.symm hpq) := fundedPrimaryPair_swap p q hpq
   have hback : (FundedMeasurement.shifted a c q p (Ne.symm hpq)).coefficient shift
@@ -451,8 +461,8 @@ theorem tripleCoefficients_of_privateRow {n : ℕ} {O : Type*} (shift : FundedSh
     have hx := h (.publicInput a g j)
     simp only [Matrix.add_apply, Matrix.smul_apply, FundedMeasurement.matrix, fundedOuter_apply,
       smul_eq_mul, hd₀, hdg, shifted_at_donor, hback, shifted_at_public, mul_zero,
-      zero_add, mul_assoc] at hx ⊢
-    exact hx)
+      zero_add] at hx
+    simpa only [mul_assoc] using hx)
   have h₁ : w₁ = 0 := (mul_eq_zero.mp hcoeff.1).resolve_right (neg_ne_zero.mpr hc)
   have h₂ : w₂ = 0 := (mul_eq_zero.mp hcoeff.2).resolve_right (neg_ne_zero.mpr hd)
   have hdiag := h (.pairPrivate a c (fundedPrivatePair p q hpq))
@@ -568,7 +578,7 @@ theorem fundedCoefficients_of_privateRows {n m : ℕ} {O : Type*} (hn : 0 < n)
     (hz : ∀ (i j : FundedVertex n O), i.IsPaymentPrivate →
       ∑ r, w r * (slot r).matrix shift id i j = 0) : w = 0 := by
   let W := slotWeight slot w
-  have hlocal {B : Type*} [Fintype B] (b : B ↪ FundedMeasurement n) (i j : FundedVertex n O) (hpriv : i.IsPaymentPrivate)
+  have hlocal {k : ℕ} (b : Fin k ↪ FundedMeasurement n) (i j : FundedVertex n O) (hpriv : i.IsPaymentPrivate)
       (hblock : ∀ s : FundedMeasurement n, i ∈ (s.shape hn).footprint → s ∈ Set.range b) :
       ∑ t, W (b t) * (b t).matrix shift id i j = 0 := by
     refine (blockSum slot b w (fun s => s.matrix shift id i j) ?_).trans (hz i j hpriv)
@@ -589,7 +599,7 @@ theorem fundedCoefficients_of_privateRows {n m : ℕ} {O : Type*} (hn : 0 < n)
     intro z
     have hh := hlocal (threeNames a c p q h) (.pairPrivate a c (fundedPrivatePair p q h)) z trivial
       (fun s hs => threeNames_of_private_member hn a c p q h s hs)
-    simpa [threeNames, Fin.sum_univ_succ, add_assoc] using hh
+    simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, threeNames, Fin.sum_univ_succ, add_assoc] using hh
   have hall (s : FundedMeasurement n) : W s = 0 := by
     cases s with
     | five a c p color t => exact congrFun (hfive a c p color) t
@@ -697,10 +707,28 @@ private theorem inGroup_mem_primary {n : ℕ} {O : Type*} (a : Fin 2) (p : Funde
     (g : Fin (fundedGroups n)) (j : Fin 2) (h : inGroup p g j ≠ 0) :
     (FundedVertex.publicInput (O := O) a g j) ∈ primaryFootprint a p := by
   rcases p with ⟨g',b⟩
-  have hg : g' = g := by by_contra he; exact h (by simp [inGroup, he])
+  simp only [inGroup, Prod.fst, Prod.snd] at h
+  have hg : g' = g := by
+    by_contra he
+    exact h (if_neg he)
   subst g'
-  fin_cases b <;> fin_cases j <;> norm_num [inGroup, primary] at h
-  all_goals first | exact primary_mem_of_incident a g _ 0 | exact primary_mem_of_incident a g _ 1
+  rw [if_pos rfl] at h
+  have hb : b.val = 2 ∨ b.val = j.val := by
+    by_contra he
+    exact h (if_neg he)
+  rcases hb with hsum | hsingle
+  · have he : incidentPrimary (n := n) g j 1 = (g, b) := by
+      apply Prod.ext rfl
+      apply Fin.ext
+      simpa [incidentPrimary] using hsum.symm
+    rw [← he]
+    exact primary_mem_of_incident (n := n) (O := O) a g j 1
+  · have he : incidentPrimary (n := n) g j 0 = (g, b) := by
+      apply Prod.ext rfl
+      apply Fin.ext
+      simpa [incidentPrimary] using hsingle.symm
+    rw [← he]
+    exact primary_mem_of_incident (n := n) (O := O) a g j 0
 
 /-- Pay the literal D-module row, without a sparsity hypothesis about
 `paidFirst`, and without replacing it by a new free elementary first. -/
@@ -724,7 +752,7 @@ theorem paidFirst_support {n : ℕ} {Q T O : Type*} (hn : 0 < n) (a : Fin 2)
       subst t'
       have hpair : fundedPrivatePair (A.left t) (A.right t) (A.distinct t) =
           fundedPrivatePair (A.right t) (A.left t) (Ne.symm (A.distinct t)) :=
-        fundedPrimaryPair_swap _ _ _
+        fundedPrimaryPair_swap (A.left t) (A.right t) (A.distinct t)
       fin_cases k
       · exact Finset.mem_singleton_self _
       · exact Finset.mem_insert_self _ _
