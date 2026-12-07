@@ -89,7 +89,7 @@ theorem elect_registered_material_planes (hn : materialProviderThreshold ≤ n)
         ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ γ, (T γ).avoids A coords f₀ w t := by
   have hdim : max (absoluteBoundedSparseGramFee 846).choose
       (absoluteSmallPivotRegisterCapacity 846).choose ≤ n := (le_max_right _ _).trans hn
-  obtain ⟨w, hw, all⟩ := electAffineBoundedRealSparseExclusion (I := I) (N := N) (J := Jh)
+  obtain ⟨w, hw, all⟩ := electAffineBoundedRealSparseExclusion (I := I) (M := M) (N := N) (J := Jh)
     (p := p) (a := n - 2) (v := v) 846 hdim h₀ h₁ h₂ window ho hne
   refine ⟨w, hw, ?_⟩
   intro A coords f₀ hf Γ _ T
@@ -178,13 +178,14 @@ theorem MeasuredScoreRows.sparse_of_registered_tests
     exact Finset.sum_eq_zero fun k _ ↦ by rw [T.support k i j h, mul_zero]
   refine ⟨sym, ?_, supp⟩
   by_contra! rank
+  change 2 < Z.rank at rank
   have nz : Z ≠ 0 := by
     intro h
     change 2 < Z.rank at rank
     simp [h] at rank
   have count : unrelatedCount T.unrelated (fun i ↦ T.weight i * c i) ≤ 3*n :=
     le_of_not_gt (long c hc)
-  exact small Z sym nz supp (by omega) (T.bounded c hc count)
+  exact small Z sym nz supp (show 3 ≤ Z.rank by omega) (T.bounded c hc count)
     (sampled_gram_zero_of_score_relation R T.row P T.restrict T.reading c hc)
 
 end RowIdentities
@@ -262,7 +263,7 @@ def MarkedRowReading {r b : ℕ} (A : FiniteJetAtlas I M)
     (R : Matrix (Fin r) (Fin b) ℝ) (unrelated : Finset (Fin r)) (weight : Fin r → ℝ) : Prop :=
   ∃ read : (Fin b → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,
     ∀ c : Fin r → ℝ, 3*n < unrelatedCount unrelated (fun i ↦ weight i * c i) →
-      ∃ j (x : MarkX), center j = base ∧ (S j).foot x = y ∧ x ∈ (S j).host ∧ (S j).active x ∧
+      ∃ (j : Ω) (x : MarkX), center j = base ∧ (S j).foot x = y ∧ x ∈ (S j).host ∧ (S j).active x ∧
         ∃ scale : ℝ, scale ≠ 0 ∧
           (S j).test (x,materialScoreJets A coords f₀ base (t,y)) = scale • read (R.transpose.mulVec c)
 
@@ -320,6 +321,7 @@ theorem MaterialIncidenceReadings.excludes {Λ : Type*} {A : FiniteJetAtlas I M}
     (Q c).excludes protectedNames names (extChartAt I (c : M)).target
       (fun y ↦ materialScoreJets A coords f₀ c (t,y)) := by
   apply raw c
+  dsimp only [MaterialScoreChart.sparse]
   intro y hy hdom e he s hs
   obtain ⟨γ,hc,rows,marks⟩ := actual y hy hdom e he s hs
   exact h.sparse_rows γ y (by rw [hc]; exact hy) _ rows marks
@@ -529,7 +531,8 @@ theorem exists_physical_masks_for_score_lists {n q d : ℕ} (hn : materialProvid
     ∃ siteMenu : Set (Site → M → ℝ), ∃ lineMenu : Set (RetainedOldLineName n → M → ℝ),
       siteMenu.Countable ∧ lineMenu.Countable ∧ ∃ A : RetainedPlanePoint n → Set M,
       (∀ p, IsOpen (A p) ∧ closure (A p) ⊆ Upt p) ∧
-      (∀ x w, w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range (oldPointSlot name), w i = 0) →
+      (∀ (x : M) (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 →
+        (∀ i ∉ range (oldPointSlot name), w i = 0) →
         ∃ p, x ∈ A p) ∧
       (∀ l x, x ∈ F l ↔ ∃ j : FlagLabel (RetainedOldLineName n) (RetainedPlanePoint n ⊕ O),
         j.1 = l ∧ Issued r j ∧ (∑ a, flagVector r j a • firsts x a) = 0) ∧
