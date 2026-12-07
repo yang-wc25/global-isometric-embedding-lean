@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:35:24Z",
+  "commit_sha": "af69f7e48ef1bee9d7cedfc5a66f3938198fc30b",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 33,
+    "removed": 16
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.SignedSheetAssembly",
+    "CriticalEmbedding.Endpoint.QuarticWeightEndpoint",
+    "CriticalEmbedding.Endpoint.ReferenceWeightEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.ofTensorBasis",
+    "CriticalEmbedding.Endpoint.InstalledPencilRows.kernelEquiv",
+    "CriticalEmbedding.Endpoint.MaterialRankInertia.signedSheetFamilies",
+    "CriticalEmbedding.Endpoint.PhysicalSheetPoint.openedPhase",
+    "CriticalEmbedding.Endpoint.exists_fixed_weight_endpoint",
+    "CriticalEmbedding.Endpoint.LocalCorrectionSystem.Reached.amplitude_power",
+    "CriticalEmbedding.Endpoint.EndpointReferenceTable.before_step",
+    "CriticalEmbedding.Endpoint.exists_reference_weight_endpoint",
+    "CriticalEmbedding.Endpoint.ReferenceWeightPreparation.realizes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/SignedSheetAssembly.lean": {
+      "bytes": 29374,
+      "git_blob_sha": "79f7040760709615a00037951b54bb6d7771ae1c"
+    },
+    "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean": {
+      "bytes": 30470,
+      "git_blob_sha": "38d13efbe10fcd5b1457314fd1aca2cd636ed2d4"
+    },
+    "CriticalEmbedding/Endpoint/ReferenceWeightEndpoint.lean": {
+      "bytes": 25408,
+      "git_blob_sha": "0f50955fa652d380b8f3c563696d5d015db6fba6"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Endpoint/QuarticWeightEndpoint.lean:359: caps that still admit its first state. The atlas price, reserve and the blocks"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.SignedSheetAssembly CriticalEmbedding.Endpoint.QuarticWeightEndpoint CriticalEmbedding.Endpoint.ReferenceWeightEndpoint",
+      "exit_code": 1,
+      "duration_sec": 22.32,
+      "output_bytes": 597428
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 40.93
+}
