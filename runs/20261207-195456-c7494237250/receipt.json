@@ -1,0 +1,111 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T19:56:18Z",
+  "commit_sha": "196976c3cab824d0c19f178f7615889158e093df",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 18,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedFiniteNaturality",
+    "CriticalEmbedding.Coefficients.RelativeCoverCone",
+    "CriticalEmbedding.Coefficients.RectangleThomUniqueness",
+    "CriticalEmbedding.Coefficients.NestedNormalFlagFiltration",
+    "CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover",
+    "CriticalEmbedding.Coefficients.NativeSubcriticalThom",
+    "CriticalEmbedding.Coefficients.NativeMovingMaterialRows",
+    "CriticalEmbedding.Coefficients.PhysicalBaselineRelations",
+    "CriticalEmbedding.Coefficients.RewrittenSparseTests",
+    "CriticalEmbedding.Coefficients.IntegralSparseWindow"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.IntegralHomologyComparison.chain_isIso",
+    "CriticalEmbedding.Coefficients.SignedFiniteNaturality.original_pair_comparison_of_finite_generators",
+    "CriticalEmbedding.Coefficients.RectangleThomUniqueness.original_refinement_isIso",
+    "CriticalEmbedding.Coefficients.NestedNormalFlags.originalFiltration",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.retained_energy_generator_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.native_subcritical_relative",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.erased_measured_span",
+    "CriticalEmbedding.Coefficients.electPhysicalBaselineRankTests",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_rewritten_union_kernel",
+    "CriticalEmbedding.Coefficients.electIntegralSparseRelationWindow"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedFiniteNaturality.lean": {
+      "bytes": 10281,
+      "git_blob_sha": "398e500af64764fd60ea98f6b9dc4c3ab9842906"
+    },
+    "CriticalEmbedding/Coefficients/RelativeCoverCone.lean": {
+      "bytes": 14841,
+      "git_blob_sha": "f0bc356fb442026c9d5df4d5fe2293ef1c7445b1"
+    },
+    "CriticalEmbedding/Coefficients/RectangleThomUniqueness.lean": {
+      "bytes": 9204,
+      "git_blob_sha": "07ecd4f1dd969ba0b31fa8e7c6c5c5ab7a14f7ad"
+    },
+    "CriticalEmbedding/Coefficients/NestedNormalFlagFiltration.lean": {
+      "bytes": 12794,
+      "git_blob_sha": "ba3cfc62b761b4a87ab533cf9316d930c803d095"
+    },
+    "CriticalEmbedding/Coefficients/RetainedEnergyGeneratorCover.lean": {
+      "bytes": 16242,
+      "git_blob_sha": "72a94a9ef916d39202e36bcd7dce0633046d2e5d"
+    },
+    "CriticalEmbedding/Coefficients/NativeSubcriticalThom.lean": {
+      "bytes": 9753,
+      "git_blob_sha": "0cd2c934cde48ac99904d1ae36683026529505f8"
+    },
+    "CriticalEmbedding/Coefficients/NativeMovingMaterialRows.lean": {
+      "bytes": 23331,
+      "git_blob_sha": "8d9a892bdb3036072ac98e66ffbbc43677647cf0"
+    },
+    "CriticalEmbedding/Coefficients/PhysicalBaselineRelations.lean": {
+      "bytes": 26956,
+      "git_blob_sha": "542669b258a8d246999fa6a4ffc206c4fed5e6ef"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenSparseTests.lean": {
+      "bytes": 19989,
+      "git_blob_sha": "05eddab115b6b8b18701ec961640a0d1114a1ba3"
+    },
+    "CriticalEmbedding/Coefficients/IntegralSparseWindow.lean": {
+      "bytes": 33129,
+      "git_blob_sha": "22954b56f21089eb00ac34a95510361241c730bd"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedFiniteNaturality CriticalEmbedding.Coefficients.RelativeCoverCone CriticalEmbedding.Coefficients.RectangleThomUniqueness CriticalEmbedding.Coefficients.NestedNormalFlagFiltration CriticalEmbedding.Coefficients.RetainedEnergyGeneratorCover CriticalEmbedding.Coefficients.NativeSubcriticalThom CriticalEmbedding.Coefficients.NativeMovingMaterialRows CriticalEmbedding.Coefficients.PhysicalBaselineRelations CriticalEmbedding.Coefficients.RewrittenSparseTests CriticalEmbedding.Coefficients.IntegralSparseWindow",
+      "exit_code": 1,
+      "duration_sec": 43.47,
+      "output_bytes": 699082
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 86.94
+}
