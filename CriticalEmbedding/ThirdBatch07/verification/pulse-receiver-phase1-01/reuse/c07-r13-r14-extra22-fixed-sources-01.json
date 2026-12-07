@@ -1,0 +1,421 @@
+{
+  "fixed_original_project_45dbfae": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+  "project_missing_sources": {
+    "CriticalEmbedding.Installation.PulsePrimitive": {
+      "provider": "project",
+      "fixed_original_git": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "own_exists": false,
+      "own_matches": false,
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "source_identity": {
+        "bytes": 7995,
+        "git": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+        "sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694"
+      }
+    },
+    "CriticalEmbedding.Installation.PulseWindowAcceleration": {
+      "provider": "project",
+      "fixed_original_git": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "own_exists": false,
+      "own_matches": false,
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "source_identity": {
+        "bytes": 6833,
+        "git": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+        "sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77"
+      }
+    },
+    "CriticalEmbedding.Installation.PulseWindowReserve": {
+      "provider": "project",
+      "fixed_original_git": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "own_exists": false,
+      "own_matches": false,
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "source_identity": {
+        "bytes": 7754,
+        "git": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+        "sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4"
+      }
+    },
+    "CriticalEmbedding.Installation.PulseWindows": {
+      "provider": "project",
+      "fixed_original_git": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "own_exists": false,
+      "own_matches": false,
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/Installation/PulseWindows.lean",
+      "source_identity": {
+        "bytes": 6373,
+        "git": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+        "sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f"
+      }
+    }
+  },
+  "extra22_source_and_verified_complete_current_providers": {
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/Analysis/Calculus/Deriv/Polynomial.lean",
+      "relative_source": "Mathlib/Analysis/Calculus/Deriv/Polynomial.lean",
+      "source_identity": {
+        "bytes": 6015,
+        "git": "49eec41e8f4e071d1f026af871e0f174599df80d",
+        "sha256": "5131dceeeab71a2f61f2b570ebab47e6131e55cbf9a070724226aacf2b35e845"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/b1a940cedd9f/vendor/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/Analysis/SpecialFunctions/PolynomialExp.lean",
+      "relative_source": "Mathlib/Analysis/SpecialFunctions/PolynomialExp.lean",
+      "source_identity": {
+        "bytes": 979,
+        "git": "8393c10aafce539a2dd45a25252963e7db3cd9cd",
+        "sha256": "bfc688d80262071299bd18fd626fc25b939f543e4480d408c3940ae40a87a86c"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/b1a940cedd9f/vendor/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+      "relative_source": "Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean",
+      "source_identity": {
+        "bytes": 9708,
+        "git": "e4e83840422098d39f2666790b5c982f97f40f4e",
+        "sha256": "4fc724b4fc7b4f2747b439e04860ae393ad19fe0d6c1b1b9d75885dc4914c512"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/b1a940cedd9f/vendor/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "Mathlib.Analysis.SpecialFunctions.PolynomialExp"
+      ]
+    },
+    "Mathlib.Geometry.Manifold.Instances.Real": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/Geometry/Manifold/Instances/Real.lean",
+      "relative_source": "Mathlib/Geometry/Manifold/Instances/Real.lean",
+      "source_identity": {
+        "bytes": 23168,
+        "git": "e868f42d055d1bfd8416fa35dc0505a938e8437c",
+        "sha256": "a91af978474fe914dad25c98247f16104f8832cea4b3d6434cee7ff4438791df"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Covering.Besicovitch": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Covering/Besicovitch.lean",
+      "relative_source": "Mathlib/MeasureTheory/Covering/Besicovitch.lean",
+      "source_identity": {
+        "bytes": 57894,
+        "git": "ca75ece50ff8fbd543278fca49209555d72965ef",
+        "sha256": "86e7e198048461599fb9c7d3030f8e971c270c5cd45826362772a2c0c6e4cda7"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Covering.Differentiation"
+      ]
+    },
+    "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean",
+      "relative_source": "Mathlib/MeasureTheory/Covering/BesicovitchVectorSpace.lean",
+      "source_identity": {
+        "bytes": 24309,
+        "git": "099cb361cf8321c69c3f81dba99047f52ae5313b",
+        "sha256": "dee90a5d3d51c2acedd4eaad4184c11e10ca2c2d6fe5827abb5f3301edfb2bad"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Covering.Besicovitch"
+      ]
+    },
+    "Mathlib.MeasureTheory.Covering.Differentiation": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Covering/Differentiation.lean",
+      "relative_source": "Mathlib/MeasureTheory/Covering/Differentiation.lean",
+      "source_identity": {
+        "bytes": 49174,
+        "git": "de86cf3f6bffa2c9daf2d5236c18ece039517d01",
+        "sha256": "70a078e3568934b2d9e1c4b14fd54667f702385b147593b128c994a4fcc8bf26"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Covering.VitaliFamily",
+        "Mathlib.MeasureTheory.Integral.Average",
+        "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue",
+        "Mathlib.MeasureTheory.Function.AEMeasurableOrder"
+      ]
+    },
+    "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Covering/VitaliFamily.lean",
+      "relative_source": "Mathlib/MeasureTheory/Covering/VitaliFamily.lean",
+      "source_identity": {
+        "bytes": 13960,
+        "git": "39f485fac5c75fe1fad2e98d9968694d07cf6ee7",
+        "sha256": "6fc5c4f7196fc964f03a8bc54c4bc43e664ffd08731a76c26b9519588b8a73a8"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Function/AEEqOfLIntegral.lean",
+      "relative_source": "Mathlib/MeasureTheory/Function/AEEqOfLIntegral.lean",
+      "source_identity": {
+        "bytes": 11568,
+        "git": "aa0f041b45d2d1151d0fe936d0c058d96ee3ebc2",
+        "sha256": "2552df1639364d2b59e3b87997cffb9317a446a0772f22d823f3e8fda44e7705"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal"
+      ]
+    },
+    "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Function/AEMeasurableOrder.lean",
+      "relative_source": "Mathlib/MeasureTheory/Function/AEMeasurableOrder.lean",
+      "source_identity": {
+        "bytes": 5464,
+        "git": "bde0bdd82b4c1b7d1657b86815bd526729d1128b",
+        "sha256": "86222f2d398a613fdac93dff6bddc8bbd81b81aa95fe1878374f840e73bded6a"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Function.Jacobian": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Function/Jacobian.lean",
+      "relative_source": "Mathlib/MeasureTheory/Function/Jacobian.lean",
+      "source_identity": {
+        "bytes": 70593,
+        "git": "31b6014f2af1bf819e84799e91261cccbc9ef01c",
+        "sha256": "4417c2ca44bbf248789bdd134be202305e9faea7fca16666478367c8d93adf4d"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace"
+      ]
+    },
+    "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Function/JacobianOneDim.lean",
+      "relative_source": "Mathlib/MeasureTheory/Function/JacobianOneDim.lean",
+      "source_identity": {
+        "bytes": 30401,
+        "git": "e8e59e8b1a5058fd591da48e9c70acae6fd1f8e3",
+        "sha256": "9148d1e1a9b5751df5ee2785e1286496c9b091b10065cc848599db14e746ec8b"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Function.Jacobian"
+      ]
+    },
+    "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Function/StronglyMeasurable/ENNReal.lean",
+      "relative_source": "Mathlib/MeasureTheory/Function/StronglyMeasurable/ENNReal.lean",
+      "source_identity": {
+        "bytes": 1245,
+        "git": "853d0b89b010465ecba2b814d0b8ed03971ed860",
+        "sha256": "8385d333e1ff727037071cd5ddbb8cb102ca1b488c31ac15fc8201e6f5af9b02"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Integral.Average": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Integral/Average.lean",
+      "relative_source": "Mathlib/MeasureTheory/Integral/Average.lean",
+      "source_identity": {
+        "bytes": 45855,
+        "git": "77897017aa5e49191584fdfad483b58f933922a9",
+        "sha256": "5cf142f700bade03ca6b46e726c0c474a59f5ff63577ef8245a22492723386e9"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Integral/IntervalIntegral/IntegrationByParts.lean",
+      "relative_source": "Mathlib/MeasureTheory/Integral/IntervalIntegral/IntegrationByParts.lean",
+      "source_identity": {
+        "bytes": 30289,
+        "git": "8d024c9b4c64e87c9f044cec7b970d4b15dcc59b",
+        "sha256": "16587378a176e894ee310793f3569d883bf49fe5750443e656b4adea5b15d6bf"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Function.JacobianOneDim"
+      ]
+    },
+    "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Measure/Decomposition/Hahn.lean",
+      "relative_source": "Mathlib/MeasureTheory/Measure/Decomposition/Hahn.lean",
+      "source_identity": {
+        "bytes": 9170,
+        "git": "88df229fc39d81811b75e94b028b164313cf8fdc",
+        "sha256": "4336e6727f909ee635460366616f69c15078ebbcc894aee170eda593cfdc8fc3"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean",
+      "relative_source": "Mathlib/MeasureTheory/Measure/Decomposition/Lebesgue.lean",
+      "source_identity": {
+        "bytes": 59644,
+        "git": "5c3da308a0330636e90f652e1ff63aeed9c6322f",
+        "sha256": "e319c789e0b0dea182087787be33708b47c1542c0c4833c270482a7c2beb5149"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": [
+        "Mathlib.MeasureTheory.Function.AEEqOfLIntegral",
+        "Mathlib.MeasureTheory.Measure.Decomposition.Hahn",
+        "Mathlib.MeasureTheory.Measure.Sub"
+      ]
+    },
+    "Mathlib.MeasureTheory.Measure.Sub": {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source_path": "/tmp/c07-recovery-mathlib-56a00585/Mathlib/MeasureTheory/Measure/Sub.lean",
+      "relative_source": "Mathlib/MeasureTheory/Measure/Sub.lean",
+      "source_identity": {
+        "bytes": 6172,
+        "git": "fb289e43b457df2bf498be6ed0e7a1bb4e3c5830",
+        "sha256": "7255179e0ec6689998e84bb02b660d7499d67aeb71ee758a80914fc3142b5172"
+      },
+      "complete_object_providers": [
+        "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+        "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+      ],
+      "direct_imports_among_extra_22": []
+    },
+    "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean",
+      "relative_source": "src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean",
+      "source_identity": {
+        "bytes": 3423,
+        "git": "f328f16487e368f9fe1883da33227a01cb7d9db1",
+        "sha256": "b4f09dfc7e59da53a71ef8b28b9b39396f45d0a42344e31b9f68e2033c625c0f"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": [
+        "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+        "Mathlib.Geometry.Manifold.Instances.Real"
+      ]
+    },
+    "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean",
+      "relative_source": "src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean",
+      "source_identity": {
+        "bytes": 5460,
+        "git": "00041e55b5f1b47e4ccc1b8c05efe9d97ec3ab8c",
+        "sha256": "02e7a13b0ece4bb468f28651cc95bc6aaba8283adcef85bc4e55f35558688474"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": []
+    },
+    "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean",
+      "relative_source": "src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean",
+      "source_identity": {
+        "bytes": 9197,
+        "git": "33efc7eb21f4481a24f93f6de1bc74cc7984af56",
+        "sha256": "a5c9f7e3d7b8171924b4813a4b926e74f6ebdcb23672f31de686f5144083ae42"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": [
+        "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+        "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts"
+      ]
+    },
+    "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean",
+      "relative_source": "src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean",
+      "source_identity": {
+        "bytes": 3659,
+        "git": "ef444c23c2e14e1f494275484d7ae4242920489c",
+        "sha256": "26be796f243c7bccedbfc365f268a3ceed3d04ebe3c1b55f4aca4cd3290bbedd"
+      },
+      "complete_object_providers": [],
+      "direct_imports_among_extra_22": []
+    }
+  }
+}

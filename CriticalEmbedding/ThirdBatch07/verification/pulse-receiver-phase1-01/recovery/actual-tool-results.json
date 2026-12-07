@@ -1,0 +1,87 @@
+{
+  "attempt02": {
+    "chunk_id": "b93f7b",
+    "wall_time_seconds": 0.000058448,
+    "exit_code": 75,
+    "original_token_count": 14,
+    "output": "{\"state\": \"LOCK_UNAVAILABLE_NO_NATIVE\", \"commands\": []}\n"
+  },
+  "attempt03": {
+    "chunk_id": "8f3bdd",
+    "wall_time_seconds": 0.000028813,
+    "exit_code": 75,
+    "original_token_count": 14,
+    "output": "{\"state\": \"LOCK_UNAVAILABLE_NO_NATIVE\", \"commands\": []}\n"
+  },
+  "pure_parser_eight_cases": {
+    "chunk_id": "169310",
+    "wall_time_seconds": 0.000052899,
+    "exit_code": 0,
+    "original_token_count": 150,
+    "output": "{\"bytes\": 13721, \"git\": \"345c78040fad7256d07e72b4531d3372bb68c0dd\", \"sha256\": \"81d80092900f31d805670e9f61a84f09ea2bffa9319edd9ff7e873bc0b10b8de\", \"actual_pure_output_parser_cases\": [{\"case\": \"plain\", \"accepted\": true}, {\"case\": \"known_status\", \"accepted\": true}, {\"case\": \"axiom_only\", \"accepted\": false}, {\"case\": \"empty_type\", \"accepted\": false}, {\"case\": \"unknown_warning\", \"accepted\": false}, {\"case\": \"wrong_status_path\", \"accepted\": false}, {\"case\": \"duplicate_status\", \"accepted\": false}, {\"case\": \"omission\", \"accepted\": false}], \"attempt03_directory_exists\": false, \"native_commands\": 0}\n"
+  },
+  "pure_parser_empty_axiom_cases": {
+    "chunk_id": "1ba9c5",
+    "wall_time_seconds": 0.000023906,
+    "exit_code": 0,
+    "original_token_count": 72,
+    "output": "{\"bytes\": 13755, \"git\": \"b99d28c7c8ee188ab55bc5f218aec8c42395adc0\", \"sha256\": \"e640f311182991dc97b822ed9e981ae98330b479502afb634373713444af72d8\", \"empty_axioms_with_separate_type_accepted\": true, \"empty_axiom_only_rejected\": true, \"output_directory_exists\": false, \"native_commands\": 0}\n"
+  },
+  "after02_original_receipt_read": [
+    {
+      "label": "q1-attempt03",
+      "bytes": 9052,
+      "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+      "sha256": "b66fe3054bc7ea65cad37882f5cfeb7e1ec20a1096e5711f92412a0db8135810",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "raw_logs": []
+    },
+    {
+      "label": "r4-consumer-r5-attempt01",
+      "bytes": 14193,
+      "git": "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+      "sha256": "62ab95c22589a1f664e5a7dc67d4a2e298927a35e0ff07d2474d0c5a4bfb275e",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "raw_logs": [
+        "prior-r4/native.log",
+        "prior-r4/producer-strict.log"
+      ]
+    },
+    {
+      "label": "q2-consumer-q3-attempt01",
+      "bytes": 15883,
+      "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+      "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "raw_logs": [
+        "prior-q2/native.log",
+        "prior-q2/producer-strict.log"
+      ]
+    },
+    {
+      "label": "r6-consumer-r11-attempt01",
+      "bytes": 13908,
+      "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+      "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492",
+      "state": "WAITING_FOR_LOCK",
+      "commands": [],
+      "raw_logs": [
+        "prior-r6/native.log",
+        "prior-r6/producer-strict.log"
+      ]
+    },
+    {
+      "label": "recovery-q1-attempt02",
+      "bytes": 9329,
+      "git": "bf152b00058734792cbfe1a43e4f61539f6f45a0",
+      "sha256": "a750113d4d24760ddae0d9ce08f2ce12ce6a88487a9a7de33bd3b7dd5df2194e",
+      "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+      "commands": [],
+      "raw_logs": []
+    }
+  ],
+  "preparation_note": "One apply_patch draft was rejected for multiple operations targeting the same path. It was replaced by a valid Update patch before any attempt03 invocation. All compiler invocations for 02 and 03 remain zero."
+}

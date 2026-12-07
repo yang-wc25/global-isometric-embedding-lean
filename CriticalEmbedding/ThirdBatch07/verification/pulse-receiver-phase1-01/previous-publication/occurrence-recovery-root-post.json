@@ -1,0 +1,392 @@
+{
+  "kind": "Actual root fixed-commit full publication readback; not a Lean gate",
+  "commit": "d04c742563a84f09f6248d2f6c2ad4c2aba503e5",
+  "parent": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+  "tree": "ff74dc009ead26c32a843579ecf5eccfa31bcdd1",
+  "publication": {
+    "expected_sha": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+    "force": false,
+    "actual_ref_updates": 1,
+    "response": {
+      "success": true
+    },
+    "immediate_main": "d04c742563a84f09f6248d2f6c2ad4c2aba503e5"
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "added": 32,
+    "modified": 2,
+    "deleted": 0
+  },
+  "tree_audit": {
+    "root": "ff74dc009ead26c32a843579ecf5eccfa31bcdd1",
+    "ce": "f1e46975e5f26d0e27f1868a54476086b74822b2",
+    "own": "3bef20c3982008f7416332d7561bec26891d9811",
+    "rootSiblings": 12,
+    "ceSiblings": 29,
+    "oldLeaves": 401,
+    "newLeaves": 433,
+    "unchangedOldLeaves": 399,
+    "added": 32,
+    "modified": 2,
+    "deleted": 0
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 41343,
+      "git": "617da3e041ccbe284dbbf81dcf4b456747d3ce26",
+      "sha256": "8c5c34ccafeb5b3184b1f1e2c6881037c1569ace8392c56128f3cad8082666d7",
+      "full_text_exact": true,
+      "reported_sha": "617da3e041ccbe284dbbf81dcf4b456747d3ce26"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "bytes": 72192,
+      "git": "7b648c4e5465297a38dc8a9b72da2158effe074f",
+      "sha256": "7dad1e3bd555464b71972c85aac18517a6a320d6dd6fd611461c2eb2a8386f51",
+      "full_text_exact": true,
+      "reported_sha": "7b648c4e5465297a38dc8a9b72da2158effe074f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/CURRENT_GATES.json",
+      "bytes": 2387,
+      "git": "5690be39df2d2467d9abea55a3b0dd3609c892fd",
+      "sha256": "45b4c5f2474eba76de4c148ab2e7999ada66faabcc2bd3167a281de6aa67ce8d",
+      "full_text_exact": true,
+      "reported_sha": "5690be39df2d2467d9abea55a3b0dd3609c892fd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/document-appends.json",
+      "bytes": 1368,
+      "git": "f268564fa546833e4d1c89d524828ee533a0a9e7",
+      "sha256": "a4dfd6d800de3873b0ac2ac27306c1c7fc720b9812a2aeaab1f456ddb0c3f529",
+      "full_text_exact": true,
+      "reported_sha": "f268564fa546833e4d1c89d524828ee533a0a9e7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/MANIFEST.json",
+      "bytes": 11407,
+      "git": "c35fdbd7b63a1750a83d75c8ec3f5e6d4974a415",
+      "sha256": "e2fd333fe4934fcc44082d75b95f113e992ad64acc67d6beaa5b60d20fd0dbb3",
+      "full_text_exact": true,
+      "reported_sha": "c35fdbd7b63a1750a83d75c8ec3f5e6d4974a415"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/previous-publication/master-carrier-independent-post.json",
+      "bytes": 1856,
+      "git": "033405917b0df3754825dfde9bd8b05d1d741e36",
+      "sha256": "d54afa09391c479d8d0ff88ee2437482755a9eff61c147979e4525dbea2fdc92",
+      "full_text_exact": true,
+      "reported_sha": "033405917b0df3754825dfde9bd8b05d1d741e36"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/previous-publication/master-carrier-root-post.json",
+      "bytes": 10694,
+      "git": "d440a51bdd1894db38c8a320178cfc0f5908e4ab",
+      "sha256": "fa1e1e9642e953e4e5066e4e0edb5e9d6989c6348606cf960be069d87ff77cfc",
+      "full_text_exact": true,
+      "reported_sha": "d440a51bdd1894db38c8a320178cfc0f5908e4ab"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/README.md",
+      "bytes": 7621,
+      "git": "7a31167765f54d744bbaad3e5153f7082ad74235",
+      "sha256": "cc43307b7833ef0ba1b50c65dd65966e0e77c82ea5110c85f9b2bdf88edf0bc9",
+      "full_text_exact": true,
+      "reported_sha": "7a31167765f54d744bbaad3e5153f7082ad74235"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/actual-tool-results.json",
+      "bytes": 5043,
+      "git": "768a0d94002bbb7dff948ac200ea077de2229f2b",
+      "sha256": "16528839c4ce6165f2377900e5389795a0d6c06d09343231a4167348a8192d45",
+      "full_text_exact": true,
+      "reported_sha": "768a0d94002bbb7dff948ac200ea077de2229f2b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/incomplete-first-inspection.md",
+      "bytes": 639,
+      "git": "b222970de223da2f1e03b2343aec27ec4af28432",
+      "sha256": "f187e0deb938926493437c17e134b5ed207c23250ffbe15e3d93298256e95584",
+      "full_text_exact": true,
+      "reported_sha": "b222970de223da2f1e03b2343aec27ec4af28432"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/independent-control-audit.md",
+      "bytes": 3746,
+      "git": "ccd9064c99f991771bb61164b04694fb4ed4ca2d",
+      "sha256": "3dcd3ef0ae5adf70dabe3bb97dabfe37ebb89419639f40772b2b63ade70d6055",
+      "full_text_exact": true,
+      "reported_sha": "ccd9064c99f991771bb61164b04694fb4ed4ca2d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/independent-frozen-inputs.json",
+      "bytes": 24719,
+      "git": "0fdbe1f6e08abdb452c213bf9954bbc547e03f6b",
+      "sha256": "ae8f905e187edc33b33e561caf922d99679db468081a8bae2ce7532b98296ab9",
+      "full_text_exact": true,
+      "reported_sha": "0fdbe1f6e08abdb452c213bf9954bbc547e03f6b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/inspect-same-environment-recovery.py",
+      "bytes": 6374,
+      "git": "4fc01feee3a80ec40016d0df0c019919f5defd0d",
+      "sha256": "e55f688a3dc439833e8f8c6b5ff744bad944dd486d2a38235271e3d32a1ec2bf",
+      "full_text_exact": true,
+      "reported_sha": "4fc01feee3a80ec40016d0df0c019919f5defd0d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/original-queue-inspection.json",
+      "bytes": 61537,
+      "git": "c78658295f8c9f69165584780efae02f2659ad11",
+      "sha256": "fc81fe169383f0f905346c9647efc80e16a8fbba90c3ae5cef543841f79233c9",
+      "full_text_exact": true,
+      "reported_sha": "c78658295f8c9f69165584780efae02f2659ad11"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/q1-attempt01-no-lock-receipt.json",
+      "bytes": 9329,
+      "git": "1a6851c4a0299591b542ae1953949e5e282666a2",
+      "sha256": "430c93496a8bbdef374368911c13c9331553ad616bf923863ea384a176076ea3",
+      "full_text_exact": true,
+      "reported_sha": "1a6851c4a0299591b542ae1953949e5e282666a2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/run-recovery-q1-01.py",
+      "bytes": 9866,
+      "git": "dfffc679dd070733a7ccf439b5b15bf80485eb6c",
+      "sha256": "247ce56f14e1c12655c6bcee5dfbece63ce033c629dc4afbb8b830f0c107595e",
+      "full_text_exact": true,
+      "reported_sha": "dfffc679dd070733a7ccf439b5b15bf80485eb6c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/verify-runtime-recovery.py",
+      "bytes": 4016,
+      "git": "9c6a63982cf67a113594ab4609372d4e31da0f89",
+      "sha256": "215bf466c58aa534edda84d43366190e381e974e57c4da81c49522121e0ea4de",
+      "full_text_exact": true,
+      "reported_sha": "9c6a63982cf67a113594ab4609372d4e31da0f89"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reuse/occurrence-routing.md",
+      "bytes": 9304,
+      "git": "4f9ab4dae6855cdf5f4b789c613d9dd523782387",
+      "sha256": "4c6fec0fbe1a4af2e07d27677f5c5342263c2b45aad5eb7c167e933d9d073677",
+      "full_text_exact": true,
+      "reported_sha": "4f9ab4dae6855cdf5f4b789c613d9dd523782387"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reuse/one-old-plane-witness.md",
+      "bytes": 4431,
+      "git": "1cf53f497b49daf46ee985f15fbeee47fa06c6a4",
+      "sha256": "75e01311d07473b2e071b6ec9f3456c8c440e4ff25ed8ec100bc632a7fc2f9cd",
+      "full_text_exact": true,
+      "reported_sha": "1cf53f497b49daf46ee985f15fbeee47fa06c6a4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reviews/independent-occurrence-routing.md",
+      "bytes": 6105,
+      "git": "2e89ee3d6528e3f16cb0bf505da8fbe90cf9a423",
+      "sha256": "4561dac6ac014c652d4cbe7b43d50e9e3837a1c6ae19de3ca8e6ec5ce5d26e82",
+      "full_text_exact": true,
+      "reported_sha": "2e89ee3d6528e3f16cb0bf505da8fbe90cf9a423"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/actual-materialization-receipt.json",
+      "bytes": 6128,
+      "git": "1b2238e66b7b2f96dfc434953c9d5658988de760",
+      "sha256": "539250184abc001b58e42fb20810dca9f19b94cb5ee8953a6889ea8e65874d05",
+      "full_text_exact": true,
+      "reported_sha": "1b2238e66b7b2f96dfc434953c9d5658988de760"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/alternative-provider-checks.json",
+      "bytes": 6674,
+      "git": "f284216940b6349b18a0cbc89e5248b1e1303c0c",
+      "sha256": "b4c13ba88d3cde65e56e81aec3a4b8f9600b19544a67e285af012b653a37c915",
+      "full_text_exact": true,
+      "reported_sha": "f284216940b6349b18a0cbc89e5248b1e1303c0c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/artifacts.jsonl.gz",
+      "bytes": 2569529,
+      "git": "9b820718f5f833121f14852d911ec9077a4153b9",
+      "sha256": "20e4e3002ce969c62f89a029413208ced6a7508616be66e48e122f7f65010057",
+      "full_remote_base64_decoded": true,
+      "full_binary_literal_equal": true,
+      "reported_sha": "9b820718f5f833121f14852d911ec9077a4153b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/compressed-inventories.json",
+      "bytes": 1861,
+      "git": "7035b6d8e5fc5a0058b2054651865b5351be09c4",
+      "sha256": "7ad2720708deacfa46de85416ec9a36d0752bca0a9c30cfb3236580680326af0",
+      "full_text_exact": true,
+      "reported_sha": "7035b6d8e5fc5a0058b2054651865b5351be09c4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/independent-materialization-post.json",
+      "bytes": 3709,
+      "git": "d06224705c5b4a1766514e30c432b9ad04e3ecd3",
+      "sha256": "06478704ecacc04c520f6d0dddf818a6988e75c5357729fa561e9cb6b1ae7058",
+      "full_text_exact": true,
+      "reported_sha": "d06224705c5b4a1766514e30c432b9ad04e3ecd3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/materialization-map.json",
+      "bytes": 155339,
+      "git": "2b873f2aacd977ad450f18b47b4c86b08b2325b9",
+      "sha256": "be5808c75f449774228f93cc73568bf3c69cc02b05e240e0a538cfc0f320e49f",
+      "full_text_exact": true,
+      "reported_sha": "2b873f2aacd977ad450f18b47b4c86b08b2325b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/mathlib-sources.jsonl.gz",
+      "bytes": 281620,
+      "git": "29533e812b846ba1633d98714fc0029e6e4a615f",
+      "sha256": "459ebaccbefeb6a407439f2ba28861437fb54f322724ea30b64a37b9b258914f",
+      "full_remote_base64_decoded": true,
+      "full_binary_literal_equal": true,
+      "reported_sha": "29533e812b846ba1633d98714fc0029e6e4a615f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/provider-availability.json",
+      "bytes": 113212,
+      "git": "5385cf0f204d59e23cd36903479a47c28d3b0e84",
+      "sha256": "0aac861dcc5984803601f4d61d24eebadf5c2f77b7fe464f097644d556377ab7",
+      "full_text_exact": true,
+      "reported_sha": "5385cf0f204d59e23cd36903479a47c28d3b0e84"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/recover-private-mathlib.py",
+      "bytes": 15296,
+      "git": "5bfb65c6166b9020c5de9ae7b573342bb8f76dbc",
+      "sha256": "6f6aed56fa5173e35e8b22d6abc11e1b8e63ec7d819e3f06a63cfea53ed6dfca",
+      "full_text_exact": true,
+      "reported_sha": "5bfb65c6166b9020c5de9ae7b573342bb8f76dbc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/sources/author-fixed-source-audit.json",
+      "bytes": 7357,
+      "git": "09ab2c0cbf3a30ead787545e109a2d7035f36f39",
+      "sha256": "d297870507339e581f999df57a2add462da03e7a9be11b1e9f596a9f2adef2ec",
+      "full_text_exact": true,
+      "reported_sha": "09ab2c0cbf3a30ead787545e109a2d7035f36f39"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/sources/root-fixed-source-readback.json",
+      "bytes": 6719,
+      "git": "c8a3d6af170dc7cbbd7a875bcaf1c507ff83b3e7",
+      "sha256": "8fe42c820cc5003f69a91cc2b177313385342d969d9c37d67a6d714805790e9e",
+      "full_text_exact": true,
+      "reported_sha": "c8a3d6af170dc7cbbd7a875bcaf1c507ff83b3e7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/q1-source-recovery-review.md",
+      "bytes": 4130,
+      "git": "42ca90674cd9d26c5c871cbd95816976e986745f",
+      "sha256": "659c23173ee198602bca84b6c1c714e4ab7b491aa78c8746179fe332eff2860f",
+      "full_text_exact": true,
+      "reported_sha": "42ca90674cd9d26c5c871cbd95816976e986745f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/Q1PublicTypeAndAxioms.lean.source.txt",
+      "bytes": 377,
+      "git": "5dde678b6f4b4abdef831697d2447df7abfa675e",
+      "sha256": "fc4d4f68174fdc9de4044e8aeeba8bae172735e32b38e686177ac8852d817ab7",
+      "full_text_exact": true,
+      "reported_sha": "5dde678b6f4b4abdef831697d2447df7abfa675e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/query-and-producer-artifact-recovery.md",
+      "bytes": 4090,
+      "git": "0470e00e064c587705524d4c065eca155e4df745",
+      "sha256": "e803de53b316191144ef88d5decbe59162f5a360885ae359c7e665c9fef2e96f",
+      "full_text_exact": true,
+      "reported_sha": "0470e00e064c587705524d4c065eca155e4df745"
+    }
+  ],
+  "file_count": 34,
+  "utf8_files": 32,
+  "utf8_bytes": 618869,
+  "gzip_files": 2,
+  "gzip_bytes": 2851149,
+  "total_bytes": 3470018,
+  "readback": "All 32 text responses literally compared to reviewed full staged originals and full UTF-8/Git/SHA256 recomputed. Both fixed-commit binary files fetched with encoding=base64; all whitespace removed, complete base64 literally compared with reviewed original encoding, decoded, and binary bytes/Git/SHA256 recomputed. No output snippet substituted for a complete response. Actual immutable commit binds the audited root; all 34 blob identities match the audited owned tree.",
+  "gzip_inflate_scope": "Root pre-publication/local and independent PRE reviews cover complete inflation to actual original inventories; this root POST does not claim a second remote gzip inflation. Independent POST is requested separately.",
+  "appends": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "original": {
+        "bytes": 65555,
+        "git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+        "sha256": "b1a9b1748d3fd1d5df0cc4b3a5429e3bd2bfab1bba4307257bd9b5993ac6b90b"
+      },
+      "append": {
+        "bytes": 6637,
+        "git": "264d57c8e52f5c7484d44e3a87ffddb344564232",
+        "sha256": "c2352a00eca224e757e210957acaf015fc3b616cce61a5ab06a8626aad4cac6b"
+      },
+      "combined": {
+        "bytes": 72192,
+        "git": "7b648c4e5465297a38dc8a9b72da2158effe074f",
+        "sha256": "7dad1e3bd555464b71972c85aac18517a6a320d6dd6fd611461c2eb2a8386f51"
+      },
+      "complete_original_prefix_preserved": true
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "original": {
+        "bytes": 38308,
+        "git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+        "sha256": "3d7d5f90d8e58e62b7f6c301004fab04cff777f092f86586f56db9639a515bef"
+      },
+      "append": {
+        "bytes": 3035,
+        "git": "e5daa2223a900c6af7a1fda9715bcdf6cf15b03d",
+        "sha256": "456b4b78f97f2c9273f945465adf370706906744a4bd0baf79fc802b0f538b78"
+      },
+      "combined": {
+        "bytes": 41343,
+        "git": "617da3e041ccbe284dbbf81dcf4b456747d3ce26",
+        "sha256": "8c5c34ccafeb5b3184b1f1e2c6881037c1569ace8392c56128f3cad8082666d7"
+      },
+      "complete_original_prefix_preserved": true
+    }
+  ],
+  "manifest": {
+    "bytes": 11407,
+    "git": "c35fdbd7b63a1750a83d75c8ec3f5e6d4974a415",
+    "sha256": "e2fd333fe4934fcc44082d75b95f113e992ad64acc67d6beaa5b60d20fd0dbb3"
+  },
+  "independent_post_at_record_time": "PENDING: original audit is performing fixed-commit remote full readback",
+  "canonical_lean_changes": 0,
+  "new_proof_acceptances": 0,
+  "runtime_recovery": {
+    "state": "MATERIALIZED",
+    "actual_wrapper_exit": 0,
+    "artifacts": 50565,
+    "artifact_bytes": 3003468665,
+    "source_and_configuration_files": 3374,
+    "independent_actual_full_materialization_readback": true,
+    "interpretation": "Selected existing provider bytes in a new validation context; not restoration of every lost historical binary and not a Lean proof."
+  },
+  "recovery_q1_attempt01": {
+    "actual_wrapper_exit": 75,
+    "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+    "commands": []
+  },
+  "later_unpublished_recovery_q1_attempt02": {
+    "actual_wrapper_exit": 75,
+    "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+    "commands": [],
+    "not_part_of_this_commit": true
+  },
+  "original_four_request_final_states": "UNKNOWN; original persisted receipts remained WAITING_FOR_LOCK with zero recorded commands at the archived observations",
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "original_H7": "OPEN",
+  "exact_global_theorem": "OPEN"
+}

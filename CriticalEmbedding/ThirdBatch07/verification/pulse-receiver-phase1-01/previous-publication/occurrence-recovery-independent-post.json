@@ -1,0 +1,320 @@
+{
+  "kind": "Independent immutable publication readback and exact stage comparison",
+  "began_utc": "2026-12-06T23:48:40.748Z",
+  "completed_utc": "2026-12-06T23:50:22.425Z",
+  "commit": "d04c742563a84f09f6248d2f6c2ad4c2aba503e5",
+  "sole_parent": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+  "git_trees": {
+    "tree_head": "ff74dc009ead26c32a843579ecf5eccfa31bcdd1",
+    "tree_parent": "0520a00d5994077b87f61886b46269dd3099a24a",
+    "parent": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+    "unchanged_root_siblings": 12,
+    "unchanged_CriticalEmbedding_siblings": 29,
+    "own_leaf_counts": [
+      401,
+      433
+    ],
+    "unchanged_own_leaves": 399,
+    "modified_own_leaves": 2,
+    "added_own_leaves": 32,
+    "read_own_tree_full": [
+      "ad1ba76562420b3ff11cd4aa480a80ea5bf1e54d",
+      "3bef20c3982008f7416332d7561bec26891d9811"
+    ]
+  },
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "files": 34,
+    "added": 32,
+    "modified": 2,
+    "removed": 0
+  },
+  "complete_gets": 34,
+  "utf8_files": 32,
+  "utf8_bytes": 618869,
+  "binary_files": 2,
+  "binary_bytes": 2851149,
+  "total_bytes": 3470018,
+  "method": "All 34 content responses came from the fixed commit. Independent Git blob and SHA-256 computations matched the staged manifest and API-returned blob identifiers. All 32 UTF-8 responses were directly compared as full strings with the local reviewed publication. Both gzip objects were requested using base64 encoding, decoded completely, transferred from the remote responses to an independent read-only Python comparison, matched directly to the staged gzip bytes, and decompressed and compared to each full actual runtime JSONL. Both existing Markdown files retain the exact complete parent GET prefixes.",
+  "binary_check_exit": 0,
+  "decompressed_remote_inventories": [
+    {
+      "name": "artifacts.jsonl",
+      "gzip_bytes": 2569529,
+      "plain_bytes": 12485912,
+      "rows": 50565,
+      "original_sha256": "5ad4967addd7b3e9a38f04e999b65fef592db6daf6acd17da9b13c93340a9621"
+    },
+    {
+      "name": "mathlib-sources.jsonl",
+      "gzip_bytes": 281620,
+      "plain_bytes": 780171,
+      "rows": 3374,
+      "original_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d"
+    }
+  ],
+  "original_markdown_prefixes": [
+    {
+      "path": "MAIN_PACKET_WIRING.md",
+      "bytes": 65555,
+      "git": "a75884a13650b725da2863e1acadddd5d84d5ecf",
+      "sha256": "b1a9b1748d3fd1d5df0cc4b3a5429e3bd2bfab1bba4307257bd9b5993ac6b90b"
+    },
+    {
+      "path": "H7_DONOR_PRICE_NOTE.md",
+      "bytes": 38308,
+      "git": "5c9cc3f65315e9ef1dc8e3bc0b32cc193e95c75e",
+      "sha256": "3d7d5f90d8e58e62b7f6c301004fab04cff777f092f86586f56db9639a515bef"
+    }
+  ],
+  "records": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/original-queue-inspection.json",
+      "encoding": "utf-8",
+      "bytes": 61537,
+      "git": "c78658295f8c9f69165584780efae02f2659ad11",
+      "sha256": "fc81fe169383f0f905346c9647efc80e16a8fbba90c3ae5cef543841f79233c9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/inspect-same-environment-recovery.py",
+      "encoding": "utf-8",
+      "bytes": 6374,
+      "git": "4fc01feee3a80ec40016d0df0c019919f5defd0d",
+      "sha256": "e55f688a3dc439833e8f8c6b5ff744bad944dd486d2a38235271e3d32a1ec2bf"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/incomplete-first-inspection.md",
+      "encoding": "utf-8",
+      "bytes": 639,
+      "git": "b222970de223da2f1e03b2343aec27ec4af28432",
+      "sha256": "f187e0deb938926493437c17e134b5ed207c23250ffbe15e3d93298256e95584"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/independent-frozen-inputs.json",
+      "encoding": "utf-8",
+      "bytes": 24719,
+      "git": "0fdbe1f6e08abdb452c213bf9954bbc547e03f6b",
+      "sha256": "ae8f905e187edc33b33e561caf922d99679db468081a8bae2ce7532b98296ab9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/provider-availability.json",
+      "encoding": "utf-8",
+      "bytes": 113212,
+      "git": "5385cf0f204d59e23cd36903479a47c28d3b0e84",
+      "sha256": "0aac861dcc5984803601f4d61d24eebadf5c2f77b7fe464f097644d556377ab7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/alternative-provider-checks.json",
+      "encoding": "utf-8",
+      "bytes": 6674,
+      "git": "f284216940b6349b18a0cbc89e5248b1e1303c0c",
+      "sha256": "b4c13ba88d3cde65e56e81aec3a4b8f9600b19544a67e285af012b653a37c915"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/materialization-map.json",
+      "encoding": "utf-8",
+      "bytes": 155339,
+      "git": "2b873f2aacd977ad450f18b47b4c86b08b2325b9",
+      "sha256": "be5808c75f449774228f93cc73568bf3c69cc02b05e240e0a538cfc0f320e49f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/recover-private-mathlib.py",
+      "encoding": "utf-8",
+      "bytes": 15296,
+      "git": "5bfb65c6166b9020c5de9ae7b573342bb8f76dbc",
+      "sha256": "6f6aed56fa5173e35e8b22d6abc11e1b8e63ec7d819e3f06a63cfea53ed6dfca"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/actual-materialization-receipt.json",
+      "encoding": "utf-8",
+      "bytes": 6128,
+      "git": "1b2238e66b7b2f96dfc434953c9d5658988de760",
+      "sha256": "539250184abc001b58e42fb20810dca9f19b94cb5ee8953a6889ea8e65874d05"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/independent-materialization-post.json",
+      "encoding": "utf-8",
+      "bytes": 3709,
+      "git": "d06224705c5b4a1766514e30c432b9ad04e3ecd3",
+      "sha256": "06478704ecacc04c520f6d0dddf818a6988e75c5357729fa561e9cb6b1ae7058"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/run-recovery-q1-01.py",
+      "encoding": "utf-8",
+      "bytes": 9866,
+      "git": "dfffc679dd070733a7ccf439b5b15bf80485eb6c",
+      "sha256": "247ce56f14e1c12655c6bcee5dfbece63ce033c629dc4afbb8b830f0c107595e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/verify-runtime-recovery.py",
+      "encoding": "utf-8",
+      "bytes": 4016,
+      "git": "9c6a63982cf67a113594ab4609372d4e31da0f89",
+      "sha256": "215bf466c58aa534edda84d43366190e381e974e57c4da81c49522121e0ea4de"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/q1-attempt01-no-lock-receipt.json",
+      "encoding": "utf-8",
+      "bytes": 9329,
+      "git": "1a6851c4a0299591b542ae1953949e5e282666a2",
+      "sha256": "430c93496a8bbdef374368911c13c9331553ad616bf923863ea384a176076ea3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/independent-control-audit.md",
+      "encoding": "utf-8",
+      "bytes": 3746,
+      "git": "ccd9064c99f991771bb61164b04694fb4ed4ca2d",
+      "sha256": "3dcd3ef0ae5adf70dabe3bb97dabfe37ebb89419639f40772b2b63ade70d6055"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/q1-source-recovery-review.md",
+      "encoding": "utf-8",
+      "bytes": 4130,
+      "git": "42ca90674cd9d26c5c871cbd95816976e986745f",
+      "sha256": "659c23173ee198602bca84b6c1c714e4ab7b491aa78c8746179fe332eff2860f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reuse/occurrence-routing.md",
+      "encoding": "utf-8",
+      "bytes": 9304,
+      "git": "4f9ab4dae6855cdf5f4b789c613d9dd523782387",
+      "sha256": "4c6fec0fbe1a4af2e07d27677f5c5342263c2b45aad5eb7c167e933d9d073677"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/sources/author-fixed-source-audit.json",
+      "encoding": "utf-8",
+      "bytes": 7357,
+      "git": "09ab2c0cbf3a30ead787545e109a2d7035f36f39",
+      "sha256": "d297870507339e581f999df57a2add462da03e7a9be11b1e9f596a9f2adef2ec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reviews/independent-occurrence-routing.md",
+      "encoding": "utf-8",
+      "bytes": 6105,
+      "git": "2e89ee3d6528e3f16cb0bf505da8fbe90cf9a423",
+      "sha256": "4561dac6ac014c652d4cbe7b43d50e9e3837a1c6ae19de3ca8e6ec5ce5d26e82"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/reuse/one-old-plane-witness.md",
+      "encoding": "utf-8",
+      "bytes": 4431,
+      "git": "1cf53f497b49daf46ee985f15fbeee47fa06c6a4",
+      "sha256": "75e01311d07473b2e071b6ec9f3456c8c440e4ff25ed8ec100bc632a7fc2f9cd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/Q1PublicTypeAndAxioms.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 377,
+      "git": "5dde678b6f4b4abdef831697d2447df7abfa675e",
+      "sha256": "fc4d4f68174fdc9de4044e8aeeba8bae172735e32b38e686177ac8852d817ab7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/validation/query-and-producer-artifact-recovery.md",
+      "encoding": "utf-8",
+      "bytes": 4090,
+      "git": "0470e00e064c587705524d4c065eca155e4df745",
+      "sha256": "e803de53b316191144ef88d5decbe59162f5a360885ae359c7e665c9fef2e96f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/sources/root-fixed-source-readback.json",
+      "encoding": "utf-8",
+      "bytes": 6719,
+      "git": "c8a3d6af170dc7cbbd7a875bcaf1c507ff83b3e7",
+      "sha256": "8fe42c820cc5003f69a91cc2b177313385342d969d9c37d67a6d714805790e9e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/artifacts.jsonl.gz",
+      "encoding": "base64",
+      "bytes": 2569529,
+      "git": "9b820718f5f833121f14852d911ec9077a4153b9",
+      "sha256": "20e4e3002ce969c62f89a029413208ced6a7508616be66e48e122f7f65010057"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/mathlib-sources.jsonl.gz",
+      "encoding": "base64",
+      "bytes": 281620,
+      "git": "29533e812b846ba1633d98714fc0029e6e4a615f",
+      "sha256": "459ebaccbefeb6a407439f2ba28861437fb54f322724ea30b64a37b9b258914f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/compressed-inventories.json",
+      "encoding": "utf-8",
+      "bytes": 1861,
+      "git": "7035b6d8e5fc5a0058b2054651865b5351be09c4",
+      "sha256": "7ad2720708deacfa46de85416ec9a36d0752bca0a9c30cfb3236580680326af0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/recovery/actual-tool-results.json",
+      "encoding": "utf-8",
+      "bytes": 5043,
+      "git": "768a0d94002bbb7dff948ac200ea077de2229f2b",
+      "sha256": "16528839c4ce6165f2377900e5389795a0d6c06d09343231a4167348a8192d45"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/previous-publication/master-carrier-root-post.json",
+      "encoding": "utf-8",
+      "bytes": 10694,
+      "git": "d440a51bdd1894db38c8a320178cfc0f5908e4ab",
+      "sha256": "fa1e1e9642e953e4e5066e4e0edb5e9d6989c6348606cf960be069d87ff77cfc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/previous-publication/master-carrier-independent-post.json",
+      "encoding": "utf-8",
+      "bytes": 1856,
+      "git": "033405917b0df3754825dfde9bd8b05d1d741e36",
+      "sha256": "d54afa09391c479d8d0ff88ee2437482755a9eff61c147979e4525dbea2fdc92"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/MAIN_PACKET_WIRING.md",
+      "encoding": "utf-8",
+      "bytes": 72192,
+      "git": "7b648c4e5465297a38dc8a9b72da2158effe074f",
+      "sha256": "7dad1e3bd555464b71972c85aac18517a6a320d6dd6fd611461c2eb2a8386f51"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "encoding": "utf-8",
+      "bytes": 41343,
+      "git": "617da3e041ccbe284dbbf81dcf4b456747d3ce26",
+      "sha256": "8c5c34ccafeb5b3184b1f1e2c6881037c1569ace8392c56128f3cad8082666d7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/document-appends.json",
+      "encoding": "utf-8",
+      "bytes": 1368,
+      "git": "f268564fa546833e4d1c89d524828ee533a0a9e7",
+      "sha256": "a4dfd6d800de3873b0ac2ac27306c1c7fc720b9812a2aeaab1f456ddb0c3f529"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/CURRENT_GATES.json",
+      "encoding": "utf-8",
+      "bytes": 2387,
+      "git": "5690be39df2d2467d9abea55a3b0dd3609c892fd",
+      "sha256": "45b4c5f2474eba76de4c148ab2e7999ada66faabcc2bd3167a281de6aa67ce8d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/README.md",
+      "encoding": "utf-8",
+      "bytes": 7621,
+      "git": "7a31167765f54d744bbaad3e5153f7082ad74235",
+      "sha256": "cc43307b7833ef0ba1b50c65dd65966e0e77c82ea5110c85f9b2bdf88edf0bc9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/MANIFEST.json",
+      "encoding": "utf-8",
+      "bytes": 11407,
+      "git": "c35fdbd7b63a1750a83d75c8ec3f5e6d4974a415",
+      "sha256": "e2fd333fe4934fcc44082d75b95f113e992ad64acc67d6beaa5b60d20fd0dbb3"
+    }
+  ],
+  "canonical_lean_changes": 0,
+  "new_lean_lake_proof_commands_in_packet": 0,
+  "new_acceptances": 0,
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "q1_recovery_attempt01": "Actual wrapper exit 75, no command or wait queued; archive contains no recovery attempt02",
+  "original_four_terminal_outcomes_in_archive": "UNKNOWN",
+  "original_H7": "OPEN",
+  "exact_global_theorem": "OPEN"
+}

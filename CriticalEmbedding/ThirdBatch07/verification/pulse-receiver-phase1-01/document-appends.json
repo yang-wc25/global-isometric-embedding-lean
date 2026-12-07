@@ -1,0 +1,30 @@
+{
+  "path": "CriticalEmbedding/ThirdBatch07/README.md",
+  "original": {
+    "bytes": 7045,
+    "git": "49fa58dc6b70dff58cae558833ea654eef92a747",
+    "sha256": "3d13b5f747b6421e32bc263e6254321144b2094495e9e3ee41d4290d88f3018d"
+  },
+  "append": {
+    "bytes": 1789,
+    "git": "8eb36574c98c966ac11fd3281b1da2374b0c3c5e",
+    "sha256": "71f182f7b0733c33b1e21d3aa51031612c751878d83875444e4aae04efc2ec65"
+  },
+  "combined": {
+    "bytes": 8834,
+    "git": "fd8e164d4255a4e7f34454f54ac9018c542eb585",
+    "sha256": "5edd968a094b20afbf68ef3768916448cd45c8f113881064d63d1989310275a6"
+  },
+  "complete_original_prefix_preserved": true,
+  "new_blueprint": "CriticalEmbedding/ThirdBatch07/PULSE_RECEIVER_BUDGET_BLUEPRINT.md",
+  "public_spec_original": {
+    "bytes": 8032,
+    "git": "4d5d7174975ee69f61c353b5c97104253942d4fd",
+    "sha256": "cda0dbd75e824133e970593e77ade6925542bc14f0653124e24bb844ca822ff1"
+  },
+  "blueprint_append": {
+    "bytes": 3096,
+    "git": "8187ec1b2cc48d1e30a7fe40e45945be9ab29d57",
+    "sha256": "f2d5b88bd9e86c36dea89ebd727058425f93d361c92897389cc6edd9f09a7f17"
+  }
+}

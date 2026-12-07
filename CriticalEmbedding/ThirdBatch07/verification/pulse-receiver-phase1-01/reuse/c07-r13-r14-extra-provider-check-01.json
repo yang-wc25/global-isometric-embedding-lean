@@ -1,0 +1,1203 @@
+{
+  "recorded_utc": "2026-12-06T23:59:57.045438+00:00",
+  "expected": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "modules": {
+    "mathlib": [
+      "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+      "Mathlib.Analysis.SpecialFunctions.PolynomialExp",
+      "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+      "Mathlib.Geometry.Manifold.Instances.Real",
+      "Mathlib.MeasureTheory.Covering.Besicovitch",
+      "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace",
+      "Mathlib.MeasureTheory.Covering.Differentiation",
+      "Mathlib.MeasureTheory.Covering.VitaliFamily",
+      "Mathlib.MeasureTheory.Function.AEEqOfLIntegral",
+      "Mathlib.MeasureTheory.Function.AEMeasurableOrder",
+      "Mathlib.MeasureTheory.Function.Jacobian",
+      "Mathlib.MeasureTheory.Function.JacobianOneDim",
+      "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal",
+      "Mathlib.MeasureTheory.Integral.Average",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+      "Mathlib.MeasureTheory.Measure.Decomposition.Hahn",
+      "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue",
+      "Mathlib.MeasureTheory.Measure.Sub"
+    ],
+    "globalEmbedding": [
+      "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+      "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+      "GlobalEmbedding.Paper.PlanarOrbitPrimitive",
+      "GlobalEmbedding.Paper.PlanarPeriodOneCalculus"
+    ]
+  },
+  "providers": {
+    "mathlib": {
+      "/tmp/c07-recovery-mathlib-56a00585": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          }
+        }
+      },
+      "/workspace/scratch/b1a940cedd9f/vendor/mathlib": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": true,
+            "trace": true,
+            "complete_trace_group": true,
+            "trace_output_extensions": [
+              "c",
+              "ilean",
+              "ir",
+              "ir.sig",
+              "olean",
+              "olean.private",
+              "olean.server"
+            ],
+            "missing_output_or_sidecar": []
+          }
+        }
+      },
+      "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/shared/critical-mathlib-56a00585/packages/mathlib": {
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "matches_pin": true,
+        "samples": {
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.PolynomialExp": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Analysis.SpecialFunctions.SmoothTransition": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.Geometry.Manifold.Instances.Real": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Besicovitch": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.Differentiation": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Covering.VitaliFamily": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.AEMeasurableOrder": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.Jacobian": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.JacobianOneDim": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.Average": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "Mathlib.MeasureTheory.Measure.Sub": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      }
+    },
+    "globalEmbedding": {
+      "/workspace/scratch/6c2fc578a50e/critical-lean/.lake/packages/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/b1a940cedd9f/vendor/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/dfb200beb0f7/mathlib-overlay/.lake/packages/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/shared/critical-lean-runtime-v4.35.0/packages/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      },
+      "/workspace/shared/globalEmbedding": {
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "matches_pin": true,
+        "samples": {
+          "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarOrbitPrimitive": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          },
+          "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": {
+            "nonempty_olean": false,
+            "trace": false,
+            "complete_trace_group": false
+          }
+        }
+      }
+    }
+  },
+  "same_head_complete_per_module": {
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/b1a940cedd9f/vendor/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.PolynomialExp": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/b1a940cedd9f/vendor/mathlib"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/b1a940cedd9f/vendor/mathlib"
+    ],
+    "Mathlib.Geometry.Manifold.Instances.Real": [],
+    "Mathlib.MeasureTheory.Covering.Besicovitch": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Covering.Differentiation": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Covering.VitaliFamily": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Function.AEEqOfLIntegral": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Function.AEMeasurableOrder": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Function.Jacobian": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Function.JacobianOneDim": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Integral.Average": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts": [],
+    "Mathlib.MeasureTheory.Measure.Decomposition.Hahn": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "Mathlib.MeasureTheory.Measure.Sub": [
+      "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib",
+      "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib"
+    ],
+    "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral": [],
+    "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral": [],
+    "GlobalEmbedding.Paper.PlanarOrbitPrimitive": [],
+    "GlobalEmbedding.Paper.PlanarPeriodOneCalculus": []
+  },
+  "scope": "Targeted checks in accessible workspace scratch/shared package roots. Existing 3371 artifact bodies not rehashed. No Lean/Lake, lock or package mutation. Snapshot cannot exclude storage outside the enumerated provider set."
+}

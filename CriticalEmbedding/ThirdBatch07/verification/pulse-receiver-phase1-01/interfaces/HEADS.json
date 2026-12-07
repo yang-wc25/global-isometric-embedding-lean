@@ -1,0 +1,71 @@
+{
+  "purpose": "Exact complete heads without bodies; not Lean execution",
+  "heads": [
+    {
+      "name": "exists_pulse_receiver_value_bound",
+      "public": "theorem exists_pulse_receiver_value_bound (m : ℕ) :\n    ∃ B > (0 : ℝ), ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],\n      ∀ (p : F) (weight : Fin m → ℝ) (weak : Fin m → F),\n        inner ℝ p p = 1 →\n        (∀ i, |weight i| ≤ 1) →\n        (∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1) →\n        ∀ (θ h lam ε X χ part : ℝ), 0 < ε → 0 ≤ X → |χ| ≤ X →\n          let K := PulseWindowAcceleration.acceleration p weight weak θ\n          let q0 := -2 * h * χ * ‖K‖ * lam / ε^2\n          (q0 ≠ 0 → 0 ≤ part ∧ part ≤ 1) →\n          |part * q0| ≤ 2 * |h| * X * B * |lam| / ε^2\n",
+      "anonymous": "example (m : ℕ) :\n    ∃ B > (0 : ℝ), ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],\n      ∀ (p : F) (weight : Fin m → ℝ) (weak : Fin m → F),\n        inner ℝ p p = 1 →\n        (∀ i, |weight i| ≤ 1) →\n        (∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1) →\n        ∀ (θ h lam ε X χ part : ℝ), 0 < ε → 0 ≤ X → |χ| ≤ X →\n          let K := PulseWindowAcceleration.acceleration p weight weak θ\n          let q0 := -2 * h * χ * ‖K‖ * lam / ε^2\n          (q0 ≠ 0 → 0 ≤ part ∧ part ≤ 1) →\n          |part * q0| ≤ 2 * |h| * X * B * |lam| / ε^2\n",
+      "public_digest": {
+        "bytes": 698,
+        "git": "b9fc099251ca5bc7f25c4d0921d1c5f34811b258",
+        "sha256": "3b90cf01a28265c0b8cc49574084ec547bb74c608693d41efc4130cca54307b4"
+      },
+      "anonymous_digest": {
+        "bytes": 664,
+        "git": "66507e90a7f64622d167dd320421c2743a70f710",
+        "sha256": "a409d3ec221647d9daed3a7236f6fa3741e91ae8019e3cc8f43a301e94bd8c76"
+      }
+    },
+    {
+      "name": "acceleration_norm_sq",
+      "public": "theorem acceleration_norm_sq {m : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    (p : F) (w : Fin m → ℝ) (v : Fin m → F) (θ : ℝ)\n    (hp : inner ℝ p p = 1)\n    (hv : ∀ i, w i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1) :\n    ‖PulseWindowAcceleration.acceleration p w v θ‖^2 =\n      (1 - ∑ i : Fin m, w i *\n        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *\n        (PulseWindows.profile i θ)^2)^2 +\n      ∑ i : Fin m, (w i * PulseWindows.profile i θ)^2\n",
+      "anonymous": "example {m : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    (p : F) (w : Fin m → ℝ) (v : Fin m → F) (θ : ℝ)\n    (hp : inner ℝ p p = 1)\n    (hv : ∀ i, w i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1) :\n    ‖PulseWindowAcceleration.acceleration p w v θ‖^2 =\n      (1 - ∑ i : Fin m, w i *\n        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *\n        (PulseWindows.profile i θ)^2)^2 +\n      ∑ i : Fin m, (w i * PulseWindows.profile i θ)^2\n",
+      "public_digest": {
+        "bytes": 565,
+        "git": "fd5995196b17dd717578b7b47b77e8cf67d29978",
+        "sha256": "960440238b82d0d93dc5ddd38044da8c54891e50494c75e003250a6cd4f3d6b6"
+      },
+      "anonymous_digest": {
+        "bytes": 544,
+        "git": "592df646492ebedcab60c004485dc2ed147b6eac",
+        "sha256": "bfb98f0d44e4ed9213df76c3128fca9a9daf945fb02049b39daa974268f07cbe"
+      }
+    },
+    {
+      "name": "scalar_length_model",
+      "public": "theorem scalar_length_model (m : ℕ) :\n    let square := fun z : (Fin m → ℝ) × ℝ =>\n      (1 - ∑ i : Fin m, z.1 i *\n        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *\n        (PulseWindows.profile i z.2)^2)^2 +\n      ∑ i : Fin m, (z.1 i * PulseWindows.profile i z.2)^2\n    (∀ z, 0 < square z) ∧\n      ContDiff ℝ ∞ (fun z => Real.sqrt (square z)) ∧\n      ∀ u : Fin m → ℝ, Function.Periodic (fun θ => Real.sqrt (square (u, θ))) (2 * Real.pi)\n",
+      "anonymous": "example (m : ℕ) :\n    let square := fun z : (Fin m → ℝ) × ℝ =>\n      (1 - ∑ i : Fin m, z.1 i *\n        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *\n        (PulseWindows.profile i z.2)^2)^2 +\n      ∑ i : Fin m, (z.1 i * PulseWindows.profile i z.2)^2\n    (∀ z, 0 < square z) ∧\n      ContDiff ℝ ∞ (fun z => Real.sqrt (square z)) ∧\n      ∀ u : Fin m → ℝ, Function.Periodic (fun θ => Real.sqrt (square (u, θ))) (2 * Real.pi)\n",
+      "public_digest": {
+        "bytes": 516,
+        "git": "4bcd9612100550f98c44ca569acef0b4330b3123",
+        "sha256": "b26f7f24577bf5e8fa83da1c6426ff6b489da124172e1a921efceb80e794d2c5"
+      },
+      "anonymous_digest": {
+        "bytes": 496,
+        "git": "afcc7f6ae8f082349b1073b2d463c425f7311214",
+        "sha256": "7ec556d27cf59f3e3681a87665579c7ab31e743ef4c62c46ecac37771bf1f262"
+      }
+    },
+    {
+      "name": "exists_pulse_length_older_width_budget",
+      "public": "theorem exists_pulse_length_older_width_budget (m g : ℕ) (R : ℝ) (hR : 0 ≤ R) :\n    ∃ H > (0 : ℝ), ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X],\n      ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],\n      ∀ (O S : Set X), IsOpen O → S ⊆ O →\n      ∀ (r : {t : ℝ // 0 < t}) (offset : ℝ)\n        (p : X → F) (w : X → Fin m → ℝ) (v : Fin m → X → F) (ψ : X → ℝ),\n        ContDiffOn ℝ g w O → ContDiffOn ℝ g ψ O →\n        (∀ x ∈ O, inner ℝ (p x) (p x) = 1) →\n        (∀ x ∈ O, ∀ i, |w x i| ≤ 1) →\n        (∀ x ∈ O, ∀ i, w x i ≠ 0 →\n          inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →\n        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,\n          (r : ℝ)^j * ‖iteratedFDeriv ℝ j w x‖ ≤ R) →\n        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,\n          (r : ℝ)^(j-1) * ‖iteratedFDeriv ℝ j ψ x‖ ≤ R) →\n        JetBudget g r O S\n          (fun x => ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x)\n            (offset + ψ x / (r : ℝ))‖) H\n",
+      "anonymous": "example (m g : ℕ) (R : ℝ) (hR : 0 ≤ R) :\n    ∃ H > (0 : ℝ), ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X],\n      ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],\n      ∀ (O S : Set X), IsOpen O → S ⊆ O →\n      ∀ (r : {t : ℝ // 0 < t}) (offset : ℝ)\n        (p : X → F) (w : X → Fin m → ℝ) (v : Fin m → X → F) (ψ : X → ℝ),\n        ContDiffOn ℝ g w O → ContDiffOn ℝ g ψ O →\n        (∀ x ∈ O, inner ℝ (p x) (p x) = 1) →\n        (∀ x ∈ O, ∀ i, |w x i| ≤ 1) →\n        (∀ x ∈ O, ∀ i, w x i ≠ 0 →\n          inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →\n        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,\n          (r : ℝ)^j * ‖iteratedFDeriv ℝ j w x‖ ≤ R) →\n        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,\n          (r : ℝ)^(j-1) * ‖iteratedFDeriv ℝ j ψ x‖ ≤ R) →\n        JetBudget g r O S\n          (fun x => ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x)\n            (offset + ψ x / (r : ℝ))‖) H\n",
+      "public_digest": {
+        "bytes": 1129,
+        "git": "51937b893840ae44cea996ee4ed32adbb89bc926",
+        "sha256": "2c890e8d303f8a3fd5c0d43687b9c1cd916b4a8591cc4422f6308bf46c4c41c8"
+      },
+      "anonymous_digest": {
+        "bytes": 1090,
+        "git": "bf0ec36cad165ad163a1cb2d623b69f2bff54520",
+        "sha256": "90d791b58e9a4e526565573900ebef338175202a0183e73e08f31a139c7bbb27"
+      }
+    }
+  ],
+  "producer_basenames": [
+    "PulseReceiverValue",
+    "PulseReceiverLength"
+  ],
+  "new_named_theorems_proposed": 4,
+  "new_named_theorems_accepted": 0
+}

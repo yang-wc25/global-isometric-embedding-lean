@@ -1,0 +1,35 @@
+{
+  "stage": "PHASE_ONE_PUBLIC_INTERFACES_ONLY",
+  "claim_comment": 7467567018,
+  "new_proof_bodies": 0,
+  "new_lean_invocations_for_R13_R14": 0,
+  "new_accepted_public_theorems": 0,
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "All_and_Checks_unchanged": true,
+  "proposed_public_names": [
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverValue.exists_pulse_receiver_value_bound",
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq",
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model",
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget"
+  ],
+  "runtime_additions": "NOT_MATERIALIZED; 18 Mathlib and four globalEmbedding modules outside the prior validated input closure",
+  "original_four_final_states": "UNKNOWN",
+  "new_q1_retries": [
+    {
+      "label": "02",
+      "wrapper_exit": 75,
+      "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+      "commands": []
+    },
+    {
+      "label": "03",
+      "wrapper_exit": 75,
+      "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+      "commands": []
+    }
+  ],
+  "original_H7": "OPEN",
+  "exact_Theorem1": "OPEN",
+  "continuation": "After dual fixed-commit readback, implement the exact public signatures and independent full-head applications with original three agents; continue authorized Q1 recovery separately."
+}

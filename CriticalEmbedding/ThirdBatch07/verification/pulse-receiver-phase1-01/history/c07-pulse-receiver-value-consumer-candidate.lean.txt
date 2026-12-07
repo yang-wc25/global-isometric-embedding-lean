@@ -1,0 +1,40 @@
+import CriticalEmbedding.Installation.PulseWindowReserve
+
+/-!
+Source review only. This is the complete proposed anonymous statement, with
+its proof deferred for independent review. It is not an executable module.
+
+The sole import supplies PulseWindowReserve.exists_uniform_reserves (line 107)
+and the actual PulseWindowAcceleration.acceleration. The former chooses its
+upper bound before the real inner-product space, material tuple and angle.
+Paper 60a95780, lines 339, 695-717, 800-812, 2057-2065 and 2114-2133, uses
+a=1 at the actual receiving pulse. The signed unallocated contribution is q0.
+In a pair of terminal quadratures this q0 is the slow amplitude; the terminal
+cosine is kept out of it. The copy allocation is only normalized on the common
+support of the unallocated slow amplitudes. Its value off that support is free.
+
+The source prices entered here are the fixed master scalar h=delta0*d_il,
+signed fourth-difference weight lam, site bound X and fixed positive epsilon.
+The exposed B depends on the finite window count. Thus the displayed real
+upper bound for one occurrence precedes C provided h, lam, X, epsilon and m
+are fixed beforehand. Summing occurrence ceilings (with all copy/alias
+multiplicities) supplies a V_i for the corresponding slow coefficient in R11.
+This yields the value hypotheses only. R11 also needs the actual scalar
+expansion, pre-priced terminal phases, smoothness and positive older-width
+jets. R12 still needs the resulting full scalar budgets and separate genuine
+donor-column inputs. Neither private consumer is imported here.
+-/
+
+open CriticalEmbedding.Installation
+
+example (m : ℕ) :
+    ∃ B > (0 : ℝ), ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],
+      ∀ (p : F) (weight : Fin m → ℝ) (weak : Fin m → F),
+        inner ℝ p p = 1 →
+        (∀ i, |weight i| ≤ 1) →
+        (∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1) →
+        ∀ (θ h lam ε X χ part : ℝ), 0 < ε → 0 ≤ X → |χ| ≤ X →
+          let K := PulseWindowAcceleration.acceleration p weight weak θ
+          let q0 := -2 * h * χ * ‖K‖ * lam / ε^2
+          (q0 ≠ 0 → 0 ≤ part ∧ part ≤ 1) →
+          |part * q0| ≤ 2 * |h| * X * B * |lam| / ε^2

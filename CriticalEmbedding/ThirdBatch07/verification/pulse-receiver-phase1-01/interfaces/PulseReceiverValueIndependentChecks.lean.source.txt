@@ -1,0 +1,15 @@
+import CriticalEmbedding.ThirdBatch07.PulseReceiverValue
+
+open CriticalEmbedding.Installation
+
+example (m : ℕ) :
+    ∃ B > (0 : ℝ), ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],
+      ∀ (p : F) (weight : Fin m → ℝ) (weak : Fin m → F),
+        inner ℝ p p = 1 →
+        (∀ i, |weight i| ≤ 1) →
+        (∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1) →
+        ∀ (θ h lam ε X χ part : ℝ), 0 < ε → 0 ≤ X → |χ| ≤ X →
+          let K := PulseWindowAcceleration.acceleration p weight weak θ
+          let q0 := -2 * h * χ * ‖K‖ * lam / ε^2
+          (q0 ≠ 0 → 0 ≤ part ∧ part ≤ 1) →
+          |part * q0| ≤ 2 * |h| * X * B * |lam| / ε^2

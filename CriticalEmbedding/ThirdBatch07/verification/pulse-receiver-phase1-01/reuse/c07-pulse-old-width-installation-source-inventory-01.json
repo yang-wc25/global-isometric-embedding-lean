@@ -1,0 +1,2558 @@
+{
+  "tree": "7500bd2183ba64c4a48603c2d0e2c1d80fa5522a",
+  "files": 201,
+  "top_level_lean": 150,
+  "utf8_bytes": 1354102,
+  "pulse_files": 40,
+  "nonpulse_imports_of_pulse": [
+    [
+      "CompactIntegralJets.lean",
+      [
+        "CriticalEmbedding.Installation.PulsePrimitive"
+      ]
+    ],
+    [
+      "ParameterizedTangent.lean",
+      [
+        "CriticalEmbedding.Installation.PulseCompanion"
+      ]
+    ],
+    [
+      "ProfileChecks.lean",
+      [
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "CriticalEmbedding.Installation.PulseCompanion",
+        "CriticalEmbedding.Installation.PulseParameter",
+        "CriticalEmbedding.Installation.PulseEnergy",
+        "CriticalEmbedding.Installation.PulseTransport",
+        "CriticalEmbedding.Installation.PulseNativeTransport",
+        "CriticalEmbedding.Installation.PulseDebit",
+        "CriticalEmbedding.Installation.PulseWindows",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "CriticalEmbedding.Installation.PulseWindowReserve"
+      ]
+    ],
+    [
+      "StabilityChecks.lean",
+      [
+        "CriticalEmbedding.Installation.PulseProfileBudget",
+        "CriticalEmbedding.Installation.PulseNativeProfileJets",
+        "CriticalEmbedding.Installation.PulseJointHessian",
+        "CriticalEmbedding.Installation.PulseAcceleration",
+        "CriticalEmbedding.Installation.PulseStageHessian",
+        "CriticalEmbedding.Installation.PulseChartConsistency",
+        "CriticalEmbedding.Installation.PulseGlobalRegularity",
+        "CriticalEmbedding.Installation.PulseGlobalStability",
+        "CriticalEmbedding.Installation.PulseWidthChain",
+        "CriticalEmbedding.Installation.PulseWindowPhysicalBudget"
+      ]
+    ],
+    [
+      "StageChecks.lean",
+      [
+        "CriticalEmbedding.Installation.PulseRotation",
+        "CriticalEmbedding.Installation.PulseWindowRotation",
+        "CriticalEmbedding.Installation.PulseRotationBudget",
+        "CriticalEmbedding.Installation.PulseStage",
+        "CriticalEmbedding.Installation.PulseMetric",
+        "CriticalEmbedding.Installation.PulsePhysicalStage",
+        "CriticalEmbedding.Installation.PulsePrimitiveUniqueness",
+        "CriticalEmbedding.Installation.PulsePrimitiveBounds",
+        "CriticalEmbedding.Installation.PulseLinearTransport",
+        "CriticalEmbedding.Installation.PulseNormalCharge"
+      ]
+    ],
+    [
+      "UniformityChecks.lean",
+      [
+        "CriticalEmbedding.Installation.PulsePrimitiveJets",
+        "CriticalEmbedding.Installation.PulseMaterialHessian",
+        "CriticalEmbedding.Installation.PulseMaterialCost",
+        "CriticalEmbedding.Installation.PulseLocalMaterialCost",
+        "CriticalEmbedding.Installation.PulseJointMaterialJets",
+        "CriticalEmbedding.Installation.PulseWindowNormalPrice",
+        "CriticalEmbedding.Installation.PulseWindowOriginalJets",
+        "CriticalEmbedding.Installation.PulseWindowChartBudget",
+        "CriticalEmbedding.Installation.PulseWindowGlobalBudget",
+        "CriticalEmbedding.Installation.PulseWindowEmbedding"
+      ]
+    ],
+    [
+      "logs/pulse-acceleration-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseAcceleration"
+      ]
+    ],
+    [
+      "logs/pulse-data-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseDebit",
+        "CriticalEmbedding.Installation.PulseNativeTransport"
+      ]
+    ],
+    [
+      "logs/pulse-joint-hessian-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseJointHessian"
+      ]
+    ],
+    [
+      "logs/pulse-joint-material-jets-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseJointMaterialJets"
+      ]
+    ],
+    [
+      "logs/pulse-local-material-cost-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseLocalMaterialCost"
+      ]
+    ],
+    [
+      "logs/pulse-material-cost-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseMaterialCost"
+      ]
+    ],
+    [
+      "logs/pulse-material-hessian-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseMaterialHessian"
+      ]
+    ],
+    [
+      "logs/pulse-metric-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseMetric",
+        "CriticalEmbedding.Installation.PulsePrimitiveUniqueness",
+        "CriticalEmbedding.Installation.PulsePrimitiveBounds",
+        "CriticalEmbedding.Installation.PulseLinearTransport"
+      ]
+    ],
+    [
+      "logs/pulse-native-profile-jets-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseNativeProfileJets"
+      ]
+    ],
+    [
+      "logs/pulse-primitive-jets-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulsePrimitiveJets"
+      ]
+    ],
+    [
+      "logs/pulse-profile-budget-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseProfileBudget"
+      ]
+    ],
+    [
+      "logs/pulse-stage-hessian-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseStageHessian"
+      ]
+    ],
+    [
+      "logs/pulse-window-normal-price-consumer.lean",
+      [
+        "CriticalEmbedding.Installation.PulseWindowNormalPrice"
+      ]
+    ]
+  ],
+  "nonpulse_text_hits_for_acceleration_norm": [
+    "ProfileChecks.lean",
+    "StageChecks.lean",
+    "logs/pulse-joint-material-jets-consumer.lean",
+    "logs/pulse-native-profile-jets-consumer.lean",
+    "logs/pulse-profile-budget-consumer.lean",
+    "logs/pulse-window-normal-price-consumer.lean"
+  ],
+  "rows": [
+    {
+      "path": "ActualMetricHistory.lean",
+      "bytes": 8192,
+      "git": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "sha256": "b1abe6a0fd19fe93afb4f39f87c09381b65630c8bb8fcf849852a800aed6ebc2",
+      "public_declarations": [
+        "stageError",
+        "stageError_of_normal_step",
+        "normalized_original_residual",
+        "normalized_native_residual",
+        "normalized_native_residual_all_jets"
+      ]
+    },
+    {
+      "path": "AlgebraAudit.lean",
+      "bytes": 2435,
+      "git": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "sha256": "ccd5f9ae14e1c13882a10223df767187ebf732f8a99a7ef507d564f8766f4fb2",
+      "public_declarations": [
+        "measured",
+        "fourthDifference",
+        "fourthDifferencePair",
+        "fourthDifferenceSquare",
+        "donorDeterminant",
+        "twiceSym",
+        "mixedPairPayment"
+      ]
+    },
+    {
+      "path": "Bridges.lean",
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "public_declarations": [
+        "WeightedJetBound",
+        "nativePosition",
+        "originalResidual"
+      ]
+    },
+    {
+      "path": "Candidates.lean",
+      "bytes": 2606,
+      "git": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50",
+      "sha256": "09617247f2e15b2e090371fa3042e243590ea5c978232a4bef8c358305da9a3c",
+      "public_declarations": [
+        "StageSample",
+        "totalDebit",
+        "finalGram",
+        "stageError",
+        "chargedErrors",
+        "terminalIdentityAt",
+        "ordinaryStepBounds"
+      ]
+    },
+    {
+      "path": "Checks.lean",
+      "bytes": 1521,
+      "git": "47189d059d17070ea23432b311397bc40bebbc7f",
+      "sha256": "43867a68a0730c343f4f741a91bbd172206ee0eacd5cb0d75908d51418361a36",
+      "public_declarations": []
+    },
+    {
+      "path": "CompactIntegralJets.lean",
+      "bytes": 6177,
+      "git": "590de3fa1081a06baa681684fb0aaa23726a103e",
+      "sha256": "e0d3d89fb40646dc9ebf8b315136433abbf818bf2ff9f546c999230f9748b34a",
+      "public_declarations": [
+        "materialDerivative",
+        "integral_hasFDerivAt",
+        "integral_material_jet_bound"
+      ]
+    },
+    {
+      "path": "ContinuationChecks.lean",
+      "bytes": 5860,
+      "git": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "sha256": "b45d2c1198aa30755c8ff19ab5f6297de5b402fe6b9345bd531d46d4b1471975",
+      "public_declarations": []
+    },
+    {
+      "path": "DividedResponse.lean",
+      "bytes": 6933,
+      "git": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "sha256": "a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2",
+      "public_declarations": [
+        "norm_and_fderiv_dividedResponse"
+      ]
+    },
+    {
+      "path": "DonorGramJets.lean",
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "public_declarations": [
+        "nativeScale",
+        "donor_velocity_jets",
+        "totalPosition",
+        "gramOperator",
+        "gramOperator_pair",
+        "total_gram_ordered",
+        "total_gram_jets",
+        "total_metric_and_ordered_jets"
+      ]
+    },
+    {
+      "path": "DonorJets.lean",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "public_declarations": [
+        "weighted_product_at",
+        "position",
+        "rowError",
+        "rowError_contDiffOn",
+        "dividedRowError",
+        "rowError_weighted_of_divided",
+        "single_charge_eq",
+        "physicalCharge",
+        "physicalCharge_eq",
+        "physicalCharge_weightedJets"
+      ]
+    },
+    {
+      "path": "ElectedHarmonics.lean",
+      "bytes": 11549,
+      "git": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "sha256": "a6453de6c7b87974685bd27fd8d6297ac76c43a68bbff896866fd3bc38b1414c",
+      "public_declarations": [
+        "OldLabel",
+        "Register",
+        "oldRows_independent",
+        "oldRow_ne_zero",
+        "oldRow_pair_independent",
+        "signedHarmonic_injective",
+        "oldHarmonics_separated",
+        "extendRegister",
+        "extendRegister_apply",
+        "withElectedRows",
+        "normalizedTriple",
+        "normalizedTriple_elected",
+        "rowSeparation_of_normalized_window",
+        "with_common_election"
+      ]
+    },
+    {
+      "path": "FirstJetClass.lean",
+      "bytes": 5390,
+      "git": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+      "public_declarations": [
+        "firstJets",
+        "isClosed_firstJets",
+        "mem_firstJets_of_perturbation",
+        "isCompact_firstJets",
+        "recordBox",
+        "isCompact_recordGuard",
+        "normalProjection_lipschitzOn"
+      ]
+    },
+    {
+      "path": "FourPartDebit.lean",
+      "bytes": 8913,
+      "git": "1c69197df2c0994a5b2553be667e91df597126ec",
+      "sha256": "65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523",
+      "public_declarations": [
+        "FourPartData",
+        "siteSum",
+        "masterPhase",
+        "base",
+        "family",
+        "family_apply",
+        "Smooth",
+        "siteSum_smooth",
+        "masterPhase_smooth",
+        "base_smooth",
+        "amplitude_family"
+      ]
+    },
+    {
+      "path": "FourPartInitialGraph.lean",
+      "bytes": 6869,
+      "git": "e8613ee59e010fd82a709213d5e3b01413633d81",
+      "sha256": "cbd51d8c3d01f89142cdbac5746f55017cf95016b97d17b573e15d12bbf79779",
+      "public_declarations": [
+        "exists_initialGraph_for_fourPartDebit"
+      ]
+    },
+    {
+      "path": "FourPartMean.lean",
+      "bytes": 21672,
+      "git": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+      "public_declarations": [
+        "TerminalFourierData",
+        "masterRow",
+        "harmonicOrder",
+        "harmonicRow",
+        "read",
+        "physicalReading",
+        "install",
+        "install_eq_of_preserved_energy",
+        "masterPhase_eq_integerRead",
+        "physical_master_character",
+        "physical_residual_character",
+        "installed_residualEnergy",
+        "masterPhase_material_covector",
+        "residualPhase_material_covector",
+        "masterSine",
+        "masterGram",
+        "masterVelocity_eq_site_sum",
+        "physical_master_gram",
+        "masterMean_allPairs",
+        "masterMean_of_separated",
+        "activeMasterLabels",
+        "masterMean_of_axis_separation",
+        "residualFactor",
+        "residualCos",
+        "residualSin",
+        "residualGram",
+        "residualVelocity_eq_primitive_sum",
+        "physical_residual_gram",
+        "residualMean_allPairs",
+        "residualMean_of_separated",
+        "family_eq_terminal_means",
+        "residualGram_isometric_transport",
+        "residualGram_nativeChartPolar"
+      ]
+    },
+    {
+      "path": "FourPartMeanInitialGraph.lean",
+      "bytes": 13603,
+      "git": "5ff9fa813fd934be3fff972ce2a4b04b5a383748",
+      "sha256": "3ed1c2ef79a4959ded57f4b0352000d522a875db20c158b90f70649377fe2c45",
+      "public_declarations": [
+        "SmoothInputs",
+        "install_smooth_of_inputs",
+        "RowSeparation",
+        "meanValue",
+        "family_apply_eq_meanValue",
+        "PreservesEnergy",
+        "meanValue_eq_of_preserved_energy",
+        "exists_initialGraph_for_terminal_means"
+      ]
+    },
+    {
+      "path": "FourierMeanDebit.lean",
+      "bytes": 15140,
+      "git": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484",
+      "public_declarations": [
+        "formalTrigMean",
+        "trigCoefficients",
+        "trigWave",
+        "trigWave_eq_coefficient_sum",
+        "trigRealize",
+        "trigGramCoefficients",
+        "trigRealize_gram",
+        "formalTrigMean_gram",
+        "formalTrigMean_gram_of_separated",
+        "formalTrigMean_gram_injective_reindex",
+        "formalTrigMean_gram_integer_row",
+        "formalTrigMean_coefficients_of_nonzero",
+        "harmonicWave_hasDerivAt",
+        "harmonicPrimitive",
+        "harmonicPrimitiveVelocity",
+        "harmonicPrimitive_hasDerivAt",
+        "harmonicPrimitiveVelocity_hasDerivAt",
+        "harmonicWave_periodic",
+        "harmonicPrimitive_velocity_gram",
+        "fourModePrimitive_debit",
+        "sharedAxis_site_velocity",
+        "sharedAxis_zeroCharacter_debit"
+      ]
+    },
+    {
+      "path": "GlobalConsistency.lean",
+      "bytes": 7167,
+      "git": "1b6bf1ff28cd06e87df741a263fad7651e89c02e",
+      "sha256": "edec3029a6c52aea5df06883cc7d1e870088c69bad7d7224066d9eb6e42b7933",
+      "public_declarations": [
+        "one_graph_all_native_charts",
+        "independent_metrics_same_map",
+        "original_residual_normal_step",
+        "common_column_constant"
+      ]
+    },
+    {
+      "path": "H1FixedCoverTransport.lean",
+      "bytes": 14702,
+      "git": "be7f6c6c490800be18a9f2d15671583b559b16c4",
+      "sha256": "b5f19b6700135d58350a191c753a1b8c2c81ade9daab18c3d0e8f26afa32ee3c",
+      "public_declarations": [
+        "moveNormalColumn",
+        "exists_metric_normal_gap_radius",
+        "derivative_displacement_of_stage_bounds",
+        "moveNormalColumn_smooth_orthonormal",
+        "exists_column_compact_chart_budget",
+        "exists_fixed_cover_normal_transport"
+      ]
+    },
+    {
+      "path": "H1LocalNormalPair.lean",
+      "bytes": 12713,
+      "git": "1dfa1eff78afa6820411b14bcf0bf99a98deade6",
+      "sha256": "37d14c0deaa2edc7bada8d72afbecb3533ddba817f5c77464c4a25971a5ee81b",
+      "public_declarations": [
+        "exists_local_normal_columns",
+        "exists_finite_normal_columns",
+        "exists_horizontal_h1_patches",
+        "exists_horizontal_h1_margin_patches"
+      ]
+    },
+    {
+      "path": "H1OrthogonalBatch.lean",
+      "bytes": 15873,
+      "git": "c8aa60da6b0e762b183c81e37bc97b55c7fa4651",
+      "sha256": "eeb5e3d4b56ff00e1a9cfe64a0ff4594c8a05497509be2ffb36c68d3e033dcda",
+      "public_declarations": [
+        "batchPrincipalPrice",
+        "exists_compact_row_prices",
+        "primitiveRemainderBound_scaled",
+        "overlapping_batch_germ_outside",
+        "exists_overlapping_orthogonal_batch_budget"
+      ]
+    },
+    {
+      "path": "H1OrthogonalRows.lean",
+      "bytes": 12542,
+      "git": "3a956d9add1efd984aaf640ba17491eb59159a43",
+      "sha256": "a05b67f8fd2b6d582d726a35f369b7a9437a28e708e0d2f788df8698b805f1fd",
+      "public_declarations": [
+        "exists_paired_normal_cover",
+        "orthonormal_primitive_tangents",
+        "batchPrincipalJet",
+        "batchSlowJet",
+        "batchPrincipalJet_inner",
+        "mvfderiv_horizontalH1Batch",
+        "batchSlowPrice",
+        "norm_batchSlowJet_le",
+        "overlapping_primitive_gram"
+      ]
+    },
+    {
+      "path": "H1PrimitiveTransport.lean",
+      "bytes": 10933,
+      "git": "8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4",
+      "sha256": "050dd499aad06b74086935962d797a6c8e467aab17f4408670057fe1ca195f26",
+      "public_declarations": [
+        "primitiveCorrection_scaled_amplitude",
+        "scaled_primitive_position_exact",
+        "exists_scaled_primitive_c1_window",
+        "exists_h1_primitive_on_fixed_cover"
+      ]
+    },
+    {
+      "path": "H1SignedBatch.lean",
+      "bytes": 11342,
+      "git": "8c13261585c3a3a630688f2c20be6a64017a1c94",
+      "sha256": "e8e3c75cd588f2fefdb17f8d15dbe3ee3ce78e5ae1b44b1d5821d6fd887d30fd",
+      "public_declarations": [
+        "signedBatchSquareForm",
+        "horizontal_derivative_of_germ",
+        "exists_signed_batch_critical_graph"
+      ]
+    },
+    {
+      "path": "H1SignedGramWindow.lean",
+      "bytes": 14722,
+      "git": "9a093b4a55c781851a5162ec54f5f0b45d708a39",
+      "sha256": "a8deb793dfdea85bed1d1b490a7be72424489842130015c6acfc1cda21f96359",
+      "public_declarations": [
+        "signed_quadratic_error_bound",
+        "bilinear_error_bound_from_units",
+        "scaled_horizontal_gram_polynomial",
+        "exists_common_signed_primitive_gram",
+        "exists_signed_primitive_critical_graph"
+      ]
+    },
+    {
+      "path": "H1SimultaneousHeight.lean",
+      "bytes": 13156,
+      "git": "1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73",
+      "sha256": "f3451e87d13a75411312256e65158b349cfcfac652b8f57676991ac169200cdd",
+      "public_declarations": [
+        "horizontalH1Batch",
+        "horizontalH1Batch_germ",
+        "horizontalH1Squares",
+        "exists_simultaneous_horizontal_h1",
+        "inducedMetric_padHeight",
+        "exists_fixed_height_for_horizontal_updates"
+      ]
+    },
+    {
+      "path": "H2SingleWitness.lean",
+      "bytes": 18787,
+      "git": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "sha256": "831c25c5631d79797b39a8ab32271e8e22e67ea2209db30a2b2e1aa90431efdd",
+      "public_declarations": [
+        "horizontalWitness_for_debit_family",
+        "initialHeightGraph",
+        "initialHeightGraph_contMDiff",
+        "initialHeightGraph_gram",
+        "initialHeightGraph_originalResidual",
+        "initialHeightGraph_injective",
+        "initialHeightGraph_mfderiv_injective",
+        "padHeight",
+        "initialCriticalGraph",
+        "initialCriticalGraph_height_lower",
+        "initialCriticalGraph_heightMargins",
+        "initialCriticalGraph_singleWitness"
+      ]
+    },
+    {
+      "path": "I04Checks.lean",
+      "bytes": 10133,
+      "git": "3e3052d8318b064d250513dc747e379da15f4301",
+      "sha256": "52c020d938c1596166713ea3d6b4256305403422739a2f6e9d325276aa75c376",
+      "public_declarations": []
+    },
+    {
+      "path": "I04ConsumerChecks.lean",
+      "bytes": 4294,
+      "git": "9436dffe4ae07010d68d0304734c17bf3bdfafc6",
+      "sha256": "4ed2b0114a8d0eef055e271aaaf6f1f642ae09798a296ed3ab658c45969b0f37",
+      "public_declarations": [
+        "zero_stage_native_jets",
+        "two_stage_native_jets"
+      ]
+    },
+    {
+      "path": "IdentityAudit.lean",
+      "bytes": 3214,
+      "git": "1c448decbbeefd7ea126c51167069d8d22aff833",
+      "sha256": "9df08e64428a21746e846d2cb11eedef7e4ca0a70524acbc22e768974082ad8b",
+      "public_declarations": [
+        "terminalIdentity"
+      ]
+    },
+    {
+      "path": "InitialPositionScale.lean",
+      "bytes": 4251,
+      "git": "ee46166ed3d42d736b680da4b8d1ccd3bdd13de5",
+      "sha256": "cfc88aa983db58b8413868e10d568fdcb29bf2cd9ecf7c9960723007ecea1b47",
+      "public_declarations": [
+        "coupled_weighted_physical_position_norm",
+        "exists_finite_coupled_initial_position_radius"
+      ]
+    },
+    {
+      "path": "InitialShapeRadius.lean",
+      "bytes": 11714,
+      "git": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+      "public_declarations": [
+        "nativeSecondFormArray",
+        "chartSecondFormArray",
+        "contDiffOn_chartSecondFormArray",
+        "nativeSecondFormArray_eq_scaled",
+        "iteratedFDeriv_nativeSecondFormArray",
+        "exists_native_initial_shape_radius",
+        "exists_finite_native_initial_shape_radius"
+      ]
+    },
+    {
+      "path": "InitialShapeScale.lean",
+      "bytes": 4663,
+      "git": "893c7eaf82152981a154dbb63793e9bba96dc542",
+      "sha256": "38b60d01223bcd84853a4f8d5e47fb146ab57245ddcaa4691e51a6fed740de4a",
+      "public_declarations": [
+        "coupled_weighted_physical_shape_norm",
+        "exists_finite_coupled_initial_shape_radius"
+      ]
+    },
+    {
+      "path": "InitialTangentBounds.lean",
+      "bytes": 11348,
+      "git": "b4ead73ad3edd092a0891a678d5e557e4792688a",
+      "sha256": "d812f09361db5e1574f3e58c5e1d0af9f82cbdaa279a8de9dafc494757016247",
+      "public_declarations": [
+        "slowStrain_eq_tangentHessian",
+        "slowStrain_unit_bound",
+        "full_divided_metric_increment",
+        "full_divided_remainder_unit_bound",
+        "full_divided_remainder_of_profile_bounds"
+      ]
+    },
+    {
+      "path": "MasterSeparationWindow.lean",
+      "bytes": 15570,
+      "git": "ba80a3f1b61470e85c72603b03e7a45d9b1f2c82",
+      "sha256": "c72b0c79fe8e3468182cb5ddf0f903e93e9d3cbea535fc53f652838543f4acaa",
+      "public_declarations": [
+        "Width",
+        "register",
+        "register_disjoint",
+        "registerCoordinate",
+        "Raw",
+        "slot",
+        "reading",
+        "exists_distinguishing_direction",
+        "Triple",
+        "Wall",
+        "wall",
+        "wall_ne_zero",
+        "axisModes",
+        "active_iff",
+        "normalizedTriple_registerCoordinate",
+        "normalized_separation",
+        "same_owner_of_code",
+        "ElementarySlot",
+        "firstSlot",
+        "secondSlot",
+        "public_slot_injective",
+        "exists_good_window",
+        "elect_separated_rows"
+      ]
+    },
+    {
+      "path": "MetricAudit.lean",
+      "bytes": 3305,
+      "git": "761fe38170ea04537e4ceaee2ca75964a2805d18",
+      "sha256": "ed3bc22a1af22cdb4f5fdffb97ca9174123494f5265a0bb02d492200f2c11d93",
+      "public_declarations": [
+        "stageSum",
+        "stageSum_mul_left",
+        "finite_metric_balance",
+        "original_residual",
+        "weighted_original_residual"
+      ]
+    },
+    {
+      "path": "MetricDebit.lean",
+      "bytes": 5566,
+      "git": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "sha256": "876aa6af1d00c387280e5299850a790891965fc83926e6a1fc3acbe606932ebf",
+      "public_declarations": [
+        "metricSubDebit",
+        "metricSubDebit_comparison",
+        "metricSubDebit_relative_bound",
+        "originalResidual_eq_debit_add"
+      ]
+    },
+    {
+      "path": "NativeAccelerationJets.lean",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "public_declarations": [
+        "JetBudget",
+        "JetBudget.le",
+        "JetBudget.bilinear",
+        "JetBudget.smul",
+        "JetBudget.add",
+        "JetBudget.const_smul",
+        "hessian_slot_jets",
+        "first_slot_jets",
+        "angularSlow_jets"
+      ]
+    },
+    {
+      "path": "NativeBallBounds.lean",
+      "bytes": 6176,
+      "git": "c3b2a5945475335f5c04d5bfbede01e70846abbf",
+      "sha256": "11e5888a7fad09c522ecc478498265edb9971fc7d4f07c64a753b2fa1f44fb61",
+      "public_declarations": [
+        "nativePosition_lipschitzOn_closedBall",
+        "nativePosition_norm_le_on_closedBall",
+        "nativePosition_raw_C3_on_closedBall",
+        "weightedJetBound_three_nativePosition_closedBall"
+      ]
+    },
+    {
+      "path": "NativeCharacterJets.lean",
+      "bytes": 8362,
+      "git": "2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7",
+      "sha256": "c8eb5d06f90f40f2337869c10a470ed598240c463b7246f09a10e51aa8fea417",
+      "public_declarations": [
+        "nativePhase_integerRowCharacter",
+        "physicalIntegerCharacter_eq_nativePhase",
+        "finiteTorusFourierProfile",
+        "finiteTorusFourierProfile_physical",
+        "exists_native_torusFourier_jet_bound",
+        "exists_maximalChart_native_torusFourier_jet_bound"
+      ]
+    },
+    {
+      "path": "NativeCircleAcceleration.lean",
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36",
+      "public_declarations": [
+        "hessian",
+        "hessian_smul",
+        "angularSlow",
+        "circle_hessian",
+        "nativePhase_hessian",
+        "native_angularSlow"
+      ]
+    },
+    {
+      "path": "NativeCircleAccelerationCost.lean",
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+      "public_declarations": [
+        "radial_hessian_error"
+      ]
+    },
+    {
+      "path": "NativeCircleJets.lean",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "public_declarations": [
+        "positiveJets",
+        "previous_width_positiveJets",
+        "velocity_jet_bounds",
+        "purchasedError",
+        "exists_uniform_purchasedError_jet_bound"
+      ]
+    },
+    {
+      "path": "NativeCircleLeakage.lean",
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+      "public_declarations": [
+        "oldTangential",
+        "circle_tangential_leakage"
+      ]
+    },
+    {
+      "path": "NativeCircleProfilePrice.lean",
+      "bytes": 7159,
+      "git": "f0a1730c2b8e01976aaef0452a0ad70be93c32f1",
+      "sha256": "a3968bb93e2203e8673da28ca062ce49869ae60319ea6a65c2813c29f78f02f4",
+      "public_declarations": [
+        "exists_unit_circle_jets",
+        "exists_new_normal_jets"
+      ]
+    },
+    {
+      "path": "NativeCircleRowJets.lean",
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2",
+      "public_declarations": [
+        "pairedRow",
+        "oldStrain",
+        "pairedRow_contDiffOn",
+        "oldStrain_eq",
+        "oldStrain_weightedJets"
+      ]
+    },
+    {
+      "path": "NativeCircleShapeStep.lean",
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+      "public_declarations": [
+        "nativePosition_tangential",
+        "physical_shape_step",
+        "physical_radial_shape_step"
+      ]
+    },
+    {
+      "path": "NativeCircleStage.lean",
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2",
+      "public_declarations": [
+        "circlePosition",
+        "principal",
+        "remainder",
+        "circle_velocity",
+        "velocity_at_native_phase",
+        "oldProjected",
+        "purchased_square_identity",
+        "circle_metric_error_bound",
+        "previous_scale_pullback_derivative",
+        "physical_circle_metric_bound"
+      ]
+    },
+    {
+      "path": "NativeCircleTensor.lean",
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1",
+      "public_declarations": [
+        "metricError",
+        "metricError_apply",
+        "metricError_contDiffOn",
+        "norm_jet_of_unit_slots",
+        "exists_uniform_metricError_jet_bound"
+      ]
+    },
+    {
+      "path": "NativeCircleTiltJets.lean",
+      "bytes": 6777,
+      "git": "d7048a87f7100abfd29298b97dbc04aa9849b931",
+      "sha256": "aa3d664160982b74f157e280be74358c76b45cc1e1b8f9e060f333934b0ba141",
+      "public_declarations": [
+        "circle_leakage_apply",
+        "exists_physical_circle_leakage_jets"
+      ]
+    },
+    {
+      "path": "NativeEllipticity.lean",
+      "bytes": 8172,
+      "git": "4675460a61e6ab210b42e4a17aaab9b9bf0603a9",
+      "sha256": "ed763f1c8df5d5eed383f2d52c08f2fe4df5fa18236d26885e2caff09927eeff",
+      "public_declarations": [
+        "native_firstJets_of_original_residual",
+        "original_residual_half_bound_of_debit",
+        "exists_finite_native_firstJetClass",
+        "exists_covering_native_firstJetClass"
+      ]
+    },
+    {
+      "path": "NativeIntrinsicShapeJets.lean",
+      "bytes": 5849,
+      "git": "5cc46ffda27b61764f746fd2057ce0be6636d4f6",
+      "sha256": "269bf3e8c4979e6e7374d525985c78385060b1b4de8a8529975d60ffa2b058ac",
+      "public_declarations": [
+        "exists_intrinsic_shape_jets"
+      ]
+    },
+    {
+      "path": "NativeJets.lean",
+      "bytes": 8767,
+      "git": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "public_declarations": [
+        "iteratedFDeriv_nativePosition_succ",
+        "weightedJetBound_nativePosition",
+        "exists_native_chart_jet_bounds",
+        "exists_weightedJetBound_native_chart"
+      ]
+    },
+    {
+      "path": "NativeJointFrameJets.lean",
+      "bytes": 5425,
+      "git": "624e7470a99607ce5a20ce0524f19e1a598f7d7b",
+      "sha256": "ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413",
+      "public_declarations": [
+        "local_comp_bound",
+        "joint_frame_jets"
+      ]
+    },
+    {
+      "path": "NativeMetricBounds.lean",
+      "bytes": 6978,
+      "git": "f0d8cc24c358341583f28ab52aa6965e2243ab0c",
+      "sha256": "cf7f2d85759b1f752e90e70b7d74e0cc1ff36b681d0e154bf2807fc3901d2fc5",
+      "public_declarations": [
+        "inverseChartDifferential",
+        "inverseChartDifferential_injective",
+        "continuousOn_native_metric_diagonal",
+        "exists_native_metric_bounds",
+        "exists_finite_native_metric_bounds"
+      ]
+    },
+    {
+      "path": "NativeMetricCover.lean",
+      "bytes": 2881,
+      "git": "cd7d61cd653e06aa5e2900aa0ee7c6f376f9909d",
+      "sha256": "6f00db44803aab7eacc627dcad8266398699464f9a8ab965eaf64df2484c9528",
+      "public_declarations": [
+        "exists_covering_native_metric_bounds"
+      ]
+    },
+    {
+      "path": "NativeNaturality.lean",
+      "bytes": 10161,
+      "git": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "public_declarations": [
+        "firstJetNormal_comp_surjective",
+        "transportRemainder_comp_surjective",
+        "chart_firstJetNormal_eq",
+        "native_firstJetNormal_eq",
+        "native_normalSpace_eq",
+        "nativeChartPolar",
+        "nativeChartPolar_eq_global",
+        "nativeChartPolar_apply_normalEquiv",
+        "nativeChartPolar_eq_on_overlap"
+      ]
+    },
+    {
+      "path": "NativePhaseJets.lean",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c",
+      "public_declarations": [
+        "nativePhase",
+        "nativePhase_at_zero",
+        "fderiv_nativePhase",
+        "iteratedFDeriv_nativePhase_succ",
+        "exists_periodic_profile_jet_ceiling",
+        "exists_nativePhase_positive_jet_ceiling",
+        "exists_native_periodic_profile_jet_bound",
+        "finiteRealFourierProfile",
+        "exists_native_finiteFourier_jet_bound",
+        "exists_native_sin_weightedJetBound",
+        "exists_maximalChart_native_fourier_jet_bound"
+      ]
+    },
+    {
+      "path": "NativePhysicalCircleJets.lean",
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "public_declarations": [
+        "exists_uniform_physical_circle_jet_bound",
+        "physical_metricError_apply"
+      ]
+    },
+    {
+      "path": "NativePhysicalCircleShape.lean",
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+      "public_declarations": [
+        "native_column_bounds",
+        "physical_circle_shape"
+      ]
+    },
+    {
+      "path": "NativePhysicalRadialJets.lean",
+      "bytes": 7268,
+      "git": "a0e1b56803988317365495980dbe896d8c12ee70",
+      "sha256": "7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad",
+      "public_declarations": [
+        "prior_field",
+        "physical_phase_cost",
+        "exists_physical_radial_tensor_bound"
+      ]
+    },
+    {
+      "path": "NativePhysicalShapeJets.lean",
+      "bytes": 6764,
+      "git": "5b07cd8175eb6a9c8c66f32dfa2e8e5f28e1daa6",
+      "sha256": "4d426b9998ed2e53e449320ce432a1f75e248131e5706e62c7f765f0e4786ec9",
+      "public_declarations": [
+        "exists_physical_shape_jets"
+      ]
+    },
+    {
+      "path": "NativePhysicalShapePolar.lean",
+      "bytes": 4226,
+      "git": "7e2e94673061fede1689069d35bc6788b1e1ebe3",
+      "sha256": "24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f",
+      "public_declarations": [
+        "purchase_mem",
+        "shapeError_polar_apply"
+      ]
+    },
+    {
+      "path": "NativePolarDifferenceJets.lean",
+      "bytes": 9101,
+      "git": "81987403b969a1403fb6dc2cfb5e491810d83a78",
+      "sha256": "76fe754e91cfd1430102a24d87ebeb1ecca791345701ac55d1ec31e217c423e2",
+      "public_declarations": [
+        "exists_spatial_polar_difference_jets",
+        "projectionPolarDifference",
+        "projectionPolarDifference_eq",
+        "exists_projection_polar_difference_jets"
+      ]
+    },
+    {
+      "path": "NativeRadialTensorJets.lean",
+      "bytes": 8124,
+      "git": "c6256b3ef9b57fe7c61c156a4d63227965b3ea79",
+      "sha256": "e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec",
+      "public_declarations": [
+        "radialError",
+        "radialError_apply",
+        "radialError_contDiffOn",
+        "vector_tensor_jet_bound",
+        "radialError_jets"
+      ]
+    },
+    {
+      "path": "NativeResidual.lean",
+      "bytes": 5211,
+      "git": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "public_declarations": [
+        "fderiv_nativePosition",
+        "native_inducedMetric_apply",
+        "native_originalResidual_apply"
+      ]
+    },
+    {
+      "path": "NativeResidualJets.lean",
+      "bytes": 5630,
+      "git": "04e1609bd8762885ddbf7902c9fbc920ee5e878a",
+      "sha256": "7e002ce528e3a597ba96b4a9610f45097ce22979fa4c8fcd7e360d0e2cdf75d1",
+      "public_declarations": [
+        "initialSlowDefectCoordinates",
+        "initialSlowDefectCoordinates_apply",
+        "initialSlowDefectCoordinates_eq_native_gram",
+        "contDiffOn_initialSlowDefectCoordinates",
+        "exists_finite_initialSlowDefect_radius"
+      ]
+    },
+    {
+      "path": "NativeResidualNorm.lean",
+      "bytes": 7591,
+      "git": "2464c250cf9372a3b51fb829b91928cf21e4eff0",
+      "sha256": "8347fb8321ecb65f219d6554fd4782da5b212ee14c8d2a172d1be159c2d2cf43",
+      "public_declarations": [
+        "norm_symmetric_bilinear_le_of_diagonal",
+        "initialSlowDefectCoordinates_norm_le",
+        "normalized_initialSlowDefectCoordinates_norm_le",
+        "exists_finite_initialSlowDefect_all_orders"
+      ]
+    },
+    {
+      "path": "NativeShapeJetAssembly.lean",
+      "bytes": 5208,
+      "git": "781cfb85e5089b70ecdf9fa2c9f370cf8ee3362b",
+      "sha256": "327dd945f954fe10b9cc7d5146a76002663d8af5e58ee0ec9e61894aee5a9a7a",
+      "public_declarations": [
+        "truncate_budget",
+        "purchase_jets",
+        "combine_shape_costs"
+      ]
+    },
+    {
+      "path": "NativeShapeJetIdentity.lean",
+      "bytes": 7295,
+      "git": "135c4f2dc08ddbd5804da2222ba30d232c03efce",
+      "sha256": "8f9fab8533bced563a62cdb4a07944ad9d5da5569088b41a815fe6ca204457af",
+      "public_declarations": [
+        "radialPurchase",
+        "unit_hessian",
+        "oldRowError",
+        "shapeError",
+        "shapeError_eq"
+      ]
+    },
+    {
+      "path": "NativeShapePhysicalization.lean",
+      "bytes": 5371,
+      "git": "3066e8b2b962114e8970c8a2f297685cbb75c833",
+      "sha256": "a75045942319fde17da9bce481ca223719cf497987b9ee128a14220114de688d",
+      "public_declarations": [
+        "physicalUpdate",
+        "recenter_physicalUpdate",
+        "native_shape_germ",
+        "shapeError_trueSecondForm"
+      ]
+    },
+    {
+      "path": "NativeShapeTransform.lean",
+      "bytes": 8047,
+      "git": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "public_declarations": [
+        "nativeProjectedHessian",
+        "native_hessian_apply",
+        "mvfderiv_native_chart_coordinates",
+        "nativeProjectedHessian_chart_tangents",
+        "nativeProjectedHessian_rescaled_tangents",
+        "nativeProjectedHessian_eq_on_overlap"
+      ]
+    },
+    {
+      "path": "NativeSlopeJetDifference.lean",
+      "bytes": 3851,
+      "git": "0541fb5999271a5e359391ac167220ce2d552e0c",
+      "sha256": "a99c8e6c9d8413f3b5c94fb93f3e18e1b44e828cb2d85936e3cfcaa5d0ee3541",
+      "public_declarations": [
+        "spatial_slice",
+        "norm_spatial_slice_sub"
+      ]
+    },
+    {
+      "path": "NativeTangentConnection.lean",
+      "bytes": 10148,
+      "git": "0ed5a2ce764793b252a3a63f2a09837cc3845b9c",
+      "sha256": "88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a",
+      "public_declarations": [
+        "rescaled_covector_derivative_norm",
+        "tangentHessian_le_position_jet",
+        "slowStrain_of_divided_position",
+        "full_metric_of_divided_position",
+        "exists_initial_graph_slow_tangent_strain"
+      ]
+    },
+    {
+      "path": "NativeTangentialFactor.lean",
+      "bytes": 6396,
+      "git": "509a4f354ea1b3697a19cc876c553e07d61d1187",
+      "sha256": "08b87c22592214aa9fca00f636271a7f5992077cc79e456db296da5265fcecda",
+      "public_declarations": [
+        "tangentCoordinates",
+        "tiltOperator",
+        "normal_of_old_tangent",
+        "exists_tilt_operator_jets"
+      ]
+    },
+    {
+      "path": "NativeTangentialLeakageJets.lean",
+      "bytes": 9097,
+      "git": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86",
+      "sha256": "68ad64c9c825e9c592a6a97ee47cee80daa6da79585c4de3bf4143204906fceb",
+      "public_declarations": [
+        "postTensor",
+        "norm_postTensor_le",
+        "leakage",
+        "leakage_apply",
+        "old_physical_budgets",
+        "exists_physical_leakage_jets"
+      ]
+    },
+    {
+      "path": "NormalColumns.lean",
+      "bytes": 6041,
+      "git": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "public_declarations": [
+        "moving_column_bounds",
+        "actualColumnResponse",
+        "actualColumnResponse_eq_equiv",
+        "actualColumnResponse_eventuallyEq",
+        "exists_uniform_actual_column_bounds"
+      ]
+    },
+    {
+      "path": "NormalResponse.lean",
+      "bytes": 5566,
+      "git": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "public_declarations": [
+        "frameResponse",
+        "exists_uniform_frame_response_bounds",
+        "actualNormalResponse",
+        "actualNormalResponse_eventuallyEq",
+        "exists_uniform_actual_normal_response_bounds"
+      ]
+    },
+    {
+      "path": "NormalStrain.lean",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "public_declarations": [
+        "coordinateGram",
+        "normal_pairing_fderiv_zero",
+        "mixed_terms_hessian",
+        "metric_increment_hessian",
+        "metric_firstVariation_projected",
+        "metric_increment_projected",
+        "metric_increment_trueSecondForm",
+        "metric_increment_modulated_normal",
+        "donor_increment_with_row_error",
+        "metric_increment_finite_normal_sum",
+        "inducedMetric_increment_trueSecondForm"
+      ]
+    },
+    {
+      "path": "ParameterizedTangent.lean",
+      "bytes": 10433,
+      "git": "730d0c0af75d3cfe9edf91e891741baa7d70b88d",
+      "sha256": "7c109ece658af9528ae674e5feef161643ed0501846481cfa174ede5c7a6a59e",
+      "public_declarations": [
+        "reading",
+        "spatialDerivative",
+        "angularDerivative",
+        "angularDerivative_eq",
+        "reading_fderiv",
+        "position",
+        "slowStrain",
+        "position_fderiv",
+        "position_mixed_strain",
+        "actual_metric_increment",
+        "full_divided_metric_increment",
+        "pulse_angularDerivative",
+        "pulse_leading_cancellation"
+      ]
+    },
+    {
+      "path": "PeriodicJointJets.lean",
+      "bytes": 4604,
+      "git": "70c9fd986aa608b648d5e215bdb688ab0fb3d519",
+      "sha256": "b160a38c5a156fbc8ce433fe01c3d342f77e5efed96e163bb86df4841c9ae932",
+      "public_declarations": [
+        "exists_compact_cylinder_bound",
+        "exists_actual_reading_bound"
+      ]
+    },
+    {
+      "path": "PeriodicNativeJets.lean",
+      "bytes": 5124,
+      "git": "c1eb93cee850d498274d42594f765a752d8206fa",
+      "sha256": "ea73f71c2a173ef9e8fcf5c5d06f702d4638d85305d39c6fda2db09c708d8038",
+      "public_declarations": [
+        "exists_native_field_ceiling"
+      ]
+    },
+    {
+      "path": "PolarGap.lean",
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+      "public_declarations": [
+        "firstJetNormal",
+        "perturbed_frame_lower",
+        "normal_projection_gap",
+        "forward_polar_gap",
+        "exists_normal_transport_divided_bound"
+      ]
+    },
+    {
+      "path": "PreparationChecks.lean",
+      "bytes": 11263,
+      "git": "c34f92dc4d559ade7c91e99d305001f50b1e2a2c",
+      "sha256": "a50b0475bc13ff932b89329741e9ca26163a3881e5d3c7160d4c5252b0ba3a04",
+      "public_declarations": []
+    },
+    {
+      "path": "ProfileChecks.lean",
+      "bytes": 19255,
+      "git": "bd66f34847d64c1b373372ec451df70db480bc74",
+      "sha256": "3d7756a5fe783863d5640b3a300891e3e6f902c48de3ee54737feb8d6943aeb1",
+      "public_declarations": []
+    },
+    {
+      "path": "PulseAcceleration.lean",
+      "bytes": 3472,
+      "git": "8117e2682130eca48bfd4de1c6df2f578deb32c2",
+      "sha256": "07a9e57261f0bdc653b5d2eb484b7e182d5e36ebacf647fb249a43e879b9e99a",
+      "public_declarations": [
+        "weighted",
+        "weighted_contDiff",
+        "vertical_acceleration",
+        "normalPosition_second"
+      ]
+    },
+    {
+      "path": "PulseChartConsistency.lean",
+      "bytes": 8711,
+      "git": "f54fe209373712ee90d022e51f0163838d10e2f2",
+      "sha256": "6a863bc104b115bd51119d589c2c6d6152cd0a986def87ec45076c5a0ab8c9a3",
+      "public_declarations": [
+        "dual_lift_reparametrize",
+        "physicalMap_reparametrize",
+        "chartMap",
+        "chartMap_agrees",
+        "existsUnique_physical_pulse"
+      ]
+    },
+    {
+      "path": "PulseCompanion.lean",
+      "bytes": 6527,
+      "git": "91edbd4f450183fa3d1cff72a6c47206887fa63e",
+      "sha256": "5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea",
+      "public_declarations": [
+        "centered",
+        "periodMean_sub_const",
+        "centered_average_zero",
+        "centered_periodic",
+        "centered_contDiff",
+        "speedSquare",
+        "energy",
+        "tangentProfile",
+        "speedSquare_continuous",
+        "speedSquare_periodic",
+        "speedSquare_contDiff",
+        "energy_nonneg",
+        "tangentProfile_hasDerivAt",
+        "tangentProfile_derivative_payment",
+        "tangentProfile_contDiff",
+        "tangentProfile_periodic",
+        "tangentProfile_average_zero",
+        "leading_gram_payment"
+      ]
+    },
+    {
+      "path": "PulseDebit.lean",
+      "bytes": 5464,
+      "git": "7a3049bd5d1bc8a7e6a45783dca9e98f3413df4b",
+      "sha256": "07f70674f2bf4fea82d3bfb59010c0c53ab2344f4a72024a39ac4186ec3e92b8",
+      "public_declarations": [
+        "withPulseEnergy",
+        "withPulseEnergy_apply",
+        "withPulseEnergy_isometry",
+        "terminal_install_commutes",
+        "smoothInputs_from_joint_pulse",
+        "pulse_leading_payment"
+      ]
+    },
+    {
+      "path": "PulseEnergy.lean",
+      "bytes": 3827,
+      "git": "2353c3ba12b41ca0cf7bd1d2727d2464885ba331",
+      "sha256": "036a166f684a84f3f84b7c91601b48b3aa86ac5e5dd128afbad6555eefc8fc23",
+      "public_declarations": [
+        "speedSquare_joint_contMDiff",
+        "energy_contMDiff",
+        "tangentProfile_joint_contMDiff",
+        "tangentProfile_contMDiff_at_phase",
+        "twicePrimitive_contMDiff_at_phase"
+      ]
+    },
+    {
+      "path": "PulseGlobalRegularity.lean",
+      "bytes": 7073,
+      "git": "4b1a8f65ab08dba113bcbe2c789e34349c2a8658",
+      "sha256": "4dcc72bd09658494002b5330e2528643605b8b9a40dbc594c068a13c8846dd9f",
+      "public_declarations": [
+        "globalMap",
+        "globalMap_in_chart",
+        "globalMap_smooth",
+        "globalMap_scale_identity"
+      ]
+    },
+    {
+      "path": "PulseGlobalStability.lean",
+      "bytes": 12727,
+      "git": "d40507cf51aeb317f6d154a18766ff92c0b19fe6",
+      "sha256": "8017018058cb5db82d311e672e41cd4e264cce5ae49851efab38afe09e4582a8",
+      "public_declarations": [
+        "exists_fixed_width_displacement_bound",
+        "exists_fixed_width_embedding_radius",
+        "exists_fixed_width_immersive_embedding"
+      ]
+    },
+    {
+      "path": "PulseJointHessian.lean",
+      "bytes": 4545,
+      "git": "968a31b733283e1928e7146fc183ad4c72e46637",
+      "sha256": "1b0f7b73c32bb02cb2e20eecc2e5f47f060409050b3b026d5d712a3fdf6fb757",
+      "public_declarations": [
+        "second",
+        "second_comp",
+        "slowHessian",
+        "reading_second",
+        "vertical_second"
+      ]
+    },
+    {
+      "path": "PulseJointMaterialJets.lean",
+      "bytes": 6563,
+      "git": "3e862337f230b1e7ecc896de26469d9c89d0ad57",
+      "sha256": "6528b4633d00321a273f9ebe5b7d55d6a4f2920195da5984604c28a6087eb327",
+      "public_declarations": [
+        "exists_joint_material_budget"
+      ]
+    },
+    {
+      "path": "PulseLinearTransport.lean",
+      "bytes": 3484,
+      "git": "5ea3a5c801bf7e675d03307e8bb457615d2b4b01",
+      "sha256": "b1b9b71598d7c51d6a44d76e9b944b3933a25072c6498f74e06bfe3f3a10d562",
+      "public_declarations": [
+        "unitPrimitive_clm",
+        "periodicPrimitive_clm",
+        "twicePrimitive_clm",
+        "inner_twicePrimitive",
+        "inner_twicePrimitive_bound"
+      ]
+    },
+    {
+      "path": "PulseLocalMaterialCost.lean",
+      "bytes": 4917,
+      "git": "4491c842778452caf66c3c620cc6f93c30de88f2",
+      "sha256": "1920d4272a4e2866058e901ae506b225c14fcdc1166f5c11d3a940b081deda99",
+      "public_declarations": [
+        "vertical_slice",
+        "local_normal_price"
+      ]
+    },
+    {
+      "path": "PulseMaterialCost.lean",
+      "bytes": 5329,
+      "git": "00d5fbc6ee082dba9a6a2f81415b07119d959216",
+      "sha256": "c3e1f577b3dc08e6cf7cdb7e077aea26e2586aad9eb5206131c1891a9294bc6e",
+      "public_declarations": [
+        "slow_le",
+        "exists_normal_price"
+      ]
+    },
+    {
+      "path": "PulseMaterialHessian.lean",
+      "bytes": 6351,
+      "git": "7b8be9ed7f30763190294f86489ff68d5e6f2905",
+      "sha256": "7487d37242388c26808359f453599e7783457829e8eca5394418c7dc57d1414a",
+      "public_declarations": [
+        "jointAtRadius",
+        "slow",
+        "dilated_reading",
+        "native_normal_second"
+      ]
+    },
+    {
+      "path": "PulseMetric.lean",
+      "bytes": 6426,
+      "git": "a6d5c23e6fa4aaaab3b7f42bb3180ad12883a54b",
+      "sha256": "3ff431515beb189b3b1ae0a61bd32a36430984416ec8ac8b09179d55b9a5ba07",
+      "public_declarations": [
+        "tangentPosition",
+        "stageMap",
+        "normalPosition_normal",
+        "complete_metric_identity"
+      ]
+    },
+    {
+      "path": "PulseNativeProfileJets.lean",
+      "bytes": 4275,
+      "git": "e190acf1ff106863e41ebd3b97389cdf9db4f7cb",
+      "sha256": "09c76d50a84055c48acf65bafd27b4384d45db53a7ecdcc296ff4244c2b46029",
+      "public_declarations": [
+        "nativeFields",
+        "nativeFields_actual",
+        "exists_native_profile_budget"
+      ]
+    },
+    {
+      "path": "PulseNativeTransport.lean",
+      "bytes": 2549,
+      "git": "9b3ce8636e5d39c419ffa0c76bf3b528ed17b12c",
+      "sha256": "abd070cf034c8db5ec7f4e1db8718a1e106053badf9dfb4b31b27abf67ffdf77",
+      "public_declarations": [
+        "native_polar_preserves_pulse"
+      ]
+    },
+    {
+      "path": "PulseNormalCharge.lean",
+      "bytes": 3621,
+      "git": "0f2cd9c4f0c643b13f15c0f71789b8f5488410b7",
+      "sha256": "b392dfd65895e5084584c85be35b683d384ac45148c904f277c0065633e99832",
+      "public_declarations": [
+        "charge",
+        "charge_eq",
+        "charge_bound"
+      ]
+    },
+    {
+      "path": "PulseParameter.lean",
+      "bytes": 4988,
+      "git": "cf48766d578bcfdcfde70b5f5153d97a7b455d6a",
+      "sha256": "f014ce9bf92549f62a5d47eabef8c8d1f1a3f69c6241c1b37de0870d98c66094",
+      "public_declarations": [
+        "periodMean_contMDiff",
+        "periodicPrimitive_contMDiff",
+        "periodicPrimitive_joint_contMDiff",
+        "twicePrimitive_joint_contMDiff"
+      ]
+    },
+    {
+      "path": "PulsePhysicalStage.lean",
+      "bytes": 7705,
+      "git": "33e672f641c5edd243ab2d70ef792cbf9371125c",
+      "sha256": "37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6",
+      "public_declarations": [
+        "physicalMap",
+        "localMap",
+        "dual_coefficient_matches",
+        "physical_from_old_center",
+        "native_new_center",
+        "native_positive_jets",
+        "physical_gram_increment",
+        "same_stage_on_overlap"
+      ]
+    },
+    {
+      "path": "PulsePrimitive.lean",
+      "bytes": 7995,
+      "git": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694",
+      "public_declarations": [
+        "periodMean",
+        "unitPrimitive",
+        "periodicPrimitive",
+        "twicePrimitive",
+        "unitPrimitive_hasDerivAt",
+        "unitPrimitive_periodic",
+        "unitPrimitive_average_zero",
+        "unitPrimitive_contDiff",
+        "periodicPrimitive_hasDerivAt",
+        "periodicPrimitive_periodic",
+        "periodicPrimitive_continuous",
+        "periodicPrimitive_contDiff",
+        "periodicPrimitive_average_zero",
+        "periodicPrimitive_eq_integral",
+        "twicePrimitive_hasDerivAt",
+        "twicePrimitive_secondDeriv",
+        "twicePrimitive_periodic",
+        "twicePrimitive_average_zero",
+        "twicePrimitive_contDiff"
+      ]
+    },
+    {
+      "path": "PulsePrimitiveBounds.lean",
+      "bytes": 4588,
+      "git": "6315cd4175926a4549dc30e4cfeadf7c29305cb2",
+      "sha256": "8f5c22481c6ba8fe7c42d08145e6f61697e4366756cffb4c5a28586bac145292",
+      "public_declarations": [
+        "periodMean_norm_le",
+        "unitPrimitive_norm_le",
+        "periodicPrimitive_norm_le",
+        "twicePrimitive_norm_le",
+        "speedSquare_le",
+        "energy_le",
+        "centeredSpeed_norm_le",
+        "tangentProfile_norm_le"
+      ]
+    },
+    {
+      "path": "PulsePrimitiveJets.lean",
+      "bytes": 7712,
+      "git": "5f26a38a8f780d214da6a08f88879215e9e2cec3",
+      "sha256": "a71e8b4be71f4e49f0d8d4d1504f8dac0fb70a708541795c0f0476d44788313d",
+      "public_declarations": [
+        "periodicPrimitive_joint_contDiffOn",
+        "periodicPrimitive_joint_jet_bound",
+        "twicePrimitive_joint_jet_bound",
+        "contracted_twicePrimitive_joint_jet_bound"
+      ]
+    },
+    {
+      "path": "PulsePrimitiveUniqueness.lean",
+      "bytes": 3202,
+      "git": "66a92787a3c07484c29a0126c9bcfc32195110da",
+      "sha256": "8d7cefb74eb5aebf8ca45cb0a1bfda8e3d1587195cc6ef7334d38f14a2b59bcb",
+      "public_declarations": [
+        "eq_of_deriv_eq_of_mean_eq",
+        "periodicPrimitive_eq_of_hasDerivAt",
+        "twicePrimitive_eq_of_two_derivatives"
+      ]
+    },
+    {
+      "path": "PulseProfileBudget.lean",
+      "bytes": 6734,
+      "git": "01e88427a78d69229d48213c1699002c3311a25d",
+      "sha256": "b68dd189441bd447f1484eadce667914a7988b7b6f9693dc461ec0a9176782c4",
+      "public_declarations": [
+        "Raw",
+        "acceleration",
+        "fields",
+        "acceleration_actual",
+        "fields_actual",
+        "fields_smooth",
+        "fields_periodic",
+        "exists_joint_profile_ceiling",
+        "exists_actual_profile_budget"
+      ]
+    },
+    {
+      "path": "PulseRotation.lean",
+      "bytes": 6857,
+      "git": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa",
+      "public_declarations": [
+        "skew",
+        "rotation",
+        "lineRotation",
+        "denominator_pos",
+        "rotation_eq_lineRotation",
+        "rotation_sends_held",
+        "rotation_image_orthogonal",
+        "rotation_fixes_common_orthogonal",
+        "rotation_contDiffAt"
+      ]
+    },
+    {
+      "path": "PulseRotationBudget.lean",
+      "bytes": 11697,
+      "git": "a57459d455ceb11464e922c4ac88ad7a04d6c7b7",
+      "sha256": "034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c",
+      "public_declarations": [
+        "Inputs",
+        "modelAcceleration",
+        "model",
+        "modelAcceleration_actual",
+        "exists_model_jet_ceiling",
+        "exists_actual_rotation_budget"
+      ]
+    },
+    {
+      "path": "PulseStage.lean",
+      "bytes": 7293,
+      "git": "cf5d9df20458050e54e838e26a7b0901210b55d3",
+      "sha256": "e40793ecc71f75c5a9c3120c5cbe6b2fd2d341b2134aed84643379f420a1f74a",
+      "public_declarations": [
+        "profile",
+        "companion",
+        "normalPosition",
+        "slowVelocity",
+        "fastVelocity",
+        "slowGram",
+        "profiles_contDiff",
+        "profile_mem_submodule",
+        "profile_vertical_derivative",
+        "normalPosition_differentiableAt",
+        "normalPosition_fderiv",
+        "normalPosition_gram"
+      ]
+    },
+    {
+      "path": "PulseStageHessian.lean",
+      "bytes": 5635,
+      "git": "e8423ac6831008c18643469c3d2f172a6fc2fcb9",
+      "sha256": "719cf8131edf78ce6e11be75f7ab1924ef56969e3c5b94d3e54f75469d9ac6e3",
+      "public_declarations": [
+        "companionHessian",
+        "tangent_second",
+        "stage_second"
+      ]
+    },
+    {
+      "path": "PulseTransport.lean",
+      "bytes": 3537,
+      "git": "c48a2e7eaa685e6b72eb8c06b37b77725e53a38f",
+      "sha256": "70c6687ae9c1b14a9252351c3f453ec42f29505f9575205d725a469bd02cccee",
+      "public_declarations": [
+        "periodMean_isometry",
+        "unitPrimitive_isometry",
+        "periodicPrimitive_isometry",
+        "twicePrimitive_isometry",
+        "speedSquare_isometry",
+        "energy_isometry",
+        "tangentProfile_isometry",
+        "velocity_pair_isometry"
+      ]
+    },
+    {
+      "path": "PulseWidthChain.lean",
+      "bytes": 4267,
+      "git": "b9316da6cfd4e43b89ecb42b58b3df7849ceb56f",
+      "sha256": "cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819",
+      "public_declarations": [
+        "reading",
+        "reading_fderiv",
+        "exists_uniform_positive_width_bound"
+      ]
+    },
+    {
+      "path": "PulseWindowAcceleration.lean",
+      "bytes": 6833,
+      "git": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77",
+      "public_declarations": [
+        "acceleration",
+        "acceleration_smooth",
+        "acceleration_periodic",
+        "acceleration_of_no_window",
+        "acceleration_of_active_window",
+        "only_held_point_on_axis",
+        "misses_nonpositive_axis",
+        "acceleration_mean_zero"
+      ]
+    },
+    {
+      "path": "PulseWindowChartBudget.lean",
+      "bytes": 8053,
+      "git": "d5a8aa1d55711afb073bcf42bcf6a773ff7fe4b3",
+      "sha256": "decfce08ade0b30a2a0d407b4ae4aae55d7f8ace5c2011abf09ef9e3904af682",
+      "public_declarations": [
+        "exists_local_original_class",
+        "exists_chart_displacement_budget"
+      ]
+    },
+    {
+      "path": "PulseWindowEmbedding.lean",
+      "bytes": 5764,
+      "git": "3a8619c567b8c19c62c4354882ebb0deec2703b3",
+      "sha256": "116b4fe95cc9993f0e501861040ba0de4b7998cbc0095c0f63f0b7c9790d798f",
+      "public_declarations": [
+        "exists_uniform_width_embedding"
+      ]
+    },
+    {
+      "path": "PulseWindowGlobalBudget.lean",
+      "bytes": 9760,
+      "git": "5c78c3bcac2cc7e73ee2c0051e8f85332514fa8d",
+      "sha256": "51bdf2f2282523b00b6d1ad1f254c50e4aefeb68b1dcdd4d4b57cbde3e290214",
+      "public_declarations": [
+        "acceleration_smooth",
+        "exists_global_displacement_budget"
+      ]
+    },
+    {
+      "path": "PulseWindowNormalPrice.lean",
+      "bytes": 3657,
+      "git": "7097a2df4bf10d279e36e22845592456bcc1c6a7",
+      "sha256": "75fd5e2c3e996e856b560560a9dcabc32e40126d75b7fece18bd2227d1c9d7f7",
+      "public_declarations": [
+        "exists_window_normal_price"
+      ]
+    },
+    {
+      "path": "PulseWindowOriginalJets.lean",
+      "bytes": 6538,
+      "git": "2f22c2a4fb2a8207bd276a3f83d1aa854a87e1b9",
+      "sha256": "ef91a3aca693f4ad14147772da69b891da996b0c20629546c1545a9a05e7fd24",
+      "public_declarations": [
+        "exists_lift_derivative_bound",
+        "exists_original_physical_C1"
+      ]
+    },
+    {
+      "path": "PulseWindowPhysicalBudget.lean",
+      "bytes": 3491,
+      "git": "99dd9a2bb44c305e46dd7941a828dd40e45409d8",
+      "sha256": "f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28",
+      "public_declarations": [
+        "Material",
+        "positions",
+        "exists_two_position_physical_C1"
+      ]
+    },
+    {
+      "path": "PulseWindowReserve.lean",
+      "bytes": 7754,
+      "git": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4",
+      "public_declarations": [
+        "abs_profile_le_one",
+        "normalized_rotation_floor",
+        "exists_uniform_reserves"
+      ]
+    },
+    {
+      "path": "PulseWindowRotation.lean",
+      "bytes": 6525,
+      "git": "4800225ebed74cd3c96c173579694e41ccd3f6d5",
+      "sha256": "edeb549c13bf7796dd2af33bbad750e661890eefaee1c564f9ce22fd0d1142b1",
+      "public_declarations": [
+        "unitDirection",
+        "norm_unitDirection",
+        "unitDirection_contDiffAt",
+        "acceleration_contDiffAt_weighted",
+        "actual_window_rotation_natural",
+        "exists_uniform_window_rotation"
+      ]
+    },
+    {
+      "path": "PulseWindows.lean",
+      "bytes": 6373,
+      "git": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f",
+      "public_declarations": [
+        "profile",
+        "profile_smooth",
+        "profile_periodic",
+        "profile_half_period",
+        "profile_mean_zero",
+        "disjoint_tsupport",
+        "exists_positive",
+        "square_mean_pos"
+      ]
+    },
+    {
+      "path": "RadiusReserve.lean",
+      "bytes": 3167,
+      "git": "926bdadcb35235fe00c550d66c6708617d876fbd",
+      "sha256": "222f9882953097e3f9f0a5facd094e7dbd947320cc576b68e5ae499ac359a728",
+      "public_declarations": [
+        "exists_radius_for_full_row"
+      ]
+    },
+    {
+      "path": "ReserveInitialGraph.lean",
+      "bytes": 7169,
+      "git": "50362cbca2f89bbbb4219bee83e4a63130286519",
+      "sha256": "b4dc7bdbfb395a7fb74c30bf493b6962ec950d0ca58eddee11452a1fdc49ab68",
+      "public_declarations": [
+        "exists_initial_height_reserve",
+        "exists_reserved_singleWitness"
+      ]
+    },
+    {
+      "path": "ShapeArray.lean",
+      "bytes": 6732,
+      "git": "f6e53fb7ae6bef907511e1c8d54810c1e5eb6612",
+      "sha256": "3df245cffa404c080efb742e7f8f7e4bbecf30a2b85820b586ab680e740d864f",
+      "public_declarations": [
+        "pi_operator_bounds",
+        "actualArray",
+        "actualArray_apply",
+        "actualArray_fderiv_apply",
+        "exists_uniform_actualArray_operator_bound"
+      ]
+    },
+    {
+      "path": "ShapeOperator.lean",
+      "bytes": 10490,
+      "git": "460c621b7dc14993fb30fd4610ea04883d4c54c4",
+      "sha256": "b3427171379a971b9fc9a48086faec9075f33545c96382e516de62b3072558c7",
+      "public_declarations": [
+        "RowForm",
+        "operator_bounds_of_entries",
+        "actualRow",
+        "actualRow_apply",
+        "responseRow",
+        "actualRow_eventuallyEq_responseRow",
+        "actualRow_fderiv_apply",
+        "actualRow_differentiableAt",
+        "exists_uniform_actualRow_operator_bound"
+      ]
+    },
+    {
+      "path": "ShapeResponse.lean",
+      "bytes": 21978,
+      "git": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "public_declarations": [
+        "firstNorm",
+        "rawHessian",
+        "raw_jet_norms",
+        "hessianVector",
+        "transportedColumn",
+        "transportedColumn_eq",
+        "dividedEntry",
+        "dividedEntry_eventuallyEq",
+        "transportedColumn_eq_normal_isometry",
+        "exists_uniform_weighted_entry_bound",
+        "weighted_entry_fderiv_apply",
+        "exists_uniform_finite_row_bound"
+      ]
+    },
+    {
+      "path": "SiteCodeMenu.lean",
+      "bytes": 17191,
+      "git": "4e58c66a59752b89059827afe2a723f904062870",
+      "sha256": "dda2879b9c3f3c21ffec0d97fe3b4ce91251286de4b53c9c4947018388561337",
+      "public_declarations": [
+        "Mode",
+        "bind",
+        "fromCode",
+        "siteSum_eq",
+        "active_iff_code",
+        "actual_same_owner",
+        "masterRows_apply",
+        "exists_preselected_siteMenu",
+        "groupEmbedding",
+        "liveGroups_eq_map",
+        "exists_code_with_live_groups",
+        "supportMenu",
+        "active_supportMenu",
+        "restrict_to_code",
+        "combination_boundRows",
+        "detectorVector",
+        "detector_eq_aggregate",
+        "exists_detecting_site_vectors",
+        "elect_for_site_codes"
+      ]
+    },
+    {
+      "path": "SlowDebit.lean",
+      "bytes": 7270,
+      "git": "442cd24ae26c79927dac616b8b83a515131a8836",
+      "sha256": "54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42",
+      "public_declarations": [
+        "phaseSquare",
+        "phaseSquare_smooth",
+        "weightedPhaseSum",
+        "weightedPhaseSum_smooth",
+        "weightedPhaseSum_nonneg",
+        "exists_uniform_tensor_absolute",
+        "weightedPhaseSum_amplitude_family"
+      ]
+    },
+    {
+      "path": "SlowRadius.lean",
+      "bytes": 8036,
+      "git": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "sha256": "ddb326fb0a05f690b4b33ab2119e460254032920d0d2b0df04cee6944fef74e5",
+      "public_declarations": [
+        "exists_native_slow_radius",
+        "exists_finite_native_slow_radius",
+        "nativeChartGramForm",
+        "contDiffOn_slow_chart_metric_defect",
+        "slow_chart_metric_defect_apply"
+      ]
+    },
+    {
+      "path": "SmoothedArray.lean",
+      "bytes": 4745,
+      "git": "2c431015b145d94247c376d8b79057db5b236ed2",
+      "sha256": "286301316e2b467acfe15e0e90db1b3553a55201e0f5de210e1d7266db0be9e1",
+      "public_declarations": [
+        "exists_uniform_smoothed_array_radius"
+      ]
+    },
+    {
+      "path": "SmoothedShape.lean",
+      "bytes": 5794,
+      "git": "3d8b0c66259f932a0800327324cd06c03d85aaff",
+      "sha256": "80eb603446644ae60121a739cd21308cce77b216dba8c70f35715ffd1a839ee0",
+      "public_declarations": [
+        "actual_smoothing_raw_bounds",
+        "exists_moment_independent_row_radius"
+      ]
+    },
+    {
+      "path": "StabilityChecks.lean",
+      "bytes": 15900,
+      "git": "28d109b024a29e8883475740b5a0e7771130540a",
+      "sha256": "0934aac5b4140a4da70b2307f3128e312ef4efe4fd27817b3befd0ade0bb99d5",
+      "public_declarations": []
+    },
+    {
+      "path": "StageChecks.lean",
+      "bytes": 26036,
+      "git": "5c1c926d1a576ef8f3d8a170ec3f52d49266d919",
+      "sha256": "8c46756ef0957e4f194412a065981e296fd3b893f9974a34013af1cb001ee03e",
+      "public_declarations": []
+    },
+    {
+      "path": "TangentGramJets.lean",
+      "bytes": 10851,
+      "git": "0b53b4d01287aa2f1bde45799a3d97511addf4a3",
+      "sha256": "4a1198bcd9b6b1433c139924ae0c20cb691e7afa99393e536d7518eb9ba9c09b",
+      "public_declarations": [
+        "orderedGram",
+        "dividedChange",
+        "dividedChange_pair",
+        "dividedChange_eq",
+        "orderedGram_native_jets",
+        "dividedChange_native_jets",
+        "dividedMetric_native_jets"
+      ]
+    },
+    {
+      "path": "TangentLift.lean",
+      "bytes": 8246,
+      "git": "432ad3fee4c30cb785c4eb317ce86c9f479ec823",
+      "sha256": "c2d47fadfae3eecbaf25c0be6f4092d6a6a23dfb3496ce6a2dd97cd688986292",
+      "public_declarations": [
+        "dualTangentLift",
+        "dualTangentLift_mem_range",
+        "dualTangentLift_pair",
+        "norm_dualTangentLift_le",
+        "contDiffOn_dualTangentLift",
+        "exists_uniform_dualTangentLift_jet_bounds",
+        "exists_dualTangentLift_field_jet_bound"
+      ]
+    },
+    {
+      "path": "TangentPrimitive.lean",
+      "bytes": 8154,
+      "git": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f",
+      "public_declarations": [
+        "coefficient",
+        "sinePosition",
+        "coefficient_pair",
+        "coefficient_differentiableAt",
+        "coefficient_derivative_pair",
+        "sinePosition_fderiv",
+        "slowStrain",
+        "sinePosition_mixed_strain",
+        "actual_metric_increment"
+      ]
+    },
+    {
+      "path": "TangentProfileBudget.lean",
+      "bytes": 8182,
+      "git": "75ffe4ac0d871e8872c637825c54df84a9f222fe",
+      "sha256": "de1fdd001ee3e3dbc5be489a4f950a3d9aee14f15d240efc7063578b8da756d7",
+      "public_declarations": [
+        "exists_uniform_sine_position_budget",
+        "exists_physical_sine_gram_budget"
+      ]
+    },
+    {
+      "path": "TerminalHaar.lean",
+      "bytes": 7698,
+      "git": "e5f8c8674834888656696da5876c71860205e9c5",
+      "sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+      "public_declarations": [
+        "AngularTorus",
+        "torusHaar",
+        "exists_half_period_shift",
+        "row_haar_means",
+        "torusPolynomial",
+        "torusPolynomial_integral",
+        "physical_realization",
+        "family_eq_terminal_integrals"
+      ]
+    },
+    {
+      "path": "UniformInitialChartRadius.lean",
+      "bytes": 6769,
+      "git": "5fde0ea65a6d903959db00bd5402f90a7f5acf1c",
+      "sha256": "a6e45e9fd71d64ae09928c580d593d9a06eb282738f0a111c644dd7259299507",
+      "public_declarations": [
+        "exists_uniform_chart_block_radius",
+        "exists_initialGraph_uniform_native_balls"
+      ]
+    },
+    {
+      "path": "UniformInitialGraph.lean",
+      "bytes": 5559,
+      "git": "c762b77f8268a99589a39f5bc7a7ec21eb4b1536",
+      "sha256": "a0703b02eb8064e17b6a191ba270234423479f916676b8c64808820586ce46b7",
+      "public_declarations": [
+        "exists_uniform_initial_heightGraph"
+      ]
+    },
+    {
+      "path": "UniformInitialJets.lean",
+      "bytes": 7499,
+      "git": "e4863265c2b5e5219a27d8a35080ce4ce0eb341a",
+      "sha256": "b60165bd387d807a9f296f18570c4a745a7e5945925a301e38affef6256b6f29",
+      "public_declarations": [
+        "exists_uniform_initial_heightGraph_all_orders"
+      ]
+    },
+    {
+      "path": "UniformInitialNativeBalls.lean",
+      "bytes": 5852,
+      "git": "562de1f2df115a620281c8e61eacb9dc819874f2",
+      "sha256": "204ae1b0d8fb35fa980ad69c5d9cfcc34b1a939a60473feddd36873ec5c0a087",
+      "public_declarations": [
+        "exists_initialGraph_all_orders_on_native_balls"
+      ]
+    },
+    {
+      "path": "UniformInitialShape.lean",
+      "bytes": 7654,
+      "git": "dce9ef00c7079e7fe7c5714504fb27e07d73b263",
+      "sha256": "f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256",
+      "public_declarations": [
+        "exists_initialGraph_all_orders_coupled_shape"
+      ]
+    },
+    {
+      "path": "UniformMargins.lean",
+      "bytes": 6163,
+      "git": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "sha256": "07a0e6be2d4d0952f2048c9a86617a806110c658131febd3405f52cc9755e6c4",
+      "public_declarations": [
+        "Window",
+        "finiteWindowReserve",
+        "finiteWindowReserve_of_drift"
+      ]
+    },
+    {
+      "path": "UniformPolar.lean",
+      "bytes": 7195,
+      "git": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "public_declarations": [
+        "transportRemainder",
+        "injective_of_lower",
+        "contDiffAt_normalProjection",
+        "contDiffAt_transportRemainder",
+        "transportClass",
+        "isCompact_transportClass",
+        "exists_uniform_transport_jet_bounds"
+      ]
+    },
+    {
+      "path": "UniformityChecks.lean",
+      "bytes": 7735,
+      "git": "fa203250b06527d58a8c0279f0c0c02319def4c4",
+      "sha256": "a56ba2ff2c7fdc02b91f39d977ace48edba30e0405ad5b1fb46aa570f72006c1",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/compact-integral-jets-consumer.lean",
+      "bytes": 1479,
+      "git": "8cc8740fb42c103d4a9330eb94c14e6086b44742",
+      "sha256": "491892624f15564b0b62e3ea33f120891053901c00bb4fbcfcbc640c9eb5d8e7",
+      "public_declarations": [
+        "nonlinear_actual_derivative",
+        "nonlinear_average_value",
+        "first_tensor_bound"
+      ]
+    },
+    {
+      "path": "logs/donor-gram-jets-consumer.lean",
+      "bytes": 2530,
+      "git": "fbd6e149e385b249066ca90f3c987a4c5ae9fa86",
+      "sha256": "1143b4ba500478d193a57e82716ba8c292bf2dfc5b4414575fa2d711df002ad1",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-acceleration-jets-consumer.lean",
+      "bytes": 1629,
+      "git": "a766467e7c68ef9876301a53595f76162553096f",
+      "sha256": "0248220691aafd3e0049e60d5503fb7256594c0ad98454b91d5ed373af6e10af",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-acceleration-consumer.lean",
+      "bytes": 2718,
+      "git": "8007d3ccad598805254d04d3950ae18e50db2320",
+      "sha256": "879fa8925ef70eb21d7d04bdc0eec7c0ab8001696f0939a3794243a8b8ae8e7a",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-acceleration-cost-consumer.lean",
+      "bytes": 1533,
+      "git": "6835393aa8a2efe613a725aa42638ab8fd76289a",
+      "sha256": "36f529e6cd6e17099b663e3ba3dd148aaffa383082f927134ad55d78118faf73",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-jets-consumer.lean",
+      "bytes": 3708,
+      "git": "45d4d90e1a4c07bf84abd5561ac7a308771affb7",
+      "sha256": "0ccfebf4c2073e275e840e55462c287d41fb51939bf0cfe67f95a1e5d9b9c3bc",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-jets-diagnostic.lean",
+      "bytes": 1558,
+      "git": "636d902b3804b3d76a5d3fa1a1baf7eedea80fa1",
+      "sha256": "57cf0e6e65c31fd575a85910d18a4ba63f961890fd2190ee7c823ec7bfe6b9b9",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-jets-diagnostic2.lean",
+      "bytes": 1487,
+      "git": "e091a16b5487143cd1485902150ee6025e7d104c",
+      "sha256": "93de1a91e10d1629b4e55eb4206d4eb205548f1d554600f58c21b78caf54f639",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-leakage-consumer.lean",
+      "bytes": 1758,
+      "git": "e76fa2102ce1e61c9f4f3a30a09bad536eacabd9",
+      "sha256": "8428d9b7c016ae279ab0758846621bbb5a644ab0556a489814d3e3c604b35226",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-profile-price-consumer.lean",
+      "bytes": 2509,
+      "git": "2d4bee83e06bedb462cd84885478460914fd0238",
+      "sha256": "0820319fe72d0b5226f7bf1986c5c2efcffa61a04e557696c7684116d7859049",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-row-jets-consumer.lean",
+      "bytes": 2222,
+      "git": "07e0addd9295dc0aaec395cafd5224eb5f8ae722",
+      "sha256": "c0107d4c37063135c0ebb76d6bf8daa15d59d3362a46720139589f11bff3bffb",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-shape-step-consumer.lean",
+      "bytes": 4069,
+      "git": "237074ac6c43881e34765d522a7523971f6d1992",
+      "sha256": "d3d981c1c7e0ff69495445da8da7e50e212b95e293d751f2247a3d019e9254e9",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-stage-consumer.lean",
+      "bytes": 5018,
+      "git": "d3294d66793c0cc5de26010d28e9ed690a606fb2",
+      "sha256": "a1cc483e8eb2334eb10616c0fdb27414fb7a2155a142566b97344a80b98c57af",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-tensor-consumer.lean",
+      "bytes": 3748,
+      "git": "16a4e2717d45ee3da8d274e675f83957c7c5f3a6",
+      "sha256": "5a64a3cabfdcb0915a2efeee1f23f93d53898ceec691a119c698ff3cdd3bb730",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-circle-tilt-jets-consumer.lean",
+      "bytes": 3352,
+      "git": "edc4486cf771732a4eab1cc03fd3c3d741719b3d",
+      "sha256": "5c40b209963d1e06de85c53c9fa52fc69d726df82eb65770adaf9c4e4645024d",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-intrinsic-shape-jets-consumer.lean",
+      "bytes": 5397,
+      "git": "877d33d09e51eec6892a02a58229dbfe5e828980",
+      "sha256": "5703841ce7b37bf7898ba4b1f3e629da81fd24e6371e4851333057f851d1f28e",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-joint-frame-jets-consumer.lean",
+      "bytes": 1569,
+      "git": "4c9ac5fcef65a6c7dc2324f39dc9b4d6f75ddb7d",
+      "sha256": "b1d9af9f1d87bde3b66fbac7083f6122c8752af61bd1d3b645bb82e636d5350e",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-physical-circle-jets-consumer.lean",
+      "bytes": 3790,
+      "git": "a7d4ec6a86fce1d387f2fff203ad11654baed93e",
+      "sha256": "521a13618220fa0d38ff029ae00246283232f5437c64ed861622afa8437fd791",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-physical-circle-shape-consumer.lean",
+      "bytes": 4542,
+      "git": "a0597e15ff5d916c2a564194ad8668b6bf1b9e14",
+      "sha256": "24dbd7a5972121ecdef664013f98d0ccd27c82e1f51fce464f320b19d2f499de",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-physical-radial-jets-consumer.lean",
+      "bytes": 3156,
+      "git": "b1ec884eb594848076934e635d4abe81276c6eb1",
+      "sha256": "1492dd72e3ff520baed5410260f62f5f443ecbad4b37c2225d9fb1863a134159",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-physical-shape-jets-consumer.lean",
+      "bytes": 4245,
+      "git": "7e1d3be76e3d80671f716b11c35930ca0d62d204",
+      "sha256": "7330bddc498c19fdcf7656f6c2e59f7fd362c617a04bfe8b7b7315a8d2d570df",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-physical-shape-polar-consumer.lean",
+      "bytes": 1287,
+      "git": "bc3a19adca3d75766c8ee085f973a4858c6d1f8c",
+      "sha256": "43f60ff2f6a3d9c68801ef75b267cfe698bc14fd7ebbf37f0f087914fecfe5f0",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-polar-difference-jets-consumer.lean",
+      "bytes": 2162,
+      "git": "da4230532986bc29bdb99bc7f45dda49e699252c",
+      "sha256": "7de6fd32ecebe93791a5c632bc667d7b3d23e5bae2624307eca9f520badf8700",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-radial-tensor-jets-consumer.lean",
+      "bytes": 2708,
+      "git": "86bb546749e14f92d57d2fcd3a89235d11a5dad6",
+      "sha256": "f9cdd5aa74eaeb11b095695fa80cdc378977475097e7a79955d86753b659cf1e",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-shape-jet-assembly-consumer.lean",
+      "bytes": 2071,
+      "git": "234f63e859da03f038bef869bbaa06def7caeffd",
+      "sha256": "068f4bc8dd779639bdd2fb6d96a8b1c41244ac37bd7299d1f309d0a90e88a91d",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-shape-jet-identity-consumer.lean",
+      "bytes": 1284,
+      "git": "313fc5eb9a08cae9b5afadd50c8e39605807e0f8",
+      "sha256": "1b59944f17e0ca1429a33058a54971be686db5bd5c429b6076ad30424cded723",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-shape-nonlinear-consumer.lean",
+      "bytes": 4299,
+      "git": "582eefdeca9bb59f9c333c2545742753cab0bda7",
+      "sha256": "f8befc9a2cfed0846c4a66b6121119c2fc79571a2652c6246fb21acfab60a0ac",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-shape-physicalization-consumer.lean",
+      "bytes": 2748,
+      "git": "5eb1f4b10324ca1bb8610fa8e63436ea079a8389",
+      "sha256": "16a77608aa4840ffed25c6be774df117bc4b0fc4159eb80718a43249713f8927",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-slope-jet-difference-consumer.lean",
+      "bytes": 1324,
+      "git": "77cb1ca6bdc68726a6d1222ee40a3cf594b9b6c6",
+      "sha256": "de3f22972e00cc0db31cff4ca3d15a484b94b8b11b2e5385ae9cab89bb5ca740",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-tangential-factor-consumer.lean",
+      "bytes": 2454,
+      "git": "7dadf9910c980d184a12a896f610e4770fce65bf",
+      "sha256": "79436c53ded050d019d4d493394c83ba371ae20393659144379a42caef2c9cd9",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/native-tangential-leakage-jets-consumer.lean",
+      "bytes": 2213,
+      "git": "5a375c2d770bb32d990b8c41b14d6bd1f0ddff79",
+      "sha256": "a1306a0bb93ba4092f1a68d97a7cfb1c8f13c54eb7c7f308810024b6ec970ab0",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/parameterized-tangent-consumer.lean",
+      "bytes": 3922,
+      "git": "472ca310057286e49882f3b6b50beab64b090356",
+      "sha256": "923c8d0106b7db7b72011f652040ca9cc89ed9b4c3d1d5f88f61030760464195",
+      "public_declarations": [
+        "H",
+        "phase",
+        "covector",
+        "nonaffine_slow_profile"
+      ]
+    },
+    {
+      "path": "logs/periodic-joint-jets-consumer.lean",
+      "bytes": 1858,
+      "git": "9ab03392897c1aa45163560f0dcffebe66af6178",
+      "sha256": "1a653dd8eec2f4ebe158d4deb6a858a8f5fac7215a6a8b3c40f6907443e88276",
+      "public_declarations": [
+        "actual",
+        "nonzero_material_derivative",
+        "all_orders_all_angles",
+        "actual_reading_any_offset"
+      ]
+    },
+    {
+      "path": "logs/periodic-native-jets-consumer.lean",
+      "bytes": 3446,
+      "git": "ed778c76d653343096469b4315995c5958363744",
+      "sha256": "fd10c6bf0a88b29fdc5d775a0856e3ef863132c8d5b98862e3ba6c557f98532e",
+      "public_declarations": [
+        "model",
+        "potential",
+        "actual_nonlinear_native_readings",
+        "unbounded_base_phase",
+        "actual_first_native_derivative"
+      ]
+    },
+    {
+      "path": "logs/pulse-acceleration-consumer.lean",
+      "bytes": 1170,
+      "git": "12df021e5546b6a3287ddbda14777a346f813558",
+      "sha256": "0ce5f5fb17bdd5646653c453ecc6f39f18536ac00ee28f2d004ef00654be82da",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-data-consumer.lean",
+      "bytes": 4778,
+      "git": "36ae31dfdd984ba44ccf39dc51b2c811cbaa7dd4",
+      "sha256": "0a4d1ec4de1965102d3304412f78bd70ae2bb26fa1bb863860107f136f264664",
+      "public_declarations": [
+        "X",
+        "linearPhase",
+        "K",
+        "K_joint_smooth",
+        "data",
+        "terminal",
+        "inclusion",
+        "actual_inputs",
+        "installed_smooth",
+        "discarded_placeholder",
+        "actual_energy_and_unbounded_phase",
+        "same_data_under_reflection",
+        "actual_reflected_profiles"
+      ]
+    },
+    {
+      "path": "logs/pulse-joint-hessian-consumer.lean",
+      "bytes": 1092,
+      "git": "ec89119925c3bc9b3a48ca589733cab0e9254d2e",
+      "sha256": "8f1c0cd57275d2432436b196e9a1bd4b17101ad99b02344cfc8ce90e3e171917",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-joint-material-jets-consumer.lean",
+      "bytes": 1549,
+      "git": "afd9de1f4a5458b8b61f5481f016169cc8e29c5c",
+      "sha256": "a172d4a00dc4f0379f84df3be395b8fc22ac231197f60f6de3cbb92c7cd35e5d",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-local-material-cost-consumer.lean",
+      "bytes": 1870,
+      "git": "14910a932892289401c44301ce13b6ee2af9a0d2",
+      "sha256": "17adde901ffb69a6004ccc247d367774afb4c8a84698576df1269612edb8cd31",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-material-cost-consumer.lean",
+      "bytes": 2143,
+      "git": "e09a6de87735e7137b7bc678acd44a8f7a135eec",
+      "sha256": "a8bfa5c50db4f3295d5986c90c9c24f93bbaed788f6c907e750d3e2d464734f5",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-material-hessian-consumer.lean",
+      "bytes": 2020,
+      "git": "b85106402fa5d7783c4fde391adb75b007a216e1",
+      "sha256": "dc17ce3eeb25048dcbf5f898bc6730ea2451602bcf359a19ddac62fb0b1a0fd4",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-metric-consumer.lean",
+      "bytes": 6965,
+      "git": "c311e8d0b5baa11bdaaadcbd67d684364c7fd48c",
+      "sha256": "b590ed3b1314b4376cdf46e8eadfbeb46ee7b0298baed131e210972a1711cece",
+      "public_declarations": [
+        "canonical_sine",
+        "changingK",
+        "changingPhase",
+        "nonconstant_material_velocity",
+        "actual_sine_bounds",
+        "actual_nonisometric_row"
+      ]
+    },
+    {
+      "path": "logs/pulse-native-profile-jets-consumer.lean",
+      "bytes": 3161,
+      "git": "b38fcd6b84e3c3fd64f05677ea977ecea73e42c6",
+      "sha256": "9759694e95401f04d13744b19e7001e7ccf83d4cc760d995afcd7955a5df0c43",
+      "public_declarations": [
+        "V",
+        "p",
+        "q",
+        "data",
+        "potential",
+        "physical_window_nonempty",
+        "actual_pair_all_widths",
+        "literal_pair_keeps_same_acceleration"
+      ]
+    },
+    {
+      "path": "logs/pulse-primitive-jets-consumer.lean",
+      "bytes": 2896,
+      "git": "dcce0b760cde69c81e0ddba0498db6c3cd5b8d5e",
+      "sha256": "76afb7b4685dc18126a94f76cef24d2299559608f98143bc2564bd188ae4c02c",
+      "public_declarations": [
+        "movingRow",
+        "acceleration",
+        "smallRowBase",
+        "moving_row_small_factor"
+      ]
+    },
+    {
+      "path": "logs/pulse-profile-budget-consumer.lean",
+      "bytes": 3659,
+      "git": "b30dc1802b71a3b11fd07fd79388124487b35032",
+      "sha256": "7b557ed0e5391f959db4d95d0ff1013eb6bf1a478213d5a73a6d5dd5a825b0fb",
+      "public_declarations": [
+        "V",
+        "p",
+        "q",
+        "datum",
+        "genuine_nonzero_window",
+        "same_integrals_all_orders_offsets",
+        "zero_weight_does_not_read_unweighted_vector"
+      ]
+    },
+    {
+      "path": "logs/pulse-stage-hessian-consumer.lean",
+      "bytes": 2015,
+      "git": "9d4c18ef8143a3bd9f51bddb3b9c771f9631c0f7",
+      "sha256": "a0603a83f89fc4174c625a1f96eec469f8480e06124fb5a49867d46a52eac5be",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/pulse-window-normal-price-consumer.lean",
+      "bytes": 2011,
+      "git": "68b23b50a7e3509c9acd4538826606bc62a400d2",
+      "sha256": "694899b1cce79f763cd9bd4beb0db5c787175a91b301e57df1fbf355477c9571",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/smoothed-array-consumer.lean",
+      "bytes": 1942,
+      "git": "22fda385dc0eac161b47ac4255ed5cd38cd7f975",
+      "sha256": "83184fa081f5495123dfc393e7a282d117308732b49425806d20599a328b3239",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/tangent-gram-jets-consumer.lean",
+      "bytes": 2311,
+      "git": "9097fa9385ce9fc9d613202fa8767e24e87e38e0",
+      "sha256": "0a356a4942e11b4d8a5eb045ccdfaf11d7765964b86f7c2f7187a6d96eb7b3aa",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/tangent-primitive-consumer.lean",
+      "bytes": 3655,
+      "git": "bdfb5bec499b64e628dc7364e41000219ee0c046",
+      "sha256": "833fa96e947b041adc7cce6649555b30f40c711050de1d4e4ed3ff9b5a3bb415",
+      "public_declarations": []
+    },
+    {
+      "path": "logs/tangent-profile-budget-consumer.lean",
+      "bytes": 2935,
+      "git": "e2e26411f07d6526b2e42bbe7155dc82660bd616",
+      "sha256": "8410c01b37ff347d7fba796ad394762a545ba8998ed04618582bef50432da799",
+      "public_declarations": []
+    }
+  ]
+}

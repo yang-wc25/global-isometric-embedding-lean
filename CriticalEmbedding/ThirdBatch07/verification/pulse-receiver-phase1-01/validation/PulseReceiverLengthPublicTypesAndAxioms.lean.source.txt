@@ -1,0 +1,22 @@
+import CriticalEmbedding.ThirdBatch07.PulseReceiverLength
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget

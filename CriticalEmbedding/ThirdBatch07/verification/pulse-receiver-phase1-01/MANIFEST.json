@@ -1,0 +1,257 @@
+{
+  "kind": "Full-content phase-one archive manifest; excludes its own digest",
+  "scope": "CriticalEmbedding/ThirdBatch07 only",
+  "preparation_head": "df8fa802bbecfa3a8505d123d200b11d85b96fdf",
+  "claim_comment": 7467567018,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/PULSE_RECEIVER_BUDGET_BLUEPRINT.md",
+      "encoding": "utf-8",
+      "bytes": 11128,
+      "git": "7b044fd1c6cdc6c361485d72558e66a199cb541f",
+      "sha256": "7dda27a7df44977c6fdc6c4738dd7fd2e0d1d977a02fd48bcc6da9c6a97e1aef"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "encoding": "utf-8",
+      "bytes": 8834,
+      "git": "fd8e164d4255a4e7f34454f54ac9018c542eb585",
+      "sha256": "5edd968a094b20afbf68ef3768916448cd45c8f113881064d63d1989310275a6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/interfaces/PulseReceiverValue.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 909,
+      "git": "edb23f422f9b90ef3ba3ba7f497aa9f253af165b",
+      "sha256": "19163bdf59d82d0277719d709b268f12764cd2eca7ddd282dd0f8c2a7d2f84b5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/interfaces/PulseReceiverLength.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 2635,
+      "git": "5783783183d6a196746f90a3940d35869c776f55",
+      "sha256": "8064a16e4e072665a5a71b6b944400852058c22ccf4c2852eefb750bf9972ced"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/interfaces/PulseReceiverValueIndependentChecks.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 759,
+      "git": "0f2b1382f70e4f8d702b51f3a3af51e0f905e797",
+      "sha256": "f42b5df10b2e19d99e7235344e266131930a8791d285df1aab1177da82727e47"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/interfaces/PulseReceiverLengthIndependentChecks.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 2321,
+      "git": "0032314096d3a7a054733e1d9076d4c44ec22f25",
+      "sha256": "1255965376fc160ddebc2e138471901e94d23415a849a396f45b0ab104b8cbba"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/interfaces/HEADS.json",
+      "encoding": "utf-8",
+      "bytes": 8059,
+      "git": "0f313aedc26b0cfa31d956932fdb6fe0f264cafd",
+      "sha256": "6a55aac8081b75575a1da569d986b80fef43c69f4b10aafd578c21791cf51d5d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/history/c07-pulse-receiver-value-consumer-candidate.lean.txt",
+      "encoding": "utf-8",
+      "bytes": 2279,
+      "git": "5b5e0bb5d1548eae660d501689d3a675fc387cf5",
+      "sha256": "32cd3674cf81216632c391d7faa292370ff82f4913b6d9ab0112ae92fbd8428c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/history/c07-pulse-receiver-length-and-older-width-candidate.lean.txt",
+      "encoding": "utf-8",
+      "bytes": 3762,
+      "git": "bcde034ed06fc477e047f8b8a86354dcbe9beb42",
+      "sha256": "f9dca15d3e63973905c60a1f88157d5202a78cf5cc4344884260a6a48870d5cc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/history/c07-pulse-receiver-phase1-dependency-and-token-plan.md",
+      "encoding": "utf-8",
+      "bytes": 6731,
+      "git": "e51f2b171b481b0398453d38c4a5cc5353ed9c97",
+      "sha256": "b8f140f938da3a2ffe5721662f6259a8ca11766571bf5e7d4e43dc1d3bab5bf4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/source-design/c07-pulse-receiver-scalar-reuse-and-quantifiers.md",
+      "encoding": "utf-8",
+      "bytes": 7796,
+      "git": "d7b26fd273111efeeedf1db0545993e130535097",
+      "sha256": "f398ab98a442170eb21beb4a6c75d11aecbca505f2f208a0c190e53452fbe750"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reviews/c07-pulse-scalar-old-width-independent-01.md",
+      "encoding": "utf-8",
+      "bytes": 7922,
+      "git": "1d04341e498c38bc78d0d3e4f1ae551f1c90c74e",
+      "sha256": "df6757319e4d8f1be52af797d3f6dfb27d30d9be011a774fc6f2277f399316fc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/source-design/c07-pulse-receiver-public-phase1-interfaces-v2.md",
+      "encoding": "utf-8",
+      "bytes": 8032,
+      "git": "4d5d7174975ee69f61c353b5c97104253942d4fd",
+      "sha256": "cda0dbd75e824133e970593e77ade6925542bc14f0653124e24bb844ca822ff1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reuse/c07-pulse-old-width-installation-source-inventory-01.json",
+      "encoding": "utf-8",
+      "bytes": 84891,
+      "git": "369aba1bffdcd25daa2c5d20f20996befeb827a2",
+      "sha256": "253c8a9799e227008efc4b6a2811f247cc94aca6f1971e0a0dbe5e899036455a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reuse/c07-r13-r14-import-closure-and-extra-cache-01.json",
+      "encoding": "utf-8",
+      "bytes": 304905,
+      "git": "aea06d1d1dd8a452c0eeadc6fb98ae485d7e8f33",
+      "sha256": "b46bb3b453b6a239a89f13e7d79e13fde27180c9ab25a5a55d8b1cbce01a9b89"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reuse/c07-r13-r14-extra-provider-check-01.json",
+      "encoding": "utf-8",
+      "bytes": 41836,
+      "git": "ffb2b2648e57a1c841329f6cb55136f8b6ae3b13",
+      "sha256": "d5bd9bbc14fbf59c2861afea685b7051199db40f1b67d10c19d4fea428b84e69"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reuse/c07-r13-r14-extra22-fixed-sources-01.json",
+      "encoding": "utf-8",
+      "bytes": 20060,
+      "git": "ae7adb02303bb3b1f782834c2f52ae38a0731159",
+      "sha256": "2af3bd808f5a74dc840e84a69c3ae83e2647b518d6e1cbcd7dd70e2b2d754202"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reviews/c07-pulse-receiver-independent-phase1-review-01.md",
+      "encoding": "utf-8",
+      "bytes": 5100,
+      "git": "523077b3c70089b0f219af753a0ba189069ac3f0",
+      "sha256": "31af6324a705fd15feb1fc1c6cc549b2e99522157c5421942284cc433cc10fce"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/reviews/c07-q1-recovery-02-03-independent-review-01.md",
+      "encoding": "utf-8",
+      "bytes": 2740,
+      "git": "93451bd58be324a5439011bee304b202e3fb9870",
+      "sha256": "eb6e6399c16b2e82c4c0bacad50f2bb2fe5dedd737b8493ac377ee64ca89a9d4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/claim-readback.json",
+      "encoding": "utf-8",
+      "bytes": 12479,
+      "git": "ef36daee359cc25f22dafa0330a4de90b58ff3fc",
+      "sha256": "1f125b68175e89c9ebcaa06bb6297d7fc352822dcad8854e6138a43f64d7da57"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/previous-publication/occurrence-recovery-root-post.json",
+      "encoding": "utf-8",
+      "bytes": 18474,
+      "git": "56371597997aa4ec7f184dee58aef78602eb3ad1",
+      "sha256": "0d9794e98c0da6365a1e4b418f05e25ad5cb7d866766632a79d7a33f4fbfd444"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/previous-publication/occurrence-recovery-independent-post.json",
+      "encoding": "utf-8",
+      "bytes": 14471,
+      "git": "18b615bd9336235a7b71acade1b3f4f668f726eb",
+      "sha256": "ca6bb30ef2c2bb8ebc511dcd62068e1f4d892cbbec83307a59bde50b19e796fa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/run-recovery-q1-02.py",
+      "encoding": "utf-8",
+      "bytes": 9866,
+      "git": "4d305ce8bb2fb3faf5a4a44113e86504a1a5ccd7",
+      "sha256": "9e52c0dd37db5956cbfc5503214dd5c5afc4abb98d2316e661765df8b1d9f676"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/q1-attempt02-receipt.json",
+      "encoding": "utf-8",
+      "bytes": 9329,
+      "git": "bf152b00058734792cbfe1a43e4f61539f6f45a0",
+      "sha256": "a750113d4d24760ddae0d9ce08f2ce12ce6a88487a9a7de33bd3b7dd5df2194e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/run-recovery-q1-03.py",
+      "encoding": "utf-8",
+      "bytes": 13755,
+      "git": "b99d28c7c8ee188ab55bc5f218aec8c42395adc0",
+      "sha256": "e640f311182991dc97b822ed9e981ae98330b479502afb634373713444af72d8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/q1-attempt03-receipt.json",
+      "encoding": "utf-8",
+      "bytes": 9898,
+      "git": "7e97fe3a68df09fc9b33483dfd50f5e956f69a56",
+      "sha256": "693d699ca2efa9429b7392e946dbd3f13e570c1c673ca47e34b5c84889bd0711"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/q1-retry03-first-pre-review.py.source.txt",
+      "encoding": "utf-8",
+      "bytes": 11798,
+      "git": "a942ad266fce80c70f16ba75807848afed9609d3",
+      "sha256": "60110fff90c5c79d5f032bd65dc5b6b330f28862bd4bb70f6e5d1b276d174502"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/q1-retry03-parser-v2.py.source.txt",
+      "encoding": "utf-8",
+      "bytes": 13721,
+      "git": "345c78040fad7256d07e72b4531d3372bb68c0dd",
+      "sha256": "81d80092900f31d805670e9f61a84f09ea2bffa9319edd9ff7e873bc0b10b8de"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/three-producer-materialization-handoff.json",
+      "encoding": "utf-8",
+      "bytes": 18231,
+      "git": "108afd3bd95f934a04fa7dec72871496f4396cfb",
+      "sha256": "550a48258e5e35cd17ac36626f5b1f03532720a3571c2f01c2eb7a786acf2998"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/recovery/actual-tool-results.json",
+      "encoding": "utf-8",
+      "bytes": 3739,
+      "git": "6f8d53d7c4d8363d1652a71c0964454fb9d20752",
+      "sha256": "f739f7e004df41218b2b719272151848411a02b17a11cc0837accf528da749d2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/validation/PulseReceiverValuePublicTypesAndAxioms.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 368,
+      "git": "ddbb5dd1a0af2387b7a2782854ebfd3ffff6d698",
+      "sha256": "aae2a0bdba4e1ac7a825f1157f10c563935a1b0c3b4d59eb4c843b6ae7f70743"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/validation/PulseReceiverLengthPublicTypesAndAxioms.lean.source.txt",
+      "encoding": "utf-8",
+      "bytes": 953,
+      "git": "d5006dfff7bfe00ed36e30c3c15e441fce30a7ca",
+      "sha256": "a49ba32d035408c87251f1c4c2ae09117cd632a1b6e64792dbaa410d65e0eb25"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/document-appends.json",
+      "encoding": "utf-8",
+      "bytes": 1089,
+      "git": "9b22af0b5c2fd3163954de5bf91d20f73949842f",
+      "sha256": "017b62acdc5315d38d73742f05aee7b2178f2d6d1b13693f79f98c4ee120726c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/CURRENT_GATES.json",
+      "encoding": "utf-8",
+      "bytes": 1369,
+      "git": "b75650b658173f3d976f4aa4d1d768a376d3f3d8",
+      "sha256": "77e55676a2a62ba19b0292cc2c3fe32a77724ef26d5cf2b5f7510b604db05578"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-phase1-01/README.md",
+      "encoding": "utf-8",
+      "bytes": 2537,
+      "git": "7d5b279df5f471afee6814c8ebfe5dbdbdbb896b",
+      "sha256": "4777f836fc37e51cbcd4520e319ad936b4852d7879cb590f93909153653e00fd"
+    }
+  ],
+  "listed_files": 35,
+  "listed_utf8_bytes": 672776,
+  "canonical_lean_changes": 0,
+  "new_acceptances": 0
+}
