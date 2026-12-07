@@ -68,7 +68,10 @@ theorem polarCoordinateMatrix_ne_zero (b : Module.Basis (Fin n) ℝ V)
   apply hQ
   ext v
   have h := polarCoordinateMatrix_reading b Q v v
-  rw [hzero, map_zero, QuadraticMap.polarBilin_apply_apply, Q.polar_self, two_smul] at h
+  have hentry (i j : Fin n) : polarCoordinateMatrix b Q i j = 0 :=
+    congrFun (congrFun hzero i) j
+  rw [coordinateStress_apply, QuadraticMap.polarBilin_apply_apply, Q.polar_self, two_smul] at h
+  simp only [hentry,zero_mul,Finset.sum_const_zero] at h
   change (0 : ℝ) = Q v + Q v at h
   change Q v = 0
   linarith
@@ -79,7 +82,7 @@ end PolarMatrix
 The inverse returns a continuous covector on the very same tangent space. -/
 def cotangentFrameCoordinates {E V : Type*} {n : ℕ}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] (T : V ≃L[ℝ] E) (b : Module.Basis (Fin n) ℝ E) :
+    [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] (T : V ≃L[ℝ] E) (b : Module.Basis (Fin n) ℝ E) :
     (V →L[ℝ] ℝ) ≃ₗ[ℝ] (Fin n → ℝ) where
   toFun f i := f (T.symm (b i))
   invFun y := (b.constr ℝ y).toContinuousLinearMap.comp T.toContinuousLinearMap
@@ -162,7 +165,7 @@ theorem electMaterialInertiaReserve {n : ℕ} {D : Type*} [Countable D]
     electRealInertiaReserve A f₀ hf b hdim joint count live hn hinv U hU hne
   let g := affineGlobalField A f₀ (coords s)
   refine ⟨coords s, hs, ?_⟩
-  intro x
+  intro fields x
   refine ⟨hspan x, ?_⟩
   intro d Q hQ hkill
   obtain ⟨c, hc, _⟩ := A.covers x
@@ -218,7 +221,7 @@ theorem electAbsoluteMaterialInertia (C : ℕ) :
   obtain ⟨t, ht, hall⟩ := electMaterialInertiaReserve A f₀ hf b hdim joint count live
     hn₀ hinv U hU hne
   refine ⟨t, ht, fun i => (hf i).add (finiteJetField_contMDiff A t i), ?_⟩
-  intro x d Q hQ hord hsingle hpair
+  intro x d Q hQ first hord hsingle hpair
   obtain ⟨hjoint, hexclude⟩ := hall x
   have hdim' : Module.finrank ℝ (TangentSpace I x →L[ℝ] ℝ) = n := by
     obtain ⟨c, hc, _⟩ := A.covers x

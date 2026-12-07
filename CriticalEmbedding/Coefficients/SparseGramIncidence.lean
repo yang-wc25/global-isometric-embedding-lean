@@ -21,6 +21,8 @@ may be zero dimensional.
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace CriticalEmbedding.Coefficients
 
 open Matrix Set MeasureTheory Module Continuation
@@ -64,9 +66,7 @@ theorem hasFDerivAt_frameGram (Q : OrdinaryBilinearForm E)
   refine Sym2.ind ?_ q
   intro i j
   convert Q.hasFDerivAt_of_bilinear
-    (hasFDerivAt_apply i P) (hasFDerivAt_apply j P) using 1
-  ext H
-  rfl
+    (hasFDerivAt_apply i P) (hasFDerivAt_apply j P) using 1 <;> ext H <;> rfl
 
 theorem contDiff_frameGram (Q : OrdinaryBilinearForm E)
     (hs : ∀ u v, Q u v = Q v u) : ContDiff ℝ ∞ (frameGram Q hs (c := c)) := by
@@ -199,7 +199,7 @@ theorem pivotFrame_rightInverse (z : RectangularData c m k)
 theorem pivotFrame_stressRightInverse (z : RectangularData c m k)
     (hz : z ∈ rectangularPivotOpen c m k)
     (D : Matrix (Fin c ⊕ Fin k) (Fin c ⊕ Fin k) ℝ) (hD : D.det ≠ 0) :
-    ∃ R, Matrix.of (pivotFrame z) * D * R = 1 := by
+    ∃ R : Matrix (Fin c ⊕ Fin k) (Fin c) ℝ, Matrix.of (pivotFrame z) * D * R = 1 := by
   refine ⟨D⁻¹ * Matrix.fromRows (Matrix.of z.1.1)⁻¹
     (0 : Matrix (Fin k) (Fin c) ℝ), ?_⟩
   rw [Matrix.mul_assoc,
@@ -273,8 +273,8 @@ theorem rankGramNormal_zero_of_isotropic
     (z : RectangularData c m k) (hz : z ∈ rectangularPivotOpen c m k)
     (hr : (Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1)
       (Matrix.of z.1.2.2) (Matrix.of z.2)).rank ≤ c)
-    (hzero : let P := Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1)
-      (Matrix.of z.1.2.2) (Matrix.of z.2)
+    (hzero : let P : Matrix (Fin c ⊕ Fin m) (Fin c ⊕ Fin k) ℝ :=
+        Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1) (Matrix.of z.1.2.2) (Matrix.of z.2)
       P * D * P.transpose = 0) : rankGramNormal (m := m) D hs z = 0 := by
   apply Prod.ext
   · exact ((rectangularNormalChartSpec z hz).1).mp hr
@@ -282,9 +282,9 @@ theorem rankGramNormal_zero_of_isotropic
     refine Sym2.ind ?_ q
     intro i j
     change finiteCoordinateStress D (pivotFrame z i) (pivotFrame z j) = 0
-    let P := Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1)
+    let P : Matrix (Fin c ⊕ Fin m) (Fin c ⊕ Fin k) ℝ := Matrix.fromBlocks (Matrix.of z.1.1) (Matrix.of z.1.2.1)
       (Matrix.of z.1.2.2) (Matrix.of z.2)
-    have hp := congrFun (congrFun hzero (.inl i)) (.inl j)
+    have hp := congrFun (congrFun hzero (Sum.inl i)) (Sum.inl j)
     have heq : finiteCoordinateStress D (pivotFrame z i) (pivotFrame z j) =
         (P * D * P.transpose) (.inl i) (.inl j) := by
       simp only [finiteCoordinateStress_apply, Matrix.mul_apply,
@@ -312,7 +312,7 @@ theorem contDiffOn_markedRankGramNormal
     (D : X → Matrix (Fin c ⊕ Fin k) (Fin c ⊕ Fin k) ℝ) (hs : ∀ x, (D x).IsSymm)
     (read : (Fin p → ℝ) × X → RectangularData c m k)
     (U : Set ((Fin p → ℝ) × X))
-    (hD : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => D z.2) U)
+    (hD : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => fun i j => D z.2 i j) U)
     (hread : ContDiffOn ℝ ∞ read U)
     (hpiv : ∀ z ∈ U, read z ∈ rectangularPivotOpen c m k) :
     ContDiffOn ℝ ∞ (fun z => rankGramNormal (m := m) (D z.2) (hs z.2) (read z)) U := by
@@ -341,7 +341,7 @@ theorem sparseGramPivot_projection_null
     (D : X → Matrix (Fin c ⊕ Fin k) (Fin c ⊕ Fin k) ℝ) (hs : ∀ x, (D x).IsSymm)
     (read : (Fin p → ℝ) × X → RectangularData c m k)
     (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
-    (hD : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => D z.2) U)
+    (hD : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => fun i j => D z.2 i j) U)
     (hread : ContDiffOn ℝ ∞ read U)
     (hpiv : ∀ z ∈ U, read z ∈ rectangularPivotOpen c m k)
     (R : Set ((Fin p → ℝ) × X))
@@ -363,9 +363,11 @@ theorem sparseGramPivot_projection_null
   let N := rankGramNormal (m := m) (D z.2) (hs z.2)
   have hn := ((contDiffOn_rankGramNormal (D z.2) (hs z.2)).contDiffAt
     ((isOpen_rectangularPivot c m k).mem_nhds (hpiv z hzU))).differentiableAt (by simp)
+  have hrSlice : DifferentiableAt ℝ (fun t : Fin p → ℝ => read (t,z.2)) z.1 :=
+    hr.comp z.1 ht.differentiableAt
   have hslice : fderiv ℝ (fun t => F (t,z.2)) z.1 =
-      (fderiv ℝ N (read z)).comp (fderiv ℝ (fun t => read (t,z.2)) z.1) :=
-    (hn.hasFDerivAt.comp z.1 (hr.hasFDerivAt.comp z.1 ht).differentiableAt.hasFDerivAt).fderiv
+      (fderiv ℝ N (read z)).comp (fderiv ℝ (fun t => read (t,z.2)) z.1) := by
+    simpa only [F,N,Function.comp_def] using (hn.hasFDerivAt.comp z.1 hrSlice.hasFDerivAt).fderiv
   have hsliceonto : Function.Surjective (fderiv ℝ (fun t => F (t,z.2)) z.1) := by
     rw [hslice]
     exact (rankGramNormal_surjective_fderiv (D z.2) (hs z.2) hzD (read z)

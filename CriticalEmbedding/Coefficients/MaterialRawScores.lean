@@ -27,8 +27,8 @@ theorem stressHeldCount {n : ℕ} (hn : 0 < n) :
   cases n with
   | zero => omega
   | succ k =>
-    have h₁ := Nat.choose_succ_succ k 1
-    have h₂ := Nat.choose_succ_succ (k+1) 1
+    have h₁ : (k+1).choose 2 = k.choose 1 + k.choose 2 := Nat.choose_succ_succ k 1
+    have h₂ : (k+1+1).choose 2 = (k+1).choose 1 + (k+1).choose 2 := Nat.choose_succ_succ (k+1) 1
     simp only [Nat.choose_one_right] at h₁ h₂
     change (k+1+1).choose 2 + 1 = k.choose 2 + 2*(k+1)
     omega
@@ -103,8 +103,8 @@ theorem materialJetCoordinates_surjective {n : ℕ} (b : Module.Basis (Fin n) �
   intro z
   refine ⟨(fun i => ((z i).1, (b.constr ℝ (z i).2).toContinuousLinearMap)), ?_⟩
   funext i
-  apply Prod.ext rfl
-  exact funext fun j => b.constr_basis ℝ (z i).2 j
+  change ((z i).1, fun j => (b.constr ℝ (z i).2) (b j)) = z i
+  exact Prod.ext rfl (funext fun j => b.constr_basis ℝ (z i).2 j)
 
 def affineMaterialReadings {n p : ℕ} (A : FiniteJetAtlas I M)
     (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N) (f₀ : N → M → ℝ)
@@ -133,8 +133,9 @@ theorem affineMaterialReadings_regular {n p : ℕ} (A : FiniteJetAtlas I M)
   have hd : DifferentiableAt ℝ G (coords p,x) :=
     (hG.contDiffAt ((isOpen_univ.prod hopen).mem_nhds ⟨mem_univ _, hp.2⟩)).differentiableAt (by simp)
   let g := fun t : FiniteJetParameters A N => G (t,x)
-  have hg : DifferentiableAt ℝ g (coords p) :=
-    hd.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords p) x).differentiableAt
+  have hg : DifferentiableAt ℝ g (coords p) := by
+    change DifferentiableAt ℝ (G ∘ (fun t : FiniteJetParameters A N => (t,x))) (coords p)
+    exact hd.comp (coords p) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords p) x).differentiableAt
   have hsur := surjective_fderiv_affineGlobalChartJets A f₀ hf c (e.symm x) (e.map_target hp.2) (coords p)
   change Function.Surjective (fderiv ℝ (fun t => G (t,e (e.symm x))) (coords p)) at hsur
   rw [e.right_inv hp.2] at hsur
@@ -301,7 +302,7 @@ theorem ae_affineAtlasRawDeletion {C v Δ maxErased : ℕ}
   have hinventory : (n+1).choose 2 + 1 = q + 2 * Module.finrank ℝ E := by
     rw [hq, hdim]
     exact stressHeldCount (by omega)
-  apply eventually_all.mpr
+  apply ae_all_iff.mpr
   intro c
   let e := extChartAt I c.val
   let U := (univ : Set (Fin p → ℝ)) ×ˢ e.target
@@ -361,8 +362,8 @@ theorem exists_material_raw_election {C v Δ maxErased : ℕ}
   obtain ⟨t, ht, hg⟩ := ((frequently_ae_mem_iff.mpr hregion.ne').and_eventually (hprior.and hraw)).exists
   refine ⟨t, ht, (fun j => (hf j).add (finiteJetField_contMDiff A (coords t) j)),
     (fun c => hg.2 c (hg.1 ht c)), ?_⟩
-  intro c x hx i w
-  exact affine_optionalCharacterRows_eq_square A coords f₀ hf b c.val protectedNames names chars reg t x hx i w
+  intro c x hx i
+  exact fun w => affine_optionalCharacterRows_eq_square A coords f₀ hf b c.val protectedNames names chars reg t x hx i w
 
 end CommonElection
 
