@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:36:37Z",
+  "commit_sha": "c9cb08f48de9112297aac3f67a6b064e358b0f89",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 26,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedRelativeNaturality",
+    "CriticalEmbedding.Coefficients.NativeDiscriminantLocalGroups",
+    "CriticalEmbedding.Coefficients.ResidualPatchOrientation",
+    "CriticalEmbedding.Coefficients.OriginalChartGeneralPosition",
+    "CriticalEmbedding.Coefficients.GoodFiberAvoidance",
+    "CriticalEmbedding.Coefficients.NativeGenuinePathSection",
+    "CriticalEmbedding.Coefficients.NativePathFiberConnectivity"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedRelativeNaturality.twoOpen_original_inclusion",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.original_discriminant_local_groups",
+    "CriticalEmbedding.Coefficients.ResidualPatchOrientation.cofinal_signed",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_energy_and_incidence_general_position",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.actual_good_energy_simplex",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.smooth_small_of_genuine_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.Endpoint.genuine_spheres_of_relative_disks"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedRelativeNaturality.lean": {
+      "bytes": 9156,
+      "git_blob_sha": "29e8d88eee58358f5f99de4632957759bc3d696a"
+    },
+    "CriticalEmbedding/Coefficients/NativeDiscriminantLocalGroups.lean": {
+      "bytes": 7572,
+      "git_blob_sha": "1701e3135a1a1d38cc3e108d2546d32d5e1df59c"
+    },
+    "CriticalEmbedding/Coefficients/ResidualPatchOrientation.lean": {
+      "bytes": 10104,
+      "git_blob_sha": "6d32628e39fbe479fa67d9b2822729f3710b3870"
+    },
+    "CriticalEmbedding/Coefficients/OriginalChartGeneralPosition.lean": {
+      "bytes": 10147,
+      "git_blob_sha": "d4dbb7e664cd0d95463ad935332225d022c7cab0"
+    },
+    "CriticalEmbedding/Coefficients/GoodFiberAvoidance.lean": {
+      "bytes": 21380,
+      "git_blob_sha": "13005870234bec5949085a8908c2215d96841189"
+    },
+    "CriticalEmbedding/Coefficients/NativeGenuinePathSection.lean": {
+      "bytes": 10352,
+      "git_blob_sha": "4cacd1f42ee47720f5951acc5e925b485f5a5881"
+    },
+    "CriticalEmbedding/Coefficients/NativePathFiberConnectivity.lean": {
+      "bytes": 19108,
+      "git_blob_sha": "8141bd58ead7e72ae4f37f9b664c6db9e548a2b7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedRelativeNaturality CriticalEmbedding.Coefficients.NativeDiscriminantLocalGroups CriticalEmbedding.Coefficients.ResidualPatchOrientation CriticalEmbedding.Coefficients.OriginalChartGeneralPosition CriticalEmbedding.Coefficients.GoodFiberAvoidance CriticalEmbedding.Coefficients.NativeGenuinePathSection CriticalEmbedding.Coefficients.NativePathFiberConnectivity",
+      "exit_code": 1,
+      "duration_sec": 30.2,
+      "output_bytes": 497240
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 49.88
+}
