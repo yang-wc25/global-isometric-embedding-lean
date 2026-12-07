@@ -1,5 +1,6 @@
 import CriticalEmbedding.Installation.H2SingleWitness
 import CriticalEmbedding.Installation.PolarGap
+import GlobalEmbedding.Paper.NormalSpace
 
 open Bundle Manifold Topology GlobalEmbedding.Paper
 open CriticalEmbedding.Installation
@@ -25,8 +26,9 @@ private theorem projection_gap_of_relative_derivative
   have hD : ‖B - J‖ ≤ (1/12 : ℝ) := by
     apply (B-J).opNorm_le_bound (by norm_num)
     intro s
-    change ‖U (e.symm s) - (s : E k)‖ ≤ (1/12 : ℝ) * ‖s‖
-    simpa only [hFv] using hd (e.symm s)
+    change ‖U (e.symm s) - (s : E k)‖ ≤ (1/12 : ℝ) * ‖(s : E k)‖
+    rw [← hFv s]
+    exact hd (e.symm s)
   have hrB : B.toLinearMap.range = U.range := by
     ext w
     constructor
@@ -38,12 +40,17 @@ private theorem projection_gap_of_relative_derivative
       rw [e.symm_apply_apply]
   have hrJ : J.toLinearMap.range = F.range := Submodule.range_subtype S
   have h := PolarGap.normal_projection_gap J (B-J) 1 1 (by norm_num) (by norm_num)
-    (fun s ↦ by simpa only [one_mul] using (le_rfl : ‖s‖ ≤ ‖s‖))
+    (fun s ↦ by
+      change 1 * ‖(s : E k)‖ ≤ ‖(s : E k)‖
+      exact (one_mul _).le)
     (by linarith only [hD])
   have heq : J + (1 : ℝ) • (B-J) = B := by rw [one_smul]; abel
-  rw [heq] at h
-  change ‖B.toLinearMap.rangeᗮ.starProjection - J.toLinearMap.rangeᗮ.starProjection‖ ≤ _ at h
-  rw [hrB, hrJ] at h
+  let proj (P : Submodule ℝ (E k)) := Pᗮ.starProjection
+  have hrPert : (J + (1 : ℝ) • (B - J)).toLinearMap.range = U.range :=
+    (congrArg (fun A : S →L[ℝ] E k ↦ A.toLinearMap.range) heq).trans hrB
+  change ‖proj (J + (1 : ℝ) • (B - J)).toLinearMap.range - proj J.toLinearMap.range‖ ≤ _ at h
+  rw [congrArg proj hrPert, congrArg proj hrJ] at h
+  change ‖proj U.range - proj F.range‖ ≤ _
   linarith only [h, hD]
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -51,7 +58,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
 /-- The prescribed Gram identifies the tangent length with the reference image length.
 No change of norm on a manifold differential is needed in the projection estimate. -/
 private theorem normal_gap_of_H2_derivative_bound
-    (g' : Reference.Draft.Metric n M) (f u : M → E (2*n-1))
+    [IsManifold 𝓘(ℝ,E n) ∞ M] (g' : Reference.Draft.Metric n M) (f u : M → E (2*n-1))
     (hf : Reference.Draft.c1Realizes g' f) (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1/12)
     (hd : ∀ x (v : TangentSpace 𝓘(ℝ,E n) x),
       ‖mvfderiv 𝓘(ℝ,E n) u x v - mvfderiv 𝓘(ℝ,E n) f x v‖^2 ≤ t^2*g'.inner x v v)
