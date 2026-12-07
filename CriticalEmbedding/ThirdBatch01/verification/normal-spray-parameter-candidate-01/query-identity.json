@@ -1,0 +1,68 @@
+{
+  "schema": "TB01-SR1-query-identity-v1",
+  "status": "SOURCE_IDENTITY_CHECKED_NATIVE_PENDING",
+  "source": {
+    "bytes": 2626,
+    "git_blob": "736d11e0abafbf823b0d14f4097a6ab9d4c2366c",
+    "sha256": "84c7e514a846f45333e99ecf9109e9381a20cbfbee81167704a10ee20309e356"
+  },
+  "frozen_header": {
+    "bytes": 1023,
+    "git_blob": "bed6b6f531e5a6d1735c1fb5507a22c05c7697d6",
+    "sha256": "e3afc939d26163073e0903c51e929de2bcff54bb008e5d90db6a35ef1ea1080c"
+  },
+  "body": {
+    "bytes": 1603,
+    "git_blob": "1ffb695656e771d9e26c11bfc6c4ecef514d9e44",
+    "sha256": "851ae45cfc50acb37a11efabeb43fd5fbab83fcec75c22e5ab0fab626c1dd6a3"
+  },
+  "declaration_token": {
+    "UTF8_start": 140,
+    "UTF8_end": 148,
+    "text": "example "
+  },
+  "type_after_token": {
+    "bytes": 875,
+    "git_blob": "8e4300dcceb0bee80c84d92791addd4d057a5d2c",
+    "sha256": "05d20e0eeddaaa16dd6e0a61f17edac04191622be282fb5a928fb704636f6b4b"
+  },
+  "query_v1": {
+    "bytes": 2980,
+    "git_blob": "d83a1655d436e31f2bf1ff8fc98c30967f2e8e0c",
+    "sha256": "8b64af5088b65abb7ad47b475ab6694e07551176be10ad1b933fb0c0e6e892ba"
+  },
+  "query_v2": {
+    "bytes": 2979,
+    "git_blob": "500a3bdb57d992d74638e40026be17eb8fd232bf",
+    "sha256": "33abab93faa5f86dd6073965d1b629629e7e3f5e03cde359d278cd7045de963f"
+  },
+  "query_prefix": {
+    "bytes": 65,
+    "git_blob": "46cad40e36fb22eab4c99c29635ea55e793cfa88",
+    "sha256": "fecece881586a709193da9cbaad3d4313413a74131251edf4ef6d3effe0861e0"
+  },
+  "query_v1_suffix": {
+    "bytes": 255,
+    "git_blob": "4eaabbd50ff6d6fe01320b0ba82aac58c6574d4d",
+    "sha256": "3671f2be2717fc68d12e24c7cf3294d0e0137ca3704434ce2292d26ac4473add"
+  },
+  "query_v2_suffix": {
+    "bytes": 254,
+    "git_blob": "1761db345cee27bb0bf88464f794e082057380f0",
+    "sha256": "cc08fc50a92ed0b853a265738c874f6f6a13f116675413c1e72b5fec22f58ceb"
+  },
+  "private_name": "normalSprayParameterAudit",
+  "only_v1_to_v2_change": "set_option pp.explicit false -> set_option pp.explicit true",
+  "inverse_recovers_complete_source": true,
+  "inverse_recovers_frozen_header": true,
+  "inverse_recovers_complete_body": true,
+  "first_import": "CriticalEmbedding.ThirdBatch01.NormalSprayParameterChecks",
+  "ordinary_upstream_import_retained": true,
+  "axiom_query_belongs_to": "the exact same-body private theorem clone",
+  "anonymous_consumer_gate": "actual explicit Lake build and actual import of the built consumer in the separate query process",
+  "query_native_runs": 0,
+  "producer_native_runs": 0,
+  "local_files_created": false,
+  "A1_lease04_terminal": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "Theorem_1": "OPEN"
+}

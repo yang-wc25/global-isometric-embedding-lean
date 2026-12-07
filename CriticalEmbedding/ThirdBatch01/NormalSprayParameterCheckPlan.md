@@ -151,3 +151,21 @@ Keep all actual commands, output, failures, exit codes and input identities.
 A source-level review or an upstream log does not pay either new gate.
 No `All.lean` or aggregate-entry change is part of this phase-one scope.
 Acceptance of SR1 would still leave the exact global Theorem 1 OPEN.
+
+## Phase-two source checkpoint
+
+After the actual dual main readbacks of
+`c8d493113dfdf21b87d75e2fd12d3a152070561d`, the original proof role
+implemented the frozen consumer. The complete candidate is 2626 bytes;
+its first 1023 bytes equal the header above and its 1603-byte proof
+body is preserved unchanged in both query versions. Original reuse and
+independent static reviews found no definite mathematical or API
+mismatch. These reviews do not establish native elaboration.
+
+[The candidate packet](verification/normal-spray-parameter-candidate-01/README.md)
+contains the exact source, the retired unrun 2980-byte query, selected
+2979-byte query with `pp.explicit true`, reversible source identity and
+the independent review. There is no canonical implementation or native
+acceptance in that archive. Both planned gates and the actual source/cache
+provenance checks remain unpaid; A1's original unknown terminal and all
+earlier accepted results are unchanged.

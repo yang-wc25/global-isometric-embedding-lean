@@ -371,3 +371,21 @@ The preceding fourth-lease publication's complete root POST and independent
 PRE/POST receipts are preserved under `verification/affine-point-lease-04-*.json`.
 Their original historical states are unchanged. The exact Theorem 1 remains
 OPEN and the same original three roles continue.
+
+## SR1 candidate prepared under the published header
+
+The SR1 phase-one commit `c8d493113dfdf21b87d75e2fd12d3a152070561d`
+passed both actual full main readbacks before implementation. Its
+[candidate packet](verification/normal-spray-parameter-candidate-01/README.md)
+now preserves a 2626-byte anonymous proof candidate with the original
+1023-byte header and a 1603-byte body. The body retains one ambient a for
+all input readings and identifies the actual time-1 parameter line with
+the existing time curve. The original three roles completed source review.
+
+The packet also preserves both unrun query versions, their reversible
+same-body identity, and the four original phase-one PRE/POST receipts.
+Selected v2 enables explicit type printing; its future axiom output belongs
+to the same-body private clone. SR1 still has no native result or accepted
+canonical file. The execution environment is offline, the A1 fourth lease
+still has unknown terminal status, and no replacement native was started.
+The original owners retain the full-family assembly and exact Theorem 1.

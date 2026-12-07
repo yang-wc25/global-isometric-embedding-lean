@@ -1,0 +1,165 @@
+{
+  "schema": "TB01-SR1-candidate-01-v1",
+  "status": "IMPLEMENTED_UNCOMPILED_NATIVE_GATES_PENDING",
+  "claim_issue": 1,
+  "claim_comment": 7469751935,
+  "phase1_commit": "c8d493113dfdf21b87d75e2fd12d3a152070561d",
+  "phase1_actual_publication_comment": 7470045651,
+  "phase1_root_full_POST_completed": "2026-12-07 02:36:15 UTC",
+  "phase1_independent_full_POST_completed": "2026-12-07 02:36:54 UTC",
+  "implementation_after_both_phase1_POSTs": true,
+  "preparation_main": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+  "preparation_root": "606d72ea9cb79ae7991bfc52db216b8a13fa3798",
+  "preparation_CriticalEmbedding": "76954c90c3f19bc48c0e06efbf4d434e68c74f40",
+  "preparation_owned_tree": "0e7b104da99ec9ffc9db8602633fbbdbb6929cd2",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "source": {
+    "bytes": 2626,
+    "git_blob": "736d11e0abafbf823b0d14f4097a6ab9d4c2366c",
+    "sha256": "84c7e514a846f45333e99ecf9109e9381a20cbfbee81167704a10ee20309e356"
+  },
+  "header": {
+    "bytes": 1023,
+    "git_blob": "bed6b6f531e5a6d1735c1fb5507a22c05c7697d6",
+    "sha256": "e3afc939d26163073e0903c51e929de2bcff54bb008e5d90db6a35ef1ea1080c"
+  },
+  "body": {
+    "bytes": 1603,
+    "git_blob": "1ffb695656e771d9e26c11bfc6c4ecef514d9e44",
+    "sha256": "851ae45cfc50acb37a11efabeb43fd5fbab83fcec75c22e5ab0fab626c1dd6a3"
+  },
+  "query_v2": {
+    "bytes": 2979,
+    "git_blob": "500a3bdb57d992d74638e40026be17eb8fd232bf",
+    "sha256": "33abab93faa5f86dd6073965d1b629629e7e3f5e03cde359d278cd7045de963f"
+  },
+  "retired_unrun_query_v1_preserved": true,
+  "proof_body_same_in_both_queries": true,
+  "planned_consumer_path": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterChecks.lean",
+  "planned_query_path": "CriticalEmbedding/ThirdBatch01/verification/NormalSprayParameterSignatureQuery.lean",
+  "canonical_paths_materialized_in_this_step": false,
+  "planned_public_names": [],
+  "native_commands": [],
+  "producer_build_passed": false,
+  "query_build_passed": false,
+  "query_actual_axioms": null,
+  "actual_loaded_artifact_provenance_verified": false,
+  "sorry_admit_custom_axiom_found_in_candidate": false,
+  "source_imports_unchanged": true,
+  "source_graph_vs_runtime": "The phase-one 18-module project source graph does not establish the complete Mathlib closure or local artifact availability.",
+  "environment_status": "offline",
+  "new_native_controller_created": false,
+  "new_lock_attempts": 0,
+  "A1_lease04_command_exit": null,
+  "A1_lease04_controller_exit": null,
+  "A1_lease04_lock_release_observed": false,
+  "A1_lease04_status": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "Theorem_1": "OPEN",
+  "changes": {
+    "append_only_documents": 2,
+    "new_files_including_manifest": 11,
+    "deletions": 0,
+    "canonical_lean": 0,
+    "aggregate": 0,
+    "configuration": 0
+  },
+  "non_manifest_utf8_bytes": 72745,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/Consumer.lean.txt",
+      "bytes": 2626,
+      "git_blob": "736d11e0abafbf823b0d14f4097a6ab9d4c2366c",
+      "sha256": "84c7e514a846f45333e99ecf9109e9381a20cbfbee81167704a10ee20309e356",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/SignatureQuery-v1.lean.txt",
+      "bytes": 2980,
+      "git_blob": "d83a1655d436e31f2bf1ff8fc98c30967f2e8e0c",
+      "sha256": "8b64af5088b65abb7ad47b475ab6694e07551176be10ad1b933fb0c0e6e892ba",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/SignatureQuery.lean.txt",
+      "bytes": 2979,
+      "git_blob": "500a3bdb57d992d74638e40026be17eb8fd232bf",
+      "sha256": "33abab93faa5f86dd6073965d1b629629e7e3f5e03cde359d278cd7045de963f",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/query-identity.json",
+      "bytes": 2602,
+      "git_blob": "a7484f128fbfd35772fcae5c3ecabd263ac2cc3a",
+      "sha256": "c4a1925dbeff5625d53501862ee8e9588427cd1ad56fbf88df8cc28db3c71488",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/independent-static-review.json",
+      "bytes": 2474,
+      "git_blob": "e6f29f6c4b9fd3bdd55b3738abd60d8112e27bc6",
+      "sha256": "880d5cbac236e47a44a47c0db95409b197a488868a5f740ccd3347e92b809fa1",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-candidate-01/README.md",
+      "bytes": 6386,
+      "git_blob": "5de47a3911b115ec5f7eb6c8e30da7109fee1cd8",
+      "sha256": "a940a141a422e58aae6abcd01d3f4d3c4a8b43b2dd507b390e63e91c1f32e3a6",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-publication.json",
+      "bytes": 4389,
+      "git_blob": "739ff6a9fa4b4a17821ccd4595753b9a04f3ed79",
+      "sha256": "664c150bbf99e7909243681c1537fde7a6a6215dde0fa89a27fcba270340792b",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-independent-pre.json",
+      "bytes": 2471,
+      "git_blob": "ceaac4e8db9473d765049c2535f8379f9bfe25b1",
+      "sha256": "ce2192d6c472da70f06dd17bef811c12742b8513a1805cd53b420b439c521c0b",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-parent-pre.json",
+      "bytes": 1405,
+      "git_blob": "4aa1d44a72bf10e48fddafabae75bf2362cf1b06",
+      "sha256": "fe9b4a428765db96388e1898a043c2440d84bcbe1fd4c45e0070dc53aad4ba77",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-independent-post.json",
+      "bytes": 2030,
+      "git_blob": "cf355376f655253fdc06da6655b18a887be183ea",
+      "sha256": "40921eefd2472d080034fe7a6a7b7f7de407b59ffbc67d55f95d1fcdf8a278f3",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 31945,
+      "git_blob": "485b0ff504654dc2d4567f07c77839acb644864e",
+      "sha256": "94cd1aa49754ba678a0522abfe512570aaf8d7c7331dee5c6d6638db8f104258",
+      "operation": "append-only",
+      "parent_blob": "e1d4c320400d470f5658010f4e6d6745390c51eb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterCheckPlan.md",
+      "bytes": 10458,
+      "git_blob": "7aead1e84cb8db13c734960106fecef7ce93296b",
+      "sha256": "53e5da5d553d3608f48a3a65545776821e4dd1165204b894740fb47a137794ad",
+      "operation": "append-only",
+      "parent_blob": "ea1db7b1df51739321fa13eaedc918324a23c916"
+    }
+  ]
+}
