@@ -5905,6 +5905,56 @@ private theorem zero_center_update_displacement (F Z : Xδ → Vδ) (s : Scale) 
   simp only [physicalUpdate,zero_add,sub_zero,smul_smul,inv_mul_cancel₀ s.property.ne',
     one_smul,add_sub_cancel_left]
 
+/-- Fix the original unit-circle price once, before the patch or its fields. -/
+private noncomputable def circle_patch_price (dv : ℕ) (φ : Xδ → ℝ) {K Ω : Set Xδ}
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
+    (R : ℝ) (hR : 0 ≤ R) : ℝ :=
+  Classical.choose (NativeCircleProfilePrice.exists_unit_circle_jets (n:=dn) (N:=dv)
+    1 φ hK hΩ hKΩ hφ R hR)
+
+private theorem circle_patch_price_pos (dv : ℕ) (φ : Xδ → ℝ) {K Ω : Set Xδ}
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
+    (R : ℝ) (hR : 0 ≤ R) : 0 < circle_patch_price dv φ hK hΩ hKΩ hφ R hR :=
+  (Classical.choose_spec (NativeCircleProfilePrice.exists_unit_circle_jets (n:=dn) (N:=dv)
+    1 φ hK hΩ hKΩ hφ R hR)).1
+
+private theorem circle_patch_open (U : Set Xδ) (hU : IsOpen U) (s : Scale) :
+    IsOpen ((fun y : Xδ => (0:Xδ)+(s:ℝ) • y) ⁻¹' U) :=
+  hU.preimage (continuous_const.add (continuous_id.const_smul (s:ℝ)))
+
+private theorem circle_profile_first_jet {O : Set Xδ} {Z : Xδ → Vδ} {H : ℝ}
+    (paid : ContDiffOn ℝ ∞ Z O ∧ WeightedJetBound 1 nativeScale O Z H) :
+    JetBudget 1 nativeScale O O Z H :=
+  ⟨paid.1.of_le (by simp), paid.2⟩
+
+private theorem circle_profile_from_physical_fields (φ : Xδ → ℝ) {K Ω U : Set Xδ}
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
+    (R : ℝ) (hR : 0 ≤ R) (hU : IsOpen U) (hUK : U ⊆ K)
+    (s r : Scale) (hs : (s:ℝ) ≤ r) (hr : (r:ℝ) ≤ 1)
+    (b : Xδ → ℝ) (e p : Xδ → Vδ)
+    (rb : ContDiffOn ℝ ∞ b Ω) (re : ContDiffOn ℝ ∞ e Ω) (rp : ContDiffOn ℝ ∞ p Ω)
+    (bb : WeightedJetBound 1 r U b R) (be : WeightedJetBound 1 r U e R)
+    (bp : WeightedJetBound 1 r U p R) :
+    let pt := fun y : Xδ => (0:Xδ)+(s:ℝ) • y
+    let O := pt ⁻¹' U
+    let Z := circlePosition (b ∘ pt) (nativePhase φ 0 s) (e ∘ pt) (p ∘ pt) 1
+    JetBudget 1 nativeScale O O Z (circle_patch_price dv φ hK hΩ hKΩ hφ R hR) := by
+  intro pt O Z
+  have maps : MapsTo pt O U := fun _ hy => hy
+  have imageIn : pt '' O ⊆ U := by
+    rintro _ ⟨y, hy, rfl⟩
+    exact maps hy
+  have boundB : WeightedJetBound 1 r (pt '' O) b R :=
+    fold_weighted le_rfl le_rfl imageIn le_rfl bb
+  have boundE : WeightedJetBound 1 r (pt '' O) e R :=
+    fold_weighted le_rfl le_rfl imageIn le_rfl be
+  have boundP : WeightedJetBound 1 r (pt '' O) p R :=
+    fold_weighted le_rfl le_rfl imageIn le_rfl bp
+  apply circle_profile_first_jet (O:=O) (Z:=Z)
+  exact (Classical.choose_spec (NativeCircleProfilePrice.exists_unit_circle_jets (n:=dn) (N:=dv)
+    1 φ hK hΩ hKΩ hφ R hR)).2 (0:Xδ) s r (hs.trans hr) hs O (circle_patch_open U hU s)
+      b e p (fun _ hy => hUK (maps hy)) rb re rp boundB boundE boundP
+
 private theorem exists_circle_profile_on_patch (φ : Xδ → ℝ) (K Ω : Set Xδ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
     (R : ℝ) (hR : 0≤R) :
@@ -5917,22 +5967,11 @@ private theorem exists_circle_profile_on_patch (φ : Xδ → ℝ) (K Ω : Set X�
     let O := pt ⁻¹' U
     let Z := circlePosition (b ∘ pt) (nativePhase φ 0 s) (e ∘ pt) (p ∘ pt) 1
     JetBudget 1 nativeScale O O Z H := by
-  obtain ⟨H,hH,unit⟩ := NativeCircleProfilePrice.exists_unit_circle_jets
-    (N:=dv) 1 φ hK hΩ hKΩ hφ R hR
-  refine ⟨H,hH,?_⟩
-  intro U hU hUK s r hs hr b e p rb re rp bb be bp pt O Z
-  have aff : ContDiff ℝ ∞ pt := contDiff_const.add (contDiff_id.const_smul (s:ℝ))
-  have inK (y : Xδ) (hy : y ∈ O) : pt y ∈ K := hUK hy
-  have restrict {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : Xδ → G}
-      (hf : WeightedJetBound 1 r U f R) : WeightedJetBound 1 r (pt '' O) f R := by
-    refine ⟨hf.1,?_⟩
-    intro j hj x hx
-    obtain ⟨y,hy,rfl⟩ := hx
-    exact hf.2 j hj (pt y) hy
-  have bought : ContDiffOn ℝ ∞ Z O ∧ WeightedJetBound 1 nativeScale O Z H :=
-    unit (0:Xδ) s r (hs.trans hr) hs O (hU.preimage aff.continuous) b e p
-      inK rb re rp (restrict bb) (restrict be) (restrict bp)
-  exact ⟨bought.1.of_le (by simp),bought.2⟩
+  refine ⟨circle_patch_price dv φ hK hΩ hKΩ hφ R hR,
+    circle_patch_price_pos dv φ hK hΩ hKΩ hφ R hR, ?_⟩
+  intro U hU hUK s r hs hr b e p rb re rp bb be bp
+  exact circle_profile_from_physical_fields φ hK hΩ hKΩ hφ R hR hU hUK
+    s r hs hr b e p rb re rp bb be bp
 
 private theorem exists_circle_displacement_price (φ : Xδ → ℝ) (K Ω : Set Xδ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
@@ -8022,30 +8061,50 @@ theorem terminalMainPhysical_contMDiff (T : TerminalFourierData Reg Res Mode M W
     (master : ∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
       (fun x => D.cutoff σ x • axis i x)) :
     ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalMainPhysical T D Q axis s μ) := by
+  have mulR {a b : M → ℝ} (ha : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a)
+      (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ b) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => a x*b x) := by
+    simpa only [Pi.mul_def] using ha.mul hb
+  have smulV {a : M → ℝ} {v : M → E N} (ha : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a)
+      (hv : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ v) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => a x • v x) := by
+    simpa only [Pi.smul_def'] using ha.smul hv
+  have addV {u v : M → E N} (hu : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ u)
+      (hv : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ v) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => u x+v x) := by
+    simpa only [Pi.add_def] using hu.add hv
   have component (i : Reg) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => T.slow x i) :=
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Reg => ℝ) i).contDiff.comp_contMDiff slow
   have angle (row : Reg → ℤ) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞
       (fun x => T.read row x / (s:ℝ)) := by
     have read : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (T.read row) :=
-      ContMDiff.sum fun i _ => contMDiff_const.mul (component i)
-    simpa only [div_eq_mul_inv] using read.mul (contMDiff_const (c := (s:ℝ)⁻¹))
-  unfold terminalMainPhysical
-  apply contMDiff_const.smul
-  apply ContMDiff.add
-  · apply ContMDiff.sum
-    intro j _
-    unfold harmonicPrimitive trigWave
+      ContMDiff.sum fun i _ => mulR (contMDiff_const (c := (row i:ℝ))) (component i)
+    simpa only [div_eq_mul_inv] using mulR read (contMDiff_const (c := (s:ℝ)⁻¹))
+  let residual (j : ↥D.residual) (x : M) := harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+    (fun h => D.residualMask j x • Q x (T.cosAccel j x h))
+    (fun h => D.residualMask j x • Q x (T.sinAccel j x h)) (T.read (T.residualRow j) x / (s:ℝ))
+  have hr (j : ↥D.residual) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (residual j) := by
+    unfold residual harmonicPrimitive trigWave
     apply ContMDiff.sum
     intro h _
-    have arg := (contMDiff_const (c := (TerminalFourierData.harmonicOrder h : ℝ))).mul
-      (angle (T.residualRow j))
-    exact ((Real.contDiff_cos.comp_contMDiff arg).smul
-      (contMDiff_const.smul (cosine j j.property h))).add
-      ((Real.contDiff_sin.comp_contMDiff arg).smul (contMDiff_const.smul (sine j j.property h)))
-  · apply ContMDiff.sum
-    intro a _
-    exact (Real.contDiff_cos.comp_contMDiff (angle (T.masterRow (a.2.2.1,a.2.2.2)))).smul
-      (contMDiff_const.smul (master a.1 a.1.property a.2.1 a.2.1.property))
+    let k : ℝ := (TerminalFourierData.harmonicOrder h : ℝ)
+    have arg := mulR (contMDiff_const (c := k)) (angle (T.residualRow j))
+    exact addV (smulV (Real.contDiff_cos.comp_contMDiff arg)
+      (smulV (contMDiff_const (c := -(k⁻¹^2))) (cosine j j.property h)))
+      (smulV (Real.contDiff_sin.comp_contMDiff arg)
+        (smulV (contMDiff_const (c := -(k⁻¹^2))) (sine j j.property h)))
+  let site (a : Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3) (x : M) :=
+    Real.cos (T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s:ℝ)) •
+      ((D.masterAmplitude * D.code a.1 a.2.2.1) • (D.cutoff a.2.1 x • axis a.1 x))
+  have hs (a) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (site a) :=
+    smulV (Real.contDiff_cos.comp_contMDiff (angle (T.masterRow (a.2.2.1,a.2.2.2))))
+      (smulV (contMDiff_const (c := D.masterAmplitude * D.code a.1 a.2.2.1))
+        (master a.1 a.1.property a.2.1 a.2.1.property))
+  have resSum : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => ∑ j, residual j x) :=
+    ContMDiff.sum fun j _ => hr j
+  have siteSum : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => ∑ a, site a x) :=
+    ContMDiff.sum fun a _ => hs a
+  exact smulV (contMDiff_const (c := (s:ℝ)*μ)) (addV resSum siteSum)
 
 end MainPosition
 end CriticalEmbedding.Installation.FiniteInstallationFamily
@@ -8150,7 +8209,7 @@ private theorem terminal_charge_at_window (w : Window Reg ι κ G n d N) (j : κ
       (fun o => w.main.carrier o w.center w.scale y) j := by
   classical
   simp only [Window.b, MainPacket.donors, CopyPlan.donor, Incidence.siteAmplitude,
-    CopyPlan.payName, CopyPlan.slowCharge, CopyPlan.Entry, terminalNamedCharge, Fintype.sum_sigma]
+    CopyPlan.payName, CopyPlan.slowCharge, CopyPlan.Entry, terminalNamedCharge, Fintype.sum_sigma, Window.point]
 
 private theorem terminal_tangent_at_window (w : Window Reg ι κ G n d N) (y : E n) :
     w.tangent.position w.center w.scale y =
@@ -8222,7 +8281,8 @@ theorem terminalReceiverPositions_native_read (mat : TerminalReceiverMaterials �
         w.main.carrier o w.center w.scale y =
           terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*mat.phase o x) := by
       change terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*w.main.eventPhase o (w.point y)) = _
-      rw [hr.phase o hz]
+      exact congrArg (fun t : ℝ => terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*t))
+        (hr.phase o hz)
     have coeff (j : κ) : w.b j y = terminalNamedCharge mat.scheme
         (fun o g => mat.partition o g x) (fun o => mat.amplitude o x)
         (fun o => terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*mat.phase o x)) j := by
@@ -8258,13 +8318,15 @@ theorem terminalReceiverPositions_native_read (mat : TerminalReceiverMaterials �
     have old : fderiv ℝ w.old y = (mvfderiv 𝓘(ℝ,E n) F x).comp B := by
       rw [(hold.eventuallyEq_of_mem (hO.mem_nhds hy)).fderiv_eq,
         fderiv_nativePosition _ _ _ _ diff]
-      ext v
+      apply ContinuousLinearMap.ext
+      intro v
       exact fderiv_chart_repr_apply F e he hze ((hF x).mdifferentiableAt (by simp)) v
     have angle (o : MainPacket.Event ι d) :
         w.main.angularFirst o z = (mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp B := by
       unfold MainPacket.angularFirst
       rw [((hr.phase o).eventuallyEq_of_mem (hΩ.mem_nhds hz)).fderiv_eq]
-      ext v
+      apply ContinuousLinearMap.ext
+      intro v
       exact (chartPhase_apply (mat.phase o) (hphase o) e he z hze v).symm
     have hcov (o : MainPacket.Event ι d) :
         w.main.paidCovector w.plan w.receiverSize w.receiverFirst o z =
@@ -8341,8 +8403,14 @@ private theorem terminalReceiverLift_contMDiff (mat : TerminalReceiverMaterials 
   have response : ContDiffOn ℝ ∞ (fun q : (E n →L[ℝ] E N) × StrongDual ℝ (E n) =>
       dualTangentLift q.1 q.2) U := contDiffOn_dualTangentLift
   have memU : (a (e p), b (e p)) ∈ U := injA
+  let joint : (E n →L[ℝ] E N) × StrongDual ℝ (E n) → E N := fun q => dualTangentLift q.1 q.2
+  have atJoint : ContDiffAt ℝ ∞ joint (a (e p), b (e p)) :=
+    response.contDiffAt (openU.mem_nhds memU)
+  have pair : ContDiffAt ℝ ∞ (fun z => (a z,b z)) (e p) := da.prodMk regular
   have loc : ContDiffAt ℝ ∞ (fun z => dualTangentLift (a z) (b z)) (e p) :=
-    ((response.contDiffAt (openU.mem_nhds memU)).comp (e p) (da.prodMk regular))
+    by
+      change ContDiffAt ℝ ∞ (joint ∘ fun z => (a z,b z)) (e p)
+      exact atJoint.comp (e p) pair
   have same (z : E n) (hz : z ∈ e.target) :
       (let x := e.symm z
        let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
@@ -8374,8 +8442,11 @@ private theorem terminalReceiverLift_contMDiff (mat : TerminalReceiverMaterials 
     exact idn.symm
   apply (loc.contMDiffAt.comp p (contMDiffAt_of_mem_maximalAtlas he hp)).congr_of_eventuallyEq
   filter_upwards [e.open_source.mem_nhds hp] with x hx
-  have rep := same (e x) (e.map_source hx)
-  simpa only [Function.comp_apply,e.left_inv hx] using rep
+  let lift (q : M) :=
+    let Dq := (tangentSpaceCastModel 𝓘(ℝ,E n) q).symm.toContinuousLinearMap
+    dualTangentLift ((mvfderiv 𝓘(ℝ,E n) F q).comp Dq) (receiverFundedCovector mat o q Dq)
+  change lift x = dualTangentLift (a (e x)) (b (e x))
+  exact (congrArg lift (e.left_inv hx)).symm.trans (same (e x) (e.map_source hx))
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
@@ -8426,50 +8497,61 @@ theorem terminalReceiverPositions_contMDiff (mat : TerminalReceiverMaterials ι 
     cases h : MainPacket.eventSine o
     · exact (contMDiff_const (c := -(2:ℝ)⁻¹)).mul (Real.contDiff_sin.comp_contMDiff (harg o))
     · exact (contMDiff_const (c := (2:ℝ)⁻¹)).mul (Real.contDiff_cos.comp_contMDiff (harg o))
+  have pointwise (c : M → ℝ) (f : M → E N)
+      (hc : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ c) (hf : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ f) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x => c x • f x) := by
+    simpa only [Pi.smul_def'] using hc.smul hf
   constructor
-  · unfold terminalStrongPosition
-    apply contMDiff_const.smul
-    apply ContMDiff.sum
-    intro j _
-    simp only [terminalNamedCharge, Finset.sum_smul]
-    apply ContMDiff.sum
-    intro o _
-    apply ContMDiff.sum
-    intro g _
-    apply ContMDiff.sum
-    intro i _
-    by_cases hname : (mat.scheme o g).name i = j
-    · subst j
-      simp only [if_pos rfl]
-      let masked := fun x => ((mat.partition o g x * mat.amplitude o x) * (mat.scheme o g).weight i) •
-        mat.column ((mat.scheme o g).name i) x
-      let wv := fun x => terminalCarrier (MainPacket.eventSine o) (arg o x)
-      have heq :
+  · let charged (j : κ) (x : M) :=
+      terminalNamedCharge mat.scheme (fun o g => mat.partition o g x) (fun o => mat.amplitude o x)
+        (fun o => terminalCarrier (MainPacket.eventSine o) (arg o x)) j • mat.column j x
+    have hj (j : κ) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (charged j) := by
+      unfold charged
+      simp only [terminalNamedCharge, Finset.sum_smul]
+      apply ContMDiff.sum
+      intro o _
+      apply ContMDiff.sum
+      intro g _
+      apply ContMDiff.sum
+      intro i _
+      by_cases hname : (mat.scheme o g).name i = j
+      · subst j
+        simp only [if_pos rfl]
+        let masked := fun x => ((mat.partition o g x * mat.amplitude o x) * (mat.scheme o g).weight i) •
+          mat.column ((mat.scheme o g).name i) x
+        let wv := fun x => terminalCarrier (MainPacket.eventSine o) (arg o x)
+        have heq :
+            (fun x => ((mat.partition o g x * mat.amplitude o x * (mat.scheme o g).weight i) * wv x) •
+              mat.column ((mat.scheme o g).name i) x) =
+            (fun x => wv x • masked x) := by
+          funext x
+          dsimp only [masked]
+          rw [smul_smul]
+          exact congrArg (fun t : ℝ => t • mat.column ((mat.scheme o g).name i) x) (mul_comm _ _)
+        change ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
           (fun x => ((mat.partition o g x * mat.amplitude o x * (mat.scheme o g).weight i) * wv x) •
-            mat.column ((mat.scheme o g).name i) x) =
-          (fun x => wv x • masked x) := by
-        funext x
-        dsimp only [masked]
-        rw [smul_smul]
-        congr 1
-        ring
-      change ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
-        (fun x => ((mat.partition o g x * mat.amplitude o x * (mat.scheme o g).weight i) * wv x) •
-          mat.column ((mat.scheme o g).name i) x)
-      rw [heq]
-      exact (wave o).smul (hcolumn o g i)
-    · have hz : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun _ : M => (0:E N)) := contMDiff_const
-      simpa only [if_neg hname,zero_smul] using hz
-  · unfold terminalTangentPosition
-    apply contMDiff_const.smul
-    apply ContMDiff.sum
-    intro o _
-    apply (factor o).smul
-    apply terminalReceiverLift_contMDiff mat F hF hi o
-    intro x
-    obtain ⟨e, he, hx, hs⟩ := hcopy x
-    refine ⟨e, he, hx, ?_⟩
-    exact ContDiffAt.sum fun g _ => hs o g
+            mat.column ((mat.scheme o g).name i) x)
+        rw [heq]
+        exact pointwise wv masked (wave o) (hcolumn o g i)
+      · have hz : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun _ : M => (0:E N)) := contMDiff_const
+        simpa only [if_neg hname,zero_smul] using hz
+    exact pointwise (fun _ => (s:ℝ)*μ/(2*C)) (fun x => ∑ j : κ, charged j x)
+      contMDiff_const (ContMDiff.sum fun j _ => hj j)
+  · let lifted (o : MainPacket.Event ι d) (x : M) :=
+      let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+      dualTangentLift ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) (receiverFundedCovector mat o x Dₓ)
+    have hl (o : MainPacket.Event ι d) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (lifted o) := by
+      apply terminalReceiverLift_contMDiff mat F hF hi o
+      intro x
+      obtain ⟨e, he, hx, hs⟩ := hcopy x
+      refine ⟨e, he, hx, ?_⟩
+      exact ContDiffAt.sum fun g _ => hs o g
+    let term := fun (o : MainPacket.Event ι d) x =>
+      terminalPrimitiveFactor (MainPacket.eventSine o) (arg o x) • lifted o x
+    have ht (o : MainPacket.Event ι d) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (term o) :=
+      pointwise _ (lifted o) (factor o) (hl o)
+    exact pointwise (fun _ => (s:ℝ)*μ^2) (fun x => ∑ o : MainPacket.Event ι d, term o x)
+      contMDiff_const (ContMDiff.sum fun o _ => ht o)
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
@@ -8544,7 +8626,9 @@ theorem terminal_update_of_three_physical_reads
     simp only [smul_sub, smul_add, smul_smul, inv_mul_cancel₀ w.scale.property.ne', one_smul]
     abel
   · intro y hy
-    rw [subF, atPoint y hy]
+    rw [subF]
+    change ((w.scale : ℝ)*w.μ)⁻¹ • U (e.symm (w.point y)) = w.μ⁻¹ • w.Z y
+    rw [atPoint y hy]
     simp only [mul_inv_rev, smul_smul, mul_assoc, inv_mul_cancel₀ w.scale.property.ne', mul_one]
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
