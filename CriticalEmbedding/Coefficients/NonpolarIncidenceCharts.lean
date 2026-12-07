@@ -7,7 +7,7 @@ The exceptional images are counted in tangent coordinates of the incidence. -/
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 
-open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
 open scoped ContDiff Topology BigOperators Classical InnerProductSpace
 
 /-- Nonpolar four-column heights give arbitrary first readings with all

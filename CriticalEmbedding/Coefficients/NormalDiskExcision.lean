@@ -82,8 +82,9 @@ theorem clampHomotopy_continuous (r : ℝ) (hr : 0<r) :
     Continuous (fun p : unitInterval × E => clampHomotopy r p.1 p.2) := by
   have ht : Continuous (fun p : unitInterval × E => (p.1:ℝ)) :=
     continuous_subtype_val.comp continuous_fst
-  exact ((((continuous_const.sub ht).mul ((clampScale_continuous hr).comp continuous_snd)).add ht).smul
-    continuous_snd
+  have scale : Continuous (fun p : unitInterval × E => clampScale r p.2) :=
+    (clampScale_continuous (E := E) hr).comp continuous_snd
+  exact (((continuous_const.sub ht).mul scale).add ht).smul continuous_snd
 
 theorem clampHomotopy_nonzero {r : ℝ} (hr : 0<r) (t : unitInterval) {v : E} (nz : v≠0) :
     clampHomotopy r t v≠0 := by
@@ -108,13 +109,13 @@ homotopy as the larger space retracts to that disk. -/
 def normal_roundtrip (r : ℝ) (hr : 0<r) :
     TopPair.Homotopy (diskRetraction E r hr ≫ diskInclusion E r) (𝟙 (normalPair E)) where
   fst :=
-    { toFun := fun p => clampHomotopy r p.1 p.2
-      continuous_toFun := clampHomotopy_continuous r hr
+    { toFun := fun p : unitInterval × E => clampHomotopy r p.1 p.2
+      continuous_toFun := clampHomotopy_continuous (E := E) r hr
       map_zero_left := clampHomotopy_zero r
       map_one_left := clampHomotopy_one r }
   snd :=
-    { toFun := fun p => ⟨clampHomotopy r p.1 p.2.val,clampHomotopy_nonzero hr p.1 p.2.property⟩
-      continuous_toFun := ((clampHomotopy_continuous r hr).comp
+    { toFun := fun p : unitInterval × Deleted E => ⟨clampHomotopy r p.1 p.2.val,clampHomotopy_nonzero hr p.1 p.2.property⟩
+      continuous_toFun := ((clampHomotopy_continuous (E := E) r hr).comp
         (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
       map_zero_left := fun v => Subtype.ext (clampHomotopy_zero r v.val)
       map_one_left := fun v => Subtype.ext (clampHomotopy_one r v.val) }
@@ -161,8 +162,8 @@ def diskInclusionIso (E : Type w) [NormedAddCommGroup E] [NormedSpace ℝ E] (r 
     (R : C) (n : ℕ) : (relative R n).obj (diskPair E r) ≅ (relative R n).obj (normalPair E) where
   hom := (relative R n).map (diskInclusion E r)
   inv := (relative R n).map (diskRetraction E r hr)
-  hom_inv_id := by rw [← Functor.map_comp,disk_roundtrip,Functor.map_id]
-  inv_hom_id := by rw [← Functor.map_comp,normal_homotopy_eq (normal_roundtrip r hr) R n,Functor.map_id]
+  hom_inv_id := by rw [← (relative R n).map_comp,disk_roundtrip,(relative R n).map_id]
+  inv_hom_id := by rw [← (relative R n).map_comp,normal_homotopy_eq (normal_roundtrip r hr) R n,(relative R n).map_id]
 
 /-- In all degrees this is the homomorphism of relative singular
 homology induced by the actual derivative, including its sign. -/

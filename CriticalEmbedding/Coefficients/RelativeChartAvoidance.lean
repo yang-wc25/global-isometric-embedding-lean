@@ -57,7 +57,7 @@ theorem smoothImagesIn.ae_translate_on {S T : Set Y} {b k : ℕ}
   rw [eq,add_sub_cancel_right,coord.symm_apply_apply]
 
 /-- Each source chart has its own dimension. Shared faces and points
-admit one common translation in the target chart. -/
+have one common translation in the target chart. -/
 theorem smoothImagesIn.ae_translate_covered {S T : Set Y} {K : Set X} {b k : ℕ}
     (cover : smoothImagesIn S T (fun d => d+b≤Module.finrank ℝ Y))
     (sources : smoothImagesIn K univ (fun d => d<b))

@@ -19,6 +19,13 @@ namespace CriticalEmbedding.Coefficients
 open Matrix Set Module Continuation
 open scoped BigOperators ContDiff Topology Classical
 
+/-- The entrywise finite-product model used by the polynomial matrix
+readers gives their source and target the same normed space structure. -/
+private local instance matrixComplexNorm {m n : ℕ} : NormedAddCommGroup (Matrix (Fin m) (Fin n) ℂ) :=
+  inferInstanceAs (NormedAddCommGroup (Fin m → Fin n → ℂ))
+private local instance matrixComplexSpace {m n : ℕ} : NormedSpace ℂ (Matrix (Fin m) (Fin n) ℂ) :=
+  inferInstanceAs (NormedSpace ℂ (Fin m → Fin n → ℂ))
+
 section RowSplit
 
 variable {a b m r k : ℕ}
@@ -90,13 +97,18 @@ theorem outsideRowNormal_surjective_fderiv (e : (Fin b ⊕ Fin m) ≃ Fin a)
     | inl i => exact congrFun (congrFun (hb 0) i) j
     | inr i =>
       have he := congrFun (congrFun (hd 0) i) j
+      change remainingRows e (lift 0) i j=D i j
       simpa only [Matrix.zero_mul,add_zero] using he
   have hcomp : outsideRowNormal e K ∘ lift = fun W => D*K B + W := by
     funext W
     change remainingRows e (lift W) * K (selectedRows e (lift W)) = _
-    rw [hd,hb,Matrix.add_mul,Matrix.mul_assoc,hL,Matrix.mul_one]
+    rw [hd,hb,Matrix.add_mul,Matrix.mul_assoc,hL]
+    congr 1
+    ext i j
+    simp [Matrix.mul_apply,Matrix.one_apply]
   have hWL : ContDiff ℂ ∞ (fun W : Matrix (Fin m) (Fin k) ℂ => W*L) :=
-    contDiff_complexProduct _ _ contDiff_id contDiff_const
+    contDiff_complexProduct (fun W : Matrix (Fin m) (Fin k) ℂ => W) (fun _ => L)
+      contDiff_id (contDiff_const : ContDiff ℂ ∞ (fun _ : Matrix (Fin m) (Fin k) ℂ => L))
   have htail : ContDiff ℂ ∞ (fun W : Matrix (Fin m) (Fin k) ℂ => D + W*L) :=
     contDiff_const.add hWL
   have hlift : ContDiff ℂ ∞ lift := by
@@ -241,8 +253,9 @@ theorem crossGramOutsideChart (i : Fin b ↪ Fin a) (j : Fin b ↪ Fin r)
   let e := (completeFirstPivot i).choose
   let K := fun P : Matrix (Fin b) (Fin r) ℂ => F*P.transpose
   let P := selectedRows e Y
-  have hK : ContDiff ℂ ∞ K := contDiff_complexProduct _ _ contDiff_const
-    (contDiff_complexTranspose _ contDiff_id)
+  have hK : ContDiff ℂ ∞ K := contDiff_complexProduct (fun _ : Matrix (Fin b) (Fin r) ℂ => F)
+    (fun P => P.transpose) (contDiff_const : ContDiff ℂ ∞ (fun _ : Matrix (Fin b) (Fin r) ℂ => F))
+    (contDiff_complexTranspose (fun P : Matrix (Fin b) (Fin r) ℂ => P) contDiff_id)
   have hp : P = Y.submatrix i id := by
     ext u v
     exact congrArg (fun l => Y l v) ((completeFirstPivot i).choose_spec u)
@@ -281,7 +294,7 @@ theorem sparseTotalWitnessBudget {v r : ℕ} {K : Type*} [Field K]
   let f : SparsePivotSlots star i → T := fun x => ⟨i x.1,x.2⟩
   have inj : Function.Injective f := by
     rintro ⟨a,x⟩ ⟨b,y⟩ h
-    have he := i.injective (congrArg Sigma.fst h)
+    have he : a=b := i.injective (congrArg Sigma.fst h)
     subst b
     have ht : x.val = y.val := congrArg (fun p : T => p.2.val) h
     rw [Subtype.ext ht]
@@ -445,7 +458,11 @@ theorem projectedEffectiveFrame_apply {V : Type*} [Fintype V] (ord : Fin v ≃ V
     (S : Matrix (Fin r) (Fin v) ℂ) (w : V → Fin a → ℂ) :
     projectedEffectiveFrame ord S w = (Matrix.of fun i j => w (ord j) i)*S.transpose := by
   ext i j
-  simp [projectedEffectiveFrame, ContinuousLinearMap.sum_apply, Matrix.mul_apply, mul_comm]
+  change (∑ l : Fin v,S j l • ((ContinuousLinearMap.proj i : (Fin a → ℂ) →L[ℂ] ℂ).comp
+      (ContinuousLinearMap.proj (ord l)))) w=_
+  simp only [ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.proj_apply,smul_eq_mul,Matrix.mul_apply,Matrix.of_apply,Matrix.transpose_apply]
+  exact Finset.sum_congr rfl fun l _ => mul_comm _ _
 
 theorem projectedEffectiveFrame_surjective {V : Type*} [Fintype V] (ord : Fin v ≃ V)
     (S : Matrix (Fin r) (Fin v) ℂ) (i : Fin r ↪ Fin v) (hp : (S.submatrix id i).det ≠ 0) :
@@ -487,7 +504,8 @@ theorem projectedJointLargeSparseChart
       G w = 0 ∧ Function.Surjective (fderiv ℂ G w) ∧
       n+n/20+C*(Nat.sqrt n+1)+4*n+2*Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z) <
         largeChartHeight s * largeChartWidth s := by
-  let X := projectedJointRegisterValues T old left right oL oR
+  let X : (ProjectedJointCells O U A L B R J n → ℂ) → RegisteredNames O A B J → Fin (((n/20)/5)/2) → ℂ :=
+    projectedJointRegisterValues T old left right oL oR
   let P := Matrix.of fun i j => X w (ord j) i
   have hnz : D ≠ 0 := by
     intro h

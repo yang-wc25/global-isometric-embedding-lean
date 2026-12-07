@@ -94,7 +94,12 @@ theorem contDiff_jointRealPencil (n : ℕ) :
   intro b
   change ContDiff ℝ ∞ (fun z : ComplexRectBlock n n × (Fin 2 → ℝ) =>
     z.2 0 * (z.1 a b).re + z.2 1 * (z.1 a b).im)
-  fun_prop
+  let entry (z : ComplexRectBlock n n × (Fin 2 → ℝ)) := z.1 a b
+  have smE : ContDiff ℝ ∞ entry := (contDiff_apply ℝ (fun _ : Fin n => ℂ) b).comp
+    ((contDiff_apply ℝ (fun _ : Fin n => Fin n → ℂ) a).comp contDiff_fst)
+  have coeff (j : Fin 2) : ContDiff ℝ ∞ (fun z : ComplexRectBlock n n × (Fin 2 → ℝ) => z.2 j) :=
+    (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) j).comp contDiff_snd
+  exact ((coeff 0).mul (Complex.reCLM.contDiff.comp smE)).add ((coeff 1).mul (Complex.imCLM.contDiff.comp smE))
 
 /-- A branch records an actual three-by-three radical minor, or the
 original pair of square equations. The menu is finite even for n < 3. -/
@@ -120,17 +125,20 @@ def complexOrdinaryBranchNormal {n d : ℕ} (b : ComplexOrdinaryBranch n) :
   match b with
   | none => .squares (fun z => complexRealSquareForms z.1.1)
   | some (j,rows,cols) => .radical rows cols
-      (fun z => complexRealPencil z.1.1 (twoPencilCoefficients j (z.1.2 0)))
+      (fun z => complexRealPencil z.1.1 (twoPencilCoefficients j (z.1.2 ⟨0,Nat.zero_lt_one⟩)))
 
 theorem complexOrdinaryBranchNormal_smooth {n d : ℕ} (b : ComplexOrdinaryBranch n) :
     (complexOrdinaryBranchNormal (d := d) b).IsSmooth := by
   cases b with
   | none =>
-      exact (contDiff_complexRealSquareForms n).comp (by fun_prop)
+      exact (contDiff_complexRealSquareForms n).comp (contDiff_fst.comp contDiff_fst)
   | some v =>
       rcases v with ⟨j,rows,cols⟩
-      exact (contDiff_jointRealPencil n).comp
-        ((by fun_prop).prodMk ((contDiff_twoPencilCoefficients j).comp (by fun_prop)))
+      let X := (ComplexRectBlock n n × (Fin 1 → ℝ)) × (Fin d → Fin n → ℝ)
+      have smD : ContDiff ℝ ∞ (fun z : X => z.1.1) := contDiff_fst.comp contDiff_fst
+      have smU : ContDiff ℝ ∞ (fun z : X => z.1.2 (0:Fin 1)) :=
+        (contDiff_apply ℝ (fun _ : Fin 1 => ℝ) 0).comp (contDiff_snd.comp contDiff_fst)
+      exact (contDiff_jointRealPencil n).comp (smD.prodMk ((contDiff_twoPencilCoefficients j).comp smU))
 
 /-- Every actual zero is in this finite regular menu. The singular
 branch chooses a nonzero minor of size three from the actual pencil
@@ -155,7 +163,8 @@ theorem complexOrdinary_zero_has_branch {n d : ℕ} (D : ComplexRectBlock n n)
     let A := complexRealPencil D t
     have hA : (Matrix.of A).IsSymm := complexRealPencil_symm D hs t
     have hcoordinate : coordinateStress n A = pencilForm (complexRealSquareForms D) t := by
-      rw [← complexRealPair_combination]
+      change coordinateStress n (complexRealPencil D t)=_
+      rw [← complexRealPair_combination D t]
       simp only [map_sum,map_smul,pencilForm,complexRealSquareForms]
     have hzero : (Matrix.of A).mulVec x = 0 :=
       (coordinateStress_radical_iff A hA x).mp (hcoordinate.symm ▸ hrad)
@@ -164,7 +173,7 @@ theorem complexOrdinary_zero_has_branch {n d : ℕ} (D : ComplexRectBlock n n)
     · change selectedRadicalRows rows (complexRealPencil D (twoPencilCoefficients j u)) x = 0
       rw [hu]
       funext i
-      simpa only [selectedRadicalRows_apply,Matrix.mulVec,dotProduct,Matrix.of_apply,A]
+      simpa only [selectedRadicalRows_apply,Matrix.mulVec,dotProduct,Matrix.of_apply,A,Pi.zero_apply]
         using congrFun hzero (rows i)
     · change ((Matrix.of (complexRealPencil D (twoPencilCoefficients j u))).submatrix rows cols).det ≠ 0
       rwa [hu]
@@ -176,8 +185,9 @@ theorem complexOrdinaryCoordinates_finrank {n m : ℕ}
     (mode : Fin m → ComplexOrdinaryBranch n) :
     Module.finrank ℝ (ComplexOrdinaryCoordinates mode) =
       ∑ i, complexOrdinaryBranchFree (mode i) := by
-  simp only [ComplexOrdinaryCoordinates,ComplexOrdinaryBranchCoordinates,
-    Module.finrank_pi_fintype,Module.finrank_fin_fun]
+  change Module.finrank ℝ ((i : Fin m) → Fin (complexOrdinaryBranchFree (mode i)) → ℝ)=_
+  rw [Module.finrank_pi_fintype]
+  exact Finset.sum_congr rfl fun i _ => Module.finrank_fin_fun ℝ
 
 /-- The full real projective fee is charged. Each singular position
 contributes one extra equation and exactly one extra witness variable. -/
@@ -233,8 +243,12 @@ theorem comapMark_smooth (branch : PrefixStallNormal A n d r) (read : B → A)
     (hbranch : branch.IsSmooth) (hread : ContDiff ℝ ∞ read) :
     (branch.comapMark read).IsSmooth := by
   cases branch with
-  | squares Q => exact hbranch.comp ((hread.comp contDiff_fst).prodMk contDiff_snd)
-  | radical rows cols D => exact hbranch.comp ((hread.comp contDiff_fst).prodMk contDiff_snd)
+  | squares Q =>
+      change ContDiff ℝ ∞ Q at hbranch
+      exact hbranch.comp ((hread.comp contDiff_fst).prodMk contDiff_snd)
+  | radical rows cols D =>
+      change ContDiff ℝ ∞ D at hbranch
+      exact hbranch.comp ((hread.comp contDiff_fst).prodMk contDiff_snd)
 
 end PrefixStallNormal
 
@@ -348,9 +362,14 @@ theorem complexOrdinaryPattern_projection_null
     · intro z hz
       refine ⟨hRU hz.1,?_,?_⟩
       · funext i
+        change ((complexOrdinaryBranchNormal (mode i)).comapMark (complexOrdinaryPatternRead mode i)).equation
+          (data z,(priorFirsts i (read z),read z i))=0
+        rw [PrefixStallNormal.comapMark_equation]
         exact (hz.2 i).1
       · intro i
-        exact (hz.2 i).2
+        change ((complexOrdinaryBranchNormal (mode i)).comapMark (complexOrdinaryPatternRead mode i)).RegularAt
+          (data z,(priorFirsts i (read z),read z i))
+        exact (PrefixStallNormal.comapMark_regularAt _ _ _).mpr (hz.2 i).2
     · intro z hz
       exact ordinary_lift_with_extra_witness jet D z
         ((hjet.contDiffAt (hU.mem_nhds (hRU hz.1))).differentiableAt (by simp))
@@ -417,12 +436,12 @@ private theorem complexChartOrdinaryNull {r : ℕ}
   let W := ComplexStressRankParameters j (n-r)
   let T := O ×ˢ (univ : Set W)
   let U := (univ : Set (Fin p → ℝ)) ×ˢ T
-  let D := fun z : (Fin p → ℝ) × (X × W) => complexStressRankChart e j z.2.2
+  let D : ((Fin p → ℝ) × (X × W)) → ComplexRectBlock n n := fun z a b => complexStressRankChart e j z.2.2 a b
   let read := fun z : (Fin p → ℝ) × (X × W) => jet (z.1,z.2.1)
   let B : Set ((Fin p → ℝ) × (X × W)) := {z | z.1 ∉ excluded ∧ z.2.1 ∈ O ∧
     complexImagPartMap n (D z) ≠ 0 ∧ ∀ i, complexCoordinateSquare (D z) (read z i) = 0}
   have hU : IsOpen U := isOpen_univ.prod (hO.prod isOpen_univ)
-  have hD : ContDiff ℝ ∞ D := (contDiff_complexStressRankChart e j).comp (by fun_prop)
+  have hD : ContDiff ℝ ∞ D := (contDiff_complexStressRankChart e j).comp (contDiff_snd.comp contDiff_snd)
   have hread : ContDiffOn ℝ ∞ read U := by
     apply hjet.comp (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)).contDiffOn
     exact fun z hz => ⟨mem_univ _,hz.2.1⟩
@@ -492,7 +511,7 @@ theorem lowComplexSymmetricRank_projection_null (R : ℕ) (hR : 2 ≤ R)
     omega
   have hunion := measure_iUnion_null fun r => measure_iUnion_null fun e =>
     measure_iUnion_null (hbad r e)
-  have htotal : volume (realBad ∪ ⋃ r e j, bad r e j) = 0 := measure_union_null hrealNull hunion
+  have htotal : volume (realBad ∪ (⋃ r, ⋃ e, ⋃ j, bad r e j)) = 0 := measure_union_null hrealNull hunion
   apply measure_mono_null _ htotal
   rintro t ⟨x,hx,P,hnz,hs,hr,hzero⟩
   by_cases ht : t ∈ realBad

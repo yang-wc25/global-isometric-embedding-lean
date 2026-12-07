@@ -56,7 +56,7 @@ theorem common_prepend (i : Fin (d+2)) (v : Vertices d) (hv : v∈common d) :
   · have h : barycenters (d+1) (d+1) standard=StdSimplex.barycenter :=
       StdSimplex.iConvexComb_single _
     rw [Fin.cons_zero,h,StdSimplex.weights_barycenter_apply,Fintype.card_fin]
-    simp [fraction,Nat.cast_add,add_assoc]
+    norm_num [fraction,Nat.cast_add,add_assoc]
   · change fraction (d+1)≤((v a).map i.succAbove).weights (i.succAbove p)
     rw [StdSimplex.weights_map,Finsupp.mapDomain_apply_of_injective i.succAbove_right_injective]
     exact (fraction_antitone_step d).trans (hp a)
@@ -173,13 +173,11 @@ theorem eventually_small_boxes {J : Type*} (X : TopCat) (U : J → Set X) (hU : 
     ((pow_le_pow_of_le_one (shrink_nonneg d) (shrink_lt_one d).le hr).trans_lt hN)
 
 /-- Iterated subdivision on the genuine integral singular chains. -/
-def refineChain (X : TopCat) : (r k : ℕ) → SingularChain X k →ₗ[ℤ] SingularChain X k
-  | 0,_ => LinearMap.id
-  | r+1,k => (subdivision X k).comp (refineChain X r k)
+def refineChain (X : TopCat) (r k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain X k :=
+  Nat.rec LinearMap.id (fun _ f => (subdivision X k).comp f) r
 
-def deformation (X : TopCat) : (r k : ℕ) → SingularChain X k →ₗ[ℤ] SingularChain X (k+1)
-  | 0,_ => 0
-  | r+1,k => (homotopy X k).comp (refineChain X r k)+deformation X r k
+def deformation (X : TopCat) (r k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain X (k+1) :=
+  Nat.rec 0 (fun j h => (homotopy X k).comp (refineChain X j k)+h) r
 
 theorem refineChain_read (X : TopCat) (σ : Simplex X d) (r k : ℕ) (c : Chain (Domain d) (k+1)) :
     refineChain X r k (read X σ k c)=read X σ k (iter (barycenters d) r (k+1) c) := by
@@ -234,7 +232,8 @@ theorem small_at_common_depth {J : Type*} (X : TopCat) (U : J → Set X) (hU : �
   let N := Finset.univ.sup depth
   refine ⟨N,?_⟩
   intro r hr
-  refine map_supported (↑c.support) (small X U d) (refineChain X r d) ?_ c (Finsupp.mem_supported_support ℤ c)
+  refine map_supported (↑c.support : Set (Simplex X d)) (small X U d)
+    (refineChain X r d) ?_ c (Finsupp.mem_supported_support ℤ c)
   intro σ hσ
   change refineChain X r d (atom σ)∈_
   rw [← read_standard X σ,refineChain_read]

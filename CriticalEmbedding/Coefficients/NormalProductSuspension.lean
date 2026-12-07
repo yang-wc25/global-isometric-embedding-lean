@@ -194,7 +194,7 @@ def lowerPairIso (k : ℕ) : (integral k).obj (lowerPair E) ≅ (integral k).obj
     cases k with
     | zero => exact eq_zero_degree_of_ambient_homotopy _ _ IntObject (pairRetraction E).fst
     | succ n => exact eq_of_subspace_homotopy _ _ IntObject n (pairRetraction E).snd (side_acyclic E (-1) (by norm_num) n)
-  inv_hom_id := by rw [← Functor.map_comp,slice_project,Functor.map_id]
+  inv_hom_id := by rw [← (integral k).map_comp,slice_project,(integral k).map_id]
 
 /-- The inclusion of the upper side is split on absolute homology in every
 degree. The constant map back to its slice point is a retraction on

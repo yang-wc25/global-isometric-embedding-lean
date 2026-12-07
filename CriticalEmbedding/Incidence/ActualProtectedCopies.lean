@@ -117,7 +117,10 @@ theorem actual_one_paid_group (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enab
   let slots (p : PaidName Q T) : ℝ := t (name.symm (.inr (a,p)))
   have principal : bankBlock a D=register (layout a) (fun j r => slots (.inl (j,r)))
       (fun j r => slots (.inr (j,r))) 0 0 0 := by
-    simpa only [D,B,fundedSquares,slots] using bank_principal layout enabled (old c) (fallback c) name t a ha
+    change bankBlock a (combination (fun i => Funded.covectorSquare (tableFirst layout enabled
+      (old (I := I) (Q := Q) (T := T) c) (fallback (I := I) (Q := Q) (T := T) c) (name i))) t)=_
+    exact bank_principal (O := OldVertices L A I Q T) layout enabled
+      (old (I := I) (Q := Q) (T := T) c) (fallback (I := I) (Q := Q) (T := T) c) name t a ha
   apply one_group_of_principal (layout a) slots (bankBlock a D) principal
   by_cases hzero : (fun j => u (.inr (a,j))) = 0
   · left

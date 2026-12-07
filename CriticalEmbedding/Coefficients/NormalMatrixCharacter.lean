@@ -67,7 +67,7 @@ theorem refl_pair : normalLinear (ContinuousLinearEquiv.refl ℝ E)=𝟙 (normal
 theorem weight_refl (e : (integral k).obj (normalPair E) ≅ IntObject) : weight e (ContinuousLinearEquiv.refl ℝ E)=1 := by
   apply lookup
   intro x
-  rw [refl_pair,Functor.map_id,one_mul] <;> rfl
+  rw [refl_pair,(integral k).map_id,one_mul] <;> rfl
 
 theorem weight_inverse (e : (integral k).obj (normalPair E) ≅ IntObject) (A : E ≃L[ℝ] E) :
     weight e A*weight e A.symm=1 := by

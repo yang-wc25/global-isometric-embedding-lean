@@ -32,9 +32,16 @@ theorem registeredScalarRead_column {n : ℕ} (oL : Matrix O L ℝ) (oR : Matrix
     registeredScalarRead oL oR w j (fun u => raw u a) =
       registeredSampleMap n oL oR (fun i u => w (.inl (i,u))) (fun i l => w (.inr (.inl (i,l))))
         (fun i r => w (.inr (.inr (i,r)))) raw j a := by
-  change registeredSampleMap 1 _ _ _ _ _ (fun u _ => raw u a) j 0 = _
-  rw [registeredSampleMap_apply,registeredSampleMap_apply]
-  rcases j with o | (l | (r | h)) <;> simp [registerSynthesis,Matrix.mul_apply]
+  let oldFree : Matrix O U ℝ := Matrix.of (fun i u => w (.inl (i,u)))
+  let left : Matrix A L ℝ := Matrix.of (fun i l => w (.inr (.inl (i,l))))
+  let right : Matrix B R ℝ := Matrix.of (fun i r => w (.inr (.inr (i,r))))
+  let one : RegisteredInputs L R U J → Fin 1 → ℝ := fun u _ => raw u a
+  change registeredSampleMap 1 oL oR oldFree left right one j 0 =
+    registeredSampleMap n oL oR oldFree left right raw j a
+  have lhs := congrFun (congrFun (registeredSampleMap_apply oL oR oldFree left right one) j) 0
+  have rhs := congrFun (congrFun (registeredSampleMap_apply oL oR oldFree left right raw) j) a
+  refine lhs.trans (Eq.trans ?_ rhs.symm)
+  rcases j with o | (l | (r | h)) <;> simp [registerSynthesis,Matrix.mul_apply,Matrix.add_apply,one] <;> rfl
 
 end Register
 
@@ -134,7 +141,7 @@ theorem ae_funded_registered_material_sites (hn : 0 < n)
           Module.finrank ℝ (Funded.supportedFirstKernel Pₓ (support u ∪ support z)) ≤ 1) ∧
         (∀ j, Issued r j → flagReading r j (Pₓ.submatrix id Sum.inl) ≠ 0) ∧
         (∀ u, combination actual u = 0 → u ≠ 0 → ∀ a, enabled a →
-          LinearIndependent ℝ (fun j : support u ∩ {i | tag i = some a} => Pₓ.col j.val))) →
+          LinearIndependent ℝ (fun j : {i // i ∈ support u ∧ tag i = some a} => Pₓ.col j.val))) →
       (∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker ≤ 1) ∧
       HasColoredMaterialSites q d (intrinsicSquareLoss (I := I) F) := by
   intro d r bank support P
