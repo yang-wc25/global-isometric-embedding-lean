@@ -17,6 +17,8 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Topology.Covering.Basic
+import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Submersions from surjective manifold derivatives
@@ -960,5 +962,298 @@ theorem exists_chartedSpace_regular_Icc_preimage {W : Type*} [TopologicalSpace W
     change 0 = (J ((A z).chart z)) 0 ↔ _
     rw [(A z).forward_eq z (A z).mem_source]
     exact eq_comm.trans (hcenter z)
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set Filter Manifold
+open scoped Manifold
+
+/-- In equal dimensions the complement in submersion coordinates is trivial, so the
+map itself agrees with a partial diffeomorphism. Both charts retain their original models. -/
+private theorem continuation_regular_coordinate
+    {E F H JH W N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace JH] [TopologicalSpace W] [TopologicalSpace N]
+    [ChartedSpace H W] [ChartedSpace JH N]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F JH}
+    [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ W] [IsManifold J ∞ N]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (f : W → N) (hf : ContMDiff I J ∞ f) (w : W)
+    (hs : Function.Surjective (mfderiv I J f w)) :
+    ∃ a : PartialDiffeomorph I J W N ∞, w ∈ a.source ∧ Set.EqOn a f a.source := by
+  classical
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have h := Manifold.IsSubmersionAt.of_surjective_mfderiv (by simp)
+    (Filter.Eventually.of_forall hf) hs
+  let emb : h.complement →ₗ[ℝ] E :=
+    h.equiv.symm.toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ F h.complement)
+  let _ : FiniteDimensional ℝ h.complement := FiniteDimensional.of_injective emb (by
+    intro u v huv
+    have he : ((0 : F),u) = (0,v) := h.equiv.symm.injective huv
+    exact congrArg Prod.snd he)
+  have hdim' := h.equiv.toLinearEquiv.finrank_eq
+  rw [Module.finrank_prod] at hdim'
+  have hzero : Module.finrank ℝ h.complement = 0 := by omega
+  let _ : Subsingleton h.complement := Module.finrank_zero_iff.mp hzero
+  let _ : Unique h.complement := ⟨⟨0⟩, fun _ ↦ Subsingleton.elim _ _⟩
+  let l := h.equiv.trans (ContinuousLinearEquiv.prodUnique ℝ F h.complement)
+  let a := (cutAtlasChart h.domChart h.domChart_mem_maximalAtlas).trans
+    (submersionSurj_modelPartialDiffeomorph I ∞)
+  let b := (cutAtlasChart h.codChart h.codChart_mem_maximalAtlas).trans
+    (submersionSurj_modelPartialDiffeomorph J ∞)
+  let c := (a.trans (cutLinearChart l)).trans b.symm
+  have hcoord (y : W) (hy : y ∈ h.domChart.source) : l (a y) = b (f y) := by
+    let e := h.domChart.extend I
+    have hey : y ∈ e.source := by
+      change y ∈ (h.domChart.extend I).source
+      rw [OpenPartialHomeomorph.extend_source]
+      exact hy
+    have hh := h.writtenInCharts (e.map_source hey)
+    change b (f (e.symm (e y))) = l (a y) at hh
+    rw [e.left_inv hey] at hh
+    exact hh.symm
+  have hw : w ∈ a.source := ⟨h.mem_domChart_source, Set.mem_univ _⟩
+  have hb : f w ∈ b.source := ⟨h.mem_codChart_source, Set.mem_univ _⟩
+  have htarget : l (a w) ∈ b.target := by
+    rw [hcoord w h.mem_domChart_source]
+    exact b.map_source hb
+  refine ⟨c, ⟨⟨hw, Set.mem_univ _⟩, htarget⟩, ?_⟩
+  intro y hy
+  have hdom : y ∈ h.domChart.source := hy.1.1.1
+  change b.symm (l (a y)) = f y
+  rw [hcoord y hdom]
+  exact b.left_inv ⟨h.source_subset_preimage_source hdom, Set.mem_univ _⟩
+
+/-- The time coordinate is unchanged. The material derivative solves the second equation
+after subtracting the contribution of the prescribed time velocity. -/
+private theorem continuation_spacetime_chart
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (G : ℝ × M → F) (hG : ContMDiff ((𝓘(ℝ,ℝ)).prod I) 𝓘(ℝ,F) ∞ G)
+    (x : M) (hx : Function.Surjective (mvfderiv I (fun y ↦ G (0,y)) x)) :
+    ∃ a : PartialDiffeomorph ((𝓘(ℝ,ℝ)).prod I) ((𝓘(ℝ,ℝ)).prod 𝓘(ℝ,F))
+        (ℝ × M) (ℝ × F) ∞,
+      ((0 : ℝ), x) ∈ a.source ∧ Set.EqOn a (fun q : ℝ × M ↦ (q.1,G q)) a.source := by
+  let Im := (𝓘(ℝ,ℝ)).prod I
+  let J := (𝓘(ℝ,ℝ)).prod 𝓘(ℝ,F)
+  let Φ (q : ℝ × M) := (q.1,G q)
+  have hΦ : ContMDiff Im J ∞ Φ := contMDiff_fst.prodMk hG
+  apply continuation_regular_coordinate (I := Im) (J := J) (by
+    change Module.finrank ℝ (ℝ × E) = Module.finrank ℝ (ℝ × F)
+    simp only [Module.finrank_prod, hdim]) Φ hΦ (0,x)
+  have hs : Function.Surjective (mfderiv I 𝓘(ℝ,F) (fun y ↦ G (0,y)) x) := by
+    let c := NormedSpace.fromTangentSpace (𝕜 := ℝ) (G (0,x))
+    intro w
+    obtain ⟨v,hv⟩ := hx (c w)
+    exact ⟨v,c.injective hv⟩
+  have hgd := (hG ((0 : ℝ),x)).mdifferentiableAt (by simp)
+  let Dt := mfderiv 𝓘(ℝ,ℝ) 𝓘(ℝ,F) (fun t : ℝ ↦ G (t,x)) 0
+  rintro ⟨s,w⟩
+  obtain ⟨v,hv⟩ := hs (w - Dt s)
+  refine ⟨(s,v), ?_⟩
+  change mfderiv Im J (fun q : ℝ × M ↦ (q.1,G q)) (0,x) (s,v) = (s,w)
+  rw [mfderiv_prodMk mdifferentiableAt_fst hgd]
+  apply Prod.ext
+  · change mfderiv Im 𝓘(ℝ,ℝ) Prod.fst (0,x) (s,v) = s
+    rw [mfderiv_fst] <;> rfl
+  · change mfderiv Im 𝓘(ℝ,F) G (0,x) (s,v) = w
+    rw [mfderiv_prod_eq_add_apply hgd]
+    change Dt s + mfderiv I 𝓘(ℝ,F) (fun y ↦ G (0,y)) x v = w
+    rw [hv]
+    abel
+
+/-- Restrict the material variable to the compact set only for the proper-map argument.
+Local smooth coordinates are supplied in the ambient manifold. -/
+private theorem continuation_fiber_sizes
+    {M F : Type*} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup F]
+    (K : Set M) (hK : IsCompact K) (G : ℝ × M → F) (hG : Continuous G)
+    (hint : ∀ x ∈ K, G (0,x) = 0 → x ∈ interior K)
+    (hlocal : ∀ x ∈ K, G (0,x) = 0 →
+      ∃ a : OpenPartialHomeomorph (ℝ × M) (ℝ × F), ((0 : ℝ),x) ∈ a.source ∧
+        Set.EqOn a (fun q : ℝ × M ↦ (q.1,G q)) a.source) :
+    let Z (t : ℝ) : Set M := {x | x ∈ K ∧ G (t,x) = 0}
+    (Z 0).Finite ∧ ∀ᶠ t in 𝓝 (0 : ℝ), Nonempty (↥(Z 0) ≃ ↥(Z t)) := by
+  classical
+  let Z (t : ℝ) : Set M := {x | x ∈ K ∧ G (t,x) = 0}
+  let k : ℝ × ↥K → ℝ × M := Prod.map id Subtype.val
+  let Φ (q : ℝ × M) := (q.1,G q)
+  let H := Φ ∘ k
+  let p₀ : ℝ × F := (0,0)
+  let C : Set (ℝ × ↥K) := H ⁻¹' {p₀}
+  let V : Set (ℝ × M) := Prod.snd ⁻¹' interior K
+  let U : Set (ℝ × ↥K) := k ⁻¹' V
+  have hkemb : Topology.IsEmbedding k :=
+    Topology.IsEmbedding.id.prodMap Topology.IsEmbedding.subtypeVal
+  have hV : IsOpen V := isOpen_interior.preimage continuous_snd
+  have hU : IsOpen U := hV.preimage hkemb.continuous
+  have hvRange : Set.range (U.domRestrict k) = V := by
+    ext z
+    constructor
+    · rintro ⟨p,rfl⟩
+      exact p.property
+    · intro hz
+      refine ⟨⟨(z.1,⟨z.2,interior_subset hz⟩), ?_⟩, ?_⟩
+      · exact hz
+      · exact Prod.ext rfl rfl
+  have hke : Topology.IsOpenEmbedding (U.domRestrict k) :=
+    ⟨hkemb.comp Topology.IsEmbedding.subtypeVal, by rw [hvRange]; exact hV⟩
+  have hkl : IsLocalHomeomorphOn k C := by
+    apply (isLocalHomeomorphOn_iff_isOpenEmbedding_restrict (s := C) (f := k)).2
+    rintro ⟨t,x⟩ hp
+    change (t,G (t,x.val)) = ((0 : ℝ),(0 : F)) at hp
+    have ht : t = 0 := congrArg Prod.fst hp
+    subst t
+    exact ⟨U, hU.mem_nhds (hint x x.property (congrArg Prod.snd hp)), hke⟩
+  have hΦl : IsLocalHomeomorphOn Φ (k '' C) := by
+    apply IsLocalHomeomorphOn.mk
+    rintro _ ⟨⟨t,x⟩, hp, rfl⟩
+    change (t,G (t,x.val)) = ((0 : ℝ),(0 : F)) at hp
+    have ht : t = 0 := congrArg Prod.fst hp
+    subst t
+    obtain ⟨a,ha,he⟩ := hlocal x x.property (congrArg Prod.snd hp)
+    exact ⟨a,ha,he.symm⟩
+  have hHl : IsLocalHomeomorphOn H C := hΦl.comp hkl (Set.mapsTo_image k C)
+  have hb (p : ℝ × ↥K) (hp : p ∈ C) :
+      ∃ a : OpenPartialHomeomorph (ℝ × ↥K) (ℝ × F), p ∈ a.source ∧ ⇑a = H := by
+    obtain ⟨a,ha,he⟩ := hHl p hp
+    exact ⟨a,ha,he.symm⟩
+  letI : CompactSpace ↥K := isCompact_iff_compactSpace.mp hK
+  have hH : Continuous H := continuous_fst.prodMk (hG.comp hkemb.continuous)
+  have hp : IsProperMap H := isProperMap_of_comp_of_t2 hH continuous_fst
+    (show IsProperMap ((Prod.fst : ℝ × F → ℝ) ∘ H) from isProperMap_fst_of_compactSpace)
+  have hf : C.Finite := (hp.isCompact_preimage (isCompact_singleton (x := p₀))).finite
+    (IsDiscrete.of_openPartialHomeomorph H Set.Subset.rfl hb)
+  have hcov : IsEvenlyCovered H p₀ ↥C := hp.isClosedMap.isEvenlyCovered_of_openPartialHomeomorph hf hb
+  let e (t : ℝ) : ↥(Z t) ≃ ↥(H ⁻¹' {(t,(0 : F))}) := {
+    toFun := fun x ↦ ⟨(t,⟨x.val,x.property.1⟩), Prod.ext rfl x.property.2⟩
+    invFun := fun p ↦ ⟨p.val.2.val,p.val.2.property, by
+      have he : (p.val.1,G (p.val.1,p.val.2.val)) = (t,(0 : F)) := p.property
+      exact (congrArg (fun u : ℝ ↦ G (u,p.val.2.val)) (congrArg Prod.fst he).symm).trans
+        (congrArg Prod.snd he)⟩
+    left_inv := fun _ ↦ Subtype.ext rfl
+    right_inv := fun p ↦ Subtype.ext (Prod.ext (congrArg Prod.fst
+      (show (p.val.1,G (p.val.1,p.val.2.val)) = (t,(0 : F)) from p.property)).symm rfl) }
+  letI : Finite ↥C := hf
+  have hfin : (Z 0).Finite := Finite.of_equiv ↥C (e 0).symm
+  refine ⟨hfin, ?_⟩
+  obtain ⟨hd,W,hw,hW,hHW,l,hl⟩ := hcov
+  have hnear : ∀ᶠ t in 𝓝 (0 : ℝ), (t,(0 : F)) ∈ W :=
+    (continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds (hW.mem_nhds hw)
+  filter_upwards [hnear] with t ht
+  have hc : IsEvenlyCovered H (t,(0 : F)) ↥C := ⟨hd,W,ht,hW,hHW,l,hl⟩
+  exact ⟨(e 0).trans (hc.fiberHomeomorph.toEquiv.trans (e t).symm)⟩
+
+/-- At a regular time, the zeros in a compact set continue smoothly and exhaust the
+nearby zeros in that set, provided all initial zeros lie in its interior. -/
+theorem exists_smooth_zero_continuation_on_compact_set
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (K : Set M) (hK : IsCompact K) (G : ℝ × M → F)
+    (hG : ContMDiff ((𝓘(ℝ,ℝ)).prod I) 𝓘(ℝ,F) ∞ G)
+    (hreg : ∀ x ∈ K, G (0,x) = 0 → x ∈ interior K ∧
+      Function.Surjective (mvfderiv I (fun y ↦ G (0,y)) x)) :
+    let Z₀ : Set M := {x | x ∈ K ∧ G (0,x) = 0}
+    Z₀.Finite ∧ ∃ ε : ℝ, 0 < ε ∧ ∃ β : ↥Z₀ → ℝ → M,
+      (∀ z, β z 0 = z.val ∧ ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) (Set.Ioo (-ε) ε)) ∧
+      ∀ t ∈ Set.Ioo (-ε) ε, Set.BijOn (fun z : ↥Z₀ ↦ β z t) Set.univ
+        {x : M | x ∈ K ∧ G (t,x) = 0} := by
+  classical
+  let Im := (𝓘(ℝ,ℝ)).prod I
+  let J := (𝓘(ℝ,ℝ)).prod 𝓘(ℝ,F)
+  let Z (t : ℝ) : Set M := {x | x ∈ K ∧ G (t,x) = 0}
+  let Φ (q : ℝ × M) := (q.1,G q)
+  have hlocal (z : ↥(Z 0)) :
+      ∃ e : PartialDiffeomorph Im J (ℝ × M) (ℝ × F) ∞,
+        ((0 : ℝ),z.val) ∈ e.source ∧ Set.EqOn e Φ e.source :=
+    continuation_spacetime_chart hdim G hG z.val (hreg z.val z.property.1 z.property.2).2
+  choose e he heq using hlocal
+  obtain ⟨hfin,hcover⟩ := continuation_fiber_sizes K hK G hG.continuous
+    (fun x hx hz ↦ (hreg x hx hz).1) (by
+      intro x hx hz
+      let z : ↥(Z 0) := ⟨x,hx,hz⟩
+      exact ⟨(e z).toOpenPartialHomeomorph,he z,heq z⟩)
+  let line (t : ℝ) : ℝ × F := (t,0)
+  have hline : ContMDiff 𝓘(ℝ,ℝ) J ∞ line := contMDiff_id.prodMk contMDiff_const
+  let β (z : ↥(Z 0)) (t : ℝ) := ((e z).symm (line t)).2
+  have hc (z : ↥(Z 0)) : (e z) (0,z.val) = line 0 :=
+    (heq z (he z)).trans (Prod.ext rfl z.property.2)
+  have hc' (z : ↥(Z 0)) : (e z).symm (line 0) = (0,z.val) := by
+    rw [← hc z]
+    exact (e z).left_inv (he z)
+  have hb0 (z : ↥(Z 0)) : β z 0 = z.val := congrArg Prod.snd (hc' z)
+  have hbranch (z : ↥(Z 0)) : ∃ O : Set ℝ, IsOpen O ∧ (0 : ℝ) ∈ O ∧
+      ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) O ∧ ∀ t ∈ O, β z t ∈ Z t := by
+    let D := line ⁻¹' (e z).target
+    have hD : IsOpen D := (e z).open_target.preimage hline.continuous
+    have h0 : (0 : ℝ) ∈ D := by
+      change line 0 ∈ (e z).target
+      rw [← hc z]
+      exact (e z).map_source (he z)
+    have hs : ContMDiffOn 𝓘(ℝ,ℝ) Im ∞ (fun t ↦ (e z).symm (line t)) D :=
+      (e z).contMDiffOn_invFun.comp hline.contMDiffOn (Set.Subset.rfl)
+    have hβ : ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) D := contMDiff_snd.comp_contMDiffOn hs
+    let O := D ∩ β z ⁻¹' interior K
+    refine ⟨O, hβ.continuousOn.isOpen_inter_preimage hD isOpen_interior, ⟨h0,?_⟩,
+      hβ.mono Set.inter_subset_left, ?_⟩
+    · change β z 0 ∈ interior K
+      rw [hb0]
+      exact (hreg z.val z.property.1 z.property.2).1
+    · intro t ht
+      have hm := (heq z ((e z).map_target ht.1)).symm.trans ((e z).right_inv ht.1)
+      have htime : ((e z).symm (line t)).1 = t := congrArg Prod.fst hm
+      have hz : G ((e z).symm (line t)) = 0 := congrArg Prod.snd hm
+      refine ⟨interior_subset ht.2, ?_⟩
+      change G (t,((e z).symm (line t)).2) = 0
+      exact (congrArg G (Prod.ext htime.symm rfl)).trans hz
+  choose O ho h0 hsm hm using hbranch
+  letI : Finite ↥(Z 0) := hfin
+  have hat (z : ↥(Z 0)) : ContinuousAt (β z) 0 :=
+    ((hsm z).contMDiffAt ((ho z).mem_nhds (h0 z))).continuousAt
+  have hsep : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ z w : ↥(Z 0), z ≠ w → β z t ≠ β w t := by
+    apply Filter.eventually_all.mpr
+    intro z
+    apply Filter.eventually_all.mpr
+    intro w
+    by_cases he : z = w
+    · exact Filter.Eventually.of_forall (fun _ hn ↦ (hn he).elim)
+    · have hzw : β z 0 ≠ β w 0 := by
+        rw [hb0 z, hb0 w]
+        exact fun hh ↦ he (Subtype.ext hh)
+      filter_upwards [((hat z).ne_iff_eventually_ne (hat w)).mp hzw] with t ht
+      exact fun _ ↦ ht
+  have hO : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ z : ↥(Z 0), t ∈ O z :=
+    Filter.eventually_all.mpr (fun z ↦ (ho z).mem_nhds (h0 z))
+  let Good (t : ℝ) := (∀ z : ↥(Z 0), t ∈ O z) ∧
+    (∀ z w : ↥(Z 0), z ≠ w → β z t ≠ β w t) ∧ Nonempty (↥(Z 0) ≃ ↥(Z t))
+  have hg : {t | Good t} ∈ 𝓝 (0 : ℝ) := hO.and (hsep.and hcover)
+  obtain ⟨ε,hε,hsub⟩ := Metric.mem_nhds_iff.mp hg
+  have hgood {t : ℝ} (ht : t ∈ Set.Ioo (-ε) ε) : Good t :=
+    hsub (by simpa only [Real.ball_eq_Ioo, zero_sub, zero_add] using ht)
+  refine ⟨hfin,ε,hε,β,fun z ↦ ⟨hb0 z,(hsm z).mono (fun {_} ht ↦ (hgood ht).1 z)⟩,?_⟩
+  intro t ht
+  obtain ⟨hOt, hpair, ⟨e'⟩⟩ := hgood ht
+  let φ : ↥(Z 0) → ↥(Z t) := fun z ↦ ⟨β z t,hm z t (hOt z)⟩
+  have hi : Function.Injective (fun z : ↥(Z 0) ↦ β z t) := by
+    intro z w hh
+    by_contra hn
+    exact hpair z w hn hh
+  have hi' : Function.Injective φ := by
+    intro z w hh
+    exact hi (congrArg (fun u : ↥(Z t) ↦ u.val) hh)
+  have hsur := (Finite.injective_iff_surjective_of_equiv (f := φ) e').mp hi'
+  refine ⟨?_,hi.injOn,?_⟩
+  · intro z _
+    exact (φ z).property
+  · intro y hy
+    obtain ⟨z,hz⟩ := hsur ⟨y,hy⟩
+    exact ⟨z,Set.mem_univ _,congrArg (fun u : ↥(Z t) ↦ u.val) hz⟩
 
 end CriticalEmbedding.NewBatch10
