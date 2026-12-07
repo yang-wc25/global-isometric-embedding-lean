@@ -1,0 +1,17 @@
+import CriticalEmbedding.Stress.NonpolarHeights
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import CriticalEmbedding.Installation.PulseRotation
+
+open CriticalEmbedding.Stress CriticalEmbedding.Installation
+open scoped BigOperators
+
+universe u
+
+example {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (R : ℝ) (hR : 0 < R) (A H : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E)
+    (hA : (∑ i : Fin 4, ‖A (EuclideanSpace.single i 1)‖ ^ 2) = R ^ 2)
+    (hH : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) A H = 0) :
+    ∀ t : ℝ,
+      let a := fourEnergyColumns A
+      let P := fourEnergyColumns (coefficientSpherePath R A H t)
+      PulseRotation.rotation (R⁻¹ • a) (R⁻¹ • P) a = P

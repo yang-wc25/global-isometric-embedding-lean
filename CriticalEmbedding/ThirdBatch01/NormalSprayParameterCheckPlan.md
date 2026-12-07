@@ -213,3 +213,52 @@ After both actual phase-one POSTs of `8631c409e15006d1dac2632ff7e4f2484244f2a5`,
 The 2904-byte private query preserves the complete head/type and body after one private-name replacement. Its Git blob is `6f8ebd1a6644b3044c53306d7b62c964bcd5bf7b` and SHA-256 `8d15cd9a95aaa4cc129c8c292ac02e09cfcc5ad8ad70f150ddffbac1ba3e2b55`. Root, reuse and independent audit checked the inverse reconstruction and the subtype inner/norm/operation interfaces. The original 2321-byte independent static review is preserved. No new premise or public name was introduced.
 
 All native gates remain unpaid: actual explicit consumer build, fresh import, exact artifact provenance, full private type and real axiom output. The selected query requests the same explicit printer options as SR1's second query. Its requests are not outputs. The canonical consumer and query have not been materialized by this archive. The original SR1 and A1 candidates, their frozen signatures, historical results and unknown outcomes remain unchanged.
+
+## TB01.SR1.R — same actual four-column sphere path under the existing rotation
+
+This is the local anonymous consumption edge registered in [7471539713](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7471539713). Its planned canonical file is `CriticalEmbedding/ThirdBatch01/NormalSprayRotationChecks.lean`. It introduces no public producer, alternative global graph or family claim. The original S01/P01.01.e and Installation responsibilities remain with their owners.
+
+### Exact declaration, before any proof body
+
+The complete head below is 735 UTF-8 bytes including its final LF, Git `11444dfab110e2b9fdfd674bf668e80cb9a3c9f1`, SHA-256 `b5c2fde69c6407ddf14803173b51321f5ac4fc6618b7568c380376d14080cf14`. It equals `verification/normal-spray-rotation-phase1-header.txt`.
+
+```lean
+import CriticalEmbedding.Stress.NonpolarHeights
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import CriticalEmbedding.Installation.PulseRotation
+
+open CriticalEmbedding.Stress CriticalEmbedding.Installation
+open scoped BigOperators
+
+universe u
+
+example {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (R : ℝ) (hR : 0 < R) (A H : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E)
+    (hA : (∑ i : Fin 4, ‖A (EuclideanSpace.single i 1)‖ ^ 2) = R ^ 2)
+    (hH : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) A H = 0) :
+    ∀ t : ℝ,
+      let a := fourEnergyColumns A
+      let P := fourEnergyColumns (coefficientSpherePath R A H t)
+      PulseRotation.rotation (R⁻¹ • a) (R⁻¹ • P) a = P
+```
+
+### Four-step dependency order
+
+The following 1184-byte original plan has Git `d1da7717061207aa9030fcb51790f109a84bf2d0` and SHA-256 `be2c02637d3c234f8bcdbae5969266ef64e086744b2b5a9b47e09b9dba4d9126`.
+
+1. Use throughout a = fourEnergyColumns A and v = fourEnergyColumns H in the fixed PiLp 2 four-column space. PiLp.norm_sq_eq_of_L2 and EuclideanSpace.basisFun_apply identify their squared norms with the physical column energies. From hA and hR infer ‖a‖ = R. PiLp.inner_apply and coefficientRadial give ⟪a,v⟫ = 0.
+2. For each t identify the actual P = fourEnergyColumns (coefficientSpherePath R A H t) with hemispherePoint R a (t • v). Use hemispherePoint_smul and the energy identity from step 1. On every coordinate, fourEnergyColumns evaluates the same coefficient on the original basis vector, so the affine term and normalization agree. This step uses no rank or nonzero-tangent condition.
+3. The scaled tangent still has zero pairing with a. Apply hemispherePoint_mem at that very P to get ‖P‖ = R and 0 < ⟪a,P⟫. Thus p = R⁻¹ • a and k = R⁻¹ • P are unit vectors and 1 + ⟪p,k⟫ is positive.
+4. Apply PulseRotation.rotation_sends_held to p and k. Linearity and R ≠ 0 give rotation p k a = P. The same unit and denominator proofs also satisfy the existing rotation_eq_lineRotation, which certifies the displayed operator as a surjective isometry.
+
+### Reuse, scope and acceptance
+
+The direct imports are existing modules. The exact project source closure has 13 modules (9 target and 4 pinned globalEmbedding), 92426 bytes and 11 internal import edges, plus 3 consumer-to-entry edges. It shares SpherePaths and SphereEvaluation (17995 bytes) with SR1.L; its other 11 modules total 74431 bytes. The 36 direct Mathlib edges name 34 external roots. The source record stops at that boundary and does not establish a complete Mathlib closure or any loaded olean.
+
+The actual norm formula is `PiLp.norm_sq_eq_of_L2` in Mathlib/Analysis/Normed/Lp/PiLp.lean:792–796 at the existing Mathlib pin. Its family argument is explicit. The same basis and inherited real inner product are used in the energy and radial equations. The conclusion fixes the actual P(t); it does not quantify over an independently chosen point of the sphere.
+
+The source header accepts arbitrary real inner-product E. In the intended reference-normal application E is the actual normal fiber; the same normal-valued A/H, R>0 and actual energy identity must be supplied. SR1.L has no positivity or energy premise, so those must not be inferred from its value equality. Its anonymous candidate is not a public theorem available by name. The present check also does not supply the full moving-fiber smoothness, finite parameter election, all-mark compression derivative, rank floor or uniform neighborhood.
+
+The original proof, reuse and independent reviewers agreed on this head before implementation. Only after this phase-one package reaches main and root and independent reviewers complete actual full POST may a proof body be appended. Keep the head unchanged. Native acceptance then requires the actual consumer build, a fresh independent import, a reversible same-body private query with its actual full type and standard-only axioms, and the loaded source/artifact provenance. An anonymous example itself has no retained public declaration to print. Source review or the historical upstream native evidence cannot substitute for these gates.
+
+The phase contains zero bodies, public names or new native invocations. The 04:08 read-only pwd recovery still failed at exec-server capabilities with HTTP 502 before any process output; the original A1 lease's two exit statuses remain unknown, and lock release was not observed. No replacement controller, lock operation or queue was started. The exact main theorem remains OPEN.

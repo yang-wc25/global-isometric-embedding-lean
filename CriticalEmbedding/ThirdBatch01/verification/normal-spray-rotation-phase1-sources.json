@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.R",
+  "scope": "Fixed project source closure and direct Mathlib boundary; not a loaded-artifact or native result",
+  "target_ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+  "preparation_main": "28b5b899a1b48f2002dfc8915771162be36eb770",
+  "globalEmbedding_ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "Mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "consumer_imports": [
+    "CriticalEmbedding.Stress.NonpolarHeights",
+    "CriticalEmbedding.Stress.SphereHemisphereChart",
+    "CriticalEmbedding.Installation.PulseRotation"
+  ],
+  "consumer_entry_edges": 3,
+  "project_modules": 13,
+  "project_internal_edges": 11,
+  "project_source_UTF8_bytes": 92426,
+  "target_modules": 9,
+  "upstream_modules": 4,
+  "Mathlib_direct_edges": 36,
+  "Mathlib_unique_boundary_roots": 34,
+  "Mathlib_boundary": [
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Shift",
+    "Mathlib.Analysis.Calculus.ParametricIntegral",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.LinearMap",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiff.Basic",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.Instances.Real",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    "Mathlib.LinearAlgebra.StdBasis",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring"
+  ],
+  "prior_SR1L_project_modules": 18,
+  "common_modules": [
+    "CriticalEmbedding.Stress.SphereEvaluation",
+    "CriticalEmbedding.Stress.SpherePaths"
+  ],
+  "common_UTF8_bytes": 17995,
+  "new_to_this_check_modules": 11,
+  "new_to_this_check_UTF8_bytes": 74431,
+  "union_project_modules": 29,
+  "all_13_sources_complete_fresh_GET_and_hash_checked_by_root": true,
+  "Mathlib_norm_identity_source": {
+    "path": "Mathlib/Analysis/Normed/Lp/PiLp.lean",
+    "bytes": 56692,
+    "git_blob": "7f5da5784f6f866c9597a76bf2b065ce5313f333",
+    "sha256": "b573a60e0758ea132788afdb10426972a3c554b06d6762cde7472020ded12a1e",
+    "declaration": "PiLp.norm_sq_eq_of_L2",
+    "lines": [
+      792,
+      796
+    ],
+    "explicit_arguments": "beta family, then x"
+  },
+  "recursive_Mathlib_closure_checked": false,
+  "local_source_or_olean_materialized": false,
+  "new_native_invocations": 0,
+  "files": [
+    {
+      "module": "CriticalEmbedding.Installation.PulsePrimitive",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "bytes": 7995,
+      "git_blob": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694",
+      "project_imports": [
+        "GlobalEmbedding.Paper.PlanarOrbitPrimitive"
+      ],
+      "imports": [
+        "GlobalEmbedding.Paper.PlanarOrbitPrimitive"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseRotation",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Installation/PulseRotation.lean",
+      "bytes": 6857,
+      "git_blob": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa",
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindowReserve"
+      ],
+      "imports": [
+        "CriticalEmbedding.Installation.PulseWindowReserve",
+        "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindowAcceleration",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "bytes": 6833,
+      "git_blob": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77",
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindows"
+      ],
+      "imports": [
+        "CriticalEmbedding.Installation.PulseWindows",
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindowReserve",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "bytes": 7754,
+      "git_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4",
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindowAcceleration"
+      ],
+      "imports": [
+        "CriticalEmbedding.Installation.PulseWindowAcceleration"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindows",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Installation/PulseWindows.lean",
+      "bytes": 6373,
+      "git_blob": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f",
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulsePrimitive"
+      ],
+      "imports": [
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.NonpolarHeights",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Stress/NonpolarHeights.lean",
+      "bytes": 8230,
+      "git_blob": "85a6202941474b37ab8a9394605c18fd02341946",
+      "sha256": "18cd8cb3c19d21600fe938d330b9819975648cc78ba2fd53f6d75054e6e914ef",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SpherePaths"
+      ],
+      "imports": [
+        "CriticalEmbedding.Stress.SpherePaths",
+        "Mathlib.Data.Finset.Card"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SphereEvaluation",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Stress/SphereEvaluation.lean",
+      "bytes": 10465,
+      "git_blob": "d82399d384fbb856b52a5a44f4c257ce3f8cc303",
+      "sha256": "68761c76016ce9c419a9bbbb85ae4b078c68e0e81d25de8dfefd2b1e00938431",
+      "project_imports": [],
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.LinearAlgebra.StdBasis"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SphereHemisphereChart",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+      "bytes": 8650,
+      "git_blob": "f64380ca9cca98215e130b33db262937c964d8c5",
+      "sha256": "469e02967d52a057ee32596d02f96fe90826dd5bfec7dc929197eb5b6ad5b6b4",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SpherePaths"
+      ],
+      "imports": [
+        "CriticalEmbedding.Stress.SpherePaths",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SpherePaths",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Stress/SpherePaths.lean",
+      "bytes": 7530,
+      "git_blob": "8686819d0487518e6455513ac1e5c7bfa2229a81",
+      "sha256": "8531f639cc48165d93e556dbda6610522b417af0561c50e5182da75fab074463",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SphereEvaluation"
+      ],
+      "imports": [
+        "CriticalEmbedding.Stress.SphereEvaluation",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean",
+      "bytes": 3423,
+      "git_blob": "f328f16487e368f9fe1883da33227a01cb7d9db1",
+      "sha256": "b4f09dfc7e59da53a71ef8b28b9b39396f45d0a42344e31b9f68e2033c625c0f",
+      "project_imports": [
+        "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral"
+      ],
+      "imports": [
+        "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Geometry.Manifold.Instances.Real"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean",
+      "bytes": 5460,
+      "git_blob": "00041e55b5f1b47e4ccc1b8c05efe9d97ec3ab8c",
+      "sha256": "02e7a13b0ece4bb468f28651cc95bc6aaba8283adcef85bc4e55f35558688474",
+      "project_imports": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.PlanarOrbitPrimitive",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean",
+      "bytes": 9197,
+      "git_blob": "33efc7eb21f4481a24f93f6de1bc74cc7984af56",
+      "sha256": "a5c9f7e3d7b8171924b4813a4b926e74f6ebdcb23672f31de686f5144083ae42",
+      "project_imports": [
+        "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+        "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral"
+      ],
+      "imports": [
+        "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+        "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Geometry.Manifold.Algebra.SMul"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean",
+      "bytes": 3659,
+      "git_blob": "ef444c23c2e14e1f494275484d7ae4242920489c",
+      "sha256": "26be796f243c7bccedbfc365f268a3ceed3d04ebe3c1b55f4aca4cd3290bbedd",
+      "project_imports": [],
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Shift",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Geometry.Manifold.ContMDiff.Basic",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ]
+    }
+  ]
+}

@@ -149,3 +149,29 @@ example {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
 ```
 
 The actual raw direction is prescribed before both quantifiers. The normal-space restriction uses the stated `hA`; all radial and norm calculations use its inherited structure. Radius positivity is unnecessary for this equality, which makes no initial-value, derivative, energy-level or rank claim. The complete family obligations remain in the original owner's graph.
+
+## TB01.SR1.R: the existing rotation sends the original columns to the actual path
+
+The planned `NormalSprayRotationChecks.lean` is one anonymous application under [7471539713](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7471539713) and the existing SR1 plan. Its frozen head is 735 UTF-8 bytes including the final LF, Git `11444dfab110e2b9fdfd674bf668e80cb9a3c9f1`, SHA-256 `b5c2fde69c6407ddf14803173b51321f5ac4fc6618b7568c380376d14080cf14`. The head is not a new public declaration or a proof.
+
+```lean
+import CriticalEmbedding.Stress.NonpolarHeights
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import CriticalEmbedding.Installation.PulseRotation
+
+open CriticalEmbedding.Stress CriticalEmbedding.Installation
+open scoped BigOperators
+
+universe u
+
+example {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (R : ℝ) (hR : 0 < R) (A H : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E)
+    (hA : (∑ i : Fin 4, ‖A (EuclideanSpace.single i 1)‖ ^ 2) = R ^ 2)
+    (hH : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) A H = 0) :
+    ∀ t : ℝ,
+      let a := fourEnergyColumns A
+      let P := fourEnergyColumns (coefficientSpherePath R A H t)
+      PulseRotation.rotation (R⁻¹ • a) (R⁻¹ • P) a = P
+```
+
+Here P is defined from the original A, H and t. The positive radius and physical energy equation are explicit. The path-to-hemisphere identity and the existing rotation's unit/denominator premises are obligations inside the future proof body. No finite dimension, completeness, rank, orientation, frame or nonzero tangent is assumed. The same existing rotation can be identified with `lineRotation` once its unit and denominator hypotheses are proved; the displayed interface states its action on a. This local check does not implement the original owner's entire slow family.
