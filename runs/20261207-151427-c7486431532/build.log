@@ -1,0 +1,128 @@
+$ lake build CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+[exit=1 duration=11.87s]
+✖ [2621/2621] Building CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv (8.8s)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.setup.json --json
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:423:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:432:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:449:6: Unused tactic linter: `change (g (q w)).1 = w.1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:589:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:604:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1057:23: failed to synthesize instance of type class
+  HSub F (TangentSpace 𝓘(ℝ, F) (G (0, x))) ?m.479
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1065:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% G (0, x)) ?m.706
+in the target expression
+  (mfderiv% G (0, x)) (s, v) = w
+
+case snd
+E : Type u_1
+F : Type u_2
+H : Type u_3
+M : Type u_4
+inst✝¹⁰ : NormedAddCommGroup E
+inst✝⁹ : NormedSpace ℝ E
+inst✝⁸ : FiniteDimensional ℝ E
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+inst✝⁵ : FiniteDimensional ℝ F
+inst✝⁴ : TopologicalSpace H
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace H M
+I : ModelWithCorners ℝ E H
+inst✝¹ : I.Boundaryless
+inst✝ : IsManifold I ∞ M
+hdim : Module.finrank ℝ E = Module.finrank ℝ F
+G : ℝ × M → F
+hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) ∞ G
+x : M
+hx : Function.Surjective ⇑((d% fun y => G (0, y)) x)
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := 𝓘(ℝ, ℝ).prod I
+J : ModelWithCorners ℝ (ℝ × F) (ModelProd ℝ F) := 𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)
+Φ : ℝ × M → ℝ × F := fun q => (q.1, G q)
+hΦ : ContMDiff Im J ∞ Φ
+hs : Function.Surjective ⇑((mfderiv% fun y => G (0, y)) x)
+hgd : MDiffAt G (0, x)
+Dt : TangentSpace 𝓘(ℝ, ℝ) 0 →L[ℝ] TangentSpace 𝓘(ℝ, F) (G (0, x)) := (mfderiv% fun t => G (t, x)) 0
+s : ℝ
+w : F
+v : TangentSpace I x
+hv : ((mfderiv% fun y => G (0, y)) x) v = sorry
+⊢ (mfderiv% G (0, x)) (s, v) = w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    TangentSpace I x
+  but is expected to have type
+    E
+  in the application
+    (s, v)
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1125:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1141:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1215:57: Application type mismatch: The argument
+  hz
+has type
+  G (↑(e z).symm.toPartialEquiv (line t)) = 0
+but is expected to have type
+  G (t, (↑(e z).symm.toPartialEquiv (line t)).2) = 0
+in the application
+  Eq.trans (congrArg G (Prod.ext ?m.1210 rfl)) hz
+error: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1215:34: Application type mismatch: The argument
+  Eq.symm htime
+has type
+  t = (↑(e z).symm.toPartialEquiv (line t)).1
+but is expected to have type
+  (t, (↑(e z).symm.toPartialEquiv (line t)).2).1 = (t, (↑(e z).symm.toPartialEquiv (line t)).2).1
+in the application
+  Prod.ext (Eq.symm htime)
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1217:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+error: build failed
