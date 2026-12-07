@@ -81,7 +81,7 @@ theorem finite_atlas_transition_jets {ι : Type v} [Finite ι]
   have hall : {z : X | ∀ i, z ∈ good i (D i)} ∈ 𝓝 base := eventually_all.mpr hnear
   have hbase : base ∈ (chartAt X x).target := (chartAt X x).map_source (mem_chart_source _ _)
   obtain ⟨W, hW, hopen, hx⟩ := mem_nhds_iff.mp
-    (((chartAt X x).open_target.mem_nhds hbase).inter hall)
+    (Filter.inter_mem ((chartAt X x).open_target.mem_nhds hbase) hall)
   refine ⟨W, hopen, hx, fun z hz ↦ (hW hz).1, fun k ↦ ∑ i, D i k,
     fun k ↦ Finset.sum_nonneg (fun i _ ↦ hD i k), ?_⟩
   intro z hz i hi
@@ -144,13 +144,15 @@ theorem moving_germ_jet_le {u : X → E N} (native : X → E N) (f : X → X)
   let scale (y : X) := (s : ℝ)⁻¹ • (y - c)
   let P := scale ⁻¹' O
   let physical (y : X) := ((s : ℝ) * μ) • native (scale y)
-  have hscale : ContDiff ℝ ∞ scale := contDiff_const.smul (contDiff_id.sub contDiff_const)
+  have hscale : ContDiff ℝ ∞ scale := by
+    dsimp only [scale]
+    exact (contDiff_id.sub contDiff_const).const_smul ((s : ℝ)⁻¹)
   have hP : IsOpen P := hO.preimage hscale.continuous
   have hactual : ContDiffOn ℝ ∞ physical P :=
     ((hn.comp hscale.contDiffOn (fun _ hy ↦ hy)).const_smul ((s : ℝ) * μ))
   have hnf : f ⁻¹' P ∈ 𝓝 z := (hf.continuousOn.continuousAt (hQ.mem_nhds hz)).preimage_mem_nhds
     (hP.mem_nhds hw)
-  obtain ⟨S, hsubset, hS, hzS⟩ := mem_nhds_iff.mp ((hQ.mem_nhds hz).inter hnf)
+  obtain ⟨S, hsubset, hS, hzS⟩ := mem_nhds_iff.mp (Filter.inter_mem (hQ.mem_nhds hz) hnf)
   have hreg := hf.mono (show S ⊆ Q from fun _ hy ↦ (hsubset hy).1)
   have hmap : MapsTo f S P := fun _ hy ↦ (hsubset hy).2
   have heq : u =ᶠ[𝓝 z] physical ∘ f := hgerm
@@ -254,12 +256,13 @@ theorem exists_moving_velocity_chart_price [CompactSpace M] [T2Space M]
   have hD : ‖fderiv ℝ transition z‖ ≤ T x 1 := by
     simpa only [norm_iteratedFDeriv_one] using hjet 1
   have hV : ‖fderiv ℝ G.native w‖ ≤ C (stage j) * h j ^ (2 / 5 : ℝ) := by
-    simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using G.velocity 0 (Nat.zero_le _)
+    simpa only [w, transition, Function.comp_apply, pow_zero, one_mul,
+      norm_iteratedFDeriv_zero] using G.velocity 0 (Nat.zero_le _)
   have bound := native_germ_value_and_derivative (U j ∘ (extChartAt IM x).symm)
     G.native transition G.center z (t := t) (A := 1) (B := 1) s.property hμ
     (G.preferred x (hback x hz)) ((hf.contDiffAt (hQ.mem_nhds hzQ)).differentiableAt (by simp))
     hD ((G.smooth.contDiffAt (G.open_domain.mem_nhds G.observed)).differentiableAt (by simp))
-    (by simpa only [one_mul] using G.placement.trans hslack)
+    (by simpa only [transition, Function.comp_apply, one_mul] using G.placement.trans hslack)
     (by simpa only [one_mul] using hV.trans hslack)
   simpa only [one_mul] using bound
 

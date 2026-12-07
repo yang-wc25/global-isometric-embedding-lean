@@ -122,7 +122,10 @@ private theorem imageUniv_card_le {I W : Type*} [Fintype I] (f : I → W) :
 
 private theorem publicGroup_card {n : ℕ} {O : Type*} (a : Fin 2) (g : Fin (fundedGroups n)) :
     (publicGroup (O := O) a g).card ≤ 2 := by
-  simpa only [Fintype.card_fin] using imageUniv_card_le (FundedVertex.publicInput (O := O) a g)
+  unfold publicGroup
+  calc
+    _ ≤ (Finset.univ : Finset (Fin 2)).card := Finset.card_image_le
+    _ = 2 := by rw [Finset.card_univ, Fintype.card_fin]
 
 private theorem quintNeighbors_card {n : ℕ} {O : Type*} (a : Fin 2) (g : Fin (fundedGroups n))
     (j : Fin 2) : (privateQuintNeighbors (O := O) a g j).card ≤ 8 * fundedColors n := by
@@ -189,7 +192,11 @@ theorem fundedClosedStar_card {n : ℕ} {O : Type*} (hn : 0 < n) (u : FundedVert
     let x := Finset.univ.image (FundedVertex.quintuple (O := O) a c p color)
     change (t ∪ x).card ≤ _
     have ht : t.card ≤ 2 := publicGroup_card a p.1
-    have hx : x.card ≤ 2 := by simpa only [Fintype.card_fin] using imageUniv_card_le _
+    have hx : x.card ≤ 2 := by
+      dsimp only [x]
+      calc
+        _ ≤ (Finset.univ : Finset (Fin 2)).card := Finset.card_image_le
+        _ = 2 := by rw [Finset.card_univ, Fintype.card_fin]
     have hu := Finset.card_union_le t x
     omega
   | pairPrivate a c s =>
@@ -509,7 +516,7 @@ theorem ordinaryProjectiveProjection_null {n p : ℕ} (hn : absoluteDimensionThr
     (hrank : special + (123 * n + 39) / 40 ≤
       Module.finrank ℝ T.range + removedSpecial + 2 * (846 * ceilSqrt n))
     (hchart : Module.finrank ℝ X ≤ n + Module.finrank ℝ (Coefficients.scorePivotCoordinate T j).ker)
-    (basis : Basis ι ℝ E) (Q : X → Coefficients.OrdinaryBilinearForm E)
+    (basis : Module.Basis ι ℝ E) (Q : X → Coefficients.OrdinaryBilinearForm E)
     (jet : (Fin p → ℝ) × X → J → E) (U : Set X) (hU : IsOpen U)
     (hQ : ContDiffOn ℝ ∞ Q U) (hjet : ContDiffOn ℝ ∞ jet (univ ×ˢ U))
     (bad : Set ((Fin p → ℝ) × X))
