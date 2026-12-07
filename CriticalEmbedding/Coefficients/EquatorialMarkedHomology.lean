@@ -153,38 +153,38 @@ def pullbackSmallEquiv (π : C(O,Mk)) :
 /-- A morphism over the actual marking space, without any selection of
 cover representatives. -/
 def pullbackMap (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) : C(Lift π,Lift π') where
-  toFun t := ⟨(t.val.1,φ t.val.2),t.property.trans (over t.val.2).symm⟩
+    (overBase : ∀ o,π' (φ o)=π o) : C(Lift π,Lift π') where
+  toFun t := ⟨(t.val.1,φ t.val.2),t.property.trans (overBase t.val.2).symm⟩
   continuous_toFun := ((continuous_fst.comp continuous_subtype_val).prodMk
     (φ.continuous.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk _
 
 def pullbackSmallMap (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) : C(SmallLift π,SmallLift π') where
-  toFun t := ⟨pullbackMap A kernel row c radius π π' φ over t.val,t.property⟩
-  continuous_toFun := ((pullbackMap A kernel row c radius π π' φ over).continuous.comp continuous_subtype_val).subtype_mk _
+    (overBase : ∀ o,π' (φ o)=π o) : C(SmallLift π,SmallLift π') where
+  toFun t := ⟨pullbackMap A kernel row c radius π π' φ overBase t.val,t.property⟩
+  continuous_toFun := ((pullbackMap A kernel row c radius π π' φ overBase).continuous.comp continuous_subtype_val).subtype_mk _
 
 /-- Naturality is pointwise equality throughout the homotopy, including
 for each deck transformation of a pulled-back orientation cover. -/
 theorem pullbackHomotopy_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) (τ : unitInterval) (t : Lift π) :
-    pullbackMap A kernel row c radius π π' φ over (pullbackHomotopy A kernel row c radius π τ t)=
-      pullbackHomotopy A kernel row c radius π' τ (pullbackMap A kernel row c radius π π' φ over t) := rfl
+    (overBase : ∀ o,π' (φ o)=π o) (τ : unitInterval) (t : Lift π) :
+    pullbackMap A kernel row c radius π π' φ overBase (pullbackHomotopy A kernel row c radius π τ t)=
+      pullbackHomotopy A kernel row c radius π' τ (pullbackMap A kernel row c radius π π' φ overBase t) := rfl
 
 theorem pullbackSmall_forward_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) :
+    (overBase : ∀ o,π' (φ o)=π o) :
     (pullbackSmallEquiv A kernel row c radius π').toFun.comp
-        (pullbackSmallMap A kernel row c radius π π' φ over)=
-      (pullbackMap A kernel row c radius π π' φ over).comp
+        (pullbackSmallMap A kernel row c radius π π' φ overBase)=
+      (pullbackMap A kernel row c radius π π' φ overBase).comp
         (pullbackSmallEquiv A kernel row c radius π).toFun := by
   ext t
   rfl
 
 theorem pullbackSmall_inverse_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) :
-    (pullbackSmallMap A kernel row c radius π π' φ over).comp
+    (overBase : ∀ o,π' (φ o)=π o) :
+    (pullbackSmallMap A kernel row c radius π π' φ overBase).comp
         (pullbackSmallEquiv A kernel row c radius π).invFun=
       (pullbackSmallEquiv A kernel row c radius π').invFun.comp
-        (pullbackMap A kernel row c radius π π' φ over) := by
+        (pullbackMap A kernel row c radius π π' φ overBase) := by
   ext t
   rfl
 
@@ -200,13 +200,13 @@ def pullbackHomologyIso (π : C(O,Mk)) (R : C) (j : ℕ) :
   MarkedHomology.homologyIso (pullbackSmallEquiv A kernel row c radius π) R j
 
 theorem pullbackHomology_natural (π : C(O,Mk)) (π' : C(O',Mk)) (φ : C(O,O'))
-    (over : ∀ o,π' (φ o)=π o) (R : C) (j : ℕ) :
+    (overBase : ∀ o,π' (φ o)=π o) (R : C) (j : ℕ) :
     ((singularHomologyFunctor C j).obj R).map
-        (TopCat.ofHom (pullbackSmallMap A kernel row c radius π π' φ over)) ≫
+        (TopCat.ofHom (pullbackSmallMap A kernel row c radius π π' φ overBase)) ≫
         (pullbackHomologyIso A kernel row c radius π' R j).hom =
       (pullbackHomologyIso A kernel row c radius π R j).hom ≫
         ((singularHomologyFunctor C j).obj R).map
-          (TopCat.ofHom (pullbackMap A kernel row c radius π π' φ over)) := by
+          (TopCat.ofHom (pullbackMap A kernel row c radius π π' φ overBase)) := by
   let H := (singularHomologyFunctor C j).obj R
   change H.map _ ≫ H.map _=H.map _ ≫ H.map _
   rw [← H.map_comp,← H.map_comp]

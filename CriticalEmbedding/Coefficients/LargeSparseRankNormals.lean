@@ -529,7 +529,7 @@ private theorem matrix_normal_fixed_differentiable {a r : ℕ} (s : LargeSparseR
     DifferentiableAt ℂ (largeSparseNormal s F) y := by
   have joint := (contDiff_largeSparseNormal s).differentiable (by simp) (F,y)
   have slice : DifferentiableAt ℂ (fun t : Fin a → Fin r → ℂ => (F,t)) y :=
-    differentiableAt_const.prodMk differentiableAt_id
+    (hasFDerivAt_prodMk_right (𝕜 := ℂ) F y).differentiableAt
   exact joint.comp y slice
 
 private theorem joint_register_differentiable {k n : ℕ} (H : Matrix (Fin k) (Fin n) ℂ)

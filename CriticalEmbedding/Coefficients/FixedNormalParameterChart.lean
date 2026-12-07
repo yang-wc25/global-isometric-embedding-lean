@@ -64,8 +64,8 @@ theorem fixedParameterHemisphere_lifts (A : F) (hA : ‖A‖=1) (L : P →L[ℝ]
   have right : RightInverse lift L := LinearMap.ext_iff.mp hg
   let q (s : ℝ) := p+lift (u s-u 0)
   have q0 : q 0=p := by simp [q]
-  have dq : DifferentiableAt ℝ q 0 := differentiableAt_const.add
-    (lift.differentiableAt.comp 0 (du.sub differentiableAt_const))
+  have dq : DifferentiableAt ℝ q 0 := (differentiableAt_const p).add
+    (lift.differentiableAt.comp 0 (du.sub (differentiableAt_const (u 0))))
   have equal : (fun s => F₀ (q s)) =ᶠ[𝓝 0] path := by
     filter_upwards [near] with s hpos
     have uk : inner ℝ A (u s)=0 := hemisphereCoordinates_tangent hA hpos

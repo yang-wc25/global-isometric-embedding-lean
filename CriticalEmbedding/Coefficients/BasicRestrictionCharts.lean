@@ -307,7 +307,9 @@ theorem contDiff_basicRestrictionChart (e : BasicSplit t u ≃ Fin n) (j : Fin t
   have hF (a b : BasicSplit t u) : ContDiff ℝ ∞ (fun z => F z a b) := by
     cases b with
     | inl b =>
-      have hc : ContDiff ℝ ∞ (fun z : Z => z.1 (e a) (j b)) := by fun_prop
+      have hc : ContDiff ℝ ∞ (fun z : Z => z.1 (e a) (j b)) :=
+        (contDiff_apply ℝ (fun _ : Fin p => K) (j b)).comp
+          ((contDiff_apply ℝ (fun _ : Fin n => Fin p → K) (e a)).comp contDiff_fst)
       cases a <;> exact hc
     | inr b => cases a <;> exact contDiff_const
   have hAdj := basicSmoothAdj F hF
@@ -355,7 +357,8 @@ theorem basicRestrictionChart_fixed_direction (e : BasicSplit t u ≃ Fin n) (j 
   let read := fun x : X => (P x,w x)
   let chart := fun d : Matrix (Fin n) (Fin p) K × BasicRestrictionParameters K t u r =>
     basicRestrictionChart e j f d.1 d.2
-  have hc : DifferentiableAt ℝ chart (read z) := (contDiff_basicRestrictionChart e j f).differentiableAt (by simp)
+  have sm : ContDiff ℝ ∞ chart := contDiff_basicRestrictionChart (K := K) e j f
+  have hc : DifferentiableAt ℝ chart (read z) := sm.differentiable (by simp) (read z)
   have hread : HasFDerivAt read ((fderiv ℝ P z).prod (fderiv ℝ w z)) z :=
     HasFDerivAt.prodMk (f₁ := P) (f₂ := w) hP.hasFDerivAt hw.hasFDerivAt
   have h := (hc.hasFDerivAt.comp z hread).fderiv
@@ -437,15 +440,24 @@ theorem affineBasicChart_ordinary_lifts (A : FiniteJetAtlas I M)
   have sliced : DifferentiableAt ℝ (raw ∘ incl) z.1 :=
     DifferentiableAt.comp (g := raw) (f := incl) z.1 hd hs.differentiableAt
   obtain ⟨y,hy,hy'⟩ := selectOrdinaryFirsts_fix_special names (raw ∘ incl) z.1 sliced (hreg.2 z hz') v
-  have hfix : fderiv ℝ spec z (y,0) = 0 := (DFunLike.congr_fun (hspec.hasFDerivAt.comp z.1 hs).fderiv y).symm.trans hy
+  let incL := ContinuousLinearMap.inl ℝ (Fin p → ℝ) E
+  have specSlice : HasFDerivAt (spec ∘ incl) ((fderiv ℝ spec z).comp incL) z.1 :=
+    HasFDerivAt.comp (g := spec) (f := incl) z.1 hspec.hasFDerivAt hs
+  have jetSlice : HasFDerivAt (jet ∘ incl) ((fderiv ℝ jet z).comp incL) z.1 :=
+    HasFDerivAt.comp (g := jet) (f := incl) z.1 hjet.hasFDerivAt hs
+  change fderiv ℝ (spec ∘ incl) z.1 y=0 at hy
+  change fderiv ℝ (jet ∘ incl) z.1 y=v at hy'
+  rw [specSlice.fderiv] at hy
+  rw [jetSlice.fderiv] at hy'
+  have hfix : fderiv ℝ spec z (y,0)=0 := hy
   have hbasic : HasFDerivAt basic ((basicColumnRead ι n k).comp (fderiv ℝ spec z)) z :=
     (basicColumnRead ι n k).hasFDerivAt.comp z hspec.hasFDerivAt
-  refine ⟨y,(DFunLike.congr_fun (hjet.hasFDerivAt.comp z.1 hs).fderiv y).symm.trans hy',?_⟩
-  apply basicRestrictionChart_fixed_direction e j f basic (fun _ => w) z (y,0) hbasic.differentiableAt differentiableAt_const
+  refine ⟨y,hy',?_⟩
+  apply basicRestrictionChart_fixed_direction e j f basic (fun _ => w) z (y,0) hbasic.differentiableAt (differentiableAt_const w)
   · rw [hbasic.fderiv]
     change basicColumnRead ι n k (fderiv ℝ spec z (y,0)) = _
     rw [hfix,map_zero]
-  · rw [fderiv_const]
+  · rw [(hasFDerivAt_const (𝕜 := ℝ) w z).fderiv]
     rfl
 
 /-- The two possible basic ranks on every named chart of the elected

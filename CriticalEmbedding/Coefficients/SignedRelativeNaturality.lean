@@ -154,15 +154,15 @@ theorem twoOpen_original_inclusion (U V : Set X) (iU : Invariant τ U) (iV : Inv
 /-- The coefficient cover can be nontrivial: all the subsets used for
 excision are pulled back from the base by the same original projection. -/
 theorem base_cover_excision {B : Type*} [TopologicalSpace B] (π : C(X,B))
-    (over : ∀ x,π (τ x)=π x) (U V : Set B)
+    (overBase : ∀ x,π (τ x)=π x) (U V : Set B)
     (hU : IsOpen U) (hV : IsOpen V) (cover : U∪V=univ) (k : ℕ) :
     IsIso (homologyMap (originalArrow τ
       (inter_subset_left : (π ⁻¹' U)∩(π ⁻¹' V)⊆π ⁻¹' U) (subset_univ (π ⁻¹' V))
       (subset_univ (π ⁻¹' U)) inter_subset_right
-      (invariant_inter τ (invariant_preimage τ π over U) (invariant_preimage τ π over V))
-      (invariant_preimage τ π over U) (invariant_preimage τ π over V) (invariant_univ τ)) k) := by
+      (invariant_inter τ (invariant_preimage τ π overBase U) (invariant_preimage τ π overBase V))
+      (invariant_preimage τ π overBase U) (invariant_preimage τ π overBase V) (invariant_univ τ)) k) := by
   apply twoOpen_original_inclusion τ (π ⁻¹' U) (π ⁻¹' V)
-    (invariant_preimage τ π over U) (invariant_preimage τ π over V)
+    (invariant_preimage τ π overBase U) (invariant_preimage τ π overBase V)
     (hU.preimage π.continuous) (hV.preimage π.continuous)
   rw [← preimage_union,cover,preimage_univ]
 

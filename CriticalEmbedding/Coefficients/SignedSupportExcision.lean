@@ -27,10 +27,10 @@ def Invariant (τ : X ⟶ X) (U : Set X) : Prop := ∀ x,τ x∈U ↔ x∈U
 /-- Every preimage from the base of a marking cover is invariant under
 the original deck map. This does not select a local orientation. -/
 theorem invariant_preimage {B : Type*} (τ : X ⟶ X) (π : X → B)
-    (over : ∀ x,π (τ x)=π x) (U : Set B) : Invariant τ (π ⁻¹' U) := by
+    (overBase : ∀ x,π (τ x)=π x) (U : Set B) : Invariant τ (π ⁻¹' U) := by
   intro x
   change π (τ x)∈U ↔ π x∈U
-  rw [over]
+  rw [overBase]
 
 def cut (U : Set X) (k : ℕ) : SingularChain X k →ₗ[ℤ] SingularChain X k :=
   (TwoOpenExcision.inside X U k).subtype.comp
@@ -44,7 +44,10 @@ theorem cut_atom (U : Set X) (σ : Simplex X k) :
   rw [cut_filter]
   by_cases h : range (TopCat.toSSetObjEquiv X _ σ)⊆U
   · simp only [h,ite_true,atom,Finsupp.filter_single_of_pos]
-  · simp only [h,ite_false,atom,Finsupp.filter_single_of_neg]
+  · simp only [h,ite_false]
+    change (Finsupp.single σ (1:ℤ)).filter
+      (fun s : Simplex X k => range (TopCat.toSSetObjEquiv X _ s)⊆U)=0
+    exact Finsupp.filter_single_of_neg h
 
 theorem cut_inside (U : Set X) (c : SingularChain X k) :
     cut U k c∈TwoOpenExcision.inside X U k :=
