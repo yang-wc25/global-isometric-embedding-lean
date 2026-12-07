@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T22:46:07Z",
+  "commit_sha": "d11f508e9ffee8e2e3e3f7b6d9198f8cb724883e",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RewrittenAffineMetric",
+    "CriticalEmbedding.Coefficients.RewrittenLongSupport",
+    "CriticalEmbedding.Coefficients.RewrittenComplexSection",
+    "CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients",
+    "CriticalEmbedding.Coefficients.NativeGlobalThom"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.physical_effective_table",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_materialRewrittenMetricOutsideSpan",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_rewritten_long",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_program_sparse_tests",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_unique",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_change_of_output",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_smoothOn",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_coefficient_jets",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RewrittenAffineMetric.lean": {
+      "bytes": 31863,
+      "git_blob_sha": "a6c060bc4a08a52f6510b9f45845d30a8698e682"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenLongSupport.lean": {
+      "bytes": 20442,
+      "git_blob_sha": "ef341f6755e2ebf1518987b6f67ce53f0309293b"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenComplexSection.lean": {
+      "bytes": 19970,
+      "git_blob_sha": "b6a3b3db752bbd56f446ccfd8494024a18b2a258"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean": {
+      "bytes": 13032,
+      "git_blob_sha": "d02c7b2d5364ee776a4bb8287829a5066a162324"
+    },
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RewrittenAffineMetric CriticalEmbedding.Coefficients.RewrittenLongSupport CriticalEmbedding.Coefficients.RewrittenComplexSection CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients CriticalEmbedding.Coefficients.NativeGlobalThom",
+      "exit_code": 1,
+      "duration_sec": 10.38,
+      "output_bytes": 677994
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.54
+}
