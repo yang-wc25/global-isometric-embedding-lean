@@ -19,6 +19,7 @@ import CriticalEmbedding.Incidence.MaterialTableElection
 import CriticalEmbedding.Incidence.PairPayment
 import CriticalEmbedding.Incidence.PulseReservation
 import CriticalEmbedding.Incidence.RegisteredShortKernel
+import CriticalEmbedding.Incidence.RegisteredFundingFrame
 import CriticalEmbedding.Incidence.SharpBaselineWitness
 import CriticalEmbedding.Incidence.SiteCost
 import CriticalEmbedding.Coefficients.Continuation.FiniteOldPlane
@@ -45,4 +46,7 @@ uses the actual funded support graphs: closed stars have the 846S bound
 on the absolute tail, and the active ordinary pattern gives a finite
 family with total sparse witness cost O(nS). The released inventory is
 an exact count of the original ordinary measurement names.
+The registered physical frame now identifies its two actual banks and its
+funded names with that inventory. The same affine family supplies the bounded
+baseline tests and an actual short relation witness.
 -/

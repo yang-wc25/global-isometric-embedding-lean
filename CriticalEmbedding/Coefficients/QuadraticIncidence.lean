@@ -58,9 +58,10 @@ theorem hasFDerivAt_ordinaryQuadricBranch {ι : Type*} (b : ι → E)
   cases mode with
   | none =>
       change HasFDerivAt (fun y => Q y y) (Q x + Q.flip x) x
-      convert Q.hasFDerivAt_of_bilinear (hasFDerivAt_id x) (hasFDerivAt_id x) using 1
-      ext v
-      rfl
+      have hQ : HasFDerivAt (fun y : E => Q y) Q x := Q.hasFDerivAt
+      have hid : HasFDerivAt (id : E → E) (ContinuousLinearMap.id ℝ E) x :=
+        hasFDerivAt_id x
+      simpa only [ContinuousLinearMap.comp_id] using hQ.clm_apply hid
   | some i =>
       exact (Q.flip (b i)).hasFDerivAt
 
@@ -111,6 +112,7 @@ theorem ordinaryQuadric_zero_has_regular_branch {ι : Type*} (b : Basis ι ℝ E
     intro hzero
     apply hrad
     ext v
+    change Q x v = 0
     have h : Q x v + Q v x = 0 := DFunLike.congr_fun hzero v
     rw [← hsymm x v] at h
     linarith
@@ -137,7 +139,7 @@ theorem hasFDerivAt_ordinaryQuadricEquations (b : ι → E) (mode : J → Option
   apply hasFDerivAt_pi.mpr
   intro j
   exact (hasFDerivAt_ordinaryQuadricBranch b (mode j) Q (x j)).comp x
-    (ContinuousLinearMap.proj j).hasFDerivAt
+    (hasFDerivAt_apply (𝕜 := ℝ) j x)
 
 /-- Independent nonzero rows give all normal directions simultaneously. -/
 theorem ordinaryQuadricDerivative_surjective (b : ι → E) (mode : J → Option ι)
@@ -213,8 +215,11 @@ theorem ordinaryQuadricSystem_surjective_fderiv {P : Type*}
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)
   have hslice := (hasFDerivAt_ordinaryQuadricEquations b mode (Q z.2) (jet z)).comp
     z.1 hfixedJet.differentiableAt.hasFDerivAt
+  have hsliceEq : fderiv ℝ (fun p => D (p, z.2)) z.1 =
+      (ordinaryQuadricDerivative b mode (Q z.2) (jet z)).comp
+        (fderiv ℝ (fun p => jet (p, z.2)) z.1) := hslice.fderiv
   have hsliceSur : Function.Surjective (fderiv ℝ (fun p => D (p, z.2)) z.1) := by
-    rw [hslice.fderiv]
+    rw [hsliceEq]
     exact (ordinaryQuadricDerivative_surjective b mode (Q z.2) (jet z) hregular).comp hsub
   have hd := ((contDiffOn_ordinaryQuadricSystem b mode Q jet O hQ hjet).contDiffAt
     ((isOpen_univ.prod hO).mem_nhds hzU)).differentiableAt (by simp)
@@ -255,7 +260,6 @@ theorem ordinaryQuadricBranch_projection_null {p : ℕ}
   have hrank : Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) =
       Fintype.card J := by
     rw [LinearMap.range_eq_top.mpr hsur, finrank_top, Module.finrank_pi]
-    simp
   have hdim' : Module.finrank ℝ ((Fin p → ℝ) × X) <
       p + Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, hrank]
@@ -329,6 +333,11 @@ section ParameterDependentWitness
 
 variable {ι J X : Type*} [Fintype ι] [Fintype J]
   [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+-- Use the module carried by the existing normed-space product.  The derivative
+-- API is stated for topological modules, so fix its algebraic instance here.
+local instance : Module ℝ (OrdinaryBilinearForm E × (J → E)) :=
+  (inferInstance : NormedSpace ℝ (OrdinaryBilinearForm E × (J → E))).toModule
 
 /-- Smoothness of the actual equations in both the witness form and all
 ordinary firsts.  In a special-row kernel chart the form depends on the
@@ -425,7 +434,6 @@ theorem ordinaryQuadricBranch_projection_null_of_fixed_form_lifts {p : ℕ}
   have hrank : Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) =
       Fintype.card J := by
     rw [LinearMap.range_eq_top.mpr hsur, finrank_top, Module.finrank_pi]
-    simp
   have hdim' : Module.finrank ℝ ((Fin p → ℝ) × X) <
       p + Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) := by
     rw [Module.finrank_prod, Module.finrank_fin_fun, hrank]

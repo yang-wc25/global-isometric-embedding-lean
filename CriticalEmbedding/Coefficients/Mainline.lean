@@ -1,9 +1,14 @@
 import CriticalEmbedding.Incidence.Mainline
 import CriticalEmbedding.Coefficients.AbsoluteComplexRank
+import CriticalEmbedding.Coefficients.BasicRestrictionCharts
+import CriticalEmbedding.Coefficients.BasicRestrictionElection
 import CriticalEmbedding.Coefficients.CanonicalPrimeUniformBounds
 import CriticalEmbedding.Coefficients.ColoredSiteElection
 import CriticalEmbedding.Coefficients.CommonMaterialProjection
+import CriticalEmbedding.Coefficients.CommonSparseSupports
+import CriticalEmbedding.Coefficients.CompactSparseElection
 import CriticalEmbedding.Coefficients.ComplexOrdinaryIncidence
+import CriticalEmbedding.Coefficients.ComplexPrefixFrame
 import CriticalEmbedding.Coefficients.ComplexRectangularRank
 import CriticalEmbedding.Coefficients.ComplexSliceRank
 import CriticalEmbedding.Coefficients.ComplexStressCharts
@@ -87,7 +92,12 @@ now produce one real numerical tuple and the same raw scalar family with the
 all-plane formal rank-16 bound and its actual coefficient-kernel dimension
 bound. The released inventory pays an absolute complex ambient-rank threshold,
 and that rank survives the exact measuring solution on unchanged ordinary
-rows. Fixed integer specialization, basic-image restriction-rank charts,
-and the simultaneous prefix-stall exclusion with the revised 32S real bill
-remain separate upstream obligations.
+rows. A finite menu of actual sparse supports is removed before the common
+Fubini election; its full real and all complex plane conclusions therefore
+use the same numerical tuple and raw parameter. Compact graph-plane charts
+give a genuine numerical neighborhood. Exact basic-image restriction charts
+and their affine election now give the absolute ambient and relative
+restriction ranks for the same measured solution. Fixed integer specialization,
+the finite family of smaller basic images, and the simultaneous prefix-stall
+exclusion with the revised 32S real bill remain upstream obligations.
 -/
