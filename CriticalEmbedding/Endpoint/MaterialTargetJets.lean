@@ -3604,4 +3604,124 @@ def _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_
   convert paid.2 reserve a z hz using 1 <;> norm_num
 
 
+
+/-- Enumerating every nonempty physical cut once keeps the original grid prices,
+actual supports and all-order target identity without requiring material on empty cuts. -/
+theorem broad_material_target_sub_placed_strain_eqOn_active_grid
+    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [DecidableEq κ]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})
+    (box : Finset (Fin n → ℤ))
+    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
+      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
+    (slot : Fin cnt ↪ ↥((Finset.univ : Finset ι) ×ˢ box))
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →
+        ∃ a : Fin cnt, slot a = c)
+    (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
+    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1
+      (slot a).val.2 ⊆ (D a).domain)
+    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
+    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
+    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)
+    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)
+    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :
+    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b
+      (slot a).val.1 (slot a).val.2
+    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1
+      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside
+    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference
+      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))
+      (H a).smooth (tab a).smooth (H a).supported
+    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)
+      =ᶠ[𝓝 y] (old a).position) →
+    (∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c)).card ≤ 1) ∧
+    (∀ a, tsupport (means a).field ⊆ tsupport (mask a)) ∧
+    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →
+    let x := ((L.chart i).symm : E n → M)
+    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x
+    let lead := fun (a : Fin cnt) (y : E n) ↦
+      (normalMeanStressForm (D a).stress
+        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i)
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y
+    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y
+    EqOn lhs rhs O ∧ ∀ k : ℕ,
+      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O := by
+  classical
+  intro mask tab old germs
+  let own := fun a : Fin cnt ↦ (slot a).val.1
+  let idx := fun a : Fin cnt ↦ (slot a).val.2
+  have one (c : ↥((Finset.univ : Finset ι) ×ˢ box)) :
+      (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c)).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro a ha b hb
+    exact slot.injective ((Finset.mem_filter.mp ha).2.trans (Finset.mem_filter.mp hb).2.symm)
+  have masked (a : Fin cnt) : tsupport (means a).field ⊆ tsupport (mask a) := by
+    have placed := placedNormalMean_grid_support L o b (own a) (idx a) (D a)
+      (H a).difference (H a).smooth (tab a).smooth (H a).supported
+      (means a) (support a) (germs a)
+    exact placed.1.trans placed.2.1
+  refine ⟨one, masked, ?_⟩
+  intro i O hO inside x R lead lhs rhs
+  let eff := fun (a : Fin cnt) (y : E n) ↦
+    if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
+  have maskEq (a : Fin cnt) (y : E n) : eff a y = mask a (x y) := by
+    by_cases zero : mask a (x y) = 0
+    · simp [eff, zero]
+    · have hx : x y ∈ tsupport (mask a) := subset_tsupport (mask a) zero
+      have inOwner : x y ∈ (L.chart (own a)).source :=
+        (physicalGridMask_window L.atlas L.center L.scale o b (own a) (idx a) hx).1
+      have inBody : R a y ∈ physicalGridSourceBody L.atlas L.center L.scale o b (own a) (idx a) :=
+        ⟨x y, hx, rfl⟩
+      exact if_pos ⟨inOwner, body a inBody⟩
+  let cuts := (Finset.univ : Finset ι) ×ˢ box
+  let chosen : Finset ↥cuts := (Finset.univ : Finset (Fin cnt)).map slot
+  let π := physicalGridPartition L.atlas L.center L.scale o b box enough
+  have partEq (c : ↥cuts) :
+      ⇑(π c) = physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 :=
+    (physicalGridPartition_spec L.atlas L.center L.scale o b box enough).1 c
+  have maskSum (p : M) : ∑ a, mask a p = 1 := by
+    have omitted (c : ↥cuts) (hc : c ∉ chosen) : π c p = 0 := by
+      by_contra hn
+      have nonzero : physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2 p ≠ 0 := by
+        rw [← partEq c]
+        exact hn
+      have rawSupport := subset_tsupport
+        (physicalGridMask L.atlas L.center L.scale o b c.val.1 c.val.2) nonzero
+      have nonempty : (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty :=
+        ⟨L.chart c.val.1 p, p, rawSupport, rfl⟩
+      obtain ⟨a, ha⟩ := covered c nonempty
+      exact hc (Finset.mem_map.mpr ⟨a, Finset.mem_univ a, ha⟩)
+    calc
+      _ = ∑ a : Fin cnt, π (slot a) p := by
+        apply Finset.sum_congr rfl
+        intro a _
+        exact (congrFun (partEq (slot a)) p).symm
+      _ = ∑ c ∈ chosen, π c p :=
+        (Finset.sum_map (Finset.univ : Finset (Fin cnt)) slot (fun c : ↥cuts ↦ π c p)).symm
+      _ = ∑ c : ↥cuts, π c p :=
+        Finset.sum_subset (Finset.subset_univ chosen) (fun c _ hc ↦ omitted c hc)
+      _ = 1 := by simpa only [finsum_fintype] using π.sum_eq_one (Set.mem_univ p)
+  have general : EqOn lhs (fun y ↦
+      (1 - ∑ a, eff a y) • chartTensorField (L.chart i) L.demand.val y +
+        ∑ a, eff a y • lead a y) O :=
+    broad_material_target_sub_placed_strain_eqOn L o b v own idx rank D Ω A P scalar H same
+      small fit means support germs i O hO inside
+  have eq : EqOn lhs rhs O := by
+    intro y hy
+    simpa only [maskEq, maskSum (x y), sub_self, zero_smul, zero_add, rhs] using general hy
+  exact ⟨eq, fun k ↦ eq.iteratedFDerivWithin k⟩
+
+
 end CriticalEmbedding.Endpoint

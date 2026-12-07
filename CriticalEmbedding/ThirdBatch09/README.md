@@ -4306,3 +4306,82 @@ remain their existing producers' obligations.
 This freezes one additional consumer inside the already owned MTJ node,
 not a new module or accepted node. All current 35 exports remain
 UNVERIFIED; no new proof body or native result is part of this freeze.
+
+## Published original nonempty-grid support, prices and target consumer
+
+The complete export36 head and graph were frozen at
+0db957cbe20259858eaf5e99198c2e56519be630 and Issue3 comment7499827113.
+The canonical module now has 36 public exports in 3728 lines
+(207291 characters). Its new complete consumer adds 120 lines, including
+65 proof lines, with no new import, private declaration, option or
+placeholder. Removing that insertion restores all previous 35 exports
+and their complete source.
+
+The actual slot embedding gives the exact original per-cut filter
+cardinality at most one. The original placedNormalMean_grid_support,
+applied to the same H and the actual fields' original support and germs,
+also gives their smaller support in the original physical masks. For
+every omitted cell, a nonzero mask value would witness a nonempty body
+and contradict covered. Reindexing therefore preserves the complete
+original partition sum exactly. The previous general tensor identity
+then loses its coverage defect and retains the same actual finite strain,
+both observer chart-derivative slots and all within-derivative orders.
+
+All three original agents and the root reviewed the same body and the
+fixed Mathlib sum_map, sum_subset, mem_map and card_le_one APIs. This
+remains source review. All 36 exports are UNVERIFIED in the same one
+pending MTJ node; the 22 prior accepted canonical nodes are unchanged.
+The original price consumer's components field has no positivity axiom.
+Its early allowance must already be at least one to use the new bound;
+a zero allowance requires genuinely empty fibers. No book or h is changed.
+
+### Reuse update: original D70 windows and complete C columns
+
+Read at D70 e06bfc4c and the existing MTJ35 source e982b04c. The D70
+moving_signed_floor_atlas_both already supplies one positive radius and
+floor for both signs on nearby original rotation parameters and the
+original unit-stress shell, using the fixed original immersion, spray
+and election. It retains real programs and compact cores. The signs
+share numerical bounds, not necessarily arrays or centers. Its first
+floor is the genuine signed originalSquare reading. Its cubic Table
+Gram is distinct from the two-vector nativePhysicalPair Gram needed by
+the original C Gaussian field.
+
+No new scalar bridge is needed. Existing originalSquare_apply,
+supportedRankCovectorSquare_eq_contraction, contraction naturality and
+mixedStressCovector_apply identify the same whole tensor reading when
+the true tensor pushforward and covector pullback are supplied. For an
+already matched original NativeMarkedCell, sampledStress is that same
+signed reading. The original smooth sampled cover, MTJ22 and MTJ19
+then retain the same angle cell, actual pair Gram, nonzero measure,
+positive mass and integrability. Negative stress reverses the signed
+reading; negating the covector does not reverse a quadratic square.
+
+C70 unitColumn_same and affineColumnMean_original retain the whole
+StrongDual column with original J, scalar/density, Gaussian mass,
+groundEnergy/2, xi tensor and compactMaterialHaar/withDensity law.
+Projected kernel coordinates or masked cubic columns do not replace
+those identities. These are existing C/D interfaces, not new TB09
+nodes, imports or a takeover of the C source-family/positive-Taylor
+work. Their source presence is not recorded here as a native pass.
+
+The actual phase update leaves reference/G, slope and demand unchanged.
+The initial state has position zero, so its position smoothing is zero
+and G is the normalized original reference. Reached states retain their
+actual nonzero smoothed position. Original prepaid comparison jets,
+the existing shape-floor/polar transport, and
+exists_terminal_material_sourceRowGeometry already provide that
+same-field row/frame/strength geometry under their real entrance and
+low-neighborhood conditions; these parts should be reused.
+
+The remaining bridge must match each required actual material cell,
+its full columns and original angle law across the reached comparison,
+or control those actual integrated/read columns in a fixed kernel
+model using the existing finite_positive_span_stable interface.
+An early Euclidean unit-read margin also needs the true coordinate
+norm comparison and integral mass/energy bounds, or continuity on the
+same early compact cores. D70 varies the original rotation; it does
+not itself quantify over arbitrary reached PhysicalIterationState.
+This is the exact reuse boundary, not a fatal mathematical
+counterexample or a proof that all reached states must form a compact
+set. Theorem1 and the whole repository build remain OPEN.

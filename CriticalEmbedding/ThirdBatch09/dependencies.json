@@ -2902,7 +2902,8 @@
         "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
         "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
-        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets"
+        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+        "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2915,7 +2916,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "thirty-five canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-six canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2940,8 +2941,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 200613,
-        "lines": 3608,
+        "chars": 207291,
+        "lines": 3728,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -4972,7 +4973,7 @@
         ]
       },
       "active_physical_grid_extension": {
-        "status": "Complete public head and five-step dependency graph frozen before proof. Canonical source still has 35 unverified exports.",
+        "status": "The frozen complete consumer is implemented in the canonical module. Original one-per-cut bound, actual field support and all-order target identity; source review completed, native gate pending.",
         "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
         "public_header": "/-- Enumerating every nonempty physical cut once keeps the original grid prices,\nactual supports and all-order target identity without requiring material on empty cuts. -/\ntheorem broad_material_target_sub_placed_strain_eqOn_active_grid\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (box : Finset (Fin n → ℤ))\n    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →\n      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)\n    (slot : Fin cnt ↪ ↥((Finset.univ : Finset ι) ×ˢ box))\n    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),\n      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →\n        ∃ a : Fin cnt, slot a = c)\n    (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)\n    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1\n      (slot a).val.2 ⊆ (D a).domain)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b\n      (slot a).val.1 (slot a).val.2\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1\n      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))\n      (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    (∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),\n      (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c)).card ≤ 1) ∧\n    (∀ a, tsupport (means a).field ⊆ tsupport (mask a)) ∧\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y\n    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y\n    EqOn lhs rhs O ∧ ∀ k : ℕ,\n      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O",
         "new_private_headers": [],
@@ -5027,12 +5028,49 @@
         "actual_consumer": "Original source29 takes slot.toFun. The exact one-per-cut bound is useful when its already purchased components allowance is at least one; it does not prove an allowance of zero. Same-field support also feeds the original occupied-source prices.",
         "selection_example": "Enumerate the subtype of original cuts with nonempty actual physicalGridSourceBody, then compose its finite enumeration with subtype inclusion. Coverage is of every such body, not merely cells with selected nonzero Fourier words.",
         "remaining": "This theorem does not construct the actual material model on each nonempty body, supply full body inclusion from center-only data, or choose an early Lebesgue radius. Any material mesh restriction must be purchased before h. The positive Taylor, genuine angular/spatial error jets and fine target stay with their owners.",
-        "native_status": "Not run; 35 current MTJ exports remain unverified after the earlier upstream failure. Existing 22 canonical acceptances are unchanged.",
+        "native_status": "All 36 MTJ exports remain unverified. The only native attempt stopped upstream before MTJ or queries; no unchanged-failure rerun.",
         "roles": {
           "proof": "Original partition reindexing and complete tensor/jet identity after freeze",
           "reuse_bridge": "Original support and source-price API with same actual fields",
           "audit": "Exact one-per-cut price bound, nonempty/zero-dimensional cases and independent integration check"
+        },
+        "interface_freeze_commit": "0db957cbe20259858eaf5e99198c2e56519be630",
+        "claim_comment": 7499827113,
+        "implementation": {
+          "body_lines": 65,
+          "net_lines": 120,
+          "new_public_exports": 1,
+          "new_private_declarations": 0,
+          "new_imports": [],
+          "options_added": [],
+          "placeholders": [],
+          "old_source": "Deleting the exact insertion restores the entire previous 35-export canonical source.",
+          "cardinality": "Finset.card_le_one plus the same slot.injective and exact filter equalities; no count positivity or later price selection.",
+          "support": "placedNormalMean_grid_support with the original H difference, smoothness, cutoff and supported proof, original means/support/germs; compose its first two genuine inclusions.",
+          "partition": "At each physical point, any omitted nonzero original mask produces a witness in the original chart image of tsupport, contradicting covered. Finset.sum_map and sum_subset retain the original complete partition sum.",
+          "tensor": "Original full-body inclusion identifies the effective mask from export31 with the original mask. The exact sum1 removes its missing-coverage term; both original chart-derivative slots and the same finiteNormalMean are preserved.",
+          "all_orders": "The exact chart-tensor EqOn passes to each iteratedFDerivWithin by the original Mathlib equality theorem, with no extra regularity assumption.",
+          "price_boundary": "Source29 preserves priceBase.components. The bound at most one pays that original input only if the early allowance is at least one, or through a sharper actual count proof. Zero allowance is not silently increased.",
+          "review": "Root and all three original agents reviewed the same 65-line body, exact frozen head, original support call and fixed Mathlib sum/map/card APIs. No native PASS inferred."
         }
+      },
+      "d70_original_column_reuse_inventory": {
+        "status": "Read-only reuse and exact boundary inventory; no new definition, node or claim, and no D/C native acceptance inferred.",
+        "source_pins": {
+          "D70": "e06bfc4c9c0ee6db354d24d650c365b63b2cd2c3",
+          "MTJ35": "e982b04cf22964c596c99f8d12df9b199e2c0343",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+        },
+        "D70_actual": "NativeMovingSignedFloors.OriginalRegularSignedGroupRotation.moving_signed_floor_atlas_both gives one positive radius and lower bound for both signs on nearby original raw rotation parameters and the original unit-stress shell, for one fixed original installed immersion/spray/election. Its actual finite patches retain their own physical programs, compact cores, coordinates and right inverses. The signs share r and kappa, not necessarily arrays or centers.",
+        "D70_floor": "The first floor is sign*originalSquare of the same transported original covector against the same original stress. The remaining floors concern left synthesis, weak synthesis and the cubic Table-column Gram. That last Gram is not the two-vector nativePhysicalPair Gram of a C Gaussian field.",
+        "existing_square_bridge": "originalSquare_apply, supportedRankCovectorSquare_eq_contraction, contractionKernelQuotientMap_naturality_apply and mixedStressCovector_apply already identify the entire square read under the same physical chart tangent map. Use the same tensor pushforward and covector pullback; negating a covector does not reverse its square, whereas replacing tau by -tau does.",
+        "existing_C_cell_bridge": "For an actually matched NativeMarkedCell, sampledStress is sign*mixedStressCovector D.stress xi xi tau. The original smooth signed sampling cover and MTJ22 keep that same cell and angle. MTJ19 then consumes the original actual nativePhysicalPair Gram, nonzero measure, positive mass and integrability. No new scalar wrapper is needed.",
+        "full_column_identity": "NativeMeanColumnMaterial.unitColumn_same and affineColumnMean_original keep the full StrongDual column, including J, actual scalar/density, Gaussian mass, groundEnergy/2, the same xi tensor and original compactMaterialHaar/withDensity law. A projected kernel coordinate or masked cubic column cannot replace this identity.",
+        "actual_state": "physicalMixedSite.reference is installedPosition Fstar Q.1 (s*mu); its normalized G is s^-1 times this reference. withMaterialPhases preserves reference/G/slope/demand by construction. Initial position is zero and chart smoothing is linear in that position, so Q.1=0 there; a reached state has actual nonzero smoothed position and is not covered by the phase-only equality.",
+        "existing_reached_geometry": "UniformPhysicalComparisonLowJets.at_state supplies the real comparison after original entry cap/low/buffer conditions. SF1/PhysicalStressComparison and terminal source-row geometry already supply true polar transport, row floor and the same-field row/frame/strength budgets. nativeReferenceMap_installed_step gives the exact native map addition. These should be reused rather than rebuilt.",
+        "remaining_same_cell": "Match each required reached state's actual D.row, D.frame, stress reader, xi/right/left and original angle law to one of the original D70 physical programs on the same chart, or use the existing true comparison geometry to control the entire real columns in one fixed kernel model. The D70 parameter by itself only varies the original rotation, not arbitrary reached p.",
+        "remaining_uniform_margin": "To buy the Euclidean unit-read margin gamma before h, identify the actual unit-kernel coordinates and obtain uniform original integral mass/energy, or continuity of the full integrated/read columns on the same early compact cores. Alternatively supply the actual full-column/read perturbation bound for the already existing finite_positive_span_stable consumer. No assumption of compactness of all reached states is necessary merely to phrase that sufficient bound.",
+        "ownership": "C71 already owns actual source families/laws and positive Taylor; TB07 records an actual initial same-app pivot/frame/strength-to-local-model caller as scratch and explicitly leaves integral two-sign and reached comparison open. This window adds no overlapping producer, no new import of C consumer modules and no edits of C/B/D paths."
       }
     }
   ],
@@ -5200,7 +5238,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "thirty-five canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-six canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
