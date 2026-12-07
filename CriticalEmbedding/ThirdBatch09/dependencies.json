@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. One pending MTJ1 node implements 30 public exports. Original broad source prices now give the actual finite mean's movement bound and a conditional paidPosition with an explicit early meanMovement0 reserve. The existing original placement and mean-data constructors are reused; actual early material-family coverage and the two real same-field comparison error jets remain open. The sole earlier six-export native run failed upstream before MTJ or its queries, so every expanded MTJ export remains unverified. Seven unused checks stay archived. B repair and fine-target scope requests remain unanswered. PrescribedMetricTarget and whole build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. One pending MTJ1 node implements 32 public exports. The broad original source gives actual movement and conditional early-book paidPosition. The same original placed fields now have the full observer ChartForm strain identity, including coverage defect; an exact original full-grid/domain-coverage consumer removes that defect and transports the whole equality to all within-derivative orders. Real early material-template coverage, concrete domain coverage, the observer reading constructor handoff and the same-field finite/continuous primary comparison prices remain open. The only MTJ native run failed upstream before its six-export source or queries, so all expanded exports remain unverified. Seven unused checks stay archived. B repair, fine target and two-file C observer-reading requests remain unanswered. PrescribedMetricTarget and whole build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2897,7 +2897,9 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
-        "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound"
+        "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+        "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+        "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2910,7 +2912,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "thirty canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2924,18 +2926,19 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The failing upstream declarations must be repaired by their owners; then actually compile the complete MTJ1 source and execute all thirty implemented public exports' named queries. Preserve the original failed native receipt.",
+        "The failing upstream declarations must be repaired by their owners; then actually compile the complete MTJ1 source and execute all thirty-two implemented public exports' named queries. Preserve the original failed native receipt.",
         "The actual same-pair physical zero-order and finite-order target producers plus the complete uniform degree-zero scalar/unit consumer are implemented, but remain natively unverified.",
         "The original physical comparison class must cover all later actual summands with its early finite exact template book and supply the uniform full-column/read/mask/guard bounds, positive margins and true smooth same-bslow weighted raw tables. The implemented heterogeneous consumer does not construct that physical book or make arbitrary iteration states compact.",
         "Retain the original source-law/material coefficients, actual frame/cut/row conditioning and exact target partition. Existing NormalMeanChart.exists_placed can supply actual global means with their original support/germ; an already selected physical primary and its remaining comparison errors must keep those same fields and nodes.",
         "The broad movement bound now follows from the original source. Reserve C=(grade+3)*broad coefficient in meanMovement0 before the final book/early totals and actual amplitude. The two true formal-to-continuum and continuum-to-normal comparison jets at h^(9/8) remain to be supplied by the original C/B construction; a cell multiplicity bound does not imply the target partition identity.",
         "The actual second/fine target and higher Taylor grades remain distinct original-owner work.",
-        "PrescribedMetricTarget and the whole repository build remain OPEN."
+        "PrescribedMetricTarget and the whole repository build remain OPEN.",
+        "The exact observer ChartForm identity and the concrete complete-grid target/all-order identity are now implemented. Their true full-Cuts enumeration and mask-body domain-coverage inputs remain obligations of the actual material producer. The C-owned transported NormalMeanReading constructor proposal (7498374824) remains unauthorized; the old observer certificate and the real finite/continuous primary error prices are not declared supplied."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 164554,
-        "lines": 2961,
+        "chars": 177992,
+        "lines": 3192,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -3100,36 +3103,42 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "33d1166c74b2eceed1047d18ecfeff30ade66f72",
-        "comparison": "9942310d82edf7bb1dcdfe0f84f46febb037864e",
+        "ref": "c01a4976b89b7e3cc7adeb574d7a7861e93eb89b",
+        "comparison": "33d1166c74b2eceed1047d18ecfeff30ade66f72 complete source baseline",
         "checks": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 19295
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 27930
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 16440
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 19345
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 11945
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
+            "baselinePresent": true,
             "unchanged": true,
             "length": 9171
           }
@@ -4475,7 +4484,7 @@
         }
       },
       "original_observer_strain_extension": {
-        "status": "Complete sole public head and dependency chain frozen before any proof body. Existing canonical Lean remains the 30-export source.",
+        "status": "Exact frozen public head implemented in the canonical module as part of the two-consumer original-grid batch; source-reviewed, not natively verified.",
         "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
         "public_header": "/-- The same placed broad means retain their full original tensor defect in every observer.\nThe uncovered target term is explicit; target coverage and quadrature errors remain separate. -/\ntheorem broad_material_target_sub_placed_strain_eqOn\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (own : Fin cnt → ι) (idx : Fin cnt → Fin n → ℤ) (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (own a) (idx a) (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (own a)).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit\n      (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (own a)).symm : E n → M)) (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (own a)).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (own a)) : M → E n) ∘ x\n    let m := fun (a : Fin cnt) (y : E n) ↦\n      if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)\n      (fun y ↦ (1 - ∑ a, m a y) • chartTensorField (L.chart i) L.demand.val y +\n        ∑ a, m a y • lead a y) O",
         "new_imports": [],
@@ -4570,7 +4579,7 @@
           "proof": "Same actual source strain and whole finite-sum ChartForm proof.",
           "audit": "Independent same-target/two-slot/coverage-defect and zero-support review; no native acceptance inferred."
         },
-        "native_status": "Phase-one interface freeze only. All 30 existing MTJ exports remain natively unverified under the recorded original upstream failure.",
+        "native_status": "All 32 expanded MTJ public exports remain unverified. Existing upstream failure prevents the target and named queries; no new target build is claimed.",
         "C_observer_reading_proposal": {
           "status": "Concrete bounded proposal only; no edits to either C source and no permission inferred.",
           "files": [
@@ -4587,10 +4596,20 @@
           "request_comment": 7498374824
         },
         "interface_freeze_commit": "41b86d6be1ad0bee9a96d7a6ce334f5df92d690e",
-        "claim_comment": 7498374824
+        "claim_comment": 7498374824,
+        "implementation": {
+          "proof_text_lines": 106,
+          "same_source": "Use the same H, original material table, original scalar, L.demand, original support and position germ. The original kernelPart lies in the original D.row kernel and is annihilated by H.compatible.",
+          "active_identity": "Original NormalMeanChart.strain yields minus mask*difference. The original materialMeanDifference_coefficients and readGlobalMeanTensor_slot identify the same full degree-zero leading minus original target.",
+          "observer_transport": "Reuse quarticPacketComponent_chart_transition on the actual target and the same physical linearStrain. Both slots use the same actual observer-to-owner derivative. The original slope remains L.slope.",
+          "inactive_identity": "When source/domain eligibility fails, the supplied actual support and D.buffered/inside imply the global field is off its true support. The existing metric-path-off-support and actual derivative identities give zero strain.",
+          "whole_sum": "The original finite_normal_mean_strain is evaluated on the actual two inverse-chart tangent vectors. ContinuousLinearMap.ext twice and finite distributivity yield the whole ChartForm equality with the explicit coverage defect.",
+          "preserved": "No new reader, realizer, cutoff, chart, import, option, private theorem or finished target-partition premise. The C proposed constructor is not used.",
+          "review": "Original proof/reuse/audit agents and root compared the assembled body with the frozen head and actual primitive signatures. This is source review only."
+        }
       },
       "original_grid_target_partition_extension": {
-        "status": "Complete public head frozen before any body. This is the concrete original full-grid consumer of the preceding same-field tensor identity; both will be published as one batch.",
+        "status": "Exact frozen complete-grid public head implemented in the same canonical batch; source-reviewed, not natively verified.",
         "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
         "public_header": "/-- The original full grid puts one placed material mean at each physical cut.\nIts target minus the placed strain is the weighted sum of the transported leading forms. -/\ntheorem broad_material_target_sub_placed_strain_eqOn_grid\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (box : Finset (Fin n → ℤ))\n    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →\n      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)\n    (slot : Fin cnt ≃ ↥((Finset.univ : Finset ι) ×ˢ box)) (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)\n    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1\n      (slot a).val.2 ⊆ (D a).domain)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b\n      (slot a).val.1 (slot a).val.2\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1\n      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))\n      (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y\n    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y\n    EqOn lhs rhs O ∧ ∀ k : ℕ,\n      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O",
         "new_imports": [],
@@ -4650,7 +4669,18 @@
           "proof": "Consume the preceding exact ChartForm identity and deliver the whole-field all-order EqOn.",
           "audit": "Independent actual grid coordinates, true extra domain condition, index sum and no extra smoothness/fee review."
         },
-        "native_status": "Interface freeze only. Canonical Lean still has 30 unverified exports, with the original six-export run blocked before the module."
+        "native_status": "All 32 expanded MTJ public exports remain unverified. Existing upstream failure prevents the target and named queries; no new target build is claimed.",
+        "interface_freeze_commit": "f052f035b4974b9682d8898ac5076ba7e38c1caa",
+        "claim_comment": 7498571513,
+        "implementation": {
+          "proof_text_lines": 38,
+          "effective_mask": "For a nonzero mask, subset_tsupport plus physicalGridMask_window gives the actual owner source; the original physicalGridSourceBody and explicit body inclusion give D.domain. Zero masks require no source data. Thus the preceding effective mask equals the original actual mask everywhere.",
+          "original_partition": "Use physicalGridPartition_spec's literal component equality, slot.sum_comp onto the entire original Cuts, and the original partition's sum_eq_one converted with finsum_fintype. No redefinition or assumed sum identity.",
+          "same_field": "Call the preceding original observer theorem with the same D/A/P/H, means, support and germ. Substitute the true mask equality and sum one to remove only the target coverage defect.",
+          "all_orders": "Apply the existing EqOn.iteratedFDerivWithin to the same whole tensor equality and same observer window at every k. No extra smoothness/price assumption is inferred for conditional individual masks.",
+          "input_boundary": "The actual producer still must provide the full-grid equivalence and real body-to-material-domain inclusion. Export29's arbitrary slots/multiplicity bound does not imply either.",
+          "review": "Root and original independent auditor checked both native chart levels, actual partition component equation and reindexing direction, source-body definition, zero-mask case, original-field identity and all-order theorem use. No native test was run."
+        }
       }
     }
   ],
@@ -4818,7 +4848,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "thirty canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

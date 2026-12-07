@@ -3760,3 +3760,55 @@ will be published together. The C-owned transported-reading proposal
 was requested in that same comment and remains unauthorized.
 No C/B source has been changed. Canonical MTJ still has 30 unverified
 exports; original 22 accepted nodes remain frozen and Theorem1 is OPEN.
+
+
+## Published original observer and complete-grid tensor consumers
+
+The two complete public heads above were frozen separately, before
+their respective proof bodies, in
+`41b86d6be1ad0bee9a96d7a6ce334f5df92d690e` / 7498374824
+and `f052f035b4974b9682d8898ac5076ba7e38c1caa` / 7498571513.
+Both are now appended together to canonical MaterialTargetJets:
+32 public exports, 3192 split lines, 177992 characters.
+The combined insertion is 231 lines, with no new private declaration,
+import or option. Removing it restores the entire preceding 30-export
+source exactly.
+
+The first body uses the original source's kernel compatibility and
+position germ to compute its actual divided strain. It invokes the
+existing full tensor chart-transition theorem on the original target
+and on that same physical strain, with the same derivative in both
+slots. If the true owner/domain test fails, original support and
+buffering put the original field off support, where its actual strain
+is zero. The original finite strain sum, evaluated on the two real
+inverse-chart tangent vectors, gives the whole ChartForm equality.
+The explicit target defect is retained; no coverage was smuggled in.
+
+The second body keeps the full-grid equivalence and real material
+domain coverage as explicit physical inputs. A nonzero actual mask
+lies in the owner source and its physicalGridSourceBody, so the
+effective mask is the original mask. The original partition's
+component identity, slot.sum_comp and sum_eq_one give total weight
+one. The preceding whole tensor equality then loses only its coverage
+defect. EqOn.iteratedFDerivWithin gives equality of the same whole
+functions at every within-derivative order on the same window.
+No numerical error price or regularity of isolated conditional
+mask terms is asserted.
+
+All original geometric data and placed fields remain the same.
+To use the complete-grid result in the actual constructor, the
+producer must still choose that exact complete enumeration and
+prove each true cut body lies in its material domain. The
+finite Hermitian primary and its original physical integral still
+require their real sampling/Taylor comparison estimates. The
+proposed C transported-reading constructor remains pending at
+7498374824; neither C file was modified or used here.
+
+At main `c01a4976b89b7e3cc7adeb574d7a7861e93eb89b`, all three owned canonical
+files were read in full and unchanged before publication. All six
+previous blocking A/B source files were also read in full and remain
+identical to the 33d1166c baseline. No duplicate native request was
+submitted. The original sole MTJ build failure and absence of any
+MTJ named-axiom result remain authoritative: all 32 exports are
+unverified, one pending node, with 22 earlier accepted nodes
+unchanged. No final theorem or whole-repository build is closed.
