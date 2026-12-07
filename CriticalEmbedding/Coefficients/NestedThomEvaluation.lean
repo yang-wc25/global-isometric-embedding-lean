@@ -249,6 +249,83 @@ private theorem advance_lower_succ {d : ℕ} {sign : ℤ} (A : Stage τ G nodes 
       graded τ G nodes (coboundary τ G nodes (A.term (k+1))) := by
   exact graded_cast τ G nodes ((Nat.succ_add d k).symm) _
 
+def signedAttach (v : Flag I r) (k : ℕ) :
+    ChainGroup (sideDeck τ nodes v) k →ₗ[ℤ] Signed τ nodes r k :=
+  SignedCoinvariant.descend (push (sideDeck τ nodes v) k) (NestedCarrierResolution.flip τ nodes r k)
+    (attach τ nodes v k) (fun z => (attach_flip τ nodes v z).symm)
+
+theorem signedAttach_project (v : Flag I r) (k : ℕ) (z : SingularChain (SheetAt τ nodes v) k) :
+    signedAttach τ nodes v k (projection (sideDeck τ nodes v) k z)=
+      project τ nodes r k (attach τ nodes v k z) := rfl
+
+theorem signedAttach_boundary (v : Flag I r) (k : ℕ) (q : ChainGroup (sideDeck τ nodes v) (k+1)) :
+    verticalD τ nodes r k (signedAttach τ nodes v (k+1) q)=
+      signedAttach τ nodes v k (SignedSingular.boundary (sideDeck τ nodes v) k q) := by
+  obtain ⟨z,rfl⟩ := projection_surjective _ _ q
+  exact congrArg (project τ nodes r k) (attach_vertical τ nodes v z)
+
+def vertexFlag (i : I) : Flag I 0 where
+  toFun _ := i
+  monotone' _ _ _ := le_rfl
+
+def putVertex (k : ℕ) : Signed τ nodes 0 k →ₗ[ℤ] diagonal τ nodes k :=
+  (((LinearMap.single ℤ (fun r => (l : ℕ) → Signed τ nodes r l) 0).comp
+    (LinearMap.single ℤ (fun l => Signed τ nodes 0 l) k))).codRestrict (diagonal τ nodes k) (by
+      intro q r l off
+      change Pi.single 0 (Pi.single k q) r l=0
+      by_cases hr : r=0
+      · subst r
+        rw [Pi.single_eq_same]
+        have hl : l≠k := by omega
+        exact Pi.single_eq_of_ne hl q
+      · simp only [Pi.single_eq_of_ne hr,Pi.zero_apply])
+
+theorem putVertex_at (k : ℕ) (q : Signed τ nodes 0 k) : (putVertex τ nodes k q).val 0 k=q := by
+  change Pi.single 0 (Pi.single k q) 0 k=q
+  rw [Pi.single_eq_same,Pi.single_eq_same]
+
+theorem putVertex_off (k r l : ℕ) (q : Signed τ nodes 0 k) (off : (r,l)≠(0,k)) :
+    (putVertex τ nodes k q).val r l=0 := by
+  change Pi.single 0 (Pi.single k q) r l=0
+  by_cases hr : r=0
+  · subst r
+    rw [Pi.single_eq_same]
+    have hl : l≠k := fun eq => off (Prod.ext rfl eq)
+    exact Pi.single_eq_of_ne hl q
+  · simp only [Pi.single_eq_of_ne hr,Pi.zero_apply]
+
+theorem putVertex_boundary (k : ℕ) (q : Signed τ nodes 0 (k+1)) :
+    totalD τ nodes k (putVertex τ nodes (k+1) q)=
+      putVertex τ nodes k (verticalD τ nodes 0 k q) := by
+  apply Subtype.ext
+  funext r l
+  change horizontalD τ nodes r l ((putVertex τ nodes (k+1) q).val (r+1) l)+
+    ((-1:ℤ)^r) • verticalD τ nodes r l ((putVertex τ nodes (k+1) q).val r (l+1))= _
+  rw [putVertex_off τ nodes (k+1) (r+1) l q (by intro h; have := congrArg Prod.fst h; omega),map_zero,zero_add]
+  by_cases hr : r=0
+  · subst r
+    by_cases hl : l=k
+    · subst l
+      rw [putVertex_at,putVertex_at,pow_zero,one_smul]
+    · have bad : (0,l+1)≠(0,k+1) := by intro h; have := congrArg Prod.snd h; omega
+      rw [putVertex_off τ nodes (k+1) 0 (l+1) q bad,map_zero,smul_zero]
+      exact (putVertex_off τ nodes k 0 l _ (by intro h; exact hl (congrArg Prod.snd h))).symm
+  · rw [putVertex_off τ nodes (k+1) r (l+1) q (by intro h; exact hr (congrArg Prod.fst h)),map_zero,smul_zero]
+    exact (putVertex_off τ nodes k r l _ (by intro h; exact hr (congrArg Prod.fst h))).symm
+
+/-- A single original sheet chart enters the total resolution at its
+own constant flag, using the actual signed simplex inclusion. -/
+def vertexInclude (i : I) : source τ (nodes i) ⟶ total τ nodes :=
+  ChainComplex.ofHom (fun k => ModuleCat.ofHom
+    ((putVertex τ nodes k).comp (signedAttach τ nodes (vertexFlag i) k))) (fun k => by
+      rw [SignedChainComplex.complex_d,total_d]
+      apply ModuleCat.hom_ext
+      apply LinearMap.ext
+      intro q
+      change totalD τ nodes k (putVertex τ nodes (k+1) (signedAttach τ nodes (vertexFlag i) (k+1) q))= _
+      rw [putVertex_boundary,signedAttach_boundary]
+      rfl)
+
 section Chosen
 
 variable {c : ℕ} (square : ∀ x,τ (τ x)=x) (free : ∀ x,τ x≠x)
@@ -416,11 +493,67 @@ def homology (n : ℕ) : (total τ nodes).homology n ⟶ (LocalRelativeHomology.
   homologyMap (chainMap τ G nodes square free entry edge off) n ≫
     (NormalCycleTruncation.homologyIso P c n).hom
 
+theorem totalGraded_vertex (i : I) (n : ℕ)
+    (q : ChainGroup (deck τ (nodes i).val.1 (nodes i).property) n) :
+    E n (putVertex τ nodes n (signedAttach τ nodes (vertexFlag i) n q))=
+      put P (c+n) ((relativeMap (regionInto τ G (nodes i))).f (c+n) ((entry i).value n q)) := by
+  let q₀ := signedAttach τ nodes (vertexFlag i) n q
+  have sum : E n (putVertex τ nodes n q₀)=ev 0 n q₀ := by
+    change (∑ p∈Finset.Nat.antidiagonal n,ev p.1 p.2 ((putVertex τ nodes n q₀).val p.1 p.2))= _
+    rw [Finset.sum_eq_single (0,n)]
+    · rw [putVertex_at]
+    · intro p _ ne
+      rw [putVertex_off τ nodes n p.1 p.2 q₀ ne,map_zero]
+    · intro absent
+      exact False.elim (absent (Finset.Nat.mem_antidiagonal.mpr (zero_add n)))
+  rw [sum]
+  obtain ⟨z,rfl⟩ := projection_surjective (deck τ (nodes i).val.1 (nodes i).property) n q
+  change put P (c+n) (evaluate τ G nodes ((F 0).term n)
+    (project τ nodes 0 n (attach τ nodes (vertexFlag i) n z)))= _
+  rw [evaluate_on_flag]
+  rfl
+
+theorem component_vertex (i : I) (n : ℕ)
+    (q : ChainGroup (deck τ (nodes i).val.1 (nodes i).property) n) :
+    cmp n (putVertex τ nodes n (signedAttach τ nodes (vertexFlag i) n q))=
+      (relativeMap (regionInto τ G (nodes i))).f (c+n) ((entry i).value n q) := by
+  have eq := congrArg (fun u : Graded P => u (c+n))
+    (totalGraded_vertex τ G nodes square free entry edge off i n q)
+  simpa only [put,LinearMap.single_apply,Pi.single_eq_same] using eq
+
+/-- Restricting the total evaluation to a single actual carrier gives
+the originally chosen product operator followed by that carrier's
+actual inclusion of pairs. -/
+theorem chainMap_vertex (i : I) :
+    vertexInclude τ nodes i ≫ chainMap τ G nodes square free entry edge off=
+      NormalCycleTruncation.chainMap (entry i) ≫ NormalCycleTruncation.pairMap (regionInto τ G (nodes i)) := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  change ∀ q : ChainGroup (deck τ (nodes i).val.1 (nodes i).property) n,_
+  intro q
+  apply NormalCycleTruncation.inclusion_injective P c n
+  change NormalCycleTruncation.inclusion P c n
+    (value τ G nodes square free entry edge off n (putVertex τ nodes n (signedAttach τ nodes (vertexFlag i) n q)))=
+    NormalCycleTruncation.inclusion P c n
+      (NormalCycleTruncation.pairComponent (regionInto τ G (nodes i)) n (NormalCycleTruncation.value (entry i) n q))
+  rw [value_read,NormalCycleTruncation.pairComponent_read,NormalCycleTruncation.value_read]
+  exact component_vertex τ G nodes square free entry edge off i n q
+
+theorem homology_vertex (i : I) (n : ℕ) :
+    homologyMap (vertexInclude τ nodes i) n ≫ homology τ G nodes square free entry edge off n=
+      induced (OriginalNormalProductComparison.move (regionInto τ G (nodes i)) (entry i)) n := by
+  rw [homology,← Category.assoc,← homologyMap_comp,chainMap_vertex,
+    ← NormalCycleTruncation.move_chainMap,NormalCycleTruncation.chainMap_homology]
+
 end Chosen
 
 #print axioms evaluate_faces
 #print axioms term_boundary
 #print axioms chainMap
 #print axioms homology
+#print axioms chainMap_vertex
+#print axioms homology_vertex
 
 end CriticalEmbedding.Coefficients.NestedThomEvaluation

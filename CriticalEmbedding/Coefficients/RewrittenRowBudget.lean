@@ -166,12 +166,14 @@ private theorem ambient_graph_rows {W : Type*} [Fintype W]
   let whole (i : Fin v) := (S (e i)).map e.symm.toEmbedding
   have degree (i : Fin v) : (whole i).card≤Δ+1 := by
     rw [show (whole i).card=(S (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (Nat.le_succ _)
   have closed (j : OldLine n) : e.symm (.inl (.inl j))∈whole (e.symm (.inl (.inl j))) := by
     apply Finset.mem_map.mpr
     refine ⟨.inl (.inl j),?_,rfl⟩
     rw [e.apply_symm_apply]
-    exact Finset.mem_image.mpr ⟨.inl j,Finset.mem_insert_self _ _,rfl⟩
+    simp only [S,fullStar,Finset.mem_image]
+    refine ⟨.inl j,?_,rfl⟩
+    simp [oldStar]
   have support (w : Fin s → ℝ) (i j : Fin v) (hj : j∉whole i) : combination B w (e i) (e j)=0 :=
     baseline_supported layout enabled c hc name w (e i) (e j)
       (fun h => hj (Finset.mem_map.mpr ⟨e j,h,e.symm_apply_apply j⟩))
@@ -219,8 +221,9 @@ private theorem compensated_count (o : Option L)
     (hw : unrelatedCount (ordinarySlots name) w≤3*n) :
     (activeOrdinary full (ambientCoefficient (nameInclusion o (name.trans (fullEquiv o)) full) w)).card≤39*n := by
   have counts := padded_active_bound o (name.trans (fullEquiv o)) full w
-  rw [genuineActive_original,activeOrdinary_card] at counts
-  omega
+  rw [genuineActive_original] at counts
+  have original : (activeOrdinary name w).card≤3*n := (activeOrdinary_card name w).le.trans hw
+  exact counts.trans ((Nat.add_le_add original limit).trans (by omega))
 
 private theorem old_point_allowance (pos : 0<n) : Fintype.card (RetainedPlanePoint n)≤36*n := by
   have h := oldVertexCount_le pos
@@ -236,6 +239,24 @@ private theorem padded_submatrix_identity {V : Type*}
     (paddedSquare (vertexEmbedding o) (combination (fundedSquares layout en (keptScale c o) name) w)).submatrix e e =
       (combination (fundedSquares layout en c full) (ambientCoefficient (nameInclusion o name full) w)).submatrix e e :=
   congrArg (fun X => Matrix.submatrix X e e) (padded_funded_table layout en c o name full w)
+
+private theorem padded_registered_graph (Δ : ℕ) (diag : L → Fin v)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop)
+    (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (e : Fin v → FundingVertex L A (I₀ ⊕ Edge inc) Q T m) (hA : Fintype.card A≤36*n)
+    (graph : ∀ {s : ℕ} (full : Fin s ≃ FullName (Name inc (I₀ ⊕ Edge inc)) Q T),
+      graphWithLines n Δ diag (fun w => (combination (fundedSquares layout enabled c full) w).submatrix e e)
+        (fun w => (activeOrdinary full w).card≤39*n)) :
+    graphWithLines n Δ diag (fun w =>
+      (paddedSquare (vertexEmbedding o) (combination (fundedSquares layout enabled (keptScale c o)
+        (name.trans (fullEquiv o))) w)).submatrix e e) (fun w => unrelatedCount (ordinarySlots name) w≤3*n) := by
+  let J := FullName (Name inc (I₀ ⊕ Edge inc)) Q T
+  let s := Fintype.card J
+  let full : Fin s ≃ J := (Fintype.equivFin J).symm
+  let red := name.trans (fullEquiv (inc := inc) o)
+  let u (w : Fin q → ℝ) := ambientCoefficient (nameInclusion o red full) w
+  exact pull_graph_with_lines diag Δ _ _ _ _ u (padded_submatrix_identity layout enabled c o red full e)
+    (fun w hw => compensated_count o name full w hA hw) (graph full)
 
 /-- The graph used in the actual registered sparse-jet test. The
 short branch bounds the number of original unrelated positions.
@@ -259,23 +280,12 @@ theorem rewritten_row_graph_with_line_diagonals (hn : 9 ≤ n) (pos : 0 < n)
           (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ g.val (e.symm (.inl (.inl j)))) ∧
           ∀ i k, k ∉ g.val i → D w i k = 0 := by
   intro Δ layout f B D
-  let W := I₀ ⊕ Edge (oldIncidence pos)
-  let s := Fintype.card (FullPositions n pos W)
-  let full : Fin s ≃ FullPositions n pos W := (Fintype.equivFin _).symm
-  let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
-  let u (w : Fin q → ℝ) : Fin s → ℝ := ambientCoefficient (nameInclusion o reduced full) w
   let diag (j : OldLine n) : Fin v := e.symm (.inl (.inl j))
-  let N (w : Fin s → ℝ) : Matrix (Fin v) (Fin v) ℝ :=
-    (combination (fundedSquares layout enabled c full) w).submatrix e e
-  let p (w : Fin q → ℝ) := unrelatedCount (ordinarySlots name) w≤3*n
-  let t (w : Fin s → ℝ) := (activeOrdinary full w).card≤39*n
-  have same (w : Fin q → ℝ) : D w=N (u w) :=
-    padded_submatrix_identity layout enabled c o reduced full e w
-  have short (w : Fin q → ℝ) (hw : p w) : t (u w) :=
-    compensated_count o name full w (old_point_allowance pos) hw
-  have graph : graphWithLines n Δ diag N t :=
-    ambient_graph_rows hn pos e l r hl hr enabled c hc full
-  exact pull_graph_with_lines diag Δ D N p t u same short graph
+  apply padded_registered_graph (A := RetainedPlanePoint n) (L := OldLine n) (I₀ := I₀)
+    (Q := Quints n) (T := Triples n) (inc := oldIncidence pos) (m := colors n)
+    Δ diag layout enabled c name o e (old_point_allowance pos)
+  intro s full
+  exact ambient_graph_rows (s := s) hn pos e l r hl hr enabled c hc full
 
 /-- The original graph interface with the same absolute inventory. -/
 theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)

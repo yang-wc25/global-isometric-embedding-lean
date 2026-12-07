@@ -75,8 +75,8 @@ theorem product_base (τ : X ⟶ X) (p : X ⟶ B) (g : B ⟶ D) (χ : C(X,Sheet)
   rw [forget_base,lift_natural]
 
 def productBaseIso (e : B ≃ₜ D) : NormalTube Y B ≅ NormalTube Y D where
-  hom := tubeArrow Y (TopCat.ofHom e.toContinuousMap)
-  inv := tubeArrow Y (TopCat.ofHom e.symm.toContinuousMap)
+  hom := tubeArrow Y (TopCat.ofHom (⟨e,e.continuous⟩ : C(B,D)))
+  inv := tubeArrow Y (TopCat.ofHom (⟨e.symm,e.symm.continuous⟩ : C(D,B)))
   hom_inv_id := by
     apply MorphismProperty.Arrow.Hom.ext
     · apply TopCat.ext
@@ -189,7 +189,7 @@ theorem original_isIso (i : ι) (hs : 0<s) (hr : 0<r) (box : Box H s r)
     let f := stratumSection H U good hr box
     let A := T.pulled f f.continuous
     let e := fullChart (A := TBase) A i inside
-    let p := SignedNormalCharts.base A i ≫ TopCat.ofHom e.toContinuousMap
+    let p := SignedNormalCharts.base A i ≫ TopCat.ofHom (⟨e,e.continuous⟩ : C(SignedNormalCharts.Patch A i,TBase))
     let χ := SignedNormalCharts.sign A i
     let τ := SignedNormalCharts.deck A i
     IsIso (induced (original H U good τ p χ (fun x => congrArg e (SignedNormalCharts.over_chart A i x))
@@ -199,7 +199,7 @@ theorem original_isIso (i : ι) (hs : 0<s) (hr : 0<r) (box : Box H s r)
   let A := T.pulled f f.continuous
   let e := fullChart (A := TBase) A i inside
   let p := SignedNormalCharts.base A i
-  let g := TopCat.ofHom e.toContinuousMap
+  let g := TopCat.ofHom (⟨e,e.continuous⟩ : C(SignedNormalCharts.Patch A i,TBase))
   let τ := SignedNormalCharts.deck A i
   let χ := SignedNormalCharts.sign A i
   let S := SignedNormalCharts.product A Y i c pos b

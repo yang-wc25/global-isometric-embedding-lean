@@ -155,7 +155,7 @@ local notation "coordAt" => (fun t : Disc => (H t).coord)
 local notation "keptOpen" => (isClosed_energyExceptional D raw z m ρ sf θ d ds δ C code ε x s c b R metric
   hn inj η frames hR hf hs).isOpen_compl
 
-private theorem fullEnergyRoomGuard_near (t : Disc) : guardAt t∈𝓝 (origin t) := by
+theorem fullEnergyRoomGuard_near (t : Disc) : guardAt t∈𝓝 (origin t) := by
   have src : origin t∈(chartAtMark t).source := ⟨mem_univ _,mem_univ _⟩
   have cen : (chartAtMark t) (origin t)=t.val.val := Prod.ext (energyChart_center R hR (At t)) rfl
   have openMark : IsOpen ((μ) ⁻¹' markWindow t) := ((full).opens _).preimage (μ).continuous
@@ -168,7 +168,7 @@ private theorem fullEnergyRoomGuard_near (t : Disc) : guardAt t∈𝓝 (origin t
   intro hr loss
   exact small (hp.2.2 hr)
 
-private theorem fullEnergyRoom_sign (t : Disc) :
+theorem fullEnergyRoom_sign (t : Disc) :
     ∀ᶠ p in 𝓝 (origin t),∀ h : (chartAtMark t) p∈remaining,
       ((⟨(chartAtMark t) p,h⟩ : remaining)∈trueGood ↔ ((H t).coord.chart p).2≠0) := by
   filter_upwards [(H t).opens.mem_nhds (H t).contains] with p hp

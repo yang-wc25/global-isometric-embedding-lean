@@ -43,6 +43,14 @@ def originalIso (iU : Invariant τ U) (oU : IsOpen U) (oV : IsOpen V)
 
 variable {T : ChainComplex SignedSubspaceChains.IntMod ℕ} (left : subComplex τ U ⟶ T) (right : subComplex τ V ⟶ T)
 
+private theorem boundary_on_support (h : subComplex τ U ⟶ T) (k : ℕ) (z : inside τ U (k+1)) :
+    T.d (k+1) k (h.f (k+1) z)=h.f k (subD τ U k z) := by
+  let w : (subComplex τ U).X (k+1) := z
+  have next := RelativeCoverCone.map_boundary h (k+1) k w
+  have atD := congrArg (fun m : (subComplex τ U).X (k+1) ⟶ (subComplex τ U).X k => m w)
+    (subComplex_d τ U k)
+  exact next.trans (congrArg (fun y : (subComplex τ U).X k => h.f k y) atD)
+
 def fromDouble : doubleComplex τ U V ⟶ T :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom ((left.f k).hom.coprod (right.f k).hom)) (fun k => by
     rw [doubleComplex_d]
@@ -52,8 +60,8 @@ def fromDouble : doubleComplex τ U V ⟶ T :=
     rintro ⟨a,b⟩
     change T.d (k+1) k (left.f (k+1) a+right.f (k+1) b)=
       left.f k (subD τ U k a)+right.f k (subD τ V k b)
-    rw [map_add,RelativeCoverCone.map_boundary left,RelativeCoverCone.map_boundary right,
-      subComplex_d,subComplex_d] <;> rfl)
+    exact ((T.d (k+1) k).hom.map_add _ _).trans
+      (congrArg₂ (·+·) (boundary_on_support τ U left k a) (boundary_on_support τ V right k b)))
 
 def restrictLeft : subComplex τ (U∩V) ⟶ T := inclusionComplex τ inter_subset_left ≫ left
 
@@ -69,7 +77,10 @@ theorem overlap_fromDouble : overlapComplex τ U V ≫ fromDouble τ U V left ri
   intro q
   change left.f k (subIncl τ inter_subset_left k q)+right.f k (-subIncl τ inter_subset_right k q)=
     left.f k (subIncl τ inter_subset_left k q)-right.f k (subIncl τ inter_subset_right k q)
-  rw [map_neg,sub_eq_add_neg]
+  let z : (subComplex τ V).X k := subIncl τ (inter_subset_right : U∩V⊆V) k q
+  let y : T.X k := left.f k (subIncl τ (inter_subset_left : U∩V⊆U) k q)
+  exact (congrArg (fun b : T.X k => y+b) ((right.f k).hom.map_neg z)).trans
+    (sub_eq_add_neg y (right.f k z)).symm
 
 variable (H : _root_.Homotopy (restrictLeft τ U V left) (restrictRight τ U V right))
 

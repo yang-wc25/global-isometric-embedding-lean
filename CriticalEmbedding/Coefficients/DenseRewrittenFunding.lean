@@ -47,12 +47,11 @@ theorem paidFirst_continuous (a : Fin 2) (i : PaidName (Quints n) (Triples n)) (
     Continuous (fun z : MasterChoices n => paidFirst (layout z a) i k) := by
   rcases i with ⟨j,s⟩ | ⟨j,s⟩
   · rcases k with (⟨l,t⟩ | l) | ⟨g,t⟩
-    · change Continuous (fun _ : MasterChoices n => if j=l then (s.val : ℝ)^t.val else 0)
+    · simp only [paidFirst,Sum.elim_inl,quintSlot]
       exact continuous_const
-    · change Continuous (fun _ : MasterChoices n => (0 : ℝ))
+    · simp only [paidFirst,Sum.elim_inl,quintSlot]
       exact continuous_const
-    · change Continuous (fun _ : MasterChoices n => (s.val : ℝ)^3 *
-          inGroup ((primaryEquiv (count n)).symm j.1.1) g t)
+    · simp only [paidFirst,Sum.elim_inl,quintSlot,layout,namedLayout]
       exact continuous_const
   · rcases k with (⟨l,t⟩ | l) | ⟨g,t⟩
     · change Continuous (fun _ : MasterChoices n => (0 : ℝ))
@@ -129,7 +128,7 @@ theorem rewritten_family (pos : 0<n) (A : FiniteJetAtlas I M) (b : Module.Basis 
         ρ supply θ bank (.inl (.inr (.inl e)))) =
         (fun w x => line w x+(-sh w e)*pt w x+1*(ρ e.val.1*supply e) x) := by
       funext w x
-      simp [FlagStarRows.scalar,FlagStarRows.edgeScalar,fundedOldPotential,line,pt,Pi.smul_apply,smul_eq_mul,sub_eq_add_neg]
+      simp [FlagStarRows.scalar,FlagStarRows.edgeScalar,fundedOldPotential,line,pt,Pi.smul_apply,smul_eq_mul,sub_eq_add_neg] <;> rfl
     rw [eq]
     exact hh
   · exact hg _
@@ -142,7 +141,7 @@ theorem rewritten_family (pos : 0<n) (A : FiniteJetAtlas I M) (b : Module.Basis 
         (fun w x => linearMaterialPotential (paidFirst (layout (master w) a) j)
           (fun v => G (.inr (a,v)) w) x+1*(θ a*bank a j) x) := by
       funext w x
-      simp [FlagStarRows.scalar,rewrittenFundedScalar,fundedPaidPotential]
+      simp [FlagStarRows.scalar,rewrittenFundedScalar,fundedPaidPotential] <;> rfl
     rw [eq]
     exact hh
 

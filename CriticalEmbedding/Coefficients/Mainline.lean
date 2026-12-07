@@ -1,3 +1,19 @@
+import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
+import CriticalEmbedding.Coefficients.SplitRoomHomology
+import CriticalEmbedding.Coefficients.FullEnergyRoomHomology
+import CriticalEmbedding.Coefficients.RelativeCarrierResolution
+import CriticalEmbedding.Coefficients.RelativeCarrierSubdivision
+import CriticalEmbedding.Coefficients.RelativeCarrierMesh
+import CriticalEmbedding.Coefficients.RelativeCarrierContractions
+import CriticalEmbedding.Coefficients.CostalkFlagProducts
+import CriticalEmbedding.Coefficients.CostalkVertexOperators
+import CriticalEmbedding.Coefficients.NativeMatchedRoomIso
+import CriticalEmbedding.Coefficients.NativeMatchedCalibration
+import CriticalEmbedding.Coefficients.NativeLinkedRectangles
+import CriticalEmbedding.Coefficients.SignedNormalTotals
+import CriticalEmbedding.Coefficients.SignedNormalTotalHomotopy
+import CriticalEmbedding.Coefficients.NativeCubicAnalyticFrames
+import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
 import CriticalEmbedding.Incidence.Mainline
 import CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation
 import CriticalEmbedding.Coefficients.RealizedProductComparison
@@ -876,4 +892,15 @@ give the actual cross-domain vertex homotopy. Pointwise costalk readings
 calibrate every normal room without assuming that overlaps are connected.
 The original material direction ranks are transported to the same
 moving compression kernel before applying the four-direction recovery.
+The same original costalk readings now calibrate the vertex operators
+at every point, and the actual whole-room product identifies all local
+homology degrees. The two genuine full carrier families admit a linked
+refinement, while signed total comparisons retain their original maps.
+The target resolution uses the quotient by the original good subspace;
+its relative horizontal fillings require common lower rooms only away
+from that subspace. The target augmentation and triangular Thom total
+comparison remain under construction, so no global Thom isomorphism
+or unconditional endpoint is asserted here. Original regular cubic
+pencils produce their own normalized analytic sheets from actual Schur
+points; existence inside each required signed test plane remains open.
 -/

@@ -76,13 +76,13 @@ theorem initial_eq_materialRows (P : Matrix (Fin n) (Fin v) ℂ)
     (actual : ∀ c, P*F c*P.transpose = ∑ i, c i • C i) :
     C = materialRows P F := by
   funext i
-  have h := actual (Pi.single i 1)
+  have heq := actual (Pi.single i 1)
   have one : (∑ j, (Pi.single i 1 : Fin h → ℂ) j • C j) = C i := by
     simp [Pi.single_apply,ite_smul,Finset.sum_ite_eq,Finset.sum_ite_eq']
-  rw [one] at h
+  rw [one] at heq
   change C i = push P (F (Pi.single i 1))
   rw [push_apply]
-  exact h.symm
+  exact heq.symm
 
 /-- Integer windows supply a bound on the actual relation dimension.
 This is the interface for downstream measured-row structures, which
@@ -444,13 +444,11 @@ theorem held_one_two_of_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
     (erased : Finset (Fin q)) (hdrop : erased.card ≤ 35*(Nat.sqrt n+1)) (enabled : Fin 2 → Bool)
     (A : Fin k → Ambient n) (place : Fin q → Fin k) (scale : Fin q → ℂ)
     (hscale : ∀ j ∉ erased, scale j ≠ 0)
-    (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+    (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       ∀ g : SparseStarMenu n v (6000000000+2) (extendedDegree (oldDegree n)+1),
         ∀ a ≥ n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
           sampledGraphNullity g.val (T*P) ≤ 16*((extendedDegree (oldDegree n)+1)+1))
-    (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+    (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i);
       ∀ j ∉ erased, A (place j) = scale j •
         namedAmbient e P (fundedSquares layout (fun i => enabled i = true) shift name) j) :
