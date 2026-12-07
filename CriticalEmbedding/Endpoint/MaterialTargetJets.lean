@@ -2763,4 +2763,198 @@ theorem SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources
       D H small fit carry supports germs floors rowTotals frames stressCap many primitive⟩
 
 
+private theorem placedNormalMean_value_le_occupied
+    {n k J : ℕ} {M S κ ι : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M] [Fintype ι] [DecidableEq κ]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {v : {r : ℝ // 0 < r}} (L : MixedPhysicalSite κ ι n M) (owner : ι)
+    (D : NormalMeanChart S k L.G (L.chart owner) L.slope)
+    (cost : RealizedNormalMean.SourcePrices D J v) (U : QuarticMeanField n M)
+    (supp : tsupport U.field ⊆ (L.chart owner).symm '' D.support)
+    (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)
+    (germ : ∀ z ∈ D.domain,
+      U.field ∘ ((L.chart owner).symm : E n → M) =ᶠ[𝓝 z] D.position)
+    (x : M) :
+    ‖U.field x‖ ≤ normalMeanOccupiedPrice ((L.chart owner).symm '' D.support) x
+      ((normalMeanChartPrice L J : ℝ) * cost.positionPrice D) := by
+  classical
+  by_cases hit : x ∈ (L.chart owner).symm '' D.support
+  · simp only [normalMeanOccupiedPrice, if_pos hit]
+    obtain ⟨y, hy, hyx⟩ := hit
+    have yd : y ∈ D.domain := D.buffered hy
+    let Fc := L.G ∘ ((L.chart owner).symm : E n → M)
+    let cols := fun (i : Fin k) (z : E n) ↦ D.frame z (EuclideanSpace.single i 1)
+    let N := inImageNormalDisplacement L.slope Fc cols (RealizedNormalMean.signedForm D)
+    let ident := fun _ : E n ↦ ContinuousLinearMap.id ℝ (E k)
+    have tables := inImage_frame_velocity_selfGram_jetBudgets L.slope Fc D.frame ident
+      (RealizedNormalMean.signedForm D) D.openDomain J v cost.upper cost.lower cost.forcing
+      cost.frame 1 cost.row cost.positive cost.shape (RealizedNormalMean.signedForm_smooth D)
+      cost.classBound cost.rowJets cost.forcingJets cost.frameJets
+      (RealizedNormalMean.id_strength_budget (k := k) D.domain (J+1) v)
+    have position : JetBudget (J+1) v D.domain D.domain N (cost.positionPrice D) := tables.1
+    have atZero : ‖N y‖ ≤ cost.positionPrice D := by
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
+        (position.2.2 0 (Nat.zero_le _) y yd)
+    have same : U.field x = N y := by
+      calc
+        _ = U.field ((L.chart owner).symm y) := congrArg U.field hyx.symm
+        _ = D.position y := (germ y yd).eq_of_nhds
+        _ = N y := RealizedNormalMean.position_eq_inImage D y yd (ann y yd)
+          (UniformPolar.injective_of_lower (normalRowEntryMap L.slope Fc cols y)
+            cost.lower cost.positive (cost.classBound y yd).2)
+    let T := L.atlas.returnedVelocityTransition L.window L.closed L.inside J
+    have transOne : (1 : NNReal) ≤ T := by
+      change (1 : ℝ) ≤ L.atlas.integerPacketTransitionCost L.window L.closed L.inside J
+      exact (L.atlas.integerPacketTransitionCost_spec L.window L.closed L.inside J).1
+    have sumOne : (1 : NNReal) ≤
+        ∑ p ∈ Finset.range (J+1), (p.factorial : NNReal) * T^p := by
+      have h := Finset.single_le_sum (s := Finset.range (J+1))
+        (f := fun p : ℕ ↦ (p.factorial : NNReal) * T^p) (fun _ _ ↦ zero_le _)
+        (Finset.mem_range.mpr (Nat.zero_lt_succ J))
+      simpa only [Nat.factorial_zero, Nat.cast_one, pow_zero, one_mul] using h
+    have twoOne : (1 : NNReal) ≤ 2^J := by
+      simpa only [one_pow] using pow_le_pow_left₀ (zero_le (1 : NNReal))
+        (show (1 : NNReal) ≤ 2 by norm_num) J
+    have powOne : (1 : NNReal) ≤ T^(J+1) := by
+      simpa only [one_pow] using pow_le_pow_left₀ (zero_le (1 : NNReal)) transOne (J+1)
+    have chartOne : (1 : NNReal) ≤ normalMeanChartPrice L J := by
+      change 1 ≤ (2 : NNReal)^J *
+        (∑ p ∈ Finset.range (J+1), (p.factorial : NNReal) * T^p) * T^(J+1)
+      simpa only [one_mul] using
+        (mul_le_mul (mul_le_mul twoOne sumOne (zero_le _) (zero_le _)) powOne
+          (zero_le _) (zero_le _))
+    have chartOneReal : (1 : ℝ) ≤ (normalMeanChartPrice L J : ℝ) := by exact_mod_cast chartOne
+    rw [same]
+    exact atZero.trans ((one_mul (cost.positionPrice D)).symm.le.trans
+      (mul_le_mul_of_nonneg_right chartOneReal position.2.1))
+  · have off : x ∉ tsupport U.field := fun h ↦ hit (supp h)
+    have zero : U.field x = 0 := (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
+    simp only [zero, norm_zero, normalMeanOccupiedPrice, if_neg hit, le_rfl]
+
+/-- The original broad mean has one pointwise movement price on every observing chart.
+The same price pays the installed movement rate when the book reserves its coefficient. -/
+open scoped NNReal in
+theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound
+    {n q cnt : ℕ} {κ ι M S BIdx F : Type*}
+    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+      (∀ a z, z ∈ L.obs a →
+        meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘
+          ((L.chart a).symm : E n → M)) z grade L.δ ≤ value a z) ∧
+      (C ≤ raw.meanMovement 0 → ∀ a z, z ∈ L.obs a →
+        (Real.sqrt site.amplitude)^2 * value a z ≤ (raw.meanMovement 0 : ℝ) *
+          (site.amplitude ^ (1 - 1 / 40 : ℝ) * L.δ ^ (-3 / 2 : ℝ))) := by
+  classical
+  intro L win params grade C value width loss0
+  let v : ℝ := Real.sqrt (site.amplitude ^ blockExponent r)
+  let coef : ℝ := (raw.mean 0).coefficient
+  let perOrder : ℝ := coef * L.δ ^ (-3 / 2 : ℝ)
+  have hd : 0 < L.δ := Real.rpow_pos_of_pos site.positive _
+  have hd₁ : L.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+  have hfactor : 0 ≤ L.δ ^ (-3 / 2 : ℝ) := Real.rpow_nonneg hd.le _
+  have coef0 : 0 ≤ coef := (raw.mean 0).coefficient.property
+  have order0 : 0 ≤ perOrder := mul_nonneg coef0 hfactor
+  have wide : L.δ ≤ v := by
+    calc
+      L.δ = L.δ ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ Real.sqrt L.δ := by
+        rw [Real.sqrt_eq_rpow]
+        exact Real.rpow_le_rpow_of_exponent_ge hd hd₁ (by norm_num)
+      _ ≤ v := by
+        apply Real.sqrt_le_sqrt
+        apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        change blockExponent r ≤ site.exponent
+        rw [width]
+        linarith only [params.beta_pos]
+  have coeff_eq : (C : ℝ) = ((grade+3 : ℕ) : ℝ) * coef := by
+    simp only [C, coef, NNReal.coe_mul, NNReal.coe_natCast]
+  have value_eq (a : ι) (z : E n) :
+      value a z = ((grade+3 : ℕ) : ℝ) * perOrder := by
+    change (C : ℝ) * L.δ ^ (-3 / 2 : ℝ) = _
+    rw [coeff_eq]
+    exact mul_assoc _ _ _
+  have jets := materialGridMeanJets_of_normalSources (q := q) stress βbasis basis site phase wave
+    r m rates raw (0 : Fin 2).castSucc means source.owner source.rank source.chart width
+    source.body source.support source.kernel source.germ (fun _ _ ↦ source.source)
+    (fun l hl a z hz ↦ by
+      have eq : l = (0 : Fin 2) := Fin.ext (congrArg Fin.val hl)
+      subst l
+      exact source.price a z hz)
+  constructor
+  · intro a z hz
+    let x : M := (L.chart a).symm z
+    let f := (finiteNormalMean Finset.univ means).field ∘ ((L.chart a).symm : E n → M)
+    let toll (i : Fin cnt) := normalMeanOccupiedPrice
+      ((L.chart (source.owner i)).symm '' (source.chart i).support) x
+      ((normalMeanChartPrice L (grade+2) : ℝ) * (source.source i).positionPrice (source.chart i))
+    have total : ∑ i, toll i ≤ coef * L.δ ^ (-1 : ℝ) := by
+      have exp0 : (1 - 3 * (((0 : Fin 2).val+1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
+      have bound := source.price a z hz
+      rw [exp0] at bound
+      simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] using bound
+    have actual : ‖f z‖ ≤ perOrder := calc
+      ‖f z‖ = ‖∑ i : Fin cnt, (means i).field x‖ := by
+        simp only [f, x, Function.comp_apply, finiteNormalMean, Finset.sum_apply]
+      _ ≤ ∑ i : Fin cnt, ‖(means i).field x‖ := norm_sum_le _ _
+      _ ≤ ∑ i, toll i := Finset.sum_le_sum fun i _ ↦
+        CriticalEmbedding.Endpoint.placedNormalMean_value_le_occupied L (source.owner i)
+          (source.chart i) (source.source i) (means i) (source.support i)
+          (source.kernel i) (source.germ i) x
+      _ ≤ coef * L.δ ^ (-1 : ℝ) := total
+      _ ≤ perOrder := mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_exponent_ge hd hd₁ (by norm_num : (-3 / 2 : ℝ) ≤ -1)) coef0
+    obtain ⟨fee, feePaid, each⟩ := jets 0 rfl a z hz
+    have feeBound : (∑ i, fee i) ≤ perOrder := by
+      have exp1 : -3 * (((0 : Fin 2).val+1 : ℕ) : ℝ) / 2 = (-3 / 2 : ℝ) := by norm_num
+      have bound := feePaid.bound
+      rw [ForcingSeedRate.value, exp1] at bound
+      simpa only [loss0, NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] using bound
+    have observed (j : Fin (grade+3)) :
+        L.δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖ ≤ perOrder := by
+      have hj : j.val ≤ grade+2 := by have hj' := j.isLt; omega
+      rw [norm_iteratedFDeriv_fderiv]
+      exact (finiteNormalMean_observed_jet L means a z hz j.val L.δ v hd.le wide fee
+        (fun i ↦ each i j.val hj)).trans feeBound
+    have count1 : (1 : ℝ) ≤ ((grade+3 : ℕ) : ℝ) := by
+      exact_mod_cast (by omega : 1 ≤ grade+3)
+    change max ‖f z‖ (∑ j : Fin (grade+3),
+      L.δ^j.val * ‖iteratedFDeriv ℝ j.val (fderiv ℝ f) z‖) ≤ value a z
+    rw [value_eq]
+    apply max_le
+    · exact actual.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right count1 order0)
+    · calc
+        _ ≤ ∑ _j : Fin (grade+3), perOrder := Finset.sum_le_sum fun j _ ↦ observed j
+        _ = ((grade+3 : ℕ) : ℝ) * perOrder := by simp [nsmul_eq_mul]
+  · intro prepaid a z _
+    have cap : (C : ℝ) ≤ (raw.meanMovement 0 : ℝ) := by exact_mod_cast prepaid
+    have hbase : site.amplitude ≤ site.amplitude ^ (1 - 1 / 40 : ℝ) := by
+      calc
+        site.amplitude = site.amplitude ^ (1 : ℝ) := (Real.rpow_one _).symm
+        _ ≤ _ := Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by norm_num)
+    change (Real.sqrt site.amplitude)^2 * ((C : ℝ) * L.δ ^ (-3 / 2 : ℝ)) ≤ _
+    rw [Real.sq_sqrt site.positive.le]
+    calc
+      _ = (C : ℝ) * (site.amplitude * L.δ ^ (-3 / 2 : ℝ)) := by ring
+      _ ≤ _ := mul_le_mul cap (mul_le_mul_of_nonneg_right hbase hfactor)
+        (mul_nonneg site.positive.le hfactor) (raw.meanMovement 0).property
+
+
 end CriticalEmbedding.Endpoint

@@ -3447,3 +3447,94 @@ are retained throughout. No new import, source primitive, zero-value
 assumption, arbitrary target or position obtained by integrating a
 velocity bound is planned. All existing 29 MTJ exports remain
 unverified; no acceptance count or native result changes.
+
+
+## Broad original mean: actual movement implementation and remaining consumer
+
+The complete public and sole private heads above were frozen in
+main `99c441671a4cb0fd2e9333e15fea2087af7babc0` and registered as Issue 3
+comment 7497711678 before either proof body.
+They are now implemented in the canonical MaterialTargetJets module:
+30 public exports, 2961 split lines, 164554 characters.
+The appended block is 194 lines; removing it recovers the
+entire preceding 29-export source exactly. No import, compiler option,
+prior public header/body or other owner's source was changed.
+
+The original NB09 displacement table, first projection, pays the
+position itself at derivative order zero. The same original field is
+identified by its kernel condition, support and position germ.
+The real returned-chart tariff is at least one, including order zero,
+zero dimension and empty windows. Outside its support the actual
+global field is zero. Its original source velocity table pays every
+term in the true meanObservationPrice. Only the grade+3 derivative
+terms are counted; there is no second charge for physical cells,
+summands, chart count or early templates.
+
+The first conclusion gives value=C*delta^(-3/2), where
+C=(grade+3)*(raw.mean 0).coefficient. The second conclusion uses
+the explicit earlier C<=raw.meanMovement 0 and
+(sqrt h)^2=h<=h^(1-1/40). These are separate assertions.
+The original three agents and root reviewed the exact source types
+and same-field chain; that is not a native compilation result.
+
+### One original early book and the existing actual consumer
+
+After export29 supplies unit, the original prices determine
+R0=(prices 0).rate atlas win (grade+2), hence C=(grade+3)*R0.coefficient.
+Before choosing the actual h, raise only meanMovement0 to the maximum
+of its old value and C; pass this K once to export29. Its book is
+K.withGridNormalMeans atlas win r m prices. The source coefficient
+does not depend on meanMovement and this update only replaces mean.
+The parameter-loss calculation does not read meanMovement.
+The subsequent prepaidGridBase/stageRates/earlyMixedPrice/earlyMixedTotals
+must use the same final book. The named inverse/geometric caps do not
+read meanMovement. Thus this is an early reservation, not a late
+replacement of a purchased run's ledger.
+
+The same original source from export29 goes directly to export30.
+Its movement and paidPosition conclusions, with the original source
+supply, fit MaterialGridMeanData.of_spatialNormalSources.
+That constructor retains the original count and means and constructs
+the velocity jets internally. No second mean-price wrapper is needed.
+For the broad grade, choosing
+error(a,z,k)=book.meanError0*h^(9/8) makes its comparison payment an
+equality after (sqrt h)^2=h. The substantive analysis obligation is
+still the original remaining field, at this same h^(9/8) price.
+
+The original NormalMeanChart.exists_placed already supplies each
+actual global mean, its support and its original position germ.
+Apply it to the same withPrimaryDifference field and native chart;
+the source's own compact support and buffered open domain pay its
+hypotheses. Existing exists_placed_continuousPrimaryMean also retains
+the real strain identity. If the downstream physical primary already
+uses selected means or nodes, retain those identities. The existing
+placedNormalMean_grid_support restricts the same field's support;
+it does not multiply the field by a second grid cutoff.
+
+### Exact remaining boundary
+
+The actual remaining errors compare the complete Fourier neutral
+part of the already installed primary with its original physical
+integral, then that same continuum target with the sum of the
+original normal readings, on every observing chart and every
+requested derivative order. Their total must be paid by the original
+h^(9/8) error envelope. A new independently sampled primary, a
+pointwise Taylor value, or a single cut=1 plateau is not this table.
+
+The existing physicalGridPartition_spec sums the original masks
+over all Cuts. Export29's slot:Fin cnt->Cuts may omit or repeat cells;
+many is a price multiplicity bound. The real caller must retain
+its exact target decomposition, which may be a genuine weighted
+decomposition rather than a bijection. The same original means
+and their observing-chart identities must be used. This is a
+boundary of the source-price interface, not a verified flaw in
+the paper or in an already assembled global construction.
+
+At main `33d1166c74b2eceed1047d18ecfeff30ade66f72`, all six previously
+blocking A/B sources were read in full and match the earlier
+`9942310d82edf7bb1dcdfe0f84f46febb037864e` baseline. No duplicate
+native request was submitted. All 30 expanded MTJ exports remain
+unverified; the sole earlier run failed upstream before the module
+or any named query. Accepted counts stay 22; MTJ stays one pending
+node. Four-file B repair and the distinct fine-target scope requests
+remain pending. Theorem1 and the whole build remain OPEN.
