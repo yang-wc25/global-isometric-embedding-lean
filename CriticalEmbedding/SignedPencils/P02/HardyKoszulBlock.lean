@@ -48,6 +48,12 @@ private def prefixFactor (j : ι) (s : KoszulFaces ι) (k : ι) : ℝ :=
 
 def koszulFaceSign (j : ι) (s : KoszulFaces ι) : ℝ := ∏ k, prefixFactor j s k
 
+theorem koszulFaceSign_eq_prod (j : ι) (s : KoszulFaces ι) :
+    koszulFaceSign j s = ∏ k, (if k < j ∧ s k = true then (-1 : ℝ) else 1) := by
+  apply Finset.prod_congr rfl
+  intro k _
+  by_cases h : k < j <;> cases hb : s k <;> simp [prefixFactor,bitSign,h,hb]
+
 theorem koszulFaceSign_sq (j : ι) (s : KoszulFaces ι) :
     koszulFaceSign j s * koszulFaceSign j s = 1 := by
   simp only [koszulFaceSign,← Finset.prod_mul_distrib]
@@ -158,6 +164,13 @@ theorem koszulCliffordVector_symmetric (v : ι → ℝ) (x y : KoszulFaceSpace �
     inner_smul_left,inner_smul_right,koszulClifford_symmetric,Complex.conj_ofReal]
 
 def koszulFaceParity (s : KoszulFaces ι) : ℝ := ∏ k, bitSign (s k)
+
+theorem koszulFaceParity_pow (s : KoszulFaces ι) :
+    (koszulFaceParity s : ℂ) = (-1 : ℂ)^(∑ i, if s i then 1 else 0 : ℕ) := by
+  rw [koszulFaceParity,Complex.ofReal_prod,← Finset.prod_pow_eq_pow_sum]
+  apply Finset.prod_congr rfl
+  intro i _
+  cases h : s i <;> simp [bitSign,h]
 
 theorem koszulFaceParity_sq (s : KoszulFaces ι) : koszulFaceParity s * koszulFaceParity s = 1 := by
   simp [koszulFaceParity,← Finset.prod_mul_distrib,bitSign_sq]

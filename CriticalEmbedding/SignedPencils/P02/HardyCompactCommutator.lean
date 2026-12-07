@@ -69,6 +69,35 @@ private theorem boundedDiagonal_compact {ι : Type*} (w : ι → ℝ) (hw : ∀ 
         exact mul_le_mul_of_nonneg_right hi'.le (norm_nonneg _)
     _ = δ * ‖x‖ := by simp [norm_smul,Real.norm_eq_abs,hδ.le]
 
+section HilbertDiagonal
+
+variable {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+
+/-- A real diagonal multiplier expressed in a specified genuine Hilbert basis. -/
+def hilbertDiagonal (b : HilbertBasis ι ℂ H) (w : ι → ℝ) (hw : ∀ i, |w i| ≤ 1) : H →L[ℂ] H :=
+  let e := b.repr.toContinuousLinearEquiv
+  e.symm.toContinuousLinearMap.comp ((boundedDiagonal w hw).comp e.toContinuousLinearMap)
+
+theorem hilbertDiagonal_compact (b : HilbertBasis ι ℂ H) (w : ι → ℝ) (hw : ∀ i, |w i| ≤ 1)
+    (hfin : ∀ δ : ℝ, 0 < δ → {i | δ ≤ |w i|}.Finite) : IsCompactOperator (hilbertDiagonal b w hw) :=
+  ((boundedDiagonal_compact w hw hfin).comp_clm b.repr.toContinuousLinearEquiv.toContinuousLinearMap).clm_comp
+    b.repr.symm.toContinuousLinearEquiv.toContinuousLinearMap
+
+theorem hilbertDiagonal_basis (b : HilbertBasis ι ℂ H) (w : ι → ℝ) (hw : ∀ i, |w i| ≤ 1) (a : ι) :
+    hilbertDiagonal b w hw (b a) = (w a : ℂ) • b a := by
+  classical
+  apply b.repr.injective
+  change b.repr (b.repr.symm (_ (b.repr (b a)))) = b.repr ((w a : ℂ) • b a)
+  rw [b.repr.apply_symm_apply,map_smul,b.repr_self]
+  apply lp.ext
+  funext i
+  by_cases hi : i = a
+  · subst i
+    simp [boundedDiagonal_apply]
+  · simp [boundedDiagonal_apply,lp.single_apply_ne _ _ _ hi,hi]
+
+end HilbertDiagonal
+
 private def hardyDegree {m : ℕ} (a : Fin m → ℕ) : ℝ := m + ∑ i, (a i : ℝ)
 
 private theorem hardyDegree_pos {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) : 0 < hardyDegree a :=
@@ -107,29 +136,15 @@ private theorem hardyReciprocal_finite {m : ℕ} (hm : 0 < m) (δ : ℝ) (hδ : 
   exact ⟨fun i => ⟨a i, Nat.lt_succ_of_lt (hbound i)⟩, rfl⟩
 
 def hardyInverseDegree {m : ℕ} (hm : 0 < m) : sphereHardySpace m →L[ℂ] sphereHardySpace m :=
-  let e := (hardyMonomialBasis hm).repr.toContinuousLinearEquiv
-  e.symm.toContinuousLinearMap.comp
-    ((boundedDiagonal hardyReciprocal (hardyReciprocal_bound hm)).comp e.toContinuousLinearMap)
+  hilbertDiagonal (hardyMonomialBasis hm) hardyReciprocal (hardyReciprocal_bound hm)
 
 theorem hardyInverseDegree_compact {m : ℕ} (hm : 0 < m) : IsCompactOperator (hardyInverseDegree hm) :=
-  ((boundedDiagonal_compact hardyReciprocal (hardyReciprocal_bound hm) (hardyReciprocal_finite hm)).comp_clm
-    (hardyMonomialBasis hm).repr.toContinuousLinearEquiv.toContinuousLinearMap).clm_comp
-      (hardyMonomialBasis hm).repr.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  hilbertDiagonal_compact _ _ _ (hardyReciprocal_finite hm)
 
 private theorem hardyInverseDegree_basis {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) :
     hardyInverseDegree hm (hardyMonomialBasis hm a) =
-      (hardyReciprocal a : ℂ) • hardyMonomialBasis hm a := by
-  classical
-  let b := hardyMonomialBasis hm
-  apply b.repr.injective
-  change b.repr (b.repr.symm (_ (b.repr (b a)))) = b.repr ((hardyReciprocal a : ℂ) • b a)
-  rw [b.repr.apply_symm_apply,map_smul,b.repr_self]
-  apply lp.ext
-  funext i
-  by_cases hi : i = a
-  · subst i
-    simp [boundedDiagonal_apply]
-  · simp [boundedDiagonal_apply,lp.single_apply_ne _ _ _ hi,hi]
+      (hardyReciprocal a : ℂ) • hardyMonomialBasis hm a :=
+  hilbertDiagonal_basis _ _ _ _
 
 private theorem hardyInverseDegree_monomial {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) :
     hardyInverseDegree hm (hardyMonomial a) = (hardyReciprocal a : ℂ) • hardyMonomial a := by

@@ -168,6 +168,8 @@ theorem Iso.exists_supported_extension_neighborhood
       (∀ y : Y, d y = e.forward y ∧ k y = e.backward y) ∧
       (∀ b ∈ U, IsUnit ((k b).comp (d b) + (1 - P.projection b)) ∧
         IsUnit ((d b).comp (k b) + (1 - Q.projection b))) := by
+  letI : CompleteSpace P.space := FiniteDimensional.complete ℂ P.space
+  letI : CompleteSpace Q.space := FiniteDimensional.complete ℂ Q.space
   obtain ⟨d, k, hd, hk, hdp, hqd, hkq, hpk, hYmap, hYinv⟩ :=
     Iso.exists_supported_extension P Q hY e
   let U : Set B := {b | IsUnit ((k b).comp (d b) + (1 - P.projection b))} ∩
