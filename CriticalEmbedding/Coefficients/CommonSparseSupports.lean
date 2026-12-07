@@ -138,8 +138,9 @@ theorem ae_common_sparse_support_menu
   have hsym : (D.map φ).IsSymm := by ext i j; exact congrArg φ (hD.apply i j)
   have hsupp (i j : Fin v) (hh : j ∉ g.val i) : D.map φ i j = 0 := by simp [Matrix.map_apply,hstar i j hh]
   have hz' : R₀.map φ * D.map φ * (R₀.map φ).transpose = 0 := by
-    have hmap := congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M.map φ) hz
-    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hmap
+    change R₀ * D * R₀.transpose = 0 at hz
+    rw [show (R₀.map φ).transpose = R₀.transpose.map φ from rfl, ← Matrix.map_mul,
+      ← Matrix.map_mul,hz,Matrix.map_zero _ (map_zero _)]
   have hc := hcomplex n (Nat.sub_le _ _) 1 (by simp) (D.map φ) hsym hsupp (by simpa using hz')
   have hbound := (realMatrixRank_le_complexRank D).trans hc
   by_contra! h₃
@@ -167,11 +168,14 @@ theorem electCommonSparseSupportMenu
   have hncap : (absoluteSmallPivotRegisterCapacity C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
   have hcap := (absoluteSmallPivotRegisterCapacity C).choose_spec n hncap Δ hΔ
   have hK : K ≤ selectedRegisterWidth n := hcap.trans (min_le_left _ _)
-  have hcard {V' : Type*} [Fintype V'] (e : Fin (selectedRegisterWidth n) ↪ V') : K ≤ Fintype.card V' :=
-    hK.trans (by simpa using Fintype.card_le_of_injective e e.injective)
+  have ho : K ≤ Fintype.card U := hK.trans (by simpa using Fintype.card_le_of_injective o o.injective)
+  have hl : K ≤ Fintype.card L := hK.trans (by simpa using Fintype.card_le_of_injective l l.injective)
+  have hr : K ≤ Fintype.card R := hK.trans (by simpa using Fintype.card_le_of_injective s s.injective)
   let U₀ := V ∩ {w | smallNumericalRegisters (J := J) K w}
   have hU : IsOpen U₀ := hV.inter (smallNumericalRegisters_open K)
-  obtain ⟨w₀,hw₀⟩ := smallNumericalRegisters_in_open (J := J) K (hcard o) (hcard l) (hcard s) V hV hne
+  have hn₀ : U₀.Nonempty := smallNumericalRegisters_in_open
+    (O := O) (U := U) (A := A) (L := L) (B := B) (R := R) (J := J) K ho hl hr V hV hne
+  obtain ⟨w₀,hw₀⟩ := hn₀
   have hnumOpen : IsOpen (num ⁻¹' U₀) := hU.preimage num.continuous
   have hnumNon : (num ⁻¹' U₀).Nonempty := ⟨num.symm w₀,by simpa using hw₀⟩
   obtain ⟨w,hw,hwbig⟩ := ((frequently_ae_mem_iff.mpr (hnumOpen.measure_pos volume hnumNon).ne').and_eventually
@@ -254,7 +258,9 @@ theorem combination_supported_on_its_named_diagonals
       have hi : i ∈ T := h.1.symm ▸ hpos
       have hil : l=i := h.2.trans h.1.symm
       apply hl
-      simp [includeIsolatedDiagonals,hi,hil]
+      change l∈includeIsolatedDiagonals base T i
+      rw [includeIsolatedDiagonals,if_pos hi,hil]
+      exact Finset.mem_insert_self _ _
     · rw [hspecial j hj i l hb,mul_zero]
   have hB (j : Fin k) : t j * blocks j i l = 0 := by rw [hblocks j i l hb,mul_zero]
   change (∑ j : Fin q, u j • rows j) i l + (∑ j : Fin k, t j • blocks j) i l = 0
@@ -370,9 +376,12 @@ theorem realSparseColumns_physicalFrame (e : Fin v ≃ PhysicalVertices n I₀)
       (frame (fun t => w (.inr (.inr t))) (fun o l => w (.inl (o,l)))
         (fun o r => w (.inr (.inl (o,r)))) α).submatrix id e := by
   ext k j
-  simp only [realSparseMaterialColumns,Matrix.of_apply,registeredMaterialOrder,ContinuousLinearMap.pi_apply,
-    ContinuousLinearMap.comp_apply,ContinuousLinearMap.proj_apply,registeredSampleMap_apply]
-  rfl
+  let oL := Matrix.of fun (o : OldLine n) (l : L) => w (.inl (o,l))
+  let oR := Matrix.of fun (o : OldLine n) (r : R) => w (.inr (.inl (o,r)))
+  let oU := Matrix.of fun (o : OldLine n) (u : U) => w (.inr (.inr (.inl (o,u))))
+  let left := Matrix.of fun (a : Bank n) (l : L) => w (.inr (.inr (.inr (.inl (a,l)))))
+  let right := Matrix.of fun (b : Bank n) (r : R) => w (.inr (.inr (.inr (.inr (b,r)))))
+  exact congrFun (congrFun (registeredSampleMap_apply oL oR oU left right α) (channel (e j))) k
 
 /-- The physical short-support test has been elected on the actual
 smooth scalar family. No sparse rank assumption about an actual

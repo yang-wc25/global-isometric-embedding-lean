@@ -94,8 +94,8 @@ theorem patternPencil_actual (B : A → ComplexRectBlock h (slots a)) (T : A →
       chronologicalPencil B T u ch z x i := by
   unfold patternPencil PhysicalPrefix.selectedPencil chronologicalPencil
   congr 1
-  apply Prod.ext rfl
-  exact PhysicalPrefix.mergeEarlier_actual (F := ℂ) u i (realBlockSlice m n x)
+  exact congrArg (fun rows => (z,rows))
+    (PhysicalPrefix.mergeEarlier_actual (F := ℂ) u i (realBlockSlice m n x))
 
 def patternSet (B : A → ComplexRectBlock h (slots a)) (T : A → ComplexRectBlock a n)
     (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ) (material : (Fin p → ℝ) × X → A)

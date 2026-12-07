@@ -53,7 +53,7 @@ theorem represented_eq_zero (S : ShortComplex IntMod) (a : S.g.hom.ker) :
 def movedCycle (f : S ⟶ T) (a : S.g.hom.ker) : T.g.hom.ker :=
   ⟨f.τ₂ a.val,by
     have h : T.g (f.τ₂ a.val)=f.τ₃ (S.g a.val) :=
-      congrArg (fun F : S.X₂ ⟶ T.X₃ => F a.val) f.comm₂₃.symm
+      congrArg (fun F : S.X₂ ⟶ T.X₃ => F a.val) f.comm₂₃
     change T.g (f.τ₂ a.val)=0
     rw [h,a.property,map_zero]⟩
 

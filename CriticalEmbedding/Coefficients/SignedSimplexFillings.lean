@@ -21,14 +21,17 @@ open scoped Classical
 variable {X : TopCat.{0}} (τ : X ⟶ X) (square : τ ≫ τ=𝟙 X) (free : ∀ x : X,τ x≠x)
   {k : ℕ}
 
+include square in
 theorem simplex_square (σ : Simplex X k) : post τ (post τ σ)=σ := by rw [post_comp,square,post_id]
 
+include free in
 theorem simplex_free (σ : Simplex X k) : post τ σ≠σ := by
   intro eq
   let u : SingularSubdivision.Domain k := .single (0 : Fin (k+1))
   let x := TopCat.toSSetObjEquiv X _ σ u
   apply free x
   have h := congrArg (fun s : Simplex X k => TopCat.toSSetObjEquiv X _ s u) eq
+  change TopCat.toSSetObjEquiv X _ (post τ σ) u=TopCat.toSSetObjEquiv X _ σ u at h
   rw [post_map] at h
   exact h
 
@@ -36,6 +39,7 @@ def orbit (σ : Simplex X k) : Set (Simplex X k) := {σ,post τ σ}
 
 theorem orbit_nonempty (σ : Simplex X k) : (orbit τ σ).Nonempty := ⟨σ,mem_insert _ _⟩
 
+include square in
 theorem orbit_same (σ : Simplex X k) : orbit τ (post τ σ)=orbit τ σ := by
   ext w
   simp only [orbit,Set.mem_insert_iff,Set.mem_singleton_iff,simplex_square τ square]
@@ -45,6 +49,7 @@ private def pick (s : {U : Set (Simplex X k) // U.Nonempty}) : Simplex X k := s.
 
 def representative (σ : Simplex X k) : Simplex X k := pick ⟨orbit τ σ,orbit_nonempty τ σ⟩
 
+include square in
 theorem representative_same (σ : Simplex X k) : representative τ (post τ σ)=representative τ σ := by
   exact congrArg pick (Subtype.ext (orbit_same τ square σ))
 
@@ -59,6 +64,7 @@ variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 def assigned (σ : Simplex X k) : A :=
   if representative τ σ=σ then (fill σ).choose else -(fill (post τ σ)).choose
 
+include square free in
 theorem assigned_neg (σ : Simplex X k) :
     assigned τ d z fill (post τ σ) = - assigned τ d z fill σ := by
   by_cases h : representative τ σ=σ
@@ -79,6 +85,7 @@ def onOrdinary : SingularChain X k →ₗ[ℤ] A :=
 theorem ordinary_atom (σ : Simplex X k) :
     onOrdinary τ d z fill (atom σ)=assigned τ d z fill σ := by simp [onOrdinary,atom]
 
+include square free in
 theorem ordinary_odd (x : SingularChain X k) :
     onOrdinary τ d z fill (push τ k x)= -onOrdinary τ d z fill x := by
   let l := onOrdinary τ d z fill
@@ -89,11 +96,12 @@ theorem ordinary_odd (x : SingularChain X k) :
   exact (ordinary_atom τ d z fill _).trans
     ((assigned_neg τ square free d z fill σ).trans (congrArg Neg.neg (ordinary_atom τ d z fill σ)).symm)
 
+include square free in
 def lifted : ChainGroup τ k →ₗ[ℤ] A :=
   (SignedCoinvariant.relation (push τ k)).liftQ (onOrdinary τ d z fill) (by
     rintro _ ⟨x,rfl⟩
     change onOrdinary τ d z fill (push τ k x+x)=0
-    rw [map_add,ordinary_odd τ square free,neg_add_cancel])
+    rw [map_add,ordinary_odd τ square free d z fill x,neg_add_cancel])
 
 theorem lifted_project (x : SingularChain X k) :
     lifted τ square free d z fill (projection τ k x)=onOrdinary τ d z fill x := rfl

@@ -47,11 +47,13 @@ private def liftRead (act : S → Prop) (base : W → ScalarJets D E → S → E
 private theorem liftRead_at (act : S → Prop) (base : W → ScalarJets D E → S → E →L[ℝ] ℝ)
     (ρ : S → ℝ) (dρ : S → E →L[ℝ] ℝ) (hr : ∀ i, act i → ρ i ≠ 0) (z : RawTuple W D S E) :
     liftRead act base ρ dρ z (rewriteRead act base ρ dρ z) = z := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i
   rcases i with i | i
   · rfl
-  · apply Prod.ext rfl
+  · refine Prod.ext ?_ ?_
+    · rfl
     by_cases hi : act i
     · simp [liftRead,rewriteRead,hi,hr i hi,smul_add,smul_sub,smul_smul] <;> abel
     · simp [liftRead,rewriteRead,hi]
@@ -59,7 +61,8 @@ private theorem liftRead_at (act : S → Prop) (base : W → ScalarJets D E → 
 private theorem rewriteRead_liftRead (act : S → Prop) (base : W → ScalarJets D E → S → E →L[ℝ] ℝ)
     (ρ : S → ℝ) (dρ : S → E →L[ℝ] ℝ) (hr : ∀ i, act i → ρ i ≠ 0) (z : RawTuple W D S E)
     (y : FirstTuple W D S E) : rewriteRead act base ρ dρ (liftRead act base ρ dρ z y) = y := by
-  apply Prod.ext rfl
+  refine Prod.ext ?_ ?_
+  · rfl
   funext i
   rcases i with i | i
   · rfl
@@ -140,8 +143,10 @@ theorem rewriteRead_submersive (act : S → Prop) (base : W → ScalarJets D E �
   have hfix : R (F z) = z := liftRead_at act base ρ dρ hr z
   intro u
   refine ⟨fderiv ℝ R (F z) u,?_⟩
-  simpa only [hfix,ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply] using
-    DFunLike.congr_fun hmap u
+  have hu := DFunLike.congr_fun hmap u
+  change fderiv ℝ F (R (F z)) (fderiv ℝ R (F z) u)=u at hu
+  rw [hfix] at hu
+  exact hu
 
 section Atlas
 
@@ -203,7 +208,7 @@ theorem affineRewriteRaw_regular (atlas : FiniteJetAtlas I M)
   have hJz := (hJ.contDiffAt ((isOpen_univ.prod ht).mem_nhds
     (show (z.2,y) ∈ univ ×ˢ e.target from ⟨mem_univ _,hy.1⟩))).differentiableAt (by simp)
   have ds : DifferentiableAt ℝ slice z.2 :=
-    hJz.comp z.2 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.2 y).differentiableAt
+    DifferentiableAt.comp (f := fun u : Par => (u,y)) (g := J) z.2 hJz (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.2 y).differentiableAt
   have sj := surjective_fderiv_affineGlobalChartJets atlas f₀ hf c (e.symm y) (e.map_target hy.1) z.2
   change Surjective (fderiv ℝ (fun a : Par => J (a,e (e.symm y))) z.2) at sj
   rw [e.right_inv hy.1] at sj
@@ -218,10 +223,14 @@ theorem affineRewriteRaw_regular (atlas : FiniteJetAtlas I M)
   have hFz := (hF₀.contDiffAt ((isOpen_univ.prod ht).mem_nhds
     (show (read (t,y),y) ∈ univ ×ˢ e.target from ⟨mem_univ _,hy.1⟩))).differentiableAt (by simp)
   have dF : DifferentiableAt ℝ (F₀ y) (read (t,y)) :=
-    hFz.comp (read (t,y)) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (read (t,y)) y).differentiableAt
+    DifferentiableAt.comp (f := fun u : RawTuple W D S E => (u,y))
+      (g := fun v : RawTuple W D S E × E => F₀ v.2 v.1) (read (t,y)) hFz
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (read (t,y)) y).differentiableAt
   have hc := ((dF.hasFDerivAt.comp z ds').comp t coords.toContinuousLinearMap.hasFDerivAt).fderiv
-  change Surjective (fderiv ℝ (((F₀ y) ∘ fun u : W × Par => (u.1,slice u.2)) ∘ fun s => coords s) t)
-  rw [hc]
+  have deriv : fderiv ℝ (fun s => F (s,y)) t =
+      ((fderiv ℝ (F₀ y) (read (t,y))).comp D₀).comp coords.toContinuousLinearMap := hc
+  change Surjective (fderiv ℝ (fun s => F (s,y)) t)
+  rw [deriv]
   exact ((rewriteRead_submersive act base hb _ _ (fun i hi => (mem_iInter.mp hy.2 ⟨i,hi⟩).ne')
     (read (t,y))).comp hs').comp coords.surjective
 
@@ -282,9 +291,15 @@ theorem chart_first_sum (a : D → ℝ) (f : D → M → ℝ) (hf : ∀ i, ContM
   have hd (i : D) := ((h i).contDiffAt ((isOpen_extChartAt_target (I := I) c).mem_nhds hy)).differentiableAt (by simp)
   have hh : HasFDerivAt (fun z => ∑ i, a i * (f i ∘ e.symm) z)
       (∑ i, a i • fderiv ℝ (f i ∘ e.symm) y) y := by
-    apply HasFDerivAt.sum
-    intro i _
-    exact (hd i).hasFDerivAt.const_smul (a i)
+    have each (i : D) : HasFDerivAt (fun z => a i * (f i ∘ e.symm) z)
+        (a i • fderiv ℝ (f i ∘ e.symm) y) y := (hd i).hasFDerivAt.const_smul (a i)
+    have all := HasFDerivAt.sum (u := Finset.univ) (fun i _ => each i)
+    have eq : (∑ i, fun z => a i * (f i ∘ e.symm) z) =
+        fun z => ∑ i, a i * (f i ∘ e.symm) z := by
+      funext z
+      simp only [Finset.sum_apply]
+    rw [eq] at all
+    exact all
   exact hh.fderiv
 
 /-- On every activated slot, the abstract coordinate of the joint map
@@ -319,8 +334,12 @@ theorem affineRewriteRaw_active_first {p : ℕ} (atlas : FiniteJetAtlas I M)
       ((isOpen_extChartAt_target (I := I) center).mem_nhds hy)).differentiableAt (by simp)
   rw [he]
   change _ = fderiv ℝ (fun z => (H ∘ e.symm) z + (cutoff s ∘ e.symm) z * (raw (.inr s) ∘ e.symm) z) y
-  rw [fderiv_fun_add (diff _ (linearMaterialPotential_smooth _ f (fun j => hr (.inl j))))
-    ((diff _ hcut).mul (diff _ (hr (.inr s)))),fderiv_fun_mul (diff _ hcut) (diff _ (hr (.inr s)))]
+  have hH : DifferentiableAt ℝ (H ∘ e.symm) y :=
+    diff H (linearMaterialPotential_smooth _ f (fun j => hr (.inl j)))
+  have hd := hH.hasFDerivAt.add ((diff _ hcut).hasFDerivAt.mul (diff _ (hr (.inr s))).hasFDerivAt)
+  have hsum : fderiv ℝ (fun z => (H ∘ e.symm) z + (cutoff s ∘ e.symm) z *
+      (raw (.inr s) ∘ e.symm) z) y = _ := hd.fderiv
+  rw [hsum]
   rw [show fderiv ℝ (H ∘ e.symm) y = _ from chart_first_sum _ f (fun j => hr (.inl j)) center hy]
   simp only [affineRewriteRaw,rewriteRead,Sum.elim_inr,if_pos hs,slotBase,affineGlobalChartJets]
   abel

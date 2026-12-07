@@ -18,30 +18,44 @@ namespace CriticalEmbedding.Coefficients
 open Matrix Set MeasureTheory Module Continuation Function
 open scoped BigOperators Classical ContDiff Topology
 
+private local instance affineMatrixNorm {I J K : Type*} [Fintype I] [Fintype J] [NormedAddCommGroup K] :
+    NormedAddCommGroup (Matrix I J K) := inferInstanceAs (NormedAddCommGroup (I → J → K))
+
+private local instance affineMatrixSpace {I J K 𝕜 : Type*} [Fintype I] [Fintype J] [NormedField 𝕜]
+    [NormedAddCommGroup K] [NormedSpace 𝕜 K] : NormedSpace 𝕜 (Matrix I J K) :=
+  inferInstanceAs (NormedSpace 𝕜 (I → J → K))
+
 section JointFrame
 
 variable {n k v q : ℕ} {O U A L B R J : Type*} [Fintype O] [Fintype U] [Fintype A]
   [Fintype L] [Fintype B] [Fintype R] [Fintype J]
 
-private def realEntries (k v : ℕ) : Matrix (Fin k) (Fin v) ℂ →L[ℝ] Matrix (Fin k) (Fin v) ℝ :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    Complex.reCLM.comp ((ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i))
+private def realEntries (k v : ℕ) : Matrix (Fin k) (Fin v) ℂ →L[ℝ] Matrix (Fin k) (Fin v) ℝ := by
+  change (Fin k → Fin v → ℂ) →L[ℝ] (Fin k → Fin v → ℝ)
+  exact ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
+    Complex.reCLM.comp ((ContinuousLinearMap.proj j : (Fin v → ℂ) →L[ℝ] ℂ).comp
+      (ContinuousLinearMap.proj i : (Fin k → Fin v → ℂ) →L[ℝ] (Fin v → ℂ)))
 
-private def complexEntries (k v : ℕ) : Matrix (Fin k) (Fin v) ℝ →L[ℝ] Matrix (Fin k) (Fin v) ℂ :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    Complex.ofRealCLM.comp ((ContinuousLinearMap.proj j).comp (ContinuousLinearMap.proj i))
+private def complexEntries (k v : ℕ) : Matrix (Fin k) (Fin v) ℝ →L[ℝ] Matrix (Fin k) (Fin v) ℂ := by
+  change (Fin k → Fin v → ℝ) →L[ℝ] (Fin k → Fin v → ℂ)
+  exact ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
+    Complex.ofRealCLM.comp ((ContinuousLinearMap.proj j : (Fin v → ℝ) →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.proj i : (Fin k → Fin v → ℝ) →L[ℝ] (Fin v → ℝ)))
 
 private def projectedFrameCLM (ord : Fin v ≃ RegisteredNames O A B J) :
-    (RegisteredNames O A B J → Fin k → ℂ) →L[ℂ] Matrix (Fin k) (Fin v) ℂ :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
-    (ContinuousLinearMap.proj i).comp (ContinuousLinearMap.proj (ord j))
+    (RegisteredNames O A B J → Fin k → ℂ) →L[ℂ] Matrix (Fin k) (Fin v) ℂ := by
+  change (RegisteredNames O A B J → Fin k → ℂ) →L[ℂ] (Fin k → Fin v → ℂ)
+  exact ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>
+    (ContinuousLinearMap.proj i : (Fin k → ℂ) →L[ℂ] ℂ).comp
+      (ContinuousLinearMap.proj (ord j) : (RegisteredNames O A B J → Fin k → ℂ) →L[ℂ] (Fin k → ℂ))
 
 private theorem projectedFrameCLM_onto (ord : Fin v ≃ RegisteredNames O A B J) :
     Surjective (projectedFrameCLM (k := k) ord) := by
   intro y
   refine ⟨fun j i => y i (ord.symm j), ?_⟩
   ext i j
-  simp [projectedFrameCLM]
+  change y i (ord.symm (ord j))=y i j
+  rw [ord.symm_apply_apply]
 
 private def complexJointFrame (idx : FullJointCells O U A L B R J n ≃ Fin q)
     (ord : Fin v ≃ RegisteredNames O A B J) (T : Matrix (Fin k) (Fin n) ℂ) (t : Fin q → ℂ) :
@@ -270,7 +284,8 @@ theorem markedAffineMetric_projection_null {Mark : Type*} [NormedAddCommGroup Ma
   let Z := (Fin p → ℝ) × (X × Mark)
   let π := fun z : Z => (z.1,z.2.1)
   let Ω := π ⁻¹' (univ ×ˢ V)
-  let N := fun (u : Mark) => frameGram (finiteCoordinateStress (W u)) (finiteCoordinateStress_symm _ (Dsym u))
+  let N (u : Mark) (y : Fin k → Fin v → ℝ) :=
+    frameGram (finiteCoordinateStress (W u)) (finiteCoordinateStress_symm _ (Dsym u)) y
   let G := fun z : Z => N z.2.2 (Y (π z)) + symmetricEntries (g z.2.1) (hgs z.2.1)
   let bad := {z : Z | π z ∈ univ ×ˢ V ∧ (g z.2.1).PosDef ∧
     Surjective (fderiv ℝ (fun t => Y (t,z.2.1)) z.1) ∧
@@ -399,8 +414,8 @@ private theorem rank_cast_le_original {m d : ℕ} (M : Matrix (Fin m) (Fin d) �
   have hm : (M.submatrix i j).det ≠ 0 := by
     intro h
     apply hp
-    change ((M.submatrix i j).map φ).det = _
-    rw [← φ.map_det,h,map_zero]
+    have det : ((M.map φ).submatrix i j).det = φ (M.submatrix i j).det := (φ.map_det (M.submatrix i j)).symm
+    rw [det,h,map_zero]
   have hr := Matrix.rank_of_det_ne_zero hm
   rw [Fintype.card_fin] at hr
   exact hr.symm.le.trans (M.rank_submatrix_le i j)
@@ -425,7 +440,8 @@ theorem jointAffineGridAtRegular (idx : FullJointCells O U A L B R J n ≃ Fin q
       Surjective (fderiv ℝ (realJointFrame idx ord (realAffineGrid Q*H)) t) := by
   let f := frozenPart idx t
   let φ := algebraMap ℝ ℂ
-  have hHc : (H.map φ).rank = a := by simpa using complexifyFullRowRank H (by simpa using hH)
+  have hHc : (H.map φ).rank = a :=
+    (complexifyFullRowRank H (hH.trans (Fintype.card_fin _).symm)).trans (Fintype.card_fin _)
   have hℓ : 6 ≤ selectedRegisterWidth n := by dsimp [selectedRegisterWidth]; omega
   obtain ⟨Q,ho,hl,hr⟩ := threeRegisters_projectedRanks (frozenOldBasic f) (frozenLeftBasic f) (frozenRightBasic f)
     o l r hreg.1 hreg.2.1 hreg.2.2 (H.map φ) hHc ha hℓ
@@ -543,8 +559,8 @@ theorem ae_physicalAffineMetricLibrary (C : ℕ)
     (names : RegisteredInputs L R U J ↪ N) (plane : B₀ → Matrix (Fin a) (Fin n) ℝ)
     (hplane : ∀ j, (plane j).rank = a)
     (g : atlas.centers → E → Matrix (Fin n) (Fin n) ℝ) (hgs : ∀ c x, (g c x).IsSymm)
-    (hg : ∀ c, ContDiffOn ℝ ∞ (g c) (extChartAt I (c : M)).target)
-    (hpos : ∀ c, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
+    (hg : ∀ c : atlas.centers, ContDiffOn ℝ ∞ (g c) (extChartAt I (c : M)).target)
+    (hpos : ∀ c : atlas.centers, ∀ x ∈ (extChartAt I (c : M)).target, (g c x).PosDef) :
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ c : atlas.centers,
       ∀ x ∈ (extChartAt I (c : M)).target, ∀ j : B₀, ∀ star : Fin v → Finset (Fin v),
       (∑ i, (star i).card) ≤ C*n*(Nat.sqrt n+1) →
@@ -565,7 +581,7 @@ theorem ae_physicalAffineMetricLibrary (C : ℕ)
   have hbad (c : atlas.centers) (j : B₀) (s : S) : volume (bad c j s) = 0 := by
     have hs := affineJointRealJet_regular idx atlas coords f₀ hf b names (c : M)
     have hsym (x : E) : (G c j x).IsSymm := by
-      change (plane j*g c x*(plane j).transpose).transpose = _
+      change (plane j*g c x*(plane j).transpose).transpose = plane j*g c x*(plane j).transpose
       have h := hgs c x
       change (g c x).transpose = g c x at h
       simp only [Matrix.transpose_mul,Matrix.transpose_transpose,h,Matrix.mul_assoc]
@@ -573,12 +589,13 @@ theorem ae_physicalAffineMetricLibrary (C : ℕ)
       (V c) (isOpen_extChartAt_target (I := I) (c : M)) (G c j) hsym
       (contDiffOn_metricCongruence _ _ (hg c) (plane j))
       (fun x hx => restrictedMetric_posDef _ (hpos c x hx) _ (hplane j)) (raw c) hs.1 hs.2 (by omega)
-  have hnull := measure_iUnion_null fun c => measure_iUnion_null fun j => measure_iUnion_null (hbad c j)
-  filter_upwards [measure_eq_zero_iff_ae_notMem.mp hnull] with t ht
+  have all : ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ c : atlas.centers, ∀ j : B₀, ∀ s : S, t ∉ bad c j s :=
+    ae_all_iff.mpr fun c => ae_all_iff.mpr fun j => ae_all_iff.mpr fun s =>
+      measure_eq_zero_iff_ae_notMem.mp (hbad c j s)
+  filter_upwards [all] with t ht
   intro c x hx j star hstar D hD hsupport hzero
-  apply ht
-  refine mem_iUnion.mpr ⟨c,mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨⟨star,hstar⟩,(t,x),⟨⟨mem_univ _,hx⟩,
-    D,hD,hsupport,?_⟩,rfl⟩⟩⟩
+  apply ht c j ⟨star,hstar⟩
+  refine ⟨(t,x),⟨⟨mem_univ _,hx⟩,D,hD,hsupport,?_⟩,rfl⟩
   change realJointFrame idx ord (plane j) (assemblePhysicalJet idx _)*D*
     (realJointFrame idx ord (plane j) (assemblePhysicalJet idx _)).transpose = _
   simpa only [realJointFrame_physical] using hzero

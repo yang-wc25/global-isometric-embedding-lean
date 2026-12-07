@@ -35,22 +35,22 @@ def arrow (A : Operator τ c P) (k : ℕ) : SourceCut τ k ⟶ Cut P (c+k) where
   τ₂ := ModuleCat.ofHom (A.value k)
   τ₃ := right A k
   comm₁₂ := by
-    change (SignedChainComplex.complex τ).d (k+1) k ≫ _=_
+    change _=(SignedChainComplex.complex τ).d (k+1) k ≫ _
     rw [SignedChainComplex.complex_d]
     apply ModuleCat.hom_ext
-    exact LinearMap.ext fun x => (A.boundary k x).symm
+    exact LinearMap.ext fun x => A.boundary k x
   comm₂₃ := by
     cases k with
     | zero =>
-      change _ ≫ (0 : (SignedChainComplex.complex τ).X 0 ⟶ (relative P).X (c-1))=_
+      change _=_ ≫ (0 : (SignedChainComplex.complex τ).X 0 ⟶ (relative P).X (c-1))
       rw [comp_zero]
       apply ModuleCat.hom_ext
-      exact LinearMap.ext fun x => (A.zero_cycle x).symm
+      exact LinearMap.ext A.zero_cycle
     | succ j =>
-      change (SignedChainComplex.complex τ).d (j+1) j ≫ _=_
+      change _=(SignedChainComplex.complex τ).d (j+1) j ≫ _
       rw [SignedChainComplex.complex_d]
       apply ModuleCat.hom_ext
-      exact LinearMap.ext fun x => (A.boundary j x).symm
+      exact LinearMap.ext fun x => A.boundary j x
 
 /-- The degree-c map to homology of the original topological pair. -/
 def induced (A : Operator τ c P) (k : ℕ) : (SignedChainComplex.complex τ).homology k ⟶ Group P (c+k) :=

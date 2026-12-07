@@ -51,7 +51,8 @@ theorem cofork_projection (a : V⊆U) :
   (cokernelIsCokernel (inclusionComplex a)).comp_coconePointUniqueUpToIso_hom
     (quotientIsColimit a) WalkingParallelPair.one
 
-abbrev originalProjection (a : V⊆U) := (LocalRelativeHomology.singularPair (actualPair a)).chainComplexπ IntObject
+abbrev originalProjection (a : V⊆U) : Native (TopCat.of U) ⟶ nativeRelative (actualPair a) :=
+  nativeProjection (actualPair a)
 
 theorem original_projection (a : V⊆U) :
     originalProjection a ≫ (actualRelativeIso a).hom=
@@ -59,23 +60,29 @@ theorem original_projection (a : V⊆U) :
   let P := actualPair a
   let e := cokernel.mapIso (mapComplex (nested a)) (inclusionComplex a) (supportedIso V) (supportedIso U)
     (supportedIso_natural a)
-  change originalProjection a ≫ (nativeToRelative P).val ≫ e.hom ≫ (cokernelToQuotient a).hom=_
-  have h : originalProjection a ≫ (nativeToRelative P).val=
+  let back : nativeRelative (actualPair a) ⟶ cokernel (mapComplex (nested a)) := (nativeToRelative P).val
+  change originalProjection a ≫ back ≫ e.hom ≫ (cokernelToQuotient a).hom=_
+  have h : originalProjection a ≫ back=
       (chainIso (TopCat.of U)).inv ≫ cokernel.π (mapComplex (nested a)) := (nativeToRelative P).property
   have he : cokernel.π (mapComplex (nested a)) ≫ e.hom=(supportedIso U).hom ≫ cokernel.π (inclusionComplex a) := by
     simp [e,cokernel.mapIso]
-  rw [← Category.assoc,h,Category.assoc,← Category.assoc (cokernel.π _) e.hom,he,
-    Category.assoc,cofork_projection]
+  rw [← Category.assoc,h]
+  simp only [Category.assoc]
+  rw [← Category.assoc (cokernel.π _) e.hom,he]
+  simp only [Category.assoc,cofork_projection]
 
 /-- Naturality of the actual relative complex comparison for a nested
 map of subspace pairs. -/
 theorem original_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') :
     SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap (pairArrow a b u v)) IntObject ≫
       (actualRelativeIso b).hom=(actualRelativeIso a).hom ≫ quotientArrow u v := by
-  let F := SSet.chainComplexMap (TopCat.toSSet.map (nested u)) IntObject
-  let G := SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap (pairArrow a b u v)) IntObject
+  let F : Native (TopCat.of U) ⟶ Native (TopCat.of U') :=
+    SSet.chainComplexMap (TopCat.toSSet.map (nested u)) IntObject
+  let G : nativeRelative (actualPair a) ⟶ nativeRelative (actualPair b) := nativeMap (pairArrow a b u v)
+  letI : Epi (originalProjection a) := Cofork.IsColimit.epi
+    ((LocalRelativeHomology.singularPair (actualPair a)).isColimitCokernelCoforkChainComplex IntObject)
   have h : F ≫ originalProjection b=originalProjection a ≫ G :=
-    ((SSetPair.chainComplexFunctorπ IntMod).app IntObject).naturality (LocalRelativeHomology.singularPairMap _)
+    nativeProjection_natural (pairArrow a b u v)
   apply (cancel_epi (originalProjection a)).mp
   change originalProjection a ≫ G ≫ _=originalProjection a ≫ (actualRelativeIso a).hom ≫ _
   calc
@@ -127,8 +134,10 @@ def represented (S : ShortComplex IntMod) (x : S.g.hom.ker) : S.homology :=
   S.homologyπ (S.moduleCatCyclesIso.inv x)
 
 theorem represented_quotient (S : ShortComplex IntMod) (x : S.g.hom.ker) :
-    represented S x=S.moduleCatHomologyIso.inv (S.moduleCatToCycles.range.mkQ x) :=
-  congrArg (fun F : S.moduleCatLeftHomologyData.K ⟶ S.homology => F x) S.moduleCatCyclesIso_inv_π
+    letI : Module ℤ S.g.hom.ker := S.g.hom.ker.module
+    represented S x=S.moduleCatHomologyIso.inv (S.moduleCatToCycles.range.mkQ x) := by
+  letI : Module ℤ S.g.hom.ker := S.g.hom.ker.module
+  exact congrArg (fun F : S.moduleCatLeftHomologyData.K ⟶ S.homology => F x) S.moduleCatCyclesIso_inv_π
 
 theorem represented_natural (f : S ⟶ T) (x : S.g.hom.ker) (y : T.g.hom.ker) (he : f.τ₂ x.val=y.val) :
     ShortComplex.homologyMap f (represented S x)=represented T y := by
@@ -165,9 +174,9 @@ theorem class_natural (u : U⊆U') (v : V⊆V') (k : ℕ) :
 theorem nativeClass_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') (k : ℕ) :
     (LocalRelativeHomology.integral k).map (pairArrow a b u v) ≫ (nativeClassIso b k).hom=
       (nativeClassIso a k).hom ≫ ModuleCat.ofHom (classMove u v k) := by
-  let G := SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap (pairArrow a b u v)) IntObject
+  let G := (LocalRelativeHomology.integral k).map (pairArrow a b u v)
   let Q := quotientArrow u v
-  have hn : HomologicalComplex.homologyMap G k ≫ (actualHomologyIso b k).hom=
+  have hn : G ≫ (actualHomologyIso b k).hom=
       (actualHomologyIso a k).hom ≫ HomologicalComplex.homologyMap Q k := by
     change HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k=
       HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k
@@ -176,7 +185,7 @@ theorem nativeClass_natural (a : V⊆U) (b : V'⊆U') (u : U⊆U') (v : V⊆V') 
       (classIso U V k).inv ≫ ModuleCat.ofHom (classMove u v k) := by
     apply (cancel_mono (classIso U' V' k).hom).mp
     simp only [Category.assoc,Iso.inv_hom_id,Category.comp_id,← class_natural,Iso.inv_hom_id_assoc]
-  change HomologicalComplex.homologyMap G k ≫ (actualHomologyIso b k).hom ≫
+  change G ≫ (actualHomologyIso b k).hom ≫
     (actualShortIso U' V' k).hom ≫ (classIso U' V' k).inv=_
   rw [← Category.assoc,hn,Category.assoc,← Category.assoc (HomologicalComplex.homologyMap Q k),
     short_natural,Category.assoc,hc]
