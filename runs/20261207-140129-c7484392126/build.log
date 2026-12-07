@@ -1,0 +1,2317 @@
+$ lake build CriticalEmbedding.ThirdBatch09.PhysicalStressImage CriticalEmbedding.ThirdBatch09.FullNormalStressKernel CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor
+[exit=0 duration=39.05s]
+⚠ [2498/2567] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2561/2567] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2562/2567] Replayed GlobalEmbedding.Paper.SupportedRadicalClosedIncidence
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2563/2567] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2584/2731] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2587/2731] Replayed GlobalEmbedding.Paper.FreeGramRightInverse
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:69:0: 'GlobalEmbedding.Paper.freeGramInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:70:0: 'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:71:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:72:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2588/2731] Replayed CriticalEmbedding.Foundations.Phase1.ProjectionDerivative
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:53:35: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:109:43: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+⚠ [2589/2731] Replayed GlobalEmbedding.Paper.BilinearContraction
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2590/2731] Replayed GlobalEmbedding.Paper.TensorContraction
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2591/2731] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2598/2731] Replayed GlobalEmbedding.Paper.ContractionCovectorFamily
+warning: src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2599/2731] Replayed CriticalEmbedding.Foundations.Phase1.ProjectionGeometry
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2600/2731] Replayed CriticalEmbedding.Foundations.Phase1.PhysicalReading
+warning: CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:54:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mixedStressPencil_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:60:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mem_mixedStressPencil_ker_iff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2607/2731] Replayed CriticalEmbedding.Foundations.Phase1.MetricProjection
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:104:49: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+⚠ [2608/2731] Replayed CriticalEmbedding.Foundations.Phase1.CovectorReading
+warning: CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:85:43: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:76:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.kernel_section_covector_reading`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2610/2731] Replayed CriticalEmbedding.NewBatch09.Normal.HessianPair
+warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/Normal/HessianPair.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2614/2731] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2641/2731] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2642/2731] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2643/2731] Replayed CriticalEmbedding.Installation.NativeResidual
+warning: CriticalEmbedding/Installation/NativeResidual.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativeResidual.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeResidual.lean:100:0: 'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidual.lean:101:0: 'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeResidual.lean:102:0: 'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3367/3373] Replayed Initialization.Geometry.CoframeFreezing
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Topology.MetricSpace.ProperSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Initialization/Initialization/Geometry/CoframeFreezing.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3369/3373] Replayed CriticalEmbedding.Installation.NativeJets
+warning: CriticalEmbedding/Installation/NativeJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeJets.lean:159:0: 'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:160:0: 'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:161:0: 'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeJets.lean:163:0: 'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3370/3373] Replayed GlobalEmbedding.Paper.FrameCrossProjectionNorm
+warning: src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3371/3373] Replayed GlobalEmbedding.Paper.FrameProjectionGap
+warning: src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3372/3373] Replayed CriticalEmbedding.Installation.FirstJetClass
+warning: CriticalEmbedding/Installation/FirstJetClass.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/FirstJetClass.lean:111:0: 'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FirstJetClass.lean:112:0: 'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FirstJetClass.lean:113:0: 'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FirstJetClass.lean:114:0: 'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FirstJetClass.lean:115:0: 'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3373/3518] Replayed NormalPolar.ConstructionProjectorAlgebra
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3645/3696] Replayed NormalPolar.InverseSqrtSeries
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Analytic.Binomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean: imports `Mathlib.Analysis.Normed.Group.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/InverseSqrtSeries.lean:89:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.norm_sub_sq_lt_one`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3646/3696] Replayed NormalPolar.ConstructionInverseSqrtAlgebra
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3647/3696] Replayed NormalPolar.ConstructionPolarAlgebra
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:18:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_left`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_right`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:82:0: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualAmbientPolar_mul_new`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3649/3696] Replayed Probes.ActualFixedMetricNormalProjection
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:36: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, zero_apply, map_zero, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:63: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:73: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:50:4: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, zero_add, add_zero,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:129:0: 'GlobalEmbedding.Offline.fderiv_actualNormalProjection_fixed_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:130:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalProjection_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualFixedMetricNormalProjection.lean:131:0: 'GlobalEmbedding.Offline.norm_actualNormalProjection_sub_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3655/3696] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3656/3696] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3657/3696] Replayed GlobalEmbedding.Paper.CoerciveInverseBounds
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3658/3696] Replayed Smoothing.WeightedCoerciveInverse
+warning: src/Analysis/Smoothing/WeightedCoerciveInverse.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedCoerciveInverse.lean:46:0: 'GlobalEmbedding.Continuation.actual_coercive_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3659/3696] Replayed GlobalEmbedding.Paper.FiniteCjNorm
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3661/3696] Replayed GlobalEmbedding.Paper.IncrementsWeightedFirstOrder
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:231:0: 'GlobalEmbedding.Paper.increments_first_order_scaled_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:232:0: 'GlobalEmbedding.Paper.increments_first_order_weighted_finiteCj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:234:0: 'GlobalEmbedding.Paper.scaled_finiteCj_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:236:0: 'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean:237:0: 'GlobalEmbedding.Paper.scaled_finiteCj_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3662/3696] Replayed Smoothing.WeightedActualGram
+info: src/Analysis/Smoothing/WeightedActualGram.lean:146:0: 'GlobalEmbedding.Continuation.actual_gram_inverse_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualGram.lean:147:0: 'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3663/3696] Replayed Smoothing.WeightedActualOperations
+info: src/Analysis/Smoothing/WeightedActualOperations.lean:50:0: 'GlobalEmbedding.Continuation.slow_bilinear_jet_bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3664/3696] Replayed Probes.ActualNormalCompression
+info: src/Probes/Probes/ActualNormalCompression.lean:178:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:179:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:180:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:182:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompression.lean:184:0: 'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3665/3696] Replayed Probes.ActualNormalCompressionResponse
+warning: src/Probes/Probes/ActualNormalCompressionResponse.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:163:0: 'GlobalEmbedding.Offline.fderiv_native_inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:164:0: 'GlobalEmbedding.Offline.norm_fderiv_normalProjectionCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:165:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Probes/Probes/ActualNormalCompressionResponse.lean:166:0: 'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_from_frame_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3713/3875] Replayed NormalPolar.ConstructionPositiveBranch
+warning: src/Probes/NormalPolar/ConstructionPositiveBranch.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3717/3875] Replayed CriticalEmbedding.Installation.PolarGap
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/PolarGap.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/PolarGap.lean:140:0: 'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:141:0: 'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:142:0: 'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/PolarGap.lean:143:0: 'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3720/3875] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3721/3875] Replayed CriticalEmbedding.Installation.UniformPolar
+warning: CriticalEmbedding/Installation/UniformPolar.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/UniformPolar.lean:131:0: 'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformPolar.lean:132:0: 'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformPolar.lean:133:0: 'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformPolar.lean:134:0: 'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformPolar.lean:135:0: 'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformPolar.lean:136:0: 'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3722/3875] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3723/3875] Replayed CriticalEmbedding.Installation.NativeNaturality
+warning: CriticalEmbedding/Installation/NativeNaturality.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativeNaturality.lean:170:0: 'CriticalEmbedding.Installation.firstJetNormal_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:171:0: 'CriticalEmbedding.Installation.transportRemainder_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:172:0: 'CriticalEmbedding.Installation.chart_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:173:0: 'CriticalEmbedding.Installation.native_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:174:0: 'CriticalEmbedding.Installation.native_normalSpace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:175:0: 'CriticalEmbedding.Installation.nativeChartPolar_eq_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:176:0: 'CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeNaturality.lean:177:0: 'CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3726/3875] Replayed GlobalEmbedding.Paper.CenteredNormalHessian
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3727/3875] Replayed GlobalEmbedding.Paper.GeneralChartContDiff
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3728/3875] Replayed GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3729/3875] Replayed GlobalEmbedding.Paper.NormalProjectionTangent
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3730/3875] Replayed GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3733/3875] Replayed GlobalEmbedding.Paper.ProjectedHessianChain
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3735/3875] Replayed GlobalEmbedding.Paper.GeneralChartTangentTransport
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3736/3875] Replayed GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3737/3875] Replayed GlobalEmbedding.Paper.GeneralTangentCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3738/3875] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3739/3875] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3740/3875] Replayed GlobalEmbedding.Paper.GeneralTangentTrivialization
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3741/3875] Replayed GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3743/3875] Replayed GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3753/3875] Replayed GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3759/3875] Replayed CriticalEmbedding.Installation.NativeShapeTransform
+info: CriticalEmbedding/Installation/NativeShapeTransform.lean:132:0: 'CriticalEmbedding.Installation.native_hessian_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativeShapeTransform.lean:133:0: 'CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeShapeTransform.lean:134:0: 'CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeShapeTransform.lean:135:0: 'CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativeShapeTransform.lean:136:0: 'CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3763/3875] Replayed GlobalEmbedding.Paper.FixedChartSmoothNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3765/3875] Replayed CriticalEmbedding.Installation.InitialShapeRadius
+info: CriticalEmbedding/Installation/InitialShapeRadius.lean:204:0: 'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/InitialShapeRadius.lean:205:0: 'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/InitialShapeRadius.lean:206:0: 'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/InitialShapeRadius.lean:207:0: 'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/InitialShapeRadius.lean:208:0: 'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3767/3875] Replayed GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3769/3875] Replayed GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3771/3875] Replayed CriticalEmbedding.Installation.DonorJets
+warning: CriticalEmbedding/Installation/DonorJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3773/3875] Replayed CriticalEmbedding.NewBatch09.Normal.StrengthenedFrameShape
+warning: CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3774/3875] Replayed CriticalEmbedding.NewBatch09.Normal.BilinearEntries
+warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3775/3875] Replayed CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms
+warning: CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3780/3875] Replayed CriticalEmbedding.NewBatch09.BilinearSeries
+warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Analysis.Normed.Ring.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/BilinearSeries.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3781/3875] Replayed CriticalEmbedding.NewBatch09.GramOperators
+warning: CriticalEmbedding/NewBatch09/GramOperators.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3782/3875] Replayed CriticalEmbedding.NewBatch09.Normal.NormalStrainJets
+warning: CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3784/3875] Replayed CriticalEmbedding.NewBatch08.PacketWeights
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch08/PacketWeights.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3785/3875] Replayed CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:118:0: 'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:119:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:120:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:121:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3786/3875] Replayed CriticalEmbedding.NewBatch08.PacketPairJets
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:103:0: 'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:104:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch08/PacketPairJets.lean:105:0: 'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3790/3875] Replayed GlobalEmbedding.Paper.ImmersionNormalRank
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3791/3875] Replayed CriticalEmbedding.Convergence.Smoothing.RealGramSmooth
+warning: CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean:53:0: 'CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean:54:0: 'CriticalEmbedding.Convergence.Smoothing.nativeGramPair_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean:55:0: 'CriticalEmbedding.Convergence.Smoothing.nativeGram_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3795/3875] Replayed GlobalEmbedding.Offline.ImmersionRescaling
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:276:0: 'GlobalEmbedding.Offline.contMDiff_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:277:0: 'GlobalEmbedding.Offline.ambientDerivative_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:278:0: 'GlobalEmbedding.Offline.mfderiv_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:279:0: 'GlobalEmbedding.Offline.inducedMetric_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:280:0: 'GlobalEmbedding.Offline.normalSpace_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:281:0: 'GlobalEmbedding.Offline.trueSecondForm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:282:0: 'GlobalEmbedding.Offline.goodCovector_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:283:0: 'GlobalEmbedding.Offline.phaseRegular_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:284:0: 'GlobalEmbedding.Offline.immersion_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:285:0: 'GlobalEmbedding.Offline.norm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:286:0: 'GlobalEmbedding.Offline.phaseRegular_immersion_const_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:287:0: 'GlobalEmbedding.Offline.inducedMetric_inverse_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:288:0: 'GlobalEmbedding.Offline.norm_inverse_rescale_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3796/3875] Replayed GlobalEmbedding.Offline.RepairMetricIdentity
+warning: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:246:0: 'GlobalEmbedding.Offline.ambientDerivative_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:247:0: 'GlobalEmbedding.Offline.ambientDerivative_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:248:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:249:0: 'GlobalEmbedding.Offline.metricCrossTerm_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:250:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:251:0: 'GlobalEmbedding.Offline.repair_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:252:0: 'GlobalEmbedding.Offline.repair_normalized_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:253:0: 'GlobalEmbedding.Offline.repair_initial_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:254:0: 'GlobalEmbedding.Offline.repair_initial_normalized_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3888/4002] Replayed CriticalEmbedding.Correction.Phase1.InterfaceChecks
+warning: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean: imports `Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:78:0: @GlobalEmbedding.Paper.frame_gram_inverse_identities : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (A : E →L[ℝ] F),
+  Function.Injective ⇑A →
+    ((ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A) ∘SL A =
+        ContinuousLinearMap.id ℝ E ∧
+      A ∘SL (ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A = (↑A).range.starProjection
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:79:0: @GlobalEmbedding.Paper.freeGramRightInverse_spec : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] (B : V →L[ℝ] E),
+  Function.Injective ⇑B →
+    ContinuousLinearMap.adjoint B ∘SL GlobalEmbedding.Paper.freeGramRightInverse B = ContinuousLinearMap.id ℝ V
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:80:0: @GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] {P : Type u_3} {H : Type u_4} {M : Type u_5}
+  [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P] [inst_8 : TopologicalSpace H] {I : ModelWithCorners ℝ P H}
+  [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace H M] {s : Set M} (B : M → V →L[ℝ] E),
+  ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ B s →
+    (∀ x ∈ s, Function.Injective ⇑(B x)) →
+      ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ (fun x => GlobalEmbedding.Paper.freeGramRightInverse (B x)) s
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:81:0: @GlobalEmbedding.Paper.smooth_frame_gram_coefficients : ∀ {X : Type u_1} {H : Type u_2} {B : Type u_3} {E : Type u_4}
+  {F : Type u_5} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ X H} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace H B] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : InnerProductSpace ℝ F] [inst_10 : CompleteSpace F] {n : ℕ∞ω} {s : Set B} (A : B → E →L[ℝ] F),
+  ContMDiffOn I 𝓘(ℝ, E →L[ℝ] F) n A s →
+    (∀ x ∈ s, Function.Injective ⇑(A x)) →
+      ContMDiffOn I 𝓘(ℝ, F →L[ℝ] E) n
+        (fun x => (ContinuousLinearMap.adjoint (A x) ∘SL A x).inverse ∘SL ContinuousLinearMap.adjoint (A x)) s
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:82:0: @GlobalEmbedding.Paper.increments_gram_linearized_metric : ∀ {n N : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen Ω →
+    ∀ (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+      ContDiffOn ℝ ∞ F Ω →
+        (∀ y ∈ Ω, Function.Injective ⇑(fderiv ℝ F y)) →
+          ∀ (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+            (ν : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+            (∀ y ∈ Ω, ν y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ x ∈ Ω,
+                DifferentiableAt ℝ u x →
+                  DifferentiableAt ℝ ν x →
+                    ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                      let A := fderiv ℝ F x;
+                      have H := ((fderiv ℝ (fderiv ℝ F) x) v) w;
+                      have Z := fun y => (GlobalEmbedding.Paper.freeGramRightInverse (fderiv ℝ F y)) (u y) + ν y;
+                      HasDerivAt
+                        (fun s =>
+                          ((GlobalEmbedding.Paper.inducedMetric (fun y => F y + s • Z y) x)
+                              ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm v))
+                            ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm w))
+                        (inner ℝ ((fderiv ℝ u x) v) w + inner ℝ ((fderiv ℝ u x) w) v -
+                            2 *
+                              inner ℝ
+                                ((ContinuousLinearMap.adjoint A ∘SL A).inverse ((ContinuousLinearMap.adjoint A) H))
+                                (u x) -
+                          2 * inner ℝ ((↑A).rangeᗮ.starProjection H) (ν x))
+                        0
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:83:0: @GlobalEmbedding.Offline.inducedMetric_add : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (F U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+      ∀ (x : M),
+        GlobalEmbedding.Paper.inducedMetric (F + U) x =
+          GlobalEmbedding.Paper.inducedMetric F x + GlobalEmbedding.Offline.metricCrossTerm F U x +
+            GlobalEmbedding.Paper.inducedMetric U x
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:84:0: @GlobalEmbedding.Offline.inducedMetric_actual_update : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (G S U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ G →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ S →
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+        ∀ (x : M),
+          GlobalEmbedding.Paper.inducedMetric (G + U) x - GlobalEmbedding.Paper.inducedMetric G x -
+              (GlobalEmbedding.Paper.inducedMetric (S + U) x - GlobalEmbedding.Paper.inducedMetric S x) =
+            GlobalEmbedding.Offline.metricCrossTerm (G - S) U x
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:85:0: @SchwartzMap.one_add_le_sup_seminorm_apply : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedField 𝕜] [inst_5 : NormedSpace 𝕜 F] [inst_6 : SMulCommClass ℝ 𝕜 F] {m : ℕ × ℕ} {k n : ℕ},
+  k ≤ m.1 →
+    n ≤ m.2 →
+      ∀ (f : SchwartzMap E F) (x : E),
+        (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤
+          2 ^ m.1 * ((Finset.Iic m).sup fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:86:0: @AddChar.expect_eq_ite : ∀ {G : Type u_1} {R : Type u_2} [inst : AddGroup G] [inst_1 : Fintype G] [inst_2 : Semifield R]
+  [inst_3 : CharZero R] (ψ : AddChar G R), (Finset.univ.expect fun a => ψ a) = if ψ = 0 then 1 else 0
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:89:0: 'GlobalEmbedding.Paper.frame_gram_inverse_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:90:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:91:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:92:0: 'GlobalEmbedding.Paper.smooth_frame_gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:93:0: 'GlobalEmbedding.Paper.increments_gram_linearized_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:94:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:95:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:96:0: 'SchwartzMap.one_add_le_sup_seminorm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:97:0: 'AddChar.expect_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3889/4002] Replayed CriticalEmbedding.Correction.Phase1.TransferChecks
+info: CriticalEmbedding/Correction/Phase1/TransferChecks.lean:108:0: 'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/TransferChecks.lean:109:0: 'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3890/4002] Replayed CriticalEmbedding.Convergence.ErrorTransfer
+info: CriticalEmbedding/Convergence/ErrorTransfer.lean:101:0: 'CriticalEmbedding.Convergence.metricCrossTerm_apply_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransfer.lean:102:0: 'CriticalEmbedding.Convergence.actual_metric_transfer_apply_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransfer.lean:103:0: 'CriticalEmbedding.Convergence.installed_map_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3891/4002] Replayed CriticalEmbedding.Convergence.Checks.ScaleMargins
+info: CriticalEmbedding/Convergence/Checks/ScaleMargins.lean:69:0: 'CriticalEmbedding.Convergence.Checks.blockScaleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3892/4002] Replayed CriticalEmbedding.Convergence.Scales
+warning: CriticalEmbedding/Convergence/Scales.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Scales.lean: imports `Mathlib.Algebra.Order.Ring.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Scales.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Scales.lean:146:0: 'CriticalEmbedding.Convergence.blockExponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:147:0: 'CriticalEmbedding.Convergence.blockExponent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:148:0: 'CriticalEmbedding.Convergence.blockExponent_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:149:0: 'CriticalEmbedding.Convergence.blockExponent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:150:0: 'CriticalEmbedding.Convergence.previousExponentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:151:0: 'CriticalEmbedding.Convergence.carryWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:152:0: 'CriticalEmbedding.Convergence.initial_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:153:0: 'CriticalEmbedding.Convergence.incoming_width_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:154:0: 'CriticalEmbedding.Convergence.incomingExponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:155:0: 'CriticalEmbedding.Convergence.operation_scale_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:156:0: 'CriticalEmbedding.Convergence.observedGrade_le_nextOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:157:0: 'CriticalEmbedding.Convergence.amplitude_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:158:0: 'CriticalEmbedding.Convergence.tendsto_amplitude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:159:0: 'CriticalEmbedding.Convergence.tendsto_blockExponent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Scales.lean:160:0: 'CriticalEmbedding.Convergence.tendsto_observedGrade_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3893/4002] Replayed CriticalEmbedding.Convergence.Smoothing.PhysicalTransport
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:240:0: 'CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:241:0: 'CriticalEmbedding.Convergence.Smoothing.normalized_covariant_pullback_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:242:0: 'CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:243:0: 'CriticalEmbedding.Convergence.Smoothing.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:244:0: 'CriticalEmbedding.Convergence.Smoothing.directional_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:245:0: 'CriticalEmbedding.Convergence.Smoothing.gramPair_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:246:0: 'CriticalEmbedding.Convergence.Smoothing.crossGram_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:247:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_crossGram_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:248:0: 'CriticalEmbedding.Convergence.Smoothing.metricCrossTerm_chart_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3894/4002] Replayed CriticalEmbedding.Convergence.ErrorTransferJets
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:292:0: 'CriticalEmbedding.Convergence.metricCrossTerm_chart_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:293:0: 'CriticalEmbedding.Convergence.metricCrossTerm_chart_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:294:0: 'CriticalEmbedding.Convergence.inducedMetric_chart_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:295:0: 'CriticalEmbedding.Convergence.actual_transfer_chart_eqOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:296:0: 'CriticalEmbedding.Convergence.actual_transfer_chart_jet_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:297:0: 'CriticalEmbedding.Convergence.actual_transfer_chart_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:298:0: 'CriticalEmbedding.Convergence.actual_transfer_chart_weighted_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:299:0: 'CriticalEmbedding.Convergence.actual_transfer_chart_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:300:0: 'CriticalEmbedding.Convergence.inverseChartTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:301:0: 'CriticalEmbedding.Convergence.chartBilinCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:302:0: '_private.CriticalEmbedding.Convergence.ErrorTransferJets.0.CriticalEmbedding.Convergence.chartDirectional_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:303:0: 'CriticalEmbedding.Convergence.widthRatio_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/ErrorTransferJets.lean:304:0: 'CriticalEmbedding.Convergence.operation_transfer_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3895/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3896/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:207:0: 'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:208:0: 'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:209:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3897/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:196:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:197:0: 'CriticalEmbedding.Convergence.Smoothing.forwardChartFrame_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:198:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_via_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:199:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:200:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:202:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTransition_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3898/4002] Replayed CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation
+warning: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:97:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:98:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_coefficient_jet_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:99:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_norm_le_of_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:100:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_bilinear_jet_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3899/4002] Replayed CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
+warning: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:132:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:133:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:134:0: 'CriticalEmbedding.Convergence.Smoothing.nativeGram_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:135:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean:136:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3900/4002] Replayed CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:102:0: 'CriticalEmbedding.Convergence.Smoothing.nativeGramPair_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:103:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_inducedMetric_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:104:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_inducedMetric_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:105:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_metricCrossTerm_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:106:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_metricCrossTerm_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean:107:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorField_comparisonResidual_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3901/4002] Replayed CriticalEmbedding.Convergence.FullTensorTransfer
+info: CriticalEmbedding/Convergence/FullTensorTransfer.lean:146:0: 'CriticalEmbedding.Convergence.incoming_tensor_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/FullTensorTransfer.lean:147:0: 'CriticalEmbedding.Convergence.actual_transfer_full_tensor_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3902/4002] Replayed CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:351:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_observed_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:352:0: 'CriticalEmbedding.Convergence.Smoothing.exists_buffered_maximal_tensor_smoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:353:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorInput_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:354:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:355:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorTerm_observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:356:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_chartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:357:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_coordinates_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:358:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:359:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean:360:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3904/4002] Replayed GlobalEmbedding.Offline.MomentCoefficients
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3906/4002] Replayed GlobalEmbedding.Offline.MomentKernel
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.ContDiff.WithLp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3907/4002] Replayed GlobalEmbedding.Offline.MomentKernelExistence
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3940/4002] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3941/4002] Replayed GlobalEmbedding.Offline.SignedSmoothing
+warning: src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3942/4002] Replayed CriticalEmbedding.Convergence.Smoothing.TensorSymmetry
+warning: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean: imports `Mathlib.Analysis.Normed.Operator.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:102:0: 'CriticalEmbedding.Convergence.Smoothing.bilinear_isSymm_iff_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:103:0: 'CriticalEmbedding.Convergence.Smoothing.bilinearComp_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:104:0: 'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:105:0: 'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:106:0: 'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:107:0: 'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:108:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3943/4002] Replayed CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean:79:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTensorInput_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean:80:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorTerm_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean:81:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean:82:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_smooth_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3944/4002] Replayed CriticalEmbedding.Convergence.Checks.NearUnitMoments
+warning: CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean: imports `Mathlib.Tactic.FunProp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean:90:0: 'CriticalEmbedding.Convergence.Checks.exists_near_unit_moment_dilations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3945/4002] Replayed CriticalEmbedding.Convergence.Checks.WeightedKernel
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:114:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:115:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:116:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:117:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:118:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_homogeneous_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/WeightedKernel.lean:119:0: 'CriticalEmbedding.Convergence.Checks.weightedKernel_integral_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3946/4002] Replayed CriticalEmbedding.Convergence.Checks.UniformMomentKernel
+info: CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean:85:0: 'CriticalEmbedding.Convergence.Checks.exists_uniform_moment_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3947/4002] Replayed CriticalEmbedding.Convergence.Smoothing.MomentCancellation
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:262:0: 'CriticalEmbedding.Convergence.Smoothing.exists_uniform_homogeneous_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:263:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:264:0: 'CriticalEmbedding.Convergence.Smoothing.kernel_vector_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:265:0: 'CriticalEmbedding.Convergence.Smoothing.kernel_frechetTaylor_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:266:0: 'CriticalEmbedding.Convergence.Smoothing.kernel_smoothing_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean:267:0: 'CriticalEmbedding.Convergence.Smoothing.kernel_radial_moment_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3948/4002] Replayed CriticalEmbedding.Convergence.Smoothing.KernelScaling
+info: CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean:75:0: 'CriticalEmbedding.Convergence.Smoothing.inverse_smul_mem_tsupport_of_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean:76:0: 'CriticalEmbedding.Convergence.Smoothing.scaledKernel_tsupport_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean:77:0: 'CriticalEmbedding.Convergence.Smoothing.scaledKernel_integral_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean:78:0: 'CriticalEmbedding.Convergence.Smoothing.exists_kernel_for_all_widths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3949/4002] Replayed GlobalEmbedding.Offline.KernelDerivativeGain
+warning: src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3950/4002] Replayed GlobalEmbedding.Offline.CompactParametricIntegral
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3952/4002] Replayed GlobalEmbedding.Offline.IteratedJetNorms
+warning: src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3954/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:201:0: 'CriticalEmbedding.Convergence.Smoothing.physicalIncrement_jet_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:202:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_eq_signedSmoothing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.sampled_integral_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_affine_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.sampled_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:207:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_value_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:208:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_iteratedFDeriv_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:209:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_low_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:210:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_shifted_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean:211:0: 'CriticalEmbedding.Convergence.Smoothing.exists_uniform_C3_convolution_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3955/4002] Replayed CriticalEmbedding.Convergence.Smoothing.Approximation
+info: CriticalEmbedding/Convergence/Smoothing/Approximation.lean:99:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/Approximation.lean:100:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le_L1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/Approximation.lean:101:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3956/4002] Replayed CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:126:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_L1_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:127:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_low_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:128:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_high_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:129:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_jet_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:130:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_tensor_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean:131:0: 'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_displacement_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3957/4002] Replayed CriticalEmbedding.Convergence.SmoothedCorrectionPair
+info: CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean:85:0: 'CriticalEmbedding.Convergence.incoming_tensor_total_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean:86:0: 'CriticalEmbedding.Convergence.smoothedCorrectionPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean:87:0: 'CriticalEmbedding.Convergence.smoothedCorrectionPair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3958/4002] Replayed CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows
+info: CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:112:0: 'CriticalEmbedding.Convergence.Smoothing.atlasTaylorWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:113:0: 'CriticalEmbedding.Convergence.Smoothing.atlasTaylorWidth_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:114:0: 'CriticalEmbedding.Convergence.Smoothing.atlasTaylorWindow_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:115:0: 'CriticalEmbedding.Convergence.Smoothing.exists_atlasTaylorWindows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3959/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartBounds
+warning: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:287:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_native_C3_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:289:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_native_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:290:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:292:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:293:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_eventuallyEq_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:294:0: 'CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3960/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:526:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_high_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:527:0: 'CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:528:0: 'CriticalEmbedding.Convergence.Smoothing.observedTensor_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:529:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:530:0: 'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateConvolution_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:531:0: 'CriticalEmbedding.Convergence.Smoothing.observedTensor_chartTensorTerm_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:532:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:533:0: 'CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:534:0: 'CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:535:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3961/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean:112:0: 'CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_low_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean:113:0: 'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_native_C3_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3962/4002] Replayed CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean:202:0: 'CriticalEmbedding.Convergence.Smoothing.weighted_sum_local_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean:203:0: 'CriticalEmbedding.Convergence.Smoothing.maximalTransition_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean:204:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_jet_le_of_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean:205:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_native_C3_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean:206:0: 'CriticalEmbedding.Convergence.Smoothing.maximalChartTensorSmoothing_high_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3963/4002] Replayed CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions
+info: CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean:131:0: 'CriticalEmbedding.Convergence.Smoothing.nativeChart_mem_maximalAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean:132:0: 'CriticalEmbedding.Convergence.Smoothing.iteratedFDeriv_nativeTransition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean:133:0: 'CriticalEmbedding.Convergence.Smoothing.exists_nativeTransition_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean:134:0: 'CriticalEmbedding.Convergence.Smoothing.exists_finite_nativeTransition_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3964/4002] Replayed CriticalEmbedding.Convergence.Smoothing.BufferedApproximation
+info: CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean:96:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_cutoff_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean:97:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_cutoff_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean:98:0: 'CriticalEmbedding.Convergence.Smoothing.buffered_tensor_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean:99:0: 'CriticalEmbedding.Convergence.Smoothing.buffered_displacement_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3965/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartApproximation
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean:180:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_eventuallyEq_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean:181:0: 'CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean:182:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean:183:0: 'CriticalEmbedding.Convergence.Smoothing.buffered_displacement_full_jet_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3966/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartApproximationBounds
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean:141:0: 'CriticalEmbedding.Convergence.Smoothing.unit_kernel_ball_segment_buffer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean:142:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_error_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3967/4002] Replayed CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain
+info: CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean:97:0: 'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_all_jet_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean:98:0: 'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_high_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3970/4002] Replayed CriticalEmbedding.Reference.PrimitiveMetricIdentity
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3971/4002] Replayed CriticalEmbedding.Installation.DonorGramJets
+warning: CriticalEmbedding/Installation/DonorGramJets.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3972/4002] Replayed CriticalEmbedding.Installation.NativePhaseJets
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/NativePhaseJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:206:0: 'CriticalEmbedding.Installation.nativePhase_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:207:0: 'CriticalEmbedding.Installation.fderiv_nativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:208:0: 'CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:209:0: 'CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:210:0: 'CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:211:0: 'CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:212:0: 'CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:214:0: 'CriticalEmbedding.Installation.exists_native_sin_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NativePhaseJets.lean:215:0: 'CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3984/4002] Replayed CriticalEmbedding.Installation.DividedResponse
+warning: CriticalEmbedding/Installation/DividedResponse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/DividedResponse.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/DividedResponse.lean: imports `Mathlib.Analysis.Normed.Module.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/DividedResponse.lean:133:0: 'CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3985/4002] Replayed CriticalEmbedding.Installation.NormalResponse
+info: CriticalEmbedding/Installation/NormalResponse.lean:99:0: 'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NormalResponse.lean:100:0: 'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NormalResponse.lean:101:0: 'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3986/4002] Replayed CriticalEmbedding.Installation.NormalColumns
+warning: CriticalEmbedding/Installation/NormalColumns.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/NormalColumns.lean:110:0: 'CriticalEmbedding.Installation.NormalColumns.moving_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NormalColumns.lean:111:0: 'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NormalColumns.lean:112:0: 'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/NormalColumns.lean:113:0: 'CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3987/4002] Replayed CriticalEmbedding.Installation.ShapeResponse
+warning: CriticalEmbedding/Installation/ShapeResponse.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3988/4002] Replayed CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:99:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean:101:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3991/4002] Replayed CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+warning: CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean:156:38: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean:156:42: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean:156:42: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3992/4002] Replayed CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
+warning: CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean:134:32: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+⚠ [4000/4002] Built CriticalEmbedding.ThirdBatch09.PhysicalStressImage (25s)
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:71:83: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:71:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:251:25: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:251:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:401:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.ThirdBatch09.PhysicalStressImage.0.CriticalEmbedding.ThirdBatch09.exists_shape_adjoint_reader`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:512:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 436, num: 11):
+    [reduction] HSMul.hSMul ↦ 436
+    [reduction] SMul.smul ↦ 426
+    [reduction] WithLp.equiv ↦ 426
+    [reduction] Zero.zero ↦ 351
+    [reduction] OfNat.ofNat ↦ 335
+    [reduction] Add.add ↦ 284
+    [reduction] HAdd.hAdd ↦ 284
+    [reduction] NSMul.nsmul ↦ 284
+    [reduction] Mul.mul ↦ 218
+    [reduction] HMul.hMul ↦ 172
+    [reduction] HasQuotient.Quotient ↦ 22
+  [reduction] unfolded reducible declarations (max: 1536, num: 31):
+    [reduction] PiLp ↦ 1536
+    [reduction] inferInstance ↦ 1219
+    [reduction] E ↦ 1164
+    [reduction] EuclideanSpace ↦ 1113
+    [reduction] Equiv.invFun ↦ 804
+    [reduction] Equiv.addCommGroup ↦ 499
+    [reduction] Function.Injective.addCommGroup ↦ 499
+    [reduction] PseudoMetricSpace.replaceUniformity ↦ 479
+    [reduction] Function.Injective.addGroup ↦ 460
+    [reduction] Function.Injective.subNegMonoid ↦ 459
+    [reduction] UniformSpace.comap ↦ 421
+    [reduction] PseudoMetricSpace.replaceBornology ↦ 412
+    [reduction] outParam ↦ 278
+    [reduction] Function.Injective.addZeroClass ↦ 274
+    [reduction] Function.Injective.addMonoid ↦ 270
+    [reduction] Equiv.zero ↦ 268
+    [reduction] Equiv.smul ↦ 264
+    [reduction] UniformSpace.ofCoreEq ↦ 258
+    [reduction] Equiv.add ↦ 256
+    [reduction] Function.Injective.addSemigroup ↦ 256
+    [reduction] NormedAddCommGroup.ofSeparation ↦ 166
+    [reduction] semiOutParam ↦ 64
+    [reduction] FiniteDimensional ↦ 48
+    [reduction] Module.compHom ↦ 48
+    [reduction] Module.restrictScalars ↦ 48
+    [reduction] FunLike ↦ 37
+    [reduction] Prod.fst ↦ 28
+    [reduction] Prod.snd ↦ 28
+    [reduction] WithLp.ofLp ↦ 28
+    [reduction] SymmetricSquare ↦ 23
+    [reduction] Complex.re ↦ 21
+  [type_class] used instances (max: 363, num: 12):
+    [type_class] Complex.instRCLike ↦ 363
+    [type_class] instInnerProductSpaceRealComplex ↦ 202
+    [type_class] Semiring.toModule ↦ 39
+    [type_class] Algebra.id ↦ 34
+    [type_class] NormedCommRing.toSeminormedCommRing ↦ 32
+    [type_class] NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing ↦ 27
+    [type_class] SeminormedCommRing.toNonUnitalSeminormedCommRing ↦ 27
+    [type_class] DenselyNormedField.toNontriviallyNormedField ↦ 26
+    [type_class] RCLike.toInnerProductSpaceReal ↦ 23
+    [type_class] Fin.fintype ↦ 21
+    [type_class] InnerProductSpace.toNormedSpace ↦ 21
+    [type_class] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 21
+  [type_class] max synth pending failures (maxSynthPendingDepth: 1), use `set_option maxSynthPendingDepth <limit>`
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] AddCommGroup ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NormedField ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Fin n → RCLike ℝ
+    [type_class] RCLike ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] AddCommGroup ℝ
+    [type_class] RCLike ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] AddCommGroup ℝ
+    [type_class] Fin n → SeminormedAddCommGroup ℝ
+    [type_class] Fin n → NormedField ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] NormedField ℂ
+  [def_eq] heuristic for solving `f a =?= f b` (max: 256, num: 36):
+    [def_eq] instHAdd ↦ 256
+    [def_eq] Pi.addCommGroup ↦ 214
+    [def_eq] TopologicalSpace.induced ↦ 206
+    [def_eq] Pi.topologicalSpace ↦ 199
+    [def_eq] instHSMul ↦ 183
+    [def_eq] Pi.module ↦ 170
+    [def_eq] WithLp.instModule ↦ 170
+    [def_eq] Ring.toSemiring ↦ 120
+    [def_eq] CommSemiring.toSemiring ↦ 119
+    [def_eq] WithLp.instAddCommGroup ↦ 119
+    [def_eq] CommRing.toRing ↦ 115
+    [def_eq] NSMul.toSMul ↦ 114
+    [def_eq] Semiring.toModule ↦ 85
+    [def_eq] AddCommGroup.toAddCommMonoid ↦ 77
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 76
+    [def_eq] PiLp.instNorm ↦ 72
+    [def_eq] Pi.instZero ↦ 59
+    [def_eq] Zero.toOfNat0 ↦ 59
+    [def_eq] instOfNatAtLeastTwo ↦ 58
+    [def_eq] Pi.instAdd ↦ 57
+    [def_eq] instHMul ↦ 55
+    [def_eq] ContinuousLinearMap.instAddMonoid ↦ 49
+    [def_eq] Semiring.toNonAssocSemiring ↦ 49
+    [def_eq] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 47
+    [def_eq] RingHom.id ↦ 46
+    [def_eq] ContinuousLinearMap.topologicalSpace ↦ 45
+    [def_eq] Semiring.toMonoid ↦ 42
+    [def_eq] Semiring.toAddCommMonoid ↦ 41
+    [def_eq] NormedField.toField ↦ 40
+    [def_eq] ContinuousLinearMap.module ↦ 36
+    [def_eq] NormedSpace.toModule ↦ 35
+    [def_eq] ContinuousLinearMap.addCommGroup ↦ 30
+    [def_eq] ContinuousLinearMap.hasOpNorm ↦ 30
+    [def_eq] ContinuousLinearMap.toPseudoMetricSpace ↦ 30
+    [def_eq] Field.toCommRing ↦ 24
+    [def_eq] SubNegMonoid.toAddMonoid ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean:512:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 786, num: 14):
+    [reduction] HSMul.hSMul ↦ 786
+    [reduction] SMul.smul ↦ 768
+    [reduction] WithLp.equiv ↦ 768
+    [reduction] Zero.zero ↦ 606
+    [reduction] OfNat.ofNat ↦ 604
+    [reduction] Add.add ↦ 527
+    [reduction] HAdd.hAdd ↦ 526
+    [reduction] NSMul.nsmul ↦ 512
+    [reduction] Mul.mul ↦ 420
+    [reduction] HMul.hMul ↦ 339
+    [reduction] LE.le ↦ 57
+    [reduction] norm ↦ 24
+    [reduction] HasQuotient.Quotient ↦ 22
+    [reduction] Set ↦ 21
+  [reduction] unfolded reducible declarations (max: 2016, num: 32):
+    [reduction] PiLp ↦ 2016
+    [reduction] inferInstance ↦ 1931
+    [reduction] E ↦ 1468
+    [reduction] EuclideanSpace ↦ 1410
+    [reduction] Equiv.invFun ↦ 1272
+    [reduction] PseudoMetricSpace.replaceUniformity ↦ 753
+    [reduction] Equiv.addCommGroup ↦ 702
+    [reduction] Function.Injective.addCommGroup ↦ 702
+    [reduction] UniformSpace.comap ↦ 661
+    [reduction] PseudoMetricSpace.replaceBornology ↦ 652
+    [reduction] Function.Injective.addGroup ↦ 650
+    [reduction] Function.Injective.subNegMonoid ↦ 649
+    [reduction] Function.Injective.addZeroClass ↦ 430
+    [reduction] Function.Injective.addMonoid ↦ 426
+    [reduction] Equiv.zero ↦ 424
+    [reduction] Equiv.smul ↦ 420
+    [reduction] Equiv.add ↦ 412
+    [reduction] Function.Injective.addSemigroup ↦ 412
+    [reduction] UniformSpace.ofCoreEq ↦ 407
+    [reduction] outParam ↦ 302
+    [reduction] NormedAddCommGroup.ofSeparation ↦ 285
+    [reduction] Module.compHom ↦ 88
+    [reduction] Module.restrictScalars ↦ 88
+    [reduction] semiOutParam ↦ 68
+    [reduction] FiniteDimensional ↦ 65
+    [reduction] FunLike ↦ 37
+    [reduction] Complex.re ↦ 36
+    [reduction] Prod.fst ↦ 28
+    [reduction] Prod.snd ↦ 28
+    [reduction] WithLp.ofLp ↦ 28
+    [reduction] MetricSpace.ofT0PseudoMetricSpace ↦ 25
+    [reduction] SymmetricSquare ↦ 23
+  [type_class] used instances (max: 363, num: 24):
+    [type_class] Complex.instRCLike ↦ 363
+    [type_class] instInnerProductSpaceRealComplex ↦ 202
+    [type_class] Algebra.id ↦ 57
+    [type_class] Semiring.toModule ↦ 48
+    [type_class] NormedCommRing.toSeminormedCommRing ↦ 47
+    [type_class] NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing ↦ 40
+    [type_class] SeminormedCommRing.toNonUnitalSeminormedCommRing ↦ 40
+    [type_class] InnerProductSpace.toNormedSpace ↦ 36
+    [type_class] RCLike.toInnerProductSpaceReal ↦ 34
+    [type_class] DenselyNormedField.toNontriviallyNormedField ↦ 32
+    [type_class] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 32
+    [type_class] Fin.fintype ↦ 29
+    [type_class] Real.normedCommRing ↦ 27
+    [type_class] fact_one_le_two_ennreal ↦ 25
+    [type_class] SeminormedCommRing.toSeminormedRing ↦ 24
+    [type_class] DenselyNormedField.toNormedField ↦ 23
+    [type_class] NontriviallyNormedField.toNormedField ↦ 23
+    [type_class] RCLike.toDenselyNormedField ↦ 23
+    [type_class] Algebra.to_smulCommClass ↦ 22
+    [type_class] PiLp.normedSpace ↦ 22
+    [type_class] NormedCommRing.toNormedRing ↦ 21
+    [type_class] NormedDivisionRing.toNormedRing ↦ 21
+    [type_class] NormedField.toNormedCommRing ↦ 21
+    [type_class] NormedField.toNormedDivisionRing ↦ 21
+  [type_class] max synth pending failures (maxSynthPendingDepth: 1), use `set_option maxSynthPendingDepth <limit>`
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] AddCommGroup ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NormedField ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Fin n → NormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] AddCommGroup ℝ
+    [type_class] Fin n → RCLike ℝ
+    [type_class] RCLike ℝ
+    [type_class] NormedField ℂ
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] NormedField ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NormedField ℂ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] Fin n → RCLike ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] RCLike ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] CommSemiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] AddCommGroup ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] AddCommGroup ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] RCLike ℝ
+    [type_class] Fin n → SeminormedAddCommGroup ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] AddCommGroup ℝ
+    [type_class] Semiring ℝ
+    [type_class] Fin n → SeminormedAddCommGroup ℝ
+    [type_class] Fin n → NormedField ℝ
+    [type_class] Semiring ℝ
+    [type_class] CommSemiring ℝ
+    [type_class] NontriviallyNormedField ℝ
+    [type_class] CommSemiring ℂ
+    [type_class] Semiring ℝ
+    [type_class] NormedField ℂ
+    [type_class] NormedField ℂ
+    [type_class] NormedField ℂ
+  [def_eq] heuristic for solving `f a =?= f b` (max: 423, num: 43):
+    [def_eq] instHAdd ↦ 423
+    [def_eq] Pi.addCommGroup ↦ 342
+    [def_eq] TopologicalSpace.induced ↦ 326
+    [def_eq] Pi.topologicalSpace ↦ 319
+    [def_eq] WithLp.instModule ↦ 284
+    [def_eq] Pi.module ↦ 281
+    [def_eq] instHSMul ↦ 246
+    [def_eq] WithLp.instAddCommGroup ↦ 182
+    [def_eq] NSMul.toSMul ↦ 156
+    [def_eq] Semiring.toModule ↦ 142
+    [def_eq] CommSemiring.toSemiring ↦ 130
+    [def_eq] Ring.toSemiring ↦ 125
+    [def_eq] CommRing.toRing ↦ 120
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 117
+    [def_eq] PiLp.instNorm ↦ 113
+    [def_eq] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 91
+    [def_eq] instOfNatAtLeastTwo ↦ 83
+    [def_eq] Zero.toOfNat0 ↦ 82
+    [def_eq] Pi.instZero ↦ 80
+    [def_eq] instHMul ↦ 78
+    [def_eq] AddCommGroup.toAddCommMonoid ↦ 78
+    [def_eq] Pi.instAdd ↦ 78
+    [def_eq] RingHom.id ↦ 72
+    [def_eq] ContinuousLinearMap.topologicalSpace ↦ 70
+    [def_eq] ContinuousLinearMap.instAddMonoid ↦ 68
+    [def_eq] ContinuousLinearMap.module ↦ 60
+    [def_eq] ContinuousLinearMap.addCommGroup ↦ 56
+    [def_eq] ContinuousLinearMap.hasOpNorm ↦ 56
+    [def_eq] ContinuousLinearMap.toPseudoMetricSpace ↦ 56
+    [def_eq] PiLp.normedSpace ↦ 50
+    [def_eq] Semiring.toNonAssocSemiring ↦ 49
+    [def_eq] Semiring.toMonoid ↦ 42
+    [def_eq] Semiring.toAddCommMonoid ↦ 41
+    [def_eq] NormedField.toField ↦ 40
+    [def_eq] NormedSpace.toModule ↦ 35
+    [def_eq] ContinuousLinearMap.toNormedSpace ↦ 27
+    [def_eq] NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing ↦ 25
+    [def_eq] NormedCommRing.toSeminormedCommRing ↦ 25
+    [def_eq] SeminormedCommRing.toNonUnitalSeminormedCommRing ↦ 25
+    [def_eq] Field.toCommRing ↦ 24
+    [def_eq] SubNegMonoid.toAddMonoid ↦ 24
+    [def_eq] Pi.instSMul ↦ 22
+    [def_eq] Pi.addMonoid ↦ 21
+  [kernel] unfolded declarations (max: 10081, num: 198):
+    [kernel] Add.add ↦ 10081
+    [kernel] HAdd.hAdd ↦ 10081
+    [kernel] AddHom.toFun ↦ 6370
+    [kernel] DFunLike.coe ↦ 6144
+    [kernel] AddSemigroup.toAdd ↦ 3850
+    [kernel] AddMonoid.toAdd ↦ 3713
+    [kernel] instHAdd ↦ 3653
+    [kernel] Neg.neg ↦ 3164
+    [kernel] SMul.smul ↦ 2887
+    [kernel] HSMul.hSMul ↦ 2867
+    [kernel] SubNegMonoid.toAddMonoid ↦ 2816
+    [kernel] Real.instAdd ↦ 2554
+    [kernel] Equiv.invFun ↦ 2496
+    [kernel] WithLp.ofLp ↦ 2388
+    [kernel] AddCommMonoid.toAddMonoid ↦ 2257
+    [kernel] Equiv.toFun ↦ 2134
+    [kernel] AddGroup.toSubNegMonoid ↦ 2038
+    [kernel] AddCommGroup.toAddGroup ↦ 2029
+    [kernel] SubNegMonoid.toNeg ↦ 1807
+    [kernel] AddCommMagma.toAdd ↦ 1754
+    [kernel] SeminormedAddCommGroup.toAddCommGroup ↦ 1489
+    [kernel] Ring.toNeg ↦ 1483
+    [kernel] inferInstance ↦ 1301
+    [kernel] Ring.toAddCommGroup ↦ 1209
+    [kernel] Real.instAddCommGroup ↦ 1207
+    [kernel] AddMonoid.toAddSemigroup ↦ 1204
+    [kernel] Real.instNeg ↦ 1003
+    [kernel] instHSMul ↦ 995
+    [kernel] ContinuousLinearMap.toLinearMap ↦ 902
+    [kernel] LinearMap.toAddHom ↦ 902
+    [kernel] NegZeroClass.toNeg ↦ 893
+    [kernel] NormedAddCommGroup.toAddCommGroup ↦ 893
+    [kernel] Mul.mul ↦ 878
+    [kernel] HMul.hMul ↦ 869
+    [kernel] NormedAddCommGroup.toSeminormedAddCommGroup ↦ 869
+    [kernel] Equiv.add ↦ 824
+    [kernel] Real.normedAddCommGroup ↦ 794
+    [kernel] SemigroupAction.toSMul ↦ 745
+    [kernel] OfNat.ofNat ↦ 695
+    [kernel] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 686
+    [kernel] NonUnitalNonAssocRing.toAddCommGroup ↦ 668
+    [kernel] NSMul.nsmul ↦ 616
+    [kernel] ZSMul.zsmul ↦ 566
+    [kernel] NormedSpace.toModule ↦ 399
+    [kernel] norm ↦ 382
+    [kernel] MulAction.toSemigroupAction ↦ 372
+    [kernel] DistribMulAction.toMulAction ↦ 371
+    [kernel] MetricSpace.toPseudoMetricSpace ↦ 370
+    [kernel] NormedAddCommGroup.toNorm ↦ 364
+    [kernel] Module.toDistribMulAction ↦ 360
+    [kernel] dist ↦ 356
+    [kernel] PiLp ↦ 354
+    [kernel] AddMonoid.toZero ↦ 338
+    [kernel] SMulZeroClass.toSMul ↦ 334
+    [kernel] AddZeroClass.toZero ↦ 330
+    [kernel] EuclideanSpace ↦ 327
+    [kernel] E ↦ 321
+    [kernel] AddCommGroup.toAddCommMonoid ↦ 313
+    [kernel] SeminormedAddCommGroup.toPseudoMetricSpace ↦ 312
+    [kernel] PseudoMetricSpace.toDist ↦ 298
+    [kernel] ZSMul.toSMul ↦ 296
+    [kernel] NSMul.toSMul ↦ 292
+    [kernel] AddMonoid.toNSMul ↦ 258
+    [kernel] AddZeroClass.toAddZero ↦ 241
+    [kernel] Membership.mem ↦ 240
+    [kernel] AddMonoid.toAddZeroClass ↦ 235
+    [kernel] Zero.zero ↦ 234
+    [kernel] Function.Injective.addMonoid ↦ 232
+    [kernel] Equiv.Neg ↦ 226
+    [kernel] UniformSpace.toTopologicalSpace ↦ 226
+    [kernel] HSub.hSub ↦ 222
+    [kernel] Sub.sub ↦ 222
+    [kernel] Semiring.toModule ↦ 212
+    [kernel] AddZero.toZero ↦ 206
+    [kernel] Real.pseudoMetricSpace ↦ 203
+    [kernel] PseudoMetricSpace.toUniformSpace ↦ 202
+    [kernel] Ring.toZSMul ↦ 199
+    [kernel] Monoid.toMulAction ↦ 198
+    [kernel] SubNegMonoid.toZSMul ↦ 195
+    [kernel] ContinuousLinearMap.add ↦ 186
+    [kernel] NormedAddCommGroup.toMetricSpace ↦ 177
+    [kernel] SeminormedAddCommGroup.toNorm ↦ 172
+    [kernel] Real.norm ↦ 169
+    [kernel] HPow.hPow ↦ 160
+    [kernel] Pow.pow ↦ 160
+    [kernel] MetricSpace.ofT0PseudoMetricSpace ↦ 156
+    [kernel] Real.metricSpace ↦ 156
+    [kernel] ContinuousLinearMap.neg ↦ 137
+    [kernel] Ring.toSub ↦ 130
+    [kernel] NonUnitalSeminormedRing.toPseudoMetricSpace ↦ 124
+    [kernel] SubNegMonoid.toSub ↦ 124
+    [kernel] instHSub ↦ 120
+    [kernel] Function.Injective.subNegMonoid ↦ 120
+    [kernel] Semiring.toAddCommMonoid ↦ 115
+    [kernel] NormedRing.toNorm ↦ 114
+    [kernel] SeminormedRing.toNorm ↦ 114
+    [kernel] AddCommSemigroup.toAddSemigroup ↦ 107
+    [kernel] AddZeroClass.toAdd ↦ 105
+    [kernel] Algebra.toSMul ↦ 105
+    [kernel] DistribSMul.toSMulZeroClass ↦ 105
+    [kernel] Pi.instAdd ↦ 105
+    [kernel] Equiv.smul ↦ 103
+    [kernel] NonUnitalSeminormedRing.toNorm ↦ 103
+    [kernel] DistribMulAction.toDistribSMul ↦ 101
+    [kernel] NormedField.toNormedSpace ↦ 98
+    [kernel] Function.Injective.addGroup ↦ 92
+    [kernel] ContinuousLinearMap.instAddMonoid ↦ 91
+    [kernel] AddCommMonoid.toAddCommSemigroup ↦ 90
+    [kernel] Equiv.zero ↦ 90
+    [kernel] OneHom.toFun ↦ 84
+    [kernel] UniformSpace.ofCoreEq ↦ 83
+    [kernel] WithLp.instMulAction ↦ 81
+    [kernel] Filter.sets ↦ 80
+    [kernel] NatCast.natCast ↦ 78
+    [kernel] InnerProductSpace.toNormedSpace ↦ 74
+    [kernel] SeminormedRing.toPseudoMetricSpace ↦ 74
+    [kernel] Real.instSub ↦ 72
+    [kernel] AddZero.toAdd ↦ 71
+    [kernel] UniformSpace.comap ↦ 71
+    [kernel] WithLp.instDistribMulAction ↦ 69
+    [kernel] PseudoEMetricSpace.toUniformSpace ↦ 68
+    [kernel] Zero.toOfNat0 ↦ 68
+    [kernel] Equiv.addCommGroup ↦ 67
+    [kernel] WithLp.instAddCommGroup ↦ 67
+    [kernel] Function.Injective.addCommGroup ↦ 67
+    [kernel] Semiring.toMonoid ↦ 63
+    [kernel] LE.le ↦ 62
+    [kernel] SubNegZeroMonoid.toNegZeroClass ↦ 62
+    [kernel] SubNegZeroMonoid.toSubNegMonoid ↦ 62
+    [kernel] AddCommSemigroup.toAddCommMagma ↦ 60
+    [kernel] Algebra.toModule ↦ 59
+    [kernel] NormedAlgebra.toNormedSpace ↦ 59
+    [kernel] PiLp.instPseudoMetricSpace ↦ 59
+    [kernel] PseudoMetricSpace.replaceBornology ↦ 59
+    [kernel] PseudoMetricSpace.replaceUniformity ↦ 59
+    [kernel] Ring.toSemiring ↦ 59
+    [kernel] Function.Injective.addZeroClass ↦ 58
+    [kernel] Monoid.toMul ↦ 57
+    [kernel] ContinuousLinearMap.addCommGroup ↦ 54
+    [kernel] UniformSpace.ofCore ↦ 52
+    [kernel] UniformSpace.ofDist ↦ 52
+    [kernel] UniformSpace.ofFun ↦ 52
+    [kernel] WithLp.instSMul ↦ 51
+    [kernel] Pi.addSemigroup ↦ 50
+    [kernel] LinearMap.instFunLike ↦ 49
+    [kernel] LinearMap.instAdd ↦ 47
+    [kernel] WithLp.instModule ↦ 46
+    [kernel] Semiring.toNatCast ↦ 45
+    [kernel] Pi.instNeg ↦ 44
+    [kernel] PiLp.seminormedAddCommGroup ↦ 44
+    [kernel] SubtractionCommMonoid.toSubtractionMonoid ↦ 44
+    [kernel] Function.Injective.addSemigroup ↦ 43
+    [kernel] Pi.instSMul ↦ 39
+    [kernel] FunLike ↦ 38
+    [kernel] PseudoMetricSpace.toPseudoEMetricSpace ↦ 38
+    [kernel] SubtractionMonoid.toSubNegMonoid ↦ 38
+    [kernel] SubtractionMonoid.toSubNegZeroMonoid ↦ 38
+    [kernel] ContinuousLinearMap.toSeminormedAddCommGroup ↦ 37
+    [kernel] Equiv.sub ↦ 36
+    [kernel] CommSemiring.toSemiring ↦ 35
+    [kernel] Pi.addCommGroup ↦ 35
+    [kernel] Pi.addGroup ↦ 35
+    [kernel] Pi.addMonoid ↦ 35
+    [kernel] Pi.subNegMonoid ↦ 35
+    [kernel] Pi.Function.module ↦ 35
+    [kernel] Pi.addZeroClass ↦ 34
+    [kernel] Pi.instZero ↦ 34
+    [kernel] RCLike.toInnerProductSpaceReal ↦ 34
+    [kernel] PiLp.instNorm ↦ 32
+    [kernel] Subtype.val ↦ 32
+    [kernel] Pi.uniformSpace ↦ 31
+    [kernel] ContinuousLinearMap.hasOpNorm ↦ 30
+    [kernel] PiLp.instDist ↦ 30
+    [kernel] PiLp.pseudoMetricAux ↦ 30
+    [kernel] PseudoEMetricSpace.toPseudoMetricSpaceOfDist ↦ 30
+    [kernel] Monoid.toOne ↦ 29
+    [kernel] PiLp.normedSpace ↦ 29
+    [kernel] NegZeroClass.toZero ↦ 28
+    [kernel] Pi.distribMulAction ↦ 28
+    [kernel] Pi.module ↦ 28
+    [kernel] Pi.mulAction ↦ 28
+    [kernel] Semiring.toNonAssocSemiring ↦ 27
+    [kernel] instSMulOfMul ↦ 26
+    [kernel] PiLp.topologicalSpace ↦ 26
+    [kernel] Real.instMul ↦ 26
+    [kernel] instHMul ↦ 24
+    [kernel] AddSubmonoid.toAddSubsemigroup ↦ 24
+    [kernel] AddSubsemigroup.carrier ↦ 24
+    [kernel] ContinuousLinearMap.toPseudoMetricSpace ↦ 24
+    [kernel] PartialOrder.toPreorder ↦ 24
+    [kernel] instMembership ↦ 24
+    [kernel] SetLike.coe ↦ 24
+    [kernel] Submodule.toAddSubmonoid ↦ 24
+    [kernel] NormedField.toNorm ↦ 23
+    [kernel] Pi.instSub ↦ 22
+    [kernel] Preorder.toLE ↦ 22
+    [kernel] CommRing.toRing ↦ 21
+    [kernel] ContinuousLinearMap.addCommMonoid ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+⚠ [4001/4002] Built CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor (34s)
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:144:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:145:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:147:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:148:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:150:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:182:35: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:273:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:276:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:336:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean:338:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4002/4002] Built CriticalEmbedding.ThirdBatch09.FullNormalStressKernel (9.0s)
+warning: CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean:64:51: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (4002 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=5.55s]
+@CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation : ∀ {n p q : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  [inst_3 : BoundarylessManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M] (F : M → CriticalEmbedding.E p)
+  (hF :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E p)) (↑⊤) F),
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M,
+    ∀ x ∈ e.source,
+      ∀ (c : CriticalEmbedding.E n) (s : { r // 0 < r }) (y : CriticalEmbedding.E n),
+        c + ↑s • y = ↑e x →
+          ∀ (μ : ℝ),
+            μ ≠ 0 →
+              ∀ (U : Fin q → CriticalEmbedding.E n → CriticalEmbedding.E p)
+                (W : CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E n →L[ℝ] ℝ)
+                (hW : (ContinuousLinearMap.toLinearMap₁₂ W).IsSymm),
+                have f := CriticalEmbedding.Installation.nativePosition (F ∘ ↑e.symm) c s;
+                have L := (d% fun z => (↑s)⁻¹ • (↑e z - c)) x;
+                (CriticalEmbedding.NewBatch09.bilinearEntries n) W ∈
+                    (↑(CriticalEmbedding.NewBatch09.normalRowEntryMap μ f U y)).range ↔
+                  ∀
+                    (Q :
+                      GlobalEmbedding.Paper.SymmetricSquare
+                        (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)),
+                    (∀ (i : Fin q), inner ℝ (U i y) ↑((GlobalEmbedding.Paper.trueSecondForm F hF x) Q) = 0) →
+                      (GlobalEmbedding.Paper.symmetricBilinearDescend (ContinuousLinearMap.toLinearMap₁₂ W) ⋯)
+                          ((GlobalEmbedding.Paper.symmetricSquareLinearMap ↑L) Q) =
+                        0
+'CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation : ∀ {n p q : ℕ}
+  {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  [inst_3 : BoundarylessManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M] (F : M → CriticalEmbedding.E p)
+  (hF :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E p)) (↑⊤) F),
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M,
+    ∀ (c : CriticalEmbedding.E n) (s : { r // 0 < r }) (μ : ℝ),
+      μ ≠ 0 →
+        ∀ (U : Fin q → CriticalEmbedding.E n → CriticalEmbedding.E p)
+          (W : CriticalEmbedding.E n → CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E n →L[ℝ] ℝ)
+          (O : Set (CriticalEmbedding.E n)),
+          IsOpen O →
+            Set.MapsTo (fun y => c + ↑s • y) O e.target →
+              ContDiffOn ℝ 1 W O →
+                ∀ (hsym : ∀ y ∈ O, (ContinuousLinearMap.toLinearMap₁₂ (W y)).IsSymm),
+                  (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+                    have f := CriticalEmbedding.Installation.nativePosition (F ∘ ↑e.symm) c s;
+                    (∀ (i : Fin q), ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ f y)).rangeᗮ) →
+                      (∀ (i : Fin q),
+                          ContDiffOn ℝ 1 (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ f (U i)) O) →
+                        (∀ y ∈ O, Function.Injective ⇑(CriticalEmbedding.NewBatch09.normalRowEntryMap μ f U y)) →
+                          (∀ (y : CriticalEmbedding.E n) (hy : y ∈ O),
+                              have x := ↑e.symm (c + ↑s • y);
+                              have L := (d% fun z => (↑s)⁻¹ • (↑e z - c)) x;
+                              ∀
+                                (Q :
+                                  GlobalEmbedding.Paper.SymmetricSquare
+                                    (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)),
+                                (∀ (i : Fin q),
+                                    inner ℝ (U i y) ↑((GlobalEmbedding.Paper.trueSecondForm F hF x) Q) = 0) →
+                                  (GlobalEmbedding.Paper.symmetricBilinearDescend
+                                        (ContinuousLinearMap.toLinearMap₁₂ (W y)) ⋯)
+                                      ((GlobalEmbedding.Paper.symmetricSquareLinearMap ↑L) Q) =
+                                    0) →
+                            Set.EqOn
+                              (fun y =>
+                                μ⁻¹ •
+                                  CriticalEmbedding.NewBatch09.normalMixedTensor f
+                                    (fun z =>
+                                      ∑ i,
+                                        (CriticalEmbedding.NewBatch09.inImageNormalCoefficient μ f U W z).ofLp i •
+                                          U i z)
+                                    y)
+                              (fun y => -W y) O
+'CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds : ∀ {n : ℕ} {S : Type u_1}
+  [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare (CriticalEmbedding.E n)),
+  ∃ K,
+    0 < K ∧
+      ∀ (q N r : ℕ) (b μ : ℝ),
+        1 ≤ r →
+          0 ≤ b →
+            ∀ (Ω : Set (CriticalEmbedding.E n)),
+              IsOpen Ω →
+                ∀ (F : CriticalEmbedding.E n → CriticalEmbedding.E N)
+                  (frame : CriticalEmbedding.E n → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E N)
+                  (strength : CriticalEmbedding.E n → CriticalEmbedding.E q →L[ℝ] CriticalEmbedding.E q)
+                  (B : CriticalEmbedding.E n → S →L[ℝ] CriticalEmbedding.E q),
+                  (∀ y ∈ Ω,
+                      ∀ (v z : CriticalEmbedding.E n),
+                        (B y) (j.symm (((GlobalEmbedding.Paper.symmetricSquareProduct (CriticalEmbedding.E n)) v) z)) =
+                          μ⁻¹ •
+                            (ContinuousLinearMap.adjoint (frame y ∘SL strength y))
+                              ((↑(fderiv ℝ F y)).rangeᗮ.starProjection (((fderiv ℝ (fderiv ℝ F) y) v) z))) →
+                    have U := fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1));
+                    ∀ (R : Fin q → ℝ),
+                      (∀ (i : Fin q),
+                          ContDiffOn ℝ (↑r) (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ F (U i)) Ω) →
+                        (∀ (i : Fin q),
+                            ∀ y ∈ Ω,
+                              b ^ (r - 1) *
+                                  ‖iteratedFDeriv ℝ r (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ F (U i))
+                                      y‖ ≤
+                                R i) →
+                          ContDiffOn ℝ (↑r) B Ω ∧ ∀ y ∈ Ω, b ^ (r - 1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i
+'CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero : ∀ {n p q : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  [inst_3 : BoundarylessManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M] (F : M → CriticalEmbedding.E p)
+  (hF :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E p)) (↑⊤) F),
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M,
+    ∀ (c : CriticalEmbedding.E n) (s : { r // 0 < r }) (z : ↑e.target) (μ : ℝ)
+      (U : Fin q → CriticalEmbedding.E n → CriticalEmbedding.E p),
+      q = p - n →
+        have x := ↑e.symm ↑z;
+        have y := (↑s)⁻¹ • (↑z - c);
+        have f := CriticalEmbedding.Installation.nativePosition (F ∘ ↑e.symm) c s;
+        Function.Injective ⇑(mfderiv% F x) →
+          (∀ (i : Fin q), U i y ∈ GlobalEmbedding.Paper.normalSpace F x) →
+            Function.Injective ⇑(CriticalEmbedding.NewBatch09.normalRowEntryMap μ f U y) →
+              ∀
+                (Q :
+                  GlobalEmbedding.Paper.SymmetricSquare
+                    (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)),
+                (∀ (i : Fin q), inner ℝ (U i y) ↑((GlobalEmbedding.Paper.trueSecondForm F hF x) Q) = 0) ↔
+                  (GlobalEmbedding.Paper.trueSecondForm F hF x) Q = 0
+'CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation : ∀ {n p q : ℕ}
+  {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  [inst_3 : BoundarylessManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M] (F : M → CriticalEmbedding.E p)
+  (hF :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E p)) (↑⊤) F),
+  ∀ e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M,
+    ∀ (c : CriticalEmbedding.E n) (s : { r // 0 < r }) (μ : ℝ),
+      μ ≠ 0 →
+        ∀ (U : Fin q → CriticalEmbedding.E n → CriticalEmbedding.E p)
+          (W : CriticalEmbedding.E n → CriticalEmbedding.E n →L[ℝ] CriticalEmbedding.E n →L[ℝ] ℝ),
+          q = p - n →
+            ∀ (O : Set (CriticalEmbedding.E n)),
+              IsOpen O →
+                Set.MapsTo (fun y => c + ↑s • y) O e.target →
+                  (∀ y ∈ O, Function.Injective ⇑(mfderiv% F (↑e.symm (c + ↑s • y)))) →
+                    ContDiffOn ℝ 1 W O →
+                      ∀ (hsym : ∀ y ∈ O, (ContinuousLinearMap.toLinearMap₁₂ (W y)).IsSymm),
+                        (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+                          have f := CriticalEmbedding.Installation.nativePosition (F ∘ ↑e.symm) c s;
+                          (∀ (i : Fin q), ∀ y ∈ O, U i y ∈ (↑(fderiv ℝ f y)).rangeᗮ) →
+                            (∀ (i : Fin q),
+                                ContDiffOn ℝ 1 (CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ f (U i)) O) →
+                              (∀ y ∈ O, Function.Injective ⇑(CriticalEmbedding.NewBatch09.normalRowEntryMap μ f U y)) →
+                                (∀ (y : CriticalEmbedding.E n) (hy : y ∈ O),
+                                    have x := ↑e.symm (c + ↑s • y);
+                                    have L := (d% fun z => (↑s)⁻¹ • (↑e z - c)) x;
+                                    ∀ Q ∈ (GlobalEmbedding.Paper.trueSecondForm F hF x).ker,
+                                      (GlobalEmbedding.Paper.symmetricBilinearDescend
+                                            (ContinuousLinearMap.toLinearMap₁₂ (W y)) ⋯)
+                                          ((GlobalEmbedding.Paper.symmetricSquareLinearMap ↑L) Q) =
+                                        0) →
+                                  Set.EqOn
+                                    (fun y =>
+                                      μ⁻¹ •
+                                        CriticalEmbedding.NewBatch09.normalMixedTensor f
+                                          (fun z =>
+                                            ∑ i,
+                                              (CriticalEmbedding.NewBatch09.inImageNormalCoefficient μ f U W z).ofLp i •
+                                                U i z)
+                                          y)
+                                    (fun y => -W y) O
+'CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (q L : ℕ) (P T B a R α : ℝ),
+  0 ≤ P →
+    0 ≤ T →
+      0 < a →
+        0 < α →
+          ∃ ρ,
+            0 < ρ ∧
+              ρ ≤ 1 ∧
+                ∀ (M₀ : ℕ) (s : { r // 0 < r }) (μ : ℝ),
+                  0 < μ →
+                    μ ≤ 1 →
+                      ∀ (b τ : ℝ),
+                        0 < b →
+                          0 < τ →
+                            2 * b ≤ τ →
+                              ∀ (ι : Type u_2) [inst_3 : Fintype ι]
+                                (part : SmoothPartitionOfUnity ι (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M)
+                                (e : ι → OpenPartialHomeomorph M (CriticalEmbedding.E n)),
+                                (∀ (i : ι),
+                                    e i ∈
+                                      IsManifold.maximalAtlas (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M) →
+                                  (part.IsSubordinate fun i => (e i).source) →
+                                    ∀ (θ : ι → CriticalEmbedding.E n → ℝ),
+                                      (∀ (i : ι), ContDiff ℝ (↑⊤) (θ i)) →
+                                        (∀ (i : ι), HasCompactSupport (θ i)) →
+                                          (∀ (i : ι), tsupport (θ i) ⊆ (e i).target) →
+                                            (∀ (i : ι),
+                                                ∀ x ∈ tsupport ⇑(part i),
+                                                  Set.EqOn (θ i) (fun x => 1) (Metric.ball (↑(e i) x) τ)) →
+                                              ∀ (F W : M → CriticalEmbedding.E (CriticalEmbedding.criticalDim n)),
+                                                ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                    (modelWithCornersSelf ℝ
+                                                      (CriticalEmbedding.E (CriticalEmbedding.criticalDim n)))
+                                                    (↑⊤) F →
+                                                  ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                      (modelWithCornersSelf ℝ
+                                                        (CriticalEmbedding.E (CriticalEmbedding.criticalDim n)))
+                                                      (↑⊤) W →
+                                                    (∀ (i : ι),
+                                                        ∀ j ≤ 3,
+                                                          ∀
+                                                            z ∈
+                                                              CriticalEmbedding.Convergence.Smoothing.atlasTaylorWindow
+                                                                part e i τ,
+                                                            ‖iteratedFDeriv ℝ j (W ∘ ↑(e i).symm) z‖ ≤ ρ) →
+                                                      ∀
+                                                        (D :
+                                                          CriticalEmbedding.Correction.Phase1.SymmetricTensorSection),
+                                                        ∀
+                                                          d ∈
+                                                            IsManifold.maximalAtlas
+                                                              (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M,
+                                                          ∀ (c : CriticalEmbedding.E n)
+                                                            (O : Set (CriticalEmbedding.E n)),
+                                                            IsOpen O →
+                                                              have ob :=
+                                                                CriticalEmbedding.Convergence.Smoothing.nativeChart d c
+                                                                  s;
+                                                              O ⊆ ob.target →
+                                                                (∀ y ∈ O, ⋯.card ≤ L) →
+                                                                  (∀ y ∈ O, ∀ (i : ι), ⋯) →
+                                                                    (∀ y ∈ O, ⋯) →
+                                                                      have f :=
+                                                                        CriticalEmbedding.Installation.nativePosition ⋯
+                                                                          c s;
+                                                                      ⋯ → ⋯
+'CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound : ∀ {n : ℕ}
+  {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (q L : ℕ) (P T B₀ a R α : ℝ),
+  0 ≤ P →
+    0 ≤ T →
+      0 < a →
+        0 < α →
+          ∃ ρ,
+            0 < ρ ∧
+              ρ ≤ 1 ∧
+                ∀ (M₀ J : ℕ) (P' T' Hf : ℝ),
+                  0 ≤ P' →
+                    0 ≤ T' →
+                      ∃ KH,
+                        0 < KH ∧
+                          ∃ KP,
+                            0 < KP ∧
+                              ∀ (V Rold : Fin q → ℝ) (Tf : ℝ) (s σ : { r // 0 < r }) (μ b τ : ℝ),
+                                0 < μ →
+                                  μ ≤ 1 →
+                                    0 < b →
+                                      b ≤ 1 →
+                                        ↑σ ≤ b →
+                                          0 < τ →
+                                            2 * b ≤ τ →
+                                              ∀ (ι : Type u_2) [inst_3 : Fintype ι]
+                                                (part :
+                                                  SmoothPartitionOfUnity ι
+                                                    (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) M)
+                                                (e : ι → OpenPartialHomeomorph M (CriticalEmbedding.E n)),
+                                                (∀ (i : ι),
+                                                    e i ∈
+                                                      IsManifold.maximalAtlas
+                                                        (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M) →
+                                                  (part.IsSubordinate fun i => (e i).source) →
+                                                    ∀ (θ : ι → CriticalEmbedding.E n → ℝ),
+                                                      (∀ (i : ι), ContDiff ℝ (↑⊤) (θ i)) →
+                                                        (∀ (i : ι), HasCompactSupport (θ i)) →
+                                                          (∀ (i : ι), tsupport (θ i) ⊆ (e i).target) →
+                                                            (∀ (i : ι),
+                                                                ∀ x ∈ tsupport ⇑(part i),
+                                                                  Set.EqOn (θ i) (fun x => 1)
+                                                                    (Metric.ball (↑(e i) x) τ)) →
+                                                              ∀
+                                                                (F W :
+                                                                  M →
+                                                                    CriticalEmbedding.E
+                                                                      (CriticalEmbedding.criticalDim n)),
+                                                                ContMDiff
+                                                                    (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                                    (modelWithCornersSelf ℝ
+                                                                      (CriticalEmbedding.E
+                                                                        (CriticalEmbedding.criticalDim n)))
+                                                                    (↑⊤) F →
+                                                                  ContMDiff
+                                                                      (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                                      (modelWithCornersSelf ℝ
+                                                                        (CriticalEmbedding.E
+                                                                          (CriticalEmbedding.criticalDim n)))
+                                                                      (↑⊤) W →
+                                                                    (∀ (i : ι), ∀ k ≤ 3, ⋯) →
+                                                                      ∀
+                                                                        (D :
+                                                                          CriticalEmbedding.Correction.Phase1.SymmetricTensorSection)
+                                                                        (d :
+                                                                          OpenPartialHomeomorph M
+                                                                            (CriticalEmbedding.E n)),
+                                                                        ⋯ → ⋯
+'CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

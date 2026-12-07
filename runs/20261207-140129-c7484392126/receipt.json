@@ -1,0 +1,79 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T14:02:31Z",
+  "commit_sha": "4028c3b9ccf3ba54b938cb40b43b07a8e949ebf7",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 51,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+    "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
+    "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+    "CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds",
+    "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero",
+    "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
+    "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean": {
+      "bytes": 28626,
+      "git_blob_sha": "7be48bf5dc93c29ea221b666d1782db4c28909b4"
+    },
+    "CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean": {
+      "bytes": 7382,
+      "git_blob_sha": "d20335222dd7717ebfe4e9d51faa93033b5d72a6"
+    },
+    "CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean": {
+      "bytes": 27506,
+      "git_blob_sha": "0169428a151bcb46f63449d3da4893efa994190d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch09.PhysicalStressImage CriticalEmbedding.ThirdBatch09.FullNormalStressKernel CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+      "exit_code": 0,
+      "duration_sec": 39.05,
+      "output_bytes": 169922
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 5.55,
+      "output_bytes": 23451
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.47
+}
