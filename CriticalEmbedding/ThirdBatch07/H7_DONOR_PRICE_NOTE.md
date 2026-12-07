@@ -318,3 +318,63 @@ old positive jets, supported reference row and divided final-reader budget from 
 installed map and history. The pre-C leading coefficient and post-C constants retain
 their original order of choice. This head does not supply that geometric history,
 the final scalar summation, or the unconditional global theorem.
+
+## Phase 2: obtain the terminal reader price from the actual normal polar
+
+The next mainline assembly extends the same production module
+`CriticalEmbedding/ThirdBatch07/StrongDonorHessian.lean` by importing the existing
+`CriticalEmbedding.ThirdBatch09.WeightedPolarResponse`. It reuses the D/V/W context
+above and freezes the following single public statement before implementation.
+
+```lean
+theorem CriticalEmbedding.ThirdBatch07.strong_donor_hessian_polar_terminal_jets
+    (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K > (0 : ℝ), ∀ (O S : Set D), IsOpen O → S ⊆ O →
+      ∀ (μ C t A B Q M_U : ℝ), 0 < μ → μ ≤ 1 → 0 < C →
+      ∀ (f u : D → V) (b : D → ℝ) (U : D → V)
+        (L₀ : D → V →L[ℝ] W) (u₀ : W),
+      ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ u O →
+      (∀ x ∈ O, ∀ v : D, a * ‖v‖ ≤ ‖fderiv ℝ f x v‖) →
+      (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a/12) →
+      WeightedJetBound (J+1) nativeScale O (fderiv ℝ f) M →
+      WeightedJetBound (J+1) nativeScale O (fderiv ℝ u) M →
+      JetBudget (J+2) nativeScale O S b B → ContDiffOn ℝ (J+2 : ℕ) U O →
+      positiveJets (J+1) S U (t*Q) → JetBudget J nativeScale O S L₀ A →
+      (∀ x ∈ O ∩ tsupport b, L₀ x (U x) = C⁻¹ • u₀) →
+      (∀ x ∈ S, ‖U x‖ ≤ M_U) →
+      (∀ x ∈ O, (L₀ x).comp
+        (PolarGap.firstJetNormal (fderiv ℝ f x)).starProjection = L₀ x) →
+      let T := fun x : D => GlobalEmbedding.NormalPolar.actualPolarOperator
+        (PolarGap.firstJetNormal (fderiv ℝ (f + μ • u) x)).starProjection
+        (PolarGap.firstJetNormal (fderiv ℝ f x)).starProjection
+      let L₁ := fun x : D => (L₀ x).comp (ContinuousLinearMap.adjoint (T x))
+      let Z := DonorJets.position U b μ C
+      JetBudget J nativeScale O S
+        (fun x => μ⁻¹ •
+          ((ContinuousLinearMap.compL ℝ D V W (L₁ x)).comp
+            (fderiv ℝ (fderiv ℝ Z) x)))
+        (B*‖u₀‖/(2*C^2) + 3*((2:ℝ)^J)^2*A*B*(t*Q)/(2*C)
+          + 4*μ*((2:ℝ)^J)^2*((2:ℝ)^J*A*K)*B*max M_U (t*Q)/(2*C))
+```
+
+The scalar K is chosen from the prescribed first-array class, before the actual maps,
+open domain and defect scale. The full-O hypotheses and the bare bound
+`‖fderiv ℝ u x‖ ≤ a/12` are exactly the corresponding WPR1 obligations.
+Here u is the same whole update occurring in `f + μ • u`; it is not silently
+replaced by the isolated donor Z divided by μ.
+
+The existing response theorem supplies the full-O budget of
+`NormalResponse.frameResponse (fderiv ℝ f) (fderiv ℝ u) μ`.
+The existing actual-normal-response germ identity identifies it with
+`μ⁻¹ • (T - P₀)` on O. Real adjoint preserves this price; bilinear composition
+with the actual old reader has price `2^J*A*K`.
+Since P₀ is self-adjoint and `L₀.comp P₀ = L₀`, the resulting function is exactly
+`μ⁻¹ • (L₁ - L₀)`. Apply the previously frozen terminal-reader theorem to the
+same donor Z. This is a derivation of its difference budget from the actual
+geometric response, not a renamed output-budget hypothesis.
+
+The original I02 owner must still identify its transported frame rows with this
+same actual polar and common strength matrix. If the strength matrix or output
+coordinates change, their true additional variation is not covered by this head.
+No rescaling of the bare update or relaxation of the a/12 bound is assumed.
+All geometric construction and the unconditional Theorem 1 remain open.
