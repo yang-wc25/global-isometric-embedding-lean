@@ -1,4 +1,14 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedSubspaceChains
+import CriticalEmbedding.Coefficients.SignedRelativeChains
+import CriticalEmbedding.Coefficients.NormalMatrixCharacter
+import CriticalEmbedding.Coefficients.NormalOrientationClass
+import CriticalEmbedding.Coefficients.NativeMarkedLocalHomology
+import CriticalEmbedding.Coefficients.NonpolarIncidenceCharts
+import CriticalEmbedding.Coefficients.RelativeChartAvoidance
+import CriticalEmbedding.Coefficients.NativeSimplexCarriers
+import CriticalEmbedding.Coefficients.NativeColorCores
+import CriticalEmbedding.Coefficients.NativeColorSection
 import CriticalEmbedding.Coefficients.SignedSupportExcision
 import CriticalEmbedding.Coefficients.RelativeClassTransport
 import CriticalEmbedding.Coefficients.NormalSuspensionNaturality
@@ -531,4 +541,13 @@ The original exceptional locus is closed on both energy spaces and
 their marking pullbacks, and its smooth covers use actual sphere charts.
 On every compact material slab a finite open cover has a subordinate
 normalized colored refinement with one active term per color.
+Signed chains on actual invariant subspaces identify naturally with
+their support modules. The relative quotient is the original cokernel,
+and signed two-open excision is induced by its actual chain inclusion.
+Every invertible matrix acts on the normal generator by its determinant
+sign, identifying original local relative homology with the marked
+orientation lattice. The genuine nonpolar incidence has local charts
+of its own dimension. Relative chart avoidance fixes prescribed compact
+boundary data, while colorful cores and face-compatible maps assemble
+an actual continuous section once the required face fillings are supplied.
 -/

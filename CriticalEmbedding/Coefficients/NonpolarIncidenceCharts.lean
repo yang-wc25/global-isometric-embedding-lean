@@ -1,0 +1,274 @@
+import CriticalEmbedding.Coefficients.EnergyChartCovers
+
+/-! Smooth charts of the actual nonpolar marked incidence on independent
+energy spheres. The equations are regular even at low coefficient ranks.
+The exceptional images are counted in tangent coordinates of the incidence. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace
+
+/-- Nonpolar four-column heights give arbitrary first readings with all
+radii fixed. The specified polynomial offset stays fixed as well. -/
+theorem energyProduct_nonpolar_read_onto {n w : ℕ} {V : Type*}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    (R : OldLine n → ℝ) (hR : ∀ i,0<R i) (a : EnergySphereProduct (V := EnergyColumnSpace V) R)
+    (row : OldLine n → Module.Dual ℝ (Fin w → ℝ)) (l : V) (hl : l≠0)
+    (r : OldLine n → FourEnergy) (hr : ∀ i,r i≠0) (off : Fin w → ℝ)
+    (j : OldLine n) (k : ℕ) (hk : k≤Fintype.card (OldLine n)-1) (κ : ℝ) (hκ : 0<κ)
+    (floor : ∀ s : Finset (OldLine n),s.card=k → ∀ v,κ*‖v‖^2≤∑ i∈s,(row i v)^2)
+    (np : ∀ i,i≠j → a.val i-physicalAxis l (r i) (a.val i)≠0) :
+    Surjective (fderiv ℝ (fun t => columnFirstRead row l r (energyHemisphereFamily R a.val t)+off) 0) := by
+  let B i := (energyColumnEquiv (V := V)).symm (a.val i)
+  have columns (i) : fourEnergyColumns (B i)=a.val i := (energyColumnEquiv (V := V)).apply_symm_apply _
+  have eligible (i : OldLine n) (hi : i≠j) :
+      heightRieszColumns l (r i)∉Submodule.span ℝ {fourEnergyColumns (B i)} := by
+    rw [columns]
+    exact nonpolar_riesz_not_in_span hl (hr i) (np i hi)
+  have deriv := (((columnFirstRead row l r).hasFDerivAt.comp 0
+    (energyHemisphere_derivative R hR a.val)).add_const off).fderiv
+  intro y
+  obtain ⟨H,_,tan,hit⟩ := exists_nonpolar_readings_with_fixed_coefficient row j k hk κ hκ floor
+    B l r eligible 0 (map_zero _) ((dualEntries w).symm y)
+  let v : EnergyTangentProduct a.val := fun i => ⟨fourEnergyColumns (H i),by
+    change inner ℝ (a.val i) (fourEnergyColumns (H i))=0
+    rw [← columns i]
+    exact tan i⟩
+  have hH : scalarIncidenceVariation row l r H=(dualEntries w).symm y := LinearMap.ext hit
+  refine ⟨v,?_⟩
+  rw [deriv]
+  change columnFirstRead row l r (fun i => fourEnergyColumns (H i))=y
+  rw [columnFirstRead_on_columns,hH,LinearEquiv.apply_symm_apply]
+
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Ang" => (Fin (n/20) → ℝ)
+local notation "Host" => HeldChartMark E₀ (n/20)
+local notation "Y₀" => StressCoordinateModel n
+local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "FC" => (Fin (2*n-1) → ℝ)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+
+local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
+local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Offset" => originalNominatedOffset x s c b
+local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
+local notation "Mark" => (Ang × Nrm x)
+local notation "FullMark" => (Mark × Pol)
+
+local notation "Model" => ProjectorModel n (n-1)
+local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+
+variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R)
+local notation "Tg" => EnergyTangentProduct a.val
+local notation "Par" => (Tg × Pol)
+variable (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
+
+local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
+variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  (pol : P →L[ℝ] Pol) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R pol
+local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Chart" => originalProjectorChart z.oldRows basis idx
+local notation "Rep" => energyHemisphereFamily R a.val
+
+local notation "InChart" => chartNonpolarIncidence D raw z m ρ sf θ d ds δ C code ε x s c R a basis pol idx
+local notation "Joint" => ((Tg×P)×Model)
+
+/-- Original equations on the same actual polynomial slice and projector
+chart. The cases of the zero map and identity map give the small and large
+incidence, respectively. -/
+def nonpolarChartEquations (fr : Fr) (q : Joint) : FC :=
+  spherePolynomialEquation D raw z sf ds x s c b R a basis idx.pivot fr ((q.1.1,pol q.1.2),q.2)
+
+local notation "Eqn" => nonpolarChartEquations D raw z sf ds x s c b R a basis pol idx
+
+private theorem nonpolar_chart_open (hR : ∀ i,0<R i) :
+    IsOpen {q : Joint | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0} := by
+  let l (q : Joint) := chartLeft basis idx.pivot q.2.2
+  let angle (q : Joint) := AngleLift q.2.1
+  have hl : Continuous l := (chartLeft_smooth basis idx.pivot).continuous.comp (continuous_snd.comp continuous_snd)
+  have hr : Continuous angle := continuous_pi fun i => Real.Angle.continuous_coe.comp
+    ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
+  have ha : Continuous (fun q : Joint => Rep q.1.1) :=
+    (energyHemisphere_smooth R hR a.val).continuous.comp (continuous_fst.comp continuous_fst)
+  exact isOpen_nonpolar_chart z.oldRows l angle (fun q : Joint => Rep q.1.1) hl
+    (fun q => chartLeft_ne basis idx.pivot q.2.2) hr ha
+
+/-- At every nonpolar marked point, all of the original first equations
+are independent on the sphere variables. The zero set in the genuine
+marked incidence is precisely the tangent-coordinate slice. -/
+theorem nonpolar_incidence_coordinates (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (p : P) (k : Model) (mem : ((0,p),k)∈InChart) :
+    let q₀ : Joint := ((0,p),k)
+    let cod := n+1-n/20
+    ∃ (fr : Fr) (O : Set Joint) (H : ResidualCoordinates (Eqn fr) q₀ O),
+      IsOpen O ∧ Surjective (fderiv ℝ (fun v : Tg => Eqn fr ((v,p),k)) 0) ∧
+      Module.finrank ℝ (fderiv ℝ (Eqn fr) q₀).ker+cod=Module.finrank ℝ (Tg×P) ∧
+      (∀ q∈H.chart.source,q∈InChart ↔ (H.chart q).2=0) ∧
+      (∀ t,(t,0)∈H.chart.target → H.chart.symm (t,0)∈InChart) := by
+  intro q₀ cod
+  obtain ⟨U,openU,atU,_,fr,smooth,ker,read,_,spans,_,_,_⟩ := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  let S := Eqn fr
+  let foot (q : Joint) := yAt q.2.1
+  let pin (q : Joint) : Par×Model := ((q.1.1,pol q.1.2),q.2)
+  have hpin : ContDiff ℝ ∞ pin := ((contDiff_fst.comp contDiff_fst).prodMk
+    (pol.contDiff.comp (contDiff_snd.comp contDiff_fst))).prodMk contDiff_snd
+  let active : Set Joint := {q | ∀ i,Rep q.1.1 i-(Chart q.2).val.2.2 i (Rep q.1.1 i)≠0}
+  let O : Set Joint := (foot ⁻¹' U) ∩ (Prod.snd ⁻¹' Chart.source) ∩ active
+  have openO : IsOpen O := ((openU.preimage (continuous_const.prodMk
+    ((continuous_fst.comp continuous_snd).prodMk continuous_const))).inter (Chart.open_source.preimage continuous_snd)).inter
+      (nonpolar_chart_open z x R a basis idx hR)
+  have center : q₀∈O := ⟨⟨atU,mem.1⟩,mem.2.1⟩
+  have sm : ContDiffOn ℝ ∞ S O := (spherePolynomialEquation_smooth D raw z sf ds x s c b R a basis
+    idx.pivot hR fr U smooth read).comp hpin.contDiffOn (fun _ h => h.1.1)
+  have rootEq (q : Joint) (hq : q∈O) : S q=0 ↔ q∈InChart := by
+    have eq := root_frame_iff D raw z m ρ sf θ d ds δ C code ε x s c b hf hsol fr
+      q.2.1 (chartLeft basis idx.pivot q.2.2) (pol q.1.2) (Rep q.1.1) (ker _ hq.1.1).2
+    have physical := fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c
+      (Rep q.1.1) (pol q.1.2) q.2.1 (chartLeft basis idx.pivot q.2.2) (chartLeft_ne basis idx.pivot q.2.2)
+    exact ⟨fun zero => ⟨hq.1.2,hq.2,physical.mpr (eq.mp zero)⟩,fun h => eq.mpr (physical.mp h.2.2)⟩
+  let cost := (31*n+9)/10
+  let j : OldLine n := Sum.inl ⟨0,by omega⟩
+  have cap : cost≤Fintype.card (OldLine n)-1 := by
+    simp only [cost,OldLine,RetainedOldLineName,Fintype.card_sum,Fintype.card_fin]
+    omega
+  let row i := (Row fr i (yAt k.1)).toLinearMap
+  let left := chartLeft basis idx.pivot k.2
+  let r := integerEnergyValue z.oldRows (AngleLift k.1)
+  obtain ⟨κ',hk',floor⟩ := finite_spanning_floors (fun i => Row fr i (yAt k.1)) cost (fun t eq => spans t eq.ge)
+  have nonpolar (i) : a.val i-physicalAxis left (r i) (a.val i)≠0 := by
+    have h := mem.2.1 i
+    change Rep 0 i-physicalAxis left (r i) (Rep 0 i)≠0 at h
+    simpa only [energyHemisphere_zero R hR] using h
+  have partial : Surjective (fderiv ℝ (fun v : Tg => S ((v,p),k)) 0) :=
+    energyProduct_nonpolar_read_onto R hR a row left (chartLeft_ne basis idx.pivot k.2) r
+      (angular_column_nonzero z.oldRows _) (Offset fr k.1 left (pol p)) j cost cap κ' hk' floor (fun i _ => nonpolar i)
+  have insert := (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg,p) k).comp 0 (hasFDerivAt_prodMk_left (𝕜 := ℝ) (0:Tg) p)
+  have joint := ((sm.contDiffAt (openO.mem_nhds center)).differentiableAt (by simp)).hasFDerivAt
+  have cmp := (joint.comp (0:Tg) insert).fderiv
+  have onto : Surjective (fderiv ℝ S q₀) := by
+    intro y
+    obtain ⟨v,hv⟩ := partial y
+    exact ⟨((v,0),0),(DFunLike.congr_fun cmp v).symm.trans hv⟩
+  obtain ⟨H⟩ := residualCoordinates S q₀ O openO center sm ((rootEq _ center).mpr mem) onto
+  have dimension := (fderiv ℝ S q₀).toLinearMap.finrank_range_add_finrank_ker
+  have dimJoint : Module.finrank ℝ Joint=Module.finrank ℝ (Tg×P)+Module.finrank ℝ Model := by
+    rw [Module.finrank_prod]
+  rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_fin_fun,dimJoint,projector_model_dimension] at dimension
+  have inChart (q : Joint) (hq : q∈H.chart.source) : q∈InChart ↔ (H.chart q).2=0 := by
+    rw [H.normal_coordinate]
+    exact (rootEq q (H.source_le hq)).symm
+  refine ⟨fr,O,H,openO,partial,?_,inChart,?_⟩
+  · change Module.finrank ℝ (fderiv ℝ S q₀).toLinearMap.ker+cod=_
+    dsimp [cod]
+    omega
+  · intro t ht
+    apply (inChart _ (H.chart.map_target ht)).mpr
+    rw [H.chart.right_inv ht]
+
+/-- In coordinates of the actual incidence each exceptional image costs
+at least n+6-c dimensions, for both the small and enlarged polynomial
+slices. The comparison is against the dimension of the incidence itself. -/
+theorem nonpolar_exceptional_chart_cover (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (hR : ∀ i,0<R i) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i)) (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (p : P) (k : Model) (mem : ((0,p),k)∈InChart) :
+    let q₀ : Joint := ((0,p),k)
+    let cod := n+1-n/20
+    let exceptional : Set Joint := {q | (Rep q.1.1,q.1.2)∈Bad}
+    ∃ (fr : Fr) (O : Set Joint) (H : ResidualCoordinates (Eqn fr) q₀ O),
+      let L := (fderiv ℝ (Eqn fr) q₀).ker
+      let V : Set L := {t | (t,0)∈H.chart.target}
+      IsOpen V ∧ 0∈V ∧ Module.finrank ℝ L+cod=Module.finrank ℝ (Tg×P) ∧
+      (∀ q∈H.chart.source,q∈InChart ↔ (H.chart q).2=0) ∧
+      smoothImagesIn {t : L | t∈V ∧ H.chart.symm (t,0)∈exceptional} V
+        (fun d => d+(n+6-cod)≤Module.finrank ℝ L) := by
+  intro q₀ cod exceptional
+  obtain ⟨fr,O,H,_,_,dim,eq,inc⟩ := nonpolar_incidence_coordinates D raw z m ρ sf θ d ds δ C code ε
+    x s c b R a basis pol idx metric hn hR κ frames hf hsol p k mem
+  obtain ⟨_,cover⟩ := exceptional_in_real_coordinates D raw z m ρ sf θ d ds δ C code ε
+    x s c b R a basis pol idx metric hn hR κ frames hf hsol
+  let L := (fderiv ℝ (Eqn fr) q₀).ker
+  let project (q : Joint) : L := (H.chart q).1
+  let V : Set L := {t | (t,0)∈H.chart.target}
+  have openV : IsOpen V := H.chart.open_target.preimage (continuous_id.prodMk continuous_const)
+  have atV : (0:L)∈V := H.at_center ▸ H.chart.map_source H.center
+  have smoothProject : ContDiffOn ℝ ∞ project H.chart.source := by
+    exact contDiff_fst.contDiffOn.comp H.to_smooth (mapsTo_univ _ _)
+  have covered := cover.local_image H.chart.open_source project smoothProject
+  refine ⟨fr,O,H,openV,atV,dim,eq,covered.mono ?_ ?_ ?_⟩
+  · rintro t ⟨hV,hbad⟩
+    refine ⟨H.chart.symm (t,0),⟨⟨inc t hV,hbad⟩,H.chart.map_target hV⟩,?_⟩
+    exact congrArg Prod.fst (H.chart.right_inv hV)
+  · rintro _ ⟨q,⟨hinc,hq⟩,rfl⟩
+    change ((H.chart q).1,0)∈H.chart.target
+    rw [← (eq q hq).mp hinc,Prod.mk.eta]
+    exact H.chart.map_source hq
+  · intro d hd
+    omega
+
+#print axioms energyProduct_nonpolar_read_onto
+#print axioms nonpolar_incidence_coordinates
+#print axioms nonpolar_exceptional_chart_cover
+
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
