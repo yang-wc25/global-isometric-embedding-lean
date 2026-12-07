@@ -603,3 +603,53 @@ end BareCompression
 end CriticalEmbedding.Stress
 
 end
+
+noncomputable section
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+
+namespace CriticalEmbedding.Stress
+
+local notation "NormalEu" n:arg => EuclideanSpace ℝ (Fin n)
+
+/-- Project one constant ambient vector onto the true normal spaces of the immersion
+and normalize the resulting nowhere-zero smooth field. -/
+theorem exists_smooth_unit_normal_of_immersion {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (NormalEu n) M] [IsManifold 𝓘(ℝ, NormalEu n) ∞ M]
+    [SecondCountableTopology M] (b : M → NormalEu (2*n+1))
+    (hb : ContMDiff 𝓘(ℝ, NormalEu n) 𝓘(ℝ, NormalEu (2*n+1)) ∞ b)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, NormalEu n) 𝓘(ℝ, NormalEu (2*n+1)) b x)) :
+    ∃ N : M → NormalEu (2*n+1), ContMDiff 𝓘(ℝ, NormalEu n) 𝓘(ℝ, NormalEu (2*n+1)) ∞ N ∧
+      (∀ x, N x ∈ normalSpace (I := 𝓘(ℝ, NormalEu n)) b x) ∧ ∀ x, ‖N x‖ = 1 := by
+  let I := 𝓘(ℝ, NormalEu n)
+  let V := NormalEu (2*n+1)
+  let S := fun x : M ↦ normalSpace (I := I) b x
+  let L (x : M) : V →L[ℝ] V := (S x).starProjection
+  have hL : ContMDiff I 𝓘(ℝ, V →L[ℝ] V) ∞ L :=
+    smooth_immersion_normal_projection (I := I) b hb hi
+  have hD : ContMDiff (𝓘(ℝ,V).prod I) 𝓘(ℝ,V) ∞ (fun z : V × M ↦ L z.2 z.1) :=
+    (hL.comp contMDiff_snd).clm_apply contMDiff_fst
+  have hr (x : M) (_ : x ∈ (Set.univ : Set M)) :
+      Module.finrank ℝ (NormalEu n) < Module.finrank ℝ (L x).toLinearMap.range := by
+    change Module.finrank ℝ (NormalEu n) < Module.finrank ℝ (S x).starProjection.range
+    rw [Submodule.range_starProjection]
+    have hrank : Module.finrank ℝ (S x) = 2*n+1 - Module.finrank ℝ (NormalEu n) :=
+      immersion_normal_rank (I := I) b x (hi x)
+    rw [hrank, finrank_euclideanSpace_fin]
+    omega
+  obtain ⟨c, hc⟩ := exists_parameter_avoiding_linear_marked_family L Set.univ hD hr
+  let s := fun x : M ↦ L x c
+  have hs : ContMDiff I 𝓘(ℝ,V) ∞ s := hL.clm_apply contMDiff_const
+  have hs0 (x : M) : s x ≠ 0 := hc x (Set.mem_univ x)
+  have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x ↦ ‖s x‖⁻¹) := by
+    intro x
+    have h : ContDiffAt ℝ ∞ (fun v : V ↦ ‖v‖⁻¹) (s x) :=
+      (contDiffAt_norm ℝ (hs0 x)).inv (norm_ne_zero_iff.mpr (hs0 x))
+    exact h.comp_contMDiffAt (f := s) (x := x) (hs x)
+  refine ⟨fun x ↦ ‖s x‖⁻¹ • s x, hscalar.smul hs,
+    fun x ↦ (S x).smul_mem _ ((S x).starProjection_apply_mem c), ?_⟩
+  intro x
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+    inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hs0 x))]
+
+end CriticalEmbedding.Stress
