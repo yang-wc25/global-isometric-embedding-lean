@@ -9857,7 +9857,7 @@ theorem exists_preterminal_extra_carried_columns (J : ℕ) (φ : Fin m → Xₑ 
   intro data heq peq cols F r₀ r s L e₀ one down last U hU hUK weak st post stages postReg postRaw gap
     weights geom ι v hv idx
   subst ψ
-  have prefix := ordinary data heq cols F (v idx) r₀ r L e₀ one down stages
+  have carriedOrd := ordinary data heq cols F (v idx) r₀ r L e₀ one down stages
     (hv idx).1 (hv idx).2.1 (hv idx).2.2
   have endBound := stages m le_rfl
   have sub := hUK.trans hpK
@@ -9892,8 +9892,8 @@ theorem exists_preterminal_extra_carried_columns (J : ℕ) (φ : Fin m → Xₑ 
   let rot := fun x => PulseRotation.rotation (st.read cols.spare x) (pulseUnit data cols st s x) (st.read (v idx) x)
   have small := last.trans ((prefix_width_le r₀ r down m le_rfl).trans one)
   have turnPaid := turn s small U hUK (st.read cols.spare) data.weight (fun i => st.read (cols.weak i))
-    (st.read (v idx)) spare.1 bank.1 weakBank.1 prefix.1 active
-    (fold_weighted grade last sub pm spare.2.1) bank.2 weakBank.2 (fold_weighted le_rfl last sub vm prefix.2.1)
+    (st.read (v idx)) spare.1 bank.1 weakBank.1 carriedOrd.1 active
+    (fold_weighted grade last sub pm spare.2.1) bank.2 weakBank.2 (fold_weighted le_rfl last sub vm carriedOrd.2.1)
   have rn (x : Xₑ) (hx : x∈U) : rot x∈firstJetNormal (fderiv ℝ st.F x) := by
     let N₀ := firstJetNormal (fderiv ℝ st.F x)
     have oldSp := spare.2.2 x (sub hx)
@@ -9903,7 +9903,7 @@ theorem exists_preterminal_extra_carried_columns (J : ℕ) (φ : Fin m → Xₑ 
       simpa only [smul_smul,inv_mul_cancel₀ nz,one_smul] using (N₀.smul_mem (data.weight i x)⁻¹ h)
     have acc := weightedAcceleration_mem N₀ (st.read cols.spare x) (fun i => data.weight i x)
       (fun i => st.read (cols.weak i) x) ((s:ℝ)⁻¹*data.pulsePhase x) oldSp weakMem
-    exact pulseRotation_mem N₀ _ _ _ oldSp (N₀.smul_mem _ acc) (prefix.2.2 x (sub hx))
+    exact pulseRotation_mem N₀ _ _ _ oldSp (N₀.smul_mem _ acc) (carriedOrd.2.2 x (sub hx))
   have nextEq : post=pulseStep (n:=n) data cols st s (L*(s:ℝ)) := by
     simpa only [realize,if_pos (Nat.le_refl m)] using
       (realize_pulse (n:=n) data cols F r (fun i => L*(r i:ℝ)) s (L*(s:ℝ)))
@@ -10035,11 +10035,11 @@ def referenceProjectedColumn (P : M → E d) (i : Fin d) (x : M) :
 theorem referenceProjectedColumn_spec (P : M → E d)
     (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞ P)
     (iP : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E d) P x)) :
-    (∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞
-      (fun x => (referenceProjectedColumn P i x : E d))) ∧
-    (∀ i x, ‖referenceProjectedColumn P i x‖≤1) ∧
-    ∀ x (z : normalSpace (I:=𝓘(ℝ,E n)) P x),
-      z = ∑ i : Fin d, (z : E d) i • referenceProjectedColumn P i x := by
+    (∀ i : Fin d, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞
+      (fun x : M => (referenceProjectedColumn (n:=n) P i x : E d))) ∧
+    (∀ (i : Fin d) (x : M), ‖referenceProjectedColumn (n:=n) P i x‖≤1) ∧
+    ∀ (x : M) (z : normalSpace (I:=𝓘(ℝ,E n)) P x),
+      z = ∑ i : Fin d, (z : E d) i • referenceProjectedColumn (n:=n) P i x := by
   classical
   let e := EuclideanSpace.basisFun (Fin d) ℝ
   refine ⟨?_,?_,?_⟩
@@ -10074,9 +10074,9 @@ theorem exists_projected_reference_column_width {Atlas : Type*} [Finite Atlas]
     (he : ∀ l, e l ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
     (K Ω : Atlas → Set (E n)) (hK : ∀ l, IsCompact (K l)) (hΩ : ∀ l, IsOpen (Ω l))
     (hKO : ∀ l, K l⊆Ω l) (hΩe : ∀ l, Ω l⊆(e l).target) :
-    let col := fun i x => actualHeightWeakReader hN P u door x (referenceProjectedColumn P i x)
-    (∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (col i)) ∧
-    (∀ i x, ‖col i x‖≤1 ∧ col i x∈normalSpace (I:=𝓘(ℝ,E n)) (initialHeightGraph hN δ u b) x) ∧
+    let col := fun (i : Fin d) (x : M) => actualHeightWeakReader hN P u door x (referenceProjectedColumn (n:=n) P i x)
+    (∀ i : Fin d, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (col i)) ∧
+    (∀ (i : Fin d) (x : M), ‖col i x‖≤1 ∧ col i x∈normalSpace (I:=𝓘(ℝ,E n)) (initialHeightGraph hN δ u b) x) ∧
     ∃ cutoff>(0:ℝ), cutoff≤1 ∧ ∀ r₀ : Scale, (r₀:ℝ)≤cutoff →
       ∀ l (U : Set (E n)), U⊆K l → ∀ i,
         let v := col i ∘ ((e l).symm : E n → M)
@@ -10085,7 +10085,7 @@ theorem exists_projected_reference_column_width {Atlas : Type*} [Finite Atlas]
   classical
   subst N
   intro col
-  obtain ⟨projReg,projNorm,_⟩ := referenceProjectedColumn_spec P hP iP
+  obtain ⟨projReg,projNorm,_⟩ := referenceProjectedColumn_spec (n:=n) P hP iP
   let polar := fun x => actualPolarOperator (normalSpace (I:=𝓘(ℝ,E n)) u x).starProjection
     (normalSpace (I:=𝓘(ℝ,E n)) P x).starProjection
   have hp : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d →L[ℝ] E d) ∞ polar := contMDiffOn_univ.mp
@@ -10093,12 +10093,12 @@ theorem exists_projected_reference_column_width {Atlas : Type*} [Finite Atlas]
       (smooth_immersion_normal_projection (I:=𝓘(ℝ,E n)) u hu iu).contMDiffOn
       (smooth_immersion_normal_projection (I:=𝓘(ℝ,E n)) P hP iP).contMDiffOn (fun x _ => door x))
   let inc := (Reference.graphLeft d (m+1)).toContinuousLinearMap
-  have same (i : Fin d) : col i = fun x => inc (polar x (referenceProjectedColumn P i x : E d)) := by
+  have same (i : Fin d) : col i = fun x => inc (polar x (referenceProjectedColumn (n:=n) P i x : E d)) := by
     funext x
     apply congrArg (fun a : E d => inc a)
     change (actualNormalPolarEquiv (normalSpace (I:=𝓘(ℝ,E n)) u x)
-      (normalSpace (I:=𝓘(ℝ,E n)) P x) (door x) (referenceProjectedColumn P i x) : E d) =
-      polar x (referenceProjectedColumn P i x : E d)
+      (normalSpace (I:=𝓘(ℝ,E n)) P x) (door x) (referenceProjectedColumn (n:=n) P i x) : E d) =
+      polar x (referenceProjectedColumn (n:=n) P i x : E d)
     unfold polar
     rw [← actualNormalPolarEquiv_operator _ _ (door x)]
     simp [ContinuousLinearMap.comp_apply]
@@ -10107,7 +10107,7 @@ theorem exists_projected_reference_column_width {Atlas : Type*} [Finite Atlas]
     exact inc.contMDiff.comp (hp.clm_apply (projReg i))
   have bounds (i : Fin d) (x : M) : ‖col i x‖≤1 ∧
       col i x∈normalSpace (I:=𝓘(ℝ,E n)) (initialHeightGraph rfl δ u b) x :=
-    ⟨((actualHeightWeakReader (m:=m) rfl P u door x).norm_map (referenceProjectedColumn P i x)).le.trans
+    ⟨((actualHeightWeakReader (m:=m) rfl P u door x).norm_map (referenceProjectedColumn (n:=n) P i x)).le.trans
       (projNorm i x),actualHeightWeakReader_mem (m:=m) rfl P u b δ hu hb iu door x _⟩
   refine ⟨reg,bounds,?_⟩
   let f := fun (l : Atlas) (i : Fin d) => col i ∘ ((e l).symm : E n → M)
@@ -10137,10 +10137,10 @@ theorem post_read_projected_reference_expansion {X : Type*} (P u : M → E d)
     (z : normalSpace (I:=𝓘(ℝ,E n)) P (inv y)) :
     post.G y (actualHeightWeakReader hN P u door (inv y) z) =
       ∑ i : Fin d, (z : E d) i • post.read
-        (fun a => actualHeightWeakReader hN P u door (inv a) (referenceProjectedColumn P i (inv a))) y := by
+        (fun a => actualHeightWeakReader hN P u door (inv a) (referenceProjectedColumn (n:=n) P i (inv a))) y := by
   classical
   let lift := actualHeightWeakReader hN P u door (inv y)
-  have same := congrArg (fun v => post.G y (lift v)) ((referenceProjectedColumn_spec P hP iP).2.2 (inv y) z)
+  have same := congrArg (fun v => post.G y (lift v)) ((referenceProjectedColumn_spec (n:=n) P hP iP).2.2 (inv y) z)
   simpa only [map_sum,map_smul,State.read,lift] using same
 
 /-- At the already selected pulse width the vector from a late table is
@@ -10154,8 +10154,8 @@ theorem projected_reference_slot_budget (J : ℕ) (P u : M → E d)
     (post : State (E n) N) (inv : E n → M) (s : Scale) (U : Set (E n)) (hU : IsOpen U)
     (z : (y : E n) → normalSpace (I:=𝓘(ℝ,E n)) P (inv y))
     (price : Fin d → ℝ) (bill : ℝ) :
-    let bank := fun i y => post.read
-      (fun a => actualHeightWeakReader hN P u door (inv a) (referenceProjectedColumn P i (inv a))) y
+    let bank := fun (i : Fin d) (y : E n) => post.read
+      (fun a => actualHeightWeakReader hN P u door (inv a) (referenceProjectedColumn (n:=n) P i (inv a))) y
     (∀ i : Fin d, JetBudget (J+1) s U U (fun y => (z y : E d) i) (price i)) →
     (∀ i, ContDiffOn ℝ ∞ (bank i) U ∧ WeightedJetBound (J+1) s U (bank i) bill) →
     JetBudget (J+1) s U U (fun y => post.G y (actualHeightWeakReader hN P u door (inv y) (z y)))
@@ -10428,7 +10428,7 @@ theorem exists_same_history_residual_slot_prices (J : ℕ)
   refine ⟨cutoff,hcut,hcut₁,?_⟩
   intro r₀ hr recipe v hv hw hvUnit r s L eps down last μ bank actual doors Q seed data cols F pre loc history
     l residual T S hS price slot cap coords j c
-  obtain ⟨ph,ps,prefix,reg,raw,gap,weights,inChart⟩ := history l
+  obtain ⟨ph,ps,ordinaryBounds,reg,raw,gap,weights,inChart⟩ := history l
   have valid := actualHeightColumns_valid hN recipe refF u b δ hu hb iu door v hv hw hvUnit
   have geom (x : E n) (_ : x∈Ω l m) :
       inner ℝ ((cols l).spare x) ((cols l).spare x)=1 ∧ (∀ i, |(data l).weight i x|≤1) ∧
@@ -10437,9 +10437,9 @@ theorem exists_same_history_residual_slot_prices (J : ℕ)
     let p := (chart l).symm x
     exact ⟨valid.spare_inner p,fun i => hw i p,fun i nz => ⟨valid.spare_weak i p nz,valid.weak_inner i p nz⟩⟩
   let vproj := fun (i : Fin d) (y : E n) =>
-    seed ((chart l).symm y) (referenceProjectedColumn refF i ((chart l).symm y))
+    seed ((chart l).symm y) (referenceProjectedColumn (n:=n) refF i ((chart l).symm y))
   have carried := carry l (data l) ph ps (cols l) (F l) r₀ r s L eps (hr.trans hcut₁) down last
-    (U l) (hU l) (hUK l) prefix reg raw gap weights geom vproj
+    (U l) (hU l) (hUK l) ordinaryBounds reg raw gap weights geom vproj
     (bought r₀ hr l (Ω l 0) (firstPatch l))
   let coordinate := fun (i : Fin d) (y : E n) => (slot j c y : E d) i
   let term := fun (i : Fin d) (y : E n) => coordinate i y • (loc l).read (vproj i) y
@@ -10739,8 +10739,17 @@ theorem terminal_packet_chart_phases_eq_seed
   constructor
   · funext i x
     cases i <;> rfl
-  · funext o x
-    cases o <;> rfl
+  · have events : actual.eventPhase =
+        materialEventPhase (terminalFourierChartData Tact inv) (terminalDebitChartData data inv) := by
+      funext o x
+      cases o <;> rfl
+    have rows : baseRow (terminalFourierChartData Tact inv) (terminalDebitChartData data inv) =
+        baseRow (terminalFourierChartData T inv) (terminalDebitChartData base inv) := by
+      funext i
+      cases i <;> rfl
+    rw [events]
+    funext o x
+    cases o <;> simp only [materialEventPhase, rows] <;> rfl
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
@@ -11610,7 +11619,7 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
           rw [Real.norm_eq_abs]
           exact (weightAbs j _).trans hR
         · change ‖recipe.pulseAmplitude ((chart l).symm z)‖ ≤ R
-          rw [pulse, Real.norm_one]
+          rw [pulse, norm_one]
           exact hR)
   refine ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,min radius scalarWidth,
     lt_min posRadius hWidth,(min_le_left _ _).trans oneRadius,?_⟩
@@ -12132,6 +12141,91 @@ theorem exists_same_history_actual_residual_spray_slot_prices (J : ℕ)
   have result := projected l active Tc S hS (fun _ _ _ => H l) actualPrice j c
   have more : cost l ≤ 1+cost l := by linarith
   exact ⟨result.1.le more,result.2.le more⟩
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Bundle Manifold GlobalEmbedding.Paper
+open scoped BigOperators ContDiff
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open PolarGap NativeAccelerationJets
+
+variable {M Atlas Reg Res Ord Ax Mode Site : Type*} {n d m N : ℕ} [Finite Atlas]
+  [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- After the actual radius and history have been chosen, a late masked Fourier
+table has a finite initial price on the same compact chart buffers. The four
+slots require only their masked ambient coordinates to be smooth. This price
+is local to the smoothness argument and imposes no further radius restriction. -/
+theorem exists_terminal_masked_initial_budget
+    (J : ℕ) (hN : d+(m+1)=N) (P u : M → E d) (b : M → E (m+1)) (δ : ℝ)
+    (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞ P)
+    (iP : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E d) P x))
+    (hu : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E d) ∞ u)
+    (iu : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E d) u x))
+    (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (m+1)) ∞ b)
+    (door : ProjectionDoor (n:=n) P u)
+    (initial : M → E N) (h₀ : initialHeightGraph hN δ u b = initial)
+    (hgraph : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ initial)
+    (chart : Atlas → OpenPartialHomeomorph M (E n))
+    (he : ∀ l, chart l ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (K O U : Atlas → Set (E n)) (hk : ∀ l, IsCompact (K l)) (ho : ∀ l, IsOpen (O l))
+    (hKO : ∀ l, K l ⊆ O l) (hU : ∀ l, U l ⊆ K l) (ht : ∀ l, O l ⊆ (chart l).target)
+    (r₀ : Scale) (one : (r₀:ℝ)≤1)
+    (T : TerminalFourierData Reg Res Mode M (fun x : M => normalSpace (I:=𝓘(ℝ,E n)) P x))
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) :
+    let slot := fun (a : ↥D.residual × Fin 2 × Bool) (x : M) =>
+      if a.2.2 then T.cosAccel a.1 x a.2.1 else T.sinAccel a.1 x a.2.1
+    let seed := actualHeightWeakReader hN P u door
+    let field := fun (a : ↥D.residual × Fin 2 × Bool) (x : M) =>
+      D.residualMask a.1 x • seed x (slot a x)
+    (∀ (l : Atlas) (a : ↥D.residual × Fin 2 × Bool) (i : Fin d), ContDiffOn ℝ ∞ (fun z =>
+      let x := (chart l).symm z
+      D.residualMask a.1 x * (slot a x : E d) i) (O l)) →
+    ∃ H > (0:ℝ), ∀ (l : Atlas) (a : ↥D.residual × Fin 2 × Bool),
+      let f := field a ∘ ((chart l).symm : E n → M)
+      ContDiffOn ℝ ∞ f (U l) ∧ WeightedJetBound (J+1) r₀ (U l) f H ∧
+        ∀ z∈U l, f z∈firstJetNormal
+          (fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z) := by
+  classical
+  subst initial
+  intro slot seed field coordinates
+  let col := fun (i : Fin d) (x : M) => seed x (referenceProjectedColumn (n:=n) P i x)
+  have colReg : ∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (col i) :=
+    (exists_projected_reference_column_width J hN P u b δ hP iP hu iu hb door hgraph
+      chart he K O hk ho hKO ht).1
+  have expand (a : ↥D.residual × Fin 2 × Bool) (x : M) :
+      field a x = ∑ i : Fin d, (D.residualMask a.1 x * (slot a x : E d) i) • col i x := by
+    have eq := congrArg (fun v => D.residualMask a.1 x • seed x v)
+      ((referenceProjectedColumn_spec (n:=n) P hP iP).2.2 x (slot a x))
+    simpa only [field,col,map_sum,map_smul,Finset.smul_sum,smul_smul] using eq
+  have regular (l : Atlas) (a : ↥D.residual × Fin 2 × Bool) :
+      ContDiffOn ℝ ∞ (field a ∘ ((chart l).symm : E n → M)) (O l) := by
+    have colChart (i : Fin d) : ContDiffOn ℝ ∞ (fun z => col i ((chart l).symm z)) (O l) :=
+      fun z hz => ((((colReg i) _).comp z
+        (contMDiffAt_symm_of_mem_maximalAtlas (he l) (ht l hz))).contDiffAt).contDiffWithinAt
+    have eq : field a ∘ ((chart l).symm : E n → M) = fun z =>
+        ∑ i : Fin d, (D.residualMask a.1 ((chart l).symm z) * (slot a ((chart l).symm z) : E d) i) •
+          col i ((chart l).symm z) := funext fun z => expand a ((chart l).symm z)
+    rw [eq]
+    exact ContDiffOn.sum fun i _ => (coordinates l a i).smul (colChart i)
+  let Idx := Atlas × (↥D.residual × Fin 2 × Bool)
+  obtain ⟨H,hH,bound⟩ := CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders
+    (I:=Idx) (J+1) (fun p => field p.2 ∘ ((chart p.1).symm : E n → M))
+    (fun p => K p.1) (fun p => O p.1) (fun p => hk p.1) (fun p => ho p.1)
+    (fun p => hKO p.1) (fun p => (regular p.1 p.2).of_le (by simp))
+  refine ⟨H,hH,?_⟩
+  intro l a f
+  refine ⟨(regular l a).mono ((hU l).trans (hKO l)), ⟨hH.le,?_⟩,?_⟩
+  · intro j hj z hz
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ r₀.property.le one)).trans
+      (bound (l,a) j hj z (hU l hz))
+  · intro z hz
+    rw [chart_firstJetNormal_eq _ (chart l) (he l) z (ht l (hKO l (hU l hz)))
+      ((hgraph _).mdifferentiableAt (by simp))]
+    exact (normalSpace (I:=𝓘(ℝ,E n)) (initialHeightGraph hN δ u b) ((chart l).symm z)).smul_mem _
+      (actualHeightWeakReader_mem hN P u b δ hu hb iu door ((chart l).symm z) (slot a ((chart l).symm z)))
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
