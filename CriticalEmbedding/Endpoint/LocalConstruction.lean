@@ -298,14 +298,44 @@ def LocalPhysicalSeriesConstruction (S : Type w) (L : Type t) [PseudoMetricSpace
           (H.physicalSeries (fun p ↦ installedPosition Fstar (W p) μ)
             (fun r p q ↦ μ • velocity r p q))
 
+/-- One price and one height allowance work with every choice of physical
+blocks, state type and low metric space. In particular the low space may
+be the compact chart jets of a subsequently chosen centre and scale. -/
+def UniformLocalPhysicalSeriesConstruction.{wS,wL}
+    (g auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) (price : ℝ) : Prop :=
+  ∀ {a : ℕ} (project : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+  ∃ capRadius : ℝ, 0 < capRadius ∧ (‖project‖ * price) * capRadius < cb ∧
+    2 * ((‖project‖ * price) * capRadius) < db ∧
+    ∀ (B : PhysicalTransferBlocks A) (S : Type wS) (L : Type wL) [PseudoMetricSpace L],
+    ∀ (ρ : ℝ) (hρ : 0 < ρ) (hreserve : ρ ≤ capRadius)
+      (D : LocalCorrectionSystem S L) (analytic β : ℕ → ℝ) (hα : ∀ r, 0 < analytic r)
+      (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+      (c : ι → X) (s : {a : ℝ // 0 < a}) (hs : (s : ℝ) ≤ 1)
+      (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1),
+      let cap := localConstructionCap (B.analyticCap c s hs analytic) D.cost (B.loss c s hs) ρ hρ
+      ∀ (start : S) (hc : D.standard 0 start) (hp : 0 < D.amplitude start)
+        (h1 : D.amplitude start < 1) (ha : D.amplitude start ≤ cap 0)
+        (href : D.position start = D.reference) (producer : D.Continuation cap ρ)
+        (Fstar : M → V) (W : S → M → V) (velocity : ℕ → S → S → M → V)
+        (hstar : ContMDiff IM IV ∞ Fstar) (hstart : ContMDiff IM IV ∞ (W start))
+        (ops : ∀ r p q, D.raw r p q → Nonempty
+          (LocalPhysicalPairEdge A (B.block r) g Fstar (W p) (W q) (velocity r p q)
+            r c s hs μ (D.amplitude p) (D.cost r) (β r))),
+        letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+        Reference.Draft.heightMargins (fun x ↦ project (installedPosition Fstar (W start) μ x))
+          (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+        ∃ H : AttainedLocalRun D cap ρ start, PrescribedMetricWitness g
+          (H.physicalSeries (fun p ↦ installedPosition Fstar (W p) μ)
+            (fun r p q ↦ μ • velocity r p q))
+
 /-- Assemble a selected physical schedule without assuming any infinite
 sequence, uniform transition price, common velocity window or chart
 observation estimate. The atlas geometry supplies the latter prices. The
 finite producer supplies the actual displacement, the two finite correction
 bounds and the finite prolongation estimates. -/
-theorem exists_local_physical_pair_series [CompactSpace M] [T2Space M]
+theorem exists_uniform_local_physical_pair_series.{wS,wL} [CompactSpace M] [T2Space M]
     (g auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) :
-    ∃ price : ℝ, 0 < price ∧ LocalPhysicalSeriesConstruction S L g auxiliary A price := by
+    ∃ price : ℝ, 0 < price ∧ UniformLocalPhysicalSeriesConstruction.{wS,wL} g auxiliary A price := by
   obtain ⟨O, B₁, price, hprice, operator, low⟩ :=
     exists_moving_velocity_chart_price auxiliary A (criticalDim n)
   refine ⟨price, hprice, ?_⟩
@@ -313,11 +343,8 @@ theorem exists_local_physical_pair_series [CompactSpace M] [T2Space M]
   obtain ⟨reserve, hr, hchord, hvalue⟩ := exists_projected_height_allowance
     (mul_nonneg (norm_nonneg project) hprice.le) hcb hdb
   refine ⟨reserve, hr, hchord, hvalue, ?_⟩
-  intro m ε R Q hε hm
-  obtain ⟨B, selected⟩ := exists_physical_transfer_blocks A m ε R Q hε hm
-  refine ⟨B, selected, ?_⟩
-  intro ρ hρ hreserve D analytic β hα hβ₀ hβ c s hs μ hμ hμ₁ cap start hc hp h1 ha href producer
-    Fstar W velocity hstar hstart ops
+  intro B S L instL ρ hρ hreserve D analytic β hα hβ₀ hβ c s hs μ hμ hμ₁ cap
+    start hc hp h1 ha href producer Fstar W velocity hstar hstart ops
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro height
   let T := TransferAtlas.ofBufferedScalarAtlas A c s hs
@@ -388,17 +415,48 @@ theorem exists_local_physical_pair_series [CompactSpace M] [T2Space M]
   rw [fzero] at hlim
   exact hlim
 
+/-- Select blocks with the prescribed source grade and charges and instantiate
+the already priced endpoint on a fixed local state and low metric space. -/
+theorem UniformLocalPhysicalSeriesConstruction.specialize
+    {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {price : ℝ}
+    (allBlocks : UniformLocalPhysicalSeriesConstruction.{w,t} g auxiliary A price) :
+    LocalPhysicalSeriesConstruction S L g auxiliary A price := by
+  intro a project cb db hcb hdb
+  obtain ⟨radius, hr, hc, hd, serve⟩ := allBlocks project hcb hdb
+  refine ⟨radius, hr, hc, hd, ?_⟩
+  intro m ε R Q hε hm
+  obtain ⟨B, selected⟩ := exists_physical_transfer_blocks A m ε R Q hε hm
+  exact ⟨B, selected, serve B S L⟩
+
+/-- Choose the endpoint price for a fixed state type and low metric space. -/
+theorem exists_local_physical_pair_series [CompactSpace M] [T2Space M]
+    (g auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) :
+    ∃ price : ℝ, 0 < price ∧ LocalPhysicalSeriesConstruction S L g auxiliary A price := by
+  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{w,t} g auxiliary A
+  exact ⟨price, hprice, UniformLocalPhysicalSeriesConstruction.specialize (S := S) (L := L) works⟩
+
 /-- For an arbitrary compact smooth source choose the finite physical atlas
 as well. Its cutoffs have absolute value at most one, so the same atlas is
 available to the higher-grade finite-exit estimates. -/
+theorem exists_atlas_uniform_local_physical_pair_series.{wS,wL} [CompactSpace M] [T2Space M]
+    (g auxiliary : Reference.Draft.Metric n M) :
+    ∃ (I : Finset M) (A : BufferedScalarAtlas I n M) (price : ℝ),
+      (∀ i z, |A.cutoff i z| ≤ 1) ∧ 0 < price ∧
+        UniformLocalPhysicalSeriesConstruction.{wS,wL} g auxiliary A price := by
+  obtain ⟨I, A, cutoff⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
+  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{wS,wL} g auxiliary A
+  exact ⟨I, A, price, cutoff, hprice, works⟩
+
+/-- The fixed-space specialization with an automatically chosen buffered atlas. -/
 theorem exists_atlas_local_physical_pair_series [CompactSpace M] [T2Space M]
     (g auxiliary : Reference.Draft.Metric n M) :
     ∃ (I : Finset M) (A : BufferedScalarAtlas I n M) (price : ℝ),
       (∀ i z, |A.cutoff i z| ≤ 1) ∧ 0 < price ∧
         LocalPhysicalSeriesConstruction S L g auxiliary A price := by
-  obtain ⟨I, A, cutoff⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
-  obtain ⟨price, hprice, works⟩ := exists_local_physical_pair_series (S := S) (L := L) g auxiliary A
-  exact ⟨I, A, price, cutoff, hprice, works⟩
+  obtain ⟨I, A, price, cutoff, hprice, works⟩ :=
+    exists_atlas_uniform_local_physical_pair_series.{w,t} g auxiliary
+  exact ⟨I, A, price, cutoff, hprice,
+    UniformLocalPhysicalSeriesConstruction.specialize (S := S) (L := L) works⟩
 
 end Physical
 
