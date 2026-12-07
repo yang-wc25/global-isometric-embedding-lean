@@ -1,0 +1,123 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:42:49Z",
+  "commit_sha": "93d49b449269e4621190bfc7e5bd5365f61c88e1",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 255,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition",
+    "CriticalEmbedding.ThirdBatch07.MaskedTangentStrain",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessian",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget",
+    "CriticalEmbedding.ThirdBatch07.All"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget",
+    "CriticalEmbedding.ThirdBatch07.masked_tangent_strain_consumer",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_polar_terminal_jets",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_smooth",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointDeriv_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.joint_chain_on",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.buy_joint_reading",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_joint_prices",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_material_lift_price",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.vertical_velocity",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_physical_pulse_metric_budget",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_actual_pulse_stage_metric_budget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_prepaid_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.actual_stage_metric_jets_at_terminal_width",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget_with_terminal_error",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.exists_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget_uniform_ratios",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_reader_price",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_reference_jets"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean": {
+      "bytes": 13912,
+      "git_blob_sha": "b749409f2f02fab9bef2d4bdeacf9f4327a15980"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePosition.lean": {
+      "bytes": 12314,
+      "git_blob_sha": "ab9c4e254f9d636f8f8943762e0af7620a790b5b"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedTangentStrain.lean": {
+      "bytes": 14554,
+      "git_blob_sha": "13fd85082a16279afde62cc8901d0e6a4aaebb94"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessian.lean": {
+      "bytes": 11289,
+      "git_blob_sha": "3b14c5ebd1d3498eff5ecb18f240a1f292251841"
+    },
+    "CriticalEmbedding/Installation/PulseStageMetricBudget.lean": {
+      "bytes": 54696,
+      "git_blob_sha": "f82964a7b5c9d4cb419ff902e72b4dddaf809ac5"
+    },
+    "CriticalEmbedding/Installation/FiniteStageMetricBudget.lean": {
+      "bytes": 27704,
+      "git_blob_sha": "e39105ffb85cad4bf404102b6dee538ab6f6edf7"
+    },
+    "CriticalEmbedding/Installation/TerminalMetricBudget.lean": {
+      "bytes": 130520,
+      "git_blob_sha": "db5c44c852ce63867c1dadc223fa77ef3d9a5264"
+    },
+    "CriticalEmbedding/Installation/TerminalShapeBudget.lean": {
+      "bytes": 77123,
+      "git_blob_sha": "b0248375ae554f5e9efbfb9631eb03a6c76f213e"
+    },
+    "CriticalEmbedding/ThirdBatch07/All.lean": {
+      "bytes": 700,
+      "git_blob_sha": "bb58c21655d455a358e2fddef2775fcf45562bd5"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition CriticalEmbedding.ThirdBatch07.MaskedTangentStrain CriticalEmbedding.ThirdBatch07.StrongDonorHessian CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.FiniteStageMetricBudget CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.ThirdBatch07.All",
+      "exit_code": 1,
+      "duration_sec": 199.84,
+      "output_bytes": 285009
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 223.37
+}
