@@ -3656,6 +3656,108 @@ private theorem mixed_carrier_coordinate_pencil_entry_prices
     rw [hframe]
     exact bound (J₁ (u i) - J₂ (u i)) q
 
+/-- Choose a determinant price before choosing the inclusion field. Bounds on its
+full basis columns on the spatial ball control both the center drift and angular variation. -/
+theorem mixed_carrier_determinant_prices_of_kernel_columns
+    {J : Type*} {E : Type*} {S : Type*} {F : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j : S ≃ₗ[ℝ] SymmetricSquare E) (β : Module.Basis J ℝ (StrongDual ℝ E))
+    (u : Module.Basis J ℝ F) (V : ℝ) (hV : 0 ≤ V) (Qbar : ℝ≥0) :
+    let kcol := ‖contractionKernelCovectorOperator j.toLinearMap‖ * ∑ l, ‖β l‖
+    ∃ Kdet : ℝ≥0, LipschitzOnWith Kdet (fun N : J → J → ℝ => Matrix.det (N : Matrix J J ℝ))
+      (Metric.closedBall (0 : J → J → ℝ) (kcol * V * (Qbar : ℝ))) ∧
+    ∀ (Dcol : ℝ≥0) (o : E) (r : ℝ) (inc : E → F →L[ℝ] S)
+      (q₀ : E →L[ℝ] ℂ) (angleRadius : ℝ),
+    ‖q₀‖ + max 0 angleRadius ≤ (Qbar : ℝ) →
+    (∀ y ∈ Metric.ball o r, ∀ i, ‖inc y (u i)‖ ≤ V) →
+    (∀ y ∈ Metric.ball o r, ∀ i, ‖inc y (u i) - inc o (u i)‖ ≤ (Dcol : ℝ)) →
+    let mat (y : E) (q : E →L[ℝ] ℂ) : Matrix J J ℝ := fun i l =>
+      coordinatePencilOperator j (Complex.reCLM.comp q) (inc y) (β l) (u i)
+    (∀ y ∈ Metric.ball o r, |(mat y q₀).det - (mat o q₀).det| ≤
+      (Kdet : ℝ) * kcol * (Qbar : ℝ) * (Dcol : ℝ)) ∧
+    (∀ y ∈ Metric.ball o r, LipschitzOnWith (Kdet * Real.toNNReal (kcol * V))
+      (fun q => (mat y q).det) (Metric.closedBall q₀ angleRadius)) := by
+  classical
+  intro kcol
+  have hW : 0 ≤ ∑ l, ‖β l‖ := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
+  have hkcol : 0 ≤ kcol := mul_nonneg (norm_nonneg _) hW
+  have hKV : 0 ≤ kcol * V := mul_nonneg hkcol hV
+  let rad := kcol * V * (Qbar : ℝ)
+  have hrad : 0 ≤ rad := mul_nonneg hKV Qbar.coe_nonneg
+  obtain ⟨Kdet, hdetBox⟩ := mixed_carrier_det_box_price J rad hrad
+  refine ⟨Kdet, hdetBox, ?_⟩
+  intro Dcol o r inc q₀ angleRadius hcap hcols hdiff mat
+  let Ω := Metric.ball o r
+  let Lip : ℝ≥0 := Kdet * Real.toNNReal (kcol * V)
+  let eF := (Kdet : ℝ) * kcol * (Qbar : ℝ) * (Dcol : ℝ)
+  have hq₀ : ‖q₀‖ ≤ (Qbar : ℝ) := by
+    linarith only [hcap, le_max_left 0 angleRadius]
+  have hqball (q : E →L[ℝ] ℂ) (hq : q ∈ Metric.closedBall q₀ angleRadius) :
+      ‖q‖ ≤ (Qbar : ℝ) := by
+    have ht := dist_triangle q q₀ 0
+    simp only [dist_zero_right] at ht
+    linarith only [hcap, ht, Metric.mem_closedBall.mp hq, le_max_right 0 angleRadius]
+  have hsup (A : J → J → ℝ) {s : ℝ} (hs : 0 ≤ s) (he : ∀ i l, |A i l| ≤ s) :
+      ‖A‖ ≤ s := by
+    apply (pi_norm_le_iff_of_nonneg hs).2
+    intro i
+    apply (pi_norm_le_iff_of_nonneg hs).2
+    intro l
+    simpa only [Real.norm_eq_abs] using he i l
+  have hentry (y y' : E) (q q' : E →L[ℝ] ℂ) (i l : J) :=
+    mixed_carrier_coordinate_pencil_entry_prices j β u (inc y) (inc y') q q' i l
+  have hinBox (y : E) (hy : y ∈ Ω) (q : E →L[ℝ] ℂ) (hq : ‖q‖ ≤ (Qbar : ℝ)) :
+      (fun i l => mat y q i l) ∈ Metric.closedBall (0 : J → J → ℝ) rad := by
+    apply Metric.mem_closedBall.mpr
+    rw [dist_zero_right]
+    apply hsup _ hrad
+    intro i l
+    calc
+      |mat y q i l| ≤ kcol * ‖q‖ * ‖inc y (u i)‖ := (hentry y y q q i l).1
+      _ ≤ (kcol * (Qbar : ℝ)) * V :=
+        mul_le_mul (mul_le_mul_of_nonneg_left hq hkcol) (hcols y hy i) (norm_nonneg _)
+          (mul_nonneg hkcol Qbar.coe_nonneg)
+      _ = rad := by dsimp only [rad]; ring
+  have hframeDet (y : E) (hy : y ∈ Ω) : |(mat y q₀).det - (mat o q₀).det| ≤ eF := by
+    have ho : o ∈ Ω := Metric.mem_ball_self (lt_of_le_of_lt dist_nonneg (Metric.mem_ball.mp hy))
+    have hmoved : ‖(fun i l => mat y q₀ i l) - (fun i l => mat o q₀ i l)‖ ≤
+        (kcol * (Qbar : ℝ)) * (Dcol : ℝ) := by
+      apply hsup _ (mul_nonneg (mul_nonneg hkcol Qbar.coe_nonneg) Dcol.coe_nonneg)
+      intro i l
+      calc
+        |mat y q₀ i l - mat o q₀ i l| ≤ (kcol * ‖q₀‖) * ‖inc y (u i) - inc o (u i)‖ :=
+          (hentry y o q₀ q₀ i l).2.2
+        _ ≤ (kcol * (Qbar : ℝ)) * (Dcol : ℝ) :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hq₀ hkcol) (hdiff y hy i) (norm_nonneg _)
+            (mul_nonneg hkcol Qbar.coe_nonneg)
+    have h := hdetBox.dist_le_mul _ (hinBox y hy q₀ hq₀) _ (hinBox o ho q₀ hq₀)
+    rw [Real.dist_eq, dist_eq_norm] at h
+    exact (h.trans (mul_le_mul_of_nonneg_left hmoved Kdet.coe_nonneg)).trans_eq
+      (by dsimp only [eF]; ring)
+  have hangle (y : E) (hy : y ∈ Ω) : LipschitzOnWith Lip (fun q => (mat y q).det)
+      (Metric.closedBall q₀ angleRadius) := by
+    apply LipschitzOnWith.of_dist_le_mul
+    intro q hq q' hq'
+    have hmoved : ‖(fun i l => mat y q i l) - (fun i l => mat y q' i l)‖ ≤
+        (kcol * V) * dist q q' := by
+      apply hsup _ (mul_nonneg hKV dist_nonneg)
+      intro i l
+      calc
+        |mat y q i l - mat y q' i l| ≤ (kcol * ‖inc y (u i)‖) * dist q q' :=
+          (hentry y y q q' i l).2.1
+        _ ≤ (kcol * V) * dist q q' :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hcols y hy i) hkcol) dist_nonneg
+    have h := hdetBox.dist_le_mul _ (hinBox y hy q (hqball q hq)) _ (hinBox y hy q' (hqball q' hq'))
+    rw [dist_eq_norm (fun i l => mat y q i l) (fun i l => mat y q' i l)] at h
+    calc
+      dist (mat y q).det (mat y q').det ≤ (Kdet : ℝ) * ‖(fun i l => mat y q i l) - (fun i l => mat y q' i l)‖ := h
+      _ ≤ (Kdet : ℝ) * ((kcol * V) * dist q q') := mul_le_mul_of_nonneg_left hmoved Kdet.coe_nonneg
+      _ = (Lip : ℝ) * dist q q' := by
+        simp only [Lip, NNReal.coe_mul, Real.coe_toNNReal _ hKV, mul_assoc]
+  exact ⟨hframeDet, hangle⟩
+
 /-- The actual frame columns and their changes from the center control the global packet
 through a determinant bound chosen on a fixed coordinate box. -/
 theorem mixed_integer_carrier_global_packet_weighted_jets_of_frame_columns
@@ -3800,82 +3902,16 @@ theorem mixed_integer_carrier_global_packet_weighted_jets_of_frame_columns
     hpacket β u g P₀ P₁ R₀ V α T₀ F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hα hT₀ hF₀ hE₀ hcG hG₀
   refine ⟨Cadj, hCadj, hbox, ?_⟩
   intro Qbar kcol
-  have hW : 0 ≤ W := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hkcol : 0 ≤ kcol := mul_nonneg (norm_nonneg _) hW
-  have hKV : 0 ≤ kcol * V := mul_nonneg hkcol hV
-  let rad := kcol * V * (Qbar : ℝ)
-  have hrad : 0 ≤ rad := mul_nonneg hKV Qbar.coe_nonneg
-  obtain ⟨Kdet, hdetBox⟩ := mixed_carrier_det_box_price J rad hrad
+  obtain ⟨Kdet, hdetBox, hprices⟩ :=
+    mixed_carrier_determinant_prices_of_kernel_columns j β u V hV Qbar
   refine ⟨Kdet, hdetBox, ?_⟩
   intro Dcol Lip eF L b Ctan Cnor Cgram CT Cfast ell Δ hell hΔ hΔ₁ o r Z Ω hZ
     m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁ G d K hG hd hK hKΩ hΩd
     f μ H B TR TI frame strength himm hreserve hGj hH hs hshape row hrow hrowj
     hTR hTI hzero hframe hstrength i₀ c hchart a ξ₀ e₀ H₂ hH₂ hjet κ q₀ mat
     hcap hcenter hcols hdiff hmargin ξ mixed hshapeFloor hcost
-  have hq₀ : ‖q₀‖ ≤ (Qbar : ℝ) := by
-    linarith only [hcap, le_max_left 0 (e₀ + 4 * H₂ * r)]
-  have hqball (q : Eu n →L[ℝ] ℂ) (hq : q ∈ Metric.closedBall q₀ (e₀ + 4 * H₂ * r)) :
-      ‖q‖ ≤ (Qbar : ℝ) := by
-    have ht := dist_triangle q q₀ 0
-    simp only [dist_zero_right] at ht
-    linarith only [hcap, ht, Metric.mem_closedBall.mp hq, le_max_right 0 (e₀ + 4 * H₂ * r)]
-  have hsup (A : J → J → ℝ) {s : ℝ} (hs : 0 ≤ s) (he : ∀ i l, |A i l| ≤ s) :
-      ‖A‖ ≤ s := by
-    apply (pi_norm_le_iff_of_nonneg hs).2
-    intro i
-    apply (pi_norm_le_iff_of_nonneg hs).2
-    intro l
-    simpa only [Real.norm_eq_abs] using he i l
-  have hentry (y y' : Eu n) (q q' : Eu n →L[ℝ] ℂ) (i l : J) :=
-    mixed_carrier_coordinate_pencil_entry_prices j β u (c.inclusion y) (c.inclusion y') q q' i l
-  have hinBox (y : Eu n) (hy : y ∈ Ω) (q : Eu n →L[ℝ] ℂ) (hq : ‖q‖ ≤ (Qbar : ℝ)) :
-      (fun i l => mat y q i l) ∈ Metric.closedBall (0 : J → J → ℝ) rad := by
-    apply Metric.mem_closedBall.mpr
-    rw [dist_zero_right]
-    apply hsup _ hrad
-    intro i l
-    calc
-      |mat y q i l| ≤ kcol * ‖q‖ * ‖c.inclusion y (u i)‖ := (hentry y y q q i l).1
-      _ ≤ (kcol * (Qbar : ℝ)) * V :=
-        mul_le_mul (mul_le_mul_of_nonneg_left hq hkcol) (hcols y hy i) (norm_nonneg _)
-          (mul_nonneg hkcol Qbar.coe_nonneg)
-      _ = rad := by dsimp only [rad]; ring
-  have hframeDet (y : Eu n) (hy : y ∈ Ω) : |(mat y q₀).det - (mat o q₀).det| ≤ eF := by
-    have ho : o ∈ Ω := Metric.mem_ball_self (lt_of_le_of_lt dist_nonneg (Metric.mem_ball.mp hy))
-    have hmoved : ‖(fun i l => mat y q₀ i l) - (fun i l => mat o q₀ i l)‖ ≤
-        (kcol * (Qbar : ℝ)) * (Dcol : ℝ) := by
-      apply hsup _ (mul_nonneg (mul_nonneg hkcol Qbar.coe_nonneg) Dcol.coe_nonneg)
-      intro i l
-      calc
-        |mat y q₀ i l - mat o q₀ i l| ≤ (kcol * ‖q₀‖) * ‖c.inclusion y (u i) - c.inclusion o (u i)‖ :=
-          (hentry y o q₀ q₀ i l).2.2
-        _ ≤ (kcol * (Qbar : ℝ)) * (Dcol : ℝ) :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hq₀ hkcol) (hdiff y hy i) (norm_nonneg _)
-            (mul_nonneg hkcol Qbar.coe_nonneg)
-    have h := hdetBox.dist_le_mul _ (hinBox y hy q₀ hq₀) _ (hinBox o ho q₀ hq₀)
-    rw [Real.dist_eq, dist_eq_norm] at h
-    exact (h.trans (mul_le_mul_of_nonneg_left hmoved Kdet.coe_nonneg)).trans_eq
-      (by dsimp only [eF]; ring)
-  have hangle (y : Eu n) (hy : y ∈ Ω) : LipschitzOnWith Lip (fun q => (mat y q).det)
-      (Metric.closedBall q₀ (e₀ + 4 * H₂ * r)) := by
-    apply LipschitzOnWith.of_dist_le_mul
-    intro q hq q' hq'
-    have hmoved : ‖(fun i l => mat y q i l) - (fun i l => mat y q' i l)‖ ≤
-        (kcol * V) * dist q q' := by
-      apply hsup _ (mul_nonneg hKV dist_nonneg)
-      intro i l
-      calc
-        |mat y q i l - mat y q' i l| ≤ (kcol * ‖c.inclusion y (u i)‖) * dist q q' :=
-          (hentry y y q q' i l).2.1
-        _ ≤ (kcol * V) * dist q q' :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hcols y hy i) hkcol) dist_nonneg
-    have h := hdetBox.dist_le_mul _ (hinBox y hy q (hqball q hq)) _ (hinBox y hy q' (hqball q' hq'))
-    rw [dist_eq_norm (fun i l => mat y q i l) (fun i l => mat y q' i l)] at h
-    calc
-      dist (mat y q).det (mat y q').det ≤ (Kdet : ℝ) * ‖(fun i l => mat y q i l) - (fun i l => mat y q' i l)‖ := h
-      _ ≤ (Kdet : ℝ) * ((kcol * V) * dist q q') := mul_le_mul_of_nonneg_left hmoved Kdet.coe_nonneg
-      _ = (Lip : ℝ) * dist q q' := by
-        simp only [Lip, NNReal.coe_mul, Real.coe_toNNReal _ hKV, mul_assoc]
+  obtain ⟨hframeDet, hangle⟩ :=
+    hprices Dcol o r c.inclusion q₀ (e₀ + 4 * H₂ * r) hcap hcols hdiff
   exact hglobal ell Δ hell hΔ hΔ₁ o r Z hZ m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁
     G d K hG hd hK hKΩ hΩd μ H B TR TI frame strength himm hreserve hGj hH hs hshape
     hrow hrowj hTR hTI hzero hframe hstrength i₀ c hchart ξ₀ Lip e₀ eF H₂ hH₂ hjet
@@ -3883,7 +3919,7 @@ theorem mixed_integer_carrier_global_packet_weighted_jets_of_frame_columns
 
 /-- The actual inclusion columns have fixed kernel coordinates. A lower bound for
 the center coordinate and row readings controls both their values and their drift. -/
-private theorem mixed_carrier_kernel_columns_of_row_drift
+theorem mixed_carrier_kernel_columns_of_row_drift
     {J : Type*} {E : Type*} {S : Type*} {W : Type*} {F : Type*} [Fintype J]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -4109,5 +4145,47 @@ theorem mixed_integer_carrier_global_packet_weighted_jets_of_kernel_row_drift
     G d K hG hd hK hKΩ hΩd μ H B TR TI frame strength himm hreserve hGj hH hs hshape
     hrow hrowj hTR hTI hzero hframe hstrength i₀ c hchart ξ₀ e₀ H₂ hH₂ hjet hcap hcenter
     hcols (fun y hy i => (hdiff y hy i).trans_eq hD.symm) hmargin hshapeFloor hcost
+
+/-- A bound for the first derivatives of the physical normal rows controls how far
+the full shape operator moves between any two points of an open convex set. -/
+theorem exists_physical_shape_row_lipschitz_price
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Kdrift : ℝ, 0 < Kdrift ∧ ∀ (k p : ℕ) (μ : ℝ) (G : Eu n → Eu p)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+      (B : Eu n → S →L[ℝ] Eu k) (Ω : Set (Eu n)), IsOpen Ω → Convex ℝ Ω →
+      (∀ y ∈ Ω, ∀ v z : Eu n,
+        B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+          μ⁻¹ • ((frame y).comp (strength y)).adjoint
+            ((LinearMap.range (fderiv ℝ G y).toLinearMap)ᗮ.starProjection
+              (fderiv ℝ (fderiv ℝ G) y v z))) →
+      let row := fun i : Fin k => CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ G
+        (fun y => frame y (strength y (EuclideanSpace.single i (1 : ℝ))))
+      (∀ i, ContDiffOn ℝ ∞ (row i) Ω) → ∀ R₁ : ℝ≥0,
+      (∀ y ∈ Ω, (∑ i : Fin k, ‖iteratedFDeriv ℝ 1 (row i) y‖) ≤ (R₁ : ℝ)) →
+      ContDiffOn ℝ ∞ B Ω ∧ ∀ x ∈ Ω, ∀ y ∈ Ω,
+        ‖B y - B x‖ ≤ (Kdrift * (R₁ : ℝ)) * ‖y - x‖ := by
+  classical
+  obtain ⟨Kdrift, hK, hsource⟩ :=
+    CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
+  refine ⟨Kdrift, hK, ?_⟩
+  intro k p μ G frame strength B Ω hΩ hconv hshape row hrow R₁ hsum
+  have hbudget (r : ℕ) (hr : 1 ≤ r) (hr' : r ≤ 1) (y : Eu n) (hy : y ∈ Ω) :
+      (∑ i, (1 : ℝ)^r * ‖iteratedFDeriv ℝ r (row i) y‖) ≤ (R₁ : ℝ) * 1 := by
+    have hr₁ : r = 1 := le_antisymm hr' hr
+    subst r
+    simpa only [one_pow, one_mul, mul_one] using hsum y hy
+  obtain ⟨hB, hBjet⟩ := physical_shape_jets_of_local_row_bounds (g := 1) (Z := Ω)
+    hΩ (by intro _ hx; exact hx) row B hrow Kdrift 1 (R₁ : ℝ) 1 hK.le zero_le_one
+    (fun U hU hUΩ r b hr hb R hreg hR =>
+      hsource k p r b μ hr hb U hU G frame strength B (fun y hy => hshape y (hUΩ hy))
+        R hreg hR) hbudget
+  have hderiv (y : Eu n) (hy : y ∈ Ω) : DifferentiableAt ℝ B y :=
+    (hB.contDiffAt (hΩ.mem_nhds hy)).differentiableAt (by simp)
+  have hbound (y : Eu n) (hy : y ∈ Ω) : ‖fderiv ℝ B y‖ ≤ Kdrift * (R₁ : ℝ) := by
+    simpa only [one_pow, one_mul, mul_one, norm_iteratedFDeriv_one] using
+      hBjet 1 le_rfl le_rfl y hy
+  exact ⟨hB, fun _ hx _ hy =>
+    hconv.norm_image_sub_le_of_norm_fderiv_le hderiv hbound hx hy⟩
 
 end CriticalEmbedding.Correction.IntegerCarriers
