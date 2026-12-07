@@ -1709,3 +1709,101 @@ All seventeen exports remain unverified by native Lean. The earlier
 That history and the 22 accepted earlier nodes are unchanged. Once the
 actual four B and two A import blockers are repaired, use one original
 Issue 2 target for the full module and all seventeen public axiom queries.
+
+## MTJ1 continued: actual native Gram and original-column strict positivity
+
+Issue 3 comment 7493262408 freezes the following two complementary
+interfaces in the existing delegated MaterialTargetJets.lean. The
+seventeen implemented exports and their old native failure remain as
+recorded above. No body or new native result is claimed by this freeze.
+The existing original C material and Gaussian records remain the sole
+source records.
+
+The pointwise producer uses the actual normal frame, its defining shape
+identity and the original row surjectivity. If both ground vectors vanish,
+the two original metric row coefficients vanish; the second actual
+opened-right matrix is then zero. Positive definiteness of the original
+phase-row Gram excludes that case. No separately supplied frame
+injectivity, nonzero sigma, new dimension threshold, Hessian or irrational
+parameter is assumed.
+
+~~~lean
+open scoped ComplexOrder MatrixOrder in
+theorem NormalMeanChart.groundEnergy_pos_of_native_gram
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) {z : E n} (hz : z ∈ D.domain)
+    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)
+    (ξ : StrongDual ℝ (E n)) (right : Fin 2 → StrongDual ℝ (E n)) (left : Fin 2 → S)
+    (gram :
+      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair
+        D.stress (D.metric z) basis (D.row z) dC ξ right left
+      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef) :
+    0 < D.groundEnergy z ξ (right 0) (right 1)
+~~~
+
+The whole-column consumer evaluates the original full covector and
+integrates against exactly the original measure. Its mass is unchanged:
+an actual caller may substitute J * nativeGaussianMass(Q) * packetWeight.
+Strict positivity needs that original mass, original stress sign and the
+actual Gram condition almost everywhere, plus nonzero original measure
+and the already meaningful full integrand integrability. It does not
+require a finite or probability measure or a kernel membership premise
+on the stress argument.
+
+~~~lean
+open scoped ComplexOrder MatrixOrder in
+theorem NormalMeanChart.primaryColumn_pos_of_native_gram
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (z : E n) (hz : z ∈ D.domain)
+    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)
+    (ν : Measure Ω) (hν : ν ≠ 0) (ξ : Ω → StrongDual ℝ (E n))
+    (right : Ω → Fin 2 → StrongDual ℝ (E n)) (left : Ω → Fin 2 → S)
+    (mass : Ω → ℝ) (τ : S)
+    (gram : ∀ᵐ θ ∂ν,
+      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair
+        D.stress (D.metric z) basis (D.row z) dC (ξ θ) (right θ) (left θ)
+      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef)
+    (mass_pos : ∀ᵐ θ ∂ν, 0 < mass θ)
+    (mixed_pos : ∀ᵐ θ ∂ν, 0 < mixedStressCovector D.stress (ξ θ) (ξ θ) τ)
+    (integrable : Integrable (fun θ ↦ D.primaryIntegrand z
+      (D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) ν) :
+    0 < (D.primaryColumn z ν (fun θ ↦
+      D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) τ
+~~~
+
+The new two heads inherit the inner product on S already required by
+nativePhysicalPair. This does not change the preceding seventeen heads,
+which retain their original instances. D.metric is not identified with
+that inner product; no symmetry or isometric-coordinate assumption is
+added. The only proposed direct project import is
+CriticalEmbedding.Endpoint.SpatialPrimaryPolarization. It provides the
+actual groundEnergy and complexColumnMark_value definitions and reaches
+the native pair through the existing compact sampling chain. Importing
+NativeMeanColumnMaterial would point back into MTJ through C70/C71 and is
+explicitly excluded.
+
+DAG order is same-frame injectivity → original second matrix → original
+Hermitian energy positivity → exact full-covector evaluation → strict
+integral for the same nonzero measure. The original audit agent writes
+the pointwise proof; the proof agent writes the integral consumer; the
+reuse agent supplies a directly usable private frame bridge and the
+actual original C caller. All work remains in the already delegated
+source and this window's two existing ledger documents.
+
+For an actual NativeAngularField G, G.inDomain p hp supplies the domain
+condition and (G.physical p hp).2.2.2.2.2.2.1 supplies the Gram condition
+at D.metric p.1. The strict integral still needs the original law's
+nonzero mass and the original signed material window. Full kernel-sphere
+coverage, a single shared native election, same unit material identities,
+guard/support padding and early uniform pricing remain separate actual
+producer obligations. The additional import may expose further existing
+upstream build failures; it does not certify any import closure. The
+main theorem and whole build remain OPEN.

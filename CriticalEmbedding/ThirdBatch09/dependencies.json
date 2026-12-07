@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements seventeen canonical exports, now including exact original angular-product laws/full columns and the same-menu intrinsic kernel sign criterion. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; the expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements seventeen canonical exports, now including exact original angular-product laws/full columns and the same-menu intrinsic kernel sign criterion. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; the expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. Two complementary native-Gram/actual-column positivity interfaces are now frozen for the same delegated MTJ1 node; no additional acceptance is claimed.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2911,7 +2911,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all fifteen named queries. The original failed native receipt is preserved.",
+        "The failing upstream declarations must be repaired by their owners; then actually compile the complete MTJ1 source and execute every implemented public export's named query. The original failed native receipt is preserved.",
         "The actual smoothed pair.2 tensor producer is implemented with the same-window high-order exitGainPrice table, but remains unverified until native compilation.",
         "Supply actual unit-intensity Coefficients from the original common source geometry and genuine same-label selected intensity germs near closure D.domain; the implemented reuse constructor then yields finite test materials. The early uniform primitive inequality across a later varying G-family remains unpaid.",
         "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs.",
@@ -3262,6 +3262,85 @@
           "added_import": "Mathlib.MeasureTheory.Constructions.Pi",
           "native_status": "Not compiled. The old six-export upstream FAIL is still the only MTJ native attempt."
         }
+      },
+      "native_gram_positivity_extension": {
+        "status": "Exact public interfaces and dependency order frozen; no proof body or native acceptance yet.",
+        "claim_comment": 7493262408,
+        "reuse_ref": "7d389cccc7e9605f3af77180973a5631d3f15bc0",
+        "public_names": [
+          "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
+          "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram"
+        ],
+        "public_lean_interfaces": [
+          "open scoped ComplexOrder MatrixOrder in\ntheorem NormalMeanChart.groundEnergy_pos_of_native_gram\n    {n k : ℕ} {M : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    (D : NormalMeanChart S k F e σ) {z : E n} (hz : z ∈ D.domain)\n    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)\n    (ξ : StrongDual ℝ (E n)) (right : Fin 2 → StrongDual ℝ (E n)) (left : Fin 2 → S)\n    (gram :\n      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair\n        D.stress (D.metric z) basis (D.row z) dC ξ right left\n      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef) :\n    0 < D.groundEnergy z ξ (right 0) (right 1)",
+          "open scoped ComplexOrder MatrixOrder in\ntheorem NormalMeanChart.primaryColumn_pos_of_native_gram\n    {n k : ℕ} {M Ω : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    (D : NormalMeanChart S k F e σ) (z : E n) (hz : z ∈ D.domain)\n    (basis : Module.Basis (Fin n) ℝ (E n)) (dC : E n →L[ℝ] S →L[ℝ] E k)\n    (ν : Measure Ω) (hν : ν ≠ 0) (ξ : Ω → StrongDual ℝ (E n))\n    (right : Ω → Fin 2 → StrongDual ℝ (E n)) (left : Ω → Fin 2 → S)\n    (mass : Ω → ℝ) (τ : S)\n    (gram : ∀ᵐ θ ∂ν,\n      let T := CriticalEmbedding.SignedPencils.P04.nativePhysicalPair\n        D.stress (D.metric z) basis (D.row z) dC (ξ θ) (right θ) (left θ)\n      (CriticalEmbedding.NewBatch06.phaseRowGram T.1 T.2).PosDef)\n    (mass_pos : ∀ᵐ θ ∂ν, 0 < mass θ)\n    (mixed_pos : ∀ᵐ θ ∂ν, 0 < mixedStressCovector D.stress (ξ θ) (ξ θ) τ)\n    (integrable : Integrable (fun θ ↦ D.primaryIntegrand z\n      (D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) ν) :\n    0 < (D.primaryColumn z ν (fun θ ↦\n      D.complexColumnMark z (ξ θ) (right θ 0) (right θ 1) (mass θ))) τ"
+        ],
+        "new_direct_import": "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization",
+        "dag": [
+          {
+            "id": "MTJ1.GRAM.FRAME",
+            "depends": [
+              "NormalMeanChart.shape",
+              "NormalMeanChart.onto",
+              "NormalMeanChart.entry_injective"
+            ],
+            "goal": "Use the same actual normal frame; establish the injective implication required to recover both metric row coefficients from the two zero ground vectors."
+          },
+          {
+            "id": "MTJ1.GRAM.ENERGY",
+            "depends": [
+              "MTJ1.GRAM.FRAME",
+              "fullShapeJetTableFor",
+              "nativePhysicalPair",
+              "openedRightTable",
+              "phaseRowGram.PosDef"
+            ],
+            "goal": "Zero original ground energy forces the actual second matrix to vanish, contradicting positive definite phaseRowGram. Retain the original pointwise metric, row and dC."
+          },
+          {
+            "id": "MTJ1.GRAM.INTEGRAND",
+            "depends": [
+              "MTJ1.GRAM.ENERGY",
+              "NormalMeanChart.complexColumnMark_value"
+            ],
+            "goal": "Evaluate the full original physical covector at the same stress. Preserve the complete original mass, including Jacobian, Gaussian mass and packet weight."
+          },
+          {
+            "id": "MTJ1.GRAM.INTEGRAL",
+            "depends": [
+              "MTJ1.GRAM.INTEGRAND",
+              "ContinuousLinearMap.integral_apply",
+              "MeasureTheory.integral_eq_zero_iff_of_nonneg_ae",
+              "MeasureTheory.ae_neBot"
+            ],
+            "goal": "Integrate the almost-everywhere strict positive evaluation against the same nonzero original measure, using only the given full integrand integrability."
+          }
+        ],
+        "roles": {
+          "audit": "Write the actual native Gram-to-energy proof, with any frame/kernel step private in the same module.",
+          "proof": "Write the full original-column strict integral proof against arbitrary nonzero original measure.",
+          "reuse_bridge": "Supply a directly usable actual-frame helper if needed and check the original C caller and minimum imports; no other source path."
+        },
+        "typeclasses": "The two new heads inherit InnerProductSpace real S from the existing nativePhysicalPair API. The seventeen prior heads retain their original more general instances. No equality between D.metric and this inner product, metric symmetry, isometric coordinates, nonzero sigma or new dimension hypothesis is imposed.",
+        "original_objects": "Fix the same D, point, basis, pointwise dC, xi and both left/right branches. The integral theorem retains the same original nu and full mark with mass; arbitrary tau is allowed.",
+        "no_added_inputs": [
+          "No Hessian or irrationality hypothesis",
+          "No explicit nonzero xi or right branch",
+          "No separately supplied frame injectivity",
+          "No finite or probability measure assumption",
+          "No kernel or nonzero constraint on tau",
+          "No replacement of the original mass by one"
+        ],
+        "actual_consumer": "For NativeAngularField G, use G.inDomain p hp and the phaseRowGram component (G.physical p hp).2.2.2.2.2.2.1 at the actual D.metric p.1. The original weighted measure must be nonzero and its original physical mass and stress reading positive almost everywhere.",
+        "import_limits": "Do not import NativeMeanColumnMaterial, whose C70/C71 chain imports MaterialTargetJets. SpatialPrimaryPolarization supplies the actual definitions and P04 native pair through its existing compact sampling chain; it can expose additional old upstream native failures and is not claimed compiled.",
+        "remaining_actual_inputs": [
+          "Original full kernel unit-direction coverage before one fixed material election",
+          "Same native cells, common product laws and actual unit coefficients",
+          "Per-patch Signed on the whole material window",
+          "Original support and guard padding",
+          "Early uniform primitive prices and final endpoint assembly"
+        ],
+        "source_status": "The 1017-line seventeen-export canonical source is unchanged by this interface freeze. The earlier six-export upstream failure remains the only MTJ native attempt."
       }
     }
   ],
