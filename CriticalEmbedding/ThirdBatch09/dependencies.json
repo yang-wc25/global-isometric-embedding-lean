@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "as-of-2026-12-06T20:21:13Z: canonical-Checks-exit0; V1-prior-independent-full-type-and-standard-axioms; V1-V2-endpoint-canonical-standard-axioms; V2-canonical-type-abbreviated; fresh-independent-package-and-later-targets-pending; exact-Theorem1-open",
+  "proof_status": "Phase 2: existing nodes consolidated into canonical Lean modules; actual Colab results recorded per node; unconditional Theorem1 remains OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -28,7 +28,9 @@
         "3474-3495",
         "3571-3584"
       ],
-      "status": "source-native-strict-exit0; prior-independent-full-type-and-standard-axioms-exit0; canonical-Checks-target-exit0; fresh-independent-package-pending"
+      "status": "canonical-original-source-Colab-request-pending",
+      "historical_status": "source-native-strict-exit0; prior-independent-full-type-and-standard-axioms-exit0; canonical-Checks-target-exit0; fresh-independent-package-pending",
+      "colab_request": 7476300359
     },
     {
       "id": "T3.09.V2",
@@ -46,12 +48,14 @@
         "3308-3326",
         "3636-3675"
       ],
-      "status": "canonical-Checks-target-exit0-and-standard-axioms; canonical-type-abbreviated; fresh-full-type-and-independent-package-pending"
+      "status": "canonical-original-source-Colab-request-pending",
+      "historical_status": "canonical-Checks-target-exit0-and-standard-axioms; canonical-type-abbreviated; fresh-full-type-and-independent-package-pending",
+      "colab_request": 7476300359
     },
     {
       "id": "T3.09.C",
-      "file": "Checks.lean",
-      "kind": "anonymous-real-consumer",
+      "file": "ScheduledReturnAssembly.lean",
+      "kind": "same-return-mainline-endpoint",
       "dependencies": [
         "T3.09.V2",
         "Endpoint.scheduled_embedding_of_chart_residuals_and_budgets"
@@ -63,12 +67,12 @@
         "FixedChartResidualBounds of the original g",
         "same increment derivative/value budgets and retained height margins"
       ],
-      "status": "canonical-Checks-target-exit0; fresh-independent-strict-and-same-body-private-type-axiom-gates-pending",
+      "status": "canonical-named-same-return-mainline-proof-Colab-pending",
       "phase2_mainline": {
         "file": "ScheduledReturnAssembly.lean",
         "public_name": "CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates",
         "interface": "INTERFACES.md — Phase 2 existing C",
-        "status": "proof-implemented-awaits-Colab",
+        "status": "canonical-proof-Colab-pending",
         "dependencies": [
           "T3.09.V2",
           "Endpoint.physicalIncrement_norm_le",
@@ -83,16 +87,20 @@
           "original metric g and same installed position"
         ],
         "body_started": true,
-        "native_status": "NOT_RUN",
-        "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean"
-      }
+        "native_status": "PENDING",
+        "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean",
+        "colab_request": 7476480845,
+        "canonical_path": "CriticalEmbedding/ThirdBatch09/ScheduledReturnAssembly.lean"
+      },
+      "historical_status": "canonical-Checks-target-exit0; fresh-independent-strict-and-same-body-private-type-axiom-gates-pending",
+      "historical_file": "Checks.lean"
     },
     {
       "id": "T3.09.SC1",
       "parent": "L02",
       "file": "SmoothedComparisonFirstArray.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
-      "status": "implementation-uncompiled",
+      "status": "canonical-original-source-awaits-Colab",
       "dependencies": [
         "Installation.exists_native_chart_jet_bounds",
         "Installation.iteratedFDeriv_nativePosition_succ",
@@ -113,7 +121,8 @@
         "actual shared partition/cutoffs and all-small-width buffer",
         "physical-observation atlas costs and original W C3 low class",
         "low rank/normal/strength/divided-shape and actual legal Q04 producer"
-      ]
+      ],
+      "historical_status": "implementation-uncompiled"
     },
     {
       "id": "T3.09.SC1.C",
@@ -132,7 +141,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonLowGuard.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
-      "status": "implementation-uncompiled",
+      "status": "canonical-original-source-awaits-Colab",
       "contract_sha256": "fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad",
       "dependencies": [
         "Convergence.smoothedCorrectionPair",
@@ -154,7 +163,8 @@
         "actual plateau and atlasTaylorWindow C3 input",
         "attained reference first-jet and Hessian reserves",
         "full shape/window and same legal Q04 correction producers"
-      ]
+      ],
+      "historical_status": "implementation-uncompiled"
     },
     {
       "id": "T3.09.LG1.C",
@@ -173,7 +183,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "implementation-uncompiled",
+      "status": "canonical-original-source-awaits-Colab",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -196,7 +206,8 @@
         "actual old shape-synthesis floor on the specified coefficient space",
         "prepared native observer budgets",
         "high-order row/forcing prices, forcing image and joint legal Q04 producer"
-      ]
+      ],
+      "historical_status": "implementation-uncompiled"
     },
     {
       "id": "T3.09.SF1.C",
@@ -256,7 +267,7 @@
       "parent": "I04/L01 high-order actual normal response",
       "file": "WeightedPolarResponse.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
-      "status": "second-native-failed; third-proof-only-repair-awaits-Colab",
+      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
       "contract_sha256": "9c11e84eb5ede5c290b64c69b534b5cebedb1f7029b440d53c3e069cb424c5ed",
       "contract_git_blob": "1e6161192b860ef1bf4e8a02d5d6757566b15c22",
       "claim": 7462721854,
@@ -351,7 +362,10 @@
       "canonical_file_present": false,
       "accepted_public_constants_added": 0,
       "phase2_candidate": "verification/native-repair-03/WeightedPolarResponse.lean",
-      "last_native_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/680feb6053ddc46beee90ffbf3a3e5e6cf90a282/runs/20261207-080959-c7475756619"
+      "last_native_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/680feb6053ddc46beee90ffbf3a3e5e6cf90a282/runs/20261207-080959-c7475756619",
+      "historical_status": "second-native-failed; third-proof-only-repair-awaits-Colab",
+      "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
+      "selected_build_request": 7476748178
     },
     {
       "id": "T3.09.WPR1.C",
@@ -494,7 +508,7 @@
       "file": "SmoothedComparisonHessianJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
       "claim": 7463250213,
-      "status": "ordinary-module-built; actual-axiom-query-pending",
+      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
       "contract_sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
       "contract_git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc",
       "quantifier_order": "fixed n,M and instances,M0,J,L,P,T -> K>0 -> B>=0 -> actual scales and global data",
@@ -559,7 +573,10 @@
       "canonical_file_present": false,
       "accepted_public_constants_added": 0,
       "phase2_candidate": "verification/native-repair-03/SmoothedComparisonHessianJets.lean",
-      "last_native_module_event": "Second run Built this exact module in 15s with two style warnings; combined build failed elsewhere and all queries failed imports."
+      "last_native_module_event": "Second run Built this exact module in 15s with two style warnings; combined build failed elsewhere and all queries failed imports.",
+      "historical_status": "ordinary-module-built; actual-axiom-query-pending",
+      "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
+      "selected_build_request": 7476748178
     },
     {
       "id": "T3.09.HG1.C",
@@ -1086,7 +1103,7 @@
       "file": "RefinedSmoothedComparisonHessianJets.lean",
       "kind": "same-actual-smoothed-comparison-refined-hessian-producer",
       "claim": 7473569432,
-      "status": "second-native-declaration-instance-timeout; local-instance-repair-awaits-Colab",
+      "status": "canonical-repair; specific-local-operator-instances-await-Colab",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
       ],
@@ -1254,14 +1271,16 @@
         "requested_axiom_events": 0
       },
       "phase2_candidate": "verification/native-repair-03/RefinedSmoothedComparisonHessianJets.lean",
-      "phase2_contract_note": "The original theorem keyword, binders and conclusion are unchanged. A local priority attribute precedes the statement; old preamble-inclusive file prefix is no longer literal. No new instance premise."
+      "phase2_contract_note": "The original theorem keyword, binders and conclusion are unchanged. A local priority attribute precedes the statement; old preamble-inclusive file prefix is no longer literal. No new instance premise.",
+      "historical_status": "second-native-declaration-instance-timeout; local-instance-repair-awaits-Colab",
+      "last_failure": "Third native run: nested CLM SeminormedAddCommGroup instance search timed out at declaration and body; generic instance priority did not fix it."
     },
     {
       "id": "T3.09.WPR1.A",
       "parent": "T3.09.WPR1 / same-response amplitude retention",
       "file": "WeightedPolarResponseAmplitude.lean",
       "kind": "same-divided-polar-response-all-positive-amplitudes",
-      "status": "revised-source-reviewed-uncompiled",
+      "status": "canonical-source; native-public-type-and-standard-axioms-exit0; selected-build-exit0-pending",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude"
       ],
@@ -1424,7 +1443,10 @@
         "body_error_observed": false,
         "requested_type_events": 0,
         "requested_axiom_events": 0
-      }
+      },
+      "historical_status": "revised-source-reviewed-uncompiled",
+      "colab_receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/2d7ec87139c8d9ab0a492b59040b9ad416319012/runs/20261207-084535-c7476257101",
+      "selected_build_request": 7476748178
     },
     {
       "id": "T3.09.HG1.RG",
@@ -1432,7 +1454,7 @@
       "file": "SmoothedComparisonWeightedGradientJets.lean",
       "kind": "same-actual-smoothed-comparison-smooth-weighted-gradient-producer",
       "claim": 7474867564,
-      "status": "revised-source-reviewed-uncompiled",
+      "status": "canonical-source-awaits-predecessor-and-Colab",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
       ],
@@ -1601,7 +1623,8 @@
       "prior_external_result": {
         "request": 7475109539,
         "included": false
-      }
+      },
+      "historical_status": "revised-source-reviewed-uncompiled"
     }
   ],
   "additional_claims": [
