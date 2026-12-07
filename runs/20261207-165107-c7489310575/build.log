@@ -1,0 +1,109 @@
+$ lake build CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+[exit=0 duration=2.41s]
+⚠ [2621/2621] Replayed CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:423:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:432:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:449:6: Unused tactic linter: `change (g (q w)).1 = w.1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:589:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:604:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1130:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1273:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2621 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.34s]
+@CriticalEmbedding.NewBatch10.exists_smooth_regular_zero_continuation_on_compact_set : ∀ {E : Type u_1} {F : Type u_2}
+  {H : Type u_3} {M : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : TopologicalSpace H]
+  [inst_7 : TopologicalSpace M] [T2Space M] [inst_9 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [IsManifold I (↑⊤) M],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ (K : Set M),
+      IsCompact K →
+        ∀ (G : ℝ × M → F),
+          ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ F) (↑⊤) G →
+            (∀ x ∈ K, G (0, x) = 0 → x ∈ interior K ∧ Function.Surjective ⇑((d% fun y => G (0, y)) x)) →
+              have Z₀ := {x | x ∈ K ∧ G (0, x) = 0};
+              Z₀.Finite ∧
+                ∃ ε,
+                  0 < ε ∧
+                    ∃ β,
+                      (∀ (z : ↑Z₀), β z 0 = ↑z ∧ ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (β z) (Set.Ioo (-ε) ε)) ∧
+                        ∀ t ∈ Set.Ioo (-ε) ε,
+                          Set.BijOn (fun z => β z t) Set.univ {x | x ∈ K ∧ G (t, x) = 0} ∧
+                            ∀ x ∈ K, G (t, x) = 0 → x ∈ interior K ∧ Function.Bijective ⇑((d% fun y => G (t, y)) x)
+'CriticalEmbedding.NewBatch10.exists_smooth_regular_zero_continuation_on_compact_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.exists_smooth_zero_continuation_on_compact_set : ∀ {E : Type u_1} {F : Type u_2}
+  {H : Type u_3} {M : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_6 : TopologicalSpace H]
+  [inst_7 : TopologicalSpace M] [T2Space M] [inst_9 : ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [IsManifold I (↑⊤) M],
+  Module.finrank ℝ E = Module.finrank ℝ F →
+    ∀ (K : Set M),
+      IsCompact K →
+        ∀ (G : ℝ × M → F),
+          ContMDiff ((modelWithCornersSelf ℝ ℝ).prod I) (modelWithCornersSelf ℝ F) (↑⊤) G →
+            (∀ x ∈ K, G (0, x) = 0 → x ∈ interior K ∧ Function.Surjective ⇑((d% fun y => G (0, y)) x)) →
+              have Z₀ := {x | x ∈ K ∧ G (0, x) = 0};
+              Z₀.Finite ∧
+                ∃ ε,
+                  0 < ε ∧
+                    ∃ β,
+                      (∀ (z : ↑Z₀), β z 0 = ↑z ∧ ContMDiffOn (modelWithCornersSelf ℝ ℝ) I (↑⊤) (β z) (Set.Ioo (-ε) ε)) ∧
+                        ∀ t ∈ Set.Ioo (-ε) ε, Set.BijOn (fun z => β z t) Set.univ {x | x ∈ K ∧ G (t, x) = 0}
+'CriticalEmbedding.NewBatch10.exists_smooth_zero_continuation_on_compact_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
