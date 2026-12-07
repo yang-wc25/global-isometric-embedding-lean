@@ -569,3 +569,53 @@ theorem relativeKernelOrientation_continuous {X : Type*} [TopologicalSpace X]
   exact congrArg (fun v : SignType ↦ (v : ℤ)) (hsingle ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩)
 
 end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+variable {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- Transporting both material slots and their common basis through the same linear
+equivalence preserves the kernel orientation, even for degenerate data. -/
+theorem relativeKernelOrientation_reparametrize {V' : Type*} [AddCommGroup V'] [Module ℝ V']
+    (e : V ≃ₗ[ℝ] V') (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (τ : ℝ × V) :
+    let P := (LinearEquiv.refl ℝ ℝ).prodCongr e
+    relativeKernelOrientation (b.map e) (A.comp e.symm.toLinearMap)
+      (L.comp P.symm.toLinearMap) (P τ) = relativeKernelOrientation b A L τ := by
+  classical
+  intro P
+  have hcoord (j : Fin n) (u : V) : (b.map e).coord j (e u) = b.coord j u := by
+    change b.repr (e.symm (e u)) j = b.repr u j
+    rw [e.symm_apply_apply]
+  have hcov (q : ℝ × V) :
+      relativeKernelCovector (b.map e) (P τ) (P q) = relativeKernelCovector b τ q := by
+    simp only [relativeKernelCovector_apply]
+    change τ.1 * q.1 + ∑ j, (b.map e).coord j (e τ.2) * (b.map e).coord j (e q.2) = _
+    simp only [hcoord]
+  let T (p : ℝ × (V × V)) : ℝ × (V' × V') := (p.1, e p.2.1, e p.2.2)
+  let F := relativeKernelMap A L (relativeKernelCovector b τ)
+  let F' := relativeKernelMap (A.comp e.symm.toLinearMap) (L.comp P.symm.toLinearMap)
+    (relativeKernelCovector (b.map e) (P τ))
+  have hmap (p : ℝ × (V × V)) : F' (T p) = F p := by
+    rcases p with ⟨s, v, u⟩
+    change (relativeKernelCovector (b.map e) (P τ) (P (s, u)),
+        A (e.symm (e v)) + L (P.symm (P (s, u)))) =
+      (relativeKernelCovector b τ (s, u), A v + L (s, u))
+    rw [hcov, e.symm_apply_apply, P.symm_apply_apply]
+  let time := Module.Basis.singleton Unit ℝ
+  let src := time.prod (b.prod b)
+  let src' := time.prod ((b.map e).prod (b.map e))
+  let dst := time.prod (relativeKernelAmbientBasis n)
+  have hcol (j : Unit ⊕ (Fin n ⊕ Fin n)) : src' j = T (src j) := by
+    rcases j with j | (j | j) <;>
+      simp [src', src, T, Module.Basis.prod_apply, LinearMap.inl_apply,
+        LinearMap.inr_apply] <;> rfl
+  have hmat : LinearMap.toMatrix src' dst F' = LinearMap.toMatrix src dst F := by
+    ext i j
+    simp only [LinearMap.toMatrix_apply, hcol, hmap]
+  change (SignType.sign (LinearMap.toMatrix src' dst F').det : ℤ) =
+    (SignType.sign (LinearMap.toMatrix src dst F).det : ℤ)
+  rw [hmat]
+
+end CriticalEmbedding.NewBatch10
