@@ -229,7 +229,20 @@ theorem baselineMark_table [Fintype I] {hn : 0 < n} (enabled : Fin 2 → Prop)
     (name : Fin q ≃ FullPositions n hn I) (t : Fin q → ℝ)
     (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n)) :
     (baselineMark enabled c hc name t).table layout = combination (fundedSquares layout enabled c name) t := by
-  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination,Matrix.mulVec,dotProduct]
+  have zeroEntry (i : Fin (count n)) (j : Fin (colors n)) :
+      (0 : Matrix (Fin (count n)) (Fin (colors n)) ℝ) i j=0 := rfl
+  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination,Matrix.mulVec,dotProduct,
+    zeroEntry,Matrix.zero_apply,Pi.zero_apply]
+  all_goals
+    refine (congrArg (fun Z => _ + Z) ?_).trans (add_zero _)
+    refine (congrArg₂ (·+·) ?_ ?_).trans (add_zero 0)
+    all_goals
+      apply Finset.sum_eq_zero
+      intro g _
+      refine (congrArg (fun c : ℝ => c • _) ?_).trans (zero_smul _ _)
+      apply Finset.sum_eq_zero
+      intro i _
+      exact zero_mul _
 
 end MarkedTables
 

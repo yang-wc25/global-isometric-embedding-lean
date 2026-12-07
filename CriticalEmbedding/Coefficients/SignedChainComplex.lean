@@ -126,7 +126,6 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
       rw [H.zero i j hij]
       rfl
     rw [signedComponent_project,hz,LinearMap.zero_apply,map_zero]
-    rfl
   comm n := by
     cases n with
     | zero =>
