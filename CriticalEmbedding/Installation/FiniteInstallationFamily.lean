@@ -12670,3 +12670,82 @@ theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Ty
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
+
+noncomputable section
+
+open Set GlobalEmbedding.Paper
+open scoped BigOperators ContDiff InnerProductSpace
+
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+open NativeAccelerationJets
+
+/-- One price for the affine pulse fields of every chart and every entry. The
+weight fields determine a common initial radius after the price is fixed.
+Each chart can then use its own smaller physical pulse width. -/
+theorem exists_prepaid_parametric_pulse_price_bank {n : ℕ} {Atlas Entry Param Target : Type*}
+    [Finite Atlas] [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Target] [NormedSpace ℝ Target]
+    (k g : ℕ) (Kpar : Set Param) (K Ω : Atlas → Set (EuclideanSpace ℝ (Fin n)))
+    (hpar : IsCompact Kpar) (hK : ∀ l, IsCompact (K l)) (hΩ : ∀ l, IsOpen (Ω l))
+    (hKΩ : ∀ l, K l ⊆ Ω l)
+    (A B : Atlas → Entry → Param × EuclideanSpace ℝ (Fin n) → Target)
+    (hA : ∀ l e, ContDiffOn ℝ ∞ (A l e) (univ ×ˢ Ω l))
+    (hB : ∀ l e, ContDiffOn ℝ ∞ (B l e) (univ ×ˢ Ω l))
+    (ψ : Atlas → EuclideanSpace ℝ (Fin n) → ℝ) (hψ : ∀ l, ContDiffOn ℝ ∞ (ψ l) (Ω l)) :
+    ∃ Q > (0 : ℝ), ∀ w : Atlas → E n → Fin k → ℝ,
+      (∀ l, ContDiffOn ℝ ∞ (w l) (Ω l)) →
+      (∀ l, ∀ x ∈ Ω l, ∀ i, |w l x i| ≤ 1) →
+      ∃ rmax > (0 : ℝ), rmax ≤ 1 ∧ ∀ (r₀ : Scale), (r₀ : ℝ) ≤ rmax →
+      ∀ (s : Atlas → Scale), (∀ l, (s l : ℝ) ≤ r₀) →
+      ∀ a ∈ Kpar, ∀ (l : Atlas) (U S : Set (E n)), IsOpen U → U ⊆ Ω l → S ⊆ U ∩ K l →
+      ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+        (p : E n → Y) (v : Fin k → E n → Y),
+      (∀ x ∈ U, inner ℝ (p x) (p x) = 1) →
+      (∀ x ∈ U, ∀ i, w l x i ≠ 0 →
+        inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+      ∀ e : Entry,
+        let field := fun x => A l e (a,x) +
+          ‖PulseWindowAcceleration.acceleration (p x) (w l x) (fun i => v i x) (ψ l x / (s l : ℝ))‖ •
+          (B l e (a,x) - A l e (a,x))
+        JetBudget g (s l) U S field Q ∧ ∀ x ∈ S, ‖field x‖ ≤ Q := by
+  classical
+  letI := Fintype.ofFinite Atlas
+  have chartPrices (l : Atlas) := exists_parametric_affine_pulse_field_prices
+    k g Kpar (K l) (Ω l) hpar (hK l) (hΩ l) (hKΩ l)
+    (A l) (B l) (hA l) (hB l) (ψ l) (hψ l)
+  choose value hvalue buy using chartPrices
+  choose price hprice applyPrice using fun l => buy l 2 (by norm_num)
+  let Q := 1 + ∑ l, price l
+  have sumNN : 0 ≤ ∑ l, price l := Finset.sum_nonneg fun l _ => (hprice l).le
+  have positive : 0 < Q := add_pos_of_pos_of_nonneg zero_lt_one sumNN
+  have covered (l : Atlas) : price l ≤ Q :=
+    (Finset.single_le_sum (fun i _ => (hprice i).le) (Finset.mem_univ l)).trans
+      (le_add_of_nonneg_left zero_le_one)
+  refine ⟨Q, positive, ?_⟩
+  intro w smooth weight
+  have bounded (l : Atlas) (x : E n) (hx : x ∈ K l) : ‖w l x‖ ≤ 1 := by
+    apply (pi_norm_le_iff_of_nonneg zero_le_one).2
+    intro i
+    simpa only [Real.norm_eq_abs] using weight l x (hKΩ l hx) i
+  obtain ⟨rmax, hrmax, hrmax₁, initial⟩ :=
+    exists_initial_material_width g 1 1 zero_le_one zero_lt_one K Ω hK hΩ hKΩ w smooth bounded
+  refine ⟨rmax, hrmax, hrmax₁, ?_⟩
+  intro r₀ hr₀ s hs a ha l U S hU hUΩ hS Y _ _ p v hp hv e field
+  have hSU : S ⊆ U := fun _ hx => (hS hx).1
+  have hSK : S ⊆ K l := fun _ hx => (hS hx).2
+  have old : JetBudget g r₀ (Ω l) (K l) (w l) 2 := by
+    simpa only [show (1 : ℝ) + 1 = 2 by norm_num] using (initial r₀ hr₀ l).1
+  have here : JetBudget g r₀ U S (w l) 2 :=
+    ⟨old.1.mono hUΩ, old.2.1, fun j hj x hx => old.2.2 j hj x (hSK hx)⟩
+  have actual : JetBudget g (s l) U S field (price l) :=
+    (applyPrice l a ha (s l) r₀ (hs l) (hr₀.trans hrmax₁) U S hU hUΩ hSU hSK
+      Y (w l) p v here hp (fun x hx i => weight l x (hUΩ hx) i) hv e).1
+  have full : JetBudget g (s l) U S field Q :=
+    ⟨actual.1, positive.le, fun j hj x hx => (actual.2.2 j hj x hx).trans (covered l)⟩
+  refine ⟨full, ?_⟩
+  intro x hx
+  simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using full.2.2 0 (Nat.zero_le g) x hx
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
