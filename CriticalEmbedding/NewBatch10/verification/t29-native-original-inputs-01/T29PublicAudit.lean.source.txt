@@ -1,0 +1,28 @@
+import CriticalEmbedding.NewBatch10.FlatJetImage
+
+open scoped ContDiff
+
+universe u
+
+section
+set_option pp.deepTerms true
+set_option pp.all true
+set_option pp.universes true
+
+#check (@CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero :
+  ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {m k : ℕ} {s : Set E} {f : E → (Fin m → ℝ)},
+    (∀ x ∈ s, ContDiffAt ℝ (k + 1) f x) →
+    (∀ x ∈ s, ∀ j : ℕ, 1 ≤ j → j ≤ k → iteratedFDeriv ℝ j f x = 0) →
+    Module.finrank ℝ E < (k + 1) * m →
+    MeasureTheory.volume (f '' s) = 0)
+
+#check @CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero
+end
+
+section
+set_option pp.all false
+set_option pp.universes false
+
+#print axioms CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero
+end
