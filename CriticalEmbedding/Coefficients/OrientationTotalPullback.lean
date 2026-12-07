@@ -62,7 +62,11 @@ theorem continuous_baseChangeInverse : Continuous (baseChangeInverse S f co) := 
   let snd : P → S.Total := fun q => q.val.2
   have c₁ : Continuous fst := continuous_fst.comp continuous_subtype_val
   have c₂ : Continuous snd := continuous_snd.comp continuous_subtype_val
-  have ha : snd a∈s.source := s.mem_source.mpr (a.property ▸ S.contains (f a.val.1))
+  have ha : snd a∈s.source := by
+    apply s.mem_source.mpr
+    change S.proj a.val.2 ∈ S.domain i
+    rw [← a.property]
+    exact S.contains _
   have near : (baseChangeInverse S f co) ⁻¹' h.source∈𝓝 a := by
     filter_upwards [c₂.continuousAt.preimage_mem_nhds (s.open_source.mem_nhds ha)] with q hq
     apply h.mem_source.mpr

@@ -351,14 +351,15 @@ theorem fixedNumericalFullReal_section_null (C : ℕ) (hn : (absoluteBoundedSpar
   change Function.Surjective (fderiv ℝ (fun t => G (fun k j =>
     registerSynthesis oldL oldR oldU left right (read (t,y.2)) (ord j) k)) (coords y.1)) at honto
   rw [← he] at honto
-  have hd := (hr.1.contDiffAt ((isOpen_univ.prod hV).mem_nhds
-    (show π y ∈ univ ×ˢ V from ⟨mem_univ _,hy.2⟩))).differentiableAt (by simp)
+  have inside : (coords y.1,y.2) ∈ univ ×ˢ V := ⟨mem_univ _,hy.2⟩
+  have hd : DifferentiableAt ℝ read (coords y.1,y.2) :=
+    (hr.1.contDiffAt ((isOpen_univ.prod hV).mem_nhds inside)).differentiableAt (by simp)
   have hfix : HasFDerivAt (fun t : FiniteJetParameters atlas N => (t,y.2))
       (ContinuousLinearMap.inl ℝ (FiniteJetParameters atlas N) E) (coords y.1) := hasFDerivAt_prodMk_left _ _
   have hslice : DifferentiableAt ℝ (read ∘ fun t : FiniteJetParameters atlas N => (t,y.2)) (coords y.1) :=
-    hd.comp _ hfix.differentiableAt
+    hd.comp (coords y.1) hfix.differentiableAt
   have hgs : DifferentiableAt ℝ ((fun t => (G.comp S) t) ∘ read ∘ fun t : FiniteJetParameters atlas N => (t,y.2))
-      (coords y.1) := (G.comp S).differentiableAt.comp _ hslice
+      (coords y.1) := (G.comp S).differentiableAt.comp (coords y.1) hslice
   change Function.Surjective (fderiv ℝ (((fun t => (G.comp S) t) ∘ read ∘
     fun t : FiniteJetParameters atlas N => (t,y.2)) ∘ fun t => coords t) y.1)
   rw [(hgs.hasFDerivAt.comp y.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]

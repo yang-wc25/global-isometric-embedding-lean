@@ -290,7 +290,9 @@ theorem scalar_corank_of_three_tests (layout : Fin 2 → Layout (Fin (m+12)) Q T
       (fun i => intrinsicScalarSquare (I := I) (scalar layout c G ρ supply θ bank (name i)) x)).ker =
       (combinationLinearMap actual).ker := by
     ext w
-    simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using
+    simp only [LinearMap.mem_ker,Fintype.linearCombination_apply]
+    change _ ↔ combination (actualRows P B) w = 0
+    simpa only [o,enabled,S,fields,P,B] using
       scalar_square_relation layout c G ρ sf supply θ bank p hG hs hθ hb hn name x b w
   rw [he]
   have hsub : ∀ {i j : Kept o} {a b : A}, i ≠ j → a ≠ b → KeptInc inc o i a → KeptInc inc o i b →
