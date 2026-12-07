@@ -4583,8 +4583,74 @@
           "purpose": "The old active constructor requires a NormalMeanChart in the observer chart, whereas the real placement belongs to its original owner chart. The new transported case retains that actual owner, its maximal-atlas membership, original position germ and kernel compatibility, target inclusion and true overlap, and independently requires the same physical strain identity.",
           "semantic_boundary": "A bare constructor taking only physical strain equality would admit arbitrary tangential fields. This narrower proposal retains the original normal placement provenance. Under the existing smooth/maximal-chart hypotheses it remains the same actual normal field on the observing overlap. No remainder bound, error fee or final theorem assumption is removed.",
           "case_split_review": "44 related canonical sources inspected at c8d5a8d, 9 mention NormalMeanReading. The two identified constructor analyses are MeanModeAssembly.eq_strain and the local restrict in MeanFourierAssembly.normalMeanRemainder_of_fourier_sampling. This is not an exhaustive repository/external-dependency scan; GitHub code search reported incomplete results.",
-          "scope_gate": "Original C owner may apply the exact three insertions or explicitly delegate these two paths. Until then the MTJ theorem concludes the true tensor identity only."
-        }
+          "scope_gate": "Original C owner may apply the exact three insertions or explicitly delegate these two paths. Until then the MTJ theorem concludes the true tensor identity only.",
+          "request_comment": 7498374824
+        },
+        "interface_freeze_commit": "41b86d6be1ad0bee9a96d7a6ce334f5df92d690e",
+        "claim_comment": 7498374824
+      },
+      "original_grid_target_partition_extension": {
+        "status": "Complete public head frozen before any body. This is the concrete original full-grid consumer of the preceding same-field tensor identity; both will be published as one batch.",
+        "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+        "public_header": "/-- The original full grid puts one placed material mean at each physical cut.\nIts target minus the placed strain is the weighted sum of the transported leading forms. -/\ntheorem broad_material_target_sub_placed_strain_eqOn_grid\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (box : Finset (Fin n → ℤ))\n    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →\n      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)\n    (slot : Fin cnt ≃ ↥((Finset.univ : Finset ι) ×ˢ box)) (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)\n    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1\n      (slot a).val.2 ⊆ (D a).domain)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b\n      (slot a).val.1 (slot a).val.2\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1\n      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))\n      (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y\n    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y\n    EqOn lhs rhs O ∧ ∀ k : ℕ,\n      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O",
+        "new_imports": [],
+        "new_private_headers": [],
+        "genuine_inputs": [
+          "One equivalence from Fin cnt to the complete original physical Cuts, not an arbitrary map with only a multiplicity bound.",
+          "For every original cut, its real physicalGridSourceBody lies in the corresponding original material domain.",
+          "The same D/A/P/H, true original target L.demand, exact H.difference, placed means and original support/germ from the previous consumer."
+        ],
+        "dag": [
+          {
+            "id": "grid.target_original_index",
+            "needs": [
+              "original physicalGridPartition",
+              "original enough stencil inclusion",
+              "actual slot equivalence onto all Cuts"
+            ],
+            "gives": "The actual original masks sum to one once each, before any target reading."
+          },
+          {
+            "id": "grid.target_domain_coverage",
+            "needs": [
+              "physicalGridSourceBody = original chart image of actual mask tsupport",
+              "actual body subset D.domain",
+              "physicalGridMask_window"
+            ],
+            "gives": "Every nonzero mask is eligible for the original-source branch. The preceding conditional effective mask equals the original mask, including the zero branch."
+          },
+          {
+            "id": "grid.target_same_strain",
+            "needs": [
+              "previous broad_material_target_sub_placed_strain_eqOn",
+              "grid.target_original_index",
+              "grid.target_domain_coverage"
+            ],
+            "gives": "The same original target minus the same finite normal strain equals the original masked sum of transported degree-zero leading forms, with coverage defect zero."
+          },
+          {
+            "id": "grid.target_all_order_identity",
+            "needs": [
+              "grid.target_same_strain",
+              "EqOn.iteratedFDerivWithin"
+            ],
+            "gives": "Every within-derivative of these same two whole ChartForm functions agrees on the same observer window; no derivative estimate is assumed or produced."
+          }
+        ],
+        "source_notes": [
+          "PhysicalGridCutoffJets defines the installation chart e_i=A.nativeCharts baseOrigin s, then the grid chart nativeChart(e_i i)(o i)b. The head's double nativeChart is exactly that original enough hypothesis.",
+          "physicalGridSourceBody uses the first installation chart image of the global mask support; it is not the second grid-coordinate image.",
+          "physicalGridSourceBody_spec only supplies the original observation set and chart target. Neither it, export29's H.supported, its differenceJets on domain intersect body, nor its many field supplies the new material-domain coverage.",
+          "At zero mask there is no active-source obligation. With the original H.supported and compact D.support, an actual global nonzero-mask domain-coverage proof can also be extended to the whole support body; that actual producer input is still absent from export29.",
+          "Use the original finite-partition and equivalence APIs. No new partition, chart, tensor reader, sampled primary, mean or arbitrary universal counting lemma."
+        ],
+        "scope_limits": "The full original grid and material-domain coverage must be supplied by the real producer. This does not assert export29 has them automatically; it does not pay the remaining finite/continuous primary errors or manufacture the pending C observer-reading certificate.",
+        "roles": {
+          "reuse_bridge": "Original full-grid enumeration and nonzero-mask/domain coverage proof.",
+          "proof": "Consume the preceding exact ChartForm identity and deliver the whole-field all-order EqOn.",
+          "audit": "Independent actual grid coordinates, true extra domain condition, index sum and no extra smoothness/fee review."
+        },
+        "native_status": "Interface freeze only. Canonical Lean still has 30 unverified exports, with the original six-export run blocked before the module."
       }
     }
   ],

@@ -3672,3 +3672,91 @@ This freeze adds no proof body to canonical Lean. Existing 30 MTJ
 exports remain one unverified node; the 22 earlier acceptances are
 unchanged. C's other fine-target scope and B's four-file repair scope
 remain pending, and Theorem1/whole build remain OPEN.
+
+
+## Same original target on the complete physical grid: interface freeze
+
+The preceding observer identity retains a real coverage defect.
+This concrete full-grid consumer removes it by enumerating the
+original Cuts exactly once and using the actual mask support bodies
+inside their original material domains. These are genuine geometry
+inputs: export29's arbitrary slot/many pair and its domain-restricted
+H.supported do not supply them.
+
+The grid stencil really uses nativeChart(L.chart i)(o i)b:
+L.chart is the original installation chart and b is the subsequent
+grid width. In contrast, physicalGridSourceBody is the image of the
+global mask's support under the first L.chart. A nonzero original
+mask lies in that true owner source, and its original body inclusion
+puts its image in D.domain. Thus the preceding effective mask equals
+the original mask; the original finite partition and slot equivalence
+give their sum one. The whole ChartForm equality then propagates to
+all within-derivative orders on the same window.
+
+Complete public head before any proof body:
+
+~~~lean
+/-- The original full grid puts one placed material mean at each physical cut.
+Its target minus the placed strain is the weighted sum of the transported leading forms. -/
+theorem broad_material_target_sub_placed_strain_eqOn_grid
+    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [DecidableEq κ]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})
+    (box : Finset (Fin n → ℤ))
+    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
+      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
+    (slot : Fin cnt ≃ ↥((Finset.univ : Finset ι) ×ˢ box)) (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
+    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1
+      (slot a).val.2 ⊆ (D a).domain)
+    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
+    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
+    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)
+    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)
+    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :
+    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b
+      (slot a).val.1 (slot a).val.2
+    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1
+      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside
+    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference
+      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))
+      (H a).smooth (tab a).smooth (H a).supported
+    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)
+      =ᶠ[𝓝 y] (old a).position) →
+    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →
+    let x := ((L.chart i).symm : E n → M)
+    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x
+    let lead := fun (a : Fin cnt) (y : E n) ↦
+      (normalMeanStressForm (D a).stress
+        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i)
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y
+    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y
+    EqOn lhs rhs O ∧ ∀ k : ℕ,
+      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O
+~~~
+
+The source reuse is PhysicalGridCutoffJets.physicalGridPartition,
+its original sum_eq_one and physicalGridMask_window/sourceBody
+identities; the preceding exact same-field observer theorem; and
+the existing EqOn.iteratedFDerivWithin. No new import, partition,
+reader or private theorem is planned. The finite/continuous primary
+error still needs its original quantitative proof. Individual
+conditional masks are not declared smooth or assigned prices.
+
+Root and the original reuse/proof/audit agents checked the whole
+type and both native chart levels. The previous head was frozen in
+`41b86d6be1ad0bee9a96d7a6ce334f5df92d690e` / comment 7498374824.
+Its proof was subsequently prepared, and the two complete consumers
+will be published together. The C-owned transported-reading proposal
+was requested in that same comment and remains unauthorized.
+No C/B source has been changed. Canonical MTJ still has 30 unverified
+exports; original 22 accepted nodes remain frozen and Theorem1 is OPEN.
