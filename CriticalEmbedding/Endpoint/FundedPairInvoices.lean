@@ -718,9 +718,11 @@ def WholePaymentFirsts {Nmin : Fin 2 → ℕ} (z : NativeInteger n pos Nmin) (ch
     let old := registeredResidualPairs D z G inv data.residual
     let pairs := registeredMasterPairs D choices G inv (fun a j => ψ (a,.inr j)) old
     let recvs := fundedReceiverPlan (N:=N) (four:=data) D G inv ε ψ
-    ∀ (physical : Src → Eu N) (initial : Window (Register n) (Label data) (Fin D.beforePulse) (Fin 2) n N N),
+    ∀ (physical : Src → Eu N) (initial : Window (Register n) (Label data) (Fin D.beforePulse) (Fin 2) n N N)
+      (price : (attachFundedReceivers D pairs recvs).Entry → ℝ)
+      (width : (attachFundedReceivers D pairs recvs).Entry → Installation.TerminalMetricBudget.Scale),
       let v := carriedTerminalWindow F data L id id (fun i => (fun u => Φ u i) ∘ inv) strength physical
-        {initial with plan := attachFundedReceivers D pairs recvs}
+        {initial with plan:=attachFundedReceivers D pairs recvs,amplitudePrice:=price,amplitudeWidth:=width}
       ∀ y ∈ v.domain, v.point y ∈ e.target → ∀ evt c,
         v.plan.partition evt c (v.point y) * v.main.amplitude v.receiverSize evt (v.point y)≠0 →
         (v.plan.scheme evt c).Firsts (fun i => v.donorFirst i (v.point y))
@@ -769,7 +771,7 @@ theorem elected_all_terminal_payments {Nmin : Fin 2 → ℕ} (z : NativeInteger 
   have ok₂ : ε∈Ioc 0 bnd := ⟨interval.1,interval.2.trans (min_le_right _ _)⟩
   obtain ⟨five,three⟩ := rows ε ok₁
   obtain ⟨smooth,solve,_⟩ := equations ε ok₂
-  intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial v y _ target
+  intro G V N Ord W nw iw cw T debit L strength e chart inv data F old pairs recvs physical initial price width v y _ target
   let x := v.point y
   have hs (j : D.Inputs) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j) :=
     (hf j).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) j)

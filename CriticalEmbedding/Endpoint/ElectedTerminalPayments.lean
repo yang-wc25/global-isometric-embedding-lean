@@ -273,17 +273,19 @@ theorem WholePaymentFirsts.native_window {N : ℕ} {Nmin' : Fin 2 → ℕ} {f : 
     let pairs := registeredMasterPairs D m G inv (fun i j => ψ (i,.inr j)) old
     let recvs := fundedReceiverPlan (N:=N) (four:=H') D G inv ε ψ
     WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ →
-    ∀ initial : Window (Register n) (InstalledPacket.Label H') (Fin D.beforePulse) (Fin 2) n N N,
+    ∀ (initial : Window (Register n) (InstalledPacket.Label H') (Fin D.beforePulse) (Fin 2) n N N)
+      (price : (attachFundedReceivers D pairs recvs).Entry → ℝ)
+      (width : (attachFundedReceivers D pairs recvs).Entry → Installation.TerminalMetricBudget.Scale),
       let v := carriedTerminalWindow T H' L id id (fun i => (fun x => Φ x i) ∘ inv)
-        (fun i => weight i ∘ inv) physical {initial with plan := attachFundedReceivers D pairs recvs}
+        (fun i => weight i ∘ inv) physical {initial with plan:=attachFundedReceivers D pairs recvs,amplitudePrice:=price,amplitudeWidth:=width}
       ∀ y∈v.domain, v.point y∈e.target → ∀ evt c,
         v.plan.partition evt c (v.point y)*v.main.amplitude v.receiverSize evt (v.point y)≠0 →
         (v.plan.scheme evt c).Firsts (fun i => v.donorFirst i (v.point y))
           (v.main.firstLeft v.receiverFirst evt (v.point y)) (v.main.firstRight v.receiverFirst evt (v.point y))
           (v.main.angularFirst evt (v.point y)) (v.plan.shiftFirst evt c (v.point y))
           (v.plan.baseFirst evt c (v.point y)) (v.plan.stepFirst evt c (v.point y)) := by
-  intro inv G base Φ weight H H' T old pairs recvs full initial
-  exact full T H' L (fun i => weight i ∘ inv) e he physical initial
+  intro inv G base Φ weight H H' T old pairs recvs full initial price width
+  exact full T H' L (fun i => weight i ∘ inv) e he physical initial price width
 
 end Native
 

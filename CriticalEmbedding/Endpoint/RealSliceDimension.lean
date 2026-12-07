@@ -413,7 +413,7 @@ theorem ae_realSliceOrdinaryPolarRank
   intro x d Q hQ hord
   obtain ⟨c, hc, _⟩ := A.covers x
   let e := extChartAt I (c : M)
-  obtain ⟨P, hP, hsym, hr, hread⟩ := materialPolarWitness b c x hc Q hQ
+  obtain ⟨P, hP, hsym, hr, hread⟩ := materialPolarWitness (I := I) (M := M) b (c : M) x hc Q hQ
   rw [← hr]
   apply lt_of_not_ge
   intro hlow

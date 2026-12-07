@@ -917,9 +917,11 @@ theorem elected_terminal_receiver_payments {Nmin : Fin 2 → ℕ} (z : NativeInt
           let four := nativeSiteMenu D data cut inv C V
           let recvs := fundedReceiverPlan (N:=N) (four:=four) D G inv ε (fun g c y => ψ g c y)
           ∀ (pairs : CopyPlan (MainPacket.PairEvent (Label four)) (Fin D.beforePulse) (Fin 2) n)
-            (physical : Src → Eu N) (initial : Window (Register n) (Label four) (Fin D.beforePulse) (Fin 2) n N N),
+            (physical : Src → Eu N) (initial : Window (Register n) (Label four) (Fin D.beforePulse) (Fin 2) n N N)
+            (price : (attachFundedReceivers D pairs recvs).Entry → ℝ)
+            (width : (attachFundedReceivers D pairs recvs).Entry → Installation.TerminalMetricBudget.Scale),
             let v := carriedTerminalWindow F four L id id (fun i => (fun u => Φ u i) ∘ inv) strength physical
-              {initial with plan := attachFundedReceivers D pairs recvs}
+              {initial with plan:=attachFundedReceivers D pairs recvs,amplitudePrice:=price,amplitudeWidth:=width}
             ∀ y ∈ v.domain, v.point y ∈ e.target → ∀ o copy,
               v.plan.partition (.inr o) copy (v.point y) * v.main.amplitude v.receiverSize (.inr o) (v.point y) ≠ 0 →
               (v.plan.scheme (.inr o) copy).Firsts (fun i => v.donorFirst i (v.point y))
@@ -931,7 +933,7 @@ theorem elected_terminal_receiver_payments {Nmin : Fin 2 → ℕ} (z : NativeInt
   obtain ⟨a,ha,hpaid⟩ := elected_funded_firsts D z choices Cdrop f₀ hf t b g ρ sf θ sw K O cut η w
     floor lo hi δ sites tubes hθ code C cand
   refine ⟨ψ,sub,a,ha,?_⟩
-  intro ε inside Φ Ord W nW iW cW T data L strength e chart inv F V four recvs pairs physical initial v y _ target
+  intro ε inside Φ Ord W nW iW cW T data L strength e chart inv F V four recvs pairs physical initial price width v y _ target
   apply receiverPlan_firsts_of_elected D T z choices raw data cut C V L strength ε Φ inv (fun g c u => ψ g c u) (v.point y)
   intro s prim copy supp
   exact (hpaid ε inside).1 s prim copy e chart (v.point y) target supp
