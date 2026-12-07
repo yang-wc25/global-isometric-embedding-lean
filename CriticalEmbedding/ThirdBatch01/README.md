@@ -347,3 +347,27 @@ It records the original actual-family obligations and does not add a public
 wrapper, mathematical claim or native acceptance. All canonical Lean sources,
 the frozen A1 head and body, and all earlier accepted results remain unchanged.
 The original three roles continue; the exact Theorem 1 remains OPEN.
+
+## SR1: actual normal-spray parameter direction (phase one)
+
+Issue #1 comment 7469751935 registers a single anonymous consumer under
+`NormalSprayParameterChecks.lean`. Its [complete 1023-byte header and four-step graph](NormalSprayParameterCheckPlan.md)
+freeze the derivative of the actual reference-normal sphere family at time 1
+along s ↦ s • a, preserving one ambient a for all inputs u at the specified
+slow point. It reuses the accepted upstream time-derivative theorem and leaves
+the finite-label compression, Grassmann derivatives and common election with
+the original owners. The statement adds no smoothness or compactness of Y,
+global frame, immersion, energy equation, rank or positive-dimension premise.
+
+This phase-one packet has no SR1 proof body, canonical Lean file or public
+declaration. Both actual main readbacks must finish before implementation.
+Two future native gates remain: an explicit consumer build and a fresh
+importing query containing the exact same proof under a private name for its
+complete type and axioms. SR1's actual dependency closure must be verified
+separately from the A1 runtime. A1 remains open and its fourth dependency
+terminal remains UNKNOWN_AFTER_TRANSPORT_LOSS.
+
+The preceding fourth-lease publication's complete root POST and independent
+PRE/POST receipts are preserved under `verification/affine-point-lease-04-*.json`.
+Their original historical states are unchanged. The exact Theorem 1 remains
+OPEN and the same original three roles continue.

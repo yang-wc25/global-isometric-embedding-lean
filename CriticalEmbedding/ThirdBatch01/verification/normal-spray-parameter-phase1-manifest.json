@@ -1,0 +1,160 @@
+{
+  "schema": "TB01-SR1-phase1-v1",
+  "status": "FROZEN_ANONYMOUS_HEADER_NO_PROOF_BODY",
+  "claim_issue": 1,
+  "claim_comment": 7469751935,
+  "preparation_main": "3f73871b15f190fe67e5619fb5e65da42299e88a",
+  "preparation_root": "e634814ffe58c3b69c50a81630b8779963e2668c",
+  "preparation_CriticalEmbedding": "0b6736722f9373a8e1f05c84407ca489e4adf079",
+  "preparation_owned_tree": "8c4e3f2b76c39af93a732dd1706b92e0f096606c",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "existing_owned_blobs": 94,
+  "planned_canonical_consumer": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterChecks.lean",
+  "planned_public_names": [],
+  "canonical_file_in_this_packet": false,
+  "implementation_authorization": "Only after both root and original independent audit fully read back the immutable published phase-one commit.",
+  "native_acceptance": false,
+  "header": {
+    "bytes": 1023,
+    "git_blob": "bed6b6f531e5a6d1735c1fb5507a22c05c7697d6",
+    "sha256": "e3afc939d26163073e0903c51e929de2bcff54bb008e5d90db6a35ef1ea1080c"
+  },
+  "micrograph_text": {
+    "bytes": 1659,
+    "git_blob": "fde139c1e23cf77d26ab1a941669d9c91e954887",
+    "sha256": "36f87d7db5b67f7fd25e7800997dcad8548dcbf9ea8fb41c5408d5276d855c3c"
+  },
+  "source_and_upstream_evidence": [
+    {
+      "source": "CriticalEmbedding/Stress/LocalSphereSpan.lean",
+      "bytes": 10155,
+      "git_blob": "46c959389040a66d3b68f07d85d4880934bfb6c0",
+      "sha256": "8e36367e4af5980c421ab2a650d8222e72a3ed71316f605fa96bca81dbddb3df",
+      "recorded_exit": 0,
+      "axiom_query_count": 12,
+      "log": {
+        "bytes": 1383,
+        "git_blob": "3b3ff0a4e11c8ef5ef4d4903c7da7fbc4538f894",
+        "sha256": "5cfc1fce1aa0f5603943a888a1c158ec49b8d0d35ee6a99055f08a75d937e4ad"
+      },
+      "receipt": {
+        "bytes": 788,
+        "git_blob": "c16a0a07e4729377dfb106f884db73e14bbfc855",
+        "sha256": "5bb5809d79bf66f3ccf616e2c737699009ba88338f1b06cb798cb7ce797e9e19"
+      }
+    },
+    {
+      "source": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "bytes": 9736,
+      "git_blob": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2",
+      "recorded_exit": 0,
+      "axiom_query_count": 7,
+      "log": {
+        "bytes": 858,
+        "git_blob": "81327e1cfd2f17b925bc84ea2a440f774bc6fefb",
+        "sha256": "146cd6ec7ffbedcf23fd7515aa7b8dee80ecedabf836c3509eb3807eed95c382"
+      },
+      "receipt": {
+        "bytes": 809,
+        "git_blob": "d3d967373c939ec6ffa47f4e8ef8f15e9b9554c8",
+        "sha256": "9edb9965cfeaafffaee2dfe6c530a258db1aac80b0ec26a703c94b4b3b7a3fe0"
+      }
+    }
+  ],
+  "changes": {
+    "append_only_documents": 2,
+    "new_files_including_manifest": 8,
+    "deletions": 0,
+    "canonical_lean": 0,
+    "aggregate": 0,
+    "configuration": 0
+  },
+  "historical_receipts_preserved": true,
+  "A1_terminal": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "SR1_native_invocations": 0,
+  "Theorem_1": "OPEN",
+  "non_manifest_utf8_bytes": 71688,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterCheckPlan.md",
+      "bytes": 9496,
+      "git_blob": "ea1db7b1df51739321fa13eaedc918324a23c916",
+      "sha256": "e86bcdb71f42e2050979a46309af633115f3d39bb29c2ec7ef1d69ad005d6d44",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-head.lean.txt",
+      "bytes": 1023,
+      "git_blob": "bed6b6f531e5a6d1735c1fb5507a22c05c7697d6",
+      "sha256": "e3afc939d26163073e0903c51e929de2bcff54bb008e5d90db6a35ef1ea1080c",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-reuse.md",
+      "bytes": 10891,
+      "git_blob": "72e92a680053e5884068f5365d4af0f257f597aa",
+      "sha256": "284de46ac27220c107920ed93d9d35868856275aa1bfe20e840fa8b9ffa964b7",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-parameter-phase1-audit.json",
+      "bytes": 2029,
+      "git_blob": "83db5ccf3daa84196b2b3adaeeea06abd56d8abf",
+      "sha256": "b17084cdf60fd5e584c24613221a3d5d884dc73c014ef633e761634333883a06",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 30872,
+      "git_blob": "e1d4c320400d470f5658010f4e6d6745390c51eb",
+      "sha256": "466d24db2a26cc8cdfdbb132e2425d63edee381f44f515dde716203ad8c6b663",
+      "operation": "append-only",
+      "parent_blob": "4edd76b1de016445b851a4a0e4b552b38fbcb7cd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "bytes": 9461,
+      "git_blob": "df3d96c73ae30f378d218ec1068cab9ad03e42a5",
+      "sha256": "cd99b7684c15ed09d2d040a4541d2109652e197ece494fd5088f9534d335cb0d",
+      "operation": "append-only",
+      "parent_blob": "027c991af60d0caa8bcb509564ba8b305934915d"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04-publication.json",
+      "bytes": 3426,
+      "git_blob": "bd201ff86eb8a9f2f331e4a3f0563ab07161dcf4",
+      "sha256": "58dbee58d49e3132fe12a00550e18a662a92fbec36981df2aa6c034d0c0825a3",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04-independent-pre.json",
+      "bytes": 2602,
+      "git_blob": "c3234495eb51f78ea6e1e21352c65564a0aa597d",
+      "sha256": "0c43a11ed494c965eabef3e9e0468c8a39ec426bff6f1072f2d5430a15e1bf62",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04-independent-post.json",
+      "bytes": 1888,
+      "git_blob": "571832f6859a3e5205e97b53c41da5e8414d3439",
+      "sha256": "54db6be04dc0663a3a96b0255078a1ec2122d1c84e968c0f33e4f90c7611c410",
+      "operation": "add",
+      "parent_blob": null
+    }
+  ],
+  "project_source_closure": {
+    "nodes": 18,
+    "project_edges": 20,
+    "consumer_to_entry_edges": 1,
+    "total_utf8_bytes": 69033,
+    "mathlib_recursive_closure_checked": false,
+    "local_artifact_availability_checked": false
+  }
+}

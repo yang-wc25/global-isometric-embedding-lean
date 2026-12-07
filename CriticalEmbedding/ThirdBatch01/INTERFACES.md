@@ -102,3 +102,19 @@ The registered planned public name is `CriticalEmbedding.ThirdBatch01.pointToPoi
 ## A1 candidate checkpoint — no accepted interface change
 
 The frozen `pointToPoint_mem_comap_rename_image_iff` contract now has a 4160-byte proof candidate and a 411-byte proposed importing type/axiom query, both archived as text under `verification/affine-point-candidate-01/`. Its 960-byte complete head is unchanged. The single actual A1 lock opportunity returned wrapper 75 before any native command; no successful build or axiom output is claimed. The 1276-byte anonymous Chevalley consumer adds `Mathlib.RingTheory.Spectrum.Prime.Chevalley` only to that uncompiled consumer, not to the frozen producer or its validation closure. The NI1 specialization and existing owners' remaining moving-data obligations are documented in [the consumer handoff](AffinePointProjectionConsumerHandoff.md). No public declaration, accepted hypothesis or aggregate import changes in this checkpoint.
+
+## SR1: parameter direction in the actual normal spray (phase one)
+
+[NormalSprayParameterCheckPlan.md](NormalSprayParameterCheckPlan.md) freezes
+one anonymous consumer with the exact upstream pointwise radius, cutoff and
+radial hypotheses. At a specified y and normal-valued K it chooses one ambient
+a and proves, for every u, the derivative at s = 0 of the original
+`referenceNormalSphereSpray ... (s • a) 1 y u` is K u. The point, initial
+coefficient and radius are unchanged; the raw parameter is varied at time 1.
+A local scaling equality transports the existing fixed-a time derivative.
+
+No public symbol, family of differently indexed choices, or complete
+P01.01.e implementation is introduced. This phase contains the declaration
+and reviews only; proof and native acceptance are pending. A1, previously
+accepted R1–R6/C1–C2 components, upstream source files and `All.lean` are
+unchanged.
