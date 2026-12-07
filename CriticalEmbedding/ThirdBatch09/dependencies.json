@@ -4155,6 +4155,96 @@
           "source_scope": "No additional imports or options. Three named universe variables are added; prior public1-23 bodies and public25-27 heads/bodies remain unchanged. One private factory is shared rather than copying MTJUniform proofs.",
           "body_lines": 89
         }
+      },
+      "fine_target_reuse_inventory": {
+        "status": "Phase-one reuse and mathematical audit only. No fine-target public declaration or implementation is claimed or added. The original C/B producers retain ownership.",
+        "reviewed_ref": "eb0103c88337b346494b6d59c098ab8d051e3254",
+        "source_paper": {
+          "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+          "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+          "ranges": [
+            "3104-3117",
+            "3169-3179",
+            "3208-3227",
+            "3239-3244"
+          ]
+        },
+        "actual_target": "T_f = -A0^-1 E40, A0=w1^-3 h^(-a/32); E40 is the same old-only X,Y,Z finite phase average of inducedMetric Y plus metricCrossTerm X Z. The already normalized physical units are retained; no second sigma^2 h division.",
+        "reused": {
+          "global_slots": "Endpoint/FinitePhaseMean.finite_old_neutral_fourth and finite_old_neutral_fourth_native_jet preserve the same original global rephasings, YY/XZ/ZX and every none mean slot.",
+          "whole_bilinear": "Convergence/PhysicalReturnWords.quarticIntegerBinary_apply and PhysicalForcingSourceJets.quarticIntegerBinary_jet at label 0 / stage 2 identify and price the negative whole coefficient. Multiply by positive A0^-1, without another minus.",
+          "actual_windows": "PhysicalPricedQuarticChain.MaterialGridReturn.observed reads the actual earlier s/t outputs at y=blockExponent r, retaining d1 and each original sum-fee Pays. PhysicalFixedMomentPrimary.fixedGaussianMaterial_primary_window supplies the actual chosen primary.",
+          "common_window": "PhysicalCarrierObservationWindows.observedVelocityWindow gives an open neighborhood of each observation point, a whole velocity table, and the actual original sum-fee rate. Intersect the three neighborhoods and reuse ForcingJet.change_width/congr; do not assume the target jet table.",
+          "sum_price": "PhysicalForcingSeedBudget.quarticSourcePrice_pays gives p0 <= R.coefficient*h^(-R.loss*tau)*delta^-3 from the same three original slot masses.",
+          "register": "Installation/FourierMeanDebit.formalTrigMean_gram_injective_reindex already handles two distinct weights. PrimaryFeedbackAssembly.registered_self_gram_mean provides the same-register pattern; keep one injective actual register for all old fields.",
+          "original_cubic": "Endpoint/CubicPrimaryMean.cubicMaterialGridMeanData gives the empty stage-1 mean using the actual first return source and zero primary mean; do not relabel that slot as the fine fourth mean."
+        },
+        "dag": [
+          {
+            "id": "fine.same_old_fields",
+            "needs": [
+              "the original chosen old-only primary",
+              "first returned stage s",
+              "second returned stage t",
+              "same original finite label register"
+            ],
+            "status": "original producer input; a final packet containing Y+P and Z+R is not this history"
+          },
+          {
+            "id": "fine.global_target",
+            "needs": [
+              "fine.same_old_fields",
+              "finite_old_neutral_fourth",
+              "original finite rephase smoothness"
+            ],
+            "status": "candidate concrete SymmetricTensorSection packaging; not implemented or claimed"
+          },
+          {
+            "id": "fine.native_zero_and_high_prices",
+            "needs": [
+              "fine.global_target",
+              "actual three d1 velocity windows",
+              "quarticIntegerBinary_jet",
+              "quarticSourcePrice_pays",
+              "fine.loss_reserve"
+            ],
+            "status": "missing complete physical producer; separate early zero price from each predetermined high-order price"
+          },
+          {
+            "id": "fine.loss_reserve",
+            "needs": [
+              "same preselected sampling parameters",
+              "same original seed rates"
+            ],
+            "status": "the current 1/160 total-fee certificate does not imply the required a/32 allowance"
+          },
+          {
+            "id": "fine.material_degree_zero",
+            "needs": [
+              "fine.native_zero_and_high_prices",
+              "existing MTJ zeroDifference_forcingJet_of_offset_response",
+              "actual early raw material template data"
+            ],
+            "status": "same initial Taylor degree zero; true placement/support/geometry and final-stage error remain original owner obligations"
+          }
+        ],
+        "index_and_order_limits": [
+          "MaterialGridMeanJets l.castSucc=i only covers i=0 and i=1. l=1 is the cubic weight, not the fourth fine normal. Stage i=2 has no later mean reader and retains its own paidPosition, remaining and paidError.",
+          "The original returned windows at stage 2 provide quarticFeedbackSourceOrder m depth 2 = m+depth+3. MTJ export12 with l=1 asks one extra order and still reads pair.2; it cannot supply this fine target.",
+          "Window width d1 does not change the denominator in Pays: the original L.delta is w2=h^(a+2 beta). Thus R.loss*tau+6 beta <= a/32 is sufficient for the normalized coefficient cap.",
+          "The real fine normal rescales both target and selected scalar by A0, so its material difference/fee scales by A0. The final physical error has h^2*A0 and needs the actual normalized sampling reserve."
+        ],
+        "parameter_audit": {
+          "original_choice": "nativeGridFeedbackParameters applies physicalSamplingParameters to K=feedbackLossTotal univ nativeGridParameterLoss. eta=min(a/8192,margin/[4(1+2n)],1/[320(1+K)]); beta=eta/[128(1+n)(1+K)].",
+          "original_certificate": "physicalSamplingParameters_total_fee proves K*(beta+eta)<=1/160. It supplies no a/32 bound for the same generic fourth seed loss.",
+          "selector_example": "With the raw primary/primaryCount/mean/mask loss entries zero (coefficients, real cut multiplicity and chart prices are retained), let u=m+2(depth+1)+2 and v=m+(depth+1)+2. Actual book losses are velocities (0,u,u+v), seeds (0,u,2u), K=3u and fourth R.loss=2u. For fixed n,r and large prepaid m, R.loss*eta tends to 1/480. This is only a rate-selector example, not a physical counterexample or a refutation of the paper.",
+          "early_calibration": "Before selecting the common P, choose Kprime>=K and R.loss+6<=5*a*Kprime. physicalSamplingParameters_total_fee for Kprime plus beta<=beta+eta then preserves K*tau<=1/160 and gives R.loss*tau+6*beta<=a/32. The entire physical mesh/inverse/sampling history must use this one early P.",
+          "consumer_boundary": "The lower prepaidGridRates/native-grid-band/returned-word interfaces can take a predetermined P. Existing pricedGridParameters and mixedStageInput_of_prepaid_native_grid_on_mask fix the original nativeGridFeedbackParameters internally; they need their owner to install a calibration before selection. withPhysicalMasks overwrites mask rates, so adding an arbitrary mask loss is not a valid workaround.",
+          "alternative": "Keep the same P but prove actual old velocities/seed prices at tau=beta. Width ratios and actual spatial counts allow this; MixedIntegerWord.setSeed_actual_rows preserves the actual positions/covectors when only pricing changes. The existing seed is prepaid at beta+eta, so a sharper original seed proof is still needed.",
+          "quantifier_limit": "For fixed predetermined finite m, calibration is early relative to h. A single P supporting arbitrary later derivative orders additionally requires the paper's order-independent finite-tree loss bound. Do not claim that an m+2 loss supplies that stronger quantifier."
+        },
+        "next_action": "Hand off the exact target/parameter issue to C/B. Continue the already delegated broad degree-zero actual-grid consumer without changing any fine-target, parameter-selector, or other owner source.",
+        "native_status": "No new native run or acceptance. All 28 expanded MTJ exports remain pending; 22 older accepted canonical nodes stay frozen."
       }
     }
   ],

@@ -2915,3 +2915,196 @@ still found the original A/B blockers unchanged. No repeated known
 failing build has been submitted and the pending B scope was not
 used as authorization to edit another owner. Exact Theorem1 and
 whole build remain OPEN; the original physical producer work continues.
+
+
+## Fine neutral target: exact reuse and remaining parameter reserve
+
+This is a phase-one handoff to the original C/B owners. It adds no
+fine-target definition, theorem, proof body or claimed node. The
+twenty-eight existing MTJ exports and their native status are unchanged.
+The source review uses `eb0103c88337b346494b6d59c098ab8d051e3254`
+and the pinned r30 paper.
+
+### The actual target and the existing code
+
+The paper's fine target is
+`T_f = -A0^-1 E40`, where `A0 = w1^-3 h^(-a/32)`.
+Here `E40` is the mean of the actual old-only fields
+`inducedMetric Y + metricCrossTerm X Z`. These are the old
+`X,Y,Z` selected before adding the fine primary and its third-weight
+response. The final packet slots `Y+P,Z+R` cannot be substituted.
+The physical tensors are already in the paper's normalized units.
+There is no further division by the entrance `sigma^2*h`.
+
+`Endpoint/FinitePhaseMean.finite_old_neutral_fourth` already identifies
+every two-slot reading of the same finite root-grid average with the
+positive `YY+XZ+ZX` neutral coefficient. The companion
+`finite_old_neutral_fourth_native_jet` proves the true smoothness and
+all derivative identities of these scalar readings. The original
+rephasing keeps each weight's smooth mean, uses both original smooth
+mode components, and uses the same root tuple throughout all ancestors.
+
+A concrete global target can therefore be packaged from the existing
+`SymmetricTensorSection` subtype without defining another reader,
+phase grid, or Fourier mean. For the one original root grid Delta,
+its value would be exactly
+`(-A0^-1) • ((card Delta : Real)^-1 • sum_d
+(inducedMetric (Q.rephase d).field +
+metricCrossTerm (P.rephase d).field (R.rephase d).field))`.
+Each summand is symmetric, and the existing chart tensor pairing
+theorems give smoothness on each true chart target. This proposed
+packaging has not been claimed or implemented in MTJ.
+
+For actual integer labels, `quarticIntegerBinary_apply` identifies
+the entire bilinear operator at label zero and stage two.
+`quarticIntegerBinary_jet` buys its full native derivative table
+from the same three full velocity tables. Its first component
+already has the minus sign of the original forcing. Thus the
+normalized target is positive `A0^-1` times this component.
+Negating it again would be wrong.
+
+The original selected fields may use an infinite ambient label type.
+Their finite original labels must factor through one actual injective
+register. The existing
+`formalTrigMean_gram_injective_reindex` handles two different
+weights, so its same-register use covers XZ and ZX as well as YY.
+`PrimaryFeedbackAssembly.registered_self_gram_mean` supplies an
+existing construction pattern. One cannot independently re-register
+the charts, weights or individual occurrences of a phase.
+
+### The real three velocity windows
+
+Inside `exists_priced_material_grid_history`, the first returned
+stage `s` and second returned stage `t` are still available at the
+`thirdData s t hs ht` call. The actual outputs `s.output,t.output`
+retain their original words and mean summands.
+`MaterialGridReturn.observed` allows both prior stages to be read at
+`y=blockExponent r`, hence at `d1=sqrt(w1)`.
+The actual original primary window comes from
+`fixedGaussianMaterial_primary_window`, including its chosen
+positive rule and its real body, cutoff, frequency and chart costs.
+
+An `observedVelocityWindow` contains an open neighborhood of the
+point, its inclusion in the true chart target, each full slot's two
+operator-valued jet tables, and the rate payment for the sum of the
+original slot fees. Intersecting the three neighborhoods and applying
+the existing `ForcingJet.change_width` at the same width retains
+these fees. The whole target estimate then follows from
+`quarticIntegerBinary_jet`, rather than assuming a target estimate
+as input. Global smoothness comes from the same finite rephased
+metric expression; the local price passes to it using the existing
+germ/jet congruence.
+
+This route still needs the actual old-only provenance of the three
+fields. Generic stage receipts do not by themselves exclude a
+caller that supplied a second or third field containing later fine
+terms. The original source selection has to establish that identity.
+
+The available stage-two source order is
+`quarticFeedbackSourceOrder m depth 2 = m+depth+3`.
+MTJ's earlier same-residual export12 with `l=1` uses
+`quarticFeedbackBase m depth 1+3 = m+depth+4`, one extra order,
+and still targets `pair.2`. It is not a fine-target producer.
+
+There is also an index distinction: `MaterialGridMeanJets`
+requires `l.castSucc=i`. Its `l=1` branch is the cubic weight
+`i=1`; the fourth fine normal has `i=2` and no later reader.
+The latter still has actual `paidPosition`, `remaining` and
+`paidError` obligations. The existing
+`cubicMaterialGridMeanData` gives the correct empty cubic mean
+when the first actual return uses the original source and the
+primary mean vanishes.
+
+### Exact numerical gap and two possible repairs
+
+From the same three original slot masses,
+`quarticSourcePrice_pays` gives
+`p0 <= R.coefficient * h^(-R.loss*tau) * delta^-3`,
+where `R=quarticGramSeedRate N rx ry rz 2`.
+Although the derivative window is d1, the original rate uses
+`delta=w2=h^(a+2*beta)`. Dividing by A0 leaves an h exponent
+`a/32 - R.loss*tau - 6*beta`. Consequently
+`R.loss*tau + 6*beta <= a/32` is a sufficient actual reserve.
+Making h smaller cannot absorb a negative remainder exponent.
+
+The current `nativeGridFeedbackParameters` obtains P by applying
+`physicalSamplingParameters` to the same book's total loss K.
+It chooses
+`eta=min(a/8192, margin/[4(1+2n)], 1/[320(1+K)])` and
+`beta=eta/[128(1+n)(1+K)]`.
+The existing total-fee theorem proves
+`K*(beta+eta)<=1/160`; this certificate does not imply the
+required a/32 reserve.
+
+This is a genuine distinction in the selector's guarantees, not a
+counterexample to the paper. For the permitted numerical rate inputs
+whose primary, primary-count, mean and mask loss entries are zero,
+keep their coefficients, the real cut count and chart prices.
+Set `u=m+2*(depth+1)+2` and `v=m+(depth+1)+2`.
+The original book has velocity losses `(0,u,u+v)`, stage losses
+`(0,u,2u)`, total `K=3u`, and fourth loss `R.loss=2u`.
+For fixed n,r and sufficiently large prepaid m, the last minimum
+branch makes `R.loss*eta` tend to 1/480. The paper's
+`a<=2^-15` does not permit treating that amount as a/32.
+No physical installation or paper counterexample is asserted by
+this example.
+
+One repair is to calibrate the inventory before choosing P.
+Choose `Kprime>=K` with
+`R.loss+6<=5*a*Kprime`.
+The existing total-fee theorem for Kprime, together with
+`beta<=beta+eta`, then gives both
+`K*(beta+eta)<=1/160` and the needed
+`R.loss*(beta+eta)+6*beta<=a/32`.
+This is one early common P, used for the actual mesh, inverse,
+continuity and sampling history. It is not permission to replace
+those parameters afterward.
+
+The lower prepaid rates, native-grid bands and returned-word
+interfaces already accept a predetermined P. The complete
+`pricedGridParameters` and
+`mixedStageInput_of_prepaid_native_grid_on_mask` instead fix the
+original selector internally. Their owner would need to install
+this calibration before that selection.
+`withPhysicalMasks` overwrites the mask rates, so arbitrarily
+raising a mask loss is not an available workaround.
+
+A second route retains the original P and proves the same actual
+old velocities and seeds at loss parameter beta alone. Original
+spatial counts and width-ratio estimates allow that sharper
+parameter. `MixedIntegerWord.setSeed_actual_rows` preserves
+actual positions and covectors when only a seed price is changed.
+However the existing purchased seed is paid at beta+eta; the
+sharper beta payment still needs proof for the original first and
+second returns, including their real mean/primary contributions.
+It cannot be inferred merely by rewriting a declared price.
+
+For each predetermined finite output grade, such a calibration can
+precede h. A single fixed choice covering all later arbitrary
+derivative grades also needs the paper's order-independent
+finite-tree loss bound. The current m+2 returned-word loss does
+not supply that stronger quantifier.
+
+### Dependency and ownership boundary
+
+The real chain is: same selected old fields and common labels;
+the concrete global finite-average target; its early zero-order
+bound and each predetermined high-order native bound; the existing
+degree-zero material-difference theorem; then the actual fine
+placement and its continuous/sampling payments. The zero-order
+bound must precede the high-order choices to select the same
+positive intensity reserve. Actual raw template bounds and positive
+margins are still genuine inputs.
+
+The initial fine fit has Taylor degree zero. Restoring its physical
+size multiplies both its target and selected scalar by A0, and
+multiplies its actual normal difference and fee by A0. The final
+sampling error carries h^2*A0, so its normalized error must pay the
+paper's corresponding reserve. Neither the cubic normal slot nor a
+bound for the smoothed entrance residual supplies these facts.
+
+C/B retain the fine-target and parameter-selector paths. Pending
+their boundary decision, this window continues the already delegated
+same-pair degree-zero grid consumer. No new native run was made;
+MTJ remains one pending node, the 22 earlier accepted nodes remain
+frozen, and exact Theorem1 and the whole build remain OPEN.
