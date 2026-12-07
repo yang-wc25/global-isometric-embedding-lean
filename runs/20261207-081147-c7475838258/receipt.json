@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:12:33Z",
+  "commit_sha": "183e1be6b4cda390fe0335b8ffe3a1dff545e938",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+    "GlobalEmbedding.Offline.TaylorAlongLine",
+    "GlobalEmbedding.Paper.RegularLevelLocalGraph"
+  ],
+  "files": [
+    "CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneChecks.lean.source.txt",
+    "CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneAudit.lean.source.txt"
+  ],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneChecks.lean.source.txt": {
+      "bytes": 22574,
+      "sha256": "acff12edf58a4104c5ddede6d61972996fae98796823e995c318eba8ee18d5ad",
+      "git_blob_sha": "09e6bc33876b4785a4b2f2d4fbc7a0408cd74dea"
+    },
+    "CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneAudit.lean.source.txt": {
+      "bytes": 24070,
+      "sha256": "c8712860313399d4c4f7fa98d749caf60401ee3dcda7641e9a421767981d4d1d",
+      "git_blob_sha": "6c3b45d501709e169ad0be304b5a434cd2e09147"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build GlobalEmbedding.Paper.AvoidanceCountableLocalNull GlobalEmbedding.Offline.TaylorAlongLine GlobalEmbedding.Paper.RegularLevelLocalGraph",
+      "exit_code": 0,
+      "duration_sec": 3.19,
+      "output_bytes": 3616
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_OneParameterExcessOneChecks_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneChecks.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 8.64,
+      "output_bytes": 0
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_OneParameterExcessOneAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/scalar-and-one-parameter-native-repair-01/OneParameterExcessOneAudit.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 9.76,
+      "output_bytes": 283823
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 56.9
+}
