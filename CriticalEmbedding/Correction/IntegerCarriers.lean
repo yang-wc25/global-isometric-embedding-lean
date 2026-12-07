@@ -981,4 +981,128 @@ theorem mixed_integer_carrier_global_metric_identity
   rw [hdR, hdI]
   exact hmetric
 
+/-- Nominal determinant reserve on the closed interaction ball pays for the actual
+mixed solve of the global packet, including both parameter derivatives of its metric. -/
+theorem mixed_integer_carrier_guarded_global_metric_identity
+    {ι : Type*} {J : Type*} {T : Type*} {S : Type*} {X : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J] [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (G : X → Eu p) (hG : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G)
+    (d : OpenPartialHomeomorph X (Eu n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ X)
+    (o : Eu n) (r : ℝ) (hr : 0 ≤ r) {K : Set (Eu n)} (hK : IsCompact K) (hKΩ : K ⊆ Metric.ball o r)
+    (hΩd : Metric.ball o r ⊆ d.target)
+    (himm : ∀ y ∈ Metric.ball o r, Function.Injective (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y))
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ)
+    {w μ : ℝ} (hw : 0 < w) (hμ : μ ≠ 0)
+    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (H₂ : ℝ) (hH₂ : 0 ≤ H₂) (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4)
+    (hφ₂ : ∀ z ∈ Metric.closedBall o r, ∀ l ∈ m.support, ContDiffAt ℝ 2 (φ l) z)
+    (hjet : ∀ z ∈ Metric.closedBall o r, ∀ l ∈ m.support, ‖iteratedFDeriv ℝ 2 (φ l) z‖ ≤ H₂)
+    (hφ : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) (Metric.ball o r))
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Metric.ball o r, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B (Metric.ball o r))
+    {i₀ : Eu n} (c : KernelAtlasChart B T i₀) (hchart : Metric.closedBall o r ⊆ c.domain)
+    (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ T)
+    (ξ₀ : StrongDual ℝ (Eu n)) (Lip : ℝ≥0) (e₀ eF g : ℝ) (hg : 0 < g)
+    (hs : ∀ y ∈ Metric.ball o r, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffOn ℝ ∞ TR (Metric.ball o r)) (hTI : ContDiffOn ℝ ∞ TI (Metric.ball o r))
+    (hzero : ∀ y ∈ Metric.ball o r, y ∉ K → TR y = 0 ∧ TI y = 0)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame (Metric.ball o r)) (hstrength : ContDiffOn ℝ ∞ strength (Metric.ball o r)) :
+    let F : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    (∀ y ∈ Metric.ball o r, ∀ b : Eu k, frame y (strength y b) ∈
+      (LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ) →
+    (∀ y ∈ Metric.ball o r, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z))) →
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let κ := fun z : Eu n => (-Complex.I * (w : ℂ) * (a z)⁻¹) • fderiv ℝ a z
+    let q₀ := Complex.ofRealCLM.comp ξ₀
+    let mat (z : Eu n) (q : Eu n →L[ℝ] ℂ) : Matrix J J ℝ := fun s k =>
+      coordinatePencilOperator j (Complex.reCLM.comp q) (c.inclusion z) (β k) (u s)
+    dist (κ o) q₀ ≤ e₀ →
+    (∀ z ∈ Metric.closedBall o r, |(mat z q₀).det - (mat o q₀).det| ≤ eF) →
+    (∀ z ∈ Metric.closedBall o r, LipschitzOnWith Lip (fun q => (mat z q).det)
+      (Metric.closedBall q₀ (e₀ + 4 * H₂ * r))) →
+    g + eF + (Lip : ℝ) * (e₀ + 4 * H₂ * r) ≤ |(mat o q₀).det| →
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := (Metric.ball o r).indicator UR
+    let ZI := (Metric.ball o r).indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      ∀ x ∈ Metric.ball o r, ∀ v z : Eu n,
+        let push := fun u : Eu n => mfderiv 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n) (d.symm : Eu n → X) x
+          ((tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm u)
+        let γ := fun (W : X → Eu p) (t : ℝ) =>
+          inducedMetric (I := 𝓘(ℝ, Eu n)) (fun y => G y + t • W y) (d.symm x) (push v) (push z)
+        let A := fderiv ℝ F x
+        let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+        let L := fun C : Eu n → Eu n =>
+          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
+        let q := j.symm (symmetricSquareProduct (Eu n) v z)
+        DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
+          (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+            (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
+              Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
+  classical
+  intro F hn hshape a κ q₀ mat hcenter hmove hangle hreserve ξ M
+  let aE := fun z : Eu n => Complex.exp (Complex.I *
+    ((∑ l ∈ m.support, (m l : ℝ) * φ l z / wavelength l : ℝ) : ℂ))
+  let κE := fun z : Eu n => (-Complex.I * (w : ℂ) * (aE z)⁻¹) • fderiv ℝ aE z
+  have ha : a = aE := integer_carrier_product_eq_exp m φ wavelength
+  have hκ (z : Eu n) : κ z = κE z :=
+    congrArg (fun b : Eu n → ℂ => (-Complex.I * (w : ℂ) * (b z)⁻¹) • fderiv ℝ b z) ha
+  have hcenterE : dist (κE o) q₀ ≤ e₀ := (hκ o) ▸ hcenter
+  have hgap := mixed_carrier_pencil_gap_and_inverse_on_closedBall c j β u o r hr hchart
+    m φ wavelength hw hH₂ hfast hm hφ₂ hjet ξ₀ Lip e₀ eF g hg
+    hcenterE hmove hangle hreserve
+  have hgood : ∀ z ∈ Metric.ball o r, Function.Bijective (M z) := by
+    intro z hz
+    have hzClosed : z ∈ Metric.closedBall o r := Metric.ball_subset_closedBall hz
+    have hκE : κE z = Complex.ofRealCLM.comp (ξ z) :=
+      (normalized_carrier_fderiv_and_jet_bound m φ wavelength hw hfast 1 z (hφ₂ z hzClosed)).1
+    have hreal : Complex.reCLM.comp (κE z) = ξ z :=
+      (congrArg (fun b : Eu n →L[ℝ] ℂ => Complex.reCLM.comp b) hκE).trans
+        (ContinuousLinearMap.ext fun _ => rfl)
+    change Function.Bijective (normedMixedStressPencil j (B z) (ξ z))
+    rw [← hreal]
+    exact (hgap z hzClosed).2.1
+  exact mixed_integer_carrier_global_metric_identity G hG d hd Metric.isOpen_ball hK hKΩ
+    hΩd himm m φ wavelength hw hμ hfast hφ j H hH B hB hs TR TI hTR hTI hzero
+    frame strength hframe hstrength hn hshape hgood
+
 end CriticalEmbedding.Correction.IntegerCarriers
