@@ -1,5 +1,7 @@
+import CriticalEmbedding.Convergence.GlobalBlockContinuation
 import CriticalEmbedding.Convergence.PrefixBudget
 import CriticalEmbedding.Convergence.ScaleDecay
+import CriticalEmbedding.Convergence.UnsmoothedPhysicalMetricLimit
 import CriticalEmbedding.Endpoint.ChartBuffer
 import CriticalEmbedding.Endpoint.NativeHeightBudget
 import CriticalEmbedding.Endpoint.ScheduledNativeSeries
@@ -75,7 +77,8 @@ reserved radius, independently of the actual block lengths. -/
 theorem hasSum_movementQuota (ρ : ℝ) : HasSum (movementQuota ρ) (ρ / 4) := by
   have h := (hasSum_geometric_of_lt_one (show (0 : ℝ) ≤ 1 / 2 by norm_num)
     (show (1 / 2 : ℝ) < 1 by norm_num)).mul_left (ρ / 8)
-  convert h using 1 <;> first | rfl | norm_num <;> ring
+  have heq : ρ / 8 * (1 - (1 / 2 : ℝ))⁻¹ = ρ / 4 := by norm_num <;> ring
+  exact heq ▸ h
 
 /-- One charge, with its actual finite blocks, total and summability. -/
 theorem scheduled_movement_budget (entry : ℕ → ℕ) (he : StrictMono entry) (hz : entry 0 = 0)
@@ -189,7 +192,9 @@ theorem exists_material_velocity_height_price [CompactSpace M]
   obtain ⟨price, hprice, hbound⟩ := Endpoint.exists_physical_chart_operator_bound auxiliary
     (fun x ↦ interior (K x)) (fun _ ↦ 1) (fun x ↦ T x 1) (fun _ ↦ isOpen_interior) hcenter N
   refine ⟨price, hprice, ?_⟩
-  intro U s μ hμ stage h C β hp h₁ hC table j x
+  intro U s μ hμ stage h C β hp h₁ hC table
+  dsimp only
+  intro j x
   let t := C (stage j) * h j ^ (1 / 3 : ℝ)
   have ht : 0 ≤ t := mul_nonneg (hC _) (Real.rpow_nonneg (hp j).le _)
   have hraw : C (stage j) * h j ^ (2 / 5 : ℝ) ≤ t := mul_le_mul_of_nonneg_left
@@ -328,5 +333,189 @@ theorem exists_price_for_scheduled_physical_embedding [CompactSpace M] [T2Space 
 #print axioms original_basis_bounds_of_fixed_chart
 #print axioms exists_price_for_scheduled_physical_embedding
 
+section LocalCorrections
+
+variable {S X ι : Type*} [PseudoMetricSpace X] [Fintype ι]
+
+/-- A finite correction represents its own physical increment in a material
+chart. Only legal triples have to produce a native function. Its value and
+velocity are priced at that correction's incoming amplitude. -/
+structure MaterialOperationWindows {x : M} (obs : MaterialObservation x)
+    (s : {v : ℝ // 0 < v}) (μ : ℝ) (raw : ℕ → S → S → Prop)
+    (move : ℕ → S → S → M → V) (amplitude : S → ℝ) (C β : ℕ → ℝ) where
+  c : E n
+  domain : Set (E n)
+  open_domain : IsOpen domain
+  scaled : MapsTo (fun z ↦ (s : ℝ)⁻¹ • (z - c)) obs.window domain
+  operation : ∀ r p q, raw r p q → ∃ f : E n → V,
+    ContDiffOn ℝ ∞ f domain ∧
+    EqOn ((μ • move r p q) ∘ obs.material.symm)
+      (fun z ↦ ((s : ℝ) * μ) • f ((s : ℝ)⁻¹ • (z - c))) obs.window ∧
+    (∀ z ∈ domain, ‖f z‖ ≤ C r * amplitude p ^ (2 / 5 : ℝ)) ∧
+    (∀ z ∈ domain, ∀ i ≤ Checks.outputGrade (blockExponent (r + 1)) + 2,
+      (amplitude p ^ (blockExponent r + 2 * β r)) ^ i *
+        ‖iteratedFDeriv ℝ i (fderiv ℝ f) z‖ ≤ C r * amplitude p ^ (2 / 5 : ℝ))
+
+/-- Select chart representatives only after the global schedule has selected
+its actual corrections. All three estimates concern the same witness. -/
+def MaterialOperationWindows.onHistory {x : M} {obs : MaterialObservation x}
+    {s : {v : ℝ // 0 < v}} {μ : ℝ} {raw : ℕ → S → S → Prop}
+    {move : ℕ → S → S → M → V} {amplitude : S → ℝ} {C β : ℕ → ℝ}
+    (windows : MaterialOperationWindows obs s μ raw move amplitude C β)
+    (stage : ℕ → ℕ) (state : ℕ → S) (legal : ∀ j, raw (stage j) (state j) (state (j+1))) :
+    MaterialVelocityTable obs (fun j ↦ μ • move (stage j) (state j) (state (j+1)))
+      s μ stage (amplitude ∘ state) C β := by
+  classical
+  choose f smooth rep cost velocity using fun j ↦ windows.operation _ _ _ (legal j)
+  exact ⟨windows.c, windows.domain, windows.open_domain, windows.scaled,
+    f, smooth, rep, cost, velocity⟩
+
+/-- Current-grade continuation and the higher table on a finite prolongation.
+All the fields precede the existence of an infinite sequence. -/
+structure FiniteCorrectionContinuation (raw : ℕ → S → S → Prop) (standard : ℕ → S → Prop)
+    (amplitude : S → ℝ) (low : S → X) (C threshold : ℕ → ℝ)
+    (R P : ℕ → S → ℝ) (reference : X) (ρ : ℝ) : Prop where
+  advance : ∀ r p, standard r p → 0 < amplitude p → amplitude p < 1 →
+    amplitude p ≤ threshold r → dist reference (low p) < ρ →
+    ∃ q, PricedBlockStep raw standard amplitude low C r p q
+  higher : ∀ r p, BlockEntrance standard amplitude low reference threshold ρ r p →
+    ∃ Cs Cn δ κ : ℝ, 0 < δ ∧ 0 < κ ∧
+      ∀ {k y z}, Checks.Continuing (PricedBlockStep raw standard amplitude low C r)
+        (passesNextGrade (R r) (P r) amplitude (threshold (r+1))) p k y →
+        PricedBlockStep raw standard amplitude low C r y z →
+        R r z ≤ Cs * amplitude y ^ (1 / 64 : ℝ) ∧
+          P r z ≤ Cs * amplitude y ^ δ + Cn * amplitude y ^ κ
+  upgrade : ∀ r p q, PricedBlockStep raw standard amplitude low C r p q →
+    R r q ≤ 1 → P r q ≤ 1 → standard (r+1) q
+
+/-- The true physical sequence selected by the local correction and exit
+proof reaches the prescribed-metric endpoint. Finite geometry supplies the
+source tables and the velocity and comparison estimates at the actual
+smoothed pair. No infinite map, tensor-bound sequence or budget is an input. -/
+theorem exists_scheduled_embedding_of_local_operations [CompactSpace M] [T2Space M]
+    (g auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation x) :
+    ∃ price : ℝ, 0 < price ∧
+    ∀ {a : ℕ} (project : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+    ∃ cap : ℝ, 0 < cap ∧ (‖project‖ * price) * cap < cb ∧
+      2 * ((‖project‖ * price) * cap) < db ∧
+    ∀ (A : TransferAtlas n M ι) (b : ℕ → TransferBlock)
+      (ρ : ℝ) (hρ : 0 < ρ) (hcap : ρ ≤ cap)
+      (raw : ℕ → S → S → Prop) (standard : ℕ → S → Prop)
+      (amplitude : S → ℝ) (low : S → X) (C β analytic : ℕ → ℝ) (R P : ℕ → S → ℝ)
+      (hC : ∀ r, 0 ≤ C r) (hβ₀ : ∀ r, 0 ≤ β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+      (ha : ∀ r, 0 < analytic r),
+    ∃ threshold : ℕ → ℝ, (∀ r, 0 < threshold r ∧ threshold r ≤ analytic r ∧
+        threshold r ≤ movementThreshold (C r) ρ hρ r ∧ threshold r ≤ unsmoothedTransferThreshold A (b r)) ∧
+    ∀ (start : S) (initial : standard 0 start) (pos : 0 < amplitude start)
+      (small : amplitude start < 1) (entry₀ : amplitude start ≤ threshold 0)
+      (operations : FiniteCorrectionContinuation raw standard amplitude low C threshold R P
+        (low start) ρ)
+      (s : {v : ℝ // 0 < v}) (hs₁ : (s : ℝ) ≤ 1) (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+      (Fstar : M → V) (W : S → M → V) (move : ℕ → S → S → M → V)
+      (hstar : ContMDiff IM IV ∞ Fstar) (hw₀ : ContMDiff IM IV ∞ (W start))
+      (install : ∀ r p q, raw r p q → W q = W p + move r p q)
+      (regular : ∀ r p q, raw r p q → ContMDiff IM IV ∞ (move r p q))
+      (windows : ∀ x, MaterialOperationWindows (obs x) s μ raw move amplitude C β)
+      (transfer : ∀ r p q, raw r p q →
+        let v := amplitude p ^ (blockExponent r + 2 * β r)
+        ∃ u : ℝ, 0 < u ∧ u ≤ 1 ∧ v / u ≤ amplitude p ^ (b r).ε ∧
+          TransferSourceTables A (b r) g Fstar (W p) μ (amplitude p) u ∧
+          ∀ x : M, TransferObservation A (b r) (obs x).material ((obs x).material x) ∧
+            TransferCorrectionAt A (b r) g Fstar (W p) (move r p q) μ (amplitude p) u v
+              (obs x).material ((obs x).material x)),
+      letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+      Reference.Draft.heightMargins (fun x ↦ project (installedPosition Fstar (W start) μ x))
+        (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+      ∃ (entry : ℕ → ℕ) (state : ℕ → S),
+        entry 0 = 0 ∧ StrictMono entry ∧ state 0 = start ∧
+        (∀ j, raw (stageIndex entry j) (state j) (state (j+1))) ∧
+        (∀ j, dist (low start) (low (state j)) < ρ / 4) ∧
+        (let F := fun x ↦ installedPosition Fstar (W start) μ x +
+            ∑' j, μ • move (stageIndex entry j) (state j) (state (j+1)) x
+         ContMDiff IM IV ∞ F ∧ IsEmbedding F ∧
+           (∀ x : M, Function.Injective (mfderiv IM IV F x)) ∧
+           GlobalEmbedding.Paper.inducedMetric (I := IM) F = (fun x ↦ (g.inner x).toLinearMap₁₂)) := by
+  obtain ⟨price, hprice, close⟩ := exists_price_for_scheduled_physical_embedding g auxiliary obs
+  refine ⟨price, hprice, ?_⟩
+  intro a project cb db hcb hdb
+  obtain ⟨cap, hcap₀, chord, value⟩ := Endpoint.exists_projected_height_allowance
+    (mul_nonneg (norm_nonneg project) hprice.le) hcb hdb
+  refine ⟨cap, hcap₀, chord, value, ?_⟩
+  intro A b ρ hρ hcap raw standard amplitude low C β analytic R P hC hβ₀ hβ ha
+  let threshold := fun r ↦ min (analytic r)
+    (min (movementThreshold (C r) ρ hρ r) (unsmoothedTransferThreshold A (b r)))
+  have ht (r : ℕ) : 0 < threshold r := lt_min (ha r)
+    (lt_min (movementThreshold_spec (C r) ρ hρ r).1 (unsmoothedTransferThreshold_spec A (b r)).1)
+  have paid (r : ℕ) : threshold r ≤ movementThreshold (C r) ρ hρ r ∧
+      threshold r ≤ unsmoothedTransferThreshold A (b r) :=
+    ⟨(min_le_right ..).trans (min_le_left ..), (min_le_right ..).trans (min_le_right ..)⟩
+  refine ⟨threshold, fun r ↦ ⟨ht r, min_le_left .., paid r⟩, ?_⟩
+  intro start initial pos small entry₀ operations s hs₁ μ hμ hμ₁ Fstar W move
+    hstar hw₀ install regular windows transfer
+  letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+  intro hb
+  have fee {d : ℝ} (hd : d ≤ 1) :
+      ‖project‖ * (price * d * (ρ / 4)) ≤ (‖project‖ * price) * cap := by
+    calc
+      _ = (‖project‖ * price) * (d * (ρ / 4)) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left ((mul_le_of_le_one_left (by positivity : 0 ≤ ρ / 4) hd).trans
+        (by linarith only [hρ, hcap])) (mul_nonneg (norm_nonneg _) hprice.le)
+  have hchord := (fee hμ₁).trans_lt chord
+  have hvalue := (mul_le_mul_of_nonneg_left (fee ((mul_le_of_le_one_left hμ.le hs₁).trans hμ₁))
+    (by norm_num : (0 : ℝ) ≤ 2)).trans_lt value
+  obtain ⟨entry, state, hz, he, hs, admissible, legal, _, next, _, hlow, _, _⟩ :=
+    exists_scheduled_history_of_local_corrections raw standard amplitude low C threshold R P
+      (low start) hρ hC ht (fun r x hx hxt ↦
+        (movementThreshold_spec (C r) ρ hρ r).2.2 x hx (hxt.trans (paid r).1))
+      start initial pos small entry₀ rfl operations.advance operations.higher operations.upgrade
+  let stage := stageIndex entry
+  let h := amplitude ∘ state
+  let Wseq := W ∘ state
+  let Vseq := fun j ↦ move (stage j) (state j) (state (j+1))
+  let F := fun j ↦ installedPosition Fstar (Wseq j) μ
+  let U := fun j ↦ μ • Vseq j
+  have h₀ : 0 < h 0 := by simpa only [h, Function.comp_apply, hs] using pos
+  have h₁ : h 0 < 1 := by simpa only [h, Function.comp_apply, hs] using small
+  have hp (j : ℕ) : 0 < h j := by
+    rw [amplitude_closed_form h h₀ next j]
+    exact Real.rpow_pos_of_pos h₀ _
+  have hentry (r : ℕ) : h (entry r) ≤ threshold r := (admissible r).2.2.2.1
+  have hwstart : ContMDiff IM IV ∞ (Wseq 0) := by simpa only [Wseq, Function.comp_apply, hs] using hw₀
+  have hv (j : ℕ) : ContMDiff IM IV ∞ (Vseq j) := regular _ _ _ (legal j)
+  have wstep (j : ℕ) : Wseq (j+1) = Wseq j + Vseq j := install _ _ _ (legal j)
+  have fstep (j : ℕ) (x : M) : F (j+1) x = F j x + U j x :=
+    congrFun (installedPosition_step Fstar Wseq Vseq μ wstep j) x
+  have hF₀ : ContMDiff IM IV ∞ (F 0) := hstar.add
+    ((show ContDiff ℝ ∞ (fun z : V ↦ μ • z) from contDiff_id.const_smul μ).contMDiff.comp hwstart)
+  have tables (x : M) : MaterialVelocityTable (obs x) U s μ stage h C β :=
+    (windows x).onHistory stage state legal
+  have residual : Endpoint.FixedChartResidualBounds g F μ h := by
+    apply Endpoint.fixedChartResidualBounds_of_outgoing_estimates g F μ h hp next
+    intro x
+    let e := (obs x).material
+    refine ⟨e, (obs x).maximal, (obs x).source_mem, ?_⟩
+    intro i k
+    refine ⟨1, Eventually.of_forall fun j ↦ ?_⟩
+    let r := stage j
+    obtain ⟨u, hu, hu₁, ratio, src, atPoint⟩ := transfer _ _ _ (legal j)
+    obtain ⟨observe, correction⟩ := atPoint x
+    have normSingle (l : Fin n) : ‖EuclideanSpace.single l (1 : ℝ)‖ ≤ 1 := by
+      simp [EuclideanSpace.single]
+    refine ⟨unsmoothedTransferPrice A (b r), ?_⟩
+    exact unsmoothedPhysicalSeries_outgoing A (b r) g Fstar Wseq Vseq hstar hwstart hv wstep
+      hμ.ne' h h₀ h₁.le next (stageIndex_entered entry hz j) ((hentry r).trans (paid r).2)
+      hu hu₁ (Real.rpow_pos_of_pos (hp j) _) ratio src e (obs x).maximal (e x)
+      (e.map_source (obs x).source_mem) observe correction _ _ (normSingle i) (normSingle k)
+  have fzero : F 0 = installedPosition Fstar (W start) μ := by simp [F, Wseq, hs]
+  have result := close ρ hρ entry he hz h C β h₀ h₁ next hC hβ₀ hβ
+    (fun r ↦ (hentry r).trans (paid r).1) s μ hμ F U fstep hF₀ tables residual project
+    (by simpa only [fzero] using hb) hchord hvalue
+  refine ⟨entry, state, hz, he, hs, legal, hlow, ?_⟩
+  simpa only [fzero] using result
+
+#print axioms MaterialOperationWindows.onHistory
+#print axioms exists_scheduled_embedding_of_local_operations
+
+end LocalCorrections
 end CriticalEmbedding.Convergence
 end
