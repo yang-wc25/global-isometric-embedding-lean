@@ -53,8 +53,10 @@ private theorem openInclusion_inverse (U : Opens M) (x : U) :
   have hlocal : ι ∘ r =ᶠ[𝓝 (ι x)] id := by
     filter_upwards [U.isOpen.mem_nhds x.property] with y hy
     have hyU : y ∈ U := hy
-    change ((if h : y ∈ U then (⟨y, h⟩ : U) else x) : M) = y
-    rw [dif_pos hyU]
+    have selected : r y = (⟨y, hyU⟩ : U) := by
+      dsimp only [r]
+      rw [dif_pos hyU]
+    exact congrArg (Subtype.val : U → M) selected
   have hι : ContMDiff IM IM ∞ ι := contMDiff_subtype_val
   have hr : ContMDiffAt IM IM ∞ r (ι x) :=
     (ContMDiffAt.subtypeVal_comp_iff (I := IM) (I' := IM) U r (ι x)).mp
