@@ -167,7 +167,11 @@ theorem exists_uniform_smoothed_comparison_shape_floor
       ν scalar (fun i _ => ⟨(hν i y hy).1, differentiableAt_const _,
         hnormalNear i,
         (hν i y hy).2.2.1.trans hR, (hν i y hy).2.2.2.trans hR, htcoord i,
-        by simpa only [scalar, fderiv_const, norm_zero] using zero_le_one.trans hR₁⟩)
+        by
+          have hzero : fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) :=
+            (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv
+          rw [hzero, norm_zero]
+          exact zero_le_one.trans hR₁⟩)
     have hread : ShapeOperator.actualRow Finset.univ f u μ ν scalar y = (Snew - Sold) t := by
       ext v₁ v₂
       change ShapeOperator.actualRow Finset.univ f u μ ν scalar y v₁ v₂ =

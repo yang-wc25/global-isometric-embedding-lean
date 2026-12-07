@@ -306,18 +306,27 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
   change B y (j.symm (j v)) = A.adjoint (actualStressMatrixReading j (j.symm (j v))) at h
   simpa only [j.symm_apply_apply, ContinuousLinearMap.comp_apply, A, U] using h
 
+private def FixedRowRep {D Y Z : Type*}
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {q : ℕ}
+    (K : ℝ) (Ω : Set D) (B : D → Z) (row : Fin q → D → Y) : Prop :=
+  ∃ T : Fin q → Y →L[ℝ] Z,
+    (∀ (i : Fin q) (W : Y), ‖T i W‖ ≤ K * ‖W‖) ∧
+    Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω
+
 private theorem finite_linear_rows_jet_bound
     {X₀ Y₀ Z₀ : Type*} [NormedAddCommGroup X₀] [NormedSpace ℝ X₀]
     [NormedAddCommGroup Y₀] [NormedSpace ℝ Y₀]
     [NormedAddCommGroup Z₀] [NormedSpace ℝ Z₀]
     {q r : ℕ} {b K : ℝ} {Ω : Set X₀} (hΩ : IsOpen Ω) (hb : 0 ≤ b)
-    (B : X₀ → Z₀) (T : Fin q → Y₀ →L[ℝ] Z₀) (row : Fin q → X₀ → Y₀)
-    (R : Fin q → ℝ) (hsum : Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω)
-    (hK : 0 ≤ K) (hpoint : ∀ (i : Fin q) (W : Y₀), ‖T i W‖ ≤ K * ‖W‖)
+    (B : X₀ → Z₀) (row : Fin q → X₀ → Y₀) (R : Fin q → ℝ)
+    (hK : 0 ≤ K) (hrep : FixedRowRep K Ω B row)
     (hrow : ∀ i, ContDiffOn ℝ r (row i) Ω)
     (hR : ∀ i, ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖ ≤ R i) :
     ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
   classical
+  unfold FixedRowRep at hrep
+  obtain ⟨T, hpoint, hsum⟩ := hrep
   have hT (i : Fin q) : ‖T i‖ ≤ K :=
     ContinuousLinearMap.opNorm_le_bound (T i) hK (hpoint i)
   let g (i : Fin q) (x : X₀) := T i (row i x)
@@ -475,12 +484,12 @@ private theorem exists_actual_shape_row_geometry {n q N : ℕ}
             (fderiv ℝ (fderiv ℝ F) y v z))) :
     let U := fun (i : Fin q) (x : E n) =>
       frame x (strength x (EuclideanSpace.single i (1 : ℝ)))
-    ∃ T : Fin q → shapeReadForm n →L[ℝ] (S →L[ℝ] E q),
-      (∀ (i : Fin q) (W : shapeReadForm n), ‖T i W‖ ≤
-        (1 + ‖actualStressMatrixReading j‖ * Real.sqrt (n : ℝ)) * ‖W‖) ∧
-      Set.EqOn B (fun y => ∑ i, T i (normalizedNormalShapeRow μ F (U i) y)) Ω := by
+    FixedRowRep (D := E n) (Y := shapeReadForm n) (Z := S →L[ℝ] E q) (q := q)
+      (1 + ‖actualStressMatrixReading j‖ * Real.sqrt (n : ℝ))
+      Ω B (fun i => normalizedNormalShapeRow μ F (U i)) := by
   classical
   intro U
+  unfold FixedRowRep
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
   obtain ⟨T, hT, hrepr⟩ := exists_priced_shape_row_operators (n := n) q (actualStressMatrixReading j)
   refine ⟨T, hT, ?_⟩
@@ -498,6 +507,7 @@ private theorem exists_actual_shape_row_geometry {n q N : ℕ}
 
 end FixedShapeOperators
 
+set_option diagnostics true in
 set_option maxHeartbeats 1000000 in
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -527,10 +537,10 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   refine ⟨K, hK, ?_⟩
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
-  obtain ⟨T, hpoint, hsum⟩ := exists_actual_shape_row_geometry j μ Ω F frame strength B hshape
   exact finite_linear_rows_jet_bound
     (X₀ := E n) (Y₀ := shapeReadForm n) (Z₀ := S →L[ℝ] E q)
     (q := q) (r := r) (b := b) (K := K)
-    hΩ hb B T row R hsum hK.le hpoint hrow hR
+    hΩ hb B row R hK.le
+    (exists_actual_shape_row_geometry j μ Ω F frame strength B hshape) hrow hR
 
 end CriticalEmbedding.ThirdBatch09

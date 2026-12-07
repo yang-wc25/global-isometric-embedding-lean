@@ -306,7 +306,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "canonical shape-floor derivative rewrite and standard operator instances repaired after first downstream native diagnostics; gate pending",
+      "status": "canonical constant-row derivative repaired after the only remaining SF diagnostic; native gate pending",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -349,6 +349,22 @@
         "scalar_revised_request": 7480347509
       },
       "latest_native_execution": {
+        "request": 7483873844,
+        "reply": 7483983437,
+        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
+        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
+        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 165.42,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
+        "failure": "The only SF error is line 170: constant-derivative simp leaves the derivative of the displayed constant lambda. Earlier derivative-subtraction and nested-operator instance errors are absent.",
+        "repair": "Prove fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) using (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv, then rewrite by that equality and norm_zero. The same actualRow readout and alpha/2 argument remain unchanged.",
+        "revised_status": "Minimal canonical body repair; both public statements preserved; native and named-axiom verification pending."
+      },
+      "previous_native_execution": {
         "request": 7483315573,
         "reply": 7483363562,
         "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
@@ -853,7 +869,7 @@
       "claim": 7463565451,
       "kind": "canonical-existing-same-pair-coefficient-assembly",
       "public_constants_added": 1,
-      "status": "canonical shape-floor derivative rewrite and standard operator instances repaired after first downstream native diagnostics; gate pending",
+      "status": "canonical constant-row derivative repaired after the only remaining SF diagnostic; native gate pending",
       "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
       "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
       "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
@@ -912,6 +928,32 @@
         "public_statement_changed": false
       },
       "latest_native_execution": {
+        "request": 7483873844,
+        "reply": 7483983437,
+        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
+        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
+        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 165.42,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
+        "failure": "The only SF error is line 170: constant-derivative simp leaves the derivative of the displayed constant lambda. Earlier derivative-subtraction and nested-operator instance errors are absent.",
+        "repair": "Prove fderiv ℝ (scalar i) y = (0 : X →L[ℝ] ℝ) using (hasFDerivAt_const (𝕜 := ℝ) (t i : ℝ) y).fderiv, then rewrite by that equality and norm_zero. The same actualRow readout and alpha/2 argument remain unchanged.",
+        "revised_status": "Minimal canonical body repair; both public statements preserved; native and named-axiom verification pending."
+      },
+      "native_geometry_dependency_failure": {
+        "request": 7478519718,
+        "reply": 7480371941,
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "build_exit": 1,
+        "actual_axiom_steps": 0,
+        "body_reached": false,
+        "failed_dependency": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+        "scalar_revised_request": 7480347509
+      },
+      "previous_native_execution": {
         "request": 7483315573,
         "reply": 7483363562,
         "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
@@ -923,16 +965,6 @@
         "failure": "After WSR built, SF reaches line 113 where const_smul rewriting inferred a pointwise subtraction rather than the displayed Pi subtraction; line 142 cannot synthesize the triple-CLM subtraction before 20000 typeclass heartbeats. The remaining line 57 goal follows those interruptions.",
         "repair": "Type the same subtraction differentiability certificate and explicitly give the actual scalar/function arguments; before the operator difference use the supplier's standard normed structures and explicit ContinuousLinearMap.sub. Both public heads and the original alpha/2 floor are unchanged.",
         "revised_status": "Canonical proof repair; no budget increase; full host and named axioms pending."
-      },
-      "native_geometry_dependency_failure": {
-        "request": 7478519718,
-        "reply": 7480371941,
-        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
-        "build_exit": 1,
-        "actual_axiom_steps": 0,
-        "body_reached": false,
-        "failed_dependency": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
-        "scalar_revised_request": 7480347509
       }
     },
     {
@@ -941,7 +973,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical actual-row operators priced pointwise; norm conversion confined to generic spaces; revised native gate pending",
+      "status": "canonical fixed-row certificate shared across geometry and abstract jet estimate; current native gate pending",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -1017,8 +1049,8 @@
         ],
         "node_count_change": 0,
         "proof": "Construct fixed stress reading, derive B=entryMap.adjoint.comp reading on the same open domain from hshape, then transport only the supplied same-order row budgets through fixed linear maps.",
-        "constant": "1 + norm(fixed stress reading) * norm(bilinearEntries n), chosen before q,N,r,b,mu and all actual fields",
-        "native_status": "Actual transitive build failed; minimal body repairs published for fresh verification, not accepted."
+        "constant": "1 + norm(fixed stress reading) * sqrt(n), chosen before q,N,r,b,mu and all actual fields",
+        "native_status": "Current same-source transitive build failed at public declaration elaboration; certificate transport revision awaits native validation."
       },
       "latest_native_execution": {
         "request": 7477074260,
@@ -1041,6 +1073,22 @@
         "repair": "The producer fixes are already canonical. Replace the consumer's scalar placeholder by the actual real inverse spatial scale, with the public statement unchanged."
       },
       "latest_actual_row_native_execution": {
+        "request": 7483873844,
+        "reply": 7483983437,
+        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
+        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
+        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 165.42,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
+        "failure": "Only PI1 line 502, the whole public actual-shape estimate declaration, times out in whnf at 1000000 heartbeats. Earlier private operator-norm and missing-Norm diagnostics are absent. The log does not identify a proof-step hotspot.",
+        "repair": "Define a single private generic FixedRowRep predicate before the private instance section. Geometry returns that predicate; the generic finite-jet theorem unpacks it in abstract normed spaces; the unchanged public proof passes the certificate directly without concrete existential elimination. Enable diagnostics only on the same public declaration, keeping its 1000000 budget.",
+        "revised_status": "Canonical proof candidate; native target and real named axioms pending."
+      },
+      "previous_actual_row_native_execution": {
         "request": 7483315573,
         "reply": 7483363562,
         "source_commit": "0b9900a7e4521da77aec0abd77d87c9a3e3705a2",
@@ -1052,19 +1100,6 @@
         "failure": "Geometry helper line 472:64 times out comparing its concrete operator norm certificate at 200000; declaration line 451 also times out; public line 517 cannot synthesize Norm for the nested row operator.",
         "repair": "Keep the original fixed reader/insertion constructions. Price their actual values directly from coordinate and adjoint bounds, pass that pointwise certificate through geometry, and recover the operator norm only in the generic finite-jet lemma's abstract normed spaces. Remove the public concrete nested Norm expression; public statement and limits unchanged.",
         "revised_status": "Canonical repair awaiting native target and real public axioms."
-      },
-      "previous_actual_row_native_execution": {
-        "request": 7482645436,
-        "reply": 7482699764,
-        "source_commit": "47aa0a37666ca01c1f6d52aa6e41a70b305160cd",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/73bc4bad12f691933f4755df70ebf5aa3047d671/runs/20261207-125357-c7482645436",
-        "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 87.65,
-        "actual_axiom_steps": 0,
-        "placeholder_scan": [],
-        "failure": "Only the public actual-shape-map estimate reaches its 200000-heartbeat whnf limit. The fixed-operator private proofs produce no separate diagnostic.",
-        "repair": "Keep the entire proof and all six scoped canonical instances unchanged. Give only this original public theorem a local maxHeartbeats of 1000000; mathematical signatures, early K and all hypotheses are unchanged.",
-        "revised_status": "Resource-only adjustment for this declaration; actual native target and named axioms pending."
       }
     },
     {
@@ -1116,7 +1151,21 @@
       "historical_file": "PhysicalStressImageChecks.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
       "historical_status": "implementation-uncompiled",
-      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module."
+      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module.",
+      "current_module_gate": {
+        "request": 7483873844,
+        "reply": 7483983437,
+        "source_commit": "1439a1a6895a0ec373e82b67bc39c7a648e1c785",
+        "canonical_source_equal_to": "0493d2f9aa5bd3ae088c0765f41499df0f347f73",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/f8504034492e90eab27b3ed52f3fdbf8f8e2b0f5/runs/20261207-134151-c7483873844",
+        "combined_target": "CriticalEmbedding.Endpoint.GaussianPrimaryKernel",
+        "combined_target_build_exit": 1,
+        "combined_target_build_seconds": 165.42,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "scope": "Complete transitive build log and both canonical sources read; PI1 and SF each equal current 0493 source. This receipt does not report the execution state of the separate request 7483618960.",
+        "status": "No new direct consumer diagnostic; enclosing canonical module remains blocked by the public shape-map estimate, so public axioms are still pending."
+      }
     },
     {
       "id": "T3.09.PI2",
