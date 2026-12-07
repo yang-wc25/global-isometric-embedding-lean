@@ -1,0 +1,532 @@
+$ lake build CriticalEmbedding.NewBatch10.Atlas.OneDimensional CriticalEmbedding.NewBatch10.SectionZeroDerivative
+[exit=1 duration=35.46s]
+⚠ [2937/2940] Built CriticalEmbedding.NewBatch10.SectionZeroDerivative (8.9s)
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:89:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:193:58: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inr_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:194:8: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inl_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:268:70: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:272:70: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, time, LinearMap.toMatrix_apply, Module.Basis.prod_apply, hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:276:64: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, LinearMap.toMatrix_apply, Module.Basis.prod_apply, hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:304:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:348:60: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:348:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:533:50: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:46: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:50: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:46: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:50: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:541:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:548:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:533:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:612:51: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [src', src, T, Module.Basis.prod_apply, LinearMap.inr_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:8: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [src', src, T, Module.Basis.prod_apply, LinearMap.inl_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:29: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:613:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2938/2940] Built CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv (9.8s)
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:423:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:432:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:449:6: Unused tactic linter: `change (g (q w)).1 = w.1` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:589:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:604:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1067:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1130:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/SubmersionOfSurjectiveMFDeriv.lean:1273:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2939/2940] Built CriticalEmbedding.NewBatch10.Atlas.RiemannianMetricExistence (13s)
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:44:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:46:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:48:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:50:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:198:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:239:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:241:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:242:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/RiemannianMetricExistence.lean:243:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [2940/2940] Building CriticalEmbedding.NewBatch10.Atlas.OneDimensional (19s)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/Atlas/OneDimensional.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/Atlas/OneDimensional.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/Atlas/OneDimensional.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/Atlas/OneDimensional.setup.json --json
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5453:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5454:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5456:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5480:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5481:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5508:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5510:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5509:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5514:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5546:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5547:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5548:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5591:59: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5591:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5662:8: unexpected token 'π'; expected '(', ':=', '|' or term
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5662:8: Missing cases:
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5642:37: unsolved goals
+W : Type u_1
+inst✝² : TopologicalSpace W
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 1) W
+inst✝ : IsManifold (𝓡∂ 1) ∞ W
+o : TangentBundle (𝓡∂ 1) W → ℤ
+ho : ContinuousOn o {p | p.snd ≠ 0}
+hscale : ∀ (w : W) (a : ℝ) (v : TangentSpace (𝓡∂ 1) w), a ≠ 0 → v ≠ 0 → o ⟨w, a • v⟩ = ↑(SignType.sign a) * o ⟨w, v⟩
+γ : ↑(Icc 0 1) → W
+hγ : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ γ
+hγi : ∀ (r : ↑(Icc 0 1)), Function.Injective ⇑(mfderiv% γ r)
+hb : γ ⊥ ∈ ModelWithCorners.boundary W
+ht : γ ⊤ ∈ ModelWithCorners.boundary W
+u0 : TangentSpace (𝓡∂ 1) (γ ⊥)
+u1 : TangentSpace (𝓡∂ 1) (γ ⊤)
+hu0 : ((d% fun y => (↑(extChartAt (𝓡∂ 1) (γ ⊥)) y).ofLp 0) (γ ⊥)) u0 < 0
+hu1 : ((d% fun y => (↑(extChartAt (𝓡∂ 1) (γ ⊤)) y).ofLp 0) (γ ⊤)) u1 < 0
+J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 1)) (EuclideanHalfSpace 1) := 𝓡∂ 1
+T : Set ℝ := Icc 0 1
+ρ : W → W → ℝ := fun w y => (↑(extChartAt J w) y).ofLp 0
+v : (r : ↑T) → TangentSpace J (γ r) := fun r => (mfderiv% γ r) 1
+D : (r : ↑T) → TangentSpace J (γ r) →L[ℝ] ℝ := fun r => d% (ρ (γ r)) (γ r)
+g : ↑T → ℝ → ℝ := fun r t => ρ (γ r) (γ (projIcc 0 1 ⋯ t))
+hv : ∀ (r : ↑T), v r ≠ 0
+hpath : Continuous[_, instTopologicalSpaceTangentBundle] fun r => ⟨γ r, v r⟩
+hor : Continuous fun r => o ⟨γ r, v r⟩
+hsame : o ⟨γ ⊥, v ⊥⟩ = o ⟨γ ⊤, v ⊤⟩
+hρ : ∀ (w : W), MDiffAt (ρ w) w
+⊢ o ⟨γ ⊥, u0⟩ + o ⟨γ ⊤, u1⟩ = 0
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5747:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5754:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5755:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5757:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5769:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5771:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5772:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5780:18: Function expected at
+  d
+but this term has type
+  Nonempty (↥(U ↑c) ≃ₘ⟮𝓡∂ 1, 𝓡 1⟯ Circle)
+
+Note: Expected a function because this term is being applied to the argument
+  x
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5781:18: Invalid field `image_boundary`: The environment does not contain `Nonempty.image_boundary`, so it is not possible to project the field `image_boundary` from an expression
+  d
+of type
+  Nonempty (↥(U ↑c) ≃ₘ⟮𝓡∂ 1, 𝓡 1⟯ Circle)
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5795:8: Application type mismatch: The argument
+  ContinuousLinearEquiv.injective (d.symm.mfderivToContinuousLinearEquiv ?m.1336 s)
+has type
+  Function.Injective ⇑(d.symm.mfderivToContinuousLinearEquiv ?m.1336 s)
+but is expected to have type
+  Function.Injective ⇑↑(mfderiv% ⇑d.symm s)
+in the application
+  Function.Injective.comp (Manifold.IsImmersion.mfderiv_injective hinc ?m.1287 (d.symm s))
+    (ContinuousLinearEquiv.injective (d.symm.mfderivToContinuousLinearEquiv ?m.1336 s))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Diffeomorph.mfderivToContinuousLinearEquiv ↦ 72
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5880:4: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 1))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun x => g (↑(extChartAt (𝓡∂ 1) w).symm x))
+    (↑(tangentSpaceCastModel 𝓘(ℝ, ℝ) (g w)) ∘SL mfderiv% g w ∘SL ↑(tangentSpaceCastModel (𝓡∂ 1) w).symm) (range ↑(𝓡∂ 1))
+    (↑(extChartAt (𝓡∂ 1) w) w)
+but is expected to have type
+  @HasFDerivWithinAt ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 1))
+    (WithLp.instAddCommGroup 2 ((i : Fin 1) → (fun x => ℝ) i)) (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.instAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => g (↑χ.symm x)) L (range ↑J) a
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5932:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5933:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5954:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5955:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5956:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:5973:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:6046:4: Type mismatch: After simplification, term
+  hweight b (u₀ x) (hu₀ x) (LT.lt.ne hneg)
+ has type
+  @Eq ℤ (weight b) (-o ⟨↑↑b, u₀ x⟩)
+but is expected to have type
+  @Eq ℤ (weight (e (Sum.inl x))) (-o ⟨↑x, u₀ x⟩)
+error: CriticalEmbedding/NewBatch10/Atlas/OneDimensional.lean:6051:4: Type mismatch: After simplification, term
+  hweight b (u₁ x) (hu₁ x) (LT.lt.ne' hpos)
+ has type
+  @Eq ℤ (weight b) (o ⟨↑↑b, u₁ x⟩)
+but is expected to have type
+  @Eq ℤ (weight (e (Sum.inr x))) (o ⟨↑x, u₁ x⟩)
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch10.Atlas.OneDimensional
+error: build failed
