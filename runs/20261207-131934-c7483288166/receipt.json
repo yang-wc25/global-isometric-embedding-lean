@@ -1,0 +1,130 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:21:40Z",
+  "commit_sha": "734db2566ebd23cd06629f401cb0671d0240ff39",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition",
+    "CriticalEmbedding.ThirdBatch07.MaskedTangentStrain",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessian",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget",
+    "CriticalEmbedding.ThirdBatch07.All"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget",
+    "CriticalEmbedding.ThirdBatch07.masked_tangent_strain_consumer",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_polar_terminal_jets",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_smooth",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointPosition_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.jointDeriv_periodic",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.joint_chain_on",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.buy_joint_reading",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_joint_prices",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_material_lift_price",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.vertical_velocity",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_physical_pulse_metric_budget",
+    "CriticalEmbedding.Installation.PulseStageMetricBudget.exists_actual_pulse_stage_metric_budget",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_prepaid_backward_installation_ratios",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.actual_stage_metric_jets_at_terminal_width",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget_with_terminal_error",
+    "CriticalEmbedding.Installation.FiniteStageMetricBudget.exists_finite_stage_metric_budget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.exists_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget_uniform_ratios",
+    "CriticalEmbedding.Installation.TerminalMetricBudget.InstalledPacket.exists_four_part_terminal_metric_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_reader_price",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget_uniform_ratios",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_reference_jets",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget.exists_physical_pulse_shape_budget",
+    "CriticalEmbedding.Installation.PulseStageShapeBudget.exists_physical_pulse_shape_and_raw_budget"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean": {
+      "bytes": 13912,
+      "git_blob_sha": "b749409f2f02fab9bef2d4bdeacf9f4327a15980"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePosition.lean": {
+      "bytes": 12314,
+      "git_blob_sha": "ab9c4e254f9d636f8f8943762e0af7620a790b5b"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedTangentStrain.lean": {
+      "bytes": 14554,
+      "git_blob_sha": "13fd85082a16279afde62cc8901d0e6a4aaebb94"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessian.lean": {
+      "bytes": 11289,
+      "git_blob_sha": "3b14c5ebd1d3498eff5ecb18f240a1f292251841"
+    },
+    "CriticalEmbedding/Installation/PulseStageMetricBudget.lean": {
+      "bytes": 62167,
+      "git_blob_sha": "e0ca1be653c51a8fb6f5dd002f809aa2a7d7f91c"
+    },
+    "CriticalEmbedding/Installation/FiniteStageMetricBudget.lean": {
+      "bytes": 27855,
+      "git_blob_sha": "480db45667b7c1156b6e00e3e9e32141e30b8bc9"
+    },
+    "CriticalEmbedding/Installation/TerminalMetricBudget.lean": {
+      "bytes": 136322,
+      "git_blob_sha": "c7ceff458f7d2f712d47953deb4d50e220ad768a"
+    },
+    "CriticalEmbedding/Installation/TerminalShapeBudget.lean": {
+      "bytes": 77287,
+      "git_blob_sha": "b7cbb9b041cce6e98ac9ddde3d127b10b95add67"
+    },
+    "CriticalEmbedding/Installation/PulseStageShapeBudget.lean": {
+      "bytes": 67110,
+      "git_blob_sha": "d1f7b6dcc204c19db245924541f399d306f8325d"
+    },
+    "CriticalEmbedding/ThirdBatch07/All.lean": {
+      "bytes": 760,
+      "git_blob_sha": "c3e5e471015f3a62ad7a458b790fc0eaec1b449d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition CriticalEmbedding.ThirdBatch07.MaskedTangentStrain CriticalEmbedding.ThirdBatch07.StrongDonorHessian CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.FiniteStageMetricBudget CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.PulseStageShapeBudget CriticalEmbedding.ThirdBatch07.All",
+      "exit_code": 1,
+      "duration_sec": 105.3,
+      "output_bytes": 264007
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 129.31
+}
