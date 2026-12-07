@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T19:49:20Z",
+  "commit_sha": "5421108fd28d6e90ef647906d1263e9c96cb69af",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 69,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedFiniteDescent",
+    "CriticalEmbedding.Coefficients.RelativeCoverCone",
+    "CriticalEmbedding.Coefficients.OriginalRectangleThom",
+    "CriticalEmbedding.Coefficients.AffineMetricIncidence",
+    "CriticalEmbedding.Coefficients.PhysicalBaselineRelations",
+    "CriticalEmbedding.Coefficients.RewrittenSparseTests",
+    "CriticalEmbedding.Coefficients.IntegralSparseWindow"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.IntegralHomologyComparison.chain_isIso",
+    "CriticalEmbedding.Coefficients.NormalLineGenerator.normalLineIntegral",
+    "CriticalEmbedding.Coefficients.RelativeCoverCone.collapse_homology",
+    "CriticalEmbedding.Coefficients.OriginalRectangleThom.original_isIso",
+    "CriticalEmbedding.Coefficients.ae_physicalAffineMetricLibrary",
+    "CriticalEmbedding.Coefficients.electPhysicalBaselineRankTests",
+    "CriticalEmbedding.Coefficients.electIntegralSparseRelationWindow"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedFiniteDescent.lean": {
+      "bytes": 8931,
+      "git_blob_sha": "73be985b5d4ca44a5661f2018e87cdf001eb8dcd"
+    },
+    "CriticalEmbedding/Coefficients/RelativeCoverCone.lean": {
+      "bytes": 14841,
+      "git_blob_sha": "f0bc356fb442026c9d5df4d5fe2293ef1c7445b1"
+    },
+    "CriticalEmbedding/Coefficients/OriginalRectangleThom.lean": {
+      "bytes": 11190,
+      "git_blob_sha": "f9d2b3876e897164488cc2fc0c3d64985a72d7c9"
+    },
+    "CriticalEmbedding/Coefficients/AffineMetricIncidence.lean": {
+      "bytes": 34777,
+      "git_blob_sha": "a82a0afbd7d662e8c1e08b21b4bcff81d02aeb09"
+    },
+    "CriticalEmbedding/Coefficients/PhysicalBaselineRelations.lean": {
+      "bytes": 26796,
+      "git_blob_sha": "6d27c4a4d84ee88e7d7dc427dc6998711e5b8bc6"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenSparseTests.lean": {
+      "bytes": 18438,
+      "git_blob_sha": "3fbd7b094c02792e4d16d8be5d87300116a17cda"
+    },
+    "CriticalEmbedding/Coefficients/IntegralSparseWindow.lean": {
+      "bytes": 31598,
+      "git_blob_sha": "42539ef4732a9ba827507b78a3600e68ec426534"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedFiniteDescent CriticalEmbedding.Coefficients.RelativeCoverCone CriticalEmbedding.Coefficients.OriginalRectangleThom CriticalEmbedding.Coefficients.AffineMetricIncidence CriticalEmbedding.Coefficients.PhysicalBaselineRelations CriticalEmbedding.Coefficients.RewrittenSparseTests CriticalEmbedding.Coefficients.IntegralSparseWindow",
+      "exit_code": 1,
+      "duration_sec": 52.58,
+      "output_bytes": 616174
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 71.81
+}
