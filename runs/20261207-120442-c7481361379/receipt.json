@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:12:36Z",
+  "commit_sha": "515750f684ed85409a3a361f94ab69c4e1f77cd9",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 64,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Correction.IntegerCarriers",
+    "CriticalEmbedding.Correction.SpectralSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_carrier_pencil_gap_and_inverse_on_closedBall",
+    "CriticalEmbedding.Correction.IntegerCarriers.frozen_mixed_integer_carrier_principal_solve",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_physical_metric_identity",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_coefficients_contDiffAt",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_packet_contDiff_hasCompactSupport",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_global_packet",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_global_metric_identity",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_guarded_global_metric_identity",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_coefficients_slow_weighted_jets",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_coefficients_slow_weighted_jets_of_pencil_reserve",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_coefficients_slow_weighted_jets_of_physical_rows",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_physical_packet_weighted_position_velocity",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_physical_packet_weighted_transport",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_global_packet_weighted_jets",
+    "CriticalEmbedding.Correction.IntegerCarriers.mixed_integer_carrier_global_packet_weighted_jets_of_shape_floor",
+    "CriticalEmbedding.Correction.SpectralSampling.exists_fixedMaterial_physical_sampling_window"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Correction/IntegerCarriers.lean": {
+      "bytes": 199157,
+      "git_blob_sha": "d7ed8719d27b2d7a51d6d39211b63437a84d00dd"
+    },
+    "CriticalEmbedding/Correction/SpectralSampling.lean": {
+      "bytes": 23239,
+      "git_blob_sha": "64e7e681bd96304c34fccc53b67161689ed4510d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Correction.SpectralSampling",
+      "exit_code": 1,
+      "duration_sec": 287.74,
+      "output_bytes": 211324
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 477.61
+}
