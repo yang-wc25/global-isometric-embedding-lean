@@ -112,7 +112,7 @@ theorem paidSlotGain_master {lo hi : ℝ} (strength : ℝ)
 /-- Reading one coordinate of a packet in mutually orthogonal target
 columns. The coefficient on the right is the original measured row,
 before any estimates on the finite-scale error. -/
-private theorem read_packet_slot {J N : ℕ} (v : Fin J → CriticalEmbedding.E N)
+theorem read_packet_slot {J N : ℕ} (v : Fin J → CriticalEmbedding.E N)
     (H R : CriticalEmbedding.E N) (diag G gain : Fin J → ℝ)
     (hn : ∀ i j, inner ℝ (v i) (v j) = if i=j then 1 else 0)
     (hR : ∀ i, inner ℝ (v i) R=0)

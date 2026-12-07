@@ -243,7 +243,7 @@ private theorem paidFrame_gain_weight (inv : Model → M) (point : Model → Mod
     have tag : F.kind i=.ordinary := by simp [F,installedPaidFrame,h]
     simp only [OldFrame.modelWeight,tag,hg,mul_inv_cancel₀ hpos.ne',pulseDiagonal,if_neg h]
 
-private theorem paid_phase_read (c : M) (r : Model) (hr : r∈(extChartAt IM c).target)
+theorem paid_phase_read (c : M) (r : Model) (hr : r∈(extChartAt IM c).target)
     (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) (v : Model) :
     let e := extChartAt IM c
     let hx := e.map_target hr

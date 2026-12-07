@@ -1,4 +1,11 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.ClosedProjectiveIncidence
+import CriticalEmbedding.Coefficients.IncidenceOrientationSystem
+import CriticalEmbedding.Coefficients.MarkedOrientationTransport
+import CriticalEmbedding.Coefficients.NativeOrientationComparison
+import CriticalEmbedding.Coefficients.LowRankEnergyCharts
+import CriticalEmbedding.Coefficients.NominatedExceptionalCharts
+import CriticalEmbedding.Coefficients.OriginalCompleteNormalPacket
 import CriticalEmbedding.Coefficients.OriginalPulsePacketElection
 import CriticalEmbedding.Coefficients.OriginalInstalledFrameRows
 import CriticalEmbedding.Coefficients.SimpleRootNeighborhood
@@ -405,4 +412,16 @@ gives exactly n+1-floor(n/20) normal dimensions; transverse parameter
 slices induce the identity on this displayed equation quotient.
 These constructions retain the pending deletion, Thom and relative
 homotopy comparison steps needed to remove the added polynomial.
+The compact original projective marking now gives a proper injective
+root projection on the regular parameter space, a closed discriminant
+and a continuous unique mark there. Its complement is exactly the
+original all-angle epimorphism set. The actual equation and mark fibers
+identify the normal orientation lattice, keeping every transition sign.
+Along the equatorial homotopy all local-coefficient transport is the
+identity over the unchanged mark. Low-rank four-column sphere loci have
+countable containing charts with the original independent energy and
+nominated-root equations retained. The complete physical frame now
+reads the actual inner-strength packet from the Endpoint producer;
+its outer mask, inner donor strength and original solved rows remain
+distinct data of the same candidate.
 -/
