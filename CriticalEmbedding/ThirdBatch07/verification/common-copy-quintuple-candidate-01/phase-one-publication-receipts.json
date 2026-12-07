@@ -1,0 +1,113 @@
+{
+  "phase_one_commit": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+  "sole_parent": "8b71041425718dd95b0fa25608e907258570cabb",
+  "CAS": {
+    "success": true,
+    "expected_sha": "8b71041425718dd95b0fa25608e907258570cabb",
+    "force": false,
+    "immediate_main_exact": true
+  },
+  "actual_CAS_calls": 1,
+  "create_tree_calls": 4,
+  "create_commit_calls": 4,
+  "issue_registration": {
+    "id": 7472199739,
+    "created_at": "2026-12-07T04:54:35Z",
+    "bytes": 13540,
+    "git": "5c65e6b17a5c887b20adc0c8400879ecb3ba86f0",
+    "sha256": "7ca96f3fe1851ce7478a3269559942fd2c978e8b5a9ed332526eb1267b17c74d",
+    "exact": true,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472199739"
+  },
+  "publication_notice": {
+    "id": 7472401987,
+    "created_at": "2026-12-07T05:07:02Z",
+    "bytes": 21653,
+    "git": "8e23d7a0c678918e442177446688a32efd029983",
+    "sha256": "864870921adeee4db3c6a9a22a8e238657f2adf15c08aa90acb70e3b9c2f0d1b",
+    "exact": true,
+    "url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472401987"
+  },
+  "original_reports": [
+    {
+      "label": "root 首次完整 PRE",
+      "key": "c07CommonCopyRootPRE",
+      "bytes": 4173,
+      "git": "0807073bf7fd652e7ab7232cac0ac58c5eb71563",
+      "sha256": "83e74fced79793c53fd3f5d6a961690fb5414b85cc02498f4f4bbebf6d1c6968",
+      "content": "{\n  \"kind\": \"ROOT_COMMON_COPY_PHASE_ONE_FULL_PRE\",\n  \"candidate\": \"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\n  \"sole_parent\": \"2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2\",\n  \"root\": \"78280a743d7c1057b72698464f5e37720a7719fa\",\n  \"ce\": \"d6ff5661511b27ad501c2ad59b1ed12fb11d2901\",\n  \"owner\": \"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\n  \"full_payload_GET\": 8,\n  \"payload_bytes\": 81172,\n  \"full_parent_GET\": 2,\n  \"parent_bytes\": 58553,\n  \"scope\": {\n    \"added\": 6,\n    \"modified\": 2,\n    \"removed\": 0\n  },\n  \"old_leaves\": 549,\n  \"new_leaves\": 555,\n  \"preserved_old_leaves\": 547,\n  \"unchanged_siblings\": [\n    12,\n    29\n  ],\n  \"all_payload_and_parent_prefix_bytes_verified\": true,\n  \"all_tree_hashes_recomputed\": true,\n  \"frozen_interface_unchanged\": true,\n  \"proof_body_written\": false,\n  \"new_canonical_lean\": 0,\n  \"new_public_names\": 0,\n  \"new_native\": 0,\n  \"observed_main\": \"f9ada1c55d5b6243dc766095c5af60c767a37535\",\n  \"independent_PRE\": \"PENDING_AT_REPORT_CREATION\",\n  \"files\": [\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/interface.lean.txt\",\n      \"bytes\": 1108,\n      \"git\": \"8207ba0ba8f004690f98039d736da00c889df76d\",\n      \"sha256\": \"22c7ee0e8c7129c2ce2f8bd02bd6af5040b166f40c868c5f9dc75f3623bcfac4\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/plan.md\",\n      \"bytes\": 6568,\n      \"git\": \"81890c2f99c1c78c9f136ca3dcfbc3d5f11d69b8\",\n      \"sha256\": \"9c9e5e38c9fd91d940ce39ef9d65b29d88bec63167de51e699042cc82a8dd25b\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/independent-head-review.md\",\n      \"bytes\": 2367,\n      \"git\": \"77999e71c0e67967148eb686eb69f7327812f31d\",\n      \"sha256\": \"9e78c13232b0a3028cddd79295c38ecc5f09e8b3328eff3ea0c08d07eb422164\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/source-reads.json\",\n      \"bytes\": 4120,\n      \"git\": \"4848a15ed7084b6db2cf7011360359940fb25448\",\n      \"sha256\": \"d1aae6e4ea4bc898d69696b9376eb993cbc59e634dbd05b23a1da65a5173a251\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/README.md\",\n      \"bytes\": 1527,\n      \"git\": \"76a8359495a5a3317749fa7d428662f1688a4591\",\n      \"sha256\": \"75ae0dfb0c216d3033a18d02743f29a2bfe83270c5658ed618b0828814525e31\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md\",\n      \"bytes\": 48462,\n      \"git\": \"afd25ccaa85ba86e53cf94a608e7c43d6bad9726\",\n      \"sha256\": \"0faee231121c646f3ea68c9d41bd38ad5dbffffaaf20fe147bd7b6a23d735579\",\n      \"kind\": \"modified\",\n      \"original\": {\n        \"bytes\": 45326,\n        \"git\": \"22568b5eb28b55ed71d1603f60b20bb40549466f\",\n        \"sha256\": \"627e3a2077366a2bded7cad1575dc0e40fab460e9e23bf8538fa2b5c8b3598ad\"\n      },\n      \"append\": {\n        \"bytes\": 3136,\n        \"git\": \"cb0d4ee180c42057d9b03751cf4c7b8bb231d838\",\n        \"sha256\": \"4ddecc8da1706b924cea9d958351766c14eec3cf9947e6e29ad3fa7bcbc95d1c\"\n      }\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/README.md\",\n      \"bytes\": 13791,\n      \"git\": \"67375256f4c1642d95cfc40728904c9b4d14756a\",\n      \"sha256\": \"a9f0f0bf7a24197853c9fc02c4794785cb7dbf3fc73f6d1f2f6207049caf9d46\",\n      \"kind\": \"modified\",\n      \"original\": {\n        \"bytes\": 13227,\n        \"git\": \"e52fa813b689af67d3dcfa1bc7eefb55c06d7f5e\",\n        \"sha256\": \"3a25c088606acf98224df971a8eec2360ef165299a59616c0b6b7bd025057da4\"\n      },\n      \"append\": {\n        \"bytes\": 564,\n        \"git\": \"13f80daa96b92d6a957c64fa952c72d5a3074bd7\",\n        \"sha256\": \"9a1565b118ea18f7a3946c1f3ba405750ef0e3f1a1b8d83fcd1220f37158e212\"\n      }\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/manifest.json\",\n      \"bytes\": 3229,\n      \"git\": \"ff70ed637b9507ca8892fe6bf89747895eff5f24\",\n      \"sha256\": \"41246647650afaeb48ca6659705f90a78d3d97c89754813384832879eab94e9a\",\n      \"kind\": \"added\"\n    }\n  ],\n  \"H7\": \"OPEN\",\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "label": "独审首次完整 PRE",
+      "key": "c07CommonCopyIndependentPRE",
+      "bytes": 1283,
+      "git": "c772c2822c394c34e4c1411041d31a09f8e4b724",
+      "sha256": "7b6b309ed8c931f07b34fc5d2529c617c07899b6d0097883d005fc5d0c7247f3",
+      "content": "{\"stage\":\"Independent FULL PRE, common-copy H4 phase-one source packet\",\"candidate\":\"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\"sole_parent\":\"2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2\",\"trees\":[\"78280a743d7c1057b72698464f5e37720a7719fa\",\"d6ff5661511b27ad501c2ad59b1ed12fb11d2901\",\"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\"],\"full_candidate_files\":8,\"candidate_bytes\":81172,\"full_parent_files\":2,\"appends\":[[45326,3136,48462],[13227,564,13791]],\"manifest\":{\"bytes\":3229,\"git\":\"ff70ed637b9507ca8892fe6bf89747895eff5f24\",\"sha256\":\"41246647650afaeb48ca6659705f90a78d3d97c89754813384832879eab94e9a\"},\"source_table\":\"9 fresh fixed source GETs, 116269 bytes; byte counts, Git and SHA-256 agree for each.\",\"claim\":{\"bytes\":13540,\"git\":\"5c65e6b17a5c887b20adc0c8400879ecb3ba86f0\",\"sha256\":\"7ca96f3fe1851ce7478a3269559942fd2c978e8b5a9ed332526eb1267b17c74d\"},\"scope\":[[1,0],[549,555,547],[12,29]],\"checked\":\"Manifest plus seven rows; six added data paths and two appended Markdown documents. Exact original 1108-byte anonymous head and 2367-byte review. Finite matrix identity uses one partition per protected group, live rows only, private Dbar and the half-symmetric product. Differentiated costs and full actual geometry remain upstream. No body, new public name, native gate or acceptance.\"}\n"
+    },
+    {
+      "label": "root f228 换父 PRE",
+      "key": "c07CommonCopyRebaseRootPRE",
+      "bytes": 837,
+      "git": "922d9bfb5ba28b4246163d39b0886ca9e8146f03",
+      "sha256": "892971cbfa2edbf33e1a6ac0fa975b632e4fa4af1cf635d5b16cfdfe2cd8b2dd",
+      "content": "{\n  \"kind\": \"ROOT_PARENT_TREE_ONLY_REBASE_PRE\",\n  \"candidate\": \"f22838696b68816fe4cd460806bbad4060883040\",\n  \"sole_parent\": \"f9ada1c55d5b6243dc766095c5af60c767a37535\",\n  \"root\": \"9ac121ed16f996ef8fc36574ab15281600eb4e02\",\n  \"ce\": \"e6c7bbdf641c511359945615e49171d0d6eb0e2a\",\n  \"owner\": \"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\n  \"body_source_GETs\": 0,\n  \"previous_full_PRE\": \"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\n  \"identical_payload_bytes\": 81172,\n  \"payload_files\": 8,\n  \"preserved_TB09\": \"b126cd404e56705d8bcde7a575aac054e5d464e3\",\n  \"scope\": [\n    6,\n    2,\n    0\n  ],\n  \"unchanged_siblings\": [\n    12,\n    29\n  ],\n  \"observed_main\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"independent_rebase_PRE\": \"PENDING_AT_REPORT_CREATION\",\n  \"new_native\": 0,\n  \"proof_body_written\": false,\n  \"H7\": \"OPEN\",\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "label": "独审 f228 换父 PRE",
+      "key": "c07CommonCopyRebaseIndependentPRE",
+      "bytes": 538,
+      "git": "28d416936d034f53a9452c60d02331c7c44649af",
+      "sha256": "06f90337745ebc5a1fb35b03cc7c6a4447c7952d3e33fd082825a02aeb2d521e",
+      "content": "{\"stage\":\"independent rebase PRE\",\"candidate\":\"f22838696b68816fe4cd460806bbad4060883040\",\"sole_parent\":\"f9ada1c55d5b6243dc766095c5af60c767a37535\",\"root\":\"9ac121ed16f996ef8fc36574ab15281600eb4e02\",\"CE\":\"e6c7bbdf641c511359945615e49171d0d6eb0e2a\",\"retained_TB09\":\"b126cd404e56705d8bcde7a575aac054e5d464e3\",\"identical_own\":\"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\"scope\":[1,0,6,2,12,29],\"full_source_GETs\":0,\"prior_full_PRE\":\"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\"prior_full_bytes\":81172,\"published_POST\":\"pending actual ref update\"}\n"
+    },
+    {
+      "label": "root 12997 换父 PRE",
+      "key": "c07CommonCopyRebase3RootPRE",
+      "bytes": 902,
+      "git": "0b9ec9521bcd82ca5bd1f2f2502118c888bc77f5",
+      "sha256": "9b75fa044d91b238d8957c3dbec89d82ea75f1bcd233526651115bb543634fa9",
+      "content": "{\n  \"kind\": \"ROOT_PARENT_TREE_ONLY_REBASE3_PRE\",\n  \"candidate\": \"12997df0f21195619cb040eaf28b0f5cbaca245e\",\n  \"sole_parent\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"root\": \"e47f7877f3f55a60facdfba6b292c7469b7b6c0a\",\n  \"ce\": \"1a6d96b6c7133a00fe513744fe732a8d6bb5e0c6\",\n  \"owner\": \"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\n  \"body_source_GETs\": 0,\n  \"previous_full_PRE\": \"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\n  \"identical_payload_bytes\": 81172,\n  \"payload_files\": 8,\n  \"preserved_TB01\": \"b7a8d217b377513a6ba010b0da0beb5311d3c54f\",\n  \"preserved_TB09\": \"b126cd404e56705d8bcde7a575aac054e5d464e3\",\n  \"scope\": [\n    6,\n    2,\n    0\n  ],\n  \"unchanged_siblings\": [\n    12,\n    29\n  ],\n  \"observed_main\": \"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\n  \"independent_rebase_PRE\": \"PENDING_AT_REPORT_CREATION\",\n  \"new_native\": 0,\n  \"proof_body_written\": false,\n  \"H7\": \"OPEN\",\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "label": "独审 12997 换父 PRE",
+      "key": "c07CommonCopyRebase3IndependentPRE",
+      "bytes": 556,
+      "git": "f5f239344a8fd4af719f5e02745f810296cdcd4a",
+      "sha256": "15037c6579a850f7f8ec0f7b53296ba1492043e9e007c3079051389b94390563",
+      "content": "{\"stage\":\"second independent rebase PRE\",\"candidate\":\"12997df0f21195619cb040eaf28b0f5cbaca245e\",\"parent\":\"a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1\",\"root\":\"e47f7877f3f55a60facdfba6b292c7469b7b6c0a\",\"CE\":\"1a6d96b6c7133a00fe513744fe732a8d6bb5e0c6\",\"retained_TB01\":\"b7a8d217b377513a6ba010b0da0beb5311d3c54f\",\"retained_TB09\":\"b126cd404e56705d8bcde7a575aac054e5d464e3\",\"identical_own\":\"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\"scope\":[1,0,6,2,12,29],\"new_full_file_GETs\":0,\"prior_full_PRE\":\"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\"prior_full_bytes\":81172}\n"
+    },
+    {
+      "label": "root 最终父的前瞻树 PRE",
+      "key": "c07CommonCopyProspectiveRootPRE",
+      "bytes": 808,
+      "git": "7f95dec1e922068f0821143f14fba8754820f8a0",
+      "sha256": "c2b877b5006d9d8e337b03fcbf440bebc737f0b2dc00f5e2dcca8e5d778c2a29",
+      "content": "{\n  \"kind\": \"ROOT_PROSPECTIVE_PARENT_TREE_PRE\",\n  \"parent\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"parent_root\": \"d683499becf84284e19b3c394b5118e5e5324a4f\",\n  \"parent_ce\": \"442a0b6ac60166f24a01f72ade64f2ac43523f7a\",\n  \"expected_root\": \"f33ef5197a7d0a430c98f350f5a3e8ab84620da6\",\n  \"expected_ce\": \"a5ce67c2b91b1d107253f6ea2b65fc7380f118e5\",\n  \"owner\": \"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\n  \"old_owner\": \"f6e2f0dc6d31a6120e34d48ed8fe3131954fb55e\",\n  \"new_commit_not_created_yet\": true,\n  \"new_body_GETs\": 0,\n  \"prior_full_PRE\": \"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\n  \"payload_files\": 8,\n  \"payload_bytes\": 81172,\n  \"scope\": [\n    6,\n    2,\n    0\n  ],\n  \"preserved_siblings\": [\n    12,\n    29\n  ],\n  \"parent_main_observed\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"new_native\": 0\n}\n"
+    },
+    {
+      "label": "独审最终父的前瞻树 PRE",
+      "key": "c07CommonCopyProspectiveIndependentPRE",
+      "bytes": 793,
+      "git": "89602017491b17d62fe8e9ee828407b54a226b5e",
+      "sha256": "757081b492bf0c19eda90cb41e7ed155fb7fe816380385bb4e69b7eda7b5f68b",
+      "content": "{\"kind\":\"prospective parent/tree PRE; no new candidate commit observed\",\"actual_main_parent\":\"8b71041425718dd95b0fa25608e907258570cabb\",\"actual_root\":\"d683499becf84284e19b3c394b5118e5e5324a4f\",\"actual_CE\":\"442a0b6ac60166f24a01f72ade64f2ac43523f7a\",\"old_own\":\"f6e2f0dc6d31a6120e34d48ed8fe3131954fb55e\",\"substitute_same_full_PRE_own\":\"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\"computed_CE\":\"a5ce67c2b91b1d107253f6ea2b65fc7380f118e5\",\"computed_root\":\"f33ef5197a7d0a430c98f350f5a3e8ab84620da6\",\"checks\":\"Raw Git tree recomputation first matches both fetched parent tree IDs. Exactly one entry replaced at each level; 12 root and 29 CE siblings preserved. No new body GET, commit GET of a future candidate, CAS or POST is represented.\",\"prior_FULL_PRE\":\"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\"}\n"
+    },
+    {
+      "label": "root 真实完整 POST",
+      "key": "c07CommonCopyRootPOST",
+      "bytes": 4909,
+      "git": "d6439bbe12adfcc1d043c76f1041711947674563",
+      "sha256": "58e0e58d2c1d08d011936703262a9440a1ffa761896759801224ab70926d286d",
+      "content": "{\n  \"kind\": \"ROOT_REAL_FULL_POST_COMMON_COPY_PHASE_ONE\",\n  \"published_commit\": \"2f44fc9bef3c7d8a4bec8841baf65f022ee585ef\",\n  \"sole_parent\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n  \"root\": \"f33ef5197a7d0a430c98f350f5a3e8ab84620da6\",\n  \"ce\": \"a5ce67c2b91b1d107253f6ea2b65fc7380f118e5\",\n  \"owner\": \"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\n  \"CAS\": {\n    \"success\": true,\n    \"expected_sha\": \"8b71041425718dd95b0fa25608e907258570cabb\",\n    \"force\": false,\n    \"immediate_main_exact\": true\n  },\n  \"create_tree_calls\": 4,\n  \"create_commit_calls\": 4,\n  \"actual_CAS_calls\": 1,\n  \"unpublished_prior_candidates\": [\n    \"a32a01a0b9f228feb41aefc1a86c915a3a7a9627\",\n    \"f22838696b68816fe4cd460806bbad4060883040\",\n    \"12997df0f21195619cb040eaf28b0f5cbaca245e\"\n  ],\n  \"full_payload_GET\": 8,\n  \"payload_bytes\": 81172,\n  \"full_parent_GET\": 2,\n  \"parent_bytes\": 58553,\n  \"scope\": {\n    \"added\": 6,\n    \"modified\": 2,\n    \"removed\": 0\n  },\n  \"old_leaves\": 549,\n  \"new_leaves\": 555,\n  \"preserved_old_leaves\": 547,\n  \"unchanged_siblings\": [\n    12,\n    29\n  ],\n  \"all_payload_and_parent_prefix_bytes_verified\": true,\n  \"all_tree_hashes_recomputed\": true,\n  \"prospective_PRE_boundary\": \"Both reviewers recomputed the latest parent root/CE and expected replacement trees before the final commit existed. Root GET of the created commit verified sole parent and exact tree before CAS. No future candidate GET by the independent reviewer was claimed.\",\n  \"frozen_interface_unchanged\": true,\n  \"proof_body_written\": false,\n  \"new_canonical_lean\": 0,\n  \"new_public_names\": 0,\n  \"new_native\": 0,\n  \"observed_main_during_POST\": \"2f44fc9bef3c7d8a4bec8841baf65f022ee585ef\",\n  \"independent_POST\": \"PENDING_AT_REPORT_CREATION\",\n  \"files\": [\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/interface.lean.txt\",\n      \"bytes\": 1108,\n      \"git\": \"8207ba0ba8f004690f98039d736da00c889df76d\",\n      \"sha256\": \"22c7ee0e8c7129c2ce2f8bd02bd6af5040b166f40c868c5f9dc75f3623bcfac4\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/plan.md\",\n      \"bytes\": 6568,\n      \"git\": \"81890c2f99c1c78c9f136ca3dcfbc3d5f11d69b8\",\n      \"sha256\": \"9c9e5e38c9fd91d940ce39ef9d65b29d88bec63167de51e699042cc82a8dd25b\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/independent-head-review.md\",\n      \"bytes\": 2367,\n      \"git\": \"77999e71c0e67967148eb686eb69f7327812f31d\",\n      \"sha256\": \"9e78c13232b0a3028cddd79295c38ecc5f09e8b3328eff3ea0c08d07eb422164\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/source-reads.json\",\n      \"bytes\": 4120,\n      \"git\": \"4848a15ed7084b6db2cf7011360359940fb25448\",\n      \"sha256\": \"d1aae6e4ea4bc898d69696b9376eb993cbc59e634dbd05b23a1da65a5173a251\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/README.md\",\n      \"bytes\": 1527,\n      \"git\": \"76a8359495a5a3317749fa7d428662f1688a4591\",\n      \"sha256\": \"75ae0dfb0c216d3033a18d02743f29a2bfe83270c5658ed618b0828814525e31\",\n      \"kind\": \"added\"\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md\",\n      \"bytes\": 48462,\n      \"git\": \"afd25ccaa85ba86e53cf94a608e7c43d6bad9726\",\n      \"sha256\": \"0faee231121c646f3ea68c9d41bd38ad5dbffffaaf20fe147bd7b6a23d735579\",\n      \"kind\": \"modified\",\n      \"original\": {\n        \"bytes\": 45326,\n        \"git\": \"22568b5eb28b55ed71d1603f60b20bb40549466f\",\n        \"sha256\": \"627e3a2077366a2bded7cad1575dc0e40fab460e9e23bf8538fa2b5c8b3598ad\"\n      },\n      \"append\": {\n        \"bytes\": 3136,\n        \"git\": \"cb0d4ee180c42057d9b03751cf4c7b8bb231d838\",\n        \"sha256\": \"4ddecc8da1706b924cea9d958351766c14eec3cf9947e6e29ad3fa7bcbc95d1c\"\n      }\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/README.md\",\n      \"bytes\": 13791,\n      \"git\": \"67375256f4c1642d95cfc40728904c9b4d14756a\",\n      \"sha256\": \"a9f0f0bf7a24197853c9fc02c4794785cb7dbf3fc73f6d1f2f6207049caf9d46\",\n      \"kind\": \"modified\",\n      \"original\": {\n        \"bytes\": 13227,\n        \"git\": \"e52fa813b689af67d3dcfa1bc7eefb55c06d7f5e\",\n        \"sha256\": \"3a25c088606acf98224df971a8eec2360ef165299a59616c0b6b7bd025057da4\"\n      },\n      \"append\": {\n        \"bytes\": 564,\n        \"git\": \"13f80daa96b92d6a957c64fa952c72d5a3074bd7\",\n        \"sha256\": \"9a1565b118ea18f7a3946c1f3ba405750ef0e3f1a1b8d83fcd1220f37158e212\"\n      }\n    },\n    {\n      \"path\": \"CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-phase1-01/manifest.json\",\n      \"bytes\": 3229,\n      \"git\": \"ff70ed637b9507ca8892fe6bf89747895eff5f24\",\n      \"sha256\": \"41246647650afaeb48ca6659705f90a78d3d97c89754813384832879eab94e9a\",\n      \"kind\": \"added\"\n    }\n  ],\n  \"H7\": \"OPEN\",\n  \"Theorem1\": \"OPEN\"\n}\n"
+    },
+    {
+      "label": "独审真实完整 POST",
+      "key": "c07CommonCopyIndependentPOST",
+      "bytes": 1117,
+      "git": "0bb76d999e2478ec2161be9796dbd34e6cfb03c5",
+      "sha256": "52538ff5d2c1b9b785a12a6982ffd63898fbc6851be505f04ee7a9810a405aca",
+      "content": "{\"stage\":\"Independent actual fixed-main FULL POST after CAS\",\"commit\":\"2f44fc9bef3c7d8a4bec8841baf65f022ee585ef\",\"parent\":\"8b71041425718dd95b0fa25608e907258570cabb\",\"root\":\"f33ef5197a7d0a430c98f350f5a3e8ab84620da6\",\"CE\":\"a5ce67c2b91b1d107253f6ea2b65fc7380f118e5\",\"own\":\"24f4a02e9b3a409dfa73ca50088a0cf241935d0e\",\"fresh_full_GETs\":{\"published\":8,\"parent\":2},\"complete_bytes\":81172,\"manifest\":{\"bytes\":3229,\"git\":\"ff70ed637b9507ca8892fe6bf89747895eff5f24\",\"sha256\":\"41246647650afaeb48ca6659705f90a78d3d97c89754813384832879eab94e9a\"},\"preserved_parent_prefix_and_append\":[[45326,3136],[13227,564]],\"scope\":[[1,0],[549,555,547],[12,29]],\"verified\":\"All eight actual published bodies match the first full PRE byte-for-byte; all manifest hash rows, the 1108-byte unproved interface, and the 2367-byte original independent review checked again. Actual parent and published trees match the prospective PRE. Six added data paths; two Markdown appends. Earlier a32a, f228 and 1299 were candidate references. The same common partition and private Dbar are explicit. No new native gate, public declaration or proof acceptance.\"}\n"
+    }
+  ]
+}

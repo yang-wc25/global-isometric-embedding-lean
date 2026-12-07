@@ -1,0 +1,86 @@
+import CriticalEmbedding.Incidence.AlgebraLemmas
+import CriticalEmbedding.Incidence.GoodCopyPartition
+
+noncomputable section
+open scoped BigOperators Manifold
+open CriticalEmbedding.Incidence
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M]
+
+example {Copy Slot : Type*} [Fintype Copy] {K : Set M}
+    (π : SmoothPartitionOfUnity Copy I M K)
+    (a : M → ℝ) (ha : Function.support a ⊆ K) (x : M)
+    (ε : ℝ) (B D : Copy → Slot → ℝ) (v β : Slot → ℝ)
+    (meas : Copy → Fin 5 → Slot → ℝ)
+    (hm : ∀ c, π c x * a x ≠ 0 → ∀ t : Fin 5,
+      meas c t = Funded.quintupleFirst (B c) (D c) v β ε (t.val : ℝ)) :
+    let weight : Fin 5 → ℝ := ![1/24, -4/24, 6/24, -4/24, 1/24]
+    let Dbar := fun z : Slot => ∑ c, π c x * D c z
+    (∑ c, (π c x * a x) •
+      (∑ t : Fin 5, weight t • Funded.covectorSquare (meas c t))) =
+      a x • (ε^2 • Funded.covectorSquare v +
+        Funded.symProduct β (fun z => 2*Dbar z + 20*ε*v z + 65*β z))
+  := by
+  classical
+  intro weight Dbar
+  have normalized : (∑ c, π c x * a x) = a x := by
+    simpa only [smul_eq_mul] using partition_decomposes_supported_coefficient π a ha x
+  have weighted (f : ℝ → ℝ) :
+      (∑ t : Fin 5, weight t * f (t.val : ℝ)) = Funded.fourthDifference f := by
+    rw [Fin.sum_univ_five]
+    norm_num [weight, Funded.fourthDifference]
+    ring
+  have copy_payment (c : Copy) :
+      (π c x * a x) • (∑ t : Fin 5, weight t • Funded.covectorSquare (meas c t)) =
+      (π c x * a x) • (ε^2 • Funded.covectorSquare v +
+        Funded.symProduct β (fun z => 2*D c z + 20*ε*v z + 65*β z)) := by
+    by_cases inactive : π c x * a x = 0
+    · simp only [inactive, zero_smul]
+    · apply congrArg (fun A : Matrix Slot Slot ℝ => (π c x * a x) • A)
+      apply Matrix.ext
+      intro i j
+      rw [Matrix.sum_apply]
+      change (∑ t : Fin 5, weight t * (meas c t i * meas c t j)) = _
+      simp_rw [hm c inactive]
+      exact (weighted (fun r => Funded.quintupleFirst (B c) (D c) v β ε r i *
+        Funded.quintupleFirst (B c) (D c) v β ε r j)).trans
+        (congrArg (fun A : Matrix Slot Slot ℝ => A i j)
+          (Funded.quintuple_payment Slot (B c) (D c) v β ε))
+  have private_sum (z : Slot) :
+      (∑ c, (π c x * a x) * D c z) = a x * Dbar z := by
+    change _ = a x * ∑ c, π c x * D c z
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun c _ => by ring)
+  calc
+    _ = ∑ c, (π c x * a x) • (ε^2 • Funded.covectorSquare v +
+          Funded.symProduct β (fun z => 2*D c z + 20*ε*v z + 65*β z)) :=
+      Finset.sum_congr rfl (fun c _ => copy_payment c)
+    _ = _ := by
+      apply Matrix.ext
+      intro i j
+      rw [Matrix.sum_apply]
+      change (∑ c, (π c x * a x) * (ε^2 * (v i * v j) +
+        (β i * (2*D c j + 20*ε*v j + 65*β j) +
+         (2*D c i + 20*ε*v i + 65*β i) * β j) / 2)) =
+        a x * (ε^2 * (v i * v j) +
+        (β i * (2*Dbar j + 20*ε*v j + 65*β j) +
+         (2*Dbar i + 20*ε*v i + 65*β i) * β j) / 2)
+      let base := ε^2 * (v i * v j) +
+        (β i * (20*ε*v j + 65*β j) + (20*ε*v i + 65*β i) * β j) / 2
+      calc
+        _ = ∑ c, ((π c x * a x) * base +
+              β j * ((π c x * a x) * D c i) + β i * ((π c x * a x) * D c j)) := by
+          apply Finset.sum_congr rfl
+          intro c _
+          dsimp only [base]
+          ring
+        _ = (∑ c, π c x * a x) * base +
+              β j * (∑ c, (π c x * a x) * D c i) +
+              β i * (∑ c, (π c x * a x) * D c j) := by
+          simp only [Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum]
+        _ = _ := by
+          rw [normalized, private_sum i, private_sum j]
+          dsimp only [base]
+          ring

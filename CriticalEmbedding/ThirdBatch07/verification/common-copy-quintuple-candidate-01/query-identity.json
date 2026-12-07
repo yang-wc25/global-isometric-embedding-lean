@@ -1,0 +1,42 @@
+{
+  "source": {
+    "bytes": 3860,
+    "git": "a9d4854bdceda151ac2f8953f705b8d8041cd55e",
+    "sha256": "fc824953ee27321179eee2a23f0d544c9ebd39b2187a1c5640ac945f2b041fed"
+  },
+  "query": {
+    "bytes": 4184,
+    "git": "930f17393dfa6a39807222acc7685ba459deb5c7",
+    "sha256": "ecdd043116293efe906ba04f775bc31092ac2d7e6937865b3828f298c1d59fea"
+  },
+  "prepend": {
+    "content": "import CriticalEmbedding.ThirdBatch07.CommonCopyQuintupleChecks\n",
+    "bytes": 64,
+    "git": "abb39d4b3918e648294e813a8bb0d25de798d123",
+    "sha256": "31c38851e51c9f59df8517f49d9edbe5bf4ca787eabd029e9c90302eac3a3469"
+  },
+  "replacement": {
+    "old": "example",
+    "value": "private theorem audit_common_copy_quintuple_witness",
+    "character_offset": 354,
+    "utf8_byte_offset": 358
+  },
+  "suffix": {
+    "content": "\nset_option pp.all true in\nset_option pp.maxSteps 1000000 in\n#check @audit_common_copy_quintuple_witness\n\nset_option pp.all false in\nset_option pp.universes false in\n#print axioms audit_common_copy_quintuple_witness\n",
+    "bytes": 216,
+    "git": "4bacb5e041444e114826dffce2fd9b5f8ff4eaf1",
+    "sha256": "2eb3a5a685398557bf1d804902c741ab192498c476cc303bbafe70b3da7505ff"
+  },
+  "inverse_exact": true,
+  "inverse_identity": {
+    "bytes": 3860,
+    "git": "a9d4854bdceda151ac2f8953f705b8d8041cd55e",
+    "sha256": "fc824953ee27321179eee2a23f0d544c9ebd39b2187a1c5640ac945f2b041fed"
+  },
+  "expected_module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.CommonCopyQuintuple",
+  "expected_private_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.CommonCopyQuintuple.0.audit_common_copy_quintuple_witness",
+  "observed_private_name": null,
+  "observed_type": null,
+  "observed_axioms": null,
+  "new_native": 0
+}

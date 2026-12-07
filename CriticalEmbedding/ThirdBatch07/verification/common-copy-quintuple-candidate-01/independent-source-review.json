@@ -1,0 +1,18 @@
+{
+  "stage": "independent static source review after actual phase-one POST",
+  "frozen": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+  "materials": {
+    "head": "1108 B/8207ba0ba8f004690f98039d736da00c889df76d",
+    "suffix": "2752 B/4db4a5c0992b8d4316592ba2efa5f69f8c187e5e",
+    "candidate": "3860 B/a9d4854bdceda151ac2f8953f705b8d8041cd55e",
+    "witness": "4184 B/930f17393dfa6a39807222acc7685ba459deb5c7"
+  },
+  "source_scope": "Full candidate and witness reconstructed from the proof agent's transmitted bytes. Exact frozen prefix, same-body private naming edit, added import and two query blocks checked in both directions.",
+  "checks": [
+    "Lean eb6cafb Meta/Tactic/Intro.lean:32-46 (108eec7e) retains both leading lets as defined local declarations. Thus weight and Dbar retain their actual values.",
+    "GoodCopyPartition:29 normalizes the supported scalar without smoothness or a global sum=1. Inactive copy payment uses zero_smul before any hm call. Nonzero rows use the declared hm for this c and the same true v and beta in all five slots.",
+    "Mathlib Algebra/BigOperators/Fin.lean:128-130 (cb9f75c5) generates Fin.sum_univ_five with to_additive. From GoodCopyPartition, the full eight-edge public-import chain through PartitionOfUnity, BumpFunction, BumpFunction.FiniteDimension, Haar.NormedSpace, Haar.InnerProductSpace, InnerProductSpace.Orientation, LinearAlgebra.Orientation and Ray was checked at 56a00585. VecNotation (bda36820) supplies numeric vector reduction. After expanding weight and fourthDifference the residual identity is a polynomial in f(0),...,f(4); ring uses no analytic property of f.",
+    "Matrix.sum_apply (Mathlib/Data/Matrix/Basic.lean:69, ed4319a4) and Matrix.ext expose two arbitrary slots, for univ with no Fintype Slot. The coordinate fourthDifference matches the exact one-copy quintuple_payment :24 (de8cc700) evaluated at i,j. The later Finset.mul_sum identity extracts a(x)*Dbar separately in each slot; the cross coefficients are beta(j)*Dbar(i) and beta(i)*Dbar(j) for the stated half-symmetric product. Empty Copy/Slot, a=0 and epsilon=0 remain covered."
+  ],
+  "status": "No new public declaration or assumption. The expected private name, full printer output, linter execution, norm_num/ring tactic execution, actual loaded module and axioms are unobserved. Strict original source and actual reimported private-witness verification remain pending."
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "common-copy quintuple candidate source checkpoint",
+  "phase_one_commit": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+  "base_commit": "d9e0b483d92218f12fa2564b7f42c58727379e20",
+  "owner_prefix": "CriticalEmbedding/ThirdBatch07",
+  "status": "UNCOMPILED SOURCE CANDIDATE AND SAME-BODY QUERY",
+  "new_canonical_lean": 0,
+  "new_public_names": 0,
+  "new_native": 0,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/CommonCopyQuintupleChecks.lean.source.txt",
+      "bytes": 3860,
+      "git": "a9d4854bdceda151ac2f8953f705b8d8041cd55e",
+      "sha256": "fc824953ee27321179eee2a23f0d544c9ebd39b2187a1c5640ac945f2b041fed",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/CommonCopyQuintupleWitness.lean.source.txt",
+      "bytes": 4184,
+      "git": "930f17393dfa6a39807222acc7685ba459deb5c7",
+      "sha256": "ecdd043116293efe906ba04f775bc31092ac2d7e6937865b3828f298c1d59fea",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/query-identity.json",
+      "bytes": 1738,
+      "git": "61d150c69523246e439998de1db27eff57956cca",
+      "sha256": "8526c8f242237ecf0a40a36d837b6cb7a006fbdf112d56c4e76688e1d4b59162",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/independent-source-review.json",
+      "bytes": 2414,
+      "git": "2dbab10f4a849c27f73d97b14e9d26b53552d892",
+      "sha256": "d8142c2e7277d8c2b9bc1f129f04bd3c0a70a286b1ba9420f205291ba6d5bd5a",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/root-source-review.json",
+      "bytes": 4034,
+      "git": "bfc3be07618482934b73003f4d6457040c079adc",
+      "sha256": "264522eb7f205068c07415264ab3a3a10e5b6c2ad0faae461fcb4a189f428bd5",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/phase-one-publication-receipts.json",
+      "bytes": 21210,
+      "git": "13f496a4b73eb93522ffce2344b92f9a36e9ba90",
+      "sha256": "04e57301828dd826057ef7f8f7085590dda1f372a24682efee757850a4659d9e",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/common-copy-quintuple-candidate-01/README.md",
+      "bytes": 2032,
+      "git": "0ec1507f151405d62d660ec8697c11159032682f",
+      "sha256": "c695029653c2ead24909f4b1fe5469f9ae6ad7ae2cbb1b5f75c98e0f99d5c435",
+      "kind": "added"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 14416,
+      "git": "992dd010116ff5c462f024ad1ec83e7c3ecb80bd",
+      "sha256": "e9a7fb431b3a5b479f6a873d2bc7e2b37e082d442e464c29b1dc51337c1842cc",
+      "kind": "modified",
+      "original": {
+        "bytes": 13791,
+        "git": "67375256f4c1642d95cfc40728904c9b4d14756a",
+        "sha256": "a9f0f0bf7a24197853c9fc02c4794785cb7dbf3fc73f6d1f2f6207049caf9d46"
+      },
+      "append": {
+        "bytes": 625,
+        "git": "2273b9880e3370f6cf4b1b58ca78170431505ccd",
+        "sha256": "2bfe3eb1a0b5e7c6515427f759883d4eece55c5902bb20f2577e9026805102ac"
+      }
+    }
+  ]
+}

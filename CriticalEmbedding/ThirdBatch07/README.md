@@ -87,3 +87,7 @@ The existing [pulse blueprint](PULSE_RECEIVER_BUDGET_BLUEPRINT.md) now records t
 ## Common-copy H4 anonymous application
 
 [The phase-one head and dependency plan](verification/common-copy-quintuple-phase1-01/README.md) use one partition across the actual five rows of each protected group and retain the distinct private covectors of its copies. They directly reuse the original incidence algebra and partition exports. This source-only refinement of R11/H7 has no body or new public name; the actual layout and complete geometric installation remain with their original owners. Native verification and the exact global theorem remain pending.
+
+## Common-copy quintuple candidate and witness
+
+[The uncompiled anonymous candidate](verification/common-copy-quintuple-candidate-01/README.md) retains the exact published common-copy head and adds the proof using the original one-copy payment and supported partition identities. Its reversible private witness records the intended full-type and axiom queries without claiming any output. Both source reviews keep inactive copies, private Dbar, arbitrary slots and epsilon=0. Actual compilation, fresh consumption and artifact checks remain pending; no canonical source, public declaration or acceptance count changes here.

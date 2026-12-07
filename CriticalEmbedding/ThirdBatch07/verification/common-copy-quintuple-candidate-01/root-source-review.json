@@ -1,0 +1,76 @@
+{
+  "kind": "ROOT_COMMON_COPY_CANDIDATE_SOURCE_REVIEW",
+  "frozen_main": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+  "phase_one_actual_post_complete": true,
+  "head": {
+    "bytes": 1108,
+    "git": "8207ba0ba8f004690f98039d736da00c889df76d",
+    "sha256": "22c7ee0e8c7129c2ce2f8bd02bd6af5040b166f40c868c5f9dc75f3623bcfac4"
+  },
+  "body": {
+    "bytes": 2752,
+    "git": "4db4a5c0992b8d4316592ba2efa5f69f8c187e5e",
+    "sha256": "117ff71bc633ea87c82998cc08125b6bf136d18e9cf5137c8111fc64206f6d3d"
+  },
+  "candidate": {
+    "bytes": 3860,
+    "git": "a9d4854bdceda151ac2f8953f705b8d8041cd55e",
+    "sha256": "fc824953ee27321179eee2a23f0d544c9ebd39b2187a1c5640ac945f2b041fed"
+  },
+  "query": {
+    "bytes": 4184,
+    "git": "930f17393dfa6a39807222acc7685ba459deb5c7",
+    "sha256": "ecdd043116293efe906ba04f775bc31092ac2d7e6937865b3828f298c1d59fea"
+  },
+  "head_prefix_byte_exact": true,
+  "body_written_only_after_phase_one_POST": true,
+  "forbidden_added_code_tokens": false,
+  "query_inverse_exact": true,
+  "api_source_reads": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Algebra/BigOperators/Fin.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 31632,
+      "git": "cb9f75c5eb919b137e857eb3405aa67628cfd7b3",
+      "sha256": "2d1513845663c2e6882699e51e8c5cba62700c27c6d2ef1f28d3bf35577e3d6a"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Tactic/NormNum/Core.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 16592,
+      "git": "21f39a53dfd6538ff12b0914f964a079df2d3a63",
+      "sha256": "01c849d6b04ae2c51d083da63f381185c530038bdab73cba1c3cb4b2232f5bd8"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/LinearAlgebra/Matrix/Defs.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 25991,
+      "git": "d920d6787613e27a17d943feec4c0455c0def913",
+      "sha256": "ec5e55670f155933985ae11d229266a2997c2bc0bb98d576b7d64fdeed8a493b"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "path": "src/Lean/Meta/Tactic/Intro.lean",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "bytes": 9053,
+      "git": "108eec7e9cb1a4b81baefcff801e6b4d6ccb04f7",
+      "sha256": "bfaa570ed00789ce9fb256154eaed7869420e3086bd6bb34ada207b0b7a84487"
+    }
+  ],
+  "reasoning": [
+    "The two leading lets are introduced as local definitions by fixed Lean Intro.lean. The values of weight and Dbar stay available; no extra quantified hypotheses are created.",
+    "The supported scalar normalization is the original partition_decomposes_supported_coefficient on a, without smoothness or normalization outside K.",
+    "Each inactive copy vanishes before use of hm. For each active copy, the literal five measured covectors are identified with the original quintupleFirst at the same epsilon, v and beta.",
+    "Fin.sum_univ_five is generated from prod_univ_five by to_additive; the five fixed rational coefficients are converted to the original fourthDifference. Its payment is supplied by the existing quintuple_payment and evaluated at the same pair of slots.",
+    "The private-sum calculation retains each D_c. The final ring calculation only distributes finite linear combinations and the fixed one-half symmetric product; it does not reprove the existing degree-six payment identity.",
+    "The same-body query adds one import of the eventual anonymous producer, changes only the seven-character example token to a private theorem name, and adds the two actual type/axiom query commands. Expected private naming remains a prediction until the compiler prints it."
+  ],
+  "actual_native_commands": 0,
+  "actual_type_output": null,
+  "actual_axioms_output": null,
+  "standard_axiom_gate": "Must inspect actual output; source review does not discharge imported declarations or axioms.",
+  "status": "UNCOMPILED CANDIDATE AND QUERY; original source, fresh reader, retained witness and artifact provenance gates pending."
+}
