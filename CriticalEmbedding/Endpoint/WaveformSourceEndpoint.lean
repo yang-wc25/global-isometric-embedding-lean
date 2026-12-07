@@ -61,26 +61,24 @@ def WaveformRecordedEvaluator (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
     ReachableQuarticComponentSupply A c s hs B.block g Fstar ((s : ℝ)*μ) K fee β cap ρ start →
     RecordedWeightResult A c s hs B.block g Fstar K fee β cap ρ μ h hp hsmall
 
-/-- Elect the strengthened source blocks once and continue using recorded
-physical moves on exactly these blocks. No later call elects a second
-family merely to extract the four executed weights. -/
-theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+/-- The series evaluator accepts the already elected source blocks. Its
+price and height reserve do not depend on a later choice of finite
+feedback order or on the corresponding stronger atlas observations. -/
+theorem exists_uniform_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
     ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
       ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
-        ∀ K fee : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+        ∀ (K fee : ℕ → Fin 4 → ℝ≥0) (B : PhysicalTransferBlocks A),
           QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
-            (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
-          (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3)) ∧
+            (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) →
+          (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3)) →
           WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
   obtain ⟨price,hprice,universal⟩ := exists_uniform_local_physical_pair_series.{u,v} g auxiliary A
   refine ⟨price,hprice,?_⟩
   intro a R cb db hcb hdb
   obtain ⟨reserve,hr,chord,value,execute⟩ := universal R hcb hdb
   refine ⟨reserve,hr,chord,value,?_⟩
-  intro K fee
-  obtain ⟨B,shape,observations⟩ := exists_source_quartic_blocks A K fee
-  refine ⟨B,shape,observations,?_⟩
+  intro K fee B shape observations
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
   intro distance ρ hρ within analytic β positive hβ₀ hβ Fstar smooth c s hs μ hμ hμ1 h hp hsmall
     start cap entrance height supply
@@ -118,6 +116,27 @@ theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : Buffe
   exact ⟨run.forgetStepRecords,fun j ↦ (run.edge j).2,by
     rwa [physicalSeries_first_eq_installedQuarticSeries run Fstar s μ] at witness⟩
 
+/-- Elect the strengthened source blocks once and continue using recorded
+physical moves on exactly these blocks. No later call elects a second
+family merely to extract the four executed weights. -/
+theorem exists_waveform_recorded_evaluator (g auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+    (hA : ∀ i z, |A.cutoff i z| ≤ 1) :
+    ∃ price : ℝ, 0 < price ∧ ∀ {a : ℕ} (R : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
+      ∃ reserve : ℝ, 0 < reserve ∧ (‖R‖*price)*reserve < cb ∧ 2*((‖R‖*price)*reserve) < db ∧
+        ∀ K fee : ℕ → Fin 4 → ℝ≥0, ∃ B : PhysicalTransferBlocks A,
+          QuarticBlockPrices B (fun r ↦ quarticBlockComparisonPrice
+            (Convergence.Checks.outputGrade (blockExponent (r+1))) (K r) (fee r)) (fun r ↦ quarticBlockVelocityPrice (K r)) ∧
+          (∀ r, CorrectionSourceObservation A (B.block r) ((B.block (r+1)).grade+3)) ∧
+          WaveformRecordedEvaluator A B g auxiliary R cb db reserve K fee := by
+  obtain ⟨price,hprice,universal⟩ := exists_uniform_waveform_recorded_evaluator g auxiliary A hA
+  refine ⟨price,hprice,?_⟩
+  intro a R cb db hcb hdb
+  obtain ⟨reserve,hr,chord,value,use⟩ := universal R hcb hdb
+  refine ⟨reserve,hr,chord,value,?_⟩
+  intro K fee
+  obtain ⟨B,shape,observed⟩ := exists_source_quartic_blocks A K fee
+  exact ⟨B,shape,observed,use K fee B shape observed⟩
+
 /-- A future tail for the original unrenormalized installation. Slopes
 are the very slopes charged by the waveform theorem, even when unequal
 from stage to stage. -/
@@ -142,7 +161,7 @@ def WaveformFiniteSourceQuote (A : BufferedScalarAtlas ι n M) (B : PhysicalTran
       installedQuarticAmplitude A B analytic ρ hρ = h ∧ EndpointReferenceTable A B c s (F m) analytic ρ hρ ∧
       EndpointCorrectionSourceReader A B c s hs g (F m) μ L α h analytic ρ hρ
 
-private theorem installed_maps_smooth (F P : ℕ → M → V) (m : ℕ) (s : Scale) (slope : ℕ → ℝ)
+theorem installed_maps_smooth (F P : ℕ → M → V) (m : ℕ) (s : Scale) (slope : ℕ → ℝ)
     (initial : ContMDiff IM IV ∞ (F 0)) (smooth : ∀ i < m, ContMDiff IM IV ∞ (P i))
     (step : ∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) : ∀ j ≤ m, ContMDiff IM IV ∞ (F j) := by
   intro j

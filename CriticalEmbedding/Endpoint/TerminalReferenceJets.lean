@@ -476,6 +476,73 @@ chosen history prices and issues a cutoff. Every later actual window is
 checked against this very cutoff. It supplies both the terminal reference
 rows for the weight reader and the stronger weighted rows of its own
 physical displacements. -/
+theorem exists_waveform_installed_weight_entrance_at_order {metricCap L α radius : ℝ}
+    (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) L α radius)
+    (B : PhysicalTransferBlocks A) (J : ℕ) (hgrade : (B.block 1).grade ≤ J) (hJ : 2 ≤ J)
+    (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
+    (capped : ∀ r, initial r ≤ metricCap) (ρ : ℝ) (hρ : 0 < ρ) (within : ρ ≤ radius)
+    (T : Label → TerminalFourierData Reg Res Mode X W)
+    (data : Label → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
+    (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
+    let h := installedQuarticAmplitude A B initial ρ hρ
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ hist : Label → HistoryPrices, ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+      ∀ strong : Leaves → StrongPositionMaterial n Harm Channel, ∃ a₀ : ℝ, 0 < a₀ ∧
+      ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ (hn : 7 ≤ n) (g' : MetricData)
+        (b : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph η : ℝ),
+        PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph η →
+        (B.block 0).grade ≤ (B.block 1).grade+1 →
+        ∀ (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1),
+        RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b) (a*rFinal) h (J+1) s →
+        ∀ (F P : ℕ → M → V) (D : ℕ → Debit) (slope : ℕ → ℝ),
+        F 0 = initialCriticalGraph hn δgraph u b →
+        (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+        (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
+        (∀ i < m, ContMDiff IM IV ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+        (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
+          JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (B.block 0).grade J C δ a F D slope
+            i (A.chart j) (c j) s z ∨
+          StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
+          let Z := ((s : ℝ)*slope i) • P i
+          ∀ k ≤ (B.block 0).grade,
+            ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
+              (a*rFinal)^2 * ((h/4)/((m:ℝ)+1)) ∧
+            ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
+              nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h/4)/((m:ℝ)+1))) →
+        WaveformWeightEntrance A B g (F m) (a*rFinal) c s hs initial positive ρ hρ L α ∧
+        NativeReferenceSecondThird A c s (1/2) (F m) ∧
+        ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
+          (h^(B.block 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
+            referenceJetStageQuarter m (slope i) := by
+  intro h
+  have capPos (r : ℕ) : 0 < finiteExitCap A B initial ρ hρ r :=
+    (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl initial positive ρ hρ r).1
+  obtain ⟨C,hC,windows⟩ := exists_waveform_terminal_entrance_at_order (Donor := Donor) (Copy := Copy)
+    (Harm := Harm) (Channel := Channel) (Leaves := Leaves) A B.block J hgrade hJ (finiteExitCap A B initial ρ hρ)
+    ρ hρ capPos T data S m hf ht ratio hr
+  refine ⟨C,hC,?_⟩
+  intro hist
+  obtain ⟨δ,hδ,hδ1,materials⟩ := windows hist
+  refine ⟨δ,hδ,hδ1,?_⟩
+  intro strong
+  obtain ⟨a₀,apos,serve⟩ := materials strong
+  refine ⟨min a₀ (1/rFinal),lt_min apos (one_div_pos.mpr hf),?_⟩
+  intro a ha small hn g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope
+    first slopes step split stages debit measured
+  obtain ⟨entry,low,quarters⟩ := serve a ha (small.trans (min_le_left _ _)) hn g g' b δgraph
+    f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope first slopes step split stages debit measured
+  have hμ1 : a*rFinal ≤ 1 := (le_div_iff₀ hf).mp (small.trans (min_le_right _ _))
+  have initialMaps (j : ℕ) (hj : j ≤ m) : ContMDiff IM IV ∞ (F j) := by
+    induction j with
+    | zero => rw [first]; exact source.raw.graphSmooth
+    | succ j ih =>
+      have index : j < m := by omega
+      rw [step j index]
+      exact (ih index.le).add (contMDiff_const_rescale _ (stages j index) _)
+  exact ⟨waveform_weight_entrance_of_terminal metric guard within positive capped (F m) (initialMaps m le_rfl)
+    (a*rFinal) (mul_pos ha hf) hμ1 c s hs capPos entry low,low,quarters⟩
+
+/-- The fixed source order used for a single correction is the next block grade plus three. -/
 theorem exists_waveform_installed_weight_entrance {metricCap L α radius : ℝ}
     (metric : WeightMetricAllowance g A metricCap) (guard : UniformPhysicalComparisonLowJets g A (1/2) L α radius)
     (B : PhysicalTransferBlocks A) (initial : ℕ → ℝ) (positive : ∀ r, 0 < initial r)
@@ -513,34 +580,10 @@ theorem exists_waveform_installed_weight_entrance {metricCap L α radius : ℝ}
         NativeReferenceSecondThird A c s (1/2) (F m) ∧
         ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
           (h^(B.block 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
-            referenceJetStageQuarter m (slope i) := by
-  intro h J
-  have capPos (r : ℕ) : 0 < finiteExitCap A B initial ρ hρ r :=
-    (finiteExitCap_spec A B (fun _ ↦ 0) ⟨1,zero_lt_one⟩ le_rfl initial positive ρ hρ r).1
-  obtain ⟨C,hC,windows⟩ := exists_waveform_terminal_entrance (Donor := Donor) (Copy := Copy)
-    (Harm := Harm) (Channel := Channel) (Leaves := Leaves) A B.block (finiteExitCap A B initial ρ hρ)
-    ρ hρ capPos T data S m hf ht ratio hr
-  refine ⟨C,hC,?_⟩
-  intro hist
-  obtain ⟨δ,hδ,hδ1,materials⟩ := windows hist
-  refine ⟨δ,hδ,hδ1,?_⟩
-  intro strong
-  obtain ⟨a₀,apos,serve⟩ := materials strong
-  refine ⟨min a₀ (1/rFinal),lt_min apos (one_div_pos.mpr hf),?_⟩
-  intro a ha small hn g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope
-    first slopes step split stages debit measured
-  obtain ⟨entry,low,quarters⟩ := serve a ha (small.trans (min_le_left _ _)) hn g g' b δgraph
-    f fRef u H Cgraph aGraph η source grade c s hs graph F P D slope first slopes step split stages debit measured
-  have hμ1 : a*rFinal ≤ 1 := (le_div_iff₀ hf).mp (small.trans (min_le_right _ _))
-  have initialMaps (j : ℕ) (hj : j ≤ m) : ContMDiff IM IV ∞ (F j) := by
-    induction j with
-    | zero => rw [first]; exact source.raw.graphSmooth
-    | succ j ih =>
-      have index : j < m := by omega
-      rw [step j index]
-      exact (ih index.le).add (contMDiff_const_rescale _ (stages j index) _)
-  exact ⟨waveform_weight_entrance_of_terminal metric guard within positive capped (F m) (initialMaps m le_rfl)
-    (a*rFinal) (mul_pos ha hf) hμ1 c s hs capPos entry low,low,quarters⟩
+            referenceJetStageQuarter m (slope i) :=
+  exists_waveform_installed_weight_entrance_at_order (Donor := Donor) (Copy := Copy)
+    (Harm := Harm) (Channel := Channel) (Leaves := Leaves) metric guard B ((B.block 1).grade+3)
+    (by omega) (by omega) initial positive capped ρ hρ within T data S m hf ht ratio hr
 
 end Waveform
 
