@@ -31,7 +31,7 @@ def stressEntries (a : ℕ) : (Fin (slots a) → ℂ) →ₗ[ℂ] Matrix (Fin a)
   map_smul' _ _ := rfl
 
 theorem stressEntries_symm (v : Fin (slots a) → ℂ) : (stressEntries a v).IsSymm :=
-  complexSymPivot_symm _
+  complexSymPivot_symm (r := a) (fun j => v (stressCoordinateIndex a j))
 
 theorem stressEntries_injective : Injective (stressEntries a) := by
   intro v w h
@@ -159,7 +159,8 @@ def pencil (z : PrefixKernelChart h (slots a) k) (P : ComplexRectBlock h (slots 
   fun i => stressEntries a ((frame z P).col i)
 
 theorem pencil_symm (z : PrefixKernelChart h (slots a) k) (P : ComplexRectBlock h (slots a)) (i : Fin k) :
-    (Matrix.of (pencil z P i)).IsSymm := stressEntries_symm _
+    (Matrix.of (pencil z P i)).IsSymm :=
+  stressEntries_symm (a := a) ((frame z P).col i)
 
 theorem contDiff_pencil (z : PrefixKernelChart h (slots a) k) : ContDiff ℂ ∞ (pencil z) := by
   apply contDiff_pi.mpr
@@ -286,8 +287,10 @@ theorem contDiff_causalTable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ
   obtain ⟨u,rfl⟩ := finSumFinEquiv.surjective i
   cases u with
   | inl i =>
-    simpa only [causalTable,appendOrdinary_initial] using (contDiff_pi.mp hb i).comp
-      (contDiff_fst : ContDiff ℂ ∞ (@Prod.fst X (Fin l → Fin n → ℂ)))
+    apply contDiff_pi.mpr
+    intro j
+    simpa only [causalTable,appendOrdinary_initial,Function.comp_apply] using
+      (contDiff_pi.mp (contDiff_pi.mp hb i) j).comp (contDiff_fst : ContDiff ℂ ∞ (@Prod.fst X (Fin l → Fin n → ℂ)))
   | inr j =>
     simp only [causalTable,appendOrdinary_earlier]
     apply contDiff_squareRow.comp
@@ -455,19 +458,20 @@ score is the complexification of the real material square itself. -/
 theorem squareRow_real (x : Fin a → ℝ) :
     squareRow (realCoefficientSlice a x) = realCoefficientSlice (slots a) (materialSquareRow x) := by
   funext j
-  change (∑ b, ∑ c, stressEntries a (Pi.single j 1) b c * (x b : ℂ) * (x c : ℂ)) =
-    ((coordinateStress a (materialStressEntries a (Pi.single j 1)) x x : ℝ) : ℂ)
-  rw [coordinateStress_apply]
-  push_cast
-  apply Finset.sum_congr rfl
-  intro b _
-  apply Finset.sum_congr rfl
-  intro c _
-  change Pi.single j (1 : ℂ) (stressCoordinateIndex a (Sym2.mk b c)) * (x b : ℂ) * (x c : ℂ) =
-    (Pi.single j (1 : ℝ) (stressCoordinateIndex a (Sym2.mk b c)) : ℂ) * ((x b : ℂ) * (x c : ℂ))
-  by_cases he : stressCoordinateIndex a (Sym2.mk b c) = j
-  · simp [Pi.single_apply,he,mul_assoc]
-  · simp [Pi.single_apply,he,Ne.symm he,mul_assoc]
+  let P : Matrix (Fin a) (Fin a) ℝ := materialStressEntries a (Pi.single j 1)
+  let Q : Matrix (Fin a) (Fin a) ℂ := stressEntries a (Pi.single j 1)
+  have entry (b c : Fin a) : Q b c=Complex.ofReal (P b c) := by
+    change Pi.single j (1 : ℂ) (stressCoordinateIndex a (Sym2.mk b c)) =
+      Complex.ofReal (Pi.single j (1 : ℝ) (stressCoordinateIndex a (Sym2.mk b c)))
+    by_cases he : stressCoordinateIndex a (Sym2.mk b c)=j
+    · simp [Pi.single_apply,he]
+    · simp [Pi.single_apply,he,Ne.symm he]
+  change (∑ b,∑ c,Q b c*(x b : ℂ)*(x c : ℂ))=Complex.ofReal (coordinateStress a P x x)
+  calc
+    _ = Complex.ofReal (∑ b,∑ c,P b c*(x b*x c)) := by
+      push_cast
+      simp only [entry,mul_assoc]
+    _ = _ := congrArg Complex.ofReal (coordinateStress_apply P x x).symm
 
 end Ambient
 
@@ -532,11 +536,11 @@ theorem affine_nextVariation (A : FiniteJetAtlas I M)
   let D : J → ℝ × F := Pi.single (names (.inr ())) (0,v)
   have hfix : special D = 0 := by
     funext i
-    change Pi.single (names (.inr ())) (0,v) (names (.inl i)) = (0 : ℝ × F)
+    change (Pi.single (names (.inr ())) ((0:ℝ),v) : J → ℝ × F) (names (.inl i)) = 0
     have hne : names (.inl i) ≠ names (.inr ()) := fun he => Sum.noConfusion (names.injective he)
     simp [Pi.single_apply,hne,Ne.symm hne]
   have hlast : last D = realCoefficientSlice n v := by
-    change realCoefficientSlice n (Pi.single (names (.inr ())) (0,v) (names (.inr ()))).2 = _
+    change realCoefficientSlice n (((Pi.single (names (.inr ())) ((0:ℝ),v) : J → ℝ × F) (names (.inr ()))).2) = _
     simp
   obtain ⟨t,ht⟩ := reg.2 z hz' D
   have hs := (hraw.hasFDerivAt.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2)).fderiv
@@ -592,8 +596,10 @@ theorem ae_affine_isolate_reserve {C : ℕ} {D : Type*} [Countable D]
   have hz : (t,x) ∈ (univ : Set (Fin p → ℝ)) ×ˢ O := ⟨mem_univ _,hx⟩
   have hd : DifferentiableAt ℝ raw (t,x) :=
     (reg.1.contDiffAt ((isOpen_univ.prod hO).mem_nhds hz)).differentiableAt (by simp)
-  have hs : DifferentiableAt ℝ (fun s => raw (s,x)) t := hd.comp t
+  have pair : DifferentiableAt ℝ (fun s : Fin p → ℝ => (s,x)) t :=
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+  have hs : DifferentiableAt ℝ (fun s => raw (s,x)) t :=
+    DifferentiableAt.comp (f := fun s : Fin p → ℝ => (s,x)) (g := raw) t hd pair
   rw [(read.hasFDerivAt.comp t hs.hasFDerivAt).fderiv]
   exact (reserveReadout_surjective (live u)).comp (reg.2 (t,x) hz)
 
@@ -618,7 +624,7 @@ theorem ae_reserve_prefix {C : ℕ} {D : Type*} [Countable D]
         ∀ v : Fin n → ℂ, (Matrix.fromRows (Matrix.of P) (Matrix.of fun _ : Unit => squareRow (T.mulVec v))).rank =
           (Matrix.of P).rank → ∀ i, value (extension T (Matrix.of (pencil chart P i))) v = 0 := by
   filter_upwards [ae_affine_isolate_reserve A coords f₀ hf b count live hn hinv] with t ht
-  intro c u x hx B e A₀ prior hk
+  intro c u x hx B e A₀ prior T raw P hk
   obtain ⟨z,hz,hP,_,hR,hv⟩ := choose_before_append B e A₀ _ (ht c u x hx) prior hk
   exact ⟨z,hz,hP,hR,hv⟩
 

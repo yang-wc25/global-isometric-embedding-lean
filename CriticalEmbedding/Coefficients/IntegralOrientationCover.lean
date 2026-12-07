@@ -53,9 +53,9 @@ def minus : ℤ ≃+ ℤ where
 
 theorem integer_automorphism (g : ℤ ≃+ ℤ) (z : ℤ) : g z=z*g 1 := by
   calc
-    g z=g (z • (1:ℤ)) := by simp only [zsmul_eq_mul,mul_one]
+    g z=g (z • (1:ℤ)) := by simp [zsmul_eq_mul]
     _=z • g 1 := by simp only [map_zsmul]
-    _=z*g 1 := by simp only [zsmul_eq_mul]
+    _=z*g 1 := by simp [zsmul_eq_mul]
 
 theorem unit_reading (g : ℤ ≃+ ℤ) : g 1=1 ∨ g 1= -1 := by
   have h : g.symm 1*g 1=1 := (integer_automorphism g (g.symm 1)).symm.trans (g.apply_symm_apply 1)
@@ -82,7 +82,7 @@ def primEquiv (e : A ≃+ ℤ) : Primitive A ≃ Sheet where
   toFun x := ⟨e x.val,by
     obtain ⟨h,gen⟩ := x.property
     have u := unit_reading (h.symm.trans e)
-    have eq : h.symm 1=x.val := by rw [← gen,h.symm_apply_apply]
+    have eq : h.symm 1=x.val := (congrArg h.symm gen.symm).trans (h.symm_apply_apply x.val)
     change e (h.symm 1)=1 ∨ e (h.symm 1)= -1 at u
     rwa [eq] at u⟩
   invFun s := ⟨e.symm s.val,by
@@ -121,7 +121,7 @@ theorem change_self (i : ι) (b : B) (s : Sheet) : T.change i i b s=s :=
 
 theorem change_comp (i j k : ι) (b : B) (s : Sheet) : T.change j k b (T.change i j b s)=T.change i k b s := by
   apply Subtype.ext
-  change (T.read k b) ((T.read j b).symm ((T.read j b) ((T.read i b).symm s.val)))=_
+  change (T.read k b) ((T.read j b).symm ((T.read j b) ((T.read i b).symm s.val)))=(T.read k b) ((T.read i b).symm s.val)
   rw [AddEquiv.symm_apply_apply]
 
 theorem continuous_change (i j : ι) :
@@ -191,8 +191,9 @@ theorem continuous_deck : Continuous T.deck := by
   intro x
   let t := T.core.localTriv (T.atPoint x.proj)
   have hx : x∈t.source := t.mem_source.mpr (T.contains x.proj)
-  have hy : T.deck x∈t.source := t.mem_source.mpr (T.contains x.proj)
-  apply (t.toOpenPartialHomeomorph.continuousAt_iff_continuousAt_comp_left hy).mpr
+  have near : T.deck ⁻¹' t.source ∈𝓝 x := (t.open_source.mem_nhds hx).mono fun y hy =>
+    t.mem_source.mpr (t.mem_source.mp hy)
+  apply (t.toOpenPartialHomeomorph.continuousAt_iff_continuousAt_comp_left near).mpr
   have ht : ContinuousAt t x := t.continuousOn.continuousAt (t.open_source.mem_nhds hx)
   have cf : Continuous flip := continuous_of_discreteTopology
   exact (T.isCoveringMap.continuous.continuousAt.prodMk (cf.continuousAt.comp ht.snd)).congr_of_eventuallyEq

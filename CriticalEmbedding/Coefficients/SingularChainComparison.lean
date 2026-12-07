@@ -29,7 +29,23 @@ variable {X Y Z : TopCat.{0}} {k : ℕ}
 def atOne (M : IntMod) : (IntObject ⟶ M) →ₗ[ℤ] M where
   toFun := fun f => f (1:ℤ)
   map_add' := by intro f g; rfl
-  map_smul' := by intro z f; rfl
+  map_smul' := by
+    intro z f
+    change (z • f.hom) (1:ℤ)=M.isModule.smul z (f.hom (1:ℤ))
+    rw [int_smul_eq_zsmul]
+    rfl
+
+/-- The target may carry the actual integer module instance of a
+categorical coproduct, rather than the canonical instance on a group. -/
+theorem on_integral_atoms {M : Type*} [AddCommGroup M] [Module ℤ M]
+    (f g : SingularChain X k →ₗ[ℤ] M) (h : ∀ σ,f (atom σ)=g (atom σ))
+    (c : SingularChain X k) : f c=g c := by
+  have e : f=g := by
+    apply Finsupp.lhom_ext
+    intro σ a
+    have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
+    rw [ha,map_smul,map_smul,h]
+  exact DFunLike.congr_fun e c
 
 def pack (X : TopCat.{0}) (k : ℕ) : SingularChain X k →ₗ[ℤ] (Native X).X k :=
   (atOne _).comp (coordinatesToComplex X IntObject k)
@@ -54,8 +70,9 @@ theorem single_pack (σ : Simplex X k) :
       (TopCat.toSSet.obj X).ιChainComplex (R := IntObject) σ := by
   apply ModuleCat.hom_ext
   apply LinearMap.ext
+  change ∀ z : ℤ,pack X k (Finsupp.single σ z)=
+    ((TopCat.toSSet.obj X).ιChainComplex (R := IntObject) σ).hom z
   intro z
-  change pack X k (Finsupp.single σ z)=((TopCat.toSSet.obj X).ιChainComplex (R := IntObject) σ) z
   have he : Finsupp.single σ z=z • atom σ := by simp [atom,Finsupp.smul_single]
   let j := (TopCat.toSSet.obj X).ιChainComplex (R := IntObject) σ
   calc
@@ -93,7 +110,7 @@ theorem pack_boundary (X : TopCat.{0}) (k : ℕ) (c : SingularChain X (k+1)) :
 theorem pack_push (f : X ⟶ Y) (k : ℕ) (c : SingularChain X k) :
     ((SSet.chainComplexMap (TopCat.toSSet.map f) IntObject).f k) (pack X k c)=pack Y k (push f k c) := by
   let F := (SSet.chainComplexMap (TopCat.toSSet.map f) IntObject).f k
-  refine on_atoms (F.hom.comp (pack X k)) ((pack Y k).comp (push f k)) ?_ c
+  refine on_integral_atoms (F.hom.comp (pack X k)) ((pack Y k).comp (push f k)) ?_ c
   intro σ
   change F (pack X k (atom σ))=pack Y k (push f k (atom σ))
   rw [pack_atom,push_atom,pack_atom,post_native]
@@ -110,6 +127,7 @@ def complex (X : TopCat.{0}) : ChainComplex IntMod ℕ :=
 
 @[simp] theorem complex_d (X : TopCat.{0}) (k : ℕ) :
     (complex X).d (k+1) k=ModuleCat.ofHom (differential X k) := by
+  unfold complex
   exact ChainComplex.of_d _ _ _
 
 /-- The concrete signed complex is naturally isomorphic to the original
@@ -169,17 +187,31 @@ abbrev relative (P : TopPair.{0}) := cokernel (mapComplex P.map)
 
 abbrev nativeRelative (P : TopPair.{0}) := (LocalRelativeHomology.singularPair P).chainComplex IntObject
 
+def nativeProjection (P : TopPair.{0}) : Native P.fst ⟶ nativeRelative P :=
+  (LocalRelativeHomology.singularPair P).chainComplexπ IntObject
+
+theorem native_condition (P : TopPair.{0}) :
+    SSet.chainComplexMap (TopCat.toSSet.map P.map) IntObject ≫ nativeProjection P=0 :=
+  SSetPair.chainComplex_condition (LocalRelativeHomology.singularPair P) IntObject
+
+def nativeMap {P Q : TopPair.{0}} (f : P ⟶ Q) : nativeRelative P ⟶ nativeRelative Q :=
+  SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap f) IntObject
+
+theorem nativeProjection_natural {P Q : TopPair.{0}} (f : P ⟶ Q) :
+    SSet.chainComplexMap (TopCat.toSSet.map (TopPair.Hom.fst f)) IntObject ≫ nativeProjection Q=
+      nativeProjection P ≫ nativeMap f :=
+  ((SSetPair.chainComplexFunctorπ IntMod).app IntObject).naturality
+    (LocalRelativeHomology.singularPairMap f)
+
 def relativeToNative (P : TopPair.{0}) : relative P ⟶ nativeRelative P :=
   cokernel.desc (mapComplex P.map)
-    ((chainIso P.fst).hom ≫ (LocalRelativeHomology.singularPair P).chainComplexπ IntObject) (by
+    ((chainIso P.fst).hom ≫ nativeProjection P) (by
       rw [← Category.assoc,chainIso_natural,Category.assoc]
-      change (chainIso P.snd).hom ≫ SSet.chainComplexMap (LocalRelativeHomology.singularPair P).hom IntObject ≫
-        (LocalRelativeHomology.singularPair P).chainComplexπ IntObject=0
-      rw [SSetPair.chainComplex_condition,comp_zero])
+      rw [native_condition,comp_zero])
 
 theorem relativeToNative_projection (P : TopPair.{0}) :
     cokernel.π (mapComplex P.map) ≫ relativeToNative P=
-      (chainIso P.fst).hom ≫ (LocalRelativeHomology.singularPair P).chainComplexπ IntObject :=
+      (chainIso P.fst).hom ≫ nativeProjection P :=
   cokernel.π_desc _ _ _
 
 theorem chainIso_inv_natural (f : X ⟶ Y) :
@@ -191,7 +223,7 @@ theorem chainIso_inv_natural (f : X ⟶ Y) :
 
 def nativeToRelative (P : TopPair.{0}) :
     {F : nativeRelative P ⟶ relative P //
-      (LocalRelativeHomology.singularPair P).chainComplexπ IntObject ≫ F=
+      nativeProjection P ≫ F=
         (chainIso P.fst).inv ≫ cokernel.π (mapComplex P.map)} :=
   CokernelCofork.IsColimit.desc' ((LocalRelativeHomology.singularPair P).isColimitCokernelCoforkChainComplex IntObject)
     ((chainIso P.fst).inv ≫ cokernel.π (mapComplex P.map)) (by
@@ -209,7 +241,10 @@ def relativeIso (P : TopPair.{0}) : relative P ≅ nativeRelative P where
     rw [← Category.assoc,relativeToNative_projection,Category.assoc,(nativeToRelative P).property]
     simp
   inv_hom_id := by
-    apply (cancel_epi ((LocalRelativeHomology.singularPair P).chainComplexπ IntObject)).mp
+    letI : Epi (nativeProjection P) := by
+      unfold nativeProjection
+      infer_instance
+    apply (cancel_epi (nativeProjection P)).mp
     rw [← Category.assoc,(nativeToRelative P).property,Category.assoc,relativeToNative_projection]
     simp
 
@@ -224,19 +259,13 @@ theorem relativeMap_projection {P Q : TopPair.{0}} (f : P ⟶ Q) :
   simp [relativeMap]
 
 theorem relative_natural {P Q : TopPair.{0}} (f : P ⟶ Q) :
-    relativeMap f ≫ (relativeIso Q).hom=(relativeIso P).hom ≫
-      SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap f) IntObject := by
+    relativeMap f ≫ (relativeIso Q).hom=(relativeIso P).hom ≫ nativeMap f := by
   apply (cancel_epi (cokernel.π (mapComplex P.map))).mp
-  have H := ((SSetPair.chainComplexFunctorπ IntMod).app IntObject).naturality
-    (LocalRelativeHomology.singularPairMap f)
-  change SSet.chainComplexMap (TopCat.toSSet.map (TopPair.Hom.fst f)) IntObject ≫
-    (LocalRelativeHomology.singularPair Q).chainComplexπ IntObject=
-    (LocalRelativeHomology.singularPair P).chainComplexπ IntObject ≫
-      SSetPair.chainComplexMap (LocalRelativeHomology.singularPairMap f) IntObject at H
   change cokernel.π _ ≫ relativeMap f ≫ relativeToNative Q=
     cokernel.π _ ≫ relativeToNative P ≫ _
   rw [← Category.assoc,relativeMap_projection,Category.assoc,relativeToNative_projection,
-    ← Category.assoc,chainIso_natural,Category.assoc,H,← Category.assoc,← relativeToNative_projection]
+    ← Category.assoc,chainIso_natural,Category.assoc,nativeProjection_natural,
+    ← Category.assoc,← relativeToNative_projection]
   simp only [Category.assoc]
 
 def relativeHomologyIso (P : TopPair.{0}) (k : ℕ) :
@@ -246,8 +275,9 @@ def relativeHomologyIso (P : TopPair.{0}) (k : ℕ) :
 theorem relativeHomology_natural {P Q : TopPair.{0}} (f : P ⟶ Q) (k : ℕ) :
     HomologicalComplex.homologyMap (relativeMap f) k ≫ (relativeHomologyIso Q k).hom=
       (relativeHomologyIso P k).hom ≫ (LocalRelativeHomology.integral k).map f := by
-  change HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k=
-    HomologicalComplex.homologyMap _ k ≫ HomologicalComplex.homologyMap _ k
+  change HomologicalComplex.homologyMap (relativeMap f) k ≫
+      HomologicalComplex.homologyMap (relativeIso Q).hom k=
+    HomologicalComplex.homologyMap (relativeIso P).hom k ≫ HomologicalComplex.homologyMap (nativeMap f) k
   rw [← HomologicalComplex.homologyMap_comp,← HomologicalComplex.homologyMap_comp,relative_natural]
 
 #print axioms degreeIso

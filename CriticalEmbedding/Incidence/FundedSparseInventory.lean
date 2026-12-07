@@ -84,7 +84,9 @@ theorem M1_ordinary_zero (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled :
     (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I) Q T) (w : Fin q → ℝ)
     (h u v : Fin 2 → Fin (m+12) → ℝ) (i : I) (hi : w (ordinarySlot name i) = 0)
     (j : AllVertices L A I (Fin (m+12)) Q T) :
-    (combination (fundedSquares layout enabled c name) w + ∑ a, combination (tableHessian u v a) (h a))
+    (combination (fundedSquares layout enabled c name) w +
+      ∑ a, combination (tableHessian (O := OldVertices L A I Q T) (Q := Q) (T := T) u v a) (h a) :
+      Matrix (AllVertices L A I (Fin (m+12)) Q T) (AllVertices L A I (Fin (m+12)) Q T) ℝ)
       (ordinaryVertex i) j = 0 := by
   have each (l : Fin q) : w l * fundedSquares layout enabled c name l (ordinaryVertex i) j = 0 := by
     by_cases he : name l = ordinaryName i
@@ -149,17 +151,20 @@ theorem quint_index_card (k m : ℕ) : Fintype.card (QuintIndex k m) = 6*k*m := 
   ring
 
 theorem triple_index_card_le (k : ℕ) : Fintype.card (TripleIndex k) ≤ 2*(k*3)^2 := by
-  have hi := Fintype.card_le_of_injective (Subtype.val : PairIndex k → Primary k × Primary k) Subtype.val_injective
-  simp only [Fintype.card_prod,Fintype.card_fin] at hi
-  change Fintype.card (PairIndex k × Fin 2) ≤ _
-  rw [Fintype.card_prod,Fintype.card_fin,pow_two]
-  omega
+  have hi : Nat.card (PairIndex k) ≤ (k*3)*(k*3) := calc
+    Nat.card (PairIndex k) ≤ Nat.card (Primary k × Primary k) :=
+      Nat.card_le_card_of_injective (Subtype.val : PairIndex k → _) Subtype.val_injective
+    _=(k*3)*(k*3) := by simp [Primary,Nat.card_prod]
+  rw [← Nat.card_eq_fintype_card]
+  change Nat.card (PairIndex k × Fin 2) ≤ _
+  rw [Nat.card_prod,Nat.card_fin,pow_two,Nat.mul_comm 2]
+  exact Nat.mul_le_mul_right 2 hi
 
 /-- An absolute per-n budget for all special vertices (including every
 fallback), independent of the number of genuinely unrelated raw slots. -/
 theorem special_card_le (hn : 0 < n) : Fintype.card (PhysicalVertices n Empty) ≤ 7000000*n := by
   let p := 2^retainedPlaneExponent n
-  have hp : 1 ≤ p := by dsimp [p]; positivity
+  have hp : 1 ≤ p := Nat.succ_le_of_lt (pow_pos (by decide : 0<(2:ℕ)) _)
   have hp2 : p*p ≤ 16*n := by simpa only [p,← pow_two] using (retainedOrderSquare_lt hn).le
   have hp' : p ≤ p*p := (Nat.mul_one p).symm.le.trans (Nat.mul_le_mul_left p hp)
   have hk : count n ≤ 41*p := by
@@ -204,7 +209,8 @@ theorem position_card [Fintype I] (hn : 0 < n) :
       Fintype.card I + Fintype.card (RetainedPlanePoint n) +
       Fintype.card (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) +
       10*Fintype.card (Quints n) + 6*Fintype.card (Triples n) := by
-  simp only [FullPositions,FullName,Name,PaidName,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+  simp only [← Nat.card_eq_fintype_card]
+  simp only [FullPositions,FullName,Name,PaidName,RetainedFlag,RetainedPlanePoint,Nat.card_sum,Nat.card_prod,Nat.card_fin]
   omega
 
 theorem positions_add_ordinary [Fintype I] (hn : 0 < n) :
@@ -272,6 +278,20 @@ theorem released_after_deletions [Fintype I] (hn : 0 < n) (hq : q = (n-1).choose
   rw [show (7000022+C)*n*(Nat.sqrt n+1) = 7000022*n*(Nat.sqrt n+1) + C*n*(Nat.sqrt n+1) by ring]
   omega
 
+private theorem reserve_size (n s t : ℕ) (h : 80*(1+s+2*t)≤n) : 4*t≤n-2 ∧ 2≤n := by omega
+
+private theorem reserve_product (n c s : ℕ) (large : 2≤n) (fits : 4*(c*s)≤n-2) :
+    2*(c*n*s)≤(n-1)*(n-2) := calc
+  2*(c*n*s)=n*(2*(c*s)) := by ring
+  _≤(2*(n-1))*(2*(c*s)) := Nat.mul_le_mul_right _ (by omega)
+  _=(n-1)*(4*(c*s)) := by ring
+  _≤(n-1)*(n-2) := Nat.mul_le_mul_left _ fits
+
+private theorem reserve_choose (n cost bound : ℕ) (bill : 2*bound≤(n-1)*(n-2)) (le : cost≤bound) :
+    cost≤(n-1).choose 2 := by
+  rw [Nat.choose_two_right,show n-1-1=n-2 by omega]
+  omega
+
 /-- The retained names and both paid copies fit the prescribed q itself
 on one absolute tail. The additional ordinary inventory and its numbering
 are constructed by taking the unspent positions. -/
@@ -286,26 +306,13 @@ theorem exists_released_layout :
   let cost := Fintype.card (FullPositions n hn Empty)
   have hf := reserved_positions_le hn
   have hsize := h₀ n hn₀ (7000020*S) le_rfl
-  have hsmall : 4*(7000020*S) ≤ n-2 := by dsimp [S] at *; omega
-  have hnlarge : 2 ≤ n := by omega
-  have hbill : 2*(7000020*n*S) ≤ (n-1)*(n-2) := by
-    calc
-      2*(7000020*n*S) = n*(2*(7000020*S)) := by ring
-      _ ≤ (2*(n-1))*(2*(7000020*S)) := Nat.mul_le_mul_right _ (by omega)
-      _ = (n-1)*(4*(7000020*S)) := by ring
-      _ ≤ (n-1)*(n-2) := Nat.mul_le_mul_left _ hsmall
-  have hcost : cost ≤ q := by
-    change cost ≤ (n-1).choose 2
-    rw [Nat.choose_two_right]
-    have hsub : n-1-1 = n-2 := by omega
-    rw [hsub]
-    change cost ≤ 7000020*n*S at hf
-    omega
+  obtain ⟨hsmall,hnlarge⟩ := reserve_size n S (7000020*S) hsize
+  have hcost : cost ≤ q := reserve_choose n cost (7000020*n*S) (reserve_product n 7000020 S hnlarge hsmall) hf
   let s := q - cost
   have hcard : Fintype.card (Fin q) = Fintype.card (FullPositions n hn (Fin s)) := by
     rw [positions_add_ordinary (I := Fin s) hn,Fintype.card_fin,Fintype.card_fin]
     change q = q-cost+cost
-    omega
+    exact (Nat.sub_add_cancel hcost).symm
   let name := Fintype.equivOfCardEq hcard
   exact ⟨s,name,released_ordinary hn rfl name⟩
 

@@ -47,7 +47,8 @@ theorem cut_atom (U : Set X) (σ : Simplex X k) :
   · simp only [h,ite_false]
     change (Finsupp.single σ (1:ℤ)).filter
       (fun s : Simplex X k => range (TopCat.toSSetObjEquiv X _ s)⊆U)=0
-    exact Finsupp.filter_single_of_neg h
+    exact Finsupp.filter_single_of_neg
+      (fun s : Simplex X k => range (TopCat.toSSetObjEquiv X _ s)⊆U) h
 
 theorem cut_inside (U : Set X) (c : SingularChain X k) :
     cut U k c∈TwoOpenExcision.inside X U k :=

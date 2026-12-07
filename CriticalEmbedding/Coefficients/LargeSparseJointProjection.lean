@@ -18,6 +18,15 @@ namespace CriticalEmbedding.Coefficients
 open Matrix Set MeasureTheory Module Continuation
 open scoped Classical BigOperators ContDiff Topology
 
+private local instance jointMatrixNorm {a b : ℕ} : NormedAddCommGroup (Matrix (Fin a) (Fin b) ℂ) :=
+  inferInstanceAs (NormedAddCommGroup (Fin a → Fin b → ℂ))
+
+private local instance jointMatrixComplex {a b : ℕ} : NormedSpace ℂ (Matrix (Fin a) (Fin b) ℂ) :=
+  inferInstanceAs (NormedSpace ℂ (Fin a → Fin b → ℂ))
+
+private local instance jointMatrixReal {a b : ℕ} : NormedSpace ℝ (Matrix (Fin a) (Fin b) ℂ) :=
+  inferInstanceAs (NormedSpace ℝ (Fin a → Fin b → ℂ))
+
 abbrev FrozenJointCells (O U L R : Type*) (n : ℕ) :=
   (O × L) ⊕ ((O × R) ⊕ ((U × Fin n) ⊕ ((L × Fin n) ⊕ (R × Fin n))))
 
@@ -196,11 +205,16 @@ theorem contDiff_largeJointNormal (idx : FullJointCells O U A L B R J n ≃ Fin 
     contDiff_snd.comp contDiff_fst
   have hG : ContDiff ℂ ∞ (fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => materialGraphPlane e x.1.1) :=
     (contDiff_complexGraph e).comp (contDiff_fst.comp contDiff_fst)
-  apply (contDiff_largeSparseNormal s).comp
-  apply ContDiff.prodMk ((contDiff_complexCentralForm star i z).comp hU)
-  exact contDiff_complexProduct _ _ (contDiff_complexProduct _ _
-    (contDiff_complexProduct _ _ contDiff_const hG) ((contDiff_jointFullMaterial idx ord).comp contDiff_snd))
-    (contDiff_complexTranspose _ ((contDiff_complexSparseRows star i z).comp hU))
+  let S := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => sparseWitnessRows star i z x.1.2
+  let T := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => Q * materialGraphPlane e x.1.1
+  let P := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => jointFullMaterial idx ord x.2
+  have hT : ContDiff ℂ ∞ T := contDiff_complexProduct _ _ contDiff_const hG
+  have hP : ContDiff ℂ ∞ P := (contDiff_jointFullMaterial idx ord).comp contDiff_snd
+  have hS : ContDiff ℂ ∞ S := (contDiff_complexSparseRows star i z).comp hU
+  have hnormal : ContDiff ℂ ∞ (fun x => T x * P x * (S x).transpose) :=
+    contDiff_complexProduct _ _ (contDiff_complexProduct _ _ hT hP) (contDiff_complexTranspose _ hS)
+  have hcentral := (contDiff_complexCentralForm star i z).comp hU
+  exact (contDiff_largeSparseNormal s).comp (hcentral.prodMk hnormal)
 
 end Normal
 
@@ -224,6 +238,21 @@ def regularBasicRegisters (idx : FullJointCells O U A L B R J n ≃ Fin q)
   selectedRegisterWidth n-1 ≤ ((frozenOldBasic f).submatrix id o).rank ∧
   selectedRegisterWidth n-1 ≤ ((frozenLeftBasic f).submatrix id l).rank ∧
   selectedRegisterWidth n-1 ≤ ((frozenRightBasic f).submatrix id s).rank
+
+private theorem regular_on_free_slice {E F Z : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedAddCommGroup Z] [NormedSpace ℂ Z] (G : F → Z) (embed : E → F) (g : E → Z)
+    (u : E) (v : F) (point : embed u = v) (eqn : G ∘ embed = g)
+    (dG : DifferentiableAt ℂ G v) (de : DifferentiableAt ℂ embed u)
+    (zero : g u = 0) (onto : Function.Surjective (fderiv ℂ g u)) :
+    G v = 0 ∧ Function.Surjective (fderiv ℂ G v) := by
+  subst v
+  have dg := fderiv_comp (𝕜 := ℂ) u dG de
+  rw [eqn] at dg
+  refine ⟨(congrFun eqn u).trans zero,?_⟩
+  intro z
+  obtain ⟨x,hx⟩ := onto z
+  exact ⟨fderiv ℂ embed u x,(DFunLike.congr_fun dg x).symm.trans hx⟩
 
 /-- Recover the full holomorphic normal rank by differentiating the
 explicit embedding of the free coordinates into the original joint array. -/
@@ -270,7 +299,9 @@ theorem largeJointChartAtZero (C : ℕ) (hn : (largeProjectedSparseRealBill C).c
   obtain ⟨Q,h₀,h₁,h₂⟩ := threeRegisters_projectedRanks (frozenOldBasic f₀) (frozenLeftBasic f₀)
     (frozenRightBasic f₀) o l s₀ hreg.1 hreg.2.1 hreg.2.2 H₀ hHr ha hℓ
   let T := complexGrid Q * H₀
-  let X := projectedJointRegisterValues T old left right oL oR
+  let X : (ProjectedJointCells O U A L B R J n → ℂ) →
+      RegisteredNames O A B J → Fin (commonProjectionWidth n) → ℂ :=
+    projectedJointRegisterValues T old left right oL oR
   have he (v₀ : ProjectedJointCells O U A L B R J n → ℂ) :
       T*jointFullMaterial idx ord (freezeJoint idx t v₀) = Matrix.of (fun u j => X v₀ (ord j) u) :=
     jointFullMaterial_freeze_projection idx ord T t v₀
@@ -301,17 +332,9 @@ theorem largeJointChartAtZero (C : ℕ) (hn : (largeProjectedSparseRealBill C).c
   have hsmooth : ContDiff ℂ ∞ G := (contDiff_largeJointNormal idx ord e (complexGrid Q) star i z s).comp
     (contDiff_const.prodMk contDiff_id)
   have hfreeze := (contDiff_freezeJoint idx t).differentiable (by simp) w
-  have chain := fderiv_comp (𝕜 := ℂ) w (hsmooth.differentiable (by simp) (freezeJoint idx t w)) hfreeze
-  rw [hslice,freezeJoint_self] at chain
-  refine ⟨j,Q,i,z,s,m,?_,?_,hfee⟩
-  · have hv := congrFun hslice w
-    change G (freezeJoint idx t w) = small w at hv
-    rw [freezeJoint_self] at hv
-    exact hv.trans hz
-  · intro W
-    obtain ⟨b,hb⟩ := hsub W
-    refine ⟨fderiv ℂ (freezeJoint idx t) w b,?_⟩
-    exact (DFunLike.congr_fun chain b).symm.trans hb
+  have hnormal := regular_on_free_slice G (freezeJoint idx t) small w t (freezeJoint_self idx t)
+    hslice (hsmooth.differentiable (by simp) t) hfreeze hz hsub
+  exact ⟨j,Q,i,z,s,m,hnormal.1,hnormal.2,hfee⟩
 
 end ChartAtZero
 
@@ -320,6 +343,56 @@ section Projection
 variable {O U A L B R J X : Type*} [Fintype O] [Fintype U] [Fintype A] [Fintype L]
   [Fintype B] [Fintype R] [Fintype J] [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X] {n p q v a : ℕ}
+
+private theorem marked_chart_null {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
+    [NormedSpace ℝ Y] [IsScalarTower ℝ ℂ Y] [FiniteDimensional ℝ Y] {b d : ℕ}
+    (W : Set ((Fin p → ℝ) × X)) (hW : IsOpen W)
+    (raw : (Fin p → ℝ) × X → Fin q → ℝ) (hs : ContDiffOn ℝ ∞ raw W)
+    (hsub : ∀ z ∈ W, Function.Surjective (fderiv ℝ (fun t => raw (t,z.2)) z.1))
+    (G : Y → (Fin q → ℂ) → Fin b → Fin d → ℂ)
+    (hg : ContDiff ℂ ∞ (fun v : Y × (Fin q → ℂ) => G v.1 v.2))
+    (bad : Set ((Fin p → ℝ) × (X × Y)))
+    (hbad : ∀ z ∈ bad, let w := realCoefficientSlice q (raw (z.1,z.2.1))
+      (z.1,z.2.1) ∈ W ∧ G z.2.2 w = 0 ∧ Function.Surjective (fderiv ℂ (G z.2.2) w) ∧
+      Module.finrank ℝ (X × Y) < b*d) :
+    volume (Prod.fst '' bad) = 0 := by
+  let π := fun z : (Fin p → ℝ) × (X × Y) => (z.1,z.2.1)
+  have hp : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
+  have hr : ContDiffOn ℝ ∞ (raw ∘ π) (π ⁻¹' W) :=
+    hs.comp hp.contDiffOn (fun _ hz => hz)
+  have hm : ContDiff ℝ ∞ (fun z : (Fin p → ℝ) × (X × Y) => z.2.2) := contDiff_snd.comp contDiff_snd
+  have hG : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × (X × Y) =>
+      G z.2.2 (realCoefficientSlice q (raw (π z)))) (π ⁻¹' W) :=
+    (hg.restrict_scalars ℝ).comp_contDiffOn (hm.contDiffOn.prodMk ((realCoefficientSlice q).contDiff.comp_contDiffOn hr))
+  apply complexMarked_realParameter_projection_null (X := X × Y) (F := Fin b → Fin d → ℂ)
+    (π ⁻¹' W) (hW.preimage hp.continuous) (raw ∘ π) hr (fun v => G v.2) hG bad
+  · intro z hz
+    exact ⟨(hbad z hz).1,(hbad z hz).2.1⟩
+  · intro z hz
+    exact hsub (π z) (hbad z hz).1
+  · intro z _
+    have hf : ContDiff ℂ ∞ (G z.2.2) := hg.comp
+      (contDiff_const.prodMk contDiff_id : ContDiff ℂ ∞ (fun t : Fin q → ℂ => (z.2.2,t)))
+    exact hf.differentiable (by simp) _
+  · intro z hz
+    have h := hbad z hz
+    rw [LinearMap.range_eq_top.mpr h.2.2.1,finrank_top,Module.finrank_pi_fintype]
+    simpa [Module.finrank_fin_fun] using h.2.2.2
+
+private theorem sparse_mark_dimension (star : Fin v → Finset (Fin v)) {r : ℕ}
+    (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i) (C : ℕ) (ha : n-2 ≤ a) (han : a ≤ n)
+    (hX : Module.finrank ℝ X ≤ n+n/20+C*(Nat.sqrt n+1)) :
+    Module.finrank ℝ (X × LargeSparseMarks n a star i z) ≤
+      n+n/20+C*(Nat.sqrt n+1)+4*n+2*Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z) := by
+  change Module.finrank ℝ (X × ((Fin a → Fin (n-a) → ℂ) × SparseWitnessCoordinates ℂ star i z)) ≤ _
+  rw [Module.finrank_prod,Module.finrank_prod,finrank_real_of_complex (Fin a → Fin (n-a) → ℂ),
+    finrank_real_of_complex (SparseWitnessCoordinates ℂ star i z)]
+  have hmat : Module.finrank ℂ (Fin a → Fin (n-a) → ℂ) = a*(n-a) := by
+    rw [Module.finrank_pi_fintype]
+    simp [Module.finrank_fin_fun]
+  rw [hmat]
+  have hgrass := Nat.mul_le_mul han (by omega : n-a ≤ 2)
+  omega
 
 /-- On the regular basic-register locus the full real joint parameter
 exception is null after eliminating every complex material plane and
@@ -358,40 +431,11 @@ theorem jointLargeAllPlanes_regular_projection_null
   have hnul (r : Fin (v+1)) (j : Fin a ↪ Fin n) (Q : commonGrid n a) (i : Fin r.val ↪ Fin v)
       (z : SparsePivotSlots star i) (s : LargeSparseRankChart (commonProjectionWidth n) r.val) :
       volume (Prod.fst '' bad r j Q i z s) = 0 := by
-    let Z := (Fin p → ℝ) × (X × M r i z)
-    let π := fun y : Z => (y.1,y.2.1)
-    let V := π ⁻¹' W
-    let H := fun y : X × M r i z => G r j Q i z s y.2
-    have hπ : ContDiff ℝ ∞ π := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
-    have hraw := hs.comp hπ.contDiffOn (show MapsTo π V W from fun _ hy => hy)
-    have hCG := contDiff_largeJointNormal idx ord (completeFirstPivot j).choose (complexGrid Q) star i z s
-    have hm : ContDiff ℝ ∞ (fun y : Z => y.2.2) := contDiff_snd.comp contDiff_snd
-    have hG : ContDiffOn ℝ ∞ (fun y : Z => H y.2 (realCoefficientSlice q (raw (π y)))) V :=
-      (hCG.restrict_scalars ℝ).comp_contDiffOn
-        (hm.contDiffOn.prodMk ((realCoefficientSlice q).contDiff.comp_contDiffOn hraw))
-    apply complexMarked_realParameter_projection_null V (hW.preimage hπ.continuous) (raw ∘ π) hraw H hG
-      (bad r j Q i z s)
-    · intro y hy
-      exact ⟨hy.1,hy.2.1⟩
-    · intro y hy
-      exact hsub (π y) hy.1
-    · intro y _
-      have hg := hCG.comp (contDiff_const.prodMk contDiff_id :
-        ContDiff ℂ ∞ (fun t : Fin q → ℂ => (y.2.2,t)))
-      exact hg.differentiable (by simp) _
-    · intro y hy
-      rw [LinearMap.range_eq_top.mpr hy.2.2.1,finrank_top]
-      change Module.finrank ℝ (X × (Matrix (Fin a) (Fin (n-a)) ℂ × SparseWitnessCoordinates ℂ star i z)) <
-        Module.finrank ℂ (Fin (largeChartHeight s) → Fin (largeChartWidth s) → ℂ)
-      rw [Module.finrank_prod,Module.finrank_prod,finrank_real_of_complex (Matrix (Fin a) (Fin (n-a)) ℂ),
-        finrank_real_of_complex (SparseWitnessCoordinates ℂ star i z)]
-      have hmat (b d : ℕ) : Module.finrank ℂ (Fin b → Fin d → ℂ) = b*d := by
-        rw [Module.finrank_pi_fintype]
-        simp [Module.finrank_fin_fun]
-      rw [hmat,hmat]
-      have hgrass := Nat.mul_le_mul han (by omega : n-a ≤ 2)
-      have hfee := hy.2.2.2
-      omega
+    apply marked_chart_null (X := X) (Y := LargeSparseMarks n a star i z) (b := largeChartHeight s)
+      (d := largeChartWidth s) W hW raw hs hsub (G r j Q i z s)
+      (contDiff_largeJointNormal idx ord (completeFirstPivot j).choose (complexGrid Q) star i z s)
+    intro y hy
+    exact ⟨hy.1,hy.2.1,hy.2.2.1,(sparse_mark_dimension star i z C ha han hX).trans_lt hy.2.2.2⟩
   apply measure_mono_null (t := ⋃ (r : Fin (v+1)) (j : Fin a ↪ Fin n) (Q : commonGrid n a)
     (i : Fin r.val ↪ Fin v) (z : SparsePivotSlots star i) (s : LargeSparseRankChart (commonProjectionWidth n) r.val),
     Prod.fst '' bad r j Q i z s)
@@ -643,10 +687,11 @@ theorem affineJointRealJet_regular (idx : FullJointCells O U A L B R J n ≃ Fin
       rintro ⟨y,Y⟩
       obtain ⟨v,hv⟩ := h.2 z.2 x hx Y
       exact ⟨(y,v),Prod.ext rfl hv⟩
-    have hchain := ((L₀.hasFDerivAt.comp z hJ).comp t coords.toContinuousLinearMap.hasFDerivAt).fderiv
-    change Function.Surjective (fderiv ℝ (((fun v => L₀ v) ∘ fun v : Num × Par => (v.1,read (v.2,x))) ∘
-      fun u => coords u) t)
-    rw [hchain]
+    have hchain : HasFDerivAt (fun u : Fin p → ℝ => L₀ ((coords u).1,read ((coords u).2,x)))
+        ((L₀.comp J₀).comp coords.toContinuousLinearMap) t :=
+      (L₀.hasFDerivAt.comp z hJ).comp t coords.toContinuousLinearMap.hasFDerivAt
+    change Function.Surjective (fderiv ℝ (fun u : Fin p → ℝ => L₀ ((coords u).1,read ((coords u).2,x))) t)
+    rw [hchain.fderiv]
     exact ((assemblePhysicalJet_onto idx).comp hD).comp coords.surjective
 
 /-- One joint real numerical tuple and smooth affine material family
