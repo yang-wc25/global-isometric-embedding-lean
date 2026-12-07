@@ -106,6 +106,38 @@ theorem matrixAmplification_compact (A : Matrix ι ι (H →L[ℂ] H))
   intro j _
   exact ((hA i j).comp_clm (PiLp.proj 2 (fun _ : ι => H) j)).clm_comp (hilbertCopyInsert i)
 
+/-- A finite matrix uses only the scalar additive calculus and its
+compact product defect. The proof takes place in a fixed normed space
+before specializing to the surface-measure Hardy space. -/
+theorem matrixAmplification_symbol_defect {R : Type*} [Ring R]
+    (T : R →+ (H →L[ℂ] H))
+    (hT : ∀ a b, IsCompactOperator (T a * T b - T (a*b)))
+    (A B : Matrix ι ι R) :
+    IsCompactOperator
+      (matrixAmplification (fun i j => T (A i j)) * matrixAmplification (fun i j => T (B i j)) -
+        matrixAmplification (fun i j => T ((A*B) i j))) := by
+  let P : Matrix ι ι (H →L[ℂ] H) := fun i j => T (A i j)
+  let Q : Matrix ι ι (H →L[ℂ] H) := fun i j => T (B i j)
+  let R₀ : Matrix ι ι (H →L[ℂ] H) := fun i j => T ((A*B) i j)
+  have hD (i j : ι) : IsCompactOperator ((P*Q-R₀) i j) := by
+    let defect (k : ι) : H →L[ℂ] H := T (A i k) * T (B k j) - T (A i k * B k j)
+    have entry : (P*Q-R₀) i j = ∑ k, defect k := by
+      change (∑ k, T (A i k) * T (B k j)) - T (∑ k, A i k * B k j) =
+        ∑ k, (T (A i k) * T (B k j) - T (A i k * B k j))
+      rw [map_sum]
+      simp only [Finset.sum_sub_distrib]
+    rw [entry]
+    change (∑ k, defect k) ∈ compactOperator (RingHom.id ℂ) H H
+    apply Submodule.sum_mem
+    intro k _
+    exact hT (A i k) (B k j)
+  have he : matrixAmplification (P*Q-R₀) = matrixAmplification P * matrixAmplification Q - matrixAmplification R₀ :=
+    (map_sub (matrixAmplificationHom (H := H) (ι := ι)) (P*Q) R₀).trans
+      (congrArg (fun B' => B' - matrixAmplification R₀) (matrixAmplification_mul P Q))
+  change IsCompactOperator (matrixAmplification P * matrixAmplification Q - matrixAmplification R₀)
+  rw [← he]
+  exact matrixAmplification_compact (P*Q-R₀) hD
+
 end Amplification
 
 section SphereMatrices
@@ -137,27 +169,8 @@ theorem sphereMatrixToeplitz_mul_sub_compact (hm : 0 < m)
     (A B : Matrix ι ι C(HardySphere m, ℂ)) :
     IsCompactOperator (sphereMatrixToeplitz A * sphereMatrixToeplitz B -
       sphereMatrixToeplitz (A*B)) := by
-  let T := sphereToeplitzMap m
-  let P : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T (A i j)
-  let Q : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T (B i j)
-  let R : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T ((A*B) i j)
-  have hD (i j : ι) : IsCompactOperator ((P*Q-R) i j) := by
-    let defect (k : ι) := T (A i k) * T (B k j) - T (A i k * B k j)
-    have entry : (P*Q-R) i j = ∑ k, defect k := by
-      change (∑ k, T (A i k) * T (B k j)) - T (∑ k, A i k * B k j) =
-        ∑ k, (T (A i k) * T (B k j) - T (A i k * B k j))
-      rw [map_sum]
-      exact (Finset.sum_sub_distrib ..).symm
-    rw [entry]
-    change (∑ k, defect k) ∈ compactOperator (RingHom.id ℂ) (sphereHardySpace m) (sphereHardySpace m)
-    apply Submodule.sum_mem
-    intro k _
-    exact sphereToeplitz_mul_sub_compact hm (A i k) (B k j)
-  have he : matrixAmplification (P*Q-R) =
-      sphereMatrixToeplitz A * sphereMatrixToeplitz B - sphereMatrixToeplitz (A*B) :=
-    (map_sub (matrixAmplificationHom (H := sphereHardySpace m) (ι := ι)) (P*Q) R).trans
-      (congrArg (fun B' => B' - matrixAmplification R) (matrixAmplification_mul P Q))
-  exact he ▸ matrixAmplification_compact (P*Q-R) hD
+  exact matrixAmplification_symbol_defect (sphereToeplitzMap m).toLinearMap.toAddMonoidHom
+    (fun a b => sphereToeplitz_mul_sub_compact hm a b) A B
 
 private theorem compact_sub_congr_right {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
     (P Q R : H →L[ℂ] H) (h : Q=R) (hk : IsCompactOperator (P-Q)) : IsCompactOperator (P-R) :=

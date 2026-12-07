@@ -1,6 +1,5 @@
 import CriticalEmbedding.SignedPencils.P03.NativeExactRotationAtlas
-import CriticalEmbedding.SignedPencils.P04.RegisteredPhysicalMarkColumns
-import CriticalEmbedding.SignedPencils.P04.RegisteredCarriedNativeWindow
+import CriticalEmbedding.SignedPencils.P03.CarriedPhysicalFieldRows
 
 /-! # Both signs on the carried four-column packet selected by one raw rotation
 
@@ -177,9 +176,9 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
   have hreg := reg ε (by simpa only [abs_of_pos hε.1] using hε.2.trans (min_le_right _ ηB))
   refine ⟨floor,atlas,?_⟩
   intro epi g data F cols st acc
-  have fibers (i : atlas.ids) := (exists_registered_carried_graph_seed data P u graph δ₀ hu hb hiu hP hiP
-    door wk hw wt unit names (H.anchor i)).2.2
-  choose frame seed same smooth smoothSeed axisEq using fibers
+  obtain ⟨frame,seed,same,smooth,physical⟩ := native_carried_physical_field_rows (Donor:=Donor) (Copy:=Copy)
+    D raw hr z mc ρ sf θ donor sw lo hi δ C code bM recipe P u graph δ₀ hu hb hiu door wk hw wt unit
+    r μ rp up base names χ pay hP hiP ε atlas H.anchor off hreg
   obtain ⟨radius,hrad,good⟩ := chooseRaw (fun _ => bM) frame smooth plateau rank epi
   let elected : Set (RealChartSpace (finrank ℝ (OldLine n → Eu 4 →L[ℝ] Eu d))) := {ω |
     ∀ i a, a∈atlas.K i → nativeExactRegisteredAt
@@ -194,69 +193,8 @@ theorem native_carried_exact_field_election {Nmin : Fin 2 → ℕ} {Ord Donor Co
   intro Φ i doors center inv pulse B source src fourM four valid carr L fields strength initial
     w axes f order y hx x hs mark lift hlift a A j β mask printedSlow modelG
   have ha : a∈atlas.K i := ⟨lift,hlift,rfl⟩
-  have hmark : atlas.decode i a=mark :=
-    (nativeLiftDecode_coordinates (center:M) i.val.2.2 lift (atlas.source i lift hlift)).trans
-      (nativeClosedAngleMark_onto mark).choose_spec
-  have coord : x=a.1 := by
-    have hm : lift.1=inv x := congrArg Prod.fst (nativeClosedAngleMark_onto mark).choose_spec
-    change x=(extChartAt (IM n) (center:M)) lift.1
-    rw [hm]
-    exact ((extChartAt (IM n) (center:M)).right_inv hx).symm
-  have physical : (atlas.decode i a).2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw)
-      (w.scale:ℝ) (atlas.decode i a).1 := by
-    simpa only [hmark] using (rfl : mark.2.1=physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) (w.scale:ℝ) mark.1)
-  have shared (k : Fin (d-n)) : axes y (EuclideanSpace.basisFun (Fin q) ℝ (names.symm (.inr (.inr k)))) =
-      terminalWeakReader (L x) (frame i (inv x) (EuclideanSpace.basisFun (Fin (d-n)) ℝ k)) := by
-    have incl := (realizedTerminalSplit_registeredWeak data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up doors (inv x)).1
-    rw [show terminalWeakReader (L x)=_ from incl]
-    exact axisEq i (st (D.beforePulse+1)) carr (inv x) k
-  have hcol := registered_carried_native_primitive_at D raw z sf sw atlas i a ha source B fourM
-    L id names order data χ (fun x => frame i (inv x)) axes acc y w rfl shared coord physical
-    (ordinaryPositionOrder names f rfl) Fin.castSucc bM (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1)
-  have slow : nativeOpenSlowPoint (I:=IM n) (center:M) a=(inv x,pulse x) :=
-    (nativeOpenSlowPoint_on_core D atlas i a ha).trans
-      (congrArg (fun p : PaidMark n M lo hi => (p.1,p.2.2.val)) hmark)
-  have values (l : OldLine n) : modelG l =
-      (frame i (inv x)).symm (B l x (nativeFiniteAccelerationRows z a l 0)) := by
-    let read (v : M × ℝ) := (frame i v.1).symm (Φ v l (nativeFiniteAccelerationRows z a l 0))
-    exact congrArg read slow
-  have hheld : A.held=nativeMeasuredTable D raw z mc ρ θ donor sw δ C code ε mark
-      (materialChartBasis bM ((extChartAt (IM n) (center:M)).map_target hx)) order := by
-    let source' := registeredFourSlotData source B
-    let packet := registeredFourSlotData src B
-    let base' := registeredOptionalInventory D sf sw inv base
-    let angles (l : Fin (verticalSlotCount n)) (a : Fin (count n)) (k : Fin 2) :=
-      registered_elected_chart_primaries D raw hr z source' (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
-        bM x hx (w.scale:ℝ) (⟨pulse x,hs⟩ : Icc lo hi) (recv (order l)) a k
-    have hpulse := registered_physical_mark_pulse D raw names data χ inv id w.point axes acc w.C ε (w.scale:ℝ) y hs
-    apply registered_original_held_table j D raw z mc ρ θ donor sw δ C code ε mark id hr
-      data P u graph δ₀ hu hb hiu door wk hw wt unit r μ rp up inv packet base' names order χ acc off
-      doors (seed i) (same i) w rfl (ordinaryPositionOrder names f rfl) Fin.castSucc bM
-      (registeredSolvedSlotMatrix bM fields) (fun j => Pi.single j 1) y bM center
-      ((extChartAt (IM n) (center:M)).map_target hx)
-    · rfl
-    · exact fun l => hpulse.2 (order l)
-    · intro l k
-      exact (DFunLike.congr_fun (registered_solved_recipe_first recipe g names χ inv w.point axes acc bM y (order l))
-        (bM k)).trans ((registered_material_chart_first (center:M) (ContinuousLinearEquiv.refl ℝ (Eu n))
-          bM x hx (fun m => g m (order l)) (hreg (order l))).2 k)
-    · exact fun l a k => (angles l a k).1
-    · exact fun l a k => (angles l a k).2.1
-    · exact fun l a k t => (angles l a k).2.2 t
-  have tableEq (p p' : PaidMark n M lo hi) (eq : p=p')
-      (hp : p.1∈(extChartAt (IM n) (center:M)).source)
-      (hp' : p'.1∈(extChartAt (IM n) (center:M)).source) :
-      nativeMeasuredTable D raw z mc ρ θ donor sw δ C code ε p (materialChartBasis bM hp) order =
-      nativeMeasuredTable D raw z mc ρ θ donor sw δ C code ε p' (materialChartBasis bM hp') order := by
-    subst p'
-    rfl
-  have held : A.held=nativeAtlasHeld D raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a :=
-    hheld.trans ((tableEq mark (atlas.decode i a) hmark.symm _ _).trans
-      (nativeAtlasHeld_on_core D raw z bM mc ρ θ donor sw δ C code lo hi ε atlas i a ha).symm)
-  have primitive (h) : registeredPrimitiveResidual A h=
-      ∑ l, originalMaskedSquareEntry (terminalCovectorBasis bM) β mask l h • modelG l := by
-    simpa only [values] using hcol h
-  refine ⟨slow,rfl,rfl,held,primitive,registered_residual_eq_exact_columns A β mask modelG primitive,?_⟩
+  obtain ⟨hs,hpr,hsp,held,primitive,residual⟩ := physical Φ i doors source initial y hx hs hlift
+  refine ⟨hs,hpr,hsp,held,primitive,residual,?_⟩
   intro ω selected matchReadings
   exact (selected i a ha).2 A j rfl held (fun h => by simpa only [← matchReadings] using primitive h)
 

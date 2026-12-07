@@ -31,13 +31,31 @@ private theorem blockNorm_le {m : ℕ} (γ : Fin m → ℕ) : ‖hardyKoszulBloc
 def hardyKoszulDirac (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
   lp.mapCLM 2 hardyKoszulBlock zero_le_one blockNorm_le
 
+private theorem parity_norm_for_face_enumeration {ι : Type*} [Fintype ι] [LinearOrder ι]
+    (f : Fintype (KoszulFaces ι)) (x : KoszulFaceSpace ι) :
+    @norm _ (@PiLp.instNorm 2 (KoszulFaces ι) (fun _ => ℂ) f (fun _ => Complex.instNorm))
+      (koszulBlockParity x) =
+    @norm _ (@PiLp.instNorm 2 (KoszulFaces ι) (fun _ => ℂ) f (fun _ => Complex.instNorm))
+      x := by
+  have hf : f = (inferInstance : Fintype (KoszulFaces ι)) := Subsingleton.elim _ _
+  rw [hf]
+  exact koszulBlockParity_norm x
+
+private def blockParityIsometry {m : ℕ} (γ : Fin m → ℕ) :
+    KoszulBlock γ →ₗᵢ[ℂ] KoszulBlock γ where
+  toLinearMap := koszulBlockParity (ι := KoszulSupport γ)
+  norm_map' x := parity_norm_for_face_enumeration (ι := KoszulSupport γ) _ x
+
+private def hilbertSumIsometryMap {α : Type*} (E : α → Type*) [∀ i, NormedAddCommGroup (E i)]
+    [∀ i, NormedSpace ℂ (E i)] (P : ∀ i, E i →ₗᵢ[ℂ] E i) : lp E 2 →L[ℂ] lp E 2 :=
+  lp.mapCLM 2 (fun i => (P i).toContinuousLinearMap) zero_le_one (fun i => by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    change ‖P i x‖ ≤ 1 * ‖x‖
+    rw [(P i).norm_map, one_mul])
+
 def hardyKoszulParity (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
-  lp.mapCLM 2 (fun γ : Fin m → ℕ =>
-    LinearMap.toContinuousLinearMap (koszulBlockParity (ι := KoszulSupport γ)))
-    zero_le_one (fun γ => by
-      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-      intro x
-      simpa only [one_mul] using (koszulBlockParity_norm x).le)
+  hilbertSumIsometryMap (KoszulBlock (m := m)) blockParityIsometry
 
 theorem hardyKoszulParity_involution (m : ℕ) (x : HardyKoszulHilbert m) :
     hardyKoszulParity m (hardyKoszulParity m x) = x := by
@@ -74,9 +92,9 @@ private theorem hardyKoszul_defect_compact (m : ℕ) :
     IsCompactOperator ((hardyKoszulDirac m).comp (hardyKoszulDirac m) -
       ContinuousLinearMap.id ℂ (HardyKoszulHilbert m)) := by
   rw [hardyKoszulDirac_square]
-  have h : IsCompactOperator (vacuumProjection m) :=
-    (isCompactOperator_of_locallyCompactSpace_dom (vacuumInjection m)).comp_clm
-      (lp.evalCLM ℂ (KoszulBlock (m := m)) 2 0)
+  have h₀ : IsCompactOperator (lp.evalCLM ℂ (KoszulBlock (m := m)) 2 0) :=
+    isCompactOperator_of_locallyCompactSpace_dom _
+  have h : IsCompactOperator (vacuumProjection m) := h₀.clm_comp (vacuumInjection m)
   exact h.neg
 
 abbrev HardyKoszulEven (m : ℕ) := signSector (hardyKoszulParity m) 1
