@@ -142,11 +142,25 @@ private theorem relativeChartJetAt
     · apply ContinuousLinearMap.ext
       rintro ⟨r, h⟩
       change D (0, h) + r • D (1, 0) = D (r, h)
+      have hs₁ : r • ((1 : ℝ), (0 : E)) = (r, 0) := by
+        apply Prod.ext
+        · change r * 1 = r
+          exact mul_one r
+        · change r • (0 : E) = 0
+          exact smul_zero r
       have hr : r • D (1, 0) = D (r, 0) := by
-        simpa only [Prod.smul_mk, smul_eq_mul, mul_one, smul_zero] using
-          (D.map_smul r ((1 : ℝ), (0 : E))).symm
-      rw [hr, ← map_add]
-      simp
+        exact (D.map_smul r ((1 : ℝ), (0 : E))).symm.trans (congrArg (fun z : X ↦ D z) hs₁)
+      have hadd : ((0 : ℝ), h) + (r, (0 : E)) = (r, h) := by
+        apply Prod.ext
+        · change 0 + r = r
+          exact zero_add r
+        · change h + 0 = h
+          exact add_zero h
+      calc
+        D (0, h) + r • D (1, 0) = D (0, h) + D (r, 0) :=
+          congrArg (fun y : Y ↦ D (0, h) + y) hr
+        _ = D (((0 : ℝ), h) + (r, (0 : E))) := (D.map_add _ _).symm
+        _ = D (r, h) := congrArg (fun z : X ↦ D z) hadd
   let s : ℝˣ := Units.mk0 (η w.1) hs
   let ev : Y ≃L[ℝ] Y := s • ContinuousLinearEquiv.refl ℝ Y
   let ed : (X →L[ℝ] Y) ≃L[ℝ] (X →L[ℝ] Y) := s • ContinuousLinearEquiv.refl ℝ (X →L[ℝ] Y)
@@ -165,8 +179,10 @@ private theorem relativeChartJetAt
     · apply ContinuousLinearMap.ext
       intro h
       exact DFunLike.congr_fun hf.fderiv h
-  have hjet := (weighted.toContinuousLinearMap.hasFDerivAt.comp (f := fun b ↦ raw (scan b)) a
-    (raw.hasFDerivAt.comp (f := scan) a hscan)).const_add base
+  have hjet : HasFDerivAt (fun b : P ↦ base + weighted (raw (scan b)))
+      (weighted.toContinuousLinearMap.comp (raw.comp dscan)) a :=
+    (weighted.toContinuousLinearMap.hasFDerivAt.comp (f := fun b ↦ raw (scan b)) a
+      (raw.hasFDerivAt.comp (f := scan) a hscan)).const_add base
   change Function.Surjective (fderiv ℝ (fun b ↦ (f b w, fderiv ℝ (f b) w)) a)
   rw [funext hread, hjet.fderiv]
   exact weighted.surjective.comp (hraw.comp hscanOnto)
@@ -250,13 +266,13 @@ theorem exists_relative_submersive_spacetime_jet_family
         contDiff_fst.contMDiff.contMDiffOn
       have hx : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, E) ∞ (Prod.snd : ℝ × E → E) W :=
         contDiff_snd.contMDiff.contMDiffOn
-      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun _hz ↦ _hz.2))
+      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun _ hz ↦ hz.2))
     have hj : ContDiffOn ℝ ∞ joint S := by
       have hp : ContMDiffOn 𝓘(ℝ, P × (ℝ × E)) 𝓘(ℝ, P) ∞ (Prod.fst : P × (ℝ × E) → P) S :=
         contDiff_fst.contMDiff.contMDiffOn
       have hm : ContMDiffOn 𝓘(ℝ, P × (ℝ × E)) 𝓘(ℝ, ℝ × E) ∞
           (Prod.snd : P × (ℝ × E) → ℝ × E) S := contDiff_snd.contMDiff.contMDiffOn
-      exact (hF.comp_contMDiffOn (hp.prodMk (hpull.comp hm (fun hz ↦ hz.2)))).contDiffOn
+      exact (hF.comp_contMDiffOn (hp.prodMk (hpull.comp hm (fun _ hz ↦ hz.2)))).contDiffOn
     constructor
     · let i := ContinuousLinearMap.inr ℝ P (ℝ × E)
       let restrictD : ((P × (ℝ × E)) →L[ℝ] Y) →L[ℝ] ((ℝ × E) →L[ℝ] Y) :=
@@ -333,7 +349,7 @@ theorem exists_relative_transverse_spacetime_family
         contDiff_fst.contMDiff.contMDiffOn
       have hx : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, E) ∞ (Prod.snd : ℝ × E → E) W :=
         contDiff_snd.contMDiff.contMDiffOn
-      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun hw ↦ hw.2))
+      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun _ hw ↦ hw.2))
     filter_upwards [hreg] with a ha
     intro t x hx heta hmem hz
     let w : ℝ × E := (t, e x)
@@ -537,7 +553,7 @@ theorem exists_relative_transverse_normal_spacetime_map
         contDiff_fst.contMDiff.contMDiffOn
       have hx : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, E) ∞ (Prod.snd : ℝ × E → E) O :=
         contDiff_snd.contMDiff.contMDiffOn
-      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun hw ↦ hw.2))
+      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun _ hw ↦ hw.2))
     filter_upwards [hreg] with a ha
     intro t x hx heta hz
     let w : ℝ × E := (t, e x)
@@ -674,7 +690,7 @@ theorem exists_transverse_normal_section_finite_zero_set
         (ev.contDiff.comp contDiff_fst).contMDiff.contMDiffOn
       have h₂ : ContMDiffOn 𝓘(ℝ, B × E) 𝓘(ℝ, E) ∞ (Prod.snd : B × E → E) S :=
         contDiff_snd.contMDiff.contMDiffOn
-      exact h₁.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp h₂ (fun hv ↦ hv.2.1))
+      exact h₁.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp h₂ (fun _ hv ↦ hv.2.1))
     have hf : ContDiffOn ℝ ∞ f S := (hr.comp_contMDiffOn hk).contDiffOn
     have htotal (v : B × E) (hv : v ∈ S) (hz : f v = 0) : Function.Surjective (fderiv ℝ f v) := by
       let x := e.symm v.2
