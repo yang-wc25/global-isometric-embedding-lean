@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. One pending MTJ1 node implements 27 public exports. Its new physical section proves the same Q.2 low bound before all grades, its finite-order fee before the late block/state, and the original degree-zero scalar/unit consumer with actual observed positivity and primitive envelope. Original physical raw tables, menu pattern, margin and remaining geometry/support still need their actual producers. The sole six-export run failed upstream before MTJ or its queries; all expanded MTJ exports remain natively unverified. Seven unused checks stay archived. PrescribedMetricTarget and whole build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. One pending MTJ1 node implements 28 public exports. It now shares its original numerical proof across late ranks, original label types and angular types, and proves one early scalar/unit for a finite book of actual heterogeneous templates. The original physical template coverage, raw tables, margins and remaining support/geometry still need their producers. The sole earlier six-export run failed upstream before MTJ or its queries; all expanded MTJ exports remain natively unverified. Seven unused checks stay archived. PrescribedMetricTarget and whole build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2894,7 +2894,8 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
         "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
         "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2907,7 +2908,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "twenty-seven canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-eight canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2921,17 +2922,17 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The failing upstream declarations must be repaired by their owners; then actually compile the complete MTJ1 source and execute all twenty-seven implemented public exports' named queries. The original failed native receipt is preserved.",
+        "The failing upstream declarations must be repaired by their owners; then actually compile the complete MTJ1 source and execute all twenty-eight implemented public exports' named queries. Preserve the original failed native receipt.",
         "The actual same-pair physical zero-order and finite-order target producers plus the complete uniform degree-zero scalar/unit consumer are implemented, but remain natively unverified.",
-        "The original physical comparison class must still supply the fixed actual complete-menu pattern, uniform full-column/read/mask/guard bound and positive margin, and the true smooth same-bslow weighted raw tables. The numerical consumer does not construct these data or make arbitrary iteration states compact.",
+        "The original physical comparison class must cover all later actual summands with its early finite exact template book and supply the uniform full-column/read/mask/guard bounds, positive margins and true smooth same-bslow weighted raw tables. The implemented heterogeneous consumer does not construct that physical book or make arbitrary iteration states compact.",
         "Retain actual original source-law/material coefficients, frame, cut, row conditioning, global means and local identity/support inputs; the original constructor can consume the same early unit after those remaining inputs are supplied.",
         "The actual second/fine target and higher Taylor grades remain distinct original-owner work.",
         "PrescribedMetricTarget and the whole repository build remain OPEN."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 125975,
-        "lines": 2352,
+        "chars": 139286,
+        "lines": 2566,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -2940,7 +2941,9 @@
           "CriticalEmbedding.Endpoint.NativeAngularGround"
         ],
         "source_placeholders": [],
-        "old_source_preserved": true
+        "old_source_preserved": false,
+        "original_public_interfaces_preserved": true,
+        "refactored_body_scope": "Only public24's body is specialized from the shared private original numerical proof; all prior public headers and the public25-27 bodies remain unchanged."
       },
       "native_attempts": [
         {
@@ -3686,7 +3689,7 @@
         "remains_open": "Actual C source-family construction and early uniform-family pricing remain their original owners' work; this records the exact reusable call and genuine inputs without claiming a constructed full source."
       },
       "uniform_native_data_extension": {
-        "status": "Exact frozen public head implemented with 424 appended lines in the same canonical module; no change to the prior twenty-three-export source, imports or options.",
+        "status": "Original exact public header retained; its existing proof is now shared through the private late-material factory and specialized at the same original parameters. No public input/conclusion is changed.",
         "reuse_ref": "ade8a418f4448d74aa0cb740542b4cc8ddf8cd5c",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
         "public_lean_interface": "theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    (count dim : I → ℕ) (label : (a : I) → Fin (count a))\n    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :\n    ∃ reserve : ℝ, 0 < reserve ∧\n      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →\n        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧\n          ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)\n            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)\n            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n            (G : SpatialGaussianFamily A I)\n            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →\n          ∀ raw : E n → (a : I) →\n              (Fin (count a) → StrongDual ℝ S) ×\n                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),\n            ContDiffOn ℝ ∞ raw D.domain →\n            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →\n            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →\n            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →\n              ∃ j : Fin (count a),\n                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n          ∀ (coordinates : (z : D.domain) → (a : I) →\n              (D.row z.1).ker ≃L[ℝ] E (dim a))\n            (enumeration : (z : D.domain) → (a : I) →\n              Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),\n            (∀ (z : D.domain) (a : I),\n              enumeration z a (label a) = (G.labels z a).2) →\n            (∀ (z : D.domain) (a : I) (j : Fin (count a)),\n              (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →\n            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →\n            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧\n            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧\n            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →\n              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →\n                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →\n                  0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2",
@@ -3775,7 +3778,7 @@
           "Full higher-grade/source-family and whole-B quadrature remain with the original owners; exact main theorem and whole build remain open."
         ],
         "existing_reuse": "All needed base GE and Mathlib APIs are already reachable through the existing MTJ imports. No import of later C69/C70/C71 or new runtime is planned.",
-        "native_status": "All twenty-four MTJ exports and every new private dependency remain natively unverified. The sole earlier six-export attempt failed upstream before MTJ or any query. No repeat against the unchanged six known source blockers.",
+        "native_status": "All twenty-eight public MTJ exports remain natively unverified behind the original unchanged ancestors.",
         "claim_comment": 7495135393,
         "interface_freeze_commit": "cc091aee64d89cefb39c037456cafc89b7898391",
         "implementation": {
@@ -4064,7 +4067,7 @@
         }
       },
       "finite_heterogeneous_templates_extension": {
-        "status": "Exact private factory head and complete public consumer head frozen before proof bodies/refactoring; current twenty-seven-export source unchanged by this freeze.",
+        "status": "Exact frozen private/public heads implemented in the same canonical module; only the old public24 body is refactored into the shared private factory, with its header unchanged; native pending.",
         "reuse_ref": "592fccc58de39837333e7123f99fde3bdb003fd7",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
         "universe_context": "universe uMTJLabel uMTJActualLabel uMTJAngle",
@@ -4079,7 +4082,7 @@
               "original uniform_native_data_extension proof"
             ],
             "goal": "Move the existing proof into a private factory whose numeric reserve/fees precede all actual ranks, angular spaces/instances, actual label types and physical data. Use names:I equiv J only in the same original finite-sum identities.",
-            "status": "Interfaces frozen; body/refactor pending."
+            "status": "Complete canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.TEMPLATES.COMMON",
@@ -4089,7 +4092,7 @@
               "finite original template book"
             ],
             "goal": "Choose R=1+sum_t reserve_t and scalar=R*(1+incomingReaderNorm*lowTensorPrice). The one scalar precedes r,m, every late template/rank/angular choice, and every physical state.",
-            "status": "Interfaces frozen; body pending."
+            "status": "Complete canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.TEMPLATES.UNIT",
@@ -4099,7 +4102,7 @@
               "existing same-pair finite tensor fee"
             ],
             "goal": "For each actual broad order and early per-template slowPrice, use the same common scalar in every template fee and sum those fixed early fees. This gives one nonnegative unit before B/site/D/G.",
-            "status": "Interfaces frozen; body pending."
+            "status": "Complete canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.TEMPLATES.ACTUAL",
@@ -4110,7 +4113,7 @@
               "ForcingJet.increase"
             ],
             "goal": "At a late chosen template/rank/angle and unchanged actual G, prove its original same-site broad difference and original observed guard positivity, then increase only the numeric bound to the common early unit. Preserve original G.table pol and all laws/plans.",
-            "status": "Interfaces frozen; body pending."
+            "status": "Complete canonical proof body implemented; native pending."
           }
         ],
         "refactor_boundary": [
@@ -4140,7 +4143,18 @@
           "reuse_bridge": "Original private factory finite-label identity refactor and old24 specialization, preserving unchanged original G.",
           "audit": "Actual heterogeneous B consumption, early quantifiers, empty cases and the single common-scalar fee inequality."
         },
-        "native_status": "No native acceptance; all 27 currently published MTJ exports remain behind the original unchanged source blockers. The new 28th export is interface-only at this freeze."
+        "native_status": "All twenty-eight public MTJ exports and the refactored private dependencies remain natively unverified. No new target/query execution has reached them.",
+        "interface_freeze_commit": "b9f5db0c1c9cc3800b2a9b9c7e362310baf0d391",
+        "claim_comment": 7496463455,
+        "implementation": {
+          "private_factory": "The original public24 proof is moved, with its early numeric selections unchanged. Fifteen actual label reads become G.labels z (names a), and the original finite leading sum uses names.trans(G.labels z). k/J/P and their required instances occur after reserve and both fees.",
+          "old_public24": "Its exact original header remains. An eight-line body specializes the private factory at k, J=I, names=Equiv.refl I, P and Ktheta, retaining all previous public inputs and conclusions.",
+          "public_consumer": "Choose each template's original reserve, one R=1+sum reserve_t and one scalar before r,m. For each broad order and early slowPrice function, buy the two true per-template field fees and the shared same-pair tensor fee; sum fees recomputed using the one common scalar.",
+          "actual_late_data": "The original G has its actual late label type J, full names equivalence, rank and angular P/law. The same template is used on the whole domain. Existing ForcingJet.increase changes only the fee, and the original table/demand and observed guard positivity remain.",
+          "empty_cases": "R stays positive for empty T and unit is its empty sum. Empty label types retain the original fullResponse minus identity; no response fee is manually dropped.",
+          "source_scope": "No additional imports or options. Three named universe variables are added; prior public1-23 bodies and public25-27 heads/bodies remain unchanged. One private factory is shared rather than copying MTJUniform proofs.",
+          "body_lines": 89
+        }
       }
     }
   ],
@@ -4308,7 +4322,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "twenty-seven canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-eight canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

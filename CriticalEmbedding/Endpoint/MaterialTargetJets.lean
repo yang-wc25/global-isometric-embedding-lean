@@ -1845,6 +1845,155 @@ private theorem exists_native_configuration_reserve {I V : Type*} [Fintype I]
   have strict : R * bound < (1 + R) * (1 + bound) := by nlinarith only [hR, hb]
   linarith only [paid, strict, ab, neg_abs_le (response label a p H)]
 
+universe uMTJLabel uMTJActualLabel uMTJAngle
+
+private theorem exists_native_geometry_control_over_material_fibers
+    {n : ℕ} {ι M : Type*} {I : Type uMTJLabel} {S : Type} [Fintype ι] [Fintype I]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (count dim : I → ℕ) (label : (a : I) → Fin (count a))
+    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :
+    ∃ reserve : ℝ, 0 < reserve ∧
+      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →
+        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+          ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I ≃ J)
+            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]
+            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)
+            (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)
+            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)
+            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+            (G : SpatialGaussianFamily A J)
+            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →
+          ∀ raw : E n → (a : I) →
+              (Fin (count a) → StrongDual ℝ S) ×
+                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),
+            ContDiffOn ℝ ∞ raw D.domain →
+            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →
+            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →
+            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →
+              ∃ j : Fin (count a),
+                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+          ∀ (coordinates : (z : D.domain) → (a : I) →
+              (D.row z.1).ker ≃L[ℝ] E (dim a))
+            (enumeration : (z : D.domain) → (a : I) →
+              Fin (count a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),
+            (∀ (z : D.domain) (a : I),
+              enumeration z a (label a) = (G.labels z (names a)).2) →
+            (∀ (z : D.domain) (a : I) (j : Fin (count a)),
+              (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →
+            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),
+              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+            (∀ (z : D.domain) (a : I),
+              (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
+            (∀ (z : D.domain) (a : I),
+              (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
+            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧
+            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →
+              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z (names a)).1 = 1 →
+                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →
+                  0 < (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
+  classical
+  let K := MTJUniform.marginSet (V := StrongDual ℝ S) count dim M₀ γ
+  let W := MTJUniform.signedSet (V := StrongDual ℝ S) count dim
+  have openW : IsOpen W := MTJUniform.signedSet_open (V := StrongDual ℝ S) count dim label
+  have compactK : IsCompact K := MTJUniform.marginSet_compact (V := StrongDual ℝ S) count dim M₀ γ
+  have inside : K ⊆ W := MTJUniform.marginSet_subset (V := StrongDual ℝ S) count dim M₀ γ hγ
+  obtain ⟨reserve, reservePos, reservePaid⟩ :=
+    exists_native_configuration_reserve (V := StrongDual ℝ S) count dim label M₀ γ hγ
+  refine ⟨reserve, reservePos, ?_⟩
+  intro N slowPrice slowOne
+  obtain ⟨C₀, hC₀, pay₀⟩ := exists_native_material_pullback_price n N openW compactK inside
+    (MTJUniform.fullOffset label) (MTJUniform.fullOffset_smooth (V := StrongDual ℝ S) count dim label)
+    slowPrice slowOne
+  obtain ⟨Cᵤ, hCᵤ, payᵤ⟩ := exists_native_material_pullback_price n N openW compactK inside
+    (MTJUniform.fullResponse label) (MTJUniform.fullResponse_smooth (V := StrongDual ℝ S) count dim label)
+    slowPrice slowOne
+  refine ⟨C₀, Cᵤ, hC₀, hCᵤ, ?_⟩
+  intro k J _ names P _ _ _ _ _ Kθ site i σ F D A G bslow v fit raw smooth bound slow
+    margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  have inK : MapsTo raw D.domain K := fun x hx ↦ ⟨bound x hx, margin x hx⟩
+  have readSelected (z : D.domain) (a : I) (q : ℕ) (C : ℝ) (H : StrongDual ℝ S) :
+      (A z).selected q C H (G.labels z (names a)).1 (G.labels z (names a)).2 =
+        (if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0) *
+          MTJUniform.weight label a (raw z.1) + MTJUniform.response label a (raw z.1) H := by
+    let Q := (A z).menu (G.labels z (names a)).1
+    let p := fun j : Fin (count a) ↦ coordinates z a
+      (D.projectMean z.1 z.2 (Q.column (enumeration z a j)))
+    let base : ℝ := if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0
+    let mask : ℝ := (raw z.1 a).2.2.1
+    have rows : p = MTJUniform.vec (raw z.1) a := by
+      funext j
+      exact ((sameRead z a ((raw z.1 a).1 j)).trans
+        (congrArg (fun W : StrongDual ℝ S ↦ coordinates z a (D.projectMean z.1 z.2 W))
+          (sameColumn z a j))).symm
+    have ht := Q.intensity_eq_in_coordinates ((A z).signed (G.labels z (names a)).1)
+      (enumeration z a) (coordinates z a) base mask H (label a)
+    change Q.intensity base mask H (enumeration z a (label a)) =
+      base * Real.exp (inner ℝ (p (label a)) (matrixExponentialMomentInverse p 0)) +
+      mask^2 * inner ℝ (p (label a)) ((matrixExponentialHessian p 0).inverse
+        (coordinates z a (D.projectMean z.1 z.2 H))) at ht
+    rw [rows, ← sameRead z a H, named z a] at ht
+    change Q.intensity (if q = 0 then C * ((A z).guard (G.labels z (names a)).1)^2 else 0)
+      ((A z).mask (G.labels z (names a)).1) H (G.labels z (names a)).2 = _
+    rw [← sameGuard z a, ← sameMask z a]
+    exact ht
+  have namedLeading (z : D.domain)
+      (t : (b : Fin (A z).count) → Fin ((A z).menu b).count → ℝ) :
+      (A z).leading t = ∑ a : I, t (G.labels z (names a)).1 (G.labels z (names a)).2 • (raw z.1 a).1 (label a) := by
+    let term (u : (b : Fin (A z).count) × Fin ((A z).menu b).count) : StrongDual ℝ S :=
+      t u.1 u.2 • ((A z).menu u.1).column u.2
+    calc
+      (A z).leading t = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a : I, term (G.labels z (names a)) := ((names.trans (G.labels z)).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        dsimp only [term]
+        rw [sameColumn z a (label a), named z a]
+  have offSame : EqOn (D.zeroMeanOffset A) (MTJUniform.fullOffset label ∘ raw) D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanOffset, dif_pos hx]
+    change (A z).leading ((A z).selected 0 1 (0 : StrongDual ℝ S)) =
+      ∑ a : I, ((raw z.1 a).2.2.2^2 * MTJUniform.weight label a (raw z.1)) • (raw z.1 a).1 (label a)
+    rw [namedLeading]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [readSelected]
+    simp only [if_pos rfl, one_mul, map_zero, add_zero]
+  have respSame : EqOn (D.zeroMeanResponse A) (MTJUniform.fullResponse label ∘ raw) D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanResponse, dif_pos hx]
+    apply ContinuousLinearMap.ext
+    intro H
+    change (A z).leading ((A z).selected 1 0 H) - H =
+      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
+        (∑ a : I, (MTJUniform.response label a (raw z.1)).smulRight ((raw z.1 a).1 (label a))) - H
+    rw [map_sum, namedLeading]
+    apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
+    apply Finset.sum_congr rfl
+    intro a _
+    change (A z).selected 1 0 H (G.labels z (names a)).1 (G.labels z (names a)).2 • (raw z.1 a).1 (label a) =
+      MTJUniform.response label a (raw z.1) H • (raw z.1 a).1 (label a)
+    rw [readSelected]
+    simp only [if_neg (by decide : (1 : ℕ) ≠ 0), zero_mul, zero_add]
+  have positive (bound C : ℝ) (hb : 0 ≤ bound) (hC : reserve * (1 + bound) ≤ C)
+      (z : D.domain) (a : I) (plateau : (A z).guard (G.labels z (names a)).1 = 1)
+      (H : StrongDual ℝ S) (hH : ‖H‖ ≤ bound) :
+      0 < (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2 := by
+    have one : (raw z.1 a).2.2.2 = 1 := (sameGuard z a).trans plateau
+    rw [readSelected]
+    simpa only [if_pos rfl, one, one_pow, mul_one] using
+      (reservePaid (raw z.1) (inK z.2) a bound C hb hC H hH)
+  exact ⟨ForcingJet.congr D.openDomain Set.Subset.rfl
+      (pay₀ D.domain D.openDomain bslow v fit raw smooth inK slow) offSame,
+    ForcingJet.congr D.openDomain Set.Subset.rfl
+      (payᵤ D.domain D.openDomain bslow v fit raw smooth inK slow) respSame,
+    positive⟩
+
 /-- Uniform control of the original mean from its actual finite numerical data.
 The positive reserve precedes all finite orders and every later physical menu. -/
 theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
@@ -1893,105 +2042,13 @@ theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
               ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →
                 ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →
                   0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2 := by
-  classical
-  let K := MTJUniform.marginSet (V := StrongDual ℝ S) count dim M₀ γ
-  let W := MTJUniform.signedSet (V := StrongDual ℝ S) count dim
-  have openW : IsOpen W := MTJUniform.signedSet_open (V := StrongDual ℝ S) count dim label
-  have compactK : IsCompact K := MTJUniform.marginSet_compact (V := StrongDual ℝ S) count dim M₀ γ
-  have inside : K ⊆ W := MTJUniform.marginSet_subset (V := StrongDual ℝ S) count dim M₀ γ hγ
-  obtain ⟨reserve, reservePos, reservePaid⟩ :=
-    exists_native_configuration_reserve (V := StrongDual ℝ S) count dim label M₀ γ hγ
+  obtain ⟨reserve, reservePos, prices⟩ :=
+    exists_native_geometry_control_over_material_fibers (n := n) (ι := ι) (M := M) (S := S)
+      count dim label M₀ γ hM₀ hγ
   refine ⟨reserve, reservePos, ?_⟩
   intro N slowPrice slowOne
-  obtain ⟨C₀, hC₀, pay₀⟩ := exists_native_material_pullback_price n N openW compactK inside
-    (MTJUniform.fullOffset label) (MTJUniform.fullOffset_smooth (V := StrongDual ℝ S) count dim label)
-    slowPrice slowOne
-  obtain ⟨Cᵤ, hCᵤ, payᵤ⟩ := exists_native_material_pullback_price n N openW compactK inside
-    (MTJUniform.fullResponse label) (MTJUniform.fullResponse_smooth (V := StrongDual ℝ S) count dim label)
-    slowPrice slowOne
-  refine ⟨C₀, Cᵤ, hC₀, hCᵤ, ?_⟩
-  intro site i σ F D A G bslow v fit raw smooth bound slow margin coordinates enumeration named
-    sameColumn sameRead sameMask sameGuard
-  have inK : MapsTo raw D.domain K := fun x hx ↦ ⟨bound x hx, margin x hx⟩
-  have readSelected (z : D.domain) (a : I) (q : ℕ) (C : ℝ) (H : StrongDual ℝ S) :
-      (A z).selected q C H (G.labels z a).1 (G.labels z a).2 =
-        (if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0) *
-          MTJUniform.weight label a (raw z.1) + MTJUniform.response label a (raw z.1) H := by
-    let Q := (A z).menu (G.labels z a).1
-    let p := fun j : Fin (count a) ↦ coordinates z a
-      (D.projectMean z.1 z.2 (Q.column (enumeration z a j)))
-    let base : ℝ := if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0
-    let mask : ℝ := (raw z.1 a).2.2.1
-    have rows : p = MTJUniform.vec (raw z.1) a := by
-      funext j
-      exact ((sameRead z a ((raw z.1 a).1 j)).trans
-        (congrArg (fun W : StrongDual ℝ S ↦ coordinates z a (D.projectMean z.1 z.2 W))
-          (sameColumn z a j))).symm
-    have ht := Q.intensity_eq_in_coordinates ((A z).signed (G.labels z a).1)
-      (enumeration z a) (coordinates z a) base mask H (label a)
-    change Q.intensity base mask H (enumeration z a (label a)) =
-      base * Real.exp (inner ℝ (p (label a)) (matrixExponentialMomentInverse p 0)) +
-      mask^2 * inner ℝ (p (label a)) ((matrixExponentialHessian p 0).inverse
-        (coordinates z a (D.projectMean z.1 z.2 H))) at ht
-    rw [rows, ← sameRead z a H, named z a] at ht
-    change Q.intensity (if q = 0 then C * ((A z).guard (G.labels z a).1)^2 else 0)
-      ((A z).mask (G.labels z a).1) H (G.labels z a).2 = _
-    rw [← sameGuard z a, ← sameMask z a]
-    exact ht
-  have namedLeading (z : D.domain)
-      (t : (b : Fin (A z).count) → Fin ((A z).menu b).count → ℝ) :
-      (A z).leading t = ∑ a : I, t (G.labels z a).1 (G.labels z a).2 • (raw z.1 a).1 (label a) := by
-    let term (u : (b : Fin (A z).count) × Fin ((A z).menu b).count) : StrongDual ℝ S :=
-      t u.1 u.2 • ((A z).menu u.1).column u.2
-    calc
-      (A z).leading t = ∑ u, term u := (Fintype.sum_sigma term).symm
-      _ = ∑ a : I, term (G.labels z a) := ((G.labels z).sum_comp term).symm
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro a _
-        dsimp only [term]
-        rw [sameColumn z a (label a), named z a]
-  have offSame : EqOn (D.zeroMeanOffset A) (MTJUniform.fullOffset label ∘ raw) D.domain := by
-    intro x hx
-    let z : D.domain := ⟨x,hx⟩
-    rw [NormalMeanChart.zeroMeanOffset, dif_pos hx]
-    change (A z).leading ((A z).selected 0 1 (0 : StrongDual ℝ S)) =
-      ∑ a : I, ((raw z.1 a).2.2.2^2 * MTJUniform.weight label a (raw z.1)) • (raw z.1 a).1 (label a)
-    rw [namedLeading]
-    apply Finset.sum_congr rfl
-    intro a _
-    rw [readSelected]
-    simp only [if_pos rfl, one_mul, map_zero, add_zero]
-  have respSame : EqOn (D.zeroMeanResponse A) (MTJUniform.fullResponse label ∘ raw) D.domain := by
-    intro x hx
-    let z : D.domain := ⟨x,hx⟩
-    rw [NormalMeanChart.zeroMeanResponse, dif_pos hx]
-    apply ContinuousLinearMap.ext
-    intro H
-    change (A z).leading ((A z).selected 1 0 H) - H =
-      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
-        (∑ a : I, (MTJUniform.response label a (raw z.1)).smulRight ((raw z.1 a).1 (label a))) - H
-    rw [map_sum, namedLeading]
-    apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
-    apply Finset.sum_congr rfl
-    intro a _
-    change (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2 • (raw z.1 a).1 (label a) =
-      MTJUniform.response label a (raw z.1) H • (raw z.1 a).1 (label a)
-    rw [readSelected]
-    simp only [if_neg (by decide : (1 : ℕ) ≠ 0), zero_mul, zero_add]
-  have positive (bound C : ℝ) (hb : 0 ≤ bound) (hC : reserve * (1 + bound) ≤ C)
-      (z : D.domain) (a : I) (plateau : (A z).guard (G.labels z a).1 = 1)
-      (H : StrongDual ℝ S) (hH : ‖H‖ ≤ bound) :
-      0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2 := by
-    have one : (raw z.1 a).2.2.2 = 1 := (sameGuard z a).trans plateau
-    rw [readSelected]
-    simpa only [if_pos rfl, one, one_pow, mul_one] using
-      (reservePaid (raw z.1) (inK z.2) a bound C hb hC H hH)
-  exact ⟨ForcingJet.congr D.openDomain Set.Subset.rfl
-      (pay₀ D.domain D.openDomain bslow v fit raw smooth inK slow) offSame,
-    ForcingJet.congr D.openDomain Set.Subset.rfl
-      (payᵤ D.domain D.openDomain bslow v fit raw smooth inK slow) respSame,
-    positive⟩
+  obtain ⟨C₀, Cᵤ, hC₀, hCᵤ, geometry⟩ := prices N slowPrice slowOne
+  exact ⟨C₀, Cᵤ, hC₀, hCᵤ, geometry k I (Equiv.refl I) P Kθ⟩
 
 /-- The same physical pair has a zero-order tensor price before every later kernel grade. -/
 theorem exists_physicalMixedSite_demand_norm_bound
@@ -2335,6 +2392,163 @@ theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices
   refine ⟨difference, ?_, ?_⟩
   · intro z hz a plateau
     apply positive cap scalar capNonneg le_rfl z a plateau (D.readGlobalMeanTensor site.demand z.1)
+    rw [D.readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
+    exact ((integerFeedbackStressRead stress).le_opNorm _).trans
+      (mul_le_mul_of_nonneg_left (low i z.1 hz) (norm_nonneg _))
+  · have hδ : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+    have hδ₁ : site.δ ≤ 1 := Real.rpow_le_one site.positive.le site.small site.exponent_nonneg
+    have hδgain : (1 : ℝ) ≤ site.δ ^ (-1 : ℝ) := by
+      simpa only [Real.rpow_zero] using
+        (Real.rpow_le_rpow_of_exponent_ge hδ hδ₁ (by norm_num : (-1 : ℝ) ≤ 0))
+    calc
+      (unit : ℝ) = (unit : ℝ) * 1 := (mul_one _).symm
+      _ ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) :=
+        mul_le_mul_of_nonneg_left hδgain unit.property
+
+/-- One early original scalar and primitive fee for all admitted finite material templates. -/
+open scoped NNReal in
+theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates
+    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]
+    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))
+    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →
+        let kernelGrade := Checks.outputGrade (blockExponent r)
+        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3
+        ∃ unit : ℝ≥0,
+          ∀ (t : T) (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]
+            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)
+            (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})
+            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),
+            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →
+          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)
+            (smallFine : 2*fine ≤ blockExponent r/4096)
+            (p : PhysicalIterationState (n:=n) (M:=M))
+            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),
+            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →
+            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →
+            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+              smallFine p phase wavelength
+            let v : {t : ℝ // 0 < t} :=
+              ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),
+              D.stress = stress →
+            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+              (G : SpatialGaussianFamily A J)
+              (pol : ∀ j : J, GaussianSourcePlan.EnergyAgreement (G.plan j) (G.measureData j))
+              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →
+            ∀ raw : E n → (a : I t) →
+                (Fin (count t a) → StrongDual ℝ S) ×
+                  ((StrongDual ℝ S →L[ℝ] E (dim t a)) × (ℝ × ℝ)),
+              ContDiffOn ℝ ∞ raw D.domain →
+              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀ t) →
+              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice t) →
+              (∀ x ∈ D.domain, ∀ a : I t, ∀ u : E (dim t a), ‖u‖ = 1 →
+                ∃ j : Fin (count t a),
+                  γ t ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+            ∀ (coordinates : (z : D.domain) → (a : I t) →
+                (D.row z.1).ker ≃L[ℝ] E (dim t a))
+              (enumeration : (z : D.domain) → (a : I t) →
+                Fin (count t a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),
+              (∀ (z : D.domain) (a : I t), enumeration z a (label t a) = (G.labels z (names a)).2) →
+              (∀ (z : D.domain) (a : I t) (j : Fin (count t a)),
+                (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →
+              (∀ (z : D.domain) (a : I t) (H : StrongDual ℝ S),
+                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →
+              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →
+              ForcingJet N v D.domain (D.domain ∩ site.obs i)
+                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧
+              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I t,
+                (A z).guard (G.labels z (names a)).1 = 1 →
+                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)
+                  (G.labels z (names a)).1 (G.labels z (names a)).2) ∧
+              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ) := by
+  classical
+  have buy (t : T) :
+      ∃ reserve : ℝ, 0 < reserve ∧
+        ∀ (order : ℕ) (price : ℝ), 1 ≤ price →
+          ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+            ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)
+              (P : Type uMTJAngle), _ :=
+    exists_native_geometry_control_over_material_fibers
+      (n := n) (ι := ι) (M := M) (S := S)
+      (count t) (dim t) (label t) (M₀ t) (γ t) (hM₀ t) (hγ t)
+  choose reserve hReserve geometryPrices using buy
+  obtain ⟨Cₜ, hCₜ, lowPrice⟩ :=
+    exists_physicalMixedSite_demand_norm_bound (κ := ℕ ⊕ ℕ) atlas
+  let cap := ‖integerFeedbackStressRead stress‖ * Cₜ
+  have capNonneg : 0 ≤ cap := mul_nonneg (norm_nonneg _) hCₜ
+  let R : ℝ := 1 + ∑ t : T, reserve t
+  have sumNonneg : 0 ≤ ∑ t : T, reserve t :=
+    Finset.sum_nonneg (fun t _ ↦ (hReserve t).le)
+  have Rpos : 0 < R := add_pos_of_pos_of_nonneg zero_lt_one sumNonneg
+  have hRt (t : T) : reserve t ≤ R := by
+    have h : reserve t ≤ ∑ u : T, reserve u :=
+      Finset.single_le_sum (f := reserve) (fun u _ ↦ (hReserve u).le) (Finset.mem_univ t)
+    dsimp only [R]
+    linarith only [h]
+  let scalar := R * (1 + cap)
+  have scalarPos : 0 < scalar := mul_pos Rpos (add_pos_of_pos_of_nonneg zero_lt_one capNonneg)
+  have paidScalar (t : T) : reserve t * (1 + cap) ≤ scalar :=
+    mul_le_mul_of_nonneg_right (hRt t) (add_nonneg zero_le_one capNonneg)
+  refine ⟨scalar, scalarPos, ?_⟩
+  intro r m slowPrice slowOne kernelGrade N
+  choose C₀ Cᵤ hC₀ hCᵤ geometry using (fun t : T ↦ geometryPrices t N (slowPrice t) (slowOne t))
+  obtain ⟨Eₙ, hEₙ, highPrice⟩ :=
+    exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ) atlas kernelGrade N
+  let fee (t : T) : ℝ :=
+    |scalar| * C₀ t + (2 : ℝ)^N * Cᵤ t * (‖integerFeedbackStressRead stress‖ * Eₙ)
+  have feeNonneg (t : T) : 0 ≤ fee t :=
+    add_nonneg (mul_nonneg (abs_nonneg _) (hC₀ t))
+      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) N) (hCᵤ t))
+        (mul_nonneg (norm_nonneg _) hEₙ))
+  let unit : ℝ≥0 := ⟨∑ t : T, fee t, Finset.sum_nonneg (fun t _ ↦ feeNonneg t)⟩
+  have paidFee (t : T) : fee t ≤ (unit : ℝ) :=
+    Finset.single_le_sum (f := fee) (fun u _ ↦ feeNonneg u) (Finset.mem_univ t)
+  refine ⟨unit, ?_⟩
+  intro t k J _ names P _ _ _ _ _ Kθ win c s hs B hgrade exponent g Fstar hF μ hμ hμ₁ fine
+    hfine smallFine p phase wavelength standard buffer site v i D sameStress A G pol bslow fitSlow
+    raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn sameRead sameMask sameGuard
+  obtain ⟨off, resp, positive⟩ := geometry t k J names P Kθ site i site.slope site.G D A G
+    bslow v fitSlow raw rawSmooth rawNorm rawJets margin coordinates enumeration named sameColumn
+    sameRead sameMask sameGuard
+  have expo : p.incomingExponent + (B r).ε ≤ blockExponent r * (1 / 2 : ℝ) := by
+    linarith only [standard.feedback_margin exponent, physicalFeedbackMargin_pos r]
+  have fit : (v : ℝ) ≤ p.width * p.amplitude ^ (B r).ε := by
+    change Real.sqrt (p.amplitude ^ blockExponent r) ≤
+      p.amplitude ^ p.incomingExponent * p.amplitude ^ (B r).ε
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul p.positive.le, ← Real.rpow_add p.positive]
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le expo
+  have high := highPrice win c s hs (B r) hgrade g Fstar hF μ hμ hμ₁ r fine hfine
+    smallFine p phase wavelength standard.1 buffer v fit i
+  have low := lowPrice win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine
+    smallFine p phase wavelength standard.1 buffer
+  let Z := D.domain ∩ site.obs i
+  have inside : Z ⊆ D.domain := fun _ hx ↦ hx.1
+  have narrow {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {f : E n → V} {fee : ℝ} (paid : ForcingJet N v D.domain D.domain f fee) :
+      ForcingJet N v D.domain Z f fee :=
+    ⟨paid.smooth, paid.budget.1, paid.budget.2.1, fun j hj x hx ↦ paid.budget.2.2 j hj x (inside hx)⟩
+  have target : ForcingJet N v D.domain Z (chartTensorField (site.chart i) site.demand.val) Eₙ :=
+    ⟨high.smooth.mono D.inside, high.budget.1.mono D.inside, high.budget.2.1,
+      fun j hj x hx ↦ high.budget.2.2 j hj x hx.2⟩
+  have difference := (G.table pol).zeroDifference_forcingJet_of_offset_response
+    site.demand scalar N v Z inside (C₀ t) (Cᵤ t) Eₙ (narrow off) (narrow resp) target
+  rw [sameStress] at difference
+  refine ⟨difference.increase (paidFee t), ?_, ?_⟩
+  · intro z hz a plateau
+    apply positive cap scalar capNonneg (paidScalar t) z a plateau
+      (D.readGlobalMeanTensor site.demand z.1)
     rw [D.readGlobalMeanTensor_eq_fixedStressRead site.demand, Function.comp_apply, sameStress]
     exact ((integerFeedbackStressRead stress).le_opNorm _).trans
       (mul_le_mul_of_nonneg_left (low i z.1 hz) (norm_nonneg _))

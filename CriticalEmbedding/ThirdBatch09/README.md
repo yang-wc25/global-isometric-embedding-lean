@@ -2837,3 +2837,81 @@ blockers. No duplicate known-failing native request was submitted.
 The only expanded MTJ build attempt remains the original upstream
 failure; the new interface and 27 published exports are unverified.
 Pending B scope is untouched. Theorem1 and whole build remain OPEN.
+
+## Canonical heterogeneous-template physical price
+
+The exact interfaces frozen at b9f5db0c1c9cc3800b2a9b9c7e362310baf0d391,
+Issue 3 comment 7496463455, now have their complete implementations
+in MaterialTargetJets.lean. The file is 2566 lines with 28 public
+exports; this change adds 214 net lines and only one public theorem.
+It remains the same pending MTJ1 node. No native acceptance count
+has increased.
+
+The old public24 header is preserved exactly. Its original numeric
+proof now resides in the private
+exists_native_geometry_control_over_material_fibers. The early
+reserve and two field-price purchases are unchanged. Actual rank,
+label type and angular space arrive after those choices. The original
+selected and leading identities use G.labels z (names a), with the
+same finite sum reindexed by names.trans (G.labels z). No new G,
+table, plan or measure is constructed. Public24 is a direct
+specialization at its original types and identity label equivalence.
+
+The new whole physical consumer first buys each template's original
+reserve and chooses R=1+sum_t reserve_t. Its one scalar uses the
+same atlas's grade-independent tensor cap. After r,m and the true
+per-template slowPrice, it sums actual fees recomputed using that
+one scalar and the same-pair high tensor price. Each late original
+difference is paid by its own term, then by the common unit using
+ForcingJet.increase. Strict selected positivity uses the corresponding
+reserve_t<=R, and the original unit*delta^-1 envelope follows as
+before. Empty templates and labels require no artificial nonemptiness.
+
+The source reuses the earlier MTJUniform configuration and analytic
+proofs. Its eight imports and options are unchanged. The old first
+23 public bodies and the just-published 25/26/27 heads and bodies
+remain unchanged. The only new module context is the three named
+universe variables for template labels, actual labels and angular
+types. The type inference hole in the local buy annotation is fixed
+by the full private-factory right-hand side; no unproved mathematical
+assumption or proof placeholder is introduced.
+
+### Original varying-rank summands
+
+For each original physical summand, supply its one template t, its
+actual rank, actual label type J and full names equivalence, and its
+own original angle type, measure, plans and table. The selected
+template must work throughout that D.domain. The raw field still
+uses complete original columns, all-covector read identities and
+the original mask/guard identities. These genuine inputs include
+the corresponding kernel dimension, positive margin and same-bslow
+jet table; neither finite rank nor pointwise template existence
+supplies them.
+
+Use the previous direct-grid consumer to construct each actual
+NormalGridMeanMaterial for the original phase-updated L, this time
+with the common unit as its declared differencePrice. That field
+then equals unit by definition. A previously built material record
+with a larger arbitrary declared price cannot be repriced merely
+from its jet estimate. The original source consumer still uses its
+actual slot assignment and original many condition, counting placed
+summands per physical cell once. Templates are only used to select
+a single admissible primitive price; they neither copy summands nor
+change their placement, support, germ or original angular law.
+
+The earlier fixed-field C70/C71 route provides full material
+columns and graph reads at its original construction inputs. Its
+returned projected columns cannot replace those full covectors.
+Its pointwise signed window may provide a genuine early margin for
+a real common family; independently shrinking a new window for each
+late physical state does not give the required uniform coverage.
+A change of kernel-coordinate scale can preserve qualitative signs
+while its margin tends to zero, so the original coordinate and
+perturbation control still have to be supplied.
+
+All 28 expanded exports, including the refactored dependencies, remain
+natively unverified. The latest complete six-source check at b3400526
+still found the original A/B blockers unchanged. No repeated known
+failing build has been submitted and the pending B scope was not
+used as authorization to edit another owner. Exact Theorem1 and
+whole build remain OPEN; the original physical producer work continues.
