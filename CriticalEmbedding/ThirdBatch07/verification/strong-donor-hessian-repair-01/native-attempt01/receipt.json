@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T07:54:29Z",
+  "commit_sha": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 3,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks",
+    "CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks"
+  ],
+  "files": [],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery02.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt -> CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean": {
+      "bytes": 8914,
+      "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0",
+      "git_blob_sha": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6"
+    },
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery02.lean.source.txt -> CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean": {
+      "bytes": 9256,
+      "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8",
+      "git_blob_sha": "8ff6a2e3b5bab187348c4002d71bc794728f813c"
+    },
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt -> CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean": {
+      "bytes": 1661,
+      "sha256": "6464d1f1a6cb606113a3b3395b262d7d78595e0409e41b3382c5cadb3fee40b4",
+      "git_blob_sha": "087abaa67ba43daed4705f84a68291a3b330d5e9"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean": {
+      "bytes": 8914,
+      "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0",
+      "git_blob_sha": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6"
+    },
+    "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean": {
+      "bytes": 9256,
+      "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8",
+      "git_blob_sha": "8ff6a2e3b5bab187348c4002d71bc794728f813c"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean": {
+      "bytes": 1661,
+      "sha256": "6464d1f1a6cb606113a3b3395b262d7d78595e0409e41b3382c5cadb3fee40b4",
+      "git_blob_sha": "087abaa67ba43daed4705f84a68291a3b330d5e9"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks",
+      "exit_code": 1,
+      "duration_sec": 31.29,
+      "output_bytes": 54014
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 55.99
+}

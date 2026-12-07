@@ -1,0 +1,59 @@
+{
+  "state": "ACTUAL_NATIVE_FAILURE",
+  "source_ref": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "run_ref": "fdbfe8a80b5a8f0300cb8e85f55cd87f3c859464",
+  "request_comment": 7475485953,
+  "response_comment": 7475544078,
+  "receipt": {
+    "bytes": 4542,
+    "git": "cbf249de62e746f18bf7919c69f2ba30dfb100c5",
+    "sha256": "cd232d4f484d824cd3b00b59c9592eedd26b58a8d02982db054ada21103a8462",
+    "final_LF": false
+  },
+  "merged_log": {
+    "bytes": 54239,
+    "git": "e64996d332cd007241df1eb67b312c2ceefd7173",
+    "sha256": "4624ef3c0aa5a8a43e1fcbc52bfab0ab6c2a5a8ed0b5c272cdc2936f3c10bbfd",
+    "preamble_bytes": 225,
+    "actual_output": {
+      "bytes": 54014,
+      "git": "0463c8bf0feee73304cfd4100c8374999ed3e702",
+      "sha256": "8e584f17ea68749ef452a1c8552c59e990d584f945ae1b412bd5ff2e306adb02"
+    }
+  },
+  "actual_step": {
+    "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks",
+    "exit_code": 1,
+    "duration_sec": 31.29,
+    "output_bytes": 54014
+  },
+  "source_and_overlay_identities_all_six_match": true,
+  "shared_controls": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "first_failure": "StrongDonorHessianChecks.lean:36:10 and :37:4, nested CLM TopologicalSpace synthesis; :31:5 ensuing unsolved goal",
+  "built_predecessor": "NativeRadialTensorJets (15s)",
+  "witness": "UNREACHED",
+  "independent_consumer": "UNREACHED",
+  "strict_commands": "NOT RUN",
+  "target_type": null,
+  "target_axioms": null,
+  "target_private_name": null,
+  "artifact_first_hit_evidence": "The trace reports the actual producer path and LEAN_PATH; no independently hashed import-provider objects are present in this receipt.",
+  "new_acceptance": 0,
+  "Theorem1": "OPEN"
+}

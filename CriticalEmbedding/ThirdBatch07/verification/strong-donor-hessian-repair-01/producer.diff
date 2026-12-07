@@ -1,0 +1,24 @@
+--- attempt01/StrongDonorHessianChecks.lean
++++ attempt02/StrongDonorHessianChecks.lean
+@@ -33,10 +33,8 @@
+   intro Z
+   let k : ℝ := μ / (2*C)
+   let Y : D → V := fun x => b x • U x
+-  let T : (V →L[ℝ] W) →L[ℝ] (D →L[ℝ] D →L[ℝ] V) →L[ℝ] (D →L[ℝ] D →L[ℝ] W) :=
+-    (ContinuousLinearMap.compL ℝ D (D →L[ℝ] V) (D →L[ℝ] W)).comp
+-      (ContinuousLinearMap.compL ℝ D V W)
+-  let R := fun x => μ⁻¹ • T (Lft x) (fderiv ℝ (fderiv ℝ Z) x)
++  let R := fun x => μ⁻¹ •
++    ((ContinuousLinearMap.compL ℝ D V W (Lft x)).comp (fderiv ℝ (fderiv ℝ Z) x))
+   change JetBudget J nativeScale O S R _
+   have hZ : Z = fun x => k • Y x := by
+     funext x
+@@ -50,7 +48,7 @@
+   have hddZ : ContDiffOn ℝ J (fderiv ℝ (fderiv ℝ Z)) O :=
+     hdZ.fderiv_of_isOpen hO (by simp)
+   have hR : ContDiffOn ℝ J R O :=
+-    ((T.contDiff.comp_contDiffOn hLft.1).clm_apply hddZ).const_smul (μ⁻¹)
++    (((ContinuousLinearMap.compL ℝ D V W).contDiff.comp_contDiffOn hLft.1).clm_comp hddZ).const_smul (μ⁻¹)
+   have hcost : 0 ≤ B * ‖u₀‖ / (2*C^2) + 3*((2 : ℝ)^J)^2*A*B*(t*Q)/(2*C) := by
+     have ha := hLft.2.1
+     have hB := hb.2.1
