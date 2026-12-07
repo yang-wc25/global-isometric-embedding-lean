@@ -12230,3 +12230,65 @@ theorem exists_terminal_masked_initial_budget
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
+
+noncomputable section
+
+open Set Topology
+
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+/-- Nested working domains for all installation stages in each original chart.
+The terminal patch contains the prescribed compact observation set. -/
+theorem exists_installation_chart_domains {M : Type*} [TopologicalSpace M] {n m : ℕ}
+    {Atlas : Type*} (chart : Atlas → OpenPartialHomeomorph M (E n))
+    (S : Atlas → Set (E n)) (compact : ∀ a, IsCompact (S a))
+    (inside : ∀ a, S a ⊆ (chart a).target) :
+    ∃ KInit patch Kp : Atlas → Set (E n), ∃ domain : Atlas → ℕ → Set (E n),
+      ∃ K : Atlas → Fin m → Set (E n),
+      (∀ a, IsCompact (KInit a)) ∧ (∀ a, KInit a ⊆ (chart a).target) ∧
+      (∀ a, IsOpen (patch a)) ∧ (∀ a, S a ⊆ patch a) ∧ (∀ a, patch a ⊆ Kp a) ∧
+      (∀ a, IsCompact (Kp a)) ∧ (∀ a, Kp a ⊆ domain a m) ∧
+      (∀ a j, IsOpen (domain a j)) ∧ (∀ a j, domain a j ⊆ (chart a).target) ∧
+      (∀ a i, IsCompact (K a i)) ∧ (∀ a (i : Fin m), K a i ⊆ domain a i.val) ∧
+      (∀ a (i : Fin m), domain a (i.val+1) ⊆ K a i) ∧
+      (∀ a, domain a 0 ⊆ KInit a) ∧ (∀ a, patch a ⊆ (chart a).target) := by
+  classical
+  let ex (a : Atlas) : CompactExhaustion (chart a).target := by
+    letI : LocallyCompactSpace (chart a).target := (chart a).open_target.locallyCompactSpace
+    exact CompactExhaustion.choice (chart a).target
+  have seed (a : Atlas) :
+      ∃ q : ℕ, (Subtype.val : (chart a).target → E n) ⁻¹' S a ⊆ ex a q := by
+    apply (ex a).exists_superset_of_isCompact
+    apply Topology.IsEmbedding.subtypeVal.isInducing.isCompact_preimage' (compact a)
+    simpa only [Subtype.range_val] using inside a
+  choose q hq using seed
+  let P (a : Atlas) (j : ℕ) : Set (E n) := Subtype.val '' ex a (q a+j)
+  let O (a : Atlas) (j : ℕ) : Set (E n) := Subtype.val '' interior (ex a (q a+j))
+  have pCompact (a : Atlas) (j : ℕ) : IsCompact (P a j) :=
+    ((ex a).isCompact _).image continuous_subtype_val
+  have oOpen (a : Atlas) (j : ℕ) : IsOpen (O a j) :=
+    (chart a).open_target.isOpenMap_subtype_val _ isOpen_interior
+  have pTarget (a : Atlas) (j : ℕ) : P a j ⊆ (chart a).target := by
+    rintro _ ⟨x, _, rfl⟩
+    exact x.property
+  have op (a : Atlas) {i j : ℕ} (h : i ≤ j) : O a i ⊆ P a j :=
+    Set.image_mono (interior_subset.trans ((ex a).subset (by omega)))
+  have po (a : Atlas) {i j : ℕ} (h : i < j) : P a i ⊆ O a j :=
+    Set.image_mono ((ex a).subset_interior (by omega))
+  refine ⟨(fun a => P a (m+2)), (fun a => O a 1), (fun a => P a 1),
+    (fun a j => O a (m-j+2)), (fun a i => P a (m-i.val+1)),
+    (fun a => pCompact a _), (fun a => pTarget a _), (fun a => oOpen a _), ?_,
+    (fun a => op a le_rfl), (fun a => pCompact a _), (fun a => po a (by omega)),
+    (fun a j => oOpen a _), (fun a j => (op a le_rfl).trans (pTarget a _)),
+    (fun a i => pCompact a _), (fun a i => po a (by omega)), ?_,
+    (fun a => op a (by omega)), (fun a => (op a le_rfl).trans (pTarget a _))⟩
+  · intro a x hx
+    let z : (chart a).target := ⟨x, inside a hx⟩
+    have hz : z ∈ ex a (q a) := hq a (show z.val ∈ S a from hx)
+    exact ⟨z, (ex a).subset_interior_succ _ hz, rfl⟩
+  · intro a i
+    have hi := i.isLt
+    exact op a (by omega)
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
