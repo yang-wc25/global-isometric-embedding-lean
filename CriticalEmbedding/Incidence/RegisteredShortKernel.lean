@@ -159,13 +159,13 @@ def SmallRegisterRanks (K : ℕ) (w : RegisterCells O U A L B R → ℝ) : Prop 
     (Matrix.of (fun (i : {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ S}) u => w (.inr (.inr (i.val,u))))).rank =
       Fintype.card {j : B // Sum.inr (Sum.inr (Sum.inl j)) ∈ S}
 
-private def selectedRead (w : RegisterCells O U A L B R → ℝ) (oL : Matrix O L ℝ) (oR : Matrix O R ℝ)
+def selectedRead (w : RegisterCells O U A L B R → ℝ) (oL : Matrix O L ℝ) (oR : Matrix O R ℝ)
     (e : Fin v ≃ RegisteredNames O A B J) {s : ℕ} (f : Fin s ↪ Fin v) :
     (RegisteredInputs L R U J → Fin n → ℝ) →L[ℝ] RectBlock n s :=
   (selectedComplementColumns f).comp ((registeredMaterialOrder e).comp (registeredSampleMap n oL oR
     (fun i u => w (.inl (i,u))) (fun i l => w (.inr (.inl (i,l)))) (fun i r => w (.inr (.inr (i,r))))))
 
-private theorem selectedRead_surjective {K s : ℕ} (w : RegisterCells O U A L B R → ℝ)
+theorem selectedRead_surjective {K s : ℕ} (w : RegisterCells O U A L B R → ℝ)
     (hw : SmallRegisterRanks (J := J) K w) (oL : Matrix O L ℝ) (oR : Matrix O R ℝ)
     (e : Fin v ≃ RegisteredNames O A B J) (f : Fin s ↪ Fin v) (hs : s ≤ K) :
     Function.Surjective (selectedRead (n := n) w oL oR e f) := by
