@@ -8210,6 +8210,7 @@ private theorem terminal_charge_at_window (w : Window Reg ι κ G n d N) (j : κ
   classical
   simp only [Window.b, MainPacket.donors, CopyPlan.donor, Incidence.siteAmplitude,
     CopyPlan.payName, CopyPlan.slowCharge, CopyPlan.Entry, terminalNamedCharge, Fintype.sum_sigma, Window.point]
+  rfl
 
 private theorem terminal_tangent_at_window (w : Window Reg ι κ G n d N) (y : E n) :
     w.tangent.position w.center w.scale y =
