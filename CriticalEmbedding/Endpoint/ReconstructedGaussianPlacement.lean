@@ -640,4 +640,164 @@ theorem exists_finitePrimary_reconstructed_material {M ι : Type*} [TopologicalS
   · exact placedI.trans (congrArg
       (fun C : X → X => reconstructedPosition j μ G C frame strength) sameI)
 
+/-- The forward amplitudes are jointly smooth in the material parameters
+and the offset, including zero width. Spatial derivatives of the covector
+amplitudes freeze the material parameter. The observation remains in the
+original geometric domain throughout this statement. -/
+theorem primaryReconstructedAmplitudes_contDiffOn {P : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ α : ℝ) (G : X → Y)
+    (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    {Ω : Set X} (op : IsOpen Ω) (source : PhysicalShapeRowSource μ α G frame strength Ω)
+    (imm : ∀ x∈Ω, Function.Injective (fderiv ℝ G x))
+    (hf : ContDiffOn ℝ ∞ frame Ω) (hs : ContDiffOn ℝ ∞ strength Ω)
+    (normal : ∀ x∈Ω, ∀ v : N,
+      frame x (strength x v) ∈ (LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ)
+    (z : P → X) (d : P → ℝ) (ξ : P → StrongDual ℝ X)
+    (A B : P × X → X) {U : Set (P × X)} (hU : IsOpen U)
+    (hz : ContDiffOn ℝ ∞ (fun t : P × X => z t.1) U)
+    (hd : ContDiffOn ℝ ∞ (fun t : P × X => d t.1) U)
+    (hξ : ContDiffOn ℝ ∞ (fun t : P × X => ξ t.1) U)
+    (hA : ContDiffOn ℝ ∞ A U) (hB : ContDiffOn ℝ ∞ B U)
+    (inside : ∀ t∈U, z t.1 + d t.1 • t.2 ∈ Ω) :
+    ContDiffOn ℝ ∞ (fun t : P × X =>
+      primaryReconstructedAmplitudes j μ G frame strength (ξ t.1)
+        (fun y => A (t.1,y)) (fun y => B (t.1,y)) (z t.1) (d t.1) t.2) U := by
+  let obs := fun t : P × X => z t.1 + d t.1 • t.2
+  have hx : ContDiffOn ℝ ∞ obs U := hz.add (hd.smul contDiffOn_snd)
+  have lands : MapsTo obs U Ω := inside
+  let row := physicalMaterialShapeRow j μ G frame strength
+  let rinv := fun x => metricRowRightInverse
+    (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv (row x)
+  have g : ContDiffOn ℝ ∞ G Ω := fun x h => (source.regular x h).contDiffWithinAt
+  have dg := g.fderiv_of_isOpen op (m := ∞) (by simp)
+  have hess := dg.fderiv_of_isOpen op (m := ∞) (by simp)
+  have gg := (smooth_frame_gram_coefficients (fderiv ℝ G) dg.contMDiffOn imm).contDiffOn
+  have gin := (freeGramRightInverse_contMDiffOn (fderiv ℝ G) dg.contMDiffOn imm).contDiffOn
+  have rowReg : ContDiffOn ℝ ∞ row Ω := by
+    apply physicalMaterialShapeRow_smooth j μ G frame strength
+    intro i
+    apply contDiffOn_infty.mpr
+    intro q
+    exact CriticalEmbedding.NewBatch09.contDiffOn_normalizedNormalShapeRow μ G _ op q
+      (g.of_le (by simp)) ((hf.clm_apply (hs.clm_apply contDiffOn_const)).of_le (by simp))
+      (fun y hy => normal y hy _)
+  have rin : ContDiffOn ℝ ∞ rinv Ω :=
+    (contMDiffOn_metricRowRightInverse
+      (fun _ => (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv)
+      row contMDiffOn_const rowReg.contMDiffOn
+      (fun _ _ v hv => real_inner_self_pos.mpr hv) (source.material_onto j)).contDiffOn
+  have ggX := gg.comp hx lands
+  have ginX := gin.comp hx lands
+  have hhX := hess.comp hx lands
+  have rinX := rin.comp hx lands
+  have hfX := hf.comp hx lands
+  have hsX := hs.comp hx lands
+  let sharp := (InnerProductSpace.toDual ℝ N).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let pin := ContinuousLinearMap.inr ℝ P X
+  have spaceDeriv (F : P × X → X) (hF : ContDiffOn ℝ ∞ F U) :
+      ContDiffOn ℝ ∞ (fun t : P × X => fderiv ℝ (fun y => F (t.1,y)) t.2) U := by
+    apply ((hF.fderiv_of_isOpen hU (m := ∞) (by simp)).clm_comp
+      (contDiffOn_const (c := pin))).congr
+    intro t ht
+    have ins : HasFDerivAt (fun y : X => (t.1,y)) pin t.2 :=
+      (hasFDerivAt_const t.1 t.2).prodMk (hasFDerivAt_id t.2)
+    exact (((hF.contDiffAt (hU.mem_nhds ht)).differentiableAt (by simp)).hasFDerivAt.comp
+      t.2 ins).fderiv
+  have innerCov : ContDiffOn ℝ ∞ (fun t : P × X => innerSL ℝ t.2) U :=
+    (innerSL ℝ).contDiff.comp_contDiffOn contDiffOn_snd
+  let jr := fun t : P × X =>
+    d t.1 • (fderiv ℝ (fun y => A (t.1,y)) t.2 - (innerSL ℝ t.2).smulRight (A t)) -
+      (ξ t.1).smulRight (B t)
+  let ji := fun t : P × X =>
+    d t.1 • (fderiv ℝ (fun y => B (t.1,y)) t.2 - (innerSL ℝ t.2).smulRight (B t)) +
+      (ξ t.1).smulRight (A t)
+  have hjr : ContDiffOn ℝ ∞ jr U :=
+    (hd.smul ((spaceDeriv A hA).sub (innerCov.smulRight hA))).sub (hξ.smulRight hB)
+  have hji : ContDiffOn ℝ ∞ ji U :=
+    (hd.smul ((spaceDeriv B hB).sub (innerCov.smulRight hB))).add (hξ.smulRight hA)
+  have readJet (v : P × X → X) (jt : P × X → X →L[ℝ] X)
+      (hv : ContDiffOn ℝ ∞ v U) (hj : ContDiffOn ℝ ∞ jt U) :
+      ContDiffOn ℝ ∞ (fun t => reconstructedPosition j μ G
+        (fun u => v t + jt t (u-obs t)) frame strength (obs t)) U := by
+    let C (t : P × X) := fun u : X => v t + jt t (u-obs t)
+    have cval (t : P × X) : C t (obs t) = v t := by
+      simp only [C,sub_self,map_zero,add_zero]
+    have cder (t : P × X) : fderiv ℝ (C t) (obs t) = jt t := affD (obs t) _ _
+    have cv : ContDiffOn ℝ ∞ (fun t => C t (obs t)) U := hv.congr (fun t _ => cval t)
+    have cd : ContDiffOn ℝ ∞ (fun t => fderiv ℝ (C t) (obs t)) U :=
+      hj.congr (fun t _ => cder t)
+    have form : ContDiffOn ℝ ∞ (fun t => packetLeviCivitaForm G (C t) (obs t)) U := by
+      apply contDiffOn_clm_apply.mpr
+      intro u
+      apply contDiffOn_clm_apply.mpr
+      intro w
+      have uw := (cd.clm_apply (contDiffOn_const (c := u))).inner ℝ (contDiffOn_const (c := w))
+      have wu := (cd.clm_apply (contDiffOn_const (c := w))).inner ℝ (contDiffOn_const (c := u))
+      have h := (hhX.clm_apply (contDiffOn_const (c := u))).clm_apply (contDiffOn_const (c := w))
+      exact (uw.add wu).sub (contDiffOn_const.mul ((ggX.clm_apply h).inner ℝ cv))
+    have stressReg : ContDiffOn ℝ ∞ (fun t => homogeneousStress j G (C t) (obs t)) U :=
+      ((integerFeedbackStressRead j).contDiff.comp_contDiffOn form).const_smul (1/2 : ℝ)
+    have coefficientReg := stressReg.clm_comp rinX
+    have normalReg := hfX.clm_apply
+      (hsX.clm_apply (sharp.contDiff.comp_contDiffOn coefficientReg))
+    exact (ginX.clm_apply (cv.const_smul μ)).add normalReg
+  exact (readJet (fun t => d t.1 ^ 2 • A t) jr ((hd.pow 2).smul hA) hjr).prodMk
+    (readJet (fun t => d t.1 ^ 2 • B t) ji ((hd.pow 2).smul hB) hji)
+
+/-- The same two forward amplitudes at zero width. Their value vanishes
+before reconstruction, so the normal synthesis reads just the two opposite
+rank-one derivatives. -/
+theorem primaryReconstructedAmplitudes_zero (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    (ξ : X →L[ℝ] ℝ) (A B : X → X) (z y : X) :
+    let T := normalSynthesisMap j μ G frame strength z
+    primaryReconstructedAmplitudes j μ G frame strength ξ A B z 0 y =
+      (-T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (B y))),
+        T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (A y)))) := by
+  intro T
+  let l := fun u : X => ξ (u-z)
+  have hl : HasFDerivAt l ξ z := by
+    simpa only [l,Function.comp_def,ContinuousLinearMap.comp_id] using
+      ξ.hasFDerivAt.comp z ((hasFDerivAt_id z).sub_const z)
+  have lz : l z = 0 := by simp [l]
+  have one (t : X) : reconstructedPosition j μ G (fun u => l u • t) frame strength z =
+      T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X t)) := by
+    rw [reconstructedPosition_cutoff j μ G l (fun _ => t) frame strength
+      hl.differentiableAt differentiableAt_const,lz,zero_smul,zero_add,
+      ← normalSynthesisMap_cutoff,cutoffStress_eq_mixed,hl.fderiv]
+  have negmix (t : X) : mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (-t)) =
+      -mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X t) := by
+    ext q
+    simp [mixedStressCovector_apply]
+  have hr := one (-(B y))
+  rw [negmix,map_neg] at hr
+  apply Prod.ext
+  · simpa only [primaryReconstructedAmplitudes,l,zero_pow (by decide : (2:ℕ) ≠ 0),
+      zero_smul,zero_add,add_zero,zero_sub,ContinuousLinearMap.neg_apply,
+      ContinuousLinearMap.smulRight_apply,smul_neg] using hr
+  · simpa only [primaryReconstructedAmplitudes,l,zero_pow (by decide : (2:ℕ) ≠ 0),
+      zero_smul,zero_add,add_zero,zero_sub,ContinuousLinearMap.smulRight_apply] using one (A y)
+
+/-- The zero-width Hermitian kernel of the actual reconstructed amplitudes.
+The quarter rotation of the two normal lifts preserves their squared norm
+sum; no identity of the individual positions is inferred from this equality. -/
+theorem primaryReconstructedAmplitudes_zero_kernel (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    (ξ : X →L[ℝ] ℝ) (A B : X → X) (z y u v : X) :
+    let T := normalSynthesisMap j μ G frame strength z
+    let V := primaryReconstructedAmplitudes j μ G frame strength ξ A B z 0
+    GaussianPrimary.kernel ξ (fun q => (V q).1) (fun q => (V q).2) 0 y u v =
+      (1/2 : ℝ) * Real.exp (-‖y‖^2) *
+        (‖T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (A y)))‖^2 +
+          ‖T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (B y)))‖^2) * ξ u * ξ v := by
+  intro T V
+  have pair := primaryReconstructedAmplitudes_zero j μ G frame strength ξ A B z y
+  have hr := congrArg Prod.fst pair
+  have hi := congrArg Prod.snd pair
+  change (V y).1 = -T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (B y))) at hr
+  change (V y).2 = T (mixedStressCovector j ξ (InnerProductSpace.toDual ℝ X (A y))) at hi
+  rw [GaussianPrimary.zero_width,hr,hi,norm_neg]
+  ring
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
