@@ -667,3 +667,56 @@ coefficient inputs still require real same-window smooth density identities;
 prepaid uniformity across a later varying G-family is not a consequence of
 this fixed-family theorem. Work continues on those actual producers and
 upstream compilation.
+
+## MTJ1 continued: actual physical-step tensor input (frozen interface)
+
+The following interface is frozen before its body. It directly supplies the
+actual smoothed tensor used by the physical site to the finite-test source
+prices. It stays in this same MTJ1 module and uses existing imports.
+
+~~~lean
+theorem physicalMixedSite_demand_forcingJet_on_normalGrid
+    {n k : ℕ} {M ι κ : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M) (win : MixedPriceGeometry A)
+    (c : ι → E n) (s : {x : ℝ // 0 < x}) (hs : (s : ℝ) ≤ 1)
+    (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+    (Fstar : M → E (criticalDim n))
+    (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (r m depth : ℕ) (fine : ℝ) (hFine : 0 ≤ fine)
+    (smallFine : 2 * fine ≤ blockExponent r / 4096)
+    (p : PhysicalIterationState (n := n) (M := M))
+    (R α ρ : ℝ) (exponent : (B r).ε = blockExponent r / 2048)
+    (standard : PhysicalIterationStandard A c s hs B g Fstar ((s : ℝ) * μ) r p)
+    (source : PhysicalCorrectionOrderAt A c s B g Fstar μ R α ρ r
+      (quarticFeedbackOrder m depth) p)
+    (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ)
+    (l : Fin 2) (i : ι) (o : ι → E n) (gridWidth : {x : ℝ // 0 < x})
+    (cell : Fin n → ℤ) (Fchart : M → E (criticalDim n)) (slope : ℝ) :
+    let site := physicalMixedSite A win c s hs (B r) g Fstar hF μ hμ hμ₁ r
+      fine hFine smallFine p phase wavelength
+    let v : {x : ℝ // 0 < x} :=
+      ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+    ∀ D : NormalMeanChart S k Fchart (site.chart i) slope,
+      ForcingJet (quarticFeedbackBase m depth l.castSucc + 3) v D.domain
+        (D.domain ∩ physicalGridSourceBody A c s o gridWidth i cell)
+        (chartTensorField (site.chart i) site.demand.val)
+        (exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ)
+~~~
+
+The current block's smoothing order and the later output order m are
+independent. The last existing feedback pass supplies base+3, and the
+existing grid-body theorem supplies the observation-window inclusion.
+The existing feedback margin gives coarse width at most the smoothing
+width. Thus the proof introduces no separate sufficiency, containment,
+width-ratio or extra ExitObservation hypothesis. The original smoothing
+specification gives the tensor's qualitative smoothness on D.domain;
+its finite price is needed only on the stated grid body. Cancelling the
+positive amplitude in chartComparisonDemand pays the original exitGainPrice.
+The chart's comparison field and row slope remain independent of the
+original map used to form the incoming residual.
