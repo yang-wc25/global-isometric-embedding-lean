@@ -1,0 +1,80 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T11:36:41Z",
+  "commit_sha": "a1a21a2fcbc85555f0108673ff174b3a8fe9f3bf",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 189,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalComparisonLowJets",
+    "CriticalEmbedding.Convergence.PhysicalStandardEllipticity",
+    "CriticalEmbedding.Convergence.PhysicalRunMetricSeries",
+    "CriticalEmbedding.Convergence.PhysicalSprayWitness"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalComparison_low_jets",
+    "CriticalEmbedding.Convergence.UniformPhysicalComparisonLowJets.at_state",
+    "CriticalEmbedding.Convergence.StandardPhysicalClass.physical_history_zero",
+    "CriticalEmbedding.Convergence.StandardPhysicalClass.relative_original",
+    "CriticalEmbedding.Convergence.exists_standard_physical_ellipticity",
+    "CriticalEmbedding.Convergence.physical_run_movement_budget",
+    "CriticalEmbedding.Convergence.physicalMetricSeries_of_physical_run",
+    "CriticalEmbedding.Convergence.PhysicalSpraySource.install_at_scale",
+    "CriticalEmbedding.Convergence.exists_physicalSprayWitness"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalComparisonLowJets.lean": {
+      "bytes": 9951,
+      "git_blob_sha": "adb35876a1db6531f7305a478837815900b4efc6"
+    },
+    "CriticalEmbedding/Convergence/PhysicalStandardEllipticity.lean": {
+      "bytes": 13632,
+      "git_blob_sha": "f8416c48852cc2004dcccdb1aee5fae09133ee80"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunMetricSeries.lean": {
+      "bytes": 10038,
+      "git_blob_sha": "b8026aa08ba0fbd3ef5777ad5a45eaeaa6d3b8ed"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSprayWitness.lean": {
+      "bytes": 8957,
+      "git_blob_sha": "25e989c4ff4da499f738850bcf34d8e6254f6250"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalComparisonLowJets CriticalEmbedding.Convergence.PhysicalStandardEllipticity CriticalEmbedding.Convergence.PhysicalRunMetricSeries CriticalEmbedding.Convergence.PhysicalSprayWitness",
+      "exit_code": 1,
+      "duration_sec": 129.74,
+      "output_bytes": 285341
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 454.39
+}
