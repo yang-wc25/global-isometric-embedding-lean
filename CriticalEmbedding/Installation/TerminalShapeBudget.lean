@@ -1060,8 +1060,10 @@ theorem exists_window_low_order_position_prices [Fintype ι] [Fintype κ] [Finty
     rw [h.ratio]
     exact (le_div_iff₀ h.previousWidth.property).mpr
       (mul_le_of_le_one_right w.scale.property.le h.width_le_one)
-  have first {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : EuclideanSpace ℝ (Fin n) → Y} {L : ℝ}
-      (b : JetBudget (J+2) nativeScale O S f L) : JetBudget 1 nativeScale O S f L :=
+  have first (Y : Type 0) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+      (f : EuclideanSpace ℝ (Fin n) → Y) (L : ℝ)
+      (b : JetBudget (J+2) nativeScale w.domain w.observations f L) :
+      JetBudget 1 nativeScale w.domain w.observations f L :=
     ⟨b.1.of_le (by exact_mod_cast (show 1 ≤ J+2 by omega)), b.2.1,
       fun j hj x hx => b.2.2 j (by omega) x hx⟩
   have mpos := main w.main w.mainPrices w.center w.scale O S w.t
@@ -1069,7 +1071,8 @@ theorem exists_window_low_order_position_prices [Fintype ι] [Fintype κ] [Finty
   have tp : w.tangent.phase = ψ := pe
   have tpos := tan w.tangent w.tangentPrices w.center w.scale O S w.t
     tp v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularTangent h.tangentBound
-  refine ⟨first mpos.2.2.2,?_,first tpos.2.2.2⟩
+  refine ⟨first (EuclideanSpace ℝ (Fin N)) (w.main.position w.center w.scale) Hm mpos.2.2.2,
+    ?_, first (EuclideanSpace ℝ (Fin N)) (w.tangent.position w.center w.scale) Ht tpos.2.2.2⟩
   have donor (j : κ) : JetBudget (J+2) nativeScale O S (w.b j) (B j) := by
     apply budget_site w.plan v.openDomain v.observed (w.main.amplitude w.receiverSize)
       (fun o => w.main.carrier o w.center w.scale) w.point price j
@@ -1094,7 +1097,7 @@ theorem exists_window_low_order_position_prices [Fintype ι] [Fintype κ] [Finty
       have cost : w.t*w.columnPrice j ≤ Wcol :=
         comp.trans ((h.colBound j).trans (le_add_of_nonneg_left zero_le_one))
       simpa only [nativeScale,one_pow,one_mul] using bound.trans cost
-  have term (j : κ) := JetBudget.smul v.openDomain v.observed (first (donor j)) (col j)
+  have term (j : κ) := JetBudget.smul v.openDomain v.observed (first ℝ (w.b j) (B j) (donor j)) (col j)
   have packet : JetBudget 1 nativeScale O S (packetPosition Finset.univ w.b w.donorColumn)
       (∑ j : κ, (2:ℝ)^1*B j*Wcol) :=
     shape_sum_price v.openDomain v.observed (fun j y => w.b j y • w.donorColumn j y)
