@@ -1,0 +1,102 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:17:58Z",
+  "commit_sha": "e682d2d59e00763925f2a464a2ccf739d9205d2b",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 7,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeWhitenedMaterial",
+    "CriticalEmbedding.Endpoint.NativeInstalledRowErrors",
+    "CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum",
+    "CriticalEmbedding.Endpoint.NativeMaterialReceiverJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeCoordinatePoint_joint",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_native_whitened_window",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeSource_joint",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeDirections_joint",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeProjectedColumn_smoothOn",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.native_whitened_same_physical_list",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.native_whitened_material_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeGraph_projected_pair",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_native_whitened_recursion_window",
+    "CriticalEmbedding.Endpoint.installedHeldArray_eq_pulseFitted",
+    "CriticalEmbedding.Endpoint.realized_window_old_shape_rows",
+    "CriticalEmbedding.Endpoint.native_terminal_coefficient_prices",
+    "CriticalEmbedding.Endpoint.realized_window_packet_prices",
+    "CriticalEmbedding.Endpoint.native_funded_covector_price",
+    "CriticalEmbedding.Endpoint.native_installed_window_valid",
+    "CriticalEmbedding.Endpoint.homogeneousStress_weighted_sum",
+    "CriticalEmbedding.Endpoint.reconstructedPosition_weighted_sum",
+    "CriticalEmbedding.Endpoint.metricVariation_weighted_sum",
+    "CriticalEmbedding.Endpoint.PhysicalSiteSampling.metric_reading_of_covector_sum",
+    "CriticalEmbedding.Endpoint.exists_uniform_cutSiteMetricFee_gaussian",
+    "CriticalEmbedding.Endpoint.cutSiteMetricFee_mono",
+    "CriticalEmbedding.Endpoint.inactive_cut_metric_jet",
+    "CriticalEmbedding.Endpoint.exists_material_lattice_metric_variation",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.markedReceiverRow_regular",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiverCochannel_derivative",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_receiver_energy_jets",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_marked_receiver_taylor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.same_material_receiver_hermitian",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.registered_receiver_hermitian_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_transport_cap",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.receiver_jet_original_measure"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeWhitenedMaterial.lean": {
+      "bytes": 25188,
+      "git_blob_sha": "78adb2e17a4df56dc578e2793dd7d6736600a977"
+    },
+    "CriticalEmbedding/Endpoint/NativeInstalledRowErrors.lean": {
+      "bytes": 63997,
+      "git_blob_sha": "be4d16088f6e3e144e0598a50bff487efd7cba05"
+    },
+    "CriticalEmbedding/Endpoint/PhysicalPrimaryMetricSum.lean": {
+      "bytes": 37560,
+      "git_blob_sha": "9d4b142aecd7eb26e9777c4bf0754ae3790d08fc"
+    },
+    "CriticalEmbedding/Endpoint/NativeMaterialReceiverJets.lean": {
+      "bytes": 63410,
+      "git_blob_sha": "4dbebe6b779b6e26bc49c679ef1d021ab645484b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeWhitenedMaterial CriticalEmbedding.Endpoint.NativeInstalledRowErrors CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum CriticalEmbedding.Endpoint.NativeMaterialReceiverJets",
+      "exit_code": 1,
+      "duration_sec": 431.95,
+      "output_bytes": 1432655
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 452.51
+}
