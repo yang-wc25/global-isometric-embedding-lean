@@ -1,0 +1,90 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:49:23Z",
+  "commit_sha": "0e0d78d2d1a1bd0f708b287fac6dfb1cde6cbc92",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 29,
+    "removed": 110
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.PencilCorankContradiction",
+    "CriticalEmbedding.SignedPencils.P02.HardyCompactCommutator",
+    "CriticalEmbedding.SignedPencils.P02.HardyKoszulIndex",
+    "CriticalEmbedding.SignedPencils.P03.SignedSheetCoordinates",
+    "CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames",
+    "CriticalEmbedding.SignedPencils.P04.LocalPositivePhysicalPhase"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.finite_closed_cover_product_eq_zero",
+    "CriticalEmbedding.SignedPencils.P02.noDrop_oddSphere_obstruction",
+    "CriticalEmbedding.SignedPencils.P02.noDrop_forces_oddSymbol",
+    "CriticalEmbedding.SignedPencils.P02.hardyCoordinate_compactCommutes",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_indexTrace",
+    "CriticalEmbedding.SignedPencils.P03.physical_signed_exact_corank_sheet_coordinates",
+    "CriticalEmbedding.SignedPencils.P03.normalized_physical_cubic_sphere_submersion",
+    "CriticalEmbedding.SignedPencils.P04.exists_local_physical_scalar_phase",
+    "CriticalEmbedding.SignedPencils.P04.exists_elected_scalar_phase_and_correction"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/PencilCorankContradiction.lean": {
+      "bytes": 6235,
+      "git_blob_sha": "6d1d23e1d90435eda3d364e425f4a461a91681c2"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyCompactCommutator.lean": {
+      "bytes": 13166,
+      "git_blob_sha": "ff4ea586e7c9b09914e751bdeb1a41f275114780"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean": {
+      "bytes": 10873,
+      "git_blob_sha": "59578718867a38ba4f7f99b402c40827b3fd2821"
+    },
+    "CriticalEmbedding/SignedPencils/P03/SignedSheetCoordinates.lean": {
+      "bytes": 11477,
+      "git_blob_sha": "66c396ebfec4ee96c9defc29c1043c5239173441"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NormalizedCubicFrames.lean": {
+      "bytes": 11176,
+      "git_blob_sha": "f1ea48f8a29e302ee54838579c604dc021602963"
+    },
+    "CriticalEmbedding/SignedPencils/P04/LocalPositivePhysicalPhase.lean": {
+      "bytes": 13904,
+      "git_blob_sha": "aa574250799e8baed52b859aa69bab57a6eeb7a4"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.PencilCorankContradiction CriticalEmbedding.SignedPencils.P02.HardyCompactCommutator CriticalEmbedding.SignedPencils.P02.HardyKoszulIndex CriticalEmbedding.SignedPencils.P03.SignedSheetCoordinates CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames CriticalEmbedding.SignedPencils.P04.LocalPositivePhysicalPhase",
+      "exit_code": 1,
+      "duration_sec": 16.99,
+      "output_bytes": 183295
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 37.76
+}
