@@ -386,3 +386,7 @@ Four original c382 PRE/POST receipts are retained unchanged. This checkpoint cha
 The Cli pin is c24fe6078c630e89b489bffe59b3e20ac30d12c8, twelve original files total 115346 B, reconstructed root 915a71e36b9b7067b2bdf21c7362ec883bcbb214. This is complete fixed source material, not a new private checkout or native result. The B06 notes identify actual LTAR short-text semantics, the binary rehash caller requirements and the preflight order. The later host-capability observation is separately dated and does not activate a B06 queue.
 
 All thirteen originals total 171195 B. The fixed source roster has 48 identities/1055365 B; the preceding f87d publication's four original PRE/POST receipts total 10701 B. No formal body, claim, public name, native or axiom output is added; the subgraph and all old candidates/controllers remain unchanged. Accepted own totals stay two public theorems and four anonymous consumers; exact Theorem 1 is OPEN.
+
+## J6d/J6e 已冻结源的独立文本入口
+
+`verification/j6-native-plain-inputs-01/` 无损提取旧 candidate-snapshot JSON 的四份源码/同体查询，共14758B，附原source-map、独审和七节点固定输入名册。两冻结头及证明体原字均保持，不新增节点或canonical Lean。root和独审已各自按固定578d源核对提取；发布读回及之后的实际编译回执分别记录。旧17门、新C2 V2、C5/A1仍按原边界逐门验收；精确Theorem1 OPEN，已接受计数保持2公共+4匿名。前次8cd29cf双POST原文见Issue1 #7474993947。

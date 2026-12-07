@@ -1,0 +1,97 @@
+{
+  "schema": "tb10-j6-frozen-plain-inputs-v1",
+  "path_prefix": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/",
+  "source_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "observation_parent": "8cd29cf01d86906c902df3d34326d8093821e14e",
+  "changed_files_including_manifest": 10,
+  "nonself_file_count": 9,
+  "nonself_bytes": 108766,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/CarrierQuadraticNativeVerification.lean.txt",
+      "bytes": 4146,
+      "git_blob": "11778d6a2a66ce019e82d2f9616d51bbdf6fc872",
+      "sha256": "3b0c7ba2826f81d25de8542b16106470358eb494a372233c27210c11a8814e57",
+      "provenance": "Exact previously frozen JSON member or its original extraction map; no body change."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/CarrierSegmentNativeVerification.lean.txt",
+      "bytes": 4316,
+      "git_blob": "4b4aa6652e507e962f2478bdeaffc21fe4cab76f",
+      "sha256": "c19d9521d26da1673e1038c51decdf8f91058a0e08aa04f538a16b88a009fdb6",
+      "provenance": "Exact previously frozen JSON member or its original extraction map; no body change."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/IntegerCarrierQuadraticCheck.lean.txt",
+      "bytes": 3127,
+      "git_blob": "76db2bea3c7d21cdb9b5300b9bc08bdb150429c0",
+      "sha256": "f3f480e618ac174ed3d8b1cae964aaded25720663a663e6d866412d5c28c0425",
+      "provenance": "Exact previously frozen JSON member or its original extraction map; no body change."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/IntegerCarrierSegmentCheck.lean.txt",
+      "bytes": 3169,
+      "git_blob": "f7652399472e924c84a3d0a1b29df3a43cdac85f",
+      "sha256": "1f095066b0c04ef002a5e60b168f7bbc3b4e949796c91fc5721c820a93608779",
+      "provenance": "Exact previously frozen JSON member or its original extraction map; no body change."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/source-map.json",
+      "bytes": 3976,
+      "git_blob": "6e4a0acfa83b1ade0e0ea700c9c62c509e34f1e5",
+      "sha256": "b92ea1f4db9153d4b7c29f52bcd532c7d187a2e9a36b9d53239cf1197c363107",
+      "provenance": "Exact previously frozen JSON member or its original extraction map; no body change."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/J6FrozenColabInputsIndependentReview.md",
+      "bytes": 2038,
+      "git_blob": "d19851e458bf5d076985477e538ce69b7560ee0b",
+      "sha256": "e98ab2218590b95da372d65e7c548cf4e97c8e7912ceb955b544c61a4f6e6ca2",
+      "provenance": "Preserved independent full-byte extraction review."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/TB10FrozenCandidateNativeRequestRoster.json",
+      "bytes": 42289,
+      "git_blob": "7de33e45fc714639473c9ff0494a3de75cce53a4",
+      "sha256": "75c781db8eac9d6b3c7caf6d29b77e858424e3002d2973e4179b3d044fd080d1",
+      "provenance": "Preserved seven-node fixed-source request roster. Original read-only observation, not a current execution receipt."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/README.md",
+      "bytes": 2414,
+      "git_blob": "9300d689e153eda617ca007588b1cc85249dc260",
+      "sha256": "a92a75f9b9fa7b083224c477ed11296e6d34f8344c226812067c48761183ddcd",
+      "provenance": "Scope and execution boundaries for exact old-source extraction."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 43291,
+      "git_blob": "256cb306b5bb2e752b38da371faa387a242a3144",
+      "sha256": "d9af05170fd61ff8ec30367f1a35f6f5186bc348ba522ca2f275488ea9fa844d",
+      "provenance": "Pure append to owner index."
+    }
+  ],
+  "original_extraction_source": {
+    "path": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json",
+    "bytes": 62520,
+    "git_blob": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+    "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+  },
+  "extracted_member_count": 4,
+  "extracted_member_bytes": 14758,
+  "old_README": {
+    "bytes": 42705,
+    "git_blob": "df737181faa578c15772e84311c621253bfaaffa",
+    "sha256": "db75daffc33e061b5300be712826a2d679aa846a8e74f459b5d9d70900548c2c"
+  },
+  "README_append": {
+    "bytes": 586,
+    "git_blob": "d918a3d4c44010381bd4ef43a4957778350d6e6e",
+    "sha256": "8715bede22cc349eb056c8a9cbacd320a60f0fb386c66294f467b08f0c45a4fb"
+  },
+  "new_canonical_Lean": 0,
+  "new_declarations": 0,
+  "new_claims": 0,
+  "new_native_results": 0,
+  "Theorem1": "OPEN"
+}

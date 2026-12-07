@@ -1,0 +1,105 @@
+{
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "original_json": {
+    "path": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json",
+    "bytes": 62520,
+    "git": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+    "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+  },
+  "access": "Decode UTF-8 JSON, require exactly one files[] member whose path equals member_key, write its content encoded in UTF-8 with no added or stripped bytes.",
+  "legacy17": {
+    "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-project-module-inputs.json",
+    "bytes": 94028,
+    "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+    "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+  },
+  "members": [
+    {
+      "file": "IntegerCarrierSegmentCheck.lean.txt",
+      "node": "TB10.N02.J6d",
+      "role": "module_source",
+      "member_key": "repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean",
+      "bytes": 3169,
+      "git": "f7652399472e924c84a3d0a1b29df3a43cdac85f",
+      "sha256": "1f095066b0c04ef002a5e60b168f7bbc3b4e949796c91fc5721c820a93608779"
+    },
+    {
+      "file": "CarrierSegmentNativeVerification.lean.txt",
+      "node": "TB10.N02.J6d",
+      "role": "private_query",
+      "member_key": "notes/audit/CarrierSegmentNativeVerification.lean",
+      "bytes": 4316,
+      "git": "4b4aa6652e507e962f2478bdeaffc21fe4cab76f",
+      "sha256": "c19d9521d26da1673e1038c51decdf8f91058a0e08aa04f538a16b88a009fdb6"
+    },
+    {
+      "file": "IntegerCarrierQuadraticCheck.lean.txt",
+      "node": "TB10.N02.J6e",
+      "role": "module_source",
+      "member_key": "repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean",
+      "bytes": 3127,
+      "git": "76db2bea3c7d21cdb9b5300b9bc08bdb150429c0",
+      "sha256": "f3f480e618ac174ed3d8b1cae964aaded25720663a663e6d866412d5c28c0425"
+    },
+    {
+      "file": "CarrierQuadraticNativeVerification.lean.txt",
+      "node": "TB10.N02.J6e",
+      "role": "private_query",
+      "member_key": "notes/audit/CarrierQuadraticNativeVerification.lean",
+      "bytes": 4146,
+      "git": "11778d6a2a66ce019e82d2f9616d51bbdf6fc872",
+      "sha256": "3b0c7ba2826f81d25de8542b16106470358eb494a372233c27210c11a8814e57"
+    }
+  ],
+  "cross_checks": [
+    {
+      "node": "TB10.N02.J6d",
+      "legacy_gate_positions": [
+        1,
+        2,
+        3
+      ],
+      "expected_module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+      "header": {
+        "repo_path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Segment.lean.txt",
+        "bytes": 957,
+        "git": "3d192345da4d8c007f3cb8593d4a6af44b017d72",
+        "sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9"
+      },
+      "source_delete_utf8_half_open_range_to_recover_header": [
+        920,
+        3132
+      ],
+      "same_proof_in_query": {
+        "bytes": 2212,
+        "git": "6c6186e20eca0ef4c2121ed530857f9e0001c8ff",
+        "sha256": "ee50acfa5083191c50768e524a58e1b5756e8b7d0cd38477eab1839b2f972594"
+      }
+    },
+    {
+      "node": "TB10.N02.J6e",
+      "legacy_gate_positions": [
+        4,
+        5,
+        6
+      ],
+      "expected_module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck",
+      "header": {
+        "repo_path": "CriticalEmbedding/ThirdBatch10/interfaces/N02Quadratic.lean.txt",
+        "bytes": 869,
+        "git": "a35acf5a767af08c5900619c6080b4f78dc4b9e4",
+        "sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5"
+      },
+      "source_delete_utf8_half_open_range_to_recover_header": [
+        832,
+        3090
+      ],
+      "same_proof_in_query": {
+        "bytes": 2258,
+        "git": "bf4116be3ef7cee44cdf935d6ca40d47aec77d07",
+        "sha256": "c638507d02f379f675bc6b87f9544d48fe31fe4b90f6e52a32d67f5f683efadb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "classification": "Read-only planning and exact frozen input audit. No native execution, request, or new acceptance.",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "fixed_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "baseline_acceptance": {
+    "public_theorems": [
+      "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+      "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound"
+    ],
+    "anonymous_consumers": 4,
+    "anonymous_distribution": {
+      "Checks": 1,
+      "IntegerCarrierChecks": 2,
+      "IntegerCarrierTreeCheck": 1
+    },
+    "theorem1": "open"
+  },
+  "registered_sources": {
+    "subgraph": {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 40312,
+      "git": "8edcca25319f9515801a681197036b01e96ca1b2",
+      "sha256": "0b8018a242fad3e9fb606eae6d6df3a8c4b016b35531a45710811cb0d4003bfb"
+    },
+    "legacy17": {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/legacy-gates-input-review-01/legacy17-project-module-inputs.json",
+      "bytes": 94028,
+      "git": "70c973a852cbcb859346e8d5348134933bfa87ea",
+      "sha256": "5edaff651896f2b3faa692ac7b8078896f23eb11fb78f31d780931a5f4ed6ef6"
+    },
+    "C2_02": {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/C2SingleLeafPrerequisiteReview.json",
+      "bytes": 8595,
+      "git": "742344a5a936e7142f66a52d9adf590a1cfc056b",
+      "sha256": "4c6d463f4bb1bd16f55d82ae95c0da2c265c8fb8af450f4a301df6185256f5bb"
+    },
+    "bundle": {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json",
+      "bytes": 62520,
+      "git": "deb3995b9784f745fa4029426a6d917c5ff520e5",
+      "sha256": "20302d6e5f77868869b5e25973abc43b4a01655958e2ee1e41077ac73911030f"
+    }
+  },
+  "pinned_package_controls": [
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    }
+  ],
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release); Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "first_prerequisite": {
+    "canonical_module": "CriticalEmbedding.NewBatch06.SpectralRatio",
+    "path": "CriticalEmbedding/NewBatch06/SpectralRatio.lean",
+    "bytes": 6197,
+    "git": "3b50d716d522684150ce03b75f94220609168e6b",
+    "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31",
+    "argv": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch06.SpectralRatio"
+    ],
+    "acceptance": "fresh real module compilation, matching Built log and authentic artifacts/trace under registered B06 contract; cache Replay alone does not pay this prerequisite; separate from all successor gates"
+  },
+  "natural_project_prerequisites": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch07.Sublevel.Boxes"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/IntegerCarrierJets.lean",
+      "bytes": 5752,
+      "git": "a37c7b0978e710ce6af9c4ce8e98c7d459ec9cb0",
+      "sha256": "d779be772f2907128d3c0c4a57ab3958b24b53ed5ab67fc154bc8e14d8648ea8",
+      "project_imports": []
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean",
+      "bytes": 3576,
+      "git": "eb0e87ae04438218643824521c1e28c9b9ae8d15",
+      "sha256": "1892dec3f1388b5a76c5e64edb2cca20c7a6510c8a57aacf946ae68fabc89e72",
+      "project_imports": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramSpectrum.lean",
+      "bytes": 5609,
+      "git": "d5b50c454dd4be3ed2546e8b99b10eeee39aaa00",
+      "sha256": "3ebaa668a150966426514c28f4a13d2c350f96906cbe0ddcf68ec58858828720",
+      "project_imports": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramEigenvaluePair.lean",
+      "bytes": 5111,
+      "git": "8fc59620f870a7b902f93f64cd2b4fae77cfaaaa",
+      "sha256": "20b855252bbe29dc2cecc039cf89d43d819d5368998be332de4e66c6a314d01c",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch06.GramSpectrum",
+        "CriticalEmbedding.NewBatch06.SpectralRatio"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/GramTransport.lean",
+      "bytes": 4135,
+      "git": "de1cbbf1e5975d32360101686cbddb2e2c3c15a5",
+      "sha256": "a78cb91d29b30d8ce3af81b185732e624e44515088793a6f6af8c43770e7ee09",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch06.GramEigenvaluePair"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalGram.lean",
+      "bytes": 3860,
+      "git": "3edb960d764b1677df311a55251b1e2071cb6867",
+      "sha256": "e8aaab0d933f01baa02bf80deafe80bc2eb9ff9f8ebfe88d2880bc82b9622720",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch06.GramTransport"
+      ]
+    }
+  ],
+  "gates": {
+    "legacy_order": [
+      {
+        "number": 1,
+        "group": "J6d",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck"
+        ]
+      },
+      {
+        "number": 2,
+        "group": "J6d",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean"
+        ]
+      },
+      {
+        "number": 3,
+        "group": "J6d",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierSegmentNativeVerification.lean"
+        ]
+      },
+      {
+        "number": 4,
+        "group": "J6e",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck"
+        ]
+      },
+      {
+        "number": 5,
+        "group": "J6e",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean"
+        ]
+      },
+      {
+        "number": 6,
+        "group": "J6e",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierQuadraticNativeVerification.lean"
+        ]
+      },
+      {
+        "number": 7,
+        "group": "C2",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck"
+        ]
+      },
+      {
+        "number": 8,
+        "group": "C2",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean"
+        ]
+      },
+      {
+        "number": 9,
+        "group": "C2",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/RatioNativeVerification.lean"
+        ]
+      },
+      {
+        "number": 10,
+        "group": "default_before_C3_C4",
+        "argv": [
+          "lake",
+          "build"
+        ]
+      },
+      {
+        "number": 11,
+        "group": "C3",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck"
+        ]
+      },
+      {
+        "number": 12,
+        "group": "C3",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean"
+        ]
+      },
+      {
+        "number": 13,
+        "group": "C3",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/SpectralRatioColumnJetNativeVerification.lean"
+        ]
+      },
+      {
+        "number": 14,
+        "group": "C4",
+        "argv": [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck"
+        ]
+      },
+      {
+        "number": 15,
+        "group": "C4",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean"
+        ]
+      },
+      {
+        "number": 16,
+        "group": "C4",
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/reuse",
+          "../notes/reuse/SpectralRatioLawNativeVerificationV2.lean"
+        ]
+      },
+      {
+        "number": 17,
+        "group": "default_after_C3_C4",
+        "argv": [
+          "lake",
+          "build"
+        ]
+      }
+    ],
+    "preserve": [
+      "C2 v2 separate three gates, may run after prerequisite independently of old 17; positions 7/8/9 remain V1; do not assign one version's success to the other.",
+      "C5 four independent gates. Authenticate C5 public-import/type-and-axiom result plus official acceptance before accepting A1.",
+      "A1 separate four gates. Reinstall same verified C5 overlay in any new ephemeral checkout until C5 is present in canonical source. Distinct default gates retain their own evidence.",
+      "J6d and J6e are exact JSON-member payloads, not archived standalone files anywhere in the current 268-entry verification tree. Extract by exact unique member key with no LF change, match all three identities, retain as request input before target/strict/query. Colab service public contract does not document JSON selectors.",
+      "Each anonymous target requires its matching canonical target module name at the exact .lean overlay destination, independent of private checks which import only prerequisites. Observing a named axiom print on a guessed public anonymous name is impossible.",
+      "Service Issue #2 documents targets, files, overlay and public axioms. A generic files run does not establish strict warningAsError or per-gate defaults unless its separate exact argv and exit/raw log show the requested operations. IDs shown in expected_public_module are required module names, not new theorem names nor an assertion that the queue accepts such a field.",
+      "Reconcile captured complete types against each frozen interface and actual whole query source. Private names can have compiler-private prefixes; read the directive outcome in the same exact query run. Allow only kernel axioms propext, Classical.choice, Quot.sound (actual subset may vary). No premature acceptance/admitted declarations."
+    ]
+  },
+  "rows": [
+    {
+      "id": "TB10.N01.C2",
+      "version": "02 (legacy17 C2=01 is separate)",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt",
+        "bytes": 4510,
+        "git": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+        "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt",
+        "bytes": 5616,
+        "git": "b93ef92e0ccc3128b99e4898af957f8bf80fd16b",
+        "sha256": "3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N01SpectralRatio.lean.txt",
+        "bytes": 878,
+        "git": "ce6bdb92464868decf6198dd75ea8912c8731953",
+        "sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "CriticalEmbedding.NewBatch06.SpectralRatio"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "CriticalEmbedding.NewBatch06.SpectralRatio"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "spectralRatioMeasureReplay",
+      "query_universe_lines": [
+        "universe uBase"
+      ],
+      "explicit_reapplication_in_query": false,
+      "expected_type_source": "import CriticalEmbedding.ThirdBatch10.SubmersionSlicing\nimport CriticalEmbedding.NewBatch06.SpectralRatio\n\nopen MeasureTheory Set\nopen scoped ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)\n    {B : Set Y} (hB : MeasurableSet B) {lo hi α U : ℝ}\n    (hα : 0 < α) (hU : 0 ≤ U) (u : Y × ℝ → ℝ) (hu : Measurable u)\n    (hbound : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, |u (y, t)| ≤ U)\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,\n      α ≤ |deriv (fun s : ℝ => u (y, s)) t|) :\n    MeasureTheory.Measure.map\n        (fun z : Y × ℝ => CriticalEmbedding.NewBatch06.spectralRatio (u z) 4)\n        ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤\n      (μ B * (ENNReal.ofReal (α / (1 + U) ^ 3))⁻¹) • MeasureTheory.volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@spectralRatioMeasureReplay :",
+        "#print axioms spectralRatioMeasureReplay",
+        "#print axioms CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+        "#print axioms CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+        "#print axioms CriticalEmbedding.NewBatch06.spectral_gap"
+      ],
+      "expected_axiom_identifiers": [
+        "spectralRatioMeasureReplay",
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+        "CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+        "CriticalEmbedding.NewBatch06.spectral_gap"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "spectralRatioMeasureReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        },
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+        "CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+        "CriticalEmbedding.NewBatch06.spectral_gap"
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/RatioNativeVerification.lean"
+        ]
+      ],
+      "legacy_positions": [],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N01.C3",
+      "version": "02",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt",
+        "bytes": 5374,
+        "git": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e",
+        "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt",
+        "bytes": 6677,
+        "git": "aa205ad2025b504d5a6d3b83b324a387c4320d0b",
+        "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N01ColumnJet.lean.txt",
+        "bytes": 1171,
+        "git": "baef2f72ed9e0bf61c02b2f45846cf02fe38ccab",
+        "sha256": "2f33d2ded99536b3fc20bc2cb6bad1580a83917e4774a06ae23f22c551bc2abc"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.NewBatch06.PhysicalGram"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.NewBatch06.PhysicalGram"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "tb10N01C3ColumnJetReplay",
+      "query_universe_lines": [
+        "universe uColumnJetReplay"
+      ],
+      "explicit_reapplication_in_query": true,
+      "expected_type_source": "import CriticalEmbedding.NewBatch06.PhysicalGram\n\nopen Filter\nopen scoped Topology ComplexOrder\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample\n    {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (X F : ℝ → Matrix ι (Fin 2) ℂ) (H : ℝ → Matrix ι ι ℂ)\n    (t : ℝ) (X' F' : Matrix ι (Fin 2) ℂ)\n    (hX : ∀ i j, HasDerivAt (fun s => X s i j) (X' i j) t)\n    (hF : ∀ i j, HasDerivAt (fun s => F s i j) (F' i j) t)\n    (hphase : ∀ᶠ s in 𝓝 t, (H s).transpose = H s ∧ H s * X s = F s ∧\n      (phaseImaginaryWeight (H s)).PosSemidef)\n    (hd : 0 < (phaseRowGram (X t) (F t)).det.re) :\n    let T := phaseRowGram (X t) (F t)\n    let D := phaseRowGram X' (F t) + phaseRowGram (X t) F'\n    let b := (T 0 1).im\n    let d := T.det.re\n    let b' := (D 0 1).im\n    let d' := (D 0 0 * T 1 1 + T 0 0 * D 1 1 -\n      D 0 1 * T 1 0 - T 0 1 * D 1 0).re\n    let Z := fun s => sqrtWeightedColumns (phaseImaginaryWeight (H s)) (X s)\n    HasDerivAt (fun s => spectralRatio (gramCross (Z s)) (gramDet (Z s)))\n      (spectralRatio b d * (2 * d * b' - b * d') / (d * Real.sqrt (b ^ 2 + d))) t\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check @tb10N01C3ColumnJetReplay.{uColumnJetReplay}",
+        "#print axioms tb10N01C3ColumnJetReplay"
+      ],
+      "expected_axiom_identifiers": [
+        "tb10N01C3ColumnJetReplay"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "tb10N01C3ColumnJetReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        }
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/SpectralRatioColumnJetNativeVerification.lean"
+        ]
+      ],
+      "legacy_positions": [
+        11,
+        12,
+        13
+      ],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N01.C4",
+      "version": "source01 / query02",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt",
+        "bytes": 3724,
+        "git": "dd83801e315638f1eada17e645973bd14de6bb3d",
+        "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt",
+        "bytes": 5965,
+        "git": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca",
+        "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N01PhysicalLaw.lean.txt",
+        "bytes": 1271,
+        "git": "10f3b129059bd1d619712927b8f4243f34ae67e5",
+        "sha256": "f0473bac1ae0380b02c8ccf7b9d322c1641cf3d6447639d3d24d36a74cf45188"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.NewBatch06.PhysicalGram",
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.NewBatch06.PhysicalGram",
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "spectralRatioLawReplay",
+      "query_universe_lines": [
+        "universe uBase uRows"
+      ],
+      "explicit_reapplication_in_query": true,
+      "expected_type_source": "import CriticalEmbedding.NewBatch06.PhysicalGram\nimport CriticalEmbedding.ThirdBatch10.SubmersionSlicing\nimport Mathlib.MeasureTheory.Constructions.BorelSpace.Complex\n\nopen MeasureTheory Set\nopen scoped ComplexOrder ENNReal\nopen CriticalEmbedding.NewBatch06\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {Y : Type*} {ι : Type*} [MeasurableSpace Y] [Fintype ι] [DecidableEq ι]\n    (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    (X F : Y × ℝ → Matrix ι (Fin 2) ℂ) (H : Y × ℝ → Matrix ι ι ℂ)\n    (hX : ∀ i j, Measurable (fun z => X z i j))\n    (hF : ∀ i j, Measurable (fun z => F z i j))\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, c ≤ |deriv (fun s : ℝ =>\n      let T := phaseRowGram (X (y, s)) (F (y, s))\n      spectralRatio (T 0 1).im T.det.re) t|) :\n    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)\n    let Z := fun z => sqrtWeightedColumns (phaseImaginaryWeight (H z)) (X z)\n    let r := fun z => spectralRatio (gramCross (Z z)) (gramDet (Z z))\n    (∀ᵐ z ∂σ, (H z).transpose = H z ∧ H z * X z = F z ∧\n      (phaseImaginaryWeight (H z)).PosSemidef) →\n      AEMeasurable r σ ∧ σ.map r ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@spectralRatioLawReplay :",
+        "#print axioms spectralRatioLawReplay"
+      ],
+      "expected_axiom_identifiers": [
+        "spectralRatioLawReplay"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "spectralRatioLawReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        }
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/reuse",
+          "../notes/reuse/SpectralRatioLawNativeVerificationV2.lean"
+        ]
+      ],
+      "legacy_positions": [
+        14,
+        15,
+        16
+      ],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N01.C5",
+      "version": "01",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/Producer.lean.txt",
+        "bytes": 1814,
+        "git": "992068d1a593bb67c255d200415579bb4af42cbc",
+        "sha256": "cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/PublicSignatureQuery.lean.txt",
+        "bytes": 1852,
+        "git": "2e2077cfa51979037c81ee6a84f677bcce6c0847",
+        "sha256": "6ddc68f0a2713e3b6285f0367b547ce0070a0bcb3601ab1dbe49964f9a258a3e"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N01BufferedLaw.lean.txt",
+        "bytes": 826,
+        "git": "c346d9dcdccecb129e07d5da8c3651aa11ca842b",
+        "sha256": "f693e501741aabe0f1a36702b3dc65af15bf2616e655a1d2d005bf6acae598e6"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/BufferedSubmersion.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.BufferedSubmersion",
+      "expected_new_public_declarations": [
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer"
+      ],
+      "module_source_imports": [
+        "CriticalEmbedding.ThirdBatch10.SubmersionSlicing"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
+      ],
+      "query_check_mode": "separate query imports the real canonical BufferedSubmersion module; no copy of its proof",
+      "private_declaration_source_name": null,
+      "query_universe_lines": [
+        "universe uBufferedLaw"
+      ],
+      "explicit_reapplication_in_query": true,
+      "expected_type_source": "import CriticalEmbedding.ThirdBatch10.SubmersionSlicing\n\nopen Filter MeasureTheory Set\nopen scoped Topology ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch10\n\ntheorem map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer {Y : Type*} [MeasurableSpace Y] (μ : Measure Y)\n    {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)\n    (W : Set (Y × ℝ)) (hW : MeasurableSet W) (f : Y × ℝ → ℝ)\n    (hf : Measurable (fun z : W => f (z : Y × ℝ)))\n    (hbuffer : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ∀ᶠ s : ℝ in 𝓝 t, (y, s) ∈ W)\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,\n      c ≤ |deriv (fun s : ℝ => f (y, s)) t|) :\n    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)\n    AEMeasurable f σ ∧ σ.map f ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer.{uBufferedLaw} :",
+        "#print axioms CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer"
+      ],
+      "expected_axiom_identifiers": [
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer"
+      ],
+      "expected_qualified_axiom_names": [
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer"
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/BufferedSubmersion.lean"
+        ],
+        {
+          "role": "separate public import, full typed application, axioms",
+          "frozen_repository_query": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/PublicSignatureQuery.lean.txt",
+          "required_compiler": "lake env lean (preserve actual query bytes, input path/module root and log actual argv)"
+        },
+        [
+          "lake",
+          "build"
+        ]
+      ],
+      "legacy_positions": [],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N01.C5.A1",
+      "version": "01",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-01/BufferedAffineCheck.lean.txt",
+        "bytes": 3494,
+        "git": "f489806c147db735cc3675f4e0b650a427e72e6c",
+        "sha256": "cb0d44aa89434185647e9310b7ad837ad0fc258362d7e0184c808fa012e66040"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-01/BufferedAffineNativeVerification.lean.txt",
+        "bytes": 5815,
+        "git": "67420157c3c34314328c6de458e56cc3f3a0876f",
+        "sha256": "0c0c2a4d1873ed392ffbaf4bd03c38fe5fb2d65a6543dfc5cb117d654d30c1c1"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N01BufferedAffine.lean.txt",
+        "bytes": 954,
+        "git": "5194dbe56a76a92532e8837d742ef9f873aa105c",
+        "sha256": "e247972dcbe14400b22fc33bfe33a4b365f0978fc21d3572218c1cd66ae161eb"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.BufferedAffineCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "bufferedAffineReplay",
+      "query_universe_lines": [
+        "universe uBufferedAffine vBufferedAffine"
+      ],
+      "explicit_reapplication_in_query": true,
+      "expected_type_source": "import CriticalEmbedding.ThirdBatch10.BufferedSubmersion\n\nopen Filter MeasureTheory Set\nopen scoped Topology ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [MeasurableSpace P] [BorelSpace P]\n    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B)\n    {lo hi a c : ℝ} (ha : 0 < a) (hc : 0 < c) (p : Y → P) (s₀ : Y → ℝ)\n    (hp : Measurable p) (hs₀ : Measurable s₀) (r : P × ℝ → ℝ)\n    (hreg : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ContDiffAt ℝ 1 r (p y, s₀ y + a * t))\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,\n      c ≤ |deriv (fun s : ℝ => r (p y, s)) (s₀ y + a * t)|) :\n    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)\n    let Φ := fun z : Y × ℝ => r (p z.1, s₀ z.1 + a * z.2)\n    AEMeasurable Φ σ ∧ σ.map Φ ≤ (μ B * (ENNReal.ofReal (a * c))⁻¹) • volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@bufferedAffineReplay.{uBufferedAffine, vBufferedAffine} :",
+        "#print bufferedAffineReplay",
+        "#print axioms bufferedAffineReplay",
+        "#print axioms map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer",
+        "#print axioms map_restrict_prod_Icc_le_of_abs_deriv_ge"
+      ],
+      "expected_axiom_identifiers": [
+        "bufferedAffineReplay",
+        "map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer",
+        "map_restrict_prod_Icc_le_of_abs_deriv_ge"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "bufferedAffineReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        },
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer",
+        "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge"
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.BufferedAffineCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean"
+        ],
+        {
+          "role": "same-body verification, two universe type, #print theorem, explicit reapplication, three axiom listings",
+          "frozen_repository_query": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-01/BufferedAffineNativeVerification.lean.txt",
+          "required_compiler": "lake env lean (preserve actual query bytes, input path/module root and log actual argv)"
+        },
+        [
+          "lake",
+          "build"
+        ]
+      ],
+      "legacy_positions": [],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N02.J6d",
+      "version": "01",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json#repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean",
+        "bytes": 3169,
+        "git": "f7652399472e924c84a3d0a1b29df3a43cdac85f",
+        "sha256": "1f095066b0c04ef002a5e60b168f7bbc3b4e949796c91fc5721c820a93608779"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json#notes/audit/CarrierSegmentNativeVerification.lean",
+        "bytes": 4316,
+        "git": "4b4aa6652e507e962f2478bdeaffc21fe4cab76f",
+        "sha256": "c19d9521d26da1673e1038c51decdf8f91058a0e08aa04f538a16b88a009fdb6"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N02Segment.lean.txt",
+        "bytes": 957,
+        "git": "3d192345da4d8c007f3cb8593d4a6af44b017d72",
+        "sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "normalizedCarrierSegmentReplay",
+      "query_universe_lines": [
+        "universe uLabel uModel"
+      ],
+      "explicit_reapplication_in_query": false,
+      "expected_type_source": "import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets\n\nopen scoped BigOperators\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)\n    {w H : ℝ} (hw : 0 < w) (hH : 0 ≤ H)\n    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)\n    (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4) (x y : E)\n    (hφ : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support, ContDiffAt ℝ 2 (φ l) z)\n    (hjet : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support,\n      ‖iteratedFDeriv ℝ 2 (φ l) z‖ ≤ H) :\n    let a : E → ℂ := fun z => Complex.exp (Complex.I *\n      ((∑ l ∈ m.support, (m l : ℝ) * φ l z / wavelength l : ℝ) : ℂ))\n    let κ : E → (E →L[ℝ] ℂ) := fun z =>\n      (-Complex.I * (w : ℂ) * (a z)⁻¹) • fderiv ℝ a z\n    ‖κ y - κ x‖ ≤ (4 * H) * dist y x\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@normalizedCarrierSegmentReplay :",
+        "#print axioms normalizedCarrierSegmentReplay",
+        "#print axioms CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound"
+      ],
+      "expected_axiom_identifiers": [
+        "normalizedCarrierSegmentReplay",
+        "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "normalizedCarrierSegmentReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        },
+        "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound"
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierSegmentNativeVerification.lean"
+        ]
+      ],
+      "legacy_positions": [
+        1,
+        2,
+        3
+      ],
+      "canonical_module_currently_published": false
+    },
+    {
+      "id": "TB10.N02.J6e",
+      "version": "01",
+      "candidate": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json#repo/CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean",
+        "bytes": 3127,
+        "git": "76db2bea3c7d21cdb9b5300b9bc08bdb150429c0",
+        "sha256": "f3f480e618ac174ed3d8b1cae964aaded25720663a663e6d866412d5c28c0425"
+      },
+      "query": {
+        "locator": "CriticalEmbedding/ThirdBatch10/verification/candidate-snapshot-01/sources.json#notes/audit/CarrierQuadraticNativeVerification.lean",
+        "bytes": 4146,
+        "git": "11778d6a2a66ce019e82d2f9616d51bbdf6fc872",
+        "sha256": "3b0c7ba2826f81d25de8542b16106470358eb494a372233c27210c11a8814e57"
+      },
+      "frozen_header": {
+        "locator": "CriticalEmbedding/ThirdBatch10/interfaces/N02Quadratic.lean.txt",
+        "bytes": 869,
+        "git": "a35acf5a767af08c5900619c6080b4f78dc4b9e4",
+        "sha256": "0cdce93ab92c4817c7f36c346d9f8b3a22c68d447061e2ac79aacbb4d0e0d4b5"
+      },
+      "canonical_overlay_destination": "CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean",
+      "expected_public_module": "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck",
+      "expected_new_public_declarations": [],
+      "module_source_imports": [
+        "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+        "CriticalEmbedding.SignedPencils.P04.QuadraticPhase",
+        "Mathlib.Analysis.Complex.OperatorNorm"
+      ],
+      "query_imports": [
+        "CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+        "CriticalEmbedding.SignedPencils.P04.QuadraticPhase",
+        "Mathlib.Analysis.Complex.OperatorNorm"
+      ],
+      "query_check_mode": "same-body private theorem in a separate input; query does not import the matching anonymous .olean",
+      "private_declaration_source_name": "quadraticRealCarrierReplay",
+      "query_universe_lines": [
+        "universe uModel"
+      ],
+      "explicit_reapplication_in_query": false,
+      "expected_type_source": "import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets\nimport CriticalEmbedding.SignedPencils.P04.QuadraticPhase\nimport Mathlib.Analysis.Complex.OperatorNorm\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (ξ : E →L[ℝ] ℝ) (H : E →L[ℝ] E →L[ℝ] ℂ)\n    (hSymm : ∀ u v : E, H u v = H v u) (p : E) {d : ℝ} (hd : 0 < d) :\n    let a : E → ℂ := fun x => Complex.exp (Complex.I *\n      (((CriticalEmbedding.SignedPencils.P04.quadraticPhase ξ H (x - p)).re / d ^ 2 : ℝ) : ℂ))\n    let κ : E → (E →L[ℝ] ℂ) := fun x =>\n      (-Complex.I * ((d ^ 2 : ℝ) : ℂ) * (a x)⁻¹) • fderiv ℝ a x\n    (∀ x : E, κ x = Complex.ofRealCLM.comp (ξ + Complex.reCLM.comp (H (x - p)))) ∧\n      ∀ x y : E, ‖κ x - κ y‖ ≤ ‖H‖ * dist x y\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "required_query_commands": [
+        "#check (@quadraticRealCarrierReplay :",
+        "#print axioms quadraticRealCarrierReplay",
+        "#print axioms CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
+        "#print axioms CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt"
+      ],
+      "expected_axiom_identifiers": [
+        "quadraticRealCarrierReplay",
+        "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
+        "CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt"
+      ],
+      "expected_qualified_axiom_names": [
+        {
+          "private_bind": "quadraticRealCarrierReplay",
+          "elaborated_name": "private qualified/mangled name from this exact query"
+        },
+        "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
+        "CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt"
+      ],
+      "gate_commands": [
+        [
+          "lake",
+          "build",
+          "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean"
+        ],
+        [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-R",
+          "../notes/audit",
+          "../notes/audit/CarrierQuadraticNativeVerification.lean"
+        ]
+      ],
+      "legacy_positions": [
+        4,
+        5,
+        6
+      ],
+      "canonical_module_currently_published": false
+    }
+  ]
+}
