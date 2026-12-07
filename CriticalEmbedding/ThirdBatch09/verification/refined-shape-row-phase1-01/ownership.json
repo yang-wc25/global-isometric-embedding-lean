@@ -1,0 +1,40 @@
+{
+  "schema": "third-batch09.refined-row-phase1.ownership.v1",
+  "node": "T3.09.WSR1.RC",
+  "claim_issue": 1,
+  "claim_comment": 7472818205,
+  "claim_bytes": 8682,
+  "claim_sha256": "45fb4c91d02bc1373c25ce88e8601ff557180251bdf2db86d0911b8cc43c8c60",
+  "claim_full_readback_exact": true,
+  "canonical_path": "CriticalEmbedding/ThirdBatch09/RefinedShapeRowChecks.lean",
+  "phase1_archive": "CriticalEmbedding/ThirdBatch09/verification/refined-shape-row-phase1-01",
+  "shared_ledger": "Issue #1",
+  "existing_graph": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+  "existing_nodes_preserved": 23,
+  "registered_nodes_after_addition": 24,
+  "prior_claim_comment_count": 1013,
+  "no_same_id_or_filename_in_observed_ledger": true,
+  "inspected_main": "c382e4133f47e50e951649c811bef111e44eb7a6",
+  "inspected_owner_tree": "77742254c28c4401e42e2fdc6e2b81e3865cfb28",
+  "allowed_changes": [
+    "README.md append",
+    "BLUEPRINT.md append",
+    "INTERFACES.md append",
+    "dependencies.json reversible insertion of one node and claim",
+    "verification/refined-shape-row-phase1-01 new archive"
+  ],
+  "canonical_file_present": false,
+  "proof_body_started": false,
+  "new_public_constants": 0,
+  "new_native_invocations": 0,
+  "agents": [
+    "/root/proof",
+    "/root/reuse_bridge",
+    "/root/audit"
+  ],
+  "new_agents": 0,
+  "new_descendants": 0,
+  "new_branches": 0,
+  "schedules": 0,
+  "theorem1": "OPEN"
+}

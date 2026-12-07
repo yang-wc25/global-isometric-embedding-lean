@@ -1,0 +1,53 @@
+{
+  "schema": "third-batch09.refined-row-phase1.freeze-manifest-inputs.v1",
+  "node": "T3.09.WSR1.RC",
+  "header": {
+    "path": "interface.lean.txt",
+    "bytes": 1595,
+    "sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
+    "git_blob": "5e2624d70181c95153283b38bb9642d7c6d4a7c8",
+    "lines": 31,
+    "body_present": false
+  },
+  "independent_static_review": {
+    "path": "independent-head-review.md",
+    "bytes": 3029,
+    "sha256": "83b0af5fe54113553d1a64cb7a893d71c903a95213efe8f6f5acf618735ef00f",
+    "git_blob": "9370e14268dd4d46f0759bb6c903cdbe0c91d34a"
+  },
+  "proof_micrograph": {
+    "path": "proof-micrograph.md",
+    "bytes": 2910,
+    "sha256": "2dc162fc60d9cf4e5e23775345fb77acca7111dcb2ab05f30488a2a9f959d157",
+    "git_blob": "b52eea84305ed8036bfe3fa5cca5fb241143b433"
+  },
+  "root_review": {
+    "path": "root-head-review.md",
+    "bytes": 6924,
+    "sha256": "4746aaa36f1440a556a248e609ebbda68618c086ae70fa394d7a3ff7fac06aac",
+    "git_blob": "23498ad6078256c3f2ab31d9f02813c864fd2954"
+  },
+  "authorizations": {
+    "claim_registered": true,
+    "body_implementation_release": "Only after this phase-one main publication and separate fresh root/independent full POST records.",
+    "body_implementation_released": false
+  },
+  "dependency_json_update": {
+    "old_bytes": 42075,
+    "new_bytes": 46412,
+    "inserted_bytes": 4337,
+    "old_nodes_unchanged": 23,
+    "new_nodes": 1,
+    "new_claim_ids": [
+      7472818205
+    ],
+    "reverse_edit_recovers_full_old_bytes": true
+  },
+  "native": {
+    "executed": false,
+    "lean_exit": null,
+    "lake_exit": null,
+    "axioms_output": null
+  },
+  "theorem1": "OPEN"
+}

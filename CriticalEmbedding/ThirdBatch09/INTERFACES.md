@@ -1115,3 +1115,43 @@ example
     Function.Surjective (trueSecondForm F hF x) ∧
       (p = criticalDim n → Module.finrank ℝ (trueSecondForm F hF x).ker = n)
 ```
+
+## T3.09.WSR1.RC — anonymous refined positive-order row consumer
+
+Claim 7472818205. Exact header: 1595 UTF-8 bytes, 31 lines, SHA256 b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850, Git 5e2624d70181c95153283b38bb9642d7c6d4a7c8. Intended canonical path `RefinedShapeRowChecks.lean`; phase-one archive `verification/refined-shape-row-phase1-01/`. No proof body or canonical file exists at this phase. The two imported modules are prior archived candidates, with their existing acceptance unchanged.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.FirstJetClass Installation.PolarGap
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+
+example (p : ℕ) (hp : 1 ≤ p) (B a Hf Hu : ℝ) (ha : 0 < a) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (V Rold b μ : ℝ), 0 < b → b ≤ 1 → 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (f u ν : X → Y),
+        ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ u O → ContDiffOn ℝ p ν O →
+        (∀ x ∈ O, fderiv ℝ f x ∈ firstJets B a) →
+        (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a / 12) →
+        (∀ x ∈ O, ν x ∈ firstJetNormal (fderiv ℝ f x)) →
+        (∀ j ≤ p, ∀ x ∈ O,
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian f) x‖ ≤ Hf ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian u) x‖ ≤ Hu ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j ν x‖ ≤ V ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (NewBatch09.normalizedNormalShapeRow μ f ν) x‖ ≤ Rold) →
+        let Q := 2 ^ p * K * V
+        ∀ x ∈ O,
+          b ^ (p - 1) * ‖iteratedFDeriv ℝ p
+            (NewBatch09.normalizedNormalShapeRow μ (f + μ • u)
+              (ShapeResponse.transportedColumn f u μ ν)) x‖ ≤
+            Rold + 2 ^ p * Q * Hf + 2 ^ p * (V + Q) * Hu
+```
+
+The natural subtraction j−1 includes unweighted j=0,1. K precedes V,Rold,b,μ and all fields; ν retains only C^p. The auxiliary η is constructed inside the future proof. Its p-th power gives the target b^(p−1), while the first-array derivative shift pays WPR1's extra order. Empty O is allowed: introduce the final x∈O before deriving the four nonnegative budget signs. This head neither changes the existing WPR1/WSR1 statements nor claims a full-array/forcing equation. Implementation may begin only after this phase's successful main publication and dual fresh full POST; native proof/type/axiom gates remain separate.

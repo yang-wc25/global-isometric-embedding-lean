@@ -108,3 +108,11 @@ Phase-one commit 62accf91a6ff3405d1917ddf94b9619f7bcd54a5 has complete root and 
 The producer derives the rank lower bound on the actual physical second form from the complete native entry injection. The consumer uses the real pointwise immersion and full row count, then the existing physical onto criterion and kernel dimension formula. Two prepared queries retain the complete original consumer under a reversible private name; their directives have no Lean output yet. Original reviews, phase-one receipts and complete immutable readback are preserved beside the sources.
 
 The execution environment remains offline. The original 89980 Lean and wrapper exits are UNKNOWN after transport loss. Recover the original receipts, products, lock and source identities before continuing the existing serial verification order. The earlier actual canonical success, abbreviated V2 type and independent import failure remain separate historical results. This snapshot adds zero native acceptance. Exact Theorem1 remains OPEN.
+
+## T3.09.WSR1.RC — one refined transported row (phase one)
+
+Registered [Issue #1, 7472818205](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472818205). The no-body interface and seven-leaf dependency refinement are in `verification/refined-shape-row-phase1-01/`. This adds one anonymous consumer to the existing WPR1/WSR1 branch; the previous 23 nodes, heads, bodies and statuses are unchanged.
+
+For each p≥1, the 1595-byte header takes the same f,u,ν,μ on an open O and the four b^(j−1) tables. It returns the p-th derivative bound for the same normalized row at f+μu and the actual transported column. K is selected before V,Rold,b,μ and all fields. The finite C^p column and empty-window cases are retained. Existing WPR1/WSR1 and their actual-column germs are reused; neither a new public producer nor a forcing/image/full-array conclusion is introduced.
+
+Status: registered phase one, no proof body, no canonical Lean file, no new native acceptance. Implementation starts only after this phase's main publication and fresh full root/independent POST. The exact global Theorem 1, all genuine geometric inputs and native gates remain OPEN. Original three agents continue without descendants, branches or schedules.

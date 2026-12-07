@@ -1,0 +1,52 @@
+{
+  "schema": "third-batch09.refined-jets-original-publication-records.v1",
+  "commit": "88dcf5feff247ae517674f002096245341333ef4",
+  "sole_parent": "d9e0b483d92218f12fa2564b7f42c58727379e20",
+  "issue_comment": 7472724110,
+  "unpublished_candidate": "bb6cba45e558588992d63ee4aeb80804b2296e72",
+  "original_status_words_preserved": true,
+  "records": [
+    {
+      "path": "prior-first-root-pre.json",
+      "label": "root first immutable PRE; correction required",
+      "bytes": 7353,
+      "sha256": "fb85469960710a87c7dbd5cc3fab79fe72ed8059b0aea9256027bbd8b0ee1259",
+      "git_blob": "4026ab90e56efaef8f98fed6f810368f23d62ef1"
+    },
+    {
+      "path": "prior-first-independent-pre.json",
+      "label": "independent first immutable PRE; correction required",
+      "bytes": 1576,
+      "sha256": "a976906d1366612257dcac1790b686677a924d3bd1879bcadd7be416214acc77",
+      "git_blob": "dbbb93d9f5fe66d56b83fab3d2fa450d5b4d561d"
+    },
+    {
+      "path": "prior-corrected-root-pre.json",
+      "label": "root corrected immutable PRE",
+      "bytes": 8307,
+      "sha256": "c270264c26383c3df7ceeb2b79afa93082672fd36dcd73440b8d964474d1b905",
+      "git_blob": "74ef76c7afeb73f7ee6d25271ba5afa7b83a8871"
+    },
+    {
+      "path": "prior-corrected-independent-pre.json",
+      "label": "independent corrected immutable PRE",
+      "bytes": 1771,
+      "sha256": "a8650726b046c5d468e044babe43253a007b87c78411dc0df755517ea4b9403b",
+      "git_blob": "176278a510da9e94c3563090b99fb0adf9a13bc2"
+    },
+    {
+      "path": "prior-root-post.json",
+      "label": "root actual fresh POST",
+      "bytes": 8164,
+      "sha256": "0e45c65898c193c2c8d7a24b4ac6a81956b7ab11592a3dd9d220d663098fb4a7",
+      "git_blob": "24535ec6a3f258188151b4dafad1c15f4644126e"
+    },
+    {
+      "path": "prior-independent-post.json",
+      "label": "independent actual fresh POST",
+      "bytes": 1776,
+      "sha256": "749a34e9ba125041b49bc9e5feb77f62e5b7211d017cf09b47a817d65211f3fc",
+      "git_blob": "afd5dac866b9bb1cf80b2c048f17cce12dbe9440"
+    }
+  ]
+}

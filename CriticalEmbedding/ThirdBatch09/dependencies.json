@@ -873,6 +873,103 @@
         "git_blob": "cd61409b4ce7719050647920ae2803eb73963c33",
         "canonical_file_present": false
       }
+    },
+    {
+      "id": "T3.09.WSR1.RC",
+      "parent": "T3.09.WSR1 / WPR1 refined material row handoff",
+      "file": "RefinedShapeRowChecks.lean",
+      "kind": "anonymous-same-field-refined-positive-order-row-consumer",
+      "claim": 7472818205,
+      "status": "phase1-registered-no-body-no-native",
+      "public_constants_added": 0,
+      "contract_bytes": 1595,
+      "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
+      "contract_git_blob": "5e2624d70181c95153283b38bb9642d7c6d4a7c8",
+      "phase1_archive": "verification/refined-shape-row-phase1-01",
+      "dependencies": [
+        "T3.09.WPR1",
+        "T3.09.WSR1",
+        "Installation.NativeAccelerationJets.JetBudget.bilinear",
+        "Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+        "Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+        "NewBatch09.contDiffOn_normalizedNormalShapeRow",
+        "Mathlib.norm_iteratedFDeriv_fderiv",
+        "Mathlib real positive powers and ordered natural powers"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.WSR1.RC.1",
+          "goal": "Choose E=max(B,Hf,a/12,Hu)>=0 and WPR1's positive K before V,Rold,b,mu and all maps/windows"
+        },
+        {
+          "id": "T3.09.WSR1.RC.2",
+          "depends_on": [
+            "T3.09.WSR1.RC.1"
+          ],
+          "goal": "At the final x in O derive all four budget signs from j=0; construct eta with eta^p=b^(p-1), eta<=1, and eta^j<=b^(j-1) for j<=p including j=0"
+        },
+        {
+          "id": "T3.09.WSR1.RC.3",
+          "depends_on": [
+            "T3.09.WSR1.RC.2"
+          ],
+          "goal": "Convert all four actual refined tables to eta JetBudgets on O; use only C^p on the old column and existing true-normal row regularity"
+        },
+        {
+          "id": "T3.09.WSR1.RC.4",
+          "depends_on": [
+            "T3.09.WSR1.RC.1",
+            "T3.09.WSR1.RC.3"
+          ],
+          "goal": "Pay p+1 first-array orders from p Hessian orders plus df/du values; consume WPR1 for the actual frameResponse"
+        },
+        {
+          "id": "T3.09.WSR1.RC.5",
+          "depends_on": [
+            "T3.09.WSR1.RC.3",
+            "T3.09.WSR1.RC.4"
+          ],
+          "goal": "Use norm-one CLM evaluation and both same-field germs to give actualColumnResponse price Q=2^p*K*V"
+        },
+        {
+          "id": "T3.09.WSR1.RC.6",
+          "depends_on": [
+            "T3.09.WSR1.RC.3",
+            "T3.09.WSR1.RC.5"
+          ],
+          "goal": "Consume WSR1 on the same f+mu*u and transported column; take its p component and retain the exact displayed price"
+        },
+        {
+          "id": "T3.09.WSR1.RC.7",
+          "depends_on": [
+            "T3.09.WSR1.RC.6"
+          ],
+          "goal": "After two-phase release, actual strict/canonical/independent checks and reversible same-body private full-type/standard-axiom queries; currently UNRUN"
+        }
+      ],
+      "retained_inputs": [
+        "arbitrary model dimensions n,N and p>=1",
+        "0<b<=1 and 0<mu<=1",
+        "same open O, f and u smooth, nu C^p and truly old-normal",
+        "same firstJets B a with a>0 and ||du||<=a/12",
+        "the four refined tables of rawHessian f, rawHessian u, nu and the exact old normalized row through p, including j=0,1"
+      ],
+      "derived_inputs": [
+        "positive auxiliary weight selected inside proof; no auxiliary-weight premise",
+        "nonnegative Hf,Hu,V,Rold from a conclusion point; no nonempty assumption",
+        "p+1 first-array tables via exact Hessian derivative shift",
+        "same actual divided-column response budget Q"
+      ],
+      "output": "For all x in O, b^(p-1)*||D^p(actual normalized transported row)|| <= Rold+2^p*Q*Hf+2^p*(V+Q)*Hu, with K chosen before V,Rold,b,mu and fields",
+      "remaining_obligations": [
+        "actual smoothing gain and the old refined input tables on legal observation windows",
+        "complete r=q+h array, strength adjoint and physical two-slot identities",
+        "source installation, genuine forcing/image/mean equations, exact Theorem1",
+        "native verification of WPR1/WSR1 and this same anonymous body"
+      ],
+      "canonical_file_present": false,
+      "proof_body_started": false,
+      "native_execution_count": 0
     }
   ],
   "additional_claims": [
@@ -886,7 +983,8 @@
     7463565451,
     7464743439,
     7465193850,
-    7465852355
+    7465852355,
+    7472818205
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",

@@ -402,3 +402,25 @@ The fixed project mirror has 20 Lean files mentioning `normalRowEntryMap`, nine 
 Original #1/F04 Issues 7416783604 and 7424535769 distinguish scalar rank calculations and the geometric onto hypothesis. Original G04/S01 and I03/I04 retain the actual data producing or transporting row rank on the chosen installed family; B09 retains its coefficient/entry estimates, and original #8 retains Q01.02/Q03 on the true normalized shape. The column count in PI3's anonymous example is the full p−n only. Held or residual menus deliver their own q lower bounds and do not produce the final onto or kernel count. No prior ledger item in the reviewed local archive asserted this actual native-entry lower bound for arbitrary μ and ambient columns. Any future claim needs the coordinator's fresh ownership check.
 
 The coordinator's subsequent snapshot at main `79c5c62feebe0eb61f30cd054bb67eb8ece0c8b3` includes 894 Issue #1 records through 7465702482. I read all 16 overlapping records in the saved `intake/pi2-native-addendum-fresh-intake.json` comment batch, which includes the 14 additions to that ledger. Z1 (7465652930) constructs a native smooth chart atlas on a regular zero set. R1 (7465663199) realizes a regular containing graph retaining the complete first equation. R6.F (7465702482) instantiates a previously accepted regular register chart in an open parameter-family check. UP1 and MP concern a unit pivot fiber / joint-normal intersection data. The existing Gaussian, carrier, polar transport and verification notices likewise contain no producer of q≤rank(II) from the current comparison's B09 entry injection. The absence concerns this exact geometric matching step.
+
+## T3.09.WSR1.RC: refine one actual transported row, before implementation
+
+Claim 7472818205; intended consumer `RefinedShapeRowChecks.lean`; exact no-body header `verification/refined-shape-row-phase1-01/interface.lean.txt` (1595B, SHA b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850). This is one additional leaf branch of the existing WPR1/WSR1 graph. Existing 23-node data remain unchanged. The same node and the seven leaves below are inserted into the existing dependencies.json.
+
+| Leaf | Dependencies | Checkable target |
+|---|---|---|
+| RC.1 | existing WPR1 | Select E=max(B,Hf,a/12,Hu)≥0 and K>0 before all later V,Rold,b,μ,O and fields. |
+| RC.2 | RC.1 | At a final x∈O get four nonnegative prices from j=0; construct η>0 with η≤1, η^p=b^(p−1), and η^j≤b^(j−1) for 0≤j≤p. |
+| RC.3 | RC.2, actual row regularity | Four ordinary η budgets on all O, preserving only C^p for ν and using the exact old-normal row. |
+| RC.4 | RC.1, RC.3 | Derive p+1 first-array tables by the Hessian norm shift and the separately given df/du values; apply WPR1. |
+| RC.5 | RC.3, RC.4, same-column germs | Use norm-one CLM evaluation for Q=2^p K V and identify the actual divided column response on the open window. |
+| RC.6 | RC.3, RC.5, existing WSR1 | Apply the actual transported-row estimate, read grade p and rewrite η^p; keep both original 2^p factors. |
+| RC.7 | completed RC.6 and authorized runtime | Actual strict/canonical/independent checks and reversible private full-type/standard-axiom probe; currently UNRUN. |
+
+The new signature quantifies arbitrary n,N, p≥1, numerical B,a,Hf,Hu with a>0, then ∃K>0 before future V,Rold,b,μ and fields. It retains 0<b≤1, 0<μ≤1, O open, f/u smooth, ν C^p and old-normal, the true firstJets class and du≤a/12. Natural j−1 makes zero and first order unweighted. No nonempty-window or budget-sign premise is added. The final x∈O pays signs before constructing whole-window budgets.
+
+The η comparison is used only through p on a fixed field. WPR1's p+1 first-array order is paid by D^(j+1)(dg)=D^j(rawHessian g) in norm and η^(j+1)≤η^j; directly applying the refined exponent inequality at p+1 would be wrong. All equality-of-germ steps use the identical f,u,μ,ν. The actual old row obtains finite regularity from `contDiffOn_normalizedNormalShapeRow`; its numerical table is still a hypothesis. No row is changed to make the estimate work.
+
+This consumer does not claim the four tables arise from the installed iteration, nor that one row is the full r=q+h array. Those source, low-margin, full-coordinate/strength/slot, forcing/image and endpoint identifications remain with their existing nodes. HG1 and AC1 retain their σ≤b heads, so their public conclusions cannot simply take η>b. The preceding source review gives the correct unrelaxed smoothing route and finite-threshold order.
+
+The header and independent 3029B statement review are frozen only by actual main publication plus both full POST records. Until then no body; afterward only the original proof agent implements the same head. No native result follows from this diagram. Do not stop at the interface or local proof checkpoint.

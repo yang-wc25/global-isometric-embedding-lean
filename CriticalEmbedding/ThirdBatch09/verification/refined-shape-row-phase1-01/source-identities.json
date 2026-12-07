@@ -1,0 +1,171 @@
+{
+  "schema": "third-batch09.refined-row-phase1.sources.v1",
+  "purpose": "Scoped reuse and statement design, not a native dependency acceptance",
+  "new_primary_full_GETs": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "bytes": 2012,
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "new_actual_full_GET": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "bytes": 9101,
+      "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "new_actual_full_GET": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/NativeShapeJetAssembly.lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "bytes": 5208,
+      "git_blob": "781cfb85e5089b70ecdf9fa2c9f370cf8ee3362b",
+      "sha256": "327dd945f954fe10b9cc7d5146a76002663d8af5e58ee0ec9e61894aee5a9a7a",
+      "new_actual_full_GET": true
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "bytes": 6001,
+      "git_blob": "a50a5338e08c53845dec20ff9789bcc44224dc63",
+      "sha256": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb",
+      "new_actual_full_GET": true
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "path": "src/Increments/IncrementsCompletion/PositiveWeightedObserverFiniteJets.lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "bytes": 5224,
+      "git_blob": "160160e690361b57f80ccf1181d757827d8fb8e8",
+      "sha256": "437fa023594f8ce830d6b84e1ff58d8cbe54f51c1ea3bc23735308faad496c56",
+      "new_actual_full_GET": true
+    }
+  ],
+  "new_primary_total_bytes": 27546,
+  "reused_previous_complete_sources": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 5566,
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "new_actual_full_GET": false,
+      "provenance": "previously obtained full source reused",
+      "previous_store": "tb09_jets_root_source:CriticalEmbedding/Installation/NormalResponse.lean"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "bytes": 6041,
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "new_actual_full_GET": false,
+      "provenance": "previously obtained full source reused",
+      "previous_store": "tb09_jets_root_source:CriticalEmbedding/Installation/NormalColumns.lean"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 21978,
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "new_actual_full_GET": false,
+      "provenance": "previously obtained full source reused",
+      "previous_store": "tb09_jets_root_source:CriticalEmbedding/Installation/ShapeResponse.lean"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 3865,
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+      "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "new_actual_full_GET": false,
+      "provenance": "previously obtained full source reused",
+      "previous_store": "tb09_refined_row_frame_shape_source"
+    }
+  ],
+  "reused_previous_primary_bytes": 37450,
+  "candidate_archive": {
+    "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+    "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+    "bytes": 132627,
+    "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f",
+    "git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+    "new_GET_in_this_phase1": false,
+    "used_sources": [
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+        "bytes": 8659,
+        "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+        "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+        "imports": [
+          "import CriticalEmbedding.Installation.NativeJointFrameJets",
+          "import CriticalEmbedding.Installation.NormalResponse",
+          "import Initialization.Geometry.CenteredRescaling"
+        ],
+        "node": "WPR1"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean",
+        "bytes": 4540,
+        "sha256": "48e4de95ad11772638bdc7405695b385d88ff3e2b7cb3bb3676bfe79c43a9a3c",
+        "git_blob": "bad44ea6009ac3cc13979215da953de4317630f3",
+        "imports": [
+          "import CriticalEmbedding.Installation.NativeAccelerationJets",
+          "import CriticalEmbedding.Installation.ShapeResponse",
+          "import CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+          "import NormalPolar.ConstructionCompression"
+        ],
+        "node": "WSR1"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponseChecks.lean",
+        "bytes": 3363,
+        "sha256": "890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce",
+        "git_blob": "9c1001191391dffaf26c95c96965f35af711be07",
+        "imports": [
+          "import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+          "import CriticalEmbedding.Installation.NormalColumns"
+        ],
+        "node": "WPR1.C"
+      },
+      {
+        "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonCoefficientChecks.lean",
+        "bytes": 16083,
+        "sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d",
+        "git_blob": "2b9c3b29f2505a38fdf596b170b47424e4171d2c",
+        "imports": [
+          "import CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+          "import CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets",
+          "import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+          "import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+          "import CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients"
+        ],
+        "node": "AC1"
+      }
+    ]
+  },
+  "previous_complete_math_review": {
+    "commit": "88dcf5feff247ae517674f002096245341333ef4",
+    "path": "CriticalEmbedding/ThirdBatch09/verification/refined-material-jets-review-01",
+    "claim_comment": 7472724110
+  },
+  "direct_imports": [
+    "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+    "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets"
+  ],
+  "canonical_import_status": "The two direct modules are archived candidates; neither is represented as installed or accepted here.",
+  "exact_toolchain_manifest": "Retain existing Lean v4.35.0 and all fixed Lake pins; no configuration change",
+  "scope_limit": "The bounded filename/header and named-source survey does not establish absence of an equivalent in every unread source or unpublished work."
+}

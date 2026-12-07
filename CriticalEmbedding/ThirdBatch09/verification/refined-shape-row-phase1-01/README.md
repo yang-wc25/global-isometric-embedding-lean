@@ -1,0 +1,13 @@
+# T3.09.WSR1.RC: no-body interface freeze
+
+This is phase one for one anonymous consumer under the existing WPR1/WSR1 branch. Claim: Issue #1 comment 7472818205. Intended canonical file: CriticalEmbedding/ThirdBatch09/RefinedShapeRowChecks.lean. The actual header fragment is interface.lean.txt, 1595 UTF-8 bytes including one final LF, Git 5e2624d70181c95153283b38bb9642d7c6d4a7c8, SHA-256 b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850.
+
+The local goal is the p-th derivative of the same normalized transported row, weighted by b^(p-1), with K chosen before the future width, scales and fields. The existing WPR1 and WSR1 supply the operator and row estimates. A grade-dependent auxiliary weight recovers the refined exponent and the Hessian shift pays WPR1's extra first-array derivative. The old column remains C^p. All four prices are derived as nonnegative at a conclusion point; the empty window is retained. No extra image, rank, compactness, atlas or forcing assumption is introduced into this local statement.
+
+The seven leaves in proof-micrograph.md are the same node micrograph appended to the existing dependencies.json; this is not a second shared DAG or ledger. Root and independent statement reviews, the bounded reuse search, minimal import explanation and exact source identities are supplied. The two direct imports still resolve to archived WPR1/WSR1 candidates and must be furnished by the eventually verified source view. They are not newly installed canonical files.
+
+This archive contains no proof body, no canonical Lean addition and no native command or axiom output. The header fragment intentionally has no implementation. Body work is allowed only after main publication and independent fresh full POST by both reviewers. Implementation must preserve the exact head. Native validation of the completed body and its actual dependencies is a later required step; source inspection cannot supply it.
+
+The 23 existing nodes and all earlier work are retained. This is one additional registered node, not another team or a new public producer. All files belong to ThirdBatch09. The six complete original PRE/POST receipts from 88dc are preserved, including the first candidate's correction-required status. They describe that previous source-review publication and do not count as PRE/POST of this phase.
+
+The original execution domain/index/lock prerequisites and unknown old terminal statuses remain unchanged. Follow the existing shared recovery coordinator and data ownership; no replacement runtime or lock is authorized here. Theorem 1 remains OPEN and this freeze is not a stopping condition.

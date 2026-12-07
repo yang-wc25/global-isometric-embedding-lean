@@ -1,0 +1,8 @@
+T3.09.WSR1.RC 1595B无体头的7叶微图（1→2；2→3；1,3→4；3,4→5；3,5→6；6→7）。
+1. 先选公共价格。固定 n,N,p,B,a,Hf,Hu，令 E=max(max B Hf)(max (a/12) Hu)。由 0<a 得 0≤a/12≤E；调用 `exists_weighted_frameResponse_jets (n:=n) (N:=N) p a E ha hE` 得 K>0 与随后所有正宽/μ/场均可用的出口。此时未选择 V,Rold,b,μ,O,f,u,ν。
+2. 真点与辅助宽。引入后续资料和结论点 x∈O；以该点取 j=0 的四表，化简 0−1=0、b^0=1，由范数非负得 Hf,Hu,V,Rold≥0；空O的逐点目标自然成立。取正实p次根 t，t^p=b、t≤1，η=t^(p−1)>0。j=0 单独；1≤j≤p 时 p(j−1)≤j(p−1) 故 η^j≤b^(j−1)，且 η^p=b^(p−1)，η≤1。p=1时η=1。这里只是数学幂恒等；Lean自然数截断/实根API仍待实编。
+3. 四个 η 预算。在全部 O 上对每个 y,j≤p 用叶2的权重比较和原四表转为 `WeightedJetBound p η`。两只 rawHessian 的 C^p 由 f,u 的∞与两次 `fderiv_of_isOpen`；ν直接C^p；旧row由 `NewBatch09.contDiffOn_normalizedNormalShapeRow μ f ν hO p`、f 的C^(p+2)、ν的C^p及真normality。各与非负价格装成 WSR 要求的 `JetBudget p η O O`。叶2选 x 只为推四价符号，叶3估计仍遍历所有 y∈O。
+4. 一阶导表升阶。对 g=f,u，在 k=0 使用 `firstJets B a` 的上界和 ‖du‖≤a/12；在 k=j+1≤p+1 使用 `norm_iteratedFDeriv_fderiv` 的 Hessian 范数移位和 η^(j+1)≤η^j。得到 df,du 两个 `WeightedJetBound (p+1) η O _ E`；∞由开放集fderiv，df下界由原firstJets，du小性原样。调用叶1得同一 `NormalResponse.frameResponse (df) (du) μ` 的p阶η预算K。
+5. 真实列商。用 `JetBudget.bilinear` 的CLM评价把叶4与ν价V送到Q=2^p K V。`NormalColumns.actualColumnResponse_eventuallyEq`（同一ν在O真法向）和 `NormalResponse.actualNormalResponse_eventuallyEq`（同一f,u,μ）识别为 actualColumnResponse；开放集germ把光滑性及全部j阶导表转给其预算，不换列。
+6. 真实两槽目标。`normalizedNormalShapeRow_transport_jetBudget p η O hO μ …` 用f,u的C²、同一ν normality和叶3/5各价，给实际(f+μu,transportedColumn f u μ ν)的p阶η行预算。取该预算 j=p 与原结论点 x，改写 η^p=b^(p−1)，价格原样为Rold+2^p Q Hf+2^p(V+Q)Hu。无需HG新声明/forcing/额外floor。
+7. 实际验收叶，当前UNRUN。阶段一登记及双回读、正文实现后，规范源码保留一个匿名example；按旧门生成只改匿名绑定头为private名、完整命题/证体可逆复原的同体probe。真strict+完整pp的 `#check @` 与 `#print axioms` 查私体及WPR1/WSR1既有依赖，保存实际argv/原raw输出/exit；同体全头无省略、公理须满足本窗标准基线（propext/Classical.choice/Quot.sound，禁止sorryAx或自定公理）。新私名只在探针；源审和查询准备不替代实际门。
