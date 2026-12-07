@@ -3538,3 +3538,137 @@ unverified; the sole earlier run failed upstream before the module
 or any named query. Accepted counts stay 22; MTJ stays one pending
 node. Four-file B repair and the distinct fine-target scope requests
 remain pending. Theorem1 and the whole build remain OPEN.
+
+
+## Original broad target in every observer: complete interface freeze
+
+The next same-scope consumer keeps the entire original bilinear tensor.
+It uses the exact same D/A/P/H and placed means as export29, retaining
+both slots of the actual observer-to-owner derivative. In a true owner
+domain the original normal strain is minus the original mask times
+leading minus target. Outside that domain, the original support
+inclusion makes the actual global field vanish locally. Summing the
+same global strains yields the explicit coverage defect
+(1-sum effective masks)*T plus the original masked leading forms.
+
+This result assumes neither target coverage nor a finished strain
+identity. It handles empty, repeated and omitted original slots.
+It does not assert smoothness or prices for the individual conditional
+mask extensions, and does not replace the actual finite/continuous
+primary comparison. The original table reader primaryMeanLeadingOnChart
+and normalMeanStressForm are already in the import closure.
+No new import or private declaration is planned.
+
+Complete sole public head, with no body:
+
+~~~lean
+/-- The same placed broad means retain their full original tensor defect in every observer.
+The uncovered target term is explicit; target coverage and quadrature errors remain separate. -/
+theorem broad_material_target_sub_placed_strain_eqOn
+    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [DecidableEq κ]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})
+    (own : Fin cnt → ι) (idx : Fin cnt → Fin n → ℤ) (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)
+    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
+    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
+    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (H : ∀ a, NormalGridMeanMaterial L o b (own a) (idx a) (D a) J v)
+    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)
+    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (own a)).symm '' (D a).support) :
+    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)
+    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit
+      (D a).domain (D a).openDomain (D a).inside
+    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference
+      (mask a ∘ ((L.chart (own a)).symm : E n → M)) (H a).smooth (tab a).smooth (H a).supported
+    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (own a)).symm : E n → M)
+      =ᶠ[𝓝 y] (old a).position) →
+    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →
+    let x := ((L.chart i).symm : E n → M)
+    let R := fun a : Fin cnt ↦ ((L.chart (own a)) : M → E n) ∘ x
+    let m := fun (a : Fin cnt) (y : E n) ↦
+      if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0
+    let lead := fun (a : Fin cnt) (y : E n) ↦
+      (normalMeanStressForm (D a).stress
+        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+    EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i)
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)
+      (fun y ↦ (1 - ∑ a, m a y) • chartTensorField (L.chart i) L.demand.val y +
+        ∑ a, m a y • lead a y) O
+~~~
+
+Dependency order is original owner strain and kernel compatibility,
+same-tensor two-slot chart transport, genuine support-complement zero,
+then original finite strain summation and the full bilinear identity.
+Root and the original three agents reviewed the whole head, exact
+types, source identity and import paths before implementation.
+
+### Concrete C-owned observer-reading repair proposal
+
+The current NormalMeanReading.active requires a NormalMeanChart in
+the same chart as the observing read. A true two-slot tensor transport
+does not by itself produce such an observer-native record.
+The following bounded proposal instead keeps the actual owning
+geometry and adds the true observer strain identity as proof data.
+It is pending original C authorization. Neither C file has been edited.
+
+In Endpoint/MeanModeAssembly.lean, add this constructor after inactive:
+
+~~~lean
+  | transported {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+      {d : ℕ} (owner : OpenPartialHomeomorph M X) (D : NormalMeanChart S₀ d F owner σ)
+      (ownerChart : owner ∈ IsManifold.maximalAtlas IM ∞ M)
+      (germ : ∀ y ∈ D.domain, P.field ∘ (owner.symm : X → M) =ᶠ[𝓝 y] D.position)
+      (ann : ∀ y ∈ D.domain, ∀ q ∈ (D.row y).ker, D.forcing y q = 0)
+      (target : O ⊆ e.target)
+      (inside : ∀ z ∈ O, e.symm z ∈ owner.source ∧ owner (e.symm z) ∈ D.domain)
+      {read : X → X → X → ℝ}
+      (actual : ∀ z ∈ O, ∀ a b : X,
+        quarticPacketComponent e a b (linearStrain (I := IM) σ F P.field) z = read a b z) :
+      NormalMeanReading F e σ P O read
+~~~
+
+In the existing NormalMeanReading.eq_strain constructor analysis add:
+
+~~~lean
+  | transported owner D ownerChart germ ann target inside actual => exact actual z hz a b
+~~~
+
+In Endpoint/MeanFourierAssembly.lean, the local restrict inside
+normalMeanRemainder_of_fourier_sampling gets this branch:
+
+~~~lean
+    | transported owner D ownerChart germ ann target inside actual =>
+      exact NormalMeanReading.transported owner D ownerChart germ ann (smaller.trans target)
+        (fun y hy ↦ inside y (smaller hy))
+        (fun y hy a b ↦ actual y (smaller hy) a b)
+~~~
+
+The actual source already supplies the owning D, its position germ
+and kernel compatibility. Its native chart is in the maximal atlas;
+the observing window can be restricted to the real chart target and
+the true owner overlap. Shrinking a window preserves all the original
+geometry and only restricts target/inside/actual. The proof must still
+supply the true strain equality for the same global field.
+
+A constructor requiring only a scalar strain equality would broaden
+the predicate to arbitrary tangential fields; that proposal is not the
+one requested here. The transported case above keeps the original
+geometric provenance and does not discharge any remaining error or
+price. Forty-four related canonical files were inspected, nine use
+the predicate, and these two explicit case analyses were found.
+The repository and external dependents still require an exhaustive
+check by the original owner and the existing native integration gate;
+the incomplete online code index is not evidence of completeness.
+
+This freeze adds no proof body to canonical Lean. Existing 30 MTJ
+exports remain one unverified node; the 22 earlier acceptances are
+unchanged. C's other fine-target scope and B's four-file repair scope
+remain pending, and Theorem1/whole build remain OPEN.

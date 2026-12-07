@@ -4473,6 +4473,118 @@
             "Convergence/PhysicalGridCutoffJets.lean: physicalGridPartition_spec"
           ]
         }
+      },
+      "original_observer_strain_extension": {
+        "status": "Complete sole public head and dependency chain frozen before any proof body. Existing canonical Lean remains the 30-export source.",
+        "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
+        "public_header": "/-- The same placed broad means retain their full original tensor defect in every observer.\nThe uncovered target term is explicit; target coverage and quadrature errors remain separate. -/\ntheorem broad_material_target_sub_placed_strain_eqOn\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (own : Fin cnt → ι) (idx : Fin cnt → Fin n → ℤ) (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (own a) (idx a) (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (own a)).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (own a) (idx a) (J+1) v small fit\n      (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (own a)).symm : E n → M)) (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (own a)).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (own a)) : M → E n) ∘ x\n    let m := fun (a : Fin cnt) (y : E n) ↦\n      if x y ∈ (L.chart (own a)).source ∧ R a y ∈ (D a).domain then mask a (x y) else 0\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    EqOn (fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)\n      (fun y ↦ (1 - ∑ a, m a y) • chartTensorField (L.chart i) L.demand.val y +\n        ∑ a, m a y • lead a y) O",
+        "new_imports": [],
+        "new_private_headers": [],
+        "actual_target": "The same L.demand, original material tables, H.difference, original mask, actual placed means/support/germ, comparison L.G and L.slope. No independently sampled primary or newly selected mean.",
+        "reused_sources": [
+          {
+            "path": "Endpoint/MeanKernelCompatibility.lean",
+            "names": [
+              "NormalMeanChart.withPrimaryDifference",
+              "NormalMeanChart.materialMeanDifference_coefficients",
+              "NormalMeanChart.materialMeanDifference_kills_kernel"
+            ],
+            "fact": "The actual forcing is minus the original cut times the original full covector difference, whose degree-zero leading minus difference is the same target."
+          },
+          {
+            "path": "Endpoint/MeanSamplingAssembly.lean",
+            "name": "NormalMeanChart.primaryMeanLeadingOnChart",
+            "fact": "Reuse the actual original table's degree-zero coefficient; no new reader definition. Already imported through SpatialMaterialRows/AngularGaussianSourceRows/UniformSpectralSampling."
+          },
+          {
+            "path": "Convergence/PhysicalNormalMeanJets.lean",
+            "name": "normalMeanStressForm",
+            "fact": "The original full stress form, with both tensor slots retained."
+          },
+          {
+            "path": "Convergence/PhysicalPacketTransitions.lean",
+            "name": "quarticPacketComponent_chart_transition",
+            "fact": "Use the derivative of the actual observer-to-owner chart transition in both slots of the same global tensor."
+          },
+          {
+            "path": "Convergence/Smoothing/ChartTensorFrames.lean",
+            "name": "maximalTensorCoordinates_reconstruct",
+            "fact": "The equivalent full bilinearComp representation of the same chart tensor."
+          },
+          {
+            "path": "Endpoint/MeanModeAssembly.lean",
+            "names": [
+              "NormalMeanChart.strain",
+              "finite_normal_mean_strain"
+            ],
+            "fact": "The original actual global displacement and finite sum; no re-realization or second cutoff."
+          }
+        ],
+        "dag": [
+          {
+            "id": "observer.actual_owner_strain",
+            "needs": [
+              "same actual H.difference/material table",
+              "same original position germ",
+              "original normal kernel compatibility"
+            ],
+            "gives": "Each active original field has strain = minus its original mask times (leading minus target)."
+          },
+          {
+            "id": "observer.same_two_slot_transport",
+            "needs": [
+              "actual owner and observer maximal charts",
+              "same original global tensor",
+              "both actual chart Jacobians"
+            ],
+            "gives": "The identical strain and target are read in the observer using the same transition derivative in both slots."
+          },
+          {
+            "id": "observer.inactive_zero",
+            "needs": [
+              "original global support inclusion",
+              "D.support subset D.domain subset owner.target"
+            ],
+            "gives": "Failure of owner-source/domain eligibility implies the original global field is off its actual support, hence its true strain is zero."
+          },
+          {
+            "id": "observer.whole_original_sum",
+            "needs": [
+              "observer.actual_owner_strain",
+              "observer.same_two_slot_transport",
+              "observer.inactive_zero",
+              "finite_normal_mean_strain"
+            ],
+            "gives": "Full ChartForm identity with explicit (1-sum effective masks)*original target plus the sum of original masked leading forms."
+          }
+        ],
+        "scope_limits": [
+          "No target-partition or full strain identity is assumed. The explicit coverage defect is retained for empty, repeated or missing slots and for points outside a material domain.",
+          "Neither conditional effective masks nor their individual extensions are claimed smooth or priced. Only the exact whole tensor identity is concluded.",
+          "The physical angular/spatial sampling errors remain genuine original inputs. No identification of a later independent primary or mean is allowed.",
+          "This public theorem does not fabricate the existing observer-native NormalMeanReading certificate. A separate concrete two-file C proposal preserves the original owner geometry, and remains unauthorized.",
+          "Only the already delegated MaterialTargetJets path and original two ledger documents are implemented here. Fine target, positive Taylor grades, full B quadrature and four pending B repairs retain their original scopes."
+        ],
+        "roles": {
+          "reuse_bridge": "Exact original tensor chart transition and support/germ identity; prepare bounded C constructor repair only as a handoff.",
+          "proof": "Same actual source strain and whole finite-sum ChartForm proof.",
+          "audit": "Independent same-target/two-slot/coverage-defect and zero-support review; no native acceptance inferred."
+        },
+        "native_status": "Phase-one interface freeze only. All 30 existing MTJ exports remain natively unverified under the recorded original upstream failure.",
+        "C_observer_reading_proposal": {
+          "status": "Concrete bounded proposal only; no edits to either C source and no permission inferred.",
+          "files": [
+            "CriticalEmbedding/Endpoint/MeanModeAssembly.lean",
+            "CriticalEmbedding/Endpoint/MeanFourierAssembly.lean"
+          ],
+          "constructor": "  | transported {S₀ : Type} [NormedAddCommGroup S₀] [NormedSpace ℝ S₀] [FiniteDimensional ℝ S₀]\n      {d : ℕ} (owner : OpenPartialHomeomorph M X) (D : NormalMeanChart S₀ d F owner σ)\n      (ownerChart : owner ∈ IsManifold.maximalAtlas IM ∞ M)\n      (germ : ∀ y ∈ D.domain, P.field ∘ (owner.symm : X → M) =ᶠ[𝓝 y] D.position)\n      (ann : ∀ y ∈ D.domain, ∀ q ∈ (D.row y).ker, D.forcing y q = 0)\n      (target : O ⊆ e.target)\n      (inside : ∀ z ∈ O, e.symm z ∈ owner.source ∧ owner (e.symm z) ∈ D.domain)\n      {read : X → X → X → ℝ}\n      (actual : ∀ z ∈ O, ∀ a b : X,\n        quarticPacketComponent e a b (linearStrain (I := IM) σ F P.field) z = read a b z) :\n      NormalMeanReading F e σ P O read",
+          "eq_strain_case": "  | transported owner D ownerChart germ ann target inside actual => exact actual z hz a b",
+          "restrict_case": "    | transported owner D ownerChart germ ann target inside actual =>\n      exact NormalMeanReading.transported owner D ownerChart germ ann (smaller.trans target)\n        (fun y hy ↦ inside y (smaller hy))\n        (fun y hy a b ↦ actual y (smaller hy) a b)",
+          "purpose": "The old active constructor requires a NormalMeanChart in the observer chart, whereas the real placement belongs to its original owner chart. The new transported case retains that actual owner, its maximal-atlas membership, original position germ and kernel compatibility, target inclusion and true overlap, and independently requires the same physical strain identity.",
+          "semantic_boundary": "A bare constructor taking only physical strain equality would admit arbitrary tangential fields. This narrower proposal retains the original normal placement provenance. Under the existing smooth/maximal-chart hypotheses it remains the same actual normal field on the observing overlap. No remainder bound, error fee or final theorem assumption is removed.",
+          "case_split_review": "44 related canonical sources inspected at c8d5a8d, 9 mention NormalMeanReading. The two identified constructor analyses are MeanModeAssembly.eq_strain and the local restrict in MeanFourierAssembly.normalMeanRemainder_of_fourier_sampling. This is not an exhaustive repository/external-dependency scan; GitHub code search reported incomplete results.",
+          "scope_gate": "Original C owner may apply the exact three insertions or explicitly delegate these two paths. Until then the MTJ theorem concludes the true tensor identity only."
+        }
       }
     }
   ],
