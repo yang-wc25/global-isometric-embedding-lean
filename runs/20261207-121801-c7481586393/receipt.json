@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:20:27Z",
+  "commit_sha": "01308e53f6cc846043a7cedbb28c30d9d10eadff",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 279,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.BufferedPairMoments",
+    "CriticalEmbedding.Convergence.SmoothedPhysicalExit",
+    "CriticalEmbedding.Convergence.PhysicalSeriesBudgetSchedule"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.smoothedCorrectionPair_eq_physical",
+    "CriticalEmbedding.Convergence.exists_buffered_physicalPair_transfer",
+    "CriticalEmbedding.Convergence.exitTensor_under_history_prices",
+    "CriticalEmbedding.Convergence.exists_uniform_smoothed_exit_prices",
+    "CriticalEmbedding.Convergence.chart_jets_of_scheduled_velocity",
+    "CriticalEmbedding.Convergence.exists_scheduled_embedding_of_local_operations"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/BufferedPairMoments.lean": {
+      "bytes": 23886,
+      "git_blob_sha": "1ef4627b5dde973405ed0c51c3285bea9080e4e6"
+    },
+    "CriticalEmbedding/Convergence/SmoothedPhysicalExit.lean": {
+      "bytes": 27715,
+      "git_blob_sha": "fce95afc43addbae3202b42024dd4045527ed852"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSeriesBudgetSchedule.lean": {
+      "bytes": 31813,
+      "git_blob_sha": "164f849df9ac5c7b09ee40310bd0578fc5dcd3c9"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.BufferedPairMoments CriticalEmbedding.Convergence.SmoothedPhysicalExit CriticalEmbedding.Convergence.PhysicalSeriesBudgetSchedule",
+      "exit_code": 1,
+      "duration_sec": 127.4,
+      "output_bytes": 168827
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 149.26
+}
