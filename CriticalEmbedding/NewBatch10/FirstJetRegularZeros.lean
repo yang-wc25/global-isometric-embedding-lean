@@ -236,4 +236,101 @@ theorem ae_surjective_fderiv_comp_at_zero_of_firstJet_submersion
   rw [hgerm.fderiv_eq (𝕜 := ℝ), fderiv_comp a ((hΦ (Jx a) hm).differentiableAt (by simp)) hJx]
   exact honto.comp (hsur a x hx hzero hbad)
 
+/-- Read a family through a smooth function depending on both the material point
+and the ambient value. Surjectivity is required only in the ambient direction. -/
+theorem ae_surjective_fderiv_fiber_comp_at_zero_of_firstJet_submersion
+    {p : ℕ} {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (S : Set ((Fin p → ℝ) × X)) (hS : IsOpen S) (U : Set (X × Y)) (hU : IsOpen U)
+    (f : (Fin p → ℝ) → X → Y)
+    (hf : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X ↦
+      (f z.1 z.2, fderiv ℝ (f z.1) z.2)) S)
+    (ρ : X × Y → Z) (hρ : ContDiffOn ℝ ∞ ρ U)
+    (hmem : ∀ z ∈ S, (z.2, f z.1 z.2) ∈ U)
+    (hρsur : ∀ w ∈ U, Function.Surjective
+      ((fderiv ℝ ρ w).comp (ContinuousLinearMap.inr ℝ X Y)))
+    (hsur : ∀ (a : Fin p → ℝ) (x : X), (a, x) ∈ S → ρ (x, f a x) = 0 →
+      ¬ Function.Surjective (fderiv ℝ (fun u ↦ ρ (u, f a u)) x) →
+      Function.Surjective (fderiv ℝ (fun b : Fin p → ℝ ↦
+        (f b x, fderiv ℝ (f b) x)) a)) :
+    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,
+      ∀ x : X, (a, x) ∈ S → ρ (x, f a x) = 0 →
+        Function.Surjective (fderiv ℝ (fun u ↦ ρ (u, f a u)) x) := by
+  let P := Fin p → ℝ
+  let J (z : P × X) : Y × (X →L[ℝ] Y) := (f z.1 z.2, fderiv ℝ (f z.1) z.2)
+  let g (a : P) (x : X) := ρ (x, f a x)
+  let Jg (z : P × X) := (g z.1 z.2, fderiv ℝ (g z.1) z.2)
+  let graphD (D : X →L[ℝ] Y) := (ContinuousLinearMap.id ℝ X).prod D
+  have hgraph : ContDiff ℝ ∞ graphD := by
+    let lift : (X →L[ℝ] Y) →L[ℝ] (X →L[ℝ] X × Y) :=
+      ContinuousLinearMap.postcomp X (ContinuousLinearMap.inr ℝ X Y)
+    have he : graphD = fun D ↦ ContinuousLinearMap.inl ℝ X Y + lift D := by
+      funext D
+      apply ContinuousLinearMap.ext
+      intro v
+      apply Prod.ext
+      · change v = v + 0
+        exact (add_zero v).symm
+      · change D v = 0 + D v
+        exact (zero_add (D v)).symm
+    rw [he]
+    exact contDiff_const.add lift.contDiff
+  let T := X × (Y × (X →L[ℝ] Y))
+  let Φ (w : T) := (ρ (w.1, w.2.1), (fderiv ℝ ρ (w.1, w.2.1)).comp (graphD w.2.2))
+  have hJ : ContDiffOn ℝ ∞ J S := hf
+  have hDρ : ContDiffOn ℝ ∞ (fderiv ℝ ρ) U :=
+    ((contDiffOn_infty_iff_fderiv_of_isOpen hU).mp hρ).2
+  have hΦ (w : T) (hw : (w.1, w.2.1) ∈ U) : ContDiffAt ℝ ∞ Φ w := by
+    have hv : ContDiffAt ℝ ∞ (fun q : T ↦ (q.1, q.2.1)) w :=
+      (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)).contDiffAt
+    have hd : ContDiffAt ℝ ∞ (fun q : T ↦ graphD q.2.2) w :=
+      (hgraph.comp (contDiff_snd.comp contDiff_snd)).contDiffAt
+    have hval := (hρ.contDiffAt (hU.mem_nhds hw)).comp (f := fun q : T ↦ (q.1, q.2.1)) w hv
+    have hfield := (hDρ.contDiffAt (hU.mem_nhds hw)).comp (f := fun q : T ↦ (q.1, q.2.1)) w hv
+    exact hval.prodMk (hfield.clm_comp hd)
+  have heq (z : P × X) (hz : z ∈ S) : Jg z = Φ (z.2, J z) := by
+    have hmat : DifferentiableAt ℝ (f z.1) z.2 :=
+      ((hJ.fst.contDiffAt (hS.mem_nhds hz)).differentiableAt (by simp)).comp
+        (f := fun u : X ↦ (z.1, u)) z.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) z.1 z.2).differentiableAt
+    have hpair : HasFDerivAt (fun u : X ↦ (u, f z.1 u)) (graphD (fderiv ℝ (f z.1) z.2)) z.2 :=
+      (hasFDerivAt_id z.2).prodMk hmat.hasFDerivAt
+    have hr := (hρ.contDiffAt (hU.mem_nhds (hmem z hz))).differentiableAt (by simp)
+    exact Prod.ext rfl ((hr.hasFDerivAt.comp (f := fun u : X ↦ (u, f z.1 u)) z.2 hpair).fderiv)
+  have hJg : ContDiffOn ℝ ∞ Jg S := by
+    have hmodel : ContDiffOn ℝ ∞ (fun z : P × X ↦ Φ (z.2, J z)) S := by
+      intro z hz
+      have hd : ContDiffAt ℝ ∞ (fun u : P × X ↦ (u.2, J u)) z :=
+        contDiffAt_snd.prodMk (hJ.contDiffAt (hS.mem_nhds hz))
+      exact ((hΦ (z.2, J z) (hmem z hz)).comp z hd).contDiffWithinAt
+    exact hmodel.congr heq
+  refine ae_surjective_fderiv_at_zero_of_firstJet_submersion S hS g hJg ?_
+  intro a x hx hzero hbad
+  let Jx (b : P) := J (b, x)
+  let Φx (j : Y × (X →L[ℝ] Y)) := Φ (x, j)
+  have hi := hasFDerivAt_prodMk_left (𝕜 := ℝ) a x
+  have hJx : DifferentiableAt ℝ Jx a :=
+    ((hJ.contDiffAt (hS.mem_nhds hx)).differentiableAt (by simp)).comp
+      (f := fun b : P ↦ (b, x)) a hi.differentiableAt
+  have hnear : (fun b : P ↦ (b, x)) ⁻¹' S ∈ 𝓝 a :=
+    hi.differentiableAt.continuousAt.preimage_mem_nhds (hS.mem_nhds hx)
+  have hgerm : Filter.EventuallyEq (𝓝 a) (fun b : P ↦ Jg (b, x)) (Φx ∘ Jx) := by
+    filter_upwards [hnear] with b hb
+    exact heq (b, x) hb
+  have hm := hmem (a, x) hx
+  let A := (fderiv ℝ ρ (x, f a x)).comp (ContinuousLinearMap.inr ℝ X Y)
+  have hA : A.range = ⊤ := LinearMap.range_eq_top.mpr (hρsur (x, f a x) hm)
+  obtain ⟨R, hR⟩ := A.exists_rightInverse_of_surjective hA
+  have hρ₂ : ContDiffAt ℝ 2 ρ (x, f a x) := contDiffAt_infty.mp (hρ.contDiffAt (hU.mem_nhds hm)) 2
+  have honto : Function.Surjective (fderiv ℝ Φx (Jx a)) :=
+    surjective_fderiv_firstJet_fiberPostcomp_of_rightInverse ρ x (f a x) (fderiv ℝ (f a) x) hρ₂ R hR
+  have hΦx : DifferentiableAt ℝ Φx (Jx a) :=
+    ((hΦ (x, Jx a) hm).differentiableAt (by simp)).comp
+      (f := fun j : Y × (X →L[ℝ] Y) ↦ (x, j)) (Jx a)
+      (hasFDerivAt_prodMk_right (𝕜 := ℝ) x (Jx a)).differentiableAt
+  change Function.Surjective (fderiv ℝ (fun b : P ↦ Jg (b, x)) a)
+  rw [hgerm.fderiv_eq (𝕜 := ℝ), fderiv_comp a hΦx hJx]
+  exact honto.comp (hsur a x hx hzero hbad)
+
 end CriticalEmbedding.NewBatch10
