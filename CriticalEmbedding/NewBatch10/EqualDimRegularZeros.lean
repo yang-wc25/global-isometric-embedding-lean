@@ -1,6 +1,10 @@
 import GlobalEmbedding.Paper.RegularLevelLocalGraph
 import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
 import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import Mathlib.Topology.Compactness.Lindelof
 
 open MeasureTheory Set Filter
 open scoped Topology ContDiff
@@ -117,5 +121,160 @@ theorem ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq
   exact ha ⟨(a, x), ⟨hx, hzero, hn⟩, rfl⟩
 
 #print axioms ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Manifold
+
+private theorem surjective_fderiv_chart_iff
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I 1 M]
+    (g : M → F) (c : M) {u : E} (hu : u ∈ (extChartAt I c).target)
+    (hg : MDifferentiableAt I 𝓘(ℝ, F) g ((extChartAt I c).symm u)) :
+    Function.Surjective (fderiv ℝ (g ∘ (extChartAt I c).symm) u) ↔
+      Function.Surjective (mvfderiv I g ((extChartAt I c).symm u)) := by
+  let e := extChartAt I c
+  have he : MDifferentiableAt 𝓘(ℝ, E) I e.symm u := by
+    have h := mdifferentiableWithinAt_extChartAt_symm (I := I) (x := c) hu
+    rwa [I.range_eq_univ, mdifferentiableWithinAt_univ] at h
+  have hs : Function.Surjective (mfderiv 𝓘(ℝ, E) I e.symm u) := by
+    have h := isInvertible_mfderivWithin_extChartAt_symm (I := I) (x := c) hu
+    rw [I.range_eq_univ, mfderivWithin_univ] at h
+    obtain ⟨A, hA⟩ := h
+    exact hA ▸ A.surjective
+  let b := NormedSpace.fromTangentSpace (𝕜 := ℝ) u
+  calc
+    Function.Surjective (fderiv ℝ (g ∘ e.symm) u) ↔
+        Function.Surjective (mvfderiv 𝓘(ℝ, E) (g ∘ e.symm) u) := by
+      rw [mvfderiv_eq_fderiv]
+      constructor
+      · intro h
+        exact h.comp b.surjective
+      · intro h z
+        obtain ⟨v, hv⟩ := h z
+        exact ⟨b v, hv⟩
+    _ ↔ Function.Surjective (mvfderiv I g (e.symm u)) := by
+      rw [mvfderiv_comp u hg he]
+      constructor
+      · intro h z
+        obtain ⟨v, hv⟩ := h z
+        exact ⟨mfderiv 𝓘(ℝ, E) I e.symm u v, hv⟩
+      · intro h
+        exact h.comp hs
+
+/-- Equal-dimensional regular zeros of a smooth family on a manifold, simultaneously
+on all material charts for almost every parameter. -/
+theorem ae_bijective_mvfderiv_at_zero_of_total_submersion_of_finrank_eq
+    {p : ℕ} {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [SecondCountableTopology M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (S : Set ((Fin p → ℝ) × M)) (hS : IsOpen S)
+    (f : (Fin p → ℝ) × M → F)
+    (hf : ContMDiffOn ((𝓘(ℝ, Fin p → ℝ)).prod I) 𝓘(ℝ, F) ∞ f S)
+    (hsur : ∀ z ∈ S, f z = 0 →
+      ¬ Function.Surjective (mvfderiv I (fun y : M ↦ f (z.1, y)) z.2) →
+      Function.Surjective (mvfderiv ((𝓘(ℝ, Fin p → ℝ)).prod I) f z)) :
+    ∀ᵐ a : (Fin p → ℝ) ∂MeasureTheory.volume,
+      ∀ x : M, (a, x) ∈ S → f (a, x) = 0 →
+        Function.Bijective (mvfderiv I (fun y : M ↦ f (a, y)) x) := by
+  classical
+  let P := Fin p → ℝ
+  let J := (𝓘(ℝ, P)).prod I
+  let Good (c : M) (a : P) := ∀ x : M, x ∈ (extChartAt I c).source →
+    (a, x) ∈ S → f (a, x) = 0 →
+      Function.Bijective (mvfderiv I (fun y : M ↦ f (a, y)) x)
+  have hlocal (c : M) : ∀ᵐ a : P ∂volume, Good c a := by
+    let e := extChartAt I c
+    let ec := extChartAt J ((0 : P), c)
+    have hEc : ec = (PartialEquiv.refl P).prod e := by
+      change extChartAt ((𝓘(ℝ, P)).prod I) ((0 : P), c) = _
+      rw [extChartAt_prod, extChartAt_model_space_eq_id]
+    have hcoord (w : P × E) : ec.symm w = (w.1, e.symm w.2) := by
+      rw [hEc] <;> rfl
+    have htarget : ec.target = (Set.univ : Set P) ×ˢ e.target := by
+      rw [hEc] <;> rfl
+    let T : Set (P × E) := ec.target ∩ ec.symm ⁻¹' S
+    let g : P × E → F := f ∘ ec.symm
+    have hec : ContMDiffOn 𝓘(ℝ, P × E) J ∞ ec.symm ec.target :=
+      contMDiffOn_extChartAt_symm (I := J) ((0 : P), c)
+    have hT : IsOpen T := hec.continuousOn.isOpen_inter_preimage
+      (isOpen_extChartAt_target (I := J) ((0 : P), c)) hS
+    have hmaps : Set.MapsTo ec.symm T S := fun {_} hw ↦ hw.2
+    have hg : ContDiffOn ℝ ∞ g T :=
+      (hf.comp (hec.mono (show T ⊆ ec.target from fun {_} hw ↦ hw.1)) hmaps).contDiffOn
+    have hslice (a : P) (u : E) (hu : u ∈ e.target) (hmem : (a, e.symm u) ∈ S) :
+        Function.Surjective (fderiv ℝ (fun v : E ↦ g (a, v)) u) ↔
+        Function.Surjective (mvfderiv I (fun y : M ↦ f (a, y)) (e.symm u)) := by
+      let s (y : M) := f (a, y)
+      have hin : ContMDiff I J ∞ (fun y : M ↦ (a, y)) := contMDiff_const.prodMk contMDiff_id
+      have hmd : MDifferentiableAt I 𝓘(ℝ, F) s (e.symm u) :=
+        ((hf.contMDiffAt (hS.mem_nhds hmem)).comp (e.symm u) hin.contMDiffAt).mdifferentiableAt
+          (by simp)
+      have heq : (fun v : E ↦ g (a, v)) = s ∘ e.symm := by
+        funext v
+        change f (ec.symm (a, v)) = f (a, e.symm v)
+        rw [hcoord]
+      rw [heq]
+      exact surjective_fderiv_chart_iff (I := I) s c hu hmd
+    have hcritical (w : P × E) (hw : w ∈ T) (hz : g w = 0)
+        (hbad : ¬ Function.Surjective (fderiv ℝ (fun v : E ↦ g (w.1, v)) w.2)) :
+        Function.Surjective (fderiv ℝ g w) := by
+      have ht' : w ∈ ec.target := hw.1
+      rw [htarget] at ht'
+      have hm : (w.1, e.symm w.2) ∈ S := by rw [← hcoord w]; exact hw.2
+      have hz' : f (w.1, e.symm w.2) = 0 := by rw [← hcoord w]; exact hz
+      have hb : ¬ Function.Surjective (mvfderiv I (fun y : M ↦ f (w.1, y)) (e.symm w.2)) :=
+        fun h ↦ hbad ((hslice w.1 w.2 ht'.2 hm).mpr h)
+      have hmd : MDifferentiableAt J 𝓘(ℝ, F) f (ec.symm w) :=
+        (hf.contMDiffAt (hS.mem_nhds hw.2)).mdifferentiableAt (by simp)
+      apply (surjective_fderiv_chart_iff (I := J) f ((0 : P), c) hw.1 hmd).mpr
+      change Function.Surjective (mvfderiv J f (ec.symm w))
+      rw [hcoord w]
+      exact hsur (w.1, e.symm w.2) hm hz' hb
+    have hAE := ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq (p := p)
+      hdim T hT g hg hcritical
+    filter_upwards [hAE] with a ha
+    intro x hx hax hz
+    have he : e.symm (e x) = x := e.left_inv hx
+    have hw : (a, e x) ∈ T := by
+      constructor
+      · change (a, e x) ∈ ec.target
+        rw [htarget]
+        exact ⟨Set.mem_univ _, e.map_source hx⟩
+      · change ec.symm (a, e x) ∈ S
+        rw [hcoord]
+        change (a, e.symm (e x)) ∈ S
+        rwa [he]
+    have hzero : g (a, e x) = 0 := by
+      change f (ec.symm (a, e x)) = 0
+      rw [hcoord]
+      change f (a, e.symm (e x)) = 0
+      rwa [he]
+    have hm : (a, e.symm (e x)) ∈ S := by rwa [he]
+    have hs := (hslice a (e x) (e.map_source hx) hm).mp (ha (e x) hw hzero)
+    rw [he] at hs
+    have hd : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ F :=
+      (tangentSpaceCastModel I x).toLinearEquiv.finrank_eq.trans hdim
+    exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
+      (f := (mvfderiv I (fun y : M ↦ f (a, y)) x).toLinearMap)).mpr hs, hs⟩
+  obtain ⟨C, hC, hcover⟩ := LindelofSpace.elim_nhds_subcover
+    (fun c : M ↦ (extChartAt I c).source) (fun c ↦ extChartAt_source_mem_nhds (I := I) c)
+  letI : Countable ↥C := hC.to_subtype
+  have hall : ∀ᵐ a : P ∂volume, ∀ c : ↥C, Good c.val a :=
+    ae_all_iff.mpr (fun c ↦ hlocal c.val)
+  filter_upwards [hall] with a ha
+  intro x hx hz
+  have hxc : x ∈ ⋃ c ∈ C, (extChartAt I c).source := by
+    rw [hcover]
+    exact Set.mem_univ x
+  obtain ⟨c, hc, hxc'⟩ := Set.mem_iUnion₂.mp hxc
+  exact ha ⟨c, hc⟩ x hxc' hx hz
 
 end CriticalEmbedding.NewBatch10
