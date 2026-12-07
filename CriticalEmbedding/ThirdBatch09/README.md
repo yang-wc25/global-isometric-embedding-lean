@@ -873,3 +873,157 @@ including m=0. Only the original A owner may decide and publish the repair.
 The same B-side two-line/function-shape repair is separately recorded in
 [7490031860](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7490031860);
 the bounded B repair delegation remains unanswered.
+
+## Canonical unit-intensity reuse implementation
+
+The two interfaces frozen in `0f4d2812c22d25c971899c0a71a111ea3d933c45`
+now have complete bodies in the original FiniteTestGeometry namespace.
+The canonical source has fourteen public exports in 707 lines; removing
+just the two insertions recovers the previous source exactly. No import,
+dependency, option or original public assumption changed.
+
+Each fixed label's unit-intensity integral rows prove smoothness of its
+full actual angular mean column. The reuse constructor extends the genuine
+scalar intensity by the existing Mathlib smooth cutoff and explicitly
+copies every original field except density, smoothDensity and certified.
+The new buffer identity uses the old inside proof at the same point and
+label, with the original Jacobian and angular weight. It includes width
+zero, vanishing weights and signed intensities.
+
+The two bodies received independent source review. A separate review of
+the existing finite-test proof checked its native integral, same-label
+reindexing and fixed-basis reconstruction against primary APIs. These
+are source reviews, not native compilation or successful axiom queries.
+All fourteen exports remain pending; the original failed request and all
+22 previously accepted canonical nodes retain their existing status.
+
+A fresh upstream check at `ae0b8523892a56582ead3ebf8d742153edc915a0`
+found the four B files unchanged from the failed source. Their author
+has not released the paths. Exact owner repairs are recorded in Issue 3
+comments 7490031860 and 7490162052. No identical failing MTJ request is
+repeated while those prerequisites remain unchanged.
+
+## Actual C/B consumption without a duplicate wrapper
+
+The following is a caller fragment, not a new theorem or compiled result.
+Use the same physical site (its phase-label type is ℕ ⊕ ℕ), original D,
+G and pol. Here atlas0 denotes the buffered scalar atlas and cover denotes
+the original PhysicalMeanCover family, to avoid the two uses of A. The
+site and v are exactly those in the physical producer's frozen interface.
+
+~~~lean
+  let N := quarticFeedbackBase m depth l.castSucc + 3
+  let Z := D.domain ∩ physicalGridSourceBody atlas0 c s o gridWidth i cell
+  let C_T := exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ
+  obtain ⟨C_Z, C_U, hCZ, hCU, geometry⟩ :=
+    G.exists_zeroMean_geometry_prices_of_finite_tests pol b offsetData basisData N
+  have hv : (v : ℝ) ≤ 1 := Real.sqrt_le_one.mpr
+    (Real.rpow_le_one p.positive.le p.small.le (blockExponent_pos r).le)
+  obtain ⟨off, resp⟩ := geometry v hv
+  have tensor : ForcingJet N v D.domain Z
+      (chartTensorField (site.chart i) site.demand.val) C_T :=
+    physicalMixedSite_demand_forcingJet_on_normalGrid atlas0 win c s hs B g Fstar hF
+      μ hμ hμ₁ r m depth fine hFine smallFine p R α ρ exponent standard source
+      phase wavelength l i o gridWidth cell Fchart slope D
+  exact (G.table pol).zeroDifference_forcingJet_of_offset_response site.demand C N v Z
+    (fun _ hz ↦ hz.1) C_Z C_U C_T
+    ⟨off.smooth, off.budget.1, off.budget.2.1,
+      fun j hj z hz ↦ off.budget.2.2 j hj z hz.1⟩
+    ⟨resp.smooth, resp.budget.1, resp.budget.2.1,
+      fun j hj z hz ↦ resp.budget.2.2 j hj z hz.1⟩ tensor
+~~~
+
+The result is the same table's materialMeanDifference at degree zero with
+fee |C|*C_Z + 2^N*C_U*(‖integerFeedbackStressRead D.stress‖*C_T).
+Only the sampling bounds are restricted; smoothness stays on D.domain.
+The actual target is smoothed pair.2, not the incoming D_in. Any separate
+B stress reader and its later cutoff price retain their own identities.
+
+The existing growing constructor also has the following unit-intensity
+specialization, conditional on its genuine original raw inputs:
+
+~~~lean
+let oneT : MeanIntensityField A := fun _ _ _ ↦ 1
+have unitData (a : I) : G.Coefficients a oneT :=
+  G.coefficientsOfGrowing a oneT (T a) (param a) (paramSmooth a) (sameData a)
+    (K a) (compact a) (covers a) (reachesZero a)
+    ((centerCovered a).trans (G.plan a).tube.centers)
+    (fun _ ↦ (1 : ℝ)) contDiff_const (fun _ ↦ rfl)
+    (smoothJac a) (lawWeight a) (smoothWeight a) (sameWeight a)
+~~~
+
+Here covers is D.domain⊆K a, reachesZero is the actual parameter
+membership on Kθ×{0}×K a, and centerCovered is D.domain⊆G.centers a.
+The cover's compact support has the opposite inclusion and cannot pay
+covers. The exact sameData equality must hold for every real width;
+C68's positive-menu mark identity does include width zero, whereas its
+later wave error estimate has a different positive-width domain.
+Its menu must still be identified with the original G.menu a using the
+actual coefficient labels. Original angular density G.weights and
+G.jacobian are separate from a scalar inside the mark. Their real smooth
+realizations remain caller obligations unless they are actually constant.
+
+## Upstream handoff: PhysicalShapeContinuation's four source locations
+
+These are uncompiled repair suggestions for the original A owner, not
+edits or a claim of its path. RGP receipt e4910bb9 and the freshly read
+source agree. Preserve the public heads and default budget.
+
+In CriticalEmbedding/SignedPencils/P04/PhysicalShapeContinuation.lean,
+replace original lines 67--70 inside hvert by the chain rule on the
+original parameter space and the same R, T, hR:
+
+~~~lean
+    have hd : HasFDerivAt (fun p : P => rankQSchur B (B + D p))
+        T (R (0 : V₀)) := by
+      rw [map_zero]
+      exact rankQSchur_hasFDerivAt_add_packet B D
+    have hr : HasFDerivAt (fun v : V₀ => R v) R (0 : V₀) := R.hasFDerivAt
+    have hc := hd.comp (0 : V₀) hr
+    change HasFDerivAt (fun v : V₀ => rankQSchur B (B + D (R v)))
+      (T.comp R) (0 : V₀) at hc
+    have hid : T.comp R = ContinuousLinearMap.id ℝ V₀ := hR
+    rw [hid] at hc
+    simpa only [K, pair, hbase] using hc
+~~~
+
+Keep the original hinr declaration and replace its line-72 right-hand side
+with the existing exact derivative:
+
+~~~lean
+    hasFDerivAt_prodMk_right (𝕜 := ℝ) y₀ (0 : V₀)
+~~~
+
+The old untyped zero selected ℕ and caused four related diagnostics.
+For the two outer-CLM compositions, use this private abstract helper:
+
+~~~lean
+private theorem fixed_map_smooth_comp_at {X A B : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (L : A →L[ℝ] B) (f : X → A) (x : X) (hf : ContDiffAt ℝ ∞ f x) :
+    ContDiffAt ℝ ∞ (fun y => L (f y)) x :=
+  ContDiffAt.comp (f := f) (g := (L : A → B)) x
+    (L.contDiff.contDiffAt (x := f x)) hf
+~~~
+
+Replace the smooth_dual_pullback body at lines 178--179 by:
+
+~~~lean
+  fixed_map_smooth_comp_at (A := A →L[ℝ] B)
+    (B := StrongDual ℝ B →L[ℝ] StrongDual ℝ A)
+    (ContinuousLinearMap.compL ℝ A B ℝ).flip g x hg
+~~~
+
+Replace the right-hand side of hA at line 193 by:
+
+~~~lean
+    fixed_map_smooth_comp_at (A := StrongDual ℝ V)
+      (B := StrongDual ℝ V →L[ℝ] StrongDual ℝ S)
+      (ambientMixedAngularPencil j) (Prod.snd : U → StrongDual ℝ V) (C,ξ) contDiffAt_snd
+~~~
+
+Every original concrete operator is retained. This does not resolve other
+files' errors, and the failed run's recovery output containing sorryAx is
+not an accepted axiom result. Theorem1 and the full build remain OPEN.

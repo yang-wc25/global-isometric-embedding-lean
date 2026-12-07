@@ -408,6 +408,88 @@ private theorem nativeReading_zero_integral
       (L.toTaylor.moment_zero t 0).trans (L.toTaylor.coefficient_zero t).symm
     _ = _ := L.zero_coefficient t z (G.labels z a).1 (G.labels z a).2 centerSite
 
+/-- A unit-intensity source supplies smoothness of its full original angular column. -/
+theorem nativeColumn_contDiffOn_of_unitIntensity
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (unitData : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ))) :
+    ContDiffOn ℝ ∞ (fun x : X ↦
+      if hx : x ∈ D.domain then
+        let z : D.domain := ⟨x,hx⟩
+        ((A z).menu (G.labels z a).1).column (G.labels z a).2
+      else (0 : StrongDual ℝ S)) D.domain := by
+  classical
+  let t : MeanIntensityField A := fun _ _ _ ↦ (1 : ℝ)
+  let integrand := G.nativeReading pol a t 0 0
+  have regular : ContDiffOn ℝ ∞ (fun x : X ↦ ∫ y, integrand y x ∂volume) D.domain := by
+    apply materialIntegral_smooth D.openDomain
+    intro m
+    obtain ⟨_, _, pay⟩ := G.exists_nativeReading_rows pol a t unitData 0 0 m
+    obtain ⟨rows, _⟩ := pay ⟨1,one_pos⟩ le_rfl
+    exact ⟨rows⟩
+  apply regular.congr
+  intro x hx
+  rw [dif_pos hx]
+  simpa only [t, one_smul] using (G.nativeReading_zero_integral pol a t x hx).symm
+
+/-- Reuse the original material data for a genuine smooth same-label scalar intensity. -/
+noncomputable def Coefficients.of_unitIntensity
+    {G : SpatialGaussianFamily A I} {a : I}
+    (E₁ : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ)))
+    (t : MeanIntensityField A) (intensity : E n → ℝ)
+    (U : Set (E n)) (hU : IsOpen U) (buffered : closure D.domain ⊆ U)
+    (smoothI : ContDiffOn ℝ ∞ intensity U)
+    (read : ∀ z : D.domain,
+      intensity z.1 = t z (G.labels z a).1 (G.labels z a).2) :
+    G.Coefficients a t := by
+  classical
+  have extension : ∃ g : X → ℝ, ContDiff ℝ ∞ g ∧ EqOn g intensity D.domain := by
+    obtain ⟨V₀, hV₀, hKV, hVU⟩ :=
+      normal_exists_closure_subset isClosed_closure hU buffered
+    obtain ⟨χ, hχ, _, supp, plateau⟩ :=
+      exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞)) hV₀ isClosed_closure hKV
+    refine ⟨fun x ↦ χ x * intensity x, contDiff_iff_contDiffAt.mpr ?_, ?_⟩
+    · intro x
+      by_cases hx : x ∈ U
+      · exact hχ.contDiffAt.mul (smoothI.contDiffAt (hU.mem_nhds hx))
+      · have outside : x ∈ (closure V₀)ᶜ := fun hxV ↦ hx (hVU hxV)
+        have around : (closure V₀)ᶜ ∈ 𝓝 x := isClosed_closure.isOpen_compl.mem_nhds outside
+        have zero : ContDiffAt ℝ ∞ (fun _ : X ↦ (0 : ℝ)) x := contDiffAt_const
+        apply zero.congr_of_eventuallyEq
+        filter_upwards [around] with y hy
+        have off : y ∉ Function.support χ := by
+          rw [supp]
+          exact fun hyV ↦ hy (subset_closure hyV)
+        change χ y * intensity y = 0
+        rw [Function.notMem_support.mp off, zero_mul]
+    · intro x hx
+      change χ x * intensity x = intensity x
+      rw [(plateau x).mp (subset_closure hx), one_mul]
+  refine {
+    buffer := E₁.buffer
+    openBuffer := E₁.openBuffer
+    centers := E₁.centers
+    inside := E₁.inside
+    placed := E₁.placed
+    raw := E₁.raw
+    smooth := E₁.smooth
+    marks := E₁.marks
+    density := fun p ↦ extension.choose p.2.2 * E₁.density p
+    smoothDensity := ?_
+    certified := ?_
+    compactCenters := E₁.compactCenters
+    compact := E₁.compact
+    contains := E₁.contains
+    definite := E₁.definite }
+  · have proj : ContDiff ℝ ∞ (fun p : P × (ℝ × X) ↦ p.2.2) :=
+      contDiff_snd.comp contDiff_snd
+    exact (extension.choose_spec.1.comp proj).mul E₁.smoothDensity
+  · intro z hz θ
+    change extension.choose z.2 * E₁.density (θ.val,z) = _
+    simp only [extension.choose_spec.2 (E₁.inside z hz),
+      read ⟨z.2, E₁.inside z hz⟩, E₁.certified z hz θ, one_mul, mul_assoc]
+
+
 private theorem exists_zero_leading_forcingJet
     (G : SpatialGaussianFamily A I)
     (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))

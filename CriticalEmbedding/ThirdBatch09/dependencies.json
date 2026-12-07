@@ -2879,7 +2879,9 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
         "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
-        "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid"
+        "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2892,7 +2894,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "twelve canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fourteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2906,16 +2908,16 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all twelve named queries. The original failed native receipt is preserved.",
+        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all fourteen named queries. The original failed native receipt is preserved.",
         "The actual smoothed pair.2 tensor producer is implemented with the same-window high-order exitGainPrice table, but remains unverified until native compilation.",
-        "Supply the original finite-test Coefficients with actual same-window density/center/label identities, and the uniform primitive inequality before a later varying G-family; fixed-family price existence does not establish that quantifier order.",
+        "Supply actual unit-intensity Coefficients from the original common source geometry and genuine same-label selected intensity germs near closure D.domain; the implemented reuse constructor then yields finite test materials. The early uniform primitive inequality across a later varying G-family remains unpaid.",
         "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs.",
         "PrescribedMetricTarget and the whole repository build remain OPEN."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 32058,
-        "lines": 625,
+        "chars": 35602,
+        "lines": 707,
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
@@ -3015,7 +3017,7 @@
         }
       },
       "unit_intensity_reuse_extension": {
-        "status": "phase-one exact interfaces frozen before their bodies; same MTJ1 canonical path and original FiniteTestGeometry section",
+        "status": "canonical bodies implemented after exact interface freeze; independently source-reviewed, native compile pending",
         "public_names": [
           "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
           "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity"
@@ -3038,7 +3040,28 @@
           "The full angular column result differs from C68's complex matrix nativeProjectedColumn_smoothOn.",
           "Coordinate choices need not be globally smooth if their final scalar readouts are proved invariant in actual local trivializations.",
           "No main-theorem acceptance, native build or axiom result follows from this interface freeze."
-        ]
+        ],
+        "interface_freeze_commit": "0f4d2812c22d25c971899c0a71a111ea3d933c45",
+        "source_review": "The author and independent reviewer checked the original integral/center identity, fixed Mathlib cutoff and public imports, same-buffer readout and every retained Coefficients field. Root added only the two frozen bodies. No native result is claimed.",
+        "source_constraints": {
+          "new_imports": false,
+          "new_options": false,
+          "old_source_preserved": true
+        }
+      },
+      "latest_import_blocker_source_check": {
+        "ref": "ae0b8523892a56582ead3ebf8d742153edc915a0",
+        "B_paths": [
+          "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
+          "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
+          "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+          "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean"
+        ],
+        "B_all_unchanged_from_failed_source": true,
+        "B_scope_request": 7489432577,
+        "exact_comparison_handoff": 7490031860,
+        "A_second_hardy_handoff": 7490162052,
+        "consequence": "Continue same-scope producer proofs and owner handoffs; no repeated MTJ build against identical B blockers."
       }
     }
   ],
@@ -3206,7 +3229,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "twelve canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fourteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
