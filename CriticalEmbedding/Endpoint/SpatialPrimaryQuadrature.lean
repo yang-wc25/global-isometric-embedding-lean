@@ -1,5 +1,6 @@
 import CriticalEmbedding.Endpoint.SpatialPrimaryPolarization
 import CriticalEmbedding.Endpoint.SpatialLatticeQuadrature
+import CriticalEmbedding.Endpoint.PrimaryCarrierJetBudget
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Group.Integral
 
@@ -626,5 +627,683 @@ theorem restored_spatial_primary_positions (space : C → ℝ) (hs : ∀ c, 0 �
 
 end Physical
 end AngularMass
+
+/-!
+## Finite physical quadrature in the original Banach codomain
+
+The finite set tests physical centers in K. Its definition precedes the
+codomain, observation point, width and observation derivative order. The
+lattice remainder differentiates the moving center as well as the offset.
+-/
+universe uSpatial
+
+section BanachSites
+open GlobalEmbedding.Continuation
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1000000
+variable {n : ℕ} {B : Type uSpatial} [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Ix" => Fin n → ℤ
+local notation "Pos" => {d : ℝ // 0<d}
+
+/-- Original signed source and original density, in the moving offset variable. -/
+def shiftedBanachSource (H : X × X → B) (d : ℝ) (x y : X) : B := H (x-d • y,y)
+
+theorem shiftedBanachSource_compact (H : X × X → B) {K : Set X} (compact : IsCompact K)
+    (off : ∀ z∉K,∀ y,H (z,y)=0) {d : ℝ} (hd : d≠0) (x : X) : HasCompactSupport (shiftedBanachSource H d x) := by
+  have cont : Continuous (fun z : X => siteOffset d x z) := continuous_const.smul (continuous_const.sub continuous_id)
+  apply HasCompactSupport.intro (compact.image cont)
+  intro y hy
+  apply off
+  intro hz
+  apply hy
+  exact ⟨x-d • y,hz,by simp [siteOffset,smul_smul,hd]⟩
+
+theorem shiftedBanachSource_original_volume (H : X × X → B) {d : ℝ} (hd : 0<d) (x : X) :
+    (∫ y : X,shiftedBanachSource H d x y)=(d^n)⁻¹ • ∫ z : X,H (z,siteOffset d x z) := by
+  let f := fun z : X => H (z,siteOffset d x z)
+  let g := fun y : X => f (x-y)
+  have same (y : X) : g (d • y)=shiftedBanachSource H d x y := by
+    change H (x-d • y,siteOffset d x (x-d • y))=H (x-d • y,y)
+    simp [siteOffset,smul_smul,hd.ne']
+  have h := (Homeomorph.smulOfNeZero d hd.ne' : X ≃ₜ X).toMeasurableEquiv.measurableEmbedding.integral_map
+    (μ:=(volume : Measure X)) g
+  change (∫ y,g y ∂Measure.map (fun t : X => d • t) volume)=(∫ y,g (d • y)) at h
+  simp_rw [same] at h
+  rw [Measure.map_addHaar_smul volume hd.ne',integral_smul_measure,ENNReal.toReal_ofReal (abs_nonneg _),
+    finrank_euclideanSpace,Fintype.card_fin,abs_of_pos (inv_pos.mpr (pow_pos hd n))] at h
+  exact h.symm.trans (congrArg (fun t : B => (d^n)⁻¹ • t) (integral_sub_left_eq_self f volume x))
+
+/-- The exact finite discretization of the shifted Schwartz source. The
+same integer indices work for an entire field of multilinear observations. -/
+theorem shiftedBanachSource_finite (H : X × X → B) (K : Set X) (compact : IsCompact K)
+    (off : ∀ z∉K,∀ y,H (z,y)=0) (r d : Pos) (x : X) :
+    (∑' m : Ix,shiftedBanachSource H d x ((d:ℝ)⁻¹ • x+((r:ℝ)/(d:ℝ)) • nativeIntegerPoint m)) =
+      ∑ m ∈ physicalLatticeSites K compact r,
+        H (physicalLatticeSite (r:ℝ) m,siteOffset d x (physicalLatticeSite (r:ℝ) m)) := by
+  have eq (m : Ix) : shiftedBanachSource H d x ((d:ℝ)⁻¹ • x+((r:ℝ)/(d:ℝ)) • nativeIntegerPoint m)=
+      H (physicalLatticeSite (r:ℝ) m,siteOffset d x (physicalLatticeSite (r:ℝ) m)) := by
+    rw [← siteOffset_grid]
+    change H (x-(d:ℝ) • siteOffset d x _,_) = _
+    rw [offset_original_site d.property.ne']
+  simp_rw [eq]
+  apply tsum_eq_sum
+  intro m hm
+  exact off _ (fun h => hm ((mem_physicalLatticeSites K compact r m).mpr h)) _
+
+/-- A single spatial purchase covers every complete real Banach codomain.
+The body K and its actual lattice sites are fixed before the field or
+observation x; the integral retains the physical center mass d^(-n) dz. -/
+theorem exists_physicalLattice_banach_price (n N : ℕ) :
+    ∃ C : ℝ,0<C ∧ ∀ (K : Set (E n)) (compact : IsCompact K) (r : Pos),
+      let S := physicalLatticeSites K compact r
+      ∀ (B : Type uSpatial) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B],
+        ∀ (H : E n × E n → B),ContDiff ℝ ∞ H → (∀ z∉K,∀ y,H (z,y)=0) →
+        ∀ d : Pos,(r:ℝ)≤d → ∀ x : E n,
+        ‖(((r:ℝ)/(d:ℝ))^n) • (∑ i ∈ S,H (physicalLatticeSite (r:ℝ) i,siteOffset d x (physicalLatticeSite (r:ℝ) i))) -
+          ((d:ℝ)^n)⁻¹ • (∫ z,H (z,siteOffset d x z))‖ ≤
+          C*((r:ℝ)/(d:ℝ))^N*∑ j ∈ Finset.range (N+n+1+1),∫ y,‖iteratedFDeriv ℝ j (shiftedBanachSource H d x) y‖ := by
+  obtain ⟨C,hC,paid⟩ := exists_translated_lattice_quadrature_bound_banach.{uSpatial} n N
+  refine ⟨C,hC,?_⟩
+  intro K compact r S B _ _ _ H smooth off d small x
+  let f := (shiftedBanachSource_compact H compact off d.property.ne' x).toSchwartzMap
+    (smooth.comp ((contDiff_const.sub (contDiff_id.const_smul (d:ℝ))).prodMk contDiff_id))
+  have h := paid B f ((r:ℝ)/(d:ℝ)) ((d:ℝ)⁻¹ • x) (div_pos r.property d.property) ((div_le_one d.property).2 small)
+  change ‖_ • (∑' m,shiftedBanachSource H d x ((d:ℝ)⁻¹ • x+((r:ℝ)/(d:ℝ)) • nativeIntegerPoint m))-
+    (∫ y,shiftedBanachSource H d x y)‖ ≤ _ at h
+  rw [shiftedBanachSource_finite H K compact off r d x,shiftedBanachSource_original_volume H d.property] at h
+  exact h
+
+/-- All directions of the spatial Fréchet derivative, in its multilinear
+operator norm. The first variable is the actual center. -/
+def frozenSiteTensor (H : X × X → B) (k : ℕ) (p : X × X) : X [×k]→L[ℝ] B :=
+  iteratedFDeriv ℝ k (fun u => H (p.1,u)) p.2
+
+theorem frozenSiteTensor_smooth (H : X × X → B) (smooth : ContDiff ℝ ∞ H) (k : ℕ) :
+    ContDiff ℝ ∞ (frozenSiteTensor H k) := spatial_slice_jet_smooth H smooth k
+
+theorem frozenSiteTensor_off (H : X × X → B) (k : ℕ) (K : Set X)
+    (off : ∀ z∉K,∀ y,H (z,y)=0) : ∀ z∉K,∀ y,frozenSiteTensor H k (z,y)=0 := by
+  intro z hz y
+  have same : (fun t => H (z,t))=fun _ => 0 := funext (off z hz)
+  simp only [frozenSiteTensor,same,iteratedFDeriv_fun_zero,Pi.zero_apply]
+
+/-- Convert to the full physical derivative before sampling, preserving
+every slot and the physical d^k scale. -/
+theorem frozenSiteTensor_physical (H : X × X → B) (d : Pos) (k : ℕ) (z x : X) :
+    ((d:ℝ)^k) • iteratedFDeriv ℝ k (fun y => H (z,siteOffset d y z)) x=
+      frozenSiteTensor H k (z,siteOffset d x z) := by
+  let f := fun u => H (z,u)
+  let g := f ∘ slowDilation (D:=X) (d:ℝ)⁻¹ (inv_ne_zero d.property.ne')
+  change (d:ℝ)^k • iteratedFDeriv ℝ k (fun y => g (y-z)) x=_
+  rw [iteratedFDeriv_comp_sub (𝕜:=ℝ),show iteratedFDeriv ℝ k g (x-z)=
+    (d:ℝ)⁻¹^k • iteratedFDeriv ℝ k f ((d:ℝ)⁻¹ • (x-z)) from
+    iteratedFDeriv_slowDilation f _ _ _ _,smul_smul,← mul_pow,mul_inv_cancel₀ d.property.ne',one_pow,one_smul] <;> rfl
+
+private def frozenTensorPull (k : ℕ) :
+    ((X × X) [×k]→L[ℝ] B) →L[ℝ] (X [×k]→L[ℝ] B) :=
+  ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => ContinuousLinearMap.inr ℝ X X)
+
+private theorem frozenTensorPull_norm (k : ℕ) : ‖frozenTensorPull (n:=n) (B:=B) k‖≤1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro f
+  have inc : ‖ContinuousLinearMap.inr ℝ X X‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro z
+    simp [Prod.norm_def]
+  have h := f.norm_compContinuousLinearMap_le (fun _ : Fin k => ContinuousLinearMap.inr ℝ X X)
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at h
+  exact h.trans (by rw [one_mul]; exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) inc))
+
+theorem frozenSiteTensor_eq_pull (H : X × X → B) (smooth : ContDiff ℝ ∞ H) (k : ℕ) :
+    frozenSiteTensor H k=frozenTensorPull k ∘ iteratedFDeriv ℝ k H := by
+  funext p
+  let b : X × X := (p.1,0)
+  let L := ContinuousLinearMap.inr ℝ X X
+  have move (y : X) : b+L y=(p.1,y) := by simp [b,L]
+  have eq := material_affine_slice_jet H smooth b L p.2 k
+  simpa only [frozenSiteTensor,move,Prod.mk.eta,Function.comp_apply,frozenTensorPull,L] using eq
+
+/-- The native L¹ integrand is the pullback along the true radius-twisted
+diagonal (-d*u,u). In particular center derivatives are charged in the
+same Banach norm as the original tensor. -/
+theorem movingSiteTensor_raw_bound (H : X × X → B) (smooth : ContDiff ℝ ∞ H)
+    (d : Pos) (x y : X) (k j : ℕ) :
+    ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖ ≤
+      (max 1 (d:ℝ))^j*‖iteratedFDeriv ℝ (j+k) H (x-(d:ℝ) • y,y)‖ := by
+  let L := ((-(d:ℝ)) • ContinuousLinearMap.id ℝ X).prod (ContinuousLinearMap.id ℝ X)
+  let b : X × X := (x,0)
+  have shift (u : X) : b+L u=(x-(d:ℝ) • u,u) := by simp [L,b,sub_eq_add_neg]
+  have nL : ‖L‖≤max 1 (d:ℝ) := by
+    apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans (le_max_left ..))
+    intro u
+    change ‖((-(d:ℝ)) • u,u)‖≤_
+    rw [Prod.norm_def,norm_smul,Real.norm_eq_abs,abs_neg,abs_of_pos d.property]
+    exact max_le (mul_le_mul_of_nonneg_right (le_max_right ..) (norm_nonneg _))
+      (le_mul_of_one_le_left (norm_nonneg _) (le_max_left ..))
+  let Q := frozenSiteTensor H k
+  have sq := frozenSiteTensor_smooth H smooth k
+  have slice := material_affine_slice_jet Q sq b L y j
+  simp only [shift] at slice
+  change ‖iteratedFDeriv ℝ j (fun u => Q (x-(d:ℝ) • u,u)) y‖≤_
+  rw [slice]
+  apply ((iteratedFDeriv ℝ j Q (x-(d:ℝ) • y,y)).norm_compContinuousLinearMap_le _).trans
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+  rw [mul_comm ((max 1 (d:ℝ))^j)]
+  apply mul_le_mul _ (pow_le_pow_left₀ (norm_nonneg _) nL _) (pow_nonneg (norm_nonneg _) _)
+    (norm_nonneg _)
+  change ‖iteratedFDeriv ℝ j (frozenSiteTensor H k) _‖≤_
+  rw [frozenSiteTensor_eq_pull H smooth]
+  have st := smooth.iteratedFDeriv_right (m:=∞) (i:=k) (by simp)
+  apply ((frozenTensorPull k).norm_iteratedFDeriv_comp_left st.contDiffAt (by simp)).trans
+  rw [material_jet_tower_norm]
+  exact mul_le_of_le_one_left (norm_nonneg _) (frozenTensorPull_norm k)
+
+private def centerVolume (K : Set X) : Measure K := Measure.comap Subtype.val volume
+
+private theorem centerVolume_finite (K : Set X) (compact : IsCompact K) :
+    IsFiniteMeasure (centerVolume K) := by
+  constructor
+  rw [centerVolume,Measure.comap_subtype_coe_apply compact.measurableSet,Set.image_univ,Subtype.range_coe]
+  exact compact.measure_lt_top
+
+private theorem centerVolume_integral (K : Set X) (compact : IsCompact K) (f : X → B)
+    (off : ∀ z∉K,f z=0) : (∫ z : K,f z ∂centerVolume K)=∫ z,f z := by
+  rw [centerVolume,integral_subtype_comap compact.measurableSet f]
+  exact setIntegral_eq_integral_of_forall_compl_eq_zero off
+
+private def centerObservation (K : Set X) (k : ℕ) (F : X × X → B) (smooth : ContDiff ℝ ∞ F) :
+    NativeMeanObservation K X B k where
+  domain := univ
+  openDomain := isOpen_univ
+  window := ∅
+  compact := isCompact_empty
+  inside := empty_subset _
+  field := fun z x => F (z.val,x)
+  regular := fun _ => (smooth.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
+  joint := fun j _ => ((spatial_slice_jet_continuous F smooth j).comp
+    ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)).continuousOn
+
+/-- Differentiation of the original center measure with no direction
+evaluation. Compact support is required in the center alone. -/
+theorem compact_center_integral_jet (K : Set X) (compact : IsCompact K) (F : X × X → B)
+    (smooth : ContDiff ℝ ∞ F) (off : ∀ z∉K,∀ x,F (z,x)=0) :
+    ContDiff ℝ ∞ (fun x => ∫ z : X,F (z,x)) ∧
+      ∀ k x,iteratedFDeriv ℝ k (fun q => ∫ z : X,F (z,q)) x=
+        ∫ z : X,iteratedFDeriv ℝ k (fun q => F (z,q)) x := by
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
+  letI : IsFiniteMeasure (centerVolume K) := centerVolume_finite K compact
+  have mean (k : ℕ) : (centerObservation K k F smooth).mean (centerVolume K)=fun x => ∫ z : X,F (z,x) := by
+    funext x
+    exact centerVolume_integral K compact _ (fun z hz => off z hz x)
+  constructor
+  · apply contDiff_infty.mpr
+    intro k
+    rw [← mean k]
+    exact contDiffOn_univ.mp ((centerObservation K k F smooth).mean_regular (centerVolume K))
+  · intro k x
+    rw [← mean k,(centerObservation K k F smooth).mean_jet (centerVolume K) k (by omega) (show x∈univ from mem_univ _)]
+    apply centerVolume_integral K compact
+    exact fun z hz => frozenSiteTensor_off F k K off z hz x
+
+/-- The original finite lattice difference as a function of the point
+of observation. Both physical Jacobians are explicit. -/
+def physicalLatticeError (S : Finset Ix) (r d : ℝ) (H : X × X → B) (x : X) : B :=
+  (r/d)^n • (∑ m ∈ S,H (physicalLatticeSite r m,siteOffset d x (physicalLatticeSite r m))) -
+    (d^n)⁻¹ • (∫ z : X,H (z,siteOffset d x z))
+
+/-- The exact scaling of the differentiated finite sum and original
+center integral. The identical S works for each observer order. -/
+theorem physicalLatticeError_jet (K : Set X) (compact : IsCompact K) (H : X × X → B)
+    (smooth : ContDiff ℝ ∞ H) (off : ∀ z∉K,∀ y,H (z,y)=0)
+    (S : Finset Ix) (r : ℝ) (d : Pos) (k : ℕ) (x : X) :
+    iteratedFDeriv ℝ k (physicalLatticeError S r d H) x=
+      ((d:ℝ)^k)⁻¹ • physicalLatticeError S r d (frozenSiteTensor H k) x := by
+  let F := fun p : X × X => H (p.1,siteOffset d p.2 p.1)
+  have sf : ContDiff ℝ ∞ F := smooth.comp
+    (contDiff_fst.prodMk ((contDiff_snd.sub contDiff_fst).const_smul (d:ℝ)⁻¹))
+  have row (z : X) : ContDiff ℝ ∞ (fun q => F (z,q)) := sf.comp (contDiff_const.prodMk contDiff_id)
+  obtain ⟨si,jet⟩ := compact_center_integral_jet K compact F sf (fun z hz q => off z hz _)
+  have sumSmooth : ContDiff ℝ ∞ (fun q => ∑ m ∈ S,F (physicalLatticeSite r m,q)) :=
+    ContDiff.sum (fun m _ => row _)
+  have cell (z : X) : iteratedFDeriv ℝ k (fun q => F (z,q)) x=
+      ((d:ℝ)^k)⁻¹ • frozenSiteTensor H k (z,siteOffset d x z) := by
+    rw [← frozenSiteTensor_physical H d k z x,smul_smul,inv_mul_cancel₀ (pow_ne_zero k d.property.ne'),one_smul]
+  change iteratedFDeriv ℝ k (fun q => (r/(d:ℝ))^n • (∑ m ∈ S,F (physicalLatticeSite r m,q))-
+    ((d:ℝ)^n)⁻¹ • (∫ z : X,F (z,q))) x=_
+  have split := iteratedFDeriv_sub_apply (i:=k) (x:=x)
+    ((sumSmooth.const_smul ((r/(d:ℝ))^n)).contDiffAt.of_le (by simp))
+    ((si.const_smul (((d:ℝ)^n)⁻¹)).contDiffAt.of_le (by simp))
+  change iteratedFDeriv ℝ k (fun q => (r/(d:ℝ))^n • (∑ m ∈ S,F (physicalLatticeSite r m,q))-
+    ((d:ℝ)^n)⁻¹ • (∫ z : X,F (z,q))) x=_ at split
+  rw [split,iteratedFDeriv_const_smul_apply' (sumSmooth.contDiffAt.of_le (by simp)),
+    iteratedFDeriv_const_smul_apply' (si.contDiffAt.of_le (by simp)),
+    iteratedFDeriv_fun_sum_apply (fun m _ => (row _).contDiffAt.of_le (by simp)),jet]
+  simp_rw [cell]
+  rw [← Finset.smul_sum,integral_smul,physicalLatticeError,smul_sub,smul_comm ((d:ℝ)^k)⁻¹ ((r/(d:ℝ))^n),
+    smul_comm ((d:ℝ)^k)⁻¹ ((d:ℝ)^n)⁻¹]
+
+/-- One preselected Banach quadrature constant pays the full Fréchet
+error over the whole physical center set. Its seminorms are the true
+mixed center and offset derivatives of the source. -/
+theorem exists_physicalLattice_fullJet_price (n N : ℕ) :
+    ∃ C : ℝ,0<C ∧ ∀ (K : Set (E n)) (compact : IsCompact K) (r : Pos),
+      let S := physicalLatticeSites K compact r
+      ∀ (B : Type uSpatial) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B],
+      ∀ (H : E n × E n → B),ContDiff ℝ ∞ H → (∀ z∉K,∀ y,H (z,y)=0) →
+      ∀ d : Pos,(r:ℝ)≤d → ∀ v ≥ (0:ℝ),∀ k x,
+      v^k*‖iteratedFDeriv ℝ k (physicalLatticeError S r d H) x‖ ≤
+        (v/(d:ℝ))^k*(C*((r:ℝ)/(d:ℝ))^N)*
+        ∑ j ∈ Finset.range (N+n+1+1),∫ y,‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor H k) d x) y‖ := by
+  obtain ⟨C,hC,buy⟩ := exists_physicalLattice_banach_price.{uSpatial} n N
+  refine ⟨C,hC,?_⟩
+  intro K compact r S B _ _ _ H smooth off d small v hv k x
+  have h := buy K compact r ((E n) [×k]→L[ℝ] B) (frozenSiteTensor H k) (frozenSiteTensor_smooth H smooth k)
+    (frozenSiteTensor_off H k K off) d small x
+  change ‖physicalLatticeError S r d (frozenSiteTensor H k) x‖≤_ at h
+  rw [physicalLatticeError_jet K compact H smooth off,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg (inv_nonneg.mpr (pow_nonneg d.property.le _)),← mul_assoc,← div_eq_mul_inv,← div_pow,mul_assoc]
+  exact mul_le_mul_of_nonneg_left h (pow_nonneg (div_nonneg hv d.property.le) _)
+
+/-- A majorant for joint material derivatives, before restriction to the
+diagonal, pays the actual finite error. For d≤1 its affine pullback has
+operator norm at most one in the product norm. -/
+theorem exists_physicalLattice_mixed_price (n N : ℕ) :
+    ∃ C : ℝ,0<C ∧ ∀ (K : Set (E n)) (compact : IsCompact K) (r : Pos),
+      let S := physicalLatticeSites K compact r
+      ∀ (B : Type uSpatial) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B],
+      ∀ (H : E n × E n → B),ContDiff ℝ ∞ H → (∀ z∉K,∀ y,H (z,y)=0) →
+      ∀ (J : ℕ) (g : E n → ℝ),Integrable g →
+      (∀ z y,∀ k ≤ J+N+n+1,‖iteratedFDeriv ℝ k H (z,y)‖≤g y) →
+      ∀ d : Pos,(r:ℝ)≤d → (d:ℝ)≤1 → ∀ v ≥ (0:ℝ),∀ k≤J,∀ x,
+      v^k*‖iteratedFDeriv ℝ k (physicalLatticeError S r d H) x‖ ≤
+        (v/(d:ℝ))^k*(C*((r:ℝ)/(d:ℝ))^N)*((N+n+1+1:ℕ):ℝ)*(∫ y,g y) := by
+  obtain ⟨C,hC,buy⟩ := exists_physicalLattice_fullJet_price.{uSpatial} n N
+  refine ⟨C,hC,?_⟩
+  intro K compact r S B _ _ _ H smooth off J g int raw d small d1 v hv k hk x
+  have h := buy K compact r B H smooth off d small v hv k x
+  apply h.trans
+  rw [mul_assoc ((v/(d:ℝ))^k*(C*((r:ℝ)/(d:ℝ))^N))]
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  calc
+    _ ≤ ∑ _j ∈ Finset.range (N+n+1+1),∫ y,g y := by
+      apply Finset.sum_le_sum
+      intro j hj
+      apply integral_mono_of_nonneg (.of_forall fun _ => norm_nonneg _) int
+      apply ae_of_all
+      intro y
+      have bound := movingSiteTensor_raw_bound H smooth d x y k j
+      rw [max_eq_left d1,one_pow,one_mul] at bound
+      exact bound.trans (raw _ _ _ (by have := Finset.mem_range.mp hj; omega))
+    _ = _ := by simp only [Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+
+end BanachSites
+
+section CenterCutoff
+
+variable {n : ℕ} {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+local notation "X" => E n
+
+/-- Purchase the derivative of the center cutoff on its literal support
+in the whole (center,offset) product. -/
+theorem exists_center_cutoff_product_price (χ : X → ℝ) (compact : HasCompactSupport χ)
+    (smooth : ContDiff ℝ ∞ χ) (N : ℕ) :
+    ∃ C ≥ (0:ℝ),∀ (F : X × X → B),ContDiff ℝ ∞ F →
+      ∀ (g : X → ℝ),(∀ y,0≤g y) →
+      (∀ z∈tsupport χ,∀ y,∀ j≤N,‖iteratedFDeriv ℝ j F (z,y)‖≤g y) →
+      ∀ z y,∀ j≤N,‖iteratedFDeriv ℝ j (fun p : X × X => χ p.1 • F p) (z,y)‖≤C*g y := by
+  obtain ⟨c,all⟩ := growingPrimary_cutoff_price χ compact smooth N
+  have allχ (z : X) (i : ℕ) (hi : i≤N) : ‖iteratedFDeriv ℝ i χ z‖≤c := by
+    have h := (all 1 (by simp) univ).budget.2.2 i hi z (mem_univ _)
+    simpa only [one_pow,one_mul,one_smul] using h
+  let L := ContinuousLinearMap.fst ℝ X X
+  have normL : ‖L‖≤1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    (fun p => by simpa only [one_mul] using norm_fst_le p)
+  have pull (p : X × X) (i : ℕ) (hi : i≤N) : ‖iteratedFDeriv ℝ i (fun q : X × X => χ q.1) p‖≤c := by
+    have h := material_affine_slice_bound χ smooth 0 L normL p i
+    simp only [zero_add] at h
+    exact h.trans (allχ p.1 i hi)
+  refine ⟨(2:ℝ)^N*c,by positivity,?_⟩
+  intro F sf g hg paid z y j hj
+  by_cases hz : z∈tsupport χ
+  · have prod := norm_iteratedFDerivWithin_smul_le (smooth.comp contDiff_fst).contDiffOn sf.contDiffOn
+      isOpen_univ.uniqueDiffOn (mem_univ (z,y)) (n:=j) (by simp)
+    simp only [iteratedFDerivWithin_univ] at prod
+    apply prod.trans
+    calc
+      _ ≤ ∑ i ∈ Finset.range (j+1),(j.choose i:ℝ)*(c:ℝ)*g y := by
+        apply Finset.sum_le_sum
+        intro i hi
+        have bound : i≤j := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+        exact mul_le_mul (mul_le_mul_of_nonneg_left (pull (z,y) i (bound.trans hj)) (Nat.cast_nonneg _))
+          (paid z hz y _ ((Nat.sub_le ..).trans hj)) (norm_nonneg _) (by positivity)
+      _ = (2:ℝ)^j*(c:ℝ)*g y := by
+        rw [← Finset.sum_mul,← Finset.sum_mul,← Nat.cast_sum,Nat.sum_range_choose,Nat.cast_pow,Nat.cast_ofNat]
+      _ ≤ _ := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num : (1:ℝ)≤2) hj) c.property) (hg y)
+  · have near : (fun p : X × X => χ p.1 • F p)=ᶠ[𝓝 (z,y)] (0 : X × X → B) := by
+      have U := (isClosed_tsupport χ).isOpen_compl.preimage (continuous_fst : Continuous (Prod.fst : X × X → X))
+      filter_upwards [U.mem_nhds (show (z,y)∈Prod.fst ⁻¹' (tsupport χ)ᶜ from hz)] with q hq
+      simp [image_eq_zero_of_notMem_tsupport (show q.1∉tsupport χ from hq)]
+    rw [(near.iteratedFDeriv ℝ j).eq_of_nhds,iteratedFDeriv_fun_zero,Pi.zero_apply,norm_zero]
+    exact mul_nonneg (by positivity) (hg y)
+
+end CenterCutoff
+
+section OriginalTensor
+
+variable {n k : ℕ} {M ι P I : Type*} {S : Type}
+  [Fintype ι] [Fintype I] [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P]
+local notation "X" => E n
+local notation "V" => E (criticalDim n)
+local notation "Cov" => StrongDual ℝ S
+local notation "Site" => MixedPhysicalSite (ℕ ⊕ ℕ) ι n M
+local notation "Pos" => {r:ℝ // 0<r}
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1600000
+variable {Kθ : Set P} {site : Site} {i : ι} {σ : ℝ} {F : M → V} {D : NormalMeanChart S k F (site.chart i) σ}
+  {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ}
+
+namespace SpatialGaussianFamily
+
+variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+
+/-- The complete covector from the original angular law. The compact
+center multiplier is on the whole integral. -/
+def windowedOriginalTensor (a : I) (t : MeanIntensityField A) (j : ℕ) (χ : X → ℝ)
+    (p : X × X) : Cov :=
+  χ p.1 • (G.mother pol a).toTaylor.centerAmplitude t j p.2 p.1
+
+/-- Derive a global integrable envelope for every joint derivative from
+the compact menu of polynomial marks, the true density and the finite
+angular law. The same bound covers the transition where χ vanishes. -/
+theorem exists_windowedOriginalTensor_mixed_rows (a : I) (t : MeanIntensityField A)
+    (E : G.Coefficients a t) (j N : ℕ) (χ : X → ℝ) (sc : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)
+    (support : tsupport χ ⊆ D.domain) :
+    let F₀ := G.windowedOriginalTensor pol a t j χ
+    ContDiff ℝ ∞ F₀ ∧ (∀ z∉tsupport χ,∀ y,F₀ (z,y)=0) ∧
+    ∃ c > (0:ℝ),∃ A ≥ (0:ℝ),∀ z y,∀ q≤N,
+      ‖iteratedFDeriv ℝ q F₀ (z,y)‖≤A*Real.exp (-c*‖y‖^2) := by
+  intro F₀
+  letI : CompactSpace Kθ := isCompact_iff_compactSpace.mp G.compactAngle
+  letI := G.law₀_finite
+  let K := Kθ ×ˢ ({(0:ℝ)} ×ˢ E.compactCenters)
+  have compact : IsCompact K := G.compactAngle.prod (isCompact_singleton.prod E.compact)
+  obtain ⟨c,hc,floor⟩ := E.floor
+  let M₀ := GaussianSourcePlan.angularMenu (G.menu a) E.raw E.smooth E.density E.smoothDensity K compact c hc floor
+  let T := (G.transport a).symm.toContinuousLinearMap.comp D.ofNativeSlots
+  let full := gaussianTensorRead T M₀
+  let coeff := materialWidthCoefficient j full
+  let H := angularIntegral G.law₀ ((↑) : Kθ → P) coeff
+  have sf := gaussianTensorRead_smooth T M₀
+  have sq := materialWidthCoefficient_smooth j full sf
+  have sh := angularIntegral_smooth G.law₀ ((↑) : Kθ → P) continuous_subtype_val coeff sq
+  have equal : F₀=fun p : X × X => χ p.1 • H p := by
+    funext p
+    by_cases zero : χ p.1=0
+    · simp [F₀,windowedOriginalTensor,zero]
+    have inside := support (subset_tsupport χ (show p.1∈Function.support χ from zero))
+    exact congrArg (fun u : Cov => χ p.1 • u)
+      (GaussianSourcePlan.material_centerAmplitude_eq E.smooth E.smoothDensity K compact c hc floor E.openBuffer
+        (E.realization (pol:=pol)) j p.1 p.2 (E.centers _ inside) (Or.inl MeasurableEmbedding.id))
+  rw [equal]
+  refine ⟨(sc.comp contDiff_fst).smul sh,fun z hz y => by simp [image_eq_zero_of_notMem_tsupport hz],?_⟩
+  obtain ⟨B,hB,raw⟩ := gaussianTensorRead_price T M₀ (G.menu a).plateau (N+j)
+  let a₀ := ‖widthCoefficientMap (P:=P) (n:=n) (B:=Cov) j‖*B
+  let b₀ := a₀*G.law₀.real univ
+  have hb : 0≤b₀ := mul_nonneg (mul_nonneg (norm_nonneg _) hB) measureReal_nonneg
+  let g := fun y : X => b₀*Real.exp (-(c/2)*‖y‖^2)
+  have hh (z : X) (hz : z∈tsupport χ) (y : X) (q : ℕ) (hq : q≤N) :
+      ‖iteratedFDeriv ℝ q H (z,y)‖≤g y := by
+    have each (θ : Kθ) : ‖iteratedFDeriv ℝ q coeff ((θ.val,z),y)‖≤a₀*Real.exp (-(c/2)*‖y‖^2) := by
+      apply (materialWidthCoefficient_price j q full sf _).trans
+      have h := raw (θ.val,((0:ℝ),z)) ⟨θ.property,by simp,E.contains (support hz)⟩ y (q+j) (by omega)
+      exact (mul_le_mul_of_nonneg_left h (norm_nonneg _)).trans_eq (mul_assoc _ _ _).symm
+    have h := angularIntegral_jet_price G.law₀ ((↑) : Kθ → P) continuous_subtype_val coeff sq
+      (z,y) q (ae_of_all _ each)
+    simpa only [g,b₀,mul_right_comm] using h
+  obtain ⟨b,hb',pay⟩ := exists_center_cutoff_product_price (B:=Cov) χ hcχ sc N
+  refine ⟨c/2,half_pos hc,b*b₀,mul_nonneg hb' hb,?_⟩
+  intro z y q hq
+  exact (pay H sh g (fun _ => mul_nonneg hb (Real.exp_pos _).le) hh z y q hq).trans_eq
+    (mul_assoc b b₀ _).symm
+
+/-- The roots of the Gaussian price and of the center quadrature are
+selected before the lattice and the observation widths. All tensor slots
+use one operator norm. The price of the spatial quadrature introduces
+no coordinate-count factor. -/
+theorem exists_original_tensor_lattice_error (N J : ℕ) :
+    ∃ C > (0:ℝ),∀ (a : I) (t : MeanIntensityField A) (E : G.Coefficients a t)
+      (j : ℕ) (χ : X → ℝ),ContDiff ℝ ∞ χ → ∀ compact : HasCompactSupport χ,tsupport χ ⊆ D.domain →
+      ∃ c > (0:ℝ),∃ M ≥ (0:ℝ),
+      ∀ r : Pos,let S₀ := physicalLatticeSites (tsupport χ) compact r
+      ∀ d : Pos,(r:ℝ)≤d → (d:ℝ)≤1 → ∀ v ≥ (0:ℝ),∀ q≤J,∀ x,
+      v^q*‖iteratedFDeriv ℝ q (physicalLatticeError S₀ r d (G.windowedOriginalTensor pol a t j χ)) x‖≤
+        (v/(d:ℝ))^q*(C*((r:ℝ)/(d:ℝ))^N)*((N+n+1+1:ℕ):ℝ)*
+          (M*∫ y : X,Real.exp (-c*‖y‖^2)) := by
+  obtain ⟨C,hC,all⟩ := exists_physicalLattice_mixed_price.{0} n N
+  refine ⟨C,hC,?_⟩
+  intro a t E j χ sc compact support
+  obtain ⟨smooth,off,c,hc,M,hM,jets⟩ := G.exists_windowedOriginalTensor_mixed_rows pol a t E j (J+N+n+1) χ sc compact support
+  refine ⟨c,hc,M,hM,?_⟩
+  intro r S₀ d small d₁ v hv q hq x
+  let g := fun y : X => M*Real.exp (-c*‖y‖^2)
+  have h := all (tsupport χ) compact r Cov (G.windowedOriginalTensor pol a t j χ) smooth off J g
+    ((integrable_floor_gaussian n hc).const_mul M) jets d small d₁ v hv q hq x
+  simpa only [g,integral_const_mul] using h
+
+end SpatialGaussianFamily
+end OriginalTensor
+
+section PhysicalFields
+
+variable {n : ℕ} {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+local notation "X" => E n
+local notation "Ix" => Fin n → ℤ
+local notation "Pos" => {r : ℝ // 0<r}
+open PrimaryGaussianTransport
+open scoped Matrix MatrixOrder ComplexOrder
+
+/-- Rewrite a physical two-point field in offset variables without
+removing the varying center from either argument. -/
+def physicalSourceInOffsets (χ : X → ℝ) (d : ℝ) (f : X × X → B) (p : X × X) : B :=
+  χ p.1 • f (p.1,p.1+d • p.2)
+
+theorem physicalSourceInOffsets_at_site (χ : X → ℝ) (d : Pos) (f : X × X → B) (z x : X) :
+    physicalSourceInOffsets χ d f (z,siteOffset d x z)=χ z • f (z,x) := by
+  simp [physicalSourceInOffsets,siteOffset,smul_smul,d.property.ne']
+
+theorem physicalSourceInOffsets_smooth (χ : X → ℝ) (sc : ContDiff ℝ ∞ χ) (d : ℝ)
+    (f : X × X → B) (sf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (physicalSourceInOffsets χ d f) :=
+  (sc.comp contDiff_fst).smul (sf.comp (contDiff_fst.prodMk (contDiff_fst.add (contDiff_snd.const_smul d))))
+
+/-- The tensor sampled by the quadrature is the complete observer jet
+of the physical field at the very same center used by the cutoff. -/
+theorem physicalSourceInOffsets_tensor (χ : X → ℝ) (d : Pos) (f : X × X → B)
+    (sf : ∀ z,ContDiff ℝ ∞ (fun x => f (z,x))) (k : ℕ) (z x : X) :
+    frozenSiteTensor (physicalSourceInOffsets χ d f) k (z,siteOffset d x z)=
+      ((d:ℝ)^k*χ z) • iteratedFDeriv ℝ k (fun y => f (z,y)) x := by
+  rw [← frozenSiteTensor_physical _ d k z x]
+  simp_rw [physicalSourceInOffsets_at_site]
+  rw [iteratedFDeriv_const_smul_apply' ((sf z).contDiffAt.of_le (by simp)),smul_smul]
+
+/-- Along the actual moving offset, the observer is x while the material
+center moves with velocity -d*u. This also covers derivatives of chart
+density, the center cutoff, and the coefficients stored at each center. -/
+theorem shifted_physicalSourceInOffsets_tensor (χ : X → ℝ) (d : Pos) (f : X × X → B)
+    (sf : ∀ z,ContDiff ℝ ∞ (fun x => f (z,x))) (k : ℕ) (x y : X) :
+    shiftedBanachSource (frozenSiteTensor (physicalSourceInOffsets χ d f) k) d x y=
+      ((d:ℝ)^k*χ (x-(d:ℝ) • y)) • iteratedFDeriv ℝ k (fun q => f (x-(d:ℝ) • y,q)) x := by
+  have e : siteOffset d x (x-(d:ℝ) • y)=y := by simp [siteOffset,smul_smul,d.property.ne']
+  simpa only [shiftedBanachSource,e] using physicalSourceInOffsets_tensor χ d f sf k (x-(d:ℝ) • y) x
+
+/-- The quadrature tests derivatives of the full weighted observer
+tensor as a function of the physical center. The precise factor d^j
+comes from moving along -d times the identity. -/
+theorem moving_physicalSource_tensor_norm (χ : X → ℝ) (d : Pos) (f : X × X → B)
+    (sc : ContDiff ℝ ∞ χ) (smooth : ContDiff ℝ ∞ f) (k j : ℕ) (x y : X) :
+    ‖iteratedFDeriv ℝ j (shiftedBanachSource (frozenSiteTensor (physicalSourceInOffsets χ d f) k) d x) y‖=
+      (d:ℝ)^(j+k)*‖iteratedFDeriv ℝ j (fun z => χ z • iteratedFDeriv ℝ k (fun q => f (z,q)) x)
+        (x-(d:ℝ) • y)‖ := by
+  let F := fun z : X => χ z • iteratedFDeriv ℝ k (fun q => f (z,q)) x
+  let g := fun z : X => (d:ℝ)^k • F (x+z)
+  have sf (z : X) : ContDiff ℝ ∞ (fun q => f (z,q)) := smooth.comp (contDiff_const.prodMk contDiff_id)
+  have sF : ContDiff ℝ ∞ F := sc.smul ((frozenSiteTensor_smooth f smooth k).comp (contDiff_id.prodMk contDiff_const))
+  have sG : ContDiff ℝ ∞ (fun z : X => F (x+z)) := sF.comp (contDiff_const.add contDiff_id)
+  have eq : shiftedBanachSource (frozenSiteTensor (physicalSourceInOffsets χ d f) k) d x=
+      g ∘ GlobalEmbedding.Continuation.slowDilation (D:=X) (-(d:ℝ)) (neg_ne_zero.mpr d.property.ne') := by
+    funext u
+    rw [shifted_physicalSourceInOffsets_tensor χ d f sf]
+    simp only [g,F,Function.comp_apply,GlobalEmbedding.Continuation.slowDilation_apply,neg_smul,sub_eq_add_neg,smul_smul]
+  rw [eq,GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation]
+  have gg : g=fun z : X => (d:ℝ)^k • F (x+z) := rfl
+  rw [gg,iteratedFDeriv_const_smul_apply' (sG.contDiffAt.of_le (by simp)),
+    iteratedFDeriv_comp_add_left,smul_smul,norm_smul,Real.norm_eq_abs,abs_mul,abs_pow,abs_pow,abs_neg,
+    abs_of_pos d.property,← pow_add]
+  simp only [neg_smul,sub_eq_add_neg,F]
+
+/-- A finite physical sum may carry signed real center coefficients and
+arbitrary original Banach-valued fields. The true derivatives are taken
+with the sites fixed as in the reference-side estimates. -/
+theorem finite_physical_site_jet {ι : Type*} (S : Finset ι) (A : ι → ℝ) (g : ι → X → B)
+    (v : ℝ) (hv : 0≤v) (x : X) (k : ℕ) (reg : ∀ i∈S,ContDiffAt ℝ k (g i) x)
+    (C : ι → ℝ) (paid : ∀ i∈S,v^k*‖iteratedFDeriv ℝ k (g i) x‖≤C i) :
+    v^k*‖iteratedFDeriv ℝ k (fun q => ∑ i ∈ S,A i • g i q) x‖≤∑ i ∈ S,|A i|*C i := by
+  rw [iteratedFDeriv_fun_sum_apply (fun i hi => (reg i hi).const_smul _)]
+  calc
+    _ ≤ v^k*∑ i ∈ S,‖iteratedFDeriv ℝ k (fun y => A i • g i y) x‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le ..) (pow_nonneg hv _)
+    _ ≤ _ := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i hi
+      rw [iteratedFDeriv_const_smul_apply' (reg i hi),norm_smul,Real.norm_eq_abs,mul_left_comm]
+      exact mul_le_mul_of_nonneg_left (paid i hi) (abs_nonneg _)
+
+/-- A linear physical packet carries one square root of its spatial mass
+and angular weight. Its diagonal Gram tensor carries the square. -/
+def physicalPacketRoot (n : ℕ) (r d intensity weight : ℝ) : ℝ :=
+  Real.sqrt ((r/d)^n*weight)*Real.sqrt intensity
+
+theorem physicalPacketRoot_sq (n : ℕ) (r d : Pos) {t ω : ℝ} (ht : 0≤t) (hω : 0≤ω) :
+    (physicalPacketRoot n r d t ω)^2=((r:ℝ)/(d:ℝ))^n*ω*t := by
+  rw [physicalPacketRoot,mul_pow,Real.sq_sqrt (mul_nonneg (pow_nonneg (div_nonneg r.property.le d.property.le) _) hω),
+    Real.sq_sqrt ht]
+
+theorem physicalPacketRoot_grid (n : ℕ) (d : Pos) {h : ℝ} (hh : 0<h) (δ t ω : ℝ) :
+    physicalPacketRoot n ((d:ℝ)*h^δ) d t ω=h^((n:ℝ)*δ/2)*Real.sqrt ω*Real.sqrt t := by
+  have land : ((d:ℝ)*h^δ)/(d:ℝ)=h^δ := by field_simp [d.property.ne']
+  rw [physicalPacketRoot,land,← Real.rpow_mul_natCast hh.le, mul_comm δ (n:ℝ),
+    Real.sqrt_mul (Real.rpow_nonneg hh.le _),Real.sqrt_eq_rpow (h^((n:ℝ)*δ)),
+    ← Real.rpow_mul hh.le,show (n:ℝ)*δ*(1/2)=(n:ℝ)*δ/2 by ring]
+
+/-- All original complex carriers over a fixed lattice of physical sites.
+The compact-material price is independent of the site count, spacings,
+cutoff values and observation. No derivative of an interpolated material
+field is needed in this finite sum. -/
+theorem exists_sampled_primaryCarrier_moments {P : Type*} [TopologicalSpace P] (K : Set P) (hk : IsCompact K)
+    (H : P → Matrix (Fin n) (Fin n) ℂ) (ξ : P → StrongDual ℝ X)
+    (sH : ∀ i j,ContinuousOn (fun p => H p i j) K) (sξ : ContinuousOn ξ K)
+    (sym : ∀ p∈K,(H p).transpose=H p)
+    (positive : ∀ p∈K,(CriticalEmbedding.NewBatch06.phaseImaginaryWeight (H p)).PosDef) (J : ℕ) :
+    ∃ c > (0:ℝ),∃ M > (0:ℝ),∀ (W : Set X) (compact : IsCompact W) (r : Pos),
+      let sites := physicalLatticeSites W compact r
+      ∀ (label : Ix → P),(∀ i∈sites,label i∈K) → ∀ (χ : X → ℝ) (t : X → ℝ≥0) (ω : Ix → ℝ≥0) (v d : Pos),
+      (d:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 → ∀ x,∀ k≤J,
+      (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => ∑ i ∈ sites,
+        let z := physicalLatticeSite (r:ℝ) i
+        (χ z*physicalPacketRoot n r d (t z) (ω i)) • primaryCarrier (H (label i)) (ξ (label i)) z d y) x‖≤
+        ∑ i ∈ sites,let z := physicalLatticeSite (r:ℝ) i
+          |χ z*physicalPacketRoot n r d (t z) (ω i)|*(M*Real.exp (-c*‖siteOffset d x z‖^2)) := by
+  obtain ⟨c,hc,M,hM,paid⟩ := exists_compact_primaryCarrier_moments K hk H ξ sH sξ sym positive J 0
+  refine ⟨c,hc,M,hM,?_⟩
+  intro W compact r sites label hit χ t ω v d small native x k hk'
+  apply finite_physical_site_jet (B:=ℂ) sites _ _ (v:ℝ) v.property.le x k
+    (fun i _ => (primaryCarrier_smooth ..).contDiffAt.of_le (by simp))
+  intro i hi
+  simpa only [pow_zero,one_mul,siteOffset,primaryOffset] using
+    paid (label i) (hit i hi) (physicalLatticeSite (r:ℝ) i) x d v d.property small v.property native k hk'
+
+
+variable {κ ν : Type*} [Fintype κ] [Fintype ν]
+local notation "Col" => ν → MvPolynomial (Fin n) ℂ
+local notation "Mat" => X → Matrix κ ν ℂ
+set_option maxHeartbeats 1200000
+
+/-- One selected source wave evaluated at the original physical site
+and the original physical observer. Both powers of the radial width
+in the stress operator remain in observedStress. -/
+def physicalSiteStress (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X) (z : X)
+    (d w : ℝ) (car conn : Mat) (dir : Fin n → Mat) (vs : List Col) (a : κ) (x : X) : ℂ :=
+  primaryCarrier H ξ z d x*((w:ℂ)*waveValue (d:ℂ)
+    (fun f => observedStress m d H z (primaryNormalized m z d x) car conn dir f a) vs)
+
+/-- The price of this wave derives from its original matrix Taylor
+remainders and the true Gaussian carrier. The signed center multiplier
+is charged when the physical sum is formed. -/
+def siteStressCost (S J : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ X)
+    (z x : X) (v d b w cref C₀ F : ℝ) (columns : ℕ) : ℝ :=
+  let B := primaryNormalized m z d x
+  let l := (Real.sqrt (2*m))⁻¹
+  let U := C₀*(max 1 |l|)^J*(observerGrowth m J B)^(S+1)
+  let D := ((n:ℝ)+2)*((columns:ℝ)*((2:ℝ)^J*U*F))
+  let M := (max 1 (Real.sqrt (2*m)))^J*((w*(d/b)^S)*(d*(S+1)*D))
+  let R := carrierJetRadius (carrierLinearIncrement H ξ z d v x) (carrierQuadraticIncrement H d v)
+  (2:ℝ)^J*(cref*R^J*Real.exp (-primaryDamping H (siteOffset d x z)))*M
+
+/-- Sum the actual modulated transport stresses on the selected physical
+lattice. Each site supplies its own original three matrix fields, finite
+coefficient cancellation and ray bounds. Its center cutoff and counting
+weight remain visible on the resulting sum. -/
+theorem exists_finite_site_stress_price (J : ℕ) :
+    ∃ C > (0:ℝ),∀ (W : Set (E n)) (compact : IsCompact W) (r : Pos),
+    let sites := physicalLatticeSites W compact r
+    let z := fun i : Fin n → ℤ => physicalLatticeSite (r:ℝ) i
+    ∀ (S : ℕ) (m : ℝ),0<m → ∀ (H : Ix → Matrix (Fin n) (Fin n) ℂ) (ξ : Ix → StrongDual ℝ (E n)),
+    (∀ i∈sites,(H i).transpose=H i) →
+    ∀ (v d b : Pos) (w : {t : ℝ // 0≤t}),(d:ℝ)≤b → (v:ℝ)≤d →
+    ∀ (O : Set X),IsOpen O → ∀ (car conn : Ix → Mat) (dir : Ix → Fin n → Mat),
+    (∀ i∈sites,∀ a j,ContDiffOn ℝ ∞ (fun y => car i y a j) O) →
+    (∀ i∈sites,∀ a j,ContDiffOn ℝ ∞ (fun y => conn i y a j) O) →
+    (∀ i∈sites,∀ l a j,ContDiffOn ℝ ∞ (fun y => dir i l y a j) O) →
+    ∀ (χ : X → ℝ) (t : X → ℝ≥0) (ω : Ix → ℝ≥0) (C₀ F : Ix → ℝ),(∀ i∈sites,0≤C₀ i) → (∀ i∈sites,0≤F i) →
+    ∀ (vs : Ix → List Col),(∀ i∈sites,(vs i).length=S+1) →
+    (∀ i∈sites,CoefficientsVanish (stressOperators m (H i) (z i) (car i) (conn i) (dir i)) (vs i)) →
+    ∀ x : X,let B₀ := fun i => primaryNormalized m (z i) d x
+    let l := (Real.sqrt (2*m))⁻¹
+    (∀ i∈sites,∀ t∈Icc (0:ℝ) 1,z i+(t*(d:ℝ)*l) • B₀ i∈O) →
+    (∀ i∈sites,∀ q≤S,SegmentRawRows m (fun y => Complex.I • car i y) (z i) (B₀ i) d b J (q+1) q (C₀ i)) →
+    (∀ i∈sites,∀ q≤S,∀ t,SegmentRawRows m (dir i t) (z i) (B₀ i) d b J q q (C₀ i)) →
+    (∀ i∈sites,∀ q≤S,SegmentRawRows m (conn i) (z i) (B₀ i) d b J (q-1) (max 1 q) (C₀ i)) →
+    (∀ i∈sites,∀ p∈normalizeHistory ((b:ℝ):ℂ) (vs i),∀ j,
+      SpatialObserverJet J (B₀ i) (fun y => MvPolynomial.eval (fun a => (y a:ℂ)) (p j)) (F i) ∧
+      ∀ t,SpatialObserverJet J (B₀ i)
+        (fun y => MvPolynomial.eval (fun a => (y a:ℂ)) (envelopeRow m (H i) t (p j))) (F i)) →
+    ∀ a k,k≤J → (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y =>
+      ∑ i ∈ sites,(χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)) •
+        physicalSiteStress m (H i) (ξ i) (z i) d w (car i) (conn i) (dir i) (vs i) a y) x‖≤
+      ∑ i ∈ sites,|χ (z i)*physicalPacketRoot n r d (t (z i)) (ω i)|*
+        siteStressCost S J m (H i) (ξ i) (z i) x v d b w C (C₀ i) (F i) (Fintype.card ν) := by
+  obtain ⟨C,hC,all⟩ := exists_modulated_stress_native_price (κ:=κ) (ν:=ν) n J
+  refine ⟨C,hC,?_⟩
+  intro W compact r sites z S m hm H ξ sym v d b w small vn O op car conn dir sc sg sd χ t ω C₀ F hC₀ hF vs len cancel
+    x B₀ l track pcar pdir pconn amps a k hk
+  apply finite_physical_site_jet (B:=ℂ) sites _ _ (v:ℝ) v.property.le x k
+  · intro i hi
+    have hx := track i hi 1 (by simp)
+    rw [one_mul] at hx
+    change primaryObserver m (z i) d (primaryNormalized m (z i) d x)∈O at hx
+    rw [primaryObserver_normalized m (z i) d hm d.property] at hx
+    have s₁ := observedStress_wave_smoothOn m (H i) (z i) d w hm d.property O (car i) (conn i) (dir i)
+      (sc i hi) (sg i hi) (sd i hi) (vs i) a
+    exact (((primaryCarrier_smooth (H i) (ξ i) (z i) d).contDiffOn.mul s₁).contDiffAt (op.mem_nhds hx)).of_le (by simp)
+  · intro i hi
+    exact all S m (H i) (ξ i) (z i) x v d b w hm (sym i hi) small vn O op
+      (car i) (conn i) (dir i) (sc i hi) (sg i hi) (sd i hi) (C₀ i) (F i) (hC₀ i hi) (hF i hi)
+      (vs i) (len i hi) (cancel i hi) (track i hi) (pcar i hi) (pdir i hi) (pconn i hi) (amps i hi) a k hk
+
+end PhysicalFields
 end CriticalEmbedding.Endpoint
 end
