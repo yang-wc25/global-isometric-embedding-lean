@@ -535,7 +535,9 @@ theorem exists_relative_transverse_normal_spacetime_map
           πc.comp (Pc v.1) := hs.unique (πc.comp (Pc v.1)).hasFDerivAt
       rw [heq]
       have hgap : ‖(ν (e.symm v.1.2)).starProjection - K.starProjection‖ < 1 := by
-        simpa only [Metric.mem_ball, dist_eq_norm] using hv.1.2
+        have hb : Pc v.1 ∈ Metric.ball (P c) 1 := hv.1.2
+        change ‖Pc v.1 - P c‖ < 1
+        exact (mem_ball_iff_norm (a := P c) (b := Pc v.1)).mp hb
       intro z
       obtain ⟨u, hu⟩ :=
         (CriticalEmbedding.Reference.nearby_planeProjection_bijective (ν (e.symm v.1.2)) K hgap).surjective z
@@ -589,10 +591,14 @@ theorem exists_relative_transverse_normal_spacetime_map
     have hπDG (v : TangentSpace Im (t, x)) :
         mvfderiv Im g (t, x) v = πc (mvfderiv Im (G a) (t, x) v) := by
       change mvfderiv Im ((fun y : A ↦ πc y) ∘ G a) (t, x) v = _
-      rw [mvfderiv_comp (t, x) (πc.contDiff.contMDiff.mdifferentiableAt (by simp))
+      have hπ : MDifferentiableAt 𝓘(ℝ, A) 𝓘(ℝ, ↥K) πc (G a (t, x)) :=
+        πc.differentiableAt.mdifferentiableAt
+      rw [mvfderiv_comp (t, x) hπ
         ((hG a).mdifferentiableAt (by simp)), mvfderiv_eq_fderiv, πc.fderiv] <;> rfl
     have hgap : ‖(ν x).starProjection - K.starProjection‖ < 1 := by
-      simpa only [Metric.mem_ball, dist_eq_norm] using hx.2
+      have hb : P x ∈ Metric.ball (P c) 1 := hx.2
+      change ‖P x - P c‖ < 1
+      exact (mem_ball_iff_norm (a := P c) (b := P x)).mp hb
     intro z hzν
     obtain ⟨v, hv⟩ := hread (πc z)
     have hin : mvfderiv Im (G a) (t, x) v ∈ ν x := hupper a (t, x) hz ⟨v, rfl⟩
@@ -683,7 +689,8 @@ theorem exists_transverse_normal_section_finite_zero_set
     have hπG (q : ℝ × M) (u : TangentSpace Im q) :
         mvfderiv Im r q u = πc (mvfderiv Im G q u) := by
       change mvfderiv Im ((fun y : A ↦ πc y) ∘ G) q u = _
-      rw [mvfderiv_comp q (πc.contDiff.contMDiff.mdifferentiableAt (by simp))
+      have hπ : MDifferentiableAt 𝓘(ℝ, A) 𝓘(ℝ, ↥K) πc (G q) := πc.differentiableAt.mdifferentiableAt
+      rw [mvfderiv_comp q hπ
         (hG.mdifferentiableAt (by simp)), mvfderiv_eq_fderiv, πc.fderiv] <;> rfl
     let W := e.target ∩ (fun y : E ↦ P (e.symm y)) ⁻¹' Metric.ball (P c) 1
     let S := (Set.univ : Set B) ×ˢ W
@@ -706,7 +713,8 @@ theorem exists_transverse_normal_section_finite_zero_set
       have hx : x ∈ e.source := e.map_target hv.2.1
       have hb : P x ∈ Metric.ball (P c) 1 := hv.2.2
       have hgap : ‖(ν x).starProjection - K.starProjection‖ < 1 := by
-        simpa only [dist_eq_norm] using Metric.mem_ball.mp hb
+        change ‖P x - P c‖ < 1
+        exact (mem_ball_iff_norm (a := P c) (b := P x)).mp hb
       have hbij := CriticalEmbedding.Reference.nearby_planeProjection_bijective (ν x) K hgap
       have hsubzero : (⟨G q, hGin q.1 q.2⟩ : ν x) = 0 := by
         apply hbij.injective
@@ -730,8 +738,10 @@ theorem exists_transverse_normal_section_finite_zero_set
       have hψ : ContMDiffAt Im 𝓘(ℝ, B × E) ∞ ψ q := by
         have ht : ContMDiff Im 𝓘(ℝ, B) ∞ (fun u : ℝ × M ↦ inc u.1) :=
           inc.contDiff.contMDiff.comp contMDiff_fst
+        have hqsrc : q.2 ∈ (extChartAt I c).source := hx
+        rw [extChartAt_source I c] at hqsrc
         have heAt : ContMDiffAt I 𝓘(ℝ, E) ∞ e q.2 :=
-          contMDiffAt_extChartAt' (I := I) (x := c) (by simpa only [extChartAt_source] using hx)
+          contMDiffAt_extChartAt' (I := I) (x := c) hqsrc
         exact ht.contMDiffAt.prodMk_space (heAt.comp q contMDiff_snd.contMDiffAt)
       have hnear : f ∘ ψ =ᶠ[𝓝 q] r := by
         have hsrc : e.source ∈ 𝓝 q.2 := (isOpen_extChartAt_source (I := I) c).mem_nhds hx
@@ -783,11 +793,13 @@ theorem exists_transverse_normal_section_finite_zero_set
     rw [hxy] at hRead
     have hπs (u : TangentSpace I x) : mvfderiv I rr x u = πc (mvfderiv I (sect a) x u) := by
       change mvfderiv I ((fun y : A ↦ πc y) ∘ sect a) x u = _
-      rw [mvfderiv_comp x (πc.contDiff.contMDiff.mdifferentiableAt (by simp))
+      have hπ : MDifferentiableAt 𝓘(ℝ, A) 𝓘(ℝ, ↥K) πc (sect a x) := πc.differentiableAt.mdifferentiableAt
+      rw [mvfderiv_comp x hπ
         ((hsect a).mdifferentiableAt (by simp)), mvfderiv_eq_fderiv, πc.fderiv] <;> rfl
     have hb : P x ∈ Metric.ball (P c) 1 := hx.2
     have hgap : ‖(ν x).starProjection - K.starProjection‖ < 1 := by
-      simpa only [dist_eq_norm] using Metric.mem_ball.mp hb
+      change ‖P x - P c‖ < 1
+      exact (mem_ball_iff_norm (a := P c) (b := P x)).mp hb
     intro z hzν
     obtain ⟨u, hu⟩ := hRead (πc z)
     have hmem : mvfderiv I (sect a) x u ∈ ν x := hupper a x hz ⟨u, rfl⟩
