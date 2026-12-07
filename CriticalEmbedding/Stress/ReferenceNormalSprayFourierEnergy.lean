@@ -447,6 +447,51 @@ theorem decodedFourHarmonicAcceleration_weighted_reader_sum_native_fderiv
     _ = _ := by simp only [smul_add, Finset.sum_add_distrib, Finset.smul_sum]
 
 
+
+/-- For each raw parameter the installed acceleration coefficients preserve the energy of
+the input terminal data along the specified material-point and pulse maps. -/
+theorem referenceNormalSprayGlobalFamily_terminalSlice_preservesEnergy
+    {E H M X Pulse Reg Res Mode : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (fRef : M → EuclideanSpace ℝ (Fin N)) (point : X → M) (pulse : X → Pulse)
+    (T : TerminalFourierData Reg Res Mode X
+      (fun x ↦ normalSpace (I := I) fRef (point x)))
+    (R χ : Res → M × Pulse → ℝ) (A : Res → M × Pulse → RawCol N)
+    (hR : ∀ i x, 0 < R i (point x, pulse x))
+    (hseed : ∀ i x, (∑ k : Fin 4, ‖A i (point x, pulse x) (EuclideanSpace.single k 1)‖ ^ 2) =
+      R i (point x, pulse x) ^ 2)
+    (hpaid : ∀ i x, (1/2 : ℝ) * (∑ k : Fin 2,
+      (‖T.cosAccel i x k‖ ^ 2 + ‖T.sinAccel i x k‖ ^ 2) /
+        (TerminalFourierData.harmonicOrder k : ℝ) ^ 2) = R i (point x, pulse x) ^ 2) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) fRef (Prod.fst : M × Pulse → M) R χ A
+    ∀ (hΩ : ∀ ρ z i u, Ω ρ z i u ∈ normalSpace (I := I) fRef z.1)
+      (ρ : Res → RawCol N),
+      let B := fun (j : Res) (x : X) ↦ (Ω ρ (point x, pulse x) j).codRestrict
+        (normalSpace (I := I) fRef (point x)) (hΩ ρ (point x, pulse x) j)
+      let C := fun (j : Res) (x : X) (k : Fin 2) ↦
+        (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B j x (EuclideanSpace.single (![0, 2] k) 1)
+      let S := fun (j : Res) (x : X) (k : Fin 2) ↦
+        (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B j x (EuclideanSpace.single (![1, 3] k) 1)
+      T.PreservesEnergy C S := by
+  intro Ω hΩ ρ B C S i x
+  let v := fun k : Fin 4 ↦ B i x (EuclideanSpace.single k 1)
+  have hev (u : D₄) : Ω ρ (point x, pulse x) i u =
+      referenceNormalSphereSpray (I := I) fRef Prod.fst (R i) (χ i) (A i) (ρ i) 1
+        (point x, pulse x) u := by
+    with_unfolding_all exact congrFun (LinearMap.coe_toContinuousLinearMap' _) u
+  have hs : (∑ k : Fin 4, ‖v k‖ ^ 2) = R i (point x, pulse x) ^ 2 := by
+    change (∑ k : Fin 4, ‖Ω ρ (point x, pulse x) i (EuclideanSpace.single k 1)‖ ^ 2) = _
+    simp only [hev]
+    exact referenceNormalSphereSpray_energy (I := I) fRef Prod.fst (R i) (χ i) (A i) (ρ i) 1
+      (point x, pulse x) (hR i x) (hseed i x)
+  have hw : (∑ k : Fin 2, (‖C i x k‖ ^ 2 + ‖S i x k‖ ^ 2) /
+      (TerminalFourierData.harmonicOrder k : ℝ) ^ 2) = 2 * ∑ j : Fin 4, ‖v j‖ ^ 2 := weighted_four_columns v
+  exact hw.trans (by rw [hs, ← hpaid i x]; ring)
+
+
 end
 
 end CriticalEmbedding.Stress
