@@ -1,4 +1,15 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.RelativeCoverCone
+import CriticalEmbedding.Coefficients.SignedCoverCone
+import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
+import CriticalEmbedding.Coefficients.NativePhysicalSphereSpray
+import CriticalEmbedding.Coefficients.SignedNormalSimplexChains
+import CriticalEmbedding.Coefficients.NormalProductHomology
+import CriticalEmbedding.Coefficients.OriginalRectangleThom
+import CriticalEmbedding.Coefficients.EnergyHemisphereTransition
+import CriticalEmbedding.Coefficients.EnergyMarkedChartTransition
+import CriticalEmbedding.Coefficients.FiniteNormalChainCarriers
+import CriticalEmbedding.Coefficients.HigherNormalChainFillings
 import CriticalEmbedding.Coefficients.RelativeMapNaturality
 import CriticalEmbedding.Coefficients.RelativeCoverNaturality
 import CriticalEmbedding.Coefficients.FiniteRelativeSupports
@@ -752,5 +763,12 @@ their exact alternating boundary. On a common original rectangle their
 signed local operators are compared by actual relative chain homotopies
 which retain every previously chosen face. Relative gluing is natural
 for the original pair maps, and arbitrary covering chains and fillings
-have finite supports. The global Thom assembly remains to be proved.
+have finite supports. The actual ordinary and signed overlap cones now
+compute their small complexes by explicit cycle and filling lifts.
+Genuine overlap homotopies define glued homology maps. Original normal
+rectangles have the actual signed product comparison in every degree;
+finite common rectangles and higher comparison fillings preserve the
+chosen faces. The same elected physical coefficient field feeds the
+existing physical sphere spray with its original compressed kernel.
+Global Thom assembly and its natural comparison remain to be proved.
 -/

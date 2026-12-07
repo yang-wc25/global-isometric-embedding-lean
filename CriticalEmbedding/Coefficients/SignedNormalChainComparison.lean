@@ -44,21 +44,21 @@ local notation "K" => SingularChainComparison.relative P
 /-- A degree records the new prism and the correction already fixed on
 the boundaries of its source simplices. -/
 structure Step (k : ℕ) where
-  term : ChainGroup τ k →ₗ[ℤ] K.X (c+k+1)
-  correction : ChainGroup τ k →ₗ[ℤ] K.X (c+k)
-  corrected : ∀ x,K.d (c+k+1) (c+k) (term x)=A.value k x-B.value k x-correction x
+  term : ChainGroup τ k →ₗ[ℤ] (K).X (c+k+1)
+  correction : ChainGroup τ k →ₗ[ℤ] (K).X (c+k)
+  corrected : ∀ x,(K).d (c+k+1) (c+k) (term x)=A.value k x-B.value k x-correction x
   cycles : ∀ x,correction (SignedSingular.boundary τ k x)=0
 
 variable (reads : ∀ σ : Simplex X 0,classOf P c (atVertex A σ)=classOf P c (atVertex B σ))
 
 def start : Step A B 0 := by
   let z := A.value 0-B.value 0
-  have fill (σ : Simplex X 0) : ∃ v : K.X (c+1),K.d (c+1) c v=z (projection τ 0 (atom σ)) :=
+  have fill (σ : Simplex X 0) : ∃ v : (K).X (c+1),(K).d (c+1) c v=z (projection τ 0 (atom σ)) :=
     (classOf_eq P c (atVertex A σ) (atVertex B σ)).mp (reads σ)
-  let t := SignedSimplexFillings.lifted τ square free (K.d (c+1) c).hom z fill
+  let t := SignedSimplexFillings.lifted τ square free ((K).d (c+1) c).hom z fill
   refine ⟨t,0,?_,fun _ => rfl⟩
   intro x
-  change K.d (c+1) c (t x)=A.value 0 x-B.value 0 x-0
+  change (K).d (c+1) c (t x)=A.value 0 x-B.value 0 x-0
   rw [sub_zero]
   exact SignedSimplexFillings.lifted_boundary τ square free _ z fill x
 
@@ -67,18 +67,18 @@ variable (off : ∀ k,IsZero (Group P (c+k+1)))
 def step (k : ℕ) (s : Step A B k) : Step A B (k+1) := by
   let corr := s.term.comp (SignedSingular.boundary τ k)
   let z := A.value (k+1)-B.value (k+1)-corr
-  have closed (x : ChainGroup τ (k+1)) : K.d (c+k+1) (c+k) (z x)=0 := by
-    change K.d (c+k+1) (c+k) (A.value (k+1) x-B.value (k+1) x-s.term (SignedSingular.boundary τ k x))=0
+  have closed (x : ChainGroup τ (k+1)) : (K).d (c+k+1) (c+k) (z x)=0 := by
+    change (K).d (c+k+1) (c+k) (A.value (k+1) x-B.value (k+1) x-s.term (SignedSingular.boundary τ k x))=0
     rw [map_sub,map_sub,A.boundary,B.boundary,s.corrected,s.cycles]
     abel
   have fill (σ : Simplex X (k+1)) :
-      ∃ v : K.X (c+k+2),K.d (c+k+2) (c+k+1) v=z (projection τ (k+1) (atom σ)) := by
+      ∃ v : (K).X (c+k+2),(K).d (c+k+2) (c+k+1) v=z (projection τ (k+1) (atom σ)) := by
     let x := projection τ (k+1) (atom σ)
     let cycle : Cycle P (c+k+1) := ⟨z x,by
-      change K.d (c+k+1) (c+k+1-1) (z x)=0
+      change (K).d (c+k+1) (c+k+1-1) (z x)=0
       simpa only [Nat.add_sub_cancel] using closed x⟩
     exact fill_of_vanishing P (c+k+1) (off k) cycle
-  let t := SignedSimplexFillings.lifted τ square free (K.d (c+k+2) (c+k+1)).hom z fill
+  let t := SignedSimplexFillings.lifted τ square free ((K).d (c+k+2) (c+k+1)).hom z fill
   refine ⟨t,corr,fun x => SignedSimplexFillings.lifted_boundary τ square free _ z fill x,?_⟩
   intro x
   change s.term (SignedSingular.boundary τ k (SignedSingular.boundary τ (k+1) x))=0
