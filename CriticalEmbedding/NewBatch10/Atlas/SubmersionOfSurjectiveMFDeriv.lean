@@ -1153,9 +1153,9 @@ private theorem continuation_fiber_sizes
   have hc : IsEvenlyCovered H (t,(0 : F)) ↥C := ⟨hd,W,ht,hW,hHW,l,hl⟩
   exact ⟨(e 0).trans (hc.fiberHomeomorph.toEquiv.trans (e t).symm)⟩
 
-/-- At a regular time, the zeros in a compact set continue smoothly and exhaust the
-nearby zeros in that set, provided all initial zeros lie in its interior. -/
-theorem exists_smooth_zero_continuation_on_compact_set
+/-- All zeros in the compact set remain interior regular zeros and form the same
+smoothly parametrized family for sufficiently small times. -/
+theorem exists_smooth_regular_zero_continuation_on_compact_set
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace H] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
@@ -1169,7 +1169,9 @@ theorem exists_smooth_zero_continuation_on_compact_set
     Z₀.Finite ∧ ∃ ε : ℝ, 0 < ε ∧ ∃ β : ↥Z₀ → ℝ → M,
       (∀ z, β z 0 = z.val ∧ ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) (Set.Ioo (-ε) ε)) ∧
       ∀ t ∈ Set.Ioo (-ε) ε, Set.BijOn (fun z : ↥Z₀ ↦ β z t) Set.univ
-        {x : M | x ∈ K ∧ G (t,x) = 0} := by
+        {x : M | x ∈ K ∧ G (t,x) = 0} ∧
+        ∀ x ∈ K, G (t,x) = 0 → x ∈ interior K ∧
+          Function.Bijective (mvfderiv I (fun y ↦ G (t,y)) x) := by
   classical
   let Im := (𝓘(ℝ,ℝ)).prod I
   let J := (𝓘(ℝ,ℝ)).prod 𝓘(ℝ,F)
@@ -1194,8 +1196,49 @@ theorem exists_smooth_zero_continuation_on_compact_set
     rw [← hc z]
     exact (e z).left_inv (he z)
   have hb0 (z : ↥(Z 0)) : β z 0 = z.val := congrArg Prod.snd (hc' z)
+  have hchartreg (z : ↥(Z 0)) (r : ℝ) (y : M) (hp : (r,y) ∈ (e z).source) :
+      Function.Bijective (mvfderiv I (fun u ↦ G (r,u)) y) := by
+    have hloc : IsLocalDiffeomorphAt Im J ∞ Φ (r,y) := ⟨e z,hp,(heq z).symm⟩
+    have honto : Function.Surjective (mfderiv Im J Φ (r,y)) :=
+      (hloc.mfderivToContinuousLinearEquiv (by simp)).surjective
+    have hd := (hG (r,y)).mdifferentiableAt (by simp)
+    let ct := tangentSpaceCastModel 𝓘(ℝ,ℝ) r
+    let cx := tangentSpaceCastModel I y
+    let cf := NormedSpace.fromTangentSpace (𝕜 := ℝ) (G (r,y))
+    let cin := tangentSpaceCastModel Im (r,y)
+    let cout := tangentSpaceCastModel J (Φ (r,y))
+    have hs : Function.Surjective (mvfderiv I (fun u ↦ G (r,u)) y) := by
+      intro w
+      let target : ℝ × F := (0,w)
+      obtain ⟨v,hv⟩ := honto (cout.symm target)
+      let st : TangentSpace 𝓘(ℝ,ℝ) r := ct.symm ((cin v).1)
+      let sx : TangentSpace I y := cx.symm ((cin v).2)
+      have hmodel : cout (mfderiv Im J Φ (r,y) v) = target :=
+        (congrArg cout hv).trans (cout.apply_symm_apply target)
+      change cout (mfderiv Im J (fun q : ℝ × M ↦ (q.1,G q)) (r,y) v) = target at hmodel
+      rw [mfderiv_prodMk mdifferentiableAt_fst hd] at hmodel
+      have htime := congrArg (fun p : ℝ × F ↦ p.1) hmodel
+      change ct (mfderiv Im 𝓘(ℝ,ℝ) Prod.fst (r,y) v) = 0 at htime
+      rw [mfderiv_fst] at htime
+      have hm : (cin v).1 = 0 := htime
+      have hst : st = 0 := by change ct.symm ((cin v).1) = 0; rw [hm, map_zero]
+      have hval := congrArg (fun p : ℝ × F ↦ p.2) hmodel
+      change cf (mfderiv Im 𝓘(ℝ,F) G (r,y) v) = w at hval
+      have hsplit : mfderiv Im 𝓘(ℝ,F) G (r,y) v =
+          mfderiv 𝓘(ℝ,ℝ) 𝓘(ℝ,F) (fun t : ℝ ↦ G (t,y)) r st +
+          mfderiv I 𝓘(ℝ,F) (fun u ↦ G (r,u)) y sx :=
+        mfderiv_prod_eq_add_apply (I := 𝓘(ℝ,ℝ)) (I' := I) (I'' := 𝓘(ℝ,F))
+          (f := G) (p := (r,y)) (v := v) hd
+      rw [hsplit, hst, map_zero, zero_add] at hval
+      exact ⟨sx,hval⟩
+    have hdim' : Module.finrank ℝ (TangentSpace I y) = Module.finrank ℝ F :=
+      cx.toLinearEquiv.finrank_eq.trans hdim
+    exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim'
+      (f := (mvfderiv I (fun u ↦ G (r,u)) y).toLinearMap)).mpr hs,hs⟩
   have hbranch (z : ↥(Z 0)) : ∃ O : Set ℝ, IsOpen O ∧ (0 : ℝ) ∈ O ∧
-      ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) O ∧ ∀ t ∈ O, β z t ∈ Z t := by
+      ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) O ∧ ∀ t ∈ O,
+        β z t ∈ Z t ∧ β z t ∈ interior K ∧
+          Function.Bijective (mvfderiv I (fun u ↦ G (t,u)) (β z t)) := by
     let D := line ⁻¹' (e z).target
     have hD : IsOpen D := (e z).open_target.preimage hline.continuous
     have h0 : (0 : ℝ) ∈ D := by
@@ -1215,11 +1258,12 @@ theorem exists_smooth_zero_continuation_on_compact_set
       have hm := (heq z ((e z).map_target ht.1)).symm.trans ((e z).right_inv ht.1)
       have htime : ((e z).symm (line t)).1 = t := congrArg Prod.fst hm
       have hz : G ((e z).symm (line t)) = 0 := congrArg Prod.snd hm
-      refine ⟨interior_subset ht.2, ?_⟩
-      change G (t,((e z).symm (line t)).2) = 0
       have hp : (t,((e z).symm (line t)).2) = (e z).symm (line t) :=
         Prod.ext htime.symm rfl
-      exact (congrArg G hp).trans hz
+      have hsrc : (t,β z t) ∈ (e z).source := by
+        rw [show (t,β z t) = (e z).symm (line t) from hp]
+        exact (e z).map_target ht.1
+      exact ⟨⟨interior_subset ht.2,(congrArg G hp).trans hz⟩,ht.2,hchartreg z t (β z t) hsrc⟩
   choose O ho h0 hsm hm using hbranch
   letI : Finite ↥(Z 0) := hfin
   have hat (z : ↥(Z 0)) : ContinuousAt (β z) 0 :=
@@ -1247,7 +1291,7 @@ theorem exists_smooth_zero_continuation_on_compact_set
   refine ⟨hfin,ε,hε,β,fun z ↦ ⟨hb0 z,(hsm z).mono (fun {_} ht ↦ (hgood ht).1 z)⟩,?_⟩
   intro t ht
   obtain ⟨hOt, hpair, ⟨e'⟩⟩ := hgood ht
-  let φ : ↥(Z 0) → ↥(Z t) := fun z ↦ ⟨β z t,hm z t (hOt z)⟩
+  let φ : ↥(Z 0) → ↥(Z t) := fun z ↦ ⟨β z t,(hm z t (hOt z)).1⟩
   have hi : Function.Injective (fun z : ↥(Z 0) ↦ β z t) := by
     intro z w hh
     by_contra hn
@@ -1256,11 +1300,39 @@ theorem exists_smooth_zero_continuation_on_compact_set
     intro z w hh
     exact hi (congrArg (fun u : ↥(Z t) ↦ u.val) hh)
   have hsur := (Finite.injective_iff_surjective_of_equiv (f := φ) e').mp hi'
-  refine ⟨?_,hi.injOn,?_⟩
-  · intro z _
-    exact (φ z).property
-  · intro y hy
-    obtain ⟨z,hz⟩ := hsur ⟨y,hy⟩
-    exact ⟨z,Set.mem_univ _,congrArg (fun u : ↥(Z t) ↦ u.val) hz⟩
+  have hbij : Set.BijOn (fun z : ↥(Z 0) ↦ β z t) Set.univ (Z t) := by
+    refine ⟨?_,hi.injOn,?_⟩
+    · intro z _
+      exact (φ z).property
+    · intro y hy
+      obtain ⟨z,hz⟩ := hsur ⟨y,hy⟩
+      exact ⟨z,Set.mem_univ _,congrArg (fun u : ↥(Z t) ↦ u.val) hz⟩
+  refine ⟨hbij,?_⟩
+  intro x hx hz
+  obtain ⟨z,_,heval⟩ := hbij.surjOn (show x ∈ Z t from ⟨hx,hz⟩)
+  change β z t = x at heval
+  subst x
+  exact (hm z t (hOt z)).2
+
+/-- At a regular time, the zeros in a compact set continue smoothly and exhaust the
+nearby zeros in that set, provided all initial zeros lie in its interior. -/
+theorem exists_smooth_zero_continuation_on_compact_set
+    {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F)
+    (K : Set M) (hK : IsCompact K) (G : ℝ × M → F)
+    (hG : ContMDiff ((𝓘(ℝ,ℝ)).prod I) 𝓘(ℝ,F) ∞ G)
+    (hreg : ∀ x ∈ K, G (0,x) = 0 → x ∈ interior K ∧
+      Function.Surjective (mvfderiv I (fun y ↦ G (0,y)) x)) :
+    let Z₀ : Set M := {x | x ∈ K ∧ G (0,x) = 0}
+    Z₀.Finite ∧ ∃ ε : ℝ, 0 < ε ∧ ∃ β : ↥Z₀ → ℝ → M,
+      (∀ z, β z 0 = z.val ∧ ContMDiffOn 𝓘(ℝ,ℝ) I ∞ (β z) (Set.Ioo (-ε) ε)) ∧
+      ∀ t ∈ Set.Ioo (-ε) ε, Set.BijOn (fun z : ↥Z₀ ↦ β z t) Set.univ
+        {x : M | x ∈ K ∧ G (t,x) = 0} := by
+  obtain ⟨hfin,ε,hε,β,hβ,hwin⟩ :=
+    exists_smooth_regular_zero_continuation_on_compact_set (I := I) hdim K hK G hG hreg
+  exact ⟨hfin,ε,hε,β,hβ,fun t ht ↦ (hwin t ht).1⟩
 
 end CriticalEmbedding.NewBatch10
