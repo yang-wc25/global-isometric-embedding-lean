@@ -1,8 +1,12 @@
 import CriticalEmbedding.Foundations.Phase1.StressGeometry
+import CriticalEmbedding.Foundations.Phase1.TensorInterfaces
 import CriticalEmbedding.NewBatch05.TorusSmoothness
 import GlobalEmbedding.Paper.SupportedRankLegalVariation
+import GlobalEmbedding.Paper.ContractionCovectorFamily
+import GlobalEmbedding.Paper.SymmetricSquareCovectorEvaluation
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
 /-! The physical leading named rows and the masked residual square rows on the
 true stress bundle, at a common slow material point and an independent torus
@@ -281,5 +285,126 @@ theorem referenceNormalSpray_exists_contMDiff_leading_held_masked_rows
     exact (hm j x₀ hx).mul (hs x₀ hx Q (slow (b₀ j)) (hslow (b₀ j)))
 
 end CorneredSource
+
+private def cotangentStressQuadratic {T : Type*} [AddCommGroup T] [Module ℝ T]
+    [TopologicalSpace T] (q : SymmetricSquare T) : QuadraticForm ℝ (T →L[ℝ] ℝ) :=
+  let forget : (T →L[ℝ] ℝ) →ₗ[ℝ] (T →ₗ[ℝ] ℝ) := ContinuousLinearMap.coeLM ℝ
+  let contract := (contractionKernelCovectorLinear.flip q).comp forget
+  let B : LinearMap.BilinForm ℝ (T →L[ℝ] ℝ) := (LinearMap.applyₗ.comp contract).compl₂ forget
+  LinearMap.BilinMap.toQuadraticMap B
+
+private theorem cotangentStressQuadratic_apply {T : Type*} [AddCommGroup T] [Module ℝ T]
+    [TopologicalSpace T] (q : SymmetricSquare T) (ξ : T →L[ℝ] ℝ) :
+    cotangentStressQuadratic q ξ = supportedRankCovectorSquare ξ.toLinearMap q := by
+  change ξ (contractionKernelQuotientMap ξ.toLinearMap q) = _
+  exact (DFunLike.congr_fun (supportedRankCovectorSquare_eq_contraction ξ.toLinearMap) q).symm
+
+/-- The quadratic form on actual cotangent vectors determined by a stress in
+the fiber at `x`. Its diagonal evaluates the contraction of that same stress. -/
+def referenceNormalSprayStressQuadratic (I : ModelWithCorners ℝ E H) (M : Type*)
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] (x : M) :
+    (stressBundleCore I M).Fiber x →ₗ[ℝ] QuadraticForm ℝ (TangentSpace I x →L[ℝ] ℝ) where
+  toFun Q := cotangentStressQuadratic (stressFiberEquiv I M x Q)
+  map_add' Q R := by
+    apply QuadraticMap.ext
+    intro ξ
+    change cotangentStressQuadratic (stressFiberEquiv I M x (Q + R)) ξ =
+      cotangentStressQuadratic (stressFiberEquiv I M x Q) ξ +
+      cotangentStressQuadratic (stressFiberEquiv I M x R) ξ
+    simp only [cotangentStressQuadratic_apply, map_add]
+  map_smul' c Q := by
+    apply QuadraticMap.ext
+    intro ξ
+    change cotangentStressQuadratic (stressFiberEquiv I M x (c • Q)) ξ =
+      c • cotangentStressQuadratic (stressFiberEquiv I M x Q) ξ
+    simp only [cotangentStressQuadratic_apply, map_smul]
+
+private theorem referenceNormalSprayStressQuadratic_apply (x : M) (Q : V x)
+    (ξ : TangentSpace I x →L[ℝ] ℝ) :
+    referenceNormalSprayStressQuadratic I M x Q ξ =
+      supportedRankCovectorSquare ξ.toLinearMap (stressFiberEquiv I M x Q) :=
+  cotangentStressQuadratic_apply _ _
+
+private theorem stressTensor_eq_zero_of_cotangent_squares {T : Type*}
+    [AddCommGroup T] [Module ℝ T] [TopologicalSpace T] (e : T ≃L[ℝ] E)
+    (q : SymmetricSquare T)
+    (h : ∀ ξ : T →L[ℝ] ℝ, supportedRankCovectorSquare ξ.toLinearMap q = 0) :
+    q = 0 := by
+  let qE := symmetricSquareLinearMap e.toLinearMap q
+  let A := symmetricSquareToSelfAdjoint qE
+  have hA : A.val.toLinearMap = 0 := by
+    apply A.property.isSymmetric.inner_map_self_eq_zero.mp
+    intro v
+    change inner ℝ ((symmetricSquareToSelfAdjoint qE).val v) v = 0
+    rw [← supportedRankCovectorSquare_inner_eq_operator, supportedRankCovectorSquare_eq_contraction]
+    change (innerₗ E v) (contractionKernelQuotientMap (innerₗ E v)
+      (symmetricSquareLinearMap e.toLinearMap q)) = 0
+    rw [← contractionKernelQuotientMap_naturality_apply]
+    have hv := h ((innerₗ E v).toContinuousLinearMap.comp e.toContinuousLinearMap)
+    rw [supportedRankCovectorSquare_eq_contraction] at hv
+    exact hv
+  have hqE : qE = 0 := by
+    apply (symmetricSquareSelfAdjointEquiv :
+      SymmetricSquare E ≃ₗ[ℝ] selfAdjoint (E →L[ℝ] E)).injective
+    change A = symmetricSquareToSelfAdjoint (0 : SymmetricSquare E)
+    calc
+      A = 0 := by
+        apply Subtype.ext
+        change A.val = 0
+        apply ContinuousLinearMap.ext
+        intro v
+        exact DFunLike.congr_fun hA v
+      _ = symmetricSquareToSelfAdjoint (0 : SymmetricSquare E) :=
+        (symmetricSquareToSelfAdjoint :
+          SymmetricSquare E →ₗ[ℝ] selfAdjoint (E →L[ℝ] E)).toAddMonoidHom.map_zero'.symm
+  have hleft : (symmetricSquareLinearMap e.symm.toLinearMap).comp
+      (symmetricSquareLinearMap e.toLinearMap) = LinearMap.id := by
+    apply (symmetricSquareRelations T).linearMap_qext
+    apply TensorProduct.ext'
+    intro v w
+    change symmetricSquareLinearMap e.symm.toLinearMap
+      (symmetricSquareLinearMap e.toLinearMap (symmetricSquareProduct T v w)) =
+        symmetricSquareProduct T v w
+    rw [symmetricSquareLinearMap_product, symmetricSquareLinearMap_product]
+    change symmetricSquareProduct T (e.symm (e v)) (e.symm (e w)) = _
+    rw [e.symm_apply_apply, e.symm_apply_apply]
+  calc
+    q = symmetricSquareLinearMap e.symm.toLinearMap qE :=
+      (DFunLike.congr_fun hleft q).symm
+    _ = 0 := by rw [hqE, map_zero]
+
+/-- Evaluating all continuous covector squares distinguishes the stress tensors
+in the actual fiber at a point. -/
+theorem referenceNormalSprayStressQuadratic_spec (x : M) :
+    Function.Injective (referenceNormalSprayStressQuadratic I M x) ∧
+      ∀ (Q : V x) (ξ : TangentSpace I x →L[ℝ] ℝ),
+        referenceNormalSprayStressQuadratic I M x Q ξ =
+          supportedRankCovectorSquare ξ.toLinearMap (stressFiberEquiv I M x Q) := by
+  refine ⟨?_, referenceNormalSprayStressQuadratic_apply x⟩
+  intro Q R h
+  have hz : referenceNormalSprayStressQuadratic I M x (Q - R) = 0 := by
+    rw [map_sub, h, sub_self]
+  apply sub_eq_zero.mp
+  apply (stressFiberEquiv I M x).injective
+  rw [map_zero]
+  apply stressTensor_eq_zero_of_cotangent_squares (tangentSpaceCastModel I x)
+  intro ξ
+  exact (referenceNormalSprayStressQuadratic_apply (I := I) x (Q - R) ξ).symm.trans
+    (congrArg (fun B : QuadraticForm ℝ (TangentSpace I x →L[ℝ] ℝ) ↦ B ξ) hz)
+
+/-- Polarizing the quadratic stress reading pairs each covector with the
+contraction of the same stress against the other covector. -/
+theorem referenceNormalSprayStressQuadratic_polarBilin (x : M) (Q : V x)
+    (ξ η : TangentSpace I x →L[ℝ] ℝ) :
+    (referenceNormalSprayStressQuadratic I M x Q).polarBilin ξ η =
+      η (contractionKernelQuotientMap ξ.toLinearMap (stressFiberEquiv I M x Q)) +
+      ξ (contractionKernelQuotientMap η.toLinearMap (stressFiberEquiv I M x Q)) := by
+  let forget : (TangentSpace I x →L[ℝ] ℝ) →ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
+    ContinuousLinearMap.coeLM ℝ
+  let contract := (contractionKernelCovectorLinear.flip (stressFiberEquiv I M x Q)).comp forget
+  let B : LinearMap.BilinForm ℝ (TangentSpace I x →L[ℝ] ℝ) :=
+    (LinearMap.applyₗ.comp contract).compl₂ forget
+  change QuadraticMap.polar (LinearMap.BilinMap.toQuadraticMap B) ξ η = B ξ η + B η ξ
+  exact LinearMap.BilinMap.polar_toQuadraticMap (B := B) ξ η
 
 end CriticalEmbedding.Stress
