@@ -1,0 +1,353 @@
+$ lake build CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck
+[exit=0 duration=20.78s]
+⚠ [2828/2859] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2829/2859] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2833/2859] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2942/3024] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2943/3024] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2944/3024] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3031/3037] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3032/3037] Built CriticalEmbedding.NewBatch06.GramSpectrum (3.3s)
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3033/3037] Built CriticalEmbedding.NewBatch06.GramEigenvaluePair (3.0s)
+⚠ [3034/3037] Built CriticalEmbedding.NewBatch06.GramTransport (3.7s)
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3035/3037] Built CriticalEmbedding.NewBatch06.PhysicalGram (3.4s)
+⚠ [3036/3037] Built CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck (3.6s)
+warning: CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3037/3037] Built CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck (4.4s)
+Build completed successfully (3037 jobs).
+
+
+$ lake build CriticalEmbedding.NewBatch06.PhysicalGram CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+[exit=0 duration=3.25s]
+⚠ [2372/2487] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2838] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2832/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2833/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2837/2838] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2946/3006] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2947/3006] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2948/3006] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3035/3035] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3035 jobs).
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_SpectralRatioColumnJetNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt
+[exit=0 duration=5.91s]
+@CriticalEmbedding.ThirdBatch10.tb10N01C3ColumnJetReplay.{uColumnJetReplay} : ∀ {ι : Type uColumnJetReplay}
+  [inst : Fintype.{uColumnJetReplay} ι] [inst_1 : DecidableEq.{uColumnJetReplay + 1} ι]
+  (X F :
+    Real →
+      Matrix.{uColumnJetReplay, 0, 0} ι (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+  (H : Real → Matrix.{uColumnJetReplay, uColumnJetReplay, 0} ι ι Complex) (t : Real)
+  (X' F' :
+    Matrix.{uColumnJetReplay, 0, 0} ι (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex),
+  (∀ (i : ι) (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+      @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Complex
+        Complex.addCommGroup
+        (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+          (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+            instInnerProductSpaceRealComplex))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        ⋯ (fun s => X s i j) (X' i j) t) →
+    (∀ (i : ι) (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))),
+        @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Complex
+          Complex.addCommGroup
+          (@NormedSpace.toModule.{0, 0} Real Complex Real.normedField
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+            (@InnerProductSpace.toNormedSpace.{0, 0} Real Complex Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Complex
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Complex
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex)))))
+              instInnerProductSpaceRealComplex))
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+          ⋯ (fun s => F s i j) (F' i j) t) →
+      @Filter.Eventually.{0} Real
+          (fun s =>
+            And
+              (@Eq.{uColumnJetReplay + 1} (Matrix.{uColumnJetReplay, uColumnJetReplay, 0} ι ι Complex)
+                (@Matrix.transpose.{0, uColumnJetReplay, uColumnJetReplay} ι ι Complex (H s)) (H s))
+              (And
+                (@Eq.{uColumnJetReplay + 1}
+                  (Matrix.{uColumnJetReplay, 0, 0} ι (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    Complex)
+                  (@HMul.hMul.{uColumnJetReplay, uColumnJetReplay, uColumnJetReplay}
+                    (Matrix.{uColumnJetReplay, uColumnJetReplay, 0} ι ι Complex)
+                    (Matrix.{uColumnJetReplay, 0, 0} ι
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+                    (Matrix.{uColumnJetReplay, 0, 0} ι
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+                    (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.{0, uColumnJetReplay, uColumnJetReplay, 0} ι ι
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex inst Complex.instMul
+                      Complex.instAddCommMonoid)
+                    (H s) (X s))
+                  (F s))
+                (@Matrix.PosSemidef.{uColumnJetReplay, 0} ι Complex Complex.instRing Complex.partialOrder
+                  Complex.instStarRing
+                  (@CriticalEmbedding.NewBatch06.phaseImaginaryWeight.{uColumnJetReplay} ι (H s)))))
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            t) →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+            (@Matrix.det.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex Complex.commRing
+                (@CriticalEmbedding.NewBatch06.phaseRowGram.{uColumnJetReplay, 0} ι
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) inst (X t) (F t))).re →
+          have T :=
+            @CriticalEmbedding.NewBatch06.phaseRowGram.{uColumnJetReplay, 0} ι
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) inst (X t) (F t);
+          have D :=
+            @HAdd.hAdd.{0, 0, 0}
+              (Matrix.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+              (Matrix.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+              (Matrix.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+              (@instHAdd.{0}
+                (Matrix.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex)
+                (@Matrix.add.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex Complex.instAdd))
+              (@CriticalEmbedding.NewBatch06.phaseRowGram.{uColumnJetReplay, 0} ι
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) inst X' (F t))
+              (@CriticalEmbedding.NewBatch06.phaseRowGram.{uColumnJetReplay, 0} ι
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) inst (X t) F');
+          have b :=
+            (T
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))).im;
+          have d :=
+            (@Matrix.det.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) Complex Complex.commRing
+                T).re;
+          have b' :=
+            (D
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))).im;
+          have d' :=
+            (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub)
+                (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub)
+                  (@HAdd.hAdd.{0, 0, 0} Complex Complex Complex (@instHAdd.{0} Complex Complex.instAdd)
+                    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                      (D
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                      (T
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 1)))))
+                    (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                      (T
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 0)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))
+                      (D
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                        (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                          (nat_lit 1)
+                          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                            (nat_lit 1))))))
+                  (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                    (D
+                      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+                    (T
+                      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                      (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0))))))
+                (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                  (T
+                    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 0)))
+                    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1))))
+                  (D
+                    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 1)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯ (nat_lit 1)))
+                    (@OfNat.ofNat.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) (nat_lit 0)
+                      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) ⋯
+                        (nat_lit 0)))))).re;
+          have Z := fun s =>
+            @CriticalEmbedding.NewBatch06.sqrtWeightedColumns.{uColumnJetReplay} ι inst inst_1
+              (@CriticalEmbedding.NewBatch06.phaseImaginaryWeight.{uColumnJetReplay} ι (H s)) (X s);
+          @HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Real
+            Real.instAddCommGroup
+            (@Semiring.toModule.{0} Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            ⋯
+            (fun s =>
+              CriticalEmbedding.NewBatch06.spectralRatio
+                (@CriticalEmbedding.NewBatch06.gramCross.{uColumnJetReplay} ι inst (Z s))
+                (@CriticalEmbedding.NewBatch06.gramDet.{uColumnJetReplay} ι inst (Z s)))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (CriticalEmbedding.NewBatch06.spectralRatio b d)
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                      (@OfNat.ofNat.{0} Real (nat_lit 2) (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast ⋯))
+                      d)
+                    b')
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b d')))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) d
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid))) b
+                      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                    d).sqrt))
+            t
+'_private._stdin.0.CriticalEmbedding.ThirdBatch10.tb10N01C3ColumnJetReplay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+$ lake env lean /content/tmp_lean_checks/check_1_SpectralRatioLawNativeVerificationV2_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt
+[exit=0 duration=5.08s]
+@spectralRatioLawReplay.{uBase,
+    uRows} : ∀ {Y : Type uBase} {ι : Type uRows} [inst : MeasurableSpace.{uBase} Y] [inst_1 : Fintype.{uRows} ι]
+  [inst_2 : DecidableEq.{uRows + 1} ι] (μ : Measure.{uBase} Y) {B : Set.{uBase} Y},
+  MeasurableSet.{uBase} B →
+    ∀ {lo hi c : ℝ},
+      LT.lt.{0} 0 c →
+        ∀ (X F : Prod.{uBase, 0} Y ℝ → Matrix.{uRows, 0, 0} ι (Fin 2) ℂ)
+          (H : Prod.{uBase, 0} Y ℝ → Matrix.{uRows, uRows, 0} ι ι ℂ),
+          (∀ (i : ι) (j : Fin 2), Measurable.{uBase, 0} fun z => X z i j) →
+            (∀ (i : ι) (j : Fin 2), Measurable.{uBase, 0} fun z => F z i j) →
+              (∀ (y : Y),
+                  Membership.mem.{uBase, uBase} B y →
+                    ∀ (t : ℝ),
+                      Membership.mem.{0, 0} (Icc.{0} lo hi) t →
+                        LE.le.{0} c
+                          (abs.{0}
+                            (deriv.{0, 0}
+                              (fun s =>
+                                have T :=
+                                  phaseRowGram.{uRows, 0} (X (Prod.mk.{uBase, 0} y s)) (F (Prod.mk.{uBase, 0} y s));
+                                spectralRatio (T 0 1).im (Matrix.det.{0, 0} T).re)
+                              t))) →
+                have σ :=
+                  Measure.restrict.{uBase} (Measure.prod.{uBase, 0} μ volume.{0})
+                    (SProd.sprod.{uBase, 0, uBase} B (Icc.{0} lo hi));
+                have Z := fun z => sqrtWeightedColumns.{uRows} (phaseImaginaryWeight.{uRows} (H z)) (X z);
+                have r := fun z => spectralRatio (gramCross.{uRows} (Z z)) (gramDet.{uRows} (Z z));
+                (∀ᵐ (z : Prod.{uBase, 0} Y ℝ) ∂σ,
+                    Eq.{uRows + 1} (Matrix.transpose.{0, uRows, uRows} (H z)) (H z) ∧
+                      Eq.{uRows + 1} (HMul.hMul.{uRows, uRows, uRows} (H z) (X z)) (F z) ∧
+                        Matrix.PosSemidef.{uRows, 0} (phaseImaginaryWeight.{uRows} (H z))) →
+                  AEMeasurable.{uBase, 0} r σ ∧
+                    LE.le.{0} (Measure.map.{uBase, 0} r σ)
+                      (HSMul.hSMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (μ B) (Inv.inv.{0} (ENNReal.ofReal c))) volume.{0})
+'_private._stdin.0.CriticalEmbedding.ThirdBatch10.spectralRatioLawReplay' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

@@ -1,0 +1,109 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:05:58Z",
+  "commit_sha": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck",
+    "CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck"
+  ],
+  "files": [
+    "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt",
+    "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt"
+  ],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetCheck.lean.txt -> CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean": {
+      "bytes": 5374,
+      "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32",
+      "git_blob_sha": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e"
+    },
+    "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawCheck.lean.txt -> CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean": {
+      "bytes": 3724,
+      "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be",
+      "git_blob_sha": "dd83801e315638f1eada17e645973bd14de6bb3d"
+    },
+    "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean": {
+      "bytes": 5374,
+      "sha256": "a427f3b4c411925c9412455dbb51092224b898e02ef975ef8e69e2dcb700dc32",
+      "git_blob_sha": "3e67b40dc3dbe0b8d6c095a89ebb094c76a1251e"
+    },
+    "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean": {
+      "bytes": 3724,
+      "sha256": "45509bec406a7df2539663cd487fcabde06facc540cce89c82ae00561b07c6be",
+      "git_blob_sha": "dd83801e315638f1eada17e645973bd14de6bb3d"
+    },
+    "CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt": {
+      "bytes": 6677,
+      "sha256": "f19a4a6938f8c975493993c535dcb312872a1cd9b1bc0a8996f76d4180c5e436",
+      "git_blob_sha": "aa205ad2025b504d5a6d3b83b324a387c4320d0b"
+    },
+    "CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt": {
+      "bytes": 5965,
+      "sha256": "eb379b728dd86db81f6e031fa4c7b02b8e4889849483cda68bd1975edca99351",
+      "git_blob_sha": "bcdb43bea3641b5af51e109f5c8678f4ddd269ca"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck",
+      "exit_code": 0,
+      "duration_sec": 20.78,
+      "output_bytes": 7530
+    },
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch06.PhysicalGram CriticalEmbedding.ThirdBatch10.SubmersionSlicing",
+      "exit_code": 0,
+      "duration_sec": 3.25,
+      "output_bytes": 6946
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_SpectralRatioColumnJetNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/column-jet-candidate-recovery-01/SpectralRatioColumnJetNativeVerification.lean.txt",
+      "exit_code": 0,
+      "duration_sec": 5.91,
+      "output_bytes": 17075
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_SpectralRatioLawNativeVerificationV2_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/physical-law-candidate-01/SpectralRatioLawNativeVerificationV2.lean.txt",
+      "exit_code": 0,
+      "duration_sec": 5.08,
+      "output_bytes": 2353
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 64.04
+}
