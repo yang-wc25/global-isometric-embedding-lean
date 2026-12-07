@@ -1,6 +1,8 @@
 import CriticalEmbedding.Stress.ReferenceNormalSprayGlobalFamily
 import CriticalEmbedding.Stress.ReferenceNormalSprayCurrentKernelGraph
 import CriticalEmbedding.Stress.Phase1.FiberInterface
+import CriticalEmbedding.Stress.ReferenceNormalSprayNormalCoordinates
+import CriticalEmbedding.Stress.ReferenceNormalSprayHeldCoordinates
 
 open Set Manifold GlobalEmbedding.Paper
 open scoped BigOperators ContDiff InnerProductSpace
@@ -260,5 +262,116 @@ theorem referenceNormalSprayGlobalFamily_exists_submersive_signedKernel_chart
     exact referenceNormalSprayGlobalFamily_hasSurjectiveFDerivAt_fixedKernelGraph_readings_inCoordinates
       (I := I) f π R χ A y (d x) (τ x) hrows p.1
       (fun b i j ↦ hΩn b y i (d x i j)) (eS x hx) (hG p.1 (hDO hp).1 x hx) B hB e hright
+
+set_option maxHeartbeats 1600000 in
+/-- The material row coordinates and the fixed center normal projection give a
+submersive chart of the actual signed kernel near a physical onto anchor. -/
+theorem referenceNormalSprayGlobalFamily_exists_geometric_submersive_signedKernel_chart
+    [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → Cols N)
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ m, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f m))
+    (hΩs : ContMDiff (𝓘(ℝ, Raw ι N).prod IY) 𝓘(ℝ, Raw ι N) ∞
+      (fun p : Raw ι N × Y ↦ referenceNormalSprayGlobalFamily (I := I) f π R χ A p.1 p.2))
+    (hΩn : ∀ q y i u, referenceNormalSprayGlobalFamily (I := I) f π R χ A q y i u ∈
+      normalSpace (I := I) f (π y))
+    (slow : Z → Y) (mark : X → Z) (O : Set X) (hO : IsOpen O)
+    (hslow : ContMDiffOn 𝓘(ℝ, X) IY ∞ (slow ∘ mark) O)
+    (ha : ContMDiffOn 𝓘(ℝ, X) I ∞ (fun x ↦ π (slow (mark x))) O)
+    (held : (z : Z) → V (slow z) →ₗ[ℝ] (Fin k → ℝ))
+    (row : (z : Z) → ι → V (slow z) →ₗ[ℝ] ℝ)
+    (s : ∀ x, x ∈ O → V (slow (mark x)) ≃L[ℝ] W)
+    (Bm : X → W →L[ℝ] EuclideanSpace ℝ (Fin k)) (ρ : X → ι → W →L[ℝ] ℝ)
+    (hBm : ContDiffOn ℝ ∞ Bm O) (hρ : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ ρ x i) O)
+    (hBh : ∀ x (hx : x ∈ O) v, Bm x (s x hx v) =
+      (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin k ↦ ℝ)).symm (held (mark x) v))
+    (hρh : ∀ x (hx : x ∈ O) i v, ρ x i (s x hx v) = row (mark x) i v)
+    (angle : Z → ι → Real.Angle) (r r₁ : ι → Real.Angle → D₄)
+    (hr : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ r i (angle (mark x) i)) O)
+    (hr₁ : ∀ i, ContDiffOn ℝ ∞ (fun x ↦ r₁ i (angle (mark x) i)) O)
+    (hdetect : ∀ x ∈ O, ∀ w : (held (mark x)).ker,
+      (∀ i, Phase1.restrictedRow slow held row (mark x) i w = 0) → w = 0)
+    (p₀ : Raw ι N × X) (hp₀ : p₀.2 ∈ O) (hheld : Function.Surjective (held (mark p₀.2)))
+    (P : Set (Raw ι N)) (hP : IsOpen P) (hpP : p₀.1 ∈ P) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) f π R χ A
+    let familyAt := fun (q : Raw ι N) y i ↦
+      ((Ω q y i).codRestrict (normalSpace (I := I) f (π y)) (hΩn q y i)).toLinearMap
+    let S := fun x ↦ normalSpace (I := I) f (π (slow (mark x)))
+    let ν := (S p₀.2).orthogonalProjectionOnto
+    let d := fun x i ↦ ![r i (angle (mark x) i), r₁ i (angle (mark x) i)]
+    let G := fun (x : X) (q : Raw ι N) (i : ι) (j : Fin 2) ↦
+      (⟨Ω q (slow (mark x)) i (d x i j), hΩn q (slow (mark x)) i (d x i j)⟩ : S x)
+    Function.Surjective (Phase1.compression slow held row (familyAt p₀.1) angle r (mark p₀.2)) →
+    (∀ q ∈ P, ∀ x ∈ O, HasFDerivAt (G x) (fderiv ℝ (G x) q) q ∧
+      Function.Surjective (fderiv ℝ (G x) q)) →
+    ∃ U : Set X, IsOpen U ∧ p₀.2 ∈ U ∧ ∃ hU : U ⊆ O,
+      ∃ (J : X → (Bm p₀.2).ker →L[ℝ] W)
+        (eW : ∀ x, x ∈ U → (Bm p₀.2).ker ≃L[ℝ] (held (mark x)).ker)
+        (eS : ∀ x, x ∈ U → S x ≃L[ℝ] S p₀.2),
+        ContDiffOn ℝ ∞ J U ∧
+        (∀ x (hx : x ∈ U) w, s x (hU hx) (eW x hx w : V (slow (mark x))) = J x w) ∧
+        (∀ x (hx : x ∈ U) (v : S x), ν (v : EuclideanSpace ℝ (Fin N)) = eS x hx v) ∧
+        let τ := fun x i ↦ (ρ x i).comp (J x)
+        let C := fun p : Raw ι N × X ↦ ∑ i, (τ p.2 i).smulRight
+          (ν (Ω p.1 (slow (mark p.2)) i (r i (angle (mark p.2) i))))
+        let B := C p₀
+        ∃ hB : Function.Surjective B,
+          let Ψ := fun p : Raw ι N × X ↦ (supportedRankKernelGraph B hB (C p),
+            fun i ↦ ν (Ω p.1 (slow (mark p.2)) i (r₁ i (angle (mark p.2) i))))
+          ContDiffOn ℝ ∞ C (univ ×ˢ U) ∧
+            ∃ (D : Set (Raw ι N × X)) (hDU : D ⊆ P ×ˢ U), IsOpen D ∧ p₀ ∈ D ∧
+              (∀ p ∈ D, (supportedKernelRightBlock
+                (supportedRankKernelChartOperator B hB (C p))).IsInvertible) ∧
+              ContDiffOn ℝ ∞ Ψ D ∧
+              (∀ p ∈ D, let Fp := fun b : Raw ι N ↦ Ψ (b, p.2)
+                HasFDerivAt Fp (fderiv ℝ Fp p.1) p.1 ∧ Function.Surjective (fderiv ℝ Fp p.1)) ∧
+              ∀ p (hp : p ∈ D), ((supportedKernelParametrization B hB (C p)).range).map
+                (eW p.2 (hDU hp).2).toLinearMap =
+                Phase1.signedKernel slow held row (familyAt p.1) angle r (mark p.2) := by
+  classical
+  intro Ω familyAt S ν d G hphysical hG
+  obtain ⟨Uw, hw, hxw, hwo, J, ew, hJ, hjw, hτ, hτw⟩ :=
+    referenceNormalSpray_exists_smooth_heldKernel_row_coordinates slow mark held row
+      hO hp₀ s Bm ρ hBm hρ hBh hρh hheld
+  obtain ⟨Us, hs, hxs, _, _, he⟩ :=
+    exists_local_referenceNormal_projection_coordinates (I := I) (IX := 𝓘(ℝ, X))
+      f hf hinj (fun x ↦ π (slow (mark x))) O hO ha p₀.2 hp₀
+  choose es hes using he
+  let U := Uw ∩ Us
+  have hxU : p₀.2 ∈ U := ⟨hxw, hxs⟩
+  have hU : U ⊆ O := fun _ hx ↦ hwo hx.1
+  let eW (x : X) (hx : x ∈ U) := ew x hx.1
+  let eS (x : X) (hx : x ∈ U) := es x hx.2
+  have hνs (x : X) (hx : x ∈ U) (v : S x) :
+      ν (v : EuclideanSpace ℝ (Fin N)) = eS x hx v := hes x hx.2 v
+  refine ⟨U, hw.inter hs, hxU, hU, J, eW, eS, hJ.mono inter_subset_left,
+    fun x hx w ↦ hjw x hx.1 w, hνs, ?_⟩
+  intro τ C B
+  have hmodel (w : (Bm p₀.2).ker) :
+      B w = eS p₀.2 hxU (Phase1.compression slow held row (familyAt p₀.1) angle r
+        (mark p₀.2) (eW p₀.2 hxU w)) := by
+    change (∑ i, (τ p₀.2 i).smulRight
+      (ν (Ω p₀.1 (slow (mark p₀.2)) i (r i (angle (mark p₀.2) i))))) w = _
+    simp only [sum_apply, ContinuousLinearMap.smulRight_apply, Phase1.compression_apply,
+      map_sum, map_smul]
+    apply Finset.sum_congr rfl
+    intro i _
+    have hrow : τ p₀.2 i w = row (mark p₀.2) i (eW p₀.2 hxU w : V _) := hτw p₀.2 hxw i w
+    rw [hrow]
+    exact congrArg (fun v : S p₀.2 ↦ row (mark p₀.2) i (eW p₀.2 hxU w : V _) • v)
+      (hνs p₀.2 hxU (familyAt p₀.1 (slow (mark p₀.2)) i (r i (angle (mark p₀.2) i))))
+  have hB : Function.Surjective B := by
+    intro v
+    obtain ⟨w, hw⟩ := hphysical ((eS p₀.2 hxU).symm v)
+    refine ⟨(eW p₀.2 hxU).symm w, ?_⟩
+    rw [hmodel, (eW p₀.2 hxU).apply_symm_apply, hw, (eS p₀.2 hxU).apply_symm_apply]
+  refine ⟨hB, ?_⟩
+  exact referenceNormalSprayGlobalFamily_exists_submersive_signedKernel_chart
+    (I := I) (IY := IY) f π R χ A hΩs hΩn slow mark U (hw.inter hs) (hslow.mono hU)
+    held row angle r (fun i ↦ (hr i).mono hU) eW τ (fun i ↦ (hτ i).mono inter_subset_left)
+    (fun x hx i w ↦ hτw x hx.1 i w) eS (fun _ ↦ ν) contDiffOn_const hνs
+    p₀ hxU P hP hpP r₁ (fun i ↦ (hr₁ i).mono hU)
+    (fun x hx ↦ hdetect x (hU hx)) hB (fun q hq x hx ↦ hG q hq x (hU hx))
 
 end CriticalEmbedding.Stress
