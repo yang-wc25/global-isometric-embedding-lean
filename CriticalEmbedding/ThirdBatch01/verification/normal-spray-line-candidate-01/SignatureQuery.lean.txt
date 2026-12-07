@@ -1,0 +1,62 @@
+import CriticalEmbedding.ThirdBatch01.NormalSprayLineChecks
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.Stress
+
+universe u v w z
+
+private theorem normalSprayLineAudit {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hc : χ y = 1)
+    (hA : ∀ u, A y u ∈ normalSpace (I := I) f (π y))
+    (K : EuclideanSpace ℝ (Fin 4) →L[ℝ] normalSpace (I := I) f (π y))
+    (hK : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap = 0) :
+    ∀ (s : ℝ) (u : EuclideanSpace ℝ (Fin 4)),
+      referenceNormalSphereSpray (I := I) f π R χ A
+          (s • ((normalSpace (I := I) f (π y)).subtypeL.comp K)) 1 y u =
+        ↑(coefficientSpherePath (R y)
+          ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap s u)
+  := by
+  let a := (normalSpace (I := I) f (π y)).subtypeL.comp K
+  have hp : referenceNormalFourColumns (I := I) f (π y) a = a :=
+    referenceNormalFourColumns_fixes (I := I) f (π y) K
+  have hrad : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      (A y).toLinearMap a.toLinearMap = 0 := hK
+  intro s u
+  have hproj : referenceNormalFourColumns (I := I) f (π y) (s • a) = s • a := by
+    rw [map_smul, hp]
+  have hT : referenceNormalSphereTangent (I := I) f π R χ A (s • a) y =
+      s • a.toLinearMap := by
+    unfold referenceNormalSphereTangent
+    rw [hproj]
+    change χ y • (s • a.toLinearMap -
+      (coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (A y).toLinearMap
+        (s • a.toLinearMap) / (R y) ^ 2) • (A y).toLinearMap) = s • a.toLinearMap
+    rw [map_smul, hrad, smul_zero, zero_div, zero_smul, sub_zero, hc, one_smul]
+  have he : columnEnergy (fun i : Fin 4 ↦ (s • a.toLinearMap) (EuclideanSpace.single i 1)) =
+      s ^ 2 * columnEnergy (fun i : Fin 4 ↦ a.toLinearMap (EuclideanSpace.single i 1)) :=
+    columnEnergy_smul s _
+  calc
+    referenceNormalSphereSpray (I := I) f π R χ A (s • a) 1 y u =
+        coefficientSpherePath (R y) (A y).toLinearMap a.toLinearMap s u := by
+      unfold referenceNormalSphereSpray
+      rw [hT]
+      simp only [coefficientSpherePath, he, energyRadiusFactor, one_pow, one_mul, one_smul]
+    _ = _ := rfl
+
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @normalSprayLineAudit
+
+set_option pp.universes false in
+#print axioms normalSprayLineAudit

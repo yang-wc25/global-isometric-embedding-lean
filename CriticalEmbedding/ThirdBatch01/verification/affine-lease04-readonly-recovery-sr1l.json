@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "report_created_UTC": "2026-12-07 03:29:01 UTC",
+  "kind": "READ_ONLY_RESTORATION_OBSERVATIONS_NO_NATIVE_EXECUTION",
+  "original_session_poll": {
+    "requested_tool": "write_stdin",
+    "request": {
+      "session_id": 90272,
+      "chars": "",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 1500
+    },
+    "observed_start_UTC": "2026-12-07 03:18:12 UTC",
+    "observed_end_UTC": "2026-12-07 03:18:12 UTC",
+    "actual_error_text": "write_stdin failed: Unknown process id 90272",
+    "terminal_exit_received": false
+  },
+  "environment_probe": {
+    "requested_tool": "exec_command",
+    "request": {
+      "cmd": "pwd",
+      "workdir": "/workspace/scratch/378bf485b28d",
+      "yield_time_ms": 1000,
+      "max_output_tokens": 1000
+    },
+    "error_category": "CreateProcess; querying exec-server capabilities failed with HTTP 502 Bad Gateway",
+    "actual_error_text_with_executor_address_redacted": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `[executor websocket address]`: HTTP error: 502 Bad Gateway\\\" })\" }",
+    "redaction": "Only the internal executor websocket address has been replaced; full raw text is retained in session state",
+    "unredacted_error_text_identity": {
+      "bytes": 349,
+      "git_blob": "7ba317039ec7bcc82039ffc7862a2b180192cd11",
+      "sha256": "e91bf5f59e0c1d81908ff5ddc69ad50dc75f7f6830867af55269383db9b34538"
+    },
+    "process_output_received": false,
+    "exit_code_received": null
+  },
+  "native_Lean_or_Lake_invocations": 0,
+  "new_controller_started": false,
+  "lock_operations_requested": 0,
+  "old_dependency_exit": null,
+  "old_controller_exit": null,
+  "old_lock_release_observed": false,
+  "interpretation": "Neither collection failure determines the old process outcome or proves release of its lock",
+  "Theorem_1": "OPEN"
+}

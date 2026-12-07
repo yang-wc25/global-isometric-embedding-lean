@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "UNCOMPILED_QUERY_IDENTITY_NO_TYPE_OR_AXIOM_OUTPUT",
+  "phase1_commit": "8631c409e15006d1dac2632ff7e4f2484244f2a5",
+  "phase1_publication_comment": 7470826047,
+  "canonical_consumer_path": "CriticalEmbedding/ThirdBatch01/NormalSprayLineChecks.lean",
+  "future_query_path": "CriticalEmbedding/ThirdBatch01/verification/NormalSprayLineSignatureQuery.lean",
+  "canonical_consumer_present_on_main": false,
+  "source": {
+    "bytes": 2571,
+    "git_blob": "e1e34e54ed5c8b29a0242f579bcb1fed613da72a",
+    "sha256": "9a7215fdf2c87e65dad4f4009bbda0b230759a35adf7e881be8d06ceedd3e6db"
+  },
+  "frozen_head": {
+    "bytes": 1155,
+    "git_blob": "391a0fa003f6617b94af6e13acbc5fde912a0039",
+    "sha256": "ebc197de6a62891c8c506e84e9f5a06c248ff2845be919182fb9db7e78ac0655"
+  },
+  "proof_body": {
+    "bytes": 1416,
+    "git_blob": "d332fbd91f1d65f4b35d4d8835826d92d59b755f",
+    "sha256": "33e788768175551da83ae7481435f3782d9bb5795217af159f82ed784e5c1714"
+  },
+  "query": {
+    "bytes": 2904,
+    "git_blob": "6f8ebd1a6644b3044c53306d7b62c964bcd5bf7b",
+    "sha256": "8d15cd9a95aaa4cc129c8c292ac02e09cfcc5ad8ad70f150ddffbac1ba3e2b55"
+  },
+  "query_prefix": {
+    "bytes": 60,
+    "git_blob": "1f67312e132b194c54a7417a7d584a76fcb01aa2",
+    "sha256": "dfb256f52cfe5ccb0df1c984a33d62f8cf59c18f465ea16e25a7434e61f704ea"
+  },
+  "query_suffix": {
+    "bytes": 244,
+    "git_blob": "f90e8629a860c7f1594f6454d8a119048c27296b",
+    "sha256": "251bf5c16db366e2a8d868d2b9aa552b0444ae10a480a9a6a8301bfa244b18c1"
+  },
+  "original_declaration_token": "example ",
+  "private_declaration_token": "private theorem normalSprayLineAudit ",
+  "original_declaration_byte_range": [
+    140,
+    148
+  ],
+  "private_token_byte_range": [
+    200,
+    237
+  ],
+  "unchanged_binders_and_result_type_suffix": {
+    "bytes": 1007,
+    "git_blob": "72c3a31e740e6bee60b326c9fd64f7f0a84ff0ea",
+    "sha256": "0de49dde135f412e7d741c23358e8bd328ecddf3c0ff2ad980b0b0c54a18d747"
+  },
+  "renamed_head_plus_import_bytes": 1244,
+  "replacement_count": 1,
+  "inverse_transform": "Remove exactly the stored import prefix and print-option suffix, replace the unique private declaration token by the original example token, then compare the entire source including every LF",
+  "entire_inverse_equal": true,
+  "head_prefix_preserved": true,
+  "entire_body_unchanged": true,
+  "all_source_query_strings_end_LF": true,
+  "printer_options": {
+    "pp_universes": true,
+    "pp_explicit": true,
+    "pp_proofs": true,
+    "pp_deepTerms": true,
+    "pp_maxSteps": 1000000,
+    "axiom_command_local_pp_universes": false
+  },
+  "checks_requested": [
+    "#check @normalSprayLineAudit",
+    "#print axioms normalSprayLineAudit"
+  ],
+  "requested_output_belongs_to": "the private same-body copy; the producer example is anonymous and has no public name",
+  "native_source_build_exit": null,
+  "native_import_exit": null,
+  "native_query_exit": null,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_loaded_artifact_provenance_verified": false,
+  "unverified_escape_tokens_found": false,
+  "Theorem_1": "OPEN"
+}
