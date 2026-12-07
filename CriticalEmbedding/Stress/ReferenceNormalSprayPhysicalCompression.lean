@@ -1,3 +1,4 @@
+import CriticalEmbedding.Stress.ReferenceNormalSprayLeadingRows
 import CriticalEmbedding.Stress.ReferenceNormalSectionApproximation
 import CriticalEmbedding.Stress.ReferenceNormalSprayRankNeighborhood
 import CriticalEmbedding.Stress.KernelSurjectivityPersistence
@@ -293,5 +294,130 @@ theorem referenceNormalSprayGlobalFamily_exists_physical_compression_ball_of_con
     p f hf hinj R χ A' hR hRs hχ (contMDiff_pi_module_iff.1 hsmooth)
     (fun y i ↦ hn' i y) (fun y i ↦ hprescribed i y) r hr hlin hplateau
     (fun z i ↦ hnormalRank i z.1) held row hh hrow hheld hbare
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+
+local notation "NaturalMarkModel" p:arg =>
+  ModelWithCorners.prod PulseModel 𝓘(ℝ, Fin p → En 1)
+
+private local instance naturalPhysicalTorusChart (p : ℕ) :
+    ChartedSpace (Fin p → En 1) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p ↦ En 1) (fun _ : Fin p ↦ Real.Angle)
+
+private theorem naturalPhysicalBase_contMDiff (p : ℕ) :
+    ContMDiff (NaturalMarkModel p) (𝓡 n) ∞ (fun z : Z p ↦ z.1.1) := by
+  have hslow : ContMDiff (NaturalMarkModel p) PulseModel ∞
+      (fun z : Z p ↦ z.1) := contMDiff_fst
+  exact hslow.fst
+
+private theorem naturalPhysicalAngles_contMDiff (p : ℕ) :
+    ContMDiff (NaturalMarkModel p) 𝓘(ℝ, Fin p → En 1) ∞
+      (fun z : Z p ↦ z.2) :=
+  contMDiff_snd
+
+local notation "HeldIndex" n:arg => Fin ((n-2)*(n-1)/2)
+
+/-- The natural stress squares of the supplied material potentials determine the
+held and masked rows throughout the closed pulse and the physical torus. The
+result uses those same rows and the given continuous normal seed. -/
+theorem referenceNormalSprayGlobalFamily_exists_natural_stress_physical_ball
+    [T2Space M] [CompactSpace M] (p : ℕ) (f : M → Amb)
+    (hf : ContMDiff (𝓡 n) 𝓘(ℝ,Amb) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv (𝓡 n) 𝓘(ℝ,Amb) f x))
+    (R χ : Label → Y → ℝ) (A₀ : Label → Y → En 4 →L[ℝ] Amb)
+    (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff PulseModel 𝓘(ℝ) ∞ (R i))
+    (hχ : ∀ i, ContMDiff PulseModel 𝓘(ℝ) ∞ (χ i))
+    (hA : ∀ i, Continuous (A₀ i))
+    (hn₀ : ∀ i y v, A₀ i y v ∈ normalSpace (I := 𝓡 n) f y.1)
+    (henergy : ∀ i y, seedColumnEnergy (A₀ i y) = R i y ^ 2)
+    (hrank : ∀ i y, 3 ≤ Module.finrank ℝ (A₀ i y).toLinearMap.range)
+    {S₀ O : Set Y} (hS : IsClosed S₀) (hO : O ∈ 𝓝ˢ S₀)
+    (hAO : ∀ i, ContMDiffOn PulseModel 𝓘(ℝ, En 4 →L[ℝ] Amb) ∞ (A₀ i) O)
+    (r : Z p → Label → Fin 2 → En 4) (hr : ∀ i j, Continuous (fun z ↦ r z i j))
+    (hlin : ∀ z i, LinearIndependent ℝ (r z i)) (hplateau : ∀ z : Z p, ∀ i, χ i z.1 = 1)
+    (held : (z : Z p) → V z.1.1 →L[ℝ] Held) (row : (z : Z p) → Label → V z.1.1 →L[ℝ] ℝ)
+    (k m : ℕ) (Ψ : M → Fin p → ℝ) (hΨ : ContMDiff (𝓡 n) 𝓘(ℝ,Fin p → ℝ) ∞ Ψ)
+    (φ : HeldIndex n → M → ℝ) (hφ : ∀ i, ContMDiff (𝓡 n) 𝓘(ℝ) ∞ (φ i))
+    (b₁ b₂ : Fin 2 → Fin k → Fin p → ℤ) (b₀ : Label → Fin p → ℤ)
+    (recv : HeldIndex n → Fin 2)
+    (D amp : HeldIndex n → Z p → ℝ) (mask : Label → Z p → ℝ)
+    (hD : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (D i))
+    (hamp : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (amp i))
+    (hmask : ∀ i, ContMDiff (NaturalMarkModel p) 𝓘(ℝ) ∞ (mask i))
+    (δ : ℝ) (C : Matrix (Fin k) (Fin m) ℝ) (code : HeldIndex n → Fin m → ℝ)
+    (hheld : ∀ z, Function.Surjective (held z)) (η : ℝ) (hη : 0 < η) :
+    let slow := fun (b : Fin p → ℤ) (x : M) ↦ dotProduct (fun t ↦ (b t : ℝ)) (Ψ x)
+    let sq := fun (x : M) (g : M → ℝ) (Q : V x) ↦
+      referenceNormalSprayStressQuadratic (𝓡 n) M x Q
+        ((tangentSpaceCastModel 𝓘(ℝ) (g x)).toContinuousLinearMap.comp (mfderiv (𝓡 n) 𝓘(ℝ) g x))
+    let mode := fun (z : Z p) (b : Fin p → ℤ) (Q : V z.1.1) ↦
+      (Coefficients.Continuation.integerRowCharacter b z.2).cos * sq z.1.1 (slow b) Q
+    (∀ (z : Z p) (Q : V z.1.1) i, held z Q i = D i z * sq z.1.1 (φ i) Q -
+      (δ * amp i z) * ∑ l, C.mulVec (code i) l *
+        (mode z (b₁ (recv i) l) Q + mode z (b₂ (recv i) l) Q +
+         mode z (b₁ (recv i) l + b₂ (recv i) l) Q)) →
+    (∀ (z : Z p) (Q : V z.1.1) j, row z j Q = mask j z * sq z.1.1 (slow (b₀ j)) Q) →
+    let S := fun y : Y ↦ normalSpace (I := 𝓡 n) f y.1
+    let rowK := fun z i ↦ (row z i).comp (held z).ker.subtypeL
+    let C₀ := fun z ↦ ∑ i : Label, (rowK z i).smulRight
+      (((A₀ i z.1).codRestrict (S z.1) (hn₀ i z.1)) (r z i 0))
+    (∀ z, Function.Surjective (C₀ z)) →
+    ∃ (A' : Label → Y → En 4 →L[ℝ] Amb) (hn' : ∀ i y v, A' i y v ∈ S y),
+      ContMDiff PulseModel 𝓘(ℝ,Raw) ∞ (fun y i ↦ A' i y) ∧
+      (∀ i y, seedColumnEnergy (A' i y) = R i y ^ 2) ∧
+      Set.EqOn (fun y i ↦ A' i y) (fun y i ↦ A₀ i y) S₀ ∧
+      (∀ y, dist (fun i ↦ A' i y) (fun i ↦ A₀ i y) < η) ∧
+      (∀ i y, 3 ≤ Module.finrank ℝ
+        ((A' i y).codRestrict (S y) (hn' i y)).toLinearMap.range) ∧
+      continuousPhysicalSprayConclusion p f R χ r held row A' := by
+  classical
+  intro slow sq mode hHeldValues hRowValues
+  obtain ⟨B, ρ, hB, hρ, hBval, hρval⟩ :=
+    referenceNormalSpray_exists_contMDiff_leading_held_masked_rows
+      (I := 𝓡 n) (IX := NaturalMarkModel p) (M := M) («Y» := Z p)
+      p ((n-2)*(n-1)/2) k m (4*n) Set.univ
+      (fun z : Z p ↦ z.1.1) (naturalPhysicalBase_contMDiff (n := n) (M := M) p).contMDiffOn
+      (fun z : Z p ↦ z.2) (naturalPhysicalAngles_contMDiff (n := n) (M := M) p).contMDiffOn
+      Ψ hΨ φ hφ b₁ b₂ b₀ recv D amp mask
+      (fun i ↦ (hD i).contMDiffOn) (fun i ↦ (hamp i).contMDiffOn)
+      (fun j ↦ (hmask j).contMDiffOn) δ C code
+  have hsquare (x : M) (g : M → ℝ) (Q : V x) :
+      sq x g Q =
+        supportedRankCovectorSquare (mfderiv (𝓡 n) 𝓘(ℝ) g x).toLinearMap
+          (CriticalEmbedding.Phase1.stressFiberEquiv (𝓡 n) M x Q) := by
+    let ξ : TangentSpace (𝓡 n) x →L[ℝ] ℝ :=
+      (tangentSpaceCastModel 𝓘(ℝ) (g x)).toContinuousLinearMap.comp
+        (mfderiv (𝓡 n) 𝓘(ℝ) g x)
+    have hξ : ξ.toLinearMap = (mfderiv (𝓡 n) 𝓘(ℝ) g x).toLinearMap := by
+      apply LinearMap.ext
+      intro v
+      rfl
+    change referenceNormalSprayStressQuadratic (𝓡 n) M x Q ξ = _
+    simpa only [hξ] using (referenceNormalSprayStressQuadratic_spec (I := 𝓡 n) x).2 Q ξ
+
+  have hB_eq : B = held := by
+    funext z
+    apply ContinuousLinearMap.ext
+    intro Q
+    funext i
+    exact (hBval z Q i).trans (by
+      simpa only [mode, hsquare, slow] using (hHeldValues z Q i).symm)
+  have hρ_eq : ρ = row := by
+    funext z j
+    apply ContinuousLinearMap.ext
+    intro Q
+    exact (hρval z Q j).trans (by
+      simpa only [hsquare, slow] using (hRowValues z Q j).symm)
+
+  have hh : Continuous (fun z : Z p ↦ TotalSpace.mk' (F →L[ℝ] Held)
+      (E := HomTo Held) z.1.1 (held z)) := by
+    simpa only [hB_eq] using (continuousOn_univ.mp hB.continuousOn)
+  have hrow : ∀ i, Continuous (fun z : Z p ↦ TotalSpace.mk' (F →L[ℝ] ℝ)
+      (E := HomTo ℝ) z.1.1 (row z i)) := by
+    intro i
+    simpa only [hρ_eq] using (continuousOn_univ.mp (hρ i).continuousOn)
+  exact referenceNormalSprayGlobalFamily_exists_physical_compression_ball_of_continuous_section
+    p f hf hinj R χ A₀ hR hRs hχ hA hn₀ henergy hrank hS hO hAO r hr hlin hplateau
+    held row hh hrow hheld η hη
 
 end CriticalEmbedding.Stress
