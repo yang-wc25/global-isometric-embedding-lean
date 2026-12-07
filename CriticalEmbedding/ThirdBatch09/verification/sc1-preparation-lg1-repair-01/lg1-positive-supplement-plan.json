@@ -1,0 +1,256 @@
+{
+  "status": "PROPOSED_SOURCE_ONLY_PLAN_NO_MOUNT_OR_NATIVE_COMMAND",
+  "module": "Mathlib.Analysis.InnerProductSpace.Positive",
+  "mathlib_source_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "donor_checkout_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "donor_mathlib_source": {
+    "path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Positive.lean",
+    "bytes": 27328,
+    "git_blob": "7e47e4aa3f98d22717ee62b2bb1721d2bffc8218",
+    "sha256": "e2ba85fada02c2d0252dc9280391d18748f58eabfbdc63a8ec657d80089197fa",
+    "matching_pinned_source": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Positive.lean"
+  },
+  "historical_provider_manifest": {
+    "path": "/workspace/scratch/5766e829245c/runtime/lake-snapshot/verified-packages.json",
+    "sha256": "5997e46e1d544af6394ce083078844e1213d4e51caa4ab0e80404c8f4fcd23d3",
+    "supplement_origin_root": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build"
+  },
+  "frozen_12_provider_manifest": {
+    "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/providers.json",
+    "sha256": "5ca7147911b303aa11e7024e63d44cb77e343a941cf867f5cc5a0ca5986ee65d",
+    "explicit_lower_directories": [
+      {
+        "package": "globalEmbedding",
+        "index": 0,
+        "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build"
+      },
+      {
+        "package": "globalEmbedding",
+        "index": 1,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build"
+      },
+      {
+        "package": "mathlib",
+        "index": 0,
+        "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/mathlib/.lake/build"
+      },
+      {
+        "package": "mathlib",
+        "index": 1,
+        "path": "/workspace/shared/critical-lean-runtime-v4.35.0/packages/mathlib/.lake/build"
+      },
+      {
+        "package": "plausible",
+        "index": 0,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/plausible/.lake/build"
+      },
+      {
+        "package": "LeanSearchClient",
+        "index": 0,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/LeanSearchClient/.lake/build"
+      },
+      {
+        "package": "importGraph",
+        "index": 0,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/importGraph/.lake/build"
+      },
+      {
+        "package": "proofwidgets",
+        "index": 0,
+        "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/proofwidgets/.lake/build"
+      },
+      {
+        "package": "aesop",
+        "index": 0,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/aesop/.lake/build"
+      },
+      {
+        "package": "Qq",
+        "index": 0,
+        "path": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/Qq/.lake/build"
+      },
+      {
+        "package": "batteries",
+        "index": 0,
+        "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/batteries/.lake/build"
+      },
+      {
+        "package": "Cli",
+        "index": 0,
+        "path": "/workspace/scratch/777bb40701e5/repo/.lake/packages/Cli/.lake/build"
+      }
+    ]
+  },
+  "visibility_method": "For each of all 15 module-relative product paths, os.path.lexists returned false under each of the 12 frozen build_lower directories. This rules out dangling entries. The canonical in-flight upper was not read.",
+  "trace_depHash": "1436c73c17e76fa4",
+  "trace_schema_version": "2025-09-10",
+  "normal_module_format": true,
+  "files": [
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace",
+      "kind": "Lake module trace",
+      "bytes": 287,
+      "sha256": "673b2dfd1c2ac63b2224a0368e5361608529faf81e1b8c863c5b2425d7aadb2e",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": []
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+      "kind": "trace-declared payload",
+      "bytes": 469640,
+      "sha256": "58f4c78b15a5d34e65e3171f200781c36f89da4398b724c77a89f102979740ee",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+      "parent_trace_lake_output_hash": "d85972c107cd299d"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "91e7ff44e12d121e87f83bf3057ce039d4be564e8e28a1f7911552dc8455bb16",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+      "parent_trace_lake_output_hash": "d85972c107cd299d"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+      "kind": "trace-declared payload",
+      "bytes": 27056,
+      "sha256": "6ca4575c0ea533265f81df8562b0ffe080f384e61868aaa2c77b20ac192c84c0",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+      "parent_trace_lake_output_hash": "fd1cf9da53c3aed1"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "095b8459c903a10682bfd3fc9226f6d4796180189407d54cc9fe76b7d6ae4bdb",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+      "parent_trace_lake_output_hash": "fd1cf9da53c3aed1"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+      "kind": "trace-declared payload",
+      "bytes": 1427928,
+      "sha256": "1bf61bb414643594b663e4f1168d1ea2a1f810731a6ac5b915081d573ff68580",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+      "parent_trace_lake_output_hash": "764f53fda1e2b0d6"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "05884a94abc1b7f0309be089a0cc80978a36b7efaa8c3657a0a54f4797593ef9",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+      "parent_trace_lake_output_hash": "764f53fda1e2b0d6"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+      "kind": "trace-declared payload",
+      "bytes": 92807,
+      "sha256": "13171de70ba7a9c9c1e1c963ab122d523fd5ff7492a9b7a0d33edb3b29145203",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+      "parent_trace_lake_output_hash": "b037469917b2a76c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "eec7103270b0742caa7fda005dab53b779ee02c4291775a59d5f1a8d2d627550",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+      "parent_trace_lake_output_hash": "b037469917b2a76c"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+      "kind": "trace-declared payload",
+      "bytes": 176,
+      "sha256": "79fc6a9fb08e39f8164bdfa2b90abaca43af8ffeb0b15e68a95d293473ff24e8",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+      "parent_trace_lake_output_hash": "6583211958fc5555"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "f75f0a5c828372874c66905b8e3e9cf2321fbe52adc4ae787bb00747d448fd97",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+      "parent_trace_lake_output_hash": "6583211958fc5555"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+      "kind": "trace-declared payload",
+      "bytes": 35848,
+      "sha256": "3f05335b6e0ef9c67fcc272dca63048effe92812c7636670d57d67436fec368c",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+      "parent_trace_lake_output_hash": "5b84790c156d54a3"
+    },
+    {
+      "relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "22a09726a524b2479a52f1ec7a166091f97ba3ed377faea0a6888c8eb82b5c4b",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+      "parent_trace_lake_output_hash": "5b84790c156d54a3"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+      "kind": "trace-declared payload",
+      "bytes": 93647,
+      "sha256": "5f0eba22f393d09f1e473b40fa1582a456d176501dcadbc96b33e7d5404a2ce5",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+      "parent_trace_lake_output_hash": "f45888553279f60f"
+    },
+    {
+      "relative_path": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+      "source_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+      "physical_resolved_path": "/workspace/shared/critical-mathlib-56a00585/packages/mathlib/.lake/build/ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+      "kind": "Lake text .hash sidecar",
+      "bytes": 16,
+      "sha256": "057811678932ba0721efb27f46102b76c0f0b9bfac76c4b19e49bdd419dbcfd2",
+      "existing_in_frozen_12_lower_paths_including_dangling_symlinks": [],
+      "matching_relative_path": "ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+      "parent_trace_lake_output_hash": "f45888553279f60f"
+    }
+  ],
+  "actual_product_files": 15,
+  "total_file_bytes": 2147501,
+  "future_layout": "After separate approval, materialize only these 15 paths without any unrelated donor path. Stage as one source below the two original mathlib lowers in both canonical and fresh overlay order. Preserve the original provider manifest. Verify the source pin and all 15 original and staged SHA-256 values before use; standard Lake validates actual dependency traces. No active workspace, lower or upper changes were made by this inventory."
+}

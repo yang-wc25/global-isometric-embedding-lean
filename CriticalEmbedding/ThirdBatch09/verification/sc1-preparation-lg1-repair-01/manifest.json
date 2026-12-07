@@ -1,0 +1,101 @@
+{
+  "status": "PREPARED_ONLY_SC1_AND_LG1_SOURCE_REPAIR_NO_NEW_NATIVE_ACCEPTANCE",
+  "source_target": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+  "previous_owned_publication": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+  "scope": "CriticalEmbedding/ThirdBatch09 only",
+  "current_native_session": 21194,
+  "old_session": 89980,
+  "old_session_exit": "UNKNOWN",
+  "snapshot_utc": "2026-12-07T00:11:36.417934+00:00",
+  "canonical_lean_changes": 0,
+  "new_math_claims": 0,
+  "new_public_names": 0,
+  "new_native_accepted_gates": 0,
+  "Theorem1": "OPEN",
+  "files": [
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/runtime-preparation.json",
+      "bytes": 158675,
+      "sha256": "30cb6c02dd07bcc348591f5f06f916b1b5419569e1566d8aa9d9824b887bb484",
+      "git_blob": "de488c3cee35af12a3f090823a38ab4996626ac3"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/review-records.json",
+      "bytes": 70317,
+      "sha256": "caad2383f27e5cf1b3d2e6b2d3fd8b584b1ab3ab1165d553397800ecd8e6e938",
+      "git_blob": "e81a12cc56691e452c4d268af6ea994bfd8f3579"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/SmoothedComparisonLowGuardChecks.lean.source.txt",
+      "bytes": 5235,
+      "sha256": "9c4b3cfbb25cca00228e0dd22532633d430fcfac64b4815c37b549a548782ad4",
+      "git_blob": "47c3b46c45c3a68c04982bd519b63a2e7f87898b"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/lg1-candidate-identity.json",
+      "bytes": 4368,
+      "sha256": "dd884c9ae4eef274e7c36c83a374e168e160d888e2029b1dd62b9a16633c9207",
+      "git_blob": "a3671e1aa5c820c9c76258491311df2650e0a58e"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/lg1-one-line.diff",
+      "bytes": 468,
+      "sha256": "979af88475c47e00425a46fc4330597735de3ee050086821f0e8eaea27c02bdf",
+      "git_blob": "e3a3f688e42f31a56b65c268b769423f8b73fe86"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/lg1-fixed-source-delta.json",
+      "bytes": 198608,
+      "sha256": "b26fdd1232e7e06614b0e77925ad4ddf39c318b57c7ecf39c3baf504bd21973d",
+      "git_blob": "c50a3b800ca99f29d84e9cdbe2155cf013943286"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/lg1-positive-supplement-plan.json",
+      "bytes": 16024,
+      "sha256": "6b05c7da15f75a576cfcd7d554f5a7f026c66823b8904c497a3867bbf7dcce30",
+      "git_blob": "38c3432ad85da86af99be126fc62126521757c6c"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/native-observation.json",
+      "bytes": 6497,
+      "sha256": "294c5ee54b452f3b08af0a5539b0b4e3d4a2535b2f5c6a3a07d9d1bc4331c06a",
+      "git_blob": "91868b6d668890822532c4163ee8c8be1dd53489"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/previous-main-readbacks.json",
+      "bytes": 11650,
+      "sha256": "be41a3c6c16aef8782e32820f0aabf528408f66aa5db416b9cd3ceb085acd33c",
+      "git_blob": "13e65f1b976b72e623c8e294f1043ae49efb1e78"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/README.md",
+      "bytes": 5993,
+      "sha256": "7e57c8f28f80ef07ca75d16d933f5406c35ba5fad0dc47f5b06ef5af1b7a9989",
+      "git_blob": "9b72f0068208939bcb5bcdd1b1cb7567c5ebc5d1"
+    },
+    {
+      "path": "AUDIT.md",
+      "bytes": 123747,
+      "sha256": "6bb1da8625a687621e449ce31ed864224afe78f4ad6645fcd7ff546070d0f7c6",
+      "git_blob": "1ca8c91ed039ad26f04241f5716db8a8e38021ce"
+    },
+    {
+      "path": "REUSE.md",
+      "bytes": 93718,
+      "sha256": "6f3f4e499db4e29f5201ee0da6983994145d0e9dfb4eef9d32131da115d1fec0",
+      "git_blob": "68a83678430598ca4404f28b64e41b021c073a71"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/lg1-query-preparation.json",
+      "bytes": 25415,
+      "sha256": "4ab84af57e5c730eff6f43eb91715246e4daa99cf44f58e17e9b3d768891736f",
+      "git_blob": "1c6b936512321d9432161e44e20cb8b7e50f30cc"
+    },
+    {
+      "path": "verification/sc1-preparation-lg1-repair-01/scheduled-chart-worker-event.json",
+      "bytes": 2264,
+      "sha256": "251570faec2bf235e131863d34f52f7191c504a0fa43d6d52fe376f1fe6d4dab",
+      "git_blob": "01120581c849b44c3c7a77865eef26f3b8649a0f"
+    }
+  ]
+}

@@ -1396,3 +1396,17 @@ The [recovery checkpoint](verification/executor-recovery-01/README.md) preserves
 Root and the original independent reviewer checked 3870 actual source identities, the frozen controls/pins and provider provenance. The review distinguishes real trace/sidecar observations from actual binary/dependency freshness. The new controller received full source review and an isolated Python process-group cleanup check. Its sole recovery request 21194 acquired the original lock and began canonical Checks; the full raw snapshot at 2026-12-06T23:39:57.257361+00:00 is still RUNNING and supplies no target exit or new acceptance.
 
 The old v1 six-document package and eight original input strings were recovered later and are now preserved in full. Their recovery does not retroactively close the failed v1 prepublication gate. The already published v2 gate and PI3 candidate history remain unchanged. No canonical Lean source, DAG node, public name or configuration is changed by this checkpoint. Theorem 1 is OPEN.
+
+## SC1 后继预审与 LG1 原假设补用（2026-12-07；仍在原队列）
+
+完整记录见 [sc1-preparation-lg1-repair-01](verification/sc1-preparation-lg1-repair-01/README.md)。root 已补读 main `dbc9e07595ec15adac5900fee0d6786b0c3684bb` 与 Issue 948 条/7467515795；自 a4d59837 后三提交只属其他 owner，本窗原树保持。此包不改 DAG、公共名、配置或 canonical Lean。
+
+首包唯一实际请求仍为21194。00:11:36.417934 UTC原报告还是 RUNNING、规范Checks总exit缺席；ScheduledChartJets的worker实际0及Built(417s)仅是依赖级事实。旧89980原队列票及两个UNKNOWN保持，未启动后继或第二队列。
+
+SC1控制器60810944…与准备策略4a2c7346…已有根/原独审源级复审，94固定项含原83，六SC1步骤真实成功后才封存并调用默认Lake。独立import遍历得42 foreign项目模块、6直接导入；预检逐件核真正canonical文件与fresh视图，不能仅枚举现存文件。私查询明确2个全型/5个公理报告，单独保留重复次数和顺序，并同时读取原公型。原自有组清理、锁FD与固定compiler/pins保持。实际前件批准文件仍缺席；这些票的PASS_STATIC不是原生通过。
+
+LG1匿名消费原linarith only漏选原ha₀。两名独立审读确认负赋值只反驳其选取的两条线性前提，原定理仍有0<a₀。新候选仅在4401处插7B“, ha₀”（见原字diff），5228→5235B/SHA9c4b3cfb…；3192B原头和1型/7公理附录完全保持。根/独审逐字逆还原。原23源与83输入不动，候选尚未运行。其余SC1、SF1/C2、WPR1/WSR1/HG1/AC1、PI1–PI3定点源审未发现确定的新改动，实际Lean门全部待原序验证。
+
+LG1固定图3899源，相对前两图并集3905新增79；12lower的71份新trace/409出口只做存在与sidecar比对，不能写成freshness或全payload验证。另15件Positive供方确已全SHA复核，2147501B，仍仅隔离补层计划。五份旧项目源的缺席/同Git供方，以及v2生效source/query身份边界均明确归档。主定理端到端OPEN，持续推进。
+
+LG1 v2两查询也已依原生成器在隔离根准备，私名副本精确逆还原5235B；公开1型/1公理、私有2型/8公理，原1451B机械证明片段同字。另存完整查询契约3a91e464…与1306B独审票；仍0原生输出。

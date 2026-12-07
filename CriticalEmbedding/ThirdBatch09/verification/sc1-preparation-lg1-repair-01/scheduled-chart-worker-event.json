@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_PARTIAL_CANONICAL_MODULE_WORKER_COMPLETION_NOT_SUITE_ACCEPTANCE",
+  "captured_utc": "2026-12-07T00:18:28.350112+00:00",
+  "session": 21194,
+  "controller_sha256": "0c564790c2af7a9869bfa8da428c307e71be26972da7935b87be47d363ec3f0e",
+  "worker_sha256": "e4c56d993f1b4f3f124693d423610040f0f80cd442e6f6328b1b8299a0e5c37d",
+  "log": "/tmp/third-batch09-5766e829245c-recovery-01-lake/lean-workers-inherited.log",
+  "observed_log_prefix_bytes": 92394,
+  "observed_log_prefix_sha256": "783851956ce65131d6d58385c95f7fcac1f3b167eb09a7a77735826fe96c42dd",
+  "module": "CriticalEmbedding.ThirdBatch09.ScheduledChartJets",
+  "start_line_1_based": 169,
+  "exit_line_1_based": 170,
+  "pair_start_offset_zero_based": 89561,
+  "pair_bytes": 986,
+  "pair_sha256": "05c939f07c3a33946b09787f84d349c5211b66f9c280216b2515d918e98ceefc",
+  "pair_utf8": "2026-12-07T00:03:12.404151+00:00 verified inherited host lease 65040 934756 fresh=EAGAIN same=EX real_lean_sha256=bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38 argv=['/workspace/scratch/5766e829245c/runtime/recovery-01/lake-snapshot/root/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.lean', '-o', '/workspace/scratch/5766e829245c/runtime/recovery-01/lake-snapshot/root/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.olean', '-i', '/workspace/scratch/5766e829245c/runtime/recovery-01/lake-snapshot/root/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.ilean', '-c', '/workspace/scratch/5766e829245c/runtime/recovery-01/lake-snapshot/root/.lake/build/ir/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.c', '--setup', '/workspace/scratch/5766e829245c/runtime/recovery-01/lake-snapshot/root/.lake/build/ir/CriticalEmbedding/ThirdBatch09/ScheduledChartJets.setup.json', '--json']\n2026-12-07T00:10:09.967016+00:00 exit 0\n",
+  "adjacent_lines": true,
+  "actual_worker_exit": 0,
+  "canonical_total_status": "RUNNING",
+  "report_sha256_at_capture": "6beab06137edc197712074f7f538d25757ac589ce2f17e5433a71c1ae7e1a5bc",
+  "semantic_limit": "The exact worker source opens its own serial gate for both these lines. This pair identifies one real module process exit, not the overall canonical target or fresh queries.",
+  "overall_accepted_gate": false
+}

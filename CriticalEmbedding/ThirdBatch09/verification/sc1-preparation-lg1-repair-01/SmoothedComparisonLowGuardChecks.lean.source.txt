@@ -1,0 +1,94 @@
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard
+import CriticalEmbedding.Convergence.SmoothedCorrectionPair
+import CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows
+import CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions
+import CriticalEmbedding.Convergence.Smoothing.ChartBounds
+import CriticalEmbedding.Installation.FirstJetClass
+import CriticalEmbedding.Installation.PolarGap
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.FirstJetClass Installation.PolarGap
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+example
+    (L : ℕ) (P T B₀ a₀ B₂ δ₀ : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) (ha₀ : 0 < a₀)
+    (hδ₀ : 0 < δ₀) (hδ : δ₀ ≤ a₀ / 12) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
+      ∀ (M₀ : ℕ) (s : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (b τ : ℝ), 0 < b → 0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ (F W : M → Y), ContMDiff IM IY ∞ F → ContMDiff IM IY ∞ W →
+        (∀ i, ∀ j ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ j (W ∘ (e i).symm) z‖ ≤ ρ) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ c y : X,
+      let q := nativeChart d c s
+      let active := part.fintsupport (q.symm y)
+      y ∈ q.target → active.card ≤ L →
+        (∀ i ∈ active, ∀ j ≤ 3, ‖iteratedFDeriv ℝ j ((part i) ∘ q.symm) y‖ ≤ P) →
+        (∀ i ∈ active, ∀ j, 1 ≤ j → j ≤ 3 → ‖iteratedFDeriv ℝ j ((e i) ∘ q.symm) y‖ ≤ T^j) →
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let A := fderiv ℝ f y
+      A ∈ firstJets B₀ a₀ → ‖iteratedFDeriv ℝ 2 f y‖ ≤ B₂ →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let Abar := fderiv ℝ fbar y
+      ∀ B₃ : ℝ, ‖iteratedFDeriv ℝ 3 f y‖ ≤ B₃ →
+        ‖iteratedFDeriv ℝ 3 fbar y‖ ≤ B₃ + μ * δ₀ ∧
+        ‖GlobalEmbedding.NormalPolar.actualPolarOperator
+            (firstJetNormal Abar).starProjection (firstJetNormal A).starProjection -
+          (firstJetNormal A).starProjection‖ ≤ (μ * δ₀) * (7 / a₀) := by
+  obtain ⟨ρ, hρ, hρ1, hguard⟩ :=
+    exists_uniform_smoothed_comparison_first_jet_guard (n := n) (M := M)
+      L P T B₀ a₀ B₂ δ₀ hP hT ha₀ hδ₀ hδ
+  refine ⟨ρ, hρ, hρ1, ?_⟩
+  intro M₀ s μ hμ hμ1 b τ hb hτ hbτ ι inst part e he hpart
+    θ hθ hc hsupp hplateau F W hF hW hin D d hd c y
+  intro q active hy hcard hpartJet htransJet f A hA hB₂ pair Fbar fbar Abar B₃ hB₃
+  obtain ⟨hjets, _, _, _, hgap⟩ :=
+    hguard M₀ s μ hμ hμ1 b τ hb hτ hbτ ι part e he hpart θ hθ hc hsupp hplateau
+      F W hF hW hin D d hd c y hy hcard hpartJet htransJet hA hB₂
+  constructor
+  · have hdiff : ‖iteratedFDeriv ℝ 3 fbar y - iteratedFDeriv ℝ 3 f y‖ ≤ μ * δ₀ :=
+      hjets 3 (by decide) le_rfl
+    linarith only [hB₃, hdiff,
+      norm_sub_norm_le (iteratedFDeriv ℝ 3 fbar y) (iteratedFDeriv ℝ 3 f y)]
+  · have hμδ : μ * δ₀ ≤ δ₀ := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hμ1 hδ₀.le
+    have hsmall : (μ * δ₀) * (3 / a₀) ≤ (1 / 2 : ℝ) := by
+      rw [← mul_div_assoc, div_le_iff₀ ha₀]
+      linarith only [hμδ, hδ, ha₀]
+    have hpolar :=
+      forward_polar_gap (firstJetNormal A) (firstJetNormal Abar) (hgap.trans hsmall)
+    calc
+      _ ≤ _ := hpolar
+      _ ≤ (7 / 3 : ℝ) * ((μ * δ₀) * (3 / a₀)) :=
+        mul_le_mul_of_nonneg_left hgap (by norm_num)
+      _ = (μ * δ₀) * (7 / a₀) := by ring
+
+#check @exists_uniform_smoothed_comparison_first_jet_guard
+#print axioms exists_uniform_smoothed_comparison_first_jet_guard
+#print axioms Convergence.Smoothing.chartSmoothing_native_C3_le
+#print axioms Convergence.Smoothing.smoothingKernel_L1_le_two
+#print axioms Convergence.Smoothing.atlasTaylorWindow_spec
+#print axioms Installation.FirstJetClass.mem_firstJets_of_perturbation
+#print axioms Installation.PolarGap.normal_projection_gap
+#print axioms Installation.PolarGap.forward_polar_gap
+
+end CriticalEmbedding.ThirdBatch09

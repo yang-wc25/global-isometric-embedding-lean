@@ -474,3 +474,13 @@ The [fixed-source handoff](verification/executor-recovery-01/material-family-reu
 For a family, build the true row over the chosen parameter/material base with the pulled-back material stress source. Joint smoothness and pointwise constant rank remain real inputs; a single slice or arbitrary compact parameter set cannot supply them. The corner-chart route retains within-domain, MapsTo and uniqueness hypotheses. NB05's pullback comparison applies to a genuine pulled-back row. C02-MP and C02-UM remain distinct existing claims; UM's archived translation example is candidate-only.
 
 The [SC1 dependency difference](verification/executor-recovery-01/sc1-checks-fixed-source-delta-01.json) compares complete fixed source graphs without treating the running upper as completed: 3797 shared sources agree, 35 source modules are new, and no new Mathlib module is required. Its predicted rebuild count is conditional on successful first-Checks reuse; Lake must check the actual traces. These are reuse and recovery records, with no additional mathematical claim.
+
+## SC1、LG1 与后续消费者的定点复用（2026-12-07）
+
+新复用证据与原字审查在 [sc1-preparation-lg1-repair-01](verification/sc1-preparation-lg1-repair-01/README.md)。SC1保留先固定F/图/尺度与有限高价、再选阈值、最后引入h/u/W/D的量词；j≥2时平滑正阶取k=j−2，权重b^(j−1)恰剩一b。原F的高阶价与同一Fbar实际firstArray之差由同一b控制，消费movementQuota使用同一个h。它的fresh只需2 own+42 foreign CE，不需把首包V1/V2产物加入自有namespace。
+
+LG1仅补用原ha₀来完成匿名消费里的线性比较，不添任何数学前提。新body5235B与原冻结头及postproof附录同字，原源仍保留。原代码中两个选定事实只能给3μδ₀≤a₀/4，ha₀给a₀/4≤a₀/2。SF1三处限定算术与C2实际normal列、WPR的μ/2区间/J+1价、WSR同一actualrow、HG的J=0及σ≤b≤1、AC旧α经SF1变α/2，都有定点源级复核，未因此新增公名或替代原上游几何任务。PI1使用s⁻¹De两槽与sμ，PI3使用De两槽与μ⁻¹s；PI3消费先从同一物理mfderiv单射导n≤p再做自然数相减，不能省略该前件。
+
+LG1固定源码增量79=7CE+22GE+50Mathlib，有5份旧CE本地缺文件待原字恢复。新39 foreign CE/6直接源图和12旧lower的trace/sidecar清单已归档，后者只证存在不证Lake新鲜度。唯一未在12lower中的Positive已有同pin15文件、2147501B可复用；只计划最低优先级的最小补层，不动原provider票或在途upper。未来canonical/direct/query须明确绑定同一个LG1 v2候选，宿主旧5228B和有效5235B分别记录。
+
+以上全部属于实际编译前的复用/修补准备；首包仍在运行，后继未排队。上一a4d59837的双全文读回原票随包保留，完整主定理与上游actual forcing/residual支付仍OPEN。

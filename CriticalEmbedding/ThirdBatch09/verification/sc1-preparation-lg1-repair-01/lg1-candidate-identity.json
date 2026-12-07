@@ -1,0 +1,102 @@
+{
+  "status": "PREPARED_BODY_ONLY_UNCOMPILED",
+  "native_invocations": 0,
+  "module": "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuardChecks",
+  "original": {
+    "path": "repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuardChecks.lean",
+    "bytes": 5228,
+    "sha256": "3b4a7611fc32263c68862ffaec817e9ab57c3c7fe08fc9e5907083735b1cfcf8",
+    "git_blob": "2d908ceb6bd1762d685fcb617de19e2bfa308fbc"
+  },
+  "source_archive": {
+    "path": "repo/CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+    "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f",
+    "original_entry_sha256": "3b4a7611fc32263c68862ffaec817e9ab57c3c7fe08fc9e5907083735b1cfcf8",
+    "original_full_utf8_equal": true
+  },
+  "candidate": {
+    "path": "audit-notes/lg1-candidate-v2/SmoothedComparisonLowGuardChecks.lean",
+    "bytes": 5235,
+    "sha256": "9c4b3cfbb25cca00228e0dd22532633d430fcfac64b4815c37b549a548782ad4",
+    "git_blob": "47c3b46c45c3a68c04982bd519b63a2e7f87898b"
+  },
+  "diff": {
+    "path": "audit-notes/lg1-candidate-v2/consumer-one-line.diff",
+    "bytes": 468,
+    "sha256": "979af88475c47e00425a46fc4330597735de3ee050086821f0e8eaea27c02bdf",
+    "git_blob": "e3a3f688e42f31a56b65c268b769423f8b73fe86",
+    "line": 76,
+    "original_line": "      linarith only [hμδ, hδ]",
+    "candidate_line": "      linarith only [hμδ, hδ, ha₀]",
+    "operation": "insert UTF-8 bytes into original at zero-based offset",
+    "offset_bytes": 4401,
+    "insert": ", ha₀",
+    "insert_hex": "2c206861e28280",
+    "prefix": {
+      "bytes": 4401,
+      "sha256": "2f6818c00eb270936e48c8ccfc95ad9d1ffbce6f843e381a9bac621af083e211",
+      "git_blob": "f39988f50d428712d55ac529ddb63e167189de99"
+    },
+    "suffix": {
+      "bytes": 827,
+      "sha256": "887769e46b5eddb6e355beb723c6e83b547b311f665c6fa64b665644986fa664",
+      "git_blob": "e2eda687974c595125e7a1046fb9c0dfa13e5559"
+    },
+    "inverse_asserted": true
+  },
+  "interface": {
+    "frozen_contract": "audit-notes/L01-smoothed-first-jet-guard-consumer.lean.txt",
+    "bytes": 3192,
+    "sha256": "0cefa815d95dfd8a7ae6c0032dd72275e97771d8d6c09fb757e9c221914b2edb",
+    "git_blob": "32b01bf217027c1a673fc5bb0f3fdf5a03aa632f",
+    "source_import_prefix": {
+      "bytes": 65,
+      "sha256": "8d8737a17d8f5d6df45abc17fe1a8f03b8e2dd116329c02da99f758cf4b2b12b",
+      "git_blob": "33536536a197304565f4e1bab0bf7fae81e240dd"
+    },
+    "source_contract_form": "remove 65-byte producer import, take through before space-:=, append LF",
+    "source_prelude_and_type_without_final_LF": {
+      "bytes": 3256,
+      "sha256": "0b3fec4f6ebd85af4f7922c7e7d7dd007e8c98ceb27de22bfd81add8e1f95d35",
+      "git_blob": "c964d8e04d7a1e2a0d2f1bd30f14151823fa7561"
+    },
+    "identical_in_candidate": true,
+    "anonymous_example_count": 1,
+    "new_public_names": []
+  },
+  "proof": {
+    "boundary": "from space-:= by through LF immediately before blank line followed by #check",
+    "original": {
+      "bytes": 1443,
+      "sha256": "860ed2fc2ce08223e3abc187f415c01141e6cc97506d89b75fc146b217eb6fd6",
+      "git_blob": "3d8b0017a049dbef3afccc5009795ef0834217a9"
+    },
+    "candidate": {
+      "bytes": 1450,
+      "sha256": "753c0e843ae4852052eb01b1983295a34f209a894b0a21c288af007769185029",
+      "git_blob": "6d0273f6377ee359cf75673336f52815d827bcda"
+    },
+    "postproof_identical": {
+      "bytes": 529,
+      "sha256": "fc88f49624fd81a43152b462a2eb2b6073c87cb9514661ca97d5ac637b2cdfe9",
+      "git_blob": "09c2d3656af6183df8fd3780ec5a780bb99494b0"
+    },
+    "public_type_queries": 1,
+    "axiom_queries": 7
+  },
+  "arithmetic": {
+    "goal_after_rewrite": "(μ*δ₀)*3 ≤ (1/2:ℝ)*a₀",
+    "existing_extra_fact": "ha₀ : 0 < a₀",
+    "implication": "μ*δ₀ ≤ δ₀ ≤ a₀/12 and 0<a₀ imply 3*(μ*δ₀)≤a₀/4≤a₀/2",
+    "review_file": "audit-notes/sc1-lg1-source-interface-review.md",
+    "review_sha256": "db567edafe99fdc007d94929a2987bb65e7a1b67a9db2c988cce773f678de844"
+  },
+  "untouched": {
+    "project_source_count": 23,
+    "before_after_source_hashes_identical": true,
+    "manifest": "runtime/recovery-01/approved-inputs.json",
+    "manifest_sha256": "b61c2052e9f3ea57273a65094a169b55304cc741cea44c3b6366e7bf3c616cf6",
+    "fixed_input_hashes_verified_before_and_after": 83,
+    "native_process_or_controller_actions": 0
+  }
+}

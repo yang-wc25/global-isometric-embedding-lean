@@ -1,0 +1,9 @@
+--- repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuardChecks.lean
++++ audit-notes/lg1-candidate-v2/SmoothedComparisonLowGuardChecks.lean
+@@ -74,5 +74,5 @@
+     have hsmall : (μ * δ₀) * (3 / a₀) ≤ (1 / 2 : ℝ) := by
+       rw [← mul_div_assoc, div_le_iff₀ ha₀]
+-      linarith only [hμδ, hδ]
++      linarith only [hμδ, hδ, ha₀]
+     have hpolar :=
+       forward_polar_gap (firstJetNormal A) (firstJetNormal Abar) (hgap.trans hsmall)
