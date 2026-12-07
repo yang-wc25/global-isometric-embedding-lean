@@ -21,6 +21,9 @@ import CriticalEmbedding.NewBatch10.MvPolynomialSchwartz
 import CriticalEmbedding.NewBatch10.OneParameterExcessOne
 import CriticalEmbedding.NewBatch10.FlatJetImage
 
+import CriticalEmbedding.NewBatch10.Atlas.OneDimensional
+import CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily
+
 /-!
 # Published B10 declarations
 
