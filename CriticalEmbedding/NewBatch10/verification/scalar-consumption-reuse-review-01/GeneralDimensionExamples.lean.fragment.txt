@@ -1,0 +1,20 @@
+-- SOURCE ONLY. Insert before the existing end CriticalEmbedding.NewBatch10.
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {m : ℕ} (hm : 2 ≤ m) (hdim : Module.finrank ℝ E = m + 1)
+    {s : Set E} {f : E → (Fin m → ℝ)}
+    (hf : ∀ x ∈ s, ContDiffAt ℝ 2 f x) (hcrit : ∀ x ∈ s, fderiv ℝ f x = 0) :
+    MeasureTheory.volume (f '' s) = 0 := by
+  refine volume_image_eq_zero_of_iteratedFDeriv_eq_zero (k := 1) hf ?_ ?_
+  · intro x hx j hj₁ hj₂
+    obtain rfl : j = 1 := Nat.le_antisymm hj₂ hj₁
+    apply norm_eq_zero.mp
+    rw [norm_iteratedFDeriv_one, hcrit x hx, norm_zero]
+  · rw [hdim]
+    change m + 1 < 2 * m
+    omega
+
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : E → (Fin 0 → ℝ)) :
+    {x : E | ¬ Function.Surjective (fderiv ℝ f x)} = ∅ :=
+  Set.eq_empty_iff_forall_notMem.mpr fun x hx =>
+    hx (Function.surjective_to_subsingleton (fderiv ℝ f x))

@@ -1,0 +1,17 @@
+# Consuming the excess-one rank-zero image estimates
+
+Fix one finite-dimensional real normed space E, one m with finrank E = m+1, one map f : E → (Fin m → ℝ), and any s ⊆ E. At every x ∈ s assume ambient ContDiffAt ℝ 2 f x and fderiv ℝ f x = 0. All volume statements below refer to the original target. There is no measurability assumption on s.
+
+| Target dimension | Applicable source | Conclusion and boundary |
+|---|---|---|
+| m ≥ 2 | Instantiate the proposed T29 `CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero` at k = 1, with the original E, m, s, f. | The dimension hypothesis becomes m+1 < 2m, equivalent to 1 < m. Thus volume (f '' s) = 0 on this rank-zero set. For m ≥ 2, a nonsurjective derivative can also have positive rank. Those points require the original owner's other branches. |
+| m = 1 | After substituting m = 1, finrank E = 2. In the same combined source file instantiate the private `ScalarEndpointSourceReview.plane_scalar_critical_endpoint` with hdim, hf and hcrit. | It gives volume (f '' s) = 0, using exactly ambient C² and the zero first derivative. A linear map into a one-dimensional space is nonsurjective exactly when it vanishes. T29 at k = 1 would demand 2 < 2. T29 at k = 2 assumes C³ and a vanishing second derivative. |
+| m = 0 | Every map into Fin 0 → ℝ lands at its unique point. `MeasureTheory.Measure.volume_pi_eq_dirac` identifies this target's volume with unit Dirac mass. | If s is nonempty, its image is the whole target and has volume 1. If s is empty, the image has volume 0. Every linear map to this target is surjective, including zero. Hence the true nonsurjective-derivative locus is empty, while the equation Df = 0 alone selects every point. |
+
+For m ≥ 2, the order hypothesis of T29 specializes to 2. In the vanishing-jet premise, the only natural j with 1 ≤ j ≤ 1 is j = 1. Use `norm_eq_zero.mp` and `norm_iteratedFDeriv_one` with hcrit x hx to identify this multilinear derivative with zero. This is exactly the argument already present in `FlatJetImageChecks` lines 3–16 for a C² map from Fin 3 → ℝ to Fin 2 → ℝ, restricted to its actual zero-derivative set. Passing the ambient C² data on arbitrary s uses the existing producer's quantifiers directly. The second check, lines 18–35, concerns a C³ plane map on its twice-flat set.
+
+At m = 1, the combined candidate splits the same s according to its actual Hessian and takes the image of both pieces under the same f. The private endpoint is accessible from its declaring file. An external module cannot import that private name as a supported interface. The owner can use the source as a same-file handoff, subject to its own verification.
+
+The fixed T29 source is 4,416 bytes, Git `db453e90f053fda24c85bba385a9189f2a9a0edd`. Its two-check observer is 1,437 bytes, Git `da9a713582fe42315cb4a2c618de10db29a7762e`. The scalar composite has Git `6a7c79a540c7e3468ebcfbdf02f818d9deea3288`; the same-file audit has Git `6f64635ef1ab1af872d602907bb81fa4fee06187`. The pinned Mathlib references are `Analysis/Calculus/ContDiff/FTaylorSeries.lean` lines 939–947 and `MeasureTheory/Constructions/Pi.lean` lines 341–358 at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+
+This is source-level parameter matching. T29 and the scalar private composite await native verification. No public declaration or new claim is needed for this table. Positive-rank slicing, Fubini and the final Sard assembly remain with their existing owners.

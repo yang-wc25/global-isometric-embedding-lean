@@ -1,0 +1,154 @@
+{
+  "schema": "b10.root-source-consumption-review.v1",
+  "utc": "2026-12-07 04:06:00 UTC",
+  "status": "SOURCE_ONLY_UNCOMPILED",
+  "sources": {
+    "T29": {
+      "bytes": 4416,
+      "git_sha": "db453e90f053fda24c85bba385a9189f2a9a0edd",
+      "sha256": "916ea4937edf5812b82df4581e0e55fa82890a4b2858779a89ad823db98d4421"
+    },
+    "dimension_table": {
+      "bytes": 3503,
+      "git_sha": "4a31d40e31d75fde13e18ab5952484ba7c65c987",
+      "sha256": "be43572ce0bc9e87fac1ff261b1f4e7039a0843e7b9b3e489353c4e14c63871c"
+    },
+    "general_examples": {
+      "bytes": 972,
+      "git_sha": "ea60d735211d2ada00e0a4ca671a9ca00e6147f7",
+      "sha256": "55b39c39205781d8802dcb12763904b8ae48d7a34cbdeb723ebbb3c1f3c79db7"
+    },
+    "nonflat_example": {
+      "bytes": 551,
+      "git_sha": "f5bf5acf7a43120709c8a335e7d3166f54393dd6",
+      "sha256": "0a9623f490469692f2445b6cfee0f84abfede3aa373367d403e56bb2d3ff6248"
+    },
+    "full_endpoint_RHS": {
+      "bytes": 175,
+      "git_sha": "39bf78f8ea2bad95b4433ed1fe3796556dfd289f",
+      "sha256": "04a95b2fbd3f24c10639849588b5bb4c7b2a9b234277d97e6c495f99fd0d4c0c"
+    },
+    "combined": {
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    "same_file_audit": {
+      "bytes": 18189,
+      "git_sha": "6f64635ef1ab1af872d602907bb81fa4fee06187",
+      "sha256": "236b4d626d07bc04c9bd58147d7bca946b2902dd0e9c74bcff3c9a0e10e8a2dc"
+    }
+  },
+  "general_m": "Set k=1 in the unchanged proposed T29 theorem. Only j=1 survives the jet premise, the ambient order is 2 and finrank=m+1<2*m follows from 2<=m. This covers rank zero only; positive-rank nonsurjective points are not covered.",
+  "m_one": "The same-file private scalar endpoint handles both Hessian strata at ambient C2. It cannot be replaced by T29 k=2 without adding C3 and a zero Hessian premise.",
+  "m_zero": "Every map E->(Fin 0->Real) is onto because E has a zero vector and the target is a subsingleton. The nonsurjective-derivative locus is empty even without differentiability. The zero derivative equation itself does not describe that locus.",
+  "old_open_domain": "The old three-conjunct hR is unchanged. IsOpen U and x in U produce U in nhds x; ContDiffOn.contDiffAt supplies ambient C2. The old nonflat example consumes all three conjuncts; the alternative complete-endpoint RHS consumes only the first two. The latter is an alternative body under the same old statement, not a change of its statement.",
+  "fixed_API_sources": [
+    {
+      "name": "function",
+      "bytes": 54364,
+      "git_sha": "946a75697da69df88eb63cc88ab26c7905c013ec",
+      "sha256": "ff4855cf0c959870c20a4ade8c2d0025f24a5088218e4bd715346332597cd64d"
+    },
+    {
+      "name": "set",
+      "bytes": 41172,
+      "git_sha": "06d5b863b98dae8e3240cb05e02dc5bb07741720",
+      "sha256": "b3291e5dbbf6e29a6d7710f59604671bf7e94a73ed005cf6dd74a6697d7a014e"
+    },
+    {
+      "name": "diffdefs",
+      "bytes": 64696,
+      "git_sha": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825"
+    },
+    {
+      "name": "unique",
+      "bytes": 9398,
+      "git_sha": "16c851553b352aba81178700ff13e21d66907d90",
+      "sha256": "346d5f7779c4ff1865627161e51e6797270556efc90789272406de98dc640fb1"
+    },
+    {
+      "name": "empty",
+      "bytes": 4568,
+      "git_sha": "8cddc87f06c29a7e02b57c48e725d0725febde92",
+      "sha256": "4cc13389d971b07836334b2c9b2a1d979fa1f0043ea9e37a5ba08a9214765399"
+    },
+    {
+      "name": "taylorseries",
+      "bytes": 52908,
+      "git_sha": "992f465e952bbf3a7d723f3421e210b6bc1fd891",
+      "sha256": "b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204"
+    }
+  ],
+  "old_source_inventory": {
+    "identity": {
+      "bytes": 1298015,
+      "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+      "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7"
+    },
+    "source_rows": 2813,
+    "additional_named_modules": [
+      {
+        "module": "Mathlib.Logic.Function.Basic",
+        "source_git": "946a75697da69df88eb63cc88ab26c7905c013ec",
+        "historical_section": "private_present_rows"
+      },
+      {
+        "module": "Mathlib.Data.Set.Basic",
+        "source_git": "06d5b863b98dae8e3240cb05e02dc5bb07741720",
+        "historical_section": "private_present_rows"
+      }
+    ],
+    "meaning": "Historical source coverage only. No current physical artifact or additional native compiler context has been inspected.",
+    "additional_instance_and_first_derivative_sources": [
+      {
+        "module": "Mathlib.Basic.Unique",
+        "bytes": 9398,
+        "git_sha": "16c851553b352aba81178700ff13e21d66907d90",
+        "sha256": "346d5f7779c4ff1865627161e51e6797270556efc90789272406de98dc640fb1",
+        "historical_section": "private_present_rows"
+      },
+      {
+        "module": "Mathlib.Basic.IsEmpty.Defs",
+        "bytes": 4568,
+        "git_sha": "8cddc87f06c29a7e02b57c48e725d0725febde92",
+        "sha256": "4cc13389d971b07836334b2c9b2a1d979fa1f0043ea9e37a5ba08a9214765399",
+        "historical_section": "private_present_rows"
+      },
+      {
+        "module": "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+        "bytes": 52908,
+        "git_sha": "992f465e952bbf3a7d723f3421e210b6bc1fd891",
+        "sha256": "b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204",
+        "historical_section": "private_present_rows"
+      }
+    ]
+  },
+  "private_scope": "The two scalar RHSs require the same declaring file. They are not external imports or an owner-approved public producer. The general examples belong in a separate check copy before T29's existing namespace end; the original T29 producer and observer remain unchanged.",
+  "ownership_comments": [
+    7464889078,
+    7465563191,
+    7468912345,
+    7471004894
+  ],
+  "unchanged_status": {
+    "accepted_public_names": 107,
+    "accepted_theorems_including_four_historical_named_checks": 90,
+    "accepted_definitions": 17,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_S1_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "native_commands": 0,
+  "actual_type_outputs": 0,
+  "actual_axiom_outputs": 0,
+  "empty_target_instance_chain": {
+    "Fin_isEmpty": "Mathlib.Basic.IsEmpty.Defs:39",
+    "Pi_uniqueOfIsEmpty": "Mathlib.Basic.Unique:167",
+    "Unique_instSubsingleton": "Mathlib.Basic.Unique:116-117",
+    "source_zero_vector": "NormedAddCommGroup E supplies the zero inhabitant"
+  },
+  "review_completed_utc": "2026-12-07 04:09:23 UTC"
+}

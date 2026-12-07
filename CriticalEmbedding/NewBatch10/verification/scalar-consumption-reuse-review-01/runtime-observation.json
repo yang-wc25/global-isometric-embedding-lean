@@ -1,0 +1,29 @@
+{
+  "schema": "b10.execution-availability-observation.v1",
+  "concurrent_clock_utc": "2026-12-07 03:52:39 UTC",
+  "kind": "single_manual_metadata_only_probe",
+  "request": "python3 -I -S -B: cwd plus lstat device/inode of the two original lock paths; no lock acquisition",
+  "result": "exec-server capability lookup/websocket connection returned HTTP 502 before CreateProcess",
+  "process_created": false,
+  "session_created": false,
+  "python_started": false,
+  "lstat_reached": false,
+  "locks_acquired": false,
+  "native_Lean_commands": 0,
+  "old_lock_anchor_identity_expected": [
+    [
+      "/workspace/shared/critical-lean-build.lock",
+      65040,
+      934756
+    ],
+    [
+      "/workspace/shared/lean435-build.lock",
+      65040,
+      934757
+    ]
+  ],
+  "current_anchor_identity": "NOT_OBSERVED",
+  "old_S1_session_86928": "UNKNOWN; this failed metadata probe gives no terminal evidence",
+  "fresh_T28F_freeze_or_PRE_or_native_round": false,
+  "followup": "Keep the original three agents and source work. Re-read original physical records and metadata only after actual environment restoration. No replacement lock, environment, workflow dispatch, scheduler or automatic retry was created."
+}

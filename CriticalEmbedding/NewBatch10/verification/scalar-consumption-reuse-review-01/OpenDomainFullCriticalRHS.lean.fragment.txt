@@ -1,0 +1,3 @@
+  ScalarEndpointSourceReview.plane_scalar_critical_endpoint hdim (s := R) (f := f)
+    (fun x hx ↦ hf.contDiffAt (hU.mem_nhds (hR x hx).1))
+    (fun x hx ↦ (hR x hx).2.1)

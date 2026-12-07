@@ -1,0 +1,9 @@
+example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (hdim : Module.finrank ℝ E = 2) {U R : Set E} (hU : IsOpen U)
+    (f : E → (Fin 1 → ℝ)) (hf : ContDiffOn ℝ 2 f U)
+    (hR : ∀ x ∈ R, x ∈ U ∧ fderiv ℝ f x = 0 ∧ iteratedFDeriv ℝ 2 f x ≠ 0) :
+    MeasureTheory.volume (f '' R) = 0 :=
+  CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image hdim R f
+    (fun x hx ↦ hf.contDiffAt (hU.mem_nhds (hR x hx).1))
+    (fun x hx ↦ (hR x hx).2.1)
+    (fun x hx ↦ (hR x hx).2.2)

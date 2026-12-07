@@ -1,0 +1,235 @@
+{
+  "schema": "b10.scalar-consumption-reuse-review.v1",
+  "status": "UNCOMPILED_SOURCE_ONLY",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/",
+  "created_utc": "2026-12-07 04:10:13 UTC",
+  "fixed_proof_dependencies": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "lean": "v4.35.0",
+    "paper": "60a95780c6dbbfca98a43b67b6837965cf17ff1d"
+  },
+  "unchanged_source_inputs": {
+    "T29": [
+      4416,
+      "db453e90f053fda24c85bba385a9189f2a9a0edd"
+    ],
+    "T29_observer": [
+      1437,
+      "da9a713582fe42315cb4a2c618de10db29a7762e"
+    ],
+    "scalar_composite": [
+      17136,
+      "6a7c79a540c7e3468ebcfbdf02f818d9deea3288"
+    ],
+    "scalar_same_file_audit": [
+      18189,
+      "6f64635ef1ab1af872d602907bb81fa4fee06187"
+    ]
+  },
+  "payload_count": 18,
+  "payload_bytes_excluding_manifest": 73874,
+  "files": [
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/README.md",
+      "role": "status, ownership and source-consumption guide",
+      "bytes": 6358,
+      "git_sha": "491c7a3b5e547decafd46f3891bd055a698abaa1",
+      "sha256": "30cb9f625268377a26d86c6e434ef8fff73af37255be9a3ffce57b1ac18f1b5f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "RankZeroConsumption.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/RankZeroConsumption.md",
+      "role": "target-dimension consumption table",
+      "bytes": 3503,
+      "git_sha": "4a31d40e31d75fde13e18ab5952484ba7c65c987",
+      "sha256": "be43572ce0bc9e87fac1ff261b1f4e7039a0843e7b9b3e489353c4e14c63871c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "rank-zero-independent-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/rank-zero-independent-review.json",
+      "role": "unchanged independent table review",
+      "bytes": 1139,
+      "git_sha": "ae21cceaeb0230170f18ad8198d216b8c22dff2c",
+      "sha256": "9bed3c2e03b46ce25545f9837713300655f06c5f19e866f0fd1c1e0398e04ea5",
+      "ends_with_LF": false
+    },
+    {
+      "name": "GeneralDimensionExamples.lean.fragment.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/GeneralDimensionExamples.lean.fragment.txt",
+      "role": "two anonymous T29 same-file source examples",
+      "bytes": 972,
+      "git_sha": "ea60d735211d2ada00e0a4ca671a9ca00e6147f7",
+      "sha256": "55b39c39205781d8802dcb12763904b8ae48d7a34cbdeb723ebbb3c1f3c79db7",
+      "ends_with_LF": true
+    },
+    {
+      "name": "OpenDomainNonflatExample.lean.fragment.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/OpenDomainNonflatExample.lean.fragment.txt",
+      "role": "old open-domain contract, anonymous source example",
+      "bytes": 551,
+      "git_sha": "f5bf5acf7a43120709c8a335e7d3166f54393dd6",
+      "sha256": "0a9623f490469692f2445b6cfee0f84abfede3aa373367d403e56bb2d3ff6248",
+      "ends_with_LF": true
+    },
+    {
+      "name": "OpenDomainFullCriticalRHS.lean.fragment.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/OpenDomainFullCriticalRHS.lean.fragment.txt",
+      "role": "alternative RHS under unchanged old contract",
+      "bytes": 175,
+      "git_sha": "39bf78f8ea2bad95b4433ed1fe3796556dfd289f",
+      "sha256": "04a95b2fbd3f24c10639849588b5bb4c7b2a9b234277d97e6c495f99fd0d4c0c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "nonflat-api-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/nonflat-api-source-review.json",
+      "role": "unchanged exact nonflat API review",
+      "bytes": 1301,
+      "git_sha": "54dd7835acf39f562be4f6df912ec6a46cee2c39",
+      "sha256": "3efff9d84b007c89a29eff59145bda0666e53ba39b06c423316925de438446d5",
+      "ends_with_LF": false
+    },
+    {
+      "name": "flat-api-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/flat-api-source-review.json",
+      "role": "unchanged exact flat API review",
+      "bytes": 1640,
+      "git_sha": "ca695b13a48ef31a7325cbc64ba2beeeb0a212dd",
+      "sha256": "d149ed3b60cff5a51ec58c8a1b162d59788e97072c5eb375832889905a511426",
+      "ends_with_LF": false
+    },
+    {
+      "name": "registered-upstream-snapshot.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/registered-upstream-snapshot.json",
+      "role": "unchanged definitions-agent upstream source snapshot",
+      "bytes": 2444,
+      "git_sha": "9fa32c8ef413cef98ff923fb6e85573d14519751",
+      "sha256": "77d05400b16873caa59697e8160042f4f8b3904c348d89b8185ac6846e8fc3bd",
+      "ends_with_LF": false
+    },
+    {
+      "name": "local-and-parallel-endpoint-coverage.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/local-and-parallel-endpoint-coverage.json",
+      "role": "unchanged definitions-agent endpoint coverage review",
+      "bytes": 1966,
+      "git_sha": "842d3bfd209893e01e143edeb24123c4291238e6",
+      "sha256": "bad2fd9a5f31864dc1730f8c30ee4cc73921c4e45bd1db2097ddc9ec54d784ae",
+      "ends_with_LF": false
+    },
+    {
+      "name": "root-reuse-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/root-reuse-review.json",
+      "role": "actual root source and public metadata verification",
+      "bytes": 9991,
+      "git_sha": "16d5d9d5bd53cfb1898eea2eebcc6b12562bee98",
+      "sha256": "e3b17946314ab87957084f360237223263ad526683e8d9ad251c4cd6d40efd31",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-consumption-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/root-consumption-review.json",
+      "role": "actual root parameter/API and historical source membership review",
+      "bytes": 6612,
+      "git_sha": "b8c85efe9e4a7965b075cf2b3c031eca5d9d370c",
+      "sha256": "b0726c15596774a46c14075da0c1a4ba06431d73f97f726cd7ba6a83128fbda6",
+      "ends_with_LF": true
+    },
+    {
+      "name": "SourceVerificationObligations.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/SourceVerificationObligations.md",
+      "role": "finite remaining native elaboration and axiom obligations",
+      "bytes": 4857,
+      "git_sha": "1d334afd7f41cbd3e03101f5a677227e8a16af1b",
+      "sha256": "bda2c001cddc43ce83fdd711494db6ed71fd6b8c47759d97d56023b4e446c9b1",
+      "ends_with_LF": true
+    },
+    {
+      "name": "runtime-observation.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/runtime-observation.json",
+      "role": "failed metadata-only probe with no process or lock",
+      "bytes": 1205,
+      "git_sha": "dce72370d8e8f2f59ce7d6d16d5937b402d8bdbb",
+      "sha256": "57637d222afbe9a5d1b7147ce2697225080fea433b71c3173fd891d8dee0faa0",
+      "ends_with_LF": true
+    },
+    {
+      "name": "PreviousPublicationCompleteRecords.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/PreviousPublicationCompleteRecords.json",
+      "role": "six complete original records of preceding main publication",
+      "bytes": 26004,
+      "git_sha": "d62c8532b687605e66ae7f06e20a6338af591ab9",
+      "sha256": "d1601f681587a99636a150ecb56337070d6ec48eec6f11edfa04908407eff1ac",
+      "ends_with_LF": true
+    },
+    {
+      "name": "AdapterNotes.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/AdapterNotes.md",
+      "role": "same-file insertion and exact hypothesis projections",
+      "bytes": 2669,
+      "git_sha": "670695e91c9b303893b82453e682b3d6b83ca1e2",
+      "sha256": "5798673774c6c61688d978c0d5f8367a16faa0fa66f8cd18698d40ca0cbd59cf",
+      "ends_with_LF": true
+    },
+    {
+      "name": "consumption-fragments-independent-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/consumption-fragments-independent-review.json",
+      "role": "unchanged independent three-fragment review",
+      "bytes": 1474,
+      "git_sha": "95fc925933617e80cc75243f6f6432359c600b42",
+      "sha256": "5c207558a08ab22fe21084e9b8e1ae58cf64b903e7a1f8962f8715977cef0af8",
+      "ends_with_LF": false
+    },
+    {
+      "name": "general-dimension-definitions-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-consumption-reuse-review-01/general-dimension-definitions-review.json",
+      "role": "unchanged definitions review of dimension and empty-target instances",
+      "bytes": 1013,
+      "git_sha": "6c2ca7ed24b453b851c9753ac189a789f29e9797",
+      "sha256": "302ae97730726f2b0ed71c65b60f4677975786838033fd8a62a63a80a3f5737e",
+      "ends_with_LF": false
+    }
+  ],
+  "source_only": {
+    "new_canonical_lean_files": 0,
+    "new_accepted_public_names": 0,
+    "anonymous_source_fragments": 3,
+    "alternative_RHS_fragments": 1,
+    "actual_Lean_type_outputs": 0,
+    "actual_Lean_axiom_outputs": 0,
+    "execution_environment": "metadata probe failed before CreateProcess",
+    "original_direct_agents": 3,
+    "descendants": 0
+  },
+  "historical_acceptance": {
+    "public_names": 107,
+    "theorems_including_four_historical_named_checks": 90,
+    "definitions": 17,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_S1_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "ownership": "Existing B10 T29 and C2NonflatSardHandoff only. Original positive-rank, local-chart, Fubini and final Sard owners are unchanged.",
+  "previous_publication": {
+    "commit": "27fdb0124a190e5c858693de3515835560dab455",
+    "parent_expected_sha": "dbfbc4e99b692c1c4dcba1bc3000e2abe41bfa64",
+    "notice": 7471004894,
+    "complete_original_records": 6,
+    "record_raw_bytes": 22674
+  },
+  "publication": "Add only this new verification directory to latest main with expected_sha and force=false. Independently read all payloads, complete owned trees and foreign siblings before and after update. This manifest is not a runtime or publication acceptance ticket.",
+  "metadata_wording_revision": {
+    "previous_unpublished_candidate": "07c88d4b17378fe28958449db71bdc8dcfb0f5ff",
+    "previous_manifest": {
+      "bytes": 10322,
+      "git_sha": "5b033712a90b1bee76ec2bcf45660a01c04e17a7",
+      "sha256": "e1733b04c994c6c3a929718017741f3a00c5e85c62873e5e1b57462ab7df967d"
+    },
+    "changes": "README includes the definitions role's comparison-metadata read; root reuse adoption explicitly describes only Root's branch-ref read. All mathematical source and original review tickets are unchanged.",
+    "revised_utc": "2026-12-07 04:15:00 UTC"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "schema": "b10.root-reuse-source-review.v1",
+  "utc": "2026-12-07 04:06:00 UTC",
+  "kind": "READ_ONLY_SOURCE_AND_PUBLIC_METADATA",
+  "primary_observed_main": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+  "registered_reuse_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+  "dependency_manifest_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+  "paper_default_tip": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "default_branch_refs": [
+    {
+      "key": "janet-ref",
+      "sha": "bfbed1e1b5b191c0932f05b597406dc6e9374db1"
+    },
+    {
+      "key": "global-ref",
+      "sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    },
+    {
+      "key": "sphere-ref",
+      "sha": "33ab3d626854a0f0f04ed5772e3102d652e96475"
+    },
+    {
+      "key": "private-ref",
+      "sha": "e81c8183cb1d6c7ccd6ef7643fa292ec31afe991"
+    }
+  ],
+  "local_default_target_coverage": {
+    "commit": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+    "full_tree_entries": 7967,
+    "blobs": 6920,
+    "lean": 6917,
+    "non_lean": [
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain"
+    ],
+    "root": {
+      "bytes": 678842,
+      "git_sha": "9e1b7434fe45c38993be8c4220d19036fd8f48e4",
+      "sha256": "62afb2106c834e0f95ab7d5ce48a1d1c98e8295c830ffcf3757d6318bce0a965"
+    },
+    "imports": 6916,
+    "unique": 6916,
+    "missing": [],
+    "unexpected": [],
+    "main_line": 3151,
+    "euclidean_line": 6865
+  },
+  "local_public_execution_metadata": {
+    "fixed_sha": "bfbed1e1b5b191c0932f05b597406dc6e9374db1",
+    "commit_workflow_runs": 0,
+    "commit_check_runs": 0,
+    "commit_check_suites": 0,
+    "commit_status_count": 0,
+    "combined_state": "pending",
+    "repository_visible_runs": 0,
+    "artifacts": 0,
+    "releases": 0,
+    "github_license": null,
+    "prior_actual_comment": 7415802240
+  },
+  "local_conclusion": "The default target imports both final local statements and their Euclidean producer. Thus a genuine successful default build at this exact pin would cover them. None was executed here and no public final-name axiom stdout was located in the checked artifacts. Zero status entries or pending/0 does not mean a running or failed build. A missing separate license file is recorded as metadata; no new permission requirement is introduced.",
+  "local_statement": "At a specified point, real finite-dimensional smooth model of dimension >=5 and the given smooth positive metric; one open neighborhood and one smooth metric-preserving embedding into dimension n(n+1)/2. The _on theorem applies the same statement to an open submanifold.",
+  "parallel_statement": "Closed source, n>=3, explicit IsParallelizable (real finrank n and Nonempty FullTangentFrame), and r>0. One map into dimension n(n+1)/2+1 satisfies all listed smoothness, metric, differential, phase, embedding and ball properties. It does not directly discharge the arbitrary-manifold critical-dimension target.",
+  "mathlib": {
+    "fixed": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "observed_master": "4db97fd673f3ae9cf35fdb2f55872bfa1bbd5699",
+    "ahead": 1429,
+    "behind": 0,
+    "compare_files_returned": 300,
+    "compare_cap": "300 files; not an exhaustive changed-file inventory",
+    "toolchains": [
+      "leanprover/lean4:v4.35.0",
+      "leanprover/lean4:v4.37.0-rc2"
+    ],
+    "exact_headers": [
+      {
+        "module": "jacobian",
+        "declaration": "addHaar_image_eq_zero_of_det_fderivWithin_eq_zero",
+        "header_identical": true,
+        "header_bytes": 172,
+        "header_sha256": "014e2bf1de5da0817f433c1ddb8a4bb0970a8664dcf45446adfcf2dfaf456743"
+      },
+      {
+        "module": "implicit",
+        "declaration": "map_implicitFunction_nhdsWithin_preimage",
+        "header_identical": true,
+        "header_bytes": 293,
+        "header_sha256": "422687ac2e73e04a553f3fb89559946e8f6e689d2244931d2371c1fe4635b5b5"
+      }
+    ],
+    "header_selection": "Exact declaration boundary; initial prefix-only match had selected the Jacobian auxiliary statement and was discarded before this review.",
+    "directory_children": {
+      "Calculus": [
+        38,
+        38
+      ],
+      "MeasureTheoryFunction": [
+        35,
+        36
+      ],
+      "only_new_child_in_the_second_pair": "AlmostCompactRange.lean"
+    },
+    "scope": "Five specific API files at fixed source pins, two child-directory listings and the new AlmostCompactRange source. The checked Jacobian interface still has equal source and target dimensions; the implicit-function filter identity still accepts arbitrary s. The Pointwise file mentions Moreira in its documentation. No exhaustive whole-repository absence claim."
+  },
+  "actual_source_bodies": [
+    {
+      "name": "janet-root",
+      "bytes": 678842,
+      "git_sha": "9e1b7434fe45c38993be8c4220d19036fd8f48e4",
+      "sha256": "62afb2106c834e0f95ab7d5ce48a1d1c98e8295c830ffcf3757d6318bce0a965"
+    },
+    {
+      "name": "janet-lake",
+      "bytes": 294,
+      "git_sha": "33d5ce739572938d9caa7567cdce195c56237ecf",
+      "sha256": "11060aa42da15e9e1a12ad9921b9c75453bda6e45263137ced6d62c5faa72581"
+    },
+    {
+      "name": "janet-main",
+      "bytes": 3136,
+      "git_sha": "65a7122bbd18075a81f8c292bb2e9ef627206822",
+      "sha256": "d2537c50603824a3acd7b7f152f199834598a593c59eaa77d35f6b07619a332c"
+    },
+    {
+      "name": "janet-euclidean",
+      "bytes": 2272,
+      "git_sha": "20cb3e0944cb5981bdf500b68f46f385e3fc73d0",
+      "sha256": "1dc5e8e6b1cf90595779eb3e7e8a03c740ae89efaf024cfd4d26350ae7c2743c"
+    },
+    {
+      "name": "global-main",
+      "bytes": 2142,
+      "git_sha": "3af6d7c9423820fa3fe88052d96c9b9e1a2918f3",
+      "sha256": "5dce24a0cea37f513a1f078d617b73599d25631730dd250130e5f3ac0dea6c7e"
+    },
+    {
+      "name": "global-guide",
+      "bytes": 4895,
+      "git_sha": "8f7fe95b7df8a91b452db5cdfbc58c897031060c",
+      "sha256": "6c6ddd9e3abaea007f83b40b1234ab8eade96e5f1433760d2a845477377d3e58"
+    },
+    {
+      "name": "global-parallel",
+      "bytes": 1341,
+      "git_sha": "878edde7452f1293c70a4557f5a74f3803979603",
+      "sha256": "2c54d6b3d40bca99228ae2d2a5e9336fdd7138f391e0952f3366dc3f51434bbc"
+    },
+    {
+      "name": "mathlib-tool-old",
+      "bytes": 25,
+      "git_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    {
+      "name": "mathlib-tool-new",
+      "bytes": 29,
+      "git_sha": "59d793d54fbdeb8e69a34756319f6e8c5555398f",
+      "sha256": "dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24"
+    },
+    {
+      "name": "mathlib-jac-new",
+      "bytes": 70592,
+      "git_sha": "80a151a30f5e389e32133dec051c4b59d0487b0a",
+      "sha256": "d2e4b01a5915475419098c7aaaed2c272257326abb186d566230cc63ea875dfc"
+    },
+    {
+      "name": "mathlib-implicit-new",
+      "bytes": 26543,
+      "git_sha": "890992b5253c00c08af01892843a83456e8954d7",
+      "sha256": "7eadcfd7732f2913e79e8ad16dd0aea6037947a9c2953a43905fb96f2d2ffc4c"
+    },
+    {
+      "name": "mathlib-pointwise-new",
+      "bytes": 13780,
+      "git_sha": "f7dcdc77bbfd27e71095311175a5043142e78046",
+      "sha256": "8ca78973142f9dcd3da9ddfc2d8a29084562dd45d674c866cea430b9aab9e9b2"
+    },
+    {
+      "name": "mathlib-fderiv-new",
+      "bytes": 9803,
+      "git_sha": "116b2fcf3b5674a918b348f4b596b4719299616f",
+      "sha256": "997b90a4e2e00a5b8d712bfd791ffb4d7dd1896025e1a84a51d253318c666a52"
+    },
+    {
+      "name": "mathlib-contdiff-new",
+      "bytes": 3197,
+      "git_sha": "30d47126058217203750b2ce5d29891158e18155",
+      "sha256": "1c319d899e9c5001862e23c09e2d8b9b3795e9bf920278127d35b8e7442ed31c"
+    },
+    {
+      "name": "mathlib-contdiff-old",
+      "bytes": 3136,
+      "git_sha": "add6679659423f2fa4d6ac3f2150ade77e93d7ae",
+      "sha256": "0f0f0f5bcd6784785ebf9798e772a73b544ef910ca31d221701bbd4729968518"
+    },
+    {
+      "name": "mathlib-pointwise-old",
+      "bytes": 13744,
+      "git_sha": "48472870240c14dcfdcbf854b67b79ecca0bc5aa",
+      "sha256": "31a1512a72322b1a78a62b534cc733f15d2379f67ca1d690748e02f466138e34"
+    },
+    {
+      "name": "mathlib-almostcompact",
+      "bytes": 6299,
+      "git_sha": "09e975a45b89bb7739a777c9cd238d5fe71772a8",
+      "sha256": "6fe576fc4376156119484bca94889a575135f1e10a57fdd7a979a71df797f2a3"
+    }
+  ],
+  "repo_changes_from_last_B10_publication": {
+    "base": "27fdb0124a190e5c858693de3515835560dab455",
+    "observed_head": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+    "ahead": 1,
+    "changed_paths": [
+      "CriticalEmbedding/ThirdBatch07/README.md",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/README.md",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/independent-source-review.md",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/manifest.json",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/preceding-phase1-publication.json",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/proof-body.lean.fragment.txt",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/root-query-identity.json",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/same-body-identity.json",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/sources/MaskedPulseLengthChecks.lean.source.txt",
+      "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/sources/MaskedPulseLengthWitness.lean.source.txt"
+    ],
+    "owned_tree_unchanged": "b5d4dbed9e406ba6c187434c5370a292ffd953c9",
+    "old_owned_leaves": 1109,
+    "owned_tree_objects_rehashed": 138
+  },
+  "adoption": "No dependency, toolchain, lakefile or upstream code is changed or vendored. Root read the private archive only for its branch ref. No private archive content is exported.",
+  "native_commands": 0,
+  "workflow_dispatches": 0,
+  "new_accepted_public_names": 0
+}
