@@ -1,0 +1,83 @@
+{
+  "ledger": {
+    "count": 1037,
+    "last": 7474301099,
+    "ordered_ids_sha256": "c7cfb9c1b5f93771dc50e6dd1d95f64dae8524039b66dee7e8b6866c77c05d2c",
+    "needles": [
+      "T3.09.WPR1.A",
+      "exists_weighted_frameResponse_jets_of_amplitude",
+      "exists_weighted_frameResponse_jets_of_small_amplitude",
+      "WeightedPolarResponseAmplitude.lean"
+    ],
+    "matches": [],
+    "previous_observation": {
+      "count": 1036,
+      "last": 7474218671,
+      "ordered_ids_sha256": "904926c0bb4cdb8cbb8a7a25eca250ba150f4806ceff2158103a52166fb36097"
+    }
+  },
+  "owned_scope": {
+    "observed_commit": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+    "own_tree": "e1d72df5a5645a02685106582f41fdf7e921592d",
+    "top_level_files": [
+      "AUDIT.md",
+      "BLUEPRINT.md",
+      "INTERFACES.md",
+      "README.md",
+      "REUSE.md",
+      "dependencies.json",
+      "verification"
+    ],
+    "candidate_path_present": false,
+    "root_AGENTS_present": false,
+    "root_claims_directory_present": false,
+    "ledger": {
+      "count": 1036,
+      "last": 7474218671,
+      "ordered_ids_sha256": "904926c0bb4cdb8cbb8a7a25eca250ba150f4806ceff2158103a52166fb36097",
+      "needles": [
+        "T3.09.WPR1.A",
+        "exists_weighted_frameResponse_jets_of_amplitude",
+        "exists_weighted_frameResponse_jets_of_small_amplitude",
+        "WeightedPolarResponseAmplitude.lean"
+      ],
+      "matches": []
+    }
+  },
+  "latest_preclaim_advance": {
+    "from": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+    "to": "f87d5d9f86943c461beedecf3a6ab6d68ed89a00",
+    "commits": 1,
+    "changed": 20,
+    "scope": "CriticalEmbedding/ThirdBatch10",
+    "owned_unchanged": "e1d72df5a5645a02685106582f41fdf7e921592d"
+  },
+  "exact_claim_readback": {
+    "bytes": 6166,
+    "sha256": "4fab1ac837ac5589a2616bf7acb81f5f075bc75b9593743fa6abe06b33ee421d",
+    "git_blob": "183b97164dc0e78d4483a80244f3f65a68d36476"
+  },
+  "root_rules": [
+    {
+      "path": "COORDINATION.md",
+      "ref": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+      "bytes": 2276,
+      "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+      "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "ref": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+      "bytes": 3843,
+      "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+      "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    {
+      "path": "REUSE.md",
+      "ref": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+      "bytes": 4085,
+      "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d",
+      "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc"
+    }
+  ]
+}

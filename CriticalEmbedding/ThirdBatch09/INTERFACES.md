@@ -1221,3 +1221,36 @@ Apart from import/name, removal of σ and σ≤b, and the refined numerical conc
 `verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt` is 7834B, SHA256 b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a. Its first 2592B are exactly the published interface; the sole import, all binders, let-bound actual maps, and all boundary cases are unchanged. The 5242B suffix contains one proof body and no auxiliary declaration. This is archived source, not an installed canonical module.
 
 The separate 608B probe imports the named module and requests full type plus axioms for the new producer, original HG1 and chartSmoothing_displacement_high_gain. It contains no theorem copy or private replacement. Future provider/source resolution must identify the exact candidate and actual pinned dependencies before a query can count. Full print settings precede all six events; missing or truncated events do not count as an empty axiom set. The allowed baseline remains propext, Classical.choice and Quot.sound. All actual type, axiom and exit fields remain null.
+
+## WPR1.A selected no-body signature
+
+Claim 7474326814. Proposed file `WeightedPolarResponseAmplitude.lean`; one planned public producer, no body or native acceptance in this phase. The complete 1028B head below is byte-identical to `verification/weighted-polar-amplitude-phase1-01/interface.lean.txt`.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+local notation "Frame" => X →L[ℝ] Y
+
+theorem exists_weighted_frameResponse_jets_of_amplitude
+    (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 < K ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 →
+      ∀ (σ : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (A H : X → Frame),
+        ContDiffOn ℝ ∞ A O → ContDiffOn ℝ ∞ H O →
+        (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖A x v‖) →
+        (∀ x ∈ O, ‖H x‖ ≤ a / 12) →
+        WeightedJetBound (J + 1) σ O A M →
+        WeightedJetBound (J + 1) σ O H (M * ρ) →
+        JetBudget J σ O O (NormalResponse.frameResponse A H μ) (K * ρ)
+```
+
+The original a/12 guard remains explicit. K may depend on n,N,J,a,M, but the accepted rho interval does not depend on the later grade or fields. The whole response retains the same perturbation and is not replaced by a linear surrogate. Actual input/source resolution, original WPR1 native acceptance and six complete future type/axiom events remain required. The archive's unselected small-amplitude draft is design history only.

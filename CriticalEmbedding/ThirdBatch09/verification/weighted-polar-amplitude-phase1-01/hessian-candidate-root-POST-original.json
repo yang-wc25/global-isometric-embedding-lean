@@ -1,0 +1,191 @@
+{
+  "event": "T3.09.HG1.R root actual complete fresh phase2 POST",
+  "utc": "2026-12-07 06:45:52 UTC",
+  "sole_parent": "dfad4c38219a467296d7d1ab442711f53eb65e15",
+  "observed_main": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+  "trees": {
+    "root": "ae0cd40b468aaef971bc8ca38eb730adf515314d",
+    "ce": "febb368b56dc284b8a935838b5835666a8b83b45",
+    "own": "e1d72df5a5645a02685106582f41fdf7e921592d",
+    "verification": "dae8a42b0b66a3abbbd045a883f6850341a13958",
+    "archive": "bd288b5acdabed541b3e153fb01eb498e1de80a9"
+  },
+  "payload": {
+    "files": 24,
+    "full_bytes": 585278,
+    "archive_files": 18,
+    "archive_bytes": 73292,
+    "manifest": {
+      "bytes": 8137,
+      "sha256": "30ca740cdbb5a655f5c07e85bb3e5a7540da5b6c944b23271d786f88970a8ed1",
+      "git_blob": "22e7ffe944ca49c80ec3a282a8145af883cb7d2b"
+    },
+    "phase1_original_receipts_bytes": 12461,
+    "canonical": {
+      "bytes": 7834,
+      "lines": 139,
+      "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+      "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+    },
+    "query": {
+      "bytes": 608,
+      "lines": 8,
+      "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+      "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+    },
+    "appends": [
+      {
+        "file": "README.md",
+        "old_bytes": 22217,
+        "append_bytes": 977,
+        "new_bytes": 23194
+      },
+      {
+        "file": "BLUEPRINT.md",
+        "old_bytes": 103525,
+        "append_bytes": 1758,
+        "new_bytes": 105283
+      },
+      {
+        "file": "INTERFACES.md",
+        "old_bytes": 71170,
+        "append_bytes": 1081,
+        "new_bytes": 72251
+      },
+      {
+        "file": "AUDIT.md",
+        "old_bytes": 144280,
+        "append_bytes": 1532,
+        "new_bytes": 145812
+      },
+      {
+        "file": "REUSE.md",
+        "old_bytes": 110049,
+        "append_bytes": 1353,
+        "new_bytes": 111402
+      }
+    ],
+    "DAG": {
+      "old_bytes": 52968,
+      "new_bytes": 54044,
+      "total_nodes": 25,
+      "unchanged_nodes": 24,
+      "only_node_changed": "T3.09.HG1.R",
+      "reverse_exact": true
+    }
+  },
+  "fresh_GETs": {
+    "payload": 24,
+    "trees": 9,
+    "commits": 2,
+    "parent_documents": 6,
+    "claim": 1,
+    "main": 1,
+    "total": 43
+  },
+  "all_UTF8_Git_SHA256_exact": true,
+  "unchanged_siblings": {
+    "root": 12,
+    "CE": 29,
+    "old_archives": 18
+  },
+  "exact_header_prefix": true,
+  "exact_head_plus_suffix": true,
+  "source_inventory": {
+    "reused_entries": 16,
+    "reused_bytes": 185716,
+    "new_external_source_GETs": 0,
+    "compiler_provider_closure": false
+  },
+  "claim": {
+    "id": 7473569432,
+    "bytes": 7011,
+    "sha256": "60080181da480596116b22f1cf28ae7a21e29b31269cd74a5991e1039df92e2f",
+    "git_blob": "5d1f04b228b34acffafdbb8438b82c174a73b1a9",
+    "full_exact_readback": true
+  },
+  "phase1_original_receipts_bytes": 12461,
+  "phase1_release_bytes": 1076,
+  "independent_source_review": {
+    "bytes": 3101,
+    "sha256": "9c168bc9de2458d880dc35e25a4504341cf330318877384c76a8f9b5f6300334",
+    "git_blob": "cd566a56cbb1d9688a16d058d0d49574c488d950"
+  },
+  "reuse_source_review": {
+    "bytes": 1613,
+    "sha256": "da145d83e9303974316c29b7d52af8160855cb6599f6b630b57e1d332a9106d2",
+    "git_blob": "26940be108b883e3c7e83c38bea420d5d26d4c62"
+  },
+  "foreign_advances": [
+    {
+      "from": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
+      "to": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "commits": 2,
+      "changed_files": 43,
+      "scopes": [
+        "CriticalEmbedding/ThirdBatch07",
+        "CriticalEmbedding/ThirdBatch10"
+      ],
+      "own_tree_unchanged": "7cb59db2517dd302957b05d31c1e4d1bb557c28c"
+    },
+    {
+      "from": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "to": "dfad4c38219a467296d7d1ab442711f53eb65e15",
+      "commits": 2,
+      "changed": 60,
+      "scopes": [
+        "CriticalEmbedding/ThirdBatch01",
+        "CriticalEmbedding/NewBatch10"
+      ],
+      "own_unchanged": "7cb59db2517dd302957b05d31c1e4d1bb557c28c",
+      "payload_unchanged": true,
+      "actual_create_tree_before_rebase": 0,
+      "actual_ref_before_rebase": 0
+    }
+  ],
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "named_source_declarations": 1,
+  "auxiliary_source_declarations": 0,
+  "canonical_modules_added": 0,
+  "accepted_public_constants_added": 0,
+  "native_executions": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "old_execution": {
+    "Lean89980": "UNKNOWN",
+    "wrapper30241": "UNKNOWN",
+    "lock_release": "UNOBSERVED"
+  },
+  "Theorem1": "OPEN",
+  "commit": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+  "actual_guarded_update": {
+    "args": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "branch_name": "main",
+      "expected_sha": "dfad4c38219a467296d7d1ab442711f53eb65e15",
+      "force": false,
+      "sha": "9b1d381f9eb45293582a4903b620b42b61165d5a"
+    },
+    "tool_result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    },
+    "immediate_ref": "9b1d381f9eb45293582a4903b620b42b61165d5a"
+  },
+  "operations": {
+    "create_tree": 1,
+    "create_commit": 1,
+    "actual_ref_update": 1
+  },
+  "POST_method": "All 24 complete payloads, both commits, all nine trees, six complete parent documents, claim and main fetched anew after the actual successful CAS. Each file matches every original byte and all three identities; exact prefixes, inverse DAG replacement and all unchanged tree siblings rechecked. PRE response bodies were not reused as POST reads.",
+  "independent_actual_POST": "AWAITED at this root receipt"
+}

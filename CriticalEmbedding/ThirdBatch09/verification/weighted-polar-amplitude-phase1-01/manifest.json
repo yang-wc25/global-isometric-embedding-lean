@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "node": "T3.09.WPR1.A",
+  "claim": 7474326814,
+  "status": "PHASE1_REGISTERED_NO_BODY",
+  "archive": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/README.md",
+      "bytes": 1291,
+      "sha256": "20975dbbbc897e521c22eee539609a424e3b9102d43b831dbd609ee500113a8a",
+      "git_blob": "a2164370bd409cae7ea680b0953afd2dd149f532"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/interface.lean.txt",
+      "bytes": 1028,
+      "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+      "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/upstream-WPR1-head.lean.txt",
+      "bytes": 1052,
+      "sha256": "ab9a0a3687eeae1bc55a6c95670f4eeb64131e60462bac4f2bed48b2ae8ae055",
+      "git_blob": "50ad140b6a3a4c8e4c4e0a76d5c755a6e5ca2adc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/unselected-small-amplitude-head.lean.txt",
+      "bytes": 1006,
+      "sha256": "4b7ceda4ea36c16cc733390f3d144c1a8244d792670cff84b23bf7fb0e2cd008",
+      "git_blob": "456141f38e9997a281a042e3ffdf732a72e091df"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/dependency-micrograph.json",
+      "bytes": 4443,
+      "sha256": "f3f0603423f2e691142b103b860000b4c299f1bd3cf9a308005c13f857962124",
+      "git_blob": "3a7eb97cffd4bb1a2f6ff275c03c6a5f9a48e7ba"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/author-micrograph-original.txt",
+      "bytes": 3118,
+      "sha256": "3c0f59ac8556d2be168ad5f9605086e308d10f2e3bb274f2831579771ebc0103",
+      "git_blob": "fb23d1d298ad355280659d044a9d906cee92c6f2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/root-interface-review.md",
+      "bytes": 9989,
+      "sha256": "5c9a5b52436128f83d4e6b37ef594b6bf865c8831258eff5bfb7d10014ae6dda",
+      "git_blob": "4f8b9b63ab80737dce041571558a173af4854a5b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/reuse-review-original.txt",
+      "bytes": 2447,
+      "sha256": "01e38555ad9f1a82e22460107620939a4d71787453118a32f02f55d3c3e3fe22",
+      "git_blob": "81af44cddac0bc0d72b5893539664c41d38a7c5b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/reuse-source-inventory-original.txt",
+      "bytes": 4248,
+      "sha256": "2082ca99f9268deec040d626d9805a67d1f41af7af75160a5cb5dc35f6e616f8",
+      "git_blob": "fcc449a13a1dc79f4fa6d7734308746da15fa916"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/independent-interface-review-original.txt",
+      "bytes": 2951,
+      "sha256": "fba4763e4de0550072afcfae321db98a41096808e343909ffe80fb44c155d661",
+      "git_blob": "f0b5b2d8ac3ef1f85a50495f8ee3591e2e8f53dc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/independent-duplicate-review-original.txt",
+      "bytes": 2039,
+      "sha256": "1029967c6da3914ecfa5626b7ae795822f709a3a3c9bd85bbb7c19cd51810181",
+      "git_blob": "713635460faee270f88d3b8f7b4414ce3c64d5cb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/head-comparison.json",
+      "bytes": 1555,
+      "sha256": "439a842a9067d3bbf54334f6220fdd2a0c9daaebd686d7cfb4a35276629de44c",
+      "git_blob": "4720174f959513700b61176a11a21476efc01a3b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/source-identities.json",
+      "bytes": 9200,
+      "sha256": "1d507179ad86c0103410a5258813231d5b9a065620e91ad376ab6a7032010ed5",
+      "git_blob": "346a6d529a50de7c7a14f6e8db1c69388c088699"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/native-verification-plan.json",
+      "bytes": 1807,
+      "sha256": "4fba88e9c217e5d287511226f8c25a38d802e2cb359b8671304f2a1b159b2747",
+      "git_blob": "4dedaf9b569cce265d802b7410918c3abb9b39ef"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/claim-body-original.md",
+      "bytes": 6166,
+      "sha256": "4fab1ac837ac5589a2616bf7acb81f5f075bc75b9593743fa6abe06b33ee421d",
+      "git_blob": "183b97164dc0e78d4483a80244f3f65a68d36476"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/claim-search.json",
+      "bytes": 2734,
+      "sha256": "ff01056c8c0ad0a6388d35179392ab97b41a92d365d051e3c4ff971739c04c4d",
+      "git_blob": "c01f9d045917d3756db712776cdad68d5a44344c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/hessian-candidate-root-PRE-original.json",
+      "bytes": 4690,
+      "sha256": "64a8df9111fdbe3f2cbf2a9a4e89f3c3f54070d3133e1bc6ba3a1c648034fe41",
+      "git_blob": "ebb40a6f71d1621c61d047fd2559839f43d66daa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/hessian-candidate-independent-PRE-original.json",
+      "bytes": 1508,
+      "sha256": "386b21e746062e68f0cbd07adc54ee8c66c95d4cbf3c88c7c26ec9c4fded30cb",
+      "git_blob": "191b8b42ed4fbebb8dc707cbf97d5b996694637f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/hessian-candidate-root-POST-original.json",
+      "bytes": 5806,
+      "sha256": "973f136927e930b5ece85baf2fa5b0361d0348a9d7e94c76ba3cad6541bf4d28",
+      "git_blob": "1ba5de050d7db55ccfa74db487ae1a3fa81c9dd2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-phase1-01/hessian-candidate-independent-POST-original.json",
+      "bytes": 1649,
+      "sha256": "dbcc42032f0e50d39a2a08c99726d037fce3205d152fffa5e1509fcc3a060c10",
+      "git_blob": "2e44aadc1fbcc1e4bb247e01002e4030bd3cbfb8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/README.md",
+      "bytes": 24135,
+      "sha256": "f7579ad51e1153bbbc0ffc8d23e1e843317b41496b410da46bf9da564f0a456a",
+      "git_blob": "d1a40675dcba0deeba806f7f019ef56243e475df"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+      "bytes": 107185,
+      "sha256": "77413e9946f56c3ee8205eaf83188a9af56fe30185b67d0a20b88098fa040661",
+      "git_blob": "a0b56834d85747e603b9694515140f6d7602da12"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+      "bytes": 74028,
+      "sha256": "a33e72ab0ff5fd5c5b5f637af574eebf48962530920a8c3d0ac54ef3c5553d63",
+      "git_blob": "30826d59230a0f02e0e8274cf8b5d813fbf7742f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+      "bytes": 58984,
+      "sha256": "34427b71f562f9660a44a824c7c60dbf046372ff55206b79009b64d9c187171e",
+      "git_blob": "5a4853a68a1ebbb142f2959b4b5d3f04c093da25"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "selected_head": {
+    "bytes": 1028,
+    "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+    "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+  },
+  "upstream_prefix": {
+    "bytes": 1052,
+    "lines": 23,
+    "sha256": "ab9a0a3687eeae1bc55a6c95670f4eeb64131e60462bac4f2bed48b2ae8ae055",
+    "git_blob": "50ad140b6a3a4c8e4c4e0a76d5c755a6e5ca2adc"
+  },
+  "head_transform_exact": true,
+  "unselected_head_history": {
+    "bytes": 1006,
+    "sha256": "4b7ceda4ea36c16cc733390f3d144c1a8244d792670cff84b23bf7fb0e2cd008",
+    "git_blob": "456141f38e9997a281a042e3ffdf732a72e091df"
+  },
+  "source_inventory": {
+    "entries": 16,
+    "total_bytes": 100517,
+    "new_GETs": 9,
+    "new_bytes": 60953,
+    "retained_entries": 7,
+    "retained_bytes": 39564,
+    "provider_closure": false
+  },
+  "previous_four_original_receipts_bytes": 13653,
+  "planned_public_names": 1,
+  "canonical_files_added": 0,
+  "accepted_public_constants_added": 0,
+  "proof_bodies_started": 0,
+  "native_executions": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "Theorem1": "OPEN"
+}

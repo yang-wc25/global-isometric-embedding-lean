@@ -1148,6 +1148,126 @@
       "auxiliary_declarations_in_source": 0,
       "accepted_public_constants_added": 0,
       "actual_native_exit": null
+    },
+    {
+      "id": "T3.09.WPR1.A",
+      "parent": "T3.09.WPR1 / same-response amplitude retention",
+      "file": "WeightedPolarResponseAmplitude.lean",
+      "kind": "same-divided-polar-response-all-positive-amplitudes",
+      "status": "phase1-registered-no-body-no-native",
+      "planned_public_names": [
+        "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude"
+      ],
+      "public_constants_added": 0,
+      "contract_bytes": 1028,
+      "contract_sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+      "contract_git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719",
+      "phase1_archive": "verification/weighted-polar-amplitude-phase1-01",
+      "dependencies": [
+        "T3.09.WPR1",
+        "Installation.NormalResponse.frameResponse",
+        "Installation.NativeAccelerationJets.JetBudget.const_smul",
+        "Installation.NativeAccelerationJets.JetBudget.le",
+        "Installation.WeightedJetBound",
+        "real ordered field arithmetic"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.WPR1.A.1",
+          "goal": "Obtain K0>0 at fixed dimensions,J,a,M, then c=1+12*M/a>=1 and K=c*K0 before rho and every operation datum",
+          "dependencies": [
+            "T3.09.WPR1"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.2",
+          "goal": "For every 0<rho<=1 choose delta=min(1,c*rho); prove 0<rho<=delta<=1 and 0<mu*delta<=1",
+          "dependencies": [
+            "T3.09.WPR1.A.1"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.3",
+          "goal": "Package smooth H with its supplied M*rho table, const_smul by delta^-1, and reprice its J+1 table to M at the same sigma,O",
+          "dependencies": [
+            "T3.09.WPR1.A.2",
+            "JetBudget.const_smul",
+            "JetBudget.le"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.4",
+          "goal": "Combine original a/12 slope and actual zero-grade M*rho to prove ||delta^-1 H||<=a/12 without selecting a point in empty O",
+          "dependencies": [
+            "T3.09.WPR1.A.1",
+            "T3.09.WPR1.A.2",
+            "WeightedJetBound grade zero"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.5",
+          "goal": "Apply old WPR1 once to A,delta^-1 H,mu*delta and identify the exact whole response by the unchanged remainder input",
+          "dependencies": [
+            "T3.09.WPR1.A.3",
+            "T3.09.WPR1.A.4",
+            "NormalResponse.frameResponse"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.6",
+          "goal": "Scale the same response by delta and reprice delta*K0<=K*rho; no homogeneity of the nonlinear remainder or shrinkage of rho",
+          "dependencies": [
+            "T3.09.WPR1.A.5",
+            "JetBudget.const_smul",
+            "JetBudget.le"
+          ]
+        },
+        {
+          "id": "T3.09.WPR1.A.7",
+          "goal": "After main freeze and dual actual POST, implement the unchanged named head and perform actual pinned provider/strict/Lake/import/full-type/standard-axiom checks",
+          "dependencies": [
+            "T3.09.WPR1.A.6",
+            "authorized original execution domain and reviewed source view"
+          ],
+          "native_status": "NOT_RUN"
+        }
+      ],
+      "retained_inputs": [
+        "arbitrary model dimensions n,N and every finite J",
+        "a>0,M>=0 before K; every 0<rho<=1 afterward",
+        "arbitrary positive sigma,0<mu<=1,open O and smooth A,H",
+        "same pointwise lower a bound for A and original ||H||<=a/12",
+        "same-width A table through J+1 at M and H table through J+1 at M*rho"
+      ],
+      "derived_inputs": [
+        "spatially constant clipped normalization; no extra small-rho threshold",
+        "same-width normalized H table at M and normalized slope at a/12",
+        "same nonlinear remainder input and exact whole-map response identity"
+      ],
+      "output": "One K>0 independent of rho,sigma,mu,O,A,H, giving JetBudget J sigma O O (frameResponse A H mu) (K*rho)",
+      "preserved_boundary_cases": [
+        "J=0",
+        "M=0",
+        "rho=1",
+        "mu=1",
+        "empty O",
+        "zero-dimensional model spaces",
+        "delta=1 and c*rho=1",
+        "arbitrary positive width"
+      ],
+      "remaining_obligations": [
+        "implement and natively validate this unchanged head and original WPR1",
+        "actual H=du amplitude table: true zero-grade first-derivative estimate plus compatible refined Hessian grades",
+        "same-operation old A budgets and original low guard",
+        "actual column/row assembly, complete normal array and forcing/image/mean/global endpoints",
+        "exact Theorem1"
+      ],
+      "canonical_file_present": false,
+      "proof_body_started": false,
+      "native_execution_count": 0,
+      "actual_type": null,
+      "actual_axioms": null,
+      "claim": 7474326814
     }
   ],
   "additional_claims": [
@@ -1163,7 +1283,8 @@
     7465193850,
     7465852355,
     7472818205,
-    7473569432
+    7473569432,
+    7474326814
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",

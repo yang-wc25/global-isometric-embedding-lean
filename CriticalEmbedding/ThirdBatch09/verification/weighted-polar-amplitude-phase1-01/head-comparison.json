@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "upstream": {
+    "bytes": 1052,
+    "lines": 23,
+    "sha256": "ab9a0a3687eeae1bc55a6c95670f4eeb64131e60462bac4f2bed48b2ae8ae055",
+    "git_blob": "50ad140b6a3a4c8e4c4e0a76d5c755a6e5ca2adc"
+  },
+  "selected": {
+    "bytes": 1028,
+    "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+    "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+  },
+  "upstream_exact_substring_before_proof": true,
+  "upstream_suffix": "one original separating space; no final LF",
+  "transformation": [
+    {
+      "from": "import CriticalEmbedding.Installation.NativeJointFrameJets\nimport CriticalEmbedding.Installation.NormalResponse\nimport Initialization.Geometry.CenteredRescaling\n",
+      "to": "import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse\n"
+    },
+    {
+      "from": "theorem exists_weighted_frameResponse_jets (J : ℕ)",
+      "to": "theorem exists_weighted_frameResponse_jets_of_amplitude\n    (J : ℕ)"
+    },
+    {
+      "from": "∃ K : ℝ, 0 < K ∧\n",
+      "to": "∃ K : ℝ, 0 < K ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 →\n"
+    },
+    {
+      "from": "WeightedJetBound (J + 1) σ O A M → WeightedJetBound (J + 1) σ O H M →",
+      "to": "WeightedJetBound (J + 1) σ O A M →\n        WeightedJetBound (J + 1) σ O H (M * ρ) →"
+    },
+    {
+      "from": "JetBudget J σ O O (NormalResponse.frameResponse A H μ) K ",
+      "to": "JetBudget J σ O O (NormalResponse.frameResponse A H μ) (K * ρ)\n"
+    }
+  ],
+  "exact_result": true,
+  "all_other_bytes_preserved": true
+}

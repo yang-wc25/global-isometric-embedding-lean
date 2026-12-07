@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "node": "T3.09.WPR1.A",
+  "phase": "PHASE1_REGISTERED_NO_BODY",
+  "body_release": false,
+  "requirements_before_body": [
+    "Publish this unchanged head and checked local DAG on actual latest main via expected_sha/force=false",
+    "Complete root and independent actual full POST and explicit original-proof-role release"
+  ],
+  "requirements_before_native": [
+    "Authorized original execution/domain recovery or explicitly coordinated validated successor with actual isolation/entry evidence",
+    "Do not recreate original lock or silently replace original PI1 input/index contract",
+    "Review the exact eventual named source and actual WPR1/provider view",
+    "Full pretty-printer and strict policies before query commands"
+  ],
+  "planned_queries": [
+    "#check @CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+    "#check @CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+    "#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul",
+    "#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul"
+  ],
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "planned_public_names": 1,
+  "canonical_files_added": 0,
+  "accepted_public_constants_added": 0,
+  "proof_body_started": false,
+  "native_execution_count": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "original_execution": {
+    "Lean89980": "UNKNOWN",
+    "wrapper30241": "UNKNOWN",
+    "old_lock_release": "UNOBSERVED"
+  },
+  "Theorem1": "OPEN"
+}

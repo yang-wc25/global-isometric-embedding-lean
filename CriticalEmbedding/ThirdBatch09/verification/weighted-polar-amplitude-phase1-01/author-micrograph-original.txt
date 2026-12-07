@@ -1,0 +1,15 @@
+WPR1 amplitude interface, source-level design
+
+Candidate head: 1028 bytes, SHA-256 ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b. Proposed public name: CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude. One import and one proposed theorem. No body or native result.
+
+1. Fix n,N,J in Nat, a>0 and M>=0. Apply exists_weighted_frameResponse_jets at (J,a,M) to obtain K0>0. Set c=1+12*M/a and K=c*K0. Then 1<=c and M<=(a/12)*c since (a/12)*c=a/12+M. Make both selections before rho, sigma, mu, O, A or H. Even if rho was chosen before J in a later application, the statement accepts every 0<rho<=1.
+
+2. After the actual data set delta=min(1,c*rho). Thus 0<rho<=delta<=1 and delta<=c*rho. Put Hhat=delta^(-1) times H and mu'=mu*delta. Then 0<mu'<=1. On the open O, smoothness to all orders is preserved by scalar multiplication. Pair the supplied H table with its finite-order regularity and apply JetBudget.const_smul. Its resulting price is M*rho/delta<=M, valid also for M=0. JetBudget.le gives the normalized table needed by WPR1.
+
+3. At each x in O, the supplied low guard bounds ||H x|| by a/12, and order zero of the H table bounds ||H x|| by M*rho. The latter is <=(a/12)*c*rho. Consequently ||H x||<=(a/12)*delta, by taking the minimum of these two bounds. Divide by delta to get ||Hhat x||<=a/12. This argument selects no point when O is empty. The original A and its lower and upper bounds are unchanged throughout.
+
+4. Apply WPR1 once, at the same sigma and O, to (A,Hhat,mu'). It gives price K0. By the actual frameResponse definition, mu' times Hhat x equals mu times H x at every x, including outside O. Both use the identical transportRemainder. The exact identity of whole maps is frameResponse A H mu = delta times frameResponse A Hhat mu', since delta*(mu*delta)^(-1)=mu^(-1). No linearity of transportRemainder in H is used.
+
+5. Apply JetBudget.const_smul on O to this same response. Its price is delta*K0<=(c*K0)*rho. JetBudget.le and the whole-map identity give the stated output. The width sigma is arbitrary positive; no change of spatial variables is required. J=0, rho=1, M=0 and the transition c*rho=1 are included.
+
+6. Source anchors: WPR1 candidate WeightedPolarResponse (Git fd58ade1a91613665d30da47b8eb56a299587337), whole-width constant-budget theorem; Installation/NormalResponse.lean:24,29 (Git 1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c), exact definition and existing first derivative estimate; Installation/NativeAccelerationJets.lean:27,30,86 (Git ee71b7160c7c263dea1551c6d3897382b15b3701), budget, monotonicity and constant scalar multiplication; Installation/NativePolarDifferenceJets.lean (Git 81987403b969a1403fb6dc2cfb5e491810d83a78), unit-width undivided response at sufficiently small parameter. A future same-field caller must supply both the low guard and the entire H table with price M*rho. HG1.R gives the Hessian grades for H=du; grade zero of du needs a true low-order amplitude estimate. Bilinear evaluation against a column with price V then costs (2^J)*K*rho*V. Any forcing/image or old row term remains a separate input.

@@ -1,0 +1,23 @@
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.NativeAccelerationJets
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+local notation "Frame" => X →L[ℝ] Y
+
+theorem exists_weighted_frameResponse_jets_of_small_amplitude
+    (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :
+    ∃ K : ℝ, 0 < K ∧ ∀ ρ : ℝ, 0 < ρ → ρ ≤ (1 + 12 * M / a)⁻¹ →
+      ∀ (σ : {r : ℝ // 0 < r}) (μ : ℝ), 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (A H : X → Frame),
+        ContDiffOn ℝ ∞ A O → ContDiffOn ℝ ∞ H O →
+        (∀ x ∈ O, ∀ v : X, a * ‖v‖ ≤ ‖A x v‖) →
+        WeightedJetBound (J + 1) σ O A M →
+        WeightedJetBound (J + 1) σ O H (M * ρ) →
+        JetBudget J σ O O (NormalResponse.frameResponse A H μ) (K * ρ)

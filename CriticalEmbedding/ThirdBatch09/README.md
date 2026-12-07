@@ -134,3 +134,9 @@ The 2592B no-body head, seven-leaf DAG refinement and original source reviews ar
 The original T3.09.HG1.R claim now has a complete reviewed candidate in `verification/refined-smoothed-hessian-candidate-01/`. The 7834B source preserves its 2592B published head. It retains the actual refined Hessian price K B by using old HG1 only at zero grade and the existing chart-smoothing high gain at positive grades. The proof covers J=0, B=0, empty observation sets and centers outside them, without extra regularity of F or D.
 
 This adds one named declaration in archived source text, zero canonical modules and zero accepted public constants. The 608B public-import probe prepares three complete types and three axiom reports. No native execution or actual query result is claimed; dependencies, strict/import/default builds and the exact Theorem 1 remain open. The four original phase-one PRE/POST records and the actual 06:21:59 UTC proof release are preserved without rewriting their earlier statuses.
+
+## WPR1.A: phase-one amplitude response interface
+
+Claim 7474326814 adds one complementary child of the existing WPR1. The selected 1028B no-body head is frozen in `verification/weighted-polar-amplitude-phase1-01/`. At fixed dimensions,J,a,M it selects K before every 0<rho<=1 and all operation data, retaining the original a/12 slope guard and obtaining the actual same divided response at price K*rho from an H table at M*rho. The old width is arbitrary positive.
+
+The proof plan reuses WPR1 with delta=min(1,(1+12*M/a)*rho), so the original selected rho is not restricted by a later grade. The original three roles completed source/quantifier review and exact claim checks; the local DAG adds seven small leaves. This phase has no new proof body, canonical module, accepted constant or native result. Both actual full POSTs are required before implementation release. The prior 25 nodes remain unchanged and exact Theorem1 remains OPEN.
