@@ -569,3 +569,49 @@ physical scales, the existing normalized compact-profile theorem still
 needs the same joint material family, its controlled inverse and a true
 local field identity. Individually chosen menus or pointwise bounds do not
 supply these derivative or uniformity obligations.
+
+## MTJ1 continued: finite tests purchase the geometry (frozen interface)
+
+The next interface remains in the same MTJ1 node and sole delegated file.
+It purchases the two geometric fields above from a finite list of original
+material coefficient data, before any target tensor or positive base
+amplitude is inserted. The source's angular laws, native volume and label
+map are unchanged.
+
+~~~lean
+theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    {κ : Type*} [Fintype κ] (b : Module.Basis κ ℝ (StrongDual ℝ S))
+    (offsetData : ∀ a : I, G.Coefficients a
+      (fun z ↦ (A z).selected 0 1 (0 : StrongDual ℝ S)))
+    (basisData : ∀ j : κ, ∀ a : I, G.Coefficients a
+      (fun z ↦ (A z).selected 1 0 (b j)))
+    (N : ℕ) :
+    ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+      ∀ v : Pos, (v : ℝ) ≤ 1 →
+        ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
+        ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ
+~~~
+
+The same SpatialZeroTarget parameters and instances apply. The basis is
+any finite real basis, including the empty basis in dimension zero. There
+is no additional inner product or nonzero-dimension assumption.
+
+For each fixed test and real source label, the integral of nativeReading
+at kernel/Taylor degree zero is that intensity times the same original
+full angular column. The existing native reading rows give its actual
+volume-integral jets; their all-order version gives smoothness. The same
+G.labels then reindexes the finite sum to the original leading field.
+The offset test is selected 0 1 0. Each basis test is selected 1 0 (b j):
+this 1 removes the broad positive term, but the actual material integral
+still uses kernel degree zero. It is not a claim about recursive stage
+one, nor a request for a global tensor whose stress read is b j.
+
+Subtracting each constant b j once yields the true response on that basis
+vector. Fixed coordinate continuous linear maps and smulRightL then
+reconstruct the full original response, with its actual operator norm.
+The source data and resulting constants precede all future T,C and
+v≤1. They may depend on G itself. A later need for uniformity across
+physical scales still requires the real common G-family and its
+quantitative data; this theorem does not interchange those choices.

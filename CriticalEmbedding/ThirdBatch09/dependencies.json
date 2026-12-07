@@ -2964,6 +2964,22 @@
         ],
         "quantifier_limits": "Offset/response are independent of T and C. Their actual ForcingJet budgets remain supplied on the same open domain and possibly smaller Z. A pointwise menu, signs, or a per-family fee is not a uniform cross-scale derivative budget.",
         "remaining": "Use existing compact normalized profile fees only after the real joint family/window identity and inverse control have been proved; no choice of a new late-stage primitive constant."
+      },
+      "finite_test_geometry_extension": {
+        "status": "phase-one public interface frozen before implementation; same MTJ1 module and original native measure",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+        "inputs": "Same G : SpatialGaussianFamily A I and pol; any finite basis b of StrongDual Real S. For every actual label a, G.Coefficients a of t0(z)=(A z).selected 0 1 0. For every b j and label a, G.Coefficients a of tj(z)=(A z).selected 1 0 (b j). These are original raw coefficient data, independent of T and C.",
+        "conclusion": "For every N, there exist nonnegative C0 and CU before any positive v<=1, with ForcingJet N v D.domain D.domain prices C0/CU for the original zeroMeanOffset/zeroMeanResponse. Hence both prices precede arbitrary future T and C.",
+        "dependency_chain": [
+          "Actual zero-kernel nativeReading integral at label a equals the original tested intensity times the same physical angular column.",
+          "exists_nativeReading_rows at degree 0/0 and materialIntegral_smooth give real native-volume integral regularity and prices.",
+          "Reindex by the same G.labels, sum actual labels, and identify original leading on D.domain.",
+          "Apply this to offset and the finitely many fixed basis tests; subtract the actual constant basis vector once for each response column.",
+          "Reassemble the full continuous linear response using fixed basis coordinate maps and ContinuousLinearMap.smulRightL; use existing ForcingJet operations."
+        ],
+        "limits": "The selected parameter 1 in basis tests only removes the broad offset; the material operator always uses Taylor degree zero. No arbitrary global tensor with constant readout is assumed, and no input is claimed to be history stage one. G, original angular laws and native volume remain unchanged. Constants may depend on G and the finite original coefficient data; uniformity across later physical G-families remains a separate genuine obligation.",
+        "no_new_node": true,
+        "no_new_path": true
       }
     }
   ],
