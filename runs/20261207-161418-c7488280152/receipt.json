@@ -1,0 +1,77 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:15:00Z",
+  "commit_sha": "aa0234bbed6e7819e22aa486448869eb6e63421b",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 39,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Incidence.SharpBaselineWitness",
+    "CriticalEmbedding.Coefficients.ComplexRectangularRank",
+    "CriticalEmbedding.Coefficients.AngularPolynomialApproximation",
+    "CriticalEmbedding.Coefficients.IncidenceNormalQuotient"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Incidence.SharpBaseline.retained_baseline_exit",
+    "CriticalEmbedding.Coefficients.electAffine_allComplexPlanes_boundedSparse",
+    "CriticalEmbedding.Coefficients.AngularPolynomial.compact_family_uniform_approximation",
+    "CriticalEmbedding.Coefficients.AngularPolynomial.sampled_joint_smoothAt",
+    "CriticalEmbedding.Coefficients.IncidenceNormal.normalEquiv",
+    "CriticalEmbedding.Coefficients.IncidenceNormal.original_normal_codimension"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Incidence/SharpBaselineWitness.lean": {
+      "bytes": 22602,
+      "git_blob_sha": "c64d335d7999661145ce24a74da21a75902dc907"
+    },
+    "CriticalEmbedding/Coefficients/ComplexRectangularRank.lean": {
+      "bytes": 31037,
+      "git_blob_sha": "471c02978c84cbcc0f4c2120012b41aea1018ce3"
+    },
+    "CriticalEmbedding/Coefficients/AngularPolynomialApproximation.lean": {
+      "bytes": 19672,
+      "git_blob_sha": "132d078da8e3c2da2a256123c85ca26a3aa03d15"
+    },
+    "CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean": {
+      "bytes": 11096,
+      "git_blob_sha": "1baeca93a78c99498a1d8b40a0bd7edb17a5efab"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Incidence.SharpBaselineWitness CriticalEmbedding.Coefficients.ComplexRectangularRank CriticalEmbedding.Coefficients.AngularPolynomialApproximation CriticalEmbedding.Coefficients.IncidenceNormalQuotient",
+      "exit_code": 1,
+      "duration_sec": 10.09,
+      "output_bytes": 157436
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 46.89
+}
