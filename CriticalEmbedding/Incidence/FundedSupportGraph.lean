@@ -163,7 +163,7 @@ theorem quint_fiber_bound (c d : TripleIndex k → ℝ) (hc : ∀ j, c j ≠ 0) 
     refine Prod.ext (Prod.ext ((primaryEquiv k).symm.injective (Prod.ext (hj.trans hl.symm) ?_)) ?_) ?_
     · exact congrArg (fun p : (Fin 3 × Fin m) × Fin 2 => p.1.1) h
     · exact congrArg (fun p : (Fin 3 × Fin m) × Fin 2 => p.1.2) h
-    · exact congrArg Prod.snd h
+    · exact congrArg (fun p : (Fin 3 × Fin m) × Fin 2 => p.2) h
   have hh := filtered_le_by_embedding S read hf
   simp only [Fintype.card_prod,Fintype.card_fin] at hh
   change S.card ≤ _
@@ -182,7 +182,7 @@ theorem left_fiber_bound (c d : TripleIndex k → ℝ) (hc : ∀ j, c j ≠ 0) (
     refine Prod.ext (Subtype.ext (Prod.ext ((primaryEquiv k).symm.injective (Prod.ext (hj.trans hl.symm) ?_)) ?_)) ?_
     · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.1.1) h
     · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.1.2) h
-    · exact congrArg Prod.snd h
+    · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.2) h
   have hh := filtered_le_by_embedding S read hf
   simp only [Fintype.card_prod,Fintype.card_fin] at hh
   change S.card ≤ _
@@ -201,7 +201,7 @@ theorem right_fiber_bound (c d : TripleIndex k → ℝ) (hc : ∀ j, c j ≠ 0) 
     refine Prod.ext (Subtype.ext (Prod.ext ?_ ((primaryEquiv k).symm.injective (Prod.ext (hj.trans hl.symm) ?_)))) ?_
     · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.1.2) h
     · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.1.1) h
-    · exact congrArg Prod.snd h
+    · exact congrArg (fun p : (Fin 3 × Primary k) × Fin 2 => p.2) h
   have hh := filtered_le_by_embedding S read hf
   simp only [Fintype.card_prod,Fintype.card_fin] at hh
   change S.card ≤ _
@@ -283,19 +283,23 @@ theorem baseline_supported (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled
   rcases i with o | ⟨a,x⟩ <;> rcases j with p | ⟨b,y⟩
   · apply held_zero_off_star c (oldBlock D) (hsym.submatrix Sum.inl) h.old
     intro hp
-    exact hj (Finset.mem_image.mpr ⟨p,hp,rfl⟩)
+    apply hj
+    simp only [fullStar,Finset.mem_image]
+    exact ⟨p,hp,rfl⟩
   · exact h.diagonal _ _ (by simp [tag])
   · exact h.diagonal _ _ (by simp [tag])
   · by_cases hab : a = b
     · subst b
-      change bankBlock a D x y = 0
+      let entry (H : Matrix (Vertices (Fin (m+12)) Q T) (Vertices (Fin (m+12)) Q T) ℝ) := H x y
       by_cases ha : enabled a
-      · rw [bank_principal layout enabled (old c) (fallback c) name t a ha]
+      · have row := congrArg entry (bank_principal layout enabled (old c) (fallback c) name t a ha)
+        apply row.trans
         apply register_supported
         intro hy
-        exact hj (Finset.mem_image.mpr ⟨y,hy,rfl⟩)
-      · rw [h.disabled a ha]
-        rfl
+        apply hj
+        simp only [fullStar,Finset.mem_image]
+        exact ⟨y,hy,rfl⟩
+      · exact congrArg entry (h.disabled a ha)
     · exact h.diagonal _ _ (by simpa [tag] using hab)
 
 /-- The full M1 formal matrix on the physical row names. The graph is
@@ -404,17 +408,17 @@ theorem actual_table_symm {N : Type*} [Fintype N] [Fintype O]
     (tableFormal layout enabled old fallback name receiver D z δ C V u v t).IsSymm := by
   let F := fun i => tableFirst layout enabled old fallback (name i)
   let w := fun a => C.mulVec (actualMasterOutput receiver z V δ t a)
-  have hs := square_sum_symm F (fun i => D i*t i)
+  let B := combination (fun i => Funded.covectorSquare (F i)) (fun i => D i*t i)
+  let H (a : Fin 2) := combination (tableHessian (O := O) (Q := Q) (T := T) u v a) (w a)
+  have hs : B.IsSymm := square_sum_symm F (fun i => D i*t i)
+  change (B + ∑ a, H a).IsSymm
   ext i j
-  change (combination (fun i => Funded.covectorSquare (F i)) (fun i => D i*t i) +
-    ∑ a, combination (tableHessian u v a) (w a)) j i = _
-  change _ = (combination (fun i => Funded.covectorSquare (F i)) (fun i => D i*t i) +
-    ∑ a, combination (tableHessian u v a) (w a)) i j
-  simp only [Matrix.add_apply,Matrix.sum_apply,hs.apply i j]
+  change (B j i + (∑ a, H a) j i) = (B i j + (∑ a, H a) i j)
+  simp only [Matrix.sum_apply,hs.apply i j]
   congr 1
   apply Finset.sum_congr rfl
   intro a _
-  simp only [combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+  simp only [H,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   apply Finset.sum_congr rfl
   intro g _
   rw [(tableHessian_symm (O := O) (Q := Q) (T := T) u v a g).apply i j]
@@ -460,7 +464,7 @@ theorem retained_gram_graph [Fintype I] {v : ℕ} (hn : 0 < n) (e : Fin v ≃ Ph
   · intro i
     change ((S (e i)).map e.symm.toEmbedding).card ≤ Δ+1
     rw [Finset.card_map]
-    exact (named_fullStar_card (fun j => (oldLineDegree hn j).le) (oldPointDegree_le hn) l r hl hr (e i)).trans (by omega)
+    exact (named_fullStar_card (fun j => (oldLineDegree hn j).le) (oldPointDegree_le hn) l r hl hr (e i)).trans (Nat.le_succ _)
   · intro enabled c hc name receiver D z δ C V u w t M
     refine ⟨(actual_table_symm layout enabled (old c) (fallback c) name receiver D z δ C V u w t).submatrix e,?_⟩
     intro i j hj

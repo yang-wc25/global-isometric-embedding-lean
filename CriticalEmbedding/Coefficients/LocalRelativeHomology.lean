@@ -189,8 +189,10 @@ def nonlinearMapOfDisk (r : ℝ) (f : E → F) (A : E ≃L[ℝ] F)
     (cont : ContinuousOn f (Metric.closedBall 0 r))
     (bound : ∀ v∈Metric.closedBall (0:E) r, ‖f v-A v‖≤(inverseMargin A/2)*‖v‖) :
     diskPair E r ⟶ normalPair F :=
-  fromDisk r ⟨fun v => f (v:E),cont.continuous_restrict⟩ (fun v => by
-    simpa only [rescale_one] using rescale_nonzero f A bound 1 v)
+  fromDisk r ⟨fun v => f (v:E),cont.domRestrict⟩ (fun v => by
+    have hn := rescale_nonzero f A bound 1 v
+    change rescale f A (1:ℝ) (v.val:E) ≠ 0 at hn
+    rwa [rescale_one] at hn)
 
 /-- The linearization is an actual homotopy in the category of
 topological pairs, with the same value in both components. -/

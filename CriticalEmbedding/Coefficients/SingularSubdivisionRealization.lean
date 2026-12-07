@@ -32,7 +32,7 @@ theorem evaluate_weight (v : Tuple (Domain d) (k+1)) (x : Domain k) (i : Vertex 
     simp [iConvexComb,StdSimplex.weights_sConvexComb,StdSimplex.weights_map,
       Finsupp.sum_mapDomain_index,add_smul]
   change (iConvexComb x v).weights i=_
-  rw [hw,Finsupp.sum_fintype _ _ (by simp)]
+  rw [hw,x.weights.sum_fintype (fun j r => r • (v j).weights) (fun j => zero_smul ℝ (v j).weights)]
   simp only [Finsupp.coe_finsetSum,Finset.sum_apply,Finsupp.smul_apply,smul_eq_mul]
 
 def affineMap (v : Tuple (Domain d) (k+1)) : C(Domain k,Domain d) where

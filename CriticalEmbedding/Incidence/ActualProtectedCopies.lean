@@ -94,7 +94,7 @@ theorem actual_one_paid_group (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enab
     let D := combination B t
     combination (actualRows P B) t = 0 → D.rank ≤ 2 →
     Module.finrank ℝ (Funded.supportedFirstKernel P (columnSet D)) ≤ 1 →
-    (∀ a, enabled a → LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some a} => P.col j.val)) →
+    (∀ a, enabled a → LinearIndependent ℝ (fun j : ↥(columnSet D ∩ {i | tag i = some a} : Set _) => P.col j.val)) →
     ∀ a, enabled a → OnePaidGroup (fun i => t (name.symm (.inr (a,i)))) := by
   intro B D hrel hr hk hbank
   have hfaith := fullTable_faithful layout enabled c hc name
@@ -205,7 +205,7 @@ theorem protected_core_unions (name : Fin q ≃ DuplicateName N Q T) (rows : M �
   obtain ⟨w,hw,hwi⟩ := hel s₀ x hx₀
   obtain ⟨v,hv,hvi⟩ := hel s₁ x hx₁
   have hn : w ≠ 0 := fun eq => hwi (congrFun eq _)
-  obtain ⟨λ',he⟩ := baselineRelations_proportional (hcor x) hn hw hv
+  obtain ⟨scale,he⟩ := baselineRelations_proportional (hcor x) hn hw hv
   have hw' : w (target s₁) ≠ 0 := by
     intro hz
     exact hvi (by rw [he]; simp [hz])
@@ -262,7 +262,7 @@ theorem actual_protected_cores (layout : M → Fin 2 → Layout (Fin (m+12)) (Q 
     (∀ x w, Flag (inverseShifts (O := OldIsolates I (Q × Fin 2) (T × Fin 2)) (c x)) w →
       ((P x).submatrix id Sum.inl).mulVec w ≠ 0) →
     (∀ x t, combination (rows x) t = 0 → t ≠ 0 → ∀ a, enabled x a →
-      LinearIndependent ℝ (fun j : cols x t ∩ {i | tag i = some a} => (P x).col j.val)) →
+      LinearIndependent ℝ (fun j : ↥(cols x t ∩ {i | tag i = some a} : Set _) => (P x).col j.val)) →
     ProtectedCopies (typeSites K target receiver) Prod.fst (weakSites K target name) := by
   intro B rows cols hen hel hr hu hf hb
   apply protected_core_unions name rows enabled K target receiver hen hel
@@ -379,14 +379,17 @@ theorem donorStrength_smooth (χ : S → M → ℝ) (hχ : ∀ s, ContMDiff J �
   have hp (z : Finset S) : ContMDiff J 𝓘(ℝ,ℝ) ∞ (fun x => ∏ s ∈ z, (1 - χ s x)) := by
     induction z using Finset.induction_on with
     | empty => simpa using (contMDiff_const : ContMDiff J 𝓘(ℝ,ℝ) ∞ (fun _ : M => (1 : ℝ)))
-    | @insert s z hs ih => simpa only [Finset.prod_insert hs] using (contMDiff_const.sub (hχ s)).mul ih
+    | @insert s z hs ih => simpa only [Finset.prod_insert hs,Pi.mul_def] using (contMDiff_const.sub (hχ s)).mul ih
   exact contMDiff_const.add (contMDiff_const.mul (hp _))
 
 theorem donorStrength_on_mark (χ : S → M → ℝ) (target : S → Fin q) (C : ℝ) (s : S) (x : M)
     (hs : χ s x = 1) : donorStrength χ target C (target s) x = 1 := by
   unfold donorStrength
-  rw [Finset.prod_eq_zero (Finset.mem_filter.mpr ⟨Finset.mem_univ s,rfl⟩) (by rw [hs,sub_self])]
-  ring
+  let donors := Finset.univ.filter (fun t : S => target t = target s)
+  have hs' : s∈donors := Finset.mem_filter.mpr ⟨Finset.mem_univ s,rfl⟩
+  have hz : (∏ t ∈ donors, (1-χ t x))=0 := Finset.prod_eq_zero hs' (by rw [hs,sub_self])
+  change 1+(C-1)*(∏ t ∈ donors, (1-χ t x))=1
+  rw [hz,mul_zero,add_zero]
 
 theorem donorStrength_on_good (χ : S → M → ℝ) (target : S → Fin q) (name : Fin q ≃ DuplicateName N Q T)
     (C : ℝ) (g : DuplicateGroup Q T) (b : Fin 2) (i : Fin q) (hi : copyOf (name i) = some (g,b))

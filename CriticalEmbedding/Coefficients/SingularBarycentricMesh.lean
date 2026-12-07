@@ -42,8 +42,9 @@ def blend (v : Vertices d) (x : Domain d) : Domain d := iConvexComb x v
 
 theorem blend_weight (v : Vertices d) (x : Domain d) (i : Vertex d) :
     (blend v x).weights i=∑ j,x.weights j*(v j).weights i := by
-  simp only [blend,StdSimplex.weights_iConvexComb,
-    Finsupp.sum_fintype _ _ (by simp),Finsupp.coe_finsetSum,Finset.sum_apply,Finsupp.smul_apply,smul_eq_mul]
+  rw [blend,StdSimplex.weights_iConvexComb,
+    x.weights.sum_fintype (fun j r => r • (v j).weights) (fun j => zero_smul ℝ (v j).weights)]
+  simp only [Finsupp.coe_finsetSum,Finset.sum_apply,Finsupp.smul_apply,smul_eq_mul]
 
 theorem blend_continuous (v : Vertices d) : Continuous (blend v) := by
   apply coordinates_embedding.isInducing.continuous_iff.mpr
@@ -75,14 +76,14 @@ theorem blend_comp (v w : Vertices d) (x : Domain d) :
 
 /-- The vertices of a barycentric cell are the barycenters of the
 nonempty initial sets of one permutation. -/
-def prefix (p : Equiv.Perm (Vertex d)) (j : Vertex d) : Finset (Vertex d) :=
+def «prefix» (p : Equiv.Perm (Vertex d)) (j : Vertex d) : Finset (Vertex d) :=
   (Finset.Iic j).map p.toEmbedding
 
-theorem first_mem_prefix (p : Equiv.Perm (Vertex d)) (j : Vertex d) : p 0∈prefix p j :=
+theorem first_mem_prefix (p : Equiv.Perm (Vertex d)) (j : Vertex d) : p 0∈«prefix» p j :=
   Finset.mem_map.mpr ⟨0,Finset.mem_Iic.mpr (Fin.zero_le _),rfl⟩
 
 def faceCenters (p : Equiv.Perm (Vertex d)) : Vertices d :=
-  fun j => StdSimplex.subBarycenter (prefix p j) ⟨p 0,first_mem_prefix p j⟩
+  fun j => StdSimplex.subBarycenter («prefix» p j) ⟨p 0,first_mem_prefix p j⟩
 
 def child (v : Vertices d) (p : Equiv.Perm (Vertex d)) : Vertices d :=
   fun j => blend v (faceCenters p j)
@@ -113,7 +114,7 @@ theorem fraction_pos (d : ℕ) : 0<fraction d := by unfold fraction; positivity
 
 theorem fraction_le_one (d : ℕ) : fraction d≤1 := by
   rw [fraction,inv_le_one₀ (by positivity : 0<(d:ℝ)+1)]
-  positivity
+  exact le_add_of_nonneg_left (Nat.cast_nonneg d)
 
 theorem shrink_nonneg (d : ℕ) : 0≤shrink d := sub_nonneg.mpr (fraction_le_one d)
 theorem shrink_lt_one (d : ℕ) : shrink d<1 := sub_lt_self _ (fraction_pos d)
@@ -126,8 +127,8 @@ theorem center_weight (S : Finset (Vertex d)) (hS : S.Nonempty) {i : Vertex d} (
 theorem center_common (p : Equiv.Perm (Vertex d)) (j : Vertex d) :
     fraction d≤(faceCenters p j).weights (p 0) := by
   rw [faceCenters,center_weight _ _ (first_mem_prefix p j)]
-  have hpos : 0<(prefix p j).card := Finset.card_pos.mpr ⟨_,first_mem_prefix p j⟩
-  have hcard : (prefix p j).card≤d+1 := by simpa only [Fintype.card_fin] using (prefix p j).card_le_univ
+  have hpos : 0<(«prefix» p j).card := Finset.card_pos.mpr ⟨_,first_mem_prefix p j⟩
+  have hcard : («prefix» p j).card≤d+1 := by simpa only [Fintype.card_fin] using («prefix» p j).card_le_univ
   apply inv_anti₀ (by exact_mod_cast hpos)
   exact_mod_cast hcard
 
@@ -188,9 +189,10 @@ theorem iterated_box (v : Vertices d) (lo : Vertex d → ℝ) (width : ℝ) (h :
     refine ⟨b,?_⟩
     simpa only [cell,List.length_cons,pow_succ,mul_assoc] using hb
 
-theorem standard_box : Box (standard (d := d)) (fun _ => 0) 1 :=
-  fun j i => ⟨StdSimplex.weights_nonneg i,by simpa only [zero_add] using
-    StdSimplex.weights_apply_le_one (standard j) i⟩
+theorem standard_box : Box (standard (d := d)) (fun _ => 0) 1 := by
+  intro j i
+  exact ⟨StdSimplex.weights_nonneg i,by
+    simpa only [zero_add] using (StdSimplex.weights_apply_le_one (standard j) i)⟩
 
 theorem cell_diameter (ps : Word d) (x y : Domain d) :
     dist (coordinates (blend (cell standard ps) x)) (coordinates (blend (cell standard ps) y))≤shrink d^ps.length := by

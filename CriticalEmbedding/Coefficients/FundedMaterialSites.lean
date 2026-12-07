@@ -37,9 +37,13 @@ theorem actualRows_kernel_iff_intrinsic (b : Module.Basis (Fin n) ℝ T) (α : J
   let D := ∑ i, w i • (linearMaterialFirst (r i) α).smulRight (linearMaterialFirst (r i) α)
   let S := combination (actualRows (basisFirstMatrix b α) (fun i => Funded.covectorSquare (r i))) w
   have he (a t : Fin n) : S a t = D (b a) (b t) := by
-    simp only [S,D,combination,actualRows,LargeSupport.FundedMaterial.evaluate_square,
-      Funded.covectorSquare,Matrix.sum_apply,Matrix.smul_apply,LinearMap.sum_apply,LinearMap.smul_apply,
-      LinearMap.smulRight_apply,smul_eq_mul,Matrix.of_apply,basisFirstMatrix_mulVec,mul_assoc] <;> rfl
+    have row (i : Fin q) : evaluate (basisFirstMatrix b α) (Funded.covectorSquare (r i)) a t =
+        linearMaterialFirst (r i) α (b a) * linearMaterialFirst (r i) α (b t) := by
+      rw [LargeSupport.FundedMaterial.evaluate_square]
+      change (basisFirstMatrix b α).mulVec (r i) a * (basisFirstMatrix b α).mulVec (r i) t = _
+      rw [basisFirstMatrix_mulVec,basisFirstMatrix_mulVec]
+    simp only [S,D,combination,actualRows,Matrix.sum_apply,Matrix.smul_apply,LinearMap.sum_apply,
+      LinearMap.smul_apply,LinearMap.smulRight_apply,smul_eq_mul,row]
   constructor
   · intro h
     change S = 0 at h
@@ -85,7 +89,8 @@ theorem linearMaterialPotential_first (a : J → ℝ) (G : J → M → ℝ)
   have hL (u : J → ℝ) : L u = ∑ j, a j * u j := by simp [L,ContinuousLinearMap.sum_apply,smul_eq_mul]
   have hfun : linearMaterialPotential a G ∘ c.symm = (fun z => L (fun j => g j z)) :=
     funext fun z => (hL _).symm
-  have hpair := (L.hasFDerivAt.comp y hD).fderiv
+  have hpair : fderiv ℝ (fun z => L (fun j => g j z)) y = L.comp D :=
+    (L.hasFDerivAt.comp y hD).fderiv
   have htop := mvfderiv_eq_chart_first hx ((linearMaterialPotential_smooth a G hG).mdifferentiableAt (by simp))
   have hfirst (j : J) := mvfderiv_eq_chart_first hx ((hG j).mdifferentiableAt (by simp))
   ext u
@@ -133,9 +138,9 @@ theorem intrinsic_funded_short_witness (hn : 0 < n) (x : M)
       Module.finrank ℝ (Funded.supportedFirstKernel P (S u ∪ S t)) ≤ 1) →
     (∀ j, Issued r j → flagReading r j (P.submatrix id Sum.inl) ≠ 0) →
     (∀ u, combination actual u = 0 → u ≠ 0 → ∀ a, enabled a →
-      LinearIndependent ℝ (fun i : S u ∩ {i | tag i = some a} => P.col i.val)) →
+      LinearIndependent ℝ (fun i : {i // i ∈ S u ∧ tag i = some a} => P.col i.val)) →
     Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker ≤ 1 ∧
-    (∀ u, u ≠ 0 → (∑ i, u i • intrinsicScalarSquare (I := I) (F i) x) = 0 →
+    (∀ u : Fin q → ℝ, u ≠ 0 → (∑ i, u i • intrinsicScalarSquare (I := I) (F i) x) = 0 →
       ShortWitness (siteColorBound (2^retainedPlaneExponent n+1)) (fun a j => P a (e j))) := by
   intro F P r B act S hr hu hf hb
   let α j := intrinsicScalarFirst (I := I) (G j) x

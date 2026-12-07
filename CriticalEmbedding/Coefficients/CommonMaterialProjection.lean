@@ -43,7 +43,9 @@ theorem existsRectangularMinorOfLE (A : Matrix M N K) (hk : k ≤ A.rank) :
     change Module.finrank K (LinearMap.range B.mulVecLin) = k
     rw [LinearMap.finrank_range_of_inj (Matrix.mulVec_injective_iff.mpr hliB),Module.finrank_fin_fun]
   obtain ⟨i,l,hminor⟩ : ∃ (i : Fin k ↪ M) (l : Fin k ↪ Fin k), (B.submatrix i l).det ≠ 0 := by
-    simpa only [hB] using existsInvertibleRectangularPivot B
+    let good (t : ℕ) := ∃ (i : Fin t ↪ M) (l : Fin t ↪ Fin k), (B.submatrix i l).det ≠ 0
+    have atRank : good B.rank := existsInvertibleRectangularPivot B
+    exact (congrArg good hB).mp atRank
   let P := A.submatrix i j
   have hP : P.rank = k := by
     refine le_antisymm P.rank_le_width ?_
@@ -370,21 +372,22 @@ theorem projectedJointRegisterValues_natural
     (j : RegisteredNames O A B J) :
     projectedJointRegisterValues H old left right oL oR w j =
       H.mulVec (projectedJointRegisterValues 1 old left right oL oR w j) := by
+  let Iₙ : Matrix (Fin n) (Fin n) ℂ := 1
+  have unit {S : Type*} (F : Matrix (Fin n) S ℂ) : Iₙ * F=F := Matrix.one_mul F
   rcases j with o | (a | (b | j))
-  · change (H*left).mulVec (oL o) + (H*right).mulVec (oR o) +
-        gridRowRead (H*old) (fun u => .inl (o,u)) w =
-      H.mulVec ((1*left).mulVec (oL o) + (1*right).mulVec (oR o) +
-        gridRowRead (1*old) (fun u => .inl (o,u)) w)
-    simp only [gridRowRead_apply,Matrix.one_mul,Matrix.mulVec_add,Matrix.mulVec_mulVec]
-  · change 0 + gridRowRead (H*left) (fun l => .inr (.inl (a,l))) w =
-      H.mulVec (0 + gridRowRead (1*left) (fun l => .inr (.inl (a,l))) w)
-    simp only [zero_add,gridRowRead_apply,Matrix.one_mul,Matrix.mulVec_mulVec]
-  · change 0 + gridRowRead (H*right) (fun r => .inr (.inr (.inl (b,r)))) w =
-      H.mulVec (0 + gridRowRead (1*right) (fun r => .inr (.inr (.inl (b,r)))) w)
-    simp only [zero_add,gridRowRead_apply,Matrix.one_mul,Matrix.mulVec_mulVec]
-  · change 0 + gridRowRead H (fun t => .inr (.inr (.inr (j,t)))) w =
-      H.mulVec (0 + gridRowRead 1 (fun t => .inr (.inr (.inr (j,t)))) w)
-    simp only [zero_add,gridRowRead_apply,Matrix.one_mulVec]
+  · let cell (u : U) : ProjectedJointCells O U A L B R J n := .inl (o,u)
+    change (H*left).mulVec (oL o) + (H*right).mulVec (oR o) + gridRowRead (H*old) cell w =
+      H.mulVec ((Iₙ*left).mulVec (oL o) + (Iₙ*right).mulVec (oR o) + gridRowRead (Iₙ*old) cell w)
+    simp only [unit,gridRowRead_apply,Matrix.mulVec_add,Matrix.mulVec_mulVec]
+  · let cell (l : L) : ProjectedJointCells O U A L B R J n := .inr (.inl (a,l))
+    change 0 + gridRowRead (H*left) cell w = H.mulVec (0 + gridRowRead (Iₙ*left) cell w)
+    simp only [unit,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
+  · let cell (r : R) : ProjectedJointCells O U A L B R J n := .inr (.inr (.inl (b,r)))
+    change 0 + gridRowRead (H*right) cell w = H.mulVec (0 + gridRowRead (Iₙ*right) cell w)
+    simp only [unit,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
+  · let cell (t : Fin n) : ProjectedJointCells O U A L B R J n := .inr (.inr (.inr (j,t)))
+    change 0 + gridRowRead H cell w = H.mulVec (0 + gridRowRead Iₙ cell w)
+    simp only [Iₙ,zero_add,gridRowRead_apply,Matrix.one_mulVec]
 
 theorem projectedJointRegisterValues_submersive
     (H : Matrix (Fin k) (Fin n) ℂ) (old : Matrix (Fin n) U ℂ)
@@ -396,9 +399,27 @@ theorem projectedJointRegisterValues_submersive
   let c : RegisteredNames O A B J → Fin k → ℂ :=
     Sum.elim (fun o => (H*left).mulVec (oL o) + (H*right).mulVec (oR o)) (fun _ => 0)
   have h : HasFDerivAt (fun x => c + G x) G w := by
-    simpa only [zero_add] using (hasFDerivAt_const c w).add G.hasFDerivAt
+    simpa only using! G.hasFDerivAt.const_add c
   rw [show fderiv ℂ (projectedJointRegisterValues H old left right oL oR) w = G from h.fderiv]
   exact projectedJointRegisterRead_surjective H old left right ho hl hr
+
+/-- Retaining the full width cannot decrease the rank attained on a named
+minor. The unused column type is independent for each register. -/
+private theorem promoteRegisterRank {S : Type*} [Fintype S] {a t ℓ : ℕ}
+    (G : Matrix (Fin t) (Fin a) ℂ) (H : Matrix (Fin a) (Fin n) ℂ)
+    (F : Matrix (Fin n) S ℝ) (e : Fin ℓ ↪ S)
+    (h : (G*(H*(F.submatrix id e).map (algebraMap ℝ ℂ))).rank=t) :
+    ((G*H)*F.map (algebraMap ℝ ℂ)).rank=t := by
+  let φ := algebraMap ℝ ℂ
+  let P := (G*H)*F.map φ
+  have hs : P.submatrix id e=G*(H*(F.submatrix id e).map φ) := by
+    calc
+      _ = (G*H)*(F.map φ).submatrix id e :=
+        (Matrix.submatrix_mul_equiv (G*H) (F.map φ) id (Equiv.refl _) e).symm
+      _ = _ := Matrix.mul_assoc G H ((F.submatrix id e).map φ)
+  have atMinor : (P.submatrix id e).rank=t := (congrArg Matrix.rank hs).trans h
+  exact le_antisymm (by simpa only [Fintype.card_fin] using P.rank_le_card_height)
+    (atMinor.symm.le.trans (P.rank_submatrix_le id e))
 
 /-- Combining the common finite grid with the genuine joint directions:
 the three basic registers may have different full widths, and each
@@ -427,20 +448,19 @@ theorem threeRegisters_projectedRanks {a ℓ : ℕ}
       · simpa [V,h₀,h₁] using hr
   obtain ⟨Q,hQ⟩ := allMaterialPlanes_commonProjection V hV H hH ha hℓ
   let G := Matrix.of fun i j => ((Q i j).val : ℂ)
-  let T := G*H
   let φ := algebraMap ℝ ℂ
-  have promote {S : Type*} [Fintype S] (F : Matrix (Fin n) S ℝ) (e : Fin ℓ ↪ S)
-      (h : (G * (H * (F.submatrix id e).map φ)).rank = ℓ/2) : (T*F.map φ).rank = ℓ/2 := by
-    have hs : (T*F.map φ).submatrix id e = G*(H*(F.submatrix id e).map φ) := by
-      calc
-        _ = T*(F.map φ).submatrix id e := (Matrix.submatrix_mul_equiv T (F.map φ) id (Equiv.refl _) e).symm
-        _ = _ := Matrix.mul_assoc G H ((F.submatrix id e).map φ)
-    exact le_antisymm (by simpa using (T*F.map φ).rank_le_card_height)
-      (h.symm.le.trans ((congrArg Matrix.rank hs).symm.le.trans ((T*F.map φ).rank_submatrix_le id e)))
-  have h₀ := promote old oldAxis (by simpa [V,G,φ] using hQ 0)
-  have h₁ := promote left leftAxis (by simpa [V,G,φ] using hQ 1)
-  have h₂ := promote right rightAxis (by simpa [V,G,φ] using hQ 2)
-  exact ⟨Q,h₀,h₁,h₂⟩
+  have selected (j : Fin 3) : (G*(H*(V j).map φ)).rank=ℓ/2 := hQ j
+  have e₀ : V 0=old.submatrix id oldAxis := if_pos rfl
+  have e₁ : V 1=left.submatrix id leftAxis := by simp only [V,show (1:Fin 3)≠0 by decide,if_false,if_true]
+  have e₂ : V 2=right.submatrix id rightAxis := by simp only [V,show (2:Fin 3)≠0 by decide,show (2:Fin 3)≠1 by decide,if_false]
+  have p₀ := selected 0
+  have p₁ := selected 1
+  have p₂ := selected 2
+  rw [e₀] at p₀
+  rw [e₁] at p₁
+  rw [e₂] at p₂
+  exact ⟨Q,promoteRegisterRank G H old oldAxis p₀,promoteRegisterRank G H left leftAxis p₁,
+    promoteRegisterRank G H right rightAxis p₂⟩
 
 /-- The same grid and three certified register ranks give an actual
 submersion on the shared joint numerical and raw coordinates. -/

@@ -2,6 +2,7 @@ import CriticalEmbedding.Coefficients.IncidenceOrientationSystem
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Topology.Homotopy.Equiv
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # The punctured normal disk and linearization of a transverse slice
@@ -35,13 +36,19 @@ theorem norm_disk {r : ℝ} (x : Disk E r) : ‖(x:E)‖≤r :=
 theorem norm_boundary {r : ℝ} (x : Boundary E r) : ‖(x:E)‖=r :=
   by simpa only [Metric.mem_sphere,dist_zero_right] using x.property
 
-def includeBoundary (r : ℝ) (hr : 0<r) : C(Boundary E r,Punctured E r) where
-  toFun x := ⟨⟨x.val,Metric.sphere_subset_closedBall x.property⟩,by
-    intro hx
-    have zero := norm_boundary x
-    rw [hx,norm_zero] at zero
-    exact hr.ne' zero.symm⟩
-  continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+private def boundaryPoint (r : ℝ) (hr : 0 < r) (x : Boundary E r) : Punctured E r := by
+  refine ⟨⟨x.val,Metric.sphere_subset_closedBall x.property⟩,?_⟩
+  change x.val ≠ 0
+  intro hx
+  have h := norm_boundary x
+  rw [hx,norm_zero] at h
+  exact hr.ne' h.symm
+
+def includeBoundary (r : ℝ) (hr : 0 < r) : C(Boundary E r,Punctured E r) :=
+  ⟨boundaryPoint r hr,by
+    apply Continuous.subtype_mk
+    apply Continuous.subtype_mk
+    exact continuous_subtype_val⟩
 
 /-- Projection to the boundary with the original radius. -/
 def radialProject (r : ℝ) (hr : 0<r) : C(Punctured E r,Boundary E r) where
@@ -140,7 +147,7 @@ def rescale (t : ℝ) (v : E) : F := if t=0 then A v else t⁻¹ • f (t • v)
 
 def inverseMargin : ℝ := (‖A.symm.toContinuousLinearMap‖+1)⁻¹
 
-theorem inverseMargin_pos : 0<inverseMargin A := by
+theorem inverseMargin_pos : 0 < inverseMargin A := by
   unfold inverseMargin
   positivity
 
@@ -172,8 +179,8 @@ theorem rescale_error (t : ℝ) (v : E) (η : ℝ) (hη : 0≤η)
   rw [eq,norm_smul,Real.norm_eq_abs,abs_inv]
   rw [norm_smul,Real.norm_eq_abs] at small
   calc
-    _ ≤ |t|⁻¹*(η*(|t|*‖v‖)) := mul_le_mul_of_nonneg_left small (inv_nonneg.mpr (abs_nonneg _))
-    _ = _ := by field_simp
+    _ ≤ |t|⁻¹ * (η * (|t| * ‖v‖)) := mul_le_mul_of_nonneg_left small (inv_nonneg.mpr (abs_nonneg _))
+    _ = _ := by field_simp [ht] <;> ring
 
 /-- Choose one normal radius for both the coordinate chart domain and
 the uniform derivative estimate on the entire closed disk. -/
@@ -181,7 +188,7 @@ theorem exists_normal_radius (U : Set E) (openU : IsOpen U) (inU : 0∈U)
     (zero : f 0=0) (deriv : HasFDerivAt f A.toContinuousLinearMap 0) :
     ∃ r : ℝ,0<r ∧ Metric.closedBall (0:E) r⊆U ∧
       ∀ v∈Metric.closedBall (0:E) r, ‖f v-A v‖≤(inverseMargin A/2)*‖v‖ := by
-  have η : 0<inverseMargin A/2 := half_pos (inverseMargin_pos A)
+  have η : 0 < inverseMargin A/2 := half_pos (inverseMargin_pos A)
   have both := (openU.mem_nhds inU).and (remainder_small f A zero deriv _ η)
   obtain ⟨a,ha,h⟩ := Metric.mem_nhds_iff.mp both
   refine ⟨a/2,half_pos ha,?_,?_⟩
@@ -231,7 +238,9 @@ theorem rescale_continuous (r : ℝ) (hr : 0<r) (zero : f 0=0)
   intro p₀
   by_cases hz : T p₀=0
   · have tend : Tendsto (fun p => T p • V p) (𝓝 p₀) (𝓝 (0:E)) := by
-      simpa only [hz,zero_smul] using harg.continuousAt (x := p₀)
+      have h := harg.continuousAt (x := p₀)
+      change Tendsto (fun p => T p • V p) (𝓝 p₀) (𝓝 (T p₀ • V p₀)) at h
+      rwa [hz,zero_smul] at h
     have err : Tendsto (fun p => rescale f A (T p) (V p)-A (V p)) (𝓝 p₀) (𝓝 (0:F)) := by
       apply Metric.tendsto_nhds.mpr
       intro ε hε
@@ -248,7 +257,7 @@ theorem rescale_continuous (r : ℝ) (hr : 0<r) (zero : f 0=0)
         _ = ε := div_mul_cancel₀ _ denom.ne'
     have add := err.add ((A.continuous.comp hv).continuousAt (x := p₀))
     change Tendsto (fun p => rescale f A (T p) (V p)) (𝓝 p₀) (𝓝 (rescale f A (T p₀) (V p₀)))
-    simpa only [sub_add_cancel,zero_add,hz,rescale_zero] using add
+    simpa only [Function.comp_apply,sub_add_cancel,zero_add,hz,rescale_zero] using add
   · apply (ht.continuousAt.inv₀ hz |>.smul hval.continuousAt).congr_of_eventuallyEq
     have hne : ∀ᶠ p in 𝓝 p₀,T p≠0 := ht.continuousAt.eventually_ne hz
     filter_upwards [hne] with p hp
@@ -260,33 +269,39 @@ def diskHomotopy (r : ℝ) (hr : 0<r) (zero : f 0=0)
     (deriv : HasFDerivAt f A.toContinuousLinearMap 0) (cont : ContinuousOn f (Metric.closedBall 0 r)) :
     ContinuousMap.Homotopy
       (⟨fun x : Disk E r => A (x:E),A.continuous.comp continuous_subtype_val⟩ : C(Disk E r,F))
-      ⟨fun x => f (x:E),cont.continuous_restrict⟩ where
+      ⟨fun x => f (x:E),cont.domRestrict⟩ where
   toFun p := rescale f A p.1 p.2
   continuous_toFun := rescale_continuous f A r hr zero deriv cont
   map_zero_left := fun _ => rescale_zero _ _ _
   map_one_left := fun _ => rescale_one _ _ _
+
+def puncturedLinear (r : ℝ) : C(Punctured E r,Deleted F) := by
+  have nonzero (x : Punctured E r) : A (x.val:E) ≠ 0 := fun h =>
+    x.property (A.injective (h.trans (map_zero A).symm))
+  refine ⟨fun x => ⟨A (x.val:E),nonzero x⟩,?_⟩
+  exact ((A.continuous.comp continuous_subtype_val).comp continuous_subtype_val).subtype_mk _
+
+def puncturedOriginal (r : ℝ) (cont : ContinuousOn f (Metric.closedBall 0 r))
+    (bound : ∀ v∈Metric.closedBall (0:E) r, ‖f v-A v‖≤(inverseMargin A/2)*‖v‖) :
+    C(Punctured E r,Deleted F) := by
+  have nonzero (x : Punctured E r) : f (x.val:E) ≠ 0 := by
+    have hn := rescale_nonzero f A bound 1 x
+    change rescale f A (1:ℝ) (x.val:E) ≠ 0 at hn
+    rwa [rescale_one] at hn
+  refine ⟨fun x => ⟨f (x.val:E),nonzero x⟩,?_⟩
+  exact (cont.domRestrict.comp continuous_subtype_val).subtype_mk _
 
 /-- The same homotopy on the deleted disk, including when the
 isomorphism of normal coordinates reverses orientation. -/
 def puncturedHomotopy (r : ℝ) (hr : 0<r) (zero : f 0=0)
     (deriv : HasFDerivAt f A.toContinuousLinearMap 0) (cont : ContinuousOn f (Metric.closedBall 0 r))
     (bound : ∀ v∈Metric.closedBall (0:E) r, ‖f v-A v‖≤(inverseMargin A/2)*‖v‖) :
-    let inc : C(Punctured E r,Disk E r) := ⟨Subtype.val,continuous_subtype_val⟩
-    let lin : C(Punctured E r,Deleted F) := ⟨fun x => ⟨A (x.val:E),by
-      intro z
-      exact x.property (A.injective (z.trans (map_zero A).symm))⟩,
-      ((A.continuous.comp continuous_subtype_val).comp inc.continuous).subtype_mk _⟩
-    let original : C(Punctured E r,Deleted F) := ⟨fun x => ⟨f (x.val:E),by
-      simpa only [rescale_one] using rescale_nonzero f A bound 1 x⟩,
-      (cont.continuous_restrict.comp inc.continuous).subtype_mk _⟩
-    ContinuousMap.Homotopy lin original := by
-  intro inc lin original
-  exact {
-    toFun := fun p => ⟨rescale f A p.1 p.2.val,rescale_nonzero f A bound p.1 p.2⟩
-    continuous_toFun := ((rescale_continuous f A r hr zero deriv cont).comp
-      (continuous_fst.prodMk (inc.continuous.comp continuous_snd))).subtype_mk _
-    map_zero_left := fun x => Subtype.ext (rescale_zero f A (x.val:E))
-    map_one_left := fun x => Subtype.ext (rescale_one f A (x.val:E)) }
+    ContinuousMap.Homotopy (puncturedLinear A r) (puncturedOriginal f A r cont bound) where
+  toFun p := ⟨rescale f A p.1 p.2.val,rescale_nonzero f A bound p.1 p.2⟩
+  continuous_toFun := ((rescale_continuous f A r hr zero deriv cont).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+  map_zero_left := fun x => Subtype.ext (rescale_zero f A (x.val:E))
+  map_one_left := fun x => Subtype.ext (rescale_one f A (x.val:E))
 
 /-- Both homotopies have the very same ambient value. -/
 theorem pair_square (r : ℝ) (hr : 0<r) (zero : f 0=0)
@@ -322,7 +337,8 @@ def sliceDerivative (A : P →ₗ[ℝ] D) (B : Z →ₗ[ℝ] D) (i : S →ₗ[�
 @[simp] theorem sliceDerivative_mk (A : P →ₗ[ℝ] D) (B : Z →ₗ[ℝ] D) (i : S →ₗ[ℝ] P)
     (onto : Surjective A) (small : Surjective (A.comp i)) (v : S) :
     sliceDerivative A B i onto small ((projectedTangent (A.comp i) B).mkQ v)=
-      (projectedTangent A B).mkQ (i v) := rfl
+      (projectedTangent A B).mkQ (i v) :=
+  sliceNormal_mk A B i v
 
 /-- For the actual two incidence normals choose a disk on which the
 nonlinear normal map is homotopic as a pair map to the derivative. The
