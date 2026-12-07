@@ -19,9 +19,8 @@ variable {n q : ℕ} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace �
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 theorem NativeCoefficientFiber.toNativeFourierFiber {pos : 0<n} (D : NativeInventory I M n pos)
     (Cdrop : ℕ) {Nmin : Fin 2 → ℕ} (h100 : 100 ≤ n) (hsize : 6400*(2048+1) ≤ n)

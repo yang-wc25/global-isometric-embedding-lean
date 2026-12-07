@@ -141,9 +141,8 @@ theorem DetectsOnPulse.restore {F : Fin q → M → ℝ} (hf : ∀ i, ContMDiff 
 
 variable {I₀ U V Mark : Type*} [Fintype I₀] [Fintype U] [Fintype V] [Fintype Mark]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The code assigned to one final integer candidate is fixed on each
 physical name, independently of the point, pulse, and relation. -/

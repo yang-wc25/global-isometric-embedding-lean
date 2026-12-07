@@ -87,9 +87,8 @@ theorem padded_master_equation (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en 
     intro g _
     exact congrArg (fun z => h a g • z) (padded_master_hessian (inc := inc) (I₀ := I₀) (Q := Q) (T := T) o u v a g)
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- One menu element works for all two-bank coefficients and all angles
 when the ordinary support is fixed. Moved edges consume at most the

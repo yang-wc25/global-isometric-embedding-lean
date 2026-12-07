@@ -104,9 +104,8 @@ section Installed
 variable {n : ℕ} {pos : 0<n} {I₀ R U : Type*} [Fintype I₀] [Fintype R] [Fintype U]
   [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The very same protected partition can pay the reciprocal
 interpolation, including the vanishing derivative on the paid pieces. -/

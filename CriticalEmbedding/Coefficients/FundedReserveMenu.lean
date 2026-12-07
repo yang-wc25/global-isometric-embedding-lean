@@ -30,9 +30,8 @@ section Reserve
 
 variable {W : Type*} [Fintype W]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0<n) :
-    Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) := Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- The sharper area and the exact zero rows are retained together. -/
 theorem special_menu_with_empty_ordinary (hn : 9 ≤ n) (e : Fin v ≃ PhysicalVertices n W)

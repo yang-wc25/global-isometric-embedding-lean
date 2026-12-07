@@ -265,9 +265,8 @@ variable {I₀ V U Mark E H M : Type*} [Fintype I₀] [Fintype V] [Fintype U] [F
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M] {n q p a d : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- A prefix statement entirely on the true restored scalar list.
 The matrix of the special rows includes the translated old flags, both

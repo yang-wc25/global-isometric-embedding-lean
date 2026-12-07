@@ -623,6 +623,18 @@ import CriticalEmbedding.Coefficients.NativeFundedOccurrencePrices
 
 import CriticalEmbedding.Coefficients.NativeGaussianRawReadings
 
+import CriticalEmbedding.Coefficients.NativeFundedPrefixElection
+import CriticalEmbedding.Coefficients.NativeFundedCovectorPrices
+import CriticalEmbedding.Coefficients.NativeCriticalWindowValidity
+import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
+import CriticalEmbedding.Coefficients.NativeMovingSignedFloors
+import CriticalEmbedding.Coefficients.NativeGaussianMarkedScalars
+import CriticalEmbedding.Coefficients.NativeGaussianJointPacket
+
+import CriticalEmbedding.Coefficients.NativeGaussianSpeedPacket
+import CriticalEmbedding.Coefficients.NativeGaussianSpeedContraction
+import CriticalEmbedding.Coefficients.NativeGaussianGroupRegularity
+
 /-!
 # Incidence and coefficient mainline
 

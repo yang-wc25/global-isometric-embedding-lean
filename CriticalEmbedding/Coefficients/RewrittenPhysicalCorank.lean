@@ -20,6 +20,33 @@ variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {n p q 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+private theorem padded_square_enumeration {A B : Type*} [Fintype B] {i₁ i₂ : Fintype A}
+    (e : A ↪ B) {S T : Matrix A A ℝ} (same : S=T) :
+    (letI : Fintype A := i₁; paddedSquare e S)=
+      (letI : Fintype A := i₂; paddedSquare e T) := by
+  cases Subsingleton.elim i₁ i₂
+  cases same
+  rfl
+
+private theorem actual_zero_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a q : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {B D : Fin q → Matrix A A ℝ}
+    (firsts : P=Q) (rows : B=D) (u : Fin q → ℝ) :
+    combination (@actualRows A i₁ a q P B) u=0 ↔
+      combination (@actualRows A i₂ a q Q D) u=0 := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases rows
+  rfl
+
+private theorem supported_kernel_enumeration {A : Type*} {i₁ i₂ : Fintype A} {a : ℕ}
+    {P Q : Matrix (Fin a) A ℝ} {S T : Set A} (firsts : P=Q) (columns : S=T) :
+    (letI : Fintype A := i₁; Module.finrank ℝ (Funded.supportedFirstKernel P S))=
+      (letI : Fintype A := i₂; Module.finrank ℝ (Funded.supportedFirstKernel Q T)) := by
+  cases Subsingleton.elim i₁ i₂
+  cases firsts
+  cases columns
+  rfl
+
 /-- The physically enabled-bank test for a reduced matrix is inherited
 from its padded original support and the unchanged basic columns. -/
 theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
@@ -43,16 +70,20 @@ theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
   let e := (Fintype.equivFin v').symm
   obtain ⟨whole,hdeg,hsup,_⟩ := rewritten_row_graph hn pos e l r hl hr en c hc name o
   let S (i : v') := (whole (e.symm i)).map e.toEmbedding
+  have registered : rewrittenRegisteredMatrix layout en c name o e u=Z.submatrix e e := by
+    unfold rewrittenRegisteredMatrix
+    apply congrArg (fun H : Matrix v' v' ℝ => H.submatrix e e)
+    exact padded_square_enumeration emb rfl
   have hZsym : Z.IsSymm := by
     ext i j
     change Z j i=Z i j
     have eq := (hsup u).1.apply (e.symm i) (e.symm j)
-    change Z (e (e.symm j)) (e (e.symm i))=Z (e (e.symm i)) (e (e.symm j)) at eq
-    simpa only [e.apply_symm_apply] using eq
+    rw [registered] at eq
+    simpa only [Matrix.submatrix_apply,e.apply_symm_apply] using eq
   have hZsupported (i j : v') (hj : j ∉ S i) : Z i j = 0 := by
     have h := (hsup u).2 (e.symm i) (e.symm j) (fun h => hj (Finset.mem_map.mpr ⟨_,h,e.apply_symm_apply _⟩))
-    change Z (e (e.symm i)) (e (e.symm j))=0 at h
-    simpa only [e.apply_symm_apply] using h
+    rw [registered] at h
+    simpa only [Matrix.submatrix_apply,e.apply_symm_apply] using h
   have hdeg' (i : v') : (S i).card ≤ extendedDegree (oldDegree n)+1 := by simpa [S] using hdeg (e.symm i)
   have hcard := (columns_card Z hZsym S hZsupported hdeg').trans
     (Nat.mul_le_mul_right _ ((paddedSquare_rank emb D).le.trans hu))
@@ -133,9 +164,11 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   run_tac Lean.logInfo "material_corank column identities"
   have actual (u : Fin q → ℝ) :
       (∑ i,u i • intrinsicScalarSquare (I := I) (F (name i)) x)=0 ↔
-        combination (actualRows P B) u=0 :=
-    scalar_square_relation layout c G ρ sf supp θ bank prog hG
+        combination (actualRows P B) u=0 := by
+    have physical := scalar_square_relation layout c G ρ sf supp θ bank prog hG
       (fun i => hraw _) hθ (fun _ _ => hraw _) hpos name x β u
+    refine physical.trans ?_
+    exact actual_zero_enumeration rfl rfl u
   run_tac Lean.logInfo "material_corank original relation"
   have bound (u : Fin q → ℝ) (hz : combination (actualRows P B) u = 0) : (Z u).rank ≤ 2 := by
     have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
@@ -172,9 +205,16 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     simpa only [hc'] using bank'
   run_tac Lean.logInfo "material_corank enabled banks"
   constructor
-  · exact scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
-      G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β bound
-      (fun u z hu hz _ _ => pair u z hu hz) (fun u hu _ => bankLI u hu)
+  · apply scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
+      G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β
+    · intro u hu
+      exact bound u ((actual_zero_enumeration rfl rfl u).mp hu)
+    · intro u z hu hz _ _
+      have hu' : combination (actualRows P B) u=0 := (actual_zero_enumeration rfl rfl u).mp hu
+      have hz' : combination (actualRows P B) z=0 := (actual_zero_enumeration rfl rfl z).mp hz
+      exact (supported_kernel_enumeration rfl rfl).trans_le (pair u z hu' hz')
+    · intro u hu _
+      exact bankLI u ((actual_zero_enumeration rfl rfl u).mp hu)
   · intro u hne hsum a ha
     have hu := (actual u).mp hsum
     exact ActualCopies.actual_one_paid_group layout en (keptScale c o) (fun e => hc (wholeEdge o e))

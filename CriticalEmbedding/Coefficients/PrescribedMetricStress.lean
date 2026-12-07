@@ -355,8 +355,8 @@ theorem ae_fullMaterialPrescribedMetric (pos : 0 < n) (hn : 2 ≤ n) (hq : q = (
       P.submatrix id (f o) := by
     rw [he]
     ext u v
-    change P u (ord (ord.symm (f o v))) = P u (f o v)
-    rw [Equiv.apply_symm_apply]
+    exact congrArg (fun t : PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)) => P u t)
+      (ord.apply_symm_apply (f o v))
   dsimp only [row,j] at h
   rw [hP] at h
   simpa only [measuredMetricSeparation,P,fields,atoms,raw,o,ha,B,bits,decide_eq_true_eq,en,

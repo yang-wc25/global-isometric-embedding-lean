@@ -251,9 +251,8 @@ variable {E M I₀ R U Flag : Type*} [Fintype I₀] [Fintype R] [Fintype U] [Fin
   [TopologicalSpace M] [ChartedSpace E M] [T2Space M] [IsManifold 𝓘(ℝ,E) ∞ M]
   [CompactSpace M] {n q : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 def NativeNormalSeedWindow (f : M → ReferenceAmbient n) (seed : UnitReferenceSeed (E := E) f) {pos : 0<n} (axis : R ⊕ (R ⊕ U) ≃ Fin (n/20))
     {T : Fin 2 → Matrix Flag (Bank n) ℚ} {Nmin : Fin 2 → ℕ}

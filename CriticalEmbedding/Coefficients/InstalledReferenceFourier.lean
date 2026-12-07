@@ -24,9 +24,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Nrm" => normalSpace (I := Iₘ) f
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 def pairCos {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (B : FourEnergy →L[ℝ] V) (k : Fin 2) : V :=
   (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) • B (EuclideanSpace.single (![0,2] k) 1)

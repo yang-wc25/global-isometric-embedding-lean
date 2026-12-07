@@ -20,9 +20,8 @@ variable {n q : ℕ} {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace �
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 theorem DetectsOnPulse.thirteen {m k : ℕ} (F : Fin q → M → ℝ) (recv : Fin q → Fin 2) (pulse : Fin q)
     (amp : Fin q → M → ℝ) (code : Fin q → Fin m → ℝ) (lo hi : ℝ) (det : DetectsOnPulse I F recv pulse amp code lo hi)

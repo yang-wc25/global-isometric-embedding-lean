@@ -116,9 +116,8 @@ variable {I₀ U V E H M Mark : Type*} [Fintype I₀] [Fintype U] [Fintype V] [F
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [IsManifold I ∞ M] {n q a v : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 private def augmentedReserve (pos : 0<n) (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ I₀) :
     (Fin (2*n*(Nat.sqrt n+1)) ⊕ Edge (oldIncidence pos)) ↪ (I₀ ⊕ Edge (oldIncidence pos)) :=

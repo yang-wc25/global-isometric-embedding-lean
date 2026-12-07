@@ -165,9 +165,8 @@ section Physical
 
 variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {q n v p : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 /-- Removing the paid positions of one bank removes all its genuine
 private and public columns. Old rows and fallback coordinates stay in

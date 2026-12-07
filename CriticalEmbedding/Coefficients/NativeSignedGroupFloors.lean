@@ -14,7 +14,7 @@ section Floors
 
 variable {Z V I : Type*} [TopologicalSpace Z] [NormedAddCommGroup V] [NormedSpace ℝ V] [Fintype I]
 
-private theorem compact_positive_reading {Z : Type*} [TopologicalSpace Z] (K : Set Z)
+theorem compact_positive_reading {Z : Type*} [TopologicalSpace Z] (K : Set Z)
     (compact : IsCompact K) (f : Z → ℝ) (cont : ContinuousOn f K) (pos : ∀ z∈K,0<f z) :
     ∃ c : ℝ,0<c ∧ ∀ z∈K,c≤f z := by
   by_cases inhabited : K.Nonempty
@@ -22,7 +22,7 @@ private theorem compact_positive_reading {Z : Type*} [TopologicalSpace Z] (K : S
     exact ⟨f x,pos x hx,fun _ hy => minimum hy⟩
   · exact ⟨1,zero_lt_one,fun x hx => (inhabited ⟨x,hx⟩).elim⟩
 
-private theorem finite_reading_floor (p : I → ℝ) (hp : ∀ i,0<p i) :
+theorem finite_reading_floor (p : I → ℝ) (hp : ∀ i,0<p i) :
     ∃ κ : ℝ,0<κ ∧ ∀ i,κ≤p i := by
   classical
   have each (s : Finset I) : ∃ κ : ℝ,0<κ ∧ ∀ i∈s,κ≤p i := by
