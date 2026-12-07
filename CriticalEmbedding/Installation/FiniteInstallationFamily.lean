@@ -14,6 +14,11 @@ import CriticalEmbedding.Installation.PulseStageMetricBudget
 import CriticalEmbedding.Installation.NativeCircleProfilePrice
 import CriticalEmbedding.Installation.NativeJets
 import CriticalEmbedding.Convergence.Smoothing.PhysicalTransport
+import CriticalEmbedding.Installation.SlowDebit
+import CriticalEmbedding.Installation.ActualMetricHistory
+import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
+import CriticalEmbedding.Installation.PulseTransport
+
 
 /-! # Actual finite ordinary and pulse installations
 
@@ -56,7 +61,6 @@ structure State (M : Type*) (N : ℕ) where
 variable {M : Type*} {n N m k : ℕ}
 local notation "X" => E n
 local notation "Y" => E N
-local notation "I" => 𝓘(ℝ,E n)
 local notation "IY" => 𝓘(ℝ,E N)
 local notation "IR" => 𝓘(ℝ,ℝ)
 
@@ -78,7 +82,8 @@ theorem circleRotation_apply (e p : Y) (θ : ℝ) (v : Y) :
 theorem circleRotation_measured (e p : Y) (θ : ℝ)
     (he : inner ℝ e e = 1) (hp : inner ℝ e p = 0) :
     circleRotation e p θ e = Reference.primitiveCircle θ e p := by
-  rw [circleRotation_apply,he,real_inner_comm p e,hp,one_smul,zero_smul,add_zero]
+  have hpe : inner ℝ p e = 0 := (real_inner_comm _ _).trans hp
+  rw [circleRotation_apply,he,hpe,one_smul,zero_smul,add_zero]
   abel
 
 theorem circleRotation_spare (e p : Y) (θ : ℝ)
@@ -104,7 +109,10 @@ theorem circleRotation_inner (e p : Y) (θ : ℝ)
   have hpe : inner ℝ p e = 0 := (real_inner_comm _ _).trans hep
   rw [circleRotation_two_terms e p θ z,circleRotation_two_terms e p θ w]
   simp only [inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right,
-    he,hp,hep,hpe,real_inner_comm z e,real_inner_comm z p]
+    he,hp,hep,hpe]
+  have ze : inner ℝ z e = inner ℝ e z := real_inner_comm _ _
+  have zp : inner ℝ z p = inner ℝ p z := real_inner_comm _ _
+  rw [ze,zp]
   linear_combination (inner ℝ e z*inner ℝ e w+inner ℝ p z*inner ℝ p w) *
     (Real.sin_sq_add_cos_sq θ)
 
@@ -113,37 +121,37 @@ private theorem circleRotation_mem (S : Submodule ℝ Y) (e p z : Y) (θ : ℝ)
   rw [circleRotation_two_terms]
   exact S.add_mem (S.add_mem hz (S.smul_mem _ he)) (S.smul_mem _ hp)
 
-variable [TopologicalSpace M] [ChartedSpace X M]
+variable [TopologicalSpace M] [ChartedSpace (E n) M]
 /-- The ambient extension of the very polar used for the genuine old and new
 global maps. Its isometry assertions below are on the old normal. -/
 def normalTransport (F F' : M → Y) (x : M) : Y →L[ℝ] Y :=
-  actualPolarOperator (normalSpace (I := I) F' x).starProjection
-    (normalSpace (I := I) F x).starProjection
+  actualPolarOperator (normalSpace (I := 𝓘(ℝ,E n)) F' x).starProjection
+    (normalSpace (I := 𝓘(ℝ,E n)) F x).starProjection
 
 def ProjectionDoor (F F' : M → Y) : Prop :=
-  ∀ x, ‖(normalSpace (I := I) F' x).starProjection -
-    (normalSpace (I := I) F x).starProjection‖ < 1
+  ∀ x, ‖(normalSpace (I := 𝓘(ℝ,E n)) F' x).starProjection -
+    (normalSpace (I := 𝓘(ℝ,E n)) F x).starProjection‖ < 1
 
 private theorem normalTransport_on (F F' : M → Y) (door : ProjectionDoor (n:=n) F F') (x : M)
-    (v : normalSpace (I := I) F x) :
+    (v : normalSpace (I := 𝓘(ℝ,E n)) F x) :
     normalTransport (n:=n) F F' x v =
-      (actualNormalPolarEquiv (normalSpace (I := I) F' x) (normalSpace (I := I) F x)
+      (actualNormalPolarEquiv (normalSpace (I := 𝓘(ℝ,E n)) F' x) (normalSpace (I := 𝓘(ℝ,E n)) F x)
         (door x) v : Y) := by
   unfold normalTransport
   rw [← actualNormalPolarEquiv_operator _ _ (door x)]
   simp [ContinuousLinearMap.comp_apply]
 
 theorem normalTransport_mem (F F' : M → Y) (door : ProjectionDoor (n:=n) F F') (x : M)
-    (v : Y) (hv : v∈normalSpace (I := I) F x) :
-    normalTransport (n:=n) F F' x v ∈ normalSpace (I := I) F' x := by
+    (v : Y) (hv : v∈normalSpace (I := 𝓘(ℝ,E n)) F x) :
+    normalTransport (n:=n) F F' x v ∈ normalSpace (I := 𝓘(ℝ,E n)) F' x := by
   rw [normalTransport_on F F' door x ⟨v,hv⟩]
   exact Subtype.coe_prop _
 
 theorem normalTransport_inner (F F' : M → Y) (door : ProjectionDoor (n:=n) F F') (x : M)
-    (v w : Y) (hv : v∈normalSpace (I := I) F x) (hw : w∈normalSpace (I := I) F x) :
+    (v w : Y) (hv : v∈normalSpace (I := 𝓘(ℝ,E n)) F x) (hw : w∈normalSpace (I := 𝓘(ℝ,E n)) F x) :
     inner ℝ (normalTransport (n:=n) F F' x v) (normalTransport (n:=n) F F' x w) = inner ℝ v w := by
   rw [normalTransport_on F F' door x ⟨v,hv⟩,normalTransport_on F F' door x ⟨w,hw⟩]
-  exact (actualNormalPolarEquiv _ _ (door x)).inner_map_map (⟨v,hv⟩ : normalSpace (I := I) F x) ⟨w,hw⟩
+  exact (actualNormalPolarEquiv _ _ (door x)).inner_map_map (⟨v,hv⟩ : normalSpace (I := 𝓘(ℝ,E n)) F x) ⟨w,hw⟩
 
 def ordinaryMap (data : Recipe M m k) (cols : InitialColumns M N m k) (h : State M N)
     (i : Fin m) (r : Scale) (μ : ℝ) : M → Y :=
@@ -166,7 +174,7 @@ def pulseUnit (data : Recipe M m k) (cols : InitialColumns M N m k) (h : State M
     (r : Scale) (x : M) : Y :=
   PulseWindowRotation.unitDirection (pulseK data cols h (x,(r:ℝ)⁻¹*data.pulsePhase x))
 
-variable [IsManifold I ∞ M]
+variable [IsManifold 𝓘(ℝ,E n) ∞ M]
 
 def pulseStep (data : Recipe M m k) (cols : InitialColumns M N m k) (h : State M N)
     (r : Scale) (μ : ℝ) : State M N :=
@@ -211,9 +219,9 @@ theorem realize_pulse (data : Recipe M m k) (cols : InitialColumns M N m k)
 of local weak units. No mutual orthogonality of the local units is required. -/
 structure InitialColumns.Valid (cols : InitialColumns M N m k) (data : Recipe M m k)
     (F : M → Y) : Prop where
-  measured_mem : ∀ i x, cols.measured i x ∈ normalSpace (I := I) F x
-  spare_mem : ∀ x, cols.spare x ∈ normalSpace (I := I) F x
-  weak_mem : ∀ i x, data.weight i x ≠ 0 → cols.weak i x ∈ normalSpace (I := I) F x
+  measured_mem : ∀ i x, cols.measured i x ∈ normalSpace (I := 𝓘(ℝ,E n)) F x
+  spare_mem : ∀ x, cols.spare x ∈ normalSpace (I := 𝓘(ℝ,E n)) F x
+  weak_mem : ∀ i x, data.weight i x ≠ 0 → cols.weak i x ∈ normalSpace (I := 𝓘(ℝ,E n)) F x
   measured_inner : ∀ i j x, inner ℝ (cols.measured i x) (cols.measured j x) = if i=j then 1 else 0
   spare_inner : ∀ x, inner ℝ (cols.spare x) (cols.spare x) = 1
   measured_spare : ∀ i x, inner ℝ (cols.measured i x) (cols.spare x) = 0
@@ -225,8 +233,8 @@ structure InitialColumns.Valid (cols : InitialColumns M N m k) (data : Recipe M 
 /-- Fiberwise preservation on every vector of the initial normal, including
 vectors outside the chosen column list. -/
 structure Carries (F : M → Y) (h : State M N) : Prop where
-  mem : ∀ x (v : Y), v ∈ normalSpace (I := I) F x → h.G x v ∈ normalSpace (I := I) h.F x
-  inner_eq : ∀ x (v w : Y), v ∈ normalSpace (I := I) F x → w ∈ normalSpace (I := I) F x →
+  mem : ∀ x (v : Y), v ∈ normalSpace (I := 𝓘(ℝ,E n)) F x → h.G x v ∈ normalSpace (I := 𝓘(ℝ,E n)) h.F x
+  inner_eq : ∀ x (v w : Y), v ∈ normalSpace (I := 𝓘(ℝ,E n)) F x → w ∈ normalSpace (I := 𝓘(ℝ,E n)) F x →
     inner ℝ (h.G x v) (h.G x w) = inner ℝ v w
 
 theorem start_carries (F : M → Y) : Carries (n:=n) F (start F) :=
@@ -302,8 +310,8 @@ theorem ordinary_read_other (data : Recipe M m k) (cols : InitialColumns M N m k
 
 private theorem pulseK_mem (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → Y)
     (h : State M N) (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (x : M) (θ : ℝ) :
-    pulseK data cols h (x,θ) ∈ normalSpace (I := I) h.F x := by
-  let S := normalSpace (I := I) h.F x
+    pulseK data cols h (x,θ) ∈ normalSpace (I := 𝓘(ℝ,E n)) h.F x := by
+  let S := normalSpace (I := 𝓘(ℝ,E n)) h.F x
   have hp : h.read cols.spare x ∈ S := hold.mem x _ (hcols.spare_mem x)
   unfold pulseK
   rw [← PulseRotationBudget.modelAcceleration_actual]
@@ -348,7 +356,7 @@ private theorem pulseRotation_mem (S : Submodule ℝ Y) (p k z : Y)
     rw [eqv]
     exact S.sub_mem (S.smul_mem _ hk) (S.smul_mem _ hp)
   change z + PulseRotation.skew p k z +
-    _ • PulseRotation.skew p k (PulseRotation.skew p k z) ∈ S
+    (1 + inner ℝ p k)⁻¹ • PulseRotation.skew p k (PulseRotation.skew p k z) ∈ S
   exact S.add_mem (S.add_mem hz (skewMem _)) (S.smul_mem _ (skewMem _))
 
 theorem pulse_carries (data : Recipe M m k) (cols : InitialColumns M N m k) (F : M → Y)
@@ -358,11 +366,11 @@ theorem pulse_carries (data : Recipe M m k) (cols : InitialColumns M N m k) (F :
   · intro x z hz
     apply normalTransport_mem _ _ door
     exact pulseRotation_mem _ _ _ _ (hold.mem x _ (hcols.spare_mem x))
-      ((normalSpace (I := I) h.F x).smul_mem _ (pulseK_mem data cols F h hcols hold x _)) (hold.mem x z hz)
+      ((normalSpace (I := 𝓘(ℝ,E n)) h.F x).smul_mem _ (pulseK_mem data cols F h hcols hold x _)) (hold.mem x z hz)
   · intro x v w hv hw
     let p := h.read cols.spare x
     let u := pulseUnit data cols h r x
-    let S := normalSpace (I := I) h.F x
+    let S := normalSpace (I := 𝓘(ℝ,E n)) h.F x
     let rot := PulseRotation.rotation p u
     have geo := pulse_geometry data cols F h r hcols hold x
     have eqRot := PulseRotation.rotation_eq_lineRotation p u geo.1 geo.2.1 geo.2.2.ne'
@@ -456,22 +464,22 @@ theorem ordinaryMap_apply (data : Recipe M m k) (cols : InitialColumns M N m k)
   rw [eq]
 
 theorem ordinaryStep_smooth_of_support (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (h : State M N) (i : Fin m) (r : Scale) (μ : ℝ) (hF : ContMDiff I IY ∞ h.F)
+    (h : State M N) (i : Fin m) (r : Scale) (μ : ℝ) (hF : ContMDiff 𝓘(ℝ,E n) IY ∞ h.F)
     (ha : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y),
-      ContMDiffAt I IR ∞ (fun y => -μ*data.amplitude i y) x)
-    (hφ : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt I IR ∞ (data.phase i) x)
-    (he : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt I IY ∞ (h.read (cols.measured i)) x)
-    (hp : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt I IY ∞ (h.read cols.spare) x) :
-    ContMDiff I IY ∞ (ordinaryStep (n:=n) data cols h i r μ).F :=
+      ContMDiffAt 𝓘(ℝ,E n) IR ∞ (fun y => -μ*data.amplitude i y) x)
+    (hφ : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt 𝓘(ℝ,E n) IR ∞ (data.phase i) x)
+    (he : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt 𝓘(ℝ,E n) IY ∞ (h.read (cols.measured i)) x)
+    (hp : ∀ x ∈ tsupport (fun y => -μ*data.amplitude i y), ContMDiffAt 𝓘(ℝ,E n) IY ∞ (h.read cols.spare) x) :
+    ContMDiff 𝓘(ℝ,E n) IY ∞ (ordinaryStep (n:=n) data cols h i r μ).F :=
   hF.add (Reference.contMDiff_primitiveCorrection_of_tsupport _ _ _ _ _ ha hφ he hp)
 
 theorem pulseStep_smooth (data : Recipe M m k) (cols : InitialColumns M N m k) (h : State M N)
-    (r : Scale) (μ : ℝ) (hF : ContMDiff I IY ∞ h.F)
-    (hi : ∀ x, Function.Injective (mfderiv I IY h.F x))
-    (hp : ContMDiff I IY ∞ (h.read cols.spare)) (hw : ∀ j, ContMDiff I IR ∞ (data.weight j))
-    (hv : ∀ j, ContMDiff I IY ∞ (fun y => data.weight j y • h.read (cols.weak j) y))
-    (ha : ContMDiff I IR ∞ data.pulseAmplitude) (hψ : ContMDiff I IR ∞ data.pulsePhase) :
-    ContMDiff I IY ∞ (pulseStep (n:=n) data cols h r μ).F :=
+    (r : Scale) (μ : ℝ) (hF : ContMDiff 𝓘(ℝ,E n) IY ∞ h.F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) IY h.F x))
+    (hp : ContMDiff 𝓘(ℝ,E n) IY ∞ (h.read cols.spare)) (hw : ∀ j, ContMDiff 𝓘(ℝ,E n) IR ∞ (data.weight j))
+    (hv : ∀ j, ContMDiff 𝓘(ℝ,E n) IY ∞ (fun y => data.weight j y • h.read (cols.weak j) y))
+    (ha : ContMDiff 𝓘(ℝ,E n) IR ∞ data.pulseAmplitude) (hψ : ContMDiff 𝓘(ℝ,E n) IR ∞ data.pulsePhase) :
+    ContMDiff 𝓘(ℝ,E n) IY ∞ (pulseStep (n:=n) data cols h r μ).F :=
   PulseGlobalRegularity.globalMap_smooth h.F (2*Real.pi) (by positivity) (pulseK data cols h)
     data.pulseAmplitude data.pulsePhase r μ hF
     (PulseWindowGlobalBudget.acceleration_smooth _ _ _ hp hw hv) ha hψ hi
@@ -508,8 +516,8 @@ theorem ordinaryStep_native (data : Recipe M m k) (cols : InitialColumns M N m k
 
 theorem pulseStep_chart (data : Recipe M m k) (cols : InitialColumns M N m k)
     (h : State M N) (r : Scale) (μ : ℝ) (e : OpenPartialHomeomorph M X)
-    (he : e ∈ IsManifold.maximalAtlas I ∞ M) (hF : ContMDiff I IY ∞ h.F)
-    (hi : ∀ x, Function.Injective (mfderiv I IY h.F x)) (hψ : ContMDiff I IR ∞ data.pulsePhase) :
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (hF : ContMDiff 𝓘(ℝ,E n) IY ∞ h.F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) IY h.F x)) (hψ : ContMDiff 𝓘(ℝ,E n) IR ∞ data.pulsePhase) :
     EqOn ((pulseStep (n:=n) data cols h r μ).F ∘ (e.symm : X → M))
       (PulsePhysicalStage.physicalMap (h.F ∘ (e.symm : X → M)) (2*Real.pi)
         (fun z => pulseK data cols h (e.symm z.1,z.2))
@@ -523,8 +531,8 @@ theorem pulseStep_chart (data : Recipe M m k) (cols : InitialColumns M N m k)
 
 theorem pulseStep_native (data : Recipe M m k) (cols : InitialColumns M N m k)
     (h : State M N) (r : Scale) (μ : ℝ) (e : OpenPartialHomeomorph M X)
-    (he : e ∈ IsManifold.maximalAtlas I ∞ M) (hF : ContMDiff I IY ∞ h.F)
-    (hi : ∀ x, Function.Injective (mfderiv I IY h.F x)) (hψ : ContMDiff I IR ∞ data.pulsePhase)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (hF : ContMDiff 𝓘(ℝ,E n) IY ∞ h.F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) IY h.F x)) (hψ : ContMDiff 𝓘(ℝ,E n) IR ∞ data.pulsePhase)
     (c y : X) (hc : c∈e.target) (hy : c+(r:ℝ) • y ∈ e.target) :
     let localPulse := PulsePhysicalStage.localMap (h.F ∘ (e.symm : X → M)) (2*Real.pi)
       (fun z => pulseK data cols h (e.symm z.1,z.2))
@@ -541,23 +549,23 @@ theorem pulseStep_native (data : Recipe M m k) (cols : InitialColumns M N m k)
   exact atY
 
 /-- The actual covector and the signed amplitude of the bought ordinary shape row. -/
-def ordinaryRow (data : Recipe M m k) (i : Fin m) (x : M) (z w : TangentSpace I x) : ℝ :=
-  data.amplitude i x * mvfderiv I (data.phase i) x z * mvfderiv I (data.phase i) x w
+def ordinaryRow (data : Recipe M m k) (i : Fin m) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) : ℝ :=
+  data.amplitude i x * mvfderiv 𝓘(ℝ,E n) (data.phase i) x z * mvfderiv 𝓘(ℝ,E n) (data.phase i) x w
 
 def heldModel (data : Recipe M m k) (cols : InitialColumns M N m k) (h : State M N)
-    (j : ℕ) (x : M) (z w : TangentSpace I x) : Y :=
+    (j : ℕ) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) : Y :=
   ∑ i ∈ Finset.univ.filter (fun i : Fin m => i.val < j),
     ordinaryRow data i x z w • h.read (cols.measured i) x
 
 theorem heldModel_zero (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (h : State M N) (x : M) (z w : TangentSpace I x) : heldModel data cols h 0 x z w = 0 := by
+    (h : State M N) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) : heldModel data cols h 0 x z w = 0 := by
   simp [heldModel]
 
 /-- At birth the signed radial slot is added on the preceding normal. All
 previously bought slots are carried through the actual same polar. -/
 theorem heldModel_ordinary_succ (data : Recipe M m k) (cols : InitialColumns M N m k)
     (F : M → Y) (h : State M N) (i : Fin m) (r : Scale) (μ : ℝ)
-    (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (x : M) (z w : TangentSpace I x) :
+    (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) :
     let next := ordinaryStep (n:=n) data cols h i r μ
     let radial := Reference.primitiveCircle ((r:ℝ)⁻¹*data.phase i x)
       (h.read (cols.measured i) x) (h.read cols.spare x)
@@ -584,20 +592,20 @@ theorem heldModel_ordinary_succ (data : Recipe M m k) (cols : InitialColumns M N
   exact add_comm _ _
 
 
-def pulseRow (data : Recipe M m k) (x : M) (z w : TangentSpace I x) : ℝ :=
-  data.pulseAmplitude x * mvfderiv I data.pulsePhase x z * mvfderiv I data.pulsePhase x w
+def pulseRow (data : Recipe M m k) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) : ℝ :=
+  data.pulseAmplitude x * mvfderiv 𝓘(ℝ,E n) data.pulsePhase x z * mvfderiv 𝓘(ℝ,E n) data.pulsePhase x w
 
 /-- The held pulse column is the rotated unit; its coefficient retains the
 length of the actual acceleration before transport. -/
 def pulseHeldModel (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (h : State M N) (r : Scale) (μ : ℝ) (x : M) (z w : TangentSpace I x) : Y :=
+    (h : State M N) (r : Scale) (μ : ℝ) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) : Y :=
   let next := pulseStep (n:=n) data cols h r μ
   heldModel data cols next m x z w +
     (pulseRow data x z w * ‖pulseK data cols h (x,(r:ℝ)⁻¹*data.pulsePhase x)‖) • next.read cols.spare x
 
 theorem pulseHeldModel_eq (data : Recipe M m k) (cols : InitialColumns M N m k)
     (F : M → Y) (h : State M N) (r : Scale) (μ : ℝ)
-    (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (x : M) (z w : TangentSpace I x) :
+    (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (x : M) (z w : TangentSpace 𝓘(ℝ,E n) x) :
     pulseHeldModel data cols h r μ x z w =
       normalTransport (n:=n) h.F (pulseStep (n:=n) data cols h r μ).F x
         (heldModel data cols h m x z w +
@@ -632,15 +640,14 @@ namespace CriticalEmbedding.Installation.FiniteInstallationFamily
 
 variable {M : Type*} {n N m k : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
   [IsManifold 𝓘(ℝ,E n) ∞ M]
-local notation "I" => 𝓘(ℝ,E n)
 local notation "Y" => E N
 
 /-- Orthogonality is checked label by label at the original normal fiber.
 The scalar row can have either sign. -/
 private theorem heldModel_orthogonal (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (F : M → Y) (h : State M N) (j : ℕ) (x : M) (u w : TangentSpace I x)
+    (F : M → Y) (h : State M N) (j : ℕ) (x : M) (u w : TangentSpace 𝓘(ℝ,E n) x)
     (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) (z : Y)
-    (hz : z ∈ normalSpace (I:=I) F x)
+    (hz : z ∈ normalSpace (I:=𝓘(ℝ,E n)) F x)
     (hperp : ∀ i : Fin m, i.val<j → inner ℝ (cols.measured i x) z = 0) :
     inner ℝ (heldModel data cols h j x u w) (h.G x z) = 0 := by
   classical
@@ -654,7 +661,7 @@ private theorem heldModel_orthogonal (data : Recipe M m k) (cols : InitialColumn
 /-- The held model of the very same preceding map annihilates both next
 ordinary columns and every active local weak direction of the spare pulse. -/
 theorem heldModel_unused_slots (data : Recipe M m k) (cols : InitialColumns M N m k)
-    (F : M → Y) (h : State M N) (j : ℕ) (x : M) (u w : TangentSpace I x)
+    (F : M → Y) (h : State M N) (j : ℕ) (x : M) (u w : TangentSpace 𝓘(ℝ,E n) x)
     (hcols : cols.Valid (n:=n) data F) (hold : Carries (n:=n) F h) :
     (∀ i : Fin m, j≤i.val → inner ℝ (heldModel data cols h j x u w) (h.read (cols.measured i) x) = 0) ∧
     inner ℝ (heldModel data cols h j x u w) (h.read cols.spare x) = 0 ∧
@@ -1055,6 +1062,148 @@ theorem exists_pulse_working_material_prices (J m : ℕ) (ψ : Xᵣ → ℝ) (K 
   exact ⟨reg.clm_apply hZ,(product.le (by linarith)).2⟩
 
 end WorkingMaterialRotation
+
+section StepMaterialPrices
+
+open Set GlobalEmbedding.Paper GlobalEmbedding.NormalPolar PolarGap
+open scoped ContDiff Topology BigOperators InnerProductSpace
+variable {ns vs : ℕ}
+local notation "Xₛ" => EuclideanSpace ℝ (Fin ns)
+local notation "Vₛ" => EuclideanSpace ℝ (Fin vs)
+local notation "Fₛ" => Xₛ →L[ℝ] Vₛ
+
+private theorem material_at_smaller_width {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {J : ℕ} {s r : Scale} {S : Set Xₛ} {f : Xₛ → Y} {P Q : ℝ}
+    (hsr : (s:ℝ)≤r) (hPQ : P≤Q) (b : WeightedJetBound J r S f P) :
+    WeightedJetBound J s S f Q := by
+  refine ⟨b.1.trans hPQ,?_⟩
+  intro j hj x hx
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s.property.le hsr j)
+    (norm_nonneg _)).trans ((b.2 j hj x hx).trans hPQ)
+
+private theorem step_material_mem (A A' : Fₛ) (v : Vₛ) {B a : ℝ} (ha : 0<a)
+    (cls : A ∈ FirstJetClass.firstJets B a) (gap : ‖A'-A‖≤a/6) :
+    actualPolarOperator (firstJetNormal A').starProjection
+      (firstJetNormal A).starProjection v ∈ firstJetNormal A' := by
+  have hsmall : (1:ℝ)*‖A'-A‖ ≤ a/2 := by linarith
+  have hp := normal_projection_gap A (A'-A) a 1 ha zero_le_one cls.2 hsmall
+  have add : A+(1:ℝ) • (A'-A)=A' := by rw [one_smul]; abel
+  rw [add,one_mul] at hp
+  have hclose : ‖(firstJetNormal A').starProjection-(firstJetNormal A).starProjection‖ < 1 := by
+    calc
+      _ ≤ ‖A'-A‖*(3/a) := hp
+      _ ≤ (a/6)*(3/a) := mul_le_mul_of_nonneg_right gap (by positivity)
+      _ = 1/2 := by field_simp [ha.ne'] <;> ring
+      _ < 1 := by norm_num
+  rw [← actualNormalPolarEquiv_operator _ _ hclose]
+  exact Subtype.coe_prop _
+
+/-- All materials of an ordinary step are read by the same rotation and
+adjacent polar. The common price is selected before either physical width,
+the pair of actual frames, or the index family of columns. -/
+theorem exists_ordinary_step_material_prices (J : ℕ) (ψ : Xₛ → ℝ) (K O : Set Xₛ)
+    (hK : IsCompact K) (hO : IsOpen O) (hKO : K ⊆ O) (hψ : ContDiffOn ℝ ∞ ψ O)
+    (B a Rold Rnew : ℝ) (ha : 0<a) (hOld : 0≤Rold) (hNew : 0≤Rnew) :
+    ∃ C > (0:ℝ), ∀ (s r : Scale) (_ : (s:ℝ)≤r) (_ : (r:ℝ)≤1)
+      (S : Set Xₛ) (_ : S ⊆ K) (A A' : Xₛ → Fₛ) (e p : Xₛ → Vₛ),
+      ContDiffOn ℝ ∞ A O → ContDiffOn ℝ ∞ A' O →
+      (∀ x ∈ O, A x ∈ FirstJetClass.firstJets B a) → (∀ x ∈ O, ‖A' x-A x‖ ≤ a/6) →
+      WeightedJetBound J r S A Rold → WeightedJetBound J s S A' Rnew →
+      ContDiffOn ℝ ∞ e O → ContDiffOn ℝ ∞ p O →
+      WeightedJetBound J r S e Rold → WeightedJetBound J r S p Rold →
+      (∀ x ∈ O, e x ∈ firstJetNormal (A x) ∧ p x ∈ firstJetNormal (A x)) →
+      ∀ {ι : Type*} (X : ι → Xₛ → Vₛ),
+      (∀ i, ContDiffOn ℝ ∞ (X i) O ∧ WeightedJetBound J r S (X i) Rold ∧
+        ∀ x ∈ O, X i x ∈ firstJetNormal (A x)) →
+      let moved := fun i x => actualPolarOperator (firstJetNormal (A' x)).starProjection
+        (firstJetNormal (A x)).starProjection (circleRotation (e x) (p x) ((s:ℝ)⁻¹*ψ x) (X i x))
+      ∀ i, ContDiffOn ℝ ∞ (moved i) O ∧ WeightedJetBound J s S (moved i) C ∧
+        ∀ x ∈ O, moved i x ∈ firstJetNormal (A' x) := by
+  obtain ⟨H,hH,rotate⟩ := exists_circle_working_material_prices (rn:=ns) (rv:=vs)
+    J ψ K O hK hO hKO hψ Rold hOld
+  let Q := max Rold (max Rnew H)
+  have qold : Rold≤Q := le_max_left _ _
+  have qnew : Rnew≤Q := (le_max_left _ _).trans (le_max_right _ _)
+  have qrot : H≤Q := (le_max_right _ _).trans (le_max_right _ _)
+  obtain ⟨C,hC,polar⟩ := exists_adjacent_normal_material_prices (n:=ns) (N:=vs)
+    J B a Q ha (hNew.trans qnew)
+  refine ⟨C,hC,?_⟩
+  intro s r hsr hr S hSK A A' e p hA hA' cls gap bA bA' he hp be bp normal ι X hX moved i
+  obtain ⟨hXi,bXi,nXi⟩ := hX i
+  let Y := fun x => circleRotation (e x) (p x) ((s:ℝ)⁻¹*ψ x) (X i x)
+  obtain ⟨hY,bY⟩ := rotate s (hsr.trans hr) S hSK e p (X i) he hp hXi
+    (material_at_smaller_width hsr le_rfl be) (material_at_smaller_width hsr le_rfl bp)
+    (material_at_smaller_width hsr le_rfl bXi)
+  have nY (x : Xₛ) (hx : x∈O) : Y x ∈ firstJetNormal (A x) :=
+    circleRotation_mem _ _ _ _ _ (normal x hx).1 (normal x hx).2 (nXi x hx)
+  have paid := polar s O S hO (hSK.trans hKO) A A' Y hA hA' hY cls gap nY
+    (material_at_smaller_width hsr qold bA)
+    (material_at_smaller_width (le_rfl : (s:ℝ)≤s) qnew bA')
+    (material_at_smaller_width (le_rfl : (s:ℝ)≤s) qrot bY)
+  exact ⟨paid.1,paid.2,fun x hx => step_material_mem (A x) (A' x) (Y x) ha (cls x hx) (gap x hx)⟩
+
+/-- The pulse uses the same paid operator on every working column. Its
+localized weak entries occur through their weighted smooth representatives;
+the unweighted normals are read only at nonzero weight. -/
+theorem exists_pulse_step_material_prices (J m : ℕ) (ψ : Xₛ → ℝ) (K O : Set Xₛ)
+    (hK : IsCompact K) (hO : IsOpen O) (hKO : K ⊆ O) (hψ : ContDiffOn ℝ ∞ ψ O)
+    (B a Rold Rnew : ℝ) (ha : 0<a) (hOld : 0≤Rold) (hNew : 0≤Rnew) :
+    ∃ C > (0:ℝ), ∀ (s r : Scale) (_ : (s:ℝ)≤r) (_ : (r:ℝ)≤1)
+      (S : Set Xₛ) (_ : S ⊆ K) (A A' : Xₛ → Fₛ)
+      (p : Xₛ → Vₛ) (w : Fin m → Xₛ → ℝ) (v : Fin m → Xₛ → Vₛ),
+      let weights := fun x i => w i x
+      let weak := fun x i => w i x • v i x
+      let u := fun x => PulseWindowRotation.unitDirection (PulseWindowAcceleration.acceleration
+        (p x) (weights x) (fun i => v i x) ((s:ℝ)⁻¹*ψ x))
+      ContDiffOn ℝ ∞ A O → ContDiffOn ℝ ∞ A' O →
+      (∀ x ∈ O, A x ∈ FirstJetClass.firstJets B a) → (∀ x ∈ O, ‖A' x-A x‖ ≤ a/6) →
+      WeightedJetBound J r S A Rold → WeightedJetBound J s S A' Rnew →
+      ContDiffOn ℝ ∞ p O → ContDiffOn ℝ ∞ weights O → ContDiffOn ℝ ∞ weak O →
+      WeightedJetBound J r S p Rold → WeightedJetBound J r S weights Rold →
+      WeightedJetBound J r S weak Rold →
+      (∀ x ∈ O, inner ℝ (p x) (p x)=1 ∧ (∀ i, |w i x| ≤ 1) ∧
+        (∀ i, w i x ≠ 0 → inner ℝ (p x) (v i x)=0 ∧ inner ℝ (v i x) (v i x)=1)) →
+      (∀ x ∈ O, p x ∈ firstJetNormal (A x) ∧
+        ∀ i, w i x ≠ 0 → v i x ∈ firstJetNormal (A x)) →
+      ∀ {ι : Type*} (X : ι → Xₛ → Vₛ),
+      (∀ i, ContDiffOn ℝ ∞ (X i) O ∧ WeightedJetBound J r S (X i) Rold ∧
+        ∀ x ∈ O, X i x ∈ firstJetNormal (A x)) →
+      let moved := fun i x => actualPolarOperator (firstJetNormal (A' x)).starProjection
+        (firstJetNormal (A x)).starProjection (PulseRotation.rotation (p x) (u x) (X i x))
+      ∀ i, ContDiffOn ℝ ∞ (moved i) O ∧ WeightedJetBound J s S (moved i) C ∧
+        ∀ x ∈ O, moved i x ∈ firstJetNormal (A' x) := by
+  obtain ⟨H,hH,rotate⟩ := exists_pulse_working_material_prices (rn:=ns) (rv:=vs)
+    J m ψ K O hK hO hKO hψ Rold hOld
+  let Q := max Rold (max Rnew H)
+  have qold : Rold≤Q := le_max_left _ _
+  have qnew : Rnew≤Q := (le_max_left _ _).trans (le_max_right _ _)
+  have qrot : H≤Q := (le_max_right _ _).trans (le_max_right _ _)
+  obtain ⟨C,hC,polar⟩ := exists_adjacent_normal_material_prices (n:=ns) (N:=vs)
+    J B a Q ha (hNew.trans qnew)
+  refine ⟨C,hC,?_⟩
+  intro s r hsr hr S hSK A A' p w v weights weak u hA hA' cls gap bA bA' hp hw hv
+    bp bw bv geom normal ι X hX moved i
+  obtain ⟨hXi,bXi,nXi⟩ := hX i
+  let Y := fun x => PulseRotation.rotation (p x) (u x) (X i x)
+  have bsP := material_at_smaller_width hsr (le_rfl : Rold≤Rold) bp
+  have bsW := material_at_smaller_width hsr (le_rfl : Rold≤Rold) bw
+  have bsV := material_at_smaller_width hsr (le_rfl : Rold≤Rold) bv
+  have bsX := material_at_smaller_width hsr (le_rfl : Rold≤Rold) bXi
+  obtain ⟨hY,bY⟩ := rotate s (hsr.trans hr) S hSK p w v (X i) hp hw hv hXi geom bsP bsW bsV bsX
+  have nY (x : Xₛ) (hx : x∈O) : Y x ∈ firstJetNormal (A x) := by
+    let P := firstJetNormal (A x)
+    obtain ⟨hnp,hnv⟩ := normal x hx
+    have acc := weightedAcceleration_mem P (p x) (weights x) (fun j => v j x)
+      ((s:ℝ)⁻¹*ψ x) hnp hnv
+    have unit : u x ∈ P := P.smul_mem _ acc
+    exact pulseRotation_mem P (p x) (u x) (X i x) hnp unit (nXi x hx)
+  have paid := polar s O S hO (hSK.trans hKO) A A' Y hA hA' hY cls gap nY
+    (material_at_smaller_width hsr qold bA)
+    (material_at_smaller_width (le_rfl : (s:ℝ)≤s) qnew bA')
+    (material_at_smaller_width (le_rfl : (s:ℝ)≤s) qrot bY)
+  exact ⟨paid.1,paid.2,fun x hx => step_material_mem (A x) (A' x) (Y x) ha (cls x hx) (gap x hx)⟩
+
+end StepMaterialPrices
 
 section OrdinaryPhysicalInduction
 
@@ -1507,6 +1656,435 @@ theorem exists_ordinary_metric_budget (J : ℕ) (φ : Xₒ → ℝ) (K Ω : Set 
     simpa only [mul_assoc] using mul_le_mul_of_nonneg_left bound hK₀.le
 
 end OrdinaryPhysicalMetric
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Bundle Manifold Set GlobalEmbedding.Paper
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+
+variable {M : Type*} {n N m k : ℕ}
+local notation "X" => E n
+local notation "Y" => E N
+local notation "IY" => 𝓘(ℝ,E N)
+local notation "IR" => 𝓘(ℝ,ℝ)
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- The global slow debit of one ordinary step, on the original tangent bundle. -/
+def stageOrdinaryDebit (data : Recipe M m k) (i : Fin m) (u : ℝ) :
+    Phase1.CovariantTwoTensorField n M := fun x =>
+  (u^2 * (data.amplitude i x)^2) • SlowDebit.phaseSquare (n:=n) (data.phase i) x
+
+/-- Angular energy uses the acceleration built from the actual incoming
+state, including its spare and all active weak columns. -/
+def stagePulseDebit (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (h : State M N) (u : ℝ) : Phase1.CovariantTwoTensorField n M := fun x =>
+  (u^2 * ((data.pulseAmplitude x)^2 * PulseCompanion.energy (2*Real.pi)
+    (fun θ => pulseK data cols h (x,θ)))) • SlowDebit.phaseSquare (n:=n) data.pulsePhase x
+
+/-- The maps and slopes for the natural-number-indexed actual history. -/
+def historyMap (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (j : ℕ) : M → Y := (realize (n:=n) data cols F r μ rp up j).F
+
+def historySlope (μ : Fin m → ℝ) (up : ℝ) (j : ℕ) : ℝ :=
+  if hj : j<m then μ ⟨j,hj⟩ else if j=m then up else 0
+
+def historyDebit (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (j : ℕ) : Phase1.CovariantTwoTensorField n M :=
+  if hj : j<m then stageOrdinaryDebit (n:=n) data ⟨j,hj⟩ (μ ⟨j,hj⟩)
+  else if j=m then stagePulseDebit (n:=n) data cols (realize (n:=n) data cols F r μ rp up m) up
+  else 0
+
+theorem history_ordinary (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ) (i : Fin m) :
+    historyMap (n:=n) data cols F r μ rp up (i.val+1) =
+        ordinaryMap data cols (realize (n:=n) data cols F r μ rp up i.val) i (r i) (μ i) ∧
+      historySlope μ up i.val = μ i ∧
+      historyDebit (n:=n) data cols F r μ rp up i.val = stageOrdinaryDebit (n:=n) data i (μ i) := by
+  refine ⟨congrArg State.F (realize_ordinary (n:=n) data cols F r μ rp up i),?_,?_⟩ <;>
+    simp only [historySlope,historyDebit,dif_pos i.isLt]
+
+theorem history_pulse (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ) :
+    let h := realize (n:=n) data cols F r μ rp up m
+    historyMap (n:=n) data cols F r μ rp up (m+1) =
+        PulseGlobalRegularity.globalMap (n:=n) h.F (2*Real.pi) (pulseK data cols h)
+          data.pulseAmplitude data.pulsePhase rp up ∧
+      historySlope μ up m = up ∧
+      historyDebit (n:=n) data cols F r μ rp up m = stagePulseDebit (n:=n) data cols h up := by
+  intro h
+  refine ⟨congrArg State.F (realize_pulse (n:=n) data cols F r μ rp up),?_,?_⟩ <;>
+    simp only [historySlope,historyDebit,dif_neg (Nat.lt_irrefl m),if_pos rfl,h]
+
+theorem history_after_pulse (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    {j : ℕ} (hj : m<j) :
+    historyMap (n:=n) data cols F r μ rp up (j+1) = historyMap (n:=n) data cols F r μ rp up j ∧
+      historySlope μ up j = 0 ∧ historyDebit (n:=n) data cols F r μ rp up j = 0 := by
+  have hs : ¬j+1≤m := by omega
+  refine ⟨?_,?_,?_⟩
+  · simp only [historyMap,realize,if_neg hs,if_neg (Nat.not_le_of_gt hj)]
+  · simp only [historySlope,dif_neg (Nat.not_lt_of_ge hj.le),if_neg hj.ne']
+  · simp only [historyDebit,dif_neg (Nat.not_lt_of_ge hj.le),if_neg hj.ne']
+
+/-- Both tangent slots of a phase square use the actual inverse chart differential. -/
+theorem chartPhase_apply (φ : M → ℝ) (hφ : ContMDiff 𝓘(ℝ,E n) IR ∞ φ) (e : OpenPartialHomeomorph M X)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) (z : X) (hz : z∈e.target) (v : X) :
+    mvfderiv 𝓘(ℝ,E n) φ (e.symm z) (inverseChartTangent e z v) =
+      fderiv ℝ (φ ∘ (e.symm : X → M)) z v := by
+  have d := mvfderiv_comp_apply z ((hφ _).mdifferentiableAt (by simp))
+    ((contMDiffAt_symm_of_mem_maximalAtlas he hz).mdifferentiableAt (by simp))
+    ((NormedSpace.fromTangentSpace (𝕜:=ℝ) z).symm v)
+  rw [mvfderiv_eq_fderiv] at d
+  exact d.symm
+
+theorem historyDebit_ordinary_chart (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ) (i : Fin m)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (z : X) (hz : z∈e.target) (hφ : ContMDiff 𝓘(ℝ,E n) IR ∞ (data.phase i)) (v w : X) :
+    chartTensorField e (fun x => (historyDebit (n:=n) data cols F r μ rp up i.val x).toLinearMap₁₂)
+        z v w = (μ i)^2 * ordinaryDebit (data.amplitude i ∘ (e.symm : X → M))
+          (data.phase i ∘ (e.symm : X → M)) z v w := by
+  rw [(history_ordinary (n:=n) data cols F r μ rp up i).2.2]
+  change ((μ i)^2 * (data.amplitude i (e.symm z))^2) *
+      (mvfderiv 𝓘(ℝ,E n) (data.phase i) (e.symm z) (inverseChartTangent e z v) *
+       mvfderiv 𝓘(ℝ,E n) (data.phase i) (e.symm z) (inverseChartTangent e z w)) =
+    (μ i)^2 * ((data.amplitude i (e.symm z))^2 *
+      (fderiv ℝ (data.phase i ∘ (e.symm : X → M)) z v *
+       fderiv ℝ (data.phase i ∘ (e.symm : X → M)) z w))
+  rw [chartPhase_apply _ hφ e he z hz v,chartPhase_apply _ hφ e he z hz w,mul_assoc]
+
+theorem historyDebit_pulse_chart (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (z : X) (hz : z∈e.target) (hψ : ContMDiff 𝓘(ℝ,E n) IR ∞ data.pulsePhase) (v w : X) :
+    let h := realize (n:=n) data cols F r μ rp up m
+    let kphys := fun q : X × ℝ => pulseK data cols h (e.symm q.1,q.2)
+    chartTensorField e (fun x => (historyDebit (n:=n) data cols F r μ rp up m x).toLinearMap₁₂)
+        z v w = up^2 * PulseStageMetricBudget.debit kphys
+          (data.pulseAmplitude ∘ (e.symm : X → M)) (data.pulsePhase ∘ (e.symm : X → M)) z v w := by
+  intro h kphys
+  rw [(history_pulse (n:=n) data cols F r μ rp up).2.2]
+  let cost := (data.pulseAmplitude (e.symm z))^2 * PulseCompanion.energy (2*Real.pi)
+    (fun θ => pulseK data cols h (e.symm z,θ))
+  change (up^2 * cost) * (mvfderiv 𝓘(ℝ,E n) data.pulsePhase (e.symm z) (inverseChartTangent e z v) *
+      mvfderiv 𝓘(ℝ,E n) data.pulsePhase (e.symm z) (inverseChartTangent e z w)) =
+    up^2 * (cost * (fderiv ℝ (data.pulsePhase ∘ (e.symm : X → M)) z v *
+      fderiv ℝ (data.pulsePhase ∘ (e.symm : X → M)) z w))
+  rw [chartPhase_apply _ hψ e he z hz v,chartPhase_apply _ hψ e he z hz w,mul_assoc]
+
+section ActualHistory
+local notation "Target" => E (criticalDim n)
+
+/-- Read the actual history in native coordinates. The same inverse chart and
+affine point are used in both derivatives and the slow debit. -/
+theorem historyError_native_apply (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
+    (F : M → Target) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ) (j : ℕ)
+    (e : OpenPartialHomeomorph M X) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (c : X) (s : Scale) (y : X) (hy : c+(s:ℝ) • y∈e.target)
+    (h0 : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Target) ∞ (historyMap (n:=n) data cols F r μ rp up j))
+    (h1 : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Target) ∞ (historyMap (n:=n) data cols F r μ rp up (j+1)))
+    (v w : X) :
+    let maps := historyMap (n:=n) data cols F r μ rp up
+    let H := historyDebit (n:=n) data cols F r μ rp up
+    let σ := historySlope μ up
+    let z := c+(s:ℝ) • y
+    let D := fun i => fderiv ℝ (nativePosition (maps i ∘ (e.symm : X → M)) c s) y
+    chartTensorField e (ActualMetricHistory.stageError maps H σ j) z v w =
+      ((σ j)^2)⁻¹ * (inner ℝ (D (j+1) v) (D (j+1) w) - inner ℝ (D j v) (D j w) -
+        chartTensorField e (fun x => (H j x).toLinearMap₁₂) z v w) := by
+  intro maps H σ z D
+  change ((σ j)^2)⁻¹ *
+    (inducedMetric (I:=𝓘(ℝ,E n)) (maps (j+1)) (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w) -
+     inducedMetric (I:=𝓘(ℝ,E n)) (maps j) (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w) -
+     H j (e.symm z) (inverseChartTangent e z v) (inverseChartTangent e z w)) = _
+  have old := native_inducedMetric_apply (maps j) h0 e he c s y hy v w
+  have next := native_inducedMetric_apply (maps (j+1)) h1 e he c s y hy v w
+  change inner ℝ (D j v) (D j w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps j) (e.symm z)
+    (inverseChartTangent e z v) (inverseChartTangent e z w) at old
+  change inner ℝ (D (j+1) v) (D (j+1) w) = inducedMetric (I:=𝓘(ℝ,E n)) (maps (j+1)) (e.symm z)
+    (inverseChartTangent e z v) (inverseChartTangent e z w) at next
+  rw [next,old] <;> rfl
+
+/-- The finite sum contains exactly the ordinary prefix and its one final pulse. -/
+theorem history_original_balance (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
+    (F : M → Target) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (g : Reference.Draft.Metric n M) (terminal : ℝ) (hT : 0<terminal)
+    (hμ : ∀ i, 0<μ i) (hp : 0<up) (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x) :
+    let maps := historyMap (n:=n) data cols F r μ rp up
+    let H := historyDebit (n:=n) data cols F r μ rp up
+    let σ := historySlope μ up
+    originalResidual g (maps (m+1)) x v w / terminal^2 =
+      (originalResidual g (maps 0) x v w - ∑ j ∈ Finset.range (m+1), H j x v w) / terminal^2 -
+        ∑ j ∈ Finset.range (m+1), (σ j / terminal)^2 *
+          ActualMetricHistory.stageError maps H σ j x v w := by
+  intro maps H σ
+  refine ActualMetricHistory.normalized_original_residual g maps H σ (m+1) terminal hT ?_ x v w
+  intro j hj
+  by_cases h : j<m
+  · simpa only [σ,historySlope,dif_pos h] using hμ ⟨j,h⟩
+  · have heq : j=m := by omega
+    subst j
+    simpa only [σ,historySlope,dif_neg h,if_pos rfl] using hp
+
+end ActualHistory
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Bundle Manifold Set Filter GlobalEmbedding.Paper
+open scoped Topology ContDiff InnerProductSpace BigOperators
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+section HeldChartPrice
+open Set Filter NativeAccelerationJets
+open scoped ContDiff BigOperators
+
+variable {hn hN : ℕ} {ι : Type*}
+local notation "Xₕ" => EuclideanSpace ℝ (Fin hn)
+local notation "Vₕ" => EuclideanSpace ℝ (Fin hN)
+local notation "Hₕ" => Xₕ →L[ℝ] Xₕ →L[ℝ] Vₕ
+
+/-- Finite physical representative of precisely the axes already purchased. -/
+def heldChart (rows : Finset ι) (amp phase : ι → Xₕ → ℝ) (column : ι → Xₕ → Vₕ)
+    (x : Xₕ) : Hₕ :=
+  ∑ i ∈ rows, (fderiv ℝ (phase i) x).smulRight
+    ((fderiv ℝ (phase i) x).smulRight (amp i x • column i x))
+
+theorem heldChart_apply (rows : Finset ι) (amp phase : ι → Xₕ → ℝ)
+    (column : ι → Xₕ → Vₕ) (x v z : Xₕ) :
+    heldChart rows amp phase column x v z =
+      ∑ i ∈ rows, (amp i x*fderiv ℝ (phase i) x v*fderiv ℝ (phase i) x z) • column i x := by
+  classical
+  simp only [heldChart,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,smul_smul]
+  apply Finset.sum_congr rfl
+  intro i _
+  congr 1 <;> ring
+
+/-- The prior model's bound is purchased from its finite coefficients and
+transported axes. The estimate has no dependence on the already realized
+slope or on the inverse of the product of preceding ratios. -/
+theorem heldChart_budget (J : ℕ) (r : Scale) (Ω S : Set Xₕ) (hΩ : IsOpen Ω) (hS : S⊆Ω)
+    (rows : Finset ι) (amp phase : ι → Xₕ → ℝ) (column : ι → Xₕ → Vₕ)
+    (A Φ R : ι → ℝ)
+    (ha : ∀ i∈rows, JetBudget J r Ω S (amp i) (A i))
+    (hφ : ∀ i∈rows, JetBudget J r Ω S (fderiv ℝ (phase i)) (Φ i))
+    (hc : ∀ i∈rows, JetBudget J r Ω S (column i) (R i)) :
+    JetBudget J r Ω S (heldChart rows amp phase column)
+      (∑ i∈rows, ((2:ℝ)^J)^3*(Φ i)^2*A i*R i) := by
+  classical
+  let row (i : ι) (x : Xₕ) := (fderiv ℝ (phase i) x).smulRight
+    ((fderiv ℝ (phase i) x).smulRight (amp i x • column i x))
+  have one (i : ι) (hi : i ∈ rows) : JetBudget J r Ω S (row i)
+      (((2:ℝ)^J)^3*(Φ i)^2*A i*R i) := by
+    have av := JetBudget.smul hΩ hS (ha i hi) (hc i hi)
+    have once := JetBudget.bilinear hΩ hS (ContinuousLinearMap.smulRightL ℝ Xₕ Vₕ)
+      ContinuousLinearMap.norm_smulRightL_le (hφ i hi) av
+    have twice := JetBudget.bilinear hΩ hS (ContinuousLinearMap.smulRightL ℝ Xₕ (Xₕ →L[ℝ] Vₕ))
+      ContinuousLinearMap.norm_smulRightL_le (hφ i hi) once
+    apply twice.le
+    exact le_of_eq (by ring)
+  refine ⟨ContDiffOn.sum (fun i hi => (one i hi).1),
+    Finset.sum_nonneg (fun i hi => (one i hi).2.1),?_⟩
+  intro j hj x hx
+  have hj' : (j : ℕ∞ω) ≤ J := by exact_mod_cast hj
+  change (r:ℝ)^j * ‖iteratedFDeriv ℝ j (fun y => ∑ i∈rows, row i y) x‖ ≤ _
+  rw [iteratedFDeriv_fun_sum_apply (fun i hi =>
+    ((one i hi).1.contDiffAt (hΩ.mem_nhds (hS hx))).of_le hj')]
+  calc
+    _ ≤ (r:ℝ)^j * ∑ i∈rows, ‖iteratedFDeriv ℝ j (row i) x‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg r.property.le _)
+    _ ≤ _ := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun i hi => (one i hi).2.2 j hj x hx
+
+end HeldChartPrice
+
+section GlobalHeldChart
+open Manifold Convergence.Smoothing
+open Set
+open scoped ContDiff BigOperators
+
+variable {M : Type*} {n N m k : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+theorem heldModel_chart_apply (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (st : State M N) (j : ℕ) (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hphase : ∀ i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (data.phase i))
+    (x : E n) (hx : x∈e.target) (v z : E n) :
+    let active := Finset.univ.filter (fun i : Fin m => i.val<j)
+    let chart := fun y : E n => e.symm y
+    heldChart active (fun i => data.amplitude i ∘ chart) (fun i => data.phase i ∘ chart)
+      (fun i => st.read (cols.measured i) ∘ chart) x v z =
+      heldModel data cols st j (e.symm x) (inverseChartTangent e x v) (inverseChartTangent e x z) := by
+  classical
+  intro active chart
+  rw [heldChart_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (_*_*_) • _ =
+    (data.amplitude i (e.symm x) * mvfderiv 𝓘(ℝ,E n) (data.phase i) (e.symm x)
+      (inverseChartTangent e x v) * mvfderiv 𝓘(ℝ,E n) (data.phase i) (e.symm x)
+        (inverseChartTangent e x z)) • _
+  rw [chartPhase_apply (data.phase i) (hphase i) e he x hx v,
+    chartPhase_apply (data.phase i) (hphase i) e he x hx z]
+
+end GlobalHeldChart
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Bundle Manifold GlobalEmbedding.Paper
+open scoped ContDiff BigOperators InnerProductSpace
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+variable {M : Type*} {n N m k : ℕ}
+local notation "Y" => E N
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- The working reader has an isometric restriction on the actual initial
+normal. The extension to the entire ambient space can have a kernel. -/
+def Carries.normalIsometry {F : M → Y} {h : State M N}
+    (held : Carries (n:=n) F h) (x : M) : normalSpace (I:=𝓘(ℝ,E n)) F x →ₗᵢ[ℝ] Y :=
+  ((h.G x).toLinearMap.comp (normalSpace (I:=𝓘(ℝ,E n)) F x).subtype).isometryOfInner
+    (fun v w => held.inner_eq x v w v.property w.property)
+
+/-- At a fixed material point the entire angle curve is the image under one
+linear map. Inactive weak vectors enter only through their zero weight. -/
+theorem pulseK_from_initial (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (h : State M N) (x : M) (θ : ℝ) :
+    pulseK data cols h (x,θ) = h.G x (pulseK data cols (start F) (x,θ)) := by
+  change PulseWindowAcceleration.acceleration (h.G x (cols.spare x)) (fun i => data.weight i x)
+    (fun i => h.G x (cols.weak i x)) θ =
+    h.G x (PulseWindowAcceleration.acceleration (cols.spare x) (fun i => data.weight i x)
+      (fun i => cols.weak i x) θ)
+  simp only [← PulseRotationBudget.modelAcceleration_actual,PulseRotationBudget.modelAcceleration,
+    map_add,map_sum,map_smul]
+
+/-- The angular energy entering the final pulse debit is exactly that of its
+initial profile, before any ordinary amplitude, physical width or working
+rotation is supplied. -/
+theorem pulseEnergy_from_initial (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (h : State M N) (hcols : cols.Valid (n:=n) data F)
+    (held : Carries (n:=n) F h) (x : M) (period : ℝ) :
+    PulseCompanion.energy period (fun θ => pulseK data cols h (x,θ)) =
+      PulseCompanion.energy period (fun θ => pulseK data cols (start F) (x,θ)) := by
+  let S := normalSpace (I:=𝓘(ℝ,E n)) F x
+  letI : CompleteSpace S := FiniteDimensional.complete ℝ S
+  let K₀ : ℝ → S := fun θ => ⟨pulseK data cols (start F) (x,θ),
+    pulseK_mem data cols F (start F) hcols (start_carries (n:=n) F) x θ⟩
+  let L : S →ₗᵢ[ℝ] Y := held.normalIsometry x
+  have curve : (fun θ => pulseK data cols h (x,θ)) = fun θ => L (K₀ θ) := by
+    funext θ
+    exact pulseK_from_initial data cols F h x θ
+  rw [curve,PulseTransport.energy_isometry L period K₀]
+  exact (PulseTransport.energy_isometry S.subtypeₗᵢ period K₀).symm
+
+/-- Genuine same-fiber H5/H6 identification, on the whole manifold. The
+ordinary rotations have already been included in the actual incoming state;
+the current pulse rotation does not enter its angular mean. -/
+theorem stagePulseDebit_from_initial (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (h : State M N) (hcols : cols.Valid (n:=n) data F)
+    (held : Carries (n:=n) F h) (up : ℝ) :
+    stagePulseDebit (n:=n) data cols h up = stagePulseDebit (n:=n) data cols (start F) up := by
+  funext x
+  unfold stagePulseDebit
+  rw [pulseEnergy_from_initial data cols F h hcols held x (2*Real.pi)]
+
+theorem historyPulseDebit_from_initial (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (F : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (hcols : cols.Valid (n:=n) data F)
+    (doors : ∀ j ≤ m, ProjectionDoor (n:=n) (historyMap (n:=n) data cols F r μ rp up j)
+      (historyMap (n:=n) data cols F r μ rp up (j+1))) :
+    historyDebit (n:=n) data cols F r μ rp up m =
+      stagePulseDebit (n:=n) data cols (start F) up :=
+  (history_pulse (n:=n) data cols F r μ rp up).2.2.trans
+    (stagePulseDebit_from_initial data cols F _ hcols
+      (realize_carries data cols F r μ rp up hcols doors m) up)
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Bundle Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+variable {M : Type*} {n N m k : ℕ}
+local notation "Y" => E N
+variable [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- All initial material columns use the same polar from the reference normal
+to the normal of this actual initial graph. Local weak columns retain their
+original weights and do not require a global normal frame. -/
+def InitialColumns.polarMove (cols : InitialColumns M N m k) (P F₀ : M → Y) :
+    InitialColumns M N m k where
+  measured i x := normalTransport (n:=n) P F₀ x (cols.measured i x)
+  spare x := normalTransport (n:=n) P F₀ x (cols.spare x)
+  weak i x := normalTransport (n:=n) P F₀ x (cols.weak i x)
+
+theorem weightedWeak_polarMove (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (P F₀ : M → Y) (i : Fin k) (x : M) :
+    data.weight i x • (cols.polarMove (n:=n) P F₀).weak i x =
+      normalTransport (n:=n) P F₀ x (data.weight i x • cols.weak i x) :=
+  ((normalTransport (n:=n) P F₀ x).map_smul (data.weight i x) (cols.weak i x)).symm
+
+theorem InitialColumns.Valid.polarMove {data : Recipe M m k} {cols : InitialColumns M N m k}
+    {P F₀ : M → Y} (valid : cols.Valid (n:=n) data P) (door : ProjectionDoor (n:=n) P F₀) :
+    (cols.polarMove (n:=n) P F₀).Valid (n:=n) data F₀ := by
+  refine ⟨fun i x => normalTransport_mem P F₀ door x _ (valid.measured_mem i x),
+    fun x => normalTransport_mem P F₀ door x _ (valid.spare_mem x),
+    fun i x hi => normalTransport_mem P F₀ door x _ (valid.weak_mem i x hi),?_,?_,?_,
+    valid.weight_abs,?_,?_,?_⟩
+  · intro i j x
+    exact (normalTransport_inner P F₀ door x _ _ (valid.measured_mem i x)
+      (valid.measured_mem j x)).trans (valid.measured_inner i j x)
+  · intro x
+    exact (normalTransport_inner P F₀ door x _ _ (valid.spare_mem x)
+      (valid.spare_mem x)).trans (valid.spare_inner x)
+  · intro i x
+    exact (normalTransport_inner P F₀ door x _ _ (valid.measured_mem i x)
+      (valid.spare_mem x)).trans (valid.measured_spare i x)
+  · intro i x hi
+    exact (normalTransport_inner P F₀ door x _ _ (valid.spare_mem x)
+      (valid.weak_mem i x hi)).trans (valid.spare_weak i x hi)
+  · intro j i x hi
+    exact (normalTransport_inner P F₀ door x _ _ (valid.measured_mem j x)
+      (valid.weak_mem i x hi)).trans (valid.measured_weak j i x hi)
+  · intro i x hi
+    exact (normalTransport_inner P F₀ door x _ _ (valid.weak_mem i x hi)
+      (valid.weak_mem i x hi)).trans (valid.weak_inner i x hi)
+
+theorem initialPulseDebit_polarMove (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (P F₀ : M → Y) (valid : cols.Valid (n:=n) data P) (door : ProjectionDoor (n:=n) P F₀)
+    (up : ℝ) :
+    stagePulseDebit (n:=n) data (cols.polarMove (n:=n) P F₀) (start F₀) up =
+      stagePulseDebit (n:=n) data cols (start P) up := by
+  let h : State M N := ⟨F₀,normalTransport (n:=n) P F₀⟩
+  have carries : Carries (n:=n) P h := ⟨normalTransport_mem P F₀ door,normalTransport_inner P F₀ door⟩
+  exact stagePulseDebit_from_initial data cols P h valid carries up
+
+/-- From the fixed reference profile all the way to the sole pulse of the
+realized family. Both the initial and the subsequent doors concern the
+actual maps, with no independent debit or energy supplied. -/
+theorem historyPulseDebit_polarMove (data : Recipe M m k) (cols : InitialColumns M N m k)
+    (P F₀ : M → Y) (r : Fin m → Scale) (μ : Fin m → ℝ) (rp : Scale) (up : ℝ)
+    (valid : cols.Valid (n:=n) data P) (door : ProjectionDoor (n:=n) P F₀)
+    (doors : let actual := cols.polarMove (n:=n) P F₀
+      ∀ j ≤ m, ProjectionDoor (n:=n) (historyMap (n:=n) data actual F₀ r μ rp up j)
+        (historyMap (n:=n) data actual F₀ r μ rp up (j+1))) :
+    historyDebit (n:=n) data (cols.polarMove (n:=n) P F₀) F₀ r μ rp up m =
+      stagePulseDebit (n:=n) data cols (start P) up :=
+  (historyPulseDebit_from_initial data (cols.polarMove (n:=n) P F₀) F₀ r μ rp up
+    (valid.polarMove door) doors).trans (initialPulseDebit_polarMove data cols P F₀ valid door up)
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end

@@ -332,6 +332,13 @@ def position (c : D) (s : Scale) (y : D) : V :=
     (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
       (p.accel i x).1 (p.accel i x).2 (nativePhase (p.phase i) c s y))
 
+private theorem position_fun (c : D) (s : Scale) :
+    p.position c s = fun y => ∑ i : ι, p.mask i (c + (s:ℝ) • y) •
+      p.transport i (c + (s:ℝ) • y) (harmonicPrimitive Finset.univ
+        (fun k : Fin 2 => (k.val : ℤ) + 1)
+        (p.accel i (c + (s:ℝ) • y)).1 (p.accel i (c + (s:ℝ) • y)).2
+        (nativePhase (p.phase i) c s y)) := rfl
+
 def fast (c : D) (s : Scale) (y : D) : D →L[ℝ] V :=
   let x := materialPoint c s y
   ∑ i : ι, (fderiv ℝ (p.phase i) x).smulRight
@@ -849,10 +856,10 @@ private theorem packet_analytic_budgets
     (fun o _ => ratiosτ o) O S tang.mask tang.transport tang.accel (fun _ => 0) old
     hO hSO hold hOld hmap hobs (fun o _ => hmτ o) (fun o _ => hTτ o) (fun o _ => huτ o)
   refine ⟨?_, ?_, ?_⟩
-  · dsimp only [MainPacket.position, MainPacket.fast, materialPoint, weight] at q9 ⊢
-    simpa only [order_eq,zero_add] using q9
-  · dsimp only [MainPacket.position, MainPacket.fast, materialPoint] at q10 ⊢
-    simpa only [order_eq,zero_add] using q10
+  · dsimp only [MainPacket.fast, materialPoint, weight] at q9 ⊢
+    simpa only [MainPacket.position_fun, order_eq, zero_add] using q9
+  · dsimp only [MainPacket.fast, materialPoint] at q10 ⊢
+    simpa only [MainPacket.position_fun, order_eq, zero_add] using q10
   · exact hY.1.differentiableOn (by simp)
 
 section OldNormalRows
@@ -1911,7 +1918,7 @@ private theorem master_axis_gram_mean (T : TerminalFourierData Reg Res Mode D W)
   rintro ⟨l',h'⟩ _
   simp only [inner_zero_left, inner_zero_right, real_inner_smul_left, real_inner_smul_right,
     real_inner_self_eq_norm_sq, hU, one_pow, mul_one, Real.inner_apply,
-    zero_add, zero_sub, mul_zero, mul_comm]
+    zero_add, zero_sub, mul_zero, mul_comm, one_mul]
 
 end InstalledPacket
 
@@ -2080,7 +2087,7 @@ private theorem meanValue_eq_packet (T : TerminalFourierData Reg Res Mode D W)
   rw [Fintype.sum_sum_type, axes] at h
   have weak :
       (∑ g : Unit, formalTrigMean (blockGram T data Q axis A x v w (.inl g))) =
-      formalTrigMean (T.residualGram data A x v w) := by
+      formalTrigMean (T.residualGram (n:=n) data A x (physicalSlot x v) (physicalSlot x w)) := by
     simpa only [Fintype.sum_unique] using weak_mean T data Q axis A x v w
   rw [weak] at h
   unfold TerminalFourierData.meanValue
@@ -2535,7 +2542,18 @@ theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fin
     rw [actual]
     funext o x
     cases o <;> rfl
-  obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w ph pp valid
+  have sameRows : baseRow T data = baseRow T base := by
+    funext i
+    cases i <;> rfl
+  have phBase : w.main.phase = materialPhase T base := by
+    rw [ph]
+    funext i x
+    simp only [materialPhase, sameRows]
+  have ppBase : w.main.eventPhase = materialEventPhase T base := by
+    rw [pp]
+    funext o x
+    simp only [materialEventPhase, sameRows]
+  obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w phBase ppBase valid
   have hsmall := bounds history prices
   have hcost : lead / C ^ 2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
     dsimp only [cost]
@@ -2563,7 +2581,7 @@ theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fin
     rw [abs_of_nonneg (sq_nonneg w.μ)] at scaled
     apply budget_congr valid.openDomain valid.observed scaled
     intro y _
-    change _ = w.μ^2 • ((w.μ^2)⁻¹ • _ - _)
+    simp only [Pi.smul_apply, Window.residual]
     rw [smul_sub, smul_smul, mul_inv_cancel₀ (pow_ne_zero 2 valid.μ_pos.ne'), one_smul]
   · intro y hy m h sine
     rw [actual, size]

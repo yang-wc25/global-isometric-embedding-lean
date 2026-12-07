@@ -110,11 +110,14 @@ private theorem ph_hessian_slot {U W : Type*} [NormedAddCommGroup U] [NormedSpac
     (hO.mem_nhds hx)).differentiableAt (by simp)
   have hs' := ((rslow.clm_apply (g:=fun _ => w) contDiffOn_const).contDiffAt
     (hO.mem_nhds hx)).differentiableAt (by simp)
-  have hG' := ((rG.comp_contDiffOn rq).contDiffAt (hO.mem_nhds hx)).differentiableAt (by simp)
+  have hG' : DifferentiableAt ℝ (fun y => G (q y)) x :=
+    ((rG.comp_contDiffOn rq).contDiffAt (hO.mem_nhds hx)).differentiableAt (by simp)
+  have hprod : DifferentiableAt ℝ (fun y => (fderiv ℝ θ y w) • G (q y)) x :=
+    hkw.smul hG'
   have dG : fderiv ℝ (fun y => G (q y)) x v =
       materialPart G u θ x v + (fderiv ℝ θ x v) • (fderiv ℝ G (q x) (0,1)) :=
     congrArg (fun L : Xₕ →L[ℝ] W => L v) hg
-  rw [← ph_hessian_eval _ _ _ _ hj, near.fderiv_eq, fderiv_add hs' (hkw.smul hG'),
+  rw [← ph_hessian_eval _ _ _ _ hj, near.fderiv_eq, fderiv_add hs' hprod,
     fderiv_fun_smul hkw hG']
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
     ContinuousLinearMap.smulRight_apply, dG, smul_add,
@@ -141,9 +144,13 @@ private theorem ph_normal_vertical₂ (m : ℕ) (p : Vₕ) (weights : Fin m → 
   rw [eq] at lift
   have hk := (PulseWindowAcceleration.acceleration_smooth p weights v).continuous
   have hp := PulseWindowAcceleration.acceleration_periodic p weights v
-  have hm := PulseWindowAcceleration.acceleration_mean_zero p weights v hw
+  have hm : periodMean (2*Real.pi) k = 0 :=
+    PulseWindowAcceleration.acceleration_mean_zero p weights v hw
   have real := (periodicPrimitive_hasDerivAt (2*Real.pi) (by positivity) k hk hp θ).const_smul b
-  exact lift.unique (by simpa only [hm,sub_zero] using real)
+  change HasDerivAt (fun t => b • periodicPrimitive (2*Real.pi) k t)
+    (b • (k θ - periodMean (2*Real.pi) k)) θ at real
+  rw [hm, sub_zero] at real
+  exact lift.unique real
 
 private theorem exists_pulse_hessian_prices (J m : ℕ) (ψ : Xₕ → ℝ) (K Ω : Set Xₕ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
@@ -239,7 +246,7 @@ private theorem exists_pulse_hessian_prices (J m : ℕ) (ψ : Xₕ → ℝ) (K �
   let L₂ := ContinuousLinearMap.snd ℝ Vₕ Vₕ
   have actual (x : Xₕ) : joint x = (Z x,Y x) := by
     dsimp only [joint,f,Function.comp_apply,q,u,mat,raw,jointPosition]
-    rw [PulseProfileBudget.fields_actual]
+    rw [PulseProfileBudget.fields_actual] <;> rfl
   have eqZ : Z = L ∘ joint := funext (fun x => (congrArg Prod.fst (actual x)).symm)
   have eqY : Y = L₂ ∘ joint := funext (fun x => (congrArg Prod.snd (actual x)).symm)
   have rZ : ContDiffOn ℝ ∞ Z O := by rw [eqZ]; exact L.contDiff.comp_contDiffOn rjoint
@@ -260,7 +267,8 @@ private theorem exists_pulse_hessian_prices (J m : ℕ) (ψ : Xₕ → ℝ) (K �
   have du : JetBudget J nativeScale O S (fderiv ℝ u) (t*M) := by
     refine ⟨(ru.fderiv_of_isOpen hO (m:=∞) (by simp)).of_le (by simp),pos.1,?_⟩
     intro j hj y hy
-    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using pos.2 j hj y hy
+    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv,u,pt,t,Function.comp_def]
+      using pos.2 j hj y hy
   have slowG : JetBudget J nativeScale O S (materialPart G u θ) (2^J*V₁*(t*M)) :=
     JetBudget.bilinear hO hSO (ContinuousLinearMap.compL ℝ Xₕ (Materials Vₕ m) (Vₕ × Vₕ))
       (ContinuousLinearMap.norm_compL_le ℝ Xₕ (Materials Vₕ m) (Vₕ × Vₕ)) bA du
@@ -295,9 +303,7 @@ private theorem exists_pulse_hessian_prices (J m : ℕ) (ψ : Xₕ → ℝ) (K �
     rw [vertical y hy,xi y hy]
   have rξ := rθ.fderiv_of_isOpen hO (m:=∞) (by simp)
   have rV := L.contDiff.comp_contDiffOn (rtop.comp_contDiffOn rq)
-  have rinner := ((ContinuousLinearMap.smulRightL ℝ Xₕ Vₕ).contDiff.comp_contDiffOn rξ).clm_apply rV
-  have rBp : ContDiffOn ℝ ∞ Bp O :=
-    ((ContinuousLinearMap.smulRightL ℝ Xₕ (Xₕ →L[ℝ] Vₕ)).contDiff.comp_contDiffOn rξ).clm_apply rinner
+  have rBp : ContDiffOn ℝ ∞ Bp O := rξ.smulRight (rξ.smulRight rV)
   have rPurchase := rBp.congr (fun _ hx => eqB hx)
   have rH := (rZ.fderiv_of_isOpen hO (m:=∞) (by simp)).fderiv_of_isOpen hO (m:=∞) (by simp)
   let err := fun y => fderiv ℝ (fderiv ℝ Z) y - purchase y
@@ -605,9 +611,14 @@ private theorem exists_pulse_polar_prices (J : ℕ) (a M : ℝ) (ha : 0<a) (hM :
       simpa only [one_smul] using perturbed_frame_lower (A x) (μ • W x) a 1 zero_le_one (hl x hx) tiny
     exact (UniformPolar.contDiffAt_normalProjection (A x+μ • W x) (a/2) (half_pos ha) lower
       ).comp_contDiffWithinAt x ((hA.add hWμ) x hx)
-  have regR : ContDiffOn ℝ ∞ (fun x => UniformPolar.transportRemainder (A x,μ • W x)) O :=
-    fun x hx => (UniformPolar.contDiffAt_transportRemainder (A x) (μ • W x) a ha
-      (hl x hx) (hgap x hx).le).comp_contDiffWithinAt x ((hA.prodMk hWμ) x hx)
+  have regR : ContDiffOn ℝ ∞ (fun x => UniformPolar.transportRemainder (A x,μ • W x)) O := by
+    intro x hx
+    have outer : ContDiffAt ℝ ∞ UniformPolar.transportRemainder (A x,μ • W x) :=
+      UniformPolar.contDiffAt_transportRemainder (A x) (μ • W x) a ha
+        (hl x hx) (hgap x hx).le
+    have inner : ContDiffWithinAt ℝ ∞ (fun y : Xp => (A y,μ • W y)) O x := by
+      simpa only [Pi.smul_apply] using (hA.prodMk hWμ) x hx
+    exact outer.comp_contDiffWithinAt x inner
   have regD : ContDiffOn ℝ ∞ Draw O := (regN.sub regP).sub regR
   have hδμ : μ≤δ := hμη.trans (min_le_left _ _)
   have hμ1 : μ≤1 := hμη.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -1061,7 +1072,7 @@ private theorem pulse_raw_transfer (J : ℕ) (O S : Set Xᵣ) (hO : IsOpen O) (h
     (bDU : JetBudget (J+1) nativeScale O S (fderiv ℝ U) (2*H))
     (same : ∀ y ∈ O, fderiv ℝ next (c+(s:ℝ) • y) = fderiv ℝ (P+μ • U) y) :
     WeightedJetBound (J+1) s ((fun y : Xᵣ => c+(s:ℝ) • y) '' S) (fderiv ℝ next) (R+2*H) := by
-  have scaleCost : |μ|*(2*H) ≤ 2*H := by
+  have scaleCost : |μ| * (2*H) ≤ 2*H := by
     rw [abs_of_nonneg hμ]
     exact mul_le_of_le_one_left bDU.2.1 hμ₁
   have priced := (JetBudget.add hO hSO bDP (JetBudget.const_smul hO hSO μ bDU)).le
@@ -1185,5 +1196,148 @@ theorem exists_physical_pulse_shape_and_raw_budget (J m : ℕ) (ψ : Xₛ → �
     (reserve _ (maps hy)) (hgap y hy)
 
 end PhysicalPulseShapeAndRaw
+
+section PrepaidPhysicalPulseStep
+
+open Set PulsePrimitive PulseCompanion PulseStageMetricBudget NativeAccelerationJets
+open NativeTangentialLeakageJets PolarGap GlobalEmbedding.NormalPolar
+open scoped BigOperators ContDiff Topology
+variable {fsN fsV : ℕ}
+local notation "Xₑ" => E fsN
+local notation "Vₑ" => E fsV
+local notation "Hessₑ" => Xₑ →L[ℝ] Xₑ →L[ℝ] Vₑ
+
+/-- A native observation over the preimage of the whole physical output window
+recovers the full weighted jet of the original field at that very radius. -/
+private theorem full_pulse_physical_budget {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (j : ℕ) (U : Set Xₑ) (s : Scale) (f : Xₑ → G) (P : ℝ) :
+    let pt := fun y : Xₑ => (0:Xₑ)+(s:ℝ) • y
+    let O := pt ⁻¹' U
+    JetBudget j nativeScale O O (f ∘ pt) P → JetBudget j s U U f P := by
+  intro pt O b
+  let invPt := fun x : Xₑ => (s:ℝ)⁻¹ • x
+  have hit (x : Xₑ) : pt (invPt x) = x := by simp [pt,invPt,smul_smul,s.property.ne']
+  have hinv : ContDiff ℝ j invPt := contDiff_id.const_smul _
+  have maps : MapsTo invPt U O := fun x hx => by change pt (invPt x) ∈ U; rwa [hit]
+  have reg := b.1.comp hinv.contDiffOn maps
+  refine ⟨reg.congr (fun x _ => by change f x = f (pt (invPt x)); rw [hit]), b.2.1, ?_⟩
+  intro k hk x hx
+  have paid := b.2.2 k hk (invPt x) (maps hx)
+  have scale := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+    f (0:Xₑ) (inv_ne_zero s.property.ne') k (invPt x)
+  simp only [inv_inv] at scale
+  change (1:ℝ)^k * ‖iteratedFDeriv ℝ k (fun y => f ((0:Xₑ)+(s:ℝ) • y)) (invPt x)‖ ≤ P at paid
+  rw [one_pow,one_mul,scale,norm_smul,Real.norm_of_nonneg (pow_nonneg s.property.le _)] at paid
+  change (s:ℝ)^k * ‖iteratedFDeriv ℝ k f (pt (invPt x))‖ ≤ P at paid
+  rwa [hit] at paid
+
+/-- Prepay the admissible amplitude of the actual pulse before the widths
+and map. The inputs are regular on the input buffer, and their numerical
+jet bounds are on the physical output window. Every point of that window
+receives the frame gap, shape error and the new first-jet budget. -/
+theorem exists_prepaid_physical_pulse_step (J m : ℕ) (ψ : Xₑ → ℝ) (K Ω : Set Xₑ)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
+    (B a R E₀ : ℝ) (ha : 0<a) (hR : 0≤R) (hE : 0≤E₀) :
+    ∃ C > (0:ℝ), ∃ δ > (0:ℝ), ∀ (U : Set Xₑ), IsOpen U → U ⊆ K →
+    ∀ (F p : Xₑ → Vₑ) (weights : Fin m → Xₑ → ℝ) (v : Fin m → Xₑ → Vₑ)
+      (b : Xₑ → ℝ) (model : Xₑ → Hessₑ) (s r : Scale) (L e : ℝ),
+      let μ := L*(s:ℝ)
+      let raw : Xₑ → PulseProfileBudget.Raw Vₑ m := fun x =>
+        (p x,(fun i => weights i x),(fun i => weights i x • v i x),b x)
+      let k := pulseAcceleration p weights v
+      let next := PulsePhysicalStage.physicalMap F (2*Real.pi) k b ψ s μ
+      let fitted := fun x => let ξ := fderiv ℝ ψ x
+        postTensor (actualPolarOperator (firstJetNormal (fderiv ℝ next x)).starProjection
+          (firstJetNormal (fderiv ℝ F x)).starProjection)
+          (model x + ξ.smulRight (ξ.smulRight (b x • k (x,(s:ℝ)⁻¹*ψ x))))
+      (s:ℝ)≤r → (r:ℝ)≤1 → 0<L → μ≤δ → 0≤e →
+      ContDiffOn ℝ ∞ F Ω → ContDiffOn ℝ ∞ raw Ω →
+      (∀ x ∈ Ω, fderiv ℝ F x ∈ FirstJetClass.firstJets B a) →
+      WeightedJetBound (J+2) r U (fderiv ℝ F) R → WeightedJetBound (J+2) r U raw R →
+      (∀ x∈U, ∑ i, weights i x = 1) →
+      JetBudget J r Ω U (oldError F L model) (E₀*e) →
+      JetBudget J s U U (oldError next L fitted) (C*(e+(s:ℝ)/(r:ℝ)+μ)) ∧
+      WeightedJetBound (J+1) s U (fderiv ℝ next) C ∧ ContDiffOn ℝ ∞ next U ∧
+      ∀ x∈U, ‖fderiv ℝ next x - fderiv ℝ F x‖ < a/6 ∧
+        fderiv ℝ next x ∈ FirstJetClass.firstJets (B+a/6) (a/2) := by
+  obtain ⟨C,hC,δ₀,hδ₀,shape⟩ := exists_physical_pulse_shape_and_raw_budget (N:=fsV)
+    J m ψ K Ω hK hΩ hKΩ hψ B a R E₀ ha hR hE
+  obtain ⟨H,hH,hess⟩ := exists_pulse_hessian_prices (phN:=fsV)
+    J m ψ K Ω hK hΩ hKΩ hψ B a R ha hR
+  let δ := min (min δ₀ 1) ((a/12)/(1+2*H))
+  have hδ : 0<δ := lt_min (lt_min hδ₀ zero_lt_one) (by positivity)
+  refine ⟨C,hC,δ,hδ,?_⟩
+  intro U hU hUK F p weights v b model s r L e μ raw k next fitted
+    hsr hr hL small he hF hRaw cls bF bRaw partition bError
+  have hμ : 0<μ := mul_pos hL s.property
+  have μ₁ : μ≤1 := small.trans ((min_le_left _ _).trans (min_le_right _ _))
+  have μ₀ : μ≤δ₀ := small.trans ((min_le_left _ _).trans (min_le_left _ _))
+  have μH : μ*(1+2*H) ≤ a/12 :=
+    (le_div_iff₀ (by positivity : 0<1+2*H)).mp (small.trans (min_le_right _ _))
+  let pt := fun y : Xₑ => (0:Xₑ)+(s:ℝ) • y
+  let O := pt ⁻¹' U
+  have aff : ContDiff ℝ ∞ pt := contDiff_const.add (contDiff_id.const_smul _)
+  have hO : IsOpen O := hU.preimage aff.continuous
+  have onto : pt '' O = U := by
+    apply Set.Subset.antisymm
+    · rintro _ ⟨y,hy,rfl⟩
+      exact hy
+    · intro x hx
+      have back : pt ((s:ℝ)⁻¹ • x) = x := by simp [pt,smul_smul,s.property.ne']
+      exact ⟨(s:ℝ)⁻¹ • x,show pt ((s:ℝ)⁻¹ • x)∈U by rwa [back],back⟩
+  have obs : MapsTo pt O K := fun _ hy => hUK hy
+  have maps : MapsTo pt O Ω := fun _ hy => hKΩ (obs hy)
+  have bDF : WeightedJetBound (J+2) r (pt '' O) (fderiv ℝ F) R := onto.symm ▸ bF
+  have braw : WeightedJetBound (J+2) r (pt '' O) raw R := onto.symm ▸ bRaw
+  have err : JetBudget J r Ω (pt '' O) (oldError F L model) (E₀*e) := onto.symm ▸ bError
+  have sum : ∀ y∈O, ∑ i, weights i (pt y)=1 := fun y hy => partition _ hy
+  let θ := nativePhase ψ (0:Xₑ) s
+  let Z := fun y => b (pt y) • twicePrimitive (2*Real.pi) (fun τ => k (pt y,τ)) (θ y)
+  let Y := fun y => tangentProfile (2*Real.pi) (fun τ => k (pt y,τ)) (b (pt y)) (θ y) •
+    TangentPrimitive.coefficient F (fderiv ℝ ψ) (pt y)
+  let unit := Z+μ • Y
+  let P := nativePosition F (0:Xₑ) s
+  obtain ⟨rZ,rY,bZ,bY,_,_⟩ := hess F p weights v b 0 s r O O hO Subset.rfl maps obs
+    hsr hr hF hRaw cls bDF braw sum
+  obtain ⟨_,_,_,_,jets⟩ := pulse_physical_jets F p weights v b ψ 0 s μ Ω O hΩ hO maps hF rZ rY
+  have low : WeightedJetBound (J+1) r (pt '' O) (fderiv ℝ F) R :=
+    ⟨bDF.1,fun j hj => bDF.2 j (by omega)⟩
+  obtain ⟨_,bu,_,_⟩ := pulse_input_budgets J Ω O O hΩ hO Subset.rfl F 0 s r hsr maps
+    R H E₀ e μ hμ.le μ₁ Z Y (oldError F L model) hF low bZ bY err
+  have rP : ContDiffOn ℝ ∞ P O :=
+    ((hF.comp aff.contDiffOn maps).sub (contDiffOn_const (c:=F 0))).const_smul ((s:ℝ)⁻¹)
+  have ru : ContDiffOn ℝ ∞ unit O := rZ.add (rY.const_smul μ)
+  have gap (y : Xₑ) (hy : y∈O) : ‖fderiv ℝ next (pt y) - fderiv ℝ F (pt y)‖ < a/6 := by
+    have dP := (rP.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    have du := (ru.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    have dF : fderiv ℝ P y = fderiv ℝ F (pt y) :=
+      CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv F 0 s y
+        ((hF.contDiffAt (hΩ.mem_nhds (maps hy))).differentiableAt (by simp))
+    have diff : fderiv ℝ next (pt y) - fderiv ℝ F (pt y) = μ • fderiv ℝ unit y := by
+      rw [(jets y hy).1,← dF]
+      change fderiv ℝ (P+μ • unit) y - fderiv ℝ P y = μ • fderiv ℝ unit y
+      rw [fderiv_add dP (du.const_smul μ), fderiv_const_smul du μ]
+      abel
+    have amount : ‖fderiv ℝ unit y‖ ≤ 2*H := by
+      simpa only [nativeScale,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        bu.2.2 0 (Nat.zero_le _) y hy
+    rw [diff,norm_smul,Real.norm_of_nonneg hμ.le]
+    calc
+      _ ≤ μ*(2*H) := mul_le_mul_of_nonneg_left amount hμ.le
+      _ ≤ μ*(1+2*H) := mul_le_mul_of_nonneg_left (by linarith) hμ.le
+      _ ≤ a/12 := μH
+      _ < a/6 := by linarith
+  obtain ⟨shapeNative,rawNew,regNew,clsNew⟩ := shape F p weights v b model 0 s r L μ e O O
+    hO Subset.rfl maps obs hsr hr hL rfl μ₀ he hF hRaw cls bDF braw sum err gap
+  have native : JetBudget J nativeScale O O (oldError next L fitted ∘ pt)
+      (C*(e+(s:ℝ)/(r:ℝ)+μ)) := shapeNative
+  refine ⟨full_pulse_physical_budget J U s (oldError next L fitted) _ native,
+    onto ▸ rawNew,onto ▸ regNew,?_⟩
+  intro x hx
+  rw [← onto] at hx
+  obtain ⟨y,hy,rfl⟩ := hx
+  exact ⟨gap y hy,clsNew y hy⟩
+
+end PrepaidPhysicalPulseStep
 
 end CriticalEmbedding.Installation.PulseStageShapeBudget
