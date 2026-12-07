@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.D",
+  "status": "PROPOSED_INTERFACE_SOURCE_GRAPH",
+  "direct_roots": [
+    "CriticalEmbedding.Stress.ReferenceNormalSphereSpray",
+    "CriticalEmbedding.Stress.LocalSphereSpan",
+    "CriticalEmbedding.Stress.SphereHemisphereChart",
+    "GlobalEmbedding.Paper.HilbertSchmidtCoordinateNorm"
+  ],
+  "project_modules": 24,
+  "project_source_bytes": 93816,
+  "internal_project_edges": 25,
+  "consumer_project_edges": 4,
+  "direct_Mathlib_import_edges": 38,
+  "distinct_direct_Mathlib_roots": 33,
+  "reused_complete_source_GETs": 19,
+  "reused_source_bytes": 77683,
+  "fresh_complete_source_GETs": 5,
+  "fresh_source_bytes": 16133,
+  "source_pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "Mathlib_recursive_closure_checked": false,
+  "native_commands": 0,
+  "files": [
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceNormalSphereSpray",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "bytes": 9736,
+      "git_blob": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "CriticalEmbedding.Stress.LocalSphereVariations",
+        "CriticalEmbedding.Stress.ReferenceNormalVariations"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+        "Mathlib.Geometry.Manifold.Algebra.Structures",
+        "Mathlib.Geometry.Manifold.Algebra.SMul"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.LocalSphereVariations",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/Stress/LocalSphereVariations.lean",
+      "bytes": 8998,
+      "git_blob": "e657d3ca57626fa04b77a4516295b18e0eceacbb",
+      "sha256": "525ed04c3df71de2c118d69b19a809870eedacd71e61a0fd5f5b17b0ef80e224",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SpherePaths"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceNormalVariations",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+      "bytes": 5409,
+      "git_blob": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+      "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.ImmersionNormalRank",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection"
+      ],
+      "mathlib_imports": [
+        "Mathlib.LinearAlgebra.Dimension.Free"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SpherePaths",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/Stress/SpherePaths.lean",
+      "bytes": 7530,
+      "git_blob": "8686819d0487518e6455513ac1e5c7bfa2229a81",
+      "sha256": "8531f639cc48165d93e556dbda6610522b417af0561c50e5182da75fab074463",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SphereEvaluation"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SphereEvaluation",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/Stress/SphereEvaluation.lean",
+      "bytes": 10465,
+      "git_blob": "d82399d384fbb856b52a5a44f4c257ce3f8cc303",
+      "sha256": "68761c76016ce9c419a9bbbb85ae4b078c68e0e81d25de8dfefd2b1e00938431",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.LinearAlgebra.StdBasis"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.ImmersionNormalRank",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean",
+      "bytes": 1967,
+      "git_blob": "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3",
+      "sha256": "92e956bc161e0f26adc930d99f09351331656eb54370a60623e131a90d94f966",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.NormalSpace"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "bytes": 1930,
+      "git_blob": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+      "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalSpace",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean",
+      "bytes": 1312,
+      "git_blob": "aff5de2978e28c6242b49dc06f9a9988f9b0a9df",
+      "sha256": "99246da53a7014ecb154299b6303634f458a1e9fc2b9e5e030be3b0d5464ab04",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Orthogonal",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Geometry.Manifold.MFDeriv.Basic"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+      "bytes": 2569,
+      "git_blob": "fa024241bf9f87b1e977b222ed8ab9f7d25e7b34",
+      "sha256": "486cabd8310b79210fff5354f1ac6747dc6956f04541b67b17bb4ba9d705f4b3",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+      "bytes": 1483,
+      "git_blob": "9056fd07dc9437b8cffc8c813b5099cac2bff893",
+      "sha256": "9fae2f71be9fe2679291f9674d1d08d433c829c01dd6c4319c3d9358d9413c5e",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FixedChartNormalRange",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean",
+      "bytes": 2496,
+      "git_blob": "05bfe95638563821358eb05b92ac1a71d5f8fae7",
+      "sha256": "7ff35b814fd376e1d3d58a7d9ed0c16692c7eb8a8ee140b2906e7e96ae5fc15f",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.NormalSpace",
+        "GlobalEmbedding.Paper.GeneralChartPushforward"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+      "bytes": 2320,
+      "git_blob": "a846fe5f64c2d49e593e20ef4e875db28282a5e8",
+      "sha256": "7b458c0cde73877fbe18d16d7afa5ace422c45cd4a8574d5692e514663e4ef31",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.GeneralChartPushforward"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean",
+      "bytes": 1914,
+      "git_blob": "5049aaf37b68c4784c68d2e64213116d468bf0ee",
+      "sha256": "e640d57d16496233413ac78f96bb86c066796b71f55c228b83507191bfb904fe",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.EuclideanDist"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean",
+      "bytes": 1369,
+      "git_blob": "7318a04e0656b3685db978ce6f32795577f55335",
+      "sha256": "58d3b8f976fcf3a5ce7c30e6ad2658de869facf754ead1b362c789f2092687ee",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [],
+      "mathlib_imports": [
+        "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.GeneralChartPushforward",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean",
+      "bytes": 3322,
+      "git_blob": "6ad94d22d93c634b6347e14e6351a48576a598a7",
+      "sha256": "9e6ad83de65f32bd4aa34e46bbb3f43171b2b2003af773b2d112447d4ed17ab5",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean",
+      "bytes": 2021,
+      "git_blob": "2cbbe9a9394895557b8c18d49a65cfff92252753",
+      "sha256": "95cacce422a45fa21bc72b6d73a6cc40b933476ba830cb5b4e244adb5428d664",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.NormalProjectionGramFormula"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.NormalProjectionGramFormula",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/NormalProjectionGramFormula.lean",
+      "bytes": 2065,
+      "git_blob": "a1718c2cd78ec883445e3d3e872db82ba52d5846",
+      "sha256": "9bd89cc4d13fd38f5605bd9964930574bbc04dbe8c96c5f63cb5d228762e0782",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [
+        "GlobalEmbedding.Paper.FrameGramInvertible"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FrameGramInvertible",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean",
+      "bytes": 2127,
+      "git_blob": "5e204c07b606c0117bbdc5d8d9bd01a7b6718bc1",
+      "sha256": "14dfad56289b65c275b4886f7a6eabfd54aea1a02c5235cd7701d4b7bb273590",
+      "source_read": "complete root GET during SR1.O phase one, reused as immutable bytes",
+      "project_imports": [],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SphereHemisphereChart",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "01912b9049490f5d69adea9fed2a1d1c4feb215e",
+      "path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+      "bytes": 8650,
+      "git_blob": "f64380ca9cca98215e130b33db262937c964d8c5",
+      "sha256": "469e02967d52a057ee32596d02f96fe90826dd5bfec7dc929197eb5b6ad5b6b4",
+      "source_read": "complete root GET during SR1.R phase one, reused as immutable bytes",
+      "project_imports": [
+        "CriticalEmbedding.Stress.SpherePaths"
+      ],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Stress.LocalSphereSpan",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "d9e0b483d92218f12fa2564b7f42c58727379e20",
+      "path": "CriticalEmbedding/Stress/LocalSphereSpan.lean",
+      "bytes": 10155,
+      "git_blob": "46c959389040a66d3b68f07d85d4880934bfb6c0",
+      "sha256": "8e36367e4af5980c421ab2a650d8222e72a3ed71316f605fa96bca81dbddb3df",
+      "source_read": "fresh complete root GET for SR1.D interface design",
+      "project_imports": [
+        "CriticalEmbedding.Stress.LocalSphereVariations"
+      ],
+      "mathlib_imports": [
+        "Mathlib.LinearAlgebra.Dimension.Free"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEquiv",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/HilbertSchmidtCoordinateEquiv.lean",
+      "bytes": 2077,
+      "git_blob": "34c1be19efdfb5a6340099d75a8cf75d9834d115",
+      "sha256": "88774a1b1a430ec38bd038ae045793e63da54413322a0dca385cfdcb6e4406a4",
+      "source_read": "fresh complete root GET for SR1.D interface design",
+      "project_imports": [],
+      "mathlib_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "module": "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluation",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/HilbertSchmidtCoordinateEvaluation.lean",
+      "bytes": 1042,
+      "git_blob": "389d3ea9d56ec7ca4c28ec0f856eafebb0610612",
+      "sha256": "48df0db4dea832c2e35bc7c223bdac6d3f9729df3e51983a15c15119387e8cd1",
+      "source_read": "fresh complete root GET for SR1.D interface design",
+      "project_imports": [
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEquiv"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluationFormula",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/HilbertSchmidtCoordinateEvaluationFormula.lean",
+      "bytes": 943,
+      "git_blob": "484dff1ada887d11f16dd2dc7a4aaa47e805ce7a",
+      "sha256": "a37e053d2afaebdbfa444923235dea0de2a5ccca56e7d31a29dd4d538cd42e2a",
+      "source_read": "fresh complete root GET for SR1.D interface design",
+      "project_imports": [
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluation"
+      ],
+      "mathlib_imports": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.HilbertSchmidtCoordinateNorm",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/HilbertSchmidtCoordinateNorm.lean",
+      "bytes": 1916,
+      "git_blob": "989b195e3cf2396f77ace0ee93fbc428a04857b4",
+      "sha256": "6a386788f1bc821d9096f60192a426b81219e7f5930f7e434475732193dc502a",
+      "source_read": "fresh complete root GET for SR1.D interface design",
+      "project_imports": [
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluationFormula"
+      ],
+      "mathlib_imports": []
+    }
+  ]
+}

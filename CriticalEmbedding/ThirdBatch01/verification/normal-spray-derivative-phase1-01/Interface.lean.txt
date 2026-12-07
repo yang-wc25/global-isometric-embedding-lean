@@ -1,0 +1,22 @@
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+import CriticalEmbedding.Stress.LocalSphereSpan
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import GlobalEmbedding.Paper.HilbertSchmidtCoordinateNorm
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.Stress
+
+universe u v w z
+
+example {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hr : 0 < R y) :
+    let P := EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)
+    ∃ L : P →L[ℝ] P,
+      HasFDerivAt (fun a : P ↦
+        (referenceNormalSphereSpray (I := I) f π R χ A a 1 y).toContinuousLinearMap) L 0 ∧
+      ∀ a : P, L a =
+        (referenceNormalSphereTangent (I := I) f π R χ A a y).toContinuousLinearMap
