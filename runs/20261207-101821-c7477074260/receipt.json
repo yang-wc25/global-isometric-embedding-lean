@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T10:22:24Z",
+  "commit_sha": "ae0f3db2a358b6fbbc08172fff66f872832ed58e",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 1741,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+    "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
+    "CriticalEmbedding.ThirdBatch09.full_normal_row_readings_zero_iff_true_second_form_zero"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch09/PhysicalStressImage.lean": {
+      "bytes": 6681,
+      "git_blob_sha": "f465332c81f653c133fc30c0aa8287aef5a093e3"
+    },
+    "CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean": {
+      "bytes": 3951,
+      "git_blob_sha": "7e721ebed2bb740c9cc65d7801b1e32dc781845f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch09.PhysicalStressImage CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+      "exit_code": 1,
+      "duration_sec": 204.06,
+      "output_bytes": 61961
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 247.16
+}
