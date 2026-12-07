@@ -170,14 +170,14 @@ def PhysicalQuarticComponentSolves (r : ℕ) (β : ℝ) (p : State)
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   let m := (b (r+1)).grade
   let t := Real.sqrt p.amplitude
   let F := installedPosition Fstar pair.1 σ
   let solve := fun (i : Fin 4) (H : Tensor) (out : Set (QuarticWeight n M)) ↦
-    QuarticComponentSolve G.chart (A.observationSet c s) i H F m t σ p.amplitude v (K i) (L i) out
+    QuarticComponentSolve (G).chart (A.observationSet c s) i H F m t σ p.amplitude v (K i) (L i) out
   let good := fun (i : Fin 4) (H : Tensor) (W : QuarticWeight n M) ↦
-    ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W F (G.chart a) z m t σ
+    ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W F ((G).chart a) z m t σ
       p.amplitude v (K i) (L i))
   solve 0 0 selected.primary ∧
     (∀ P ∈ selected.primary, good 0 0 P → solve 1 (quarticSecondForcing pair.2 P) (selected.second P)) ∧

@@ -90,8 +90,8 @@ theorem PhysicalIterationStandard.native_history_jet_le
   have row := standard.1.tensor i y hy k order
   have smooth : ContMDiff IM IY ∞ (installedPosition Fstar p.position ((s : ℝ)*μ)) :=
     hstar.add (contMDiff_const_rescale p.position p.smooth ((s : ℝ)*μ))
-  have target : y ∈ (G.chart i).target := G.outer_window_subset_target i hy
-  rw [normalizedTransferDemand_jet_eq g _ _ smooth (G.chart i) (G.maximal i)
+  have target : y ∈ ((G).chart i).target := (G).outer_window_subset_target i hy
+  rw [normalizedTransferDemand_jet_eq g _ _ smooth ((G).chart i) ((G).maximal i)
     y target k p.width p.positive] at row
   have weighted : p.width^k * ‖iteratedFDeriv ℝ k
       (chartHistoryTensor g ((s : ℝ)*μ) (installedPosition Fstar p.position ((s : ℝ)*μ))
@@ -120,7 +120,7 @@ theorem PhysicalIterationStandard.original_residual_jet_le
   let F := installedPosition Fstar p.position ((s : ℝ)*μ)
   have smooth : ContMDiff IM IY ∞ F :=
     hstar.add (contMDiff_const_rescale p.position p.smooth ((s : ℝ)*μ))
-  have target : y ∈ (A.nativeCharts c s i).target := G.outer_window_subset_target i hy
+  have target : y ∈ (A.nativeCharts c s i).target := (G).outer_window_subset_target i hy
   have physical : c i + (s : ℝ) • y ∈ (A.chart i).target := target
   have native := PhysicalIterationStandard.native_history_jet_le A c s hs B g Fstar μ
     hstar grades standard k hk i y hy

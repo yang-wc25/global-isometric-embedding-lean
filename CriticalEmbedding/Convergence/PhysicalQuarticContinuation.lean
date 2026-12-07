@@ -390,9 +390,9 @@ def PhysicalQuarticPacketSolve (r : ℕ) (β : ℝ) (p : State) : Prop :=
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   ∃ Q : QuarticPacketFamily n M, ∀ a, ∀ z ∈ A.observationSet c s a,
-    Nonempty (QuarticPacketPrices Q pair.2 (installedPosition Fstar pair.1 σ) (G.chart a) z (b r)
+    Nonempty (QuarticPacketPrices Q pair.2 (installedPosition Fstar pair.1 σ) ((G).chart a) z (b r)
       (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v)
 
 /-- The finite solution of the four forcing equations supplies exactly the
@@ -406,10 +406,10 @@ theorem physicalCorrection_of_quarticPackets (hstar : ContMDiff IM IY ∞ Fstar)
       (∀ x, ‖U x‖ ≤ (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ)) ∧
       ∀ a, ∀ z ∈ A.observationSet c s a,
         ExitCorrectionAt G (b r) (b (r+1)).grade g Fstar p.position U σ p.amplitude p.width
-          (p.amplitude ^ (blockExponent r + 2 * β)) (G.chart a) z := by
+          (p.amplitude ^ (blockExponent r + 2 * β)) ((G).chart a) z := by
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let t := Real.sqrt p.amplitude
   have ht : t^2 = p.amplitude := Real.sq_sqrt p.positive.le
@@ -419,23 +419,23 @@ theorem physicalCorrection_of_quarticPackets (hstar : ContMDiff IM IY ∞ Fstar)
   have hd := incoming_tensor_total_contMDiff g (installedPosition Fstar p.position σ) hfield p.positive.ne' d
     (originalTransferDemand_spec g (installedPosition Fstar p.position σ) σ p.amplitude p.positive)
   have pairSpec := smoothedCorrectionPair_spec (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.maximal G.subordinate G.cutoff (fun i ↦ (G.regular i).1)
-    (fun i ↦ (G.regular i).2.1) (fun i ↦ (G.regular i).2.2) p.position p.smooth d hd
+    (G).part (G).chart (G).maximal (G).subordinate (G).cutoff (fun i ↦ ((G).regular i).1)
+    (fun i ↦ ((G).regular i).2.1) (fun i ↦ ((G).regular i).2.2) p.position p.smooth d hd
   have hF : ContMDiff IM IY ∞ (installedPosition Fstar pair.1 σ) :=
     hstar.add (contMDiff_const_rescale _ pairSpec.2.2.1 σ)
   obtain ⟨Q, raw⟩ := solve
   have localReturn (a : ι) (z : X) (hz : z ∈ A.observationSet c s a) :
-      ‖Q.displacement t ((G.chart a).symm z)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ) ∧
+      ‖Q.displacement t (((G).chart a).symm z)‖ ≤ (b r).velocityPrice * p.amplitude ^ (2/5 : ℝ) ∧
       ExitCorrectionAt G (b r) (b (r+1)).grade g Fstar p.position (Q.displacement t)
-        σ p.amplitude p.width v (G.chart a) z := by
+        σ p.amplitude p.width v ((G).chart a) z := by
     obtain ⟨q⟩ := raw a z hz
-    have hz' : z ∈ (G.chart a).target := (G.regular a).2.2 hz
+    have hz' : z ∈ ((G).chart a).target := ((G).regular a).2.2 hz
     let P := fun i ↦ q.meanPrice i + ∑ j, q.packetPrice i j
-    have atom (i : Fin 4) := Q.native_bound i (G.chart a) (G.maximal a) z hz'
+    have atom (i : Fin 4) := Q.native_bound i ((G).chart a) ((G).maximal a) z hz'
       ((b (r+1)).grade + 2) v hv (q.meanPrice i) (q.packetPrice i) (q.mean i) (q.packet i)
     have hP (i : Fin 4) : 0 ≤ P i := (norm_nonneg _).trans (atom i).1
     have step := quartic_operation_of_finite_errors G (b r) r (b (r+1)).grade hm g Fstar p.position
-      hstar p.smooth Q.field Q.field_smooth (G.chart a) (G.maximal a) z hz' ht p.positive p.small.le hβ
+      hstar p.smooth Q.field Q.field_smooth ((G).chart a) ((G).maximal a) z hz' ht p.positive p.small.le hβ
       q.nonnegative P hP q.errorPrice q.velocityPrice q.comparisonPrice q.degree
       (fun i ↦ (atom i).1) (fun i ↦ (atom i).2) q.error
       (fun k hk i u w ↦ (q.slot k hk i u w).some.bound hF hσ hv hz')
@@ -444,8 +444,8 @@ theorem physicalCorrection_of_quarticPackets (hstar : ContMDiff IM IY ∞ Fstar)
   intro x
   obtain ⟨a, hsource, hwin⟩ := A.native_windows_cover c s x
   have hz := A.native_window_subset_cutoff c s hs a (subset_closure hwin)
-  have h := (localReturn a (G.chart a x) hz).1
-  rwa [(G.chart a).left_inv hsource] at h
+  have h := (localReturn a ((G).chart a x) hz).1
+  rwa [((G).chart a).left_inv hsource] at h
 
 /-- Finite continuation from a statewise finite packet solve. The same
 physical scale and atlas are used by the input class, smoothing pair,
@@ -461,7 +461,7 @@ theorem physicalFiniteContinuation_of_quarticPackets
     (thresholdClass : ∀ r, threshold r ≤ classPropagationThreshold G (b r))
     (thresholdExit : ∀ r, threshold r ≤ physicalExitThreshold G (b r))
     (observe : ∀ r a z, z ∈ A.observationSet c s a →
-      ExitObservation G (b r) (b (r + 1)).grade (G.chart a) z)
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
     (solve : ∀ r (p : State), PhysicalIterationStandard A c s hs b g Fstar σ r p →
       p.amplitude ≤ threshold r → ‖p.low A c s‖ < ρ →
       PhysicalQuarticPacketSolve A c s hs b g Fstar σ r (β r) p) :

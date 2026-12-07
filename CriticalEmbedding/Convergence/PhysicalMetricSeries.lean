@@ -193,13 +193,14 @@ theorem physicalMetricSeriesAt_of_budget (F U : ℕ → M → Y)
       _ ≤ ‖D j‖*‖V j‖ + ‖V j‖*‖D j‖ :=
         (norm_add_le _ _).trans (add_le_add (gramPair_opNorm _ _) (gramPair_opNorm _ _))
       _ ≤ B * (a j : ℝ) + (a j : ℝ) * B := add_le_add
-        (mul_le_mul (uniform j) (paid j) (norm_nonneg _) hB)
-        (mul_le_mul (paid j) (uniform j) (norm_nonneg _) (a j).property)
+        (mul_le_mul (uniform j) (paid j) (show 0 ≤ ‖V j‖ from norm_nonneg (V j)) hB)
+        (mul_le_mul (paid j) (uniform j) (show 0 ≤ ‖D j‖ from norm_nonneg (D j)) (a j).property)
       _ = _ := by ring
   have gram (j : ℕ) : ‖physicalGramAt (U j) x‖ ≤ (a j : ℝ)^2 := by
     have same : physicalGramAt (U j) x = (nativeRealInner Y).bilinearComp (V j) (V j) := by ext u w; rfl
     rw [same, pow_two]
-    exact (gramPair_opNorm _ _).trans (mul_le_mul (paid j) (paid j) (norm_nonneg _) (a j).property)
+    exact (gramPair_opNorm _ _).trans
+      (mul_le_mul (paid j) (paid j) (show 0 ≤ ‖V j‖ from norm_nonneg (V j)) (a j).property)
   have full (j : ℕ) : ‖physicalMetricChange F x j‖ ≤ 2*B*a j + (a j : ℝ)^2 := by
     rw [physicalMetricChange_split F U step hF hU x j]
     exact (norm_add_le _ _).trans (add_le_add (cross j) (gram j))

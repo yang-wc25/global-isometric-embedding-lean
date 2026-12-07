@@ -206,14 +206,14 @@ def PhysicalSuccessiveQuarticSolves (r : ℕ) (β : ℝ) (p : State)
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   let m := (b (r+1)).grade
   ∃ K L : ι → X → ℝ,
     (∀ a, ∀ z ∈ A.observationSet c s a, 0 ≤ K a z ∧ 4*K a z ≤ (b r).velocityPrice ∧
       4*L a z + 2^m*(10*(K a z)^2) ≤ (b r).comparisonPrice) ∧
     SuccessiveQuarticWeightSolvers pair.2 selected (fun i H W ↦
       ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W
-        (installedPosition Fstar pair.1 σ) (G.chart a) z m (Real.sqrt p.amplitude)
+        (installedPosition Fstar pair.1 σ) ((G).chart a) z m (Real.sqrt p.amplitude)
         σ p.amplitude v (K a z) (L a z)))
 
 theorem physicalQuarticPacketSolve_of_successiveWeights (r : ℕ) (β : ℝ) (p : State)
@@ -223,14 +223,14 @@ theorem physicalQuarticPacketSolve_of_successiveWeights (r : ℕ) (β : ℝ) (p 
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   obtain ⟨K, L, cap, solvers⟩ := supply
   obtain ⟨W, solved⟩ := solvers.exists_weights
   refine ⟨QuarticPacketFamily.ofWeights W, ?_⟩
   intro a z hz
   obtain ⟨nonneg, velocity, comparison⟩ := cap a z hz
   exact ⟨quarticPacketPrices_of_weightPrices W pair.2 (installedPosition Fstar pair.1 σ)
-    (G.chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
+    ((G).chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
     (K a z) (L a z) nonneg velocity comparison (fun i ↦ (solved i a z hz).some)⟩
 
 #print axioms QuarticPacketFamily.forcing_eq_of_prefix
@@ -268,10 +268,10 @@ def PhysicalIndividualQuarticSolves (r : ℕ) (β : ℝ) (p : State)
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   SuccessiveQuarticWeightSolvers pair.2 selected (fun i H W ↦
     ∀ a, ∀ z ∈ A.observationSet c s a, Nonempty (QuarticWeightPrices i H W
-      (installedPosition Fstar pair.1 σ) (G.chart a) z (b (r+1)).grade (Real.sqrt p.amplitude)
+      (installedPosition Fstar pair.1 σ) ((G).chart a) z (b (r+1)).grade (Real.sqrt p.amplitude)
       σ p.amplitude v (K i) (L i)))
 
 theorem physicalQuarticPacketSolve_of_individualWeights (r : ℕ) (β : ℝ) (p : State)
@@ -282,7 +282,7 @@ theorem physicalQuarticPacketSolve_of_individualWeights (r : ℕ) (β : ℝ) (p 
     PhysicalQuarticPacketSolve A c s hs b g Fstar σ r β p := by
   let d := originalTransferDemand g (installedPosition Fstar p.position σ) σ p.amplitude
   let pair := smoothedCorrectionPair (b r).grade (p.width * p.amplitude ^ (b r).ε)
-    G.part G.chart G.cutoff p.position d
+    (G).part (G).chart (G).cutoff p.position d
   let v := p.amplitude ^ (blockExponent r + 2 * β)
   have sub (P : Fin 4 → ℝ≥0) (i : Fin 4) : P i ≤ ∑ j, P j :=
     Finset.single_le_sum (f := P) (fun _ _ ↦ zero_le _) (Finset.mem_univ i)
@@ -299,7 +299,7 @@ theorem physicalQuarticPacketSolve_of_individualWeights (r : ℕ) (β : ℝ) (p 
   refine ⟨QuarticPacketFamily.ofWeights W, ?_⟩
   intro a z hz
   exact ⟨quarticPacketPrices_of_weightPrices W pair.2 (installedPosition Fstar pair.1 σ)
-    (G.chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
+    ((G).chart a) z (b r) (b (r+1)).grade (Real.sqrt p.amplitude) σ p.amplitude v
     (∑ i, K i : ℝ≥0) (∑ i, L i : ℝ≥0) (∑ i, K i : ℝ≥0).property vel cmp
     (fun i ↦ (solved i a z hz).some.enlarge p.positive.le (Real.rpow_nonneg p.positive.le _) (hsK i) (hsL i))⟩
 

@@ -66,14 +66,14 @@ theorem StandardPhysicalClass.physical_history_zero (b : TransferBlock) (g : Met
   let F := installedPosition Fstar W ((s : ℝ)*μ)
   have row := standard.tensor i y hy 0 (Nat.zero_le _)
   simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero] at row
-  have target : y ∈ (nativeChart (A.chart i) (c i) s).target := G.outer_window_subset_target i hy
-  have eq : chartTensorField (G.chart i) (originalTransferDemand g F ((s : ℝ)*μ) h).val y =
+  have target : y ∈ (nativeChart (A.chart i) (c i) s).target := (G).outer_window_subset_target i hy
+  have eq : chartTensorField ((G).chart i) (originalTransferDemand g F ((s : ℝ)*μ) h).val y =
       h⁻¹ • chartHistoryTensor g μ F (A.chart i) (c i + (s : ℝ) • y) := by
-    change chartTensorField (G.chart i) (h⁻¹ • ((((s : ℝ)*μ)^2)⁻¹ • originalResidual g F)) y = _
+    change chartTensorField ((G).chart i) (h⁻¹ • ((((s : ℝ)*μ)^2)⁻¹ • originalResidual g F)) y = _
     rw [chartTensorField_smul,chartTensorField_smul]
     change h⁻¹ • chartHistoryTensor g ((s : ℝ)*μ) F (nativeChart (A.chart i) (c i) s) y = _
     rw [physicalMultiplier_nativeHistory g F μ (A.chart i) (A.smoothChart i) (c i) s target]
-  change ‖chartTensorField (G.chart i) (originalTransferDemand g F ((s : ℝ)*μ) h).val y‖ ≤ 1 at row
+  change ‖chartTensorField ((G).chart i) (originalTransferDemand g F ((s : ℝ)*μ) h).val y‖ ≤ 1 at row
   rw [eq, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hh), ← div_eq_inv_mul] at row
   exact ((div_le_iff₀ hh).mp row).trans_eq (one_mul h)
 

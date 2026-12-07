@@ -224,7 +224,7 @@ structure PhysicalFiniteStep (β threshold : ℕ → ℝ) (ρ : ℝ) (r : ℕ) (
     (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ)
   correction : ∀ a, ∀ z ∈ A.observationSet c s a,
     ExitCorrectionAt G (b r) (b (r + 1)).grade g Fstar p.position (PhysicalIterationState.move p q)
-      μ p.amplitude p.width q.width (G.chart a) z
+      μ p.amplitude p.width q.width ((G).chart a) z
 
 theorem ExitCorrectionAt.mono {A : TransferAtlas n M ι} {b : TransferBlock} {m k : ℕ}
     {g : MetricData} {Fstar W U : M → Y} {μ h u v : ℝ} {e : OpenPartialHomeomorph M X} {z : X}
@@ -249,14 +249,14 @@ theorem standard (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
     (hβ : 2 * β r ≤ blockExponent r / 4096) (hm : (b r).grade ≤ (b (r + 1)).grade)
     (thresholdClass : threshold r ≤ classPropagationThreshold G (b r))
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade (G.chart a) z)
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
     PhysicalIterationStandard A c s hs b g Fstar μ r q := by
-  have covers (a : ι) : atlasTaylorWindow G.part G.chart a G.radius ⊆ A.observationSet c s a :=
+  have covers (a : ι) : atlasTaylorWindow (G).part (G).chart a (G).radius ⊆ A.observationSet c s a :=
     subset_closure.trans (A.native_window_subset_cutoff c s hs a)
-  have correction : ∀ a, ∀ z ∈ atlasTaylorWindow G.part G.chart a G.radius,
+  have correction : ∀ a, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
       ExitCorrectionAt G (b r) (b r).grade g Fstar p.position (PhysicalIterationState.move p q)
-        μ p.amplitude p.width (p.amplitude ^ (blockExponent r + 2 * β r)) (G.chart a) z := by
+        μ p.amplitude p.width (p.amplitude ^ (blockExponent r + 2 * β r)) ((G).chart a) z := by
     intro a z hz
     have h := (op.correction a z (covers a hz)).mono hm
     rwa [op.outgoing] at h
@@ -277,7 +277,7 @@ theorem priced (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
     (hβ : 2 * β r ≤ blockExponent r / 4096)
     (thresholdClass : threshold r ≤ classPropagationThreshold G (b r))
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade (G.chart a) z)
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
     PricedBlockStep (PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ)
       (PhysicalIterationStandard A c s hs b g Fstar μ) PhysicalIterationState.amplitude
@@ -305,14 +305,14 @@ theorem priced (hstar : ContMDiff IM IY ∞ Fstar) (hμ : μ ≠ 0)
 the finite analytic inputs for the compact high-history estimate. -/
 theorem exitOperation (hρ : 0 ≤ ρ)
     (observe : ∀ a, ∀ z ∈ A.observationSet c s a,
-      ExitObservation G (b r) (b (r + 1)).grade (G.chart a) z)
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
     (op : PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ r p q) :
     PhysicalExitOperation G (b r) (A.observationSet c s) r (b (r + 1)).grade g Fstar μ (β r) ρ
       PhysicalIterationState.position PhysicalIterationState.move PhysicalIterationState.amplitude
       PhysicalIterationState.width p q := by
   have low := (A.lowPosition_norm_le_iff c s p.position p.smooth hρ).mp op.low.le
-  have window : ∀ a, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow G.part G.chart a G.radius,
-      ‖iteratedFDeriv ℝ k (p.position ∘ (G.chart a).symm) z‖ ≤ ρ := by
+  have window : ∀ a, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
+      ‖iteratedFDeriv ℝ k (p.position ∘ ((G).chart a).symm) z‖ ≤ ρ := by
     intro a k hk z hz
     exact low a k hk z (A.native_window_subset_cutoff c s hs a (subset_closure hz))
   exact ⟨p.install q, p.move_smooth q, op.amplitude, op.outgoing,
@@ -333,14 +333,14 @@ theorem physicalFiniteContinuation_of_corrections
     (thresholdClass : ∀ r, threshold r ≤ classPropagationThreshold G (b r))
     (thresholdExit : ∀ r, threshold r ≤ physicalExitThreshold G (b r))
     (observe : ∀ r a z, z ∈ A.observationSet c s a →
-      ExitObservation G (b r) (b (r + 1)).grade (G.chart a) z)
+      ExitObservation G (b r) (b (r + 1)).grade ((G).chart a) z)
     (produce : ∀ r (p : State), PhysicalIterationStandard A c s hs b g Fstar μ r p →
       p.amplitude ≤ threshold r → ‖p.low A c s‖ < ρ →
       ∃ U : M → Y, ContMDiff IM IY ∞ U ∧
         (∀ x, ‖U x‖ ≤ (b r).velocityPrice * p.amplitude ^ (2 / 5 : ℝ)) ∧
         ∀ a, ∀ z ∈ A.observationSet c s a,
           ExitCorrectionAt G (b r) (b (r + 1)).grade g Fstar p.position U μ p.amplitude p.width
-            (p.amplitude ^ (blockExponent r + 2 * β r)) (G.chart a) z) :
+            (p.amplitude ^ (blockExponent r + 2 * β r)) ((G).chart a) z) :
     FiniteCorrectionContinuation (PhysicalFiniteStep A c s hs b g Fstar μ β threshold ρ)
       (PhysicalIterationStandard A c s hs b g Fstar μ) PhysicalIterationState.amplitude
       (PhysicalIterationState.low A c s) (fun r ↦ (b r).velocityPrice) threshold
@@ -372,7 +372,7 @@ theorem physicalFiniteContinuation_of_corrections
       rw [grades r]
       exact physicalOutputGrade_price r
     exact physicalExitMeasurements_higher G (b r) (A.observationSet c s)
-      (fun a ↦ (G.regular a).2.1) (fun a ↦ (G.regular a).2.2)
+      (fun a ↦ ((G).regular a).2.1) (fun a ↦ ((G).regular a).2.2)
       (TransferAtlas.ofBufferedScalarAtlas_cutoff_le_one A hA c s hs)
       r (b (r + 1)).grade (hm r) (heps r) highgrade g Fstar hstar hμ (hβ₀ r) (hβ r) hρ.le
       PhysicalIterationState.position PhysicalIterationState.move PhysicalIterationState.amplitude
@@ -391,8 +391,8 @@ width one. Only the installed reference's actual finite residual table is
 needed to start its tensor class. -/
 theorem physicalIterationStandard_first (hstar : ContMDiff IM IY ∞ Fstar)
     (h : ℝ) (hp : 0 < h) (hsmall : h < 1)
-    (initialError : ∀ a, ∀ z ∈ atlasTaylorWindow G.part G.chart a G.radius,
-      ∀ k ≤ (b 0).grade, ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ Fstar (G.chart a)) z‖ ≤ h) :
+    (initialError : ∀ a, ∀ z ∈ atlasTaylorWindow (G).part (G).chart a (G).radius,
+      ∀ k ≤ (b 0).grade, ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ Fstar ((G).chart a)) z‖ ≤ h) :
     PhysicalIterationStandard A c s hs b g Fstar μ 0 (PhysicalIterationState.first h hp hsmall) := by
   refine ⟨?_, ?_⟩
   · simpa only [PhysicalIterationState.first, PhysicalIterationState.width, Real.rpow_zero] using

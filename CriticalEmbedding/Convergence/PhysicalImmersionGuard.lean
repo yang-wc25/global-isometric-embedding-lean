@@ -71,6 +71,7 @@ theorem physicalImmersionGuard_of_lowPosition (A : BufferedScalarAtlas ι n M) (
     (hsmall : ‖A.lowPosition c s U hU‖ ≤ a/12) (i : ι) (y : X) (hy : y ∈ A.observationSet c s i)
     (hT : fderiv ℝ (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s) y ∈ firstJets B a) :
     PhysicalImmersionGuardAt (A.chart i) (c i) s μ B a F U y := by
+  unfold PhysicalImmersionGuardAt
   intro f f' T T'
   let q := A.nativeCharts c s i
   let w := U ∘ (q.symm : X → M)
@@ -208,6 +209,7 @@ theorem exists_uniformPhysicalImmersionGuard (g : Reference.Draft.Metric n M) (A
     have points (i : ι) (y : X) (hy : y ∈ A.observationSet c s i) :
         PhysicalImmersionGuardAt (A.chart i) (c i) s μ B a F U y := by
       have hphys : c i + (s : ℝ) • y ∈ tsupport (A.cutoff i) := by
+        change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
         rwa [nativeOuterCutoff_tsupport] at hy
       exact physicalImmersionGuard_of_lowPosition A c s hμ hμ1 ha F U hF hU hLU i y hy
         (firsts F hF herr i (c i) s y hphys)
