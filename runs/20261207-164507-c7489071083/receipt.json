@@ -1,0 +1,98 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:51:06Z",
+  "commit_sha": "b180139cf1544c0fcecb0ed27bcaad13c9d4134b",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 24,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeMaterialTransport",
+    "CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature",
+    "CriticalEmbedding.Endpoint.WhitenedPrimaryCutoff",
+    "CriticalEmbedding.Endpoint.NativeTerminalGeometry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.actual_whitened_transport_factor_with_section",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.ordinary_whitened_physical_trace_with_section",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_fixed_image_pivot",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_material_pivot_window",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeRoot_material_entries",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.whitenedHessian_material_entries",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.nativeMaterialOperator_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialCoefficients_same_physical_wave",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.native_material_coefficients_smooth",
+    "CriticalEmbedding.Endpoint.exists_compact_physical_gaussian_mass",
+    "CriticalEmbedding.Endpoint.angularSiteJet_broad_bound",
+    "CriticalEmbedding.Endpoint.angularSiteSample_jet",
+    "CriticalEmbedding.Endpoint.exists_joint_angular_spatial_price",
+    "CriticalEmbedding.Endpoint.exists_material_angular_spatial_strata",
+    "CriticalEmbedding.Endpoint.GaussianSourcePlan.native_mark_coefficients_ae",
+    "CriticalEmbedding.Endpoint.exists_original_hermitian_sampling",
+    "CriticalEmbedding.Endpoint.angular_spatial_rate_at_mesh",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observationCut_coframe",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_physical_annular_carrier",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.pulledPrimary_annular_component",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_whitened_cut_stress",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.cut_primary_metric_variation",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_material_cut_metric_native_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.primaryMetricJet_center_weight",
+    "CriticalEmbedding.Endpoint.native_window_old_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeMaterialTransport.lean": {
+      "bytes": 29757,
+      "git_blob_sha": "2e86794d71ae2888c949bada4a73a00cb7bb22e7"
+    },
+    "CriticalEmbedding/Endpoint/PhysicalAngularSpatialQuadrature.lean": {
+      "bytes": 48433,
+      "git_blob_sha": "d514fe1e47ea3d4037880eb11e6cc7520defe468"
+    },
+    "CriticalEmbedding/Endpoint/WhitenedPrimaryCutoff.lean": {
+      "bytes": 36292,
+      "git_blob_sha": "c5c6e079391d86c63e17a03f6c17b5a44083edd2"
+    },
+    "CriticalEmbedding/Endpoint/NativeTerminalGeometry.lean": {
+      "bytes": 34620,
+      "git_blob_sha": "1a1eac88f719a53ce8bc159135b90f99d1bd04ae"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Endpoint/PhysicalAngularSpatialQuadrature.lean:38: compact center plateau admit a common integrable Gaussian envelope. -/"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeMaterialTransport CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature CriticalEmbedding.Endpoint.WhitenedPrimaryCutoff CriticalEmbedding.Endpoint.NativeTerminalGeometry",
+      "exit_code": 1,
+      "duration_sec": 342.39,
+      "output_bytes": 1437091
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 365.81
+}
