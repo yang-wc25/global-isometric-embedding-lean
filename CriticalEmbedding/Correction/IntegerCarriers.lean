@@ -1872,6 +1872,38 @@ private theorem mixed_carrier_difference_jet_price
     _ = _ + _ := mul_add _ _ _
     _ ≤ _ := add_le_add hleft hright
 
+private structure MixedCarrierForwardMapRep {U : Type*} {V : Type*} {Y : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (K : ℝ) (p : U → ℝ) (s : U → V → Y) : Prop where
+  maps : ∃ (L : U →L[ℝ] Y) (R : V →L[ℝ] Y),
+    (∀ u, p u ≤ K * ‖u‖) ∧ (∀ u, ‖L u‖ ≤ K * ‖u‖) ∧
+    (∀ v, ‖R v‖ ≤ 1 * ‖v‖) ∧ ∀ u v, s u v = L u - R v
+
+private theorem mixed_carrier_forward_jet_price_of_representation
+    {D : Type*} {U : Type*} {V : Type*} {Y : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {K : ℝ} {p : U → ℝ} {s : U → V → Y} (rep : MixedCarrierForwardMapRep K p s)
+    {O : Set D} (hO : IsOpen O) {x : D} (hx : x ∈ O)
+    (f : D → U) (hf : ContDiffOn ℝ ∞ f O) (b : D → V) (hb : ContDiffOn ℝ ∞ b O)
+    (g : ℕ) (ell Δ P₀ P₁ B₁ : ℝ) (hell : 0 ≤ ell) (hK : 0 ≤ K)
+    (hf₀ : ‖f x‖ ≤ 4 * P₀)
+    (hfj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i f x‖ ≤ 4 * P₁ * Δ)
+    (hbj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i b x‖ ≤ B₁ * Δ) :
+    p (f x) ≤ 4 * K * P₀ ∧ ∀ i, 1 ≤ i → i ≤ g →
+      ell^i * ‖iteratedFDeriv ℝ i (fun y => s (f y) (b y)) x‖ ≤ (4*K*P₁+B₁)*Δ := by
+  obtain ⟨L, R, hp, hL, hR, hsplit⟩ := rep.maps
+  constructor
+  · exact (hp (f x)).trans ((mul_le_mul_of_nonneg_left hf₀ hK).trans_eq (by ring))
+  · intro i hi hig
+    calc
+      _ ≤ K*(4*P₁*Δ) + 1*(B₁*Δ) :=
+        mixed_carrier_difference_jet_price L R f b (fun y => s (f y) (b y))
+          (fun y => hsplit (f y) (b y)) O hO hf hb x hx i ell (4*P₁*Δ) (B₁*Δ) K
+          hell hK (hfj i hi hig) (hbj i hi hig) hL hR
+      _ = _ := by ring
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private theorem mixed_carrier_forward_symbol_maps
@@ -1879,20 +1911,17 @@ private theorem mixed_carrier_forward_symbol_maps
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
     let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
-    ∃ (Fp : StrongDual ℝ (Eu n) →L[ℝ]
-        (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S)
-      (Fb : (S →L[ℝ] Eu k) →L[ℝ]
-        (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S),
-      (∀ η, ‖coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S)‖ ≤ Kj * ‖η‖) ∧
-      (∀ η, ‖Fp η‖ ≤ Kj * ‖η‖) ∧
-      (∀ d, ‖Fb d‖ ≤ 1 * ‖d‖) ∧
-      ∀ (η : StrongDual ℝ (Eu n)) (d : S →L[ℝ] Eu k),
+    MixedCarrierForwardMapRep
+      (U := StrongDual ℝ (Eu n)) (V := S →L[ℝ] Eu k)
+      (Y := (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S) Kj
+      (fun η => ‖coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S)‖)
+      (fun η d =>
         (coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S)).comp
             (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
           (metricRowTranspose d).comp
-            (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) =
-          Fp η - Fb d := by
+            (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))) := by
   intro Kj
+  constructor
   let T := contractionKernelCovectorOperator j.toLinearMap
   let Jread : StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.precomp (StrongDual ℝ S) T).comp
@@ -1973,18 +2002,10 @@ private theorem mixed_carrier_forward_symbol_prices_at
     ‖pencil x‖ ≤ 4 * Kj * P₀ ∧
       ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ (4*Kj*P₁+B₁)*Δ := by
   intro Kj pencil A
-  obtain ⟨Fp, Fb, hpencil, hFp, hFb, hsplit⟩ :=
-    mixed_carrier_forward_symbol_maps (k := k) j
-  have hKj : 0 ≤ Kj := norm_nonneg (contractionKernelCovectorOperator j.toLinearMap)
-  constructor
-  · exact (hpencil (ξ x)).trans ((mul_le_mul_of_nonneg_left hξ₀ hKj).trans_eq (by ring))
-  · intro i hi hig
-    calc
-      _ ≤ Kj * (4*P₁*Δ) + 1*(B₁*Δ) :=
-        mixed_carrier_difference_jet_price Fp Fb ξ B A
-          (fun y => hsplit (ξ y) (B y)) Ω hΩ hξ hB x hx i ell (4*P₁*Δ) (B₁*Δ) Kj
-          hell hKj (hξj i hi hig) (hBj i hi hig) hFp hFb
-      _ = _ := by ring
+  have priced := mixed_carrier_forward_jet_price_of_representation
+    (mixed_carrier_forward_symbol_maps (k := k) j) hΩ hx ξ hξ B hB g ell Δ P₀ P₁ B₁ hell
+    (norm_nonneg (contractionKernelCovectorOperator j.toLinearMap)) hξ₀ hξj hBj
+  exact priced
 
 end ForwardSymbolPrices
 
