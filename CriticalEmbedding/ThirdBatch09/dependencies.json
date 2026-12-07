@@ -884,7 +884,7 @@
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_count_le_finrank_true_second_form_range",
       "claim": 7465852355,
       "claim_import_wording_correction": 7465859648,
-      "status": "candidate-implemented-uncompiled-native-not-run",
+      "status": "canonical original producer awaits Colab",
       "contract_sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
       "contract_git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4",
       "dependencies": [
@@ -934,7 +934,9 @@
         "sha256": "f0f01e11d62d3b395d702580d493611502498fa21d024bdaf1b3ed1b32e380f8",
         "git_blob": "f6f02099f67e6c8da7b4caa04b6dbe3f23875a6c",
         "canonical_file_present": false
-      }
+      },
+      "historical_status": "candidate-implemented-uncompiled-native-not-run",
+      "phase2_mainline": "same actual native row injection -> true second form rank"
     },
     {
       "id": "T3.09.PI3.C",
@@ -942,7 +944,7 @@
       "file": "NativeRowTrueRankChecks.lean",
       "kind": "anonymous-same-comparison-onto-and-critical-kernel-dimension",
       "public_constants_added": 0,
-      "status": "candidate-implemented-uncompiled-native-not-run",
+      "status": "canonical named original consumer awaits Colab",
       "contract_sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
       "contract_git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e",
       "dependencies": [
@@ -986,7 +988,11 @@
         "sha256": "370554db1fcd8babe021262b1c2673e7a8089489a520f71bcf67269dd4c2f8c3",
         "git_blob": "cd61409b4ce7719050647920ae2803eb73963c33",
         "canonical_file_present": false
-      }
+      },
+      "historical_status": "candidate-implemented-uncompiled-native-not-run",
+      "canonical_file": "NativeRowTrueRank.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.true_second_form_surjective_and_critical_kernel_finrank_of_full_native_rows",
+      "phase2_mainline": "full native rows -> true II onto -> actual normal-valued stress kernel projection"
     },
     {
       "id": "T3.09.WSR1.RC",

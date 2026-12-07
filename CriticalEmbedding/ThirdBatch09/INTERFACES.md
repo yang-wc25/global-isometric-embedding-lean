@@ -1365,3 +1365,24 @@ theorem scheduled_embedding_of_same_return_estimates {S : Type v}
 ```
 
 The third HG1.R candidate only changes local elaboration setup: its original theorem statement is unchanged, and the existing standard operator-seminorm instance is prioritized before that statement. The independent `RefinedHessianContract.lean` imports the real provider and applies it to the original quantified contract. No extra typeclass premise is introduced.
+
+## Phase 2 existing PI3.C public consumer
+
+The original frozen anonymous consumer is exposed under the following name in `NativeRowTrueRank.lean`. Every quantified parameter and the original proof are retained; this is the existing PI3.C node. It supplies pointwise surjectivity of the true second form for the same map and native rows. The normal-valued stress row, its smooth bundle structure and the original stress-projection APIs remain the actual downstream objects.
+
+```lean
+theorem true_second_form_surjective_and_critical_kernel_finrank_of_full_native_rows
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (z : e.target)
+    (μ : ℝ) (U : Fin q → E n → E p) (hcount : q = p - n) :
+    let x := e.symm (z : E n)
+    let y := (s : ℝ)⁻¹ • ((z : E n) - c)
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E p) F x) →
+    Function.Injective (normalRowEntryMap μ f U y) →
+    Function.Surjective (trueSecondForm F hF x) ∧
+      (p = criticalDim n → Module.finrank ℝ (trueSecondForm F hF x).ker = n)
+
+```

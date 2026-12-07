@@ -180,3 +180,9 @@ PI1 and PI2 now expose their existing named producers canonically, pending Colab
 ## Same-column row budget on the H7 correction path
 
 The existing WSR1 producer is now canonical as `TransportedShapeRowJets.lean`, preserving its original proof and statement. It prices the same transported normal column and actual updated Hessian, and feeds the existing shape-floor coefficient estimator. It does not depend on the still-pending refined Hessian or weighted-gradient producers. The old RC and AC1 anonymous consumers are not duplicated: use the already available row identity, coefficient estimator and same-forcing image/strain theorem. The column-response price here is distinct from the global Q comparison-residual price. Native acceptance of WSR1 remains pending, and Theorem 1 remains OPEN.
+
+## True second-form rank for the actual stress projection
+
+The existing PI3 producer and PI3.C consumer now share `NativeRowTrueRank.lean`. The consumer is named `true_second_form_surjective_and_critical_kernel_finrank_of_full_native_rows`; its parameters, conclusion and complete proof are the old frozen body. It reuses the true second-form rank criterion and stress-kernel dimension formula. At each actual chart point, full native row injection plus the actual differential injection gives surjectivity of the same true second form, and the critical target dimension gives kernel dimension n.
+
+This pointwise surjectivity can feed the existing normal-valued stress row and smooth metric-kernel projection on its genuine normal bundle. The caller still supplies matching witnesses at every point and the required joint smoothness; no ambient surjectivity or global normal frame is asserted. Native verification of both public names is pending. Theorem 1 remains OPEN.
