@@ -59,7 +59,9 @@ theorem exists_material_scalar_extension (e : OpenPartialHomeomorph M X)
     fun z hz ↦ ⟨bodyW hz,inside hz⟩,inter_subset_right,?_⟩
   intro z hz
   change Φ (e.symm z) = φ z
-  rw [← (same z (inChart hz.2)).eq_of_nhds]
+  have native := (same z (inChart hz.2)).eq_of_nhds
+  change f z = Φ (e.symm z) at native
+  rw [← native]
   simp only [f,oneW z hz.1,one_smul]
 
 /-- The data of one original scalar phase. Its body is the actual region

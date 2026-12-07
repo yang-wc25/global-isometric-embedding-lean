@@ -493,10 +493,10 @@ theorem physicalFiniteContinuation_of_corrections
   refine ⟨?_, ?_, ?_⟩
   · intro r p hp _ _ ht near
     change dist (0 : A.JetSpace c s 0 3 Y) (p.low A c s) < ρ at near
-    rw [dist_zero_left] at near
+    have near' : ‖p.low A c s‖ < ρ := (dist_zero_left (p.low A c s)) ▸ near
     exact physicalFiniteAdvance A c s hs b g Fstar μ β threshold ρ hstar hμ grades r
-      (heps r) (hβ₀ r) (hβ r) (thresholdClass r) (observe r) p hp ht near
-      (produce r p hp ht near)
+      (heps r) (hβ₀ r) (hβ r) (thresholdClass r) (observe r) p hp ht near'
+      (produce r p hp ht near')
   · intro r start entrance
     exact physicalFiniteHigher A c s hs b g Fstar μ β threshold ρ hA hstar hμ hρ.le grades r
       (heps r) (hβ₀ r) (hβ r) (thresholdExit r) (observe r) start entrance
@@ -521,8 +521,14 @@ theorem physicalIterationStandard_first
           ((TransferAtlas.ofBufferedScalarAtlas A c s hs).chart a) : X → ChartForm X) z‖ ≤ h) :
     PhysicalIterationStandard A c s hs b g Fstar μ 0 (PhysicalIterationState.first h hp hsmall) := by
   refine ⟨?_, ?_⟩
-  · simpa only [PhysicalIterationState.first, PhysicalIterationState.width, Real.rpow_zero] using
-      standardPhysicalClass_initial (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b 0) g Fstar hstar μ hp initialError
+  · change StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) (b 0)
+      g Fstar (0 : M → Y) μ h (h ^ (0 : ℝ))
+    rw [Real.rpow_zero]
+    have initial := standardPhysicalClass_initial (TransferAtlas.ofBufferedScalarAtlas A c s hs)
+      (b 0) g Fstar hstar μ hp initialError
+    have zeroMap : (fun _ : M ↦ (0 : Y)) = (0 : M → Y) := rfl
+    rw [zeroMap] at initial
+    exact initial
   · change (0 : ℝ) ≤ _
     exact mul_nonneg (blockExponent_pos 0).le (by norm_num)
 
