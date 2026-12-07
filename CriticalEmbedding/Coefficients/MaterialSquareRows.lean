@@ -199,7 +199,7 @@ theorem exists_intrinsic_scalar_sites (A : FiniteJetAtlas I M) (b : Module.Basis
     (hdis : ∀ a b, a ≠ b → Disjoint (disabled a) (disabled b))
     (funding : Fin 2 → Set (Fin q)) (hpoint : ∀ a, Disjoint (funding a) (range (oldPointSlot name)))
     (hpay : ∀ a i, i ∈ funding a → receiver i ≠ a)
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => intrinsicScalarSquare (I := I) (F i.val) x))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => intrinsicScalarSquare (I := I) (F i.val) x))
     (hcolored : HasColoredMaterialSites q (siteColorBound (2^retainedPlaneExponent n+1)) (intrinsicSquareLoss (I := I) F)) :
     let fb : RetainedOldLineName n := .inl ⟨0,by omega⟩
     let tag (s : RetainedSite n q) := boundedOldTag fb (name (upperSiteLabel s))
@@ -233,11 +233,11 @@ theorem exists_intrinsic_scalar_sites (A : FiniteJetAtlas I M) (b : Module.Basis
       (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker := by
     ext w
     simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using atlasSquareSection_relation A b F hF x w
-  have hsub a x (hx : x ∈ disabled a) : LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val) := by
+  have hsub a x (hx : x ∈ disabled a) : LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val) := by
     apply Fintype.linearIndependent_iff.mpr
     intro w hw
     exact Fintype.linearIndependent_iff.mp (hcomp a x hx) w
-      ((atlasSquareSection_relation A b (fun i : (funding a)ᶜ => F i.val) (fun i => hF i.val) x w).mp hw)
+      ((atlasSquareSection_relation A b (fun i : {j : Fin q // j ∉ funding a} => F i.val) (fun i => hF i.val) x w).mp hw)
   have hZ : materialLoss held = intrinsicSquareLoss (I := I) F := atlasSquareSection_loss A b F hF
   obtain ⟨S₀,L₀,hS,hL,K,U,η,hη,hKU,hsep,hcov,hfloor,rest⟩ := exists_installed_retained_sites
     (W := Bundle.Trivial M Y) (D := Bundle.Trivial M D) I htail c name held firsts hh hg

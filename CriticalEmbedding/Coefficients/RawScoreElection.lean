@@ -34,15 +34,13 @@ private def reassembleScoreVector (e : (Fin r ⊕ Fin d) ≃ Fin n) :
 private theorem reassembleScoreVector_left (e : (Fin r ⊕ Fin d) ≃ Fin n)
     (v : (Fin r → ℝ) × (Fin d → ℝ)) (i : Fin r) :
     reassembleScoreVector e v (e (Sum.inl i)) = v.1 i := by
-  change Sum.elim _ _ (e.symm (e (Sum.inl i))) v = v.1 i
-  rw [e.symm_apply_apply]
+  simp only [reassembleScoreVector, ContinuousLinearMap.pi_apply, e.symm_apply_apply, Sum.elim_inl]
   rfl
 
 private theorem reassembleScoreVector_right (e : (Fin r ⊕ Fin d) ≃ Fin n)
     (v : (Fin r → ℝ) × (Fin d → ℝ)) (i : Fin d) :
     reassembleScoreVector e v (e (Sum.inr i)) = v.2 i := by
-  change Sum.elim _ _ (e.symm (e (Sum.inr i))) v = v.2 i
-  rw [e.symm_apply_apply]
+  simp only [reassembleScoreVector, ContinuousLinearMap.pi_apply, e.symm_apply_apply, Sum.elim_inr]
   rfl
 
 private theorem reassembleScoreVector_injective (e : (Fin r ⊕ Fin d) ≃ Fin n) :
@@ -122,8 +120,11 @@ theorem allSpecialScoreRanks_projection_null {h n p : ℕ}
       let A := a ∘ special
       let B := b ∘ special
       let U' := U ∩ (A ∘ input) ⁻¹' {W : RectBlock r.val r.val | (Matrix.of W).det ≠ 0}
-      have hinput : ContDiffOn ℝ ∞ input U :=
-        contDiff_snd.contDiffOn.prodMk ((specialJetReadout names).contDiff.comp_contDiffOn hraw)
+      have hread : ContDiffOn ℝ ∞ (fun z : Z => specialJetReadout names (raw z)) U := by
+        apply contDiffOn_pi.mpr
+        intro k
+        exact contDiffOn_pi.mp hraw (names (Sum.inl k))
+      have hinput : ContDiffOn ℝ ∞ input U := contDiff_snd.contDiffOn.prodMk hread
       have hA : ContDiffOn ℝ ∞ A O := a.contDiff.comp_contDiffOn hS
       have hB : ContDiffOn ℝ ∞ B O := b.contDiff.comp_contDiffOn hS
       have hU' : IsOpen U' := (hA.comp hinput hmap).continuousOn.isOpen_inter_preimage
@@ -188,10 +189,12 @@ private def undeletedJetNames (protectedNames erased : Finset (Fin q))
   inj' := by
     rintro (a | a) (b | b) h
     · exact congrArg Sum.inl (Sum.inl.inj (names.injective h))
-    · exact False.elim (Sum.noConfusion (names.injective h))
-    · exact False.elim (Sum.noConfusion (names.injective h))
+    · cases names.injective h
+    · cases names.injective h
     · have hh := Sum.inr.inj (names.injective h)
-      exact congrArg Sum.inr (Subtype.ext (congrArg Subtype.val hh))
+      apply congrArg Sum.inr
+      apply Subtype.ext
+      exact congrArg (fun j : OrdinaryScoreName protectedNames => j.val) hh
 
 /-- In this matrix the first part indexes exactly the surviving special
 held rows. The second part indexes precisely the nominated optional list.
@@ -264,6 +267,11 @@ theorem ae_rawDeletionExclusion_of_score_ranks {p n q : ℕ}
       (∀ i ∉ e, held z i v = 0) ∧ ∀ i ∈ s, dotProduct (optional (input z) i) v = 0}
   have hnull (e : Finset (Fin q)) (s : Finset L) : volume (Prod.fst '' bad e s) = 0 := by
     let labels := undeletedJetNames protectedNames e names
+    have hspecial (r : N → ℝ × E) : specialJetReadout labels r = specialJetReadout names r := by
+      funext k
+      rfl
+    have hord (r : N → ℝ × E) (j : RetainedOrdinaryName protectedNames e) :
+        ordinaryFirstReadout labels r j = (r (names (.inr ⟨j.val,j.property.1⟩))).2 := rfl
     have hsmooth : ContDiffOn ℝ ∞ (S e s) O := by
       apply contDiffOn_pi.mpr
       intro a
@@ -281,12 +289,12 @@ theorem ae_rawDeletionExclusion_of_score_ranks {p n q : ℕ}
         have hi := Finset.mem_sdiff.mp i.property
         have holdv := hheld i.val hi.2
         simpa only [S, retainedSpecialScoreTable, Matrix.mulVec, Matrix.of_apply, h, Sum.elim_inl,
-          held, actualRawHeldScore, dif_pos hi.1] using holdv
+          held, actualRawHeldScore, dif_pos hi.1, hspecial, input, Pi.zero_apply] using holdv
       | inr j =>
-        simpa only [S, retainedSpecialScoreTable, Matrix.mulVec, Matrix.of_apply, h, Sum.elim_inr]
+        simpa only [S, retainedSpecialScoreTable, Matrix.mulVec, Matrix.of_apply, h, Sum.elim_inr, hspecial, input, Pi.zero_apply]
           using hoptional j.val j.property
     · intro j
-      simpa only [held, actualRawHeldScore, dif_neg j.property.1] using hheld j.val j.property.2
+      simpa only [held, actualRawHeldScore, dif_neg j.property.1, hord] using hheld j.val j.property.2
   have hz := measure_iUnion_null (fun e : Finset (Fin q) =>
     measure_iUnion_null (fun s : Finset L => hnull e s))
   filter_upwards [measure_eq_zero_iff_ae_notMem.mp hz] with a ha

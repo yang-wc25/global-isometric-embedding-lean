@@ -212,6 +212,7 @@ theorem contDiff_stressRankChart {n r : ℕ} (e : (Fin r ⊕ Fin (n-r)) ≃ Fin 
 /-- Rebuild a finite-dimensional linear reader from its actual values.
 This fixes the normed-space structures before specializing the coordinates. -/
 noncomputable def finiteCoordinateLinearMap {K D C : Type*} [NontriviallyNormedField K]
+    [CompleteSpace K]
     [NormedAddCommGroup D] [NormedSpace K D] [FiniteDimensional K D]
     [NormedAddCommGroup C] [NormedSpace K C]
     (f : D → C) (ha : ∀ u v, f (u+v) = f u + f v)

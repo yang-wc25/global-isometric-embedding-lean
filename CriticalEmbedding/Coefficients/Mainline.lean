@@ -128,6 +128,6 @@ All finite position/pivot/regular-radical patterns are removed in one real
 projection with the revised 32S fee. The actual restricted initial kernel
 is identified with the elected sparse Gram kernel, including the reserved
 ordinary isolates. Genuine rewritten raw jets have independent active
-first variations, and actual corank/complement bounds admit a simultaneous
+first variations, and actual corank/complement bounds have a simultaneous
 integer neighborhood on the same fixed material fields.
 -/

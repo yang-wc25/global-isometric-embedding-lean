@@ -247,12 +247,12 @@ theorem intrinsic_funding_complement (x : M) (b : Module.Basis (Fin n) ℝ (Tang
     let P := basisFirstMatrix b (fun j => intrinsicScalarFirst (I := I) (G j) x)
     let B := SharpBaseline.fundedSquares layout enabled c name
     let F i := linearMaterialPotential (tableFirst layout enabled (old c) (fallback c) (name i)) G
-    LinearIndependent ℝ (fun i : (fundedPositions name a)ᶜ => actualRows P B i.val) →
-      LinearIndependent ℝ (fun i : (fundedPositions name a)ᶜ => intrinsicScalarSquare (I := I) (F i.val) x) := by
+    LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => actualRows P B i.val) →
+      LinearIndependent ℝ (fun i : {j : Fin q // j ∉ fundedPositions name a} => intrinsicScalarSquare (I := I) (F i.val) x) := by
   intro P B F h
   rw [Fintype.linearIndependent_iff] at h ⊢
   intro w hw
-  exact h w ((funded_material_relation_iff x b layout enabled c (fun i : (fundedPositions name a)ᶜ => name i.val)
+  exact h w ((funded_material_relation_iff x b layout enabled c (fun i : {j : Fin q // j ∉ fundedPositions name a} => name i.val)
     G hg w).mp hw)
 
 end PhysicalRank

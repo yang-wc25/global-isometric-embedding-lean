@@ -122,7 +122,7 @@ theorem install_elected_scalar_window (atlas : FiniteJetAtlas I M) (b : Module.B
     (hdis : ∀ a b, a ≠ b → Disjoint (disabled a) (disabled b))
     (funding : Fin 2 → Set (Fin q)) (hpoint : ∀ a, Disjoint (funding a) (range (oldPointSlot name)))
     (hpay : ∀ a i, i ∈ funding a → receiver i ≠ a)
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => intrinsicScalarSquare (I := I) (F i.val) x))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => intrinsicScalarSquare (I := I) (F i.val) x))
     (hcolored : HasColoredMaterialSites q (siteColorBound (2^retainedPlaneExponent n+1)) (intrinsicSquareLoss (I := I) F)) :
     let d := siteColorBound (2^retainedPlaneExponent n+1)
     let fb : RetainedOldLineName n := .inl ⟨0,by omega⟩

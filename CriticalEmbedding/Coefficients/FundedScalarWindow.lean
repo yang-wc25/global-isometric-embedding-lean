@@ -59,7 +59,7 @@ theorem ae_funded_scalar_window (htail : 6400*(2048+1) ≤ n) (hq : q = (n-1).ch
       (∀ j, Issued r j → flagReading r j (Pₓ.submatrix id Sum.inl) ≠ 0) ∧
       (∀ u, combination actual u = 0 → u ≠ 0 → ∀ a, enabled a →
         LinearIndependent ℝ (fun j : support u ∩ {i | tag i = some a} => Pₓ.col j.val)) ∧
-      (∀ a, x ∈ disabled a → LinearIndependent ℝ (fun j : (fundedPositions full a)ᶜ => actual j.val))) →
+      (∀ a, x ∈ disabled a → LinearIndependent ℝ (fun j : {j : Fin q // j ∉ fundedPositions full a} => actual j.val))) →
     ∀ opt : RetainedOldLineName n → M → ℝ, (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (opt i)) →
       MaterialDeletedSquares (I := I) (fun x i => F i x) opt d ((123*n+39)/40) →
     let fb : RetainedOldLineName n := .inl ⟨0,by omega⟩

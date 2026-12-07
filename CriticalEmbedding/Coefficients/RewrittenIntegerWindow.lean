@@ -213,7 +213,7 @@ theorem compactRewrittenCorankAndComplements [CompactSpace M]
     let F w i := FlagStarRows.scalar layout (c w) (fun i => G i w) ρ supply θ bank (name i)
     let sq w x i := intrinsicScalarSquare (I := I) (F w i) x
     let ok w := (∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (sq w x)).ker ≤ 1) ∧
-      ∀ a, ∀ x ∈ disabled a, LinearIndependent ℝ (fun j : (fundedPositions name a)ᶜ => sq w x j.val)
+      ∀ a, ∀ x ∈ disabled a, LinearIndependent ℝ (fun j : {i : Fin q // i ∉ fundedPositions name a} => sq w x j.val)
     ok w₀ → ∃ U : Set P, IsOpen U ∧ w₀ ∈ U ∧ ∀ w ∈ U, ok w := by
   intro F sq ok hseed
   have hFam (i : Fin q) : AtlasFirstFamily atlas b (fun w => F w i) :=
@@ -447,7 +447,7 @@ def rewrittenRowsGood {pos : 0 < n} (F : Fin q → M → ℝ) (name : Fin q ≃ 
     (disabled : Fin 2 → Set M) : Prop :=
   (∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (fun j => intrinsicScalarSquare (I := I) (F j) x)).ker ≤ 1) ∧
   ∀ a, ∀ x ∈ disabled a, LinearIndependent ℝ
-    (fun j : (fundedPositions name a)ᶜ => intrinsicScalarSquare (I := I) (F j.val) x)
+    (fun j : {i : Fin q // i ∉ fundedPositions name a} => intrinsicScalarSquare (I := I) (F j.val) x)
 
 theorem rewrittenRowsGood_scale {pos : 0 < n} (F : Fin q → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F j))
     (s : Fin q → ℝ) (hs : ∀ j, s j ≠ 0) (name : Fin q ≃ FullPositions n pos Iso) (disabled : Fin 2 → Set M)

@@ -81,7 +81,7 @@ theorem exists_installed_retained_sites (htail : 6400*(2048+1) ≤ n)
     (hdis : ∀ a b, a ≠ b → Disjoint (disabled a) (disabled b))
     (funding : Fin 2 → Set (Fin q)) (hpoint : ∀ a, Disjoint (funding a) (range (oldPointSlot name)))
     (hpay : ∀ a i, i ∈ funding a → receiver i ≠ a)
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val))
     (hcolored : HasColoredMaterialSites q (siteColorBound (2^retainedPlaneExponent n+1)) (materialLoss held)) :
     let fallback : RetainedOldLineName n := .inl ⟨0,by omega⟩
     let tag (s : RetainedSite n q) := boundedOldTag fallback (name (upperSiteLabel s))

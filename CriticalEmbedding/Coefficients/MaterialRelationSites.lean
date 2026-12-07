@@ -43,7 +43,8 @@ theorem normalizedHeldRelations_compact (held : (x : M) → Fin q → W x)
       exact ⟨⟨mem_univ _,fun i _ => abs_le.mp (hb i)⟩, mem_iUnion.mpr ⟨j,hj⟩,
         (fiberHeldRows_combination_iff _ _).mpr hk⟩
     · rintro ⟨⟨_,hb⟩,ht,hk⟩
-      exact ⟨fun i => abs_le.mpr (hb i (mem_univ i)),mem_iUnion.mp ht,
+      obtain ⟨j,hj⟩ := mem_iUnion.mp (show z ∈ ⋃ j : Fin q, {y : M × (Fin q → ℝ) | |y.2 j| = 1} from ht)
+      exact ⟨fun i => abs_le.mpr (hb i (mem_univ i)),⟨j,hj⟩,
         (fiberHeldRows_combination_iff _ _).mp hk⟩
   rw [he]
   exact (isCompact_univ.prod hB).inter_right (hT.inter hK)
@@ -115,7 +116,8 @@ theorem mem_nonvanishingHeld_of_one (held : (x : M) → Fin q → W x) {x : M}
     (show w ≠ 0 by intro h; exact hi (congrFun h i))
     ((fiberHeldRows_combination_iff _ _).mpr hr) ((fiberHeldRows_combination_iff _ _).mpr hv.2.2)
   have han : a ≠ 0 := by intro h; exact normalizedHeld_ne_zero hv (by simpa [h] using ha)
-  simpa [ha] using mul_ne_zero han hi
+  intro hzero
+  exact (mul_ne_zero han hi) ((congrFun ha i).symm.trans hzero)
 
 /-- A single strictly positive lower bound holds for the nominated
 coordinates on all the compact site cores, including repeated names. -/
@@ -132,8 +134,10 @@ theorem heldSite_uniform_floor {J : Type*} [Fintype J] (held : (x : M) → Fin q
     (((continuous_apply (target j)).comp continuous_snd).abs)
   obtain ⟨η,hη,hbound⟩ := hval.exists_forall_le' continuous_id.continuousOn (by
     intro r hr
-    obtain ⟨j,⟨x,w⟩,⟨hr,hx⟩,rfl⟩ := mem_iUnion.mp hr
-    exact abs_pos.mpr ((mem_nonvanishingHeld_iff _ _ _).mp (hsub j hx) w hr))
+    obtain ⟨j,hj⟩ := mem_iUnion.mp (show r ∈ ⋃ j : J,
+      (fun z : M × (Fin q → ℝ) => |z.2 (target j)|) '' P j from hr)
+    obtain ⟨z,hz,rfl⟩ := hj
+    exact abs_pos.mpr ((mem_nonvanishingHeld_iff held z.1 (target j)).mp (hsub j hz.2) z.2 hz.1))
   exact ⟨η,hη,fun j x hx w hw => hbound _ (mem_iUnion.mpr ⟨j,(x,w),⟨hw,hx⟩,rfl⟩)⟩
 
 end Graph
@@ -169,7 +173,7 @@ theorem eligibleHeld_open (slot : A ↪ Fin q) (V : A → Set M) (hV : ∀ a, Is
   split <;> first | exact hV _ | exact isOpen_univ
 
 private theorem funding_witness {D : Type*} [AddCommGroup D] [Module ℝ D] (held : Fin q → D)
-    (F : Set (Fin q)) (hind : LinearIndependent ℝ (fun j : Fᶜ => held j.val))
+    (F : Set (Fin q)) (hind : LinearIndependent ℝ (fun j : {i : Fin q // i ∉ F} => held j.val))
     {w : Fin q → ℝ} (hw : w ≠ 0) (hker : (∑ i, w i • held i) = 0) :
     ∃ i ∈ F, w i ≠ 0 := by
   by_contra! h
@@ -178,7 +182,7 @@ private theorem funding_witness {D : Type*} [AddCommGroup D] [Module ℝ D] (hel
   have hrest : (∑ i : {i : Fin q // i ∉ Fᶜ}, f i.val) = 0 :=
     Finset.sum_eq_zero fun i _ => by simp [f,h _ (by simpa using i.property)]
   rw [hrest,add_zero] at hsplit
-  have hzero := Fintype.linearIndependent_iff.mp hind (fun i : Fᶜ => w i.val) (hsplit.trans hker)
+  have hzero := Fintype.linearIndependent_iff.mp hind (fun i : {i : Fin q // i ∉ F} => w i.val) (hsplit.trans hker)
   apply hw
   funext i
   by_cases hi : i ∈ F
@@ -195,7 +199,7 @@ theorem eligibleHeld_cover (slot : A ↪ Fin q) (V : A → Set M) (receiver : Fi
     (hpay : ∀ a i, i ∈ funding a → receiver i ≠ a)
     (held : (x : M) → Fin q → W x)
     (hcor : ∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1)
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val))
     (hcover : ∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
     (hstrong : ∀ a x, x ∈ V a → ∀ w, (x,w) ∈ normalizedHeldRelations held → w (slot a) ≠ 0) :
     materialLoss held ⊆ ⋃ i, eligibleHeld slot V receiver disabled held i := by
@@ -223,7 +227,7 @@ using exactly the same complementary independence as the mixed case. -/
 theorem purePointCore_outside_disabled (slot : A ↪ Fin q) (held : (x : M) → Fin q → W x)
     (disabled : Fin 2 → Set M) (funding : Fin 2 → Set (Fin q))
     (hpoint : ∀ a, Disjoint (funding a) (range slot))
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val))
     (p : A) : purePointCore slot (fun x => fiberHeldRows (held x)) p ⊆ (⋃ a, disabled a)ᶜ := by
   rintro x ⟨w,_,hp,hk,hs⟩ hx
   obtain ⟨a,ha⟩ := mem_iUnion.mp hx
@@ -254,7 +258,7 @@ theorem exists_colored_eligible_held_sites (slot : A ↪ Fin q) (V : A → Set M
     (hpay : ∀ a i, i ∈ funding a → receiver i ≠ a)
     (held : (x : M) → Fin q → W x) (hh : ∀ i, Continuous (fun x => TotalSpace.mk' S x (held x i)))
     (hcor : ∀ x, Module.finrank ℝ (Fintype.linearCombination ℝ (held x)).ker ≤ 1)
-    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : (funding a)ᶜ => held x i.val))
+    (hcomp : ∀ a x, x ∈ disabled a → LinearIndependent ℝ (fun i : {j : Fin q // j ∉ funding a} => held x i.val))
     (hcover : ∀ x (w : Fin q → ℝ), w ≠ 0 → (∑ i, w i • held x i) = 0 → (∀ i ∉ range slot, w i = 0) → ∃ a, x ∈ V a)
     (hstrong : ∀ a x, x ∈ V a → ∀ w, (x,w) ∈ normalizedHeldRelations held → w (slot a) ≠ 0)
     (hcolored : HasColoredMaterialSites q d (materialLoss held)) :
