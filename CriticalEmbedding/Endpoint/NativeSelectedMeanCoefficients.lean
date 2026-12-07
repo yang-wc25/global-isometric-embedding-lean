@@ -7,9 +7,9 @@ import CriticalEmbedding.Endpoint.NativeAngularGround
 The finite tests for the zeroth mean operator use the original offset
 and the original Gram solve. Their scalar coefficients are constructed
 from the named projected columns, rather than supplied as smooth solved
-intensities. A fixed isometric change of coordinates may depend on the
+intensities. A continuous linear change of coordinates may depend on the
 observation; the invariance proof is pointwise and does not ask for a
-second smooth frame.
+second smooth frame. The original Gram solve transforms by the adjoint.
 
 One unit-intensity coefficient table supplies every test. Multiplication
 changes only its signed density, keeping its raw polynomial mark, center
@@ -199,7 +199,7 @@ def namedMeanMenu (G : SpatialGaussianFamily A L) (a : L) (z : D.domain) :=
 
 /-- A fixed coordinate presentation of one actual named patch. Only
 primitive columns, projection, masks and guards carry smoothness. The
-pointwise isometry identifies them with the original selected menu. -/
+pointwise linear equivalence identifies the original selected menu. -/
 structure SelectedLabelGeometry (G : SpatialGaussianFamily A L) (a : L) where
   dim : ℕ
   count : ℕ
@@ -218,7 +218,7 @@ structure SelectedLabelGeometry (G : SpatialGaussianFamily A L) (a : L) where
   smoothGuard : ContDiffOn ℝ ∞ guard domain
   signed : ∀ z ∈ domain, ∀ u : E dim, u ≠ 0 → ∃ j, 0 < inner ℝ (columns z j) u
   enumeration : ∀ z : D.domain, Fin count ≃ Fin (G.namedMeanMenu a z).count
-  coordinates : ∀ z : D.domain, E (G.namedMeanMenu a z).dim ≃ₗᵢ[ℝ] E dim
+  coordinates : ∀ z : D.domain, E (G.namedMeanMenu a z).dim ≃L[ℝ] E dim
   named : ∀ z : D.domain, enumeration z label = (G.labels z a).2
   sameColumns : ∀ z : D.domain, ∀ j,
     columns z.1 j = coordinates z ((G.namedMeanMenu a z).vector (enumeration z j))
@@ -252,15 +252,15 @@ theorem weight_same (z : D.domain) :
     Real.exp (inner ℝ (B.columns z.1 B.label) (matrixExponentialMomentInverse (B.columns z.1) 0)) =
       (G.namedMeanMenu a z).positiveWeight (G.labels z a).2 := by
   let Q := G.namedMeanMenu a z
-  letI : Nonempty (Fin B.count) := ⟨B.label⟩
-  letI : Nonempty (Fin Q.count) := ⟨⟨0,Q.count_pos⟩⟩
-  have eq : B.columns z.1 = fun j ↦ B.coordinates z (Q.vector (B.enumeration z j)) :=
-    funext (B.sameColumns z)
-  rw [eq]
+  let frame := Q.coordinates.trans (B.coordinates z)
+  have eq : (fun j ↦ frame (D.projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
+      B.columns z.1 := funext fun j ↦ (B.sameColumns z j).symm
   have signed : Q.Signed := (A z).signed (G.labels z a).1
-  have h := mean_positive_weight_isometric_reindex Q.vector (B.coordinates z) (B.enumeration z)
-    signed B.label
-  simpa only [B.named,PhysicalMeanMenu.positiveWeight] using h
+  have h := Q.intensity_eq_in_coordinates signed (B.enumeration z) frame 1 0 0 B.label
+  dsimp only at h
+  rw [eq,B.named] at h
+  simpa only [PhysicalMeanMenu.intensity,one_mul,zero_pow (by decide : (2:ℕ)≠0),
+    zero_mul,add_zero] using h.symm
 
 theorem coefficient_same (z : D.domain) (H : Cov) :
     inner ℝ (B.columns z.1 B.label)
@@ -268,13 +268,16 @@ theorem coefficient_same (z : D.domain) (H : Cov) :
     (G.namedMeanMenu a z).gramCoefficient
       ((G.namedMeanMenu a z).coordinates (D.projectMean z.1 z.2 H)) (G.labels z a).2 := by
   let Q := G.namedMeanMenu a z
-  have eq : B.columns z.1 = fun j ↦ B.coordinates z (Q.vector (B.enumeration z j)) :=
-    funext (B.sameColumns z)
-  rw [eq,B.sameRead]
+  let frame := Q.coordinates.trans (B.coordinates z)
+  have eq : (fun j ↦ frame (D.projectMean z.1 z.2 (Q.column (B.enumeration z j)))) =
+      B.columns z.1 := funext fun j ↦ (B.sameColumns z j).symm
+  have read : frame (D.projectMean z.1 z.2 H) = B.read z.1 H := (B.sameRead z H).symm
   have signed : Q.Signed := (A z).signed (G.labels z a).1
-  have h := mean_gram_coefficient_isometric_reindex Q.vector (B.coordinates z) (B.enumeration z)
-    signed (Q.coordinates (D.projectMean z.1 z.2 H)) B.label
-  simpa only [B.named,PhysicalMeanMenu.gramCoefficient] using h
+  have h := Q.intensity_eq_in_coordinates signed (B.enumeration z) frame 0 1 H B.label
+  dsimp only at h
+  rw [eq,read,B.named] at h
+  simpa only [PhysicalMeanMenu.intensity,zero_mul,one_pow,one_mul,zero_add,
+    PhysicalMeanMenu.gramCoefficient] using h.symm
 
 /-- The literal original selected coefficient is affine in the future
 target and the broad positive intensity. No solved scalar is an input. -/

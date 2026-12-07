@@ -1,0 +1,488 @@
+import CriticalEmbedding.Endpoint.NativeOrdinaryRecursionFamily
+import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
+import Mathlib.Analysis.Convex.Caratheodory
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+/-!
+# Cubature for the original density at each ordinary lattice site
+
+A continuous density on the compact angular support may vanish on an open
+set. Carathéodory's theorem in the moment space applies to its normalized
+barycenter even in this case. Splitting a positive weight between copies
+of its own node makes the number of slots uniform across all occupied
+sites. Multiplication by the original mass restores the unnormalized law.
+-/
+
+noncomputable section
+open Set Filter Metric Matrix MeasureTheory Manifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped ContDiff Topology BigOperators Classical Matrix Matrix.Norms.Elementwise ComplexOrder MatrixOrder ComplexConjugate NNReal ENNReal
+namespace CriticalEmbedding.Endpoint
+open CriticalEmbedding.Phase1 CriticalEmbedding.Correction.Phase1 CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
+open CriticalEmbedding.SignedPencils.P04 Convergence Convergence.Smoothing CriticalEmbedding.Installation
+open PrimaryGaussianTransport PhysicalSiteSampling
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option maxHeartbeats 1800000
+
+section ConvexReading
+
+variable {Θ V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+
+/-- A positive affine reading of a specified point in the original
+range. Here no topological or measure assumptions are used. -/
+private structure PositiveReading (φ : Θ → V) (x : V) (N : ℕ) where
+  node : Fin N → Θ
+  weight : Fin N → ℝ
+  positive : ∀ i, 0 < weight i
+  total : ∑ i, weight i = 1
+  read : ∑ i, weight i • φ (node i) = x
+
+private theorem PositiveReading.count_positive {φ : Θ → V} {x : V} {m : ℕ}
+    (R : PositiveReading φ x m) : 0 < m := by
+  cases m with
+  | zero => simpa using R.total
+  | succ k => exact Nat.succ_pos k
+
+/-- The node with index zero keeps exactly its previous total weight. -/
+private def PositiveReading.duplicate {φ : Θ → V} {x : V} {m : ℕ}
+    (R : PositiveReading φ x (m+1)) : PositiveReading φ x (m+2) := by
+  let node : Fin (m+2) → Θ := Fin.cons (R.node 0) R.node
+  let tail : Fin (m+1) → ℝ := Fin.cons (R.weight 0/2) (fun i => R.weight i.succ)
+  let weight : Fin (m+2) → ℝ := Fin.cons (R.weight 0/2) tail
+  have halves : R.weight 0/2+R.weight 0/2=R.weight 0 := add_halves _
+  refine ⟨node,weight,?_,?_,?_⟩
+  · intro i
+    refine Fin.cases (half_pos (R.positive 0)) (fun j => ?_) i
+    exact Fin.cases (half_pos (R.positive 0)) (fun l => R.positive l.succ) j
+  · calc
+      ∑ i,weight i = R.weight 0/2 + (R.weight 0/2 + ∑ j : Fin m,R.weight j.succ) := by
+        rw [Fin.sum_univ_succ,Fin.sum_univ_succ (fun i : Fin (m+1) => weight i.succ)] <;> rfl
+      _ = ∑ i,R.weight i := by rw [← add_assoc,halves,Fin.sum_univ_succ]
+      _ = 1 := R.total
+  · calc
+      ∑ i,weight i • φ (node i) = (R.weight 0/2) • φ (R.node 0) +
+          ((R.weight 0/2) • φ (R.node 0) + ∑ j : Fin m,R.weight j.succ • φ (R.node j.succ)) := by
+        rw [Fin.sum_univ_succ,Fin.sum_univ_succ (fun i : Fin (m+1) => weight i.succ • φ (node i.succ))] <;> rfl
+      _ = ∑ i,R.weight i • φ (R.node i) := by
+        rw [← add_assoc,← add_smul,halves,Fin.sum_univ_succ]
+      _ = x := R.read
+
+private theorem PositiveReading.extend {φ : Θ → V} {x : V} {m N : ℕ}
+    (R : PositiveReading φ x m) (hm : m ≤ N) : Nonempty (PositiveReading φ x N) := by
+  induction N, hm using Nat.le_induction with
+  | base => exact ⟨R⟩
+  | succ b _ ih =>
+    obtain ⟨T⟩ := ih
+    cases b with
+    | zero => exact False.elim (Nat.lt_irrefl 0 T.count_positive)
+    | succ k => exact ⟨T.duplicate⟩
+
+private theorem independentReading_of_mem {φ : Θ → V} {x : V} (mem : x∈convexHull ℝ (range φ)) :
+    ∃ N ≤ Module.finrank ℝ V+1,∃ R : PositiveReading φ x N, Function.Injective (φ ∘ R.node) := by
+  classical
+  obtain ⟨I,fi,z,w,covered,indep,pos,total,read⟩ := eq_pos_convex_span_of_mem_convexHull mem
+  letI : Fintype I := fi
+  choose node hnode using fun i => covered (mem_range_self i)
+  let e := (Fintype.equivFin I).symm
+  have ht : ∑ i,w (e i)=1 := (e.sum_comp w).trans total
+  have he : ∑ i,w (e i) • φ (node (e i))=x := by
+    simpa only [hnode] using (e.sum_comp (fun i => w i • z i)).trans read
+  let R : PositiveReading φ x (Fintype.card I) :=
+    ⟨fun i => node (e i),fun i => w (e i),fun i => pos (e i),ht,he⟩
+  refine ⟨Fintype.card I,indep.card_le_finrank_succ.trans (Nat.add_le_add_right (Submodule.finrank_le _) 1),R,?_⟩
+  intro i j h
+  apply e.injective
+  apply indep.injective
+  change φ (node (e i))=φ (node (e j)) at h
+  simpa only [hnode] using h
+
+private theorem convexReading_of_mem {φ : Θ → V} {x : V} (mem : x∈convexHull ℝ (range φ)) :
+    Nonempty (PositiveReading φ x (Module.finrank ℝ V+1)) := by
+  obtain ⟨N,hN,R,_⟩ := independentReading_of_mem mem
+  exact R.extend hN
+
+/-- For a compact source, include all its barycentric readings in the
+continuous image of one compact product. This proves closedness even
+when the moment image lies in a proper affine subspace. -/
+private theorem compact_moment_hull [TopologicalSpace Θ] [CompactSpace Θ]
+    (φ : Θ → V) (continuous : Continuous φ) : IsCompact (convexHull ℝ (range φ)) := by
+  classical
+  let N := Module.finrank ℝ V+1
+  let simplex := {w : Fin N → Icc (0:ℝ) 1 | ∑ i,(w i:ℝ)=1}
+  have cl : IsClosed simplex := by
+    apply isClosed_eq (g:=fun _ => (1:ℝ)) _ continuous_const
+    fun_prop
+  letI : CompactSpace simplex := isCompact_iff_compactSpace.mp cl.isCompact
+  let eval := fun q : simplex × (Fin N → Θ) => ∑ i,((q.1.val i:ℝ) • φ (q.2 i))
+  have ce : Continuous eval := by dsimp [eval]; fun_prop
+  have eqRange : convexHull ℝ (range φ)=range eval := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨R⟩ := convexReading_of_mem hx
+      let w : Fin N → Icc (0:ℝ) 1 := fun i => ⟨R.weight i,(R.positive i).le,by
+        calc
+          R.weight i ≤ ∑ j,R.weight j := Finset.single_le_sum (fun j _ => (R.positive j).le) (Finset.mem_univ i)
+          _ = 1 := R.total⟩
+      exact ⟨(⟨w,R.total⟩,R.node),R.read⟩
+    · rintro ⟨⟨w,z⟩,rfl⟩
+      exact (convex_convexHull ℝ _).sum_mem (fun i _ => (w.val i).property.1) w.property
+        (fun i _ => subset_convexHull ℝ _ (mem_range_self (z i)))
+  rw [eqRange]
+  exact isCompact_range ce
+
+/-- The unpadded support at one occupied site has distinct moment
+vectors. Its cardinal is bounded uniformly before the law is chosen. -/
+theorem exists_compact_probability_rule_injective [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ]
+    (μ : Measure Θ) [IsProbabilityMeasure μ] (φ : Θ → V) (continuous : Continuous φ)
+    (integrable : Integrable φ μ) :
+    ∃ N ≤ Module.finrank ℝ V+1,∃ R : PositiveMomentRule μ φ N,0<N ∧ Function.Injective (φ ∘ R.node) := by
+  have hx := (convex_convexHull ℝ (range φ)).integral_mem
+    (compact_moment_hull φ continuous).isClosed
+    (ae_of_all μ (fun θ => subset_convexHull ℝ _ (mem_range_self (f:=φ) θ))) integrable
+  obtain ⟨N,bound,R,inj⟩ := independentReading_of_mem hx
+  exact ⟨N,bound,⟨R.node,R.weight,R.positive,R.total,R.read⟩,R.count_positive,inj⟩
+
+/-- The prescribed slot count depends only on the ambient moment
+dimension. The law may be singular and its support may be disconnected. -/
+theorem exists_compact_probability_rule [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ]
+    (μ : Measure Θ) [IsProbabilityMeasure μ] (φ : Θ → V) (continuous : Continuous φ)
+    (integrable : Integrable φ μ) :
+    Nonempty (PositiveMomentRule μ φ (Module.finrank ℝ V+1)) := by
+  have hx := (convex_convexHull ℝ (range φ)).integral_mem
+    (compact_moment_hull φ continuous).isClosed
+    (ae_of_all μ (fun θ => subset_convexHull ℝ _ (mem_range_self (f:=φ) θ))) integrable
+  obtain ⟨R⟩ := convexReading_of_mem hx
+  exact ⟨⟨R.node,R.weight,R.positive,R.total,R.read⟩⟩
+
+end ConvexReading
+
+section DegreeTable
+
+variable {σ : Type*} [Fintype σ]
+
+/-- One slot per exponent in the finite coordinatewise degree box,
+including the constant. Repetition of nodes is permitted. -/
+def originalCubatureSlots (σ : Type*) [Fintype σ] (P : ℕ) : ℕ :=
+  Fintype.card (PolynomialMomentIndex σ P)+1
+
+theorem originalCubatureSlots_pos (P : ℕ) : 0 < originalCubatureSlots σ P := Nat.succ_pos _
+
+theorem originalCubatureSlots_eq (P : ℕ) :
+    originalCubatureSlots σ P=(P+1)^(Fintype.card σ) := by
+  classical
+  let zero : σ → Fin (P+1) := fun _ => 0
+  have zero_eval : boundedMomentExponent P zero=0 := by
+    ext j
+    simp [boundedMomentExponent_apply,zero]
+  let encode : Option (PolynomialMomentIndex σ P) → (σ → Fin (P+1))
+    | none => zero
+    | some i => i.val
+  have inj : Function.Injective encode := by
+    intro a b h
+    cases a with
+    | none =>
+      cases b with
+      | none => rfl
+      | some j =>
+        exact False.elim (j.property ((congrArg (boundedMomentExponent P) h.symm).trans zero_eval))
+    | some i =>
+      cases b with
+      | none => exact False.elim (i.property ((congrArg (boundedMomentExponent P) h).trans zero_eval))
+      | some j => exact congrArg Option.some (Subtype.ext h)
+  have surj : Function.Surjective encode := by
+    intro v
+    by_cases vanishes : boundedMomentExponent P v=0
+    · exact ⟨none,(boundedMomentExponent_injective P) (zero_eval.trans vanishes.symm)⟩
+    · exact ⟨some ⟨v,vanishes⟩,rfl⟩
+  have cards := Fintype.card_congr (Equiv.ofBijective encode ⟨inj,surj⟩)
+  simpa [originalCubatureSlots] using cards
+
+variable {Θ : Type*} [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [OpensMeasurableSpace Θ]
+
+/-- The same positive nodes integrate the normalized polynomial and
+recover the integral against the original finite measure after restoring
+its mass. No hypothesis about open sets of positive measure is needed. -/
+theorem exists_original_degree_cubature (μ : Measure Θ) [IsFiniteMeasure μ] (occupied : μ univ≠0)
+    (coordinates : Θ → σ → ℝ) (continuous : Continuous coordinates) (P : ℕ) :
+    ∃ R : PositiveMomentRule (samplingProbability μ)
+        (polynomialMoments (polynomialMomentExponent (σ:=σ) P) coordinates) (originalCubatureSlots σ P),
+      (∑ j,μ.real univ*R.weight j=μ.real univ) ∧
+      (∀ j,0<μ.real univ*R.weight j) ∧
+      ∀ p : MvPolynomial σ ℝ,p.totalDegree≤P →
+        (∑ j,R.weight j*MvPolynomial.eval (coordinates (R.node j)) p =
+          ∫ θ,MvPolynomial.eval (coordinates θ) p ∂samplingProbability μ) ∧
+        (∑ j,(μ.real univ*R.weight j)*MvPolynomial.eval (coordinates (R.node j)) p =
+          ∫ θ,MvPolynomial.eval (coordinates θ) p ∂μ) := by
+  letI := samplingProbability_univ μ occupied
+  let φ := polynomialMoments (polynomialMomentExponent (σ:=σ) P) coordinates
+  have integrable : Integrable φ (samplingProbability μ) :=
+    polynomialMoments_integrable _ _ _ continuous
+  obtain ⟨rule⟩ := exists_compact_probability_rule (samplingProbability μ) φ
+    (polynomialMoments_continuous _ _ continuous) integrable
+  have hr : Module.finrank ℝ (EuclideanSpace ℝ (PolynomialMomentIndex σ P))+1=originalCubatureSlots σ P := by
+    simp only [finrank_euclideanSpace,originalCubatureSlots]
+  rw [hr] at rule
+  have mass : 0<μ.real univ := ENNReal.toReal_pos occupied (measure_ne_top μ _)
+  refine ⟨rule,by rw [← Finset.mul_sum,rule.total,mul_one],fun j => mul_pos mass (rule.positive j),?_⟩
+  intro p degree
+  have normed := rule.totalDegree_exact integrable p degree
+  refine ⟨normed,?_⟩
+  rw [show (∑ j,μ.real univ*rule.weight j*MvPolynomial.eval (coordinates (rule.node j)) p) =
+      μ.real univ*(∑ j,rule.weight j*MvPolynomial.eval (coordinates (rule.node j)) p) by
+        rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring]
+  rw [normed]
+  exact samplingProbability_integral μ _
+
+end DegreeTable
+
+section WeightedFiber
+
+variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  [MeasurableSpace Z] [BorelSpace Z]
+variable {ι : Type*} (μ : Measure Z) (K : Set Z) (w : ι → K → ℝ≥0)
+
+/-- The original site law on the actual compact source. -/
+def nativeCubatureLaw (i : ι) : Measure K :=
+  (compactMaterialHaar K μ).withDensity (fun θ => (w i θ:ℝ≥0∞))
+
+theorem nativeCubatureLaw_finite [μ.IsAddHaarMeasure] (compact : IsCompact K)
+    (i : ι) (smoothWeight : Continuous (w i)) : IsFiniteMeasure (nativeCubatureLaw μ K w i) := by
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
+  letI := (compactMaterialHaar_spec K μ compact).1
+  exact compactMaterialHaar_weight_finite _ _ smoothWeight
+
+/-- A site is retained exactly when its original measure is nonzero. -/
+def nativeOccupiedSites (sites : Finset ι) : Finset ι :=
+  sites.filter (fun i => nativeCubatureLaw μ K w i univ ≠ 0)
+
+theorem mem_nativeOccupiedSites {sites : Finset ι} {i : ι} :
+    i∈nativeOccupiedSites μ K w sites ↔ i∈sites ∧ nativeCubatureLaw μ K w i univ≠0 :=
+  Finset.mem_filter
+
+theorem nativeOccupiedSites_eq (sites : Finset ι)
+    (occupied : ∀ i∈sites,nativeCubatureLaw μ K w i univ≠0) :
+    nativeOccupiedSites μ K w sites=sites := by
+  ext i
+  exact ⟨fun h => ((mem_nativeOccupiedSites μ K w).mp h).1,
+    fun hi => (mem_nativeOccupiedSites μ K w).mpr ⟨hi,occupied i hi⟩⟩
+
+theorem nativeLaw_of_inactive {sites : Finset ι} {i : ι}
+    (hi : i∈sites) (inactive : i∉nativeOccupiedSites μ K w sites) : nativeCubatureLaw μ K w i=0 := by
+  apply measure_univ_eq_zero.mp
+  by_contra occupied
+  exact inactive ((mem_nativeOccupiedSites μ K w).mpr ⟨hi,occupied⟩)
+
+/-- Omitting zero sites preserves arbitrary integrable readings, including
+signed readings. No choice of a node in an empty support is involved. -/
+theorem nativeOccupiedSites_sum [DecidableEq ι] {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (sites : Finset ι) (row : ι → K → Y) :
+    (∑ i∈nativeOccupiedSites μ K w sites,∫ θ,row i θ ∂nativeCubatureLaw μ K w i)=
+      ∑ i∈sites,∫ θ,row i θ ∂nativeCubatureLaw μ K w i := by
+  apply Finset.sum_subset (Finset.filter_subset _ _)
+  intro i hi omitted
+  rw [nativeLaw_of_inactive μ K w hi omitted]
+  simp
+
+/-- These are linear coordinates on the entire original mark space. -/
+def nativeCubatureCoordinates (x : Z) : Fin (Module.finrank ℝ Z) → ℝ :=
+  (Module.finBasis ℝ Z).equivFun x
+
+theorem nativeCubatureCoordinates_continuous : Continuous (nativeCubatureCoordinates (Z:=Z)) :=
+  (Module.finBasis ℝ Z).equivFun.toLinearMap.continuous_of_finiteDimensional
+
+/-- In this scalar readout only the nodes and positive weights are used.
+It preserves precisely those previously elected for the full degree
+table. Its scalar moment is fixed before the image pivot is selected. -/
+def PositiveMomentRule.scalarReadout {Θ V : Type*} [MeasurableSpace Θ] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {ν : Measure Θ} {φ : Θ → V} {N : ℕ}
+    (R : PositiveMomentRule ν φ N) : PositiveMomentRule ν (fun _ => (0:ℝ)) N :=
+  ⟨R.node,R.weight,R.positive,R.total,by simp⟩
+
+variable {P : ℕ} {Θ : Type*} [MeasurableSpace Θ]
+
+/-- The full set of normalized and unnormalized cubature identities
+for the actual affine mark sent to the observer at this site. -/
+def OriginalFiberPolynomialReading (ν : Measure Θ) (mark : Θ → Z)
+    {N : ℕ} (rule : PositiveMomentRule (samplingProbability ν)
+      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) P)
+        (fun θ => nativeCubatureCoordinates (mark θ))) N) : Prop :=
+  (∑ j,ν.real univ*rule.weight j=ν.real univ) ∧
+  (∀ j,0<ν.real univ*rule.weight j) ∧
+  ∀ p : MvPolynomial (Fin (Module.finrank ℝ Z)) ℝ,p.totalDegree≤P →
+    (∑ j,rule.weight j*MvPolynomial.eval (nativeCubatureCoordinates (mark (rule.node j))) p =
+      ∫ θ,MvPolynomial.eval (nativeCubatureCoordinates (mark θ)) p ∂samplingProbability ν) ∧
+    (∑ j,(ν.real univ*rule.weight j)*MvPolynomial.eval (nativeCubatureCoordinates (mark (rule.node j))) p =
+      ∫ θ,MvPolynomial.eval (nativeCubatureCoordinates (mark θ)) p ∂ν)
+
+/-- Equivalently, these are the moments of the genuine affine pushforward
+of the density times restricted Haar. -/
+theorem OriginalFiberPolynomialReading.pushforward {N : ℕ} [TopologicalSpace Θ] [OpensMeasurableSpace Θ]
+    {ν : Measure Θ} {mark : Θ → Z} (continuous : Continuous mark)
+    {rule : PositiveMomentRule (samplingProbability ν)
+      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) P)
+        (fun θ => nativeCubatureCoordinates (mark θ))) N}
+    (h : OriginalFiberPolynomialReading ν mark rule)
+    (p : MvPolynomial (Fin (Module.finrank ℝ Z)) ℝ) (degree : p.totalDegree≤P) :
+    (∑ j,(ν.real univ*rule.weight j)*MvPolynomial.eval (nativeCubatureCoordinates (mark (rule.node j))) p) =
+      ∫ u,MvPolynomial.eval (nativeCubatureCoordinates u) p ∂(ν.map mark) := by
+  let f := fun u : Z => MvPolynomial.eval (nativeCubatureCoordinates u) p
+  have cf : Continuous f := (MvPolynomial.continuous_eval p).comp nativeCubatureCoordinates_continuous
+  change _=∫ u,f u ∂(ν.map mark)
+  rw [integral_map continuous.aemeasurable cf.aestronglyMeasurable]
+  exact (h.2.2 p degree).2
+
+/-- Every occupied site gets an actual positive rule for its unchanged
+density. Only the mark read by the polynomial varies between sites. -/
+theorem exists_native_site_cubature [μ.IsAddHaarMeasure] (compact : IsCompact K) (sites : Finset ι)
+    (cw : ∀ i∈sites,Continuous (w i)) (mark : ι → K → Z) (cm : ∀ i∈sites,Continuous (mark i))
+    (degree : ℕ) :
+    let active := nativeOccupiedSites μ K w sites
+    let count := originalCubatureSlots (Fin (Module.finrank ℝ Z)) degree
+    ∃ rule : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
+      (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
+        (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
+      ∀ i,OriginalFiberPolynomialReading (nativeCubatureLaw μ K w i.val) (mark i.val) (rule i) := by
+  intro active count
+  letI : CompactSpace K := isCompact_iff_compactSpace.mp compact
+  have atSite (i : ↥active) :
+      ∃ R : PositiveMomentRule (samplingProbability (nativeCubatureLaw μ K w i.val))
+        (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
+          (fun θ => nativeCubatureCoordinates (mark i.val θ))) count,
+        OriginalFiberPolynomialReading (nativeCubatureLaw μ K w i.val) (mark i.val) R := by
+    obtain ⟨inside,occupied⟩ := (mem_nativeOccupiedSites μ K w).mp i.property
+    letI := nativeCubatureLaw_finite μ K w compact i.val (cw i.val inside)
+    exact exists_original_degree_cubature _ occupied _ (nativeCubatureCoordinates_continuous.comp (cm i.val inside)) degree
+  choose rules exactness using atSite
+  exact ⟨rules,exactness⟩
+
+end WeightedFiber
+
+variable {n k : ℕ} {S M : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "I₀" => Fin n
+local notation "std" => (EuclideanSpace.basisFun I₀ ℝ).toBasis
+local notation "Pos" => {t : ℝ // 0<t}
+variable {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ} {D : NormalMeanChart S k F e σ}
+
+section OrdinaryField
+
+variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
+variable {x₀ : X} {c : KernelAtlasChart D.row (D.row x₀).ker x₀}
+variable {T : OrdinaryRecursionMaterial D c (X × Z)} {μ : Measure Z} [μ.IsAddHaarMeasure] {support : Set Z}
+variable (family : OrdinaryAngularSection T μ support)
+variable {κ τ : Type*} [Fintype κ] [DecidableEq κ] [Fintype τ] [DecidableEq τ]
+variable (basis : Module.Basis κ ℝ (D.row x₀).ker) (probe : Matrix τ κ ℂ) (cols : Matrix I₀ τ ℂ)
+
+/-- The degree fixes the slot count before widths or centers are
+specified. Each node is then selected from the actual angular source
+at its site. The differential readout below is the metric variation of
+the reconstructed physical field. -/
+def OrdinaryAngularSection.CubatureLatticeMetric (ck : IsCompact support) (χ : X → ℝ)
+    (s J L degree : ℕ) (ε rad a₀ price : ℝ) : Prop :=
+  let count := originalCubatureSlots (Fin (Module.finrank ℝ Z)) degree
+  let G := F ∘ (e.symm : X → M)
+  let str := fun _ : X => ContinuousLinearMap.id ℝ (E k)
+  ∀ a∈Ioc (0:ℝ) a₀,∀ (r d v b : Pos),(r:ℝ)≤d → (d:ℝ)≤b → (b:ℝ)≤1 → (v:ℝ)≤(d:ℝ)^2 →
+  ∀ sites : Finset (I₀ → ℤ),(∀ i∈sites,physicalLatticeSite (r:ℝ) i∈closedBall x₀ ε) →
+  ∀ (weight : (I₀ → ℤ) → support → ℝ≥0) (cw : ∀ i∈sites,Continuous (weight i)),
+  let active := nativeOccupiedSites μ support weight sites
+  let inSites := fun i : ↥active => ((mem_nativeOccupiedSites μ support weight).mp i.property).1
+  let mark := fun (i : I₀ → ℤ) (u : support) => family.point (physicalLatticeSite (r:ℝ) i)+a • u.val
+  ∃ rules : ∀ i : ↥active,PositiveMomentRule (samplingProbability (nativeCubatureLaw μ support weight i.val))
+    (polynomialMoments (polynomialMomentExponent (σ:=Fin (Module.finrank ℝ Z)) degree)
+      (fun u => nativeCubatureCoordinates (mark i.val u))) count,
+    (∀ i,OriginalFiberPolynomialReading (nativeCubatureLaw μ support weight i.val) (mark i.val) (rules i)) ∧
+    let R := originalFiberSampling μ support ck active count (fun i => weight i.val)
+      (fun i => cw i.val (inSites i)) (fun _ _ => (0:ℝ)) (fun i => (rules i).scalarReadout)
+    let z := fun l : Slot active count => PhysicalSiteSampling.center r l.1
+    let p := fun l : Slot active count => (z l,mark l.1.val ((rules l.1).node l.2))
+    ∃ member : ∀ l,p l∈T.domain,∀ (θ : X → ℝ) (t : X → ℝ≥0) (cap : ℝ),0≤cap →
+      (∀ i,R.centerPrice r θ t i≤cap) → ∀ x∈closedBall x₀ ε,∀ ρ∈Icc (0:ℝ) 1,
+      ∀ im : Bool,∀ u w : X,
+        let q := fun l => physicalCutChannel χ (T.hessian (p l)) (T.sample _ (member l)).2.2.1
+          (T.sample _ (member l)).2.2.2.2.1 (T.frequency (p l)) (z l) d ρ
+          (T.history basis probe cols s (p l) (member l)) im
+        let field := R.field r d θ t (fun i j => q (i,j))
+        ForcingJet J v (ball x₀ rad) {x}
+          (primaryMetricVariation G (reconstructedPosition D.stress σ G field D.frame str) u w)
+          (cap*Real.sqrt count*price*‖D.stress.symm (symmetricSquareProduct X u w)‖*
+            ((d:ℝ)^3*(((d:ℝ)/(b:ℝ))^s+ρ^(L+1)))*((d:ℝ)/(r:ℝ))^((n:ℝ)/2))
+
+theorem OrdinaryAngularSection.cubatureLatticeMetric_of_scalar (ck : IsCompact support) (χ : X → ℝ)
+    (s J L : ℕ) (ε rad a₀ price : ℝ)
+    (read : family.LatticeMetric basis probe cols ck χ s J L ε rad a₀ price ℝ) :
+    ∀ degree,family.CubatureLatticeMetric basis probe cols ck χ s J L degree ε rad a₀ price := by
+  intro degree count G str a ha r d v b hrd hdb hb hv sites within weight cw active inSites mark
+  have cm (i : I₀ → ℤ) (_ : i∈sites) : Continuous (mark i) :=
+    continuous_const.add (continuous_subtype_val.const_smul a)
+  obtain ⟨rules,readings⟩ := exists_native_site_cubature μ support weight ck sites cw mark cm degree
+  refine ⟨rules,readings,?_⟩
+  exact read a ha r d v b hrd hdb hb hv active
+    (fun i hi => within i ((mem_nativeOccupiedSites μ support weight).mp hi).1)
+    count (fun i => weight i.val) (fun i => cw i.val (inSites i)) (fun _ _ => (0:ℝ))
+    (fun i => (rules i).scalarReadout)
+
+end OrdinaryField
+
+section Installed
+
+variable {r : ℕ} {P K κ : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+  [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K] [Fintype κ] [DecidableEq κ]
+variable {x₀ : X} (D) (c : KernelAtlasChart D.row (D.row x₀).ker x₀)
+variable {ν : Type*} [Fintype ν] [DecidableEq ν] (basis : Module.Basis ν ℝ (D.row x₀).ker)
+
+/-- From one actual installed crossing select one phase cell, one ordinary
+image chart and one spatial ball. At every order the finite-divisor collar
+and the material prices precede the space widths. The angular degree then
+fixes a common count for all occupied sites and all of their densities. -/
+theorem exists_original_ordinary_cubature (hr : 4≤r) (hx₀ : x₀∈D.domain) (sub : c.domain⊆D.domain)
+    (balance : Module.finrank ℝ S=Module.finrank ℝ (E k)+n)
+    (s : NativeCubicCenter r D.stress (D.metric x₀) std (D.row x₀) (fderiv ℝ D.row x₀) P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,X) ∞ X (TangentSpace 𝓘(ℝ,X) : M → Type _))
+    (base : X → M) (regular : ContMDiff 𝓘(ℝ,X) 𝓘(ℝ,X) ∞ base)
+    (law : ∀ d,Measure (NativeMarkSource r d)) (haar : ∀ d,(law d).IsAddHaarMeasure)
+    (B : ∀ d,Set (NativeMarkSource r d)) (compact : ∀ d,IsCompact (B d))
+    (α : ℝ) (nz : σ≠0) (phys : PhysicalShapeRowSource σ α (F ∘ (e.symm : X → M)) D.frame
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) D.domain)
+    (imm : ∀ x∈D.domain,Function.Injective (fderiv ℝ (F ∘ (e.symm : X → M)) x))
+    (χ : X → ℝ) (cχ : HasCompactSupport χ) (sχ : ContDiff ℝ ∞ χ) (oneχ : ∀ y,‖y‖<1 → χ y=1) :
+    ∃ (A : NativeMarkedCell r X P X S (E k) I₀) (op : IsOpen A.guard) (sm : A.smoothOnGuard)
+      (hit : A.works D.stress (D.metric x₀) std s (law A.d) (B A.d) (D.nativeChartJet x₀)),
+      let T := originalCellRecursionMaterial D hx₀ c s A op sm hit
+      letI : (law A.d).IsAddHaarMeasure := haar A.d
+      ∃ family : OrdinaryAngularSection T (law A.d) (B A.d),
+        family.point=(fun x => A.sectionPoint (D.nativeChartJet x)) ∧ family.target=A.surd ∧
+        family.scale=A.scale ∧ family.constant=A.constant ∧ family.cutoff=A.cutoff ∧
+        let anchor := (x₀,family.point x₀)
+        let rank := Module.finrank ℂ (T.symbol basis anchor).mulVecLin.range
+        ∃ (probe : Matrix (Fin rank) ν ℂ) (cols : Matrix I₀ (Fin rank) ℂ) (W : T.ImageWindow basis probe cols),
+          ∃ ε > (0:ℝ),∃ rad > (0:ℝ),ε≤rad/2 ∧
+          (∀ x∈closedBall x₀ ε,NativeFiberSampling (law A.d) T.originalRate x (A.sectionPoint (D.nativeChartJet x))
+            T.domain (B A.d) A.scale A.constant A.cutoff) ∧
+          ∀ order : ℕ,∃ a₀ > (0:ℝ),a₀≤A.scale ∧ ∃ body : Set (X × NativeMarkSource r A.d),
+            IsCompact body ∧ body⊆W.parameters ∧
+            (∀ x∈closedBall x₀ ε,∀ a∈Icc (0:ℝ) a₀,∀ θ∈B A.d,
+              (x,A.sectionPoint (D.nativeChartJet x)+a • θ)∈body) ∧
+            ∃ floor > (0:ℝ),(∀ p∈body,∀ i≤3*order+n,∀ j≤3*order+n,
+              floor<|((i:ℝ)+1)*T.branchPlus basis p+((j:ℝ)+1)*T.branchMinus basis p|) ∧
+              ∀ J L N : ℕ,∃ C > (0:ℝ),∃ price≥(0:ℝ),T.BufferCoefficientPrice basis probe cols order N body price ∧
+                ∀ degree,family.CubatureLatticeMetric basis probe cols (compact A.d) χ order J L degree ε rad a₀ C := by
+  obtain ⟨A,op,sm,hit,family,hz,hq,hs,hc,hn,probe,cols,W,ε,he,rad,hr,small,push,schedule⟩ :=
+    exists_original_ordinary_lattice D c basis hr hx₀ sub balance s g base regular law haar B compact
+      α nz phys imm χ cχ sχ oneχ ℝ
+  letI := haar A.d
+  refine ⟨A,op,sm,hit,family,hz,hq,hs,hc,hn,probe,cols,W,ε,he,rad,hr,small,push,?_⟩
+  intro order
+  obtain ⟨a₀,ha,cap,body,cb,wb,keys,floor,hf,avoid,fees⟩ := schedule order
+  refine ⟨a₀,ha,cap,body,cb,wb,keys,floor,hf,avoid,?_⟩
+  intro J L N
+  obtain ⟨C,hC,price,hprice,coef,read⟩ := fees J L N
+  exact ⟨C,hC,price,hprice,coef,family.cubatureLatticeMetric_of_scalar basis probe cols
+    (compact A.d) χ order J L ε rad a₀ C read⟩
+
+end Installed
+end CriticalEmbedding.Endpoint
+end
