@@ -1,0 +1,82 @@
+{
+  "header_bytes": 1595,
+  "header_exact": true,
+  "replacement_old_byte_start": 404,
+  "replacement_old": "example",
+  "replacement_new": "private theorem auditRefinedShapeRowChecks",
+  "query_insert_byte_start": 7596,
+  "query_insertion": {
+    "bytes": 281,
+    "lines": 7,
+    "sha256": "aabfbdb2647a821ec8a1b82af00dc34f4de5f2d0253adcf3961dcfc41f8aecf9",
+    "git_blob": "18a2935a4137476dc4432998d835c0fcefdd3e86"
+  },
+  "reversed_exact": true,
+  "canonical": {
+    "bytes": 7600,
+    "lines": 133,
+    "sha256": "f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822",
+    "git_blob": "6e88930148ba8fe290c936dfa068267e3dea130d"
+  },
+  "query": {
+    "bytes": 7916,
+    "lines": 140,
+    "sha256": "989537c9d63cbc051fde45006a96459499fb309d689b36125aa617954799ebcf",
+    "git_blob": "39106f4331637b1c0f4bef0c9894de314b54d03b"
+  },
+  "schema": 1,
+  "node": "T3.09.WSR1.RC",
+  "phase1_commit": "c260fa11615315c4cb16bdb68c2e2974a26d193f",
+  "canonical_intended_path": "CriticalEmbedding/ThirdBatch09/RefinedShapeRowChecks.lean",
+  "canonical_installed": false,
+  "canonical_source_file": "RefinedShapeRowChecks.lean.txt",
+  "probe_file": "RefinedShapeRowChecksQuery.lean.txt",
+  "replacement_old_byte_interval": [
+    404,
+    411
+  ],
+  "replacement_new_byte_interval": [
+    404,
+    446
+  ],
+  "inserted_probe_byte_interval": [
+    7596,
+    7877
+  ],
+  "proof_with_binding_interval_canonical": [
+    1595,
+    7560
+  ],
+  "proof_with_binding_interval_probe": [
+    1630,
+    7595
+  ],
+  "proof_with_binding_bytes": 5965,
+  "proof_with_binding_sha256": "5f25e7e16dd4ab3df7c133c1e655379ed6ce4fdb70923d838fa9fb0b6cafad1c",
+  "tactics_interval_canonical": [
+    1605,
+    7560
+  ],
+  "tactics_interval_probe": [
+    1640,
+    7595
+  ],
+  "tactics_bytes": 5955,
+  "tactics_sha256": "54ba801a61f15b580f7101f8258f8ef1a0169c083d0af62a906f540514106d05",
+  "query_block_utf8": "#check @auditRefinedShapeRowChecks\n#print axioms auditRefinedShapeRowChecks\n#check @exists_weighted_frameResponse_jets\n#print axioms exists_weighted_frameResponse_jets\n#check @normalizedNormalShapeRow_transport_jetBudget\n#print axioms normalizedNormalShapeRow_transport_jetBudget\n\n",
+  "events": [
+    "TYPE private auditRefinedShapeRowChecks",
+    "AXIOMS private auditRefinedShapeRowChecks",
+    "TYPE exists_weighted_frameResponse_jets",
+    "AXIOMS exists_weighted_frameResponse_jets",
+    "TYPE normalizedNormalShapeRow_transport_jetBudget",
+    "AXIOMS normalizedNormalShapeRow_transport_jetBudget"
+  ],
+  "full_print_policy_required_before_first_command": true,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_stdout": null,
+  "actual_stderr": null,
+  "actual_exit": null,
+  "actual_native_runs": 0
+}

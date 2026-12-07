@@ -1,0 +1,9 @@
+WSR1.RC exact-source check of firstTable
+The c260fa11615315c4cb16bdb68c2e2974a26d193f interface (1595B, Git 5e2624d70181c95153283b38bb9642d7c6d4a7c8) and the author's 6005B suffix (SHA256 11d6870763f9d2c7d84b9685d8c62e96caa716b9f3aec5d406bb38f3ef84ab29) reconstruct the 7600B/133-line candidate, SHA256 f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822. Its line 92 uses ShapeResponse.rawHessian and norm_iteratedFDeriv_fderiv.
+
+Fixed mathlib4 56a005855ea17e0b0958f73ec801ae140b0a1679, Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean:934-936 (full file 52908B, Git 992f465e952bbf3a7d723f3421e210b6bc1fd891, SHA256 b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204):
+theorem norm_iteratedFDeriv_fderiv {n : ℕ} :
+    ‖iteratedFDeriv 𝕜 n (fderiv 𝕜 f) x‖ = ‖iteratedFDeriv 𝕜 (n + 1) f x‖ := by
+  rw [iteratedFDeriv_succ_eq_comp_right, comp_apply, LinearIsometryEquiv.norm_map]
+
+Lines 126-129 declare an arbitrary function and point over a nontrivially normed field and normed vector spaces. No differentiability, smoothness or membership premise occurs. Lines 927-932 express the successor derivative by the currying isometry. In Installation/ShapeResponse.lean:74 (Git 7a17ee19ebf224cfc03a92d97366811fc6c2a068), rawHessian g abbreviates fderiv ℝ (fderiv ℝ g). Specialize the displayed equality at f := fderiv ℝ g and n := j; its two sides in reverse order are exactly the candidate's two norms. This is a check of the fixed source and instantiated types; native runs: 0.

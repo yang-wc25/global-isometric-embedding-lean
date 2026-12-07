@@ -116,3 +116,9 @@ Registered [Issue #1, 7472818205](https://github.com/yang-wc25/global-isometric-
 For each p≥1, the 1595-byte header takes the same f,u,ν,μ on an open O and the four b^(j−1) tables. It returns the p-th derivative bound for the same normalized row at f+μu and the actual transported column. K is selected before V,Rold,b,μ and all fields. The finite C^p column and empty-window cases are retained. Existing WPR1/WSR1 and their actual-column germs are reused; neither a new public producer nor a forcing/image/full-array conclusion is introduced.
 
 Status: registered phase one, no proof body, no canonical Lean file, no new native acceptance. Implementation starts only after this phase's main publication and fresh full root/independent POST. The exact global Theorem 1, all genuine geometric inputs and native gates remain OPEN. Original three agents continue without descendants, branches or schedules.
+
+## T3.09.WSR1.RC — implemented source candidate
+
+Phase one completed at c260fa11615315c4cb16bdb68c2e2974a26d193f and released body work only after both actual full POST receipts. The original proof agent has now supplied the complete 7600-byte anonymous candidate, SHA256 f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822. See `verification/refined-shape-row-candidate-01/` for source, independent review and the reversible 7916-byte private query.
+
+Status: IMPLEMENTED_UNCOMPILED. The 1595-byte frozen head is identical; no premise, import or public constant is added. All six prepared type/axiom events are unrun. The source candidate is not installed as a canonical Lean file. The prior 23 nodes and their individual historical validation states are unchanged. Exact Theorem 1 remains OPEN; the original team continues on the actual refined input tables while recovery follows the existing coordinator.

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "node": "T3.09.WSR1.RC",
+  "status": "NOT_RUN",
+  "invocation_authorized": false,
+  "canonical_source": {
+    "bytes": 7600,
+    "lines": 133,
+    "sha256": "f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822",
+    "git_blob": "6e88930148ba8fe290c936dfa068267e3dea130d"
+  },
+  "probe_source": {
+    "bytes": 7916,
+    "lines": 140,
+    "sha256": "989537c9d63cbc051fde45006a96459499fb309d689b36125aa617954799ebcf",
+    "git_blob": "39106f4331637b1c0f4bef0c9894de314b54d03b"
+  },
+  "required_before_invocation": [
+    "Restore and review the original execution-domain, exclusion/lease and exact pinned input evidence, or obtain the recovery coordinator's separately reviewed generation transition with actual old-domain retirement/isolation evidence.",
+    "Do not replace the missing old lock or weaken the original PI1 source/index gates. This new consumer must be separately added to an explicit reviewed source view, not silently inserted into the frozen PI1 index.",
+    "Materialize exact WPR1 and WSR1 source candidates and actual transitive providers at pinned commits. Their existence in an archive does not show canonical installation or valid compiled products.",
+    "Set the recorded complete pretty-printer policy before all six commands. Review the actual argv and strict flags; no executable command is represented as already approved here."
+  ],
+  "required_actual_runs": [
+    "Pinned Lake target for the anonymous consumer and applicable producer targets",
+    "Fresh strict Lean validation and independent consumer imports with actual provider identity",
+    "The reversible private same-body probe, with three complete type events and three separate axiom events",
+    "Ordinary/default package build and final exact Theorem1 build are further distinct gates"
+  ],
+  "source_checks_completed": [
+    "1595-byte head exact prefix",
+    "7600-byte source and 7916-byte probe hashes",
+    "exact two-edit reverse to original anonymous body",
+    "all seven dependency leaves reviewed statically"
+  ],
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reject": [
+    "sorryAx",
+    "any custom axiom",
+    "truncated or abbreviated proposition",
+    "missing/duplicate query event",
+    "absent exit/status treated as success"
+  ],
+  "native_execution_count": 0,
+  "stdout": null,
+  "stderr": null,
+  "exit_code": null,
+  "printed_type": null,
+  "printed_axioms": null,
+  "original_sessions": {
+    "lean_89980_exit": "UNKNOWN",
+    "wrapper_30241_exit": "UNKNOWN",
+    "old_lock_release": "UNOBSERVED"
+  },
+  "theorem1": "OPEN"
+}

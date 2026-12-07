@@ -1155,3 +1155,9 @@ example (p : ℕ) (hp : 1 ≤ p) (B a Hf Hu : ℝ) (ha : 0 < a) :
 ```
 
 The natural subtraction j−1 includes unweighted j=0,1. K precedes V,Rold,b,μ and all fields; ν retains only C^p. The auxiliary η is constructed inside the future proof. Its p-th power gives the target b^(p−1), while the first-array derivative shift pays WPR1's extra order. Empty O is allowed: introduce the final x∈O before deriving the four nonnegative budget signs. This head neither changes the existing WPR1/WSR1 statements nor claims a full-array/forcing equation. Implementation may begin only after this phase's successful main publication and dual fresh full POST; native proof/type/axiom gates remain separate.
+
+### WSR1.RC same-head implemented candidate
+
+The phase-one 1595-byte interface above is the exact prefix of the 7600-byte source in `verification/refined-shape-row-candidate-01/RefinedShapeRowChecks.lean.txt`. No head edit occurred. The implementation remains one anonymous example, zero new public names and zero in-source print directives. It adds the 6005-byte proof-and-context-closing suffix after the frozen head.
+
+The separate 7916-byte query changes only byte interval [404,411) from `example` to a private theorem binding and inserts a 281-byte six-command query block at renamed-text offset 7596. Reverse deletion of [7596,7877) and restoration of [404,446) returns all 7600 original bytes. `same-body-query.json` records exact identities and proof intervals. Actual full printed type, standard-axiom sets and successful native exits are still null; the private query is a prepared check, not a public interface.

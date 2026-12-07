@@ -1,0 +1,15 @@
+{
+  "node": "T3.09.WSR1.RC",
+  "phase1_commit": "c260fa11615315c4cb16bdb68c2e2974a26d193f",
+  "sole_parent": "8bced40fb23f66c52b12c86059a5c4381557189d",
+  "release_utc": "2026-12-07 05:42:16 UTC",
+  "original_head_bytes": 1595,
+  "original_head_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
+  "root_actual_POST_sha256": "2106340ca06206192342ab5ceff27a3a2af98a90e369f99d29e8dff6654d778b",
+  "independent_actual_POST_sha256": "48c26c90e4832e2a55d9ad124dc23882f0945e82c34f724916733a8f5b45270e",
+  "independent_POST_original_rehashed_by_root": true,
+  "proof_agent": "/root/proof",
+  "permitted_action": "Implement only this frozen anonymous head as an uncompiled candidate, no new agent/environment/public head/premise/axiom",
+  "native_execution_released": false,
+  "remote_writer": "/root"
+}

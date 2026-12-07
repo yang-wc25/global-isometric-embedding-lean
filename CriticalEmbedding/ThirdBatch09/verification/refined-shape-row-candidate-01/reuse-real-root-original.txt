@@ -1,0 +1,22 @@
+WSR1.RC phase 1 | fixed-source audit of the real p-th root
+The 1595-byte head imports CriticalEmbedding.ThirdBatch09.WeightedPolarResponse and CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets in that order. Full archived candidate sources: ThirdBatch09/verification/candidate-snapshot-01/sources.json, Git cfb352973863ab0f5bd62e0cd34832ec64c65462 (interface ref c172f36a7b6105b212f5e6e99f22c58f1d87b231). WPR1 8659B/fd58ade1a91613665d30da47b8eb56a299587337 provides the frame response. The import chain below uses WSR1 4540B/bad44ea6009ac3cc13979215da953de4317630f3, line 2 -> CriticalEmbedding.Installation.ShapeResponse. That file (CE read ref f9ada1; full 21978B/7a17ee19ebf224cfc03a92d97366811fc6c2a068) imports Mathlib.Analysis.InnerProductSpace.Calculus on line 2.
+
+Each following path is relative to Mathlib/Analysis/ at mathlib4 56a005855ea17e0b0958f73ec801ae140b0a1679. Each numbered line is the public import of the next row; brackets give the actual line range read.
+InnerProductSpace/Calculus.lean:8 [1-35] b2ac14b78f36d421322bbc5173b7da6747163538
+InnerProductSpace/PiL2.lean:9 [1-30] faca794e57c6dbf186f94af4036b58d449d0d0d9
+Normed/Lp/Matrix.lean:9 [1-30] bbe4769e298c51c4f3c7047c0ab97dcebe78c435
+Normed/Lp/PiLp.lean:8 [1-30] 7f5da5784f6f866c9597a76bf2b065ce5313f333
+Normed/Lp/ProdLp.lean:8 [1-30] b6093cac41d6b10d9568ed8a28f04c159de70879
+MeanInequalities.lean:10 [1-30] b3091e308471c8d158c4e26a9786cae6d97a90f1
+SpecialFunctions/Pow/NNReal.lean:10 [1-30] 021ab9ff1b20ac28182a2b8db746ab5536035154
+SpecialFunctions/Pow/Real.lean [full 50402B] 97c12aed7085a7fc77727567d87e508064b49a18; SHA256 f8a26d662fb7966fa5b45aef95c8d7cf0383c9921fa3e9ee1cd2c41561e9fbfd.
+
+Signatures in namespace Real (x,y,z are real, n is natural):
+61 rpow_natCast (x : ℝ) (n : ℕ) : x ^ (n : ℝ) = x ^ n
+116 rpow_pos_of_pos {x : ℝ} (hx : 0 < x) (y : ℝ) : 0 < x ^ y
+414 rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+513 rpow_inv_natCast_pow (hx : 0 ≤ x) (hn : n ≠ 0) : (x ^ (n⁻¹ : ℝ)) ^ n = x
+643 rpow_le_rpow_of_exponent_ge (hx0 : 0 < x) (hx1 : x ≤ 1) (hyz : z ≤ y) : x ^ y ≤ x ^ z
+662 rpow_le_one {x z : ℝ} (hx1 : 0 ≤ x) (hx2 : x ≤ 1) (hz : 0 ≤ z) : x ^ z ≤ 1
+
+For t=b^((p:ℝ)⁻¹), lines 116, 513 and 662 supply 0<t, t^p=b and t≤1. Lines 643 and 61 compare the natural powers using the reverse exponent order for 0<t≤1. This also applies at p=1 and b=1. Candidate availability is source-level; the frozen imports suffice. Native executions in this audit: 0.

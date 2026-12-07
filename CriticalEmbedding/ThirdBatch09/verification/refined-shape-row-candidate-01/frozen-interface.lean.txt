@@ -1,0 +1,31 @@
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace CriticalEmbedding.ThirdBatch09
+open Installation Installation.FirstJetClass Installation.PolarGap
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "Y" => EuclideanSpace ℝ (Fin N)
+
+example (p : ℕ) (hp : 1 ≤ p) (B a Hf Hu : ℝ) (ha : 0 < a) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (V Rold b μ : ℝ), 0 < b → b ≤ 1 → 0 < μ → μ ≤ 1 →
+      ∀ (O : Set X), IsOpen O → ∀ (f u ν : X → Y),
+        ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ u O → ContDiffOn ℝ p ν O →
+        (∀ x ∈ O, fderiv ℝ f x ∈ firstJets B a) →
+        (∀ x ∈ O, ‖fderiv ℝ u x‖ ≤ a / 12) →
+        (∀ x ∈ O, ν x ∈ firstJetNormal (fderiv ℝ f x)) →
+        (∀ j ≤ p, ∀ x ∈ O,
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian f) x‖ ≤ Hf ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian u) x‖ ≤ Hu ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j ν x‖ ≤ V ∧
+          b ^ (j - 1) * ‖iteratedFDeriv ℝ j (NewBatch09.normalizedNormalShapeRow μ f ν) x‖ ≤ Rold) →
+        let Q := 2 ^ p * K * V
+        ∀ x ∈ O,
+          b ^ (p - 1) * ‖iteratedFDeriv ℝ p
+            (NewBatch09.normalizedNormalShapeRow μ (f + μ • u)
+              (ShapeResponse.transportedColumn f u μ ν)) x‖ ≤
+            Rold + 2 ^ p * Q * Hf + 2 ^ p * (V + Q) * Hu

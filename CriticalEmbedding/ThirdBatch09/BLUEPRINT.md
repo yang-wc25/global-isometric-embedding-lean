@@ -424,3 +424,11 @@ The η comparison is used only through p on a fixed field. WPR1's p+1 first-arra
 This consumer does not claim the four tables arise from the installed iteration, nor that one row is the full r=q+h array. Those source, low-margin, full-coordinate/strength/slot, forcing/image and endpoint identifications remain with their existing nodes. HG1 and AC1 retain their σ≤b heads, so their public conclusions cannot simply take η>b. The preceding source review gives the correct unrelaxed smoothing route and finite-threshold order.
 
 The header and independent 3029B statement review are frozen only by actual main publication plus both full POST records. Until then no body; afterward only the original proof agent implements the same head. No native result follows from this diagram. Do not stop at the interface or local proof checkpoint.
+
+## T3.09.WSR1.RC implementation checkpoint
+
+After the c260 phase-one publication, dual actual full POST and the 05:42:16 UTC release, the same proof role implemented the frozen head. RC.1–RC.6 now have a complete 7600-byte source candidate and independent static review; their Lean acceptance is pending. RC.7 is entirely UNRUN. The archive `verification/refined-shape-row-candidate-01/` preserves the exact body, derivative-shift source evidence, source identities, reversible private probe and original phase-one receipts.
+
+The proof derives price signs at the final x∈O, uses t^p=b and η=t^(p−1), pays p+1 first-array order by the exact Hessian norm shift, obtains Q=2^p K V through CLM evaluation and same-field germs, and takes WSR1's p-th component. Every factor in Rold+2^p Q Hf+2^p(V+Q)Hu is preserved. Only C^p is required of ν. Empty O, p=1 and b=1 survive unchanged.
+
+The conditional row estimate still needs all four genuine tables. The next source investigation concerns the existing unrelaxed HG1 smoothing gain for Hu; it is not a new claim or body release in this checkpoint. Full array, strength/slots, old floor, same endpoints and forcing/image/mean obligations retain their original owners. A source review does not discharge any native gate or Theorem 1.

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "node": "T3.09.WSR1.RC",
+  "status": "fixed source identities, not a compiled dependency closure",
+  "fresh_full_root_GETs": 3,
+  "fresh_full_root_source_bytes": 168006,
+  "reused_full_source_entries": 8,
+  "total_entries": 11,
+  "total_represented_source_bytes": 229768,
+  "sources": [
+    {
+      "label": "candidate-WPR1",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "repo/CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+      "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+      "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+      "container_entry_not_canonical_file": true,
+      "bytes": 8659,
+      "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+      "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "candidate-WSR1",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "repo/CriticalEmbedding/ThirdBatch09/TransportedShapeRowJets.lean",
+      "container_path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+      "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+      "container_entry_not_canonical_file": true,
+      "bytes": 4540,
+      "sha256": "48e4de95ad11772638bdc7405695b385d88ff3e2b7cb3bb3676bfe79c43a9a3c",
+      "git_blob": "bad44ea6009ac3cc13979215da953de4317630f3",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "Bridges",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "bytes": 2012,
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "NativeAccelerationJets",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "bytes": 9101,
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "NormalColumns",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "bytes": 6041,
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "NormalResponse",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "bytes": 5566,
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "ShapeResponse",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "bytes": 21978,
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "FrameShapeRows",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "bytes": 3865,
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+      "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "root_acquisition": "previous full GET retained and reread; not a new GET",
+      "native_provider_verified": false
+    },
+    {
+      "label": "Real",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/Real.lean",
+      "bytes": 50402,
+      "sha256": "f8a26d662fb7966fa5b45aef95c8d7cf0383c9921fa3e9ee1cd2c41561e9fbfd",
+      "git_blob": "97c12aed7085a7fc77727567d87e508064b49a18",
+      "root_acquisition": "fresh full GET in this stage",
+      "native_provider_verified": false
+    },
+    {
+      "label": "FTaylorSeries",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/FTaylorSeries.lean",
+      "bytes": 52908,
+      "sha256": "b76fad8ad3d657b57eb6bb03fbdbeae1f128ebf8d9f3f753aca4488511e4c204",
+      "git_blob": "992f465e952bbf3a7d723f3421e210b6bc1fd891",
+      "root_acquisition": "fresh full GET in this stage",
+      "native_provider_verified": false
+    },
+    {
+      "label": "Defs",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "bytes": 64696,
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825",
+      "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "root_acquisition": "fresh full GET in this stage",
+      "native_provider_verified": false
+    }
+  ],
+  "other_review_provenance": "The reuse-real-root-original.txt lists that role's actual import-range reads; only its Real.lean full read overlaps the root's new full-read list. No root reclassification of the other seven ranges.",
+  "actual_native_runs": 0
+}

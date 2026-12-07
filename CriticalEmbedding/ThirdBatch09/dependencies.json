@@ -880,7 +880,7 @@
       "file": "RefinedShapeRowChecks.lean",
       "kind": "anonymous-same-field-refined-positive-order-row-consumer",
       "claim": 7472818205,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled-source-reviewed",
       "public_constants_added": 0,
       "contract_bytes": 1595,
       "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
@@ -968,8 +968,32 @@
         "native verification of WPR1/WSR1 and this same anonymous body"
       ],
       "canonical_file_present": false,
-      "proof_body_started": false,
-      "native_execution_count": 0
+      "proof_body_started": true,
+      "native_execution_count": 0,
+      "phase1_commit": "c260fa11615315c4cb16bdb68c2e2974a26d193f",
+      "phase1_body_release_utc": "2026-12-07 05:42:16 UTC",
+      "candidate_source_archive": "verification/refined-shape-row-candidate-01",
+      "candidate_source": {
+        "bytes": 7600,
+        "lines": 133,
+        "sha256": "f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822",
+        "git_blob": "6e88930148ba8fe290c936dfa068267e3dea130d"
+      },
+      "same_body_probe": {
+        "bytes": 7916,
+        "lines": 140,
+        "sha256": "989537c9d63cbc051fde45006a96459499fb309d689b36125aa617954799ebcf",
+        "git_blob": "39106f4331637b1c0f4bef0c9894de314b54d03b"
+      },
+      "frozen_head_preserved": true,
+      "independent_source_review": {
+        "bytes": 2890,
+        "sha256": "1b0d38235b774ce448b425f433a737e65b1c815ecdda518b0cdb2868d67bf4fa",
+        "git_blob": "37eefa77ae6e5ca4ece641cbf7223de023b68b54"
+      },
+      "actual_type": null,
+      "actual_axioms": null,
+      "actual_native_exit": null
     }
   ],
   "additional_claims": [
