@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:10:01Z",
+  "commit_sha": "15d58eeead7d5297cfd0d9f9aa11eddb47369ebb",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalMetricSeries",
+    "CriticalEmbedding.Convergence.PhysicalImmersionGuard",
+    "CriticalEmbedding.Convergence.PhysicalFiniteContinuation",
+    "CriticalEmbedding.Convergence.PhysicalRunMetricSeries",
+    "CriticalEmbedding.Convergence.PhysicalRunConvergence",
+    "CriticalEmbedding.Convergence.PhysicalRunResidualJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.physicalMetricSeries_of_paid_budgets",
+    "CriticalEmbedding.Convergence.exists_uniformPhysicalImmersionGuard",
+    "CriticalEmbedding.Convergence.physicalFiniteContinuation_of_corrections",
+    "CriticalEmbedding.Convergence.physicalMetricSeries_of_physical_run",
+    "CriticalEmbedding.Convergence.physicalRunConvergence_of_physical_run",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jets_summable",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jet_series_uniform"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalMetricSeries.lean": {
+      "bytes": 21526,
+      "git_blob_sha": "98a6bfbedc61b71f7a32002354569ed648edf0d1"
+    },
+    "CriticalEmbedding/Convergence/PhysicalImmersionGuard.lean": {
+      "bytes": 16158,
+      "git_blob_sha": "a9151b2ce68a9b83a38d220e2c0a08a2e2836dc4"
+    },
+    "CriticalEmbedding/Convergence/PhysicalFiniteContinuation.lean": {
+      "bytes": 24624,
+      "git_blob_sha": "4c50ea2992d5fcf1ecdbef268f2efb1116ca7273"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunMetricSeries.lean": {
+      "bytes": 10038,
+      "git_blob_sha": "b8026aa08ba0fbd3ef5777ad5a45eaeaa6d3b8ed"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunConvergence.lean": {
+      "bytes": 24356,
+      "git_blob_sha": "ad51cb38b2304e6904538df39b6f9b9fe72852cb"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunResidualJets.lean": {
+      "bytes": 17419,
+      "git_blob_sha": "38baf5395020b39fa5f9d03573ce0ab04a65ee5e"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalMetricSeries CriticalEmbedding.Convergence.PhysicalImmersionGuard CriticalEmbedding.Convergence.PhysicalFiniteContinuation CriticalEmbedding.Convergence.PhysicalRunMetricSeries CriticalEmbedding.Convergence.PhysicalRunConvergence CriticalEmbedding.Convergence.PhysicalRunResidualJets",
+      "exit_code": 1,
+      "duration_sec": 24.12,
+      "output_bytes": 276702
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.84
+}
