@@ -3092,60 +3092,46 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "ade8a418f4448d74aa0cb740542b4cc8ddf8cd5c",
-        "B_paths": [
-          "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
-          "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
-          "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
-          "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean"
-        ],
-        "B_all_unchanged_from_failed_source": true,
-        "A_paths": [
-          "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
-          "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean"
-        ],
-        "A_all_unchanged_from_c0e090e": true,
-        "A_comparison_ref": "c3ec8dc1849df1eea92c43b269567d50df3b96fb",
-        "B_scope_request": 7489432577,
-        "B_complete_repair_handoff": 7491313540,
-        "exact_comparison_handoff": 7490031860,
-        "A_second_hardy_handoff": 7490162052,
-        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty-two exports await one full native target and named axiom batch; later import branches can expose additional upstream failures.",
-        "baseline": "4999b8651704e0f32020889a7ac855626fd334be",
-        "result": [
+        "ref": "b340052650d70df85a2eb6881085e54f6b92a99b",
+        "comparison": "tb09_named_blocker_current at ade8a418, previously unchanged at ae924a5d",
+        "checks": [
           {
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
             "chars": 19295,
+            "baselinePresent": true,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
             "chars": 27930,
+            "baselinePresent": true,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
             "chars": 16440,
+            "baselinePresent": true,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
             "chars": 19345,
+            "baselinePresent": true,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
             "chars": 11945,
+            "baselinePresent": true,
             "unchanged": true
           },
           {
             "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
             "chars": 9171,
+            "baselinePresent": true,
             "unchanged": true
           }
-        ],
-        "method": "Fresh complete six-file reads compared literally against the previously reviewed source snapshot; no digest calculated. All six unchanged at the twenty-three-export publication.",
-        "checked_utc": "2026-12-07 20:11:57 UTC"
+        ]
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -4076,6 +4062,85 @@
           "physical_grid_consumer": "Restrict numbers via the actual grid-mask support and native plateau. Construct NormalGridMeanMaterial directly for L=site.withMaterialPhases originalPhase originalWave, retaining the original D, target, table and scalar. Its differencePrice is definitionally the same unit, and its original constructor proves compatibility.",
           "remaining": "Actual raw physical producer tables, fixed template and uniform sign margin remain inputs. Original support/rows/frame/class/germs/counts and the true fine target remain separately owed."
         }
+      },
+      "finite_heterogeneous_templates_extension": {
+        "status": "Exact private factory head and complete public consumer head frozen before proof bodies/refactoring; current twenty-seven-export source unchanged by this freeze.",
+        "reuse_ref": "592fccc58de39837333e7123f99fde3bdb003fd7",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates",
+        "universe_context": "universe uMTJLabel uMTJActualLabel uMTJAngle",
+        "private_factory_lean_interface": "private theorem exists_native_geometry_control_over_material_fibers\n    {n : ℕ} {ι M : Type*} {I : Type uMTJLabel} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (count dim : I → ℕ) (label : (a : I) → Fin (count a))\n    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :\n    ∃ reserve : ℝ, 0 < reserve ∧\n      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →\n        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧\n          ∀ (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I ≃ J)\n            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]\n            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)\n            (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)\n            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)\n            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n            (G : SpatialGaussianFamily A J)\n            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →\n          ∀ raw : E n → (a : I) →\n              (Fin (count a) → StrongDual ℝ S) ×\n                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),\n            ContDiffOn ℝ ∞ raw D.domain →\n            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →\n            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →\n            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →\n              ∃ j : Fin (count a),\n                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n          ∀ (coordinates : (z : D.domain) → (a : I) →\n              (D.row z.1).ker ≃L[ℝ] E (dim a))\n            (enumeration : (z : D.domain) → (a : I) →\n              Fin (count a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),\n            (∀ (z : D.domain) (a : I),\n              enumeration z a (label a) = (G.labels z (names a)).2) →\n            (∀ (z : D.domain) (a : I) (j : Fin (count a)),\n              (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →\n            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →\n            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧\n            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧\n            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →\n              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z (names a)).1 = 1 →\n                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →\n                  0 < (A z).selected 0 C H (G.labels z (names a)).1 (G.labels z (names a)).2",
+        "public_lean_interface": "theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates\n    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]\n    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))\n    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :\n    ∃ scalar : ℝ, 0 < scalar ∧\n      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →\n        let kernelGrade := Checks.outputGrade (blockExponent r)\n        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3\n        ∃ unit : ℝ≥0,\n          ∀ (t : T) (k : ℕ) (J : Type uMTJActualLabel) [Fintype J] (names : I t ≃ J)\n            (P : Type uMTJAngle) [NormedAddCommGroup P] [NormedSpace ℝ P]\n            [FiniteDimensional ℝ P] [MeasurableSpace P] [BorelSpace P] (Kθ : Set P)\n            (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})\n            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),\n            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →\n          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))\n            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)\n            (smallFine : 2*fine ≤ blockExponent r/4096)\n            (p : PhysicalIterationState (n:=n) (M:=M))\n            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),\n            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →\n            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →\n            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine\n              smallFine p phase wavelength\n            let v : {t : ℝ // 0 < t} :=\n              ⟨Real.sqrt (p.amplitude ^ blockExponent r),\n                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩\n            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),\n              D.stress = stress →\n            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n              (G : SpatialGaussianFamily A J)\n              (pol : ∀ j : J, GaussianSourcePlan.EnergyAgreement (G.plan j) (G.measureData j))\n              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →\n            ∀ raw : E n → (a : I t) →\n                (Fin (count t a) → StrongDual ℝ S) ×\n                  ((StrongDual ℝ S →L[ℝ] E (dim t a)) × (ℝ × ℝ)),\n              ContDiffOn ℝ ∞ raw D.domain →\n              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀ t) →\n              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice t) →\n              (∀ x ∈ D.domain, ∀ a : I t, ∀ u : E (dim t a), ‖u‖ = 1 →\n                ∃ j : Fin (count t a),\n                  γ t ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n            ∀ (coordinates : (z : D.domain) → (a : I t) →\n                (D.row z.1).ker ≃L[ℝ] E (dim t a))\n              (enumeration : (z : D.domain) → (a : I t) →\n                Fin (count t a) ≃ Fin (((A z).menu (G.labels z (names a)).1).count)),\n              (∀ (z : D.domain) (a : I t), enumeration z a (label t a) = (G.labels z (names a)).2) →\n              (∀ (z : D.domain) (a : I t) (j : Fin (count t a)),\n                (raw z.1 a).1 j = ((A z).menu (G.labels z (names a)).1).column (enumeration z a j)) →\n              (∀ (z : D.domain) (a : I t) (H : StrongDual ℝ S),\n                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.1 = (A z).mask (G.labels z (names a)).1) →\n              (∀ (z : D.domain) (a : I t), (raw z.1 a).2.2.2 = (A z).guard (G.labels z (names a)).1) →\n              ForcingJet N v D.domain (D.domain ∩ site.obs i)\n                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧\n              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I t,\n                (A z).guard (G.labels z (names a)).1 = 1 →\n                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)\n                  (G.labels z (names a)).1 (G.labels z (names a)).2) ∧\n              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ)",
+        "actual_gap": "The original B source accepts rank : Fin count -> Nat and independently constructed normal materials. The earlier public consumer fixes k, angular P/Ktheta and template before choosing its scalar/unit. Separate late existential fees cannot be interchanged with a single early fee. Different actual label types must retain their original G and tables.",
+        "dag": [
+          {
+            "id": "MTJ1.TEMPLATES.FACTORY",
+            "depends": [
+              "existing MTJUniform numerical configuration/recipes/reserve/pullback",
+              "original uniform_native_data_extension proof"
+            ],
+            "goal": "Move the existing proof into a private factory whose numeric reserve/fees precede all actual ranks, angular spaces/instances, actual label types and physical data. Use names:I equiv J only in the same original finite-sum identities.",
+            "status": "Interfaces frozen; body/refactor pending."
+          },
+          {
+            "id": "MTJ1.TEMPLATES.COMMON",
+            "depends": [
+              "MTJ1.TEMPLATES.FACTORY",
+              "existing same-pair early low tensor bound",
+              "finite original template book"
+            ],
+            "goal": "Choose R=1+sum_t reserve_t and scalar=R*(1+incomingReaderNorm*lowTensorPrice). The one scalar precedes r,m, every late template/rank/angular choice, and every physical state.",
+            "status": "Interfaces frozen; body pending."
+          },
+          {
+            "id": "MTJ1.TEMPLATES.UNIT",
+            "depends": [
+              "MTJ1.TEMPLATES.FACTORY",
+              "MTJ1.TEMPLATES.COMMON",
+              "existing same-pair finite tensor fee"
+            ],
+            "goal": "For each actual broad order and early per-template slowPrice, use the same common scalar in every template fee and sum those fixed early fees. This gives one nonnegative unit before B/site/D/G.",
+            "status": "Interfaces frozen; body pending."
+          },
+          {
+            "id": "MTJ1.TEMPLATES.ACTUAL",
+            "depends": [
+              "MTJ1.TEMPLATES.UNIT",
+              "original full-menu enumeration and actual labels equivalence",
+              "original MaterialPrimaryTable zero-difference theorem",
+              "ForcingJet.increase"
+            ],
+            "goal": "At a late chosen template/rank/angle and unchanged actual G, prove its original same-site broad difference and original observed guard positivity, then increase only the numeric bound to the common early unit. Preserve original G.table pol and all laws/plans.",
+            "status": "Interfaces frozen; body pending."
+          }
+        ],
+        "refactor_boundary": [
+          "Add only the three named universe variables and one private factory before the old public 24 declaration.",
+          "Move the old public 24 body to that factory, late-introduce k/J/names/P/instances/Ktheta, and use names.trans(G.labels z) for its actual leading sum. Do not copy or re-prove the original MTJUniform helpers.",
+          "Keep public 24's exact original header and specialize the private factory at J=I and names=Equiv.refl I.",
+          "Keep all other existing public heads and the just-published 25/26/27 bodies unchanged; append only the one new public template consumer.",
+          "Do not rebuild G, its table, plans or angular measure. No padding, merging, deleting slots or changing the original named menu is admitted."
+        ],
+        "quantifier_notes": [
+          "The early finite book contains actual I_t/count_t/dim_t/label_t and per-template M0_t/gamma_t. A late actual material chooses one template for its entire D.domain, not a pointwise varying template.",
+          "The actual label type J and names:I_t equiv J are late; this is a complete bijection. Every original full menu still has its full Fin(count_t a) enumeration and selected-label identity.",
+          "The angular P and its five required instances/Ktheta, as well as k, are universally quantified after scalar/unit at their specified universe levels. No claim quantifies simultaneously over all universe levels inside Lean.",
+          "On a nonempty actual domain with a label, the genuine kernel-coordinate equivalence entails the appropriate relation between dim_t a, rank k and the fixed stress-space dimension; different ranks may require different templates.",
+          "The finite template set may be empty. Choose R>=1; then scalar stays positive and unit may be zero. Empty I_t does not set the response fee to zero: the original fullResponse still subtracts the identity.",
+          "Do not take max of old per-template scalars and reuse their old units: the actual material difference changes with scalar. Recompute every fee for the one common scalar before summing.",
+          "The sum over the fixed early template book is one admissible numeric unit. The original physical rate still multiplies by its actual per-cell summand multiplicity; no extra card(T) or grid-size factor is inserted."
+        ],
+        "remaining_producers": [
+          "The original physical construction must cover every later actual summand by this early exact template book and provide its same full columns/read/mask/guard identities.",
+          "Per-template raw bounds, positive projected margins and true same-bslow smooth derivative tables remain genuine inputs; finite type dimensions or separate per-state compact windows do not supply them.",
+          "Original grid assignments, support/germs, row floors, frame/row fees and outgoing-reader caps remain unchanged B inputs.",
+          "The broad degree-zero branch only is covered. The actual fine target, higher grades and full original source-family construction remain open with their owners."
+        ],
+        "roles": {
+          "proof": "Complete exact private/public interfaces, then the common scalar/unit consumer assembly.",
+          "reuse_bridge": "Original private factory finite-label identity refactor and old24 specialization, preserving unchanged original G.",
+          "audit": "Actual heterogeneous B consumption, early quantifiers, empty cases and the single common-scalar fee inequality."
+        },
+        "native_status": "No native acceptance; all 27 currently published MTJ exports remain behind the original unchanged source blockers. The new 28th export is interface-only at this freeze."
       }
     }
   ],

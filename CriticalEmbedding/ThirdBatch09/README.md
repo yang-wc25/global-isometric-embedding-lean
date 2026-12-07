@@ -2769,3 +2769,71 @@ against the known unchanged failing ancestors. The B repair scope
 remains pending, with no other owner's source edited. The exact
 PrescribedMetricTarget and whole build remain OPEN; work continues
 on the original primitive material producers.
+
+## MTJ1 finite original templates: one early scalar and primitive unit
+
+The complete public head
+SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices_of_templates
+and its private numeric factory are frozen in
+finite_heterogeneous_templates_extension before any new proof body.
+This freeze leaves the current 27-export Lean file unchanged.
+
+The original B consumer permits rank : Fin count -> Nat, with each
+summand's own normal chart and material. The prior public head fixes
+rank and angular P/Ktheta before its existential price. Its proof's
+numeric choices do not actually use those fields, but this stronger
+quantifier order must be proved, not obtained by interchanging late
+existentials. The original factory will choose its reserve and fees
+before the actual rank, angular type/instances and label type.
+
+A finite template book is fixed early. Each template retains its own
+complete original label type, full-menu sizes, kernel dimensions,
+specified slots, value bound and positive margin. A later actual
+material chooses one template for the whole D.domain and supplies a
+complete names equivalence to its actual G's label type. All original
+full-menu enumerations, full covectors, readouts, masks and guards
+remain identified. The leading sum is reindexed by
+names.trans (G.labels z); G, its table, plans and laws are unchanged.
+No source is padded, merged or replaced.
+
+Choose R=1+sum_t reserve_t, then one
+scalar=R*(1+norm(incomingReader)*lowTensorPrice) before r,m and every
+late template and physical choice. After the actual broad order and
+per-template slowPrice are fixed, compute every template's fee using
+this same scalar, then sum those early fees into one nonnegative
+unit. Taking a maximum of independently chosen old scalars and keeping
+their old units would not prove this, because changing scalar changes
+the original material difference.
+
+The original same-pair high tensor price is shared. For a later real
+G with its chosen template, rank and angle, the original difference
+theorem gives its actual fee; existing ForcingJet.increase enlarges
+only that numeric fee to the common unit. Actual guard-one positivity
+and the same delta^-1 primitive factor retain their original domains.
+The empty template book allows scalar>0 and unit=0. An empty label
+set does not discard the original response term minus identity.
+
+Only the existing public24 body will move into the private factory,
+with its complete header retained as a specialization using
+J=I and names=Equiv.refl I. Existing MTJUniform proofs are reused.
+The just-published 25/26/27 heads and bodies remain unchanged. Three
+explicit universe variables distinguish template labels, actual
+labels and angular types; each universal type binder has its fixed
+universe level. There is one new public consumer, not a new source
+record, source-family construction or import.
+
+The original physical producer must still cover all future actual
+summands by this early exact book, with its true margins and slow
+tables. The actual rank is compatible with the template's kernel
+dimension through the supplied real coordinate equivalence. Per-point
+existence of some template does not give one template on a whole
+domain. B's components field counts its actual summands per cell,
+not templates or their internal labels. The common unit enters that
+same count once; no extra grid-size or template-count multiplier is
+introduced into the rate.
+
+Full six-source reads at b3400526 still matched the earlier A/B
+blockers. No duplicate known-failing native request was submitted.
+The only expanded MTJ build attempt remains the original upstream
+failure; the new interface and 27 published exports are unverified.
+Pending B scope is untouched. Theorem1 and whole build remain OPEN.
