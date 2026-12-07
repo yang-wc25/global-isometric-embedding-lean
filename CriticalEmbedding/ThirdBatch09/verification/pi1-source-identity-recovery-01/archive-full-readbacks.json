@@ -1,0 +1,49 @@
+[
+  {
+    "key": "tb01",
+    "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-candidate-01/preparation.json.gz",
+    "ref": "27fdb0124a190e5c858693de3515835560dab455",
+    "gzip_bytes": 5792757,
+    "gzip_sha256": "15ec2cc05f4c9c69dd70fa9df4186141faf303ff4b5aea74578a78af3cb7abfb",
+    "git_blob": "00b5b33f5adfc3ea8561caabf077b95c9cb32beb",
+    "raw_bytes": 32665072,
+    "raw_sha256": "2baef6c1add6ad8691ce6cbf1e728523f7bd97e9b5389f3478b995b06d8fdba6",
+    "crc32_valid": true,
+    "actual_full_text_received": true,
+    "native": 0,
+    "parsed_counts": {
+      "files": 54392,
+      "closure_nodes": 4355
+    }
+  },
+  {
+    "key": "tb07",
+    "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/mathlib-sources.jsonl.gz",
+    "ref": "27fdb0124a190e5c858693de3515835560dab455",
+    "gzip_bytes": 281620,
+    "gzip_sha256": "459ebaccbefeb6a407439f2ba28861437fb54f322724ea30b64a37b9b258914f",
+    "git_blob": "29533e812b846ba1633d98714fc0029e6e4a615f",
+    "raw_bytes": 780171,
+    "raw_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d",
+    "crc32_valid": true,
+    "actual_full_text_received": true,
+    "native": 0,
+    "parsed_counts": {
+      "rows": 3374,
+      "Mathlib": 3371
+    }
+  },
+  {
+    "key": "tb09-old3870",
+    "path": "CriticalEmbedding/ThirdBatch09/verification/executor-recovery-01/checks-source-provider-evidence.json.gz",
+    "ref": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+    "gzip_bytes": 630112,
+    "gzip_sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+    "git_blob": "4fac9adced8c3ad47654132b441f5237c278740e",
+    "raw_bytes": 1900183,
+    "raw_sha256": "089e7f7bb6688f91be8b605fe09e950a40badb5ffdce6e6ec365e4d29908e768",
+    "crc32_valid": true,
+    "actual_full_text_received": true,
+    "native": 0
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "SOURCE_IDENTITY_RECOVERY_AND_SOURCE_REVIEW_ONLY",
+  "owned_scope": "CriticalEmbedding/ThirdBatch09/verification/pi1-source-identity-recovery-01/",
+  "files": [
+    {
+      "path": "archive-full-readbacks.json",
+      "bytes": 1863,
+      "sha256": "e9ebf4574996e70b4e275014fb11dc8ac491b7cc1091400cabe889525a9efee4",
+      "git_blob": "fb5568dacfee6a2d26b747a17607770129430d5c",
+      "mode": "100644"
+    },
+    {
+      "path": "certificate-format-correction.json",
+      "bytes": 499,
+      "sha256": "fdcf3b07a9e8fd3b95ebb7130527aa53b516edde0ccc4c52e6a1eafdbff7213e",
+      "git_blob": "b11fd29cc36dd4f1d7c406baa88e51b43dd89c20",
+      "mode": "100644"
+    },
+    {
+      "path": "ge33-explicit-imports.json",
+      "bytes": 12368,
+      "sha256": "8667f7c41ff08c1f8c8c4150d7d9f4fef929e536dd29070adf07e4a97df4c27c",
+      "git_blob": "bebc257bb2f9b9f75bd43eb0dc9a3253cdccfa13",
+      "mode": "100644"
+    },
+    {
+      "path": "ge72-incoming-paths.json",
+      "bytes": 1317,
+      "sha256": "2765294d40009f2f10e9e3d93c69c1982753dffea348731681aba68d29dc3610",
+      "git_blob": "f6e55f91533611be4b8eef3b5cc62f2c64435e61",
+      "mode": "100644"
+    },
+    {
+      "path": "ge72-names.txt",
+      "bytes": 3271,
+      "sha256": "9035fcc044c6eb75ce103a1411000ad8255992b533fb3c592b1c5895bf358a84",
+      "git_blob": "9b57332e9530ec8ce322b845cc4a7daf89eee626",
+      "mode": "100644"
+    },
+    {
+      "path": "ge72-root-review.json",
+      "bytes": 557,
+      "sha256": "6b541fb459b446daf9142d5124b4ce226392764218610ac02cb7c24b2d862e61",
+      "git_blob": "50146bfe8df4c70c1c2d08cc64100fc8becc7b1f",
+      "mode": "100644"
+    },
+    {
+      "path": "import-evidence-scope.json",
+      "bytes": 1915,
+      "sha256": "acc6f85ed6e8916e8b8770105e626a8cbf0473e08c6a4b7ab707e05ea93eb757",
+      "git_blob": "bdae15068d8a98d710fa3272828344c60ffc62dd",
+      "mode": "100644"
+    },
+    {
+      "path": "mathlib20-explicit-imports.json",
+      "bytes": 155565,
+      "sha256": "62dcc33fe33e90e58aa479e5347b7b838a3cbb71df66f1780f8f1466725a85e1",
+      "git_blob": "595f6ba22b9c8e37a7d231b9184d337eb7d016df",
+      "mode": "100644"
+    },
+    {
+      "path": "previous-publication-originals.json",
+      "bytes": 30042,
+      "sha256": "23136d3cd170d09a4f91eb7799f900d0b0f54ca5786fb2c98ae734098afb0cad",
+      "git_blob": "3870e7673536fb0c9f838fbd84bb5480c0d01619",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2904,
+      "sha256": "cc9566233237288e6d0ece1eaed0f038b4341e178969d0c6ce9fa0f0c4d24c92",
+      "git_blob": "59738006ada5d4e334b2c7efc9308eb261ce988f",
+      "mode": "100644"
+    },
+    {
+      "path": "reconstruction-recipe.json",
+      "bytes": 3909,
+      "sha256": "0b9ae44082237ad1832786b18556d93c3fb41d45146f17b1b5c2d2ea8055d8f8",
+      "git_blob": "8c4e21037d5ab25ba2ee7dc249fdfdc99f9257d2",
+      "mode": "100644"
+    },
+    {
+      "path": "recovery-method-review.md",
+      "bytes": 5037,
+      "sha256": "699a52b7cd116c759f7f412e9e67d870c7faa5ab9cba65ed7ab6c89f00dcdacd",
+      "git_blob": "1bc91ce5e64caa89cccecf55a9c01015e0cac089",
+      "mode": "100644"
+    },
+    {
+      "path": "reuse-identity-review.json",
+      "bytes": 2948,
+      "sha256": "491e7c73497b4bfcf9932cc200fafdf40f29b1a73c82a18a797dce9108401e33",
+      "git_blob": "f4fbc0cd61d06e71a6c85a9a10ec2bf20252af9a",
+      "mode": "100644"
+    },
+    {
+      "path": "root-identity-review.json",
+      "bytes": 1768,
+      "sha256": "18b7beb4d5c6d156de974b408fc08f43ecaeeff8648f9520a731e3b2176e3344",
+      "git_blob": "c1f37299c78bd0f8e369710d3edccaab0e42e44e",
+      "mode": "100644"
+    },
+    {
+      "path": "source-identities.json",
+      "bytes": 782915,
+      "sha256": "e81147cbaab1068ad18c690e3ac96452f938ea552fce11793b58aaa3f9400434",
+      "git_blob": "849da2eb02407b64b7a51c2d4819e412f8c7774d",
+      "mode": "100644"
+    },
+    {
+      "path": "v8-archive-codec.js.txt",
+      "bytes": 4647,
+      "sha256": "3e48346b4921b584ff0ffaec984acb25fb2a011d126a685c7a8f5ee05ada0332",
+      "git_blob": "de93ab5f9c1de36c5f7d0c210d24deec7f5ef8ee",
+      "mode": "100644"
+    }
+  ],
+  "nonself_files": 16,
+  "nonself_bytes": 1011525,
+  "new_claims": 0,
+  "new_canonical_Lean": 0,
+  "new_native_runs": 0,
+  "original_theorem_status": "OPEN",
+  "original_runtime_state": "LAST_KNOWN_OFFLINE",
+  "selected_runtime_modified": false
+}

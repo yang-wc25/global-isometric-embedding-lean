@@ -1,0 +1,10 @@
+{
+  "received_description": "no final LF",
+  "matching_received_hash_requires_final_LF": true,
+  "plain_bytes": 1316,
+  "plain_sha256": "0f61cade51b5abed33b85b3cb529a7f92b60ea572300e7452ca561f0c30e751c",
+  "matched_bytes": 1317,
+  "matched_sha256": "2765294d40009f2f10e9e3d93c69c1982753dffea348731681aba68d29dc3610",
+  "status": "AUTHOR_CONFIRMED_ORIGINAL_HAS_ONE_FINAL_LF",
+  "author_confirmation": "Original stored ix_paths_note ends with 7d 0a; previous no-final-LF description was incorrect."
+}

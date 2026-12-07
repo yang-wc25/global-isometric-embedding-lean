@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "IDENTITIES_COMPLETE_ORIGINAL_FULL_IMPORT_INDEX_INCOMPLETE",
+  "source_count": 3758,
+  "identity_rows_complete": true,
+  "original_source_index_raw_bytes_recovered": 0,
+  "original_source_index_gzip_bytes_recovered": 0,
+  "bounded_graph_walk_reported_by_reuse": {
+    "reached": 3163,
+    "reached_nodes_without_outgoing_records": 185,
+    "exclusive_first_available_evidence": {
+      "original_project": 31,
+      "original_extra_external": 82,
+      "additional_full_fixed_source_reads": 53,
+      "TB10_same_Git_lists_with_implicit_Init": 2834,
+      "TB01_same_Git_sorted_lists": 135,
+      "no_import_record": 623
+    }
+  },
+  "actual_additional_full_source_reads": {
+    "root_Mathlib": {
+      "files": 20,
+      "bytes": 398666,
+      "records": "mathlib20-explicit-imports.json"
+    },
+    "original_proof_GE": {
+      "files": 33,
+      "bytes": 84885,
+      "explicit_imports": 79,
+      "records": "ge33-explicit-imports.json"
+    },
+    "native": 0
+  },
+  "root_rechecked_GE_certificate": {
+    "nodes": 103,
+    "edges": 102,
+    "providers": {
+      "C": 45,
+      "N": 28,
+      "F": 29
+    },
+    "no_TB01_or_TB10_edges": true
+  },
+  "preserved_actual_setup_scope": "The existing original new110 table retains direct_imports for all 34 canonical permitted modules, including the optional TensorInterfaces and Positive. This does not recover all original index rows or make the hard-pinned old controller executable.",
+  "remaining": {
+    "original_gzip": {
+      "bytes": 600718,
+      "sha256": "fe646d0cdc8748a3cb05147850ea422584759c138fc8c994ea7707e5a1dbd3a1"
+    },
+    "original_raw": {
+      "bytes": 3195089,
+      "sha256": "1f01db27660b899e088194c44ab66fb9ba2b2701db975fc48b3d273114a65aa0"
+    },
+    "original_parser": {
+      "bytes": 8572,
+      "sha256": "88168768407923b511aae0a6c809df76c1f244d163616a00e29294a500aa1354"
+    }
+  },
+  "native_runs": 0
+}

@@ -1,0 +1,49 @@
+{
+  "status": "ROOT_INDEPENDENT_COMPLETE_SOURCE_IDENTITY_RECOVERY_ONLY",
+  "source_count": 3758,
+  "source_bytes": 48505834,
+  "package_counts": {
+    "aesop": 132,
+    "batteries": 73,
+    "root": 31,
+    "globalEmbedding": 72,
+    "importGraph": 35,
+    "LeanSearchClient": 4,
+    "mathlib": 3371,
+    "plausible": 13,
+    "proofwidgets": 13,
+    "Qq": 14
+  },
+  "original_old_and_new": {
+    "old": 3648,
+    "new": 110
+  },
+  "all_110_git_sha_match": true,
+  "all_3648_old_git_match": true,
+  "historical_signatures": {
+    "consumer_names": "52358429aa04d370dee95ca5c76fa86fbafc9548183788a3ab2dd33f361bb3a9",
+    "producer_names": "9007ce0974fa0e815c820ba282e1ac06a2ddf049ac9c2d5125c3bce17b6a2eab",
+    "consumer_name_git": "5a1878440afc6fb235f2cc910d6778db498a77e4eb7732153a790d00d28a533e",
+    "producer_name_git": "5698a5cbf42803986a16e693806be8e8f890890b3801906b201ba04a1a6e5a57"
+  },
+  "historical_all_match": true,
+  "new_tuple_file": {
+    "bytes": 782915,
+    "sha256": "e81147cbaab1068ad18c690e3ac96452f938ea552fce11793b58aaa3f9400434",
+    "git_blob": "849da2eb02407b64b7a51c2d4819e412f8c7774d",
+    "schema": [
+      "module",
+      "package",
+      "relative_source",
+      "source_bytes",
+      "source_git",
+      "source_sha256"
+    ]
+  },
+  "raw_original_source_index_recovered": false,
+  "gzip_original_source_index_recovered": false,
+  "original_full_ordered_imports_recovered": false,
+  "current_host_source_observations": 0,
+  "new_native_runs": 0,
+  "scope": "Independent actual reads of fixed TB01/TB07/old3870 archives plus the original 31 project rows and 110 source identities. Name and Git commitments match the previously archived PI1 consumer and producer, but the original raw/gzip bytes and ordered import records remain missing."
+}

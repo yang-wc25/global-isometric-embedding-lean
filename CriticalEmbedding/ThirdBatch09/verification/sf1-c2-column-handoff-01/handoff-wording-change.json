@@ -1,0 +1,14 @@
+{
+  "old": {
+    "bytes": 4142,
+    "sha256": "3f95719199fbf5da719f066b01314b0b2248990e6e84b5480a12a29a51f55bf3"
+  },
+  "new": {
+    "bytes": 4147,
+    "sha256": "617847fb5a39b137d81bf25250d2bb48f44ddc135dba354b1d2b4ea5c450b92c"
+  },
+  "exact_old": "give nu_i directly by a scalar product",
+  "exact_new": "give nu_i directly by scalar multiplication",
+  "change": "Terminology only: the displayed scalar multiplies the column; it is not an inner product. Both complete originals are retained.",
+  "proof_body_changes": 0
+}

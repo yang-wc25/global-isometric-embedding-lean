@@ -1,0 +1,112 @@
+{
+  "status": "ROOT_DATA_AND_SET_DEDUCTION_FROM_PREVIOUSLY_FULL_READ_ARCHIVES",
+  "project_pin_same": true,
+  "mathlib_pin_same": true,
+  "globalEmbedding_pin_same": true,
+  "LG1_source_same": true,
+  "old_missing_partition": {
+    "root": 25,
+    "globalEmbedding": 2,
+    "mathlib": 14
+  },
+  "targets": {
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor": {
+      "source_count": 3923,
+      "CE_count": 57,
+      "Mathlib_count": 3495,
+      "GE_count": 87,
+      "checks": {
+        "ceFullAndUnique": true,
+        "ceIntersectionSameLG1": true,
+        "lg1IncludedViaDeclaredEdges": true,
+        "sameMathlibCount": true,
+        "geDifferenceExhausted": true,
+        "geNewNoOriginal41": true,
+        "totalCountMatches": true
+      },
+      "intersection": [
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks"
+      ],
+      "GE_added": [
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "source_names_sha256_sorted_lines_LF": "33de861b8bc1e4690f6bcf9a92a916557d38a9f228847c1b16b1a083b44bfaac"
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks": {
+      "source_count": 3941,
+      "CE_count": 75,
+      "Mathlib_count": 3495,
+      "GE_count": 87,
+      "checks": {
+        "ceFullAndUnique": true,
+        "ceIntersectionSameLG1": true,
+        "lg1IncludedViaDeclaredEdges": true,
+        "sameMathlibCount": true,
+        "geDifferenceExhausted": true,
+        "geNewNoOriginal41": true,
+        "totalCountMatches": true
+      },
+      "intersection": [
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks"
+      ],
+      "GE_added": [
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "source_names_sha256_sorted_lines_LF": "3daf06629b6f8d6664267114258d15a0451bda73b45198c2c07cc505bb8cf40d"
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks": {
+      "source_count": 3941,
+      "CE_count": 75,
+      "Mathlib_count": 3495,
+      "GE_count": 87,
+      "checks": {
+        "ceFullAndUnique": true,
+        "ceIntersectionSameLG1": true,
+        "lg1IncludedViaDeclaredEdges": true,
+        "sameMathlibCount": true,
+        "geDifferenceExhausted": true,
+        "geNewNoOriginal41": true,
+        "totalCountMatches": true
+      },
+      "intersection": [
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks"
+      ],
+      "GE_added": [
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "source_names_sha256_sorted_lines_LF": "a647040e696591dbaa586dfeeed1d1661a60d3aeaa10bfca11debba801f87b05"
+    }
+  },
+  "limitations": "This rechecks archived graph records and displayed edges, not a fresh crawl of every source or a current physical artifact inventory.",
+  "native": 0
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "tb09-pi1-cross-identity-reconstruction-v1",
+  "output": "source-identities.json",
+  "output_schema": [
+    "module",
+    "package",
+    "package-relative source path",
+    "bytes",
+    "Git blob",
+    "SHA-256"
+  ],
+  "encoding": "One compact JSON array in ascending module order, then one LF.",
+  "source_documents": [
+    {
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/runtime-input-contract.json",
+      "selector": "project_modules"
+    },
+    {
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/isolated-source-artifact-plan.json",
+      "selector": "per_new110_source_and_current_artifact_group"
+    },
+    {
+      "ref": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/branch-source-closures.json",
+      "selector": "results[PhysicalStressImage/Checks]; historical names and name+Git commitments"
+    },
+    {
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-candidate-01/preparation.json.gz",
+      "gzip_sha256": "15ec2cc05f4c9c69dd70fa9df4186141faf303ff4b5aea74578a78af3cb7abfb",
+      "decoded_sha256": "2baef6c1add6ad8691ce6cbf1e728523f7bd97e9b5389f3478b995b06d8fdba6"
+    },
+    {
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/signed-occurrence-runtime-recovery-01/runtime/mathlib-sources.jsonl.gz",
+      "gzip_sha256": "459ebaccbefeb6a407439f2ba28861437fb54f322724ea30b64a37b9b258914f",
+      "decoded_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d"
+    },
+    {
+      "ref": "a4d59837b4bd74ca0a77866e6b0809201b69f471",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/executor-recovery-01/checks-source-provider-evidence.json.gz",
+      "gzip_sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c",
+      "decoded_sha256": "089e7f7bb6688f91be8b605fe09e950a40badb5ffdce6e6ec365e4d29908e768"
+    }
+  ],
+  "rules": [
+    "Root: all 31 contract.project_modules rows, taking relative_source, bytes, git_blob and sha256.",
+    "Miscellaneous: all 284 old module_records whose package is neither root, mathlib nor globalEmbedding; join the fixed TB01 files map by packages/<package>/<old.source>, requiring exact old Git and valid source size/SHA.",
+    "Mathlib: take the 3371 TB07 Mathlib rows, remove Mathlib.Geometry.Manifold.ContMDiffMFDeriv and Mathlib.Geometry.Manifold.MFDeriv.Tangent, add Mathlib.Analysis.InnerProductSpace.EuclideanDist and Mathlib.Topology.MetricSpace.ProperSpace.Lemmas with their old/TB01 source identities.",
+    "GlobalEmbedding: use exactly ge72-names.txt. For an old row use old.source; for a new row identify the unique packages/globalEmbedding/ path with the exact module-relative suffix. Require the old Git or new110 Git/SHA, then read TB01 source size/SHA.",
+    "Check every included old source Git against the original 3870, and all 110 new Git/SHA pairs against the original new110 table. Require 3648 old plus 110 new, exact package counts, and total 48505834 source bytes.",
+    "Check the two historical sorted-name LF SHA256s and two sorted name SPACE Git LF SHA256s, before calling the candidate a recovered identity table.",
+    "The GE incoming certificate is verified separately with original C/N import rows and the actual 33 fixed-source F rows. It is not a traversal of all 3758 source files."
+  ],
+  "runtime_scope": "No replacement of original fe646 gzip, 1f01 raw index, controller-v3, layout-v4, plan-v2, any original policy group, earlier gates, physical source observations, compiler result or theorem acceptance.",
+  "native": 0
+}

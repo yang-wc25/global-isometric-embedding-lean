@@ -1,0 +1,105 @@
+{
+  "status": "ACTUAL_FULL_SOURCE_READS_NOT_NATIVE_OUTPUT",
+  "root_sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "bytes": 5464,
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "bytes": 5680,
+      "sha256": "e467fcd0289c9cd0001a40ef47c5c13b46cd0b8a8a35ee0a496c15ede0d183de",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H1FixedCoverTransport.lean",
+      "ref": "27fdb0124a190e5c858693de3515835560dab455",
+      "bytes": 14702,
+      "sha256": "b5f19b6700135d58350a191c753a1b8c2c81ade9daab18c3d0e8f26afa32ee3c",
+      "git_blob": "be7f6c6c490800be18a9f2d15671583b559b16c4",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 11374,
+      "sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+      "git_blob": "30ca4ee65303de9cf1db071320867e4a7b631e77",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 2012,
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 7195,
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 21978,
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "ref": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+      "bytes": 3865,
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+      "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "actual_root_full_read": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 2155,
+      "sha256": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+      "git_blob": "8363174b676ae1dd4ec028fcedb2008c77f0fb02",
+      "actual_root_full_read": true,
+      "read_during": "prior b10 scaling review, original fixed source identity retained"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 3563,
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+      "actual_root_full_read": true,
+      "read_during": "prior b10 scaling review, original fixed source identity retained"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 4754,
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "git_blob": "271f2e18c8e814031977974148f304e672980786",
+      "actual_root_full_read": true,
+      "read_during": "prior b10 scaling review, original fixed source identity retained"
+    }
+  ],
+  "frozen_C2": {
+    "phase_one": "237f1f11",
+    "source_bytes": 8949,
+    "source_sha256": "f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9",
+    "source_git": "c60909fb18abcdd30bb206938075fdefefb01dd2",
+    "location": "verification/candidate-snapshot-01/sources.json; candidate archive, not canonical module"
+  },
+  "scope": "Other source locations and identities are cited in the original proof and independent review notes. The root subset here lists only bodies actually obtained by root, with their actual read refs.",
+  "new_native": 0
+}

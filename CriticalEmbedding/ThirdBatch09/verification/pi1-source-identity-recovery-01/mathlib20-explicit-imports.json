@@ -1,0 +1,5621 @@
+{
+  "status": "BOUNDED_ACTUAL_FIXED_SOURCE_GET_AND_HEADER_READING_NOT_LEAN_COMPILATION",
+  "records": [
+    {
+      "module": "Mathlib.Algebra.Order.Module.PositiveLinearMap",
+      "package": "mathlib",
+      "path": "Mathlib/Algebra/Order/Module/PositiveLinearMap.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 8008,
+      "sha256": "abb72b0fa26f7a6ec187b70ddc4c64d28f99f5ad560d7c7405c48903b7b91c94",
+      "git_blob": "7f744fbc358a4b91df5f2772e596423daa99bc9e",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Algebra.Group.FunLike",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.Group.FunLike"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Algebra.Module.LinearMap.Defs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.Module.LinearMap.Defs"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Algebra.Order.Hom.Monoid",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.Order.Hom.Monoid"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.Tactic.ContinuousFunctionalCalculus",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ContinuousFunctionalCalculus"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Algebra.Group.FunLike",
+        "Mathlib.Algebra.Module.LinearMap.Defs",
+        "Mathlib.Algebra.Order.Hom.Monoid",
+        "Mathlib.Tactic.ContinuousFunctionalCalculus"
+      ],
+      "first_body": {
+        "line": 29,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.Analytic.IsolatedZeros",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Analytic/IsolatedZeros.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 19501,
+      "sha256": "17efa2d019c5819b48b0edebcba7851e396af88146ce238b679da518d698a571",
+      "git_blob": "8661cc787048b727c68e3285edb3d29a60b22bb0",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Analytic.Uniqueness",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Analytic.Uniqueness"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.Calculus.DSlope",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Calculus.DSlope"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Order.Filter.EventuallyConst",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Order.Filter.EventuallyConst"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "import Mathlib.Analysis.Analytic.Constructions",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Analytic.Constructions"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "import Mathlib.Analysis.Calculus.FDeriv.Analytic",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "Mathlib.Analysis.Calculus.DSlope",
+        "Mathlib.Order.Filter.EventuallyConst",
+        "Mathlib.Analysis.Analytic.Constructions",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic"
+      ],
+      "first_body": {
+        "line": 41,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.Analytic.Uniqueness",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Analytic/Uniqueness.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 13162,
+      "sha256": "2405a55d3588bd06528df3985734fe12038fe1662ad89a8a5dcb2661d6be1b9b",
+      "git_blob": "fdc0cb497563fea12c2a6d5425ce53e8fcf36594",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Analytic.ChangeOrigin",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Analytic.ChangeOrigin"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "import Mathlib.Analysis.Analytic.Composition",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Analytic.Composition"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "import Mathlib.Analysis.Analytic.Constructions",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Analytic.Constructions"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "import Mathlib.Analysis.Analytic.Linear",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Analytic.Linear"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "import Mathlib.Analysis.Normed.Module.Completion",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Normed.Module.Completion"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Analytic.ChangeOrigin",
+        "Mathlib.Analysis.Analytic.Composition",
+        "Mathlib.Analysis.Analytic.Constructions",
+        "Mathlib.Analysis.Analytic.Linear",
+        "Mathlib.Analysis.Normed.Module.Completion"
+      ],
+      "first_body": {
+        "line": 22,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Bounds.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 35031,
+      "sha256": "e27a09b1d84055dd842cca9f7a173b6afe71fc70829c80e2d3e2446890fd0e1a",
+      "git_blob": "adac59ccb38760300d506eba9cd68b9e6b9ee483",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Calculus.ContDiff.Operations"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Data.Nat.Choose.Multinomial",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Data.Nat.Choose.Multinomial"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "import Mathlib.Data.Nat.Choose.Cast",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Data.Nat.Choose.Cast"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Data.Nat.Choose.Multinomial",
+        "Mathlib.Data.Nat.Choose.Cast"
+      ],
+      "first_body": {
+        "line": 21,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ParametricIntegral",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 18502,
+      "sha256": "f0a3c1e155e36b41a4f8ac6cf7adc2a9116e88177726d214e75ab1ad79559739",
+      "git_blob": "6989258dfb921be78f76663e30e575da914f74cb",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Calculus.MeanValue",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Calculus.MeanValue"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ],
+      "first_body": {
+        "line": 56,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/Adjoint.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 48633,
+      "sha256": "e14354dd8e35f68858ca8b264f65b165d7aac56da2f65934b62fc66dd75c0c45",
+      "git_blob": "2995bf49eda5fd6260b55c717ab3b384f665d0e8",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Algebra.Star.UnitaryStarAlgAut",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.Star.UnitaryStarAlgAut"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.Dual",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.Dual"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Analysis.LocallyConvex.SeparatingDual",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.LocallyConvex.SeparatingDual"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Algebra.Star.UnitaryStarAlgAut",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.LocallyConvex.SeparatingDual"
+      ],
+      "first_body": {
+        "line": 49,
+        "text": "noncomputable section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Calculus",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/Calculus.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 17352,
+      "sha256": "a928db48d587959b305b6056328eb6a2b836835293684582128bc158049f3a2a",
+      "git_blob": "b2ac14b78f36d421322bbc5173b7da6747163538",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.PiL2"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Normed.Module.Ball.Homeomorph"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.Sqrt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Sqrt"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "import Mathlib.Analysis.Calculus.ContDiff.WithLp",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Calculus.ContDiff.WithLp"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "import Mathlib.Analysis.Calculus.FDeriv.WithLp",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Calculus.FDeriv.WithLp"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Module.Ball.Homeomorph",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Calculus.ContDiff.WithLp",
+        "Mathlib.Analysis.Calculus.FDeriv.WithLp"
+      ],
+      "first_body": {
+        "line": 32,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/EuclideanDist.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 4860,
+      "sha256": "d6b369100acd4294eae8c3422f27829ce30aaa06e8d2d7c749f9f5153bedc7d6",
+      "git_blob": "f00f54b5654b147db92172309592badad0de4664",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.Calculus",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.Calculus"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Topology.MetricSpace.ProperSpace.Lemmas"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Topology.MetricSpace.ProperSpace.Lemmas"
+      ],
+      "first_body": {
+        "line": 24,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Spectrum",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 24095,
+      "sha256": "6536da3852c0eafb9a8724146e2a075c007fed130f356bfef59209fbd43042ce",
+      "git_blob": "acf84fb7f90e87b774504d4afd3727255db42fdc",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.Rayleigh",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.Rayleigh"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Data.Fin.Tuple.Sort",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Data.Fin.Tuple.Sort"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.LinearAlgebra.Eigenspace.Charpoly",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Eigenspace.Charpoly"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "public import Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Eigenspace.Minpoly"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative"
+          ]
+        },
+        {
+          "line": 15,
+          "text": "import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+        "Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension",
+        "Mathlib.Data.Fin.Tuple.Sort",
+        "Mathlib.LinearAlgebra.Eigenspace.Charpoly",
+        "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+        "Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative",
+        "Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap"
+      ],
+      "first_body": {
+        "line": 69,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.Matrix.Hermitian",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Matrix/Hermitian.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 2795,
+      "sha256": "6fe06862990b4a3c64722bf1e7f2e36e5f654e7f00b51d052447ace71ada6130",
+      "git_blob": "5b2cfb936a1abf866172d167127361f83d957d41",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.PiL2"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.LinearAlgebra.Matrix.Hermitian",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Matrix.Hermitian"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "import Mathlib.Analysis.InnerProductSpace.Adjoint",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.Adjoint"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ],
+      "first_body": {
+        "line": 24,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Bernstein",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/SpecialFunctions/Bernstein.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 12360,
+      "sha256": "a412ae7a3b995b459953d64838d2d574dae7e35f98e1b066aeebfbfa2bafbe0d",
+      "git_blob": "dbef2044cc80ed251bfb3ef4e9f6a936b24f2224",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Convex.Gauge",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Convex.Gauge"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.RingTheory.Polynomial.Bernstein",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.RingTheory.Polynomial.Bernstein"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Topology.Algebra.Module.LocallyConvex",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Topology.Algebra.Module.LocallyConvex"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.Topology.ContinuousMap.Polynomial",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Topology.ContinuousMap.Polynomial"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "import Mathlib.Algebra.BigOperators.Field",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Algebra.BigOperators.Field"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "import Mathlib.Analysis.Normed.Order.Lattice",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Normed.Order.Lattice"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Convex.Gauge",
+        "Mathlib.RingTheory.Polynomial.Bernstein",
+        "Mathlib.Topology.Algebra.Module.LocallyConvex",
+        "Mathlib.Topology.ContinuousMap.Polynomial",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Analysis.Normed.Order.Lattice"
+      ],
+      "first_body": {
+        "line": 54,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/SpecialFunctions/Complex/LogDeriv.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 5947,
+      "sha256": "7a7c358ba10a903bf52fa81d83e08eb637e546f3886af13a2dc9190110892f28",
+      "git_blob": "05d8897631759f2e85cd36ba8f543f44eccc14f1",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.Calculus.LogDeriv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Calculus.LogDeriv"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.Complex.Log",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Complex.Log"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "public import Mathlib.Tactic.Measurability",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Measurability"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic.Measurability"
+      ],
+      "first_body": {
+        "line": 19,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.NonIntegrable",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/SpecialFunctions/NonIntegrable.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 12783,
+      "sha256": "515d71e1c13ca4ff47ab3709ce0e73e165157528e529cf2a6014b30ec183affd",
+      "git_blob": "4b27625c17376b5dafbccc3339bbdb5d5288acc5",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "first_body": {
+        "line": 41,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 37040,
+      "sha256": "c84152aac87038954f1b5e2a0f898bfc2da0396646de7e0c99bbb17bac5dc982",
+      "git_blob": "a593b587f3753a4ce0168739d235374711d17478",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.RingTheory.Polynomial.Pochhammer",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.RingTheory.Polynomial.Pochhammer"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "import Mathlib.Analysis.Calculus.Deriv.Prod",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Calculus.Deriv.Prod"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "import Mathlib.Analysis.Calculus.FDeriv.Extend",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.Calculus.FDeriv.Extend"
+          ]
+        },
+        {
+          "line": 15,
+          "text": "import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv"
+          ]
+        },
+        {
+          "line": 16,
+          "text": "import Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+          ]
+        },
+        {
+          "line": 17,
+          "text": "import Mathlib.Topology.GDelta.MetrizableSpace",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Topology.GDelta.MetrizableSpace"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.RingTheory.Polynomial.Pochhammer",
+        "Mathlib.Analysis.Calculus.Deriv.Prod",
+        "Mathlib.Analysis.Calculus.FDeriv.Extend",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.Topology.GDelta.MetrizableSpace"
+      ],
+      "first_body": {
+        "line": 25,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.PosDef",
+      "package": "mathlib",
+      "path": "Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 33170,
+      "sha256": "5be17f3863e896311a280129ce6fd8e73f48026ab697ce7cc89491afbe90e6a9",
+      "git_blob": "72af1f78fb2cc314b755a46b755c5cbbb51b294a",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Algebra.CharP.Invertible",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.CharP.Invertible"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Algebra.Order.Ring.Star",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Algebra.Order.Ring.Star"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Basic.Real.Star",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Basic.Real.Star"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.Data.Int.Interval",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Data.Int.Interval"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "public import Mathlib.LinearAlgebra.Matrix.BilinearForm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Matrix.BilinearForm"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "public import Mathlib.LinearAlgebra.Matrix.DotProduct",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Matrix.DotProduct"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "public import Mathlib.LinearAlgebra.Matrix.Hermitian",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Matrix.Hermitian"
+          ]
+        },
+        {
+          "line": 15,
+          "text": "public import Mathlib.LinearAlgebra.Matrix.Vec",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.Matrix.Vec"
+          ]
+        },
+        {
+          "line": 16,
+          "text": "public import Mathlib.LinearAlgebra.QuadraticForm.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.LinearAlgebra.QuadraticForm.Basic"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Algebra.CharP.Invertible",
+        "Mathlib.Algebra.Order.Ring.Star",
+        "Mathlib.Basic.Real.Star",
+        "Mathlib.Data.Int.Interval",
+        "Mathlib.LinearAlgebra.Matrix.BilinearForm",
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        "Mathlib.LinearAlgebra.Matrix.Vec",
+        "Mathlib.LinearAlgebra.QuadraticForm.Basic"
+      ],
+      "first_body": {
+        "line": 42,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "package": "mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 40304,
+      "sha256": "56394aacfe591230d26a1d93641f2a1d3e3a3eae4fcfe772775533a1da295833",
+      "git_blob": "e384bc77a1bc4f99b7184616b59ab61a3a881364",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "import Mathlib.Topology.Algebra.IsUniformGroup.Order",
+          "modifiers": [],
+          "modules": [
+            "Mathlib.Topology.Algebra.IsUniformGroup.Order"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Order"
+      ],
+      "first_body": {
+        "line": 34,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Prod",
+      "package": "mathlib",
+      "path": "Mathlib/MeasureTheory/Integral/Prod.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 32338,
+      "sha256": "8ccfbcad5fffde3f8d0dfa3167b80dacfb524bc10790f1744b8b8a9b3f4c3a05",
+      "git_blob": "c06d34e0518fbb2a7ee329521e44e264ccbc9e93",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Function.LpSeminorm.Prod"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Prod",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "first_body": {
+        "line": 36,
+        "text": "public section"
+      }
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+      "package": "mathlib",
+      "path": "Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 11172,
+      "sha256": "9e5d0b656fd03922b8428c2ce758c6cc38835a2f697bd6abedca394fe91313de",
+      "git_blob": "0331c34da5ffdd884b2e3d1463669d74cf6cbe41",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.Orientation",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.Orientation"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.ProdL2",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.InnerProductSpace.ProdL2"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Analysis.Normed.Lp.MeasurableSpace",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Analysis.Normed.Lp.MeasurableSpace"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Orientation",
+        "Mathlib.Analysis.InnerProductSpace.ProdL2",
+        "Mathlib.Analysis.Normed.Lp.MeasurableSpace",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+      ],
+      "first_body": {
+        "line": 23,
+        "text": "@[expose] public section"
+      }
+    },
+    {
+      "module": "Mathlib.Tactic",
+      "package": "mathlib",
+      "path": "Mathlib/Tactic.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 18296,
+      "sha256": "e2edc116c09e6fd631b561d79c97ff88c5672df397abf71c6e2056270b484754",
+      "git_blob": "c4afb821e1fb30ce83c1474f9d05ac47584c6c5b",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 3,
+          "text": "public import Mathlib.Tactic.Abel",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Abel"
+          ]
+        },
+        {
+          "line": 4,
+          "text": "public import Mathlib.Tactic.AdaptationNote",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.AdaptationNote"
+          ]
+        },
+        {
+          "line": 5,
+          "text": "public import Mathlib.Tactic.AddGroup",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.AddGroup"
+          ]
+        },
+        {
+          "line": 6,
+          "text": "public import Mathlib.Tactic.Algebra.AlgebraNF",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Algebra.AlgebraNF"
+          ]
+        },
+        {
+          "line": 7,
+          "text": "public import Mathlib.Tactic.Algebra.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Algebra.Basic"
+          ]
+        },
+        {
+          "line": 8,
+          "text": "public import Mathlib.Tactic.Algebra.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Algebra.Lemmas"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Tactic.Algebraize",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Algebraize"
+          ]
+        },
+        {
+          "line": 10,
+          "text": "public import Mathlib.Tactic.ApplyAt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ApplyAt"
+          ]
+        },
+        {
+          "line": 11,
+          "text": "public import Mathlib.Tactic.ApplyCongr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ApplyCongr"
+          ]
+        },
+        {
+          "line": 12,
+          "text": "public import Mathlib.Tactic.ApplyFun",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ApplyFun"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "public import Mathlib.Tactic.ApplyWith",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ApplyWith"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "public import Mathlib.Tactic.ArithMult",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ArithMult"
+          ]
+        },
+        {
+          "line": 15,
+          "text": "public import Mathlib.Tactic.ArithMult.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ArithMult.Init"
+          ]
+        },
+        {
+          "line": 16,
+          "text": "public import Mathlib.Tactic.Assume",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Assume"
+          ]
+        },
+        {
+          "line": 17,
+          "text": "public import Mathlib.Tactic.Attr.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Attr.Core"
+          ]
+        },
+        {
+          "line": 18,
+          "text": "public import Mathlib.Tactic.Attr.Register",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Attr.Register"
+          ]
+        },
+        {
+          "line": 19,
+          "text": "public import Mathlib.Tactic.BDSimp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.BDSimp"
+          ]
+        },
+        {
+          "line": 20,
+          "text": "public import Mathlib.Tactic.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Basic"
+          ]
+        },
+        {
+          "line": 21,
+          "text": "public import Mathlib.Tactic.Basify",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Basify"
+          ]
+        },
+        {
+          "line": 22,
+          "text": "public import Mathlib.Tactic.Basify.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Basify.Attr"
+          ]
+        },
+        {
+          "line": 23,
+          "text": "public import Mathlib.Tactic.Bound",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Bound"
+          ]
+        },
+        {
+          "line": 24,
+          "text": "public import Mathlib.Tactic.Bound.Attribute",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Bound.Attribute"
+          ]
+        },
+        {
+          "line": 25,
+          "text": "public import Mathlib.Tactic.Bound.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Bound.Init"
+          ]
+        },
+        {
+          "line": 26,
+          "text": "public import Mathlib.Tactic.ByCases",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ByCases"
+          ]
+        },
+        {
+          "line": 27,
+          "text": "public import Mathlib.Tactic.ByContra",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ByContra"
+          ]
+        },
+        {
+          "line": 28,
+          "text": "public import Mathlib.Tactic.CancelDenoms",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CancelDenoms"
+          ]
+        },
+        {
+          "line": 29,
+          "text": "public import Mathlib.Tactic.CancelDenoms.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CancelDenoms.Core"
+          ]
+        },
+        {
+          "line": 30,
+          "text": "public import Mathlib.Tactic.Cases",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Cases"
+          ]
+        },
+        {
+          "line": 31,
+          "text": "public import Mathlib.Tactic.CasesM",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CasesM"
+          ]
+        },
+        {
+          "line": 32,
+          "text": "public import Mathlib.Tactic.CategoryTheory.BicategoricalComp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.BicategoricalComp"
+          ]
+        },
+        {
+          "line": 33,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Bicategory.Basic"
+          ]
+        },
+        {
+          "line": 34,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes"
+          ]
+        },
+        {
+          "line": 35,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Bicategory.Normalize"
+          ]
+        },
+        {
+          "line": 36,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence"
+          ]
+        },
+        {
+          "line": 37,
+          "text": "public import Mathlib.Tactic.CategoryTheory.BicategoryCoherence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.BicategoryCoherence"
+          ]
+        },
+        {
+          "line": 38,
+          "text": "public import Mathlib.Tactic.CategoryTheory.CancelIso",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.CancelIso"
+          ]
+        },
+        {
+          "line": 39,
+          "text": "public import Mathlib.Tactic.CategoryTheory.CategoryStar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.CategoryStar"
+          ]
+        },
+        {
+          "line": 40,
+          "text": "public import Mathlib.Tactic.CategoryTheory.CheckCompositions",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.CheckCompositions"
+          ]
+        },
+        {
+          "line": 41,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Coherence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Coherence"
+          ]
+        },
+        {
+          "line": 42,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Coherence.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Coherence.Basic"
+          ]
+        },
+        {
+          "line": 43,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Coherence.Datatypes"
+          ]
+        },
+        {
+          "line": 44,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Coherence.Normalize"
+          ]
+        },
+        {
+          "line": 45,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence"
+          ]
+        },
+        {
+          "line": 46,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Elementwise",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Elementwise"
+          ]
+        },
+        {
+          "line": 47,
+          "text": "public import Mathlib.Tactic.CategoryTheory.IsoReassoc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.IsoReassoc"
+          ]
+        },
+        {
+          "line": 48,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Map",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Map"
+          ]
+        },
+        {
+          "line": 49,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Monoidal.Basic"
+          ]
+        },
+        {
+          "line": 50,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes"
+          ]
+        },
+        {
+          "line": 51,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Monoidal.Normalize",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Monoidal.Normalize"
+          ]
+        },
+        {
+          "line": 52,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence"
+          ]
+        },
+        {
+          "line": 53,
+          "text": "public import Mathlib.Tactic.CategoryTheory.MonoidalComp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.MonoidalComp"
+          ]
+        },
+        {
+          "line": 54,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Reassoc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Reassoc"
+          ]
+        },
+        {
+          "line": 55,
+          "text": "public import Mathlib.Tactic.CategoryTheory.Slice",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.Slice"
+          ]
+        },
+        {
+          "line": 56,
+          "text": "public import Mathlib.Tactic.CategoryTheory.ToApp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CategoryTheory.ToApp"
+          ]
+        },
+        {
+          "line": 57,
+          "text": "public import Mathlib.Tactic.Change",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Change"
+          ]
+        },
+        {
+          "line": 58,
+          "text": "public import Mathlib.Tactic.Check",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Check"
+          ]
+        },
+        {
+          "line": 59,
+          "text": "public import Mathlib.Tactic.Choose",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Choose"
+          ]
+        },
+        {
+          "line": 60,
+          "text": "public import Mathlib.Tactic.Clean",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Clean"
+          ]
+        },
+        {
+          "line": 61,
+          "text": "public import Mathlib.Tactic.ClearExcept",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClearExcept"
+          ]
+        },
+        {
+          "line": 62,
+          "text": "public import Mathlib.Tactic.ClearExclamation",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClearExclamation"
+          ]
+        },
+        {
+          "line": 63,
+          "text": "public import Mathlib.Tactic.Clear_",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Clear_"
+          ]
+        },
+        {
+          "line": 64,
+          "text": "public import Mathlib.Tactic.ClickSuggestions",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions"
+          ]
+        },
+        {
+          "line": 65,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.Apply",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.Apply"
+          ]
+        },
+        {
+          "line": 66,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.ApplyAt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.ApplyAt"
+          ]
+        },
+        {
+          "line": 67,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.FindPremises",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.FindPremises"
+          ]
+        },
+        {
+          "line": 68,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.GRewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.GRewrite"
+          ]
+        },
+        {
+          "line": 69,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.Rewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.Rewrite"
+          ]
+        },
+        {
+          "line": 70,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.SectionState",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.SectionState"
+          ]
+        },
+        {
+          "line": 71,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.TryPremises",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.TryPremises"
+          ]
+        },
+        {
+          "line": 72,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.Unfold",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.Unfold"
+          ]
+        },
+        {
+          "line": 73,
+          "text": "public import Mathlib.Tactic.ClickSuggestions.Util",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ClickSuggestions.Util"
+          ]
+        },
+        {
+          "line": 74,
+          "text": "public import Mathlib.Tactic.Coe",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Coe"
+          ]
+        },
+        {
+          "line": 75,
+          "text": "public import Mathlib.Tactic.Common",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Common"
+          ]
+        },
+        {
+          "line": 76,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Lemmas"
+          ]
+        },
+        {
+          "line": 77,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic"
+          ]
+        },
+        {
+          "line": 78,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis"
+          ]
+        },
+        {
+          "line": 79,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion"
+          ]
+        },
+        {
+          "line": 80,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs"
+          ]
+        },
+        {
+          "line": 81,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized"
+          ]
+        },
+        {
+          "line": 82,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic"
+          ]
+        },
+        {
+          "line": 83,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Predicates",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Predicates"
+          ]
+        },
+        {
+          "line": 84,
+          "text": "public import Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming"
+          ]
+        },
+        {
+          "line": 85,
+          "text": "public import Mathlib.Tactic.ComputeDegree",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ComputeDegree"
+          ]
+        },
+        {
+          "line": 86,
+          "text": "public import Mathlib.Tactic.CongrExclamation",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CongrExclamation"
+          ]
+        },
+        {
+          "line": 87,
+          "text": "public import Mathlib.Tactic.CongrM",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CongrM"
+          ]
+        },
+        {
+          "line": 88,
+          "text": "public import Mathlib.Tactic.Constructor",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Constructor"
+          ]
+        },
+        {
+          "line": 89,
+          "text": "public import Mathlib.Tactic.Continuity",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Continuity"
+          ]
+        },
+        {
+          "line": 90,
+          "text": "public import Mathlib.Tactic.Continuity.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Continuity.Init"
+          ]
+        },
+        {
+          "line": 91,
+          "text": "public import Mathlib.Tactic.ContinuousFunctionalCalculus",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ContinuousFunctionalCalculus"
+          ]
+        },
+        {
+          "line": 92,
+          "text": "public import Mathlib.Tactic.Contrapose",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Contrapose"
+          ]
+        },
+        {
+          "line": 93,
+          "text": "public import Mathlib.Tactic.Conv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Conv"
+          ]
+        },
+        {
+          "line": 94,
+          "text": "public import Mathlib.Tactic.Convert",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Convert"
+          ]
+        },
+        {
+          "line": 95,
+          "text": "public import Mathlib.Tactic.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Core"
+          ]
+        },
+        {
+          "line": 96,
+          "text": "public import Mathlib.Tactic.CrossRefAttribute",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.CrossRefAttribute"
+          ]
+        },
+        {
+          "line": 97,
+          "text": "public import Mathlib.Tactic.DSimpPercent",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DSimpPercent"
+          ]
+        },
+        {
+          "line": 98,
+          "text": "public import Mathlib.Tactic.DeclarationNames",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeclarationNames"
+          ]
+        },
+        {
+          "line": 99,
+          "text": "public import Mathlib.Tactic.DefEqAbuse",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DefEqAbuse"
+          ]
+        },
+        {
+          "line": 100,
+          "text": "public import Mathlib.Tactic.DefEqTransformations",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DefEqTransformations"
+          ]
+        },
+        {
+          "line": 101,
+          "text": "public import Mathlib.Tactic.DepRewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DepRewrite"
+          ]
+        },
+        {
+          "line": 102,
+          "text": "public import Mathlib.Tactic.DeprecateTo",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeprecateTo"
+          ]
+        },
+        {
+          "line": 103,
+          "text": "public import Mathlib.Tactic.DeriveCountable",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeriveCountable"
+          ]
+        },
+        {
+          "line": 104,
+          "text": "public import Mathlib.Tactic.DeriveEncodable",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeriveEncodable"
+          ]
+        },
+        {
+          "line": 105,
+          "text": "public import Mathlib.Tactic.DeriveFintype",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeriveFintype"
+          ]
+        },
+        {
+          "line": 106,
+          "text": "public import Mathlib.Tactic.DeriveTraversable",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DeriveTraversable"
+          ]
+        },
+        {
+          "line": 107,
+          "text": "public import Mathlib.Tactic.Determinant.Bird.Cert",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Determinant.Bird.Cert"
+          ]
+        },
+        {
+          "line": 108,
+          "text": "public import Mathlib.Tactic.Determinant.Bird.Meta",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Determinant.Bird.Meta"
+          ]
+        },
+        {
+          "line": 109,
+          "text": "public import Mathlib.Tactic.DuplicateDecls",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.DuplicateDecls"
+          ]
+        },
+        {
+          "line": 110,
+          "text": "public import Mathlib.Tactic.ENatToNat",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ENatToNat"
+          ]
+        },
+        {
+          "line": 111,
+          "text": "public import Mathlib.Tactic.Echelon.Bareiss",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Bareiss"
+          ]
+        },
+        {
+          "line": 112,
+          "text": "public import Mathlib.Tactic.Echelon.Cert",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Cert"
+          ]
+        },
+        {
+          "line": 113,
+          "text": "public import Mathlib.Tactic.Echelon.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Core"
+          ]
+        },
+        {
+          "line": 114,
+          "text": "public import Mathlib.Tactic.Echelon.Rat",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Rat"
+          ]
+        },
+        {
+          "line": 115,
+          "text": "public import Mathlib.Tactic.Echelon.Reflection",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Reflection"
+          ]
+        },
+        {
+          "line": 116,
+          "text": "public import Mathlib.Tactic.Echelon.Zsqrtd",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Echelon.Zsqrtd"
+          ]
+        },
+        {
+          "line": 117,
+          "text": "public import Mathlib.Tactic.Eqns",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Eqns"
+          ]
+        },
+        {
+          "line": 118,
+          "text": "public import Mathlib.Tactic.ErwQuestion",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ErwQuestion"
+          ]
+        },
+        {
+          "line": 119,
+          "text": "public import Mathlib.Tactic.Eval",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Eval"
+          ]
+        },
+        {
+          "line": 120,
+          "text": "public import Mathlib.Tactic.ExistsI",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ExistsI"
+          ]
+        },
+        {
+          "line": 121,
+          "text": "public import Mathlib.Tactic.Explode",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Explode"
+          ]
+        },
+        {
+          "line": 122,
+          "text": "public import Mathlib.Tactic.Explode.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Explode.Datatypes"
+          ]
+        },
+        {
+          "line": 123,
+          "text": "public import Mathlib.Tactic.Explode.Pretty",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Explode.Pretty"
+          ]
+        },
+        {
+          "line": 124,
+          "text": "public import Mathlib.Tactic.Ext",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ext"
+          ]
+        },
+        {
+          "line": 125,
+          "text": "public import Mathlib.Tactic.ExtendDoc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ExtendDoc"
+          ]
+        },
+        {
+          "line": 126,
+          "text": "public import Mathlib.Tactic.ExtractGoal",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ExtractGoal"
+          ]
+        },
+        {
+          "line": 127,
+          "text": "public import Mathlib.Tactic.FBinop",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FBinop"
+          ]
+        },
+        {
+          "line": 128,
+          "text": "public import Mathlib.Tactic.FailIfNoProgress",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FailIfNoProgress"
+          ]
+        },
+        {
+          "line": 129,
+          "text": "public import Mathlib.Tactic.FastInstance",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FastInstance"
+          ]
+        },
+        {
+          "line": 130,
+          "text": "public import Mathlib.Tactic.Field",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Field"
+          ]
+        },
+        {
+          "line": 131,
+          "text": "public import Mathlib.Tactic.FieldSimp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FieldSimp"
+          ]
+        },
+        {
+          "line": 132,
+          "text": "public import Mathlib.Tactic.FieldSimp.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FieldSimp.Attr"
+          ]
+        },
+        {
+          "line": 133,
+          "text": "public import Mathlib.Tactic.FieldSimp.Discharger",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FieldSimp.Discharger"
+          ]
+        },
+        {
+          "line": 134,
+          "text": "public import Mathlib.Tactic.FieldSimp.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FieldSimp.Lemmas"
+          ]
+        },
+        {
+          "line": 135,
+          "text": "public import Mathlib.Tactic.FinCases",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FinCases"
+          ]
+        },
+        {
+          "line": 136,
+          "text": "public import Mathlib.Tactic.Find",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Find"
+          ]
+        },
+        {
+          "line": 137,
+          "text": "public import Mathlib.Tactic.FindSyntax",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FindSyntax"
+          ]
+        },
+        {
+          "line": 138,
+          "text": "public import Mathlib.Tactic.Finiteness",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Finiteness"
+          ]
+        },
+        {
+          "line": 139,
+          "text": "public import Mathlib.Tactic.Finiteness.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Finiteness.Attr"
+          ]
+        },
+        {
+          "line": 140,
+          "text": "public import Mathlib.Tactic.FunProp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp"
+          ]
+        },
+        {
+          "line": 141,
+          "text": "public import Mathlib.Tactic.FunProp.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Attr"
+          ]
+        },
+        {
+          "line": 142,
+          "text": "public import Mathlib.Tactic.FunProp.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Core"
+          ]
+        },
+        {
+          "line": 143,
+          "text": "public import Mathlib.Tactic.FunProp.Decl",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Decl"
+          ]
+        },
+        {
+          "line": 144,
+          "text": "public import Mathlib.Tactic.FunProp.Elab",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Elab"
+          ]
+        },
+        {
+          "line": 145,
+          "text": "public import Mathlib.Tactic.FunProp.FunctionData",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.FunctionData"
+          ]
+        },
+        {
+          "line": 146,
+          "text": "public import Mathlib.Tactic.FunProp.Mor",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Mor"
+          ]
+        },
+        {
+          "line": 147,
+          "text": "public import Mathlib.Tactic.FunProp.Theorems",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Theorems"
+          ]
+        },
+        {
+          "line": 148,
+          "text": "public import Mathlib.Tactic.FunProp.ToBatteries",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.ToBatteries"
+          ]
+        },
+        {
+          "line": 149,
+          "text": "public import Mathlib.Tactic.FunProp.Types",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.FunProp.Types"
+          ]
+        },
+        {
+          "line": 150,
+          "text": "public import Mathlib.Tactic.GCongr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GCongr"
+          ]
+        },
+        {
+          "line": 151,
+          "text": "public import Mathlib.Tactic.GCongr.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GCongr.Core"
+          ]
+        },
+        {
+          "line": 152,
+          "text": "public import Mathlib.Tactic.GCongr.CoreAttrs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GCongr.CoreAttrs"
+          ]
+        },
+        {
+          "line": 153,
+          "text": "public import Mathlib.Tactic.GCongr.ForwardAttr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GCongr.ForwardAttr"
+          ]
+        },
+        {
+          "line": 154,
+          "text": "public import Mathlib.Tactic.GRewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GRewrite"
+          ]
+        },
+        {
+          "line": 155,
+          "text": "public import Mathlib.Tactic.GRewrite.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GRewrite.Core"
+          ]
+        },
+        {
+          "line": 156,
+          "text": "public import Mathlib.Tactic.GRewrite.Elab",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GRewrite.Elab"
+          ]
+        },
+        {
+          "line": 157,
+          "text": "public import Mathlib.Tactic.Generalize",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Generalize"
+          ]
+        },
+        {
+          "line": 158,
+          "text": "public import Mathlib.Tactic.GrindAttrs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GrindAttrs"
+          ]
+        },
+        {
+          "line": 159,
+          "text": "public import Mathlib.Tactic.Group",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Group"
+          ]
+        },
+        {
+          "line": 160,
+          "text": "public import Mathlib.Tactic.GuardGoalNums",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GuardGoalNums"
+          ]
+        },
+        {
+          "line": 161,
+          "text": "public import Mathlib.Tactic.GuardHypNums",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.GuardHypNums"
+          ]
+        },
+        {
+          "line": 162,
+          "text": "public import Mathlib.Tactic.Have",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Have"
+          ]
+        },
+        {
+          "line": 163,
+          "text": "public import Mathlib.Tactic.HaveI",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.HaveI"
+          ]
+        },
+        {
+          "line": 164,
+          "text": "public import Mathlib.Tactic.HigherOrder",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.HigherOrder"
+          ]
+        },
+        {
+          "line": 165,
+          "text": "public import Mathlib.Tactic.Hint",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Hint"
+          ]
+        },
+        {
+          "line": 166,
+          "text": "public import Mathlib.Tactic.ITauto",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ITauto"
+          ]
+        },
+        {
+          "line": 167,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Core"
+          ]
+        },
+        {
+          "line": 168,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.DiscrTreeExt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.DiscrTreeExt"
+          ]
+        },
+        {
+          "line": 169,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Elab",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Elab"
+          ]
+        },
+        {
+          "line": 170,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Expr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Expr"
+          ]
+        },
+        {
+          "line": 171,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Extensions",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Extensions"
+          ]
+        },
+        {
+          "line": 172,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Inclusion",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Inclusion"
+          ]
+        },
+        {
+          "line": 173,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.ToSet",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.ToSet"
+          ]
+        },
+        {
+          "line": 174,
+          "text": "public import Mathlib.Tactic.Inclusion.Core.Types",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Core.Types"
+          ]
+        },
+        {
+          "line": 175,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.Core.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.Core.Core"
+          ]
+        },
+        {
+          "line": 176,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.Core.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.Core.Init"
+          ]
+        },
+        {
+          "line": 177,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.Interval",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.Interval"
+          ]
+        },
+        {
+          "line": 178,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic"
+          ]
+        },
+        {
+          "line": 179,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit"
+          ]
+        },
+        {
+          "line": 180,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses"
+          ]
+        },
+        {
+          "line": 181,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init"
+          ]
+        },
+        {
+          "line": 182,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational"
+          ]
+        },
+        {
+          "line": 183,
+          "text": "public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic"
+          ]
+        },
+        {
+          "line": 184,
+          "text": "public import Mathlib.Tactic.Inclusion.ExtensionAPI.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.ExtensionAPI.Attr"
+          ]
+        },
+        {
+          "line": 185,
+          "text": "public import Mathlib.Tactic.Inclusion.ExtensionAPI.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inclusion.ExtensionAPI.Basic"
+          ]
+        },
+        {
+          "line": 186,
+          "text": "public import Mathlib.Tactic.InferParam",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.InferParam"
+          ]
+        },
+        {
+          "line": 187,
+          "text": "public import Mathlib.Tactic.Inhabit",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Inhabit"
+          ]
+        },
+        {
+          "line": 188,
+          "text": "public import Mathlib.Tactic.IntervalCases",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.IntervalCases"
+          ]
+        },
+        {
+          "line": 189,
+          "text": "public import Mathlib.Tactic.IrreducibleDef",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.IrreducibleDef"
+          ]
+        },
+        {
+          "line": 190,
+          "text": "public import Mathlib.Tactic.Lemma",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Lemma"
+          ]
+        },
+        {
+          "line": 191,
+          "text": "public import Mathlib.Tactic.Lift",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Lift"
+          ]
+        },
+        {
+          "line": 192,
+          "text": "public import Mathlib.Tactic.Linarith",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith"
+          ]
+        },
+        {
+          "line": 193,
+          "text": "public import Mathlib.Tactic.Linarith.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Datatypes"
+          ]
+        },
+        {
+          "line": 194,
+          "text": "public import Mathlib.Tactic.Linarith.Frontend",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Frontend"
+          ]
+        },
+        {
+          "line": 195,
+          "text": "public import Mathlib.Tactic.Linarith.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Lemmas"
+          ]
+        },
+        {
+          "line": 196,
+          "text": "public import Mathlib.Tactic.Linarith.NNRealPreprocessor",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.NNRealPreprocessor"
+          ]
+        },
+        {
+          "line": 197,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.FourierMotzkin",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.FourierMotzkin"
+          ]
+        },
+        {
+          "line": 198,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm"
+          ]
+        },
+        {
+          "line": 199,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes"
+          ]
+        },
+        {
+          "line": 200,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss"
+          ]
+        },
+        {
+          "line": 201,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector"
+          ]
+        },
+        {
+          "line": 202,
+          "text": "public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm"
+          ]
+        },
+        {
+          "line": 203,
+          "text": "public import Mathlib.Tactic.Linarith.Parsing",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Parsing"
+          ]
+        },
+        {
+          "line": 204,
+          "text": "public import Mathlib.Tactic.Linarith.Preprocessing",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Preprocessing"
+          ]
+        },
+        {
+          "line": 205,
+          "text": "public import Mathlib.Tactic.Linarith.Verification",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linarith.Verification"
+          ]
+        },
+        {
+          "line": 206,
+          "text": "public import Mathlib.Tactic.LinearCombination",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.LinearCombination"
+          ]
+        },
+        {
+          "line": 207,
+          "text": "public import Mathlib.Tactic.LinearCombination.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.LinearCombination.Lemmas"
+          ]
+        },
+        {
+          "line": 208,
+          "text": "public import Mathlib.Tactic.Linter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter"
+          ]
+        },
+        {
+          "line": 209,
+          "text": "public import Mathlib.Tactic.Linter.AuxLemma",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.AuxLemma"
+          ]
+        },
+        {
+          "line": 210,
+          "text": "public import Mathlib.Tactic.Linter.CommandRanges",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.CommandRanges"
+          ]
+        },
+        {
+          "line": 211,
+          "text": "public import Mathlib.Tactic.Linter.DeclType",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DeclType"
+          ]
+        },
+        {
+          "line": 212,
+          "text": "public import Mathlib.Tactic.Linter.DeprecatedModule",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DeprecatedModule"
+          ]
+        },
+        {
+          "line": 213,
+          "text": "public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter"
+          ]
+        },
+        {
+          "line": 214,
+          "text": "public import Mathlib.Tactic.Linter.DirectoryDependency",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DirectoryDependency"
+          ]
+        },
+        {
+          "line": 215,
+          "text": "public import Mathlib.Tactic.Linter.DocPrime",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DocPrime"
+          ]
+        },
+        {
+          "line": 216,
+          "text": "public import Mathlib.Tactic.Linter.DocString",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.DocString"
+          ]
+        },
+        {
+          "line": 217,
+          "text": "public import Mathlib.Tactic.Linter.EmptyLine",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.EmptyLine"
+          ]
+        },
+        {
+          "line": 218,
+          "text": "public import Mathlib.Tactic.Linter.FindDeprecations",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.FindDeprecations"
+          ]
+        },
+        {
+          "line": 219,
+          "text": "public import Mathlib.Tactic.Linter.FlexibleLinter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.FlexibleLinter"
+          ]
+        },
+        {
+          "line": 220,
+          "text": "public import Mathlib.Tactic.Linter.GlobalAttributeIn",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.GlobalAttributeIn"
+          ]
+        },
+        {
+          "line": 221,
+          "text": "public import Mathlib.Tactic.Linter.HashCommandLinter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.HashCommandLinter"
+          ]
+        },
+        {
+          "line": 222,
+          "text": "public import Mathlib.Tactic.Linter.HaveILetI",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.HaveILetI"
+          ]
+        },
+        {
+          "line": 223,
+          "text": "public import Mathlib.Tactic.Linter.HaveLetLinter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.HaveLetLinter"
+          ]
+        },
+        {
+          "line": 224,
+          "text": "public import Mathlib.Tactic.Linter.Header",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.Header"
+          ]
+        },
+        {
+          "line": 225,
+          "text": "public import Mathlib.Tactic.Linter.InternalConstructor",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.InternalConstructor"
+          ]
+        },
+        {
+          "line": 226,
+          "text": "public import Mathlib.Tactic.Linter.Lint",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.Lint"
+          ]
+        },
+        {
+          "line": 227,
+          "text": "public import Mathlib.Tactic.Linter.MinImports",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.MinImports"
+          ]
+        },
+        {
+          "line": 228,
+          "text": "public import Mathlib.Tactic.Linter.Multigoal",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.Multigoal"
+          ]
+        },
+        {
+          "line": 229,
+          "text": "public import Mathlib.Tactic.Linter.OldObtain",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.OldObtain"
+          ]
+        },
+        {
+          "line": 230,
+          "text": "public import Mathlib.Tactic.Linter.OverlappingInstances",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.OverlappingInstances"
+          ]
+        },
+        {
+          "line": 231,
+          "text": "public import Mathlib.Tactic.Linter.PPRoundtrip",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.PPRoundtrip"
+          ]
+        },
+        {
+          "line": 232,
+          "text": "public import Mathlib.Tactic.Linter.PrivateModule",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.PrivateModule"
+          ]
+        },
+        {
+          "line": 233,
+          "text": "public import Mathlib.Tactic.Linter.Style",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.Style"
+          ]
+        },
+        {
+          "line": 234,
+          "text": "public import Mathlib.Tactic.Linter.TacticDocumentation",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.TacticDocumentation"
+          ]
+        },
+        {
+          "line": 235,
+          "text": "public import Mathlib.Tactic.Linter.TextBased",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.TextBased"
+          ]
+        },
+        {
+          "line": 236,
+          "text": "public import Mathlib.Tactic.Linter.TextBased.UnicodeLinter",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.TextBased.UnicodeLinter"
+          ]
+        },
+        {
+          "line": 237,
+          "text": "public import Mathlib.Tactic.Linter.UnusedInstancesInType",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.UnusedInstancesInType"
+          ]
+        },
+        {
+          "line": 238,
+          "text": "public import Mathlib.Tactic.Linter.UnusedTactic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.UnusedTactic"
+          ]
+        },
+        {
+          "line": 239,
+          "text": "public import Mathlib.Tactic.Linter.UnusedTacticExtension",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.UnusedTacticExtension"
+          ]
+        },
+        {
+          "line": 240,
+          "text": "public import Mathlib.Tactic.Linter.UpstreamableDecl",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.UpstreamableDecl"
+          ]
+        },
+        {
+          "line": 241,
+          "text": "public import Mathlib.Tactic.Linter.ValidatePRTitle",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.ValidatePRTitle"
+          ]
+        },
+        {
+          "line": 242,
+          "text": "public import Mathlib.Tactic.Linter.Whitespace",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Linter.Whitespace"
+          ]
+        },
+        {
+          "line": 243,
+          "text": "public import Mathlib.Tactic.Matrix.ListMatrix",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Matrix.ListMatrix"
+          ]
+        },
+        {
+          "line": 244,
+          "text": "public import Mathlib.Tactic.Matrix.MulExpand",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Matrix.MulExpand"
+          ]
+        },
+        {
+          "line": 245,
+          "text": "public import Mathlib.Tactic.Matrix.OfLists",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Matrix.OfLists"
+          ]
+        },
+        {
+          "line": 246,
+          "text": "public import Mathlib.Tactic.Matrix.Parsing",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Matrix.Parsing"
+          ]
+        },
+        {
+          "line": 247,
+          "text": "public import Mathlib.Tactic.Measurability",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Measurability"
+          ]
+        },
+        {
+          "line": 248,
+          "text": "public import Mathlib.Tactic.Measurability.Init",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Measurability.Init"
+          ]
+        },
+        {
+          "line": 249,
+          "text": "public import Mathlib.Tactic.MinImports",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.MinImports"
+          ]
+        },
+        {
+          "line": 250,
+          "text": "public import Mathlib.Tactic.MkIffOfInductiveProp",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.MkIffOfInductiveProp"
+          ]
+        },
+        {
+          "line": 251,
+          "text": "public import Mathlib.Tactic.ModCases",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ModCases"
+          ]
+        },
+        {
+          "line": 252,
+          "text": "public import Mathlib.Tactic.Module",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Module"
+          ]
+        },
+        {
+          "line": 253,
+          "text": "public import Mathlib.Tactic.ModuleNF",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ModuleNF"
+          ]
+        },
+        {
+          "line": 254,
+          "text": "public import Mathlib.Tactic.Monotonicity",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Monotonicity"
+          ]
+        },
+        {
+          "line": 255,
+          "text": "public import Mathlib.Tactic.Monotonicity.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Monotonicity.Attr"
+          ]
+        },
+        {
+          "line": 256,
+          "text": "public import Mathlib.Tactic.Monotonicity.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Monotonicity.Basic"
+          ]
+        },
+        {
+          "line": 257,
+          "text": "public import Mathlib.Tactic.Monotonicity.Lemmas",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Monotonicity.Lemmas"
+          ]
+        },
+        {
+          "line": 258,
+          "text": "public import Mathlib.Tactic.MoveAdd",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.MoveAdd"
+          ]
+        },
+        {
+          "line": 259,
+          "text": "public import Mathlib.Tactic.NoncommRing",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NoncommRing"
+          ]
+        },
+        {
+          "line": 260,
+          "text": "public import Mathlib.Tactic.Nontriviality",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Nontriviality"
+          ]
+        },
+        {
+          "line": 261,
+          "text": "public import Mathlib.Tactic.Nontriviality.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Nontriviality.Core"
+          ]
+        },
+        {
+          "line": 262,
+          "text": "public import Mathlib.Tactic.NormDet",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormDet"
+          ]
+        },
+        {
+          "line": 263,
+          "text": "public import Mathlib.Tactic.NormMatMul",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormMatMul"
+          ]
+        },
+        {
+          "line": 264,
+          "text": "public import Mathlib.Tactic.NormNum",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum"
+          ]
+        },
+        {
+          "line": 265,
+          "text": "public import Mathlib.Tactic.NormNum.Abs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Abs"
+          ]
+        },
+        {
+          "line": 266,
+          "text": "public import Mathlib.Tactic.NormNum.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Basic"
+          ]
+        },
+        {
+          "line": 267,
+          "text": "public import Mathlib.Tactic.NormNum.BigOperators",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.BigOperators"
+          ]
+        },
+        {
+          "line": 268,
+          "text": "public import Mathlib.Tactic.NormNum.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Core"
+          ]
+        },
+        {
+          "line": 269,
+          "text": "public import Mathlib.Tactic.NormNum.DivMod",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.DivMod"
+          ]
+        },
+        {
+          "line": 270,
+          "text": "public import Mathlib.Tactic.NormNum.Eq",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Eq"
+          ]
+        },
+        {
+          "line": 271,
+          "text": "public import Mathlib.Tactic.NormNum.GCD",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.GCD"
+          ]
+        },
+        {
+          "line": 272,
+          "text": "public import Mathlib.Tactic.NormNum.Ineq",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Ineq"
+          ]
+        },
+        {
+          "line": 273,
+          "text": "public import Mathlib.Tactic.NormNum.Inv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Inv"
+          ]
+        },
+        {
+          "line": 274,
+          "text": "public import Mathlib.Tactic.NormNum.Irrational",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Irrational"
+          ]
+        },
+        {
+          "line": 275,
+          "text": "public import Mathlib.Tactic.NormNum.IsCoprime",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.IsCoprime"
+          ]
+        },
+        {
+          "line": 276,
+          "text": "public import Mathlib.Tactic.NormNum.IsSquare",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.IsSquare"
+          ]
+        },
+        {
+          "line": 277,
+          "text": "public import Mathlib.Tactic.NormNum.LegendreSymbol",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.LegendreSymbol"
+          ]
+        },
+        {
+          "line": 278,
+          "text": "public import Mathlib.Tactic.NormNum.ModEq",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.ModEq"
+          ]
+        },
+        {
+          "line": 279,
+          "text": "public import Mathlib.Tactic.NormNum.NatFactorial",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.NatFactorial"
+          ]
+        },
+        {
+          "line": 280,
+          "text": "public import Mathlib.Tactic.NormNum.NatFib",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.NatFib"
+          ]
+        },
+        {
+          "line": 281,
+          "text": "public import Mathlib.Tactic.NormNum.NatLog",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.NatLog"
+          ]
+        },
+        {
+          "line": 282,
+          "text": "public import Mathlib.Tactic.NormNum.NatSqrt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.NatSqrt"
+          ]
+        },
+        {
+          "line": 283,
+          "text": "public import Mathlib.Tactic.NormNum.OfScientific",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.OfScientific"
+          ]
+        },
+        {
+          "line": 284,
+          "text": "public import Mathlib.Tactic.NormNum.Ordinal",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Ordinal"
+          ]
+        },
+        {
+          "line": 285,
+          "text": "public import Mathlib.Tactic.NormNum.Parity",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Parity"
+          ]
+        },
+        {
+          "line": 286,
+          "text": "public import Mathlib.Tactic.NormNum.Pow",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Pow"
+          ]
+        },
+        {
+          "line": 287,
+          "text": "public import Mathlib.Tactic.NormNum.PowMod",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.PowMod"
+          ]
+        },
+        {
+          "line": 288,
+          "text": "public import Mathlib.Tactic.NormNum.Prime",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Prime"
+          ]
+        },
+        {
+          "line": 289,
+          "text": "public import Mathlib.Tactic.NormNum.RealSqrt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.RealSqrt"
+          ]
+        },
+        {
+          "line": 290,
+          "text": "public import Mathlib.Tactic.NormNum.Result",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormNum.Result"
+          ]
+        },
+        {
+          "line": 291,
+          "text": "public import Mathlib.Tactic.NormRank",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NormRank"
+          ]
+        },
+        {
+          "line": 292,
+          "text": "public import Mathlib.Tactic.NthRewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.NthRewrite"
+          ]
+        },
+        {
+          "line": 293,
+          "text": "public import Mathlib.Tactic.Observe",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Observe"
+          ]
+        },
+        {
+          "line": 294,
+          "text": "public import Mathlib.Tactic.OfNat",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.OfNat"
+          ]
+        },
+        {
+          "line": 295,
+          "text": "public import Mathlib.Tactic.Order",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order"
+          ]
+        },
+        {
+          "line": 296,
+          "text": "public import Mathlib.Tactic.Order.CollectFacts",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order.CollectFacts"
+          ]
+        },
+        {
+          "line": 297,
+          "text": "public import Mathlib.Tactic.Order.Graph.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order.Graph.Basic"
+          ]
+        },
+        {
+          "line": 298,
+          "text": "public import Mathlib.Tactic.Order.Graph.Tarjan",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order.Graph.Tarjan"
+          ]
+        },
+        {
+          "line": 299,
+          "text": "public import Mathlib.Tactic.Order.Preprocessing",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order.Preprocessing"
+          ]
+        },
+        {
+          "line": 300,
+          "text": "public import Mathlib.Tactic.Order.ToInt",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Order.ToInt"
+          ]
+        },
+        {
+          "line": 301,
+          "text": "public import Mathlib.Tactic.PNatToNat",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.PNatToNat"
+          ]
+        },
+        {
+          "line": 302,
+          "text": "public import Mathlib.Tactic.PPWithUniv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.PPWithUniv"
+          ]
+        },
+        {
+          "line": 303,
+          "text": "public import Mathlib.Tactic.Peel",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Peel"
+          ]
+        },
+        {
+          "line": 304,
+          "text": "public import Mathlib.Tactic.Polynomial.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Polynomial.Basic"
+          ]
+        },
+        {
+          "line": 305,
+          "text": "public import Mathlib.Tactic.Polynomial.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Polynomial.Core"
+          ]
+        },
+        {
+          "line": 306,
+          "text": "public import Mathlib.Tactic.Polyrith",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Polyrith"
+          ]
+        },
+        {
+          "line": 307,
+          "text": "public import Mathlib.Tactic.Positivity",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Positivity"
+          ]
+        },
+        {
+          "line": 308,
+          "text": "public import Mathlib.Tactic.Positivity.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Positivity.Basic"
+          ]
+        },
+        {
+          "line": 309,
+          "text": "public import Mathlib.Tactic.Positivity.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Positivity.Core"
+          ]
+        },
+        {
+          "line": 310,
+          "text": "public import Mathlib.Tactic.Positivity.Finset",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Positivity.Finset"
+          ]
+        },
+        {
+          "line": 311,
+          "text": "public import Mathlib.Tactic.ProdAssoc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ProdAssoc"
+          ]
+        },
+        {
+          "line": 312,
+          "text": "public import Mathlib.Tactic.ProxyType",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ProxyType"
+          ]
+        },
+        {
+          "line": 313,
+          "text": "public import Mathlib.Tactic.Push",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Push"
+          ]
+        },
+        {
+          "line": 314,
+          "text": "public import Mathlib.Tactic.Push.Attr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Push.Attr"
+          ]
+        },
+        {
+          "line": 315,
+          "text": "public import Mathlib.Tactic.Qify",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Qify"
+          ]
+        },
+        {
+          "line": 316,
+          "text": "public import Mathlib.Tactic.RSuffices",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.RSuffices"
+          ]
+        },
+        {
+          "line": 317,
+          "text": "public import Mathlib.Tactic.Recover",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Recover"
+          ]
+        },
+        {
+          "line": 318,
+          "text": "public import Mathlib.Tactic.ReduceModChar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ReduceModChar"
+          ]
+        },
+        {
+          "line": 319,
+          "text": "public import Mathlib.Tactic.ReduceModChar.Ext",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ReduceModChar.Ext"
+          ]
+        },
+        {
+          "line": 320,
+          "text": "public import Mathlib.Tactic.Relation.Rfl",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Relation.Rfl"
+          ]
+        },
+        {
+          "line": 321,
+          "text": "public import Mathlib.Tactic.Relation.Symm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Relation.Symm"
+          ]
+        },
+        {
+          "line": 322,
+          "text": "public import Mathlib.Tactic.Rename",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Rename"
+          ]
+        },
+        {
+          "line": 323,
+          "text": "public import Mathlib.Tactic.RenameBVar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.RenameBVar"
+          ]
+        },
+        {
+          "line": 324,
+          "text": "public import Mathlib.Tactic.Replace",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Replace"
+          ]
+        },
+        {
+          "line": 325,
+          "text": "public import Mathlib.Tactic.Rify",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Rify"
+          ]
+        },
+        {
+          "line": 326,
+          "text": "public import Mathlib.Tactic.Ring",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring"
+          ]
+        },
+        {
+          "line": 327,
+          "text": "public import Mathlib.Tactic.Ring.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.Basic"
+          ]
+        },
+        {
+          "line": 328,
+          "text": "public import Mathlib.Tactic.Ring.Common",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.Common"
+          ]
+        },
+        {
+          "line": 329,
+          "text": "public import Mathlib.Tactic.Ring.Compare",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.Compare"
+          ]
+        },
+        {
+          "line": 330,
+          "text": "public import Mathlib.Tactic.Ring.NamePolyVars",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.NamePolyVars"
+          ]
+        },
+        {
+          "line": 331,
+          "text": "public import Mathlib.Tactic.Ring.NamePowerVars",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.NamePowerVars"
+          ]
+        },
+        {
+          "line": 332,
+          "text": "public import Mathlib.Tactic.Ring.PNat",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.PNat"
+          ]
+        },
+        {
+          "line": 333,
+          "text": "public import Mathlib.Tactic.Ring.RingNF",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Ring.RingNF"
+          ]
+        },
+        {
+          "line": 334,
+          "text": "public import Mathlib.Tactic.Sat.FromLRAT",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Sat.FromLRAT"
+          ]
+        },
+        {
+          "line": 335,
+          "text": "public import Mathlib.Tactic.Says",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Says"
+          ]
+        },
+        {
+          "line": 336,
+          "text": "public import Mathlib.Tactic.ScopedNS",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ScopedNS"
+          ]
+        },
+        {
+          "line": 337,
+          "text": "public import Mathlib.Tactic.Set",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Set"
+          ]
+        },
+        {
+          "line": 338,
+          "text": "public import Mathlib.Tactic.SetLike",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SetLike"
+          ]
+        },
+        {
+          "line": 339,
+          "text": "public import Mathlib.Tactic.SetNotationForOrder",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SetNotationForOrder"
+          ]
+        },
+        {
+          "line": 340,
+          "text": "public import Mathlib.Tactic.Setm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Setm"
+          ]
+        },
+        {
+          "line": 341,
+          "text": "public import Mathlib.Tactic.SimpIntro",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SimpIntro"
+          ]
+        },
+        {
+          "line": 342,
+          "text": "public import Mathlib.Tactic.SimpLibraryNote",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SimpLibraryNote"
+          ]
+        },
+        {
+          "line": 343,
+          "text": "public import Mathlib.Tactic.SimpRw",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SimpRw"
+          ]
+        },
+        {
+          "line": 344,
+          "text": "public import Mathlib.Tactic.Simproc.Divisors",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simproc.Divisors"
+          ]
+        },
+        {
+          "line": 345,
+          "text": "public import Mathlib.Tactic.Simproc.ExistsAndEq",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simproc.ExistsAndEq"
+          ]
+        },
+        {
+          "line": 346,
+          "text": "public import Mathlib.Tactic.Simproc.Factors",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simproc.Factors"
+          ]
+        },
+        {
+          "line": 347,
+          "text": "public import Mathlib.Tactic.Simproc.FinsetInterval",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simproc.FinsetInterval"
+          ]
+        },
+        {
+          "line": 348,
+          "text": "public import Mathlib.Tactic.Simproc.VecPerm",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simproc.VecPerm"
+          ]
+        },
+        {
+          "line": 349,
+          "text": "public import Mathlib.Tactic.Simps",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simps"
+          ]
+        },
+        {
+          "line": 350,
+          "text": "public import Mathlib.Tactic.Simps.Basic",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simps.Basic"
+          ]
+        },
+        {
+          "line": 351,
+          "text": "public import Mathlib.Tactic.Simps.NotationClass",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Simps.NotationClass"
+          ]
+        },
+        {
+          "line": 352,
+          "text": "public import Mathlib.Tactic.SplitIfs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SplitIfs"
+          ]
+        },
+        {
+          "line": 353,
+          "text": "public import Mathlib.Tactic.Spread",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Spread"
+          ]
+        },
+        {
+          "line": 354,
+          "text": "public import Mathlib.Tactic.StacksAttribute",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.StacksAttribute"
+          ]
+        },
+        {
+          "line": 355,
+          "text": "public import Mathlib.Tactic.Subsingleton",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Subsingleton"
+          ]
+        },
+        {
+          "line": 356,
+          "text": "public import Mathlib.Tactic.Substs",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Substs"
+          ]
+        },
+        {
+          "line": 357,
+          "text": "public import Mathlib.Tactic.SuccessIfFailWithMsg",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SuccessIfFailWithMsg"
+          ]
+        },
+        {
+          "line": 358,
+          "text": "public import Mathlib.Tactic.SudoSetOption",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SudoSetOption"
+          ]
+        },
+        {
+          "line": 359,
+          "text": "public import Mathlib.Tactic.SuppressCompilation",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SuppressCompilation"
+          ]
+        },
+        {
+          "line": 360,
+          "text": "public import Mathlib.Tactic.SwapVar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.SwapVar"
+          ]
+        },
+        {
+          "line": 361,
+          "text": "public import Mathlib.Tactic.TFAE",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TFAE"
+          ]
+        },
+        {
+          "line": 362,
+          "text": "public import Mathlib.Tactic.TacticAnalysis",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TacticAnalysis"
+          ]
+        },
+        {
+          "line": 363,
+          "text": "public import Mathlib.Tactic.TacticAnalysis.Declarations",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TacticAnalysis.Declarations"
+          ]
+        },
+        {
+          "line": 364,
+          "text": "public import Mathlib.Tactic.Tauto",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Tauto"
+          ]
+        },
+        {
+          "line": 365,
+          "text": "public import Mathlib.Tactic.TautoSet",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TautoSet"
+          ]
+        },
+        {
+          "line": 366,
+          "text": "public import Mathlib.Tactic.TermCongr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TermCongr"
+          ]
+        },
+        {
+          "line": 367,
+          "text": "public import Mathlib.Tactic.ToAdditive",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ToAdditive"
+          ]
+        },
+        {
+          "line": 368,
+          "text": "public import Mathlib.Tactic.ToDual",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ToDual"
+          ]
+        },
+        {
+          "line": 369,
+          "text": "public import Mathlib.Tactic.ToExpr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ToExpr"
+          ]
+        },
+        {
+          "line": 370,
+          "text": "public import Mathlib.Tactic.ToFun",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ToFun"
+          ]
+        },
+        {
+          "line": 371,
+          "text": "public import Mathlib.Tactic.ToLevel",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.ToLevel"
+          ]
+        },
+        {
+          "line": 372,
+          "text": "public import Mathlib.Tactic.Trace",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Trace"
+          ]
+        },
+        {
+          "line": 373,
+          "text": "public import Mathlib.Tactic.Translate.Attributes",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.Attributes"
+          ]
+        },
+        {
+          "line": 374,
+          "text": "public import Mathlib.Tactic.Translate.Core",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.Core"
+          ]
+        },
+        {
+          "line": 375,
+          "text": "public import Mathlib.Tactic.Translate.Expr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.Expr"
+          ]
+        },
+        {
+          "line": 376,
+          "text": "public import Mathlib.Tactic.Translate.GuessName",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.GuessName"
+          ]
+        },
+        {
+          "line": 377,
+          "text": "public import Mathlib.Tactic.Translate.Reorder",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.Reorder"
+          ]
+        },
+        {
+          "line": 378,
+          "text": "public import Mathlib.Tactic.Translate.TagUnfoldBoundary",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+          ]
+        },
+        {
+          "line": 379,
+          "text": "public import Mathlib.Tactic.Translate.ToAdditive",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.ToAdditive"
+          ]
+        },
+        {
+          "line": 380,
+          "text": "public import Mathlib.Tactic.Translate.ToDual",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.ToDual"
+          ]
+        },
+        {
+          "line": 381,
+          "text": "public import Mathlib.Tactic.Translate.UnfoldBoundary",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Translate.UnfoldBoundary"
+          ]
+        },
+        {
+          "line": 382,
+          "text": "public import Mathlib.Tactic.TryThis",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TryThis"
+          ]
+        },
+        {
+          "line": 383,
+          "text": "public import Mathlib.Tactic.TypeCheck",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TypeCheck"
+          ]
+        },
+        {
+          "line": 384,
+          "text": "public import Mathlib.Tactic.TypeStar",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.TypeStar"
+          ]
+        },
+        {
+          "line": 385,
+          "text": "public import Mathlib.Tactic.UnsetOption",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.UnsetOption"
+          ]
+        },
+        {
+          "line": 386,
+          "text": "public import Mathlib.Tactic.Use",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Use"
+          ]
+        },
+        {
+          "line": 387,
+          "text": "public import Mathlib.Tactic.Variable",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Variable"
+          ]
+        },
+        {
+          "line": 388,
+          "text": "public import Mathlib.Tactic.WLOG",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.WLOG"
+          ]
+        },
+        {
+          "line": 389,
+          "text": "public import Mathlib.Tactic.Widget.Calc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.Calc"
+          ]
+        },
+        {
+          "line": 390,
+          "text": "public import Mathlib.Tactic.Widget.CommDiag",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.CommDiag"
+          ]
+        },
+        {
+          "line": 391,
+          "text": "public import Mathlib.Tactic.Widget.CongrM",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.CongrM"
+          ]
+        },
+        {
+          "line": 392,
+          "text": "public import Mathlib.Tactic.Widget.Conv",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.Conv"
+          ]
+        },
+        {
+          "line": 393,
+          "text": "public import Mathlib.Tactic.Widget.GCongr",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.GCongr"
+          ]
+        },
+        {
+          "line": 394,
+          "text": "public import Mathlib.Tactic.Widget.LibraryRewrite",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.LibraryRewrite"
+          ]
+        },
+        {
+          "line": 395,
+          "text": "public import Mathlib.Tactic.Widget.SelectInsertParamsClass",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.SelectInsertParamsClass"
+          ]
+        },
+        {
+          "line": 396,
+          "text": "public import Mathlib.Tactic.Widget.SelectPanelUtils",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.SelectPanelUtils"
+          ]
+        },
+        {
+          "line": 397,
+          "text": "public import Mathlib.Tactic.Widget.StringDiagram",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Widget.StringDiagram"
+          ]
+        },
+        {
+          "line": 398,
+          "text": "public import Mathlib.Tactic.WithoutCDot",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.WithoutCDot"
+          ]
+        },
+        {
+          "line": 399,
+          "text": "public import Mathlib.Tactic.Zify",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Tactic.Zify"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.AddGroup",
+        "Mathlib.Tactic.Algebra.AlgebraNF",
+        "Mathlib.Tactic.Algebra.Basic",
+        "Mathlib.Tactic.Algebra.Lemmas",
+        "Mathlib.Tactic.Algebraize",
+        "Mathlib.Tactic.ApplyAt",
+        "Mathlib.Tactic.ApplyCongr",
+        "Mathlib.Tactic.ApplyFun",
+        "Mathlib.Tactic.ApplyWith",
+        "Mathlib.Tactic.ArithMult",
+        "Mathlib.Tactic.ArithMult.Init",
+        "Mathlib.Tactic.Assume",
+        "Mathlib.Tactic.Attr.Core",
+        "Mathlib.Tactic.Attr.Register",
+        "Mathlib.Tactic.BDSimp",
+        "Mathlib.Tactic.Basic",
+        "Mathlib.Tactic.Basify",
+        "Mathlib.Tactic.Basify.Attr",
+        "Mathlib.Tactic.Bound",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Tactic.Bound.Init",
+        "Mathlib.Tactic.ByCases",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.CancelDenoms",
+        "Mathlib.Tactic.CancelDenoms.Core",
+        "Mathlib.Tactic.Cases",
+        "Mathlib.Tactic.CasesM",
+        "Mathlib.Tactic.CategoryTheory.BicategoricalComp",
+        "Mathlib.Tactic.CategoryTheory.Bicategory.Basic",
+        "Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes",
+        "Mathlib.Tactic.CategoryTheory.Bicategory.Normalize",
+        "Mathlib.Tactic.CategoryTheory.Bicategory.PureCoherence",
+        "Mathlib.Tactic.CategoryTheory.BicategoryCoherence",
+        "Mathlib.Tactic.CategoryTheory.CancelIso",
+        "Mathlib.Tactic.CategoryTheory.CategoryStar",
+        "Mathlib.Tactic.CategoryTheory.CheckCompositions",
+        "Mathlib.Tactic.CategoryTheory.Coherence",
+        "Mathlib.Tactic.CategoryTheory.Coherence.Basic",
+        "Mathlib.Tactic.CategoryTheory.Coherence.Datatypes",
+        "Mathlib.Tactic.CategoryTheory.Coherence.Normalize",
+        "Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence",
+        "Mathlib.Tactic.CategoryTheory.Elementwise",
+        "Mathlib.Tactic.CategoryTheory.IsoReassoc",
+        "Mathlib.Tactic.CategoryTheory.Map",
+        "Mathlib.Tactic.CategoryTheory.Monoidal.Basic",
+        "Mathlib.Tactic.CategoryTheory.Monoidal.Datatypes",
+        "Mathlib.Tactic.CategoryTheory.Monoidal.Normalize",
+        "Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence",
+        "Mathlib.Tactic.CategoryTheory.MonoidalComp",
+        "Mathlib.Tactic.CategoryTheory.Reassoc",
+        "Mathlib.Tactic.CategoryTheory.Slice",
+        "Mathlib.Tactic.CategoryTheory.ToApp",
+        "Mathlib.Tactic.Change",
+        "Mathlib.Tactic.Check",
+        "Mathlib.Tactic.Choose",
+        "Mathlib.Tactic.Clean",
+        "Mathlib.Tactic.ClearExcept",
+        "Mathlib.Tactic.ClearExclamation",
+        "Mathlib.Tactic.Clear_",
+        "Mathlib.Tactic.ClickSuggestions",
+        "Mathlib.Tactic.ClickSuggestions.Apply",
+        "Mathlib.Tactic.ClickSuggestions.ApplyAt",
+        "Mathlib.Tactic.ClickSuggestions.FindPremises",
+        "Mathlib.Tactic.ClickSuggestions.GRewrite",
+        "Mathlib.Tactic.ClickSuggestions.Rewrite",
+        "Mathlib.Tactic.ClickSuggestions.SectionState",
+        "Mathlib.Tactic.ClickSuggestions.TryPremises",
+        "Mathlib.Tactic.ClickSuggestions.Unfold",
+        "Mathlib.Tactic.ClickSuggestions.Util",
+        "Mathlib.Tactic.Coe",
+        "Mathlib.Tactic.Common",
+        "Mathlib.Tactic.ComputeAsymptotics.Lemmas",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basic",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Corecursion",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Defs",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Majorized",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Basic",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Monomial.Predicates",
+        "Mathlib.Tactic.ComputeAsymptotics.Multiseries.Trimming",
+        "Mathlib.Tactic.ComputeDegree",
+        "Mathlib.Tactic.CongrExclamation",
+        "Mathlib.Tactic.CongrM",
+        "Mathlib.Tactic.Constructor",
+        "Mathlib.Tactic.Continuity",
+        "Mathlib.Tactic.Continuity.Init",
+        "Mathlib.Tactic.ContinuousFunctionalCalculus",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Conv",
+        "Mathlib.Tactic.Convert",
+        "Mathlib.Tactic.Core",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.DSimpPercent",
+        "Mathlib.Tactic.DeclarationNames",
+        "Mathlib.Tactic.DefEqAbuse",
+        "Mathlib.Tactic.DefEqTransformations",
+        "Mathlib.Tactic.DepRewrite",
+        "Mathlib.Tactic.DeprecateTo",
+        "Mathlib.Tactic.DeriveCountable",
+        "Mathlib.Tactic.DeriveEncodable",
+        "Mathlib.Tactic.DeriveFintype",
+        "Mathlib.Tactic.DeriveTraversable",
+        "Mathlib.Tactic.Determinant.Bird.Cert",
+        "Mathlib.Tactic.Determinant.Bird.Meta",
+        "Mathlib.Tactic.DuplicateDecls",
+        "Mathlib.Tactic.ENatToNat",
+        "Mathlib.Tactic.Echelon.Bareiss",
+        "Mathlib.Tactic.Echelon.Cert",
+        "Mathlib.Tactic.Echelon.Core",
+        "Mathlib.Tactic.Echelon.Rat",
+        "Mathlib.Tactic.Echelon.Reflection",
+        "Mathlib.Tactic.Echelon.Zsqrtd",
+        "Mathlib.Tactic.Eqns",
+        "Mathlib.Tactic.ErwQuestion",
+        "Mathlib.Tactic.Eval",
+        "Mathlib.Tactic.ExistsI",
+        "Mathlib.Tactic.Explode",
+        "Mathlib.Tactic.Explode.Datatypes",
+        "Mathlib.Tactic.Explode.Pretty",
+        "Mathlib.Tactic.Ext",
+        "Mathlib.Tactic.ExtendDoc",
+        "Mathlib.Tactic.ExtractGoal",
+        "Mathlib.Tactic.FBinop",
+        "Mathlib.Tactic.FailIfNoProgress",
+        "Mathlib.Tactic.FastInstance",
+        "Mathlib.Tactic.Field",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FieldSimp.Attr",
+        "Mathlib.Tactic.FieldSimp.Discharger",
+        "Mathlib.Tactic.FieldSimp.Lemmas",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Find",
+        "Mathlib.Tactic.FindSyntax",
+        "Mathlib.Tactic.Finiteness",
+        "Mathlib.Tactic.Finiteness.Attr",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.FunProp.Attr",
+        "Mathlib.Tactic.FunProp.Core",
+        "Mathlib.Tactic.FunProp.Decl",
+        "Mathlib.Tactic.FunProp.Elab",
+        "Mathlib.Tactic.FunProp.FunctionData",
+        "Mathlib.Tactic.FunProp.Mor",
+        "Mathlib.Tactic.FunProp.Theorems",
+        "Mathlib.Tactic.FunProp.ToBatteries",
+        "Mathlib.Tactic.FunProp.Types",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.GCongr.Core",
+        "Mathlib.Tactic.GCongr.CoreAttrs",
+        "Mathlib.Tactic.GCongr.ForwardAttr",
+        "Mathlib.Tactic.GRewrite",
+        "Mathlib.Tactic.GRewrite.Core",
+        "Mathlib.Tactic.GRewrite.Elab",
+        "Mathlib.Tactic.Generalize",
+        "Mathlib.Tactic.GrindAttrs",
+        "Mathlib.Tactic.Group",
+        "Mathlib.Tactic.GuardGoalNums",
+        "Mathlib.Tactic.GuardHypNums",
+        "Mathlib.Tactic.Have",
+        "Mathlib.Tactic.HaveI",
+        "Mathlib.Tactic.HigherOrder",
+        "Mathlib.Tactic.Hint",
+        "Mathlib.Tactic.ITauto",
+        "Mathlib.Tactic.Inclusion.Core.Core",
+        "Mathlib.Tactic.Inclusion.Core.DiscrTreeExt",
+        "Mathlib.Tactic.Inclusion.Core.Elab",
+        "Mathlib.Tactic.Inclusion.Core.Expr",
+        "Mathlib.Tactic.Inclusion.Core.Extensions",
+        "Mathlib.Tactic.Inclusion.Core.Inclusion",
+        "Mathlib.Tactic.Inclusion.Core.ToSet",
+        "Mathlib.Tactic.Inclusion.Core.Types",
+        "Mathlib.Tactic.Inclusion.Extension.Core.Core",
+        "Mathlib.Tactic.Inclusion.Extension.Core.Init",
+        "Mathlib.Tactic.Inclusion.Extension.Interval",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.BinarySplit",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Init",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational",
+        "Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic",
+        "Mathlib.Tactic.Inclusion.ExtensionAPI.Attr",
+        "Mathlib.Tactic.Inclusion.ExtensionAPI.Basic",
+        "Mathlib.Tactic.InferParam",
+        "Mathlib.Tactic.Inhabit",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Tactic.IrreducibleDef",
+        "Mathlib.Tactic.Lemma",
+        "Mathlib.Tactic.Lift",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Linarith.Datatypes",
+        "Mathlib.Tactic.Linarith.Frontend",
+        "Mathlib.Tactic.Linarith.Lemmas",
+        "Mathlib.Tactic.Linarith.NNRealPreprocessor",
+        "Mathlib.Tactic.Linarith.Oracle.FourierMotzkin",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Datatypes",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.PositiveVector",
+        "Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm",
+        "Mathlib.Tactic.Linarith.Parsing",
+        "Mathlib.Tactic.Linarith.Preprocessing",
+        "Mathlib.Tactic.Linarith.Verification",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.LinearCombination.Lemmas",
+        "Mathlib.Tactic.Linter",
+        "Mathlib.Tactic.Linter.AuxLemma",
+        "Mathlib.Tactic.Linter.CommandRanges",
+        "Mathlib.Tactic.Linter.DeclType",
+        "Mathlib.Tactic.Linter.DeprecatedModule",
+        "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+        "Mathlib.Tactic.Linter.DirectoryDependency",
+        "Mathlib.Tactic.Linter.DocPrime",
+        "Mathlib.Tactic.Linter.DocString",
+        "Mathlib.Tactic.Linter.EmptyLine",
+        "Mathlib.Tactic.Linter.FindDeprecations",
+        "Mathlib.Tactic.Linter.FlexibleLinter",
+        "Mathlib.Tactic.Linter.GlobalAttributeIn",
+        "Mathlib.Tactic.Linter.HashCommandLinter",
+        "Mathlib.Tactic.Linter.HaveILetI",
+        "Mathlib.Tactic.Linter.HaveLetLinter",
+        "Mathlib.Tactic.Linter.Header",
+        "Mathlib.Tactic.Linter.InternalConstructor",
+        "Mathlib.Tactic.Linter.Lint",
+        "Mathlib.Tactic.Linter.MinImports",
+        "Mathlib.Tactic.Linter.Multigoal",
+        "Mathlib.Tactic.Linter.OldObtain",
+        "Mathlib.Tactic.Linter.OverlappingInstances",
+        "Mathlib.Tactic.Linter.PPRoundtrip",
+        "Mathlib.Tactic.Linter.PrivateModule",
+        "Mathlib.Tactic.Linter.Style",
+        "Mathlib.Tactic.Linter.TacticDocumentation",
+        "Mathlib.Tactic.Linter.TextBased",
+        "Mathlib.Tactic.Linter.TextBased.UnicodeLinter",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType",
+        "Mathlib.Tactic.Linter.UnusedTactic",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension",
+        "Mathlib.Tactic.Linter.UpstreamableDecl",
+        "Mathlib.Tactic.Linter.ValidatePRTitle",
+        "Mathlib.Tactic.Linter.Whitespace",
+        "Mathlib.Tactic.Matrix.ListMatrix",
+        "Mathlib.Tactic.Matrix.MulExpand",
+        "Mathlib.Tactic.Matrix.OfLists",
+        "Mathlib.Tactic.Matrix.Parsing",
+        "Mathlib.Tactic.Measurability",
+        "Mathlib.Tactic.Measurability.Init",
+        "Mathlib.Tactic.MinImports",
+        "Mathlib.Tactic.MkIffOfInductiveProp",
+        "Mathlib.Tactic.ModCases",
+        "Mathlib.Tactic.Module",
+        "Mathlib.Tactic.ModuleNF",
+        "Mathlib.Tactic.Monotonicity",
+        "Mathlib.Tactic.Monotonicity.Attr",
+        "Mathlib.Tactic.Monotonicity.Basic",
+        "Mathlib.Tactic.Monotonicity.Lemmas",
+        "Mathlib.Tactic.MoveAdd",
+        "Mathlib.Tactic.NoncommRing",
+        "Mathlib.Tactic.Nontriviality",
+        "Mathlib.Tactic.Nontriviality.Core",
+        "Mathlib.Tactic.NormDet",
+        "Mathlib.Tactic.NormMatMul",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.NormNum.Abs",
+        "Mathlib.Tactic.NormNum.Basic",
+        "Mathlib.Tactic.NormNum.BigOperators",
+        "Mathlib.Tactic.NormNum.Core",
+        "Mathlib.Tactic.NormNum.DivMod",
+        "Mathlib.Tactic.NormNum.Eq",
+        "Mathlib.Tactic.NormNum.GCD",
+        "Mathlib.Tactic.NormNum.Ineq",
+        "Mathlib.Tactic.NormNum.Inv",
+        "Mathlib.Tactic.NormNum.Irrational",
+        "Mathlib.Tactic.NormNum.IsCoprime",
+        "Mathlib.Tactic.NormNum.IsSquare",
+        "Mathlib.Tactic.NormNum.LegendreSymbol",
+        "Mathlib.Tactic.NormNum.ModEq",
+        "Mathlib.Tactic.NormNum.NatFactorial",
+        "Mathlib.Tactic.NormNum.NatFib",
+        "Mathlib.Tactic.NormNum.NatLog",
+        "Mathlib.Tactic.NormNum.NatSqrt",
+        "Mathlib.Tactic.NormNum.OfScientific",
+        "Mathlib.Tactic.NormNum.Ordinal",
+        "Mathlib.Tactic.NormNum.Parity",
+        "Mathlib.Tactic.NormNum.Pow",
+        "Mathlib.Tactic.NormNum.PowMod",
+        "Mathlib.Tactic.NormNum.Prime",
+        "Mathlib.Tactic.NormNum.RealSqrt",
+        "Mathlib.Tactic.NormNum.Result",
+        "Mathlib.Tactic.NormRank",
+        "Mathlib.Tactic.NthRewrite",
+        "Mathlib.Tactic.Observe",
+        "Mathlib.Tactic.OfNat",
+        "Mathlib.Tactic.Order",
+        "Mathlib.Tactic.Order.CollectFacts",
+        "Mathlib.Tactic.Order.Graph.Basic",
+        "Mathlib.Tactic.Order.Graph.Tarjan",
+        "Mathlib.Tactic.Order.Preprocessing",
+        "Mathlib.Tactic.Order.ToInt",
+        "Mathlib.Tactic.PNatToNat",
+        "Mathlib.Tactic.PPWithUniv",
+        "Mathlib.Tactic.Peel",
+        "Mathlib.Tactic.Polynomial.Basic",
+        "Mathlib.Tactic.Polynomial.Core",
+        "Mathlib.Tactic.Polyrith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Positivity.Basic",
+        "Mathlib.Tactic.Positivity.Core",
+        "Mathlib.Tactic.Positivity.Finset",
+        "Mathlib.Tactic.ProdAssoc",
+        "Mathlib.Tactic.ProxyType",
+        "Mathlib.Tactic.Push",
+        "Mathlib.Tactic.Push.Attr",
+        "Mathlib.Tactic.Qify",
+        "Mathlib.Tactic.RSuffices",
+        "Mathlib.Tactic.Recover",
+        "Mathlib.Tactic.ReduceModChar",
+        "Mathlib.Tactic.ReduceModChar.Ext",
+        "Mathlib.Tactic.Relation.Rfl",
+        "Mathlib.Tactic.Relation.Symm",
+        "Mathlib.Tactic.Rename",
+        "Mathlib.Tactic.RenameBVar",
+        "Mathlib.Tactic.Replace",
+        "Mathlib.Tactic.Rify",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Ring.Basic",
+        "Mathlib.Tactic.Ring.Common",
+        "Mathlib.Tactic.Ring.Compare",
+        "Mathlib.Tactic.Ring.NamePolyVars",
+        "Mathlib.Tactic.Ring.NamePowerVars",
+        "Mathlib.Tactic.Ring.PNat",
+        "Mathlib.Tactic.Ring.RingNF",
+        "Mathlib.Tactic.Sat.FromLRAT",
+        "Mathlib.Tactic.Says",
+        "Mathlib.Tactic.ScopedNS",
+        "Mathlib.Tactic.Set",
+        "Mathlib.Tactic.SetLike",
+        "Mathlib.Tactic.SetNotationForOrder",
+        "Mathlib.Tactic.Setm",
+        "Mathlib.Tactic.SimpIntro",
+        "Mathlib.Tactic.SimpLibraryNote",
+        "Mathlib.Tactic.SimpRw",
+        "Mathlib.Tactic.Simproc.Divisors",
+        "Mathlib.Tactic.Simproc.ExistsAndEq",
+        "Mathlib.Tactic.Simproc.Factors",
+        "Mathlib.Tactic.Simproc.FinsetInterval",
+        "Mathlib.Tactic.Simproc.VecPerm",
+        "Mathlib.Tactic.Simps",
+        "Mathlib.Tactic.Simps.Basic",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.SplitIfs",
+        "Mathlib.Tactic.Spread",
+        "Mathlib.Tactic.StacksAttribute",
+        "Mathlib.Tactic.Subsingleton",
+        "Mathlib.Tactic.Substs",
+        "Mathlib.Tactic.SuccessIfFailWithMsg",
+        "Mathlib.Tactic.SudoSetOption",
+        "Mathlib.Tactic.SuppressCompilation",
+        "Mathlib.Tactic.SwapVar",
+        "Mathlib.Tactic.TFAE",
+        "Mathlib.Tactic.TacticAnalysis",
+        "Mathlib.Tactic.TacticAnalysis.Declarations",
+        "Mathlib.Tactic.Tauto",
+        "Mathlib.Tactic.TautoSet",
+        "Mathlib.Tactic.TermCongr",
+        "Mathlib.Tactic.ToAdditive",
+        "Mathlib.Tactic.ToDual",
+        "Mathlib.Tactic.ToExpr",
+        "Mathlib.Tactic.ToFun",
+        "Mathlib.Tactic.ToLevel",
+        "Mathlib.Tactic.Trace",
+        "Mathlib.Tactic.Translate.Attributes",
+        "Mathlib.Tactic.Translate.Core",
+        "Mathlib.Tactic.Translate.Expr",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Tactic.Translate.Reorder",
+        "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+        "Mathlib.Tactic.Translate.ToAdditive",
+        "Mathlib.Tactic.Translate.ToDual",
+        "Mathlib.Tactic.Translate.UnfoldBoundary",
+        "Mathlib.Tactic.TryThis",
+        "Mathlib.Tactic.TypeCheck",
+        "Mathlib.Tactic.TypeStar",
+        "Mathlib.Tactic.UnsetOption",
+        "Mathlib.Tactic.Use",
+        "Mathlib.Tactic.Variable",
+        "Mathlib.Tactic.WLOG",
+        "Mathlib.Tactic.Widget.Calc",
+        "Mathlib.Tactic.Widget.CommDiag",
+        "Mathlib.Tactic.Widget.CongrM",
+        "Mathlib.Tactic.Widget.Conv",
+        "Mathlib.Tactic.Widget.GCongr",
+        "Mathlib.Tactic.Widget.LibraryRewrite",
+        "Mathlib.Tactic.Widget.SelectInsertParamsClass",
+        "Mathlib.Tactic.Widget.SelectPanelUtils",
+        "Mathlib.Tactic.Widget.StringDiagram",
+        "Mathlib.Tactic.WithoutCDot",
+        "Mathlib.Tactic.Zify"
+      ],
+      "first_body": null
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Ordered",
+      "package": "mathlib",
+      "path": "Mathlib/Topology/ContinuousMap/Ordered.lean",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 3317,
+      "sha256": "8cfab16d36d594e8a5c9132aede07dabeedaacc11b587be697ab5b473e11b41c",
+      "git_blob": "7163ac4989d8ca28558e653600bc6f5ed2395142",
+      "all_three_source_identities_matched": true,
+      "module_directive": true,
+      "prelude": false,
+      "implicit_init_added": false,
+      "import_declarations": [
+        {
+          "line": 8,
+          "text": "public import Mathlib.Topology.Order.Lattice",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Topology.Order.Lattice"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "public import Mathlib.Topology.Order.ProjIcc",
+          "modifiers": [
+            "public"
+          ],
+          "modules": [
+            "Mathlib.Topology.Order.ProjIcc"
+          ]
+        }
+      ],
+      "ordered_explicit_imports": [
+        "Mathlib.Topology.Order.Lattice",
+        "Mathlib.Topology.Order.ProjIcc"
+      ],
+      "first_body": {
+        "line": 16,
+        "text": "@[expose] public section"
+      }
+    }
+  ],
+  "source_count": 20,
+  "total_source_bytes": 398666,
+  "native": 0,
+  "original_3758_compressed_bytes_recovered": false,
+  "scope": "Only these 20 actual full sources; lexical comment removal and explicit header declarations are preserved. This is not the original parser implementation or its transcript."
+}

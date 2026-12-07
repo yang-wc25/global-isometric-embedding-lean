@@ -1,0 +1,22 @@
+{
+  "status": "ROOT_INDEPENDENT_GE72_AND_PROJECT31_INCOMING_CERTIFICATE_CHECK",
+  "nodes": 103,
+  "root": "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks",
+  "nonroot_edges": 102,
+  "GE_reached": 72,
+  "provider_counts": {
+    "C": 45,
+    "N": 28,
+    "F": 29
+  },
+  "max_path_length": 17,
+  "uses_TB01_or_TB10_edges": false,
+  "source_inputs": [
+    "original project_modules.imports",
+    "original 110 direct_imports",
+    "exact transmitted 33 actual GE import records"
+  ],
+  "zero_missing_edges": true,
+  "no_cycles": true,
+  "native": 0
+}

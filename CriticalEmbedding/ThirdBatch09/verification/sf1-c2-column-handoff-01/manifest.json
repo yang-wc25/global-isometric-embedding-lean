@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "SOURCE_IDENTITY_RECOVERY_AND_SOURCE_REVIEW_ONLY",
+  "owned_scope": "CriticalEmbedding/ThirdBatch09/verification/sf1-c2-column-handoff-01/",
+  "files": [
+    {
+      "path": "actual-columns-handoff-v1.md",
+      "bytes": 4142,
+      "sha256": "3f95719199fbf5da719f066b01314b0b2248990e6e84b5480a12a29a51f55bf3",
+      "git_blob": "db54ba5ba019d7053b518186422bc4a3b5c6b441",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-columns-handoff-v2.md",
+      "bytes": 4147,
+      "sha256": "617847fb5a39b137d81bf25250d2bb48f44ddc135dba354b1d2b4ea5c450b92c",
+      "git_blob": "6a62f49f0be0c0fa737d19fc44f74cd23023fac6",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-columns-independent-review.md",
+      "bytes": 959,
+      "sha256": "daac42bc53ea6bf147e19540a5d53bcddeaa5ef1e5542a3686abef9ffaff6f17",
+      "git_blob": "e408c64eaf4956e60f7ff53bb85f5f739d6d4727",
+      "mode": "100644"
+    },
+    {
+      "path": "c2-old-column-regularity-full-binders.md",
+      "bytes": 3370,
+      "sha256": "f079b2f5952c89ce3b0955b3a9adf2a25412944b635ebaa57c3a0b1ab0d7c077",
+      "git_blob": "2a2e8d8d82b16e9925be377e7c5140a037e821b9",
+      "mode": "100644"
+    },
+    {
+      "path": "c2-old-column-regularity-initial.md",
+      "bytes": 2899,
+      "sha256": "0b82ee9a7c44be88029b79e2410df9b5a2fea8303956dffc96b8599507b32c99",
+      "git_blob": "1674c0686a93a1ad2e52aad2d56123671042bde1",
+      "mode": "100644"
+    },
+    {
+      "path": "handoff-wording-change.json",
+      "bytes": 524,
+      "sha256": "f585116062651488dfd0dec1eee67ac082d00a5ca1f89a0e7ca342fa186ec115",
+      "git_blob": "7cd239d16a64e46a4d901403cb1f97d72fef01bd",
+      "mode": "100644"
+    },
+    {
+      "path": "primary-source-identities.json",
+      "bytes": 4742,
+      "sha256": "0bf90ee317bd3b596aaa4778934e7860160056153817d8c6bb531df32a17d243",
+      "git_blob": "6e25aff2b33e2089c3b30205469befbd925f8cf1",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1863,
+      "sha256": "cb25bdee7246f879c72225fd151bb4681fe6cbec37d66226218ca9633b1fcb7d",
+      "git_blob": "5e94c766e6a9331e9841700d6072558a2afe3fe0",
+      "mode": "100644"
+    },
+    {
+      "path": "root-mathematical-review.md",
+      "bytes": 3313,
+      "sha256": "70f39955144669f13610f76f63f4c55f9a1c878f23e4b39f96e7e9fe35c46263",
+      "git_blob": "be00c1b9c272d4da26309d96d19863de89eee113",
+      "mode": "100644"
+    },
+    {
+      "path": "root-original41-intersection-review.json",
+      "bytes": 4610,
+      "sha256": "c8ca472320641bb3c0e53ee81b5b763a4cc316861e4ebc697da31f254df52de1",
+      "git_blob": "6ab7091e18a6ca6be696032825f13e0485e878f8",
+      "mode": "100644"
+    },
+    {
+      "path": "sf1-c2-intersection-evidence-scope.md",
+      "bytes": 1320,
+      "sha256": "3af2e3d6ced4335aefbcc4da00cba0722403d4dd348677c6a5c1bf2733fc86c5",
+      "git_blob": "8009fa0042b477b973aa9ebae4b79ea2bef5fab9",
+      "mode": "100644"
+    },
+    {
+      "path": "sf1-c2-original-41-intersection.json",
+      "bytes": 1287,
+      "sha256": "81b849c27e843234ae3d4353a09d34c4e6d9f0e105b6135df719f7412cf11f52",
+      "git_blob": "8c142bf72a590bd39f0f47933c971085a14b79c3",
+      "mode": "100644"
+    }
+  ],
+  "nonself_files": 12,
+  "nonself_bytes": 33176,
+  "new_claims": 0,
+  "new_canonical_Lean": 0,
+  "new_native_runs": 0,
+  "original_theorem_status": "OPEN",
+  "original_runtime_state": "LAST_KNOWN_OFFLINE",
+  "selected_runtime_modified": false
+}
