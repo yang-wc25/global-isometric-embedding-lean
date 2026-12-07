@@ -1,0 +1,109 @@
+$ lake build CriticalEmbedding.NewBatch10.ScalarCriticalEndpointDiagnostic
+[exit=1 duration=9.23s]
+⚠ [1767/1776] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2817/2818] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2834/2834] Building CriticalEmbedding.NewBatch10.ScalarCriticalEndpointDiagnostic (6.1s)
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.MeasureTheory.Function.Jacobian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Order.Disjointed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.setup.json --json
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:60:27: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:63:19: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:88:36: failed to synthesize instance of type class
+  Inter (Type u_1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:89:30: failed to synthesize instance of type class
+  Inter (Type u_1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:145:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:146:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:148:40: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+warning: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:181:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:243:4: Type mismatch: After simplification, term
+  hc
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin 1 → ℝ) Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Fin 1 → ℝ)
+    Pi.normedAddCommGroup.toAddCommGroup Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (f ∘ fun z => g (b z)) 0 t
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin 1 → ℝ) Pi.addCommGroup
+    (Pi.Function.module (Fin 1) ℝ ℝ) Pi.topologicalSpace (Fin 1 → ℝ) Pi.addCommGroup (Pi.Function.module (Fin 1) ℝ ℝ)
+    Pi.topologicalSpace q 0 t
+info: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:311:0: @plane_scalar_nonflat_critical_image : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E],
+  Module.finrank ℝ E = 2 →
+    ∀ (s : Set E) (f : E → Fin 1 → ℝ),
+      (∀ (x : E), s x → ContDiffAt ℝ 2 f x) →
+        (∀ (x : E), s x → fderiv ℝ f x = 0) → (∀ (x : E), s x → iteratedFDeriv ℝ 2 f x ≠ 0) → volume (f '' s) = 0
+info: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:312:0: '_private.CriticalEmbedding.NewBatch10.ScalarCriticalEndpointDiagnostic.0.CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:345:0: @plane_scalar_critical_endpoint : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E],
+  Module.finrank ℝ E = 2 →
+    ∀ {s : Set E} {f : E → Fin 1 → ℝ},
+      (∀ (x : E), s x → ContDiffAt ℝ 2 f x) → (∀ (x : E), s x → fderiv ℝ f x = 0) → volume (f '' s) = 0
+info: CriticalEmbedding/NewBatch10/ScalarCriticalEndpointDiagnostic.lean:346:0: '_private.CriticalEmbedding.NewBatch10.ScalarCriticalEndpointDiagnostic.0.ScalarEndpointSourceReview.plane_scalar_critical_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch10.ScalarCriticalEndpointDiagnostic
+error: build failed
