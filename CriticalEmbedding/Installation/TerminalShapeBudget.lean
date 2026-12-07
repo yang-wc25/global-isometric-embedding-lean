@@ -380,7 +380,7 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
       funext z
       dsimp only [shapeModePosition,a₀,pt,E₀,F₀,T,u,k,χ,Function.comp_apply] <;> rfl
     change _ - shapeModeAcceleration p c s a y = _ - _
-    rw [pos,hb]
+    rw [pos,hb] <;> rfl
   have hsmall : JetBudget J nativeScale O S err ((1+abs (k⁻¹^2) * A)*t) := by
     refine JetBudget.le (show JetBudget J nativeScale O S err (abs (k⁻¹^2) * A*((s:ℝ)/r)) from
       ⟨hreg,source.2⟩) ?_
@@ -395,7 +395,7 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
       (E₀ ∘ pt) (F₀ ∘ pt) (k⁻¹^2)) O
     exact (contDiffOn_const.mul haO).smul ((hθ.cos.smul heO).add (hθ.sin.smul hpO))
 
-private theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → Xₘ → ℝ)
+theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → Xₘ → ℝ)
     (K Ω : Set Xₘ) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
     (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (M P R : ℝ) (hM : 0 ≤ M) (hP : 0 ≤ P) (hR : 0 ≤ R) :
     ∃ B > (0:ℝ), ∀ (p : MainPacket pReg pIdx pN pF pD) (pr : PacketPrices pIdx)
@@ -574,8 +574,14 @@ private theorem packetAcceleration_installed_apply (T : TerminalFourierData sReg
         rcases m with ⟨j,site,mode,b⟩
         dsimp only [InstalledPacket.packet] <;> rfl
       have cosSlot : (p.accel (.inr m) x).1 h = (if h = 0 then -g • U else 0) := by
-        by_cases z : h = 0 <;> simp only [p,InstalledPacket.packet,z,ite_true,ite_false,U,g]
-      have sinSlot : (p.accel (.inr m) x).2 h = 0 := rfl
+        change ((InstalledPacket.packet T data Q axis).accel (.inr m) x).1 h =
+          (if h = 0 then -(data.masterAmplitude * data.code m.1 m.2.2.1) • axis m.1 x else 0)
+        rcases m with ⟨j,site,mode,b⟩
+        dsimp only [InstalledPacket.packet] <;> rfl
+      have sinSlot : (p.accel (.inr m) x).2 h = 0 := by
+        change ((InstalledPacket.packet T data Q axis).accel (.inr m) x).2 h = 0
+        rcases m with ⟨j,site,mode,b⟩
+        dsimp only [InstalledPacket.packet] <;> rfl
       simp only [shapeModeAcceleration, ContinuousLinearMap.smulRight_apply]
       change fderiv ℝ (p.phase (.inr m)) x v • (fderiv ℝ (p.phase (.inr m)) x w •
         (p.mask (.inr m) x • primitiveCircle (physicalMode h * nativePhase (p.phase (.inr m)) c s y)
