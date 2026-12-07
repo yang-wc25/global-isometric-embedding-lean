@@ -566,4 +566,171 @@ theorem mixed_integer_carrier_coefficients_contDiffAt
   · exact hframe.clm_apply (hstrength.clm_apply (normal.contDiff.contDiffAt.comp x hpairR.snd))
   · exact hframe.clm_apply (hstrength.clm_apply (normal.contDiff.contDiffAt.comp x hpairI.snd))
 
+open Manifold
+
+/-- The same real and imaginary packet positions extend smoothly by zero from their
+invertibility guard when the forcing has compact support inside it. -/
+theorem mixed_integer_carrier_packet_contDiff_hasCompactSupport
+    {ι : Type*} {S : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {Ω K : Set (Eu n)} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    (F : Eu n → Eu p) (hF : ContDiffOn ℝ ∞ F Ω)
+    (himm : ∀ y ∈ Ω, Function.Injective (fderiv ℝ F y))
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w μ : ℝ)
+    (hφ : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
+    (hs : ∀ y ∈ Ω, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
+    (hzero : ∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame Ω) (hstrength : ContDiffOn ℝ ∞ strength Ω) :
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ y ∈ Ω, Function.Bijective (M y)) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    ContDiff ℝ ∞ ZR ∧ ContDiff ℝ ∞ ZI ∧
+      tsupport ZR ⊆ K ∧ tsupport ZI ⊆ K ∧
+      HasCompactSupport ZR ∧ HasCompactSupport ZI ∧
+      ∀ x ∈ Ω, ZR =ᶠ[𝓝 x] UR ∧ ZI =ᶠ[𝓝 x] UI := by
+  classical
+  intro a ξ M hM solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI
+  have hreal : UR = fun y => (a y).re • P y - (a y).im • Q y := by
+    funext y
+    ext i
+    change (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re =
+      (a y).re * P y i - (a y).im * Q y i
+    simp [Complex.mul_re, Complex.mul_im]
+  have himag : UI = fun y => (a y).re • Q y + (a y).im • P y := by
+    funext y
+    ext i
+    change (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im =
+      (a y).re * Q y i + (a y).im * P y i
+    simp [Complex.mul_re, Complex.mul_im]
+  let ψ := fun y : Eu n => ∑ l ∈ m.support, (m l : ℝ) * φ l y / wavelength l
+  have haexp : a = fun y => Complex.exp (Complex.I * (ψ y : ℂ)) :=
+    integer_carrier_product_eq_exp m φ wavelength
+  have hDf : ContMDiffOn 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n →L[ℝ] Eu p) ∞ (fderiv ℝ F) Ω := by
+    intro y hy
+    exact (((hF y hy).contDiffAt (hΩ.mem_nhds hy)).fderiv_right
+      (m := ∞) (by simp)).contMDiffAt.contMDiffWithinAt
+  have hJ := (freeGramRightInverse_contMDiffOn (fderiv ℝ F) hDf himm).contDiffOn
+  have rawAt (x : Eu n) (hx : x ∈ Ω) : ContDiffAt ℝ ∞ UR x ∧ ContDiffAt ℝ ∞ UI x := by
+    have hΩx := hΩ.mem_nhds hx
+    have hmem : ∀ᶠ y in 𝓝 x, y ∈ Ω := hΩx
+    have hψ : ContDiffAt ℝ ∞ ψ x := by
+      apply ContDiffAt.sum
+      intro l hl
+      exact ((contDiffAt_const (c := (m l : ℝ))).mul
+        ((hφ l hl x hx).contDiffAt hΩx)).div_const (wavelength l)
+    have ha : ContDiffAt ℝ ∞ a x := by
+      rw [haexp]
+      exact ((contDiffAt_const (c := Complex.I)).mul
+        (Complex.ofRealCLM.contDiff.contDiffAt.comp x hψ)).cexp
+    have hsmooth (g : ℕ) :
+        ContDiffAt ℝ g CR x ∧ ContDiffAt ℝ g CI x ∧
+          ContDiffAt ℝ g νR x ∧ ContDiffAt ℝ g νI x :=
+      mixed_integer_carrier_coefficients_contDiffAt g x m φ wavelength w
+        (fun l hl => contDiffAt_infty.mp ((hφ l hl x hx).contDiffAt hΩx) (g + 1))
+        j H (hmem.mono fun y hy => hH y hy) B
+        (contDiffAt_infty.mp ((hB x hx).contDiffAt hΩx) g)
+        (hmem.mono fun y hy => hs y hy) TR TI
+        (contDiffAt_infty.mp ((hTR x hx).contDiffAt hΩx) g)
+        (contDiffAt_infty.mp ((hTI x hx).contDiffAt hΩx) g)
+        frame strength (contDiffAt_infty.mp ((hframe x hx).contDiffAt hΩx) g)
+        (contDiffAt_infty.mp ((hstrength x hx).contDiffAt hΩx) g)
+        (hmem.mono fun y hy => hM y hy)
+    have hcR : ContDiffAt ℝ ∞ CR x := contDiffAt_infty.mpr fun g => (hsmooth g).1
+    have hcI : ContDiffAt ℝ ∞ CI x := contDiffAt_infty.mpr fun g => (hsmooth g).2.1
+    have hnR : ContDiffAt ℝ ∞ νR x := contDiffAt_infty.mpr fun g => (hsmooth g).2.2.1
+    have hnI : ContDiffAt ℝ ∞ νI x := contDiffAt_infty.mpr fun g => (hsmooth g).2.2.2
+    have hJx := (hJ x hx).contDiffAt hΩx
+    have hP : ContDiffAt ℝ ∞ P x := (hJx.clm_apply (hcR.const_smul (μ * w))).add hnR
+    have hQ : ContDiffAt ℝ ∞ Q x := (hJx.clm_apply (hcI.const_smul (μ * w))).add hnI
+    have har := Complex.reCLM.contDiff.contDiffAt.comp x ha
+    have hai := Complex.imCLM.contDiff.contDiffAt.comp x ha
+    rw [hreal, himag]
+    exact ⟨(har.smul hP).sub (hai.smul hQ), (har.smul hQ).add (hai.smul hP)⟩
+
+  have rawZero (y : Eu n) (hy : y ∈ Ω) (hyK : y ∉ K) : UR y = 0 ∧ UI y = 0 := by
+    obtain ⟨hRy, hIy⟩ := hzero y hy hyK
+    have hzInv : Function.invFun (M y) 0 = 0 := by
+      simpa only [map_zero] using
+        (Function.leftInverse_invFun (hM y hy).injective (0 : StrongDual ℝ (Eu n)))
+    have hsolve (T : Eu n → StrongDual ℝ S) (hTy : T y = 0) : solve T y = 0 := by
+      change Function.invFun (M y) ((T y).comp (B y).ker.subtypeL) = 0
+      rw [hTy, ContinuousLinearMap.zero_comp]
+      exact hzInv
+    have hcR : cR y = 0 := by simp only [cR, hsolve TI hIy, smul_zero]
+    have hcI : cI y = 0 := by simp only [cI, hsolve TR hRy, smul_zero]
+    have hmixed : mixedStressCovector j (ξ y) 0 = 0 := by
+      ext q
+      change (ξ y) (contractionKernelCovectorEval (j q) 0) = 0
+      simp only [map_zero]
+    have hrow : metricRowCoefficient (H y) (B y) (0 : StrongDual ℝ S) = 0 :=
+      ContinuousLinearMap.zero_comp _
+    have heR : eR y = 0 := by
+      simp only [eR, hcI, hmixed, hRy, neg_zero, smul_zero, sub_zero, hrow]
+    have heI : eI y = 0 := by
+      simp only [eI, hcR, hmixed, hIy, smul_zero, sub_zero, hrow]
+    have hP : P y = 0 := by simp only [P, CR, νR, hcR, heR, map_zero, smul_zero, add_zero]
+    have hQ : Q y = 0 := by simp only [Q, CI, νI, hcI, heI, map_zero, smul_zero, add_zero]
+    rw [hreal, himag]
+    simp only [hP, hQ, smul_zero, sub_zero, add_zero, and_self]
+  have extend (U : Eu n → Eu p) (hU : ∀ x ∈ Ω, ContDiffAt ℝ ∞ U x)
+      (hz : ∀ y ∈ Ω, y ∉ K → U y = 0) :
+      ContDiff ℝ ∞ (Ω.indicator U) ∧ tsupport (Ω.indicator U) ⊆ K ∧
+        HasCompactSupport (Ω.indicator U) ∧ ∀ x ∈ Ω, Ω.indicator U =ᶠ[𝓝 x] U := by
+    have hout (y : Eu n) (hy : y ∉ K) : Ω.indicator U y = 0 := by
+      by_cases h : y ∈ Ω
+      · exact (Set.indicator_of_mem h U).trans (hz y h hy)
+      · exact Set.indicator_of_notMem h U
+    have hsupport : Function.support (Ω.indicator U) ⊆ K := by
+      intro y hy
+      by_contra h
+      exact (show Ω.indicator U y ≠ 0 from hy) (hout y h)
+    have hgerm (x : Eu n) (hx : x ∈ Ω) : Ω.indicator U =ᶠ[𝓝 x] U := by
+      filter_upwards [hΩ.mem_nhds hx] with y hy
+      exact Set.indicator_of_mem hy U
+    refine ⟨contDiff_iff_contDiffAt.mpr ?_, closure_minimal hsupport hK.isClosed,
+      HasCompactSupport.of_support_subset_isCompact hK hsupport, hgerm⟩
+    intro x
+    by_cases hx : x ∈ Ω
+    · exact (hU x hx).congr_of_eventuallyEq (hgerm x hx)
+    · apply (show ContDiffAt ℝ ∞ (fun _ : Eu n => (0 : Eu p)) x from contDiffAt_const).congr_of_eventuallyEq
+      have hxK : x ∉ K := fun h => hx (hKΩ h)
+      filter_upwards [hK.isClosed.compl_mem_nhds hxK] with y hy
+      exact hout y hy
+  have hR := extend UR (fun x hx => (rawAt x hx).1) (fun y hy h => (rawZero y hy h).1)
+  have hI := extend UI (fun x hx => (rawAt x hx).2) (fun y hy h => (rawZero y hy h).2)
+  exact ⟨hR.1, hI.1, hR.2.1, hI.2.1, hR.2.2.1, hI.2.2.1,
+    fun x hx => ⟨hR.2.2.2 x hx, hI.2.2.2 x hx⟩⟩
+
 end CriticalEmbedding.Correction.IntegerCarriers
