@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:23:32Z",
+  "commit_sha": "abef7682724543787c0271e0d52a216b0712dc9a",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 40,
+    "removed": 71
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.Mainline",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredColumnJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.absolute_realPencil_corank96",
+    "CriticalEmbedding.SignedPencils.P03.absolute_measured_group_costs",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_material_signed_patches",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_label_span_angular_bounds",
+    "CriticalEmbedding.SignedPencils.P03.ae_supported_high_corank_bound",
+    "CriticalEmbedding.SignedPencils.P03.installed_interval_measuredSquare_span",
+    "CriticalEmbedding.SignedPencils.P03.physicalMarkedStress_residual_and_signedKernel",
+    "CriticalEmbedding.SignedPencils.P04.exists_registered_material_stack",
+    "CriticalEmbedding.SignedPencils.P04.registered_nominated_stack_iff",
+    "CriticalEmbedding.SignedPencils.P04.registeredReferenceShape_column_jet_error"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/Mainline.lean": {
+      "bytes": 9940,
+      "git_blob_sha": "dcb91365369d4b4478c36ee4993f5ecb0bea9848"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredColumnJets.lean": {
+      "bytes": 8202,
+      "git_blob_sha": "06fa79957e80c24e9747d903e50b49f58cbd96a1"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.Mainline CriticalEmbedding.SignedPencils.P04.RegisteredColumnJets",
+      "exit_code": 1,
+      "duration_sec": 237.33,
+      "output_bytes": 1383218
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 267.17
+}
