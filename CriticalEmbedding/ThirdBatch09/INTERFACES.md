@@ -1268,3 +1268,100 @@ The compiled-provider view remains unverified. Four exact existing/candidate sou
 Existing WPR1, HG1, WPR1.A, HG1.R and HG1.RG declarations keep all their imports, binders and conclusions. Their revised source byte counts are 8667, 10075, 4575, 8154 and 7707 respectively. The WPR1/HG1 normalized statement heads are 1052/2865 bytes; the latter includes a terminating LF replacing the same-line proof delimiter and is not a literal file prefix. The newer heads remain literal 1028/2592/2636-byte prefixes. Queries are separate and unchanged.
 
 HG1.RG returns smooth du and its grade J+1 weighted table at K*B on the same O. Setting B=rho may feed the actual H=du table to WPR1.A only after supplying the same old A table, lower reserve and true low slope guard. The final-scale handoff in `verification/smoothed-comparison-weighted-gradient-candidate-01/evidence.json` preserves the low-guard-before-higher-prices order. Main-chain existence and physical sequence conditions remain explicit inputs.
+
+## Phase 2 existing C: scheduled embedding from one returned field
+
+The existing C node exposes `scheduled_embedding_of_same_return_estimates` in `ScheduledReturnAssembly.lean`. This is the independently checked former anonymous endpoint interface with only its declaration name changed. All binders and the same-map conclusion are preserved. The actual pair, incoming identity, joint return estimates, eventual component prices, quotas and height budgets remain application obligations. Neither `hres` nor `hgraded` is an input; both will be derived from the same physical history. This interface is frozen before its proof body.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.ScheduledChartJets
+import CriticalEmbedding.Endpoint.ScheduledNativeSeries
+
+noncomputable section
+open Filter Manifold Bundle Topology Set IsManifold GlobalEmbedding.Offline
+open scoped ContDiff NNReal ENNReal
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Correction.Phase1
+
+universe u v
+variable {n : ℕ} {M : Type u} [TopologicalSpace M] [CompactSpace M] [T2Space M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+local notation "IM" => 𝓘(ℝ, E n)
+local notation "V" => E (criticalDim n)
+local notation "IV" => 𝓘(ℝ, V)
+
+theorem scheduled_embedding_of_same_return_estimates {S : Type v}
+    (g auxiliary : Reference.Draft.Metric n M)
+    (entry : ℕ → ℕ) (he : StrictMono entry) (hz : entry 0 = 0) (state : ℕ → S)
+    (position : S → M → V) (move : ℕ → S → S → M → V)
+    (hstep : ∀ j x, position (state (j + 1)) x = position (state j) x +
+      move (stageIndex entry j) (state j) (state (j + 1)) x)
+    (h C quota : ℕ → ℝ) (h0 : 0 < h 0) (h1 : h 0 < 1)
+    (hnext : ∀ j, h (j + 1) = h j ^ (65 / 32 : ℝ))
+    (hC : ∀ r, 0 ≤ C r) (hquota : Summable quota)
+    (quotaAtEntry : ∀ r, C r * h (entry r) ^ (1 / 3 : ℝ) /
+      (1 - h (entry r) ^ ((1 / 3 : ℝ) * (65 / 32 - 1))) ≤ quota r)
+    (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : 0 < μ)
+    (returnMap Fstar Wold : ℕ → M → V)
+    (D : ℕ → SymmetricTensorSection (I := IM) (M := M))
+    (pair : ℕ → (M → V) × SymmetricTensorSection (I := IM) (M := M))
+    (hmove : ∀ j, move (stageIndex entry j) (state j) (state (j + 1)) = μ • returnMap j)
+    (hinstalled : ∀ j, position (state j) = Fstar j + μ • ((s : ℝ) • Wold j))
+    (hbar : ∀ j, ContMDiff IM IV ∞ (Fstar j + μ • ((s : ℝ) • (pair j).1)))
+    (herr : ∀ j, ContMDiff IM IV ∞ (((s : ℝ) • Wold j) - (s : ℝ) • (pair j).1))
+    (material : M → OpenPartialHomeomorph M (E n))
+    (hmaterial : ∀ x, material x ∈ maximalAtlas IM ∞ M) (hx : ∀ x, x ∈ (material x).source)
+    (native : M → ℕ → E n → V) (c : M → E n) (P O : M → Set (E n))
+    (hP : ∀ x, IsOpen (P x)) (hPx : ∀ x, material x x ∈ P x) (hO : ∀ x, IsOpen (O x))
+    (hscale : ∀ x, MapsTo (fun z ↦ (s : ℝ)⁻¹ • (z - c x)) (P x) (O x))
+    (hnative : ∀ x j, ContDiffOn ℝ ∞ (native x j) (O x))
+    (hid : ∀ x j, EqOn (returnMap j ∘ (material x).symm)
+      (fun z ↦ (s : ℝ) • native x j ((s : ℝ)⁻¹ • (z - c x))) (P x))
+    (β : ℕ → ℝ) (hβpos : ∀ r, 0 < β r) (hβ : ∀ r, 2 * β r ≤ blockExponent r / 4096)
+    (hvalue : ∀ x j, ∀ z ∈ O x, ‖native x j z‖ ≤ C (stageIndex entry j) * h j ^ (2 / 5 : ℝ))
+    (hvelocity : ∀ x j, ∀ z ∈ O x,
+      let r := stageIndex entry j
+      NativeVelocityTable (Checks.outputGrade (blockExponent (r + 1)) + 2)
+        (O x) z (h j ^ (blockExponent r + 2 * β r)) (native x j) (C r * h j ^ (2 / 5 : ℝ)))
+    (hin : ∀ j x, (μ ^ 2)⁻¹ • Installation.originalResidual g (position (state j)) x =
+      h j • (D j).val x)
+    (hprices : ∀ x : M, ∀ k l : Fin n, ∃ Λ : ℝ, ∀ᶠ j in atTop,
+      let e := material x
+      let z := e x
+      let v := EuclideanSpace.single k (1 : ℝ)
+      let w := EuclideanSpace.single l (1 : ℝ)
+      let r := stageIndex entry j
+      let m := Checks.outputGrade (blockExponent r)
+      let ε := blockExponent r / 2048
+      let uIn := h j ^ incomingExponent (stageIndex entry) β j
+      let Fbar := Fstar j + μ • ((s : ℝ) • (pair j).1)
+      let Werr := ((s : ℝ) • Wold j) - (s : ℝ) • (pair j).1
+      let Dbar := (pair j).2
+      ContDiffAt ℝ (0 : ℕ) (chartBilinCoefficient e (D j).val v w) z ∧
+      ContDiffAt ℝ (0 : ℕ) (chartBilinCoefficient e Dbar.val v w) z ∧
+      ∃ CT R A : ℝ, 0 ≤ CT ∧ 0 ≤ R ∧ 0 ≤ A ∧
+        ‖chartBilinCoefficient e ((D j).val - Dbar.val) v w z‖ ≤ CT * h j ^ (ε * (m : ℝ)) ∧
+        ‖chartBilinCoefficient e (comparisonResidual (I := IM) (h j) μ Dbar Fbar (returnMap j)) v w z‖ ≤
+          R * h j ^ (2 + 1/8 : ℝ) ∧
+        ‖fderiv ℝ (Werr ∘ (e.symm : E n → M)) z‖ ≤
+          A * uIn^2 * h j ^ (ε * ((m + 2 : ℕ) : ℝ)) ∧
+        (CT + R + 2 * (‖v‖ * ‖w‖) * (2 : ℝ)^m * A * C r) * h j ^ (1/64 : ℝ) ≤ Λ)
+    {a : ℕ} (project : V →L[ℝ] E a) (ρ : ℝ)
+    (derivativeCost : ℕ → ℝ≥0) (valueCost : ℕ → ℝ)
+    (budgets : Endpoint.AmbientIncrementBudgets auxiliary
+      (fun j ↦ move (stageIndex entry j) (state j) (state (j + 1))) ρ derivativeCost valueCost)
+    {cb db : ℝ} :
+    letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
+    Reference.Draft.heightMargins (fun x ↦ project (position (state 0) x))
+        (fun x y ↦ (riemannianEDist IM x y).toReal) cb db →
+    ‖project‖ * ρ < cb → 2 * (‖project‖ * ρ) < db →
+    let P := fun x ↦ position (state 0) x +
+      ∑' j, move (stageIndex entry j) (state j) (state (j + 1)) x
+    ContMDiff IM IV ∞ P ∧ IsEmbedding P ∧
+      (∀ x : M, Function.Injective (mfderiv IM IV P x)) ∧
+      GlobalEmbedding.Paper.inducedMetric (I := IM) P =
+        (fun x ↦ (g.inner x).toLinearMap₁₂)
+```
+
+The third HG1.R candidate only changes local elaboration setup: its original theorem statement is unchanged, and the existing standard operator-seminorm instance is prioritized before that statement. The independent `RefinedHessianContract.lean` imports the real provider and applies it to the original quantified contract. No extra typeclass premise is introduced.

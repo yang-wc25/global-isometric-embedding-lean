@@ -1,0 +1,12 @@
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonWeightedGradientJets
+
+set_option pp.all true
+set_option pp.universes true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets
+#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets
+#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets
+#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets
+#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget
+#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget

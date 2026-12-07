@@ -1,0 +1,8 @@
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponse
+
+set_option pp.all true
+set_option pp.universes true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets
+#print axioms CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets
