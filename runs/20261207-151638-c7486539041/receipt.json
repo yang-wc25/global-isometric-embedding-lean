@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:21:05Z",
+  "commit_sha": "df776b60472db9706bd4cee75177624b625b4788",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MaterialProviderAssembly",
+    "CriticalEmbedding.Endpoint.AngularTaylorCubature",
+    "CriticalEmbedding.Endpoint.TerminalShapeCoordinates",
+    "CriticalEmbedding.Endpoint.PrimaryCovectorCutoff"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.elect_registered_material_planes",
+    "CriticalEmbedding.Endpoint.spatial_slice_jet_smooth",
+    "CriticalEmbedding.Endpoint.exists_uniform_native_angular_taylor_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.reconstructedPosition_cutoff",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.original_primary_metric_cutoff",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.reconstructedPosition_cutoff_support",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.gaussianCutoffRead_tail"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MaterialProviderAssembly.lean": {
+      "bytes": 34068,
+      "git_blob_sha": "7770a6657df236c6875000de267351b0bab8dccc"
+    },
+    "CriticalEmbedding/Endpoint/AngularTaylorCubature.lean": {
+      "bytes": 26309,
+      "git_blob_sha": "a70b06a5327571b05e52314566e8b7ef4ab5a63f"
+    },
+    "CriticalEmbedding/Endpoint/TerminalShapeCoordinates.lean": {
+      "bytes": 33105,
+      "git_blob_sha": "deeddcebaef08120c9d1e5b8b0048ae1ec1edf3a"
+    },
+    "CriticalEmbedding/Endpoint/PrimaryCovectorCutoff.lean": {
+      "bytes": 29465,
+      "git_blob_sha": "b6de0d839e700a03518e44039503eb722807182c"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MaterialProviderAssembly CriticalEmbedding.Endpoint.AngularTaylorCubature CriticalEmbedding.Endpoint.TerminalShapeCoordinates CriticalEmbedding.Endpoint.PrimaryCovectorCutoff",
+      "exit_code": 1,
+      "duration_sec": 247.46,
+      "output_bytes": 1206128
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 271.39
+}
