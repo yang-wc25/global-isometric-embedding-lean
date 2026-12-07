@@ -2901,7 +2901,8 @@
         "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
         "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
-        "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed"
+        "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed",
+        "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2914,7 +2915,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "thirty-four canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-five canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2939,8 +2940,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 193543,
-        "lines": 3494,
+        "chars": 200613,
+        "lines": 3608,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -3111,8 +3112,8 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "d1c9018005faaf38b36ade9e69f9c9d21b6213fd",
-        "comparison": "c01a4976b89b7e3cc7adeb574d7a7861e93eb89b complete original source baseline",
+        "ref": "fa9b1f32094b649674900bf64cce04f5a821eb52",
+        "comparison": "d1c9018005faaf38b36ade9e69f9c9d21b6213fd complete original source baseline, itself unchanged from c01a4976",
         "checks": [
           {
             "kind": "blocker",
@@ -4868,7 +4869,7 @@
         "finding": "Degree-zero leading normal identity is only the initial coefficient of the paper's broad/fine mean. The exact attained remainder requires recursive full global H_a, t_a/e_a through late Q0; old width each of (Q0+1)g0,(P+1)σ,Nδ exceeds9/8, fine width threshold1/8+3a+e*. MTJ29–32 cannot make either numeric remaining error free or substitute degree0 for those late high-order operators. Current observer normal-model work supplies existing reading certificates for any actual old D, including downstream higher-grade constructors, without taking over C's positive Taylor source."
       },
       "broad_mean_data_extension": {
-        "status": "Complete public head and five-step DAG frozen before proof; canonical MTJ remains 34 unverified exports.",
+        "status": "The frozen public head is implemented directly in the canonical module; exact same original record, source fields and two physical error jets. Source review completed, not natively verified.",
         "public_name": "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
         "public_header": "/-- The original broad normal sources and the two actual physical error jets\nfill the existing material mean record with the same fields and purchased prices. -/\nopen scoped NNReal in\ndef _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets\n    {n q cnt : ℕ} {κ ι M BIdx F : Type*} {S : Type}\n    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)\n    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)\n    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)\n    (U V Z : MixedPhysicalWeight κ n M) (means : Fin cnt → QuarticMeanField n M)\n    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw\n      (0 : Fin 2).castSucc cnt means 0) :\n    let L := site.withMaterialPhases phase wave\n    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩\n    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw\n    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc\n    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient\n    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)\n    let error : ι → E n → ℕ → ℝ := fun _ _ _ ↦\n      (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)\n    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →\n      C ≤ raw.meanMovement 0 →\n      (∀ a z, z ∈ L.obs a → ∀ k ≤ grade, ∀ u t : E n,\n        ∃ (continuum : E n → ℝ) (left right : ℝ),\n          left + right ≤ error a z k * (‖u‖ * ‖t‖) ∧\n          Nonempty (QuarticComponentJet (fun y ↦\n            (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean a (L.chart a) u t y - continuum y)\n            z k L.δ left) ∧\n          Nonempty (QuarticComponentJet (fun y ↦ continuum y - quarticPacketComponent (L.chart a) u t\n            (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)\n            z k L.δ right)) →\n      MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U V Z\n        (0 : Fin 2).castSucc",
         "new_imports": [],
@@ -4927,11 +4928,29 @@
         "retained_physical_inputs": "The two actual QuarticComponentJet proofs for formalMean−continuum and continuum−the same finite mean's actual linear strain, with one common continuum and their true summed fee. This does not assume or manufacture the global theorem, select replacement fields or nodes, or discharge the C positive Taylor and quadrature estimates.",
         "field_identity": "The new def returns the existing of_spatialNormalSources; cnt, means, value and error are its literal first fields, so their projections are definitionally the original values.",
         "price_order": "The original book must already reserve the export30 coefficient before P/h are selected. This consumer changes neither book nor h.",
-        "native_status": "No additional native run; all 34 current exports remain unverified after the earlier upstream failure.",
+        "native_status": "All 35 MTJ exports remain unverified. No additional native attempt; the sole earlier run stopped in upstream modules before this target or any named query.",
         "roles": {
           "proof": "Full literal broad-record constructor after freeze",
           "reuse_bridge": "Same-source APIs, fixed error payment and definitionally preserved fields",
           "audit": "Independent original price/quantifier and exact same-field error review"
+        },
+        "interface_freeze_commit": "a5795795c4ffcbe6aa586e7463412226e30fa490",
+        "claim_comment": 7499499678,
+        "implementation": {
+          "body_lines": 75,
+          "net_lines": 114,
+          "public_exports_added": 1,
+          "private_declarations_added": 0,
+          "imports_added": [],
+          "options_added": [],
+          "placeholders": [],
+          "prior_source_preservation": "Deleting the exact new definition restores the entire 34-export canonical source byte for byte.",
+          "original_constructor": "Calls MaterialGridMeanData.of_spatialNormalSources with literal cnt, means, value and error, preserving all four data projections by definitional equality.",
+          "same_source": "The sole l with l.castSucc=0.castSucc is 0, proved by Fin.ext. Retains original source, raw, parameters, h, widths and actual normal fields.",
+          "actual_readings": "Export34 consumes the original source owners/ranks/charts/support/germ/kernel and the same L.G. Its old typed readings identify the original finite strain in the same two inverse-chart tangent slots.",
+          "actual_error": "Retains the same continuum and first jet. Restricts the second physical jet to its own open window intersected with the common reading window, using EqOn regularity/derivative congruence and the original restrict_bound with unchanged k, delta and fee.",
+          "actual_prices": "Export30 supplies both movement and paidPosition from the original early reserve; sqrt(h)^2 and rpow_add pay the fixed original error by equality.",
+          "review": "Root, proof and reuse_bridge reviewed the same full 75-line body; audit supplied and independently checked the common-window step. Explicit Nonempty wrapping, original constructor argument order, Fin indices and scalar exponents were checked. No native result is inferred."
         }
       },
       "original_material_grid_cover_inventory": {
@@ -5118,7 +5137,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "thirty-four canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-five canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

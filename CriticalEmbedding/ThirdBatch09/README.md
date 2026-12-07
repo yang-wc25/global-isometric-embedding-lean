@@ -4171,3 +4171,42 @@ does not choose a real template there. A later nonempty-cell construction
 could use export31 and the original partition's zero omitted terms, but
 none is claimed here. These observations are reuse/boundary records, not
 additional completed proof nodes or a new ownership claim.
+
+## Published broad material record with actual physical error jets
+
+The complete export35 head and its five-step graph were frozen in
+a5795795c4ffcbe6aa586e7463412226e30fa490 and Issue3 comment7499499678 before
+this body. The canonical MaterialTargetJets module now has 35 exports in
+3608 lines (200613 characters). This complete consumer adds 114 lines,
+including its 75-line body, without new private declarations, imports,
+options or placeholders. Deleting the exact insertion restores the entire
+previous 34-export source.
+
+`Convergence.MaterialGridMeanData.of_broad_physical_error_jets` directly
+calls the original `of_spatialNormalSources`. Its count, summands, value
+and error fields are literally the supplied values. The original source
+also supplies every actual owner, rank, normal chart, support, germ and
+kernel-annihilation proof for export34, which constructs the old typed
+observer readings on a genuine common open window. The strain identity
+uses exactly the original finite fields and both inverse-chart tangent
+slots; no alternative mean or observer-only surrogate is selected.
+
+The caller still supplies two actual physical error jets with the same
+continuum. Only the second jet is restricted to the intersection of its
+own window and the reading window. Equality of the actual strain and the
+sum of readings transfers its regularity and derivative bound with the
+same order, width and fee. The first jet remains unchanged. Export30
+supplies the original movement and position prices, using the reserve
+already paid before h; the error allowance follows by the exact identity
+(sqrt h)^2*h^(1+1/8)=h^(2+1/8). Neither the original book nor h is changed.
+
+The root and the original three agents checked the same complete body
+against the frozen head, original constructor, two-layer Nonempty jet
+construction and original price formulas. This is source review only.
+All 35 MTJ exports remain UNVERIFIED in the same one pending node; the
+22 earlier accepted canonical nodes are unchanged. The only actual MTJ
+native attempt remains 7488564942→FAIL7488626906, which stopped upstream
+before this module or its queries. Positive Taylor and both physical
+quadrature estimates, the true early material cover, the fine target
+and unconditional Theorem1 remain OPEN. Work continues on the actual
+mainline producers and existing import blockers.
