@@ -293,8 +293,9 @@ theorem affineRawDeletion_intrinsic (A : FiniteJetAtlas I M)
     exact h.trans (hscore.trans (by rw [hopt j hj, mul_zero]))
   have hz := hraw c ⟨e x,e.map_source hx⟩ erased he s hs w ho hop
   apply hP
-  apply (coordinateStress_injective n)
-  rw [← hw,hz,map_zero,map_zero]
+  have hentry : materialStressEntries n w = P := coordinateStress_injective n hw
+  rw [hz] at hentry
+  exact hentry.symm.trans (show materialStressEntries n 0 = 0 from rfl)
 
 /-- One physical tuple from the genuine affine atlas. The only generic
 hypothesis is the sparse formal test on this same old table and these same
@@ -552,8 +553,12 @@ private theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M
   have hzero : h (0,mark) ∈ U := hmem 0 (foot mark) hx hbase
   have hfoot' : ContinuousAt (fun z : ℝ × Mark => foot z.2) (0,mark) :=
     (hfoot.comp continuous_snd).continuousAt
-  have hh : ContinuousAt h (0,mark) := continuous_fst.continuousAt.prodMk
-    (((continuousOn_extChartAt c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)).comp hfoot')
+  have hchart : ContinuousAt e (foot mark) :=
+    (continuousOn_extChartAt c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)
+  have hsecond : ContinuousAt (fun z : ℝ × Mark => e (foot z.2)) (0,mark) := by
+    change Tendsto (e ∘ fun z : ℝ × Mark => foot z.2) (𝓝 (0,mark)) (𝓝 (e (foot mark)))
+    exact (show Tendsto e (𝓝 (foot mark)) (𝓝 (e (foot mark))) from hchart).comp hfoot'
+  have hh : ContinuousAt h (0,mark) := continuous_fst.continuousAt.prodMk hsecond
   have hd : ContDiffOn ℝ 1 (fun w => fderiv ℝ g w) U := hg.fderiv_of_isOpen hU (by norm_num)
   have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,mark), h z ∈ U :=
     hh.preimage_mem_nhds (hU.mem_nhds hzero)
@@ -697,7 +702,15 @@ theorem coupled_named_readout_continuousAt
     have hδ : ContinuousAt (fun z : Z => δ * siteAmplitude layout.target donor i (foot z.2)) (0,mark) :=
       continuousAt_const.mul hsite
     have h := ((hdiag i).continuousAt.mul (hbase i)).add (hδ.mul hsum)
-    simpa [B,coupledPhysicalHeld,ContinuousLinearMap.sum_apply,intrinsicSquareReading,smul_eq_mul,Q] using h
+    have eq : (fun z : Z => B z (v z) i) =
+        ((fun z : Z => diag z i) * (fun z : Z => Q z (mvfderiv I
+          (fun y => solvedScalarFamily layout sw base z.1 y i) (foot z.2))) +
+        (fun z : Z => δ * siteAmplitude layout.target donor i (foot z.2)) *
+          (fun z : Z => ∑ j, code.mulVec (detector i) j * harm z (receiver i) j (v z))) := by
+      funext z
+      simp [B,coupledPhysicalHeld,ContinuousLinearMap.sum_apply,intrinsicSquareReading,smul_eq_mul,Q]
+    rw [eq]
+    exact h
   have hrow (j : RetainedOldLineName n) : ContinuousAt (fun z : Z => row z j (v z)) (0,mark) := hopt j
   have harray : ContinuousAt (fun z : Z => (heldMaskedReadout (B z) (row z) (mask z) s (v z) :
       Fin q ⊕ RetainedOldLineName n → ℝ)) (0,mark) := by
@@ -713,7 +726,14 @@ theorem coupled_named_readout_continuousAt
   have hvec := eqY.continuous.continuousAt.comp harray
   change ContinuousAt (fun z : Z => ((Bundle.Trivial.trivialization Z Y).continuousLinearMapAt ℝ z)
     (heldMaskedReadout (B z) (row z) (mask z) s (v z))) (0,mark)
-  simpa only [Bundle.Trivial.continuousLinearMapAt_trivialization,ContinuousLinearMap.id_apply] using hvec
+  simp only [Bundle.Trivial.continuousLinearMapAt_trivialization,ContinuousLinearMap.id_apply]
+  let sampled (z : Z) := heldMaskedReadout (B z) (row z) (mask z) s (v z)
+  have eq : sampled = eqY ∘ (fun z : Z => (sampled z).ofLp) := by
+    funext z
+    exact (eqY.apply_symm_apply (sampled z)).symm
+  change ContinuousAt sampled (0,mark)
+  rw [eq]
+  exact hvec
 
 end NativeReadouts
 

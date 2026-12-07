@@ -34,6 +34,7 @@ import CriticalEmbedding.Coefficients.FixedMetricCongruence
 import CriticalEmbedding.Coefficients.InstalledSiteWindow
 import CriticalEmbedding.Coefficients.IntegralSparseWindow
 import CriticalEmbedding.Coefficients.IntegerFundedPrefixTables
+import CriticalEmbedding.Coefficients.IntegerRewrittenElection
 import CriticalEmbedding.Coefficients.JointFirstRank
 import CriticalEmbedding.Coefficients.JointSiteOffsets
 import CriticalEmbedding.Coefficients.LargeSparseRankNormals
@@ -177,5 +178,7 @@ numerical array and for the same actual rewritten scalar firsts.
 The original prescribed positive metric is separated from the entire
 measured square-row span by a normalized real symmetric stress at each
 material point. No uniform norm or smooth global stress is inferred
-from that pointwise separation.
+from that pointwise separation. The integer geometry election retains
+the same material fields, real shifts, compact disabled sets, full row
+corank, complementary independence and chronological prefix bounds.
 -/

@@ -51,8 +51,10 @@ theorem exists_companion_fixed_jet (b : Module.Basis (Fin n) ℝ E) (names : J �
   · apply Prod.ext
     · rfl
     · funext i
-      change Function.extend _ _ _ i.val = (0 : E →L[ℝ] ℝ)
-      exact Function.extend_apply' cov (fun _ : N => (0 : E →L[ℝ] ℝ)) i.val i.property
+      calc
+        (companionRead names h).2 i = all i.val := rfl
+        _ = (0 : E →L[ℝ] ℝ) := Function.extend_apply' cov (fun _ : N => (0 : E →L[ℝ] ℝ)) i.val i.property
+        _ = (0 : Companion names E).2 i := rfl
   · funext j i
     change all (names j) (b i) = v j i
     have he : all (names j) = cov j := names.injective.extend_apply cov _ j
@@ -113,7 +115,9 @@ theorem vertical_chartEquation_surjective (b : Module.Basis (Fin n) ℝ E) (name
   change F lift = v at hf
   rw [hc,hf,hv] at hh
   have hz : (0,(0 : Companion names E)) = (0 : X × Companion names E) := rfl
-  simpa only [hz,map_zero,zero_add] using hh
+  rw [hz,map_zero,zero_add] at hh
+  rw [LinearMap.comp_apply,LinearMap.inr_apply]
+  exact hh
 
 /-- A normal chart for any fixed support and actual marked scalar-jet
 readout. It contains no independent transversality or lifting premise. -/
@@ -271,7 +275,10 @@ theorem ae_chart_ordinary_spans (A : FiniteJetAtlas I M) (coords : (Fin p → �
   apply Submodule.eq_top_of_finrank_eq
   apply le_antisymm (Submodule.finrank_le _)
   rw [Module.finrank_fin_fun]
-  simpa [Matrix.rank_eq_finrank_span_cols,ranges] using hr
+  calc
+    n ≤ Module.finrank ℝ (Submodule.span ℝ (Set.range B.col)) := B.rank_eq_finrank_span_cols ▸ hr
+    _ = Module.finrank ℝ (Submodule.span ℝ (Set.range g)) :=
+      congrArg (fun S : Set (Fin n → ℝ) => Module.finrank ℝ (Submodule.span ℝ S)) ranges
 
 end Affine
 

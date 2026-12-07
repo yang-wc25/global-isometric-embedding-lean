@@ -20,6 +20,8 @@ dimension theorem.
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace CriticalEmbedding.Coefficients
 
 open Set MeasureTheory Module Matrix Continuation
@@ -73,7 +75,7 @@ theorem singular_pencil_has_radical (Q : Fin k → OrdinaryBilinearForm E)
     apply hf
     apply (Pi.basisFun ℝ (Fin k)).ext
     intro i
-    simpa only [Pi.basisFun_apply, LinearMap.zero_apply] using congrFun h i
+    simpa only [t, Pi.basisFun_apply, LinearMap.zero_apply, Pi.zero_apply] using! congrFun h i
   have hsum (y : Fin k → ℝ) : f y = ∑ i, y i * t i := by
     have hy : (∑ i, y i • Pi.single i (1 : ℝ)) = y := by
       ext j
@@ -131,7 +133,10 @@ def normalizedPencilCoefficients (j : Fin k) (u : PencilWitnessCoordinates j) : 
 
 theorem pencilWitnessCoordinates_finrank (j : Fin k) :
     Module.finrank ℝ (PencilWitnessCoordinates j) = k-1 := by
-  simp [PencilWitnessCoordinates, Module.finrank_pi, Fintype.card_subtype_neq]
+  have hc : Fintype.card {i : Fin k // i ≠ j} = k-1 := by
+    rw [Fintype.card_subtype_compl (fun i : Fin k => i = j), Fintype.card_fin]
+    simp
+  simpa only [PencilWitnessCoordinates, Module.finrank_pi, hc]
 
 theorem normalizedPencilCoefficients_represents (j : Fin k) (t : Fin k → ℝ) (ht : t j = 1) :
     normalizedPencilCoefficients j (fun i => t i) = t := by
@@ -220,7 +225,7 @@ theorem coordinateStress_radical_iff (D : RectBlock n n) (hs : (Matrix.of D).IsS
     (x : Fin n → ℝ) : coordinateStress n D x = 0 ↔ (Matrix.of D).mulVec x = 0 := by
   have hrow (i : Fin n) : coordinateStress n D x (Pi.single i 1) =
       (Matrix.of D).mulVec x i := by
-    rw [coordinateStress_apply]
+    change (∑ j, ∑ l, D j l * (x j * Pi.single i (1 : ℝ) l)) = _
     simp only [Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
       Finset.mem_univ, if_true, Matrix.mulVec, dotProduct, Matrix.of_apply]
     apply Finset.sum_congr rfl
@@ -231,7 +236,7 @@ theorem coordinateStress_radical_iff (D : RectBlock n n) (hs : (Matrix.of D).IsS
   · intro hz
     ext i
     have hh := DFunLike.congr_fun hz (Pi.single i 1)
-    simpa only [hrow, ContinuousLinearMap.zero_apply] using hh
+    simpa only [hrow, ContinuousLinearMap.zero_apply, Pi.zero_apply] using! hh
   · intro hz
     apply ContinuousLinearMap.coe_injective
     have hl : (coordinateStress n D x).toLinearMap = 0 := by
@@ -283,7 +288,8 @@ theorem matrixPencil_regular_or_radical_chart (Q : Fin k → RectBlock n n)
     · simpa only [Fintype.card_fin] using (Matrix.of D).rank_le_card_height
     · funext l
       have hh := congrFun hzero (a l)
-      simpa only [selectedRadicalRows_apply, Matrix.mulVec, dotProduct, Matrix.of_apply] using hh
+      simpa only [selectedRadicalRows_apply, Matrix.mulVec, dotProduct, Matrix.of_apply,
+        D, Pi.zero_apply] using! hh
 
 end MatrixPencilCover
 
@@ -315,6 +321,8 @@ theorem pencilRadical_projection_null (i j : Fin r ↪ Fin n)
   have ha := (hfirst.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
   have hc := (((contDiff_jointSelectedRadicalRows i).differentiable (by simp)
     (D z, first z)).hasFDerivAt.comp z (hd.hasFDerivAt.prodMk ha.hasFDerivAt)).fderiv
+  change fderiv ℝ F z = (fderiv ℝ (jointSelectedRadicalRows i) (D z, first z)).comp
+    ((fderiv ℝ D z).prod (fderiv ℝ first z)) at hc
   have hsur : Function.Surjective (fderiv ℝ F z) := by
     intro y
     obtain ⟨v, hv⟩ := selectedRadicalRows_surjective i j (D z) hp y
@@ -353,12 +361,13 @@ theorem contDiff_jointPencilSquares {E : Type*}
 theorem jointPencilSquares_vertical {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Fin k → OrdinaryBilinearForm E) (x v : E) :
-    fderiv ℝ jointPencilSquares (Q,x) (0,v) = pencilSquareDerivative Q x v := by
+    fderiv ℝ (jointPencilSquares (k := k) (E := E)) (Q,x) (0,v) =
+      pencilSquareDerivative Q x v := by
   have h := contDiff_jointPencilSquares (k := k) (E := E)
   have hc := ((h.differentiable (by simp) (Q,x)).hasFDerivAt.comp x
     (hasFDerivAt_prodMk_right (𝕜 := ℝ) Q x)).fderiv
   change fderiv ℝ (pencilSquares Q) x =
-    (fderiv ℝ jointPencilSquares (Q,x)).comp
+    (fderiv ℝ (jointPencilSquares (k := k) (E := E)) (Q,x)).comp
       (ContinuousLinearMap.inr ℝ (Fin k → OrdinaryBilinearForm E) E) at hc
   rw [(hasFDerivAt_pencilSquares Q x).fderiv] at hc
   exact (DFunLike.congr_fun hc v).symm
@@ -378,21 +387,23 @@ theorem pencilRegular_projection_null {E : Type*}
     (hdim : Module.finrank ℝ X < k) : volume (Prod.fst '' R) = 0 := by
   let F := fun z : (Fin p → ℝ) × X => pencilSquares (Q z) (first z)
   have hF : ContDiffOn ℝ ∞ F U :=
-    contDiff_jointPencilSquares.comp_contDiffOn (hQ.prodMk hfirst)
+    (contDiff_jointPencilSquares (k := k) (E := E)).comp_contDiffOn (hQ.prodMk hfirst)
   apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume R Prod.fst
   intro z hz
   obtain ⟨hzU, hz0, hreg⟩ := hrelevant z hz
   have hq := (hQ.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
   have ha := (hfirst.contDiffAt (hU.mem_nhds hzU)).differentiableAt (by simp)
-  have hc := ((contDiff_jointPencilSquares.differentiable (by simp)
+  have hc := (((contDiff_jointPencilSquares (k := k) (E := E)).differentiable (by simp)
     (Q z,first z)).hasFDerivAt.comp z (hq.hasFDerivAt.prodMk ha.hasFDerivAt)).fderiv
+  change fderiv ℝ F z = (fderiv ℝ (jointPencilSquares (k := k) (E := E))
+    (Q z, first z)).comp ((fderiv ℝ Q z).prod (fderiv ℝ first z)) at hc
   have hsur : Function.Surjective (fderiv ℝ F z) := by
     intro y
     obtain ⟨v, hv⟩ := hreg y
     obtain ⟨t, htq, hta⟩ := hlift z hz v
     refine ⟨(t,0), ?_⟩
     rw [hc]
-    change fderiv ℝ jointPencilSquares (Q z,first z)
+    change fderiv ℝ (jointPencilSquares (k := k) (E := E)) (Q z,first z)
       (fderiv ℝ Q z (t,0), fderiv ℝ first z (t,0)) = y
     rw [htq, hta, jointPencilSquares_vertical]
     exact hv

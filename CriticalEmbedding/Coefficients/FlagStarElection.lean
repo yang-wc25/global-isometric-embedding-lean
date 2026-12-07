@@ -43,6 +43,7 @@ structure MaterialFlagProgram (r : L → A → ℝ) (G : L ⊕ A → M → ℝ)
   switch_range : ∀ l, Set.range (sf l) ⊆ Icc 0 1
   plateau : ∀ l, tsupport (ρ l) ⊆ interior {x | sf l x = 1}
   disjoint : ∀ l k, l ≠ k → Disjoint (tsupport (ρ l)) (tsupport (ρ k))
+  switch_disjoint : ∀ l k, l ≠ k → Disjoint (tsupport (sf l)) (tsupport (sf k))
   critical_plateau : ∀ x (j : FlagLabel L A), Issued r j →
     (∑ i, flagVector r j i • intrinsicScalarFirst (I := I) (G i) x) = 0 →
     x ∈ interior {y | ρ j.1 y = 1}
@@ -105,16 +106,17 @@ theorem exists_material_flag_program (atlas : FiniteJetAtlas I M) (b : Module.Ba
     (fun x u v hu hsu hku hv hsv hkv => hshort x u v hu hsu
       ((atlasFirstSection_relation atlas b G hG x u).mp hku) hv hsv
       ((atlasFirstSection_relation atlas b G hG x v).mp hkv))
-  obtain ⟨W,sf,hsf,hW,_,hplate,_⟩ := hselect K U hKU
+  obtain ⟨W,sf,hsf,hW,_,hplate,houter⟩ := hselect K U hKU
   let V (l : L) := interior {x | sf l x = 1} ∩ U l
   obtain ⟨W',ρ,hρ,hW',_,hρplate,hinc⟩ := hselect K V (fun l =>
     ⟨(hKU l).1, isOpen_interior.inter (hKU l).2.1,
      fun x hx => ⟨(hplate l).1 hx, (hKU l).2.2 hx⟩⟩)
   have hsub l : tsupport (ρ l) ⊆ V l :=
     (hρplate l).2.1.trans (subset_closure.trans (hW' l).2.2.1)
-  refine ⟨ρ,hρ,sf,hsf,fun l => (hm ρ hρ l).1,fun l => (hm sf hsf l).1,
-    fun l => (hm ρ hρ l).2.1,fun l => (hm sf hsf l).2.1,fun l x hx => (hsub l hx).1,?_,?_,?_⟩
-  · intro l k hlk
+  have sep (s : L → M → ℝ)
+      (inc : ∀ t : Finset L, (⋂ i ∈ t, tsupport (s i)) = ∅ ↔ (⋂ i ∈ t, K i) = ∅) :
+      ∀ l k, l ≠ k → Disjoint (tsupport (s l)) (tsupport (s k)) := by
+    intro l k hlk
     have he : (⋂ i ∈ ({l,k} : Finset L), K i) = ∅ := by
       apply eq_empty_iff_forall_notMem.mpr
       intro x hx
@@ -122,12 +124,15 @@ theorem exists_material_flag_program (atlas : FiniteJetAtlas I M) (b : Module.Ba
         (mem_iInter₂.mp hx k (by simp))
     apply Set.disjoint_left.mpr
     intro x hx hy
-    apply eq_empty_iff_forall_notMem.mp ((hinc {l,k}).mpr he) x
+    apply eq_empty_iff_forall_notMem.mp ((inc {l,k}).mpr he) x
     refine mem_iInter₂.mpr fun i hi => ?_
     rcases Finset.mem_insert.mp hi with rfl | hi
     · exact hx
     · have h : i = k := Finset.mem_singleton.mp hi
       simpa only [h] using hy
+  refine ⟨ρ,hρ,sf,hsf,fun l => (hm ρ hρ l).1,fun l => (hm sf hsf l).1,
+    fun l => (hm ρ hρ l).2.1,fun l => (hm sf hsf l).2.1,fun l x hx => (hsub l hx).1,
+    sep ρ hinc,sep sf houter,?_,?_⟩
   · intro x j hj hz
     exact (hρplate j.1).1 ((hcrit j.1 x).mpr ⟨j,rfl,hj,(atlasFirstSection_relation atlas b G hG x _).mpr hz⟩)
   · intro x l hx j hj hi hz

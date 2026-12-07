@@ -39,7 +39,8 @@ theorem allEffectiveGramPivots_projection_null
     (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
     (Y : (Fin p → ℝ) × X → RectBlock a r)
     (F : X → Matrix (Fin r) (Fin r) ℝ) (hs : ∀ x, (F x).IsSymm)
-    (hY : ContDiffOn ℝ ∞ Y U) (hF : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => F z.2) U)
+    (hY : ContDiffOn ℝ ∞ Y U)
+    (hF : ContDiffOn ℝ ∞ (fun z : (Fin p → ℝ) × X => fun i j => F z.2 i j) U)
     (R : Set ((Fin p → ℝ) × X))
     (hR : ∀ z ∈ R, z ∈ U ∧ (F z.2).det ≠ 0 ∧
       Matrix.of (Y z) * F z.2 * (Matrix.of (Y z)).transpose = 0)
@@ -62,7 +63,7 @@ theorem allEffectiveGramPivots_projection_null
     let W := U ∩ read ⁻¹' rectangularPivotOpen c (a-c) (r-c)
     have hread : ContDiffOn ℝ ∞ read U := L.contDiff.comp_contDiffOn hY
     have hW : IsOpen W := hread.continuousOn.isOpen_inter_preimage hU (isOpen_rectangularPivot _ _ _)
-    have hD : ContDiffOn ℝ ∞ (fun z : Z => D z.2) U := by
+    have hD : ContDiffOn ℝ ∞ (fun z : Z => fun i j => D z.2 i j) U := by
       apply contDiffOn_pi.mpr
       intro s
       apply contDiffOn_pi.mpr
@@ -161,12 +162,15 @@ theorem fixedSparseGramRank_projection_null
       have hY₀ : ContDiff ℝ ∞ Y₀ :=
         contDiff_effectiveSparseFrame star i z Prod.snd Prod.fst contDiff_fst contDiff_snd
       exact hY₀.comp_contDiffOn (hproj.prodMk hν.contDiffOn)
-    have hD : ContDiffOn ℝ ∞ (fun w : (Fin p → ℝ) × X' => D w.2) V :=
+    have hD : ContDiffOn ℝ ∞ (fun w : (Fin p → ℝ) × X' => fun i j => D w.2 i j) V :=
       ((contDiff_sparseCentralForm star i z).comp hν).contDiffOn
-    apply allEffectiveGramPivots_projection_null V hV Y D
+    apply allEffectiveGramPivots_projection_null (p := p) (a := a) (r := r) (X := X') V hV Y D
       (fun x => sparseCentralForm_symm i (R x.2)) hY hD (bad i z)
     · intro w hw
-      exact ⟨hw.1,hw.2.2.1,hw.2.2.2⟩
+      have hm : Matrix.of (Y w) = Matrix.of (P (π w)) * (R (ν w)).transpose := by
+        ext i j
+        exact effectiveSampleRead_apply _ _ i j
+      exact ⟨hw.1,hw.2.2.1,by rw [hm]; exact hw.2.2.2⟩
     · intro w hw
       exact hsub i z w.2.2 hw.2.1 (w.1,w.2.1) hw.1
     · intro c hc hcr
@@ -264,7 +268,7 @@ section ActualNumerical
 variable {O A B L R U J : Type*} [Fintype O] [Fintype A] [Fintype B] [Fintype J]
   [Fintype L] [Fintype R] [Fintype U]
 
-private theorem smallRows_card {I N : Type*} [Fintype I] (S : Finset N) (j : I ↪ N) :
+private theorem smallRows_card {I N : Type*} [DecidableEq N] [Fintype I] (S : Finset N) (j : I ↪ N) :
     Fintype.card {i : I // j i ∈ S} ≤ S.card := by
   let f : {i : I // j i ∈ S} → ↥S := fun i => ⟨j i.val, i.property⟩
   have hf : Function.Injective f := by
@@ -427,7 +431,7 @@ theorem electAffineBoundedRealSparseExclusion
   have hsize : used.card ≤ K := (sparseStarUnion_card star i e Δ hstar).trans
     (Nat.mul_le_mul hr' (Nat.succ_le_succ hΔ))
   obtain ⟨ho,hl,hrg⟩ := hall used hsize
-  let Q := effectiveSampleRead (sparseWitnessRows star i z u)
+  let Q := effectiveSampleRead (a := a) (sparseWitnessRows star i z u)
   have hs := affineRegisteredSparseFrame_submersive atlas f₀ hf b names plane c y.2 hy.2
     (coords y.1) star i z u e oL oR old lef rig hp ho hl hrg
   have heq : (fun q => Q (S (raw (q,y.2)))) =
