@@ -47,9 +47,7 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [T
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 def extraJet {S : Type*} (b : Module.Basis (Fin n) ℝ E) (κ : S → E → ℝ) (x : E)
     (z : S → ℝ × (E →L[ℝ] ℝ)) : Option S → Fin n → ℝ

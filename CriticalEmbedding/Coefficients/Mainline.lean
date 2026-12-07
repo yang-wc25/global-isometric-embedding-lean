@@ -604,6 +604,12 @@ import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
 import CriticalEmbedding.Coefficients.NativeHarmonicIndexTransport
 import CriticalEmbedding.Coefficients.NativeMarkedEventCharges
 
+import CriticalEmbedding.Coefficients.NativeRawSchurGroupContinuation
+import CriticalEmbedding.Coefficients.NativeFixedValueGaussianSubmersion
+import CriticalEmbedding.Coefficients.NativeWindowPriceBook
+import CriticalEmbedding.Coefficients.NativeExplicitWindowValidity
+import CriticalEmbedding.Coefficients.NativeGaussianNormalRows
+
 /-!
 # Incidence and coefficient mainline
 

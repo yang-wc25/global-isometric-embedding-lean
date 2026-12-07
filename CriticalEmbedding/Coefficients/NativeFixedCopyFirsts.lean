@@ -21,8 +21,8 @@ open Convergence Convergence.Smoothing
 open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
 
 local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
+private local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+private local instance (n : ℕ) (pos : 0<n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos)) :=
   Fintype.ofFinite _
 
 open Incidence.ActualCopies Incidence.DetectorElection

@@ -11,28 +11,6 @@ open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedd
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
 open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
 
-section BasisTransfer
-
-variable {A B ι : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
-
-theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
-    (b : Basis ι ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
-    ∃ c : Basis ι ℝ R,∀ i,(c i:B)=e (b i:A) := by
-  have hit : L.map e.toLinearMap=R := by
-    ext z
-    obtain ⟨x,rfl⟩ := e.surjective z
-    constructor
-    · rintro ⟨y,hy,eq⟩
-      exact (members x).mp (e.injective eq ▸ hy)
-    · intro h
-      exact ⟨x,(members x).mpr h,rfl⟩
-  let F := (L.equivMapOfInjective e.toLinearMap e.injective).trans (LinearEquiv.ofEq _ _ hit)
-  refine ⟨b.map F,?_⟩
-  intro i
-  rw [Basis.map_apply] <;> rfl
-
-end BasisTransfer
-
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
