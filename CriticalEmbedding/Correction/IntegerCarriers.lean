@@ -1392,9 +1392,12 @@ private theorem mixed_carrier_jet_rep_of_inverse {Y : Type*} {n k p : ℕ}
   · intro y hy
     exact congrArg (fun q => tan q) (point y hy).2.2
   · intro y hy
-    rw [← (point y hy).2.1]
-    change _ = -((InnerProductSpace.toDual ℝ (Eu n)).symm (-(cI y)))
-    rw [map_neg, neg_neg]
+    calc
+      (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y) = (-tan) (-(cI y), eR y) := by
+        change _ = -((InnerProductSpace.toDual ℝ (Eu n)).symm (-(cI y)))
+        rw [map_neg, neg_neg]
+      _ = (-tan) ((A y).inverse ((1/2:ℝ) • TR y)) :=
+        congrArg (fun q => (-tan) q) (point y hy).2.1
   · intro y hy
     exact congrArg (fun q => frame y (strength y (nor q))) (point y hy).2.1
   · intro y hy
@@ -1841,30 +1844,55 @@ private theorem mixed_carrier_slow_linear_jet_bound_of_apply
 
 section ForwardSymbolPrices
 
+private theorem mixed_carrier_difference_jet_price
+    {D : Type*} {U : Type*} {V : Type*} {Y : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L : U →L[ℝ] Y) (R : V →L[ℝ] Y) (f : D → U) (g : D → V) (F : D → Y)
+    (hsplit : ∀ y, F y = L (f y) - R (g y)) (O : Set D) (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ f O) (hg : ContDiffOn ℝ ∞ g O) (x : D) (hx : x ∈ O)
+    (i : ℕ) (ell M T c : ℝ) (hell : 0 ≤ ell) (hc : 0 ≤ c)
+    (hM : ell^i * ‖iteratedFDeriv ℝ i f x‖ ≤ M)
+    (hT : ell^i * ‖iteratedFDeriv ℝ i g x‖ ≤ T)
+    (hL : ∀ u, ‖L u‖ ≤ c * ‖u‖) (hR : ∀ v, ‖R v‖ ≤ 1 * ‖v‖) :
+    ell^i * ‖iteratedFDeriv ℝ i F x‖ ≤ c*M + 1*T := by
+  have hfg : F = (L ∘ f) - (R ∘ g) := funext hsplit
+  have hfL : ContDiffAt ℝ i (L ∘ f) x :=
+    ((L.contDiff.comp_contDiffOn hf).contDiffAt (hO.mem_nhds hx)).of_le (by simp)
+  have hgR : ContDiffAt ℝ i (R ∘ g) x :=
+    ((R.contDiff.comp_contDiffOn hg).contDiffAt (hO.mem_nhds hx)).of_le (by simp)
+  have hleft := mixed_carrier_slow_linear_jet_bound_of_apply
+    L O hO f hf i ell M c hell hc x hx hM hL
+  have hright := mixed_carrier_slow_linear_jet_bound_of_apply
+    R O hO g hg i ell T 1 hell zero_le_one x hx hT hR
+  rw [hfg, iteratedFDeriv_sub_apply hfL hgR]
+  calc
+    _ ≤ ell^i * (‖iteratedFDeriv ℝ i (L ∘ f) x‖ + ‖iteratedFDeriv ℝ i (R ∘ g) x‖) :=
+      mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg hell i)
+    _ = _ + _ := mul_add _ _ _
+    _ ≤ _ := add_le_add hleft hright
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-/-- The two legs of the actual symbol are fixed linear functions of the frequency and the
-physical row. This transports their weighted forward budgets on the same sample. -/
-private theorem mixed_carrier_forward_symbol_prices_at
+private theorem mixed_carrier_forward_symbol_maps
     {S : Type*} {n k : ℕ}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
-    {Ω : Set (Eu n)} (hΩ : IsOpen Ω) {x : Eu n} (hx : x ∈ Ω)
-    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
-    (ξ : Eu n → StrongDual ℝ (Eu n)) (hξ : ContDiffOn ℝ ∞ ξ Ω)
-    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
-    (g : ℕ) (ell Δ P₀ P₁ B₁ : ℝ) (hell : 0 ≤ ell)
-    (hξ₀ : ‖ξ x‖ ≤ 4 * P₀)
-    (hξj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i ξ x‖ ≤ 4 * P₁ * Δ)
-    (hBj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i B x‖ ≤ B₁ * Δ) :
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
     let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
-    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
-    let A := fun y : Eu n =>
-      (pencil y).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
-        (metricRowTranspose (B y)).comp
-          (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
-    ‖pencil x‖ ≤ 4 * Kj * P₀ ∧
-      ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ (4*Kj*P₁+B₁)*Δ := by
-  intro Kj pencil A
+    ∃ (Fp : StrongDual ℝ (Eu n) →L[ℝ]
+        (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S)
+      (Fb : (S →L[ℝ] Eu k) →L[ℝ]
+        (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S),
+      (∀ η, ‖coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S)‖ ≤ Kj * ‖η‖) ∧
+      (∀ η, ‖Fp η‖ ≤ Kj * ‖η‖) ∧
+      (∀ d, ‖Fb d‖ ≤ 1 * ‖d‖) ∧
+      ∀ (η : StrongDual ℝ (Eu n)) (d : S →L[ℝ] Eu k),
+        (coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S)).comp
+            (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+          (metricRowTranspose d).comp
+            (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) =
+          Fp η - Fb d := by
+  intro Kj
   let T := contractionKernelCovectorOperator j.toLinearMap
   let Jread : StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.precomp (StrongDual ℝ S) T).comp
@@ -1914,29 +1942,48 @@ private theorem mixed_carrier_forward_symbol_prices_at
     rw [one_mul]
     exact ((transpose d).opNorm_comp_le snd).trans
       ((mul_le_of_le_one_right (norm_nonneg _) hsnd).trans (htranspose d))
-  have hpencil : pencil x = Jread (ξ x) := by ext v q; rfl
-  have hsplit : A = (Fp ∘ ξ) - (Fb ∘ B) := by
-    funext y
-    ext v q
-    rfl
+  refine ⟨Fp, Fb, ?_, hFp, hFb, ?_⟩
+  · intro η
+    have hp : coordinatePencilOperator j η (ContinuousLinearMap.id ℝ S) = Jread η :=
+      ContinuousLinearMap.ext (fun v => ContinuousLinearMap.ext (fun q => rfl))
+    rw [hp]
+    exact hread η
+  · intro η d
+    exact ContinuousLinearMap.ext (fun v => ContinuousLinearMap.ext (fun q => rfl))
+
+/-- The two legs of the actual symbol are fixed linear functions of the frequency and the
+physical row. This transports their weighted forward budgets on the same sample. -/
+private theorem mixed_carrier_forward_symbol_prices_at
+    {S : Type*} {n k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {Ω : Set (Eu n)} (hΩ : IsOpen Ω) {x : Eu n} (hx : x ∈ Ω)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (ξ : Eu n → StrongDual ℝ (Eu n)) (hξ : ContDiffOn ℝ ∞ ξ Ω)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
+    (g : ℕ) (ell Δ P₀ P₁ B₁ : ℝ) (hell : 0 ≤ ell)
+    (hξ₀ : ‖ξ x‖ ≤ 4 * P₀)
+    (hξj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i ξ x‖ ≤ 4 * P₁ * Δ)
+    (hBj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i B x‖ ≤ B₁ * Δ) :
+    let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
+    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+    let A := fun y : Eu n =>
+      (pencil y).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+        (metricRowTranspose (B y)).comp
+          (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+    ‖pencil x‖ ≤ 4 * Kj * P₀ ∧
+      ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ (4*Kj*P₁+B₁)*Δ := by
+  intro Kj pencil A
+  obtain ⟨Fp, Fb, hpencil, hFp, hFb, hsplit⟩ :=
+    mixed_carrier_forward_symbol_maps (k := k) j
+  have hKj : 0 ≤ Kj := norm_nonneg (contractionKernelCovectorOperator j.toLinearMap)
   constructor
-  · rw [hpencil]
-    exact (hread _).trans ((mul_le_mul_of_nonneg_left hξ₀ hKj).trans_eq (by ring))
+  · exact (hpencil (ξ x)).trans ((mul_le_mul_of_nonneg_left hξ₀ hKj).trans_eq (by ring))
   · intro i hi hig
-    have hpreg : ContDiffAt ℝ i (Fp ∘ ξ) x :=
-      (Fp.contDiff.comp_contDiffOn hξ).contDiffAt (hΩ.mem_nhds hx) |>.of_le (by simp)
-    have hbreg : ContDiffAt ℝ i (Fb ∘ B) x :=
-      (Fb.contDiff.comp_contDiffOn hB).contDiffAt (hΩ.mem_nhds hx) |>.of_le (by simp)
-    have hl := mixed_carrier_slow_linear_jet_bound_of_apply
-      Fp Ω hΩ ξ hξ i ell (4*P₁*Δ) Kj hell hKj x hx (hξj i hi hig) hFp
-    have hr := mixed_carrier_slow_linear_jet_bound_of_apply
-      Fb Ω hΩ B hB i ell (B₁*Δ) 1 hell zero_le_one x hx (hBj i hi hig) hFb
-    rw [hsplit, iteratedFDeriv_sub_apply hpreg hbreg]
     calc
-      _ ≤ ell^i * (‖iteratedFDeriv ℝ i (Fp ∘ ξ) x‖ + ‖iteratedFDeriv ℝ i (Fb ∘ B) x‖) :=
-        mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg hell i)
-      _ = _ + _ := mul_add _ _ _
-      _ ≤ Kj * (4*P₁*Δ) + 1 * (B₁*Δ) := add_le_add hl hr
+      _ ≤ Kj * (4*P₁*Δ) + 1*(B₁*Δ) :=
+        mixed_carrier_difference_jet_price Fp Fb ξ B A
+          (fun y => hsplit (ξ y) (B y)) Ω hΩ hξ hB x hx i ell (4*P₁*Δ) (B₁*Δ) Kj
+          hell hKj (hξj i hi hig) (hBj i hi hig) hFp hFb
       _ = _ := by ring
 
 end ForwardSymbolPrices
