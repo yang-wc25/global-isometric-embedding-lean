@@ -1,4 +1,19 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.IntegralHomologyComparison
+import CriticalEmbedding.Coefficients.SignedCoverHomology
+import CriticalEmbedding.Coefficients.SignedCoverSequence
+import CriticalEmbedding.Coefficients.NormalHomologyCostalk
+import CriticalEmbedding.Coefficients.DiscriminantOrientationCostalk
+import CriticalEmbedding.Coefficients.CostalkMapGerms
+import CriticalEmbedding.Coefficients.DiscriminantCostalkTransport
+import CriticalEmbedding.Coefficients.NormalCostalkEvaluation
+import CriticalEmbedding.Coefficients.DiscriminantOrientationTransitions
+import CriticalEmbedding.Coefficients.NativeAmbientSphereConnectivity
+import CriticalEmbedding.Coefficients.NativeSingularBoundaryFillings
+import CriticalEmbedding.Coefficients.NativeReducedAmbientChains
+import CriticalEmbedding.Coefficients.GlobalEnergyAvoidance
+import CriticalEmbedding.Coefficients.GoodDiskExtensions
+import CriticalEmbedding.Coefficients.GoodFiberSimpleConnectivity
 import CriticalEmbedding.Coefficients.SignedRelativeNaturality
 import CriticalEmbedding.Coefficients.LowNormalHomology
 import CriticalEmbedding.Coefficients.NormalHomologyDegrees
@@ -576,4 +591,15 @@ Standard sphere fillings give the specific colorful simplex fillings,
 and relative disk contractions of the genuine small-to-large pair give
 the original path fiber sphere contractions. Producing those relative
 disk contractions and the global homological comparison remains required.
+The original signed small-chain inclusion computes homology in every
+degree; the actual two-open support complexes form a short exact sequence,
+giving the connecting maps for gluing. Compatible relative classes on all
+original neighborhoods have the intrinsic normal orientation group, and
+their true chart changes are locally constant with the cocycle identity.
+The unpunctured original energy products have explicit standard sphere
+fillings and integral reduced homology vanishing in the required range.
+Radial extension and normalization carry relative avoidance across all
+energy hemispheres. This gives actual good-fiber disk fillings through
+degree n-n/20 and true simple connectivity, while the higher relative
+comparison remains a separate required step.
 -/
