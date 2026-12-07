@@ -1,0 +1,97 @@
+$ lake build GlobalEmbedding.Paper.AvoidanceCountableLocalNull GlobalEmbedding.Offline.TaylorAlongLine
+[exit=0 duration=4.94s]
+⚠ [2813/2814] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2814] Built GlobalEmbedding.Paper.AvoidanceCountableLocalNull (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2814 jobs).
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/scalar-combined02-original.lean.source.txt
+[exit=1 duration=7.68s]
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:60:27: error: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:63:19: error: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:88:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inter (Type u_1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:89:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inter (Type u_1)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:145:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:146:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:148:40: error: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℕ∞ω
+  
+  ∞ : ℝ≥0∞
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:181:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:243:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin 1 → ℝ) Pi.normedAddCommGroup.toAddCommGroup
+    Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Fin 1 → ℝ)
+    Pi.normedAddCommGroup.toAddCommGroup Pi.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (f ∘ fun z => g (b z)) 0 t
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin 1 → ℝ) Pi.addCommGroup
+    (Pi.Function.module (Fin 1) ℝ ℝ) Pi.topologicalSpace (Fin 1 → ℝ) Pi.addCommGroup (Pi.Function.module (Fin 1) ℝ ℝ)
+    Pi.topologicalSpace q 0 t
+@plane_scalar_nonflat_critical_image : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E],
+  Module.finrank ℝ E = 2 →
+    ∀ (s : Set E) (f : E → Fin 1 → ℝ),
+      (∀ (x : E), s x → ContDiffAt ℝ 2 f x) →
+        (∀ (x : E), s x → fderiv ℝ f x = 0) → (∀ (x : E), s x → iteratedFDeriv ℝ 2 f x ≠ 0) → volume (f '' s) = 0
+'_private._stdin.0.CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+@plane_scalar_critical_endpoint : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E],
+  Module.finrank ℝ E = 2 →
+    ∀ {s : Set E} {f : E → Fin 1 → ℝ},
+      (∀ (x : E), s x → ContDiffAt ℝ 2 f x) → (∀ (x : E), s x → fderiv ℝ f x = 0) → volume (f '' s) = 0
+'_private._stdin.0.ScalarEndpointSourceReview.plane_scalar_critical_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
