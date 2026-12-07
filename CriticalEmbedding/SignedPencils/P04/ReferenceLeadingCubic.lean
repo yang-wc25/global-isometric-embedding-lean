@@ -110,9 +110,11 @@ theorem reference_spray_rows_compute_cubic_shape_derivative
   refine ⟨B,ρ,hBs,hρs,hB,hρ,?_⟩
   intro x j inj vel β A v Q
   let j' : U ≃ₗ[ℝ] SymmetricSquare E := j.trans (stressFiberEquiv I M (foot x))
-  change residualShapeDerivative j' β (fun l => mask l x) inj vel v Q = _
-  simp only [residualShapeDerivative,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.smul_apply]
+  let value : (E →L[ℝ] U →L[ℝ] N) →L[ℝ] N :=
+    (ContinuousLinearMap.apply ℝ N Q).comp (ContinuousLinearMap.apply ℝ (U →L[ℝ] N) (v : E))
+  change value (∑ l, (β l).smulRight ((mixedStressCovector j' (β l) (β l)).smulRight
+    (mask l x • inj (vel l)))) = _
+  rw [map_sum]
   apply Finset.sum_congr rfl
   intro l _
   rw [hρ]

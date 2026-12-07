@@ -144,8 +144,10 @@ theorem sphereMatrixToeplitz_mul_sub_compact (hm : 0 < m)
   have hD (i j : ι) : IsCompactOperator ((P*Q-R) i j) := by
     let defect (k : ι) := T (A i k) * T (B k j) - T (A i k * B k j)
     have entry : (P*Q-R) i j = ∑ k, defect k := by
-      change (P*Q) i j - T ((A*B) i j) = _
-      simp only [Matrix.mul_apply,P,Q,map_sum,defect,Finset.sum_sub_distrib]
+      change (∑ k, T (A i k) * T (B k j)) - T (∑ k, A i k * B k j) =
+        ∑ k, (T (A i k) * T (B k j) - T (A i k * B k j))
+      rw [map_sum]
+      exact (Finset.sum_sub_distrib ..).symm
     rw [entry]
     change (∑ k, defect k) ∈ compactOperator (RingHom.id ℂ) (sphereHardySpace m) (sphereHardySpace m)
     apply Submodule.sum_mem

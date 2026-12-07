@@ -269,8 +269,7 @@ theorem cubicWitnessVariation_onto_selected {I : Type*} [Fintype I]
   obtain ⟨v,hv⟩ := weighted_independent_scores_onto score hi (fun i => w (pick i)) hw target
   refine ⟨v,?_⟩
   funext i
-  rw [cubicWitnessVariation_apply]
-  exact congrFun hv i
+  exact (cubicWitnessVariation_apply W P β mask V w v (pick i)).trans (congrFun hv i)
 
 /-- The independent labels are extracted from the actual finite surviving
 set. No independent table of score variations is an input. -/
@@ -300,7 +299,14 @@ theorem cubicWitnessVariation_rank (β : J → P) (mask : J → K) (V : Submodul
   have hdim := readings.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hread,finrank_top] at hdim
   have hle : finrank K (D → K) ≤ finrank K M.range := by omega
-  simpa [D,hs,Subspace.dual_finrank_eq,M] using hle
+  have hspanDim : finrank K (span K s) = finrank K V := calc
+    _ = finrank K (⊤ : Submodule K (Module.Dual K V)) :=
+      congrArg (fun U : Submodule K (Module.Dual K V) => finrank K U) hs
+    _ = finrank K (Module.Dual K V) := finrank_top K _
+    _ = finrank K V := by rw [Subspace.dual_finrank_eq]
+  have hcoord : finrank K (D → K) = finrank K (span K s) := by
+    simp only [D,Module.finrank_fin_fun]
+  exact (hcoord.trans hspanDim) ▸ hle
 
 /-- For this particular nonzero witness the affine fibre has codimension
 at least the full frozen-row dimension. The terminal assumptions are the

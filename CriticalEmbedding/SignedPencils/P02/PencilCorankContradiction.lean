@@ -46,7 +46,10 @@ theorem oddDivisor_excludes_gapMultiplicity {n c : ℕ} (hc : 1 ≤ c) (hcn : c 
   let m := (pencilTestDim c n + 1) / 2
   let N := (gapAnnihilator n c).toNat
   have hN : (N : ℤ) = gapAnnihilator n c := Int.toNat_of_nonneg (gapAnnihilator_pos n c hcn).le
-  have hpos : 0 < N := Int.toNat_pos.mpr (gapAnnihilator_pos n c hcn)
+  have hposInt : (0 : ℤ) < (N : ℤ) := by
+    rw [hN]
+    exact gapAnnihilator_pos n c hcn
+  have hpos : 0 < N := by exact_mod_cast hposInt
   have hbound : (N : ℤ) < (2:ℤ)^(m-1) := by
     rw [hN]
     exact gapAnnihilator_lt_torsionPower n c hc hcn

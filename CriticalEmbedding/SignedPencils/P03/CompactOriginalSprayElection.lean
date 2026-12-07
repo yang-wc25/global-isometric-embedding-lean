@@ -41,7 +41,7 @@ local notation "Idx" => Fin ((n+1).choose 2)
 local notation "Cov" => StrongDual ℝ (Eu n)
 local notation "Raw" => RealChartSpace (finrank ℝ (ι → Col N))
 
-private theorem measured_reference_columns (b : Basis (Fin n) ℝ Cov)
+theorem measured_reference_columns (b : Basis (Fin n) ℝ Cov)
     (J₀ : Z →L[ℝ] PencilStressCoordinates n) (β₀ : ι → Cov) (mask₀ : ι → ℝ) (g : ι → V) :
     registeredColumnCompression J₀ (fun h => ∑ i, originalMaskedSquareEntry b β₀ mask₀ i h • g i)
       = ∑ i, (originalMaskedSquareRow b J₀ β₀ mask₀ i).smulRight (g i) := by

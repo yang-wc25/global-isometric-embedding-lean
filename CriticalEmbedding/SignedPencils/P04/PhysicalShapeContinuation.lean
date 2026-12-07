@@ -21,6 +21,13 @@ variable {Y V H P : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDim
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
 
+private theorem pivot_pair_smooth {A Y P : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] (R : A →L[ℝ] P) :
+    ContDiff ℝ ∞ (fun z : Y × A => (z.1,R z.2)) :=
+  contDiff_fst.prodMk (ContDiff.comp (f := (Prod.snd : Y × A → A)) (g := (R : A → P))
+    R.contDiff contDiff_snd)
+
 /-- Solve the actual normal coordinates while the rest of the data varies.
 At an ordinary square pencil the solved space is the four-dimensional
 space of maps from its two-dimensional kernel to its two-dimensional
@@ -40,8 +47,7 @@ theorem exists_ordinary_angular_pivot (B : V →L[ℝ] H) (D : P →L[ℝ] (V �
   let V₀ := B.ker →L[ℝ] B.rangeᗮ
   let pair := fun z : Y × V₀ => (z.1,R z.2)
   let K := fun z : Y × V₀ => rankQSchur B (F (pair z))
-  have hpair : ContDiff ℝ ∞ pair :=
-    ((ContinuousLinearMap.fst ℝ Y V₀).prod (R.comp (ContinuousLinearMap.snd ℝ Y V₀))).contDiff
+  have hpair : ContDiff ℝ ∞ pair := pivot_pair_smooth (Y := Y) (A := V₀) R
   have hp₀ : pair (y₀,0) = (y₀,0) := by simp [pair]
   have hbase₀ : F (y₀,0) = B := by simp [hbase]
   have hi : (rankQBlockA B B).IsInvertible := by
@@ -164,7 +170,13 @@ theorem shapeTrivializedPencil_ker (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ C
 
 section SmoothPulledPencil
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private theorem smooth_dual_pullback {X A B : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (g : X → A →L[ℝ] B) (x : X) (hg : ContDiffAt ℝ ∞ g x) :
+    ContDiffAt ℝ ∞ (fun y => (ContinuousLinearMap.compL ℝ A B ℝ).flip (g y)) x :=
+  ContDiffAt.comp (f := g) (g := fun t : A →L[ℝ] B => (ContinuousLinearMap.compL ℝ A B ℝ).flip t) x
+    (ContinuousLinearMap.compL ℝ A B ℝ).flip.contDiff.contDiffAt hg
 
 /-- Smooth dependence of the actual pulled pencil on *both* the full shape
 and the angular label. -/
@@ -172,14 +184,11 @@ theorem shapeTrivializedPencil_smooth (j : S ≃ₗ[ℝ] SymmetricSquare V) (C�
     (hp : (rankQBlockA C₀ C).IsInvertible) (ξ : StrongDual ℝ V) :
     ContDiffAt ℝ ∞ (fun z : (S →L[ℝ] N) × StrongDual ℝ V => shapeTrivializedPencil j C₀ z.1 z.2) (C,ξ) := by
   let E := (InnerProductSpace.toDual ℝ C₀.ker).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  let L : (C₀.ker →L[ℝ] S) →L[ℝ] (StrongDual ℝ S →L[ℝ] StrongDual ℝ C₀.ker) :=
-    (ContinuousLinearMap.compL ℝ C₀.ker S ℝ).flip
   let U := (S →L[ℝ] N) × StrongDual ℝ V
   have hG : ContDiffAt ℝ ∞ (fun z : U => rankQKernelGraph C₀ z.1) (C,ξ) :=
     ContDiffAt.comp (f := (Prod.fst : U → (S →L[ℝ] N))) (g := rankQKernelGraph C₀) (C,ξ)
       (schur_graphs_smooth_at_pivot C₀ C hp).1 contDiffAt_fst
-  have hL : ContDiffAt ℝ ∞ (fun z : U => L (rankQKernelGraph C₀ z.1)) (C,ξ) :=
-    L.contDiff.contDiffAt.comp (C,ξ) hG
+  have hL := smooth_dual_pullback (fun z : U => rankQKernelGraph C₀ z.1) (C,ξ) hG
   have hA : ContDiffAt ℝ ∞ (fun z : U => ambientMixedAngularPencil j z.2) (C,ξ) :=
     (ambientMixedAngularPencil j).contDiff.contDiffAt.comp (C,ξ) contDiffAt_snd
   exact (contDiffAt_const (c:=E)).clm_comp (hL.clm_comp hA)
