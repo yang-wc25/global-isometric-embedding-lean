@@ -344,8 +344,10 @@ private theorem complex_intrinsic_witness_iff (R : Submodule ℝ X)
   have he (z : Fin 2 → ℂ ⊗[ℝ] R) :
       (fun j => e (f z j))=intrinsicComplexMaskedCubicColumn R F β mask d z := by
     funext j
-    exact LinearEquiv.trans_apply (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d)
-      (flattenCubicCoordinates ℂ κ) (f z j)
+    let coords := cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d
+    let flat := flattenCubicCoordinates ℂ κ
+    change (coords.trans flat) (f z j)=flat (coords (f z j))
+    exact LinearEquiv.trans_apply (f z j)
   refine (exists_full_coordinate_span e f).trans (exists_congr fun z => ?_)
   rw [he z]
 

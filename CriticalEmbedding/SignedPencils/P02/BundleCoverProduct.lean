@@ -134,7 +134,10 @@ theorem finite_product_restrict_union_eq_zero {ι : Type*}
     (s : Finset ι) : kRestrict (⋃ i ∈ s, Y i) (∏ i ∈ s, x i) = 0 := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp
+  | empty =>
+    have hU : (⋃ i ∈ (∅ : Finset ι), Y i)=(∅ : Set B) := by simp
+    simpa only [hU, Finset.prod_empty] using
+      (kRestrict_empty_eq_zero (1 : KZero.{u,v} B))
   | @insert i s his ih =>
     rw [Finset.prod_insert his, Finset.set_biUnion_insert]
     exact kRestrict_union_mul_eq_zero (Y i) (⋃ j ∈ s, Y j) (hY i)

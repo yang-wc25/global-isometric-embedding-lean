@@ -108,7 +108,7 @@ theorem normalizedHardyKoszulEdge_compact_sub {m q : ℕ} (hq : 0 < q) (hqm : q 
       hardyCoordinateShift j x = hardyCoordinateShift j (hardyKoszulRadialCorrection hq hqm x)
     exact add_sub_cancel_left _ _
   rw [he]
-  exact (hardyKoszulRadialCorrection_compact hq hqm).clm_comp _
+  exact (hardyKoszulRadialCorrection_compact hq hqm).clm_comp (hardyCoordinateShift j)
 
 theorem normalizedHardyKoszulEdge_basis {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m) (a : Fin m → ℕ) :
     normalizedHardyKoszulEdge hq hqm j (hardyMonomialBasis (hq.trans_le hqm) a) =

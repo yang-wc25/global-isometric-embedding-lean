@@ -25,7 +25,7 @@ private theorem exists_joint_target_section {Y P A : Type*}
     (hv : HasFDerivAt (fun p => K (y₀,p)) D 0) :
     ∃ φ : Y × A → P, φ (y₀,0) = 0 ∧ ∀ᶠ z in 𝓝 (y₀,0),
       ContDiffAt ℝ ∞ φ z ∧ K (z.1,φ z) = z.2 := by
-  obtain ⟨R,hR⟩ := D.exists_rightInverse_of_surjective hD
+  obtain ⟨R,hR⟩ := D.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hD)
   let center : Y × A := (y₀,0)
   let wr := fun z : (Y × A) × A => (z.1.1,R z.2)
   let F := fun z : (Y × A) × A => K (wr z) - z.1.2

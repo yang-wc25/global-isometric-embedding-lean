@@ -1,4 +1,5 @@
 import CriticalEmbedding.SignedPencils.P02.HardySymbolCalculus
+import Mathlib.Analysis.Normed.Group.BallSphere
 
 /-!
 # Antipodal pullback on the surface-measure Hardy space
@@ -16,8 +17,8 @@ namespace CriticalEmbedding.SignedPencils.P02
 open MeasureTheory Set
 
 def hardySphereNeg (m : ℕ) : C(HardySphere m, HardySphere m) :=
-  ⟨fun z => -z, (sphereRotation
-    (LinearIsometryEquiv.neg ℝ : EuclideanSpace ℂ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin m))).continuous⟩
+  let e : EuclideanSpace ℂ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin m) := LinearIsometryEquiv.neg ℝ
+  ⟨sphereRotation e,(sphereRotation e).continuous⟩
 
 @[simp] theorem hardySphereNeg_apply {m : ℕ} (z : HardySphere m) : hardySphereNeg m z = -z := rfl
 
@@ -40,8 +41,12 @@ theorem spherePolynomial_comp_neg {m : ℕ} {f : C(HardySphere m, ℂ)}
   have h : A ≤ A.comap (symbolPullback m) := by
     apply Algebra.adjoin_le
     rintro _ ⟨i,rfl⟩
-    change -(hardySphereCoordinate m i) ∈ A
-    exact A.neg_mem (Algebra.subset_adjoin ⟨i,rfl⟩)
+    change (hardySphereCoordinate m i).comp (hardySphereNeg m) ∈ A
+    have hcoord : (hardySphereCoordinate m i).comp (hardySphereNeg m) = -hardySphereCoordinate m i :=
+      ContinuousMap.ext (fun _ => rfl)
+    rw [hcoord]
+    exact A.neg_mem (Algebra.subset_adjoin
+      (show hardySphereCoordinate m i ∈ Set.range (hardySphereCoordinate m) from ⟨i,rfl⟩))
   exact h hf
 
 def lTwoAntipodal (m : ℕ) :
@@ -167,6 +172,8 @@ theorem sphereMonomial_comp_neg {m : ℕ} (a : Fin m → ℕ) :
     (sphereMonomial a).comp (hardySphereNeg m) = ((-1 : ℂ)^(∑ i, a i)) • sphereMonomial a := by
   apply ContinuousMap.ext
   intro x
+  simp only [ContinuousMap.comp_apply,ContinuousMap.smul_apply,sphereMonomial,ContinuousMap.prod_apply,
+    ContinuousMap.pow_apply]
   change (∏ j, (-x.val j)^a j) = (-1 : ℂ)^(∑ i, a i) * ∏ j, (x.val j)^a j
   calc
     _ = ∏ j, ((-1 : ℂ)^a j * (x.val j)^a j) := by

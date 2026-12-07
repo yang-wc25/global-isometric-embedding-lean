@@ -53,7 +53,8 @@ theorem gapPiece_annihilator {n j : ℕ} (hj : j < n) (hE : finrank ℝ E = n)
   · subst j
     let U := projectiveFullRankSet A n
     let f (y : Y) : U := ⟨y.val, by
-      have h := hY y.property
+      have h : singularGap n 0 (fun i => projectiveSingularValue A i y.val) := hY y.property
+      change 0 < projectiveSingularValue A (n-1) y.val
       simpa only [singularGap, if_true] using h⟩
     have hf : Continuous f := continuous_subtype_val.subtype_mk _
     let L₀ := complexSignLineOver (fun x : U => x.val) continuous_subtype_val
@@ -68,7 +69,7 @@ theorem gapPiece_annihilator {n j : ℕ} (hj : j < n) (hE : finrank ℝ E = n)
   · let k : Fin n := ⟨n-j, by omega⟩
     let U := projectiveCut A k
     let f (y : Y) : U := ⟨y.val, by
-      have h := hY y.property
+      have h : singularGap n j (fun i => projectiveSingularValue A i y.val) := hY y.property
       change projectiveSingularValue A (n-j) y.val < projectiveSingularValue A (n-j-1) y.val
       simpa only [singularGap, if_neg hz] using h⟩
     have hf : Continuous f := continuous_subtype_val.subtype_mk _
@@ -132,7 +133,8 @@ theorem testPlane_local_annihilators {W : Type*} [AddCommGroup W] [Module ℝ W]
           (kClass (complexSignLineOver (fun y : Y j => y.val) continuous_subtype_val) - 1) = 0 := by
   obtain ⟨e,Y,hcover,hclosed,hsub⟩ := testPlaneGapCover hcn A D hD hNo
   refine ⟨e,Y,hcover,hclosed,fun j => ⟨hsub j, ?_, ?_⟩⟩
-  · exact Int.toNat_pos.mpr (gapDeterminant_pos n j (j.isLt.trans_le hcn))
+  · have hpos := gapDeterminant_pos n j (j.isLt.trans_le hcn)
+    omega
   · exact gapPiece_annihilator (j.isLt.trans_le hcn) finrank_euclideanSpace_fin
       (coordinatePencil A D e) (Y j) (hsub j)
 

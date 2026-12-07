@@ -33,7 +33,7 @@ def hilbertCopyInsert (i : ι) : H →L[ℂ] HilbertCopies H ι :=
     (ContinuousLinearMap.single ℂ (fun _ : ι => H) i)
 
 @[simp] theorem hilbertCopyInsert_apply (i : ι) (x : H) (j : ι) :
-    hilbertCopyInsert i x j = Pi.single i x j := rfl
+    hilbertCopyInsert i x j = (Pi.single i x : ι → H) j := rfl
 
 /-- Apply a matrix of actual bounded operators to the finite Hilbert sum. -/
 def matrixAmplification (A : Matrix ι ι (H →L[ℂ] H)) :
@@ -44,7 +44,7 @@ def matrixAmplification (A : Matrix ι ι (H →L[ℂ] H)) :
 @[simp] theorem matrixAmplification_apply (A : Matrix ι ι (H →L[ℂ] H))
     (x : HilbertCopies H ι) (i : ι) :
     matrixAmplification A x i = ∑ j, A i j (x j) := by
-  simp [matrixAmplification, Pi.single_apply, eq_comm]
+  simp [matrixAmplification, Pi.single_apply, Finset.sum_ite_irrel, eq_comm]
 
 theorem matrixAmplification_add (A B : Matrix ι ι (H →L[ℂ] H)) :
     matrixAmplification (A+B) = matrixAmplification A + matrixAmplification B := by
@@ -64,7 +64,11 @@ theorem matrixAmplification_one :
   apply (PiLp.continuousLinearEquiv 2 ℂ (fun _ : ι => H)).injective
   funext i
   change matrixAmplification (1 : Matrix ι ι (H →L[ℂ] H)) x i = x i
-  simp [matrixAmplification_apply, Matrix.one_apply]
+  rw [matrixAmplification_apply,Finset.sum_eq_single i]
+  · simp [Matrix.one_apply]
+  · intro j _ hji
+    simp [Matrix.one_apply,hji.symm]
+  · simp
 
 theorem matrixAmplification_mul (A B : Matrix ι ι (H →L[ℂ] H)) :
     matrixAmplification (A*B) = matrixAmplification A * matrixAmplification B := by
@@ -134,36 +138,41 @@ theorem sphereMatrixToeplitz_mul_sub_compact (hm : 0 < m)
     IsCompactOperator (sphereMatrixToeplitz A * sphereMatrixToeplitz B -
       sphereMatrixToeplitz (A*B)) := by
   let T := sphereToeplitzMap m
-  let D : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
-    (fun i j => T (A i j)) * (fun i j => T (B i j)) - (fun i j => T ((A*B) i j))
-  have hD (i j : ι) : IsCompactOperator (D i j) := by
-    change IsCompactOperator ((∑ k, T (A i k) * T (B k j)) - T (∑ k, A i k * B k j))
-    rw [map_sum, ← Finset.sum_sub_distrib]
+  let P : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T (A i j)
+  let Q : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T (B i j)
+  let R : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T ((A*B) i j)
+  have hD (i j : ι) : IsCompactOperator ((P*Q-R) i j) := by
+    simp only [Matrix.sub_apply,Matrix.mul_apply,P,Q,R,map_sum,← Finset.sum_sub_distrib]
     change (∑ k, T (A i k) * T (B k j) - T (A i k * B k j)) ∈
       compactOperator (RingHom.id ℂ) _ _
     apply Submodule.sum_mem
     intro k _
     exact sphereToeplitz_mul_sub_compact hm (A i k) (B k j)
-  have h := matrixAmplification_compact D hD
-  have he : matrixAmplification D = sphereMatrixToeplitz A * sphereMatrixToeplitz B -
-      sphereMatrixToeplitz (A*B) := by
-    change matrixAmplificationHom D = _
-    rw [D, map_sub, map_mul]
-    rfl
-  rwa [he] at h
+  have he : matrixAmplification (P*Q-R) =
+      sphereMatrixToeplitz A * sphereMatrixToeplitz B - sphereMatrixToeplitz (A*B) :=
+    (map_sub (matrixAmplificationHom (H := sphereHardySpace m) (ι := ι)) (P*Q) R).trans
+      (congrArg (fun B' => B' - matrixAmplification R) (matrixAmplification_mul P Q))
+  exact he ▸ matrixAmplification_compact (P*Q-R) hD
+
+private theorem compact_sub_congr_right {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (P Q R : H →L[ℂ] H) (h : Q=R) (hk : IsCompactOperator (P-Q)) : IsCompactOperator (P-R) :=
+  h ▸ hk
+
+private theorem sphereMatrixToeplitz_inverse_defect (hm : 0 < m)
+    (A B : Matrix ι ι C(HardySphere m, ℂ)) (h : A*B=1) :
+    IsCompactOperator (sphereMatrixToeplitz A * sphereMatrixToeplitz B - 1) :=
+  compact_sub_congr_right _ (sphereMatrixToeplitz (A*B)) 1
+    ((congrArg (fun D : Matrix ι ι C(HardySphere m,ℂ) => sphereMatrixToeplitz D) h).trans
+      sphereMatrixToeplitz_one) (sphereMatrixToeplitz_mul_sub_compact hm A B)
 
 /-- A pointwise inverse continuous matrix symbol gives an actual Fredholm
 operator on the finite Hilbert sum, using its inverse symbol as parametrix. -/
 theorem sphereMatrixToeplitz_fredholm (hm : 0 < m)
     (A B : Matrix ι ι C(HardySphere m, ℂ)) (hleft : B*A = 1) (hright : A*B = 1) :
     (sphereMatrixToeplitz A).IsFredholm := by
-  apply fredholm_of_compact_parametrix (sphereMatrixToeplitz A) (sphereMatrixToeplitz B)
-  · have h := sphereMatrixToeplitz_mul_sub_compact hm B A
-    rw [hleft, sphereMatrixToeplitz_one] at h
-    exact h
-  · have h := sphereMatrixToeplitz_mul_sub_compact hm A B
-    rw [hright, sphereMatrixToeplitz_one] at h
-    exact h
+  exact fredholm_of_compact_parametrix (sphereMatrixToeplitz A) (sphereMatrixToeplitz B)
+    (sphereMatrixToeplitz_inverse_defect hm B A hleft)
+    (sphereMatrixToeplitz_inverse_defect hm A B hright)
 
 end SphereMatrices
 
@@ -179,6 +188,7 @@ def operatorMatrixSymbol (U : HardySphere m → E →L[ℂ] E) (hU : Continuous 
   fun i j => ⟨fun z => LinearMap.toMatrix (Module.finBasis ℂ E) (Module.finBasis ℂ E)
     (U z).toLinearMap i j, by
       let b := Module.finBasis ℂ E
+      simp_rw [LinearMap.toMatrix_apply]
       change Continuous (fun z => b.repr (U z (b j)) i)
       have h := (continuous_apply i).comp
         (b.equivFun.toContinuousLinearEquiv.continuous.comp
@@ -192,8 +202,10 @@ theorem operatorMatrixSymbol_comp (U V : HardySphere m → E →L[ℂ] E)
   ext i j z
   change LinearMap.toMatrix (Module.finBasis ℂ E) (Module.finBasis ℂ E)
     ((U z).toLinearMap.comp (V z).toLinearMap) i j = _
-  rw [LinearMap.toMatrix_comp]
-  simp [operatorMatrixSymbol, Matrix.mul_apply]
+  let b := Module.finBasis ℂ E
+  rw [LinearMap.toMatrix_comp b b b (U z).toLinearMap (V z).toLinearMap]
+  simp only [Matrix.mul_apply,ContinuousMap.sum_apply,ContinuousMap.mul_apply,operatorMatrixSymbol,
+    ContinuousMap.coe_mk]
 
 theorem operatorMatrixSymbol_one :
     operatorMatrixSymbol (fun _ : HardySphere m => (1 : E →L[ℂ] E)) continuous_const = 1 := by
@@ -201,7 +213,13 @@ theorem operatorMatrixSymbol_one :
   change LinearMap.toMatrix (Module.finBasis ℂ E) (Module.finBasis ℂ E)
     (LinearMap.id : E →ₗ[ℂ] E) i j = _
   rw [LinearMap.toMatrix_id]
-  simp [Matrix.one_apply]
+  by_cases h : i=j <;> simp [Matrix.one_apply,h]
+
+private theorem operatorMatrixSymbol_of_pointwise_one (U : HardySphere m → E →L[ℂ] E)
+    (hU : Continuous U) (hone : ∀z, U z=1) : operatorMatrixSymbol U hU=1 := by
+  have he : U=(fun _ => (1 : E →L[ℂ] E)) := funext hone
+  subst U
+  exact operatorMatrixSymbol_one
 
 /-- No inner product is imposed on the original stabilizing bundle fiber:
 the matrix acts on a genuine Hilbert direct sum after taking its finite
@@ -210,13 +228,11 @@ theorem operatorMatrixSymbol_fredholm (hm : 0 < m)
     (U V : HardySphere m → E →L[ℂ] E) (hU : Continuous U) (hV : Continuous V)
     (hleft : ∀ z, (V z).comp (U z) = 1) (hright : ∀ z, (U z).comp (V z) = 1) :
     (sphereMatrixToeplitz (operatorMatrixSymbol U hU)).IsFredholm := by
-  apply sphereMatrixToeplitz_fredholm hm _ (operatorMatrixSymbol V hV)
-  · rw [← operatorMatrixSymbol_comp]
-    have he : (fun z => (V z).comp (U z)) = fun _ => (1 : E →L[ℂ] E) := funext hleft
-    simp only [he, operatorMatrixSymbol_one]
-  · rw [← operatorMatrixSymbol_comp]
-    have he : (fun z => (U z).comp (V z)) = fun _ => (1 : E →L[ℂ] E) := funext hright
-    simp only [he, operatorMatrixSymbol_one]
+  exact sphereMatrixToeplitz_fredholm hm (operatorMatrixSymbol U hU) (operatorMatrixSymbol V hV)
+    ((operatorMatrixSymbol_comp V U hV hU).symm.trans
+      (operatorMatrixSymbol_of_pointwise_one _ _ hleft))
+    ((operatorMatrixSymbol_comp U V hU hV).symm.trans
+      (operatorMatrixSymbol_of_pointwise_one _ _ hright))
 
 end FiniteOperatorSymbols
 

@@ -27,7 +27,7 @@ theorem exists_smooth_schur_level_identification {Y P A : Type*}
     ∃ θ : Y × P → P, (fun p => θ (y₀,p)) =ᶠ[𝓝 p₀] id ∧
       ∀ᶠ z in 𝓝 (y₀,p₀), ContDiffAt ℝ ∞ θ z ∧ S (z.1,θ z) = S (y₀,z.2) ∧
         (fderiv ℝ (fun p => θ (z.1,p)) z.2).IsInvertible := by
-  obtain ⟨R,hR⟩ := D.exists_rightInverse_of_surjective hd
+  obtain ⟨R,hR⟩ := D.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hd)
   let o := (y₀,p₀)
   let src := fun z : (Y × P) × A => (z.1.1,z.1.2+R z.2)
   let ref := fun z : (Y × P) × A => (y₀,z.1.2)

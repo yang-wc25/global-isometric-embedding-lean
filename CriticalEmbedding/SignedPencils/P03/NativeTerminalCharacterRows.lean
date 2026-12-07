@@ -309,7 +309,7 @@ theorem nativeTerminalScoreFloor_integer_jets (hraw : ∀ i, ContMDiff I 𝓘(�
 /-- The native directions window already contains the exact held
 window with the same coupling interval. Forget only the two additional
 rank predicates while extracting the original C05 floor. -/
-private theorem nativeExact_of_basic_window
+theorem nativeExact_of_basic_window
     (hw : NativeBasicRankWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code) :
     NativeExactHeldWindow D raw z m ρ sf θ d ds b₀ metric lo hi δ C code := by
   obtain ⟨t,K,a,κ,ha,hκ,hK,hsrc,hcov,hjet,hs,pay⟩ := hw

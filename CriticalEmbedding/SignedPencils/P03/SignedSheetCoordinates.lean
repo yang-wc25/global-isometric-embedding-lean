@@ -314,6 +314,69 @@ private theorem dual_dimension_eq_kernel
     dualEquiv.symm.finrank_eq.trans Subspace.dual_finrank_eq
   omega
 
+/-- A rank function and an open-point predicate specify the local sheet.
+The operator data can therefore be changed through an equality of the
+rank functions before the sheet coordinates are opened. -/
+private def arcSheetAt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (P : Submodule ℝ V) (r : ℕ) (rank : V → ℕ) (guard : V → Prop) (ξ : V) : Prop :=
+  ∃ d : ℕ, d + r*r = finrank ℝ P ∧
+    ∃ (φ : (Fin d → ℝ) → P) (read : P →L[ℝ] (Fin d → ℝ))
+      (U : Set (Fin d → ℝ)) (O : Set P),
+      IsOpen U ∧ 0∈U ∧ IsOpen O ∧ 0∈O ∧ φ 0=0 ∧ AnalyticOnNhd ℝ φ U ∧
+      BijOn φ U (O ∩ {p : P | rank (ξ+p)=r}) ∧
+      (∀ y∈U, read (φ y)=y) ∧ (∀ p∈O, rank (ξ+p)=r → φ (read p)=p) ∧
+      ∀ p∈O, guard (ξ+p)
+
+/-- The arc is built and all its sheets are opened in one fixed pair
+of operator spaces, before substituting the physical dual and kernel. -/
+private theorem affine_pencil_arc_of_local_sheets
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {k r : ℕ} (hr : r≤k) (A : V →L[ℝ] (V →L[ℝ] W)) (ξ₀ : V)
+    (P : Submodule ℝ V) (value : V → ℝ) (hv : Continuous value)
+    (hsq : finrank ℝ V=finrank ℝ W) (hk : finrank ℝ (A ξ₀).ker=k)
+    (hs : 0<value ξ₀)
+    (hn : Function.Surjective ((rankQNormalBlock (A ξ₀)).comp (A.comp P.subtypeL))) :
+    let rank := fun ξ : V => finrank ℝ (A ξ).ker
+    let guard := fun ξ : V => 0<value ξ ∧
+      Function.Surjective ((rankQNormalBlock (A ξ)).comp (A.comp P.subtypeL))
+    ∃ γ : ℝ → P, γ 0=0 ∧ AnalyticAt ℝ γ 0 ∧
+      ∀ᶠ t in 𝓝[≠] (0 : ℝ), arcSheetAt P r rank guard (ξ₀+(γ t : V)) := by
+  intro rank guard
+  let D := A.comp P.subtypeL
+  let shift : P → V := fun p => ξ₀+(p : V)
+  let G := {p : P | 0<value (shift p)}
+  have hsh : Continuous shift := continuous_const.add P.subtypeL.continuous
+  have ho : IsOpen G := isOpen_Ioi.preimage (hv.comp hsh)
+  have hG : (0 : P)∈G := by
+    change 0<value (ξ₀+((0 : P) : V))
+    simpa only [Submodule.coe_zero,add_zero] using hs
+  have he (p : P) : A (shift p)=A ξ₀+D p := map_add A ξ₀ (p : V)
+  obtain ⟨γ,hγ₀,hγ,near⟩ := guarded_transverse_exact_corank_arc hr (A ξ₀) hsq hk D hn G (ho.mem_nhds hG)
+  refine ⟨γ,hγ₀,hγ,?_⟩
+  apply near.mono
+  intro t ht
+  have hrt : finrank ℝ (A (shift (γ t))).ker=r := by
+    rw [he]
+    exact ht.1
+  have hnt : Function.Surjective ((rankQNormalBlock (A (shift (γ t)))).comp D) := by
+    rw [he]
+    exact ht.2.2
+  exact affine_pencil_exact_corank_local_sheet A (shift (γ t)) P value hv hsq ht.2.1 hrt hnt
+
+/-- The Riesz and angular readings have the same rank function at
+every covector. This avoids transport of each dependent normal target. -/
+private theorem physical_sheet_rank_function
+    {X S E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (C : S →L[ℝ] E) :
+    (fun ξ : StrongDual ℝ X => finrank ℝ (mixedStressRieszPencil j C ξ).ker)=
+      (fun ξ : StrongDual ℝ X => finrank ℝ (mixedStressPencil j C ξ).ker) := by
+  funext ξ
+  exact congrArg (fun K : Submodule ℝ (StrongDual ℝ X) => finrank ℝ K)
+    (mixedStressRieszPencil_ker j C ξ)
+
 /-- The signed physical sheet obtained from the high node is an actual
 open patch in the allowed real affine plane. Each sufficiently small
 nonzero opening has a chart on *all* local ordinary or higher exact-r
@@ -344,14 +407,21 @@ theorem physical_signed_exact_corank_sheet_coordinates
           ∀ p ∈ O, 0 < s * mixedStressPencil j C (ξ + p) (ξ + p) τ ∧
             Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ + p))).comp
               ((mixedStressRieszPencil j C).comp P.subtypeL)) := by
-  have hsquare := dual_dimension_eq_kernel (X := X) C hC hdim
-  obtain ⟨γ,hzero,hanalytic,hnear⟩ := physical_signed_transverse_exact_corank_arc
-    (P := P) (X := X) (S := S) (E := E) (k := k) (r := r)
-    hr j C hC hdim ξ₀ (P.subtypeL : P →L[ℝ] StrongDual ℝ X) τ s hsign hhigh hn
-  refine ⟨γ,hzero,hanalytic,?_⟩
-  exact hnear.mono fun t ht =>
-    physical_exact_corank_local_sheet (X := X) (S := S) (E := E) (r := r)
-      j C (ξ₀ + (γ t : StrongDual ℝ X)) P τ s hsquare ht.2.1 ht.1 ht.2.2
+  let A : StrongDual ℝ X →L[ℝ] (StrongDual ℝ X →L[ℝ] C.ker) := mixedStressRieszPencil j C
+  let rank := fun ξ : StrongDual ℝ X => finrank ℝ (mixedStressPencil j C ξ).ker
+  let value := fun ξ : StrongDual ℝ X => s * mixedStressPencil j C ξ ξ τ
+  let guard := fun ξ : StrongDual ℝ X => 0<value ξ ∧
+    Function.Surjective ((rankQNormalBlock (A ξ)).comp (A.comp P.subtypeL))
+  change ∃ γ : ℝ → P, γ 0=0 ∧ AnalyticAt ℝ γ 0 ∧
+    ∀ᶠ t in 𝓝[≠] (0 : ℝ), arcSheetAt P r rank guard (ξ₀+(γ t : StrongDual ℝ X))
+  have hv : Continuous value := continuous_const.mul
+    (((mixedStressAngularPencil j C).continuous.clm_apply continuous_id).clm_apply continuous_const)
+  have hsq : finrank ℝ (StrongDual ℝ X)=finrank ℝ C.ker := dual_dimension_eq_kernel (X := X) C hC hdim
+  have he : (fun ξ : StrongDual ℝ X => finrank ℝ (A ξ).ker)=rank := physical_sheet_rank_function j C
+  have hk : finrank ℝ (A ξ₀).ker=k := (congrFun he ξ₀).trans hhigh
+  rw [← he]
+  exact affine_pencil_arc_of_local_sheets (V := StrongDual ℝ X) (W := C.ker)
+    (k := k) (r := r) hr A ξ₀ P value hv hsq hk hsign hn
 
 end CriticalEmbedding.SignedPencils.P03
 

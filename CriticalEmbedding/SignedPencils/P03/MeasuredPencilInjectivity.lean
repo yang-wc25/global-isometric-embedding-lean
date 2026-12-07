@@ -74,8 +74,9 @@ theorem rankKernelGraph_hasFDerivAt_self (B : W →L[ℝ] E) :
   have hpost := (hasFDerivAt_const (𝕜 := ℝ) (rankQRangeSection B) B).clm_comp hprod
   have h := (hasFDerivAt_const (𝕜 := ℝ) B.ker.subtypeL B).sub
     hpost
-  simpa only [ContinuousLinearMap.comp_zero,add_zero,zero_sub,
-    rankQKernelGraph,kernelGraphDifferential] using h
+  convert! h using 1 <;>
+    simp only [ContinuousLinearMap.comp_zero,add_zero,zero_sub,
+      rankQKernelGraph,kernelGraphDifferential,inverseBlock,Pi.sub_apply]
 
 @[simp] theorem rankKernelGraph_self (B : W →L[ℝ] E) :
     rankQKernelGraph B B = B.ker.subtypeL := by
@@ -171,8 +172,11 @@ theorem original_kernel_restriction_rank_lower {p : ℕ}
   have hbase : HasFDerivAt (rankQKernelGraph B) (kernelGraphDifferential B) (C x) :=
     rankKernelGraph_hasFDerivAt_self B
   have hgraph : HasFDerivAt (fun y : P × M => rankQKernelGraph B (C y))
-      ((kernelGraphDifferential B).comp (fderiv ℝ C x)) x :=
-    hbase.comp (f := C) x hC.hasFDerivAt
+      ((kernelGraphDifferential B).comp (fderiv ℝ C x)) x := by
+    apply HasFDerivAt.comp (f := C) (g := rankQKernelGraph B)
+      (g' := kernelGraphDifferential B) x
+    · convert! hbase using 1
+    · exact hC.hasFDerivAt
   have hfull := hR.hasFDerivAt.clm_comp hgraph
   have hi : HasFDerivAt (fun q : P => (q,x.2)) (ContinuousLinearMap.inl ℝ P M) x.1 :=
     (hasFDerivAt_id x.1).prodMk (hasFDerivAt_const x.2 x.1)

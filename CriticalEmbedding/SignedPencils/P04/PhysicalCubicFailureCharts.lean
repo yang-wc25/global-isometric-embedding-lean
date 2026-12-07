@@ -95,8 +95,14 @@ theorem physical_failure_low_rank_combination (X F : Matrix ι (Fin 96) ℂ)
     intro a b
     change (∑ i, c i • physicalAlternatingMatrices X F i) b a = LinearMap.toMatrix' L a b
     simp only [L,LinearMap.toMatrix'_apply,Matrix.sum_apply,Matrix.smul_apply,LinearMap.sum_apply,
-      LinearMap.smul_apply,Finset.sum_apply,Pi.smul_apply] <;>
-      apply Finset.sum_congr rfl <;> intros <;> rfl
+      LinearMap.smul_apply]
+    calc
+      _ = ∑ i, (c i • (B i) (Pi.single b 1)) a := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rfl
+      _ = _ := (map_sum (LinearMap.proj a : (Fin 96 → ℝ) →ₗ[ℝ] ℝ)
+        (fun i => c i • (B i) (Pi.single b 1)) Finset.univ).symm
   refine ⟨c,hc,?_⟩
   change M.rank ≤ 2
   rw [← M.rank_transpose,he]
