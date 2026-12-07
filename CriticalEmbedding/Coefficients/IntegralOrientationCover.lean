@@ -191,8 +191,9 @@ theorem continuous_deck : Continuous T.deck := by
   intro x
   let t := T.core.localTriv (T.atPoint x.proj)
   have hx : x∈t.source := t.mem_source.mpr (T.contains x.proj)
-  have near : T.deck ⁻¹' t.source ∈𝓝 x := (t.open_source.mem_nhds hx).mono fun y hy =>
-    t.mem_source.mpr (t.mem_source.mp hy)
+  have near : T.deck ⁻¹' t.source ∈𝓝 x := by
+    filter_upwards [t.open_source.mem_nhds hx] with y hy
+    exact t.mem_source.mpr (t.mem_source.mp hy)
   apply (t.toOpenPartialHomeomorph.continuousAt_iff_continuousAt_comp_left near).mpr
   have ht : ContinuousAt t x := t.continuousOn.continuousAt (t.open_source.mem_nhds hx)
   have cf : Continuous flip := continuous_of_discreteTopology

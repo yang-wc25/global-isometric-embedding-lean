@@ -116,7 +116,9 @@ def subComplex (τ : X ⟶ X) (U : Set X) : ChainComplex IntMod ℕ :=
       exact LinearMap.ext fun q => Subtype.ext (boundary_squared τ q.val))
 
 @[simp] theorem subComplex_d (τ : X ⟶ X) (U : Set X) (k : ℕ) :
-    (subComplex τ U).d (k+1) k=ModuleCat.ofHom (subD τ U k) := ChainComplex.of_d _ _ _
+    (subComplex τ U).d (k+1) k=ModuleCat.ofHom (subD τ U k) :=
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (inside τ U j))
+    (fun j : ℕ => ModuleCat.ofHom (subD τ U j)) k
 
 /-- The supported complex is the actual signed complex of the original
 invariant subspace, with its restricted original deck map. -/

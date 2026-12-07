@@ -44,7 +44,7 @@ theorem on_integral_atoms {M : Type*} [AddCommGroup M] [Module ℤ M]
     apply Finsupp.lhom_ext
     intro σ a
     have ha : Finsupp.single σ a=a • atom σ := by simp [atom,Finsupp.smul_single]
-    rw [ha,map_smul,map_smul,h]
+    rw [ha,f.map_smul,g.map_smul,h]
   exact DFunLike.congr_fun e c
 
 def pack (X : TopCat.{0}) (k : ℕ) : SingularChain X k →ₗ[ℤ] (Native X).X k :=
@@ -75,10 +75,8 @@ theorem single_pack (σ : Simplex X k) :
   intro z
   have he : Finsupp.single σ z=z • atom σ := by simp [atom,Finsupp.smul_single]
   let j := (TopCat.toSSet.obj X).ιChainComplex (R := IntObject) σ
-  calc
-    pack X k (Finsupp.single σ z)=z • j 1 := by rw [he,map_smul,pack_atom]
-    _ = j (z • (1:ℤ)) := (j.hom.map_smul z 1).symm
-    _ = j z := by simp
+  rw [he,(pack X k).map_smul,pack_atom]
+  simpa only [smul_eq_mul,mul_one] using (j.hom.map_smul z (1:ℤ)).symm
 
 theorem unpack_pack (X : TopCat.{0}) (k : ℕ) (c : SingularChain X k) : unpack X k (pack X k c)=c := by
   refine on_atoms ((unpack X k).hom.comp (pack X k)) LinearMap.id ?_ c
@@ -128,7 +126,9 @@ def complex (X : TopCat.{0}) : ChainComplex IntMod ℕ :=
 @[simp] theorem complex_d (X : TopCat.{0}) (k : ℕ) :
     (complex X).d (k+1) k=ModuleCat.ofHom (differential X k) := by
   unfold complex
-  exact ChainComplex.of_d _ _ _
+  exact ChainComplex.of_d
+    (fun j : ℕ => ModuleCat.of ℤ (SingularChain X j))
+    (fun j : ℕ => ModuleCat.ofHom (differential X j)) k
 
 /-- The concrete signed complex is naturally isomorphic to the original
 categorical singular chain complex, including in degrees zero and one. -/
@@ -242,8 +242,8 @@ def relativeIso (P : TopPair.{0}) : relative P ≅ nativeRelative P where
     simp
   inv_hom_id := by
     letI : Epi (nativeProjection P) := by
-      unfold nativeProjection
-      infer_instance
+      exact Cofork.IsColimit.epi
+        ((LocalRelativeHomology.singularPair P).isColimitCokernelCoforkChainComplex IntObject)
     apply (cancel_epi (nativeProjection P)).mp
     rw [← Category.assoc,(nativeToRelative P).property,Category.assoc,relativeToNative_projection]
     simp

@@ -74,6 +74,38 @@ section RealOrComplexChart
 variable {K X : Type*} [NontriviallyNormedField K] [NormedAlgebra ℝ K]
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {p n k m t u r : ℕ}
 
+private theorem liftThroughMarking {P E W F J G : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup J] [NormedSpace ℝ J] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (mark : F × W → G) (hmark : ContDiff ℝ ∞ mark) (B : P × E → F) (jet : P × E → J)
+    (U : Set (P × E)) (hU : IsOpen U) (hB : ContDiffOn ℝ ∞ B U) (hj : ContDiffOn ℝ ∞ jet U)
+    (lift : ∀ z∈U, ∀ v : J, ∃ y : P, fderiv ℝ jet z (y,0)=v ∧ fderiv ℝ B z (y,0)=0) :
+    let pull : (P × (E × W)) →L[ℝ] (P × E) := ordinarySourcePullback
+    let T := pull ⁻¹' U
+    let D := fun z : P × (E × W) => mark (B (pull z),z.2.2)
+    let read := fun z : P × (E × W) => jet (pull z)
+    IsOpen T ∧ ContDiffOn ℝ ∞ D T ∧ ContDiffOn ℝ ∞ read T ∧ ∀ z ∈ T, ∀ v : J,
+      ∃ y : P, fderiv ℝ read z (y,0) = v ∧ fderiv ℝ D z (y,0) = 0 := by
+  intro pull T D read
+  let data (z : P × (E × W)) := (B (pull z),z.2.2)
+  have hT := hU.preimage pull.continuous
+  have hdata : ContDiffOn ℝ ∞ data T :=
+    (hB.comp pull.contDiff.contDiffOn (fun _ hz => hz)).prodMk
+      ((contDiff_snd.comp contDiff_snd).contDiffOn)
+  refine ⟨hT,hmark.comp_contDiffOn hdata,hj.comp pull.contDiff.contDiffOn (fun _ hz => hz),?_⟩
+  intro z hz v
+  obtain ⟨y,hy,hd⟩ := ordinary_lift_with_extra_witness (W := W) jet B z
+    ((hj.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
+    ((hB.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)) (lift (pull z) hz) v
+  have hD := HasFDerivAt.comp (g := mark) (f := data) z (hmark.differentiable (by simp) (data z)).hasFDerivAt
+    ((hdata.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
+  refine ⟨y,hy,?_⟩
+  rw [show fderiv ℝ D z = _ from hD.fderiv]
+  change fderiv ℝ mark (data z) (fderiv ℝ data z (y,0)) = 0
+  rw [show fderiv ℝ data z (y,0) = 0 from hd]
+  exact (fderiv ℝ mark (data z)).map_zero
+
 private theorem basicMarkedLifts (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ Fin k)
     (f : (Fin r ⊕ Fin (t-r)) ≃ Fin t) (B : (Fin p → ℝ) × X → Matrix (Fin n) (Fin k) K)
     (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ)
@@ -86,27 +118,9 @@ private theorem basicMarkedLifts (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ F
     let D := fun z : (Fin p → ℝ) × (X × W) => basicRestrictionChart e j f (B (pull z)) z.2.2
     let read := fun z : (Fin p → ℝ) × (X × W) => jet (pull z)
     IsOpen T ∧ ContDiffOn ℝ ∞ D T ∧ ContDiffOn ℝ ∞ read T ∧ ∀ z ∈ T, ∀ v : Fin m → Fin n → ℝ,
-      ∃ y : Fin p → ℝ, fderiv ℝ read z (y,0) = v ∧ fderiv ℝ D z (y,0) = 0 := by
-  intro W pull T D read
-  let data := fun z : (Fin p → ℝ) × (X × W) => (B (pull z),z.2.2)
-  have hT := hU.preimage pull.continuous
-  have hdata : ContDiffOn ℝ ∞ data T :=
-    (hB.comp pull.contDiff.contDiffOn (fun _ hz => hz)).prodMk (by fun_prop)
-  let chart := fun q : Matrix (Fin n) (Fin k) K × W => basicRestrictionChart e j f q.1 q.2
-  have hchart : ContDiff ℝ ∞ chart := contDiff_basicRestrictionChart (K := K) e j f
-  refine ⟨hT,hchart.comp_contDiffOn hdata,hj.comp pull.contDiff.contDiffOn (fun _ hz => hz),?_⟩
-  intro z hz v
-  have hh := ordinary_lift_with_extra_witness (W := W) jet B z
-    ((hj.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
-    ((hB.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)) (hlift (pull z) hz) v
-  obtain ⟨y,hy,hd⟩ := hh
-  have hdiff : DifferentiableAt ℝ chart (data z) := hchart.differentiable (by simp) _
-  have hD := HasFDerivAt.comp (g := chart) (f := data) z hdiff.hasFDerivAt
-    ((hdata.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
-  refine ⟨y,hy,?_⟩
-  rw [show fderiv ℝ D z = _ from hD.fderiv]
-  change fderiv ℝ _ (data z) (fderiv ℝ data z (y,0)) = 0
-  rw [show fderiv ℝ data z (y,0) = 0 from hd,map_zero]
+      ∃ y : Fin p → ℝ, fderiv ℝ read z (y,0) = v ∧ fderiv ℝ D z (y,0) = 0 :=
+  liftThroughMarking (fun q : Matrix (Fin n) (Fin k) K × BasicRestrictionParameters K t u r =>
+    basicRestrictionChart e j f q.1 q.2) (contDiff_basicRestrictionChart (K := K) e j f) B jet U hU hB hj hlift
 
 private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ Fin k)
     (f : (Fin r ⊕ Fin (t-r)) ≃ Fin t) (B : (Fin p → ℝ) × X → RectBlock n k)
@@ -142,8 +156,9 @@ private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪
         ((hD.contDiffAt (hT.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
       rw [show fderiv ℝ Q z = _ from h.fderiv]
       change fderiv ℝ pack (D z) (fderiv ℝ D z (y,0)) = 0
-      rw [show fderiv ℝ D z (y,0) = 0 from hd,map_zero]
-    · rw [Module.finrank_prod]
+      rw [show fderiv ℝ D z (y,0) = 0 from hd]
+      exact (fderiv ℝ pack (D z)).map_zero
+    · rw [Module.finrank_prod,Fintype.card_fin]
       exact hfee
   apply measure_mono_null _ hnull
   rintro y ⟨x,hx,w,hn,hz⟩

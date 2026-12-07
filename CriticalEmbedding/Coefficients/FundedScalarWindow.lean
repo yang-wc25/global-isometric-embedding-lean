@@ -62,7 +62,7 @@ theorem ae_funded_scalar_window (htail : 6400*(2048+1) ≤ n) (hq : q = (n-1).ch
       (∀ a, x ∈ disabled a → LinearIndependent ℝ (fun j : {j : Fin q // j ∉ fundedPositions full a} => actual j.val))) →
     ∀ opt : RetainedOldLineName n → M → ℝ, (∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (opt i)) →
       MaterialDeletedSquares (I := I) (fun x i => F i x) opt d ((123*n+39)/40) →
-    let fb : RetainedOldLineName n := .inl ⟨0,by omega : 0<2*n⟩
+    let fb : RetainedOldLineName n := .inl ⟨0,(by omega : 0<2*n)⟩
     let tag (s : RetainedSite n q) := boundedOldTag fb (ren (upperSiteLabel s))
     let star := retainedPointStar (n := n) (by omega : 0<n)
     let P := fun x => fiberGram (fun i => atlasFirstSection atlas b (G (.inl i)) x)

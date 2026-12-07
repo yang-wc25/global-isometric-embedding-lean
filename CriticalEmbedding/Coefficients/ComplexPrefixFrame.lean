@@ -289,7 +289,7 @@ theorem contDiff_causalTable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ
   | inl i =>
     apply contDiff_pi.mpr
     intro j
-    simpa only [causalTable,appendOrdinary_initial,Function.comp_apply] using
+    simpa only [causalTable,appendOrdinary_initial,Function.comp_def] using
       (contDiff_pi.mp (contDiff_pi.mp hb i) j).comp (contDiff_fst : ContDiff ℂ ∞ (@Prod.fst X (Fin l → Fin n → ℂ)))
   | inr j =>
     simp only [causalTable,appendOrdinary_earlier]
@@ -461,8 +461,8 @@ theorem squareRow_real (x : Fin a → ℝ) :
   let P : Matrix (Fin a) (Fin a) ℝ := materialStressEntries a (Pi.single j 1)
   let Q : Matrix (Fin a) (Fin a) ℂ := stressEntries a (Pi.single j 1)
   have entry (b c : Fin a) : Q b c=Complex.ofReal (P b c) := by
-    change Pi.single j (1 : ℂ) (stressCoordinateIndex a (Sym2.mk b c)) =
-      Complex.ofReal (Pi.single j (1 : ℝ) (stressCoordinateIndex a (Sym2.mk b c)))
+    change (Pi.single j (1 : ℂ) : Fin (slots a) → ℂ) (stressCoordinateIndex a (Sym2.mk b c)) =
+      Complex.ofReal ((Pi.single j (1 : ℝ) : Fin (slots a) → ℝ) (stressCoordinateIndex a (Sym2.mk b c)))
     by_cases he : stressCoordinateIndex a (Sym2.mk b c)=j
     · simp [Pi.single_apply,he]
     · simp [Pi.single_apply,he,Ne.symm he]
@@ -537,7 +537,9 @@ theorem affine_nextVariation (A : FiniteJetAtlas I M)
   have hfix : special D = 0 := by
     funext i
     change (Pi.single (names (.inr ())) ((0:ℝ),v) : J → ℝ × F) (names (.inl i)) = 0
-    have hne : names (.inl i) ≠ names (.inr ()) := fun he => Sum.noConfusion (names.injective he)
+    have hne : names (.inl i) ≠ names (.inr ()) := by
+      intro he
+      cases names.injective he
     simp [Pi.single_apply,hne,Ne.symm hne]
   have hlast : last D = realCoefficientSlice n v := by
     change realCoefficientSlice n (((Pi.single (names (.inr ())) ((0:ℝ),v) : J → ℝ × F) (names (.inr ()))).2) = _
@@ -600,7 +602,10 @@ theorem ae_affine_isolate_reserve {C : ℕ} {D : Type*} [Countable D]
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
   have hs : DifferentiableAt ℝ (fun s => raw (s,x)) t :=
     DifferentiableAt.comp (f := fun s : Fin p → ℝ => (s,x)) (g := raw) t hd pair
-  rw [(read.hasFDerivAt.comp t hs.hasFDerivAt).fderiv]
+  have hread : HasFDerivAt (fun s => read (raw (s,x)))
+      (read.comp (fderiv ℝ (fun s => raw (s,x)) t)) t :=
+    HasFDerivAt.comp (g := fun v => read v) (f := fun s => raw (s,x)) t read.hasFDerivAt hs.hasFDerivAt
+  rw [hread.fderiv]
   exact (reserveReadout_surjective (live u)).comp (reg.2 (t,x) hz)
 
 /-- The raw reserve is elected once on the global real affine parameter

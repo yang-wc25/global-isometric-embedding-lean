@@ -195,26 +195,44 @@ def largeJointNormal (idx : FullJointCells O U A L B R J n ≃ Fin q) (ord : Fin
   let T := Q * materialGraphPlane e m.1
   largeSparseNormal s (sparseCentralForm i S) (T * jointFullMaterial idx ord t * S.transpose)
 
+private theorem smooth_full_normal_formula {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
+    (s : LargeSparseRankChart k r) (Q : Matrix (Fin k) (Fin a) ℂ)
+    (C : D → Matrix (Fin r) (Fin r) ℂ) (T : D → Matrix (Fin a) (Fin n) ℂ)
+    (P : D → Matrix (Fin n) (Fin v) ℂ) (S : D → Matrix (Fin r) (Fin v) ℂ)
+    (hc : ContDiff ℂ ∞ C) (ht : ContDiff ℂ ∞ T) (hp : ContDiff ℂ ∞ P) (hs : ContDiff ℂ ∞ S) :
+    ContDiff ℂ ∞ (fun t => largeSparseNormal s (C t) ((Q*T t)*P t*(S t).transpose)) := by
+  have hqt : ContDiff ℂ ∞ (fun t => Q*T t) :=
+    contDiff_complexProduct (fun _ : D => Q) T contDiff_const ht
+  have hqp : ContDiff ℂ ∞ (fun t => (Q*T t)*P t) :=
+    contDiff_complexProduct (fun t => Q*T t) P hqt hp
+  have hw : ContDiff ℂ ∞ (fun t => (Q*T t)*P t*(S t).transpose) :=
+    contDiff_complexProduct (fun t => (Q*T t)*P t) (fun t => (S t).transpose) hqp (contDiff_complexTranspose S hs)
+  exact (contDiff_largeSparseNormal s).comp (hc.prodMk hw)
+
+private theorem smooth_full_normal_inputs {D F W : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (s : LargeSparseRankChart k r) (Q : Matrix (Fin k) (Fin a) ℂ)
+    (C : F → Matrix (Fin r) (Fin r) ℂ) (T : D → Matrix (Fin a) (Fin n) ℂ)
+    (P : W → Matrix (Fin n) (Fin v) ℂ) (S : F → Matrix (Fin r) (Fin v) ℂ)
+    (hc : ContDiff ℂ ∞ C) (ht : ContDiff ℂ ∞ T) (hp : ContDiff ℂ ∞ P) (hs : ContDiff ℂ ∞ S) :
+    ContDiff ℂ ∞ (fun t : (D × F) × W =>
+      largeSparseNormal s (C t.1.2) ((Q*T t.1.1)*P t.2*(S t.1.2).transpose)) :=
+  smooth_full_normal_formula s Q (fun t : (D × F) × W => C t.1.2) (fun t => T t.1.1)
+    (fun t => P t.2) (fun t => S t.1.2) (hc.comp (contDiff_snd.comp contDiff_fst))
+    (ht.comp (contDiff_fst.comp contDiff_fst)) (hp.comp contDiff_snd) (hs.comp (contDiff_snd.comp contDiff_fst))
+
 theorem contDiff_largeJointNormal (idx : FullJointCells O U A L B R J n ≃ Fin q)
     (ord : Fin v ≃ RegisteredNames O A B J) (e : (Fin a ⊕ Fin (n-a)) ≃ Fin n)
     (Q : Matrix (Fin k) (Fin a) ℂ) (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v)
     (z : SparsePivotSlots star i) (s : LargeSparseRankChart k r) :
     ContDiff ℂ ∞ (fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) =>
       largeJointNormal idx ord e Q star i z s x.1 x.2) := by
-  have hU : ContDiff ℂ ∞ (fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => x.1.2) :=
-    contDiff_snd.comp contDiff_fst
-  have hG : ContDiff ℂ ∞ (fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => materialGraphPlane e x.1.1) :=
-    (contDiff_complexGraph e).comp (contDiff_fst.comp contDiff_fst)
-  let S := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => sparseWitnessRows star i z x.1.2
-  let T := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => Q * materialGraphPlane e x.1.1
-  let P := fun x : LargeSparseMarks n a star i z × (Fin q → ℂ) => jointFullMaterial idx ord x.2
-  have hT : ContDiff ℂ ∞ T := contDiff_complexProduct _ _ contDiff_const hG
-  have hP : ContDiff ℂ ∞ P := (contDiff_jointFullMaterial idx ord).comp contDiff_snd
-  have hS : ContDiff ℂ ∞ S := (contDiff_complexSparseRows star i z).comp hU
-  have hnormal : ContDiff ℂ ∞ (fun x => T x * P x * (S x).transpose) :=
-    contDiff_complexProduct _ _ (contDiff_complexProduct _ _ hT hP) (contDiff_complexTranspose _ hS)
-  have hcentral := (contDiff_complexCentralForm star i z).comp hU
-  exact (contDiff_largeSparseNormal s).comp (hcentral.prodMk hnormal)
+  exact smooth_full_normal_inputs (D := Fin a → Fin (n-a) → ℂ) (F := SparseWitnessCoordinates ℂ star i z)
+    (W := Fin q → ℂ) s Q (fun u => sparseCentralForm i (sparseWitnessRows star i z u))
+    (materialGraphPlane e) (jointFullMaterial idx ord) (sparseWitnessRows star i z)
+    (contDiff_complexCentralForm star i z) (contDiff_complexGraph e) (contDiff_jointFullMaterial idx ord)
+    (contDiff_complexSparseRows star i z)
 
 end Normal
 
@@ -254,6 +272,89 @@ private theorem regular_on_free_slice {E F Z : Type*}
   obtain ⟨x,hx⟩ := onto z
   exact ⟨fderiv ℂ embed u x,(DFunLike.congr_fun dg x).symm.trans hx⟩
 
+private theorem choose_material_grid_for_gram
+    (old : Matrix (Fin n) U ℝ) (left : Matrix (Fin n) L ℝ) (right : Matrix (Fin n) R ℝ)
+    (o : Fin (selectedRegisterWidth n) ↪ U) (l : Fin (selectedRegisterWidth n) ↪ L)
+    (s₀ : Fin (selectedRegisterWidth n) ↪ R)
+    (ho : selectedRegisterWidth n-1 ≤ (old.submatrix id o).rank)
+    (hl : selectedRegisterWidth n-1 ≤ (left.submatrix id l).rank)
+    (hr : selectedRegisterWidth n-1 ≤ (right.submatrix id s₀).rank)
+    (hℓ : 6 ≤ selectedRegisterWidth n) (ha : n-2 ≤ a) (H : Matrix (Fin a) (Fin n) ℂ)
+    (hH : H.rank = a) (P : Matrix (Fin n) (Fin v) ℂ) (D : Matrix (Fin v) (Fin v) ℂ)
+    (zero : (H*P)*D*(H*P).transpose = 0) :
+    ∃ (j : Fin a ↪ Fin n) (V : Matrix (Fin a) (Fin (n-a)) ℂ) (Q : commonGrid n a),
+      let T := complexGrid Q * materialGraphPlane (completeFirstPivot j).choose V
+      (T*old.map (algebraMap ℝ ℂ)).rank = commonProjectionWidth n ∧
+      (T*left.map (algebraMap ℝ ℂ)).rank = commonProjectionWidth n ∧
+      (T*right.map (algebraMap ℝ ℂ)).rank = commonProjectionWidth n ∧
+      (T*P)*D*(T*P).transpose = 0 := by
+  obtain ⟨j,V,hp,hbasis⟩ := exists_materialGraphPlane H hH
+  let H₀ := materialGraphPlane (completeFirstPivot j).choose V
+  have hHr : H₀.rank = a := by
+    have hh := Matrix.rank_mul_le_right (H.submatrix id j) H₀
+    change (H.submatrix id j * H₀).rank ≤ H₀.rank at hh
+    rw [← hbasis,hH] at hh
+    exact le_antisymm (by simpa using H₀.rank_le_card_height) hh
+  have hgram : (H₀*P)*D*(H₀*P).transpose = 0 := by
+    apply (replaceMaterialPlaneInGram (H.submatrix id j) hp H₀ P D).mp
+    rw [← hbasis]
+    exact zero
+  obtain ⟨Q,h₀,h₁,h₂⟩ := threeRegisters_projectedRanks old left right o l s₀ ho hl hr H₀ hHr ha hℓ
+  refine ⟨j,V,Q,h₀,h₁,h₂,?_⟩
+  change ((complexGrid Q * H₀)*P)*D*((complexGrid Q * H₀)*P).transpose = 0
+  calc
+    _ = complexGrid Q * ((H₀*P)*D*(H₀*P).transpose) * (complexGrid Q).transpose := by
+      simp only [Matrix.transpose_mul,Matrix.mul_assoc]
+    _ = 0 := by rw [hgram, Matrix.mul_zero, Matrix.zero_mul]
+
+private def frozen_registers {k : ℕ} (idx : FullJointCells O U A L B R J n ≃ Fin q)
+    (T : Matrix (Fin k) (Fin n) ℂ) (t : Fin q → ℂ) :
+    (ProjectedJointCells O U A L B R J n → ℂ) → RegisteredNames O A B J → Fin k → ℂ :=
+  let f := frozenPart idx t
+  projectedJointRegisterValues T (frozenOldBasic f) (frozenLeftBasic f) (frozenRightBasic f) (frozenOldLeft f) (frozenOldRight f)
+
+private theorem frozen_register_gram {k : ℕ} (idx : FullJointCells O U A L B R J n ≃ Fin q)
+    (ord : Fin v ≃ RegisteredNames O A B J) (T : Matrix (Fin k) (Fin n) ℂ)
+    (t : Fin q → ℂ) (D : Matrix (Fin v) (Fin v) ℂ)
+    (zero : let P := T * jointFullMaterial idx ord t
+            P * D * P.transpose = 0) :
+    let X := frozen_registers idx T t (operativePart idx t)
+    let P := Matrix.of fun u j => X (ord j) u
+    P*D*P.transpose = 0 := by
+  have proj := jointFullMaterial_freeze_projection idx ord T t (operativePart idx t)
+  rw [freezeJoint_self] at proj
+  change (let P := Matrix.of fun u j => frozen_registers idx T t (operativePart idx t) (ord j) u
+          P*D*P.transpose = 0)
+  exact (congrArg (fun P : Matrix (Fin k) (Fin v) ℂ => P*D*P.transpose) proj).symm.trans zero
+
+private theorem frozen_normal_pullback {k r : ℕ} (idx : FullJointCells O U A L B R J n ≃ Fin q)
+    (ord : Fin v ≃ RegisteredNames O A B J) (e : (Fin a ⊕ Fin (n-a)) ≃ Fin n)
+    (V : Matrix (Fin a) (Fin (n-a)) ℂ) (Q : Matrix (Fin k) (Fin a) ℂ)
+    (star : Fin v → Finset (Fin v)) (i : Fin r ↪ Fin v) (z : SparsePivotSlots star i)
+    (s : LargeSparseRankChart k r) (u : SparseWitnessCoordinates ℂ star i z) (t : Fin q → ℂ) :
+    let S := sparseWitnessRows star i z u
+    let X := frozen_registers idx (Q*materialGraphPlane e V) t
+    let small := fun w => largeSparseNormal s (sparseCentralForm i S) (projectedEffectiveFrame ord S (X w))
+    let G := largeJointNormal idx ord e Q star i z s (V,u)
+    small (operativePart idx t) = 0 → Function.Surjective (fderiv ℂ small (operativePart idx t)) →
+      G t = 0 ∧ Function.Surjective (fderiv ℂ G t) := by
+  intro S X small G zero onto
+  have hslice : G ∘ freezeJoint idx t = small := by
+    funext w
+    let T := Q * materialGraphPlane e V
+    change largeSparseNormal s (sparseCentralForm i S)
+      ((T*jointFullMaterial idx ord (freezeJoint idx t w))*S.transpose) = _
+    have eq : T*jointFullMaterial idx ord (freezeJoint idx t w) = Matrix.of (fun h j => X w (ord j) h) :=
+      jointFullMaterial_freeze_projection idx ord T t w
+    rw [eq]
+    exact congrArg (largeSparseNormal s (sparseCentralForm i S)) (projectedEffectiveFrame_apply ord S (X w)).symm
+  have joint := contDiff_largeJointNormal idx ord e Q star i z s
+  have hpartial : DifferentiableAt ℂ G t :=
+    (joint.differentiable (by simp) ((V,u),t)).comp t
+      (hasFDerivAt_prodMk_right (𝕜 := ℂ) (V,u) t).differentiableAt
+  exact regular_on_free_slice G (freezeJoint idx t) small (operativePart idx t) t (freezeJoint_self idx t)
+    hslice hpartial ((contDiff_freezeJoint idx t).differentiable (by simp) _) zero onto
+
 /-- Recover the full holomorphic normal rank by differentiating the
 explicit embedding of the free coordinates into the original joint array. -/
 theorem largeJointChartAtZero (C : ℕ) (hn : (largeProjectedSparseRealBill C).choose ≤ n)
@@ -275,66 +376,19 @@ theorem largeJointChartAtZero (C : ℕ) (hn : (largeProjectedSparseRealBill C).c
       n+n/20+C*(Nat.sqrt n+1)+4*n+2*Module.finrank ℂ (SparseWitnessCoordinates ℂ star i z) <
         largeChartHeight s * largeChartWidth s := by
   let t := realCoefficientSlice q t₀
-  let f := frozenPart idx t
-  let w := operativePart idx t
   let f₀ := frozenPart idx t₀
-  let old := frozenOldBasic f
-  let left := frozenLeftBasic f
-  let right := frozenRightBasic f
-  let oL := frozenOldLeft f
-  let oR := frozenOldRight f
-  let P := jointFullMaterial idx ord t
-  obtain ⟨j,V,hp,hbasis⟩ := exists_materialGraphPlane H hH
+  let f := frozenPart idx t
+  obtain ⟨j,V,Q,ho,hl,hr,hgram⟩ := choose_material_grid_for_gram (frozenOldBasic f₀)
+    (frozenLeftBasic f₀) (frozenRightBasic f₀) o l s₀ hreg.1 hreg.2.1 hreg.2.2 hℓ ha H hH
+    (jointFullMaterial idx ord t) D hzero
   let e := (completeFirstPivot j).choose
-  let H₀ := materialGraphPlane e V
-  have hHr : H₀.rank = a := by
-    have hh := Matrix.rank_mul_le_right (H.submatrix id j) H₀
-    change (H.submatrix id j * H₀).rank ≤ H₀.rank at hh
-    rw [← hbasis,hH] at hh
-    exact le_antisymm (by simpa using H₀.rank_le_card_height) hh
-  have hgram : (H₀*P)*D*(H₀*P).transpose = 0 := by
-    apply (replaceMaterialPlaneInGram (H.submatrix id j) hp H₀ P D).mp
-    rw [← hbasis]
-    exact hzero
-  obtain ⟨Q,h₀,h₁,h₂⟩ := threeRegisters_projectedRanks (frozenOldBasic f₀) (frozenLeftBasic f₀)
-    (frozenRightBasic f₀) o l s₀ hreg.1 hreg.2.1 hreg.2.2 H₀ hHr ha hℓ
-  let T := complexGrid Q * H₀
-  let X : (ProjectedJointCells O U A L B R J n → ℂ) →
-      RegisteredNames O A B J → Fin (commonProjectionWidth n) → ℂ :=
-    projectedJointRegisterValues T old left right oL oR
-  have he (v₀ : ProjectedJointCells O U A L B R J n → ℂ) :
-      T*jointFullMaterial idx ord (freezeJoint idx t v₀) = Matrix.of (fun u j => X v₀ (ord j) u) :=
-    jointFullMaterial_freeze_projection idx ord T t v₀
-  have hew := he w
-  rw [freezeJoint_self] at hew
-  have hproj : (T*P)*D*(T*P).transpose = 0 := by
-    calc
-      _ = complexGrid Q * ((H₀*P)*D*(H₀*P).transpose) * (complexGrid Q).transpose := by
-        simp only [T,Matrix.transpose_mul,Matrix.mul_assoc]
-      _ = 0 := by rw [hgram, Matrix.mul_zero, Matrix.zero_mul]
-  have hGramX : let M := Matrix.of (fun u j => X w (ord j) u)
-                M*D*M.transpose = 0 := by
-    change (Matrix.of (fun u j => X w (ord j) u))*D*(Matrix.of (fun u j => X w (ord j) u)).transpose = 0
-    rw [← hew]
-    exact hproj
+  let T := complexGrid Q * materialGraphPlane e V
+  have proj := frozen_register_gram idx ord T t D hgram
   obtain ⟨i,z,u,s,hz,hsub,hfee⟩ := projectedJointLargeSparseChart C hn Δ hΔ star hdegree htotal ord
-    T old left right h₀ h₁ h₂ oL oR w D hD hlarge hsupp hGramX
-  let m : LargeSparseMarks n a star i z := (V,u)
-  let G := largeJointNormal idx ord e (complexGrid Q) star i z s m
-  let S := sparseWitnessRows star i z u
-  let small := fun w' => largeSparseNormal s (sparseCentralForm i S) (projectedEffectiveFrame ord S (X w'))
-  have hslice : G ∘ freezeJoint idx t = small := by
-    funext v₀
-    change largeSparseNormal s (sparseCentralForm i S)
-      (T*jointFullMaterial idx ord (freezeJoint idx t v₀)*S.transpose) = _
-    rw [he v₀]
-    exact congrArg (largeSparseNormal s (sparseCentralForm i S)) (projectedEffectiveFrame_apply ord S (X v₀)).symm
-  have hsmooth : ContDiff ℂ ∞ G := (contDiff_largeJointNormal idx ord e (complexGrid Q) star i z s).comp
-    (contDiff_const.prodMk contDiff_id)
-  have hfreeze := (contDiff_freezeJoint idx t).differentiable (by simp) w
-  have hnormal := regular_on_free_slice G (freezeJoint idx t) small w t (freezeJoint_self idx t)
-    hslice (hsmooth.differentiable (by simp) t) hfreeze hz hsub
-  exact ⟨j,Q,i,z,s,m,hnormal.1,hnormal.2,hfee⟩
+    T (frozenOldBasic f) (frozenLeftBasic f) (frozenRightBasic f) ho hl hr
+    (frozenOldLeft f) (frozenOldRight f) (operativePart idx t) D hD hlarge hsupp proj
+  have out := frozen_normal_pullback idx ord e V (complexGrid Q) star i z s u t hz hsub
+  exact ⟨j,Q,i,z,s,(V,u),out.1,out.2,hfee⟩
 
 end ChartAtZero
 
@@ -376,6 +430,8 @@ private theorem marked_chart_null {Y : Type*} [NormedAddCommGroup Y] [NormedSpac
     exact hf.differentiable (by simp) _
   · intro z hz
     have h := hbad z hz
+    change Module.finrank ℝ (X × Y) <
+      Module.finrank ℂ (LinearMap.range (fderiv ℂ (G z.2.2) (realCoefficientSlice q (raw (z.1,z.2.1)))).toLinearMap)
     rw [LinearMap.range_eq_top.mpr h.2.2.1,finrank_top,Module.finrank_pi_fintype]
     simpa [Module.finrank_fin_fun] using h.2.2.2
 

@@ -38,7 +38,8 @@ def doubleComplex : ChainComplex IntMod ℕ :=
 
 theorem doubleComplex_d (k : ℕ) :
     (doubleComplex τ U V).d (k+1) k=ModuleCat.ofHom (doubleD τ U V k) :=
-  ChainComplex.of_d _ _ _
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (DoubleGroup τ U V j))
+    (fun j : ℕ => ModuleCat.ofHom (doubleD τ U V j)) k
 
 def overlapMap (k : ℕ) : inside τ (U∩V) k →ₗ[ℤ] DoubleGroup τ U V k :=
   (subIncl τ (inter_subset_left : U∩V⊆U) k).prod

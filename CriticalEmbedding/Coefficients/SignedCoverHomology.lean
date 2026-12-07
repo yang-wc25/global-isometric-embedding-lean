@@ -32,7 +32,8 @@ def smallComplex : ChainComplex IntMod ℕ :=
 
 theorem smallComplex_d (k : ℕ) :
     (smallComplex τ U).d (k+1) k=ModuleCat.ofHom (smallD τ U k) :=
-  ChainComplex.of_d _ _ _
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (smallGroup τ U j))
+    (fun j : ℕ => ModuleCat.ofHom (smallD τ U j)) k
 
 /-- Inclusion retains the original signed chain, without a new representative. -/
 def inclusion : smallComplex τ U ⟶ SignedChainComplex.complex τ :=

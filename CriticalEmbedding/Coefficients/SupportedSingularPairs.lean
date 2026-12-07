@@ -112,7 +112,8 @@ def subComplex (U : Set X) : ChainComplex IntMod ℕ :=
       exact LinearMap.ext fun c => Subtype.ext (differential_squared X k c.val))
 
 @[simp] theorem subComplex_d (U : Set X) (k : ℕ) : (subComplex U).d (k+1) k=ModuleCat.ofHom (subD U k) :=
-  ChainComplex.of_d _ _ _
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (inside X U j))
+    (fun j : ℕ => ModuleCat.ofHom (subD U j)) k
 
 def supportedIso (U : Set X) : complex (TopCat.of U) ≅ subComplex U :=
   HomologicalComplex.Hom.isoOfComponents (fun k => (basisEquiv U k).toModuleIso) (by
@@ -173,7 +174,9 @@ def quotientComplex (U V : Set X) : ChainComplex IntMod ℕ :=
       rw [h,map_zero])
 
 @[simp] theorem quotientComplex_d (U V : Set X) (k : ℕ) :
-    (quotientComplex U V).d (k+1) k=ModuleCat.ofHom (diffQ U V k) := ChainComplex.of_d _ _ _
+    (quotientComplex U V).d (k+1) k=ModuleCat.ofHom (diffQ U V k) :=
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (RelativeGroup U V j))
+    (fun j : ℕ => ModuleCat.ofHom (diffQ U V j)) k
 
 def quotientProjection (U V : Set X) : subComplex U ⟶ quotientComplex U V :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom (dropped U V k).mkQ) (fun k => by

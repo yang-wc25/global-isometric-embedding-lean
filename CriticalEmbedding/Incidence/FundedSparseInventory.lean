@@ -204,14 +204,20 @@ local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoin
 abbrev FullPositions (n : ℕ) (hn : 0 < n) (I : Type*) :=
   FullName (Name (fun j p => p ∈ oldRetainedLines n hn j) I) (Quints n) (Triples n)
 
+private theorem named_positions_card (P E I Q T : Type*) [Finite P] [Finite E] [Finite I] [Finite Q] [Finite T] :
+    Nat.card (FullName (P ⊕ (E ⊕ I)) Q T)=Nat.card I+Nat.card P+Nat.card E+
+      10*Nat.card Q+6*Nat.card T := by
+  simp only [FullName,PaidName,Nat.card_sum,Nat.card_prod,Nat.card_fin]
+  omega
+
 theorem position_card [Fintype I] (hn : 0 < n) :
     Fintype.card (FullPositions n hn I) =
       Fintype.card I + Fintype.card (RetainedPlanePoint n) +
       Fintype.card (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) +
       10*Fintype.card (Quints n) + 6*Fintype.card (Triples n) := by
   simp only [← Nat.card_eq_fintype_card]
-  simp only [FullPositions,FullName,Name,PaidName,RetainedFlag,RetainedPlanePoint,Nat.card_sum,Nat.card_prod,Nat.card_fin]
-  omega
+  exact named_positions_card (RetainedPlanePoint n) (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn))
+    I (Quints n) (Triples n)
 
 theorem positions_add_ordinary [Fintype I] (hn : 0 < n) :
     Fintype.card (FullPositions n hn I) = Fintype.card I + Fintype.card (FullPositions n hn Empty) := by

@@ -57,7 +57,9 @@ def quotientComplex (U V : Set X) : ChainComplex IntMod ℕ :=
       rw [h,map_zero])
 
 @[simp] theorem quotientComplex_d (U V : Set X) (k : ℕ) :
-    (quotientComplex τ U V).d (k+1) k=ModuleCat.ofHom (diffQ τ U V k) := ChainComplex.of_d _ _ _
+    (quotientComplex τ U V).d (k+1) k=ModuleCat.ofHom (diffQ τ U V k) :=
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (RelativeGroup τ U V j))
+    (fun j : ℕ => ModuleCat.ofHom (diffQ τ U V j)) k
 
 def quotientProjection (U V : Set X) : subComplex τ U ⟶ quotientComplex τ U V :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom (dropped τ U V k).mkQ) (fun k => by

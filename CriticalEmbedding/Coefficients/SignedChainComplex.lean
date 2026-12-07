@@ -32,7 +32,8 @@ def complex (τ : X ⟶ X) : ChainComplex IntMod ℕ :=
 
 @[simp] theorem complex_d (τ : X ⟶ X) (k : ℕ) :
     (complex τ).d (k+1) k=ModuleCat.ofHom (boundary τ k) :=
-  ChainComplex.of_d _ _ _
+  ChainComplex.of_d (fun j : ℕ => ModuleCat.of ℤ (ChainGroup τ j))
+    (fun j : ℕ => ModuleCat.ofHom (boundary τ j)) k
 
 def mapComplex (τ : X ⟶ X) (υ : Y ⟶ Y) (f : X ⟶ Y) (h : τ ≫ f=f ≫ υ) :
     complex τ ⟶ complex υ :=
