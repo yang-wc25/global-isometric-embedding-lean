@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_COMPLETE_FIXED_GITHUB_SOURCE_READS_ONLY",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 5211,
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 8047,
+      "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "git_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 4754,
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "git_blob": "271f2e18c8e814031977974148f304e672980786"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 3563,
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/StrengthenedFrameShape.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 2155,
+      "sha256": "f044ff39db16842e2b91ce720c0a1439e994980a3521f44b6ca5e9bd7a8014fb",
+      "git_blob": "8363174b676ae1dd4ec028fcedb2008c77f0fb02"
+    }
+  ],
+  "bytes": 23730,
+  "actual_native": 0,
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "full_fixed_GitHub_GET": true,
+    "full_text_included_in_this_file": false
+  }
+}

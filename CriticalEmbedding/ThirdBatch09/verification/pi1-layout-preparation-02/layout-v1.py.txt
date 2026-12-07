@@ -1,0 +1,625 @@
+#!/usr/bin/python3
+"""PI1-v2 private mount and evidence layout. Run only via its frozen controller."""
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+
+CTX = Path('/tmp/third-batch09-5766e829245c-pi1-independent-01')
+WS = CTX / 'workspace'
+STATE = CTX / 'state'
+FRESH = STATE / 'fresh/lib/lean'
+FOREIGN = STATE / 'foreign/lib/lean'
+OLD = Path('/tmp/third-batch09-5766e829245c-recovery-01-lake')
+DIST = Path('/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux')
+ORIGINAL = CTX / 'original-toolchain'
+WORKER = CTX / 'lean-worker.py'
+CONTRACT = CTX / 'preparation/runtime-input-contract.json'
+BASE = Path('/workspace/scratch/5766e829245c')
+LABELS = ('canonical-pi1-checks', 'readonly-effective-view', 'strict-pi1',
+          'strict-pi1-checks', 'full-public', 'private-same-body', 'default-lake')
+P = 'CriticalEmbedding.ThirdBatch09.PhysicalStressImage'
+C = P + 'Checks'
+OWN = (P, C)
+SLOTS = ('olean', 'olean.server', 'olean.private', 'ir.sig', 'ir', 'ilean', 'trace')
+IR_SLOTS = ('c', 'bc', 'setup.json')
+BWRAP = '/usr/bin/bwrap'
+
+
+def need(value, why):
+    if not value:
+        raise ValueError(why)
+
+
+def sha(path):
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def save(path, value):
+    with path.open('x', encoding='utf-8') as f:
+        json.dump(value, f, ensure_ascii=False, separators=(',', ':'))
+        f.write('\n')
+        f.flush()
+        os.fsync(f.fileno())
+    fd = os.open(path.parent, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def owned_dir(path):
+    need(path.is_relative_to(STATE) and path.resolve() == path, 'unexpected private path ' + str(path))
+    path.mkdir(mode=0o700, parents=True, exist_ok=True)
+    need(path.is_dir() and path.stat().st_uid == os.geteuid(), 'private directory ownership')
+
+
+def logical(name):
+    return WS if name == 'root' else WS / '.lake/packages' / name
+
+
+def build(name):
+    return logical(name) / '.lake/build'
+
+
+def local_state(name):
+    return STATE / 'root' if name == 'root' else STATE / 'packages' / name
+
+
+def artifact(base, module, ext):
+    need(isinstance(module, str) and all(p and '/' not in p and '\\' not in p for p in module.split('.')),
+         'invalid logical module ' + str(module))
+    return base.joinpath(*module.split('.')).with_suffix('.' + ext)
+
+
+def facet(name, mod, ext):
+    base = build(name)
+    return artifact(base / ('ir' if ext in IR_SLOTS else 'lib/lean'), mod, ext)
+
+
+DIGESTS = {}
+
+
+def fingerprint(st):
+    return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def identity(path):
+    before = path.stat()
+    need(stat.S_ISREG(before.st_mode), 'not regular ' + str(path))
+    key = fingerprint(before)
+    if key not in DIGESTS:
+        DIGESTS[key] = sha(path)
+    digest = DIGESTS[key]
+    need(key == fingerprint(path.stat()),
+         'changed during read ' + str(path))
+    return {'path': str(path), 'bytes': before.st_size, 'sha256': digest}
+
+
+def bind_source(record, base):
+    rel = Path(record['logical_source_relpath'])
+    need(not rel.is_absolute() and '..' not in rel.parts, 'bad logical source path')
+    source = base / rel
+    b = source.read_bytes()
+    need(len(b) == record['source_bytes'] and hashlib.sha256(b).hexdigest() == record['source_sha256']
+         and hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest() == record['source_git'],
+         'actual mounted source differs ' + str(source))
+    return str(source)
+
+
+def fixed(plan, path):
+    path = Path(path)
+    need(path.is_absolute() and plan['fixed_files'].get(str(path)) == sha(path), 'unfixed ' + str(path))
+    return path
+
+
+def inputs(label):
+    path = CTX / 'execution-plan.json'
+    need(Path(os.environ['TB09_EXECUTION_PLAN']) == path and
+         sha(path) == os.environ['TB09_EXECUTION_PLAN_SHA256'], 'execution plan changed')
+    plan = read(path)
+    need(tuple(s['label'] for s in plan['steps']) == LABELS and label in LABELS, 'stage sequence')
+    step = next(s for s in plan['steps'] if s['label'] == label)
+    stage = STATE / 'stages' / label
+    need(str(WS) == step['cwd'] == os.getcwd() and step['stage_dir'] == str(stage)
+         and os.environ['TB09_STAGE_DIR'] == str(stage) and not os.path.lexists(stage / 'STOP'),
+         'stage location or STOP')
+    fd = int(os.environ['TB09_LAKE_LEASE_FD'])
+    locked = os.fstat(fd)
+    need((locked.st_dev, locked.st_ino) == (65040, 934756) and os.get_inheritable(fd)
+         and os.environ['TB09_LAKE_LEASE_INODE'] == '934756', 'parent lease descriptor')
+    fixed(plan, CTX / 'layout.py')
+    fixed(plan, WORKER)
+    fixed(plan, CONTRACT)
+    layers = read(CONTRACT)['per_package_paths_and_order']
+    need(set(layers) == {'root', *plan['packages']}, 'layer package set')
+    for name, pin in plan['packages'].items():
+        need(layers[name]['pinned_source_checkout'] == pin['path'] and
+             layers[name]['pinned_source_revision'] == pin['rev'], 'different mounted package pin ' + name)
+    policy = None
+    if step['mode'] != 'readonly':
+        pp = fixed(plan, step['policy_path'])
+        need(str(pp) == os.environ['TB09_POLICY'] and
+             sha(pp) == step['policy_sha256'] == os.environ['TB09_POLICY_SHA256'], 'policy identity')
+        policy = read(pp)
+        need(policy['stage_id'] == label and policy['stage_dir'] == str(stage), 'wrong stage policy')
+    else:
+        need('TB09_POLICY' not in os.environ and step['policy_path'] is None, 'readonly permission')
+    return plan, step, stage, fd, layers, policy
+
+
+def lower_path(value):
+    value = value.replace('{{ABS_WORKSPACE}}', str(WS))
+    path = Path(value)
+    need(path.is_absolute() and path.is_dir() and path.resolve() == path, 'unresolved lower ' + value)
+    return path
+
+
+def lowers(name, spec):
+    entries = spec['overlay_src_order_low_to_high']
+    result = []
+    for index, entry in enumerate(entries):
+        need(entry['access'] == 'read_only', 'writable inherited lower')
+        if name == 'root' and index == 0:
+            need(len(entries) == 2 and entry['path'] == '{{PI1_TENSOR_SEVEN_FILE_READONLY_LOWER}}',
+                 'root Tensor sparse lower')
+            result.append(lower_path(str(CTX / 'tensor-lower')))
+        else:
+            result.append(lower_path(entry['path']))
+    need(result and result[-1] == OLD / name / 'build-up', 'retained overlay order ' + name)
+    return result
+
+
+def enter(label, layers, fd):
+    need(os.getpid() == os.getsid(0) and os.getpgrp() == os.getpid(), 'missing controller-created stage SID')
+    os.environ['TB09_STAGE_SID'] = str(os.getsid(0))
+    cpus = os.sched_getaffinity(0)
+    os.sched_setaffinity(0, {min(cpus)})
+    os.environ.update(LEAN_NUM_THREADS='1', TB09_LEAN_DIST=str(ORIGINAL), LEAN_SYSROOT=str(DIST),
+                      PYTHONDONTWRITEBYTECODE='1', GIT_TERMINAL_PROMPT='0', TMPDIR=str(STATE / 'tmp'))
+    for k in list(os.environ):
+        if k.lower().endswith('_proxy') or k in ('LEAN_PATH', 'LEAN_SRC_PATH', 'LAKE_OVERRIDE_LEAN'):
+            del os.environ[k]
+    os.environ['PATH'] = str(DIST / 'bin') + ':' + os.defpath
+    for d in (STATE / 'tmp', STATE / 'workspace-lake/build', STATE / 'workspace-lake/packages',
+              FRESH, FOREIGN):
+        owned_dir(d)
+    need(ORIGINAL.is_dir() and (WS / '.lake').is_dir() and DIST.is_dir(), 'missing materialized mountpoint')
+    args = [BWRAP, '--unshare-net', '--ro-bind', '/', '/', '--dev', '/dev', '--ro-bind', '/dev/shm', '/dev/shm',
+            '--tmpfs', '/tmp', '--ro-bind', str(CTX), str(CTX), '--ro-bind', str(OLD), str(OLD),
+            '--bind', str(STATE), str(STATE), '--bind', str(STATE / 'workspace-lake'), str(WS / '.lake'),
+            '--ro-bind', str(DIST), str(ORIGINAL), '--ro-bind', str(WORKER), str(DIST / 'bin/lean')]
+    for name, spec in layers.items():
+        pkg, dest, st = logical(name), build(name), local_state(name)
+        need(spec['logical_package_root'].replace('{{ABS_WORKSPACE}}', str(WS)) == str(pkg)
+             and spec['logical_package_build_root'].replace('{{ABS_WORKSPACE}}', str(WS)) == str(dest),
+             'contract mount location ' + name)
+        for d in ('build-up', 'build-work'):
+            owned_dir(st / d)
+        if name != 'root':
+            owned_dir(STATE / 'workspace-lake/packages' / name)
+            for d in ('source-up/.lake', 'source-work', 'owned-lake/build'):
+                owned_dir(st / d)
+            link = st / 'owned-lake/packages'
+            if not os.path.lexists(link):
+                link.symlink_to('../..')
+            need(link.is_symlink() and os.readlink(link) == '../..', 'dependency package link')
+            args.extend(['--overlay-src', spec['pinned_source_checkout'], '--overlay',
+                         str(st / 'source-up'), str(st / 'source-work'), str(pkg),
+                         '--bind', str(st / 'owned-lake'), str(pkg / '.lake')])
+        for lower in lowers(name, spec):
+            args.extend(['--overlay-src', str(lower)])
+        args.extend(['--overlay', str(st / 'build-up'), str(st / 'build-work'), str(dest)])
+    if label not in (LABELS[0], LABELS[-1]):
+        for name in layers:
+            args.extend(['--remount-ro', str(build(name))])
+            if name != 'root':
+                args.extend(['--remount-ro', str(logical(name) / '.lake'), '--remount-ro', str(logical(name))])
+        args.extend(['--remount-ro', str(WS / '.lake')])
+    args.extend(['--chdir', str(WS), '--', sys.executable, '-B', str(CTX / 'layout.py'), label, '--inside'])
+    os.set_inheritable(fd, True)
+    os.execv(BWRAP, args)
+
+def source_rows(plan):
+    idx = plan['source_index']
+    packed = Path(idx['path']).read_bytes()
+    need(hashlib.sha256(packed).hexdigest() == idx['sha256'], 'compressed index')
+    raw = gzip.decompress(packed)
+    need(hashlib.sha256(raw).hexdigest() == idx['raw_sha256'], 'raw index')
+    rows = json.loads(raw)['all_source_rows']
+    need(len(rows) == 3758 and sum(r['package'] == 'root' for r in rows.values()) == 31,
+         'index counts')
+    return rows
+
+
+def log_rows(journal):
+    return [json.loads(line) for line in journal.read_text().splitlines()]
+
+
+def one(events, kind):
+    items = [r for r in events if r['event'] == kind]
+    need(len(items) == 1, 'nonunique worker event ' + kind)
+    return items[0]
+
+
+def journal_for(stage, key, item):
+    need(not os.path.lexists(stage / 'STOP'), 'stopped stage ' + str(stage))
+    ledger = read(stage / 'admission.json')
+    need(ledger['phase'] == 'READY' and key in ledger['successful'], 'incomplete worker ' + key)
+    selected = []
+    for j in stage.glob('worker-*.jsonl'):
+        events = log_rows(j)
+        if events and events[-1]['event'] == 'succeeded' and events[-1]['item'] == key:
+            selected.append((j, events))
+    need(len(selected) == 1, 'missing or duplicate worker ' + key)
+    j, events = selected[0]
+    request, birth, exit_event = (one(events, k) for k in ('request', 'child_registered', 'reaped'))
+    need(events[0] == request and request['argv'] == item['argv'] and request['cwd'] == item['cwd']
+         and birth['child']['ppid'] == request['pid'] and birth['child']['pid'] == exit_event['pid']
+         and birth['child']['pgid'] == exit_event['pid'] and exit_event['raw_status'] == 0
+         and exit_event['returncode'] == 0 and exit_event['reason'] is None and exit_event['exec_error'] is None
+         and events[-1]['source_sha256'] == item['source_sha256'], 'worker provenance ' + key)
+    outs = one(events, 'output_evidence')['files']
+    need(len(outs) == 2 and {x['stream'] for x in outs} == {'stdout', 'stderr'}, 'worker output set')
+    paths = {}
+    for r in outs:
+        p = j.with_suffix('.' + r['stream'])
+        need(str(p) == r['path'] and r['bytes'] == p.stat().st_size and r['sha256'] == sha(p),
+             'changed worker output ' + str(p))
+        paths[r['stream']] = p
+    return j, birth, paths
+
+
+def actual_setup(module, setup, cwd, rows):
+    data = read(setup)
+    need(data['name'] == module and isinstance(data['importArts'], dict), 'wrong actual setup')
+    direct = rows[module]['direct_imports'] if module in rows else ['CriticalEmbedding.Foundations.Target']
+    need(set(direct).intersection(rows) <= set(data['importArts']), 'setup omits indexed direct imports')
+    need(data.get('imports') is None and not data.get('imports?'), 'setup overrides fixed source imports')
+    selection = hashlib.sha256()
+    counts = {'modules': len(data['importArts']), 'facets': 0}
+    for name, arrays in sorted(data['importArts'].items()):
+        need(isinstance(arrays, list) and 1 <= len(arrays) <= 2, 'import groups ' + name)
+        for i, group in enumerate(arrays):
+            exts = ('olean', 'olean.server', 'olean.private') if i == 0 else ('ir.sig', 'ir')
+            need(isinstance(group, list) and 0 < len(group) <= len(exts), 'import group size ' + name)
+            for ext, value in zip(exts, group):
+                need(isinstance(value, str) and value, 'non-path setup entry ' + name)
+                path = Path(cwd) / value
+                want = (facet(rows[name]['package'], name, ext) if name in rows
+                        else artifact(DIST / 'lib/lean', name, ext))
+                need(path.is_file() and want.is_file() and os.path.samefile(path, want),
+                     'setup selects different artifact ' + name + ' ' + str(path))
+                obj = identity(path)
+                encoded = [name, ext, str(path), obj['bytes'], obj['sha256']]
+                selection.update((json.dumps(encoded, ensure_ascii=True, separators=(',', ':')) + '\n').encode())
+                counts['facets'] += 1
+    return {'file': identity(setup), 'isModule': data.get('isModule', False), 'checked': counts,
+            'ordered_name_slot_path_size_sha256_json_lines_digest': selection.hexdigest(),
+            'options': data.get('options'), 'dynlibs': data.get('dynlibs'), 'plugins': data.get('plugins')}
+
+
+def slot_empty(base, name):
+    prefix = artifact(base, name, 'olean')
+    return not any(os.path.lexists(artifact(base, name, ext)) for ext in SLOTS) and not any(
+        prefix.parent.glob(prefix.stem + '.*'))
+
+
+def canonical_product(name, policy, stage, rows):
+    item = policy['items'][name]
+    j, born, _ = journal_for(stage, name, item)
+    argv, cwd = item['argv'], Path(item['cwd'])
+    src = cwd / argv[0]
+    need(src.samefile(item['source']) and sha(src) == item['source_sha256'], 'compiled source ' + name)
+    p = rows.get(name, {'package': 'root'})['package']
+    artifacts = {}
+    for ext, index in (('olean', 2), ('ilean', 4), ('c', 6), ('setup.json', 8)):
+        actual, expected = cwd / argv[index], facet(p, name, ext)
+        up = local_state(p) / 'build-up' / expected.relative_to(build(p))
+        need(expected.samefile(actual) and not up.is_symlink() and up.is_file() and
+             sha(up) == sha(actual), 'canonical output not created in private upper ' + str(expected))
+        artifacts[ext] = identity(actual)
+    setup = actual_setup(name, cwd / argv[8], cwd, rows)
+    return {'source': identity(src), 'worker_journal': identity(j), 'actual_child': born,
+            'artifacts': artifacts, 'setup': setup, 'trace': identity(facet(p, name, 'trace'))}
+
+
+def lean_lake(label, plan, policy, stage, fd):
+    canonical = label == LABELS[0]
+    target = [C] if canonical else []
+    rows = source_rows(plan)
+    if canonical:
+        for mod in OWN:
+            need(slot_empty(build('root') / 'lib/lean', mod) and
+                 not os.path.lexists(facet('root', mod, 'setup.json')), 'canonical own slot already occupied')
+    run = subprocess.run([str(DIST / 'bin/lake'), '--no-cache', '--fail-fast', 'build', *target],
+                         cwd=WS, pass_fds=(fd,))
+    need(run.returncode == 0, 'Lake process exit ' + str(run.returncode))
+    successful = read(stage / 'admission.json')['successful']
+    if canonical:
+        need(set(OWN) <= set(successful), 'PI1 canonical modules did not both run')
+    names = successful if canonical else ['CriticalEmbedding']
+    receipts = {}
+    for mod in names:
+        if mod in successful:
+            receipts[mod] = canonical_product(mod, policy, stage, rows)
+        else:
+            need(not canonical, 'canonical target skipped ' + mod)
+            receipts[mod] = {'cached_effective_olean': identity(facet('root', mod, 'olean')),
+                             'trace': identity(facet('root', mod, 'trace')),
+                             'source': identity(WS / 'CriticalEmbedding.lean')}
+    save(stage / ('canonical-products.json' if canonical else 'default-products.json'),
+         {'argv': ['--no-cache', '--fail-fast', 'build', *target], 'returncode': run.returncode,
+          'products': receipts, 'successful': successful})
+
+
+def lib_paths(layers):
+    return [FRESH, *(build(n) / 'lib/lean' for n in sorted(layers) if n != 'root')]
+
+
+def lookup(bases, mod):
+    root = mod.partition('.')[0]
+    for base in bases:
+        if (base / root).is_dir() or (base / (root + '.olean')).exists():
+            return artifact(base, mod, 'olean')
+    raise ValueError('no prefix owner for ' + mod)
+
+
+def direct_lookup(layers, mod, row):
+    path = lookup(lib_paths(layers), mod)
+    expected = (artifact(FRESH, mod, 'olean') if mod in OWN else facet(row['package'], mod, 'olean'))
+    need(path.is_file() and expected.is_file() and path.samefile(expected), 'strict import resolves elsewhere ' + mod)
+    return path
+
+
+def link_foreign(rows):
+    need(not list(FOREIGN.iterdir()) and not list(FRESH.iterdir()), 'prior strict/compiler products')
+    links = {}
+    for mod, row in sorted(rows.items()):
+        if row['package'] != 'root' or mod in OWN:
+            continue
+        need(mod.startswith('CriticalEmbedding.') and not mod.startswith('CriticalEmbedding.ThirdBatch09.'),
+             'unexpected project dependency ' + mod)
+        parts = {}
+        for ext in SLOTS:
+            src = facet('root', mod, ext)
+            if not src.is_file():
+                need(ext != 'olean', 'missing project prerequisite ' + mod)
+                continue
+            dest = artifact(FOREIGN, mod, ext)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(src)
+            parts[ext] = str(dest)
+        links[mod] = parts
+    need(len(links) == 29, 'incorrect projected foreign module count')
+    (FRESH / 'CriticalEmbedding/ThirdBatch09').mkdir(parents=True)
+    for subtree in sorted((FOREIGN / 'CriticalEmbedding').iterdir()):
+        need(subtree.name != 'ThirdBatch09', 'foreign collision with fresh own scope')
+        (FRESH / 'CriticalEmbedding' / subtree.name).symlink_to(subtree)
+    return links
+
+def verify_sparse(plan, layers, rows):
+    all_rows = read(CONTRACT)['supplement_artifacts']['module_files_with_actual_source_path_and_build_relative_destination']
+    names = {'CriticalEmbedding.Foundations.Phase1.TensorInterfaces': ('root', CTX / 'tensor-lower', 7),
+             'Mathlib.Analysis.InnerProductSpace.Positive':
+                 ('mathlib', BASE / 'runtime/lg1-recovery-01/positive-lower', 15)}
+    price, records = {}, {}
+    policy = read(fixed(plan, plan['steps'][0]['policy_path']))
+    canonical_stage = STATE / 'stages' / LABELS[0]
+    for mod, (name, base, count) in names.items():
+        defined = all_rows[mod]
+        need(len(defined) == count and base in lowers(name, layers[name]), 'sparse manifest ' + mod)
+        rebuilt = None
+        for row in defined:
+            rel = Path(row['relative_path_in_build_lower'])
+            need(not rel.is_absolute() and '..' not in rel.parts, 'sparse relative path')
+            original = Path(row['path'])
+            path = base / rel
+            if name == 'mathlib':
+                need(original == path, 'Positive supplier path')
+            source = identity(path)
+            need(not path.is_symlink() and source['sha256'] == row['sha256'] and source['bytes'] == row['bytes'],
+                 'sparse bytes ' + str(path))
+            price[str(path)] = source['sha256']
+            actual = identity(build(name) / rel)
+            upper = local_state(name) / 'build-up' / rel
+            picked = next(p / rel for p in reversed([*lowers(name, layers[name]), local_state(name) / 'build-up'])
+                          if (p / rel).is_file())
+            need(actual['sha256'] == sha(picked), 'unexpected sparse overlay ' + str(rel))
+            if picked == upper and rebuilt is None:
+                rebuilt = canonical_product(mod, policy, canonical_stage, rows)
+            records[str(path)] = {'source': source, 'original_archive_path': str(original),
+                                  'effective': actual, 'visible_provider': str(picked)}
+        if rebuilt is not None:
+            records[mod] = {'recompiled': rebuilt}
+    need(len(price) == 22 and price == plan['layout_inputs']['sparse_files'], 'sparse input contract')
+    return records
+
+
+def readonly_view(plan, stage, layers):
+    rows = source_rows(plan)
+    canon_stage = STATE / 'stages' / LABELS[0]
+    previous = read(canon_stage / 'canonical-products.json')
+    need(previous['returncode'] == 0 and set(OWN) <= set(previous['products']), 'canonical receipt')
+    actual_owned = {}
+    for name, entry in previous['products'].items():
+        pkg = rows[name]['package']
+        src = bind_source(rows[name], logical(pkg))
+        need(src == entry['source']['path'] or Path(src).samefile(entry['source']['path']), 'canonical source path')
+        need(identity(Path(src))['sha256'] == entry['source']['sha256'], 'canonical source bytes')
+        for ext, evidence in entry['artifacts'].items():
+            actual = facet(pkg, name, ext)
+            need(actual.samefile(evidence['path']) and identity(actual)['sha256'] == evidence['sha256'],
+                 'changed canonical artifact ' + name)
+        checked = actual_setup(name, facet(pkg, name, 'setup.json'), WS, rows)
+        need(checked == entry['setup'], 'changed actual setup reads ' + name)
+        actual_owned[name] = entry['artifacts']
+    foreign = link_foreign(rows)
+    observations = {}
+    for mod, row in sorted(rows.items()):
+        n = row['package']
+        src = bind_source(row, logical(n))
+        parts = {}
+        for ext in (*SLOTS, *IR_SLOTS):
+            p = facet(n, mod, ext)
+            if p.is_file():
+                parts[ext] = identity(p)
+            else:
+                need(not os.path.lexists(p), 'dangling or invalid facet ' + str(p))
+            h = Path(str(p) + '.hash')
+            if h.is_file():
+                parts[ext + '.hash'] = identity(h)
+        need('olean' in parts and 'trace' in parts, 'missing canonical artifact or trace ' + mod)
+        if mod not in OWN:
+            direct_lookup(layers, mod, row)
+        observations[mod] = {'package': n, 'source': src, 'source_sha256': row['source_sha256'],
+                             'source_git': row['source_git'], 'actual_facets': parts}
+    save(stage / 'effective-view.json',
+         {'source_count': len(rows), 'root_count': 31, 'strict_lookup_roots': list(map(str, lib_paths(layers))),
+          'canonical': actual_owned, 'foreign': foreign, 'sparse': verify_sparse(plan, layers, rows),
+          'observations': observations})
+
+
+def direct_inputs(plan, label, layers, item):
+    rows = source_rows(plan)
+    view = read(STATE / 'stages' / LABELS[1] / 'effective-view.json')
+    need(view['source_count'] == len(rows) and len(view['foreign']) == 29, 'strict view receipt')
+    src = Path(item['source'])
+    actual = identity(src)
+    need(actual['sha256'] == item['source_sha256'] == plan['source_snapshot'][str(src)], 'direct source')
+    names = []
+    for line in src.read_text().splitlines():
+        m = re.fullmatch(r'\s*import\s+([A-Za-z0-9_.]+)\s*', line)
+        if m:
+            names.append(m.group(1))
+    need(names, 'empty direct import set ' + str(src))
+    saved = {}
+    for mod in names:
+        if mod not in rows:
+            p = lookup([*lib_paths(layers), ORIGINAL / 'lib/lean'], mod)
+            need(p.is_file() and p.is_relative_to(ORIGINAL / 'lib/lean'), 'unpriced external import ' + mod)
+            saved[mod] = identity(p)
+            continue
+        actual_path = direct_lookup(layers, mod, rows[mod])
+        if mod in OWN:
+            owner_label = LABELS[2] if mod == P else LABELS[3]
+            proof = read(STATE / 'stages' / owner_label / 'direct-product.json')
+            expected = proof['outputs']['olean']
+            imported = proof['outputs']
+            need(not actual_path.is_symlink() and str(actual_path) == expected['path'], 'wrong fresh PI1 location')
+        else:
+            imported = view['observations'][mod]['actual_facets']
+        checks = {}
+        for ext in ('olean', 'olean.server', 'olean.private', 'ir.sig', 'ir'):
+            p = actual_path.with_suffix('.' + ext)
+            if ext in imported:
+                need(p.is_file() and p.samefile(imported[ext]['path']), 'unmatched import facet ' + str(p))
+                evidence = identity(p)
+                need(evidence['sha256'] == imported[ext]['sha256'], 'changed import bytes ' + str(p))
+                checks[ext] = evidence
+            else:
+                need(not os.path.lexists(p), 'unexpected direct import facet ' + str(p))
+        saved[mod] = checks
+    need((label != LABELS[3] or P in names) and (label != LABELS[4] or C in names)
+         and (label != LABELS[5] or P in names), 'direct PI1 import identity')
+    return actual, saved
+
+
+def query_receipt(plan, label, stage, item, paths):
+    path = fixed(plan, CTX / 'query-verifier.py')
+    specs = fixed(plan, CTX / 'preparation/query_specs.py')
+    module = importlib.util.spec_from_file_location('pi1_query_verifier', path)
+    verifier = importlib.util.module_from_spec(module)
+    sys.modules[module.name] = verifier
+    module.loader.exec_module(verifier)
+    answer = verifier.transcript(label, Path(item['source']), paths['stdout'], paths['stderr'], specs)
+    result = {'transcript': answer}
+    if label == LABELS[5]:
+        pubstep = plan['steps'][4]
+        pubpolicy = read(fixed(plan, pubstep['policy_path']))
+        [(key, pubitem)] = pubpolicy['items'].items()
+        pubstage = Path(pubstep['stage_dir'])
+        _, _, files = journal_for(pubstage, key, pubitem)
+        pub = verifier.transcript(LABELS[4], Path(pubitem['source']), files['stdout'], files['stderr'], specs)
+        need(pub == read(pubstage / 'query.json')['transcript'], 'changed original public query')
+        result['public_private'] = verifier.compare_public_occurrences(pub, answer)
+    return result
+
+
+def direct(plan, step, policy, stage, fd, layers):
+    label = step['label']
+    [(key, item)] = policy['items'].items()
+    src, deps = direct_inputs(plan, label, layers, item)
+    strict = label in LABELS[2:4]
+    outputs = {}
+    args = item['argv']
+    need(args.count('--root=' + str(WS)) == 1 and '--setup' not in args, 'direct module root')
+    if strict:
+        mod = P if label == LABELS[2] else C
+        need(key == mod and slot_empty(FRESH, mod), 'stale strict own slot ' + mod)
+        for flag, ext, base in (('-o', 'olean', FRESH), ('-i', 'ilean', FRESH),
+                                 ('-c', 'c', STATE / 'fresh/ir')):
+            out = artifact(base, mod, ext)
+            need(args.count(flag) == 1 and args[args.index(flag) + 1] == str(out)
+                 and not os.path.lexists(out), 'unexpected strict output ' + str(out))
+            owned_dir(out.parent)
+            outputs[ext] = out
+    else:
+        need(not {'-o', '-i', '-c'}.intersection(args), 'query writes object files')
+    os.environ['LEAN_PATH'] = os.pathsep.join(map(str, lib_paths(layers)))
+    run = subprocess.run([str(WORKER), *args], cwd=item['cwd'], pass_fds=(fd,))
+    need(run.returncode == 0, 'direct worker exit ' + str(run.returncode))
+    j, birth, files = journal_for(stage, key, item)
+    need(birth['child']['sid'] == os.getsid(0) and birth['effective_argv'] ==
+         [str(ORIGINAL / 'bin/lean'), '-j1', '-M' + str(policy['limits']['lean_memory_mib']), *args],
+         'direct child envelope')
+    common = {'actual_source': src, 'direct_imports': deps, 'worker_journal': identity(j),
+              'request_args': args, 'actual_child': birth}
+    if strict:
+        for ext in ('olean.server', 'olean.private', 'ir.sig', 'ir'):
+            extra = artifact(FRESH, mod, ext)
+            if extra.is_file():
+                outputs[ext] = extra
+        data = {ext: identity(path) for ext, path in outputs.items()}
+        need(all(not p.is_symlink() for p in outputs.values()) and data['olean']['bytes'] > 0,
+             'strict compiler products missing')
+        save(stage / 'direct-product.json', {**common, 'outputs': data})
+    else:
+        result = query_receipt(plan, label, stage, item, files)
+        save(stage / 'query.json', {**common, **result})
+
+
+def main():
+    args = sys.argv[1:]
+    need(len(args) in (1, 2) and args[0] in LABELS and (len(args) == 1 or args[1] == '--inside'),
+         'expected exact stage label')
+    label = args[0]
+    plan, step, stage, fd, layers, policy = inputs(label)
+    if len(args) == 1:
+        enter(label, layers, fd)
+    need(os.getsid(0) == int(os.environ['TB09_STAGE_SID']) and len(os.sched_getaffinity(0)) == 1
+         and os.environ.get('LEAN_NUM_THREADS') == '1' and os.environ.get('TB09_LEAN_DIST') == str(ORIGINAL)
+         and os.path.samefile(DIST / 'bin/lean', WORKER) and not os.path.samefile(ORIGINAL / 'bin/lean', WORKER),
+         'missing mounted worker/runtime or stage isolation')
+    if step['mode'] == 'lake':
+        lean_lake(label, plan, policy, stage, fd)
+    elif step['mode'] == 'readonly':
+        readonly_view(plan, stage, layers)
+    else:
+        direct(plan, step, policy, stage, fd, layers)
+    need(not os.path.lexists(stage / 'STOP'), 'stage stopped before completion')
+
+
+if __name__ == '__main__':
+    main()

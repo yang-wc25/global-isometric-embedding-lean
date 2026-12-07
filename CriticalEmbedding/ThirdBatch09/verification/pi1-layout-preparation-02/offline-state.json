@@ -1,0 +1,168 @@
+{
+  "schema": "TB09-PI1-layout-and-actual-coefficient-offline-checkpoint-v1",
+  "observed_clock": "2026-12-07 03:15:11 UTC",
+  "read_main": "81ce55f846916a89a064fc4bdc0a5c3a1af677c4",
+  "environment": "OFFLINE; no new executor or filesystem calls",
+  "claim_scope": "Existing ThirdBatch09; zero new nodes or canonical Lean changes",
+  "coordination": {
+    "comments": 979,
+    "last_id": 7470143954,
+    "last_page_full_count": 79,
+    "overlap_edits": 0,
+    "new_since_prior_reconciled": 5,
+    "compare_commits_from_2ca": 2,
+    "compare_paths": 27,
+    "changed_owners": [
+      "ThirdBatch01",
+      "ThirdBatch10"
+    ],
+    "own_subtree_unchanged": "b8760fb9b9c4efcd726359742ed750df9394ecc8",
+    "latest_complete_ledger": {
+      "comments": 982,
+      "last_id": 7470554057,
+      "full_last_page": 82,
+      "overlap_edits": 0
+    }
+  },
+  "scripts": {
+    "selected_layout": {
+      "bytes": 30974,
+      "sha256": "a72e4fea9e79bd80fd8e8efc2b876608ce7a4191a2a61c25e6008605e1aff317",
+      "lines": 638
+    },
+    "controller": "026e9c5628db74f05093de53dbbcf0e1b1be5562a03f4faf637973e6b466dc24",
+    "worker": "030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de",
+    "materializer": "56891f644a1b16c3d991b13b74c29f9429ae460c9d27f8cba387c98d84dff9d0",
+    "query_verifier": "54af53860208c1707df74b715f057e5174c0a930a356f9db9f8a2b429ffafcf9",
+    "previous_layout_v3": {
+      "bytes": 30704,
+      "sha256": "8f5d4640f7f86ae4ca8eb5f7359e20f7f5df980571b46002c1276bfe933c8bcb",
+      "lines": 632
+    }
+  },
+  "plan": {
+    "bytes": 81773,
+    "sha256": "16cdc266a4553c2b0b06750b4033d9a6a5b63e4a037faa22799ce8b390513d61",
+    "status": "UNEXECUTED_DRAFT_PENDING_RECOVERY_AND_JOINT_REVIEW",
+    "fixed_files": 22,
+    "old_groups": [
+      83,
+      94,
+      132
+    ],
+    "old_evidence": 6,
+    "source_snapshot": 37,
+    "sparse": 22,
+    "accounted_paths": 36,
+    "steps": 7,
+    "required_canonical_modules": 32,
+    "optional_canonical_modules": 2,
+    "wall_seconds": [
+      7200,
+      1800,
+      960,
+      960,
+      960,
+      960,
+      1800
+    ],
+    "previous_v1": {
+      "bytes": 81773,
+      "sha256": "9e4b257a3267e1eb1225ecc36ad049e8c1b92026c9e74ab8fd2ed8595061e116"
+    },
+    "selected_file": "execution-plan-draft-v2.json"
+  },
+  "new_actual": {
+    "workspace_files": 0,
+    "tensor_files": 0,
+    "positive_copies": 0,
+    "script_installations_this_offline_continuation": 0,
+    "extra_mountpoint_directories": 0,
+    "Python_AST": 0,
+    "controller": 0,
+    "worker": 0,
+    "Lean": 0,
+    "Lake": 0,
+    "shared_lock": 0
+  },
+  "historical": {
+    "session21194": "FAILED, canonical 137; controller/executor 75; later six NOT_STARTED",
+    "session89980": "UNKNOWN",
+    "staticSession30241": "terminal UNKNOWN; not a native session",
+    "old83_94_132_physical_rehash_this_continuation": 0
+  },
+  "complete3758index": {
+    "gzip_bytes": 600718,
+    "sha256": "fe646d0cdc8748a3cb05147850ea422584759c138fc8c994ea7707e5a1dbd3a1",
+    "raw_bytes": 3195089,
+    "raw_sha256": "1f01db27660b899e088194c44ab66fb9ba2b2701db975fc48b3d273114a65aa0",
+    "full_bytes_recovered": false,
+    "included": false
+  },
+  "remaining": [
+    "Actual original environment recovery and readback of current files, old inputs, lock identity and available resources.",
+    "Recovery of the exact complete 3758 index and all actual provider bytes; old 3870 data cannot be relabelled as it.",
+    "Physical installation of frozen scripts and six policies; worker must be executable without changing prior unrelated files.",
+    "Materializer actual 37+7 file outcome; fifteen Positive files stay references, and the layout's two empty mountpoint directories are separate.",
+    "Python AST and actual namespace/lease/FD/sysroot/cache selection evidence.",
+    "All seven actual commands, full raw public/private types and axioms, independent review and ordinary default build.",
+    "Actual forcing equations in identical rows and tangent slots; smoothness, normality and image membership hypotheses.",
+    "Exact paper Theorem 1 and every dependency."
+  ],
+  "explicit_setup_native_libraries": "Fields and full setup hash are recorded; listed shared-library binary identities are not checked by this layout and loading is not prevented.",
+  "new_acceptance": 0,
+  "theorem1": "OPEN",
+  "additional_main_read": {
+    "from": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+    "to": "9c79705469d75bd0b7e09bf3881c3f45563f6ecb",
+    "commits": 1,
+    "paths": 13,
+    "owner": "ThirdBatch01",
+    "owned_scope_unchanged": true
+  },
+  "mathematical_review": {
+    "reuse_bytes": 2979,
+    "reuse_sha256": "6318ac798342faa0f5a3873d0433e6b00e9bac03cc5497be4e929538969233a6",
+    "proof_independent_bytes": 3562,
+    "proof_independent_sha256": "b1680c3136425614e121fa0fb9e0ce09714aaf5e65a01418be476cdeea7afab5",
+    "root_bytes": 4194,
+    "root_sha256": "a11c0e8951a42a1a3192cd2043cd8a65547df8c721bfe5c660d860a44a38cfa7",
+    "scope": "Source calculations only. Paper projected-sum identities still require actual Lean objects, same rows/slots and full proof."
+  },
+  "additional_main_read_2": {
+    "from": "9c79705469d75bd0b7e09bf3881c3f45563f6ecb",
+    "to": "81ce55f846916a89a064fc4bdc0a5c3a1af677c4",
+    "commits": 1,
+    "paths": 48,
+    "owner": "NewBatch10",
+    "owned_scope_unchanged": true
+  },
+  "layout_revision": {
+    "from": "bfe32695f5cd29d88623a66f76e72f99db586e13",
+    "exact_unique_replacements": 1,
+    "delta_bytes": 270,
+    "scope": "Read-only prior stages for every stage; read-only FOREIGN for strict/query/default; read-only whole FRESH for queries/default. Same namespace only; no assertion about unrelated host writers.",
+    "old_full_PRE_records": [
+      10265,
+      1878
+    ],
+    "new_candidate_independent_review": "PENDING_AT_FREEZE"
+  },
+  "signed_mean": {
+    "reuse": {
+      "bytes": 3931,
+      "sha256": "220a3520c66c0dd0722153ef8ebd0177ae95393bbfcfa092c7a4e8753e12fd7d"
+    },
+    "independent": {
+      "bytes": 3016,
+      "sha256": "ac654d4753bb038431735f45bcedc366aa0a89613e6923b1c9656d689169aac9"
+    },
+    "root_complete_canonical_reads": 26,
+    "root_source_bytes": 182752,
+    "exact_blueprint_target_names_in_these_files": 0,
+    "scope": "Only the inspected 26 canonical Correction/Phase1 files; not a repository-wide semantic absence claim.",
+    "upstream_owner": "Original Correction #8 Q03.02-04",
+    "new_claim": 0
+  },
+  "initial_packet_observed_clock": "2026-12-07 02:56:53 UTC"
+}

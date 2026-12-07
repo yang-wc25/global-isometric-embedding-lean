@@ -1,0 +1,103 @@
+{
+  "status": "ROOT_V8_DATA_AND_TEXT_INTERFACE_CHECK_ONLY",
+  "plan": {
+    "bytes": 81773,
+    "sha256": "16cdc266a4553c2b0b06750b4033d9a6a5b63e4a037faa22799ce8b390513d61",
+    "git_blob": "f1a3b7c29a80cd1709e6bcc6ecc490959827cbaf"
+  },
+  "fixed_files": 22,
+  "original_groups": [
+    83,
+    94,
+    132
+  ],
+  "six_policy_items": 39,
+  "source_snapshot": 37,
+  "sparse_files": 22,
+  "accounted_paths": 36,
+  "seven_step_wall_seconds": [
+    7200,
+    1800,
+    960,
+    960,
+    960,
+    960,
+    1800
+  ],
+  "required_canonical": 32,
+  "optional": [
+    "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+    "Mathlib.Analysis.InnerProductSpace.Positive"
+  ],
+  "problems": [],
+  "actual_python_AST_or_execution": 0,
+  "actual_materialization": 0,
+  "actual_native_or_lock": 0,
+  "complete_source_index_bytes_available": false,
+  "direct_source_imports": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/PhysicalStressImageChecks.lean",
+      "bytes": 3187,
+      "sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+      "import_lines": [
+        "import CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+        "import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+      ],
+      "layout_regex_imports": [
+        "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+      ],
+      "exact_one_module_each": true
+    },
+    {
+      "path": "audit-notes/pi1-candidate-v2/PhysicalStressImage.lean",
+      "bytes": 6681,
+      "sha256": "c517c59573b1736cc713af6a6b12e3fd9ae658bbb10f598e7fa75e3ac408f289",
+      "import_lines": [
+        "import CriticalEmbedding.Installation.NativeShapeTransform",
+        "import CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "import Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "layout_regex_imports": [
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ],
+      "exact_one_module_each": true
+    },
+    {
+      "path": "audit-notes/pi1-candidate-v2/queries/FullPublicTypes.lean",
+      "bytes": 366,
+      "sha256": "a7d04f5946b58e0db056edd9c50312de2a4269ff33a08835a75f4a77efe7ee63",
+      "import_lines": [
+        "import CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks"
+      ],
+      "layout_regex_imports": [
+        "CriticalEmbedding.ThirdBatch09.PhysicalStressImageChecks"
+      ],
+      "exact_one_module_each": true
+    },
+    {
+      "path": "audit-notes/pi1-candidate-v2/queries/PrivateConsumers.lean",
+      "bytes": 3490,
+      "sha256": "cdf03e633a15e00d9287c6564d24979d6269047f6da493a08885ad5bab7097bb",
+      "import_lines": [
+        "import CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+        "import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+      ],
+      "layout_regex_imports": [
+        "CriticalEmbedding.ThirdBatch09.PhysicalStressImage",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+      ],
+      "exact_one_module_each": true
+    }
+  ],
+  "earlier_plan": {
+    "bytes": 81773,
+    "sha256": "9e4b257a3267e1eb1225ecc36ad049e8c1b92026c9e74ab8fd2ed8595061e116"
+  },
+  "only_plan_change": "fixed_files[new context/layout.py]: v3 SHA replaced by v4 SHA; all other bytes reproduced by inverse",
+  "mount_source_review": "All stages preserve other stage directories as read-only in their namespace; strict/query/default preserve FOREIGN; query/default preserve FRESH. Actual mount behavior is untested."
+}

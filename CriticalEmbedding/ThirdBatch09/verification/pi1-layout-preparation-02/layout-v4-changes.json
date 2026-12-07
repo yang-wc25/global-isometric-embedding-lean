@@ -1,0 +1,18 @@
+{
+  "schema": "TB09-layout-v3-to-v4-exact-mount-evidence-preservation",
+  "from": {
+    "bytes": 30704,
+    "sha256": "8f5d4640f7f86ae4ca8eb5f7359e20f7f5df980571b46002c1276bfe933c8bcb"
+  },
+  "to": {
+    "bytes": 30974,
+    "sha256": "a72e4fea9e79bd80fd8e8efc2b876608ce7a4191a2a61c25e6008605e1aff317"
+  },
+  "replacements": [
+    {
+      "old": "        stages = STATE / 'stages'\n        args.extend(['--ro-bind', str(stages), str(stages),\n                     '--bind', str(stages / label), str(stages / label)])\n    args.extend(['--chdir', str(WS), '--', sys.executable, '-B', str(CTX / 'layout.py'), label, '--inside'])",
+      "new": "    stages = STATE / 'stages'\n    args.extend(['--ro-bind', str(stages), str(stages),\n                 '--bind', str(stages / label), str(stages / label)])\n    if label in LABELS[2:]:\n        foreign_state = STATE / 'foreign'\n        args.extend(['--ro-bind', str(foreign_state), str(foreign_state)])\n    if label in LABELS[4:]:\n        fresh_state = STATE / 'fresh'\n        args.extend(['--ro-bind', str(fresh_state), str(fresh_state)])\n    args.extend(['--chdir', str(WS), '--', sys.executable, '-B', str(CTX / 'layout.py'), label, '--inside'])"
+    }
+  ],
+  "review_context": "Independent bfe candidate source review found that default could write prior stage evidence and fresh products inside its mount namespace. Move stages/current-stage mounts to all stages; make FOREIGN read-only after the initial view and FRESH read-only for both probes/default. Canonical cache upper and current-stage writes remain available as needed. No actual namespace or native execution occurred."
+}

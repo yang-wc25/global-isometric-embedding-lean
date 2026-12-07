@@ -1,0 +1,18 @@
+[
+  {
+    "old": "        args.extend(['--remount-ro', str(WS / '.lake')])",
+    "new": "        args.extend(['--remount-ro', str(WS / '.lake')])\n        for host_view in (STATE / 'root', STATE / 'packages', STATE / 'workspace-lake'):\n            args.extend(['--ro-bind', str(host_view), str(host_view)])\n        stages = STATE / 'stages'\n        args.extend(['--ro-bind', str(stages), str(stages),\n                     '--bind', str(stages / label), str(stages / label)])"
+  },
+  {
+    "old": "            need(isinstance(group, list) and 0 < len(group) <= len(exts), 'import group size ' + name)",
+    "new": "            minimum = 1 if i == 0 else 0\n            need(isinstance(group, list) and minimum <= len(group) <= len(exts), 'import group size ' + name)"
+  },
+  {
+    "old": "    if canonical:\n        for mod in OWN:\n            need(slot_empty(build('root') / 'lib/lean', mod) and\n                 not os.path.lexists(facet('root', mod, 'setup.json')), 'canonical own slot already occupied')",
+    "new": "    required = OWN if canonical else ('CriticalEmbedding',)\n    for mod in required:\n        need(slot_empty(build('root') / 'lib/lean', mod) and\n             all(not os.path.lexists(facet('root', mod, ext)) for ext in IR_SLOTS),\n             'pre-existing target product ' + mod)"
+  },
+  {
+    "old": "    if canonical:\n        need(set(OWN) <= set(successful), 'PI1 canonical modules did not both run')\n    names = successful if canonical else ['CriticalEmbedding']\n    receipts = {}\n    for mod in names:\n        if mod in successful:\n            receipts[mod] = canonical_product(mod, policy, stage, rows)\n        else:\n            need(not canonical, 'canonical target skipped ' + mod)\n            receipts[mod] = {'cached_effective_olean': identity(facet('root', mod, 'olean')),\n                             'trace': identity(facet('root', mod, 'trace')),\n                             'source': identity(WS / 'CriticalEmbedding.lean')}",
+    "new": "    need(set(required) <= set(successful), 'required target compiler did not run')\n    receipts = {mod: canonical_product(mod, policy, stage, rows) for mod in successful}"
+  }
+]

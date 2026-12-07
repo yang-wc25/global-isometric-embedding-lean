@@ -1,0 +1,33 @@
+# PI1 isolated layout and actual-coefficient preparation
+
+This package continues the already registered ThirdBatch09 PI1 work. It contains no canonical Lean file, new claim, native result or new theorem acceptance. The executor is offline. All new script and plan versions here are complete source text prepared in V8, not installed or executed in the host filesystem.
+
+## Complete layout and concrete draft plan
+
+The complete layout versions v1-v4 are preserved with exact reversible replacements. The selected v4 is 30,974 bytes, SHA-256 `a72e4fea9e79bd80fd8e8efc2b876608ce7a4191a2a61c25e6008605e1aff317`. It adds two empty mountpoint directories under the already chosen independent context and verifies effective execute access for the frozen worker. It does not change an existing file mode. Independent review of the first immutable candidate found that default still had writable access to earlier stage evidence and fresh products. v4 additionally preserves all other stages as read-only within each stage namespace, FOREIGN as read-only in strict/query/default, and all FRESH as read-only in query/default. It retains the writable current stage and necessary build upper. This is a source repair, not an observed successful mount. These directories are separate from the materializer's 37 workspace files and seven Tensor files. Fifteen Positive files remain read-only references.
+
+Both 81,773-byte execution-plan drafts are preserved; selected v2 differs only in its bound layout SHA. It binds the published controller v3, worker, verifier, six policies and exact data identities. It supplies the original 83/94/132 maps, six unchanged old evidence paths, 37 workspace source identities, 22 sparse identities and 36 accounted storage paths. Its seven ordered stage budgets are 7200, 1800, 960, 960, 960, 960 and 1800 seconds; each compiler worker retains 900 seconds. Admission requires 1536 MiB observed MemAvailable and running checks require 384 MiB. The new upper limit is 512 MiB, free-space reserve 384 MiB and new Mathlib object limit two. These are sampled guards, not a hard aggregate memory or instantaneous time guarantee. They do not explain the earlier signals.
+
+Canonical Lake must generate its actual setup and target products. The read-only stage inspects the effective 3758-source view and all observed facets. The strict view combines 29 foreign CriticalEmbedding modules in the first namespace root with fresh local targets. Queries retain separate original worker streams and compare the public declaration's complete type and axioms again in the private check. Explicit setup dynlibs/plugins are recorded, not binary-hashed or blocked. The initial bfe32695 candidate received two actual complete 19-file source readbacks. Its two original reviews are preserved. Review of this enlarged revised candidate and all physical checks remain pending at this package's freeze.
+
+## Mathematical progress within existing interfaces
+
+The two coefficient reviews trace the same forcing, F and ordered material columns. With D=de and L=D/s, B09's complete identity gives physical pairing (sμ/2)W(Lv,Lw)=(μ/(2s))W(Dv,Dw). Factoring through B_ph=B/μ gives c=sβ_L or c=β_D/s, with β_D=s²β_L for two representations of the same W. These are conditional statements; they do not identify arbitrary differently chosen forcings.
+
+The existing NativeResidual API uses the ordinary inverse-chart derivative in both slots. It therefore selects the D-slot equation when the actual physical residual component has been factored using those same material rows. StrengthenedFrameShape already supplies the adjoint/strength coordinate identity. We reuse these declarations. General residual image membership, the actual mixed/mean/pure factorization, and any identification of an arbitrary normal vector remain unpaid. No orientation or connectedness premise is added.
+
+## Concrete signed mean dependency
+
+The added signed-mean reviews identify an existing route to PI1 compatibility. For the same continuous linear metric identification H and row B, P(H⁻¹ℓ)=P(H⁻¹m) implies (ℓ−m)(Q)=0 for Q in ker B by metricKernelProjection_orthogonal. This last implication requires no extra positivity or surjectivity. Constructing the projected target as an element of K and applying R_i:K→coefficients is a different obligation; retain its actual hypotheses. C_i R_i=id is an identity on K, not the entire stress space.
+
+For the actual w_a=H₀(t_a)−Y_a, the still needed producer is P H⁻¹ reading(H₀(t))=Σ_i C_i t_i, using the actual center measure, integrated angular velocities, columns and transport on the same observation fiber. Once it exists, C_i q_i=0, the right inverse on K and Σ_i χ_i²=1 give the pointwise projected equality. PI1 also needs the actual slot reading and ker B_U⊆ker B. A partial normal menu supplies the opposite inclusion from ker II and is insufficient by itself.
+
+Root independently retrieved all 26 canonical Correction/Phase1 Lean files, 182752 B, at fixed 2ca603ab and searched the three exact blueprint names; none appears in these files. This is a scoped source observation. The original Q03.02–04 owner remains Correction #8, and no substitute public wrapper or claim is created. B01 center transport and B08 packet consumers retain their scope.
+
+## Preserved originals and remaining gates
+
+Three complete historical policy texts are embedded without modifying their null predecessor-success fields. Six original PRE/POST and controller review records from the actual 2ca603ab publication are preserved verbatim. Source identities are based on complete fixed GitHub reads, not current disk observations.
+
+The exact 3758-index gzip/plaintext bytes are still missing from the recovered packet. Their identities are recorded and the controller continues to require them; the older 3870 index is not substituted. The current host source/cache/toolchain/mount/lock state is unknown. The old 21194 run remains FAILED (canonical 137, controller 75); 89980 remains UNKNOWN; static session 30241 has no known terminal. The draft has launched no new process or lock operation and has materialized zero of the 37+7 files.
+
+Only `CriticalEmbedding/ThirdBatch09/` is modified. The base read main is 81ce55f846916a89a064fc4bdc0a5c3a1af677c4; the intervening TB01, TB10 and NB10 work and all other owners are preserved. The independent coefficient review is source-level evidence; its reference to paper stress compatibility means the displayed paper construction, not a discharged Lean proof. The exact Theorem 1 and end-to-end native verification remain OPEN. Work continues on the original registered dependencies.
