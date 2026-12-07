@@ -5659,10 +5659,10 @@ private theorem signedBoundary_interval_pair {W : Type*} [TopologicalSpace W]
   have hsame : o ⟨γ ⊥, v ⊥⟩ = o ⟨γ ⊤, v ⊤⟩ :=
     isPreconnected_univ.constant hor.continuousOn (Set.mem_univ _) (Set.mem_univ _)
   have hρ (w : W) : MDifferentiableAt J 𝓘(ℝ, ℝ) (ρ w) w := by
-    let π : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 1)
+    let coord : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 1)
     have hchart : ContMDiffAt J 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞ (extChartAt J w) w :=
       contMDiffAt_extChartAt
-    exact (π.contDiff.contMDiff.contMDiffAt.comp w hchart).mdifferentiableAt (by simp)
+    exact (coord.contDiff.contMDiff.contMDiffAt.comp w hchart).mdifferentiableAt (by simp)
   have hchain (r : ↥T) : fderivWithin ℝ (g r) T r.val 1 = D r (v r) := by
     let q : ↥T → ℝ := ρ (γ r) ∘ γ
     have hh := mfderivWithin_comp_projIcc_one (I := 𝓘(ℝ, ℝ)) (f := q) (w := r)
@@ -5776,8 +5776,9 @@ theorem finite_signed_boundary_sum_of_compact_one_manifold
       (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1) (x := x)).mpr hw
     obtain ⟨d⟩ : Nonempty (U c.val ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Set.Icc (0 : ℝ) 1) := by
       rcases MathlibExt.Geometry.Manifold.OneDimensionalWanted.compact_connected_one_manifold_with_boundary_classification
-        (U c.val) with ⟨d⟩ | hi
-      · have hd : d x ∈ (𝓡 1).boundary Circle := by
+        (U c.val) with hcirc | hi
+      · obtain ⟨d⟩ := hcirc
+        have hd : d x ∈ (𝓡 1).boundary Circle := by
           rw [← d.image_boundary (by simp)]
           exact ⟨x, hx, rfl⟩
         rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hd
@@ -5791,8 +5792,9 @@ theorem finite_signed_boundary_sum_of_compact_one_manifold
       dsimp only [γ]
       rw [mfderiv_comp s ((hinc.contMDiff _).mdifferentiableAt (by simp))
         ((d.symm.contMDiff s).mdifferentiableAt (by simp))]
-      exact (hinc.mfderiv_injective (by simp) _).comp
-        (d.symm.mfderivToContinuousLinearEquiv (by simp) s).injective
+      apply (hinc.mfderiv_injective (by simp) _).comp
+      rw [← d.symm.mfderivToContinuousLinearEquiv_coe (x := s) (by simp)]
+      exact (d.symm.mfderivToContinuousLinearEquiv (by simp) s).injective
     have him : d '' ((𝓡∂ 1).boundary (U c.val)) = {⊥, ⊤} :=
       (d.image_boundary (by simp)).trans (boundary_Icc (x := (0 : ℝ)) (y := 1))
     have hend (s : Set.Icc (0 : ℝ) 1) (hs : s ∈ ({⊥, ⊤} : Set (Set.Icc (0 : ℝ) 1))) :
@@ -5858,7 +5860,6 @@ private theorem signedBoundary_extrema_outward {W : Type*} [TopologicalSpace W]
   let χ := extChartAt J w
   let a := χ w
   let c := tangentSpaceCastModel J w
-  let L := (mvfderiv J g w).comp c.symm.toContinuousLinearMap
   have hread : (c u) 0 < 0 := by
     rw [signedBoundary_readout_apply] at hu
     exact hu
@@ -5875,13 +5876,8 @@ private theorem signedBoundary_extrema_outward {W : Type*} [TopologicalSpace W]
     exact neg_nonneg.mpr hread.le
   have hcone : -(c u) ∈ posTangentConeAt (Set.range J) a :=
     mem_posTangentConeAt_of_segment_subset (J.convex_range.segment_subset hbase hnext)
-  have hF : HasFDerivWithinAt (g ∘ χ.symm) L (Set.range J) a := by
-    have h := hg.hasMFDerivAt.2
-    simpa only [writtenInExtChartAt, Function.comp_def, ext_chart_model_space_apply] using h
-  have hdir : L (-(c u)) = -(mvfderiv J g w u) := by
-    rw [map_neg]
-    change -(mvfderiv J g w (c.symm (c u))) = _
-    rw [c.symm_apply_apply]
+  have hF := hg.hasMFDerivAt.2
+  simp only [writtenInExtChartAt, Function.comp_def, ext_chart_model_space_apply] at hF
   have hinv : ContinuousAt χ.symm a := continuousAt_extChartAt_symm (I := J) w
   have hpoint : χ.symm a = w := extChartAt_to_inv (I := J) w
   constructor
@@ -5889,13 +5885,15 @@ private theorem signedBoundary_extrema_outward {W : Type*} [TopologicalSpace W]
     have hmin : IsLocalMin g (χ.symm a) := by rwa [hpoint]
     have h := ((hmin.comp_continuous hinv).isLocalMinOn (Set.range J)).hasFDerivWithinAt_nonneg
       hF hcone
-    rw [hdir] at h
+    change 0 ≤ (mvfderiv J g w) (c.symm (-(c u))) at h
+    rw [map_neg c.symm (c u), c.symm_apply_apply, map_neg (mvfderiv J g w)] at h
     exact neg_nonneg.mp h
   · intro hm
     have hmax : IsLocalMax g (χ.symm a) := by rwa [hpoint]
     have h := ((hmax.comp_continuous hinv).isLocalMaxOn (Set.range J)).hasFDerivWithinAt_nonpos
       hF hcone
-    rw [hdir] at h
+    change (mvfderiv J g w) (c.symm (-(c u))) ≤ 0 at h
+    rw [map_neg c.symm (c u), c.symm_apply_apply, map_neg (mvfderiv J g w)] at h
     exact neg_nonpos.mp h
 
 /-- The two endpoint levels of a compact regular strip on an oriented curve
@@ -6041,12 +6039,22 @@ theorem finite_signed_endpoint_levels_of_compact_regular_interval
     right_inv := fun _ ↦ rfl }
   let e : ↥L ⊕ ↥R ≃ ↥B := (Equiv.Set.union hdisj).symm.trans eU
   have hlow (x : ↥L) : weight (e (Sum.inl x)) = -o ⟨x.val, u₀ x⟩ := by
-    let b := e (Sum.inl x)
+    let b := eU (⟨x.val, Or.inl x.property⟩ : ↥(L ∪ R))
+    have he : e (Sum.inl x) = b := by
+      change eU ((Equiv.Set.union hdisj).symm (Sum.inl x)) = b
+      exact congrArg eU (Equiv.Set.union_symm_apply_left hdisj x)
+    rw [he]
+    change weight b = -o ⟨b.val.val, u₀ x⟩
     have hneg := (hsigns b).1 (show f b.val.val = 0 from x.property)
     simpa only [sign_neg hneg, SignType.coe_neg_one, neg_one_mul] using
       hweight b (u₀ x) (hu₀ x) hneg.ne
   have hhigh (x : ↥R) : weight (e (Sum.inr x)) = o ⟨x.val, u₁ x⟩ := by
-    let b := e (Sum.inr x)
+    let b := eU (⟨x.val, Or.inr x.property⟩ : ↥(L ∪ R))
+    have he : e (Sum.inr x) = b := by
+      change eU ((Equiv.Set.union hdisj).symm (Sum.inr x)) = b
+      exact congrArg eU (Equiv.Set.union_symm_apply_right hdisj x)
+    rw [he]
+    change weight b = o ⟨b.val.val, u₁ x⟩
     have hpos := (hsigns b).2 (show f b.val.val = 1 from x.property)
     simpa only [sign_pos hpos, SignType.coe_one, one_mul] using
       hweight b (u₁ x) (hu₁ x) hpos.ne'
