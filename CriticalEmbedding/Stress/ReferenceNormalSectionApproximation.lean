@@ -731,3 +731,127 @@ theorem hasFDerivAt_unit_pole_projection
     using (hscalar.smul hN).const_sub a
 
 end CriticalEmbedding.Stress
+
+open Set Filter
+open scoped Topology ContDiff
+
+namespace CriticalEmbedding.Stress
+
+private theorem exists_closedBall_subset_positive_pairing
+    {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (s : X → V) {O : Set X} (hO : IsOpen O) (x₀ : X) (hx : x₀ ∈ O)
+    (hs : ContDiffOn ℝ ∞ s O) (h₀ : s x₀ ≠ 0) :
+    ∃ r : ℝ, ∃ χ : ContDiffBump x₀,
+      0 < r ∧ χ.rIn = r / 2 ∧ χ.rOut = r ∧ ‖‖s x₀‖⁻¹ • s x₀‖ = 1 ∧
+      Metric.closedBall x₀ r ⊆ O ∩ {y | 0 < inner ℝ (s y) (‖s x₀‖⁻¹ • s x₀)} := by
+  let a : V := ‖s x₀‖⁻¹ • s x₀
+  have hn : 0 < ‖s x₀‖ := norm_pos_iff.mpr h₀
+  have hₐ : ‖a‖ = 1 := by
+    dsimp only [a]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr h₀)]
+  have hcenter : 0 < inner ℝ (s x₀) a := by
+    change 0 < inner ℝ (s x₀) (‖s x₀‖⁻¹ • s x₀)
+    rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
+    exact mul_pos (inv_pos.mpr hn) (pow_pos hn 2)
+  have hfun : ContinuousAt (fun y ↦ inner ℝ (s y) a) x₀ :=
+    (hs.continuousOn.continuousAt (hO.mem_nhds hx)).inner
+      (continuousAt_const : ContinuousAt (fun _ : X ↦ a) x₀)
+  have hpos : {y | 0 < inner ℝ (s y) a} ∈ 𝓝 x₀ := hfun (Ioi_mem_nhds hcenter)
+  obtain ⟨r, hr, hball⟩ :=
+    Metric.nhds_basis_closedBall.mem_iff.mp (inter_mem (hO.mem_nhds hx) hpos)
+  let χ : ContDiffBump x₀ := ⟨r / 2, r, half_pos hr, half_lt_self hr⟩
+  exact ⟨r, χ, hr, rfl, rfl, hₐ, hball⟩
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Filter Set
+open scoped ContDiff Topology
+
+namespace CriticalEmbedding.Stress
+
+/-- Flatten a nonzero value to its unit direction inside one ball. The whole
+straight homotopy preserves the zero set, with a common germ for all times
+at each original zero. -/
+theorem exists_local_unit_section_homotopy
+    {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (s : X → V) {O : Set X} (hO : IsOpen O) (x₀ : X) (hx : x₀ ∈ O)
+    (hs : ContDiffOn ℝ ∞ s O) (h₀ : s x₀ ≠ 0) :
+    let a := ‖s x₀‖⁻¹ • s x₀
+    ∃ (r : ℝ) (χ : ContDiffBump x₀),
+      let H := fun q : ℝ × X ↦ s q.2 + (q.1 * χ q.2) • (a - s q.2)
+      0 < r ∧ χ.rIn = r / 2 ∧ χ.rOut = r ∧ ‖a‖ = 1 ∧
+      ContDiff ℝ ∞ (χ : X → ℝ) ∧ (∀ z, χ z ∈ Icc (0 : ℝ) 1) ∧
+      HasCompactSupport (χ : X → ℝ) ∧ tsupport (χ : X → ℝ) = Metric.closedBall x₀ r ∧
+      Metric.closedBall x₀ r ⊆ O ∧ (∀ z ∈ Metric.closedBall x₀ (r / 2), χ z = 1) ∧
+      ContDiffOn ℝ ∞ H ((univ : Set ℝ) ×ˢ O) ∧
+      (∀ z, H (0, z) = s z) ∧ (∀ z ∈ Metric.closedBall x₀ (r / 2), H (1, z) = a) ∧
+      (∀ t z, z ∉ Metric.closedBall x₀ r → H (t, z) = s z) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, ∀ z, H (t, z) = 0 ↔ s z = 0) ∧
+      ∀ y, s y = 0 → ∀ᶠ z in 𝓝 y, ∀ t : ℝ, H (t, z) = s z := by
+  intro a
+  obtain ⟨r, χ, hr, hIn, hOut, ha, hgood⟩ :=
+    exists_closedBall_subset_positive_pairing s hO x₀ hx hs h₀
+  let H := fun q : ℝ × X ↦ s q.2 + (q.1 * χ q.2) • (a - s q.2)
+  have hdot (z : X) (hz : z ∈ Metric.closedBall x₀ r) :
+      0 < inner ℝ (s z) a := (hgood hz).2
+  have hself : inner ℝ a a = 1 := by rw [real_inner_self_eq_norm_sq, ha, one_pow]
+  have hinner (z : X) (hz : z ∈ Metric.closedBall x₀ (r / 2)) : χ z = 1 :=
+    χ.one_of_mem_closedBall (hIn.symm ▸ hz)
+  have houtside (t : ℝ) (z : X) (hz : z ∉ Metric.closedBall x₀ r) : H (t, z) = s z := by
+    have hd : r < dist z x₀ := lt_of_not_ge (fun h ↦ hz (Metric.mem_closedBall.mpr h))
+    have hχ : χ z = 0 := χ.zero_of_le_dist (hOut.symm ▸ hd.le)
+    simp [H, hχ]
+  have hsnd : ContDiffOn ℝ ∞ (fun q : ℝ × X ↦ s q.2) ((univ : Set ℝ) ×ˢ O) :=
+    hs.comp contDiff_snd.contDiffOn (fun _ h ↦ h.2)
+  have htime : ContDiff ℝ ∞ (fun q : ℝ × X ↦ q.1 * χ q.2) :=
+    contDiff_fst.mul (χ.contDiff.comp contDiff_snd)
+  have hH : ContDiffOn ℝ ∞ H ((univ : Set ℝ) ×ˢ O) := by
+    have hconst : ContDiffOn ℝ ∞ (fun _ : ℝ × X ↦ a) ((univ : Set ℝ) ×ˢ O) := contDiffOn_const
+    simpa only [H, Pi.smul_apply'] using hsnd.add (htime.contDiffOn.smul (hconst.sub hsnd))
+  refine ⟨r, χ, hr, hIn, hOut, ha, χ.contDiff, fun z ↦ ⟨χ.nonneg, χ.le_one⟩,
+    χ.hasCompactSupport, χ.tsupport_eq.trans (congrArg (Metric.closedBall x₀) hOut),
+    fun _ hz ↦ (hgood hz).1, hinner, hH, ?_, ?_, houtside, ?_, ?_⟩
+  · intro z
+    simp [H]
+  · intro z hz
+    simp only [H, hinner z hz, one_mul, one_smul]
+    abel
+  · intro t ht z
+    change H (t, z) = 0 ↔ s z = 0
+    by_cases hz : z ∈ Metric.closedBall x₀ r
+    · have hzpos := hdot z hz
+      have hcoeff : 0 ≤ t * χ z := mul_nonneg ht.1 χ.nonneg
+      have hle : t * χ z ≤ 1 := calc
+        t * χ z ≤ 1 * χ z := mul_le_mul_of_nonneg_right ht.2 χ.nonneg
+        _ ≤ 1 := by simpa only [one_mul] using (χ.le_one (x := z))
+      have hpos : 0 < inner ℝ (H (t, z)) a := by
+        have hrew : inner ℝ (H (t, z)) a =
+            (1 - t * χ z) * inner ℝ (s z) a + t * χ z := by
+          change inner ℝ (s z + (t * χ z) • (a - s z)) a = _
+          rw [inner_add_left, real_inner_smul_left, inner_sub_left, hself]
+          ring
+        rw [hrew]
+        rcases eq_or_lt_of_le hcoeff with h | h
+        · simpa only [← h, sub_zero, one_mul, add_zero] using hzpos
+        · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr hle) hzpos.le) h
+      constructor
+      · intro he
+        exfalso
+        simpa [he] using hpos
+      · intro he
+        exfalso
+        simpa [he] using hzpos
+    · rw [houtside t z hz]
+  · intro y hy
+    have hout : y ∉ Metric.closedBall x₀ r := by
+      intro hmem
+      simpa [hy] using hdot y hmem
+    filter_upwards [Metric.isClosed_closedBall.isOpen_compl.mem_nhds hout] with z hz
+    exact fun t ↦ houtside t z hz
+
+end CriticalEmbedding.Stress
