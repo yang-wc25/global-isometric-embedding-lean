@@ -1560,3 +1560,107 @@ PrescribedMetricWitness is the same original four-conjunct conclusion.
 A single equality transport carries all four properties to the original
 requested map. Actual native compilation and axiom queries remain needed
 after the original owner applies or explicitly delegates these repairs.
+
+## MTJ1 continued: original product angles and intrinsic signed columns (frozen interfaces)
+
+Registered as Issue 3 comment 7492279775. At 004d2b9c the source
+inventory found no existing producer joining the finite, possibly
+different-dimensional native cells into one compact Haar parameter body
+while retaining their full physical columns. JointMaterialElection
+selects a shared scalar parameter; the existing nativeComplexMenu already
+assembles a menu once a common angle space has been provided. Reuse that
+constructor. These two interfaces stay in the delegated degree-zero
+material path and introduce no new source record or other-owner edit.
+
+The first interface uses the actual common product Haar. Its coordinate
+marginal is the original factor Haar times the product of all other
+compact masses. The lifted original density is divided by exactly that
+factor. Original weighted laws may vanish or be unnormalized; their
+unweighted compact bases must have positive finite mass. In particular,
+a zero-measure rectangular factor cannot carry another nonzero marginal.
+The entire physical covector, including its Gaussian mass and all tensor
+slots, is preserved.
+
+The second interface changes only how the same menu is tested for sign.
+Metric kernel projection and the nondegenerate restricted metric identify
+all original coordinate tests with all nonzero kernel stress tests. No
+inner product on S, symmetry addition, or isometric coordinates are used.
+Every active patch must still have a full signed menu. A singleton in a
+positive-dimensional kernel or the union of several separately unsigned
+patches does not pay PhysicalMeanCover.signed.
+
+Only Mathlib.MeasureTheory.Constructions.Pi is proposed as a new direct
+import. The exact private mass identity is:
+
+~~~lean
+private theorem compactMaterialHaar_pi_map_label {I : Type*} [Fintype I] [DecidableEq I]
+    (Z : I → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]
+    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]
+    (μ : (i : I) → Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]
+    (K : (i : I) → Set (Z i)) (hK : ∀ i, IsCompact (K i)) (j : I) :
+    let B : Set ((i : I) → Z i) := Set.univ.pi K
+    let p : B → K j := fun x => ⟨x.val j, x.property j (Set.mem_univ j)⟩
+    (compactMaterialHaar B (Measure.pi μ)).map p =
+      (∏ i ∈ Finset.univ.erase j, μ i (K i)) • compactMaterialHaar (K j) (μ j)
+~~~
+
+The whole original-law and complete-column consumer is:
+
+~~~lean
+section OriginalAngularProduct
+open scoped NNReal ENNReal Classical
+
+variable {n k : ℕ} {M : Type*} {S : Type}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+
+/-- Coordinate pullback of each original angular law and its full physical column. -/
+theorem NormalMeanChart.originalAngularProduct_columns
+    (D : NormalMeanChart S k F e σ) (z : E n) {ι : Type*} [Fintype ι]
+    (Z : ι → Type*) [∀ j, NormedAddCommGroup (Z j)] [∀ j, NormedSpace ℝ (Z j)]
+    [∀ j, FiniteDimensional ℝ (Z j)] [∀ j, MeasurableSpace (Z j)] [∀ j, BorelSpace (Z j)]
+    (μ : ∀ j, Measure (Z j)) [∀ j, (μ j).IsAddHaarMeasure]
+    (K : ∀ j, Set (Z j)) (compact : ∀ j, IsCompact (K j))
+    (positive : ∀ j, 0 < μ j (K j))
+    (w : ∀ j, K j → ℝ≥0) (cw : ∀ j, Continuous (w j))
+    (mark : ∀ j, K j → MeanAngularMark n) :
+    let rect : Set (∀ j, Z j) := Set.univ.pi K
+    let proj : ∀ j, rect → K j := fun j θ ↦ ⟨θ.1 j, θ.2 j (Set.mem_univ j)⟩
+    let β := compactMaterialHaar rect (Measure.pi μ)
+    let otherMass : ι → ℝ≥0 := fun j ↦ ∏ i ∈ Finset.univ.erase j, (μ i (K i)).toNNReal
+    let ν : ∀ j, Measure (K j) := fun j ↦ (compactMaterialHaar (K j) (μ j)).withDensity
+      (fun θ ↦ (w j θ : ℝ≥0∞))
+    let common : ι → Measure rect := fun j ↦ β.withDensity
+      (fun θ ↦ ((w j (proj j θ) / otherMass j : ℝ≥0) : ℝ≥0∞))
+    (∀ j, Integrable (fun θ ↦ D.primaryIntegrand z (mark j θ)) (ν j)) →
+      ∀ j, (common j).map (proj j) = ν j ∧
+        Integrable (fun θ ↦ D.primaryIntegrand z (mark j (proj j θ))) (common j) ∧
+        D.primaryColumn z (common j) (mark j ∘ proj j) = D.primaryColumn z (ν j) (mark j)
+
+end OriginalAngularProduct
+~~~
+
+The exact same-menu sign criterion is:
+
+~~~lean
+theorem PhysicalMeanMenu.signed_iff_kernel_column
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}
+    (P : PhysicalMeanMenu D z hz Ω) :
+    P.Signed ↔ ∀ τ : (D.row z).ker, τ ≠ 0 → ∃ i : Fin P.count, 0 < P.column i (τ : S)
+~~~
+
+DAG order: original compact-Haar marginal → finite positive mass arithmetic
+→ exact lifted-density law → measurable pullback integrability and full
+column equality; independently, restricted metric duality → original
+kernel projection reading → both directions of Signed. The three original
+direct agents divide these components as recorded in dependencies.json.
+No proof body, source acceptance or axiom result is claimed by this
+interface freeze. The existing 803-line source and its fifteen exports
+remain unchanged. Four B ancestors and two A ancestors still require their
+owners' native fixes before a useful full MTJ gate.

@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements fifteen canonical exports, including the actual physical-step tensor price, unit-intensity reuse and original-menu coordinate invariance. C71 consumes that coordinate theorem in its same-menu selected-coefficient producer. The earlier six-export native run failed upstream before MTJ1 compilation or queries; the expanded source remains unverified. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 has fifteen implemented canonical exports and two frozen complementary interfaces for the same original angular laws/full columns and exact same-menu kernel sign. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2895,7 +2895,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "fifteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fifteen canonical exports implemented; two complementary actual angular-law/kernel-sign interfaces frozen, bodies pending; earlier native attempt blocked upstream",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -3143,6 +3143,92 @@
         },
         "constraints": "Keep original public statements, actual material/maps/schedule/pointwise series, imports and default budgets; only B owner or an explicit bounded delegation may apply.",
         "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder."
+      },
+      "original_angular_product_extension": {
+        "status": "Exact interfaces frozen in existing degree-zero material scope after reuse and claim scan; bodies not yet implemented or compiled.",
+        "claim_comment": 7492279775,
+        "reuse_ref": "004d2b9c639e75c05fba5107ba5683e830c66015",
+        "public_names": [
+          "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+          "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column"
+        ],
+        "new_direct_import": "Mathlib.MeasureTheory.Constructions.Pi",
+        "public_lean_interfaces": [
+          "section OriginalAngularProduct\nopen scoped NNReal ENNReal Classical\n\nvariable {n k : ℕ} {M : Type*} {S : Type}\n  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]\n  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n  {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n\n/-- Coordinate pullback of each original angular law and its full physical column. -/\ntheorem NormalMeanChart.originalAngularProduct_columns\n    (D : NormalMeanChart S k F e σ) (z : E n) {ι : Type*} [Fintype ι]\n    (Z : ι → Type*) [∀ j, NormedAddCommGroup (Z j)] [∀ j, NormedSpace ℝ (Z j)]\n    [∀ j, FiniteDimensional ℝ (Z j)] [∀ j, MeasurableSpace (Z j)] [∀ j, BorelSpace (Z j)]\n    (μ : ∀ j, Measure (Z j)) [∀ j, (μ j).IsAddHaarMeasure]\n    (K : ∀ j, Set (Z j)) (compact : ∀ j, IsCompact (K j))\n    (positive : ∀ j, 0 < μ j (K j))\n    (w : ∀ j, K j → ℝ≥0) (cw : ∀ j, Continuous (w j))\n    (mark : ∀ j, K j → MeanAngularMark n) :\n    let rect : Set (∀ j, Z j) := Set.univ.pi K\n    let proj : ∀ j, rect → K j := fun j θ ↦ ⟨θ.1 j, θ.2 j (Set.mem_univ j)⟩\n    let β := compactMaterialHaar rect (Measure.pi μ)\n    let otherMass : ι → ℝ≥0 := fun j ↦ ∏ i ∈ Finset.univ.erase j, (μ i (K i)).toNNReal\n    let ν : ∀ j, Measure (K j) := fun j ↦ (compactMaterialHaar (K j) (μ j)).withDensity\n      (fun θ ↦ (w j θ : ℝ≥0∞))\n    let common : ι → Measure rect := fun j ↦ β.withDensity\n      (fun θ ↦ ((w j (proj j θ) / otherMass j : ℝ≥0) : ℝ≥0∞))\n    (∀ j, Integrable (fun θ ↦ D.primaryIntegrand z (mark j θ)) (ν j)) →\n      ∀ j, (common j).map (proj j) = ν j ∧\n        Integrable (fun θ ↦ D.primaryIntegrand z (mark j (proj j θ))) (common j) ∧\n        D.primaryColumn z (common j) (mark j ∘ proj j) = D.primaryColumn z (ν j) (mark j)\n\nend OriginalAngularProduct",
+          "theorem PhysicalMeanMenu.signed_iff_kernel_column\n    {n k : ℕ} {M Ω : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}\n    (P : PhysicalMeanMenu D z hz Ω) :\n    P.Signed ↔ ∀ τ : (D.row z).ker, τ ≠ 0 → ∃ i : Fin P.count, 0 < P.column i (τ : S)"
+        ],
+        "private_marginal_interface": "private theorem compactMaterialHaar_pi_map_label {I : Type*} [Fintype I] [DecidableEq I]\n    (Z : I → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]\n    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]\n    (μ : (i : I) → Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]\n    (K : (i : I) → Set (Z i)) (hK : ∀ i, IsCompact (K i)) (j : I) :\n    let B : Set ((i : I) → Z i) := Set.univ.pi K\n    let p : B → K j := fun x => ⟨x.val j, x.property j (Set.mem_univ j)⟩\n    (compactMaterialHaar B (Measure.pi μ)).map p =\n      (∏ i ∈ Finset.univ.erase j, μ i (K i)) • compactMaterialHaar (K j) (μ j)",
+        "dag": [
+          {
+            "id": "MTJ1.PROD.MARGINAL",
+            "depends": [
+              "compactMaterialHaar_spec",
+              "Measure.restrict_pi_pi",
+              "Measure.pi_map_eval",
+              "MeasurableEmbedding.map_injective"
+            ],
+            "goal": "Coordinate pushforward of the actual compact product Haar, with the exact other-coordinate mass product; zero masses allowed."
+          },
+          {
+            "id": "MTJ1.PROD.DENSITY",
+            "depends": [
+              "MTJ1.PROD.MARGINAL",
+              "finite Haar mass on compact sets",
+              "ENNReal.toNNReal_prod",
+              "Measure.map_withDensity"
+            ],
+            "goal": "Divide the lifted original NNReal weight by the actual positive finite otherMass; recover exactly each original weighted law without changing original marks or replacing its total mass."
+          },
+          {
+            "id": "MTJ1.PROD.COLUMN",
+            "depends": [
+              "MTJ1.PROD.DENSITY",
+              "integrability under a measurable measure map",
+              "MeasureTheory.integral_map",
+              "NormalMeanChart.primaryColumn"
+            ],
+            "goal": "Pull back the original physical integrand, retain integrability and equality of the complete StrongDual real S column."
+          },
+          {
+            "id": "MTJ1.KERNEL.DUAL",
+            "depends": [
+              "D.positive",
+              "original continuous linear kernel coordinates",
+              "finite-dimensional linear injectivity implies surjectivity"
+            ],
+            "goal": "Identify Euclidean coordinate tests with all actual kernel stress tests, preserving nonzero vectors without an inner product on S or symmetry/isometry assumption."
+          },
+          {
+            "id": "MTJ1.KERNEL.READING",
+            "depends": [
+              "MTJ1.KERNEL.DUAL",
+              "metricKernelProjection_orthogonal",
+              "NormalMeanChart.projectMean"
+            ],
+            "goal": "Read each same P.vector against the corresponding dual kernel stress as the same full P.column evaluation."
+          },
+          {
+            "id": "MTJ1.KERNEL.SIGNED",
+            "depends": [
+              "MTJ1.KERNEL.READING",
+              "PhysicalMeanMenu.Signed"
+            ],
+            "goal": "Both directions of the exact same-menu signed criterion; zero-dimensional kernel remains vacuous."
+          }
+        ],
+        "roles": {
+          "reuse_bridge": "Original weighted laws, integrability and complete-column consumer",
+          "proof": "Fixed Mathlib product Haar marginal and exact mass arithmetic",
+          "audit": "Actual kernel dual reading and same-menu signed equivalence"
+        },
+        "ownership": "Only existing delegated MaterialTargetJets.lean and the existing TB09 ledger documents. Reuse nativeComplexMenu; do not create a parallel menu constructor or edit C/A/B files.",
+        "quantifiers": "Fix the actual finite labels, angle spaces, Haar measures and compact bodies first. Preserve every original weighted law and mark; a zero original weighted law is allowed. Positive mass is required only for the unweighted base angle bodies so that the common product representation can divide by its exact finite other-coordinate mass.",
+        "remaining_actual_inputs": [
+          "C must choose one original finite family of cells/labels for the entire material window, then its common product coordinates; no pointwise reselection of G.",
+          "Each activity patch needs its own full signed menu, not a union of different singleton patch menus.",
+          "Actual full Hermitian geometric factors, original law positive mass where strict sign is needed, support/guard padding and global assembly remain required.",
+          "No new acceptance is claimed; MTJ still has only its original failed six-export native attempt."
+        ]
       }
     }
   ],
@@ -3310,7 +3396,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "fifteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fifteen canonical exports implemented; two complementary actual angular-law/kernel-sign interfaces frozen, bodies pending; earlier native attempt blocked upstream",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
