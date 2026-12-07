@@ -300,7 +300,7 @@ theorem native_window_old_prices (w : Window Reg Lab Donor Copy n d N) (st : Sta
       refine ⟨hreg.of_le (by simp),hC,?_⟩
       intro j hj x hx
       obtain ⟨y,hy,rfl⟩ := hx
-      exact paid j (by omega) _ (points (observed hy))
+      exact paid.2 j (by omega) _ (points (observed hy))
     have native := lastPhysicalBudget_native w U prev small points (fderiv ℝ loc.F) C budget
     have same : EqOn (fderiv ℝ v.old) (fderiv ℝ loc.F ∘ w.point) w.domain :=
       fun y hy => pulled y (points hy)
