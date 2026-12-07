@@ -1,0 +1,821 @@
+$ lake build CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily
+[exit=1 duration=42.63s]
+⚠ [2833/2903] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2841/2903] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2842/2903] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2843/2903] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2844/2903] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2851/2903] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2920/2944] Built GlobalEmbedding.Paper.AvoidanceCountableLocalNull (1.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2921/2944] Built GlobalEmbedding.Paper.BoundarylessChartTargetOpen (2.1s)
+⚠ [2922/2944] Built GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2923/2944] Built GlobalEmbedding.Paper.ImmersionNormalRank (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2924/2944] Built GlobalEmbedding.Paper.FixedChartDerivativeInjective (2.5s)
+⚠ [2925/2944] Built CriticalEmbedding.Incidence.BoundaryConsistency (2.5s)
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2926/2944] Built CriticalEmbedding.NewBatch10.LocalImmersionCoercivity (2.7s)
+info: CriticalEmbedding/NewBatch10/LocalImmersionCoercivity.lean:80:0: 'CriticalEmbedding.NewBatch10.exists_local_chord_tangent_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2927/2944] Built CriticalEmbedding.NewBatch10.SectionZeroDerivative (2.0s)
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:83:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2928/2944] Built CriticalEmbedding.Reference.NearbyPlanePolar (3.3s)
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:23:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+⚠ [2929/2944] Built GlobalEmbedding.Paper.RegularLevelLocalGraph (3.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2930/2944] Built GlobalEmbedding.Paper.SmoothFrameNormalProjection (3.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2931/2944] Built CriticalEmbedding.Incidence.FlagSecondJets (3.6s)
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.RingTheory.Finiteness.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2932/2944] Built CriticalEmbedding.NewBatch10.FirstJetPostcomposition (6.0s)
+info: CriticalEmbedding/NewBatch10/FirstJetPostcomposition.lean:53:0: 'CriticalEmbedding.NewBatch10.surjective_fderiv_firstJet_postcomp_of_rightInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2933/2944] Built GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection (2.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2934/2944] Built GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull (2.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2935/2944] Built CriticalEmbedding.Incidence.FiniteJetFamily (3.0s)
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2936/2944] Built CriticalEmbedding.NewBatch10.EqualDimRegularZeros (3.4s)
+warning: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean: imports `Mathlib.MeasureTheory.Function.Jacobian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean:119:0: 'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2937/2944] Built GlobalEmbedding.Paper.FixedChartSmoothNormalProjection (2.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2938/2944] Built GlobalEmbedding.Paper.SmoothImmersionNormalProjection (2.0s)
+⚠ [2939/2944] Built CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasParameter (6.2s)
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2940/2944] Built CriticalEmbedding.NewBatch10.FirstJetRegularZeros (8.1s)
+warning: CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean:166:0: 'CriticalEmbedding.NewBatch10.ae_surjective_fderiv_at_zero_of_firstJet_submersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2941/2944] Built CriticalEmbedding.Incidence.JointJetFamily (9.6s)
+warning: CriticalEmbedding/Incidence/JointJetFamily.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/JointJetFamily.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2942/2944] Built CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasCharts (8.4s)
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2943/2944] Built CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank (4.2s)
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2944/2944] Building CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily (15s)
+warning: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.setup.json --json
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:145:8: Type mismatch: After simplification, term
+  Eq.symm (ContinuousLinearMap.map_smul D r (1, 0))
+ has type
+  r • D (1, 0) = D (r • (1, 0))
+but is expected to have type
+  r • D (1, 0) = D (r, 0)
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:141:4: unsolved goals
+case snd
+P : Type u_1
+B : Type u_2
+E : Type u_3
+Y : Type u_4
+inst✝⁷ : NormedAddCommGroup P
+inst✝⁶ : NormedSpace ℝ P
+inst✝⁵ : NormedAddCommGroup B
+inst✝⁴ : NormedSpace ℝ B
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+e : P ≃L[ℝ] B × Y
+a : P
+w : ℝ × E
+W : B → E → Y
+f₀ : ℝ × E → Y
+hf₀ : DifferentiableAt ℝ f₀ w
+η : ℝ → ℝ
+hη : DifferentiableAt ℝ η w.1
+hs : η w.1 ≠ 0
+hW : ∀ (b : B), DifferentiableAt ℝ (W b) w.2
+hd : DifferentiableAt ℝ (fun b => (W b w.2, fderiv ℝ (W b) w.2)) (e a).1
+ho : Function.Surjective ⇑(fderiv ℝ (fun b => (W b w.2, fderiv ℝ (W b) w.2)) (e a).1)
+f : P → ℝ × E → Y := fun b z => f₀ z + η z.1 • (W (e b).1 z.2 + z.1 • (e b).2)
+Q : B → Y × (E →L[ℝ] Y) := fun b => (W b w.2, fderiv ℝ (W b) w.2)
+b₁ : P →L[ℝ] B := ContinuousLinearMap.fst ℝ B Y ∘SL ↑e
+b₂ : P →L[ℝ] Y := ContinuousLinearMap.snd ℝ B Y ∘SL ↑e
+scan : P → (Y × (E →L[ℝ] Y)) × Y := fun b => (Q (b₁ b), b₂ b)
+dscan : P →L[ℝ] (Y × (E →L[ℝ] Y)) × Y := (fderiv ℝ Q (b₁ a) ∘SL b₁).prod b₂
+hscan : HasFDerivAt scan dscan a
+hscanOnto : Function.Surjective ⇑dscan
+X : Type (max 0 u_3) := ℝ × E
+J : Type (max u_4 u_4 u_3) := Y × (E →L[ℝ] Y)
+time : ℝ × E →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ E
+space : ℝ × E →L[ℝ] E := ContinuousLinearMap.snd ℝ ℝ E
+j₁ : J × Y →L[ℝ] J := ContinuousLinearMap.fst ℝ J Y
+c₁ : J × Y →L[ℝ] Y := ContinuousLinearMap.snd ℝ J Y
+v₁ : J × Y →L[ℝ] Y := ContinuousLinearMap.fst ℝ Y (E →L[ℝ] Y) ∘SL j₁
+D₁ : J × Y →L[ℝ] E →L[ℝ] Y := ContinuousLinearMap.snd ℝ Y (E →L[ℝ] Y) ∘SL j₁
+liftD : (E →L[ℝ] Y) →L[ℝ] X →L[ℝ] Y := ContinuousLinearMap.precomp Y space
+timeD : Y →L[ℝ] X →L[ℝ] Y := (ContinuousLinearMap.smulRightL ℝ X Y) time
+raw : J × Y →L[ℝ] Y × (X →L[ℝ] Y) := (v₁ + w.1 • c₁).prod (liftD ∘SL D₁ + timeD ∘SL c₁)
+v : Y
+D : X →L[ℝ] Y
+c : Y := D (1, 0)
+r : ℝ
+h : E
+hr : r • D (1, 0) = D (r, 0)
+⊢ D (0, h) + D (r, 0) = D (r, h)
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:170:20: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun x => base + (⇑↑weighted ∘ fun b => raw (scan b)) x) a
+in the target expression
+  Function.Surjective ⇑(fderiv ℝ (fun x => base + weighted (raw (scan x))) a)
+
+P : Type u_1
+B : Type u_2
+E : Type u_3
+Y : Type u_4
+inst✝⁷ : NormedAddCommGroup P
+inst✝⁶ : NormedSpace ℝ P
+inst✝⁵ : NormedAddCommGroup B
+inst✝⁴ : NormedSpace ℝ B
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+e : P ≃L[ℝ] B × Y
+a : P
+w : ℝ × E
+W : B → E → Y
+f₀ : ℝ × E → Y
+hf₀ : DifferentiableAt ℝ f₀ w
+η : ℝ → ℝ
+hη : DifferentiableAt ℝ η w.1
+hs : η w.1 ≠ 0
+hW : ∀ (b : B), DifferentiableAt ℝ (W b) w.2
+hd : DifferentiableAt ℝ (fun b => (W b w.2, fderiv ℝ (W b) w.2)) (e a).1
+ho : Function.Surjective ⇑(fderiv ℝ (fun b => (W b w.2, fderiv ℝ (W b) w.2)) (e a).1)
+f : P → ℝ × E → Y := fun b z => f₀ z + η z.1 • (W (e b).1 z.2 + z.1 • (e b).2)
+Q : B → Y × (E →L[ℝ] Y) := fun b => (W b w.2, fderiv ℝ (W b) w.2)
+b₁ : P →L[ℝ] B := ContinuousLinearMap.fst ℝ B Y ∘SL ↑e
+b₂ : P →L[ℝ] Y := ContinuousLinearMap.snd ℝ B Y ∘SL ↑e
+scan : P → (Y × (E →L[ℝ] Y)) × Y := fun b => (Q (b₁ b), b₂ b)
+dscan : P →L[ℝ] (Y × (E →L[ℝ] Y)) × Y := (fderiv ℝ Q (b₁ a) ∘SL b₁).prod b₂
+hscan : HasFDerivAt scan dscan a
+hscanOnto : Function.Surjective ⇑dscan
+X : Type (max 0 u_3) := ℝ × E
+J : Type (max u_4 u_4 u_3) := Y × (E →L[ℝ] Y)
+time : ℝ × E →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ E
+space : ℝ × E →L[ℝ] E := ContinuousLinearMap.snd ℝ ℝ E
+j₁ : J × Y →L[ℝ] J := ContinuousLinearMap.fst ℝ J Y
+c₁ : J × Y →L[ℝ] Y := ContinuousLinearMap.snd ℝ J Y
+v₁ : J × Y →L[ℝ] Y := ContinuousLinearMap.fst ℝ Y (E →L[ℝ] Y) ∘SL j₁
+D₁ : J × Y →L[ℝ] E →L[ℝ] Y := ContinuousLinearMap.snd ℝ Y (E →L[ℝ] Y) ∘SL j₁
+liftD : (E →L[ℝ] Y) →L[ℝ] X →L[ℝ] Y := ContinuousLinearMap.precomp Y space
+timeD : Y →L[ℝ] X →L[ℝ] Y := (ContinuousLinearMap.smulRightL ℝ X Y) time
+raw : J × Y →L[ℝ] Y × (X →L[ℝ] Y) := (v₁ + w.1 • c₁).prod (liftD ∘SL D₁ + timeD ∘SL c₁)
+hraw : Function.Surjective ⇑raw
+s : ℝˣ := Units.mk0 (η w.1) hs
+ev : Y ≃L[ℝ] Y := s • ContinuousLinearEquiv.refl ℝ Y
+ed : (X →L[ℝ] Y) ≃L[ℝ] X →L[ℝ] Y := s • ContinuousLinearEquiv.refl ℝ (X →L[ℝ] Y)
+ell : ℝ × E →L[ℝ] ℝ := fderiv ℝ η w.1 ∘SL time
+weighted : (Y × (X →L[ℝ] Y)) ≃L[ℝ] Y × (X →L[ℝ] Y) := ev.skewProd ed ((ContinuousLinearMap.smulRightL ℝ X Y) ell)
+base : Y × (ℝ × E →L[ℝ] Y) := (f₀ w, fderiv ℝ f₀ w)
+hread : ∀ (b : P), (f b w, fderiv ℝ (f b) w) = base + weighted (raw (scan b))
+hjet : HasFDerivAt (fun x => base + (⇑↑weighted ∘ fun b => raw (scan b)) x) (↑weighted ∘SL raw ∘SL dscan) a
+⊢ Function.Surjective ⇑(fderiv ℝ (fun x => base + weighted (raw (scan x))) a)
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:252:83: Type mismatch
+  _hz.2
+has type
+  E
+of sort `Type u_1` but is expected to have type
+  _hz ∈ W → _hz ∈ Prod.snd ⁻¹' (extChartAt I c).target
+of sort `Prop`
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:258:69: Type mismatch
+  hz.2
+has type
+  ℝ × E
+of sort `Type u_1` but is expected to have type
+  hz ∈ S → hz ∈ Prod.snd ⁻¹' W
+of sort `Prop`
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:335:82: Type mismatch
+  hw.2
+has type
+  E
+of sort `Type u_1` but is expected to have type
+  hw ∈ W → hw ∈ Prod.snd ⁻¹' (extChartAt I c).target
+of sort `Prop`
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:342:48: invalid `▸` notation, expected result type of cast is 
+  (a, w) ∈ val ⁻¹' U i
+however, the equality 
+  Eq.symm hval
+of type 
+  F a t x = Fc a w
+does not contain the expected result type on either the left or the right hand side
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:351:32: invalid `▸` notation, expected result type of cast is 
+  Fa (k w) ∈ U i
+however, the equality 
+  Eq.symm hval
+of type 
+  F a t x = Fc a w
+does not contain the expected result type on either the left or the right hand side
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:516:8: Type mismatch: After simplification, term
+  hv.left.right
+ has type
+  v.1 ∈ Pc ⁻¹' Metric.ball (P c) 1
+but is expected to have type
+  ‖(ν (↑e.symm v.1.2)).starProjection - K.starProjection‖ < 1
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:539:82: Type mismatch
+  hw.2
+has type
+  E
+of sort `Type u_1` but is expected to have type
+  hw ∈ O → hw ∈ Prod.snd ⁻¹' (extChartAt I c).target
+of sort `Prop`
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:546:29: invalid `▸` notation, expected result type of cast is 
+  w ∈ Pc ⁻¹' Metric.ball (P c) 1
+however, the equality 
+  Eq.symm hPw
+of type 
+  P x = Pc w
+does not contain the expected result type on either the left or the right hand side
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:567:73: unsolved goals
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+N : ℕ
+i : M → EuclideanSpace ℝ (Fin N)
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+F₀ : ℝ × M → EuclideanSpace ℝ (Fin N)
+h₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F₀
+hν : ∀ (t : ℝ) (x : M), F₀ (t, x) ∈ normalSpace i x
+η : ℝ → ℝ
+hη : ContDiff ℝ ∞ η
+T : Set ℝ
+hfixreg : ∀ (t : ℝ) (x : M), t ∈ T → η t = 0 → F₀ (t, x) = 0 → normalSpace i x ≤ (↑((d% fun y => F₀ (t, y)) x)).range
+A : Type := EuclideanSpace ℝ (Fin N)
+ν : M → Submodule ℝ A := fun x => normalSpace i x
+P : M → A →L[ℝ] A := fun x => (ν x).starProjection
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+p : ℕ
+F : (Fin p → ℝ) → ℝ → M → EuclideanSpace ℝ (Fin N)
+hF : ContMDiff (𝓘(ℝ, Fin p → ℝ).prod (𝓘(ℝ, ℝ).prod I)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ fun v => F v.1 v.2.1 v.2.2
+left✝ : ∀ (t : ℝ) (x : M), F 0 t x = F₀ (t, x)
+hfixed : ∀ (a : Fin p → ℝ) (t : ℝ), η t = 0 → ∀ (x : M), F a t x = F₀ (t, x)
+hjets :
+  ∀ (c : M),
+    have e := extChartAt I c;
+    have Fc := fun a w => F a w.1 (↑e.symm w.2);
+    have J := fun v => (Fc v.1 v.2, fderiv ℝ (Fc v.1) v.2);
+    ContDiffOn ℝ ∞ J (univ ×ˢ univ ×ˢ e.target) ∧
+      ∀ (w : ℝ × E),
+        w.2 ∈ e.target → η w.1 ≠ 0 → ∀ (a : Fin p → ℝ), Function.Surjective ⇑(fderiv ℝ (fun b => J (b, w)) a)
+B : Type := Fin p → ℝ
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := 𝓘(ℝ, ℝ).prod I
+G : B → ℝ × M → A := fun a q => (P q.2) (F a q.1 q.2)
+hfield : ContMDiff Im 𝓘(ℝ, A →L[ℝ] A) ∞ fun q => P q.2
+hG : ∀ (a : B), ContMDiff Im 𝓘(ℝ, A) ∞ (G a)
+hGin : ∀ (a : B) (q : ℝ × M), G a q ∈ ν q.2
+hGfixed : ∀ (a : B) (t : ℝ), η t = 0 → ∀ (x : M), G a (t, x) = F₀ (t, x)
+hupper : ∀ (a : B) (q : ℝ × M), G a q = 0 → (↑(d% (G a) q)).range ≤ ν q.2
+V : M → Set M := fun c => (extChartAt I c).source ∩ P ⁻¹' Metric.ball (P c) 1
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := fun c a => ∀ (t : ℝ), ∀ x ∈ V c, η t ≠ 0 → G a (t, x) = 0 → ν x ≤ (↑(d% (G a) (t, x))).range
+c : M
+e : PartialEquiv M E := extChartAt I c
+O : Set (ℝ × E) := univ ×ˢ e.target
+k : ℝ × E → ℝ × M := fun w => (w.1, ↑e.symm w.2)
+Pc : ℝ × E → A →L[ℝ] A := fun w => P (↑e.symm w.2)
+K : Submodule ℝ A := ν c
+πc : A →L[ℝ] ↥K := K.orthogonalProjectionOnto
+W : Set (ℝ × E) := O ∩ Pc ⁻¹' Metric.ball (P c) 1
+U : Set ((ℝ × E) × A) := W ×ˢ univ
+ρ : (ℝ × E) × A → ↥K := fun v => πc ((Pc v.1) v.2)
+hO : IsOpen[instTopologicalSpaceProd] O
+hPc : ContDiffOn ℝ ∞ Pc O
+hW : IsOpen[instTopologicalSpaceProd] W
+hU : IsOpen[instTopologicalSpaceProd] U
+hπP : ContDiffOn ℝ ∞ (fun v => Pc v.1) U
+hρ : ContDiffOn ℝ ∞ ρ U
+hsub : ∀ v ∈ U, Function.Surjective ⇑(fderiv ℝ ρ v ∘SL ContinuousLinearMap.inr ℝ (ℝ × E) A)
+Fc : B → ℝ × E → EuclideanSpace ℝ (Fin N) := fun a w => F a w.1 (↑e.symm w.2)
+S : Set (B × ℝ × E) := univ ×ˢ W ∩ {v | η v.2.1 ≠ 0}
+hS : IsOpen[instTopologicalSpaceProd] S
+hJF : ContDiffOn ℝ ∞ (fun v => (Fc v.1 v.2, fderiv ℝ (Fc v.1) v.2)) (univ ×ˢ O)
+hreg :
+  ∀ᵐ (a : Fin p → ℝ),
+    ∀ (x : ℝ × E), (a, x) ∈ S → ρ (x, Fc a x) = 0 → Function.Surjective ⇑(fderiv ℝ (fun u => ρ (u, Fc a u)) x)
+hkOn : ContMDiffOn 𝓘(ℝ, ℝ × E) Im ∞ k O
+a : B
+ha :
+  a ∈
+    {x |
+      ∀ (x_1 : ℝ × E),
+        (x, x_1) ∈ S → ρ (x_1, Fc x x_1) = 0 → Function.Surjective ⇑(fderiv ℝ (fun u => ρ (u, Fc x u)) x_1)}
+t : ℝ
+x : M
+hx : x ∈ V c
+heta : η t ≠ 0
+hz : G a (t, x) = 0
+w : ℝ × E := (t, ↑e x)
+hkw : k w = (t, x)
+hw : w ∈ O
+hPw : Pc w = P x
+hwW : w ∈ W
+hs : (a, w) ∈ S
+hzero : ρ (w, Fc a w) = 0
+g : ℝ × M → ↥K := ⇑πc ∘ G a
+hchart : Function.Surjective ⇑(fderiv ℝ (g ∘ k) w)
+hg : ContMDiff Im 𝓘(ℝ, ↥K) ∞ g
+hk : MDiffAt k w
+hm : Function.Surjective ⇑(d% g (k w) ∘SL mfderiv% k w)
+hread : Function.Surjective ⇑(d% g (t, x))
+v : TangentSpace Im (t, x)
+⊢ ¬?m.2917 = 0
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:568:81: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+N : ℕ
+i : M → EuclideanSpace ℝ (Fin N)
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+F₀ : ℝ × M → EuclideanSpace ℝ (Fin N)
+h₀ : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F₀
+hν : ∀ (t : ℝ) (x : M), F₀ (t, x) ∈ normalSpace i x
+η : ℝ → ℝ
+hη : ContDiff ℝ ∞ η
+T : Set ℝ
+hfixreg : ∀ (t : ℝ) (x : M), t ∈ T → η t = 0 → F₀ (t, x) = 0 → normalSpace i x ≤ (↑((d% fun y => F₀ (t, y)) x)).range
+A : Type := ⋯
+ν : M → Submodule ℝ A := ⋯
+P : M → A →L[ℝ] A := ⋯
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+p : ℕ
+F : (Fin p → ℝ) → ℝ → M → EuclideanSpace ℝ (Fin N)
+hF : ContMDiff (𝓘(ℝ, Fin p → ℝ).prod (𝓘(ℝ, ℝ).prod I)) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ fun v => F v.1 v.2.1 v.2.2
+left✝ : ∀ (t : ℝ) (x : M), F 0 t x = F₀ (t, x)
+hfixed : ∀ (a : Fin p → ℝ) (t : ℝ), η t = 0 → ∀ (x : M), F a t x = F₀ (t, x)
+hjets :
+  ∀ (c : M),
+    have e := extChartAt I c;
+    have Fc := fun a w => F a w.1 (↑e.symm w.2);
+    have J := fun v => (Fc v.1 v.2, fderiv ℝ (Fc v.1) v.2);
+    ContDiffOn ℝ ∞ J (univ ×ˢ univ ×ˢ e.target) ∧
+      ∀ (w : ℝ × E),
+        w.2 ∈ e.target → η w.1 ≠ 0 → ∀ (a : Fin p → ℝ), Function.Surjective ⇑(fderiv ℝ (fun b => J (b, w)) a)
+B : Type := ⋯
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := ⋯
+G : B → ℝ × M → A := ⋯
+hfield : ContMDiff Im 𝓘(ℝ, A →L[ℝ] A) ∞ fun q => P q.2
+hG : ∀ (a : B), ContMDiff Im 𝓘(ℝ, A) ∞ (G a)
+hGin : ∀ (a : B) (q : ℝ × M), G a q ∈ ν q.2
+hGfixed : ∀ (a : B) (t : ℝ), η t = 0 → ∀ (x : M), G a (t, x) = F₀ (t, x)
+hupper : ∀ (a : B) (q : ℝ × M), G a q = 0 → (↑(d% (G a) q)).range ≤ ν q.2
+V : M → Set M := ⋯
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := ⋯
+c : M
+e : PartialEquiv M E := ⋯
+O : Set (ℝ × E) := ⋯
+k : ℝ × E → ℝ × M := ⋯
+Pc : ℝ × E → A →L[ℝ] A := ⋯
+K : Submodule ℝ A := ⋯
+πc : A →L[ℝ] ↥K := ⋯
+W : Set (ℝ × E) := ⋯
+U : Set ((ℝ × E) × A) := ⋯
+ρ : (ℝ × E) × A → ↥K := ⋯
+hO : IsOpen[instTopologicalSpaceProd] O
+hPc : ContDiffOn ℝ ∞ Pc O
+hW : IsOpen[instTopologicalSpaceProd] W
+hU : IsOpen[instTopologicalSpaceProd] U
+hπP : ContDiffOn ℝ ∞ (fun v => Pc v.1) U
+hρ : ContDiffOn ℝ ∞ ρ U
+hsub : ∀ v ∈ U, Function.Surjective ⇑(fderiv ℝ ρ v ∘SL ContinuousLinearMap.inr ℝ (ℝ × E) A)
+Fc : B → ℝ × E → EuclideanSpace ℝ (Fin N) := ⋯
+S : Set (B × ℝ × E) := ⋯
+hS : IsOpen[instTopologicalSpaceProd] S
+hJF : ContDiffOn ℝ ∞ (fun v => (Fc v.1 v.2, fderiv ℝ (Fc v.1) v.2)) (univ ×ˢ O)
+hreg :
+  ∀ᵐ (a : Fin p → ℝ),
+    ∀ (x : ℝ × E), (a, x) ∈ S → ρ (x, Fc a x) = 0 → Function.Surjective ⇑(fderiv ℝ (fun u => ρ (u, Fc a u)) x)
+hkOn : ContMDiffOn 𝓘(ℝ, ℝ × E) Im ∞ k O
+a : B
+ha :
+  a ∈
+    {x |
+      ∀ (x_1 : ℝ × E),
+        (x, x_1) ∈ S → ρ (x_1, Fc x x_1) = 0 → Function.Surjective ⇑(fderiv ℝ (fun u => ρ (u, Fc x u)) x_1)}
+t : ℝ
+x : M
+hx : x ∈ V c
+heta : η t ≠ 0
+hz : G a (t, x) = 0
+w : ℝ × E := ⋯
+hkw : k w = (t, x)
+hw : w ∈ O
+hPw : Pc w = P x
+hwW : w ∈ W
+hs : (a, w) ∈ S
+hzero : ρ (w, Fc a w) = 0
+g : ℝ × M → ↥K := ⋯
+hchart : Function.Surjective ⇑(fderiv ℝ (g ∘ k) w)
+hg : ContMDiff Im 𝓘(ℝ, ↥K) ∞ g
+hk : MDiffAt k w
+hm : Function.Surjective ⇑(d% g (k w) ∘SL mfderiv% k w)
+hread : Function.Surjective ⇑(d% g (t, x))
+v : TangentSpace Im (t, x)
+⊢ ℕ∞ω
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:570:6: Type mismatch: After simplification, term
+  hx.right
+ has type
+  x ∈ P ⁻¹' Metric.ball (P c) 1
+but is expected to have type
+  ‖(ν x).starProjection - K.starProjection‖ < 1
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:661:68: unsolved goals
+n : ℕ
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+hdim : Module.finrank ℝ E = n
+i : M → EuclideanSpace ℝ (Fin (2 * n))
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+A : Type := EuclideanSpace ℝ (Fin (2 * n))
+B : Type := Fin 1 → ℝ
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := 𝓘(ℝ, ℝ).prod I
+ν : M → Submodule ℝ A := fun x => normalSpace i x
+P : M → A →L[ℝ] A := fun x => (ν x).starProjection
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+hdimν : ∀ (x : M), Module.finrank ℝ ↥(ν x) = n
+G : ℝ × M → EuclideanSpace ℝ (Fin (2 * n))
+hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ G
+hGin : ∀ (t : ℝ) (x : M), G (t, x) ∈ normalSpace i x
+left✝ : ∀ (t : ℝ), 1 = 0 → ∀ (x : M), G (t, x) = 0
+hGrange : ∀ (t : ℝ) (x : M), t ∈ univ → G (t, x) = 0 → (↑(d% G (t, x))).range = normalSpace i x
+ev : B →L[ℝ] ℝ := ContinuousLinearMap.proj 0
+inc : ℝ →L[ℝ] B := ContinuousLinearMap.pi fun x => ContinuousLinearMap.id ℝ ℝ
+hinc : ∀ (a : B), inc (ev a) = a
+sect : B → M → EuclideanSpace ℝ (Fin (2 * n)) := fun a x => G (ev a, x)
+hsect : ∀ (a : B), ContMDiff I 𝓘(ℝ, A) ∞ (sect a)
+hinsect : ∀ (a : B) (x : M), sect a x ∈ ν x
+hupper : ∀ (a : B) (x : M), sect a x = 0 → (↑(d% (sect a) x)).range ≤ ν x
+V : M → Set M := fun c => (extChartAt I c).source ∩ P ⁻¹' Metric.ball (P c) 1
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := fun c a => ∀ x ∈ V c, sect a x = 0 → ν x ≤ (↑(d% (sect a) x)).range
+c : M
+e : PartialEquiv M E := extChartAt I c
+K : Submodule ℝ A := ν c
+πc : A →L[ℝ] ↥K := K.orthogonalProjectionOnto
+r : ℝ × M → ↥K := ⇑πc ∘ G
+hr : ContMDiff Im 𝓘(ℝ, ↥K) ∞ r
+q : ℝ × M
+u : TangentSpace Im q
+⊢ ¬?m.1240 = 0
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:662:77: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+n : ℕ
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+hdim : Module.finrank ℝ E = n
+i : M → EuclideanSpace ℝ (Fin (2 * n))
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+A : Type := ⋯
+B : Type := ⋯
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := ⋯
+ν : M → Submodule ℝ A := ⋯
+P : M → A →L[ℝ] A := ⋯
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+hdimν : ∀ (x : M), Module.finrank ℝ ↥(ν x) = n
+G : ℝ × M → EuclideanSpace ℝ (Fin (2 * n))
+hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ G
+hGin : ∀ (t : ℝ) (x : M), G (t, x) ∈ normalSpace i x
+left✝ : ∀ (t : ℝ), 1 = 0 → ∀ (x : M), G (t, x) = 0
+hGrange : ∀ (t : ℝ) (x : M), t ∈ univ → G (t, x) = 0 → (↑(d% G (t, x))).range = normalSpace i x
+ev : B →L[ℝ] ℝ := ⋯
+inc : ℝ →L[ℝ] B := ⋯
+hinc : ∀ (a : B), inc (ev a) = a
+sect : B → M → EuclideanSpace ℝ (Fin (2 * n)) := ⋯
+hsect : ∀ (a : B), ContMDiff I 𝓘(ℝ, A) ∞ (sect a)
+hinsect : ∀ (a : B) (x : M), sect a x ∈ ν x
+hupper : ∀ (a : B) (x : M), sect a x = 0 → (↑(d% (sect a) x)).range ≤ ν x
+V : M → Set M := ⋯
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := ⋯
+c : M
+e : PartialEquiv M E := ⋯
+K : Submodule ℝ A := ⋯
+πc : A →L[ℝ] ↥K := ⋯
+r : ℝ × M → ↥K := ⋯
+hr : ContMDiff Im 𝓘(ℝ, ↥K) ∞ r
+q : ℝ × M
+u : TangentSpace Im q
+⊢ ℕ∞ω
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:676:82: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  hv.2
+has type `E` which does not have the necessary form.
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:684:8: Type mismatch: After simplification, term
+  Metric.mem_ball.mp hb
+ has type
+  dist (P x) (P c) < 1
+but is expected to have type
+  ‖(ν x).starProjection - K.starProjection‖ < 1
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:709:56: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ PartialEquiv.source.{u_3, u_1} e
+but is expected to have type
+  q.2 ∈ PartialEquiv.source.{u_3, u_2} (chartAt H c).toPartialEquiv
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:761:68: unsolved goals
+n : ℕ
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+hdim : Module.finrank ℝ E = n
+i : M → EuclideanSpace ℝ (Fin (2 * n))
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+A : Type := EuclideanSpace ℝ (Fin (2 * n))
+B : Type := Fin 1 → ℝ
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := 𝓘(ℝ, ℝ).prod I
+ν : M → Submodule ℝ A := fun x => normalSpace i x
+P : M → A →L[ℝ] A := fun x => (ν x).starProjection
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+hdimν : ∀ (x : M), Module.finrank ℝ ↥(ν x) = n
+G : ℝ × M → EuclideanSpace ℝ (Fin (2 * n))
+hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ G
+hGin : ∀ (t : ℝ) (x : M), G (t, x) ∈ normalSpace i x
+left✝ : ∀ (t : ℝ), 1 = 0 → ∀ (x : M), G (t, x) = 0
+hGrange : ∀ (t : ℝ) (x : M), t ∈ univ → G (t, x) = 0 → (↑(d% G (t, x))).range = normalSpace i x
+ev : B →L[ℝ] ℝ := ContinuousLinearMap.proj 0
+inc : ℝ →L[ℝ] B := ContinuousLinearMap.pi fun x => ContinuousLinearMap.id ℝ ℝ
+hinc : ∀ (a : B), inc (ev a) = a
+sect : B → M → EuclideanSpace ℝ (Fin (2 * n)) := fun a x => G (ev a, x)
+hsect : ∀ (a : B), ContMDiff I 𝓘(ℝ, A) ∞ (sect a)
+hinsect : ∀ (a : B) (x : M), sect a x ∈ ν x
+hupper : ∀ (a : B) (x : M), sect a x = 0 → (↑(d% (sect a) x)).range ≤ ν x
+V : M → Set M := fun c => (extChartAt I c).source ∩ P ⁻¹' Metric.ball (P c) 1
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := fun c a => ∀ x ∈ V c, sect a x = 0 → ν x ≤ (↑(d% (sect a) x)).range
+c : M
+e : PartialEquiv M E := extChartAt I c
+K : Submodule ℝ A := ν c
+πc : A →L[ℝ] ↥K := K.orthogonalProjectionOnto
+r : ℝ × M → ↥K := ⇑πc ∘ G
+hr : ContMDiff Im 𝓘(ℝ, ↥K) ∞ r
+hπG : ∀ (q : ℝ × M) (u : TangentSpace Im q), (d% r q) u = πc ((d% G q) u)
+W : Set E := e.target ∩ (fun y => P (↑e.symm y)) ⁻¹' Metric.ball (P c) 1
+S : Set (B × E) := univ ×ˢ W
+k : B × E → ℝ × M := fun v => (ev v.1, ↑e.symm v.2)
+f : B × E → ↥K := r ∘ k
+he : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] e.target
+hW : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] W
+hS : IsOpen[instTopologicalSpaceProd] S
+hk : ContMDiffOn 𝓘(ℝ, B × E) Im ∞ k S
+hf : ContDiffOn ℝ ∞ f S
+htotal : ∀ v ∈ S, f v = 0 → Function.Surjective ⇑(fderiv ℝ f v)
+hAE : ∀ᵐ (a : Fin 1 → ℝ), ∀ (x : E), (a, x) ∈ S → f (a, x) = 0 → Function.Surjective ⇑(fderiv ℝ (fun y => f (a, y)) x)
+a : B
+ha : a ∈ {x | ∀ (x_1 : E), (x, x_1) ∈ S → f (x, x_1) = 0 → Function.Surjective ⇑(fderiv ℝ (fun y => f (x, y)) x_1)}
+x : M
+hx : x ∈ V c
+hz : sect a x = 0
+hxy : ↑e.symm (↑e x) = x
+hw : ↑e x ∈ W
+hfzero : f (a, ↑e x) = 0
+rr : M → ↥K := ⇑πc ∘ sect a
+hrr : ContMDiff I 𝓘(ℝ, ↥K) ∞ rr
+hchart : Function.Surjective ⇑(fderiv ℝ (rr ∘ ↑e.symm) (↑e x))
+hmc : Function.Surjective ⇑(d% rr (↑e.symm (↑e x)) ∘SL mfderiv% ↑e.symm (↑e x))
+hes : MDiffAt ↑e.symm (↑e x)
+hRead : Function.Surjective ⇑(d% rr x)
+u : TangentSpace I x
+⊢ ¬?m.3388 = 0
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:762:84: Tactic `rfl` failed: Expected the goal to be a binary relation
+
+Hint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`
+
+n : ℕ
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : T2Space M
+inst✝¹ : CompactSpace M
+inst✝ : IsManifold I ∞ M
+hdim : Module.finrank ℝ E = n
+i : M → EuclideanSpace ℝ (Fin (2 * n))
+hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ i
+hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)
+A : Type := ⋯
+B : Type := ⋯
+Im : ModelWithCorners ℝ (ℝ × E) (ModelProd ℝ H) := ⋯
+ν : M → Submodule ℝ A := ⋯
+P : M → A →L[ℝ] A := ⋯
+hP : ContMDiff I 𝓘(ℝ, A →L[ℝ] A) ∞ P
+hdimν : ∀ (x : M), Module.finrank ℝ ↥(ν x) = n
+G : ℝ × M → EuclideanSpace ℝ (Fin (2 * n))
+hG : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n))) ∞ G
+hGin : ∀ (t : ℝ) (x : M), G (t, x) ∈ normalSpace i x
+left✝ : ∀ (t : ℝ), 1 = 0 → ∀ (x : M), G (t, x) = 0
+hGrange : ∀ (t : ℝ) (x : M), t ∈ univ → G (t, x) = 0 → (↑(d% G (t, x))).range = normalSpace i x
+ev : B →L[ℝ] ℝ := ⋯
+inc : ℝ →L[ℝ] B := ⋯
+hinc : ∀ (a : B), inc (ev a) = a
+sect : B → M → EuclideanSpace ℝ (Fin (2 * n)) := ⋯
+hsect : ∀ (a : B), ContMDiff I 𝓘(ℝ, A) ∞ (sect a)
+hinsect : ∀ (a : B) (x : M), sect a x ∈ ν x
+hupper : ∀ (a : B) (x : M), sect a x = 0 → (↑(d% (sect a) x)).range ≤ ν x
+V : M → Set M := ⋯
+hV : ∀ (c : M), V c ∈ 𝓝 c
+Good : M → B → Prop := ⋯
+c : M
+e : PartialEquiv M E := ⋯
+K : Submodule ℝ A := ⋯
+πc : A →L[ℝ] ↥K := ⋯
+r : ℝ × M → ↥K := ⋯
+hr : ContMDiff Im 𝓘(ℝ, ↥K) ∞ r
+hπG : ∀ (q : ℝ × M) (u : TangentSpace Im q), (d% r q) u = πc ((d% G q) u)
+W : Set E := ⋯
+S : Set (B × E) := ⋯
+k : B × E → ℝ × M := ⋯
+f : B × E → ↥K := ⋯
+he : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] e.target
+hW : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] W
+hS : IsOpen[instTopologicalSpaceProd] S
+hk : ContMDiffOn 𝓘(ℝ, B × E) Im ∞ k S
+hf : ContDiffOn ℝ ∞ f S
+htotal : ∀ v ∈ S, f v = 0 → Function.Surjective ⇑(fderiv ℝ f v)
+hAE : ∀ᵐ (a : Fin 1 → ℝ), ∀ (x : E), (a, x) ∈ S → f (a, x) = 0 → Function.Surjective ⇑(fderiv ℝ (fun y => f (a, y)) x)
+a : B
+ha : a ∈ {x | ∀ (x_1 : E), (x, x_1) ∈ S → f (x, x_1) = 0 → Function.Surjective ⇑(fderiv ℝ (fun y => f (x, y)) x_1)}
+x : M
+hx : x ∈ V c
+hz : sect a x = 0
+hxy : ↑e.symm (↑e x) = x
+hw : ↑e x ∈ W
+hfzero : f (a, ↑e x) = 0
+rr : M → ↥K := ⋯
+hrr : ContMDiff I 𝓘(ℝ, ↥K) ∞ rr
+hchart : Function.Surjective ⇑(fderiv ℝ (rr ∘ ↑e.symm) (↑e x))
+hmc : Function.Surjective ⇑(d% rr (↑e.symm (↑e x)) ∘SL mfderiv% ↑e.symm (↑e x))
+hes : MDiffAt ↑e.symm (↑e x)
+hRead : Function.Surjective ⇑(d% rr x)
+u : TangentSpace I x
+⊢ ℕ∞ω
+error: CriticalEmbedding/NewBatch10/RelativeGlobalJetFamily.lean:765:6: Type mismatch: After simplification, term
+  Metric.mem_ball.mp hb
+ has type
+  dist (P x) (P c) < 1
+but is expected to have type
+  ‖(ν x).starProjection - K.starProjection‖ < 1
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch10.RelativeGlobalJetFamily
+error: build failed
