@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:37:13Z",
+  "commit_sha": "239e4d0d303c97acea7b75fe775660dedc1dc6ae",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 12
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalNativeDemand",
+    "CriticalEmbedding.Convergence.PhysicalQuarticComponents",
+    "CriticalEmbedding.Convergence.PhysicalGuardedEndpoint",
+    "CriticalEmbedding.Convergence.PhysicalSprayGraphEntry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.chartComparisonDemand_native_original_eq",
+    "CriticalEmbedding.Convergence.nativeComparisonDemand_high_jets",
+    "CriticalEmbedding.Convergence.exists_physicalComparison_native_stress_test",
+    "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight",
+    "CriticalEmbedding.Convergence.physicalQuarticPacketSolve_of_components",
+    "CriticalEmbedding.Convergence.QuarticComponentData.modeReady_of_closed_body",
+    "CriticalEmbedding.Convergence.exists_guarded_quartic_physical_endpoint",
+    "CriticalEmbedding.Convergence.exists_native_class_for_elected_spray",
+    "CriticalEmbedding.Convergence.RealizedSprayNativeClass.blockEntrance"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalNativeDemand.lean": {
+      "bytes": 9799,
+      "git_blob_sha": "f9dd811ee22e5c5edabe94da6bbbff45d6c286e3"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": {
+      "bytes": 19197,
+      "git_blob_sha": "28684e77262f9ed711d14475d3bb7c6d34baa8c7"
+    },
+    "CriticalEmbedding/Convergence/PhysicalGuardedEndpoint.lean": {
+      "bytes": 11727,
+      "git_blob_sha": "3c388d6d27f01d97b54bd138fb8b77c3cea2049c"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSprayGraphEntry.lean": {
+      "bytes": 15113,
+      "git_blob_sha": "342e7c996828f3724a43a0af3fc05e52a302bb62"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Convergence/PhysicalSprayGraphEntry.lean:140: graph, and the full critical-dimensional graph all admit their native"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalNativeDemand CriticalEmbedding.Convergence.PhysicalQuarticComponents CriticalEmbedding.Convergence.PhysicalGuardedEndpoint CriticalEmbedding.Convergence.PhysicalSprayGraphEntry",
+      "exit_code": 1,
+      "duration_sec": 21.65,
+      "output_bytes": 281349
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 42.64
+}
