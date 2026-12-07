@@ -1569,4 +1569,428 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns
   obtain ⟨Cᵤ, hCᵤ, payᵤ⟩ := buy resp (D.zeroMeanResponse A) sresp respSame
   exact ⟨C₀, Cᵤ, hC₀, hCᵤ, fun v hv ↦ ⟨pay₀ v hv, payᵤ v hv⟩⟩
 
+namespace MTJUniform
+
+private abbrev Cfg (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {I : Type*} (count dim : I → ℕ) :=
+  (a : I) → (Fin (count a) → V) × ((V →L[ℝ] E (dim a)) × (ℝ × ℝ))
+
+variable {I : Type*} {V : Type*} [Fintype I] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V]
+
+private def vec {count dim : I → ℕ} (κ : Cfg V count dim) (a : I) (j : Fin (count a)) :
+    E (dim a) := (κ a).2.1 ((κ a).1 j)
+
+private def signedSet (count dim : I → ℕ) : Set (Cfg V count dim) :=
+  {κ | ∀ a : I, ∀ u : E (dim a), u ≠ 0 → ∃ j : Fin (count a), 0 < inner ℝ (vec κ a j) u}
+
+private def marginSet (count dim : I → ℕ) (M₀ γ : ℝ) : Set (Cfg V count dim) :=
+  {κ | ‖κ‖ ≤ M₀ ∧ ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →
+    ∃ j : Fin (count a), γ ≤ inner ℝ (vec κ a j) u}
+
+private theorem vec_smooth (count dim : I → ℕ) (a : I) (j : Fin (count a)) :
+    ContDiff ℝ ∞ (fun κ : Cfg V count dim ↦ vec κ a j) := by
+  have rd : ContDiff ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.1) := by fun_prop
+  have col : ContDiff ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).1 j) := by fun_prop
+  exact rd.clm_apply col
+
+private theorem signed_of_unitMargin {d l : ℕ} (v : Fin l → E d) {r : ℝ} (hr : 0 < r)
+    (margin : ∀ u : E d, ‖u‖ = 1 → ∃ j, r ≤ inner ℝ (v j) u) :
+    ∀ u : E d, u ≠ 0 → ∃ j, 0 < inner ℝ (v j) u := by
+  intro u hu
+  have hn : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  have unit : ‖(‖u‖⁻¹ : ℝ) • u‖ = 1 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn), inv_mul_cancel₀ hn.ne']
+  obtain ⟨j,hj⟩ := margin _ unit
+  refine ⟨j, ?_⟩
+  have pos : 0 < ‖u‖⁻¹ * inner ℝ (v j) u := by
+    simpa only [real_inner_smul_right] using hr.trans_le hj
+  by_contra! nonpos
+  exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr hn).le nonpos)) pos
+
+private theorem signedSet_open (count dim : I → ℕ) (label : (a : I) → Fin (count a)) :
+    IsOpen (signedSet (V := V) count dim) := by
+  classical
+  let U (a : I) : Set (Cfg V count dim) :=
+    {κ | ∀ u : E (dim a), u ≠ 0 → ∃ j : Fin (count a), 0 < inner ℝ (vec κ a j) u}
+  have each (a : I) : IsOpen (U a) := by
+    letI : Nonempty (Fin (count a)) := ⟨label a⟩
+    apply isOpen_iff_mem_nhds.mpr
+    intro κ hκ
+    have sign : ∀ u : E (dim a), u ≠ 0 → ∃ j, 0 < inner ℝ u (vec κ a j) := by
+      intro u hu
+      obtain ⟨j,hj⟩ := hκ u hu
+      exact ⟨j, by rw [real_inner_comm]; exact hj⟩
+    obtain ⟨ε,r,hε,hr,stable⟩ := finite_positive_span_stable (vec κ a) sign
+    have cv : Continuous (fun τ : Cfg V count dim ↦ vec τ a) :=
+      continuous_pi fun j ↦ (vec_smooth (V := V) count dim a j).continuous
+    have near : (fun τ : Cfg V count dim ↦ vec τ a) ⁻¹' Metric.ball (vec κ a) ε ∈ 𝓝 κ :=
+      cv.continuousAt (Metric.ball_mem_nhds _ hε)
+    filter_upwards [near] with τ ht
+    have distance : ‖vec τ a - vec κ a‖ < ε := by
+      change dist (vec τ a) (vec κ a) < ε at ht
+      simpa only [dist_eq_norm] using ht
+    have close (j : Fin (count a)) : ‖vec τ a j - vec κ a j‖ ≤ ε :=
+      (norm_le_pi_norm (vec τ a - vec κ a) j).trans distance.le
+    apply signed_of_unitMargin (vec τ a) hr
+    intro u hu
+    obtain ⟨j,hj⟩ := (stable (vec τ a) close).1 u hu
+    exact ⟨j, by rwa [real_inner_comm]⟩
+  have eqU : signedSet (V := V) count dim = ⋂ a, U a := by
+    ext κ
+    simp only [signedSet, U, Set.mem_iInter, Set.mem_setOf_eq]
+  rw [eqU]
+  exact isOpen_iInter_of_finite each
+
+private theorem marginSet_compact (count dim : I → ℕ) (M₀ γ : ℝ) :
+    IsCompact (marginSet (V := V) count dim M₀ γ) := by
+  classical
+  let margins : Set (Cfg V count dim) :=
+    ⋂ a : I, ⋂ u : {w : E (dim a) // ‖w‖ = 1},
+      ⋃ j : Fin (count a), {κ : Cfg V count dim | γ ≤ inner ℝ (vec κ a j) u.1}
+  have closed : IsClosed margins :=
+    isClosed_iInter fun a ↦ isClosed_iInter fun u ↦ isClosed_iUnion_of_finite fun j ↦
+      isClosed_le continuous_const ((vec_smooth (V := V) count dim a j).continuous.inner continuous_const)
+  have eqK : marginSet (V := V) count dim M₀ γ =
+      Metric.closedBall (0 : Cfg V count dim) M₀ ∩ margins := by
+    ext κ
+    simp only [marginSet, margins, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall,
+      dist_zero_right, Set.mem_iInter, Set.mem_iUnion, Subtype.forall]
+  rw [eqK]
+  exact (isCompact_closedBall _ _).inter_right closed
+
+private theorem marginSet_subset (count dim : I → ℕ) (M₀ γ : ℝ) (hγ : 0 < γ) :
+    marginSet (V := V) count dim M₀ γ ⊆ signedSet (V := V) count dim := by
+  intro κ hk a
+  exact signed_of_unitMargin (vec κ a) hγ (hk.2 a)
+
+private def weight {count dim : I → ℕ} (label : (a : I) → Fin (count a)) (a : I)
+    (κ : Cfg V count dim) : ℝ :=
+  Real.exp (inner ℝ (vec κ a (label a)) (matrixExponentialMomentInverse (vec κ a) 0))
+
+private def response {count dim : I → ℕ} (label : (a : I) → Fin (count a)) (a : I)
+    (κ : Cfg V count dim) : V →L[ℝ] ℝ :=
+  (κ a).2.2.1 ^ 2 • (innerSL ℝ (vec κ a (label a))).comp
+    ((matrixExponentialHessian (vec κ a) 0).inverse.comp (κ a).2.1)
+
+private def fullOffset {count dim : I → ℕ} (label : (a : I) → Fin (count a))
+    (κ : Cfg V count dim) : V :=
+  ∑ a : I, ((κ a).2.2.2 ^ 2 * weight label a κ) • (κ a).1 (label a)
+
+private def fullResponse {count dim : I → ℕ} (label : (a : I) → Fin (count a))
+    (κ : Cfg V count dim) : V →L[ℝ] V :=
+  (∑ a : I, (response label a κ).smulRight ((κ a).1 (label a))) - ContinuousLinearMap.id ℝ V
+
+private theorem weight_smooth (count dim : I → ℕ) (label : (a : I) → Fin (count a)) (a : I) :
+    ContDiffOn ℝ ∞ (weight (V := V) (dim := dim) label a) (signedSet (V := V) count dim) := by
+  letI : Nonempty (Fin (count a)) := ⟨label a⟩
+  let W := signedSet (V := V) count dim
+  have root := matrixExponentialMomentInverse_contDiffOn W
+    (signedSet_open (V := V) count dim label) (fun κ ↦ vec κ a) (fun _ ↦ (0 : E (dim a)))
+    (fun j ↦ (vec_smooth (V := V) count dim a j).contDiffOn) contDiffOn_const
+    (fun κ hk ↦ hk a)
+  exact (((vec_smooth (V := V) count dim a (label a)).contDiffOn).inner ℝ root).exp
+
+private theorem response_smooth (count dim : I → ℕ) (label : (a : I) → Fin (count a)) (a : I) :
+    ContDiffOn ℝ ∞ (response (V := V) (dim := dim) label a) (signedSet (V := V) count dim) := by
+  classical
+  let W := signedSet (V := V) count dim
+  have sv (j : Fin (count a)) : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ vec κ a j) W :=
+    (vec_smooth (V := V) count dim a j).contDiffOn
+  have term (j : Fin (count a)) : ContDiffOn ℝ ∞
+      (fun κ : Cfg V count dim ↦ InnerProductSpace.rankOne ℝ (vec κ a j) (vec κ a j)) W := by
+    have dual := (innerSL ℝ).contDiff.comp_contDiffOn (sv j)
+    have row := ((ContinuousLinearMap.smulRightL ℝ (E (dim a)) (E (dim a))).contDiff.comp_contDiffOn dual).clm_apply (sv j)
+    apply row.congr
+    intro κ _
+    apply ContinuousLinearMap.ext
+    intro u
+    rfl
+  have gram : ContDiffOn ℝ ∞
+      (fun κ : Cfg V count dim ↦ matrixExponentialHessian (vec κ a) 0) W := by
+    apply (ContDiffOn.sum (s := Finset.univ)
+      (f := fun j (κ : Cfg V count dim) ↦ InnerProductSpace.rankOne ℝ (vec κ a j) (vec κ a j))
+      (fun j _ ↦ term j)).congr
+    intro κ _
+    simp only [matrixExponentialHessian, inner_zero_right, Real.exp_zero, one_smul]
+  have invGram : ContDiffOn ℝ ∞
+      (fun κ : Cfg V count dim ↦ (matrixExponentialHessian (vec κ a) 0).inverse) W := by
+    intro κ hk
+    have reg := gram.contDiffAt ((signedSet_open (V := V) count dim label).mem_nhds hk)
+    have inv := (matrixExponentialHessian_isInvertible (vec κ a) (hk a) 0).contDiffAt_map_inverse
+    exact (inv.comp κ reg).contDiffWithinAt
+  have rd : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.1) W := by fun_prop
+  have mask : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.2.1) W := by fun_prop
+  have dual := (innerSL ℝ).contDiff.comp_contDiffOn (sv (label a))
+  exact (mask.pow 2).smul (dual.clm_comp (invGram.clm_comp rd))
+
+private theorem fullOffset_smooth (count dim : I → ℕ) (label : (a : I) → Fin (count a)) :
+    ContDiffOn ℝ ∞ (fullOffset (V := V) (dim := dim) label) (signedSet (V := V) count dim) := by
+  let W := signedSet (V := V) count dim
+  unfold fullOffset
+  apply ContDiffOn.sum (s := Finset.univ)
+    (f := fun a (κ : Cfg V count dim) ↦ ((κ a).2.2.2 ^ 2 * weight label a κ) • (κ a).1 (label a))
+  intro a _
+  have guard : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).2.2.2) W := by fun_prop
+  have col : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).1 (label a)) W := by fun_prop
+  exact ((guard.pow 2).mul (weight_smooth (V := V) count dim label a)).smul col
+
+private theorem fullResponse_smooth (count dim : I → ℕ) (label : (a : I) → Fin (count a)) :
+    ContDiffOn ℝ ∞ (fullResponse (V := V) (dim := dim) label) (signedSet (V := V) count dim) := by
+  let W := signedSet (V := V) count dim
+  have one (a : I) : ContDiffOn ℝ ∞
+      (fun κ : Cfg V count dim ↦ (response label a κ).smulRight ((κ a).1 (label a))) W := by
+    have col : ContDiffOn ℝ ∞ (fun κ : Cfg V count dim ↦ (κ a).1 (label a)) W := by fun_prop
+    let L := ContinuousLinearMap.smulRightL ℝ V V
+    have h := (L.contDiff.comp_contDiffOn (response_smooth (V := V) count dim label a)).clm_apply col
+    apply h.congr
+    intro κ _
+    apply ContinuousLinearMap.ext
+    intro u
+    rfl
+  exact (ContDiffOn.sum (s := Finset.univ)
+    (f := fun a (κ : Cfg V count dim) ↦ (response label a κ).smulRight ((κ a).1 (label a)))
+    (fun a _ ↦ one a)).sub (contDiffOn_const (c := ContinuousLinearMap.id ℝ V))
+
+end MTJUniform
+
+private theorem exists_native_material_pullback_price {P Y : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (n N : ℕ) {W K : Set P} (openW : IsOpen W) (compactK : IsCompact K) (inW : K ⊆ W)
+    (g : P → Y) (hg : ContDiffOn ℝ ∞ g W) (L : ℝ) (hL : 1 ≤ L) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (U : Set (E n)), IsOpen U →
+      ∀ (b v : {r : ℝ // 0 < r}), (v : ℝ) ≤ b → ∀ raw : E n → P,
+      ContDiffOn ℝ ∞ raw U → MapsTo raw U K →
+      (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ U, (b : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ L) →
+      ForcingJet N v U U (g ∘ raw) fee := by
+  obtain ⟨A, hA, price⟩ := exists_compact_coefficient_jet_price (fun _ : Unit ↦ K)
+    (fun _ ↦ compactK) (fun _ : Unit ↦ g)
+    (fun _ x hx ↦ hg.contDiffAt (openW.mem_nhds (inW hx))) 0 N
+  have hL₀ : 0 ≤ L := zero_le_one.trans hL
+  refine ⟨(N.factorial : ℝ) * A * L^N, by positivity, ?_⟩
+  intro U openU b v hv raw hraw into slow
+  have maps : MapsTo raw U W := fun _ hx ↦ inW (into hx)
+  have reg : ContDiffOn ℝ ∞ (g ∘ raw) U := hg.comp hraw maps
+  refine ⟨reg, reg.of_le (by simp), by positivity, ?_⟩
+  intro j hj x hx
+  have outer (i : ℕ) (hi : i ≤ j) : ‖iteratedFDerivWithin ℝ i g W (raw x)‖ ≤ A := by
+    rw [iteratedFDerivWithin_of_isOpen i openW (maps hx)]
+    simpa only [Nat.add_zero] using price () i (hi.trans hj) (raw x) (into hx)
+  have innerB (i : ℕ) (hp : 1 ≤ i) (hi : i ≤ j) :
+      ‖iteratedFDerivWithin ℝ i raw U x‖ ≤ (L / (b : ℝ))^i := by
+    rw [iteratedFDerivWithin_of_isOpen i openU hx, div_pow]
+    apply (le_div_iff₀ (pow_pos b.property i)).2
+    calc
+      ‖iteratedFDeriv ℝ i raw x‖ * (b : ℝ)^i = (b : ℝ)^i * ‖iteratedFDeriv ℝ i raw x‖ := mul_comm _ _
+      _ ≤ L := slow i hp (hi.trans hj) x hx
+      _ ≤ L^i := by simpa only [pow_one] using (pow_le_pow_right₀ hL hp)
+  have chain := norm_iteratedFDerivWithin_comp_le hg hraw (n := j) (by simp)
+    openW.uniqueDiffOn openU.uniqueDiffOn maps hx outer innerB
+  rw [iteratedFDerivWithin_of_isOpen j openU hx] at chain
+  calc
+    (v : ℝ)^j * ‖iteratedFDeriv ℝ j (g ∘ raw) x‖ ≤
+        (b : ℝ)^j * ((j.factorial : ℝ) * A * (L / (b : ℝ))^j) :=
+      mul_le_mul (pow_le_pow_left₀ v.property.le hv j) chain (norm_nonneg _) (pow_nonneg b.property.le j)
+    _ = (j.factorial : ℝ) * A * L^j := by
+      rw [div_pow]
+      field_simp [b.property.ne'] <;> ring
+    _ ≤ (N.factorial : ℝ) * A * L^N :=
+      mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hj) hA)
+        (pow_le_pow_right₀ hL hj) (pow_nonneg hL₀ j) (mul_nonneg (Nat.cast_nonneg _) hA)
+
+open MTJUniform in
+private theorem exists_native_configuration_reserve {I V : Type*} [Fintype I]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    (count dim : I → ℕ) (label : (a : I) → Fin (count a)) (M₀ γ : ℝ) (hγ : 0 < γ) :
+    ∃ reserve : ℝ, 0 < reserve ∧ ∀ p ∈ marginSet (V := V) count dim M₀ γ,
+      ∀ (a : I) (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →
+        ∀ H : V, ‖H‖ ≤ bound → 0 < C * weight label a p + response label a p H := by
+  classical
+  let K := marginSet (V := V) count dim M₀ γ
+  let W := signedSet (V := V) count dim
+  have compactK : IsCompact K := marginSet_compact (V := V) count dim M₀ γ
+  have openW : IsOpen W := signedSet_open (V := V) count dim label
+  have inside : K ⊆ W := marginSet_subset (V := V) count dim M₀ γ hγ
+  have invSmooth (a : I) : ContDiffOn ℝ ∞ (fun p : Cfg V count dim ↦ (weight label a p)⁻¹) W :=
+    (weight_smooth (V := V) count dim label a).inv (fun p _ ↦ (Real.exp_pos _).ne')
+  obtain ⟨Q, hQ, inversePrice⟩ := exists_compact_coefficient_jet_price (fun _ : I ↦ K)
+    (fun _ ↦ compactK) (fun a (p : Cfg V count dim) ↦ (weight label a p)⁻¹)
+    (fun a x hx ↦ (invSmooth a).contDiffAt (openW.mem_nhds (inside hx))) 0 0
+  obtain ⟨R, hR, responsePrice⟩ := exists_compact_coefficient_jet_price (fun _ : I ↦ K)
+    (fun _ ↦ compactK) (fun a (p : Cfg V count dim) ↦ response label a p)
+    (fun a x hx ↦ (response_smooth (V := V) count dim label a).contDiffAt
+      (openW.mem_nhds (inside hx))) 0 0
+  refine ⟨(1 + Q) * (1 + R), by positivity, ?_⟩
+  intro p hp a bound C hb hC H hH
+  have hw : 0 < weight label a p := Real.exp_pos _
+  have inverseBound : (weight label a p)⁻¹ ≤ Q := by
+    simpa only [Nat.add_zero, norm_iteratedFDeriv_zero, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hw)] using
+      inversePrice a 0 le_rfl p hp
+  have linearBound : ‖response label a p‖ ≤ R := by
+    simpa only [Nat.add_zero, norm_iteratedFDeriv_zero] using responsePrice a 0 le_rfl p hp
+  have unitBound : 1 ≤ Q * weight label a p := calc
+    (1 : ℝ) = (weight label a p)⁻¹ * weight label a p := (inv_mul_cancel₀ hw.ne').symm
+    _ ≤ _ := mul_le_mul_of_nonneg_right inverseBound hw.le
+  have enoughWeight : 1 ≤ (1 + Q) * weight label a p := by nlinarith only [unitBound, hw]
+  have paid : (1 + R) * (1 + bound) ≤ C * weight label a p := calc
+    _ = (1 + R) * (1 + bound) * 1 := (mul_one _).symm
+    _ ≤ (1 + R) * (1 + bound) * ((1 + Q) * weight label a p) :=
+      mul_le_mul_of_nonneg_left enoughWeight (by positivity)
+    _ = ((1 + Q) * (1 + R)) * (1 + bound) * weight label a p := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hC hw.le
+  have ab : |response label a p H| ≤ R * bound := by
+    rw [← Real.norm_eq_abs]
+    exact ((response label a p).le_opNorm H).trans
+      (mul_le_mul linearBound hH (norm_nonneg _) hR)
+  have strict : R * bound < (1 + R) * (1 + bound) := by nlinarith only [hR, hb]
+  linarith only [paid, strict, ab, neg_abs_le (response label a p H)]
+
+/-- Uniform control of the original mean from its actual finite numerical data.
+The positive reserve precedes all finite orders and every later physical menu. -/
+theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data
+    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}
+    (count dim : I → ℕ) (label : (a : I) → Fin (count a))
+    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :
+    ∃ reserve : ℝ, 0 < reserve ∧
+      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →
+        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧
+          ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)
+            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)
+            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)
+            (G : SpatialGaussianFamily A I)
+            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →
+          ∀ raw : E n → (a : I) →
+              (Fin (count a) → StrongDual ℝ S) ×
+                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),
+            ContDiffOn ℝ ∞ raw D.domain →
+            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →
+            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,
+              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →
+            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →
+              ∃ j : Fin (count a),
+                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →
+          ∀ (coordinates : (z : D.domain) → (a : I) →
+              (D.row z.1).ker ≃L[ℝ] E (dim a))
+            (enumeration : (z : D.domain) → (a : I) →
+              Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),
+            (∀ (z : D.domain) (a : I),
+              enumeration z a (label a) = (G.labels z a).2) →
+            (∀ (z : D.domain) (a : I) (j : Fin (count a)),
+              (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →
+            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),
+              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →
+            (∀ (z : D.domain) (a : I),
+              (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →
+            (∀ (z : D.domain) (a : I),
+              (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →
+            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧
+            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧
+            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →
+              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →
+                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →
+                  0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2 := by
+  classical
+  let K := MTJUniform.marginSet (V := StrongDual ℝ S) count dim M₀ γ
+  let W := MTJUniform.signedSet (V := StrongDual ℝ S) count dim
+  have openW : IsOpen W := MTJUniform.signedSet_open (V := StrongDual ℝ S) count dim label
+  have compactK : IsCompact K := MTJUniform.marginSet_compact (V := StrongDual ℝ S) count dim M₀ γ
+  have inside : K ⊆ W := MTJUniform.marginSet_subset (V := StrongDual ℝ S) count dim M₀ γ hγ
+  obtain ⟨reserve, reservePos, reservePaid⟩ :=
+    exists_native_configuration_reserve (V := StrongDual ℝ S) count dim label M₀ γ hγ
+  refine ⟨reserve, reservePos, ?_⟩
+  intro N slowPrice slowOne
+  obtain ⟨C₀, hC₀, pay₀⟩ := exists_native_material_pullback_price n N openW compactK inside
+    (MTJUniform.fullOffset label) (MTJUniform.fullOffset_smooth (V := StrongDual ℝ S) count dim label)
+    slowPrice slowOne
+  obtain ⟨Cᵤ, hCᵤ, payᵤ⟩ := exists_native_material_pullback_price n N openW compactK inside
+    (MTJUniform.fullResponse label) (MTJUniform.fullResponse_smooth (V := StrongDual ℝ S) count dim label)
+    slowPrice slowOne
+  refine ⟨C₀, Cᵤ, hC₀, hCᵤ, ?_⟩
+  intro site i σ F D A G bslow v fit raw smooth bound slow margin coordinates enumeration named
+    sameColumn sameRead sameMask sameGuard
+  have inK : MapsTo raw D.domain K := fun x hx ↦ ⟨bound x hx, margin x hx⟩
+  have readSelected (z : D.domain) (a : I) (q : ℕ) (C : ℝ) (H : StrongDual ℝ S) :
+      (A z).selected q C H (G.labels z a).1 (G.labels z a).2 =
+        (if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0) *
+          MTJUniform.weight label a (raw z.1) + MTJUniform.response label a (raw z.1) H := by
+    let Q := (A z).menu (G.labels z a).1
+    let p := fun j : Fin (count a) ↦ coordinates z a
+      (D.projectMean z.1 z.2 (Q.column (enumeration z a j)))
+    let base : ℝ := if q = 0 then C * (raw z.1 a).2.2.2 ^ 2 else 0
+    let mask : ℝ := (raw z.1 a).2.2.1
+    have rows : p = MTJUniform.vec (raw z.1) a := by
+      funext j
+      exact ((sameRead z a ((raw z.1 a).1 j)).trans
+        (congrArg (fun W : StrongDual ℝ S ↦ coordinates z a (D.projectMean z.1 z.2 W))
+          (sameColumn z a j))).symm
+    have ht := Q.intensity_eq_in_coordinates ((A z).signed (G.labels z a).1)
+      (enumeration z a) (coordinates z a) base mask H (label a)
+    change Q.intensity base mask H (enumeration z a (label a)) =
+      base * Real.exp (inner ℝ (p (label a)) (matrixExponentialMomentInverse p 0)) +
+      mask^2 * inner ℝ (p (label a)) ((matrixExponentialHessian p 0).inverse
+        (coordinates z a (D.projectMean z.1 z.2 H))) at ht
+    rw [rows, ← sameRead z a H, named z a] at ht
+    change Q.intensity (if q = 0 then C * ((A z).guard (G.labels z a).1)^2 else 0)
+      ((A z).mask (G.labels z a).1) H (G.labels z a).2 = _
+    rw [← sameGuard z a, ← sameMask z a]
+    exact ht
+  have namedLeading (z : D.domain)
+      (t : (b : Fin (A z).count) → Fin ((A z).menu b).count → ℝ) :
+      (A z).leading t = ∑ a : I, t (G.labels z a).1 (G.labels z a).2 • (raw z.1 a).1 (label a) := by
+    let term (u : (b : Fin (A z).count) × Fin ((A z).menu b).count) : StrongDual ℝ S :=
+      t u.1 u.2 • ((A z).menu u.1).column u.2
+    calc
+      (A z).leading t = ∑ u, term u := (Fintype.sum_sigma term).symm
+      _ = ∑ a : I, term (G.labels z a) := ((G.labels z).sum_comp term).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro a _
+        dsimp only [term]
+        rw [sameColumn z a (label a), named z a]
+  have offSame : EqOn (D.zeroMeanOffset A) (MTJUniform.fullOffset label ∘ raw) D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanOffset, dif_pos hx]
+    change (A z).leading ((A z).selected 0 1 (0 : StrongDual ℝ S)) =
+      ∑ a : I, ((raw z.1 a).2.2.2^2 * MTJUniform.weight label a (raw z.1)) • (raw z.1 a).1 (label a)
+    rw [namedLeading]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [readSelected]
+    simp only [if_pos rfl, one_mul, map_zero, add_zero]
+  have respSame : EqOn (D.zeroMeanResponse A) (MTJUniform.fullResponse label ∘ raw) D.domain := by
+    intro x hx
+    let z : D.domain := ⟨x,hx⟩
+    rw [NormalMeanChart.zeroMeanResponse, dif_pos hx]
+    apply ContinuousLinearMap.ext
+    intro H
+    change (A z).leading ((A z).selected 1 0 H) - H =
+      (ContinuousLinearMap.apply ℝ (StrongDual ℝ S) H)
+        (∑ a : I, (MTJUniform.response label a (raw z.1)).smulRight ((raw z.1 a).1 (label a))) - H
+    rw [map_sum, namedLeading]
+    apply congrArg (fun y : StrongDual ℝ S ↦ y - H)
+    apply Finset.sum_congr rfl
+    intro a _
+    change (A z).selected 1 0 H (G.labels z a).1 (G.labels z a).2 • (raw z.1 a).1 (label a) =
+      MTJUniform.response label a (raw z.1) H • (raw z.1 a).1 (label a)
+    rw [readSelected]
+    simp only [if_neg (by decide : (1 : ℕ) ≠ 0), zero_mul, zero_add]
+  have positive (bound C : ℝ) (hb : 0 ≤ bound) (hC : reserve * (1 + bound) ≤ C)
+      (z : D.domain) (a : I) (plateau : (A z).guard (G.labels z a).1 = 1)
+      (H : StrongDual ℝ S) (hH : ‖H‖ ≤ bound) :
+      0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2 := by
+    have one : (raw z.1 a).2.2.2 = 1 := (sameGuard z a).trans plateau
+    rw [readSelected]
+    simpa only [if_pos rfl, one, one_pow, mul_one] using
+      (reservePaid (raw z.1) (inK z.2) a bound C hb hC H hH)
+  exact ⟨ForcingJet.congr D.openDomain Set.Subset.rfl
+      (pay₀ D.domain D.openDomain bslow v fit raw smooth inK slow) offSame,
+    ForcingJet.congr D.openDomain Set.Subset.rfl
+      (payᵤ D.domain D.openDomain bslow v fit raw smooth inK slow) respSame,
+    positive⟩
+
 end CriticalEmbedding.Endpoint

@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. The single pending MTJ1 node now implements 23 public exports. Its newest whole degree-zero geometry-price producer preserves the same original complete named columns and has explicit original C71 input and actual physical pair.2 output applications. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded exports remain unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. One pending MTJ1 node now implements 24 public exports. Its new uniform native-data theorem chooses an actual positive reserve before finite orders and actual geometry, then buys whole zero-mean field prices through the true weighted raw pullback. The original physical class still owes its actual uniform primitive tables and sign/menu data. The sole earlier six-export run failed upstream before MTJ or its queries; all expanded exports remain natively unverified. Seven unused checks stay archived. PrescribedMetricTarget and the whole build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2890,7 +2890,8 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
         "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_named_columns",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2903,7 +2904,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "twenty-three canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-four canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2925,8 +2926,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 81235,
-        "lines": 1573,
+        "chars": 104491,
+        "lines": 1997,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -3695,7 +3696,7 @@
         "remains_open": "Actual C source-family construction and early uniform-family pricing remain their original owners' work; this records the exact reusable call and genuine inputs without claiming a constructed full source."
       },
       "uniform_native_data_extension": {
-        "status": "Exact complete public interface and DAG frozen before new proof bodies. Existing twenty-three-export source unchanged.",
+        "status": "Exact frozen public head implemented with 424 appended lines in the same canonical module; no change to the prior twenty-three-export source, imports or options.",
         "reuse_ref": "ade8a418f4448d74aa0cb740542b4cc8ddf8cd5c",
         "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data",
         "public_lean_interface": "theorem SpatialGaussianFamily.exists_uniform_zeroMean_control_of_native_data\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    (count dim : I → ℕ) (label : (a : I) → Fin (count a))\n    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :\n    ∃ reserve : ℝ, 0 < reserve ∧\n      ∀ (N : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →\n        ∃ C₀ Cᵤ : ℝ, 0 ≤ C₀ ∧ 0 ≤ Cᵤ ∧\n          ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) ι n M) (i : ι) (σ : ℝ)\n            (F : M → E (criticalDim n)) (D : NormalMeanChart S k F (site.chart i) σ)\n            (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n            (G : SpatialGaussianFamily A I)\n            (bslow v : {r : ℝ // 0 < r}), (v : ℝ) ≤ bslow →\n          ∀ raw : E n → (a : I) →\n              (Fin (count a) → StrongDual ℝ S) ×\n                ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),\n            ContDiffOn ℝ ∞ raw D.domain →\n            (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →\n            (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n              (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →\n            (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →\n              ∃ j : Fin (count a),\n                γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n          ∀ (coordinates : (z : D.domain) → (a : I) →\n              (D.row z.1).ker ≃L[ℝ] E (dim a))\n            (enumeration : (z : D.domain) → (a : I) →\n              Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),\n            (∀ (z : D.domain) (a : I),\n              enumeration z a (label a) = (G.labels z a).2) →\n            (∀ (z : D.domain) (a : I) (j : Fin (count a)),\n              (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →\n            (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n              (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →\n            (∀ (z : D.domain) (a : I),\n              (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →\n            ForcingJet N v D.domain D.domain (D.zeroMeanOffset A) C₀ ∧\n            ForcingJet N v D.domain D.domain (D.zeroMeanResponse A) Cᵤ ∧\n            ∀ (bound C : ℝ), 0 ≤ bound → reserve * (1 + bound) ≤ C →\n              ∀ (z : D.domain) (a : I), (A z).guard (G.labels z a).1 = 1 →\n                ∀ H : StrongDual ℝ S, ‖H‖ ≤ bound →\n                  0 < (A z).selected 0 C H (G.labels z a).1 (G.labels z a).2",
@@ -3716,7 +3717,8 @@
               "fixed M0 and positive gamma",
               "finite_positive_span_stable"
             ],
-            "goal": "The closed norm-bound plus non-strict unit-sphere gamma condition is compact. The actual strict-signed configuration locus is open and contains it. Each label supplies its own nonempty menu while the total label type and compact set may be empty."
+            "goal": "The closed norm-bound plus non-strict unit-sphere gamma condition is compact. The actual strict-signed configuration locus is open and contains it. Each label supplies its own nonempty menu while the total label type and compact set may be empty.",
+            "status": "Complete canonical proof body appended; native pending."
           },
           {
             "id": "MTJ1.UNIFORM.RECIPES",
@@ -3725,7 +3727,8 @@
               "matrixExponentialHessian_isInvertible",
               "original finite leading formulas"
             ],
-            "goal": "On that actual open locus, form the original exponential weights and Gram response from only the native numerical data. Prove the complete offset sum and complete response sum minus identity smooth; no C69 reverse import."
+            "goal": "On that actual open locus, form the original exponential weights and Gram response from only the native numerical data. Prove the complete offset sum and complete response sum minus identity smooth; no C69 reverse import.",
+            "status": "Complete canonical proof body appended; native pending."
           },
           {
             "id": "MTJ1.UNIFORM.RESERVE",
@@ -3734,7 +3737,8 @@
               "MTJ1.UNIFORM.RECIPES",
               "compact continuous bounds"
             ],
-            "goal": "Buy a positive reserve before every derivative order using original positive weights and actual scalar-response norms. It gives strict positivity only where the actual guard equals one."
+            "goal": "Buy a positive reserve before every derivative order using original positive weights and actual scalar-response norms. It gives strict positivity only where the actual guard equals one.",
+            "status": "Complete canonical proof body appended; native pending."
           },
           {
             "id": "MTJ1.UNIFORM.PULLBACK",
@@ -3743,7 +3747,8 @@
               "Mathlib norm_iteratedFDerivWithin_comp_le",
               "the actual positive-order weighted raw table"
             ],
-            "goal": "For each N and slowPrice>=1, buy two complete material-derivative prices before late raw/D/A/G. Pull back through the same raw field, preserving every chain-rule term, to the uniform physical price N! times materialFee times slowPrice^N for every v<=bslow."
+            "goal": "For each N and slowPrice>=1, buy two complete material-derivative prices before late raw/D/A/G. Pull back through the same raw field, preserving every chain-rule term, to the uniform physical price N! times materialFee times slowPrice^N for every v<=bslow.",
+            "status": "Complete canonical proof body appended; native pending."
           },
           {
             "id": "MTJ1.UNIFORM.ORIGINAL",
@@ -3754,7 +3759,8 @@
               "MTJ1.UNIFORM.PULLBACK",
               "MTJ1.UNIFORM.RESERVE"
             ],
-            "goal": "Identify original selected coefficients without their smoothness or price as premises. Reindex the original leading sums, transfer open-domain germs to the same zeroMeanOffset and zeroMeanResponse, and prove actual selected positivity on the same guard plateau."
+            "goal": "Identify original selected coefficients without their smoothness or price as premises. Reindex the original leading sums, transfer open-domain germs to the same zeroMeanOffset and zeroMeanResponse, and prove actual selected positivity on the same guard plateau.",
+            "status": "Complete canonical proof body appended; native pending."
           }
         ],
         "roles": {
@@ -3779,7 +3785,37 @@
           "Full higher-grade/source-family and whole-B quadrature remain with the original owners; exact main theorem and whole build remain open."
         ],
         "existing_reuse": "All needed base GE and Mathlib APIs are already reachable through the existing MTJ imports. No import of later C69/C70/C71 or new runtime is planned.",
-        "native_status": "No implementation or native acceptance for this newly frozen interface. Prior twenty-three exports remain pending behind unchanged known ancestor failures."
+        "native_status": "All twenty-four MTJ exports and every new private dependency remain natively unverified. The sole earlier six-export attempt failed upstream before MTJ or any query. No repeat against the unchanged six known source blockers.",
+        "claim_comment": 7495135393,
+        "interface_freeze_commit": "cc091aee64d89cefb39c037456cafc89b7898391",
+        "implementation": {
+          "private_configuration": "Transparent finite product only. The non-strict unit-sphere margin is a closed intersection of finite unions; intersect the fixed closed ball. Use original finite_positive_span_stable for openness of the strict-signed locus.",
+          "original_recipes": "Original matrixExponentialMomentInverse and Gram inverse, with actual complete covector columns, mask-squared scalar response, guard-squared offset and one subtraction of the identity. Only each actual label supplies the required local nonempty menu.",
+          "positive_reserve": "Buy nonnegative Q and R bounding every original positive weight reciprocal and scalar-response operator norm on the same compact configuration set. Choose reserve=(1+Q)*(1+R), before N. The resulting actual selected coefficient is strictly positive on its original guard-one plateau.",
+          "weighted_pullback": "For each N and slowPrice>=1, apply the original compact coefficient price to each complete numerical field, then the fixed Mathlib norm_iteratedFDerivWithin_comp_le. The resulting fee is N! * materialPrice * slowPrice^N, uniformly for the original raw slow table and all positive v<=bslow.",
+          "actual_identity": "Use the existing intensity_eq_in_coordinates on each original complete menu, with every column and all covector readouts identified. Reindex original leading sums by G.labels, retain the complete response CLM, and transfer actual open-domain germs.",
+          "no_changes": [
+            "No new imports or options",
+            "No additional public heads or source records",
+            "No custom axiom, sorry or admit tokens",
+            "No changes to the preceding twenty-three-export Lean body",
+            "No edits to another owner's source"
+          ]
+        },
+        "primitive_raw_assembly": {
+          "reuse": [
+            "ContinuousLinearMap.single",
+            "ContinuousLinearMap.inl",
+            "ContinuousLinearMap.inr",
+            "ContinuousLinearMap.sum_comp_single",
+            "ForcingJet.linear",
+            "ForcingJet.sum",
+            "ForcingJet.add"
+          ],
+          "same_width_fee": "Sum over actual flattened labels a of ((sum over original menu j of columnPrice a j) + readPrice a + maskPrice a + guardPrice a). Each linear injection has norm at most one. Choose slowPrice=max 1 this early finite sum.",
+          "genuine_inputs": "Every component uses the same material bslow and actual full physical field. A finite JetBudget must be accompanied by its actual infinity smoothness to form a ForcingJet. The early zero-order M0 is separately fixed before N; it cannot be replaced by a later order-dependent price.",
+          "empty_cases": "Finite single injections and the original sum_comp_single preserve empty total index sets. No arbitrary padding or change of existing menu sizes is used."
+        }
       }
     }
   ],

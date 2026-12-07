@@ -2423,3 +2423,90 @@ pullback and assembly, and exact actual-menu identities and positivity.
 The twenty-three earlier MTJ exports remain uncompiled. Complete
 six-source reads at ade8a418 still equal the earlier blocker snapshot;
 no repeat of that known failing target has been submitted.
+
+## Canonical uniform control of the original finite mean data
+
+The exact interface frozen at cc091aee64d89cefb39c037456cafc89b7898391,
+Issue 3 comment 7495135393, now has its complete body in the same
+MaterialTargetJets.lean. The addition has 424 lines, with only one
+new public theorem and private helpers. The module now has 1997 lines
+and twenty-four public exports. The entire prior twenty-three-export
+source, its imports and options are unchanged. This remains a single
+pending MTJ1 node, separate from the 22 earlier accepted nodes.
+
+The numerical data are a transparent finite product of original full
+columns, actual kernel-coordinate CLM readouts, mask and guard. The
+compact set is obtained from the norm bound and the non-strict unit
+sign margin. Its closedness uses finite unions for menu choices and
+arbitrary intersections for unit directions, so no unit direction or
+label has to be chosen in an empty case. The existing positive-span
+stability theorem supplies the actual open strict-signed locus.
+
+On that open locus the private formulas use the original exponential
+moment inverse and the original Gram inverse. They retain guard squared
+on the offset, mask squared on the scalar linear response, the complete
+covector column in every rank-one term, and subtraction of the identity
+exactly once. No selected scalar or completed mean field is assumed
+smooth or budgeted.
+
+Nonnegative constants Q and R bound the reciprocal of each original
+positive exponential weight and the norm of each original scalar
+response on the same compact set. The proof chooses
+reserve=(1+Q)*(1+R) before N. For every admitted later actual menu this
+gives strict selected positivity on its own guard-equals-one plateau,
+for every target in the prescribed norm ball. A vanishing guard is
+not assigned a positive lower bound.
+
+For each finite N, the complete numerical offset and response receive
+their actual compact derivative prices. The original Mathlib composition
+estimate then gives the physical fee
+N.factorial * materialPrice * slowPrice^N.
+It uses every real raw spatial derivative in the supplied slow table.
+Only the true comparison v<=bslow is required; neither width is
+silently substituted for the physical grid-mask width.
+
+The final proof uses the original arbitrary-coordinate intensity
+identity for every menu slot and every target covector. It then uses
+the same G.labels finite equivalence to identify the actual original
+leading sums. Equalities on D's open domain transfer their derivatives
+to the original zeroMeanOffset and the entire zeroMeanResponse CLM.
+Neither coordinates nor enumerations need to be differentiated. Their
+fixed complete-menu size template and all pointwise identities remain
+genuine inputs.
+
+### Assembling the actual numerical raw table without a new source record
+
+At the original call, each full column, kernel readout, mask and guard
+must have its real smoothness and same-bslow jet price. Existing
+ContinuousLinearMap.single builds the finite column and outer label
+products; inl and inr build the tuple slots. Each has operator norm at
+most one. Existing ForcingJet.linear, sum and add therefore assemble
+the same raw field with total cost
+
+sum_a (sum_j columnPrice(a,j)
+       + readPrice(a) + maskPrice(a) + guardPrice(a)).
+
+ContinuousLinearMap.sum_comp_single gives the exact finite reconstruction;
+it does not require a nonempty label type. Taking max 1 of this real
+early sum supplies slowPrice for this N. A bare finite JetBudget does
+not supply infinity smoothness: the original component's actual smooth
+field proof must accompany it. M0 is an independent early zero-order
+value bound, which can be read from the same product norms without a
+dimension loss; an order-dependent late fee cannot stand in for it.
+
+The original physical class must still produce these component bounds,
+the fixed actual menu pattern and a uniform positive sign margin.
+This uniform numerical consumer is not a construction of arbitrary
+late physical states or their full angular source. Fitting its genuine
+constants and the actual tensor fee into the preinstalled primitive
+unit/loss remains a separate mainline step. The derivative proof does
+not change the scope of the fixed-D angular-contraction reuse already
+recorded above.
+
+No native build or named axiom query has yet reached these twenty-four
+exports. The only actual MTJ attempt remains the earlier upstream
+six-export failure. Six complete ancestor source comparisons at
+ade8a418 still found no changes, so that known failed target was not
+resubmitted. The bounded B repair permission remains pending and no
+other owner's source was edited. PrescribedMetricTarget and the whole
+repository build remain OPEN.
