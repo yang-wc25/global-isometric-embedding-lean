@@ -163,7 +163,7 @@ private theorem originalAxis_on_graph (i : Fin (D.beforePulse+1)) (x : M) :
   rw [graphVerticalReader_basis]
   refine Fin.lastCases ?_ (fun j => ?_) i <;> simp [actualGraphColumns]
 
-private theorem carriedAxis_pairings (x : M) :
+theorem carriedAxis_pairings (x : M) :
     let A (i : Fin (D.beforePulse+1)) := Fin.lastCases graphCols.spare graphCols.measured i x
     let Z (i : Fin (D.beforePulse+1)) := endState.G x (A i)
     let W := (endCarry.normalIsometry x).comp (graphWeak x)

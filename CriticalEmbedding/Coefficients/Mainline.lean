@@ -1,3 +1,11 @@
+import CriticalEmbedding.Coefficients.NativeElectedFrame
+import CriticalEmbedding.Coefficients.NativeElectedInnerDebit
+import CriticalEmbedding.Coefficients.NativeElectedPacketRows
+import CriticalEmbedding.Coefficients.NativeElectedPulseMean
+import CriticalEmbedding.Coefficients.NativeFourDirectionPulsePacket
+import CriticalEmbedding.Coefficients.NativeCriticalGraphColumns
+import CriticalEmbedding.Coefficients.NativeReferenceNormalWindow
+import CriticalEmbedding.Coefficients.NativeRadialExceptionalSet
 import CriticalEmbedding.Coefficients.NestedThomTargetLifts
 import CriticalEmbedding.Coefficients.CarrierGridFilling
 import CriticalEmbedding.Coefficients.RelativeCarrierRows
@@ -964,4 +972,12 @@ verification.
 The physical signed cubic groups retain a single chosen parameter and
 actual test plane, with the high node and registered Schur regularity
 still genuine geometric prerequisites.
+The elected original pulse now retains its physical spray and the same
+four rotations. Its true angle mean, material stress rows and inner
+donor prices use that same candidate. The actual critical graph has a
+surjective normal split, and a quantitative projection door compares
+later H2 responses to one smooth reference chosen earlier. These new
+source bridges await native validation. The preliminary radial bad
+sets have countable image covers; the registered 64-direction Schur
+escape remains a separate mathematical obligation.
 -/

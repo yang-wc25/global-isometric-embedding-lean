@@ -346,7 +346,7 @@ def materialChartDebit {O R Ax L Site X : Type*} (H : SlowDebit.FourPartData O R
   primaryU j := H.primaryU j ∘ point
   primaryV j := H.primaryV j ∘ point
 
-private theorem material_chart_read (c : M) {y : Model} (hy : y∈(extChartAt IM c).target)
+theorem material_chart_read (c : M) {y : Model} (hy : y∈(extChartAt IM c).target)
     (φ : M → ℝ) (hφ : ContMDiff IM 𝓘(ℝ,ℝ) ∞ φ) (v : Model) :
     let e := extChartAt IM c
     let x := e.symm y
@@ -357,7 +357,7 @@ private theorem material_chart_read (c : M) {y : Model} (hy : y∈(extChartAt IM
   simp only [ContinuousLinearMap.comp_apply,ContinuousLinearEquiv.coe_coe,ContinuousLinearEquiv.apply_symm_apply]
   rw [show extChartAt IM c x = y from e.right_inv hy]
 
-private theorem sum_master_entries {O R Ax L Site : Type*} {Y : Type*} [AddCommMonoid Y]
+theorem sum_master_entries {O R Ax L Site : Type*} {Y : Type*} [AddCommMonoid Y]
     (H : SlowDebit.FourPartData O R Ax L Site Model) (g : Ax → Site → L → Fin 3 → Y) :
     (∑ entry : InstalledPacket.MasterEntry H, g entry.1 entry.2.1 entry.2.2.1 entry.2.2.2) =
       ∑ i ∈ H.axes, ∑ site ∈ H.sites i, ∑ l ∈ H.modes, ∑ k, g i site l k := by

@@ -19,9 +19,7 @@ variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {q n v 
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- The rectangular first matrix and the two reduced support kernels
 transform together under padding followed by reindexing. -/
@@ -113,11 +111,20 @@ theorem reduced_sections (hn : 9 ≤ n) (pos : 0 < n)
     (∀ u, unrelatedCount (ordinarySlots name) u ≤ 3*n → evaluate restricted (D u) = 0 → (D u).rank ≤ 2) ∧
     (∀ u w, (D u).rank ≤ 2 → (D w).rank ≤ 2 →
       Module.finrank ℝ (Funded.supportedFirstKernel restricted (columnSet (D u) ∪ columnSet (D w))) ≤ 1) := by
-  intro Δ layout f B sample hshort hpair D restricted
-  have graph := rewritten_row_graph hn pos e l r hl hr en c hc name o
-  exact reduce_registered_tests (L := OldLine n) (A := RetainedPlanePoint n) (O := I₀)
-    (Q := Quints n) (T := Triples n) (inc := oldIncidence pos) (m := colors n)
-    Δ layout en c name o e P (fun u => unrelatedCount (ordinarySlots name) u≤3*n) graph hshort hpair
+  let layout : Fin 2 → Layout (Fin (colors n+12)) (Quints n) (Triples n) := fun a =>
+    namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+  let small (u : Fin q → ℝ) := unrelatedCount (ordinarySlots name) u ≤ 3*n
+  let R : (Fin q → ℝ) → Matrix (Fin v) (Fin v) ℝ :=
+    rewrittenRegisteredMatrix (inc := oldIncidence pos) (m := colors n) layout en c name o e
+  have graph : ∃ whole : Fin v → Finset (Fin v),
+      (∀ i,(whole i).card≤extendedDegree (oldDegree n)+1) ∧
+      (∀ u,(R u).IsSymm ∧ ∀ i j,j∉whole i → R u i j=0) ∧
+      ∀ u,small u → ∃ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)),
+        ∀ i j,j∉g.val i → R u i j=0 :=
+    rewritten_row_graph (n := n) (v := v) (q := q) (I₀ := I₀) hn pos e l r hl hr en c hc name o
+  exact reduce_registered_tests (n := n) (v := v) (q := q)
+    (L := OldLine n) (A := RetainedPlanePoint n) (O := I₀) (Q := Quints n) (T := Triples n)
+    (inc := oldIncidence pos) (m := colors n) (extendedDegree (oldDegree n)) layout en c name o e P small graph
 
 /-- Outputs on a fixed pair of selected cutoff arrays. The first matrix
 is expressed entirely through the same smooth effective material fields. -/

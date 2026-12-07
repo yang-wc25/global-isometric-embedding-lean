@@ -335,6 +335,94 @@ private theorem split_weak_read {k N : ℕ} {W : Type*} [NormedAddCommGroup W] [
   have z := congrArg (inner ℝ (terminalWeakReader L v)) h
   simpa only [inner_add_right,vanish,add_zero,(terminalWeakReader L).inner_map_map] using z
 
+include seed same horizontal in
+/-- The exact old-frame model and reader on a decomposition in the
+actual post-pulse splitting. This identity applies to every choice
+of the terminal Fourier columns in the same normal fibre. -/
+theorem completeFrame_reader_of_decomposition (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsolved : ContMDiff IM 𝓘(ℝ,Rows → ℝ) ∞ (solvedScalarFamily layout₀ ds base₀ ε))
+    (hs : 1≤strength) (rangeσ : ∀ j, Set.range (σ j) ⊆ Icc 0 1)
+    (marked : ∀ j, tsupport (d j) ⊆ interior {x | σ j x=1})
+    (c : M) (center : Model) (s : Scale) (y v w : Model)
+    (hy : center+(s:ℝ) • y ∈ (extChartAt IM c).target)
+    (acc : Target) (residual : Nrm ((extChartAt IM c).symm (center+(s:ℝ) • y))) :
+    let inv := (extChartAt IM c).symm
+    let point := fun b : Model => center+(s:ℝ) • b
+    let r := point y
+    let x := inv r
+    let hx := (extChartAt IM c).map_target hy
+    let tangent := (chart_tangent_equiv hx).choose.symm
+    let Q := stressProductProbe x (tangent v) (tangent w)
+    let mark : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4) := (x,angles₀ s x,pulse₁ x)
+    let Γ := nativeCoupledGammaRows D raw z m ρ θ d ds δ C code ε mark
+    let solved (i : Rows) (b : M) := solvedScalarFamily layout₀ ds base₀ ε b i
+    let diag (i : Rows) := pulseDiagonal (Fin.last D.beforePulse) (pulse₁ x).val i *
+      originalSquare (I := IM) x (mvfderiv IM (solved i) x) Q
+    let L := splitAt x
+    let F := fullFrame inv point
+    let measured := F.model strength point y v w + F.reader strength y acc
+    acc + ∑ i,diag i • terminalNamedAxis L i =
+      terminalWeakReader L residual + ∑ i,Γ i (tangent v) (tangent w) • terminalNamedAxis L i →
+    (∀ h : Option (Fin D.beforePulse),measured (completePaidLabel names h)=
+      Γ (terminalOptionSlot h) (tangent v) (tangent w)) ∧
+      ∀ j : Rest,measured (names.symm (.inr (.inr j)))=
+        inner ℝ (basis x ((EuclideanSpace.basisFun Rest ℝ) j)) residual := by
+  classical
+  intro inv point r x hx tangent Q mark Γ solved diag L F measured decomp
+  let place := terminalWeakReader L
+  let axis (i : Rows) := terminalNamedAxis L i
+  let g (i : Rows) := Γ i (tangent v) (tangent w)
+  have axes := completeSeed_carried_columns (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+    (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight)
+    (u := u) (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door)
+    (weak := weak) (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes)
+    (rp := rp) (up := up) (gap := gap) (names := names) (S := S) (basis := basis) same horizontal x
+  have fixed (j : Rows) : paidSlotGain D σ strength j x * (g j-diag j) = g j-diag j := by
+    have swap := native_original_products D raw hf z m ρ θ d ds δ C code ε mark (tangent v) (tangent w) j
+    change _ * (Γ j (tangent v) (tangent w) - diag j) = Γ j (tangent v) (tangent w) - diag j
+    rw [← swap]
+    exact inner_gain_master D raw z seed m ρ θ d ds ε δ C code σ marked strength s x pulse₁ 0 j Q
+  constructor
+  · intro h
+    let i := completePaidLabel names h
+    let j := terminalOptionSlot h
+    have coeff := fullFrame_paid_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
+      (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height)
+      (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
+      (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
+      (gap := gap) (names := names) (S := S) inv point y hs rangeσ h
+    have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (solved j) :=
+      (ContinuousLinearMap.proj j : (Rows → ℝ) →L[ℝ] ℝ).contMDiff.comp hsolved
+    have deriv (b : Model) : fderiv ℝ (F.phase i) r b = mvfderiv IM (solved j) x (tangent b) := by
+      rw [coeff.1]
+      exact paid_phase_read c r hy (solved j) smooth b
+    have model : (F.model strength point y v w) i = diag j := by
+      rw [oldFrame_model_coordinate,coeff.2.2]
+      change _ * (fderiv ℝ (F.phase i) r v * fderiv ℝ (F.phase i) r w) = diag j
+      rw [deriv,deriv]
+      exact (congrArg (_ * ·) (originalSquare_product x (mvfderiv IM (solved j) x) (tangent v) (tangent w))).symm
+    have read : (F.reader strength y acc) i = paidSlotGain D σ strength j x * inner ℝ (axis j) acc := by
+      rw [oldFrame_reader_coordinate,coeff.2.1]
+      exact congrArg (fun v : Target => paidSlotGain D σ strength j x * inner ℝ v acc) (axes.1 h)
+    change (F.model strength point y v w) i + (F.reader strength y acc) i = g j
+    rw [model,read]
+    exact read_packet_slot (fun j => axis j) acc (place residual) diag g
+      (fun j => paidSlotGain D σ strength j x) (terminalNamedAxis_inner L)
+      (fun j => (real_inner_comm _ _).trans (terminalWeak_named L residual j)) decomp fixed j
+  · intro j
+    let i := names.symm (.inr (.inr j))
+    let ξ := basis x ((EuclideanSpace.basisFun Rest ℝ) j)
+    have coeff := fullFrame_horizontal_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
+      (θ := θ) (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u)
+      (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak)
+      (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp)
+      (up := up) (gap := gap) (names := names) (S := S) inv point y j
+    change (F.model strength point y v w) i+(F.reader strength y acc) i = inner ℝ ξ residual
+    rw [oldFrame_model_coordinate,coeff.2,mul_zero,zero_mul,zero_add,oldFrame_reader_coordinate,coeff.1,one_mul]
+    change inner ℝ (carried x ((EuclideanSpace.basisFun (Fin q) ℝ) i)) acc = inner ℝ ξ residual
+    rw [axes.2 j]
+    exact split_weak_read L acc residual ξ diag g decomp
+
 include same horizontal in
 /-- Pointwise equality of the complete TB07 old-frame tensor with the
 original paid rows and all horizontal coordinates of the original
@@ -385,56 +473,13 @@ theorem completeFrame_model_reader (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (
     change packetAcceleration (carriedMainPacket T H L id) center s y v w + _ = _
     rw [carriedMainPacket_installedAcceleration]
     simpa only [diag,pEq] using read
-  have axes := completeSeed_carried_columns (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
-    (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight)
-    (u := u) (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door)
-    (weak := weak) (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes)
-    (rp := rp) (up := up) (gap := gap) (names := names) (S := S) (basis := basis) same horizontal x
-  have fixed (j : Rows) : paidSlotGain D σ strength j x * (g j-diag j) = g j-diag j := by
-    have swap := native_original_products D raw hf z m ρ θ d ds δ C code ε mark (tangent v) (tangent w) j
-    change _ * (Γ j (tangent v) (tangent w) - diag j) = Γ j (tangent v) (tangent w) - diag j
-    rw [← swap]
-    exact inner_gain_master D raw z seed m ρ θ d ds ε δ C code σ marked strength s x pulse₁ a j Q
-  constructor
-  · intro h
-    let i := completePaidLabel names h
-    let j := terminalOptionSlot h
-    have coeff := fullFrame_paid_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ) (θ := θ)
-      (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height)
-      (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
-      (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
-      (gap := gap) (names := names) (S := S) inv point y hs rangeσ h
-    have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (solved j) :=
-      (ContinuousLinearMap.proj j : (Rows → ℝ) →L[ℝ] ℝ).contMDiff.comp hsolved
-    have deriv (b : Model) : fderiv ℝ (F.phase i) r b = mvfderiv IM (solved j) x (tangent b) := by
-      rw [coeff.1]
-      exact paid_phase_read c r hy (solved j) smooth b
-    have model : (F.model strength point y v w) i = diag j := by
-      rw [oldFrame_model_coordinate,coeff.2.2]
-      change _ * (fderiv ℝ (F.phase i) r v * fderiv ℝ (F.phase i) r w) = diag j
-      rw [deriv,deriv]
-      exact (congrArg (_ * ·) (originalSquare_product x (mvfderiv IM (solved j) x) (tangent v) (tangent w))).symm
-    have read : (F.reader strength y acc) i = paidSlotGain D σ strength j x * inner ℝ (axis j r) acc := by
-      rw [oldFrame_reader_coordinate,coeff.2.1]
-      exact congrArg (fun v : Target => paidSlotGain D σ strength j x * inner ℝ v acc) (axes.1 h)
-    change (F.model strength point y v w) i + (F.reader strength y acc) i = g j
-    rw [model,read]
-    exact read_packet_slot (fun j => axis j r) acc (place r (R Q)) diag g
-      (fun j => paidSlotGain D σ strength j x) (terminalNamedAxis_inner (L r))
-      (fun j => (real_inner_comm _ _).trans (terminalWeak_named (L r) (R Q) j)) decomp fixed j
-  · intro j
-    let i := names.symm (.inr (.inr j))
-    let ξ := basis x ((EuclideanSpace.basisFun Rest ℝ) j)
-    have coeff := fullFrame_horizontal_coefficients (D := D) (raw := raw) (z := z) (m := m) (ρ := ρ)
-      (θ := θ) (ds := ds) (ε := ε) (σ := σ) (strength := strength) (weight := weight) (u := u)
-      (height := height) (h₀ := h₀) (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak)
-      (hw := hw) (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp)
-      (up := up) (gap := gap) (names := names) (S := S) inv point y j
-    change (F.model strength point y v w) i+(F.reader strength y acc) i = inner ℝ ξ (R Q)
-    rw [oldFrame_model_coordinate,coeff.2,mul_zero,zero_mul,zero_add,oldFrame_reader_coordinate,coeff.1,one_mul]
-    change inner ℝ (carried x ((EuclideanSpace.basisFun (Fin q) ℝ) i)) acc = inner ℝ ξ (R Q)
-    rw [axes.2 j]
-    exact split_weak_read (L r) acc (R Q) ξ diag g decomp
+  exact completeFrame_reader_of_decomposition (D := D) (raw := raw) (z := z) (seed := seed)
+    (m := m) (ρ := ρ) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ) (C := C) (code := code)
+    (σ := σ) (strength := strength) (weight := weight) (u := u) (height := height) (h₀ := h₀)
+    (hu := hu) (hh := hh) (hi := hi) (door := door) (weak := weak) (hw := hw)
+    (hw₁ := hw₁) (hunit := hunit) (radii := radii) (slopes := slopes) (rp := rp) (up := up)
+    (gap := gap) (names := names) (S := S) (basis := basis) (same := same) (horizontal := horizontal)
+    hf hsolved hs rangeσ marked c center s y v w hy acc (R Q) decomp
 
 /-- Assemble the original paid operator and all weak tests into the
 chosen full ordering. This is a linear map on original stresses. -/

@@ -198,15 +198,41 @@ section RegisteredGraph
 variable {A L I₀ Q T : Type*} [Fintype A] [Fintype L] [Fintype I₀] [Fintype Q] [Fintype T]
     {inc : L → A → Prop} [Fintype (Edge inc)] {m q n v a Δ : ℕ}
 
+def rewrittenRegisteredActualRows
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (P : Matrix (Fin a) (Fin v) ℝ) : Fin q → Matrix (Fin a) (Fin a) ℝ :=
+  let j := vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o
+  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+  let Y := (P.submatrix id e.symm).submatrix id j
+  actualRows Y B
+
 def rewrittenShortAvoidance
     (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
     (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
     (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
     (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ) (n : ℕ) : Prop :=
-  let j := vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o
-  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
-  let Y := (P.submatrix id e.symm).submatrix id j
-  ∀ u : Fin q → ℝ,unrelatedCount (ordinarySlots name) u≤3*n → combination (actualRows Y B) u≠ -g
+  ∀ u : Fin q → ℝ,unrelatedCount (ordinarySlots name) u≤3*n →
+    combination (rewrittenRegisteredActualRows e layout en c name o P) u≠ -g
+
+def rewrittenSpanAvoidance
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ) {J₀ : Type*} (j : J₀ ↪ Fin q) : Prop :=
+  g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => rewrittenRegisteredActualRows e layout en c name o P (j i)))
+
+private theorem registered_span_of_short {J₀ : Type*} [Fintype J₀]
+    (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (P : Matrix (Fin a) (Fin v) ℝ) (g : Matrix (Fin a) (Fin a) ℝ)
+    (j : J₀ ↪ Fin q) (size : (ordinarySlots name ∩ Finset.univ.map j).card≤3*n)
+    (h : rewrittenShortAvoidance e layout en c name o P g n) :
+    rewrittenSpanAvoidance e layout en c name o P g j :=
+  shortRows_not_mem_span (rewrittenRegisteredActualRows e layout en c name o P)
+    g (ordinarySlots name) (3*n) h j size
 
 private theorem registered_affine_short_of_line_graph
     (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
@@ -231,9 +257,7 @@ section IssuedTable
 
 variable {I₀ J₀ : Type*} [Fintype I₀] [Fintype J₀] {n a v q : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- Every sparse test at the actual physical first table gives the
 affine comparison for each real combination of the issued funded rows
@@ -256,7 +280,6 @@ theorem rewrittenFundedAffine_short (hn : 9 ≤ n) (pos : 0 < n)
     (fun j : OldLine n => e.symm (.inl (.inl j)))
     (rewritten_row_graph_with_line_diagonals hn pos e l r hl hr enabled c hc name o)
 
-set_option maxHeartbeats 800000 in
 /-- The number of all funded positions need not be small. Only the
 number of ordinary positions belonging to the requested sublist is
 bounded when passing from its physical row map to its span. -/
@@ -270,14 +293,13 @@ theorem rewrittenFundedAffine_span (hn : 9 ≤ n) (pos : 0 < n)
       ∀ Z : Matrix (Fin v) (Fin v) ℝ, Z.IsSymm → (∀ i j, j ∉ star i → Z i j = 0) →
         P*Z*P.transpose ≠ -g)
     (j : J₀ ↪ Fin q) (hsize : (ordinarySlots name ∩ Finset.univ.map j).card ≤ 3*n) :
-    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
-    let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
-    let Y := (P.submatrix id e.symm).submatrix id f
-    g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows Y B (j i))) := by
-  intro layout f B Y
-  apply shortRows_not_mem_span (actualRows Y B) g (ordinarySlots name) (3*n) _ j hsize
-  exact rewrittenFundedAffine_short hn pos e l r hl hr enabled c hc name o P g he
+    rewrittenSpanAvoidance (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n)
+      (m := colors n) e (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a))
+      enabled c name o P g j :=
+  registered_span_of_short (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n)
+    (n := n) (m := colors n) e (fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a))
+    enabled c name o P g j hsize (rewrittenFundedAffine_short (I₀ := I₀) (n := n) (a := a) (v := v) (q := q)
+      hn pos e l r hl hr enabled c hc name o P g he)
 
 end IssuedTable
 
@@ -288,9 +310,7 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] {n a d q v p : ℕ}
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- At every admitted material point the physical fields are the globally
 rewritten scalar fields from the elected perturbation. The metric leaves
@@ -366,7 +386,8 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
   have h₀ : 9 ≤ n := by have := (le_max_left _ _).trans hn; omega
   have hr := rewrittenFundedAffine_span h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k)
     name o (H₀*Y) (H₀*metric center y*H₀.transpose) (ht k center y hallowed H₀ hH) j hj
-  dsimp only at hr ⊢
+  dsimp only [rewrittenSpanAvoidance,rewrittenRegisteredActualRows] at hr
+  dsimp only
   rw [hY] at hr
   exact hr
 

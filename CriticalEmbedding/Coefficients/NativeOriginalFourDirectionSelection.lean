@@ -132,7 +132,7 @@ theorem original_four_pivots_cover (u : Fin 4 → Cov) (hu : ∀ j,u j≠0) :
   choose p hp using fun j => originalMaterialPivot_nonzero (u j) (hu j)
   exact ⟨p,hp⟩
 
-theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
+theorem elect_original_four_rotations_with_spray (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
@@ -148,6 +148,7 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
             (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
+          NativePhysicalSprayAt D raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
             ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
               OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
@@ -167,8 +168,8 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
   have cg := (geometry e ⟨he.1,bd.trans (min_le_right _ _)⟩).2
   refine ⟨E,?_⟩
   intro radius rad hr
-  obtain ⟨V,B,_,op,slab,_,smooth,norm,_,_,compare,_,atlas,s,hs,graphs⟩ := hE radius rad hr
-  refine ⟨V,B,op,slab,smooth,norm,compare,?_⟩
+  obtain ⟨V,B,_,op,slab,_,smooth,norm,_,_,compare,spray,atlas,s,hs,graphs⟩ := hE radius rad hr
+  refine ⟨V,B,op,slab,smooth,norm,compare,spray,?_⟩
   intro extra good openSet ho origin
   let decode := materialRawDecode (n := n)
   let W := openSet ∩ decode ⁻¹' Metric.ball (0:Raw) s
@@ -182,6 +183,37 @@ theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
       extra good W hW zW
   exact ⟨q,hq.1,hext,graphs (decode q) hq.2,physical,rest⟩
 
+/-- The four-direction election with its original output ordering. -/
+theorem elect_original_four_rotations (ord : lo≤hi) (tail : 6400*(2048+1)≤n)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (full : NativeMainlineWindow D raw z m ρ sf θ d ds b g lo hi δ C code)
+    (numeric : Numerical) (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (installed : InstalledRewrittenSites (I := IM) pos D.name raw numeric ρ sf θ sw K O d ds η) :
+    ∃ t : ℝ,0<t ∧ ∀ e∈Ioc 0 t,∃ E : Endp e,
+      ∀ radius : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (radius i)) →
+        (∀ i (y : Slo),0<radius i (y.1,y.2.val)) →
+        ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+          ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
+          (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
+          (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
+            (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+              (fun i => radius i (y.1,y.2.val))))) ∧
+          ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
+            ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
+              OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q := by
+  obtain ⟨t,ht,forCoupling⟩ := elect_original_four_rotations_with_spray (seed := seed) (b := b) (g := g)
+    ord tail href imm hf hflag hsite hinner full numeric sw K O η installed
+  refine ⟨t,ht,?_⟩
+  intro e he
+  obtain ⟨E,hE⟩ := forCoupling e he
+  refine ⟨E,?_⟩
+  intro radius rad hr
+  obtain ⟨V,B,opened,slab,smooth,norm,compare,_,rotate⟩ := hE radius rad hr
+  exact ⟨V,B,opened,slab,smooth,norm,compare,rotate⟩
+
+#print axioms elect_original_four_rotations_with_spray
 #print axioms original_four_pivots_cover
 #print axioms elect_original_four_rotations
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

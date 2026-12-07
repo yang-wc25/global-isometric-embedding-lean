@@ -97,6 +97,7 @@ def OriginalFourDirectionWindow (ord : lo≤hi) (imm : ∀ x,Injective (mfderiv 
         (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
           (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
             (fun i => radius i (y.1,y.2.val))))) ∧
+        NativePhysicalSprayAt D raw z m ρ sf θ d ds e δ C code (f := f) ord radius B ∧
         ∀ (extra : Parameter → Prop), (∀ᵐ q : Parameter,extra q) →
           ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ → ∃ q∈Vᵣ,extra q ∧
             OriginalFourRotation b D raw z m ρ sf θ d ds δ C code e ord radius B imm q
@@ -145,7 +146,7 @@ theorem from_terminal (tail : 6400*(2048+1)≤n) (ord : lo≤hi) (href : ContMDi
   intro δ hδ J hJ hbase
   obtain ⟨z,m,mem,cand,pay,mixed,initial,prefixPass⟩ := choose δ hδ J hJ hbase
   refine ⟨z,m,mem,cand,pay,mixed,?_,initial,prefixPass⟩
-  exact elect_original_four_rotations (seed := seed) (b := b) (g := g) ord tail href imm
+  exact elect_original_four_rotations_with_spray (seed := seed) (b := b) (g := g) ord tail href imm
     (fun i => (hf i).add (finiteJetField_contMDiff D.atlas (D.jetCoordinates t) i))
     prog.switch_smooth sites.layout.selector_smooth sites.layout.donor_smooth pay
     base sw K O η sites

@@ -167,6 +167,23 @@ theorem fullFundedSquares_with_lines_independent (layout : Fin 2 → Layout (Fin
     rw [he] at h
     exact h
 
+private theorem padded_reading_sum (layout : Fin 2 → Layout (Fin (m+12)) Q T)
+    (en : Fin 2 → Prop) (c : Edge inc → ℝ) (o : Option L)
+    (name : Fin q ≃ FullName (Name (KeptInc inc o) (I₀ ⊕ Moved inc o)) Q T)
+    (e : Fin v → FundingVertex L A (I₀ ⊕ Edge inc) Q T m) (w : Fin q → ℝ) :
+    (paddedSquare (vertexEmbedding o)
+      (combination (fundedSquares layout en (keptScale c o) name) w)).submatrix e e =
+      ∑ j,w j • Funded.covectorSquare
+        (fun i : Fin v => tableFirst layout en (old c) (fallback c) (ambientName o (name j)) (e i)) := by
+  have h := congrArg
+    (fun Z : Matrix (FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
+      (FundingVertex L A (I₀ ⊕ Edge inc) Q T m) ℝ => Z.submatrix e e)
+    (padded_funded_combination layout en c o name w)
+  refine h.trans ?_
+  ext i k
+  simp only [combination,Matrix.submatrix_apply,Matrix.sum_apply,Matrix.smul_apply,
+    Funded.covectorSquare,Matrix.of_apply]
+
 end Independence
 
 section Retained
@@ -306,9 +323,7 @@ end Retained
 section Actual
 
 variable {I₀ : Type*} [Fintype I₀] {n v q a : ℕ}
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- The actual old/supplementary entries used by the retained score
 list. The coordinates of a moved edge are its own ambient isolate. -/
@@ -319,7 +334,6 @@ def rewrittenScoreFirst (pos : 0 < n)
     (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (j : Fin q) : Fin v → ℝ :=
   fun i => tableFirst layout enabled (old c) (fallback c) (ambientName o (fullEquiv o (name j))) (e i)
 
-set_option maxHeartbeats 800000 in
 /-- The full funding graph and the pointwise short-support graph both
 see exactly the optional diagonals. Testing their true score kernel
 against the fixed-plane sparse election gives the actual relation bound
@@ -405,8 +419,10 @@ theorem rewrittenFundedScoreSynthesis (hn : 9 ≤ n) (pos : 0 < n)
     change (∑ j, u j • row j) = _
     rw [hrow,retained_sum]
     congr 1
-    exact combination_submatrix_of_eq e incl allRows w (paddedSquare f (combination B w))
-      (padded_funded_table layout enabled c o reduced allName w)
+    have hpad : D w = ∑ j,w j • Funded.covectorSquare (read j) :=
+      padded_reading_sum (inc := oldIncidence pos) (I₀ := I₀) (m := colors n)
+        layout enabled c o reduced e w
+    simpa only [hold] using hpad.symm
   have hsym : (F u).IsSymm := by
     ext i j
     change (∑ k, u k • row k) j i = (∑ k, u k • row k) i j

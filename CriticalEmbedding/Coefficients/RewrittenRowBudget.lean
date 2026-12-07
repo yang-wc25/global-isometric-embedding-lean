@@ -76,9 +76,11 @@ theorem padded_active_bound (o : Option L)
     simp only [Finset.card_map,Finset.card_univ]
     exact Nat.add_le_add_left (moved_card_le_points (inc := inc) o) _))
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+def rewrittenPlaneFintype (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+def rewrittenFlagFintype (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
   Fintype.ofFinite _
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 abbrev oldIncidence (hn : 0 < n) (l : OldLine n) (p : RetainedPlanePoint n) := p ∈ oldRetainedLines n hn l
 
