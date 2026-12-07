@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T14:49:52Z",
+  "commit_sha": "49df8407fa3e26cff98355cb48a5bc3683d0451e",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 37,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.Mainline",
+    "CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredShapeJetComponents"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.absolute_realPencil_corank96",
+    "CriticalEmbedding.SignedPencils.absolute_signedPencil_threshold",
+    "CriticalEmbedding.SignedPencils.P03.eventually_exists_original_material_signed_groups",
+    "CriticalEmbedding.SignedPencils.P03.ae_original_measured_stress_table_cubic_cones",
+    "CriticalEmbedding.SignedPencils.P03.ae_secondReading_angular_failure_tuples",
+    "CriticalEmbedding.SignedPencils.P03.ae_secondReading_square_branch_bound",
+    "CriticalEmbedding.SignedPencils.P04.elect_registered_native_anchor",
+    "CriticalEmbedding.SignedPencils.P04.registered_native_installed_sampling_of_reference_error",
+    "CriticalEmbedding.SignedPencils.P04.registeredReferenceShape_jet_discrepancy"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/Mainline.lean": {
+      "bytes": 9735,
+      "git_blob_sha": "f068445b152b41fb9f24f8f1ab6d6f9336925a0c"
+    },
+    "CriticalEmbedding/SignedPencils/P04/NativeFullJetSampling.lean": {
+      "bytes": 12428,
+      "git_blob_sha": "74db79583246375896290ef16b48a7b626f011dc"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredShapeJetComponents.lean": {
+      "bytes": 6107,
+      "git_blob_sha": "9923aa0873211c1c52d3d044defd5bcd7734b025"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.Mainline CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling CriticalEmbedding.SignedPencils.P04.RegisteredShapeJetComponents",
+      "exit_code": 1,
+      "duration_sec": 564.83,
+      "output_bytes": 1343360
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 593.98
+}
