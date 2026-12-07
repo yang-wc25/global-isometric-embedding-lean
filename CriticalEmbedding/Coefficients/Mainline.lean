@@ -1,4 +1,17 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.OriginalProjectorAtlas
+import CriticalEmbedding.Coefficients.RegularProjectedIncidence
+import CriticalEmbedding.Coefficients.ProjectiveDiscriminantChart
+import CriticalEmbedding.Coefficients.NativeDiscriminantSlice
+import CriticalEmbedding.Coefficients.OriginalPacketSimpleCorank
+import CriticalEmbedding.Coefficients.NativeSmoothSmallEndpoint
+import CriticalEmbedding.Coefficients.SingularChainComparison
+import CriticalEmbedding.Coefficients.TwoOpenRelativeExcision
+import CriticalEmbedding.Coefficients.SupportedSingularPairs
+import CriticalEmbedding.Coefficients.SupportedRelativeHomology
+import CriticalEmbedding.Coefficients.RelativeExcisionNaturality
+import CriticalEmbedding.Coefficients.SmallMaterialTopology
+import CriticalEmbedding.Coefficients.SignedChainComplex
 import CriticalEmbedding.Coefficients.ActualLowRankCovers
 import CriticalEmbedding.Coefficients.OriginalPacketCorankWindow
 import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
@@ -474,4 +487,14 @@ locus and its full nominated-root inverse image have actual countable
 covers, completing the stated exceptional-image dimension estimates.
 One elected physical corank-at-most-one family has compact minor buffers
 and a common positive perturbation margin for the next comparisons.
+The original projector records have a smooth atlas; simple roots give an
+open smooth projected discriminant and an actual normal disk chart.
+Original packet corank one is identified with its normalized left kernel.
+A continuous small normal family can be smoothed while preserving exact
+energy and a common bound for every original held-kernel right inverse.
+The integer singular complex agrees naturally with the library complex,
+and two-open excision is proved for the actual map of relative pairs.
+Signed chain homotopies descend componentwise to the true signed complex.
+Compact finite-dimensional material manifolds have a small presentation
+without imposing an extra universe or nonemptiness assumption.
 -/
