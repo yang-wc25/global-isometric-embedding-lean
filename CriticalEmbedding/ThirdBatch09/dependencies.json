@@ -725,10 +725,10 @@
     {
       "id": "T3.09.PI1.C",
       "parent": "T3.09.PI1",
-      "file": "PhysicalStressImageChecks.lean",
-      "kind": "anonymous-same-native-canonical-normal-strain-consumer",
-      "public_constants_added": 0,
-      "status": "implementation-uncompiled",
+      "file": "PhysicalStressImage.lean",
+      "kind": "canonical-same-native-canonical-normal-strain-consumer",
+      "public_constants_added": 1,
+      "status": "canonical named original consumer awaits Colab",
       "contract_sha256": "cceecf3ff9f083d5ea84364032afd1a64b70e2bd2fcbc0c73f5b1c9f906c874d",
       "contract_git_blob": "13ad4e0abb576cd9f3e6bbe9c8fe2e225fb089a0",
       "dependencies": [
@@ -767,7 +767,11 @@
         "support extension and manifold gluing",
         "exact Theorem 1"
       ],
-      "implementation_sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f"
+      "implementation_sha256": "e40d0f7feac17d6f54d21e9334a3deec879e6b92dc76d7a92f0885b1c2a9f13f",
+      "historical_file": "PhysicalStressImageChecks.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation",
+      "historical_status": "implementation-uncompiled",
+      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module."
     },
     {
       "id": "T3.09.PI2",
@@ -825,10 +829,10 @@
     {
       "id": "T3.09.PI2.C",
       "parent": "T3.09.PI2",
-      "file": "FullNormalStressKernelChecks.lean",
-      "kind": "anonymous-same-comparison-complete-normal-kernel-to-full-strain",
-      "public_constants_added": 0,
-      "status": "implementation-uncompiled",
+      "file": "FullNormalStressKernel.lean",
+      "kind": "canonical-same-comparison-complete-normal-kernel-to-full-strain",
+      "public_constants_added": 1,
+      "status": "canonical named original consumer awaits Colab",
       "contract_sha256": "2b3d317dbd9786a56167e31d2b5a173785292be194d030ac6ee33bf5bfeb5d20",
       "contract_git_blob": "672f81061226b6ed72e517fb5076f043114d8c0d",
       "dependencies": [
@@ -875,7 +879,11 @@
         "support extension and manifold gluing",
         "self-Gram/Q04 estimates and exact Theorem1"
       ],
-      "implementation_sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998"
+      "implementation_sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998",
+      "historical_file": "FullNormalStressKernelChecks.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation",
+      "historical_status": "implementation-uncompiled",
+      "phase2_mainline": "Original anonymous statement and proof body retained; named in the existing producer module; no separate Checks or Query module."
     },
     {
       "id": "T3.09.PI3",

@@ -186,3 +186,12 @@ The existing WSR1 producer is now canonical as `TransportedShapeRowJets.lean`, p
 The existing PI3 producer and PI3.C consumer now share `NativeRowTrueRank.lean`. The consumer is named `true_second_form_surjective_and_critical_kernel_finrank_of_full_native_rows`; its parameters, conclusion and complete proof are the old frozen body. It reuses the true second-form rank criterion and stress-kernel dimension formula. At each actual chart point, full native row injection plus the actual differential injection gives surjectivity of the same true second form, and the critical target dimension gives kernel dimension n.
 
 This pointwise surjectivity can feed the existing normal-valued stress row and smooth metric-kernel projection on its genuine normal bundle. The caller still supplies matching witnesses at every point and the required joint smoothness; no ambient surjectivity or global normal frame is asserted. Native verification of both public names is pending. Theorem 1 remains OPEN.
+
+
+## Phase 2: original physical stress consumers in canonical modules
+
+The existing PI1.C and PI2.C statements and proof bodies are now named in their original producer modules. No new node is introduced. `PhysicalStressImage.lean` exports `inImage_normal_strain_eqOn_of_physical_stress_annihilation`; `FullNormalStressKernel.lean` exports `inImage_normal_strain_eqOn_of_true_second_form_annihilation`. The producer declarations, including the prior PI1 v2 arity repair, are unchanged. The old consumer imports and `Set`/`BigOperators` scopes are retained without new companion files.
+
+Both consumers retain the same physical map, native chart, ordered columns, forcing, amplitude, regularity and actual normality. They derive the actual row-image condition and use `NewBatch09.inImage_normal_strain_eqOn` for the same canonical coefficient field, with normalized strain exactly `-W`. PI2.C additionally retains the actual immersion, full count `q = p - n` and entry-map injectivity before replacing the selected-row kernel with the true second-form kernel. The actual forcing annihilation, support/gluing and quartic residual remain upstream obligations.
+
+The canonical consumers await the existing native Colab service. Their source review is not a Lean build or an axiom result. The earlier PI1/PI2 request remains queued at its own fixed revision. Theorem 1 remains OPEN.

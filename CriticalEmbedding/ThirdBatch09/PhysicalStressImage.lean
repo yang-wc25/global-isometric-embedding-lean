@@ -135,4 +135,50 @@ theorem native_row_image_iff_physical_stress_annihilation
         DFunLike.congr_fun hψ (symmetricSquareProduct V v w)
       _ = W (L v) (L w) := hread v w
 
+open Set
+open scoped BigOperators
+
+theorem inImage_normal_strain_eqOn_of_physical_stress_annihilation
+    (F : M → E p) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E p) ∞ F)
+    (e : OpenPartialHomeomorph M (E n))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (μ : ℝ) (hμ : μ ≠ 0)
+    (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ)
+    (O : Set (E n)) (hO : IsOpen O)
+    (hchart : MapsTo (fun y : E n => c + (s : ℝ) • y) O e.target)
+    (hW : ContDiffOn ℝ 1 W O) (hsym : ∀ y ∈ O, (W y).toLinearMap₁₂.IsSymm)
+    (hU : ∀ i, DifferentiableOn ℝ (U i) O) :
+    let f := nativePosition (F ∘ (e.symm : E n → M)) c s
+    (∀ i, ∀ y ∈ O, U i y ∈ (LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ) →
+    (∀ i, ContDiffOn ℝ 1 (normalizedNormalShapeRow μ f (U i)) O) →
+    (∀ y ∈ O, Function.Injective (normalRowEntryMap μ f U y)) →
+    (∀ y, ∀ hy : y ∈ O,
+      let x := e.symm (c + (s : ℝ) • y)
+      let L := mvfderiv 𝓘(ℝ, E n) (fun z : M => (s : ℝ)⁻¹ • (e z - c)) x
+      ∀ Q : SymmetricSquare (TangentSpace 𝓘(ℝ, E n) x),
+        (∀ i : Fin q, inner ℝ (U i y) (trueSecondForm F hF x Q : E p) = 0) →
+          symmetricBilinearDescend (W y).toLinearMap₁₂ (hsym y hy).eq
+            (symmetricSquareLinearMap L.toLinearMap Q) = 0) →
+    EqOn (fun y => μ⁻¹ • normalMixedTensor f
+      (fun z => ∑ i, (inImageNormalCoefficient μ f U W z) i • U i z) y)
+      (fun y => -W y) O := by
+  intro f hn hrow hinj hstress
+  have hf : ContDiffOn ℝ 2 f O := by
+    intro y hy
+    have hcoord : ContDiffAt ℝ 2 (F ∘ (e.symm : E n → M)) (c + (s : ℝ) • y) :=
+      (((hF _).comp _ (contMDiffAt_symm_of_mem_maximalAtlas he (hchart hy))).contDiffAt).of_le
+        (by norm_num)
+    have haff : ContDiffAt ℝ 2 (fun z : E n => c + (s : ℝ) • z) y :=
+      contDiffAt_const.add (contDiffAt_id.const_smul (s : ℝ))
+    change ContDiffWithinAt ℝ 2 (fun z : E n => (s : ℝ)⁻¹ •
+      ((F ∘ (e.symm : E n → M)) (c + (s : ℝ) • z) - (F ∘ (e.symm : E n → M)) c)) O y
+    exact (((hcoord.comp y haff).sub contDiffAt_const).const_smul _).contDiffWithinAt
+  apply inImage_normal_strain_eqOn μ f U W hO hf hU hn hrow hW hinj
+  intro y hy
+  let x := e.symm (c + (s : ℝ) • y)
+  have hx : x ∈ e.source := e.map_target (hchart hy)
+  have hxy : c + (s : ℝ) • y = e x := (e.right_inv (hchart hy)).symm
+  exact (native_row_image_iff_physical_stress_annihilation F hF e he x hx c s y hxy
+    μ hμ U (W y) (hsym y hy)).2 (hstress y hy)
+
 end CriticalEmbedding.ThirdBatch09

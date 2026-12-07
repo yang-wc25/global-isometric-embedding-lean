@@ -1386,3 +1386,13 @@ theorem true_second_form_surjective_and_critical_kernel_finrank_of_full_native_r
       (p = criticalDim n → Module.finrank ℝ (trueSecondForm F hF x).ker = n)
 
 ```
+
+
+## Phase 2: names for original PI1.C and PI2.C
+
+The original consumer heads and bodies are preserved, replacing only the anonymous declaration keyword by these public names in the existing producer files:
+
+- `CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_physical_stress_annihilation` in `PhysicalStressImage.lean`.
+- `CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation` in `FullNormalStressKernel.lean`.
+
+The same `f = nativePosition (F ∘ e.symm) c s`, `U`, `W` and `inImageNormalCoefficient` occur in the hypotheses and full `EqOn` conclusion. PI1.C accepts annihilation on the actual selected-column joint kernel. PI2.C retains the actual differential injection, complete normal count and entry injection to use annihilation on the actual `trueSecondForm` kernel. Neither consumer produces the genuine forcing or a support/gluing estimate. Both retain the exact `μ⁻¹` normalization and `-W` conclusion. The original producer declarations are unchanged. Native build and actual public axiom queries are pending.
