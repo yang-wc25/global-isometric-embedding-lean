@@ -58,8 +58,8 @@ theorem StandardPhysicalClass.sourceTables {g : MetricData} {Fstar W : M → V} 
     TransferSourceTables A b g Fstar W μ h u := by
   refine ⟨fun a z hz ↦ standard.tensor a z hz b.grade le_rfl, ?_⟩
   intro a z hz
-  simpa only [Nat.add_comm 3 b.grade] using
-    standard.position a z hz b.grade b.grade_pos le_rfl
+  rw [Nat.add_comm b.grade 3]
+  exact standard.position a z hz b.grade b.grade_pos le_rfl
 
 /-- All outer sampling windows lie in the genuine target of their chart. -/
 theorem TransferAtlas.outer_window_subset_target (a : ι) :
@@ -67,6 +67,11 @@ theorem TransferAtlas.outer_window_subset_target (a : ι) :
   obtain ⟨_, _, _, inside, _, _, _, _⟩ := atlasTaylorWindow_spec A.part A.chart A.cutoff
     A.radius_pos (fun i ↦ (A.regular i).2.2) A.plateau
   exact fun _ hz ↦ inside a (subset_closure hz)
+
+private theorem class_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
+    (c : ℝ) (L : U [×k]→L[ℝ] Z) : ‖c • L‖ = |c| * ‖L‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
 
 /-- Normalization of the original tensor commutes with all spatial jets.
 The same actual map occurs on both sides. -/
@@ -82,7 +87,8 @@ theorem normalizedTransferDemand_jet_eq (g : MetricData) (F : M → V) (μ : ℝ
       h⁻¹ • chartHistoryTensor g μ F e := by
     change chartTensorField e (h⁻¹ • ((μ ^ 2)⁻¹ • originalResidual g F)) = _
     simp only [chartTensorField_smul, chartHistoryTensor]
-  rw [eq, iteratedFDeriv_const_smul_apply reg, norm_smul, Real.norm_eq_abs,
+  rw [eq, iteratedFDeriv_const_smul_apply reg,
+    class_jet_norm_smul h⁻¹ (iteratedFDeriv ℝ k (chartHistoryTensor g μ F e) z),
     abs_of_pos (inv_pos.mpr hh)]
   ring
 
@@ -228,6 +234,8 @@ theorem standardPhysicalClass_initial
     simp only [one_pow, one_mul]
     exact (div_le_iff₀ hh).2 (by simpa only [one_mul] using initialError a z hz k hk)
   · intro a z hz i hi him
+    change (1:ℝ)^i * ‖iteratedFDeriv ℝ (3+i) (fun _ : X ↦ (0:V)) z‖ ≤ 1
+    rw [iteratedFDeriv_const_of_ne (by omega : 3+i ≠ 0) (0:V)]
     simp
 
 end CriticalEmbedding.Convergence

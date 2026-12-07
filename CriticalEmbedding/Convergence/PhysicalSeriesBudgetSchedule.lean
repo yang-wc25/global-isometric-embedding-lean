@@ -249,7 +249,9 @@ theorem original_basis_bounds_of_fixed_chart
   calc
     _ = (μ ^ 2 * h j) * ‖physicalDividedResidual g F μ h j x (b i) (b k)‖ := by
       conv_lhs => rw [Endpoint.originalResidual_eq_smul_normalized g (F j) μ (h j) hμ (hp j) x]
-      simpa only [LinearMap.smul_apply, smul_eq_mul, norm_mul, Real.norm_of_nonneg hw]
+      rw [show Endpoint.normalizedPhysicalResidual g (F j) μ (h j) x =
+        physicalDividedResidual g F μ h j x from rfl]
+      simp only [LinearMap.smul_apply, smul_eq_mul, norm_mul, Real.norm_of_nonneg hw]
     _ ≤ _ := mul_le_mul_of_nonneg_left hj hw
 
 /-- From the finite velocity estimates of the corrections actually installed,
@@ -511,7 +513,11 @@ theorem exists_scheduled_embedding_of_local_operations [CompactSpace M] [T2Space
     (fun r ↦ (hentry r).trans (paid r).1) s μ hμ F U fstep hF₀ tables residual project
     (by simpa only [fzero] using hb) hchord hvalue
   refine ⟨entry, state, hz, he, hs, legal, hlow, ?_⟩
-  simpa only [fzero] using result
+  let endpoint (P : M → V) : Prop := ContMDiff IM IV ∞ P ∧ IsEmbedding P ∧
+    (∀ x : M, Function.Injective (mfderiv IM IV P x)) ∧
+    GlobalEmbedding.Paper.inducedMetric (I := IM) P = (fun x ↦ (g.inner x).toLinearMap₁₂)
+  have same := congrArg (fun base : M → V ↦ fun x ↦ base x + ∑' j, U j x) fzero
+  exact Eq.mp (congrArg endpoint same) result
 
 #print axioms MaterialOperationWindows.onHistory
 #print axioms exists_scheduled_embedding_of_local_operations
