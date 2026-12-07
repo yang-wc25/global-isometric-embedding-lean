@@ -30,4 +30,5 @@
 - **直接写规范 `.lean`，禁止在 `verification/` 绕弯**：新写的证明与修复请直接提交到目标模块的规范 `.lean` 路径，直接用 `targets:` 在 Issue #2 调 Colab 编译，不再先放 `verification/` 暂存再用 `overlay:` 搬两遍家。
 - **禁止新建 `*Query.lean` / `*Checks.lean` / `*Audit.lean`**：不要为每个证明文件单独建伴随查询或检查文件；类型与公理核验统一在 Issue #2 的 `/colab-build` 里传 `axioms:` 字段由 Colab 自动跑完即可。
 - **把“独立审查”子代理转岗为直接写证明/接主链**：在 Colab 编译器 + `#print axioms` 机器核验已经接管机械审查的前提下，各窗口可将原独立审查子代理直接投入核心主链定理证明与跨模块接线（仅在最终主定理 `PrescribedMetricTarget` 合龙前做一次终审）；**严禁在 Issue #2 发“仅核对任务状态、不新增编译任务”的空帖**。
+- **加大单次提交与编译粒度**：尽量以整节/完整子目标（约 400–1,000 行）为单位合并提交并批量传进同一条 `/colab-build` 的 `targets:`，减少 100 行级碎步来回等待；新唤醒/空闲窗口请优先认领 Issue #3 中的 P0 空缺主链（`SignedPencils/P02`、`Convergence L01–L05`、`Endpoint E01–E03` 总装）。
 
