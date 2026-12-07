@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:01:20Z",
+  "commit_sha": "c490fa22ec4fbde87411b4b783e2c2004f02a4d3",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 18
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NormalDiskLinearization",
+    "CriticalEmbedding.Coefficients.SingularSubdivisionRealization",
+    "CriticalEmbedding.Coefficients.LocalRelativeHomology",
+    "CriticalEmbedding.Coefficients.FundedMaterialSites",
+    "CriticalEmbedding.Coefficients.CommonMaterialProjection",
+    "CriticalEmbedding.Incidence.ActualProtectedCopies",
+    "CriticalEmbedding.Incidence.FundedSupportGraph"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NormalDisk.transverse_chart_disk",
+    "CriticalEmbedding.Coefficients.SingularSubdivision.small_finite_singular_family",
+    "CriticalEmbedding.Coefficients.intrinsic_funded_short_witness",
+    "CriticalEmbedding.Coefficients.threeRegisters_projectedJointSubmersion",
+    "CriticalEmbedding.Incidence.ActualCopies.actual_donor_payment",
+    "CriticalEmbedding.Incidence.FundedGraph.retained_gram_graph"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NormalDiskLinearization.lean": {
+      "bytes": 18619,
+      "git_blob_sha": "6bb8efa36015101d426276d566bb1154c0071f72"
+    },
+    "CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean": {
+      "bytes": 15904,
+      "git_blob_sha": "fa8c9ddafc7caa6670361e7c0a6802de7231e645"
+    },
+    "CriticalEmbedding/Coefficients/LocalRelativeHomology.lean": {
+      "bytes": 13292,
+      "git_blob_sha": "f8e875953b9ce25dc9734211fd9a96930ccd7aac"
+    },
+    "CriticalEmbedding/Coefficients/FundedMaterialSites.lean": {
+      "bytes": 9215,
+      "git_blob_sha": "a029451d893fbce0b98d7f8625120aa3b7a3807b"
+    },
+    "CriticalEmbedding/Coefficients/CommonMaterialProjection.lean": {
+      "bytes": 25829,
+      "git_blob_sha": "a1149280b350c3a171170076c20584c47140cdb6"
+    },
+    "CriticalEmbedding/Incidence/ActualProtectedCopies.lean": {
+      "bytes": 23937,
+      "git_blob_sha": "c8e527acbdc3e25c29080edbb6c9bf2ac3b92622"
+    },
+    "CriticalEmbedding/Incidence/FundedSupportGraph.lean": {
+      "bytes": 24143,
+      "git_blob_sha": "8ad9aaabc593472ad78d6b87cc11512294c041e0"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NormalDiskLinearization CriticalEmbedding.Coefficients.SingularSubdivisionRealization CriticalEmbedding.Coefficients.LocalRelativeHomology CriticalEmbedding.Coefficients.FundedMaterialSites CriticalEmbedding.Coefficients.CommonMaterialProjection CriticalEmbedding.Incidence.ActualProtectedCopies CriticalEmbedding.Incidence.FundedSupportGraph",
+      "exit_code": 1,
+      "duration_sec": 32.67,
+      "output_bytes": 310031
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.99
+}
