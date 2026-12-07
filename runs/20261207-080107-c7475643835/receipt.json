@@ -1,0 +1,82 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:01:48Z",
+  "commit_sha": "3fe60ff48d99ee95dadc922c4f7a0d6340424bf1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck"
+  ],
+  "files": [
+    "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/CarrierSegmentNativeVerification.lean.txt"
+  ],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/IntegerCarrierSegmentCheck.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/IntegerCarrierSegmentCheck.lean.txt -> CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean": {
+      "bytes": 3179,
+      "sha256": "be2c2eebb3384799541071efc5f9a896001aab687f2e7e94dc23f36046a4ce5f",
+      "git_blob_sha": "488b6003b4e3cbf5557e2d09ba7306b17422ad5b"
+    },
+    "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean": {
+      "bytes": 3179,
+      "sha256": "be2c2eebb3384799541071efc5f9a896001aab687f2e7e94dc23f36046a4ce5f",
+      "git_blob_sha": "488b6003b4e3cbf5557e2d09ba7306b17422ad5b"
+    },
+    "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/CarrierSegmentNativeVerification.lean.txt": {
+      "bytes": 4326,
+      "sha256": "a38f20e5f75ac470c8b8759874bb8ccb7f3c3d1b276e6d0085afc18c8bddfeac",
+      "git_blob_sha": "2206c5acf13be92a6793d7842082dcebe1d9a9d3"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+      "exit_code": 0,
+      "duration_sec": 6.84,
+      "output_bytes": 129
+    },
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierJets",
+      "exit_code": 0,
+      "duration_sec": 2.84,
+      "output_bytes": 42
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_CarrierSegmentNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/CarrierSegmentNativeVerification.lean.txt",
+      "exit_code": 0,
+      "duration_sec": 5.78,
+      "output_bytes": 2205
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 40.76
+}

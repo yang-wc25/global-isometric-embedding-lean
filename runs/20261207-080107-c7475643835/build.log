@@ -1,0 +1,48 @@
+$ lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck
+[exit=0 duration=6.84s]
+✔ [2194/2194] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck (4.0s)
+Build completed successfully (2194 jobs).
+
+
+$ lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierJets
+[exit=0 duration=2.84s]
+Build completed successfully (2193 jobs).
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_CarrierSegmentNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/CarrierSegmentNativeVerification.lean.txt
+[exit=0 duration=5.78s]
+@normalizedCarrierSegmentReplay.{uLabel,
+    uModel} : ∀ {ι : Type uLabel} {E : Type uModel} [inst : NormedAddCommGroup.{uModel} E]
+  [inst_1 : NormedSpace.{0, uModel} ℝ E] (m : Finsupp.{uLabel, 0} ι ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ) {w H : ℝ},
+  LT.lt.{0} 0 w →
+    LE.le.{0} 0 H →
+      (∀ (l : ι), Membership.mem.{uLabel, uLabel} (Finsupp.support.{uLabel, 0} m) l → LE.le.{0} w (wavelength l)) →
+        LE.le.{0} (∑ l ∈ Finsupp.support.{uLabel, 0} m, abs.{0} ↑(m l)) 4 →
+          ∀ (x y : E),
+            (∀ (z : E),
+                Membership.mem.{uModel, uModel} (segment.{0, uModel} ℝ x y) z →
+                  ∀ (l : ι),
+                    Membership.mem.{uLabel, uLabel} (Finsupp.support.{uLabel, 0} m) l →
+                      ContDiffAt.{0, uModel, 0} ℝ 2 (φ l) z) →
+              (∀ (z : E),
+                  Membership.mem.{uModel, uModel} (segment.{0, uModel} ℝ x y) z →
+                    ∀ (l : ι),
+                      Membership.mem.{uLabel, uLabel} (Finsupp.support.{uLabel, 0} m) l →
+                        LE.le.{0} (norm.{uModel} (iteratedFDeriv.{0, uModel, 0} ℝ 2 (φ l) z)) H) →
+                have a := fun z =>
+                  Complex.exp
+                    (HMul.hMul.{0, 0, 0} Complex.I
+                      ↑(∑ l ∈ Finsupp.support.{uLabel, 0} m,
+                          HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(m l)) (φ l z)) (wavelength l)));
+                have κ := fun z =>
+                  HSMul.hSMul.{0, uModel, uModel}
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} Complex.I) ↑w) (Inv.inv.{0} (a z)))
+                    (fderiv.{0, uModel, 0} ℝ a z);
+                LE.le.{0} (norm.{uModel} (HSub.hSub.{uModel, uModel, uModel} (κ y) (κ x)))
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 H) (dist.{uModel} y x))
+'_private._stdin.0.CriticalEmbedding.ThirdBatch10.normalizedCarrierSegmentReplay' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
