@@ -83,7 +83,7 @@ private theorem operation_power_tail (h : ℕ → ℝ) (h0 : 0 < h 0) (h1 : h 0 
   have form (j : ℕ) : h (j+N)^p = h N^(p*(65/32 : ℝ)^j) := by
     change shifted j^p = _
     rw [amplitude_closed_form shifted positive step j,zero,← Real.rpow_mul hN.le,mul_comm ((65/32 : ℝ)^j) p]
-  have prefix (K : ℕ) : (∑ j ∈ Finset.range K, h (j+N)^p) ≤ h N^p/(1-h N^(p*((65/32 : ℝ)-1))) := by
+  have partialBound (K : ℕ) : (∑ j ∈ Finset.range K, h (j+N)^p) ≤ h N^p/(1-h N^(p*((65/32 : ℝ)-1))) := by
     simp_rw [form]
     simpa only [one_mul] using
       Checks.finite_prefix_quota (h N) p (65/32) 1 hN hN1
@@ -91,7 +91,8 @@ private theorem operation_power_tail (h : ℕ → ℝ) (h0 : 0 < h 0) (h1 : h 0 
   have nonnegative (j : ℕ) : 0 ≤ h (j+N)^p := by
     rw [form]
     exact Real.rpow_nonneg hN.le _
-  exact ⟨summable_of_sum_range_le nonnegative prefix,Real.tsum_le_of_sum_range_le nonnegative prefix⟩
+  exact ⟨summable_of_sum_range_le nonnegative partialBound,
+    Real.tsum_le_of_sum_range_le nonnegative partialBound⟩
 
 /-- Every positive power of the amplitude of the same operation sequence is
 summable, with only the initial strict unit bound. -/

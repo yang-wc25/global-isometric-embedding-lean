@@ -9,13 +9,15 @@ sequence. A single absolutely summable budget for the actual displacement
 differentials pays for both terms in the operator norm of the tangent fiber. -/
 
 noncomputable section
-open Manifold Bundle Set Filter GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Manifold IsManifold Bundle Set Filter GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped ContDiff BigOperators Topology NNReal ENNReal Manifold
 
 namespace CriticalEmbedding.Convergence
 open Installation Correction.Phase1 Smoothing
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
 
 /-- An absolutely summable nonnegative charge controls its squares, with
 the total squared as an explicit upper bound. -/
@@ -27,8 +29,9 @@ theorem physicalQuadraticBudget (a : ℕ → ℝ≥0) (ha : Summable fun j ↦ (
   intro S fee
   have term (j : ℕ) : (a j : ℝ) ≤ S := by
     change (a j : ℝ) ≤ ∑' i : ℕ, (a i : ℝ)
-    simpa only [Finset.sum_singleton] using
-      ha.sum_le_tsum ({j} : Finset ℕ) (fun k _ ↦ (a k).property)
+    have oneTerm := ha.sum_le_tsum ({j} : Finset ℕ) (fun k _ ↦ (a k).property)
+    rw [Finset.sum_singleton] at oneTerm
+    exact Eq.mp (by rfl) oneTerm
   have bound (j : ℕ) : (a j : ℝ)^2 ≤ S * (a j : ℝ) := by
     rw [pow_two]
     exact mul_le_mul_of_nonneg_right (term j) (a j).property
@@ -42,7 +45,8 @@ theorem physicalQuadraticBudget (a : ℕ → ℝ≥0) (ha : Summable fun j ↦ (
   refine ⟨square, (ha.mul_left (2*B)).add square, ?_⟩
   change (∑' j : ℕ, (2*B*(a j : ℝ) + (a j : ℝ)^2)) ≤ 2*B*S + S^2
   rw [(ha.mul_left (2*B)).tsum_add square, ha.tsum_mul_left]
-  exact add_le_add_left total _
+  change 2*B*S + (∑' j, (a j : ℝ)^2) ≤ 2*B*S + S^2
+  exact add_le_add le_rfl total
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
@@ -119,6 +123,17 @@ local instance (priority := 2100) physicalMetricFiberSeminorm
   exact (show NormedAddCommGroup (T →L[ℝ] (T →L[ℝ] ℝ)) from
     ContinuousLinearMap.toNormedAddCommGroup).toSeminormedAddCommGroup
 
+local instance (priority := 2400) physicalMetricFiberNorm
+    [RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)] (x : M) :
+    Norm (TangentForm (E n) x) := (physicalMetricFiberSeminorm x).toSeminormedAddGroup.toNorm
+
+local instance (priority := 2400) physicalTangentDualContinuousAdd
+    [RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)] :
+    ∀ x : M, ContinuousAdd (TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ) := by
+  intro x
+  letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  infer_instance
+
 section Intrinsic
 variable [RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)]
 
@@ -130,7 +145,9 @@ theorem physicalVelocity_opNorm_of_budget {F : M → Y} (x : M) (a : ℝ≥0)
   apply ContinuousLinearMap.opNorm_le_bound _ a.property
   intro u
   have q := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top (by simp)) (h u)
-  simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal, toReal_enorm, norm_tangentSpace_vectorSpace] using q
+  change ‖(NormedSpace.fromTangentSpace (𝕜 := ℝ) (F x)) (mfderiv IM IY F x u)‖ ≤ (a : ℝ)*‖u‖
+  simp only [ENNReal.toReal_mul, ENNReal.coe_toReal, toReal_enorm, norm_tangentSpace_vectorSpace] at q
+  exact q
 
 /-- The linear strain, the Gram self-pairing, and their actual tensor
 increment have absolutely summable fiber operator norms. The same numeric
@@ -162,9 +179,10 @@ theorem physicalMetricSeriesAt_of_budget (F U : ℕ → M → Y)
     | succ N ih =>
       change ‖actualVelocity (I := IM) (F (N+1)) x‖ ≤ _
       rw [physicalVelocity_step F U step hF hU N x, Finset.sum_range_succ, ← add_assoc]
-      exact (norm_add_le _ _).trans (add_le_add ih (paid N))
+      change ‖D N+V N‖ ≤ (C₀+∑ j ∈ Finset.range N, (a j : ℝ))+(a N : ℝ)
+      exact (ContinuousLinearMap.opNorm_add_le (D N) (V N)).trans (add_le_add ih (paid N))
   have uniform (j : ℕ) : ‖D j‖ ≤ B := (finiteBound j).trans
-    (add_le_add_left (ha.sum_le_tsum (Finset.range j) (fun k _ ↦ (a k).property)) _)
+    (add_le_add (le_refl C₀) (ha.sum_le_tsum (Finset.range j) (fun k _ ↦ (a k).property)))
   have hB : 0 ≤ B := (norm_nonneg _).trans (uniform 0)
   have cross (j : ℕ) : ‖physicalCrossAt (F j) (U j) x‖ ≤ 2*B*a j := by
     have split : physicalCrossAt (F j) (U j) x =
@@ -249,8 +267,12 @@ theorem exists_initial_physicalVelocity_bound [CompactSpace M] (auxiliary : Metr
       intro _ z hm
       have hm' := interior_subset hm
       refine ⟨(hreg.contDiffAt (e.open_target.mem_nhds (hsub hm'))).differentiableAt (by simp), ?_, ?_⟩
-      · simpa only [mul_one] using hA z hm'
-      · simpa only [norm_iteratedFDeriv_one, mul_one] using hL z hm')
+      · change ‖f z‖ ≤ A*1
+        rw [mul_one]
+        exact hA z hm'
+      · change ‖fderiv ℝ f z‖ ≤ L*1
+        rw [mul_one, ← norm_iteratedFDeriv_one]
+        exact hL z hm')
   refine ⟨C, hC, ?_⟩
   intro x
   apply ContinuousLinearMap.opNorm_le_bound _ hC
@@ -335,7 +357,7 @@ theorem physicalMetricSeries_of_paid_budgets [CompactSpace M] (g auxiliary : Met
   have hSρ : S ≤ ρ := paid.derivativeBudget
   have hρ := hS.trans hSρ
   have lt : 2*(C₀+S)*S ≤ 2*(C₀+ρ)*ρ := mul_le_mul
-    (mul_le_mul_of_nonneg_left (add_le_add_left hSρ C₀) (by norm_num)) hSρ hS (by positivity)
+    (mul_le_mul_of_nonneg_left (add_le_add (le_refl C₀) hSρ) (by norm_num)) hSρ hS (by positivity)
   exact ⟨table, table.variation.trans (add_le_add lt (pow_le_pow_left₀ hS hSρ 2)), sum, components⟩
 
 #print axioms physicalMetricSeries_of_paid_budgets
