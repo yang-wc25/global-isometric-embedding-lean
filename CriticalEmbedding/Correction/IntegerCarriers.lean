@@ -421,4 +421,149 @@ theorem mixed_integer_carrier_physical_metric_identity
           Complex.mul_re, Complex.mul_im]
         ring
 
+open Filter
+open scoped Topology
+
+/-- Regularity of the actual frozen coefficients and reconstructed normal fields follows
+from inversion on the fixed product of covector spaces over the good neighborhood. -/
+theorem mixed_integer_carrier_coefficients_contDiffAt
+    {ι : Type*} {S : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (g : ℕ) (x : Eu n) (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ)
+    (wavelength : ι → ℝ) (w : ℝ)
+    (hφ : ∀ l ∈ m.support, ContDiffAt ℝ (g + 1 : ℕ) (φ l) x)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ᶠ y in 𝓝 x, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffAt ℝ g B x)
+    (hs : ∀ᶠ y in 𝓝 x, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffAt ℝ g TR x) (hTI : ContDiffAt ℝ g TI x)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffAt ℝ g frame x) (hstrength : ContDiffAt ℝ g strength x) :
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ᶠ y in 𝓝 x, Function.Bijective (M y)) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    ContDiffAt ℝ g CR x ∧ ContDiffAt ℝ g CI x ∧
+      ContDiffAt ℝ g νR x ∧ ContDiffAt ℝ g νI x := by
+  classical
+  intro ξ M hM solve cR cI eR eI CR CI νR νI
+  let K := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+  let A := fun y : Eu n =>
+    (K y).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+      (metricRowTranspose (B y)).comp
+        (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+  have hξ : ContDiffAt ℝ g ξ x := by
+    apply ContDiffAt.sum
+    intro l hl
+    exact ContDiffAt.const_smul _ ((hφ l hl).fderiv_right (by simp))
+  have hKop : ContDiff ℝ g (fun t : StrongDual ℝ (Eu n) =>
+      coordinatePencilOperator j t (ContinuousLinearMap.id ℝ S)) := by
+    apply contDiff_clm_apply_iff.mpr
+    intro b
+    apply contDiff_clm_apply_iff.mpr
+    intro q
+    change ContDiff ℝ g (fun t : StrongDual ℝ (Eu n) =>
+      t (contractionKernelCovectorEval (j q) b))
+    exact (ContinuousLinearMap.apply ℝ ℝ (contractionKernelCovectorEval (j q) b)).contDiff
+  have hK : ContDiffAt ℝ g K x := hKop.contDiffAt.comp x hξ
+  have htranspose : ContDiff ℝ g (fun b : S →L[ℝ] Eu k => metricRowTranspose b) := by
+    apply contDiff_clm_apply_iff.mpr
+    intro e
+    exact (contDiff_const (c := e)).clm_comp contDiff_id
+  have hBt : ContDiffAt ℝ g (fun y => metricRowTranspose (B y)) x :=
+    htranspose.contDiffAt.comp x hB
+  have hA : ContDiffAt ℝ g A x :=
+    (hK.clm_comp contDiffAt_const).sub (hBt.clm_comp contDiffAt_const)
+
+  have pointSolve (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
+      (hsy : Function.Surjective (B y)) (b : StrongDual ℝ (Eu n)) (t : StrongDual ℝ S)
+      (hb : M y b = t.comp (B y).ker.subtypeL) :
+      A y (b, metricRowCoefficient (H y) (B y) (K y b - t)) = t := by
+    have hzero : ∀ q ∈ (B y).ker, (K y b - t) q = 0 := by
+      intro q hq
+      exact sub_eq_zero.mpr (congrArg (fun l : StrongDual ℝ (B y).ker => l ⟨q, hq⟩) hb)
+    have he := metricRowCoefficient_comp (H y) hHy (B y) hsy (K y b - t) hzero
+    change K y b - (metricRowCoefficient (H y) (B y) (K y b - t)).comp (B y) = t
+    rw [he]
+    abel
+  have invertible (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
+      (hsy : Function.Surjective (B y)) (hMy : Function.Bijective (M y)) :
+      (A y).IsInvertible := by
+    have hbij : Function.Bijective (A y) := by
+      constructor
+      · intro p q he
+        have heval (s : S) : K y p.1 s - p.2 (B y s) = K y q.1 s - q.2 (B y s) :=
+          congrArg (fun l : StrongDual ℝ S => l s) he
+        have hb : p.1 = q.1 := by
+          apply hMy.injective
+          ext s
+          change K y p.1 (s : S) = K y q.1 (s : S)
+          have hz : B y (s : S) = 0 := s.property
+          simpa only [hz, map_zero, sub_zero] using heval (s : S)
+        apply Prod.ext hb
+        ext z
+        obtain ⟨s, rfl⟩ := hsy z
+        have h := heval s
+        rw [hb] at h
+        linarith only [h]
+      · intro t
+        obtain ⟨b, hb⟩ := hMy.surjective (t.comp (B y).ker.subtypeL)
+        exact ⟨(b, metricRowCoefficient (H y) (B y) (K y b - t)), pointSolve y hHy hsy b t hb⟩
+    exact ⟨(LinearEquiv.ofBijective (A y).toLinearMap hbij).toContinuousLinearEquiv, rfl⟩
+
+  have hInv : ContDiffAt ℝ g (fun y => (A y).inverse) x :=
+    (invertible x hH.self_of_nhds hs.self_of_nhds hM.self_of_nhds).contDiffAt_map_inverse.comp x hA
+  have hactual : ∀ᶠ y in 𝓝 x,
+      (-(cI y), eR y) = (A y).inverse ((1 / 2 : ℝ) • TR y) ∧
+      (cR y, eI y) = (A y).inverse ((1 / 2 : ℝ) • TI y) := by
+    filter_upwards [hH, hs, hM] with y hHy hsy hMy
+    have hAy := invertible y hHy hsy hMy
+    have hcR : M y (cR y) = (1 / 2 : ℝ) • (TI y).comp (B y).ker.subtypeL := by
+      change M y ((1 / 2 : ℝ) • Function.invFun (M y) _) = _
+      rw [map_smul, Function.rightInverse_invFun hMy.surjective]
+    have hcI : M y (cI y) = (-1 / 2 : ℝ) • (TR y).comp (B y).ker.subtypeL := by
+      change M y ((-1 / 2 : ℝ) • Function.invFun (M y) _) = _
+      rw [map_smul, Function.rightInverse_invFun hMy.surjective]
+    have hrker : M y (-(cI y)) = ((1 / 2 : ℝ) • TR y).comp (B y).ker.subtypeL := by
+      rw [map_neg, hcI]
+      ext q
+      change -((-1 / 2 : ℝ) * TR y (q : S)) = (1 / 2 : ℝ) * TR y (q : S)
+      ring
+    have hr : A y (-(cI y), eR y) = (1 / 2 : ℝ) • TR y := by
+      simpa only [map_neg] using pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
+    have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y :=
+      pointSolve y hHy hsy (cR y) ((1 / 2 : ℝ) • TI y) hcR
+    exact ⟨(hAy.inverse_apply_eq.mpr hr.symm).symm, (hAy.inverse_apply_eq.mpr hi.symm).symm⟩
+
+  have hpairR : ContDiffAt ℝ g (fun y => (-(cI y), eR y)) x :=
+    (hInv.clm_apply (hTR.const_smul (1 / 2 : ℝ))).congr_of_eventuallyEq
+      (hactual.mono fun _ hy => hy.1)
+  have hpairI : ContDiffAt ℝ g (fun y => (cR y, eI y)) x :=
+    (hInv.clm_apply (hTI.const_smul (1 / 2 : ℝ))).congr_of_eventuallyEq
+      (hactual.mono fun _ hy => hy.2)
+  have hcIreg : ContDiffAt ℝ g cI x := by
+    simpa only [neg_neg] using hpairR.fst.neg
+  let tangent := (InnerProductSpace.toDual ℝ (Eu n)).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  let normal := (InnerProductSpace.toDual ℝ (Eu k)).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  refine ⟨tangent.contDiff.contDiffAt.comp x hpairI.fst,
+    tangent.contDiff.contDiffAt.comp x hcIreg, ?_, ?_⟩
+  · exact hframe.clm_apply (hstrength.clm_apply (normal.contDiff.contDiffAt.comp x hpairR.snd))
+  · exact hframe.clm_apply (hstrength.clm_apply (normal.contDiff.contDiffAt.comp x hpairI.snd))
+
 end CriticalEmbedding.Correction.IntegerCarriers
