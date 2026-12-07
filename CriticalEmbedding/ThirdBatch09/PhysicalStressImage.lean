@@ -246,9 +246,8 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
         (if p then (1 : ℝ) else 0) * (if q then (1 : ℝ) else 0) =
           (if p ∧ q then (1 : ℝ) else 0) := by
       by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq]
-    rw [mulIndicator (d = a) (c = b), mulIndicator (d = b) (c = a),
-      and_comm (d = a) (c = b), and_comm (d = b) (c = a)]
-    ring
+    rw [mulIndicator (d = a) (c = b), mulIndicator (d = b) (c = a)]
+    simp only [and_comm] <;> ring
   have hA (i : Fin q) :
       A (EuclideanSpace.single i (1 : ℝ)) = bilinearEntries n (row i) := by
     change normalRowEntryMap μ F U y _ = _
@@ -259,7 +258,7 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
       _ = (EuclideanSpace.single i (1 : ℝ) : E q) i • row i := by
         apply Finset.sum_eq_single i
         · intro k _ hki
-          simp only [EuclideanSpace.single, PiLp.single_eq_of_ne hki, zero_smul]
+          simp only [EuclideanSpace.single, PiLp.single_eq_of_ne 2 hki, zero_smul]
         · simp
       _ = _ := by simp only [EuclideanSpace.single, PiLp.single_eq_same, one_smul]
   have hpair (a b : Fin n) :
@@ -298,7 +297,7 @@ private theorem actualShapeMap_eq_adjoint_entry_map {n q N : ℕ} {S : Type*}
   intro v
   have h := DFunLike.congr_fun hall (j v)
   change B y (j.symm (j v)) = A.adjoint (actualStressMatrixReading j (j.symm (j v))) at h
-  simpa only [j.symm_apply_apply] using h
+  simpa only [j.symm_apply_apply, ContinuousLinearMap.comp_apply, A, U] using h
 
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -321,15 +320,43 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
         ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω,
           b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
   classical
-  let Jj := actualStressMatrixReading j
-  let K := 1 + ‖Jj‖ * ‖bilinearEntries n‖
-  have hK : 0 < K := by
-    dsimp only [K]
-    positivity
-  refine ⟨K, hK, ?_⟩
-  intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
   let Entries := EuclideanSpace ℝ (Fin n × Fin n)
   let Form := E n →L[ℝ] E n →L[ℝ] ℝ
+  letI : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+  letI : SeminormedAddCommGroup Form :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+  letI : SeminormedAddCommGroup (Form →L[ℝ] Entries) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := Entries)
+  let Jj := actualStressMatrixReading j
+  let K := 1 + ‖Jj‖ * ‖bilinearEntries n‖
+  have hK : 0 < K := add_pos_of_pos_of_nonneg zero_lt_one
+    (mul_nonneg Jj.opNorm_nonneg (bilinearEntries n).opNorm_nonneg)
+  refine ⟨K, hK, ?_⟩
+  intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
+  letI : SeminormedAddCommGroup (E q →L[ℝ] Entries) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := E q) (F := Entries)
+  letI : SeminormedAddCommGroup (StrongDual ℝ (E q)) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := E q) (F := ℝ)
+  letI : SeminormedAddCommGroup (Entries →L[ℝ] E q →L[ℝ] Entries) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := Entries) (F := E q →L[ℝ] Entries)
+  letI : SeminormedAddCommGroup
+      (StrongDual ℝ (E q) →L[ℝ] Entries →L[ℝ] E q →L[ℝ] Entries) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ (E q))
+      (F := Entries →L[ℝ] E q →L[ℝ] Entries)
+  letI : SeminormedAddCommGroup (Form →L[ℝ] E q →L[ℝ] Entries) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := E q →L[ℝ] Entries)
+  letI : SeminormedAddCommGroup (Form →L[ℝ] S →L[ℝ] E q) :=
+    ContinuousLinearMap.toSeminormedAddCommGroup
+      (σ₁₂ := RingHom.id ℝ) (E := Form) (F := S →L[ℝ] E q)
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
   let adjLin : (E q →L[ℝ] Entries) →ₗ[ℝ] (Entries →L[ℝ] E q) :=
     { toFun := fun A => A.adjoint

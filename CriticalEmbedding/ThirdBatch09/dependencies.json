@@ -842,7 +842,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical actual row proof and minimally repaired producer/consumer; revised native gate pending",
+      "status": "canonical actual-row proof repaired after its first real transitive native diagnostics; public statements unchanged; revised native gate pending",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -918,7 +918,8 @@
         ],
         "node_count_change": 0,
         "proof": "Construct fixed stress reading, derive B=entryMap.adjoint.comp reading on the same open domain from hshape, then transport only the supplied same-order row budgets through fixed linear maps.",
-        "constant": "1 + norm(fixed stress reading) * norm(bilinearEntries n), chosen before q,N,r,b,mu and all actual fields"
+        "constant": "1 + norm(fixed stress reading) * norm(bilinearEntries n), chosen before q,N,r,b,mu and all actual fields",
+        "native_status": "Actual transitive build failed; minimal body repairs published for fresh verification, not accepted."
       },
       "latest_native_execution": {
         "request": 7477074260,
@@ -939,6 +940,28 @@
         "axioms_ran": false,
         "errors": "The old PI1 producer errors recur at that fixed revision; its consumer also fails at the implicit scalar in const_smul.",
         "repair": "The producer fixes are already canonical. Replace the consumer's scalar placeholder by the actual real inverse spatial scale, with the public statement unchanged."
+      },
+      "latest_actual_row_native_execution": {
+        "request": 7480528422,
+        "reply": 7480935605,
+        "source_commit": "a1a21a2fcbc85555f0108673ff174b3a8fe9f3bf",
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/48547d7d4ea162222d2a48e684341999e099a01e/runs/20261207-112910-c7480528422",
+        "source_matches_current_before_repair": true,
+        "build_command": "lake build CriticalEmbedding.Convergence.PhysicalComparisonLowJets CriticalEmbedding.Convergence.PhysicalStandardEllipticity CriticalEmbedding.Convergence.PhysicalRunMetricSeries CriticalEmbedding.Convergence.PhysicalSprayWitness",
+        "build_exit": 1,
+        "build_seconds": 129.74,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "actual_own_diagnostics": [
+          "250: and_comm propositions are implicit, not positional arguments.",
+          "262: PiLp.single_eq_of_ne requires explicit exponent 2 before the inequality.",
+          "301: the composed-map conclusion needs explicit comp_apply and local A/U unfolding.",
+          "325,358,363: norm instances for concrete nested continuous linear maps are not inferred.",
+          "328: automatic positivity did not close K > 0."
+        ],
+        "repair": "Three local formula elaboration fixes; concrete Mathlib operator-seminorm instances only inside the existing proof body; positivity from the two actual opNorm_nonneg facts. Constant K, all public heads and the original S assumptions are unchanged.",
+        "forward_instance_note": "The same canonical instance is also explicit for the later Form -> S -> E q operator norm; that later site was not separately reported as an error.",
+        "status": "Repaired canonical module; native build and the five original public axiom queries pending."
       }
     },
     {
