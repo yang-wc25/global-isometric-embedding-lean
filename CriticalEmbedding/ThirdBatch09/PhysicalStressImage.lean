@@ -1,5 +1,6 @@
 import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
 import CriticalEmbedding.NewBatch09.Normal.StrengthenedFrameShape
+import CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms
 import CriticalEmbedding.Installation.NativeShapeTransform
 import CriticalEmbedding.Foundations.Phase1.TensorInterfaces
 import CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain
@@ -376,10 +377,10 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   classical
   let Entries := EuclideanSpace ℝ (Fin n × Fin n)
   let Form := E n →L[ℝ] E n →L[ℝ] ℝ
-  letI : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  let : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
-  letI : SeminormedAddCommGroup Form :=
+  let : SeminormedAddCommGroup Form :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
   let Jj := actualStressMatrixReading j
@@ -388,13 +389,13 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     (mul_nonneg (norm_nonneg Jj) (Real.sqrt_nonneg _))
   refine ⟨K, hK, ?_⟩
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
-  letI : SeminormedAddCommGroup (E q →L[ℝ] Entries) :=
+  let : SeminormedAddCommGroup (E q →L[ℝ] Entries) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := E q) (F := Entries)
-  letI : SeminormedAddCommGroup (Form →L[ℝ] E q →L[ℝ] Entries) :=
+  let : SeminormedAddCommGroup (Form →L[ℝ] E q →L[ℝ] Entries) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := Form) (F := E q →L[ℝ] Entries)
-  letI : SeminormedAddCommGroup (Form →L[ℝ] S →L[ℝ] E q) :=
+  let : SeminormedAddCommGroup (Form →L[ℝ] S →L[ℝ] E q) :=
     ContinuousLinearMap.toSeminormedAddCommGroup
       (σ₁₂ := RingHom.id ℝ) (E := Form) (F := S →L[ℝ] E q)
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
@@ -424,7 +425,7 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     intro v
     change ‖(v i) • (bilinearEntries n W)‖ ≤ (Real.sqrt (n : ℝ) * ‖W‖) * ‖v‖
     rw [norm_smul]
-    exact (mul_le_mul (PiLp.norm_apply_le v i) (norm_bilinearEntries_le n W)
+    exact (mul_le_mul (PiLp.norm_apply_le v i) (NewBatch09.norm_bilinearEntries_le n W)
       (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _)
   let T (i : Fin q) : Form →L[ℝ] (S →L[ℝ] E q) := P.comp (L i)
   let g (i : Fin q) (x : E n) := T i (row i x)

@@ -109,8 +109,8 @@ theorem normalizedNormalShapeRow_transport_jetBudget
       (NewBatch09.normalizedNormalShapeRow μ (f + μ • u) (ShapeResponse.transportedColumn f u μ ν))
       (Rold + 2 ^ J * Q * Hf + 2 ^ J * (V + Q) * Hu) := by
   exact transportedRow_budget_of_eqOn J σ O hO μ hμ hμ₁
-    (NewBatch09.normalHessianPair (X := X) (H := Y))
-    (NewBatch09.norm_normalHessianPair_le_one (X := X) (H := Y))
+    (NewBatch09.normalHessianPair («X» := X) (H := Y))
+    (NewBatch09.norm_normalHessianPair_le_one («X» := X) (H := Y))
     ν (NormalColumns.actualColumnResponse f u μ ν) (ShapeResponse.transportedColumn f u μ ν)
     (ShapeResponse.rawHessian f) (ShapeResponse.rawHessian u)
     (NewBatch09.normalizedNormalShapeRow μ f ν)

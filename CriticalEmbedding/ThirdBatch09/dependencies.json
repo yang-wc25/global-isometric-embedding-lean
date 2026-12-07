@@ -497,7 +497,7 @@
       "parent": "I04/L01 actual normalized row price",
       "file": "TransportedShapeRowJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
-      "status": "canonical structural proof repair after actual 1000000-heartbeat failure; revised native gate pending",
+      "status": "canonical structural proof plus named-parameter parser repair; revised native gate pending",
       "claim": 7462944129,
       "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
       "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
@@ -573,29 +573,17 @@
       "historical_status": "implementation-uncompiled",
       "phase2_mainline": "same transported-column full row budget -> existing shape-floor coefficient estimator",
       "latest_native_execution": {
-        "request": 7481736314,
-        "reply": 7481803716,
-        "source_commit": "c5726f69d7d946d88477fa244f61bdf57de3021b",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/324fe58b7542861914aab6baa76d5b45d97617e2/runs/20261207-121714-c7481736314",
+        "request": 7482057586,
+        "reply": 7482102186,
+        "source_commit": "a32307b8875958890fe111c158567c5fc2c65651",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c53d5e995237f950c57858f5c88b31804599cdbc/runs/20261207-123028-c7482057586",
         "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 95.4,
+        "combined_target_build_seconds": 24.95,
         "actual_axiom_steps": 0,
         "placeholder_scan": [],
-        "own_target_seconds": 88,
-        "earlier_same_source_run": {
-          "request": 7481021452,
-          "reply": 7481491659,
-          "source_commit": "1e2033750e425d7b86dcdc75164cda865f2451b9",
-          "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5e9eea3e8c7b718d4d19895ce288a567ab579e83/runs/20261207-114800-c7481021452",
-          "combined_build_exit": 1,
-          "combined_build_seconds": 268.3,
-          "own_target_seconds": 100,
-          "actual_axiom_steps": 0,
-          "placeholder_scan": []
-        },
-        "failure": "The producer reaches 1000000 heartbeats at whnf; the refined consumer then reports its missing producer constant. The prior addition-order error is absent. Both failed WSR sources equal the pre-repair canonical source.",
-        "repair": "Separate the same actual EqOn geometry and abstract normed-space JetBudget combination into two private theorems in the existing canonical file. The public producer applies the actual normalHessianPair with explicit type parameters once. Public statements, prices and the refined consumer body are unchanged; the existing local 1000000-heartbeat limit is retained.",
-        "revised_status": "Structural canonical repair prepared for a new native build and named axiom queries; no PASS asserted."
+        "failure": "At the public application, the local notation X is parsed as a term rather than the named parameter X, giving an unexpected := and a consequential NormedAddCommGroup Type error. The two private proofs produced no diagnostic; the complete module did not pass.",
+        "repair": "Escape the two parameter names as «X» while preserving their values, both private proofs, all public statements and the unchanged refined consumer.",
+        "revised_status": "Canonical parser repair; native build and named axiom queries pending."
       },
       "previous_native_execution": {
         "request": 7477261327,
@@ -850,7 +838,7 @@
       "file": "PhysicalStressImage.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.native_row_image_iff_physical_stress_annihilation",
       "claim": 7464743439,
-      "status": "canonical structural actual-row proof repair after current-source native diagnostics; all public statements unchanged; revised native gate pending",
+      "status": "canonical actual-row proof import and non-inlining repair after native diagnostics; revised native gate pending",
       "contract_sha256": "9d9c59029c12030a76c6c52eabd07e5c20e0611e9cdf65a67df66f4aecb58341",
       "contract_git_blob": "e2231fa9a88ef578988953ae95b89b69aa590424",
       "dependencies": [
@@ -950,18 +938,18 @@
         "repair": "The producer fixes are already canonical. Replace the consumer's scalar placeholder by the actual real inverse spatial scale, with the public statement unchanged."
       },
       "latest_actual_row_native_execution": {
-        "request": 7481736314,
-        "reply": 7481803716,
-        "source_commit": "c5726f69d7d946d88477fa244f61bdf57de3021b",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/324fe58b7542861914aab6baa76d5b45d97617e2/runs/20261207-121714-c7481736314",
+        "request": 7482057586,
+        "reply": 7482102186,
+        "source_commit": "a32307b8875958890fe111c158567c5fc2c65651",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c53d5e995237f950c57858f5c88b31804599cdbc/runs/20261207-123028-c7482057586",
         "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 95.4,
+        "combined_target_build_seconds": 24.95,
         "actual_axiom_steps": 0,
         "placeholder_scan": [],
-        "failure": "The single-coordinate finite sum leaves 0 • row k = 0. The public row-estimate proof reaches 200000 heartbeats at the deep bilinearEntries norm nonnegativity and reports a whole-declaration isDefEq timeout. Earlier formula errors are absent; later statements were not accepted.",
-        "repair": "Read the zero term in both tangent slots. Write the internal constant as 1 + ||Jj|| * sqrt(n), equal to the previous constant by the existing norm_bilinearEntries theorem. Bound each unchanged coordinate insertion pointwise with norm_bilinearEntries_le and remove unused nested norm instances. Move finite linear-sum smoothness and weighted derivative estimates into a private theorem over abstract normed spaces.",
-        "preserved": "All three PI1 public heads, actual B/frame/strength calibration, arbitrary normed finite-dimensional S, quantifier order, empty domains and zero widths are unchanged. No inner product on S and no new mathematical hypotheses.",
-        "revised_status": "Canonical source repair only; native target exit0 and actual named axioms remain pending."
+        "failure": "The pointwise norm lemma is not in the current import closure; the whole public declaration also reaches its original 200000-heartbeat whnf budget. The previous zero-scalar and deep norm-nonnegativity diagnostics are absent.",
+        "repair": "Directly import the existing acyclic BilinearEntryNorms module and qualify its norm_bilinearEntries_le theorem. Replace the five proof-local letI class bindings by ordinary let bindings, keeping their exact canonical operator-seminorm constructors and avoiding forced inlining.",
+        "preserved": "All public heads, internal constant, actual B/frame/strength, arbitrary normed finite-dimensional stress space and quantifier order remain unchanged. No heartbeat increase.",
+        "revised_status": "Canonical import and elaboration repair; no native acceptance yet."
       }
     },
     {
@@ -1267,7 +1255,7 @@
       "file": "TransportedShapeRowJets.lean",
       "kind": "canonical-existing-same-field-refined-positive-order-row-consumer",
       "claim": 7472818205,
-      "status": "canonical original refined consumer unchanged; producer structural repair awaits native gate",
+      "status": "canonical original refined consumer unchanged; corrected producer awaits native gate",
       "public_constants_added": 1,
       "contract_bytes": 1595,
       "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
@@ -1386,29 +1374,17 @@
       "historical_status": "implementation-uncompiled-source-reviewed",
       "phase2_mainline": "The original anonymous proof is named inside the existing WSR1 producer. Same fields and transported column; for positive derivative orders a smaller observation scale yields a linear observation-scale gain. Actual symbol zero-order/inverse bounds and the full physical B calibration remain upstream.",
       "latest_native_execution": {
-        "request": 7481736314,
-        "reply": 7481803716,
-        "source_commit": "c5726f69d7d946d88477fa244f61bdf57de3021b",
-        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/324fe58b7542861914aab6baa76d5b45d97617e2/runs/20261207-121714-c7481736314",
+        "request": 7482057586,
+        "reply": 7482102186,
+        "source_commit": "a32307b8875958890fe111c158567c5fc2c65651",
+        "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/c53d5e995237f950c57858f5c88b31804599cdbc/runs/20261207-123028-c7482057586",
         "combined_target_build_exit": 1,
-        "combined_target_build_seconds": 95.4,
+        "combined_target_build_seconds": 24.95,
         "actual_axiom_steps": 0,
         "placeholder_scan": [],
-        "own_target_seconds": 88,
-        "earlier_same_source_run": {
-          "request": 7481021452,
-          "reply": 7481491659,
-          "source_commit": "1e2033750e425d7b86dcdc75164cda865f2451b9",
-          "receipt": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5e9eea3e8c7b718d4d19895ce288a567ab579e83/runs/20261207-114800-c7481021452",
-          "combined_build_exit": 1,
-          "combined_build_seconds": 268.3,
-          "own_target_seconds": 100,
-          "actual_axiom_steps": 0,
-          "placeholder_scan": []
-        },
-        "failure": "The producer reaches 1000000 heartbeats at whnf; the refined consumer then reports its missing producer constant. The prior addition-order error is absent. Both failed WSR sources equal the pre-repair canonical source.",
-        "repair": "Separate the same actual EqOn geometry and abstract normed-space JetBudget combination into two private theorems in the existing canonical file. The public producer applies the actual normalHessianPair with explicit type parameters once. Public statements, prices and the refined consumer body are unchanged; the existing local 1000000-heartbeat limit is retained.",
-        "revised_status": "Structural canonical repair prepared for a new native build and named axiom queries; no PASS asserted."
+        "failure": "At the public application, the local notation X is parsed as a term rather than the named parameter X, giving an unexpected := and a consequential NormedAddCommGroup Type error. The two private proofs produced no diagnostic; the complete module did not pass.",
+        "repair": "Escape the two parameter names as «X» while preserving their values, both private proofs, all public statements and the unchanged refined consumer.",
+        "revised_status": "Canonical parser repair; native build and named axiom queries pending."
       }
     },
     {
