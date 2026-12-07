@@ -4245,6 +4245,89 @@
         },
         "next_action": "Hand off the exact target/parameter issue to C/B. Continue the already delegated broad degree-zero actual-grid consumer without changing any fine-target, parameter-selector, or other owner source.",
         "native_status": "No new native run or acceptance. All 28 expanded MTJ exports remain pending; 22 older accepted canonical nodes stay frozen."
+      },
+      "original_grid_zero_source_extension": {
+        "status": "Complete public interface and DAG frozen before implementation; one intended public export in the existing delegated MTJ file.",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
+        "public_header": "/-- Buy one scalar and one broad-stage primitive price before selecting the\nphysical grid and its material summands, then assemble their original normal sources. -/\nopen scoped NNReal in\ntheorem SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources\n    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [DecidableEq ι] [Fintype T]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]\n    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))\n    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :\n    ∃ scalar : ℝ, 0 < scalar ∧\n      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →\n        let kernelGrade := Checks.outputGrade (blockExponent r)\n        let Jₘ := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 2\n        ∃ unit : ℝ≥0,\n          ∀ (q : ℕ) (BIdx F : Type*) [Fintype BIdx] [DecidableEq BIdx]\n            [NormedAddCommGroup F] [NormedSpace ℝ F]\n            (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (Fbasis : Module.Basis BIdx ℝ F)\n            (priceBase : Fin 2 → PhysicalNormalMeanPrices) (rawBook : NativeGridSeedCosts)\n            (rates : Fin 3 → MixedInverseRates) (win : MixedPriceGeometry atlas),\n            let prices : Fin 2 → PhysicalNormalMeanPrices := fun l ↦\n              if l = 0 then { priceBase l with unit := unit, loss := 0 } else priceBase l\n            let book := rawBook.withGridNormalMeans atlas win r m prices\n            let gridParams := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis Fbasis\n              atlas win r m rates book\n            ∀ (c : ι → E n) (s : {t : ℝ // 0 < t}) (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),\n              (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →\n            ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))\n              (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n              (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)\n              (p : PhysicalIterationState (n := n) (M := M))\n              (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ),\n              PhysicalIterationStandard atlas c s hs B g Fstar ((s : ℝ)*μ) r p →\n              2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →\n              let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r gridParams.β gridParams.beta_pos.le\n                gridParams.fine_width p (fun i l x ↦ phase l ((atlas.nativeCharts c s i).symm x)) (fun _ ↦ wave)\n              let L := site.withMaterialPhases phase wave\n              let v : {t : ℝ // 0 < t} := ⟨Real.sqrt (p.amplitude ^ blockExponent r),\n                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩\n              ∀ (o : ι → E n) (b : {t : ℝ // 0 < t}) (box : Finset (Fin n → ℤ))\n                (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n                (enough : ∀ i x, x ∈ tsupport (atlas.part i) →\n                  gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)\n                (carry : ∀ i, tsupport (atlas.part i) ⊆ site.window i),\n                let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box\n                ∀ (cnt : ℕ) (slot : Fin cnt → ↥cuts) (rank : Fin cnt → ℕ) (kind : Fin cnt → T),\n                  let own := fun a : Fin cnt ↦ (slot a).val.1\n                  let idx := fun a : Fin cnt ↦ (slot a).val.2\n                  ∀ (D : (a : Fin cnt) → NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope),\n                    (∀ a, (D a).stress = stress) →\n                  ∀ (J : Fin cnt → Type uMTJActualLabel) [∀ a, Fintype (J a)]\n                    (names : (a : Fin cnt) → I (kind a) ≃ J a)\n                    (P : Fin cnt → Type uMTJAngle) [∀ a, NormedAddCommGroup (P a)]\n                    [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)]\n                    [∀ a, MeasurableSpace (P a)] [∀ a, BorelSpace (P a)]\n                    (Kθ : (a : Fin cnt) → Set (P a))\n                    (A : (a : Fin cnt) → (z : (D a).domain) → PhysicalMeanCover (D a) z.1 z.2 (Kθ a))\n                    (G : (a : Fin cnt) → SpatialGaussianFamily (A a) (J a))\n                    (pol : (a : Fin cnt) → ∀ j : J a,\n                      GaussianSourcePlan.EnergyAgreement ((G a).plan j) ((G a).measureData j))\n                    (bslow : Fin cnt → {x : ℝ // 0 < x}), (∀ a, (v : ℝ) ≤ bslow a) →\n                  ∀ raw : (a : Fin cnt) → E n → (u : I (kind a)) →\n                      (Fin (count (kind a) u) → StrongDual ℝ S) ×\n                        ((StrongDual ℝ S →L[ℝ] E (dim (kind a) u)) × (ℝ × ℝ)),\n                    (∀ a, ContDiffOn ℝ ∞ (raw a) (D a).domain) →\n                    (∀ a, ∀ x ∈ (D a).domain, ‖raw a x‖ ≤ M₀ (kind a)) →\n                    (∀ a (j : ℕ), 1 ≤ j → j ≤ Jₘ+1 → ∀ x ∈ (D a).domain,\n                      (bslow a : ℝ)^j * ‖iteratedFDeriv ℝ j (raw a) x‖ ≤ slowPrice (kind a)) →\n                    (∀ a, ∀ x ∈ (D a).domain, ∀ u : I (kind a), ∀ y : E (dim (kind a) u),\n                      ‖y‖ = 1 → ∃ j : Fin (count (kind a) u),\n                        γ (kind a) ≤ inner ℝ ((raw a x u).2.1 ((raw a x u).1 j)) y) →\n                    let flat := fun (a : Fin cnt) (z : (D a).domain) (u : I (kind a)) ↦\n                      (G a).labels z (names a u)\n                    ∀ (coordinates : (a : Fin cnt) → (z : (D a).domain) → (u : I (kind a)) →\n                        ((D a).row z.1).ker ≃L[ℝ] E (dim (kind a) u))\n                      (enumeration : (a : Fin cnt) → (z : (D a).domain) → (u : I (kind a)) →\n                        Fin (count (kind a) u) ≃ Fin (((A a z).menu (flat a z u).1).count)),\n                      (∀ a z u, enumeration a z u (label (kind a) u) = (flat a z u).2) →\n                      (∀ a z u (j : Fin (count (kind a) u)), (raw a z.1 u).1 j =\n                        ((A a z).menu (flat a z u).1).column (enumeration a z u j)) →\n                      (∀ a z u (H : StrongDual ℝ S), (raw a z.1 u).2.1 H =\n                        coordinates a z u ((D a).projectMean z.1 z.2 H)) →\n                      (∀ a z u, (raw a z.1 u).2.2.1 = (A a z).mask (flat a z u).1) →\n                      (∀ a z u, (raw a z.1 u).2.2.2 = (A a z).guard (flat a z u).1) →\n                      let w := fun a : Fin cnt ↦ (D a).materialMeanDifference (A a)\n                        ((G a).table (pol a)) L.demand scalar 0\n                      let cut := fun a : Fin cnt ↦\n                        (physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)) ∘\n                          (((L.chart (own a)).symm) : E n → M)\n                      let mask := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (own a) (idx a)\n                        (Jₘ+1) v small fit (D a).domain (D a).openDomain (D a).inside\n                      let Fc := fun a : Fin cnt ↦ L.G ∘ ((L.chart (own a)).symm : E n → M)\n                      let cols := fun (a : Fin cnt) (j : Fin (rank a)) (x : E n) ↦\n                        (D a).frame x (EuclideanSpace.single j 1)\n                      ∀ (upper lower frame : Fin cnt → ℝ) (row : (a : Fin cnt) → Fin (rank a) → ℝ),\n                        (∀ a, ∀ z ∈ (D a).domain, z ∉ (D a).support → cut a z = 0) →\n                        (∀ a, 0 < lower a) →\n                        (∀ a, JetBudget (Jₘ+1) v (D a).domain (D a).domain (D a).frame (frame a)) →\n                        (∀ a (j : Fin (rank a)), ContDiffOn ℝ ∞\n                          (normalizedNormalShapeRow L.slope (Fc a) (cols a j)) (D a).domain) →\n                        (∀ a, ∀ z ∈ (D a).domain, normalRowEntryMap L.slope (Fc a) (cols a) z ∈\n                          FirstJetClass.firstJets (upper a) (lower a)) →\n                        (∀ a (j : Fin (rank a)), WeightedJetBound (Jₘ+1) v (D a).domain\n                          (normalizedNormalShapeRow L.slope (Fc a) (cols a j)) (row a j)) →\n                        (∀ a, ((prices 0).reserve : ℝ) ≤ lower a) →\n                        (∀ a, (∑ j, row a j) ≤ ((prices 0).rows : ℝ)) →\n                        (∀ a, frame a ≤ ((prices 0).frame : ℝ)) →\n                        (∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ ((prices 0).stress : ℝ)) →\n                        (∀ c' : ↥cuts, (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c')).card ≤\n                          (prices 0).components) →\n                        ∃ H : (a : Fin cnt) →\n                            NormalGridMeanMaterial L o b (own a) (idx a) (D a) Jₘ v,\n                          (∀ a, (H a).difference = w a ∧ (H a).differencePrice = (unit : ℝ) ∧\n                            (H a).upper = upper a ∧ (H a).lower = lower a ∧\n                            (H a).rowPrice = row a ∧ (H a).framePrice = frame a) ∧\n                          (∀ (a : Fin cnt) (z : (D a).domain), z.1 ∈ L.obs (own a) →\n                            ∀ u : I (kind a), (A a z).guard (flat a z u).1 = 1 →\n                              0 < (A a z).selected 0 scalar ((D a).readGlobalMeanTensor L.demand z.1)\n                                (flat a z u).1 (flat a z u).2) ∧\n                          ∀ means : Fin cnt → QuarticMeanField n M,\n                            (∀ a, tsupport (means a).field ⊆\n                              (L.chart (own a)).symm '' (D a).support) →\n                            (∀ a z, z ∈ (D a).domain →\n                              (means a).field ∘ ((L.chart (own a)).symm : E n → M) =ᶠ[𝓝 z]\n                                ((D a).withPrimaryDifference (H a).difference (cut a) (H a).smooth\n                                  (mask a).smooth (H a).supported).position) →\n                            Nonempty (SpatialNormalMeanSources (q := q) stress βbasis Fbasis site\n                              phase wave r m rates book (0 : Fin 2).castSucc cnt means 0)",
+        "scope": "Same original smoothed pair.2, original broad Taylor degree zero and original actual grid source. No fine target, positive Taylor degree, other-owner source, or parameter-selector rewrite.",
+        "new_import": "CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices",
+        "dependency_review": {
+          "ref": "2985e1d5ca323b30fa9de7d20351cdb89099a00b",
+          "project_modules": 514,
+          "project_import_edges": 921,
+          "no_missing_project_sources": true,
+          "no_import_of_target": true,
+          "external_boundary": "Already pinned GlobalEmbedding, Mathlib, Lean and Std.",
+          "status": "source-level import review only; not native compilation"
+        },
+        "dag": [
+          {
+            "id": "grid.early_price",
+            "uses": [
+              "MTJ export28 exists_uniform_physical_zeroMean_prices_of_templates"
+            ],
+            "output": "Same scalar before all r/m; same unit after fixed finite slowPrice and before all actual grid/material inputs"
+          },
+          {
+            "id": "grid.early_book",
+            "uses": [
+              "PhysicalNormalMeanPrices",
+              "NativeGridSeedCosts.withGridNormalMeans",
+              "pricedGridParameters"
+            ],
+            "output": "Set only priceBase0 unit/loss before the one common P; retain all other geometric caps and the whole second entry"
+          },
+          {
+            "id": "grid.same_site",
+            "uses": [
+              "physicalMixedSite",
+              "MixedPhysicalSite.withMaterialPhases"
+            ],
+            "output": "One global phase/wave pair, fine=P.beta with its actual original proofs; same chart/G/slope/demand/obs/delta"
+          },
+          {
+            "id": "grid.material",
+            "uses": [
+              "grid.early_price",
+              "physicalGridSourceBody_spec",
+              "NormalGridMeanMaterial.of_continuousPrimary"
+            ],
+            "output": "Construct each original H with same material difference and declared differencePrice=unit; original frame/rows/classes/support remain actual inputs"
+          },
+          {
+            "id": "grid.source",
+            "uses": [
+              "grid.material",
+              "SpatialNormalMeanSources.of_physicalGrid"
+            ],
+            "output": "The actual broad Nonempty SpatialNormalMeanSources with one installed book, actual placed global means, original support/germs and per-cell multiplicity"
+          }
+        ],
+        "quantifier_notes": [
+          "The same original early template data precede scalar. Predetermined r,m and slowPrice precede unit. q/bases/priceBase/rawBook/rates/win, physical state/grid and every actual summand follow unit.",
+          "Each actual summand chooses its original kind, rank, label type J, complete names equivalence and angular P/law. All raw smoothness/norm/jet/margin and five literal original menu identities remain explicit.",
+          "The original geometric priceBase fields and all of priceBase1 remain. Only priceBase0.unit becomes unit and priceBase0.loss becomes zero; the book is installed once and passed to pricedGridParameters before physical site/grid choice.",
+          "The site uses the selected gridParams.beta, beta_pos and fine_width from this same early book. A single ambient phase/wave pair supplies both physicalMixedSite and withMaterialPhases.",
+          "Jm+1 is the exact export28 base+3 order. Whole-domain smoothness and the observation jet table come from that export. The original grid-body inclusion only restricts the sample set.",
+          "The existential H is constructed rather than assumed or arbitrarily repriced. Its six original fields are equal to the specified data; its kernel compatibility follows from the same MaterialPrimaryTable.",
+          "Actual placed means enter after H, with true original support and neighborhood equality to its position. The source constructor counts actual placed summands per original cell exactly once, without any extra template or menu-cardinality factor.",
+          "The independent selected-slot positivity remains restricted to the original observation window and guard=1. It does not supply support, position germs or frame regularity.",
+          "CompactSpace M, the inner product on S and the remaining original B consumer instances are explicit. They do not change the more general previous MTJ heads; empty templates/summand/rank cases gain no new nonempty hypotheses."
+        ],
+        "remaining_obligations": [
+          "The original physical producer must provide genuine early template coverage/margins/slow prices for its later fields.",
+          "Original rows, frames, lower class floors, outgoing stress reader cap, mask support and actual placed-field germs remain inputs.",
+          "MaterialGridMeanData.of_spatialNormalSources still requires actual movement, remaining continuum/sampling error, paidPosition and paidError for the same means.",
+          "The fine neutral target and its parameter loss calibration remain with the original owners and the separate handoff."
+        ],
+        "roles": {
+          "proof": "Early purchases, same original per-summand receipt, actual H construction and identities/positivity.",
+          "reuse_bridge": "Original grid-body restriction and exact primitive/original of_physicalGrid call.",
+          "audit": "Independent original-field, early parameter, multiplicity, empty-case and no-hidden-premise review."
+        },
+        "review": "The root and original independent auditor reviewed the full 130-line header against export28 and both existing B constructors before any body was requested.",
+        "native_status": "This is an interface freeze only. The source still has 28 unverified expanded exports and MTJ remains one pending node."
       }
     }
   ],

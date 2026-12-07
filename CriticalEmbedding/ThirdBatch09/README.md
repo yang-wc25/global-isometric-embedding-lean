@@ -3108,3 +3108,184 @@ their boundary decision, this window continues the already delegated
 same-pair degree-zero grid consumer. No new native run was made;
 MTJ remains one pending node, the 22 earlier accepted nodes remain
 frozen, and exact Theorem1 and the whole build remain OPEN.
+
+
+## Frozen original broad grid source consumer
+
+The following complete public head is frozen before its proof body.
+It stays within the already delegated material target path and consumes
+the same original smoothed residual `pair.2`. No fine target or
+positive Taylor degree is added. The only proposed new import is
+`CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices`.
+At fixed source `2985e1d5`, its 514 project modules and 921 direct
+project import edges have no missing source and no path back to MTJ;
+the external boundary uses the existing pinned packages. This is
+an import-source review, not a native build.
+
+The existing export28 supplies the same early scalar and per-order
+unit. Before the grid and actual materials, the first original price
+entry receives this unit and loss zero. All its geometric fields and
+the entire second entry remain unchanged. The actual grid parameters
+are chosen from this one installed book. The site uses those
+parameters' beta and one pair of global physical phase/wave functions.
+
+For each original placed summand, the same export gives the real
+material difference on the original domain, the original observation
+jet table, and the guarded selected-slot positivity. The actual grid
+body lies in the observation set. The existing material constructor
+therefore supplies H with differencePrice definitionally equal to
+unit. The existing physical-grid source constructor then consumes
+the actual support/germs, class and row/frame prices, outgoing-reader
+cap and per-cell multiplicity. No new hypothesis asks for the
+finished difference jet table or primitive inequality.
+
+The output existential chooses H before the placed fields' support
+and germ promises, avoiding any false assumption of a preexisting H
+with a newly substituted price. It preserves all six stated fields
+of each original material. The broad source is nonempty as the
+original B interface requires. The downstream movement and two
+comparison-error payments remain genuine separate obligations.
+
+The dependency chain is:
+export28 early price -> one original price book and grid parameters ->
+the same physical site -> each original H -> the original broad
+SpatialNormalMeanSources. This continues the same pending MTJ node;
+no new acceptance or native run is claimed.
+
+~~~lean
+/-- Buy one scalar and one broad-stage primitive price before selecting the
+physical grid and its material summands, then assemble their original normal sources. -/
+open scoped NNReal in
+theorem SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources
+    {n : ℕ} {ι M T : Type*} {S : Type} [Fintype ι] [DecidableEq ι] [Fintype T]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (I : T → Type uMTJLabel) [∀ t, Fintype (I t)]
+    (count dim : (t : T) → I t → ℕ) (label : (t : T) → (a : I t) → Fin (count t a))
+    (M₀ γ : T → ℝ) (hM₀ : ∀ t, 0 ≤ M₀ t) (hγ : ∀ t, 0 < γ t) :
+    ∃ scalar : ℝ, 0 < scalar ∧
+      ∀ (r m : ℕ) (slowPrice : T → ℝ), (∀ t, 1 ≤ slowPrice t) →
+        let kernelGrade := Checks.outputGrade (blockExponent r)
+        let Jₘ := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 2
+        ∃ unit : ℝ≥0,
+          ∀ (q : ℕ) (BIdx F : Type*) [Fintype BIdx] [DecidableEq BIdx]
+            [NormedAddCommGroup F] [NormedSpace ℝ F]
+            (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (Fbasis : Module.Basis BIdx ℝ F)
+            (priceBase : Fin 2 → PhysicalNormalMeanPrices) (rawBook : NativeGridSeedCosts)
+            (rates : Fin 3 → MixedInverseRates) (win : MixedPriceGeometry atlas),
+            let prices : Fin 2 → PhysicalNormalMeanPrices := fun l ↦
+              if l = 0 then { priceBase l with unit := unit, loss := 0 } else priceBase l
+            let book := rawBook.withGridNormalMeans atlas win r m prices
+            let gridParams := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := q) stress βbasis Fbasis
+              atlas win r m rates book
+            ∀ (c : ι → E n) (s : {t : ℝ // 0 < t}) (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),
+              (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →
+            ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))
+              (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)
+              (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+              (p : PhysicalIterationState (n := n) (M := M))
+              (phase : (ℕ ⊕ ℕ) → M → ℝ) (wave : (ℕ ⊕ ℕ) → ℝ),
+              PhysicalIterationStandard atlas c s hs B g Fstar ((s : ℝ)*μ) r p →
+              2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →
+              let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r gridParams.β gridParams.beta_pos.le
+                gridParams.fine_width p (fun i l x ↦ phase l ((atlas.nativeCharts c s i).symm x)) (fun _ ↦ wave)
+              let L := site.withMaterialPhases phase wave
+              let v : {t : ℝ // 0 < t} := ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+              ∀ (o : ι → E n) (b : {t : ℝ // 0 < t}) (box : Finset (Fin n → ℤ))
+                (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)
+                (enough : ∀ i x, x ∈ tsupport (atlas.part i) →
+                  gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
+                (carry : ∀ i, tsupport (atlas.part i) ⊆ site.window i),
+                let cuts : Finset (ι × (Fin n → ℤ)) := Finset.univ ×ˢ box
+                ∀ (cnt : ℕ) (slot : Fin cnt → ↥cuts) (rank : Fin cnt → ℕ) (kind : Fin cnt → T),
+                  let own := fun a : Fin cnt ↦ (slot a).val.1
+                  let idx := fun a : Fin cnt ↦ (slot a).val.2
+                  ∀ (D : (a : Fin cnt) → NormalMeanChart S (rank a) L.G (L.chart (own a)) L.slope),
+                    (∀ a, (D a).stress = stress) →
+                  ∀ (J : Fin cnt → Type uMTJActualLabel) [∀ a, Fintype (J a)]
+                    (names : (a : Fin cnt) → I (kind a) ≃ J a)
+                    (P : Fin cnt → Type uMTJAngle) [∀ a, NormedAddCommGroup (P a)]
+                    [∀ a, NormedSpace ℝ (P a)] [∀ a, FiniteDimensional ℝ (P a)]
+                    [∀ a, MeasurableSpace (P a)] [∀ a, BorelSpace (P a)]
+                    (Kθ : (a : Fin cnt) → Set (P a))
+                    (A : (a : Fin cnt) → (z : (D a).domain) → PhysicalMeanCover (D a) z.1 z.2 (Kθ a))
+                    (G : (a : Fin cnt) → SpatialGaussianFamily (A a) (J a))
+                    (pol : (a : Fin cnt) → ∀ j : J a,
+                      GaussianSourcePlan.EnergyAgreement ((G a).plan j) ((G a).measureData j))
+                    (bslow : Fin cnt → {x : ℝ // 0 < x}), (∀ a, (v : ℝ) ≤ bslow a) →
+                  ∀ raw : (a : Fin cnt) → E n → (u : I (kind a)) →
+                      (Fin (count (kind a) u) → StrongDual ℝ S) ×
+                        ((StrongDual ℝ S →L[ℝ] E (dim (kind a) u)) × (ℝ × ℝ)),
+                    (∀ a, ContDiffOn ℝ ∞ (raw a) (D a).domain) →
+                    (∀ a, ∀ x ∈ (D a).domain, ‖raw a x‖ ≤ M₀ (kind a)) →
+                    (∀ a (j : ℕ), 1 ≤ j → j ≤ Jₘ+1 → ∀ x ∈ (D a).domain,
+                      (bslow a : ℝ)^j * ‖iteratedFDeriv ℝ j (raw a) x‖ ≤ slowPrice (kind a)) →
+                    (∀ a, ∀ x ∈ (D a).domain, ∀ u : I (kind a), ∀ y : E (dim (kind a) u),
+                      ‖y‖ = 1 → ∃ j : Fin (count (kind a) u),
+                        γ (kind a) ≤ inner ℝ ((raw a x u).2.1 ((raw a x u).1 j)) y) →
+                    let flat := fun (a : Fin cnt) (z : (D a).domain) (u : I (kind a)) ↦
+                      (G a).labels z (names a u)
+                    ∀ (coordinates : (a : Fin cnt) → (z : (D a).domain) → (u : I (kind a)) →
+                        ((D a).row z.1).ker ≃L[ℝ] E (dim (kind a) u))
+                      (enumeration : (a : Fin cnt) → (z : (D a).domain) → (u : I (kind a)) →
+                        Fin (count (kind a) u) ≃ Fin (((A a z).menu (flat a z u).1).count)),
+                      (∀ a z u, enumeration a z u (label (kind a) u) = (flat a z u).2) →
+                      (∀ a z u (j : Fin (count (kind a) u)), (raw a z.1 u).1 j =
+                        ((A a z).menu (flat a z u).1).column (enumeration a z u j)) →
+                      (∀ a z u (H : StrongDual ℝ S), (raw a z.1 u).2.1 H =
+                        coordinates a z u ((D a).projectMean z.1 z.2 H)) →
+                      (∀ a z u, (raw a z.1 u).2.2.1 = (A a z).mask (flat a z u).1) →
+                      (∀ a z u, (raw a z.1 u).2.2.2 = (A a z).guard (flat a z u).1) →
+                      let w := fun a : Fin cnt ↦ (D a).materialMeanDifference (A a)
+                        ((G a).table (pol a)) L.demand scalar 0
+                      let cut := fun a : Fin cnt ↦
+                        (physicalGridMask L.atlas L.center L.scale o b (own a) (idx a)) ∘
+                          (((L.chart (own a)).symm) : E n → M)
+                      let mask := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (own a) (idx a)
+                        (Jₘ+1) v small fit (D a).domain (D a).openDomain (D a).inside
+                      let Fc := fun a : Fin cnt ↦ L.G ∘ ((L.chart (own a)).symm : E n → M)
+                      let cols := fun (a : Fin cnt) (j : Fin (rank a)) (x : E n) ↦
+                        (D a).frame x (EuclideanSpace.single j 1)
+                      ∀ (upper lower frame : Fin cnt → ℝ) (row : (a : Fin cnt) → Fin (rank a) → ℝ),
+                        (∀ a, ∀ z ∈ (D a).domain, z ∉ (D a).support → cut a z = 0) →
+                        (∀ a, 0 < lower a) →
+                        (∀ a, JetBudget (Jₘ+1) v (D a).domain (D a).domain (D a).frame (frame a)) →
+                        (∀ a (j : Fin (rank a)), ContDiffOn ℝ ∞
+                          (normalizedNormalShapeRow L.slope (Fc a) (cols a j)) (D a).domain) →
+                        (∀ a, ∀ z ∈ (D a).domain, normalRowEntryMap L.slope (Fc a) (cols a) z ∈
+                          FirstJetClass.firstJets (upper a) (lower a)) →
+                        (∀ a (j : Fin (rank a)), WeightedJetBound (Jₘ+1) v (D a).domain
+                          (normalizedNormalShapeRow L.slope (Fc a) (cols a j)) (row a j)) →
+                        (∀ a, ((prices 0).reserve : ℝ) ≤ lower a) →
+                        (∀ a, (∑ j, row a j) ≤ ((prices 0).rows : ℝ)) →
+                        (∀ a, frame a ≤ ((prices 0).frame : ℝ)) →
+                        (∀ a, ‖normalMeanStressReader (D a).stress‖ ≤ ((prices 0).stress : ℝ)) →
+                        (∀ c' : ↥cuts, (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c')).card ≤
+                          (prices 0).components) →
+                        ∃ H : (a : Fin cnt) →
+                            NormalGridMeanMaterial L o b (own a) (idx a) (D a) Jₘ v,
+                          (∀ a, (H a).difference = w a ∧ (H a).differencePrice = (unit : ℝ) ∧
+                            (H a).upper = upper a ∧ (H a).lower = lower a ∧
+                            (H a).rowPrice = row a ∧ (H a).framePrice = frame a) ∧
+                          (∀ (a : Fin cnt) (z : (D a).domain), z.1 ∈ L.obs (own a) →
+                            ∀ u : I (kind a), (A a z).guard (flat a z u).1 = 1 →
+                              0 < (A a z).selected 0 scalar ((D a).readGlobalMeanTensor L.demand z.1)
+                                (flat a z u).1 (flat a z u).2) ∧
+                          ∀ means : Fin cnt → QuarticMeanField n M,
+                            (∀ a, tsupport (means a).field ⊆
+                              (L.chart (own a)).symm '' (D a).support) →
+                            (∀ a z, z ∈ (D a).domain →
+                              (means a).field ∘ ((L.chart (own a)).symm : E n → M) =ᶠ[𝓝 z]
+                                ((D a).withPrimaryDifference (H a).difference (cut a) (H a).smooth
+                                  (mask a).smooth (H a).supported).position) →
+                            Nonempty (SpatialNormalMeanSources (q := q) stress βbasis Fbasis site
+                              phase wave r m rates book (0 : Fin 2).castSucc cnt means 0)
+~~~
+
+The three original direct agents cover purchase/construction, reuse
+of the exact original consumer, and independent review. The complete
+head was reviewed against export28 and both original constructors.
+All previous public heads and bodies are to remain unchanged.
