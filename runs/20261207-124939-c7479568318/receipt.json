@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:50:45Z",
+  "commit_sha": "500d70fba193017179f4111df99c9b9fea0ed7f8",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 19
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic",
+    "CriticalEmbedding.ThirdBatch07.MaskedTangentStrain"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor.terminal_quadratic_divided_tensor_jets",
+    "CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity.exists_masked_fourModePrimitive_slow_velocity_budget",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity.exists_masked_fourModePrimitive_fast_velocity_budget",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget",
+    "CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget",
+    "CriticalEmbedding.ThirdBatch07.masked_tangent_strain_consumer"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/ThirdBatch07/MaskedTerminalQuadratic.lean": {
+      "bytes": 15668,
+      "git_blob_sha": "9d2ad4a3c71d03466031c296bfa62e2e40eb2799"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedTangentStrain.lean": {
+      "bytes": 13634,
+      "git_blob_sha": "911540af6e0219408f8aa90594ee3c39e341e548"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic CriticalEmbedding.ThirdBatch07.MaskedTangentStrain",
+      "exit_code": 1,
+      "duration_sec": 44.04,
+      "output_bytes": 70836
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 70.11
+}
