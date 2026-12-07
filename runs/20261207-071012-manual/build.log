@@ -1,0 +1,440 @@
+$ lake env lean /content/tmp_lean_checks/check_0_ER4SliceProjection_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt
+[exit=0 duration=8.48s]
+
+
+$ lake env lean /content/tmp_lean_checks/check_1_ER4SliceProjectionAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt
+[exit=0 duration=4.42s]
+@_private._stdin.0.not_surjective_fst_comp_of_not_surjective_slice.{u_1, u_2, u_3,
+    u_4} : ∀ {P : Type u_1} {X : Type u_2} {K : Type u_3} {F : Type u_4} [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : @NormedSpace.{0, u_1} Real P Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)]
+  [inst_2 : NormedAddCommGroup.{u_2} X]
+  [inst_3 : @NormedSpace.{0, u_2} Real X Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)]
+  [inst_4 : NormedAddCommGroup.{u_3} K]
+  [inst_5 : @NormedSpace.{0, u_3} Real K Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4)]
+  [inst_6 : NormedAddCommGroup.{u_4} F]
+  [inst_7 : @NormedSpace.{0, u_4} Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6)]
+  (T :
+    @ContinuousLinearMap.{0, 0, u_3, max u_2 u_1} Real Real Real.semiring Real.semiring
+      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+      (@UniformSpace.toTopologicalSpace.{u_3} K
+        (@PseudoMetricSpace.toUniformSpace.{u_3} K
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+      (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) (Prod.{u_1, u_2} P X)
+      (@instTopologicalSpaceProd.{u_1, u_2} P X
+        (@UniformSpace.toTopologicalSpace.{u_1} P
+          (@PseudoMetricSpace.toUniformSpace.{u_1} P
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+        (@UniformSpace.toTopologicalSpace.{u_2} X
+          (@PseudoMetricSpace.toUniformSpace.{u_2} X
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+      (@Prod.instAddCommMonoid.{u_1, u_2} P X
+        (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+      (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+      (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+        (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+        (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+        (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3)))
+  (L :
+    @ContinuousLinearMap.{0, 0, max u_2 u_1, u_4} Real Real Real.semiring Real.semiring
+      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) (Prod.{u_1, u_2} P X)
+      (@instTopologicalSpaceProd.{u_1, u_2} P X
+        (@UniformSpace.toTopologicalSpace.{u_1} P
+          (@PseudoMetricSpace.toUniformSpace.{u_1} P
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+        (@UniformSpace.toTopologicalSpace.{u_2} X
+          (@PseudoMetricSpace.toUniformSpace.{u_2} X
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+      (@Prod.instAddCommMonoid.{u_1, u_2} P X
+        (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+      F
+      (@UniformSpace.toTopologicalSpace.{u_4} F
+        (@PseudoMetricSpace.toUniformSpace.{u_4} F
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+      (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+      (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+        (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+        (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+        (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+        (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+      (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+  (hzero :
+    @Eq.{max (u_3 + 1) (u_4 + 1)}
+      (@ContinuousLinearMap.{0, 0, u_3, u_4} Real Real Real.semiring Real.semiring
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+        (@UniformSpace.toTopologicalSpace.{u_3} K
+          (@PseudoMetricSpace.toUniformSpace.{u_3} K
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+        (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) F
+        (@UniformSpace.toTopologicalSpace.{u_4} F
+          (@PseudoMetricSpace.toUniformSpace.{u_4} F
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+        (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+        (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+        (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+      (@ContinuousLinearMap.comp.{0, 0, 0, u_3, max u_1 u_2, u_4} Real Real Real Real.semiring Real.semiring
+        Real.semiring (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+        (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+        (@UniformSpace.toTopologicalSpace.{u_3} K
+          (@PseudoMetricSpace.toUniformSpace.{u_3} K
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+        (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4))
+        (Prod.{u_1, u_2} P X)
+        (@instTopologicalSpaceProd.{u_1, u_2} P X
+          (@UniformSpace.toTopologicalSpace.{u_1} P
+            (@PseudoMetricSpace.toUniformSpace.{u_1} P
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+          (@UniformSpace.toTopologicalSpace.{u_2} X
+            (@PseudoMetricSpace.toUniformSpace.{u_2} X
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+        (@Prod.instAddCommMonoid.{u_1, u_2} P X
+          (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+          (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+        F
+        (@UniformSpace.toTopologicalSpace.{u_4} F
+          (@PseudoMetricSpace.toUniformSpace.{u_4} F
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+        (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+        (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+        (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+          (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+          (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+          (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+          (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+        (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7)
+        (@RingHomCompTriple.ids.{0, 0} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+        L T)
+      (@OfNat.ofNat.{max u_3 u_4}
+        (@ContinuousLinearMap.{0, 0, u_3, u_4} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+          (@UniformSpace.toTopologicalSpace.{u_3} K
+            (@PseudoMetricSpace.toUniformSpace.{u_3} K
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+          (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) F
+          (@UniformSpace.toTopologicalSpace.{u_4} F
+            (@PseudoMetricSpace.toUniformSpace.{u_4} F
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+          (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+          (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+          (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+        (nat_lit 0)
+        (@Zero.toOfNat0.{max u_3 u_4}
+          (@ContinuousLinearMap.{0, 0, u_3, u_4} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+            (@UniformSpace.toTopologicalSpace.{u_3} K
+              (@PseudoMetricSpace.toUniformSpace.{u_3} K
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+            (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) F
+            (@UniformSpace.toTopologicalSpace.{u_4} F
+              (@PseudoMetricSpace.toUniformSpace.{u_4} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+            (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+            (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+            (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+          (@ContinuousLinearMap.zero.{0, 0, u_3, u_4} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+            (@UniformSpace.toTopologicalSpace.{u_3} K
+              (@PseudoMetricSpace.toUniformSpace.{u_3} K
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+            (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) F
+            (@UniformSpace.toTopologicalSpace.{u_4} F
+              (@PseudoMetricSpace.toUniformSpace.{u_4} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+            (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+            (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+            (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7)))))
+  (hL :
+    @Function.Surjective.{max (u_1 + 1) (u_2 + 1), u_4 + 1} (Prod.{u_1, u_2} P X) F
+      (@DFunLike.coe.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1), max (u_1 + 1) (u_2 + 1), u_4 + 1}
+        (@ContinuousLinearMap.{0, 0, max u_2 u_1, u_4} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) (Prod.{u_1, u_2} P X)
+          (@instTopologicalSpaceProd.{u_1, u_2} P X
+            (@UniformSpace.toTopologicalSpace.{u_1} P
+              (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+          (@Prod.instAddCommMonoid.{u_1, u_2} P X
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+          F
+          (@UniformSpace.toTopologicalSpace.{u_4} F
+            (@PseudoMetricSpace.toUniformSpace.{u_4} F
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+          (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+          (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+            (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+          (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+        (Prod.{u_1, u_2} P X) (fun (x : Prod.{u_1, u_2} P X) => F)
+        (@ContinuousLinearMap.funLike.{0, 0, max u_1 u_2, u_4} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) (Prod.{u_1, u_2} P X)
+          (@instTopologicalSpaceProd.{u_1, u_2} P X
+            (@UniformSpace.toTopologicalSpace.{u_1} P
+              (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+          (@Prod.instAddCommMonoid.{u_1, u_2} P X
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+          F
+          (@UniformSpace.toTopologicalSpace.{u_4} F
+            (@PseudoMetricSpace.toUniformSpace.{u_4} F
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+          (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+          (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+            (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+          (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+        L))
+  (hbad :
+    Not
+      (@Function.Surjective.{u_2 + 1, u_4 + 1} X F
+        (@DFunLike.coe.{max (u_2 + 1) (u_4 + 1), u_2 + 1, u_4 + 1}
+          (@ContinuousLinearMap.{0, 0, u_2, u_4} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)) F
+            (@UniformSpace.toTopologicalSpace.{u_4} F
+              (@PseudoMetricSpace.toUniformSpace.{u_4} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+            (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3)
+            (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+          X (fun (x : X) => F)
+          (@ContinuousLinearMap.funLike.{0, 0, u_2, u_4} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)) F
+            (@UniformSpace.toTopologicalSpace.{u_4} F
+              (@PseudoMetricSpace.toUniformSpace.{u_4} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+            (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3)
+            (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7))
+          (@ContinuousLinearMap.comp.{0, 0, 0, u_2, max u_1 u_2, u_4} Real Real Real Real.semiring Real.semiring
+            Real.semiring (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) X
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+            (Prod.{u_1, u_2} P X)
+            (@instTopologicalSpaceProd.{u_1, u_2} P X
+              (@UniformSpace.toTopologicalSpace.{u_1} P
+                (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+              (@UniformSpace.toTopologicalSpace.{u_2} X
+                (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+            (@Prod.instAddCommMonoid.{u_1, u_2} P X
+              (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+            F
+            (@UniformSpace.toTopologicalSpace.{u_4} F
+              (@PseudoMetricSpace.toUniformSpace.{u_4} F
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_4} F
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6))))
+            (@AddCommGroup.toAddCommMonoid.{u_4} F (@NormedAddCommGroup.toAddCommGroup.{u_4} F inst_6))
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3)
+            (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+              (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+              (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+              (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+            (@NormedSpace.toModule.{0, u_4} Real F Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_4} F inst_6) inst_7)
+            (@RingHomCompTriple.ids.{0, 0} Real Real Real.semiring Real.semiring
+              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+            L
+            (@ContinuousLinearMap.inr.{0, u_1, u_2} Real Real.semiring P
+              (@UniformSpace.toTopologicalSpace.{u_1} P
+                (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+              (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+              (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+              X
+              (@UniformSpace.toTopologicalSpace.{u_2} X
+                (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2))))
+              (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+              (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3)))))),
+  Not
+    (@Function.Surjective.{u_3 + 1, u_1 + 1} K P
+      (@DFunLike.coe.{max (u_1 + 1) (u_3 + 1), u_3 + 1, u_1 + 1}
+        (@ContinuousLinearMap.{0, 0, u_3, u_1} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+          (@UniformSpace.toTopologicalSpace.{u_3} K
+            (@PseudoMetricSpace.toUniformSpace.{u_3} K
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+          (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) P
+          (@UniformSpace.toTopologicalSpace.{u_1} P
+            (@PseudoMetricSpace.toUniformSpace.{u_1} P
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+          (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+          (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+          (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1))
+        K (fun (x : K) => P)
+        (@ContinuousLinearMap.funLike.{0, 0, u_3, u_1} Real Real Real.semiring Real.semiring
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+          (@UniformSpace.toTopologicalSpace.{u_3} K
+            (@PseudoMetricSpace.toUniformSpace.{u_3} K
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+          (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4)) P
+          (@UniformSpace.toTopologicalSpace.{u_1} P
+            (@PseudoMetricSpace.toUniformSpace.{u_1} P
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+          (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+          (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+          (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1))
+        (@ContinuousLinearMap.comp.{0, 0, 0, u_3, max u_1 u_2, u_1} Real Real Real Real.semiring Real.semiring
+          Real.semiring (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring))
+          (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) K
+          (@UniformSpace.toTopologicalSpace.{u_3} K
+            (@PseudoMetricSpace.toUniformSpace.{u_3} K
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_3} K
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4))))
+          (@AddCommGroup.toAddCommMonoid.{u_3} K (@NormedAddCommGroup.toAddCommGroup.{u_3} K inst_4))
+          (Prod.{u_1, u_2} P X)
+          (@instTopologicalSpaceProd.{u_1, u_2} P X
+            (@UniformSpace.toTopologicalSpace.{u_1} P
+              (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2)))))
+          (@Prod.instAddCommMonoid.{u_1, u_2} P X
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2)))
+          P
+          (@UniformSpace.toTopologicalSpace.{u_1} P
+            (@PseudoMetricSpace.toUniformSpace.{u_1} P
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+          (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+          (@NormedSpace.toModule.{0, u_3} Real K Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_3} K inst_4) inst_5)
+          (@Prod.instModule.{0, u_1, u_2} Real P X Real.semiring
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+            (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+          (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+          (@RingHomCompTriple.ids.{0, 0} Real Real Real.semiring Real.semiring
+            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)))
+          (@ContinuousLinearMap.fst.{0, u_1, u_2} Real Real.semiring P
+            (@UniformSpace.toTopologicalSpace.{u_1} P
+              (@PseudoMetricSpace.toUniformSpace.{u_1} P
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+            (@AddCommGroup.toAddCommMonoid.{u_1} P (@NormedAddCommGroup.toAddCommGroup.{u_1} P inst))
+            (@NormedSpace.toModule.{0, u_1} Real P Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst) inst_1)
+            X
+            (@UniformSpace.toTopologicalSpace.{u_2} X
+              (@PseudoMetricSpace.toUniformSpace.{u_2} X
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} X
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2))))
+            (@AddCommGroup.toAddCommMonoid.{u_2} X (@NormedAddCommGroup.toAddCommGroup.{u_2} X inst_2))
+            (@NormedSpace.toModule.{0, u_2} Real X Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} X inst_2) inst_3))
+          T)))
+'_private._stdin.0.not_surjective_fst_comp_of_not_surjective_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
