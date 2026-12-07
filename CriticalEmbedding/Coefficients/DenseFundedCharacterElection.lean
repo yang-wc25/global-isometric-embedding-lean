@@ -17,7 +17,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients.DenseFundedCharacters
 
-open Function Set Matrix MeasureTheory Manifold ComplexPrefix MaterialDirection FundedRestricted
+open Function Set Matrix MeasureTheory Manifold TopologicalSpace ComplexPrefix MaterialDirection FundedRestricted
   AffineFundedStall FundedPrefixInventory IntegerFundedPrefix Continuation
 open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedBaseline
   CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.Incidence.FundedInventory
@@ -110,15 +110,16 @@ theorem ae_candidates (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose
     ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ i : RegionIndex n pos U L (Bank n),
       let z := candidate pos axis T Nmin i
       Pass Cdrop pos name e names reserve A coords f₀ basis t (layout z) z.actualShift (z.integerRead axis) := by
+  letI : Countable (RegionIndex n pos U L (Bank n)) := (countable_countableBasis _).to_subtype
   let Z := RegionIndex n pos U L (Bank n) × (Fin 2 → Bool)
   let cand (z : Z) := candidate pos axis T Nmin z.1
   let coeff (z : Z) := (cand z).integerRead axis
   let formats (z : Z) := layout (cand z)
-  let on (z : Z) := fun j => z.2 j = true
+  let enabled (z : Z) (j : Fin 2) : Prop := z.2 j = true
   let shifts (z : Z) := (cand z).actualShift
   have hpair (a d : ℕ) (ha : a ≤ n) (hd : d ≤ 2) :=
     ae_integer_funded_stalls (a := a) (d := d) Cdrop hn hreserve pos ha hd name e names reserve
-      coeff formats on shifts A coords f₀ hf basis
+      coeff formats enabled shifts A coords f₀ hf basis
   have hall : ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ (a d : ℕ), a ≤ n → d ≤ 2 →
       ∀ z : Z, ∀ (center : A.centers) (erased : Finset (Fin q)), erased.card ≤ Cdrop*(Nat.sqrt n+1) →
         ∀ (ord : (Fin a ⊕ Fin d) ≃ Fin n) (x : E), x ∈ (extChartAt I (center : M)).target →
@@ -127,7 +128,7 @@ theorem ae_candidates (Cdrop : ℕ) (hn : (absoluteComplexStallRealFee 0).choose
         let α := affineRestrictedElementaryReadings A f₀ basis names (Equiv.refl (Fin n)).toEmbedding center (coords t,x)
         let P := actualSparseColumns (e.trans channel) (coeff z) α
         let H := materialGraphPlane ord (Matrix.of G)
-        let F := namedDecode e (fundedSquares (formats z) (on z) (shifts z) name) (initial s reserve erased)
+        let F := namedDecode e (fundedSquares (formats z) (enabled z) (shifts z) name) (initial s reserve erased)
         largePrefixStalls ((Nat.sqrt n+1)/4) (Matrix.of (restrictedInitial H (materialRows P F))).mulVecLin.ker
           (List.ofFn fun j => PhysicalPrefix.reading H
             (realCoefficientSlice n (α (rawIsolate (remainingNames s reserve erased j))))) < 32*(Nat.sqrt n+1) := by
@@ -218,8 +219,8 @@ theorem elect_graph_and_prefix {h zdim jets : ℕ} (C Δ Cdrop : ℕ)
   intro x
   obtain ⟨j,hj⟩ := hcover x
   refine ⟨j,hsrc j hj,?_⟩
-  intro g a ha H₀ hr
-  exact (z.integerNullity_le_normalized axis (e.trans channel) g.val H₀ _).trans
+  intro α g a ha H₀ hr
+  exact (z.integerNullity_le_normalized axis (e.trans channel) g.val H₀ α).trans
     (hworks j (z.normalized axis) (mem_iInter.mp hz.2.2 j) x hj g a ha H₀ hr)
 
 end Physical

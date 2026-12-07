@@ -75,6 +75,15 @@ theorem homology_square (k : ℕ) :
       homologyMap (iso τ δ e he).hom k ≫ homologyMap (chainMap δ γ g hg) k := by
   rw [← homologyMap_comp,chain_square τ σ δ γ f g e d hf hg he hd sq,homologyMap_comp]
 
+private theorem isIso_of_square {C : Type*} [Category C] {A B X Y : C}
+    (l : A ≅ X) (r : B ≅ Y) (s : A ≅ B) (t : X ⟶ Y)
+    (comm : l.hom ≫ t=s.hom ≫ r.hom) : IsIso t := by
+  have first : t=l.inv ≫ (l.hom ≫ t) := (l.inv_hom_id_assoc t).symm
+  have second : l.inv ≫ (l.hom ≫ t)=l.inv ≫ (s.hom ≫ r.hom) :=
+    congrArg (fun h : A ⟶ Y => l.inv ≫ h) comm
+  have factor : t=(l.symm ≪≫ (s ≪≫ r)).hom := first.trans second
+  exact factor.symm ▸ (inferInstance : IsIso (l.symm ≪≫ (s ≪≫ r)).hom)
+
 include he hd sq in
 /-- If the retained marked arrow induces the given isomorphism, the
 same holds for the horizontal arrow of true normal generators. -/
@@ -86,12 +95,6 @@ theorem transfer (k : ℕ) (source : IsIso (homologyMap (chainMap τ σ f hf) k)
   let A := asIso (homologyMap (chainMap τ σ f hf) k)
   have comm : E.hom ≫ homologyMap (chainMap δ γ g hg) k=A.hom ≫ D.hom :=
     (homology_square τ σ δ γ f g e d hf hg he hd sq k).symm
-  let witness := E.symm ≪≫ (A ≪≫ D)
-  have eq : homologyMap (chainMap δ γ g hg) k=witness.hom := by
-    change _=E.inv ≫ A.hom ≫ D.hom
-    calc
-      _=E.inv ≫ (E.hom ≫ homologyMap (chainMap δ γ g hg) k) := (E.inv_hom_id_assoc _).symm
-      _=E.inv ≫ (A.hom ≫ D.hom) := congrArg (fun h => E.inv ≫ h) comm
-  exact eq.symm ▸ (inferInstance : IsIso witness.hom)
+  exact isIso_of_square E D A (homologyMap (chainMap δ γ g hg) k) comm
 
 end CriticalEmbedding.Coefficients.SignedCoverArrows

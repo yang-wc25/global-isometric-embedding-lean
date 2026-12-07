@@ -1,4 +1,9 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation
+import CriticalEmbedding.Coefficients.RealizedProductComparison
+import CriticalEmbedding.Coefficients.NativeMatchedProducts
+import CriticalEmbedding.Coefficients.RealizedRoomReadings
+import CriticalEmbedding.Coefficients.NativeMaterialDirectionRanks
 import CriticalEmbedding.Coefficients.NestedThomEvaluation
 import CriticalEmbedding.Coefficients.NestedFlagHomotopies
 import CriticalEmbedding.Coefficients.NestedFlagTransport
@@ -865,4 +870,10 @@ matched rectangles retain both physical supports and both lifted marks.
 The target evaluation comparison and its natural global Thom square
 remain to be proved. Countable physical four-direction charts keep the
 same selected raw parameter; the other bad strata remain separate.
+The whole retained large energy space has its original signed carrier
+augmentation, including nonzero polynomial centers. Matched products
+give the actual cross-domain vertex homotopy. Pointwise costalk readings
+calibrate every normal room without assuming that overlaps are connected.
+The original material direction ranks are transported to the same
+moving compression kernel before applying the four-direction recovery.
 -/

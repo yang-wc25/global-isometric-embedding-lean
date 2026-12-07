@@ -193,7 +193,9 @@ theorem lift_filling (k : ℕ) (x : (Cone f).X k) (closed : (Cone f).d k (k-1) x
     simp only [z,map_add,first_putFirst,first_putSecond,add_zero]
     apply injective k
     have hc : f.f k (first f k x)+L.d (k+1) k (second f (k+1) x)=0 := by
-      rw [← second_boundary,closed,map_zero]
+      rw [← second_boundary]
+      have closed₀ : (Cone f).d (k+1) k x=0 := closed
+      exact (congrArg (second f k) closed₀).trans (map_zero _)
     have hd : f.f k (K.d (k+1) k a)=L.d (k+1) k (second f (k+1) x) := by
       rw [← map_boundary f,ha,map_sub,boundary_squared,sub_zero]
     rw [map_neg,hd]
@@ -210,9 +212,10 @@ theorem collapse_homology (k : ℕ) : IsIso (homologyMap (collapse f g zero) k) 
   apply chain_isIso
   apply isIso_of_representatives_and_fillings
   · intro y
-    obtain ⟨x,hx,eq⟩ := lift_cycle f g zero exactAt injective surjective k y.val y.property
+    let y₀ : M.X k := y.val
+    obtain ⟨x,hx,eq⟩ := lift_cycle f g zero exactAt injective surjective k y₀ y.property
     refine ⟨⟨x,hx⟩,0,?_⟩
-    change M.d (k+1) k 0=y.val-(collapse f g zero).f k x
+    change M.d (k+1) k 0=y₀-(collapse f g zero).f k x
     rw [map_zero,eq,sub_self]
   · intro x hx
     obtain ⟨w,dw⟩ := hx
@@ -259,8 +262,18 @@ def fromDouble : doubleComplex U V A ⟶ T :=
       rintro ⟨a,b⟩
       change T.d (k+1) k (left.f (k+1) a+right.f (k+1) b)=
         left.f k (diffQ U A k a)+right.f k (diffQ V A k b)
-      rw [map_add,map_boundary left,map_boundary right,quotientComplex_d,quotientComplex_d]
-      rfl)
+      rw [map_add]
+      let a₀ : (quotientComplex U A).X (k+1) := a
+      let b₀ : (quotientComplex V A).X (k+1) := b
+      have da : (quotientComplex U A).d (k+1) k a₀=diffQ U A k a :=
+        congrArg (fun q : (quotientComplex U A).X (k+1) ⟶ (quotientComplex U A).X k => q a₀)
+          (quotientComplex_d U A k)
+      have db : (quotientComplex V A).d (k+1) k b₀=diffQ V A k b :=
+        congrArg (fun q : (quotientComplex V A).X (k+1) ⟶ (quotientComplex V A).X k => q b₀)
+          (quotientComplex_d V A k)
+      have ha := (map_boundary left (k+1) k a₀).trans (congrArg (left.f k) da)
+      have hb := (map_boundary right (k+1) k b₀).trans (congrArg (right.f k) db)
+      exact congrArg₂ (fun u v : T.X k => u+v) ha hb)
 
 def restrictLeft : quotientComplex (U∩V) A ⟶ T :=
   patchInclusion inter_subset_left A ≫ left
@@ -276,8 +289,9 @@ theorem overlap_fromDouble : overlapComplex U V A ≫ fromDouble U V A left righ
   apply LinearMap.ext
   change ∀ q : RelativeGroup (U∩V) A k, _
   intro q
-  change left.f k (patchMap inter_subset_left A k q)+right.f k (-patchMap inter_subset_right A k q)=
-    left.f k (patchMap inter_subset_left A k q)-right.f k (patchMap inter_subset_right A k q)
+  let a : (quotientComplex U A).X k := patchMap inter_subset_left A k q
+  let b : (quotientComplex V A).X k := patchMap inter_subset_right A k q
+  change left.f k a+right.f k (-b)=left.f k a-right.f k b
   rw [map_neg,sub_eq_add_neg]
 
 variable (H : _root_.Homotopy (restrictLeft U V A left) (restrictRight U V A right))
@@ -307,7 +321,9 @@ theorem glued_restricts (k : ℕ) :
       collapse (overlapComplex U V A) (additionComplex U V A) (overlap_addition U V A)) k= _
     rw [inr_collapse]
   unfold gluedSmallHomology
-  rw [← eq,← Category.assoc,Iso.hom_inv_id_assoc,← homologyMap_comp,inr_glue]
+  rw [← eq]
+  simp only [Category.assoc,Iso.hom_inv_id_assoc]
+  rw [← homologyMap_comp,inr_glue]
 
 def gluedOriginalHomology (oU : IsOpen U) (oV : IsOpen V) (cover : U∪V=univ) (k : ℕ) :
     (LocalRelativeHomology.integral k).obj (TopPair.ofSubset A) ⟶ T.homology k :=

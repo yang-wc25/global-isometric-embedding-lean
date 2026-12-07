@@ -17,7 +17,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients
 
-open Matrix Set MeasureTheory Module Continuation Function Incidence Manifold
+open Matrix Set MeasureTheory Module Continuation Function Incidence Incidence.LargeSupport Manifold
 open scoped BigOperators Classical ContDiff Topology AtlasParameterInstances
 
 section Projection
@@ -88,7 +88,7 @@ theorem fixedPlaneBoundedSparse_projection_null (C : ℕ) (hn : (absoluteBounded
     have honto : Surjective (fderiv ℝ (fun t => X₀ (t,y.2)) y.1) := by
       rw [show fderiv ℝ (fun t => X₀ (t,y.2)) y.1 = _ from (L₀.hasFDerivAt.comp y.1 hF.hasFDerivAt).fderiv]
       exact (restrictNamedFirsts_onto (D := RegisteredInputs L R U J) H hH).comp (hl y.1 y.2 hy.2)
-    let G := effectiveSampleRead (sparseWitnessRows star i z u)
+    let G := effectiveSampleRead (a := a) (sparseWitnessRows star i z u)
     have he (t : Fin p → ℝ) : T (X₀ (t,y.2)) = fun k j => registerSynthesis
         (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) (fun i j => w (.inr (.inr (.inl (i,j)))))
         (fun i j => w (.inr (.inr (.inr (.inl (i,j)))))) (fun i j => w (.inr (.inr (.inr (.inr (i,j))))))
@@ -119,7 +119,7 @@ theorem fixedPlaneRankTwo_of_commonExclusions (star : Fin v → Finset (Fin v))
   by_contra! hr
   have hD₀ : D ≠ 0 := by rintro rfl; simp at hr
   let φ := algebraMap ℝ ℂ
-  have hHc : (H.map φ).rank = a := by simpa using complexifyFullRowRank H (by simpa using hH)
+  have hHc : (H.map φ).rank = a := (complexifyFullRowRank H (hH.trans (Fintype.card_fin _).symm)).trans (Fintype.card_fin _)
   have hs₀ : (D.map φ).IsSymm := by
     ext i j
     exact congrArg φ (hD.apply i j)
@@ -127,7 +127,8 @@ theorem fixedPlaneRankTwo_of_commonExclusions (star : Fin v → Finset (Fin v))
     simp only [Matrix.map_apply,hsupport i j hh,map_zero]
   have hzero' := congrArg (fun M : Matrix (Fin a) (Fin a) ℝ => M.map φ) hzero
   have hzeroC : ((H.map φ)*(P.map φ))*(D.map φ)*((H.map φ)*(P.map φ)).transpose = 0 := by
-    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hzero'
+    have tr : (H*P).transpose.map φ=((H*P).map φ).transpose := rfl
+    simpa only [tr,Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hzero'
   have h₁₆ := hc.2 a ha (H.map φ) hHc (D.map φ) hs₀ hsup hzeroC
   have hsmall := (realMatrixRank_le_complexRank D).trans h₁₆
   exact hs D hD hD₀ hsupport (by omega) (by omega) hzero
@@ -380,14 +381,16 @@ theorem ae_rewrittenFixedPlaneRankTwo
       (orderedFirstRead b names (readJoint j c (z,x))))) = _
     rw [hout,jointFullMaterial_eq_actualSparseColumns]
     exact (realSparseMaterialColumns_map _ _ _).symm
-  have hG : ((planes k).map φ).rank = a := by simpa using complexifyFullRowRank (planes k) (by simpa using hplanes k)
+  have hG : ((planes k).map φ).rank = a := (complexifyFullRowRank (planes k) ((hplanes k).trans (Fintype.card_fin _).symm)).trans (Fintype.card_fin _)
   have hsym : (Z.map φ).IsSymm := by ext i l; exact congrArg φ (hZ.apply i l)
   have hz := congrArg (fun X : Matrix (Fin a) (Fin a) ℝ => X.map φ) hzero
   have hmax : Z.rank ≤ 10000 := by
     by_contra! h₂
     apply hL (mem_iUnion.mpr ⟨((j,c),g),(z,x),⟨⟨mem_univ _,hx⟩,(planes k).map φ,hG,Z.map φ,hsym,
       h₂.trans_le (realMatrixRank_le_complexRank Z),fun i b hh => by simp [Matrix.map_apply,hgraph i b hh],?_⟩,rfl⟩)
-    simpa only [hP,Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hz
+    have tr : ((planes k)*P j c (t,x)).transpose.map φ=
+        (((planes k)*P j c (t,x)).map φ).transpose := rfl
+    simpa only [hP,tr,Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hz
   by_contra! hr
   have hne : Z ≠ 0 := by rintro rfl; simp at hr
   exact hS (mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨((j,c),g),(t,x),⟨⟨mem_univ _,hx⟩,Z,hZ,hne,hgraph,

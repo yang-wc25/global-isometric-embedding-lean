@@ -135,6 +135,61 @@ private theorem inactive_funded_row {W : Type*} [Fintype W]
   · change w t*(tableFirst layout enabled (old c) (fallback c) (name t) (ordinaryVertex z)*_)=0
     rw [ordinary_entry,if_neg h,zero_mul,mul_zero]
 
+private theorem ambient_combination_symmetric {W : Type*} [Fintype W]
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enabled : Fin 2 → Prop) (c : Edge inc → ℝ)
+    (name : Fin q ≃ FullName (Name inc W) Q T) (w : Fin q → ℝ) :
+    (combination (fundedSquares layout enabled c name) w).IsSymm := by
+  ext i j
+  change (∑ k,w k • fundedSquares layout enabled c name k) j i =
+    (∑ k,w k • fundedSquares layout enabled c name k) i j
+  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+  exact Finset.sum_congr rfl (fun k _ => congrArg (fun z : ℝ => w k*z) (mul_comm _ _))
+
+private theorem ambient_graph_rows {W : Type*} [Fintype W]
+    (hn : 9≤n) (pos : 0<n) (e : Fin v ≃ PhysicalVertices n W)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
+    (enabled : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j,c j≠0)
+    (name : Fin s ≃ FullPositions n pos W) :
+    let Δ := extendedDegree (oldDegree n)
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let B := fundedSquares layout enabled c name
+    ∃ whole : Fin v → Finset (Fin v),(∀ i,(whole i).card≤Δ+1) ∧
+      (∀ j : OldLine n,e.symm (.inl (.inl j))∈whole (e.symm (.inl (.inl j)))) ∧
+      (∀ w : Fin s → ℝ,((combination B w).submatrix e e).IsSymm ∧
+        ∀ i j,j∉whole i → combination B w (e i) (e j)=0) ∧
+      ∀ w : Fin s → ℝ,(activeOrdinary name w).card≤39*n →
+        ∃ g : SparseStarMenu n v 6000000000 Δ,
+          (∀ j : OldLine n,e.symm (.inl (.inl j))∈g.val (e.symm (.inl (.inl j)))) ∧
+          ∀ i j,j∉g.val i → combination B w (e i) (e j)=0 := by
+  intro Δ layout B
+  let S := fullStar (oldStar (oldIncidence pos)) layout
+  let whole (i : Fin v) := (S (e i)).map e.symm.toEmbedding
+  have degree (i : Fin v) : (whole i).card≤Δ+1 := by
+    rw [show (whole i).card=(S (e i)).card from Finset.card_map _]
+    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
+  have closed (j : OldLine n) : e.symm (.inl (.inl j))∈whole (e.symm (.inl (.inl j))) := by
+    apply Finset.mem_map.mpr
+    refine ⟨.inl (.inl j),?_,rfl⟩
+    rw [e.apply_symm_apply]
+    exact Finset.mem_image.mpr ⟨.inl j,Finset.mem_insert_self _ _,rfl⟩
+  have support (w : Fin s → ℝ) (i j : Fin v) (hj : j∉whole i) : combination B w (e i) (e j)=0 :=
+    baseline_supported layout enabled c hc name w (e i) (e j)
+      (fun h => hj (Finset.mem_map.mpr ⟨e j,h,e.symm_apply_apply j⟩))
+  refine ⟨whole,degree,closed,fun w => ⟨(ambient_combination_symmetric layout enabled c name w).submatrix e,support w⟩,?_⟩
+  intro w active
+  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
+  apply trim_rewritten_rows hn split (activeOrdinary name w) whole ((combination B w).submatrix e e)
+    (fun j : OldLine n => e.symm (.inl (.inl j))) degree closed _ (support w) _ (special_card_le pos) active
+  · intro j z he
+    change splitOrdinary (e (e.symm (.inl (.inl j))))=Sum.inl z at he
+    rw [e.apply_symm_apply] at he
+    cases he
+  · intro i z he hz j
+    have eq : e i=ordinaryVertex z := splitOrdinary.injective he
+    change combination B w (e i) (e j)=0
+    rw [eq]
+    exact inactive_funded_row layout enabled c name w z hz (e j)
+
 /-- The graph used in the actual registered sparse-jet test. The
 short branch bounds the number of original unrelated positions.
 Both bounds hold on the same menu element, with the published absolute
@@ -157,64 +212,30 @@ theorem rewritten_row_graph_with_line_diagonals (hn : 9 ≤ n) (pos : 0 < n)
           (∀ j : OldLine n, e.symm (.inl (.inl j)) ∈ g.val (e.symm (.inl (.inl j)))) ∧
           ∀ i k, k ∉ g.val i → D w i k = 0 := by
   intro Δ layout f B D
-  let E₀ := Edge (oldIncidence pos)
-  let W := I₀ ⊕ E₀
-  let allName := (Fintype.equivFin (FullPositions n pos W)).symm
+  let W := I₀ ⊕ Edge (oldIncidence pos)
+  let s := Fintype.card (FullPositions n pos W)
+  let full : Fin s ≃ FullPositions n pos W := (Fintype.equivFin _).symm
   let reduced := name.trans (fullEquiv (inc := oldIncidence pos) o)
-  let u (w : Fin q → ℝ) := ambientCoefficient (nameInclusion o reduced allName) w
-  let allB := fundedSquares layout enabled c allName
-  have hpad (w : Fin q → ℝ) : paddedSquare f (combination B w) = combination allB (u w) :=
-    padded_funded_table layout enabled c o reduced allName w
-  let K (w : Fin q → ℝ) := activeOrdinary allName (u w)
-  let split : Fin v ≃ W ⊕ PhysicalVertices n Empty := e.trans splitOrdinary
-  let S := fullStar (oldStar (oldIncidence pos)) layout
-  let whole (i : Fin v) := (S (e i)).map e.symm.toEmbedding
-  have hdeg (i : Fin v) : (whole i).card ≤ Δ+1 := by
-    rw [show (whole i).card = (S (e i)).card from Finset.card_map _]
-    exact (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr (e i)).trans (by omega)
-  have hsup (w : Fin q → ℝ) (i j : Fin v) (hj : j ∉ whole i) : D w i j = 0 := by
-    change paddedSquare f (combination B w) (e i) (e j) = 0
-    rw [hpad]
-    exact baseline_supported layout enabled c hc allName (u w) (e i) (e j) fun h =>
-      hj (Finset.mem_map.mpr ⟨e j,h,e.symm_apply_apply j⟩)
-  have hline (j : OldLine n) : e.symm (.inl (.inl j)) ∈ whole (e.symm (.inl (.inl j))) := by
-    apply Finset.mem_map.mpr
-    refine ⟨.inl (.inl j), ?_, rfl⟩
-    rw [e.apply_symm_apply]
-    exact Finset.mem_image.mpr ⟨.inl j, Finset.mem_insert_self _ _, rfl⟩
-  refine ⟨whole,hdeg,hline,fun w => ⟨?_,hsup w⟩,?_⟩
-  · change ((paddedSquare f (combination B w)).submatrix e e).IsSymm
-    rw [hpad]
-    apply Matrix.IsSymm.submatrix
-    ext i j
-    change (∑ k, u w k • allB k) j i = (∑ k, u w k • allB k) i j
-    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
-    apply Finset.sum_congr rfl
-    intro k _
-    change u w k * (_ * _) = u w k * (_ * _)
-    ring
+  let u (w : Fin q → ℝ) : Fin s → ℝ := ambientCoefficient (nameInclusion o reduced full) w
+  let fullB := fundedSquares layout enabled c full
+  have padded (w : Fin q → ℝ) : D w=(combination fullB (u w)).submatrix e e :=
+    congrArg (fun X => Matrix.submatrix X e e) (padded_funded_table layout enabled c o reduced full w)
+  obtain ⟨whole,degrees,closed,support,short⟩ := ambient_graph_rows hn pos e l r hl hr enabled c hc full
+  refine ⟨whole,degrees,closed,?_,?_⟩
+  · intro w
+    rw [padded w]
+    exact support (u w)
   · intro w hw
     have hA : Fintype.card (RetainedPlanePoint n)≤36*n := by
       have h := oldVertexCount_le pos
       rw [Nat.card_sum,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
       omega
-    have hcount : (K w).card≤39*n := by
-      have h := padded_active_bound o reduced allName w
-      rw [show genuineActive o reduced w=activeOrdinary name w from genuineActive_original o name w,
-        activeOrdinary_card] at h
-      change (K w).card ≤ _ at h
-      omega
-    apply trim_rewritten_rows hn split (K w) whole (D w)
-      (fun j : OldLine n => e.symm (.inl (.inl j))) hdeg hline _ (hsup w) _ (special_card_le pos) hcount
-    · intro j z he
-      change splitOrdinary (e (e.symm (.inl (.inl j))))=Sum.inl z at he
-      rw [e.apply_symm_apply] at he
-      cases he
-    · intro i z he hz j
-      have eq : e i=ordinaryVertex z := splitOrdinary.injective he
-      change paddedSquare f (combination B w) (e i) (e j)=0
-      rw [hpad,eq]
-      exact inactive_funded_row layout enabled c allName (u w) z hz (e j)
+    have hcount := padded_active_bound o reduced full w
+    rw [show genuineActive o reduced w=activeOrdinary name w from genuineActive_original o name w,
+      activeOrdinary_card] at hcount
+    have count : (activeOrdinary full (u w)).card≤39*n := (hcount.trans (Nat.add_le_add hw hA)).trans (by omega)
+    obtain ⟨small,hline,hzero⟩ := short (u w) count
+    exact ⟨small,hline,fun i j hj => (congrArg (fun X : Matrix (Fin v) (Fin v) ℝ => X i j) (padded w)).trans (hzero i j hj)⟩
 
 /-- The original graph interface with the same absolute inventory. -/
 theorem rewritten_row_graph (hn : 9 ≤ n) (pos : 0 < n)
