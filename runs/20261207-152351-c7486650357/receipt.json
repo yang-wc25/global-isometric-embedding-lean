@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:29:34Z",
+  "commit_sha": "94ed9ca497f7d7188ca9c13297ed181e81d51be1",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 128,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.Mainline",
+    "CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial",
+    "CriticalEmbedding.SignedPencils.P03.NativeSignedIndexWindow",
+    "CriticalEmbedding.SignedPencils.P03.OriginalEnergyMaterialAtlas",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredPacketColumnFirstJet"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.absolute_realPencil_corank96",
+    "CriticalEmbedding.SignedPencils.P03.measured_residual_bounds_change_basis",
+    "CriticalEmbedding.SignedPencils.P03.measured_signed_label_inputs_change_basis",
+    "CriticalEmbedding.SignedPencils.P03.registered_signed_groups_from_local_coordinates",
+    "CriticalEmbedding.SignedPencils.P03.nativeBasicRankWindow_signed_inputs_and_indices",
+    "CriticalEmbedding.SignedPencils.P03.elect_native_signed_index_window",
+    "CriticalEmbedding.SignedPencils.P03.phaseOne_masked_square_seed_iff",
+    "CriticalEmbedding.SignedPencils.P03.original_energy_material_atlas_ae",
+    "CriticalEmbedding.SignedPencils.P04.exists_registered_packet_frame_transport",
+    "CriticalEmbedding.SignedPencils.P04.registered_material_entry_velocity_jet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/Mainline.lean": {
+      "bytes": 10355,
+      "git_blob_sha": "4496b9c2a6dac8b50b9d70a8eb51cff49cbbc6d5"
+    },
+    "CriticalEmbedding/SignedPencils/P03/RegisteredSignedMaterial.lean": {
+      "bytes": 12289,
+      "git_blob_sha": "7754e15df7762df844653a9213c98a97c402a663"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeSignedIndexWindow.lean": {
+      "bytes": 22102,
+      "git_blob_sha": "51b20d0a992c06c096f067a72286c76b5bace231"
+    },
+    "CriticalEmbedding/SignedPencils/P03/OriginalEnergyMaterialAtlas.lean": {
+      "bytes": 10617,
+      "git_blob_sha": "6d96e4aa2d2a8afbcec6c9c58b8861c14cc13b2e"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredPacketColumnFirstJet.lean": {
+      "bytes": 11833,
+      "git_blob_sha": "5fe68ec0948de16d23d246e572b41b4516d37668"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.Mainline CriticalEmbedding.SignedPencils.P03.RegisteredSignedMaterial CriticalEmbedding.SignedPencils.P03.NativeSignedIndexWindow CriticalEmbedding.SignedPencils.P03.OriginalEnergyMaterialAtlas CriticalEmbedding.SignedPencils.P04.RegisteredPacketColumnFirstJet",
+      "exit_code": 1,
+      "duration_sec": 324.69,
+      "output_bytes": 1336696
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 348.82
+}
