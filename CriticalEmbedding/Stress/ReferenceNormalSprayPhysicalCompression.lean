@@ -1,3 +1,4 @@
+import CriticalEmbedding.Stress.ReferenceNormalSectionApproximation
 import CriticalEmbedding.Stress.ReferenceNormalSprayRankNeighborhood
 import CriticalEmbedding.Stress.KernelSurjectivityPersistence
 import CriticalEmbedding.Foundations.Phase1.StressBundleCore
@@ -213,5 +214,84 @@ theorem referenceNormalSprayGlobalFamily_exists_physical_compression_ball
   intro q hq z
   have hd := hgood q (Metric.ball_subset_ball (min_le_left δ η) hq)
   exact ⟨hd.1 z.1 ⟨z,rfl⟩, hηball q (Metric.ball_subset_ball (min_le_right δ η) hq) z (mem_univ z), hd.2 z⟩
+
+/-- The actual full spray conclusion, kept as a reducible proposition so the
+moving-fiber instances are elaborated before the existential seed binder. -/
+private abbrev continuousPhysicalSprayConclusion
+    (p : ℕ) (f : M → Amb) (R χ : Label → Y → ℝ)
+    (r : Z p → Label → Fin 2 → En 4)
+    (held : (z : Z p) → V z.1.1 →L[ℝ] Held)
+    (row : (z : Z p) → Label → V z.1.1 →L[ℝ] ℝ)
+    (A : Label → Y → En 4 →L[ℝ] Amb) : Prop :=
+    let S := fun y : Y ↦ normalSpace (I := 𝓡 n) f y.1
+    let rowK := fun z i ↦ (row z i).comp (held z).ker.subtypeL
+    let Ω := referenceNormalSprayGlobalFamily (I := 𝓡 n) f (Prod.fst : Y → M) R χ A
+    ∃ hΩ : ∀ q y i v, Ω q y i v ∈ S y,
+      let B := fun q y i ↦ ((Ω q y i).codRestrict (S y) (hΩ q y i)).toLinearMap
+      let G := fun z (q : Raw) i j ↦ B q z.1 i (r z i j)
+      let C := fun z (q : Raw) ↦ ∑ i : Label, (rowK z i).smulRight (G z q i 0)
+      ContMDiff (𝓘(ℝ,Raw).prod PulseModel) 𝓘(ℝ,Raw) ∞ (fun a : Raw × Y ↦ Ω a.1 a.2) ∧
+      (∀ y i, Ω 0 y i = A i y) ∧ (∀ q y i, Phase1.energySq (B q) y i = R i y ^ 2) ∧
+      ∃ ε > 0, ∀ q ∈ Metric.ball (0 : Raw) ε, ∀ z : Z p,
+        (∀ i, Phase1.rankAtLeastThree (B q) z.1 i) ∧ Function.Surjective (C z q) ∧
+        HasFDerivAt (G z) (fderiv ℝ (G z) q) q ∧ Function.Surjective (fderiv ℝ (G z) q)
+
+/-- Smooth a continuous table on the material-pulse space and obtain one raw
+parameter ball for its actual normal spray at every physical mark. -/
+theorem referenceNormalSprayGlobalFamily_exists_physical_compression_ball_of_continuous_section
+    [T2Space M] [CompactSpace M] (p : ℕ) (f : M → Amb)
+    (hf : ContMDiff (𝓡 n) 𝓘(ℝ,Amb) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv (𝓡 n) 𝓘(ℝ,Amb) f x))
+    (R χ : Label → Y → ℝ) (A₀ : Label → Y → En 4 →L[ℝ] Amb)
+    (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff PulseModel 𝓘(ℝ) ∞ (R i))
+    (hχ : ∀ i, ContMDiff PulseModel 𝓘(ℝ) ∞ (χ i))
+    (hA : ∀ i, Continuous (A₀ i))
+    (hn₀ : ∀ i y v, A₀ i y v ∈ normalSpace (I := 𝓡 n) f y.1)
+    (henergy : ∀ i y, seedColumnEnergy (A₀ i y) = R i y ^ 2)
+    (hrank : ∀ i y, 3 ≤ Module.finrank ℝ (A₀ i y).toLinearMap.range)
+    {S₀ O : Set Y} (hS : IsClosed S₀) (hO : O ∈ 𝓝ˢ S₀)
+    (hAO : ∀ i, ContMDiffOn PulseModel 𝓘(ℝ, En 4 →L[ℝ] Amb) ∞ (A₀ i) O)
+    (r : Z p → Label → Fin 2 → En 4) (hr : ∀ i j, Continuous (fun z ↦ r z i j))
+    (hlin : ∀ z i, LinearIndependent ℝ (r z i)) (hplateau : ∀ z : Z p, ∀ i, χ i z.1 = 1)
+    (held : (z : Z p) → V z.1.1 →L[ℝ] Held) (row : (z : Z p) → Label → V z.1.1 →L[ℝ] ℝ)
+    (hh : Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] Held) (E := HomTo Held) z.1.1 (held z)))
+    (hrow : ∀ i, Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] ℝ) (E := HomTo ℝ) z.1.1 (row z i)))
+    (hheld : ∀ z, Function.Surjective (held z)) (η : ℝ) (hη : 0 < η) :
+    let S := fun y : Y ↦ normalSpace (I := 𝓡 n) f y.1
+    let rowK := fun z i ↦ (row z i).comp (held z).ker.subtypeL
+    let C₀ := fun z ↦ ∑ i : Label, (rowK z i).smulRight
+      (((A₀ i z.1).codRestrict (S z.1) (hn₀ i z.1)) (r z i 0))
+    (∀ z, Function.Surjective (C₀ z)) →
+    ∃ (A' : Label → Y → En 4 →L[ℝ] Amb) (hn' : ∀ i y v, A' i y v ∈ S y),
+      ContMDiff PulseModel 𝓘(ℝ,Raw) ∞ (fun y i ↦ A' i y) ∧
+      (∀ i y, seedColumnEnergy (A' i y) = R i y ^ 2) ∧
+      Set.EqOn (fun y i ↦ A' i y) (fun y i ↦ A₀ i y) S₀ ∧
+      (∀ y, dist (fun i ↦ A' i y) (fun i ↦ A₀ i y) < η) ∧
+      (∀ i y, 3 ≤ Module.finrank ℝ
+        ((A' i y).codRestrict (S y) (hn' i y)).toLinearMap.range) ∧
+      continuousPhysicalSprayConclusion p f R χ r held row A' := by
+  classical
+  letI : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
+  letI : CompactSpace Real.Angle := inferInstanceAs (CompactSpace (AddCircle (2 * Real.pi)))
+  intro S rowK C₀ hseed
+  have hApprox := referenceNormalSpray_exists_smooth_admissible_normal_section_approximation
+      (n := n) (M := M) (N := 2*n-1) (k := (n-2)*(n-1)/2)
+      («Y» := Y) («Z» := Z p) (Lab := Label)
+      (IY := PulseModel) f hf hinj (Prod.fst : Y → M) contMDiff_fst
+      (Prod.fst : Z p → Y) continuous_fst R hRs hR A₀ hA hn₀ henergy hrank hS hO hAO
+      held row hh hrow hheld (fun z i ↦ r z i 0) (fun i ↦ hr i 0) η hη hseed
+  obtain ⟨A', hn', hsmooth, hprescribed, hfixed, hclose, hrank', hbare⟩ := hApprox
+  have hnormalRank (i : Label) (y : Y) : 3 ≤ Module.finrank ℝ
+      ((A' i y).codRestrict (S y) (hn' i y)).toLinearMap.range := by
+    let B := ((A' i y).codRestrict (S y) (hn' i y)).toLinearMap
+    have heq : Module.finrank ℝ B.range = Module.finrank ℝ (A' i y).toLinearMap.range := by
+      change Module.finrank ℝ B.range = Module.finrank ℝ ((S y).subtype.comp B).range
+      rw [LinearMap.range_comp, Submodule.finrank_map_subtype_eq]
+    exact (hrank' i y).trans_eq heq.symm
+  refine ⟨A', hn', hsmooth, hprescribed, hfixed, hclose, hnormalRank, ?_⟩
+  exact referenceNormalSprayGlobalFamily_exists_physical_compression_ball
+    p f hf hinj R χ A' hR hRs hχ (contMDiff_pi_module_iff.1 hsmooth)
+    (fun y i ↦ hn' i y) (fun y i ↦ hprescribed i y) r hr hlin hplateau
+    (fun z i ↦ hnormalRank i z.1) held row hh hrow hheld hbare
 
 end CriticalEmbedding.Stress
