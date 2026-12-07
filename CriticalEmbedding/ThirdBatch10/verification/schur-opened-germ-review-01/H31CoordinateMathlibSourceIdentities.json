@@ -1,0 +1,50 @@
+{
+  "repository": "leanprover-community/mathlib4",
+  "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "tree": "0db52fa68e6b0c5b917c22bc6383325391a00610",
+  "scope": "Seven sources independently read for H31FixedCoordinateFloorIndependentReview.md. Byte lengths and Git objects were matched to the pinned selection at that time. This identity export reads existing metadata only.",
+  "sources": [
+    {
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "bytes": 64696,
+      "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825"
+    },
+    {
+      "path": "Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "bytes": 20960,
+      "git_blob": "3d6cb1a2031a8745b122acae3c3b9b7ddcb4a73f",
+      "sha256": "4e9fe6ea155c453158432d02e291ece4458b4fd331bdac00c3030e7537ab1e28"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+      "bytes": 37378,
+      "git_blob": "2621b1116ba3fe77f7c9b9be75282a880e893b87",
+      "sha256": "29f678fceb142dc3500bef1cd6a0d6a18dbc4d20d2310c3c963a53cba5dfe4fe"
+    },
+    {
+      "path": "Mathlib/LinearAlgebra/Basis/Defs.lean",
+      "bytes": 26278,
+      "git_blob": "2ee7891416af36057024358ad90b421b1a96e5db",
+      "sha256": "c7515a8d80da8d0135ebfdb919919a03be684aaa0e8e8b325598f8e6757370c0"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Bilinear.lean",
+      "bytes": 24642,
+      "git_blob": "756ecf959ff2430a658240b409efae3654e464fe",
+      "sha256": "5c4b2d1576adb8fb6637c468c928c82c5a5b9314da1d28664dc856cdfc27a701"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Operator/Basic.lean",
+      "bytes": 24631,
+      "git_blob": "ffedd6397bdf56958e879e88d3866be44fc7ea2e",
+      "sha256": "d5c7fc14d700c8d82ba29bce7db2f3a8108b34207e56e7c787700311679581db"
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Group/Constructions.lean",
+      "bytes": 18857,
+      "git_blob": "c235ae0a140a13bced3ce44a75290bebf3c251f7",
+      "sha256": "098a249c756acb481b5ca22d6563e3f21e29dd7318689034eabaf971a12e1216"
+    }
+  ]
+}

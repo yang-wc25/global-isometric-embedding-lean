@@ -1,0 +1,202 @@
+{
+  "schema": "tb10-opened-schur-root-review-v1",
+  "classification": "STATIC_MATHEMATICS_AND_FIXED_SOURCE_REUSE_ONLY",
+  "source_observation_main": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "original_claim": "ThirdBatch10 N01/C5/A1 consumer and actual-source-law review; continued in existing Issue 1",
+  "no_new_node_or_formal_signature": true,
+  "original_owners": [
+    "SignedPencils P04.01.c-d",
+    "SignedPencils P04.02.b-c",
+    "SignedPencils P04.03.b",
+    "ThirdBatch08 actual sampling/physical readout",
+    "ThirdBatch01 unique shared recovery coordination"
+  ],
+  "review_versions": {
+    "current": "H31OpenedSchurGermReview03.md",
+    "preserved": [
+      "H31OpenedSchurGermReview01.md",
+      "H31OpenedSchurGermReview02.md",
+      "H31OpenedSchurIndependentReview.md"
+    ],
+    "status": "The first local orthogonal-complement draft and its initial independence questions are historical. Review02 supplies the fixed-complement global affine construction; Review03 discharges right and actual-left independence and removes the unnecessary whole auxiliary-space identification. None was a Lean declaration.",
+    "root_complete_notes": 14,
+    "independent_checks": [
+      "H31OpenedSchurIndependentReview.md",
+      "H31OpenedSchurIndependentReview03.md",
+      "H31PositiveRadialScaleIndependentReview.md",
+      "H31PhysicalInputIndependentReview.md",
+      "H31FixedCoordinateFloorIndependentReview.md",
+      "P04HighGroupAvoidanceIndependentReview.md",
+      "P04BorderedMinorIndependentReview.md"
+    ]
+  },
+  "exact_math": {
+    "central_certificate": "Re Gram(a,a)>0 forces the two real reference right covectors to be independent and xi0 nonzero. A dependent pair gives X=z XR,F=z FR with real tables, hence Re Gram=0. If an actual row vanishes, both contracted columns vanish. Tests I(a,-),R(a,-),R(c0,-) then prove the three actual K-dual rows independent without surjectivity of red or T isomorphic to the actual cokernel.",
+    "remaining_high_point_kernel_tests": "Each of the two right covectors must be in the actual pencil kernel. The three actual rows must annihilate the actual range. Equivalently, after inverse Riesz, each selected stress has Q xi0=0. The existing named Riesz lemma assumes an inner product on N; the same elementary pairing proof for the normed pencil uses only the actual inner product on K, and introduces no N inner product.",
+    "global_Schur_input": "The three independent cokernel rows give a single j with C_s j=id for every real s. P_s=id-j C_s is globally affine. For a fixed complement to the actual right two-plane, Z_s=P_s J pi has exactly the selected right kernel and left annihilator. Z_s derivative is a nonzero rank-one map. (k,s) maps to k Z_s is globally smooth and center-line zero, directly matching the existing P04 Schur-family lift. The actual lift equality and ordinary-chart inverse are still local.",
+    "derivative_directions": "At fixed positive opening, DS(theta) theta'=k Z' and the genuine chart inverse give the displayed angular speed lower bound. A ratio gradient lower bound instead uses an upper bound K on the same actual angular curve speed. No opening-uniform ordinary-chart constant is obtained as k tends to zero.",
+    "coordinate_floor": "For a real d-dimensional basis e, use C_e=d*norm(e.equivFunL). Chain rule and the basis operator-norm bound elect one coordinate with absolute derivative at least m/(K*C_e). C1 continuity preserves a strict half-floor on a smaller ambient neighborhood. A1 scales it once by its positive affine factor. Compact parameters generally require a finite menu of coordinates and patches, not one universal axis.",
+    "physical_substitution": "For one fixed real material record pstar and xstar, set Bhat=B(pstar,xstar), Hmetric=H(pstar), and Dshape=fderiv (x maps to B(pstar,x)) xstar. With the same contractions and Riesz stresses, H31's raw X/F are literally the fixed-material readings. If inputs were fixed independently, only the 4*card(iota) relevant force contractions must agree at each comparison parameter, not the entire Dshape operator. This uses the material partial derivative, never the diagonal derivative.",
+    "germ_and_gauge": "Use the same actual opened root/readout germ. Positive radial scaling multiplies Gram by lambda and preserves the ratio; absolute signed roots and shifted divisors scale and need a positive lower radial bound. An orientation-preserving real left basis change preserves ratio; an orientation-reversing one takes its reciprocal and pays its square in the derivative. Positive Gram excludes the conjugate root only after the actual real compatibility polynomial and branch are identified. Raw Gram positivity alone does not supply the rank-three evaluation condition.",
+    "generic_election_reuse": "MaximalRankExtraction already supplies the nonzero coefficient combination of rank at most two, including the zero resulting form. Numeric.lean already supplies 3916,4369 and election_cost for n>=12000. This is one original numerical condition, not Theorem1's threshold. No replacement arithmetic lemma is added.",
+    "bordered_equations": "For a fixed ordered principal pivot I, append u and v to define E_uv=det M_(I,u),(I,v). Rank-k relevant points make all these degree-k+1 polynomial minors vanish. On det A nonzero, E=det(A)*Schur, so at a relevant zero dE=det(A)*dSchur. Symmetric upper entries cost at least3916; skew strict upper entries cost4371, with two projective witness dimensions charged once per skew-type group. The zero combination uses the empty pivot.",
+    "joint_projection": "Use the existing finite_parameter_avoidance for the same joint parameter family and the augmented mark space. A mix with h alternating groups has at least3916*(G-h)+4371*h equations and mark dimension(2*n+p)+2*h. Actual simultaneous derivative rank, common smooth domains, chart coverage and retention of earlier exclusions are still required. Separate group surjections do not prove the joint rank. Polynomial minors remove matrix denominators, not local physical-frame domains. Closed pulse endpoints need their strata or a justified open extension.",
+    "normal_speed": "The installed normal velocity bound norm(E A e)>=norm(pi_w e) is separate from angular speed and from the two spectral roots; it requires the same true weak plane and its lower bound."
+  },
+  "scope_and_sources": {
+    "evidence_roster_records": 49,
+    "evidence_roster_bytes": 960322,
+    "source_roster_is_not_recursive_native_closure": true,
+    "root_current_global_archive_full_reads": [
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Upgrade/Upgrade/RankQSchur.lean",
+        "bytes": 5104,
+        "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+        "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a"
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Upgrade/Upgrade/RankQSchurRank.lean",
+        "bytes": 6997,
+        "git_blob": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+        "sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778"
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean",
+        "bytes": 11187,
+        "git_blob": "929963b55900a4d21d2c19c3e50d5eeaa1eac007",
+        "sha256": "b5e8a1c3c4b336b4cae82f3aac23efd4922e717773eb6caecd11100b881ff2d3"
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean",
+        "bytes": 3600,
+        "git_blob": "f4018933922524a993ffc642f57fc8cbddc038b0",
+        "sha256": "a7d0b7ede0b3db491960934c84cfe588cb3d492d35d25f02cb2efe0cb59973b3"
+      },
+      {
+        "repository": "yang-wc25/global-embedding-lean",
+        "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+        "bytes": 1878,
+        "git_blob": "291e193832e830dfc57b9943dcad15858c0ea080",
+        "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+      }
+    ],
+    "root_confirmed_SignedPencils_tree": "c7409a9de20a28eec5d719b98cccf977a4469588",
+    "verified_canonical_Numeric": "ca325250e13d7fa3f1e67aec74b3cb44657ea4ed",
+    "verified_canonical_MaximalRankExtraction": "6d4d7458a5f629afde38edbae08c4d0ac79ef010",
+    "external_source_calls_during_publication_readbacks": "To be recorded by actual PRE/POST receipts; the frozen source roster is unchanged."
+  },
+  "coordination": {
+    "root_fresh_main": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+    "actual_advance_from_prior_publication": [
+      "8bced40fb23f66c52b12c86059a5c4381557189d",
+      "c260fa11615315c4cb16bdb68c2e2974a26d193f",
+      "4d46e3c507363dc5402d2eea51b80daa95cb9e87"
+    ],
+    "changed_foreign_paths": 55,
+    "foreign_owners_preserved": [
+      "ThirdBatch01",
+      "ThirdBatch09"
+    ],
+    "actual_claim_delta_ids": [
+      7472814510,
+      7472818205,
+      7472862916,
+      7472976781,
+      7473018339,
+      7473041270,
+      7473161348
+    ],
+    "prior_publication_Issue": 7472814510,
+    "prior_publication_original_records": 4,
+    "prior_publication_original_bytes": 10392,
+    "no_new_branch_or_force_or_team_or_schedule": true
+  },
+  "native_boundary": {
+    "actual_lightweight_observation": {
+      "observed_utc": "2026-12-07T05:54:59.301822+00:00",
+      "tool_chunk": "616c55",
+      "tool_exit": 0,
+      "method": "lstat only",
+      "paths": [
+        {
+          "path": "/workspace/scratch/e114f55accdf",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/scratch/e114f55accdf/repo",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/dev/shm/tb10-recovered-03-e114f55accdf",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/shared/critical-lean-build.lock",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/shared/lean435-build.lock",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+          "errno": 2,
+          "status": "ENOENT"
+        },
+        {
+          "path": "/workspace/shared/critical-lean-staging-20261207-1adacf27",
+          "errno": 2,
+          "status": "ENOENT"
+        }
+      ],
+      "new_locks": 0,
+      "new_native": 0,
+      "old_terminal_exit": "UNKNOWN",
+      "old_lock_release": "UNOBSERVED"
+    },
+    "original_shared_recovery_owner": "ThirdBatch01; original STAGING plan only",
+    "original_B06_first_gate": "lake build CriticalEmbedding.NewBatch06.SpectralRatio",
+    "B06_execution_spec": "DRAFT_NOT_AUTHORIZED",
+    "latest_platform_index_only": "1656 source names and 6624 facet names found; 8280 member content hashes remain unpaid. Original shared STAGING coordinator was asked in Issue7472814510 to emit them during its unique data pass.",
+    "original_A1_exit_and_old_lock_release": "UNKNOWN",
+    "new_canonical_Lean": 0,
+    "new_Lean_body_edits": 0,
+    "new_public_declarations": 0,
+    "new_native_commands": 0,
+    "new_axiom_outputs": 0,
+    "accepted_own_public_theorems": 2,
+    "accepted_own_anonymous_consumers": 4,
+    "unpaid": [
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C5.A1",
+      "J6d",
+      "J6e",
+      "whole-project theorem and dependency build",
+      "actual printed theorem type and axioms"
+    ],
+    "fatal_counterexample_verified": false,
+    "Theorem1": "OPEN"
+  }
+}

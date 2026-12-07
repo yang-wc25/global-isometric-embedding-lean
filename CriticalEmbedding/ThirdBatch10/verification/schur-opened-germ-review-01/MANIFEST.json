@@ -1,0 +1,193 @@
+{
+  "schema": "tb10-opened-schur-review-manifest-v1",
+  "source_observation_base": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "scope": "New source-review directory plus append-only owner README; no new claim or formal body",
+  "path_prefix": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/",
+  "changed_file_count_including_this_manifest": 21,
+  "nonself_file_count": 20,
+  "nonself_bytes": 166454,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview01.md",
+      "bytes": 6550,
+      "git_blob": "2e138e325779799b565bcbec56dec3779eeb7159",
+      "sha256": "323015f1610d308229f549d0c1bd118f131a80d226884ac89f8516aa036c668f",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview02.md",
+      "bytes": 7358,
+      "git_blob": "120faf0158e82c4f90c875cc3da3b50517e26aae",
+      "sha256": "dcdcc3208d4ad47f8cd7c22978b5948ab539931922d996a53ee379757af29a39",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurGermReview03.md",
+      "bytes": 10741,
+      "git_blob": "55e8e32451295368613168f8545444e46b5d6c55",
+      "sha256": "d8d846beb132d45e846fb02644c8121a40710838f4be87994b8f2194c37020bd",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PositiveRadialScaleIndependentReview.md",
+      "bytes": 3610,
+      "git_blob": "5123e99c396832dcd96d2e58480b3a197a0bd955",
+      "sha256": "051f438c87419379fa6363534b3a160cf5ba43193191c8b8d4719a2104567a86",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurIndependentReview.md",
+      "bytes": 4562,
+      "git_blob": "4f1bc4b0f699ac15037c5dca945a722d100ddf38",
+      "sha256": "30fd002d8387e32711a1ad9586cb8c02fab3435e9d7cbf480aac57f2b21b9dc7",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31OpenedSchurIndependentReview03.md",
+      "bytes": 3240,
+      "git_blob": "f82ea180ba566c18bd7af50d047b61e3fb6eed18",
+      "sha256": "ffdecf0becc02a8c6072b5da62cbbb4e141114121f44369562b6d07e97a4f664",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31SchurTransportReuseReview.md",
+      "bytes": 4145,
+      "git_blob": "d1303d603807312dfede664668d58032ee1fcaf5",
+      "sha256": "1fa87b518482137512a31b2eb41aa7e2c9db995d56c86f258b898b48a44a37e7",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31FixedCoordinateFloorIndependentReview.md",
+      "bytes": 4351,
+      "git_blob": "6ebaf86ffd81cb8787b9f811f7eb51d8c8c2190e",
+      "sha256": "5b7b969e7316b50df449c811a05b2011cf4177bde575af9aad2b26b8a94434e9",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PhysicalInputReuseMap.md",
+      "bytes": 5477,
+      "git_blob": "26965c2751646d35d656faa8c73c881b4b3d32e3",
+      "sha256": "23cdab9bc3860152387bccb150f06d85d5b0c03a5201724ae58b7e19eb00dc2b",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31PhysicalInputIndependentReview.md",
+      "bytes": 2789,
+      "git_blob": "84e1c990954ab103703a38eb3ff8c13f0eb59fe6",
+      "sha256": "e07b7cf205842425b0dce3df06ca8deae7299a524b3988777024897d20ff2fc7",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04HighGroupAvoidanceReuseReview.md",
+      "bytes": 6549,
+      "git_blob": "4d8fe91263f962fe456379241dbdcce6edcdba80",
+      "sha256": "e87f2382c5d81099229778b2d0229ad561713e053e3d779901733148c0b941ba",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04HighGroupAvoidanceIndependentReview.md",
+      "bytes": 3790,
+      "git_blob": "3127d2a702937586719435ad179e302e0bd8f970",
+      "sha256": "a4ec3b6155ef45f548a20dfb32e4baa22c3574dc1489b50bdd2d324f221027a3",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04BorderedMinorReuseReview.md",
+      "bytes": 4691,
+      "git_blob": "f83a9dfe0b73311ec8ace037cb5d7afe2a894f3b",
+      "sha256": "74e6dd7741b9d219f7b44ffff5856979d8611ec20503c368c78b21eac43585cd",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/P04BorderedMinorIndependentReview.md",
+      "bytes": 1938,
+      "git_blob": "38f2215ca75fd96c6ee1034ab7800f6928adb360",
+      "sha256": "960361efce84247c0aabd4051c33c9cb931cd72359c3300d20ffabcdeb32c85a",
+      "provenance": "Original team full text; static mathematical/source review only"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/H31CoordinateMathlibSourceIdentities.json",
+      "bytes": 2101,
+      "git_blob": "1431ea1344eb5b0b60ba304cc4770e1b3b5504a2",
+      "sha256": "f20d90cc7a5a5916ce3ce2a40a202b117454368a7765088874292bc1ed34662e",
+      "provenance": "Original independent seven-source identity export"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/SOURCES.json",
+      "bytes": 25754,
+      "git_blob": "f0969dcc62b0b507e33be3b2265d0f9fa11aba54",
+      "sha256": "dd6a74b6f06f9469e6930c4ccb8c646c7df30a2711f500e25227ec0fb53fae9e",
+      "provenance": "Exact evidence roster, original DAG ownership and read scopes"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/prior-publication-originals.json",
+      "bytes": 12762,
+      "git_blob": "1ef1ca00cbe3007a8a85b65d475ef724960860df",
+      "sha256": "5f8ed47d252ea24f0d768b5c91025c9df107f3563211337ef66669be1130438d",
+      "provenance": "All four literal c382 root/independent PRE/POST records"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/root-review.json",
+      "bytes": 12154,
+      "git_blob": "ec5b610d405c277c523fa7fb5916c66e33191d3c",
+      "sha256": "f1900e2c69d2ed75bce979349af4c04bdcc1b58010d9b3fb2a557a4ae47847e8",
+      "provenance": "Root semantic review, fixed source identities and explicit unresolved gates"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/schur-opened-germ-review-01/README.md",
+      "bytes": 3697,
+      "git_blob": "c9040397fd55efa8cccac1a4065a16de86cb235a",
+      "sha256": "52e2505d219d90b529a7d13f4582d6daeae3129a2fe74f271be5e19e1cb448eb",
+      "provenance": "Packet index and current-versus-historical draft status"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 40195,
+      "git_blob": "8d35f767a9e3b54c54344927d09b4d22817bd3cb",
+      "sha256": "1463dcf43a51b0fa2526ff7f918f020c3f78e4b086c0b27679d55bedbc91a664",
+      "provenance": "Append-only owner index"
+    }
+  ],
+  "prior_README": {
+    "bytes": 38143,
+    "git_blob": "3bd39528fc83aa67ae6e74e0f393050c871464bd",
+    "sha256": "84c5785ef3eca08427f3fa5a3017e8aa156e08cfd717ae4d3710c2b6d0d6d055"
+  },
+  "README_append": {
+    "bytes": 2052,
+    "git_blob": "afce81ede902e2c96a26358fce91776160893596",
+    "sha256": "3bfee3f0e70f21b627a8f8677fc2a3700c2bd180dd76d3ab55fb7ed743bac8a3"
+  },
+  "unchanged_subgraph": {
+    "bytes": 40312,
+    "git_blob": "8edcca25319f9515801a681197036b01e96ca1b2",
+    "sha256": "0b8018a242fad3e9fb606eae6d6df3a8c4b016b35531a45710811cb0d4003bfb"
+  },
+  "old_owned_tree": "e08160830aa55fe155b06b31960e4ad029d4522a",
+  "old_owned_leaves": 314,
+  "original_receipts": {
+    "count": 4,
+    "bytes": 10392
+  },
+  "notes": {
+    "count": 14,
+    "bytes": 69791,
+    "current": "H31OpenedSchurGermReview03.md"
+  },
+  "sources": {
+    "count": 49,
+    "bytes": 960322,
+    "not_recursive_native_closure": true
+  },
+  "changes": {
+    "canonical_Lean": 0,
+    "new_public_declarations": 0,
+    "Lean_bodies_or_queries": 0,
+    "subgraph": 0,
+    "configuration": 0,
+    "new_claims": 0,
+    "new_native_commands": 0,
+    "new_axiom_outputs": 0
+  },
+  "Theorem1": "OPEN"
+}
