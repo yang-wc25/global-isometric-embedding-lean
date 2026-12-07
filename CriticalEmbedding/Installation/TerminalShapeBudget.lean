@@ -1018,6 +1018,100 @@ structure ShapeInputs [Fintype ι] [Fintype κ] [Fintype G]
       frame.rowModel w.C i w.point y) (w.eOld*rowCost i)
   rowCost_le : ∑ i, rowCost i ≤ p.oldRows
 
+private theorem window_position_component_prices [Fintype ι] [Fintype κ] [Fintype G]
+    (J : ℕ) (φ : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+    (ψ : MainPacket.Event ι d → EuclideanSpace ℝ (Fin n) → ℝ)
+    (initial : MainPacket.Event ι d → ℝ) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (hψ : ∀ o, ContDiffOn ℝ ∞ (ψ o) Ω)
+    (hi : ∀ o, 0 ≤ initial o) :
+    ∃ cap ≥ (0:ℝ), ∀ (mainMask mainTransport mainAccel tangMask tangTransport tangAccel column : ℝ≥0),
+    ∃ Hmain > (0:ℝ), ∃ Htan > (0:ℝ), ∀ w : Window Reg ι κ G n d N,
+      w.main.phase = φ → w.main.eventPhase = ψ → (w.scale:ℝ) ≤ w.t → w.Valid (J+1) K Ω initial →
+      (∀ i, w.mainPrices.mask i ≤ mainMask ∧ w.mainPrices.transport i ≤ mainTransport ∧
+        w.mainPrices.accel i ≤ mainAccel) →
+      (∀ i, w.tangentPrices.mask i ≤ tangMask ∧ w.tangentPrices.transport i ≤ tangTransport ∧
+        w.tangentPrices.accel i ≤ tangAccel) →
+      (∀ i, w.columnPrice i ≤ column) →
+      ∀ k : ℕ, k ≤ J+2 →
+      JetBudget k nativeScale w.domain w.observations (w.main.position w.center w.scale) Hmain ∧
+      JetBudget k nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn)
+        ((2:ℝ)^k*cap*(1+(column:ℝ))) ∧
+      JetBudget k nativeScale w.domain w.observations (w.tangent.position w.center w.scale) Htan := by
+  classical
+  obtain ⟨price,hprice,buy⟩ := buy_slots J ψ initial K Ω hK hΩ hKΩ hψ hi
+  let cap := ∑ o : MainPacket.Event ι d, ∑ _g : G, (5:ℝ)*price o
+  have hcap : 0 ≤ cap := Finset.sum_nonneg fun o _ =>
+    Finset.sum_nonneg fun _ _ => mul_nonneg (by norm_num) (hprice o).le
+  refine ⟨cap,hcap,?_⟩
+  intro mainMask mainTransport mainAccel tangMask tangTransport tangAccel column
+  obtain ⟨Hm,hm,main⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=d)
+    (pReg:=Reg) J φ K Ω hK hΩ hKΩ hφ mainMask mainTransport mainAccel
+    mainMask.coe_nonneg mainTransport.coe_nonneg mainAccel.coe_nonneg
+  obtain ⟨Ht,ht,tan⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=n)
+    (pReg:=Reg) J ψ K Ω hK hΩ hKΩ hψ tangMask tangTransport tangAccel
+    tangMask.coe_nonneg tangTransport.coe_nonneg tangAccel.coe_nonneg
+  refine ⟨Hm,hm,Ht,ht,?_⟩
+  intro w ph pe hs_t v mainBound tangBound colBound k hk
+  let O := w.domain
+  let S := w.observations
+  let B := w.plan.donorPrice price
+  let Wcol := 1+(column:ℝ)
+  have hW : 0 ≤ Wcol := add_nonneg zero_le_one column.coe_nonneg
+  have lower (Y : Type 0) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+      (f : EuclideanSpace ℝ (Fin n) → Y) (L : ℝ)
+      (b : JetBudget (J+2) nativeScale w.domain w.observations f L) :
+      JetBudget k nativeScale w.domain w.observations f L :=
+    ⟨b.1.of_le (by exact_mod_cast (show k ≤ J+2 from hk)), b.2.1,
+      fun j hj x hx => b.2.2 j (by omega) x hx⟩
+  have mpos := main w.main w.mainPrices w.center w.scale O S w.t
+    ph v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularMain mainBound
+  have tp : w.tangent.phase = ψ := pe
+  have tpos := tan w.tangent w.tangentPrices w.center w.scale O S w.t
+    tp v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularTangent tangBound
+  refine ⟨lower (EuclideanSpace ℝ (Fin N)) (w.main.position w.center w.scale) Hm mpos.2.2.2,
+    ?_, lower (EuclideanSpace ℝ (Fin N)) (w.tangent.position w.center w.scale) Ht tpos.2.2.2⟩
+  have donor (j : κ) : JetBudget (J+2) nativeScale O S (w.b j) (B j) := by
+    apply budget_site w.plan v.openDomain v.observed (w.main.amplitude w.receiverSize)
+      (fun o => w.main.carrier o w.center w.scale) w.point price j
+    intro e
+    have slot := buy e.1 (w.plan.slowCharge (w.main.amplitude w.receiverSize) e)
+      (MainPacket.eventSine e.1) (w.amplitudePrice e) (w.amplitudeWidth e)
+      w.center w.scale O S (v.positiveAmplitudePrice e) v.scale_le (v.amplitudeRatio e)
+      v.openDomain v.observed v.material v.compactMaterial (v.regularAmplitude e)
+      (v.boundedAmplitude e) (v.slowAmplitude e)
+    rw [← pe] at slot
+    exact slot
+  have col (j : κ) : JetBudget k nativeScale O S (w.donorColumn j) Wcol := by
+    refine ⟨(v.regularDonor j).of_le (by exact_mod_cast (show k ≤ J+1+1 by omega)),hW,?_⟩
+    intro i hi x hx
+    cases i with
+    | zero =>
+      simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+      exact (v.donorUnit j x hx).trans (le_add_of_nonneg_right column.coe_nonneg)
+    | succ i =>
+      have bound := (v.slowColumn j).2 i (by omega) x hx
+      have comp := mul_le_of_le_one_left (v.nonnegColumn j) v.t_le
+      have cost : w.t*w.columnPrice j ≤ Wcol :=
+        comp.trans ((colBound j).trans (le_add_of_nonneg_left zero_le_one))
+      simpa only [nativeScale,one_pow,one_mul] using bound.trans cost
+  have term (j : κ) := JetBudget.smul v.openDomain v.observed (lower ℝ (w.b j) (B j) (donor j)) (col j)
+  have packet : JetBudget k nativeScale O S (packetPosition Finset.univ w.b w.donorColumn)
+      (∑ j : κ, (2:ℝ)^k*B j*Wcol) :=
+    shape_sum_price v.openDomain v.observed (fun j y => w.b j y • w.donorColumn j y)
+      (fun j => (2:ℝ)^k*B j*Wcol) term
+  apply packet.le
+  calc
+    (∑ j : κ, (2:ℝ)^k*B j*Wcol) = (∑ j : κ, B j)*((2:ℝ)^k*Wcol) := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ ≤ cap*((2:ℝ)^k*Wcol) := mul_le_mul_of_nonneg_right
+      (budget_cap w.plan price fun o => (hprice o).le) (mul_nonneg (pow_nonneg (by norm_num) k) hW)
+    _ = (2:ℝ)^k*cap*(1+(column:ℝ)) := by dsimp only [Wcol]; ring
+
+
 /-- A cap on the finite occurrence inventory precedes the choice of the
 shape prices. Those history-wide prices then buy first jets of each of the
 three actual terminal positions, before the choice of window and width. -/
@@ -1035,83 +1129,81 @@ theorem exists_window_low_order_position_prices [Fintype ι] [Fintype κ] [Finty
       JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn)
         (2*cap*(1+(p.column:ℝ))) ∧
       JetBudget 1 nativeScale w.domain w.observations (w.tangent.position w.center w.scale) Htan := by
-  classical
-  obtain ⟨price,hprice,buy⟩ := buy_slots J ψ initial K Ω hK hΩ hKΩ hψ hi
-  let cap := ∑ o : MainPacket.Event ι d, ∑ _g : G, (5:ℝ)*price o
-  have hcap : 0 ≤ cap := Finset.sum_nonneg fun o _ =>
-    Finset.sum_nonneg fun _ _ => mul_nonneg (by norm_num) (hprice o).le
+  obtain ⟨cap,hcap,choosePrices⟩ := window_position_component_prices (Reg:=Reg) (κ:=κ) (G:=G)
+    (N:=N) J φ ψ initial K Ω hK hΩ hKΩ hφ hψ hi
   refine ⟨cap,hcap,?_⟩
   intro p
-  obtain ⟨Hm,hm,main⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=d)
-    (pReg:=Reg) J φ K Ω hK hΩ hKΩ hφ p.mainMask p.mainTransport p.mainAccel
-    p.mainMask.coe_nonneg p.mainTransport.coe_nonneg p.mainAccel.coe_nonneg
-  obtain ⟨Ht,ht,tan⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=n)
-    (pReg:=Reg) J ψ K Ω hK hΩ hKΩ hψ p.tangMask p.tangTransport p.tangAccel
-    p.tangMask.coe_nonneg p.tangTransport.coe_nonneg p.tangAccel.coe_nonneg
+  obtain ⟨Hm,hm,Ht,ht,pay⟩ := choosePrices p.mainMask p.mainTransport p.mainAccel
+    p.tangMask p.tangTransport p.tangAccel p.column
   refine ⟨Hm,hm,Ht,ht,?_⟩
   intro w frame ph pe h
-  let v := h.valid
-  let O := w.domain
-  let S := w.observations
-  let B := w.plan.donorPrice price
-  let Wcol := 1+(p.column:ℝ)
-  have hW : 0 ≤ Wcol := add_nonneg zero_le_one p.column.coe_nonneg
   have hs_t : (w.scale:ℝ) ≤ w.t := by
     rw [h.ratio]
     exact (le_div_iff₀ h.previousWidth.property).mpr
       (mul_le_of_le_one_right w.scale.property.le h.width_le_one)
-  have first (Y : Type 0) [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-      (f : EuclideanSpace ℝ (Fin n) → Y) (L : ℝ)
-      (b : JetBudget (J+2) nativeScale w.domain w.observations f L) :
-      JetBudget 1 nativeScale w.domain w.observations f L :=
-    ⟨b.1.of_le (by exact_mod_cast (show 1 ≤ J+2 by omega)), b.2.1,
-      fun j hj x hx => b.2.2 j (by omega) x hx⟩
-  have mpos := main w.main w.mainPrices w.center w.scale O S w.t
-    ph v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularMain h.mainBound
-  have tp : w.tangent.phase = ψ := pe
-  have tpos := tan w.tangent w.tangentPrices w.center w.scale O S w.t
-    tp v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularTangent h.tangentBound
-  refine ⟨first (EuclideanSpace ℝ (Fin N)) (w.main.position w.center w.scale) Hm mpos.2.2.2,
-    ?_, first (EuclideanSpace ℝ (Fin N)) (w.tangent.position w.center w.scale) Ht tpos.2.2.2⟩
-  have donor (j : κ) : JetBudget (J+2) nativeScale O S (w.b j) (B j) := by
-    apply budget_site w.plan v.openDomain v.observed (w.main.amplitude w.receiverSize)
-      (fun o => w.main.carrier o w.center w.scale) w.point price j
-    intro e
-    have slot := buy e.1 (w.plan.slowCharge (w.main.amplitude w.receiverSize) e)
-      (MainPacket.eventSine e.1) (w.amplitudePrice e) (w.amplitudeWidth e)
-      w.center w.scale O S (v.positiveAmplitudePrice e) v.scale_le (v.amplitudeRatio e)
-      v.openDomain v.observed v.material v.compactMaterial (v.regularAmplitude e)
-      (v.boundedAmplitude e) (v.slowAmplitude e)
-    rw [← pe] at slot
-    exact slot
-  have col (j : κ) : JetBudget 1 nativeScale O S (w.donorColumn j) Wcol := by
-    refine ⟨(v.regularDonor j).of_le (by exact_mod_cast (show 1 ≤ J+1+1 by omega)),hW,?_⟩
-    intro i hi x hx
-    cases i with
-    | zero =>
-      simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
-      exact (v.donorUnit j x hx).trans (le_add_of_nonneg_right p.column.coe_nonneg)
-    | succ i =>
-      have bound := (v.slowColumn j).2 i (by omega) x hx
-      have comp := mul_le_of_le_one_left (v.nonnegColumn j) v.t_le
-      have cost : w.t*w.columnPrice j ≤ Wcol :=
-        comp.trans ((h.colBound j).trans (le_add_of_nonneg_left zero_le_one))
-      simpa only [nativeScale,one_pow,one_mul] using bound.trans cost
-  have term (j : κ) := JetBudget.smul v.openDomain v.observed (first ℝ (w.b j) (B j) (donor j)) (col j)
-  have packet : JetBudget 1 nativeScale O S (packetPosition Finset.univ w.b w.donorColumn)
-      (∑ j : κ, (2:ℝ)^1*B j*Wcol) :=
-    shape_sum_price v.openDomain v.observed (fun j y => w.b j y • w.donorColumn j y)
-      (fun j => (2:ℝ)^1*B j*Wcol) term
-  apply packet.le
-  calc
-    (∑ j : κ, (2:ℝ)^1*B j*Wcol) = (∑ j : κ, B j)*(2*Wcol) := by
-      rw [Finset.sum_mul]
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ ≤ cap*(2*Wcol) := mul_le_mul_of_nonneg_right
-      (budget_cap w.plan price fun o => (hprice o).le) (mul_nonneg (by norm_num) hW)
-    _ = 2*cap*(1+(p.column:ℝ)) := by dsimp only [Wcol]; ring
+  simpa only [pow_one] using pay w ph pe hs_t h.valid h.mainBound h.tangentBound h.colBound
+    1 (by omega)
+
+/-- The divided displacement and its first derivative use one price on the whole
+open window. The enlarged observation set carries the same material and displacement. -/
+theorem exists_window_divided_displacement_first_price [Fintype ι] [Fintype κ] [Fintype G]
+    (J : ℕ) (φ : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+    (ψ : MainPacket.Event ι d → EuclideanSpace ℝ (Fin n) → ℝ)
+    (initial : MainPacket.Event ι d → ℝ) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (hψ : ∀ o, ContDiffOn ℝ ∞ (ψ o) Ω)
+    (hi : ∀ o, 0 ≤ initial o)
+    (mainMask mainTransport mainAccel tangMask tangTransport tangAccel column : ℝ≥0) :
+    ∃ H > (0:ℝ), ∀ w : Window Reg ι κ G n d N,
+      let wAll : Window Reg ι κ G n d N := { w with observations := w.domain }
+      w.main.phase = φ → w.main.eventPhase = ψ → (w.scale:ℝ) ≤ w.t →
+      wAll.Valid (J+1) K Ω initial →
+      (∀ i, w.mainPrices.mask i ≤ mainMask ∧ w.mainPrices.transport i ≤ mainTransport ∧
+        w.mainPrices.accel i ≤ mainAccel) →
+      (∀ i, w.tangentPrices.mask i ≤ tangMask ∧ w.tangentPrices.transport i ≤ tangTransport ∧
+        w.tangentPrices.accel i ≤ tangAccel) →
+      (∀ i, w.columnPrice i ≤ column) →
+      JetBudget (J+2) nativeScale w.domain w.domain (w.μ⁻¹ • w.Z) H ∧
+      WeightedJetBound (J+1) nativeScale w.domain (fderiv ℝ (w.μ⁻¹ • w.Z)) H := by
+  obtain ⟨cap,hcap,choosePrices⟩ := window_position_component_prices (Reg:=Reg) (κ:=κ) (G:=G)
+    (N:=N) J φ ψ initial K Ω hK hΩ hKΩ hφ hψ hi
+  obtain ⟨Hm,hm,Ht,ht,pay⟩ := choosePrices mainMask mainTransport mainAccel
+    tangMask tangTransport tangAccel column
+  let Hd := (2:ℝ)^(J+2)*cap*(1+(column:ℝ))
+  have hd : 0 ≤ Hd := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hcap)
+    (add_nonneg zero_le_one column.coe_nonneg)
+  refine ⟨Hm+Hd+Ht, add_pos (add_pos_of_pos_of_nonneg hm hd) ht, ?_⟩
+  intro w wAll ph pe hs_t v mainBound tangBound colBound
+  obtain ⟨main,donor,tan⟩ := pay wAll ph pe hs_t v mainBound tangBound colBound (J+2) le_rfl
+  have sameZ : wAll.Z = w.Z := rfl
+  have split : wAll.μ⁻¹ • wAll.Z = wAll.main.position wAll.center wAll.scale +
+      (2*wAll.C)⁻¹ • packetPosition Finset.univ wAll.b wAll.donorColumn +
+      wAll.μ • wAll.tangent.position wAll.center wAll.scale := by
+    change wAll.μ⁻¹ • (wAll.μ • _ + (wAll.μ/(2*wAll.C)) • _ + wAll.μ^2 • _) = _
+    rw [smul_add, smul_add, smul_smul, inv_mul_cancel₀ v.μ_pos.ne', one_smul,
+      smul_smul, smul_smul, show wAll.μ⁻¹*(wAll.μ/(2*wAll.C)) = (2*wAll.C)⁻¹ by
+        rw [div_eq_mul_inv, ← mul_assoc, inv_mul_cancel₀ v.μ_pos.ne', one_mul],
+      show wAll.μ⁻¹*wAll.μ^2 = wAll.μ by field_simp [v.μ_pos.ne']]
+  have complete : JetBudget (J+2) nativeScale wAll.domain wAll.observations
+      (wAll.μ⁻¹ • wAll.Z) (Hm+Hd+Ht) := by
+    rw [split]
+    apply (JetBudget.add v.openDomain v.observed
+      (JetBudget.add v.openDomain v.observed main
+        (JetBudget.const_smul v.openDomain v.observed (2*wAll.C)⁻¹ donor))
+      (JetBudget.const_smul v.openDomain v.observed wAll.μ tan)).le
+    change Hm + |(2*wAll.C)⁻¹| * Hd + |wAll.μ| * Ht ≤ Hm+Hd+Ht
+    have hc : 0 < 2*wAll.C := by linarith only [v.C_ge]
+    have hinv : (2*wAll.C)⁻¹ ≤ 1 := (inv_le_one₀ hc).mpr (by linarith only [v.C_ge])
+    rw [abs_of_nonneg (inv_nonneg.mpr hc.le), abs_of_pos v.μ_pos]
+    exact add_le_add (add_le_add le_rfl (mul_le_of_le_one_left hd hinv))
+      (mul_le_of_le_one_left ht.le v.μ_le)
+  rw [sameZ] at complete
+  have position : JetBudget (J+2) nativeScale w.domain w.domain (w.μ⁻¹ • w.Z) (Hm+Hd+Ht) :=
+    complete
+  refine ⟨position, position.2.1, ?_⟩
+  intro i hi x hx
+  simpa only [nativeScale, one_pow, one_mul, norm_iteratedFDeriv_fderiv] using
+    position.2.2 (i+1) (by omega) x hx
 
 private theorem reader_on_payer [Fintype ι] [Fintype κ] [Fintype G]
     {J : ℕ} {K Ω : Set D} {initial : MainPacket.Event ι d → ℝ} {p : ShapePrices}

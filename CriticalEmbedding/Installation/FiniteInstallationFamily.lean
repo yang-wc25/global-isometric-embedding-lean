@@ -11313,7 +11313,386 @@ open scoped ContDiff InnerProductSpace BigOperators Classical
 namespace CriticalEmbedding.Installation.FiniteInstallationFamily
 open SlowDebit PolarGap NativeAccelerationJets NativeTangentialLeakageJets PulseStageMetricBudget FiniteStageMetricBudget
 
-/-- Choose the reference, ordinary and pulse history prices, and prefix displacement bound first. The terminal material prices then determine a position bound and an amplitude allowance, all before the tolerance and terminal ratio. -/
+/-- The history and terminal shape orders are independent. Choose the reference,
+ordinary and pulse history prices at `Jhistory` first. Terminal material prices
+at `Jshape` then determine the position and amplitude bounds, before the tolerance
+and terminal ratio. Both parts use the same horizontal approximation and history. -/
+theorem exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode, uSite, uDonor, uCopy}
+    {n m k : ℕ} {M : Type uM} [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+    (hn : 7 ≤ n) (room : m+1=(n-2)*(n-1)/2) (Jhistory Jshape : ℕ)
+    {δ : ℝ} (hδ : 0 < δ) (b : M → E (2*n+1))
+    (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) ∞ b) (hbInj : Function.Injective b)
+    (hdb : ∀x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) b x))
+    (g g' : Reference.Draft.Metric n M)
+    (hbase : ∀ x v w, g'.inner x v w = g.inner x v w -
+      δ^2 * inducedMetric (I:=𝓘(ℝ,E n)) b x v w)
+    (f : M → E (2*n-1)) (hf : Reference.Draft.c1Realizes g' f)
+    (hH2 : Reference.Draft.approximationContract g' f) :
+    ∃ refF : M → E (2*n-1),
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ refF ∧
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) refF x)) ∧
+      (∀ x, ‖refF x-f x‖ ≤ (1/12:ℝ)) ∧
+      (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) refF x z -
+        mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (1/12:ℝ)^2*g'.inner x z z) ∧
+      ∀ (ι : Type uMenu) [Finite ι] (chart : ι → OpenPartialHomeomorph M (E n)),
+      (∀ i, chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) →
+      ∀ (KInit ΩInit : ι → Set (E n)), (∀ i, IsCompact (KInit i)) → (∀ i, IsOpen (ΩInit i)) →
+      (∀ i, KInit i ⊆ ΩInit i) → (∀ i, ΩInit i ⊆ (chart i).target) →
+      ∀ (Reg : Type uReg) (Res : Type uRes) (Ax : Type uAx) (Mode : Type uMode) (Site : Type uSite)
+        [Fintype Reg] (W : M → Type uFiber) [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)]
+        [∀ x, CompleteSpace (W x)] (T : TerminalFourierData Reg Res Mode M W)
+        (D : FourPartData (Fin m) Res Ax Mode Site M),
+        D.ordinary = Finset.univ → T.RowSeparation D → (T.install D).Smooth (n:=n) →
+      let φ := fun l i => D.ordinaryPhase i ∘ ((chart l).symm : E n → M)
+      let ψ := fun l => D.pulsePhase ∘ ((chart l).symm : E n → M)
+      ∀ (domain : ι → ℕ → Set (E n)) (K : ι → Fin m → Set (E n)),
+        (∀ l j, IsOpen (domain l j)) → (∀ l i, IsCompact (K l i)) →
+        (∀ l i, K l i ⊆ domain l i.val) → (∀ l i, domain l (i.val+1) ⊆ K l i) →
+        (∀ l, domain l 0 ⊆ KInit l) → (∀ l i, ContDiffOn ℝ ∞ (φ l i) (ΩInit l)) →
+      ∀ (Kp patch : ι → Set (E n)), (∀ l, IsCompact (Kp l)) →
+        (∀ l, Kp l ⊆ domain l m) → (∀ l, ContDiffOn ℝ ∞ (ψ l) (domain l m)) →
+        (∀ l, IsOpen (patch l)) → (∀ l, patch l ⊆ Kp l) →
+        (∀ x : M, ∃ l : ι, ∃ z ∈ patch l, (chart l).symm z = x) →
+      ∀ (Donor : Type uDonor) (Copy : Type uCopy) [Fintype Donor] [Fintype Copy] (q : ℕ)
+        (Kterm Ωterm : ι → Set (E n)) (eventBound : ι → MainPacket.Event (↥D.residual ⊕
+          (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) (criticalDim n) → ℝ),
+      (∀ l, IsCompact (Kterm l)) → (∀ l, IsOpen (Ωterm l)) →
+      (∀ l, Kterm l ⊆ Ωterm l) → (∀ l, Ωterm l ⊆ (chart l).target) →
+      (∀ l i, ContDiffOn ℝ ∞ (InstalledPacket.materialPhase (terminalFourierChartData T ((chart l).symm : E n → M))
+        (terminalDebitChartData D ((chart l).symm : E n → M)) i) (Ωterm l)) →
+      (∀ l o, ContDiffOn ℝ ∞ (InstalledPacket.materialEventPhase (terminalFourierChartData T ((chart l).symm : E n → M))
+        (terminalDebitChartData D ((chart l).symm : E n → M)) o) (Ωterm l)) → (∀ l o, 0≤eventBound l o) →
+      letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+      ∃ cb > (0:ℝ), ∃ db > (0:ℝ), ∀ strength : ℝ, 1 ≤ strength →
+      ∃ R : ℝ, 1 ≤ R ∧ strength ≤ R ∧ ∃ B > (0:ℝ), ∃ a > (0:ℝ), ∃ Dmax > (0:ℝ),
+      ∃ C₀ > (0:ℝ), ∃ P > (0:ℝ), ∃ C > (0:ℝ), ∃ Kpre > (0:ℝ),
+      ∀ prices : ι → TerminalShapeBudget.ShapePrices,
+      ∃ price > (0:ℝ), Kpre≤price ∧ ∃ α > (0:ℝ),
+      ∀ η τ : ℝ, 0<η → 0<τ → τ≤1 →
+      ∃ t : Fin (m+1) → ℝ, (∀ i, 0<t i ∧ t i≤1) ∧ ∃ ε > (0:ℝ),
+      ∀ (recipe : Recipe M m k) (ell : Fin m → M → ℝ) (v : Fin k → M → E (2*n-1))
+        (hv : ∀ j x, recipe.weight j x ≠ 0 → v j x ∈ normalSpace (I:=𝓘(ℝ,E n)) refF x),
+        recipe.phase = D.ordinaryPhase → recipe.pulsePhase = D.pulsePhase →
+        (∀ i x, ell i x ∈ Icc 0 1) →
+        (∀ i x, recipe.amplitude i x = (1-ell i x+ell i x/strength)⁻¹) →
+        (∀ x, recipe.pulseAmplitude x=1) →
+        (∀ l i, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).amplitude i) (ΩInit l)) →
+        (∀ l j, ContDiffOn ℝ ∞ ((recipe.inChart (chart l)).weight j) (ΩInit l)) →
+        (∀ l j, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ (fun x => recipe.weight j x • v j x)
+          (((chart l).symm : E n → M) '' ΩInit l)) →
+        (∀ j x, |recipe.weight j x| ≤ 1) →
+        (∀ j x, recipe.weight j x ≠ 0 → inner ℝ (v j x) (v j x)=1) →
+        (∀ l x, x∈patch l → ∑ j, recipe.weight j ((chart l).symm x) = 1) →
+        let actualData : FourPartData (Fin m) Res Ax Mode Site M := { D with
+          ordinaryWeight := recipe.amplitude
+          pulseAmplitude := recipe.pulseAmplitude
+          pulseEnergy := fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)
+          ordinaryRatio := fun i => prefixRatio t i.castSucc
+          pulseRatio := prefixRatio t (Fin.last m)
+          terminalRatio := totalRatio τ t }
+        let H := (T.install actualData).family (n:=n)
+        ∀ A : ℝ, 0<A → A<α →
+        let μStar := A*totalRatio τ t
+        let η₀ := min (1/4:ℝ) (η*μStar^2/((m:ℝ)+2))
+        0<η₀ ∧ η₀≤1/4 ∧ η₀≤η*μStar^2/((m:ℝ)+2) ∧ Dmax*A^2+η₀≤1/2 ∧
+        Phase1.IsSmoothSymmetricTensor (H A) ∧ (∀ x z, |H A x z z|≤Dmax*A^2*g'.inner x z z) ∧
+          ∃ u : M → E (2*n-1), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
+            ∃ hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) u x),
+              (∀ x, ‖u x-f x‖ ≤ C₀*A) ∧
+              (∀ x (z : TangentSpace 𝓘(ℝ,E n) x), ‖mvfderiv 𝓘(ℝ,E n) u x z -
+                mvfderiv 𝓘(ℝ,E n) f x z‖^2 ≤ (C₀*A)^2*g'.inner x z z) ∧
+            ∃ gap : ∀ x, ‖(normalSpace (I:=𝓘(ℝ,E n)) u x).starProjection -
+              (normalSpace (I:=𝓘(ℝ,E n)) refF x).starProjection‖ ≤ (1/2:ℝ),
+              let initial : M → E (criticalDim n) := initialCriticalGraph hn δ u b
+              let hs := (Reference.Phase1Check.reference_inventory n hn).1
+              let hr := (Reference.Phase1Check.reference_inventory n hn).2.2.1
+              let hN := (congrArg ((2*n-1)+·) room).trans hs
+              let door : ProjectionDoor (n:=n) refF u := fun x => (gap x).trans_lt (by norm_num)
+              let bank : InitialColumns M (criticalDim n) m k :=
+                actualHeightColumns hN recipe refF u (room.symm ▸ padHeight hr b) δ hi door v hv
+              (∀ x z, z ≠ 0 →
+                (originalResidual g initial x z z-H A x z z)/μStar^2 ≤
+                  (η/((m:ℝ)+2))*g'.inner x z z) ∧
+              ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial ∧ IsEmbedding initial ∧
+              (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) initial x)) ∧
+              (∀ x z w, originalResidual g initial x z w =
+                g'.inner x z w - inducedMetric (I:=𝓘(ℝ,E n)) u x z w) ∧
+              (∀ x z, z ≠ 0 → 0 < originalResidual g initial x z z - H A x z z ∧
+                originalResidual g initial x z z - H A x z z < η₀*g'.inner x z z) ∧
+              bank.Valid (n:=n) recipe initial ∧
+              (∀ x τ, PulseCompanion.energy τ (fun θ => pulseK recipe bank (start initial) (x,θ)) =
+                referencePulseEnergy recipe refF v hv x τ) ∧
+              ∃ radius > (0:ℝ), radius≤1 ∧ ∀ r₀ : Scale, (r₀:ℝ)≤radius →
+              ∃ (r : Fin m → Scale) (s sTerm : Scale),
+                (∀ i, (r i:ℝ)=(r₀:ℝ)*prefixRatio t i.castSucc) ∧
+                (s:ℝ)=(r₀:ℝ)*prefixRatio t (Fin.last m) ∧ (sTerm:ℝ)=(r₀:ℝ)*totalRatio τ t ∧
+                (sTerm:ℝ)=(s:ℝ)*τ ∧
+                (∀ i, (r i:ℝ)/(previousWidth r₀ r i.val:ℝ)=t i.castSucc ∧
+                  (r i:ℝ)≤previousWidth r₀ r i.val) ∧
+                (s:ℝ)/(previousWidth r₀ r m:ℝ)=t (Fin.last m) ∧
+                (s:ℝ)≤previousWidth r₀ r m ∧ (sTerm:ℝ)≤s ∧
+                let L := A/(r₀:ℝ)
+                let μ := L*(s:ℝ)
+                let μTerm := L*(sTerm:ℝ)
+                let actual : ℕ → State M (criticalDim n) :=
+                  realize (n:=n) (N:=criticalDim n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
+                (∀ (cosSlots sinSlots : Res → (x : M) → Fin 2 → W x)
+                  (Q : (x : M) → W x →ₗᵢ[ℝ] E (criticalDim n)) (axis : Ax → M → E (criticalDim n))
+                  (mat : TerminalReceiverMaterials (↥D.residual ⊕ (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3))
+                    Donor Copy M n (criticalDim n) (criticalDim n)),
+                  let Tact : TerminalFourierData Reg Res Mode M W := {T with cosAccel := cosSlots, sinAccel := sinSlots}
+                  let pre := (actual (m+1)).F
+                  let Fnew := terminalInstalledMap Tact actualData Q axis mat pre sTerm μTerm strength
+                  ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow →
+                  (∀ j ∈ actualData.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+                    (fun x => actualData.residualMask j x • Q x (Tact.cosAccel j x h))) →
+                  (∀ j ∈ actualData.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+                    (fun x => actualData.residualMask j x • Q x (Tact.sinAccel j x h))) →
+                  (∀ i ∈ actualData.axes, ∀ σ ∈ actualData.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+                    (fun x => actualData.cutoff σ x • axis i x)) →
+                  (∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o)) →
+                  (∀ o g' (i : Fin (mat.scheme o g').count), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞
+                    (fun x => ((mat.partition o g' x * mat.amplitude o x) * (mat.scheme o g').weight i) •
+                      mat.column ((mat.scheme o g').name i) x)) →
+                  (∀ p : M, ∃ e : OpenPartialHomeomorph M (E n),
+                    e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M ∧ p ∈ e.source ∧ ∀ o g',
+                    ContDiffAt ℝ ∞ (fun z =>
+                      let x := e.symm z
+                      let Iₓ := inverseChartDifferential e z
+                      (mat.partition o g' x * mat.amplitude o x) • (mat.scheme o g').remainder
+                        ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
+                        ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
+                        ((mat.shiftFirst o g' x).comp Iₓ) ((mat.stepFirst o g' x).comp Iₓ)) (e p)) →
+                  ∀ (w : ι → Window Reg (↥actualData.residual ⊕
+                      (Σ i : ↥actualData.axes, ↥(actualData.sites i.1) × ↥actualData.modes × Fin 3)) Donor Copy n (criticalDim n) (criticalDim n))
+                    (frame : ι → TerminalShapeBudget.OldFrame n (criticalDim n) q),
+                  (∀ l, TerminalShapeBudget.ShapeInputs Jshape (Kterm l) (Ωterm l) (eventBound l) (prices l) (w l) (frame l)) →
+                  (∀ l, MapsTo (w l).point (w l).observations (patch l)) →
+                  (∀ x : M, ∃ l y, y ∈ (w l).observations ∧ (chart l).symm ((w l).point y)=x) →
+                  (∀ l, (w l).scale=sTerm) → (∀ l, (w l).μ=μTerm) → (∀ l, (w l).C=strength) →
+                  (∀ l, (w l).main = InstalledPacket.packet
+                    (terminalFourierChartData Tact ((chart l).symm : E n → M))
+                    (terminalDebitChartData actualData ((chart l).symm : E n → M))
+                    (fun z => Q ((chart l).symm z)) (fun i z => axis i ((chart l).symm z))) →
+                  (∀ l y, y ∈ (w l).domain → ∀ i ∈ actualData.axes, ‖axis i ((chart l).symm ((w l).point y))‖ = 1) →
+                  (∀ l, EqOn (w l).old (nativePosition (pre ∘ ((chart l).symm : E n → M)) (w l).center
+                    (w l).scale) (w l).domain) →
+                  (∀ l, mat.Reads (w l) (chart l) (Ωterm l)) →
+                  ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fnew ∧
+                  (∀ x, ‖Fnew x-initial x‖ ≤ price*A*(r₀:ℝ)) ∧
+                  (∀ x, ‖mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (Fnew-initial) x‖ ≤ (2/a)*price*A) ∧
+                  Reference.Draft.heightMargins Fnew (fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal)
+                    (cb/2) (db/2) ∧ IsClosedEmbedding Fnew) ∧
+                μTerm=μStar ∧
+                (∀ x (z w : TangentSpace 𝓘(ℝ,E n) x),
+                  H A x z w -
+                    (∑ j ∈ Finset.range (m+1), historyDebit (n:=n) recipe bank initial r
+                      (fun i => L*(r i:ℝ)) s μ j x z w) =
+                    formalTrigMean (T.residualGram actualData A x z w) +
+                      ∑ i ∈ actualData.axes, formalTrigMean (T.masterGram actualData A i x z w)) ∧
+                (∀ x (z w : TangentSpace 𝓘(ℝ,E n) x),
+                  let maps := historyMap (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
+                  let hd := historyDebit (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ
+                  let σ := historySlope (fun i => L*(r i:ℝ)) μ
+                  originalResidual g (actual (m+1)).F x z w / μTerm^2 =
+                    (originalResidual g initial x z w - H A x z w +
+                      (formalTrigMean (T.residualGram actualData A x z w) +
+                        ∑ i ∈ actualData.axes, formalTrigMean (T.masterGram actualData A i x z w))) /
+                        μTerm^2 -
+                      ∑ j ∈ Finset.range (m+1), (σ j/μTerm)^2 *
+                        ActualMetricHistory.stageError maps hd σ j x z w) ∧
+                (∀ j : ℕ, IsClosedEmbedding (actual j).F) ∧
+                (∀ j : ℕ, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ (actual j).F ∧
+                  ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (actual j).F x)) ∧
+                (∀ j≤m, ProjectionDoor (n:=n) (actual j).F (actual (j+1)).F) ∧
+                (∀ j, Carries (n:=n) initial (actual j)) ∧
+                ∀ l : ι,
+                let U := patch l
+                let e := chart l
+                let Ω := domain l
+                let data := recipe.inChart e
+                let cols := bank.inChart e
+                let F := initial ∘ (e.symm : E n → M)
+                let startWeak := fun (i : Fin k) x => data.weight i x • cols.weak i x
+                let st := ordinaryPrefix (n:=n) data cols F r (fun i => L*(r i:ℝ)) m
+                let next := realize (n:=n) data cols F r (fun i => L*(r i:ℝ)) s μ (m+1)
+                let cap := C*(accumulated r₀ r L ε m+(s:ℝ)/(previousWidth r₀ r m:ℝ)+μ)
+                ((∀ j≤m, (realize (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ j).InChart
+                  (realize (n:=n) data cols F r (fun i => L*(r i:ℝ)) s μ j) e (Ω j)) ∧
+                (realize (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) s μ (m+1)).InChart next e U ∧
+                (∀ j≤m, OrdinaryPrefixBound Jhistory j data cols startWeak F Ω r₀ r L B a ε P) ∧
+                JetBudget (Jhistory+1) s U U (oldError next.F L (pulseFittedArray data cols st s μ)) cap ∧
+                JetBudget (Jhistory+1) s U U (fun x => (μ^2)⁻¹ •
+                  (nativeChartGramForm (fderiv ℝ next.F x)-nativeChartGramForm (fderiv ℝ st.F x)) -
+                  PulseStageMetricBudget.debit (pulseK data cols st) data.pulseAmplitude data.pulsePhase x) cap ∧
+                WeightedJetBound (Jhistory+2) s U (fderiv ℝ next.F) C ∧ ContDiffOn ℝ ∞ next.F U ∧
+                (∀ x∈U, ‖fderiv ℝ next.F x-fderiv ℝ st.F x‖ < (ordinaryReserves B a m).2/6 ∧
+                  fderiv ℝ next.F x∈FirstJetClass.firstJets
+                    (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2) ∧
+                (∀ l, ContDiffOn ℝ ∞ (next.read (ordinaryInventory cols startWeak l)) U ∧
+                  WeightedJetBound (Jhistory+1) s U (next.read (ordinaryInventory cols startWeak l)) C ∧
+                  ∀ x∈U, next.read (ordinaryInventory cols startWeak l) x ∈ firstJetNormal (fderiv ℝ next.F x))) ∧
+                cap ≤ τ^2*η/((m:ℝ)+2) ∧
+                JetBudget Jhistory s U U (fun x =>
+                  nativeChartGramForm (fderiv ℝ ((realize (n:=n) recipe bank initial r
+                    (fun i => L*(r i:ℝ)) s μ (m+1)).F ∘ (e.symm : E n → M)) x) -
+                  nativeChartGramForm (fderiv ℝ F x) -
+                  (∑ i, (L*(r i:ℝ))^2 • ordinaryDebit (data.amplitude i) (data.phase i) x) -
+                  μ^2 • PulseStageMetricBudget.debit
+                    (fun q : E n × ℝ => pulseK recipe bank
+                      (ordinaryPrefix (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) m)
+                      (e.symm q.1,q.2)) data.pulseAmplitude data.pulsePhase x)
+                  (η*μTerm^2) := by
+  classical
+  obtain ⟨refF,href,hiRef,nearRef,derRef,historyMenu⟩ :=
+    actual_debit_preterminal_early_prices.{uM,uMenu,uFiber,uReg,uRes,uAx,uMode,uSite}
+      (k:=k) hn room Jhistory hδ b hb hbInj hdb g g' hbase f hf hH2
+  refine ⟨refF,href,hiRef,nearRef,derRef,?_⟩
+  intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site
+    finiteReg W normW innerW completeW T D full sep smoothD φ ψ domain K hO hK hKO inside startInside
+    hφ Kp patch hKp hpK hψ hPatch hPatchK covers Donor Copy finDonor finCopy q Kterm Ωterm eventBound hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
+  letI : Fintype ι := Fintype.ofFinite ι
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨cb,hcb,db,hdb',termCap,termCapNN,terminalPrices⟩ :=
+    exists_prepaid_installed_terminal_map_embedding (m:=m) (k:=k) (q:=q) (Donor:=Donor) (Copy:=Copy)
+      hn g b hb hbInj hdb δ hδ Jshape T D chart Kterm Ωterm eventBound he hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
+  refine ⟨cb,hcb,db,hdb',?_⟩
+  intro strength hstr
+  obtain ⟨R,hR,strR,B,hB,a,ha,Dmax,hDmax,C₀,hC₀,P,hP,C,hC,α,hα,widthPrices⟩ :=
+    historyMenu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T D
+      full sep smoothD domain K hO hK hKO inside startInside hφ Kp patch hKp hpK hψ hPatch hPatchK covers
+      strength hstr
+  obtain ⟨_,_,_,_,fitted⟩ := exists_fitted_recipe_material_price (k:=k)
+    chart KInit ΩInit hKInit hΩInit hKΩInit φ hφ strength hstr
+  refine ⟨R,hR,strR,B,hB,a,ha,Dmax,hDmax,?_⟩
+  have startΩ (l : ι) : domain l 0 ⊆ ΩInit l := (startInside l).trans (hKΩInit l)
+  have hR₀ : 0≤R := zero_le_one.trans hR
+  obtain ⟨Kpre,hKpre,closeAt⟩ := exists_finite_history_c1_closeness (dv:=criticalDim n) (k:=k)
+    φ ψ chart domain K hO hK hKO inside (fun l i => (hφ l i).mono (startΩ l))
+    Kp hKp hpK hψ patch hPatch hPatchK covers B a (R+1) P ha (by linarith only [hR₀]) hP.le
+  refine ⟨C₀,hC₀,P,hP,C,hC,Kpre,hKpre,?_⟩
+  intro prices
+  obtain ⟨Hm,hm,Ht,htan,AEmb,hEmb,keep⟩ := terminalPrices strength hstr prices a Kpre ha hKpre.le
+  let Hd := 1 + ∑ l, 2*termCap l*(1+((prices l).column:ℝ))
+  have hd : 0<Hd := by
+    apply add_pos_of_pos_of_nonneg zero_lt_one
+    exact Finset.sum_nonneg fun l _ => mul_nonneg (mul_nonneg (by norm_num) (termCapNN l))
+      (add_nonneg zero_le_one (prices l).column.coe_nonneg)
+  let price := Kpre+(Hm+Hd+Ht)
+  have pricePos : 0<price := add_pos hKpre (add_pos (add_pos hm hd) htan)
+  let amplitudeLimit := min α (min 1 AEmb)
+  have prefix_le : Kpre ≤ price := by
+    dsimp only [price]
+    linarith only [hm,hd,htan]
+  refine ⟨price,pricePos,prefix_le,amplitudeLimit,lt_min hα (lt_min zero_lt_one hEmb),?_⟩
+  intro η τ hη hτ hτ₁
+  obtain ⟨t,ht,ε,hε,run⟩ := widthPrices η τ hη hτ hτ₁
+  refine ⟨t,ht,ε,hε,?_⟩
+  intro recipe ell v hv samePhase samePulse hell fit pulse ampCharts weightCharts weakCharts weightAbs unit
+    partition actualData H A hA hAmax μStar η₀
+  have oldSmall : A<α := hAmax.trans_le (min_le_left _ _)
+  have heightSmall : A<AEmb := hAmax.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+  have unitA : A≤1 := (hAmax.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le
+  obtain ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,installed⟩ :=
+    run recipe ell v hv samePhase samePulse hell fit pulse ampCharts weightCharts weakCharts weightAbs unit
+      partition A hA oldSmall
+  refine ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,?_⟩
+  intro initial hs hr hN door bank
+  obtain ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,oneRadius,makeHistory⟩ := installed
+  have inRange := (fitted recipe ell hell fit pulse).1
+  have pulseOne (l : ι) : (recipe.inChart (chart l)).pulseAmplitude = fun _ => (1:ℝ) :=
+    funext fun x => pulse ((chart l).symm x)
+  have pulseSmooth (l : ι) : ContDiffOn ℝ ∞ (recipe.inChart (chart l)).pulseAmplitude (ΩInit l) := by
+    rw [pulseOne l]
+    exact contDiffOn_const
+  let scalars (l : ι) : Fin m ⊕ (Fin k ⊕ Unit) → E n → ℝ :=
+    Sum.elim ((recipe.inChart (chart l)).amplitude) (Sum.elim ((recipe.inChart (chart l)).weight)
+      (fun _ => (recipe.inChart (chart l)).pulseAmplitude))
+  obtain ⟨scalarWidth,hWidth,_,scalarBound⟩ := initial_table_width 1 R hR₀ KInit ΩInit hKInit hΩInit hKΩInit scalars
+    (by intro l e; rcases e with i | (j | h)
+        · exact ampCharts l i
+        · exact weightCharts l j
+        · exact pulseSmooth l)
+    (by intro l e z _; rcases e with i | (j | h)
+        · change ‖recipe.amplitude i ((chart l).symm z)‖ ≤ R
+          have val := inRange i ((chart l).symm z)
+          rw [Real.norm_eq_abs,abs_of_nonneg (zero_le_one.trans val.1)]
+          exact val.2.trans strR
+        · change ‖recipe.weight j ((chart l).symm z)‖ ≤ R
+          rw [Real.norm_eq_abs]
+          exact (weightAbs j _).trans hR
+        · change ‖recipe.pulseAmplitude ((chart l).symm z)‖ ≤ R
+          rw [pulse, norm_one]
+          exact hR)
+  refine ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,min radius scalarWidth,
+    lt_min posRadius hWidth,(min_le_left _ _).trans oneRadius,?_⟩
+  intro r₀ hr₀
+  have oldWidth : (r₀:ℝ)≤radius := hr₀.trans (min_le_left _ _)
+  have lateWidth : (r₀:ℝ)≤scalarWidth := hr₀.trans (min_le_right _ _)
+  obtain ⟨r,s,sTerm,ord,pulseWidth,termWidth,rel,steps,last,down,termDown,history⟩ := makeHistory r₀ oldWidth
+  refine ⟨r,s,sTerm,ord,pulseWidth,termWidth,rel,steps,last,down,termDown,?_⟩
+  intro L μ μTerm actual
+  refine ⟨?_,history⟩
+  obtain ⟨_,_,_,_,reg,_,_,chartBill⟩ := history
+  have nested (l : ι) (i j : ℕ) (hij : i≤j) (hj : j≤m) : domain l j⊆domain l i := by
+    induction j with
+    | zero =>
+      have eq : i=0 := by omega
+      subst i; exact Subset.rfl
+    | succ j ih =>
+      by_cases eq : i=j+1
+      · subst i; exact Subset.rfl
+      · let d : Fin m := ⟨j,by omega⟩
+        exact ((inside l d).trans (hKO l d)).trans (ih (by omega) (by omega))
+  have sub (l : ι) (i : ℕ) (hi : i≤m) : patch l⊆domain l i :=
+    (hPatchK l).trans ((hpK l).trans (nested l i m hi le_rfl))
+  have phaseEq (l : ι) : (recipe.inChart (chart l)).phase=φ l :=
+    funext fun i => funext fun x => congrFun (congrFun samePhase i) ((chart l).symm x)
+  have pulseEq (l : ι) : (recipe.inChart (chart l)).pulsePhase=ψ l :=
+    funext fun x => congrFun samePulse ((chart l).symm x)
+  have close := closeAt Jhistory A ε hA unitA recipe phaseEq pulseEq bank initial r₀ r s
+    (oldWidth.trans oneRadius) (fun i => (steps i).2) down
+  have prefixClose := close (by
+    intro l
+    have bought (o : Fin m ⊕ (Fin k ⊕ Unit)) : WeightedJetBound 1 r₀ (domain l 0) (scalars l o) (R+1) :=
+      fold_weighted le_rfl le_rfl (startInside l) le_rfl (scalarBound r₀ lateWidth l o)
+    have bill := (chartBill l).1
+    refine ⟨fun i => ⟨(ampCharts l i).mono (startΩ l),bought (.inl i)⟩,
+      fun j => ⟨(weightCharts l j).mono (startΩ l),bought (.inr (.inl j))⟩,
+      (pulseSmooth l).mono (startΩ l),bought (.inr (.inr ())),bill.2.2.1,?_⟩
+    intro j hj
+    by_cases early : j≤m
+    · exact ((bill.1 j early).map_eq).mono (sub l j early)
+    · have eq : j=m+1 := by omega
+      subst j; exact bill.2.1.map_eq) (m+1)
+  have comp (x : M) (z : TangentSpace 𝓘(ℝ,E n) x) : g'.inner x z z≤g.inner x z z := by
+    rw [hbase]
+    apply sub_le_self
+    apply mul_nonneg (sq_nonneg δ)
+    simp only [inducedMetric_apply,innerₗ_apply_apply]
+    exact real_inner_self_nonneg
+  have half := NativeEllipticity.original_residual_half_bound_of_debit
+    g g' initial (H A) (Dmax*A^2) η₀ smallH comp boundH strict
+  have lower (l : ι) (z : E n) (hz : z∈patch l) (v : E n) :
+      a*‖v‖≤‖fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z v‖ :=
+    (((chartBill l).1.2.2.1 0 (Nat.zero_le m)).first z (sub l 0 (Nat.zero_le m) hz)).2 v
+  have sr₀ : (sTerm:ℝ)≤r₀ := termDown.trans (down.trans
+    (prefix_width_le r₀ r (fun i => (steps i).2) m le_rfl))
+  have μA : μTerm≤A := (mul_le_mul_of_nonneg_left sr₀ (div_pos hA r₀.property).le).trans_eq
+    (div_mul_cancel₀ A r₀.property.ne')
+  intro cosSlots sinSlots Q axis mat Tact pre Fnew hslow hcos hsin hmaster hphase hcolumn hcopy
+    w frame inputs intoPatch cover width amp strengthRead packet axes old materials
+  exact keep cosSlots sinSlots recipe.amplitude recipe.pulseAmplitude
+    (fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)) (fun i => prefixRatio t i.castSucc)
+    (prefixRatio t (Fin.last m)) (totalRatio τ t) u recipe bank r (fun i => L*(r i:ℝ)) s μ
+    Q axis mat sTerm r₀ μTerm A hA heightSmall (oldWidth.trans oneRadius) sr₀
+    (mul_pos (div_pos hA r₀.property) sTerm.property).le μA (μA.trans unitA)
+    smooth (reg (m+1)).1 (reg (m+1)).2 half prefixClose.1 hslow hcos hsin hmaster hphase hcolumn hcopy
+    w frame inputs cover width amp strengthRead packet axes old materials
+    (fun l y hy => lower l _ (intoPatch l hy)) (fun l y hy => prefixClose.2 l _ (intoPatch l hy))
+
+/-- The equal-order entry point retains its original statement. -/
 theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode, uSite, uDonor, uCopy}
     {n m k : ℕ} {M : Type uM} [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
@@ -11541,153 +11920,8 @@ theorem exists_same_h2_terminal_entry_early_prices.{uM, uMenu, uFiber, uReg, uRe
                       (ordinaryPrefix (n:=n) recipe bank initial r (fun i => L*(r i:ℝ)) m)
                       (e.symm q.1,q.2)) data.pulseAmplitude data.pulsePhase x)
                   (η*μTerm^2) := by
-  classical
-  obtain ⟨refF,href,hiRef,nearRef,derRef,historyMenu⟩ :=
-    actual_debit_preterminal_early_prices.{uM,uMenu,uFiber,uReg,uRes,uAx,uMode,uSite}
-      (k:=k) hn room J hδ b hb hbInj hdb g g' hbase f hf hH2
-  refine ⟨refF,href,hiRef,nearRef,derRef,?_⟩
-  intro ι finiteMenu chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site
-    finiteReg W normW innerW completeW T D full sep smoothD φ ψ domain K hO hK hKO inside startInside
-    hφ Kp patch hKp hpK hψ hPatch hPatchK covers Donor Copy finDonor finCopy q Kterm Ωterm eventBound hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
-  letI : Fintype ι := Fintype.ofFinite ι
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  obtain ⟨cb,hcb,db,hdb',termCap,termCapNN,terminalPrices⟩ :=
-    exists_prepaid_installed_terminal_map_embedding (m:=m) (k:=k) (q:=q) (Donor:=Donor) (Copy:=Copy)
-      hn g b hb hbInj hdb δ hδ J T D chart Kterm Ωterm eventBound he hKT hΩT hKΩT hTargetT hTφ hTψ hEvent
-  refine ⟨cb,hcb,db,hdb',?_⟩
-  intro strength hstr
-  obtain ⟨R,hR,strR,B,hB,a,ha,Dmax,hDmax,C₀,hC₀,P,hP,C,hC,α,hα,widthPrices⟩ :=
-    historyMenu ι chart he KInit ΩInit hKInit hΩInit hKΩInit htarget Reg Res Ax Mode Site W T D
-      full sep smoothD domain K hO hK hKO inside startInside hφ Kp patch hKp hpK hψ hPatch hPatchK covers
-      strength hstr
-  obtain ⟨_,_,_,_,fitted⟩ := exists_fitted_recipe_material_price (k:=k)
-    chart KInit ΩInit hKInit hΩInit hKΩInit φ hφ strength hstr
-  refine ⟨R,hR,strR,B,hB,a,ha,Dmax,hDmax,?_⟩
-  have startΩ (l : ι) : domain l 0 ⊆ ΩInit l := (startInside l).trans (hKΩInit l)
-  have hR₀ : 0≤R := zero_le_one.trans hR
-  obtain ⟨Kpre,hKpre,closeAt⟩ := exists_finite_history_c1_closeness (dv:=criticalDim n) (k:=k)
-    φ ψ chart domain K hO hK hKO inside (fun l i => (hφ l i).mono (startΩ l))
-    Kp hKp hpK hψ patch hPatch hPatchK covers B a (R+1) P ha (by linarith only [hR₀]) hP.le
-  refine ⟨C₀,hC₀,P,hP,C,hC,Kpre,hKpre,?_⟩
-  intro prices
-  obtain ⟨Hm,hm,Ht,htan,AEmb,hEmb,keep⟩ := terminalPrices strength hstr prices a Kpre ha hKpre.le
-  let Hd := 1 + ∑ l, 2*termCap l*(1+((prices l).column:ℝ))
-  have hd : 0<Hd := by
-    apply add_pos_of_pos_of_nonneg zero_lt_one
-    exact Finset.sum_nonneg fun l _ => mul_nonneg (mul_nonneg (by norm_num) (termCapNN l))
-      (add_nonneg zero_le_one (prices l).column.coe_nonneg)
-  let price := Kpre+(Hm+Hd+Ht)
-  have pricePos : 0<price := add_pos hKpre (add_pos (add_pos hm hd) htan)
-  let amplitudeLimit := min α (min 1 AEmb)
-  have prefix_le : Kpre ≤ price := by
-    dsimp only [price]
-    linarith only [hm,hd,htan]
-  refine ⟨price,pricePos,prefix_le,amplitudeLimit,lt_min hα (lt_min zero_lt_one hEmb),?_⟩
-  intro η τ hη hτ hτ₁
-  obtain ⟨t,ht,ε,hε,run⟩ := widthPrices η τ hη hτ hτ₁
-  refine ⟨t,ht,ε,hε,?_⟩
-  intro recipe ell v hv samePhase samePulse hell fit pulse ampCharts weightCharts weakCharts weightAbs unit
-    partition actualData H A hA hAmax μStar η₀
-  have oldSmall : A<α := hAmax.trans_le (min_le_left _ _)
-  have heightSmall : A<AEmb := hAmax.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  have unitA : A≤1 := (hAmax.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le
-  obtain ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,installed⟩ :=
-    run recipe ell v hv samePhase samePulse hell fit pulse ampCharts weightCharts weakCharts weightAbs unit
-      partition A hA oldSmall
-  refine ⟨hη₀,quarter,amount,smallH,regularH,boundH,u,hu,hi,near,der,gap,?_⟩
-  intro initial hs hr hN door bank
-  obtain ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,radius,posRadius,oneRadius,makeHistory⟩ := installed
-  have inRange := (fitted recipe ell hell fit pulse).1
-  have pulseOne (l : ι) : (recipe.inChart (chart l)).pulseAmplitude = fun _ => (1:ℝ) :=
-    funext fun x => pulse ((chart l).symm x)
-  have pulseSmooth (l : ι) : ContDiffOn ℝ ∞ (recipe.inChart (chart l)).pulseAmplitude (ΩInit l) := by
-    rw [pulseOne l]
-    exact contDiffOn_const
-  let scalars (l : ι) : Fin m ⊕ (Fin k ⊕ Unit) → E n → ℝ :=
-    Sum.elim ((recipe.inChart (chart l)).amplitude) (Sum.elim ((recipe.inChart (chart l)).weight)
-      (fun _ => (recipe.inChart (chart l)).pulseAmplitude))
-  obtain ⟨scalarWidth,hWidth,_,scalarBound⟩ := initial_table_width 1 R hR₀ KInit ΩInit hKInit hΩInit hKΩInit scalars
-    (by intro l e; rcases e with i | (j | h)
-        · exact ampCharts l i
-        · exact weightCharts l j
-        · exact pulseSmooth l)
-    (by intro l e z _; rcases e with i | (j | h)
-        · change ‖recipe.amplitude i ((chart l).symm z)‖ ≤ R
-          have val := inRange i ((chart l).symm z)
-          rw [Real.norm_eq_abs,abs_of_nonneg (zero_le_one.trans val.1)]
-          exact val.2.trans strR
-        · change ‖recipe.weight j ((chart l).symm z)‖ ≤ R
-          rw [Real.norm_eq_abs]
-          exact (weightAbs j _).trans hR
-        · change ‖recipe.pulseAmplitude ((chart l).symm z)‖ ≤ R
-          rw [pulse, norm_one]
-          exact hR)
-  refine ⟨normalized,smooth,embed,inj,residual,strict,valid,energy,min radius scalarWidth,
-    lt_min posRadius hWidth,(min_le_left _ _).trans oneRadius,?_⟩
-  intro r₀ hr₀
-  have oldWidth : (r₀:ℝ)≤radius := hr₀.trans (min_le_left _ _)
-  have lateWidth : (r₀:ℝ)≤scalarWidth := hr₀.trans (min_le_right _ _)
-  obtain ⟨r,s,sTerm,ord,pulseWidth,termWidth,rel,steps,last,down,termDown,history⟩ := makeHistory r₀ oldWidth
-  refine ⟨r,s,sTerm,ord,pulseWidth,termWidth,rel,steps,last,down,termDown,?_⟩
-  intro L μ μTerm actual
-  refine ⟨?_,history⟩
-  obtain ⟨_,_,_,_,reg,_,_,chartBill⟩ := history
-  have nested (l : ι) (i j : ℕ) (hij : i≤j) (hj : j≤m) : domain l j⊆domain l i := by
-    induction j with
-    | zero =>
-      have eq : i=0 := by omega
-      subst i; exact Subset.rfl
-    | succ j ih =>
-      by_cases eq : i=j+1
-      · subst i; exact Subset.rfl
-      · let d : Fin m := ⟨j,by omega⟩
-        exact ((inside l d).trans (hKO l d)).trans (ih (by omega) (by omega))
-  have sub (l : ι) (i : ℕ) (hi : i≤m) : patch l⊆domain l i :=
-    (hPatchK l).trans ((hpK l).trans (nested l i m hi le_rfl))
-  have phaseEq (l : ι) : (recipe.inChart (chart l)).phase=φ l :=
-    funext fun i => funext fun x => congrFun (congrFun samePhase i) ((chart l).symm x)
-  have pulseEq (l : ι) : (recipe.inChart (chart l)).pulsePhase=ψ l :=
-    funext fun x => congrFun samePulse ((chart l).symm x)
-  have close := closeAt J A ε hA unitA recipe phaseEq pulseEq bank initial r₀ r s
-    (oldWidth.trans oneRadius) (fun i => (steps i).2) down
-  have prefixClose := close (by
-    intro l
-    have bought (o : Fin m ⊕ (Fin k ⊕ Unit)) : WeightedJetBound 1 r₀ (domain l 0) (scalars l o) (R+1) :=
-      fold_weighted le_rfl le_rfl (startInside l) le_rfl (scalarBound r₀ lateWidth l o)
-    have bill := (chartBill l).1
-    refine ⟨fun i => ⟨(ampCharts l i).mono (startΩ l),bought (.inl i)⟩,
-      fun j => ⟨(weightCharts l j).mono (startΩ l),bought (.inr (.inl j))⟩,
-      (pulseSmooth l).mono (startΩ l),bought (.inr (.inr ())),bill.2.2.1,?_⟩
-    intro j hj
-    by_cases early : j≤m
-    · exact ((bill.1 j early).map_eq).mono (sub l j early)
-    · have eq : j=m+1 := by omega
-      subst j; exact bill.2.1.map_eq) (m+1)
-  have comp (x : M) (z : TangentSpace 𝓘(ℝ,E n) x) : g'.inner x z z≤g.inner x z z := by
-    rw [hbase]
-    apply sub_le_self
-    apply mul_nonneg (sq_nonneg δ)
-    simp only [inducedMetric_apply,innerₗ_apply_apply]
-    exact real_inner_self_nonneg
-  have half := NativeEllipticity.original_residual_half_bound_of_debit
-    g g' initial (H A) (Dmax*A^2) η₀ smallH comp boundH strict
-  have lower (l : ι) (z : E n) (hz : z∈patch l) (v : E n) :
-      a*‖v‖≤‖fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z v‖ :=
-    (((chartBill l).1.2.2.1 0 (Nat.zero_le m)).first z (sub l 0 (Nat.zero_le m) hz)).2 v
-  have sr₀ : (sTerm:ℝ)≤r₀ := termDown.trans (down.trans
-    (prefix_width_le r₀ r (fun i => (steps i).2) m le_rfl))
-  have μA : μTerm≤A := (mul_le_mul_of_nonneg_left sr₀ (div_pos hA r₀.property).le).trans_eq
-    (div_mul_cancel₀ A r₀.property.ne')
-  intro cosSlots sinSlots Q axis mat Tact pre Fnew hslow hcos hsin hmaster hphase hcolumn hcopy
-    w frame inputs intoPatch cover width amp strengthRead packet axes old materials
-  exact keep cosSlots sinSlots recipe.amplitude recipe.pulseAmplitude
-    (fun x => referencePulseEnergy recipe refF v hv x (2*Real.pi)) (fun i => prefixRatio t i.castSucc)
-    (prefixRatio t (Fin.last m)) (totalRatio τ t) u recipe bank r (fun i => L*(r i:ℝ)) s μ
-    Q axis mat sTerm r₀ μTerm A hA heightSmall (oldWidth.trans oneRadius) sr₀
-    (mul_pos (div_pos hA r₀.property) sTerm.property).le μA (μA.trans unitA)
-    smooth (reg (m+1)).1 (reg (m+1)).2 half prefixClose.1 hslow hcos hsin hmaster hphase hcolumn hcopy
-    w frame inputs cover width amp strengthRead packet axes old materials
-    (fun l y hy => lower l _ (intoPatch l hy)) (fun l y hy => prefixClose.2 l _ (intoPatch l hy))
+  exact exists_same_h2_terminal_entry_early_prices_at_orders.{uM, uMenu, uFiber, uReg, uRes, uAx, uMode, uSite, uDonor, uCopy}
+    (k:=k) hn room J J hδ b hb hbInj hdb g g' hbase f hf hH2
 
 /-- One reference, horizontal graph and base width supply the preterminal history
 and the terminal embedding. The terminal material provider supplies its fields
