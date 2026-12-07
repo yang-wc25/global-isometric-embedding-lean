@@ -1,4 +1,9 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.ActualLowRankCovers
+import CriticalEmbedding.Coefficients.OriginalPacketCorankWindow
+import CriticalEmbedding.Coefficients.SingularSubdivisionRealization
+import CriticalEmbedding.Coefficients.SingularSmallChains
+import CriticalEmbedding.Coefficients.SignedCoinvariantChains
 import CriticalEmbedding.Coefficients.GlobalPolynomialEndpoint
 import CriticalEmbedding.Coefficients.ExceptionalMarkCovers
 import CriticalEmbedding.Coefficients.OriginalPacketRankStrata
@@ -460,5 +465,13 @@ the remaining global comparison.
 The exceptional root charts cover every original root over an exceptional
 parameter, with the stated ambient and incidence dimension costs.
 Integral affine subdivision has its alternating boundary and an explicit
-chain homotopy; its transport to actual singular chains remains separate.
+chain homotopy. Its signed subdivision and prism act on actual singular simplices,
+and their boundary agrees with the library singular complex. Arbitrary
+open covers admit small representatives and small fillings. The same
+statements descend to the integral quotient by deck action plus identity,
+retaining orientation transition signs throughout. The low-rank sphere
+locus and its full nominated-root inverse image have actual countable
+covers, completing the stated exceptional-image dimension estimates.
+One elected physical corank-at-most-one family has compact minor buffers
+and a common positive perturbation margin for the next comparisons.
 -/
