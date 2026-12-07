@@ -3013,6 +3013,32 @@
           "fee": "original exitGainPrice at quarticFeedbackOrder m depth, with one positive amplitude canceled",
           "width": "sqrt(h^(blockExponent r)) <= original smoothing width by the existing feedback margin"
         }
+      },
+      "unit_intensity_reuse_extension": {
+        "status": "phase-one exact interfaces frozen before their bodies; same MTJ1 canonical path and original FiniteTestGeometry section",
+        "public_names": [
+          "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
+          "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity"
+        ],
+        "lean_signatures": [
+          "theorem nativeColumn_contDiffOn_of_unitIntensity\n    (G : SpatialGaussianFamily A I)\n    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n    (a : I) (unitData : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ))) :\n    ContDiffOn ℝ ∞ (fun x : X ↦\n      if hx : x ∈ D.domain then\n        let z : D.domain := ⟨x,hx⟩\n        ((A z).menu (G.labels z a).1).column (G.labels z a).2\n      else (0 : StrongDual ℝ S)) D.domain",
+          "noncomputable def Coefficients.of_unitIntensity\n    {G : SpatialGaussianFamily A I} {a : I}\n    (E₁ : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ)))\n    (t : MeanIntensityField A) (intensity : E n → ℝ)\n    (U : Set (E n)) (hU : IsOpen U) (buffered : closure D.domain ⊆ U)\n    (smoothI : ContDiffOn ℝ ∞ intensity U)\n    (read : ∀ z : D.domain,\n      intensity z.1 = t z (G.labels z a).1 (G.labels z a).2) :\n    G.Coefficients a t"
+        ],
+        "section_context": "Same FiniteTestGeometry variables and instances, inside namespace SpatialGaussianFamily. No new inner product on S or dimension/nonemptiness assumption.",
+        "dependencies": [
+          "One actual original Coefficients object for one label at unit intensity supplies all zero native-integral rows.",
+          "materialIntegral_smooth and the same nativeReading_zero_integral prove smoothness of the full original angular column on D.domain, with no new projected-column identification.",
+          "A real intensity smooth on an open neighborhood of closure D.domain has a smooth scalar extension agreeing on all required center coordinates.",
+          "Reuse the exact unit Coefficients buffer, marks, placement and compact damping; multiply only its density by this extension.",
+          "The original inside and certified identities prove the new density identity at every same buffer/mark point, including width zero. No division, positivity or new law is used."
+        ],
+        "remaining_inputs": [
+          "Actual unit-intensity Coefficients still require the original common source geometry.",
+          "Actual selected offset and basis intensities require same-label smooth weighted readouts near closure D.domain; pointwise guard/mask/labels data alone does not supply them.",
+          "The full angular column result differs from C68's complex matrix nativeProjectedColumn_smoothOn.",
+          "Coordinate choices need not be globally smooth if their final scalar readouts are proved invariant in actual local trivializations.",
+          "No main-theorem acceptance, native build or axiom result follows from this interface freeze."
+        ]
       }
     }
   ],

@@ -751,3 +751,125 @@ uniform primitive inequality remain actual producer obligations. Theorem1
 and the full repository build remain OPEN. Existing B/A owners retain
 their upstream paths while exact repairs and the bounded repair-scope
 request are handled through Issue 3.
+
+## MTJ1 continued: reuse the actual unit-intensity material (frozen interfaces)
+
+The two interfaces below are frozen before implementation, in the original
+FiniteTestGeometry section and SpatialGaussianFamily namespace. All its
+existing variables and instances apply. They add no inner product on S,
+dimension lower bound or nonemptiness hypothesis.
+
+~~~lean
+theorem nativeColumn_contDiffOn_of_unitIntensity
+    (G : SpatialGaussianFamily A I)
+    (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
+    (a : I) (unitData : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ))) :
+    ContDiffOn ℝ ∞ (fun x : X ↦
+      if hx : x ∈ D.domain then
+        let z : D.domain := ⟨x,hx⟩
+        ((A z).menu (G.labels z a).1).column (G.labels z a).2
+      else (0 : StrongDual ℝ S)) D.domain
+
+noncomputable def Coefficients.of_unitIntensity
+    {G : SpatialGaussianFamily A I} {a : I}
+    (E₁ : G.Coefficients a (fun _ _ _ ↦ (1 : ℝ)))
+    (t : MeanIntensityField A) (intensity : E n → ℝ)
+    (U : Set (E n)) (hU : IsOpen U) (buffered : closure D.domain ⊆ U)
+    (smoothI : ContDiffOn ℝ ∞ intensity U)
+    (read : ∀ z : D.domain,
+      intensity z.1 = t z (G.labels z a).1 (G.labels z a).2) :
+    G.Coefficients a t
+~~~
+
+The first proof uses one original unit-intensity source for one actual
+label, its existing all-order native integral rows, and the exact zero
+moment identity. Its column is the complete original angular mean in
+StrongDual ℝ S. This differs from C68's complex matrix symbol coordinates.
+The ambient function is set to zero off D.domain; the conclusion asserts
+smoothness only on that original open domain.
+
+The second construction preserves the entire original material geometry.
+It extends the actual scalar intensity smoothly from an open neighborhood
+of closure D.domain, then multiplies the old density. Only density,
+smoothDensity and certified change. The old inside proof and same-label
+read identity give the exact new factor at every old buffer point.
+The same raw marks, native volume, placement, law, compact damping and
+width-zero identities remain in place. Zero and negative intensities are
+allowed; no weight or density is divided out.
+
+The dependency chain is unit material → actual column regularity, and
+unit material + genuine scalar readout near the closed domain → all finite
+test materials. The actual caller must still provide that scalar readout.
+The pointwise cover gives no spatial regularity for guard and only a
+pointwise square-sum constraint for mask; labels alone do not supply a
+local fixed menu. Existing positive-weight and Gram-inverse smoothness
+can be used after constructing the actual local geometry. No claimed
+global smooth coordinate system is needed if the final scalar readouts
+are proved invariant under the actual local changes of basis. Neither
+interface supplies the later early uniform primitive inequality.
+
+## Upstream handoff: the two actual HardyKoszulIndex failures
+
+This is a repair suggestion for the original A owner, not a claim or edit
+of that path. RGP request 7489497091 failed in receipt
+`e4910bb9ba60d444e85e9602125ff5613a061144`,
+`runs/20261207-165715-c7489497091`. The tested HardyKoszulIndex source and
+the source read during this review were identical. The actual diagnostics
+were line 42's Pi finite-enumeration instance mismatch and a 200000-heartbeat
+whnf timeout at the start of the whole line-249 declaration. The log does
+not locate that timeout at a specific tactic. These suggestions are
+uncompiled; the public signatures and default budgets are retained.
+
+At the existing local f in blockParityIsometry, replace its final equality
+and application with:
+
+~~~lean
+  have hf : f = Pi.instFintype (α := ι) (β := fun _ : ι => Bool) :=
+    Subsingleton.elim _ _
+  rw [hf]
+  exact koszulBlockParity_norm x
+~~~
+
+The trace calculation can be isolated from the concrete lp carrier in a
+private theorem before the public theorem's docstring:
+
+~~~lean
+private theorem hardy_indexTrace_of_fixed_line
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F]
+    (T : E →L[ℂ] F) (a : Module.End ℂ E) (b : Module.End ℂ F)
+    (h : ∀ x, T (a x) = b (T x)) (hf : T.IsFredholm)
+    (hs : Function.Surjective T) (hk : Module.finrank ℂ T.ker = 1)
+    (fixed : ∀ x : T.ker, kernelAction T a b h x = x) :
+    fredholmIndexTrace T a b h = 1 := by
+  classical
+  letI : FiniteDimensional ℂ T.ker := hf.finite_ker
+  letI : Subsingleton (F ⧸ T.range) :=
+    Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr hs)
+  have ha : kernelAction T a b h = LinearMap.id := LinearMap.ext fixed
+  have hb : cokernelAction T a b h = 0 := Subsingleton.elim _ _
+  simp only [fredholmIndexTrace, ha, hb, map_zero, sub_zero,
+    LinearMap.trace_id, hk, Nat.cast_one]
+~~~
+
+The original public hardyKoszulPlus_indexTrace body can then instantiate
+this lemma without expanding the concrete quotient trace:
+
+~~~lean
+  refine hardy_indexTrace_of_fixed_line (hardyKoszulPlus m)
+    (hardyKoszulSectorAction m 1).toLinearMap
+    (hardyKoszulSectorAction m (-1)).toLinearMap (hardyKoszulPlus_intertwines m)
+    (hardyKoszulPlus_fredholm m) (hardyKoszulPlus_surjective m)
+    (hardyKoszulPlus_kernel_finrank m) ?_
+  intro x
+  apply (hardyKoszulKernelEquiv m).injective
+  change hardyKoszulAntipodal m x.val.val 0 = x.val.val 0
+  rw [antipodal_apply]
+  simp
+~~~
+
+This keeps the original actual operator and its one-dimensional kernel,
+including m=0. Only the original A owner may decide and publish the repair.
+The same B-side two-line/function-shape repair is separately recorded in
+[7490031860](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7490031860);
+the bounded B repair delegation remains unanswered.
