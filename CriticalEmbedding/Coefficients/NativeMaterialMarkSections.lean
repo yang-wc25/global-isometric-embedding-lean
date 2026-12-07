@@ -50,6 +50,69 @@ theorem LocalMarkSectionAt.prod {X' Y' : Type*} [TopologicalSpace X'] [Topologic
   filter_upwards [left.eventually es,right.eventually et] with y hy hy'
   exact Prod.ext hy hy'
 
+/-- Source neighborhoods of the elected lifts give a finite genuine
+open cover of a compact set of physical points. The source types may
+vary with the chart, so no global trivialization is required. -/
+theorem compact_section_cover {ι : Type*} {Z : ι → Type*}
+    [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
+    (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
+    (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
+    (covered : ∀ y∈K,∃ i,p i (center i)=y) :
+    ∃ (s : Finset ι) (V : ι → Set Y),
+      (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
+      K⊆⋃ i∈s,V i := by
+  classical
+  have chooseOpen (i : ι) : ∃ W : Set Y,
+      IsOpen W ∧ p i (center i)∈W ∧ W⊆p i '' U i := by
+    obtain ⟨W,inside,op,point⟩ := mem_nhds_iff.mp ((sections i).image_mem_nhds (near i))
+    exact ⟨W,op,point,inside⟩
+  choose V data using chooseOpen
+  have cover : K⊆⋃ i,V i := by
+    intro y hy
+    obtain ⟨i,eq⟩ := covered y hy
+    exact mem_iUnion.mpr ⟨i,eq ▸ (data i).2.1⟩
+  obtain ⟨s,finiteCover⟩ := compact.elim_finite_subcover V (fun i => (data i).1) cover
+  exact ⟨s,V,data,finiteCover⟩
+
+/-- All the original tests on a source window pass to every point of
+its physical neighborhood, using an actual preimage in that same
+window. The finite selection keeps the original chart index. -/
+theorem compact_section_predicate_cover {ι : Type*} {Z : ι → Type*}
+    [∀ i,TopologicalSpace (Z i)] (p : ∀ i,Z i → Y) (center : ∀ i,Z i)
+    (U : ∀ i,Set (Z i)) (sections : ∀ i,LocalMarkSectionAt (p i) (center i))
+    (near : ∀ i,U i∈𝓝 (center i)) (K : Set Y) (compact : IsCompact K)
+    (covered : ∀ y∈K,∃ i,p i (center i)=y)
+    (test : ι → Y → Prop) (passes : ∀ i x,x∈U i → test i (p i x)) :
+    ∃ (s : Finset ι) (V : ι → Set Y),
+      (∀ i,IsOpen (V i) ∧ p i (center i)∈V i ∧ V i⊆p i '' U i) ∧
+      (∀ i y,y∈V i → test i y) ∧ K⊆⋃ i∈s,V i := by
+  obtain ⟨s,V,data,cover⟩ := compact_section_cover p center U sections near K compact covered
+  refine ⟨s,V,data,?_,cover⟩
+  intro i y hy
+  obtain ⟨x,hx,rfl⟩ := (data i).2.2 hy
+  exact passes i x hx
+
+/-- A finite selection of positive local floors has one positive
+floor, including when the physical compact set is empty. -/
+theorem finite_marked_floor {ι : Type*} (s : Finset ι) (price : ι → ℝ)
+    (positive : ∀ i∈s,0<price i) :
+    ∃ κ : ℝ,0<κ ∧ ∀ i∈s,κ≤price i := by
+  classical
+  revert positive
+  induction s using Finset.induction_on with
+  | empty =>
+      intro positive
+      exact ⟨1,zero_lt_one,by simp⟩
+  | @insert i s outside ih =>
+      intro positive
+      obtain ⟨κ,pos,bound⟩ := ih
+        (fun j hj => positive j (Finset.mem_insert_of_mem hj))
+      refine ⟨min (price i) κ,lt_min (positive i (Finset.mem_insert_self _ _)) pos,?_⟩
+      intro j hj
+      rcases Finset.mem_insert.mp hj with rfl | hj
+      · exact min_le_left _ _
+      · exact (min_le_right _ _).trans (bound j hj)
+
 end Sections
 
 local notation "Pulse" => Icc (0:ℝ) 1

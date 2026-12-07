@@ -110,8 +110,12 @@ theorem retract_smoothAt (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u�
   have hg : ContDiffAt ℝ ∞ (fun x => gram J (B x)) z := ht.clm_comp (contDiffAt_const.clm_comp smooth)
   have right : ContDiffAt ℝ ∞ (fun x => (pull (B x)).comp J) z :=
     ht.clm_comp (show ContDiffAt ℝ ∞ (fun _ : Z => J) z from contDiffAt_const)
+  have inverseAt : ContDiffAt ℝ ∞
+      (fun A : V →L[ℝ] (V →L[ℝ] ℝ) => A.inverse) (gram J (B z)) :=
+    (gram_invertible J pos (B z) inj).contDiffAt_map_inverse (n := ∞)
   have inverse : ContDiffAt ℝ ∞ (fun x => (gram J (B x)).inverse) z :=
-    (gram_invertible J pos (B z) inj).contDiffAt_map_inverse.comp z hg
+    ContDiffAt.fun_comp (f := fun x : Z => gram J (B x))
+      (g := fun A : V →L[ℝ] (V →L[ℝ] ℝ) => A.inverse) z inverseAt hg
   exact inverse.clm_comp right
 
 variable (ι : Type*) [Fintype ι]

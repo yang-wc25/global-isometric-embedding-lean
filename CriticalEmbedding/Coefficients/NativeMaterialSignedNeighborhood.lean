@@ -15,7 +15,7 @@ section BasisTransfer
 
 variable {A B ι : Type*} [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
 
-private theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
+theorem basis_of_left_equivalence (e : A ≃ₗ[ℝ] B) (L : Submodule ℝ A) (R : Submodule ℝ B)
     (b : Basis ι ℝ L) (members : ∀ x,x∈L ↔ e x∈R) :
     ∃ c : Basis ι ℝ R,∀ i,(c i:B)=e (b i:A) := by
   have hit : L.map e.toLinearMap=R := by

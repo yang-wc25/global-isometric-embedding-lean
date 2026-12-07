@@ -595,6 +595,15 @@ import CriticalEmbedding.Coefficients.NativeBufferedSlotTransport
 import CriticalEmbedding.Coefficients.NativeCarriedHarmonicElection
 import CriticalEmbedding.Coefficients.NativePhysicalGroupOpenSets
 
+import CriticalEmbedding.Coefficients.NativeCompactStressMarks
+import CriticalEmbedding.Coefficients.NativePhysicalCubicCoordinates
+import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
+import CriticalEmbedding.Coefficients.NativeStructuredGaussianTarget
+import CriticalEmbedding.Coefficients.NativeFixedValueKernelFrames
+import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
+import CriticalEmbedding.Coefficients.NativeHarmonicIndexTransport
+import CriticalEmbedding.Coefficients.NativeMarkedEventCharges
+
 /-!
 # Incidence and coefficient mainline
 
