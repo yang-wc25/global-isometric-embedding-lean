@@ -1,4 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeProbeRetraction
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.Tactic.Ring
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 
 /-!
@@ -15,6 +17,102 @@ same recovery, without assuming a smooth family of solutions.
 
 noncomputable section
 set_option autoImplicit false
+
+set_option backward.isDefEq.respectTransparency false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction
+
+open Set Function Filter Module
+open scoped Classical BigOperators ContDiff Topology
+
+section Linear
+
+variable {V V' G Z : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [NormedAddCommGroup V'] [NormedSpace ℝ V'] [FiniteDimensional ℝ V']
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+  [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+
+/-- Pull a functional back from the fixed reading space. -/
+def pull (B : V →L[ℝ] G) : (G →L[ℝ] ℝ) →L[ℝ] (V →L[ℝ] ℝ) :=
+  (ContinuousLinearMap.compL ℝ V G ℝ).flip B
+
+def gram (J : G →L[ℝ] G →L[ℝ] ℝ) (B : V →L[ℝ] G) : V →L[ℝ] V →L[ℝ] ℝ :=
+  (pull B).comp (J.comp B)
+
+theorem gram_invertible (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
+    (B : V →L[ℝ] G) (inj : Injective B) : (gram J B).IsInvertible := by
+  let A := gram J B
+  have hi : Injective A := by
+    apply LinearMap.ker_eq_bot.mp
+    apply Submodule.eq_bot_iff.mpr
+    intro u hu
+    by_contra h
+    have n : B u≠0 := fun eq => h (inj (eq.trans (map_zero B).symm))
+    have hz : A u=0 := hu
+    exact (pos (B u) n).ne' (DFunLike.congr_fun hz u)
+  have dims : Module.finrank ℝ V=Module.finrank ℝ (V →L[ℝ] ℝ) :=
+    Subspace.dual_finrank_eq.symm.trans
+      (LinearMap.toContinuousLinearMap : (V →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (V →L[ℝ] ℝ)).finrank_eq
+  let e := (LinearEquiv.ofBijective A.toLinearMap ⟨hi,
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank dims).mp hi⟩).toContinuousLinearEquiv
+  exact ⟨e,rfl⟩
+
+/-- The unique least-squares stress for the target probe values. -/
+def retract (J : G →L[ℝ] G →L[ℝ] ℝ) (B : V →L[ℝ] G) : G →L[ℝ] V :=
+  (gram J B).inverse.comp ((pull B).comp J)
+
+theorem retract_spec (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
+    (B : V →L[ℝ] G) (inj : Injective B) (v : G) (w : V) :
+    J (B (retract J B v)) (B w)=J v (B w) :=
+  DFunLike.congr_fun ((gram_invertible J pos B inj).self_apply_inverse (pull B (J v))) w
+
+theorem retract_left (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
+    (B : V →L[ℝ] G) (inj : Injective B) (w : V) : retract J B (B w)=w :=
+  (gram_invertible J pos B inj).inverse_apply_self w
+
+theorem retract_natural (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
+    (B : V →L[ℝ] G) (B' : V' →L[ℝ] G) (frame : V' ≃L[ℝ] V) (link : ∀ w, B' w=B (frame w))
+    (inj : Injective B) (v : G) : frame (retract J B' v)=retract J B v := by
+  have inj' : Injective B' := fun w u h => frame.injective (inj ((link w).symm.trans (h.trans (link u))))
+  have same : gram J B (frame (retract J B' v))=gram J B (retract J B v) := by
+    ext w
+    obtain ⟨u,rfl⟩ := frame.surjective w
+    change J (B (frame (retract J B' v))) (B (frame u))=J (B (retract J B v)) (B (frame u))
+    rw [retract_spec J pos B inj v (frame u),← link (retract J B' v),← link u,retract_spec J pos B' inj]
+  have inv := gram_invertible J pos B inj
+  exact (inv.inverse_apply_self _).symm.trans ((congrArg (gram J B).inverse same).trans (inv.inverse_apply_self _))
+
+theorem retract_smoothAt (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
+    (B : Z → V →L[ℝ] G) (z : Z) (smooth : ContDiffAt ℝ ∞ B z) (inj : Injective (B z)) :
+    ContDiffAt ℝ ∞ (fun x => retract J (B x)) z := by
+  letI : CompleteSpace V := FiniteDimensional.complete ℝ V
+  have ht : ContDiffAt ℝ ∞ (fun x => pull (B x)) z :=
+    (ContinuousLinearMap.compL ℝ V G ℝ).flip.contDiff.contDiffAt.comp z smooth
+  have hg : ContDiffAt ℝ ∞ (fun x => gram J (B x)) z := ht.clm_comp (contDiffAt_const.clm_comp smooth)
+  exact ((gram_invertible J pos (B z) inj).contDiffAt_map_inverse.comp z hg).clm_comp
+    (ht.clm_comp contDiffAt_const)
+
+variable (ι : Type*) [Fintype ι]
+
+/-- The Euclidean pairing of the fixed finite ordered measurements.
+The function space may retain its usual operator sup norm. -/
+def pairing : (ι → ℝ) →L[ℝ] (ι → ℝ) →L[ℝ] ℝ :=
+  ∑ i : ι, (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i).smulRight
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι => ℝ) i)
+
+theorem pairing_eq (v w : ι → ℝ) : pairing ι v w=∑ i, v i*w i := by
+  simp [pairing,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply]
+
+theorem pairing_pos (v : ι → ℝ) (hn : v≠0) : 0<pairing ι v v := by
+  obtain ⟨i,hi⟩ : ∃ i, v i≠0 := by
+    by_contra! h
+    exact hn (funext h)
+  rw [pairing_eq]
+  exact Finset.sum_pos' (fun j _ => mul_self_nonneg _) ⟨i,Finset.mem_univ i,mul_self_pos.mpr hi⟩
+
+end Linear
+
+end CriticalEmbedding.Coefficients.FlagStarRows.ProbeRetraction
 
 namespace CriticalEmbedding.Coefficients.NativeNormalCoefficients
 

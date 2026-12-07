@@ -569,6 +569,14 @@ import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
 import CriticalEmbedding.Coefficients.NativePreterminalGramElection
 import CriticalEmbedding.Coefficients.NativeOriginalPreterminalPayment
 
+import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
+import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
+import CriticalEmbedding.Coefficients.NativeWeakGroupPersistence
+import CriticalEmbedding.Coefficients.NativePrescribedPolarPrice
+import CriticalEmbedding.Coefficients.NativeFreePulsePacket
+import CriticalEmbedding.Coefficients.NativePrefixChartReadings
+import CriticalEmbedding.Coefficients.NativePaidPrefixCorrection
+
 /-!
 # Incidence and coefficient mainline
 

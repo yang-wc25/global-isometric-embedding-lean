@@ -59,7 +59,11 @@ theorem rewritten_bounded_complex_null (C : ℕ) (hn : (nineGraph_realBudget C).
       DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,z.2)) (g := F) z.1 hd
         (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
     change Surjective (fderiv ℝ (fun t => L₀ (F (t,z.2))) z.1)
-    rw [(L₀.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
+    have derivative : fderiv ℝ (fun t => L₀ (F (t,z.2))) z.1 =
+        L₀.comp (fderiv ℝ (fun t => F (t,z.2)) z.1) := by
+      simpa only [Function.comp_def] using
+        (L₀.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv
+    rw [derivative]
     exact (flattenRealMaterialColumns_surjective idx).comp (hl z.1 z.2 hz.2)
   have hE : Module.finrank ℝ E = n := by simpa using Module.finrank_eq_card_basis b
   have result := allComplexPlanes_boundedSparse_projection_null C hn han ha Δ hΔ star hdegree idx ord

@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
+import CriticalEmbedding.Coefficients.NativePrefixChartReadings
 import CriticalEmbedding.Endpoint.NativeInstallationEntry
 
 /-! The finite-family estimates select the ordinary and pulse ratios
@@ -48,6 +48,9 @@ structure NativePrefixPayment : Prop where
   carries : ∀ j,Carries (n := n) F (sequence₀ j)
   prefix_gram : ∀ i,JetBudget J pulse (U.patch i) (U.patch i)
     (nativePrefixGramError data bank F width slopes pulse pSlope (atlas.chart i)) (target*tSlope^2)
+  chart_readings : ∃ upper : ℝ,∃ lower>0,∃ C>0,∃ cap : ℝ,∀ i,
+    cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F (atlas.chart i) (U.patch i)
+      J width pulse slopes pSlope (A/(base:ℝ)) upper lower C cap
 
 /-- This is the list of native bounds required at the initial radius.
 The ordinary start uses the actual weighted weak columns. -/
@@ -62,18 +65,32 @@ def PrefixInitialData (upper lower R error : ℝ) : Prop :=
       ContDiffOn ℝ ∞ d.pulseAmplitude O ∧ WeightedJetBound (J+3) base O d.pulseAmplitude R ∧
       ∀ x∈U.patch i,∑ j,d.weight j x=1
 
-/-- The ratios and the start tolerance are fixed before an amplitude,
-a bank, a placement or an absolute base radius is given. -/
-theorem elect_native_preterminal_ratios
+/-- The same two preterminal prices bound the entire array of ordinary
+shape estimates and all chart readings of the final pulse. -/
+def FixedPrefixChartPrices (upper lower P C error : ℝ) : Prop :=
+  (∀ i j,j≤m → let e := atlas.chart i
+    let d := data.inChart e
+    let b := bank.inChart e
+    OrdinaryPrefixBound J j d b (fun a y => d.weight a y • b.weak a y)
+      (F ∘ (e.symm : X → M)) (U.domain i) base width (A/(base:ℝ)) upper lower error P) ∧
+  ∃ cap : ℝ,∀ i,cap≤τ^2*target/((m:ℝ)+2) ∧
+    PrefixChartReadings data bank F (atlas.chart i) (U.patch i) J width pulse slopes pSlope
+      (A/(base:ℝ)) upper lower C cap
+
+/-- The ordinary reserve, the pulse price and the upper amplitude are
+fixed before the desired terminal error or terminal/pulse ratio. -/
+theorem elect_native_preterminal_early
     (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
     (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
-    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
-    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
-      ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) :
+    ∃ P> (0:ℝ),∃ C>0,∃ maxA>0,∀ target>0,∀ τ∈Ioc (0:ℝ) 1,
+      ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ err> (0:ℝ),
+        ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
         bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
         PrefixInitialData U data bank F J A base upper lower R err →
         ∃ (width : Fin m → Scale) (pulse terminal : Scale),
-          NativePrefixPayment U data bank F J t τ target A base width pulse terminal := by
+          NativePrefixPayment U data bank F J t τ target A base width pulse terminal ∧
+          FixedPrefixChartPrices U data bank F J t τ target A base width pulse upper lower P C err := by
   let ph (i : ι) := (data.inChart (atlas.chart i)).phase
   let ps (i : ι) := (data.inChart (atlas.chart i)).pulsePhase
   have inverse (i : ι) := contMDiffOn_symm_of_mem_maximalAtlas (atlas.smoothChart i)
@@ -81,12 +98,15 @@ theorem elect_native_preterminal_ratios
     ((phase j).comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i 0)
   have sp (i : ι) : ContDiffOn ℝ ∞ (ps i) (U.domain i m) :=
     (phasePulse.comp_contMDiffOn (inverse i)).contDiffOn.mono (U.domain_target i m)
-  obtain ⟨_,_,_,_,amax,ha,t,ht,error,he,install⟩ :=
-    exists_prepaid_global_preterminal_installation (dv := criticalDim n) (k := k) J ph ps
+  obtain ⟨P,hP,C,hC,amax,ha,all⟩ :=
+    covered_history_early_prices (dv := criticalDim n) (k := k) J ph ps
       atlas.chart atlas.smoothChart U.domain U.compactStage U.domain_open U.stage_compact U.stage_inside
       U.next_inside (fun i => U.domain_target i 0) sm U.pulse U.pulse_compact U.pulse_domain sp
-      U.patch U.patch_open U.patch_pulse U.covers upper lower R target τ hl hR goal tau.1 tau.2
-  refine ⟨t,ht,amax,ha,error,he,?_⟩
+      U.patch U.patch_open U.patch_pulse U.covers upper lower R hl hR
+  refine ⟨P,hP,C,hC,amax,ha,?_⟩
+  intro target goal τ tau
+  obtain ⟨t,ht,error,he,install⟩ := all target τ goal tau.1 tau.2
+  refine ⟨t,ht,error,he,?_⟩
   intro A hA bank F valid base hbase start
   obtain ⟨r,p,e,hr,hp,htm,divides,_,_,_,down,solve⟩ :=
     install A error hA.1 hA.2 le_rfl data (fun _ => rfl) (fun _ => rfl) bank F valid base hbase
@@ -103,7 +123,28 @@ theorem elect_native_preterminal_ratios
   have bound : prefixRatio t (Fin.last m)≤1 := Finset.prod_le_one₀
     (fun i _ => (ht i).1.le) (fun i _ => (ht i).2)
   have pb : (p:ℝ)≤base := hp.trans_le (by simpa only [mul_one] using mul_le_mul_of_nonneg_left bound base.property.le)
-  refine ⟨r,p,e,hr,hp,htm,divides,down,down.trans pb,?_,?_,?_,?_⟩
+  let cap := C*(accumulated base r L error m+(p:ℝ)/(previousWidth base r m:ℝ)+L*(p:ℝ))
+  have allCharts (i : ι) : cap≤τ^2*target/((m:ℝ)+2) ∧ PrefixChartReadings data bank F
+      (atlas.chart i) (U.patch i) J r p (fun j => A*prefixRatio t j.castSucc)
+      (A*prefixRatio t (Fin.last m)) L upper lower C cap := by
+    obtain ⟨⟨before,after,stages,shape,_,first,regular,gap,inventory⟩,small,_⟩ := paid i
+    have chartRead : PrefixChartReadings data bank F (atlas.chart i) (U.patch i) J r p
+        (fun j => L*(r j:ℝ)) (L*(p:ℝ)) L upper lower C cap := by
+      apply prefixChartReadings_of_realization (r₀ := base) (P := P) (e₀ := error) (Ω := U.domain i)
+      · exact (U.patch_pulse i).trans (U.pulse_domain i)
+      · exact before m le_rfl
+      · exact after
+      · rfl
+      · exact stages m le_rfl
+      · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using shape
+      · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using first
+      · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using regular
+      · intro y hy
+        simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
+      · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
+    exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
+  refine ⟨r,p,e,⟨hr,hp,htm,divides,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
+    ?_,cap,allCharts⟩
   · simpa only [←ordinary,←pulseSlope] using smooth
   · simpa only [←ordinary,←pulseSlope] using doors
   · simpa only [←ordinary,←pulseSlope] using carried
@@ -111,6 +152,27 @@ theorem elect_native_preterminal_ratios
     have price := native_prefix_gram_price data bank F r (fun i => L*(r i:ℝ)) p (L*(p:ℝ))
       (atlas.chart i) (U.patch i) J target (L*(e:ℝ)) (paid i).2.2
     simpa only [ordinary,pulseSlope,termSlope] using price
+  · exact fun i => (paid i).1.2.2.1
 
+/-- The ratios and the start tolerance are fixed before an amplitude,
+a bank, a placement or an absolute base radius is given. -/
+theorem elect_native_preterminal_ratios
+    (phase : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.phase j))
+    (phasePulse : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (upper lower R : ℝ) (hl : 0<lower) (hR : 0≤R) (goal : 0<target) (tau : τ∈Ioc 0 1) :
+    ∃ t : Fin (m+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA> (0:ℝ),∃ err> (0:ℝ),
+      ∀ A∈Ioc 0 (min 1 maxA),∀ (bank : InitialColumns M (criticalDim n) m k) (F : M → Y),
+        bank.Valid (n := n) data F → ∀ base : Scale,(base:ℝ)≤1 →
+        PrefixInitialData U data bank F J A base upper lower R err →
+        ∃ (width : Fin m → Scale) (pulse terminal : Scale),
+          NativePrefixPayment U data bank F J t τ target A base width pulse terminal := by
+  obtain ⟨_,_,_,_,maxA,ha,early⟩ := elect_native_preterminal_early U data J phase phasePulse upper lower R hl hR
+  obtain ⟨t,ht,err,he,pay⟩ := early target goal τ tau
+  refine ⟨t,ht,maxA,ha,err,he,?_⟩
+  intro A hA bank F valid base small start
+  obtain ⟨r,p,e,run,_⟩ := pay A hA bank F valid base small start
+  exact ⟨r,p,e,run⟩
+
+#print axioms elect_native_preterminal_early
 #print axioms elect_native_preterminal_ratios
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

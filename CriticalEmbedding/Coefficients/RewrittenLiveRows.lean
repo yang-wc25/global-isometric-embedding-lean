@@ -27,7 +27,7 @@ theorem first_zero_outside_live (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en
   rcases v with (l | (a | (i | ⟨d,z⟩))) | b <;> try exact (hv trivial).elim
   have hd : enabled d := Classical.not_not.mp hv
   rcases name with (a | (j | i)) | ⟨a,j⟩
-  · rfl
+  · simp [tableFirst,old,oldReading,expandName,namedFirst,elementaryCoordinate]
   · simp [tableFirst,old,oldReading,expandName,namedFirst,elementaryCoordinate]
   · simp [tableFirst,old,oldReading,expandName,namedFirst,elementaryCoordinate]
   · by_cases ha : enabled a
@@ -94,9 +94,7 @@ theorem kernel_on_columns (P R : Matrix K B ℝ) (S : Set B) (he : ∀ i ∈ S, 
 
 end EqualColumns
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 /-- A registered scalar on one free row is that row's own nominated
 atom. This is true for both the original and the enlarged inventory. -/
@@ -106,6 +104,32 @@ theorem physical_free_scalar {S : Type*} [Fintype S] (w : CharacterNumbers n U V
   funext x
   simp [characterPhysicalFields,numericalScalar,linearMaterialPotential,channel,characterReadingMatrix,
     registerCoefficientMatrix,Fintype.sum_sum_type,Pi.single_apply]
+
+private def sharedChannel {O B J : Type*} : O ⊕ B ⊕ B → RegisteredNames O B B J
+  | .inl i => .inl i
+  | .inr (.inl i) => .inr (.inl i)
+  | .inr (.inr i) => .inr (.inr (.inl i))
+
+private theorem numericalScalar_shared {B J K : Type*} [Fintype B] [Fintype J] [Fintype K]
+    (w : CharacterNumbers n U V B) (P : RegisteredInputs V V U J → M → ℝ)
+    (R : RegisteredInputs V V U K → M → ℝ) (hL : ∀ l, P (.inl l) = R (.inl l))
+    (hR : ∀ r, P (.inr (.inl r)) = R (.inr (.inl r)))
+    (hU : ∀ u, P (.inr (.inr (.inl u))) = R (.inr (.inr (.inl u))))
+    (i : CharacterLine n ⊕ B ⊕ B) :
+    numericalScalar w P (sharedChannel i) = numericalScalar w R (sharedChannel i) := by
+  rcases i with i | (i | i) <;> funext x <;>
+    simp [sharedChannel,numericalScalar,linearMaterialPotential,characterReadingMatrix,
+      registerCoefficientMatrix,Fintype.sum_sum_type,hL,hR,hU]
+
+private theorem effective_activated_supply {D : Type*} [Fintype D]
+    (layout : Fin 2 → Layout (Fin (m+12)) Q T) (c : Edge inc → ℝ)
+    (g : FundingVertex L A I₀ Q T m → D → ℝ) (ρ : L → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (active : SupplyName inc Q T → Prop) (raw : D ⊕ SupplyName inc Q T → M → ℝ)
+    (s : SupplyName inc Q T) (hs : active s) :
+    effectiveAtoms layout c g ρ θ active raw (.inr s) =
+      scalar layout c (fun i => linearMaterialPotential (g i) (fun j => raw (.inl j)))
+        ρ (fun i => raw (.inr (.inl i))) θ (fun a j => raw (.inr (.inr (a,j)))) (supplyRow s) := by
+  simp only [effectiveAtoms,Sum.elim_inr,if_pos hs]
 
 /-- Global equality of potentials on the visible vertices of one fixed
 pattern. Thus their derivatives agree even if the pattern changes
@@ -123,35 +147,33 @@ theorem live_material_potentials (pos : 0 < n) (w : CharacterNumbers n U V (Bank
       (fun a j => raw (.inr (.inr (a,j))))
     ∀ i, live en i → eff (vertexEmbedding o i) = fields i := by
   intro g names G T eff fields i hi
+  let extended : Original n (I₀ ⊕ Edge (oldIncidence pos)) V U → M → ℝ := fun j => T (names j)
+  let original : Original n I₀ V U → M → ℝ := fun j => raw (.inl j)
+  have shared := numericalScalar_shared w extended original (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+  let active := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬ en a)
+  have paid (s : Supplies pos) (hs : active s) :=
+    effective_activated_supply layout c g ρ θ active raw s hs
   rcases i with (l | (a | ((s | t) | z))) | ⟨a,j⟩
-  · funext x
-    simp [eff,G,T,g,names,fields,vertexEmbedding,oldVertexEmbedding,starFields,rewrittenFundedFields,
-      characterPhysicalFields,numericalScalar,linearMaterialPotential,channel,characterReadingMatrix,registerCoefficientMatrix,
-      Fintype.sum_sum_type,materialInputOrder,supplyRawOrder,baseNameInclusion,effectiveAtoms,Function.Embedding.sumMap]
-  · change characterPhysicalFields w _ (.inl (.inr (.inl a))) = characterPhysicalFields w _ (.inl (.inr (.inl a)))
+  · exact shared (.inl l.val)
+  · change characterPhysicalFields w extended (.inl (.inr (.inl a))) =
+      characterPhysicalFields w original (.inl (.inr (.inl a)))
     rw [physical_free_scalar,physical_free_scalar]
     rfl
-  · change characterPhysicalFields w _ (.inl (.inr (.inr (.inl (.inl s))))) =
-      characterPhysicalFields w _ (.inl (.inr (.inr (.inl s))))
+  · change characterPhysicalFields w extended (.inl (.inr (.inr (.inl (.inl s))))) =
+      characterPhysicalFields w original (.inl (.inr (.inr (.inl s))))
     rw [physical_free_scalar,physical_free_scalar]
     rfl
-  · change characterPhysicalFields w _ (.inl (.inr (.inr (.inl (.inr t.val))))) = edgeScalar c G ρ _ t.val
+  · change characterPhysicalFields w extended (.inl (.inr (.inr (.inl (.inr t.val))))) = _
     rw [physical_free_scalar]
-    change (if some t.val.val.1 = o then _ else _) = _
-    rw [if_pos t.property]
-    rfl
+    exact paid (.inl t.val) t.property
   · obtain ⟨a,j⟩ := z
     change ¬ en a at hi
-    change characterPhysicalFields w _ (.inl (.inr (.inr (.inr (a,j))))) = _
+    change characterPhysicalFields w extended (.inl (.inr (.inr (.inr (a,j))))) = _
     rw [physical_free_scalar]
-    change (if ¬ en a then _ else _) = _
-    rw [if_pos hi]
-    rfl
-  · funext x
-    fin_cases a <;>
-      simp [eff,G,T,g,names,fields,vertexEmbedding,oldVertexEmbedding,starFields,rewrittenFundedFields,
-        characterPhysicalFields,numericalScalar,linearMaterialPotential,channel,characterReadingMatrix,registerCoefficientMatrix,
-        Fintype.sum_sum_type,materialInputOrder,supplyRawOrder,baseNameInclusion,effectiveAtoms,Function.Embedding.sumMap]
+    exact paid (.inr (a,j)) hi
+  · fin_cases a
+    · exact shared (.inr (.inl j))
+    · exact shared (.inr (.inr j))
 
 #print axioms live_material_potentials
 

@@ -360,6 +360,8 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+set_option diagnostics true in
+set_option maxHeartbeats 800000 in
 /-- Pointwise transfer of the affine incidence exclusion to the exact
 table occurring in the final span. The first-table binders below are
 the same ones used in the conclusion. -/
@@ -406,7 +408,9 @@ private theorem span_at_material_table
   have span := physical_span_of_sparse (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
     hn pos ord l r hl hr enabled c hc name o (H₀*Y) (H₀*P) g j size projected paid
   run_tac Lean.logInfo "span_at_material_table physical span"
-  exact span
+  have finish : g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows target B (j i))) := span
+  run_tac Lean.logInfo "span_at_material_table final comparison"
+  exact finish
 
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in
