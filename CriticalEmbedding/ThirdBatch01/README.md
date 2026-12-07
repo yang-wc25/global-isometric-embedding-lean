@@ -389,3 +389,11 @@ to the same-body private clone. SR1 still has no native result or accepted
 canonical file. The execution environment is offline, the A1 fourth lease
 still has unknown terminal status, and no replacement native was started.
 The original owners retain the full-family assembly and exact Theorem 1.
+
+## SR1.L interface and operator-family handoff
+
+The [SR1 candidate publication](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/9c79705469d75bd0b7e09bf3881c3f45563f6ecb) now has both complete actual POST readbacks, recorded in Issue #1 [7470412195](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7470412195). The three original receipts are preserved in `verification/normal-spray-parameter-candidate-publication.json` and its independent PRE/POST companions. That publication was an uncompiled archive; SR1 native invocations remain zero.
+
+[NormalSprayFamilyReuse.md](NormalSprayFamilyReuse.md) identifies existing smooth-operator, finite-sum, actual-normal-target and same-raw-line derivative interfaces. Its fixed citations and complete source identities are recorded in `verification/normal-spray-family-sources.json`. Actual family and election ownership remain unchanged.
+
+[Registration 7470554057](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7470554057) adds only the anonymous local SR1.L line-identity check to the existing [plan](NormalSprayParameterCheckPlan.md). The 1155-byte head fixes one explicit normal-valued direction for every time and input. It has been independently checked for the actual subspace, quantifier order and zero/negative-radius boundary. This packet freezes the interface before any body. There is no new public name, native result or accepted producer. A1 session 90272 remains unknown; Theorem 1 is OPEN.

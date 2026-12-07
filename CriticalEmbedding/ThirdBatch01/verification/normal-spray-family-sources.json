@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "scope": "Fixed primary sources for NormalSprayFamilyReuse.md; full file GETs and independent content hashes",
+  "handoff": {
+    "bytes": 7289,
+    "git_blob": "f476ea2d1df64b8ebb1f87c7e6cd6a9e102d4852",
+    "sha256": "da8b83276652b5cd67fb798fff23a100698ead28530a7de7b043c3f1661f0350"
+  },
+  "citation_links": 16,
+  "unique_files": 14,
+  "total_source_UTF8_bytes": 453333,
+  "source_identity_checks": "Every complete returned string was hashed as a Git blob and SHA-256; returned Git SHA matched the independently computed blob",
+  "source_files": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding",
+      "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "bytes": 262476,
+      "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "bytes": 9736,
+      "git_blob": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2"
+    },
+    {
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean",
+      "bytes": 1316,
+      "git_blob": "01c3a87b653eb8071edc768bbc6fffb78ec2e4ad",
+      "sha256": "942335253f7128b417c63279e8288c851ce21acb8587e265f5696d952d8d5af9"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.lean",
+      "bytes": 23375,
+      "git_blob": "990e7586d1fc62124a890181af2fc85fe24fe300",
+      "sha256": "eedfbb94e6c824a9f52cda8c9180d3aad79a5e114e06f1982c21d0867d6c5208"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Normed/Operator/Bilinear.lean",
+      "bytes": 24642,
+      "git_blob": "756ecf959ff2430a658240b409efae3654e464fe",
+      "sha256": "5c4b2d1576adb8fb6637c468c928c82c5a5b9314da1d28664dc856cdfc27a701"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Geometry/Manifold/Algebra/Monoid.lean",
+      "bytes": 20290,
+      "git_blob": "cffdd30407857f918b89b2f1a65fc6809a3af8e8",
+      "sha256": "48f513b805bc37e8048a937f3c7fa13ff5afaca696f948deb9af579a2f825ad1"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Stress/KernelGraphDifferential.lean",
+      "bytes": 6963,
+      "git_blob": "4942b5b13e25958c69f856ccf88a1de76929e37b",
+      "sha256": "c14fe75a5cd8961a1ed27c01d306ce8ca9601ca7eb801bfdaca63391667da3e1"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+      "bytes": 2707,
+      "git_blob": "3d5f18f043b17903762e10abdd2882c350bb062c",
+      "sha256": "f048a352c3237df503f6fa963b6a7b2caa5009432ab1769ac65fb9e9128eb02c"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Restrict.lean",
+      "bytes": 10067,
+      "git_blob": "f24e553b076afd45562521c35549dc7cca60e0ea",
+      "sha256": "c18d85d95c67c576783d9be561e9f8a2318cc1efd0dbb28060c9d47d6a573aea"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "bytes": 10040,
+      "git_blob": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelLift.lean",
+      "bytes": 5202,
+      "git_blob": "d35287772137295745ffe73082429163b1705761",
+      "sha256": "8f4a67042fd79264d090a6d72d151a13e3705fe2a929383d1cc1cd3579ce9294"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean",
+      "bytes": 5639,
+      "git_blob": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/LineDeriv/Basic.lean",
+      "bytes": 29128,
+      "git_blob": "88ea055936bb79390cc89a88aade344dfd9155eb",
+      "sha256": "141c1cdfa8fcc9f2e537b695e92822efe204d3998e6a30bc5e037632a42d9a65"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "bytes": 41752,
+      "git_blob": "64a3edebd48743d74c55c3c4c5df9066505f13b5",
+      "sha256": "dd352fffb359617554c964789280b3011c34161aff36f6dec249ae765c73fbb4"
+    }
+  ],
+  "actual_normal_row_ker_location": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:46-49; the linked 135-155 block covers its smooth normal atlas",
+  "native_runs_for_this_handoff": 0,
+  "new_project_imports": 0,
+  "public_declarations_added": 0,
+  "full_recursive_native_closure_verified": false,
+  "Theorem_1": "OPEN"
+}

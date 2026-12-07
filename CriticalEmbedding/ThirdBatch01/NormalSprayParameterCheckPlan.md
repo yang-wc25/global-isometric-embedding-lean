@@ -169,3 +169,39 @@ the independent review. There is no canonical implementation or native
 acceptance in that archive. Both planned gates and the actual source/cache
 provenance checks remain unpaid; A1's original unknown terminal and all
 earlier accepted results are unchanged.
+
+## SR1.L — the actual normal-valued path along the raw line
+
+Issue #1 registration: [7470554057](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7470554057). This is a further local application check within TB01.SR1. The root DAG and P01.01.e ownership remain unchanged. The sole planned consumer is `CriticalEmbedding/ThirdBatch01/NormalSprayLineChecks.lean`, containing one anonymous example. There is no planned public name and no canonical source in this phase-one packet. The original SR1 header and uncompiled candidate remain unchanged.
+
+The fixed header is `verification/normal-spray-line-head.lean.txt`: 1155 UTF-8 bytes, Git blob `391a0fa003f6617b94af6e13acbc5fde912a0039`, SHA-256 `ebc197de6a62891c8c506e84e9f5a06c248ff2845be919182fb9db7e78ac0655`. It preserves four independent universes and the same single import. Here `K` takes values in the actual `normalSpace (I := I) f (π y)`. The raw direction is explicitly its ambient inclusion `subtypeL.comp K`; the quantifiers `∀ s, ∀ u` read that same direction, same slow point and same projection. The right side is the actual inclusion of the path formed in the normal subspace.
+
+### Reuse and separation of obligations
+
+The reuse reviewer read 268 canonical Lean sources in Stress, SignedPencils, ThirdBatch06, Foundations and NewBatch05 at `9c79705469d75bd0b7e09bf3881c3f45563f6ecb`, plus the shared claim Issue through 981 comments. No matching all-time consumer was found. The later parent `81ce55f846916a89a064fc4bdc0a5c3a1af677c4` adds only 48 NewBatch10 verification files. The scan and its scope are recorded in `verification/normal-spray-line-phase1-reuse.md`. This justifies a small anonymous application check, not a second public producer.
+
+The existing `referenceNormalFourColumns_fixes` supplies the projection identity on the prescribed included operator. `coefficientRadial` is a linear functional of the second operator. The submodule's inherited inner product and norm, together with `ContinuousLinearMap.coe_codRestrict_apply`, transport the actual initial field and radial equation. `columnEnergy_smul` supplies the square scaling in the normalization. These are applications of the already pinned sources; no new dependency is added to Lake.
+
+The same source import has the previously documented 18-file project closure, consisting of five Stress sources and thirteen GlobalEmbedding sources. This is a project-source dependency count, not an inventory of all recursive Mathlib/Lean sources or loaded native artifacts. The closure and historical upstream records in the earlier phase-one packet remain evidence only for their original sources and runs.
+
+### Small dependency steps, frozen before implementation
+
+1. At the given y set S = normalSpace f (π y), A₀ = (A y).codRestrict S hA, and a = S.subtypeL.comp K. On each of the four basis vectors, inclusion preserves the inner product and A₀ coerces to A y. Thus hK is exactly the vanishing of the ambient coefficientRadial on a.
+2. referenceNormalFourColumns_fixes fixes this a; linearity gives the projection of s • a. The ambient radial functional is linear, so it vanishes on s • a. Unfold supportedCoefficientTangent and use the plateau equation to obtain the ambient tangent (s • a).toLinearMap. The radial quotient is zero for every value of R y.
+3. Unfold referenceNormalSphereSpray, coefficientSpherePath and energyRadiusFactor. Column energies computed in S and in the ambient space agree since the submodule has its inherited norm. By columnEnergy_smul the energy of the scaled tangent is s² times the energy of K. The affine terms agree after inclusion by linearity. The same scalar times the same vector proves the equality for every s and u, including s = 0.
+
+The three-step text above is the proof agent's exact 1026-byte micrograph, Git blob `740eb797edc6b1ba5f7a9534dac619e70e5ca24b` and SHA-256 `c710e0c42630f4a274abd05b01ad33980755e3d4fd7f6876484f3d592b77c1b5`. It is part of this existing plan; no alternative dependency ledger is created.
+
+### Exact premise boundaries
+
+The normality premise `hA` is pointwise at the same `y` and is used to form the literal codomain restriction. The radial equation is the Frobenius four-column sum in that actual subspace. No operator-norm identity is substituted. The statement has no smoothness, immersion, compactness, positive-dimension, energy-level or rank assumption.
+
+No sign assumption on `R y` is needed for this value identity. The radial quotient has zero numerator, including when its denominator is zero. Both expressions have the same totalized normalization factor. At radius zero both sides are zero; at negative radius the initial factor is -1. The statement does not assert the geometric initial value or velocity without the positive-radius hypotheses needed by the existing derivative lemmas.
+
+This local equality does not itself supply the finite tuple across labels, the marked held rows, full normal-valued compression surjectivity, the Grassmannian derivative, a common neighborhood, the skew exponential action, or a parameter election. These remain with their current owners. In particular, a norm-preserving sphere path is not claimed to equal an orthogonal exponential path for every parameter.
+
+### Execution gates
+
+The exact header, this plan and the independent review must first be published with both coordinators' complete post-publication readbacks. Only after those gates may the proof body be written. After native execution becomes available, the actual explicit consumer target must build, a fresh import must load its actual artifact, and a private same-body copy must report its full explicit type and standard-only axioms. A private query is evidence about its copied declaration and must be accompanied by a byte-level inverse reconstruction to the anonymous source.
+
+At this registration there is no SR1.L body, query, canonical source, native command or native acceptance. The future private audit name is `normalSprayLineAudit`; it is not a public theorem. The original A1 session 90272 remains unknown after transport loss; neither its command nor its controller exit has been observed, and no lock release has been inferred. Recovery must inspect that original state before starting native work. Theorem 1 remains OPEN.

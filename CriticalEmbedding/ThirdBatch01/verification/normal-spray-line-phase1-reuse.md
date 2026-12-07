@@ -1,0 +1,11 @@
+# TB01.SR1.L reuse review
+
+Reviewed the 1155-byte frozen head, including its final LF. Its Git blob is 391a0fa003f6617b94af6e13acbc5fde912a0039 and its SHA-256 is ebc197de6a62891c8c506e84e9f5a06c248ff2845be919182fb9db7e78ac0655. The coercion on the right includes a value of the actual normalSpace f (π y) into the ambient space. The single prescribed raw direction is the inclusion composed with K for every real s and every input u.
+
+The reuse scan read all 268 canonical Lean sources in Stress, SignedPencils, ThirdBatch06, Foundations and NewBatch05 at 9c79705469d75bd0b7e09bf3881c3f45563f6ecb. The spray producer and its axiom checker mention the actual spray. The existing fixed-energy compression and kernel-graph consumers use existential tangent or path witnesses. The scan found no consumer identifying the two prescribed curves along their entire line. Main 81ce55f846916a89a064fc4bdc0a5c3a1af677c4 only adds NewBatch10 verification files relative to that snapshot. Issue 1 was checked through 981 comments, last 7470412195. Comments 7416628478, 7416865379 and 7440981196 retain the finite all-mark family and Grassmann submersion in P01.01.e. Comments 7469751935, 7470045651 and 7470412195 describe SR1's derivative consumer and its uncompiled checkpoint.
+
+1. At the fixed mark use hA to form the normal-valued initial coefficient by codRestrict. Inclusion preserves its values and the inherited inner product. On the four basis vectors hK therefore gives the ambient radial equation for the same included K.
+2. Apply Stress.referenceNormalFourColumns_fixes and linearity to the prescribed scaled direction. Unfold supportedCoefficientTangent at χ y = 1. Its radial correction vanishes by the same equation for s times K.
+3. Compare the two coefficientSpherePath expressions using columnEnergy_smul and the inherited norm on the normal subspace. The normalizing scalars agree for every s and R y, and inclusion preserves the affine term. Positivity of R y is needed by the existing derivative application, while this value identity allows every radius.
+
+This is a phase-one source review of one anonymous single-label consumer. No Lean body or native result was produced. The finite raw tuple across labels, the actual compression derivative and all-mark surjectivity remain with their existing owners.

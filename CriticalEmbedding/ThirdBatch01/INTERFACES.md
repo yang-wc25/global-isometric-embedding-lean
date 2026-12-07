@@ -118,3 +118,34 @@ P01.01.e implementation is introduced. This phase contains the declaration
 and reviews only; proof and native acceptance are pending. A1, previously
 accepted R1–R6/C1–C2 components, upstream source files and `All.lean` are
 unchanged.
+
+## TB01.SR1.L: actual normal path at fixed time one
+
+Scope: one anonymous application in the planned `NormalSprayLineChecks.lean`, under the existing SR1 plan and registration [7470554057](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7470554057). The exact head below is 1155 UTF-8 bytes including its final LF; Git blob `391a0fa003f6617b94af6e13acbc5fde912a0039`, SHA-256 `ebc197de6a62891c8c506e84e9f5a06c248ff2845be919182fb9db7e78ac0655`. No public theorem or proof body is introduced by this interface record.
+
+```lean
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.Stress
+
+universe u v w z
+
+example {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hc : χ y = 1)
+    (hA : ∀ u, A y u ∈ normalSpace (I := I) f (π y))
+    (K : EuclideanSpace ℝ (Fin 4) →L[ℝ] normalSpace (I := I) f (π y))
+    (hK : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap = 0) :
+    ∀ (s : ℝ) (u : EuclideanSpace ℝ (Fin 4)),
+      referenceNormalSphereSpray (I := I) f π R χ A
+          (s • ((normalSpace (I := I) f (π y)).subtypeL.comp K)) 1 y u =
+        ↑(coefficientSpherePath (R y)
+          ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap s u)
+```
+
+The actual raw direction is prescribed before both quantifiers. The normal-space restriction uses the stated `hA`; all radial and norm calculations use its inherited structure. Radius positivity is unnecessary for this equality, which makes no initial-value, derivative, energy-level or rank claim. The complete family obligations remain in the original owner's graph.

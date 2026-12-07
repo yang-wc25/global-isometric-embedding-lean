@@ -1,0 +1,22 @@
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.Stress
+
+universe u v w z
+
+example {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hc : χ y = 1)
+    (hA : ∀ u, A y u ∈ normalSpace (I := I) f (π y))
+    (K : EuclideanSpace ℝ (Fin 4) →L[ℝ] normalSpace (I := I) f (π y))
+    (hK : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap = 0) :
+    ∀ (s : ℝ) (u : EuclideanSpace ℝ (Fin 4)),
+      referenceNormalSphereSpray (I := I) f π R χ A
+          (s • ((normalSpace (I := I) f (π y)).subtypeL.comp K)) 1 y u =
+        ↑(coefficientSpherePath (R y)
+          ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap s u)
