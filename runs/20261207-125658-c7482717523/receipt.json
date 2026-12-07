@@ -1,0 +1,101 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:58:51Z",
+  "commit_sha": "d98cd56e1d0c2534a7f870acfee50b9eccbd510f",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 54,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSourcePacket",
+    "CriticalEmbedding.Convergence.PhysicalReturnWords",
+    "CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength",
+    "CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly",
+    "CriticalEmbedding.Convergence.PhysicalQuarticFeedbackOrders",
+    "CriticalEmbedding.Convergence.PhysicalRunConvergence",
+    "CriticalEmbedding.Convergence.PhysicalRunMetricSeries",
+    "CriticalEmbedding.Convergence.PhysicalRunResidualJets"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_physicalSource_integerPacket",
+    "CriticalEmbedding.Convergence.quartic_actual_feedback_uses_source",
+    "CriticalEmbedding.Convergence.exists_terminal_material_sourceRowGeometry",
+    "CriticalEmbedding.Convergence.exists_mixedWeight_of_sources",
+    "CriticalEmbedding.Convergence.mixedPurchasedPiece_ready",
+    "CriticalEmbedding.Convergence.exists_prepaid_quarticCorrectionOrderClass",
+    "CriticalEmbedding.Convergence.physicalRunConvergence_of_physical_run",
+    "CriticalEmbedding.Convergence.physicalMetricSeries_of_physical_run",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jets_summable",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jet_series_uniform"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSourcePacket.lean": {
+      "bytes": 19289,
+      "git_blob_sha": "e1ad9c54f3a5052a41ac9fe1f76173ca84307c16"
+    },
+    "CriticalEmbedding/Convergence/PhysicalReturnWords.lean": {
+      "bytes": 45609,
+      "git_blob_sha": "5f36289a2a28e2693bc20af9f5cd739b2d358acd"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalFrameStrength.lean": {
+      "bytes": 27203,
+      "git_blob_sha": "1a5bdaa9bf42c7a97dccac63a8cf3d1883a9d6e6"
+    },
+    "CriticalEmbedding/Convergence/PhysicalMixedWeightAssembly.lean": {
+      "bytes": 50426,
+      "git_blob_sha": "7e9619a6243a2bd0ac9aa9bb0b44e89ffd710cd6"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticFeedbackOrders.lean": {
+      "bytes": 17218,
+      "git_blob_sha": "cbf85745349c8e7a795fb3e32eaddca46784ce71"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunConvergence.lean": {
+      "bytes": 24356,
+      "git_blob_sha": "ad51cb38b2304e6904538df39b6f9b9fe72852cb"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunMetricSeries.lean": {
+      "bytes": 10038,
+      "git_blob_sha": "b8026aa08ba0fbd3ef5777ad5a45eaeaa6d3b8ed"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunResidualJets.lean": {
+      "bytes": 17409,
+      "git_blob_sha": "51e5a9b97c5eb5d6db1604d41d308a344ea0354b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSourcePacket CriticalEmbedding.Convergence.PhysicalReturnWords CriticalEmbedding.Convergence.PhysicalTerminalFrameStrength CriticalEmbedding.Convergence.PhysicalMixedWeightAssembly CriticalEmbedding.Convergence.PhysicalQuarticFeedbackOrders CriticalEmbedding.Convergence.PhysicalRunConvergence CriticalEmbedding.Convergence.PhysicalRunMetricSeries CriticalEmbedding.Convergence.PhysicalRunResidualJets",
+      "exit_code": 1,
+      "duration_sec": 90.69,
+      "output_bytes": 538938
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 115.65
+}
