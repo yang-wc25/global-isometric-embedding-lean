@@ -164,6 +164,18 @@ import CriticalEmbedding.Coefficients.OriginalSlowCompression
 import CriticalEmbedding.Coefficients.SlowCompressionPersistence
 import CriticalEmbedding.Coefficients.MovedTwoMarkRank
 import CriticalEmbedding.Coefficients.NativeKernelJetWindows
+import CriticalEmbedding.Coefficients.OriginalFourierPacketColumns
+import CriticalEmbedding.Coefficients.OriginalPulseMarkedPacket
+import CriticalEmbedding.Coefficients.NativeFrozenNormalEpi
+import CriticalEmbedding.Coefficients.NativeProbeRetraction
+import CriticalEmbedding.Coefficients.NativeEnlargedEndpoint
+import CriticalEmbedding.Coefficients.NativePolynomialEndpoint
+import CriticalEmbedding.Coefficients.AngularPolynomialApproximation
+import CriticalEmbedding.Coefficients.ExceptionalParameterDerivatives
+import CriticalEmbedding.Coefficients.TwoRootTranslation
+import CriticalEmbedding.Coefficients.MixedRootTranslation
+import CriticalEmbedding.Coefficients.RootDirectionFrames
+import CriticalEmbedding.Coefficients.RelativeRootTranslations
 
 /-!
 # Coefficients mainline exports
@@ -353,4 +365,19 @@ On finite compact material and angle buffers, the actual kernel frames
 and masked rows have all finite derivative prices at fixed positive
 coupling. Their original metric floor and all marked-subtable spans
 hold at every physical point of those same frames.
+The true reference normal bundle receives a smooth epimorphism from the
+frozen kernel and hence from the actual moving kernel. Intrinsic probe
+normal equations represent it in fixed finite spaces, with a uniform
+perturbation margin and domination by a large multiple. Fixed angular
+samples have a common finite real Fourier approximation and preserve
+the original moving normal fibers and all slow smoothness.
+The primitive columns now match the actual installed acceleration,
+including its physical positive scales. Original pulse reserves select
+the marked interval before the raw election; the actual incoming pulse
+then supplies the mark used by the same held rows and pencil ranks.
+Two-root and vertical-derivative exclusions use the original moving
+kernel curves. Small translations make finite tests regular, and a
+cutoff preserves fixed boundary neighborhoods lying in the good set.
+These relative tests do not supply the remaining global comparison
+and elimination of the enlarged angular polynomial endpoint.
 -/
