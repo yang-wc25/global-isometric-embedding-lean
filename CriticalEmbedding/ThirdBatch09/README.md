@@ -2618,3 +2618,61 @@ No new public source record, path, import, runtime or team is used.
 The original three agents continue this complete physical producer
 and its actual primitive consumer. All expanded exports remain
 natively unverified; Theorem1 and whole build remain OPEN.
+
+## MTJ1 complete physical consumer: early scalar and original degree-zero unit
+
+The entire public head
+SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices is now
+frozen in uniform_physical_zero_mean_extension of the existing
+dependencies.json before its body. It combines the original numerical
+menu control with the two actual same-pair tensor producers; it does
+not construct a replacement source family. The original three agents
+will publish this complete physical-price section together.
+
+First fix the original atlas and incoming stress identification,
+actual complete-menu pattern, M0 and positive gamma. Buy the positive
+scalar before r, m, the kernel grade and all derivative prices.
+After r, m and the real slowPrice, buy one nonnegative unit before
+the full B and every physical state, scale, domain and actual menu.
+The later D is based on precisely site.G, site.chart i and site.slope;
+the actual mean is G.table pol and the target is site.demand=Q.2.
+
+The kernel grade is already determined by r as
+Checks.outputGrade (blockExponent r). The original
+exists_correctionOrder_block and its first-preserving family return
+exactly this grade and epsilon=blockExponent r/2048. Their remaining
+prices may be chosen later. The normal degree-zero order is the
+original quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3,
+namely the original normal primitive's J+1.
+
+The numerical fee is
+abs(scalar)*C0 + 2^N*CU*norm(integerFeedbackStressRead stress)*E_N.
+The actual feedback margin pays v<=w for the original square-root
+width. The raw material table must independently pay v<=bslow.
+No late source/exitGainPrice/rho or other block-price field enters
+the early unit. The primitive factor delta^-1 is at least one for
+the actual site's 0<delta<=1, so loss zero suffices for this branch.
+
+The theorem returns the actual whole-domain smoothness and the
+uncut difference budget on D.domain intersect site.obs, plus actual
+selected positivity on the same observed guard-one plateau.
+For the original grid body, physicalGridMask_tsupport and the
+original native plateau at its image center give the needed set
+inclusion directly. The bundled physicalGridSourceBody_spec adds
+CompactSpace M for a separate compactness conclusion; that stronger
+package need not be invoked for this inclusion.
+
+All original full columns, every covector readout, original masks,
+guards, enumerations and smooth same-width raw tables stay explicit.
+The early type k/S and complete menu pattern are fixed by the
+numerical consumer. A later change of that template is not covered.
+The original normal constructor retains its actual support, row,
+frame, class and global germ obligations. Its reserve field remains
+a row floor, separate from selected-amplitude positivity. The true
+fine target and higher grades remain open original-source work.
+
+No public interface asserts that the physical comparison class has
+already produced those raw tables. The new assembly is the genuine
+early numerical consumer once those inputs are provided. All
+expanded MTJ exports are still natively unverified; main theorem and
+whole build remain OPEN.

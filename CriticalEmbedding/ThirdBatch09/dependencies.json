@@ -3895,7 +3895,7 @@
         "claim_comment": 7495747079
       },
       "physical_early_high_price_extension": {
-        "status": "Exact public head frozen before its proof body; first twenty-four canonical exports unchanged.",
+        "status": "Exact frozen head has a complete 111-line body ready for the same combined physical-price publication; no native acceptance.",
         "reuse_ref": "c90d2a835b275f18547d7adbcf2db3dee42cdb2a",
         "public_name": "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
         "public_lean_interface": "theorem exists_physicalMixedSite_demand_forcingJet_bound\n    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]\n    (A : BufferedScalarAtlas ι n M) (M₀ N : ℕ) :\n    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧\n      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})\n        (hs : (s : ℝ) ≤ 1) (block : TransferBlock), block.grade = M₀ →\n      ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))\n        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)\n        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))\n        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),\n        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar\n          p.position ((s:ℝ)*μ) p.amplitude p.width →\n        2*(p.width*p.amplitude^block.ε) ≤ A.radius →\n        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine\n          smallFine p phase wavelength\n        ∀ (v : {t : ℝ // 0 < t}), (v : ℝ) ≤ p.width*p.amplitude^block.ε → ∀ i : ι,\n          ForcingJet N v (site.chart i).target (site.obs i)\n            (chartTensorField (site.chart i) site.demand.val) Cₜ",
@@ -3959,7 +3959,90 @@
           "reuse_bridge": "True plateau-based model high jets, finite kernel budget and original weighted cancellation.",
           "audit": "Early kernel-grade quantifier and actual normal-grid primitive consumer; preserve all original template/geometry obligations."
         },
-        "native_status": "No native execution yet; source and all prior expanded MTJ exports remain pending behind the unchanged known ancestors."
+        "native_status": "No native execution yet; source and all prior expanded MTJ exports remain pending behind the unchanged known ancestors.",
+        "interface_freeze_commit": "3f5e057432b352e286fcfab368be8c0b64301863",
+        "claim_comment": 7495904763
+      },
+      "uniform_physical_zero_mean_extension": {
+        "status": "Complete public interface frozen before the assembly proof body; the three actual physical-price results will be published together in the same delegated module.",
+        "public_name": "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices",
+        "public_lean_interface": "theorem SpatialGaussianFamily.exists_uniform_physical_zeroMean_prices\n    {n k : ℕ} {ι M I P : Type*} {S : Type} [Fintype ι] [Fintype I]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [MeasurableSpace P] [BorelSpace P] {Kθ : Set P}\n    (atlas : BufferedScalarAtlas ι n M) (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (count dim : I → ℕ) (label : (a : I) → Fin (count a))\n    (M₀ γ : ℝ) (hM₀ : 0 ≤ M₀) (hγ : 0 < γ) :\n    ∃ scalar : ℝ, 0 < scalar ∧\n      ∀ (r m : ℕ) (slowPrice : ℝ), 1 ≤ slowPrice →\n        let kernelGrade := Checks.outputGrade (blockExponent r)\n        let N := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc + 3\n        ∃ unit : ℝ≥0,\n          ∀ (win : MixedPriceGeometry atlas) (c : ι → E n) (s : {t : ℝ // 0 < t})\n            (hs : (s : ℝ) ≤ 1) (B : ℕ → TransferBlock),\n            (B r).grade = kernelGrade → (B r).ε = blockExponent r / 2048 →\n          ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))\n            (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n            (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (fine : ℝ) (hfine : 0 ≤ fine)\n            (smallFine : 2*fine ≤ blockExponent r/4096)\n            (p : PhysicalIterationState (n:=n) (M:=M))\n            (phase : ι → (ℕ ⊕ ℕ) → E n → ℝ) (wavelength : ι → (ℕ ⊕ ℕ) → ℝ),\n            PhysicalIterationStandard atlas c s hs B g Fstar ((s:ℝ)*μ) r p →\n            2*(p.width*p.amplitude^(B r).ε) ≤ atlas.radius →\n            let site := physicalMixedSite atlas win c s hs (B r) g Fstar hF μ hμ hμ₁ r fine hfine\n              smallFine p phase wavelength\n            let v : {t : ℝ // 0 < t} :=\n              ⟨Real.sqrt (p.amplitude ^ blockExponent r),\n                Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩\n            ∀ (i : ι) (D : NormalMeanChart S k site.G (site.chart i) site.slope),\n              D.stress = stress →\n            ∀ (A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Kθ)\n              (G : SpatialGaussianFamily A I)\n              (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))\n              (bslow : {t : ℝ // 0 < t}), (v : ℝ) ≤ bslow →\n            ∀ raw : E n → (a : I) →\n                (Fin (count a) → StrongDual ℝ S) ×\n                  ((StrongDual ℝ S →L[ℝ] E (dim a)) × (ℝ × ℝ)),\n              ContDiffOn ℝ ∞ raw D.domain →\n              (∀ x ∈ D.domain, ‖raw x‖ ≤ M₀) →\n              (∀ j : ℕ, 1 ≤ j → j ≤ N → ∀ x ∈ D.domain,\n                (bslow : ℝ)^j * ‖iteratedFDeriv ℝ j raw x‖ ≤ slowPrice) →\n              (∀ x ∈ D.domain, ∀ a : I, ∀ u : E (dim a), ‖u‖ = 1 →\n                ∃ j : Fin (count a),\n                  γ ≤ inner ℝ ((raw x a).2.1 ((raw x a).1 j)) u) →\n            ∀ (coordinates : (z : D.domain) → (a : I) →\n                (D.row z.1).ker ≃L[ℝ] E (dim a))\n              (enumeration : (z : D.domain) → (a : I) →\n                Fin (count a) ≃ Fin (((A z).menu (G.labels z a).1).count)),\n              (∀ (z : D.domain) (a : I), enumeration z a (label a) = (G.labels z a).2) →\n              (∀ (z : D.domain) (a : I) (j : Fin (count a)),\n                (raw z.1 a).1 j = ((A z).menu (G.labels z a).1).column (enumeration z a j)) →\n              (∀ (z : D.domain) (a : I) (H : StrongDual ℝ S),\n                (raw z.1 a).2.1 H = coordinates z a (D.projectMean z.1 z.2 H)) →\n              (∀ (z : D.domain) (a : I), (raw z.1 a).2.2.1 = (A z).mask (G.labels z a).1) →\n              (∀ (z : D.domain) (a : I), (raw z.1 a).2.2.2 = (A z).guard (G.labels z a).1) →\n              ForcingJet N v D.domain (D.domain ∩ site.obs i)\n                (D.materialMeanDifference A (G.table pol) site.demand scalar 0) (unit : ℝ) ∧\n              (∀ (z : D.domain), z.1 ∈ site.obs i → ∀ a : I,\n                (A z).guard (G.labels z a).1 = 1 →\n                0 < (A z).selected 0 scalar (D.readGlobalMeanTensor site.demand z.1)\n                  (G.labels z a).1 (G.labels z a).2) ∧\n              (unit : ℝ) ≤ (unit : ℝ) * site.δ ^ (-1 : ℝ)",
+        "reuse_ref": "3f40267e56911b7d40d7488c69def4c923f445a4",
+        "dag": [
+          {
+            "id": "MTJ1.PHYSICAL.SCALAR",
+            "depends": [
+              "MTJ1.LOW.ACTUAL",
+              "MTJ1.UNIFORM.RESERVE",
+              "same early fixed integerFeedbackStressRead stress"
+            ],
+            "goal": "Choose the actual positive scalar before block index, kernel grade, derivative order, late state or geometry. Its covector cap is the actual incoming reader norm times the grade-independent same-Q.2 zero price.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.PHYSICAL.UNIT",
+            "depends": [
+              "MTJ1.HIGH.EARLY",
+              "MTJ1.UNIFORM.PULLBACK",
+              "actual kernel grade Checks.outputGrade(blockExponent r)",
+              "actual degree-zero normal observation order"
+            ],
+            "goal": "After r,m and the true order-dependent slowPrice, choose one nonnegative primitive unit before the entire actual B and all physical scale/state/menu fields. Fee=abs(scalar)*C0+2^N*CU*norm(incomingReader)*E_N.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.PHYSICAL.ACTUAL",
+            "depends": [
+              "MTJ1.PHYSICAL.UNIT",
+              "MTJ1.HIGH.WEIGHT",
+              "PhysicalIterationStandard.feedback_margin",
+              "MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response"
+            ],
+            "goal": "For the real attained site with D based on precisely site.G and site.slope, prove the actual degree-zero difference ForcingJet on D.domain with samples D.domain intersect site.obs. Keep the same G.table pol, original raw identities and fixed stress.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.PHYSICAL.POSITIVE",
+            "depends": [
+              "MTJ1.PHYSICAL.SCALAR",
+              "MTJ1.UNIFORM.ORIGINAL",
+              "actual low tensor reading on site.obs"
+            ],
+            "goal": "Prove strict positivity for the actual selected amplitude on the original guard-one plateau inside D.domain intersect site.obs. Do not identify a row floor or outgoing reader with this reserve.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.PHYSICAL.PRIMITIVE",
+            "depends": [
+              "MTJ1.PHYSICAL.ACTUAL",
+              "actual site.positive/small/exponent_nonneg"
+            ],
+            "goal": "The early unit pays unit*delta^-1 since the actual coarse radius satisfies 0<delta<=1. Restrict to the original grid without buying a new price; only the remaining original geometry/support/germ inputs go to the original source constructor.",
+            "status": "Interface frozen; proof body pending."
+          }
+        ],
+        "quantifier_notes": [
+          "All type parameters, the original atlas/stress, fixed per-label complete-menu template, M0 and gamma precede scalar. In particular k/S/menu pattern cannot later be changed silently.",
+          "The actual scalar precedes r,m and every kernel/derivative grade. For each r,m, kernelGrade is the existing Checks.outputGrade(blockExponent r), and N is the broad mean's actual J+1.",
+          "unit follows N/slowPrice but precedes B and its prices, comparison map, mesh, amplitude, actual D/A/G/raw and bslow.",
+          "The original block-family producer supplies the genuine grade and exponent identities. They are not deduced from an arbitrary unshaped B.",
+          "PhysicalIterationStandard.feedback_margin gives v<=w for the original square-root feedback width. v<=bslow is a separate true input; the two widths are not equated.",
+          "The actual target remains same Q.2. Domain smoothness is the entire original D.domain, while numerical estimates and plateau positivity are only on D.domain intersect site.obs.",
+          "No CompactSpace M, outgoing-reader cap, completed selected/mean smoothness or pre-existing whole-difference price is added."
+        ],
+        "remaining_obligations": [
+          "Original physical producers must still supply the genuine fixed menu pattern, uniform full raw bound, positive gamma, actual same-bslow smooth jet table and all original pointwise identities.",
+          "The original NormalGridMeanMaterial constructor still needs its row/frame/class/support inputs. The zeroMean unit and positivity reserve do not supply them.",
+          "PhysicalNormalMeanPrices.reserve is the row floor; the new scalar uses the independent actual menu positivity reserve.",
+          "The actual second/fine target and higher Taylor grades remain with their original owners. This is only the broad degree-zero material branch."
+        ],
+        "grid_consumer": "For Z=D.domain intersect physicalGridSourceBody, use physicalGridMask_tsupport and the native unit plateau at the image of the same chart center to prove Z subset site.obs. Do not use physicalGridSourceBody_spec if one wants to avoid its unrelated CompactSpace M assumption for the compactness component.",
+        "roles": {
+          "proof": "Full uniform same-site consumer from the existing 24/25/26 and original difference theorem.",
+          "reuse_bridge": "Original physical grid inclusion and direct unchanged NormalGridMeanMaterial consumer; no source-family replacement.",
+          "audit": "Exact early scalar/unit/grade order and actual same D/G/table; all remaining producers explicit."
+        },
+        "native_status": "No new native execution or acceptance. Canonical source still contains the previous twenty-four unverified exports until the combined publication."
       }
     }
   ],
