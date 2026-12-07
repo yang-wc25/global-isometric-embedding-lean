@@ -1,0 +1,114 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T20:36:33Z",
+  "commit_sha": "a759f43157948cb632e3583a176b3e615a51c475",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 31,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation",
+    "CriticalEmbedding.Coefficients.NativeMatchedProducts",
+    "CriticalEmbedding.Coefficients.RealizedRoomReadings",
+    "CriticalEmbedding.Coefficients.NativeRetainedPairPresentation",
+    "CriticalEmbedding.Coefficients.TrueRetainedSignedInclusion",
+    "CriticalEmbedding.Coefficients.NestedThomEvaluation",
+    "CriticalEmbedding.Coefficients.NativeCubicLabelBudget",
+    "CriticalEmbedding.Coefficients.RelativeCoverCone",
+    "CriticalEmbedding.Coefficients.DenseFundedCharacterElection",
+    "CriticalEmbedding.Coefficients.FixedPlaneSparseElection",
+    "CriticalEmbedding.Coefficients.RewrittenRowBudget"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.fullEnergyRoom_augmentation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.vertex_products",
+    "CriticalEmbedding.Coefficients.RealizedRoomReadings.evaluationIso_apply",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres_of_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.true_retained_signed_inclusion",
+    "CriticalEmbedding.Coefficients.NestedThomEvaluation.chainMap",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_cubic_label_window",
+    "CriticalEmbedding.Coefficients.RelativeCoverCone.glued_original_square"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/FullEnergyCarrierAugmentation.lean": {
+      "bytes": 13055,
+      "git_blob_sha": "7eb8e9265fd5f0f1fb683eedb5f1549f3249cac8"
+    },
+    "CriticalEmbedding/Coefficients/NativeMatchedProducts.lean": {
+      "bytes": 15877,
+      "git_blob_sha": "c3de1b3a1948d4033bae3b3dbf0667aaf3d5c305"
+    },
+    "CriticalEmbedding/Coefficients/RealizedRoomReadings.lean": {
+      "bytes": 6988,
+      "git_blob_sha": "54affa0fdc2b4af314248f2af1047b9f83d54a63"
+    },
+    "CriticalEmbedding/Coefficients/NativeRetainedPairPresentation.lean": {
+      "bytes": 13524,
+      "git_blob_sha": "f1f98db867561ecdda8d2a952dad822f47853872"
+    },
+    "CriticalEmbedding/Coefficients/TrueRetainedSignedInclusion.lean": {
+      "bytes": 14249,
+      "git_blob_sha": "7e0723b125df20613d00b64cd1827589560b09f7"
+    },
+    "CriticalEmbedding/Coefficients/NestedThomEvaluation.lean": {
+      "bytes": 20399,
+      "git_blob_sha": "fef9eb758c4ceecfdb3edad1c2e8d5b47a7be5fa"
+    },
+    "CriticalEmbedding/Coefficients/NativeCubicLabelBudget.lean": {
+      "bytes": 19379,
+      "git_blob_sha": "20e255a3700a1f4d5173f2e8b8dea8f7bc24f653"
+    },
+    "CriticalEmbedding/Coefficients/RelativeCoverCone.lean": {
+      "bytes": 15889,
+      "git_blob_sha": "930f435c8e678da50a976308dbb1034395d16324"
+    },
+    "CriticalEmbedding/Coefficients/DenseFundedCharacterElection.lean": {
+      "bytes": 14655,
+      "git_blob_sha": "d8f64cd476059d1ceb3785013f270d9400faeb2c"
+    },
+    "CriticalEmbedding/Coefficients/FixedPlaneSparseElection.lean": {
+      "bytes": 26176,
+      "git_blob_sha": "cc212cd09c5d279959d437efb890de87db1c631c"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenRowBudget.lean": {
+      "bytes": 15629,
+      "git_blob_sha": "e62db3aec9da9d2ad3f745076a99baf24b960ef8"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.FullEnergyCarrierAugmentation CriticalEmbedding.Coefficients.NativeMatchedProducts CriticalEmbedding.Coefficients.RealizedRoomReadings CriticalEmbedding.Coefficients.NativeRetainedPairPresentation CriticalEmbedding.Coefficients.TrueRetainedSignedInclusion CriticalEmbedding.Coefficients.NestedThomEvaluation CriticalEmbedding.Coefficients.NativeCubicLabelBudget CriticalEmbedding.Coefficients.RelativeCoverCone CriticalEmbedding.Coefficients.DenseFundedCharacterElection CriticalEmbedding.Coefficients.FixedPlaneSparseElection CriticalEmbedding.Coefficients.RewrittenRowBudget",
+      "exit_code": 1,
+      "duration_sec": 43.84,
+      "output_bytes": 708992
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 77.49
+}
