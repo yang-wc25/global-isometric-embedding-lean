@@ -110,3 +110,72 @@ theorem referenceNormalSprayGlobalFamily_spec
       (r z) (hlin z) (hrank z)
 
 end CriticalEmbedding.Stress
+
+namespace CriticalEmbedding.Stress
+
+open scoped InnerProductSpace
+
+universe uE vH wM wY' uLabel
+
+variable {E : Type uE} {H : Type vH} {M : Type wM} {Y : Type wY'} {ι : Type uLabel}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
+
+local notation "D₄" => EuclideanSpace ℝ (Fin 4)
+local notation "Cols" n:arg => (D₄ →L[ℝ] EuclideanSpace ℝ (Fin n))
+
+/-- At a plateau of the global family, the raw direction given by a normal
+Frobenius-tangent table realizes that entire table as the parameter derivative. -/
+theorem referenceNormalSprayGlobalFamily_fderiv_fixes_normal_tangents
+    [Fintype ι] (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → Cols N) (y : Y) (hR : ∀ i, 0 < R i y) (hχ : ∀ i, χ i y = 1) :
+    let F := fun q : ι → Cols N ↦ referenceNormalSprayGlobalFamily (I := I) f π R χ A q y
+    HasFDerivAt F (fderiv ℝ F 0) 0 ∧
+      ∀ Ht : ι → Cols N,
+        (∀ i u, Ht i u ∈ normalSpace (I := I) f (π y)) →
+        (∀ i, (∑ j : Fin 4, ⟪A i y (EuclideanSpace.single j 1),
+          Ht i (EuclideanSpace.single j 1)⟫_ℝ) = 0) →
+        fderiv ℝ F 0 Ht = Ht := by
+  classical
+  intro F
+  let U := ι → Cols N
+  choose L hL hT using fun i ↦ referenceNormalSphereSpray_hasFDerivAt_parameter
+    (I := I) f π (R i) (χ i) (A i) y (hR i)
+  let D : U →L[ℝ] U := ContinuousLinearMap.pi fun i ↦ (L i).comp (ContinuousLinearMap.proj i)
+  have hd (i : ι) : HasFDerivAt (fun q : U ↦ F q i)
+      ((L i).comp (ContinuousLinearMap.proj i)) 0 := by
+    let g := fun b : Cols N ↦
+      (referenceNormalSphereSpray (I := I) f π (R i) (χ i) (A i) b 1 y).toContinuousLinearMap
+    have hg : HasFDerivAt g (L i) 0 := hL i
+    exact HasFDerivAt.comp (f := fun q : U ↦ q i) (g := g) (0 : U) hg
+      (ContinuousLinearMap.proj i : U →L[ℝ] Cols N).hasFDerivAt
+  have hF : HasFDerivAt F D 0 := hasFDerivAt_pi.2 hd
+  refine ⟨hF.differentiableAt.hasFDerivAt, ?_⟩
+  intro Ht hn hradial
+  rw [hF.fderiv]
+  funext i
+  change L i (Ht i) = Ht i
+  let S := normalSpace (I := I) f (π y)
+  have hproj : referenceNormalFourColumns (I := I) f (π y) (Ht i) = Ht i := by
+    apply ContinuousLinearMap.ext
+    intro u
+    exact Submodule.starProjection_mem_subspace_eq_self (⟨Ht i u, hn i u⟩ : S)
+  have hr : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      (A i y).toLinearMap (Ht i).toLinearMap = 0 := by
+    change (∑ j : Fin 4, ⟪A i y (EuclideanSpace.basisFun (Fin 4) ℝ j),
+      Ht i (EuclideanSpace.basisFun (Fin 4) ℝ j)⟫_ℝ) = 0
+    simpa only [EuclideanSpace.basisFun_apply] using hradial i
+  have ht : referenceNormalSphereTangent (I := I) f π (R i) (χ i) (A i) (Ht i) y =
+      (Ht i).toLinearMap := by
+    unfold referenceNormalSphereTangent
+    rw [hproj]
+    unfold supportedCoefficientTangent
+    rw [hr, zero_div, zero_smul, sub_zero, hχ i, one_smul]
+  calc
+    L i (Ht i) = (referenceNormalSphereTangent (I := I) f π
+        (R i) (χ i) (A i) (Ht i) y).toContinuousLinearMap := hT i (Ht i)
+    _ = (Ht i).toLinearMap.toContinuousLinearMap :=
+      congrArg (fun k : D₄ →ₗ[ℝ] EuclideanSpace ℝ (Fin N) ↦ k.toContinuousLinearMap) ht
+    _ = Ht i := LinearMap.toContinuousLinearMap.apply_symm_apply (Ht i)
+
+end CriticalEmbedding.Stress

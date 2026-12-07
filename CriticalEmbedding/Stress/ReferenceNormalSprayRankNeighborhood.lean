@@ -1,9 +1,10 @@
-import CriticalEmbedding.Stress.ReferenceNormalSprayGlobalFamily
+import CriticalEmbedding.Stress.ReferenceNormalSprayUniformSubmersion
+import CriticalEmbedding.Stress.Phase1.FiberInterface
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Compactness.Compact
 
 open Manifold GlobalEmbedding.Paper Filter
-open scoped Topology
+open scoped Topology ContDiff BigOperators
 
 namespace CriticalEmbedding.Stress
 
@@ -67,5 +68,65 @@ theorem referenceNormalSprayGlobalFamily_exists_rank_ball
   refine ⟨ε, hε, fun q hq y hy i ↦ ?_⟩
   rw [hrange (Ω q y i) (S y) (hΩ q y i)]
   exact hball (by simpa only [dist_zero_right] using hq) y hy i
+
+variable {EY HY Z : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY]
+  [TopologicalSpace HY] {IY : ModelWithCorners ℝ EY HY} [ChartedSpace HY Y]
+  [IsManifold IY 1 Y] [FiniteDimensional ℝ E] [IsManifold I ∞ M]
+  [BoundarylessManifold I M] [TopologicalSpace Z] [CompactSpace Z]
+
+/-- The same normal-valued slow coefficient field supplies the energy and
+rank predicates for the held compression, and submersive double readings
+at every complete mark, on a single ball of the original parameters. -/
+theorem referenceNormalSprayGlobalFamily_exists_admissible_ball
+    (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → Cols N)
+    (hf : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) f x))
+    (hπ : ContMDiff IY I ∞ π)
+    (hR : ∀ i y, 0 < R i y) (hRs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
+    (hχs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (χ i)) (hAs : ∀ i, ContMDiff IY 𝓘(ℝ, Cols N) ∞ (A i))
+    (hn : ∀ y i u, A i y u ∈ normalSpace (I := I) f (π y))
+    (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖ ^ 2) = R i y ^ 2)
+    (slow : Z → Y) (r : Z → ι → Fin 2 → D₄)
+    (hslow : Continuous slow) (hrc : ∀ i j, Continuous (fun z ↦ r z i j))
+    (hlin : ∀ z i, LinearIndependent ℝ (r z i)) (hplateau : ∀ z i, χ i (slow z) = 1)
+    (hrank : ∀ z i, 3 ≤ Module.finrank ℝ
+      (((A i (slow z)).codRestrict (normalSpace (I := I) f (π (slow z)))
+        (hn (slow z) i)).toLinearMap.range)) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) f π R χ A
+    let S := fun y ↦ normalSpace (I := I) f (π y)
+    ∃ hΩ : ∀ q y i u, Ω q y i u ∈ S y,
+      let B := fun q y i ↦ ((Ω q y i).codRestrict (S y) (hΩ q y i)).toLinearMap
+      ContMDiff (𝓘(ℝ, ι → Cols N).prod IY) 𝓘(ℝ, ι → Cols N) ∞
+          (fun p : (ι → Cols N) × Y ↦ Ω p.1 p.2) ∧
+        (∀ y i, Ω 0 y i = A i y) ∧
+        (∀ q y i, Phase1.energySq (B q) y i = R i y ^ 2) ∧
+        ∃ ε > 0, ∀ q ∈ Metric.ball (0 : ι → Cols N) ε,
+          (∀ y ∈ Set.range slow, ∀ i, Phase1.rankAtLeastThree (B q) y i) ∧
+          ∀ z,
+            let G : (ι → Cols N) → ι → Fin 2 → S (slow z) :=
+              fun b i j ↦ B b (slow z) i (r z i j)
+            HasFDerivAt G (fderiv ℝ G q) q ∧ Function.Surjective (fderiv ℝ G q) := by
+  classical
+  intro Ω S
+  obtain ⟨hsmooth, hzero, henergyΩ, _, _⟩ := referenceNormalSprayGlobalFamily_spec
+    (I := I) (IY := IY) f π R χ A hf hinj hπ hR hRs hχs hAs hn henergy
+    slow r hlin hplateau hrank
+  obtain ⟨hΩ, δ, hδ, hread⟩ := referenceNormalSprayGlobalFamily_exists_ball_surjective_doubleReadings
+    (I := I) (IY := IY) f π R χ A hf hinj hπ hR hRs hχs hAs hn henergy
+    slow r hslow hrc hlin hplateau hrank
+  obtain ⟨_, η, hη, hr⟩ := referenceNormalSprayGlobalFamily_exists_rank_ball
+    (I := I) f π R χ A hsmooth.continuous hzero hΩ (Set.range slow) (isCompact_range hslow)
+    (by rintro _ ⟨z, rfl⟩ i; exact hrank z i)
+  refine ⟨hΩ, ?_⟩
+  intro B
+  refine ⟨hsmooth, hzero, ?_, min η δ, lt_min hη hδ, ?_⟩
+  · intro q y i
+    exact henergyΩ q y i
+  · intro q hq
+    have hqη : ‖q‖ < η := by
+      have h := Metric.ball_subset_ball (min_le_left η δ) hq
+      simpa only [Metric.mem_ball, dist_zero_right] using h
+    exact ⟨hr q hqη, hread q (Metric.ball_subset_ball (min_le_right η δ) hq)⟩
 
 end CriticalEmbedding.Stress
