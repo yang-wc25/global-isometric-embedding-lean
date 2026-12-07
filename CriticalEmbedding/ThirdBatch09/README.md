@@ -2510,3 +2510,60 @@ ade8a418 still found no changes, so that known failed target was not
 resubmitted. The bounded B repair permission remains pending and no
 other owner's source was edited. PrescribedMetricTarget and the whole
 repository build remain OPEN.
+
+## MTJ1 next actual producer: early zero-order price for the same smoothing pair
+
+The exact single public head exists_physicalMixedSite_demand_norm_bound
+is frozen in physical_early_zero_price_extension of the existing
+dependencies.json before any proof body. This freeze does not change
+the twenty-four-export MaterialTargetJets.lean source or its imports.
+
+The constant is bought after only the actual BufferedScalarAtlas A,
+before every later block, kernel grade, state, center and scale. The
+planned value is tensorAtlasGainCost 0 (Fintype.card iota) P T 2, where
+A.exists_native_observation_prices 1 buys the original partition and
+transition prices. No CompactSpace M premise is needed for this
+supplied atlas with its actual compact cutoff supports.
+
+The actual StandardPhysicalClass.tensor at zero gives the same
+incoming tensor a bound of one in the sampled outer windows.
+atlasTaylorWindow_spec and the real native buffer place each sample
+there and on the original cutoff's unit plateau. The original
+nativeConvolution_value_le uses the absolute kernel integral, bounded
+by two independently of grade by smoothingKernel_L1_le_two. No
+nonnegativity of a moment-cancelling kernel is assumed. The order-zero
+maximalChartTensorSmoothing_jet_le_of_model then assembles precisely
+the original smoothedCorrectionPair second projection, with the same
+positive amplitude and sigma=s*mu. There is no second normalization.
+
+The width buffer 2*(p.width*p.amplitude^block.epsilon)<=A.radius
+remains an explicit genuine input. At an attained original physical
+stage, physicalUniformThreshold_buffer obtains it from that stage's
+actual entry inequality. Holding only standard and source does not
+justify inventing this inequality. The result covers the full actual
+site.obs, not automatically a whole NormalMeanChart domain.
+
+For the original early fixed stress identification j, multiply this
+tensor bound by the norm of integerFeedbackStressRead j and choose
+C*=reserve*(1+that covector bound), with export24's actual reserve.
+This chooses the original scalar before high derivative prices.
+Later same-Q.2 tensor prices E_N give the original difference fee
+C* C0+2^N*CU*norm(reader)*E_N. The opposite normalMeanStressReader
+direction cannot pay the incoming reader. If the stress identification
+changes later, its actual early bound is still owed.
+
+The original NormalGridMeanMaterial.of_continuousPrimary consumes
+whole-domain smoothness and the same grid Z budget; its positive
+lower parameter is a row floor. Strict selected intensity positivity
+is a different conclusion and is paid on the actual guard-one
+plateau inside the observation region. Global support of that plateau
+cannot be inferred from a physical grid cutoff. The original uniform
+primitive tables, menu pattern and sign margin, actual fine target,
+higher grades and whole source-family remain real producer inputs.
+
+The original three agents continue actual sampled convolution,
+complete same-pair assembly and original consumer integration. No
+additional path, source record, reverse C import, runtime or team is
+introduced. The pending B scope is untouched. All twenty-four prior
+MTJ exports remain natively unverified; main theorem and whole build
+remain OPEN.

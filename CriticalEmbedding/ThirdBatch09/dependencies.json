@@ -3816,6 +3816,81 @@
           "genuine_inputs": "Every component uses the same material bslow and actual full physical field. A finite JetBudget must be accompanied by its actual infinity smoothness to form a ForcingJet. The early zero-order M0 is separately fixed before N; it cannot be replaced by a later order-dependent price.",
           "empty_cases": "Finite single injections and the original sum_comp_single preserve empty total index sets. No arbitrary padding or change of existing menu sizes is used."
         }
+      },
+      "physical_early_zero_price_extension": {
+        "status": "Exact head frozen before proof bodies; canonical twenty-four-export Lean source unchanged by this freeze.",
+        "reuse_ref": "6e95b38d8eec027c87e29e25b7859f6327084261",
+        "public_name": "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
+        "public_lean_interface": "theorem exists_physicalMixedSite_demand_norm_bound\n    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]\n    (A : BufferedScalarAtlas ι n M) :\n    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧\n      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})\n        (hs : (s : ℝ) ≤ 1) (block : TransferBlock) (g : Reference.Draft.Metric n M)\n        (Fstar : M → E (criticalDim n))\n        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)\n        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))\n        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),\n        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar\n          p.position ((s:ℝ)*μ) p.amplitude p.width →\n        2*(p.width*p.amplitude^block.ε) ≤ A.radius →\n        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine\n          smallFine p phase wavelength\n        ∀ (i : ι) (z : E n), z ∈ site.obs i →\n          ‖chartTensorField (site.chart i) site.demand.val z‖ ≤ Cₜ",
+        "original_paper_ranges": [
+          "3323–3331: fixed atlas and outer cutoff windows",
+          "3441–3455: actual smoothing pair, original tensor and kernel bounds",
+          "3542–3561: actual native width buffer before smoothing"
+        ],
+        "goal": "Fix the atlas and buy an actual same-pair second tensor zero-order price before every later block, kernel grade, physical state and scale. This is the low target input needed to choose the original positive scalar before high derivative-order prices.",
+        "dag": [
+          {
+            "id": "MTJ1.LOW.OBSERVATION",
+            "depends": [
+              "BufferedScalarAtlas.exists_native_observation_prices 1"
+            ],
+            "goal": "Buy nonnegative P and T>=1 before centers, scales, block or kernel grade; use the same actual active partition and chart transition tables.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.LOW.SAMPLED",
+            "depends": [
+              "StandardPhysicalClass.tensor at k=0",
+              "atlasTaylorWindow_spec",
+              "actual 2*w<=A.radius",
+              "maximalTensorInput"
+            ],
+            "goal": "Every original native convolution sample lies in the original tensor's controlled window and original cutoff plateau. Bound that same input by one without replacing Din, h or sigma.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.LOW.CONVOLUTION",
+            "depends": [
+              "MTJ1.LOW.SAMPLED",
+              "nativeConvolution_value_le",
+              "smoothingKernel_L1_le_two"
+            ],
+            "goal": "Bound the same actual kernel's model convolution by two uniformly over its arbitrary grade. Use absolute L1, not kernel nonnegativity.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.LOW.ACTUAL",
+            "depends": [
+              "MTJ1.LOW.OBSERVATION",
+              "MTJ1.LOW.CONVOLUTION",
+              "maximalChartTensorSmoothing_jet_le_of_model at n=0",
+              "smoothedCorrectionPair second projection",
+              "chartTensorField_eq_maximalCoordinates"
+            ],
+            "goal": "Return the actual site.demand=Q.2 bound throughout site.obs, with C_T=tensorAtlasGainCost 0 (Fintype.card iota) P T 2.",
+            "status": "Interface frozen; proof body pending."
+          }
+        ],
+        "roles": {
+          "reuse_bridge": "Actual sampled maximalTensorInput and original convolution model bound.",
+          "proof": "Whole public theorem, observation tables and actual Q.2 identity.",
+          "audit": "Exact source API and original early scalar/primitive consumer; check no high-order fee enters the early low bound."
+        },
+        "quantifier_notes": [
+          "The sole early geometric input is the supplied BufferedScalarAtlas A. CompactSpace M is not added; A already has actual compact cutoff supports.",
+          "C_T precedes block, kernel grade, physical state, centers and scales. The kernel is not assumed nonnegative.",
+          "The buffer 2*(p.width*p.amplitude^block.epsilon)<=A.radius is a genuine input. A real attained stage pays it using physicalUniformThreshold_buffer and its actual entry inequality. Standard and source alone do not supply that entry.",
+          "The original incoming tensor is originalTransferDemand g (installedPosition Fstar p.position ((s:real)*mu)) ((s:real)*mu) p.amplitude. Preserve its normalization and the same smoothedCorrectionPair second component.",
+          "The conclusion covers the original observationSet, not automatically all of a NormalMeanChart domain.",
+          "Any actual covector bound additionally uses the incoming integerFeedbackStressRead norm. The outgoing normalMeanStressReader norm does not replace it."
+        ],
+        "actual_consumer": "With the original early fixed stress identification j, M=norm(integerFeedbackStressRead j), reserve from export24 and C*=reserve*(1+M*C_T), the original degree-zero selected amplitude is positive on the original guard-one plateau inside observationSet. Later choose high-order actual tensor price E_N and difference fee C* C0+2^N*CU*M*E_N. NormalGridMeanMaterial.of_continuousPrimary consumes full-domain smoothness plus the same grid Z budget; its positive lower parameter is the row floor, not the intensity reserve.",
+        "remaining_obligations": [
+          "Actual primitive full-column/read/mask/guard uniform tables and sign/menu data from export24 remain required.",
+          "No outgoing-reader bound, late scalar lower bound, fine-target identification or global guard support is silently substituted.",
+          "Theorem1, whole build and all expanded MTJ exports remain OPEN/unverified natively."
+        ],
+        "native_status": "Only the original six-export upstream FAIL is actual; no repeat against unchanged source blockers and no acceptance claimed."
       }
     }
   ],
@@ -3983,7 +4058,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "seventeen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-four canonical exports implemented, one pending MTJ1 node; the next exact physical zero-order head is frozen before its body. The earlier six-export native attempt failed upstream before this module or its queries.",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
