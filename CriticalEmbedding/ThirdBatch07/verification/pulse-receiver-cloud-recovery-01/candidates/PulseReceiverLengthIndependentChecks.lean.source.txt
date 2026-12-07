@@ -1,0 +1,68 @@
+import CriticalEmbedding.ThirdBatch07.PulseReceiverLength
+
+open scoped BigOperators ContDiff
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Installation.NativeAccelerationJets
+
+example {m : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (p : F) (w : Fin m → ℝ) (v : Fin m → F) (θ : ℝ)
+    (hp : inner ℝ p p = 1)
+    (hv : ∀ i, w i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1) :
+    ‖PulseWindowAcceleration.acceleration p w v θ‖^2 =
+      (1 - ∑ i : Fin m, w i *
+        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *
+        (PulseWindows.profile i θ)^2)^2 +
+      ∑ i : Fin m, (w i * PulseWindows.profile i θ)^2
+  := @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq m F _ _ p w v θ hp hv
+
+example (m : ℕ) :
+    let square := fun z : (Fin m → ℝ) × ℝ =>
+      (1 - ∑ i : Fin m, z.1 i *
+        (PulsePrimitive.periodMean (2 * Real.pi) (fun t => (PulseWindows.profile i t)^2))⁻¹ *
+        (PulseWindows.profile i z.2)^2)^2 +
+      ∑ i : Fin m, (z.1 i * PulseWindows.profile i z.2)^2
+    (∀ z, 0 < square z) ∧
+      ContDiff ℝ ∞ (fun z => Real.sqrt (square z)) ∧
+      ∀ u : Fin m → ℝ, Function.Periodic (fun θ => Real.sqrt (square (u, θ))) (2 * Real.pi)
+  := @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model m
+
+example (m g : ℕ) (R : ℝ) (hR : 0 ≤ R) :
+    ∃ H > (0 : ℝ), ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X],
+      ∀ (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F],
+      ∀ (O S : Set X), IsOpen O → S ⊆ O →
+      ∀ (r : {t : ℝ // 0 < t}) (offset : ℝ)
+        (p : X → F) (w : X → Fin m → ℝ) (v : Fin m → X → F) (ψ : X → ℝ),
+        ContDiffOn ℝ g w O → ContDiffOn ℝ g ψ O →
+        (∀ x ∈ O, inner ℝ (p x) (p x) = 1) →
+        (∀ x ∈ O, ∀ i, |w x i| ≤ 1) →
+        (∀ x ∈ O, ∀ i, w x i ≠ 0 →
+          inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,
+          (r : ℝ)^j * ‖iteratedFDeriv ℝ j w x‖ ≤ R) →
+        (∀ j : ℕ, 1 ≤ j → j ≤ g → ∀ x ∈ S,
+          (r : ℝ)^(j-1) * ‖iteratedFDeriv ℝ j ψ x‖ ≤ R) →
+        JetBudget g r O S
+          (fun x => ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x)
+            (offset + ψ x / (r : ℝ))‖) H
+  := @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget m g R hR
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget

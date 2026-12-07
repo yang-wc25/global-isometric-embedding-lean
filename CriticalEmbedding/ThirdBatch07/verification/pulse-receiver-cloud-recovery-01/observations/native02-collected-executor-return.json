@@ -1,0 +1,12 @@
+{
+  "kind": "RETAINED_ACTUAL_TOOL_RETURN",
+  "session_id": 43989,
+  "tool_return": {
+    "chunk_id": "182720",
+    "wall_time_seconds": 0.000024377,
+    "exit_code": 1,
+    "original_token_count": 19,
+    "output": "{\"state\": \"FAILED_NATIVE_VALIDATION\", \"child_exit_code\": 1, \"commands\": 3}\n"
+  },
+  "notice": "JSON serialization of the retained actual tool result, not an original host file. This session was collected before the disconnect."
+}

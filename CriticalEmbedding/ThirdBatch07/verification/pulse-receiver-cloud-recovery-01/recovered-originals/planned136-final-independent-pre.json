@@ -1,0 +1,56 @@
+{
+  "kind": "Independent final PRE of immutable candidate payload for the pulse-receiver proof/runtime evidence packet",
+  "at": "2026-12-07T01:42:07.517204+00:00",
+  "actual_remote_immutable_pre_base": {
+    "commit": "8d0e54974bf88b88245f914adad7e5ad4d0a10e6",
+    "root_tree": "88a22b17d4c8ae76ffc15537aade90d9164a84d1",
+    "critical_embedding_tree": "f87158b3e8f22d5d3af6c0edd942b4606e4e3beb",
+    "owned_tree": "8f8671c7655ef4398ff7138bf7b95ba23c5b1687",
+    "untruncated_owned_blob_count": 468,
+    "addition_prefix_entries": 0,
+    "other_root_entries": 12,
+    "other_critical_embedding_entries": 29,
+    "owned_README": {
+      "bytes": 8834,
+      "git": "fd8e164d4255a4e7f34454f54ac9018c542eb585",
+      "sha256": "5edd968a094b20afbf68ef3768916448cd45c8f113881064d63d1989310275a6"
+    }
+  },
+  "actual_locally_verified": {
+    "changed_files": 136,
+    "new_files": 135,
+    "sole_modified_path": "CriticalEmbedding/ThirdBatch07/README.md",
+    "bytes": 12543245,
+    "candidate_utf8": 119,
+    "candidate_gzip": 17,
+    "file_map": {
+      "bytes": 84723,
+      "git": "102c27d995824af4aa0713fdb6754eb970f97784",
+      "sha256": "998cb83777e56b2c2ec387729785651998e381a9e36e2c5c349e1eba21633446"
+    },
+    "manifest": {
+      "bytes": 50469,
+      "git": "374a8a81e2a0012156cc896c188482e23f374690",
+      "sha256": "0f885c56d04489ed8a88605d4421d28658ff4f8f67dcae432712f26165fa2644"
+    },
+    "archive_readme": {
+      "bytes": 8587,
+      "git": "07bd8dc9755f14cfb5d81b35c4bef24a3ba7d2ef",
+      "sha256": "3787364823a6e7cd845210f7ea63ee1745a01ec2f63c677ed58a26288d77bc43"
+    },
+    "owner_readme": {
+      "bytes": 10416,
+      "git": "c9ca01b0145f9484d49b07ac3f08ab2a333ec2f5",
+      "sha256": "45176293adfcdd2acb25498cac6314b965d0d8e11af2b55b2504bcf8efaa2ffd"
+    },
+    "owner_readme_append_bytes": 1582,
+    "archive_inner_review": {
+      "bytes": 4317,
+      "git": "10d5d76f7124bb0791c883a6856de95aa742e2be",
+      "sha256": "a3285be5ebb3c4186bb515c7001201e205d3342f4a5ce989ff42ff20ad180055"
+    }
+  },
+  "scope": "All 136 file-map paths distinct, bytes/Git/SHA256 from real local files, 135 non-self publication members exactly equal manifest. The 8,834 original README bytes are an exact prefix matching the immutable remote blob. All other 135 new paths lie inside the new, previously absent verification directory. Raw candidates have documentary .source.txt suffixes. No other owned path or ancestor sibling would change.",
+  "evidence_boundary": "Read both final READMEs and complete manifest. Their historical boundary is native01 [0,1], two upstream Lean child exits 137, eight gates not reached. Independently verified inner review is included byte-for-byte. Each of the four public and anonymous heads was checked in that review. Original four requests still UNKNOWN. Existing 10 public theorems/5 definitions, open H7 and global Theorem 1 are correctly reported. No new check, native gate, lock, mount or acceptance was created by this review.",
+  "next": "Fresh publication CAS and fixed commit full readback remain separate."
+}

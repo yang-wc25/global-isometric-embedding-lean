@@ -1,0 +1,39 @@
+import CriticalEmbedding.ThirdBatch07.StrongDonorGram
+
+/-! An independent check of the normalized full donor Gram and its separated leading bound. -/
+
+noncomputable section
+
+open scoped ContDiff
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.Installation.NormalStrain CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+namespace CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks
+
+variable {n N : ℕ} {κ : Type*}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+#check @CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets
+#print axioms CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets
+
+example
+    (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (L : Finset κ) (b : κ → D → ℝ) (Vd : κ → D → V) (B Q : κ → ℝ)
+    (μ C t : ℝ) (hμ : 0 < μ) (hC : 1 ≤ C) (ht : 0 ≤ t) (ht₁ : t ≤ 1)
+    (hb : ∀ j ∈ L, JetBudget (J+1) nativeScale O S (b j) (B j))
+    (hV : ∀ j ∈ L, ContDiffOn ℝ (J+1 : ℕ) (Vd j) O)
+    (bV : ∀ j ∈ L, ∀ x ∈ S, ‖Vd j x‖ ≤ 1)
+    (hQ : ∀ j ∈ L, 0 ≤ Q j)
+    (dV : ∀ j ∈ L, positiveJets J S (Vd j) (t * Q j)) :
+    let strong := (μ / (2*C)) • packetPosition L b Vd
+    let H := (2 : ℝ)^J
+    let B₀ := ∑ j ∈ L, B j
+    let B₁ := ∑ j ∈ L, B j * Q j
+    JetBudget J nativeScale O S (fun x => (μ^2)⁻¹ • gramOperator strong x)
+      (H^3 * B₀^2 / C^2 + t * H^3 * (2*B₀*B₁ + B₁^2)) :=
+  CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets
+    J O S hO hSO L b Vd B Q μ C t hμ hC ht ht₁ hb hV bV hQ dV
+
+end CriticalEmbedding.ThirdBatch07.StrongDonorIndependentChecks

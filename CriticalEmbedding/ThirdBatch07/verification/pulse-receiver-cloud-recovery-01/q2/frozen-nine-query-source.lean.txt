@@ -1,0 +1,72 @@
+import CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram
+import CriticalEmbedding.ThirdBatch07.StrongDonorGram
+import CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor
+import CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity
+import CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity
+import CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity
+import CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram
+import CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition
+import CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalQuadraticGram.terminal_quadratic_remainder_jets
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.StrongDonorGram.strong_gramOperator_divided_slow_column_jets
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor.terminal_quadratic_divided_tensor_jets
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.TerminalQuadraticTensor.terminal_quadratic_divided_tensor_jets
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.FourModeSlowVelocity.exists_fourModePrimitive_slow_velocity_budget
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity.exists_masked_fourModePrimitive_slow_velocity_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedFourModeSlowVelocity.exists_masked_fourModePrimitive_slow_velocity_budget
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity.exists_masked_fourModePrimitive_fast_velocity_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedFourModeFastVelocity.exists_masked_fourModePrimitive_fast_velocity_budget
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch07.MaskedTerminalQuadratic.exists_masked_terminal_quadratic_fast_gram_budget

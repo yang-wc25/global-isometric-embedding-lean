@@ -1,0 +1,161 @@
+{
+  "kind": "UNAVAILABLE_PAYLOAD_IDENTITIES_ONLY",
+  "count": 17,
+  "bytes": 11278595,
+  "notice": "These are the planned gzip identities, not payloads. No missing bytes have been recreated or replaced by their hashes. Additional native02 host-only receipts and journals are separately described by the recovered terminal review.",
+  "items": [
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/08dae59e5ffbfd3af55b945548cc0fccd3d7dd41-c07-pulse-proofwidgets-target-inputs-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/08dae59e5ffbfd3af55b945548cc0fccd3d7dd41-c07-pulse-proofwidgets-target-inputs-01.json.gz",
+      "bytes": 4443,
+      "git": "2008bb2b7bc83106694d419d15b77e7cd1b7d6c9",
+      "sha256": "dbff1a7f6bb1ae7c4d06fe5af595e7c708014ae2431d5b71ce4349dd66fdb277",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/10436be54bdf933e42c21c387f8157701fd638cb-declared-root-first-hits.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/10436be54bdf933e42c21c387f8157701fd638cb-declared-root-first-hits.jsonl.gz",
+      "bytes": 61730,
+      "git": "b3c456db45e1dd62b8552559b943db275818f2cb",
+      "sha256": "14a02197e59e0a9c8223d8f1d0c57dc84c6c26c1b91f3b99e5bc52a087230f55",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/264a4eafd21501fe9a65423b888d4d688895e22b-cache-view.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/264a4eafd21501fe9a65423b888d4d688895e22b-cache-view.jsonl.gz",
+      "bytes": 4413006,
+      "git": "4e40f956a926d7ffc629b5bc603c55c506be67a3",
+      "sha256": "226e7ade79224a2b9a3bc62d19ade83ffb5f70ba96baed667b660d4366374cc3",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/277a492518d2b2cb6ede2eda6ea99a2d952438bb-c07-pulse-isolated-future-inputs-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/277a492518d2b2cb6ede2eda6ea99a2d952438bb-c07-pulse-isolated-future-inputs-01.json.gz",
+      "bytes": 25450,
+      "git": "c83b9c08b11092a663dc0a44264254911776a7fe",
+      "sha256": "960f8438005e3b87d4e5dbe5362a2972a6bbc611077c8af011ef93a6f0b2158f",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/2d4fcb9883ddb6133c2b6dc543a2b811367adf00-sources.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/2d4fcb9883ddb6133c2b6dc543a2b811367adf00-sources.jsonl.gz",
+      "bytes": 454284,
+      "git": "58f07dad704fc2e23138d7916f65d051b59c3925",
+      "sha256": "d989210713ac3e19b7d7e9e4b1a4d0ea498a4b62d83bd8105335dd10a7972164",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/3f482540a5d42174142dd85ca45d1805a0e037ce-mountinfo.txt.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/3f482540a5d42174142dd85ca45d1805a0e037ce-mountinfo.txt.gz",
+      "bytes": 1404,
+      "git": "b1cbd78b673582c2c09e7cae68af86df41abbbec",
+      "sha256": "eefb15c8fbb69214c7c01a694be7267c4d4032efa804293e411a463847ecb14f",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/4cc2e91df9b8ce571c2a5e17edd34a6b9bb11207-mountinfo.txt.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/4cc2e91df9b8ce571c2a5e17edd34a6b9bb11207-mountinfo.txt.gz",
+      "bytes": 1409,
+      "git": "3bb7b54b6eaf3d5476645f8786aa3c87b961952d",
+      "sha256": "8d22b4bc1823a36e825a066e04a3af30c7846912504a4a700c0af885563320fa",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/54f4dfa0d4a1697033717f5ced9198dc533fce89-c07-pulse-aux-cache-complete-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/54f4dfa0d4a1697033717f5ced9198dc533fce89-c07-pulse-aux-cache-complete-01.json.gz",
+      "bytes": 274865,
+      "git": "d6ce276744674afae6ef729245d6d3bf1c7d6ec4",
+      "sha256": "db3f23bbcc71933d927ee1e1bfb2871c964f333ec5bf79259ba2171e0c61affc",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/681bbba4fb544979e41c96b070ab2b3589efc3dc-c07-pulse-global-aux-sources-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/681bbba4fb544979e41c96b070ab2b3589efc3dc-c07-pulse-global-aux-sources-01.json.gz",
+      "bytes": 41951,
+      "git": "5090b1f203c94748e7d857f6a95e83fcbdcdb459",
+      "sha256": "4d8b3e87e5ffb6a50f6d09c87c9e57c496198bab69475947140832011c153373",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/89e04901bfb163cd0eeeb7fc25ed0308c99754e0-c07-pulse-source-closure-complete-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/89e04901bfb163cd0eeeb7fc25ed0308c99754e0-c07-pulse-source-closure-complete-01.json.gz",
+      "bytes": 507425,
+      "git": "8065366d3e5ab520b655264109229f563129a0e6",
+      "sha256": "07fed8fa1fccec28b3ea167e81b1ab874057a5e54c63ad695b6dc12a2814c318",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/aea06d1d1dd8a452c0eeadc6fb98ae485d7e8f33-c07-r13-r14-import-closure-and-extra-cache-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/aea06d1d1dd8a452c0eeadc6fb98ae485d7e8f33-c07-r13-r14-import-closure-and-extra-cache-01.json.gz",
+      "bytes": 40075,
+      "git": "23bfab37d8feecfee052754fbe331f12ee06bb00",
+      "sha256": "8cb68163e308f2095638e4362f44559129696ff32dafccb1b88fd0d04c8d5b70",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/c54d52a95926ec06e02d7515f7337c82816f63f7-receipt.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/c54d52a95926ec06e02d7515f7337c82816f63f7-receipt.json.gz",
+      "bytes": 92551,
+      "git": "408fa48188d23fa66f89065e9a5a41551170017a",
+      "sha256": "308fc7118afb273fa6a953e8b79541e4920d20cac9a2fe30862da5cee9c4ebcf",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/dd9b1f0081e5fb215276941c188d70edf718796a-actual-owned-output-inventory.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/dd9b1f0081e5fb215276941c188d70edf718796a-actual-owned-output-inventory.jsonl.gz",
+      "bytes": 62372,
+      "git": "a943f33a4839a7106f5e4187c447840bd3de654a",
+      "sha256": "b21647c924972fe934134006cd8b0a09f99b654d487fd4ee49ad4dd4b44e7329",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/ea59d276f4e0b8fa6dec9b8783bc2d2dae587388-sources.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/ea59d276f4e0b8fa6dec9b8783bc2d2dae587388-sources.jsonl.gz",
+      "bytes": 454283,
+      "git": "ecca4d7b15b75f69a4195f3f4c81bdec1410b855",
+      "sha256": "75196c06d38918b23442f9b486d25670cc1346dab0001dab4656ee4d11d4c977",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/f2e218435dadd3028131cb07e16830cc4f3c1cb1-observed-source-bindings.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/f2e218435dadd3028131cb07e16830cc4f3c1cb1-observed-source-bindings.jsonl.gz",
+      "bytes": 408361,
+      "git": "dfb03889cc5eea301caed071d756695ed6e42b67",
+      "sha256": "55eeca9b425a8ada9139a79c77767c78bf9a26b07e35897bc0cc22eb524ac4c5",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/f8c9f9fea173d0a75e32f15617dba4f309c2be68-c07-pulse-serial-recovery-coverage-01.json.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/f8c9f9fea173d0a75e32f15617dba4f309c2be68-c07-pulse-serial-recovery-coverage-01.json.gz",
+      "bytes": 24842,
+      "git": "1f3c0e57c75cf04a7fc5a656d0eb0c0f070d6c42",
+      "sha256": "b164b1136a8fdf2dbcd25527c8ad3998523b83e6cff2ef0e6156530d5b371b7b",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    },
+    {
+      "intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/fe95fbfa5447d937f26fb651dcb66c55384e7cfd-cache-view.jsonl.gz",
+      "last_host_path": "/home/agent/c07-pulse-archive-stage-02/CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/compressed/fe95fbfa5447d937f26fb651dcb66c55384e7cfd-cache-view.jsonl.gz",
+      "bytes": 4410144,
+      "git": "e11d0d8d47dbfa48d008da29189d62343d11f067",
+      "sha256": "38476a7333eec5f47fcd10bf9ca3547d39ed668c6a4534c52c54e6fbba46494a",
+      "availability": "ORIGINAL_GZIP_BYTES_NOT_HELD_IN_CLOUD",
+      "reconstructed": false
+    }
+  ]
+}

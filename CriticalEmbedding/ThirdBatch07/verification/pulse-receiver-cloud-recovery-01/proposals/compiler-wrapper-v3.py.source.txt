@@ -1,0 +1,106 @@
+#!/usr/bin/python3
+import hashlib, json, os, re, signal, subprocess, sys, time
+from pathlib import Path
+
+REAL = "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean"
+SHA = "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+QUERIES = {"--githash", "--print-prefix", "--print-libdir", "--version", "-v",
+           "--help", "-h", "--features", "--deps", "--src-deps"}
+
+def open_log():
+    pins = json.loads((Path(__file__).resolve().parents[1] / "pins.json").read_bytes())
+    base, gate = Path(pins["compiler_gate_root"]), os.environ["C07_COMPILER_GATE"]
+    if not base.is_absolute() or base.resolve(strict=True) != base:
+        raise ValueError("invalid gate root")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", gate):
+        raise ValueError("invalid gate component")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    base_fd = os.open(base, flags)
+    try:
+        gate_fd = os.open(gate, flags, dir_fd=base_fd)
+        try:
+            name = f"lean-{os.getpid()}-{time.monotonic_ns()}.jsonl"
+            fd = os.open(name, os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_WRONLY,
+                         0o600, dir_fd=gate_fd)
+            os.fsync(gate_fd)
+        finally:
+            os.close(gate_fd)
+    finally:
+        os.close(base_fd)
+    return os.fdopen(fd, "w", encoding="utf-8")
+
+def classify(argv):
+    if len(argv) == 1 and argv[0] in QUERIES - {"--deps", "--src-deps"}:
+        return "query", argv
+    if (len(argv) == 2 and argv[0] in {"--deps", "--src-deps"}
+            and not argv[1].startswith("-") and argv[1].endswith(".lean")):
+        return "query", argv
+    body, sources, worker_options = [], 0, 0
+    i = 0
+    while i < len(argv):
+        token = argv[i]
+        i += 1
+        if token in {"-o", "-i", "-c", "-b", "--setup", "--root"}:
+            if i == len(argv) or not argv[i] or argv[i].startswith("-"):
+                raise ValueError("missing value for " + token)
+            body.extend([token, argv[i]])
+            i += 1
+        elif token == "-j1":
+            worker_options += 1
+        elif (token == "--json" or re.fullmatch(r"-D[A-Za-z_][A-Za-z_0-9.]*=.+", token)
+              or (token.startswith("--root=") and token[7:] and not token[7:].startswith("-"))):
+            body.append(token)
+        elif not token.startswith("-") and token.endswith(".lean"):
+            sources += 1
+            body.append(token)
+        else:
+            raise ValueError("unexpected compiler argument: " + token)
+    if sources != 1 or worker_options > 1:
+        raise ValueError("expected one source file and at most one canonical worker option")
+    return "compile", ["-j1", *body]
+
+def run(log):
+    def event(state, **fields):
+        row = dict(state=state, utc_ns=time.time_ns(), monotonic_ns=time.monotonic_ns(), **fields)
+        log.write(json.dumps(row, sort_keys=True) + "\n")
+        log.flush()
+        os.fsync(log.fileno())
+    argv = sys.argv[1:]
+    event("request", incoming=argv, pid=os.getpid(), ppid=os.getppid(), pgid=os.getpgrp(),
+          cwd=os.getcwd(), gate=os.environ["C07_COMPILER_GATE"], sysroot=os.environ.get("LEAN_SYSROOT"))
+    try:
+        kind, effective = classify(argv)
+        with open(REAL, "rb") as f:
+            b, st = f.read(), os.fstat(f.fileno())
+        digest = hashlib.sha256(b).hexdigest()
+        if (len(b), digest) != (9024, SHA):
+            raise ValueError("compiler fingerprint mismatch")
+        cmd = [REAL, *effective]
+        event("launch", kind=kind, actual=cmd, real_bytes=len(b), real_sha256=digest,
+              device=st.st_dev, inode=st.st_ino)
+        child = subprocess.Popen(cmd)
+    except (ValueError, OSError) as e:
+        event("rejected", error=repr(e))
+        return 125
+    event("spawned", child=child.pid, pgid=os.getpgrp())
+    while True:
+        try:
+            pid, status, usage = os.wait4(child.pid, 0)
+            break
+        except InterruptedError:
+            continue
+    rc = os.waitstatus_to_exitcode(status)
+    child.returncode = rc
+    event("finished", child=pid, wait_status=status, actual_exit=rc, ru_maxrss_kib=usage.ru_maxrss)
+    if rc < 0:
+        sig = -rc
+        if sig not in (signal.SIGKILL, signal.SIGSTOP):
+            signal.signal(sig, signal.SIG_DFL)
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, {sig})
+        os.kill(os.getpid(), sig)
+        return 128 + sig
+    return rc
+
+if __name__ == "__main__":
+    with open_log() as stream:
+        sys.exit(run(stream))

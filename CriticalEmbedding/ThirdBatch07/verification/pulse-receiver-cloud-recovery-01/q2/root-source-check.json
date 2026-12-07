@@ -1,0 +1,274 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "ref": "027b19be8b36afdcbde5a73579d4473a52e154d5",
+  "source_count": 23,
+  "source_bytes": 231353,
+  "direct_project_imports_match": true,
+  "rows": [
+    {
+      "id": "01",
+      "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "direct": [
+        "04"
+      ],
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+      "path": "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean"
+    },
+    {
+      "id": "02",
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+      "direct": [],
+      "bytes": 4591,
+      "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9",
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean"
+    },
+    {
+      "id": "03",
+      "module": "CriticalEmbedding.Foundations.Target",
+      "direct": [],
+      "bytes": 1675,
+      "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "path": "CriticalEmbedding/Foundations/Target.lean"
+    },
+    {
+      "id": "04",
+      "module": "CriticalEmbedding.Installation.Bridges",
+      "direct": [
+        "03"
+      ],
+      "bytes": 2012,
+      "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "path": "CriticalEmbedding/Installation/Bridges.lean"
+    },
+    {
+      "id": "05",
+      "module": "CriticalEmbedding.Installation.DonorGramJets",
+      "direct": [
+        "06"
+      ],
+      "bytes": 13044,
+      "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "path": "CriticalEmbedding/Installation/DonorGramJets.lean"
+    },
+    {
+      "id": "06",
+      "module": "CriticalEmbedding.Installation.DonorJets",
+      "direct": [
+        "04",
+        "19"
+      ],
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "path": "CriticalEmbedding/Installation/DonorJets.lean"
+    },
+    {
+      "id": "07",
+      "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+      "direct": [
+        "18"
+      ],
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean"
+    },
+    {
+      "id": "08",
+      "module": "CriticalEmbedding.Installation.NativeCircleAcceleration",
+      "direct": [
+        "17",
+        "20"
+      ],
+      "bytes": 10181,
+      "git": "41869d679da87dfe183982f17dfcdff414c671da",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36",
+      "path": "CriticalEmbedding/Installation/NativeCircleAcceleration.lean"
+    },
+    {
+      "id": "09",
+      "module": "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+      "direct": [
+        "08"
+      ],
+      "bytes": 5543,
+      "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+      "path": "CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean"
+    },
+    {
+      "id": "10",
+      "module": "CriticalEmbedding.Installation.NativeCircleJets",
+      "direct": [
+        "12"
+      ],
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "path": "CriticalEmbedding/Installation/NativeCircleJets.lean"
+    },
+    {
+      "id": "11",
+      "module": "CriticalEmbedding.Installation.NativeCircleLeakage",
+      "direct": [
+        "01",
+        "08"
+      ],
+      "bytes": 4072,
+      "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+      "path": "CriticalEmbedding/Installation/NativeCircleLeakage.lean"
+    },
+    {
+      "id": "12",
+      "module": "CriticalEmbedding.Installation.NativeCircleRowJets",
+      "direct": [
+        "14"
+      ],
+      "bytes": 7631,
+      "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2",
+      "path": "CriticalEmbedding/Installation/NativeCircleRowJets.lean"
+    },
+    {
+      "id": "13",
+      "module": "CriticalEmbedding.Installation.NativeCircleShapeStep",
+      "direct": [
+        "09",
+        "11"
+      ],
+      "bytes": 13858,
+      "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+      "path": "CriticalEmbedding/Installation/NativeCircleShapeStep.lean"
+    },
+    {
+      "id": "14",
+      "module": "CriticalEmbedding.Installation.NativeCircleStage",
+      "direct": [
+        "05",
+        "16",
+        "21"
+      ],
+      "bytes": 16392,
+      "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2",
+      "path": "CriticalEmbedding/Installation/NativeCircleStage.lean"
+    },
+    {
+      "id": "15",
+      "module": "CriticalEmbedding.Installation.NativeCircleTensor",
+      "direct": [
+        "02",
+        "10"
+      ],
+      "bytes": 7828,
+      "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1",
+      "path": "CriticalEmbedding/Installation/NativeCircleTensor.lean"
+    },
+    {
+      "id": "16",
+      "module": "CriticalEmbedding.Installation.NativePhaseJets",
+      "direct": [
+        "04"
+      ],
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c",
+      "path": "CriticalEmbedding/Installation/NativePhaseJets.lean"
+    },
+    {
+      "id": "17",
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+      "direct": [
+        "15"
+      ],
+      "bytes": 7405,
+      "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleJets.lean"
+    },
+    {
+      "id": "18",
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+      "direct": [
+        "13"
+      ],
+      "bytes": 6941,
+      "git": "511b8e7175b39f3002195d8512b25294618d6453",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean"
+    },
+    {
+      "id": "19",
+      "module": "CriticalEmbedding.Installation.NormalStrain",
+      "direct": [],
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean"
+    },
+    {
+      "id": "20",
+      "module": "CriticalEmbedding.Installation.PolarGap",
+      "direct": [],
+      "bytes": 6728,
+      "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+      "path": "CriticalEmbedding/Installation/PolarGap.lean"
+    },
+    {
+      "id": "21",
+      "module": "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+      "direct": [
+        "03"
+      ],
+      "bytes": 31432,
+      "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065",
+      "path": "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean"
+    },
+    {
+      "id": "22",
+      "module": "CriticalEmbedding.ThirdBatch07.StrongDonorGram",
+      "direct": [
+        "07",
+        "23"
+      ],
+      "bytes": 5359,
+      "git": "284c2afdef30604e1b60a8dde0d9fda19c5e5bd5",
+      "sha256": "3096c298097d047a43a12ebf2dd3fcb2a4e12f183fa113dc18d894a39abfbc8b",
+      "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/producer.lean.txt"
+    },
+    {
+      "id": "23",
+      "module": "CriticalEmbedding.ThirdBatch07.TerminalMixedGram",
+      "direct": [
+        "19"
+      ],
+      "bytes": 6610,
+      "git": "d3762b8d79462ba078f445da2bad18f0a33307f3",
+      "sha256": "1cac0364e7520137aa190c02064e59b87b5b0cea9b25540580ebde0355322c98",
+      "path": "CriticalEmbedding/ThirdBatch07/TerminalMixedGram.lean"
+    }
+  ],
+  "native_execution": false,
+  "producer_receipt_source_inputs_match": true,
+  "frozen_application": {
+    "header_identity": {
+      "bytes": 800,
+      "git": "b5ba630b573d4dbea5ed3dd344faca46d425640d",
+      "sha256": "a884ae1589e3b30e575d3bbc2f79a964fefee2425f421c9a0745c6a32b68828b"
+    },
+    "identical": true,
+    "query_slice_identical": true,
+    "source_only": true
+  }
+}

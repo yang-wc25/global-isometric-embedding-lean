@@ -1,0 +1,463 @@
+"""One explicit original-lock attempt for the frozen R13/R14 pulse context.
+No waiting for the lock, automatic retry, old request execution, or remote writes.
+An actual cache freshness gate precedes one missing-module target per invocation.
+The failed attempt01 outputs remain an explicit continuation baseline.
+"""
+from pathlib import Path
+import base64, datetime, errno, fcntl, hashlib, json, os, re, runpy, signal, stat, subprocess, sys, time
+
+ROOT=Path('/workspace/scratch/d347d43f4c1d')
+HELPER=ROOT/'intake/c07-freeze-pulse-continuation-view-01.py'
+HELPER_SHA='aa3f2c3ac590f078fa1f8c5b2aa8254a7e4e5f3d1d786783709ce05fc7b0aa8b'
+CONTROL=Path('/home/agent/c07-pulse-control-02')
+OUTER_BASE=CONTROL/'attempts'
+DECISION=CONTROL/'c07-pulse-native-decision-02.json'
+COVERAGE=ROOT/'intake/c07-pulse-serial-recovery-coverage-01.json'
+COVERAGE_SHA='f2e15e544eebc5cce6b808f15c52e0ab25b2a208f06fb7d126a74aa76e7de62c'
+LOCK=Path('/workspace/shared/critical-lean-build.lock')
+LOCK_ID=(65040,934756)
+STANDARD={'propext','Classical.choice','Quot.sound'}
+VALUE=['CriticalEmbedding.ThirdBatch07.PulseReceiverValue.exists_pulse_receiver_value_bound']
+LENGTH=['CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq',
+        'CriticalEmbedding.ThirdBatch07.PulseReceiverLength.scalar_length_model',
+        'CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget']
+
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def demand(x,message):
+    if not x:raise ValueError(message)
+def digest(b):
+    return {'bytes':len(b),'git':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),
+            'sha256':hashlib.sha256(b).hexdigest()}
+def fixed(path,sha):
+    b=path.read_bytes();demand(hashlib.sha256(b).hexdigest()==sha,'Frozen file changed: '+str(path));return b
+def helper():
+    fixed(HELPER,HELPER_SHA);return runpy.run_path(str(HELPER))
+def verify_lock(fd):
+    a=os.fstat(fd);b=LOCK.stat()
+    demand(stat.S_ISREG(a.st_mode) and (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino)==LOCK_ID,
+           'Original lock descriptor or named inode changed.')
+def plan_for(h):
+    spec,mat,helpers,graph,inv,aux,widget=h['load_inputs']()
+    coverage=json.loads(fixed(COVERAGE,COVERAGE_SHA))
+    lake=str(Path(spec['toolchain'])/'bin/lake')
+    nodes=graph['modules']
+    missing=set(inv['mathlib_remaining_two_from_source']+inv['global_new4_from_source'])
+    cached={n for n,r in nodes.items() if r['package'] not in ['toolchain','project']}-missing
+    core={n for n,r in nodes.items() if r['package']=='toolchain'}
+    project={n for n,r in nodes.items() if r['package']=='project'}
+    roots=sorted(cached-{i for n in cached for i in nodes[n]['imports'] if i in cached})
+    demand(len(cached)==3739 and roots==coverage['maximal_cached_roots'],'Cached covering roots differ.')
+    demand(not {i for n in cached for i in nodes[n]['imports']} & missing,'Cached graph crosses a missing input.')
+    reached=set()
+    def walk(n):
+        if n in reached:return
+        demand(n in nodes,'Source closure has an unrecorded import: '+n)
+        reached.add(n)
+        for i in nodes[n]['imports']:walk(i)
+    for n in roots:walk(n)
+    demand(reached==cached|core and len(reached)==3950,'Covering roots do not establish the existing graph.')
+    env_code="import os,json; print('C07_ACTUAL_LAKE_ENV='+json.dumps({k:os.environ.get(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT']},sort_keys=True))"
+    plan=[{'log':'00-lake-environment.log','argv':[lake,'--no-cache','env','/usr/bin/python3','-c',env_code],
+           'kind':'environment'},
+          {'log':'01-existing-cache-freshness.log','argv':[lake,'--no-cache','--no-build','-v','build',
+             *['+'+n for n in roots]],'kind':'cache_freshness','roots':roots}]
+    built=set(cached|core)
+    external=[v[3][1:] for v in coverage['missing_external_six_sequential']]
+    first=coverage['project_order_4'];remaining=coverage['project_order_22']
+    demand(len(external)==6 and set(external)==missing and len(first)==4 and len(remaining)==22
+           and len(set(first+remaining))==26 and set(first+remaining)==project,'Target partition differs.')
+    def add_module(n):
+        demand(n in nodes and set(nodes[n]['imports'])<=built,'Unpaid predecessor before singleton: '+n)
+        pkg=nodes[n]['package'];index=len(plan)
+        plan.append({'log':f'{index:02d}-{n}-lake.log',
+          'argv':[lake,'--no-cache','build','+'+n,'--fail-fast'],'kind':'dependency',
+          'module':n,'package':pkg,'module_mode':pkg=='mathlib'})
+        built.add(n)
+    strict=[lake,'--no-cache','env','lean','-j1','-DwarningAsError=true']
+    def add_pulse(case,stem,names):
+        demand(set(graph['cases'][case]['roots'])<=built,'Unpaid pulse prerequisites.')
+        module='CriticalEmbedding.ThirdBatch07.'+stem;path='CriticalEmbedding/ThirdBatch07/'+stem
+        start=len(plan)
+        plan.extend([
+          {'log':f'{start:02d}-{stem}-lake.log','argv':[lake,'--no-cache','build','+'+module,'--fail-fast'],
+           'kind':'producer_build','module':module,'package':'project','module_mode':False},
+          {'log':f'{start+1:02d}-{stem}-strict.log','argv':strict+[path+'.lean'],'kind':'producer_strict'},
+          {'log':f'{start+2:02d}-{stem}-independent.log','argv':strict+[path+'IndependentChecks.lean'],
+           'kind':'independent','names':names},
+          {'log':f'{start+3:02d}-{stem}-full-query.log',
+           'argv':strict+[str(h['BASE']/'inputs/queries'/(stem+'PublicTypesAndAxioms.lean'))],
+           'kind':'public_query','names':names}])
+    for n in external+first:add_module(n)
+    add_pulse('R13','PulseReceiverValue',VALUE)
+    for n in remaining:add_module(n)
+    add_pulse('R14','PulseReceiverLength',LENGTH)
+    demand(len(plan)==42,'Wrong explicit continuation gate count.')
+    return plan
+def strip_known_lake_prefix(raw,pkgroot):
+    lines=raw.splitlines();seen=set();removed=[]
+    packages={'mathlib','globalEmbedding','plausible','LeanSearchClient','importGraph',
+              'proofwidgets','aesop','Qq','batteries','Cli'}
+    while lines and lines[0].startswith('warning: '):
+        m=re.fullmatch(r'warning: ([A-Za-z0-9]+): repository has local changes:',lines[0])
+        demand(m is not None and m.group(1) in packages and m.group(1) not in seen,
+               'Unknown or repeated Lake status warning.')
+        name=m.group(1)
+        demand(len(lines)>1 and lines[1]=='  '+str(pkgroot/name),'Unexpected Lake warning path.')
+        removed.append(lines[:2]);seen.add(name);lines=lines[2:]
+    return '\n'.join(lines).strip(),removed
+def parse_full_types_and_axioms(raw,names,pkgroot):
+    text,removed=strip_known_lake_prefix(raw,pkgroot)
+    demand(not any(marker in text for marker in ['⋯','…','...','error:','warning:']),
+           'Omission or unrecognized diagnostic in public output.')
+    pattern=re.compile(r"(?m)^'([^'\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)[ \t]*(?:\n|$)")
+    matches=list(pattern.finditer(text))
+    demand([m.group(1) for m in matches]==names,'Wrong actual axiom record count, name, or order.')
+    result=[];offset=0
+    for name,m in zip(names,matches):
+        type_text=text[offset:m.start()].strip()
+        prefix=re.match(r'^@?'+re.escape(name)+r'(?:\.\{[^{}]*\})?\s*:',type_text)
+        demand(prefix is not None and bool(type_text[prefix.end():].strip()),'Missing separate complete public type.')
+        ax=[] if m.group(2) is None or not m.group(2).strip() else [a.strip() for a in m.group(2).split(',')]
+        demand(len(ax)==len(set(ax)) and set(ax)<=STANDARD,'Nonstandard or duplicate kernel axioms.')
+        result.append({'name':name,'type':type_text,'type_digest':digest(type_text.encode()),'axioms':ax})
+        offset=m.end()
+    demand(not text[offset:].strip(),'Unexpected text after the final axiom record.')
+    return {'records':result,'recognized_lake_status_prefixes':removed}
+def output_inventory(h):
+    rows=[]
+    roots={'mathlib_upper':h['W']/'mathlib-upper','global_private':h['W']/'global-build',
+           'project_build':h['P']/'.lake/build','project_config':h['P']/'.lake/config'}
+    for kind,base in roots.items():
+        for path in [base,*sorted(base.rglob('*'))]:
+            s=path.lstat()
+            row={'kind':kind,'path':str(path),'relative':str(path.relative_to(base)),
+                 'mode':s.st_mode,'dev':s.st_dev,'inode':s.st_ino,'nlink':s.st_nlink}
+            try:
+                attrs=os.listxattr(path,follow_symlinks=False)
+                row['overlay_xattrs']={key:base64.b64encode(os.getxattr(path,key,follow_symlinks=False)).decode()
+                    for key in attrs if key.startswith(('trusted.overlay.','user.overlay.'))}
+            except OSError as error:
+                row['overlay_xattr_read_error']={'errno':error.errno,'message':str(error)}
+            if stat.S_ISDIR(s.st_mode):row['directory']=True
+            elif stat.S_ISREG(s.st_mode):row.update(h['file_digest'](path))
+            elif stat.S_ISLNK(s.st_mode):row['link']=os.readlink(path)
+            else:
+                row['special_file']=True
+                row['device_number']=s.st_rdev
+                row['character_whiteout']=stat.S_ISCHR(s.st_mode) and os.major(s.st_rdev)==0 and os.minor(s.st_rdev)==0
+            rows.append(row)
+    return rows
+def private_output_bytes(h):
+    total=0
+    for base in [h['W']/'mathlib-upper',h['W']/'global-build',h['P']/'.lake/build',h['P']/'.lake/config']:
+        for path in base.rglob('*'):
+            try:s=path.lstat()
+            except FileNotFoundError:continue
+            if stat.S_ISREG(s.st_mode):total+=s.st_size
+    return total
+def stop_owned_process_group(process,step,reason):
+    step.setdefault('owned_group_cleanup',[]).append(reason)
+    try:os.killpg(process.pid,signal.SIGTERM)
+    except ProcessLookupError:pass
+    try:process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:os.killpg(process.pid,signal.SIGKILL)
+        except ProcessLookupError:pass
+        process.wait()
+    # The single newly created group belongs to this command in the private PID namespace.
+    try:os.killpg(process.pid,signal.SIGKILL)
+    except ProcessLookupError:pass
+    process.wait()
+def verify_module_output(h,spec,helpers,planned,roots):
+    name=planned['module'];pkg=planned['package'];mode=planned['module_mode']
+    build=h['P']/'.lake/build' if pkg=='project' else h['PK']/pkg/'.lake/build'
+    physical_build=(h['P']/'.lake/build' if pkg=='project' else
+                    h['W']/'mathlib-upper' if pkg=='mathlib' else h['W']/'global-build')
+    rel=h['module_rel'](name);extensions=['.olean','.ilean','.c']
+    if mode:extensions+=['.olean.private','.olean.server','.ir','.ir.sig']
+    files=['lib/lean/'+str(rel)+'.trace']
+    for ext in extensions:
+        target=str(Path('ir' if ext=='.c' else 'lib/lean')/Path(str(rel)+ext))
+        files.extend([target,target+'.hash'])
+    trace_info=helpers['verify_trace_group'](build,name,files,mode)
+    observed=[]
+    for relative in files:
+        path=build/relative;physical=physical_build/relative
+        a=path.lstat();b=physical.lstat()
+        demand(stat.S_ISREG(a.st_mode) and stat.S_ISREG(b.st_mode) and b.st_nlink==1,
+               'New module product is not a private regular file: '+str(path))
+        identity=h['file_digest'](path)
+        demand(identity==h['file_digest'](physical),'New module product differs from private backing.')
+        observed.append({'relative':relative,'view':str(path),'private':str(physical),**identity})
+    search=[Path(r).resolve(strict=False) for r in roots];tool=Path(spec['toolchain'])/'lib/lean'
+    if tool not in search:search.append(tool)
+    olean=build/'lib/lean'/Path(str(rel)+'.olean')
+    hits=[r/Path(str(rel)+'.olean') for r in search if os.path.lexists(r/Path(str(rel)+'.olean'))]
+    demand(hits and hits[0].resolve(strict=True)==olean.resolve(strict=True),'New module first hit differs.')
+    return {'module':name,'package':pkg,'mode':mode,'trace_group':trace_info,'files':observed,
+            'first_hit':str(hits[0]),'all_hits':[str(r) for r in hits]}
+def sampled_resources(group_id):
+    rows=[]
+    for p in Path('/proc').iterdir():
+        if not p.name.isdigit():continue
+        pid=int(p.name)
+        try:
+            if os.getpgid(pid)!=group_id:continue
+            raw=(p/'cmdline').read_bytes()
+            argv=[x.decode(errors='replace') for x in raw.split(b'\0') if x]
+            status={}
+            for line in (p/'status').read_text().splitlines():
+                if line.startswith(('Name:','State:','VmRSS:','VmHWM:','VmPeak:','Threads:')):
+                    key,value=line.split(':',1);status[key]=value.strip()
+            exe=os.readlink(p/'exe')
+            rows.append({'pid':pid,'argv':argv,'exe':exe,'status':status,
+                         'is_lean':Path(exe).name=='lean'})
+        except (FileNotFoundError,ProcessLookupError):continue
+        except OSError as error:rows.append({'pid':pid,'sampling_error':str(error),'errno':error.errno})
+    memory={}
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        key,value=line.split(':',1)
+        if key in ['MemAvailable','Shmem','SwapTotal','SwapFree']:memory[key]=value.strip()
+    oom=None
+    for line in Path('/proc/vmstat').read_text().splitlines():
+        if line.startswith('oom_kill '):oom=int(line.split()[1])
+    return {'at':now(),'process_group':group_id,'processes':rows,'memory':memory,
+            'global_oom_kill_observation':oom,'observed_live_lean':sum(bool(r.get('is_lean')) for r in rows)}
+def effective_cache_changes(h,preflight,logdir):
+    counts={};changed=0
+    out=logdir/'effective-cache-changes.jsonl'
+    with (preflight/'cache-view.jsonl').open() as source,out.open('x') as dest:
+        for line in source:
+            old=json.loads(line);path=Path(old['view'])
+            if not os.path.lexists(path):
+                new={'missing':True}
+            else:
+                s=path.lstat()
+                new={'mode':s.st_mode,'resolved':str(path.resolve(strict=True))}
+                if path.is_file():new.update(h['file_digest'](path))
+            equal=new.get('bytes')==old['bytes'] and new.get('sha256')==old['sha256']
+            counts[old['kind']]=counts.get(old['kind'],0)+1
+            if old['kind']=='aux':demand(equal,'Borrowed auxiliary binary view changed during native commands.')
+            if not equal:
+                changed+=1;dest.write(json.dumps({'kind':old['kind'],'relative':old['relative'],'view':old['view'],
+                    'initial':{'bytes':old['bytes'],'sha256':old['sha256']},'actual_terminal':new},sort_keys=True)+'\n')
+    return {'observed_files':counts,'changed_or_hidden':changed,'journal':h['file_digest'](out),
+            'interpretation':'The original lower is separately verified unchanged. Any copy-up, rewrite or hiding in the effective private view is explicitly recorded.'}
+def source_gate(h,spec,mat,helpers,graph,table,baseline):
+    with baseline.open() as f:
+        count=h['readonly_sources'](spec,mat,helpers,graph,table,(json.loads(line) for line in f))
+    demand(count==3988,'Wrong actual source count.')
+    h['old_requests'](spec)
+    for name,row in mat['packages'].items():
+        observed=helpers['git'](Path(row['root']),'rev-parse','HEAD').decode().strip()
+        demand(observed==row['pin'],'Package HEAD changed: '+name)
+    return {'at':now(),'actual_source_files':count,'source_bytes_and_bindings_unchanged':True,
+            'old_requests_unchanged':True,'all_ten_package_heads_match':True}
+def load_decision(sha,h):
+    d=json.loads(fixed(DECISION,sha))
+    demand(d['controller']==digest(Path(__file__).read_bytes()),'Controller differs from explicit decision.')
+    demand(d['freeze_helper_sha256']==HELPER_SHA,'Decision selects another freeze helper.')
+    demand(d['phase1_commit']=='027b19be8b36afdcbde5a73579d4473a52e154d5','Phase one identity differs.')
+    demand(d['plan']==plan_for(h) and len(d['plan'])==42,'Exact sequential plan differs.')
+    for row in d['evidence']:
+        demand(h['file_digest'](Path(row['path']))==row['identity'],'Recorded prerequisite evidence changed.')
+    demand(d['lock']=={'path':str(LOCK),'dev':LOCK_ID[0],'inode':LOCK_ID[1]},'Original lock identity differs.')
+    demand(d['private_output_limit_bytes']==536870912 and d['max_observed_live_lean']==1
+           and d['retry_policy']=='one_nonblocking_attempt_no_retry',
+           'Execution bounds changed.')
+    return d
+def run_child(label,decision_sha):
+    h=helper();d=load_decision(decision_sha,h)
+    demand(d['label']==label,'Child label differs from explicit decision.')
+    outer=json.loads((OUTER_BASE/label/'receipt.json').read_bytes())
+    demand(outer['state']=='RUNNING_SANDBOX' and outer['decision']==digest(DECISION.read_bytes())
+           and outer['controller']==digest(Path(__file__).read_bytes()) and bool(outer.get('lock_acquired'))
+           and outer['same_open_description_held_by_parent_through_sandbox'] is True,
+           'Child has no matching actual locked-parent start record.')
+    logdir=h['W']/'logs'/label
+    record={'kind':'Actual pulse continuation with one missing module per build','state':'PREFLIGHT','started':now(),
+            'decision':digest(DECISION.read_bytes()),'controller':digest(Path(__file__).read_bytes()),
+            'commands':[],'source_checks':[],'axiom_outputs':{},'acceptance':'PENDING_INDEPENDENT_REVIEW',
+            'prior_attempt_preserved':'pulse-native-attempt01'}
+    h['write_json'](logdir/'receipt.json',record)
+    spec=mat=helpers=graph=inv=None
+    preflight=logdir/'preflight';preflight.mkdir()
+    def save():h['write_json'](logdir/'receipt.json',record)
+    try:
+        view=h['verify_view'](preflight)
+        demand(view['state']=='VERIFIED_VIEW_NO_NATIVE' and view['source_files']==3988 and
+               view['total_cache_files']==55541 and view['total_cache_bytes']==3333467156,'Native input view failed.')
+        spec,mat,helpers,graph,inv,aux,widget=h['load_inputs']()
+        record['actual_preflight_receipt']=h['file_digest'](preflight/'receipt.json')
+        record['prior_terminal_baseline']=view['previous_terminal_before']
+        demand(view['previous_terminal_before']==view['previous_terminal_after'],'Continuation baseline changed.')
+        _,table=h['read_mount_table']()
+        baseline=preflight/'sources.jsonl'
+        record['source_checks'].append(source_gate(h,spec,mat,helpers,graph,table,baseline))
+        record['state']='RUNNING_NATIVE';save()
+        for planned in d['plan']:
+            record['source_checks'].append({'stage':'before '+planned['log'],
+                **source_gate(h,spec,mat,helpers,graph,table,baseline)})
+            step={**planned,'started':now(),'ended':None,'exit_code':None}
+            record['commands'].append(step);save()
+            raw=logdir/planned['log']
+            resources=logdir/(planned['log']+'.resources.jsonl')
+            process=None
+            command_finished=False
+            try:
+                with raw.open('xb') as output,resources.open('x') as samplelog:
+                    process=subprocess.Popen(planned['argv'],cwd=h['P'],stdout=output,stderr=subprocess.STDOUT,
+                        stdin=subprocess.DEVNULL,start_new_session=True)
+                    step['pid']=process.pid;save()
+                    while process.poll() is None:
+                        sample=sampled_resources(process.pid)
+                        samplelog.write(json.dumps(sample,sort_keys=True)+'\n');samplelog.flush()
+                        step['peak_sampled_live_lean']=max(step.get('peak_sampled_live_lean',0),sample['observed_live_lean'])
+                        if sample['observed_live_lean']>d['max_observed_live_lean']:
+                            step['own_process_group_terminated_for_unexpected_concurrency']=True
+                            stop_owned_process_group(process,step,'more than one sampled external Lean compiler')
+                            break
+                        if private_output_bytes(h)>d['private_output_limit_bytes']:
+                            step['own_process_group_terminated_for_output_limit']=True
+                            stop_owned_process_group(process,step,'private output limit')
+                            break
+                        time.sleep(0.5)
+                    step['exit_code']=process.wait()
+                    command_finished=True
+            finally:
+                if process is not None and not command_finished:
+                    stop_owned_process_group(process,step,'monitor or output exception before terminal verification')
+                    step['exit_code']=process.returncode
+                step['ended']=now()
+                if raw.exists():step['log_digest']=h['file_digest'](raw)
+                if resources.exists():step['resource_journal']=h['file_digest'](resources)
+                step['terminal_private_output_bytes']=private_output_bytes(h)
+                save()
+            record['source_checks'].append({'stage':'after '+planned['log'],
+                **source_gate(h,spec,mat,helpers,graph,table,baseline)})
+            demand(step['exit_code']==0 and not step.get('own_process_group_terminated_for_output_limit')
+                   and not step.get('own_process_group_terminated_for_unexpected_concurrency')
+                   and step['terminal_private_output_bytes']<=d['private_output_limit_bytes'],
+                   planned['log']+' did not complete successfully.')
+            if planned['kind']=='environment':
+                raw_text=raw.read_text()
+                cleaned,prefix=strip_known_lake_prefix(raw_text,h['PK'])
+                marker='C07_ACTUAL_LAKE_ENV='
+                demand(cleaned.startswith(marker) and '\n' not in cleaned,'Unexpected actual Lake env output.')
+                env=json.loads(cleaned[len(marker):])
+                demand(isinstance(env['LEAN_PATH'],str) and env['LEAN_PATH'],'Lake supplied no import search path.')
+                roots=[Path(x) if Path(x).is_absolute() else h['P']/x for x in env['LEAN_PATH'].split(os.pathsep)]
+                hits=h['first_hits'](spec,graph,inv,roots,True)
+                with (logdir/'actual-lake-first-hits.jsonl').open('x') as f:
+                    for row in hits:f.write(json.dumps(row,sort_keys=True)+'\n')
+                record['actual_lake_environment']=env
+                record['actual_lake_first_hits']=h['file_digest'](logdir/'actual-lake-first-hits.jsonl')
+                record['actual_lake_prefixes']=prefix
+                record['actual_lake_search_roots']=[str(x) for x in roots]
+            elif planned['kind']=='cache_freshness':
+                step['interpretation']='Actual --no-build exit0; existing target closure required no rebuild.'
+            elif planned['kind'] in ['dependency','producer_build']:
+                step['actual_module_outputs']=verify_module_output(h,spec,helpers,planned,
+                    record['actual_lake_search_roots'])
+            elif planned['kind'] in ['independent','public_query']:
+                parsed=parse_full_types_and_axioms(raw.read_text(),planned['names'],h['PK'])
+                record['axiom_outputs'][planned['log']]=parsed
+            save()
+        for names in [VALUE,LENGTH]:
+            consumer=next(s['log'] for s in d['plan'] if s['kind']=='independent' and s['names']==names)
+            query=next(s['log'] for s in d['plan'] if s['kind']=='public_query' and s['names']==names)
+            a=record['axiom_outputs'][consumer]['records'];b=record['axiom_outputs'][query]['records']
+            demand([x['name'] for x in a]==[x['name'] for x in b]==names,'Independent public name mismatch.')
+            demand(all(set(x['axioms'])==set(y['axioms']) for x,y in zip(a,b)),'Independent/public axiom mismatch.')
+            record.setdefault('full_type_pair_comparison',[]).extend(
+                {'name':x['name'],'printed_type_literal_equal':x['type']==y['type'],
+                 'reader_type':x['type_digest'],'query_type':y['type_digest'],
+                 'semantic_type_review':'PENDING_INDEPENDENT_REVIEW'} for x,y in zip(a,b))
+        record['state']='COMPLETED_NATIVE_GATES_PENDING_INDEPENDENT_REVIEW'
+    except Exception as error:
+        record.update(state='FAILED_NATIVE_VALIDATION',diagnostic=str(error))
+    finally:
+        try:
+            if spec is None:spec,mat,helpers,graph,inv,aux,widget=h['load_inputs']()
+            record['original_mathlib_lower_after']=runpy.run_path(str(ROOT/spec['runtime_verifier']['relative']))['verify']()
+            record['original_requests_after']=h['old_requests'](spec)
+            if (preflight/'sources.jsonl').exists():
+                _,table=h['read_mount_table']()
+                record['source_checks'].append({'stage':'terminal',
+                    **source_gate(h,spec,mat,helpers,graph,table,preflight/'sources.jsonl')})
+            if (preflight/'cache-view.jsonl').exists():
+                record['effective_cache_view_after']=effective_cache_changes(h,preflight,logdir)
+            inventory=output_inventory(h)
+            with (logdir/'actual-owned-output-inventory.jsonl').open('x') as f:
+                for row in inventory:f.write(json.dumps(row,sort_keys=True)+'\n')
+            record['actual_owned_outputs']=h['file_digest'](logdir/'actual-owned-output-inventory.jsonl')
+            record['actual_owned_output_bytes']=sum(x.get('bytes',0) for x in inventory)
+        except Exception as error:
+            record['terminal_validation_error']=str(error);record['state']='FAILED_NATIVE_VALIDATION'
+        record['ended']=now();save()
+    print(json.dumps({'state':record['state'],'commands':len(record['commands']),
+                      'diagnostic':record.get('diagnostic'),'acceptance':record['acceptance']}))
+    return 0 if record['state']=='COMPLETED_NATIVE_GATES_PENDING_INDEPENDENT_REVIEW' else 1
+def run_parent(label,decision_sha):
+    h=helper();d=load_decision(decision_sha,h);demand(d['label']==label,'Decision label differs.')
+    outer=OUTER_BASE/label;outer.mkdir(exist_ok=False)
+    record={'kind':'One explicit pulse native attempt','state':'PREPARING','started':now(),
+            'decision':digest(DECISION.read_bytes()),'controller':digest(Path(__file__).read_bytes()),
+            'plan':d['plan'],'commands':[],'bwrap_started':False,'original_four_final_states':'UNKNOWN',
+            'old_waiter_execution_excluded':False,'lock':d['lock']}
+    def save():h['write_json'](outer/'receipt.json',record)
+    save();fd=None
+    try:
+        fd=os.open(LOCK,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW);verify_lock(fd)
+        try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            record.update(state='LOCK_UNAVAILABLE_NO_NATIVE',ended=now());save()
+            print(json.dumps({'state':record['state'],'commands':[],'bwrap_started':False}))
+            return 75
+        record['lock_acquired']=now()
+        record['same_open_description_held_by_parent_through_sandbox']=True
+        spec=json.loads(h['frozen'](h['SPEC'],h['SPEC_SHA']))
+        mat=json.loads(h['frozen'](h['MATERIAL'],h['MATERIAL_SHA']))
+        h['old_requests'](spec)
+        logdir=h['W']/'logs'/label;logdir.mkdir(exist_ok=False)
+        args=h['sandbox_argv'](spec,mat,['/usr/bin/python3',str(Path(__file__).resolve()),'child',label,decision_sha],fd)
+        record.update(state='RUNNING_SANDBOX',argv=args,logdir=str(logdir));save()
+        with (outer/'sandbox.log').open('xb') as output:
+            process=subprocess.Popen(args,stdout=output,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,
+                                     pass_fds=(fd,),start_new_session=True)
+            record.update(bwrap_started=True,pid=process.pid);save()
+            code=process.wait()
+        verify_lock(fd)
+        record.update(child_exit_code=code,sandbox_log=h['file_digest'](outer/'sandbox.log'))
+        child=json.loads((logdir/'receipt.json').read_bytes())
+        record['child_receipt']=h['file_digest'](logdir/'receipt.json')
+        record['commands']=child['commands']
+        for step in child['commands']:
+            if 'log_digest' in step:
+                demand(h['file_digest'](logdir/step['log'])==step['log_digest'],'Actual command log changed.')
+                demand(h['file_digest'](logdir/(step['log']+'.resources.jsonl'))==step['resource_journal'],
+                       'Actual process sampling journal changed.')
+        if code==0:
+            demand(child['state']=='COMPLETED_NATIVE_GATES_PENDING_INDEPENDENT_REVIEW' and len(child['commands'])==42
+                   and all(s['exit_code']==0 for s in child['commands']),'Child exit alone did not establish all native gates.')
+            for name in ['actual_owned_outputs','actual_lake_first_hits']:
+                path=logdir/('actual-owned-output-inventory.jsonl' if name=='actual_owned_outputs'
+                            else 'actual-lake-first-hits.jsonl')
+                demand(h['file_digest'](path)==child[name],'Child actual output journal changed.')
+            record['state']='COMPLETED_NATIVE_GATES_PENDING_INDEPENDENT_REVIEW'
+        else:record['state']='FAILED_NATIVE_VALIDATION'
+        record['ended']=now();save()
+        print(json.dumps({'state':record['state'],'child_exit_code':code,'commands':len(child['commands'])}))
+        return 0 if record['state']=='COMPLETED_NATIVE_GATES_PENDING_INDEPENDENT_REVIEW' else 1
+    except Exception as error:
+        record.update(state='FAILED_NATIVE_ATTEMPT',diagnostic=str(error),ended=now());save()
+        print(json.dumps({'state':record['state'],'diagnostic':str(error)}));return 1
+    finally:
+        if fd is not None:os.close(fd)
+def main():
+    demand(len(sys.argv)==4 and sys.argv[1] in ['parent','child'],'Use parent|child, fresh label and fixed decision SHA256.')
+    role,label,sha=sys.argv[1:]
+    demand(re.fullmatch(r'[a-z0-9][a-z0-9-]*',label) and re.fullmatch(r'[0-9a-f]{64}',sha),'Invalid attempt identity.')
+    return run_parent(label,sha) if role=='parent' else run_child(label,sha)
+if __name__=='__main__':sys.exit(main())
+

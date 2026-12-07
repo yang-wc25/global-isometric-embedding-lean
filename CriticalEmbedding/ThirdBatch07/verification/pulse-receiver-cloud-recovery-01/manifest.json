@@ -1,0 +1,477 @@
+{
+  "kind": "ACTUAL_CLOUD_RECOVERY_PUBLICATION_MANIFEST",
+  "scope": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01",
+  "prepared_against_main": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "prepared_against_own_tree": "8f8671c7655ef4398ff7138bf7b95ba23c5b1687",
+  "self": {
+    "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/manifest.json",
+    "excluded_from_listed_hashes": true,
+    "reason": "No circular self-content hash."
+  },
+  "actual_changed_file_count_including_self": 42,
+  "actual_added_file_count_including_self": 41,
+  "actual_modified_files": [
+    "CriticalEmbedding/ThirdBatch07/README.md"
+  ],
+  "deletions": 0,
+  "canonical_lean_changes": 0,
+  "new_native_acceptances": 0,
+  "listed_file_count": 41,
+  "listed_file_bytes": 1895140,
+  "original_plan_recovery": {
+    "held_text_count": 119,
+    "held_text_bytes": 1264650,
+    "missing_gzip_count": 17,
+    "missing_gzip_bytes": 11278595,
+    "total_planned_count": 136,
+    "total_planned_bytes": 12543245,
+    "never_published_as_complete_plan": true
+  },
+  "separate_recovered_originals": {
+    "count": 4,
+    "bytes": 45303
+  },
+  "q2_fixed_source_read": {
+    "count": 23,
+    "bytes": 231353,
+    "source_only": true
+  },
+  "accepted_public_theorems": 10,
+  "accepted_definitions": 5,
+  "r13_r14": "UNCOMPILED_UNACCEPTED",
+  "q2_independent_acceptance": "PENDING",
+  "original_four_request_outcomes": "UNKNOWN",
+  "h7": "OPEN",
+  "exact_theorem1": "OPEN",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-01.json",
+      "bytes": 223382,
+      "git": "ec69c44fe7dcd578a658cdcb45ee77381ac77ae8",
+      "sha256": "a556ec308a5e900c660acf8d5d05271c35fe3aceed9db17961d28c903f924101",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-02.json",
+      "bytes": 180670,
+      "git": "492f295aa481af4df79c0224190f47699efdae60",
+      "sha256": "49f6e9526ccc0beb3e1f67bfdfc67e5e67a2e02187d423ca41dbd470c6b9c87a",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-03.json",
+      "bytes": 227349,
+      "git": "75ef95be1483a31aca593b40fa541418a386d0e8",
+      "sha256": "4db4bc88ea24a3003159356c31c1eff4b9d6e6c0cf89529304eeccc45ca53043",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-04.json",
+      "bytes": 227899,
+      "git": "96a6518ceffe289f864a0f06cbc545cf52d4a65e",
+      "sha256": "16fa90873d9ac784ee163215f4b70bad2da6d203ec460f9420ca812489f9ffae",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-05.json",
+      "bytes": 229869,
+      "git": "28916f892270866ec6e494c1814da107e62fd2dc",
+      "sha256": "875b1b7249bf8a32ab4954a8f380781d9909533861b9a8045664da1854a787e5",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-06.json",
+      "bytes": 223891,
+      "git": "ba089e67f45f896f07173f895d322aeb82ea4b92",
+      "sha256": "44fe5fefd2c69aa552c6510505db69d87f0176b5402f4d748eff6e1214796ab1",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/part-07.json",
+      "bytes": 53082,
+      "git": "cbad26dd36b5807a040c1dcb391a2f39fb109114",
+      "sha256": "576cf51432ce0b470775779cb73f24a04b102b149e224dd78e9c0edc52a093a9",
+      "kind": "EXACT_ORIGINAL_TEXT_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/original-text/index.json",
+      "bytes": 49471,
+      "git": "f9999251e0ee16ce91f8b233f2e54b42e28ffc00",
+      "sha256": "85dcf350204e2f569b53e2d3065788e630888ab9d7f2649fdf90297721cfae9c",
+      "kind": "ORIGINAL_TEXT_RECOVERY_INDEX",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/unavailable-original-gzip.json",
+      "bytes": 11924,
+      "git": "a95250b335000e85c4f1504afcd30dfacbd1aed6",
+      "sha256": "c2de019fb010a407a402c8f707433503336f2039f61a93a883c773130ca179fe",
+      "kind": "UNAVAILABLE_PAYLOAD_INDEX",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/recovered-originals/planned136-final-independent-pre.json",
+      "bytes": 3065,
+      "git": "8ae916cfc4fff0481fbd3bb72e319494e2c15d44",
+      "sha256": "6a21b0b0ed9608e2d427fdc3b8f8761df6d25ca4b65f6f8652b13d9d57bf23f6",
+      "kind": "EXACT_RECOVERED_ORIGINAL",
+      "provenance": {
+        "original_bytes": 3065,
+        "git": "8ae916cfc4fff0481fbd3bb72e319494e2c15d44",
+        "sha256": "6a21b0b0ed9608e2d427fdc3b8f8761df6d25ca4b65f6f8652b13d9d57bf23f6",
+        "source": "Complete actual host tool return; exactly one print-added LF removed; identity matched."
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/recovered-originals/native02-independent-terminal-review.json",
+      "bytes": 11087,
+      "git": "14d0f5c079ee9f65bc0547da1d39cf5c3110a151",
+      "sha256": "cf23cf9bdbeca9bedf93bbae6aa7a4696d33430de94b97b49e8f940ff21a803f",
+      "kind": "EXACT_RECOVERED_ORIGINAL",
+      "provenance": {
+        "original_bytes": 11087,
+        "git": "14d0f5c079ee9f65bc0547da1d39cf5c3110a151",
+        "sha256": "cf23cf9bdbeca9bedf93bbae6aa7a4696d33430de94b97b49e8f940ff21a803f",
+        "source": "Complete actual host tool return; exactly one print-added LF removed; identity matched."
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/recovered-originals/native02-controller.py.source.txt",
+      "bytes": 30145,
+      "git": "8b77dea2da29392e20e083ea35967271433b08ff",
+      "sha256": "0a843857ee7ede193093e2285944489f73fae8a248cdd6063497ba306b17db79",
+      "kind": "EXACT_RECOVERED_ORIGINAL",
+      "provenance": {
+        "original_host_path": "/home/agent/c07-pulse-control-02/c07-run-pulse-native-02.py",
+        "bytes": 30145,
+        "git": "8b77dea2da29392e20e083ea35967271433b08ff",
+        "sha256": "0a843857ee7ede193093e2285944489f73fae8a248cdd6063497ba306b17db79"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/recovered-originals/native02-final-command.log",
+      "bytes": 1006,
+      "git": "f3fe0a6baef385ccccf2fb247e4ef0fdfd6cb067",
+      "sha256": "7da7aa1ee0a3dd9a689e75e7252f99b2b0411681589b96b64e161fd8a2d5e9b0",
+      "kind": "EXACT_RECOVERED_ORIGINAL",
+      "provenance": {
+        "original_host_path": "/home/agent/c07-pulse-context-01/writable/logs/pulse-native-attempt02/02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log",
+        "bytes": 1006,
+        "git": "f3fe0a6baef385ccccf2fb247e4ef0fdfd6cb067",
+        "sha256": "7da7aa1ee0a3dd9a689e75e7252f99b2b0411681589b96b64e161fd8a2d5e9b0"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/observations/native02-filtered-receipts.json",
+      "bytes": 20540,
+      "git": "4df752ff6a0e69d8d9c49090b3f478f0b45fc2cb",
+      "sha256": "c298b10b5a792eb3b613418a4a670732a7bcbfc2934e544288a6541a71ce6c02",
+      "kind": "FILTERED_ACTUAL_OBSERVATION",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/observations/native02-collected-executor-return.json",
+      "bytes": 455,
+      "git": "21a8b19afbd334fead9eed62745bea409da8c7b2",
+      "sha256": "08fc8d85a4ff9a40a1a7e32a9b9a51a6c57fa71f79344a96bd605dd70d0ed96f",
+      "kind": "ACTUAL_TOOL_RETURN",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/reviews/offline-independent-statement.md",
+      "bytes": 3983,
+      "git": "d87c1a4c411ed091e42e24d96577801aa5dd0d36",
+      "sha256": "40c4d54d6468a85a9add5da13f1a157da3957c5ced71595ac6746363ef2e012a",
+      "kind": "NEW_POST_DISCONNECT_INDEPENDENT_STATEMENT",
+      "provenance": {
+        "bytes": 3983,
+        "git": "d87c1a4c411ed091e42e24d96577801aa5dd0d36",
+        "sha256": "40c4d54d6468a85a9add5da13f1a157da3957c5ced71595ac6746363ef2e012a"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/reviews/compiler-and-q2-independent-source-review.md",
+      "bytes": 2193,
+      "git": "2dcfd38d5c0aad7a166d2bb4b705ef588c3362ec",
+      "sha256": "3151e54f7798440e9287c2dc4fd2054e67944f30f993ad6a2533c7b9e6f016da",
+      "kind": "NEW_SOURCE_REVIEW_ONLY",
+      "provenance": {
+        "bytes": 2193,
+        "git": "2dcfd38d5c0aad7a166d2bb4b705ef588c3362ec",
+        "sha256": "3151e54f7798440e9287c2dc4fd2054e67944f30f993ad6a2533c7b9e6f016da"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/proposals/compiler-wrapper-v3.py.source.txt",
+      "bytes": 4497,
+      "git": "521ba7bb23abbb11bd4ca55299829524c662335b",
+      "sha256": "a1938709af8d55855b30fb1a1522593d401384f5da954eb64d1cf5b0ef26e44a",
+      "kind": "UNEXECUTED_SOURCE_DESIGN",
+      "provenance": {
+        "bytes": 4497,
+        "git": "521ba7bb23abbb11bd4ca55299829524c662335b",
+        "sha256": "a1938709af8d55855b30fb1a1522593d401384f5da954eb64d1cf5b0ef26e44a"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/proposals/private-sysroot-spec.md",
+      "bytes": 3897,
+      "git": "126594ad5dd211b5542b86ad8fc6470b86f34030",
+      "sha256": "8735199cc3088f7eb8f4d27deb3de48fe3ba33b857ecdc48baabeab85b5714f0",
+      "kind": "UNEXECUTED_SOURCE_DESIGN",
+      "provenance": {
+        "bytes": 3897,
+        "git": "126594ad5dd211b5542b86ad8fc6470b86f34030",
+        "sha256": "8735199cc3088f7eb8f4d27deb3de48fe3ba33b857ecdc48baabeab85b5714f0"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/proposals/gate-constraints-v1.md",
+      "bytes": 3191,
+      "git": "4247720d67d95bc6efdc615d74b73a2a154c6072",
+      "sha256": "a6352a6106a5b081ba630327893276edf268fd4fb6eb48c05bf945c11a93e0fa",
+      "kind": "HISTORICAL_UNEXECUTED_DESIGN_SUPERSEDED_BY_V2",
+      "provenance": {
+        "bytes": 3191,
+        "git": "4247720d67d95bc6efdc615d74b73a2a154c6072",
+        "sha256": "a6352a6106a5b081ba630327893276edf268fd4fb6eb48c05bf945c11a93e0fa"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/proposals/gate-constraints-v2.md",
+      "bytes": 3645,
+      "git": "3314d1c0dfd578956fee8da0bcb0d07a3cd6ca3d",
+      "sha256": "72df901122c76ebd590df393445c8f1887d96231fe8355c841e027f801bd91af",
+      "kind": "UNEXECUTED_SOURCE_DESIGN",
+      "provenance": {
+        "bytes": 3645,
+        "git": "3314d1c0dfd578956fee8da0bcb0d07a3cd6ca3d",
+        "sha256": "72df901122c76ebd590df393445c8f1887d96231fe8355c841e027f801bd91af"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/observations/native02-resources-and-cache-donors.md",
+      "bytes": 5286,
+      "git": "124c68353cb6fa82f89f287c4926dc81e1a4ceb5",
+      "sha256": "6d8e10a370e1f0f57af51cb85dd474a2797b60d8d2a551922ddf2f86ac0d5bf0",
+      "kind": "POST_DISCONNECT_STATEMENT_OF_PRIOR_OBSERVATIONS",
+      "provenance": {
+        "bytes": 5286,
+        "git": "124c68353cb6fa82f89f287c4926dc81e1a4ceb5",
+        "sha256": "6d8e10a370e1f0f57af51cb85dd474a2797b60d8d2a551922ddf2f86ac0d5bf0"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/fixed-source-handoff.md",
+      "bytes": 8130,
+      "git": "cdd263b55ef2a0e07e54afc0e4ed299760ecc6b9",
+      "sha256": "f4ddaf8aae4b608c2428ddcd99338ad7445285f301f3a187c7d4c55925f87d51",
+      "kind": "NEW_SOURCE_REVIEW_ONLY",
+      "provenance": {
+        "bytes": 8130,
+        "git": "cdd263b55ef2a0e07e54afc0e4ed299760ecc6b9",
+        "sha256": "f4ddaf8aae4b608c2428ddcd99338ad7445285f301f3a187c7d4c55925f87d51"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/exact-square-price-source-review.md",
+      "bytes": 4087,
+      "git": "09c8b5b743cb6d54877d42d4eb06bdf48968e014",
+      "sha256": "9ce4da1a1652e9efe00d664bf7e07953ee6d8752fb3827d5e9e5e08860beabff",
+      "kind": "NEW_SOURCE_REVIEW_ONLY",
+      "provenance": {
+        "bytes": 4087,
+        "git": "09c8b5b743cb6d54877d42d4eb06bdf48968e014",
+        "sha256": "9ce4da1a1652e9efe00d664bf7e07953ee6d8752fb3827d5e9e5e08860beabff"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/PublicTypeAndAxioms.lean.source.txt",
+      "bytes": 381,
+      "git": "beae6628daa6ddb5a60c3a63f89d30ec5a0a5d44",
+      "sha256": "00853d105b2765d75bb8de0bfb7ddbba4b2222cba05f3a751769b480f14006c5",
+      "kind": "EXACT_QUERY_SOURCE_UNEXECUTED",
+      "provenance": {
+        "bytes": 381,
+        "git": "beae6628daa6ddb5a60c3a63f89d30ec5a0a5d44",
+        "sha256": "00853d105b2765d75bb8de0bfb7ddbba4b2222cba05f3a751769b480f14006c5"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/fixed-project-sources.json",
+      "bytes": 244961,
+      "git": "730abba09e3c2cfe9344af6408410c0ed3fb29a8",
+      "sha256": "55d9227f4199d0581b75b4d3f16382fdb86767aad2c54b440db6dc0bbc506926",
+      "kind": "FIXED_SOURCE_CONTAINER",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/root-source-check.json",
+      "bytes": 9271,
+      "git": "fd9cb8ab04dd8fd6de885e03f59ec77461e2c49a",
+      "sha256": "48bc06ae19cff82c1b4c272e570351b86b6db17b7222c76e4dac9904a124b11a",
+      "kind": "NEW_SOURCE_READBACK_RESULT",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/StrongDonorIndependentChecks.lean.source.txt",
+      "bytes": 1930,
+      "git": "30b88cc22f4cb2de9d9faeee099a78d55d2ce0b3",
+      "sha256": "dd86148dfc241f90f7bb22a5ca0daa888b0d1764baef1b0dbdcb2f5694135356",
+      "kind": "EXACT_FIXED_REMOTE_SOURCE",
+      "provenance": {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+        "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongDonorIndependentChecks.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/historical-producer-receipt.json",
+      "bytes": 7161,
+      "git": "b08d877385b48c379be0c7eacf5f255a092a6520",
+      "sha256": "fe8bf04e9c6729db8c0731468f343a6082271ea8c8d3eef87fcad9eb6b6b2648",
+      "kind": "EXACT_FIXED_REMOTE_SOURCE",
+      "provenance": {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "027b19be8b36afdcbde5a73579d4473a52e154d5",
+        "path": "CriticalEmbedding/ThirdBatch07/verification/q2-r6-producer-native-01/completion/q2-attempt02/receipt.json"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/q2/frozen-nine-query-source.lean.txt",
+      "bytes": 3676,
+      "git": "139dafb80733158b4533a19be7d5a451d26d208d",
+      "sha256": "84fe5a4b18e870a7f073c0d59bd0bd2e213fce79168ca9eafd119ab64f316413",
+      "kind": "EXACT_FIXED_REMOTE_SOURCE",
+      "provenance": {
+        "repository": "yang-wc25/global-isometric-embedding-lean",
+        "ref": "45dbfae573a194353791b0b3eb0d51562c5ab8de",
+        "path": "CriticalEmbedding/ThirdBatch07/verification/master-carrier-and-price-reuse-01/validation/PendingPublicQueries.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/mathematical-reuse/c07-pulse-common-width-api-reuse.md",
+      "bytes": 7672,
+      "git": "925a0a28af32de26891297f6aaa9bfaca3d840d9",
+      "sha256": "084187c43442d19ff5830556c55ea0fa83d9e6cffc6f861c115a9ec845d2f1a8",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/mathematical-reuse/c07-pulse-common-width-api-reuse.md"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/mathematical-reuse/c07-pulse-fixed-mask-and-local-column-reuse.md",
+      "bytes": 9708,
+      "git": "45df0492377e237cee3b874a7ae7f3fd60b332ae",
+      "sha256": "77ffdbd3d21527ab7746238e70ddcca83edb1b86abe7ffd16055d93119b62b50",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/mathematical-reuse/c07-pulse-fixed-mask-and-local-column-reuse.md"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/mathematical-reuse/c07-pulse-proof-source-audit-and-r11-r12-wiring.md",
+      "bytes": 8275,
+      "git": "ddc702daaaef0ce8033b81842e089560a887743f",
+      "sha256": "8bf0681713859d4c0a555449e4f572b18576f5322c4116333ecaa1c4a5e5b965",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/mathematical-reuse/c07-pulse-proof-source-audit-and-r11-r12-wiring.md"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/mathematical-reuse/c07-pulse-r11-direct-occurrences.md",
+      "bytes": 4235,
+      "git": "2b9c25dc669f41324cfd2e98c5f586f801b6a9b3",
+      "sha256": "d9f46f7d38e7bd826c6b2247d943baf442df2d09524c66980964e836ce5edb56",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/mathematical-reuse/c07-pulse-r11-direct-occurrences.md"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/candidates/PulseReceiverLength.lean.source.txt",
+      "bytes": 11366,
+      "git": "e1bb8ffe6781a4a9bbaf5b84e95f7dd720edfcbe",
+      "sha256": "abf3507b94bd8ab6b2158e1520aa2d60f9bf4737321a52a04a2dd3f0d8278054",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/sources/PulseReceiverLength.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/candidates/PulseReceiverLengthIndependentChecks.lean.source.txt",
+      "bytes": 3501,
+      "git": "67b5ae18e9e6e512a0db0873f583d966a70440f5",
+      "sha256": "bac6250eec8682fad00e19fbfad150dcdaaf532adb0cae809875f3eb9828af6f",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/sources/PulseReceiverLengthIndependentChecks.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/candidates/PulseReceiverValue.lean.source.txt",
+      "bytes": 2065,
+      "git": "bd5ef662bb7d1d1ac507cc502e4dcf82ed98e193",
+      "sha256": "eab4cddc96a3fa9b87cba6127ad2cd6639ab60e650cc84e5e180b0f91e61e153",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/sources/PulseReceiverValue.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/candidates/PulseReceiverValueIndependentChecks.lean.source.txt",
+      "bytes": 1162,
+      "git": "cab5cca8e50effe82cebef3e99c2763040a58443",
+      "sha256": "10256a22990ecd95605e2dcae70cbab665ae8c657e62dfa2d821fa1bdceaa066",
+      "kind": "EXACT_READABLE_COPY_OF_HELD_ORIGINAL",
+      "provenance": {
+        "original_intended_path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-proof-runtime-01/sources/PulseReceiverValueIndependentChecks.lean.source.txt"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/observations/publication-context.json",
+      "bytes": 26253,
+      "git": "17724e3f55cde330f2122a14d89880ced906ff79",
+      "sha256": "1fae32f28c07b09cc84080e2369e15057721a56387fd750c33c1d47b93b9cf66",
+      "kind": "ACTUAL_REMOTE_CONTEXT",
+      "provenance": {}
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/pulse-receiver-cloud-recovery-01/README.md",
+      "bytes": 10360,
+      "git": "dfb8a6721562f63745a5feec5b03f3f822b2f54b",
+      "sha256": "0ed73cf6c18f3eb2b0bbbe205e9a1a3f30e57803d5cfd2a814a06c3178dd2bb8",
+      "kind": "ACTUAL_CLOUD_RECOVERY_README",
+      "provenance": {
+        "new_document": true
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 10419,
+      "git": "c792780473dc58bcf661497946e2b8f81175a751",
+      "sha256": "4b506acbe07dd49bb43a4d1f76f98724bb77e06f5d285ccbceb4adef236b7c52",
+      "kind": "APPEND_ONLY_OWNER_README",
+      "provenance": {
+        "preserved_prefix": {
+          "bytes": 8834,
+          "git": "fd8e164d4255a4e7f34454f54ac9018c542eb585",
+          "sha256": "5edd968a094b20afbf68ef3768916448cd45c8f113881064d63d1989310275a6"
+        },
+        "append": {
+          "bytes": 1585,
+          "git": "c45787f54423db72a63398be94a29b950b07eaa8",
+          "sha256": "027fe5fa9f9c1da0ec29c07ca49c4bc62da8cedd935996451d239b99b99e051a"
+        }
+      }
+    }
+  ]
+}

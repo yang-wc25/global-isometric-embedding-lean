@@ -1,0 +1,458 @@
+{
+  "kind": "ACTUAL_FILTERED_RECEIPT_READS_NOT_FULL_ORIGINAL_FILES",
+  "notice": "The receipt objects below contain only fields captured by the actual host read. Their known original file identities identify the complete files; they do not hash these filtered objects. Uncaptured fields, original formatting and complete byte streams remain unavailable. No original parent/child receipt has been reconstructed.",
+  "records": [
+    {
+      "path": "/home/agent/c07-pulse-control-02/attempts/pulse-native-attempt02/receipt.json",
+      "identity": {
+        "bytes": 31525,
+        "git": "4222b7f00f17cdb698253720a860c9429c9d127c",
+        "sha256": "4af73cad0d7d872388bddf6d719850a77eb49fa1cd1d663b1f70e8f83ebcd890"
+      },
+      "receipt": {
+        "kind": "One explicit pulse native attempt",
+        "state": "FAILED_NATIVE_VALIDATION",
+        "started": "2026-12-07T01:34:17.676183+00:00",
+        "decision": {
+          "bytes": 31643,
+          "git": "a12ef7145ef3f17fdc8d03f32c63599aad377373",
+          "sha256": "0da478198734c15d84365fb9a4e6205fc8cdf918fdfba58bb1c321dd4f7379c6"
+        },
+        "controller": {
+          "bytes": 30145,
+          "git": "8b77dea2da29392e20e083ea35967271433b08ff",
+          "sha256": "0a843857ee7ede193093e2285944489f73fae8a248cdd6063497ba306b17db79"
+        },
+        "commands": [
+          {
+            "log": "00-lake-environment.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "env",
+              "/usr/bin/python3",
+              "-c",
+              "import os,json; print('C07_ACTUAL_LAKE_ENV='+json.dumps({k:os.environ.get(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT']},sort_keys=True))"
+            ],
+            "kind": "environment",
+            "started": "2026-12-07T01:34:49.309411+00:00",
+            "ended": "2026-12-07T01:36:33.679009+00:00",
+            "exit_code": 0,
+            "pid": 23,
+            "peak_sampled_live_lean": 0,
+            "log_digest": {
+              "bytes": 6668,
+              "git": "53658d2e259243442ecb4fd5c9f90dbfc7fc81f4",
+              "sha256": "7e1a495553e69bdf0e4b333b75a0a632ab9555ae279e3d137f35d72849967ac3"
+            },
+            "resource_journal": {
+              "bytes": 159339,
+              "git": "3d6a8d99fe4ab77ae7298688d042c9babe2d0904",
+              "sha256": "152b461ad7d2393e150504fcc50624c950120f30324b95002c8d28a538eba0f4"
+            },
+            "terminal_private_output_bytes": 36603386
+          },
+          {
+            "log": "01-existing-cache-freshness.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "--no-build",
+              "-v",
+              "build",
+              "+GlobalEmbedding.Offline.RepairMetricIdentity",
+              "+GlobalEmbedding.Paper.FixedChartNormalRange",
+              "+GlobalEmbedding.Paper.FrameProjectionGap",
+              "+GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+              "+GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+              "+Initialization.Geometry.CenteredRescaling",
+              "+Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+              "+Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+              "+Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+              "+Mathlib.MeasureTheory.Function.JacobianOneDim",
+              "+NormalPolar.ExplicitGapOperator"
+            ],
+            "kind": "cache_freshness",
+            "roots": [
+              "GlobalEmbedding.Offline.RepairMetricIdentity",
+              "GlobalEmbedding.Paper.FixedChartNormalRange",
+              "GlobalEmbedding.Paper.FrameProjectionGap",
+              "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+              "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+              "Initialization.Geometry.CenteredRescaling",
+              "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+              "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+              "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+              "Mathlib.MeasureTheory.Function.JacobianOneDim",
+              "NormalPolar.ExplicitGapOperator"
+            ],
+            "started": "2026-12-07T01:36:36.859029+00:00",
+            "ended": "2026-12-07T01:38:29.382633+00:00",
+            "exit_code": 0,
+            "pid": 122,
+            "peak_sampled_live_lean": 0,
+            "log_digest": {
+              "bytes": 674665,
+              "git": "4243bb97e30187253854b745fb139be76b3f3b45",
+              "sha256": "634d69c2f758163deabf19575a88993dde31220a9338fceec28943ba2e357e0c"
+            },
+            "resource_journal": {
+              "bytes": 259837,
+              "git": "570a1c145a1b7a8ba5bcfd0ac6545d8c8e5b2060",
+              "sha256": "cda39a97ffbcab809e359dee69ec61af7480d280bb9d2835971097924cbe2b2f"
+            },
+            "terminal_private_output_bytes": 36603386,
+            "interpretation": "Actual --no-build exit0; existing target closure required no rebuild."
+          },
+          {
+            "log": "02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "build",
+              "+GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+              "--fail-fast"
+            ],
+            "kind": "dependency",
+            "module": "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+            "package": "globalEmbedding",
+            "module_mode": false,
+            "started": "2026-12-07T01:38:31.312796+00:00",
+            "ended": "2026-12-07T01:40:34.898969+00:00",
+            "exit_code": -9,
+            "pid": 223,
+            "peak_sampled_live_lean": 1,
+            "log_digest": {
+              "bytes": 1006,
+              "git": "f3fe0a6baef385ccccf2fb247e4ef0fdfd6cb067",
+              "sha256": "7da7aa1ee0a3dd9a689e75e7252f99b2b0411681589b96b64e161fd8a2d5e9b0"
+            },
+            "resource_journal": {
+              "bytes": 175060,
+              "git": "c16efda1e4c14cb46c2d3f597327433628b99b85",
+              "sha256": "52d57c08796955c535558315a4ef460c8220b73cf11942775890bface84a4dd6"
+            },
+            "terminal_private_output_bytes": 36603386
+          }
+        ],
+        "bwrap_started": true,
+        "original_four_final_states": "UNKNOWN",
+        "old_waiter_execution_excluded": false,
+        "lock": {
+          "path": "/workspace/shared/critical-lean-build.lock",
+          "dev": 65040,
+          "inode": 934756
+        },
+        "lock_acquired": "2026-12-07T01:34:17.677098+00:00",
+        "same_open_description_held_by_parent_through_sandbox": true,
+        "logdir": "/home/agent/c07-pulse-context-01/writable/logs/pulse-native-attempt02",
+        "pid": 5,
+        "child_exit_code": 1,
+        "sandbox_log": {
+          "bytes": 203,
+          "git": "ca469623c88403fbee0d771594ff6b94d847f1ed",
+          "sha256": "118b3034a0ab40427a825e12e81dc1aa3ec7bf4d1ad834494d4468fe92e0caaf"
+        },
+        "child_receipt": {
+          "bytes": 19205,
+          "git": "830bc85f89a9ffb6dcb70a72c1e08983e21aedda",
+          "sha256": "e2f6c1662aedb9284d913fa0f46fe6c36dcfd7f3eba553a9c8c8766cf6906381"
+        },
+        "ended": "2026-12-07T01:40:53.359309+00:00"
+      }
+    },
+    {
+      "path": "/home/agent/c07-pulse-context-01/writable/logs/pulse-native-attempt02/receipt.json",
+      "identity": {
+        "bytes": 19205,
+        "git": "830bc85f89a9ffb6dcb70a72c1e08983e21aedda",
+        "sha256": "e2f6c1662aedb9284d913fa0f46fe6c36dcfd7f3eba553a9c8c8766cf6906381"
+      },
+      "receipt": {
+        "kind": "Actual pulse continuation with one missing module per build",
+        "state": "FAILED_NATIVE_VALIDATION",
+        "started": "2026-12-07T01:34:17.842358+00:00",
+        "decision": {
+          "bytes": 31643,
+          "git": "a12ef7145ef3f17fdc8d03f32c63599aad377373",
+          "sha256": "0da478198734c15d84365fb9a4e6205fc8cdf918fdfba58bb1c321dd4f7379c6"
+        },
+        "controller": {
+          "bytes": 30145,
+          "git": "8b77dea2da29392e20e083ea35967271433b08ff",
+          "sha256": "0a843857ee7ede193093e2285944489f73fae8a248cdd6063497ba306b17db79"
+        },
+        "commands": [
+          {
+            "log": "00-lake-environment.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "env",
+              "/usr/bin/python3",
+              "-c",
+              "import os,json; print('C07_ACTUAL_LAKE_ENV='+json.dumps({k:os.environ.get(k) for k in ['LEAN_PATH','LEAN_SRC_PATH','LEAN_SYSROOT']},sort_keys=True))"
+            ],
+            "kind": "environment",
+            "started": "2026-12-07T01:34:49.309411+00:00",
+            "ended": "2026-12-07T01:36:33.679009+00:00",
+            "exit_code": 0,
+            "pid": 23,
+            "peak_sampled_live_lean": 0,
+            "log_digest": {
+              "bytes": 6668,
+              "git": "53658d2e259243442ecb4fd5c9f90dbfc7fc81f4",
+              "sha256": "7e1a495553e69bdf0e4b333b75a0a632ab9555ae279e3d137f35d72849967ac3"
+            },
+            "resource_journal": {
+              "bytes": 159339,
+              "git": "3d6a8d99fe4ab77ae7298688d042c9babe2d0904",
+              "sha256": "152b461ad7d2393e150504fcc50624c950120f30324b95002c8d28a538eba0f4"
+            },
+            "terminal_private_output_bytes": 36603386
+          },
+          {
+            "log": "01-existing-cache-freshness.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "--no-build",
+              "-v",
+              "build",
+              "+GlobalEmbedding.Offline.RepairMetricIdentity",
+              "+GlobalEmbedding.Paper.FixedChartNormalRange",
+              "+GlobalEmbedding.Paper.FrameProjectionGap",
+              "+GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+              "+GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+              "+Initialization.Geometry.CenteredRescaling",
+              "+Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+              "+Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+              "+Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+              "+Mathlib.MeasureTheory.Function.JacobianOneDim",
+              "+NormalPolar.ExplicitGapOperator"
+            ],
+            "kind": "cache_freshness",
+            "roots": [
+              "GlobalEmbedding.Offline.RepairMetricIdentity",
+              "GlobalEmbedding.Paper.FixedChartNormalRange",
+              "GlobalEmbedding.Paper.FrameProjectionGap",
+              "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+              "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+              "Initialization.Geometry.CenteredRescaling",
+              "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+              "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+              "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+              "Mathlib.MeasureTheory.Function.JacobianOneDim",
+              "NormalPolar.ExplicitGapOperator"
+            ],
+            "started": "2026-12-07T01:36:36.859029+00:00",
+            "ended": "2026-12-07T01:38:29.382633+00:00",
+            "exit_code": 0,
+            "pid": 122,
+            "peak_sampled_live_lean": 0,
+            "log_digest": {
+              "bytes": 674665,
+              "git": "4243bb97e30187253854b745fb139be76b3f3b45",
+              "sha256": "634d69c2f758163deabf19575a88993dde31220a9338fceec28943ba2e357e0c"
+            },
+            "resource_journal": {
+              "bytes": 259837,
+              "git": "570a1c145a1b7a8ba5bcfd0ac6545d8c8e5b2060",
+              "sha256": "cda39a97ffbcab809e359dee69ec61af7480d280bb9d2835971097924cbe2b2f"
+            },
+            "terminal_private_output_bytes": 36603386,
+            "interpretation": "Actual --no-build exit0; existing target closure required no rebuild."
+          },
+          {
+            "log": "02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log",
+            "argv": [
+              "/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lake",
+              "--no-cache",
+              "build",
+              "+GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+              "--fail-fast"
+            ],
+            "kind": "dependency",
+            "module": "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+            "package": "globalEmbedding",
+            "module_mode": false,
+            "started": "2026-12-07T01:38:31.312796+00:00",
+            "ended": "2026-12-07T01:40:34.898969+00:00",
+            "exit_code": -9,
+            "pid": 223,
+            "peak_sampled_live_lean": 1,
+            "log_digest": {
+              "bytes": 1006,
+              "git": "f3fe0a6baef385ccccf2fb247e4ef0fdfd6cb067",
+              "sha256": "7da7aa1ee0a3dd9a689e75e7252f99b2b0411681589b96b64e161fd8a2d5e9b0"
+            },
+            "resource_journal": {
+              "bytes": 175060,
+              "git": "c16efda1e4c14cb46c2d3f597327433628b99b85",
+              "sha256": "52d57c08796955c535558315a4ef460c8220b73cf11942775890bface84a4dd6"
+            },
+            "terminal_private_output_bytes": 36603386
+          }
+        ],
+        "source_checks": [
+          {
+            "at": "2026-12-07T01:34:48.518077+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "before 00-lake-environment.log",
+            "at": "2026-12-07T01:34:49.309391+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "after 00-lake-environment.log",
+            "at": "2026-12-07T01:36:34.826909+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "before 01-existing-cache-freshness.log",
+            "at": "2026-12-07T01:36:36.859003+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "after 01-existing-cache-freshness.log",
+            "at": "2026-12-07T01:38:30.537303+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "before 02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log",
+            "at": "2026-12-07T01:38:31.312775+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "after 02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log",
+            "at": "2026-12-07T01:40:36.051880+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          },
+          {
+            "stage": "terminal",
+            "at": "2026-12-07T01:40:41.115693+00:00",
+            "actual_source_files": 3988,
+            "source_bytes_and_bindings_unchanged": true,
+            "old_requests_unchanged": true,
+            "all_ten_package_heads_match": true
+          }
+        ],
+        "axiom_outputs": {},
+        "acceptance": "PENDING_INDEPENDENT_REVIEW",
+        "prior_attempt_preserved": "pulse-native-attempt01",
+        "actual_preflight_receipt": {
+          "bytes": 42470,
+          "git": "6c0615cb1ec5b0266a048bbbf948704d5cdc929f",
+          "sha256": "65b8026347c7e53a0359f308169be19b5b81918dbcbfdcbdfc3be9eaf3e7835c"
+        },
+        "prior_terminal_baseline": {
+          "outer": {
+            "bytes": 12091,
+            "git": "6f51f20687b254ce8b8bad033d7c000312c09762",
+            "sha256": "04bb137f13aa6adb4bc3b5f659f5a483b20c9c0a5b1e80a02dc5e1850f1e8a64"
+          },
+          "child": {
+            "bytes": 14769,
+            "git": "e67f6c45bfc278649e9755b47b84d0c1b6021306",
+            "sha256": "d83ad0eb201b555909ab56c75d8af8caf292118d0bae1e48bd55cf21e6af4749"
+          },
+          "inventory": {
+            "bytes": 338666,
+            "git": "dd9b1f0081e5fb215276941c188d70edf718796a",
+            "sha256": "159fbed048665619f68a41041746414fe1a26158f4c7c9bade0ea8a66ba89e18"
+          },
+          "actual_rows": 782,
+          "actual_files": 726,
+          "actual_bytes": 36603386,
+          "scope": "Exact failed attempt01 terminal output baseline, not a fresh output directory."
+        },
+        "actual_lake_first_hits": {
+          "bytes": 1457368,
+          "git": "10436be54bdf933e42c21c387f8157701fd638cb",
+          "sha256": "32e02a9048b4ef2989c08dff71d96b9426214d0e634ada95c3eec8ea86d3290a"
+        },
+        "diagnostic": "02-GlobalEmbedding.Paper.PlanarPeriodOneCalculus-lake.log did not complete successfully.",
+        "original_mathlib_lower_after": {
+          "materialization_receipt": {
+            "bytes": 6128,
+            "git": "1b2238e66b7b2f96dfc434953c9d5658988de760",
+            "sha256": "539250184abc001b58e42fb20810dca9f19b94cb5ee8953a6889ea8e65874d05"
+          },
+          "artifact_files_verified": 50565,
+          "artifact_bytes_verified": 3003468665,
+          "source_config_files_verified": 3374,
+          "artifacts_ordered_jsonl_sha256": "5ad4967addd7b3e9a38f04e999b65fef592db6daf6acd17da9b13c93340a9621",
+          "sources_ordered_jsonl_sha256": "98a82d2f61103465b5f5af51d91643fac5948c4d2110c5ff592e0b6d517f0b5d",
+          "detached_source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+          "scope": "New verification context; not a claim of byte recovery of the missing original cache."
+        },
+        "original_requests_after": {
+          "q1-attempt03": {
+            "bytes": 9052,
+            "git": "af10345716ebfc065344a4119373e02a8dd1f3b4",
+            "sha256": "b66fe3054bc7ea65cad37882f5cfeb7e1ec20a1096e5711f92412a0db8135810"
+          },
+          "r4-consumer-r5-attempt01": {
+            "bytes": 14193,
+            "git": "04abad902bf43a09fb5f3891a1e75bcf9cb138e4",
+            "sha256": "62ab95c22589a1f664e5a7dc67d4a2e298927a35e0ff07d2474d0c5a4bfb275e"
+          },
+          "q2-consumer-q3-attempt01": {
+            "bytes": 15883,
+            "git": "9bc14896d5e2c546b809e57948486d9ea0f19367",
+            "sha256": "b4eaf4b6716f385298e22e0394a4e218d2d446e95378fe9f02c4fd7175750d24"
+          },
+          "r6-consumer-r11-attempt01": {
+            "bytes": 13908,
+            "git": "0594d034b7b3915a6729db2363e1ca0785e5294f",
+            "sha256": "08762f55b75daa6da900e4b84c1fa76df2b34f35baf15ec70ba6f90fc376c492"
+          }
+        },
+        "effective_cache_view_after": {
+          "observed_files": {
+            "mathlib_lower": 50565,
+            "mathlib_seed": 240,
+            "global_seed": 476,
+            "aux": 4260
+          },
+          "changed_or_hidden": 0,
+          "journal": {
+            "bytes": 0,
+            "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "interpretation": "The original lower is separately verified unchanged. Any copy-up, rewrite or hiding in the effective private view is explicitly recorded."
+        },
+        "actual_owned_outputs": {
+          "bytes": 338666,
+          "git": "dd9b1f0081e5fb215276941c188d70edf718796a",
+          "sha256": "159fbed048665619f68a41041746414fe1a26158f4c7c9bade0ea8a66ba89e18"
+        },
+        "actual_owned_output_bytes": 36603386,
+        "ended": "2026-12-07T01:40:53.330254+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "kind": "ACTUAL_REMOTE_COORDINATION_READ_CONTEXT",
+  "observed_main": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "root_tree": "2a6e66d0a1b7739c77a6d5674451f4b0f682e6ed",
+  "ce_tree": "f4468d07dbdf8146977404f33bfe17e6fcc77f40",
+  "own_tree": "8f8671c7655ef4398ff7138bf7b95ba23c5b1687",
+  "root_entries": [
+    {
+      "path": "BUILD_STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6",
+      "size": 836,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6"
+    },
+    {
+      "path": "COORDINATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "size": 2276,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a353d08e47f144bcb2030b1695f248919b04e908",
+      "size": 3655,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a353d08e47f144bcb2030b1695f248919b04e908"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "size": 44,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f4468d07dbdf8146977404f33bfe17e6fcc77f40",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/f4468d07dbdf8146977404f33bfe17e6fcc77f40"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "size": 3843,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    {
+      "path": "DISPATCH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef5be31861bc4bb27e7ba45528043cf3e648464",
+      "size": 2187,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4ef5be31861bc4bb27e7ba45528043cf3e648464"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "143f9f290553b203216322c48420694e68a979ae",
+      "size": 733,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/143f9f290553b203216322c48420694e68a979ae"
+    },
+    {
+      "path": "REUSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+      "size": 4085,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ea1cd3ce69f29574904f63e6096a63cddf98becc"
+    },
+    {
+      "path": "dag.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e91636437cb07cc7a0418b9979b5af2b3388e3d",
+      "size": 11573,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8e91636437cb07cc7a0418b9979b5af2b3388e3d"
+    },
+    {
+      "path": "lake-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "size": 3531,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "lakefile.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "size": 360,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "size": 25,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  ],
+  "ce_entries": [
+    {
+      "path": "Coefficients",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ceffee7c893be8619b5d88ecc6a9da3c722ab336",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/ceffee7c893be8619b5d88ecc6a9da3c722ab336"
+    },
+    {
+      "path": "CompactParametrix",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "31f7163e64d4f67a25626864039892ca337f42cc",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/31f7163e64d4f67a25626864039892ca337f42cc"
+    },
+    {
+      "path": "Convergence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cb92b5b67befafe9945ba00c3281828514413ceb",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/cb92b5b67befafe9945ba00c3281828514413ceb"
+    },
+    {
+      "path": "Correction",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8638ad4d61391982e620bc92dc442fc6c646ad63",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/8638ad4d61391982e620bc92dc442fc6c646ad63"
+    },
+    {
+      "path": "Endpoint",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f15b865fcc388c82ff5146ee4fe2f6ee093a2b26",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/f15b865fcc388c82ff5146ee4fe2f6ee093a2b26"
+    },
+    {
+      "path": "Foundations",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a296bfa32b626f6921bd27ba7c97d81e895b6781",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/a296bfa32b626f6921bd27ba7c97d81e895b6781"
+    },
+    {
+      "path": "Incidence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bd70ecf081f225eff49a0ef9ccf1e0f74350ecf1",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/bd70ecf081f225eff49a0ef9ccf1e0f74350ecf1"
+    },
+    {
+      "path": "Installation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7500bd2183ba64c4a48603c2d0e2c1d80fa5522a",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/7500bd2183ba64c4a48603c2d0e2c1d80fa5522a"
+    },
+    {
+      "path": "NewBatch01",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ef84308aa5340d8b9f8ed067f8ca58307994d98a",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/ef84308aa5340d8b9f8ed067f8ca58307994d98a"
+    },
+    {
+      "path": "NewBatch02",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2ed23b79c90d0d3bde114828cb877bd7f1cf5a07",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/2ed23b79c90d0d3bde114828cb877bd7f1cf5a07"
+    },
+    {
+      "path": "NewBatch04",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6a00d3da0cb733fc9a0c113a14258d8b93e18db6",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/6a00d3da0cb733fc9a0c113a14258d8b93e18db6"
+    },
+    {
+      "path": "NewBatch05",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7474a1d5bb6fda5872b3d31c00e19a48790ba47b",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/7474a1d5bb6fda5872b3d31c00e19a48790ba47b"
+    },
+    {
+      "path": "NewBatch06",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "84afd542ca69b07b0ddc5aca1adc54e325345dc6",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/84afd542ca69b07b0ddc5aca1adc54e325345dc6"
+    },
+    {
+      "path": "NewBatch07",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d7033f46226965ea69b4e020cfd448807097f47b",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/d7033f46226965ea69b4e020cfd448807097f47b"
+    },
+    {
+      "path": "NewBatch08",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1edd7b1793c7654c523ea031efc3a226161c64f3",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/1edd7b1793c7654c523ea031efc3a226161c64f3"
+    },
+    {
+      "path": "NewBatch09",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f1f5f3b2cefa7cf20e3d2cd101d7f039a84769e",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/1f1f5f3b2cefa7cf20e3d2cd101d7f039a84769e"
+    },
+    {
+      "path": "NewBatch10",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a2445212a6d95e3cf73422905242cee09509672e",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/a2445212a6d95e3cf73422905242cee09509672e"
+    },
+    {
+      "path": "Reference",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "873b8579f079d7354d04cdb2203336ac04f66601",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/873b8579f079d7354d04cdb2203336ac04f66601"
+    },
+    {
+      "path": "SignedPencils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c7409a9de20a28eec5d719b98cccf977a4469588",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/c7409a9de20a28eec5d719b98cccf977a4469588"
+    },
+    {
+      "path": "Stress",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c91b7709a9d2e78da4f26f256b3c43989dc8b176",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/c91b7709a9d2e78da4f26f256b3c43989dc8b176"
+    },
+    {
+      "path": "ThirdBatch01",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2f7b09b5c8e15dfa64b5ab74a667e2786c200663",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/2f7b09b5c8e15dfa64b5ab74a667e2786c200663"
+    },
+    {
+      "path": "ThirdBatch02",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "57b2979012c3ec4af6fa40c0c1ac706a849136c5",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/57b2979012c3ec4af6fa40c0c1ac706a849136c5"
+    },
+    {
+      "path": "ThirdBatch03",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cbbb6c2ac1cd02b2a38c80216a568ccc269e4822",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/cbbb6c2ac1cd02b2a38c80216a568ccc269e4822"
+    },
+    {
+      "path": "ThirdBatch04",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9144c983dabd468e5443323e238309e10ba0b768",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/9144c983dabd468e5443323e238309e10ba0b768"
+    },
+    {
+      "path": "ThirdBatch05",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "707c83fc0f8920e407f1c5c1b95730be91359b88",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/707c83fc0f8920e407f1c5c1b95730be91359b88"
+    },
+    {
+      "path": "ThirdBatch06",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bc2b25e2a592c5a8da9652ccceb89ee2efaa193f",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/bc2b25e2a592c5a8da9652ccceb89ee2efaa193f"
+    },
+    {
+      "path": "ThirdBatch07",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8f8671c7655ef4398ff7138bf7b95ba23c5b1687",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/8f8671c7655ef4398ff7138bf7b95ba23c5b1687"
+    },
+    {
+      "path": "ThirdBatch08",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2dd3e1b38755fac58dcd90e7c5fff378ce55619f",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/2dd3e1b38755fac58dcd90e7c5fff378ce55619f"
+    },
+    {
+      "path": "ThirdBatch09",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "51dc65e67025d0a1a7e6e21b43a4874f8d38953c",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/51dc65e67025d0a1a7e6e21b43a4874f8d38953c"
+    },
+    {
+      "path": "ThirdBatch10",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d6586a16f4ea11f0c7a0bc7bd041251fe5d405d8",
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/trees/d6586a16f4ea11f0c7a0bc7bd041251fe5d405d8"
+    }
+  ],
+  "main_advance_from_8d0": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/ActualSlowFamilySardReuse.md",
+      "status": "added",
+      "sha": "d72af2329fd3f407e751663639a32cce4728c1a3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AffinePointClosureReuse.md",
+      "status": "added",
+      "sha": "f36b578e1753e5f6348fd2018a2cbacab727d8c7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AffinePointProjectionPlan.md",
+      "status": "modified",
+      "sha": "aa1876df0f87abeda19349391ed8deb5bee41c79"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/FourDirectionCubicAudit.md",
+      "status": "added",
+      "sha": "c7e1e2de1791d65e99b899e5ae78041424e35f92"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "status": "modified",
+      "sha": "8b4d392a83c72aed74fe8bc97f9f0bc50d232d55"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/RealOpenPolynomialReuse.md",
+      "status": "added",
+      "sha": "5b7ae5cc740eb8007a2ce627e2b9ace1bc02c8cd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/RuntimeContinuation.md",
+      "status": "added",
+      "sha": "31a5fc1c743da347fef4410f10b489ad25b980ec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/StaticApiReview.md",
+      "status": "added",
+      "sha": "70390b85b6ef25ee888fe2effc2b961b53b4021c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/manifest.json",
+      "status": "added",
+      "sha": "be234a6eb5e93f4dbaa6a1aa14eb25c3f67229c5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/preparation-baseline.json",
+      "status": "added",
+      "sha": "30ee8e5fd510eb956da4101175f2edb254a1037f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/records.json",
+      "status": "added",
+      "sha": "cb2675647b1ee97fc462e2408468a3814b31bdd7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/verify_affine_runtime_under_lease.py.txt",
+      "status": "added",
+      "sha": "dcf9dba4f179c4cce9a07f011adcc844f0b29f08"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/AUDIT.md",
+      "status": "modified",
+      "sha": "d1257c0c811be1bae09d855bdd2412803ff026c6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/REUSE.md",
+      "status": "modified",
+      "sha": "b120e045cd422d85a550fc92fba5231920b7869b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/README.md",
+      "status": "added",
+      "sha": "1efbacc6b827aa9918ebbbc00f273c5a6be744e5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/branch-source-closures.json",
+      "status": "added",
+      "sha": "cfc4dd1a258454dab61aaf744802ff1194fa38c3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/canonical-Checks.log",
+      "status": "added",
+      "sha": "86613aadbcf5a923a59b5158f5e6070a327f507e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/completed-artifacts.json",
+      "status": "added",
+      "sha": "ac58b59280272624b0c4c20040fe170f0eb55fed"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/failure-diagnostics.json",
+      "status": "added",
+      "sha": "9eae00771ed7e0343d0e6ccd63dc00987dee0617"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/independent-reviews-and-next-plan.json",
+      "status": "added",
+      "sha": "67f8b759534b7dc8b927b99a50a2d4a0334842d0"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/lean-workers-inherited.log",
+      "status": "added",
+      "sha": "4f0270e7c86b2b292c05fa519a3a207cb944d0b9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/manifest.json",
+      "status": "added",
+      "sha": "b6e4cec98e6a3f1c367f960f2641c764a224b9f5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/pi1-v2-repair.json",
+      "status": "added",
+      "sha": "5601e83bb21fddd69b13829a27736f1cb96c7027"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/previous-main-readbacks.json",
+      "status": "added",
+      "sha": "3d85101afb5423bf8d2c3d1317983bc17ff2708b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/sf1-c2-source-delta.json",
+      "status": "added",
+      "sha": "3073e7d3a212939b716f021a2a307f72eb072394"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/failed-recovery-pi1-repair-01/terminal-and-reviews.json",
+      "status": "added",
+      "sha": "b99a7974e5cc81852224442a94a364e13d70e773"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "status": "modified",
+      "sha": "291a9036f1956431ef40dcf7aedc8c9b5f447dd8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "status": "modified",
+      "sha": "96c37ffccc7644d133d9e987cb3592b97fe4a317"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/CandidateSourceReview.md",
+      "status": "added",
+      "sha": "d80d34bd9bb5a3cb5d9ef8e31cca7a6aadf665f9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/MANIFEST.json",
+      "status": "added",
+      "sha": "d3b2fcc6c10c0843550b7cf4fddc41c0cee1dc87"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/Native02TerminalReview.md",
+      "status": "added",
+      "sha": "f34c9b7e82190b0fbd90084941cb1faae3f9382c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/Producer.lean.txt",
+      "status": "added",
+      "sha": "992068d1a593bb67c255d200415579bb4af42cbc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/PublicSignatureQuery.lean.txt",
+      "status": "added",
+      "sha": "2e2077cfa51979037c81ee6a84f677bcce6c0847"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/README.md",
+      "status": "added",
+      "sha": "3d7f3adf51966785660ebf283c266f806f06ee7f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/native-history-originals.json.gz",
+      "status": "added",
+      "sha": "090a91f87e2773bd8c89473b7399065995b04515"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/originals-manifest.json",
+      "status": "added",
+      "sha": "43b3d8346c796ab7ebdcc76e241d94336d60dae9"
+    }
+  ],
+  "recent_issue_comments": [
+    {
+      "id": 7468789096,
+      "created_at": "2026-12-07T01:21:00Z",
+      "body_identity": {
+        "bytes": 20210,
+        "git": "b69ac7e866bcf2fc07e3ec698324857613dc8d2a",
+        "sha256": "b1cd9d149e9fd20092be8c3163fa4564da710787c06b69f252200878241ffaeb"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7468834009,
+      "created_at": "2026-12-07T01:23:56Z",
+      "body_identity": {
+        "bytes": 3012,
+        "git": "a8bed05628e7915e1ff3fd8b860f366f95c3d7e0",
+        "sha256": "02871dec8ebd0e09e5e3c5acfb9850fe560e6a4469645a2250242f4f2f435a62"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7468883065,
+      "created_at": "2026-12-07T01:27:06Z",
+      "body_identity": {
+        "bytes": 40631,
+        "git": "a71214d1ed12e829d4e8cc8eb1ddbebd36d77003",
+        "sha256": "d6d9030687d6567fd77d15ea65acaf1b625418d88c8a611302c35d128719d326"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7468912345,
+      "created_at": "2026-12-07T01:29:01Z",
+      "body_identity": {
+        "bytes": 15003,
+        "git": "20a7f8e8109e2daaf7e034740a1a87b4b67dc676",
+        "sha256": "40cb6513383c70d030e3646d5042dcf1e99f686938de49c36dc037cf650c3ba7"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7468949500,
+      "created_at": "2026-12-07T01:31:28Z",
+      "body_identity": {
+        "bytes": 8347,
+        "git": "ecd6c84ed8a341fe71741a0ab75c1bf07c23cb97",
+        "sha256": "31901f44e360a356eba88faefc82cedf1c58c92758506da0f51640b56d9db9ea"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7469130325,
+      "created_at": "2026-12-07T01:42:47Z",
+      "body_identity": {
+        "bytes": 61612,
+        "git": "ea5e735154aa8574e4202e233bed657b075b2a30",
+        "sha256": "d15b746f915c72b1d595591a881f5b4682dfb93125373dc4264ad267b4008fa4"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7469242361,
+      "created_at": "2026-12-07T01:50:02Z",
+      "body_identity": {
+        "bytes": 13554,
+        "git": "4d130cd6b24442682358cf7cf145085be0917b8d",
+        "sha256": "7a63d0f6e3700bbc113b3fc4512ccac19ce1d140654e5997bf8901821a98ca82"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7469305556,
+      "created_at": "2026-12-07T01:54:09Z",
+      "body_identity": {
+        "bytes": 2333,
+        "git": "a4bc21fe66bb9b1d32f3596cfe655fce4725b0cd",
+        "sha256": "58e82873e1ceab252f952b5ca32ecc9e8206a79c4c240d8097dec52d85cd814b"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7469362071,
+      "created_at": "2026-12-07T01:57:29Z",
+      "body_identity": {
+        "bytes": 17124,
+        "git": "74faaa2cff3f113b6bafbda5b523785e1b3e570f",
+        "sha256": "f7e9a617ceb8ee761671d58421289453bd89ef7423cf10c8d2f2d8959e46c264"
+      },
+      "body_fully_retained_in_cloud": true
+    },
+    {
+      "id": 7469528321,
+      "created_at": "2026-12-07T02:08:20Z",
+      "body_identity": {
+        "bytes": 17894,
+        "git": "0ad910e068dd4560bf65ec68a8a73c808537fba6",
+        "sha256": "082539d48c4e9d5e8072ee331cfd61d6e72e646d47e5a18f7398009a8f733d0d"
+      },
+      "body_fully_retained_in_cloud": true
+    }
+  ],
+  "own_notice": {
+    "id": 7469603807,
+    "body": "【第三批 #7/10｜第二次真实终态已收取；执行环境离线，原范围继续】\n\n已实际同步 main 14eafe9c8df1b9825ab2c647d6be4c1c86dcab16，逐项读过 8d0→f314→921e→14e 的36条改动、完整根/CE树，以及本次增量评论至7469528321。ThirdBatch07仍为8f8671c7655ef4398ff7138bf7b95ba23c5b1687；保留其他窗口成果和全部既有认领。本条续记原I02c/H7与R13/R14范围，不新增数学节点。\n\npulse-native-attempt02已经在断线前收取真正终态：原session43989、terminal chunk182720、outer exit1；原锁取得01:34:17.677098Z，外层结束01:40:53.359309Z。42条冻结计划只到前三条，返回[0,0,-9]。环境检查通过；11个既存缓存根的 --no-cache --no-build 检查报告3754 jobs up-to-date；第三条单目标PlanarPeriodOneCalculus的Lake leader被signal9终止。其1006B raw只有原包提示，没有目标诊断、Lean最终退出码或R13/R14类型/公理结果。余39条未到达。最后采样仍见Lake与一名Lean，Lean sampled RSS 470220KiB；243样本global oom_kill始终11，稍后观察13缺事件归属，不能判定本次OOM。原controller在leader正常返回负码时未执行exception-only群组清理；此局限如实保留，不能声称已逐子进程收割。bwrap结束后原audit独立核782行/36603386B自有输出和原缓存不变。\n\n完整3065B最终PRE、11087B独立终态票、30145B实际controller、1006B raw已从保留的真实工具回传恢复，逐字节长度/Git/SHA256核同；31525B父票与19205B子票目前只有实际filtered读取和原件身份，不能冒称全文。原四个排队请求的最终结果仍UNKNOWN，既不从离线推其终态，也不启动替代队列。\n\n原拟136文件/12543245B proof-runtime包未做tree/commit/ref。已收取119原UTF8文本/1264650B；17gzip/11278595B未取回完整字节，仅有离线前双核的身份与manifest。接下来只在自有verification/pulse-receiver-cloud-recovery-01保全已持文本、真实原票及明确标记的缺失/filtered观测，另立实际发布manifest。旧拟README和manifest只作为历史内容嵌入，绝不当作完整136文件发布。\n\n三原直属继续：A完成私有sysroot/单worker wrapper v3静审，并定位lake env子PATH需用绝对wrapper路径；新方案没有materialize或执行。B/C从固定027b全文独立核23份Q2工程源231353B和历史producer[0,0]；冻结1930B独立reader及381B单名type/axiom query仍待真实执行。环境已明确OFFLINE，未创建新native/session/锁；保留原共享锁身份，不绕过或替换。\n\n验收仍十公共定理、五定义；All/Checks/canonical Lean保持。R13/R14四名UNCOMPILED，Q2独立验收未付，H7与精确Theorem1端到端OPEN。原三直属继续原职责，无新团队、孙代理、分支、强推、定时或自动唤醒；离线和本次恢复归档均不是完成条件。\n",
+    "identity": {
+      "bytes": 2900,
+      "git": "98384f33791b3217870490075fbe41ae35d9827a",
+      "sha256": "3c57ae647fcc2797c11a2af04d0ad89ec9a71636a08e5cb588d1f357e63d557d"
+    },
+    "full_readback_matched": true
+  },
+  "no_new_math_claim": true
+}
