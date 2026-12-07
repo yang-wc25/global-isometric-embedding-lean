@@ -1,0 +1,30 @@
+{
+  "decision": "TEXT_REVIEWED_PENDING_AST_AND_NATIVE",
+  "utc": "2026-12-07 02:13:05 UTC",
+  "source_blob": {
+    "bytes": 158957,
+    "git_blob": "9a31c432fa6e5e87f77f728288e3f2af93ec58da",
+    "sha256": "cc365aee697f3681922b48a430356716eb8c1fa21e04b355d86af8320151055f"
+  },
+  "delta_from_05": {
+    "bytes": 4038,
+    "git_blob": "a987f283e0bb14823a2f7b8d396fbf91b5934344",
+    "sha256": "0fc87fca3f3d26a025b4e488d40deb6d818fde85e3d125617b88de9a07152621"
+  },
+  "five_hunks_forward_and_reverse": true,
+  "closed_05_findings": [
+    "The approved_id function is verbatim from the frozen native storage fragment. Both the required /tmp parent decision and the non-null private parent must have the exact five keys and correct types before values are compared to observed directories.",
+    "planned_commands=4, actual_lean_commands=4, actual_package_gates=0 and all eight per-command stdout/stderr byte lengths require type(value) is int. Native command returns already use strict_exit.",
+    "The scheduling decision must match previous_runner.sha256 from EXTERNAL_INPUTS with pinned hash f94e7c13b4a7eee89454bb9de39f238887a1eb5384ff1e3c0dabe0b84652b84a; the preflight field then equals that decision value."
+  ],
+  "unchanged_suffix_utf8_bytes": 141364,
+  "unchanged_suffix_sha256": "42a0f6028311cea2b3889dee94ab96451cda0f84be54f85d7e9667467d335f5a",
+  "native_run_evidence_files_required": 21,
+  "python_AST_performed": false,
+  "native_four_gates_verified": false,
+  "Lake_L1_L2_L3_run": false,
+  "run_authorization": false,
+  "shared_lock_operations": 0,
+  "old43228": "UNKNOWN",
+  "old62332": "UNKNOWN"
+}

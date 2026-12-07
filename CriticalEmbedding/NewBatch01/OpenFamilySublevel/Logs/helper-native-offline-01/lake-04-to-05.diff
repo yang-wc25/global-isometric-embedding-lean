@@ -1,0 +1,119 @@
+--- candidate-04/helper-leaf-lake-PREPARED-NOT-RUN.py.txt
++++ candidate-05/helper-leaf-lake-PREPARED-NOT-RUN.py.txt
+@@ -11,8 +11,13 @@
+ ROOT=Path('/workspace/scratch/bba1b095a077')
+ WORK=ROOT/'recovery/ah40-ah41-native'
+ PACK=WORK/'supporting-evidence/compact-open-extraction-proposal'
+-NATIVE=PACK/'helper-leaf-native-preparation-v3'
+-NATIVE_SHA='37d6be029667e9c1470d2ae8958928bce31e1bac8fe94e97cad7ccc13e7752c9'
++NATIVE_PREP=PACK/'helper-leaf-native-preparation-v4'
++NATIVE=NATIVE_PREP/'candidate-02'
++NATIVE_RUNS=Path('/tmp/b01-helper-native-v4-bba1b095a077')
++NATIVE_SHA='11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4'
++NATIVE_REVIEW_SHA='08393ca7da2659f7bcc5af4cff133f283782eb1b0ad5342824c55974d2107605'
++NATIVE_OBS=WORK/'supporting-evidence/restoration-native-resume-01/actual-launch.json'
++NATIVE_OBS_SHA='92e59e7e2507a8c17d4d7111f872016860b42de7e77b0b83558a5bfaa81d06fb'
+ LEAF_SPEC=PACK/'helper-leaf-preparation-v1/INPUTS.json'
+ SPEC_SHA='47c29a22771557b7fee3452c573da3823e9534de9b22090a48d88aa093e30dc8'
+ NATIVE_INPUT_SHA='f94e7c13b4a7eee89454bb9de39f238887a1eb5384ff1e3c0dabe0b84652b84a'
+@@ -75,15 +80,83 @@
+     frozen(NATIVE/'native-helper-leaf-PREPARED-NOT-RUN.py.txt',NATIVE_SHA)
+     spec=json.loads(frozen(LEAF_SPEC,SPEC_SHA))
+     ns=json.loads(frozen(PACK/'helper-leaf-native-preparation-v1/EXTERNAL_INPUTS.json',NATIVE_INPUT_SHA))
+-    p=Path(d['native_run'])
+-    require(p.resolve(strict=True)==p and p.is_dir() and p.parent==NATIVE and re.fullmatch(r'actual-[A-Za-z0-9][A-Za-z0-9_-]{0,70}',p.name),'WRONG_NATIVE_RUN_LOCATION')
++    # The application must name the original workspace decision as well as its private result.
++    nr=d['native_scheduling_decision']
++    nd_path=regular(nr['path'])
++    require(nd_path.is_relative_to(WORK) and nd_path not in (decision,NATIVE_OBS),'NATIVE_SCHEDULING_DECISION_PATH')
++    nd_raw=frozen(nd_path,nr['sha256']); nd=json.loads(nd_raw)
++    label=nd['run_label']
++    require(isinstance(label,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,70}',label),'NATIVE_LABEL')
++    p=NATIVE_RUNS/('actual-'+label); locator=NATIVE_PREP/('consumed-'+label+'.jsonl')
++    require(d['native_run']==nd['actual_run']==str(p) and nd['actual_runs']==str(NATIVE_RUNS) and
++            d['native_storage_locator']['path']==nd['permanent_locator']==str(locator),'NATIVE_V4_FIXED_PATHS')
++    audit_ref=d['native_independent_static_review']
++    require(audit_ref['path']==nd['independent_static_review']['path']==str(NATIVE/'independent-runner-review.json') and
++            audit_ref['sha256']==nd['independent_static_review']['sha256']==NATIVE_REVIEW_SHA,'NATIVE_V4_STATIC_REVIEW_REF')
++    audit=json.loads(frozen(NATIVE/'independent-runner-review.json',NATIVE_REVIEW_SHA))
++    require(audit['decision']=='PASS_STATIC_HELPER_NATIVE_V4' and audit['runner_sha256']==NATIVE_SHA,'NATIVE_V4_STATIC_REVIEW')
++    require(nd['schema']=='B01_INDEPENDENT_HELPER_MANUAL_SINGLE_TRY_V4' and
++            nd['decision']=='AUTHORIZE_ONE_IMMEDIATE_HELPER_VERIFICATION' and nd['coordinator']=='root' and
++            nd['original_session_id']==43228 and nd['original_terminal']=='UNKNOWN' and
++            nd['scheduling_observation_sha256']==NATIVE_OBS_SHA and nd['runner_sha256']==NATIVE_SHA and
++            nd['input_spec_sha256']==NATIVE_INPUT_SHA and nd['scheduled_lanes_and_modules']==ns['gates'] and
++            type(nd['actual_attempt_limit']) is int and nd['actual_attempt_limit']==1 and
++            nd['preserve_private_actual_until_full_review'] is True,'NATIVE_V4_SINGLE_TRY_DECISION')
++    def directory_identity(path,private=False):
++        st=path.lstat(); mode=stat.S_IMODE(st.st_mode)
++        require(path.resolve(strict=True)==path and stat.S_ISDIR(st.st_mode) and
++                (not private or (st.st_uid==os.geteuid() and mode==0o700)),'NATIVE_V4_DIRECTORY '+str(path))
++        return dict(path=str(path),device=st.st_dev,inode=st.st_ino,uid=st.st_uid,mode=mode)
++    def file_state(st):
++        return (st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_nlink,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
++    def location():
++        return (directory_identity(Path('/tmp')),directory_identity(NATIVE_RUNS,True),
++                directory_identity(p,True),file_state(locator.lstat()))
++    witness=location()
++    tmp,parent,run,_=witness
++    require(tmp['uid']==0 and (not tmp['mode']&0o022 or tmp['mode']&stat.S_ISVTX) and
++            tmp['device']==parent['device']==run['device']!=WORK.stat().st_dev and
++            run['inode']!=parent['inode'] and tmp==nd['tmp_parent_identity'] and
++            (nd['private_parent_observed_before_launch'] is None or nd['private_parent_observed_before_launch']==parent),
++            'NATIVE_V4_TMP_AND_PRIVATE_ROOT')
++    def owned(path,expected_sha):
++        regular(path); before=path.lstat()
++        require(before.st_uid==os.geteuid() and before.st_nlink==1,'NATIVE_V4_RESULT_OWNERSHIP '+str(path))
++        flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC
++        with os.fdopen(os.open(path,flags),'rb') as stream:
++            state=file_state(before)
++            require(file_state(os.fstat(stream.fileno()))==state,'NATIVE_V4_RESULT_CHANGED_AT_OPEN '+str(path))
++            raw=stream.read()
++            require(file_state(os.fstat(stream.fileno()))==state,'NATIVE_V4_RESULT_CHANGED_DURING_READ '+str(path))
++        require(regular(path)==path and file_state(path.lstat())==state and digest(raw)==expected_sha,
++                'NATIVE_V4_RESULT_IDENTITY '+str(path))
++        return raw
++    central=owned(locator,d['native_storage_locator']['sha256'])
+     refs=d['native_files']
+     consumed=set()
+     def content(path):
+         key=str(path.relative_to(p));consumed.add(key)
+-        return frozen(path,refs[key])
++        return owned(path,refs[key])
+     def data(path):return json.loads(content(path))
++    require(content(p/'storage-locator.jsonl')==central and content(p/'leaf-scheduling-decision.json')==nd_raw and
++            content(p/'scheduling-observation.json')==frozen(NATIVE_OBS,NATIVE_OBS_SHA),'NATIVE_V4_CONTROL_COPIES')
++    lines=central.splitlines(keepends=True)
++    require(len(lines)==2 and all(line.endswith(b'\n') for line in lines),'NATIVE_V4_TWO_COMPLETE_RECORDS')
++    first=json.loads(lines[0]); nonce=first['attempt_nonce']
++    require(isinstance(nonce,str) and re.fullmatch(r'[0-9a-f]{64}',nonce),'NATIVE_V4_RESERVATION_NONCE')
++    def line(row):return (json.dumps(row,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
++    require(lines[0]==line(dict(schema='B01_HELPER_NATIVE_V4_STORAGE_JSONL',record='LABEL_CONSUMED',
++            label=label,runner_sha256=NATIVE_SHA,decision_sha256=nr['sha256'],tmp_parent=tmp,
++            actual_runs=str(NATIVE_RUNS),actual_run=str(p),permanent_locator=str(locator),euid=os.geteuid(),
++            attempt_nonce=nonce)),'NATIVE_V4_RESERVATION')
++    require(lines[1]==line(dict(record='BOUND_BEFORE_SHARED_LOCKS',reservation=raw_identity(lines[0]),
++            private_root=parent,actual_run=run,controls={'leaf-scheduling-decision.json':{'sha256':nr['sha256']},
++            'scheduling-observation.json':{'sha256':NATIVE_OBS_SHA}})),'NATIVE_V4_BOUND_RESERVATION')
+     pre=data(p/'preflight.json'); end=data(p/'outcome.json')
++    require(pre['storage_locator']==end['storage_locator']==raw_identity(central) and
++            pre['scheduling_decision_sha256']==nr['sha256'] and pre['scheduling_observation_sha256']==NATIVE_OBS_SHA and
++            pre['original43228_terminal']=='UNKNOWN' and pre['original43228_runner_sha256']==nd['original_runner_sha256'],
++            'NATIVE_V4_PREFLIGHT_AND_OUTCOME_STORAGE')
+     require(pre['status']=='ACTUAL_INPUTS_REHASHED_BEFORE_COMMANDS'
+             and pre['expected_modules']==[HELPER,QUERY] and pre['planned_commands']==4
+             and pre['runner_sha256']==NATIVE_SHA and pre['input_spec_sha256']==NATIVE_INPUT_SHA
+@@ -149,7 +222,12 @@
+                 require(rec['query_reports']==reports and digest(raws['stdout'])==end['report_sha256_by_lane'][lane],'NATIVE_QUERY_REPORT')
+                 transcripts[lane]=' '.join(transcript.split())
+         require(summ['command_receipts']==records,'NATIVE_ORDER')
+-    require(consumed==set(refs) and transcripts['author']==transcripts['independent'],'NATIVE_REFERENCE_SEAL_OR_TRANSCRIPT')
++    require(len(consumed)==21 and consumed==set(refs) and transcripts['author']==transcripts['independent'],'NATIVE_REFERENCE_SEAL_OR_TRANSCRIPT')
++    # This stamp describes only this Lake invocation; native v4 did not archive a locator inode.
++    require(location()==witness and owned(locator,d['native_storage_locator']['sha256'])==central and
++            location()==witness and getattr(args,'_verified_native_v4_location',witness)==witness,
++            'NATIVE_V4_LOCATION_CHANGED_DURING_OR_BETWEEN_INTAKES')
++    args._verified_native_v4_location=witness
+     return d,spec,transcripts['author']
+ 
+ def has_printed_signature(segment, name):

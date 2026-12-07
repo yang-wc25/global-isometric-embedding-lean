@@ -701,5 +701,44 @@
     "old_session_43228": "UNKNOWN",
     "old_session_62332": "UNKNOWN",
     "Theorem1": "OPEN"
+  },
+  "helper_native_offline_checkpoint": {
+    "archive": "Logs/helper-native-offline-01",
+    "state": "NATIVE03_FAILED_BEFORE_LEAN_NATIVE_V4_UNSTARTED_LAKE06_TEXT_ONLY",
+    "native03": {
+      "wrapper_exit": 1,
+      "actual_lean_commands": 0,
+      "terminal_source": "actual tool session24321/chunk259441",
+      "empty_outcome_not_terminal": true,
+      "exact_records": 7,
+      "exact_record_bytes": 30962,
+      "full_view_inventory_body_included": false
+    },
+    "native_v4": {
+      "candidate_sha256": "11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4",
+      "independent_source_review": "PASS_STATIC_HELPER_NATIVE_V4",
+      "complete_runner_included": false,
+      "decision_created": false,
+      "runner_invoked": false,
+      "proposed_label": "tmp-helper-01",
+      "label_consumed_by_this_window": false
+    },
+    "lake05": {
+      "sha256": "282b554e35862d0ee6a5bda32e00c03e36a04895c94de19f547379ff0a6160de",
+      "state": "REVISE_TEXT_ONLY_NATIVE_V4_INTAKE_NUMERIC_TYPES"
+    },
+    "lake06": {
+      "sha256": "cc365aee697f3681922b48a430356716eb8c1fa21e04b355d86af8320151055f",
+      "state": "TEXT_REVIEWED_PENDING_AST_AND_NATIVE",
+      "actual_python_AST": false,
+      "actual_native_four": false,
+      "actual_Lake_three": false
+    },
+    "old43228": "UNKNOWN",
+    "old62332": "UNKNOWN",
+    "new_native_acceptances": 0,
+    "new_mathematical_claims": 0,
+    "source_header_changes": 0,
+    "Theorem1": "OPEN"
   }
 }

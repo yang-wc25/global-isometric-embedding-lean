@@ -1,0 +1,51 @@
+{
+  "decision": "REVISE_TEXT_ONLY_NATIVE_V4_INTAKE_NUMERIC_TYPES",
+  "utc": "2026-12-07 02:08:50 UTC",
+  "source_scope": "Fresh remote full UTF-8 GET of candidate05, delta, native-v4 retained fragment capsule and published candidate04 archive. Independently rehashed all four and ran a data-only JS forward and reverse patch comparison; no local Python AST or payload execution.",
+  "review_scope": {
+    "main": {
+      "bytes": 158227,
+      "git_blob": "e39608adc26a4759646d5301d24d0a14f6e80a8b",
+      "sha256": "282b554e35862d0ee6a5bda32e00c03e36a04895c94de19f547379ff0a6160de"
+    },
+    "diff": {
+      "bytes": 8996,
+      "git_blob": "e2e535b2b15ee3cab7cc75c8cb09ae322a5b1552",
+      "sha256": "0329b213cb25ed197fbc3890eaa17f6155e262115368e7c5a7583a98e5afd83e"
+    },
+    "v4_capsule": {
+      "bytes": 35831,
+      "git_blob": "0bc401f4ee9342fbef4557fdf3ddb250af38fbf0",
+      "sha256": "455400e867a1492027c752130a284769b3fda9065f44e35d419c8d9bc7a996f5"
+    },
+    "published_04_container": {
+      "bytes": 192941,
+      "git_blob": "3e56e095f96a4822ddb0cbb46c3c4eb31921be9d",
+      "sha256": "614c0a45bc2d6fd27d9b47ea03e854b1b9c66d2ebeb0ef1001f0bf446acc81e5"
+    },
+    "unchanged_tail_including_preceding_LF": {
+      "bytes": 141364,
+      "git_blob": "80ed77f6f733270334054851fe67572af9ca6bcd",
+      "sha256": "42a0f6028311cea2b3889dee94ab96451cda0f84be54f85d7e9667467d335f5a"
+    }
+  },
+  "native_members": {
+    "count": 21,
+    "root_preflight_outcome_graph_view": 4,
+    "copied_locator_decision_and_frozen_observation": 3,
+    "per_lane": "one summary, two command receipts and four streams, twice"
+  },
+  "confirmed": [
+    "Four zero native exit codes already require exact int. The 4-result gate additionally binds true strict flags, actual commands, integer-return status, exact source/objects/import lineage, hash-sealed per-lane streams, empty query stderr, two actual printed types, named standard axiom tokens, and same normalized actual transcript. The label is anchored in a workspace scheduling decision and its exact bytes equal the /tmp copy. A native review is bound to its fixed path and digest. Canonical first and second locator lines match the native writer; native archived the private-root/run identities and locator digest but did not archive a locator inode for later comparison. Same-Lake-intake initial/final descriptor and directory observations, and the two read_native calls around lease acquisition, supply that latter snapshot only. The native storage check is host-side. Original production A/B, L1–L3, extra-fd negative, namespace, worker parser and interruption code are byte-identical."
+  ],
+  "required_fix": "At 119–120, Python dictionary equality between the observed tmp identities and nd directory assumptions accepts false or 0.0 in place of the actual numeric uid 0. The native v4 writer/admission explicitly requires type(x) is int for device/inode/uid/mode. Reapply those exact JSON types to nd.tmp_parent_identity and its optional private-parent record, or compare canonical JSON bytes with the genuine directory record. Also use genuinely typed zero for outcome.actual_package_gates; historical line 210 similarly accepts false for an empty raw stream byte count. The native exits themselves already exclude booleans. This is a receipt-schema mismatch; four prior real runs and their actual evidence are still independently required.",
+  "limited_claim": "The preflight old-runner field agrees with the decision field. If an independent pin is claimed, also require its known digest. No need to reimplement all historical native scheduling acknowledgments. Native and package runtime results are absent.",
+  "permission": {
+    "preparation_ONLY": true,
+    "python_AST_performed": false,
+    "native4_real_results_read": false,
+    "shared_lock_operations": 0,
+    "executable_approval": false,
+    "new_Lean_Lake_gates": 0
+  }
+}

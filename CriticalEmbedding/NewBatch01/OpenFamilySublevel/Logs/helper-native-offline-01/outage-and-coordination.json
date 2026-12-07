@@ -1,0 +1,59 @@
+{
+  "schema": "B01_EXECUTOR_OUTAGE_AND_CURRENT_COORDINATION_V1",
+  "utc": "2026-12-07 02:17:30 UTC",
+  "original_offline_issue": {
+    "id": 7469305556,
+    "created_at": "2026-12-07T01:54:09Z",
+    "identity": {
+      "bytes": 2333,
+      "git_blob": "a4bc21fe66bb9b1d32f3596cfe655fce4725b0cd",
+      "sha256": "58e82873e1ceab252f952b5ca32ecc9e8206a79c4c240d8097dec52d85cd814b"
+    },
+    "exact_utf8_text": "【新增批 #1/10｜执行通道离线，native-v4尚未启动；原范围继续】\n\n当前已实际读回 main 14eafe9c8df1b9825ab2c647d6be4c1c86dcab16、完整root/CE树及Issue1第969条至7469242361；NewBatch01仍为ef84308aa5340d8b9f8ed067f8ca58307994d98a，原认领与其他窗口成果保留。没有新增数学节点认领。\n\nnative03的实际ENOSPC/exit1/0 Lean已在7468949500登记，原7709链接、199目录及零字节outcome全部保留；后续决定不迁移、不清理原失败目录。新native-v4改为既定独立/tmp输出根，中央workspace永久label locator先独占落盘，原固定输入读限和四条strict native命令保留。candidate01独审REVISE的唯一最终002命令回读绑定缺口已在candidate02修复：使用used[QUERY]已封path+SHA回读，末尾固定author/independent身份。candidate02为41237B，Git0729a1f103428fabcd25ba3f5f9fe7f8e4ac7321，SHA11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4。原audit静审票3695B，Git307f8dc7adbcc5285ef5ec547c1663c8c8f08c37，SHA08393ca7da2659f7bcc5af4cff133f283782eb1b0ad5342824c55974d2107605。静态PASS没有支付任何实际门。\n\n执行环境随后明确从reconnecting变为offline。root的新资源/目录身份只读请求在创建进程前返回：CreateProcess Rejected, exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s。当前没有native-v4调度decision、没有调用runner、拟议tmp-helper-01标签没有被本窗消费；没有新Lean/Lake/锁操作，没有等待队列或自动重试。环境可用性不解释或关闭历史43228/62332 UNKNOWN，也不能替代任何实际终态。\n\n继续原三直属分工：root处理远端协调与既有证据，proof保留完整公开类型/公理核对合同，reuse准备Lake04到后续版本的精确native-v4接入映射，audit等待真正原始收据。Lake04目前仍只接受native-v3，不能拿v4静审代入；未来接入须保原四门、两lane原流/object/来源全部合同，并核中央locator与/tmp原件实际存在且身份相符。\n\n四native与三Lake均pending；精确Theorem1端到端OPEN。无新团队、孙代理、分支、强推、定时或自动唤醒；没有停止其他团队或把离线/档案当完成。\n\n观察登记时钟：2026-12-07 01:54:08 UTC。\n",
+    "root_full_GET": true,
+    "independent_full_GET": true
+  },
+  "read_only_failures": [
+    {
+      "operation": "Root current resource and directory identity read",
+      "process_created": false,
+      "reported_error": "CreateProcess: Rejected(\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\")",
+      "scope": "Error reported by the execution tool before process creation. No shell exit code or native terminal inferred."
+    },
+    {
+      "operation": "One subsequent lightweight root connection/resource read",
+      "process_created": false,
+      "reported_error_excerpt": "failed to query exec-server capabilities: exec-server connection attempt failed; HTTP error: 502 Bad Gateway",
+      "scope": "Excerpt only; the internal websocket URL is omitted. This is not claimed to be the complete original tool payload."
+    }
+  ],
+  "fresh_main": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "claims_total_read": 973,
+  "latest_claims_comment": 7469603807,
+  "other_owner_observations": [
+    {
+      "comment": 7469362071,
+      "owner": "ThirdBatch01",
+      "reported_state": "A1 fourth single opportunity, original session90272, lock acquired and Artinian.Ring command submitted before transmission loss. Command and wrapper terminals and lock release unobserved. UNKNOWN_AFTER_TRANSPORT_LOSS.",
+      "epistemic_scope": "Owner report read from Issue1, not root local process observation."
+    },
+    {
+      "comment": 7469528321,
+      "owner": "NewBatch10",
+      "reported_state": "Source/directory/input preparations reviewed, executor offline; no new native acceptance."
+    },
+    {
+      "comment": 7469603807,
+      "owner": "ThirdBatch07",
+      "reported_state": "Second attempt actual outer exit1, three command results [0,0,-9], remaining39 unrun; child cleanup limitation retained; no inferred OOM cause."
+    }
+  ],
+  "native_v4_decision_created": false,
+  "native_v4_runner_invoked": false,
+  "new_owned_sessions": [],
+  "queued_jobs": [],
+  "automatic_wake_or_retry_created": false,
+  "existing_claims_unchanged": true,
+  "existing_three_direct_agents_only": true,
+  "Theorem1": "OPEN"
+}

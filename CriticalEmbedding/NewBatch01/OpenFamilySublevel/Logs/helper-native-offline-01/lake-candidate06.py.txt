@@ -1,0 +1,1306 @@
+import os, json, fcntl, subprocess, sys, datetime, pathlib, hashlib
+from pathlib import Path
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import stat
+
+ROOT=Path('/workspace/scratch/bba1b095a077')
+WORK=ROOT/'recovery/ah40-ah41-native'
+PACK=WORK/'supporting-evidence/compact-open-extraction-proposal'
+NATIVE_PREP=PACK/'helper-leaf-native-preparation-v4'
+NATIVE=NATIVE_PREP/'candidate-02'
+NATIVE_RUNS=Path('/tmp/b01-helper-native-v4-bba1b095a077')
+NATIVE_SHA='11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4'
+NATIVE_REVIEW_SHA='08393ca7da2659f7bcc5af4cff133f283782eb1b0ad5342824c55974d2107605'
+NATIVE_OBS=WORK/'supporting-evidence/restoration-native-resume-01/actual-launch.json'
+NATIVE_OBS_SHA='92e59e7e2507a8c17d4d7111f872016860b42de7e77b0b83558a5bfaa81d06fb'
+LEAF_SPEC=PACK/'helper-leaf-preparation-v1/INPUTS.json'
+SPEC_SHA='47c29a22771557b7fee3452c573da3823e9534de9b22090a48d88aa093e30dc8'
+NATIVE_INPUT_SHA='f94e7c13b4a7eee89454bb9de39f238887a1eb5384ff1e3c0dabe0b84652b84a'
+HELPER='CriticalEmbedding.NewBatch01.OpenFamilySublevel.CompactToOpen'
+NAME='CriticalEmbedding.NewBatch01.exists_open_power_bound_of_compact_bounds'
+QUERY='AH41COHelperOnlyPublicQuery'
+AX={n:n for n in ('propext','Classical.choice','Quot.sound')}
+AX.update({'Classical.choice.{u}':'Classical.choice','Quot.sound.{u}':'Quot.sound'})
+SUFFIXES=('.olean','.olean.server','.olean.private','.ir.sig','.ir')
+
+def require(ok,message):
+    if not ok: raise ValueError(message)
+
+def digest(raw): return hashlib.sha256(raw).hexdigest()
+
+def raw_identity(raw):
+    return {'bytes':len(raw),'sha256':digest(raw),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+bytes([0])+raw).hexdigest()}
+
+def regular(path):
+    p=Path(path)
+    require(p.is_absolute() and p.resolve(strict=True)==p and stat.S_ISREG(p.stat().st_mode),'UNSAFE_REGULAR '+str(p))
+    return p
+
+def frozen(path,sha):
+    b=regular(path).read_bytes()
+    require(isinstance(sha,str) and re.fullmatch(r'[0-9a-f]{64}',sha) and digest(b)==sha,'FROZEN_INPUT '+str(path))
+    return b
+
+def relname(module,suffix):return module.replace('.','/')+suffix
+
+def decision_ref(ref):
+    p=regular(ref['path'])
+    require(p.is_relative_to(WORK),'REVIEW_PATH_OUTSIDE_RECOVERY')
+    return p,json.loads(frozen(p,ref['sha256']))
+
+def verified_lease_rows(rows,fds,require_contention=True):
+    if len(rows)!=len(fds) or len(rows)!=2:return False
+    for row,fd,(_,dev,ino) in zip(rows,fds,LEASE_SPEC):
+        if (row['fd'],row['device'],row['inode'])!=(fd,dev,ino) or (require_contention and row['fresh_open_blocked'] is not True) or row['inheritable'] is not True:return False
+        bits=row['lock'].split()
+        if len(bits)!=9 or bits[0]!='lock:' or bits[2:5]!=['FLOCK','ADVISORY','WRITE'] or bits[7:]!=['0','EOF']:return False
+        major,minor,identifier=bits[6].split(':')
+        if (int(major,16),int(minor,16),int(identifier))!=(os.major(dev),os.minor(dev),ino):return False
+        if row['flags'] & os.O_ACCMODE!=os.O_RDONLY or row['flags'] & os.O_PATH:return False
+    return True
+
+
+def read_native(args):
+    decision=regular(args.decision)
+    require(decision.is_relative_to(WORK),'ROOT_DECISION_PATH')
+    d=json.loads(frozen(decision,args.decision_sha256))
+    require(d['decision']=='AUTHORIZE_ONE_STANDALONE_HELPER_LAKE_ATTEMPT' and d['label']==args.label
+            and re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}',args.label),'SINGLE_LABEL_DECISION')
+    require(d['runner_sha256']==digest(regular(__file__).read_bytes()) and d['warning_policy_comment']==7465289378,
+            'RUNNER_OR_POLICY')
+    require(all(d[k] is True for k in ('all_four_native_originals_read','complete_types_and_axioms_reviewed',
+            'native_source_and_object_lineage_reviewed','historical_toy_case_read','old_43228_terminal_unknown',
+            'no_combined_gate_credit','no_unresolved_owned_or_unknown_warnings')),'ROOT_READ_REVIEW')
+    require(d['native_runner_sha256']==NATIVE_SHA,'WRONG_NATIVE_RUNNER')
+    frozen(NATIVE/'native-helper-leaf-PREPARED-NOT-RUN.py.txt',NATIVE_SHA)
+    spec=json.loads(frozen(LEAF_SPEC,SPEC_SHA))
+    ns=json.loads(frozen(PACK/'helper-leaf-native-preparation-v1/EXTERNAL_INPUTS.json',NATIVE_INPUT_SHA))
+    # The application must name the original workspace decision as well as its private result.
+    nr=d['native_scheduling_decision']
+    nd_path=regular(nr['path'])
+    require(nd_path.is_relative_to(WORK) and nd_path not in (decision,NATIVE_OBS),'NATIVE_SCHEDULING_DECISION_PATH')
+    nd_raw=frozen(nd_path,nr['sha256']); nd=json.loads(nd_raw)
+    label=nd['run_label']
+    require(isinstance(label,str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,70}',label),'NATIVE_LABEL')
+    p=NATIVE_RUNS/('actual-'+label); locator=NATIVE_PREP/('consumed-'+label+'.jsonl')
+    require(d['native_run']==nd['actual_run']==str(p) and nd['actual_runs']==str(NATIVE_RUNS) and
+            d['native_storage_locator']['path']==nd['permanent_locator']==str(locator),'NATIVE_V4_FIXED_PATHS')
+    audit_ref=d['native_independent_static_review']
+    require(audit_ref['path']==nd['independent_static_review']['path']==str(NATIVE/'independent-runner-review.json') and
+            audit_ref['sha256']==nd['independent_static_review']['sha256']==NATIVE_REVIEW_SHA,'NATIVE_V4_STATIC_REVIEW_REF')
+    audit=json.loads(frozen(NATIVE/'independent-runner-review.json',NATIVE_REVIEW_SHA))
+    require(audit['decision']=='PASS_STATIC_HELPER_NATIVE_V4' and audit['runner_sha256']==NATIVE_SHA,'NATIVE_V4_STATIC_REVIEW')
+    require(nd['schema']=='B01_INDEPENDENT_HELPER_MANUAL_SINGLE_TRY_V4' and
+            nd['decision']=='AUTHORIZE_ONE_IMMEDIATE_HELPER_VERIFICATION' and nd['coordinator']=='root' and
+            nd['original_session_id']==43228 and nd['original_terminal']=='UNKNOWN' and
+            nd['original_runner_sha256']==ns['previous_runner']['sha256'] and
+            nd['scheduling_observation_sha256']==NATIVE_OBS_SHA and nd['runner_sha256']==NATIVE_SHA and
+            nd['input_spec_sha256']==NATIVE_INPUT_SHA and nd['scheduled_lanes_and_modules']==ns['gates'] and
+            type(nd['actual_attempt_limit']) is int and nd['actual_attempt_limit']==1 and
+            nd['preserve_private_actual_until_full_review'] is True,'NATIVE_V4_SINGLE_TRY_DECISION')
+    def directory_identity(path,private=False):
+        st=path.lstat(); mode=stat.S_IMODE(st.st_mode)
+        require(path.resolve(strict=True)==path and stat.S_ISDIR(st.st_mode) and
+                (not private or (st.st_uid==os.geteuid() and mode==0o700)),'NATIVE_V4_DIRECTORY '+str(path))
+        return dict(path=str(path),device=st.st_dev,inode=st.st_ino,uid=st.st_uid,mode=mode)
+    def file_state(st):
+        return (st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_nlink,st.st_size,st.st_mtime_ns,st.st_ctime_ns)
+    def location():
+        return (directory_identity(Path('/tmp')),directory_identity(NATIVE_RUNS,True),
+                directory_identity(p,True),file_state(locator.lstat()))
+    witness=location()
+    tmp,parent,run,_=witness
+    def approved_id(row):
+        return isinstance(row,dict) and set(row)=={'path','device','inode','uid','mode'} and \
+            type(row['path']) is str and all(type(row[k]) is int for k in ('device','inode','uid','mode'))
+    require(approved_id(nd['tmp_parent_identity']) and
+            (nd['private_parent_observed_before_launch'] is None or approved_id(nd['private_parent_observed_before_launch'])),
+            'ILL_TYPED_APPROVED_DIRECTORY_IDENTITY')
+    require(tmp['uid']==0 and (not tmp['mode']&0o022 or tmp['mode']&stat.S_ISVTX) and
+            tmp['device']==parent['device']==run['device']!=WORK.stat().st_dev and
+            run['inode']!=parent['inode'] and tmp==nd['tmp_parent_identity'] and
+            (nd['private_parent_observed_before_launch'] is None or nd['private_parent_observed_before_launch']==parent),
+            'NATIVE_V4_TMP_AND_PRIVATE_ROOT')
+    def owned(path,expected_sha):
+        regular(path); before=path.lstat()
+        require(before.st_uid==os.geteuid() and before.st_nlink==1,'NATIVE_V4_RESULT_OWNERSHIP '+str(path))
+        flags=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC
+        with os.fdopen(os.open(path,flags),'rb') as stream:
+            state=file_state(before)
+            require(file_state(os.fstat(stream.fileno()))==state,'NATIVE_V4_RESULT_CHANGED_AT_OPEN '+str(path))
+            raw=stream.read()
+            require(file_state(os.fstat(stream.fileno()))==state,'NATIVE_V4_RESULT_CHANGED_DURING_READ '+str(path))
+        require(regular(path)==path and file_state(path.lstat())==state and digest(raw)==expected_sha,
+                'NATIVE_V4_RESULT_IDENTITY '+str(path))
+        return raw
+    central=owned(locator,d['native_storage_locator']['sha256'])
+    refs=d['native_files']
+    consumed=set()
+    def content(path):
+        key=str(path.relative_to(p));consumed.add(key)
+        return owned(path,refs[key])
+    def data(path):return json.loads(content(path))
+    require(content(p/'storage-locator.jsonl')==central and content(p/'leaf-scheduling-decision.json')==nd_raw and
+            content(p/'scheduling-observation.json')==frozen(NATIVE_OBS,NATIVE_OBS_SHA),'NATIVE_V4_CONTROL_COPIES')
+    lines=central.splitlines(keepends=True)
+    require(len(lines)==2 and all(line.endswith(b'\n') for line in lines),'NATIVE_V4_TWO_COMPLETE_RECORDS')
+    first=json.loads(lines[0]); nonce=first['attempt_nonce']
+    require(isinstance(nonce,str) and re.fullmatch(r'[0-9a-f]{64}',nonce),'NATIVE_V4_RESERVATION_NONCE')
+    def line(row):return (json.dumps(row,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
+    require(lines[0]==line(dict(schema='B01_HELPER_NATIVE_V4_STORAGE_JSONL',record='LABEL_CONSUMED',
+            label=label,runner_sha256=NATIVE_SHA,decision_sha256=nr['sha256'],tmp_parent=tmp,
+            actual_runs=str(NATIVE_RUNS),actual_run=str(p),permanent_locator=str(locator),euid=os.geteuid(),
+            attempt_nonce=nonce)),'NATIVE_V4_RESERVATION')
+    require(lines[1]==line(dict(record='BOUND_BEFORE_SHARED_LOCKS',reservation=raw_identity(lines[0]),
+            private_root=parent,actual_run=run,controls={'leaf-scheduling-decision.json':{'sha256':nr['sha256']},
+            'scheduling-observation.json':{'sha256':NATIVE_OBS_SHA}})),'NATIVE_V4_BOUND_RESERVATION')
+    pre=data(p/'preflight.json'); end=data(p/'outcome.json')
+    require(pre['storage_locator']==end['storage_locator']==raw_identity(central) and
+            pre['scheduling_decision_sha256']==nr['sha256'] and pre['scheduling_observation_sha256']==NATIVE_OBS_SHA and
+            pre['original43228_terminal']=='UNKNOWN' and pre['original43228_runner_sha256']==nd['original_runner_sha256'],
+            'NATIVE_V4_PREFLIGHT_AND_OUTCOME_STORAGE')
+    require(pre['status']=='ACTUAL_INPUTS_REHASHED_BEFORE_COMMANDS'
+            and pre['expected_modules']==[HELPER,QUERY] and type(pre['planned_commands']) is int and pre['planned_commands']==4
+            and pre['runner_sha256']==NATIVE_SHA and pre['input_spec_sha256']==NATIVE_INPUT_SHA
+            and pre['source_tree_package_pins']==spec['manifest_packages'] and len(spec['manifest_packages'])==10
+            and pre['locks']==[list(x) for x in LEASE_SPEC],'NATIVE_PREFLIGHT')
+    setup=json.loads(frozen(ROOT/ns['runtime_receipt']['path'],ns['runtime_receipt']['sha256']))
+    native_exe=Path(setup['runtime_target'])/'bin/lean'
+    require(str(native_exe.parent.parent)==pre['runtime'],'NATIVE_TOOLCHAIN_PATH')
+    frozen(native_exe,'bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38')
+    for k,file in [('source_graph','pinned-external-source-graph.json'),('external_view','verified-external-view.json')]:
+        b=content(p/file);require(raw_identity(b)==pre[k],'NATIVE_GRAPH_SEAL')
+    require(end['status']=='FOUR_ACTUAL_NATIVE_GATES_MECHANICALLY_COMPLETE_ROOT_FULL_RAW_REVIEW_PENDING'
+            and type(end['actual_lean_commands']) is int and end['actual_lean_commands']==4
+            and type(end['actual_package_gates']) is int and end['actual_package_gates']==0
+            and end['eligible_for_combined_CO_gate_credit'] is False,'NATIVE_FOUR_ACTUAL')
+    source_rows=ns['sources']; transcripts={}
+    external=json.loads(content(p/'verified-external-view.json'))
+    graph=json.loads(content(p/'pinned-external-source-graph.json'))
+    compact=lambda rows:raw_identity(json.dumps(rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode())
+    selection=ns['external_selection'];base_ref=ns['base_view_receipt']
+    base=json.loads(frozen(ROOT/base_ref['path'],base_ref['sha256']))
+    require(len(graph)==selection['source_modules'] and compact(graph)==selection['source_rows_compact_sorted_json'],
+            'NATIVE_FIXED_TRANSITIVE_SOURCE_SELECTION')
+    selected={m:row for m,row in base.items() if m in graph or m.partition('.')[0] in {'Init','Std','Lean','Lake'}}
+    require(len(selected)==selection['pool_modules'] and compact(selected)==selection['selected_baseline_rows_compact_sorted_json']
+            and set(external)==set(selected),'NATIVE_FIXED_BASELINE_POOL')
+    def projected(external_row):
+        return [{'relative':a['relative'],'resolved':a['resolved'],'bytes':a['bytes'],'sha256':a['sha256']} for a in external_row['artifacts']]
+    for m in ns['direct_imports']:
+        require(selected[m]['producer']==external[m]['origin']=='borrowed_cache_same_pinned_package' and
+                projected(selected[m])==external[m]['artifacts'],'NATIVE_BASELINE_DIRECT_ARTIFACTS '+m)
+    for lane in ('author','independent'):
+        base=p/lane; summ=data(base/'summary.json'); mods=[HELPER,QUERY]; out=base/'objects';src=base/'sources';view=base/'view'
+        require(summ['status']=='TWO_REAL_GATES_COMPLETED_PENDING_ROOT_FULL_TYPE_AND_AXIOM_READ' and
+                summ['completed_modules']==summ['planned_modules']==mods and summ['lane']==lane and
+                (summ['source_root'],summ['object_root'],summ['lean_path'])==(str(src),str(out),str(view))
+                and summ['source_and_external_input_spec']==NATIVE_INPUT_SHA,'NATIVE_LANE_SUMMARY')
+        records=[]
+        for n,(m,k) in enumerate(zip(mods,('helper','query')),1):
+            stem=base/(str(n).zfill(3)+'-'+m.replace('.','_')); rp=Path(str(stem)+'.json')
+            rec=data(rp);records.append(str(rp)); relative=relname(m,'.lean'); dst=out/relname(m,'.olean')
+            source=src/relative; row=source_rows[k]; sourceb=frozen(source,row['sha256'])
+            require(raw_identity(sourceb)=={k:row[k] for k in raw_identity(sourceb)} and rec['source']==dict(path=str(source),**raw_identity(sourceb)),'NATIVE_SOURCE')
+            require(rec['module']==m and rec['lane']==lane and rec['strict'] is True and strict_exit(rec['native_exit'],0)
+                    and rec['process_status']=='EXITED' and rec['configured_timeout_seconds']==900
+                    and rec['cwd']==str(src) and rec['lean_path']==str(view)
+                    and rec['argv']==[str(native_exe),'-j1','-DmaxRecDepth=4096','-DmaxHeartbeats=8000000','-DwarningAsError=true','-o',str(dst),relative],'NATIVE_COMMAND')
+            obj=checked_bundle(m,rec['objects'],own=True)
+            require(obj==rec['objects'] and all(regular(a['resolved'])==out/a['relative'] and (view/a['relative']).resolve(strict=True)==out/a['relative'] for a in obj),'NATIVE_LANE_OWN_OBJECTS')
+            raws={}
+            for sk in ('stdout','stderr'):
+                path=Path(str(stem)+'.'+sk); raw=content(path); raws[sk]=raw
+                require(type(rec[sk]['bytes']) is int and rec[sk]=={'path':str(path),'bytes':len(raw),'sha256':digest(raw)},'NATIVE_RAW')
+            if m==HELPER:
+                require(rec['checks']=='STRICT_TARGET_ZERO' and list(rec['imported_objects'])==ns['direct_imports'],'NATIVE_HELPER_IMPORTS')
+                for dep,info in rec['imported_objects'].items():
+                    require(info==external[dep] and info['origin']=='borrowed_cache_same_pinned_package','EXTERNAL_OBJECT_SOURCE')
+                    for a in checked_bundle(dep,info['artifacts']):
+                        require((view/a['relative']).resolve(strict=True)==Path(a['resolved']),'NATIVE_EXACT_EFFECTIVE_INPUT')
+                producer={'origin':lane,'command_receipt':str(rp),'command_sha256':digest(content(rp)),'artifacts':obj}
+            else:
+                require(rec['imported_objects']=={HELPER:producer} and rec['checks']==end['final_states'][lane]=='PASSED_MECHANICAL_CHECKS_PENDING_FULL_ROOT_REVIEW','NATIVE_QUERY_DEPENDENCY')
+                require(raws['stderr']==b'','NATIVE_SINGLETON_QUERY_STDERR')
+                transcript=raws['stdout'].decode(); reports=compare_signature_reports(transcript,raws['stderr'].decode(),[NAME])
+                require(rec['query_reports']==reports and digest(raws['stdout'])==end['report_sha256_by_lane'][lane],'NATIVE_QUERY_REPORT')
+                transcripts[lane]=' '.join(transcript.split())
+        require(summ['command_receipts']==records,'NATIVE_ORDER')
+    require(len(consumed)==21 and consumed==set(refs) and transcripts['author']==transcripts['independent'],'NATIVE_REFERENCE_SEAL_OR_TRANSCRIPT')
+    # This stamp describes only this Lake invocation; native v4 did not archive a locator inode.
+    require(location()==witness and owned(locator,d['native_storage_locator']['sha256'])==central and
+            location()==witness and getattr(args,'_verified_native_v4_location',witness)==witness,
+            'NATIVE_V4_LOCATION_CHANGED_DURING_OR_BETWEEN_INTAKES')
+    args._verified_native_v4_location=witness
+    return d,spec,transcripts['author']
+
+def has_printed_signature(segment, name):
+    # Both #print sig and #check use the declaration name at the head. A colon
+    # inside a binder is not the colon introducing the declaration's type.
+    text = segment.strip()
+    ident = r"[^\W\d][\w']*"
+    universes = r"(?:\.\{\s*" + ident + r"(?:\s*,\s*" + ident + r")*\s*\})?"
+    head = re.match(r"\A(?:theorem[ \t]+)?@?" + re.escape(name) + universes + r"(?=\s|:)", text)
+    if head is None:
+        return False
+    rest = text[head.end():].lstrip()
+    close = {'(': ')', '[': ']', '{': '}', '⦃': '⦄'}
+    while rest and rest[0] in close:
+        stack = []
+        quoted = escaped = False
+        for index, ch in enumerate(rest):
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif ch == '\\':
+                    escaped = True
+                elif ch == '"':
+                    quoted = False
+            elif ch == '"':
+                quoted = True
+            elif ch in close:
+                stack.append(close[ch])
+            elif ch in close.values():
+                if not stack or stack.pop() != ch:
+                    return False
+                if not stack:
+                    rest = rest[index+1:].lstrip()
+                    break
+        else:
+            return False
+    return rest.startswith(':') and not rest.startswith(':=') and bool(rest[1:].strip())
+
+
+def compare_signature_reports(text,errors,names):
+    require(not any(x in text+errors for x in ('sorryAx','⋯','…','[Error pretty printing signature:')),
+            'QUERY_TRUNCATION_OR_NONSTANDARD_PLACEHOLDER')
+    reports=list(re.finditer(r"(?m)^'([^'\n]+)' (?:depends on axioms: \[([^\]]*)\]|(does not depend on any axioms))[ \t]*$",text))
+    require([m[1] for m in reports]==names,'QUERY_REPORT_NAME_COUNT_OR_ORDER')
+    last=0; result=[]
+    for m in reports:
+        name=m[1]; signature=text[last:m.start()]
+        require(has_printed_signature(signature,name),
+                'MISSING_ACTUAL_PRINTED_TYPE '+name)
+        tokens=[] if m[3] else [s.strip() for s in m[2].split(',')]
+        require(all(s in AX for s in tokens),'UNRECOGNIZED_AXIOM '+name)
+        normalized=[AX[s] for s in tokens]
+        require(len(normalized)==len(set(normalized)),'DUPLICATE_AXIOM '+name)
+        result.append(dict(full_name=name,report_verbatim=m[0],raw_tokens=tokens,normalized=normalized,
+                           complete_type_pending_root_read=True))
+        last=m.end()
+    return result
+
+
+
+def checked_bundle(mod,artifacts,own=False):
+    present={}; main=Path(relname(mod,'.olean'))
+    for a in artifacts:
+        source=Path(a.get('resolved',a.get('path','')))
+        require(source.is_file(),'MISSING_OBJECT '+str(source))
+        if own:
+            require(not source.is_symlink() and source.stat().st_nlink==1,'OWN_OBJECT_NOT_SINGLE_REGULAR '+str(source))
+        source=source.resolve(strict=True)
+        require(stat.S_ISREG(source.stat().st_mode),'OBJECT_NOT_REGULAR '+str(source))
+        rel=Path(a.get('relative',relname(mod,'')+source.name[len(main.stem):]))
+        match=next((suffix for suffix in SUFFIXES if rel==Path(relname(mod,suffix))),None)
+        require(match is not None and match not in present,'OBJECT_BUNDLE_NAME_MISMATCH '+str(rel))
+        require(source.name==rel.name,'OBJECT_SUFFIX_PATH_MISMATCH '+str(source))
+        require(source.stat().st_size==a['bytes'],'OBJECT_SIZE '+str(source))
+        with source.open('rb') as f:
+            digest=hashlib.file_digest(f,'sha256').hexdigest()
+        require(digest==a['sha256'],'OBJECT_HASH '+str(source))
+        present[match]=dict(relative=str(rel),resolved=str(source),bytes=a['bytes'],sha256=digest)
+    require('.olean' in present and ('.olean.server' in present)==('.olean.private' in present)
+            and ('.ir.sig' in present)==('.ir' in present),'INCOMPLETE_BUNDLE '+mod)
+    main_source=Path(present['.olean']['resolved'])
+    for suffix in SUFFIXES:
+        q=main_source.with_suffix(suffix)
+        require(q.is_file()==(suffix in present),'UNRECORDED_COMPANION '+str(q))
+        if suffix in present:
+            require(q.resolve(strict=True)==Path(present[suffix]['resolved']),'COMPANION_ORIGIN '+str(q))
+    return list(present.values())
+
+def strict_exit(value, expected):
+    return type(value) is int and value==expected
+
+def utc_stamp(text):
+    value=datetime.datetime.fromisoformat(text)
+    require(value.tzinfo is not None,'EXPECTED_TIMEZONE')
+    return value
+
+def check_historical_toy_case(d):
+    """One separately captured, fixed Python-only experiment. No production lock, network filter or Lean claim."""
+    loc=PACK/'helper-leaf-lake-preparation-v1'
+    path=loc/'fd-fixture-01'
+    known={
+        'actual-tool-invocation.json':'bdfba111218f9aed50671d958b4343f72f6fb4b3871cf5c5b42018d6682c6629',
+        'report.json':'ea07513895a828fc4825a9654c4a544a5fd9366a1026fe1df0331229efea4ff2',
+        'child.py':'e60916f2b0c9955b5ed17ad943241d71c8d20580ec5a9becfcbf90ecc7ad4ed0',
+        'positive/record.json':'a5758a7c8a08207631b1ccdd384222bcf94d927c11721092e3d518a1d6a4fa85',
+        'negative-extra-fd/record.json':'d410a2572bb081e0df1daf31856a0338023c3581ba84f828b2f67ac3012b8aa8'}
+    require(d['private_lifecycle_case']=={'path':str(path/'report.json'),'sha256':known['report.json']},'WRONG_TOY_CASE')
+    blobs={k:frozen(path/k,h) for k,h in known.items()}
+    script=loc/'fd-fixture-01.py'
+    source=frozen(script,'2026bc4ba4c4ad930007c8e0d1f61c8f159d02bebce7d59cd7b902d429dd3911')
+    inv=json.loads(blobs['actual-tool-invocation.json'])
+    ret=inv['tool_return']; r=json.loads(blobs['report.json'])
+    pos=json.loads(blobs['positive/record.json']);neg=json.loads(blobs['negative-extra-fd/record.json'])
+    require(strict_exit(ret['exit_code'],0) and json.loads(ret['output'])==r and str(script) in inv['command'] and
+            r['cases']==[pos,neg] and r['source']==raw_identity(source) and r['child_source']==raw_identity(blobs['child.py'])
+            and r['pass'] is True and r['production_qualification'] is False and strict_exit(r['Lean_or_Lake_commands'],0),
+            'TOY_RAW_TOOL_AND_SOURCE_BINDING')
+    require(strict_exit(pos['exit_code'],0) and strict_exit(neg['exit_code'],76),'TOY_EXPECTED_EXIT_CODES')
+    for x in (pos,neg):
+        expected=x['expected']
+        require(x['pass'] is True and x['production_locks'] is False and strict_exit(x['Lean_or_Lake_commands'],0)
+                and len(expected)==2 and len({(e['dev'],e['ino']) for e in expected})==2 and
+                all((e['dev'],e['ino']) not in [(dev,ino) for _,dev,ino in LEASE_SPEC] for e in expected)
+                and x['argv'][:10]==['/usr/bin/bwrap','--die-with-parent','--ro-bind','/','/','--proc','/proc','--dev','/dev','--']
+                and x['argv'][-2]==str(path/'child.py') and json.loads(x['argv'][-1])==expected and x['stderr']=='',
+                'TOY_INVOCATION_AND_INODES')
+    require(pos['first']['status']=='READY' and pos['after_caller_close']['status']=='HELD_AFTER_CALLER_CLOSE'
+            and pos['first']['fds']==pos['after_caller_close']['fds'] and pos['last']['status']=='COPIES_CLOSED'
+            and [e['status'] for e in pos['competition_while_child_live']]==['BUSY','BUSY']
+            and [e['status'] for e in pos['competition_after_child_exit']]==['ACQUIRED','ACQUIRED']
+            and utc_stamp(pos['started_utc'])<=utc_stamp(pos['caller_copies_closed_utc'])<=utc_stamp(pos['ended_utc']),
+            'TOY_LAST_REFERENCE_OBSERVATIONS')
+    for e,x in zip(pos['expected'],pos['after_caller_close']['fds']):
+        require(all(x[k]==e[k] for k in ('fd','dev','ino')) and x['inheritable'] is True and x['access']=='O_RDONLY'
+                and re.search(r'(?m)^lock:\s+\d+: FLOCK\s+ADVISORY\s+WRITE\s+\d+\s+'+
+                              format(os.major(e['dev']),'x')+':'+format(os.minor(e['dev']),'x')+':'+str(e['ino'])+
+                              r' 0 EOF$',x['fdinfo']) is not None,'TOY_HELD_FDINFO')
+    require(neg['first']=={'status':'UNEXPECTED_FD_REJECTED','unexpected':neg['passed_fds'][2:]}
+            and len(neg['passed_fds'])==3 and neg['passed_fds'][:2]==[e['fd'] for e in neg['expected']],
+            'TOY_WRONG_NEGATIVE_CASE')
+    return known['report.json']
+
+def check_readiness(d, guard_text, probe_text, inner_text, worker_text):
+    """Static code review and a separate historical Python-only case. No completed Lake result is an input."""
+    toy_sha=check_historical_toy_case(d)
+    required={'reviewed_all_candidate03_sources','historical_toy_case_read','one_production_negative_zero_Lean',
+              'require_in_band_transport_before_accepting_each_gate','no_duplicate_real_Lake_qualification'}
+    require(all(d[k] is True for k in required),'OPERATOR_SINGLE_SCOPE_REVIEW')
+    rev=d['candidate03_independent_full_review']
+    p=regular(rev['path'])
+    review=json.loads(frozen(p,rev['sha256']))
+    require(p.is_relative_to(PACK/'helper-leaf-lake-preparation-v1') and
+            review['decision'].startswith('PASS') and review['review_scope']['main']['sha256']==d['runner_sha256'],'INDEPENDENT_REVIEW_NOT_BOUND_TO_RUNNER')
+    texts={'guard':guard_text,'probe':probe_text,'inner':inner_text,'worker':worker_text}
+    require(d['reviewed_embedded_source_sha256']=={k:digest(v.encode()) for k,v in texts.items()},'ROOT_CODE_BINDING')
+    ex=d['reviewed_real_executables']
+    require(set(ex)=={'python','bwrap','sh','flock','lake','lean'},'TOOL_IDENTITY_SET')
+    for q in ex.values(): frozen(q['path'],q['sha256'])
+    return {'toy_B':toy_sha,'real_executables':ex,'review':rev}
+
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import time
+
+def leaf_need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def proc_key(pid):
+    raw = (Path('/proc')/str(pid)/'stat').read_bytes()
+    head, tail = raw.rsplit(b') ', 1)
+    fields = tail.split()
+    leaf_need(int(head.split(b' (',1)[0]) == pid, 'PROC_ID_CHANGED')
+    return {'pid':pid, 'start_ticks':fields[19].decode('ascii'), 'ppid':int(fields[1])}
+
+def proc_event(pid, phase, *, rootdir=None, casetag=None):
+    """Observe this PID and both descriptors. An unavailable observation is an error."""
+    proc = Path('/proc')/str(pid)
+    before = proc_key(pid)
+    actual = proc/'exe'
+    exe = actual.stat()
+    cmd = (proc/'cmdline').read_bytes()
+    leaf_need(cmd.endswith(bytes([0])), 'UNREADABLE_CMDLINE')
+    av = [os.fsdecode(x) for x in cmd[:-1].split(bytes([0]))]
+    executable = os.readlink(actual)
+    executable_sha = hashlib.sha256(actual.read_bytes()).hexdigest()
+    anchor = int(os.environ['B01_LEAF_COORDINATOR_PID'])
+    chain = [before]
+    while chain[-1]['pid'] != anchor:
+        parent = chain[-1]['ppid']
+        leaf_need(parent > 0 and parent not in {k['pid'] for k in chain} and len(chain)<64,'COORDINATOR_NOT_IN_ANCESTRY')
+        chain.append(proc_key(parent))
+    fds = [int(n) for n in os.environ['B01_LEAF_LEASE_FDS'].split(',')]
+    leaf_need(len(fds)==2 and len(set(fds))==2 and min(fds)>2,'FD_LIST')
+    rows = []
+    for fd, (_, dev, ino) in zip(fds, LEASE_SPEC):
+        st = (proc/'fd'/str(fd)).stat()
+        raw = (proc/'fdinfo'/str(fd)).read_text()
+        lines = [s.split() for s in raw.splitlines() if s.startswith('lock:')]
+        flags = [s.split() for s in raw.splitlines() if s.startswith('flags:')]
+        leaf_need(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino) and len(lines)==len(flags)==1,'PROC_LEASE_IDENTITY')
+        mode = int(flags[0][-1],8)
+        leaf_need(mode & os.O_ACCMODE==os.O_RDONLY and not (mode & os.O_PATH),'PROC_LEASE_ACCESS')
+        lock = lines[0]
+        leaf_need(len(lock)==9 and lock[2:5]==['FLOCK','ADVISORY','WRITE'] and lock[7:]==['0','EOF'],'PROC_EXCLUSIVE_LEASE')
+        maj, mi, node = lock[6].split(':')
+        leaf_need((int(maj,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),'PROC_LEASE_INODE')
+        rows.append(dict(fd=fd,device=dev,inode=ino,fdinfo=raw))
+    root = rootdir if rootdir is not None else Path(os.environ['B01_LAKE_ROOT'])
+    layout = root/'layout.json'
+    event = dict(role=phase, run=os.environ['B01_LEAF_RUN'], tag=casetag if casetag is not None else os.environ['B01_OFFLINE_GUARD_TAG'],
+        boot_id_sha256=hashlib.sha256(Path('/proc/sys/kernel/random/boot_id').read_bytes()).hexdigest(),
+        pidns=os.readlink(proc/'ns/pid'), root=str(root), acquisition=os.environ['B01_LEAF_ACQUISITION'],
+        observer_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        cwd=os.readlink(proc/'cwd'), layout_sha256=hashlib.sha256(layout.read_bytes()).hexdigest(),
+        monotonic_ns=time.monotonic_ns(), pid=pid,start_ticks=before['start_ticks'],
+        ppid=before['ppid'],chain=chain, argv=av,cmdline_b64=base64.b64encode(cmd).decode('ascii'),
+        exe=executable,exe_device=exe.st_dev,exe_inode=exe.st_ino,exe_sha256=executable_sha,leases=rows,
+        netns=os.readlink(proc/'ns/net'),mntns=os.readlink(proc/'ns/mnt'))
+    leaf_need(before==proc_key(pid) and exe.st_ino==actual.stat().st_ino and
+              exe.st_dev==actual.stat().st_dev and cmd==(proc/'cmdline').read_bytes(),'PROC_CHANGED_DURING_SNAPSHOT')
+    return event
+
+def sidecar_record(root, tag, role, data):
+    """Each named immutable record is published after its bytes are closed."""
+    path=root/'state'/('transport-'+tag+'-'+role+'.json')
+    tmp=path.with_suffix('.new')
+    with tmp.open('x',encoding='utf8') as stream:
+        json.dump(data,stream,indent=2)
+        stream.write('\n')
+    os.link(tmp,path)
+    tmp.unlink()
+    return path
+
+def seal_gate_transport(R, runtime, tag, gate, evidence, rec, gr, witness, bwrap_event, layout_sha,
+                        guard_actual, package_sources, acquisition, times, gate_logs):
+    def check(ok, reason):require(ok,'IN_BAND_'+reason)
+    def pair(event):return (event['pid'],event['start_ticks'])
+    def chain(event):return [pair(x) for x in event['chain']]
+    def is_below(event,parent):return pair(parent) in chain(event)
+    def verify(event,role,exe_sha,want_args=None):
+        script=('guard' if role=='guard-pre-exec' else 'inner' if role in ('inner-after-exec','gate-lake','probe-lake') else 'probe' if role in ('inside-lake-env','probe-lake-parent') else 'worker' if role=='worker-after-flock' else None)
+        check(event['observer_script_sha256']==(package_sources[script] if script else decision['runner_sha256']) and
+              event['acquisition']==os.environ['B01_LEAF_ACQUISITION'],role+'_SCRIPT_ACQUISITION')
+        check(event['role']==role and event['tag']==tag and event['run']==request.label and event['root']==str(R)
+              and event['layout_sha256']==layout_sha and event['exe_sha256']==exe_sha and
+              event['netns']==entry_network_namespace and event['mntns']==rec['inner_receipt']['mount_namespace'] and
+              times[0]<=event['monotonic_ns']<=times[1] and chain(event)[-1]==pair(acquisition)
+              and chain(event)[0]==pair(event) and pair(bwrap_event) in chain(event),role+'_IDENTITY')
+        cmd=base64.b64decode(event['cmdline_b64'],validate=True)
+        check(cmd.endswith(bytes([0])) and event['argv']==[os.fsdecode(s) for s in cmd[:-1].split(bytes([0]))]
+              and (want_args is None or event['argv']==want_args),role+'_CMDLINE')
+        check([x['fd'] for x in event['leases']]==fds,role+'_FD_NUMBERS')
+        for row,(_,dev,ino) in zip(event['leases'],LEASE_SPEC):
+            info=row['fdinfo'].splitlines()
+            lock=[s.split() for s in info if s.startswith('lock:')]
+            flags=[s.split()[-1] for s in info if s.startswith('flags:')]
+            check((row['device'],row['inode'])==(dev,ino) and len(lock)==len(flags)==1 and
+                  int(flags[0],8)&os.O_ACCMODE==os.O_RDONLY and not(int(flags[0],8)&os.O_PATH),role+'_FD_ID')
+            lk=lock[0]; check(len(lk)==9 and lk[2:5]==['FLOCK','ADVISORY','WRITE'] and lk[7:]==['0','EOF'],role+'_FLOCK')
+            a,b,c=lk[6].split(':'); check((int(a,16),int(b,16),int(c))==(os.major(dev),os.minor(dev),ino),role+'_LOCK_INODE')
+    ir=rec['inner_receipt']; evdir=gate_logs/('transport-'+tag)
+    evdir.mkdir(exist_ok=False)
+    def archive(path,out):
+        buf=path.read_bytes(); (evdir/out).write_bytes(buf); return raw_identity(buf)
+    bound={}
+    bound['guard']=archive(guard_actual,'guard.json')
+    for filename in ('receipt.json','probe.json','probe.stdout','probe.stderr','probe-report.json',
+                     'launcher.json','launcher.stdout','launcher.stderr','gate.json','gate.stdout','gate.stderr'):
+        bound[filename]=archive(evidence/filename,filename)
+    bound['observer']=archive(witness,'external-lean-observations.json')
+    for side in ('stdout','stderr'):
+        bound['bwrap.'+side]=archive(gate_logs/(tag+'.'+side),'bwrap.'+side)
+        check(bound['bwrap.'+side]['sha256']==rec[side+'_sha256'] and
+              bound['bwrap.'+side]['bytes']==rec[side+'_bytes'],'BWRAP_STREAM')
+    pack={'run':request.label,'tag':tag,'gate':gate,'bwrap_spawn':bwrap_event,'coordinator':acquisition,
+          'case_id':digest(json.dumps([request.label,tag,rec['argv'],layout_sha,os.environ['B01_LEAF_ACQUISITION']],separators=(',',':')).encode()),
+          'bwrap_argv':rec['argv'],'bwrap_actual_exit':rec['outer_exit_code'],'inner_guard':bound['guard'],
+          'script_sha256':package_sources,'layout_sha256':layout_sha,'capture_window_ns':times,'raw':bound}
+    # Archive all pre-exec markers independently, even if a later comparison fails.
+    paths={}
+    for path in (R/'state/lease-witness').glob('*.json'):
+        data=json.loads(path.read_bytes())
+        if data['tag']==tag:
+            paths[path.name]=data;bound['worker/'+path.name]=archive(path,'pre-'+path.name)
+    (evdir/'collector.json').write_text(json.dumps(pack,indent=2)+'\n')
+    root_python=hashlib.sha256(Path('/usr/bin/python3').read_bytes()).hexdigest()
+    read_exec=lambda n:hashlib.sha256((runtime/'bin'/n).read_bytes()).hexdigest()
+    av=rec['argv']; pos=av.index('--')+1; payload=gr['payload_argv']
+    guard=gr['event']; inner=ir['event']; probe=json.loads((evidence/'probe-report.json').read_bytes())['event']
+    verify(guard,'guard-pre-exec',root_python,av[pos:])
+    verify(inner,'inner-after-exec',root_python,payload)
+    check(gr['pid']==guard['pid'] and pair(guard)==pair(inner) and
+          guard['monotonic_ns']<=inner['monotonic_ns'] and guard_actual==R/'state'/('offline-guard-'+tag+'.json'),
+          'GUARD_TO_INNER_EXEC')
+    for name in ('probe','gate'):
+        child=ir[name]['lake_event']; verify(child,name+'-lake',read_exec('lake'),ir[name]['argv'])
+        check(child['pid']==ir[name]['pid']==ir[name]['pgid'] and child['ppid']==inner['pid'] and
+              chain(child)[1]==pair(inner) and inner['monotonic_ns']<=child['monotonic_ns'],name+'_LAKE_CHILD')
+    verify(probe,'inside-lake-env',root_python,['/usr/bin/python3',str(R/'inside-probe.py')])
+    probe_lake=json.loads((evidence/'probe-report.json').read_bytes())['parent_lake_event']
+    verify(probe_lake,'probe-lake-parent',read_exec('lake'),ir['probe']['argv'])
+    check(probe['ppid']==probe_lake['pid'] and pair(probe_lake)==pair(ir['probe']['lake_event']) and is_below(probe,ir['probe']['lake_event']) and probe['monotonic_ns']<=ir['gate']['lake_event']['monotonic_ns'],
+          'PROBE_BEFORE_GATE')
+    observations=json.loads(witness.read_bytes())
+    check(not observations['errors'] and not observations['missing'] and set(observations['found'])==set(paths)
+          and bool(paths),'COMPLETE_POST_EXEC_OBSERVATIONS')
+    for name,found in observations['found'].items():
+        m=paths[name]; pre=m['event']; post=found['event']; binary=m['binary']
+        check(binary in ('lean','leanir'),'BINARY')
+        verify(pre,'worker-after-flock',root_python,['/usr/bin/python3','-I','-S','-B',str(R/'worker-witness.py'),*m['argv']])
+        verify(post,'external-real-'+binary,read_exec(binary),m['argv'])
+        check(pair(pre)==pair(post)==(m['pid'],m['start_ticks']) and pre['monotonic_ns']<=post['monotonic_ns'] and
+              is_below(pre,ir['gate']['lake_event']) and is_below(post,ir['gate']['lake_event']) and
+              m['argv'][0]==str(R/'true-dist/bin'/binary),'REAL_EXEC_SAME_WORKER')
+    return pack
+
+
+import fcntl
+import os
+import re
+import stat
+
+LEASE_SPEC = (('/workspace/shared/critical-lean-build.lock', 65040, 934756),
+              ('/workspace/shared/lean435-build.lock', 65040, 934757))
+
+
+def checked_leases(*, contend=False, child=True):
+    encoded = os.environ['B01_LEAF_LEASE_FDS']
+    if re.fullmatch(r'[0-9]+,[0-9]+', encoded) is None:
+        raise RuntimeError('BAD_LEASE_DESCRIPTOR_LIST')
+    fds = tuple(int(item) for item in encoded.split(','))
+    if min(fds) <= 2 or fds[0] == fds[1]:
+        raise RuntimeError('INVALID_LEASE_DESCRIPTOR_NUMBERS')
+    observations = []
+    for fd, (path, device, inode) in zip(fds, LEASE_SPEC):
+        original = os.stat(path, follow_symlinks=False)
+        current = os.fstat(fd)
+        flags = fcntl.fcntl(fd, fcntl.F_GETFL)
+        if (not stat.S_ISREG(original.st_mode) or not stat.S_ISREG(current.st_mode)
+                or (original.st_dev, original.st_ino) != (device, inode)
+                or (current.st_dev, current.st_ino) != (device, inode)
+                or flags & os.O_ACCMODE != os.O_RDONLY or flags & os.O_PATH
+                or child and not os.get_inheritable(fd)):
+            raise RuntimeError('INHERITED_LEASE_IDENTITY ' + path)
+        rows = [s.split() for s in open('/proc/self/fdinfo/' + str(fd), encoding='ascii')
+                if s.startswith('lock:')]
+        if len(rows) != 1 or len(rows[0]) != 9:
+            raise RuntimeError('MISSING_OR_AMBIGUOUS_LEASE_FDINFO ' + path)
+        row = rows[0]
+        if row[2:5] != ['FLOCK', 'ADVISORY', 'WRITE'] or row[7:] != ['0', 'EOF']:
+            raise RuntimeError('NOT_WHOLE_FILE_EXCLUSIVE_FLOCK ' + path)
+        major, minor, ino = row[6].split(':')
+        if (int(major,16), int(minor,16), int(ino)) != (os.major(device),os.minor(device),inode):
+            raise RuntimeError('FDINFO_LEASE_DEVICE_OR_INODE ' + path)
+        if contend:
+            probe_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+            try:
+                pstat = os.fstat(probe_fd)
+                if (pstat.st_dev, pstat.st_ino) != (device,inode):
+                    raise RuntimeError('FRESH_LOCK_PATH_CHANGED ' + path)
+                try:
+                    fcntl.flock(probe_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    pass
+                else:
+                    raise RuntimeError('FRESH_DESCRIPTION_UNEXPECTEDLY_ACQUIRED ' + path)
+            finally:
+                os.close(probe_fd)
+        observations.append(dict(fd=fd, device=device, inode=inode, flags=flags,
+                                 inheritable=os.get_inheritable(fd), lock=' '.join(row),
+                                 fresh_open_blocked=True if contend else None))
+    return fds, observations
+
+def observe_during(callback,R,runtime,tag):
+    # Observe only PIDs explicitly announced by this run's after-flock worker.
+    # A missed short-lived process yields no credit. Never infer observation from argv.
+    import threading
+    import time
+    directory=R/'state/lease-witness'
+    evidence=R/'state'/('observed-'+tag+'.json')
+    stop=threading.Event(); found={}; errors=[]
+    def sample():
+        for marker in directory.glob('*.json'):
+            if marker.name in found: continue
+            data=json.loads(marker.read_bytes())
+            if data['tag']!=tag: continue
+            pid=data['pid']; proc=Path('/proc')/str(pid)
+            try:
+                proc_id=(proc/'stat').read_text().rsplit(')',1)[1].split()[19]
+                if proc_id!=data['start_ticks']: continue
+                executable=proc/'exe'; actual=runtime/'bin'/data['binary']
+                if not executable.samefile(actual): continue
+                cmdline=(proc/'cmdline').read_bytes().split(bytes([0]));observed_argv=[os.fsdecode(v) for v in cmdline if v]
+                if observed_argv!=data['argv']:continue
+                seen=[]
+                for fd,(path,dev,ino) in zip(data['fds'],LEASE_SPEC):
+                    st=(proc/'fd'/str(fd)).stat()
+                    fdinfo=(proc/'fdinfo'/str(fd)).read_text().splitlines()
+                    locks=[line.split() for line in fdinfo if line.startswith('lock:')]
+                    flags=[line.split()[-1] for line in fdinfo if line.startswith('flags:')]
+                    require(len(locks)==len(flags)==1 and stat.S_ISREG(st.st_mode) and
+                            (st.st_dev,st.st_ino)==(dev,ino) and
+                            int(flags[0],8)&os.O_ACCMODE==os.O_RDONLY and not(int(flags[0],8)&os.O_PATH),
+                            'REAL_WORKER_WRONG_OPEN_FILE')
+                    row=locks[0];require(len(row)==9 and row[2:5]==['FLOCK','ADVISORY','WRITE'] and
+                                         row[7:]==['0','EOF'],'REAL_WORKER_NO_EXCLUSIVE_FLOCK')
+                    ma,mi,node=row[6].split(':')
+                    require((int(ma,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),'REAL_WORKER_BAD_LOCK_INODE')
+                    seen.append({'fd':fd,'device':dev,'inode':ino,'fdinfo':fdinfo})
+                require(len(seen)==2 and data['fds']==[int(n) for n in os.environ['B01_LEAF_LEASE_FDS'].split(',')],'REAL_WORKER_FD_PAIR')
+                if (proc/'stat').read_text().rsplit(')',1)[1].split()[19]!=proc_id or not executable.samefile(actual):continue
+                post=proc_event(pid,'external-real-'+data['binary'],rootdir=R,casetag=tag)
+                found[marker.name]={'event':post,'tag':tag,'pid':pid,'actual_executable':str(actual),
+                                    'executable_sha256':digest(actual.read_bytes()),'argv':observed_argv,'start_ticks':proc_id,'leases':seen}
+            except (FileNotFoundError,ProcessLookupError):continue
+    def watch():
+        try:
+            while not stop.is_set():
+                sample();stop.wait(.005)
+            sample()
+        except BaseException as ex:errors.append(repr(ex))
+    thread=threading.Thread(target=watch,name='current-leaf-worker-evidence')
+    thread.start()
+    try:
+        return callback()
+    finally:
+        stop.set();thread.join()
+        markers={p.name for p in directory.glob('*.json') if json.loads(p.read_bytes())['tag']==tag}
+        with evidence.open('x') as f:json.dump({'tag':tag,'found':found,'missing':sorted(markers-found.keys()),'errors':errors},f,indent=2)
+
+
+def verify_observed(R,tag,needs_worker):
+    data=json.loads((R/'state'/('observed-'+tag+'.json')).read_bytes())
+    return (data['tag']==tag and not data['errors'] and not data['missing']
+            and (not needs_worker or any(v['actual_executable'].endswith('/lean') for v in data['found'].values())))
+
+PROBE_SOURCE='import fcntl\nimport os\nimport re\nimport stat\n\nLEASE_SPEC = ((\'/workspace/shared/critical-lean-build.lock\', 65040, 934756),\n              (\'/workspace/shared/lean435-build.lock\', 65040, 934757))\n\n\ndef checked_leases(*, contend=False, child=True):\n    encoded = os.environ[\'B01_LEAF_LEASE_FDS\']\n    if re.fullmatch(r\'[0-9]+,[0-9]+\', encoded) is None:\n        raise RuntimeError(\'BAD_LEASE_DESCRIPTOR_LIST\')\n    fds = tuple(int(item) for item in encoded.split(\',\'))\n    if min(fds) <= 2 or fds[0] == fds[1]:\n        raise RuntimeError(\'INVALID_LEASE_DESCRIPTOR_NUMBERS\')\n    observations = []\n    for fd, (path, device, inode) in zip(fds, LEASE_SPEC):\n        original = os.stat(path, follow_symlinks=False)\n        current = os.fstat(fd)\n        flags = fcntl.fcntl(fd, fcntl.F_GETFL)\n        if (not stat.S_ISREG(original.st_mode) or not stat.S_ISREG(current.st_mode)\n                or (original.st_dev, original.st_ino) != (device, inode)\n                or (current.st_dev, current.st_ino) != (device, inode)\n                or flags & os.O_ACCMODE != os.O_RDONLY or flags & os.O_PATH\n                or child and not os.get_inheritable(fd)):\n            raise RuntimeError(\'INHERITED_LEASE_IDENTITY \' + path)\n        rows = [s.split() for s in open(\'/proc/self/fdinfo/\' + str(fd), encoding=\'ascii\')\n                if s.startswith(\'lock:\')]\n        if len(rows) != 1 or len(rows[0]) != 9:\n            raise RuntimeError(\'MISSING_OR_AMBIGUOUS_LEASE_FDINFO \' + path)\n        row = rows[0]\n        if row[2:5] != [\'FLOCK\', \'ADVISORY\', \'WRITE\'] or row[7:] != [\'0\', \'EOF\']:\n            raise RuntimeError(\'NOT_WHOLE_FILE_EXCLUSIVE_FLOCK \' + path)\n        major, minor, ino = row[6].split(\':\')\n        if (int(major,16), int(minor,16), int(ino)) != (os.major(device),os.minor(device),inode):\n            raise RuntimeError(\'FDINFO_LEASE_DEVICE_OR_INODE \' + path)\n        if contend:\n            probe_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n            try:\n                pstat = os.fstat(probe_fd)\n                if (pstat.st_dev, pstat.st_ino) != (device,inode):\n                    raise RuntimeError(\'FRESH_LOCK_PATH_CHANGED \' + path)\n                try:\n                    fcntl.flock(probe_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except BlockingIOError:\n                    pass\n                else:\n                    raise RuntimeError(\'FRESH_DESCRIPTION_UNEXPECTEDLY_ACQUIRED \' + path)\n            finally:\n                os.close(probe_fd)\n        observations.append(dict(fd=fd, device=device, inode=inode, flags=flags,\n                                 inheritable=os.get_inheritable(fd), lock=\' \'.join(row),\n                                 fresh_open_blocked=True if contend else None))\n    return fds, observations\n\nfrom pathlib import Path\nimport os,json,hashlib,subprocess\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport time\n\ndef leaf_need(ok, message):\n    if not ok:\n        raise ValueError(message)\n\ndef proc_key(pid):\n    raw = (Path(\'/proc\')/str(pid)/\'stat\').read_bytes()\n    head, tail = raw.rsplit(b\') \', 1)\n    fields = tail.split()\n    leaf_need(int(head.split(b\' (\',1)[0]) == pid, \'PROC_ID_CHANGED\')\n    return {\'pid\':pid, \'start_ticks\':fields[19].decode(\'ascii\'), \'ppid\':int(fields[1])}\n\ndef proc_event(pid, phase, *, rootdir=None, casetag=None):\n    """Observe this PID and both descriptors. An unavailable observation is an error."""\n    proc = Path(\'/proc\')/str(pid)\n    before = proc_key(pid)\n    actual = proc/\'exe\'\n    exe = actual.stat()\n    cmd = (proc/\'cmdline\').read_bytes()\n    leaf_need(cmd.endswith(bytes([0])), \'UNREADABLE_CMDLINE\')\n    av = [os.fsdecode(x) for x in cmd[:-1].split(bytes([0]))]\n    executable = os.readlink(actual)\n    executable_sha = hashlib.sha256(actual.read_bytes()).hexdigest()\n    anchor = int(os.environ[\'B01_LEAF_COORDINATOR_PID\'])\n    chain = [before]\n    while chain[-1][\'pid\'] != anchor:\n        parent = chain[-1][\'ppid\']\n        leaf_need(parent > 0 and parent not in {k[\'pid\'] for k in chain} and len(chain)<64,\'COORDINATOR_NOT_IN_ANCESTRY\')\n        chain.append(proc_key(parent))\n    fds = [int(n) for n in os.environ[\'B01_LEAF_LEASE_FDS\'].split(\',\')]\n    leaf_need(len(fds)==2 and len(set(fds))==2 and min(fds)>2,\'FD_LIST\')\n    rows = []\n    for fd, (_, dev, ino) in zip(fds, LEASE_SPEC):\n        st = (proc/\'fd\'/str(fd)).stat()\n        raw = (proc/\'fdinfo\'/str(fd)).read_text()\n        lines = [s.split() for s in raw.splitlines() if s.startswith(\'lock:\')]\n        flags = [s.split() for s in raw.splitlines() if s.startswith(\'flags:\')]\n        leaf_need(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino) and len(lines)==len(flags)==1,\'PROC_LEASE_IDENTITY\')\n        mode = int(flags[0][-1],8)\n        leaf_need(mode & os.O_ACCMODE==os.O_RDONLY and not (mode & os.O_PATH),\'PROC_LEASE_ACCESS\')\n        lock = lines[0]\n        leaf_need(len(lock)==9 and lock[2:5]==[\'FLOCK\',\'ADVISORY\',\'WRITE\'] and lock[7:]==[\'0\',\'EOF\'],\'PROC_EXCLUSIVE_LEASE\')\n        maj, mi, node = lock[6].split(\':\')\n        leaf_need((int(maj,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),\'PROC_LEASE_INODE\')\n        rows.append(dict(fd=fd,device=dev,inode=ino,fdinfo=raw))\n    root = rootdir if rootdir is not None else Path(os.environ[\'B01_LAKE_ROOT\'])\n    layout = root/\'layout.json\'\n    event = dict(role=phase, run=os.environ[\'B01_LEAF_RUN\'], tag=casetag if casetag is not None else os.environ[\'B01_OFFLINE_GUARD_TAG\'],\n        boot_id_sha256=hashlib.sha256(Path(\'/proc/sys/kernel/random/boot_id\').read_bytes()).hexdigest(),\n        pidns=os.readlink(proc/\'ns/pid\'), root=str(root), acquisition=os.environ[\'B01_LEAF_ACQUISITION\'],\n        observer_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n        cwd=os.readlink(proc/\'cwd\'), layout_sha256=hashlib.sha256(layout.read_bytes()).hexdigest(),\n        monotonic_ns=time.monotonic_ns(), pid=pid,start_ticks=before[\'start_ticks\'],\n        ppid=before[\'ppid\'],chain=chain, argv=av,cmdline_b64=base64.b64encode(cmd).decode(\'ascii\'),\n        exe=executable,exe_device=exe.st_dev,exe_inode=exe.st_ino,exe_sha256=executable_sha,leases=rows,\n        netns=os.readlink(proc/\'ns/net\'),mntns=os.readlink(proc/\'ns/mnt\'))\n    leaf_need(before==proc_key(pid) and exe.st_ino==actual.stat().st_ino and\n              exe.st_dev==actual.stat().st_dev and cmd==(proc/\'cmdline\').read_bytes(),\'PROC_CHANGED_DURING_SNAPSHOT\')\n    return event\n\ndef sidecar_record(root, tag, role, data):\n    """Each named immutable record is published after its bytes are closed."""\n    path=root/\'state\'/(\'transport-\'+tag+\'-\'+role+\'.json\')\n    tmp=path.with_suffix(\'.new\')\n    with tmp.open(\'x\',encoding=\'utf8\') as stream:\n        json.dump(data,stream,indent=2)\n        stream.write(\'\\n\')\n    os.link(tmp,path)\n    tmp.unlink()\n    return path\n\nlease_fds,lease_rows=checked_leases(contend=True)\nprobe_event=proc_event(os.getpid(),\'inside-lake-env\')\nparent_lake_event=proc_event(os.getppid(),\'probe-lake-parent\')\nR=Path(os.environ[\'B01_LAKE_ROOT\'])\nlayout=json.loads((R/\'layout.json\').read_text())\nlines=Path(\'/proc/self/mountinfo\').read_text().splitlines()\nmounts={}\nfor line in lines:\n  left,right=line.split(\' - \',1)\n  a=left.split();b=right.split()\n  mounts[int(a[0])]={\'id\':int(a[0]),\'mountpoint\':a[4].replace(\'\\\\040\',\' \'),\'options\':a[5].split(\',\'),\'filesystem\':b[0],\'source\':b[1],\'superoptions\':b[2]}\ndef effective(path):\n  fd=os.open(path,os.O_PATH)\n  try:\n    data=Path(\'/proc/self/fdinfo/\'+str(fd)).read_text().splitlines()\n    mnt=int(next(line.split(\':\',1)[1] for line in data if line.startswith(\'mnt_id:\')))\n    if mnt not in mounts: raise RuntimeError(\'MOUNT_ID_NOT_VISIBLE \'+str(mnt))\n    return mounts[mnt]\n  finally: os.close(fd)\ndef cache_identity(path):\n  raw = path.read_bytes()\n  return {\'bytes\': len(raw), \'git\': hashlib.sha1(b\'blob \'+str(len(raw)).encode()+b\'\\0\'+raw).hexdigest(),\n          \'sha256\': hashlib.sha256(raw).hexdigest()}\n\ndef cache_git(path, *arguments):\n  env = {**os.environ, \'GIT_OPTIONAL_LOCKS\':\'0\', \'GIT_NO_LAZY_FETCH\':\'1\', \'GIT_ALLOW_PROTOCOL\':\'\'}\n  cp = subprocess.run([\'git\',\'--no-optional-locks\',\'-c\',\'core.fsmonitor=false\',\'-C\',str(path),*arguments],\n                      pass_fds=lease_fds,capture_output=True, timeout=60, env=env, check=False)\n  if type(cp.returncode) is not int or cp.returncode!=0:\n    raise RuntimeError(\'TB02_GIT_CHECK \'+str(path)+\' \'+repr(arguments)+\' \'+repr(cp.stderr[:1200])+\' \'+repr(cp.stdout[:1200]))\n  return cp.stdout\n\ndef verify_cache_source(donor, spec):\n  pin = spec[\'pin\']\n  if cache_git(donor, \'rev-parse\',\'HEAD\').decode().strip()!=pin: raise RuntimeError(\'TB02_HEAD \'+str(donor))\n  if str((donor/\'.git\').resolve(strict=True))!=spec[\'git_dir\']: raise RuntimeError(\'TB02_GIT_DIR \'+str(donor))\n  if cache_git(donor,\'diff\',\'--no-ext-diff\',\'--exit-code\',\'--name-only\',\'HEAD\',\'--\'): raise RuntimeError(\'TB02_TRACKED_DIFF \'+str(donor))\n  for rel, digest in spec[\'controls\'].items():\n    if cache_identity(donor/rel)!=digest or cache_git(donor,\'rev-parse\',pin+\':\'+rel).decode().strip()!=digest[\'git\']:\n      raise RuntimeError(\'TB02_CONTROL \'+str(donor/rel))\n  manifest = donor.parents[2]/\'lake-manifest.json\'\n  if cache_identity(manifest)!=spec[\'project_manifest\']: raise RuntimeError(\'TB02_ROOT_MANIFEST \'+str(manifest))\n  if not (donor/\'.lake/build\').is_dir(): raise RuntimeError(\'TB02_BUILD_ABSENT \'+str(donor))\n  return {\'head\':pin,\'tracked_diff_exit\':0,\'tracked_diff_stdout_bytes\':0,\'controls\':spec[\'controls\'],\n          \'project_manifest\':spec[\'project_manifest\'],\'git_dir\':spec[\'git_dir\']}\n\ndef verify_cache_samples(source, build, spec):\n  checked = {}\n  for module, sample in spec[\'samples\'].items():\n    file = source/sample[\'source\'][\'relative_to_package\']\n    expected = {k:sample[\'source\'][k] for k in (\'bytes\',\'git\',\'sha256\')}\n    if cache_identity(file)!=expected: raise RuntimeError(\'TB02_SOURCE_BYTES \'+str(file))\n    if cache_git(source,\'rev-parse\',spec[\'pin\']+\':\'+sample[\'source\'][\'relative_to_package\']).decode().strip()!=sample[\'source\'][\'git\']:\n      raise RuntimeError(\'TB02_SOURCE_PIN \'+str(file))\n    stem = \'/\'.join(module.split(\'.\'))\n    trace = build/(\'lib/lean/\'+stem+\'.trace\')\n    olean = build/(\'lib/lean/\'+stem+\'.olean\')\n    for path, expected in [(trace,sample[\'trace\']),(olean,sample[\'olean\'])]:\n      if cache_identity(path)!=expected: raise RuntimeError(\'TB02_EFFECTIVE_SAMPLE \'+str(path))\n    data = json.loads(trace.read_bytes())\n    if data[\'depHash\']!=sample[\'deps_hash\'] or data[\'outputs\']!=sample[\'outputs\']: raise RuntimeError(\'TB02_DECLARED_GROUP \'+module)\n    count = 0\n    for kind, output in data[\'outputs\'].items():\n      if kind==\'m\': continue\n      for descriptor in (output if isinstance(output,list) else [output]):\n        digest, suffix = descriptor.split(\'.\',1)\n        relative = (\'ir/\' if kind in (\'c\',\'b\') else \'lib/lean/\')+stem+\'.\'+suffix\n        payload = build/relative\n        sidecar = build/(relative+\'.hash\')\n        if not payload.is_file() or sidecar.read_text().strip()!=digest: raise RuntimeError(\'TB02_GROUP_OUTPUT \'+str(payload))\n        count += 1\n    checked[module] = {\'source_sha256\':sample[\'source\'][\'sha256\'],\'trace_sha256\':sample[\'trace\'][\'sha256\'],\n                       \'olean_sha256\':sample[\'olean\'][\'sha256\'],\'depHash\':data[\'depHash\'],\'outputs_and_sidecars\':count}\n  return checked\n\nforeign=[]\nfor path in layout[\'foreign_readonly\']:\n  m=effective(path);foreign.append({\'path\':path,\'effective_mount\':m})\n  if \'ro\' not in m[\'options\']: raise RuntimeError(\'FOREIGN_PATH_NOT_READONLY \'+path)\nmanifest=json.loads((R/\'root/lake-manifest.json\').read_text())\nexpected={e[\'name\']:e[\'rev\'] for e in manifest[\'packages\']}\nactual={e[\'name\']:e[\'expected\'] for e in layout[\'packages\']}\nif expected!=actual: raise RuntimeError(\'MANIFEST_PACKAGE_PIN_MAP_MISMATCH\')\npins=[]\nfor spec in layout[\'packages\']:\n  p=R/\'root/.lake/packages\'/spec[\'name\']\n  cp=subprocess.run([\'git\',\'--no-optional-locks\',\'-C\',str(p),\'rev-parse\',\'HEAD\'],text=True,pass_fds=lease_fds,capture_output=True)\n  dirty=subprocess.run([\'git\',\'--no-optional-locks\',\'-C\',str(p),\'diff\',\'--exit-code\',\'--name-only\',\'HEAD\'],text=True,pass_fds=lease_fds,capture_output=True)\n  pins.append({\'name\':spec[\'name\'],\'exit_code\':cp.returncode,\'stdout\':cp.stdout,\'stderr\':cp.stderr,\'tracked_worktree_diff_exit\':dirty.returncode,\'tracked_worktree_diff\':dirty.stdout,\'tracked_worktree_diff_stderr\':dirty.stderr})\n  if type(cp.returncode) is not int or cp.returncode!=0 or cp.stdout.strip()!=spec[\'expected\']: raise RuntimeError(\'MOUNTED_PIN_MISMATCH \'+spec[\'name\'])\n  if type(dirty.returncode) is not int or dirty.returncode!=0: raise RuntimeError(\'PINNED_PACKAGE_TRACKED_SOURCE_DIRTY \'+spec[\'name\']+\'\\n\'+dirty.stdout+dirty.stderr)\n  sm=effective(p)\n  if \'ro\' not in sm[\'options\']: raise RuntimeError(\'MOUNTED_PACKAGE_SOURCE_NOT_READONLY \'+spec[\'name\'])\nfor spec in layout[\'root_inputs\']:\n  p=R/\'root\'/spec[\'path\'];b=p.read_bytes()\n  if hashlib.sha256(b).hexdigest()!=spec[\'sha256\']: raise RuntimeError(\'MOUNTED_ROOT_INPUT_MISMATCH \'+spec[\'path\'])\n  if \'ro\' not in effective(p)[\'options\']: raise RuntimeError(\'ROOT_SOURCE_NOT_READONLY \'+spec[\'path\'])\nown=[]\nrootbuild=R/\'root/.lake/build\'\nrm=effective(rootbuild)\nrstat=rootbuild.stat()\nif \'rw\' not in rm[\'options\'] or (rstat.st_dev,rstat.st_ino)!=(layout[\'root_output_identity\'][\'device\'],layout[\'root_output_identity\'][\'inode\']): raise RuntimeError(\'ROOT_OUTPUT_NOT_OWN_RW\')\nown.append({\'path\':str(rootbuild),\'mount\':rm})\nfor spec in layout[\'packages\']:\n  p=R/\'root/.lake/packages\'/spec[\'name\']/\'.lake/build\';m=effective(p)\n  if \'rw\' not in m[\'options\']: raise RuntimeError(\'PACKAGE_BUILD_NOT_WRITABLE \'+str(p))\n  if spec[\'build_lowers\']:\n    opts=dict(part.split(\'=\',1) for part in m[\'superoptions\'].split(\',\') if \'=\' in part)\n    if m[\'filesystem\']!=\'overlay\' or opts.get(\'upperdir\')!=spec[\'state\']+\'/build-up\' or opts.get(\'workdir\')!=spec[\'state\']+\'/build-work\': raise RuntimeError(\'PACKAGE_OUTPUT_NOT_EXACT_OWN_OVERLAY \'+str(p))\n  else:\n    if not os.path.samefile(p,R/\'state\'/spec[\'name\']/\'pkg-lake/build\'): raise RuntimeError(\'EMPTY_PACKAGE_OUTPUT_WRONG_BACKING \'+str(p))\n  own.append({\'path\':str(p),\'mount\':m})\ntb02_checked = {}\nfor name, cache in layout[\'tb02_cache\'].items():\n  donor = Path(cache[\'package\'])\n  pkg = R/\'root/.lake/packages\'/name\n  build = pkg/\'.lake/build\'\n  if len([s for s in layout[\'packages\'] if s[\'name\']==name and s[\'build_lowers\']==[cache[\'build\']]])!=1:\n    raise RuntimeError(\'TB02_SINGLE_LOWER_PLAN \'+name)\n  mount = effective(build)\n  opts = dict(item.split(\'=\',1) for item in mount[\'superoptions\'].split(\',\') if \'=\' in item)\n  # Accept only the literal single lower, allowing bwrap\'s old-root pathname spelling.\n  if opts.get(\'lowerdir\') not in {cache[\'build\'],\'/oldroot\'+cache[\'build\']}:\n    raise RuntimeError(\'TB02_UNRECOGNIZED_SINGLE_LOWER \'+name+\' \'+repr(opts.get(\'lowerdir\')))\n  if cache_identity(R/\'root/lake-manifest.json\')!=cache[\'project_manifest\']: raise RuntimeError(\'TB02_MOUNTED_ROOT_MANIFEST \'+name)\n  for module, sample in cache[\'samples\'].items():\n    stem = \'/\'.join(module.split(\'.\'))\n    paths = [donor/sample[\'source\'][\'relative_to_package\'],Path(cache[\'build\'])/(\'lib/lean/\'+stem+\'.trace\'),\n             Path(cache[\'build\'])/(\'lib/lean/\'+stem+\'.olean\')]\n    if any(\'ro\' not in effective(path)[\'options\'] for path in paths): raise RuntimeError(\'TB02_EFFECTIVE_DONOR_WRITABLE \'+module)\n  verified = verify_cache_source(donor,cache)\n  donor_samples = verify_cache_samples(donor,Path(cache[\'build\']),cache)\n  effective_samples = verify_cache_samples(pkg,build,cache)\n  if verified!=cache[\'host_source_check\'] or donor_samples!=cache[\'host_group_check\'] or effective_samples!=donor_samples:\n    raise RuntimeError(\'TB02_PRE_AND_MOUNTED_SAMPLES_DIFFER \'+name)\n  tb02_checked[name] = {\'verified_source\':verified,\'effective_single_lower\':opts[\'lowerdir\'],\'visible_samples\':effective_samples}\nif set(tb02_checked)!={\'mathlib\',\'globalEmbedding\'}: raise RuntimeError(\'TB02_MISSING_LOWER_CHECK\')\nif os.environ.get(\'GIT_ALLOW_PROTOCOL\')!=\'\' or os.environ.get(\'LAKE_CACHE_DIR\')!=\'\' or os.environ.get(\'LAKE_ARTIFACT_CACHE\')!=\'false\':\n  raise RuntimeError(\'OFFLINE_CACHE_CONTROLS_CHANGED\')\n\nexpected_paths={str((R/\'root/.lake/build/lib/lean\').resolve()),str((R/\'tool/lib/lean\').resolve())}\nexpected_paths.update(str((R/\'root/.lake/packages\'/s[\'name\']/\'.lake/build/lib/lean\').resolve()) for s in layout[\'packages\'])\nraw_paths=os.environ.get(\'LEAN_PATH\',\'\').split(os.pathsep)\nif any(not p for p in raw_paths) or len(raw_paths)!=len(set(raw_paths)): raise RuntimeError(\'EMPTY_OR_DUPLICATE_LAKE_LEAN_PATH\')\nnormalized_paths=[str(Path(p).resolve()) for p in raw_paths]\ngot_paths=set(normalized_paths)\nif \'verified_lean_path_order\' in layout and normalized_paths!=layout[\'verified_lean_path_order\']: raise RuntimeError(\'LAKE_LEAN_PATH_ORDER_CHANGED\')\nif got_paths!=expected_paths: raise RuntimeError(\'UNEXPECTED_LAKE_LEAN_PATH \'+json.dumps({\'expected\':sorted(expected_paths),\'actual\':sorted(got_paths)}))\nif os.environ.get(\'LEAN_SYSROOT\')!=str(R/\'tool\') or os.environ.get(\'B01_REAL_DIST\')!=str(R/\'true-dist\'): raise RuntimeError(\'TOOL_VIEW_ENV_MISMATCH\')\nbinary_checks=[]\nfor e in layout[\'binary_views\']:\n  p=Path(e[\'path\']);b=p.read_bytes();m=effective(p)\n  if hashlib.sha256(b).hexdigest()!=e[\'sha256\'] or \'ro\' not in m[\'options\']: raise RuntimeError(\'TOOL_BINARY_OR_LAUNCHER_MISMATCH \'+str(p))\n  binary_checks.append({**e,\'mount\':m})\nlock=(R/\'worker.lock\').stat()\nif (lock.st_dev,lock.st_ino)!=(layout[\'worker_lock\'][\'device\'],layout[\'worker_lock\'][\'inode\']): raise RuntimeError(\'PRIVATE_WORKER_LOCK_REPLACED\')\nprint(json.dumps({\'status\':\'OWN_LAKE_NAMESPACE_PREFLIGHT_VERIFIED\',\'lease_fds\':lease_rows,\'event\':probe_event,\'parent_lake_event\':parent_lake_event,\'scope\':\'This namespace only; source pins, readonly sources, output views, launchers and exact LEAN_PATH member set verified; later gates also recheck the captured path order. No claim of immutability against outside processes. Build gates must repeat this probe in their own namespace immediately before execution.\',\'root\':str(R),\'LEAN_PATH\':os.environ.get(\'LEAN_PATH\'),\'LEAN_SYSROOT\':os.environ.get(\'LEAN_SYSROOT\'),\'pins\':pins,\'tb02_cache\':tb02_checked,\'foreign_paths\':foreign,\'package_outputs\':own,\'binary_checks\':binary_checks,\'verified_path_member_set\':sorted(got_paths),\'verified_lean_path_order\':normalized_paths,\'path_order_rechecked_against_prior_preflight\':\'verified_lean_path_order\' in layout,\'worker_lock\':layout[\'worker_lock\'],\'root_inputs_verified\':len(layout[\'root_inputs\']),\'mountinfo\':lines},ensure_ascii=False))\n'
+INNER_DRIVER_SOURCE='"""Prepared inner driver. The coordinator launches one gate inside an existing bwrap."""\n\nimport argparse\nimport datetime\nimport hashlib\nimport json\nimport math\nimport os\nfrom pathlib import Path\nimport fcntl\nimport os\nimport re\nimport stat\n\nLEASE_SPEC = ((\'/workspace/shared/critical-lean-build.lock\', 65040, 934756),\n              (\'/workspace/shared/lean435-build.lock\', 65040, 934757))\n\n\ndef checked_leases(*, contend=False, child=True):\n    encoded = os.environ[\'B01_LEAF_LEASE_FDS\']\n    if re.fullmatch(r\'[0-9]+,[0-9]+\', encoded) is None:\n        raise RuntimeError(\'BAD_LEASE_DESCRIPTOR_LIST\')\n    fds = tuple(int(item) for item in encoded.split(\',\'))\n    if min(fds) <= 2 or fds[0] == fds[1]:\n        raise RuntimeError(\'INVALID_LEASE_DESCRIPTOR_NUMBERS\')\n    observations = []\n    for fd, (path, device, inode) in zip(fds, LEASE_SPEC):\n        original = os.stat(path, follow_symlinks=False)\n        current = os.fstat(fd)\n        flags = fcntl.fcntl(fd, fcntl.F_GETFL)\n        if (not stat.S_ISREG(original.st_mode) or not stat.S_ISREG(current.st_mode)\n                or (original.st_dev, original.st_ino) != (device, inode)\n                or (current.st_dev, current.st_ino) != (device, inode)\n                or flags & os.O_ACCMODE != os.O_RDONLY or flags & os.O_PATH\n                or child and not os.get_inheritable(fd)):\n            raise RuntimeError(\'INHERITED_LEASE_IDENTITY \' + path)\n        rows = [s.split() for s in open(\'/proc/self/fdinfo/\' + str(fd), encoding=\'ascii\')\n                if s.startswith(\'lock:\')]\n        if len(rows) != 1 or len(rows[0]) != 9:\n            raise RuntimeError(\'MISSING_OR_AMBIGUOUS_LEASE_FDINFO \' + path)\n        row = rows[0]\n        if row[2:5] != [\'FLOCK\', \'ADVISORY\', \'WRITE\'] or row[7:] != [\'0\', \'EOF\']:\n            raise RuntimeError(\'NOT_WHOLE_FILE_EXCLUSIVE_FLOCK \' + path)\n        major, minor, ino = row[6].split(\':\')\n        if (int(major,16), int(minor,16), int(ino)) != (os.major(device),os.minor(device),inode):\n            raise RuntimeError(\'FDINFO_LEASE_DEVICE_OR_INODE \' + path)\n        if contend:\n            probe_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n            try:\n                pstat = os.fstat(probe_fd)\n                if (pstat.st_dev, pstat.st_ino) != (device,inode):\n                    raise RuntimeError(\'FRESH_LOCK_PATH_CHANGED \' + path)\n                try:\n                    fcntl.flock(probe_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except BlockingIOError:\n                    pass\n                else:\n                    raise RuntimeError(\'FRESH_DESCRIPTION_UNEXPECTEDLY_ACQUIRED \' + path)\n            finally:\n                os.close(probe_fd)\n        observations.append(dict(fd=fd, device=device, inode=inode, flags=flags,\n                                 inheritable=os.get_inheritable(fd), lock=\' \'.join(row),\n                                 fresh_open_blocked=True if contend else None))\n    return fds, observations\n\nimport re\nimport signal\nimport subprocess\nimport sys\nimport time\n\n\nTARGETS = ("CriticalEmbedding.NewBatch01.OpenFamilySublevel.CompactToOpen",)\nDEFAULT_MODULES = ("CriticalEmbedding", "CriticalEmbedding.Foundations.Target")\nRESOLVE_LAUNCHER = """\\\nimport hashlib, json, os, pathlib, shutil\nroot = pathlib.Path(os.environ["B01_LAKE_ROOT"])\nexpected = root / "tool/bin/lean"\nresolved = shutil.which("lean")\nsame = resolved is not None and os.path.samefile(resolved, expected)\nsha = hashlib.sha256(pathlib.Path(resolved).read_bytes()).hexdigest() if same else None\nprint(json.dumps({"resolved": resolved, "expected": str(expected), "samefile": same,\n                  "sha256": sha, "mount_namespace": os.readlink("/proc/self/ns/mnt"),\n                  "PATH": os.environ["PATH"], "LEAN_PATH": os.environ["LEAN_PATH"]}))\nraise SystemExit(0 if same else 1)\n"""\n\n\ndef utc():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\n\ndef identity(path):\n    size = path.stat().st_size\n    git = hashlib.sha1(f"blob {size}\\0".encode())\n    sha = hashlib.sha256()\n    count = 0\n    with path.open("rb") as handle:\n        while chunk := handle.read(1024 * 1024):\n            count += len(chunk)\n            git.update(chunk)\n            sha.update(chunk)\n    if count != size:\n        raise ValueError(f"File changed size while reading {path}")\n    return {"bytes": count, "git_blob": git.hexdigest(), "sha256": sha.hexdigest()}\n\n\ndef check_identity(path, expected):\n    value = identity(path)\n    if value["sha256"] != expected:\n        raise ValueError(f"Identity differs from the approved SHA-256 at {path}")\n    return {"path": str(path), **value}\n\n\ndef save_json(path, value):\n    tmp = path.with_suffix(".tmp")\n    with tmp.open("x", encoding="utf-8") as handle:\n        json.dump(value, handle, ensure_ascii=False, indent=2)\n        handle.write("\\n")\n    tmp.replace(path)\n\n\ndef positive_seconds(text):\n    number = float(text)\n    if not math.isfinite(number) or number <= 0:\n        raise argparse.ArgumentTypeError("A finite positive timeout is required")\n    return number\n\n\ndef read_args():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument("gate", choices=("explicit", "default", "query"))\n    parser.add_argument("--label", required=True)\n    parser.add_argument("--layout-sha256", required=True)\n    parser.add_argument("--probe-sha256", required=True)\n    parser.add_argument("--probe-timeout", required=True, type=positive_seconds)\n    parser.add_argument("--gate-timeout", required=True, type=positive_seconds)\n    parser.add_argument("--query", type=Path, help="Absolute path under R to the frozen query")\n    parser.add_argument("--query-sha256")\n    args = parser.parse_args()\n    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.label):\n        parser.error("Use a new alphanumeric, dash or underscore label")\n    if (args.query is not None) != (args.gate == "query") or (\n        (args.query_sha256 is not None) != (args.gate == "query")\n    ):\n        parser.error("--query and --query-sha256 are required only for the query gate")\n    for digest in (args.layout_sha256, args.probe_sha256, args.query_sha256):\n        if digest is not None and not re.fullmatch(r"[0-9a-f]{64}", digest):\n            parser.error("Expected a lowercase SHA-256 digest")\n    return args\n\n\ndef kill_owned_group(child):\n    # start_new_session=True created this process group. Reap the leader after signaling.\n    if child.returncode is not None:\n        return child.returncode\n    try:\n        os.killpg(child.pid, signal.SIGKILL)\n    except ProcessLookupError:\n        pass\n    return child.wait()\n\n\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport time\n\ndef leaf_need(ok, message):\n    if not ok:\n        raise ValueError(message)\n\ndef proc_key(pid):\n    raw = (Path(\'/proc\')/str(pid)/\'stat\').read_bytes()\n    head, tail = raw.rsplit(b\') \', 1)\n    fields = tail.split()\n    leaf_need(int(head.split(b\' (\',1)[0]) == pid, \'PROC_ID_CHANGED\')\n    return {\'pid\':pid, \'start_ticks\':fields[19].decode(\'ascii\'), \'ppid\':int(fields[1])}\n\ndef proc_event(pid, phase, *, rootdir=None, casetag=None):\n    """Observe this PID and both descriptors. An unavailable observation is an error."""\n    proc = Path(\'/proc\')/str(pid)\n    before = proc_key(pid)\n    actual = proc/\'exe\'\n    exe = actual.stat()\n    cmd = (proc/\'cmdline\').read_bytes()\n    leaf_need(cmd.endswith(bytes([0])), \'UNREADABLE_CMDLINE\')\n    av = [os.fsdecode(x) for x in cmd[:-1].split(bytes([0]))]\n    executable = os.readlink(actual)\n    executable_sha = hashlib.sha256(actual.read_bytes()).hexdigest()\n    anchor = int(os.environ[\'B01_LEAF_COORDINATOR_PID\'])\n    chain = [before]\n    while chain[-1][\'pid\'] != anchor:\n        parent = chain[-1][\'ppid\']\n        leaf_need(parent > 0 and parent not in {k[\'pid\'] for k in chain} and len(chain)<64,\'COORDINATOR_NOT_IN_ANCESTRY\')\n        chain.append(proc_key(parent))\n    fds = [int(n) for n in os.environ[\'B01_LEAF_LEASE_FDS\'].split(\',\')]\n    leaf_need(len(fds)==2 and len(set(fds))==2 and min(fds)>2,\'FD_LIST\')\n    rows = []\n    for fd, (_, dev, ino) in zip(fds, LEASE_SPEC):\n        st = (proc/\'fd\'/str(fd)).stat()\n        raw = (proc/\'fdinfo\'/str(fd)).read_text()\n        lines = [s.split() for s in raw.splitlines() if s.startswith(\'lock:\')]\n        flags = [s.split() for s in raw.splitlines() if s.startswith(\'flags:\')]\n        leaf_need(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino) and len(lines)==len(flags)==1,\'PROC_LEASE_IDENTITY\')\n        mode = int(flags[0][-1],8)\n        leaf_need(mode & os.O_ACCMODE==os.O_RDONLY and not (mode & os.O_PATH),\'PROC_LEASE_ACCESS\')\n        lock = lines[0]\n        leaf_need(len(lock)==9 and lock[2:5]==[\'FLOCK\',\'ADVISORY\',\'WRITE\'] and lock[7:]==[\'0\',\'EOF\'],\'PROC_EXCLUSIVE_LEASE\')\n        maj, mi, node = lock[6].split(\':\')\n        leaf_need((int(maj,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),\'PROC_LEASE_INODE\')\n        rows.append(dict(fd=fd,device=dev,inode=ino,fdinfo=raw))\n    root = rootdir if rootdir is not None else Path(os.environ[\'B01_LAKE_ROOT\'])\n    layout = root/\'layout.json\'\n    event = dict(role=phase, run=os.environ[\'B01_LEAF_RUN\'], tag=casetag if casetag is not None else os.environ[\'B01_OFFLINE_GUARD_TAG\'],\n        boot_id_sha256=hashlib.sha256(Path(\'/proc/sys/kernel/random/boot_id\').read_bytes()).hexdigest(),\n        pidns=os.readlink(proc/\'ns/pid\'), root=str(root), acquisition=os.environ[\'B01_LEAF_ACQUISITION\'],\n        observer_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n        cwd=os.readlink(proc/\'cwd\'), layout_sha256=hashlib.sha256(layout.read_bytes()).hexdigest(),\n        monotonic_ns=time.monotonic_ns(), pid=pid,start_ticks=before[\'start_ticks\'],\n        ppid=before[\'ppid\'],chain=chain, argv=av,cmdline_b64=base64.b64encode(cmd).decode(\'ascii\'),\n        exe=executable,exe_device=exe.st_dev,exe_inode=exe.st_ino,exe_sha256=executable_sha,leases=rows,\n        netns=os.readlink(proc/\'ns/net\'),mntns=os.readlink(proc/\'ns/mnt\'))\n    leaf_need(before==proc_key(pid) and exe.st_ino==actual.stat().st_ino and\n              exe.st_dev==actual.stat().st_dev and cmd==(proc/\'cmdline\').read_bytes(),\'PROC_CHANGED_DURING_SNAPSHOT\')\n    return event\n\ndef sidecar_record(root, tag, role, data):\n    """Each named immutable record is published after its bytes are closed."""\n    path=root/\'state\'/(\'transport-\'+tag+\'-\'+role+\'.json\')\n    tmp=path.with_suffix(\'.new\')\n    with tmp.open(\'x\',encoding=\'utf8\') as stream:\n        json.dump(data,stream,indent=2)\n        stream.write(\'\\n\')\n    os.link(tmp,path)\n    tmp.unlink()\n    return path\n\ndef run_command(directory, name, argv, timeout, record):\n    stdout = directory / f"{name}.stdout"\n    stderr = directory / f"{name}.stderr"\n    record.update(argv=argv, cwd=os.getcwd(), timeout_seconds=timeout, started_utc=utc(),\n                  state="LAUNCH_REQUESTED", exit_code=None, timed_out=False)\n    save_json(directory / f"{name}.json", record)\n    start = time.monotonic()\n    try:\n        with stdout.open("xb") as out, stderr.open("xb") as err:\n            try:\n                child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=out, stderr=err,\n                                         start_new_session=True,pass_fds=checked_leases()[0])\n            except OSError as error:\n                record.update(state="SPAWN_FAILED", error=repr(error))\n                return False\n            record.update(pid=child.pid, pgid=child.pid, state="STARTED")\n            try:\n                if name in (\'probe\',\'gate\'):\n                    try:\n                        record[\'lake_event\']=proc_event(child.pid,name+\'-lake\')\n                    except (ValueError,OSError,RuntimeError) as observation_error:\n                        record[\'lake_event_error\']=repr(observation_error)\n                save_json(directory / f"{name}.json", record)\n                code = child.wait(timeout=timeout)\n            except subprocess.TimeoutExpired:\n                record.update(state="TIMED_OUT", timed_out=True)\n                record["reaped_returncode"] = kill_owned_group(child)\n                return False\n            except BaseException:\n                record.update(state="INTERRUPTED")\n                record["reaped_returncode"] = kill_owned_group(child)\n                raise\n            record.update(state="EXITED", exit_code=code)\n            return type(code) is int and code == 0\n    finally:\n        record.update(ended_utc=utc(), elapsed_seconds=time.monotonic() - start)\n        for stream in (stdout, stderr):\n            if stream.exists():\n                record[stream.suffix[1:]] = {"path": stream.name, **identity(stream)}\n        save_json(directory / f"{name}.json", record)\n\n\ndef objects(workspace,modules):\n    build=workspace/\'.lake/build\'; lib=build/\'lib/lean\'; ir=build/\'ir\'\n    results={}\n    for module in modules:\n        stem=module.replace(\'.\',\'/\'); primary=lib/(stem+\'.olean\'); trace=lib/(stem+\'.trace\')\n        files={}\n        def record(p):\n            key=str(p.relative_to(build))\n            if key in files:return\n            if p.is_symlink() or p.resolve(strict=True)!=p or not p.is_file() or p.stat().st_nlink!=1:\n                raise ValueError(\'Unexpected private project output \'+str(p))\n            files[key]=dict(path=str(p),**identity(p))\n        for directory in [lib,ir]:\n            prefix=directory/stem\n            for p in prefix.parent.glob(prefix.name+\'.*\'):\n                record(p)\n        if files:\n            if not primary.is_file() or not trace.is_file():\n                raise ValueError(\'Partial private module output \'+module)\n            data=json.loads(trace.read_bytes())\n            outputs=data[\'outputs\']\n            if data[\'schemaVersion\']!=\'2025-09-10\' or not isinstance(outputs,dict) or not isinstance(outputs.get(\'o\'),list):\n                raise ValueError(\'Missing pinned Lake primary facet \'+module)\n            primary_tokens=[v for v in outputs[\'o\'] if isinstance(v,str) and re.fullmatch(r\'[0-9a-f]{16}\\.olean\',v)]\n            if len(primary_tokens)!=1 or any(not isinstance(v,str) or not re.fullmatch(r\'[0-9a-f]{16}\\.olean(?:\\.(?:server|private))?\',v) for v in outputs[\'o\']):\n                raise ValueError(\'Missing or duplicated primary module in trace \'+module)\n            seen=set()\n            primary_side=Path(str(primary)+\'.hash\')\n            record(primary_side)\n            if primary_side.read_text().strip()!=primary_tokens[0].split(\'.\')[0]:\n                raise ValueError(\'Primary trace and .olean.hash differ \'+module)\n            for kind,entry in outputs.items():\n                if kind==\'m\':continue\n                for token in entry if isinstance(entry,list) else [entry]:\n                    lk,suffix=token.split(\'.\',1)\n                    if re.fullmatch(r\'[a-zA-Z0-9_.-]+\',suffix) is None:raise ValueError(\'Invalid trace suffix\')\n                    location=(ir if kind in (\'c\',\'b\') else lib)/(stem+\'.\'+suffix)\n                    if location in seen:raise ValueError(\'Duplicated trace artifact \'+str(location))\n                    seen.add(location)\n                    record(location)\n                    side=Path(str(location)+\'.hash\')\n                    if side.exists():\n                        record(side)\n                        if side.read_text().strip()!=lk:raise ValueError(\'Trace output sidecar \'+str(side))\n            for a,b in [(\'.olean.private\',\'.olean.server\'),(\'.ir\',\'.ir.sig\')]:\n                if (lib/(stem+a)).exists()!=(lib/(stem+b)).exists():raise ValueError(\'Unpaired project output \'+module+a)\n        results[module]={\'path\':str(primary),\'exists\':primary.is_file(),\'files\':files}\n    return results\n\n\ndef check_actual_helper_resolution(report,workspace):\n    order=report[\'verified_lean_path_order\']\n    # Lean.findWithExt picks the first containing top-level directory; later-path fallback is unsafe.\n    roots=[Path(s) for s in order if (Path(s)/\'CriticalEmbedding\').is_dir()]\n    lib=workspace/\'.lake/build/lib/lean\'\n    if not roots or roots[0].resolve(strict=True)!=lib.resolve(strict=True):\n        raise ValueError(\'Wrong effective helper top-level root\')\n    primary=lib/(TARGETS[0].replace(\'.\',\'/\')+\'.olean\')\n    if primary.resolve(strict=True)!=primary or not primary.is_file():raise ValueError(\'Missing own helper\')\n    return {\'first_root\':str(roots[0]),\'selected\':str(primary),**identity(primary)}\n\n\ndef verify_probe(report, layout, root):\n    order = layout.get("verified_lean_path_order")\n    if not order or report.get("path_order_rechecked_against_prior_preflight") is not True:\n        raise ValueError("Namespace probe did not recheck the captured LEAN_PATH order")\n    if (report.get("status") != "OWN_LAKE_NAMESPACE_PREFLIGHT_VERIFIED"\n            or report.get("root") != str(root)\n            or report.get("verified_lean_path_order") != order\n            or report.get("worker_lock") != layout["worker_lock"]\n            or report.get("root_inputs_verified") != len(layout["root_inputs"])):\n        raise ValueError("The live namespace report does not match the approved layout")\n    if "tb02_cache" in layout and set(report["tb02_cache"]) != set(layout["tb02_cache"]):\n        raise ValueError("The live probe did not cover the approved cache packages")\n\n\ndef verify_launcher(resolution, report, root, namespace):\n    expected = str(root / "tool/bin/lean")\n    entries = [e for e in report["binary_checks"] if e["path"] == expected]\n    if (len(entries) != 1 or not resolution.get("samefile")\n            or resolution.get("expected") != expected\n            or resolution.get("sha256") != entries[0]["sha256"]\n            or resolution.get("mount_namespace") != namespace\n            or resolution.get("LEAN_PATH") != report["LEAN_PATH"]):\n        raise ValueError("Lake env resolved a different lean launcher or namespace")\n\n\ndef execute(args, root, directory, receipt):\n    workspace = root / "root"\n    if Path.cwd() != workspace:\n        raise ValueError("Expected the chdir set by the namespace launcher")\n    layout_path = root / "layout.json"\n    probe_path = root / "inside-probe.py"\n    receipt["layout"] = check_identity(layout_path, args.layout_sha256)\n    receipt["probe_source"] = check_identity(probe_path, args.probe_sha256)\n    layout = json.loads(layout_path.read_bytes())\n    if layout["root"] != str(root) or layout["workspace"] != str(workspace):\n        raise ValueError("Approved layout belongs to a different run directory")\n    receipt["mount_namespace"] = os.readlink("/proc/self/ns/mnt")\n    lake = str(root / "tool/bin/lake")\n    flags = [lake, "--no-cache"]\n    probe_argv = flags + ["env", "/usr/bin/python3", str(probe_path)]\n    modules=TARGETS+DEFAULT_MODULES\n    fds,receipt["leases"]=checked_leases(contend=True)\n    receipt[\'event\']=proc_event(os.getpid(),\'inner-after-exec\')\n    gp=root/\'state\'/(\'offline-guard-\'+os.environ[\'B01_OFFLINE_GUARD_TAG\']+\'.json\')\n    actual_guard=json.loads(gp.read_bytes())\n    a=actual_guard[\'event\']; b=receipt[\'event\']\n    if ((a[\'pid\'],a[\'start_ticks\'],a[\'tag\'],a[\'layout_sha256\']) !=\n        (b[\'pid\'],b[\'start_ticks\'],b[\'tag\'],b[\'layout_sha256\']) or actual_guard[\'payload_argv\']!=b[\'argv\']):\n        raise ValueError(\'GUARD_INNER_IDENTITY_BEFORE_LAKE\')\n    if args.gate == "query":\n        q = args.query\n        if not q.is_absolute() or q != q.resolve(strict=True) or not q.is_relative_to(root):\n            raise ValueError("Frozen query must be a regular file at an absolute path inside R")\n        if not q.is_file() or q.suffix != ".lean":\n            raise ValueError("Expected the coordinator\'s frozen Lean query file")\n        receipt["query_source"] = check_identity(q, args.query_sha256)\n        gate_argv = flags + ["env", str(root / "tool/bin/lean"), "-j1", "-DwarningAsError=true",\n                             "-DmaxRecDepth=4096", "-DmaxHeartbeats=8000000", str(q)]\n    else:\n        gate_argv = flags + ["--fail-fast", "build"]\n        if args.gate == "explicit":\n            gate_argv.extend("+" + name for name in TARGETS)\n    receipt["gate"]["planned_argv"] = gate_argv\n    receipt["root_objects_before"] = objects(workspace, modules)\n    save_json(directory / "receipt.json", receipt)\n    if not run_command(directory, "probe", probe_argv, args.probe_timeout, receipt["probe"]):\n        receipt["status"] = "PROBE_COMMAND_FAILED_GATE_NOT_RUN"\n        return 1\n    report = json.loads((directory / "probe.stdout").read_bytes())\n    save_json(directory / "probe-report.json", report)\n    verify_probe(report, layout, root)\n    receipt["probe_verified"] = True\n    # A separate read-only Lake env check binds PATH resolution to the hashed launcher.\n    resolver_argv = flags + ["env", "/usr/bin/python3", "-c", RESOLVE_LAUNCHER]\n    if not run_command(directory, "launcher", resolver_argv, args.probe_timeout, receipt["launcher"]):\n        receipt["status"] = "LAUNCHER_RESOLUTION_FAILED_GATE_NOT_RUN"\n        return 1\n    resolution = json.loads((directory / "launcher.stdout").read_bytes())\n    save_json(directory / "launcher-report.json", resolution)\n    verify_launcher(resolution, report, root, receipt["mount_namespace"])\n    receipt["launcher_verified"] = True\n    child=receipt[\'probe\'][\'lake_event\']\n    e=report[\'event\']; parent=report[\'parent_lake_event\']\n    if (child[\'argv\']!=probe_argv or parent[\'argv\']!=probe_argv or e[\'ppid\']!=child[\'pid\'] or\n        (parent[\'pid\'],parent[\'start_ticks\'])!=(child[\'pid\'],child[\'start_ticks\']) or\n        report[\'event\'][\'tag\']!=receipt[\'event\'][\'tag\'] or child[\'tag\']!=e[\'tag\'] or\n        child[\'layout_sha256\']!=args.layout_sha256 or e[\'layout_sha256\']!=args.layout_sha256):\n        raise ValueError(\'SAME_GATE_PROBE_EVIDENCE_REQUIRED_BEFORE_TARGET\')\n    os.environ[\'B01_LEAF_GATE_READY\']=os.environ[\'B01_OFFLINE_GUARD_TAG\']\n    if args.gate=="query": receipt["resolved_helper"]=check_actual_helper_resolution(report,workspace)\n    # Same cwd, environment and bwrap; no workload intervenes before the actual gate.\n    ok = run_command(directory, "gate", gate_argv, args.gate_timeout, receipt["gate"])\n    receipt["root_objects_after"] = objects(workspace, modules)\n    if args.gate == "query":\n        receipt["query_source_after"] = check_identity(args.query, args.query_sha256)\n    if not ok:\n        receipt["status"] = "GATE_COMMAND_FAILED"\n        return 1\n    expected=set(TARGETS if args.gate=="explicit" else modules)\n    if {m for m,obj in receipt["root_objects_after"].items() if obj["exists"]}!=expected:\n        raise ValueError("Lake exited successfully but an expected root .olean is absent")\n    if args.gate == "query" and receipt["gate"]["stdout"]["bytes"] == 0:\n        raise ValueError("The fresh query returned empty stdout")\n    receipt["status"] = ("QUERY_EXIT_ZERO_PENDING_FULL_SIGNATURE_AND_AXIOM_REVIEW"\n                         if args.gate == "query" else "BUILD_EXIT_ZERO_EXPECTED_OBJECTS_PRESENT")\n    return 0\n\n\ndef main():\n    args = read_args()\n    root = Path(os.environ["B01_LAKE_ROOT"])\n    if not root.is_absolute() or root != root.resolve(strict=True):\n        raise ValueError("Expected an absolute run root supplied by preflight")\n    directory = root / f"gate-evidence-{args.gate}-{args.label}"\n    directory.mkdir(mode=0o700, exist_ok=False)\n    receipt = {"kind": "AH41_CO_STANDALONE_HELPER_LAKE_GATE", "gate_id": args.gate,\n               "run_root": str(root), "evidence_directory": str(directory),\n               "started_utc": utc(), "probe": {"state": "NOT_RUN"},\n               "launcher": {"state": "NOT_RUN"}, "gate": {"state": "NOT_RUN"},\n               "probe_verified": False, "launcher_verified": False,\n               "status": "PREPARED"}\n    save_json(directory / "receipt.json", receipt)\n    try:\n        return execute(args, root, directory, receipt)\n    except (Exception, KeyboardInterrupt) as error:\n        receipt["status"] = "DRIVER_FAILURE"\n        receipt["error"] = repr(error)\n        return 1\n    finally:\n        receipt["ended_utc"] = utc()\n        save_json(directory / "receipt.json", receipt)\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n'
+PUBLIC_QUERY_SOURCE='import CriticalEmbedding.NewBatch01.OpenFamilySublevel.CompactToOpen\n\nset_option pp.universes true\nset_option pp.explicit true\nset_option pp.deepTerms true\nset_option pp.proofs true\nset_option pp.privateNames true\nset_option pp.maxSteps 1000000\n\n#check @CriticalEmbedding.NewBatch01.exists_open_power_bound_of_compact_bounds\n#print axioms CriticalEmbedding.NewBatch01.exists_open_power_bound_of_compact_bounds\n'
+GUARD_SOURCE='"""Prepared Linux/x86_64 gate launcher. Run inside bwrap before the first Lake payload."""\nimport ctypes as c\nimport errno\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport socket\nimport stat\nimport sys\n\n\nclass Insn(c.Structure):\n    _fields_ = [(\'code\', c.c_uint16), (\'jt\', c.c_uint8), (\'jf\', c.c_uint8), (\'k\', c.c_uint32)]\n\n\nclass Program(c.Structure):\n    _fields_ = [(\'length\', c.c_uint16), (\'instructions\', c.POINTER(Insn))]\n\n\ndef process_status():\n    rows = Path(\'/proc/self/status\').read_text().splitlines()\n    return dict(line.split(\':\', 1) for line in rows if \':\' in line)\n\n\nimport fcntl\nimport os\nimport re\nimport stat\n\nLEASE_SPEC = ((\'/workspace/shared/critical-lean-build.lock\', 65040, 934756),\n              (\'/workspace/shared/lean435-build.lock\', 65040, 934757))\n\n\ndef checked_leases(*, contend=False, child=True):\n    encoded = os.environ[\'B01_LEAF_LEASE_FDS\']\n    if re.fullmatch(r\'[0-9]+,[0-9]+\', encoded) is None:\n        raise RuntimeError(\'BAD_LEASE_DESCRIPTOR_LIST\')\n    fds = tuple(int(item) for item in encoded.split(\',\'))\n    if min(fds) <= 2 or fds[0] == fds[1]:\n        raise RuntimeError(\'INVALID_LEASE_DESCRIPTOR_NUMBERS\')\n    observations = []\n    for fd, (path, device, inode) in zip(fds, LEASE_SPEC):\n        original = os.stat(path, follow_symlinks=False)\n        current = os.fstat(fd)\n        flags = fcntl.fcntl(fd, fcntl.F_GETFL)\n        if (not stat.S_ISREG(original.st_mode) or not stat.S_ISREG(current.st_mode)\n                or (original.st_dev, original.st_ino) != (device, inode)\n                or (current.st_dev, current.st_ino) != (device, inode)\n                or flags & os.O_ACCMODE != os.O_RDONLY or flags & os.O_PATH\n                or child and not os.get_inheritable(fd)):\n            raise RuntimeError(\'INHERITED_LEASE_IDENTITY \' + path)\n        rows = [s.split() for s in open(\'/proc/self/fdinfo/\' + str(fd), encoding=\'ascii\')\n                if s.startswith(\'lock:\')]\n        if len(rows) != 1 or len(rows[0]) != 9:\n            raise RuntimeError(\'MISSING_OR_AMBIGUOUS_LEASE_FDINFO \' + path)\n        row = rows[0]\n        if row[2:5] != [\'FLOCK\', \'ADVISORY\', \'WRITE\'] or row[7:] != [\'0\', \'EOF\']:\n            raise RuntimeError(\'NOT_WHOLE_FILE_EXCLUSIVE_FLOCK \' + path)\n        major, minor, ino = row[6].split(\':\')\n        if (int(major,16), int(minor,16), int(ino)) != (os.major(device),os.minor(device),inode):\n            raise RuntimeError(\'FDINFO_LEASE_DEVICE_OR_INODE \' + path)\n        if contend:\n            probe_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n            try:\n                pstat = os.fstat(probe_fd)\n                if (pstat.st_dev, pstat.st_ino) != (device,inode):\n                    raise RuntimeError(\'FRESH_LOCK_PATH_CHANGED \' + path)\n                try:\n                    fcntl.flock(probe_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except BlockingIOError:\n                    pass\n                else:\n                    raise RuntimeError(\'FRESH_DESCRIPTION_UNEXPECTEDLY_ACQUIRED \' + path)\n            finally:\n                os.close(probe_fd)\n        observations.append(dict(fd=fd, device=device, inode=inode, flags=flags,\n                                 inheritable=os.get_inheritable(fd), lock=\' \'.join(row),\n                                 fresh_open_blocked=True if contend else None))\n    return fds, observations\n\n\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport time\n\ndef leaf_need(ok, message):\n    if not ok:\n        raise ValueError(message)\n\ndef proc_key(pid):\n    raw = (Path(\'/proc\')/str(pid)/\'stat\').read_bytes()\n    head, tail = raw.rsplit(b\') \', 1)\n    fields = tail.split()\n    leaf_need(int(head.split(b\' (\',1)[0]) == pid, \'PROC_ID_CHANGED\')\n    return {\'pid\':pid, \'start_ticks\':fields[19].decode(\'ascii\'), \'ppid\':int(fields[1])}\n\ndef proc_event(pid, phase, *, rootdir=None, casetag=None):\n    """Observe this PID and both descriptors. An unavailable observation is an error."""\n    proc = Path(\'/proc\')/str(pid)\n    before = proc_key(pid)\n    actual = proc/\'exe\'\n    exe = actual.stat()\n    cmd = (proc/\'cmdline\').read_bytes()\n    leaf_need(cmd.endswith(bytes([0])), \'UNREADABLE_CMDLINE\')\n    av = [os.fsdecode(x) for x in cmd[:-1].split(bytes([0]))]\n    executable = os.readlink(actual)\n    executable_sha = hashlib.sha256(actual.read_bytes()).hexdigest()\n    anchor = int(os.environ[\'B01_LEAF_COORDINATOR_PID\'])\n    chain = [before]\n    while chain[-1][\'pid\'] != anchor:\n        parent = chain[-1][\'ppid\']\n        leaf_need(parent > 0 and parent not in {k[\'pid\'] for k in chain} and len(chain)<64,\'COORDINATOR_NOT_IN_ANCESTRY\')\n        chain.append(proc_key(parent))\n    fds = [int(n) for n in os.environ[\'B01_LEAF_LEASE_FDS\'].split(\',\')]\n    leaf_need(len(fds)==2 and len(set(fds))==2 and min(fds)>2,\'FD_LIST\')\n    rows = []\n    for fd, (_, dev, ino) in zip(fds, LEASE_SPEC):\n        st = (proc/\'fd\'/str(fd)).stat()\n        raw = (proc/\'fdinfo\'/str(fd)).read_text()\n        lines = [s.split() for s in raw.splitlines() if s.startswith(\'lock:\')]\n        flags = [s.split() for s in raw.splitlines() if s.startswith(\'flags:\')]\n        leaf_need(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino) and len(lines)==len(flags)==1,\'PROC_LEASE_IDENTITY\')\n        mode = int(flags[0][-1],8)\n        leaf_need(mode & os.O_ACCMODE==os.O_RDONLY and not (mode & os.O_PATH),\'PROC_LEASE_ACCESS\')\n        lock = lines[0]\n        leaf_need(len(lock)==9 and lock[2:5]==[\'FLOCK\',\'ADVISORY\',\'WRITE\'] and lock[7:]==[\'0\',\'EOF\'],\'PROC_EXCLUSIVE_LEASE\')\n        maj, mi, node = lock[6].split(\':\')\n        leaf_need((int(maj,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),\'PROC_LEASE_INODE\')\n        rows.append(dict(fd=fd,device=dev,inode=ino,fdinfo=raw))\n    root = rootdir if rootdir is not None else Path(os.environ[\'B01_LAKE_ROOT\'])\n    layout = root/\'layout.json\'\n    event = dict(role=phase, run=os.environ[\'B01_LEAF_RUN\'], tag=casetag if casetag is not None else os.environ[\'B01_OFFLINE_GUARD_TAG\'],\n        boot_id_sha256=hashlib.sha256(Path(\'/proc/sys/kernel/random/boot_id\').read_bytes()).hexdigest(),\n        pidns=os.readlink(proc/\'ns/pid\'), root=str(root), acquisition=os.environ[\'B01_LEAF_ACQUISITION\'],\n        observer_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n        cwd=os.readlink(proc/\'cwd\'), layout_sha256=hashlib.sha256(layout.read_bytes()).hexdigest(),\n        monotonic_ns=time.monotonic_ns(), pid=pid,start_ticks=before[\'start_ticks\'],\n        ppid=before[\'ppid\'],chain=chain, argv=av,cmdline_b64=base64.b64encode(cmd).decode(\'ascii\'),\n        exe=executable,exe_device=exe.st_dev,exe_inode=exe.st_ino,exe_sha256=executable_sha,leases=rows,\n        netns=os.readlink(proc/\'ns/net\'),mntns=os.readlink(proc/\'ns/mnt\'))\n    leaf_need(before==proc_key(pid) and exe.st_ino==actual.stat().st_ino and\n              exe.st_dev==actual.stat().st_dev and cmd==(proc/\'cmdline\').read_bytes(),\'PROC_CHANGED_DURING_SNAPSHOT\')\n    return event\n\ndef sidecar_record(root, tag, role, data):\n    """Each named immutable record is published after its bytes are closed."""\n    path=root/\'state\'/(\'transport-\'+tag+\'-\'+role+\'.json\')\n    tmp=path.with_suffix(\'.new\')\n    with tmp.open(\'x\',encoding=\'utf8\') as stream:\n        json.dump(data,stream,indent=2)\n        stream.write(\'\\n\')\n    os.link(tmp,path)\n    tmp.unlink()\n    return path\n\n\ndef check_descriptors():\n    inherited, lease_rows=checked_leases(contend=True)\n    # close_fds=True at launch. The temporary /proc directory descriptor may already be closed.\n    kinds = {}\n    null = os.stat(\'/dev/null\')\n    for entry in os.listdir(\'/proc/self/fd\'):\n        fd = int(entry)\n        try:\n            current = os.fstat(fd)\n        except OSError as exc:\n            if exc.errno == errno.EBADF:\n                continue\n            raise\n        if fd in inherited:\n            continue\n        if fd > 2:\n            if os.environ[\'B01_OFFLINE_GUARD_TAG\'].startswith(\'reject-\'):\n                tag=os.environ[\'B01_OFFLINE_GUARD_TAG\']\n                sidecar_record(Path(os.environ[\'B01_LAKE_ROOT\']),tag,\'unexpected-fd\',\n                    {\'guard\':proc_event(os.getpid(),\'guard-rejected-extra\'),\n                     \'extra\':[fd,current.st_dev,current.st_ino]})\n            raise RuntimeError(\'unexpected inherited fd \'+entry)\n        if stat.S_ISFIFO(current.st_mode):\n            kind = \'pipe\'\n        elif stat.S_ISREG(current.st_mode):\n            kind = \'regular\'\n        elif stat.S_ISCHR(current.st_mode) and current.st_rdev == null.st_rdev:\n            kind = \'devnull\'\n        else:\n            raise RuntimeError(\'unexpected inherited stdio kind \'+entry)\n        kinds[entry] = kind\n    if set(kinds) != {\'0\',\'1\',\'2\'}:\n        raise RuntimeError(\'expected exactly three stdio descriptors\')\n    return kinds, lease_rows\n\n\ndef install_filter():\n    # seccomp_data: x86_64 accumulator reads nr at 0, arch at 4, low word of args[0] at 16.\n    ld_w_abs, jeq, jset, ret = 0x20, 0x15, 0x45, 0x06\n    kill, err, allow = 0x80000000, 0x00050000, 0x7fff0000\n    inet_error = err | errno.ENETUNREACH\n    rules = [\n        Insn(ld_w_abs, 0, 0, 4), Insn(jeq, 1, 0, 0xc000003e), Insn(ret, 0, 0, kill),\n        Insn(ld_w_abs, 0, 0, 0), Insn(jset, 0, 1, 0x40000000), Insn(ret, 0, 0, kill),\n    ]\n    # Host headers: x86_64 socket(41), connect(42), io_uring_{setup,enter,register}(425..427),\n    # pidfd_getfd(438). No creation of named/local/proxy sockets. No external fd import.\n    for number, verdict in ((41, inet_error), (42, inet_error), (425, err | errno.EPERM),\n                            (426, err | errno.EPERM), (427, err | errno.EPERM),\n                            (438, err | errno.EPERM)):\n        rules.extend([Insn(jeq, 0, 1, number), Insn(ret, 0, 0, verdict)])\n    # socketpair(53) may create a private local pair for parent/child IPC.\n    rules.extend([Insn(jeq, 0, 3, 53), Insn(ld_w_abs, 0, 0, 16),\n                  Insn(jeq, 1, 0, int(socket.AF_UNIX)), Insn(ret, 0, 0, inet_error),\n                  Insn(ret, 0, 0, allow)])\n    filters = (Insn * len(rules))(*rules)\n    program = Program(len(filters), filters)\n    libc = c.CDLL(None, use_errno=True)\n    prctl = libc.prctl\n    prctl.restype = c.c_int\n    prctl.argtypes = [c.c_int, c.c_ulong, c.c_ulong, c.c_ulong, c.c_ulong]\n    def must_succeed(option, arg2, arg3=0):\n        if prctl(option, arg2, arg3, 0, 0) != 0:\n            value = c.get_errno()\n            raise OSError(value, \'prctl \'+str(option)+\': \'+os.strerror(value))\n    must_succeed(38, 1)                       # PR_SET_NO_NEW_PRIVS\n    must_succeed(22, 2, c.addressof(program))  # PR_SET_SECCOMP, SECCOMP_MODE_FILTER\n\n\ndef main():\n    argv = sys.argv[1:]\n    if not argv or not os.path.isabs(argv[0]):\n        raise RuntimeError(\'expected frozen absolute payload argv\')\n    kernel = os.uname()\n    version = re.match(r\'^(\\d+)\\.(\\d+)\', kernel.release)\n    if (kernel.sysname, kernel.machine, sys.byteorder, c.sizeof(c.c_void_p)) != (\'Linux\',\'x86_64\',\'little\',8):\n        raise RuntimeError(\'unsupported kernel or process ABI\')\n    if not version or (int(version[1]),int(version[2])) < (5,4):\n        raise RuntimeError(\'expected Linux 5.4+ native syscall table\')\n    if os.environ.get(\'GIT_ALLOW_PROTOCOL\') != \'\' or os.environ.get(\'LAKE_CACHE_DIR\') != \'\' or os.environ.get(\'LAKE_ARTIFACT_CACHE\') != \'false\':\n        raise RuntimeError(\'offline configuration missing\')\n    if os.environ.get(\'LD_PRELOAD\') or os.environ.get(\'LD_AUDIT\'):\n        raise RuntimeError(\'unexpected dynamic loader injection\')\n    root = Path(os.environ[\'B01_LAKE_ROOT\']).resolve(strict=True)\n    tag = os.environ[\'B01_OFFLINE_GUARD_TAG\']\n    if not re.fullmatch(r\'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}\', tag):\n        raise RuntimeError(\'invalid per-invocation receipt tag\')\n    state = root/\'state\'\n    if state.resolve(strict=True) != state:\n        raise RuntimeError(\'unexpected receipt directory\')\n    before = process_status()\n    if int(before[\'Threads\']) != 1:\n        raise RuntimeError(\'expected single-threaded launcher\')\n    kinds, lease_rows = check_descriptors()\n    install_filter()\n    after = process_status()\n    if (int(after[\'NoNewPrivs\']), int(after[\'Seccomp\']), int(after[\'Threads\'])) != (1,2,1):\n        raise RuntimeError(\'seccomp status mismatch\')\n    if \'Seccomp_filters\' in before and int(after[\'Seccomp_filters\']) != int(before[\'Seccomp_filters\']) + 1:\n        raise RuntimeError(\'seccomp filter count did not increase by one\')\n    failures = {}\n    for family in (socket.AF_INET, socket.AF_INET6):\n        for socktype in (socket.SOCK_STREAM, socket.SOCK_DGRAM):\n            try:\n                sock = socket.socket(family, socktype)\n            except OSError as exc:\n                if exc.errno != errno.ENETUNREACH:\n                    raise\n                failures[family.name+\'/\'+socktype.name] = exc.errno\n            else:\n                sock.close()\n                raise RuntimeError(\'socket unexpectedly available \'+family.name+\'/\'+socktype.name)\n    # Native stdout and stderr remain untouched on success. Receipt predates payload exec.\n    receipt = {\'status\':\'FILTER_INSTALLED_PRE_EXEC\',\'native_abi\':kernel.machine,\'kernel\':kernel.release,\n               \'network_namespace\':os.readlink(\'/proc/self/ns/net\'),\'stdio\':kinds,\'lease_fds\':lease_rows,\n               \'NoNewPrivs\':int(after[\'NoNewPrivs\']),\'Seccomp\':int(after[\'Seccomp\']),\n               \'Seccomp_filters_before\':before.get(\'Seccomp_filters\',\'\').strip(),\n               \'Seccomp_filters_after\':after.get(\'Seccomp_filters\',\'\').strip(),\n               \'socket_construction_errno\':failures,\'payload_argv\':argv,\'pid\':os.getpid(),\'event\':proc_event(os.getpid(),\'guard-pre-exec\'),\n               \'GIT_ALLOW_PROTOCOL\':os.environ[\'GIT_ALLOW_PROTOCOL\']}\n    path = state/(\'offline-guard-\'+tag+\'.json\')\n    with path.open(\'x\', encoding=\'utf-8\') as out:\n        out.write(json.dumps(receipt,indent=2)+\'\\n\')\n    os.execv(argv[0],argv)\n\n\nif __name__ == \'__main__\':\n    main()\n'
+WORKER_SOURCE='import fcntl\nimport os\nimport re\nimport stat\n\nLEASE_SPEC = ((\'/workspace/shared/critical-lean-build.lock\', 65040, 934756),\n              (\'/workspace/shared/lean435-build.lock\', 65040, 934757))\n\n\ndef checked_leases(*, contend=False, child=True):\n    encoded = os.environ[\'B01_LEAF_LEASE_FDS\']\n    if re.fullmatch(r\'[0-9]+,[0-9]+\', encoded) is None:\n        raise RuntimeError(\'BAD_LEASE_DESCRIPTOR_LIST\')\n    fds = tuple(int(item) for item in encoded.split(\',\'))\n    if min(fds) <= 2 or fds[0] == fds[1]:\n        raise RuntimeError(\'INVALID_LEASE_DESCRIPTOR_NUMBERS\')\n    observations = []\n    for fd, (path, device, inode) in zip(fds, LEASE_SPEC):\n        original = os.stat(path, follow_symlinks=False)\n        current = os.fstat(fd)\n        flags = fcntl.fcntl(fd, fcntl.F_GETFL)\n        if (not stat.S_ISREG(original.st_mode) or not stat.S_ISREG(current.st_mode)\n                or (original.st_dev, original.st_ino) != (device, inode)\n                or (current.st_dev, current.st_ino) != (device, inode)\n                or flags & os.O_ACCMODE != os.O_RDONLY or flags & os.O_PATH\n                or child and not os.get_inheritable(fd)):\n            raise RuntimeError(\'INHERITED_LEASE_IDENTITY \' + path)\n        rows = [s.split() for s in open(\'/proc/self/fdinfo/\' + str(fd), encoding=\'ascii\')\n                if s.startswith(\'lock:\')]\n        if len(rows) != 1 or len(rows[0]) != 9:\n            raise RuntimeError(\'MISSING_OR_AMBIGUOUS_LEASE_FDINFO \' + path)\n        row = rows[0]\n        if row[2:5] != [\'FLOCK\', \'ADVISORY\', \'WRITE\'] or row[7:] != [\'0\', \'EOF\']:\n            raise RuntimeError(\'NOT_WHOLE_FILE_EXCLUSIVE_FLOCK \' + path)\n        major, minor, ino = row[6].split(\':\')\n        if (int(major,16), int(minor,16), int(ino)) != (os.major(device),os.minor(device),inode):\n            raise RuntimeError(\'FDINFO_LEASE_DEVICE_OR_INODE \' + path)\n        if contend:\n            probe_fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n            try:\n                pstat = os.fstat(probe_fd)\n                if (pstat.st_dev, pstat.st_ino) != (device,inode):\n                    raise RuntimeError(\'FRESH_LOCK_PATH_CHANGED \' + path)\n                try:\n                    fcntl.flock(probe_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n                except BlockingIOError:\n                    pass\n                else:\n                    raise RuntimeError(\'FRESH_DESCRIPTION_UNEXPECTEDLY_ACQUIRED \' + path)\n            finally:\n                os.close(probe_fd)\n        observations.append(dict(fd=fd, device=device, inode=inode, flags=flags,\n                                 inheritable=os.get_inheritable(fd), lock=\' \'.join(row),\n                                 fresh_open_blocked=True if contend else None))\n    return fds, observations\n\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport sys\nimport time\n\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport time\n\ndef leaf_need(ok, message):\n    if not ok:\n        raise ValueError(message)\n\ndef proc_key(pid):\n    raw = (Path(\'/proc\')/str(pid)/\'stat\').read_bytes()\n    head, tail = raw.rsplit(b\') \', 1)\n    fields = tail.split()\n    leaf_need(int(head.split(b\' (\',1)[0]) == pid, \'PROC_ID_CHANGED\')\n    return {\'pid\':pid, \'start_ticks\':fields[19].decode(\'ascii\'), \'ppid\':int(fields[1])}\n\ndef proc_event(pid, phase, *, rootdir=None, casetag=None):\n    """Observe this PID and both descriptors. An unavailable observation is an error."""\n    proc = Path(\'/proc\')/str(pid)\n    before = proc_key(pid)\n    actual = proc/\'exe\'\n    exe = actual.stat()\n    cmd = (proc/\'cmdline\').read_bytes()\n    leaf_need(cmd.endswith(bytes([0])), \'UNREADABLE_CMDLINE\')\n    av = [os.fsdecode(x) for x in cmd[:-1].split(bytes([0]))]\n    executable = os.readlink(actual)\n    executable_sha = hashlib.sha256(actual.read_bytes()).hexdigest()\n    anchor = int(os.environ[\'B01_LEAF_COORDINATOR_PID\'])\n    chain = [before]\n    while chain[-1][\'pid\'] != anchor:\n        parent = chain[-1][\'ppid\']\n        leaf_need(parent > 0 and parent not in {k[\'pid\'] for k in chain} and len(chain)<64,\'COORDINATOR_NOT_IN_ANCESTRY\')\n        chain.append(proc_key(parent))\n    fds = [int(n) for n in os.environ[\'B01_LEAF_LEASE_FDS\'].split(\',\')]\n    leaf_need(len(fds)==2 and len(set(fds))==2 and min(fds)>2,\'FD_LIST\')\n    rows = []\n    for fd, (_, dev, ino) in zip(fds, LEASE_SPEC):\n        st = (proc/\'fd\'/str(fd)).stat()\n        raw = (proc/\'fdinfo\'/str(fd)).read_text()\n        lines = [s.split() for s in raw.splitlines() if s.startswith(\'lock:\')]\n        flags = [s.split() for s in raw.splitlines() if s.startswith(\'flags:\')]\n        leaf_need(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino) and len(lines)==len(flags)==1,\'PROC_LEASE_IDENTITY\')\n        mode = int(flags[0][-1],8)\n        leaf_need(mode & os.O_ACCMODE==os.O_RDONLY and not (mode & os.O_PATH),\'PROC_LEASE_ACCESS\')\n        lock = lines[0]\n        leaf_need(len(lock)==9 and lock[2:5]==[\'FLOCK\',\'ADVISORY\',\'WRITE\'] and lock[7:]==[\'0\',\'EOF\'],\'PROC_EXCLUSIVE_LEASE\')\n        maj, mi, node = lock[6].split(\':\')\n        leaf_need((int(maj,16),int(mi,16),int(node))==(os.major(dev),os.minor(dev),ino),\'PROC_LEASE_INODE\')\n        rows.append(dict(fd=fd,device=dev,inode=ino,fdinfo=raw))\n    root = rootdir if rootdir is not None else Path(os.environ[\'B01_LAKE_ROOT\'])\n    layout = root/\'layout.json\'\n    event = dict(role=phase, run=os.environ[\'B01_LEAF_RUN\'], tag=casetag if casetag is not None else os.environ[\'B01_OFFLINE_GUARD_TAG\'],\n        boot_id_sha256=hashlib.sha256(Path(\'/proc/sys/kernel/random/boot_id\').read_bytes()).hexdigest(),\n        pidns=os.readlink(proc/\'ns/pid\'), root=str(root), acquisition=os.environ[\'B01_LEAF_ACQUISITION\'],\n        observer_script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n        cwd=os.readlink(proc/\'cwd\'), layout_sha256=hashlib.sha256(layout.read_bytes()).hexdigest(),\n        monotonic_ns=time.monotonic_ns(), pid=pid,start_ticks=before[\'start_ticks\'],\n        ppid=before[\'ppid\'],chain=chain, argv=av,cmdline_b64=base64.b64encode(cmd).decode(\'ascii\'),\n        exe=executable,exe_device=exe.st_dev,exe_inode=exe.st_ino,exe_sha256=executable_sha,leases=rows,\n        netns=os.readlink(proc/\'ns/net\'),mntns=os.readlink(proc/\'ns/mnt\'))\n    leaf_need(before==proc_key(pid) and exe.st_ino==actual.stat().st_ino and\n              exe.st_dev==actual.stat().st_dev and cmd==(proc/\'cmdline\').read_bytes(),\'PROC_CHANGED_DURING_SNAPSHOT\')\n    return event\n\ndef sidecar_record(root, tag, role, data):\n    """Each named immutable record is published after its bytes are closed."""\n    path=root/\'state\'/(\'transport-\'+tag+\'-\'+role+\'.json\')\n    tmp=path.with_suffix(\'.new\')\n    with tmp.open(\'x\',encoding=\'utf8\') as stream:\n        json.dump(data,stream,indent=2)\n        stream.write(\'\\n\')\n    os.link(tmp,path)\n    tmp.unlink()\n    return path\n\nfds, rows=checked_leases(contend=True)\nroot=Path(os.environ[\'B01_LAKE_ROOT\'])\nreal=Path(sys.argv[1])\nif str(real) not in [str(root/\'true-dist/bin/lean\'),str(root/\'true-dist/bin/leanir\')]:\n    raise RuntimeError(\'UNEXPECTED_WORKER_BINARY\')\npid=os.getpid()\ntag=os.environ[\'B01_OFFLINE_GUARD_TAG\']\nif os.environ.get(\'B01_LEAF_GATE_READY\')!=tag:\n    raise RuntimeError(\'COMPILER_LAUNCH_BEFORE_THIS_GATE_PROBE_OR_DURING_PREFLIGHT\')\nif re.fullmatch(r\'[A-Za-z0-9_-]+\',tag) is None:raise RuntimeError(\'UNSAFE_GATE_TAG\')\ntoken=str(pid)+\'-\'+str(time.monotonic_ns())\ndirectory=root/\'state/lease-witness\'\nmarker={\'event\':proc_event(pid,\'worker-after-flock\'),\'pid\':pid,\'start_ticks\':Path(\'/proc/self/stat\').read_text().rsplit(\')\',1)[1].split()[19],\n        \'argv\':sys.argv[1:],\'binary\':real.name,\'tag\':tag,\'fds\':list(fds),\'lease_rows\':rows,\n        \'netns\':os.readlink(\'/proc/self/ns/net\'),\'mntns\':os.readlink(\'/proc/self/ns/mnt\')}\nstage=directory/(token+\'.tmp\')\nwith stage.open(\'x\') as stream:json.dump(marker,stream)\nstage.rename(directory/(token+\'.json\'))\nos.execv(str(real),sys.argv[1:])\n'
+parser=argparse.ArgumentParser()
+parser.add_argument('--label',required=True)
+parser.add_argument('--decision',required=True)
+parser.add_argument('--decision-sha256',required=True)
+request=parser.parse_args()
+decision,leaf_spec,expected_report=read_native(request)
+qualification=check_readiness(decision,GUARD_SOURCE,PROBE_SOURCE,INNER_DRIVER_SOURCE,WORKER_SOURCE)
+for key,actual in [('bwrap','/usr/bin/bwrap'),('python','/usr/bin/python3'),('flock','/usr/bin/flock'),('sh','/bin/sh')]:
+    qualified=qualification['real_executables'][key]
+    require(Path(actual).samefile(qualified['path']),'QUALIFIED_TOOL_DIFFERENT '+key)
+    frozen(Path(actual).resolve(strict=True),qualified['sha256'])
+attempt=PACK/'helper-leaf-lake-preparation-v1'/('actual-'+request.label)
+require(attempt.parent.resolve(strict=True)==attempt.parent,'ACTUAL_PARENT_CHANGED')
+attempt.mkdir(exist_ok=False)
+(attempt/'root-decision.json').write_bytes(frozen(request.decision,request.decision_sha256))
+for name,ref in [('candidate-independent-code-review.json',decision['candidate03_independent_full_review'])]:
+    (attempt/name).write_bytes(frozen(ref['path'],ref['sha256']))
+fds=[]
+try:
+  for idx,(path,dev,ino) in enumerate(LEASE_SPEC):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC);fds.append(fd)
+    st=os.fstat(fd)
+    require(stat.S_ISREG(st.st_mode) and (st.st_dev,st.st_ino)==(dev,ino),'LOCK_IDENTITY_CHANGED '+path)
+    try:
+      fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+      for held in reversed(fds):os.close(held)
+      fds.clear()
+      (attempt/'busy.json').write_text(json.dumps({'status':('PRIMARY','SECONDARY')[idx]+'_BUSY_NO_WORKLOAD','wrapper_exit':72+idx,'actual_commands':0,'previous43228':'UNKNOWN'})+'\n')
+      raise SystemExit(72+idx)
+  os.environ['B01_LEAF_RUN']=request.label
+  os.environ['B01_LEAF_COORDINATOR_PID']=str(os.getpid())
+  os.environ['B01_LEAF_ACQUISITION']=digest(json.dumps([request.label,request.decision_sha256,proc_key(os.getpid()),time.monotonic_ns(),fds],sort_keys=True).encode())
+  os.environ.pop('B01_LEAF_GATE_READY',None)
+  os.environ['B01_LEAF_LEASE_FDS']=','.join(map(str,fds))
+  actual_fds,lease_start=checked_leases(child=False,contend=True)
+  require(actual_fds==tuple(fds),'ORIGINAL_FD_PAIR_CHANGED')
+  require(read_native(request)==(decision,leaf_spec,expected_report),'REVIEW_CHANGED_BEFORE_WORK')
+  require(check_readiness(decision,GUARD_SOURCE,PROBE_SOURCE,INNER_DRIVER_SOURCE,WORKER_SOURCE)==qualification,'QUALIFICATION_CHANGED_BEFORE_WORK')
+  (attempt/'lease-start.json').write_text(json.dumps(lease_start,indent=2)+'\n')
+  root=pathlib.Path('/workspace/scratch/bba1b095a077')
+  recovery=root/'recovery'/'ah41-original-entry-recovery'
+  if not (recovery/'entry-runtime.json').is_file(): raise RuntimeError('RECOVERY_IDENTITY_MISSING')
+  import signal
+  def owned_preflight_capture(argv, run_env, timeout, inherited=None):
+    child=subprocess.Popen(argv,env=run_env,stdin=subprocess.DEVNULL,close_fds=True,pass_fds=tuple(fds) if inherited is None else inherited,
+                           stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+    try:
+      out,err=child.communicate(timeout=timeout)
+      return subprocess.CompletedProcess(argv,child.returncode,out,err)
+    except subprocess.TimeoutExpired:
+      try: os.killpg(child.pid,signal.SIGKILL)
+      except ProcessLookupError: pass
+      out,err=child.communicate()
+      raise subprocess.TimeoutExpired(argv,timeout,output=out,stderr=err)
+    except BaseException:
+      if child.poll() is None:
+        try: os.killpg(child.pid,signal.SIGKILL)
+        except ProcessLookupError: pass
+        child.communicate()
+      raise
+  import tempfile,time,shutil,stat
+  work=root/'recovery'/'ah40-ah41-native'
+  # Verify the owner's prior capability-only experiment, which ran /bin/true under no build lock.
+  cap_dir=work/'supporting-evidence/lake-network-capability-01'
+  cap_raw=(cap_dir/'receipt.json').read_bytes()
+  cap_stdout=(cap_dir/'stdout.bin').read_bytes()
+  cap_stderr=(cap_dir/'stderr.bin').read_bytes()
+  def raw_sha(data): return hashlib.sha256(data).hexdigest()
+  cap=json.loads(cap_raw)
+  if (raw_sha(cap_raw)!='612de9282af57a72ef338c15b0007630dc076b437d30412079856e72db406aad' or
+      cap['kind']!='READONLY_BWRAP_NETWORK_NAMESPACE_CAPABILITY_ONLY' or
+      cap['argv']!=['/usr/bin/bwrap','--die-with-parent','--unshare-net','--ro-bind','/','/','--','/bin/true'] or
+      not strict_exit(cap['exit_code'],1) or cap['timed_out'] is not False or cap_stdout or
+      cap_stderr!=b'bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n' or
+      len(cap_stderr)!=cap['stderr_bytes'] or len(cap_stdout)!=cap['stdout_bytes'] or
+      raw_sha(cap_stderr)!=cap['stderr_sha256'] or raw_sha(cap_stdout)!=cap['stdout_sha256'] or
+      cap['held_shared_build_locks'] is not False or cap['lean_lake_commands']!=0 or cap['build_queues_started']!=0):
+    raise RuntimeError('NO_MATCHING_LOCAL_CAPABILITY_FAILURE')
+  # These local identifiers were read during later preparation; they are not attributed to the earlier receipt.
+  bwrap_sha='573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f'
+  python_sha='889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9'
+  if (raw_sha(pathlib.Path('/usr/bin/bwrap').read_bytes())!=bwrap_sha or
+      raw_sha(pathlib.Path('/usr/bin/python3').read_bytes())!=python_sha or
+      raw_sha(pathlib.Path('/proc/sys/kernel/random/boot_id').read_bytes())!='ad3fcbf84d8b0ba046695d44357ef0b0fb2733eb7e47ec6a0a3dbff4b55fd2e7' or
+      os.uname().release!='6.18.64'):
+    raise RuntimeError('FALLBACK_ENTRY_CHANGED_REVIEW_CAPABILITY_AGAIN')
+  import re
+  # Namespace identities are scoped to this actual exec invocation.
+  # The immutable older capability receipt remains historical evidence.
+  entry_network_namespace=os.readlink('/proc/self/ns/net')
+  if not re.fullmatch(r'net:\[\d+\]',entry_network_namespace):
+    raise RuntimeError('ACTUAL_ENTRY_NETWORK_NAMESPACE_UNAVAILABLE')
+  current_cap_dir=attempt/'capability'
+  current_cap_dir.mkdir(parents=True,exist_ok=False)
+  current_cap_argv=['/usr/bin/bwrap','--die-with-parent','--unshare-net','--ro-bind','/','/','--','/bin/true']
+  current_cap_start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  current_cap_tick=time.monotonic()
+  current_cap_timed_out=False
+  try:
+    current_cap_cp=owned_preflight_capture(current_cap_argv,os.environ.copy(),30)
+    current_cap_code=current_cap_cp.returncode
+    current_cap_stdout=current_cap_cp.stdout
+    current_cap_stderr=current_cap_cp.stderr
+  except subprocess.TimeoutExpired as current_cap_error:
+    current_cap_code=None
+    current_cap_timed_out=True
+    current_cap_stdout=current_cap_error.stdout or b''
+    current_cap_stderr=current_cap_error.stderr or b''
+  current_cap={'kind':'READONLY_ACTUAL_LAUNCH_BWRAP_CAPABILITY_ONLY',
+    'argv':current_cap_argv,'start_utc':current_cap_start,
+    'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'duration_seconds':time.monotonic()-current_cap_tick,
+    'exit_code':current_cap_code,'timed_out':current_cap_timed_out,
+    'stdout_bytes':len(current_cap_stdout),'stderr_bytes':len(current_cap_stderr),
+    'stdout_sha256':raw_sha(current_cap_stdout),'stderr_sha256':raw_sha(current_cap_stderr),
+    'entry_network_namespace':entry_network_namespace,
+    'namespace_after_probe':os.readlink('/proc/self/ns/net'),
+    'kernel':os.uname().release,
+    'boot_id_sha256':raw_sha(pathlib.Path('/proc/sys/kernel/random/boot_id').read_bytes()),
+    'historical_capability_receipt_sha256':raw_sha(cap_raw),
+    'held_existing_shared_build_locks':True,'additional_build_queues_started':0,
+    'lean_lake_commands_so_far':0,'success_does_not_certify_actual_lake_namespace':True}
+  current_cap_raw=(json.dumps(current_cap,indent=2)+'\n').encode()
+  (current_cap_dir/'receipt.json').write_bytes(current_cap_raw)
+  (current_cap_dir/'stdout.bin').write_bytes(current_cap_stdout)
+  (current_cap_dir/'stderr.bin').write_bytes(current_cap_stderr)
+  if (not strict_exit(current_cap_code,1) or current_cap_timed_out or current_cap_stdout or
+      current_cap_stderr!=b'bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n' or
+      current_cap['namespace_after_probe']!=entry_network_namespace):
+    raise RuntimeError('ACTUAL_CAPABILITY_CHANGED_NO_LAKE_WORKLOAD_STARTED')
+  guard_source=GUARD_SOURCE.encode()
+  guard_sha='f30da8e4af993ffcae32d584fbd8cafa1e9a7133e1116bc2ce8890770d094896'
+  if len(guard_source)!=13970 or raw_sha(guard_source)!=guard_sha: raise RuntimeError('FALLBACK_GUARD_IDENTITY')
+  if raw_sha(PROBE_SOURCE.encode('utf-8'))!='4eacc7502c6013eb7f963dca40254cac40da658ef195043498874f664eecfb40': raise RuntimeError('V4_PROBE_IDENTITY')
+  # The existing original dual-lock header surrounds this body. Only the root coordinator launches it.
+  os.environ['GIT_ALLOW_PROTOCOL']=''
+  os.environ['GIT_NO_LAZY_FETCH']='1'
+  logs=attempt/'preflight';logs.mkdir(parents=True,exist_ok=False)
+  original_spec=json.loads(frozen(PACK/'helper-leaf-native-preparation-v1/EXTERNAL_INPUTS.json',NATIVE_INPUT_SHA))
+  setup=json.loads(frozen(ROOT/original_spec['runtime_receipt']['path'],original_spec['runtime_receipt']['sha256']))
+  R=pathlib.Path(tempfile.mkdtemp(prefix='b01-single-helper-lake-',dir='/tmp'))
+  (R/'offline-guard.py').write_bytes(guard_source)
+  (R/'worker-witness.py').write_text(WORKER_SOURCE)
+  workspace=R/'root';workspace.mkdir()
+  runtime=pathlib.Path(setup['runtime_target'])
+  frozen(runtime/'bin/lean','bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38')
+  for key in ('lake','lean'):
+    qbin=qualification['real_executables'][key]
+    require((runtime/'bin'/key).samefile(qbin['path']),'QUALIFIED_EXEC_PATH '+key)
+    frozen(runtime/'bin'/key,qbin['sha256'])
+  inputs=[]
+  sources={row['stage_as']:row['source'] for row in leaf_spec['project_sources'].values()}
+  sources.update(leaf_spec['project_controls'])
+  require(len(sources)==6 and set(leaf_spec['project_sources'])=={HELPER,'CriticalEmbedding','CriticalEmbedding.Foundations.Target'},'LEAF_SCOPE_SOURCE_SET')
+  for rel,spec in sorted(sources.items()):
+    raw=frozen(ROOT/spec['path'],spec['sha256']); hashes=raw_identity(raw)
+    require(all(spec[k]==v for k,v in hashes.items()),'LAYOUT_SOURCE_CHANGED '+rel)
+    dest=workspace/rel;dest.parent.mkdir(parents=True,exist_ok=True)
+    with dest.open('xb') as stream:stream.write(raw)
+    inputs.append({'path':rel,'bytes':len(raw),'git':hashes['git_blob'],'sha256':hashes['sha256'],'producer':'pinned_leaf_source_or_control'})
+  for d in ['true-dist','tool','cache','launchers','state','root/.lake/build','root/.lake/packages']: (R/d).mkdir(parents=True,exist_ok=True)
+  (R/'state/lease-witness').mkdir()
+  fd=os.open(R/'worker.lock',os.O_CREAT|os.O_EXCL|os.O_RDWR,0o600);os.close(fd)
+  for name in ['lean','leanir']:
+    command=' -j1' if name=='lean' else ''
+    text='#!/bin/sh\nexec /usr/bin/flock --exclusive --no-fork "$B01_WORKER_LOCK" /usr/bin/python3 -I -S -B "$B01_LAKE_ROOT/worker-witness.py" "$B01_REAL_DIST/bin/'+name+'"'+command+' "$@"\n'
+    p=R/'launchers'/name;p.write_text(text);p.chmod(0o500)
+  args=['/usr/bin/bwrap','--die-with-parent','--ro-bind','/','/','--dev','/dev','--ro-bind','/dev/shm','/dev/shm','--tmpfs','/tmp','--bind',str(R),str(R),'--chdir',str(workspace),
+        '--ro-bind',str(runtime),str(R/'true-dist'),'--ro-bind',str(runtime),str(R/'tool'),
+        '--ro-bind',str(R/'launchers/lean'),str(R/'tool/bin/lean'),
+        '--ro-bind',str(R/'launchers/leanir'),str(R/'tool/bin/leanir')]
+  def cache_identity(path):
+    raw = path.read_bytes()
+    return {'bytes': len(raw), 'git': hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),
+            'sha256': hashlib.sha256(raw).hexdigest()}
+  
+  def cache_git(path, *arguments):
+    env = {**os.environ, 'GIT_OPTIONAL_LOCKS':'0', 'GIT_NO_LAZY_FETCH':'1', 'GIT_ALLOW_PROTOCOL':''}
+    cp = subprocess.run(['git','--no-optional-locks','-c','core.fsmonitor=false','-C',str(path),*arguments],
+                        pass_fds=tuple(fds), capture_output=True, timeout=60, env=env, check=False)
+    if not strict_exit(cp.returncode,0):
+      raise RuntimeError('TB02_GIT_CHECK '+str(path)+' '+repr(arguments)+' '+repr(cp.stderr[:1200])+' '+repr(cp.stdout[:1200]))
+    return cp.stdout
+  
+  def verify_cache_source(donor, spec):
+    pin = spec['pin']
+    if cache_git(donor, 'rev-parse','HEAD').decode().strip()!=pin: raise RuntimeError('TB02_HEAD '+str(donor))
+    if str((donor/'.git').resolve(strict=True))!=spec['git_dir']: raise RuntimeError('TB02_GIT_DIR '+str(donor))
+    if cache_git(donor,'diff','--no-ext-diff','--exit-code','--name-only','HEAD','--'): raise RuntimeError('TB02_TRACKED_DIFF '+str(donor))
+    for rel, digest in spec['controls'].items():
+      if cache_identity(donor/rel)!=digest or cache_git(donor,'rev-parse',pin+':'+rel).decode().strip()!=digest['git']:
+        raise RuntimeError('TB02_CONTROL '+str(donor/rel))
+    manifest = donor.parents[2]/'lake-manifest.json'
+    if cache_identity(manifest)!=spec['project_manifest']: raise RuntimeError('TB02_ROOT_MANIFEST '+str(manifest))
+    if not (donor/'.lake/build').is_dir(): raise RuntimeError('TB02_BUILD_ABSENT '+str(donor))
+    return {'head':pin,'tracked_diff_exit':0,'tracked_diff_stdout_bytes':0,'controls':spec['controls'],
+            'project_manifest':spec['project_manifest'],'git_dir':spec['git_dir']}
+  
+  def verify_cache_samples(source, build, spec):
+    checked = {}
+    for module, sample in spec['samples'].items():
+      file = source/sample['source']['relative_to_package']
+      expected = {k:sample['source'][k] for k in ('bytes','git','sha256')}
+      if cache_identity(file)!=expected: raise RuntimeError('TB02_SOURCE_BYTES '+str(file))
+      if cache_git(source,'rev-parse',spec['pin']+':'+sample['source']['relative_to_package']).decode().strip()!=sample['source']['git']:
+        raise RuntimeError('TB02_SOURCE_PIN '+str(file))
+      stem = '/'.join(module.split('.'))
+      trace = build/('lib/lean/'+stem+'.trace')
+      olean = build/('lib/lean/'+stem+'.olean')
+      for path, expected in [(trace,sample['trace']),(olean,sample['olean'])]:
+        if cache_identity(path)!=expected: raise RuntimeError('TB02_EFFECTIVE_SAMPLE '+str(path))
+      data = json.loads(trace.read_bytes())
+      if data['depHash']!=sample['deps_hash'] or data['outputs']!=sample['outputs']: raise RuntimeError('TB02_DECLARED_GROUP '+module)
+      count = 0
+      for kind, output in data['outputs'].items():
+        if kind=='m': continue
+        for descriptor in (output if isinstance(output,list) else [output]):
+          digest, suffix = descriptor.split('.',1)
+          relative = ('ir/' if kind in ('c','b') else 'lib/lean/')+stem+'.'+suffix
+          payload = build/relative
+          sidecar = build/(relative+'.hash')
+          if not payload.is_file() or sidecar.read_text().strip()!=digest: raise RuntimeError('TB02_GROUP_OUTPUT '+str(payload))
+          count += 1
+      checked[module] = {'source_sha256':sample['source']['sha256'],'trace_sha256':sample['trace']['sha256'],
+                         'olean_sha256':sample['olean']['sha256'],'depHash':data['depHash'],'outputs_and_sidecars':count}
+    return checked
+  
+  cache_report_path = work/'supporting-evidence'/'new-cache-reuse-review.json'
+  cache_report_bytes = cache_report_path.read_bytes()
+  if hashlib.sha256(cache_report_bytes).hexdigest()!='7e62cd250266cc5fac27476bc5a8b9bba1fb391430ead35590bf5d2c82719b69': raise RuntimeError('TB02_FROZEN_INTAKE')
+  cache_report = json.loads(cache_report_bytes)
+  tb02_root = pathlib.Path('/workspace/scratch/777bb40701e5/repo')
+  canonical_manifest = cache_identity(workspace/'lake-manifest.json')
+  if cache_identity(tb02_root/'lake-manifest.json')!=canonical_manifest: raise RuntimeError('TB02_PROJECT_MANIFEST_DIFF')
+  manifest_pins = {p['name']:p['rev'] for p in json.loads((workspace/'lake-manifest.json').read_bytes())['packages']}
+  if len(manifest_pins)!=10 or manifest_pins!={p['name']:p['expected'] for p in setup['package_pins']}: raise RuntimeError('TB02_SETUP_MANIFEST_PINS')
+  tb02_cache = {}
+  for n in ('mathlib','globalEmbedding'):
+    donor = tb02_root/'.lake/packages'/n
+    origin = cache_report['verified_package_sources'][n]
+    if str(donor)!=origin['repo'] or origin['head']!=manifest_pins[n]: raise RuntimeError('TB02_PIN_OR_PATH '+n)
+    controls = {f:cache_identity(donor/f) for f in ('lakefile.lean','lean-toolchain','lake-manifest.json')}
+    if controls['lakefile.lean']!=origin['package_lakefile'] or (donor/'lean-toolchain').read_text().strip()!=origin['package_lean_toolchain']: raise RuntimeError('TB02_PACKAGE_CONFIG '+n)
+    spec = {'name':n,'pin':manifest_pins[n],'git_dir':origin['git_metadata_realpath'],'package':str(donor),
+            'build':str(donor/'.lake/build'),'controls':controls,'project_manifest':canonical_manifest,
+            'samples':{mod:cache_report['selected_source_trace_and_artifact_bytes'][mod] for mod in cache_report['added_to_v3'][n]}}
+    for mod,edge in leaf_spec['external_boundary'].items():
+      if edge['package']!=n:continue
+      require(edge['git_commit']==spec['pin'],'LEAF_SAMPLE_PIN')
+      original=edge['tb02_lower_trace']; stem=mod.replace('.','/'); trace_path=donor/'.lake/build/lib/lean'/(stem+'.trace')
+      require(trace_path==pathlib.Path(original['path']),'LEAF_TRACE_PATH')
+      data=json.loads(frozen(trace_path,original['sha256']))
+      require(data['depHash']==original['depHash'],'LEAF_TRACE_DEPHASH')
+      def sample_id(row):return {'bytes':row['bytes'],'git':row['git_blob'],'sha256':row['sha256']}
+      spec['samples'][mod]={'source':{'relative_to_package':edge['source_path'],**sample_id(edge['source_identity'])},
+       'trace':sample_id(original),'olean':sample_id(original['primary_olean']),'deps_hash':data['depHash'],'outputs':data['outputs']}
+    spec['host_source_check'] = verify_cache_source(donor,spec)
+    spec['host_group_check'] = verify_cache_samples(donor,donor/'.lake/build',spec)
+    tb02_cache[n] = spec
+  
+  foreign=[str(runtime),str(tb02_root/'lake-manifest.json')]
+  for cache in tb02_cache.values(): foreign.extend([cache['package'],cache['git_dir'],cache['build']])
+  packages=[]
+  for spec in setup['package_pins']:
+    source=pathlib.Path(spec['path']);cp=subprocess.run(['git','--no-optional-locks','-C',str(source),'rev-parse','HEAD'],text=True,pass_fds=tuple(fds),capture_output=True,timeout=20)
+    if not strict_exit(cp.returncode,0) or cp.stdout.strip()!=spec['expected']: raise RuntimeError('LAKE_PACKAGE_PIN_MISMATCH '+spec['name'])
+    name=spec['name'];state=R/'state'/name;dest=workspace/'.lake/packages'/name
+    for d in ['src-up/.lake','src-work','pkg-lake/build','build-up','build-work']: (state/d).mkdir(parents=True,exist_ok=True)
+    dest.mkdir()
+    (state/'pkg-lake/packages').symlink_to(workspace/'.lake/packages')
+    args+=['--overlay-src',str(source),'--overlay',str(state/'src-up'),str(state/'src-work'),str(dest),'--remount-ro',str(dest),'--bind',str(state/'pkg-lake'),str(dest/'.lake')]
+    lowers=[]
+    if name in tb02_cache:
+      # One declared lower for these two scoped dependencies; previously checked v3-only coverage = 0.
+      lowers.append(pathlib.Path(tb02_cache[name]['build']))
+    elif (source/'.lake/build').is_dir():
+      lowers.append(source/'.lake/build')
+    if lowers:
+      for lower in lowers: args+=['--overlay-src',str(lower)];foreign.append(str(lower))
+      args+=['--overlay',str(state/'build-up'),str(state/'build-work'),str(dest/'.lake/build')]
+    foreign.append(str(source))
+    packages.append({'name':name,'expected':spec['expected'],'source':str(source),'destination':str(dest),'build_lowers':[str(p) for p in lowers],'state':str(state)})
+  args+=['--ro-bind',str(R/'offline-guard.py'),str(R/'offline-guard.py'),'--ro-bind',str(R/'inside-probe.py'),str(R/'inside-probe.py')]
+  args+=['--ro-bind',str(workspace/'CriticalEmbedding'),str(workspace/'CriticalEmbedding')]
+  args+=['--ro-bind',str(R/'worker-witness.py'),str(R/'worker-witness.py')]
+  for f in ['CriticalEmbedding.lean','lakefile.lean','lake-manifest.json','lean-toolchain']: args+=['--ro-bind',str(workspace/f),str(workspace/f)]
+  for key,value in {'LEAN_SYSROOT':str(R/'tool'),'LEAN_NUM_THREADS':'1','B01_REAL_DIST':str(R/'true-dist'),'B01_WORKER_LOCK':str(R/'worker.lock'),'B01_LAKE_ROOT':str(R),'PATH':str(R/'tool/bin')+':'+os.environ['PATH'],'XDG_CACHE_HOME':str(R/'cache'),'LAKE_CACHE_DIR':'','LAKE_ARTIFACT_CACHE':'false','GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':''}.items(): args+=['--setenv',key,value]
+  args+=['--unsetenv','LEAN_PATH','--unsetenv','LEAN_SRC_PATH','--','/usr/bin/python3','-I','-S','-B',str(R/'offline-guard.py')]
+  # Subsequent gate drivers append only the frozen payload and set a unique tag in subprocess.env.
+  if args.count('--')!=1 or '--unshare-net' in args or args[args.index('--')+1:]!=['/usr/bin/python3','-I','-S','-B',str(R/'offline-guard.py')]:
+    raise RuntimeError('MALFORMED_GUARDED_BWRAP_PREFIX')
+  binary_views=[]
+  for name in ['lean','lake','leanir']:
+    runtime_binary_hash=hashlib.sha256((runtime/'bin'/name).read_bytes()).hexdigest()
+    binary_views.append({'path':str(R/'true-dist/bin'/name),'sha256':runtime_binary_hash})
+    if name=='lake': binary_views.append({'path':str(R/'tool/bin'/name),'sha256':runtime_binary_hash})
+  for name in ['lean','leanir']:
+    launcher_hash=hashlib.sha256((R/'launchers'/name).read_bytes()).hexdigest()
+    binary_views.append({'path':str(R/'tool/bin'/name),'sha256':launcher_hash})
+  binary_views.extend([{'path':str(R/'offline-guard.py'),'sha256':guard_sha},{'path':'/usr/bin/python3','sha256':python_sha},
+                       {'path':'/usr/bin/bwrap','sha256':bwrap_sha},{'path':str(R/'inside-probe.py'),'sha256':raw_sha(PROBE_SOURCE.encode('utf-8'))}])
+  binary_views.append({'path':str(R/'worker-witness.py'),'sha256':'4d817e70b7e932dc8fe33d585cf8a42fd463262c2dd03329ff1e504b3ddc5ef9'})
+  worker_stat=(R/'worker.lock').stat()
+  rootbuild_stat=(workspace/'.lake/build').stat()
+  network={'mode':'SECCOMP_OFFLINE_PINNED_PAYLOAD_NO_PRIVATE_NETNS','capability_receipt_sha256':raw_sha(current_cap_raw),'historical_capability_receipt_sha256':raw_sha(cap_raw),
+           'capability_receipt_path':str(current_cap_dir/'receipt.json'),'namespace_identity_scope':'ACTUAL_EXEC_INVOCATION',
+           'guard_sha256':guard_sha,'guard_path':str(R/'offline-guard.py'),'bwrap_sha256':bwrap_sha,'python_sha256':python_sha,
+           'tag_environment':'B01_OFFLINE_GUARD_TAG','per_launch_receipt':'state/offline-guard-<tag>.json',
+           'required_parent_subprocess':'stdin=DEVNULL, close_fds=True, exactly both verified read-only lease fds, capture_output=True',
+           'raw_output_separate_from_pre_exec_receipt':True,'network_namespace':entry_network_namespace}
+  layout={'offline_network':network,'leased_fds':list(fds),'tb02_cache':tb02_cache,'root_output_identity':{'device':rootbuild_stat.st_dev,'inode':rootbuild_stat.st_ino},'binary_views':binary_views,'worker_lock':{'device':worker_stat.st_dev,'inode':worker_stat.st_ino},'root':str(R),'workspace':str(workspace),'runtime':str(runtime),'arguments':args,'foreign_readonly':sorted(set(foreign)),'packages':packages,'root_inputs':inputs,'scripted_native_gates':False,'original_session_62332':'UNKNOWN','Theorem1':'OPEN'}
+  (R/'layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+  (R/'inside-probe.py').write_text(PROBE_SOURCE)
+  (logs/'layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+  binary=[]
+  for name in ['lean','lake','leanir']:
+    p=runtime/'bin'/name;raw=p.read_bytes();binary.append({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+  for name in ['lean','leanir']:
+    p=R/'launchers'/name;raw=p.read_bytes();binary.append({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'body':raw.decode()})
+  binary.append({'path':'/usr/bin/flock','sha256':hashlib.sha256(pathlib.Path('/usr/bin/flock').read_bytes()).hexdigest()})
+  (logs/'binary-and-launcher-identities.json').write_text(json.dumps(binary,indent=2)+'\n')
+  # The production guard must reject a third unrelated descriptor before any Lake invocation.
+  neg_dir=logs/'production-extra-fd'; neg_dir.mkdir(exist_ok=False)
+  tag='reject-'+request.label; state_path=R/'state'/('transport-'+tag+'-unexpected-fd.json')
+  fixture=R/'state'/'negative-readonly-input'
+  with fixture.open('xb') as stream:stream.write(b'scoped production descriptor rejection\n')
+  fd=os.open(fixture,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
+  try:
+    st=os.fstat(fd); extra=[fd,st.st_dev,st.st_ino]
+    marker=R/'state'/('unexpected-payload-executed-'+tag)
+    argv=args+['/usr/bin/python3','-I','-S','-B','-c',
+               'import pathlib,sys;pathlib.Path(sys.argv[1]).touch(exist_ok=False)',str(marker)]
+    require(not os.path.lexists(marker) and not os.path.lexists(state_path),'NEGATIVE_CASE_ALREADY_USED')
+    env={**os.environ,'B01_OFFLINE_GUARD_TAG':tag}
+    try:
+      cp=owned_preflight_capture(argv,env,30,tuple(fds)+(fd,))
+      out,err,code,timed=cp.stdout,cp.stderr,cp.returncode,False
+    except subprocess.TimeoutExpired as exc:
+      out,err,code,timed=exc.stdout or b'',exc.stderr or b'',None,True
+    (neg_dir/'bwrap.stdout').write_bytes(out);(neg_dir/'bwrap.stderr').write_bytes(err)
+    neg={'tag':tag,'root':str(R),'run':request.label,'argv':argv,'provided_fds':[*fds,fd],
+         'extra_dev_ino':extra[1:],'guard_sha256':guard_sha,'coordinator':proc_key(os.getpid()),
+         'exit_code':code,'timed_out':timed,'stdout':raw_identity(out),'stderr':raw_identity(err),
+         'marker_exists':os.path.lexists(marker),'layout_sha256':digest((R/'layout.json').read_bytes())}
+    side=None
+    if state_path.is_file() and not state_path.is_symlink():
+      side=state_path.read_bytes();(neg_dir/'guard-reject.json').write_bytes(side)
+      neg['rejection']=raw_identity(side)
+    (neg_dir/'bwrap.json').write_text(json.dumps(neg,indent=2)+'\n')
+    require(strict_exit(code,1) and timed is False and not out and not neg['marker_exists'] and side is not None
+      and err.rstrip().splitlines()[-1:]==[('RuntimeError: unexpected inherited fd '+str(fd)).encode()],
+      'NEGATIVE_GUARD_REJECTION_NOT_OBSERVED')
+    rejection=json.loads(side); e=rejection['guard']
+    require(rejection['extra']==extra and e['role']=='guard-rejected-extra' and e['run']==request.label and
+      e['tag']==tag and e['root']==str(R) and e['layout_sha256']==neg['layout_sha256'] and
+      e['argv']==argv[argv.index('--')+1:] and e['chain'][-1]==neg['coordinator'] and
+      [x['fd'] for x in e['leases']]==fds,'WRONG_NEGATIVE_GUARD_OR_FD')
+  finally:os.close(fd)
+
+  records=[]
+  for tag,tail in [('lake-version',[str(R/'tool/bin/lake'),'--version']),('lake-env',[str(R/'tool/bin/lake'),'--no-cache','env','/usr/bin/python3',str(R/'inside-probe.py')])]:
+    if os.path.lexists(R/'state'/('offline-guard-'+tag+'.json')): raise RuntimeError('REUSED_GUARD_RECEIPT '+tag)
+    run_env={**os.environ,'B01_OFFLINE_GUARD_TAG':tag}
+    argv=args+tail;begin=datetime.datetime.now(datetime.timezone.utc).isoformat();tick=time.monotonic()
+    print(json.dumps({'status':'RUNNING_LAKE_PREFLIGHT','tag':tag,'root':str(R)}),flush=True)
+    timed_out=False
+    try:
+      cp=observe_during(lambda: owned_preflight_capture(argv,run_env,240),R,runtime,tag)
+      code=cp.returncode; stdout=cp.stdout; stderr=cp.stderr
+    except subprocess.TimeoutExpired as error:
+      timed_out=True; code=None; stdout=error.stdout or b''; stderr=error.stderr or b''
+    (logs/(tag+'.stdout')).write_bytes(stdout);(logs/(tag+'.stderr')).write_bytes(stderr)
+    rec={'tag':tag,'argv':argv,'start_utc':begin,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'duration_seconds':time.monotonic()-tick,'exit_code':code,'timed_out':timed_out,'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest()}
+    guard_ok=False
+    guard_issue=None
+    signed_guard=R/'state'/('offline-guard-'+tag+'.json')
+    if signed_guard.is_file() and not signed_guard.is_symlink():
+      raw_guard=signed_guard.read_bytes()
+      (logs/(tag+'.guard.json')).write_bytes(raw_guard)
+      try:
+        checked_guard=json.loads(raw_guard)
+        expected_errno={f+'/'+k:101 for f in ('AF_INET','AF_INET6') for k in ('SOCK_STREAM','SOCK_DGRAM')}
+        guard_ok=(checked_guard['status']=='FILTER_INSTALLED_PRE_EXEC' and checked_guard['payload_argv']==tail and
+                  checked_guard['native_abi']=='x86_64' and checked_guard['kernel']==os.uname().release and
+                  checked_guard['network_namespace']==entry_network_namespace and checked_guard['GIT_ALLOW_PROTOCOL']=='' and
+                  checked_guard['NoNewPrivs']==1 and checked_guard['Seccomp']==2 and
+                  checked_guard['socket_construction_errno']==expected_errno and set(checked_guard['stdio'])=={'0','1','2'} and
+                  all(k in ('pipe','regular','devnull') for k in checked_guard['stdio'].values()))
+      except (KeyError,ValueError,TypeError) as exc:
+        guard_issue=repr(exc)
+    if guard_ok:
+      guard_ok=verified_lease_rows(checked_guard['lease_fds'],fds) and verify_observed(R,tag,False)
+    rec['guard_receipt_verified']=guard_ok
+    rec['guard_receipt_error']=guard_issue
+    records.append(rec);(logs/(tag+'.json')).write_text(json.dumps(rec,indent=2)+'\n')
+    print(json.dumps({'status':'LAKE_PREFLIGHT_FINISHED','tag':tag,'exit_code':code,'timed_out':timed_out,'stdout_bytes':rec['stdout_bytes'],'stderr_bytes':rec['stderr_bytes']}),flush=True)
+    if not strict_exit(code,0):
+      print((stdout+stderr).decode(errors='replace'),flush=True);raise RuntimeError('LAKE_PREFLIGHT_FAILED '+tag)
+    if not guard_ok: raise RuntimeError('PRE_EXEC_FILTER_RECEIPT_MISSING_OR_INVALID '+tag)
+    if tag=='lake-env':
+      probe=json.loads(stdout)
+      require(verified_lease_rows(probe['lease_fds'],fds),'PREFLIGHT_PROBE_LEASES')
+      if probe['status']!='OWN_LAKE_NAMESPACE_PREFLIGHT_VERIFIED': raise RuntimeError('PROBE_STATUS_MISSING')
+      (logs/'verified-namespace.json').write_text(json.dumps(probe,indent=2)+'\n')
+      layout['verified_lean_path_order']=probe['verified_lean_path_order']
+      (R/'layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+      (logs/'layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+  summary={'offline_network_mode':network['mode'],'capability_only_did_not_run_v4':True,'status':'LAKE_PREFLIGHT_ONLY_PASSED_NO_BUILD_GATE_YET','layout':str(logs/'layout.json'),'root':str(R),'records':records,'root_inputs':len(inputs),'packages':len(packages),'Theorem1':'OPEN'}
+  (logs/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+  print(json.dumps(summary),flush=True)
+  
+  gate_logs=attempt/'gates';gate_logs.mkdir(parents=True,exist_ok=False)
+  inner_path=R/'inner-gate.py'
+  inner_path.write_text(INNER_DRIVER_SOURCE)
+  query_path=workspace/'AH41COHelperOnlyPublicQuery.lean'
+  query_path.write_text(PUBLIC_QUERY_SOURCE)
+  query_identity={'path':str(query_path.relative_to(workspace)),'bytes':len(PUBLIC_QUERY_SOURCE.encode()),
+                  'git':hashlib.sha1(b'blob '+str(len(PUBLIC_QUERY_SOURCE.encode())).encode()+b'\0'+PUBLIC_QUERY_SOURCE.encode()).hexdigest(),
+                  'sha256':hashlib.sha256(PUBLIC_QUERY_SOURCE.encode()).hexdigest(),'producer':'fresh_query_only_no_public_declaration'}
+  if query_identity['sha256']!='52c320fc1cb53c969c6a3b8e843008c076fda79c18faae8b2c9d978152c59331' or query_identity['git']!='5ae1f80fe44a04dcc43c1e9449fa74e34aa11e63' or query_identity['bytes']!=410: raise RuntimeError('FROZEN_LAKE_QUERY_IDENTITY')
+  if hashlib.sha256(inner_path.read_bytes()).hexdigest()!='df879f3704c3aae50d47976ae6546ba9c23e626f0cc449fbd90c7e0b1af4bf19':
+    raise RuntimeError('FROZEN_INNER_DRIVER_IDENTITY')
+  at=args.index('--')
+  args[at:at]=['--ro-bind',str(inner_path),str(inner_path),'--ro-bind',str(query_path),str(query_path),
+               '--ro-bind',str(R/'layout.json'),str(R/'layout.json')]
+  layout['arguments']=args
+  layout['root_inputs'].append(query_identity)
+  layout['binary_views'].append({'path':str(inner_path),'sha256':'df879f3704c3aae50d47976ae6546ba9c23e626f0cc449fbd90c7e0b1af4bf19'})
+  layout['scripted_native_gates']=True
+  layout['query_kind']='one_helper_full_type_and_named_axioms; root full read required'
+  (R/'layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+  (gate_logs/'layout.json').write_bytes((R/'layout.json').read_bytes())
+  (gate_logs/'inner-gate.py').write_bytes(inner_path.read_bytes())
+  (gate_logs/'AH41COHelperOnlyPublicQuery.lean').write_bytes(query_path.read_bytes())
+  layout_sha=hashlib.sha256((R/'layout.json').read_bytes()).hexdigest()
+  probe_sha=hashlib.sha256((R/'inside-probe.py').read_bytes()).hexdigest()
+  gate_records=[]
+  def save_gate_batch(status):
+    summary={'status':status,'private_root':str(R),'layout_sha256':layout_sha,
+             'records':gate_records,'original_eight':'SEPARATE_NO_CREDIT',
+             'RC_consumer_status':'SEPARATE_NOT_INCLUDED','default_entry_is_proposition_definition':True,
+             'full_theorem_signature_and_axiom_review':'PENDING_ROOT_AND_INDEPENDENT_REVIEW','Theorem1':'OPEN'}
+    (gate_logs/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+  save_gate_batch('PREPARED_BEFORE_ACTUAL_LAKE_GATES')
+  protected=None
+  for gate in ['explicit','default','query']:
+    tag='lake-'+gate+'-'+request.label
+    payload=['/usr/bin/python3','-I','-S','-B',str(inner_path),gate,'--label',request.label,
+             '--layout-sha256',layout_sha,'--probe-sha256',probe_sha,
+             '--probe-timeout','240','--gate-timeout',('3600' if gate=='explicit' else '1200' if gate=='default' else '240')]
+    if gate=='query': payload+=['--query',str(query_path),'--query-sha256',query_identity['sha256']]
+    argv=args+payload
+    if os.path.lexists(R/'state'/('offline-guard-'+tag+'.json')): raise RuntimeError('GATE_GUARD_TAG_REUSED')
+    begin=datetime.datetime.now(datetime.timezone.utc).isoformat();tick=time.monotonic()
+    print(json.dumps({'status':'RUNNING_OWN_LAKE_GATE','gate':gate,'private_root':str(R),'inner_time_limits':'recorded'}),flush=True)
+    # The inner driver applies and reaps each probe/build process-group timeout.
+    # No outer timeout can kill that cleanup before it completes.
+    acquisition=proc_key(os.getpid())
+    capture_times=[time.monotonic_ns()]
+    spawn={}
+    interrupted_gate={}
+    def save_capture_interruption(stage, primary, child, secondary=None, complete=None):
+      """Best-effort observation during exception propagation. No subprocess control here."""
+      try:
+        def error_type(error):
+          return None if error is None else {'module':type(error).__module__,'name':type(error).__qualname__}
+        def observed_stream(label, value):
+          if not isinstance(value,bytes):return None
+          name=tag+'.interruption-'+stage+'.'+label
+          with (gate_logs/name).open('xb') as stream:stream.write(value)
+          return {'path':name,**raw_identity(value)}
+        # Preserve only bytes that the exception itself supplied; partial prefixes are never concatenated.
+        def partial(error):
+          if not isinstance(error,(subprocess.TimeoutExpired,subprocess.CalledProcessError)):return None
+          return (getattr(error,'output',None),getattr(error,'stderr',None))
+        rc=None if child is None else child.returncode
+        row={'status':'INTERRUPTED_CAPTURE_NO_GATE_CREDIT','stage':stage,'tag':tag,'argv':argv,
+             'run':request.label,'pid_observation':dict(spawn),'popen_returned':child is not None,
+             'child_pid':None if child is None else child.pid,'observed_returncode':rc if type(rc) is int else None,
+             'original_exception':error_type(primary),'additional_exception':error_type(secondary),
+             'observed_monotonic_ns':time.monotonic_ns(),'normal_communicate_pair_observed':complete is not None}
+        for item,values in [('complete',complete),('original_partial',partial(primary)),('additional_partial',partial(secondary))]:
+          row[item]=None if values is None else {
+              k:observed_stream(item+'.'+k,v) for k,v in zip(('stdout','stderr'),values)}
+        with (gate_logs/(tag+'.interruption-'+stage+'.json')).open('x') as stream:
+          json.dump(row,stream,indent=2);stream.write('\n')
+      except BaseException:
+        # A failing observation must not replace the active exception.
+        pass
+    def capture_gate():
+      child=None;complete=None
+      try:
+        child=subprocess.Popen(argv,stdin=subprocess.DEVNULL,close_fds=True,pass_fds=tuple(fds),
+            env={**os.environ,'B01_OFFLINE_GUARD_TAG':tag},stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        try:spawn.update(proc_key(child.pid))
+        except (ValueError,OSError) as exc:spawn.update(pid=child.pid,observation_error=repr(exc))
+        complete=child.communicate()
+        out,err=complete
+        (gate_logs/(tag+'.stdout')).write_bytes(out);(gate_logs/(tag+'.stderr')).write_bytes(err)
+        (gate_logs/(tag+'.bwrap-return.json')).write_text(json.dumps({'argv':argv,'tag':tag,'exit_code':child.returncode,
+            'pid_observation':spawn,'stdout':raw_identity(out),'stderr':raw_identity(err)},indent=2)+'\n')
+        return subprocess.CompletedProcess(argv,child.returncode,out,err)
+      except BaseException as original:
+        interrupted_gate.update(error=original,traceback=original.__traceback__,child=child,complete=complete)
+        save_capture_interruption('observed',original,child,complete=complete)
+        if child is not None and complete is None:
+          # Exactly the original candidate03 drain/reap after an interrupted first communicate.
+          try:
+            complete=child.communicate()
+          except BaseException as drain_error:
+            save_capture_interruption('drain-failed',original,child,secondary=drain_error)
+          else:
+            interrupted_gate['complete']=complete
+            save_capture_interruption('drain-returned',original,child,complete=complete)
+        raise
+    try:
+      cp=observe_during(capture_gate,R,runtime,tag)
+    except BaseException as escaping:
+      # If collector finalization raised over the interrupted capture, retain both facts and rethrow the first.
+      original=interrupted_gate.get('error')
+      if original is not None and escaping is not original:
+        save_capture_interruption('observer-finalization',original,interrupted_gate['child'],
+                                  secondary=escaping,complete=interrupted_gate['complete'])
+        raise original.with_traceback(interrupted_gate['traceback']) from None
+      raise
+    capture_times.append(time.monotonic_ns())
+    stdout=cp.stdout;stderr=cp.stderr
+    (gate_logs/(tag+'.stdout')).write_bytes(stdout);(gate_logs/(tag+'.stderr')).write_bytes(stderr)
+    rec={'gate':gate,'argv':argv,'start_utc':begin,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+         'duration_seconds':time.monotonic()-tick,'outer_exit_code':cp.returncode,
+         'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),
+         'stdout_sha256':hashlib.sha256(stdout).hexdigest(),'stderr_sha256':hashlib.sha256(stderr).hexdigest(),
+         'guard_receipt_verified':False,'inner_receipt':None}
+    rec['bwrap_spawn']=spawn; rec['capture_window_ns']=capture_times
+    # Preserve each completed command's own true bytes before any post-hoc parser.
+    (gate_logs/(tag+'.raw-outer.json')).write_text(json.dumps(rec,indent=2)+'\n')
+    witness_dir=gate_logs/(tag+'.observation-sources');witness_dir.mkdir(exist_ok=False)
+    observed_path=R/'state'/('observed-'+tag+'.json')
+    if observed_path.is_file():shutil.copyfile(observed_path,witness_dir/'external-lean-observations.json')
+    for path in (R/'state/lease-witness').glob('*.json'):
+      if json.loads(path.read_bytes())['tag']==tag:shutil.copyfile(path,witness_dir/path.name)
+    gp=R/'state'/('offline-guard-'+tag+'.json')
+    if gp.is_file() and not gp.is_symlink():
+      gb=gp.read_bytes();(gate_logs/(tag+'.guard.json')).write_bytes(gb)
+      gr=json.loads(gb)
+      expected_errno={f+'/'+k:101 for f in ('AF_INET','AF_INET6') for k in ('SOCK_STREAM','SOCK_DGRAM')}
+      rec['guard_receipt_verified']=(gr.get('status')=='FILTER_INSTALLED_PRE_EXEC' and gr.get('payload_argv')==payload
+         and gr.get('native_abi')=='x86_64' and gr.get('kernel')==os.uname().release
+         and gr.get('network_namespace')==entry_network_namespace and gr.get('GIT_ALLOW_PROTOCOL')==''
+         and gr.get('NoNewPrivs')==1 and gr.get('Seccomp')==2 and gr.get('socket_construction_errno')==expected_errno
+         and set(gr.get('stdio',{}))=={'0','1','2'} and all(k in ('pipe','regular','devnull') for k in gr.get('stdio',{}).values()))
+    evidence=R/('gate-evidence-'+gate+'-'+request.label)
+    if evidence.is_dir():
+      shutil.copytree(evidence,gate_logs/evidence.name)
+      if (evidence/'receipt.json').is_file(): rec['inner_receipt']=json.loads((evidence/'receipt.json').read_bytes())
+    rec['scope_seal_error']=None
+    try:
+      require(strict_exit(cp.returncode,0) and rec['guard_receipt_verified'],'OUTER_GATE_OR_GUARD')
+      require(verified_lease_rows(gr['lease_fds'],fds) and verify_observed(R,tag,True),'ACTUAL_GATE_WORKER_LEASE_EVIDENCE')
+      witness=R/'state'/('observed-'+tag+'.json')
+      observed=json.loads(witness.read_bytes())
+      required_sources=({'explicit':[relname(HELPER,'.lean')],'default':['CriticalEmbedding.lean',relname('CriticalEmbedding.Foundations.Target','.lean')],'query':[query_identity['path']]})[gate]
+      for required_source in required_sources:
+        require(any(v['actual_executable'].endswith('/lean') and
+                    any(arg==required_source or arg.endswith('/'+required_source) for arg in v['argv'])
+                    for v in observed['found'].values()),'NEED_REAL_SOURCE_SPECIFIC_COMPILER '+required_source)
+      (gate_logs/(tag+'.worker-observations.json')).write_bytes(witness.read_bytes())
+      inner=rec['inner_receipt']
+      require(verified_lease_rows(inner['leases'],fds),'ACTUAL_INNER_LEASE_EVIDENCE')
+      probe_report=json.loads((evidence/'probe-report.json').read_bytes())
+      require(verified_lease_rows(probe_report['lease_fds'],fds),'ACTUAL_GATE_PROBE_LEASE_EVIDENCE')
+      rec['same_gate_transport']=seal_gate_transport(R,runtime,tag,gate,evidence,rec,gr,witness,spawn,layout_sha,
+          gp,decision['reviewed_embedded_source_sha256'],acquisition,capture_times,gate_logs)
+      before,after=inner['root_objects_before'],inner['root_objects_after']
+      group={HELPER,'CriticalEmbedding','CriticalEmbedding.Foundations.Target'}
+      require(set(before)==set(after)==group,'PROJECT_GROUP_KEYS')
+      if gate=='explicit':
+        require(not any(v['exists'] for v in before.values()) and {m for m in after if after[m]['exists']}=={HELPER},'L1_NOT_EXCLUSIVE_FRESH_HELPER')
+      else:
+        require(protected==before,'PROJECT_GROUP_CHANGED_BEFORE_NEXT_GATE')
+        for m,v in before.items():
+          if v['exists']: require(after[m]==v,'PRIOR_FULL_GROUP_CHANGED '+m)
+        require(all(v['exists'] for v in after.values()),'DEFAULT_OR_QUERY_MISSING_GROUP')
+      native_flags=['-j1','-DwarningAsError=true','-DmaxRecDepth=4096','-DmaxHeartbeats=8000000']
+      prefix=[str(R/'tool/bin/lake'),'--no-cache']
+      expected_argv=prefix+(['env',str(R/'tool/bin/lean'),*native_flags,str(query_path)] if gate=='query' else ['--fail-fast','build']+(['+'+HELPER] if gate=='explicit' else []))
+      require(inner['gate']['argv']==expected_argv and inner['gate']['state']=='EXITED' and strict_exit(inner['gate']['exit_code'],0)
+              and inner['gate']['timed_out'] is False and inner['launcher_verified'] is True and inner['probe_verified'] is True,'ACTUAL_PACKAGE_ARGV_OR_EXIT')
+      for stream in ('stdout','stderr'):
+        raw=(evidence/('gate.'+stream)).read_bytes()
+        recorded=inner['gate'][stream]
+        require(recorded['bytes']==len(raw) and recorded['sha256']==digest(raw),'ACTUAL_PACKAGE_STREAM')
+      if gate=='query':
+        require(inner['resolved_helper']['selected']==after[HELPER]['path'] and
+                inner['resolved_helper']['sha256']==after[HELPER]['files']['lib/lean/'+relname(HELPER,'.olean')]['sha256'],
+                'QUERY_RESOLVED_OBJECT_NOT_L1_PRODUCER')
+        require((evidence/'gate.stderr').read_bytes()==b'','LAKE_SINGLETON_QUERY_STDERR')
+        text=(evidence/'gate.stdout').read_text(); errors=(evidence/'gate.stderr').read_text()
+        rec['query_reports']=compare_signature_reports(text,errors,[NAME])
+        require(' '.join(text.split())==expected_report,'NATIVE_AND_LAKE_FULL_REPORT_DIFFER')
+      protected=after
+    except (KeyError,ValueError,TypeError,OSError,IndexError,RuntimeError) as exc:
+      rec['scope_seal_error']=repr(exc)
+    gate_records.append(rec)
+    (gate_logs/(tag+'.json')).write_text(json.dumps(rec,indent=2)+'\n')
+    expected_status='QUERY_EXIT_ZERO_PENDING_FULL_SIGNATURE_AND_AXIOM_REVIEW' if gate=='query' else 'BUILD_EXIT_ZERO_EXPECTED_OBJECTS_PRESENT'
+    ok=(rec['scope_seal_error'] is None and strict_exit(cp.returncode,0) and rec['guard_receipt_verified'] and rec['inner_receipt'] is not None
+        and rec['inner_receipt'].get('status')==expected_status)
+    print(json.dumps({'status':'OWN_LAKE_GATE_FINISHED','gate':gate,'outer_exit_code':cp.returncode,
+                      'inner_status':None if rec['inner_receipt'] is None else rec['inner_receipt'].get('status'),
+                      'guard_verified':rec['guard_receipt_verified'],'duration_seconds':rec['duration_seconds']}),flush=True)
+    if not ok:
+      save_gate_batch('STOPPED_AFTER_ACTUAL_GATE_FAILURE')
+      print((stdout+stderr).decode(errors='replace'),flush=True)
+      raise RuntimeError('OWN_LAKE_GATE_FAILED '+gate)
+    save_gate_batch('ACTUAL_GATES_COMPLETED_SO_FAR_PENDING_NEXT_GATE')
+  save_gate_batch('THREE_HELPER_LAKE_GATES_ZERO_PENDING_ROOT_AND_INDEPENDENT_FULL_RAW_READ')
+  print(json.dumps({'status':'LAKE_THREE_GATE_BATCH_COMPLETED','Theorem1':'OPEN','RC':'NOT_INCLUDED'}),flush=True)
+  
+finally:
+  for fd in reversed(fds):os.close(fd)

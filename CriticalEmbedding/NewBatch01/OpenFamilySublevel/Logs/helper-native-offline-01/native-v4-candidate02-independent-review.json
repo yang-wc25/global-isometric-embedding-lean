@@ -1,0 +1,61 @@
+{
+  "decision": "PASS_STATIC_HELPER_NATIVE_V4",
+  "utc": "2026-12-07T01:46:00.498424+00:00",
+  "runner_sha256": "11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4",
+  "version": "candidate-02",
+  "read_files": {
+    "static-generation-review.json": {
+      "bytes": 4042,
+      "git_blob": "4bbb7fedc0143908ab13f82674b9c80bd97c120c",
+      "sha256": "0fdd3c71e2bd455f5459bd48ddad0d7f217fd561d53d945057ccc343575df0cf"
+    },
+    "generate.py": {
+      "bytes": 5139,
+      "git_blob": "9ea48b7e618d8fabd850e5ab311dfd6893773147",
+      "sha256": "accba67689b0c7526af5cba41519709f18676af07c00263924c83e7ceee0bf8c"
+    },
+    "README.md": {
+      "bytes": 1798,
+      "git_blob": "094ae7da49d4c50ba3e54012e4ca7b3de9141eae",
+      "sha256": "a3f2a611e9c75a0de93a1349c5c209ee657fb50a8dc5309335a6f8bbcaaa30f2"
+    },
+    "01-to-02.diff": {
+      "bytes": 3644,
+      "git_blob": "0409429e0d799ccb5be471f6dea430acb464c536",
+      "sha256": "65396699463cc52c7cfdb1a5ffbc6c083464c61fe9c5a67fc940efd0ae2f307c"
+    },
+    "native-helper-leaf-PREPARED-NOT-RUN.py.txt": {
+      "bytes": 41237,
+      "git_blob": "0729a1f103428fabcd25ba3f5f9fe7f8e4ac7321",
+      "sha256": "11f3f2cc291a99d18b7fc7376b394e57404b1800c2001c02433c0f9b5ffa5eb4"
+    }
+  },
+  "full_previous_runner": {
+    "bytes": 40904,
+    "git_blob": "b26e42e2d32fcba8885c8d6cb53c902730e3a4bb",
+    "sha256": "b7773650a247977dff7a40890ab6f3d78633070ddd963a84796f9252f0f9a25d"
+  },
+  "previous_REVISE": {
+    "bytes": 4441,
+    "git_blob": "d3c2a4d2d095563ab9227978db71a1c6cc420047",
+    "sha256": "2f570562571e545f8a3da5c76c09b2e935f393c2559e8757e0df298b2e67bdc5"
+  },
+  "all_previous_seven_source_records_equal": true,
+  "verified_diff_hunks": 5,
+  "whole_functions_changed": [
+    "admission",
+    "run_lane",
+    "main"
+  ],
+  "unchanged_functions_count": 34,
+  "closed_finding": "The returned 002 command is now read with the current lane and the exact path/SHA recorded by mount in used[QUERY]. Both the 002 raw stdout path and its digest come from that sealed command. The outer loop takes the literal author and independent roles independently of receipt content, checks the role in the receipt, invokes the existing descriptor-based reader and confirms the containing lane. The prior path-only reopen is absent.",
+  "workspace_locator": "Both v4 candidates share PREP and its exclusive fsynced consumed-label locator. The new subdirectory binds only the runner location and the exact review path. Mode-0700 owned private root/run on a separate temporary filesystem, stable parent/run/locator and control copies, two allowed result categories continue unchanged. Incomplete locator consumes its label but proves no outcome. Actual tmp contents and complete streams must be retained for later verification.",
+  "unchanged_scope": "Read/hash validation of the immutable 2055 noncore source graph, 4593 module groups, 22965 descriptors, two source/query lanes with 900-second strict commands, original nonblocking locks and pass_fds, byte capture, object checks, and printed signature/axioms parser remain as previously audited. No production filesystem, controls, source/artifact pool or shared leases were probed as an execution test. A future root decision must match this digest, directory identities and exact label after freshness/resource review. Four actual native results and all package gates remain pending. Frozen Lake04 cannot consume these v4 receipts without a separate reviewed intake.",
+  "static_only": true,
+  "new_Lean_Lake_processes": 0,
+  "shared_lock_operations": 0,
+  "workspace_locator_and_tmp_run_created_by_this_review": false,
+  "proof_credit": 0,
+  "old43228": "UNKNOWN",
+  "old62332": "UNKNOWN"
+}

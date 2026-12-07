@@ -1,0 +1,76 @@
+{
+  "decision": "REVISE_STATIC_HELPER_NATIVE_V4_CANDIDATE01",
+  "utc": "2026-12-07T01:43:40.880868+00:00",
+  "runner_sha256": "b7773650a247977dff7a40890ab6f3d78633070ddd963a84796f9252f0f9a25d",
+  "source_files": {
+    "PLAN.md": {
+      "bytes": 3051,
+      "git_blob": "97a3a0ba31a5cf915984a83aa116376f2d236fe4",
+      "sha256": "2ad2dd083d89e060e307ebb3d1059bc288ae291a7bac8fea2c35e7951ac798c5"
+    },
+    "storage.py.in": {
+      "bytes": 8797,
+      "git_blob": "ee5741f8cfc0cb7ae090df5e50baa13689b3cc09",
+      "sha256": "4a2fd54eca1e2a3d1b68f5c3cafa979f7f0d2df9f0993d3993fafe4e64ea6cbc"
+    },
+    "exact-diff.patch": {
+      "bytes": 19258,
+      "git_blob": "2e056e4542531a558f694f378d1d27d38765c978",
+      "sha256": "dba173bf092dc75e145e06965baaadf84b32286c90a8b299f97992e387352b0e"
+    },
+    "generate.py": {
+      "bytes": 8347,
+      "git_blob": "b058e6298cae7391311fdef4b9a9b5aa6ee5ec98",
+      "sha256": "06316b090d094df872d9b3c816fe174801e467ebf8416508c0b594afdaeb9efe"
+    },
+    "static-preparation-review.json": {
+      "bytes": 4787,
+      "git_blob": "b462773d5ee72ce47f30da388cbd6ddac8e8f3ef",
+      "sha256": "cf9b683d875d168756ecef56e20f274212110012e4215e43f6b786fa845d2f4b"
+    },
+    "README.md": {
+      "bytes": 5610,
+      "git_blob": "4a544cd06c3f7c15e22e15b16a1dfc8fcdc82972",
+      "sha256": "49345e45bbc165e0cb77e73f70784eec464ac58437ca1461f5bbdddab3c37e75"
+    },
+    "native-helper-leaf-PREPARED-NOT-RUN.py.txt": {
+      "bytes": 40904,
+      "git_blob": "b26e42e2d32fcba8885c8d6cb53c902730e3a4bb",
+      "sha256": "b7773650a247977dff7a40890ab6f3d78633070ddd963a84796f9252f0f9a25d"
+    }
+  },
+  "baseline": {
+    "bytes": 31110,
+    "git_blob": "0729f3a641ca3f5f37a77f77a30159718e2e9ab2",
+    "sha256": "37d6be029667e9c1470d2ae8958928bce31e1bac8fe94e97cad7ccc13e7752c9"
+  },
+  "independently_regenerated_complete_diff": true,
+  "unchanged_named_source_functions": [
+    "read_ref",
+    "checked_doc",
+    "checked_bundle",
+    "imports_at_head",
+    "has_printed_signature",
+    "compare_signature_reports",
+    "source_tree",
+    "compact_identity",
+    "runtime_and_sources",
+    "build_external_view",
+    "check_external_view",
+    "compile_source"
+  ],
+  "findings": [
+    {
+      "line": 618,
+      "description": "run_lane returns a new, unbounded path-only read of the 002 query command receipt after the final check_scope, full external content rehash, source checks and summary. The local used[QUERY] already holds the sealed originating command receipt path and digest, but this final reread does not use them. Top-level lane comparison subsequently uses lane, stdout, origin and final checks from that reread. The 0700/locator checks verify containing directories and control files, not this receipt; a changed, stale, hard-linked or symlinked command entry after its last successful verification is not rejected here. The four Lean invocations themselves must already have succeeded to reach this branch.",
+      "required": "Return the 002 command receipt by its already existing sealed digest and expected path through read_generated_ref(run,location,lane,QUERY,\"command\",ref), or retain the equivalent already verified immutable in-memory record. At final comparison use the explicitly iterated author/independent key or assert that the returned lane equals that key. No new source/general input reader or subprocess is required."
+    }
+  ],
+  "reviewed_storage": "Versioned schema, fixed /tmp root, separate device, root-owned sticky/nonwritable-by-others parent, euid-owned private mode-0700 output root and run; exclusive fsynced workspace locator before locks; per-run exact nonce/decision/directory binding and copies, anchored stable file descriptor read with no-follow/inode/uid/nlink/mode/mtime/ctime/size/hash; same-user administrative replacement is outside the stated isolation assumption. Busy result still closes both descriptors before filesystem I/O. Four historical compile commands and close-only dual-flock lifetime, direct imports, lane outputs, bare types and axiom checks remain unchanged. Half-written locator cannot establish an outcome. A future actual scheduling decision and resources remain necessary.",
+  "runtime_inputs_or_provider_bytes_rescanned": false,
+  "native_or_Lake_or_lock_operations": 0,
+  "proof_credit": 0,
+  "old43228": "UNKNOWN",
+  "old62332": "UNKNOWN",
+  "prior_native03": "Actual wrapper exit 1 during external view preparation, 0 Lean."
+}

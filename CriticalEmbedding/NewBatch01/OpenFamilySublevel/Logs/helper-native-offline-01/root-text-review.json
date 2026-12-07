@@ -1,0 +1,89 @@
+{
+  "schema": "B01_ROOT_OFFLINE_TEXT_REVIEW_V1",
+  "decision": "TEXT_REVIEWED_PENDING_AST_AND_NATIVE",
+  "utc": "2026-12-07 02:17:30 UTC",
+  "candidate05": {
+    "diff": {
+      "bytes": 8996,
+      "git_blob": "e2e535b2b15ee3cab7cc75c8cb09ae322a5b1552",
+      "sha256": "0329b213cb25ed197fbc3890eaa17f6155e262115368e7c5a7583a98e5afd83e"
+    },
+    "source": {
+      "bytes": 158227,
+      "git_blob": "e39608adc26a4759646d5301d24d0a14f6e80a8b",
+      "sha256": "282b554e35862d0ee6a5bda32e00c03e36a04895c94de19f547379ff0a6160de"
+    },
+    "hunks": 3,
+    "forward_and_reverse_exact": true,
+    "unchanged_suffix": {
+      "bytes": 141363,
+      "git_blob": "3ad37a5cf766d699e51b2567b3d8b49bdc3f7331",
+      "sha256": "324f8b763d009ca812f88d634bc673735e81aade41a341e74384c1d63c8b7e29"
+    },
+    "local_ast": false,
+    "execution": false
+  },
+  "candidate06": {
+    "source": {
+      "bytes": 158957,
+      "git_blob": "9a31c432fa6e5e87f77f728288e3f2af93ec58da",
+      "sha256": "cc365aee697f3681922b48a430356716eb8c1fa21e04b355d86af8320151055f"
+    },
+    "diff": {
+      "bytes": 4038,
+      "git_blob": "a987f283e0bb14823a2f7b8d396fbf91b5934344",
+      "sha256": "0fc87fca3f3d26a025b4e488d40deb6d818fde85e3d125617b88de9a07152621"
+    },
+    "hunks": 5,
+    "forward_and_reverse_exact": true,
+    "unchanged_tail": {
+      "bytes": 141364,
+      "git_blob": "80ed77f6f733270334054851fe67572af9ca6bcd",
+      "sha256": "42a0f6028311cea2b3889dee94ab96451cda0f84be54f85d7e9667467d335f5a"
+    },
+    "local_python_AST": false,
+    "native_or_package_execution": false
+  },
+  "independent05": {
+    "bytes": 3900,
+    "git_blob": "e56e63af7d6dc60066957738bac3f7624a7094bb",
+    "sha256": "fb8f6c6ad9e459cba7664d146c3d84f327b3a2118b04c2eab05f3327f13dd467"
+  },
+  "independent06": {
+    "bytes": 1613,
+    "git_blob": "675cc4c85fc975755c4b65a543b16af6ba47432f",
+    "sha256": "b7205635247f86e765713d9f6f5a13c8d283fe9ae33ba0f80414a2268c96c771"
+  },
+  "actual_remote_full_reads": [
+    "candidate04 published container",
+    "native-v3 published container",
+    "native02 published six-record container",
+    "new candidate05 whole source and complete diff blobs",
+    "new candidate06 whole source and complete diff blobs",
+    "native-v4 retained fragment capsule blob",
+    "Issue1 comment7469305556"
+  ],
+  "method": "Root read the complete new deltas against the previously reviewed frozen candidate04. Both deltas were applied and reversed in JavaScript to exact byte and Git/SHA identities; the entire subsequent production verifier suffix is byte-identical. These are data transformations, not Python execution or AST checks.",
+  "findings_closed": [
+    "Each native lane still requires its own actual helper compilation and imported query, exact argv/source/object provenance, raw stdout/stderr, complete printed declaration and only standard Lean axiom names.",
+    "The v4 private /tmp run is derived from the already reviewed native decision, independently of the Lake label. Twenty-one exact relative files include the locator and both control copies; the workspace locator and native review are additional fixed references.",
+    "The complete two-line locator is reproduced in canonical JSON bytes. Private root/run identities are compared to that actual native record. The native did not archive the locator inode; only this Lake invocation's first and second observations may compare that inode.",
+    "Candidate06 restores native approved_id's exact JSON key and integer types, makes command counts and stream byte counts genuine integers, and binds the old runner hash directly to the pinned source specification.",
+    "All original production fd refusal, inherited original locks, child/argv observations, network namespace and L1-L3 commands, outputs and interruption capture remain unchanged."
+  ],
+  "scope_limits": [
+    "No native-v4 scheduling decision, run directory or label was created by this window. The proposed tmp-helper-01 label remains unconsumed by this window.",
+    "Execution-service failure prevented current resource, source and directory reads. Saved artifact identities do not establish present filesystem availability or historical session termination.",
+    "Candidate05 is REVISE_TEXT_ONLY. Candidate06's independent status deliberately does not start with PASS, so it is not the runnable approval required by the unchanged readiness gate.",
+    "Actual Python AST validation and the four native results must precede a new package scheduling decision and actual L1-L3 gates. This packet cannot replace any of them.",
+    "The retained native-v4 source capsule is partial; it contains three exact complete files and two exact source excerpts, not the complete native-v4 runner. The original PLAN and both native static review files are separately preserved. The failed-view full inventory and gzip are identified but absent from this packet."
+  ],
+  "shared_lock_operations": 0,
+  "new_Lean_Lake_commands": 0,
+  "new_canonical_Lean_files": 0,
+  "new_mathematical_claims": 0,
+  "new_native_acceptances": 0,
+  "old43228": "UNKNOWN",
+  "old62332": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

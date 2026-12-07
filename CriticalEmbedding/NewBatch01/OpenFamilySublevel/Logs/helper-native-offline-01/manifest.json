@@ -1,0 +1,111 @@
+{
+  "schema": "B01_HELPER_NATIVE_OFFLINE_ARCHIVE_MANIFEST_V1",
+  "created_utc": "2026-12-07 02:17:30 UTC",
+  "parent_basis": "9a24a6cfbce544176b6b477ab74d2a42f83a1ac1",
+  "scope": "Only CriticalEmbedding/NewBatch01/OpenFamilySublevel, no canonical Lean or claim changes.",
+  "files": [
+    {
+      "path": "BLUEPRINT.md",
+      "bytes": 26646,
+      "git_blob": "4e0c06cd8c1fa7c2e1c23da593e59808caeeedf2",
+      "sha256": "4997eabf934779e3d2e6a83d63619e711ca671038668f53eb689537375ad5bea"
+    },
+    {
+      "path": "dag.json",
+      "bytes": 35508,
+      "git_blob": "8d7febba326a6ccc5612d5c4f0e38d2e20277e5e",
+      "sha256": "ee42ff8653351bb0ec2fc64d0955ecd8d7cfa441b643ec3a13ca72ba10827db4"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-04-to-05.diff",
+      "bytes": 8996,
+      "git_blob": "e2e535b2b15ee3cab7cc75c8cb09ae322a5b1552",
+      "sha256": "0329b213cb25ed197fbc3890eaa17f6155e262115368e7c5a7583a98e5afd83e"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-05-to-06.diff",
+      "bytes": 4038,
+      "git_blob": "a987f283e0bb14823a2f7b8d396fbf91b5934344",
+      "sha256": "0fc87fca3f3d26a025b4e488d40deb6d818fde85e3d125617b88de9a07152621"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-candidate05-independent-review.json",
+      "bytes": 3900,
+      "git_blob": "e56e63af7d6dc60066957738bac3f7624a7094bb",
+      "sha256": "fb8f6c6ad9e459cba7664d146c3d84f327b3a2118b04c2eab05f3327f13dd467"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-candidate05.py.txt",
+      "bytes": 158227,
+      "git_blob": "e39608adc26a4759646d5301d24d0a14f6e80a8b",
+      "sha256": "282b554e35862d0ee6a5bda32e00c03e36a04895c94de19f547379ff0a6160de"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-candidate06-independent-review.json",
+      "bytes": 1613,
+      "git_blob": "675cc4c85fc975755c4b65a543b16af6ba47432f",
+      "sha256": "b7205635247f86e765713d9f6f5a13c8d283fe9ae33ba0f80414a2268c96c771"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/lake-candidate06.py.txt",
+      "bytes": 158957,
+      "git_blob": "9a31c432fa6e5e87f77f728288e3f2af93ec58da",
+      "sha256": "cc365aee697f3681922b48a430356716eb8c1fa21e04b355d86af8320151055f"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/native-v4-candidate01-independent-review.json",
+      "bytes": 4441,
+      "git_blob": "d3c2a4d2d095563ab9227978db71a1c6cc420047",
+      "sha256": "2f570562571e545f8a3da5c76c09b2e935f393c2559e8757e0df298b2e67bdc5"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/native-v4-candidate02-independent-review.json",
+      "bytes": 3695,
+      "git_blob": "307f8dc7adbcc5285ef5ec547c1663c8c8f08c37",
+      "sha256": "08393ca7da2659f7bcc5af4cff133f283782eb1b0ad5342824c55974d2107605"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/native-v4-PLAN.md",
+      "bytes": 3051,
+      "git_blob": "97a3a0ba31a5cf915984a83aa116376f2d236fe4",
+      "sha256": "2ad2dd083d89e060e307ebb3d1059bc288ae291a7bac8fea2c35e7951ac798c5"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/native-v4-retained-fragments.json",
+      "bytes": 35831,
+      "git_blob": "0bc401f4ee9342fbef4557fdf3ddb250af38fbf0",
+      "sha256": "455400e867a1492027c752130a284769b3fda9065f44e35d419c8d9bc7a996f5"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/native03-seven-records.json",
+      "bytes": 36894,
+      "git_blob": "24242e608cbdc4a46f986f14d8d9b4cc2c313ac5",
+      "sha256": "b8342dae35fc41a2a128aaaf99638d1043f81806e60e35efce35255ee96715a5"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/outage-and-coordination.json",
+      "bytes": 4975,
+      "git_blob": "e59ffe8d5086c75d91343dae51b04dbc1064e5a5",
+      "sha256": "888259d35416ddf6168a09acef0314f38e1d6028465aa73304d9e6436c2e0815"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/README.md",
+      "bytes": 5499,
+      "git_blob": "1a30d310cbfdf2012942ea27c1b5c824f43aedfb",
+      "sha256": "53ea4f37782efca702b4521f744109a02ec7ec8ad198a98c701fda6a31af0d48"
+    },
+    {
+      "path": "Logs/helper-native-offline-01/root-text-review.json",
+      "bytes": 5121,
+      "git_blob": "2a942510c50b1efaafdab1e23d7ebd059ccfecc6",
+      "sha256": "0e406847264196dce079e654002f9036a9b714d166f4b6ceb16e454f2712c47f"
+    }
+  ],
+  "total_excluding_manifest": 497392,
+  "preserved_top_level_dag_fields": 29,
+  "preserved_dag_nodes": 26,
+  "complete_inventory_or_native_v4_source_claimed": false,
+  "actual_Lean_Lake_commands": 0,
+  "Theorem1": "OPEN",
+  "prepublication_revision": "Clarify that native and Lake labels are independently bound and may use the same string. The earlier fixed candidate d063762bcf92db32a230d0a19c92b638c663545c was never on main; all runner and review bytes are unchanged."
+}

@@ -1,0 +1,52 @@
+--- candidate-05/helper-leaf-lake-PREPARED-NOT-RUN.py.txt
++++ candidate-06/helper-leaf-lake-PREPARED-NOT-RUN.py.txt
+@@ -98,6 +98,7 @@
+     require(nd['schema']=='B01_INDEPENDENT_HELPER_MANUAL_SINGLE_TRY_V4' and
+             nd['decision']=='AUTHORIZE_ONE_IMMEDIATE_HELPER_VERIFICATION' and nd['coordinator']=='root' and
+             nd['original_session_id']==43228 and nd['original_terminal']=='UNKNOWN' and
++            nd['original_runner_sha256']==ns['previous_runner']['sha256'] and
+             nd['scheduling_observation_sha256']==NATIVE_OBS_SHA and nd['runner_sha256']==NATIVE_SHA and
+             nd['input_spec_sha256']==NATIVE_INPUT_SHA and nd['scheduled_lanes_and_modules']==ns['gates'] and
+             type(nd['actual_attempt_limit']) is int and nd['actual_attempt_limit']==1 and
+@@ -114,6 +115,12 @@
+                 directory_identity(p,True),file_state(locator.lstat()))
+     witness=location()
+     tmp,parent,run,_=witness
++    def approved_id(row):
++        return isinstance(row,dict) and set(row)=={'path','device','inode','uid','mode'} and \
++            type(row['path']) is str and all(type(row[k]) is int for k in ('device','inode','uid','mode'))
++    require(approved_id(nd['tmp_parent_identity']) and
++            (nd['private_parent_observed_before_launch'] is None or approved_id(nd['private_parent_observed_before_launch'])),
++            'ILL_TYPED_APPROVED_DIRECTORY_IDENTITY')
+     require(tmp['uid']==0 and (not tmp['mode']&0o022 or tmp['mode']&stat.S_ISVTX) and
+             tmp['device']==parent['device']==run['device']!=WORK.stat().st_dev and
+             run['inode']!=parent['inode'] and tmp==nd['tmp_parent_identity'] and
+@@ -158,7 +165,7 @@
+             pre['original43228_terminal']=='UNKNOWN' and pre['original43228_runner_sha256']==nd['original_runner_sha256'],
+             'NATIVE_V4_PREFLIGHT_AND_OUTCOME_STORAGE')
+     require(pre['status']=='ACTUAL_INPUTS_REHASHED_BEFORE_COMMANDS'
+-            and pre['expected_modules']==[HELPER,QUERY] and pre['planned_commands']==4
++            and pre['expected_modules']==[HELPER,QUERY] and type(pre['planned_commands']) is int and pre['planned_commands']==4
+             and pre['runner_sha256']==NATIVE_SHA and pre['input_spec_sha256']==NATIVE_INPUT_SHA
+             and pre['source_tree_package_pins']==spec['manifest_packages'] and len(spec['manifest_packages'])==10
+             and pre['locks']==[list(x) for x in LEASE_SPEC],'NATIVE_PREFLIGHT')
+@@ -169,7 +176,9 @@
+     for k,file in [('source_graph','pinned-external-source-graph.json'),('external_view','verified-external-view.json')]:
+         b=content(p/file);require(raw_identity(b)==pre[k],'NATIVE_GRAPH_SEAL')
+     require(end['status']=='FOUR_ACTUAL_NATIVE_GATES_MECHANICALLY_COMPLETE_ROOT_FULL_RAW_REVIEW_PENDING'
+-            and end['actual_lean_commands']==4 and end['actual_package_gates']==0 and end['eligible_for_combined_CO_gate_credit'] is False,'NATIVE_FOUR_ACTUAL')
++            and type(end['actual_lean_commands']) is int and end['actual_lean_commands']==4
++            and type(end['actual_package_gates']) is int and end['actual_package_gates']==0
++            and end['eligible_for_combined_CO_gate_credit'] is False,'NATIVE_FOUR_ACTUAL')
+     source_rows=ns['sources']; transcripts={}
+     external=json.loads(content(p/'verified-external-view.json'))
+     graph=json.loads(content(p/'pinned-external-source-graph.json'))
+@@ -207,7 +216,7 @@
+             raws={}
+             for sk in ('stdout','stderr'):
+                 path=Path(str(stem)+'.'+sk); raw=content(path); raws[sk]=raw
+-                require(rec[sk]=={'path':str(path),'bytes':len(raw),'sha256':digest(raw)},'NATIVE_RAW')
++                require(type(rec[sk]['bytes']) is int and rec[sk]=={'path':str(path),'bytes':len(raw),'sha256':digest(raw)},'NATIVE_RAW')
+             if m==HELPER:
+                 require(rec['checks']=='STRICT_TARGET_ZERO' and list(rec['imported_objects'])==ns['direct_imports'],'NATIVE_HELPER_IMPORTS')
+                 for dep,info in rec['imported_objects'].items():
