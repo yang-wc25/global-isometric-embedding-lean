@@ -1,0 +1,530 @@
+{
+  "schema": "C07 owned candidate payload manifest v1",
+  "node": "C07.H7Cross.DH1",
+  "phase": "implemented candidate; native gates OPEN",
+  "claim_comment": 7474199259,
+  "phase1_commit": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "phase1_notice": 7474543893,
+  "preparation_baseline": {
+    "commit": "5d0e483ab88b047db7e6c13b43d632b30afca873",
+    "owner_tree": "3e25c5a0a74cb7c2ca769acb1004333865c9105e",
+    "note": "This is the source/preparation baseline, not a claim about the later actual publication parent. Fresh actual parent and CAS are recorded in publication PRE/POST tickets."
+  },
+  "scope": {
+    "owner_prefix": "CriticalEmbedding/ThirdBatch07/",
+    "new_packet_prefix": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01",
+    "payloads_including_this_manifest": 52,
+    "texts_including_this_manifest": 51,
+    "binaries": 1,
+    "additions_including_this_manifest": 49,
+    "pure_appends": 3,
+    "deletions": 0,
+    "canonical_Lean_changes": 0,
+    "public_names_added": 0,
+    "accepted_theorems_added": 0,
+    "accepted_definitions_added": 0,
+    "actual_Lean_Lake_commands_by_this_packet": 0,
+    "Theorem1": "OPEN"
+  },
+  "identity_scope": "The entries below bind every other payload. This manifest excludes its own identity to avoid a circular hash. The binary includes its original internal PAYLOAD-MANIFEST; other preserved manifests are historical source inventories, not claims that all of their referenced files are flat packet members.",
+  "text_payload_bytes_excluding_this_manifest": 304252,
+  "binary_payload_bytes": 502810,
+  "actual_review_records": {
+    "proof_source": {
+      "root_chunk": "12282c",
+      "independent_source_review": "evidence/independent-strong-donor-hessian-source-review-01/review.md",
+      "query02_independent_chunk": "5c388f"
+    },
+    "independent_consumer": {
+      "generation_chunk": "95e16c",
+      "root_chunk": "0c30a7",
+      "expected_kernel_name_observed": false
+    },
+    "input_archive": {
+      "root_chunk": "1d5197",
+      "independent_chunk": "855913",
+      "ordinary_members": 77,
+      "original_payload_members": 76,
+      "original_payload_bytes": 2277050,
+      "manifest_bytes": 36665
+    },
+    "native": {
+      "actual_build_exit": null,
+      "actual_strict_exit": null,
+      "actual_full_type": null,
+      "actual_axioms": null,
+      "actual_private_name": null,
+      "actual_loaded_providers": null
+    }
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/BLUEPRINT.md",
+      "bytes": 11991,
+      "git": "c715274e3e0f2e0a56ac2e3d66c63bdb4e8636dc",
+      "sha256": "a14774f957fe8a93606d664a139fd7f6a71cd0b7bf20eb2e57fab6326f55c51f",
+      "kind": "pure-append",
+      "original": {
+        "bytes": 10903,
+        "git": "cc3f058cc5e099f25cc637a16c118c40b614b9fa",
+        "sha256": "21a6285ca89170759cc5d61776975233ad1b282b9ba87ccad23f0cdaebe72a5e"
+      },
+      "append": {
+        "bytes": 1088,
+        "git": "001bf98a9a43b9ef36a00f13d32fa26c42f72f7b",
+        "sha256": "a223a3be9aff75abad018377e12ac05334db7ea21722430b1513212cc30bb16f"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 54169,
+      "git": "4fbd008699d330606f771680949a0edfbb766a88",
+      "sha256": "d4e937f1891ff75d94481d9d7d45e5032a6e334afc240fee76de7aad0c92772a",
+      "kind": "pure-append",
+      "original": {
+        "bytes": 51150,
+        "git": "33775fe8a3a9aa6fc263388202b14bb73b84dc9d",
+        "sha256": "71b56cc22f6fb2113c70bfcdf374cea7e75ddbee4c89ee14e1886fd5f3af8a2a"
+      },
+      "append": {
+        "bytes": 3019,
+        "git": "b79dd7348bb3ac5560142494d3bfb2b617d3518e",
+        "sha256": "e92411693fcfa9d89aaf023273b5ad284d0f95f6761d37af29c467b5e558961a"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 16796,
+      "git": "cf3cde414daa3b7f4d01da2c1b52017cc52cdcf4",
+      "sha256": "73e3c7d71089fbcf088ab3860c8f4eb2c9dcdd7cc65fd2f6e10aa46eb751d6ff",
+      "kind": "pure-append",
+      "original": {
+        "bytes": 15869,
+        "git": "c191c5f7027593d66db25b1a84133766886e63f5",
+        "sha256": "afe95a24650699d6503df7768dcc45fb26cd0a3fac1d3ae0db1d5329c6497e10"
+      },
+      "append": {
+        "bytes": 927,
+        "git": "6c42c5ade605c2b93dddcd2815829f6760cce617",
+        "sha256": "3edff879b81031fbf932acd64d3bc83fba732df374bea3107ac42d577259f0f3"
+      }
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/APPLICATION-BOUNDARIES.md",
+      "bytes": 7593,
+      "git": "c494e4d77cacd774bf818e8ad688378edc839408",
+      "sha256": "fbeab26458d352f81a8297ae0eaea34789c0772a8fa89c49e1d1ffd8f961c1b5",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/DH1-EXTERNAL-SERVICE-CONTRACT.md",
+      "bytes": 6997,
+      "git": "9ab9b7d69a9de20e81de32ea4d03a0fad8e7d5e5",
+      "sha256": "c5ef3dbe53e699dbd927aafa0d4b3d965de079803961e450f7b97f7332e6d162",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/colab-readonly-contract-review-01/DH1-EXTERNAL-SERVICE-CONTRACT.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/MANIFEST.json",
+      "bytes": 2433,
+      "git": "b318519a84d7528ab4fbc58899b5c7854dc50d8b",
+      "sha256": "62b7ecb18376069bd6594574f63df7506da7620ff9767cfae65f2ea841287605",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/colab-readonly-contract-review-01/MANIFEST.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/MODULE-ROOT-CLARIFICATION.md",
+      "bytes": 3196,
+      "git": "d1a122410b720deb7bab01e46a17973b47ce8df5",
+      "sha256": "49d1ff958a96cb3b62086725a908418342cfe4aff34b3b300f80c290c4ffb109",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/colab-readonly-contract-review-01/MODULE-ROOT-CLARIFICATION.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/create-archive.py",
+      "bytes": 3872,
+      "git": "3d0ffa3f2b9c61128ee54ff3ebf1b9437362078e",
+      "sha256": "40acdfee640b75ffc54fd529eebe4622925597c80a5863acf301ed6bbb21aa45",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-evidence-archive-01/create-archive.py",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/creation-result.json",
+      "bytes": 1041,
+      "git": "98a08d5cbef31a0a347d8b5f3db7a2d0ef036f86",
+      "sha256": "082b4cdca3458f52bf4c94bff2cb139ced85a315944f190222dc5bccce9afd8a",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-evidence-archive-01/creation-result.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/PAYLOAD-MANIFEST.json",
+      "bytes": 36665,
+      "git": "fed9628b481d262d042088f48b6f9b502776a45b",
+      "sha256": "fc6767db99500cf0d03bd5e542fe2640f915ca85c785cc1ab5136f6f79038ff5",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-evidence-archive-01/PAYLOAD-MANIFEST.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-bare-column-width-01.md",
+      "bytes": 8263,
+      "git": "7668efcb5e56fd723d92e534fc91da097b6f96a3",
+      "sha256": "59bf70f38804fa911fb40f2812223004a3ec05b8a40e5b6e75cf5a4932f10141",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-old-bare-column-width-01.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-erratum-01.md",
+      "bytes": 2991,
+      "git": "36512485b19743dae3f073c230257ebc1d133b83",
+      "sha256": "aec96565278e36488597ac7aa8fe578f7b1dcf13a969dcffc4a18f3d5a30f564",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-old-to-new-reader-erratum-01.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-wiring-01.md",
+      "bytes": 9994,
+      "git": "4120483903f90a9614e7fb3b3529a0d17f993460",
+      "sha256": "3739b97d9365b44bd12317938180435ac043cd266941009b71edd8e7e95c7d05",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-old-to-new-reader-wiring-01.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-wiring-02.md",
+      "bytes": 10609,
+      "git": "0dd5470d53c1cdc384f0ecee77b2de6242a5df21",
+      "sha256": "062af1c7cc25ed329ed05d5d2ba7d72fea70b7acc153061eea6b7090b322b6c3",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-old-to-new-reader-wiring-02.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/same-field-source-review.md",
+      "bytes": 4243,
+      "git": "b78760d719c5fe5f758fcfca8501b6dacc6c11db",
+      "sha256": "313df04b8573bf4cac69d7aa46d5ff1e8b2ab45b8b3b1a8df1b4f138bfa8834a",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-same-field-source-review-01/same-field-source-review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/source-identities.json",
+      "bytes": 1927,
+      "git": "1808a462deef0ee42f4d6987409da8b118c15d09",
+      "sha256": "4a9c507f0b7ac9ce61f6554c69a982922336336ee83aa78a58a758f26044cfe9",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-same-field-source-review-01/source-identities.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/StrongCoefficientBudgetChecks.lean.source.txt",
+      "bytes": 7165,
+      "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+      "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-same-field-source-review-01/StrongCoefficientBudgetChecks.lean.source.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/actual-archive-check-tool-return.json",
+      "bytes": 1701,
+      "git": "be0ea011b3976e656bbd27b9a6490d55fe262737",
+      "sha256": "a51397801988693f964b0aecd18db3cbf9a9f67f04f85d907b81398ad2a4d139",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-evidence-archive-review-01/actual-archive-check-tool-return.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/manifest.json",
+      "bytes": 624,
+      "git": "c4ba2a0c68fdf150ef0f0c03683e4b22592081d8",
+      "sha256": "dfb5cd09b917b72a4bb6b494ab85336f18151aff4bda1c8ac2d366780aead40f",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-evidence-archive-review-01/manifest.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/review.md",
+      "bytes": 1702,
+      "git": "c1cf1dc86231691d2f4c25568c2d249e45931405",
+      "sha256": "0643aef8aa9c6a08a8338cd18db081407be88df8604aacdc64145a5e77cb7a3a",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-evidence-archive-review-01/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/verify-archive-as-run.py",
+      "bytes": 6201,
+      "git": "f52f01167ca77049911874efe1dcde5d501cd436",
+      "sha256": "9181597ab998fb8444f56410b5e2c818cf0680d2fae129540f6f04ae7f83a155",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-evidence-archive-review-01/verify-archive-as-run.py",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-old-to-new-reader-wiring-02/review.md",
+      "bytes": 2423,
+      "git": "781da34a32f9bb6ce9f0f754f32bb45d3b6fbc32",
+      "sha256": "da0d505199ad357330ba8b81bd7b81857b750e667f567f4fd098ed04bf8d3871",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-old-to-new-reader-wiring-02/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/actual-generation-return.json",
+      "bytes": 1265,
+      "git": "3562b8f8bc5f064ef23dca2a9588807425cb84f5",
+      "sha256": "658ad6a1ae1c38ed80ad8077933c756a8efe240d4868cd9d897342a8cfab5af6",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/actual-generation-return.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/generate-as-run.py",
+      "bytes": 4947,
+      "git": "552d9d74ec2458083d5db8bc1c461fccba9b7b38",
+      "sha256": "45a80a959c7af46ee778db51067791712cd2af5262bce662d6abad523c819bdd",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/generate-as-run.py",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/generation.json",
+      "bytes": 4322,
+      "git": "0bfd16dd66cc65063cd8a538f1aa42b99d509f4a",
+      "sha256": "702bfd06d6f27e25018fcd88e6baa10c5ae44c73ab9b601f23ce520da1677252",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/generation.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/python-c-argument.exact.txt",
+      "bytes": 4946,
+      "git": "693e4e2d5c63a2a9389406bbb4ea5536e7a0bb42",
+      "sha256": "d9b61e2d74526ecb95a980173516974209b15233a5cd08865500300df678aa67",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/python-c-argument.exact.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/review.md",
+      "bytes": 2355,
+      "git": "95b5969f169770bd331ed48da6858bf805ceb38d",
+      "sha256": "39413ea03e3a846d772e1970301df3734cfe1cd5ae90960f8bc95ccb73f4e903",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+      "bytes": 1661,
+      "git": "087abaa67ba43daed4705f84a68291a3b330d5e9",
+      "sha256": "6464d1f1a6cb606113a3b3395b262d7d78595e0409e41b3382c5cadb3fee40b4",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-query02-review-01/actual-query02-return.json",
+      "bytes": 1758,
+      "git": "ed509cd01af1721a81fda8e494dcc6d162e81eb8",
+      "sha256": "633137644ba1d784fb1bffcfe4a62fdaafc5b94f863fc5f748ca201ba7209fb4",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-query02-review-01/actual-query02-return.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-query02-review-01/review.md",
+      "bytes": 1475,
+      "git": "e7f9064cb26cf6fc04fa26b75a46ed63e8966357",
+      "sha256": "05322cbbe1c462f7d8a094d96b67ba776fe84840885bccccf9b3abd9400ff97d",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-query02-review-01/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-source-review-01/review.md",
+      "bytes": 3482,
+      "git": "1b041de4843aa1f8e5583646f0090aee72f29f07",
+      "sha256": "6d36a8b97a199aa9163c1335e3177ab575d9c09effbf8e4f6f63489b5eb516de",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-strong-donor-hessian-source-review-01/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/r11-good-open-support-reuse-01/r11-good-open-and-support.md",
+      "bytes": 3886,
+      "git": "e6efe89c25043e295b3de8c29fdddf9ac80a156f",
+      "sha256": "ecb72edd3282f77bf412ea1e6c5dac1f0a152d273d8d341b109f05e59bbc4e7c",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-good-open-support-reuse-01/r11-good-open-and-support.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/r11-good-open-support-reuse-01/source-identities.json",
+      "bytes": 4566,
+      "git": "59c4483cdcf71888f2243bcbdbd6258b8d602468",
+      "sha256": "741f216653dfc20acf1d22141f033f020878e0ba7c3f623d620d252b2328d0bc",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/r11-good-open-support-reuse-01/source-identities.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/actual-return.json",
+      "bytes": 3196,
+      "git": "5eae860238e029e27a323bf54a9679c189f2d282",
+      "sha256": "708b0703bacf1f1dd7e6610bd20d3d8e0c4bc448a2392b1f4d3883c75332f698",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-source-review-01/actual-return.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/review.md",
+      "bytes": 2435,
+      "git": "0d08329bf94a814b492a6adc037eef12e09e324a",
+      "sha256": "a3f54d1bedc6bce699a2e65ea42c9b0987ccc938b37a3de5db0088d550c344c6",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-source-review-01/review.md",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/root-result.json",
+      "bytes": 3216,
+      "git": "4e8b4391178ea46ffd9732d1ec2a42860a5dfbe1",
+      "sha256": "510b8594e431f2493bbc565d757cfbe42d869282ad2b597872fc71f0a6e5aa2f",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-source-review-01/root-result.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/verify-source-and-queries.py",
+      "bytes": 4132,
+      "git": "5437be009e5aafe3d51a876196531817b1a63db1",
+      "sha256": "b44bd5e50902bbdca3fc48e0aad68e489b2488e70f48d9cebcd9a6191dd906b2",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-source-review-01/verify-source-and-queries.py",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/FullTypeAndAxioms.lean.query.txt",
+      "bytes": 168,
+      "git": "79aa2eb39873b231a48c641737faa448f2620bb5",
+      "sha256": "da27fd7592e7963091582246558190e8ae8049a9c71a64277bc5270aeb7c674c",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/FullTypeAndAxioms.lean.query.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/FullTypeAndAxioms02.lean.query.txt",
+      "bytes": 228,
+      "git": "137765307cc756be43c260f941745d4da7035a94",
+      "sha256": "019299587586b7553ad5eb4724ef59ae863e59a7d1512c52536f3ecbca0d2216",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/FullTypeAndAxioms02.lean.query.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/inputs/root-actual-archive-creation-return.json",
+      "bytes": 1137,
+      "git": "bd67d52870dbddfb4726c59bd29fb64c40da7a1c",
+      "sha256": "b3a0e87c756f0e66e6e548902f71769fc2d21e46d807968096dc6b1e99f92c63",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/native-verification-plan.json",
+      "bytes": 6808,
+      "git": "10b38291049d2f6ed44fab12b6eae4f0c4b660da",
+      "sha256": "ceebd6c3d319ada41d17949e3cac9c38193de3259a08a99f568a5b4e990202f9",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/proof-manifest-original.json",
+      "bytes": 1858,
+      "git": "6073058b36e44b56712e6bc8d309176a0c4785dc",
+      "sha256": "0f00495ec6b15a9653feee86abb7f628e1c9fac8a8b05259df19091c630b6bed",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/manifest.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/query02-reverse.json",
+      "bytes": 1880,
+      "git": "fad5f21dc19c4134defb5ff31a0cb8447e5cf08b",
+      "sha256": "84a4af00cdb650af4ec526b4be3c877892a680ff476ff15e1ddef3925a614f47",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/query02-reverse.json",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/README.md",
+      "bytes": 5231,
+      "git": "4ad778146b2cac082aa9aaf44c7331822792d26c",
+      "sha256": "849cc56d468557a89227e607aa95a3bac13a63cd6ad6a91f7ad1f3d46dca61ae",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/actual-return.json",
+      "bytes": 2710,
+      "git": "2a8a0a7c0d18b44dcb184b49550ff7be803c5d6c",
+      "sha256": "b3420fb2f2669c7ad77d2f88c81701881677006d490d1d7b6adddd02401b3b7e",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/root-result.json",
+      "bytes": 2748,
+      "git": "15762641588f4732f6167879d0dd6f80b6307199",
+      "sha256": "bfe1ae6baca593b630df9389d98901cf3608d4fda74fad515c440fb50f3b6bb8",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/verify-as-run.py",
+      "bytes": 3880,
+      "git": "feadc3fc82d6e07cd91a455805e7c2ca2cacad52",
+      "sha256": "db0474ca57c57e55ce87eecd1ec4d1d43a65323d49cf0d9685fc5afd67f45dcd",
+      "kind": "new-text"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt",
+      "bytes": 8914,
+      "git": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6",
+      "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/StrongDonorHessianChecks.lean.source.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery.lean.source.txt",
+      "bytes": 9196,
+      "git": "ba9b18a48fff29ccc248544c20abdab149a5d3aa",
+      "sha256": "e12a31514e8c6e8574f32614e3582c213b582d927ae31d8ef98569069918709f",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/StrongDonorHessianQuery.lean.source.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery02.lean.source.txt",
+      "bytes": 9256,
+      "git": "8ff6a2e3b5bab187348c4002d71bc794728f813c",
+      "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8",
+      "kind": "original-text",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-proof-01/StrongDonorHessianQuery02.lean.source.txt",
+      "preservation": "Exact original bytes, including final-newline state."
+    }
+  ],
+  "binary": {
+    "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/inputs/dh1-input-evidence-01.tar.gz",
+    "bytes": 502810,
+    "git": "6e7f486c3ef8f7a271a1c770addfc9f75f4cef54",
+    "sha256": "31c6a0ebcff2dd95902ff98548cf57cfe0e47778b6ea0aee8a7e8aaefdd62b5b",
+    "kind": "exact-original-binary",
+    "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-evidence-archive-01/dh1-input-evidence-01.tar.gz"
+  }
+}

@@ -1,0 +1,8 @@
+
+set_option pp.all true in
+set_option pp.maxSteps 1000000 in
+#check @audit_strong_donor_hessian_reference_jets
+
+set_option pp.all false in
+set_option pp.universes false in
+#print axioms audit_strong_donor_hessian_reference_jets

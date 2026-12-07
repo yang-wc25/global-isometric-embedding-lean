@@ -1,0 +1,46 @@
+{
+  "stage": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "anonymous": {
+    "bytes": 8914,
+    "git": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6",
+    "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0"
+  },
+  "query01": {
+    "bytes": 9196,
+    "git": "ba9b18a48fff29ccc248544c20abdab149a5d3aa",
+    "sha256": "e12a31514e8c6e8574f32614e3582c213b582d927ae31d8ef98569069918709f"
+  },
+  "trailer01": {
+    "bytes": 168,
+    "git": "79aa2eb39873b231a48c641737faa448f2620bb5",
+    "sha256": "da27fd7592e7963091582246558190e8ae8049a9c71a64277bc5270aeb7c674c"
+  },
+  "addedLineBytes": {
+    "bytes": 60,
+    "git": "4eac896b423883c1e50691e2ad7f4809267b1742",
+    "sha256": "198c5f622afec63cee53f4c932d3bfd5edb0c0462c107976005396903bd99f63"
+  },
+  "trailer02": {
+    "bytes": 228,
+    "git": "137765307cc756be43c260f941745d4da7035a94",
+    "sha256": "019299587586b7553ad5eb4724ef59ae863e59a7d1512c52536f3ecbca0d2216"
+  },
+  "query02": {
+    "bytes": 9256,
+    "git": "8ff6a2e3b5bab187348c4002d71bc794728f813c",
+    "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8"
+  },
+  "reverseQuery02ToQuery01": "Delete exactly the two inserted lines immediately before #print axioms, including their trailing LF.",
+  "reverseQuery02ToAnonymous": {
+    "removeFirst": "import CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks\n\n",
+    "removeLast": "\nset_option pp.all true in\nset_option pp.maxSteps 1000000 in\n#check @audit_strong_donor_hessian_reference_jets\n\nset_option pp.all false in\nset_option pp.universes false in\n#print axioms audit_strong_donor_hessian_reference_jets\n",
+    "replaceExactlyOnce": [
+      "private theorem audit_strong_donor_hessian_reference_jets",
+      "example"
+    ]
+  },
+  "observedActualKernelName": null,
+  "observedActualFullType": null,
+  "observedActualAxioms": null,
+  "nativeInvocations": 0
+}

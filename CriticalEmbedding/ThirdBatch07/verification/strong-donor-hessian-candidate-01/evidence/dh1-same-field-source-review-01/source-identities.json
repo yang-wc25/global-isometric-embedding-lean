@@ -1,0 +1,57 @@
+{
+  "sourceReviewOf": "dh1-old-to-new-reader-wiring-01.md",
+  "r11": {
+    "repository": "yang-wc25/global-isometric-embedding-lean",
+    "fixedCommit": "ded887c180fc39af12ba77218568e676ebc7945e",
+    "path": "CriticalEmbedding/ThirdBatch07/verification/pending-candidates-01/sources/StrongCoefficientBudgetChecks.lean.source.txt",
+    "method": "Existing full github_fetch_file GET of pinned UTF-8 contents, before writing this note.",
+    "bytes": 7165,
+    "git": "c2c6a2fd68d42ecbb35cfc5b59c263a1a9661361",
+    "sha256": "b14b51fe6c908d32249cd8ed8e1f6f6039a961c5ad3499328fd44534fb9faf22",
+    "privateHead": [
+      24,
+      41
+    ],
+    "anonymousHead": [
+      95,
+      112
+    ],
+    "historicalSourceFile": "StrongCoefficientBudgetChecks.lean.source.txt"
+  },
+  "paper": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "byteLength": 262476,
+    "git": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "localRead": "tb10-source-review-e114f55accdf-0432/primary-sources-proof/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex"
+  },
+  "localSourceObservations": [
+    [
+      "Incidence/SiteCutoffs.lean",
+      7331,
+      "814816f0f77f01e30d938173edcc91b316a529cc",
+      75
+    ],
+    [
+      "Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      2756,
+      "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      14
+    ],
+    [
+      "Installation/NativeCircleJets.lean",
+      17129,
+      "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      101
+    ]
+  ],
+  "review": {
+    "bytes": 4243,
+    "git": "b78760d719c5fe5f758fcfca8501b6dacc6c11db",
+    "sha256": "313df04b8573bf4cac69d7aa46d5ff1e8b2ab45b8b3b1a8df1b4f138bfa8834a"
+  },
+  "nativeInvocations": 0,
+  "observedType": null,
+  "observedAxioms": null
+}

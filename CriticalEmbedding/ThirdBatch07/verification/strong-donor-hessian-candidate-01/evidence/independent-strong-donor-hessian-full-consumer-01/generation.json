@@ -1,0 +1,133 @@
+{
+  "scope": "Independent full-signature application source. Python byte generation and source checks only. No Lean, Lake or lock.",
+  "phase_one_commit": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "staged_import": "CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian",
+  "expected_private_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian.0.audit_strong_donor_hessian_reference_jets",
+  "kernel_name_observed": null,
+  "full_type_observed": null,
+  "axioms_observed": null,
+  "source_first_hit_observed": null,
+  "native_commands": 0,
+  "frozen_head": {
+    "bytes": 1253,
+    "git": "e233766bd6c747a3f52f107e2fe40a3af3e6886d",
+    "sha256": "a441cd4ea837123e0132d47106323f053182268ea0fd6dbbe4da09c58b0bf3b6"
+  },
+  "frozen_context_after_original_two_imports": {
+    "bytes": 1143,
+    "git": "f4999bd5bdbc8d74efadf077329cd83466382aed",
+    "sha256": "20ea7841c10166b760e47262ce0eff1bc26cbc1b0a823559097e1b875323d406"
+  },
+  "anonymous_binders_and_goal_including_example_and_final_LF": {
+    "bytes": 712,
+    "git": "e81aba8f6ee945b737e60374dace3c98349884fb",
+    "sha256": "acea1348ab1f92146404310b0cd4fef7897847b3ce9b0d9e039cf22fa59687d4"
+  },
+  "expected_witness_source": {
+    "bytes": 9256,
+    "git": "8ff6a2e3b5bab187348c4002d71bc794728f813c",
+    "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8"
+  },
+  "original_anonymous_source": {
+    "bytes": 8914,
+    "git": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6",
+    "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0"
+  },
+  "independent_consumer": {
+    "bytes": 1661,
+    "git": "087abaa67ba43daed4705f84a68291a3b330d5e9",
+    "sha256": "6464d1f1a6cb606113a3b3395b262d7d78595e0409e41b3382c5cadb3fee40b4"
+  },
+  "computed_application_body": {
+    "bytes": 446,
+    "git": "a2392a5f8dce0c2f845df4b44646ee4dd02a86e9",
+    "sha256": "bc06f5a64c7c08cc2537554020482691aa9fd82dad62d3479cf6a689728679e6"
+  },
+  "declaration_dimensions": [
+    "n",
+    "N",
+    "q"
+  ],
+  "declaration_explicit_arguments": [
+    "J",
+    "O",
+    "S",
+    "hO",
+    "hSO",
+    "μ",
+    "C",
+    "t",
+    "A",
+    "B",
+    "Q",
+    "hμ",
+    "hC",
+    "b",
+    "U",
+    "Lft",
+    "u₀",
+    "hb",
+    "hU",
+    "hdU",
+    "hLft",
+    "hrow"
+  ],
+  "staged_lean_sources_read": {
+    "Lean/PrivateName.lean": {
+      "bytes": 1932,
+      "git": "80f0d81c37f6b98fabf4196d1bfdbd13cbed70f6",
+      "sha256": "21569296df3d69ca3f48dd109ed875c040509f9f693419e44cea9fa130b08179",
+      "lines": [
+        29,
+        30
+      ]
+    },
+    "Lean/Meta/Basic.lean": {
+      "bytes": 126301,
+      "git": "1791b62f7fdeb9d2f2f83caec4cd281f38f4279b",
+      "sha256": "4b39e775b4d80696b5c86f4befb05acbb9ecc673ed20a7e800cafc5f384e5929",
+      "lines": [
+        940,
+        941,
+        1116
+      ]
+    },
+    "Lean/Expr.lean": {
+      "bytes": 87215,
+      "git": "6aeb819ba60e92ed5f325b2f594f3ed610845e38",
+      "sha256": "b9a91d9d170201c2a3622b9c55d694466f54e0e1b8f6068a2d296ff98650169c",
+      "lines": [
+        772
+      ]
+    },
+    "Lean/Elab/BuiltinNotation.lean": {
+      "bytes": 26427,
+      "git": "93ccf3f0a584d0877fb3442500c1b7e37083fe83",
+      "sha256": "64e5a3bdac228a280e1fe54d0baa3d8aff0aa9160f423aad6ea448cea2b96215",
+      "lines": [
+        583
+      ]
+    },
+    "Lean/Parser/Basic.lean": {
+      "bytes": 83696,
+      "git": "8a0408220716ee4734aa9e47c1501eac186751e9",
+      "sha256": "ce8145e7da9c5513f37dbb7f2918fef3cef9777f1b55c7bf3860846b87692447",
+      "lines": [
+        975
+      ]
+    },
+    "Lean/Environment.lean": {
+      "bytes": 137864,
+      "git": "ee36b8e4fc921db8f1b3e4cfb5045f49fb008c07",
+      "sha256": "6c90105aecc4d28efe94cc9aef1704c284e7a748b28270b5f8513d2562331e43",
+      "lines": [
+        2120
+      ]
+    }
+  },
+  "type_checks_required": [
+    "Build and strictly check the original anonymous source and bind its observed source and olean first hits.",
+    "Build and strictly check query02 under the exact declared module. Bind its actual returned full name, complete type, named axiom set and olean first hit.",
+    "Compare the observed private name and binder order with this expected template and source binding. Run this independent full-signature application against that exact query02 olean. Record real raw output and exit."
+  ]
+}

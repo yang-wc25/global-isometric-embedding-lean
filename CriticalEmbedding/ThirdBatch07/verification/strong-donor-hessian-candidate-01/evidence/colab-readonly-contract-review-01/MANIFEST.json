@@ -1,0 +1,60 @@
+{
+  "files": {
+    "DH1-EXTERNAL-SERVICE-CONTRACT.md": {
+      "bytes": 6997,
+      "git": "9ab9b7d69a9de20e81de32ea4d03a0fad8e7d5e5",
+      "sha256": "c5ef3dbe53e699dbd927aafa0d4b3d965de079803961e450f7b97f7332e6d162"
+    },
+    "fixed-baseline-build.log": {
+      "bytes": 91766,
+      "git": "2e6165614584dbfd30c1667790963036f277ffb0",
+      "sha256": "a87c1923474f04c710a7a18162642e8328bf1b48ee464cb7c302001289a58800"
+    },
+    "fixed-baseline-directory.json": {
+      "bytes": 2612,
+      "git": "f75ad9f1d9964a8a2f49a75a0f3e04ef3a5ed71b",
+      "sha256": "d41215c784d96c9241b1a19eef58c080ad7b5e8194e8643715178a1485671569"
+    },
+    "fixed-baseline-receipt.json": {
+      "bytes": 917,
+      "git": "9312404630185271455f5d9ba3b662ab3c879244",
+      "sha256": "0b98004b8512d9269f20c2259cb171a8c0725756e5ac394859487b9706ce2875"
+    },
+    "fixed-er4-build.log": {
+      "bytes": 31404,
+      "git": "2d86cde3463f69538e6ad5a5de0404838868247e",
+      "sha256": "90c2092266808ec74fce41ae9f59b6eaa22df5ec342d2baa0473fe02b34451e9"
+    },
+    "fixed-er4-receipt.json": {
+      "bytes": 2796,
+      "git": "c8c91f3e42dcabfba624e711b567f11dd1fc6225",
+      "sha256": "600f7e8995f5649e22d5653d7df88955d23a16ee8cb90c52f74c6c82bd92b8da"
+    },
+    "issue1-owner-announcement-read.json": {
+      "bytes": 5090,
+      "git": "80123f21f96627ea1c3556e157dd69ece261e4c9",
+      "sha256": "f0f44cfc325f035cc135e85bea6cb57716f9d66cbdca9bd9cea86db3cfbd6862"
+    },
+    "issue2-comments-page1-read.json": {
+      "bytes": 24956,
+      "git": "9d8ef99ae417cc19523da7a36ccf901248a8c4ac",
+      "sha256": "79feb2f4d5509f60dd0b0c60c23cd14d6f13972c6e8d8c339384e8ae96fb4136"
+    },
+    "issue2-fixed-read.json": {
+      "bytes": 6145,
+      "git": "12b17ddbc5e55b175e976710f6fc54de090c2cae",
+      "sha256": "eb0cf8e2cc5ee9a978ca8dd20d90e9fcdee010e3705b8f872538a44baf8a2827"
+    },
+    "pinned-manifest-both-fixtures.json": {
+      "bytes": 3531,
+      "git": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "three-candidate-identities-actual-return.json": {
+      "bytes": 598,
+      "git": "1c292523797526dc764ae28fa1303340d19c3773",
+      "sha256": "3719adc2d6c6942a14331e99e12914a99bfe6226cbe566574367535fffd8cfa7"
+    }
+  },
+  "scope": "Read-only fixed fixtures, source manifest, queue observations and contract. No request submitted and no new native run."
+}

@@ -1,0 +1,778 @@
+{
+  "scope": "Exact data/source dependency evidence and original phase-one publication receipts. No native execution, artifact freshness or sidecar correction is asserted.",
+  "directories": {
+    "dh1-input-closure-audit-01": 24,
+    "dh1-fixed-project-source-recovery-01": 26,
+    "independent-dh1-input-closure-review-01": 4,
+    "root-dh1-input-readback-01": 7,
+    "dh1-phase1-publication-receipts-01": 6,
+    "dh1-phase1-publication-notice-01": 2,
+    "cli-config-source-recovery-01": 4,
+    "cli-config-independent-handoff-01": 3
+  },
+  "files": [
+    {
+      "archive_path": "dh1-input-closure-audit-01/DH1-external-only.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/DH1-external-only.txt",
+      "original_identity": {
+        "bytes": 32962,
+        "git": "ce985ca61cfa0b09b5193c9aa98b702e74d8115a",
+        "sha256": "d137c7801e4b261d12ea35710c2970976d9e57fbfd14872c1f3f8e019f2129ce"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/FINAL-PLATFORM-SUMMARY.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/FINAL-PLATFORM-SUMMARY.json",
+      "original_identity": {
+        "bytes": 565,
+        "git": "67b4d7cca9c1437ca919a67b33444ecaaec8a8d7",
+        "sha256": "b86aa51a343e237a8ac0964cac3e558555085ca015dba1fcaa37c95d829ca0ba"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/MANIFEST.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 4915,
+        "git": "ac867edb10ee16d2c3a52ab79e4b645e49fc2062",
+        "sha256": "0eaa191a38afb994cfe4542671d9ca7ed27370df486d314b1cf8f076dd0df63f"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/R13-external-only.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/R13-external-only.txt",
+      "original_identity": {
+        "bytes": 853,
+        "git": "cb407ba93787ffd8d75b1a4d8c43ab9f378a1413",
+        "sha256": "836abb986beb7b4a84859ab911df1b216ab597084141b76042de0e04d13b0125"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/README.md",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/README.md",
+      "original_identity": {
+        "bytes": 2662,
+        "git": "6267db899b9408c4c4efbcd5fab8ba78795aacb0",
+        "sha256": "9a797674ec0f077de88c8b7925b0552a521e10e1e81c2ab61f9f315e45196c81"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/SUMMARY.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/SUMMARY.json",
+      "original_identity": {
+        "bytes": 4995,
+        "git": "d9da4e89f202df4f85ff64c6f701aae84bb0ac3b",
+        "sha256": "be1a2c3091e77b587c9aaf6b2549ef64b3aa46e2b8d8e1c8b774903f2d51105f"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/additional-external-leaves.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/additional-external-leaves.jsonl",
+      "original_identity": {
+        "bytes": 577938,
+        "git": "bbd97aa94e3cd40f7ec809ed7503f1bed5149fcc",
+        "sha256": "5441ab0b01a43f4185c037da8d7657970c1b7e9934656a3e4ad5778d0241d8df"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/all-platform-modules-with-Init.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/all-platform-modules-with-Init.txt",
+      "original_identity": {
+        "bytes": 44885,
+        "git": "18399db1be5d8dae99b6c59864c0368e3c4f05c1",
+        "sha256": "e9ef9bae11a1c1c4c462c3249f8950793597a4e9fcae6454e6f56b86cf31328e"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/audit-output-index.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/audit-output-index.json",
+      "original_identity": {
+        "bytes": 2164,
+        "git": "e3ed14a73a3a562bc4ec8fa59597aca778e640f3",
+        "sha256": "4525374bfd11b5818821283e4be6f149950786cddf73e5ed7ae08449e7742954"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/core-direct-frontier.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/core-direct-frontier.txt",
+      "original_identity": {
+        "bytes": 4856,
+        "git": "1e41458e190ae8e4e235532cb1e5f61c3a500750",
+        "sha256": "6b7a9dd5268ba41d2cf671bd467620ded94bfb79399dee5fd2b3ccd268324f15"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/core-frontier-missing-from-prior-table.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/core-frontier-missing-from-prior-table.txt",
+      "original_identity": {
+        "bytes": 54,
+        "git": "e2d63e5730ec670eab9740dc9d084b63bddcafe9",
+        "sha256": "3728bfcc16c13b126a58272b30a539d90be918ab9b035913f6fb199ece37a38e"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/core-with-implicit-Init-from-prior-table.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/core-with-implicit-Init-from-prior-table.txt",
+      "original_identity": {
+        "bytes": 44831,
+        "git": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+        "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/direct-mathlib-seeds-56.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/direct-mathlib-seeds-56.txt",
+      "original_identity": {
+        "bytes": 2269,
+        "git": "ddeed88a6206bc7e2c41aa40b3cc7af60aa8e5f6",
+        "sha256": "c78a7c7d6509e6cfd6e7f632edfcebe25885e6fd7c795f6975e6bfbd84b27a47"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/external-module-closure.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/external-module-closure.jsonl",
+      "original_identity": {
+        "bytes": 937675,
+        "git": "e8fdfa4dec367865d83e26f25777c96a432d93db",
+        "sha256": "1c0c9303983d4c9e397be046fe36e751aa8e641d97ed1e7879ece5972b88a0b2"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/inspect-dh1-inputs-v2.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/inspect-dh1-inputs-v2.py",
+      "original_identity": {
+        "bytes": 9446,
+        "git": "14d7b8cd5acabda9a94ae5793284060149925236",
+        "sha256": "32bf29970ada4c79e99b1ab3b6b0c67820e30d67245c879f254e4a5327f82814"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/inspect-dh1-inputs.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/inspect-dh1-inputs.py",
+      "original_identity": {
+        "bytes": 9377,
+        "git": "170f38b986b204ed4c5120e8e9a43733dac04414",
+        "sha256": "e0277439b25365c6a3930871f0b9ac85cc2f026b40a62112e53bded3c7433bbe"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/new-platform-module-bindings.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/new-platform-module-bindings.jsonl",
+      "original_identity": {
+        "bytes": 4879,
+        "git": "28fd20964e98fb75f6bbbe685ea2fb47f14eb291",
+        "sha256": "85261d208afc330375b3a604ce6f8ba4a9951c4106532ce0af8dc2bc2ea2ff47"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/project-imports.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/project-imports.jsonl",
+      "original_identity": {
+        "bytes": 5684,
+        "git": "5637a8268b33f1394f20b8892fa8cf4367fca53e",
+        "sha256": "9c4cc55c89d44182a360d8719c21c411e135ec9d93b30b4024d39e0322b432f4"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/terminal-platform-original-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/terminal-platform-original-return.json",
+      "original_identity": {
+        "bytes": 1288,
+        "git": "9b46642bdd826669f13f8cff41779cd27cef32de",
+        "sha256": "c5a611358db29da2fb8252469085148d97be11e295d4f5592ead8bfc084cb46b"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/terminal-v1-original-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/terminal-v1-original-return.json",
+      "original_identity": {
+        "bytes": 381,
+        "git": "d881bf0e07ba49ac998814b6f64764468d72b415",
+        "sha256": "72e88665eb7de2f974ea5f0a72d998aa7a5d40896b14e4384ea9278c3bc7b2b8"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/terminal-v2-final-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/terminal-v2-final-return.json",
+      "original_identity": {
+        "bytes": 4745,
+        "git": "0dc99042ad9361017a4553a9380bdd534d5d78de",
+        "sha256": "003543f15f49da488dd9c7762405f938c2328f7d849f2c13ce95aa94ee247677"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/terminal-v2-initial-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/terminal-v2-initial-return.json",
+      "original_identity": {
+        "bytes": 131,
+        "git": "aaf0cfa1c50875b810abcb0a82aee66d52e1cd4a",
+        "sha256": "cf06e3e3986afb2c74f4dcdecbf292d205dea43013ca954e426db6a2c6bf1ea6"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/verified-global-source-headers.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/verified-global-source-headers.jsonl",
+      "original_identity": {
+        "bytes": 29408,
+        "git": "402cd0a2227ffae600878778043bd153c789cbb7",
+        "sha256": "a73e636cd8028d0b6dbdbb426e841ea1c34572f7928725612decd0cd4ae4a067"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-input-closure-audit-01/verify-additional-platform.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-input-closure-audit-01/verify-additional-platform.py",
+      "original_identity": {
+        "bytes": 3308,
+        "git": "f0a827ed1d1380c588ceab08e076b4065982c34c",
+        "sha256": "da24e7244f6014b045d6ac9ebb1931bb9f7cea3d281332e7d26372f1e8680272"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/MANIFEST.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 6167,
+        "git": "ea6d2128483aeeb5f0dc1f0947100b8af1879ef7",
+        "sha256": "0e45599643110e578b5026cf660a7d5403f18700fde387194f29be1cd22753e8"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/actual-command-fixed-save.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/actual-command-fixed-save.json",
+      "original_identity": {
+        "bytes": 137,
+        "git": "b79a96321fdede1271b329f22348d38480af62bf",
+        "sha256": "46da2bdbc67a26a43333fb3497899823f59b698a9bc59cae06909c99ad3ae312"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/actual-command-v1.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/actual-command-v1.json",
+      "original_identity": {
+        "bytes": 497,
+        "git": "6e5941096e9af7b4804cd16c685568c5a65760a2",
+        "sha256": "2ce7ff7ae8e0f01cd56996cb2444e5df0196c4579bf43b161f5212fbffe91528"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/actual-command-v2.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/actual-command-v2.json",
+      "original_identity": {
+        "bytes": 518,
+        "git": "9710ffc988e9bb6bf4188d60935cbca70918f332",
+        "sha256": "8fb865d349873054241e5025a1a896cf962c5d2926e05f81e7669dec4b5c31b0"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/actual-command-v3.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/actual-command-v3.json",
+      "original_identity": {
+        "bytes": 804,
+        "git": "ca875015589fca5d73e7e74e5ebc8a736a519d50",
+        "sha256": "09c7752c697f377b36e4a1a04b47e1cd10866415e6e86678160481114d4825e6"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/all-22-source-and-header-bindings.jsonl",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/all-22-source-and-header-bindings.jsonl",
+      "original_identity": {
+        "bytes": 14489,
+        "git": "8a06158a4449349bf2d8288159c732fefb9a65e1",
+        "sha256": "ffe4458902849404301348f50470237023f5f06348569b7ab57404fbc3bd74dc"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/fixed-GET-metadata.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/fixed-GET-metadata.json",
+      "original_identity": {
+        "bytes": 824,
+        "git": "553ad33ad4af68e6813d663b5a7f905ea46b5ed2",
+        "sha256": "5215c9547cc9a4a43363a669c329f8e8ef61167fba22dcb1842260f7dd5d68d8"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/fixed-project-sources.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/fixed-project-sources.json",
+      "original_identity": {
+        "bytes": 244961,
+        "git": "730abba09e3c2cfe9344af6408410c0ed3fb29a8",
+        "sha256": "55d9227f4199d0581b75b4d3f16382fdb86767aad2c54b440db6dc0bbc506926"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean.source.txt",
+      "original_identity": {
+        "bytes": 4591,
+        "git": "94b401601107dfb182d90dab4d37c1236b3ee608",
+        "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Foundations/Target.lean.source.txt",
+      "original_identity": {
+        "bytes": 1675,
+        "git": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/Bridges.lean.source.txt",
+      "original_identity": {
+        "bytes": 2012,
+        "git": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+        "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/DonorGramJets.lean.source.txt",
+      "original_identity": {
+        "bytes": 13044,
+        "git": "97dee1bec7480f333c73b917f69c924e166e820c",
+        "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleAcceleration.lean.source.txt",
+      "original_identity": {
+        "bytes": 10181,
+        "git": "41869d679da87dfe183982f17dfcdff414c671da",
+        "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean.source.txt",
+      "original_identity": {
+        "bytes": 5543,
+        "git": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+        "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleLeakage.lean.source.txt",
+      "original_identity": {
+        "bytes": 4072,
+        "git": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+        "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleRowJets.lean.source.txt",
+      "original_identity": {
+        "bytes": 7631,
+        "git": "bc861bcc98984581db94a247cec1ea49aa149402",
+        "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleShapeStep.lean.source.txt",
+      "original_identity": {
+        "bytes": 13858,
+        "git": "92683201e83458e096dbd1f784c6096a1f3b2172",
+        "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleStage.lean.source.txt",
+      "original_identity": {
+        "bytes": 16392,
+        "git": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+        "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativeCircleTensor.lean.source.txt",
+      "original_identity": {
+        "bytes": 7828,
+        "git": "03ca5344b957f4e5020dc15469576db74f39078f",
+        "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean.source.txt",
+      "original_identity": {
+        "bytes": 7405,
+        "git": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+        "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean.source.txt",
+      "original_identity": {
+        "bytes": 6941,
+        "git": "511b8e7175b39f3002195d8512b25294618d6453",
+        "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Installation/PolarGap.lean.source.txt",
+      "original_identity": {
+        "bytes": 6728,
+        "git": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+        "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/inputs/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean.source.txt",
+      "original_identity": {
+        "bytes": 31432,
+        "git": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+        "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen-v2.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen-v2.py",
+      "original_identity": {
+        "bytes": 3422,
+        "git": "74b9799ce3c116cbac5d6d1fe6bd8c8aa21006d0",
+        "sha256": "8a5bdc9ee736ea9467a0cd4be446caf9dcafd999f62c5a1deeb665aabf268f25"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen-v3.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen-v3.py",
+      "original_identity": {
+        "bytes": 3529,
+        "git": "71446ba03d6a39cdfe41eefc7a8d2cc25e4ab6d1",
+        "sha256": "92264bbfe276d20aeca34dbc79cc8b967ac128811d0d425270218a81301337ee"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-fixed-project-source-recovery-01/verify-and-recover-fifteen.py",
+      "original_identity": {
+        "bytes": 3413,
+        "git": "ba8ca6b132cab137581359e9865cd72fcdfd0200",
+        "sha256": "cf24c1b27263206f3b6d835b73cae882926c661c85294b1c2140283ddf6e8da0"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-dh1-input-closure-review-01/actual-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-closure-review-01/actual-return.json",
+      "original_identity": {
+        "bytes": 954,
+        "git": "883e54aecfa369a6a460423b286e5551570687bb",
+        "sha256": "25a550f865d538bd8eece9b31d80a3de60394fb3c3aa7d3319510a8865c00249"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-dh1-input-closure-review-01/manifest.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-closure-review-01/manifest.json",
+      "original_identity": {
+        "bytes": 623,
+        "git": "0a4a4666bd71376a84421b8c5d5782208e37c826",
+        "sha256": "0819c3a1f2ada6c8df0811a4f67d73b4db905fa38578b17d25e539a9957069c2"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-dh1-input-closure-review-01/review.md",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-closure-review-01/review.md",
+      "original_identity": {
+        "bytes": 2749,
+        "git": "8d2b1577aa368817bb43ea8848acf66c68780325",
+        "sha256": "3ae1df4b599562601a7c4e0b2a74b2cd2f5f2be348cd371dea06027fcf98886a"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-dh1-input-closure-review-01/verify-as-run.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-dh1-input-closure-review-01/verify-as-run.py",
+      "original_identity": {
+        "bytes": 8798,
+        "git": "6c81f9422794e355fe23742b3c4140075b7c5096",
+        "sha256": "5dd09e62a3f0894ade43aa0217aeaec9f4224ab52c0a74d909d4fafb98a066ae"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/Lake.Build.Common.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/Lake.Build.Common.lean.source.txt",
+      "original_identity": {
+        "bytes": 44904,
+        "git": "da81fecaf0ab81cf0d797a92916c696e9747eee4",
+        "sha256": "ac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/Lake.Build.Trace.lean.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/Lake.Build.Trace.lean.source.txt",
+      "original_identity": {
+        "bytes": 13333,
+        "git": "de10607e262a092d9ce977fd544e207193729238",
+        "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/README.md",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/README.md",
+      "original_identity": {
+        "bytes": 2800,
+        "git": "03292b501833b4b05b1ec51d1e7c72b9b61c38bf",
+        "sha256": "d02c27af4d150b1c0f4bb063f451d547c9533e870e13715383062cbdd02c7352"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/actual-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/actual-return.json",
+      "original_identity": {
+        "bytes": 3431,
+        "git": "7ebc7c618fab3250d63f26675c1bde3c10de39fa",
+        "sha256": "8ec68f72d29e4cd71424cb2c5ea88bf24633eb2be07ed9e626dd349244a65d73"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/manifest.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/manifest.json",
+      "original_identity": {
+        "bytes": 1321,
+        "git": "e7589c26e48e11e6f6e105be50e7b52210ddec93",
+        "sha256": "140cf985ae64ec0c1b5a6f81dfe688ffcc3ce8d8398cab3185d0da069de66e92"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/root-result.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/root-result.json",
+      "original_identity": {
+        "bytes": 3566,
+        "git": "aacdf01e9e6235dbf5995c8defe690085e4663d3",
+        "sha256": "e6989592874c9c2b57f1496acdfe9a4a2a18962f6bf5f0e82f84b506ada28870"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "root-dh1-input-readback-01/verify-inputs.py",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/root-dh1-input-readback-01/verify-inputs.py",
+      "original_identity": {
+        "bytes": 10128,
+        "git": "1bfcaecb4f64fa58f978bd522413d73518edace8",
+        "sha256": "bb8b649fe8c02080be6a34518257336b9a4db6f44a526c9fe82195b5815a1743"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/MANIFEST.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/MANIFEST.json",
+      "original_identity": {
+        "bytes": 1509,
+        "git": "d959304e37397b341fed01d6febbf87046f0c9cd",
+        "sha256": "cfaa63feb02a61906d4181981e9e4d7c5f7a17d6968bc9a8af39261bc7927fd0"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/actual-publication-returns.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/actual-publication-returns.json",
+      "original_identity": {
+        "bytes": 2990,
+        "git": "b3616bb6bbbbae9a8f888cbaba13504304b1daab",
+        "sha256": "a048a875b050530a21617441378e973fe4bb4537c51d46c371d967cbe3cbc1f0"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/independent-full-post.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/independent-full-post.txt",
+      "original_identity": {
+        "bytes": 1712,
+        "git": "70ce5d0c35a115685bf2d1ef0dcc357443edf30a",
+        "sha256": "b4b3e90cec8d1dd0793c8cf2e5bdb06eeff385d92feb29cb169232182a10f41b"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/independent-full-pre.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/independent-full-pre.txt",
+      "original_identity": {
+        "bytes": 1659,
+        "git": "6c07f1ff2d8c7c87a1292792ec51cd732791859e",
+        "sha256": "765118749a4041c40b0b53611c8100cd73f93f26f3ff167698cbba725509e495"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/root-full-post.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/root-full-post.json",
+      "original_identity": {
+        "bytes": 2944,
+        "git": "29ded9998f016c62def6e1813a8ba8b17a98d74d",
+        "sha256": "cfbf7de720b21b47c5ca9a1ab2df79145ce7a2c8f30041bfe4632dd0c51c5c2f"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-receipts-01/root-full-pre.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-receipts-01/root-full-pre.json",
+      "original_identity": {
+        "bytes": 2492,
+        "git": "09ad21b399f5330aab077b7b7be072557988ba27",
+        "sha256": "fbeb7de8837c3821e225ecac31e3d925f472555b62b612d1b874ff054f649c15"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-notice-01/actual-readback.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-notice-01/actual-readback.json",
+      "original_identity": {
+        "bytes": 231,
+        "git": "315bd794b4dc51538f02e06a59d8b473656ca43c",
+        "sha256": "fa3ee5b470f0aff0251c1b1e8a02d6d2d60d8d1f51bd0f9d306203829fd10a76"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "dh1-phase1-publication-notice-01/issue-body-original.md",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/dh1-phase1-publication-notice-01/issue-body-original.md",
+      "original_identity": {
+        "bytes": 14164,
+        "git": "3960bfb3047df92a6ac4edd64666ac0b982065fa",
+        "sha256": "401b41f2d40dc0c972e25ed01d3af8320e5df8aa94088b8a273d6139a3a6208a"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-source-recovery-01/actual-fixed-source-reads.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-source-recovery-01/actual-fixed-source-reads.json",
+      "original_identity": {
+        "bytes": 2274,
+        "git": "9dceb1b166a27e5ee49878ecaa98c6010c8d1530",
+        "sha256": "f7e0427d84e1a18d1c8d33d7eb2c224df4f311d521ff47c37f0e39fc5b2645bf"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-source-recovery-01/lake-manifest.json.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-source-recovery-01/lake-manifest.json.source.txt",
+      "original_identity": {
+        "bytes": 109,
+        "git": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+        "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-source-recovery-01/lakefile.toml.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-source-recovery-01/lakefile.toml.source.txt",
+      "original_identity": {
+        "bytes": 182,
+        "git": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+        "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-source-recovery-01/lean-toolchain.source.txt",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-source-recovery-01/lean-toolchain.source.txt",
+      "original_identity": {
+        "bytes": 25,
+        "git": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-independent-handoff-01/README.md",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-independent-handoff-01/README.md",
+      "original_identity": {
+        "bytes": 2065,
+        "git": "67f910c1ce8717676c54a5d33b989e01c76be0d2",
+        "sha256": "028f433a891666f18531ccf736349a8b34eaa32e5cff33f53c5b347ffc76e08d"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-independent-handoff-01/actual-config-comparison-return.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-independent-handoff-01/actual-config-comparison-return.json",
+      "original_identity": {
+        "bytes": 3301,
+        "git": "327a8fa8b3b86837adabc43f478e68e2455c644a",
+        "sha256": "63e9ac2e127cb5b944ee549971f640d8f1fd4fc492899b6e74b1d0445d1e3535"
+      },
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "cli-config-independent-handoff-01/manifest.json",
+      "original_path": "/workspace/scratch/c07-recovery-20261207/cli-config-independent-handoff-01/manifest.json",
+      "original_identity": {
+        "bytes": 421,
+        "git": "53e94cecfc33773c350f0e622e17aad6880ecbca",
+        "sha256": "45cb1014ae4eca5c5a5a50abc53c0fcd66f443692268fbe8f49c5b8960be0511"
+      },
+      "preservation": "exact"
+    }
+  ],
+  "payload_count": 76,
+  "payload_bytes": 2277050,
+  "originals_modified": 0
+}

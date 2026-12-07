@@ -1,0 +1,159 @@
+{
+  "node": "C07.H7Cross.DH1",
+  "state": "IMPLEMENTED_UNCOMPILED",
+  "phase1_commit": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "original_claim": 7474199259,
+  "phase1_publication_notice": 7474543893,
+  "body_release": "Existing proof role released after both actual complete published phase-one POSTs. Four verbatim tickets and notice are in the input archive.",
+  "preparation_base_ref": "5d0e483ab88b047db7e6c13b43d632b30afca873",
+  "staging": [
+    {
+      "source": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt",
+      "destination": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks",
+      "bytes": 8914,
+      "git": "3fa20b1cc2ef261ddaf08eabbfea3360d67991f6",
+      "sha256": "21cdcc4c9f7b47a48372564ea1dc384f77357779b5200affd70473f5be3883c0"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery02.lean.source.txt",
+      "destination": "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean",
+      "module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian",
+      "bytes": 9256,
+      "git": "8ff6a2e3b5bab187348c4002d71bc794728f813c",
+      "sha256": "ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8"
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+      "destination": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean",
+      "module": "CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks",
+      "bytes": 1661,
+      "git": "087abaa67ba43daed4705f84a68291a3b330d5e9",
+      "sha256": "6464d1f1a6cb606113a3b3395b262d7d78595e0409e41b3382c5cadb3fee40b4"
+    }
+  ],
+  "execution_cwd": "The same disposable repository root containing all three regular nonsymlink overlay files.",
+  "requested_build_commands": [
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks"
+    ],
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian"
+    ],
+    [
+      "lake",
+      "build",
+      "CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks"
+    ]
+  ],
+  "requested_strict_commands": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-R",
+      ".",
+      "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-R",
+      ".",
+      "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-DwarningAsError=true",
+      "-R",
+      ".",
+      "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean"
+    ]
+  ],
+  "strict_command_order": "Build producer, strict-check producer; build witness, strict-check witness; build independent consumer, strict-check independent consumer. Stop and preserve the first actual failure.",
+  "expected_private_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian.0.audit_strong_donor_hessian_reference_jets",
+  "private_name_note": "Pinned Lean.mkPrivateNameCore uses a numeric Name component. The independent source constructs only this exact constant and applies all 25 original local variables; no search, replacement declaration or kernel-check override.",
+  "required_observations": [
+    "Exact source commit and three source byte/Git/SHA identities",
+    "All three source destinations and real module roots in one overlay",
+    "Actual ordered argv, cwd, complete stdout/stderr or explicit merged-stream limitation, real exits",
+    "Correct first providers and build outputs for the producer and private witness imports",
+    "Complete printed private-witness type and exact actual private name, with no pretty-printer elision",
+    "Actual named #print axioms output and independent full-signature consumer success",
+    "Strict diagnostics with warningAsError and the applicable repository build"
+  ],
+  "allowed_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "input_source_closure": {
+    "existing_project": 22,
+    "globalEmbedding": 68,
+    "external": 3655,
+    "platform_including_implicit_Init": 1659,
+    "producer_adds": 1,
+    "witness_adds": 1,
+    "independent_consumer_adds": 1,
+    "no_extra_core_import_for_consumer": true,
+    "compiled_artifact_closure_observed": false
+  },
+  "known_cache_metadata_boundary": "Two original short .hash texts are rejected by Hash.load?; source-derived fetchFileHash fallback hashes the actual facet and writes the sidecar. No sidecar has been changed here and no Lake freshness is inferred.",
+  "external_provider": {
+    "issue": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2",
+    "owner_announcement": 7474700740,
+    "service_preexists": true,
+    "new_request_by_this_window": null,
+    "protocol_supports": [
+      "ref",
+      "targets",
+      "files",
+      "overlay",
+      "axioms"
+    ],
+    "strict_custom_argv_support_observed": false,
+    "three_overlay_execution_observed": false,
+    "existing_receipts_do_not_validate_this_candidate": true,
+    "owner_update": {
+      "comment": 7475275312,
+      "observed_at": "2026-12-07T07:41:17Z",
+      "multiple_overlay_parser_reported": true,
+      "strict_flags_reportedly_not_automatically_inserted": true,
+      "stdout_stderr": "merged",
+      "source": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7475275312"
+    },
+    "repository_directive": {
+      "ref": "57ce27ce2b40ef4d51adcf59e0f68dbec0f2486d",
+      "path": "OWNER_DIRECTIVE.md",
+      "git": "a379b70d4b5cefbcee7ea04e62b68f9d581689dd",
+      "application": "Use the existing Issue 2 service; preserve exact actual partial evidence if strict flags are absent; continue the same I02/H7 chain. Read Issue 1 incrementally and avoid unnecessary repeated GETs."
+    }
+  },
+  "local_provider": "TB01's existing successor queue remains separate and unchanged; its frozen 45 commands and mutex are not modified or acquired by this packet.",
+  "actual_exit": null,
+  "actual_strict_exit": null,
+  "actual_kernel_name": null,
+  "actual_full_type": null,
+  "actual_axioms": null,
+  "actual_source_first_hits": null,
+  "new_canonical_Lean": 0,
+  "new_public_names": 0,
+  "new_acceptances": 0,
+  "new_local_Lean_Lake_commands": 0,
+  "Theorem1": "OPEN"
+}

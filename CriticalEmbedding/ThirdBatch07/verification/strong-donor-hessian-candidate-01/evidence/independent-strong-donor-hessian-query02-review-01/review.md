@@ -1,0 +1,7 @@
+# DH1 second private query
+
+Independent source check after the stage-one publication at ded887c180fc39af12ba77218568e676ebc7945e. Python 5c388f exited 0. I read the 8914-byte original, both queries, both trailers and the separate 1880-byte inverse record. For each I computed the UTF-8 byte count, Git blob and SHA-256. The original retains its 1253-byte frozen head and its anonymous proof, reviewed in the separate 3482-byte first report.
+
+The 9256-byte second query has Git 8ff6a2e3b5bab187348c4002d71bc794728f813c and SHA-256 ab2915c4a498a327ac7583cc62eeb0a13bdc5e2fb52ff9927b1b6d6d1720d2f8. At byte 9140 it adds exactly 60 bytes setting pp.all and pp.universes to false locally for the axiom query. Deleting them returns the complete 9196-byte ba9b18a48fff29ccc248544c20abdab149a5d3aa. The full-type query still requests pp.all true and pp.maxSteps 1000000. There is one type request and one axiom request.
+
+I independently rebuilt query02 by prefixing the original 64-byte module import and blank line, replacing its single example tag at byte 541 with the named private proof at byte 605, and appending the 228-byte trailer at byte 9028. Inverting these operations returns the entire 8914-byte 3fa20b1cc2ef261ddaf08eabbfea3360d67991f6. The separate inverse record has Git fad5f21dc19c4134defb5ff31a0cb8447e5cf08b. An actual original-source gate, module provenance, raw complete type, exact private name and axiom list remain pending. This review executed Python only.

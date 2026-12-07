@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "bytes": 502810,
+    "git": "6e7f486c3ef8f7a271a1c770addfc9f75f4cef54",
+    "sha256": "31c6a0ebcff2dd95902ff98548cf57cfe0e47778b6ea0aee8a7e8aaefdd62b5b"
+  },
+  "manifest": {
+    "bytes": 36665,
+    "git": "fed9628b481d262d042088f48b6f9b502776a45b",
+    "sha256": "fc6767db99500cf0d03bd5e542fe2640f915ca85c785cc1ab5136f6f79038ff5"
+  },
+  "ordinary_members": 77,
+  "exact_original_payloads": 76,
+  "original_payload_bytes": 2277050,
+  "tar_bytes": 2375680,
+  "single_gzip_frame": true,
+  "gzip_crc32": "a0bffd84",
+  "gzip_isize": 2375680,
+  "deterministic_twice": true,
+  "directories": {
+    "dh1-input-closure-audit-01": 24,
+    "dh1-fixed-project-source-recovery-01": 26,
+    "independent-dh1-input-closure-review-01": 4,
+    "root-dh1-input-readback-01": 7,
+    "dh1-phase1-publication-receipts-01": 6,
+    "dh1-phase1-publication-notice-01": 2,
+    "cli-config-source-recovery-01": 4,
+    "cli-config-independent-handoff-01": 3
+  },
+  "new_native": 0,
+  "package_or_archived_code_executed": 0,
+  "shared_writes": 0
+}

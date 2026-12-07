@@ -1,0 +1,19 @@
+{
+  "files": {
+    "actual-archive-check-tool-return.json": {
+      "bytes": 1701,
+      "git": "be0ea011b3976e656bbd27b9a6490d55fe262737",
+      "sha256": "a51397801988693f964b0aecd18db3cbf9a9f67f04f85d907b81398ad2a4d139"
+    },
+    "review.md": {
+      "bytes": 1702,
+      "git": "c1cf1dc86231691d2f4c25568c2d249e45931405",
+      "sha256": "0643aef8aa9c6a08a8338cd18db081407be88df8604aacdc64145a5e77cb7a3a"
+    },
+    "verify-archive-as-run.py": {
+      "bytes": 6201,
+      "git": "f52f01167ca77049911874efe1dcde5d501cd436",
+      "sha256": "9181597ab998fb8444f56410b5e2c818cf0680d2fae129540f6f04ae7f83a155"
+    }
+  }
+}
