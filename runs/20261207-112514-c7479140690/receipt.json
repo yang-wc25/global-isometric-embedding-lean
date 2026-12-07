@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T11:28:57Z",
+  "commit_sha": "54c707b675555cb7df532529eddbc38cda095620",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 15,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Stress.ReferenceNormalSprayLocalKernelChart",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayIncidence",
+    "CriticalEmbedding.Stress.ReferenceNormalSprayElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_submersive_signedKernel_chart",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_kernelGraph_incidence_projection_null",
+    "CriticalEmbedding.Stress.referenceNormalSprayGlobalFamily_exists_avoiding_countable_kernelGraph_incidence"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Stress/ReferenceNormalSprayLocalKernelChart.lean": {
+      "bytes": 15034,
+      "git_blob_sha": "ba0ea514a09a41860b563a20e89a91481a62b956"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayIncidence.lean": {
+      "bytes": 6571,
+      "git_blob_sha": "a097aa780d60812c0495a4f848a6e377e2726fd1"
+    },
+    "CriticalEmbedding/Stress/ReferenceNormalSprayElection.lean": {
+      "bytes": 4157,
+      "git_blob_sha": "04e525aadfdd59ca3d123d576f25dff07d922940"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Stress.ReferenceNormalSprayLocalKernelChart CriticalEmbedding.Stress.ReferenceNormalSprayIncidence CriticalEmbedding.Stress.ReferenceNormalSprayElection",
+      "exit_code": 0,
+      "duration_sec": 137.73,
+      "output_bytes": 42157
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.57,
+      "output_bytes": 6739
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 226.7
+}
