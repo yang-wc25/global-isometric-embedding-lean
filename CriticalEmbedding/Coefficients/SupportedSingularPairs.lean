@@ -94,7 +94,7 @@ theorem range_push (U : Set X) (k : ℕ) : (push (embed U) k).range=inside X U k
     exact Finsupp.single_mem_supported ℤ 1 (post_inside U σ)
   · intro c hc
     refine SingularSubdivision.SmallChains.map_supported
-      ({σ : Simplex X k | range (TopCat.toSSetObjEquiv X _ σ)⊆U} : Set (Simplex X k))
+      (fun σ : Simplex X k => range (TopCat.toSSetObjEquiv X _ σ)⊆U)
       (push (embed U) k).range LinearMap.id ?_ c hc
     intro σ hσ
     exact ⟨atom (liftSimplex U σ hσ),by rw [push_atom,post_lift] <;> rfl⟩

@@ -154,8 +154,9 @@ theorem rewrittenFundedScalar_relation (layout : Fin 2 → Layout (Fin (m+12)) Q
     have hd : intrinsicScalarFirst (I := I) (rewrittenFundedScalar layout c G ρ supply (name i)) x=a i :=
       rewrittenFundedScalar_first layout c G ρ supply hG hρ hS hn x (name i)
     exact congrArg (fun f : TangentSpace I x →ₗ[ℝ] ℝ => f.smulRight f) hd
-  have eqsum := Finset.sum_congr (s := Finset.univ) rfl
-    (fun i (_ : i∈Finset.univ) => congrArg (fun v => w i • v) (row i))
+  have eqsum : (∑ i, w i • intrinsicScalarSquare (I := I) (rewrittenFundedScalar layout c G ρ supply (name i)) x) =
+      ∑ i, w i • (a i).smulRight (a i) :=
+    Finset.sum_congr rfl (fun i _ => congrArg (fun v => w i • v) (row i))
   rw [eqsum]
   exact (actualRows_kernel_iff_intrinsic b α r w).symm
 

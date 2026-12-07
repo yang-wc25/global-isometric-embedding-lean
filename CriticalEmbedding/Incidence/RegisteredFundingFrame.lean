@@ -137,8 +137,7 @@ private theorem bankColumns_of_native [Fintype I] (P : Matrix (Fin a) (PhysicalV
     (D : Matrix (PhysicalVertices n I) (PhysicalVertices n I) ℝ) (b : Fin 2)
     (h : LinearIndependent ℝ (fun j : bankList D b => P.col (Sum.inr (b,j.val)))) :
     LinearIndependent ℝ (fun j : {i // i ∈ columnSet D ∧ tag i = some b} => P.col j.val) := by
-  let S : Set (PhysicalVertices n I) := {i | i ∈ columnSet D ∧ tag i = some b}
-  have lift (j : S) : ∃ i : bankList D b, Sum.inr (b,i.val) = j.val := by
+  have lift (j : {i : PhysicalVertices n I // i ∈ columnSet D ∧ tag i = some b}) : ∃ i : bankList D b, Sum.inr (b,i.val) = j.val := by
     obtain ⟨j,hs,ht⟩ := j
     rcases j with o | ⟨b',i⟩
     · simp [tag] at ht
@@ -172,6 +171,11 @@ theorem enabled_columns [Fintype I] {K : ℕ} (w : Cells n L R U → ℝ) (hw : 
   · exact hc.2 hnum.2 (hR he)
 
 end Reading
+
+private theorem actual_combination_zero {Z : Type*} [Fintype Z] (P : Matrix (Fin n) Z ℝ)
+    (B : Fin q → Matrix Z Z ℝ) (t : Fin q → ℝ) (null : combination (actualRows P B) t=0) :
+    evaluate P (combination B t)=0 := by
+  simpa only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using null
 
 section MarkedTables
 
@@ -225,7 +229,7 @@ theorem baselineMark_table [Fintype I] {hn : 0 < n} (enabled : Fin 2 → Prop)
     (name : Fin q ≃ FullPositions n hn I) (t : Fin q → ℝ)
     (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n)) :
     (baselineMark enabled c hc name t).table layout = combination (fundedSquares layout enabled c name) t := by
-  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination,Matrix.zero_mulVec]
+  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination,Matrix.mulVec,dotProduct]
 
 end MarkedTables
 
@@ -252,10 +256,11 @@ theorem physical_order (w : Cells n L R U → ℝ) (oL : Matrix (OldLine n) L �
     Matrix.of (affineRegisteredPlaneTable A coords f₀ b names (Equiv.refl (Fin n)).toEmbedding c (e.trans channel) oL oR w z) =
       (frame w oL oR (rawAt A coords f₀ b names c z)).submatrix id e := by
   ext i j
-  change registeredSampleMap n oL oR (fun j t => w (.inl (j,t))) (fun j t => w (.inr (.inl (j,t))))
-    (fun j t => w (.inr (.inr (j,t)))) (rawAt A coords f₀ b names c z) (channel (e j)) i = _
-  rw [registeredSampleMap_apply]
-  rfl
+  let oU : Matrix (OldLine n) U ℝ := Matrix.of fun j t => w (.inl (j,t))
+  let left : Matrix (Bank n) L ℝ := Matrix.of fun j t => w (.inr (.inl (j,t)))
+  let right : Matrix (Bank n) R ℝ := Matrix.of fun j t => w (.inr (.inr (j,t)))
+  exact congrArg (fun F : RegisteredNames (OldLine n) (Bank n) (Bank n) (Free n I) → Fin n → ℝ => F (channel (e j)) i)
+    (registeredSampleMap_apply oL oR oU left right (rawAt A coords f₀ b names c z))
 
 /-- The bounded sparse rank and union-kernel election directly on pairs
 of actual funded matrices. Row labels, support graph, symmetry and the
@@ -336,9 +341,8 @@ theorem ae_physical_baseline_exit {k : ℕ} (hn : 9 ≤ n)
     A coords f₀ hf b names plane c] with z hz
   intro x hx α P enabled c₀ hc name B rows shifts hhigh hflag hbase₀ hbase₁
   let S := fun t => columnSet (combination B t)
-  have mat (t : Fin q → ℝ) (ht : combination rows t = 0) : evaluate P (combination B t) = 0 := by
-    change P*(∑ i, t i • B i)*P.transpose = 0
-    simpa only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using ht
+  have mat (t : Fin q → ℝ) (ht : combination rows t = 0) : evaluate P (combination B t) = 0 :=
+    actual_combination_zero (Z := PhysicalVertices n I) P B t ht
   have pair (t s : Fin q → ℝ) (ht : combination rows t = 0) (hs : combination rows s = 0) :
       (combination B t).rank ≤ 2 ∧ (combination B s).rank ≤ 2 ∧
       Module.finrank ℝ (Funded.supportedFirstKernel P (S t ∪ S s)) ≤ 1 := by
@@ -358,7 +362,7 @@ theorem ae_physical_baseline_exit {k : ℕ} (hn : 9 ≤ n)
   let stars : PhysicalVertices n I → Finset (PhysicalVertices n I) := fullStar (oldStar inc) layout
   let Δ := extendedDegree (oldDegree n)
   have hstar (i : PhysicalVertices n I) : (stars i).card ≤ Δ+1 :=
-    (named_fullStar_card (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr i).trans (by omega)
+    (named_fullStar_card (Δ := oldDegree n) (fun j => (oldLineDegree pos j).le) (oldPointDegree_le pos) l r hl hr i).trans (Nat.le_succ Δ)
   have hsym : D.IsSymm := by
     let s := baselineMark enabled c₀ hc name t
     have h := actual_table_symm layout s.enabled (old s.shift) (fallback s.shift) s.name s.receiver s.pulse s.amplitude
@@ -404,9 +408,7 @@ theorem remaining_high_from_plane {Z : Type*} [Fintype Z] (P : Matrix (Fin n) Z 
     ∀ t, combination (actualRows P B) t = 0 → (combination B t).rank ≤ 10000 := by
   intro t ht
   let D := combination B t
-  have hz : evaluate P D = 0 := by
-    change P*(∑ i, t i • B i)*P.transpose = 0
-    simpa only [actualRows,evaluate,combination,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using ht
+  have hz : evaluate P D = 0 := actual_combination_zero P B t ht
   have hs : unrelatedCount ordinary t ≤ 3*n := by by_contra! h; exact hlarge t h hz
   by_contra! h
   apply hsmall t hs h

@@ -95,9 +95,16 @@ variable (τ : X ⟶ X) (υ : Y ⟶ Y) (f g : X ⟶ Y)
 def ordinaryComponent (i j : ℕ) : SingularChain X i →ₗ[ℤ] SingularChain Y j :=
   (H.hom i j).hom
 
+def signedComponent (i j : ℕ) : ChainGroup τ i →ₗ[ℤ] ChainGroup υ j :=
+  SignedCoinvariant.descend (push τ i) (push υ j) (ordinaryComponent f g H i j)
+    (equivariant i j)
+
 def component (i j : ℕ) : (complex τ).X i ⟶ (complex υ).X j :=
-  ModuleCat.ofHom (SignedCoinvariant.descend (push τ i) (push υ j) (ordinaryComponent f g H i j)
-    (equivariant i j))
+  ModuleCat.ofHom (signedComponent τ υ f g H equivariant i j)
+
+@[simp] theorem signedComponent_project (i j : ℕ) (c : SingularChain X i) :
+    signedComponent τ υ f g H equivariant i j (projection τ i c)=
+      projection υ j (ordinaryComponent f g H i j c) := rfl
 
 @[simp] theorem component_project (i j : ℕ) (c : SingularChain X i) :
     component τ υ f g H equivariant i j (projection τ i c)=
@@ -113,12 +120,13 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
     apply LinearMap.ext
     intro q
     obtain ⟨c,rfl⟩ := projection_surjective τ i q
-    change component τ υ f g H equivariant i j (projection τ i c)=0
+    change signedComponent τ υ f g H equivariant i j (projection τ i c)=0
     have hz : ordinaryComponent f g H i j=0 := by
       change (H.hom i j).hom=0
       rw [H.zero i j hij]
       rfl
-    rw [component_project,hz,LinearMap.zero_apply,map_zero]
+    rw [signedComponent_project,hz,LinearMap.zero_apply,map_zero]
+    rfl
   comm n := by
     cases n with
     | zero =>
@@ -135,9 +143,9 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
         (SingularChainComparison.complex Y).X 0 => L c) hh
       change push f 0 c=differential Y 0 (ordinaryComponent f g H 0 1 c)+push g 0 c at h
       change projection υ 0 (push f 0 c)=
-        boundary υ 0 (component τ υ f g H equivariant 0 1 (projection τ 0 c))+
+        boundary υ 0 (signedComponent τ υ f g H equivariant 0 1 (projection τ 0 c))+
           projection υ 0 (push g 0 c)
-      rw [component_project,boundary_project,← map_add]
+      rw [signedComponent_project,boundary_project,← map_add]
       exact congrArg (projection υ 0) h
     | succ n =>
       rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,
@@ -154,10 +162,10 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
       change push f (n+1) c=ordinaryComponent f g H n (n+1) (differential X n c)+
         differential Y (n+1) (ordinaryComponent f g H (n+1) (n+2) c)+push g (n+1) c at h
       change projection υ (n+1) (push f (n+1) c)=
-        component τ υ f g H equivariant n (n+1) (boundary τ n (projection τ (n+1) c))+
-          boundary υ (n+1) (component τ υ f g H equivariant (n+1) (n+2) (projection τ (n+1) c))+
+        signedComponent τ υ f g H equivariant n (n+1) (boundary τ n (projection τ (n+1) c))+
+          boundary υ (n+1) (signedComponent τ υ f g H equivariant (n+1) (n+2) (projection τ (n+1) c))+
           projection υ (n+1) (push g (n+1) c)
-      rw [boundary_project,component_project,component_project,boundary_project,← map_add,← map_add]
+      rw [boundary_project,signedComponent_project,signedComponent_project,boundary_project,← map_add,← map_add]
       exact congrArg (projection υ (n+1)) h
 
 include H equivariant in
@@ -196,6 +204,7 @@ def homologyIso (τ : X ⟶ X) (υ : Y ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ X)
 /-- The existing subdivision is a morphism of this signed complex. -/
 def subdivisionMap (τ : X ⟶ X) : complex τ ⟶ complex τ :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom (SignedSingular.subdivide τ k)) (fun k => by
+    rw [complex_d]
     apply ModuleCat.hom_ext
     change (boundary τ k).comp (subdivide τ (k+1))=(subdivide τ k).comp (boundary τ k)
     exact LinearMap.ext fun q => subdivide_is_chain_map τ q)

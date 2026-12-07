@@ -453,6 +453,33 @@ theorem row_budget (b : Branch k n R) (hR : k+2*(k-1) ≤ R) :
   | none => simpa [rows]
   | some c => simpa [rows] using hR
 
+private theorem smooth_selected_coordinate_rows {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
+    (a : Fin R ↪ Fin n) (D : X → ComplexRectBlock n n) (x : X → Fin n → ℂ)
+    (hd : ContDiff ℂ ∞ D) (hx : ContDiff ℂ ∞ x) :
+    ContDiff ℂ ∞ (fun p => selectedRadicalRows a (D p) (x p)) := by
+  apply contDiff_pi.mpr
+  intro l
+  simp only [selectedRadicalRows_apply]
+  exact ContDiff.sum fun i _ => (contDiff_pi.mp (contDiff_pi.mp hd (a l)) i).mul (contDiff_pi.mp hx i)
+
+private theorem smooth_normalized_rows (j : Fin k) (a : Fin R ↪ Fin n) :
+    ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) × (PencilWitnessCoordinates j × (Fin n → ℂ)) =>
+      selectedRadicalRows a (∑ i, normalizedPencilCoefficients j z.2.1 i • z.1 i) z.2.2) := by
+  have hu : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
+      (PencilWitnessCoordinates j × (Fin n → ℂ)) => normalizedPencilCoefficients j z.2.1) :=
+    (contDiff_normalizedPencilCoefficients j).comp (contDiff_fst.comp contDiff_snd)
+  have hD : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
+      (PencilWitnessCoordinates j × (Fin n → ℂ)) =>
+      ∑ i, normalizedPencilCoefficients j z.2.1 i • z.1 i) := by
+    apply ContDiff.sum
+    intro i _
+    exact (contDiff_pi.mp hu i).smul
+      ((contDiff_apply ℂ (fun _ : Fin k => ComplexRectBlock n n) i).comp contDiff_fst)
+  exact smooth_selected_coordinate_rows a
+    (fun z : (Fin k → ComplexRectBlock n n) × (PencilWitnessCoordinates j × (Fin n → ℂ)) =>
+      ∑ i, normalizedPencilCoefficients j z.2.1 i • z.1 i) (fun z => z.2.2) hD
+    (contDiff_snd.comp contDiff_snd)
+
 /-- Both alternatives are actual polynomial equations in the same pencil,
 its normalization coordinates and the newly appended first. -/
 theorem contDiff_equation (b : Branch k n R) :
@@ -468,18 +495,7 @@ theorem contDiff_equation (b : Branch k n R) :
           ((contDiff_apply ℂ (fun _ : Fin k => ComplexRectBlock n n) i).comp contDiff_fst)
       exact contDiff_jointPencilSquares.comp (hf.prodMk (contDiff_snd.comp contDiff_snd))
   | some c =>
-      have hu : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
-          (PencilWitnessCoordinates c.1 × (Fin n → ℂ)) => normalizedPencilCoefficients c.1 z.2.1) :=
-        (contDiff_normalizedPencilCoefficients c.1).comp (contDiff_fst.comp contDiff_snd)
-      have hD : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
-          (PencilWitnessCoordinates c.1 × (Fin n → ℂ)) =>
-          ∑ i, normalizedPencilCoefficients c.1 z.2.1 i • z.1 i) := by
-        apply ContDiff.sum
-        intro i _
-        exact (contDiff_pi.mp hu i).smul
-          ((contDiff_apply ℂ (fun _ : Fin k => ComplexRectBlock n n) i).comp contDiff_fst)
-      exact (contDiff_jointSelectedRadicalRows c.2.1).comp
-        (hD.prodMk (contDiff_snd.comp contDiff_snd))
+      exact smooth_normalized_rows c.1 c.2.1
 
 theorem ownFirst_surjective (b : Branch k n R) (Q : Fin k → ComplexRectBlock n n)
     (u : b.Witness) (x : Fin n → ℂ) (hreg : b.RegularAt Q u x) :

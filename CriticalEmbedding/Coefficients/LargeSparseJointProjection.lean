@@ -229,8 +229,9 @@ private theorem smooth_normal_on_data {D : Type*} [NormedAddCommGroup D] [Normed
     (s : LargeSparseRankChart k r) (C : D → Fin r → Fin r → ℂ) (A : D → Fin k → Fin r → ℂ)
     (hc : ContDiff ℂ ∞ C) (ha : ContDiff ℂ ∞ A) :
     ContDiff ℂ ∞ (fun t i j => largeSparseNormal s (C t) (A t) i j) :=
-  smooth_pair_composition (E := Fin r → Fin r → ℂ) (F := Fin k → Fin r → ℂ)
-    (V := Fin (largeChartHeight s) → Fin (largeChartWidth s) → ℂ)
+  @smooth_pair_composition D (Matrix (Fin r) (Fin r) ℂ) (Matrix (Fin k) (Fin r) ℂ)
+    (Matrix (Fin (largeChartHeight s)) (Fin (largeChartWidth s)) ℂ) _ _
+    jointMatrixNorm jointMatrixComplex jointMatrixNorm jointMatrixComplex jointMatrixNorm jointMatrixComplex
     (fun z => largeSparseNormal s z.1 z.2) (contDiff_largeSparseNormal s) C A hc ha
 
 private theorem smooth_full_normal_formula {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]

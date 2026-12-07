@@ -106,22 +106,6 @@ private theorem liftThroughMarking {P E W F J G : Type*}
   rw [show fderiv ℝ data z (y,0) = 0 from hd]
   exact (fderiv ℝ mark (data z)).map_zero
 
-private theorem basicMarkedLifts (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ Fin k)
-    (f : (Fin r ⊕ Fin (t-r)) ≃ Fin t) (B : (Fin p → ℝ) × X → Matrix (Fin n) (Fin k) K)
-    (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ)
-    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U) (hB : ContDiffOn ℝ ∞ B U) (hj : ContDiffOn ℝ ∞ jet U)
-    (hlift : ∀ z ∈ U, ∀ v : Fin m → Fin n → ℝ, ∃ y : Fin p → ℝ,
-      fderiv ℝ jet z (y,0) = v ∧ fderiv ℝ B z (y,0) = 0) :
-    let W := BasicRestrictionParameters K t u r
-    let pull : ((Fin p → ℝ) × (X × W)) →L[ℝ] ((Fin p → ℝ) × X) := ordinarySourcePullback
-    let T := pull ⁻¹' U
-    let D := fun z : (Fin p → ℝ) × (X × W) => basicRestrictionChart e j f (B (pull z)) z.2.2
-    let read := fun z : (Fin p → ℝ) × (X × W) => jet (pull z)
-    IsOpen T ∧ ContDiffOn ℝ ∞ D T ∧ ContDiffOn ℝ ∞ read T ∧ ∀ z ∈ T, ∀ v : Fin m → Fin n → ℝ,
-      ∃ y : Fin p → ℝ, fderiv ℝ read z (y,0) = v ∧ fderiv ℝ D z (y,0) = 0 :=
-  liftThroughMarking (F := Fin n → Fin k → K) (G := Fin n → Fin n → K)
-    (W := BasicRestrictionParameters K t u r) (fun q => basicRestrictionChart e j f q.1 q.2) (contDiff_basicRestrictionChart (K := K) e j f) B jet U hU hB hj hlift
-
 private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ Fin k)
     (f : (Fin r ⊕ Fin (t-r)) ≃ Fin t) (B : (Fin p → ℝ) × X → RectBlock n k)
     (jet : (Fin p → ℝ) × X → Fin m → Fin n → ℝ)
@@ -139,7 +123,9 @@ private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪
   let read := fun z : (Fin p → ℝ) × (X × W) => jet (pull z)
   let Q := fun z => coordinateStress n (D z)
   let bad := {z | z ∈ T ∧ D z ≠ 0 ∧ ∀ i, Q z (read z i) (read z i) = 0}
-  obtain ⟨hT,hD,hread,hfull⟩ := basicMarkedLifts e j f B jet U hU hB hj hlift
+  let chart : RectBlock n k × W → RectBlock n n := fun q => basicRestrictionChart e j f q.1 q.2
+  have chartSmooth : ContDiff ℝ ∞ chart := contDiff_basicRestrictionChart (K := ℝ) e j f
+  obtain ⟨hT,hD,hread,hfull⟩ := liftThroughMarking chart chartSmooth B jet U hU hB hj hlift
   have hnull : volume (Prod.fst '' bad) = 0 := by
     apply independentOrdinaryQuadrics_projection_null_of_fixed_form_lifts (Pi.basisFun ℝ (Fin n))
       Q read T hT ((contDiff_coordinateStress n).comp_contDiffOn hD) hread bad
@@ -184,7 +170,9 @@ private theorem complexBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t 
   let read := fun z : (Fin p → ℝ) × (X × W) => jet (pull z)
   let bad := {z : (Fin p → ℝ) × (X × W) | z.1 ∉ except ∧ z ∈ T ∧ (∃ a b, D z a b = 1) ∧
     complexImagPartMap n (D z) ≠ 0 ∧ ∀ i, complexCoordinateSquare (D z) (read z i) = 0}
-  obtain ⟨hT,hD,hread,hfull⟩ := basicMarkedLifts e j f B jet U hU hB hj hlift
+  let chart : ComplexRectBlock n k × W → ComplexRectBlock n n := fun q => basicRestrictionChart e j f q.1 q.2
+  have chartSmooth : ContDiff ℝ ∞ chart := contDiff_basicRestrictionChart (K := ℂ) e j f
+  obtain ⟨hT,hD,hread,hfull⟩ := liftThroughMarking chart chartSmooth B jet U hU hB hj hlift
   have hnull : volume (Prod.fst '' bad) = 0 := by
     apply complexOrdinaryPair_projection_null D read T hT hD hread bad
     · rintro z ⟨he,hz,⟨a,b,hu⟩,hi,hzero⟩
