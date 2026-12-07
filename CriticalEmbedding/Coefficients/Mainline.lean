@@ -110,6 +110,20 @@ import CriticalEmbedding.Coefficients.RewrittenProtectedSites
 import CriticalEmbedding.Coefficients.ProtectedIntegerGeometry
 import CriticalEmbedding.Coefficients.InstalledPaidWindow
 import CriticalEmbedding.Coefficients.NativeStressCoordinates
+import CriticalEmbedding.Coefficients.NativeStressKernel
+import CriticalEmbedding.Coefficients.FundedReserveMenu
+import CriticalEmbedding.Coefficients.FundedRawDeletionWindow
+import CriticalEmbedding.Coefficients.NativePaidHarmonics
+import CriticalEmbedding.Coefficients.NativeCoefficientElection
+import CriticalEmbedding.Coefficients.NativeCoefficientInventory
+import CriticalEmbedding.Coefficients.InstalledFourierSeparation
+import CriticalEmbedding.Coefficients.NativeFourierElection
+import CriticalEmbedding.Coefficients.NativeFourierTransfer
+import CriticalEmbedding.Coefficients.RewrittenMasterLong
+import CriticalEmbedding.Coefficients.RewrittenMasterSparse
+import CriticalEmbedding.Coefficients.RewrittenMasterRows
+import CriticalEmbedding.Coefficients.IntegerMasterRows
+import CriticalEmbedding.Coefficients.FundedInertiaReservation
 
 /-!
 # Coefficients mainline exports
@@ -216,4 +230,20 @@ quotient, with the prescribed continuous metric transported through this
 identification. Its polar coframe continuity is proved in the original
 matching inverse charts. These interfaces do not assert an unconditional
 surjectivity theorem for the final held stack.
+The original stress kernel and its coordinate kernel are explicitly
+identified, with quantitative floors expressed in the prescribed metric.
+The C04 reserve now fits the original elected sparse menu: its vertices
+had empty special rows, and the sharper special-area estimate pays all
+new diagonals. The finite inventory constructs the atlas and arithmetic
+coordinates, and the same material election supplies native C05 and
+Fourier separation. The actual two public characters and their sum give
+the three negative cosine Hessian readings. Integer restoration of the
+master detector divides by the receiving bank's squared scale, so the
+entire master row retains one nonzero factor. Real and compact integer
+windows for actual master independence are exported separately from the
+remaining joint election and inertia requirements.
+The inertia reservation now uses two actual batches inside the same
+ordinary raw slots. A compact homogeneous window is released back to
+the original offset field, yielding a nonempty open raw region whose
+inertia inequalities survive every later integer and cutoff choice.
 -/
