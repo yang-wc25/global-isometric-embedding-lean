@@ -1,0 +1,26 @@
+{
+  "schema": "colab.lean.build.receipt.v1",
+  "timestamp_utc": "2026-12-07T04:58:03Z",
+  "commit_sha": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "targets": [
+    "CriticalEmbedding.Foundations.Target",
+    "CriticalEmbedding.ThirdBatch07.All",
+    "CriticalEmbedding.ThirdBatch07.Checks"
+  ],
+  "files": [],
+  "axioms_queried": [],
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Foundations.Target CriticalEmbedding.ThirdBatch07.All CriticalEmbedding.ThirdBatch07.Checks",
+      "exit_code": 0,
+      "duration_sec": 227.87,
+      "output_bytes": 91617
+    }
+  ],
+  "total_wall_sec": 253.91
+}
