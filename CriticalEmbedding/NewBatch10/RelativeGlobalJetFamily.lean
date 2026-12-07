@@ -1214,4 +1214,112 @@ theorem exists_normal_homotopy_zero_set_manifold
   rw [LinearMap.finrank_range_of_inj (f := B) (hvalinj z), hZ]
   omega
 
+open Bundle GlobalEmbedding.Paper in
+/-- For a normal homotopy fixed on both end collars, time restricts to a smooth
+function on its zero curve with bijective derivative at times zero and one. -/
+theorem exists_normal_homotopy_zero_set_manifold_with_regular_time_ends
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] (i : M → E (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) i x)) :
+    let I := 𝓘(ℝ, E n)
+    let Im := (𝓘(ℝ, ℝ)).prod I
+    let K := Phase1.KernelAtlasModel (E (2 * n)) (StrongDual ℝ (E n))
+    let ν := fun x : M ↦ ↥(normalSpace (I := I) i x)
+    let p := Phase1.immersionNormalPrebundle (I := I) i hi hinj
+    letI := p.totalSpaceTopology
+    letI := p.toFiberBundle
+    letI := p.toVectorBundle
+    ∀ S : ℝ → (x : M) → ν x,
+      ContMDiff Im (I.prod 𝓘(ℝ, K)) ∞
+        (fun q : ℝ × M ↦ TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2)) →
+      (∀ t x, S t x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet →
+        Function.Surjective ((e.symmL ℝ x).comp (mvfderiv Im
+          (fun q : ℝ × M ↦ (e (TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2))).2) (t, x)))) →
+      ∀ s₀ s₁ : (x : M) → ν x,
+      (∀ t, t ≤ (1 / 6 : ℝ) → S t = s₀) → (∀ t, (5 / 6 : ℝ) ≤ t → S t = s₁) →
+      let Z : Set (ℝ × M) := {q | S q.1 q.2 = 0}
+      ∃ cs : ChartedSpace (E 1) ↥Z,
+        letI := cs
+        IsManifold 𝓘(ℝ, E 1) ∞ ↥Z ∧
+        ContMDiff 𝓘(ℝ, E 1) Im ∞ (Subtype.val : ↥Z → ℝ × M) ∧
+        (∀ z : ↥Z, Function.Injective (mfderiv 𝓘(ℝ, E 1) Im (Subtype.val : ↥Z → ℝ × M) z) ∧
+          (mfderiv 𝓘(ℝ, E 1) Im (Subtype.val : ↥Z → ℝ × M) z).toLinearMap.range =
+            (mvfderiv Im (fun q : ℝ × M ↦ (S q.1 q.2 : E (2 * n))) z.val).toLinearMap.ker) ∧
+        ContMDiff 𝓘(ℝ, E 1) 𝓘(ℝ, ℝ) ∞ (fun z : ↥Z ↦ z.val.1) ∧
+        ∀ z : ↥Z, z.val.1 = 0 ∨ z.val.1 = 1 →
+          Function.Bijective (mvfderiv 𝓘(ℝ, E 1) (fun w : ↥Z ↦ w.val.1) z) := by
+  classical
+  intro I Im K ν p
+  let _ := p.totalSpaceTopology
+  let _ := p.toFiberBundle
+  let _ := p.toVectorBundle
+  let _ : p.IsContMDiff I ∞ := Phase1.immersionNormalPrebundle_isContMDiff (I := I) i hi hinj
+  let _ := p.contMDiffVectorBundle (n := ∞) I
+  intro S hσ hreg s₀ s₁ hleft hright Z
+  obtain ⟨cs, hman, hj, hker⟩ := exists_normal_homotopy_zero_set_manifold i hi hinj S hσ hreg
+  letI : ChartedSpace (E 1) ↥Z := cs
+  letI : IsManifold 𝓘(ℝ, E 1) ∞ ↥Z := hman
+  let j : ↥Z → ℝ × M := Subtype.val
+  let timeProj : ℝ × M → ℝ := Prod.fst
+  let G (q : ℝ × M) : E (2 * n) := S q.1 q.2
+  have hproj : ContMDiff Im 𝓘(ℝ, ℝ) ∞ timeProj := contMDiff_fst
+  have ht : ContMDiff (I.prod 𝓘(ℝ, K)) (I.prod 𝓘(ℝ, E (2 * n))) ∞
+      (fun w : TotalSpace K ν ↦ TotalSpace.mk' (E (2 * n)) (E := Bundle.Trivial M (E (2 * n)))
+        w.proj (w.2 : E (2 * n))) := contMDiff_normalTotalInclusion (n := n) i hi hinj
+  have hinc : ContMDiff (I.prod 𝓘(ℝ, K)) 𝓘(ℝ, E (2 * n)) ∞
+      (fun w : TotalSpace K ν ↦ (w.2 : E (2 * n))) :=
+    fun w ↦ (Bundle.contMDiffAt_totalSpace.mp (ht w)).2
+  have hG : ContMDiff Im 𝓘(ℝ, E (2 * n)) ∞ G := hinc.comp hσ
+  refine ⟨cs, hman, hj, hker, hproj.comp hj, ?_⟩
+  intro z hend
+  let t := z.val.1
+  let x := z.val.2
+  let γ (s : ℝ) : ℝ × M := (s, x)
+  have hγ : ContMDiff 𝓘(ℝ, ℝ) Im ∞ γ := contMDiff_id.prodMk contMDiff_const
+  have hnear : ∃ c : E (2 * n), G ∘ γ =ᶠ[𝓝 t] fun _ ↦ c := by
+    rcases hend with hz | hz
+    · have ht' : t < (1 / 6 : ℝ) := by change z.val.1 < _; rw [hz]; norm_num
+      refine ⟨(s₀ x : E (2 * n)), ?_⟩
+      filter_upwards [Iio_mem_nhds ht'] with u hu
+      exact congrArg (fun v : ν x ↦ (v : E (2 * n))) (congrFun (hleft u (le_of_lt hu)) x)
+    · have ht' : (5 / 6 : ℝ) < t := by change _ < z.val.1; rw [hz]; norm_num
+      refine ⟨(s₁ x : E (2 * n)), ?_⟩
+      filter_upwards [Ioi_mem_nhds ht'] with u hu
+      exact congrArg (fun v : ν x ↦ (v : E (2 * n))) (congrFun (hright u (le_of_lt hu)) x)
+  obtain ⟨c, hc⟩ := hnear
+  have hflat : mvfderiv 𝓘(ℝ, ℝ) (G ∘ γ) t = 0 := by
+    rw [mvfderiv_eq_fderiv, hc.fderiv_eq (𝕜 := ℝ), fderiv_const_apply] <;> simp
+  have hkill := mvfderiv_comp (f := γ) (g := G) t
+    ((hG (γ t)).mdifferentiableAt (by simp)) ((hγ t).mdifferentiableAt (by simp))
+  rw [hflat] at hkill
+  have htime : Function.Surjective (mvfderiv 𝓘(ℝ, ℝ) (timeProj ∘ γ) t) := by
+    change Function.Surjective (mvfderiv 𝓘(ℝ, ℝ) (id : ℝ → ℝ) t)
+    rw [mvfderiv_eq_fderiv, fderiv_id]
+    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).surjective
+  let D := mvfderiv 𝓘(ℝ, E 1) (timeProj ∘ j) z
+  have hsur : Function.Surjective D := by
+    intro b
+    obtain ⟨v, hv⟩ := htime b
+    let w := mfderiv 𝓘(ℝ, ℝ) Im γ t v
+    have hw : w ∈ (mvfderiv Im G z.val).toLinearMap.ker := DFunLike.congr_fun hkill.symm v
+    obtain ⟨u, hu⟩ := (hker z).2.ge hw
+    refine ⟨u, ?_⟩
+    calc
+      D u = mvfderiv Im timeProj (j z) (mfderiv 𝓘(ℝ, E 1) Im j z u) :=
+        mvfderiv_comp_apply (f := j) (g := timeProj) z
+          ((hproj (j z)).mdifferentiableAt (by simp)) ((hj z).mdifferentiableAt (by simp)) u
+      _ = mvfderiv Im timeProj (j z) w := congrArg (mvfderiv Im timeProj (j z)) hu
+      _ = mvfderiv 𝓘(ℝ, ℝ) (timeProj ∘ γ) t v :=
+        (mvfderiv_comp_apply (f := γ) (g := timeProj) t
+          ((hproj (γ t)).mdifferentiableAt (by simp)) ((hγ t).mdifferentiableAt (by simp)) v).symm
+      _ = b := hv
+  have hdim : Module.finrank ℝ (TangentSpace 𝓘(ℝ, E 1) z) = Module.finrank ℝ ℝ :=
+    ((tangentSpaceCastModel 𝓘(ℝ, E 1) z).toLinearEquiv.finrank_eq.trans
+      (show Module.finrank ℝ (E 1) = 1 from finrank_euclideanSpace_fin)).trans
+        (Module.finrank_self ℝ).symm
+  exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
+    (f := D.toLinearMap)).mpr hsur, hsur⟩
+
 end CriticalEmbedding.NewBatch10
