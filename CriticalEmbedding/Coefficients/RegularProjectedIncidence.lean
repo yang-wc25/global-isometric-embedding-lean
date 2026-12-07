@@ -42,6 +42,8 @@ structure RegularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) where
   normal_dimension : Module.finrank ℝ read.ker + Module.finrank ℝ Z=Module.finrank ℝ Y
   graph : ∀ᶠ q in 𝓝 (a,u), S q=0 ↔ q.2=mark q.1 ∧ residual q.1=0
   section : ∀ᶠ p in 𝓝 a,S (p,mark p)=0 ↔ residual p=0
+  read_mark_derivative : ∀ v,read (fderiv ℝ (fun z => S (a,z)) u v)=v
+  equation_on_graph : (fun p => (residual p : Y)) =ᶠ[𝓝 a] (fun p => S (p,mark p))
 
 /-- A smooth defining submersion in the actual parameter space, obtained
 by eliminating the mark through the inverse function theorem. -/
@@ -187,8 +189,11 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
   have dim := T.toLinearMap.finrank_range_add_finrank_ker
   have ran : T.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr fun v => ⟨B v,left v⟩
   rw [ran,finrank_top] at dim
-  exact ⟨⟨T,m,G,point,by change R (S (a,m a))=0; rw [point,zero,map_zero],
-    mSm,sg,epi,R,Rfull,RB,ContinuousLinearMap.ext formula,uniform,by omega,graph,controlled⟩⟩
+  refine ⟨⟨T,m,G,point,by change R (S (a,m a))=0; rw [point,zero,map_zero],
+    mSm,sg,epi,R,Rfull,RB,ContinuousLinearMap.ext formula,uniform,by omega,graph,controlled,left,?_⟩⟩
+  filter_upwards [identity] with p fixed
+  change S (p,m p)-B (T (S (p,m p)))=S (p,m p)
+  rw [fixed,map_zero,sub_zero]
 
 end ProjectedEquation
 

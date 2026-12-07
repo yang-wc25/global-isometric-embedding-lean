@@ -1,4 +1,23 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedCoverNaturality
+import CriticalEmbedding.Coefficients.IntegralOrientationCover
+import CriticalEmbedding.Coefficients.ResidualOrientationCover
+import CriticalEmbedding.Coefficients.DiscriminantGeneratorCover
+import CriticalEmbedding.Coefficients.SignedOrientationFiber
+import CriticalEmbedding.Coefficients.MovingDeterminantFrames
+import CriticalEmbedding.Coefficients.GeneratedOrientationFrames
+import CriticalEmbedding.Coefficients.MarkTangentGenerators
+import CriticalEmbedding.Coefficients.MarkEquationGenerators
+import CriticalEmbedding.Coefficients.NativeMarkOrientationCover
+import CriticalEmbedding.Coefficients.MarkOrientationRetraction
+import CriticalEmbedding.Coefficients.RelativeManifoldAvoidance
+import CriticalEmbedding.Coefficients.OriginalIncidenceAvoidance
+import CriticalEmbedding.Coefficients.SingularFaceHomotopies
+import CriticalEmbedding.Coefficients.OriginalChainAvoidance
+import CriticalEmbedding.Coefficients.LiftedIncidenceAvoidance
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczDisks
+import CriticalEmbedding.Coefficients.NativeGoodRelativeRange
+import CriticalEmbedding.Coefficients.NativeRelativeSimplexStraightening
 import CriticalEmbedding.Coefficients.IntegralHomologyComparison
 import CriticalEmbedding.Coefficients.SignedCoverHomology
 import CriticalEmbedding.Coefficients.SignedCoverSequence
@@ -602,4 +621,21 @@ Radial extension and normalization carry relative avoidance across all
 energy hemispheres. This gives actual good-fiber disk fillings through
 degree n-n/20 and true simple connectivity, while the higher relative
 comparison remains a separate required step.
+The actual determinant orientation cover is defined on every projective
+mark, including exceptional marks. Its equivariant pullback commutes with
+the original equatorial inclusion. The regular discriminant separately
+has its actual local-homology generator cover, and signed primitive fibers
+recover the integral orientation group. Identifying those covers uses the
+normal derivative of the original incidence equation.
+Compact relative avoidance produces boundary-fixed singular simplex
+removals on all four original energy and incidence spaces. Covering
+homotopy lifting retains the same base perturbation and commutes with
+faces and the deck involution. Actual signed two-open connecting maps
+commute with equivariant maps, supplying the original gluing diagram.
+The genuine small-to-large pair has relative disk contractions through
+degree n-n/20-1. Coherent simplex straightening reduces an actual relative
+homology boundary to a chain whose double faces lie in the small space.
+The higher geometric face relation, relative Hurewicz comparison and
+global Thom identification still require proof before obtaining the
+continuous good section and the unconditional prescribed-metric target.
 -/
