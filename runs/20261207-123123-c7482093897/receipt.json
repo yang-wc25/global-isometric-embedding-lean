@@ -1,0 +1,97 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:34:50Z",
+  "commit_sha": "281af1f5a22153682c3c8e85576145990198d354",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 156,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalIntegerUnitPrices",
+    "CriticalEmbedding.Convergence.PhysicalFeedbackReferenceJets",
+    "CriticalEmbedding.Convergence.PhysicalFeedbackWindows",
+    "CriticalEmbedding.Convergence.PhysicalPreterminalBudget",
+    "CriticalEmbedding.Convergence.PhysicalIntegerActiveCounts",
+    "CriticalEmbedding.Convergence.PhysicalShapeRowInverse"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_integerReturn_geometry_budget",
+    "CriticalEmbedding.Convergence.integerReturnRows_cancellation",
+    "CriticalEmbedding.Convergence.restoredIntegerUnitPacket",
+    "CriticalEmbedding.Convergence.exists_combinedIntegerWord_of_geometry",
+    "CriticalEmbedding.Convergence.exists_integerUnitPlacement_prices_of_shape_floor",
+    "CriticalEmbedding.Convergence.exists_waveform_feedback_reference_entrance",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.feedback_rows",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.integerReturn_fees",
+    "CriticalEmbedding.Convergence.exists_complete_installation_metric_rows",
+    "CriticalEmbedding.Convergence.exists_quartic_active_patch_price",
+    "CriticalEmbedding.Convergence.quartic_physical_integer_word_tables",
+    "CriticalEmbedding.Convergence.PhysicalShapeRowSource.onto",
+    "CriticalEmbedding.Convergence.PhysicalShapeRowSource.riesz_inverse",
+    "CriticalEmbedding.Convergence.exists_terminal_material_row_source",
+    "CriticalEmbedding.Convergence.standardPhysicalClass_next",
+    "CriticalEmbedding.Convergence.standardPhysicalClass_initial"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalIntegerUnitPrices.lean": {
+      "bytes": 33210,
+      "git_blob_sha": "645291e3efecdd2750a3108c29cc718ea665af00"
+    },
+    "CriticalEmbedding/Convergence/PhysicalFeedbackReferenceJets.lean": {
+      "bytes": 16824,
+      "git_blob_sha": "ddaf50822b2e754fe1aac4f22c0ddd3cedcedef6"
+    },
+    "CriticalEmbedding/Convergence/PhysicalFeedbackWindows.lean": {
+      "bytes": 17428,
+      "git_blob_sha": "b49eb3ce51ceb8848e4da4a273200f16ec066459"
+    },
+    "CriticalEmbedding/Convergence/PhysicalPreterminalBudget.lean": {
+      "bytes": 28938,
+      "git_blob_sha": "a7b63e21f553154cdd243390825f7fba8e3d49b9"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerActiveCounts.lean": {
+      "bytes": 40309,
+      "git_blob_sha": "9d481a2d4d05173721be568eb00ccd5c04f1e827"
+    },
+    "CriticalEmbedding/Convergence/PhysicalShapeRowInverse.lean": {
+      "bytes": 20542,
+      "git_blob_sha": "aef71c98b2722b1eb59f8d1526b4cb730663cda3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalIntegerUnitPrices CriticalEmbedding.Convergence.PhysicalFeedbackReferenceJets CriticalEmbedding.Convergence.PhysicalFeedbackWindows CriticalEmbedding.Convergence.PhysicalPreterminalBudget CriticalEmbedding.Convergence.PhysicalIntegerActiveCounts CriticalEmbedding.Convergence.PhysicalShapeRowInverse",
+      "exit_code": 1,
+      "duration_sec": 135.81,
+      "output_bytes": 529901
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 211.29
+}
