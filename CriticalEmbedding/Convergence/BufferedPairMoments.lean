@@ -20,7 +20,7 @@ chosen (TeX 3444–3455, 3520–3561).
 noncomputable section
 open Function Set Filter Metric Manifold IsManifold Bundle MeasureTheory
 open GlobalEmbedding.Offline GlobalEmbedding.Paper
-open scoped ContDiff Topology
+open scoped ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Convergence
 open Smoothing Correction.Phase1 Installation
@@ -60,9 +60,10 @@ theorem maximalTensorCoordinates_nativeChart (e : OpenPartialHomeomorph M X)
     (D : (x : M) → TangentForm X x) {z : X} (hz : z ∈ (nativeChart e c s).target) :
     maximalTensorCoordinates (nativeChart e c s) D z =
       (s : ℝ)^2 • maximalTensorCoordinates e D (c + (s : ℝ) • z) := by
+  have hphys : c + (s : ℝ) • z ∈ e.target := hz
   rw [maximalTensorCoordinates_transition he (nativeChart_mem_maximalAtlas he c s) D hz
     ((nativeChart e c s).map_target hz), fderiv_chart_from_native e c s hz,
-    chartForm_dilation, nativeChart_symm_apply, e.right_inv hz]
+    chartForm_dilation, nativeChart_symm_apply, e.right_inv hphys]
 
 /-- Localization makes the transformation formula valid on the entire model
 space. Only points in the physical chart require a change of tangent frame. -/
@@ -79,7 +80,13 @@ theorem maximalTensorInput_nativeChart (e : OpenPartialHomeomorph M X)
   · have hzero : θ (c + (s : ℝ) • z) = 0 := by
       by_contra ha
       exact hz (hθ (subset_tsupport _ ha))
-    simp only [hzero, zero_smul, smul_zero]
+    rw [hzero]
+    apply ContinuousLinearMap.ext
+    intro p
+    apply ContinuousLinearMap.ext
+    intro q
+    change (0 : ℝ) * _ = (s : ℝ)^2 * (0 * _)
+    simp only [zero_mul,mul_zero]
 
 variable [MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ X]
 
@@ -143,7 +150,13 @@ theorem maximalChartTensorSmoothing_nativeChart {ι : Type*} [Fintype ι]
   apply Finset.sum_congr rfl
   intro i _
   by_cases hi : part i x = 0
-  · simp only [hi, zero_smul]
+  · rw [hi]
+    apply ContinuousLinearMap.ext
+    intro p
+    apply ContinuousLinearMap.ext
+    intro q
+    change (0 : ℝ) * _ = 0 * _
+    simp only [zero_mul]
   · exact congrArg (fun v : TangentForm X x => part i x • v)
       (maximalChartTensorTerm_nativeChart μ K (e i) (he i) (θ i) (hθ i) (c i) s hb D
         (hpart i (subset_tsupport (part i) hi)))

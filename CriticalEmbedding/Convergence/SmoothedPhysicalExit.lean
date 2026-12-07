@@ -226,7 +226,10 @@ theorem exitTensor_under_history_prices (m : ℕ) (hm : b.grade ≤ m)
         u ^ i * ‖iteratedFDeriv ℝ (i + 1) (W ∘ (e.symm : X → M)) z‖ ≤ P := by
       have hi2 : 2 ≤ i := by omega
       apply charge_high_gradient hu hu1 hi2 (norm_nonneg _)
-      simpa only [show 3 + (i - 2) = i + 1 by omega] using position (i - 2) (by omega)
+      change (h ^ B) ^ (i - 2) * ‖iteratedFDeriv ℝ (i + 1) (W ∘ (e.symm : X → M)) z‖ ≤ P
+      have order : i + 1 = 3 + (i - 2) := by omega
+      rw [order]
+      exact position (i - 2) (by omega)
     have result := actual_smoothed_highGrade_transfer g Fstar W V hstar hW hV D A.part A.chart A.maximal
       A.subordinate A.cutoff (fun i ↦ (A.regular i).1) (fun i ↦ (A.regular i).2.1)
       (fun i ↦ (A.regular i).2.2) e he z hz hμ hh hh1 b.ε_pos.le hratio hu1 b.grade_slack
@@ -303,6 +306,11 @@ private theorem finitePrefix_smooth (W U : ℕ → M → Y) (start N : ℕ)
     rw [show start + (N + 1) = start + N + 1 by omega, step N (by omega)]
     exact (ih (fun l hl ↦ step l (by omega)) (fun l hl ↦ smooth l (by omega))).add (smooth N (by omega))
 
+private theorem exit_jet_norm_smul {U Z : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {k : ℕ}
+    (c : ℝ) (L : U [×k]→L[ℝ] Z) : ‖c • L‖ = |c| * ‖L‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
+
 /-- Undo normalization only after the complete original tensor at the new map
 has its high estimate. The gain remaining in the normalized table is h^(1/64). -/
 private theorem exit_normalized_jet (g : MetricData) (F : M → Y) (μ : ℝ) (hF : ContMDiff IM IY ∞ F)
@@ -319,7 +327,9 @@ private theorem exit_normalized_jet (g : MetricData) (F : M → Y) (μ : ℝ) (h
     change chartTensorField e ((h ^ (65 / 32 : ℝ))⁻¹ • ((μ ^ 2)⁻¹ • originalResidual g F)) = _
     simp only [chartTensorField_smul, chartHistoryTensor]
   have hq : 0 < h ^ (65 / 32 : ℝ) := Real.rpow_pos_of_pos hh _
-  rw [eq, iteratedFDeriv_const_smul_apply reg, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hq)]
+  rw [eq, iteratedFDeriv_const_smul_apply reg,
+    exit_jet_norm_smul (h ^ (65 / 32 : ℝ))⁻¹ (iteratedFDeriv ℝ k (chartHistoryTensor g μ F e) z),
+    abs_of_pos (inv_pos.mpr hq)]
   calc
     _ = (v ^ k * ‖iteratedFDeriv ℝ k (chartHistoryTensor g μ F e) z‖) / h ^ (65 / 32 : ℝ) := by ring
     _ ≤ _ := by

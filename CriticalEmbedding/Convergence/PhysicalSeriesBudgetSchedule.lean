@@ -104,7 +104,7 @@ universe u
 variable {n N : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (E n) M]
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "V" => E (criticalDim n)
-local notation "IV" => 𝓘(ℝ, V)
+local notation "IV" => 𝓘(ℝ, E (criticalDim n))
 
 /-- A material coordinate neighborhood fixed before the physical scales,
 block constants, and corrections are selected. -/
@@ -119,7 +119,7 @@ structure MaterialObservation (x : M) where
 /-- The raw finite estimate on the native representative of the actual global
 increment. The native window and center are allowed to depend on the physical
 scale. The same `native j` occurs in placement, velocity and representation. -/
-structure MaterialVelocityTable {x : M} (obs : MaterialObservation x)
+structure MaterialVelocityTable {x : M} (obs : MaterialObservation (n := n) x)
     (U : ℕ → M → E N) (s : {v : ℝ // 0 < v}) (μ : ℝ)
     (stage : ℕ → ℕ) (h C β : ℕ → ℝ) where
   c : E n
@@ -135,13 +135,13 @@ structure MaterialVelocityTable {x : M} (obs : MaterialObservation x)
     (h j ^ (blockExponent (stage j) + 2 * β (stage j))) ^ i *
       ‖iteratedFDeriv ℝ i (fderiv ℝ (native j)) z‖ ≤ C (stage j) * h j ^ (2 / 5 : ℝ)
 
-variable [IsManifold IM ∞ M]
+variable [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 /-- A fixed physical atlas receives every order of the same sequence. The
 order-dependent physical factors in `chartJets_of_material_atlas` are
 `(s * μ) * (s⁻¹)^i` times the bounded material transition costs. -/
 theorem chart_jets_of_scheduled_velocity
-    (obs : ∀ x : M, MaterialObservation x) (U : ℕ → M → E N)
+    (obs : ∀ x : M, MaterialObservation (n := n) x) (U : ℕ → M → E N)
     (s : {v : ℝ // 0 < v}) (μ : ℝ) (hμ : 0 ≤ μ)
     (entry : ℕ → ℕ) (he : StrictMono entry) (hz : entry 0 = 0)
     (h C β : ℕ → ℝ) (hp : ∀ j, 0 < h j) (h₁ : ∀ j, h j ≤ 1)
@@ -174,7 +174,7 @@ theorem chart_jets_of_scheduled_velocity
 before choosing the radius, scales, operations or their constants. The two
 orders use their respective physical factors `s * μ` and `μ`. -/
 theorem exists_material_velocity_height_price [CompactSpace M]
-    (auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation x) (N : ℕ) :
+    (auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation (n := n) x) (N : ℕ) :
     ∃ price : ℝ, 0 < price ∧
       ∀ (U : ℕ → M → E N) (s : {v : ℝ // 0 < v}) (μ : ℝ), 0 ≤ μ →
       ∀ (stage : ℕ → ℕ) (h C β : ℕ → ℝ), (∀ j, 0 < h j) → (∀ j, h j ≤ 1) →
@@ -258,7 +258,7 @@ after the atlas price. The displayed margins use the distinct physical prices
 for first derivatives and for values; the height at time zero is the installed
 height. The residual and the series concern exactly the same physical maps. -/
 theorem exists_price_for_scheduled_physical_embedding [CompactSpace M] [T2Space M]
-    (g auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation x) :
+    (g auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation (n := n) x) :
     ∃ price : ℝ, 0 < price ∧
       ∀ (ρ : ℝ) (hρ : 0 < ρ)
         (entry : ℕ → ℕ) (he : StrictMono entry) (hz : entry 0 = 0)
@@ -340,7 +340,7 @@ variable {S X ι : Type*} [PseudoMetricSpace X] [Fintype ι]
 /-- A finite correction represents its own physical increment in a material
 chart. Only legal triples have to produce a native function. Its value and
 velocity are priced at that correction's incoming amplitude. -/
-structure MaterialOperationWindows {x : M} (obs : MaterialObservation x)
+structure MaterialOperationWindows {x : M} (obs : MaterialObservation (n := n) x)
     (s : {v : ℝ // 0 < v}) (μ : ℝ) (raw : ℕ → S → S → Prop)
     (move : ℕ → S → S → M → V) (amplitude : S → ℝ) (C β : ℕ → ℝ) where
   c : E n
@@ -358,7 +358,7 @@ structure MaterialOperationWindows {x : M} (obs : MaterialObservation x)
 
 /-- Select chart representatives only after the global schedule has selected
 its actual corrections. All three estimates concern the same witness. -/
-def MaterialOperationWindows.onHistory {x : M} {obs : MaterialObservation x}
+def MaterialOperationWindows.onHistory {x : M} {obs : MaterialObservation (n := n) x}
     {s : {v : ℝ // 0 < v}} {μ : ℝ} {raw : ℕ → S → S → Prop}
     {move : ℕ → S → S → M → V} {amplitude : S → ℝ} {C β : ℕ → ℝ}
     (windows : MaterialOperationWindows obs s μ raw move amplitude C β)
@@ -393,7 +393,7 @@ proof reaches the prescribed-metric endpoint. Finite geometry supplies the
 source tables and the velocity and comparison estimates at the actual
 smoothed pair. No infinite map, tensor-bound sequence or budget is an input. -/
 theorem exists_scheduled_embedding_of_local_operations [CompactSpace M] [T2Space M]
-    (g auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation x) :
+    (g auxiliary : Reference.Draft.Metric n M) (obs : ∀ x : M, MaterialObservation (n := n) x) :
     ∃ price : ℝ, 0 < price ∧
     ∀ {a : ℕ} (project : V →L[ℝ] E a) {cb db : ℝ}, 0 < cb → 0 < db →
     ∃ cap : ℝ, 0 < cap ∧ (‖project‖ * price) * cap < cb ∧
