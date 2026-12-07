@@ -107,12 +107,13 @@ theorem fixed_ordinary_rank_inventory {n count : ℕ} (hn : fixedDimensionThresh
     (hcount : verticalSlotCount n ≤ count + inertiaBatchSlots n + 13579 * (n * ceilSqrt n)) :
     49 * n ^ 2 ≤ 200 * count := by
   have hnum := fixedAbsoluteDimensionNumerics hn
+  have hpositive : 0 < n := hnum.positive
   have hS : 0 < ceilSqrt n := by
     by_contra! hz
     have hs : ceilSqrt n = 0 := by omega
     have hdim := dimension_le_ceilSqrt_sq n
     rw [hs, zero_pow (by decide)] at hdim
-    omega
+    exact (not_lt_of_ge hdim) hpositive
   have hB : 0 < sqrtAllowance 13579 n := Nat.mul_pos (by decide) hS
   have hquad := quadraticReserve_of_sqrtAllowance hnum.positive hB
     (fixed_scale_budget hn) (fixed_entry_budget n)

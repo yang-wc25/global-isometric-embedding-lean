@@ -1,5 +1,5 @@
 import CriticalEmbedding.Endpoint.MeanSamplingAssembly
-import CriticalEmbedding.Correction.SpectralSampling
+import CriticalEmbedding.Endpoint.FixedMomentSampling
 import Mathlib.MeasureTheory.Measure.Comap
 
 /-!
@@ -32,20 +32,6 @@ private theorem common_positive_sampling_bound {I : Type*} (s : Finset I)
     rcases Finset.mem_insert.mp hj with rfl | hj
     · exact min_le_left _ _
     · exact (min_le_right _ _).trans (below j hj)
-
-/-- The literal strict failure event used by the spectral source. -/
-def spectralFailure {Θ : Type*} (Φ : Θ → ℝ) (ε : ℝ) : Set Θ :=
-  {θ | ∃ q : ℕ, 0 < q ∧ ∃ p : ℤ,
-    |(q : ℝ)*Φ θ-(p : ℝ)| < ε/(q : ℝ)^2}
-
-/-- A positive quantitative reserve for every integer denominator. -/
-def SpectralSeparated (x ε : ℝ) : Prop :=
-  ∀ q : ℕ, 0 < q → ∀ p : ℤ, ε/(q : ℝ)^2 ≤ |(q : ℝ)*x-(p : ℝ)|
-
-theorem spectralSeparated_of_not_failure {Θ : Type*} {Φ : Θ → ℝ} {ε : ℝ} {θ : Θ}
-    (good : θ ∉ spectralFailure Φ ε) : SpectralSeparated (Φ θ) ε := by
-  intro q hq p
-  exact le_of_not_gt (fun h ↦ good ⟨q,hq,p,h⟩)
 
 section HaarWindows
 
@@ -127,44 +113,7 @@ theorem weightedHaar_compact_source
 
 end HaarWindows
 
-section FiniteEvents
 
-variable {Θ I : Type*} [MeasurableSpace Θ] [Fintype I]
-
-private theorem ofReal_sampling_sum (s : Finset I) (f : I → ℝ) (nonnegative : ∀ i, 0 ≤ f i) :
-    (∑ i ∈ s, ENNReal.ofReal (f i)) = ENNReal.ofReal (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    simp only [Finset.sum_insert hi]
-    rw [ih,ENNReal.ofReal_add (nonnegative i) (Finset.sum_nonneg (fun j _ ↦ nonnegative j))]
-
-/-- A single price pays all divisor failures. The union is taken on the
-original source; no independence of the ratio functions is needed. -/
-theorem finite_spectral_failure_bound (μ : Measure Θ) (Φ : I → Θ → ℝ) (price : I → ℝ)
-    (nonnegative : ∀ i, 0 ≤ price i) {ε : ℝ} (hε : 0 ≤ ε)
-    (bound : ∀ i, μ (spectralFailure (Φ i) ε) ≤ ENNReal.ofReal (price i*ε)) :
-    μ (⋃ i,spectralFailure (Φ i) ε) ≤ ENNReal.ofReal ((∑ i,price i)*ε) := by
-  calc
-    _ ≤ ∑ i,μ (spectralFailure (Φ i) ε) := measure_iUnion_fintype_le μ _
-    _ ≤ ∑ i,ENNReal.ofReal (price i*ε) := Finset.sum_le_sum (fun i _ ↦ bound i)
-    _ = ENNReal.ofReal (∑ i,price i*ε) :=
-      ofReal_sampling_sum Finset.univ _ (fun i ↦ mul_nonneg (nonnegative i) hε)
-    _ = _ := by rw [Finset.sum_mul]
-
-/-- Pull the same scalar event back to the compact parameter source.
-Almost everywhere regularity of the scalar law is sufficient: no
-global measurability of a spectral ratio outside its window is asserted. -/
-theorem spectral_failure_bound_of_source_law {E : Type*} [MeasurableSpace E]
-    (μ : Measure Θ) (Q : Measure E) (source : Θ → E) (measurable : Measurable source)
-    (law : μ.map source = Q) (Φ : E → ℝ) (ε : ℝ) (price : ℝ≥0∞)
-    (bound : Q (spectralFailure Φ ε) ≤ price) :
-    μ (spectralFailure (Φ ∘ source) ε) ≤ price := by
-  change μ (source ⁻¹' spectralFailure Φ ε) ≤ price
-  exact (Measure.le_map_apply measurable.aemeasurable _).trans (by rw [law]; exact bound)
-
-end FiniteEvents
 
 section Nodes
 
