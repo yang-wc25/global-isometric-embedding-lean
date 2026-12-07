@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. The C-delegated MaterialTargetJets complete degree-zero producer is newly claimed with frozen interfaces and dependencies; no implementation/build acceptance yet. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. C-delegated MTJ1 now has its complete canonical implementation (six named exports), pending first native execution. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2886,24 +2886,32 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "delegated and claimed; exact interface and dependency graph frozen before canonical implementation; native execution pending",
+      "status": "canonical implementation published; six named exports awaiting first actual native target and axiom query",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
-      "canonical_file_present": false,
+      "canonical_file_present": true,
       "quantifiers": {
         "fixed_reader": "D.stress; same D, e and tensor T; identity at every native point",
         "observations": "Taylor degree is 0; observation derivative order N is arbitrary and v is the same actual positive width",
-        "physical_normalization": "OriginalTransferDemand uses the original map Fn, which need not equal the comparison map F in D. Preserve h^-1*(amplitude^2)^-1 exactly once.",
+        "physical_normalization": "The public originalTransferDemand theorem retains amplitude and h as independent scalars and the original map Fn as independent of comparison F. It pays |h^-1*(amplitude^2)^-1| exactly once on the actual residual.",
         "source_price": "G, pol, volume, table, history 0 and T unchanged; buy source fee before later v<=1 and C_T; add ||integerFeedbackStressRead D.stress||*C_T",
         "normal_position": "Same MaterialNormalSourcePrices constructor, mask, frame, strength-bearing row conditioning and physical residual; no new kernel or image hypothesis."
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "Implement and natively build all exports on the original Issue2 service",
+        "Run first native target and all six named actual type/axiom queries; repair any actual diagnostics without weakening the public statements",
         "Upstream supplies actual coefficients, original residual tensor prices, and original frame/cut/conditioning inputs",
         "PrescribedMetricTarget and whole repository build remain OPEN"
-      ]
+      ],
+      "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
+      "implementation": {
+        "chars": 12302,
+        "lines": 244,
+        "default_budget": true,
+        "new_dependencies": false,
+        "source_placeholders": []
+      }
     }
   ],
   "additional_claims": [
@@ -3069,8 +3077,9 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "delegated and claimed; exact interface and dependency graph frozen before canonical implementation; native execution pending",
-      "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean"
+      "status": "canonical implementation published; six named exports awaiting first actual native target and axiom query",
+      "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+      "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c"
     }
   }
 }

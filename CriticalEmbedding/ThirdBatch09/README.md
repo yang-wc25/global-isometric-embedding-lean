@@ -441,8 +441,12 @@ of the comparison map `F` underlying `D`. No equality between these maps,
 new image premise, normalized source measure, or selected replacement tensor
 is introduced.
 
-This is the phase-one interface/ownership record only. The module has not
-yet been published or natively executed. All 22 earlier accepted canonical
-nodes remain accepted and frozen; the ledger now has 23 canonical nodes
-(22 accepted, one pending) and the same seven archived historical checks.
-The unconditional `PrescribedMetricTarget` and full `lake build` remain open.
+The phase-one interfaces and ownership above were committed before implementation
+in `ea23651d633b2fbaffea92147e7b40662b442b2c`. The canonical module now contains all six
+exports in 244 lines, with the original map `Fn` and comparison map `F`
+independent and with the exact amplitude/divisor factor paid once. It has no
+new dependency, proof placeholder or budget increase. Its first actual native
+target/type/axiom execution is pending; source inspection is not acceptance.
+All 22 earlier canonical nodes remain accepted and frozen. The ledger has
+23 canonical nodes (22 accepted, one pending) and the same seven historical
+checks. `PrescribedMetricTarget` and the full `lake build` remain open.
