@@ -195,7 +195,7 @@ def originalNominatedRoot (v : Ang) (l : Nrm x) (u : Pol) (a : HostCoeffs) : Pro
     (originalFourierResidual D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (a i)) (AngleLift v) Q+
       angularPolynomialValue c u (AngleLift v) Q)=0
 
-private theorem root_frame_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+theorem root_frame_iff (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
     (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) (fr : Fr) (v : Ang) (l : Nrm x) (u : Pol) (a : HostCoeffs)
     (ker : Submodule.span ℝ (range fun j => fr j (yAt v))=(nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε (yAt v)).ker) :
     Read fr v l a+Offset fr v l u=0 ↔ originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c v l u a := by

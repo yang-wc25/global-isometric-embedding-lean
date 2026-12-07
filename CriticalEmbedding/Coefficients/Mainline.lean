@@ -1,4 +1,13 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedTopologicalHomotopy
+import CriticalEmbedding.Coefficients.EquatorialSignedHomology
+import CriticalEmbedding.Coefficients.NormalLineGenerator
+import CriticalEmbedding.Coefficients.NormalProductSuspension
+import CriticalEmbedding.Coefficients.EnergyProductHemisphere
+import CriticalEmbedding.Coefficients.PhysicalSpherePolynomialSlice
+import CriticalEmbedding.Coefficients.FullEnergyDiscriminant
+import CriticalEmbedding.Coefficients.NativeSmallPathRetraction
+import CriticalEmbedding.Coefficients.NativeSmallPathOpen
 import CriticalEmbedding.Coefficients.OriginalProjectorAtlas
 import CriticalEmbedding.Coefficients.RegularProjectedIncidence
 import CriticalEmbedding.Coefficients.ProjectiveDiscriminantChart
@@ -497,4 +506,15 @@ and two-open excision is proved for the actual map of relative pairs.
 Signed chain homotopies descend componentwise to the true signed complex.
 Compact finite-dimensional material manifolds have a small presentation
 without imposing an extra universe or nonemptiness assumption.
+The original topological prism is equivariant in every degree, giving
+signed homology invariance for the original equatorial inclusion before
+exceptional-set deletion. The oriented normal line has its actual
+integer relative generator and the reflection changes its sign.
+The actual open-pair suspension gives an integer generator for every
+positive-dimensional normal space and every positive-radius normal disk.
+The full physical energy product and its fixed-polynomial slice share
+one normal residual, including the original zero-polynomial inclusion.
+The fixed ambient path model retracts onto genuine good paths and has
+a jointly open domain. Independently prescribed positive radii retain
+a common polynomial endpoint threshold on the compact slow base.
 -/

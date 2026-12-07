@@ -1,0 +1,340 @@
+import CriticalEmbedding.Coefficients.PhysicalSpherePolynomialSlice
+
+/-! The actual projector graph and the full all-mark discriminant for
+the prescribed product of energy spheres and finite real polynomials. -/
+
+noncomputable section
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+open Set Function Filter Manifold Module
+open scoped Topology Classical ContDiff
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type*} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Ang" => (Fin (n/20) → ℝ)
+local notation "Host" => HeldChartMark E₀ (n/20)
+local notation "Y₀" => StressCoordinateModel n
+local notation "Fr" => (Fin (2*n-1) → Host → Y₀)
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "FC" => (Fin (2*n-1) → ℝ)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+
+local notation "AngleLift" => (fun (v : Ang) i => (v i : Real.Angle))
+local notation "yAt" => (fun (v : Ang) => (extChartAt I₀ x x,v,s.val : Host))
+local notation "Row" => frameOptionalRow D raw z sf ds b x
+local notation "Read" => originalNominatedRead D raw z sf ds x s b
+local notation "Offset" => originalNominatedOffset x s c b
+local notation "HostCoeffs" => FourColumnFamily n (Nrm x)
+local notation "Mark" => (Ang × Nrm x)
+local notation "FullMark" => (Mark × Pol)
+
+local notation "Model" => ProjectorModel n (n-1)
+local notation "Root" => originalNominatedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Dir" => originalNominatedDirection D raw z m ρ sf θ d ds δ C code ε x s c
+
+variable (R : OldLine n → ℝ) (a : EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R)
+local notation "Tg" => EnergyTangentProduct a.val
+local notation "Par" => (Tg × Pol)
+variable (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (pivot : Fin (n-1))
+
+local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "Eqn" => spherePolynomialEquation D raw z sf ds x s c b R a basis pivot
+
+/-- The equation in the record itself reads every original held stress.
+No sign or angular lift enters this definition. -/
+def fullEnergyMarkedRoot (B : HostCoeffs) (u : Pol) (q : Marks) : Prop :=
+  ∀ Q∈(Hold (x,q.val.1,s)).ker,q.val.2.1 (originalFourierResidual D raw z sf ds x
+    (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) q.val.1 Q+angularPolynomialValue c u q.val.1 Q)=0
+
+local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+
+theorem fullEnergyMarkedRoot_left (B : HostCoeffs) (u : Pol) (v : Ang) (l : Nrm x) (hl : l≠0) :
+    AtMark B u (leftRecord z.oldRows (AngleLift v) l hl) ↔ Root v l u B := by
+  constructor
+  · intro h Q hQ
+    let S := originalFourierResidual D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) (AngleLift v) Q+
+      angularPolynomialValue c u (AngleLift v) Q
+    have eq : lineMap l S=0 := h Q hQ
+    have same := lineMap_preserves_height l S hl
+    rw [eq,inner_zero_right] at same
+    exact same.symm
+  · intro h Q hQ
+    change lineMap l _=0
+    rw [lineMap_apply,h Q hQ,zero_div,zero_smul]
+
+def fullEnergyRootGraph : Set (Par×Marks) :=
+  {y | AtMark (energyHemisphereFamily R a.val y.1.1) y.1.2 y.2}
+
+local notation "Graph" => fullEnergyRootGraph D raw z m ρ sf θ d ds δ C code ε x s c R a
+
+theorem fullEnergy_graph_chart (p : Par) (v : Model) :
+    (p,chartMark z.oldRows basis pivot v)∈Graph ↔ Root v.1 (chartLeft basis pivot v.2) p.2
+      (energyHemisphereFamily R a.val p.1) :=
+  fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c _ _ _ _ (chartLeft_ne basis pivot v.2)
+
+include basis in
+/-- The original marked graph is closed without cutting down the
+polynomial coefficients or imposing rank on points of its closure. -/
+theorem fullEnergyRootGraph_closed (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (κ : ℝ) (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols) : IsClosed Graph := by
+  apply isOpen_compl_iff.mp
+  rw [isOpen_iff_mem_nhds]
+  rintro ⟨p,mark⟩ outside
+  obtain ⟨idx,his⟩ := originalProjectorChart_covers z.oldRows basis mark
+  let e := originalProjectorChart z.oldRows basis idx
+  let k := e.symm mark
+  have here : e k=mark := e.right_inv his
+  obtain ⟨U,hU,mem,_,fr,hs,ker,sr,_,_,_,_,_⟩ := frames x x (mem_extChartAt_source (I := I₀) x) k.1 s
+  let S := spherePolynomialEquation D raw z sf ds x s c b R a basis idx.pivot fr
+  let foot (t : Par×Model) := yAt t.2.1
+  have openFoot : IsOpen (foot ⁻¹' U) := hU.preimage (continuous_const.prodMk
+    ((continuous_fst.comp continuous_snd).prodMk continuous_const))
+  have sm : ContDiffOn ℝ ∞ S (foot ⁻¹' U) := spherePolynomialEquation_smooth D raw z sf ds x s c b
+    R a basis idx.pivot hR fr U hs sr
+  have eq (q : Par×Model) (hq : foot q∈U) : (q.1,e q.2)∈Graph ↔ S q=0 :=
+    (fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot _ _).trans
+      (root_frame_iff D raw z m ρ sf θ d ds δ C code ε x s c b hf hsol fr _ _ _ _ (ker _ hq).2).symm
+  have nz : S (p,k)≠0 := fun hz => outside (here ▸ (eq (p,k) mem).mpr hz)
+  have near : ∀ᶠ q in 𝓝 (p,k),foot q∈U ∧ S q≠0 :=
+    (openFoot.mem_nhds mem).and ((sm.contDiffAt (openFoot.mem_nhds mem)).continuousAt
+      (isClosed_singleton.isOpen_compl.mem_nhds nz))
+  have lift : ContinuousAt (fun q : Par×Marks => (q.1,e.symm q.2)) (p,mark) :=
+    continuous_fst.continuousAt.prodMk ((e.symm.continuousAt his).comp continuous_snd.continuousAt)
+  have inside : ∀ᶠ q : Par×Marks in 𝓝 (p,mark),q.2∈e.target :=
+    continuous_snd.continuousAt (e.open_target.mem_nhds his)
+  filter_upwards [lift.tendsto near,inside] with q hq he
+  intro hit
+  apply hq.2
+  exact (eq (q.1,e.symm q.2) hq.1).mp (by rw [e.right_inv he]; exact hit)
+
+local notation "Exceptional" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+  (ContinuousLinearMap.id ℝ Pol)
+
+/-- The exceptional set defined by the counted diagrams supplies all
+three hypotheses for regular projection on these exact energy spheres. -/
+theorem not_exceptional_energy (u : Pol) (remaining : (a.val,u)∉Exceptional) :
+    allFourRankThree a.val ∧
+    ∀ v l,l≠0 → Root v l u a.val →
+      (∀ w l',l'≠0 → Root w l' u a.val → AngleLift v=AngleLift w ∧
+        Submodule.span ℝ {l}=Submodule.span ℝ {l'}) ∧
+      (∀ ω dl,Dir v ω l dl u a.val → ω=0 ∧ dl∈Submodule.span ℝ {l}) := by
+  have energy (i) : ‖a.val i‖^2=(R i)^2 := congrArg (fun t : ℝ => t^2) (a.property i)
+  constructor
+  · intro i
+    by_contra! low
+    exact remaining ⟨energy,Or.inl ⟨energy,i,by omega⟩⟩
+  · intro v l hl root
+    constructor
+    · intro w l' h' second
+      by_contra! bad
+      have dis : AngleLift v≠AngleLift w ∨ Submodule.span ℝ {l}≠Submodule.span ℝ {l'} := by tauto
+      exact remaining ⟨energy,Or.inr ⟨v,l,hl,root,Or.inl ⟨w,l',h',second,dis⟩⟩⟩
+    · intro ω dl dir
+      by_contra! bad
+      have dis : ω≠0 ∨ dl∉Submodule.span ℝ {l} := by tauto
+      exact remaining ⟨energy,Or.inr ⟨v,l,hl,root,Or.inr ⟨ω,dl,dir,dis⟩⟩⟩
+
+/-- The actual enlarged map on the held kernel at an original angle.
+Specializing the polynomial to zero recovers the small four-column map. -/
+def fullEnergyCompression (B : HostCoeffs) (u : Pol) (angle : Angles) :
+    (Hold (x,angle,s)).ker →ₗ[ℝ] Nrm x :=
+  (originalFourierResidual D raw z sf ds x (fun i => (energyColumnEquiv (V := Nrm x)).symm (B i)) angle+
+    (angularPolynomialValue c u angle).toLinearMap).domRestrict _
+
+local notation "compAt" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+
+include basis in
+theorem fullEnergy_failure_iff (B : HostCoeffs) (u : Pol) :
+    (∃ mark : Marks,AtMark B u mark) ↔ ∃ angle : Angles,¬Surjective (compAt B u angle) := by
+  constructor
+  · rintro ⟨m',hm⟩
+    obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis m'
+    let e := originalProjectorChart z.oldRows basis idx
+    let k := e.symm m'
+    have hk : AtMark B u (chartMark z.oldRows basis idx.pivot k) := (e.right_inv hidx).symm ▸ hm
+    let l := chartLeft basis idx.pivot k.2
+    have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
+    have hit := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c B u k.1 l hl).mp hk
+    refine ⟨AngleLift k.1,?_⟩
+    intro onto
+    obtain ⟨Q,hQ⟩ := onto l
+    have z₀ : inner ℝ l (compAt B u (AngleLift k.1) Q)=0 := hit Q.val Q.property
+    exact (real_inner_self_pos.mpr hl).ne' (hQ ▸ z₀)
+  · rintro ⟨angle,miss⟩
+    let F := compAt B u angle
+    let L := F.range
+    obtain ⟨y,hy⟩ : ∃ y : Nrm x,y∉L := by by_contra! all; exact miss (fun k => all k)
+    let l := y-L.starProjection y
+    have live : l≠0 := fun h => hy (L.starProjection_eq_self_iff.mp (sub_eq_zero.mp h).symm)
+    have orth : l∈Lᗮ := Submodule.sub_starProjection_mem_orthogonal (K := L) y
+    let v i := (angle i).toReal
+    have ang : AngleLift v=angle := funext fun i => Real.Angle.coe_toReal _
+    refine ⟨leftRecord z.oldRows (AngleLift v) l live,
+      (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c B u v l live).mpr ?_⟩
+    change ∀ Q∈(Hold (x,AngleLift v,s)).ker,inner ℝ l _=0
+    rw [ang]
+    intro Q hQ
+    exact (L.mem_orthogonal' l).mp orth _ ⟨⟨Q,hQ⟩,rfl⟩
+
+private theorem normalized_same_record (v w : Ang) (l l' : Nrm x) (hl : l≠0) (hl' : l'≠0)
+    (angle : AngleLift v=AngleLift w) (sp : Submodule.span ℝ {l}=Submodule.span ℝ {l'}) :
+    leftRecord z.oldRows (AngleLift v) l hl=leftRecord z.oldRows (AngleLift w) l' hl' := by
+  have mem : l'∈Submodule.span ℝ {l} := by rw [sp]; exact Submodule.mem_span_singleton_self _
+  obtain ⟨t,ht⟩ := Submodule.mem_span_singleton.mp mem
+  have live : t≠0 := by intro zero; exact hl' (by rw [← ht,zero,zero_smul])
+  apply Subtype.ext
+  change record z.oldRows (AngleLift v) l=record z.oldRows (AngleLift w) l'
+  rw [angle,←ht,record_scale_left x z.oldRows w t live l hl]
+
+include basis in
+/-- Over each parameter outside the counted exceptional set, every
+original marked root is represented by the same concrete projector. -/
+theorem fullEnergy_root_singleton (u : Pol) (remaining : (a.val,u)∉Exceptional) (mark : Marks) (hit : AtMark a.val u mark) :
+    ∀ mark' : Marks,AtMark a.val u mark' → mark'=mark := by
+  obtain ⟨d₀,h₀⟩ := originalProjectorChart_covers z.oldRows basis mark
+  let e := originalProjectorChart z.oldRows basis d₀
+  let k := e.symm mark
+  let l := chartLeft basis d₀.pivot k.2
+  have hl : l≠0 := chartLeft_ne basis d₀.pivot k.2
+  have at₀ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
+    (show AtMark a.val u (e k) from (e.right_inv h₀).symm ▸ hit)
+  have uni := ((not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining).2 k.1 l hl at₀).1
+  intro mark' hit'
+  obtain ⟨d₁,h₁⟩ := originalProjectorChart_covers z.oldRows basis mark'
+  let e' := originalProjectorChart z.oldRows basis d₁
+  let k' := e'.symm mark'
+  let l' := chartLeft basis d₁.pivot k'.2
+  have hl' : l'≠0 := chartLeft_ne basis d₁.pivot k'.2
+  have at₁ := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k'.1 l' hl').mp
+    (show AtMark a.val u (e' k') from (e'.right_inv h₁).symm ▸ hit')
+  obtain ⟨angles,lines⟩ := uni k'.1 l' hl' at₁
+  exact (e'.right_inv h₁).symm.trans ((normalized_same_record z x k.1 k'.1 l l' hl hl' angles lines).symm.trans (e.right_inv h₀))
+
+/-- At every actual discriminant point remaining after deleting the
+counted exceptional locus, the full sphere-polynomial system and its
+fixed-polynomial slice share the same normal coordinates. With u=0
+these are the small and large spaces of the comparison. -/
+theorem full_energy_discriminant_slice (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (hiRef : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (u : Pol) (remaining : (a.val,u)∉Exceptional)
+    (mark : Marks) (hit : AtMark a.val u mark) :
+    ∃ (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (idx : ProjectorChartIndex n (n-1) (Nrm x))
+        (read : FC →L[ℝ] Model) (m₀ : Par → Model) (F : Par → read.ker) (O : Set Par)
+        (big : ClosedIncidence.ResidualCoordinates F (0,u) O)
+        (small : ClosedIncidence.ResidualCoordinates (fun t : Tg => F (t,u)) 0 ((fun t => (t,u)) ⁻¹' O)),
+      IsOpen O ∧ (0,u)∈O ∧ ContDiffOn ℝ ∞ m₀ O ∧ ContDiffOn ℝ ∞ F O ∧
+      Module.finrank ℝ read.ker=n+1-n/20 ∧ chartMark z.oldRows basis idx.pivot (m₀ (0,u))=mark ∧
+      (∀ p∈O,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ F p=0) ∧
+        ∀ k' : Marks,(p,k')∈Graph → k'=chartMark z.oldRows basis idx.pivot (m₀ p)) ∧
+      (∀ t : Tg,(small.chart t).2=(big.chart (t,u)).2) ∧
+      (∀ p∈big.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔
+        (big.chart p).2=0)) ∧
+      (∀ t∈small.chart.source,((∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val t) u angle)) ↔
+        (small.chart t).2=0)) := by
+  have dim := referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x hiRef
+  let basis := Module.finBasisOfFinrankEq ℝ (Nrm x) dim
+  obtain ⟨idx,hidx⟩ := originalProjectorChart_covers z.oldRows basis mark
+  let e := originalProjectorChart z.oldRows basis idx
+  let k := e.symm mark
+  let l := chartLeft basis idx.pivot k.2
+  have hl : l≠0 := chartLeft_ne basis idx.pivot k.2
+  have root := (fullEnergyMarkedRoot_left D raw z m ρ sf θ d ds δ C code ε x s c a.val u k.1 l hl).mp
+    (show AtMark a.val u (e k) from (e.right_inv hidx).symm ▸ hit)
+  obtain ⟨rank,reg⟩ := not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a u remaining
+  obtain ⟨fr,G,Ω,openΩ,memΩ,sM,sF,size,epi,graph,sec,smallOnto,_⟩ :=
+    physical_sphere_polynomial_normal D raw z m ρ sf θ d ds δ C code ε x s c b R a basis idx.pivot metric
+      hn κ frames hR hf hsol rank u k root (reg k.1 l hl root).2
+  have chartEq := fullEnergy_graph_chart D raw z m ρ sf θ d ds δ C code ε x s c R a basis idx.pivot
+  have only (mark' : Marks) (h : ((0,u),mark')∈Graph) : mark'=mark := by
+    apply fullEnergy_root_singleton D raw z m ρ sf θ d ds δ C code ε x s c R a basis u remaining mark hit
+    simpa only [fullEnergyRootGraph,Set.mem_setOf_eq,energyHemisphere_zero R hR] using h
+  have descent := ClosedIncidence.descend_projected_germ Graph
+    (fullEnergyRootGraph_closed D raw z m ρ sf θ d ds δ C code ε x s c b R a basis metric κ frames hR hf hsol)
+    (0,u) mark only e hidx G.mark G.residual (graph.mono fun q h => (chartEq q.1 q.2).trans h)
+    (sec.mono fun p h => (chartEq p _).trans h)
+  obtain ⟨U,good,openU,memU⟩ := mem_nhds_iff.mp descent
+  let O := Ω∩U
+  have op : IsOpen O := openΩ.inter openU
+  have inO : (0,u)∈O := ⟨memΩ,memU⟩
+  let incl (t : Tg) := (t,u)
+  have incSm : ContDiff ℝ ∞ incl := contDiff_id.prodMk contDiff_const
+  have nearSmall : IsOpen (incl ⁻¹' O) := op.preimage incSm.continuous
+  have fs : ContDiffOn ℝ ∞ G.residual O := sF.mono inter_subset_left
+  have ss : ContDiffOn ℝ ∞ (fun t : Tg => G.residual (t,u)) (incl ⁻¹' O) :=
+    fs.comp incSm.contDiffOn (mapsTo_preimage _ _)
+  obtain ⟨big⟩ := ClosedIncidence.residualCoordinates G.residual (0,u) O op inO fs G.residual_at (epi _ memΩ)
+  obtain ⟨small⟩ := ClosedIncidence.residualCoordinates (fun t : Tg => G.residual (t,u)) 0 (incl ⁻¹' O) nearSmall
+    inO ss G.residual_at smallOnto
+  have bad (p : Par) (hp : p∈O) :
+      (∃ angle : Angles,¬Surjective (compAt (energyHemisphereFamily R a.val p.1) p.2 angle)) ↔ G.residual p=0 :=
+    (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis _ _).symm.trans (good hp.2).1
+  refine ⟨basis,idx,G.read,G.mark,G.residual,O,big,small,op,inO,sM.mono inter_subset_left,fs,size,?_,
+    fun p hp => ⟨bad p hp,(good hp.2).2⟩,?_,?_,?_⟩
+  · rw [G.mark_at]
+    exact e.right_inv hidx
+  · intro t
+    exact (small.normal_coordinate t).trans (big.normal_coordinate (t,u)).symm
+  · intro p hp
+    rw [big.normal_coordinate]
+    exact bad p (big.source_le hp)
+  · intro t ht
+    rw [small.normal_coordinate]
+    exact bad (t,u) (small.source_le ht)
+
+#print axioms fullEnergyRootGraph_closed
+#print axioms fullEnergy_failure_iff
+#print axioms not_exceptional_energy
+#print axioms full_energy_discriminant_slice
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

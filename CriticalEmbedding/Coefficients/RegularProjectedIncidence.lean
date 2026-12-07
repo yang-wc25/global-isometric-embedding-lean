@@ -32,6 +32,10 @@ structure RegularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) where
   mark_smooth : ContDiffAt ℝ ∞ mark a
   residual_smooth : ContDiffAt ℝ ∞ residual a
   residual_onto : Surjective (fderiv ℝ residual a)
+  normal_read : Y →L[ℝ] read.ker
+  normal_read_onto : Surjective normal_read
+  normal_read_mark : ∀ v,normal_read (fderiv ℝ (fun z => S (a,z)) u v)=0
+  normal_derivative : fderiv ℝ residual a=normal_read.comp (fderiv ℝ (fun p => S (p,u)) a)
   uniform_if : (∀ᶠ q in 𝓝 (a,u),ContDiffAt ℝ ∞ S q) →
     ∃ O : Set P, IsOpen O ∧ a∈O ∧ ContDiffOn ℝ ∞ mark O ∧ ContDiffOn ℝ ∞ residual O ∧
       ∀ p∈O,Surjective (fderiv ℝ residual p)
@@ -184,7 +188,7 @@ theorem regularProjectionGerm (S : P×Z → Y) (a : P) (u : Z) (zero : S (a,u)=0
   have ran : T.toLinearMap.range=⊤ := LinearMap.range_eq_top.mpr fun v => ⟨B v,left v⟩
   rw [ran,finrank_top] at dim
   exact ⟨⟨T,m,G,point,by change R (S (a,m a))=0; rw [point,zero,map_zero],
-    mSm,sg,epi,uniform,by omega,graph,controlled⟩⟩
+    mSm,sg,epi,R,Rfull,RB,ContinuousLinearMap.ext formula,uniform,by omega,graph,controlled⟩⟩
 
 end ProjectedEquation
 
@@ -219,9 +223,9 @@ private theorem affineSlots_chart (u : Fin (h-1) → ℝ) : affineSlots basis j 
 /-- At each normalized representative the true affine tangent misses the
 radial direction. This gives an injective marked derivative directly in
 the coordinates used by the projector atlas. -/
-theorem normalizedMarkLift_radial {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+theorem normalizedMarkLift_of_ker_le_radial {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (k : ProjectorModel n h) (B : ((Fin (n/20) → ℝ)×V) →L[ℝ] Y)
-    (onlyRadial : B.ker=Submodule.span ℝ {(0,chartLeft basis j k.2)}) :
+    (onlyRadial : B.ker≤Submodule.span ℝ {(0,chartLeft basis j k.2)}) :
     Injective (B.comp (fderiv ℝ (normalizedMarkLift basis j) k)) := by
   let f := normalizedMarkLift (n := n) basis j
   let read (z : (Fin (n/20) → ℝ)×V) := (z.1,affineSlots basis j z.2)
@@ -239,8 +243,7 @@ theorem normalizedMarkLift_radial {Y : Type*} [NormedAddCommGroup Y] [NormedSpac
   apply LinearMap.ker_eq_bot.mp
   apply LinearMap.ker_eq_bot'.mpr
   intro du zero
-  have mem : fderiv ℝ f k du∈B.ker := zero
-  rw [onlyRadial] at mem
+  have mem := onlyRadial (show fderiv ℝ f k du∈B.ker from zero)
   obtain ⟨r,hr⟩ := Submodule.mem_span_singleton.mp mem
   have hrv := DFunLike.congr_fun kill du
   change pivot (fderiv ℝ f k du)=0 at hrv
@@ -251,6 +254,12 @@ theorem normalizedMarkLift_radial {Y : Type*} [NormedAddCommGroup Y] [NormedSpac
   have back := DFunLike.congr_fun left du
   change fderiv ℝ read (f k) (fderiv ℝ f k du)=du at back
   exact back.symm.trans (by rw [hv,map_zero])
+
+theorem normalizedMarkLift_radial {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (k : ProjectorModel n h) (B : ((Fin (n/20) → ℝ)×V) →L[ℝ] Y)
+    (onlyRadial : B.ker=Submodule.span ℝ {(0,chartLeft basis j k.2)}) :
+    Injective (B.comp (fderiv ℝ (normalizedMarkLift basis j) k)) :=
+  normalizedMarkLift_of_ker_le_radial basis j k B onlyRadial.le
 
 end Equatorial
 
