@@ -422,7 +422,7 @@ open scoped NNReal in
 /-- A finite transverse box and its Haar factor fix the numerator of the
 sampling bound before the scale and density are chosen. -/
 private theorem local_haar_sampling_finite_price (κ : ℝ≥0) (V : ℝ≥0∞)
-    (hV : V ≠ ∞) (c : ℝ) (hc : 0 < c) :
+    (hV : V ≠ (∞ : ℝ≥0∞)) (c : ℝ) (hc : 0 < c) :
     ∃ C : ℝ, 0 < C ∧ ∀ a : ℝ, 0 < a → ∀ D : ℝ≥0,
       ((D : ℝ≥0∞) * (κ : ℝ≥0∞)) * (V * (ENNReal.ofReal (a * c))⁻¹) ≤
         (D : ℝ≥0∞) * ENNReal.ofReal (C / a) := by
@@ -488,7 +488,10 @@ private theorem local_haar_sampling_source
     _ = (D : ℝ≥0∞) * m ((e ⁻¹' S) ∩ K) := by
       rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply' hK]
     _ ≤ (D : ℝ≥0∞) * m (e ⁻¹' (S ∩ box)) := by
-      exact mul_le_mul_right (measure_mono (fun v hv => ⟨hv.1, hbox (hKK₀ hv.2)⟩)) _
+      have hsub : (e ⁻¹' S) ∩ K ⊆ e ⁻¹' (S ∩ box) := by
+        intro v hv
+        exact ⟨hv.1, hbox (hKK₀ hv.2)⟩
+      exact mul_le_mul_right (measure_mono (μ := m) hsub) _
     _ = _ := by
       rw [hfactor (S ∩ box), Measure.smul_apply, smul_eq_mul,
         Measure.restrict_apply hS, mul_assoc]
@@ -634,8 +637,10 @@ theorem exists_local_haar_sampling_window
                 (D : ℝ≥0∞) * ENNReal.ofReal (C / a) *
                   ENNReal.ofReal (4 * (2 * (N : ℝ) + 3) * ε) := by
   have hd : d ≠ 0 := by
-    intro hd
-    simpa [hd] using hdir
+    intro hz
+    have h0 : ((0 : P), d) = (0 : P × E) :=
+      congrArg (fun v : E => ((0 : P), v)) hz
+    exact (lt_irrefl (0 : ℝ)) (by simpa only [h0, map_zero] using hdir)
   obtain ⟨Y, e, κ, T, hκ, hT, hline, hcover, hdom⟩ :=
     local_haar_sampling_source m hd hK₀
   let ν : Measure Y := Measure.addHaar
@@ -646,6 +651,7 @@ theorem exists_local_haar_sampling_window
   have hnorm (y : Y) (hy : y ∈ B) (t : ℝ) (ht : t ∈ Icc (-T) T) :
       ‖e.symm (y, t)‖ ≤ L := by
     have hy' : ‖(y : E)‖ ≤ T := by
+      rw [Submodule.norm_coe y]
       simpa only [B, Metric.mem_closedBall, dist_zero_right] using hy
     have ht' : |t| ≤ T := abs_le.mpr ht
     rw [hline]
@@ -656,7 +662,7 @@ theorem exists_local_haar_sampling_window
       _ = L := by dsimp only [L]; ring
   obtain ⟨Op, W, a₀, c, N, hOp, hp₀, hW, hx₀, ha₀, hc, hbuffer⟩ :=
     local_haar_sampling_buffer R p₀ x₀ d hU hbase hreg hdir L hL
-  have hV : ν B < ∞ := by
+  have hV : ν B < (∞ : ℝ≥0∞) := by
     exact (isCompact_closedBall (0 : Y) T).measure_lt_top
   obtain ⟨C, hC, hprice⟩ := local_haar_sampling_finite_price κ (ν B) hV.ne c hc
   refine ⟨Op, W, a₀, C, N, hOp, hp₀, hW, hx₀, ha₀, hC, ?_⟩
