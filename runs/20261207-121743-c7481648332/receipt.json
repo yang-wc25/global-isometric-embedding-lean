@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:25:09Z",
+  "commit_sha": "0cc9c030cf1be8bd8a25fd8f0c9f5648da4ac3ab",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "full",
+    "written": 271,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalCarrierGeometry",
+    "CriticalEmbedding.Convergence.PhysicalIntegerPriceBudget",
+    "CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets",
+    "CriticalEmbedding.Convergence.PhysicalTerminalShapeRows",
+    "CriticalEmbedding.Convergence.PhysicalBackwardTerminalEntry"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalCorrectionOrderClass",
+    "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.feedback_source_rows",
+    "CriticalEmbedding.Convergence.PhysicalCorrectionOrderAt.carrier_map_prices",
+    "CriticalEmbedding.Convergence.combinedPlacedIntegerReturn",
+    "CriticalEmbedding.Convergence.integerReturn_component_fees",
+    "CriticalEmbedding.Convergence.integerReturn_quartic_purchase",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance_at_order",
+    "CriticalEmbedding.Convergence.exists_waveform_terminal_entrance",
+    "CriticalEmbedding.Convergence.terminal_shape_synthesis_eq",
+    "CriticalEmbedding.Convergence.exists_four_part_terminal_row_floor",
+    "CriticalEmbedding.Convergence.exists_terminal_smoothed_shape_floor",
+    "CriticalEmbedding.Convergence.exists_paid_backward_terminal_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalCarrierGeometry.lean": {
+      "bytes": 31910,
+      "git_blob_sha": "5d85c5c2c02ce58828c66b460c9c64e8a72e6b5f"
+    },
+    "CriticalEmbedding/Convergence/PhysicalIntegerPriceBudget.lean": {
+      "bytes": 34503,
+      "git_blob_sha": "ab0fa7f1948bfd868fa34fe4ee003933def11237"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalReferenceJets.lean": {
+      "bytes": 49140,
+      "git_blob_sha": "c22fd9a6161a54990a865275bc4a7b3f028193bc"
+    },
+    "CriticalEmbedding/Convergence/PhysicalTerminalShapeRows.lean": {
+      "bytes": 31130,
+      "git_blob_sha": "05a734c2da166d603a0d21eab60ec0bdd87a352c"
+    },
+    "CriticalEmbedding/Convergence/PhysicalBackwardTerminalEntry.lean": {
+      "bytes": 34945,
+      "git_blob_sha": "811cf5d729787e7691ec967883c94f1d796308ab"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalCarrierGeometry CriticalEmbedding.Convergence.PhysicalIntegerPriceBudget CriticalEmbedding.Convergence.PhysicalTerminalReferenceJets CriticalEmbedding.Convergence.PhysicalTerminalShapeRows CriticalEmbedding.Convergence.PhysicalBackwardTerminalEntry",
+      "exit_code": 1,
+      "duration_sec": 384.16,
+      "output_bytes": 417265
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 459.31
+}
