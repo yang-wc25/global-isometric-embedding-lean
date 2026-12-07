@@ -1,0 +1,372 @@
+$ lake build CriticalEmbedding.ThirdBatch10.BufferedAffineCheck
+[exit=0 duration=6.67s]
+⚠ [2381/2515] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2382/2515] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2386/2515] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2696/2702] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2697/2702] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2698/2702] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2810/2812] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2812/2812] Built CriticalEmbedding.ThirdBatch10.BufferedAffineCheck (3.4s)
+Build completed successfully (2812 jobs).
+
+
+$ lake build CriticalEmbedding.ThirdBatch10.BufferedSubmersion
+[exit=0 duration=3.12s]
+⚠ [2381/2421] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2382/2421] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2386/2421] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2696/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2697/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2698/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2810/2811] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2811 jobs).
+
+
+$ lake env lean CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean
+[exit=0 duration=5.1s]
+@CriticalEmbedding.ThirdBatch10.bufferedAffineReplay.{uBufferedAffine,
+    vBufferedAffine} : ∀ {P : Type uBufferedAffine} [inst : NormedAddCommGroup.{uBufferedAffine} P]
+  [inst_1 :
+    @NormedSpace.{0, uBufferedAffine} Real P Real.normedField
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{uBufferedAffine} P inst)]
+  [inst_2 : MeasurableSpace.{uBufferedAffine} P]
+  [@BorelSpace.{uBufferedAffine} P
+      (@UniformSpace.toTopologicalSpace.{uBufferedAffine} P
+        (@PseudoMetricSpace.toUniformSpace.{uBufferedAffine} P
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{uBufferedAffine} P
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{uBufferedAffine} P inst))))
+      inst_2]
+  {Y : Type vBufferedAffine} [inst_4 : MeasurableSpace.{vBufferedAffine} Y]
+  (μ : @MeasureTheory.Measure.{vBufferedAffine} Y inst_4) {B : Set.{vBufferedAffine} Y},
+  @MeasurableSet.{vBufferedAffine} Y inst_4 B →
+    ∀ {lo hi a c : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+          ∀ (p : Y → P) (s₀ : Y → Real),
+            @Measurable.{vBufferedAffine, uBufferedAffine} Y P inst_4 inst_2 p →
+              @Measurable.{vBufferedAffine, 0} Y Real inst_4 Real.measurableSpace s₀ →
+                ∀ (r : Prod.{uBufferedAffine, 0} P Real → Real),
+                  (∀ (y : Y),
+                      @Membership.mem.{vBufferedAffine, vBufferedAffine} Y (Set.{vBufferedAffine} Y)
+                          (@Set.instMembership.{vBufferedAffine} Y) B y →
+                        ∀ (t : Real),
+                          @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder lo hi) t →
+                            @ContDiffAt.{0, uBufferedAffine, 0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                              (Prod.{uBufferedAffine, 0} P Real)
+                              (@Prod.normedAddCommGroup.{uBufferedAffine, 0} P Real inst Real.normedAddCommGroup)
+                              (@Prod.normedSpace.{0, uBufferedAffine, 0} Real P Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{uBufferedAffine} P inst)
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup) inst_1
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+                              Real Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+                                (@One.toOfNat1.{0} (WithTop.{0} ENat) (@WithTop.one.{0} ENat instOneENat)))
+                              r
+                              (@Prod.mk.{uBufferedAffine, 0} P Real (p y)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (s₀ y)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a t)))) →
+                    (∀ (y : Y),
+                        @Membership.mem.{vBufferedAffine, vBufferedAffine} Y (Set.{vBufferedAffine} Y)
+                            (@Set.instMembership.{vBufferedAffine} Y) B y →
+                          ∀ (t : Real),
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                (@Set.Icc.{0} Real Real.instPreorder lo hi) t →
+                              @LE.le.{0} Real Real.instLE c
+                                (@abs.{0} Real Real.lattice Real.instAddGroup
+                                  (@deriv.{0, 0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                                    Real Real.instAddCommGroup
+                                    (@Semiring.toModule.{0} Real
+                                      (@CommSemiring.toSemiring.{0} Real
+                                        (@Semifield.toCommSemiring.{0} Real
+                                          (@Field.toSemifield.{0} Real
+                                            (@NormedField.toField.{0} Real
+                                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                                  Real.denselyNormedField)))))))
+                                    (@UniformSpace.toTopologicalSpace.{0} Real
+                                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                                    (fun s => r (@Prod.mk.{uBufferedAffine, 0} P Real (p y) s))
+                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (s₀ y)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a t))))) →
+                      have σ :=
+                        @MeasureTheory.Measure.restrict.{vBufferedAffine} (Prod.{vBufferedAffine, 0} Y Real)
+                          (@Prod.instMeasurableSpace.{vBufferedAffine, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                          (@MeasureTheory.Measure.prod.{vBufferedAffine, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace) μ
+                            (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace))
+                          (@SProd.sprod.{vBufferedAffine, 0, vBufferedAffine} (Set.{vBufferedAffine} Y) (Set.{0} Real)
+                            (Set.{vBufferedAffine} (Prod.{vBufferedAffine, 0} Y Real))
+                            (@Set.instSProd.{vBufferedAffine, 0} Y Real) B (@Set.Icc.{0} Real Real.instPreorder lo hi));
+                      have Φ := fun z =>
+                        r
+                          (@Prod.mk.{uBufferedAffine, 0} P Real (p (@Prod.fst.{vBufferedAffine, 0} Y Real z))
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (s₀ (@Prod.fst.{vBufferedAffine, 0} Y Real z))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a
+                                (@Prod.snd.{vBufferedAffine, 0} Y Real z))));
+                      And
+                        (@AEMeasurable.{vBufferedAffine, 0} (Prod.{vBufferedAffine, 0} Y Real) Real Real.measurableSpace
+                          (@Prod.instMeasurableSpace.{vBufferedAffine, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                          Φ σ)
+                        (@LE.le.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                          (@Preorder.toLE.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                            (@PartialOrder.toPreorder.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                              (@MeasureTheory.Measure.instPartialOrder.{0} Real Real.measurableSpace)))
+                          (@MeasureTheory.Measure.map.{vBufferedAffine, 0} (Prod.{vBufferedAffine, 0} Y Real) Real
+                            (@Prod.instMeasurableSpace.{vBufferedAffine, 0} Y Real inst_4
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            Real.measurableSpace Φ σ)
+                          (@HSMul.hSMul.{0, 0, 0} ENNReal
+                            (@MeasureTheory.Measure.{0} Real
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            (@MeasureTheory.Measure.{0} Real
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            (@instHSMul.{0, 0} ENNReal
+                              (@MeasureTheory.Measure.{0} Real
+                                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                              (@MeasureTheory.Measure.instSMul.{0, 0} Real ENNReal
+                                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+                                (@instSMulOfMul.{0} ENNReal
+                                  (@Distrib.toMul.{0} ENNReal
+                                    (@instDistribOfSemiring.{0} ENNReal
+                                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                                ⋯))
+                            (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                              (@instHMul.{0} ENNReal
+                                (@Distrib.toMul.{0} ENNReal
+                                  (@instDistribOfSemiring.{0} ENNReal
+                                    (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                              (@DFunLike.coe.{vBufferedAffine + 1, vBufferedAffine + 1, 1}
+                                (@MeasureTheory.Measure.{vBufferedAffine} Y inst_4) (Set.{vBufferedAffine} Y)
+                                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{vBufferedAffine} Y inst_4) μ B)
+                              (@Inv.inv.{0} ENNReal ENNReal.instInv
+                                (ENNReal.ofReal
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a c))))
+                            (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace)))
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:77:80: warning: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:78:21: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:78:34: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:79:5: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:79:25: warning: Variable name `hs₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:80:5: warning: Variable name `hreg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hreg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean:81:5: warning: Variable name `hfloor` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hfloor
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+private theorem CriticalEmbedding.ThirdBatch10.bufferedAffineReplay.{u_1, u_2} : ∀ {P : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} P]
+  [inst_1 : @NormedSpace.{0, u_1} Real P Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)]
+  [inst_2 : MeasurableSpace.{u_1} P]
+  [@BorelSpace.{u_1} P
+      (@UniformSpace.toTopologicalSpace.{u_1} P
+        (@PseudoMetricSpace.toUniformSpace.{u_1} P
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} P
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst))))
+      inst_2]
+  {Y : Type u_2} [inst_4 : MeasurableSpace.{u_2} Y] (μ : @MeasureTheory.Measure.{u_2} Y inst_4) {B : Set.{u_2} Y},
+  @MeasurableSet.{u_2} Y inst_4 B →
+    ∀ {lo hi a c : Real},
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c →
+          ∀ (p : Y → P) (s₀ : Y → Real),
+            @Measurable.{u_2, u_1} Y P inst_4 inst_2 p →
+              @Measurable.{u_2, 0} Y Real inst_4 Real.measurableSpace s₀ →
+                ∀ (r : Prod.{u_1, 0} P Real → Real),
+                  (∀ (y : Y),
+                      @Membership.mem.{u_2, u_2} Y (Set.{u_2} Y) (@Set.instMembership.{u_2} Y) B y →
+                        ∀ (t : Real),
+                          @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                              (@Set.Icc.{0} Real Real.instPreorder lo hi) t →
+                            @ContDiffAt.{0, u_1, 0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                              (Prod.{u_1, 0} P Real)
+                              (@Prod.normedAddCommGroup.{u_1, 0} P Real inst Real.normedAddCommGroup)
+                              (@Prod.normedSpace.{0, u_1, 0} Real P Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} P inst)
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup) inst_1
+                                (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                  (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+                              Real Real.normedAddCommGroup
+                              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)
+                                (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+                              (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 1)
+                                (@One.toOfNat1.{0} (WithTop.{0} ENat) (@WithTop.one.{0} ENat instOneENat)))
+                              r
+                              (@Prod.mk.{u_1, 0} P Real (p y)
+                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (s₀ y)
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a t)))) →
+                    (∀ (y : Y),
+                        @Membership.mem.{u_2, u_2} Y (Set.{u_2} Y) (@Set.instMembership.{u_2} Y) B y →
+                          ∀ (t : Real),
+                            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                                (@Set.Icc.{0} Real Real.instPreorder lo hi) t →
+                              @LE.le.{0} Real Real.instLE c
+                                (@abs.{0} Real Real.lattice Real.instAddGroup
+                                  (@deriv.{0, 0} Real
+                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                                    Real Real.instAddCommGroup
+                                    (@Semiring.toModule.{0} Real
+                                      (@CommSemiring.toSemiring.{0} Real
+                                        (@Semifield.toCommSemiring.{0} Real
+                                          (@Field.toSemifield.{0} Real
+                                            (@NormedField.toField.{0} Real
+                                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                                  Real.denselyNormedField)))))))
+                                    (@UniformSpace.toTopologicalSpace.{0} Real
+                                      (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                                    (fun s => r (@Prod.mk.{u_1, 0} P Real (p y) s))
+                                    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (s₀ y)
+                                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a t))))) →
+                      have σ :=
+                        @MeasureTheory.Measure.restrict.{u_2} (Prod.{u_2, 0} Y Real)
+                          (@Prod.instMeasurableSpace.{u_2, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                          (@MeasureTheory.Measure.prod.{u_2, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace) μ
+                            (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace))
+                          (@SProd.sprod.{u_2, 0, u_2} (Set.{u_2} Y) (Set.{0} Real) (Set.{u_2} (Prod.{u_2, 0} Y Real))
+                            (@Set.instSProd.{u_2, 0} Y Real) B (@Set.Icc.{0} Real Real.instPreorder lo hi));
+                      have Φ := fun z =>
+                        r
+                          (@Prod.mk.{u_1, 0} P Real (p (@Prod.fst.{u_2, 0} Y Real z))
+                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                              (s₀ (@Prod.fst.{u_2, 0} Y Real z))
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a
+                                (@Prod.snd.{u_2, 0} Y Real z))));
+                      And
+                        (@AEMeasurable.{u_2, 0} (Prod.{u_2, 0} Y Real) Real Real.measurableSpace
+                          (@Prod.instMeasurableSpace.{u_2, 0} Y Real inst_4
+                            (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                          Φ σ)
+                        (@LE.le.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                          (@Preorder.toLE.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                            (@PartialOrder.toPreorder.{0} (@MeasureTheory.Measure.{0} Real Real.measurableSpace)
+                              (@MeasureTheory.Measure.instPartialOrder.{0} Real Real.measurableSpace)))
+                          (@MeasureTheory.Measure.map.{u_2, 0} (Prod.{u_2, 0} Y Real) Real
+                            (@Prod.instMeasurableSpace.{u_2, 0} Y Real inst_4
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            Real.measurableSpace Φ σ)
+                          (@HSMul.hSMul.{0, 0, 0} ENNReal
+                            (@MeasureTheory.Measure.{0} Real
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            (@MeasureTheory.Measure.{0} Real
+                              (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                            (@instHSMul.{0, 0} ENNReal
+                              (@MeasureTheory.Measure.{0} Real
+                                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace))
+                              (@MeasureTheory.Measure.instSMul.{0, 0} Real ENNReal
+                                (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Real Real.measureSpace)
+                                (@instSMulOfMul.{0} ENNReal
+                                  (@Distrib.toMul.{0} ENNReal
+                                    (@instDistribOfSemiring.{0} ENNReal
+                                      (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                                ⋯))
+                            (@HMul.hMul.{0, 0, 0} ENNReal ENNReal ENNReal
+                              (@instHMul.{0} ENNReal
+                                (@Distrib.toMul.{0} ENNReal
+                                  (@instDistribOfSemiring.{0} ENNReal
+                                    (@CommSemiring.toSemiring.{0} ENNReal ENNReal.instCommSemiring))))
+                              (@DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (@MeasureTheory.Measure.{u_2} Y inst_4) (Set.{u_2} Y)
+                                (fun x => ENNReal) (@MeasureTheory.Measure.instFunLike.{u_2} Y inst_4) μ B)
+                              (@Inv.inv.{0} ENNReal ENNReal.instInv
+                                (ENNReal.ofReal
+                                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a c))))
+                            (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace))) :=
+⋯
+'_private.CriticalEmbedding.ThirdBatch10.verification.«buffered-affine-candidate-02».BufferedAffineNativeVerification.0.CriticalEmbedding.ThirdBatch10.bufferedAffineReplay' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]

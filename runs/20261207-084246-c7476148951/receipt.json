@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:43:26Z",
+  "commit_sha": "c6fe13237df23654ded8265103246a7caf9ea71b",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch10.BufferedAffineCheck"
+  ],
+  "files": [
+    "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean"
+  ],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineCheck.lean",
+      "dst": "CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineCheck.lean -> CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean": {
+      "bytes": 3641,
+      "git_blob_sha": "e9fc94da849e187d92c7e12caf2ba0464702ac0d"
+    },
+    "CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean": {
+      "bytes": 3641,
+      "git_blob_sha": "e9fc94da849e187d92c7e12caf2ba0464702ac0d"
+    },
+    "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean": {
+      "bytes": 5884,
+      "git_blob_sha": "27d134db2ce06ab66cf3881a462e06cb6d44e6b9"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.BufferedAffineCheck",
+      "exit_code": 0,
+      "duration_sec": 6.67,
+      "output_bytes": 5094
+    },
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.BufferedSubmersion",
+      "exit_code": 0,
+      "duration_sec": 3.12,
+      "output_bytes": 5014
+    },
+    {
+      "cmd": "lake env lean CriticalEmbedding/ThirdBatch10/verification/buffered-affine-candidate-02/BufferedAffineNativeVerification.lean",
+      "exit_code": 0,
+      "duration_sec": 5.1,
+      "output_bytes": 24083
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 39.88
+}
