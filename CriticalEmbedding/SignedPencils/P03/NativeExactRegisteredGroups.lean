@@ -94,8 +94,9 @@ local notation "Jcost" => 13603*(Nat.sqrt n+1)
 
 /-- A physical residual agrees on every stress once its actual
 registered primitive columns agree with the original masked squares. -/
-theorem registered_residual_eq_exact_columns (A : Data) (β : OldLine n → Cov) (mask : OldLine n → ℝ)
-    (G : OldLine n → Y) (hcol : ∀ h : Fin ((n+1).choose 2), registeredPrimitiveResidual A h =
+theorem registered_residual_eq_exact_columns {Label : Type*} [Fintype Label]
+    (A : Data) (β : Label → Cov) (mask : Label → ℝ)
+    (G : Label → Y) (hcol : ∀ h : Fin ((n+1).choose 2), registeredPrimitiveResidual A h =
       ∑ j, originalMaskedSquareEntry (terminalCovectorBasis A.primal) β mask j h • G j) :
     A.residual=(exactColumnResidual (terminalCovectorBasis A.primal) β mask G).toLinearMap := by
   classical

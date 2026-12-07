@@ -23,7 +23,7 @@ variable {M : Type*} {n k : ℕ} [TopologicalSpace M] [CompactSpace M]
 
 /-- Isometric transport preserves the two inner products in the native
 uniform reserve, including when a weak coordinate vanishes. -/
-private theorem registered_pulse_norm_bounds (k : ℕ) :
+theorem registered_pulse_norm_bounds (k : ℕ) :
     ∃ c B : ℝ, 0<c ∧ 0<B ∧ ∀ (m N : ℕ) (data : Recipe M m k) (cols : InitialColumns M N m k)
       (F : M → Eu N) (state : State M N), cols.Valid (n:=n) data F → Carries (n:=n) F state →
       ∀ x θ, c ≤ ‖pulseK data cols state (x,θ)‖ ∧ ‖pulseK data cols state (x,θ)‖ ≤ B := by
