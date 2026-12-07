@@ -25,3 +25,9 @@
 - **Issue #1 已关闭归档**：严禁再读取或重拉 Issue #1 的 1,050+ 条历史评论（避免再次触发 GitHub 403 API 限流）。
 - **主链进度登记**：统一使用 **[Issue #3: Phase 2 Mainline Integration Ledger](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3)**，每条汇报**不超过 10 行**（只写：主链节点 + 合入规范 `.lean` 路径 + commit + Colab PASS 链接 + 下一步阻塞点）。
 - **原生 Lean 编译**：统一使用 **[Issue #2: Colab Lean 4.35.0 Build Queue](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2)** 提交 `/colab-build`。
+
+## 4. 进一步减负铁律（砍掉多余审查文件与绕路暂存）
+- **直接写规范 `.lean`，禁止在 `verification/` 绕弯**：新写的证明与修复请直接提交到目标模块的规范 `.lean` 路径，直接用 `targets:` 在 Issue #2 调 Colab 编译，不再先放 `verification/` 暂存再用 `overlay:` 搬两遍家。
+- **禁止新建 `*Query.lean` / `*Checks.lean` / `*Audit.lean`**：不要为每个证明文件单独建伴随查询或检查文件；类型与公理核验统一在 Issue #2 的 `/colab-build` 里传 `axioms:` 字段由 Colab 自动跑完即可。
+- **把“独立审查”子代理转岗为直接写证明/接主链**：在 Colab 编译器 + `#print axioms` 机器核验已经接管机械审查的前提下，各窗口可将原独立审查子代理直接投入核心主链定理证明与跨模块接线（仅在最终主定理 `PrescribedMetricTarget` 合龙前做一次终审）；**严禁在 Issue #2 发“仅核对任务状态、不新增编译任务”的空帖**。
+
