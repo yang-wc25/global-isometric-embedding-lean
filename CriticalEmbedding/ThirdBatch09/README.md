@@ -1931,3 +1931,40 @@ existing failures. The nineteen-head batch will be sent through the
 same Issue 2 service after those real source blockers change. Original
 22 accepted nodes are frozen. Theorem 1 and whole-repository build remain
 OPEN and work continues on the original material and endpoint chain.
+
+## MTJ1 next interface: one finite original angular menu
+
+Issue 3 comment 7493522094 freezes
+NormalMeanChart.exists_signed_menu_of_original_angular_candidates.
+Its complete Lean head and four-step DAG are recorded in the
+finite_original_menu_extension of this existing dependencies.json.
+No new source body is part of this freeze.
+
+At one fixed original D and center z, the input family consists of actual
+candidate menus, each with its original selected slot, possibly different
+angle space, compact Haar body and density. Every nonzero true kernel
+stress must have a positive reading on one of those original full
+covectors. The result chooses one finite set of original labels, returns
+an embedding pick so that no candidate is repeated, and assembles the
+same chosen laws and marks over their finite product. It explicitly
+retains the original kernel coordinates, dimension, pushforward laws,
+pointwise marks, complete covector columns and Signed of the same menu.
+
+The proof reuses the existing finite centered-moment selection once.
+Temporary Euclidean Riesz representatives express only its sign tests;
+their numerical margins or moment weights are not transferred to the
+actual menu. Deduplicate only that selected finite image. Apply MTJ's
+existing exact product-law/column theorem and its existing intrinsic sign
+criterion to the original PhysicalMeanMenu record. No new imports or
+parallel source structure are needed. Original candidate nonemptiness is
+explicit, including a zero-dimensional kernel. The positive-base-Haar
+requirement is the existing product theorem's input, while a selected
+original weighted law is still allowed to vanish.
+
+Original A/C still produce the actual full-direction candidate family,
+one native election, the spatial signed window and full source family.
+C71 starts from a finite signed table and thus remains the downstream
+window/regularity consumer. The three existing direct agents now divide
+the private finite extraction, exact common finite laws, and full public
+assembly. This does not change the existing nineteen-head source or its
+unverified native status, and it does not close the main theorem.

@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements nineteen canonical exports, including exact original angular-product laws/full columns, the same-menu intrinsic kernel sign criterion, actual native Gram-to-ground-energy positivity and strict positivity of the same full original angular column. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements nineteen canonical exports, including exact original angular-product laws/full columns, the same-menu intrinsic kernel sign criterion, actual native Gram-to-ground-energy positivity and strict positivity of the same full original angular column. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. One whole finite-original-candidate/product-menu assembly interface is frozen for the same delegated node; it is not a new accepted node.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -3366,6 +3366,66 @@
           "pointwise": "G.physical supplies the actual phaseRowGram condition. G.damping_definite pays nativeGaussianMass_pos. Original J, scalar and signed-window stress reading still pay strict positivity.",
           "status": "Concrete uncompiled original C caller fragment, no C source modification or duplicate wrapper."
         }
+      },
+      "finite_original_menu_extension": {
+        "status": "Exact complete public head and dependency order frozen before implementation; existing nineteen exports unchanged.",
+        "claim_comment": 7493522094,
+        "reuse_ref": "c5c4d3fd2cc988edc69cd1a137c410d6735ea2ec",
+        "public_name": "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+        "public_lean_interface": "open scoped NNReal ENNReal Classical in\ntheorem NormalMeanChart.exists_signed_menu_of_original_angular_candidates\n    {n k d : ℕ} {M Θ : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [Nonempty Θ]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    (D : NormalMeanChart S k F e σ) (z : E n) (hz : z ∈ D.domain)\n    (coords : (D.row z).ker ≃L[ℝ] E d)\n    (Z : Θ → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]\n    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]\n    (μ : ∀ i, Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]\n    (K : ∀ i, Set (Z i)) (compact : ∀ i, IsCompact (K i)) (positive : ∀ i, 0 < μ i (K i))\n    (w : ∀ i, K i → ℝ≥0) (cw : ∀ i, Continuous (w i))\n    (P₀ : ∀ i, PhysicalMeanMenu D z hz (K i)) (old : ∀ i, Fin (P₀ i).count)\n    (law : ∀ i, (P₀ i).law (old i) = (compactMaterialHaar (K i) (μ i)).withDensity\n      (fun θ ↦ (w i θ : ℝ≥0∞)))\n    (rich : ∀ τ : (D.row z).ker, τ ≠ 0 → ∃ i, 0 < (P₀ i).column (old i) (τ : S)) :\n    ∃ (N : ℕ) (_ : 0 < N) (pick : Fin N ↪ Θ),\n      let rect : Set ((i : Fin N) → Z (pick i)) := Set.univ.pi (fun i ↦ K (pick i))\n      let proj : ∀ i : Fin N, rect → K (pick i) := fun i θ ↦ ⟨θ.1 i, θ.2 i (Set.mem_univ i)⟩\n      let β := compactMaterialHaar rect (Measure.pi (fun i ↦ μ (pick i)))\n      let otherMass : Fin N → ℝ≥0 := fun i ↦ ∏ a ∈ Finset.univ.erase i, (μ (pick a) (K (pick a))).toNNReal\n      ∃ (P : PhysicalMeanMenu D z hz rect) (slot : Fin N ≃ Fin P.count),\n        P.dim = d ∧ HEq P.coordinates coords ∧ P.Signed ∧ ∀ i,\n          P.law (slot i) = β.withDensity (fun θ ↦ ((w (pick i) (proj i θ) / otherMass i : ℝ≥0) : ℝ≥0∞)) ∧\n          (P.law (slot i)).map (proj i) = (P₀ (pick i)).law (old (pick i)) ∧\n          P.mark (slot i) = (P₀ (pick i)).mark (old (pick i)) ∘ proj i ∧\n          P.column (slot i) = (P₀ (pick i)).column (old (pick i))",
+        "dag": [
+          {
+            "id": "MTJ1.FINITE.SIGN",
+            "depends": [
+              "InnerProductSpace.toDual_symm_apply",
+              "original fixed kernel coordinate inverse",
+              "original complete candidate covectors"
+            ],
+            "goal": "Convert only the sign tests to Euclidean Riesz coordinates. No original menu, law or numerical margin is changed."
+          },
+          {
+            "id": "MTJ1.FINITE.PICK",
+            "depends": [
+              "MTJ1.FINITE.SIGN",
+              "exists_finite_centered_moment_menu",
+              "finite-image reindexing"
+            ],
+            "goal": "Use the existing finite selection exactly once, then deduplicate its finite image to give an embedding of the selected original candidate labels, positive count and full intrinsic sign coverage."
+          },
+          {
+            "id": "MTJ1.FINITE.PRODUCT",
+            "depends": [
+              "MTJ1.FINITE.PICK",
+              "NormalMeanChart.originalAngularProduct_columns",
+              "compactMaterialHaar_weight_finite"
+            ],
+            "goal": "Use those selected original factor Haar bodies, densities, marks and integrability certificates; produce the actual common finite laws with their exact pushforwards and complete covector identities."
+          },
+          {
+            "id": "MTJ1.FINITE.MENU",
+            "depends": [
+              "MTJ1.FINITE.PRODUCT",
+              "PhysicalMeanMenu",
+              "PhysicalMeanMenu.signed_iff_kernel_column"
+            ],
+            "goal": "Fill the existing menu record with the same original coordinates and pulled-back marks, then prove Signed for that same menu. Export dimension and all identities explicitly."
+          }
+        ],
+        "roles": {
+          "audit": "Write the private once-only finite selection of actual covectors, including deduplication and zero-dimensional behavior.",
+          "reuse_bridge": "Write the exact common-law finite-measure proof and original product identities needed by the existing menu record; retain original marks and all typeclass instances.",
+          "proof": "Write the complete frozen public assembly, using the other two components and existing MTJ16/17."
+        },
+        "constraints": [
+          "No new imports, source record, separate menu-constructor API or other-owner edit",
+          "No inner product on S, metric symmetry, isometric kernel coordinates or positive kernel dimension",
+          "Nonempty original eligible candidate family remains explicit, as the original menu requires a positive count even in zero kernel dimension",
+          "Original compact unweighted Haar bases have positive mass; each original weighted law may still be zero",
+          "Do not reuse the temporary Riesz vector's numerical margins or moment weights as those of the actual final menu"
+        ],
+        "actual_consumer": "P0 i may be the original Gi.fiberMenu with its original old slot and fiberMenu_column law identity. The nineteen-head strict original-column result supplies rich from actual signed physical windows; the current theorem does not invent that upstream coverage.",
+        "overlap_boundary": "C71 already starts from a finite signed menu and proves a signed window and selected-label regularity. C's actual source-family production and A's one native raw election remain theirs. This interface only joins the existing original candidate columns to one fixed finite product menu at a center.",
+        "native_status": "No proof body for this extension has yet been written or run. The previous nineteen-head source remains uncompiled due to known upstream failures."
       }
     }
   ],
