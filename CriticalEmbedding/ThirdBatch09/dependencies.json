@@ -3062,6 +3062,25 @@
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
         "consequence": "Continue same-scope producer proofs and owner handoffs; no repeated MTJ build against identical B blockers."
+      },
+      "coordinate_readout_extension": {
+        "status": "phase-one exact same-menu scalar interface frozen before implementation; same MTJ1 module",
+        "public_name": "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+        "lean_signature": "theorem PhysicalMeanMenu.intensity_eq_in_coordinates\n    {n k : ℕ} {M Ω : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}\n    (P₀ : PhysicalMeanMenu D z hz Ω) (sign : P₀.Signed)\n    {d l : ℕ} (slot : Fin l ≃ Fin P₀.count)\n    (coords : (D.row z).ker ≃L[ℝ] E d)\n    (base mask : ℝ) (target : StrongDual ℝ S) (u : Fin l) :\n    let V := fun j : Fin l ↦ coords (D.projectMean z hz (P₀.column (slot j)))\n    let y := coords (D.projectMean z hz target)\n    P₀.intensity base mask target (slot u) =\n      base * Real.exp (inner ℝ (V u) (matrixExponentialMomentInverse V 0)) +\n      mask^2 * inner ℝ (V u) ((matrixExponentialHessian V 0).inverse y)",
+        "dependencies": [
+          "The original menu gives the same full columns, projectMean, Signed configuration, positive weights and Gram coefficients.",
+          "Use T = original coordinates inverse followed by the new coordinates; allow any invertible continuous linear change, not only an isometry.",
+          "The finite slot equivalence reindexes the same menu; the real adjoint pairs old and new vectors and preserves Signed.",
+          "Finite-sum expansion gives M_new(x)=T(M_old(T* x)) and H_new(0)x=T(H_old(0)(T* x)).",
+          "Original zero-moment uniqueness and the original invertible Gram operator identify the multipliers after applying T*.",
+          "Pairing with each actual column gives the same positive weight and same Gram coefficient, then the exact original intensity formula."
+        ],
+        "constraints": [
+          "No new menu, law, full angular column, target, Jacobian, physical scale or primitive fee.",
+          "No positive kernel dimension, orthogonal basis or globally smooth coordinate choice.",
+          "The angular parameter space needs only its original measurable-space structure.",
+          "This is pointwise coordinate invariance; actual guard/mask germs, local menu identification, closed-domain extension and early uniform pricing remain separate producer obligations."
+        ]
       }
     }
   ],

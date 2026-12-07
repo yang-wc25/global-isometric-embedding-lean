@@ -1027,3 +1027,44 @@ Replace the right-hand side of hA at line 193 by:
 Every original concrete operator is retained. This does not resolve other
 files' errors, and the failed run's recovery output containing sorryAx is
 not an accepted axiom result. Theorem1 and the full build remain OPEN.
+
+## MTJ1 continued: actual menu readouts in local coordinates (frozen interface)
+
+This next exact interface is frozen before its body. It remains in the
+same MTJ1 module and refers directly to the original PhysicalMeanMenu.
+It permits a finite reindexing of the same columns and any continuous
+linear equivalence on the same kernel fiber.
+
+~~~lean
+theorem PhysicalMeanMenu.intensity_eq_in_coordinates
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}
+    (P₀ : PhysicalMeanMenu D z hz Ω) (sign : P₀.Signed)
+    {d l : ℕ} (slot : Fin l ≃ Fin P₀.count)
+    (coords : (D.row z).ker ≃L[ℝ] E d)
+    (base mask : ℝ) (target : StrongDual ℝ S) (u : Fin l) :
+    let V := fun j : Fin l ↦ coords (D.projectMean z hz (P₀.column (slot j)))
+    let y := coords (D.projectMean z hz target)
+    P₀.intensity base mask target (slot u) =
+      base * Real.exp (inner ℝ (V u) (matrixExponentialMomentInverse V 0)) +
+      mask^2 * inner ℝ (V u) ((matrixExponentialHessian V 0).inverse y)
+~~~
+
+Let T be the old coordinate inverse followed by coords. The finite sum
+and real adjoint give M_new(x)=T(M_old(T* x)); the same computation at
+zero gives H_new(0)x=T(H_old(0)(T* x)). Invertibility of T transfers Signed.
+The existing zero-moment uniqueness identifies the exponential multiplier
+after T*, and the existing Gram inverse identifies the signed-solve
+multiplier. The adjoint pairing then gives each original scalar coefficient.
+
+This pointwise argument does not require coordinates to depend smoothly
+on the center, does not impose an orientation or a positive kernel
+dimension, and does not change any material law or column. It permits
+the actual caller to use smooth local kernel coordinates. That caller
+must still identify the local menu grouping and provide the true
+guard/mask scalar germs and an adequate extension window. The already
+recorded primitive and native-build gaps remain unchanged.
