@@ -1,5 +1,6 @@
 import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
 import CriticalEmbedding.Endpoint.AngularTaylorCubature
+import CriticalEmbedding.Endpoint.AngularGaussianSourceRows
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
@@ -1947,5 +1948,899 @@ theorem prepaid_chirped_stress_price (S : ℕ) (m : ℝ) (H : Matrix ι ι ℂ)
     exact amplitude f (by rw [eq]; exact mem) degree
   exact finite_observer_stress_price S m H z x car conn dir regular d b small w C₀ F hc
     (mul_nonneg hc' (pow_nonneg (by positivity) _)) vs length canceled ca di ga waves
+
+/-!
+## Spatial derivatives of the uncancelled stress
+
+The integral form of the remainder differentiates the source, not the
+pointwise estimate. The tensor in the integrand is the actual derivative
+of the corresponding carrier, directional, or connection matrix.
+-/
+section SpatialRemainderJets
+open CriticalEmbedding.Convergence CriticalEmbedding.Endpoint CriticalEmbedding.Phase1 GlobalEmbedding.Paper MeasureTheory GlobalEmbedding.Offline
+open scoped ContDiff Topology NNReal ENNReal
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+variable {n : ℕ}
+local notation "X₀" => E n
+local notation "Pos" => {t : ℝ // 0<t}
+def rayUnit : Pos := ⟨1,zero_lt_one⟩
+
+/-- A pointwise observer budget includes every genuine spatial derivative
+through J, with the open neighborhood used solely for differentiability. -/
+abbrev SpatialObserverJet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : ℕ) (x : X₀) (f : X₀ → V) (C : ℝ) :=
+  ForcingJet J rayUnit univ {x} f C
+
+private theorem atJet_iff {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (J : ℕ) (x : X₀)
+    (f : X₀ → V) (C : ℝ) :
+    SpatialObserverJet J x f C ↔ ContDiff ℝ ∞ f ∧ 0≤C ∧ ∀ k≤J,‖iteratedFDeriv ℝ k f x‖≤C := by
+  constructor
+  · intro h
+    exact ⟨contDiffOn_univ.mp h.smooth,h.budget.2.1,fun k hk => by
+      simpa only [rayUnit,one_pow,one_mul] using h.budget.2.2 k hk x (mem_singleton x)⟩
+  · rintro ⟨sf,hC,fee⟩
+    refine ⟨sf.contDiffOn,sf.contDiffOn.of_le (by simp),hC,?_⟩
+    intro k hk z hz
+    have eq : z=x := Set.mem_singleton_iff.mp hz
+    subst z
+    simpa only [rayUnit,one_pow,one_mul] using fee k hk
+
+private theorem atJet_identity (J : ℕ) (x : X₀) :
+    SpatialObserverJet J x (fun y : X₀ => y) (1+‖x‖) := by
+  apply (atJet_iff ..).2
+  refine ⟨contDiff_id,by positivity,?_⟩
+  intro k _
+  match k with
+  | 0 => simp only [norm_iteratedFDeriv_zero]; linarith
+  | 1 =>
+    rw [norm_iteratedFDeriv_one,fderiv_id]
+    exact ContinuousLinearMap.norm_id_le.trans (by linarith [norm_nonneg x])
+  | k+2 =>
+    have constant : fderiv ℝ (id : X₀ → X₀) = fun _ => ContinuousLinearMap.id ℝ X₀ :=
+      funext fun _ => fderiv_id
+    change ‖iteratedFDeriv ℝ ((k+1)+1) (id : X₀ → X₀) x‖≤_
+    rw [← norm_iteratedFDeriv_fderiv,constant,iteratedFDeriv_const_of_ne (Nat.succ_ne_zero k) _,Pi.zero_apply,norm_zero]
+    positivity
+
+private theorem atJet_realScale {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {J : ℕ} {x : X₀} {f : X₀ → V} {C : ℝ} (a : ℝ) (h : SpatialObserverJet J x f C) :
+    SpatialObserverJet J x (fun y => a • f y) (|a|*C) := ForcingJet.scale isOpen_univ (subset_univ _) a h
+
+private theorem atJet_linear {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {x : X₀} {f : X₀ → V} {C : ℝ}
+    (L : V →L[ℝ] W) (one : ‖L‖≤1) (h : SpatialObserverJet J x f C) : SpatialObserverJet J x (L ∘ f) C :=
+  (ForcingJet.linear isOpen_univ (subset_univ _) L h).increase
+    (mul_le_of_le_one_left h.budget.2.1 one)
+
+private theorem atJet_operator {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {J : ℕ} {x : X₀} {A : X₀ → V →L[ℝ] W}
+    {f : X₀ → V} {C F : ℝ} (a : SpatialObserverJet J x A C) (v : SpatialObserverJet J x f F) :
+    SpatialObserverJet J x (fun y => A y (f y)) ((2:ℝ)^J*C*F) :=
+  ForcingJet.bilinear isOpen_univ (subset_univ _) (ContinuousLinearMap.id ℝ _) ContinuousLinearMap.norm_id_le a v
+
+/-- Successively apply the tensor to its k actual arguments. This proves
+the polynomial-in-direction loss for all J spatial derivatives with
+no componentwise polarization identity. -/
+theorem spatial_diagonal_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J : ℕ) (x : X₀) (v : X₀ → X₀) {P : ℝ} (vp : SpatialObserverJet J x v P)
+    (s : ℕ) (T : X₀ → X₀ [×s]→L[ℝ] V) {C : ℝ} (tp : SpatialObserverJet J x T C) :
+    SpatialObserverJet J x (fun y => T y (fun _ => v y)) (C*((2:ℝ)^J*P)^s) := by
+  induction s generalizing C with
+  | zero =>
+    let ev := (continuousMultilinearCurryFin0 ℝ X₀ V).toContinuousLinearEquiv.toContinuousLinearMap
+    have one : ‖ev‖≤1 := (continuousMultilinearCurryFin0 ℝ X₀ V).toLinearIsometry.norm_toContinuousLinearMap_le
+    have p := atJet_linear ev one tp
+    simp only [pow_zero,mul_one]
+    apply ForcingJet.congr isOpen_univ (subset_univ _) p
+    intro y _
+    change T y _ = T y 0
+    exact congrArg (T y) (Subsingleton.elim _ _)
+  | succ s ih =>
+    let curry := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V).toContinuousLinearEquiv.toContinuousLinearMap
+    have one : ‖curry‖≤1 :=
+      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s+1) => X₀) V).toLinearIsometry.norm_toContinuousLinearMap_le
+    have curried := atJet_operator (atJet_linear curry one tp) vp
+    have evaluated := ih (fun y => curry (T y) (v y)) curried
+    apply ForcingJet.congr isOpen_univ (subset_univ _) (evaluated.increase (le_of_eq (by rw [pow_succ]; ring)))
+    intro y _
+    change T y _ = T y (Fin.cons (v y) (fun _ => v y))
+    apply congrArg (T y)
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+
+/-- Derivatives hitting the s-th physical tensor gain one factor of the
+actual affine dilation t*d*l. Their only raw demand is order s+k at
+z+t*d*l*x. -/
+theorem affine_source_tensor_jet {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (J s beta : ℕ) (q : X₀ → V) (sq : ContDiff ℝ ∞ q) (z x : X₀)
+    (d b : Pos) (small : (d:ℝ)≤b) (l t : ℝ) (ht : t ∈ Icc 0 1) (C : ℝ) (hC : 0≤C)
+    (raw : ∀ k≤J,(b:ℝ)^(beta+k)*‖iteratedFDeriv ℝ (s+k) q (z+(t*(d:ℝ)*l) • x)‖≤C) :
+    SpatialObserverJet J x (fun y => (b:ℝ)^beta • iteratedFDeriv ℝ s q (z+(t*(d:ℝ)*l) • y))
+      (C*(max 1 |l|)^J) := by
+  let L := (t*(d:ℝ)*l) • ContinuousLinearMap.id ℝ X₀
+  let F := iteratedFDeriv ℝ s q
+  have regular : ContDiff ℝ ∞ F := sq.iteratedFDeriv_right (by simp)
+  have smooth : ContDiff ℝ ∞ (fun y : X₀ => F (z+L y)) := regular.comp (contDiff_const.add L.contDiff)
+  obtain ⟨hlo,hhi⟩ := ht
+  let θ := max 1 |l|
+  have hθ : 1≤θ := le_max_left .. 
+  have hL : ‖L‖≤(b:ℝ)*θ := calc
+    _ ≤ |t*(d:ℝ)*l|*1 := by
+      rw [norm_smul,Real.norm_eq_abs]
+      exact mul_le_mul_of_nonneg_left ContinuousLinearMap.norm_id_le (abs_nonneg _)
+    _ ≤ _ := by
+      rw [mul_one,abs_mul,abs_mul,abs_of_nonneg hlo,abs_of_pos d.property]
+      exact mul_le_mul (by nlinarith [mul_nonneg (sub_nonneg.mpr hhi) d.property.le] :
+        t*(d:ℝ)≤(b:ℝ)) (le_max_right ..) (abs_nonneg _) b.property.le
+  apply (atJet_iff ..).2
+  refine ⟨smooth.const_smul _,mul_nonneg hC (pow_nonneg (zero_le_one.trans hθ) _),?_⟩
+  intro k hk
+  have sc := iteratedFDeriv_const_smul_apply' (smooth.contDiffAt.of_le (show (k:ℕ∞ω)≤∞ by simp)) (a:=(b:ℝ)^beta)
+  change ‖iteratedFDeriv ℝ k (fun y => (b:ℝ)^beta • F (z+L y)) x‖ ≤ _
+  rw [sc,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg b.property.le _),
+    material_affine_slice_jet F regular z L x k]
+  have op := (iteratedFDeriv ℝ k F (z+L x)).norm_compContinuousLinearMap_le (fun _ : Fin k => L)
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at op
+  calc
+    _ ≤ (b:ℝ)^beta*(‖iteratedFDeriv ℝ k F (z+L x)‖*((b:ℝ)*θ)^k) :=
+      mul_le_mul_of_nonneg_left (op.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hL _) (norm_nonneg _))) (pow_nonneg b.property.le _)
+    _ = ((b:ℝ)^(beta+k)*‖iteratedFDeriv ℝ (s+k) q (z+(t*(d:ℝ)*l) • x)‖)*θ^k := by
+      simp only [F,material_jet_tower_norm,L,ContinuousLinearMap.smul_apply,ContinuousLinearMap.id_apply,
+        pow_add,mul_pow,Nat.add_comm k s]
+      ring
+    _ ≤ C*θ^J := mul_le_mul (raw k hk) (pow_le_pow_right₀ hθ hk) (pow_nonneg (zero_le_one.trans hθ) _) hC
+
+private abbrev RayParameter := Icc (0:ℝ) 1
+
+private def segmentLaw : Measure RayParameter := Measure.comap Subtype.val volume
+
+private theorem segmentLaw_mass : segmentLaw univ=1 := by
+  rw [segmentLaw,Measure.comap_subtype_coe_apply measurableSet_Icc,Set.image_univ,Subtype.range_coe,
+    Real.volume_Icc]
+  norm_num
+
+private instance : IsFiniteMeasure segmentLaw := ⟨by rw [segmentLaw_mass]; simp⟩
+
+private def rayObservation (J : ℕ) (F : ℝ × X₀ → ℂ) (sf : ContDiff ℝ ∞ F) :
+    NativeMeanObservation RayParameter X₀ ℂ J where
+  domain := univ
+  openDomain := isOpen_univ
+  window := ∅
+  compact := isCompact_empty
+  inside := empty_subset _
+  field := fun t y => F (t.val,y)
+  regular := fun _ => (sf.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
+  joint := fun k _ =>
+    ((spatial_slice_jet_continuous F sf k).comp
+      ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)).continuousOn
+
+private theorem rayObservation_mean (J : ℕ) (F : ℝ × X₀ → ℂ) (sf : ContDiff ℝ ∞ F) :
+    (rayObservation J F sf).mean segmentLaw = fun y => ∫ t in (0:ℝ)..1,F (t,y) := by
+  funext y
+  change (∫ t : RayParameter,F (t.val,y) ∂(Measure.comap Subtype.val volume))=_
+  rw [integral_subtype_comap measurableSet_Icc (fun t => F (t,y)),integral_Icc_eq_integral_Ioc,
+    intervalIntegral.integral_of_le zero_le_one]
+
+/-- Differentiate the genuine ray integral with its one-dimensional probability
+measure. The input controls the integrand separately at each physical ray
+parameter and each derivative order. -/
+theorem segment_average_spatial_jet (J : ℕ) (x : X₀) (F : ℝ × X₀ → ℂ)
+    (sf : ContDiff ℝ ∞ F) (C : ℝ) (hc : 0≤C)
+    (paid : ∀ t ∈ Icc (0:ℝ) 1,SpatialObserverJet J x (fun y => F (t,y)) C) :
+    SpatialObserverJet J x (fun y => ∫ t in (0:ℝ)..1,F (t,y)) C := by
+  apply (atJet_iff ..).2
+  refine ⟨contDiff_infty.mpr (fun k => ?_),hc,?_⟩
+  · rw [← rayObservation_mean k F sf]
+    exact contDiffOn_univ.mp ((rayObservation k F sf).mean_regular segmentLaw)
+  · intro k hk
+    let A := rayObservation J F sf
+    rw [← rayObservation_mean J F sf,A.mean_jet segmentLaw k (by omega) (show x∈A.domain from mem_univ _)]
+    have h := norm_integral_le_of_norm_le_const (μ:=segmentLaw) (f:=A.jet k x)
+      (Filter.Eventually.of_forall (fun t => ((atJet_iff ..).1 (paid t.val t.property)).2.2 k hk))
+    simpa only [Measure.real,segmentLaw_mass,ENNReal.toReal_one,mul_one] using h
+
+private theorem diagonal_smooth {T V : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (v : T → X₀) (sv : ContDiff ℝ ∞ v) (k : ℕ)
+    (f : T → X₀ [×k]→L[ℝ] V) (sf : ContDiff ℝ ∞ f) :
+    ContDiff ℝ ∞ (fun y => f y (fun _ => v y)) := by
+  induction k with
+  | zero =>
+    have h := (continuousMultilinearCurryFin0 ℝ X₀ V).toContinuousLinearEquiv.contDiff.comp sf
+    apply contDiffOn_univ.mp
+    apply h.contDiffOn.congr
+    intro y _
+    change f y _ = f y 0
+    exact congrArg (f y) (Subsingleton.elim _ _)
+  | succ k ih =>
+    let L := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k+1) => X₀) V
+    have h := ih _ ((L.toContinuousLinearEquiv.contDiff.comp sf).clm_apply sv)
+    apply contDiffOn_univ.mp
+    apply h.contDiffOn.congr
+    intro y _
+    change f y _ = f y (Fin.cons (v y) (fun _ => v y))
+    apply congrArg (f y)
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+
+/-- The width power has already been removed from every direction argument;
+no inverse power of d multiplies the derivatives of the integrand. -/
+def spatialRayIntegrand (k : ℕ) (q : X₀ → ℂ) (z : X₀) (d l : ℝ) (p : ℝ × X₀) : ℂ :=
+  (1-p.1)^k • iteratedFDeriv ℝ (k+1) q (z+(p.1*d*l) • p.2) (fun _ => l • p.2)
+
+theorem spatialRayIntegrand_smooth (k : ℕ) (q : X₀ → ℂ) (sq : ContDiff ℝ ∞ q)
+    (z : X₀) (d l : ℝ) : ContDiff ℝ ∞ (spatialRayIntegrand k q z d l) := by
+  have arg : ContDiff ℝ ∞ (fun p : ℝ × X₀ => z+(p.1*d*l) • p.2) :=
+    contDiff_const.add (((contDiff_fst.mul contDiff_const).mul contDiff_const).smul contDiff_snd)
+  exact ((contDiff_const.sub contDiff_fst).pow k).smul (diagonal_smooth _ (contDiff_snd.const_smul l)
+    (k+1) _ ((sq.iteratedFDeriv_right (m:=∞) (i:=k+1) (by simp)).comp arg))
+
+/-- Signed integral formula for the very entry subtracted in the recursion.
+Both evaluations use the same center, material matrix, and observer direction. -/
+theorem matrixTail_eq_spatial_integral (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : X₀)
+    (d : Pos) (k : ℕ) (a : κ) (j : ν)
+    (reg : ∀ t ∈ Icc (0:ℝ) 1,ContDiffAt ℝ (k+1) (fun y => q y a j)
+      (z+t • ((d:ℝ) • ((Real.sqrt (2*m))⁻¹ • x)))) :
+    matrixTail m q z x d (k+1) a j = (k.factorial:ℝ)⁻¹ •
+      ∫ t in (0:ℝ)..1,spatialRayIntegrand k (fun y => q y a j) z d (Real.sqrt (2*m))⁻¹ (t,x) := by
+  let l := (Real.sqrt (2*m))⁻¹
+  let v := l • x
+  let g := fun y => q y a j
+  let F := spatialRayIntegrand k g z d l
+  have line := map_add_eq_sum_add_integral_iteratedFDeriv reg
+  change g (z+(d:ℝ) • v) = frechetTaylor g k z ((d:ℝ) • v) +
+    (k.factorial:ℝ)⁻¹ • ∫ t in (0:ℝ)..1,(1-t)^k • iteratedFDeriv ℝ (k+1) g
+      (z+t • ((d:ℝ) • v)) (fun _ => (d:ℝ) • v) at line
+  have scale (t : ℝ) :
+      (1-t)^k • iteratedFDeriv ℝ (k+1) g (z+t • ((d:ℝ) • v)) (fun _ => (d:ℝ) • v) =
+      (d:ℝ)^(k+1) • F (t,x) := by
+    let T := iteratedFDeriv ℝ (k+1) g (z+t • ((d:ℝ) • v))
+    have e := T.toMultilinearMap.map_smul_univ (fun _ : Fin (k+1) => (d:ℝ)) (fun _ => v)
+    change T (fun _ => (d:ℝ) • v)=_ at e
+    simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at e
+    change (1-t)^k • T (fun _ => (d:ℝ) • v)=_
+    rw [e,smul_comm]
+    dsimp only [T,F,spatialRayIntegrand,v]
+    simp only [smul_smul,mul_assoc]
+  simp_rw [scale] at line
+  rw [intervalIntegral.integral_smul,frechetTaylor_eq_ray] at line
+  simp only [matrixTail,observedTail,matrixTaylor_eval]
+  rw [← smul_smul]
+  change (((d:ℝ):ℂ)^(k+1))⁻¹ * (g (z+(d:ℝ) • v) -
+    ∑ i ∈ Finset.range (k+1),((d:ℝ):ℂ)^i*rayCoefficient g z v i) = _
+  rw [line,add_sub_cancel_left]
+  simp only [Complex.real_smul,Complex.ofReal_pow]
+  field_simp [Complex.ofReal_ne_zero.mpr d.property.ne'] <;> ring
+
+/-- The full spatial jet cost of the width-divided matrix remainder.
+Each derivative either acts on a diagonal argument or raises the raw
+derivative order of q. -/
+theorem matrixTail_spatial_jet (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : X₀)
+    (d b : Pos) (small : (d:ℝ)≤b) (J k beta : ℕ) (C : ℝ) (hc : 0≤C) (a : κ) (j : ν)
+    (sq : ContDiff ℝ ∞ (fun y => q y a j))
+    (raw : ∀ t ∈ Icc (0:ℝ) 1,∀ h≤J,(b:ℝ)^(beta+h)*
+      ‖iteratedFDeriv ℝ (k+h) (fun y => q y a j)
+        (z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x)‖≤C) :
+    let l := (Real.sqrt (2*m))⁻¹
+    SpatialObserverJet J x (fun y => (b:ℝ)^beta • matrixTail m q z y d k a j)
+      (C*(max 1 |l|)^J*((2:ℝ)^J*(max 1 |l|)*(1+‖x‖))^k) := by
+  intro l
+  let g := fun y => q y a j
+  let D := (2:ℝ)^J*(max 1 |l|)*(1+‖x‖)
+  have hD : 0≤D := by dsimp [D]; positivity
+  have ht : (0:ℝ)≤max 1 |l| := zero_le_one.trans (le_max_left ..)
+  have hF : 0≤C*(max 1 |l|)^J := mul_nonneg hc (pow_nonneg ht _)
+  cases k with
+  | zero =>
+    have p := affine_source_tensor_jet J 0 beta g sq z x d b small l 1 (by simp) C hc (raw 1 (by simp))
+    let ev := (continuousMultilinearCurryFin0 ℝ X₀ ℂ).toContinuousLinearEquiv.toContinuousLinearMap
+    have one : ‖ev‖≤1 := (continuousMultilinearCurryFin0 ℝ X₀ ℂ).toLinearIsometry.norm_toContinuousLinearMap_le
+    have h := atJet_linear ev one p
+    apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase (by simp))
+    intro y _
+    simp [matrixTail_zero,ev,g,Function.comp_def,l]
+  | succ k =>
+    let F := fun p : ℝ × X₀ => (b:ℝ)^beta • spatialRayIntegrand k g z d l p
+    have sf : ContDiff ℝ ∞ F := (spatialRayIntegrand_smooth k g sq z d l).const_smul _
+    let C₁ := C*(max 1 |l|)^J*D^(k+1)
+    have nonneg : 0≤C₁ := mul_nonneg hF (pow_nonneg hD _)
+    have at_t (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+        SpatialObserverJet J x (fun y => F (t,y)) C₁ := by
+      have tp := affine_source_tensor_jet J (k+1) beta g sq z x d b small l t ht C hc (raw t ht)
+      have vp := atJet_realScale l (atJet_identity J x)
+      have diag := spatial_diagonal_jet J x (fun y => l • y) vp (k+1) _ tp
+      have cap : (2:ℝ)^J*(|l|*(1+‖x‖))≤D := by
+        dsimp only [D]
+        rw [mul_assoc]
+        gcongr
+        exact le_max_right .. 
+      have diag' := diag.increase (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) cap _) hF)
+      have weight : |(1-t)^k|≤1 := by
+        rw [abs_of_nonneg (pow_nonneg (sub_nonneg.mpr ht.2) _)]
+        exact pow_le_one₀ (sub_nonneg.mpr ht.2) (by linarith [ht.1])
+      have p := (atJet_realScale ((1-t)^k) diag').increase (mul_le_of_le_one_left nonneg weight)
+      apply ForcingJet.congr isOpen_univ (subset_univ _) p
+      intro y _
+      change (b:ℝ)^beta • ((1-t)^k • _) = (1-t)^k • ((b:ℝ)^beta • _)
+      rw [smul_comm]
+    have mean := segment_average_spatial_jet J x F sf C₁ nonneg at_t
+    have fac : (1:ℝ)≤k.factorial := by exact_mod_cast Nat.factorial_pos k
+    have one : |(k.factorial:ℝ)⁻¹|≤1 := by
+      rw [abs_of_pos (inv_pos.mpr (zero_lt_one.trans_le fac))]
+      exact inv_le_one_of_one_le₀ fac
+    have fee := (atJet_realScale (k.factorial:ℝ)⁻¹ mean).increase (mul_le_of_le_one_left nonneg one)
+    apply ForcingJet.congr isOpen_univ (subset_univ _) fee
+    intro y _
+    rw [matrixTail_eq_spatial_integral m q z y d k a j (fun _ _ => sq.contDiffAt.of_le (by simp))]
+    change (b:ℝ)^beta • ((k.factorial:ℝ)⁻¹ • _) =
+      (k.factorial:ℝ)⁻¹ • (∫ t in (0:ℝ)..1,(b:ℝ)^beta • spatialRayIntegrand k g z d l (t,y))
+    rw [intervalIntegral.integral_smul,smul_comm]
+
+private theorem atJet_mul {J : ℕ} {x : X₀} {f g : X₀ → ℂ} {C D : ℝ}
+    (a : SpatialObserverJet J x f C) (b : SpatialObserverJet J x g D) :
+    SpatialObserverJet J x (fun y => f y*g y) ((2:ℝ)^J*C*D) :=
+  ForcingJet.bilinear isOpen_univ (subset_univ _) (ContinuousLinearMap.mul ℝ ℂ)
+    (ContinuousLinearMap.opNorm_mul_le ..) a b
+
+private theorem atJet_sum {I : Type*} [Fintype I] {J : ℕ} {x : X₀} (f : I → X₀ → ℂ) (C : ℝ)
+    (cost : ∀ i,SpatialObserverJet J x (f i) C) :
+    SpatialObserverJet J x (fun y => ∑ i,f i y) ((Fintype.card I : ℝ)*C) := by
+  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using
+    ForcingJet.sum isOpen_univ (subset_univ _) Finset.univ f (fun _ => C) (fun i _ => cost i)
+
+private theorem atJet_mulVec {J : ℕ} {x : X₀} (a : κ) (M : X₀ → Matrix κ ν ℂ) (v : X₀ → ν → ℂ)
+    (b : ℝ) (beta j : ℕ) (C D : ℝ)
+    (mat : ∀ t,SpatialObserverJet J x (fun y => b^beta • M y a t) C)
+    (vec : ∀ t,SpatialObserverJet J x (fun y => b^j • v y t) D) :
+    SpatialObserverJet J x (fun y => b^(beta+j) • (M y *ᵥ v y) a)
+      ((Fintype.card ν:ℝ)*((2:ℝ)^J*C*D)) := by
+  have sum := atJet_sum (fun t y => (b^beta • M y a t)*(b^j • v y t)) _ (fun t => atJet_mul (mat t) (vec t))
+  apply ForcingJet.congr isOpen_univ (subset_univ _) sum
+  intro y _
+  simp only [Matrix.mulVec,dotProduct,Complex.real_smul,Complex.ofReal_pow,pow_add,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun t _ => by ring
+
+/-- The segment seminorm of one physical matrix. The free differential
+order h is a spatial observation order, independent of the order k that
+was already used by Taylor transport. -/
+def RawSegmentSpatialJet (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : X₀) (d b : ℝ)
+    (J k beta : ℕ) (C : ℝ) : Prop :=
+  ∀ a j,ContDiff ℝ ∞ (fun y => q y a j) ∧ ∀ t ∈ Icc (0:ℝ) 1,∀ h≤J,
+    b^(beta+h)*‖iteratedFDeriv ℝ (k+h) (fun y => q y a j)
+      (z+(t*d*(Real.sqrt (2*m))⁻¹) • x)‖ ≤ C
+
+/-- Common growth in the spatial observer. All factors other than
+the indicated polynomial growth are fixed by m and J. -/
+def observerGrowth (m : ℝ) (J : ℕ) (x : X₀) :=
+  (2:ℝ)^J*(max 1 |(Real.sqrt (2*m))⁻¹|)*(1+‖x‖)
+
+private theorem observerGrowth_one (m : ℝ) (J : ℕ) (x : X₀) : 1≤observerGrowth m J x :=
+  one_le_mul_of_one_le_of_one_le
+    (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num)) (le_max_left ..))
+    (by linarith [norm_nonneg x])
+
+/-- Full spatial product jets for one tail of the signed, whitened stress
+row. The extra d in the undifferentiated connection at s=0 is paid
+using the same d/b on which the recursion is based. -/
+theorem observedTail_spatial_jet (m : ℝ) (d b : Pos) (small : (d:ℝ)≤b)
+    (H : Matrix (Fin n) (Fin n) ℂ) (z x : X₀) (car conn : X₀ → Matrix κ ν ℂ)
+    (dir : Fin n → X₀ → Matrix κ ν ℂ) (regular : ∀ a j,DifferentiableAt ℝ (fun y => car y a j) z)
+    (J S s j : ℕ) (hs : s≤S) (C F : ℝ) (hc : 0≤C) (hf : 0≤F) (f : Col (Fin n) ν)
+    (principal : RawSegmentSpatialJet m (fun p => Complex.I • car p) z x d b J (s+1) s C)
+    (dirs : ∀ i,RawSegmentSpatialJet m (dir i) z x d b J s s C)
+    (gamma : RawSegmentSpatialJet m conn z x d b J (s-1) (max 1 s) C)
+    (amp : ∀ t,SpatialObserverJet J x (fun y => (b:ℝ)^j • eval (fun i => (y i:ℂ)) (f t)) F)
+    (env : ∀ i t,SpatialObserverJet J x (fun y => (b:ℝ)^j • eval (fun i => (y i:ℂ)) (envelopeRow m H i (f t))) F)
+    (a : κ) :
+    let P := stressOperators m H z car conn dir
+    let tail := fun y => observedTail ((d:ℝ):ℂ) (fun f => observedStress m d H z y car conn dir f a)
+      (fun k f => eval (fun i => (y i:ℂ)) (P k f a)) (s+1) f
+    let U := C*(max 1 |(Real.sqrt (2*m))⁻¹|)^J*(observerGrowth m J x)^(S+1)
+    SpatialObserverJet J x (fun y => (b:ℝ)^(s+j) • tail y)
+      (((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))) := by
+  intro P tail U
+  let V := (Fintype.card ν:ℝ)*((2:ℝ)^J*U*F)
+  have one := observerGrowth_one m J x
+  have posU : 0≤U := by
+    dsimp only [U]
+    exact mul_nonneg (mul_nonneg hc (pow_nonneg (zero_le_one.trans (le_max_left ..)) _))
+      (pow_nonneg (zero_le_one.trans one) _)
+  have posV : 0≤V := mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (mul_nonneg (by positivity) posU) hf)
+  let vals := fun y : X₀ => fun t => eval (fun i => (y i:ℂ)) (f t)
+  let envs := fun i (y : X₀) t => eval (fun h => (y h:ℂ)) (envelopeRow m H i (f t))
+  have entry (M : X₀ → Matrix κ ν ℂ) (r beta : ℕ) (hr : r≤S+1)
+      (raw : RawSegmentSpatialJet m M z x d b J r beta C) (v : X₀ → ν → ℂ)
+      (fee : ∀ t,SpatialObserverJet J x (fun y => (b:ℝ)^j • v y t) F) :
+      SpatialObserverJet J x (fun y => (b:ℝ)^(beta+j) • (matrixTail m M z y d r *ᵥ v y) a) V := by
+    apply atJet_mulVec a _ v b beta j U F _ fee
+    intro t
+    have cap := matrixTail_spatial_jet m M z x d b small J r beta C hc a t (raw a t).1 (raw a t).2
+    exact cap.increase (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ one hr)
+      (mul_nonneg hc (pow_nonneg (zero_le_one.trans (le_max_left ..)) _)))
+  let A := fun r (y : X₀) => (matrixTail m (fun p => Complex.I • car p) z y d r *ᵥ vals y) a
+  let D := fun r (y : X₀) => ∑ i,(matrixTail m (dir i) z y d r *ᵥ envs i y) a
+  let G := fun r (y : X₀) => (matrixTail m conn z y d r *ᵥ vals y) a
+  have pa : SpatialObserverJet J x (fun y => (b:ℝ)^(s+j) • A (s+1) y) V :=
+    entry _ _ _ (by omega) principal vals amp
+  have pd : SpatialObserverJet J x (fun y => (b:ℝ)^(s+j) • D s y) ((n:ℝ)*V) := by
+    have sum := atJet_sum (fun i y => (b:ℝ)^(s+j) • (matrixTail m (dir i) z y d s *ᵥ envs i y) a) V
+      (fun i => entry (dir i) _ _ (by omega) (dirs i) (envs i) (env i))
+    simpa only [D,Finset.smul_sum,Fintype.card_fin] using sum
+  have pg : SpatialObserverJet J x (fun y => (b:ℝ)^(max 1 s+j) • G (s-1) y) V :=
+    entry conn _ _ (by omega) gamma vals amp
+  let g := fun y => if s=0 then ((d:ℝ):ℂ)*G 0 y else G (s-1) y
+  have paidG : SpatialObserverJet J x (fun y => (b:ℝ)^(s+j) • g y) V := by
+    by_cases h : s=0
+    · subst s
+      have ratio : |(d:ℝ)/(b:ℝ)|≤1 := by
+        rw [abs_of_pos (div_pos d.property b.property)]
+        exact (div_le_one b.property).2 small
+      have paid := (atJet_realScale ((d:ℝ)/(b:ℝ)) pg).increase (mul_le_of_le_one_left posV ratio)
+      apply ForcingJet.congr isOpen_univ (subset_univ _) paid
+      intro y _
+      simp only [g,if_pos rfl,Nat.zero_add,Nat.zero_sub,max_eq_left (Nat.zero_le 1),pow_add,pow_one,
+        Complex.real_smul,Complex.ofReal_mul,Complex.ofReal_div,Complex.ofReal_pow]
+      field_simp [Complex.ofReal_ne_zero.mpr b.property.ne'] <;> ring
+    · simpa only [g,if_neg h,max_eq_right (Nat.one_le_iff_ne_zero.mpr h)] using pg
+  have sum := ForcingJet.add isOpen_univ (subset_univ _)
+    (ForcingJet.add isOpen_univ (subset_univ _) pa pd) paidG
+  apply ForcingJet.congr isOpen_univ (subset_univ _) (sum.increase (le_of_eq (by change V+n*V+V=(n+2)*V; ring)))
+  intro y _
+  have eq := observedTail_three_matrices m d H z y car conn dir regular a f (s+1)
+  change (b:ℝ)^(s+j) • tail y = _
+  dsimp only [tail]
+  rw [eq]
+  cases s <;> simp [shiftedRemainder,g,A,D,G,vals,envs,smul_add]
+
+private theorem spatial_const (J : ℕ) (x : X₀) (c : ℂ) :
+    SpatialObserverJet J x (fun _ => c) ‖c‖ := by
+  apply (atJet_iff ..).2
+  refine ⟨contDiff_const,norm_nonneg _,?_⟩
+  intro k _
+  cases k with
+  | zero => rw [norm_iteratedFDeriv_zero]
+  | succ k => rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero _) _,Pi.zero_apply,norm_zero]; positivity
+
+private theorem spatial_coordinate (J : ℕ) (x : X₀) (i : Fin n) :
+    SpatialObserverJet J x (fun y => (y i:ℂ)) (1+‖x‖) := by
+  let L : X₀ →L[ℝ] ℂ := Complex.ofRealCLM ∘L PiLp.proj 2 (fun _ : Fin n => ℝ) i
+  have one : ‖L‖≤1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro y
+    simpa only [L,ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,Complex.norm_real,one_mul]
+      using (PiLp.norm_apply_le y i)
+  exact atJet_linear L one (atJet_identity J x)
+
+/-- Every spatial derivative of a polynomial is estimated using the original
+bounded coefficient box. Compact pricing can therefore precede the choice
+of both the sample and the spatial observation point. -/
+theorem polynomial_box_spatial_jet (J D : ℕ) (x : X₀) (f : Pol (Fin n)) (degree : f.totalDegree≤D)
+    (fee : ℝ) (hc : 0≤fee)
+    (coeff : ∀ v : Fin n → Fin (D+1),‖f.coeff (boundedMomentExponent D v)‖≤fee) :
+    SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) f)
+      ((Fintype.card (Fin n → Fin (D+1)):ℝ)*(2:ℝ)^(J*(n+1+D))*fee*(1+‖x‖)^D) := by
+  classical
+  let A := (2:ℝ)^J
+  let W := 1+‖x‖
+  let B := A*W
+  have aone : 1≤A := one_le_pow₀ (by norm_num)
+  have wone : 1≤W := by dsimp [W]; linarith [norm_nonneg x]
+  have bone : 1≤B := one_le_mul_of_one_le_of_one_le aone wone
+  have monomial (i : Fin n) (k : ℕ) : SpatialObserverJet J x (fun y => (y i:ℂ)^k) (B^k) := by
+    induction k with
+    | zero => simpa only [pow_zero,norm_one] using spatial_const J x 1
+    | succ k ih =>
+      have h := atJet_mul ih (spatial_coordinate J x i)
+      simpa only [pow_succ] using h.increase (le_of_eq (by change A*B^k*W=B^k*B; dsimp only [B]; ring))
+  have prod (e : Fin n →₀ ℕ) (s : Finset (Fin n)) :
+      SpatialObserverJet J x (fun y => ∏ i ∈ s,(y i:ℂ)^e i) (A^s.card*B^(∑ i ∈ s,e i)) := by
+    induction s using Finset.induction_on with
+    | empty => simpa only [Finset.prod_empty,Finset.card_empty,pow_zero,Finset.sum_empty,mul_one,norm_one]
+        using spatial_const J x 1
+    | insert i s off ih =>
+      simp only [Finset.prod_insert off,Finset.card_insert_of_notMem off,Finset.sum_insert off]
+      have p := atJet_mul (monomial i (e i)) ih
+      exact p.increase (le_of_eq (by change A*B^(e i)*(A^s.card*B^_) = _; rw [pow_succ,pow_add]; ring))
+  let box := (Finset.univ : Finset (Fin n → Fin (D+1))).image (boundedMomentExponent D)
+  have toBox (e : Fin n →₀ ℕ) (he : e∈f.support) : ∃ v : Fin n → Fin (D+1),boundedMomentExponent D v=e := by
+    let v (i : Fin n) : Fin (D+1) := ⟨e i,Nat.lt_succ_of_le ((monomial_le_degreeOf i he).trans
+      ((degreeOf_le_totalDegree f i).trans degree))⟩
+    exact ⟨v,Finsupp.ext fun i => boundedMomentExponent_apply D v i⟩
+  have size : f.support.card≤Fintype.card (Fin n → Fin (D+1)) := by
+    apply (Finset.card_le_card (show f.support⊆box from ?_)).trans
+    · exact Finset.card_image_le.trans_eq Finset.card_univ
+    · intro e he
+      obtain ⟨v,eq⟩ := toBox e he
+      exact Finset.mem_image.mpr ⟨v,Finset.mem_univ _,eq⟩
+  let U := A*fee*(A^n*B^D)
+  have pu : 0≤U := mul_nonneg (mul_nonneg (zero_le_one.trans aone) hc)
+    (mul_nonneg (pow_nonneg (zero_le_one.trans aone) _) (pow_nonneg (zero_le_one.trans bone) _))
+  have each (e : Fin n →₀ ℕ) (he : e∈f.support) :
+      SpatialObserverJet J x (fun y => f.coeff e*∏ i,(y i:ℂ)^e i) U := by
+    obtain ⟨v,eq⟩ := toBox e he
+    have hc' := eq ▸ coeff v
+    have deg : (∑ i,e i)≤D := by
+      have h := (le_totalDegree he).trans degree
+      rwa [Finsupp.sum_fintype _ _ (fun _ => rfl)] at h
+    have mul := atJet_mul (spatial_const J x (f.coeff e)) (prod e Finset.univ)
+    apply mul.increase
+    simp only [Finset.card_univ,Fintype.card_fin]
+    exact mul_le_mul (mul_le_mul_of_nonneg_left hc' (zero_le_one.trans aone))
+      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ bone deg) (pow_nonneg (zero_le_one.trans aone) _))
+      (mul_nonneg (pow_nonneg (zero_le_one.trans aone) _) (pow_nonneg (zero_le_one.trans bone) _))
+      (mul_nonneg (zero_le_one.trans aone) hc)
+  have h := ForcingJet.sum isOpen_univ (subset_univ _) f.support
+    (fun e (y : X₀) => f.coeff e*∏ i,(y i:ℂ)^e i) (fun _ => U) each
+  apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase ?_)
+  · simp only [Finset.sum_const,nsmul_eq_mul]
+    calc
+      _ ≤ (Fintype.card (Fin n → Fin (D+1)):ℝ)*U :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast size) pu
+      _ = _ := by
+        dsimp [U,B,W,A]
+        simp only [Nat.mul_add,Nat.mul_one,pow_add,pow_mul,mul_pow]
+        ring
+  · intro y _
+    exact eval_eq' _ _
+
+/-- The list consists of the actual material polynomials. A single compact
+coefficient price buys the spatial jet of each scaled covector and its
+full horizontal or chirp envelope at all observers. -/
+theorem compact_column_spatial_jet {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (K : Set Z) (compact : IsCompact K) (data : List (Z → Col (Fin n) ν))
+    (H : Z → Matrix (Fin n) (Fin n) ℂ) (m : ℝ) (J D : ℕ)
+    (smooth : ∀ f ∈ data,SmoothColumnOn K f)
+    (hH : ∀ i j,ContDiffOn ℝ ∞ (fun z => H z i j) K) :
+    ∃ M : ℝ,0≤M ∧ ∀ f ∈ data,∀ z ∈ K,RowDegree D (f z) → ∀ x : X₀,∀ j,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (f z j)) (M*(1+‖x‖)^(D+1)) ∧
+      ∀ i,SpatialObserverJet J x (fun y => eval (fun t => (y t:ℂ)) (envelopeRow m (H z) i (f z j)))
+        (M*(1+‖x‖)^(D+1)) := by
+  classical
+  let row (f : Z → Col (Fin n) ν) (a : Option (Fin n)) (j : ν) (z : Z) := match a with
+    | none => f z j
+    | some i => envelopeRow m (H z) i (f z j)
+  have reg (f : Z → Col (Fin n) ν) (hf : f∈data) (a : Option (Fin n)) (j : ν) :
+      SmoothCoefficientsOn K (row f a j) := by
+    cases a with
+    | none => exact smooth f hf j
+    | some i =>
+      have l : SmoothCoefficientsOn K (fun z => linearPhaseRow (H z i)) := by
+        apply SmoothCoefficientsOn.sum
+        intro t _
+        simpa only [smul_eq_C_mul] using SmoothCoefficientsOn.scale (hH i t) (SmoothCoefficientsOn.const (X t : Pol (Fin n)))
+      have p := smooth f hf j
+      exact ((SmoothCoefficientsOn.const (C (Real.sqrt (2*m):ℂ))).mul (p.partialDerivative i)).add
+        (((SmoothCoefficientsOn.const (C (Complex.I*(Real.sqrt (2*m):ℂ)⁻¹))).mul l).mul p)
+  let I := Fin data.length × Option (Fin n) × ν × (Fin n → Fin (D+2))
+  let cost (i : I) (z : Z) := ‖(row data[i.1] i.2.1 i.2.2.1 z).coeff (boundedMomentExponent (D+1) i.2.2.2)‖
+  have fee (i : I) : ∃ M : ℝ,∀ z ∈ K,cost i z≤M := by
+    obtain ⟨M,hm⟩ := compact.bddAbove_image ((reg data[i.1] (List.getElem_mem ..) _ _ _).continuousOn.norm)
+    exact ⟨M,fun z hz => hm ⟨z,hz,rfl⟩⟩
+  choose M bound using fee
+  let A := ∑ i : I,max 0 (M i)
+  have ha : 0≤A := Finset.sum_nonneg fun _ _ => le_max_left .. 
+  have each (i : I) (z : Z) (hz : z∈K) : cost i z≤A := (bound i z hz).trans
+    ((le_max_right ..).trans (Finset.single_le_sum (f:=fun j => max 0 (M j))
+      (fun _ _ => le_max_left ..) (Finset.mem_univ i)))
+  refine ⟨(Fintype.card (Fin n → Fin (D+2)):ℝ)*(2:ℝ)^(J*(n+1+(D+1)))*A,by positivity,?_⟩
+  intro f hf z hz grade x j
+  obtain ⟨i,hi,e⟩ := List.mem_iff_getElem.mp hf
+  let p : Fin data.length := ⟨i,hi⟩
+  have cap (a : Option (Fin n)) (hd : (row f a j z).totalDegree≤D+1) :=
+    polynomial_box_spatial_jet J (D+1) x (row f a j z) hd A ha (fun v => by
+      simpa only [p,e,cost] using each (p,a,j,v) z hz)
+  exact ⟨cap none ((grade j).trans (Nat.le_succ _)),fun i => cap (some i) (envelopeRow_degree m (H z) i (grade j))⟩
+
+/-- Assemble every Cauchy diagonal on its own b power before returning
+to the physical observer. The estimate retains the entire gain w(d/b)^S
+and the actual additional factor d from the first surviving row. -/
+theorem finite_stress_spatial_jet (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) (z x : X₀)
+    (car conn : X₀ → Matrix κ ν ℂ) (dir : Fin n → X₀ → Matrix κ ν ℂ)
+    (reg : ∀ a j,DifferentiableAt ℝ (fun y => car y a j) z)
+    (d b : Pos) (small : (d:ℝ)≤b) (w : {r:ℝ // 0≤r}) (C F : ℝ) (hc : 0≤C) (hf : 0≤F)
+    (vs : List (Col (Fin n) ν)) (len : vs.length=S+1)
+    (cancel : CoefficientsVanish (stressOperators m H z car conn dir) vs)
+    (ca : ∀ s≤S,RawSegmentSpatialJet m (fun p => Complex.I • car p) z x d b J (s+1) s C)
+    (di : ∀ s≤S,∀ i,RawSegmentSpatialJet m (dir i) z x d b J s s C)
+    (ga : ∀ s≤S,RawSegmentSpatialJet m conn z x d b J (s-1) (max 1 s) C)
+    (amp : ∀ f ∈ normalizeHistory ((b:ℝ):ℂ) vs,∀ j,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (f j)) F ∧
+      ∀ i,SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (envelopeRow m H i (f j))) F) (a : κ) :
+    let U := C*(max 1 |(Real.sqrt (2*m))⁻¹|)^J*(observerGrowth m J x)^(S+1)
+    let D := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
+    SpatialObserverJet J x
+      (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z y car conn dir f a) vs)
+      (((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D)) := by
+  intro U D
+  let P := stressOperators m H z car conn dir
+  let tails := fun (y : X₀) => observedTail ((d:ℝ):ℂ) (fun f => observedStress m d H z y car conn dir f a)
+    (fun k f => eval (fun i => (y i:ℂ)) (P k f a))
+  have bound (xs : List (Col (Fin n) ν)) (s : ℕ) (hl : s+xs.length=S+1)
+      (amplitude : ∀ f ∈ normalizeHistory ((b:ℝ):ℂ) xs,∀ j,
+        SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (f j)) F ∧
+        ∀ i,SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (envelopeRow m H i (f j))) F) :
+      SpatialObserverJet J x (fun y => (b:ℝ)^S • tailValue (tails y) (s+1) xs) (xs.length*D) := by
+    induction xs generalizing s with
+    | nil =>
+      simpa only [tailValue,smul_zero,List.length_nil,Nat.cast_zero,zero_mul,norm_zero] using spatial_const J x 0
+    | cons f rest ih =>
+      have index : s+rest.length=S := by simp only [List.length_cons] at hl; omega
+      have hs : s≤S := by omega
+      let r : ℂ := ((b:ℝ):ℂ)^rest.length
+      have p := amplitude (r • f) (List.mem_cons_self ..)
+      have ap (j : ν) : SpatialObserverJet J x (fun y => (b:ℝ)^rest.length • eval (fun i => (y i:ℂ)) (f j)) F := by
+        apply ForcingJet.congr isOpen_univ (subset_univ _) ((p j).1)
+        intro y _
+        simp only [Pi.smul_apply,smul_eq_C_mul,map_mul,eval_C,r,Complex.real_smul,Complex.ofReal_pow]
+      have ep (i : Fin n) (j : ν) : SpatialObserverJet J x
+          (fun y => (b:ℝ)^rest.length • eval (fun t => (y t:ℂ)) (envelopeRow m H i (f j))) F := by
+        apply ForcingJet.congr isOpen_univ (subset_univ _) ((p j).2 i)
+        intro y _
+        simp only [Pi.smul_apply,envelopeRow_scale,smul_eq_C_mul,map_mul,eval_C,r,Complex.real_smul,Complex.ofReal_pow]
+      have h := observedTail_spatial_jet m d b small H z x car conn dir reg J S s rest.length hs C F hc hf f
+        (ca s hs) (di s hs) (ga s hs) ap ep a
+      change SpatialObserverJet J x (fun y => (b:ℝ)^(s+rest.length) • tails y (s+1) f) D at h
+      rw [index] at h
+      have tail := ih (s+1) (by omega) (fun p hp => amplitude p (List.mem_cons_of_mem _ hp))
+      have sum := ForcingJet.add isOpen_univ (subset_univ _) h tail
+      apply ForcingJet.congr isOpen_univ (subset_univ _) (sum.increase (le_of_eq (by simp [Nat.cast_add]; ring)))
+      intro y _
+      simp only [tailValue,smul_add,Pi.add_apply]
+  let scalar := ((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*(d:ℝ)
+  have ps : 0≤scalar := mul_nonneg (mul_nonneg w.property (pow_nonneg (div_nonneg d.property.le b.property.le) _)) d.property.le
+  have h := atJet_realScale scalar (bound vs 0 (by omega) amp)
+  apply ForcingJet.congr isOpen_univ (subset_univ _) (h.increase (le_of_eq (by
+    rw [abs_of_nonneg ps,len,Nat.cast_add,Nat.cast_one]; dsimp only [scalar]; ring)))
+  intro y _
+  rw [observedStress_factor S m d.property b.property w H z y car conn dir vs len cancel a]
+  simp only [scalar,Complex.real_smul,Complex.ofReal_mul,Complex.ofReal_div,Complex.ofReal_pow]
+  change _ = _ * (_ * tailValue (tails y) 1 vs)
+  ring
+
+/-- In physical coordinates the spatial evaluation uses the real derivative
+of the affine observer. The exact derivative dilation is v*‖L‖ and may be
+larger than one. -/
+theorem spatial_jet_in_physical_coordinates {J : ℕ} (z u : X₀) (L : X₀ →L[ℝ] X₀)
+    (v : Pos) (f : X₀ → ℂ) (C : ℝ) (fee : SpatialObserverJet J (z+L u) f C) :
+    ∀ k≤J,(v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => f (z+L y)) u‖≤(max 1 ((v:ℝ)*‖L‖))^J*C := by
+  obtain ⟨sf,hc,p⟩ := (atJet_iff ..).1 fee
+  intro k hk
+  rw [material_affine_slice_jet f sf z L u k]
+  have op := (iteratedFDeriv ℝ k f (z+L u)).norm_compContinuousLinearMap_le (fun _ : Fin k => L)
+  simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] at op
+  calc
+    _ ≤ (v:ℝ)^k*(‖iteratedFDeriv ℝ k f (z+L u)‖*‖L‖^k) :=
+      mul_le_mul_of_nonneg_left op (pow_nonneg v.property.le _)
+    _ = ((v:ℝ)*‖L‖)^k*‖iteratedFDeriv ℝ k f (z+L u)‖ := by ring
+    _ ≤ (max 1 ((v:ℝ)*‖L‖))^J*C := mul_le_mul
+      ((pow_le_pow_left₀ (mul_nonneg v.property.le (norm_nonneg _)) (le_max_right ..) _).trans
+        (pow_le_pow_right₀ (le_max_left ..) hk)) (p k hk) (norm_nonneg _)
+      (pow_nonneg (zero_le_one.trans (le_max_left ..)) _)
+
+private theorem spatial_raw_switch (m : ℝ) (z x : X₀) (d b : Pos) (J k beta : ℕ) (C : ℝ)
+    (A B : X₀ → Matrix κ ν ℂ) (sB : ∀ a j,ContDiff ℝ ∞ (fun y => B y a j))
+    (same : ∀ t ∈ Icc (0:ℝ) 1,B =ᶠ[𝓝 (z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x)] A)
+    (raw : ∀ a j,∀ t ∈ Icc (0:ℝ) 1,∀ h≤J,(b:ℝ)^(beta+h)*
+      ‖iteratedFDeriv ℝ (k+h) (fun y => A y a j) (z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x)‖≤C) :
+    RawSegmentSpatialJet m B z x d b J k beta C := by
+  intro a j
+  refine ⟨sB a j,?_⟩
+  intro t ht h hh
+  have eq := (same t ht).fun_comp (fun M => M a j)
+  rw [(eq.iteratedFDeriv ℝ (k+h)).eq_of_nhds]
+  exact raw a j t ht h hh
+
+private theorem matrixTaylor_germ (m : ℝ) (z : X₀) (k : ℕ)
+    (A B : X₀ → Matrix κ ν ℂ) (eq : A =ᶠ[𝓝 z] B) :
+    matrixTaylor m A z k = matrixTaylor m B z k := by
+  funext a j
+  have h := ((eq.fun_comp (fun M => M a j)).iteratedFDeriv ℝ k).eq_of_nhds
+  change iteratedFDeriv ℝ k (fun y => A y a j) z=iteratedFDeriv ℝ k (fun y => B y a j) z at h
+  simp only [matrixTaylor,entryTaylor,h]
+
+private theorem stressOperators_germ (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) (z : X₀)
+    (C C' G G' : X₀ → Matrix κ ν ℂ) (D D' : Fin n → X₀ → Matrix κ ν ℂ)
+    (c : C =ᶠ[𝓝 z] C') (g : G =ᶠ[𝓝 z] G') (ds : ∀ i,D i =ᶠ[𝓝 z] D' i) :
+    stressOperators m H z C G D = stressOperators m H z C' G' D' := by
+  have bc := c.eq_of_nhds
+  have bd : (fun i => D i z) = fun i => D' i z := funext fun i => (ds i).eq_of_nhds
+  have df : (fun i a j => fderiv ℝ (fun y => C y a j) z (EuclideanSpace.basisFun (Fin n) ℝ i)) =
+      fun i a j => fderiv ℝ (fun y => C' y a j) z (EuclideanSpace.basisFun (Fin n) ℝ i) := by
+    funext i a j
+    rw [show fderiv ℝ (fun y => C y a j) z=fderiv ℝ (fun y => C' y a j) z from
+      (c.fun_comp (fun M => M a j)).fderiv_eq]
+  have car := fun k => matrixTaylor_germ m z k _ _ (c.fun_comp (fun M => Complex.I • M))
+  have dir := fun k i => matrixTaylor_germ m z k _ _ (ds i)
+  have gamma := fun k => matrixTaylor_germ m z k _ _ g
+  funext k
+  match k with
+  | 0 => simp only [stressOperators,bc]
+  | 1 => simp only [stressOperators,df,bd]
+  | k+2 =>
+    funext f
+    simp only [stressOperators,higherStress,car,dir,gamma,Function.comp_def]
+
+/-- A single compactly supported continuation works for all source matrices
+and for every numerical derivative order, while retaining the original germ
+on an open neighborhood of the complete observer segment. -/
+theorem exists_segment_matrix_extension (m : ℝ) (z x : X₀) (d : Pos) (O : Set X₀) (op : IsOpen O)
+    (inside : ∀ t ∈ Icc (0:ℝ) 1,z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x ∈ O) :
+    ∃ (θ : X₀ → ℝ) (V : Set X₀),IsOpen V ∧ (∀ t ∈ Icc (0:ℝ) 1,
+      z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x ∈ V) ∧ EqOn θ (fun _ => 1) V ∧
+      ∀ q : X₀ → ℂ,ContDiffOn ℝ ∞ q O → ContDiff ℝ ∞ (fun y => θ y • q y) := by
+  let ray := fun t : ℝ => z+(t*(d:ℝ)*(Real.sqrt (2*m))⁻¹) • x
+  have smooth : Continuous ray :=
+    continuous_const.add (((continuous_id.mul continuous_const).mul continuous_const).smul continuous_const)
+  have sub : ray '' Icc 0 1 ⊆ O := by rintro _ ⟨t,ht,rfl⟩; exact inside t ht
+  obtain ⟨θ,V,regular,_,supported,_,openV,track,one⟩ := Smoothing.exists_buffer_cutoff
+    (isCompact_Icc.image smooth) op sub
+  refine ⟨θ,V,openV,fun t ht => track ⟨t,ht,rfl⟩,one,?_⟩
+  intro q sq
+  apply contDiff_iff_contDiffAt.mpr
+  intro y
+  by_cases active : y ∈ tsupport θ
+  · exact regular.contDiffAt.smul (sq.contDiffAt (op.mem_nhds (supported active)))
+  · apply contDiffAt_const.congr_of_eventuallyEq
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp active] with u hu
+    simp only [show θ u=0 from hu,zero_smul,Pi.zero_apply]
+
+/-- Original local matrices, prior to multiplication by a compact extension.
+Only their fixed open buffer and true b-weighted spatial derivatives along
+the segment are used; no Taylor remainder or projected stress is supplied. -/
+def SegmentRawRows (m : ℝ) (q : X₀ → Matrix κ ν ℂ) (z x : X₀) (d b : ℝ)
+    (J k beta : ℕ) (C : ℝ) : Prop :=
+  ∀ a j,∀ t ∈ Icc (0:ℝ) 1,∀ h≤J,b^(beta+h)*‖iteratedFDeriv ℝ (k+h) (fun y => q y a j)
+    (z+(t*d*(Real.sqrt (2*m))⁻¹) • x)‖≤C
+
+/-- The actual physical coordinate jet on a local stress chart, with its
+chosen observation width v and affine coordinate L. The source list is the
+same one whose Cauchy diagonals vanish at z. The compact extension is
+constructed in the proof and disappears from the physical output. -/
+theorem local_wave_physical_jet (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) (z u q₀ : X₀)
+    (L : X₀ →L[ℝ] X₀) (v d b : Pos) (small : (d:ℝ)≤b) (w : {r:ℝ // 0≤r})
+    (O : Set X₀) (op : IsOpen O) (car conn : X₀ → Matrix κ ν ℂ) (dir : Fin n → X₀ → Matrix κ ν ℂ)
+    (sc : ∀ a j,ContDiffOn ℝ ∞ (fun y => car y a j) O) (sg : ∀ a j,ContDiffOn ℝ ∞ (fun y => conn y a j) O)
+    (sd : ∀ i a j,ContDiffOn ℝ ∞ (fun y => dir i y a j) O)
+    (C F : ℝ) (hc : 0≤C) (hf : 0≤F) (vs : List (Col (Fin n) ν)) (len : vs.length=S+1)
+    (cancel : CoefficientsVanish (stressOperators m H z car conn dir) vs) :
+    let x := q₀+L u
+    let l := (Real.sqrt (2*m))⁻¹
+    let U := C*(max 1 |l|)^J*(observerGrowth m J x)^(S+1)
+    let D := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*U*F))
+    (∀ t ∈ Icc (0:ℝ) 1,z+(t*(d:ℝ)*l) • x∈O) →
+    (∀ s≤S,SegmentRawRows m (fun p => Complex.I • car p) z x d b J (s+1) s C) →
+    (∀ s≤S,∀ i,SegmentRawRows m (dir i) z x d b J s s C) →
+    (∀ s≤S,SegmentRawRows m conn z x d b J (s-1) (max 1 s) C) →
+    (∀ f ∈ normalizeHistory ((b:ℝ):ℂ) vs,∀ j,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (f j)) F ∧
+      ∀ i,SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (envelopeRow m H i (f j))) F) →
+    ∀ a k,k≤J → (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ)
+      (fun f => observedStress m d H z (q₀+L y) car conn dir f a) vs) u‖ ≤
+      (max 1 ((v:ℝ)*‖L‖))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*D)) := by
+  intro x l U D track ca di ga amplitude
+  obtain ⟨θ,V,opV,spine,one,cut⟩ := exists_segment_matrix_extension m z x d O op track
+  let cutM := fun (M : X₀ → Matrix κ ν ℂ) (y : X₀) => θ y • M y
+  have germ (M : X₀ → Matrix κ ν ℂ) {p : X₀} (hp : p∈V) : cutM M =ᶠ[𝓝 p] M := by
+    filter_upwards [opV.mem_nhds hp] with y hy
+    simp only [cutM,one hy,one_smul]
+  have head : z∈V := by simpa only [zero_mul,zero_smul,add_zero] using spine 0 (by simp)
+  have cs := stressOperators_germ m H z (cutM car) car (cutM conn) conn (fun i => cutM (dir i)) dir
+    (germ _ head) (germ _ head) (fun i => germ _ head)
+  have sCar (a j) : ContDiff ℝ ∞ (fun y => cutM car y a j) := cut _ (sc a j)
+  have sConn (a j) : ContDiff ℝ ∞ (fun y => cutM conn y a j) := cut _ (sg a j)
+  have sDir (i a j) : ContDiff ℝ ∞ (fun y => cutM (dir i) y a j) := cut _ (sd i a j)
+  have pa (s) (hs : s≤S) := spatial_raw_switch m z x d b J (s+1) s C
+    (fun p => Complex.I • car p) (fun p => Complex.I • cutM car p)
+    (fun a j => (sCar a j).const_smul Complex.I)
+    (fun t ht => (germ _ (spine t ht)).fun_comp (fun M => Complex.I • M)) (ca s hs)
+  have pd (s) (hs : s≤S) (i) := spatial_raw_switch m z x d b J s s C (dir i) (cutM (dir i))
+    (sDir i) (fun t ht => germ _ (spine t ht)) (di s hs i)
+  have pg (s) (hs : s≤S) := spatial_raw_switch m z x d b J (s-1) (max 1 s) C conn (cutM conn)
+    sConn (fun t ht => germ _ (spine t ht)) (ga s hs)
+  intro a k hk
+  have h := finite_stress_spatial_jet J S m H z x (cutM car) (cutM conn) (fun i => cutM (dir i))
+    (fun a j => (sCar a j).differentiable (by simp) z) d b small w C F hc hf vs len (by rw [cs]; exact cancel) pa pd pg amplitude a
+  have physical := spatial_jet_in_physical_coordinates q₀ u L v _ _ h k hk
+  have atx : z+((d:ℝ)*l) • x ∈ V := by simpa only [one_mul] using spine 1 (by simp)
+  have t : Tendsto (fun y : X₀ => z+((d:ℝ)*l) • (q₀+L y)) (𝓝 u) (𝓝 (z+((d:ℝ)*l) • x)) :=
+    (continuous_const.add ((continuous_const.add L.continuous).const_smul _)).continuousAt
+  have same : (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z (q₀+L y) car conn dir f a) vs) =ᶠ[𝓝 u]
+      (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ) (fun f => observedStress m d H z (q₀+L y)
+        (cutM car) (cutM conn) (fun i => cutM (dir i)) f a) vs) := by
+    filter_upwards [t (opV.mem_nhds atx)] with y hy
+    have eq : θ (z+((d:ℝ)*l) • (q₀+L y))=1 := one hy
+    simp only [observedStress,cutM,l] at eq ⊢
+    simp only [eq,one_smul]
+  rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
+  exact physical
+
+/-- Price the actual recursively constructed columns, including the spatial
+jets of every chirped envelope, over the original compact material menu.
+All constants here precede physical widths, observation sites and weights. -/
+theorem exists_compact_transport_spatial_jet {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (K : Set Z) (compact : IsCompact K) (J S : ℕ)
+    (Q : Z → ℕ → Col (Fin n) ν → Col (Fin n) κ) (R : Z → Matrix ν κ ℂ)
+    (L : Z → Matrix (Fin 2) κ ℂ) (B : Z → ν → ℂ) (m : ℝ) (hm : 0<m)
+    (U : Z → Matrix (Fin n) (Fin 2) ℂ) (b : Z → ℂ) (H : Z → Matrix (Fin n) (Fin n) ℂ)
+    (hQ : ∀ k,0<k → k≤S+1 → ∀ f,SmoothColumnOn K f → SmoothColumnOn K (fun z => Q z k (f z)))
+    (hR : ∀ i a,ContDiffOn ℝ ∞ (fun z => R z i a) K) (hL : ∀ a i,ContDiffOn ℝ ∞ (fun z => L z a i) K)
+    (hB : ∀ i,ContDiffOn ℝ ∞ (fun z => B z i) K) (hU : ∀ i a,ContDiffOn ℝ ∞ (fun z => U z i a) K)
+    (hH : ∀ i j,ContDiffOn ℝ ∞ (fun z => H z i j) K) (hb : ContDiffOn ℝ ∞ b K)
+    (pos : ∀ z ∈ K,(twoColumnGram (U z)).PosDef)
+    (reserve : ∀ z ∈ K,∀ i ≤ 3*S+Fintype.card (Fin n),∀ j ≤ 3*S+Fintype.card (Fin n),
+      ((i:ℝ)+1)*spectralPlus (gramCross (U z)) (gramDet (U z))+
+        ((j:ℝ)+1)*spectralMinus (gramCross (U z)) (gramDet (U z)) ≠ 0) :
+    ∃ C : ℝ,0≤C ∧ ∀ z ∈ K,∀ p ∈ normalizedCoefficients (Q z) (R z) (L z) (B z) m (U z) (b z) S,
+      RowDegree (3*S) p → ∀ x : X₀,∀ j,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (p j)) (C*(1+‖x‖)^(3*S+1)) ∧ ∀ i,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (envelopeRow m (H z) i (p j)))
+        (C*(1+‖x‖)^(3*S+1)) := by
+  let menus := materialCoefficients Q R L B m U b S
+  have smooth := materialCoefficients_smooth S Q R L B m hm U b hQ hR hL hB hU hb pos reserve S le_rfl
+  obtain ⟨C,hc,fee⟩ := compact_column_spatial_jet K compact menus H m J (3*S) smooth hH
+  refine ⟨C,hc,?_⟩
+  intro z hz p mem grade x j
+  rw [← materialCoefficients_eval Q R L B m U b S z] at mem
+  obtain ⟨g,hg,rfl⟩ := List.mem_map.mp mem
+  exact fee g hg z hz grade x j
+
+/-- Apply the compact amplitude purchase to the original list C₀,…,C_S.
+All spatial observations concern the same uncut, demodulated row at the
+physical observer and use the same signed symbol cancellation. -/
+theorem prepaid_chirped_spatial_stress (J S : ℕ) (m : ℝ) (H : Matrix (Fin n) (Fin n) ℂ)
+    (z u q₀ : X₀) (A : X₀ →L[ℝ] X₀) (v d b : Pos) (small : (d:ℝ)≤b)
+    (w : {r:ℝ // 0≤r}) (O : Set X₀) (op : IsOpen O)
+    (car conn : X₀ → Matrix κ ν ℂ) (dir : Fin n → X₀ → Matrix κ ν ℂ)
+    (sc : ∀ a j,ContDiffOn ℝ ∞ (fun y => car y a j) O) (sg : ∀ a j,ContDiffOn ℝ ∞ (fun y => conn y a j) O)
+    (sd : ∀ i a j,ContDiffOn ℝ ∞ (fun y => dir i y a j) O)
+    (Q : ℕ → Col (Fin n) ν → Col (Fin n) κ) (R : Matrix ν κ ℂ) (L : Matrix (Fin 2) κ ℂ)
+    (B : ν → ℂ) (U : Matrix (Fin n) (Fin 2) ℂ) (C₀ C : ℝ) (hc : 0≤C₀) (hc' : 0≤C) :
+    let P := stressOperators m H z car conn dir
+    let M := Complex.I • car z
+    let vs := transportCoefficients P M L B m U S R
+    let x := q₀+A u
+    let l := (Real.sqrt (2*m))⁻¹
+    let F := C*(1+‖x‖)^(3*S+1)
+    let V := C₀*(max 1 |l|)^J*(observerGrowth m J x)^(S+1)
+    let fee := ((n:ℝ)+2)*((Fintype.card ν:ℝ)*((2:ℝ)^J*V*F))
+    (∀ k,0<k → k≤S+1 → Q k=normalizedOperator ((b:ℝ):ℂ) P k) →
+    (∀ f ∈ normalizedCoefficients Q R L B m U ((b:ℝ):ℂ) S,RowDegree (3*S) f → ∀ j,
+      SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (f j)) F ∧
+      ∀ i,SpatialObserverJet J x (fun y => eval (fun i => (y i:ℂ)) (envelopeRow m H i (f j))) F) →
+    GradedCoefficients vs → CoefficientsVanish P vs →
+    (∀ t ∈ Icc (0:ℝ) 1,z+(t*(d:ℝ)*l) • x∈O) →
+    (∀ s≤S,SegmentRawRows m (fun p => Complex.I • car p) z x d b J (s+1) s C₀) →
+    (∀ s≤S,∀ i,SegmentRawRows m (dir i) z x d b J s s C₀) →
+    (∀ s≤S,SegmentRawRows m conn z x d b J (s-1) (max 1 s) C₀) →
+    ∀ a k,k≤J → (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun y => ((w:ℝ):ℂ)*waveValue ((d:ℝ):ℂ)
+      (fun f => observedStress m d H z (q₀+A y) car conn dir f a) vs) u‖ ≤
+      (max 1 ((v:ℝ)*‖A‖))^J*(((w:ℝ)*((d:ℝ)/(b:ℝ))^S)*((d:ℝ)*(S+1)*fee)) := by
+  intro P M vs x l F V fee material amplitude grade cancel track ca di ga
+  have len : vs.length=S+1 := transportCoefficients_length ..
+  have eq := normalizedCoefficients_congr Q (normalizedOperator ((b:ℝ):ℂ) P) R L B m U ((b:ℝ):ℂ) S material
+  rw [normalizedCoefficients_eq_raw P (fun k a f => stressOperators_scale m H z car conn dir k a f) R M] at eq
+  apply local_wave_physical_jet J S m H z u q₀ A v d b small w O op car conn dir sc sg sd C₀ F hc
+    (mul_nonneg hc' (pow_nonneg (by positivity) _)) vs len cancel track ca di ga
+  intro f mem j
+  have order := normalized_degree vs grade ((b:ℝ):ℂ) f mem
+  rw [len,Nat.add_sub_cancel] at order
+  exact amplitude f (by rw [eq]; exact mem) order j
+
+/-- The physical native coordinate has derivative sqrt(2m)/d. At v≤d its
+jet factor stays bounded independently of d. This includes v=d² when d≤1. -/
+theorem native_spatial_dilation_price (m : ℝ) (J : ℕ) (d v : Pos) (h : (v:ℝ)≤d) :
+    (max 1 ((v:ℝ)*‖((Real.sqrt (2*m)/(d:ℝ)) • ContinuousLinearMap.id ℝ X₀)‖))^J ≤
+      (max 1 (Real.sqrt (2*m)))^J := by
+  apply pow_le_pow_left₀ (zero_le_one.trans (le_max_left ..)) _ _
+  apply max_le_max_left
+  have sq := Real.sqrt_nonneg (2*m)
+  have alpha : 0≤Real.sqrt (2*m)/(d:ℝ) := div_nonneg sq d.property.le
+  rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg alpha]
+  calc
+    _ ≤ (v:ℝ)*(Real.sqrt (2*m)/(d:ℝ)) := mul_le_mul_of_nonneg_left
+      (mul_le_of_le_one_right alpha ContinuousLinearMap.norm_id_le) v.property.le
+    _ ≤ (d:ℝ)*(Real.sqrt (2*m)/(d:ℝ)) := mul_le_mul_of_nonneg_right h alpha
+    _ = Real.sqrt (2*m) := by field_simp [d.property.ne']
+
+end SpatialRemainderJets
 
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
