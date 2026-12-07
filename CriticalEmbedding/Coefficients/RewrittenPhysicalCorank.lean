@@ -1,0 +1,156 @@
+import CriticalEmbedding.Coefficients.RewrittenLiveRows
+
+/-! Pointwise corank of the actual funded scalar map, shared by the
+short/long and union tests and by both bank rank tests. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open Matrix Set Function Manifold Filter MeasureTheory Incidence Incidence.OldRows Incidence.OldClassification
+  Incidence.FundedBaseline Incidence.MasterGroup Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.FundedGraph Incidence.PhysicalRegister Incidence.RegisteredShort Continuation
+open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+
+variable {I₀ V U M E H : Type*} [Fintype I₀] [Fintype V] [Fintype U] {n p q v h k f : ℕ}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
+
+local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
+local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
+  Fintype.ofFinite _
+
+/-- The physically enabled-bank test for a reduced matrix is inherited
+from its padded original support and the unchanged basic columns. -/
+theorem enabled_reduced (pos : 0 < n) (hn : 9 ≤ n)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
+    (o : Option (OldLine n)) (w : CharacterNumbers n U V (Bank n))
+    (hw : smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) (10000*(extendedDegree (oldDegree n)+1)) w)
+    (α : RawNames n (I₀ ⊕ Edge (oldIncidence pos)) V V U → Fin n → ℝ)
+    (hL : en 0 → (Matrix.of fun k (j : V) => α (.inl j) k).rank = Fintype.card V)
+    (hR : en 1 → (Matrix.of fun k (j : V) => α (.inr (.inl j)) k).rank = Fintype.card V) :
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+    let P := frame (fun j => w (.inr (.inr j))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) α
+    ∀ u, (combination B u).rank ≤ 2 → ∀ a, en a →
+      LinearIndependent ℝ (fun j : columnSet (combination B u) ∩ {i | tag i = some a} => P.col (f j.val)) := by
+  intro emb layout B P u hu a ha
+  let D := combination B u
+  let Z := paddedSquare emb D
+  let v' := PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))
+  let e := (Fintype.equivFin v').symm
+  obtain ⟨whole,hdeg,hsup,_⟩ := rewritten_row_graph hn pos e l r hl hr en c hc name o
+  let S (i : v') := (whole (e.symm i)).map e.toEmbedding
+  have hZsym : Z.IsSymm := by
+    ext i j
+    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using ((hsup u).1.apply (e.symm i) (e.symm j))
+  have hZsupported (i j : v') (hj : j ∉ S i) : Z i j = 0 := by
+    have h := (hsup u).2 (e.symm i) (e.symm j) (fun h => hj (Finset.mem_map.mpr ⟨_,h,e.apply_symm_apply _⟩))
+    simpa only [Matrix.submatrix_apply,Equiv.apply_symm_apply] using h
+  have hdeg' (i : v') : (S i).card ≤ extendedDegree (oldDegree n)+1 := by simpa [S] using hdeg (e.symm i)
+  have hcard := (columns_card Z hZsym S hZsupported hdeg').trans
+    (Nat.mul_le_mul_right _ ((paddedSquare_rank emb D).le.trans hu))
+  have bank := enabled_columns (fun j => w (.inr (.inr j))) hw (fun i j => w (.inl (i,j)))
+    (fun i j => w (.inr (.inl (i,j)))) α Z (hcard.trans (by omega)) en hL hR a ha
+  let sub (i : columnSet D ∩ {j | tag j = some a}) : columnSet Z ∩ {j | tag j = some a} :=
+    ⟨emb i.val,by
+      refine ⟨?_,?_⟩
+      · change emb i.val ∈ columnSet (paddedSquare emb D)
+        rw [paddedSquare_columns]
+        exact ⟨i.val,i.property.1,rfl⟩
+      · rcases i with ⟨x | ⟨a',j⟩,hv,ht⟩
+        · cases ht
+        · exact ht⟩
+  have inj : Injective sub := by
+    intro i j he
+    exact Subtype.ext (emb.injective (congrArg Subtype.val he))
+  exact bank.comp sub inj
+
+/-- Once the active program covers the basic rank losses, the actual
+measured tensor family has corank at most one. The auxiliary sample is
+identified on the full support of every nonzero row. -/
+theorem material_corank_at (pos : 0 < n) (hn : 9 ≤ n)
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
+    (w : CharacterNumbers n U V (Bank n))
+    (hw : smallNumericalRegisters (J := Free n (I₀ ⊕ Edge (oldIncidence pos))) (10000*(extendedDegree (oldDegree n)+1)) w)
+    (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hpos : ∀ a x, 0 ≤ θ a x)
+    (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
+    (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (center : M) (t : Fin p → ℝ) (x : M) (hx : x ∈ (extChartAt I center).source) :
+    let raw := affineGlobalField atlas f₀ (coords t)
+    let G := characterPhysicalFields w (fun i => raw (.inl i))
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let F := scalar layout c G ρ (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j))))
+    let y := extChartAt I center x
+    let α := rawAt atlas coords f₀ b (Function.Embedding.inl : Original n I₀ V U ↪ _) center (t,y)
+    MaterialFlagProgram (I := I) (pointShift c) (originalFields G) ρ sf →
+    programRowTests (I := I) pos l r hl hr c name w ρ θ raw x (materialChartBasis b hx) →
+    (∀ u, 3*n < unrelatedCount (ordinarySlots name) u → (∑ i, u i • intrinsicScalarSquare (I := I) (F (name i)) x) ≠ 0) →
+    (θ 0 x = 0 → (Matrix.of fun k (j : V) => α (.inl j) k).rank = Fintype.card V) →
+    (θ 1 x = 0 → (Matrix.of fun k (j : V) => α (.inr (.inl j)) k).rank = Fintype.card V) →
+    Module.finrank ℝ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F (name i)) x)).ker ≤ 1 := by
+  intro raw G layout F y α prog tests hlong hL hR
+  let o := activeLine ρ x
+  let en a := θ a x = 0
+  let β := materialChartBasis b hx
+  let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+  let supp (s : Edge (oldIncidence pos)) := raw (.inr (.inl s))
+  let bank (a : Fin 2) (j : PaidName (Quints n) (Triples n)) := raw (.inr (.inr (a,j)))
+  let fields := rewrittenFundedFields layout (starFields o c G ρ supp) θ bank
+  let P := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+  let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
+  let act := activeSupply (inc := oldIncidence pos) (Q := Quints n) (T := Triples n) o (fun a => ¬ en a)
+  let read := fixedFirsts atlas coords f₀ center act (slotBase layout c physicalWeights w) (slotCutoff ρ θ) b names (t,y)
+  let T := effectiveAtoms layout c (physicalWeights w) ρ θ act raw
+  let eff := characterPhysicalFields w (fun i => T (names i))
+  let P₁ := basisFirstMatrix β (fun i => intrinsicScalarFirst (I := I) (eff i) x)
+  let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+  let Z (u : Fin q → ℝ) := combination B u
+  have hraw i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i) := (hf i).add (finiteJetField_contMDiff atlas (coords t) i)
+  have hG i : ContMDiff I 𝓘(ℝ,ℝ) ∞ (G i) := linearMaterialPotential_smooth _ _ (fun j => hraw (.inl j))
+  have hcol i (hi : live en i) : (P₁.submatrix id f).col i = P.col i := by
+    have he := live_material_potentials pos w layout c ρ θ o en raw i hi
+    exact congrArg (fun φ => fun k => intrinsicScalarFirst (I := I) φ x (β k)) he
+  have hs u := funded_columns_live layout en (keptScale c o) (name.trans (fullEquiv o)) u
+  have sym (u : Fin q → ℝ) : (Z u).IsSymm := by
+    ext i j
+    simp only [Z,combination,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+    exact Finset.sum_congr rfl fun s _ => congrArg (fun x => u s*x) (mul_comm _ _)
+  have hnull u (hz : combination (actualRows P B) u = 0) : evaluate P (Z u) = 0 := by
+    simpa only [Z,evaluate,combination,actualRows,Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul] using hz
+  have actual u := scalar_square_relation layout c G ρ sf supp θ bank prog hG (fun i => hraw _) hθ (fun _ _ => hraw _) hpos name x β u
+  have bound (u : Fin q → ℝ) (hz : combination (actualRows P B) u = 0) : (Z u).rank ≤ 2 := by
+    have hshort : unrelatedCount (ordinarySlots name) u ≤ 3*n := by
+      by_contra! hl
+      exact hlong u hl ((actual u).mpr hz)
+    apply tests.1 u hshort
+    exact (evaluate_on_columns _ _ (Z u) (sym u) (fun i hi => hcol i (hs u hi))).trans (hnull u hz)
+  let e := (Fintype.equivFin (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))).symm
+  have he₁ := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
+  dsimp only at he₁
+  rw [realSparseColumns_physicalFrame] at he₁
+  let native := frame (fun j => w (.inr (.inr j))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read
+  have he : native = P₁ := by
+    ext i j
+    simpa [Matrix.submatrix_apply] using congrFun (congrFun he₁ i) (e.symm j)
+  apply scalar_corank_of_three_tests layout c hc (fun hij hab h₁ h₂ h₃ h₄ => hab (oldLines_noFourCycle pos hij h₁ h₂ h₃ h₄))
+    G ρ sf supp θ bank prog hG (fun _ => hraw _) hθ (fun _ _ => hraw _) hpos name x β bound
+  · intro u z hu hz _ _
+    have hρk := kernel_on_columns (P₁.submatrix id f) P (columnSet (Z u) ∪ columnSet (Z z)) (by
+      intro i hi
+      exact hcol i (hi.elim (fun h => hs u h) (fun h => hs z h)))
+    rw [← hρk]
+    exact tests.2 u z (bound u hu) (bound z hz)
+  · intro u hu _ a ha
+    have bank' := enabled_reduced pos hn l r hl hr en c hc name o w hw read hL hR u (bound u hu) a ha
+    change LinearIndependent ℝ (fun j : columnSet (Z u) ∩ {i | tag i = some a} => native.col (f j.val)) at bank'
+    rw [he] at bank'
+    have hc' (j : columnSet (Z u) ∩ {i | tag i = some a}) : P₁.col (f j.val) = P.col j.val := hcol _ (hs u j.property.1)
+    simpa only [hc'] using bank'
+
+#print axioms material_corank_at
+
+end CriticalEmbedding.Coefficients.FlagStarRows

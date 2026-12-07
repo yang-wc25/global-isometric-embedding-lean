@@ -20,7 +20,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 abbrev AtlasDirection (A : FiniteJetAtlas I M) (n : ℕ) := A.centers × Fin n
 
-private theorem chart_tangent_equiv {c x : M} (hx : x ∈ (extChartAt I c).source) :
+theorem chart_tangent_equiv {c x : M} (hx : x ∈ (extChartAt I c).source) :
     ∃ T : TangentSpace I x ≃L[ℝ] E, (T : TangentSpace I x →L[ℝ] E) = mvfderiv I (extChartAt I c) x := by
   obtain ⟨D,hD⟩ := isInvertible_mfderiv_extChartAt hx
   refine ⟨D.trans (NormedSpace.fromTangentSpace (𝕜 := ℝ) (extChartAt I c x)), ?_⟩

@@ -44,7 +44,7 @@ def realTwoComplexSixteen (star : Fin v → Finset (Fin v)) (P : Matrix (Fin n) 
 the numerical point. The good numerical section can therefore be used
 for every admissible graph, including different sets of genuine
 isolated diagonals and different retained sublists. -/
-theorem electCommonSparseSupportMenu
+theorem ae_common_sparse_support_menu
     (C : ℕ) (hn : max (sparseCommonTail C) (absoluteBoundedSparseGramFee C).choose ≤ n)
     (joint : FullJointCells O U A L B R J n ≃ Fin q) (idx : RegisteredInputs L R U J × Fin n ≃ Fin d)
     (ord : Fin v ≃ RegisteredNames O A B J)
@@ -53,15 +53,14 @@ theorem electCommonSparseSupportMenu
     (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas N)
     (num : (Fin h → ℝ) ≃L[ℝ] JointNumberSpace O U A L B R)
     (f₀ : N → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ j)) (b : Module.Basis (Fin n) ℝ E)
-    (names : RegisteredInputs L R U J ↪ N) (V : Set (JointNumberSpace O U A L B R)) (hV : IsOpen V) (hne : V.Nonempty) :
-    ∃ w ∈ V, smallNumericalRegisters (J := J) (10000*(Δ+1)) w ∧
+    (names : RegisteredInputs L R U J ↪ N) :
+    ∀ᵐ w ∂(volume : Measure (Fin h → ℝ)), smallNumericalRegisters (J := J) (10000*(Δ+1)) (num w) →
       ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ (c : atlas.centers) x, x ∈ (extChartAt I (c : M)).target →
         let α := affineRestrictedElementaryReadings atlas f₀ b names (Equiv.refl (Fin n)).toEmbedding (c : M) (coords t,x)
-        ∀ g : SparseStarMenu n v C Δ, realTwoComplexSixteen g.val (realSparseMaterialColumns ord w α) := by
+        ∀ g : SparseStarMenu n v C Δ, realTwoComplexSixteen g.val (realSparseMaterialColumns ord (num w) α) := by
   let a := n-2
   let C₀ := (sparseJointSplit h p).trans (num.prodCongr coords)
   let T := SparseStarMenu n v C Δ
-  let K := 10000*(Δ+1)
   let read (c : atlas.centers) := affineRestrictedElementaryReadings atlas f₀ b names
     (Equiv.refl (Fin n)).toEmbedding (c : M)
   let P (c : atlas.centers) (t : Fin (h+p) → ℝ) (x : E) := jointFullMaterial joint ord
@@ -72,7 +71,6 @@ theorem electCommonSparseSupportMenu
     ∃ H₀ : Matrix (Fin a) (Fin n) ℂ, H₀.rank = a ∧ ∃ D : Matrix (Fin v) (Fin v) ℂ,
       D.IsSymm ∧ 10000 < D.rank ∧ (∀ i j, j ∉ u.1.val i → D i j = 0) ∧ (H₀*B₀)*D*(H₀*B₀).transpose = 0}
   have htail := (le_max_left _ _).trans hn
-  have hncap : (absoluteSmallPivotRegisterCapacity C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
   have hnnine : (nineGraph_realBudget C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
   have hnbig : max 600 (max (inertiaSquareRootReserve C).choose (largeProjectedSparseRealBill C).choose) ≤ n := by
     dsimp [sparseCommonTail] at htail
@@ -87,17 +85,8 @@ theorem electCommonSparseSupportMenu
   have hbigAE := (measurePreserving_jointParameterCoordinates h p).quasiMeasurePreserving.ae
     (measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hbig))
   have hsections := Measure.ae_ae_of_ae_prod (p := fun z => jointParameterCoordinates h p z ∉ ⋃ i, big i) hbigAE
-  have hcap := (absoluteSmallPivotRegisterCapacity C).choose_spec n hncap Δ hΔ
-  have hK : K ≤ selectedRegisterWidth n := hcap.trans (min_le_left _ _)
-  have hcard {V' : Type*} [Fintype V'] (e : Fin (selectedRegisterWidth n) ↪ V') : K ≤ Fintype.card V' :=
-    hK.trans (by simpa using Fintype.card_le_of_injective e e.injective)
-  let U₀ := V ∩ {w | smallNumericalRegisters (J := J) K w}
-  have hU : IsOpen U₀ := hV.inter (smallNumericalRegisters_open K)
-  obtain ⟨w₀,hw₀⟩ := smallNumericalRegisters_in_open (J := J) K (hcard o) (hcard l) (hcard s) V hV hne
-  have hnumOpen : IsOpen (num ⁻¹' U₀) := hU.preimage num.continuous
-  have hnumNon : (num ⁻¹' U₀).Nonempty := ⟨num.symm w₀,by simpa using hw₀⟩
-  obtain ⟨w,hw,hwbig⟩ := ((frequently_ae_mem_iff.mpr (hnumOpen.measure_pos volume hnumNon).ne').and_eventually
-    hsections).exists
+  filter_upwards [hsections] with w hwbig
+  intro hw
   let V₀ (c : atlas.centers) := (univ : Set (Fin p → ℝ)) ×ˢ (extChartAt I (c : M)).target
   let Bℂ (c : atlas.centers) (y : (Fin p → ℝ) × E) := actualSparseColumns ord (num w) (read c (coords y.1,y.2))
   let Bℝ (c : atlas.centers) (y : (Fin p → ℝ) × E) := realSparseMaterialColumns ord (num w) (read c (coords y.1,y.2))
@@ -110,11 +99,10 @@ theorem electCommonSparseSupportMenu
       Bℝ u.2 y*D*(Bℝ u.2 y).transpose = 0}
   have hsmall (u : T × atlas.centers) : volume (small u) = 0 :=
     fixedNumericalSmallSparse_section_null C hnnine (a := a) le_rfl (Nat.sub_le _ _) idx ord (num w) u.1.val
-      Δ hΔ u.1.property.1 hw.2 atlas coords f₀ hf b names (u.2 : M)
+      Δ hΔ u.1.property.1 hw atlas coords f₀ hf b names (u.2 : M)
   have hreal (u : T × atlas.centers) : volume (realBad u) = 0 :=
     fixedNumericalFullReal_section_null C ((le_max_right _ _).trans hn) ord (num w) u.1.val Δ hΔ u.1.property.1
-      hw.2 atlas coords f₀ hf b names (u.2 : M)
-  refine ⟨num w,hw.1,hw.2,?_⟩
+      hw atlas coords f₀ hf b names (u.2 : M)
   filter_upwards [hwbig,measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hsmall),
     measure_eq_zero_iff_ae_notMem.mp (measure_iUnion_null hreal)] with t hb hs hr
   intro c x hx
@@ -157,6 +145,38 @@ theorem electCommonSparseSupportMenu
   by_contra! h₃
   have hnz : D ≠ 0 := by intro h; simp [h] at h₃
   exact hr (mem_iUnion.mpr ⟨(g,c),(t,x),⟨⟨mem_univ _,hx⟩,D,hD,hnz,hstar,by omega,by omega,hz⟩,rfl⟩)
+
+/-- Every nonempty open numerical region contains a common sparse section. -/
+theorem electCommonSparseSupportMenu
+    (C : ℕ) (hn : max (sparseCommonTail C) (absoluteBoundedSparseGramFee C).choose ≤ n)
+    (joint : FullJointCells O U A L B R J n ≃ Fin q) (idx : RegisteredInputs L R U J × Fin n ≃ Fin d)
+    (ord : Fin v ≃ RegisteredNames O A B J)
+    (o : Fin (selectedRegisterWidth n) ↪ U) (l : Fin (selectedRegisterWidth n) ↪ L)
+    (s : Fin (selectedRegisterWidth n) ↪ R) (Δ : ℕ) (hΔ : Δ ≤ C*(Nat.sqrt n+1))
+    (atlas : FiniteJetAtlas I M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas N)
+    (num : (Fin h → ℝ) ≃L[ℝ] JointNumberSpace O U A L B R)
+    (f₀ : N → M → ℝ) (hf : ∀ j, ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ j)) (b : Module.Basis (Fin n) ℝ E)
+    (names : RegisteredInputs L R U J ↪ N) (V : Set (JointNumberSpace O U A L B R)) (hV : IsOpen V) (hne : V.Nonempty) :
+    ∃ w ∈ V, smallNumericalRegisters (J := J) (10000*(Δ+1)) w ∧
+      ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ (c : atlas.centers) x, x ∈ (extChartAt I (c : M)).target →
+        let α := affineRestrictedElementaryReadings atlas f₀ b names (Equiv.refl (Fin n)).toEmbedding (c : M) (coords t,x)
+        ∀ g : SparseStarMenu n v C Δ, realTwoComplexSixteen g.val (realSparseMaterialColumns ord w α) := by
+  have hsections := ae_common_sparse_support_menu C hn joint idx ord o l s Δ hΔ atlas coords num f₀ hf b names
+  let K := 10000*(Δ+1)
+  have htail := (le_max_left _ _).trans hn
+  have hncap : (absoluteSmallPivotRegisterCapacity C).choose ≤ n := by dsimp [sparseCommonTail] at htail; omega
+  have hcap := (absoluteSmallPivotRegisterCapacity C).choose_spec n hncap Δ hΔ
+  have hK : K ≤ selectedRegisterWidth n := hcap.trans (min_le_left _ _)
+  have hcard {V' : Type*} [Fintype V'] (e : Fin (selectedRegisterWidth n) ↪ V') : K ≤ Fintype.card V' :=
+    hK.trans (by simpa using Fintype.card_le_of_injective e e.injective)
+  let U₀ := V ∩ {w | smallNumericalRegisters (J := J) K w}
+  have hU : IsOpen U₀ := hV.inter (smallNumericalRegisters_open K)
+  obtain ⟨w₀,hw₀⟩ := smallNumericalRegisters_in_open (J := J) K (hcard o) (hcard l) (hcard s) V hV hne
+  have hnumOpen : IsOpen (num ⁻¹' U₀) := hU.preimage num.continuous
+  have hnumNon : (num ⁻¹' U₀).Nonempty := ⟨num.symm w₀,by simpa using hw₀⟩
+  obtain ⟨w,hw,hwbig⟩ := ((frequently_ae_mem_iff.mpr (hnumOpen.measure_pos volume hnumNon).ne').and_eventually
+    hsections).exists
+  exact ⟨num w,hw.1,hw.2,hwbig hw.2⟩
 
 end Menu
 

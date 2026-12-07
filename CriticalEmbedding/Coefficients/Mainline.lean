@@ -81,6 +81,15 @@ import CriticalEmbedding.Coefficients.Continuation.AffineJetElection
 import CriticalEmbedding.Coefficients.Continuation.CommonNumericalElection
 import CriticalEmbedding.Coefficients.Continuation.ManifoldFiniteOrder
 import CriticalEmbedding.Coefficients.Continuation.ManifoldSmallCoupling
+import CriticalEmbedding.Coefficients.DirectedMasterFunding
+import CriticalEmbedding.Coefficients.FixedPlaneSparseElection
+import CriticalEmbedding.Coefficients.PrescribedMetricStress
+import CriticalEmbedding.Coefficients.RewrittenLiveRows
+import CriticalEmbedding.Coefficients.RewrittenPhysicalCorank
+import CriticalEmbedding.Coefficients.RewrittenBankCores
+import CriticalEmbedding.Coefficients.RewrittenComplementElection
+import CriticalEmbedding.Coefficients.RewrittenFundingSeed
+import CriticalEmbedding.Coefficients.RewrittenCommonSeed
 
 /-!
 # Coefficients mainline exports
@@ -127,8 +136,9 @@ use the same numerical tuple and raw parameter. Compact graph-plane charts
 give a genuine numerical neighborhood. Exact basic-image restriction charts
 and their affine election now give the absolute ambient and relative
 restriction ranks for the same measured solution. The integer funded
-table is now identified with its affine prefix recipe. Producing the
-complete rewritten baseline election remains an upstream obligation.
+table is now identified with its affine prefix recipe. The complete
+rewritten baseline election uses one raw parameter for the compact
+rank-loss sets, their actual complements, and the nested bank cutoffs.
 The finite smaller basic registers now share one actual raw election. The
 physical baseline long-support test shares that election with the short
 support tests. A closed-support flag program uses the deleted-line table
@@ -164,4 +174,8 @@ embeds into a funded table without altering relation rank, and its
 genuine active graph stays in the original sparse area budget. The
 nonhomogeneous metric exclusion also holds for each fixed integer
 numerical array and for the same actual rewritten scalar firsts.
+The original prescribed positive metric is separated from the entire
+measured square-row span by a normalized real symmetric stress at each
+material point. No uniform norm or smooth global stress is inferred
+from that pointwise separation.
 -/
