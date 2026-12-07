@@ -122,7 +122,7 @@ def slicePrimitive (T : Module.End ℂ (Pol ι)) (u : Pol ι) :
   | n+1, k, f => (k+1 : ℂ)⁻¹ •
       (u^(k+1)*f - slicePrimitive T u n (k+1) (T f))
 
-private theorem slice_zero (T : Module.End ℂ (Pol ι)) (u : Pol ι) (n k : ℕ) :
+theorem slice_zero (T : Module.End ℂ (Pol ι)) (u : Pol ι) (n k : ℕ) :
     slicePrimitive T u n k 0 = 0 := by
   induction n generalizing k with
   | zero => rfl
@@ -184,7 +184,7 @@ private theorem degree_sub (f g : Pol ι) :
 
 /-- The primitive raises the degree by only one, including both the
 correction for the other row and all integration-by-parts terms. -/
-private theorem slice_degree (m : ℝ) (a : ι → ℂ) (u : Pol ι)
+theorem slice_degree (m : ℝ) (a : ι → ℂ) (u : Pol ι)
     (hu : u.totalDegree ≤ 1) (N k : ℕ) (f : Pol ι) (D : ℕ)
     (hf : f.totalDegree ≤ D) :
     (slicePrimitive (gaussianPolynomialDerivative m a) u N k f).totalDegree ≤ k+1+D := by
@@ -230,7 +230,7 @@ the same factor √(2m) as their physical annihilators. -/
 def sliceCoordinate (m : ℝ) (L : Matrix (Fin 2) ι ℂ) (j : Fin 2) : Pol ι :=
   (Real.sqrt (2*m) : ℂ)⁻¹ • linearCoordinate (L j)
 
-private theorem sliceCoordinate_degree (m : ℝ) (L : Matrix (Fin 2) ι ℂ) (j : Fin 2) :
+theorem sliceCoordinate_degree (m : ℝ) (L : Matrix (Fin 2) ι ℂ) (j : Fin 2) :
     (sliceCoordinate m L j).totalDegree ≤ 1 :=
   (degree_smul _ _).trans (linearCoordinate_degree _)
 
