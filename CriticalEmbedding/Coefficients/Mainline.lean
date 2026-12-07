@@ -10,6 +10,7 @@ import CriticalEmbedding.Coefficients.CompactSparseElection
 import CriticalEmbedding.Coefficients.ComplexOrdinaryIncidence
 import CriticalEmbedding.Coefficients.ComplexPencilNormals
 import CriticalEmbedding.Coefficients.ComplexPrefixFrame
+import CriticalEmbedding.Coefficients.ComplexPrefixElection
 import CriticalEmbedding.Coefficients.ComplexSequentialStalls
 import CriticalEmbedding.Coefficients.ComplexRectangularRank
 import CriticalEmbedding.Coefficients.ComplexSliceRank
@@ -21,6 +22,7 @@ import CriticalEmbedding.Coefficients.FundedMaterialSites
 import CriticalEmbedding.Coefficients.FundedDonorEligibility
 import CriticalEmbedding.Coefficients.FundedScalarWindow
 import CriticalEmbedding.Coefficients.FundedRewriteScalars
+import CriticalEmbedding.Coefficients.FundedRestrictedRelations
 import CriticalEmbedding.Coefficients.FlagStarElection
 import CriticalEmbedding.Coefficients.InstalledSiteWindow
 import CriticalEmbedding.Coefficients.IntegralSparseWindow
@@ -48,6 +50,8 @@ import CriticalEmbedding.Coefficients.RawScoreElection
 import CriticalEmbedding.Coefficients.RealInertiaElection
 import CriticalEmbedding.Coefficients.RegisteredMaterialSites
 import CriticalEmbedding.Coefficients.RetainedMaskElection
+import CriticalEmbedding.Coefficients.RewrittenIntegerWindow
+import CriticalEmbedding.Coefficients.RewrittenJetSubmersion
 import CriticalEmbedding.Coefficients.SparseGramIncidence
 import CriticalEmbedding.Coefficients.SparseGramWitness
 import CriticalEmbedding.Coefficients.SparseRealExclusion
@@ -106,8 +110,9 @@ Fubini election; its full real and all complex plane conclusions therefore
 use the same numerical tuple and raw parameter. Compact graph-plane charts
 give a genuine numerical neighborhood. Exact basic-image restriction charts
 and their affine election now give the absolute ambient and relative
-restriction ranks for the same measured solution. The full finite-pattern
-prefix exclusion and the rewritten baseline election remain upstream obligations.
+restriction ranks for the same measured solution. Specializing the full
+prefix election to the funded affine family and producing the rewritten
+baseline election remain upstream obligations.
 The finite smaller basic registers now share one actual raw election. The
 physical baseline long-support test shares that election with the short
 support tests. A closed-support flag program uses the deleted-line table
@@ -119,4 +124,10 @@ to the original ambient stresses and their retained subspaces.
 The numerical open window now preserves actual sparse relation dimensions
 and supplies an integral specialization. The active flag-star table reads
 the genuine scalar fields and their same supplementary first variations.
+All finite position/pivot/regular-radical patterns are removed in one real
+projection with the revised 32S fee. The actual restricted initial kernel
+is identified with the elected sparse Gram kernel, including the reserved
+ordinary isolates. Genuine rewritten raw jets have independent active
+first variations, and actual corank/complement bounds admit a simultaneous
+integer neighborhood on the same fixed material fields.
 -/
