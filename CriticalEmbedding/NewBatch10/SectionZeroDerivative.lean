@@ -83,3 +83,37 @@ theorem sectionVerticalDerivativeAtZero_eq
 #print axioms sectionVerticalDerivativeAtZero_eq
 
 end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Manifold
+
+/-- If a varying linear map fixes a field, its value at a zero also fixes the derivative
+of the field there. -/
+theorem mvfderiv_projected_map_at_zero
+    {E H M Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (P : M → Y →L[ℝ] Y) (G : M → Y) {x : M}
+    (hP : MDifferentiableAt I 𝓘(ℝ, Y →L[ℝ] Y) P x)
+    (hG : MDifferentiableAt I 𝓘(ℝ, Y) G x)
+    (hPG : ∀ y, P y (G y) = G y) (hzero : G x = 0) :
+    mvfderiv I G x = (P x).comp (mvfderiv I G x) := by
+  let φ := extChartAt I x
+  have hφ : φ.symm (φ x) = x := φ.left_inv (mem_extChartAt_source x)
+  have hx : φ x ∈ Set.range I := ⟨chartAt H x x, rfl⟩
+  have dP : DifferentiableWithinAt ℝ (P ∘ φ.symm) (Set.range I) (φ x) :=
+    hP.differentiableWithinAt_writtenInExtChartAt
+  have dG : DifferentiableWithinAt ℝ (G ∘ φ.symm) (Set.range I) (φ x) :=
+    hG.differentiableWithinAt_writtenInExtChartAt
+  have hchart : (fun v ↦ (P ∘ φ.symm) v ((G ∘ φ.symm) v)) = G ∘ φ.symm :=
+    funext fun v ↦ hPG (φ.symm v)
+  have hderiv := fderivWithin_clm_apply (I.uniqueDiffOn _ hx) dP dG
+  rw [hchart] at hderiv
+  rw [hG.mvfderiv]
+  change fderivWithin ℝ (G ∘ φ.symm) (Set.range I) (φ x) =
+    (P x).comp (fderivWithin ℝ (G ∘ φ.symm) (Set.range I) (φ x))
+  simpa only [Function.comp_apply, hφ, hzero, map_zero, add_zero] using hderiv
+
+end CriticalEmbedding.NewBatch10
