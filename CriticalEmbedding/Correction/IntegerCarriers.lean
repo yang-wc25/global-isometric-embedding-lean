@@ -40,7 +40,7 @@ private theorem bijective_of_full_reading_det_ne_zero
     [NormedAddCommGroup K] [NormedSpace ℝ K]
     (β : Module.Basis ι ℝ V) (u : Module.Basis ι ℝ F)
     (e : F ≃L[ℝ] K) (T : V →L[ℝ] StrongDual ℝ K)
-    (hnz : (fun s k => T (β k) (e (u s)) : Matrix ι ι ℝ).det ≠ 0) :
+    (hnz : Matrix.det (fun s k => T (β k) (e (u s))) ≠ 0) :
     Function.Bijective T := by
   classical
   let M : Matrix ι ι ℝ := fun s k => T (β k) (e (u s))
@@ -412,7 +412,9 @@ theorem mixed_integer_carrier_physical_metric_identity
   have hge := increments_complex_linearized_metric Ω hΩ F hF himm
     (fun y => (μ * w) • CR y) (fun y => (μ * w) • CI y) νR νI
     (fun y hy => hn y hy _) (fun y hy => hn y hy _) ψ 1 x hx
-    (hCR.const_smul _) (hCI.const_smul _) hνR hνI hψ'.differentiableAt v z
+    (by simpa only [Pi.smul_def] using hCR.const_smul (μ * w))
+    (by simpa only [Pi.smul_def] using hCI.const_smul (μ * w))
+    hνR hνI hψ'.differentiableAt v z
   dsimp only at hge
   simp only [Complex.ofReal_one, div_one, hnegGE, haGE] at hge
   calc
@@ -504,10 +506,18 @@ private theorem mixed_carrier_coupled_inverse_at
     ext q
     change -((-1 / 2 : ℝ) * TR y (q : S)) = (1 / 2 : ℝ) * TR y (q : S)
     ring
+  have hKread (v : StrongDual ℝ (Eu n)) :
+      K y v = mixedStressCovector j (ξ y) v := ContinuousLinearMap.ext fun _ => rfl
   have hr : A y (-(cI y), eR y) = (1 / 2 : ℝ) • TR y := by
-    simpa only [map_neg] using pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
-  have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y :=
-    pointSolve y hHy hsy (cR y) ((1 / 2 : ℝ) • TI y) hcR
+    change A y (-(cI y), metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)) = _
+    simpa only [map_neg, hKread] using
+      pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
+  have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y := by
+    change A y (cR y, metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)) = _
+    simpa only [hKread] using
+      pointSolve y hHy hsy (cR y) ((1 / 2 : ℝ) • TI y) hcR
   exact ⟨hAy, (hAy.inverse_apply_eq.mpr hr.symm).symm, (hAy.inverse_apply_eq.mpr hi.symm).symm⟩
 
 /-- Regularity of the actual frozen coefficients and reconstructed normal fields follows
@@ -1444,7 +1454,7 @@ theorem mixed_integer_carrier_coefficients_slow_weighted_jets_of_pencil_reserve
         (metricRowTranspose (B y)).comp
           (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
     (∀ y ∈ Ω,
-      Δ ≤ |(fun i l => pencil y (β l) (c.inclusion y (u i)) : Matrix J J ℝ).det|) →
+      Δ ≤ |Matrix.det (fun i l => pencil y (β l) (c.inclusion y (u i)))|) →
     (∀ x ∈ Z, ‖pencil x‖ ≤ K₀) →
     (∀ x ∈ Z, ∀ i, ‖c.inclusion x (u i)‖ ≤ V) →
     (∀ x ∈ Z, ‖metricRowRightInverse (H x) (B x)‖ ≤ R_B) →
@@ -1905,7 +1915,7 @@ theorem mixed_integer_carrier_coefficients_slow_weighted_jets_of_physical_rows
     let mixed := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
     let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
     (∀ y ∈ Ω,
-      Δ ≤ |(fun i l => pencil y (β l) (c.inclusion y (u i)) : Matrix J J ℝ).det|) →
+      Δ ≤ |Matrix.det (fun i l => pencil y (β l) (c.inclusion y (u i)))|) →
     (∀ x ∈ Z, ∀ i, ‖c.inclusion x (u i)‖ ≤ V) →
     (∀ x ∈ Z, ‖metricRowRightInverse (H x) (B x)‖ ≤ R_B) →
     (∀ i ≤ g, ∀ x ∈ Z,
