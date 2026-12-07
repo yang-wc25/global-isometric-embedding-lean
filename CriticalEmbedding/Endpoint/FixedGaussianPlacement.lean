@@ -1,5 +1,5 @@
 import CriticalEmbedding.Endpoint.FixedMomentPrimary
-import CriticalEmbedding.Endpoint.PolynomialMomentSampling
+import CriticalEmbedding.Endpoint.AngularTaylorCubature
 import CriticalEmbedding.Convergence.PhysicalMaterialPhases
 
 /-!
@@ -469,27 +469,6 @@ theorem fixedWindowOperator_smooth (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ)
   have env := envelope_smooth.comp (contDiff_snd : ContDiff ℝ ∞ (Prod.snd : T → X))
   exact (env.smul ((width.smul (smoothGrad a ha)).sub (rank b hb))).prodMk
     (env.smul ((width.smul (smoothGrad b hb)).add (rank a ha))).neg
-
-theorem spatial_slice_jet_continuous {P B : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] (f : P × X → B) (smooth : ContDiff ℝ ∞ f) (k : ℕ) :
-    Continuous (fun t : P × X ↦ iteratedFDeriv ℝ k (fun y ↦ f (t.1,y)) t.2) := by
-  let inclusion := ContinuousLinearMap.inr ℝ P X
-  let pull : ((P × X) [×k]→L[ℝ] B) →L[ℝ] (X [×k]→L[ℝ] B) :=
-    ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k ↦ inclusion)
-  have eq : (fun t : P × X ↦ iteratedFDeriv ℝ k (fun y ↦ f (t.1,y)) t.2) = fun t ↦ pull (iteratedFDeriv ℝ k f t) := by
-    funext t
-    let base : P × X := (t.1,0)
-    let shifted := fun s : P × X ↦ f (base+s)
-    have path (y : X) : base+inclusion y=(t.1,y) := by simp [base,inclusion]
-    have chart : (fun y : X ↦ f (t.1,y)) = shifted ∘ inclusion := funext fun y ↦ congrArg f (path y).symm
-    have reg := smooth.comp (contDiff_const.add contDiff_id : ContDiff ℝ ∞ (fun s : P × X ↦ base+s))
-    rw [chart,inclusion.iteratedFDeriv_comp_right reg t.2 (by simp)]
-    change (iteratedFDeriv ℝ k (fun s : P × X ↦ f (base+s)) (inclusion t.2)).compContinuousLinearMap
-      (fun _ ↦ inclusion) = _
-    rw [iteratedFDeriv_comp_add_left,path]
-    all_goals rfl
-  rw [eq]
-  exact pull.continuous.comp ((smooth.iteratedFDeriv_right (m:=∞) (i:=k) (by simp)).continuous)
 
 private theorem local_profile_off (χ : X → ℝ) (ξ : P → X →L[ℝ] ℝ) (a b : T → Y)
     (s : ℝ × P) {y : X} (outside : y ∉ tsupport χ) :
