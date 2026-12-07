@@ -1,0 +1,336 @@
+$ lake build CriticalEmbedding.Coefficients.NormalDiskLinearization CriticalEmbedding.Coefficients.SingularSubdivisionRealization CriticalEmbedding.Coefficients.SmallMaterialTopology CriticalEmbedding.Coefficients.NormalLineGenerator
+[exit=1 duration=14.03s]
+⚠ [3136/3289] Replayed CriticalEmbedding.Coefficients.IncidenceNormalQuotient
+warning: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean: imports `Mathlib.LinearAlgebra.Dimension.RankNullity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean:252:0: 'CriticalEmbedding.Coefficients.IncidenceNormal.normalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean:253:0: 'CriticalEmbedding.Coefficients.IncidenceNormal.slice_normal_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean:254:0: 'CriticalEmbedding.Coefficients.IncidenceNormal.sliceNormal_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean:255:0: 'CriticalEmbedding.Coefficients.IncidenceNormal.target_normal_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceNormalQuotient.lean:256:0: 'CriticalEmbedding.Coefficients.IncidenceNormal.original_normal_codimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3138/3289] Replayed CriticalEmbedding.Coefficients.IncidenceOrientationSystem
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean: imports `Mathlib.LinearAlgebra.Orientation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:163:26: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:163:37: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:163:41: Unused tactic linter: `exact Subsingleton.elim _ _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:163:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:163:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:323:0: 'CriticalEmbedding.Coefficients.IncidenceOrientation.adapted_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:324:0: 'CriticalEmbedding.Coefficients.IncidenceOrientation.quotientCoefficientEquiv_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:325:0: 'CriticalEmbedding.Coefficients.IncidenceOrientation.same_orientation_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:326:0: 'CriticalEmbedding.Coefficients.IncidenceOrientation.parameterCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/IncidenceOrientationSystem.lean:327:0: 'CriticalEmbedding.Coefficients.IncidenceOrientation.slice_parameterCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3246/3289] Replayed CriticalEmbedding.Coefficients.SingularBarycentricMesh
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.Barycenter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.AlgebraicTopology.SingularSet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Analysis.SpecificLimits.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:55:8: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+warning: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:164:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [a, he]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:284:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.blend_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:285:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.center_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:286:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.child_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:287:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.cell_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularBarycentricMesh.lean:288:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.small_finite_singular_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3416/3427] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3458/3563] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3550/3563] Built CriticalEmbedding.Coefficients.SmallMaterialTopology (3.1s)
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Logic.Small.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Category.TopPair` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Homotopy.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean: imports `Mathlib.Topology.Homeomorph.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:198:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.material_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:199:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.material' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:200:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.Presentation.pairMap_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SmallMaterialTopology.lean:201:0: 'CriticalEmbedding.Coefficients.SmallMaterialTopology.Presentation.map_equivariant' depends on axioms: [propext,
+ Quot.sound]
+⚠ [3551/3563] Built CriticalEmbedding.Coefficients.SingularSubdivisionChains (4.6s)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.LinearAlgebra.Finsupp.Supported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean: imports `Mathlib.Data.Fin.Tuple.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:58:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:73:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:104:15: This simp argument is unused:
+  Fin.succ_succAbove_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:111:38: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [face_cone_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:351:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:352:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_subdivide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:353:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.boundary_prism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:354:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.push_prism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionChains.lean:355:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.AffineChains.subdivided_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3552/3563] Built CriticalEmbedding.Coefficients.NormalDiskLinearization (6.8s)
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean: imports `Mathlib.Topology.Homotopy.Equiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:33:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.NormalDisk.norm_disk`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:36:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.NormalDisk.norm_boundary`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:177:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:182:32: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:182:36: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:182:36: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:264:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:364:0: 'CriticalEmbedding.Coefficients.NormalDisk.boundaryInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:365:0: 'CriticalEmbedding.Coefficients.NormalDisk.rescale_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:366:0: 'CriticalEmbedding.Coefficients.NormalDisk.puncturedHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:367:0: 'CriticalEmbedding.Coefficients.NormalDisk.pair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/NormalDiskLinearization.lean:368:0: 'CriticalEmbedding.Coefficients.NormalDisk.transverse_chart_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3553/3563] Building CriticalEmbedding.Coefficients.SingularSubdivisionRealization (4.4s)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean: imports `Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SingularSubdivisionRealization.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/SingularSubdivisionRealization.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SingularSubdivisionRealization.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/SingularSubdivisionRealization.setup.json --json
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:46:10: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  continuous_finset_̵s̵S̲um
+error: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:302:57: unsolved goals
+C : Type u
+inst✝² : Category.{v, u} C
+inst✝¹ : Preadditive C
+inst✝ : HasCoproducts C
+X : TopCat
+R : C
+k : ℕ
+c : SingularChain X (k + 1)
+D : ((TopCat.toSSet.obj X).chainComplex R).X (k + 1) ⟶ ((TopCat.toSSet.obj X).chainComplex R).X k :=
+  ((TopCat.toSSet.obj X).chainComplex R).d (k + 1) k
+L : (R ⟶ ((TopCat.toSSet.obj X).chainComplex R).X (k + 1)) →ₗ[ℤ] R ⟶ ((TopCat.toSSet.obj X).chainComplex R).X k :=
+  (Preadditive.rightComp R D).toIntLinearMap
+σ : Simplex X (k + 1)
+⊢ (TopCat.toSSet.obj X).ιChainComplex σ ≫ D =
+    ∑ x,
+      (-1) ^ ↑x •
+        (TopCat.toSSet.obj X).ιChainComplex ((ConcreteCategory.hom (SimplicialObject.δ (TopCat.toSSet.obj X) x)) σ)
+warning: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:309:39: This simp argument is unused:
+  SSet.ιChainComplex_d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coordinatesToComplex_atom, differential_atom, map_sum, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:313:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.singular_coface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:314:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.subdivision_is_chain_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:315:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.homotopy_at_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/SingularSubdivisionRealization.lean:316:0: 'CriticalEmbedding.Coefficients.SingularSubdivision.Realization.library_boundary' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+⚠ [3556/3563] Ran CriticalEmbedding.Coefficients.SignedCoinvariantChains
+warning: CriticalEmbedding/Coefficients/SignedCoinvariantChains.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [3557/3563] Building CriticalEmbedding.Coefficients.LocalRelativeHomology (4.4s)
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.Algebra.Homology.HomologySequenceLemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.Topology.Category.TopCat.EpiMono` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.Topology.Category.TopPair` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.Algebra.Category.ModuleCat.Abelian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean: imports `Mathlib.Algebra.Category.ModuleCat.Colimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Coefficients/LocalRelativeHomology.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/LocalRelativeHomology.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/LocalRelativeHomology.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/LocalRelativeHomology.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Coefficients/LocalRelativeHomology.setup.json --json
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:114:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:115:22: could not synthesize default value for parameter 'h' using tactics
+error: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:115:22: No goals to be solved
+error: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:116:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (relative ?R (?n + 1)).map ?f ≫ (singularPair ?m.98).homologyδ ?R (?n + 1) ?n ⋯
+in the target expression
+  (relative R (n + 1)).map f ≫ (singularPair Y).homologyδ R (n + 1) n ⋯ =
+    (relative R (n + 1)).map g ≫ (singularPair Y).homologyδ R (n + 1) n ⋯
+
+C : Type u
+inst✝² : Category.{v, u} C
+inst✝¹ : HasCoproducts C
+inst✝ : Abelian C
+X Y : TopPair
+f g : X ⟶ Y
+R : C
+n : ℕ
+h : TopCat.Homotopy (TopPair.Hom.snd f) (TopPair.Hom.snd g)
+vanish : IsZero ((TopCat.toSSet.obj TopPair.fst).homology R (n + 1))
+this : Mono ((singularPair Y).homologyδ R (n + 1) n ⋯) := ⋯
+⊢ (relative R (n + 1)).map f ≫ (singularPair Y).homologyδ R (n + 1) n ⋯ =
+    (relative R (n + 1)).map g ≫ (singularPair Y).homologyδ R (n + 1) n ⋯
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (relative R (n + 1)).map f
+  has type
+    @Quiver.Hom C inst✝².toQuiver ((relative R (n + 1)).obj X) ((relative R (n + 1)).obj Y)
+  but is expected to have type
+    @Quiver.Hom C inst✝².toQuiver ((relative R (n + 1)).obj X) ((singularPair Y).homology R (n + 1))
+  in the application
+    CategoryStruct.comp ((relative R (n + 1)).map f)
+warning: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:231:15: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:251:0: 'CriticalEmbedding.Coefficients.LocalRelativeHomology.boundary_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:252:0: 'CriticalEmbedding.Coefficients.LocalRelativeHomology.normalPairHomotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:253:0: 'CriticalEmbedding.Coefficients.LocalRelativeHomology.linearized_relative_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:254:0: 'CriticalEmbedding.Coefficients.LocalRelativeHomology.local_chart_relative_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/LocalRelativeHomology.lean:255:0: 'CriticalEmbedding.Coefficients.LocalRelativeHomology.normal_boundary_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3559/3563] Ran CriticalEmbedding.Coefficients.SupportedSingularPairs
+warning: CriticalEmbedding/Coefficients/SupportedSingularPairs.lean: imports `Mathlib.Algebra.Homology.HomologicalComplexLimits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3560/3563] Ran CriticalEmbedding.Coefficients.SupportedRelativeHomology
+warning: CriticalEmbedding/Coefficients/SupportedRelativeHomology.lean: imports `Mathlib.Algebra.Homology.ShortComplex.ModuleCat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3563/3563] Ran CriticalEmbedding.Coefficients.NormalLineGenerator
+warning: CriticalEmbedding/Coefficients/NormalLineGenerator.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/NormalLineGenerator.lean: imports `Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.SingularSubdivisionRealization
+- CriticalEmbedding.Coefficients.LocalRelativeHomology
+error: build failed
