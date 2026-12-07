@@ -1,0 +1,168 @@
+{
+  "schema": "tb10-signed-sheet-cli-manifest-v1",
+  "path_prefix": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/",
+  "scope": "19 text files: 18 new archive files plus one append-only owner README. No formal body or new claim.",
+  "source_observation_base": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "changed_file_count_including_this_manifest": 19,
+  "nonself_file_count": 18,
+  "nonself_bytes": 275061,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03SignedSheetMarkSelectionReview.md",
+      "bytes": 7142,
+      "git_blob": "202cf4f1dc75244b0f2f22d99971abe3d1dbd0ad",
+      "sha256": "0abd4ec6c675d05cc77072a27f1fc0d09b988e398219e428a1d84f061c29cae5",
+      "provenance": "Preserved complete original P03SignedSheetMarkSelectionReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03SignedSheetMarkSelectionIndependentReview.md",
+      "bytes": 2971,
+      "git_blob": "1439cc4bec126a88c9a628a449d379b4be566741",
+      "sha256": "f9a996e1018b137da357222e6dbf4b015f0e759736032edb0806231fe988e9b2",
+      "provenance": "Preserved complete original P03SignedSheetMarkSelectionIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03SchurCoordinatesAndKernelSections.md",
+      "bytes": 6137,
+      "git_blob": "52d685513392928e81104ff64aacf778acc89627",
+      "sha256": "90c9a321b88bb6e963e7e9638e3b3af863ac6fd1afe04b75b5b63b5b66e30c04",
+      "provenance": "Preserved complete original P03SchurCoordinatesAndKernelSections.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03SchurCoordinatesAndKernelSectionsIndependentReview.md",
+      "bytes": 2498,
+      "git_blob": "9704d769b35c8d45b52b1acf994e7fed1c70bbfc",
+      "sha256": "313f8582488a084cc9cf4ece8d49d0cdfb64b7eb3440e59099f97e3432344db8",
+      "provenance": "Preserved complete original P03SchurCoordinatesAndKernelSectionsIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03DefinitePlaneSuccessiveSectionsReview.md",
+      "bytes": 7737,
+      "git_blob": "52223321ea0352f7f1832b8983d4fe6c274794f8",
+      "sha256": "1229432b8817025917e48b96d17a4cc2bc5bfa452393bce74df6058a7a493b9c",
+      "provenance": "Preserved complete original P03DefinitePlaneSuccessiveSectionsReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/P03DefinitePlaneSuccessiveSectionsIndependentReview.md",
+      "bytes": 2909,
+      "git_blob": "685d73ca2ce98e032d4d326928915a3de0088772",
+      "sha256": "fa91bccb237053b52565f1a721dc7cd46eafb2e056cd9ac718294abe683d7731",
+      "provenance": "Preserved complete original P03DefinitePlaneSuccessiveSectionsIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06SuccessorQueueIssueHandoff.md",
+      "bytes": 4078,
+      "git_blob": "04a6cd6ed03bc2e95034af2bca1d0caa1b7035a9",
+      "sha256": "95104fab172da2deaeeabf09cea1d842dcd1313a36ccd8b0e3e36050e743cddd",
+      "provenance": "Preserved complete original B06SuccessorQueueIssueHandoff.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06SuccessorQueueIssueHandoffIndependentReview.md",
+      "bytes": 1943,
+      "git_blob": "02cc7593bf0cbaa2f2bf64368d304d365913eda0",
+      "sha256": "91dcbaf1047107831a48e423e56e282a583f27217248819eee26a1a980ea1b36",
+      "provenance": "Preserved complete original B06SuccessorQueueIssueHandoffIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06LTARActualPayloadRehashReview.md",
+      "bytes": 4760,
+      "git_blob": "d3875288f51f2f2fc10b1a7abed9430935943c35",
+      "sha256": "fb3af0c52bca82c50072bd29a771bc29096fccdf44d0f5ed48bbb38eb2cfc823",
+      "provenance": "Preserved complete original B06LTARActualPayloadRehashReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06LTARActualPayloadRehashIndependentReview.md",
+      "bytes": 2504,
+      "git_blob": "f7be4cabdca70158e4b3e86cbe8b8f98fd758de5",
+      "sha256": "119a4b5a9ebc12fae47de91f0687c9f5738841e6ea4b69a5bc640ab7ea6e716d",
+      "provenance": "Preserved complete original B06LTARActualPayloadRehashIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/CliFixedSourceTexts.json",
+      "bytes": 124856,
+      "git_blob": "f9a9d519cf4dca79e108f23ca6b0319c00107947",
+      "sha256": "ee1c677305ce48c40574e58081efb5b20c0774b653b2cf9e04d987b818b074d5",
+      "provenance": "Preserved complete original B06CliFixedSource01/CliFixedSourceTexts.json; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06CliFixedSourceReceipt.md",
+      "bytes": 2030,
+      "git_blob": "211cfea7c07a217d72f6a712beb0ebbf53c8f032",
+      "sha256": "c922375e51c2ae2478165325978383c06363cbafbf63a3cd241a5373115471a8",
+      "provenance": "Preserved complete original B06CliFixedSource01/Receipt.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/B06CliFixedSourceIndependentReview.md",
+      "bytes": 1630,
+      "git_blob": "54c550e60b7335d7cc2ee08e959f450fc9377d43",
+      "sha256": "7c57758256fbe1a63cc3356db9bcd9012093a6cdc994850efce0489671507c8b",
+      "provenance": "Preserved complete original B06CliFixedSourceIndependentReview.md; source review only."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/SOURCES.json",
+      "bytes": 35963,
+      "git_blob": "2ff1be965ca17f45da7b4b0af34aa4a7dc4fd9ff",
+      "sha256": "22257f5e25f06f3ef6ec381f9e58b41c97813eca39ae5e89a12c7b1ce9f30d92",
+      "provenance": "48 fixed source identities with two literal source rosters; not a native closure."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/prior-publication-originals.json",
+      "bytes": 12999,
+      "git_blob": "ee5699331d1a4d4b470763418de4f6cc13382253",
+      "sha256": "16f5042eba629fefe821decbe9c6e2fac77d196b1eb99f626b9f3b9bf29e28e5",
+      "provenance": "Four literal original records from the completed f87d publication."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/root-review.json",
+      "bytes": 9114,
+      "git_blob": "9268e9dd73c302e04b2c64324baf1a3eaea715d1",
+      "sha256": "274193f90b08ba66bfe9038f3cbf9883b7aa89081dc59321bfdb12c089ee9af6",
+      "provenance": "Root mathematical scope review, exact source identity review and dated recovery evidence boundaries."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/signed-sheet-and-cli-source-01/README.md",
+      "bytes": 3085,
+      "git_blob": "897587d1c7af57fdea5341c3210b43e68a9f4639",
+      "sha256": "5f39d6d1729220cde5b4cfeac0e9856806911466d1664dff3cc751c6a77a1d27",
+      "provenance": "Packet index with source and native boundaries."
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 42705,
+      "git_blob": "df737181faa578c15772e84311c621253bfaaffa",
+      "sha256": "db75daffc33e061b5300be712826a2d679aa846a8e74f459b5d9d70900548c2c",
+      "provenance": "Append-only owner index."
+    }
+  ],
+  "old_README": {
+    "bytes": 41151,
+    "git_blob": "5722e6a403c7357bb18c8804261f6d5ae83e927f",
+    "sha256": "4120bbc32622aef2c9a15ce12d43cb377c8ecc8081f9112875bc2d6dca84444f"
+  },
+  "README_append": {
+    "bytes": 1554,
+    "git_blob": "4c04f1e57f32e1c9d2c53a435642ccc809373551",
+    "sha256": "6eb52e25048144d0ef42833a8dd9db2c86608fc2ec5f20076abfc6680c2a0a65"
+  },
+  "unchanged_subgraph": {
+    "bytes": 40312,
+    "git_blob": "8edcca25319f9515801a681197036b01e96ca1b2",
+    "sha256": "0b8018a242fad3e9fb606eae6d6df3a8c4b016b35531a45710811cb0d4003bfb"
+  },
+  "originals": {
+    "count": 13,
+    "bytes": 171195
+  },
+  "source_roster": {
+    "count": 48,
+    "bytes": 1055365
+  },
+  "prior_originals": {
+    "count": 4,
+    "bytes": 10701
+  },
+  "old_owned_tree": "cd9571e29ac5eeac647091f19326e73eee2b73e0",
+  "old_owned_leaves": 353,
+  "new_native_results": 0,
+  "Theorem1": "OPEN"
+}

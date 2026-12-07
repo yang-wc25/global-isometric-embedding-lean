@@ -1,0 +1,158 @@
+{
+  "schema": "tb10-signed-sheet-cli-root-review-v1",
+  "scope": "13 preserved source-review/source-handoff files, fixed source roster, previous publication originals and append-only owner index. No new formal declaration, claim, proof body or native result.",
+  "source_observation_base": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "observations": {
+    "fresh_control_files": [
+      "COORDINATION.md",
+      "DEPENDENCY_GRAPH.md",
+      "CriticalEmbedding/ThirdBatch10/README.md",
+      "CriticalEmbedding/ThirdBatch10/subgraph.json"
+    ],
+    "control_blobs_unchanged": true,
+    "parent_root_has_no_AGENTS_or_claims_entry": true,
+    "foreign_advances_since_f87d": {
+      "commits": 2,
+      "paths": 52,
+      "owners": [
+        "ThirdBatch07",
+        "ThirdBatch09"
+      ],
+      "actual_compare_read": true
+    }
+  },
+  "originals": {
+    "count": 13,
+    "bytes": 171195,
+    "mathematical": {
+      "files": 6,
+      "bytes": 29394
+    },
+    "runtime": {
+      "files": 4,
+      "bytes": 13285
+    },
+    "Cli": {
+      "files": 3,
+      "bytes": 128516
+    }
+  },
+  "mathematics": {
+    "same_real_sheet": {
+      "dimension": "m=floor(n/9)-1-r^2",
+      "left_bad_locus": "On a hypothetical nonempty bad open patch, take maximal evaluation rank and normalize one actual old stress kernel section. The ambient tangent plus radial line has dimension m+1. The differentiated same-pencil kernel equation gives m <= n-floor(0.97n)+h-2.",
+      "weak_bad_locus": "For the fixed old weak span S0, extend an actual b independent of the same u on a maximal-rank bad open patch. The existing bilinear_kernel_chart_tangent and projective tangent bound give m <= t+J.",
+      "absolute_gaps": [
+        "(341/15300)*n-1-r^2",
+        "(269/2448)*n-2-r^2-J"
+      ],
+      "selection": "Closedness plus empty interior on the one actual signed sheet is enough for the finite group induction; it is not acceptance of the stronger global bad-locus dimension theorem."
+    },
+    "actual_local_coordinates": {
+      "reuse": [
+        "CriticalEmbedding.NewBatch01.exists_analytic_submersion_chart",
+        "actual_pencil_schur_data",
+        "actual_pencil_rank_eq_add_schur_matrix_rank",
+        "surjective_normalBlock_comp_of_surjective_schur_fderiv_comp",
+        "rankQKernelGraph",
+        "rankQKernelProjection_graph",
+        "rankQSchur_finrank_range"
+      ],
+      "same_D": "The allowed angular space is D intersect ker(ell), with the same linear variation Delta. Unrestricted ambient surjectivity cannot replace this input.",
+      "high_to_exact": "For j>r choose a sufficiently small nonzero delta and H*=delta*diag(I_(j-r),0_r). For j=r take zero. Differentiate the actual target-ball inverse identity at H* inside the same invertible pivot, obtain a right inverse, and recenter using the same Delta.",
+      "free_coordinates": "The second chart gives pi(u)=pr2(A_r(u-u*)) and pi(u*+phi_r(0,y))=y. These are affine linear coordinates on the same projective affine chart. For reverse coverage also shrink so the source inverse germ lands in the target ball.",
+      "kernel_sections": "On each hypothetical bad open patch, maximum rank plus the fixed-reference rank decomposition makes the Schur residual zero. The existing graph supplies the actual kernel section and fixed projection, allowing left normalization or the selected weak vector without a global kernel bundle."
+    },
+    "definite_plane": {
+      "single_choice": "Start with a definite k-plane containing one invertible direction and retain both conditions in a product open set of n-k annihilating real linear forms. Each successive form is chosen in its own factor.",
+      "dimension_drop": "Avoid one actual complex point from each nonempty irreducible component of both current slices. The finite product of real squared moduli is nonzero. Each hyperplane therefore cuts a proper closed subset and lowers the dimension bound by at least one; zero-dimensional components are avoided.",
+      "complex_scope": "Real Sard only excludes real tangencies. The proposed full complex version still needs actual finite algebraic charts, rational tangent frames, nonvanishing denominators/minors, transcendence-degree bounds and valid point evaluation for the same good strata.",
+      "source_line_correction": "The original 7737-byte note refers to height_add_one_le with an interval ending at 286; the checked declaration is at line 287. The original note and its 2909-byte audit are preserved literally."
+    },
+    "small_test_plane": "Paper lines 1627-1634 quantify every real (d+1)-plane for the high-corank theorem and do not require an invertible value on that smaller plane. The large k-plane retains the separately stated invertible-value condition. Blueprint P02.07 remains OPEN; no extra small-plane premise is introduced.",
+    "unpaid_original_inputs": [
+      "same elected physical field and its actual complex exceptional A and B",
+      "actual signed high-corank point and restricted-angle transversality",
+      "actual A/B algebraic slice and point-evaluation certificates",
+      "full complex good-stratum transversality if retaining that stronger intermediate statement",
+      "original global P01/P02/P03/P04 obligations"
+    ]
+  },
+  "runtime": {
+    "short_sidecars": "The two digit-only LTAR type-2 records lose leading zeroes in decimal u64 round-tripping. Fixed Lake Hash.load? requires 16 hexadecimal bytes, so those 15/14-byte strings yield none. This does not determine the identity or health of the decoded private olean.",
+    "actual_rehash": "Only a recorded actual call reaching computeArtifacts (modern module), computeArtifact/fetchFileHash, or the existing explicit cacheFileHash interface establishes a binary-derived new sidecar. Replay/decompression paths may skip. v3 checks exact external input identities before spawning Lake.",
+    "ProofWidgets": "24 of the 26 historical additional files match the recovered 51-file inventory exactly (23 JS and widget/js/lake.trace). The two package-lock sidecar/trace files still need actual delivery or traced generation and both freshness levels.",
+    "Cli": {
+      "fixed_commit": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "root_tree": "915a71e36b9b7067b2bdf21c7362ec883bcbb214",
+      "files": 12,
+      "bytes": 115346,
+      "author_fresh_files": 9,
+      "author_fresh_bytes": 115030,
+      "TB07_retained_files": 3,
+      "TB07_retained_bytes": 316,
+      "independent_fresh_files": 12,
+      "independent_fresh_bytes": 115346,
+      "root_full_bundle_byte_comparison": true,
+      "root_fresh_commit_and_tree_GET": true,
+      "MIT_license_bytes": 1062,
+      "local_checkout_created": false,
+      "HEAD_resolution": false,
+      "native_acceptance": false
+    },
+    "capability_update": {
+      "source_originals": [
+        {
+          "path": "/workspace/scratch/tb01-recovery-data-20261207-plan/successor-capability-probe-01-independent-post.json",
+          "bytes": 1938,
+          "git_blob": "1e1b982c54198935e1d5ab0b586dd4a3962293ef",
+          "sha256": "dfad215a0f1d593b4447dd7d153a113d7f268f60fc4137e06909e8ca17a2faac"
+        },
+        {
+          "path": "/workspace/scratch/tb01-recovery-data-20261207-plan/successor-capability-probe-01-independent-post-tools.json",
+          "bytes": 6110,
+          "git_blob": "870940fc07de94808c55af1278bc53430387a067",
+          "sha256": "36cf581cdb896282a0f63855215dbb53cf2f8648957d2cfd880c4b7a0ade9040"
+        }
+      ],
+      "root_read_chunk": "a40366",
+      "independent_ticket_utc": "2026-12-07 06:53:39 UTC",
+      "observed_in_preserved_independent_tool_returns": "child terminal returncode 0; six receipt identities; three 22-byte exclusive files and four root identities; different child mount/PID/user namespaces and unchanged network namespace.",
+      "reported_outer_status": "coordinator chunk 17638c/exit 0 is reported in that independent ticket. Its separate original outer tool-return was not located by this team and is not represented as freshly read.",
+      "scope": "Pass of the tested host filesystem capability. It is not B06 readiness, a new queue, a Lean invocation or old-domain termination."
+    },
+    "latest_claim_read": {
+      "count_reported_by_reuse": 1042,
+      "last_comment": 7474543893,
+      "scope": "No TB01 B06 native entry in the observed increment. Later events require new observations."
+    },
+    "original_shared_coordinator": "TB01",
+    "new_native_commands": 0,
+    "old_termination": "UNKNOWN",
+    "old_lock_release": "UNKNOWN"
+  },
+  "preserved": {
+    "subgraph_bytes": 40312,
+    "subgraph_git_blob": "8edcca25319f9515801a681197036b01e96ca1b2",
+    "A1_head_bytes": 954,
+    "A1_plan_bytes": 9039,
+    "all_previous_candidates_queries_and_controllers_unchanged": true
+  },
+  "accepted_own_public_theorems": 2,
+  "accepted_own_anonymous_consumers": 4,
+  "unpaid_gates": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C5.A1",
+    "J6d",
+    "J6e",
+    "B06 first actual Lake gate"
+  ],
+  "new_canonical_Lean": 0,
+  "new_public_names": 0,
+  "new_claims": 0,
+  "new_axiom_outputs": 0,
+  "Theorem1": "OPEN"
+}

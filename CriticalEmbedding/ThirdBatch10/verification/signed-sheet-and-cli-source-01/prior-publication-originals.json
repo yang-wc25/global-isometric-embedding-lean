@@ -1,0 +1,55 @@
+{
+  "schema": "tb10-prior-joint-variation-publication-originals-v1",
+  "commit": "f87d5d9f86943c461beedecf3a6ab6d68ed89a00",
+  "sole_parent": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+  "Issue_id": 7474399048,
+  "Issue_identity": {
+    "bytes": 19184,
+    "git_blob": "ca9e6d4c282eecbace46544eacf800a68233876e",
+    "sha256": "53ccc1e9d37abbc4af22c814d02739c20122d0067dac39c6daf70ea891fb260e"
+  },
+  "dual_actual_POST_completed": {
+    "current_time": "2026-12-07 06:51:26 UTC"
+  },
+  "count": 4,
+  "bytes": 10701,
+  "records": [
+    {
+      "label": "root 完整 PRE",
+      "text": "{\n  \"decision\": \"PASS_ACTUAL_JOINT_VARIATION_B06_REUSE_PRE\",\n  \"phase\": \"PRE\",\n  \"utc\": [\n    \"2026-12-07 06:49:20 UTC\",\n    \"2026-12-07 06:49:24 UTC\"\n  ],\n  \"fixed_commit\": \"f87d5d9f86943c461beedecf3a6ab6d68ed89a00\",\n  \"sole_parent\": \"9b1d381f9eb45293582a4903b620b42b61165d5a\",\n  \"root\": \"57da2dbecc8761b4c09b920705b322658e12ac2e\",\n  \"CE\": \"f4984edeaf0349b91cd52950d472ea41ae77c6e2\",\n  \"owned\": \"cd9571e29ac5eeac647091f19326e73eee2b73e0\",\n  \"observed_main\": [\n    \"9b1d381f9eb45293582a4903b620b42b61165d5a\",\n    \"9b1d381f9eb45293582a4903b620b42b61165d5a\"\n  ],\n  \"method\": \"Fresh complete GETs of all payloads (the 1836829-byte table decoded from base64), parent README, parent/current subgraph, frozen A1 head and plan, two commits, six tree resources, exact compare, main before/after, and two original Issue bodies. Recomputed every payload identity and all tree positions; exact original text comparison.\",\n  \"payload_count\": 20,\n  \"payload_bytes\": 1991638,\n  \"complete_repository_path_bodies\": 25,\n  \"actual_api_resources\": 13,\n  \"manifest_identity\": {\n    \"bytes\": 9384,\n    \"git_blob\": \"a510c86d8f12a00f882b5df3127013eb58fab914\",\n    \"sha256\": \"dfd4be1b6360021dfa87cffd49619f3d5a71f066788e7b89d56a38ae73593065\"\n  },\n  \"preservation\": {\n    \"old_leaves\": 334,\n    \"new_leaves\": 353,\n    \"unchanged_old\": 333,\n    \"added\": 19,\n    \"modified\": 1,\n    \"deleted\": 0,\n    \"root_siblings\": 12,\n    \"CE_siblings\": 29,\n    \"owned_directory_positions\": [\n      21,\n      22\n    ],\n    \"total_tree_positions_recomputed\": 47,\n    \"README_original_bytes\": 40195,\n    \"README_append_bytes\": 956,\n    \"subgraph_unchanged_bytes\": 40312\n  },\n  \"historical_records\": {\n    \"count\": 8,\n    \"bytes\": 17949,\n    \"Issue_id\": 7473796034,\n    \"Issue_complete_bytes\": 26381,\n    \"original_timing_fields_preserved\": true\n  },\n  \"source_roster\": {\n    \"records\": 21,\n    \"bytes\": 462870,\n    \"new_external_primary_source_GETs_in_this_readback\": 0,\n    \"not_a_recursive_native_closure\": true\n  },\n  \"originals\": {\n    \"count\": 12,\n    \"bytes\": 56767,\n    \"platform_member_rows\": 8280,\n    \"platform_member_table_bytes\": 1836829,\n    \"TB01_original_Issue\": 7473764179,\n    \"TB01_original_Issue_bytes\": 7194\n  },\n  \"A1\": {\n    \"head_unchanged_bytes\": 954,\n    \"plan_unchanged_bytes\": 9039,\n    \"native_accepted\": false\n  },\n  \"B06\": {\n    \"controller_executed\": false,\n    \"native_results\": 0,\n    \"old_process_terminal\": \"UNKNOWN\",\n    \"old_lock_release\": \"UNKNOWN\",\n    \"data_recovery_does_not_release_native\": true\n  },\n  \"new_canonical_Lean\": 0,\n  \"new_public_names\": 0,\n  \"new_claims\": 0,\n  \"new_native_commands\": 0,\n  \"new_axiom_outputs\": 0,\n  \"accepted_own_public_theorems\": 2,\n  \"accepted_own_anonymous_consumers\": 4,\n  \"Theorem1\": \"OPEN\",\n  \"independent_actual_POST_at_receipt_time\": \"AWAITED\"\n}\n",
+      "identity": {
+        "bytes": 2782,
+        "git_blob": "e4ac627a0c0556163fcbf8aa8315706c8c4daa3a",
+        "sha256": "cc987ca1eb42b0e6233e62b169358beb9fe47842b9acafde0779cc193386c136"
+      }
+    },
+    {
+      "label": "独立完整 PRE",
+      "text": "# 联合变分与 B06 成员证据包独立完整 PRE\n\n实取固定候选 f87d5d9f86943c461beedecf3a6ab6d68ed89a00 与唯一父 9b1d381f9eb45293582a4903b620b42b61165d5a。子 root/CE 为 57da2dbecc8761b4c09b920705b322658e12ac2e / f4984edeaf0349b91cd52950d472ea41ae77c6e2，父为 ae0cd40b468aaef971bc8ca38eb730adf515314d / febb368b56dc284b8a935838b5835666a8b83b45。自有树由 68c56c4604f18ef358978e0d0176937efac2c5f2 变为 cd9571e29ac5eeac647091f19326e73eee2b73e0。二进制 Git tree 哈希共重算 47 处，含各 2 个 root、CE 及 21→22 个自有目录。334→353 叶，19 个新文件同在 verification/joint-variation-and-b06-reuse-01/，另仅旧 README 更新；333 旧叶 mode/对象以及外层 12/29 个旁支原样。\n\n本候选 fresh GET 全 20 份正文 1991638 B，逐件重算 UTF-8 字节、Git、SHA-256、对照树和清单。另实取父 README、父子 subgraph、子冻结头与计划，合 25 份完整路径正文。MANIFEST 9384 B，Git a510c86d8f12a00f882b5df3127013eb58fab914，SHA-256 dfd4be1b6360021dfa87cffd49619f3d5a71f066788e7b89d56a38ae73593065；19 非自身行共 1982254 B 均同。README 完整 40195 B 前缀追加 956 B，子文件 Git 5722e6a403c7357bb18c8804261f6d5ae83e927f。subgraph 原 40312 B、Git 8edcca25319f9515801a681197036b01e96ca1b2。12 份原票 56767 B、整份平台表 1836829 B，以及头/计划 954/9039 B 均逐字对本地原件，合计比较 1903589 B。8280 个唯一路径、五类各 1656 项、记录载荷 1488936827 B。\n\n另 fresh GET 两个 Issue #1 评论。7473796034 全 26381 B（Git d433070b787a12abfaa30293eced8f21b0cabee5），八份历史回执共 17949 B，分别逐字出现且三身份一致。7473764179 全 7194 B（Git 47f435d4a1b26e7713300f16690868711a106172），与本包保存的原文完全相同。21 数学来源 462870 B 为已审来源登记，本轮没有重抓对照源或扫描官方发行包。\n\n三方 2073 外包的来源/有序边与全部 ILEAN 结构可对照，2072 个新个体 ILEAN 身份匹配历史，2073 个完整 LTAR 摘要；新 raw .olean 摘要为零。早期两方票原字保存。数学票只支付同一高点实右对与联合读数的条件性接线。新 7142 B signed-sheet 选点稿不在本包。无新规范 Lean、认领、执行域、native 或公理验收，B06 首命中待实核，Theorem 1 OPEN。本票仅是更新引用前的独立完整检查。\n\n签署：ThirdBatch10 独立审查角色。\n",
+      "identity": {
+        "bytes": 2439,
+        "git_blob": "22f478954c37896fdc6a33aea16a7d9636ae7176",
+        "sha256": "bce8a422257f614de1da707fda0adc7fd6ea36ba14650f05be848c47f5ac318a"
+      }
+    },
+    {
+      "label": "root 实际完整 POST",
+      "text": "{\n  \"decision\": \"PASS_ACTUAL_JOINT_VARIATION_B06_REUSE_POST\",\n  \"phase\": \"POST\",\n  \"utc\": [\n    \"2026-12-07 06:50:23 UTC\",\n    \"2026-12-07 06:50:27 UTC\"\n  ],\n  \"fixed_commit\": \"f87d5d9f86943c461beedecf3a6ab6d68ed89a00\",\n  \"sole_parent\": \"9b1d381f9eb45293582a4903b620b42b61165d5a\",\n  \"root\": \"57da2dbecc8761b4c09b920705b322658e12ac2e\",\n  \"CE\": \"f4984edeaf0349b91cd52950d472ea41ae77c6e2\",\n  \"owned\": \"cd9571e29ac5eeac647091f19326e73eee2b73e0\",\n  \"observed_main\": [\n    \"f87d5d9f86943c461beedecf3a6ab6d68ed89a00\",\n    \"f87d5d9f86943c461beedecf3a6ab6d68ed89a00\"\n  ],\n  \"method\": \"Fresh complete GETs of all payloads (the 1836829-byte table decoded from base64), parent README, parent/current subgraph, frozen A1 head and plan, two commits, six tree resources, exact compare, main before/after, and two original Issue bodies. Recomputed every payload identity and all tree positions; exact original text comparison.\",\n  \"payload_count\": 20,\n  \"payload_bytes\": 1991638,\n  \"complete_repository_path_bodies\": 25,\n  \"actual_api_resources\": 13,\n  \"manifest_identity\": {\n    \"bytes\": 9384,\n    \"git_blob\": \"a510c86d8f12a00f882b5df3127013eb58fab914\",\n    \"sha256\": \"dfd4be1b6360021dfa87cffd49619f3d5a71f066788e7b89d56a38ae73593065\"\n  },\n  \"preservation\": {\n    \"old_leaves\": 334,\n    \"new_leaves\": 353,\n    \"unchanged_old\": 333,\n    \"added\": 19,\n    \"modified\": 1,\n    \"deleted\": 0,\n    \"root_siblings\": 12,\n    \"CE_siblings\": 29,\n    \"owned_directory_positions\": [\n      21,\n      22\n    ],\n    \"total_tree_positions_recomputed\": 47,\n    \"README_original_bytes\": 40195,\n    \"README_append_bytes\": 956,\n    \"subgraph_unchanged_bytes\": 40312\n  },\n  \"historical_records\": {\n    \"count\": 8,\n    \"bytes\": 17949,\n    \"Issue_id\": 7473796034,\n    \"Issue_complete_bytes\": 26381,\n    \"original_timing_fields_preserved\": true\n  },\n  \"source_roster\": {\n    \"records\": 21,\n    \"bytes\": 462870,\n    \"new_external_primary_source_GETs_in_this_readback\": 0,\n    \"not_a_recursive_native_closure\": true\n  },\n  \"originals\": {\n    \"count\": 12,\n    \"bytes\": 56767,\n    \"platform_member_rows\": 8280,\n    \"platform_member_table_bytes\": 1836829,\n    \"TB01_original_Issue\": 7473764179,\n    \"TB01_original_Issue_bytes\": 7194\n  },\n  \"A1\": {\n    \"head_unchanged_bytes\": 954,\n    \"plan_unchanged_bytes\": 9039,\n    \"native_accepted\": false\n  },\n  \"B06\": {\n    \"controller_executed\": false,\n    \"native_results\": 0,\n    \"old_process_terminal\": \"UNKNOWN\",\n    \"old_lock_release\": \"UNKNOWN\",\n    \"data_recovery_does_not_release_native\": true\n  },\n  \"new_canonical_Lean\": 0,\n  \"new_public_names\": 0,\n  \"new_claims\": 0,\n  \"new_native_commands\": 0,\n  \"new_axiom_outputs\": 0,\n  \"accepted_own_public_theorems\": 2,\n  \"accepted_own_anonymous_consumers\": 4,\n  \"Theorem1\": \"OPEN\",\n  \"independent_actual_POST_at_receipt_time\": \"AWAITED\"\n}\n",
+      "identity": {
+        "bytes": 2784,
+        "git_blob": "7da876026075ae3a4d59f5e11208456b52828e09",
+        "sha256": "9a5c88a97fb902fefda0058aa12b20fcaf1bd56a7fbe663d97e802e1f5131c17"
+      }
+    },
+    {
+      "label": "独立实际完整 POST",
+      "text": "# 联合变分与 B06 成员证据包独立发布后回读\n\n2026-12-07 06:50:45 UTC 完成本轮实际 POST。主控报告仅一次 expected_sha=9b1d381f9eb45293582a4903b620b42b61165d5a、force=false 的引用更新成功。我在其后独立重新读取 main，实值 f87d5d9f86943c461beedecf3a6ab6d68ed89a00，另读该提交及唯一父。子 root/CE 为 57da2dbecc8761b4c09b920705b322658e12ac2e / f4984edeaf0349b91cd52950d472ea41ae77c6e2，父为 ae0cd40b468aaef971bc8ca38eb730adf515314d / febb368b56dc284b8a935838b5835666a8b83b45。自有树由 68c56c4604f18ef358978e0d0176937efac2c5f2 变为 cd9571e29ac5eeac647091f19326e73eee2b73e0。父子原始树项重新编码，47 个树位置全同 Git 身份。12 根旁支、29 CE 旁支与 333 旧叶 mode/blob 保全；334→353 叶，19 新增均在同一 verification 目录，唯一旧叶修改为自有 README。\n\n在已发布 SHA 上 fresh GET 全部 20 份变更正文 1991638 B。另取父 README、父子 subgraph、子 A1 头和计划，合 25 个完整仓库路径正文。重新对实际正文逐件算大小、Git、SHA-256 并与实际树、清单、PRE 原字配对。清单 9384 B，Git a510c86d8f12a00f882b5df3127013eb58fab914，SHA-256 dfd4be1b6360021dfa87cffd49619f3d5a71f066788e7b89d56a38ae73593065；19 非自身行合 1982254 B。旧 README 全 40195 B 前缀保留，追加 956 B，子 README 41151 B、Git 5722e6a403c7357bb18c8804261f6d5ae83e927f。subgraph 40312 B 原字保留，A1 冻结头 954 B、计划 9039 B 均同。12 份审查原件 56767 B 与平台表 1836829 B 及 A1 两份原件均逐字比对本地，合 1903589 B。独立解析的 8280 个不同成员路径每类 1656 个，元数据列计 1488936827 B。\n\n两个 Issue #1 评论本轮也 fresh GET。7473796034 全 26381 B，Git d433070b787a12abfaa30293eced8f21b0cabee5，逐字定位及复算先前 8 份 PRE/POST 原票 17949 B。7473764179 全 7194 B，Git 47f435d4a1b26e7713300f16690868711a106172，与包中保存原文完全同。21 个数学来源 462870 B 为具名来源记录，来源文件这次新增 GET 为零，未扫描发行包或进入 STAGING。\n\n此次交付同一真实高点的右对选择、联合 Gram 右逆及 B06 数据复用记录。TB01 增量后的 2073 个外包实际 ILEAN 结构、2072 个新个体 ILEAN 身份及 2073 个 LTAR 摘要有对照，原 9809/1740 B 两方范围票保留原字；本轮无新原始 .olean 个体摘要。旧锁释放、后继执行域及真实首命中未由此次归档确认，B06/C2 等实际门保留原状态。无新 Lean 公名、认领、native 或公理结果，Theorem 1 仍 OPEN。7142 B 选点说明及其后续不属于本包。\n\n签署：ThirdBatch10 独立审查角色。\n",
+      "identity": {
+        "bytes": 2696,
+        "git_blob": "e2a6a5c388da0e0ebbed5e4776d916a24595adaa",
+        "sha256": "664a1c50c835b91f3f8eb5c10acf16dd0f20ef5f4b8df0882bceed364b32ff8e"
+      }
+    }
+  ],
+  "preservation": "Literal historical PRE and POST records, including their original AWAITED field; no later facts inserted into old text."
+}

@@ -1,0 +1,542 @@
+{
+  "schema": "tb10-signed-sheet-cli-source-inventory-v1",
+  "scope": "Fixed source identities used by the preserved reviews and Cli handoff. This is not a native closure, a set of newly repeated network reads, or type/axiom acceptance.",
+  "count": 48,
+  "total_bytes": 1055365,
+  "groups": {
+    "mathematical": {
+      "count": 30,
+      "bytes": 707349
+    },
+    "runtime_source": {
+      "count": 6,
+      "bytes": 232670
+    },
+    "Cli": {
+      "count": 12,
+      "bytes": 115346,
+      "author_fresh_GETs": 9,
+      "author_fresh_bytes": 115030,
+      "retained_TB07_configs": 3,
+      "retained_bytes": 316,
+      "independent_fresh_GETs": 12,
+      "independent_fresh_bytes": 115346
+    }
+  },
+  "records": [
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding",
+      "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+      "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+      "bytes": 262476,
+      "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+      "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+      "review_bytes": "7142,6137,7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/SignedPencils/dependencies.json",
+      "bytes": 80281,
+      "git_blob": "4fe9af42391069b75c6df61ec550a899a68921a5",
+      "sha256": "9d73f0934a05b188302eba096478787c3677584f699e10e4b1a7f707be23fa7a",
+      "review_bytes": "7142,6137,7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md",
+      "bytes": 67884,
+      "git_blob": "59332a953d3320deb921f4e890d99cf8985f8fcd",
+      "sha256": "304f2dc1884eeabe99ae6d9122306359179f6cb87c84d97c33c871d364ce2db7",
+      "review_bytes": "7142,7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean",
+      "bytes": 4237,
+      "git_blob": "636897fcb577ed63ece13bce0a187b152cd3c894",
+      "sha256": "4106f0e4f5288585156badd9f2358faaf3adaad219ffec17734d1c33c1c9f4af",
+      "review_bytes": "7142,6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean",
+      "bytes": 5734,
+      "git_blob": "45959e1d48f9418bc6d949db23e1d3c029cc710c",
+      "sha256": "7fe4e02f457d255945ed5a19f38090ad438ebd839da7df33fedad48cbf0f3218",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean",
+      "bytes": 2000,
+      "git_blob": "c97da427b6498c0c133daf85acb68171c6abf949",
+      "sha256": "2d253baf00a41ae5e5be0add4254d3cd28de5b8b04bba7e26ea38f1e34631d7e",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+      "bytes": 3887,
+      "git_blob": "bcce802fe080239dc4efe64d65b2319b5a3ce80c",
+      "sha256": "de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+      "bytes": 8700,
+      "git_blob": "520fb3027630c6a309309be178dd6fb69904c5bb",
+      "sha256": "9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+      "bytes": 3623,
+      "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396",
+      "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "8b71041425718dd95b0fa25608e907258570cabb",
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+      "bytes": 4378,
+      "git_blob": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+      "sha256": "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "bytes": 7098,
+      "git_blob": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732",
+      "review_bytes": "7142,6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean",
+      "bytes": 5634,
+      "git_blob": "928110525f3a09c17410b5e82b529810b211af88",
+      "sha256": "dede8c03aab728ef7c11a2d8bb9d7fda027cddb16630f3630247ddb2da5bb4b7",
+      "review_bytes": "7142,6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/SaturationOpenPolynomial.lean",
+      "bytes": 3374,
+      "git_blob": "a7f0237c699e724e6d88b83c388195f71ef68302",
+      "sha256": "5524941c059fd6d0515d330175e80c836b5df8f126d1a779ad769fcc4bb469a6",
+      "review_bytes": "7142,7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean",
+      "bytes": 11187,
+      "git_blob": "929963b55900a4d21d2c19c3e50d5eeaa1eac007",
+      "sha256": "b5e8a1c3c4b336b4cae82f3aac23efd4922e717773eb6caecd11100b881ff2d3",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Upgrade/Upgrade/RankQSchur.lean",
+      "bytes": 5104,
+      "git_blob": "e391ae109b2133f9e20354cb6991393d1b5a10a9",
+      "sha256": "2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Upgrade/Upgrade/RankQSchurRank.lean",
+      "bytes": 6997,
+      "git_blob": "6cee563f4d399342aa682e4e505f1b51308f3f4e",
+      "sha256": "91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Upgrade/Upgrade/RankQSchurDifferential.lean",
+      "bytes": 3640,
+      "git_blob": "7279736f1729b4392afb2bb94b540fcb339db6d4",
+      "sha256": "6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+      "bytes": 4040,
+      "git_blob": "0face82e22baafbf5de864c5aacfc40252882f7f",
+      "sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e",
+      "review_bytes": "6137"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/AlgebraicIndependent/Basic.lean",
+      "bytes": 22408,
+      "git_blob": "b01f90b11bf3ac83068496049db5aa94025d654c",
+      "sha256": "26832e763c9d4bc4b60eaadb95388e0b616bfb8393edf7403c8aba706ff16d2f",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/AlgebraicIndependent/Defs.lean",
+      "bytes": 8083,
+      "git_blob": "7a71898a05a59ca93e318a75e0fafac2d787aea6",
+      "sha256": "057b6f961fd870a3bb4f53f9e5449dd452dcaa80c4d7a66cef1412f54185b4c4",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/AlgebraicIndependent/TranscendenceBasis.lean",
+      "bytes": 29626,
+      "git_blob": "1bb8ed185d6364cefe7b36b4f6c664da49df799d",
+      "sha256": "0a0fe1baa58a98680b580046d39b61121309944f6daceadad63e3267a2b6b4d4",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/AlgebraicIndependent/Transcendental.lean",
+      "bytes": 13435,
+      "git_blob": "857f67bb5cd14ebc75c97c64058c6df673420dc9",
+      "sha256": "6c000995d6bb781ef38209edb2971792455614a53761b50d815f0966387b7309",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/NoetherNormalization.lean",
+      "bytes": 15364,
+      "git_blob": "7c17f45f5928a476afa9593d3ea4ac086ea8b1d0",
+      "sha256": "5500fa661d47423aafc839b058ef63d208a7e73b4b4ae9558e5a03ba5e4b1624",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/Ideal/GoingUp.lean",
+      "bytes": 21559,
+      "git_blob": "9f521e984a2069666dcf18aa6f42bc476d04b857",
+      "sha256": "f16627f7950e5b6e7fb36d9eb585f526aba013b3064ec20889966bcac4a5bb67",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/Ideal/HasGoingUp.lean",
+      "bytes": 5339,
+      "git_blob": "ba6d3048c4e8007f84ee08b1958155419e4ed2e2",
+      "sha256": "826d4b5dca9b68229bc2718789edb767ea4b402b3980155ceaba9ce4d06f0130",
+      "review_bytes": "7142"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/RingTheory/Grassmannian.lean",
+      "bytes": 8418,
+      "git_blob": "c41db564c3bb255c21dc66318e11cff1f0d05b40",
+      "sha256": "13e2cc3b680dc0a9e2ecb421559046d1dfa39102c35e9962c4d72a2e1d2b7800",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/NoetherianSpace.lean",
+      "bytes": 10839,
+      "git_blob": "ef65b7291e25696524a52bbf78901a8cba675e46",
+      "sha256": "72420a3baba3c356e4601216cbbed2d41e2c8f9c49219f22b98628616dc0a87b",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Irreducible.lean",
+      "bytes": 26905,
+      "git_blob": "000b9b09f20de299ff43e86af9d4e714c7abda37",
+      "sha256": "30f0b241e0150de386e2b26b9da6be150163e2bdcef952f8fec6c99a87ab57f0",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/KrullDimension.lean",
+      "bytes": 6203,
+      "git_blob": "c4247a7bb2400300a4afbd992fab3b81dbfb14ee",
+      "sha256": "4b3c88122eebe529324e17f90df07f44f99a67d7d31cf39ab018f91f3e71b064",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathematical-primary",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Order/KrullDimension.lean",
+      "bytes": 48896,
+      "git_blob": "05c6dd30ce5dce44c46a6ce6d4ef640a33316ffe",
+      "sha256": "2408d7163a33afeadfbb9be8098dcfcff2c44508be9a01dfe20e15ec06e506fa",
+      "review_bytes": "7737"
+    },
+    {
+      "kind": "mathlib-cache-I/O",
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Cache/IO.lean",
+      "bytes": 28275,
+      "git_blob": "5565fd2c223bf23a5a89eea4c3d457d6c3cb8626",
+      "sha256": "3f7ee518fef40145242bb0415d21e11a3cb5f25720fe7e87321cf741692217a5"
+    },
+    {
+      "kind": "LTAR-format",
+      "repository": "digama0/leangz",
+      "ref": "46485d0eca748ed2d2678e70d59949bbc602f32c",
+      "path": "src/ltar.rs",
+      "bytes": 31324,
+      "git_blob": "edf88b33dde4ccd390a536e340eae2e8f98b2685",
+      "sha256": "3c4f573d69170e146469590247c16f92dde6dcca743ba3d2d7fab510ce782564"
+    },
+    {
+      "kind": "Lake-trace",
+      "repository": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/lake/Lake/Build/Trace.lean",
+      "bytes": 13333,
+      "git_blob": "de10607e262a092d9ce977fd544e207193729238",
+      "sha256": "1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738"
+    },
+    {
+      "kind": "Lake-file-hash",
+      "repository": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/lake/Lake/Build/Common.lean",
+      "bytes": 44904,
+      "git_blob": "da81fecaf0ab81cf0d797a92916c696e9747eee4",
+      "sha256": "ac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd"
+    },
+    {
+      "kind": "Lake-module-outputs",
+      "repository": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/lake/Lake/Build/Module.lean",
+      "bytes": 67492,
+      "git_blob": "2c82aefd2a2f0df17e438ef03d9cfc542e9e506d",
+      "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+    },
+    {
+      "kind": "B06-v3-draft",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "c382e4133f47e50e951649c811bef111e44eb7a6",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/b06-single-gate-review-01/b06-single-gate-v3.py.txt",
+      "bytes": 47342,
+      "git_blob": "9be5a2317a2159c429270ba344e1ea1b2e7c90dc",
+      "sha256": "965a9fbf9a1ef16457dba4ae2111150721c868d872f1fada2e9c942c234d4de5"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": ".github/workflows/build.yml",
+      "bytes": 602,
+      "git_blob": "78aa07f9af25c3f9d14c61fd0b03f6e1c6bae7da",
+      "sha256": "998b42cece17c4e57aa3252d784b584af2842ebbe5e4a6d74b6794d6740c753d",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": ".gitignore",
+      "bytes": 6,
+      "git_blob": "411372c93f94de77297f0bf584c6d30af073e8a6",
+      "sha256": "402cd9adbd7d9cba72ad6335679b567edac021cb855d6cffb6e8bc0df9e8e532",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "Cli.lean",
+      "bytes": 60,
+      "git_blob": "ec8c71e1c982856001585686e09e9c231c5a67ee",
+      "sha256": "552ac95bbae12a1d54a0c582f171860f07eb9bbc2a4380e9cd873ec818d571b9",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "Cli/Basic.lean",
+      "bytes": 71928,
+      "git_blob": "2b1e2541862ca82038a889c8cd41b3ea2e137489",
+      "sha256": "e325b55b12eca6a94bd44d591c10f019b7ba130c33d0c3c6680ba392c26654d7",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "Cli/Extensions.lean",
+      "bytes": 5773,
+      "git_blob": "1ed114227548a239dbfd53ed1d575436b953f746",
+      "sha256": "1560fcd5ffe33ac7d0ac2e4470430d20f814fff53d516ea40596721ae5be5031",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "CliTest/Example.lean",
+      "bytes": 5956,
+      "git_blob": "af86a395337973fc941e0ab4de6f2b7aff99ec67",
+      "sha256": "7f8d03f3aa0e63e74c34ae244799882bea020f4119fe00ac8f6099667e0797af",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "CliTest/Tests.lean",
+      "bytes": 15070,
+      "git_blob": "bfd41f035ae7d031d3e6b9edfbc9b9153d333162",
+      "sha256": "0bfe19e6d3d7ce8794924b2f7d7743d09f14b05b54dfd75df00ec58d17012338",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "LICENSE",
+      "bytes": 1062,
+      "git_blob": "98b19b60b19889fb74443ff5fe2cf36babf017f9",
+      "sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "README.md",
+      "bytes": 14573,
+      "git_blob": "099320fb70647c8d4cb43256538c86bc2a68faec",
+      "sha256": "c35780b1fa9e6910d73633466d74c41ba7caa2a053971f64429b9b9768e92a8a",
+      "obtained": "fresh fixed-commit GitHub file GET, base64 decoded"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "lake-manifest.json",
+      "bytes": 109,
+      "git_blob": "72ac2ef9796f9a1b55a00ea6dd0edcb1dcac8198",
+      "sha256": "f608bac5ccb22b59292584eb7fb4497c327e780a17e7afb8d584ce5d79ad0b70",
+      "obtained": "TB07 retained fixed-commit GET and matching source copy"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "lakefile.toml",
+      "bytes": 182,
+      "git_blob": "0fe8cbfe7a383355b12a3b5d5b5d4ec60a08a473",
+      "sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186",
+      "obtained": "TB07 retained fixed-commit GET and matching source copy"
+    },
+    {
+      "kind": "Cli-fixed-source",
+      "repository": "leanprover/lean4-cli",
+      "ref": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "obtained": "TB07 retained fixed-commit GET and matching source copy"
+    }
+  ],
+  "original_rosters": [
+    {
+      "name": "P03ThreeReviewsPrimarySources.tsv",
+      "identity": {
+        "bytes": 11521,
+        "git_blob": "b7ff31c38560342247f2ea27e0fa67d6810f95cc",
+        "sha256": "868f4af59eac866e0432fc207619dfd58cf1fd95c3287a8797f369850db5e04c"
+      },
+      "text": "review_bytes\tlocalpath\trepo\tref\tpath\tbytes\tgit_blob\tsha256\n7142,6137,7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex\tyang-wc25/global-isometric-embedding\t60a95780c6dbbfca98a43b67b6837965cf17ff1d\tpapers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex\t262476\tc823daa54a9eac94ac2c2fc5926082c84ab415ab\t5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b\n7142,6137,7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/P04Dependencies-fixed-source.json\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/SignedPencils/dependencies.json\t80281\t4fe9af42391069b75c6df61ec550a899a68921a5\t9d73f0934a05b188302eba096478787c3677584f699e10e4b1a7f707be23fa7a\n7142,7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md\t67884\t59332a953d3320deb921f4e890d99cf8985f8fcd\t304f2dc1884eeabe99ae6d9122306359179f6cb87c84d97c33c871d364ce2db7\n7142,6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean\t4237\t636897fcb577ed63ece13bce0a187b152cd3c894\t4106f0e4f5288585156badd9f2358faaf3adaad219ffec17734d1c33c1c9f4af\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean\t5734\t45959e1d48f9418bc6d949db23e1d3c029cc710c\t7fe4e02f457d255945ed5a19f38090ad438ebd839da7df33fedad48cbf0f3218\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-01/CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean\t2000\tc97da427b6498c0c133daf85acb68171c6abf949\t2d253baf00a41ae5e5be0add4254d3cd28de5b8b04bba7e26ea38f1e34631d7e\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/NewBatch01/AnalyticSubmersion.lean\t3887\tbcce802fe080239dc4efe64d65b2319b5a3ce80c\tde30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean\t8700\t520fb3027630c6a309309be178dd6fb69904c5bb\t9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean\t3623\t98fe4e68a2f0a81901a898bd909664acf835e396\t1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean\tyang-wc25/global-isometric-embedding-lean\t8b71041425718dd95b0fa25608e907258570cabb\tCriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean\t4378\td4a1afa25c0f1d35a8651fb790608282e7f7e63a\t7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554\n7142,6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean\t7098\t47549bd8825463e0667aebfefadf76709de97932\t926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732\n7142,6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean\t5634\t928110525f3a09c17410b5e82b529810b211af88\tdede8c03aab728ef7c11a2d8bb9d7fda027cddb16630f3630247ddb2da5bb4b7\n7142,7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SaturationOpenPolynomial.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Foundations/GlobalEmbedding/Paper/SaturationOpenPolynomial.lean\t3374\ta7f0237c699e724e6d88b83c388195f71ef68302\t5524941c059fd6d0515d330175e80c836b5df8f126d1a779ad769fcc4bb469a6\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean\t11187\t929963b55900a4d21d2c19c3e50d5eeaa1eac007\tb5e8a1c3c4b336b4cae82f3aac23efd4922e717773eb6caecd11100b881ff2d3\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-root/globalEmbedding/src/Upgrade/Upgrade/RankQSchur.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Upgrade/Upgrade/RankQSchur.lean\t5104\te391ae109b2133f9e20354cb6991393d1b5a10a9\t2966b612b433a02235d9e8840775fd5c4f33d4ef1d917d83cf5bdf1aa062e08a\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-root/globalEmbedding/src/Upgrade/Upgrade/RankQSchurRank.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Upgrade/Upgrade/RankQSchurRank.lean\t6997\t6cee563f4d399342aa682e4e505f1b51308f3f4e\t91cbbaf38e596082564a1db760216c5643d4c1e98eeac21ecf3ae9c8a6648778\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Upgrade/Upgrade/RankQSchurDifferential.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Upgrade/Upgrade/RankQSchurDifferential.lean\t3640\t7279736f1729b4392afb2bb94b540fcb339db6d4\t6c1343f72abb59cca303defe10ad4bbe699c963b478f296d5c2e32f6f03e744f\n6137\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean\tyang-wc25/global-embedding-lean\t3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b\tsrc/Upgrade/Upgrade/RankQLegalSchurDerivative.lean\t4040\t0face82e22baafbf5de864c5aacfc40252882f7f\t457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/AlgebraicIndependent/Basic.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/AlgebraicIndependent/Basic.lean\t22408\tb01f90b11bf3ac83068496049db5aa94025d654c\t26832e763c9d4bc4b60eaadb95388e0b616bfb8393edf7403c8aba706ff16d2f\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/AlgebraicIndependent/Defs.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/AlgebraicIndependent/Defs.lean\t8083\t7a71898a05a59ca93e318a75e0fafac2d787aea6\t057b6f961fd870a3bb4f53f9e5449dd452dcaa80c4d7a66cef1412f54185b4c4\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/AlgebraicIndependent/TranscendenceBasis.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/AlgebraicIndependent/TranscendenceBasis.lean\t29626\t1bb8ed185d6364cefe7b36b4f6c664da49df799d\t0a0fe1baa58a98680b580046d39b61121309944f6daceadad63e3267a2b6b4d4\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/AlgebraicIndependent/Transcendental.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/AlgebraicIndependent/Transcendental.lean\t13435\t857f67bb5cd14ebc75c97c64058c6df673420dc9\t6c000995d6bb781ef38209edb2971792455614a53761b50d815f0966387b7309\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/NoetherNormalization.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/NoetherNormalization.lean\t15364\t7c17f45f5928a476afa9593d3ea4ac086ea8b1d0\t5500fa661d47423aafc839b058ef63d208a7e73b4b4ae9558e5a03ba5e4b1624\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/Ideal/GoingUp.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/Ideal/GoingUp.lean\t21559\t9f521e984a2069666dcf18aa6f42bc476d04b857\tf16627f7950e5b6e7fb36d9eb585f526aba013b3064ec20889966bcac4a5bb67\n7142\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/Ideal/HasGoingUp.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/Ideal/HasGoingUp.lean\t5339\tba6d3048c4e8007f84ee08b1958155419e4ed2e2\t826d4b5dca9b68229bc2718789edb767ea4b402b3980155ceaba9ce4d06f0130\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/RingTheory/Grassmannian.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/RingTheory/Grassmannian.lean\t8418\tc41db564c3bb255c21dc66318e11cff1f0d05b40\t13e2cc3b680dc0a9e2ecb421559046d1dfa39102c35e9962c4d72a2e1d2b7800\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/Topology/NoetherianSpace.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/Topology/NoetherianSpace.lean\t10839\tef65b7291e25696524a52bbf78901a8cba675e46\t72420a3baba3c356e4601216cbbed2d41e2c8f9c49219f22b98628616dc0a87b\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/Topology/Irreducible.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/Topology/Irreducible.lean\t26905\t000b9b09f20de299ff43e86af9d4e714c7abda37\t30f0b241e0150de386e2b26b9da6be150163e2bdcef952f8fec6c99a87ab57f0\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/Topology/KrullDimension.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/Topology/KrullDimension.lean\t6203\tc4247a7bb2400300a4afbd992fab3b81dbfb14ee\t4b3c88122eebe529324e17f90df07f44f99a67d7d31cf39ab018f91f3e71b064\n7737\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-proof/mathlib/Mathlib/Order/KrullDimension.lean\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tMathlib/Order/KrullDimension.lean\t48896\t05c6dd30ce5dce44c46a6ce6d4ef640a33316ffe\t2408d7163a33afeadfbb9be8098dcfcff2c44508be9a01dfe20e15ec06e506fa\n"
+    },
+    {
+      "name": "B06RecoveryPrimarySourceRoster.tsv",
+      "identity": {
+        "bytes": 2023,
+        "git_blob": "3043616753ae01a94752e78a05ed7612d36a0f1d",
+        "sha256": "e49a0e09a3ef6d62fcad926ac6be61a3478f60ac51b9fe012dae0a1fbf09bf5d"
+      },
+      "text": "role\trepository\tcommit\tupstream_path\tlocal_absolute_path\tbytes\tgit_blob\tsha256\nmathlib-cache-I/O\tleanprover-community/mathlib4\t56a005855ea17e0b0958f73ec801ae140b0a1679\tCache/IO.lean\t/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/mathlib-cache-IO.source.txt\t28275\t5565fd2c223bf23a5a89eea4c3d457d6c3cb8626\t3f7ee518fef40145242bb0415d21e11a3cb5f25720fe7e87321cf741692217a5\nLTAR-format\tdigama0/leangz\t46485d0eca748ed2d2678e70d59949bbc602f32c\tsrc/ltar.rs\t/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/leangz-ltar.source.txt\t31324\tedf88b33dde4ccd390a536e340eae2e8f98b2685\t3c4f573d69170e146469590247c16f92dde6dcca743ba3d2d7fab510ce782564\nLake-trace\tleanprover/lean4\teb6cafb7290e8bd5f2937522d8d804f58f02bafc\tsrc/lake/Lake/Build/Trace.lean\t/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/lake-trace.source.txt\t13333\tde10607e262a092d9ce977fd544e207193729238\t1e8c5fc3965fa87a215ff707b536b40372eb3edbb7807a68e6fddaa86af1f738\nLake-file-hash\tleanprover/lean4\teb6cafb7290e8bd5f2937522d8d804f58f02bafc\tsrc/lake/Lake/Build/Common.lean\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-reuse/lean4/src/lake/Lake/Build/Common.lean\t44904\tda81fecaf0ab81cf0d797a92916c696e9747eee4\tac4245ce6f64078d0204503c0340d27572e331c2a3df452b29432b463fe2fccd\nLake-module-outputs\tleanprover/lean4\teb6cafb7290e8bd5f2937522d8d804f58f02bafc\tsrc/lake/Lake/Build/Module.lean\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/primary-sources-reuse/lean4/src/lake/Lake/Build/Module.lean\t67492\t2c82aefd2a2f0df17e438ef03d9cfc542e9e506d\tc67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69\nB06-v3-draft\tyang-wc25/global-isometric-embedding-lean\tc382e4133f47e50e951649c811bef111e44eb7a6\tCriticalEmbedding/ThirdBatch10/verification/b06-single-gate-review-01/b06-single-gate-v3.py.txt\t/workspace/scratch/tb10-source-review-e114f55accdf-0432/b06-single-gate-v3.py.txt\t47342\t9be5a2317a2159c429270ba344e1ea1b2e7c90dc\t965a9fbf9a1ef16457dba4ae2111150721c868d872f1fada2e9c942c234d4de5\n"
+    }
+  ],
+  "root_observations": {
+    "math_local_full_byte_rehash": {
+      "count": 30,
+      "bytes": 707349,
+      "chunk": "a26306",
+      "exit": 0
+    },
+    "runtime_local_full_byte_read_and_rehash": {
+      "count": 6,
+      "bytes": 232670
+    },
+    "Cli_source_bundle_full_read": true,
+    "Cli_fixed_commit_and_tree_fresh_GET": true,
+    "Cli_tree": "915a71e36b9b7067b2bdf21c7362ec883bcbb214",
+    "new_local_checkout": false,
+    "new_native": false
+  },
+  "licensing": {
+    "Cli": "MIT; the full 1062-byte LICENSE text is preserved in CliFixedSourceTexts.json."
+  }
+}

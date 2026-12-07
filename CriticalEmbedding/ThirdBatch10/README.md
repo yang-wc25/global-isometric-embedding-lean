@@ -377,3 +377,12 @@ Four original c382 PRE/POST receipts are retained unchanged. This checkpoint cha
 `verification/joint-variation-and-b06-reuse-01/` 归档原 P03/P04 的同点子式选择、实际联合 Gram 右逆、四槽保能量保值截面和有限共同参数球审查。它复用已有开集多项式、弱读数、全法向 Gram、球变化和紧标记原像界接口；真实同一高点选举、复化识别、原有限参数族及最终物理场仍由原路径装配，无新正式节点。
 
 同包保存 B06 的8280项平台身份表与跨窗回执：1656历史源码身份相同；2073外包源码/有序边和实际ILEAN结构已交叉，2072个ILEAN单体摘要相同。TB01的工具链数据完成不等于运行启用，v3仍草案；首命中、外包新产物、ProofWidgets前驱新鲜度、后继隔离/队列和实际编译仍需支付。旧记录按原时点保持。保存20003c发布的八份完整PRE/POST原票；本包零新Lean执行/公理输出，精确Theorem 1仍OPEN。
+
+
+## Signed-sheet and fixed Cli source handoff
+
+`verification/signed-sheet-and-cli-source-01/` preserves six mathematical review/audit originals, four B06 recovery review/audit originals, and the complete twelve-file Cli source bundle with author and independent receipts. Same-sheet selection reuses the existing analytic submersion and kernel graph interfaces. Successive hyperplanes keep one definite D while reducing the A/B slice bounds; full complex transversality still needs its actual algebraic charts and evaluation certificates. Original P01/P02/P03/P04 ownership and remaining geometric inputs are retained. The smaller P02 test plane has no additional invertible-value premise.
+
+The Cli pin is c24fe6078c630e89b489bffe59b3e20ac30d12c8, twelve original files total 115346 B, reconstructed root 915a71e36b9b7067b2bdf21c7362ec883bcbb214. This is complete fixed source material, not a new private checkout or native result. The B06 notes identify actual LTAR short-text semantics, the binary rehash caller requirements and the preflight order. The later host-capability observation is separately dated and does not activate a B06 queue.
+
+All thirteen originals total 171195 B. The fixed source roster has 48 identities/1055365 B; the preceding f87d publication's four original PRE/POST receipts total 10701 B. No formal body, claim, public name, native or axiom output is added; the subgraph and all old candidates/controllers remain unchanged. Accepted own totals stay two public theorems and four anonymous consumers; exact Theorem 1 is OPEN.
