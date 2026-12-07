@@ -950,7 +950,7 @@ theorem mixed_integer_carrier_global_metric_identity
           inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
         let q := j.symm (symmetricSquareProduct (Eu n) v z)
         DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
-          (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+          (a x)⁻¹ * (((deriv (γ WR) (0 : ℝ) : ℝ) : ℂ) + Complex.I * ((deriv (γ WI) (0 : ℝ) : ℝ) : ℂ)) =
             (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
               Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
   classical
@@ -1120,7 +1120,7 @@ theorem mixed_integer_carrier_guarded_global_metric_identity
           inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
         let q := j.symm (symmetricSquareProduct (Eu n) v z)
         DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
-          (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+          (a x)⁻¹ * (((deriv (γ WR) (0 : ℝ) : ℝ) : ℂ) + Complex.I * ((deriv (γ WI) (0 : ℝ) : ℝ) : ℂ)) =
             (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
               Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
   classical
