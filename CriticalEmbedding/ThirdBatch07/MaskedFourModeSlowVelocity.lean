@@ -57,23 +57,32 @@ private def vel (q : Four d) (t : ℝ) := harmonicPrimitiveVelocity Finset.univ 
 
 private theorem prim_map (T : F →L[ℝ] V) (q : Four d) (t : ℝ) :
     prim (mapCoeff T q) t = T (prim q t) := by
-  simp [prim, harmonicPrimitive, trigWave, mapCoeff, coeffLinear, map_sum]
+  simp [prim, harmonicPrimitive, trigWave, mapCoeff, coeffLinear]
 
 private theorem vel_map (T : F →L[ℝ] V) (q : Four d) (t : ℝ) :
     vel (mapCoeff T q) t = T (vel q t) := by
-  simp [vel, harmonicPrimitiveVelocity, trigWave, mapCoeff, coeffLinear, map_sum]
+  simp [vel, harmonicPrimitiveVelocity, trigWave, mapCoeff, coeffLinear]
 
 private theorem prim_smul (c : ℝ) (q : Four d) (t : ℝ) : prim (c • q) t = c • prim q t := by
   simp [prim, harmonicPrimitive, trigWave, Fin.sum_univ_two, smul_add, smul_smul,
-    mul_assoc, mul_left_comm, mul_comm]
+    mul_assoc, mul_comm]
 
 private theorem vel_smul (c : ℝ) (q : Four d) (t : ℝ) : vel (c • q) t = c • vel q t := by
   simp [vel, harmonicPrimitiveVelocity, trigWave, Fin.sum_univ_two, smul_add, smul_smul,
-    mul_assoc, mul_left_comm, mul_comm]
+    mul_assoc, mul_comm]
 
 private theorem prim_add (a b : Four d) (t : ℝ) : prim (a+b) t = prim a t + prim b t := by
-  simp [prim, harmonicPrimitive, trigWave, Fin.sum_univ_two, smul_add,
-    add_assoc, add_left_comm, add_comm]
+  unfold prim harmonicPrimitive trigWave
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  let w : ℝ := -((freq i : ℝ)⁻¹ ^ 2)
+  let θ : ℝ := (freq i : ℝ) * t
+  change Real.cos θ • (w • (a.1 i + b.1 i)) + Real.sin θ • (w • (a.2 i + b.2 i)) =
+    (Real.cos θ • (w • a.1 i) + Real.sin θ • (w • a.2 i)) +
+      (Real.cos θ • (w • b.1 i) + Real.sin θ • (w • b.2 i))
+  simp only [smul_add]
+  exact add_add_add_comm _ _ _ _
 
 private theorem reduce_width {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {j : ℕ} {a b : {w : ℝ // 0 < w}} {Ω W : Set D} {f : D → G} {P : ℝ}
@@ -91,7 +100,7 @@ private theorem effective_derivative (m : D → ℝ) (T : D → F →L[ℝ] V) (
       m x • mapCoeff (fderiv ℝ T x v) (u x) +
       m x • mapCoeff (T x) (fderiv ℝ u x v) := by
   have inner := mapCoeff.hasFDerivAt_of_bilinear hT.hasFDerivAt hu.hasFDerivAt
-  rw [(hm.hasFDerivAt.smul inner).fderiv]
+  rw [fderiv_fun_smul hm inner.differentiableAt, inner.fderiv]
   change m x • (mapCoeff (T x) (fderiv ℝ u x v) + mapCoeff (fderiv ℝ T x v) (u x)) +
     fderiv ℝ m x v • mapCoeff (T x) (u x) = _
   rw [smul_add]
@@ -181,7 +190,7 @@ theorem exists_masked_fourModePrimitive_slow_velocity_budget
       ((s : ℝ) * fderiv ℝ m (point y) v) • T (point y) (prim (u (point y)) (θ y)) +
       m (point y) • (((s : ℝ) • fderiv ℝ T (point y) v) (prim (u (point y)) (θ y))) +
       m (point y) • T (point y) ((s : ℝ) • prim (fderiv ℝ u (point y) v) (θ y))
-    simp only [material, prim_add, prim_smul, prim_map, smul_add, ContinuousLinearMap.smul_apply,
+    simp only [material, prim_add, prim_smul, prim_map, smul_add, smul_apply,
       map_smul, smul_smul]
     rw [mul_comm (s : ℝ) (m (point y))]
   · have dm := div_nonneg s.property.le rm.property.le

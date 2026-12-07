@@ -46,7 +46,10 @@ private theorem packet_budget {J : ℕ} {O S : Set D} (hO : IsOpen O) (hSO : S �
   classical
   induction s using Finset.induction_on with
   | empty =>
-    simp only [packetPosition, Finset.sum_empty, mul_zero]
+    have hzero : packetPosition (∅ : Finset ι) a U = (0 : D → V) := by
+      funext x
+      simp [packetPosition]
+    rw [hzero, Finset.sum_empty, mul_zero]
     exact ⟨contDiffOn_const, le_rfl, fun j _ x _ => by simp⟩
   | @insert i s his ih =>
     have hi : i ∈ insert i s := Finset.mem_insert_self _ _
@@ -120,8 +123,8 @@ theorem terminal_quadratic_divided_tensor_jets
     let Z := main + strong + μ^2 • tangent
     let G := fun (Y : D → V) (x : D) => nativeChartGramForm (fderiv ℝ Y x)
     let oldMixed := fun (x : D) =>
-      (ContinuousLinearMap.toSesqForm (fderiv ℝ Z x)).comp (fderiv ℝ old x) +
-      (ContinuousLinearMap.toSesqForm (fderiv ℝ old x)).comp (fderiv ℝ Z x)
+      ((ContinuousLinearMap.toSesqForm (fderiv ℝ Z x)).comp (fderiv ℝ old x) : Form) +
+      ((ContinuousLinearMap.toSesqForm (fderiv ℝ old x)).comp (fderiv ℝ Z x) : Form)
     let H := (2:ℝ)^J
     let H₁ := (2:ℝ)^(J+1)
     let Am := ∑ i ∈ I, A i * P i
@@ -135,9 +138,11 @@ theorem terminal_quadratic_divided_tensor_jets
   classical
   intro main strong Z G oldMixed H H₁ Am B₀ B₁ Dp
   have hCpos : 0 < C := zero_lt_one.trans_le hC
-  have mainCols (i : ι) (hi : i ∈ I) := column_budget ht₁ (bU i hi).1 (hU i hi)
-    (fun x hx => by simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
-      (bU i hi).2 0 (Nat.zero_le _) x hx) (dU i hi)
+  have mainValue (i : ι) (hi : i ∈ I) (x : D) (hx : x ∈ S) : ‖U i x‖ ≤ P i := by
+    have h := (bU i hi).2 0 (Nat.zero_le J) x hx
+    simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h
+  have mainCols (i : ι) (hi : i ∈ I) : JetBudget (J+1) nativeScale O S (U i) (P i) :=
+    column_budget ht₁ (bU i hi).1 (hU i hi) (mainValue i hi) (dU i hi)
   have donorPos (j : κ) (hj : j ∈ L) : positiveJets J S (Vd j) (t*(1+Q j)) := by
     have inc : t * Q j ≤ t * (1+Q j) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) ht
     exact ⟨(dV j hj).1.trans inc, fun k hk x hx => ((dV j hj).2 k hk x hx).trans inc⟩

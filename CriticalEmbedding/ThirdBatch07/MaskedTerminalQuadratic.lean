@@ -157,8 +157,8 @@ theorem exists_masked_terminal_quadratic_fast_gram_budget
       let Z := main + strong + μ^2 • tangent
       let G := fun (Y : D → V) (y : D) => nativeChartGramForm (fderiv ℝ Y y)
       let oldMixed := fun (y : D) =>
-        (ContinuousLinearMap.toSesqForm (fderiv ℝ Z y)).comp (fderiv ℝ old y) +
-        (ContinuousLinearMap.toSesqForm (fderiv ℝ old y)).comp (fderiv ℝ Z y)
+        ((ContinuousLinearMap.toSesqForm (fderiv ℝ Z y)).comp (fderiv ℝ old y) : Form) +
+        ((ContinuousLinearMap.toSesqForm (fderiv ℝ old y)).comp (fderiv ℝ Z y) : Form)
       let H := (2:ℝ)^J
       let H₁ := (2:ℝ)^(J+1)
       let W := ∑ i ∈ I, M i * P i * R i
