@@ -1,9 +1,12 @@
+import Probes.ActualIncrementSampleInverse
+import Smoothing.WeightedActualOperations
 import CriticalEmbedding.Correction.Phase1.PhysicalTransfer
 import CriticalEmbedding.NewBatch09.Normal.PhysicalChartExtension
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
 import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Topology.Instances.Matrix
 import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets
 import CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks
 import CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck
@@ -426,6 +429,86 @@ theorem mixed_integer_carrier_physical_metric_identity
 open Filter
 open scoped Topology
 
+/-- On this fiber the two real solves are the inverse of the same fixed-space coupled symbol. -/
+private theorem mixed_carrier_coupled_inverse_at
+    {S : Type*} {n k : ℕ} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) (ξ : Eu n → StrongDual ℝ (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S) (B : Eu n → S →L[ℝ] Eu k)
+    (TR TI : Eu n → StrongDual ℝ S) (y : Eu n)
+    (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t) (hsy : Function.Surjective (B y))
+    (hMy : Function.Bijective (normedMixedStressPencil j (B y) (ξ y))) :
+    let M := fun z => normedMixedStressPencil j (B z) (ξ z)
+    let K := fun z => coordinatePencilOperator j (ξ z) (ContinuousLinearMap.id ℝ S)
+    let A := fun z =>
+      (K z).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+        (metricRowTranspose (B z)).comp
+          (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+    let solve := fun (T : Eu n → StrongDual ℝ S) (z : Eu n) =>
+      Function.invFun (M z) ((T z).comp (B z).ker.subtypeL)
+    let cR := fun z => (1 / 2 : ℝ) • solve TI z
+    let cI := fun z => (-1 / 2 : ℝ) • solve TR z
+    let eR := fun z => metricRowCoefficient (H z) (B z)
+      (-(mixedStressCovector j (ξ z) (cI z)) - (1 / 2 : ℝ) • TR z)
+    let eI := fun z => metricRowCoefficient (H z) (B z)
+      (mixedStressCovector j (ξ z) (cR z) - (1 / 2 : ℝ) • TI z)
+    (A y).IsInvertible ∧
+      (-(cI y), eR y) = (A y).inverse ((1 / 2 : ℝ) • TR y) ∧
+      (cR y, eI y) = (A y).inverse ((1 / 2 : ℝ) • TI y) := by
+  classical
+  intro M K A solve cR cI eR eI
+  have pointSolve (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
+      (hsy : Function.Surjective (B y)) (b : StrongDual ℝ (Eu n)) (t : StrongDual ℝ S)
+      (hb : M y b = t.comp (B y).ker.subtypeL) :
+      A y (b, metricRowCoefficient (H y) (B y) (K y b - t)) = t := by
+    have hzero : ∀ q ∈ (B y).ker, (K y b - t) q = 0 := by
+      intro q hq
+      exact sub_eq_zero.mpr (congrArg (fun l : StrongDual ℝ (B y).ker => l ⟨q, hq⟩) hb)
+    have he := metricRowCoefficient_comp (H y) hHy (B y) hsy (K y b - t) hzero
+    change K y b - (metricRowCoefficient (H y) (B y) (K y b - t)).comp (B y) = t
+    rw [he]
+    abel
+  have invertible (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
+      (hsy : Function.Surjective (B y)) (hMy : Function.Bijective (M y)) :
+      (A y).IsInvertible := by
+    have hbij : Function.Bijective (A y) := by
+      constructor
+      · intro p q he
+        have heval (s : S) : K y p.1 s - p.2 (B y s) = K y q.1 s - q.2 (B y s) :=
+          congrArg (fun l : StrongDual ℝ S => l s) he
+        have hb : p.1 = q.1 := by
+          apply hMy.injective
+          ext s
+          change K y p.1 (s : S) = K y q.1 (s : S)
+          have hz : B y (s : S) = 0 := s.property
+          simpa only [hz, map_zero, sub_zero] using heval (s : S)
+        apply Prod.ext hb
+        ext z
+        obtain ⟨s, rfl⟩ := hsy z
+        have h := heval s
+        rw [hb] at h
+        linarith only [h]
+      · intro t
+        obtain ⟨b, hb⟩ := hMy.surjective (t.comp (B y).ker.subtypeL)
+        exact ⟨(b, metricRowCoefficient (H y) (B y) (K y b - t)), pointSolve y hHy hsy b t hb⟩
+    exact ⟨(LinearEquiv.ofBijective (A y).toLinearMap hbij).toContinuousLinearEquiv, rfl⟩
+  have hAy := invertible y hHy hsy hMy
+  have hcR : M y (cR y) = (1 / 2 : ℝ) • (TI y).comp (B y).ker.subtypeL := by
+    change M y ((1 / 2 : ℝ) • Function.invFun (M y) _) = _
+    rw [map_smul, Function.rightInverse_invFun hMy.surjective]
+  have hcI : M y (cI y) = (-1 / 2 : ℝ) • (TR y).comp (B y).ker.subtypeL := by
+    change M y ((-1 / 2 : ℝ) • Function.invFun (M y) _) = _
+    rw [map_smul, Function.rightInverse_invFun hMy.surjective]
+  have hrker : M y (-(cI y)) = ((1 / 2 : ℝ) • TR y).comp (B y).ker.subtypeL := by
+    rw [map_neg, hcI]
+    ext q
+    change -((-1 / 2 : ℝ) * TR y (q : S)) = (1 / 2 : ℝ) * TR y (q : S)
+    ring
+  have hr : A y (-(cI y), eR y) = (1 / 2 : ℝ) • TR y := by
+    simpa only [map_neg] using pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
+  have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y :=
+    pointSolve y hHy hsy (cR y) ((1 / 2 : ℝ) • TI y) hcR
+  exact ⟨hAy, (hAy.inverse_apply_eq.mpr hr.symm).symm, (hAy.inverse_apply_eq.mpr hi.symm).symm⟩
+
 /-- Regularity of the actual frozen coefficients and reconstructed normal fields follows
 from inversion on the fixed product of covector spaces over the good neighborhood. -/
 theorem mixed_integer_carrier_coefficients_contDiffAt
@@ -493,65 +576,14 @@ theorem mixed_integer_carrier_coefficients_contDiffAt
   have hA : ContDiffAt ℝ g A x :=
     (hK.clm_comp contDiffAt_const).sub (hBt.clm_comp contDiffAt_const)
 
-  have pointSolve (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
-      (hsy : Function.Surjective (B y)) (b : StrongDual ℝ (Eu n)) (t : StrongDual ℝ S)
-      (hb : M y b = t.comp (B y).ker.subtypeL) :
-      A y (b, metricRowCoefficient (H y) (B y) (K y b - t)) = t := by
-    have hzero : ∀ q ∈ (B y).ker, (K y b - t) q = 0 := by
-      intro q hq
-      exact sub_eq_zero.mpr (congrArg (fun l : StrongDual ℝ (B y).ker => l ⟨q, hq⟩) hb)
-    have he := metricRowCoefficient_comp (H y) hHy (B y) hsy (K y b - t) hzero
-    change K y b - (metricRowCoefficient (H y) (B y) (K y b - t)).comp (B y) = t
-    rw [he]
-    abel
-  have invertible (y : Eu n) (hHy : ∀ t : S, t ≠ 0 → 0 < H y t t)
-      (hsy : Function.Surjective (B y)) (hMy : Function.Bijective (M y)) :
-      (A y).IsInvertible := by
-    have hbij : Function.Bijective (A y) := by
-      constructor
-      · intro p q he
-        have heval (s : S) : K y p.1 s - p.2 (B y s) = K y q.1 s - q.2 (B y s) :=
-          congrArg (fun l : StrongDual ℝ S => l s) he
-        have hb : p.1 = q.1 := by
-          apply hMy.injective
-          ext s
-          change K y p.1 (s : S) = K y q.1 (s : S)
-          have hz : B y (s : S) = 0 := s.property
-          simpa only [hz, map_zero, sub_zero] using heval (s : S)
-        apply Prod.ext hb
-        ext z
-        obtain ⟨s, rfl⟩ := hsy z
-        have h := heval s
-        rw [hb] at h
-        linarith only [h]
-      · intro t
-        obtain ⟨b, hb⟩ := hMy.surjective (t.comp (B y).ker.subtypeL)
-        exact ⟨(b, metricRowCoefficient (H y) (B y) (K y b - t)), pointSolve y hHy hsy b t hb⟩
-    exact ⟨(LinearEquiv.ofBijective (A y).toLinearMap hbij).toContinuousLinearEquiv, rfl⟩
-
   have hInv : ContDiffAt ℝ g (fun y => (A y).inverse) x :=
-    (invertible x hH.self_of_nhds hs.self_of_nhds hM.self_of_nhds).contDiffAt_map_inverse.comp x hA
+    (mixed_carrier_coupled_inverse_at j ξ H B TR TI x hH.self_of_nhds
+      hs.self_of_nhds hM.self_of_nhds).1.contDiffAt_map_inverse.comp x hA
   have hactual : ∀ᶠ y in 𝓝 x,
       (-(cI y), eR y) = (A y).inverse ((1 / 2 : ℝ) • TR y) ∧
       (cR y, eI y) = (A y).inverse ((1 / 2 : ℝ) • TI y) := by
     filter_upwards [hH, hs, hM] with y hHy hsy hMy
-    have hAy := invertible y hHy hsy hMy
-    have hcR : M y (cR y) = (1 / 2 : ℝ) • (TI y).comp (B y).ker.subtypeL := by
-      change M y ((1 / 2 : ℝ) • Function.invFun (M y) _) = _
-      rw [map_smul, Function.rightInverse_invFun hMy.surjective]
-    have hcI : M y (cI y) = (-1 / 2 : ℝ) • (TR y).comp (B y).ker.subtypeL := by
-      change M y ((-1 / 2 : ℝ) • Function.invFun (M y) _) = _
-      rw [map_smul, Function.rightInverse_invFun hMy.surjective]
-    have hrker : M y (-(cI y)) = ((1 / 2 : ℝ) • TR y).comp (B y).ker.subtypeL := by
-      rw [map_neg, hcI]
-      ext q
-      change -((-1 / 2 : ℝ) * TR y (q : S)) = (1 / 2 : ℝ) * TR y (q : S)
-      ring
-    have hr : A y (-(cI y), eR y) = (1 / 2 : ℝ) • TR y := by
-      simpa only [map_neg] using pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
-    have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y :=
-      pointSolve y hHy hsy (cR y) ((1 / 2 : ℝ) • TI y) hcR
-    exact ⟨(hAy.inverse_apply_eq.mpr hr.symm).symm, (hAy.inverse_apply_eq.mpr hi.symm).symm⟩
+    exact (mixed_carrier_coupled_inverse_at j ξ H B TR TI y hHy hsy hMy).2
 
   have hpairR : ContDiffAt ℝ g (fun y => (-(cI y), eR y)) x :=
     (hInv.clm_apply (hTR.const_smul (1 / 2 : ℝ))).congr_of_eventuallyEq
@@ -1104,5 +1136,484 @@ theorem mixed_integer_carrier_guarded_global_metric_identity
   exact mixed_integer_carrier_global_metric_identity G hG d hd Metric.isOpen_ball hK hKΩ
     hΩd himm m φ wavelength hw hμ hfast hφ j H hH B hB hs TR TI hTR hTI hzero
     frame strength hframe hstrength hn hshape hgood
+
+open GlobalEmbedding.Continuation in
+/-- Precondition at the observation point so that the endomorphism there is the identity.
+Only the final application to the source pays for the inverse reserve. -/
+private theorem slow_coupled_inverse_half_apply_at
+    {D : Type*} {X : Type*} {Y : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {Ω : Set D} (hΩ : IsOpen Ω) {x : D} (hx : x ∈ Ω)
+    (A : D → X →L[ℝ] Y) (hA : ContDiffOn ℝ ∞ A Ω) (hAi : ∀ y ∈ Ω, (A y).IsInvertible)
+    (T : D → Y) (hT : ContDiffOn ℝ ∞ T Ω) (g : ℕ) (ell Δ b M T₀ : ℝ)
+    (hell : 0 < ell) (hΔ : 0 < Δ) (hb : 0 ≤ b) (hM : 0 ≤ M) (hT₀ : 0 ≤ T₀)
+    (hfloor : ∀ v, Δ * ‖v‖ ≤ b * ‖A x v‖)
+    (hAj : ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ M*Δ)
+    (hTj : ∀ i ≤ g, ell^i * ‖iteratedFDeriv ℝ i T x‖ ≤ T₀) :
+    ∀ i ≤ g, ell^i * ‖iteratedFDeriv ℝ i (fun y => (A y).inverse ((1/2:ℝ) • T y)) x‖ ≤
+      ((2:ℝ)^g * slowInverseMajorant 1 (b*M) g * b * T₀) / Δ := by
+  let L := (A x).inverse
+  have hL : L.IsInvertible := (hAi x hx).inverse
+  have hLn : ‖L‖ ≤ b / Δ := by
+    apply L.opNorm_le_bound (div_nonneg hb hΔ.le)
+    intro v
+    have hv := hfloor (L v)
+    rw [show A x (L v) = v from (hAi x hx).self_apply_inverse v] at hv
+    calc
+      ‖L v‖ ≤ (b * ‖v‖) / Δ :=
+        (le_div_iff₀ hΔ).mpr (by simpa only [mul_comm Δ] using hv)
+      _ = b / Δ * ‖v‖ := by ring
+  let J := (ContinuousLinearMap.compL ℝ X Y X) L
+  let P := fun y => L.comp (A y)
+  have hJn : ‖J‖ ≤ ‖L‖ := J.opNorm_le_bound (norm_nonneg L) (fun U => L.opNorm_comp_le U)
+  have hP : ContDiffOn ℝ ∞ P Ω := J.contDiff.comp_contDiffOn hA
+  have hPi (y : D) (hy : y ∈ Ω) : (P y).IsInvertible := hL.comp (hAi y hy)
+  have hunit (y : D) (hy : y ∈ Ω) : IsUnit (P y) := (P y).isUnit_iff_bijective.mpr (hPi y hy).bijective
+  have hcenter : P x = ContinuousLinearMap.id ℝ X := (hAi x hx).inverse_comp_self
+  have hvalue (y : D) (hy : y ∈ ({x} : Set D)) : ‖Ring.inverse (P y)‖ ≤ (1:ℝ) := by
+    rw [Set.mem_singleton_iff.mp hy]
+    rw [ContinuousLinearMap.ringInverse_eq_inverse, hcenter, ContinuousLinearMap.inverse_id]
+    exact ContinuousLinearMap.norm_id_le
+  have hforward (i : ℕ) (hi : 1 ≤ i) (hig : i ≤ g) (y : D) (hy : y ∈ ({x} : Set D)) :
+      ell^i * ‖iteratedFDeriv ℝ i P y‖ ≤ b*M := by
+    rw [Set.mem_singleton_iff.mp hy]
+    have h := slow_linear_jet_bound J Ω hΩ A hA i ell (M*Δ) hell.le x hx (hAj i hi hig)
+    calc
+      _ ≤ ‖J‖ * (M*Δ) := h
+      _ ≤ (b / Δ) * (M*Δ) := mul_le_mul_of_nonneg_right (hJn.trans hLn) (mul_nonneg hM hΔ.le)
+      _ = (b*M) * (Δ/Δ) := by ring
+      _ = b*M := by rw [div_self hΔ.ne', mul_one]
+  let R := fun y => Ring.inverse (P y)
+  have hR : ContDiffOn ℝ ∞ R Ω := by
+    intro y hy
+    rw [show R = fun z => (P z).inverse by simp only [R, ContinuousLinearMap.ringInverse_eq_inverse]]
+    exact ((hPi y hy).contDiffAt_map_inverse.comp y (hP.contDiffAt (hΩ.mem_nhds hy))).contDiffWithinAt
+  let C := slowInverseMajorant 1 (b*M) g
+  have hC : 0 ≤ C := slowInverseMajorant_nonneg zero_le_one (mul_nonneg hb hM) g
+  have hRj (i : ℕ) (hi : i ≤ g) : ell^i * ‖iteratedFDeriv ℝ i R x‖ ≤ C :=
+    actual_inverse_slow_weighted_jets_on_samples g Ω {x} hΩ (Set.singleton_subset_iff.mpr hx)
+      P hP hunit ell 1 (b*M) hell zero_le_one (mul_nonneg hb hM) hvalue hforward
+      g le_rfl i hi x (Set.mem_singleton x)
+  let halfL : Y →L[ℝ] X := (1/2:ℝ) • L
+  have hhalf : ‖halfL‖ ≤ b/Δ := by
+    change ‖(1/2:ℝ) • L‖ ≤ b/Δ
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
+    linarith only [hLn, norm_nonneg L]
+  have hsource (i : ℕ) (hi : i ≤ g) :
+      ell^i * ‖iteratedFDeriv ℝ i (halfL ∘ T) x‖ ≤ b/Δ * T₀ :=
+    (slow_linear_jet_bound halfL Ω hΩ T hT i ell T₀ hell.le x hx (hTj i hi)).trans
+      (mul_le_mul_of_nonneg_right hhalf hT₀)
+  have hidentity : (fun y => (A y).inverse ((1/2:ℝ) • T y)) = fun y => R y ((halfL ∘ T) y) := by
+    funext y
+    change _ = Ring.inverse (P y) ((1/2:ℝ) • L (T y))
+    rw [ContinuousLinearMap.ringInverse_eq_inverse,
+      show (1/2:ℝ) • L (T y) = L ((1/2:ℝ) • T y) from (map_smul L _ _).symm]
+    exact ((hL.inverse_comp_apply_of_left (f := A y) (v := L ((1/2:ℝ) • T y))).trans
+      (congrArg ((A y).inverse) (hL.inverse_apply_self _))).symm
+  intro i hi
+  rw [hidentity]
+  have hj := scaled_clm_apply Ω hΩ R (halfL ∘ T) hR (halfL.contDiff.comp_contDiffOn hT)
+    i 0 ell C (b/Δ*T₀) hell.le (fun d hd => hRj d (hd.trans hi))
+    (fun d hd => by simpa only [Nat.add_zero] using hsource d (hd.trans hi)) hx
+  have hpow : (2:ℝ)^i ≤ 2^g := pow_le_pow_right₀ (by norm_num) hi
+  calc
+    _ ≤ (2:ℝ)^i*C*(b/Δ*T₀) := by simpa only [Nat.add_zero] using hj
+    _ ≤ (2:ℝ)^g*C*(b/Δ*T₀) :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hC) (by positivity)
+    _ = _ := by dsimp only [C]; ring
+
+/-- Slow jets of the actual two tangential and two normal mixed coefficients. The constants
+are fixed before the sampling set, wavelength, gap and physical fields. -/
+theorem mixed_integer_carrier_coefficients_slow_weighted_jets
+    {ι : Type*} {S : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (g : ℕ) (b M T₀ F₀ E₀ : ℝ)
+    (hb : 0 ≤ b) (hM₀ : 0 ≤ M) (hT₀ : 0 ≤ T₀)
+    (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
+    let Ctan := (2 : ℝ)^g * GlobalEmbedding.Continuation.slowInverseMajorant 1 (b*M) g * b * T₀
+    let Cnor := (2 : ℝ)^g * F₀ * ((2 : ℝ)^g * E₀ * Ctan)
+    ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ →
+    ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
+    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    ∀ (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+      (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+      (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k),
+    (∀ y ∈ Ω, ∀ s : S, s ≠ 0 → 0 < H y s s) →
+    ContDiffOn ℝ ∞ B Ω → (∀ y ∈ Ω, Function.Surjective (B y)) →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let mixed := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+    let A := fun y : Eu n =>
+      (pencil y).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+        (metricRowTranspose (B y)).comp
+          (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+    (∀ y ∈ Ω, Function.Bijective (mixed y)) →
+    (∀ x ∈ Z, ∀ u, Δ * ‖u‖ ≤ b * ‖A x u‖) →
+    (∀ i, 1 ≤ i → i ≤ g → ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ M*Δ) →
+    (∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i TR x‖ ≤ T₀ ∧ ell^i * ‖iteratedFDeriv ℝ i TI x‖ ≤ T₀ ∧
+      ell^i * ‖iteratedFDeriv ℝ i frame x‖ ≤ F₀ ∧ ell^i * ‖iteratedFDeriv ℝ i strength x‖ ≤ E₀) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (mixed y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    ∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i CR x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i CI x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i νR x‖ ≤ Cnor / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i νI x‖ ≤ Cnor / Δ := by
+  classical
+  intro Ctan Cnor ell Δ hell hΔ Ω Z hΩ hZ m φ wavelength w hφ
+  intro j H B TR TI frame strength hH hB hs hTR hTI hframe hstrength
+  intro ξ mixed pencil A hm hfloor hAj hj solve cR cI eR eI CR CI νR νI
+  let X := StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)
+  let pair := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) => (A y).inverse ((1/2:ℝ) • T y)
+  have hpoint (y : Eu n) (hy : y ∈ Ω) :
+      (A y).IsInvertible ∧
+      (-(cI y), eR y) = pair TR y ∧ (cR y, eI y) = pair TI y :=
+    mixed_carrier_coupled_inverse_at j ξ H B TR TI y (hH y hy) (hs y hy) (hm y hy)
+  have hKop : ContDiff ℝ ∞ (fun t : StrongDual ℝ (Eu n) =>
+      coordinatePencilOperator j t (ContinuousLinearMap.id ℝ S)) := by
+    apply contDiff_clm_apply_iff.mpr
+    intro b'
+    apply contDiff_clm_apply_iff.mpr
+    intro q
+    change ContDiff ℝ ∞ (fun t : StrongDual ℝ (Eu n) => t (contractionKernelCovectorEval (j q) b'))
+    exact (ContinuousLinearMap.apply ℝ ℝ (contractionKernelCovectorEval (j q) b')).contDiff
+  have htranspose : ContDiff ℝ ∞ (fun b' : S →L[ℝ] Eu k => metricRowTranspose b') := by
+    apply contDiff_clm_apply_iff.mpr
+    intro e
+    exact (contDiff_const (c := e)).clm_comp contDiff_id
+  have hA : ContDiffOn ℝ ∞ A Ω := by
+    intro y hy
+    have hξ : ContDiffAt ℝ ∞ ξ y := by
+      apply ContDiffAt.sum
+      intro l hl
+      exact ContDiffAt.const_smul _ (((hφ l hl y hy).contDiffAt (hΩ.mem_nhds hy)).fderiv_right
+        (m := ∞) (by simp))
+    have hK : ContDiffAt ℝ ∞ pencil y := hKop.contDiffAt.comp y hξ
+    have hBt : ContDiffAt ℝ ∞ (fun z => metricRowTranspose (B z)) y :=
+      htranspose.contDiffAt.comp y (hB.contDiffAt (hΩ.mem_nhds hy))
+    exact ((hK.clm_comp contDiffAt_const).sub (hBt.clm_comp contDiffAt_const)).contDiffWithinAt
+  have hI : ContDiffOn ℝ ∞ (fun y => (A y).inverse) Ω := by
+    intro y hy
+    exact ((hpoint y hy).1.contDiffAt_map_inverse.comp y
+      (hA.contDiffAt (hΩ.mem_nhds hy))).contDiffWithinAt
+  have hpreg (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω) :
+      ContDiffOn ℝ ∞ (pair T) Ω := hI.clm_apply (hT.const_smul (1/2:ℝ))
+  let tan : X →L[ℝ] Eu n :=
+    (InnerProductSpace.toDual ℝ (Eu n)).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+  let nor : X →L[ℝ] Eu k :=
+    (InnerProductSpace.toDual ℝ (Eu k)).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+      (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+  have htan : ‖tan‖ ≤ 1 := by
+    apply tan.opNorm_le_bound zero_le_one
+    intro q
+    change ‖(InnerProductSpace.toDual ℝ (Eu n)).symm q.1‖ ≤ _
+    rw [LinearIsometryEquiv.norm_map, one_mul]
+    exact le_max_left ‖q.1‖ ‖q.2‖
+  have hnor : ‖nor‖ ≤ 1 := by
+    apply nor.opNorm_le_bound zero_le_one
+    intro q
+    change ‖(InnerProductSpace.toDual ℝ (Eu k)).symm q.2‖ ≤ _
+    rw [LinearIsometryEquiv.norm_map, one_mul]
+    exact le_max_right ‖q.1‖ ‖q.2‖
+  let N := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+    frame y (strength y (nor (pair T y)))
+  have eqCR : Set.EqOn CR (tan ∘ pair TI) Ω := fun y hy =>
+    congrArg (fun q : X => tan q) (hpoint y hy).2.2
+  have eqCI : Set.EqOn CI ((-tan) ∘ pair TR) Ω := by
+    intro y hy
+    calc
+      CI y = (-tan) (-(cI y), eR y) := by
+        change _ = -((InnerProductSpace.toDual ℝ (Eu n)).symm (-(cI y)))
+        rw [map_neg, neg_neg]
+      _ = (-tan) (pair TR y) := congrArg (fun q : X => (-tan) q) (hpoint y hy).2.1
+  have eqνR : Set.EqOn νR (N TR) Ω := fun y hy =>
+    congrArg (fun q : X => frame y (strength y (nor q))) (hpoint y hy).2.1
+  have eqνI : Set.EqOn νI (N TI) Ω := fun y hy =>
+    congrArg (fun q : X => frame y (strength y (nor q))) (hpoint y hy).2.2
+  have hCtan : 0 ≤ Ctan := by
+    have hC := GlobalEmbedding.Continuation.slowInverseMajorant_nonneg
+      zero_le_one (mul_nonneg hb hM₀) g
+    dsimp only [Ctan]
+    positivity
+  intro i hi x hx
+  have hxΩ := hZ hx
+  have hpow (d : ℕ) (hd : d ≤ g) : (2:ℝ)^d ≤ 2^g := pow_le_pow_right₀ (by norm_num) hd
+  have hS : 0 ≤ Ctan/Δ := div_nonneg hCtan hΔ.le
+  have projBound {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω)
+      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀)
+      (L : X →L[ℝ] V) (hL : ‖L‖ ≤ 1) (d : ℕ) (hd : d ≤ g) :
+      ell^d * ‖iteratedFDeriv ℝ d (L ∘ pair T) x‖ ≤ Ctan/Δ := by
+    have h := slow_coupled_inverse_half_apply_at hΩ hxΩ A hA (fun y hy => (hpoint y hy).1)
+      T hT g ell Δ b M T₀ hell hΔ hb hM₀ hT₀ (hfloor x hx)
+      (fun r hr hrg => hAj r hr hrg x hx) hTj d hd
+    exact (GlobalEmbedding.Continuation.slow_linear_jet_bound L Ω hΩ (pair T) (hpreg T hT)
+      d ell (Ctan/Δ) hell.le x hxΩ h).trans (mul_le_of_le_one_left hS hL)
+  have normalBound (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω)
+      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀) :
+      ell^i * ‖iteratedFDeriv ℝ i (N T) x‖ ≤ Cnor / Δ := by
+    let ns := nor ∘ pair T
+    have hns : ContDiffOn ℝ ∞ ns Ω := nor.contDiff.comp_contDiffOn (hpreg T hT)
+    have hE (d : ℕ) (hd : d ≤ g) :
+        ell^d * ‖iteratedFDeriv ℝ d (fun y => strength y (ns y)) x‖ ≤
+          (2:ℝ)^g * E₀ * (Ctan/Δ) := by
+      have q := scaled_clm_apply Ω hΩ strength ns hstrength hns d 0 ell E₀
+        (Ctan/Δ) hell.le (fun r hr => (hj r (hr.trans hd) x hx).2.2.2)
+        (fun r hr => by simpa only [Nat.add_zero] using projBound T hT hTj nor hnor r (hr.trans hd)) hxΩ
+      exact (show ell^d * ‖iteratedFDeriv ℝ d (fun y => strength y (ns y)) x‖ ≤
+          (2:ℝ)^d * E₀ * (Ctan/Δ) by simpa only [Nat.add_zero] using q).trans
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hpow d hd) hE₀) hS)
+    have q := scaled_clm_apply Ω hΩ frame (fun y => strength y (ns y)) hframe
+      (hstrength.clm_apply hns) i 0 ell F₀ ((2:ℝ)^g * E₀ * (Ctan/Δ)) hell.le
+      (fun d hd => (hj d (hd.trans hi) x hx).2.2.1)
+      (fun d hd => by simpa only [Nat.add_zero] using hE d (hd.trans hi)) hxΩ
+    calc
+      _ ≤ (2:ℝ)^i * F₀ * ((2:ℝ)^g * E₀ * (Ctan/Δ)) := by simpa only [Nat.add_zero] using q
+      _ ≤ (2:ℝ)^g * F₀ * ((2:ℝ)^g * E₀ * (Ctan/Δ)) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hpow i hi) hF₀) (by positivity)
+      _ = _ := by dsimp only [Cnor]; ring
+  have transport {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      {U V' : Eu n → V} (heq : Set.EqOn U V' Ω) (C : ℝ)
+      (h : ell^i * ‖iteratedFDeriv ℝ i V' x‖ ≤ C) :
+      ell^i * ‖iteratedFDeriv ℝ i U x‖ ≤ C := by
+    have hnear : U =ᶠ[𝓝 x] V' := (hΩ.mem_nhds hxΩ).mono (fun _ hy => heq hy)
+    rwa [(hnear.iteratedFDeriv ℝ i).eq_of_nhds]
+  have hTRj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).1
+  have hTIj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).2.1
+  exact ⟨transport eqCR _ (projBound TI hTI hTIj tan htan i hi),
+    transport eqCI _ (projBound TR hTR hTRj (-tan) (by simpa only [norm_neg] using htan) i hi),
+    transport eqνR _ (normalBound TR hTR hTRj), transport eqνI _ (normalBound TI hTI hTIj)⟩
+
+theorem mixed_integer_carrier_coefficients_slow_weighted_jets_of_pencil_reserve
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
+    (g : ℕ) (K₀ V R_B M T₀ F₀ E₀ : ℝ)
+    (hK₀ : 0 ≤ K₀) (hV : 0 ≤ V) (hR_B : 0 ≤ R_B)
+    (hM₀ : 0 ≤ M) (hT₀ : 0 ≤ T₀) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
+    let W := ∑ l, ‖β l‖
+    let U := K₀ * W * V
+    ∃ Cadj : ℝ, 0 ≤ Cadj ∧
+      (∀ N : Matrix J J ℝ, (∀ i l, |N i l| ≤ U) → ∀ i l, |N.adjugate i l| ≤ Cadj) ∧
+    let L := W * (Fintype.card J : ℝ) * Cadj * V
+    let b := max L (R_B * (K₀ * L + 1))
+    let Ctan := (2 : ℝ)^g * GlobalEmbedding.Continuation.slowInverseMajorant 1 (b*M) g * b * T₀
+    let Cnor := (2 : ℝ)^g * F₀ * ((2 : ℝ)^g * E₀ * Ctan)
+    ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
+    ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
+    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    ∀ (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+      (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+      (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k),
+    (∀ y ∈ Ω, ∀ s : S, s ≠ 0 → 0 < H y s s) →
+    ContDiffOn ℝ ∞ B Ω → (∀ y ∈ Ω, Function.Surjective (B y)) →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    ∀ (i₀ : Eu n) (c : KernelAtlasChart B F i₀), Ω ⊆ c.domain →
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let mixed := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+    let A := fun y : Eu n =>
+      (pencil y).comp (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))) -
+        (metricRowTranspose (B y)).comp
+          (ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
+    (∀ y ∈ Ω,
+      Δ ≤ |(fun i l => pencil y (β l) (c.inclusion y (u i)) : Matrix J J ℝ).det|) →
+    (∀ x ∈ Z, ‖pencil x‖ ≤ K₀) →
+    (∀ x ∈ Z, ∀ i, ‖c.inclusion x (u i)‖ ≤ V) →
+    (∀ x ∈ Z, ‖metricRowRightInverse (H x) (B x)‖ ≤ R_B) →
+    (∀ i, 1 ≤ i → i ≤ g → ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ M*Δ) →
+    (∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i TR x‖ ≤ T₀ ∧ ell^i * ‖iteratedFDeriv ℝ i TI x‖ ≤ T₀ ∧
+      ell^i * ‖iteratedFDeriv ℝ i frame x‖ ≤ F₀ ∧ ell^i * ‖iteratedFDeriv ℝ i strength x‖ ≤ E₀) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (mixed y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    ∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i CR x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i CI x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i νR x‖ ≤ Cnor / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i νI x‖ ≤ Cnor / Δ := by
+  classical
+  intro W U
+  have hW : 0 ≤ W := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
+  have hU : 0 ≤ U := mul_nonneg (mul_nonneg hK₀ hW) hV
+  -- Use the fixed coordinate box, with no matrix or late determinant floor chosen yet.
+  let box : Set (J → J → ℝ) := Metric.closedBall 0 U
+  let size : (J → J → ℝ) → ℝ := fun N => ‖fun i l => (N : Matrix J J ℝ).adjugate i l‖
+  have hsize : Continuous size := by
+    apply Continuous.norm
+    exact (continuous_id : Continuous (id : Matrix J J ℝ → Matrix J J ℝ)).matrix_adjugate
+  obtain ⟨C, hC⟩ := (show IsCompact box from isCompact_closedBall _ _).bddAbove_image
+    hsize.continuousOn
+  let Cadj := max 0 C
+  have hCadj : 0 ≤ Cadj := le_max_left _ _
+  have hbox (N : Matrix J J ℝ) (hN : ∀ i l, |N i l| ≤ U) (i l : J) :
+      |N.adjugate i l| ≤ Cadj := by
+    have hmem : (fun r s => N r s) ∈ box := by
+      change dist (fun r s => N r s) 0 ≤ U
+      rw [dist_zero_right]
+      apply (pi_norm_le_iff_of_nonneg hU).2
+      intro r
+      apply (pi_norm_le_iff_of_nonneg hU).2
+      intro s
+      simpa only [Real.norm_eq_abs] using hN r s
+    calc
+      |N.adjugate i l| = ‖N.adjugate i l‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ‖fun s => N.adjugate i s‖ := norm_le_pi_norm _ l
+      _ ≤ size N := norm_le_pi_norm (fun r s => N.adjugate r s) i
+      _ ≤ C := hC ⟨(fun r s => N r s), hmem, rfl⟩
+      _ ≤ Cadj := le_max_right _ _
+  refine ⟨Cadj, hCadj, hbox, ?_⟩
+  intro L b Ctan Cnor ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w hφ
+    j H B TR TI frame strength hH hB hs hTR hTI hframe hstrength i₀ c hchart
+    ξ mixed pencil A hdet hnorm hinc hright hAj hj
+  have hL : 0 ≤ L := mul_nonneg (mul_nonneg (mul_nonneg hW (Nat.cast_nonneg _)) hCadj) hV
+  have hb : 0 ≤ b := hL.trans (le_max_left _ _)
+  let mat (x : Eu n) : Matrix J J ℝ := fun i l => pencil x (β l) (c.inclusion x (u i))
+  have hmixed (x : Eu n) (hx : x ∈ Ω) : Function.Bijective (mixed x) := by
+    apply bijective_of_full_reading_det_ne_zero β u (c.fiberEquiv x (hchart hx)) (mixed x)
+    have heq : (fun i l => mixed x (β l) (c.fiberEquiv x (hchart hx) (u i)) :
+        Matrix J J ℝ) = mat x := by
+      funext i l
+      change mixedStressCovector j (ξ x) (β l) (c.fiberEquiv x (hchart hx) (u i) : S) =
+        mixedStressCovector j (ξ x) (β l) (c.inclusion x (u i))
+      rw [c.inclusion_eq x (hchart hx) (u i)]
+    rw [heq]
+    exact abs_pos.mp (hΔ.trans_le (hdet x hx))
+  have hfloor (x : Eu n) (hx : x ∈ Z)
+      (q : StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) : Δ * ‖q‖ ≤ b * ‖A x q‖ := by
+    let t := A x q
+    let coord := β.equivFun q.1
+    let y : J → ℝ := fun i => t (c.inclusion x (u i))
+    have hβ (l : J) : ‖β l‖ ≤ W :=
+      Finset.single_le_sum (fun i _ => norm_nonneg (β i)) (Finset.mem_univ l)
+    have hentry (i l : J) : |mat x i l| ≤ U := calc
+      |mat x i l| = ‖pencil x (β l) (c.inclusion x (u i))‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ‖pencil x (β l)‖ * ‖c.inclusion x (u i)‖ := (pencil x (β l)).le_opNorm _
+      _ ≤ (‖pencil x‖ * ‖β l‖) * ‖c.inclusion x (u i)‖ :=
+        mul_le_mul_of_nonneg_right ((pencil x).le_opNorm _) (norm_nonneg _)
+      _ ≤ U := mul_le_mul (mul_le_mul (hnorm x hx) (hβ l) (norm_nonneg _) hK₀)
+        (hinc x hx i) (norm_nonneg _) (mul_nonneg hK₀ hW)
+    have hy (i : J) : |y i| ≤ V * ‖t‖ := calc
+      |y i| = ‖t (c.inclusion x (u i))‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ‖t‖ * ‖c.inclusion x (u i)‖ := t.le_opNorm _
+      _ ≤ ‖t‖ * V := mul_le_mul_of_nonneg_left (hinc x hx i) (norm_nonneg _)
+      _ = _ := mul_comm _ _
+    have hcoords : (mat x).mulVec coord = y := by
+      funext i
+      let point := c.inclusion x (u i)
+      let row := (ContinuousLinearMap.apply ℝ ℝ point).comp (pencil x)
+      have hnull : B x point = 0 := by
+        dsimp only [point]
+        rw [c.inclusion_eq x (hchart (hZ hx)) (u i)]
+        exact (c.fiberEquiv x (hchart (hZ hx)) (u i)).property
+      change (∑ l, row (β l) * coord l) = row q.1 - q.2 (B x point)
+      rw [hnull, map_zero, sub_zero]
+      calc
+        (∑ l, row (β l) * coord l) = ∑ l, coord l * row (β l) := by
+          apply Finset.sum_congr rfl
+          intro l _
+          exact mul_comm _ _
+        _ = row (∑ l, coord l • β l) := by simp only [map_sum, map_smul, smul_eq_mul]
+        _ = row q.1 := congrArg row (β.sum_equivFun q.1)
+    have hscaled : (mat x).adjugate.mulVec y = (mat x).det • coord := by
+      rw [← hcoords, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec,
+        Matrix.one_mulVec]
+    let Tbound := (Fintype.card J : ℝ) * Cadj * V * ‖t‖
+    have hcoord (l : J) : Δ * |coord l| ≤ Tbound := by
+      have hcomp := congrFun hscaled l
+      change (∑ i, (mat x).adjugate l i * y i) = (mat x).det * coord l at hcomp
+      calc
+        Δ * |coord l| ≤ |(mat x).det| * |coord l| :=
+          mul_le_mul_of_nonneg_right (hdet x (hZ hx)) (abs_nonneg _)
+        _ = |∑ i, (mat x).adjugate l i * y i| := by rw [← abs_mul, hcomp]
+        _ ≤ ∑ i, |(mat x).adjugate l i * y i| := Finset.abs_sum_le_sum_abs _ _
+        _ ≤ ∑ _i : J, Cadj * (V * ‖t‖) := by
+          apply Finset.sum_le_sum
+          intro i _
+          rw [abs_mul]
+          exact mul_le_mul (hbox (mat x) hentry l i) (hy i) (abs_nonneg _) hCadj
+        _ = Tbound := by
+          simp only [Tbound, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
+    have hsum : ‖q.1‖ ≤ ∑ l, |coord l| * ‖β l‖ := calc
+      ‖q.1‖ = ‖∑ l, coord l • β l‖ := congrArg norm (β.sum_equivFun q.1).symm
+      _ ≤ ∑ l, ‖coord l • β l‖ := norm_sum_le _ _
+      _ = _ := by simp only [norm_smul, Real.norm_eq_abs]
+    have htan : Δ * ‖q.1‖ ≤ L * ‖t‖ := calc
+      Δ * ‖q.1‖ ≤ Δ * ∑ l, |coord l| * ‖β l‖ := mul_le_mul_of_nonneg_left hsum hΔ.le
+      _ = ∑ l, (Δ * |coord l|) * ‖β l‖ := by simp only [Finset.mul_sum, mul_assoc]
+      _ ≤ ∑ l, Tbound * ‖β l‖ := Finset.sum_le_sum fun l _ =>
+        mul_le_mul_of_nonneg_right (hcoord l) (norm_nonneg _)
+      _ = L * ‖t‖ := by rw [← Finset.mul_sum]; dsimp only [Tbound, L, W]; ring
+    let R := metricRowRightInverse (H x) (B x)
+    have he : q.2 = (pencil x q.1 - t).comp R := by
+      ext z
+      change q.2 z = pencil x q.1 (R z) - (pencil x q.1 (R z) - q.2 (B x (R z)))
+      rw [show B x (R z) = z from
+        metricRowRightInverse_rightInverse (H x) (hH x (hZ hx)) (B x) (hs x (hZ hx)) z]
+      ring
+    have hen : ‖q.2‖ ≤ (K₀ * ‖q.1‖ + ‖t‖) * R_B := calc
+      ‖q.2‖ = ‖(pencil x q.1 - t).comp R‖ := congrArg norm he
+      _ ≤ ‖pencil x q.1 - t‖ * ‖R‖ := (pencil x q.1 - t).opNorm_comp_le _
+      _ ≤ (‖pencil x q.1‖ + ‖t‖) * R_B :=
+        mul_le_mul (norm_sub_le _ _) (hright x hx) (norm_nonneg _) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_right (add_le_add
+        (((pencil x).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hnorm x hx) (norm_nonneg _)))
+        (le_refl ‖t‖)) hR_B
+    have hnor : Δ * ‖q.2‖ ≤ R_B * (K₀ * L + 1) * ‖t‖ := calc
+      Δ * ‖q.2‖ ≤ Δ * ((K₀ * ‖q.1‖ + ‖t‖) * R_B) := mul_le_mul_of_nonneg_left hen hΔ.le
+      _ = R_B * (K₀ * (Δ * ‖q.1‖) + Δ * ‖t‖) := by ring
+      _ ≤ R_B * (K₀ * (L * ‖t‖) + 1 * ‖t‖) := mul_le_mul_of_nonneg_left
+        (add_le_add (mul_le_mul_of_nonneg_left htan hK₀)
+          (mul_le_mul_of_nonneg_right hΔ₁ (norm_nonneg _))) hR_B
+      _ = _ := by ring
+    change Δ * max ‖q.1‖ ‖q.2‖ ≤ b * ‖t‖
+    rcases le_total ‖q.1‖ ‖q.2‖ with hd | hd
+    · rw [max_eq_right hd]
+      exact hnor.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _))
+    · rw [max_eq_left hd]
+      exact htan.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+  exact mixed_integer_carrier_coefficients_slow_weighted_jets (ι := ι) g b M T₀ F₀ E₀
+    hb hM₀ hT₀ hF₀ hE₀ ell Δ hell hΔ Ω Z hΩ hZ m φ wavelength w hφ
+    j H B TR TI frame strength hH hB hs hTR hTI hframe hstrength
+    hmixed hfloor hAj hj
+
 
 end CriticalEmbedding.Correction.IntegerCarriers
