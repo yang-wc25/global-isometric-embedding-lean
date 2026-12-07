@@ -32,6 +32,9 @@ import CriticalEmbedding.Installation.NativeEllipticity
 import CriticalEmbedding.Installation.InitialShapeScale
 import CriticalEmbedding.Reference.HeightCharts
 import CriticalEmbedding.Reference.HeightPathControl
+import CriticalEmbedding.Installation.TerminalMetricBudget
+import CriticalEmbedding.Installation.NativeMetricBounds
+import CriticalEmbedding.Installation.PulseChartConsistency
 
 
 /-! # Actual finite ordinary and pulse installations
@@ -1711,9 +1714,14 @@ theorem exists_ordinary_metric_budget (J : ℕ) (φ : Xₒ → ℝ) (K Ω : Set 
     change (μ^2)⁻¹ * (inner ℝ (fderiv ℝ next (pt y) v) (fderiv ℝ next (pt y) z) -
       inner ℝ (fderiv ℝ F (pt y) v) (fderiv ℝ F (pt y) z)) - _ = _
     rw [G,←first y hy]
-    let newGram := NormalStrain.coordinateGram
-      (P + circlePosition (w ∘ pt) θ (e ∘ pt) (p ∘ pt) μ) y v z
-    let oldGram := NormalStrain.coordinateGram P y v z
+    have readGram (f : Xₒ → Vₒ) : NormalStrain.coordinateGram f y v z =
+        inner ℝ (fderiv ℝ f y v) (fderiv ℝ f y z) := by
+      rw [NormalStrain.coordinateGram, GlobalEmbedding.Paper.inducedMetric_apply, mfderiv_eq_fderiv]
+      rfl
+    simp only [readGram]
+    let newJet := fderiv ℝ (P + circlePosition (w ∘ pt) θ (e ∘ pt) (p ∘ pt) μ) y
+    let newGram := inner ℝ (newJet v) (newJet z)
+    let oldGram := inner ℝ (fderiv ℝ P y v) (fderiv ℝ P y z)
     let a₂ := (w (pt y))^2
     let dv := fderiv ℝ φ (pt y) v
     let dz := fderiv ℝ φ (pt y) z
@@ -5065,7 +5073,9 @@ private theorem initial_chart_inventory
     nlinarith [norm_nonneg w]
   have invBound (i : ι) (j) (x : E n) : ‖inv i j x‖ ≤ U := by
     rcases j with j | (_ | j)
-    · exact (unitNorm (by simpa using valid.measured_inner j j ((e i).symm x))).le.trans one
+    · change ‖cols.measured j ((e i).symm x)‖ ≤ U
+      exact (unitNorm (w := cols.measured j ((e i).symm x))
+        ((valid.measured_inner j j ((e i).symm x)).trans (if_pos rfl))).le.trans one
     · exact (unitNorm (valid.spare_inner _)).le.trans one
     · by_cases z : data.weight j ((e i).symm x) = 0
       · change ‖data.weight j ((e i).symm x) • cols.weak j ((e i).symm x)‖ ≤ U
@@ -5889,6 +5899,41 @@ private theorem displacement_bounds (U : Set Xδ) (hU : IsOpen U) (old next : X�
   refine ⟨?_,dprice⟩
   simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Pi.sub_apply] using cost.2.2 0 (by omega) x hx
 
+private theorem zero_center_update_displacement (F Z : Xδ → Vδ) (s : Scale) (μ : ℝ) (y : Xδ) :
+    let x := (0:Xδ) + (s:ℝ) • y
+    physicalUpdate F Z 0 s μ x - F x = ((s:ℝ)*μ) • Z y := by
+  simp only [physicalUpdate,zero_add,sub_zero,smul_smul,inv_mul_cancel₀ s.property.ne',
+    one_smul,add_sub_cancel_left]
+
+private theorem exists_circle_profile_on_patch (φ : Xδ → ℝ) (K Ω : Set Xδ)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
+    (R : ℝ) (hR : 0≤R) :
+    ∃ H>(0:ℝ), ∀ (U : Set Xδ), IsOpen U → U⊆K →
+    ∀ (s r : Scale), (s:ℝ)≤r → (r:ℝ)≤1 →
+    ∀ (b : Xδ → ℝ) (e p : Xδ → Vδ),
+    ContDiffOn ℝ ∞ b Ω → ContDiffOn ℝ ∞ e Ω → ContDiffOn ℝ ∞ p Ω →
+    WeightedJetBound 1 r U b R → WeightedJetBound 1 r U e R → WeightedJetBound 1 r U p R →
+    let pt := fun y : Xδ => (0:Xδ)+(s:ℝ) • y
+    let O := pt ⁻¹' U
+    let Z := circlePosition (b ∘ pt) (nativePhase φ 0 s) (e ∘ pt) (p ∘ pt) 1
+    JetBudget 1 nativeScale O O Z H := by
+  obtain ⟨H,hH,unit⟩ := NativeCircleProfilePrice.exists_unit_circle_jets
+    (N:=dv) 1 φ hK hΩ hKΩ hφ R hR
+  refine ⟨H,hH,?_⟩
+  intro U hU hUK s r hs hr b e p rb re rp bb be bp pt O Z
+  have aff : ContDiff ℝ ∞ pt := contDiff_const.add (contDiff_id.const_smul (s:ℝ))
+  have inK (y : Xδ) (hy : y ∈ O) : pt y ∈ K := hUK hy
+  have restrict {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : Xδ → G}
+      (hf : WeightedJetBound 1 r U f R) : WeightedJetBound 1 r (pt '' O) f R := by
+    refine ⟨hf.1,?_⟩
+    intro j hj x hx
+    obtain ⟨y,hy,rfl⟩ := hx
+    exact hf.2 j hj (pt y) hy
+  have bought : ContDiffOn ℝ ∞ Z O ∧ WeightedJetBound 1 nativeScale O Z H :=
+    unit (0:Xδ) s r (hs.trans hr) hs O (hU.preimage aff.continuous) b e p
+      inK rb re rp (restrict bb) (restrict be) (restrict bp)
+  exact ⟨bought.1.of_le (by simp),bought.2⟩
+
 private theorem exists_circle_displacement_price (φ : Xδ → ℝ) (K Ω : Set Xδ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
     (R : ℝ) (hR : 0≤R) :
@@ -5899,27 +5944,19 @@ private theorem exists_circle_displacement_price (φ : Xδ → ℝ) (K Ω : Set 
     WeightedJetBound 1 r U b R → WeightedJetBound 1 r U e R → WeightedJetBound 1 r U p R →
     let next := ordinaryPhysical F b φ e p s μ
     ∀x∈U, ‖next x-F x‖≤(s:ℝ)*μ*H ∧ ‖fderiv ℝ next x-fderiv ℝ F x‖≤μ*H := by
-  obtain ⟨H,hH,unit⟩ := NativeCircleProfilePrice.exists_unit_circle_jets (N:=dv) 1 φ hK hΩ hKΩ hφ R hR
+  obtain ⟨H,hH,buy⟩ := exists_circle_profile_on_patch (dv:=dv) φ K Ω hK hΩ hKΩ hφ R hR
   refine ⟨H,hH,?_⟩
   intro U hU hi F b e p s r μ hs hr hμ rF rb re rp bb be bp next
   let pt := fun y : Xδ => (0:Xδ)+(s:ℝ) • y
   let O := pt ⁻¹' U
-  let Z := circlePosition (b∘pt) (nativePhase φ 0 s) (e∘pt) (p∘pt) 1
-  have aff : Continuous pt := (show ContDiff ℝ ∞ pt from
-    contDiff_const.add (contDiff_id.const_smul (s:ℝ))).continuous
-  have imageIn : pt '' O ⊆ U := by rintro _ ⟨y,hy,rfl⟩; exact hy
-  have shrink {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {f : Xδ→G}
-      (bf : WeightedJetBound 1 r U f R) : WeightedJetBound 1 r (pt '' O) f R :=
-    fold_weighted le_rfl le_rfl imageIn le_rfl bf
-  obtain ⟨reg,bZ⟩ := unit 0 s r (hs.trans hr) hs O (hU.preimage aff) b e p
-    (fun _ hy => hi hy) rb re rp (shrink bb) (shrink be) (shrink bp)
-  apply displacement_bounds U hU F next s μ H hμ ((rF.mono (hi.trans hKΩ)).differentiableOn (by simp))
-    Z ⟨reg.of_le (by simp),bZ⟩
+  let Z := circlePosition (b ∘ pt) (nativePhase φ 0 s) (e ∘ pt) (p ∘ pt) 1
+  have priced : JetBudget 1 nativeScale O O Z H := buy U hU hi s r hs hr b e p rb re rp bb be bp
+  have actual : next = physicalUpdate F Z 0 s μ := ordinary_physical_update F b φ e p 0 s μ
+  have old : DifferentiableOn ℝ F U := (rF.mono (hi.trans hKΩ)).differentiableOn (by simp)
+  apply displacement_bounds U hU F next s μ H hμ old Z priced
   intro y
-  change ordinaryPhysical F b φ e p s μ (pt y)-F (pt y)=_
-  rw [ordinary_physical_update F b φ e p 0 s μ]
-  simp only [physicalUpdate,pt,zero_add,sub_zero,smul_smul,inv_mul_cancel₀ s.property.ne',
-    one_smul,add_sub_cancel_left]
+  rw [actual]
+  exact zero_center_update_displacement F Z s μ y
 
 private theorem exists_pulse_displacement_price (ψ : Xδ→ℝ) (K Ω : Set Xδ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K⊆Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
@@ -5994,8 +6031,9 @@ private theorem exists_pulse_displacement_price (ψ : Xδ→ℝ) (K Ω : Set Xδ
     let localB := fun y => b (pt y)
     have ht : PulseMetric.tangentPosition (nativePosition F 0 s) (2*Real.pi) localK localB θ = Y := by
       funext y
-      change _ • TangentPrimitive.coefficient (nativePosition F 0 s) (fderiv ℝ θ) y=_
-      rw [PulsePhysicalStage.dual_coefficient_matches]
+      change tangentProfile (2*Real.pi) (fun t => κ (pt y,t)) (b (pt y)) (θ y) •
+        TangentPrimitive.coefficient (nativePosition F 0 s) (fderiv ℝ (nativePhase ψ 0 s)) y = _
+      rw [PulsePhysicalStage.dual_coefficient_matches] <;> rfl
     change nativePosition F 0 s+μ • Z+μ^2 • PulseMetric.tangentPosition _ _ localK localB θ=_
     rw [ht]
   apply displacement_bounds U hU F next s μ (4*H) hμ ((rF.mono (hi.trans hKΩ)).differentiableOn (by simp))
@@ -7862,6 +7900,1004 @@ theorem exists_reference_first_h2_actual_four_part_preterminal.{uM, uMenu, uFibe
     rw [hzero] at balance
     rw [balance, ← payment x z w]
     ring
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+open Manifold
+open scoped BigOperators ContDiff Classical
+open TerminalMetricBudget.InstalledPacket
+
+section MainPosition
+variable {Reg Res Ord Ax Mode Site M : Type*} {n N : ℕ} [Fintype Reg]
+variable {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+
+/-- Read the same integer rows and both original acceleration pairs in a chart. -/
+def terminalFourierChartData
+    (T : TerminalFourierData Reg Res Mode M W) (inv : E n → M) :
+    TerminalFourierData Reg Res Mode (E n) (fun z : EuclideanSpace ℝ (Fin n) => W (inv z)) where
+  slow z := T.slow (inv z)
+  primaryU := T.primaryU
+  primaryV := T.primaryV
+  residualRow := T.residualRow
+  cosAccel j z := T.cosAccel j (inv z)
+  sinAccel j z := T.sinAccel j (inv z)
+
+/-- Coordinate presentation of the complete installed debit, keeping the
+finite labels, ratios, code and all the actual material fields. -/
+def terminalDebitChartData
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M) (inv : E n → M) :
+    SlowDebit.FourPartData Ord Res Ax Mode Site (E n) where
+  ordinary := D.ordinary
+  residual := D.residual
+  axes := D.axes
+  modes := D.modes
+  sites := D.sites
+  ordinaryRatio := D.ordinaryRatio
+  pulseRatio := D.pulseRatio
+  terminalRatio := D.terminalRatio
+  masterAmplitude := D.masterAmplitude
+  ordinaryWeight i := D.ordinaryWeight i ∘ inv
+  ordinaryPhase i := D.ordinaryPhase i ∘ inv
+  pulseAmplitude := D.pulseAmplitude ∘ inv
+  pulseEnergy := D.pulseEnergy ∘ inv
+  pulsePhase := D.pulsePhase ∘ inv
+  residualMask j := D.residualMask j ∘ inv
+  residualEnergy j := D.residualEnergy j ∘ inv
+  residualPhase j := D.residualPhase j ∘ inv
+  cutoff i := D.cutoff i ∘ inv
+  code := D.code
+  primaryU i := D.primaryU i ∘ inv
+  primaryV i := D.primaryV i ∘ inv
+
+/-- Physical, uncentered main displacement. Masked residual slots live in
+the fixed ambient space. Each master site and each of its three characters
+contributes to the actual position with the same physical scale. -/
+def terminalMainPhysical (T : TerminalFourierData Reg Res Mode M W)
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N) (s : Scale) (μ : ℝ) (x : M) : E N :=
+  ((s : ℝ)*μ) •
+    ((∑ j : ↥D.residual, harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (fun h => D.residualMask j x • Q x (T.cosAccel j x h))
+      (fun h => D.residualMask j x • Q x (T.sinAccel j x h))
+      (T.read (T.residualRow j) x / (s : ℝ))) +
+    ∑ a : (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3),
+      Real.cos (T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s : ℝ)) •
+        ((D.masterAmplitude * D.code a.1 a.2.2.1) • (D.cutoff a.2.1 x • axis a.1 x)))
+
+/-- Both charts of an overlap can use this identity with their own inverse
+and center. The value on the left depends only on their common material point. -/
+theorem terminalMainPhysical_native_read (T : TerminalFourierData Reg Res Mode M W)
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
+    (inv : E n → M) (c : E n) (s : Scale) (μ : ℝ) (y : E n)
+    (haxis : ∀ i ∈ D.axes, ‖axis i (inv (c + (s:ℝ) • y))‖ = 1) :
+    terminalMainPhysical T D Q axis s μ (inv (c + (s:ℝ) • y)) =
+      ((s : ℝ)*μ) • (packet (terminalFourierChartData T inv) (terminalDebitChartData D inv)
+        (fun z => Q (inv z)) (fun i z => axis i (inv z))).position c s y := by
+  let x := inv (c + (s:ℝ) • y)
+  have installed := position_eq (terminalFourierChartData T inv) (terminalDebitChartData D inv)
+    (fun z => Q (inv z)) (fun i z => axis i (inv z)) c s y haxis
+  rw [installed]
+  unfold terminalMainPhysical
+  apply congrArg (fun z : E N => ((s:ℝ)*μ) • z)
+  apply congrArg₂ (fun a b : E N => a+b)
+  · apply Finset.sum_congr rfl
+    intro j _
+    let L : W x →L[ℝ] E N := (D.residualMask j x) • (Q x).toContinuousLinearMap
+    change harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (fun h => L (T.cosAccel j x h)) (fun h => L (T.sinAccel j x h))
+      (T.read (T.residualRow j) x / (s:ℝ)) =
+      L (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+        (T.cosAccel j x) (T.sinAccel j x) (T.read (T.residualRow j) x / (s:ℝ)))
+    simp only [harmonicPrimitive, trigWave, map_sum, map_add, map_smul]
+  · apply Finset.sum_congr rfl
+    intro a _
+    let θ := T.read (T.masterRow (a.2.2.1,a.2.2.2)) x / (s:ℝ)
+    let h := D.masterAmplitude * D.code a.1 a.2.2.1
+    let χ := D.cutoff a.2.1 x
+    change Real.cos θ • (h • (χ • axis a.1 x)) = χ • (Real.cos θ • (h • axis a.1 x))
+    simp only [smul_smul]
+    exact congrArg (fun z : ℝ => z • axis a.1 x) (by ring)
+
+variable [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+
+/-- Global regularity uses only the masked ambient acceleration slots and
+the cutoff times the carried master axis. Inactive raw weak columns may be
+arbitrary. No chart agreement, displacement bound or smooth final map is
+a premise. -/
+theorem terminalMainPhysical_contMDiff (T : TerminalFourierData Reg Res Mode M W)
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N) (s : Scale) (μ : ℝ)
+    (slow : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
+    (cosine : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.residualMask j x • Q x (T.cosAccel j x h)))
+    (sine : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.residualMask j x • Q x (T.sinAccel j x h)))
+    (master : ∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.cutoff σ x • axis i x)) :
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalMainPhysical T D Q axis s μ) := by
+  have component (i : Reg) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => T.slow x i) :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Reg => ℝ) i).contDiff.comp_contMDiff slow
+  have angle (row : Reg → ℤ) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞
+      (fun x => T.read row x / (s:ℝ)) := by
+    have read : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (T.read row) :=
+      ContMDiff.sum fun i _ => contMDiff_const.mul (component i)
+    simpa only [div_eq_mul_inv] using read.mul (contMDiff_const (c := (s:ℝ)⁻¹))
+  unfold terminalMainPhysical
+  apply contMDiff_const.smul
+  apply ContMDiff.add
+  · apply ContMDiff.sum
+    intro j _
+    unfold harmonicPrimitive trigWave
+    apply ContMDiff.sum
+    intro h _
+    have arg := (contMDiff_const (c := (TerminalFourierData.harmonicOrder h : ℝ))).mul
+      (angle (T.residualRow j))
+    exact ((Real.contDiff_cos.comp_contMDiff arg).smul
+      (contMDiff_const.smul (cosine j j.property h))).add
+      ((Real.contDiff_sin.comp_contMDiff arg).smul (contMDiff_const.smul (sine j j.property h)))
+  · apply ContMDiff.sum
+    intro a _
+    exact (Real.contDiff_cos.comp_contMDiff (angle (T.masterRow (a.2.2.1,a.2.2.2)))).smul
+      (contMDiff_const.smul (master a.1 a.1.property a.2.1 a.2.1.property))
+
+end MainPosition
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Filter Manifold Bundle GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace BigOperators
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open TerminalMetricBudget Convergence.Smoothing
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+
+variable {n d N : ℕ} {Reg ι κ G M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+/-- Physical occurrence data. The covectors precede the tangent lift and both
+test slots. A single partition is shared by every paying name of a copy. -/
+structure TerminalReceiverMaterials (ι κ G M : Type*) (n d N : ℕ)
+    [TopologicalSpace M] [ChartedSpace (E n) M] where
+  scheme : MainPacket.Event ι d → G → Funding κ
+  partition : MainPacket.Event ι d → G → M → ℝ
+  amplitude : MainPacket.Event ι d → M → ℝ
+  phase : MainPacket.Event ι d → M → ℝ
+  leftFirst : MainPacket.Event ι d → (x : M) → TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ
+  rightFirst : MainPacket.Event ι d → (x : M) → TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ
+  shiftFirst : MainPacket.Event ι d → G → (x : M) → TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ
+  stepFirst : MainPacket.Event ι d → G → (x : M) → TangentSpace 𝓘(ℝ,E n) x →L[ℝ] ℝ
+  column : κ → M → E N
+
+private def terminalCarrier (tag : Bool) (angle : ℝ) : ℝ :=
+  if tag then Real.sin angle else Real.cos angle
+
+private def terminalPrimitiveFactor (tag : Bool) (angle : ℝ) : ℝ :=
+  if tag then (2:ℝ)⁻¹*Real.cos angle else -(2:ℝ)⁻¹*Real.sin angle
+
+private def terminalNamedCharge {Ev : Type*} [Fintype Ev] [Fintype G]
+    (scheme : Ev → G → Funding κ) (partition : Ev → G → ℝ) (a wave : Ev → ℝ) (j : κ) : ℝ := by
+  classical
+  exact ∑ o : Ev, ∑ g : G, ∑ i : Fin (scheme o g).count,
+    if (scheme o g).name i = j then ((partition o g*a o)*(scheme o g).weight i)*wave o else 0
+
+variable [Fintype ι] [Fintype κ] [Fintype G]
+
+/-- The physical strong displacement sums the signed occurrences at their
+actual paying names before multiplying each installed column. -/
+def terminalStrongPosition (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (s : Scale) (μ C : ℝ) (x : M) : E N :=
+  ((s:ℝ)*μ/(2*C)) • ∑ j : κ,
+    terminalNamedCharge mat.scheme (fun o g => mat.partition o g x) (fun o => mat.amplitude o x)
+      (fun o => terminalCarrier (MainPacket.eventSine o) ((s:ℝ)⁻¹*mat.phase o x)) j • mat.column j x
+
+private def receiverFundedCovector (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (o : MainPacket.Event ι d) (x : M) (Dₓ : E n →L[ℝ] TangentSpace 𝓘(ℝ,E n) x) :
+    StrongDual ℝ (E n) :=
+  ∑ g : G, (mat.partition o g x*mat.amplitude o x) • (mat.scheme o g).remainder
+    ((mat.leftFirst o x).comp Dₓ) ((mat.rightFirst o x).comp Dₓ)
+    ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Dₓ)
+    ((mat.shiftFirst o g x).comp Dₓ) ((mat.stepFirst o g x).comp Dₓ)
+
+/-- The auxiliary coordinates at one tangent space are removed by simultaneous
+reparametrization of the actual old first derivative and its funded covector. -/
+def terminalTangentPosition (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (F : M → E N) (s : Scale) (μ : ℝ) (x : M) : E N :=
+  let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+  ((s:ℝ)*μ^2) • ∑ o : MainPacket.Event ι d,
+    terminalPrimitiveFactor (MainPacket.eventSine o) ((s:ℝ)⁻¹*mat.phase o x) •
+      dualTangentLift ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) (receiverFundedCovector mat o x Dₓ)
+
+private theorem remainder_precomp (fund : Funding κ) (u v k e h : StrongDual ℝ (E n))
+    (T : E n →L[ℝ] E n) :
+    (fund.remainder u v k e h).comp T =
+      fund.remainder (u.comp T) (v.comp T) (k.comp T) (e.comp T) (h.comp T) := by
+  cases fund <;> ext z <;> simp [Funding.remainder]
+
+private theorem receiver_covector_precomp (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (o : MainPacket.Event ι d) (x : M) (Dₓ : E n →L[ℝ] TangentSpace 𝓘(ℝ,E n) x)
+    (T : E n →L[ℝ] E n) :
+    (receiverFundedCovector mat o x Dₓ).comp T = receiverFundedCovector mat o x (Dₓ.comp T) := by
+  unfold receiverFundedCovector
+  ext z
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply, smul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro g _
+  have h := DFunLike.congr_fun (remainder_precomp (mat.scheme o g)
+    ((mat.leftFirst o x).comp Dₓ) ((mat.rightFirst o x).comp Dₓ)
+    ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Dₓ)
+    ((mat.shiftFirst o g x).comp Dₓ) ((mat.stepFirst o g x).comp Dₓ) T) z
+  exact congrArg ((mat.partition o g x * mat.amplitude o x) * ·) h
+
+private theorem terminal_signed_primitive (tag : Bool) (ξ : E n) (θ : ℝ) :
+    let slots : (Fin 2 → E n) × (Fin 2 → E n) :=
+      if tag then (![-(2:ℝ)⁻¹ • ξ,0],![0,0]) else (![0,0],![(2:ℝ)⁻¹ • ξ,0])
+    harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder slots.1 slots.2 θ =
+      terminalPrimitiveFactor tag θ • ξ := by
+  cases tag <;>
+    norm_num [terminalPrimitiveFactor, harmonicPrimitive, trigWave, Fin.sum_univ_two,
+      TerminalFourierData.harmonicOrder, smul_smul] <;> module
+
+private theorem terminal_charge_at_window (w : Window Reg ι κ G n d N) (j : κ) (y : E n) :
+    w.b j y = terminalNamedCharge w.plan.scheme (fun o g => w.plan.partition o g (w.point y))
+      (fun o => w.main.amplitude w.receiverSize o (w.point y))
+      (fun o => w.main.carrier o w.center w.scale y) j := by
+  classical
+  simp only [Window.b, MainPacket.donors, CopyPlan.donor, Incidence.siteAmplitude,
+    CopyPlan.payName, CopyPlan.slowCharge, CopyPlan.Entry, terminalNamedCharge, Fintype.sum_sigma]
+
+private theorem terminal_tangent_at_window (w : Window Reg ι κ G n d N) (y : E n) :
+    w.tangent.position w.center w.scale y =
+      ∑ o : MainPacket.Event ι d,
+        terminalPrimitiveFactor (MainPacket.eventSine o)
+          ((w.scale:ℝ)⁻¹*w.main.eventPhase o (w.point y)) •
+          w.lift (w.point y) ((InnerProductSpace.toDual ℝ (E n)).symm
+            (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o (w.point y))) := by
+  classical
+  unfold MainPacket.position
+  apply Finset.sum_congr rfl
+  intro o _
+  let ξ := (InnerProductSpace.toDual ℝ (E n)).symm
+    (w.main.paidCovector w.plan w.receiverSize w.receiverFirst o (w.point y))
+  let θ := (w.scale:ℝ)⁻¹*w.main.eventPhase o (w.point y)
+  let slots : (Fin 2 → E n) × (Fin 2 → E n) :=
+    if MainPacket.eventSine o then (![-(2:ℝ)⁻¹ • ξ,0],![0,0]) else (![0,0],![(2:ℝ)⁻¹ • ξ,0])
+  change (1:ℝ) • w.lift (w.point y)
+    (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder slots.1 slots.2 θ) =
+    terminalPrimitiveFactor _ θ • w.lift (w.point y) ξ
+  rw [one_smul,terminal_signed_primitive (MainPacket.eventSine o) ξ θ,map_smul]
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+/-- Each first and scalar here is read before the donor and tangent sums.
+The chart phase identity on the open material set also identifies its
+differential, even where the character vanishes. -/
+structure TerminalReceiverMaterials.Reads (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (w : Window Reg ι κ G n d N) (e : OpenPartialHomeomorph M (E n)) (Ω : Set (E n)) : Prop where
+  scheme : w.plan.scheme = mat.scheme
+  partition : ∀ o g z, z∈Ω → w.plan.partition o g z = mat.partition o g (e.symm z)
+  amplitude : ∀ o z, z∈Ω → w.main.amplitude w.receiverSize o z = mat.amplitude o (e.symm z)
+  phase : ∀ o, EqOn (w.main.eventPhase o) (mat.phase o ∘ (e.symm : E n → M)) Ω
+  leftFirst : ∀ o z, z∈Ω → w.main.firstLeft w.receiverFirst o z =
+    (mat.leftFirst o (e.symm z)).comp (inverseChartDifferential e z)
+  rightFirst : ∀ o z, z∈Ω → w.main.firstRight w.receiverFirst o z =
+    (mat.rightFirst o (e.symm z)).comp (inverseChartDifferential e z)
+  shiftFirst : ∀ o g z, z∈Ω → w.plan.shiftFirst o g z =
+    (mat.shiftFirst o g (e.symm z)).comp (inverseChartDifferential e z)
+  stepFirst : ∀ o g z, z∈Ω → w.plan.stepFirst o g z =
+    (mat.stepFirst o g (e.symm z)).comp (inverseChartDifferential e z)
+  column : ∀ j y, y∈w.domain → w.donorColumn j y = mat.column j (e.symm (w.point y))
+
+/-- The two actual physical receiver displacements agree with the native
+window separately, with the material width present exactly once. -/
+theorem terminalReceiverPositions_native_read (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (F : M → E N) (w : Window Reg ι κ G n d N) (e : OpenPartialHomeomorph M (E n))
+    (he : e∈IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (Ω : Set (E n)) (hΩ : IsOpen Ω) (hΩe : Ω⊆e.target)
+    (hO : IsOpen w.domain) (hmap : MapsTo w.point w.domain Ω)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) F x))
+    (hphase : ∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
+    (hold : EqOn w.old (nativePosition (F ∘ (e.symm : E n → M)) w.center w.scale) w.domain)
+    (hlift : ∀ y∈w.domain, ∀ ξ : StrongDual ℝ (E n),
+      w.lift (w.point y) ((InnerProductSpace.toDual ℝ (E n)).symm ξ) =
+        dualTangentLift (fderiv ℝ w.old y) ξ)
+    (hr : mat.Reads w e Ω) :
+    EqOn (fun y => terminalStrongPosition mat w.scale w.μ w.C (e.symm (w.point y)))
+      (((w.scale:ℝ)*w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn) w.domain ∧
+    EqOn (fun y => terminalTangentPosition mat F w.scale w.μ (e.symm (w.point y)))
+      (((w.scale:ℝ)*w.μ^2) • w.tangent.position w.center w.scale) w.domain := by
+  classical
+  constructor
+  · intro y hy
+    have hz := hmap hy
+    let x := e.symm (w.point y)
+    have phase (o : MainPacket.Event ι d) :
+        w.main.carrier o w.center w.scale y =
+          terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*mat.phase o x) := by
+      change terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*w.main.eventPhase o (w.point y)) = _
+      rw [hr.phase o hz]
+    have coeff (j : κ) : w.b j y = terminalNamedCharge mat.scheme
+        (fun o g => mat.partition o g x) (fun o => mat.amplitude o x)
+        (fun o => terminalCarrier (MainPacket.eventSine o) ((w.scale:ℝ)⁻¹*mat.phase o x)) j := by
+      rw [terminal_charge_at_window,hr.scheme]
+      have hp : (fun o g => w.plan.partition o g (w.point y)) =
+          (fun o g => mat.partition o g x) := funext fun o => funext fun g => hr.partition o g _ hz
+      have ha : (fun o => w.main.amplitude w.receiverSize o (w.point y)) =
+          (fun o => mat.amplitude o x) := funext fun o => hr.amplitude o _ hz
+      rw [hp,ha,funext phase]
+    unfold terminalStrongPosition
+    change ((w.scale:ℝ)*w.μ/(2*w.C)) • _ =
+      ((w.scale:ℝ)*w.μ/(2*w.C)) • (∑ j : κ, w.b j y • w.donorColumn j y)
+    apply congrArg (fun v : E N => ((w.scale:ℝ)*w.μ/(2*w.C)) • v)
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [coeff j,hr.column j y hy]
+  · intro y hy
+    let z := w.point y
+    let x := e.symm z
+    have hz : z∈Ω := hmap hy
+    have hze := hΩe hz
+    let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+    let B := inverseChartDifferential e z
+    let T := (tangentSpaceCastModel 𝓘(ℝ,E n) x).toContinuousLinearMap.comp B
+    have back : Dₓ.comp T = B := by ext v; exact (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm_apply_apply _
+    have bij : Function.Bijective T :=
+      (tangentSpaceCastModel 𝓘(ℝ,E n) x).bijective.comp
+        (((maximalChart_mdifferentiable he).symm.mfderiv_bijective hze).comp
+          (NormedSpace.fromTangentSpace (𝕜:=ℝ) z).symm.bijective)
+    have diff : DifferentiableAt ℝ (F ∘ (e.symm : E n → M)) z :=
+      mdifferentiableAt_iff_differentiableAt.mp (((hF x).mdifferentiableAt (by simp)).comp z
+        ((contMDiffAt_symm_of_mem_maximalAtlas he hze).mdifferentiableAt (by simp)))
+    have old : fderiv ℝ w.old y = (mvfderiv 𝓘(ℝ,E n) F x).comp B := by
+      rw [(hold.eventuallyEq_of_mem (hO.mem_nhds hy)).fderiv_eq,
+        fderiv_nativePosition _ _ _ _ diff]
+      ext v
+      exact fderiv_chart_repr_apply F e he hze ((hF x).mdifferentiableAt (by simp)) v
+    have angle (o : MainPacket.Event ι d) :
+        w.main.angularFirst o z = (mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp B := by
+      unfold MainPacket.angularFirst
+      rw [((hr.phase o).eventuallyEq_of_mem (hΩ.mem_nhds hz)).fderiv_eq]
+      ext v
+      exact (chartPhase_apply (mat.phase o) (hphase o) e he z hze v).symm
+    have hcov (o : MainPacket.Event ι d) :
+        w.main.paidCovector w.plan w.receiverSize w.receiverFirst o z =
+          receiverFundedCovector mat o x B := by
+      unfold MainPacket.paidCovector CopyPlan.tangentCovector receiverFundedCovector
+      apply Finset.sum_congr rfl
+      intro g _
+      rw [hr.partition o g z hz,hr.amplitude o z hz,hr.scheme,
+        hr.leftFirst o z hz,hr.rightFirst o z hz,angle o,hr.shiftFirst o g z hz,hr.stepFirst o g z hz]
+    unfold terminalTangentPosition
+    change ((w.scale:ℝ)*w.μ^2) • _ = ((w.scale:ℝ)*w.μ^2) • w.tangent.position w.center w.scale y
+    rw [terminal_tangent_at_window]
+    apply congrArg (fun v : E N => ((w.scale:ℝ)*w.μ^2) • v)
+    apply Finset.sum_congr rfl
+    intro o _
+    rw [hr.phase o hz,hlift y hy,hcov o,old]
+    congr 1
+    symm
+    have commute := PulseChartConsistency.dual_lift_reparametrize
+      ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) T (receiverFundedCovector mat o x Dₓ)
+      (((tangentSpaceCastModel 𝓘(ℝ,E N) (F x)).injective.comp (hi x)).comp
+        (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.injective) bij
+    rw [receiver_covector_precomp,ContinuousLinearMap.comp_assoc,back] at commute
+    exact commute
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Filter Manifold Bundle GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open TerminalMetricBudget Convergence.Smoothing
+
+variable {n d N : ℕ} {ι κ G M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  [Fintype ι] [Fintype κ] [Fintype G]
+
+/-- Raise the original funded covector through the old immersion. Its
+components need to be smooth in just one actual chart at each point.
+Switching tangent coordinates acts simultaneously on the covector and
+the first jet. Individual pointwise identifications of tangent spaces
+with the model need no spatial regularity. -/
+private theorem terminalReceiverLift_contMDiff (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (F : M → E N) (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) F x))
+    (o : MainPacket.Event ι d)
+    (charts : ∀ p : M, ∃ e : OpenPartialHomeomorph M (E n),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M ∧ p ∈ e.source ∧
+      ContDiffAt ℝ ∞ (fun z => receiverFundedCovector mat o (e.symm z)
+        (inverseChartDifferential e z)) (e p)) :
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x =>
+      let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+      dualTangentLift ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) (receiverFundedCovector mat o x Dₓ)) := by
+  intro p
+  obtain ⟨e,he,hp,regular⟩ := charts p
+  let a := fun z : E n => fderiv ℝ (F ∘ (e.symm : E n → M)) z
+  let b := fun z : E n => receiverFundedCovector mat o (e.symm z) (inverseChartDifferential e z)
+  have first (z : E n) (hz : z ∈ e.target) :
+      a z = (mvfderiv 𝓘(ℝ,E n) F (e.symm z)).comp (inverseChartDifferential e z) := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact fderiv_chart_repr_apply F e he hz ((hF _).mdifferentiableAt (by simp)) v
+  have target := e.map_source hp
+  have full : ContDiffAt ℝ ∞ (F ∘ (e.symm : E n → M)) (e p) :=
+    ((hF _).comp (e p) (contMDiffAt_symm_of_mem_maximalAtlas he target)).contDiffAt
+  have da : ContDiffAt ℝ ∞ a (e p) := full.fderiv_right (m := ∞) (by simp)
+  have injA : Function.Injective (a (e p)) := by
+    rw [first _ target]
+    exact ((tangentSpaceCastModel 𝓘(ℝ,E N) (F (e.symm (e p)))).injective.comp (hi _)).comp
+      (inverseChartDifferential_injective e he _ target)
+  let U : Set ((E n →L[ℝ] E N) × StrongDual ℝ (E n)) := {v | Function.Injective v.1}
+  have openU : IsOpen U := ContinuousLinearMap.isOpen_injective.preimage continuous_fst
+  have response : ContDiffOn ℝ ∞ (fun q : (E n →L[ℝ] E N) × StrongDual ℝ (E n) =>
+      dualTangentLift q.1 q.2) U := contDiffOn_dualTangentLift
+  have memU : (a (e p), b (e p)) ∈ U := injA
+  have loc : ContDiffAt ℝ ∞ (fun z => dualTangentLift (a z) (b z)) (e p) :=
+    ((response.contDiffAt (openU.mem_nhds memU)).comp (e p) (da.prodMk regular))
+  have same (z : E n) (hz : z ∈ e.target) :
+      (let x := e.symm z
+       let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+       dualTangentLift ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) (receiverFundedCovector mat o x Dₓ)) =
+        dualTangentLift (a z) (b z) := by
+    let x := e.symm z
+    let Dₓ := (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.toContinuousLinearMap
+    let B := inverseChartDifferential e z
+    let T := (tangentSpaceCastModel 𝓘(ℝ,E n) x).toContinuousLinearMap.comp B
+    have back : Dₓ.comp T = B := by
+      apply ContinuousLinearMap.ext
+      intro v
+      exact (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm_apply_apply _
+    have bij : Function.Bijective T :=
+      (tangentSpaceCastModel 𝓘(ℝ,E n) x).bijective.comp
+        (((maximalChart_mdifferentiable he).symm.mfderiv_bijective hz).comp
+          (NormedSpace.fromTangentSpace (𝕜:=ℝ) z).symm.bijective)
+    have matrix : (((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ).comp T) = a z := calc
+      _ = (mvfderiv 𝓘(ℝ,E n) F x).comp (Dₓ.comp T) := rfl
+      _ = (mvfderiv 𝓘(ℝ,E n) F x).comp B := congrArg (fun L => (mvfderiv 𝓘(ℝ,E n) F x).comp L) back
+      _ = a z := (first z hz).symm
+    have cov : (receiverFundedCovector mat o x Dₓ).comp T = b z := by
+      rw [receiver_covector_precomp,back]
+    have idn := PulseChartConsistency.dual_lift_reparametrize
+      ((mvfderiv 𝓘(ℝ,E n) F x).comp Dₓ) T (receiverFundedCovector mat o x Dₓ)
+      (((tangentSpaceCastModel 𝓘(ℝ,E N) (F x)).injective.comp (hi x)).comp
+        (tangentSpaceCastModel 𝓘(ℝ,E n) x).symm.injective) bij
+    rw [matrix,cov] at idn
+    exact idn.symm
+  apply (loc.contMDiffAt.comp p (contMDiffAt_of_mem_maximalAtlas he hp)).congr_of_eventuallyEq
+  filter_upwards [e.open_source.mem_nhds hp] with x hx
+  have rep := same (e x) (e.map_source hx)
+  simpa only [Function.comp_apply,e.left_inv hx] using rep
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Filter Manifold Bundle GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace BigOperators
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open TerminalMetricBudget Convergence.Smoothing
+
+variable {n d N : ℕ} {ι κ G M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι] [Fintype κ] [Fintype G]
+
+/-- Smoothness of the two physical displacements from the installed material at
+each funding occurrence. Only the masked column and the masked unlifted copy
+remainder are differentiated. All copies at a point use the same chart. -/
+theorem terminalReceiverPositions_contMDiff (mat : TerminalReceiverMaterials ι κ G M n d N)
+    (F : M → E N) (s : Scale) (μ C : ℝ)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) F x))
+    (hphase : ∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
+    (hcolumn : ∀ o g (i : Fin (mat.scheme o g).count),
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x =>
+        ((mat.partition o g x * mat.amplitude o x) * (mat.scheme o g).weight i) •
+          mat.column ((mat.scheme o g).name i) x))
+    (hcopy : ∀ p : M, ∃ e : OpenPartialHomeomorph M (E n),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M ∧ p ∈ e.source ∧ ∀ o g,
+      ContDiffAt ℝ ∞ (fun z =>
+        let x := e.symm z
+        let Iₓ := inverseChartDifferential e z
+        (mat.partition o g x * mat.amplitude o x) • (mat.scheme o g).remainder
+          ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
+          ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
+          ((mat.shiftFirst o g x).comp Iₓ) ((mat.stepFirst o g x).comp Iₓ)) (e p)) :
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalStrongPosition mat s μ C) ∧
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (terminalTangentPosition mat F s μ) := by
+  classical
+  let arg (o : MainPacket.Event ι d) (x : M) := (s:ℝ)⁻¹ * mat.phase o x
+  have harg (o : MainPacket.Event ι d) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (arg o) := contMDiff_const.mul (hphase o)
+  have wave (o : MainPacket.Event ι d) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => terminalCarrier (MainPacket.eventSine o) (arg o x)) := by
+    cases h : MainPacket.eventSine o
+    · exact Real.contDiff_cos.comp_contMDiff (harg o)
+    · exact Real.contDiff_sin.comp_contMDiff (harg o)
+  have factor (o : MainPacket.Event ι d) :
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (fun x => terminalPrimitiveFactor (MainPacket.eventSine o) (arg o x)) := by
+    cases h : MainPacket.eventSine o
+    · exact (contMDiff_const (c := -(2:ℝ)⁻¹)).mul (Real.contDiff_sin.comp_contMDiff (harg o))
+    · exact (contMDiff_const (c := (2:ℝ)⁻¹)).mul (Real.contDiff_cos.comp_contMDiff (harg o))
+  constructor
+  · unfold terminalStrongPosition
+    apply contMDiff_const.smul
+    apply ContMDiff.sum
+    intro j _
+    simp only [terminalNamedCharge, Finset.sum_smul]
+    apply ContMDiff.sum
+    intro o _
+    apply ContMDiff.sum
+    intro g _
+    apply ContMDiff.sum
+    intro i _
+    by_cases hname : (mat.scheme o g).name i = j
+    · subst j
+      simp only [if_pos rfl]
+      let masked := fun x => ((mat.partition o g x * mat.amplitude o x) * (mat.scheme o g).weight i) •
+        mat.column ((mat.scheme o g).name i) x
+      let wv := fun x => terminalCarrier (MainPacket.eventSine o) (arg o x)
+      have heq :
+          (fun x => ((mat.partition o g x * mat.amplitude o x * (mat.scheme o g).weight i) * wv x) •
+            mat.column ((mat.scheme o g).name i) x) =
+          (fun x => wv x • masked x) := by
+        funext x
+        dsimp only [masked]
+        rw [smul_smul]
+        congr 1
+        ring
+      change ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+        (fun x => ((mat.partition o g x * mat.amplitude o x * (mat.scheme o g).weight i) * wv x) •
+          mat.column ((mat.scheme o g).name i) x)
+      rw [heq]
+      exact (wave o).smul (hcolumn o g i)
+    · have hz : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun _ : M => (0:E N)) := contMDiff_const
+      simpa only [if_neg hname,zero_smul] using hz
+  · unfold terminalTangentPosition
+    apply contMDiff_const.smul
+    apply ContMDiff.sum
+    intro o _
+    apply (factor o).smul
+    apply terminalReceiverLift_contMDiff mat F hF hi o
+    intro x
+    obtain ⟨e, he, hx, hs⟩ := hcopy x
+    refine ⟨e, he, hx, ?_⟩
+    exact ContDiffAt.sum fun g _ => hs o g
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open TerminalMetricBudget
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram (packetPosition)
+
+/-- The three physical contributions determine a single global update. Its centered
+map and its uncentered, slope-normalized displacement use the same update, including
+its value at the chart center even when zero does not belong to the window. -/
+theorem terminal_update_of_three_physical_reads
+    {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] {Patch : Type*}
+    (Fpre main strong tangent : M → E N)
+    (hpre : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fpre)
+    (patch : Patch → Set M) (hopen : ∀ i, IsOpen (patch i))
+    (cover : ∀ x, ∃ i, x ∈ patch i)
+    (hmain : ∀ i, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ main (patch i))
+    (hstrong : ∀ i, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ strong (patch i))
+    (htangent : ∀ i, ContMDiffOn 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ tangent (patch i)) :
+    let U := main + strong + tangent
+    let Fnew := Fpre + U
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U ∧
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fnew ∧ Fnew - Fpre = U ∧
+    ∀ {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy]
+      {d : ℕ} (w : Window Reg Label Donor Copy n d N)
+      (e : OpenPartialHomeomorph M (E n)),
+      EqOn (nativePosition (Fpre ∘ (e.symm : E n → M)) w.center w.scale) w.old w.domain →
+      (∀ y ∈ w.domain, main (e.symm (w.point y)) =
+        ((w.scale : ℝ) * w.μ) • w.main.position w.center w.scale y) →
+      (∀ y ∈ w.domain, strong (e.symm (w.point y)) =
+        ((w.scale : ℝ) * w.μ / (2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y) →
+      (∀ y ∈ w.domain, tangent (e.symm (w.point y)) =
+        ((w.scale : ℝ) * w.μ^2) • w.tangent.position w.center w.scale y) →
+      (∀ y ∈ w.domain, U (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y) ∧
+      EqOn (nativePosition (Fnew ∘ (e.symm : E n → M)) w.center w.scale)
+        (fun y => (w.old + w.Z) y - (w.scale : ℝ)⁻¹ • U (e.symm w.center)) w.domain ∧
+      EqOn (fun y => ((w.scale : ℝ)*w.μ)⁻¹ • (Fnew-Fpre) (e.symm (w.point y)))
+        (fun y => w.μ⁻¹ • w.Z y) w.domain := by
+  intro U Fnew
+  have hU : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U := by
+    intro x
+    obtain ⟨i, hx⟩ := cover x
+    exact (((hmain i).add (hstrong i)).add (htangent i)).contMDiffAt ((hopen i).mem_nhds hx)
+  have subF : Fnew - Fpre = U := by
+    change Fpre + U - Fpre = U
+    abel
+  refine ⟨hU, hpre.add hU, subF, ?_⟩
+  intro Reg Label Donor Copy _ _ _ d w e old hm hs ht
+  have atPoint (y : E n) (hy : y ∈ w.domain) :
+      U (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y := by
+    change main _ + strong _ + tangent _ =
+      (w.scale : ℝ) • (w.μ • w.main.position w.center w.scale y +
+        (w.μ/(2*w.C)) • packetPosition Finset.univ w.b w.donorColumn y +
+        w.μ^2 • w.tangent.position w.center w.scale y)
+    rw [hm y hy, hs y hy, ht y hy]
+    simp only [smul_add, smul_smul, mul_div_assoc]
+  refine ⟨atPoint, ?_, ?_⟩
+  · intro y hy
+    have horig := old hy
+    change (w.scale : ℝ)⁻¹ • (Fpre (e.symm (w.point y)) - Fpre (e.symm w.center)) =
+      w.old y at horig
+    change (w.scale : ℝ)⁻¹ •
+      ((Fpre (e.symm (w.point y)) + U (e.symm (w.point y))) -
+       (Fpre (e.symm w.center) + U (e.symm w.center))) =
+      (w.old y + w.Z y) - (w.scale : ℝ)⁻¹ • U (e.symm w.center)
+    rw [atPoint y hy, ← horig]
+    simp only [smul_sub, smul_add, smul_smul, inv_mul_cancel₀ w.scale.property.ne', one_smul]
+    abel
+  · intro y hy
+    rw [subF, atPoint y hy]
+    simp only [mul_inv_rev, smul_smul, mul_assoc, inv_mul_cancel₀ w.scale.property.ne', mul_one]
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Manifold Bundle GlobalEmbedding.Paper
+open scoped ContDiff BigOperators Classical
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open TerminalMetricBudget Convergence.Smoothing
+
+variable {n N : ℕ} {Reg Res Ord Ax Mode Site Donor Copy M : Type*}
+  [Fintype Reg] [Fintype Donor] [Fintype Copy] [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+  {W : M → Type*} [∀ x, NormedAddCommGroup (W x)]
+  [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
+
+/-- The terminal map on the manifold, using the three displacements at their
+actual physical scales and the same preterminal map for the dual lift. -/
+def terminalInstalledMap (T : TerminalFourierData Reg Res Mode M W)
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
+    (mat : TerminalReceiverMaterials (↥D.residual ⊕
+      (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n N N)
+    (Fpre : M → E N) (s : Scale) (μ C : ℝ) : M → E N :=
+  Fpre + (terminalMainPhysical T D Q axis s μ + terminalStrongPosition mat s μ C +
+    terminalTangentPosition mat Fpre s μ)
+
+/-- The installed map is smooth from the masked acceleration slots, the
+charged columns and the funded covectors. Every compatible native window
+reads this one map with its material center offset. -/
+theorem terminal_installation_of_physical_materials
+    (T : TerminalFourierData Reg Res Mode M W)
+    (D : SlowDebit.FourPartData Ord Res Ax Mode Site M)
+    (Q : ∀ x : M, W x →ₗᵢ[ℝ] E N) (axis : Ax → M → E N)
+    (mat : TerminalReceiverMaterials (↥D.residual ⊕
+      (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy M n N N)
+    (Fpre : M → E N) (s : Scale) (μ C : ℝ)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fpre)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Fpre x))
+    (hslow : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,Reg → ℝ) ∞ T.slow)
+    (hcos : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.residualMask j x • Q x (T.cosAccel j x h)))
+    (hsin : ∀ j ∈ D.residual, ∀ h : Fin 2, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.residualMask j x • Q x (T.sinAccel j x h)))
+    (hmaster : ∀ i ∈ D.axes, ∀ σ ∈ D.sites i, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞
+      (fun x => D.cutoff σ x • axis i x))
+    (hphase : ∀ o, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (mat.phase o))
+    (hcolumn : ∀ o g (i : Fin (mat.scheme o g).count),
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (fun x =>
+        ((mat.partition o g x * mat.amplitude o x) * (mat.scheme o g).weight i) •
+          mat.column ((mat.scheme o g).name i) x))
+    (hcopy : ∀ p : M, ∃ e : OpenPartialHomeomorph M (E n),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M ∧ p ∈ e.source ∧ ∀ o g,
+      ContDiffAt ℝ ∞ (fun z =>
+        let x := e.symm z
+        let Iₓ := inverseChartDifferential e z
+        (mat.partition o g x * mat.amplitude o x) • (mat.scheme o g).remainder
+          ((mat.leftFirst o x).comp Iₓ) ((mat.rightFirst o x).comp Iₓ)
+          ((mvfderiv 𝓘(ℝ,E n) (mat.phase o) x).comp Iₓ)
+          ((mat.shiftFirst o g x).comp Iₓ) ((mat.stepFirst o g x).comp Iₓ)) (e p)) :
+    let U := terminalMainPhysical T D Q axis s μ + terminalStrongPosition mat s μ C +
+      terminalTangentPosition mat Fpre s μ
+    let Fnew := terminalInstalledMap T D Q axis mat Fpre s μ C
+    ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U ∧ ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Fnew ∧
+    Fnew - Fpre = U ∧
+    ∀ (w : Window Reg (↥D.residual ⊕
+        (Σ i : ↥D.axes, ↥(D.sites i.1) × ↥D.modes × Fin 3)) Donor Copy n N N)
+      (e : OpenPartialHomeomorph M (E n)) (Ω : Set (E n)),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M → IsOpen Ω → Ω ⊆ e.target →
+      IsOpen w.domain → MapsTo w.point w.domain Ω →
+      w.scale = s → w.μ = μ → w.C = C →
+      w.main = InstalledPacket.packet
+        (terminalFourierChartData T (e.symm : E n → M))
+        (terminalDebitChartData D (e.symm : E n → M))
+        (fun z => Q (e.symm z)) (fun i z => axis i (e.symm z)) →
+      (∀ y ∈ w.domain, ∀ i ∈ D.axes, ‖axis i (e.symm (w.point y))‖ = 1) →
+      EqOn w.old (nativePosition (Fpre ∘ (e.symm : E n → M)) w.center w.scale) w.domain →
+      (∀ y ∈ w.domain, ∀ ξ : StrongDual ℝ (E n),
+        w.lift (w.point y) ((InnerProductSpace.toDual ℝ (E n)).symm ξ) =
+          dualTangentLift (fderiv ℝ w.old y) ξ) →
+      mat.Reads w e Ω →
+      (∀ y ∈ w.domain, U (e.symm (w.point y)) = (w.scale : ℝ) • w.Z y) ∧
+      EqOn (nativePosition (Fnew ∘ (e.symm : E n → M)) w.center w.scale)
+        (fun y => (w.old + w.Z) y - (w.scale : ℝ)⁻¹ • U (e.symm w.center)) w.domain ∧
+      EqOn (fun y => ((w.scale : ℝ)*w.μ)⁻¹ • (Fnew-Fpre) (e.symm (w.point y)))
+        (fun y => w.μ⁻¹ • w.Z y) w.domain := by
+  intro U Fnew
+  have hm := terminalMainPhysical_contMDiff T D Q axis s μ hslow hcos hsin hmaster
+  obtain ⟨hs, ht⟩ :=
+    terminalReceiverPositions_contMDiff mat Fpre s μ C hF hi hphase hcolumn hcopy
+  have hU : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ U := (hm.add hs).add ht
+  have hsub : Fnew - Fpre = U := by
+    change Fpre + U - Fpre = U
+    abel
+  refine ⟨hU, hF.add hU, hsub, ?_⟩
+  intro w e Ω he hΩ hΩe ho hmap hscale hμ hC hpacket haxis hold hlift hr
+  obtain ⟨strong, tangent⟩ :=
+    terminalReceiverPositions_native_read mat Fpre w e he Ω hΩ hΩe ho hmap hF hi
+      hphase hold hlift hr
+  apply (terminal_update_of_three_physical_reads Fpre
+    (terminalMainPhysical T D Q axis s μ) (terminalStrongPosition mat s μ C)
+    (terminalTangentPosition mat Fpre s μ) hF (fun _ : Unit => (univ : Set M))
+    (fun _ => isOpen_univ) (fun x => ⟨(), mem_univ x⟩)
+    (fun _ => hm.contMDiffOn) (fun _ => hs.contMDiffOn) (fun _ => ht.contMDiffOn)).2.2.2
+    w e hold.symm
+  · intro y hy
+    rw [← hscale, ← hμ, hpacket]
+    exact terminalMainPhysical_native_read T D Q axis (e.symm : E n → M)
+      w.center w.scale w.μ y (haxis y hy)
+  · intro y hy
+    rw [← hscale, ← hμ, ← hC]
+    exact strong hy
+  · intro y hy
+    rw [← hscale, ← hμ]
+    exact tangent hy
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Set Filter Manifold
+open scoped ContDiff Topology
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+open NativeAccelerationJets DonorGramJets TerminalMetricBudget
+open CriticalEmbedding.ThirdBatch07.TerminalMixedGram (packetPosition)
+
+/-- The three actual position prices are fixed before the terminal amplitude
+and width. The width occurs in the uncentered physical value and cancels
+from its coordinate differential. -/
+theorem terminalDisplacement_low_order
+    {n d N : ℕ} {Reg Label Donor Copy M : Type*}
+    [Fintype Label] [Fintype Donor] [Fintype Copy]
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    (mainPrice strongPrice tangentPrice : ℝ) (U : M → E N)
+    (w : Window Reg Label Donor Copy n d N) (e : OpenPartialHomeomorph M (E n))
+    (hO : IsOpen w.domain) (hS : w.observations ⊆ w.domain)
+    (strength : 1 ≤ w.C) (positive : 0 ≤ w.μ) (small : w.μ ≤ 1)
+    (main : JetBudget 1 nativeScale w.domain w.observations
+      (w.main.position w.center w.scale) mainPrice)
+    (strong : JetBudget 1 nativeScale w.domain w.observations
+      (packetPosition Finset.univ w.b w.donorColumn) strongPrice)
+    (tangent : JetBudget 1 nativeScale w.domain w.observations
+      (w.tangent.position w.center w.scale) tangentPrice)
+    (read : ∀ y ∈ w.domain, U (e.symm (w.point y)) = (w.scale:ℝ) • w.Z y) :
+    let K := mainPrice + strongPrice + tangentPrice
+    JetBudget 1 nativeScale w.domain w.observations w.Z (w.μ*K) ∧
+      ∀ y ∈ w.observations,
+        ‖U (e.symm (w.point y))‖ ≤ (w.scale:ℝ)*(w.μ*K) ∧
+        ‖fderiv ℝ (U ∘ (e.symm : E n → M)) (w.point y)‖ ≤ w.μ*K := by
+  intro K
+  have denom : 0 < 2*w.C := by linarith only [strength]
+  have strongFactor : w.μ/(2*w.C) ≤ w.μ := (div_le_iff₀ denom).2 (by
+    have extra := mul_nonneg positive (show 0 ≤ 2*w.C-1 by linarith only [strength])
+    linarith only [extra])
+  have tangentFactor : w.μ^2 ≤ w.μ := by
+    nlinarith only [mul_nonneg positive (sub_nonneg.mpr small)]
+  have all := JetBudget.add hO hS
+    (JetBudget.add hO hS (JetBudget.const_smul hO hS w.μ main)
+      (JetBudget.const_smul hO hS (w.μ/(2*w.C)) strong))
+    (JetBudget.const_smul hO hS (w.μ^2) tangent)
+  have price :
+      |w.μ| * mainPrice + |w.μ/(2*w.C)| * strongPrice + |w.μ^2| * tangentPrice ≤ w.μ*K := by
+    rw [abs_of_nonneg positive, abs_of_nonneg (div_nonneg positive denom.le), abs_of_nonneg (sq_nonneg _)]
+    calc
+      _ ≤ w.μ*mainPrice + w.μ*strongPrice + w.μ*tangentPrice :=
+        add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_right strongFactor strong.2.1))
+          (mul_le_mul_of_nonneg_right tangentFactor tangent.2.1)
+      _ = _ := by dsimp only [K]; ring
+  have budget : JetBudget 1 nativeScale w.domain w.observations w.Z (w.μ*K) := all.le price
+  refine ⟨budget,?_⟩
+  let f := U ∘ (e.symm : E n → M)
+  have eq : EqOn (fun z => f (w.center + (w.scale:ℝ) • z)) ((w.scale:ℝ) • w.Z) w.domain :=
+    fun y hy => read y hy
+  have scaled := JetBudget.const_smul hO hS (w.scale:ℝ) budget
+  intro y hy
+  have at0 : ‖w.Z y‖ ≤ w.μ*K := by
+    simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using budget.2.2 0 (by omega) y hy
+  constructor
+  · rw [read y (hS hy), norm_smul, Real.norm_of_nonneg w.scale.property.le]
+    exact mul_le_mul_of_nonneg_left at0 w.scale.property.le
+  · have at1 : ‖iteratedFDeriv ℝ 1 ((w.scale:ℝ) • w.Z) y‖ ≤ (w.scale:ℝ)*(w.μ*K) := by
+      simpa only [nativeScale, pow_one, one_mul, abs_of_pos w.scale.property] using scaled.2.2 1 le_rfl y hy
+    have same := ((eq.eventuallyEq_of_mem (hO.mem_nhds (hS hy))).iteratedFDeriv ℝ 1).eq_of_nhds
+    have pull := GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+      f w.center (inv_ne_zero w.scale.property.ne') 1 y
+    simp only [inv_inv, pow_one] at pull
+    rw [← same, pull, norm_smul, Real.norm_of_nonneg w.scale.property.le, norm_iteratedFDeriv_one] at at1
+    exact le_of_not_gt (fun bigger => (not_lt_of_ge at1) (mul_lt_mul_of_pos_left bigger w.scale.property))
+
+/-- Cover the manifold by observed material points of the actual windows.
+The common ceiling remains uniform if the chart, its center, and the finite
+label types vary. The derivative is in each original physical chart. -/
+theorem terminalDisplacement_low_order_on_cover
+    {n N : ℕ} {Patch M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    {Reg Label Donor Copy : Patch → Type*}
+    [∀ l, Fintype (Label l)] [∀ l, Fintype (Donor l)] [∀ l, Fintype (Copy l)]
+    {d : Patch → ℕ} (mainPrice strongPrice tangentPrice : ℝ)
+    (U : M → E N) (s : Scale) (μ : ℝ) (hμ : 0 ≤ μ) (hμ₁ : μ ≤ 1)
+    (w : ∀ l, Window (Reg l) (Label l) (Donor l) (Copy l) n (d l) N)
+    (e : Patch → OpenPartialHomeomorph M (E n))
+    (width : ∀ l, (w l).scale = s) (slope : ∀ l, (w l).μ = μ)
+    (strength : ∀ l, 1 ≤ (w l).C) (buffer : ∀ l, IsOpen (w l).domain)
+    (inside : ∀ l, (w l).observations ⊆ (w l).domain)
+    (main : ∀ l, JetBudget 1 nativeScale (w l).domain (w l).observations
+      ((w l).main.position (w l).center (w l).scale) mainPrice)
+    (strong : ∀ l, JetBudget 1 nativeScale (w l).domain (w l).observations
+      (packetPosition Finset.univ (w l).b (w l).donorColumn) strongPrice)
+    (tangent : ∀ l, JetBudget 1 nativeScale (w l).domain (w l).observations
+      ((w l).tangent.position (w l).center (w l).scale) tangentPrice)
+    (read : ∀ l y, y ∈ (w l).domain →
+      U ((e l).symm ((w l).point y)) = ((w l).scale:ℝ) • (w l).Z y)
+    (cover : ∀ p : M, ∃ l y, y ∈ (w l).observations ∧ (e l).symm ((w l).point y) = p) :
+    let K := mainPrice + strongPrice + tangentPrice
+    (∀ p, ‖U p‖ ≤ (s:ℝ)*(μ*K)) ∧
+      ∀ l y, y ∈ (w l).observations → ‖fderiv ℝ (U ∘ ((e l).symm : E n → M)) ((w l).point y)‖ ≤ μ*K := by
+  intro K
+  have localBounds (l : Patch) :=
+    terminalDisplacement_low_order mainPrice strongPrice tangentPrice U (w l) (e l)
+      (buffer l) (inside l) (strength l) ((slope l).symm ▸ hμ) ((slope l).symm ▸ hμ₁)
+      (main l) (strong l) (tangent l) (read l)
+  constructor
+  · intro p
+    obtain ⟨l,y,hy,rfl⟩ := cover p
+    simpa only [width l, slope l] using ((localBounds l).2 y hy).1
+  · intro l y hy
+    simpa only [slope l] using ((localBounds l).2 y hy).2
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
+
+noncomputable section
+open Bundle Manifold Topology Set
+open scoped Bundle Manifold ContDiff NNReal
+
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+/-- A single height-margin payment from the initial H2 graph to the actual
+last pulse followed by the physical terminal displacement. The two profile
+prices and the initial chart floor determine the amplitude threshold before
+the choice of horizontal graph, material, scales and terminal displacement. -/
+theorem exists_uniform_global_terminal_embedding
+    {n m k : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (hn : 7≤n) (g : Reference.Draft.Metric n M) (b : M → E (2*n+1))
+    (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) ∞ b) (hib : Function.Injective b)
+    (hdb : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n+1)) b x))
+    (δ : ℝ) (hδ : 0<δ) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let distG := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ cb > (0:ℝ), ∃ db > (0:ℝ), ∀ a Kpre Kterm : ℝ, 0<a → 0≤Kpre → 0≤Kterm →
+    ∃ AEmb > (0:ℝ), ∀ {ι : Type*} (chart : ι → OpenPartialHomeomorph M (E n))
+      (patch : ι → Set (E n)), (∀ l, chart l ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) →
+      (∀ l, patch l ⊆ (chart l).target) → (∀ x : M, ∃ l, ∃ z ∈ patch l, (chart l).symm z=x) →
+    ∀ (u : M → E (2*n-1)) (data : Recipe M m k) (cols : InitialColumns M (criticalDim n) m k)
+      (r : Fin m → Scale) (slope : Fin m → ℝ) (rp : Scale) (up : ℝ)
+      (U : M → E (criticalDim n)) (A : ℝ) (r₀ s : Scale) (μ : ℝ),
+      0<A → A<AEmb → (r₀:ℝ)≤1 → (s:ℝ)≤r₀ → 0≤μ → μ≤A →
+      let initial := initialCriticalGraph hn δ u b
+      let pre := (realize (n:=n) data cols initial r slope rp up (m+1)).F
+      let next := pre+U
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ initial →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ pre →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ U →
+      (∀ x v, |originalResidual g initial x v v| ≤ (1/2:ℝ)*g.inner x v v) →
+      (∀ l z, z ∈ patch l → ∀ v : E n,
+        a*‖v‖ ≤ ‖fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z v‖) →
+      (∀ x, ‖pre x-initial x‖ ≤ Kpre*A*(r₀:ℝ)) →
+      (∀ l z, z ∈ patch l → ‖fderiv ℝ (pre ∘ ((chart l).symm : E n → M)) z -
+        fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z‖ ≤ Kpre*A) →
+      (∀ x, ‖U x‖ ≤ (s:ℝ)*μ*Kterm) →
+      (∀ l z, z ∈ patch l → ‖fderiv ℝ (U ∘ ((chart l).symm : E n → M)) z‖ ≤ μ*Kterm) →
+      (∀ x, ‖next x-initial x‖ ≤ (Kpre+Kterm)*A*(r₀:ℝ)) ∧
+      (∀ x, ‖mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) (next-initial) x‖ ≤
+        (2/a)*(Kpre+Kterm)*A) ∧
+      Reference.Draft.heightMargins next distG (cb/2) (db/2) ∧ IsClosedEmbedding next := by
+  letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro distG
+  obtain ⟨ch,dh,height⟩ := Reference.exists_heightMargins_of_injective_immersion g b
+    (hb.of_le (by simp)) hib hdb
+  let cb := δ*ch
+  let db := δ*dh
+  have hcb : 0<cb := mul_pos hδ height.1
+  have hdb' : 0<db := mul_pos hδ height.2.1
+  refine ⟨cb,hcb,db,hdb',?_⟩
+  intro a Kpre Kterm ha hpre hterm
+  let Vcost := Kpre+Kterm
+  let Dcost := (2/a)*Vcost
+  have hV : 0≤Vcost := add_nonneg hpre hterm
+  have hD : 0≤Dcost := mul_nonneg (div_nonneg (by norm_num) ha.le) hV
+  have dv : 0<1+Vcost := by linarith
+  have dd : 0<1+Dcost := by linarith
+  let AEmb := min ((cb/2)/(1+Dcost)) ((db/4)/(1+Vcost))
+  refine ⟨AEmb,lt_min (div_pos (half_pos hcb) dd) (div_pos (div_pos hdb' (by norm_num)) dv),?_⟩
+  intro ι chart patch he htarget cover u data cols r slope rp up U A r₀ s μ
+    hA hsmall hr₀ hs hμ hμA initial pre next hi hp hU half lower pval pder uval uder
+  have hnext : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ next := hp.add hU
+  have value (x : M) : ‖next x-initial x‖ ≤ Vcost*A*(r₀:ℝ) := by
+    have hμr : (s:ℝ)*μ ≤ (r₀:ℝ)*A := mul_le_mul hs hμA hμ r₀.property.le
+    have hu := (uval x).trans (mul_le_mul_of_nonneg_right hμr hterm)
+    have sum : next x-initial x = (pre x-initial x)+U x := by
+      change (pre x + U x) - initial x = (pre x - initial x) + U x
+      abel
+    calc
+      ‖next x-initial x‖ = ‖(pre x-initial x)+U x‖ := congrArg norm sum
+      _ ≤ ‖pre x-initial x‖+‖U x‖ := norm_add_le _ _
+      _ ≤ Kpre*A*(r₀:ℝ) + ((r₀:ℝ)*A)*Kterm := add_le_add (pval x) hu
+      _ = Vcost*A*(r₀:ℝ) := by dsimp only [Vcost]; ring
+  have dchart (l : ι) (z : E n) (hz : z ∈ patch l) :
+      ‖fderiv ℝ (next ∘ ((chart l).symm : E n → M)) z -
+        fderiv ℝ (initial ∘ ((chart l).symm : E n → M)) z‖ ≤ Vcost*A := by
+    let inv := ((chart l).symm : E n → M)
+    have regular (f : M → E (criticalDim n)) (hf : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ f) :
+        DifferentiableAt ℝ (f ∘ inv) z :=
+      ((hf _).comp z (contMDiffAt_symm_of_mem_maximalAtlas (he l) (htarget l hz))).contDiffAt.differentiableAt (by simp)
+    have sum : fderiv ℝ (next ∘ inv) z - fderiv ℝ (initial ∘ inv) z =
+        (fderiv ℝ (pre ∘ inv) z - fderiv ℝ (initial ∘ inv) z) + fderiv ℝ (U ∘ inv) z := by
+      change fderiv ℝ ((pre ∘ inv)+(U ∘ inv)) z - _ = _
+      rw [fderiv_add (regular pre hp) (regular U hU)]
+      abel
+    change ‖fderiv ℝ (next ∘ inv) z - fderiv ℝ (initial ∘ inv) z‖ ≤ Vcost*A
+    rw [sum]
+    apply (norm_add_le _ _).trans
+    exact (add_le_add (pder l z hz) ((uder l z hz).trans (mul_le_mul_of_nonneg_right hμA hterm))).trans_eq
+      (by dsimp only [Vcost]; ring)
+  have deriv := intrinsic_increment_bound_of_initial_chart_lower g chart he patch htarget cover
+    a Vcost A ha hV hA.le initial next (hi.of_le (by simp)) (hnext.of_le (by simp)) lower
+    (initial_derivative_sq_of_half_residual g initial half) dchart
+  refine ⟨value,deriv,?_⟩
+  have startMargin : Reference.Draft.heightMargins initial distG cb db :=
+    initialCriticalGraph_heightMargins hn hδ u height
+  let c : ℝ≥0 := ⟨cb/2,(half_pos hcb).le⟩
+  have hc : (c:ℝ)<cb := half_lt_self hcb
+  have hd : 2*(db/4)<db := by linarith only [hdb']
+  have dmul := (lt_div_iff₀ dd).mp (hsmall.trans_le (min_le_left _ _))
+  have vmul := (lt_div_iff₀ dv).mp (hsmall.trans_le (min_le_right _ _))
+  have dcap : Dcost*A ≤ (c:ℝ) := by change Dcost*A ≤ cb/2; nlinarith only [dmul,hA]
+  have vcap : Vcost*A*(r₀:ℝ) ≤ db/4 := calc
+    _ ≤ Vcost*A := mul_le_of_le_one_right (mul_nonneg hV hA.le) hr₀
+    _ ≤ db/4 := by nlinarith only [vmul,hA]
+  let e := next-initial
+  have hreg : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 1 e := (hnext.sub hi).of_le (by simp)
+  have kept := Reference.heightMargins_add_of_mfderiv_bound g hreg c hc hd
+    (fun x => (value x).trans vcap) (fun x => (deriv x).trans dcap) startMargin
+  have restore : (fun x => initial x + e x) = next := by
+    funext x
+    change initial x+(next x-initial x)=next x
+    abel
+  have cprice : cb-(c:ℝ)=cb/2 := by change cb-cb/2=cb/2; ring
+  have dprice : db-2*(db/4)=db/2 := by ring
+  have paid : Reference.Draft.heightMargins next distG (cb/2) (db/2) := by
+    simpa only [restore,cprice,dprice] using kept
+  exact ⟨paid,hnext.continuous.isClosedEmbedding (Reference.injective_of_heightMargins paid)⟩
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
