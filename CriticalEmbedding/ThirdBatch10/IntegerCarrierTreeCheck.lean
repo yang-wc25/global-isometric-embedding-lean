@@ -4,7 +4,7 @@ open scoped BigOperators
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {Occ : Type*} {Label : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem normalized_integer_carrier_tree_jet_bound {Occ : Type*} {Label : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (p : Occ →₀ ℤ) (label : Occ → Label) (φ : Label → E → ℝ) (wavelength : Label → ℝ)
     {w H : ℝ} (hw : 0 < w) (hH : 0 ≤ H) (k : ℕ) (x : E)
     (hp : (∑ i ∈ p.support, |(p i : ℝ)|) ≤ 4) :

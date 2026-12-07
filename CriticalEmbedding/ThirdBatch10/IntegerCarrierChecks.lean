@@ -4,7 +4,7 @@ open scoped BigOperators
 
 namespace CriticalEmbedding.ThirdBatch10
 
-example {ι E : Type*} (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ) :
+theorem integer_carrier_product_eq_exp {ι E : Type*} (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ) :
     (fun y : E => ∏ l ∈ m.support,
       Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)) =
     (fun y : E => Complex.exp (Complex.I *
@@ -20,7 +20,7 @@ example {ι E : Type*} (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength :
   simp only [Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
   ac_rfl
 
-example {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem normalized_integer_carrier_product_jet_bound {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)
     {w : ℝ} (hw : 0 < w) (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
     (k : ℕ) (x : E)

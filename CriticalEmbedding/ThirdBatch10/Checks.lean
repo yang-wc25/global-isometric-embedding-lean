@@ -7,7 +7,7 @@ import CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
 open MeasureTheory Set
 open scoped ENNReal NNReal
 
-example {d : ℕ}
+theorem CriticalEmbedding.ThirdBatch10.map_affine_restrict_prod_withDensity_le {d : ℕ}
     {B : Set (Fin d → ℝ)} (hB : MeasurableSet B) {lo hi : ℝ}
     (b : Fin d → ℝ) (s : ℝ) {δ c : ℝ} (hδ : 0 < δ) (hc : 0 < c)
     (f : (Fin d → ℝ) × ℝ → ℝ) (hf : Measurable f)
