@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:00:43Z",
+  "commit_sha": "1e2033750e425d7b86dcdc75164cda865f2451b9",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 82,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.ImmersedWeightEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.QuarticInstallationPath.standard_entrance_of_jets",
+    "CriticalEmbedding.Endpoint.exists_immersed_weight_endpoint",
+    "CriticalEmbedding.Endpoint.ReferenceWeightPreparation.immersed_run",
+    "CriticalEmbedding.Endpoint.exists_analytic_tail_for_installed_weights",
+    "CriticalEmbedding.Endpoint.attained_weight_physical_analytic_state",
+    "CriticalEmbedding.Endpoint.reachable_weight_native_tables"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/ImmersedWeightEndpoint.lean": {
+      "bytes": 36774,
+      "git_blob_sha": "17a7f3b0fbcc368f4e6024c3b7545cb115b98e9a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.ImmersedWeightEndpoint",
+      "exit_code": 1,
+      "duration_sec": 268.3,
+      "output_bytes": 344913
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 773.28
+}
