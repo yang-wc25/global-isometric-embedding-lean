@@ -115,7 +115,7 @@ theorem exists_signed_opened_material_frames (j : S ≃ₗ[ℝ] SymmetricSquare 
   · filter_upwards [hnear,hsg] with z hz hpos
     obtain ⟨hψz,hr,hleft,_,hrker,hlker,hcorank⟩ := hz
     refine ⟨contDiffAt_const.add (D.contDiff.contDiffAt.comp z hψz),hr,fun i =>
-      (InnerProductSpace.toDual ℝ C.ker).toContinuousLinearEquiv.contDiffAt.comp z (hleft i),hpos,?_,?_,?_⟩
+      (InnerProductSpace.toDual ℝ C.ker).toContinuousLinearEquiv.toContinuousLinearMap.contDiff.contDiffAt.comp z (hleft i),hpos,?_,?_,?_⟩
     · intro ν
       change r z ν ∈ (mixedStressPencil j C (ξ z)).ker
       rw [← mixedStressRieszPencil_ker,hang]
@@ -284,8 +284,11 @@ theorem exists_signed_opened_phase_and_correction (j : S ≃ₗ[ℝ] SymmetricSq
   have hzG : (twoColumnGram Z).PosDef := by
     rw [show twoColumnGram Z = phaseRowGram U F from hG]
     exact hT
-  have hirr : Irrational (spectralPlus (gramCross Z) (gramDet Z) / |spectralMinus (gramCross Z) (gramDet Z)|) :=
-    hhit.symm ▸ quadraticSurd_irrational q
+  have hratio : spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q := hhit
+  have hirr : Irrational (spectralPlus (gramCross Z) (gramDet Z) / |spectralMinus (gramCross Z) (gramDet Z)|) := by
+    change Irrational (spectralRatio (gramCross Z) (gramDet Z))
+    rw [hratio]
+    exact quadraticSurd_irrational q
   let ξ' := (ξ z).comp e.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap
   obtain ⟨hsm,hgrad,hess,hdec,_⟩ := materialScalarPhase_jet_and_decay ξ' (H z) hs hpos
   refine ⟨ψ,r,left,g,H,p,τ p,q,hcenter,hp,htpos,htδ,hcorank hp.ne',hsg,hkr,hkl,hg,hΩ,hT,hH,
@@ -308,7 +311,7 @@ def materialShapeTableMap {I : Type*} (j : S ≃ₗ[ℝ] SymmetricSquare V)
     apply Prod.ext <;> apply Matrix.ext <;> intro i k
     · change e.coord i (A (β+γ) (Q k)) = e.coord i (A β (Q k)) + e.coord i (A γ (Q k))
       simp
-    · change ξ (A (β+γ) (R (dC (e i) (Q k)))) = ξ (A β _) + ξ (A γ _)
+    · change ξ (A (β+γ) (R (dC (e i) (Q k)))) = ξ (A β (R (dC (e i) (Q k)))) + ξ (A γ (R (dC (e i) (Q k))))
       simp
   map_smul' t β := by
     let A := contractionKernelCovectorOperator j.toLinearMap
@@ -317,8 +320,38 @@ def materialShapeTableMap {I : Type*} (j : S ≃ₗ[ℝ] SymmetricSquare V)
     apply Prod.ext <;> apply Matrix.ext <;> intro i k
     · change e.coord i (A (t • β) (Q k)) = t • e.coord i (A β (Q k))
       simp
-    · change ξ (A (t • β) (R (dC (e i) (Q k)))) = t • ξ (A β _)
+    · change ξ (A (t • β) (R (dC (e i) (Q k)))) = t • ξ (A β (R (dC (e i) (Q k))))
       simp
+
+/-- Right sign election written directly on the two material tables. The
+four pointwise evaluations are rewritten before the rank and independence
+tests are passed to the physical crossing theorem. -/
+theorem materialShapeTables_crossing_certificate {K : Type*} [AddCommGroup K] [Module ℝ K]
+    (A : K →ₗ[ℝ] Matrix ι κ ℝ × Matrix ι κ ℝ)
+    (read : K → Matrix ι κ ℝ × Matrix ι κ ℝ) (he : ∀ v, A v = read v) (b₁ b₂ : K)
+    (hgood :
+      let X := columnsOfRealImag (read b₁).1 (read b₂).1
+      let F := columnsOfRealImag (read b₁).2 (read b₂).2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧ ∃ g : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i g)) :
+    ∃ d : K, (d = b₂ ∨ d = -b₂) ∧ LinearIndependent ℝ ![b₁,d] ∧ ∃ a c₀ c₁ : κ → ℝ,
+      let X := columnsOfRealImag (read b₁).1 (read d).1
+      let F := columnsOfRealImag (read b₁).2 (read d).2
+      0 < physicalRealForm X F a a ∧ 0 < physicalRealForm X F c₀ c₀ ∧ physicalRealForm X F a c₀ = 0 ∧
+      ∀ t : ℝ, physicalCompatibilityRealForm X F a (c₀ + t • c₁) = 0 ∧
+        physicalCompatibilityImagForm X F a (c₀ + t • c₁) = 0 ∧ physicalImagForm X F a (c₀ + t • c₁) = t := by
+  let X := (LinearMap.fst ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
+  let F := (LinearMap.snd ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
+  have hX (v : K) : X v = (read v).1 := congrArg Prod.fst (he v)
+  have hF (v : K) : F v = (read v).2 := congrArg Prod.snd (he v)
+  have hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank := by
+    rw [hX,hX,hF,hF]
+    exact hgood.1
+  have hread : ∃ g : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms
+      (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i g) := by
+    rw [hX,hX,hF,hF]
+    exact hgood.2
+  obtain ⟨d,hd,hpair,a,c₀,c₁,_,h⟩ := exists_physical_right_crossing_certificate X F b₁ b₂ hrank hread
+  exact ⟨d,hd,hpair,a,c₀,c₁,by simpa only [hX,hF] using h⟩
 
 /-- The two open high-node tests now suffice: the right sign and positive
 crossing frame are elected before the actual opening. None of the
@@ -348,13 +381,11 @@ theorem exists_opened_material_phase_of_rank_and_readings (j : S ≃ₗ[ℝ] Sym
   let red := (mixedStressRieszPencil j C ξ₀).rangeᗮ.orthogonalProjectionOnto
   let row := fun k => (target.coord k).toContinuousLinearMap.comp red
   let A := (materialShapeTableMap j metric C dC e ξ₀ row).comp K.subtype
-  let X := (LinearMap.fst ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  let F := (LinearMap.snd ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  obtain ⟨d,hd,hpair,a,c₀,c₁,_,ha,hc,hac,hread⟩ :=
-    exists_physical_right_crossing_certificate X F b₁ b₂ hgood.1 hgood.2
+  let read := fun b : K => materialShapeTables j metric C dC e ξ₀ b row
+  obtain ⟨d,hd,hpair,a,c₀,c₁,hcross⟩ := materialShapeTables_crossing_certificate A read (fun _ => rfl) b₁ b₂ hgood
   refine ⟨d,hd,?_⟩
   have hout := exists_signed_opened_phase_and_correction j metric C dC e hC hdim ξ₀ D σ s hsign hn
-    ![b₁,d] hpair target a c₀ c₁ ⟨ha,hc,hac,hread⟩ hδ
+    ![b₁,d] hpair target a c₀ c₁ hcross hδ
   have hp : (fun ν => (![b₁,d] ν : StrongDual ℝ V)) = ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] := by
     funext ν
     fin_cases ν <;> rfl

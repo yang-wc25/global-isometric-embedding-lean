@@ -93,8 +93,8 @@ private theorem span_coordinates_full {U U' : Type*} [AddCommGroup U] [Module K 
     [AddCommGroup U'] [Module K U'] (e : U ≃ₗ[K] U') (f : J → U) :
     span K (range f) = ⊤ → span K (range (fun j => e (f j))) = ⊤ := by
   intro hf
-  rw [show range (fun j => e (f j)) = e '' range f from Set.range_comp e f,
-    ← Submodule.map_span e.toLinearMap, hf, Submodule.map_top]
+  change span K (range (e.toLinearMap ∘ f)) = ⊤
+  rw [Set.range_comp, ← Submodule.map_span e.toLinearMap, hf, Submodule.map_top]
   exact LinearMap.range_eq_top.mpr e.surjective
 
 theorem cubic_span_coordinates_iff {U U' : Type*} [AddCommGroup U] [Module K U]
@@ -130,10 +130,10 @@ theorem realLabelCubicTensor_coordinates (R : Submodule ℝ X)
     (b : Basis κ ℝ L) (v : Fin 2 → R) (A : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ)) :
     cubicTensorCoordinates ((Pi.basisFun ℝ (Fin 2)).map A) b
       (realLabelCubicTensor R F β m v) =
-        m • markedCubicColumn (fun a => F (b a)) (fun ν => (reframe v A ν : X)) β := by
+        m • markedCubicColumn (fun a => F (b a)) (fun ν => ((reframe (X := R) v A ν : R) : X)) β := by
   funext ν c a
-  change m * (F (b c) β (Fintype.linearCombination ℝ v (A ((Pi.basisFun ℝ (Fin 2)) ν))) *
-    F (b a) β β) = m * (F (b c) β (reframe v A ν) * F (b a) β β)
+  change m * (F (b c) β ((Fintype.linearCombination ℝ v (A ((Pi.basisFun ℝ (Fin 2)) ν)) : R) : X) *
+    F (b a) β β) = m * (F (b c) β ((reframe (X := R) v A ν : R) : X) * F (b a) β β)
   simp only [Pi.basisFun_apply,reframe]
 
 theorem realLabelCubicTensor_original (R : Submodule ℝ X)
@@ -152,7 +152,7 @@ theorem real_masked_cubic_coordinate_change (R : Submodule ℝ X)
     (A : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ)) :
     cubicCoordinateChange (Pi.basisFun ℝ (Fin 2)) ((Pi.basisFun ℝ (Fin 2)).map A) b b'
       (m • markedCubicColumn (fun a => F (b a)) (fun ν => (v ν : X)) β) =
-      m • markedCubicColumn (fun a => F (b' a)) (fun ν => (reframe v A ν : X)) β := by
+      m • markedCubicColumn (fun a => F (b' a)) (fun ν => ((reframe (X := R) v A ν : R) : X)) β := by
   rw [← realLabelCubicTensor_original R F β m b v,cubicCoordinateChange_tensor,
     realLabelCubicTensor_coordinates]
 
@@ -161,7 +161,7 @@ theorem real_cubic_span_change_frames_iff (R : Submodule ℝ X)
     (b : Basis κ ℝ L) (b' : Basis κ' ℝ L) (v : Fin 2 → R)
     (A : (Fin 2 → ℝ) ≃ₗ[ℝ] (Fin 2 → ℝ)) :
     span ℝ (range (fun j => mask j • markedCubicColumn (fun a => F (b' a))
-      (fun ν => (reframe v A ν : X)) (β j))) = ⊤ ↔
+      (fun ν => ((reframe (X := R) v A ν : R) : X)) (β j))) = ⊤ ↔
     span ℝ (range (fun j => mask j • markedCubicColumn (fun a => F (b a))
       (fun ν => (v ν : X)) (β j))) = ⊤ := by
   simp_rw [← real_masked_cubic_coordinate_change R F _ _ b b' v A]
@@ -220,7 +220,7 @@ theorem complexCubicMixedReading_real_left (R : Submodule ℝ X)
           t * complexCubicFunctional (cubicMixedReading R F β x) (1 ⊗ₜ[ℝ] l) := rfl
       _ = t * (F l β x : ℂ) := by simp only [complexCubicFunctional_one_tmul] <;> rfl
       _ = complexCubicFunctional ((F l β).comp R.subtype) (t ⊗ₜ[ℝ] x) :=
-        (complexFunctional_tmul _ t x).symm
+        (complexFunctional_tmul ((F l β).comp R.subtype) t x).symm
   | add x y hx hy => simp only [map_add,LinearMap.add_apply,hx,hy]
 
 def complexLabelCubicTensor (R : Submodule ℝ X) (F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X)
@@ -300,8 +300,12 @@ theorem complex_cubic_span_intrinsic_iff (R : Submodule ℝ X)
       complexMaskedCubicColumn R (fun a => F (b a)) β mask (cubicRightReframe z A) := by
     funext j
     exact complexLabelCubicTensor_coordinates R F β mask b z j A
-  rw [← hc]
-  exact (cubic_span_coordinates_iff e T).trans (cubic_span_coordinates_iff f T).symm
+  have hleft := cubic_span_coordinates_iff e T
+  rw [hc] at hleft
+  have hright := cubic_span_coordinates_iff f T
+  change span ℂ (range (intrinsicComplexMaskedCubicColumn R F β mask d z)) = ⊤ ↔
+    span ℂ (range T) = ⊤ at hright
+  exact hleft.trans hright.symm
 
 theorem complex_cubic_span_change_frames_iff (R : Submodule ℝ X)
     (F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)
@@ -310,8 +314,11 @@ theorem complex_cubic_span_change_frames_iff (R : Submodule ℝ X)
     span ℂ (range (complexMaskedCubicColumn R (fun a => F (b' a)) β mask
       (cubicRightReframe z A))) = ⊤ ↔
     span ℂ (range (complexMaskedCubicColumn R (fun a => F (b a)) β mask z)) = ⊤ := by
-  simpa only [intrinsicComplexMaskedCubicColumn_in_real_basis] using
-    complex_cubic_span_intrinsic_iff R F β mask b' (b.baseChange ℂ) z A
+  have he : intrinsicComplexMaskedCubicColumn R F β mask (b.baseChange ℂ) z =
+      complexMaskedCubicColumn R (fun a => F (b a)) β mask z :=
+    funext (intrinsicComplexMaskedCubicColumn_in_real_basis R F β mask b z)
+  rw [← he]
+  exact complex_cubic_span_intrinsic_iff R F β mask b' (b.baseChange ℂ) z A
 
 end Complex
 
@@ -319,6 +326,10 @@ section PhysicalKernels
 
 variable {X E J κ : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup E] [Module ℝ E]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (u : X)
+
+local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+local instance : AddCommGroup C.ker := Module.addCommMonoidToAddCommGroup ℝ
+local instance : AddCommGroup (leftAt W C u) := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- The actual forms of the left kernel of the held stress pencil. -/
 def cubicLeftStress : leftAt W C u →ₗ[ℝ] LinearMap.BilinForm ℝ X :=
@@ -344,8 +355,11 @@ theorem not_allPairsCubicFailure_iff_in_left_basis
   have equiv (z : Fin 2 → ℂ ⊗[ℝ] R) :
       span ℂ (range (complexMaskedCubicColumn R (fun a => L (b a)) β mask z)) = ⊤ ↔
       span ℂ (range (fun j => complexLabelCubicTensor R L (β j) (mask j) z)) = ⊤ := by
-    simp_rw [← intrinsicComplexMaskedCubicColumn_in_real_basis R L β mask b z]
-    exact cubic_span_coordinates_iff e _
+    let t := fun j => complexLabelCubicTensor R L (β j) (mask j) z
+    have eq := funext (intrinsicComplexMaskedCubicColumn_in_real_basis R L β mask b z)
+    change (fun j => e (t j)) = complexMaskedCubicColumn R (fun a => L (b a)) β mask z at eq
+    have h := cubic_span_coordinates_iff e t
+    rwa [eq] at h
   change (¬ ∀ z : Fin 2 → ℂ ⊗[ℝ] R,
     span ℂ (range (fun j => complexLabelCubicTensor R L (β j) (mask j) z)) ≠ ⊤) ↔ _
   push_neg

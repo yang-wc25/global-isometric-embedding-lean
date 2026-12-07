@@ -53,7 +53,8 @@ def measuredStack (C : W →L[ℝ] E) (R : W →L[ℝ] Z) : W →L[ℝ] Measured
     measuredStack C R w = measuredStackCoordinates (C w,R w) := by
   change measuredStackCoordinates (C w,0) + measuredStackCoordinates (0,R w) = _
   rw [← map_add]
-  simp only [Prod.mk_add_mk,add_zero,zero_add]
+  apply congrArg (measuredStackCoordinates (E := E) (Z := Z))
+  exact Prod.ext (add_zero _) (zero_add _)
 
 theorem measuredStack_ker (C : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     (measuredStack C R).ker = C.ker ⊓ R.ker := by
@@ -93,7 +94,7 @@ theorem measuredStack_normal_surjective (C : W →L[ℝ] E) (R : W →L[ℝ] Z)
     (hR : Function.Surjective R) :
     Function.Surjective ((rankQNormalBlock (measuredStack C R)).comp
       (measuredStackLeft (W := W) (E := E) (Z := Z))) := by
-  obtain ⟨S,hS⟩ := R.exists_rightInverse_of_surjective hR
+  obtain ⟨S,hS⟩ := R.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hR)
   apply (angular_normal_surjective_iff_decomposition _ _).mpr
   intro F
   let e := measuredStackCoordinates (E := E) (Z := Z)
@@ -101,7 +102,8 @@ theorem measuredStack_normal_surjective (C : W →L[ℝ] E) (R : W →L[ℝ] Z)
   let A := S.comp ((ContinuousLinearMap.snd ℝ E Z).comp F₀)
   let D := (ContinuousLinearMap.fst ℝ E Z).comp F₀ - C.comp A
   refine ⟨D,0,A,?_⟩
-  ext w
+  apply ContinuousLinearMap.ext
+  intro w
   apply e.symm.injective
   change e.symm (e (D w,0) + 0 + measuredStack C R (A w)) = e.symm (F w)
   rw [measuredStack_apply, map_add,map_add,map_zero,e.symm_apply_apply,e.symm_apply_apply,add_zero]
@@ -220,8 +222,10 @@ theorem measuredStack_parameter_derivative {p : ℕ}
   have hCparam := hC.hasFDerivAt.comp x.1 hi
   have hfixed : HasFDerivAt (fun q : P => measuredStack (C (q,x.2)) (R x.2))
       (left.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M))) x.1 := by
-    simpa only [add_zero] using (left.hasFDerivAt.comp x.1 hCparam).add
+    have h := (left.hasFDerivAt.comp x.1 hCparam).add
       (hasFDerivAt_const (right (R x.2)) x.1)
+    rw [add_zero] at h
+    exact h
   rw [hfull.fderiv]
   exact hactual.unique hfixed
 
@@ -269,8 +273,10 @@ theorem measuredKernel_highCorank_projection_null {p : ℕ}
       contDiff_fst.contDiffOn j.val hc (fun z hz _ => hnormal z hz)
   apply measure_mono_null (t := ⋃ j,bad j)
   · rintro q ⟨x,hx,hr⟩
-    have hdim := (measuredStackKernelEquiv (C (q,x)) (R x)).finrank_eq
-    let j : J := ⟨finrank ℝ (F (q,x)).ker,by change r ≤ finrank ℝ (measuredStack _ _).ker; omega⟩
+    have hdim : finrank ℝ (F (q,x)).ker =
+        finrank ℝ ((R x).domRestrict (C (q,x)).ker).ker :=
+      (measuredStackKernelEquiv (C (q,x)) (R x)).finrank_eq
+    let j : J := ⟨finrank ℝ (F (q,x)).ker,by rw [hdim]; exact hr⟩
     exact mem_iUnion.mpr ⟨j,(q,x),⟨hx,rfl⟩,rfl⟩
   · exact measure_iUnion_null hnull
 

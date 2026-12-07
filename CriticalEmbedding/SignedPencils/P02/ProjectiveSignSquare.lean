@@ -17,6 +17,8 @@ namespace CriticalEmbedding.SignedPencils.P02
 open Module Metric FiniteProjectorBundle
 open scoped TensorProduct RealInnerProductSpace
 
+universe v
+
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 private def scalarCoordinate : ComplexCoordinates ℝ ≃L[ℂ] ℂ :=
@@ -64,26 +66,29 @@ theorem signLineEvaluate_neg (u : V) : signLineEvaluate (-u) = -signLineEvaluate
 
 theorem signLineEvaluate_insert (u : sphere (0 : V) 1) :
     (signLineEvaluate u.val).comp (signLineInsert u.val) = 1 := by
-  have h : (ContinuousLinearMap.apply ℝ ℝ u.val).toLinearMap.comp
-      (tautologicalEmbed (E := ℝ) u.val).toLinearMap = LinearMap.id := by
-    ext t
-    exact tautologicalEmbed_unit u t
+  let I := (tautologicalEmbed (E := ℝ) u.val).toLinearMap
+  let F := (ContinuousLinearMap.apply ℝ ℝ u.val).toLinearMap
+  have h : F.comp I = LinearMap.id := LinearMap.ext (fun t => tautologicalEmbed_unit u t)
+  have hmaps : (complexifyMap F).comp (complexifyMap I) = 1 :=
+    (complexifyMap_comp F I).symm.trans ((congrArg complexifyMap h).trans complexifyMap_id)
   apply ContinuousLinearMap.ext
   intro x
-  change scalarCoordinate ((complexifyMap _).comp (complexifyMap _) (scalarCoordinate.symm x)) = x
-  rw [← complexifyMap_comp, h, complexifyMap_id]
-  exact scalarCoordinate.apply_symm_apply x
+  have hx := DFunLike.congr_fun hmaps (scalarCoordinate.symm x)
+  change complexifyMap F (complexifyMap I (scalarCoordinate.symm x)) = scalarCoordinate.symm x at hx
+  exact (congrArg scalarCoordinate hx).trans (scalarCoordinate.apply_symm_apply x)
 
 theorem signLineInsert_evaluate (u : sphere (0 : V) 1) :
     (signLineInsert u.val).comp (signLineEvaluate u.val) =
       complexifyMap (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap := by
+  let I := (tautologicalEmbed (E := ℝ) u.val).toLinearMap
+  let F := (ContinuousLinearMap.apply ℝ ℝ u.val).toLinearMap
+  have h : I.comp F = (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap := rfl
+  have hh := (complexifyMap_comp I F).symm.trans (congrArg complexifyMap h)
   apply ContinuousLinearMap.ext
-  intro w
-  change complexifyMap (tautologicalEmbed u.val).toLinearMap
-    (scalarCoordinate.symm (scalarCoordinate (complexifyMap _ w))) = _
-  rw [scalarCoordinate.symm_apply_apply]
-  change ((complexifyMap _).comp (complexifyMap _)) w = _
-  rw [← complexifyMap_comp] <;> rfl
+  intro x
+  let w := complexifyMap F x
+  exact (congrArg (complexifyMap I) (scalarCoordinate.symm_apply_apply w)).trans
+    (DFunLike.congr_fun hh x)
 
 private def descent {H : Type*} (F : sphere (0 : V) 1 → H)
     (hn : ∀ u, F (-u) = F u) : ProjectiveTestPlane V → H :=
@@ -99,7 +104,7 @@ private theorem continuous_descent {H : Type*} [TopologicalSpace H] (F : sphere 
 private def multiplyScalars : TensorCoordinates ℂ ℂ ≃L[ℂ] ℂ :=
   ((tensorModelEquiv ℂ ℂ).symm.trans (TensorProduct.lid ℂ ℂ)).toContinuousLinearEquiv
 
-private theorem tensorOperator_neg_neg {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+private theorem tensorOperator_neg_neg {E F : Type v} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
     (S : E →L[ℂ] F) : tensorOperator (-S) (-S) = tensorOperator S S := by
   apply tensorModel_ext
@@ -120,27 +125,29 @@ private theorem signPairBackward_even (u : sphere (0 : V) 1) : signPairBackward 
 
 private theorem signPair_right (u : sphere (0 : V) 1) :
     (signPairForward u).comp (signPairBackward u) = 1 := by
-  have h := tensorOperator_comp (signLineEvaluate u.val) (signLineEvaluate u.val)
-    (signLineInsert u.val) (signLineInsert u.val)
-  rw [signLineEvaluate_insert, tensorOperator_id] at h
+  let d := signLineEvaluate u.val
+  let j := signLineInsert u.val
+  have h : (tensorOperator d d).comp (tensorOperator j j) = 1 := by
+    rw [tensorOperator_comp,signLineEvaluate_insert,tensorOperator_id]
   apply ContinuousLinearMap.ext
-  intro w
-  change multiplyScalars (((tensorOperator _ _).comp (tensorOperator _ _)) (multiplyScalars.symm w)) = w
-  rw [h]
-  exact multiplyScalars.apply_symm_apply w
+  intro x
+  have hx := DFunLike.congr_fun h (multiplyScalars.symm x)
+  change tensorOperator d d (tensorOperator j j (multiplyScalars.symm x)) = multiplyScalars.symm x at hx
+  exact (congrArg multiplyScalars hx).trans (multiplyScalars.apply_symm_apply x)
 
 private theorem signPair_left (u : sphere (0 : V) 1) :
     (signPairBackward u).comp (signPairForward u) =
       tensorOperator (complexifyMap (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap)
         (complexifyMap (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap) := by
-  have h := tensorOperator_comp (signLineInsert u.val) (signLineInsert u.val)
-    (signLineEvaluate u.val) (signLineEvaluate u.val)
-  rw [signLineInsert_evaluate] at h
+  let j := signLineInsert u.val
+  let d := signLineEvaluate u.val
+  let P := complexifyMap (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap
+  have h : (tensorOperator j j).comp (tensorOperator d d) = tensorOperator P P := by
+    rw [tensorOperator_comp,signLineInsert_evaluate]
   apply ContinuousLinearMap.ext
-  intro w
-  change tensorOperator _ _ (multiplyScalars.symm (multiplyScalars (tensorOperator _ _ w))) = _
-  rw [multiplyScalars.symm_apply_apply]
-  exact DFunLike.congr_fun h w
+  intro x
+  let w := tensorOperator d d x
+  exact (congrArg (tensorOperator j j) (multiplyScalars.symm_apply_apply w)).trans (DFunLike.congr_fun h x)
 
 /-- The two signs cancel to give an actual complex trivialization over
 an arbitrary continuous projective parameter map. -/
@@ -173,8 +180,10 @@ def signLineSquareIso {B : Type*} [TopologicalSpace B] (t : B → ProjectiveTest
       right_inv := fun b => hr (t b)
       target_support := fun _ => rfl
       source_support := fun b => ?_ }
-  change (d (t b)).comp (X.projection b) = _
-  rw [← hl, ← ContinuousLinearMap.comp_assoc, hr] <;> rfl
+  apply ContinuousLinearMap.ext
+  intro x
+  have hx := DFunLike.congr_fun (hl b) x
+  exact (congrArg (d (t b)) hx.symm).trans (DFunLike.congr_fun (hr (t b)) (d (t b) x))
 
 theorem signLineOver_rank {B : Type*} [TopologicalSpace B] (t : B → ProjectiveTestPlane V)
     (ht : Continuous t) (b : B) : finrank ℂ ((complexSignLineOver t ht).projection b).range = 1 := by
@@ -185,7 +194,7 @@ theorem signLineOver_rank {B : Type*} [TopologicalSpace B] (t : B → Projective
   change finrank ℝ (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap.range = 1
   rw [← (tensorLineRangeEquiv u (1 : ℝ →L[ℝ] ℝ)).finrank_eq]
   change finrank ℝ (LinearMap.id : ℝ →ₗ[ℝ] ℝ).range = 1
-  simp
+  rw [LinearMap.range_eq_top.mpr Function.surjective_id,finrank_top,Module.finrank_self]
 
 #print axioms signLineSquareIso
 #print axioms signLineOver_rank

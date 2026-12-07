@@ -115,17 +115,18 @@ theorem kMul_sub_right (x y z : KZero.{u,v} B) :
     kMul x (y-z) = kMul x y - kMul x z := map_sub (kMulHom x) y z
 
 theorem kMul_comm (x y : KZero.{u,v} B) : kMul x y = kMul y x := by
-  refine kZero_induction (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
-  · refine kZero_induction (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
+  refine kZero_induction (P := fun w => kMul w y = kMul y w) (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
+  · refine kZero_induction (P := fun w => kMul (includeClass a) w = kMul w (includeClass a)) (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
     · simp only [kMul_of, tensorClass_comm]
     · simp only [kMul_sub_left, kMul_sub_right, hy₁, hy₂]
   · simp only [kMul_sub_left, kMul_sub_right, hx₁, hx₂]
 
 theorem kMul_assoc (x y z : KZero.{u,v} B) :
     kMul (kMul x y) z = kMul x (kMul y z) := by
-  refine kZero_induction (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
-  · refine kZero_induction (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
-    · refine kZero_induction (fun c => ?_) (fun z₁ z₂ hz₁ hz₂ => ?_) z
+  refine kZero_induction (P := fun w => kMul (kMul w y) z = kMul w (kMul y z)) (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
+  · refine kZero_induction (P := fun w => kMul (kMul (includeClass a) w) z = kMul (includeClass a) (kMul w z)) (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
+    · refine kZero_induction (P := fun w => kMul (kMul (includeClass a) (includeClass b)) w =
+        kMul (includeClass a) (kMul (includeClass b) w)) (fun c => ?_) (fun z₁ z₂ hz₁ hz₂ => ?_) z
       · simp only [kMul_of, tensorClass_assoc]
       · simp only [kMul_sub_right, hz₁, hz₂]
     · simp only [kMul_sub_left, kMul_sub_right, hy₁, hy₂]
@@ -133,27 +134,28 @@ theorem kMul_assoc (x y z : KZero.{u,v} B) :
 
 theorem kMul_unit_left (x : KZero.{u,v} B) :
     kMul (includeClass (classOf tensorUnit)) x = x := by
-  refine kZero_induction (fun a => ?_) (fun x y hx hy => ?_) x
+  refine kZero_induction (P := fun w => kMul (includeClass (classOf tensorUnit)) w = w)
+    (fun a => ?_) (fun x y hx hy => ?_) x
   · simp only [kMul_of, tensorClass_unit_left]
   · simp only [kMul_sub_right, hx, hy]
 
 /-- The ring instance preserves the original additive Grothendieck group;
 all multiplicative laws are inherited from proved actual tensor isomorphisms. -/
-instance : CommRing (KZero.{u,v} B) where
-  __ := inferInstanceAs (AddCommGroup (KZero.{u,v} B))
-  mul := kMul
-  one := includeClass (classOf tensorUnit)
-  mul_assoc := kMul_assoc
-  mul_comm := kMul_comm
-  one_mul := kMul_unit_left
-  mul_one x := (kMul_comm _ _).trans (kMul_unit_left x)
-  left_distrib := kMul_add_right
-  right_distrib := kMul_add_left
-  zero_mul x := by
-    change kMulHom 0 x = 0
-    rw [map_zero]
-    rfl
-  mul_zero x := map_zero (kMulHom x)
+instance : CommRing (KZero.{u,v} B) :=
+  { (inferInstance : AddCommGroup (KZero.{u,v} B)) with
+    mul := kMul
+    one := includeClass (classOf tensorUnit)
+    mul_assoc := kMul_assoc
+    mul_comm := kMul_comm
+    one_mul := kMul_unit_left
+    mul_one x := (kMul_comm _ _).trans (kMul_unit_left x)
+    left_distrib := kMul_add_right
+    right_distrib := kMul_add_left
+    zero_mul x := by
+      change kMulHom 0 x = 0
+      rw [map_zero]
+      rfl
+    mul_zero x := map_zero (kMulHom x) }
 
 @[simp] theorem kClass_tensor (P Q : FiniteProjectorBundle.{u,v} B) :
     kClass (P.tensor Q) = kClass P * kClass Q :=
@@ -173,7 +175,7 @@ theorem kClass_iso {P Q : FiniteProjectorBundle.{u,v} B} (f : Iso P Q) :
 @[simp] theorem kClass_trivial_complex :
     kClass (trivial ℂ : FiniteProjectorBundle.{u,0} B) = 1 := by
   have e : Iso (trivial (ULift.{0} ℂ) : FiniteProjectorBundle.{u,0} B)
-      (trivial ℂ) := Iso.ofAmbientEquiv (ContinuousLinearEquiv.ulift ℂ ℂ)
+      (trivial ℂ) := Iso.ofAmbientEquiv (ULift.moduleEquiv : ULift.{0} ℂ ≃ₗ[ℂ] ℂ).toContinuousLinearEquiv
         (fun _ _ => rfl)
   rw [← kClass_iso e, kClass_trivial_unit]
 

@@ -297,17 +297,15 @@ theorem exists_full_shape_spectral_time_of_rank_and_readings_in (j : S ≃ₗ[�
   let red := (mixedStressRieszPencil j C₀ u).rangeᗮ.orthogonalProjectionOnto
   let row := fun k => (target.coord k).toContinuousLinearMap.comp red
   let A := (materialShapeTableMap j metric C₀ d₀ e u row).comp K.subtype
-  let X := (LinearMap.fst ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  let F := (LinearMap.snd ℝ (Matrix ι κ ℝ) (Matrix ι κ ℝ)).comp A
-  obtain ⟨d,hd,hpair,a,c₀,c₁,_,ha,hc,hac,hread⟩ :=
-    exists_physical_right_crossing_certificate X F b₁ b₂ hgood.1 hgood.2
+  let read := fun b : K => materialShapeTables j metric C₀ d₀ e u b row
+  obtain ⟨d,hd,hpair,a,c₀,c₁,hcross⟩ := materialShapeTables_crossing_certificate A read (fun _ => rfl) b₁ b₂ hgood
   have hp : (fun ν => (![b₁,d] ν : StrongDual ℝ V)) = ![(b₁ : StrongDual ℝ V),(d : StrongDual ℝ V)] := by
     funext ν
     fin_cases ν <;> rfl
   refine ⟨d,hd,?_⟩
   rw [← hp]
   exact exists_full_shape_spectral_time_of_crossing_in j metric hm e C₀ d₀ hC hdim u D σ sign hsign hn
-    ![b₁,d] hpair target a c₀ c₁ ⟨ha,hc,hac,hread⟩ hδ guard hguard
+    ![b₁,d] hpair target a c₀ c₁ hcross hδ guard hguard
 
 /-- The unrestricted form of the elected window. -/
 theorem exists_full_shape_spectral_time_of_rank_and_readings (j : S ≃ₗ[ℝ] SymmetricSquare V)

@@ -17,8 +17,10 @@ namespace CriticalEmbedding.SignedPencils.P02
 open Filter
 open SignedPencilScratch (pencilTestDim)
 
-theorem eventually_pencilTestDim_ninth (c : ℕ) (hc : 0 < c) :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c ≤ n ∧ pencilTestDim c n + 1 ≤ n / 9 := by
+/-- The logarithmic test dimension fits in every fixed positive fraction
+of the ambient dimension. -/
+theorem eventually_pencilTestDim_div (c k : ℕ) (hc : 0 < c) (hk : 0 < k) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c ≤ n ∧ pencilTestDim c n + 1 ≤ n / k := by
   let A : ℝ := 8 * (c : ℝ)^3 / Real.log 2
   let B : ℝ := A * Real.log 3 + (8 * (c : ℝ)^2 / Real.log 2) * Real.log ((c : ℝ)+1)
   have hc' : 0 < (c : ℝ) := by exact_mod_cast hc
@@ -28,16 +30,19 @@ theorem eventually_pencilTestDim_ninth (c : ℕ) (hc : 0 < c) :
     dsimp only [B]
     exact add_nonneg (mul_nonneg hA.le (Real.log_nonneg (by norm_num)))
       (mul_nonneg (div_nonneg (by positivity) hlog2.le) (Real.log_nonneg (by linarith)))
-  have hs := Real.isLittleO_log_id_atTop.def (show 0 < (18*A)⁻¹ by positivity)
-  have hev : ∀ᶠ x : ℝ in atTop, 1 ≤ x ∧ A*Real.log x+B+22 ≤ x / 9 := by
-    filter_upwards [hs,eventually_ge_atTop (1 : ℝ),eventually_ge_atTop (18*(B+22))] with x hx hx1 hxB
-    change ‖Real.log x‖ ≤ (18*A)⁻¹ * ‖x‖ at hx
+  have hk' : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hs := Real.isLittleO_log_id_atTop.def (show 0 < (2*k*A : ℝ)⁻¹ by positivity)
+  have hev : ∀ᶠ x : ℝ in atTop, 1 ≤ x ∧ A*Real.log x+B+22 ≤ x / k := by
+    filter_upwards [hs,eventually_ge_atTop (1 : ℝ),eventually_ge_atTop (2*(k : ℝ)*(B+22))] with x hx hx1 hxB
+    change ‖Real.log x‖ ≤ (2*k*A : ℝ)⁻¹ * ‖x‖ at hx
     rw [Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg (Real.log_nonneg hx1),
       abs_of_nonneg (by linarith : 0 ≤ x)] at hx
-    have hAx : A * Real.log x ≤ x / 18 := calc
-      _ ≤ A * ((18*A)⁻¹*x) := mul_le_mul_of_nonneg_left hx hA.le
-      _ = x / 18 := by field_simp [hA.ne'] <;> ring
-    exact ⟨hx1,by linarith⟩
+    have hAx : A * Real.log x ≤ x / (2*k) := calc
+      _ ≤ A * ((2*k*A : ℝ)⁻¹*x) := mul_le_mul_of_nonneg_left hx hA.le
+      _ = x / (2*k) := by field_simp [hA.ne',hk'.ne'] <;> ring
+    refine ⟨hx1,(le_div_iff₀ hk').mpr ?_⟩
+    have hh := (le_div_iff₀ (show 0 < 2*(k : ℝ) by positivity)).mp hAx
+    nlinarith only [hh,hxB]
   obtain ⟨R,hR⟩ := eventually_atTop.mp hev
   refine ⟨max c ⌈R⌉₊, ?_⟩
   intro n hn
@@ -52,14 +57,24 @@ theorem eventually_pencilTestDim_ninth (c : ℕ) (hc : 0 < c) :
     rw [Real.log_mul (by norm_num : (3 : ℝ) ≠ 0) (by linarith : (n:ℝ) ≠ 0)]
     dsimp [w,B,A]
     ring
-  have h9 : (9 : ℝ)*((⌈w⌉₊ : ℝ)+21) ≤ n := by
+  have hkR : (k : ℝ)*((⌈w⌉₊ : ℝ)+21) ≤ n := by
     have hceil := Nat.ceil_lt_add_one hw
-    change w + 22 ≤ (n : ℝ)/9 at hbudget
-    linarith
-  have hnat : 9 * (⌈w⌉₊ + 21) ≤ n := by exact_mod_cast h9
+    change w + 22 ≤ (n : ℝ)/k at hbudget
+    have hh := (le_div_iff₀ hk').mp hbudget
+    calc
+      (k : ℝ) * ((⌈w⌉₊ : ℝ)+21) ≤ k*(w+22) :=
+        mul_le_mul_of_nonneg_left (by linarith) hk'.le
+      _ ≤ n := (mul_comm _ _).le.trans hh
+  have hnat : (⌈w⌉₊ + 21) * k ≤ n := by
+    exact_mod_cast (show ((⌈w⌉₊ : ℝ)+21)*(k : ℝ) ≤ n from (mul_comm _ _).le.trans hkR)
   refine ⟨hcn,?_⟩
   rw [hd]
-  omega
+  apply (Nat.le_div_iff_mul_le hk).mpr
+  exact hnat
+
+theorem eventually_pencilTestDim_ninth (c : ℕ) (hc : 0 < c) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → c ≤ n ∧ pencilTestDim c n + 1 ≤ n / 9 :=
+  eventually_pencilTestDim_div c 9 hc (by norm_num)
 
 /-- One absolute natural number suffices for the manuscript's corank 96
 at every subsequent geometric input. -/

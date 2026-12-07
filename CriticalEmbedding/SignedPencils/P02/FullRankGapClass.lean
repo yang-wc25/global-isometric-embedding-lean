@@ -72,7 +72,9 @@ theorem continuousOn_projectiveFullInverse {n : ℕ} (hn : 0 < n) (hE : finrank 
     obtain ⟨v,hv⟩ := fullGap_isUnit A hn hE u hu
     have h := NormedRing.inverse_continuousAt v
     rw [hv] at h
-    exact h.comp_continuousWithinAt (A.continuous.comp continuous_subtype_val).continuousWithinAt
+    have ha : ContinuousAt (fun v : sphere (0 : V) 1 => A v.val) u :=
+      (A.continuous.comp continuous_subtype_val).continuousAt
+    exact (h.comp ha).continuousWithinAt
   exact (((InnerProductSpace.rankOne ℝ (E := E) (F := V)).flip.continuous.comp
     continuous_subtype_val).continuousOn).clm_comp hi
 
@@ -116,17 +118,24 @@ def fullRankGapBundleIso {n : ℕ} (hn : 0 < n) (hE : finrank ℝ E = n) :
       (trivial (ComplexCoordinates E)) := by
   let P (x : projectiveFullRankSet A n) := projectiveTensorProjector (1 : E →L[ℝ] E) x.val
   let Q (_ : projectiveFullRankSet A n) := (1 : E →L[ℝ] E)
-  have hP : Continuous P := continuous_projectiveTensorProjector.comp
-    (continuous_subtype_val.prodMk continuous_const)
+  let pair (z : projectiveFullRankSet A n) : ProjectiveTestPlane V × (E →L[ℝ] E) := (z.val,1)
+  let transform (p : ProjectiveTestPlane V × (E →L[ℝ] E)) := projectiveTensorProjector p.2 p.1
+  have hpair : Continuous pair := continuous_subtype_val.prodMk (continuous_const (y := (1 : E →L[ℝ] E)))
+  have htransform : Continuous transform := continuous_projectiveTensorProjector (V := V) (E := E)
+  have hP : Continuous P := htransform.comp (f := pair) hpair
   have hQ : Continuous Q := continuous_const
   have hPP (x : projectiveFullRankSet A n) : P x * P x = P x := by
     unfold P
     rw [← projectiveTensorProjector_mul, one_mul]
   have hQQ (x : projectiveFullRankSet A n) : Q x * Q x = Q x := one_mul _
-  let f := complexImageIso P Q hP hQ hPP hQQ (fun x => projectivePencilMap A x.val)
-    (fun x => projectiveFullInverse A x.val)
-    ((continuous_projectivePencilMap A).comp continuous_subtype_val)
+  have pencils : Continuous (fun x : projectiveFullRankSet A n => projectivePencilMap A x.val) :=
+    (continuous_projectivePencilMap A).comp continuous_subtype_val
+  have inverses : Continuous (fun x : projectiveFullRankSet A n => projectiveFullInverse A x.val) :=
     (continuousOn_projectiveFullInverse A hn hE).domRestrict
+  let f : Iso (complexImageBundle P hP hPP) (complexImageBundle Q hQ hQQ) :=
+    complexImageIso P Q hP hQ hPP hQQ (fun x => projectivePencilMap A x.val)
+    (fun x => projectiveFullInverse A x.val)
+    pencils inverses
     (fun x => (fullInverseOnImages A hn hE x).1) (fun x => (fullInverseOnImages A hn hE x).2)
   let i : Iso (complexImageBundle Q hQ hQQ) (trivial (ComplexCoordinates E)) :=
     Iso.ofAmbientEquiv (ContinuousLinearEquiv.refl ℂ _) (by

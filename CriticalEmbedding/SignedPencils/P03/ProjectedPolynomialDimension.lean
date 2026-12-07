@@ -33,13 +33,12 @@ private theorem eval_complex_on_real_analytic {n : ℕ} (p : ComplexChartPolynom
   induction p using MvPolynomial.induction_on with
   | C a => simpa only [eval_C] using (analyticAt_const (𝕜 := ℝ) (x := x) (v := a))
   | add p q hp hq =>
-    change AnalyticAt ℝ (fun y => eval (realChartInclusion y) p + eval (realChartInclusion y) q) x
-    exact hp.add hq
+    simpa only [map_add] using hp.add hq
   | mul_X p i hp =>
-    have hi : AnalyticAt ℝ (fun z : RealChartSpace n => realChartInclusion z i) x :=
-      (Complex.ofRealCLM.analyticAt _).comp ((ContinuousLinearMap.proj i).analyticAt x)
-    change AnalyticAt ℝ (fun y => eval (realChartInclusion y) p * realChartInclusion y i) x
-    exact hp.mul hi
+    let L : RealChartSpace n →L[ℝ] ℝ := ContinuousLinearMap.proj i
+    have hi : AnalyticAt ℝ (fun z : RealChartSpace n => realChartInclusion z i) x := by
+      exact (Complex.ofRealCLM.analyticAt (L x)).comp (L.analyticAt x)
+    simpa only [map_mul,eval_X] using hp.mul hi
 
 /-- Hilbert's basis theorem reduces the entire ideal, including ideals
 defined by elimination, to finitely many real analytic equations. -/
@@ -131,7 +130,8 @@ theorem realAnalyticBranch_dim_le_complex_trdeg {n : ℕ} (I : Ideal (ComplexCha
       exact (complexChartLinearReading_eval L (b.map w) j).trans (congrArg (fun a => realChartInclusion a j) he)
     rw [hcoords] at hev
     apply hnon
-    simpa only [Pi.basisFun_repr,realChartInclusion] using hev.symm.trans hzero
+    change eval (fun i => Complex.ofRealHom (y i)) F = 0
+    exact hev.symm.trans hzero
   simpa using hind.cardinalMk_le_trdeg
 
 /-- For a polynomial projection of a complex source variety, even when

@@ -145,6 +145,56 @@ def schurFramePivot (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : Prop :=
   (rankQBlockA (bilinearKernelOperator Q) (bilinearKernelOperator F)).IsInvertible ∧
   (rankQBlockA (bilinearKernelOperator Q.flip) (bilinearKernelOperator F.flip)).IsInvertible
 
+private def kernelSchurCoordinates (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) :
+    Q.ker ≃ₗ[ℝ] (bilinearKernelOperator Q).ker where
+  toFun a := ⟨schurCoordinates A (a : A),bilinearKernelOperator_kills Q _ a.property⟩
+  invFun x := ⟨(schurCoordinates A).symm (x : HC A), by
+    let d := ((finBasis ℝ B).constr ℝ).symm.trans (WithLp.linearEquiv 2 ℝ (Fin (finrank ℝ B) → ℝ)).symm
+    apply d.injective
+    rw [map_zero]
+    exact x.property⟩
+  left_inv a := Subtype.ext ((schurCoordinates A).symm_apply_apply _)
+  right_inv x := Subtype.ext ((schurCoordinates A).apply_symm_apply _)
+  map_add' a b := Subtype.ext (map_add _ _ _)
+  map_smul' t a := Subtype.ext (map_smul _ _ _)
+
+private def fixedRankOperatorKernelEquiv {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (D T : E →L[ℝ] H) (hp : (rankQBlockA D T).IsInvertible)
+    (hr : finrank ℝ T.ker = finrank ℝ D.ker) : D.ker ≃ₗ[ℝ] T.ker where
+  toFun x := ⟨rankQKernelGraph D T x,(rankQKernelGraph_mem_ker_iff D T hp x).mpr
+    (by rw [schur_zero_of_same_kernel_finrank D T hp hr]; simp)⟩
+  invFun y := rankQKernelProjection D (y : E)
+  left_inv x := rankQKernelProjection_graph D T x
+  right_inv y := Subtype.ext (rankQKernelGraph_projection_of_mem_ker D T hp y y.property)
+  map_add' x y := Subtype.ext (map_add _ _ _)
+  map_smul' t x := Subtype.ext (map_smul _ _ _)
+
+/-- The continued Schur vector in the differentiated equations is an
+isomorphism of the two actual algebraic kernels throughout this
+equal-rank pivot. -/
+def algebraicSchurKernelEquiv (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (hp : schurFramePivot Q F) (hr : finrank ℝ F.ker = finrank ℝ Q.ker) :
+    Q.ker ≃ₗ[ℝ] F.ker :=
+  (kernelSchurCoordinates Q).trans ((fixedRankOperatorKernelEquiv _ _ hp.1
+    ((kernelSchurCoordinates F).finrank_eq.symm.trans (hr.trans (kernelSchurCoordinates Q).finrank_eq))).trans
+    (kernelSchurCoordinates F).symm)
+
+theorem algebraicSchurKernelEquiv_apply (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (hp : schurFramePivot Q F) (hr : finrank ℝ F.ker = finrank ℝ Q.ker) (a : Q.ker) :
+    (algebraicSchurKernelEquiv Q F hp hr a : A) =
+      (cubicKernelCoordinatesEquiv A).symm (algebraicSchurKernelGraph Q F a) := rfl
+
+/-- Both continued bases evaluate the original held bilinear reading, also
+when its angular direction differs from the direction of the kernel. -/
+theorem continuedSchurFrameReading_at_equal_rank (Q F T : A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (hp : schurFramePivot Q F) (hl : finrank ℝ F.ker = finrank ℝ Q.ker)
+    (hr : finrank ℝ F.flip.ker = finrank ℝ Q.flip.ker) (a : Q.ker) (b : Q.flip.ker) :
+    continuedSchurFrameReading Q F T a b =
+      T (algebraicSchurKernelEquiv Q F hp hl a) (algebraicSchurKernelEquiv Q.flip F.flip ⟨hp.2,hp.1⟩ hr b) := by
+  rw [algebraicSchurKernelEquiv_apply,algebraicSchurKernelEquiv_apply]
+  rfl
+
 theorem schurFramePivot_self (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) : schurFramePivot Q Q := by
   constructor <;> rw [rankQBlockA_self] <;> exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
 

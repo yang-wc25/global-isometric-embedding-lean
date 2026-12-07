@@ -65,6 +65,16 @@ import CriticalEmbedding.SignedPencils.P04.MovingHostSublevel
 import CriticalEmbedding.SignedPencils.P04.MovingSpectralHostHit
 import CriticalEmbedding.SignedPencils.P04.GlobalSprayCubicDifferential
 
+import CriticalEmbedding.SignedPencils.P03.MeasuredCompressionElection
+import CriticalEmbedding.SignedPencils.P03.FiniteCubicDirectionAtlas
+import CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicJacobian
+import CriticalEmbedding.SignedPencils.P03.MovingMaterialCubicAxes
+import CriticalEmbedding.SignedPencils.P03.CompactSchurWitnessCover
+import CriticalEmbedding.SignedPencils.P03.OrderedSchurFrameAtlas
+import CriticalEmbedding.SignedPencils.P03.SchurMarkedDimension
+import CriticalEmbedding.SignedPencils.P04.NativeGaussianHost
+import CriticalEmbedding.SignedPencils.P04.NativeShapeFrames
+
 /-!
 # Signed-pencil mainline
 

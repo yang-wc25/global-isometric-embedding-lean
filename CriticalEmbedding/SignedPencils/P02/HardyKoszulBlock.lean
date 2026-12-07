@@ -184,6 +184,13 @@ theorem koszulCliffordVector_symmetric (v : ι → ℝ) (x y : KoszulFaceSpace �
   simp only [koszulCliffordVector,LinearMap.sum_apply,LinearMap.smul_apply,sum_inner,inner_sum,
     inner_smul_left,inner_smul_right,koszulClifford_symmetric,Complex.conj_ofReal]
 
+private theorem koszulCliffordVector_symmetric_of_apply (v : ι → ℝ)
+    (T : KoszulFaceSpace ι →L[ℂ] KoszulFaceSpace ι)
+    (hT : ∀ z : KoszulFaceSpace ι, T z = koszulCliffordVector v z) (x y : KoszulFaceSpace ι) :
+    inner ℂ (T x) y = inner ℂ x (T y) := by
+  rw [hT x,hT y]
+  exact koszulCliffordVector_symmetric (ι := ι) v x y
+
 def koszulFaceParity (s : KoszulFaces ι) : ℝ := ∏ k, bitSign (s k)
 
 theorem koszulFaceParity_pow (s : KoszulFaces ι) :
@@ -291,9 +298,9 @@ theorem hardyKoszulBlock_injective {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0)
   Function.LeftInverse.injective (hardyKoszulBlock_involution h)
 
 theorem hardyKoszulBlock_symmetric {m : ℕ} (γ : Fin m → ℕ) (x y : KoszulBlock γ) :
-    inner ℂ (hardyKoszulBlock γ x) y = inner ℂ x (hardyKoszulBlock γ y) := by
-  simp only [hardyKoszulBlock_at]
-  exact koszulCliffordVector_symmetric (koszulBlockWeight γ) x y
+    inner ℂ (hardyKoszulBlock γ x) y = inner ℂ x (hardyKoszulBlock γ y) :=
+  koszulCliffordVector_symmetric_of_apply (ι := KoszulSupport γ) (koszulBlockWeight γ)
+    (hardyKoszulBlock γ) (hardyKoszulBlock_at γ) x y
 
 theorem hardyKoszulBlock_norm {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) (x : KoszulBlock γ) :
     ‖hardyKoszulBlock γ x‖ = ‖x‖ := by

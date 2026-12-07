@@ -197,10 +197,10 @@ private def rowShapePair : X →ₗ[ℝ] Shape W C →ₗ[ℝ] Bil W C where
   map_add' x y := by ext T q v; change (T q : LinearMap.BilinForm ℝ X) (x+y) v = _; simp
   map_smul' c x := by ext T q v; change (T q : LinearMap.BilinForm ℝ X) (c • x) v = _; simp
 
-private abbrev JointSource :=
+abbrev JointSource :=
   CubicKernelCoordinates (Shape W C) × ((Fin G → CubicKernelCoordinates X) × SchurNormalArray G r)
 
-private def jointOrigin : JointSource (G := G) (r := r) W C :=
+def jointOrigin : JointSource (G := G) (r := r) W C :=
   (frameCenter W C,fun i => cubicKernelCoordinatesEquiv X (u i),Λ)
 
 private def movingPencilAt (z : JointSource (G := G) (r := r) W C) (i : Fin G) : Bil W C :=
@@ -222,17 +222,17 @@ def movingJointSchurEquations (z : JointSource (G := G) (r := r) W C) :=
   movingSchurFrameEquations W C P u L R z.2.2
     ((cubicKernelCoordinatesEquiv _).symm z.1) (fun i => (cubicKernelCoordinatesEquiv _).symm (z.2.1 i))
 
-private def movingJointDomain : Set (JointSource (G := G) (r := r) W C) :=
+def movingJointDomain : Set (JointSource (G := G) (r := r) W C) :=
   ⋂ i, {z | schurFramePivot (oldReading W C (u i)) (movingPencilAt W C z i)}
 
-private theorem movingJointDomain_open : IsOpen (movingJointDomain (r := r) W C u) := by
+theorem movingJointDomain_open : IsOpen (movingJointDomain (r := r) W C u) := by
   apply isOpen_iInter_of_finite
   intro i
   have h := (schurFramePivot_isOpen (oldReading W C (u i))).preimage
     (movingPencilAt_smooth (r := r) W C i).continuous
   simpa only [Set.preimage_setOf_eq,LinearEquiv.symm_apply_apply] using h
 
-private theorem movingJointDomain_origin : jointOrigin W C u Λ ∈ movingJointDomain W C u := by
+theorem movingJointDomain_origin : jointOrigin W C u Λ ∈ movingJointDomain W C u := by
   apply mem_iInter.mpr
   intro i
   change schurFramePivot (oldReading W C (u i)) (shapeReading W C
@@ -241,7 +241,7 @@ private theorem movingJointDomain_origin : jointOrigin W C u Λ ∈ movingJointD
   rw [LinearEquiv.symm_apply_apply,LinearEquiv.symm_apply_apply]
   exact schurFramePivot_self _
 
-private theorem movingJointEquations_smooth :
+theorem movingJointEquations_smooth :
     ContDiffOn ℝ ∞ (movingJointSchurEquations W C P u L R) (movingJointDomain (r := r) W C u) := by
   intro z hz
   have hp (i : Fin G) := mem_iInter.mp hz i
@@ -292,6 +292,30 @@ private theorem movingJointSchur_rank
     (fderiv ℝ (rawSchurEquations W C P u L R Λ) (frameCenter W C)).toLinearMap).range) at hr
   rw [LinearMap.range_comp,LinearEquiv.finrank_map_eq,← he,fderiv_comp _ (hc.differentiableAt (by simp)) hg] at hr
   exact hr.trans (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _))
+
+/-- Read each witness equation in the chosen basis of the tested plane
+at the undeformed frame, using the actual material rows. -/
+theorem movingJointSchur_center_witness
+    (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
+    (i : Fin G) (k : Fin (finrank ℝ P)) :
+    (movingJointSchurEquations W C P u L R (jointOrigin W C u Λ)).2 i k =
+      schurWitnessEquation W P (fun a => ((L i a : C.ker) : W)) (rightAt W C (u i)) (R i)
+        (Λ i) (finBasis ℝ P k) := by
+  rw [schurWitnessEquation_apply W P _ _ _ _ (fun a => hsym _) _]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro t _
+  apply congrArg (fun c : ℝ => Λ i a t * c)
+  let Q := oldReading W C (u i)
+  let z := jointOrigin W C u Λ
+  have hv : movingPencilAt W C z i = Q := by
+    simp only [z,jointOrigin,frameCenter,movingPencilAt,LinearEquiv.symm_apply_apply] <;> rfl
+  change continuedSchurFrameReading Q (movingPencilAt W C z i)
+    (shapeReading W C (finBasis ℝ P k : X) ((cubicKernelCoordinatesEquiv _).symm (frameCenter W C)))
+    (L i a) (R i t) = _
+  rw [hv,continuedSchurFrameReading_fixed _ _ _ _ _ (L i a).property (R i t).property]
+  simp only [frameCenter,LinearEquiv.symm_apply_apply] <;> rfl
 
 /-- One chart covers all nearby zeros in the jointly varying kernel frame,
 all G directions and every witness coefficient. Its source cost is

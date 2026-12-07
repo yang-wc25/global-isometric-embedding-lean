@@ -93,10 +93,10 @@ theorem hilbertDiagonal_basis (b : HilbertBasis ι ℂ H) (w : ι → ℝ) (hw :
   rw [b.repr.apply_symm_apply,map_smul,b.repr_self]
   apply lp.ext
   funext i
+  change (w i : ℂ) * lp.single 2 a (1 : ℂ) i = (w a : ℂ) * lp.single 2 a (1 : ℂ) i
   by_cases hi : i = a
-  · subst i
-    simp [boundedDiagonal_apply]
-  · simp [boundedDiagonal_apply,lp.single_apply_ne _ _ _ hi,hi]
+  · rw [hi]
+  · rw [lp.single_apply_ne _ _ _ hi,mul_zero,mul_zero]
 
 end HilbertDiagonal
 
@@ -187,7 +187,9 @@ theorem hardyCoordinateAdjoint_succ {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) (
     rw [inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K]
     have he : (hardyDegree a : ℂ) * (‖hardyMonomial (monomialUnitIndex i + a)‖ : ℂ)^2 =
         ((a i : ℂ) + 1) * (‖hardyMonomial a‖ : ℂ)^2 := by
-      exact_mod_cast sphereMonomialMoment_succ a i
+      have hreal : hardyDegree a * ‖hardyMonomial (monomialUnitIndex i+a)‖^2 =
+          ((a i : ℝ)+1) * ‖hardyMonomial a‖^2 := sphereMonomialMoment_succ a i
+      exact_mod_cast hreal
     unfold adjointWeight
     field_simp [Complex.ofReal_ne_zero.mpr (hardyDegree_pos hm a).ne'] <;>
       linear_combination he
@@ -233,60 +235,78 @@ private theorem split_monomial_index {m : ℕ} (a : Fin m → ℕ) (i : Fin m) :
       omega
     · simp [monomialUnitIndex,hk]
 
-private def hardyCommutatorAt {m : ℕ} (i j : Fin m) (a : Fin m → ℕ) : Prop :=
-  (hardyCoordinateShift i).adjoint (hardyMonomial (monomialUnitIndex j + a)) -
-    hardyCoordinateShift j ((hardyCoordinateShift i).adjoint (hardyMonomial a)) =
-      (hardyReciprocal a : ℂ) •
-        ((if i = j then hardyMonomial a else 0) -
-          hardyCoordinateShift j ((hardyCoordinateShift i).adjoint (hardyMonomial a)))
+private theorem adjointWeight_zeroIndex {m : ℕ} (a : Fin m → ℕ) (i : Fin m) (h : a i = 0) :
+    adjointWeight a i = (hardyReciprocal a : ℂ) := by
+  simp only [adjointWeight,hardyReciprocal,h,Nat.cast_zero,zero_add,Complex.ofReal_div,Complex.ofReal_one]
 
-private theorem hardyCommutatorAt_zero {m : ℕ} (hm : 0 < m) (i j : Fin m) (a : Fin m → ℕ)
-    (hi : a i = 0) : hardyCommutatorAt i j a := by
-  unfold hardyCommutatorAt
-  rw [hardyCoordinateAdjoint_zero hm a i hi,map_zero,sub_zero,sub_zero]
-  by_cases hij : i = j
+private theorem adjointWeight_difference {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) (i j : Fin m) :
+    adjointWeight (monomialUnitIndex j+a) i - adjointWeight a i =
+      (hardyReciprocal (monomialUnitIndex i+a) : ℂ) *
+        ((if i=j then (1 : ℂ) else 0) - adjointWeight a i) := by
+  have hd : (hardyDegree a : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hardyDegree_pos hm a).ne'
+  have hd' : (hardyDegree a : ℂ) + 1 ≠ 0 := by
+    exact_mod_cast (show hardyDegree a + 1 ≠ 0 by linarith [hardyDegree_pos hm a])
+  by_cases h : i=j
   · subst j
-    rw [if_pos rfl,hardyCoordinateAdjoint_succ hm]
-    have hs : adjointWeight a i = (hardyReciprocal a : ℂ) := by
-      simp only [adjointWeight,hardyReciprocal,hi,Nat.cast_zero,zero_add,Complex.ofReal_div,
-        Complex.ofReal_one]
-    rw [hs]
-  · have hz : (monomialUnitIndex j + a) i = 0 := by
-      simp only [Pi.add_apply,monomialUnitIndex,if_neg hij,hi,zero_add]
-    rw [hardyCoordinateAdjoint_zero hm _ i hz,if_neg hij,smul_zero]
+    simp only [adjointWeight,hardyReciprocal,hardyDegree_add_unit,Complex.ofReal_div,
+      Complex.ofReal_one,Complex.ofReal_add,Pi.add_apply,monomialUnitIndex,eq_self,if_true,
+      Nat.cast_add,Nat.cast_one]
+    field_simp [hd,hd'] <;> ring
+  · simp only [adjointWeight,hardyReciprocal,hardyDegree_add_unit,Complex.ofReal_div,
+      Complex.ofReal_one,Complex.ofReal_add,Pi.add_apply,monomialUnitIndex,if_neg h,zero_add]
+    field_simp [hd,hd'] <;> ring
 
-private theorem hardyCommutatorAt_succ {m : ℕ} (hm : 0 < m) (i j : Fin m) (b : Fin m → ℕ) :
-    hardyCommutatorAt i j (monomialUnitIndex i + b) := by
-  have hd : (hardyDegree b : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hardyDegree_pos hm b).ne'
-  have hd' : (hardyDegree b : ℂ) + 1 ≠ 0 := by
-    exact_mod_cast (show hardyDegree b + 1 ≠ 0 by linarith [hardyDegree_pos hm b])
-  unfold hardyCommutatorAt
-  rw [show monomialUnitIndex j + (monomialUnitIndex i + b) =
-      monomialUnitIndex i + (monomialUnitIndex j + b) from add_left_comm _ _ _,
-    hardyCoordinateAdjoint_succ hm,hardyCoordinateAdjoint_succ hm,map_smul,coordinateShift_monomial]
-  by_cases hij : i = j
+section MonomialOperators
+
+variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H] {m : ℕ}
+  (S A : Fin m → H →L[ℂ] H) (V : (Fin m → ℕ) → H)
+  (hS : ∀ j a, S j (V a) = V (monomialUnitIndex j+a))
+  (hA : ∀ i a, A i (V (monomialUnitIndex i+a)) = adjointWeight a i • V a)
+  (h₀ : ∀ i a, a i = 0 → A i (V a) = 0)
+
+private def monomialCommutatorAt (i j : Fin m) (a : Fin m → ℕ) : Prop :=
+  A i (V (monomialUnitIndex j+a)) - S j (A i (V a)) =
+    (hardyReciprocal a : ℂ) • ((if i=j then V a else 0) - S j (A i (V a)))
+
+include hA h₀ in
+private theorem monomialCommutator_zero (i j : Fin m) (a : Fin m → ℕ) (hi : a i = 0) :
+    monomialCommutatorAt S A V i j a := by
+  unfold monomialCommutatorAt
+  rw [h₀ i a hi,map_zero,sub_zero,sub_zero]
+  by_cases hij : i=j
   · subst j
-    rw [if_pos rfl]
-    have hs : adjointWeight (monomialUnitIndex i + b) i - adjointWeight b i =
-        (hardyReciprocal (monomialUnitIndex i + b) : ℂ) * (1 - adjointWeight b i) := by
-      simp only [adjointWeight,hardyReciprocal,hardyDegree_add_unit,Complex.ofReal_div,
-        Complex.ofReal_one,Complex.ofReal_add,Pi.add_apply,monomialUnitIndex,eq_self,if_true,
-        Nat.cast_add,Nat.cast_one]
-      field_simp [hd,hd'] <;> ring
-    calc
-      _ = (adjointWeight (monomialUnitIndex i + b) i - adjointWeight b i) •
-          hardyMonomial (monomialUnitIndex i + b) := (sub_smul _ _ _).symm
-      _ = _ := by rw [hs,mul_smul,sub_smul,one_smul]
-  · rw [if_neg hij,zero_sub]
-    have hs : adjointWeight (monomialUnitIndex j + b) i - adjointWeight b i =
-        -((hardyReciprocal (monomialUnitIndex i + b) : ℂ) * adjointWeight b i) := by
-      simp only [adjointWeight,hardyReciprocal,hardyDegree_add_unit,Complex.ofReal_div,
-        Complex.ofReal_one,Complex.ofReal_add,Pi.add_apply,monomialUnitIndex,if_neg hij,zero_add]
-      field_simp [hd,hd'] <;> ring
-    calc
-      _ = (adjointWeight (monomialUnitIndex j + b) i - adjointWeight b i) •
-          hardyMonomial (monomialUnitIndex j + b) := (sub_smul _ _ _).symm
-      _ = _ := by rw [hs,neg_smul,mul_smul,smul_neg]
+    rw [if_pos rfl,hA,adjointWeight_zeroIndex a i hi]
+  · have hz : (monomialUnitIndex j+a) i = 0 := by simp [monomialUnitIndex,hij,hi]
+    rw [if_neg hij,h₀ i _ hz,smul_zero]
+
+include hS hA in
+private theorem monomialCommutator_succ (hm : 0 < m) (i j : Fin m) (a : Fin m → ℕ) :
+    monomialCommutatorAt S A V i j (monomialUnitIndex i+a) := by
+  unfold monomialCommutatorAt
+  rw [add_left_comm (monomialUnitIndex j) (monomialUnitIndex i) a,
+    hA i (monomialUnitIndex j+a),hA i a,map_smul,hS j a,← sub_smul,
+    adjointWeight_difference hm a i j,mul_smul,sub_smul]
+  by_cases hij : i=j
+  · subst j
+    simp only [if_pos rfl,one_smul]
+  · simp only [if_neg hij,zero_smul]
+
+include hS hA h₀ in
+private theorem monomialCommutator_operators (hm : 0 < m) (D : H →L[ℂ] H)
+    (hD : ∀ a, D (V a) = (hardyReciprocal a : ℂ) • V a) (i j : Fin m) (a : Fin m → ℕ) :
+    (A i*S j - S j*A i) (V a) = (((if i=j then 1 else 0) - S j*A i)*D) (V a) := by
+  have h : monomialCommutatorAt S A V i j a := by
+    rcases split_monomial_index a i with h | ⟨b,rfl⟩
+    · exact monomialCommutator_zero S A V hA h₀ i j a h
+    · exact monomialCommutator_succ S A V hS hA hm i j b
+  rw [ContinuousLinearMap.mul_apply,hD,map_smul]
+  by_cases hij : i=j
+  · simpa only [monomialCommutatorAt,if_pos hij,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.mul_apply,hS,ContinuousLinearMap.one_apply] using h
+  · simpa only [monomialCommutatorAt,if_neg hij,ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.mul_apply,hS,ContinuousLinearMap.zero_apply] using h
+
+end MonomialOperators
 
 /-- Exact operator identity before passing to compact operators. -/
 theorem hardyCoordinate_commutator_factor {m : ℕ} (hm : 0 < m) (i j : Fin m) :
@@ -295,18 +315,11 @@ theorem hardyCoordinate_commutator_factor {m : ℕ} (hm : 0 < m) (i j : Fin m) :
       ((if i = j then 1 else 0) - hardyCoordinateShift j * (hardyCoordinateShift i).adjoint) *
         hardyInverseDegree hm := by
   apply hardy_operator_ext
-  intro a
-  have h : hardyCommutatorAt i j a := by
-    rcases split_monomial_index a i with h | ⟨b,hb⟩
-    · exact hardyCommutatorAt_zero hm i j a h
-    · rw [hb]
-      exact hardyCommutatorAt_succ hm i j b
-  rw [ContinuousLinearMap.mul_apply,hardyInverseDegree_monomial,map_smul]
-  by_cases hij : i = j
-  · simpa only [hardyCommutatorAt,if_pos hij,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.mul_apply,coordinateShift_monomial,ContinuousLinearMap.one_apply] using h
-  · simpa only [hardyCommutatorAt,if_neg hij,ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.mul_apply,coordinateShift_monomial,ContinuousLinearMap.zero_apply] using h
+  exact monomialCommutator_operators (H := sphereHardySpace m) hardyCoordinateShift
+    (fun k => (hardyCoordinateShift k).adjoint) hardyMonomial
+    (fun k a => coordinateShift_monomial a k) (fun k a => hardyCoordinateAdjoint_succ hm a k)
+    (fun k a ha => hardyCoordinateAdjoint_zero hm a k ha) hm (hardyInverseDegree hm)
+    (hardyInverseDegree_monomial hm) i j
 
 /-- Compact commutation of the actual compressed coordinate and adjoint. -/
 theorem hardyCoordinate_compactCommutes {m : ℕ} (hm : 0 < m) (i j : Fin m) :

@@ -237,9 +237,10 @@ theorem markedCovectorMap_apply {V : Type*} [AddCommGroup V] [Module ℝ V]
       held b + residualCovectorTable e Q β mask (weak b) velocity := by
   apply Matrix.ext
   intro i a
-  simp only [markedCovectorMap, LinearMap.add_apply, Matrix.add_apply, LinearMap.pi_apply,
-    LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply,
-    smul_eq_mul, residualCovectorTable]
+  change held b i a + (∑ j, (mask j * Q a (β j) (β j) * e.repr (β j) i) •
+    ((LinearMap.applyₗ (R := ℝ) (velocity j)).comp weak)) b =
+    held b i a + ∑ j, (mask j * weak b (velocity j) * Q a (β j) (β j)) * e.repr (β j) i
+  simp only [LinearMap.sum_apply,LinearMap.smul_apply,LinearMap.comp_apply,smul_eq_mul]
   congr 1
   apply Finset.sum_congr rfl
   intro j _

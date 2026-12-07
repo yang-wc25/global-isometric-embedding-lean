@@ -51,7 +51,7 @@ theorem cubicCombinationChart_covers (A : Fin 3 → CubicRankMatrix) (hA : ∀ i
     ext a b
     change (∑ k, c k • A k) b a = - ((∑ k, c k • A k) a b)
     have h (k) : A k b a = -(A k a b) := congrFun (congrFun (hA k) a) b
-    simp only [Finset.sum_apply,Matrix.smul_apply,smul_eq_mul,h,mul_neg,Finset.sum_neg_distrib]
+    simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,h,mul_neg,Finset.sum_neg_distrib]
   obtain ⟨e,p,he⟩ := cubicAlternatingRankChart_covers M hm hr
   let v := fun k => (c i)⁻¹ * c (i.succAbove k)
   let z := fun k => alternatingCubicEntries (A (i.succAbove k))
@@ -69,7 +69,7 @@ theorem cubicCombinationChart_covers (A : Fin 3 → CubicRankMatrix) (hA : ∀ i
   have hM : M a b = c i * A i a b + ∑ t : Fin 2, c (i.succAbove t) * A (i.succAbove t) a b := by
     unfold M
     rw [Fin.sum_univ_succAbove (fun s => c s • A s) i]
-    simp only [Matrix.add_apply,Finset.sum_apply,Matrix.smul_apply,smul_eq_mul]
+    simp only [Matrix.add_apply,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   rw [hp',hM]
   simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
   change (c i)⁻¹ * (c i * A i a b + ∑ t : Fin 2, c (i.succAbove t) * A (i.succAbove t) a b) -
@@ -98,14 +98,22 @@ theorem cubicCombinationChart_smooth (i : Fin 3) (e : CubicPairPivot) :
           ((contDiff_apply ℝ (fun _ : Fin b.val => ℝ) k).comp
             ((contDiff_apply ℝ (fun j : Fin 96 => Fin j.val → ℝ) b).comp
               ((contDiff_apply ℝ (fun _ : Fin 2 => CubicAlternatingCoordinates) t).comp contDiff_snd.fst))))
-  · change ContDiff ℝ ∞ (fun w : CubicCombinationParameters => i.insertNth _ w.2.1 (i.succAbove t))
-    simp only [Fin.insertNth_apply_succAbove]
+  · simp only [cubicCombinationChart,Fin.insertNth_apply_succAbove]
     exact (contDiff_apply ℝ (fun _ : Fin 2 => CubicAlternatingCoordinates) t).comp contDiff_snd.fst
 
 theorem cubicCombinationChart_codimension :
     finrank ℝ CubicCombinationParameters + 4369 = finrank ℝ (Fin 3 → CubicAlternatingCoordinates) := by
-  simp [CubicCombinationParameters,Module.finrank_prod,Module.finrank_pi_fintype,
-    cubicAlternatingCoordinates_dimension,cubicAlternatingRankChart_dimension]
+  have coords (n : ℕ) : finrank ℝ (Fin n → CubicAlternatingCoordinates) = n * 4560 := by
+    rw [Module.finrank_pi_fintype]
+    change (∑ _i : Fin n, finrank ℝ CubicAlternatingCoordinates) = n * 4560
+    simp only [cubicAlternatingCoordinates_dimension,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have hsrc : finrank ℝ CubicCombinationParameters =
+      finrank ℝ (Fin 2 → ℝ) + (finrank ℝ (Fin 2 → CubicAlternatingCoordinates) + finrank ℝ CubicPairParameters) := by
+    change finrank ℝ ((Fin 2 → ℝ) × ((Fin 2 → CubicAlternatingCoordinates) × CubicPairParameters)) = _
+    calc
+      _ = finrank ℝ (Fin 2 → ℝ) + finrank ℝ ((Fin 2 → CubicAlternatingCoordinates) × CubicPairParameters) := by rw [Module.finrank_prod]
+      _ = _ := congrArg (finrank ℝ (Fin 2 → ℝ) + ·) (by rw [Module.finrank_prod])
+  rw [hsrc,coords,coords,Module.finrank_fin_fun,cubicAlternatingRankChart_dimension] <;> norm_num
 
 /-- The unused three alternating matrices are the free factors in the
 symmetric failure, and the unused symmetric matrix is the free factor in
@@ -129,9 +137,12 @@ theorem cubicSymmetricFailureTarget_codimension {r : ℕ} (hr : r ≤ 8) (i : Sy
 theorem cubicCombinationFailureTarget_codimension :
     finrank ℝ (CubicSymmetricCoordinates × CubicCombinationParameters) + 4369 = finrank ℝ CubicStructuredTarget := by
   change _ = finrank ℝ (CubicSymmetricCoordinates × (Fin 3 → CubicAlternatingCoordinates))
-  rw [Module.finrank_prod,Module.finrank_prod]
-  have := cubicCombinationChart_codimension
-  omega
+  calc
+    _ = (finrank ℝ CubicSymmetricCoordinates + finrank ℝ CubicCombinationParameters) + 4369 :=
+      congrArg (· + 4369) (by rw [Module.finrank_prod])
+    _ = finrank ℝ CubicSymmetricCoordinates + finrank ℝ (Fin 3 → CubicAlternatingCoordinates) := by
+      rw [Nat.add_assoc,cubicCombinationChart_codimension]
+    _ = _ := by symm; rw [Module.finrank_prod]
 
 end CriticalEmbedding.SignedPencils.P04
 

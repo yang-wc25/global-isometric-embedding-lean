@@ -74,7 +74,8 @@ theorem rankKernelGraph_hasFDerivAt_self (B : W →L[ℝ] E) :
   let post := ContinuousLinearMap.compL ℝ B.ker B.range W (rankQRangeSection B)
   have h := (hasFDerivAt_const (𝕜 := ℝ) B.ker.subtypeL B).sub
     (post.hasFDerivAt.comp B hprod)
-  simpa only [zero_sub] using h
+  rw [zero_sub] at h
+  exact h
 
 def kernelRestrictionDifferential (B : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     (W →L[ℝ] E) →L[ℝ] (B.ker →L[ℝ] Z) :=
@@ -104,7 +105,8 @@ theorem kernelRestrictionDifferential_rank_lower (B : W →L[ℝ] E) (R : W →L
     (hzero : R.domRestrict B.ker = 0) :
     finrank ℝ B.ker * finrank ℝ R.range ≤ finrank ℝ (kernelRestrictionDifferential B R).range := by
   let T := R.rangeRestrict.comp (rankQRangeSection B)
-  obtain ⟨S,hS⟩ := T.exists_rightInverse_of_surjective (evaluation_range_section_surjective B R hzero)
+  obtain ⟨S,hS⟩ := T.exists_rightInverse_of_surjective
+    (LinearMap.range_eq_top.mpr (evaluation_range_section_surjective B R hzero))
   let embed : (B.ker →L[ℝ] R.range) →L[ℝ] (B.ker →L[ℝ] Z) :=
     ContinuousLinearMap.compL ℝ B.ker R.range Z R.range.subtypeL
   have hinj : Function.Injective embed := by

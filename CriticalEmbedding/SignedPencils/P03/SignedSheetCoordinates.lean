@@ -160,6 +160,55 @@ theorem guarded_transverse_exact_corank_arc
   filter_upwards [hcorank,hnear.filter_mono nhdsWithin_le_nhds] with t ht hg
   exact ⟨ht,hg.1,hg.2⟩
 
+/-- The sheet construction for an arbitrary linear operator pencil and
+continuous scalar sign reading. All calculations stay in fixed spaces. -/
+theorem affine_pencil_exact_corank_local_sheet
+    {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {r : ℕ} (A : V →L[ℝ] (V →L[ℝ] W)) (ξ : V) (P : Submodule ℝ V)
+    (value : V → ℝ) (hvalue : Continuous value)
+    (hsquare : finrank ℝ V = finrank ℝ W)
+    (hsign : 0 < value ξ) (hker : finrank ℝ (A ξ).ker = r)
+    (hn : Function.Surjective ((rankQNormalBlock (A ξ)).comp (A.comp P.subtypeL))) :
+    ∃ d : ℕ, d + r*r = finrank ℝ P ∧
+      ∃ (φ : (Fin d → ℝ) → P) (read : P →L[ℝ] (Fin d → ℝ))
+        (U : Set (Fin d → ℝ)) (O : Set P),
+        IsOpen U ∧ 0 ∈ U ∧ IsOpen O ∧ 0 ∈ O ∧ φ 0 = 0 ∧ AnalyticOnNhd ℝ φ U ∧
+        BijOn φ U (O ∩ {p : P | finrank ℝ (A (ξ + p)).ker = r}) ∧
+        (∀ y ∈ U, read (φ y) = y) ∧
+        (∀ p ∈ O, finrank ℝ (A (ξ + p)).ker = r → φ (read p) = p) ∧
+        ∀ p ∈ O, 0 < value (ξ + p) ∧
+          Function.Surjective ((rankQNormalBlock (A (ξ + p))).comp (A.comp P.subtypeL)) := by
+  let B := A ξ
+  let D := A.comp P.subtypeL
+  let shift : P → V := fun p => ξ + (p : V)
+  have heq (p : P) : A (shift p) = B + D p := map_add A ξ (p : V)
+  let G := {p : P | 0 < value (shift p) ∧
+    Function.Surjective ((rankQNormalBlock (A (shift p))).comp D)}
+  have hshift : Continuous shift := continuous_const.add P.subtypeL.continuous
+  have hGopen : IsOpen G := (isOpen_Ioi.preimage (hvalue.comp hshift)).inter
+    ((isOpen_surjective_angular_normal D).preimage (A.continuous.comp hshift))
+  have hbase : shift 0 = ξ := by simp only [shift,Submodule.coe_zero,add_zero]
+  have hG0 : (0 : P) ∈ G := by
+    change 0 < value (shift 0) ∧ Function.Surjective ((rankQNormalBlock (A (shift 0))).comp D)
+    rw [hbase]
+    exact ⟨hsign,hn⟩
+  obtain ⟨d,hdim,φ,read,U,O,hU,hUzero,hO,hOzero,hguard,hφ,han,hbij,hread,hback⟩ :=
+    exists_exact_corank_sheet_coordinates B hsquare hker D hn G (hGopen.mem_nhds hG0)
+  have hlocus : {p : P | finrank ℝ (B + D p).ker = r} =
+      {p : P | finrank ℝ (A (ξ + p)).ker = r} := by
+    ext p
+    rw [← heq p]
+  refine ⟨d,hdim,φ,read,U,O,hU,hUzero,hO,hOzero,hφ,han,?_,hread,?_,?_⟩
+  · rw [← hlocus]
+    exact hbij
+  · intro p hp hr
+    apply hback p hp
+    rw [← heq p]
+    exact hr
+  · intro p hp
+    exact hguard hp
+
 /-- A single physical exact-corank point has coordinates on its whole
 local rank stratum, with the sign and its genuine normal map retained. -/
 theorem physical_exact_corank_local_sheet
@@ -183,43 +232,18 @@ theorem physical_exact_corank_local_sheet
         ∀ p ∈ O, 0 < s * mixedStressPencil j C (ξ + p) (ξ + p) τ ∧
           Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ + p))).comp
             ((mixedStressRieszPencil j C).comp P.subtypeL)) := by
-  let B := mixedStressRieszPencil j C ξ
-  let D := (mixedStressRieszPencil j C).comp P.subtypeL
-  let ξ' (p : P) := ξ + (p : StrongDual ℝ X)
-  have heq (p : P) : mixedStressRieszPencil j C (ξ' p) = B + D p := by
-    change mixedStressRieszPencil j C (ξ + (p : StrongDual ℝ X)) = _
-    exact map_add (mixedStressRieszPencil j C) ξ (p : StrongDual ℝ X)
-  have hk (p : P) : finrank ℝ (B + D p).ker = finrank ℝ (mixedStressPencil j C (ξ' p)).ker := by
-    rw [← heq, mixedStressRieszPencil_ker]
-  have hBr : finrank ℝ B.ker = r := by
-    change finrank ℝ (mixedStressRieszPencil j C ξ).ker = r
+  have hk : finrank ℝ (mixedStressRieszPencil j C ξ).ker = r := by
     rw [mixedStressRieszPencil_ker]
     exact hker
-  let G := {p : P | 0 < s * mixedStressPencil j C (ξ' p) (ξ' p) τ ∧
-    Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ' p))).comp D)}
-  have hξ : Continuous ξ' := continuous_const.add P.subtypeL.continuous
-  have hs : Continuous (fun p => s * mixedStressPencil j C (ξ' p) (ξ' p) τ) :=
-    continuous_const.mul ((((mixedStressAngularPencil j C).continuous.comp hξ).clm_apply hξ).clm_apply
-      continuous_const)
-  have hGopen : IsOpen G := (isOpen_Ioi.preimage hs).inter
-    ((isOpen_surjective_angular_normal D).preimage ((mixedStressRieszPencil j C).continuous.comp hξ))
-  have hG0 : (0 : P) ∈ G := by
-    change 0 < s * mixedStressPencil j C (ξ' 0) (ξ' 0) τ ∧ _
-    have hbase : ξ' 0 = ξ := by simp [ξ']
-    simpa only [hbase] using And.intro hsign hn
-  obtain ⟨d, hdim', φ, read, U, O, hU, hU₀, hO, hO₀, hguard, hφ, han, hbij, hread, hback⟩ :=
-    exists_exact_corank_sheet_coordinates B hsquare hBr D hn G (hGopen.mem_nhds hG0)
-  have hlocus : {p : P | finrank ℝ (B + D p).ker = r} =
-      {p : P | finrank ℝ (mixedStressPencil j C (ξ' p)).ker = r} :=
-    Set.ext fun p => by
-      change finrank ℝ (B + D p).ker = r ↔ finrank ℝ (mixedStressPencil j C (ξ' p)).ker = r
-      rw [hk p]
-  refine ⟨d, hdim', φ, read, U, O, hU, hU₀, hO, hO₀, hφ, han, ?_, hread,
-    fun p hp hpker => hback p hp ((hk p).trans hpker), fun _ hp => hguard hp⟩
-  simpa only [hlocus] using hbij
+  let value : StrongDual ℝ X → ℝ := fun v => s * mixedStressPencil j C v v τ
+  have hvalue : Continuous value :=
+    continuous_const.mul (((mixedStressAngularPencil j C).continuous.clm_apply
+      continuous_id).clm_apply continuous_const)
+  have h := affine_pencil_exact_corank_local_sheet (mixedStressRieszPencil j C) ξ P
+    value hvalue hsquare hsign hk hn
+  simp only [mixedStressRieszPencil_ker] at h
+  exact h
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 800000 in
 /-- The signed physical sheet obtained from the high node is an actual
 open patch in the allowed real affine plane. Each sufficiently small
 nonzero opening has a chart on *all* local ordinary or higher exact-r
@@ -258,35 +282,12 @@ theorem physical_signed_exact_corank_sheet_coordinates
   have hdual : finrank ℝ (StrongDual ℝ X) = finrank ℝ X :=
     dualEquiv.symm.finrank_eq.trans Subspace.dual_finrank_eq
   have hsquare : finrank ℝ (StrongDual ℝ X) = finrank ℝ C.ker := by omega
-  let B₀ := mixedStressRieszPencil j C ξ₀
-  let D₀ := (mixedStressRieszPencil j C).comp P.subtypeL
-  have hB₀ : finrank ℝ B₀.ker = k := by
-    change finrank ℝ (mixedStressRieszPencil j C ξ₀).ker = k
-    rw [mixedStressRieszPencil_ker]
-    exact hhigh
-  have hD₀ : Function.Surjective ((rankQNormalBlock B₀).comp D₀) := hn
-  let θ : P → StrongDual ℝ X := fun p => ξ₀ + (p : StrongDual ℝ X)
-  have hθ : Continuous θ := continuous_const.add P.subtypeL.continuous
-  let signValue : P → ℝ := fun p => s * mixedStressPencil j C (θ p) (θ p) τ
-  have hsignValue : Continuous signValue :=
-    continuous_const.mul ((((mixedStressAngularPencil j C).continuous.comp hθ).clm_apply hθ).clm_apply
-      continuous_const)
-  have hpositive : 0 < signValue 0 := by
-    simpa only [signValue,θ,Submodule.coe_zero,add_zero] using hsign
-  let G₀ := signValue ⁻¹' Set.Ioi 0
-  have hG₀ : G₀ ∈ 𝓝 (0 : P) := (isOpen_Ioi.preimage hsignValue).mem_nhds hpositive
-  have hoperator (p : P) : B₀ + D₀ p = mixedStressRieszPencil j C (θ p) :=
-    (map_add (mixedStressRieszPencil j C) ξ₀ (p : StrongDual ℝ X)).symm
-  obtain ⟨γ,hγ,ha,hnear⟩ :=
-    guarded_transverse_exact_corank_arc hr B₀ hsquare hB₀ D₀ hD₀ G₀ hG₀
-  refine ⟨γ, hγ, ha, ?_⟩
+  obtain ⟨γ,hzero,hanalytic,hnear⟩ := physical_signed_transverse_exact_corank_arc
+    hr j C hC hdim ξ₀ P.subtypeL τ s hsign hhigh hn
+  refine ⟨γ,hzero,hanalytic,?_⟩
   filter_upwards [hnear] with t ht
-  obtain ⟨hker, hpos, htrans⟩ := ht
-  rw [hoperator,mixedStressRieszPencil_ker] at hker
-  rw [hoperator] at htrans
-  change 0 < s * mixedStressPencil j C (θ (γ t)) (θ (γ t)) τ at hpos
   exact physical_exact_corank_local_sheet j C (ξ₀ + (γ t : StrongDual ℝ X)) P τ s
-    hsquare hpos hker htrans
+    hsquare ht.2.1 ht.1 ht.2.2
 
 end CriticalEmbedding.SignedPencils.P03
 

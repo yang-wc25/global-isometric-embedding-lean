@@ -47,11 +47,11 @@ def ActualGaussianSpectralMark (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S
 central angle has the fixed ordinary host and four real angular pivots.
 The same quadratic irrational and divisor reserve hold throughout the
 joint neighborhood of full jets and opening sizes. -/
-theorem exists_moving_gaussian_mark_in_guard (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+theorem exists_moving_gaussian_mark_with_guard (good : P → Prop) (j : S ≃ₗ[ℝ] SymmetricSquare V)
     (metric : S ≃L[ℝ] StrongDual ℝ S) (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
     (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) (U : Set P)
     (hosts : ∀ x ∈ U, finrank ℝ (mixedStressPencil j C (chart (1,x))).ker = 2 →
-      AmbientOrdinaryJetHost r j C chart σ sign x)
+      good x)
     (b₀ : Fin 2 → StrongDual ℝ V) (δ : ℝ)
     (win : FullShapeSpectralWindow j metric e C dC (chart (1,0)) (affineAngularSlice chart slice)
       σ sign b₀ δ ((fun v => (chart.symm v).2) ⁻¹' U)) :
@@ -60,7 +60,7 @@ theorem exists_moving_gaussian_mark_in_guard (r : ℕ) (j : S ≃ₗ[ℝ] Symmet
       let o := ((C,dC),s)
       let x := fun y => slice (p (y,τ y))
       0 < s ∧ 0 < k ∧ ContDiffAt ℝ ∞ τ o ∧ ContDiffAt ℝ ∞ x o ∧
-      AmbientOrdinaryJetHost r j C chart σ sign (x o) ∧
+      good (x o) ∧
       Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,x o)))).comp
         ((mixedStressRieszPencil j C).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))) ∧
       ∃ b : J × ℝ → Fin 2 → StrongDual ℝ V, ∃ Q : J × ℝ → Fin 2 → S, ∃ g : J × ℝ → ℂ,
@@ -121,6 +121,31 @@ theorem exists_moving_gaussian_mark_in_guard (r : ℕ) (j : S ≃ₗ[ℝ] Symmet
       ((mixedStressRieszPencil j C).comp D)) := hang (tick o) ▸ hn
   obtain ⟨v,hv⟩ := hn' M
   exact ⟨slice v,hv⟩
+
+theorem exists_moving_gaussian_mark_in_guard (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (C : S →L[ℝ] N) (dC : V →L[ℝ] S →L[ℝ] N) (e : Basis ι ℝ V)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (slice : K →L[ℝ] P) (σ : C.ker) (sign : ℝ) (U : Set P)
+    (hosts : ∀ x ∈ U, finrank ℝ (mixedStressPencil j C (chart (1,x))).ker = 2 →
+      AmbientOrdinaryJetHost r j C chart σ sign x)
+    (b₀ : Fin 2 → StrongDual ℝ V) (δ : ℝ)
+    (win : FullShapeSpectralWindow j metric e C dC (chart (1,0)) (affineAngularSlice chart slice)
+      σ sign b₀ δ ((fun v => (chart.symm v).2) ⁻¹' U)) :
+    let J := (S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N)
+    ∃ p : (J × ℝ) × ℝ → K, ∃ τ : J × ℝ → ℝ, ∃ s k : ℝ, ∃ q : ℚ,
+      let o := ((C,dC),s)
+      let x := fun y => slice (p (y,τ y))
+      0 < s ∧ 0 < k ∧ ContDiffAt ℝ ∞ τ o ∧ ContDiffAt ℝ ∞ x o ∧
+      AmbientOrdinaryJetHost r j C chart σ sign (x o) ∧
+      Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,x o)))).comp
+        ((mixedStressRieszPencil j C).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))) ∧
+      ∃ b : J × ℝ → Fin 2 → StrongDual ℝ V, ∃ Q : J × ℝ → Fin 2 → S, ∃ g : J × ℝ → ℂ,
+        ∃ H : J × ℝ → Matrix ι ι ℂ,
+        ∀ᶠ y in 𝓝 o, ContDiffAt ℝ ∞ τ y ∧ ContDiffAt ℝ ∞ x y ∧
+          (∀ i, ContDiffAt ℝ ∞ (fun w => b w i) y ∧ ContDiffAt ℝ ∞ (fun w => Q w i) y) ∧
+          ContDiffAt ℝ ∞ g y ∧ ContDiffAt ℝ ∞ H y ∧
+          ActualGaussianSpectralMark j metric e y.1 (chart (1,x y)) q k (b y) (Q y) (g y) (H y) :=
+  exists_moving_gaussian_mark_with_guard (AmbientOrdinaryJetHost r j C chart σ sign) j metric C dC e
+    chart slice σ sign U hosts b₀ δ win
 
 /-- One angular chart contains the actual Gaussian spectral mark of every
 nearby complete shape jet and opening size. Both the all-quadratic sublevel
