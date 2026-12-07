@@ -3818,7 +3818,7 @@
         }
       },
       "physical_early_zero_price_extension": {
-        "status": "Exact head frozen before proof bodies; canonical twenty-four-export Lean source unchanged by this freeze.",
+        "status": "Exact frozen head now has a complete 72-line proof body prepared for the same canonical module; pending combined physical price publication, no native acceptance.",
         "reuse_ref": "6e95b38d8eec027c87e29e25b7859f6327084261",
         "public_name": "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_norm_bound",
         "public_lean_interface": "theorem exists_physicalMixedSite_demand_norm_bound\n    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]\n    (A : BufferedScalarAtlas ι n M) :\n    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧\n      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})\n        (hs : (s : ℝ) ≤ 1) (block : TransferBlock) (g : Reference.Draft.Metric n M)\n        (Fstar : M → E (criticalDim n))\n        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)\n        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))\n        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),\n        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar\n          p.position ((s:ℝ)*μ) p.amplitude p.width →\n        2*(p.width*p.amplitude^block.ε) ≤ A.radius →\n        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine\n          smallFine p phase wavelength\n        ∀ (i : ι) (z : E n), z ∈ site.obs i →\n          ‖chartTensorField (site.chart i) site.demand.val z‖ ≤ Cₜ",
@@ -3890,7 +3890,76 @@
           "No outgoing-reader bound, late scalar lower bound, fine-target identification or global guard support is silently substituted.",
           "Theorem1, whole build and all expanded MTJ exports remain OPEN/unverified natively."
         ],
-        "native_status": "Only the original six-export upstream FAIL is actual; no repeat against unchanged source blockers and no acceptance claimed."
+        "native_status": "Only the original six-export upstream FAIL is actual; no repeat against unchanged source blockers and no acceptance claimed.",
+        "interface_freeze_commit": "63a8a7a3da0e2caa17e74cfc944e40c451936a0f",
+        "claim_comment": 7495747079
+      },
+      "physical_early_high_price_extension": {
+        "status": "Exact public head frozen before its proof body; first twenty-four canonical exports unchanged.",
+        "reuse_ref": "c90d2a835b275f18547d7adbcf2db3dee42cdb2a",
+        "public_name": "CriticalEmbedding.Endpoint.exists_physicalMixedSite_demand_forcingJet_bound",
+        "public_lean_interface": "theorem exists_physicalMixedSite_demand_forcingJet_bound\n    {n : ℕ} {M ι κ : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [Fintype ι]\n    (A : BufferedScalarAtlas ι n M) (M₀ N : ℕ) :\n    ∃ Cₜ : ℝ, 0 ≤ Cₜ ∧\n      ∀ (win : MixedPriceGeometry A) (c : ι → E n) (s : {t : ℝ // 0 < t})\n        (hs : (s : ℝ) ≤ 1) (block : TransferBlock), block.grade = M₀ →\n      ∀ (g : Reference.Draft.Metric n M) (Fstar : M → E (criticalDim n))\n        (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) ∞ Fstar)\n        (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (r : ℕ) (fine : ℝ) (hfine : 0 ≤ fine)\n        (smallFine : 2*fine ≤ blockExponent r/4096) (p : PhysicalIterationState (n:=n) (M:=M))\n        (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ),\n        StandardPhysicalClass (TransferAtlas.ofBufferedScalarAtlas A c s hs) block g Fstar\n          p.position ((s:ℝ)*μ) p.amplitude p.width →\n        2*(p.width*p.amplitude^block.ε) ≤ A.radius →\n        let site := physicalMixedSite A win c s hs block g Fstar hF μ hμ hμ₁ r fine hfine\n          smallFine p phase wavelength\n        ∀ (v : {t : ℝ // 0 < t}), (v : ℝ) ≤ p.width*p.amplitude^block.ε → ∀ i : ι,\n          ForcingJet N v (site.chart i).target (site.obs i)\n            (chartTensorField (site.chart i) site.demand.val) Cₜ",
+        "actual_gap": "The uncut degree-zero primitive unit must precede late physical state/mesh/amplitude choices. The existing target theorem uses late PhysicalCorrectionOrderAt and exitGainPrice with block fields. Buy the same Q.2 high fee instead from only the early atlas, selected kernel grade and finite observation order, before the rest of the block or the physical state.",
+        "dag": [
+          {
+            "id": "MTJ1.HIGH.EARLY",
+            "depends": [
+              "BufferedScalarAtlas.exists_native_observation_prices (N+1)",
+              "fixed actual smoothingKernel n M0",
+              "kernelJetBudget",
+              "tensorAtlasGainCost_nonneg"
+            ],
+            "goal": "Buy a single finite sum of nonnegative actual tensor costs before block fields, state, chart origins, scales and widths.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.HIGH.MODEL",
+            "depends": [
+              "StandardPhysicalClass.tensor at zero",
+              "atlasTaylorWindow_spec actual unit plateau and buffer",
+              "smoothingKernel_high_jet_bound with base=0",
+              "actual width w<=1"
+            ],
+            "goal": "Every original raw convolution derivative of order k<=j is bounded by (w^-1)^j times the actual kernelJetBudget j. Use only the genuine plateau on V, not a nonexistent global cutoff-norm field.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.HIGH.ASSEMBLY",
+            "depends": [
+              "MTJ1.HIGH.MODEL",
+              "maximalChartTensorSmoothing_jet_le_of_model",
+              "same Q.2 identity",
+              "smoothedCorrectionPair_spec",
+              "chartTensorField_contDiffOn"
+            ],
+            "goal": "The true site.demand is infinity smooth on the full original chart target. Each j<=N has the actual early tensor cost times w^-j on the original observation support.",
+            "status": "Interface frozen; proof body pending."
+          },
+          {
+            "id": "MTJ1.HIGH.WEIGHT",
+            "depends": [
+              "MTJ1.HIGH.EARLY",
+              "MTJ1.HIGH.ASSEMBLY",
+              "actual positive v<=w"
+            ],
+            "goal": "Cancel exactly j powers of the same physical native width and obtain ForcingJet N v on target/obs. Restrict its smooth domain with D.inside and its samples to the actual D intersection grid.",
+            "status": "Interface frozen; proof body pending."
+          }
+        ],
+        "quantifier_notes": [
+          "A, kernel grade M0 and N are the only explicit early inputs; the actual block comes later with grade=M0. Its other derivative prices and comparison budgets do not enter the fee.",
+          "N=0 is allowed, but this grade-dependent theorem does not replace the earlier grade-independent low fee when buying the positive scalar before M0.",
+          "w=p.width*p.amplitude^block.epsilon is the original pair width. Positivity and w<=1 follow from actual state fields and block.epsilon_pos; only the true v<=w and original buffer remain premises.",
+          "Output smoothness is on the entire original chart target, and the numeric budget is on its original observation support. No NormalMeanChart is substituted.",
+          "No late source, correction, rho, comparison-map price, extra CompactSpace M or global cutoff bound is assumed."
+        ],
+        "reuse_boundary": "maximalChartTensorSmoothing_high_gain and smoothedCorrectionPair_high_budgets additionally require a global absolute cutoff bound. BufferedScalarAtlas only gives the actual unit plateau, so reuse their underlying existing model assembly and smoothingKernel_high_jet_bound directly on the original plateau. Do not introduce a new generic convolution theorem.",
+        "roles": {
+          "proof": "Whole physical same-pair theorem and complete early-price assembly.",
+          "reuse_bridge": "True plateau-based model high jets, finite kernel budget and original weighted cancellation.",
+          "audit": "Early kernel-grade quantifier and actual normal-grid primitive consumer; preserve all original template/geometry obligations."
+        },
+        "native_status": "No native execution yet; source and all prior expanded MTJ exports remain pending behind the unchanged known ancestors."
       }
     }
   ],

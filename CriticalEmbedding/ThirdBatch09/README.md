@@ -2567,3 +2567,54 @@ additional path, source record, reverse C import, runtime or team is
 introduced. The pending B scope is untouched. All twenty-four prior
 MTJ exports remain natively unverified; main theorem and whole build
 remain OPEN.
+
+## MTJ1 next actual producer: finite high prices before the physical block
+
+The complete head exists_physicalMixedSite_demand_forcingJet_bound
+is frozen in physical_early_high_price_extension of the existing
+dependencies.json before its proof body. The previous low head was
+frozen at 63a8a7a3da0e2caa17e74cfc944e40c451936a0f, Issue 3 comment
+7495747079; its complete body is ready for the same combined
+physical-price publication. The current canonical Lean source still
+contains twenty-four exports.
+
+Fix only the original atlas A, actual kernel grade M0 and observation
+order N before buying this high fee. Every other block field and each
+physical state is later; the block must have precisely grade M0.
+The actual A.exists_native_observation_prices (N+1) and the same
+kernelJetBudget provide a finite sum of the true tensorAtlasGainCost
+through N. No late PhysicalCorrectionOrderAt or exitGainPrice is
+used to backfill the preinstalled primitive unit.
+
+There is a real reuse restriction. The existing maximal tensor high
+gain theorem and the coupled high budget theorem assume that the
+cutoff has absolute value at most one everywhere. A supplied
+BufferedScalarAtlas does not contain that field. Its actual buffered
+unit plateau suffices instead for the existing
+smoothingKernel_high_jet_bound with base zero, followed by
+maximalChartTensorSmoothing_jet_le_of_model. This directly reuses the
+original convolution and assembly without adding the missing premise
+or replacing the original cutoff.
+
+The same standard.tensor zero row controls the original input on
+those actual plateau windows. Each kernel derivative is paid by the
+original finite kernelJetBudget. The state and block exponent give
+0<w<=1 for w=p.width*p.amplitude^block.epsilon. For the actual requested
+v<=w, multiplying the jth derivative by v^j cancels the actual w^-j
+loss. The output is infinity smooth on the entire same chart target
+and has its numerical budget on site.obs, for every j<=N.
+
+This lets the original normal chart restrict smoothness by D.inside
+and numbers to its intersection with the actual grid body. It does
+not identify the later fine target with site.demand. The earlier low
+price remains necessary to buy Cstar before the kernel grade; the
+new high price then enters the same degree-zero difference fee after
+N and the actual slow table are fixed. The original uniform material
+columns/readout/mask/guard tables, menu template and positive margin
+are still required. The opposite stress-reader price and row floors
+remain separate original geometry inputs.
+
+No new public source record, path, import, runtime or team is used.
+The original three agents continue this complete physical producer
+and its actual primitive consumer. All expanded exports remain
+natively unverified; Theorem1 and whole build remain OPEN.
