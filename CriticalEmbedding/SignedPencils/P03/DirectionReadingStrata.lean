@@ -36,7 +36,7 @@ private theorem direction_mem_radical_of_parallel
   rw [← ht] at hm
   simpa [smul_smul,ht0] using hm
 
-private theorem parallel_quadratic_branch_dimension
+theorem parallel_quadratic_branch_dimension
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     (hC : Function.Surjective C) (hW : finrank ℝ W = 2*finrank ℝ X-1)
     (hsym : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
@@ -135,7 +135,7 @@ local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 def materialDirectionReading (u b : X) : Module.Dual ℝ W :=
   ((W.subtype.flip u).flip b)
 
-private theorem materialDirectionReading_mem_iff
+theorem materialDirectionReading_mem_iff
     (L : Submodule ℝ (Module.Dual ℝ W)) (u b : X) :
     materialDirectionReading W u b ∈ L ↔ b ∈ earlierRight W (LinearMap.id : W →ₗ[ℝ] W) L u := by
   rw [mem_earlierRight_iff]

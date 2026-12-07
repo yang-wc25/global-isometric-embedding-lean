@@ -83,20 +83,17 @@ theorem native_spectral_section [CompleteSpace A] (R : A × Z → ℝ) (p₀ : A
 variable {V ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [Fintype ι] [DecidableEq ι]
 
-/-- Correct the polynomial residual using the same interpolating
-Hessian and same position columns as the measured irrational ratio. -/
-theorem native_gaussian_correction_at_surd
+/-- Irrationality of the actual spectral ratio gives the Gaussian curl
+inverse at this same native-source sample. -/
+theorem native_gaussian_correction_at_irrational
     (e : Basis ι ℝ V) (u : StrongDual ℝ V) (X F : Matrix ι (Fin 2) ℂ) (H : Matrix ι ι ℂ)
     (hs : H.transpose = H) (hF : H * X = F) (hp : (phaseImaginaryWeight H).PosDef)
-    (hG : (phaseRowGram X F).PosDef) (q : ℚ)
+    (hG : (phaseRowGram X F).PosDef)
     (hh : let Z := sqrtWeightedColumns (phaseImaginaryWeight H) X
-      spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q) :
+      Irrational (spectralRatio (gramCross Z) (gramDet Z))) :
     OpenedScalarCorrection e u H X F := by
   let Z := sqrtWeightedColumns (phaseImaginaryWeight H) X
-  have hirr : Irrational (spectralPlus (gramCross Z) (gramDet Z) / |spectralMinus (gramCross Z) (gramDet Z)|) := by
-    change Irrational (spectralRatio (gramCross Z) (gramDet Z))
-    rw [show spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q from hh]
-    exact quadraticSurd_irrational q
+  have hirr : Irrational (spectralPlus (gramCross Z) (gramDet Z) / |spectralMinus (gramCross Z) (gramDet Z)|) := hh
   have hpos : (twoColumnGram Z).PosDef := by
     rw [show twoColumnGram Z = phaseRowGram X F from sqrtWeightedColumns_gram_eq_phaseRowGram H X F hs hF hp.posSemidef]
     exact hG
@@ -106,9 +103,32 @@ theorem native_gaussian_correction_at_surd
   intro n m hm g₁ g₂ hd
   exact (whitened_gaussian_curl_solution Z hpos hirr n m hm g₁ g₂ hd).2
 
+/-- At the distinguished source center the spectral ratio is the
+quadratic irrational selected by the crossing. -/
+theorem native_gaussian_correction_at_surd
+    (e : Basis ι ℝ V) (u : StrongDual ℝ V) (X F : Matrix ι (Fin 2) ℂ) (H : Matrix ι ι ℂ)
+    (hs : H.transpose = H) (hF : H * X = F) (hp : (phaseImaginaryWeight H).PosDef)
+    (hG : (phaseRowGram X F).PosDef) (q : ℚ)
+    (hh : let Z := sqrtWeightedColumns (phaseImaginaryWeight H) X
+      spectralRatio (gramCross Z) (gramDet Z) = quadraticSurd q) :
+    OpenedScalarCorrection e u H X F :=
+  native_gaussian_correction_at_irrational e u X F H hs hF hp hG (hh.symm ▸ quadraticSurd_irrational q)
+
 variable {S N E : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Every sample in this source reads the true two kernel frames of its
+own shape and a positive Hessian interpolating its full material jet.
+The same Hessian corrects every sample with irrational measured ratio. -/
+def NativePhysicalSampleAt (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (C : S →L[ℝ] N) (D : V →L[ℝ] S →L[ℝ] N) (u : StrongDual ℝ V)
+    (b : Fin 2 → StrongDual ℝ V) (Q : Fin 2 → S) (H : Matrix ι ι ℂ) : Prop :=
+  let T := nativePhysicalPair j metric e C D u b Q
+  (∀ i, mixedStressPencil j C u (b i) = 0) ∧ (∀ i, Q i ∈ C.ker ∧ ∀ v, mixedStressCovector j u v (Q i) = 0) ∧
+    H.transpose = H ∧ H * T.1 = T.2 ∧ (phaseImaginaryWeight H).PosDef ∧
+    phaseCompatibilityMatrix T.1 T.2 = 0 ∧ (phaseRowGram T.1 T.2).PosDef ∧
+    (Irrational (nativePhysicalRatio j metric e C D u b Q H) → OpenedScalarCorrection e u H T.1 T.2)
 
 /-- A single operator-norm reserve allows *both* components of the actual
 jet to differ from their nominal values. All points in the reserve use
@@ -136,6 +156,7 @@ theorem full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensional �
     ∃ z : P → Z, ∃ U : Set (P × Z), ∃ ρ : ℝ,
       let rate := fun w : P × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b' w) (Q' w) (H' w)
       0 < ρ ∧ IsOpen U ∧ (pstar,z₀) ∈ U ∧ U ⊆ G ∧ z pstar = z₀ ∧ H' (pstar,z₀) = H t₀ ∧
+      (∀ w ∈ U, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b' w) (Q' w) (H' w) ∧ ContDiffAt ℝ ∞ rate w) ∧
       (∀ K : Set Z, IsCompact K → NativeHaarSampling m rate pstar z₀ U K) ∧
       ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C - C₀‖ ≤ ρ →
       ∀ D : V →L[ℝ] S →L[ℝ] N, ‖D - d₀‖ ≤ ρ →
@@ -169,7 +190,11 @@ theorem full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensional �
     rw [← hz]
     exact (continuousAt_id.prodMk he.self_of_nhds.1.continuousAt).tendsto
   obtain ⟨η,hη,hball⟩ := Metric.mem_nhds_iff.mp (he.and (hpath.eventually (hu.mem_nhds hcenter)))
-  refine ⟨b',Q',H',z,U,η/2,half_pos hη,hu,hcenter,inter_subset_right,hz,hH,?_,?_⟩
+  refine ⟨b',Q',H',z,U,η/2,half_pos hη,hu,hcenter,inter_subset_right,hz,hH,?_,?_,?_⟩
+  · intro w hw
+    obtain ⟨hb',hQ',hsym,hf,hp,hcomp,hgram,hsm⟩ := hws w hw.1
+    exact ⟨⟨hb',hQ',hsym,hf,hp,hcomp,hgram,
+      fun hi => native_gaussian_correction_at_irrational e (ξ w) _ _ (H' w) hsym hf hp hgram hi⟩,hsm⟩
   · intro K hK
     exact CriticalEmbedding.Correction.SpectralSampling.exists_local_haar_sampling_window m rate pstar z₀
       (fderiv ℝ Ψ (x t₀) (deriv x t₀)) hu hcenter ((hs _ hcenter).of_le (by simp)) hslope hK
@@ -190,6 +215,7 @@ theorem full_jet_native_sampling_reserve [CompleteSpace A] [FiniteDimensional �
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.native_spectral_section
+#print axioms CriticalEmbedding.SignedPencils.P04.native_gaussian_correction_at_irrational
 #print axioms CriticalEmbedding.SignedPencils.P04.native_gaussian_correction_at_surd
 
 #print axioms CriticalEmbedding.SignedPencils.P04.full_jet_native_sampling_reserve

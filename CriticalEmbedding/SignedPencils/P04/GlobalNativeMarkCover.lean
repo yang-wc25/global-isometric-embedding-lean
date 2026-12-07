@@ -61,7 +61,7 @@ theorem elected_native_cover_of_cubic_marks
   exact ⟨l,s,(fun x => ⟨hσ x,hs x,hslice x,hlu x⟩),compact_native_full_jet_gaussian_sampling (by decide)
     j metric hm e hdim K hK C₀ D₀ hc hd s g base hbase μ hmμ L hL⟩
 
-private theorem uniform_state_on_compact_marks {P Y : Type*} [TopologicalSpace P] [TopologicalSpace Y]
+theorem uniform_state_on_compact_marks {P Y : Type*} [TopologicalSpace P] [TopologicalSpace Y]
     (p₀ : P) (K : Set Y) (hK : IsCompact K) (good : Set (P × Y))
     (hg : ∀ x : K, good ∈ 𝓝 (p₀,(x:Y))) :
     ∀ᶠ p in 𝓝 p₀, ∀ x : K, (p,(x:Y)) ∈ good := by

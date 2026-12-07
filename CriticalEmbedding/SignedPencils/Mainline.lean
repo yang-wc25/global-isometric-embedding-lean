@@ -86,6 +86,12 @@ import CriticalEmbedding.SignedPencils.P03.AllMaterialCubicPatches
 import CriticalEmbedding.SignedPencils.P03.MovingSchurFrameAtlas
 import CriticalEmbedding.SignedPencils.P03.MovingSchurGraphPullback
 import CriticalEmbedding.SignedPencils.P03.AnalyticCubicFailureCharts
+import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFailureCone
+import CriticalEmbedding.SignedPencils.P03.CanonicalMaterialCubicCone
+import CriticalEmbedding.SignedPencils.P03.MeasuredMaterialCubicCone
+import CriticalEmbedding.SignedPencils.P03.OriginalSignedProjectiveSheet
+import CriticalEmbedding.SignedPencils.P03.ParallelSquareElection
+import CriticalEmbedding.SignedPencils.P03.ParallelSquareBranches
 
 /-!
 # Signed-pencil mainline

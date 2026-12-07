@@ -85,6 +85,7 @@ theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
           let ξ := fun w => chart (1,ψ w)
           let rate := fun w : Raw × Z => nativePhysicalRatio j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w)
           0 < ρ ∧ IsOpen G ∧ (v₀,z₀) ∈ G ∧ G ⊆ U ×ˢ W ∧ z v₀ = z₀ ∧
+          (∀ w ∈ G, NativePhysicalSampleAt j metric e w.1.2.1 w.1.2.2 (ξ w) (b w) (Q w) (H w) ∧ ContDiffAt ℝ ∞ rate w) ∧
           (∀ support : Set Z, IsCompact support → NativeHaarSampling μ rate v₀ z₀ G support) ∧
           ∀ p : A, dist p p₀ ≤ ρ → ∀ C : S →L[ℝ] N, ‖C-C₀‖ ≤ ρ → ∀ D : V →L[ℝ] S →L[ℝ] N,
           ‖D-d₀‖ ≤ ρ →
@@ -170,12 +171,12 @@ theorem exists_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
   refine ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,hsiz,hzΦ,hU,hvU,hW,hzW,hWΦ,hE,hΦ.symm ▸ hxE,hψ,href,hpts,?_⟩
   intro μ hμ
   letI := hμ
-  obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,_,hHaar,hmarks⟩ :=
+  obtain ⟨b',Q',H',z,G,ρ',hr,hG,hoG,hsub,hz₀,_,hphase,hHaar,hmarks⟩ :=
     full_jet_native_sampling_reserve μ j metric hm e C₀ d₀ hon hdim p₀ Ψ x t₀
       (hx.differentiableAt (by simp)) hΨ.differentiableAt q ξ V' hoV hcenter (fun w hw => hξ w (hV' hw).1)
       (b ∘ y) (Q ∘ y) (H ∘ y) (trace.congr_angle hsame)
       (by rw [hsame.self_of_nhds]; exact hit)
-  refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,hbaseΨ ▸ hHaar,?_⟩
+  refine ⟨b',Q',H',z,G,ρ',hr,hG,hbaseΨ ▸ hoG,(fun w hw => (hV' (hsub hw)).1),hz₀.trans hbaseΨ,hphase,hbaseΨ ▸ hHaar,?_⟩
   intro p hp C hC D hD
   obtain ⟨hg,hreg,hq,hb,hQ,hcorrection⟩ := hmarks p hp C hC D hD
   obtain ⟨hdom,hσ',hpos⟩ := hV' (hsub hg)

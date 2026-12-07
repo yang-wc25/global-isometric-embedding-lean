@@ -105,6 +105,8 @@ def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
     rate w = quadraticSurd c.surd ∧ (∀ i, mixedStressPencil j v.2.1 (ξ w) (c.right w i) = 0) ∧
     (∀ i, c.left w i ∈ v.2.1.ker ∧ ∀ y, mixedStressCovector j (ξ w) y (c.left w i) = 0) ∧
     OpenedScalarCorrection e (ξ w) (c.hessian w) T.1 T.2 ∧
+    ContDiffAt ℝ ∞ c.angle w ∧
+    (∀ t ∈ c.guard, NativePhysicalSampleAt j metric e t.1.2.1 t.1.2.2 (ξ t) (c.right t) (c.left t) (c.hessian t) ∧ ContDiffAt ℝ ∞ rate t) ∧
     (∀ t ∈ c.guard, c.angle t ∈ c.angleDomain ∧ c.inverse (c.angle t) = t.2 ∧
       ∀ y ∈ c.angleDomain, (finrank ℝ (mixedStressPencil j t.1.2.1 (s.chart (1,y))).ker = 2 ∧ c.inverse y = t.2) ↔ c.angle t = y) ∧
     NativeFiberSampling μ rate v (c.sectionPoint v) c.guard L c.scale c.constant c.cutoff
@@ -119,11 +121,11 @@ theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
     ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
       ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
-  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,_,_,_,_,_,_,_,_,_,hpts,h⟩ :=
+  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,hU,_,hW,_,_,_,_,hψ,_,hpts,h⟩ :=
     exists_native_full_jet_gaussian_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
       s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings g x base hbase
   let o : Raw := (x,(C₀,D₀))
-  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,hH,hmarks⟩ := h (μ d) (haar d)
+  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,hsample,hH,hmarks⟩ := h (μ d) (haar d)
   obtain ⟨Op,Wb,a₀,C,n,ho,hp,hw,hb,ha,hC,hs⟩ := hH (L d) (hL d)
   let c : NativeMarkedCell r A P V S N ι := ⟨d,Ψ,ψ,z,G,E,b,Q,H,q,a₀,C,n⟩
   have marks (v : Raw) (hv : v ∈ Metric.ball o ρ) :=
@@ -141,9 +143,9 @@ theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
   intro v hv
   obtain ⟨hρv,hop,hzv⟩ := hball hv
   obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
-  exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
+  exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,hψ.contDiffAt ((hU.prod hW).mem_nhds (hsub hGv)),hsample,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
 
-private theorem positive_floor_on_finset {T : Type*} (f : T → ℝ) (hf : ∀ t, 0 < f t) (s : Finset T) :
+theorem positive_floor_on_finset {T : Type*} (f : T → ℝ) (hf : ∀ t, 0 < f t) (s : Finset T) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ s, δ ≤ f t := by
   classical
   induction s using Finset.induction_on with
