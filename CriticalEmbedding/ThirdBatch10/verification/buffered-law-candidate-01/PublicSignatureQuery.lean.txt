@@ -1,0 +1,37 @@
+import CriticalEmbedding.ThirdBatch10.BufferedSubmersion
+
+open Filter MeasureTheory Set
+open scoped Topology ENNReal
+
+universe uBufferedLaw
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.fullNames true
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+
+#check (@CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer.{uBufferedLaw} :
+  ∀ {Y : Type uBufferedLaw} [MeasurableSpace Y] (μ : Measure Y)
+    {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    (W : Set (Y × ℝ)) (hW : MeasurableSet W) (f : Y × ℝ → ℝ)
+    (hf : Measurable (fun z : W => f (z : Y × ℝ)))
+    (hbuffer : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ∀ᶠ s : ℝ in 𝓝 t, (y, s) ∈ W)
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,
+      c ≤ |deriv (fun s : ℝ => f (y, s)) t|),
+    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)
+    AEMeasurable f σ ∧ σ.map f ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume)
+
+example {Y : Type uBufferedLaw} [MeasurableSpace Y] (μ : Measure Y)
+    {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c)
+    (W : Set (Y × ℝ)) (hW : MeasurableSet W) (f : Y × ℝ → ℝ)
+    (hf : Measurable (fun z : W => f (z : Y × ℝ)))
+    (hbuffer : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ∀ᶠ s : ℝ in 𝓝 t, (y, s) ∈ W)
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,
+      c ≤ |deriv (fun s : ℝ => f (y, s)) t|) :
+    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)
+    AEMeasurable f σ ∧ σ.map f ≤ (μ B * (ENNReal.ofReal c)⁻¹) • volume :=
+  @CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer.{uBufferedLaw}
+    Y ‹MeasurableSpace Y› μ B hB lo hi c hc W hW f hf hbuffer hfloor
+
+#print axioms CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer

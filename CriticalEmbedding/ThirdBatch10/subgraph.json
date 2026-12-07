@@ -791,7 +791,7 @@
       "plan_bytes": 5026,
       "plan_git_blob": "620508635a0142cf40f98f830d5972766d9b9a6c",
       "plan_sha256": "131edbc07431588713ba564b10068982cf94ff67633c1c5bb9a31677c2770b60",
-      "status": "phase_one_frozen_interface_and_microdag; implementation_not_started",
+      "status": "candidate_uncompiled_after_actual_native01_timeout_and_native02_signal9; zero_new_acceptance",
       "implementation_gate": "main_published_and_fully_read_back_by_root_and_original_independent_reviewer",
       "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
       "source_relation": "Formalizes the previously documented scalar measurable-extension route below N01; it is not an additional physical-chart producer.",
@@ -799,7 +799,40 @@
         "CriticalEmbedding.ThirdBatch10.SubmersionSlicing"
       ],
       "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
-      "native_results": [],
+      "native_results": [
+        {
+          "tag": "tb10-c5-01",
+          "status": "CHILD_TIMEOUT",
+          "wrapper_exit": 124,
+          "first_gated_leader_returncode": -15,
+          "actual_gated_children": 1,
+          "unrun_gates": [
+            2,
+            3,
+            4
+          ],
+          "accepted": false
+        },
+        {
+          "tag": "tb10-c5-02",
+          "status": "CHILD_NONZERO",
+          "wrapper_exit": 137,
+          "first_gated_leader_returncode": -9,
+          "timed_out": false,
+          "actual_gated_children": 1,
+          "elapsed_first_gate_seconds": 123.451448,
+          "named_dependencies_replayed": 7,
+          "c5_setup_bytes": 2050172,
+          "unrun_gates": [
+            2,
+            3,
+            4
+          ],
+          "cause_of_signal_unknown": true,
+          "complete_descendant_quiescence_not_established": true,
+          "accepted": false
+        }
+      ],
       "main_theorem_proved": false,
       "nodes": [
         {
@@ -870,7 +903,24 @@
       "phase_one_evidence": "verification/buffered-law-phase1-01/",
       "sufficient_not_necessary_guard": true,
       "no_derivative_transport_by_ae_equality": true,
-      "no_global_measurability_conclusion": true
+      "no_global_measurability_conclusion": true,
+      "phase_one_frozen_status": "phase_one_frozen_interface_and_microdag; implementation_not_started",
+      "phase_one_published_commit": "4aeafd154522337ffeb11e53c3cb278ccea04c49",
+      "implementation_checkpoint": {
+        "directory": "verification/buffered-law-candidate-01",
+        "producer": "verification/buffered-law-candidate-01/Producer.lean.txt",
+        "producer_bytes": 1814,
+        "producer_git_blob": "992068d1a593bb67c255d200415579bb4af42cbc",
+        "producer_sha256": "cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e",
+        "recover_frozen_header_by_removing_half_open_byte_interval": [
+          789,
+          1777
+        ],
+        "canonical_lean_file_published": false,
+        "axiom_output_observed": false,
+        "full_original_count": 55,
+        "full_original_bytes": 1236617
+      }
     }
   ]
 }

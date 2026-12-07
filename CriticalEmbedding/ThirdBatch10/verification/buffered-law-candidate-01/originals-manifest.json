@@ -1,0 +1,600 @@
+{
+  "schema": "TB10-C5-candidate-01-original-manifest-v1",
+  "scope": "These are exact historical documents, data stages and failed native evidence; no unpublished strict attempt or new result is included.",
+  "gzip": {
+    "bytes": 336361,
+    "git": "090a91f87e2773bd8c89473b7399065995b04515",
+    "sha256": "f3705a17b77b5fb087c258e0869453250c4389095498d4d1b1a3c3fc65002244"
+  },
+  "expanded_container": {
+    "bytes": 1375738,
+    "git": "7ed15d0ed4e49fe391e0cd88803b44e26ae0582b",
+    "sha256": "02abe4f9ef85f65654babbab45ea70287a1d3fd433a5b261e44aa49fe7339143"
+  },
+  "original_count": 55,
+  "original_bytes": 1236617,
+  "records": [
+    {
+      "origin": "notes/root/c5-phase1/root-pre-publication.json",
+      "identity": {
+        "bytes": 6072,
+        "git": "712104817e9d257fc302d50beab9d94e71f10040",
+        "sha256": "0de28db5a68bf645b2e2dba3ccbfa2e080cdbcfe3d9aec8aada0fcd399ae470a"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-phase1/root-pre-publication-v2.json",
+      "identity": {
+        "bytes": 6777,
+        "git": "ec6ee0ae88d513c26265c49ba7d196a11a7b8f2e",
+        "sha256": "3631ebd851c69c22667cf8518b2774d8bd5069b1e83c90dd80efd458629c5758"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-phase1-prepublication.md",
+      "identity": {
+        "bytes": 3204,
+        "git": "65dbbfb3e2541d4374fd20c8b75968d8ad4366d1",
+        "sha256": "b524c855f3e0732c21b7e9fac5e3132d248bd8cb20e847c01dc889f833faea01"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-phase1/root-publication-readback.json",
+      "identity": {
+        "bytes": 6127,
+        "git": "c7cb25e5422fd5ede8ca3bff2a7e4ae7864228f1",
+        "sha256": "db186ea544965f39b655d3b1183f15c8ebe298ef4da19a076fa5704ffa7021c7"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-phase1-publication-readback.md",
+      "identity": {
+        "bytes": 2777,
+        "git": "c188399504e78df32bf5b0cf9bde79982bbbfe21",
+        "sha256": "740c03cb401247837c476d8b638cb8f6e5d874343de87bf2c03d0f3e52cf92b4"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "repo/CriticalEmbedding/ThirdBatch10/BufferedSubmersion.lean",
+      "identity": {
+        "bytes": 1814,
+        "git": "992068d1a593bb67c255d200415579bb4af42cbc",
+        "sha256": "cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/BufferedSubmersionNativeVerification.lean",
+      "identity": {
+        "bytes": 1852,
+        "git": "2e2077cfa51979037c81ee6a84f677bcce6c0847",
+        "sha256": "6ddc68f0a2713e3b6285f0367b547ce0070a0bcb3601ab1dbe49964f9a258a3e"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/proof/n01-c5-implementation-identity.json",
+      "identity": {
+        "bytes": 1025,
+        "git": "0d72c382b986a6960f0037634453eb8f7f1141c3",
+        "sha256": "797e59d3aa22282adf16e3808dddd1de835704bd111c92e3cfaf93ffdd47398a"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-candidate01-static-review.md",
+      "identity": {
+        "bytes": 2341,
+        "git": "03aeb2172d67bfa7108644a6816c97a7a2104329",
+        "sha256": "019c0c4597f07638a0f672817324d1d8cdf6a768e04c5057328601365aa4c778"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-buffered-submersion-source-review.md",
+      "identity": {
+        "bytes": 3674,
+        "git": "d80d34bd9bb5a3cb5d9ef8e31cca7a6aadf665f9",
+        "sha256": "303e02f3647aa199c8ddadb104a729430ebac477e3864b9579b3e55d8a98e7da"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-four-gate-dependency-inventory.json",
+      "identity": {
+        "bytes": 3262,
+        "git": "be02b003108e532c848ab0bdea88fd4b02dd8327",
+        "sha256": "75131a97b4002e9eebdb482914ac270c7fd3ae4e949e777452e1605cd7766e68"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-independent-four-gates-plan.json",
+      "identity": {
+        "bytes": 4337,
+        "git": "70fc908a7cb56e64dd7c6b19bd40841740bd2e5d",
+        "sha256": "f58e6672bece90491da8f199008e102812fd0efaa9383a46dcacc2a07f622bb4"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/materialize-c5-only-01.py.txt",
+      "identity": {
+        "bytes": 7105,
+        "git": "f44157358ee7eeec65c881112cdf33a885807346",
+        "sha256": "7c7587dfaac10f70f1ff7f70c2adf02d9e0684506bf593a0994af06fed64c809"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-three-input-materialization-preflight.md",
+      "identity": {
+        "bytes": 2875,
+        "git": "d451da6785c3de70857350a7ad1c814a78fe4424",
+        "sha256": "6c5b8e87e73c402d18c7f0111d410d062ad9da5f52c15581119430b914a8ce47"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-materialization-actual-review.md",
+      "identity": {
+        "bytes": 2513,
+        "git": "67394576858a9341c7f74b37dc4e912247fd3e67",
+        "sha256": "2672471f6af8f777316f1ac8ff6fda379cc0b3aa6cc7185be860f8e3978cfb76"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-stage-and-native-preparation.json",
+      "identity": {
+        "bytes": 6331,
+        "git": "469a5a11f8628d183761323b8d83330680955c9d",
+        "sha256": "e66896b6f771e39fcbb0c703c628552422a11da617e03da1bdf96efa8c953538"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/run-tb10-c5-only-01.py.txt",
+      "identity": {
+        "bytes": 8944,
+        "git": "9f72df3dcf9f85ffc112a7ad938e7c78521327d7",
+        "sha256": "3537ade808e5a442ce4ae3f1ee3dfac2d1ba449b7523aa2fcec6375abbd8009c"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/tb10-c5-only-01-spec-template.json",
+      "identity": {
+        "bytes": 4154,
+        "git": "0e06c81773889ede783613c85f13cd8f8df2f498",
+        "sha256": "a3307af49182dfe08fe39d96c8c8bbe6df1aea9e41eee48f66d3c95cecebc5bd"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/tb10-c5-only-01-spec-final.json",
+      "identity": {
+        "bytes": 5656,
+        "git": "d62df2c5cd02cf6fd9ab4cd20634acd985c83aad",
+        "sha256": "284af4a4f90d48e9f294847afb2b5c5fbcfe42e25e099f61eaabcfede2766dd3"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-native-four-gates-controller-preflight.md",
+      "identity": {
+        "bytes": 2759,
+        "git": "0e63a0c0cfea5c172e164d8a83e6bb3e2ccc89a4",
+        "sha256": "dde74a8d23d52d535c7adb5d432d056aa95077c7317e938d091b10f21fa5ef0d"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-01/receipt.json",
+      "identity": {
+        "bytes": 123622,
+        "git": "ba3422864a7d8cbd5d5ec6e041ebf4d9358625f3",
+        "sha256": "508c490e8598a01669e6ebfb9398d46096ef6c831bc428b9acb3a6919029d574"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-01/01.log",
+      "identity": {
+        "bytes": 2508,
+        "git": "f7c0abf7bb79b452f52bdab22b2731326031667b",
+        "sha256": "2cb028e81bb2c43773993ca517f0efd38d10e7a1601cf43ce29931c309123a26"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-native01-actual-execution.json",
+      "identity": {
+        "bytes": 2728,
+        "git": "1c5b49db76c0046411f894c18a6e065db3b5b108",
+        "sha256": "527ac7c7677797a23d8c00397ebc2e7f2dfd5fbd48b52c2fbe4f91d7b272a929"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-native-01-timeout-receipt.md",
+      "identity": {
+        "bytes": 3464,
+        "git": "dda1af3c2846c067d5f627f4aa636bf1a1fdd9ef",
+        "sha256": "ad10616ac058d35090b619d47f0ddce95ca4dc10e04515abc9a0176cecf2d510"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-materialization-01/BEFORE.json",
+      "identity": {
+        "bytes": 55650,
+        "git": "85a4d8c4cdca324f7d12a109e0d9b7cb5884a4a7",
+        "sha256": "1b8bab9cbd56d359afa40d4155427058545d1db63f434153d5cc0d319ca35f22"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-materialization-01/COPY.partial.jsonl",
+      "identity": {
+        "bytes": 715,
+        "git": "1b9c502cb6a643a177d318d3a4637384f729185a",
+        "sha256": "95d1db6037e81ed70cdf7b3c19456c8e1a071e65cb72e6199fbdbd9196af677e"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-materialization-01/FILE_INDEX.json",
+      "identity": {
+        "bytes": 2493,
+        "git": "09a0bca8f6e3c60e10f6d5dc67a6ad3840ab8b01",
+        "sha256": "dc85cfe5396d354c90444f6798af42b1d21c7b7e0155b9ef8ecc3d8e87aa4416"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-materialization-01/AFTER.json",
+      "identity": {
+        "bytes": 55591,
+        "git": "35509574305ce9ffc87da109f1938758131b985f",
+        "sha256": "1e9cabb667836f98362c65298ce144d886b4a9cf4a79372b1edd8d7ae7d95a83"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-materialization-01/READY_INTENT.json",
+      "identity": {
+        "bytes": 1553,
+        "git": "6354718daa611f447c2258f3b9c25dc9bbac625c",
+        "sha256": "175a9eddb2f3599833fe22ace4c38c5eee92e644c167822b4794b27ba8fba6b0"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-nine-legacy-project-suppliers.json",
+      "identity": {
+        "bytes": 96887,
+        "git": "1b63dd7a78c7575fb297dc22cc061c74ad773204",
+        "sha256": "6f9218b104b72ddc51c5e29caa156ffea8862d5cb8459f41db34e43fe1cf17f0"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-nine-legacy-project-suppliers-review.md",
+      "identity": {
+        "bytes": 3161,
+        "git": "6dcc94e2eca0c1fbb401db884d1da5532dd5c11b",
+        "sha256": "ebcbb0eaaca0e44a5608c1f8025b85f6ca559a18d8253808e82740759e55c434"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-first-target-observations.json",
+      "identity": {
+        "bytes": 3948,
+        "git": "d4d36a290bc4718a2f038911abae093eb757b283",
+        "sha256": "ca501f697583e8d8b65d4b2ccc69f1bd7069d41defa195e70f92c12b455fed89"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/proof/c5-native-thread-and-leaf-gates.md",
+      "identity": {
+        "bytes": 8188,
+        "git": "d55a21b3b7ca7500a8c982fa97c789dfa5dfe6a2",
+        "sha256": "4b58aee97729ee59c10953cbd05b6c8178ae436856ee975509595e1f59f65f55"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-differencebound-setup-originals.json.gz",
+      "identity": {
+        "bytes": 51890,
+        "git": "3eb719b6d2397f01192116a653a4b182b6b2a31b",
+        "sha256": "866eb207f979123ddd34eb37c6c20daabbde33a85330927741fe5c0a5df97c29"
+      },
+      "encoding": "base64"
+    },
+    {
+      "origin": "notes/reuse/materialize-c5-nine-project-bundles-01.py.txt",
+      "identity": {
+        "bytes": 10516,
+        "git": "a29adac5c0ac193070c1fb169b3edf30d0aafa75",
+        "sha256": "28d9bb318c29fca305e548be95128bb6b52d16583e7da0143a879eb0712cb2f2"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-nine-project-cache-stage-preflight.md",
+      "identity": {
+        "bytes": 3158,
+        "git": "9c5d414faca00204aa8f0b660abe367fc7276bee",
+        "sha256": "fbdec7e0e13f916ee8f77a43688606a63f7bb0fc0b2cf508e2999eaa7516b5aa"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-nine-project-cache-stage-post.md",
+      "identity": {
+        "bytes": 2345,
+        "git": "e83236d1a3449f8961b705c83031f7621dd041cf",
+        "sha256": "a4a775fd2777cc6c97c275859b399920e7303f353137ce97a89c92807fd8eb54"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-project-stage-and-native02-preflight.json",
+      "identity": {
+        "bytes": 122373,
+        "git": "5f3728b4b39947f0cdc60cfdc7072b92729f4a72",
+        "sha256": "977d2a8a15a4bf11079609c9d08d017d923125f51911a5e7a2c6a3afc467550d"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-project-cache-01/BEFORE.json",
+      "identity": {
+        "bytes": 73107,
+        "git": "b9979361b8a3f571ef730c58fb7bfbc05886a75d",
+        "sha256": "430f9290b278741128f5c412361ad66c4684f84ba7a68fac326b13b1649dff68"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-project-cache-01/COPY.partial.jsonl",
+      "identity": {
+        "bytes": 15838,
+        "git": "c3f49748f6026c0520c045153c3a6344b0eb674f",
+        "sha256": "0f7ede24dfa47c079944d3d5d2ae7bbc74e8c4c45e1bebab8580603c710e7b60"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-project-cache-01/FILE_INDEX.json",
+      "identity": {
+        "bytes": 53063,
+        "git": "104d9893bc0e40cd15000458e1fd99a848bfc0c5",
+        "sha256": "0a52cb41d8ae18180608ae58d2170ccea05f465a1dcb416d1147b661960415e2"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-project-cache-01/AFTER.json",
+      "identity": {
+        "bytes": 72742,
+        "git": "caca30dceb49ffa7f02b3e1753d9934468414dad",
+        "sha256": "0f026040c461869791fef62ccbef69123f378e1e0176d645f966171b543d4d37"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-project-cache-01/READY_INTENT.json",
+      "identity": {
+        "bytes": 2063,
+        "git": "75c2bc39dc3af5c35a5b43c669220209eaf0973b",
+        "sha256": "82293c089d678946c213e0faeb93db1e852957f5d2acd02e2edc072a28844cef"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/run-tb10-c5-only-02.py.txt",
+      "identity": {
+        "bytes": 13473,
+        "git": "b7b54d147d6bfc027a3b0974b65a7644b36563d3",
+        "sha256": "a8cd10d50785c6cf8ae282aee4ee31799f6f81493d1e8ce7d81594e19a12796a"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/tb10-c5-only-02-spec-template.json",
+      "identity": {
+        "bytes": 7541,
+        "git": "b185f13f08c7cc23e62038786eed136946322d69",
+        "sha256": "5dfb3958a27450fd05d7d7f19ead1384a0a5deadc2f9f629766c4d2dae908691"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/tb10-c5-only-02-spec-final.json",
+      "identity": {
+        "bytes": 9047,
+        "git": "4db96a446ee53ca4fbadac26e53a3c157ff4b4fa",
+        "sha256": "cc6b0a591b31b53223a8797a663e789d82bb644aaa9287946592ded86939c3be"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-native-02-final-preflight.md",
+      "identity": {
+        "bytes": 2580,
+        "git": "6ee5a2f688a277a92ab68c92a4e3cfe40a0c5536",
+        "sha256": "15e3bbcb7898d929244c9809db20c6fcd3839957ce4ee868a9c189cb7aa98dc3"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/root/c5-native02-actual-execution.json",
+      "identity": {
+        "bytes": 3038,
+        "git": "afe2592bd89f0f78f4d370e8265b091024a10cf2",
+        "sha256": "0cc01e57c86cdf07f3a0b34d00af2776eb82a52baaa4c050cce69a321dfac0e1"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-02/receipt.json",
+      "identity": {
+        "bytes": 211004,
+        "git": "7c07ff6ce137b7174d4dc2859f36df26bf0919c2",
+        "sha256": "e24ceb0491c00ecb5af12a16deb474c61acba55587f138c20bbaef8e9d867c1c"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "logs/tb10-c5-02/01.log",
+      "identity": {
+        "bytes": 4972,
+        "git": "4a9b6035e300f6117dddda0dde904aa6ebb3d8ba",
+        "sha256": "6984bd2d996a676747699494be41794303296b17604da5cac8ef18ea30acb047"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/audit/c5-native-02-nonzero-terminal-review.md",
+      "identity": {
+        "bytes": 4460,
+        "git": "f34c9b7e82190b0fbd90084941cb1faae3f9382c",
+        "sha256": "9236733910dfa4a6f3774b76fa5bc89cd08ca718555ae70fb57e8deb4fe06281"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-after-02-BufferedSubmersion.setup.json.gz",
+      "identity": {
+        "bytes": 75874,
+        "git": "b2b89d08f82bdc7dafa719b80a4e019b92ab58b2",
+        "sha256": "58814a7ac4e33a671738227ca879093020e49578829671e930352eeb98a25d19"
+      },
+      "encoding": "base64"
+    },
+    {
+      "origin": "notes/reuse/c5-after-02-strict-source-inputs.json",
+      "identity": {
+        "bytes": 30305,
+        "git": "87de84e60c0c1adc4cf71e99ad298ba30cf70849",
+        "sha256": "a6555194ab6ed00342e32b8d1254e355a56317f010cb9ce3c3c9d0a95d5d07fa"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "notes/reuse/c5-phase2-evidence-file-plan.json",
+      "identity": {
+        "bytes": 21419,
+        "git": "e459b6648fc74bd98038a2c2811932ead2b01a79",
+        "sha256": "08bfc915c2b3b84525eab7f09c18da8cd4f91b3ca5b3db31cfd68c257fcb0047"
+      },
+      "encoding": "utf-8"
+    },
+    {
+      "origin": "/dev/shm/tb10-transports-e114f55accdf/root/transport-relocation-01.json",
+      "identity": {
+        "bytes": 1702,
+        "git": "f545eba048d1f14e3833a199b506a4785baea23d",
+        "sha256": "22b7c72e4a7922190548adb4a444b770b6841180ffdf6d89fb73801ec16adf39"
+      },
+      "encoding": "utf-8"
+    }
+  ],
+  "prior_published_refs": {
+    "frozen_head": {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01BufferedLaw.lean.txt",
+      "identity": {
+        "bytes": 826,
+        "git": "c346d9dcdccecb129e07d5da8c3651aa11ca842b",
+        "sha256": "f693e501741aabe0f1a36702b3dc65af15bf2616e655a1d2d005bf6acae598e6"
+      },
+      "recover_by_deleting_candidate_half_open": [
+        789,
+        1777
+      ]
+    },
+    "plan": {
+      "path": "CriticalEmbedding/ThirdBatch10/BUFFERED_SUBMERSION_PLAN.md",
+      "identity": {
+        "bytes": 5026,
+        "git": "620508635a0142cf40f98f830d5972766d9b9a6c",
+        "sha256": "131edbc07431588713ba564b10068982cf94ff67633c1c5bb9a31677c2770b60"
+      }
+    },
+    "previous_18_originals": {
+      "gzip_path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/c3-c4-increment-and-combined01.json.gz",
+      "gzip_identity": {
+        "name": "c3-c4-increment-and-combined01.json.gz",
+        "bytes": 780114,
+        "git": "11ff38f98b4716ad3409f5a766686ef050399ffe",
+        "sha256": "38dd35931bd5b54b548554437d59d47e3c8e5d2065842216e75deca9aea947b2"
+      },
+      "uncoded_json": {
+        "reconstructed_name": "c3-c4-increment-and-combined01.json",
+        "bytes": 5765539,
+        "git": "8897226be4e722dae5856604f85ae5a319fd49c7",
+        "sha256": "cde4ed147390c66712b5f470c65283c58db8a15e10deac8a93f1b72998c5ae76"
+      },
+      "original_count": 18,
+      "manifest_path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-manifest.json"
+    },
+    "other_existing_phase_one_material": [
+      "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/phase-one-originals.json",
+      "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-readbacks.json",
+      "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/recovery-transcripts.json",
+      "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/previous-publication-readbacks.json",
+      "CriticalEmbedding/ThirdBatch10/verification/buffered-law-phase1-01/MANIFEST.json"
+    ],
+    "dedup": "Do not duplicate the prior 18 originals, including the generic concurrency review. The new C5 thread/leaf diagnosis is independent and included. Do not repack the entire phase-one PAYLOAD containing the old gzip."
+  },
+  "actual_data_marker_aliases": {
+    "/dev/shm/tb10-recovered-03-e114f55accdf/C5_READY.json": {
+      "identical_archived_path": "logs/tb10-c5-materialization-01/READY_INTENT.json",
+      "bytes": 1553,
+      "git": "6354718daa611f447c2258f3b9c25dc9bbac625c",
+      "sha256": "175a9eddb2f3599833fe22ace4c38c5eee92e644c167822b4794b27ba8fba6b0"
+    },
+    "/dev/shm/tb10-recovered-03-e114f55accdf/C5_PROJECT_CACHE_READY.json": {
+      "identical_archived_path": "logs/tb10-c5-project-cache-01/READY_INTENT.json",
+      "bytes": 2063,
+      "git": "75c2bc39dc3af5c35a5b43c669220209eaf0973b",
+      "sha256": "82293c089d678946c213e0faeb93db1e852957f5d2acd02e2edc072a28844cef"
+    }
+  },
+  "two_original_setups": {
+    "stored_binary_path": "notes/root/c5-differencebound-setup-originals.json.gz",
+    "original_gzip": {
+      "bytes": 51890,
+      "git": "3eb719b6d2397f01192116a653a4b182b6b2a31b",
+      "sha256": "866eb207f979123ddd34eb37c6c20daabbde33a85330927741fe5c0a5df97c29"
+    },
+    "decoded_json": {
+      "bytes": 1346915,
+      "git": "115574125df854413cd9de0dc63a52d81651f6df",
+      "sha256": "63f3949ebc304a4b9fcb38761cbd12f1394081d00e308214d926a2c7ac62943c"
+    },
+    "members": {
+      "/workspace/scratch/e114f55accdf/repo/.lake/build/ir/CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.setup.json": {
+        "bytes": 636401,
+        "git": "a2de2f54e8352b0ea12e94eefa5004d43e8b9434",
+        "sha256": "71dc0bddf0b606342134c9c5600fd5881e0a5bd6d2d453f02ee778d5568ea7f0"
+      },
+      "/dev/shm/tb10-recovered-03-e114f55accdf/repo/.lake/build/ir/CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.setup.json": {
+        "bytes": 674921,
+        "git": "adea9ab688bcac443d16c564ee17b42a8aabdefc",
+        "sha256": "027908ffdf3048dfff4715f4a7d6200eabb43433019e5916767f1dae0721bf8b"
+      }
+    },
+    "scope": "Preserve captured setup bytes, not a later in-place build result. Actual donor and private setup records are distinct originals inside one gzip."
+  }
+}

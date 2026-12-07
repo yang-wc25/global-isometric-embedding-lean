@@ -305,3 +305,11 @@ Lean proof. Successor-01 remains UNKNOWN; all earlier failure and busy histories
 remain unchanged. The previous C4 publication's six full PRE/POST notes and its
 actual Issue notice are retained as original text. Accepted results remain two
 public theorems and four anonymous consumers; the exact Theorem 1 remains OPEN.
+
+## C5 candidate checkpoint after actual native attempts 01 and 02
+
+The frozen buffered-law contract at `4aeafd154522337ffeb11e53c3cb278ccea04c49` has an exact 1814-byte candidate, preserved as text in [buffered-law-candidate-01](verification/buffered-law-candidate-01/README.md). Its body was started only after the root and original independent audit completed the fixed-commit publication readback. Removing bytes [789,1777) recovers the complete 826-byte frozen head.
+
+No new theorem is accepted. C5-01 actually timed out (wrapper 124) while rebuilding DifferenceBound. After an independently verified copy of nine authentic prerequisite bundles (63 files, 1301832 bytes), C5-02 actually replayed six B07 modules and N01, generated the C5 setup, and ended with Lake leader -9 / wrapper 137 after 123.451448 seconds, before the controller deadline. There is no C5 source diagnostic, olean, public-type result or axiom output. All three subsequent gates were unrun in each attempt; the supervisor's nonzero-exit descendant limitation is documented without asserting an OOM cause or a surviving orphan.
+
+The packet contains the exact candidate and public query, complete native receipts/raw logs, all data-stage originals, independent reviews and full setup snapshots. Its deterministic gzip preserves 55 original records totaling 1236617 bytes; the earlier 18 phase-one recovery originals remain referenced in their existing archive. A separate bounded execution of the original single-thread strict-source command is being prepared; it is not a substitute for the outstanding Lake, public-axiom or default gates. The older 17-command backlog is unchanged. Acceptance remains two public theorems plus four anonymous consumers, and the exact Theorem 1 remains OPEN.
