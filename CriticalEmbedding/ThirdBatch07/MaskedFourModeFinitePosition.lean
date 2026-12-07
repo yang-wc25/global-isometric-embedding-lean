@@ -23,13 +23,21 @@ local notation "F" => EuclideanSpace ℝ (Fin d)
 local notation "V" => EuclideanSpace ℝ (Fin N)
 local notation "Coeff" => (Fin 2 → F) × (Fin 2 → F)
 
+private local instance transportNorm : NormedAddCommGroup (F →L[ℝ] V) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance transportSpace : NormedSpace ℝ (F →L[ℝ] V) := inferInstance
+private local instance slotNorm : NormedAddCommGroup (Fin 2 → F) := inferInstance
+private local instance slotSpace : NormedSpace ℝ (Fin 2 → F) := inferInstance
+private local instance coeffNorm : NormedAddCommGroup Coeff := inferInstance
+private local instance coeffSpace : NormedSpace ℝ Coeff := inferInstance
+
 private abbrev freq (i : Fin 2) : ℤ := (i.val : ℤ) + 1
 private def primitive (q : Coeff) (θ : ℝ) := harmonicPrimitive Finset.univ freq q.1 q.2 θ
 
 private theorem primitive_value (q : Coeff) (θ : ℝ) : ‖primitive q θ‖ ≤ 3 * ‖q‖ := by
   have scalar (a : ℝ) (ha : |a| ≤ 1) (i : Fin 2) (z : F) (hz : ‖z‖ ≤ ‖q‖) :
       ‖a • (-((freq i : ℝ)⁻¹ ^ 2) • z)‖ ≤ (freq i : ℝ)⁻¹ ^ 2 * ‖q‖ := by
-    rw [norm_smul, Real.norm_eq_abs, norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg (sq_nonneg _)]
+    simp only [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg (sq_nonneg ((freq i : ℝ)⁻¹))]
     exact (mul_le_of_le_one_left (mul_nonneg (sq_nonneg _) (norm_nonneg z)) ha).trans
       (mul_le_mul_of_nonneg_left hz (sq_nonneg _))
   unfold primitive harmonicPrimitive trigWave
@@ -77,6 +85,53 @@ private theorem positive_position (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO :
     simpa [nativeScale] using (slots v hv.le).2.2 j hj y hy
   exact (ContinuousMultilinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right b (by positivity))
 
+private theorem composed_position_smooth (j : ℕ) (φ : D → ℝ) (Ω O : Set D)
+    (hφ : ContDiffOn ℝ ∞ φ Ω) (m : D → ℝ) (T : D → F →L[ℝ] V) (u : D → Coeff)
+    (c : D) (s : {w : ℝ // 0 < w}) (angle : ℝ)
+    (hMap : Set.MapsTo (fun y : D => c+(s:ℝ) • y) O Ω)
+    (hm : ContDiffOn ℝ j m Ω) (hT : ContDiffOn ℝ j T Ω) (hu : ContDiffOn ℝ j u Ω) :
+    let point := fun y : D => c+(s:ℝ) • y
+    ContDiffOn ℝ j (fun y => m (point y) • T (point y)
+      (primitive (u (point y)) (angle + nativePhase φ c s y))) O := by
+  intro point
+  have hp : ContDiff ℝ ∞ point := contDiff_const.add (contDiff_id.const_smul (s : ℝ))
+  have hpFinite : ContDiffOn ℝ j point O := hp.contDiffOn.of_le (by simp)
+  have htup : ContDiffOn ℝ j (u ∘ point) O := hu.comp hpFinite hMap
+  have hθ : ContDiffOn ℝ ∞ (fun y => angle + nativePhase φ c s y) O :=
+    contDiffOn_const.add ((hφ.comp hp.contDiffOn hMap).const_smul (s : ℝ)⁻¹)
+  have profile : ContDiff ℝ j (fun q : Coeff × ℝ => primitive q.1 q.2) := by
+    dsimp only [primitive, harmonicPrimitive, trigWave]
+    apply ContDiff.sum
+    intro i _
+    fun_prop
+  have hraw := profile.comp_contDiffOn (htup.prodMk (hθ.of_le (by simp : (j:ℕ∞ω)≤∞)))
+  exact (hm.comp hpFinite hMap).smul ((hT.comp hpFinite hMap).clm_apply hraw)
+
+private theorem masked_position_value (x : D) (θ : ℝ) (m : D → ℝ)
+    (T : D → F →L[ℝ] V) (u : D → Coeff) (M P R : ℝ) (hP : 0 ≤ P)
+    (hm : ‖m x‖ ≤ M) (hT : ‖T x‖ ≤ P) (hu : ‖u x‖ ≤ R) :
+    ‖m x • T x (primitive (u x) θ)‖ ≤ 3*(M*P*R) := by
+  have hWave := (primitive_value (u x) θ).trans (mul_le_mul_of_nonneg_left hu (by norm_num))
+  have hImage := ((T x).le_opNorm (primitive (u x) θ)).trans
+    (mul_le_mul hT hWave (norm_nonneg _) hP)
+  rw [norm_smul]
+  calc
+    _ ≤ M*(P*(3*R)) := mul_le_mul hm hImage (norm_nonneg _) (le_trans (norm_nonneg _) hm)
+    _ = _ := by ring
+
+private theorem position_from_values_and_slots (J : ℕ) (O S : Set D) (hO : IsOpen O)
+    (hSO : S ⊆ O) (pos : D → V) (hpos : ContDiffOn ℝ (J+1 : ℕ) pos O)
+    (K : ℝ) (hK : 0 ≤ K) (value : ∀ y ∈ S, ‖pos y‖ ≤ K)
+    (slots : ∀ v : D, ‖v‖ ≤ 1 → JetBudget J nativeScale O S (fun y => fderiv ℝ pos y v) K) :
+    JetBudget (J+1) nativeScale O S pos K := by
+  refine ⟨hpos,hK,?_⟩
+  intro j hj y hy
+  cases j with
+  | zero => simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using value y hy
+  | succ j =>
+    simpa only [nativeScale,one_pow,one_mul] using
+      positive_position J O S hO hSO pos hpos K hK slots j (by omega) y hy
+
 /-- The full position, with its physical mask and transport, is bounded
 through order J+1 from finite physical budgets of exactly that order. -/
 theorem exists_masked_fourModePrimitive_finite_position_budget
@@ -121,20 +176,8 @@ theorem exists_masked_fourModePrimitive_finite_position_budget
     dsimp only [ρ]
     linarith [(div_le_one rm.property).mpr hrm, (div_le_one rT.property).mpr hrT,
       (div_le_one ru.property).mpr hru]
-  have hp : ContDiff ℝ ∞ point := contDiff_const.add (contDiff_id.const_smul (s : ℝ))
-  have hpFinite : ContDiffOn ℝ (J+1 : ℕ) point O := hp.contDiffOn.of_le (by simp)
-  have htup : ContDiffOn ℝ (J+1 : ℕ) tuple O := hu.1.comp hpFinite hMap
-  have hθ : ContDiffOn ℝ ∞ θ O :=
-    contDiffOn_const.add ((hφ.comp hp.contDiffOn hMap).const_smul (s : ℝ)⁻¹)
-  have profile : ContDiff ℝ ∞ (fun q : Coeff × ℝ => primitive q.1 q.2) := by
-    dsimp only [primitive, harmonicPrimitive, trigWave]
-    apply ContDiff.sum
-    intro i _
-    fun_prop
-  have hraw : ContDiffOn ℝ (J+1 : ℕ) (fun y => primitive (tuple y) (θ y)) O :=
-    (profile.of_le (by simp)).comp_contDiffOn (htup.prodMk (hθ.of_le (by simp)))
   have hpos : ContDiffOn ℝ (J+1 : ℕ) pos O :=
-    (hm.1.comp hpFinite hMap).smul ((hT.1.comp hpFinite hMap).clm_apply hraw)
+    composed_position_smooth (J+1) φ Ω O hφ m T u c s angle hMap hm.1 hT.1 hu.1
   have slots (v : D) (hv : ‖v‖ ≤ 1) :
       JetBudget J nativeScale O S (fun y => fderiv ℝ pos y v) ((B+3*A)*Pw) := by
     have hfast : JetBudget J nativeScale O S (fast v) (B*M*P*R) :=
@@ -162,30 +205,17 @@ theorem exists_masked_fourModePrimitive_finite_position_budget
   have hHcost : H*M*P*R = H*Pw := by dsimp only [Pw]; ring
   change JetBudget (J+1) nativeScale O S pos (H*M*P*R)
   rw [hHcost]
-  refine ⟨hpos, mul_nonneg hH.le hPw, ?_⟩
-  intro j hj y hy
-  cases j with
-  | zero =>
-    simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero]
-    have mval : ‖m (point y)‖ ≤ M := by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using hm.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩
-    have Tval : ‖T (point y)‖ ≤ P := by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using hT.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩
-    have uval : ‖tuple y‖ ≤ R := by
-      simpa only [tuple,pow_zero,one_mul,norm_iteratedFDeriv_zero] using
-        hu.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩
-    calc
-      ‖pos y‖ ≤ ‖m (point y)‖ * (‖T (point y)‖ * ‖primitive (tuple y) (θ y)‖) := by
-        rw [show ‖pos y‖ = _ from norm_smul _ _]
-        exact mul_le_mul_of_nonneg_left ((T (point y)).le_opNorm _) (norm_nonneg _)
-      _ ≤ M*(P*(3*R)) := by
-        gcongr
-        exact (primitive_value _ _).trans (mul_le_mul_of_nonneg_left uval (by norm_num))
-      _ = 3*Pw := by dsimp only [Pw]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right hH₀ hPw
-  | succ j =>
-    simp only [one_pow,one_mul]
-    exact (positive_position J O S hO hSO pos hpos _ (mul_nonneg (by positivity) hPw)
-      slots j (by omega) y hy).trans (mul_le_mul_of_nonneg_right hH₁ hPw)
+  apply position_from_values_and_slots J O S hO hSO pos hpos (H*Pw) (mul_nonneg hH.le hPw)
+  · intro y hy
+    exact (masked_position_value (point y) (θ y) m T u M P R hT.2.1
+      (by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        hm.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩)
+      (by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        hT.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩)
+      (by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using
+        hu.2.2 0 (Nat.zero_le _) (point y) ⟨y,hy,rfl⟩)).trans
+      (mul_le_mul_of_nonneg_right hH₀ hPw)
+  · intro v hv
+    exact (slots v hv).le (mul_le_mul_of_nonneg_right hH₁ hPw)
 
 end CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition

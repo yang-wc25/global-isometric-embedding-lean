@@ -13,10 +13,20 @@ local notation "D" => EuclideanSpace ℝ (Fin n)
 local notation "F" => EuclideanSpace ℝ (Fin d)
 local notation "V" => EuclideanSpace ℝ (Fin N)
 local notation "Form" => D →L[ℝ] D →L[ℝ] ℝ
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance diffNorm : NormedAddCommGroup (D →L[ℝ] V) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance diffSpace : NormedSpace ℝ (D →L[ℝ] V) := inferInstance
 private local instance dualNorm : NormedAddCommGroup (D →L[ℝ] ℝ) := inferInstance
 private local instance dualSpace : NormedSpace ℝ (D →L[ℝ] ℝ) := inferInstance
 private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
 private local instance formSpace : NormedSpace ℝ Form := inferInstance
+private local instance pullNorm : NormedAddCommGroup ((D →L[ℝ] V) →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance pullSpace : NormedSpace ℝ ((D →L[ℝ] V) →L[ℝ] Form) := inferInstance
+private local instance doubleNorm : NormedAddCommGroup
+    ((D →L[ℝ] V) →L[ℝ] (D →L[ℝ] V) →L[ℝ] Form) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 set_option synthInstance.maxHeartbeats 100000
 local notation "Coeff" => (Fin 2 → F) × (Fin 2 → F)
@@ -64,8 +74,8 @@ private theorem strain_old_slot {J : ℕ} {O S : Set D} (hO : IsOpen O) (hSO : S
   have eval := norm_iteratedFDeriv_clm_apply_const (c := v)
     (hL.1.contDiffAt (hO.mem_nhds (hSO hx))) hj'
   have small : ‖iteratedFDeriv ℝ j (fun y => L y v) x‖ ≤ ‖iteratedFDeriv ℝ j L x‖ :=
-    eval.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hv
-      (norm_nonneg (iteratedFDeriv ℝ j L x)))
+    eval.trans (by simpa only [one_mul] using (mul_le_mul_of_nonneg_right hv
+      (norm_nonneg (iteratedFDeriv ℝ j L x))))
   exact (mul_le_mul_of_nonneg_left small (pow_nonneg nativeScale.property.le _)).trans
     (hL.2.2 j hj x hx)
 
@@ -170,7 +180,11 @@ theorem masked_tangent_strain_consumer
         dsimp only [p]
         ring
       _ ≤ (C * p i) * (3*t) := mul_le_mul
-        (mul_le_mul_of_nonneg_right (small _) (hp i hi)) total (by positivity) (mul_nonneg hC.le (hp i hi))
+        (mul_le_mul_of_nonneg_right (small _) (hp i hi)) total
+        (add_nonneg (add_nonneg (div_nonneg s.property.le (rm i).property.le)
+          (div_nonneg s.property.le (rT i).property.le))
+          (div_nonneg s.property.le (ru i).property.le))
+        (mul_nonneg hC.le (hp i hi))
       _ = _ := by ring
   have bE (v : D) (hv : ‖v‖ ≤ 1) : JetBudget J nativeScale O S (Ev v) (3*C*t*W) := by
     simpa only [W, Finset.mul_sum] using
@@ -189,7 +203,8 @@ theorem masked_tangent_strain_consumer
   let discrepancy (x : D) : Form := mixed x (fderiv ℝ pos x) - mixed x (fast x)
   have smooth {op : D → D →L[ℝ] V} (hop : ContDiffOn ℝ J op O) :
       ContDiffOn ℝ J (fun x => mixed x (op x)) O := by
-    let gram := NewBatch09.orderedGram (X := D) (H := V)
+    let gram : (D →L[ℝ] V) →L[ℝ] (D →L[ℝ] V) →L[ℝ] Form :=
+      NewBatch09.orderedGram (X := D) (H := V)
     exact ((gram.contDiff.comp_contDiffOn hOld.1).clm_apply hop).add
       ((gram.contDiff.comp_contDiffOn hop).clm_apply hOld.1)
   have hform : ContDiffOn ℝ J discrepancy O := (smooth dpos).sub (smooth hfast)

@@ -14,6 +14,94 @@ local notation "D" => EuclideanSpace ℝ (Fin n)
 local notation "V" => EuclideanSpace ℝ (Fin N)
 local notation "W" => EuclideanSpace ℝ (Fin q)
 
+private local instance terminalFirstNorm {k : ℕ} :
+    NormedAddCommGroup (D →L[ℝ] EuclideanSpace ℝ (Fin k)) := inferInstance
+private local instance terminalFirstSpace {k : ℕ} :
+    NormedSpace ℝ (D →L[ℝ] EuclideanSpace ℝ (Fin k)) := inferInstance
+private local instance terminalSecondNorm {k : ℕ} :
+    NormedAddCommGroup (D →L[ℝ] D →L[ℝ] EuclideanSpace ℝ (Fin k)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance terminalSecondSpace {k : ℕ} :
+    NormedSpace ℝ (D →L[ℝ] D →L[ℝ] EuclideanSpace ℝ (Fin k)) := inferInstance
+
+private def terminalPost (L : D → V →L[ℝ] W) (Z : D → V) (x : D) :
+    D →L[ℝ] D →L[ℝ] W :=
+  (ContinuousLinearMap.compL ℝ D V W (L x)).comp (fderiv ℝ (fderiv ℝ Z) x)
+
+private theorem terminalPosition_budget (J : ℕ) {O S : Set D} (hO : IsOpen O) (hSO : S ⊆ O)
+    (μ C B T M : ℝ) (b : D → ℝ) (U : D → V)
+    (hb : JetBudget (J+2) nativeScale O S b B) (hU : ContDiffOn ℝ (J+2 : ℕ) U O)
+    (hdU : positiveJets (J+1) S U T) (hvalue : ∀ x ∈ S, ‖U x‖ ≤ M) :
+    JetBudget (J+2) nativeScale O S (DonorJets.position U b μ C)
+      (|μ/(2*C)| * ((2:ℝ)^(J+2)*B*max M T)) := by
+  have hfull : JetBudget (J+2) nativeScale O S U (max M T) := by
+    refine ⟨hU, hdU.1.trans (le_max_right _ _), ?_⟩
+    intro j hj x hx
+    cases j with
+    | zero =>
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using
+        (show ‖U x‖ ≤ max M T from (hvalue x hx).trans (le_max_left _ _))
+    | succ j =>
+      simpa only [nativeScale, one_pow, one_mul] using
+        (show ‖iteratedFDeriv ℝ (j+1) U x‖ ≤ max M T from
+          (hdU.2 j (by omega) x hx).trans (le_max_right _ _))
+  have hpos : DonorJets.position U b μ C = (μ/(2*C)) • (fun x : D => b x • U x) := by
+    funext x
+    change (μ/(2*C) * b x) • U x = (μ/(2*C)) • (b x • U x)
+    rw [smul_smul]
+  rw [hpos]
+  exact JetBudget.const_smul hO hSO _ (JetBudget.smul hO hSO hb hfull)
+
+private theorem terminalPost_regular (J : ℕ) {O : Set D} (hO : IsOpen O)
+    (L : D → V →L[ℝ] W) (Z : D → V)
+    (hL : ContDiffOn ℝ J L O) (hZ : ContDiffOn ℝ (J+2 : ℕ) Z O) :
+    ContDiffOn ℝ J (terminalPost L Z) O := by
+  have hd : ContDiffOn ℝ (J+1 : ℕ) (fderiv ℝ Z) O :=
+    hZ.fderiv_of_isOpen hO (by norm_num [Nat.cast_add, add_assoc])
+  have hdd : ContDiffOn ℝ J (fderiv ℝ (fderiv ℝ Z)) O :=
+    hd.fderiv_of_isOpen hO (by simp)
+  have hpost : ContDiffOn ℝ J (fun x => ContinuousLinearMap.compL ℝ D V W (L x)) O :=
+    (ContinuousLinearMap.compL ℝ D V W).contDiff.comp_contDiffOn hL
+  exact hpost.clm_comp hdd
+
+private theorem terminalPost_budget (J : ℕ) {O S : Set D} (hO : IsOpen O) (hSO : S ⊆ O)
+    (L : D → V →L[ℝ] W) (Z : D → V) (R K : ℝ)
+    (hL : JetBudget J nativeScale O S L R) (hZ : JetBudget (J+2) nativeScale O S Z K) :
+    JetBudget J nativeScale O S (terminalPost L Z) ((2:ℝ)^J*R*K) := by
+  have hreg := terminalPost_regular J hO L Z hL.1 hZ.1
+  have hcost := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) J) hL.2.1) hZ.2.1
+  refine ⟨hreg, NativeRadialTensorJets.vector_tensor_jet_bound J O S hO hSO
+    (terminalPost L Z) hreg _ hcost ?_⟩
+  intro v w hv hw
+  have hslot := hessian_slot_jets J O S hO hSO Z v w hv hw K hZ.2.1 hZ.1
+    (fun j hj x hx => by simpa [nativeScale] using hZ.2.2 (j+2) (by omega) x hx)
+  have heval : ‖ContinuousLinearMap.id ℝ (V →L[ℝ] W)‖ ≤ 1 := by
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro F
+    simp
+  exact (JetBudget.bilinear hO hSO (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
+    heval hL hslot).2
+
+private theorem terminalPost_split (μ : ℝ) (L₀ L₁ : D → V →L[ℝ] W) (Z : D → V) :
+    (fun x => μ⁻¹ • terminalPost L₁ Z x) =
+      (fun x => μ⁻¹ • terminalPost L₀ Z x) +
+        terminalPost (fun x => μ⁻¹ • (L₁ x - L₀ x)) Z := by
+  funext x
+  apply ContinuousLinearMap.ext
+  intro v
+  apply ContinuousLinearMap.ext
+  intro w
+  let z : V := fderiv ℝ (fderiv ℝ Z) x v w
+  change μ⁻¹ • L₁ x z = μ⁻¹ • L₀ x z + μ⁻¹ • (L₁ x z - L₀ x z)
+  rw [smul_sub]
+  abel
+
+private theorem terminalPost_cost (J : ℕ) (μ C R B M : ℝ) (hμ : 0 < μ) (hC : 0 < C) :
+    (2:ℝ)^J*R*(|μ/(2*C)| * ((2:ℝ)^(J+2)*B*M)) =
+      4*μ*((2:ℝ)^J)^2*R*B*M/(2*C) := by
+  rw [abs_of_pos (div_pos hμ (mul_pos (by norm_num) hC)), pow_add]
+  ring
+
 theorem CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets
     (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
     (μ C t A B Q M_U D_C : ℝ) (hμ : 0 < μ) (hC : 0 < C)
@@ -33,73 +121,18 @@ theorem CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets
       (B*‖u₀‖/(2*C^2) + 3*((2:ℝ)^J)^2*A*B*(t*Q)/(2*C)
         + 4*μ*((2:ℝ)^J)^2*D_C*B*max M_U (t*Q)/(2*C))
   := by
-  classical
   intro Z
-  let P := max M_U (t*Q)
-  let k := μ / (2*C)
-  let Δ : D → V →L[ℝ] W := fun x => μ⁻¹ • (L₁ x - L₀ x)
-  let H := fderiv ℝ (fderiv ℝ Z)
-  let post (L : D → V →L[ℝ] W) (x : D) :=
-    (ContinuousLinearMap.compL ℝ D V W (L x)).comp (H x)
-  have hUfull : JetBudget (J+2) nativeScale O S U P := by
-    refine ⟨hU, hdU.1.trans (le_max_right _ _), ?_⟩
-    intro j hj x hx
-    cases j with
-    | zero =>
-      simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero]
-      exact (hvalue x hx).trans (le_max_left _ _)
-    | succ j =>
-      simp only [one_pow, one_mul]
-      exact (hdU.2 j (by omega) x hx).trans (le_max_right _ _)
-  let K := |k| * ((2:ℝ)^(J+2)*B*P)
-  have hZ : JetBudget (J+2) nativeScale O S Z K := by
-    have heq : Z = k • (fun x : D => b x • U x) := by
-      funext x
-      change (k * b x) • U x = k • (b x • U x)
-      rw [smul_smul]
-    rw [heq]
-    exact JetBudget.const_smul hO hSO k (JetBudget.smul hO hSO hb hUfull)
-  have hdZ : ContDiffOn ℝ (J+1 : ℕ) (fderiv ℝ Z) O :=
-    hZ.1.fderiv_of_isOpen hO (by norm_num [Nat.cast_add, add_assoc])
-  have hH : ContDiffOn ℝ J H O := hdZ.fderiv_of_isOpen hO (by simp)
-  have hread : ContDiffOn ℝ J (post Δ) O :=
-    ((ContinuousLinearMap.compL ℝ D V W).contDiff.comp_contDiffOn hD.1).clm_comp hH
-  have hdelta : JetBudget J nativeScale O S (post Δ) ((2:ℝ)^J*D_C*K) := by
-    have hcost : 0 ≤ (2:ℝ)^J*D_C*K :=
-      mul_nonneg (mul_nonneg (by positivity) hD.2.1) hZ.2.1
-    refine ⟨hread, NativeRadialTensorJets.vector_tensor_jet_bound J O S hO hSO
-      (post Δ) hread _ hcost ?_⟩
-    intro v w hv hw
-    have hslot := hessian_slot_jets J O S hO hSO Z v w hv hw K hZ.2.1 hZ.1
-      (fun j hj x hx => by simpa [nativeScale] using hZ.2.2 (j+2) (by omega) x hx)
-    have heval : ‖ContinuousLinearMap.id ℝ (V →L[ℝ] W)‖ ≤ 1 := by
-      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-      intro F
-      simp
-    exact (JetBudget.bilinear hO hSO (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
-      heval hD hslot).2
-  have href : JetBudget J nativeScale O S (fun x => μ⁻¹ • post L₀ x)
+  have href : JetBudget J nativeScale O S (fun x => μ⁻¹ • terminalPost L₀ Z x)
       (B*‖u₀‖/(2*C^2) + 3*((2:ℝ)^J)^2*A*B*(t*Q)/(2*C)) :=
     CriticalEmbedding.ThirdBatch07.strong_donor_hessian_reference_jets
       J O S hO hSO μ C t A B Q hμ hC b U L₀ u₀ hb hU hdU hL₀ hrow
-  have heq : (fun x => μ⁻¹ • post L₁ x) =
-      (fun x => μ⁻¹ • post L₀ x) + post Δ := by
-    funext x
-    apply ContinuousLinearMap.ext
-    intro v
-    apply ContinuousLinearMap.ext
-    intro w
-    change μ⁻¹ • L₁ x (H x v w) =
-      μ⁻¹ • L₀ x (H x v w) + μ⁻¹ • (L₁ x (H x v w) - L₀ x (H x v w))
-    rw [smul_sub]
-    abel
-  change JetBudget J nativeScale O S (fun x => μ⁻¹ • post L₁ x) _
-  rw [heq]
-  apply JetBudget.le (JetBudget.add hO hSO href hdelta)
-  apply le_of_eq
-  have hk : 0 < μ / (2*C) := div_pos hμ (mul_pos (by norm_num) hC)
-  simp only [K, k, P, abs_of_pos hk, pow_add]
-  ring
+  have hpos := terminalPosition_budget J hO hSO μ C B (t*Q) M_U b U hb hU hdU hvalue
+  have hdelta := terminalPost_budget J hO hSO (fun x => μ⁻¹ • (L₁ x - L₀ x))
+    Z D_C _ hD hpos
+  rw [terminalPost_cost J μ C D_C B (max M_U (t*Q)) hμ hC] at hdelta
+  change JetBudget J nativeScale O S (fun x => μ⁻¹ • terminalPost L₁ Z x) _
+  rw [terminalPost_split μ L₀ L₁ Z]
+  exact JetBudget.add hO hSO href hdelta
 
 theorem CriticalEmbedding.ThirdBatch07.strong_donor_hessian_polar_terminal_jets
     (J : ℕ) (a M : ℝ) (ha : 0 < a) (hM : 0 ≤ M) :

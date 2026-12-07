@@ -128,7 +128,10 @@ theorem exists_backward_installation_ratios (m : ℕ) (K δ τ : ℝ)
   have le_ratio (j : Fin m) : slope j ≤ t j := by
     have sub : {j} ⊆ Finset.univ.filter (fun k => k ≤ j) := by simp
     have le_one : prefixRatio t j ≤ t j := by
-      simpa only [Finset.prod_singleton] using ant sub
+      change (∏ k ∈ Finset.univ.filter (fun k : Fin m => k ≤ j), t k) ≤ t j
+      have hp : (∏ k ∈ Finset.univ.filter (fun k : Fin m => k ≤ j), t k) ≤
+          ∏ k ∈ ({j} : Finset (Fin m)), t k := ant sub
+      simpa only [Finset.prod_singleton] using hp
     have pos : 0 ≤ prefixRatio t j := Finset.prod_nonneg fun k _ => (hpos k).le
     exact (mul_le_of_le_one_left pos hA₁).trans le_one
   have forcing (j : Fin m) (hj : j ≤ i) : t j + slope j ≤ 2*c := by
@@ -292,9 +295,9 @@ private theorem sum_stage_budget {ιₛ : Type*} {J : ℕ} {O S : Set Xₛ}
     (hO : IsOpen O) (hS : S ⊆ O) (I : Finset ιₛ) (a : ιₛ → ℝ)
     (u : ιₛ → Xₛ → Wₛ) (B : ιₛ → ℝ)
     (h : ∀ i ∈ I, JetBudget J nativeScale O S (u i) (B i)) :
-    JetBudget J nativeScale O S (fun y => ∑ i ∈ I, a i • u i y) (∑ i ∈ I, |a i|*B i) := by
+    JetBudget J nativeScale O S (fun y => ∑ i ∈ I, a i • u i y) (∑ i ∈ I, |a i| * B i) := by
   classical
-  have row (i : ιₛ) (hi : i ∈ I) : JetBudget J nativeScale O S (a i • u i) (|a i|*B i) :=
+  have row (i : ιₛ) (hi : i ∈ I) : JetBudget J nativeScale O S (a i • u i) (|a i| * B i) :=
     JetBudget.const_smul hO hS (a i) (h i hi)
   refine ⟨ContDiffOn.sum (fun i hi => (row i hi).1),
     Finset.sum_nonneg (fun i hi => (row i hi).2.1),?_⟩
@@ -343,15 +346,10 @@ theorem actual_stage_metric_jets_at_terminal_width
         (c + (s : ℝ) • y)) B :=
   recenter_stage_budget _ c₀ c r s hsr B mapsOpen mapsObserved paid
 
-/-- Choose every preterminal ratio before the amplitude, the physical
-initial width, and the actual finite installation. The H6 recursion pays
-each old stage at the terminal tolerance and pays their complete weighted
-tensor sum at the prescribed allowance. The source tables concern the
-actual consecutive maps at their own widths, never the terminal result.
-
-The returned radius and slope are coupled by `μ = (A/r₀)*s`. A later
-installation may vary with `r₀`; no frozen-history shrinking is used. -/
-theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
+/-- Fix the physical scales once for the H6 stages and the terminal H7 window.
+The last old shape error follows from the same recurrence and ratios as the
+metric prices; it is available before any chart or metric source is chosen. -/
+theorem exists_finite_stage_metric_budget_with_terminal_error (J m : ℕ) (K η τ : ℝ)
     (hK : 0 ≤ K) (hη : 0 < η) (hτ : 0 < τ) (hτ₁ : τ ≤ 1) :
     let δ := η / (((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
     ∃ t : Fin m → ℝ,
@@ -368,6 +366,7 @@ theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
           (∀ i : Fin m, slope i.val = A*prefixRatio t i) →
           0 ≤ e 0 → e 0 ≤ δ*(totalRatio τ t)^2 →
           (∀ i : Fin m, e (i.val+1) ≤ K*(e i.val+t i+slope i.val)) →
+          e m ≤ τ^2*η/((m : ℝ)+1) ∧
           ∀ (eChart : OpenPartialHomeomorph M X) (oldCenter : Fin m → X) (c : X)
             (oldOpen oldObserved : Fin m → Set X) (O S : Set X),
           IsOpen O → S ⊆ O →
@@ -414,13 +413,27 @@ theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
     (fun i => ⟨ratio i, smaller i⟩), ?_⟩
   · change A*totalRatio τ t = (A/(r₀ : ℝ))*((r₀ : ℝ)*totalRatio τ t)
     field_simp [r₀.property.ne'] <;> ring
-  intro F H slope e sameSlope he₀ initial recursion eChart oldCenter c oldOpen oldObserved
-    O S openO inside mapsOpen mapsObserved source
+  intro F H slope e sameSlope he₀ initial recursion
   have recur : ∀ i : Fin m,
       e (i.val+1) ≤ K*(e i.val+t i+A*prefixRatio t i) := by
     intro i
     simpa only [sameSlope i] using recursion i
   obtain ⟨perStage, allStages⟩ := stages e he₀ initial recur
+  constructor
+  · by_cases hm : m = 0
+    · subst m
+      simpa [δ, totalRatio, mul_comm] using initial
+    · let j : Fin m := ⟨m-1,by omega⟩
+      have last : j.val+1 = m := by dsimp [j]; omega
+      have emptyTail : Finset.univ.filter (fun k : Fin m => j < k) = ∅ := by
+        apply Finset.filter_eq_empty_iff.mpr
+        intro k _ hk
+        have upper := k.isLt
+        change m-1 < k.val at hk
+        omega
+      have tail : tailRatio τ t j = τ := by simp [tailRatio,emptyTail]
+      simpa only [last,tail] using (recur j).trans (perStage j).1
+  intro eChart oldCenter c oldOpen oldObserved O S openO inside mapsOpen mapsObserved source
   let payer : Fin m → ℝ := fun i => K*(e i.val+t i+slope i.val)
   let field : Fin m → X → ChartForm X := fun i y =>
     chartTensorField eChart (ActualMetricHistory.stageError F H slope i.val) (c+(s : ℝ) • y)
@@ -441,7 +454,7 @@ theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
     apply combined.le
     have rawPaid : (∑ i : Fin m, payer i*(slope i.val)^2) ≤ η*μ^2 := by
       simpa only [payer, sameSlope] using allStages
-    have exactCost : (∑ i : Fin m, |(slope i.val/μ)^2|*payer i) =
+    have exactCost : (∑ i : Fin m, |(slope i.val/μ)^2| * payer i) =
         (∑ i : Fin m, payer i*(slope i.val)^2)/(μ^2) := by
       rw [Finset.sum_div]
       apply Finset.sum_congr rfl
@@ -450,6 +463,58 @@ theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
       ring
     rw [exactCost]
     exact (div_le_iff₀ (sq_pos_of_pos hμ)).mpr rawPaid
+
+/-- Choose every preterminal ratio before the amplitude, the physical
+initial width, and the actual finite installation. The H6 recursion pays
+each old stage at the terminal tolerance and pays their complete weighted
+tensor sum at the prescribed allowance. The source tables concern the
+actual consecutive maps at their own widths, never the terminal result.
+
+The returned radius and slope are coupled by `μ = (A/r₀)*s`. A later
+installation may vary with `r₀`; no frozen-history shrinking is used. -/
+theorem exists_finite_stage_metric_budget (J m : ℕ) (K η τ : ℝ)
+    (hK : 0 ≤ K) (hη : 0 < η) (hτ : 0 < τ) (hτ₁ : τ ≤ 1) :
+    let δ := η / (((m : ℝ)+1)*(max 1 K)^m*(1+2*(m : ℝ)))
+    ∃ t : Fin m → ℝ,
+      (∀ i, 0 < t i ∧ t i ≤ 1 ∧ t i ≤ δ*(tailRatio τ t i)^2) ∧
+      0 < totalRatio τ t ∧
+      ∀ A : ℝ, 0 < A → A ≤ 1 → ∀ r₀ : {r : ℝ // 0 < r},
+      ∃ (width : Fin m → {r : ℝ // 0 < r}) (s : {r : ℝ // 0 < r}),
+        (∀ i, (width i : ℝ) = (r₀ : ℝ)*prefixRatio t i) ∧
+        (s : ℝ) = (r₀ : ℝ)*totalRatio τ t ∧
+        let μ := A*totalRatio τ t
+        0 < μ ∧ μ = (A/(r₀ : ℝ))*(s : ℝ) ∧
+        (∀ i, (s : ℝ)/(width i : ℝ) = tailRatio τ t i ∧ (s : ℝ) ≤ width i) ∧
+        ∀ (F : ℕ → M → Y) (H : ℕ → Debit) (slope e : ℕ → ℝ),
+          (∀ i : Fin m, slope i.val = A*prefixRatio t i) →
+          0 ≤ e 0 → e 0 ≤ δ*(totalRatio τ t)^2 →
+          (∀ i : Fin m, e (i.val+1) ≤ K*(e i.val+t i+slope i.val)) →
+          ∀ (eChart : OpenPartialHomeomorph M X) (oldCenter : Fin m → X) (c : X)
+            (oldOpen oldObserved : Fin m → Set X) (O S : Set X),
+          IsOpen O → S ⊆ O →
+          (∀ i, MapsTo (fun y : X => (width i : ℝ)⁻¹ • (c-oldCenter i) +
+            ((s : ℝ)/(width i : ℝ)) • y) O (oldOpen i)) →
+          (∀ i, MapsTo (fun y : X => (width i : ℝ)⁻¹ • (c-oldCenter i) +
+            ((s : ℝ)/(width i : ℝ)) • y) S (oldObserved i)) →
+          (∀ i : Fin m, JetBudget J nativeScale (oldOpen i) (oldObserved i)
+            (fun z => chartTensorField eChart (ActualMetricHistory.stageError F H slope i.val)
+              (oldCenter i + (width i : ℝ) • z)) (K*(e i.val+t i+slope i.val))) →
+          (∀ i : Fin m, JetBudget J nativeScale O S
+            (fun y => chartTensorField eChart (ActualMetricHistory.stageError F H slope i.val)
+              (c + (s : ℝ) • y)) ((μ/slope i.val)^2*(η/((m : ℝ)+1)))) ∧
+          JetBudget J nativeScale O S
+            (fun y => ∑ i : Fin m, (slope i.val/μ)^2 •
+              chartTensorField eChart (ActualMetricHistory.stageError F H slope i.val)
+                (c + (s : ℝ) • y)) η := by
+  intro δ
+  obtain ⟨t,ht,htot,chooseWidths⟩ :=
+    exists_finite_stage_metric_budget_with_terminal_error (M:=M) (n:=n) J m K η τ hK hη hτ hτ₁
+  refine ⟨t,ht,htot,?_⟩
+  intro A hA hA₁ r₀
+  obtain ⟨width,s,hw,hs,hμ,hL,hr,applyHistory⟩ := chooseWidths A hA hA₁ r₀
+  refine ⟨width,s,hw,hs,hμ,hL,hr,?_⟩
+  intro F H slope e same he₀ initial recur
+  exact (applyHistory F H slope e same he₀ initial recur).2
 
 end ActualHistory
 

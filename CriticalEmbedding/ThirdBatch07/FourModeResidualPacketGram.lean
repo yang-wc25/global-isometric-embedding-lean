@@ -180,7 +180,9 @@ theorem exists_residual_packet_fast_gram_comparison
             ((s : ℝ)/(rm i : ℝ) + (s : ℝ)/(rT i : ℝ) + (s : ℝ)/(ru i : ℝ)) := by dsimp [p]; ring
         _ ≤ (A * p i) * (3*t) := mul_le_mul
           (mul_le_mul_of_nonneg_right (smallA _) (hp i hi)) ratio
-          (by positivity) (mul_nonneg hA.le (hp i hi))
+          (add_nonneg (add_nonneg (div_nonneg s.property.le (rm i).property.le)
+            (div_nonneg s.property.le (rT i).property.le)) (div_nonneg s.property.le (ru i).property.le))
+          (mul_nonneg hA.le (hp i hi))
         _ = _ := by ring
     · apply JetBudget.le fastRow
       calc

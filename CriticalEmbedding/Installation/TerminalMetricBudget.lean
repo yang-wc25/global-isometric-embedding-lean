@@ -2346,6 +2346,111 @@ def terminalDebit (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D) (A : ℝ) (x z v : D) : ℝ :=
   T.meanValue data A x z v - background data A x z v
 
+/-- Prices for the fixed Fourier inventory and phases are chosen once.
+The background ordinary and pulse weights and all three ratios may then
+vary within the same covered history class. The two ordered slots and the
+installed debit are evaluated at those actual later values. -/
+theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fintype G]
+    (J : ℕ) (T : TerminalFourierData Reg Res Mode D W)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site D) (hsep : T.RowSeparation base)
+    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ o, ContDiffOn ℝ ∞ (materialEventPhase T base o) Ω) (hV : ∀ o, 0 ≤ initial o) :
+    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : HistoryPrices, ∃ K_C > (0:ℝ),
+    ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
+      (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+    let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
+      {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
+        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+    ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n)) (A : ℝ)
+      (a b : Res → (x : D) → Fin 2 → W x) (Q : (x : D) → W x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (receivingPhase : Ax → D → ℝ),
+    let Tact : TerminalFourierData Reg Res Mode D W := {T with cosAccel := a, sinAccel := b}
+    T.PreservesEnergy a b → w.main = packet Tact data Q axis →
+    w.receiverSize = receivingScale data axis ρ →
+    w.receiverFirst = receivingFirst data (fun i => fderiv ℝ (receivingPhase i)) →
+    w.C = C → w.μ = A*data.terminalRatio →
+    (∀ x ∈ w.point '' w.domain, Orthonormal ℝ (fun i : ↥data.axes => axis i x)) →
+    (∀ x ∈ w.point '' w.domain, ∀ i : ↥data.axes, ∀ u : W x, inner ℝ (Q x u) (axis i x) = 0) →
+    w.Valid J K Ω initial → history.Covers w →
+    let cost := K₀/C^2 + K_C*(w.eOld+w.t+w.μ)
+    JetBudget J nativeScale w.domain w.observations w.residual cost ∧
+    JetBudget J nativeScale w.domain w.observations
+      (fun y => nativeChartGramForm (fderiv ℝ (w.old+w.Z) y) - nativeChartGramForm (fderiv ℝ w.old y) -
+        w.μ^2 • w.main.mean (w.point y)) (w.μ^2*cost) ∧
+    (∀ y ∈ w.domain, ∀ z v : D,
+      w.μ^2*w.main.mean (w.point y) z v = terminalDebit Tact data A (w.point y) z v ∧
+      terminalDebit Tact data A (w.point y) z v = terminalDebit T data A (w.point y) z v) ∧
+    (∀ y ∈ w.domain, ∀ m : MasterEntry data, ∀ h : Fin 2, ∀ sine : Bool,
+      w.main.receiverCoeff w.receiverSize ((.inr m,h),sine) (w.point y) =
+        if h = 0 ∧ sine = false then -2*data.masterAmplitude*data.code m.1 m.2.2.1*
+          data.cutoff m.2.1 (w.point y)*ρ m.1 (w.point y) else 0) ∧
+    w.ReadsDebit (terminalDebit T data A) := by
+  classical
+  obtain ⟨Λ,hΛ,Hτ,hτ,Hpos,hpos,price,hprice,estimate⟩ := exists_terminal_metric_budget
+    (Reg := Reg) (κ := κ) (G := G) J (materialPhase T base) (materialEventPhase T base)
+    initial K Ω hK hΩ hKΩ hφ hψ hV
+  let cap := ∑ o : MainPacket.Event (Label base) (criticalDim n), ∑ _g : G, (5:ℝ)*price o
+  have hcap : 0 ≤ cap := Finset.sum_nonneg fun o _ =>
+    Finset.sum_nonneg fun _ _ => mul_nonneg (by norm_num) (hprice o).le
+  let lead := (2:ℝ)^(3*J)*cap^2
+  have hlead : 0 ≤ lead := by dsimp [lead]; positivity
+  refine ⟨1+lead, by linarith, ?_⟩
+  intro C hC history
+  let KC := history.constant J (criticalDim n) Λ Hτ Hpos cap C
+  have hc : 0 < C := lt_of_lt_of_le zero_lt_one hC
+  have hΛ' : 0 ≤ Λ := zero_le_one.trans hΛ
+  have hkc : 0 < KC := by dsimp [KC, HistoryPrices.constant]; positivity
+  refine ⟨KC,hkc,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w A a b Q axis ρ receivingPhase Tact energy actual size recv str amplitude axes weak valid prices cost
+  have sep : T.RowSeparation data :=
+    ⟨hsep.master, hsep.masterOpp, hsep.residual, hsep.residualOpp⟩
+  have ph : w.main.phase = materialPhase T data := by
+    rw [actual]; funext i x; cases i <;> rfl
+  have pp : w.main.eventPhase = materialEventPhase T data := by
+    rw [actual]
+    funext o x
+    cases o <;> rfl
+  obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w ph pp valid
+  have hsmall := bounds history prices
+  have hcost : lead / C^2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
+    dsimp only [cost]
+    gcongr
+    linarith
+  have result : JetBudget J nativeScale w.domain w.observations w.residual cost := by
+    apply JetBudget.le hsmall
+    simpa only [str, cap, lead, KC] using hcost
+  have meanAt (y : D) (hy : y ∈ w.domain) (z v : D) :
+      w.μ^2*w.main.mean (w.point y) z v = terminalDebit Tact data A (w.point y) z v ∧
+      terminalDebit Tact data A (w.point y) z v = terminalDebit T data A (w.point y) z v := by
+    have hxy : w.point y ∈ w.point '' w.domain := ⟨y,hy,rfl⟩
+    have h := meanValue_eq_packet Tact data Q axis A (w.point y) z v (axes _ hxy) (weak _ hxy)
+    constructor
+    · rw [actual, amplitude, terminalDebit]
+      change _ = Tact.meanValue data A (w.point y) z v - background data A (w.point y) z v
+      rw [h]
+      dsimp only [background]
+      ring
+    · unfold terminalDebit
+      rw [show Tact.meanValue data A (w.point y) z v = T.meanValue data A (w.point y) z v from
+        T.meanValue_eq_of_preserved_energy data sep a b energy A (w.point y) z v]
+  refine ⟨result,?_,meanAt,?_,?_⟩
+  · have scaled := JetBudget.const_smul valid.openDomain valid.observed (w.μ^2) result
+    rw [abs_of_nonneg (sq_nonneg w.μ)] at scaled
+    apply budget_congr valid.openDomain valid.observed scaled
+    intro y _
+    change _ = w.μ^2 • ((w.μ^2)⁻¹ • _ - _)
+    rw [smul_sub, smul_smul, mul_inv_cancel₀ (pow_ne_zero 2 valid.μ_pos.ne'), one_smul]
+  · intro y hy m h sine
+    rw [actual, size]
+    exact physical_receiver_charge Tact data Q axis ρ m h sine (w.point y)
+      ((axes _ ⟨y,hy,rfl⟩).norm_eq_one m.1)
+  · intro M _ _ _ F H slope i hs ho hn e he hcmap hold offset hnew De hsDebit z v
+    apply stage M F H slope i hs ho hn e he hcmap hold offset hnew _ z v
+    intro y hy z v
+    exact (hsDebit y hy z v).trans ((meanAt y hy z v).1.trans (meanAt y hy z v).2).symm
+
 /-- The physical four-part instance of the metric estimate. The leading
 constant is chosen before the held strength. The second constant is chosen
 from the old history class before the terminal center, radius and amplitude.
@@ -2383,67 +2488,14 @@ theorem exists_four_part_terminal_metric_budget [Fintype κ] [Fintype G]
         if h = 0 ∧ sine = false then -2*data.masterAmplitude*data.code m.1 m.2.2.1*
           data.cutoff m.2.1 (w.point y)*ρ m.1 (w.point y) else 0) ∧
     w.ReadsDebit (terminalDebit T data A) := by
-  classical
-  obtain ⟨Λ,hΛ,Hτ,hτ,Hpos,hpos,price,hprice,estimate⟩ := exists_terminal_metric_budget
-    (Reg := Reg) (κ := κ) (G := G) J (materialPhase T data) (materialEventPhase T data)
-    initial K Ω hK hΩ hKΩ hφ hψ hV
-  let cap := ∑ o : MainPacket.Event (Label data) (criticalDim n), ∑ _g : G, (5:ℝ)*price o
-  have hcap : 0 ≤ cap := Finset.sum_nonneg fun o _ =>
-    Finset.sum_nonneg fun _ _ => mul_nonneg (by norm_num) (hprice o).le
-  let lead := (2:ℝ)^(3*J)*cap^2
-  have hlead : 0 ≤ lead := by dsimp [lead]; positivity
-  refine ⟨1+lead, by linarith, ?_⟩
+  obtain ⟨K₀,hK₀,family⟩ := exists_four_part_terminal_metric_budget_uniform_ratios
+    (κ:=κ) (G:=G) J T data hsep initial K Ω hK hΩ hKΩ hφ hψ hV
+  refine ⟨K₀,hK₀,?_⟩
   intro C hC history
-  let KC := history.constant J (criticalDim n) Λ Hτ Hpos cap C
-  have hc : 0 < C := lt_of_lt_of_le zero_lt_one hC
-  have hΛ' : 0 ≤ Λ := zero_le_one.trans hΛ
-  have hkc : 0 < KC := by dsimp [KC, HistoryPrices.constant]; positivity
-  refine ⟨KC,hkc,?_⟩
-  intro w A a b Q axis ρ receivingPhase Tact energy actual size recv str amplitude axes weak valid prices cost
-  have ph : w.main.phase = materialPhase T data := by
-    rw [actual]; funext i x; cases i <;> rfl
-  have pp : w.main.eventPhase = materialEventPhase T data := by
-    rw [actual]
-    funext o x
-    cases o <;> rfl
-  obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w ph pp valid
-  have hsmall := bounds history prices
-  have hcost : lead / C^2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
-    dsimp only [cost]
-    gcongr
-    linarith
-  have result : JetBudget J nativeScale w.domain w.observations w.residual cost := by
-    apply JetBudget.le hsmall
-    simpa only [str, cap, lead, KC] using hcost
-  have meanAt (y : D) (hy : y ∈ w.domain) (z v : D) :
-      w.μ^2*w.main.mean (w.point y) z v = terminalDebit Tact data A (w.point y) z v ∧
-      terminalDebit Tact data A (w.point y) z v = terminalDebit T data A (w.point y) z v := by
-    have hxy : w.point y ∈ w.point '' w.domain := ⟨y,hy,rfl⟩
-    have h := meanValue_eq_packet Tact data Q axis A (w.point y) z v (axes _ hxy) (weak _ hxy)
-    constructor
-    · rw [actual, amplitude, terminalDebit]
-      change _ = Tact.meanValue data A (w.point y) z v - background data A (w.point y) z v
-      rw [h]
-      dsimp only [background]
-      ring
-    · unfold terminalDebit
-      rw [show Tact.meanValue data A (w.point y) z v = T.meanValue data A (w.point y) z v from
-        T.meanValue_eq_of_preserved_energy data hsep a b energy A (w.point y) z v]
-  refine ⟨result,?_,meanAt,?_,?_⟩
-  · have scaled := JetBudget.const_smul valid.openDomain valid.observed (w.μ^2) result
-    rw [abs_of_nonneg (sq_nonneg w.μ)] at scaled
-    apply budget_congr valid.openDomain valid.observed scaled
-    intro y _
-    change _ = w.μ^2 • ((w.μ^2)⁻¹ • _ - _)
-    rw [smul_sub, smul_smul, mul_inv_cancel₀ (pow_ne_zero 2 valid.μ_pos.ne'), one_smul]
-  · intro y hy m h sine
-    rw [actual, size]
-    exact physical_receiver_charge Tact data Q axis ρ m h sine (w.point y)
-      ((axes _ ⟨y,hy,rfl⟩).norm_eq_one m.1)
-  · intro M _ _ _ F H slope i hs ho hn e he hcmap hold offset hnew De hsDebit z v
-    apply stage M F H slope i hs ho hn e he hcmap hold offset hnew _ z v
-    intro y hy z v
-    exact (hsDebit y hy z v).trans ((meanAt y hy z v).1.trans (meanAt y hy z v).2).symm
+  obtain ⟨K_C,hK_C,all⟩ := family C hC history
+  refine ⟨K_C,hK_C,?_⟩
+  exact all data.ordinaryWeight data.pulseAmplitude data.pulseEnergy
+    data.ordinaryRatio data.pulseRatio data.terminalRatio
 
 end InstalledPacket
 

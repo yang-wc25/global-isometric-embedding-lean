@@ -611,7 +611,7 @@ private theorem reader_absorbs_new (f u : D → V) (μ : ℝ) (L₀ : D → V �
 
 /-- The small parameter is chosen before the actual update. Its rescaling
 in the response theorem leaves the two first jets, hence the polar, unchanged. -/
-private theorem exists_reader_price (J : ℕ) (a M A : ℝ)
+theorem exists_reader_price (J : ℕ) (a M A : ℝ)
     (ha : 0 < a) (hM : 0 ≤ M) (hA : 0 ≤ A) :
     ∃ η > (0:ℝ), ∃ D_C > (0:ℝ), ∀ μ : ℝ, 0 < μ → μ ≤ η →
     ∀ (O S : Set D), IsOpen O → S ⊆ O →
@@ -1313,6 +1313,60 @@ theorem exists_four_part_terminal_shape_budget
   · rw [← strength]
     exact realizes_true_shape h.physicalOld w.old u w.center w.scale w.μ h.stageSlope L₀
       O v.openDomain hh h.slope_eq h.oldNative normal
+
+/-- A common response radius and pair of shape prices for all later scale
+ratios and slow background weights. The estimate is evaluated on the
+actual window, including the physical stage slope in its shape reading. -/
+theorem exists_four_part_terminal_shape_budget_uniform_ratios
+    (J : ℕ) (T : TerminalFourierData Reg Res Mode D Fib)
+    (base : SlowDebit.FourPartData Ord Res Ax Mode Site D)
+    (initial : MainPacket.Event (Label base) (criticalDim n) → ℝ) (K Ω : Set D)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T base i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T base e) Ω) (hi : ∀ e, 0 ≤ initial e) :
+    ∃ K₀ > (0:ℝ), ∀ C ≥ (1:ℝ), ∀ history : ShapePrices, ∃ η > (0:ℝ), ∃ K_C > (0:ℝ),
+    ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
+      (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
+    let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
+      {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
+        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+    ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
+      (frame : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → D → E (criticalDim n)) (ρ : Ax → D → ℝ) (phase : Ax → D → ℝ),
+    let Tact := {T with cosAccel := a, sinAccel := b}
+    T.PreservesEnergy a b → w.main = packet Tact data Q axis →
+    w.receiverSize = receivingScale data axis ρ →
+    w.receiverFirst = receivingFirst data (fun i => fderiv ℝ (phase i)) →
+    w.C = C → w.μ = A*data.terminalRatio → w.μ ≤ η →
+    (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+    ∀ h : ShapeInputs J K Ω initial history w frame,
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
+        (K₀/C^2 + K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
+        installedAcceleration Tact data Q axis w.center w.scale y v z) ∧
+      (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
+        (PolarGap.firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection =
+          terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y) ∧
+      (∀ (i : Fin q) (L : ℝ), JetBudget J nativeScale w.domain w.observations (frame.cutoff i) L →
+        JetBudget J nativeScale w.domain w.observations
+          (fun y => frame.gain C i y - frame.limitingGain i y) (L/C)) ∧
+      ReadsTrueShape h.physicalOld w.old (w.μ⁻¹ • w.Z) w.center w.scale w.μ
+        h.stageSlope (frame.reader C) w.domain := by
+  let seed : SlowDebit.FourPartData Ord Res Ax Mode Site D := {base with terminalRatio := 1}
+  obtain ⟨K₀,hK₀,price⟩ := exists_four_part_terminal_shape_budget
+    (κ:=κ) (G:=G) (q:=q) J T seed initial K Ω hK hΩ hKΩ hφ hψ hi
+  refine ⟨K₀,hK₀,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hK_C,applyShape⟩ := price C hC history
+  refine ⟨η,hη,K_C,hK_C,?_⟩
+  intro weight pulseAmp pulseE rOrd rPulse rTerm data w frame A a b Q axis ρ phase Tact
+    energy actual size first strength amplitude small unit h
+  have normalized : w.μ=w.μ*seed.terminalRatio := by
+    change w.μ=w.μ*1
+    rw [mul_one]
+  exact applyShape w frame w.μ a b Q axis ρ phase energy actual size first strength
+    normalized small unit h
 
 end InstalledPacket
 end CriticalEmbedding.Installation.TerminalShapeBudget

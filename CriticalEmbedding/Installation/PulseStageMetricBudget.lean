@@ -101,8 +101,8 @@ private theorem pairSnd_norm : ‖pairSnd (n:=n) (N:=N)‖ ≤ 1 := by
 def oldError (F : D → V) (L : ℝ) (model : D → Hess) (x : D) : Hess :=
   L⁻¹ • nativeSecondFormArray F x - model x
 
-def pulseAcceleration (p : D → V) (ω : Fin m → D → ℝ) (v : Fin m → D → V) (z : D × ℝ) : V :=
-  PulseWindowAcceleration.acceleration (p z.1) (fun i => ω i z.1) (fun i => v i z.1) z.2
+def pulseAcceleration (p : D → V) (weights : Fin m → D → ℝ) (v : Fin m → D → V) (z : D × ℝ) : V :=
+  PulseWindowAcceleration.acceleration (p z.1) (fun i => weights i z.1) (fun i => v i z.1) z.2
 
 def debit (k : D × ℝ → V) (b ψ : D → ℝ) (x : D) : Form :=
   (b x^2 * energy (2*Real.pi) (fun θ => k (x,θ))) •
@@ -137,21 +137,20 @@ def materialPart (f : U × ℝ → W) (u : X → U) (θ : X → ℝ) (x : X) : X
 def angularPart (f : U × ℝ → W) (u : X → U) (θ : X → ℝ) (x : X) : X →L[ℝ] W :=
   (fderiv ℝ θ x).smulRight ((fderiv ℝ f (u x,θ x)) (0,1))
 
-private theorem jointPosition_smooth (m : ℕ) :
-    ContDiff ℝ ∞ (jointPosition (V := Vⱼ) (m := m)) := by
+theorem jointPosition_smooth (m : ℕ) :
+    ContDiff ℝ ∞ (jointPosition («V» := Vⱼ) (m := m)) := by
   have select : ContDiff ℝ ∞ (fun q : Materials Vⱼ m × ℝ => (q.1.1,q.2)) :=
     (contDiff_fst.comp contDiff_fst).prodMk contDiff_snd
-  have h := (PulseProfileBudget.fields_smooth (V := Vⱼ) (m := m)).comp select
+  have h := (PulseProfileBudget.fields_smooth («V» := Vⱼ) (m := m)).comp select
   exact h.fst.prodMk (h.snd.smul (contDiff_snd.comp contDiff_fst))
 
-private theorem jointPosition_periodic (m : ℕ) (u : Materials Vⱼ m) :
+theorem jointPosition_periodic (m : ℕ) (u : Materials Vⱼ m) :
     Function.Periodic (fun z => jointPosition (u,z)) (2*Real.pi) := by
   intro z
-  change ((PulseProfileBudget.fields (u.1,z+2*Real.pi)).1,
-    (PulseProfileBudget.fields (u.1,z+2*Real.pi)).2 • u.2) = _
-  rw [PulseProfileBudget.fields_periodic u.1 z] <;> rfl
+  exact congrArg (fun h : Vⱼ × ℝ => (h.1, h.2 • u.2))
+    (PulseProfileBudget.fields_periodic u.1 z)
 
-private theorem jointDeriv_periodic (f : U × ℝ → W) (T : ℝ)
+theorem jointDeriv_periodic (f : U × ℝ → W) (T : ℝ)
     (hp : ∀ u, Function.Periodic (fun z => f (u,z)) T) (u : U) :
     Function.Periodic (fun z => fderiv ℝ f (u,z)) T := by
   have trans : (fun q : U × ℝ => f (q+(0,T))) = f := by
@@ -163,7 +162,7 @@ private theorem jointDeriv_periodic (f : U × ℝ → W) (T : ℝ)
   rw [trans] at eq
   simpa only [Prod.mk_add_mk,add_zero] using eq.symm
 
-private theorem joint_chain_on (f : U × ℝ → W) (hf : ContDiff ℝ ∞ f)
+theorem joint_chain_on (f : U × ℝ → W) (hf : ContDiff ℝ ∞ f)
     (u : X → U) (θ : X → ℝ) (O : Set X) (hO : IsOpen O)
     (hu : ContDiffOn ℝ ∞ u O) (hθ : ContDiffOn ℝ ∞ θ O) :
     EqOn (fderiv ℝ (fun x => f (u x,θ x))) (materialPart f u θ + angularPart f u θ) O := by
@@ -182,7 +181,7 @@ private theorem joint_chain_on (f : U × ℝ → W) (hf : ContDiff ℝ ∞ f)
     ext <;> simp
   rw [split,map_add,map_smul]
 
-private theorem buy_joint_reading {m J : ℕ} {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+theorem buy_joint_reading {m J : ℕ} {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (f : Materials Vⱼ m × ℝ → Y) (hf : ContDiff ℝ ∞ f)
     (hp : ∀ u, Function.Periodic (fun z => f (u,z)) (2*Real.pi))
     (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
@@ -212,7 +211,7 @@ private theorem buy_joint_reading {m J : ℕ} {Y : Type*} [NormedAddCommGroup Y]
     (fun k hk z hz => bu.2 k (by omega) _ ⟨z,hz,rfl⟩) 0 y hy j hj
   simpa only [nativeScale,one_pow,one_mul,zero_add] using paid
 
-private theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ)
+theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
     (R : ℝ) (hR : 0 ≤ R) :
     ∃ H > (0:ℝ), ∀ (c : Xⱼ) (s r : {z : ℝ // 0<z}) (O S : Set Xⱼ)
@@ -222,13 +221,13 @@ private theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set 
       WeightedJetBound (J+1) r ((fun y => c+(s:ℝ) • y) '' S) raw R →
       let u := raw ∘ fun y => c+(s:ℝ) • y
       let θ := nativePhase ψ c s
-      let f := jointPosition (V := Vⱼ) (m := m)
+      let f := jointPosition («V» := Vⱼ) (m := m)
       JetBudget J nativeScale O S (fun y => f (u y,θ y)) H ∧
       JetBudget J nativeScale O S (materialPart f u θ) (H*((s:ℝ)/r)) ∧
       JetBudget J nativeScale O S (angularPart f u θ) H ∧
       EqOn (fderiv ℝ (fun y => f (u y,θ y))) (materialPart f u θ + angularPart f u θ) O := by
   classical
-  let f := jointPosition (V := Vⱼ) (m := m)
+  let f := jointPosition («V» := Vⱼ) (m := m)
   let hfield := fun z : Materials Vⱼ m × ℝ =>
     (fderiv ℝ f z).comp (ContinuousLinearMap.inl ℝ (Materials Vⱼ m) ℝ)
   let vfield := fun z : Materials Vⱼ m × ℝ => (fderiv ℝ f z) (0,1)
@@ -291,7 +290,7 @@ end JointPulseFields
 /-- The bound is chosen on the fixed compact material set. Enlarging the
 finite list of sample bounds by one makes them available on a neighborhood
 of each sample at the same physical width. -/
-private theorem exists_material_lift_price (J m : ℕ) (ψ : D → ℝ) (K Ω : Set D)
+theorem exists_material_lift_price (J m : ℕ) (ψ : D → ℝ) (K Ω : Set D)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
     (B a R : ℝ) (ha : 0 < a) (hR : 0 ≤ R) :
     ∃ M > (0:ℝ), ∀ (F : D → V) (raw : D → PulseProfileBudget.Raw V m) (c : D)
@@ -315,7 +314,7 @@ private theorem exists_material_lift_price (J m : ℕ) (ψ : D → ℝ) (K Ω : 
     exact (onCompact j x hx).trans (Finset.single_le_sum (fun k _ => positive_bounds k)
       (show j ∈ Finset.range (J+2) by exact Finset.mem_range.mpr (by omega)))
   obtain ⟨C, hC, lift_bound⟩ :=
-    exists_dualTangentLift_field_jet_bound (D := D) (X := D) (Y := V)
+    exists_dualTangentLift_field_jet_bound («D» := D) (X := D) (Y := V)
       B a (R+1) (P+1) ha (by linarith) (by linarith) (J+1)
   let M := 1+max R C
   have hM : 0 < M := by
@@ -386,50 +385,50 @@ private theorem acceleration_mem (L : Submodule ℝ V) (p : V) (w : Fin m → �
   · simp [hi]
   · exact L.smul_mem _ (hv i hi)
 
-private theorem positions_actual (p : V) (ω : Fin m → ℝ) (v : Fin m → V) (b : ℝ)
+private theorem positions_actual (p : V) (weights : Fin m → ℝ) (v : Fin m → V) (b : ℝ)
     (lift : V) (θ : ℝ) :
-    let k := PulseWindowAcceleration.acceleration p ω v
-    jointPosition (((p,ω,(fun i => ω i • v i),b),lift),θ) =
+    let k := PulseWindowAcceleration.acceleration p weights v
+    jointPosition (((p,weights,(fun i => weights i • v i),b),lift),θ) =
       (b • twicePrimitive (2*Real.pi) k θ,tangentProfile (2*Real.pi) k b θ • lift) := by
   intro k
   unfold jointPosition
   rw [PulseProfileBudget.fields_actual]
 
-private theorem vertical_velocity (p : V) (ω : Fin m → ℝ) (v : Fin m → V) (b : ℝ)
-    (lift : V) (θ : ℝ) (hω : ∑ i, ω i = 1) :
-    let k := PulseWindowAcceleration.acceleration p ω v
-    let z : Materials V m := ((p,ω,(fun i => ω i • v i),b),lift)
+theorem vertical_velocity (p : V) (weights : Fin m → ℝ) (v : Fin m → V) (b : ℝ)
+    (lift : V) (θ : ℝ) (hω : ∑ i, weights i = 1) :
+    let k := PulseWindowAcceleration.acceleration p weights v
+    let z : Materials V m := ((p,weights,(fun i => weights i • v i),b),lift)
     fderiv ℝ jointPosition (z,θ) (0,1) =
       (b • periodicPrimitive (2*Real.pi) k θ,
         ((-b^2/2)*(speedSquare (2*Real.pi) k θ - energy (2*Real.pi) k)) • lift) := by
   intro k z
-  have hk : Continuous k := (PulseWindowAcceleration.acceleration_smooth p ω v).continuous
-  have hp := PulseWindowAcceleration.acceleration_periodic p ω v
-  have hm := PulseWindowAcceleration.acceleration_mean_zero p ω v hω
+  have hk : Continuous k := (PulseWindowAcceleration.acceleration_smooth p weights v).continuous
+  have hp := PulseWindowAcceleration.acceleration_periodic p weights v
+  have hm := PulseWindowAcceleration.acceleration_mean_zero p weights v hω
   have hT : (2*Real.pi:ℝ) ≠ 0 := by positivity
   have hU := (twicePrimitive_hasDerivAt (2*Real.pi) hT k hk hp hm θ).const_smul b
   have hH := (tangentProfile_hasDerivAt (2*Real.pi) hT k hk hp b θ).smul_const lift
   have actual : (fun t : ℝ => jointPosition (z,t)) =
       fun t => (b • twicePrimitive (2*Real.pi) k t,tangentProfile (2*Real.pi) k b t • lift) :=
-    funext (positions_actual p ω v b lift)
+    funext (positions_actual p weights v b lift)
   have hvertical := ((jointPosition_smooth (jD:=N) m).differentiable (by simp) (z,θ)).hasFDerivAt.comp_hasDerivAt
     θ ((hasDerivAt_const θ z).prodMk (hasDerivAt_id θ))
   change HasDerivAt (fun t : ℝ => jointPosition (z,t)) _ θ at hvertical
   rw [actual] at hvertical
   exact hvertical.unique (hU.prodMk hH)
 
-private theorem sym_payment (A : D →L[ℝ] V) (ξ : StrongDual ℝ D) (p : V) (ω : Fin m → ℝ)
+private theorem sym_payment (A : D →L[ℝ] V) (ξ : StrongDual ℝ D) (p : V) (weights : Fin m → ℝ)
     (v : Fin m → V) (b θ : ℝ) (B a : ℝ) (ha : 0<a)
-    (hel : A ∈ FirstJetClass.firstJets B a) (hw : ∑ i, ω i = 1) (z w : D) :
-    let k := PulseWindowAcceleration.acceleration p ω v
+    (hel : A ∈ FirstJetClass.firstJets B a) (hw : ∑ i, weights i = 1) (z w : D) :
+    let k := PulseWindowAcceleration.acceleration p weights v
     let l := dualTangentLift A ξ
-    let mat : Materials V m := ((p,ω,fun i=>ω i • v i,b),l)
+    let mat : Materials V m := ((p,weights,fun i=>weights i • v i,b),l)
     let t := fderiv ℝ jointPosition (mat,θ) (0,1)
     inner ℝ ((ξ z) • t.1) ((ξ w) • t.1) +
       inner ℝ (A z) ((ξ w) • t.2) + inner ℝ ((ξ z) • t.2) (A w) =
       b^2*energy (2*Real.pi) k*(ξ z)*(ξ w) := by
   intro k l mat t
-  have hx := vertical_velocity p ω v b l θ hw
+  have hx := vertical_velocity p weights v b l θ hw
   have hl (u : D) : inner ℝ l (A u) = ξ u := dualTangentLift_pair hel ha ξ u
   have hr (u : D) : inner ℝ (A u) l = ξ u := (real_inner_comm _ _).trans (hl u)
   dsimp only [t]
@@ -438,19 +437,19 @@ private theorem sym_payment (A : D →L[ℝ] V) (ξ : StrongDual ℝ D) (p : V) 
     speedSquare]
   ring
 
-private theorem old_charge (F : D → V) (model : D → Hess) (p : D → V) (ω : Fin m → D → ℝ)
+private theorem old_charge (F : D → V) (model : D → Hess) (p : D → V) (weights : Fin m → D → ℝ)
     (v : Fin m → D → V) (b ψ : D → ℝ) (c : D) (s : Scale) (μ L : ℝ)
     {O Ω : Set D} (hO : IsOpen O) (hΩ : IsOpen Ω)
     (hmap : MapsTo (fun y : D => c+(s:ℝ) • y) O Ω) (hf : ContDiffOn ℝ ∞ F Ω)
     (hμ : 0 < μ) (hL : 0 < L) (hslope : μ=L*(s:ℝ))
     (hn : ∀ y ∈ O, let x := c+(s:ℝ) • y
       p x ∈ PolarGap.firstJetNormal (fderiv ℝ F x) ∧
-      ∀ i, ω i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x))
+      ∀ i, weights i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x))
     (hm : ∀ y ∈ O, ∀ z w : D, let x := c+(s:ℝ) • y
-      inner ℝ (model x z w) (p x) = 0 ∧ ∀ i, ω i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0)
+      inner ℝ (model x z w) (p x) = 0 ∧ ∀ i, weights i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0)
     (Z : D → V) (hZ : DifferentiableOn ℝ Z O)
     (hactual : ∀ y, let x := c+(s:ℝ) • y
-      Z y = b x • twicePrimitive (2*Real.pi) (fun t => pulseAcceleration p ω v (x,t)) (nativePhase ψ c s y))
+      Z y = b x • twicePrimitive (2*Real.pi) (fun t => pulseAcceleration p weights v (x,t)) (nativePhase ψ c s y))
     (y : D) (hy : y ∈ O) (z w : D) :
     let P := nativePosition F c s
     let x := c+(s:ℝ) • y
@@ -460,7 +459,7 @@ private theorem old_charge (F : D → V) (model : D → Hess) (p : D → V) (ω 
   intro P x
   have liftMem (y : D) (M : Submodule ℝ V)
       (pp : p (c+(s:ℝ) • y) ∈ M)
-      (vv : ∀ i, ω i (c+(s:ℝ) • y) ≠ 0 → v i (c+(s:ℝ) • y) ∈ M) : Z y ∈ M := by
+      (vv : ∀ i, weights i (c+(s:ℝ) • y) ≠ 0 → v i (c+(s:ℝ) • y) ∈ M) : Z y ∈ M := by
     rw [hactual]
     exact M.smul_mem _ (PulseStage.profile_mem_submodule _ _ M
       (acceleration_mem M _ _ _ pp vv) _)
@@ -498,19 +497,19 @@ private theorem old_charge (F : D → V) (model : D → Hess) (p : D → V) (ω 
 /-- Both slots use the same physical update, with its normal position and
 its dual tangent companion. Only the three derivatives at this point are
 used to expand the Gram polynomial. -/
-private theorem physical_expansion (F p : D → V) (ω : Fin m → D → ℝ) (v : Fin m → D → V)
+private theorem physical_expansion (F p : D → V) (weights : Fin m → D → ℝ) (v : Fin m → D → V)
     (b ψ : D → ℝ) (c : D) (s : Scale) (μ : ℝ) (Z Y : D → V) (y z w : D)
     (actualZ : ∀ u, let x := c+(s:ℝ) • u
-      Z u = b x • twicePrimitive (2*Real.pi) (fun t => pulseAcceleration p ω v (x,t))
+      Z u = b x • twicePrimitive (2*Real.pi) (fun t => pulseAcceleration p weights v (x,t))
         (nativePhase ψ c s u))
     (actualY : ∀ u, let x := c+(s:ℝ) • u
-      Y u = tangentProfile (2*Real.pi) (fun t => pulseAcceleration p ω v (x,t))
+      Y u = tangentProfile (2*Real.pi) (fun t => pulseAcceleration p weights v (x,t))
         (b x) (nativePhase ψ c s u) • TangentPrimitive.coefficient F (fderiv ℝ ψ) x)
     (dP : DifferentiableAt ℝ (nativePosition F c s) y)
     (dZ : DifferentiableAt ℝ Z y) (dY : DifferentiableAt ℝ Y y) :
     let P := nativePosition F c s
     metricIncrement F
-      (PulsePhysicalStage.physicalMap F (2*Real.pi) (pulseAcceleration p ω v) b ψ s μ)
+      (PulsePhysicalStage.physicalMap F (2*Real.pi) (pulseAcceleration p weights v) b ψ s μ)
       c s y z w =
       μ*(inner ℝ (fderiv ℝ P y z) (fderiv ℝ Z y w) +
         inner ℝ (fderiv ℝ Z y z) (fderiv ℝ P y w)) +
@@ -521,7 +520,7 @@ private theorem physical_expansion (F p : D → V) (ω : Fin m → D → ℝ) (v
       μ^4*inner ℝ (fderiv ℝ Y y z) (fderiv ℝ Y y w) := by
   intro P
   let T : ℝ := 2*Real.pi
-  let k := pulseAcceleration p ω v
+  let k := pulseAcceleration p weights v
   let pt := fun u : D => c+(s:ℝ) • u
   let θ := nativePhase ψ c s
   let localK := fun t : D × ℝ => k (pt t.1,t.2)
@@ -594,6 +593,54 @@ private def paidTerms (μ : ℝ) (Z : D → V) (err : D → Hess)
 private def metricPrice (J : ℕ) (R H S₀ : ℝ) : ℝ :=
   1+2*(2:ℝ)^J*H*S₀+2*(2:ℝ)^J*R*H+15*(2:ℝ)^J*H^2
 
+section PriceTensorTerms
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private theorem ordered_price {J : ℕ} {O S : Set D} (hO : IsOpen O) (hSO : S ⊆ O)
+    {P Q : D → D →L[ℝ] V} {p q : ℝ}
+    (bP : JetBudget J nativeScale O S P p) (bQ : JetBudget J nativeScale O S Q q) :
+    JetBudget J nativeScale O S (ord P Q) ((2:ℝ)^J*p*q) :=
+  JetBudget.bilinear (X := D) (A := D →L[ℝ] V) (B := D →L[ℝ] V) (G := Form) hO hSO
+    (orderedGram (X := D) (H := V)) norm_orderedGram_le_one bP bQ
+
+private theorem normal_price {J : ℕ} {O S : Set D} (hO : IsOpen O) (hSO : S ⊆ O)
+    {Z : D → V} {err : D → Hess} {p q : ℝ}
+    (bZ : JetBudget J nativeScale O S Z p) (bErr : JetBudget J nativeScale O S err q) :
+    JetBudget J nativeScale O S (fun y => normalHessianPair (Z y) (err y)) ((2:ℝ)^J*p*q) :=
+  JetBudget.bilinear (X := D) (A := V) (B := Hess) (G := Form) hO hSO
+    (normalHessianPair : V →L[ℝ] Hess →L[ℝ] Form) norm_normalHessianPair_le_one bZ bErr
+
+private theorem add_five_prices {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {J : ℕ} {O S : Set X}
+    (hO : IsOpen O) (hSO : S ⊆ O) {f g k l m : X → Y} {a b c d e : ℝ}
+    (hf : JetBudget J nativeScale O S f a) (hg : JetBudget J nativeScale O S g b)
+    (hk : JetBudget J nativeScale O S k c) (hl : JetBudget J nativeScale O S l d)
+    (hm : JetBudget J nativeScale O S m e) :
+    JetBudget J nativeScale O S (f+g+k+l+m) (a+b+c+d+e) :=
+  JetBudget.add hO hSO (JetBudget.add hO hSO
+    (JetBudget.add hO hSO (JetBudget.add hO hSO hf hg) hk) hl) hm
+
+private theorem price_sum_le (J : ℕ) (R H S₀ e t μ : ℝ)
+    (hR : 0≤R) (hH : 0≤H) (hS₀ : 0≤S₀) (he : 0≤e) (ht : 0≤t) (hμ : 0≤μ) (hμ' : μ≤1) :
+    let h := (2:ℝ)^J
+    |(-2:ℝ)|*(h*H*(S₀*e)) + (h*R*(H*t)+h*(H*t)*R) +
+      (h*H*(H*t)+h*(H*t)*H+h*H*(H*t)) + |μ|*(h*(2*H)*(2*H)+h*(2*H)*(2*H)) +
+      |μ^2|*(h*(2*H)*(2*H)) ≤ metricPrice J R H S₀*(e+t+μ) := by
+  intro h
+  have hh : 0≤h := by dsimp [h]; positivity
+  rw [abs_of_nonneg hμ, abs_of_nonneg (sq_nonneg μ), show |(-2:ℝ)| = 2 by norm_num]
+  have hsq : μ^2 ≤ μ := by simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hμ' hμ
+  have small := mul_le_mul_of_nonneg_right hsq (show 0 ≤ h*(2*H)*(2*H) by positivity)
+  calc
+    _ ≤ 2*h*H*S₀*e + (2*h*R*H+3*h*H^2)*t + 12*h*H^2*μ := by
+      linear_combination small
+    _ ≤ metricPrice J R H S₀*(e+t+μ) := by
+      change _ ≤ (1+2*h*H*S₀+2*h*R*H+15*h*H^2)*(e+t+μ)
+      apply sub_nonneg.mp
+      ring_nf
+      positivity
+
 private theorem terms_budget (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
     (R H S₀ e t μ : ℝ) (hR : 0≤R) (hH : 0≤H) (hS₀ : 0≤S₀) (he : 0≤e)
     (ht : 0≤t) (ht' : t≤1) (hμ : 0≤μ) (hμ' : μ≤1)
@@ -608,36 +655,18 @@ private theorem terms_budget (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S �
     (bWY : JetBudget J nativeScale O S WY (2*H)) :
     JetBudget J nativeScale O S (paidTerms μ Z err A SN FN SY NZ WY)
       (metricPrice J R H S₀*(e+t+μ)) := by
-  let h := (2:ℝ)^J
-  have hh : 0≤h := by positivity
-  have gram {P Q : D→D→L[ℝ] V} {p q : ℝ}
-      (bP : JetBudget J nativeScale O S P p) (bQ : JetBudget J nativeScale O S Q q) :
-      JetBudget J nativeScale O S (ord P Q) (h*p*q) :=
-    JetBudget.bilinear hO hSO orderedGram norm_orderedGram_le_one bP bQ
-  have normTerm := JetBudget.const_smul hO hSO (-2:ℝ)
-    (JetBudget.bilinear hO hSO normalHessianPair norm_normalHessianPair_le_one bZ bErr)
-  have nn := JetBudget.add hO hSO (JetBudget.add hO hSO (gram bFN bSN) (gram bSN bFN))
-    (gram (bSN.le (mul_le_of_le_one_right hH ht')) bSN)
-  have slow := JetBudget.add hO hSO (gram bA bSY) (gram bSY bA)
-  have mix := JetBudget.const_smul hO hSO μ
-    (JetBudget.add hO hSO (gram bNZ bWY) (gram bWY bNZ))
-  have square := JetBudget.const_smul hO hSO (μ^2) (gram bWY bWY)
-  apply (JetBudget.add hO hSO (JetBudget.add hO hSO
-    (JetBudget.add hO hSO (JetBudget.add hO hSO normTerm slow) nn) mix) square).le
-  rw [abs_of_nonneg hμ,abs_of_nonneg (sq_nonneg μ)]
-  rw [show |(-2:ℝ)| = 2 by norm_num]
-  have small : μ^2*(h*(2*H)*(2*H)) ≤ μ*(h*(2*H)*(2*H)) :=
-    mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg hμ (sub_nonneg.mpr hμ')]) (by positivity)
-  calc
-    _ ≤ 2*h*H*S₀*e + (2*h*R*H+3*h*H^2)*t + 12*h*H^2*μ := by
-      dsimp only [h] at *
-      nlinarith only [small]
-    _ ≤ metricPrice J R H S₀*(e+t+μ) := by
-      unfold metricPrice
-      change _ ≤ (1+2*h*H*S₀+2*h*R*H+15*h*H^2)*(e+t+μ)
-      apply sub_nonneg.mp
-      ring_nf
-      positivity
+  have bSN' : JetBudget J nativeScale O S SN H := bSN.le (mul_le_of_le_one_right hH ht')
+  have normTerm := JetBudget.const_smul hO hSO (-2:ℝ) (normal_price hO hSO bZ bErr)
+  have slow := JetBudget.add hO hSO (ordered_price hO hSO bA bSY) (ordered_price hO hSO bSY bA)
+  have nn := JetBudget.add hO hSO (JetBudget.add hO hSO (ordered_price hO hSO bFN bSN)
+    (ordered_price hO hSO bSN bFN)) (ordered_price hO hSO bSN' bSN)
+  have mix := JetBudget.const_smul hO hSO μ (JetBudget.add hO hSO
+    (ordered_price hO hSO bNZ bWY) (ordered_price hO hSO bWY bNZ))
+  have square := JetBudget.const_smul hO hSO (μ^2) (ordered_price hO hSO bWY bWY)
+  have allTerms := add_five_prices hO hSO normTerm slow nn mix square
+  exact allTerms.le (price_sum_le J R H S₀ e t μ hR hH hS₀ he ht hμ hμ')
+
+end PriceTensorTerms
 
 /-- Uniform original-width price of one physical spare pulse. The raw jet
 table contains the weighted weak vectors. At a zero weight neither a jet
@@ -645,12 +674,12 @@ nor a choice of the unweighted weak direction enters the bound. -/
 theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω : Set D)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
     (B a R E₀ : ℝ) (ha : 0<a) (hR : 0≤R) (hE : 0≤E₀) :
-    ∃ C > (0:ℝ), ∀ (F p : D → V) (ω : Fin m → D → ℝ) (v : Fin m → D → V)
+    ∃ C > (0:ℝ), ∀ (F p : D → V) (weights : Fin m → D → ℝ) (v : Fin m → D → V)
       (b : D → ℝ) (model : D → Hess) (c : D) (s r : Scale) (L μ e : ℝ) (O S : Set D),
       let point := fun y : D => c+(s:ℝ) • y
       let raw : D → PulseProfileBudget.Raw V m := fun x =>
-        (p x,(fun i => ω i x),(fun i => ω i x • v i x),b x)
-      let k := pulseAcceleration p ω v
+        (p x,(fun i => weights i x),(fun i => weights i x • v i x),b x)
+      let k := pulseAcceleration p weights v
       let next := PulsePhysicalStage.physicalMap F (2*Real.pi) k b ψ s μ
       IsOpen O → S ⊆ O → MapsTo point O Ω → MapsTo point S K →
       (s:ℝ)≤r → (r:ℝ)≤1 → 0<L → μ=L*(s:ℝ) → μ≤1 → 0≤e →
@@ -659,13 +688,13 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
       WeightedJetBound (J+1) r (point '' S) (fderiv ℝ F) R →
       WeightedJetBound (J+1) r (point '' S) raw R →
       JetBudget J r Ω (point '' S) (oldError F L model) (E₀*e) →
-      (∀ y ∈ O, ∑ i, ω i (point y) = 1) →
+      (∀ y ∈ O, ∑ i, weights i (point y) = 1) →
       (∀ y ∈ O, let x := point y
         p x ∈ PolarGap.firstJetNormal (fderiv ℝ F x) ∧
-        ∀ i, ω i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x)) →
+        ∀ i, weights i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x)) →
       (∀ y ∈ O, ∀ z w : D, let x := point y
         inner ℝ (model x z w) (p x) = 0 ∧
-        ∀ i, ω i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0) →
+        ∀ i, weights i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0) →
       let inc := metricIncrement F next c s
       let mean := (debit k b ψ) ∘ point
       let cost := C*(e+(s:ℝ)/r+μ)
@@ -676,7 +705,7 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
     J m ψ K Ω hK hΩ hKΩ hψ B a R ha hR
   obtain ⟨H,hH,buyJoint⟩ := exists_joint_prices (jD:=N) J m ψ K Ω hK hΩ hKΩ hψ M hM.le
   refine ⟨metricPrice J R H E₀,by unfold metricPrice; positivity,?_⟩
-  intro F p ω v b model c s r L μ e O S point raw k next hO hSO hmap hobs hsr hr₁ hL
+  intro F p weights v b model c s r L μ e O S point raw k next hO hSO hmap hobs hsr hr₁ hL
     hslope hμ₁ he hF hraw reserve bdF bdRaw bErr hsum hn hm inc mean cost
   let t := (s:ℝ)/(r:ℝ)
   have ht : 0≤t := by exact div_nonneg s.property.le r.property.le
@@ -741,11 +770,11 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
     Z Erow A SN FN SY NZ WY bZ bE bA bSN bFN bSY bNZ bWY
   have actualZ (y : D) : Z y = b (point y) • twicePrimitive (2*Real.pi)
       (fun z => k (point y,z)) (θ y) :=
-    congrArg Prod.fst (positions_actual (p (point y)) (fun i => ω i (point y))
+    congrArg Prod.fst (positions_actual (p (point y)) (fun i => weights i (point y))
       (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
   have actualY (y : D) : Y y = tangentProfile (2*Real.pi) (fun z => k (point y,z))
       (b (point y)) (θ y) • TangentPrimitive.coefficient F (fderiv ℝ ψ) (point y) :=
-    congrArg Prod.snd (positions_actual (p (point y)) (fun i => ω i (point y))
+    congrArg Prod.snd (positions_actual (p (point y)) (fun i => weights i (point y))
       (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
   have represented : EqOn ((μ^2)⁻¹ • inc - mean)
       (paidTerms μ Z Erow A SN FN SY NZ WY) O := by
@@ -761,7 +790,7 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
     have dF : fderiv ℝ P y = A y := fderiv_nativePosition F c s y (reg.differentiableAt (by simp))
     have phase : fderiv ℝ θ y = fderiv ℝ ψ (point y) :=
       fderiv_nativePhase ψ c s y ((hψ.contDiffAt (hΩ.mem_nhds (hmap hy))).differentiableAt (by simp))
-    have old := old_charge F model p ω v b ψ c s μ L hO hΩ hmap hF hμ hL hslope
+    have old := old_charge F model p weights v b ψ c s μ L hO hΩ hmap hF hμ hL hslope
       hn hm Z rZ actualZ y hy z w
     change μ⁻¹*(inner ℝ (fderiv ℝ P y z) (NZ y w) + inner ℝ (NZ y z) (fderiv ℝ P y w)) =
       -2*normalHessianPair (Z y) (Erow y) z w at old
@@ -776,9 +805,9 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
         b x^2*energy (2*Real.pi) (fun t => k (x,t)) * ((fderiv ℝ ψ x z)*(fderiv ℝ ψ x w))
       rw [phase]
       rw [← mul_assoc (b x^2*energy (2*Real.pi) (fun t => k (x,t)))]
-      exact sym_payment (A y) (fderiv ℝ ψ x) (p x) (fun i => ω i x) (fun i => v i x)
+      exact sym_payment (A y) (fderiv ℝ ψ x) (p x) (fun i => weights i x) (fun i => v i x)
         (b x) (θ y) B a ha (reserve x (hmap hy)) (hsum y hy) z w
-    have exp := physical_expansion F p ω v b ψ c s μ Z Y y z w actualZ actualY
+    have exp := physical_expansion F p weights v b ψ c s μ Z Y y z w actualZ actualY
       dP ((rZ y hy).differentiableAt (hO.mem_nhds hy)) ((rY y hy).differentiableAt (hO.mem_nhds hy))
     change inc y z w =
       μ*(inner ℝ (fderiv ℝ P y z) (NZ y w)+inner ℝ (NZ y z) (fderiv ℝ P y w)) +
@@ -863,12 +892,12 @@ inverse-chart tangent directions. -/
 theorem exists_actual_pulse_stage_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω : Set D)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
     (B a R E₀ : ℝ) (ha : 0<a) (hR : 0≤R) (hE : 0≤E₀) :
-    ∃ C > (0:ℝ), ∀ (F p : D → E (criticalDim n)) (ω : Fin m → D → ℝ) (v : Fin m → D → E (criticalDim n))
+    ∃ C > (0:ℝ), ∀ (F p : D → E (criticalDim n)) (weights : Fin m → D → ℝ) (v : Fin m → D → E (criticalDim n))
       (b : D → ℝ) (model : D → D →L[ℝ] D →L[ℝ] E (criticalDim n)) (c : D) (s r : Scale) (L μ e : ℝ) (O S : Set D),
       let point := fun y : D => c+(s:ℝ) • y
       let raw : D → PulseProfileBudget.Raw (E (criticalDim n)) m := fun x =>
-        (p x,(fun i => ω i x),(fun i => ω i x • v i x),b x)
-      let k := pulseAcceleration p ω v
+        (p x,(fun i => weights i x),(fun i => weights i x • v i x),b x)
+      let k := pulseAcceleration p weights v
       let next := PulsePhysicalStage.physicalMap F (2*Real.pi) k b ψ s μ
       IsOpen O → S ⊆ O → MapsTo point O Ω → MapsTo point S K →
       (s:ℝ)≤r → (r:ℝ)≤1 → 0<L → μ=L*(s:ℝ) → μ≤1 → 0≤e →
@@ -877,13 +906,13 @@ theorem exists_actual_pulse_stage_metric_budget (J m : ℕ) (ψ : D → ℝ) (K 
       WeightedJetBound (J+1) r (point '' S) (fderiv ℝ F) R →
       WeightedJetBound (J+1) r (point '' S) raw R →
       JetBudget J r Ω (point '' S) (oldError F L model) (E₀*e) →
-      (∀ y ∈ O, ∑ i, ω i (point y) = 1) →
+      (∀ y ∈ O, ∑ i, weights i (point y) = 1) →
       (∀ y ∈ O, let x := point y
         p x ∈ PolarGap.firstJetNormal (fderiv ℝ F x) ∧
-        ∀ i, ω i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x)) →
+        ∀ i, weights i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x)) →
       (∀ y ∈ O, ∀ z w : D, let x := point y
         inner ℝ (model x z w) (p x) = 0 ∧
-        ∀ i, ω i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0) →
+        ∀ i, weights i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0) →
       let inc := metricIncrement F next c s
       let mean := (debit k b ψ) ∘ point
       let cost := C*(e+(s:ℝ)/r+μ)
@@ -904,10 +933,10 @@ theorem exists_actual_pulse_stage_metric_budget (J m : ℕ) (ψ : D → ℝ) (K 
   obtain ⟨C,hC,pulse⟩ := exists_physical_pulse_metric_budget (N:=criticalDim n)
     J m ψ K Ω hK hΩ hKΩ hψ B a R E₀ ha hR hE
   refine ⟨C,hC,?_⟩
-  intro F p ω v b model c s r L μ e O S point raw k next hO hSO hmap hobs hsr hr₁
+  intro F p weights v b model c s r L μ e O S point raw k next hO hSO hmap hobs hsr hr₁
     hL hslope hμ₁ he hF hraw reserve bdF bdRaw bErr hsum hn hm inc mean cost
     Mfd _ _ _ maps H slope i chart hatlas hsi hprev hnext U hU hchart hwin hOld hNew hdebit
-  have paid := pulse F p ω v b model c s r L μ e O S hO hSO hmap hobs hsr hr₁
+  have paid := pulse F p weights v b model c s r L μ e O S hO hSO hmap hobs hsr hr₁
     hL hslope hμ₁ he hF hraw reserve bdF bdRaw bErr hsum hn hm
   have hμ : 0<μ := by rw [hslope]; exact mul_pos hL s.property
   have same := actual_stage_coordinate_identity maps H slope i chart hatlas F next
