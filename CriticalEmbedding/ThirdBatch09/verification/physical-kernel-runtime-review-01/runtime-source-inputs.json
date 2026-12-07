@@ -1,0 +1,42 @@
+{
+  "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+  "files": [
+    {
+      "name": "controller-v3.py",
+      "bytes": 31436,
+      "sha256": "026e9c5628db74f05093de53dbbcf0e1b1be5562a03f4faf637973e6b466dc24",
+      "git_blob": "45fb5b7b483aa719a7a186d078980cfe42459f68",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/controller-v3.py.txt"
+    },
+    {
+      "name": "layout-v4.py",
+      "bytes": 30974,
+      "sha256": "a72e4fea9e79bd80fd8e8efc2b876608ce7a4191a2a61c25e6008605e1aff317",
+      "git_blob": "ec0d30f65eccdc51be749d60b2bcdba45d474ace",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-layout-preparation-02/layout-v4.py.txt"
+    },
+    {
+      "name": "lean-worker.py",
+      "bytes": 20750,
+      "sha256": "030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de",
+      "git_blob": "15faedd17e5deca9bb5edb4dbad224d7662644d6",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/lean-worker.py.txt"
+    },
+    {
+      "name": "materialize-inputs-v3.py",
+      "bytes": 12697,
+      "sha256": "56891f644a1b16c3d991b13b74c29f9429ae460c9d27f8cba387c98d84dff9d0",
+      "git_blob": "977ee15f3c9a2a90620f1c4a6e9e7ce2a23e279f",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/materialize-inputs-v3.py.txt"
+    },
+    {
+      "name": "query-verifier-v2.py",
+      "bytes": 6806,
+      "sha256": "54af53860208c1707df74b715f057e5174c0a930a356f9db9f8a2b429ffafcf9",
+      "git_blob": "69c2df360739734113e009ebe4d3cb5f9776f5bc",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi1-independent-preparation-01/query-verifier-v2.py.txt"
+    }
+  ],
+  "source_code_executed": false,
+  "native_Lean_or_Lake": 0
+}

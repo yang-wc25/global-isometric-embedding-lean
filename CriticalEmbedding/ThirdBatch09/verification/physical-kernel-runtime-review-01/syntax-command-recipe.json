@@ -1,0 +1,34 @@
+{
+  "status": "REPRODUCIBLE_COMMAND_ENCODING_NOT_RUNTIME_EXECUTION",
+  "command_template": "python3 -B - <<'PY_TB09_STATIC'\nimport ast,base64,hashlib,json,sys,time\nrows=json.loads(base64.b64decode('BASE64_OF_JSON_ROWS'))\nout={'utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'python':sys.version,'mode':'syntax compilation only; source code never executed','records':[]}\nfor row in rows:\n s=row['source'];b=s.encode('utf-8');g=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()\n assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256'] and g==row['git_blob']\n parsed=ast.parse(s,filename=row['name'],mode='exec')\n code=compile(parsed,row['name'],'exec',dont_inherit=True)\n out['records'].append({'name':row['name'],'bytes':len(b),'sha256':row['sha256'],'git_blob':g,'ast_nodes':sum(1 for _ in ast.walk(parsed)),'syntax_compiled':True,'source_executed':False})\nprint(json.dumps(out,sort_keys=True))\nPY_TB09_STATIC",
+  "replacement_marker": "BASE64_OF_JSON_ROWS",
+  "replacement_rule": "base64 encode UTF-8 JSON.stringify of the ordered input objects. Each object has keys in this order: name,source,bytes,sha256,git_blob. source is the exact full UTF-8 string fetched from its pinned archive. Use standard padded Base64. The exact two commands were run as shown by the terminal outputs; template plus fixed source inputs reproduces their bytes.",
+  "workdir": "/",
+  "shell": "bash",
+  "login": false,
+  "groups": [
+    [
+      "controller-v3.py",
+      "layout-v4.py"
+    ],
+    [
+      "lean-worker.py",
+      "materialize-inputs-v3.py",
+      "query-verifier-v2.py"
+    ]
+  ],
+  "command_identities": [
+    {
+      "bytes": 86309,
+      "sha256": "32fa94a0cf52e7e9c3508b439a982a144498c9f74b6656b73f491f8e59e5ca95",
+      "git_blob": "cd26926157ffef2a67ea1245b89a846f7b557701"
+    },
+    {
+      "bytes": 56729,
+      "sha256": "cb65901a2a7b923d5afe6c2227bfda54f53d8a681fb26a084e44f746fd8d812c",
+      "git_blob": "8564e42bd931e15007dacd1d6b333bf47d778eb6"
+    }
+  ],
+  "original_runtime_files_not_written": true,
+  "original_runtime_code_not_imported_or_executed": true
+}

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "status": "SOURCE_MATH_REVIEW_AND_ACTUAL_PYTHON_SYNTAX_ONLY",
+  "owned_scope": "CriticalEmbedding/ThirdBatch09/verification/physical-kernel-runtime-review-01/",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2778,
+      "sha256": "499059f9745c9017d3787d835429d9490c04748b4bc1dbc2c9364c1405fb6d6d",
+      "git_blob": "3a0f7d863e92a373130b7b4d15ced0ee9dbdae81",
+      "mode": "100644"
+    },
+    {
+      "path": "current-mount-observation.json",
+      "bytes": 4664,
+      "sha256": "37556d887686cbf927b977ca16a75886718f70c76b321df09585f2cb66aa31f7",
+      "git_blob": "b37ac7b250d39075622ccf0fdabcdad52ce6e75c",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-graph-independent-review.md",
+      "bytes": 2553,
+      "sha256": "06b01d7edb724d8729cbc6144abe88f359d91b2c8138f9f93ad2358696c47dbc",
+      "git_blob": "7bb13782ae7cd89e2eb9cd85e23af7a7278055e2",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-independent-review.md",
+      "bytes": 4127,
+      "sha256": "09f0cffcf072661ec511ee5b897d8978ce0b19e859f4eb9447f2b573e641a84f",
+      "git_blob": "33ef5f97b8a37e6aedb277a19958d30fce38317e",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-mean-premise-addendum.md",
+      "bytes": 683,
+      "sha256": "2f03fa90b2208617f18c442e1f452f4869f4b0d4716a5c78bae6f652c469c78d",
+      "git_blob": "d89430c60a31f68b09dc6c5235bb38efc06c1abe",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-mean-reuse-review.md",
+      "bytes": 4045,
+      "sha256": "450e835a624434cdbf37a32fa59c408d914536682a1b090bdedc3a2a0e8f71f7",
+      "git_blob": "cbb6f901ba42ba70c528cd995a711ad0b9dc2a13",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-proof-review.md",
+      "bytes": 4533,
+      "sha256": "1b6f03eac709cef07c4e75238b6d714645cddc6003f7b9e51566febe8e7f0192",
+      "git_blob": "c2df45d7ba4ad05fd7c023eecfe12d83eeebf1e6",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-root-review.md",
+      "bytes": 10339,
+      "sha256": "212f5e33971c42c1120ac85c80b68007ace680cfc43c70ed37c6fd5d87d9ebfd",
+      "git_blob": "f8d4c501aae219ed85ad45d2ec3e469b20b4331d",
+      "mode": "100644"
+    },
+    {
+      "path": "kernel-source-identities.json",
+      "bytes": 8248,
+      "sha256": "1b64c549d7a1296e9a9f166a9f34a3454b174bd7a99d4bb517069d2cb092569e",
+      "git_blob": "79ca046b05ae6becdad21084a3ac0e021f70fef1",
+      "mode": "100644"
+    },
+    {
+      "path": "publication-7a-final-ref-evidence.json",
+      "bytes": 2721,
+      "sha256": "44d73d1c30a28d527504ec41ad4fb5b926a0b022ae4ae829842d1c178319f57f",
+      "git_blob": "b1536cdb5e01cff008b95c438ac2a388060b620c",
+      "mode": "100644"
+    },
+    {
+      "path": "publication-7a-original-receipts.json",
+      "bytes": 31144,
+      "sha256": "9c65d60f88fdff9b35db3a67715ea63799159c4030c177bc643cfd96b8a07424",
+      "git_blob": "34190d3f3d2e0ae87c9c8d6ffc0ce2bca3a2db20",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-field-independent-review.json",
+      "bytes": 2264,
+      "sha256": "383f899fb4c34bcda46596f1f48471998a508626d85630f203c712403c6aa08c",
+      "git_blob": "ff9eee833bd36a4b0ba310a7ed06399a27008c89",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-field-reuse-review.md",
+      "bytes": 3685,
+      "sha256": "aec10a2c0930e2959685d45839b3d6d16147f7a3d3227700b8a2305c073dd692",
+      "git_blob": "e07a2655bd01b4ae82d9e5246fffc27e1c70e984",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-field-scope-addendum.md",
+      "bytes": 639,
+      "sha256": "bb50d8bf69d9c5aa54e49a37e0a47279d0eb9165743de9b279bf30e18631bb81",
+      "git_blob": "677fca16ddad0e05714125e43bd31f2c1dad7654",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-imports-34.json",
+      "bytes": 6305,
+      "sha256": "1e9d0f69050a6759694299dedf90c5ff42ab1de343638c082e2210cd1d9e3fb5",
+      "git_blob": "1431cbe8a04380e851f1a53fa4fe12ed4270cb70",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-root-review.json",
+      "bytes": 3576,
+      "sha256": "14f2b27b0e155722cfa8cbb920617bea9788c6eeb1c0102d14f8f633d1d65120",
+      "git_blob": "098d1a68d1a0ea27b09bd8bdda0d6e4eb9054e34",
+      "mode": "100644"
+    },
+    {
+      "path": "runtime-source-inputs.json",
+      "bytes": 1775,
+      "sha256": "639aba9d0608882afa198435e71bcf3295919ba7516dca47e6905a5087d8233b",
+      "git_blob": "21d3332c1a57c7816ca31b77ff36831e6922bd98",
+      "mode": "100644"
+    },
+    {
+      "path": "syntax-actual-tool-results.json",
+      "bytes": 2253,
+      "sha256": "49a1d793e687e1ee71b057cf552003265b5ef39395acf6fc23060cdc02ed2475",
+      "git_blob": "e345edc8745e64495acc3810009721a1c398f790",
+      "mode": "100644"
+    },
+    {
+      "path": "syntax-command-recipe.json",
+      "bytes": 2126,
+      "sha256": "475306befeee3e48c2e39dcf13bf50ebe59764cee3c1be82b2ad125f4df1c4b6",
+      "git_blob": "f429543e2b610de3383d507fdc324007c14ea2fa",
+      "mode": "100644"
+    }
+  ],
+  "new_canonical_Lean": 0,
+  "new_claims": 0,
+  "new_Lean_Lake_controller_worker_lock_invocations": 0,
+  "theorem1": "OPEN"
+}

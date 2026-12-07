@@ -1,0 +1,23 @@
+{
+  "status": "ACTUAL_PYTHON_SYNTAX_COMPILATION_ONLY",
+  "records": [
+    {
+      "chunk_id": "8774b0",
+      "wall_time_seconds": 0.000032469,
+      "exit_code": 0,
+      "original_token_count": 168,
+      "output": "{\"mode\": \"syntax compilation only; source code never executed\", \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"records\": [{\"ast_nodes\": 6663, \"bytes\": 31436, \"git_blob\": \"45fb5b7b483aa719a7a186d078980cfe42459f68\", \"name\": \"controller-v3.py\", \"sha256\": \"026e9c5628db74f05093de53dbbcf0e1b1be5562a03f4faf637973e6b466dc24\", \"source_executed\": false, \"syntax_compiled\": true}, {\"ast_nodes\": 7698, \"bytes\": 30974, \"git_blob\": \"ec0d30f65eccdc51be749d60b2bcdba45d474ace\", \"name\": \"layout-v4.py\", \"sha256\": \"a72e4fea9e79bd80fd8e8efc2b876608ce7a4191a2a61c25e6008605e1aff317\", \"source_executed\": false, \"syntax_compiled\": true}], \"utc\": \"2026-12-07T04:40:19Z\"}\n"
+    },
+    {
+      "chunk_id": "6c44b0",
+      "wall_time_seconds": 0.00002599,
+      "exit_code": 0,
+      "original_token_count": 234,
+      "output": "{\"mode\": \"syntax compilation only; source code never executed\", \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"records\": [{\"ast_nodes\": 4488, \"bytes\": 20750, \"git_blob\": \"15faedd17e5deca9bb5edb4dbad224d7662644d6\", \"name\": \"lean-worker.py\", \"sha256\": \"030a19d2423aae18fbaa661e1d38214c72dd4d386fc0d06b750cbac50d7236de\", \"source_executed\": false, \"syntax_compiled\": true}, {\"ast_nodes\": 3020, \"bytes\": 12697, \"git_blob\": \"977ee15f3c9a2a90620f1c4a6e9e7ce2a23e279f\", \"name\": \"materialize-inputs-v3.py\", \"sha256\": \"56891f644a1b16c3d991b13b74c29f9429ae460c9d27f8cba387c98d84dff9d0\", \"source_executed\": false, \"syntax_compiled\": true}, {\"ast_nodes\": 1431, \"bytes\": 6806, \"git_blob\": \"69c2df360739734113e009ebe4d3cb5f9776f5bc\", \"name\": \"query-verifier-v2.py\", \"sha256\": \"54af53860208c1707df74b715f057e5174c0a930a356f9db9f8a2b429ffafcf9\", \"source_executed\": false, \"syntax_compiled\": true}], \"utc\": \"2026-12-07T04:40:27Z\"}\n"
+    }
+  ],
+  "files": 5,
+  "source_bytes": 102663,
+  "source_code_executed": false,
+  "new_Lean_Lake_controller_worker_lock_invocations": 0
+}

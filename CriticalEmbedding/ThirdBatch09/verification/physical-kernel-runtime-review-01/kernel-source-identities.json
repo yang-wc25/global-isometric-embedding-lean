@@ -1,0 +1,184 @@
+{
+  "primary_sources": [
+    {
+      "path": "CriticalEmbedding/Stress/KernelSurjectivity.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 3520,
+      "sha256": "5af88b7e239b83928ac189cf98450a1b0ddc7beb66ef2acb462992a2199eefe4",
+      "git_blob": "c3722abbfa214e303b9342bad9dbd2b2f817078b"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NestedKernel.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 14083,
+      "sha256": "7089150a75c6ceedd5d285be7717d0c3f5ea924700d30f4ffb1504d025b318aa",
+      "git_blob": "f6dad271e8db9edf32d10c9bc77006fe4b972cae"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 8021,
+      "sha256": "bd40618bb70f131ee7836624ff9ea8dff2d4a1a2a37258e59536e6e0ec1813e3",
+      "git_blob": "b6aa49631b87ff91e26f09f5910ef72bcf00ff36"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 9552,
+      "sha256": "38d57fd9737b1c50ea96cdee7a2b7c727c89c3aa0defa942b58f2a8dad8a1394",
+      "git_blob": "32363a492cabe13e9eb47a8248f9912341c77c33"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/RieszRowSplitting.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 9508,
+      "sha256": "0e28e558afa67efea86eba130e4d0db1b5015ddcfa00ecfab82d8debbc8a73b0",
+      "git_blob": "1f34c08a9eeeaf3518dc591572a5c9fdfc391cb4"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean",
+      "ref": "previous actually-read fixed source, retained object",
+      "bytes": 10913,
+      "sha256": "aa0a30101281ac88d35e301b08453f2d4f16658eb38f00841546e08ebac7c9ee",
+      "git_blob": "76d5b31d432a7d5435644dd121cbe8016e575e0c",
+      "previous_store": "pi1_mean_correction_file:QuarticCorrection.lean"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean",
+      "ref": "previous actually-read fixed source, retained object",
+      "bytes": 6233,
+      "sha256": "cbb2a0ab170738177c2da158af71bb9253ca7ebb26db3c8f864153b2b76eca75",
+      "git_blob": "d07bd930c480bf854c47d138298c92bf31a2dea7",
+      "previous_store": "pi1_mean_correction_file:NativeMetricBridge.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/NormalForcingSymmetry.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 2695,
+      "git_blob": "bd478c9ae2de2d64438436b325061e496d9b479f",
+      "sha256": "ddfa21b9b0b0f0d7e6f73113f496ea7dccab489cfc5cc977ec0fa3411e28a1e9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 6467,
+      "git_blob": "d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22",
+      "sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SupportedPhysicalResidual.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 2126,
+      "git_blob": "b76f92fb89034d2b720642606e14ae42690d5531",
+      "sha256": "8bc466c070c9782524bab79cfff318d3e175052b3da6418c1441eb23b78879b5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 2561,
+      "git_blob": "9a6461651a36cac6fdc0c59b4f893dab936a7300",
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 4754,
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "git_blob": "271f2e18c8e814031977974148f304e672980786",
+      "previous_store": "pi1_scaling_root_source:CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "ref": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+      "bytes": 12573,
+      "sha256": "d283b118519f5033c9c30dcac09d0c9ed9841225cd302ff21d846e84ddafb5af",
+      "git_blob": "46ca6a62fe194543458fbf838da46ed028f68409",
+      "previous_store": "pi1_mean_root_source:CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/FullNormalStressKernel.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 3951,
+      "sha256": "1fde723c933d3df65ab6d9b9d7dfe055dc6ee57db26ddee11e5932389b6cb2d3",
+      "git_blob": "7e721ebed2bb740c9cc65d7801b1e32dc781845f",
+      "module": "CriticalEmbedding.ThirdBatch09.FullNormalStressKernel",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/FullNormalStressKernelChecks.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 4056,
+      "sha256": "9a558bb9c432917f8293b1d049147433efb0f6c8cb10e6fe4c2cba0629e40998",
+      "git_blob": "b7fc4059d5739fcdce09550bd436cb0aaace1d66",
+      "module": "CriticalEmbedding.ThirdBatch09.FullNormalStressKernelChecks",
+      "status": "IMPLEMENTED_UNCOMPILED"
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/NativeRowTrueRank.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 4124,
+      "sha256": "f0f01e11d62d3b395d702580d493611502498fa21d024bdaf1b3ed1b32e380f8",
+      "git_blob": "f6f02099f67e6c8da7b4caa04b6dbe3f23875a6c",
+      "module": "CriticalEmbedding.ThirdBatch09.NativeRowTrueRank",
+      "status": "IMPLEMENTED_UNCOMPILED",
+      "frozen_head": {
+        "bytes": 1058,
+        "sha256": "6edcc3f3a75dc0703d6ff7d884eecb99e5a4acb4e331b57ec0c7e7e7124a4652",
+        "git_blob": "4e657dce06219d9a52a2a65a384e8a955fe574d4"
+      }
+    },
+    {
+      "path": "repo/CriticalEmbedding/ThirdBatch09/NativeRowTrueRankChecks.lean",
+      "role": "OWNED_CANDIDATE_IMPLEMENTED_UNCOMPILED",
+      "bytes": 2868,
+      "sha256": "370554db1fcd8babe021262b1c2673e7a8089489a520f71bcf67269dd4c2f8c3",
+      "git_blob": "cd61409b4ce7719050647920ae2803eb73963c33",
+      "module": "CriticalEmbedding.ThirdBatch09.NativeRowTrueRankChecks",
+      "status": "IMPLEMENTED_UNCOMPILED",
+      "frozen_head": {
+        "bytes": 1156,
+        "sha256": "fb6c6c4699510d5c172746d31cd426e9661ce3176da7ab113185474643910754",
+        "git_blob": "210523e9799d3ec7f4c314814af4d6eefb75fb5e"
+      }
+    }
+  ],
+  "candidate_archives": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi2-candidate-snapshot-01/sources.json",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 10287,
+      "sha256": "2daefe92c75c90e17b2399f11ae5bd2a5f7257b348299c237ee67942831cab55",
+      "git_blob": "86938e245540f3e5d4f28b9419b9c9d5fb40cfaa"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/pi3-candidate-snapshot-01/sources.json",
+      "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "bytes": 10181,
+      "sha256": "c3052a73cd25ea4fd3ad0b3c7771f27fed74e013b3d1b18b338358ecdb2c949e",
+      "git_blob": "c814f3686943f3445ec9c0b4756f454214dae512"
+    }
+  ],
+  "paper": {
+    "repo": "yang-wc25/global-isometric-embedding",
+    "ref": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "bytes": 262476,
+    "sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+    "git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
+  },
+  "primary_new_full_GETs": 9,
+  "primary_previous_full_GETs_reused": 4,
+  "new_candidate_archive_full_GETs": 2,
+  "new_paper_full_GETs": 0,
+  "none_of_these_are_native_checks": true,
+  "source_document": {
+    "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+    "ref": "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+    "bytes": 39851,
+    "sha256": "f12d17b514a98b4a24340fb3b49370080ca9f5f16d4051ddb47742a506abbdb6",
+    "git_blob": "0ad4c6d53de15cfb94b9ff029734b2c0d92e4f27"
+  },
+  "new_source_document_full_GETs": 1
+}

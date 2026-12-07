@@ -1,0 +1,33 @@
+{
+  "status": "READ_ONLY_CURRENT_VIEW_OBSERVATION",
+  "environment_context_id": "ccarenv_b64_Y2NhcmVudl82YWM2MWEwZjRjYTg4MTkxOTBmZDI5NjkzM2RkYTc5MQ",
+  "original_cwd_attempt_error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server rejected request (-32603): No such file or directory (os error 2)\\\")\" }",
+  "unsupported_shell_attempt_error": "environment `ccarenv_b64_Y2NhcmVudl82YWM2MWEwZjRjYTg4MTkxOTBmZDI5NjkzM2RkYTc5MQ` only supports `bash`",
+  "root_cwd_pwd_actual": {
+    "chunk_id": "611de6",
+    "wall_time_seconds": 0.000030857,
+    "exit_code": 0,
+    "original_token_count": 1,
+    "output": "/\n"
+  },
+  "read_only_probe_actual": {
+    "chunk_id": "fa1add",
+    "wall_time_seconds": 0.000023666,
+    "exit_code": 0,
+    "original_token_count": 736,
+    "output": "{\"/proc/meminfo\": \"MemTotal:       10206448 kB\\nMemFree:         6594416 kB\\nMemAvailable:    9410836 kB\\nBuffers:           34932 kB\\nCached:          2958760 kB\\nSwapCached:            0 kB\\nActive:            38684 kB\\nInactive:        3017516 kB\\nActive(anon):        432 kB\\nInactive(anon):    92364 kB\\nActive(file):      38252 kB\\nInactive(file):  2925152 kB\\nUnevictable:       29944 kB\\nMlocked:               0 kB\\nSwapTotal:             0 kB\\nSwapFree:              0 kB\\nDirty:             35424 kB\\nWriteback:             0 kB\\nAnonPages:         92928 kB\\nMapped:            66096 kB\\nShmem:               376 kB\\nKReclaimable:     164232 kB\\nSlab:             224728 kB\\nSReclaimable:     164232 kB\\nSUnreclaim:        60496 kB\\nKernelStack:        4016 kB\\nPageTables:         4256 kB\\nSecPageTables:         0 kB\\nNFS_Unstable:          0 kB\\nBounce:                0 kB\\nWritebackTmp:          0 kB\\nCommitLimit:     5103224 kB\\nCommitted_AS:     614216 kB\\nVmallocTotal:   34359738367 kB\\nVmallocUsed:        5256 kB\\nVmallocChunk:          0 kB\\nPercpu:             3744 kB\\nAnonHugePages:         0 kB\\nShmemHugePages:        0 kB\\nShmemPmdMapped:        0 kB\\nFileHugePages:         0 kB\\nFilePmdMapped:         0 kB\\nBalloon:               0 kB\\nHugePages_Total:       0\\nHugePages_Free:        0\\nHugePages_Rsvd:        0\\nHugePages_Surp:        0\\nHugepagesize:       2048 kB\\nHugetlb:               0 kB\\nDirectMap4k:      219136 kB\\nDirectMap2M:     6197248 kB\\nDirectMap1G:    20971520 kB\\n\", \"/sys/fs/cgroup/memory.events\": {\"error\": \"[Errno 2] No such file or directory: '/sys/fs/cgroup/memory.events'\"}, \"cwd\": \"/\", \"paths\": {\"/tmp\": {\"device\": 39, \"exists\": true, \"free_bytes\": 5225340928, \"inode\": 1, \"mode\": \"0o40755\", \"size\": 160, \"total_bytes\": 5225701376}, \"/tmp/third-batch09-5766e829245c-pi1-independent-01\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/tmp/third-batch09-5766e829245c-pi1-independent-01'\"}, \"/workspace/scratch/5766e829245c\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/5766e829245c'\"}, \"/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json'\"}, \"/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json.gz\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/5766e829245c/audit-notes/pi1-v2-isolated-source-index.json.gz'\"}, \"/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/workspace/scratch/6c2fc578a50e/toolchain/lean-4.35.0-linux/bin/lean'\"}, \"/workspace/shared/critical-lean-build.lock\": {\"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/workspace/shared/critical-lean-build.lock'\"}}, \"utc\": \"2026-12-07T04:32:25Z\"}\n"
+  },
+  "interpretation": "Bash processes can run at /. The explicitly listed original workspace, fixed Lean binary, independent runtime directory, shared lock, and original index paths are absent in this mount. This does not prove deletion from the old volume, old controller/worker termination, or original lock release. No replacement workspace, toolchain, lock, materialization or runtime invocation was created by these probes.",
+  "original_lock": {
+    "device": 65040,
+    "inode": 934756
+  },
+  "old_21194": {
+    "canonical": 137,
+    "controller": 75,
+    "status": "previously observed failure, not rerun"
+  },
+  "old_89980": "UNKNOWN",
+  "old_python30241": "UNKNOWN",
+  "new_Lean_Lake_controller_worker_lock_invocations": 0
+}
