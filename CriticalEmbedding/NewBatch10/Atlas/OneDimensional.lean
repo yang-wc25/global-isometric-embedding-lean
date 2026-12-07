@@ -5499,7 +5499,9 @@ theorem finite_even_boundary_of_compact_one_manifold
         intro he
         exact zero_ne_one (congrArg (fun u : Set.Icc (0 : ℝ) 1 ↦ u.val) he)
       refine ⟨hfin.of_finite_image d.injective.injOn, ?_⟩
-      rw [← Set.ncard_image_of_injective ((𝓡∂ 1).boundary (U c.val)) d.injective, him]
+      rw [← Set.ncard_image_of_injective ((𝓡∂ 1).boundary (U c.val)) d.injective]
+      change (d '' ((𝓡∂ 1).boundary (U c.val))).ncard = 2
+      rw [him]
       exact Set.ncard_pair hne
   letI : Fintype ↥hit := Fintype.ofFinite _
   letI (c : ↥hit) : Finite (fiber c) := by

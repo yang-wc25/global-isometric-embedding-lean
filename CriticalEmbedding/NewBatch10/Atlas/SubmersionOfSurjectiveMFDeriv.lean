@@ -486,8 +486,9 @@ private theorem nonempty_regularSliceChart
     (hZ : ∀ w ∈ U, w ∈ Z ↔ φ w = 0) : Nonempty (RegularSliceChart I Z K z) := by
   classical
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hnear : ∀ᶠ w in 𝓝 z.1, ContMDiffAt I 𝓘(ℝ,F) ∞ φ w :=
-    (hU.mem_nhds hz).mono fun w hw ↦ hφ.contMDiffAt (hU.mem_nhds hw)
+  have hnear : ∀ᶠ w in 𝓝 z.1, ContMDiffAt I 𝓘(ℝ,F) ∞ φ w := by
+    filter_upwards [hU.mem_nhds hz] with w hw
+    exact hφ.contMDiffAt (hU.mem_nhds hw)
   have hsur : Function.Surjective (mfderiv I 𝓘(ℝ,F) φ z.1) := by
     let e := NormedSpace.fromTangentSpace (𝕜 := ℝ) (φ z.1)
     intro y
