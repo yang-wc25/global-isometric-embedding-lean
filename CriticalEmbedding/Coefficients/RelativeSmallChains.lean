@@ -142,7 +142,9 @@ theorem full_cycle_iff (A : Set X) (k : ℕ) (c : SingularChain X k) :
 theorem small_cycle_iff (U : J → Set X) (A : Set X) (k : ℕ) (c : small X U k) :
     (smallComplex U A).d k (k-1) (smallProjection U A k c)=0 ↔ outgoing X k c.val∈inside X A (k-1) := by
   rw [small_d_project]
-  exact Submodule.Quotient.mk_eq_zero _
+  change (dropped U A (k-1)).mkQ ⟨outgoing X k c.val,outgoing_small U c⟩=0 ↔
+    (⟨outgoing X k c.val,outgoing_small U c⟩ : small X U (k-1))∈dropped U A (k-1)
+  exact Submodule.Quotient.mk_eq_zero (dropped U A (k-1))
 
 /-- The representative and its homotopy are obtained from the original
 cycle. No hypothesis that A is open is used. -/

@@ -37,8 +37,10 @@ theorem patchMap_injective {U V : Set X} (h : U⊆V) (A : Set X) (k : ℕ) :
   intro q hq
   obtain ⟨c,rfl⟩ := (dropped U A k).mkQ_surjective q
   change (dropped V A k).mkQ (subIncl h k c)=0 at hq
-  have hc : c.val∈inside X A k := (Submodule.Quotient.mk_eq_zero _).mp hq
-  exact (Submodule.mem_bot ℤ).mpr ((Submodule.Quotient.mk_eq_zero _).mpr hc)
+  have hc' : subIncl h k c∈dropped V A k :=
+    (Submodule.Quotient.mk_eq_zero (dropped V A k)).mp hq
+  have hc : c∈dropped U A k := hc'
+  exact (Submodule.mem_bot ℤ).mpr ((Submodule.Quotient.mk_eq_zero (dropped U A k)).mpr hc)
 
 def patchInclusion {U V : Set X} (h : U⊆V) (A : Set X) :
     quotientComplex U A ⟶ quotientComplex V A :=
@@ -144,7 +146,9 @@ theorem relative_exact (k : ℕ) : Function.Exact (overlapMap U V A k) (addition
   constructor
   · intro hz
     rw [additionMap_project] at hz
-    have hab : a.val+b.val∈inside X A k := (Submodule.Quotient.mk_eq_zero _).mp hz
+    have hab' : addedChain U V k a b∈RelativeSmallChains.dropped (pairCover U V) A k :=
+      (Submodule.Quotient.mk_eq_zero (RelativeSmallChains.dropped (pairCover U V) A k)).mp hz
+    have hab : a.val+b.val∈inside X A k := hab'
     have hcut : SignedExcision.cut U k (a.val+b.val)∈inside X A k :=
       in_mono inter_subset_right (SignedExcision.cut_inter U A _ hab)
     let c : inside X (U∩V) k := ⟨-SignedExcision.cut U k b.val,

@@ -1,4 +1,20 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.RelativeMapNaturality
+import CriticalEmbedding.Coefficients.RelativeCoverNaturality
+import CriticalEmbedding.Coefficients.FiniteRelativeSupports
+import CriticalEmbedding.Coefficients.TransverseResidualCostalk
+import CriticalEmbedding.Coefficients.RelativeNormalPrism
+import CriticalEmbedding.Coefficients.NormalPatchChainComparison
+import CriticalEmbedding.Coefficients.NativeRelativeFaceObstruction
+import CriticalEmbedding.Coefficients.NativeRelativeHurewiczStep
+import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
+import CriticalEmbedding.Coefficients.NativeMaterialPathCoordinates
+import CriticalEmbedding.Coefficients.NormalCycleRepresentatives
+import CriticalEmbedding.Coefficients.NormalSimplexChains
+import CriticalEmbedding.Coefficients.SignedSimplexFillings
+import CriticalEmbedding.Coefficients.SignedNormalChainComparison
+import CriticalEmbedding.Coefficients.LocalSignedNormalProduct
+import CriticalEmbedding.Coefficients.OriginalNormalProductComparison
 import CriticalEmbedding.Coefficients.MarkedOrientationReadings
 import CriticalEmbedding.Coefficients.OrientationTotalPullback
 import CriticalEmbedding.Coefficients.PhysicalOrientationContinuity
@@ -727,6 +743,14 @@ The relative two-open quotient complexes form a proved short exact
 sequence; their connecting map is carried to the original topological
 pairs. The ordered sphere obstruction is invariant under the original
 singular prism and vanishes exactly when the supplied sphere fills.
-The global Thom map and the higher relative homology-to-disk construction
-remain the two outstanding comparisons in this continuation.
+The higher relative homology-to-disk construction now starts from the
+actual low-range disk fillings and integral vanishing of the same pair.
+The material-coordinate bridge retains the same normal columns and
+polynomial coefficients and consumes the still-required original Thom
+comparison. Normal fundamental chains over all standard simplices have
+their exact alternating boundary. On a common original rectangle their
+signed local operators are compared by actual relative chain homotopies
+which retain every previously chosen face. Relative gluing is natural
+for the original pair maps, and arbitrary covering chains and fillings
+have finite supports. The global Thom assembly remains to be proved.
 -/
