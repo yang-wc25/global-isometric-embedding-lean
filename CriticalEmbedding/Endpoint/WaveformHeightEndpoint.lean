@@ -115,7 +115,7 @@ end AbsolutePosition
 
 /-- A buffered atlas observation through each physical point, at any
 preselected common scale. This uses the actual partition and cutoff. -/
-private theorem exists_waveform_height_observation (A : BufferedScalarAtlas ι n M)
+theorem exists_waveform_height_observation (A : BufferedScalarAtlas ι n M)
     (c : ι → X) (s : Scale) (p : M) :
     ∃ j, p ∈ A.observationBody j ∧ p ∈ (A.chart j).source ∧
       (s : ℝ)⁻¹ • (A.chart j p - c j) ∈ A.observationSet c s j := by
@@ -131,7 +131,7 @@ private theorem exists_waveform_height_observation (A : BufferedScalarAtlas ι n
   rwa [smul_smul,mul_inv_cancel₀ s.property.ne',one_smul,
     show c j + (A.chart j p - c j) = A.chart j p by abel]
 
-private theorem waveform_source_sample (x c d : X) (s t : Scale) :
+theorem waveform_source_sample (x c d : X) (s t : Scale) :
     terminalObservation d t c s ((s : ℝ)⁻¹ • (x-c)) = (t : ℝ)⁻¹ • (x-d) := by
   have cancel : ((s : ℝ)/(t : ℝ))*(s : ℝ)⁻¹ = (t : ℝ)⁻¹ := by field_simp [s.property.ne',t.property.ne']
   rw [terminalObservation,smul_smul,cancel,← smul_add]
@@ -279,7 +279,7 @@ theorem exists_waveform_height_stage_price (A : BufferedScalarAtlas ι n M)
 /-- Both finite height accounts use the same actual stage slopes. At
 accounting width one the value account has the same total cost. This
 common amplitude cap is independent of any subsequently chosen windows. -/
-private theorem exists_waveform_height_amplitude (m : ℕ) (ratio : ℕ → ℝ)
+theorem exists_waveform_height_amplitude (m : ℕ) (ratio : ℕ → ℝ)
     (hr : ∀ i < m, 0 < ratio i) (price allowance : ℝ) (hp : 0 ≤ price) (hallow : 0 < allowance) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ a : ℝ, 0 ≤ a → a ≤ a₀ → ∀ slope : ℕ → ℝ,
       (∀ i < m, slope i = a*ratio i) →
@@ -320,7 +320,7 @@ def WaveformInstalledHeight (auxiliary : MetricData) (R : V →L[ℝ] E a)
 actual finite sum certifies the map and the physical displacement in
 each executed stage, and the two strict height margins pay their finite
 losses at the same terminal source. -/
-private theorem exists_waveform_height_allowance (auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
+theorem exists_waveform_height_allowance (auxiliary : MetricData) (A : BufferedScalarAtlas ι n M)
     (R : V →L[ℝ] E a) (cb db : ℝ) (hcb : 0 < cb) (hdb : 0 < db) :
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨auxiliary.toRiemannianMetric⟩
     let dist := fun x y : M ↦ (riemannianEDist IM x y).toReal
