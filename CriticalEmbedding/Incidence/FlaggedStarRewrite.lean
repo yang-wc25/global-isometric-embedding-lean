@@ -83,21 +83,21 @@ theorem exists_issued_flag (h : Flag r u) :
       · by_cases hpb : p = b
         · subst p
           simp [flagVector, delta, hab] <;> field_simp [hib] <;> linarith
-        · simp [flagVector, delta, hpa.symm, hpb.symm, hout p hpa hpb]
+        · simp [flagVector, delta, Ne.symm hpa, Ne.symm hpb, hout p hpa hpb]
   · obtain ⟨hi, hl, hwa, hwb⟩ := htriple
     refine ⟨(i,some (true,a,b)), ⟨hab, hia, hib⟩, u (.inl i), hi, ?_⟩
     funext v
     rcases v with l | p
     · by_cases h : i = l
       · subst l; simp [flagVector, delta]
-      · simp [flagVector, delta, h, hl l h.symm]
+      · simp [flagVector, delta, h, hl l (Ne.symm h)]
     · by_cases hpa : p = a
       · subst p
         simp [flagVector, delta, hab.symm] <;> field_simp [hia] <;> linarith
       · by_cases hpb : p = b
         · subst p
           simp [flagVector, delta, hab] <;> field_simp [hib] <;> linarith
-        · simp [flagVector, delta, hpa.symm, hpb.symm, hout p hpa hpb]
+        · simp [flagVector, delta, Ne.symm hpa, Ne.symm hpb, hout p hpa hpb]
 
 /-- Conversely every issued reading gives precisely its advertised exceptional
 support for every nonzero normalization. -/
@@ -113,14 +113,14 @@ theorem flag_of_issued (j : FlagLabel L A) (hj : Issued r j) (t : ℝ) (ht : t �
       · simp [flagVector, delta, hab.symm, hia, ht]
       · simp [flagVector, delta, hab, hib, ht]
       · intro p hpa hpb
-        simp [flagVector, delta, hpa.symm, hpb.symm]
+        simp [flagVector, delta, Ne.symm hpa, Ne.symm hpb]
       · intro l; simp [flagVector]
       · simp [flagVector, delta, hab, hab.symm] <;> field_simp [hia, hib] <;> ring
     · refine Or.inr ⟨i,a,b,hab, ?_, ?_, ?_, hia, hib, Or.inr ⟨?_, ?_, ?_, ?_⟩⟩
       · simp [flagVector, delta, hab.symm, hia, ht]
       · simp [flagVector, delta, hab, hib, ht]
       · intro p hpa hpb
-        simp [flagVector, delta, hpa.symm, hpb.symm]
+        simp [flagVector, delta, Ne.symm hpa, Ne.symm hpb]
       · simpa [flagVector, delta] using ht
       · intro l hl; simp [flagVector, delta, hl.symm]
       · simp [flagVector, delta, hab.symm] <;> field_simp [hia] <;> ring
@@ -240,7 +240,7 @@ private theorem live_point_incident {r : L → A → ℝ} {j : FlagLabel L A} (h
     · simpa [hpa] using hia
     · by_cases hpb : p = b
       · simpa [hpb] using hib
-      · exact (h (by simp [flagVector, delta, hpa.symm, hpb.symm])).elim
+      · exact (h (by simp [flagVector, delta, Ne.symm hpa, Ne.symm hpb])).elim
 
 /-- Even when both leaf orders name the same projective vector, its
 associated retained line is unique. -/

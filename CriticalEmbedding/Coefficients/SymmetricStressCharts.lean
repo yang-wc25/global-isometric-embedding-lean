@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.JointFirstRank
 import CriticalEmbedding.Coefficients.QuadraticIncidence
+import CriticalEmbedding.Coefficients.Checks.PrincipalPivot
 import Mathlib.Data.Sym.Card
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
@@ -19,6 +20,8 @@ ordinary slot and charges the complete finite-dimensional witness chart.
 -/
 
 noncomputable section
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients
 
@@ -185,7 +188,7 @@ theorem contDiff_stressRankChart {n r : ℕ} (e : (Fin r ⊕ Fin (n-r)) ≃ Fin 
     by_cases h : Sym2.mk a b = j
     · simpa only [symPivot, normalizedPivot, dif_pos h] using
         (contDiff_const : ContDiff ℝ ∞ (fun _ : W => (1 : ℝ)))
-    · simpa only [symPivot, normalizedPivot, dif_neg h] using
+    · simpa only [symPivot, normalizedPivot, dif_neg h, Function.comp_def] using!
         (contDiff_apply ℝ (fun _ : {i : Sym2 (Fin r) // i ≠ j} => ℝ)
           ⟨Sym2.mk a b,h⟩).comp (contDiff_fst : ContDiff ℝ ∞ (fun w : W => w.1))
   have hC (a : Fin r) (d : Fin r ⊕ Fin (n-r)) :
@@ -205,6 +208,11 @@ theorem contDiff_stressRankChart {n r : ℕ} (e : (Fin r ⊕ Fin (n-r)) ≃ Fin 
   apply ContDiff.sum
   intro t _
   exact (ContDiff.sum fun u _ => (hC u (e.symm a)).mul (hA u t)).mul (hC t (e.symm b))
+
+local instance (n : ℕ) : AddCommMonoid
+    (RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ)) :=
+  (inferInstance : NormedAddCommGroup
+    (RectBlock n n →L[ℝ] OrdinaryBilinearForm (Fin n → ℝ))).toAddCommMonoid
 
 /-- A matrix as an actual continuous bilinear stress on the coordinate
 covectors. This uses the sums of coordinate readings in both arguments. -/
@@ -258,7 +266,8 @@ private theorem chartOrdinaryRankLossNull {r : ℕ}
     {z | z.2.1 ∈ O ∧ stressRankChart e j z.2.2 ≠ 0 ∧
       ∀ i, Q z.2 (f z i) (f z i) = 0}
   have hQ : ContDiffOn ℝ ∞ Q T :=
-    ((coordinateStress n).contDiff.comp ((contDiff_stressRankChart e j).comp contDiff_snd)).contDiffOn
+    by exact ((coordinateStress n).contDiff.comp
+      ((contDiff_stressRankChart e j).comp contDiff_snd)).contDiffOn
   have hread : ContDiffOn ℝ ∞ f (univ ×ˢ T) := by
     apply hjet.comp (contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)).contDiffOn
     exact fun z hz => ⟨mem_univ _, hz.2.1⟩
@@ -304,8 +313,9 @@ theorem lowRealSymmetricRank_projection_null (R : ℕ)
   · rw [hw]
     exact smul_ne_zero hse hnz
   · intro i
-    rw [hw, map_smul]
-    simp only [ContinuousLinearMap.smul_apply, hzero i, smul_zero]
+    rw [hw]
+    simpa only [coordinateStress_apply, Matrix.smul_apply, smul_eq_mul,
+      Finset.mul_sum, mul_assoc, mul_zero] using congrArg (fun q : ℝ => s*q) (hzero i)
 
 /-- The explicit quadratic reserve for a cutoff of twenty-eight percent,
 including a full `n`-dimensional material host. -/
@@ -385,8 +395,10 @@ theorem affineOrdinaryInertia_projection_null {p n m : ℕ}
   have hd : DifferentiableAt ℝ G (coords t,x) := (hG.contDiffAt
     ((isOpen_univ.prod he).mem_nhds (show (coords t,x) ∈ univ ×ˢ e.target from
       ⟨mem_univ _, hx⟩))).differentiableAt (by simp)
+  have hfixed : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => (q,x)) (coords t) :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x).differentiableAt
   have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => G (q,x)) (coords t) :=
-    hd.comp (coords t) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) x).differentiableAt
+    hd.comp (coords t) hfixed
   have hls : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => L (G (q,x))) (coords t) :=
     L.differentiableAt.comp (coords t) hs
   let slice := fun q : FiniteJetParameters A N => L (G (q,x))

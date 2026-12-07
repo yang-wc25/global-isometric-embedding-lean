@@ -29,7 +29,7 @@ theorem purePoint_principal (c : OldRows.Edge inc → ℝ)
   classical
   ext i j
   rw [Fintype.linearCombination_apply]
-  simp only [Matrix.submatrix_apply, Matrix.sum_apply, Matrix.smul_apply,
+  simp only [Matrix.submatrix_apply, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply,
     smul_eq_mul, Fintype.sum_sum_type, hedge, zero_mul, Finset.sum_const_zero, zero_add]
   change (∑ k : A, w (.inl k) *
     ((if (Sum.inr (Sum.inl k) : OldRows.Vertex L A O) = .inr (.inl i) then (1:ℝ) else 0) *
@@ -183,7 +183,10 @@ theorem purePointCore_card (slot : A ↪ Fin q) (rows : M → Fin q → Matrix (
         obtain ⟨c, hc⟩ := baselineRelations_proportional (hcor x) hne hw hv
         intro hz
         simpa [hc, hz] using hvb⟩
-    have hi : Injective f := fun b d heq => Subtype.ext (congrArg Subtype.val heq)
+    have hi : Injective f := by
+      intro b d hbd
+      apply Subtype.ext
+      exact congrArg (fun z : {b : A // w (slot b) ≠ 0} => z.val) hbd
     exact (Fintype.card_coe _).symm.le.trans ((Fintype.card_le_of_injective f hi).trans hr)
   · rw [Finset.not_nonempty_iff_eq_empty.mp he]
     simp
@@ -287,9 +290,9 @@ end RelationLocus
 
 section PhysicalOldPoints
 
-variable {L A O M H : Type*} [Fintype L] [Fintype A] [Fintype O]
+variable {L A O M : Type*} [Fintype L] [Fintype A] [Fintype O]
     {inc : L → A → Prop} [Fintype (OldRows.Edge inc)]
-    [TopologicalSpace H] [SecondCountableTopology H] [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace M]
     [CompactSpace M] [T2Space M] {q n : ℕ}
 
 /-- The point injection uses the same held row enumeration as the actual
@@ -301,7 +304,8 @@ def oldPointSlot (name : Fin q ≃ OldRows.Name inc O) : A ↪ Fin q where
 /-- Specialize the compact core election to the formal, named held
 table. The old rank-exclusion theorem is queried only on an actual null
 relation with all nonpoint coefficients zero. -/
-theorem exists_oldPoint_eligibility (name : Fin q ≃ OldRows.Name inc O)
+theorem exists_oldPoint_eligibility {H : Type*} [TopologicalSpace H] [SecondCountableTopology H]
+    [ChartedSpace H M] (name : Fin q ≃ OldRows.Name inc O)
     (c : OldRows.Edge inc → ℝ) (rows : M → Fin q → Matrix (Fin n) (Fin n) ℝ)
     (hc : ∀ i a b, Continuous (fun x => rows x i a b))
     (hcor : ∀ x, BaselineCorankAtMostOne (rows x))
@@ -315,7 +319,7 @@ theorem exists_oldPoint_eligibility (name : Fin q ≃ OldRows.Name inc O)
       ∀ a x, x ∈ closure (V a) → ∀ w : Fin q → ℝ,
         (∀ i, |w i| ≤ 1) → (∃ j, |w j| = 1) → combination (rows x) w = 0 →
           1/2 < |w (oldPointSlot name a)| := by
-  apply exists_purePoint_neighborhoods (H := H) (oldPointSlot name) rows hc hcor _ U hU hcore
+  refine exists_purePoint_neighborhoods (H := H) (oldPointSlot name) rows hc hcor ?_ U hU hcore
   intro x w hnull hpure
   let t : OldRows.Name inc O → ℝ := fun j => w (name.symm j)
   have he (e : OldRows.Edge inc) : t (.inr (.inl e)) = 0 := by
@@ -325,7 +329,7 @@ theorem exists_oldPoint_eligibility (name : Fin q ≃ OldRows.Name inc O)
     cases h
   have hrel : combination (fun i => OldRows.formalRow c (name i)) w =
       Fintype.linearCombination ℝ (OldRows.formalRow c) t := by
-    simpa [combination, t] using name.sum_comp
+    simpa [combination, t, Fintype.linearCombination_apply] using name.sum_comp
       (fun j => w (name.symm j) • OldRows.formalRow c j)
   have hfull := hformal x w hnull hpure
   rw [hrel] at hfull

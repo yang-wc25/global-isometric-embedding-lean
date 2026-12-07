@@ -233,7 +233,7 @@ theorem supported_kernel_bot_of_independent_columns {I : Type*} [Fintype I] {n :
     rw [hc,add_zero,hfull] at hh
     simpa only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,Matrix.col_apply,Pi.zero_apply,f,mul_comm] using hh
   have hsub := Fintype.linearIndependent_iff.mp hind (fun j : S => u j.val) sumzero
-  apply Submodule.mem_bot.mpr
+  apply (Submodule.mem_bot ℝ).mpr
   funext j
   by_cases h : j ∈ S
   · exact hsub ⟨j,h⟩
@@ -297,7 +297,7 @@ theorem compatibleRows_corankAtMostOne (r : L → A → ℝ) (hrect : NoRectangl
         · exact hp i (fun h => hi ⟨hh,h⟩)
         · exact hs.2 i hh
       rw [hbank a.val (hnull a) (ht a ha) b hb] at hmem
-      exact hu (Submodule.mem_bot.mp hmem)
+      exact hu ((Submodule.mem_bot ℝ).mp hmem)
   · push_neg at hex
     have hinj : Function.Injective (0 : K →ₗ[ℝ] ℝ) := fun t s _ => hf ((hex t).trans (hex s).symm)
     simpa using LinearMap.finrank_le_finrank_of_injective hinj
@@ -324,7 +324,9 @@ private theorem tableFirst_zero_other (layout : Fin 2 → Layout G Q T) (enabled
     · simp [tableFirst,ha]
     · exact (h (by simp [sourceTag,tag,ha])).elim
   · by_cases ha : enabled a
-    · have hab : a ≠ b := fun e => h (by simp [sourceTag,tag,ha,e])
+    · have hab : a ≠ b := by
+        rintro rfl
+        exact h (by simp [sourceTag,tag,ha])
       simp [tableFirst,hab]
     · simp [tableFirst,ha]
 

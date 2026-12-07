@@ -108,7 +108,7 @@ theorem probeRepresentative_identity {rows : Fin q → Matrix (Fin n) (Fin n) �
     change (B.transpose * B).mulVec w = _
     rw [← Matrix.mulVec_mulVec]
     funext i
-    change (∑ j, B j i * B.mulVec w j) = w p * Pi.single p 1 i
+    change (∑ j, B j i * B.mulVec w j) = w p * (Pi.single p (1 : ℝ) : Fin q → ℝ) i
     simp only [Fintype.sum_sum_type, hBw, Sum.elim_inl, Sum.elim_inr, mul_zero, Finset.sum_const_zero,
       Fintype.sum_unique,zero_add]
     by_cases hi : i = p <;> simp [B,probeMatrix,Pi.single_apply,hi,eq_comm]
@@ -135,7 +135,7 @@ private theorem smooth_product {J : Type*} (f : J → Y → ℝ) (hf : ∀ j, Co
   classical
   induction s using Finset.induction_on with
   | empty => simpa using (contMDiff_const : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (fun _ : Y => (1 : ℝ)))
-  | insert j s hj ih => simpa [Finset.prod_insert, hj] using (hf j).mul ih
+  | insert j s hj ih => simpa only [Finset.prod_insert hj,Pi.mul_def] using (hf j).mul ih
 
 private theorem smooth_determinant {I : Type*} [Fintype I] [DecidableEq I] (A : Y → Matrix I I ℝ)
     (hA : ∀ i j, ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ (fun y => A y i j)) :
@@ -228,7 +228,7 @@ theorem exists_detecting_code_on_hosts {X J : Type*} [Countable J]
     w k.2 * z (mark k.1 y) k.2 ≠ 0 ∧ combination (rows (mark k.1 y)) w = 0}
   have hsm (a : Fin 2) (k : J × Fin q) (i : Fin q) : ContMDiff 𝓘(ℝ,E k.1) 𝓘(ℝ,ℝ) ∞ (weight a k i) := by
     by_cases h : receiver i = a
-    · simpa [weight,rep,h] using
+    · simpa only [weight,rep,if_pos h,Pi.mul_def] using
         (smooth_probeRepresentative (fun y => rows (mark k.1 y)) (hrows k.1) k.2 i).mul (hgains k.1 i)
     · simpa [weight,h] using (contMDiff_const : ContMDiff 𝓘(ℝ,E k.1) 𝓘(ℝ,ℝ) ∞ (fun _ : Y k.1 => (0 : ℝ)))
   have live (k : J × Fin q) (y : Y k.1) (hy : y ∈ Z k) :

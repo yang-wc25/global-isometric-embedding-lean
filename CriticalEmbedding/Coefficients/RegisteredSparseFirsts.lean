@@ -182,7 +182,7 @@ theorem registeredSparseFrame_submersive {a v r : ℕ} {T : Type*}
   have heq : (fun x k j => registerSynthesis oL oR oU left right (raw x) (e j) k) = sample := by
     funext x k j
     exact (congrFun (congrFun (registeredSampleMap_apply oL oR oU left right (raw x)) (e j)) k).symm
-  let G := effectiveSampleRead (sparseWitnessRows star i z u)
+  let G : RectBlock a v →L[ℝ] RectBlock a r := effectiveSampleRead (sparseWitnessRows star i z u)
   have hout : (fun x => G (fun k j => registerSynthesis oL oR oU left right (raw x) (e j) k)) =
       (fun x => G (sample x)) := funext fun x => congrArg G (congrFun heq x)
   change Function.Surjective (fderiv ℝ (fun x => G (fun k j => registerSynthesis oL oR oU left right (raw x) (e j) k)) t)
@@ -377,8 +377,12 @@ theorem affineRestrictedElementaryReadings_regular
       (e.map_target hx) t
   change Function.Surjective (fderiv ℝ (fun q => L (G (q,e (e.symm x)))) t) at hbase
   rw [e.right_inv hx] at hbase
-  change Function.Surjective (fderiv ℝ ((fun y => P y) ∘ fun q => L (G (q,x))) t)
-  rw [(P.hasFDerivAt.comp t hslice.hasFDerivAt).fderiv]
+  have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => L (G (q,x))) t := hslice
+  have hchain : HasFDerivAt (fun q : FiniteJetParameters A N => P (L (G (q,x))))
+      (P.comp (fderiv ℝ (fun q : FiniteJetParameters A N => L (G (q,x))) t)) t :=
+    P.hasFDerivAt.comp t hs.hasFDerivAt
+  change Function.Surjective (fderiv ℝ (fun q : FiniteJetParameters A N => P (L (G (q,x)))) t)
+  rw [hchain.fderiv]
   exact (selectMaterialPlane_surjective plane).comp hbase
 
 variable {O A B L R U J : Type*} [Fintype O] [Fintype A] [Fintype B]

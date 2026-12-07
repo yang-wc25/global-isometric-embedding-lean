@@ -15,7 +15,9 @@ open Set MeasureTheory Function Manifold Module Incidence Continuation
 open scoped Classical ContDiff BigOperators Topology
 
 def tieDifferences {d p : ℕ} (e : Fin (d+1) ↪ Fin p) : (Fin p → ℝ) →L[ℝ] (Fin d → ℝ) :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (e i.succ) - ContinuousLinearMap.proj (e 0)
+  ContinuousLinearMap.pi fun i : Fin d =>
+    (ContinuousLinearMap.proj (e i.succ) : (Fin p → ℝ) →L[ℝ] ℝ) -
+      (ContinuousLinearMap.proj (e 0) : (Fin p → ℝ) →L[ℝ] ℝ)
 
 theorem tieDifferences_surjective {d p : ℕ} (e : Fin (d+1) ↪ Fin p) :
     Surjective (tieDifferences e) := by
@@ -130,6 +132,8 @@ private theorem upperRegion_disjoint {M : Type*} {p d : ℕ} (f : M → Fin p �
   intro x hx hy
   have h₁ := mem_iInter.mp (mem_iInter.mp hx.2 ⟨i,his⟩) ⟨j,hjs⟩
   have h₂ := mem_iInter.mp (mem_iInter.mp hy.2 ⟨j,hjt⟩) ⟨i,hit⟩
+  change f x j < f x i at h₁
+  change f x i < f x j at h₂
   exact (lt_asymm h₁ h₂)
 
 private theorem upperRegion_cover {M : Type*} {p d : ℕ} (Z : Set M)

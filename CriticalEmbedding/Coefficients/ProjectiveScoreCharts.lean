@@ -34,7 +34,7 @@ theorem freeScoreVector_pivot (j : Fin d) (v : FreeScoreDirection j) :
 theorem freeScoreDirection_finrank (j : Fin d) :
     Module.finrank ℝ (FreeScoreDirection j) + 1 = d := by
   let e : (Fin d → ℝ) →ₗ[ℝ] ℝ := LinearMap.proj j
-  have hsur : Function.Surjective e := fun y => ⟨Pi.single j y, by change Pi.single j y j = y; simp⟩
+  have hsur : Function.Surjective e := fun y => ⟨fun _ => y,rfl⟩
   have hd := e.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hsur, finrank_top, Module.finrank_fin_fun] at hd
   change Module.finrank ℝ e.ker + 1 = d
@@ -75,10 +75,10 @@ theorem exists_scoreMinorChart (A : RectBlock r r) (B : RectBlock r d)
   let a := (z.2 j)⁻¹
   let v : FreeScoreDirection j :=
     ⟨a • z.2 - Pi.single j 1, by
-      change a * z.2 j - Pi.single j (1 : ℝ) j = 0
+      change a * z.2 j - (Pi.single j 1 : Fin d → ℝ) j = 0
       simp [a, hj]⟩
   have hfree : freeScoreVector j v = a • z.2 := by
-    change Pi.single j 1 + (a • z.2 - Pi.single j 1) = a • z.2
+    change (Pi.single j 1 : Fin d → ℝ) + (a • z.2 - Pi.single j 1) = a • z.2
     abel
   refine ⟨j, v, a, inv_ne_zero hj, Prod.ext ?_ hfree⟩
   change (-((Matrix.of A)⁻¹ * Matrix.of B)).mulVec (freeScoreVector j v) = a • z.1
@@ -97,7 +97,8 @@ theorem contDiffOn_scoreMinorChart (A : X → RectBlock r r) (B : X → RectBloc
   let g (x : X) : RectPivotData r r d × RectBlock r d :=
     ((A x, B x, (1 : Matrix (Fin r) (Fin r) ℝ)), 0)
   have hg : ContDiffOn ℝ ∞ g O := (hA.prodMk (hB.prodMk contDiffOn_const)).prodMk contDiffOn_const
-  have hmat : ContDiffOn ℝ ∞ (fun x => (-((Matrix.of (A x))⁻¹ * Matrix.of (B x)) : RectBlock r d)) O := by
+  let mat (x : X) : RectBlock r d := fun i l => (-((Matrix.of (A x))⁻¹ * Matrix.of (B x))) i l
+  have hmat : ContDiffOn ℝ ∞ mat O := by
     apply ((contDiffOn_rectangularNormal r r d).comp hg (fun x hx => hp x hx)).congr
     intro x _
     change -((Matrix.of (A x))⁻¹ * Matrix.of (B x)) =
@@ -115,8 +116,12 @@ theorem contDiffOn_scoreMinorChart (A : X → RectBlock r r) (B : X → RectBloc
     (-((Matrix.of (A z.1))⁻¹ * Matrix.of (B z.1))) i l * y z l) U
   apply ContDiffOn.sum
   intro l _
-  exact (((contDiffOn_pi.mp (contDiffOn_pi.mp hmat i) l).comp
-    contDiff_fst.contDiffOn (fun _ hz => hz.1))).mul (contDiffOn_pi.mp hy l)
+  have maps : MapsTo (@Prod.fst X (FreeScoreDirection j)) U O := fun _ hz => hz.1
+  have cell := (contDiffOn_pi.mp (contDiffOn_pi.mp hmat i) l).comp contDiff_fst.contDiffOn maps
+  exact cell.mul (contDiffOn_pi.mp hy l)
+
+private theorem scoreLinear_smooth {S T : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup T] [NormedSpace ℝ T] (f : S →L[ℝ] T) : ContDiff ℝ ∞ (fun x => f x) := f.contDiff
 
 section OrdinaryElimination
 
@@ -153,7 +158,7 @@ theorem specialScoreMinor_ordinary_projection_null {p : ℕ}
     {z | z.2 ∈ O' j ∧ ∀ i : J, Q j z.2 (jets j z i) (jets j z i) = 0}
   have hnull (j : Fin d) : volume (Prod.fst '' R j) = 0 := by
     have hQ : ContDiffOn ℝ ∞ (Q j) (O' j) :=
-      pack.contDiff.comp_contDiffOn (contDiffOn_scoreMinorChart A B O hA hB hp j)
+      (scoreLinear_smooth (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E) pack).comp_contDiffOn (contDiffOn_scoreMinorChart A B O hA hB hp j)
     have hread : ContDiffOn ℝ ∞ (jets j) (univ ×ˢ O' j) := by
       let pull (z : (Fin p → ℝ) × Y j) : (Fin p → ℝ) × X := (z.1, z.2.1)
       have hreg : ContDiff ℝ ∞ pull := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
@@ -288,8 +293,9 @@ theorem affineAtlasOrdinaryFirsts_fix_special (A : FiniteJetAtlas I M) (f₀ : N
   have hjoint : DifferentiableAt ℝ joint (p, e x) :=
     (hreg.contDiffAt ((isOpen_univ.prod ho).mem_nhds
       (show (p, e x) ∈ univ ×ˢ e.target from ⟨mem_univ _, e.map_source hx⟩))).differentiableAt (by simp)
-  have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => joint (q, e x)) p :=
-    hjoint.comp p (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (e x)).differentiableAt
+  have hins : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => (q,e x)) p :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) p (e x)).differentiableAt
+  have hs := hjoint.comp p hins
   exact selectOrdinaryFirsts_fix_special names _ p hs
     (surjective_fderiv_affineGlobalChartJets A f₀ hf c x hx p) u
 
@@ -308,6 +314,8 @@ private theorem score_fderiv_slice (f : P × Y → Z) (p : P) (y : Y)
 variable [FiniteDimensional ℝ X] {E ι J : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Fintype ι] [Fintype J]
 
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- The actual bad parameter projection on an arbitrary moving minor domain.
 The special blocks and the independent ordinary firsts vary in the SAME
 parameter. Only directions keeping the two special blocks fixed are used.
@@ -345,9 +353,11 @@ theorem movingSpecialScoreMinor_projection_null {p : ℕ}
     have hΩ : IsOpen (Ω j) := hU.preimage hfoot.continuous
     let assoc (z : Mark j) := (foot j z, z.2.2)
     have hassoc : ContDiff ℝ ∞ assoc := hfoot.prodMk (contDiff_snd.comp contDiff_snd)
-    have hG : ContDiffOn ℝ ∞ (G j) (Ω j) :=
-      (contDiffOn_scoreMinorChart A B U hA hB hp j).comp hassoc.contDiffOn (fun _ hz => ⟨hz, mem_univ _⟩)
-    have hQ : ContDiffOn ℝ ∞ (Q j) (Ω j) := pack.contDiff.comp_contDiffOn hG
+    have hmap : MapsTo assoc (Ω j) (U ×ˢ univ) := fun _ hz => ⟨hz,mem_univ _⟩
+    have hchart := contDiffOn_scoreMinorChart A B U hA hB hp j
+    have hG := hchart.comp hassoc.contDiffOn hmap
+    change ContDiffOn ℝ ∞ (G j) (Ω j) at hG
+    have hQ : ContDiffOn ℝ ∞ (Q j) (Ω j) := (scoreLinear_smooth (S := (Fin r → ℝ) × (Fin d → ℝ)) (T := OrdinaryBilinearForm E) pack).comp_contDiffOn hG
     have hjs : ContDiffOn ℝ ∞ (jets j) (Ω j) := hjet.comp hfoot.contDiffOn (fun _ hz => hz)
     apply independentOrdinaryQuadrics_projection_null_of_fixed_form_lifts basis (Q j) (jets j)
       (Ω j) hΩ hQ hjs (R j)
@@ -426,8 +436,8 @@ theorem namedJetSpecialScore_projection_null {p : ℕ}
   let input := fun z : (Fin p → ℝ) × X => (z.2, specialJetReadout names (raw z))
   let first := fun z => ordinaryFirstReadout names (raw z)
   have hinput : ContDiffOn ℝ ∞ input U := contDiff_snd.contDiffOn.prodMk
-    ((specialJetReadout names).contDiff.comp_contDiffOn hraw)
-  have hfirst : ContDiffOn ℝ ∞ first U := (ordinaryFirstReadout names).contDiff.comp_contDiffOn hraw
+    ((scoreLinear_smooth (S := N → ℝ × E) (T := K → ℝ × E) (specialJetReadout names)).comp_contDiffOn hraw)
+  have hfirst : ContDiffOn ℝ ∞ first U := (scoreLinear_smooth (S := N → ℝ × E) (T := J → E) (ordinaryFirstReadout names)).comp_contDiffOn hraw
   apply movingSpecialScoreMinor_projection_null basis pack hinj hsymm
     (A ∘ input) (B ∘ input) first U hU (hA.comp hinput hmap) (hB.comp hinput hmap) hfirst hp _ hdim
   intro z hz u
@@ -436,8 +446,10 @@ theorem namedJetSpecialScore_projection_null {p : ℕ}
     hslice.differentiableAt
   obtain ⟨v, hspecial, hordinary⟩ := selectOrdinaryFirsts_fix_special names
     (fun q => raw (q, z.2)) z.1 hrawD (hsub z hz) u
-  have hspecD := (specialJetReadout names).differentiableAt.comp z.1 hrawD
-  have hinner := (hasFDerivAt_const z.1 z.2).prodMk hspecD.hasFDerivAt
+  have hspecD := (specialJetReadout (E := E) names).differentiableAt.comp z.1 hrawD
+  have hconst : HasFDerivAt (fun _ : Fin p → ℝ => z.2) (0 : (Fin p → ℝ) →L[ℝ] X) z.1 :=
+    hasFDerivAt_const z.2 z.1
+  have hinner := hconst.prodMk hspecD.hasFDerivAt
   have hzero : fderiv ℝ (fun q => input (q, z.2)) z.1 v = 0 := by
     calc
       _ = ((0 : X), fderiv ℝ (fun q => specialJetReadout names (raw (q, z.2))) z.1 v) :=
