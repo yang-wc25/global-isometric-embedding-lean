@@ -1,0 +1,47 @@
+  := by
+  classical
+  obtain ⟨H, hH, bound⟩ :=
+    CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget m g R hR
+  refine ⟨H, hH, ?_⟩
+  intro X _ _ F _ _ Ω S hΩ hS r offset A a q p w v ψ ha hw hψ hw₁ hp hv bw bψ hq
+  let basis := EuclideanSpace.basisFun (Fin 2) ℝ
+  let p₀ : EuclideanSpace ℝ (Fin 2) := basis 0
+  let v₀ : EuclideanSpace ℝ (Fin 2) := basis 1
+  have hp₀ : inner ℝ p₀ p₀ = 1 := basis.inner_eq_one 0
+  have hv₀ : inner ℝ v₀ v₀ = 1 := basis.inner_eq_one 1
+  have hortho : inner ℝ p₀ v₀ = 0 :=
+    basis.inner_eq_zero (show (0 : Fin 2) ≠ 1 by decide)
+  let angle (x : X) := offset + ψ x / (r : ℝ)
+  let model (x : X) :=
+    ‖PulseWindowAcceleration.acceleration p₀ (w x) (fun _ => v₀) (angle x)‖
+  let actual (x : X) :=
+    ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x) (angle x)‖
+  have priced : JetBudget g r Ω S model H :=
+    bound X (EuclideanSpace ℝ (Fin 2)) Ω S hΩ hS r offset
+      (fun _ => p₀) w (fun _ _ => v₀) ψ hw hψ
+      (fun _ _ => hp₀) hw₁ (fun _ _ _ _ => ⟨hortho, hv₀⟩) bw bψ
+  have length_eq (x : X) (hx : x ∈ Ω) (active : a x ≠ 0) : actual x = model x := by
+    have actual_sq :=
+      CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+        (p x) (w x) (fun i => v i x) (angle x) (hp x hx active) (hv x hx active)
+    have model_sq :=
+      CriticalEmbedding.ThirdBatch07.PulseReceiverLength.acceleration_norm_sq
+        p₀ (w x) (fun _ => v₀) (angle x) hp₀ (fun _ _ => ⟨hortho, hv₀⟩)
+    calc
+      actual x = Real.sqrt ((actual x)^2) := (Real.sqrt_sq (norm_nonneg _)).symm
+      _ = Real.sqrt ((model x)^2) := congrArg Real.sqrt (actual_sq.trans model_sq.symm)
+      _ = model x := Real.sqrt_sq (norm_nonneg _)
+  have eq : Set.EqOn q (fun x => a x • model x) Ω := by
+    intro x hx
+    calc
+      q x = a x * actual x := hq hx
+      _ = a x * model x := by
+        by_cases zero : a x = 0
+        · simp only [zero, zero_mul]
+        · rw [length_eq x hx zero]
+  have product := JetBudget.smul hΩ hS ha priced
+  refine ⟨product.1.congr (fun _ hx => eq hx), product.2.1, ?_⟩
+  intro j hj x hx
+  have same := ((eq.eventuallyEq_of_mem (hΩ.mem_nhds (hS hx))).iteratedFDeriv ℝ j).eq_of_nhds
+  rw [same]
+  exact product.2.2 j hj x hx

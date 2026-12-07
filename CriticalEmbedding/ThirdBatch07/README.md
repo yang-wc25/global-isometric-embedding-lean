@@ -73,3 +73,9 @@ The same checkpoint binds Q2's 23 fixed project sources, its previously successf
 The source reviews retain R9's constant/type order, the full signed occurrence table for R11–R12 and the actual cosine/sine cancellation equations still needed for H7. The original geometric and same-history obligations remain with their owners.
 
 The same checkpoint freezes the complete anonymous masked R14 interface and five existing-API steps, registered in Issue #1 comment 7470645512. The actual scalar row is identified on its whole open domain; the mark hypotheses are required only at nonzero mask values. The frozen file has no proof body. Its original R14 dependency, the new consumer, all outstanding reader/query gates and the exact global theorem still require actual native evidence. No canonical source or acceptance changes here.
+
+## Masked pulse length consumer candidate
+
+[The uncompiled consumer and retained witness](verification/masked-pulse-length-candidate-01/README.md) implement the previously published masked R14 application. The exact 1,384-byte interface is preserved, followed by a 2,360-byte proof. Its separately retained private witness reverses byte for byte to the original consumer and keeps axiom attribution explicit.
+
+The proof uses the same weights and physical angle, the fixed scalar length model, and equality of the actual masked row on the whole open domain. Source review checks the existing APIs and all boundary cases in the head. No new Lean command, kernel output, public name or acceptance is recorded. Original R14, this consumer and its witness still need native verification; H7 and Theorem 1 remain open.

@@ -1,0 +1,45 @@
+{
+  "source": {
+    "bytes": 3744,
+    "git": "587cff1f3fae4ad55da3398bb6011854ef787f21",
+    "sha256": "c523710038d0552007152b17cba658bf3c729f85d671a7b654198a25bfc9cbc2"
+  },
+  "query": {
+    "bytes": 4060,
+    "git": "dda44ef6fbc325f55bd06885f02a335c5b42ccd3",
+    "sha256": "25a8f16077cc6c48e7b1efd88440bc32ddeaf4a5c762f4ecb527e12e5a0babdf"
+  },
+  "source_module": "CriticalEmbedding.ThirdBatch07.MaskedPulseLengthChecks",
+  "query_module": "CriticalEmbedding.ThirdBatch07.AuditEvidence.MaskedPulseLength",
+  "source_path": "CriticalEmbedding/ThirdBatch07/MaskedPulseLengthChecks.lean",
+  "query_path": "CriticalEmbedding/ThirdBatch07/AuditEvidence/MaskedPulseLength.lean",
+  "expected_private_kernel_name": "_private.CriticalEmbedding.ThirdBatch07.AuditEvidence.MaskedPulseLength.0.audit_masked_pulse_length_witness",
+  "observed_private_kernel_name": null,
+  "source_prefix_preserved_bytes": 1384,
+  "anonymous_signature_bytes": 1200,
+  "source_example_token_byte_offset": 184,
+  "original_token_bytes": 7,
+  "replacement_token_bytes": 49,
+  "prefixed_import": {
+    "content": "import CriticalEmbedding.ThirdBatch07.MaskedPulseLengthChecks\n",
+    "bytes": 62,
+    "git": "8da0c5f2aee120197812130707979d3810799a32",
+    "sha256": "0757452a06c444d54f47eae84533ca8bc175a8721e72d84c8035b4cc8bc86c24"
+  },
+  "printed_tail": {
+    "content": "\nset_option pp.all true in\nset_option pp.maxSteps 1000000 in\n#check @audit_masked_pulse_length_witness\n\nset_option pp.all false in\nset_option pp.universes false in\n#print axioms audit_masked_pulse_length_witness\n",
+    "bytes": 212,
+    "git": "cb6a5c987a039987fb4bcbb8dda8d329f35f4714",
+    "sha256": "9f5a932554ff6ad57a874f64f14fcbecc83370c50f14145352f50bfcb4c1db32"
+  },
+  "delta_bytes": 316,
+  "inverse_returns_exact_original": true,
+  "no_new_public_name": true,
+  "new_native_commands": 0,
+  "expected_proof_axiom_policy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_axiom_output": null
+}

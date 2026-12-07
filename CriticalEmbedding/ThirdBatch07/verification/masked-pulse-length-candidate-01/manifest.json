@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "MASKED_R14_ANONYMOUS_SOURCE_CANDIDATE",
+  "prepared_parent": "27fdb0124a190e5c858693de3515835560dab455",
+  "phase1_commit": "dbfbc4e99b692c1c4dcba1bc3000e2abe41bfa64",
+  "phase1_registered_comment": 7470645512,
+  "phase1_publication_comment": 7470879409,
+  "phase1_actual_both_POST_before_proof": true,
+  "public_names_added": 0,
+  "canonical_lean_changes": 0,
+  "new_native_commands": 0,
+  "native_acceptance_delta": 0,
+  "producer_dependency": "R14_UNCOMPILED_UNACCEPTED",
+  "original_four_terminal_requests": "UNKNOWN",
+  "owner_readme": {
+    "original_bytes": 11636,
+    "append_bytes": 814,
+    "original_git": "290ad40979db1eb7c57b24871b560e60fe6e0a44"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/sources/MaskedPulseLengthChecks.lean.source.txt",
+      "bytes": 3744,
+      "git": "587cff1f3fae4ad55da3398bb6011854ef787f21",
+      "sha256": "c523710038d0552007152b17cba658bf3c729f85d671a7b654198a25bfc9cbc2",
+      "kind": "uncompiled_anonymous_consumer"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/sources/MaskedPulseLengthWitness.lean.source.txt",
+      "bytes": 4060,
+      "git": "dda44ef6fbc325f55bd06885f02a335c5b42ccd3",
+      "sha256": "25a8f16077cc6c48e7b1efd88440bc32ddeaf4a5c762f4ecb527e12e5a0babdf",
+      "kind": "unrun_retained_same_body_witness"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/proof-body.lean.fragment.txt",
+      "bytes": 2360,
+      "git": "a45d5dc30e4935ff6b6a01c7332e1ce8a3217b14",
+      "sha256": "f91fc97c5b03f2159c5aaa70d2435ca45cbc88c7bc86b4921c288ff3ff183371",
+      "kind": "exact_appended_proof_body"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/same-body-identity.json",
+      "bytes": 2712,
+      "git": "c51287a3478bb9c7e60387dedffcd4f63d53b191",
+      "sha256": "9d1f27398bc8b7c2aed510a4fe989b034b8bf828d2ac565394e76f5975962b48",
+      "kind": "exact_reversible_query_identity"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/independent-source-review.md",
+      "bytes": 3911,
+      "git": "563e82ec4a1e2d80c510c729b9e4a6fd766e8afb",
+      "sha256": "d6f895a08b0fe208a8bc9be8e9d96ee6202f3a6074ddef4ada0d12f9a047f7ad",
+      "kind": "independent_source_review_no_native"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/root-query-identity.json",
+      "bytes": 1976,
+      "git": "43bf10752dc65a0a7ec1eaf4f1ae1ad2bca72f41",
+      "sha256": "35a720881c0e3535b5520ac06c84db335bd6d32244a2ab47e096b1d9f95ba986",
+      "kind": "root_reconstruction_check"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/preceding-phase1-publication.json",
+      "bytes": 52029,
+      "git": "931e72994bc7f4c310311f9b9f0f8cf76e5ec210",
+      "sha256": "ad3d08a6a570fb2401bf252373287d2f4abaaa6871a1c1ef503f3225f3336fcf",
+      "kind": "complete_preceding_publication_originals"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/masked-pulse-length-candidate-01/README.md",
+      "bytes": 4621,
+      "git": "7ccb533fdbbfcace511e14dd295720d2e4397596",
+      "sha256": "e48eaa0eb0072555384a1847eebe93b4e31873d6692155b5bba7c71720c67ba7",
+      "kind": "candidate_status_and_reasoning"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 12450,
+      "git": "c1a6fb8b28073122f3ed33e25a5c3759cffa54af",
+      "sha256": "023c891a0325c60580b9c4588ac8754b4f1b07810766ca7679042eb6c9ad9f9c",
+      "kind": "owner_readme_pure_append"
+    }
+  ]
+}
