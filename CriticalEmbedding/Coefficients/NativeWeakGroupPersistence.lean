@@ -16,13 +16,13 @@ section WeakCoordinates
 
 variable {U Y I : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup Y] [Module ℝ Y]
 
-private def weakBasisRead (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) :
+def weakBasisRead (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) :
     Module.Dual ℝ Y →ₗ[ℝ] (I → ℝ) where
   toFun L i := L (T (d i))
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private theorem weakBasisRead_injective (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T) :
+theorem weakBasisRead_injective (d : Basis I ℝ U) (T : U →ₗ[ℝ] Y) (onto : Surjective T) :
     Injective (weakBasisRead d T) := by
   intro L L' h
   have all : L.comp T=L'.comp T := d.ext fun i => congrFun h i
@@ -201,7 +201,7 @@ def MaterialKernelPatch.weakBasisValues (q : Parameter) (x : ChartSpace) (u v : 
     Fin (finrank ℝ P.domain) → ℝ :=
   fun j => P.cubicOperator b (MarkAt q x) (finBasis ℝ P.domain j) u v
 
-private theorem MaterialKernelPatch.weakBasisValues_read (q : Parameter) (x : ChartSpace)
+theorem MaterialKernelPatch.weakBasisValues_read (q : Parameter) (x : ChartSpace)
     (hx : (q,x)∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (onto : Surjective (AtCompression q x hx imm)) (u : Cov)
     (v : rightAt (Forms b P (MarkAt q x)) (AtCompression q x hx imm) u) :

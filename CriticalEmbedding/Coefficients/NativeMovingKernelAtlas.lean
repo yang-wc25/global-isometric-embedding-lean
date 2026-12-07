@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePhysicalKernelCharts
+import CriticalEmbedding.Coefficients.NativeMaterialMarkSections
 
 /-! # Countable moving kernel charts on the original material slab
 
@@ -162,6 +163,7 @@ structure MaterialKernelPatch (ord : lo≤hi) (radius : OldLine n → M×ℝ →
   anchor_model : SF ≃L[ℝ] StressModel
   anchor_mem : ∀ x∈support,(μ x).1.1∈(trivializationAt SF (fun y : M => Old y) anchor).baseSet
   mark_smooth : ContMDiffOn 𝓘(ℝ,ChartSpace) MarkModel ∞ μ support
+  mark_section : ∀ x∈support,LocalMarkSectionAt μ x
   ambient : (x : ChartSpace) → x∈support → Old (μ x).1.1 ≃L[ℝ] StressModel
   ambient_eq : ∀ x (hx : x∈support) Q,ambient x hx Q=anchor_model
     ((trivializationAt SF (fun y : M => Old y) anchor).continuousLinearEquivAt ℝ (μ x).1.1 (anchor_mem x hx) Q)
@@ -376,6 +378,8 @@ theorem moving_atlas_of_elected_field (ord : lo≤hi) (hn : 2≤n)
         within_support := fun p hp => (hDU i hp).2,
         anchor := b.val.2,anchor_model := I₀,anchor_mem := fun _ hx => (hU i hx).2,
         mark_smooth := ((μSm b.val).2).mono (hU i),
+        mark_section := fun x hx => inverse_charts_pulse_section (chartAt Model b.val.1.1)
+          (chartAt (Fin (n/20) → EuclideanSpace ℝ (Fin 1)) b.val.1.2) x (hU i hx).1.1 (hU i hx).1.2.2,
         ambient := fun x hx => ((trivializationAt SF (fun t : M => Old t) b.val.2).continuousLinearEquivAt
           ℝ (foot x).1.1 (hU i hx).2).trans I₀,
         ambient_eq := fun _ _ _ => rfl,inclusion := J i,inclusion_smooth := (frames i).2.2.1,
@@ -413,6 +417,12 @@ section RawCoordinates
 variable {D raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr} {μ : ChartSpace → UnitMark}
 variable (P : Patch ord radius B μ)
+
+/-- Move a physical closed-slab mark through the coordinates that
+were actually elected, including a chosen lift of either pulse end. -/
+theorem MaterialKernelPatch.original_mark_section (x : ChartSpace) (hx : x∈P.support) :
+    LocalMarkSectionAt (fun y => sprayMark ord (μ y)) x :=
+  (original_pulse_mark_section ord (μ x)).comp (P.mark_section x hx)
 
 def MaterialKernelPatch.rawSource : Set (Parameter×ChartSpace) :=
   (fun p => (materialRawDecode p.1,p.2)) ⁻¹' P.source

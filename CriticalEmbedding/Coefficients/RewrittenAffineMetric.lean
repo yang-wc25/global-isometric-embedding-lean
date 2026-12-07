@@ -233,6 +233,27 @@ private def physicalSpanOutside (layout : Fin 2 → Layout (Fin (m+12)) Q T)
   let rows := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
   g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows (N.submatrix id segment) rows (j i)))
 
+/-- Once the rows agree pointwise, the sublist has exactly the same
+span. Only the abstract row matrices occur in this transport. -/
+private theorem physical_span_to_rows (layout : Fin 2 → Layout (Fin (m+12)) Q T)
+    (en : Fin 2 → Prop) (c : Edge inc → ℝ) (name : Fin q ≃ FullName (Name inc I₀) Q T) (o : Option L)
+    (N : Matrix (Fin a) (FundingVertex L A (I₀ ⊕ Edge inc) Q T m) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) {J₀ : Type*} (j : J₀ ↪ Fin q) (R : J₀ → Matrix (Fin a) (Fin a) ℝ)
+    (outside : physicalSpanOutside layout en c name o N g j)
+    (same : let f := vertexEmbedding (inc := inc) (I₀ := I₀) (Q := Q) (T := T) (m := m) o
+            let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+            ∀ i,actualRows (N.submatrix id f) B (j i)=R i) :
+    g∉Submodule.span ℝ (Set.range R) := by
+  rw [←funext same]
+  exact outside
+
+private theorem actual_rows_change_enumeration {ι : Type*} {i₁ i₂ : Fintype ι} {a q : ℕ}
+    {P : Matrix (Fin a) ι ℝ} {B D : Fin q → Matrix ι ι ℝ} (eq : B=D) :
+    @actualRows ι i₁ a q P B=@actualRows ι i₂ a q P D := by
+  cases Subsingleton.elim i₁ i₂
+  cases eq
+  rfl
+
 private theorem transport_registered_span
     (e : Fin v ≃ FundingVertex L A (I₀ ⊕ Edge inc) Q T m)
     (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : Fin 2 → Prop) (c : Edge inc → ℝ)
@@ -360,6 +381,27 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+/-- Compare the two enumerations of kept vertices before a material
+matrix is substituted. Finite enumerations of a fixed type agree, as
+do the decision procedures used to enumerate the kept subtypes. -/
+private theorem issued_span_to_actual (pos : 0<n)
+    (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n))
+    (en : Fin 2 → Prop) (c : Edge (oldIncidence pos) → ℝ) (name : Fin q ≃ FullPositions n pos I₀)
+    (o : Option (OldLine n)) (N : Matrix (Fin a) (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos))) ℝ)
+    (g : Matrix (Fin a) (Fin a) ℝ) (j : J₀ ↪ Fin q)
+    (outside : physicalSpanOutside (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n)
+      (m := colors n) layout en c name o N g j) :
+    let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+    let B := fundedSquares layout en (keptScale c o) (name.trans (fullEquiv o))
+    g∉Submodule.span ℝ (Set.range (fun i : J₀ => actualRows (N.submatrix id f) B (j i))) := by
+  intro f B
+  refine physical_span_to_rows (m := colors n) layout en c name o N g j
+    (fun i => actualRows (N.submatrix id f) B (j i)) outside ?_
+  intro f' B' i
+  refine congrFun (actual_rows_change_enumeration (P := N.submatrix id f) (B := B') (D := B) ?_) (j i)
+  dsimp only [B',B]
+  with_reducible congr! <;> first | exact Subsingleton.elim _ _ | rfl
+
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- Pointwise transfer of the affine incidence exclusion to the exact
@@ -408,9 +450,7 @@ private theorem span_at_material_table
   have span := physical_span_of_sparse (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
     hn pos ord l r hl hr enabled c hc name o (H₀*Y) (H₀*P) g j size projected paid
   run_tac Lean.logInfo "span_at_material_table physical span"
-  have finish : g ∉ Submodule.span ℝ (Set.range (fun i : J₀ => actualRows target B (j i))) := span
-  run_tac Lean.logInfo "span_at_material_table final comparison"
-  exact finish
+  exact issued_span_to_actual pos layout enabled c name o (H₀*P) g j span
 
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in

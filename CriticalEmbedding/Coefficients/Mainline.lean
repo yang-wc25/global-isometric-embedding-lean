@@ -577,6 +577,15 @@ import CriticalEmbedding.Coefficients.NativeFreePulsePacket
 import CriticalEmbedding.Coefficients.NativePrefixChartReadings
 import CriticalEmbedding.Coefficients.NativePaidPrefixCorrection
 
+import CriticalEmbedding.Coefficients.NativeMaterialMarkSections
+import CriticalEmbedding.Coefficients.NativeCubicGroupPersistence
+import CriticalEmbedding.Coefficients.NativeFullGroupNeighborhood
+import CriticalEmbedding.Coefficients.NativeFullPacketSlowPrice
+import CriticalEmbedding.Coefficients.NativePolarizedGaussianPrice
+import CriticalEmbedding.Coefficients.NativePrefixChartTransport
+import CriticalEmbedding.Coefficients.NativeFixedCopyFirsts
+import CriticalEmbedding.Coefficients.NativeCompactPulseRange
+
 /-!
 # Incidence and coefficient mainline
 

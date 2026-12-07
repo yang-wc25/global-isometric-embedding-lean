@@ -44,7 +44,7 @@ theorem gram_invertible (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠
   let A := gram J B
   have hi : Injective A := by
     apply LinearMap.ker_eq_bot.mp
-    apply Submodule.eq_bot_iff.mpr
+    apply LinearMap.ker_eq_bot'.mpr
     intro u hu
     by_contra h
     have n : B u≠0 := fun eq => h (inj (eq.trans (map_zero B).symm))
@@ -78,16 +78,34 @@ theorem retract_natural (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠
     ext w
     obtain ⟨u,rfl⟩ := frame.surjective w
     change J (B (frame (retract J B' v))) (B (frame u))=J (B (retract J B v)) (B (frame u))
-    rw [retract_spec J pos B inj v (frame u),← link (retract J B' v),← link u,retract_spec J pos B' inj]
+    rw [retract_spec J pos B inj v (frame u),← link (retract J B' v),← link u,retract_spec J pos B' inj']
   have inv := gram_invertible J pos B inj
   exact (inv.inverse_apply_self _).symm.trans ((congrArg (gram J B).inverse same).trans (inv.inverse_apply_self _))
+
+private theorem smooth_finite_linear {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (L : X →ₗ[ℝ] Y) : ContDiff ℝ ∞ (fun x => L x) :=
+  L.toContinuousLinearMap.contDiff
+
+theorem pull_smooth : ContDiff ℝ ∞ (pull (V := V) (G := G)) := by
+  let precomp : (V →L[ℝ] G) →ₗ[ℝ] ((G →L[ℝ] ℝ) →L[ℝ] (V →L[ℝ] ℝ)) :=
+    { toFun := pull
+      map_add' := by
+        intro A B
+        ext ℓ x
+        exact map_add ℓ (A x) (B x)
+      map_smul' := by
+        intro r A
+        ext ℓ x
+        exact map_smul ℓ r (A x) }
+  exact smooth_finite_linear precomp
 
 theorem retract_smoothAt (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
     (B : Z → V →L[ℝ] G) (z : Z) (smooth : ContDiffAt ℝ ∞ B z) (inj : Injective (B z)) :
     ContDiffAt ℝ ∞ (fun x => retract J (B x)) z := by
   letI : CompleteSpace V := FiniteDimensional.complete ℝ V
   have ht : ContDiffAt ℝ ∞ (fun x => pull (B x)) z :=
-    (ContinuousLinearMap.compL ℝ V G ℝ).flip.contDiff.contDiffAt.comp z smooth
+    (pull_smooth (V := V) (G := G)).contDiffAt.comp z smooth
   have hg : ContDiffAt ℝ ∞ (fun x => gram J (B x)) z := ht.clm_comp (contDiffAt_const.clm_comp smooth)
   exact ((gram_invertible J pos (B z) inj).contDiffAt_map_inverse.comp z hg).clm_comp
     (ht.clm_comp contDiffAt_const)
@@ -158,6 +176,7 @@ theorem transpose_injective (F : V →L[ℝ] (Fin q → ℝ)) (onto : Surjective
     calc
       pairing (Fin q) (a-b) (a-b)=pairing (Fin q) a (a-b)-pairing (Fin q) b (a-b) := by
         simp only [map_sub,ContinuousLinearMap.sub_apply]
+        ring
       _=0 := sub_eq_zero.mpr (same (a-b))
   exact (pairing_pos (Fin q) (a-b) ne).ne' zero
 
@@ -176,7 +195,7 @@ theorem coefficients_exact (F : V →L[ℝ] (Fin q → ℝ)) (onto : Surjective 
     (L : V →L[ℝ] ℝ) (admissible : L∈(transposeReading F).range) :
     transposeReading F (coefficients F L)=L := by
   obtain ⟨a,rfl⟩ := admissible
-  rw [coefficients_read F onto]
+  exact congrArg (fun v => transposeReading F v) (coefficients_read F onto a)
 
 /-- Any coefficient vector satisfying the original equation is exactly
 the recovered one, even if it was obtained by a different construction. -/
@@ -201,7 +220,13 @@ theorem coefficients_change_of_frame
     (e : W ≃L[ℝ] V) (F : V →L[ℝ] (Fin q → ℝ)) (onto : Surjective F)
     (L : V →L[ℝ] ℝ) (admissible : L∈(transposeReading F).range) :
     coefficients (F.comp e.toContinuousLinearMap) (L.comp e.toContinuousLinearMap)=coefficients F L := by
-  apply coefficients_unique _ (onto.comp e.surjective)
+  have onto' : Surjective (F.comp e.toContinuousLinearMap) := by
+    intro z
+    obtain ⟨v,rfl⟩ := onto z
+    refine ⟨e.symm v,?_⟩
+    simp
+  apply coefficients_unique (V := W) (F.comp e.toContinuousLinearMap) onto'
+    (L.comp e.toContinuousLinearMap) (coefficients F L)
   intro w
   exact coefficients_equation F onto L admissible (e w)
 
@@ -263,7 +288,7 @@ theorem coefficients_change_of_output (e : (Fin q → ℝ) ≃L[ℝ] (Fin q → 
 theorem transposeReading_smoothAt (F : X → V →L[ℝ] (Fin q → ℝ)) (x : X)
     (smooth : ContDiffAt ℝ ∞ F x) : ContDiffAt ℝ ∞ (fun y => transposeReading (F y)) x := by
   have hp : ContDiffAt ℝ ∞ (fun y => pull (F y)) x :=
-    (ContinuousLinearMap.compL ℝ V (Fin q → ℝ) ℝ).flip.contDiff.contDiffAt.comp x smooth
+    (pull_smooth (V := V) (G := Fin q → ℝ)).contDiffAt.comp x smooth
   exact hp.clm_comp contDiffAt_const
 
 theorem coefficients_smoothAt (F : X → V →L[ℝ] (Fin q → ℝ)) (x : X)
@@ -296,21 +321,27 @@ theorem solution_smoothOn (F : X → V →L[ℝ] (Fin q → ℝ)) (L : X → V �
   intro x hx
   exact (coefficients_unique (F x) (onto x hx) (L x) (a x) (equation x hx)).symm
 
+private theorem norm_price_on_compact {E Y : Type*} [TopologicalSpace E] [NormedAddCommGroup Y]
+    (h : E → Y) (K : Set E) (compact : IsCompact K) (hc : ∀ x∈K,ContinuousAt h x) :
+    ∃ B : ℝ,0<B ∧ ∀ x∈K,‖h x‖≤B := by
+  have within : ContinuousOn (fun x => ‖h x‖) K := fun x hx => (hc x hx).norm.continuousWithinAt
+  obtain ⟨b,hb⟩ := compact.bddAbove_image within
+  exact ⟨max 1 b,zero_lt_one.trans_le (le_max_left _ _),
+    fun x hx => (hb ⟨x,hx,rfl⟩).trans (le_max_right _ _)⟩
+
 /-- The operator price is paid on the compact buffer before the
 right-hand side or its unique physical coefficients are supplied. -/
 theorem compact_coefficient_bound (F : X → V →L[ℝ] (Fin q → ℝ)) (K U : Set X)
     (compact : IsCompact K) (openU : IsOpen U) (within : K⊆U)
     (smooth : ContDiffOn ℝ ∞ F U) (onto : ∀ x∈K,Surjective (F x)) :
     ∃ C : ℝ,0<C ∧ ∀ x∈K,∀ L : V →L[ℝ] ℝ,‖coefficients (F x) L‖≤C*‖L‖ := by
-  have hc : ContinuousOn (fun x => ‖coefficients (F x)‖) K := by
-    intro x hx
-    exact (coefficients_smoothAt F x (smooth.contDiffAt (openU.mem_nhds (within hx)))
-      (onto x hx)).continuousAt.norm.continuousWithinAt
-  obtain ⟨C,hC⟩ := compact.bddAbove_image hc
-  refine ⟨max 1 C,lt_of_lt_of_le zero_lt_one (le_max_left _ _),?_⟩
+  obtain ⟨C,positive,bound⟩ := norm_price_on_compact (fun x => coefficients (F x)) K compact
+    (fun x hx => (coefficients_smoothAt F x (smooth.contDiffAt (openU.mem_nhds (within hx)))
+      (onto x hx)).continuousAt)
+  refine ⟨C,positive,?_⟩
   intro x hx L
   exact ((coefficients (F x)).le_opNorm L).trans
-    (mul_le_mul_of_nonneg_right ((hC ⟨x,hx,rfl⟩).trans (le_max_right _ _)) (norm_nonneg L))
+    (mul_le_mul_of_nonneg_right (bound x hx) (norm_nonneg L))
 
 /-- The same bound applies to the originally selected coefficients,
 using only the original transpose equation to identify the solution. -/
@@ -363,6 +394,14 @@ theorem solution_fderiv (F : X → V →L[ℝ] (Fin q → ℝ)) (L : X → V →
   have derivative := (hC.hasFDerivAt.clm_apply hL.hasFDerivAt).congr_of_eventuallyEq same
   exact DFunLike.congr_fun derivative.fderiv v
 
+private theorem derivative_price_on_compact {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (h : X → Y) (K : Set X) (compact : IsCompact K) (smooth : ∀ x∈K,ContDiffAt ℝ ∞ h x) :
+    ∃ B : ℝ, 0<B ∧ ∀ x∈K, ∀ v : X, ‖fderiv ℝ h x v‖≤B*‖v‖ := by
+  obtain ⟨B,pos,bound⟩ := norm_price_on_compact (fderiv ℝ h) K compact
+    (fun x hx => (smooth x hx).continuousAt_fderiv (by simp))
+  exact ⟨B,pos,fun x hx v => ((fderiv ℝ h x).le_opNorm v).trans
+    (mul_le_mul_of_nonneg_right (bound x hx) (norm_nonneg v))⟩
+
 /-- A single compact price controls the actual coefficients and their
 first derivatives. It is fixed before any right-hand side or any chosen
 solution satisfying the original transpose equations is supplied. -/
@@ -375,16 +414,13 @@ theorem compact_solution_first_price (F : X → V →L[ℝ] (Fin q → ℝ)) (K 
         ‖fderiv ℝ a x v‖≤B*(‖fderiv ℝ L x v‖+‖L x‖*‖v‖) := by
   let C := fun x => coefficients (F x)
   have smoothC : ContDiffOn ℝ ∞ C U := coefficients_smoothOn F U openU smooth onto
-  have smoothDC : ContDiffOn ℝ ∞ (fderiv ℝ C) U :=
-    smoothC.fderiv_of_isOpen openU (by simp)
-  obtain ⟨b₀,h₀⟩ := compact.bddAbove_image ((smoothC.continuousOn.mono within).norm)
-  obtain ⟨b₁,h₁⟩ := compact.bddAbove_image ((smoothDC.continuousOn.mono within).norm)
-  let B : ℝ := max 1 (max b₀ b₁)
-  have pos : 0<B := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have priceC (x : X) (hx : x∈K) : ‖C x‖≤B :=
-    (h₀ ⟨x,hx,rfl⟩).trans ((le_max_left _ _).trans (le_max_right _ _))
-  have priceDC (x : X) (hx : x∈K) : ‖fderiv ℝ C x‖≤B :=
-    (h₁ ⟨x,hx,rfl⟩).trans ((le_max_right _ _).trans (le_max_right _ _))
+  have atC (x : X) (hx : x∈K) : ContDiffAt ℝ ∞ C x :=
+    smoothC.contDiffAt (openU.mem_nhds (within hx))
+  obtain ⟨b₀,p₀,h₀⟩ := norm_price_on_compact C K compact (fun x hx => (atC x hx).continuousAt)
+  obtain ⟨b₁,_,h₁⟩ := derivative_price_on_compact C K compact atC
+  let B := max b₀ b₁
+  have pos : 0<B := p₀.trans_le (le_max_left _ _)
+  have priceC (x : X) (hx : x∈K) : ‖C x‖≤B := (h₀ x hx).trans (le_max_left _ _)
   refine ⟨B,pos,?_⟩
   intro L a smoothL equation x hx
   have exactValue : a x=C x (L x) :=
@@ -400,8 +436,7 @@ theorem compact_solution_first_price (F : X → V →L[ℝ] (Fin q → ℝ)) (K 
       ((C x).le_opNorm _).trans
         (mul_le_mul_of_nonneg_right (priceC x hx) (norm_nonneg _))
     have operator : ‖fderiv ℝ C x v‖≤B*‖v‖ :=
-      ((fderiv ℝ C x).le_opNorm v).trans
-        (mul_le_mul_of_nonneg_right (priceDC x hx) (norm_nonneg _))
+      (h₁ x hx v).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg v))
     have second : ‖(fderiv ℝ C x v) (L x)‖≤(B*‖v‖)*‖L x‖ :=
       ((fderiv ℝ C x v).le_opNorm _).trans
         (mul_le_mul_of_nonneg_right operator (norm_nonneg _))
