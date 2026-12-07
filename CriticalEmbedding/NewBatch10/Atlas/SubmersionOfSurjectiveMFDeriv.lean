@@ -658,9 +658,13 @@ private def cutLinearChart {D F : Type*}
   contMDiffOn_invFun := e.symm.contDiff.contMDiff.contMDiffOn
 
 private def cutReflection (b : ℝ) : PartialDiffeomorph 𝓘(ℝ,ℝ) 𝓘(ℝ,ℝ) ℝ ℝ ∞ where
-  toPartialEquiv := ({ toFun := fun r ↦ b - r, invFun := fun r ↦ b - r,
-    left_inv := fun r ↦ sub_sub_cancel b r, right_inv := fun r ↦ sub_sub_cancel b r } :
-    ℝ ≃ ℝ).toPartialEquiv
+  toPartialEquiv :=
+    let e : ℝ ≃ ℝ := {
+      toFun := fun r ↦ b - r
+      invFun := fun r ↦ b - r
+      left_inv := fun r ↦ sub_sub_cancel b r
+      right_inv := fun r ↦ sub_sub_cancel b r }
+    e.toPartialEquiv
   open_source := isOpen_univ
   open_target := isOpen_univ
   contMDiffOn_toFun := (contDiff_const.sub contDiff_id).contMDiff.contMDiffOn
@@ -744,8 +748,11 @@ private theorem cut_signed_coordinate {W : Type*} [TopologicalSpace W] [ChartedS
   by_cases hr : f z.1 = 1
   · obtain ⟨a, ha, he⟩ := cut_regular_coordinate f hf z.1 (hreg _ (Or.inr hr))
     let b := a.trans (cutReflection 1)
+    have href : a z.1 ∈ (cutReflection 1).source := by
+      change a z.1 ∈ (Set.univ : Set ℝ)
+      exact Set.mem_univ _
     refine ⟨b, f ⁻¹' Set.Ioi 0, isOpen_Ioi.preimage hf.continuous,
-      ⟨⟨ha, Set.mem_univ _⟩, ?_⟩, ?_, ?_⟩
+      ⟨⟨ha, href⟩, ?_⟩, ?_, ?_⟩
     · change 0 < f z.1
       rw [hr]
       exact zero_lt_one
@@ -760,8 +767,11 @@ private theorem cut_signed_coordinate {W : Type*} [TopologicalSpace W] [ChartedS
   let b := (cutAtlasChart c (IsManifold.chart_mem_maximalAtlas (I := 𝓡 1) z.1)).trans
     (cutLinearChart cutLineEquiv.symm)
   let a := b.trans (cutReflection (b z.1 + 1))
+  have href : b z.1 ∈ (cutReflection (b z.1 + 1)).source := by
+    change b z.1 ∈ (Set.univ : Set ℝ)
+    exact Set.mem_univ _
   have ha : z.1 ∈ a.source :=
-    ⟨⟨mem_chart_source CutLine z.1, Set.mem_univ _⟩, Set.mem_univ _⟩
+    ⟨⟨mem_chart_source CutLine z.1, Set.mem_univ _⟩, href⟩
   have hcenter : a z.1 = 1 := by
     change (b z.1 + 1) - b z.1 = 1
     ring
@@ -942,7 +952,8 @@ theorem exists_chartedSpace_regular_Icc_preimage {W : Type*} [TopologicalSpace W
     intro u v huv
     apply hc
     rw [hg]
-    simp only [ContinuousLinearMap.comp_apply, huv]
+    exact congrArg (tangentSpaceCast (𝓡 1) (a.forward z.1) ((extChartAt J z) z))
+      (congrArg (mfderiv (𝓡 1) (𝓡 1) a.forward z.1) huv)
   · ext z
     change extChartAt J z z ∈ frontier (Set.range (𝓡∂ 1)) ↔ _
     rw [frontier_range_modelWithCornersEuclideanHalfSpace]

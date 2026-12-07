@@ -342,8 +342,7 @@ theorem relativeKernelIndex_properties (b : Module.Basis (Fin n) ℝ V)
       ext i j
       rcases j with j | (j | j) <;>
         simp [src, T, C, LinearMap.toMatrix_apply, LinearMap.comp_apply,
-          LinearMap.prodMap_apply, Module.Basis.prod_apply, LinearMap.inl_apply,
-          LinearMap.inr_apply]
+          LinearMap.prodMap_apply, Module.Basis.prod_apply] <;> rfl
     change (LinearMap.toMatrix (time.prod (b'.prod b')) dst (F ell)).det =
       (LinearMap.toMatrix src dst (F ell)).det * _
     rw [hcols, LinearMap.toMatrix_comp src src dst, Matrix.det_mul, LinearMap.det_toMatrix]
@@ -365,8 +364,10 @@ theorem relativeKernelIndex_properties (b : Module.Basis (Fin n) ℝ V)
       rw [he₁, map_smul]
       change (ell τ)⁻¹ * μ τ = _
       rw [div_eq_mul_inv, mul_comm]
-    have h₂ (p : ℝ × W) : (T p).2 = (LinearMap.id : W →ₗ[ℝ] W) p.2 :=
-      congrArg Prod.snd (e.apply_symm_apply p)
+    have h₂ (p : ℝ × W) : (T p).2 = (LinearMap.id : W →ₗ[ℝ] W) p.2 := by
+      have hp := congrArg (fun z : ℝ × W ↦ z.2) (e.apply_symm_apply p)
+      change (e (e.symm p)).2 = p.2
+      exact hp
     have hT : (LinearMap.toMatrix dst dst T).det = μ τ / ell τ := by
       rw [timeFirstDet ambient ambient T LinearMap.id h₂, h₁,
         LinearMap.det_toMatrix, LinearMap.det_id, mul_one]
@@ -389,7 +390,7 @@ theorem relativeKernelIndex_properties (b : Module.Basis (Fin n) ℝ V)
     · intro hμ
       rw [map_neg, neg_pos] at hμ
       simp only [relativeKernelIndex, hratio μ, sign_mul, sign_neg (div_neg_of_neg_of_pos hμ hpos),
-        SignType.coe_mul, SignType.coe_neg_one, neg_one_mul]
+        neg_one_mul, SignType.coe_neg]
   · intro B hB
     have h₂ (p : ℝ × (V × V)) : (F ell p).2 = (A.coprod B) p.2 := by
       change A p.2.1 + L (p.1, p.2.2) = A p.2.1 + B p.2.2
