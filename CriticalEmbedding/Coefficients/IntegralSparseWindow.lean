@@ -171,6 +171,34 @@ private theorem finiteSparseGraphWindow {P X : Type*} [PseudoMetricSpace P] [Top
   let j : T := (g,⟨⟨a,by omega⟩,ha⟩)
   exact hball j w (Metric.ball_subset_closedBall (mem_iInter.mp hw j)) x H hr
 
+private theorem registeredNumbersWindow {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    (ord : Fin v ≃ RegisteredNames O A B J) (w₀ : JointNumberSpace O U A L B R)
+    (data : X → RegisteredInputs L R U J → Fin n → ℝ) (hd : Continuous data) (C Δ : ℕ)
+    (seed : ∀ x : X,∀ g : SparseStarMenu n v C Δ,realTwoComplexSixteen g.val (realSparseMaterialColumns ord w₀ (data x))) :
+    ∃ W : Set (JointNumberSpace O U A L B R),IsOpen W ∧ w₀∈W ∧
+      ∀ w∈W,∀ x : X,∀ g : SparseStarMenu n v C Δ,∀ a ≥ n-2,∀ H : Matrix (Fin a) (Fin n) ℂ,
+        H.rank=a → sampledGraphNullity g.val (H*actualSparseColumns ord w (data x))≤16*(Δ+1) := by
+  let A₀ (z : JointNumberSpace O U A L B R × X) := actualSparseColumns ord z.1 (data z.2)
+  have hA : Continuous A₀ := (continuous_actualSparseColumns ord).comp (continuous_fst.prodMk (hd.comp continuous_snd))
+  apply finiteSparseGraphWindow C Δ w₀ A₀ hA
+  intro x g a ha H hr D hD eq
+  have h := (seed x g).2 a ha H hr D hD.1 hD.2
+  rw [realSparseMaterialColumns_map] at h
+  exact h eq
+
+private theorem continuous_fixed_core_comp {P X Y Z : Type*} [TopologicalSpace P] [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace Z] (read : P × Y → Z) (u : Set X) (v : Set Y)
+    (map : X → Y) (hmap : ContinuousOn map u) (K : Set X) (sub : K ⊆ u)
+    (inside : MapsTo map u v) (t : P) (hr : ContinuousOn read (univ ×ˢ v)) :
+    Continuous (fun x : ↥K => read (t,map x.val)) := by
+  let chart : ↥K → Y := fun x => map x.val
+  have hc : Continuous chart := hmap.comp_continuous (continuous_subtype_val : Continuous (Subtype.val : ↥K → X))
+    (fun x => sub x.property)
+  let arg : ↥K → P × Y := fun x => (t,chart x)
+  have harg : Continuous arg := continuous_const.prodMk hc
+  have target (x : ↥K) : arg x∈(univ : Set P) ×ˢ v := ⟨mem_univ _,inside (sub x.property)⟩
+  exact hr.comp_continuous harg target
+
 /-- For one genuine parameter and chart core, the free numerical tuple
 has an open neighborhood valid on every material plane and every sparse
 graph allowed by the actual two budgets. -/
@@ -188,29 +216,17 @@ theorem numericalSparseCoreNeighborhood
           sampledGraphNullity g.val (H₀*actualSparseColumns ord w (read (t,extChartAt I center x))) ≤ 16*(Δ+1) := by
   intro read hseed
   let e := extChartAt I center
-  let X := ↥K
-  letI : CompactSpace X := isCompact_iff_compactSpace.mp hK
-  let data (x : X) := read (t,e x.val)
-  have hread := (affineRestrictedElementaryReadings_regular atlas f₀ hf b names
-    (Equiv.refl (Fin n)).toEmbedding center).1.continuousOn
-  have hd : Continuous data := by
-    apply continuous_iff_continuousAt.mpr
-    intro x
-    have hh := hread.continuousAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) center)).mem_nhds
-      (show (t,e x.val) ∈ univ ×ˢ e.target from ⟨mem_univ _,e.map_source (hsrc x.property)⟩))
-    have hchart := ((continuousOn_extChartAt (I := I) center).continuousAt
-      ((isOpen_extChartAt_source (I := I) center).mem_nhds (hsrc x.property))).comp continuous_subtype_val.continuousAt
-    have hinput : ContinuousAt (fun y : X => (t,e y.val)) x := continuousAt_const.prodMk hchart
-    exact hh.comp hinput
-  let P := JointNumberSpace O U A L B R
-  let A₀ (z : P × X) := actualSparseColumns ord z.1 (data z.2)
-  have hA : Continuous A₀ := (continuous_actualSparseColumns ord).comp (continuous_fst.prodMk (hd.comp continuous_snd))
-  obtain ⟨W,op,hw,all⟩ := finiteSparseGraphWindow C Δ w₀ A₀ hA (by
-    intro x g a ha H₀ hr D hD eq
-    have h := (hseed x.val x.property g).2 a ha H₀ hr D hD.1 hD.2
-    rw [realSparseMaterialColumns_map] at h
-    exact h eq)
-  exact ⟨W,op,hw,fun w hw x hx => all w hw (⟨x,hx⟩ : X)⟩
+  letI : CompactSpace ↥K := isCompact_iff_compactSpace.mp hK
+  let data : ↥K → RegisteredInputs L R U J → Fin n → ℝ := fun x => read (t,e x.val)
+  have hread : ContinuousOn read ((univ : Set (FiniteJetParameters atlas N)) ×ˢ e.target) :=
+    (affineRestrictedElementaryReadings_regular atlas f₀ hf b names
+      (Equiv.refl (Fin n)).toEmbedding center).1.continuousOn
+  have hd : Continuous data := continuous_fixed_core_comp read e.source e.target e
+    (continuousOn_extChartAt (I := I) center) K hsrc (fun _ hx => e.map_source hx) t hread
+  have seed (x : ↥K) (g : SparseStarMenu n v C Δ) :
+      realTwoComplexSixteen g.val (realSparseMaterialColumns ord w₀ (data x)) := hseed x.val x.property g
+  obtain ⟨W,op,hw,all⟩ := registeredNumbersWindow ord w₀ data hd C Δ seed
+  exact ⟨W,op,hw,fun w hw x hx => all w hw (⟨x,hx⟩ : ↥K)⟩
 
 /-- The actual affine material fields are fixed before a nonempty open
 joint numerical region is produced. All numerical points of this region
@@ -427,7 +443,8 @@ theorem physicalStretch_columns (ord : Fin v ≃ RegisteredNames O A B J) (w : J
   ext k j
   rw [rescaleSampling,Matrix.mul_diagonal,actualSparseColumns_entry,actualSparseColumns_entry]
   rcases ord j with i | (i | (i | i)) <;>
-    simp [namedSparseEntry,stretchNumbers,formalScale,Finset.sum_mul,add_mul,mul_assoc,mul_left_comm,mul_comm]
+    simp [namedSparseEntry,stretchNumbers,formalScale,mul_assoc,mul_left_comm,mul_comm] <;>
+      simp only [mul_add,Finset.mul_sum]
 
 end Scaling
 

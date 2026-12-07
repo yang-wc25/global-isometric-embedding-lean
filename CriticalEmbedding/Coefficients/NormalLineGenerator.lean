@@ -74,10 +74,14 @@ theorem edge_apply (a b : ℝ) (t : Domain 1) :
   simp [edge]
 
 @[simp] theorem sample_edge_zero (a b : ℝ) : sample (edge a b) 0=a := by
-  simp [sample,edge_apply,StdSimplex.single,Finsupp.single_apply]
+  unfold sample
+  rw [edge_apply]
+  norm_num [StdSimplex.single,Finsupp.single_apply]
 
 @[simp] theorem sample_edge_one (a b : ℝ) : sample (edge a b) 1=b := by
-  simp [sample,edge_apply,StdSimplex.single]
+  unfold sample
+  rw [edge_apply]
+  norm_num [StdSimplex.single,Finsupp.single_apply]
 
 def mass : SingularChain Line 0 →ₗ[ℤ] ℤ := Finsupp.linearCombination ℤ (fun _ => 1)
 
@@ -112,7 +116,11 @@ theorem plus_punctured_boundary (c : SingularChain Line 1) (hc : c∈inside Line
     rw [inside,Finsupp.supported_eq_span_single,Submodule.span_le]
     rintro _ ⟨σ,hσ,rfl⟩
     change plus (differential Line 0 (atom σ))=0
-    rw [boundary_edge,map_sub,plus_atom,plus_atom,value_atPoint,value_atPoint,same_side σ hσ 1 0,sub_self]
+    rw [boundary_edge,map_sub,plus_atom,plus_atom,value_atPoint,value_atPoint]
+    have side := same_side σ hσ 1 0
+    by_cases h : 0 < sample σ 0
+    · simp only [if_pos h,if_pos (side.mpr h),sub_self]
+    · simp only [if_neg h,if_neg (fun z => h (side.mp z)),sub_self]
   exact H hc
 
 def base (x : ℝ) : ℝ := if 0 < x then 1 else -1
@@ -124,8 +132,8 @@ theorem fan_atom (σ : Simplex Line 0) : fan (atom σ)=atom (edge (base (value �
 
 theorem fan_inside (c : SingularChain Line 0) (hc : c∈inside Line Removed 0) :
     fan c∈inside Line Removed 1 := by
-  refine map_supported {σ : Simplex Line 0 | range (TopCat.toSSetObjEquiv Line _ σ)⊆Removed}
-    (inside Line Removed 1) fan ?_ c hc
+  let S : Set (Simplex Line 0) := fun σ => range (TopCat.toSSetObjEquiv Line _ σ)⊆Removed
+  refine map_supported S (inside Line Removed 1) fan ?_ c hc
   intro σ hσ
   change fan (atom σ)∈_
   rw [fan_atom]
@@ -134,7 +142,7 @@ theorem fan_inside (c : SingularChain Line 0) (hc : c∈inside Line Removed 0) :
   change TopCat.toSSetObjEquiv Line _ (edge (base (value σ)) (value σ)) t≠0
   rw [edge_apply]
   have nz : value σ≠0 := hσ ⟨.single 0,rfl⟩
-  have ht : 0≤t.weights 1 := StdSimplex.weights_nonneg _
+  have ht : 0≤t.weights 1 := t.weights_nonneg _
   have hu : t.weights 1≤1 := t.weights_apply_le_one _
   by_cases e : t.weights 1=1
   · simpa [e] using nz
@@ -227,7 +235,7 @@ def degreeEquiv : Group Line univ Removed 1 ≃ₗ[ℤ] ℤ :=
     intro q hq
     obtain ⟨c,rfl⟩ := (cycleBoundaries Line univ Removed 1).mkQ_surjective q
     exact (Submodule.mem_bot ℤ).mpr ((Submodule.Quotient.mk_eq_zero _).mpr ((reading_kernel c).mp hq)),
-    fun z => ⟨z • generator,by simp⟩⟩
+    fun z => ⟨z • generator,by rw [map_smul,degree_generator] <;> simp⟩⟩
 
 def dilation (a : ℝ) : Line ⟶ Line := TopCat.ofHom ⟨fun x => a*x,continuous_const.mul continuous_id⟩
 
@@ -266,7 +274,8 @@ generator, before one passes to the quotient by boundaries. -/
 theorem signed_reading (a : ℝ) (ha : a≠0) (c : cycles Line univ Removed 1) :
     plus (differential Line 0 (SignedSingular.push (dilation a) 1 c.val))=
       IncidenceOrientation.sign a*reading c := by
-  rw [← SignedSingular.push_differential,scaled_plus a ha _ c.property.2,mass_boundary]
+  have inRemoved : differential Line 0 c.val∈inside Line Removed 0 := c.property.2
+  rw [← SignedSingular.push_differential,scaled_plus a ha (differential Line 0 c.val) inRemoved,mass_boundary]
   change (if 0 < a then reading c else 0-reading c)=IncidenceOrientation.sign a*reading c
   rcases lt_or_gt_of_ne ha with na|pa
   · simp [IncidenceOrientation.sign,na,not_lt_of_ge na.le]

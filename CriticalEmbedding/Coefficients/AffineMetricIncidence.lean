@@ -169,7 +169,7 @@ theorem realJointFrame_onto (idx : FullJointCells O U A L B R J n ≃ Fin q)
       exact ⟨u,rfl⟩
   rw [hrange] at hnorm
   have hsame : Module.finrank ℂ (Matrix (Fin k) (Fin v) ℂ) = Module.finrank ℝ (Matrix (Fin k) (Fin v) ℝ) := by
-    simp [Matrix,Module.finrank_pi_fintype,Module.finrank_fin_fun]
+    simp only [Module.finrank_matrix,Module.finrank_self,Fintype.card_fin]
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
   apply le_antisymm (Submodule.finrank_le _)

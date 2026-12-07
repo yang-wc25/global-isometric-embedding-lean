@@ -76,14 +76,21 @@ private theorem postRead_regular {X Y Z : Type*} [NormedAddCommGroup X] [NormedS
     (show (t,x) ∈ univ ×ˢ V from ⟨mem_univ _,hx⟩))).differentiableAt (by simp)
   have d : DifferentiableAt ℝ (fun u => F (u,x)) t :=
     hd.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+  change Surjective (fderiv ℝ (T ∘ fun u => F (u,x)) t)
   rw [(T.hasFDerivAt.comp t d.hasFDerivAt).fderiv]
   exact hs.comp (hl t x hx)
 
-def fixedCoords {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+def fixedCoords {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (c : (Fin p → ℝ) ≃L[ℝ] P) : (Fin p → ℝ) ≃L[ℝ] ((Fin 0 → ℝ) × P) :=
-  c.trans (({toFun := fun t => (0,t), invFun := Prod.snd, left_inv := fun _ => rfl,
-    right_inv := fun t => Prod.ext (Subsingleton.elim _ _) rfl,
-    map_add' := by intro t u; simp, map_smul' := by intro r t; simp} : P ≃ₗ[ℝ] ((Fin 0 → ℝ) × P)).toContinuousLinearEquiv)
+  c.trans
+    { toFun := fun t => (0,t)
+      invFun := Prod.snd
+      left_inv := fun _ => rfl
+      right_inv := fun t => Prod.ext (Subsingleton.elim _ _) rfl
+      map_add' := fun t u => Prod.ext (Subsingleton.elim _ _) rfl
+      map_smul' := fun r t => Prod.ext (Subsingleton.elim _ _) rfl
+      continuous_toFun := continuous_const.prodMk continuous_id
+      continuous_invFun := continuous_snd }
 
 def rewriteOpen (center : M) (act : S → Prop) (ρ : S → M → ℝ) : Set E :=
   (extChartAt I center).target ∩ ⋂ i : {i : S // act i}, {x | 0 < ρ i.val ((extChartAt I center).symm x)}
@@ -261,7 +268,7 @@ theorem ae_rewritten_union_kernel (Δ : ℕ) (ord : Fin v ≃ RegisteredNames O 
       (∀ i, (star i).card ≤ Δ+1) → ∀ Z T : Matrix (Fin v) (Fin v) ℝ,
       Z.IsSymm → T.IsSymm → Z.rank ≤ 2 → T.rank ≤ 2 →
       (∀ i j, j ∉ star i → Z i j = 0) → (∀ i j, j ∉ star i → T i j = 0) →
-      Module.finrank ℝ (Funded.supportedFirstKernel (P (t,y)) (columnSet Z ∪ columnSet T)) ≤ 1 := by
+      Module.finrank ℝ (Funded.supportedFirstKernel (P (t,y)) (OldClassification.columnSet Z ∪ OldClassification.columnSet T)) ≤ 1 := by
   intro V F P
   filter_upwards [ae_rewritten_short_columns ord w hw hsize atlas coords f₀ hf center act base hb ρ hρ b names] with t ht
   intro y hy star hdeg Z T hZ hT hz₀ ht₀ hz' ht'

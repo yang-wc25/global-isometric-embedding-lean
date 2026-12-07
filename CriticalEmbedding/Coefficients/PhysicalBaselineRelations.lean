@@ -71,7 +71,7 @@ def eraseOrdinaryFirsts {J : Type*} (ord : J ↪ N) :
 theorem eraseOrdinaryFirsts_companion_outside {J : Type*} (ord : J ↪ N)
     (z : ScalarJets N E) (i : N) (hi : i ∉ Set.range ord) :
     (eraseOrdinaryFirsts ord (companionRead ord z) i).2 = (z i).2 := by
-  change ((if h : i∈Set.range ord then 0 else
+  change ((if h : i∈Set.range ord then (0 : Companion ord E →L[ℝ] (E →L[ℝ] ℝ)) else
     (ContinuousLinearMap.proj (⟨i,h⟩ : {j : N // j∉Set.range ord})).comp
       (ContinuousLinearMap.snd ℝ _ _)) (companionRead ord z))=(z i).2
   rw [dif_neg hi]
@@ -304,7 +304,11 @@ theorem ae_fundedBaseline_long {hn : 0 < n} (hn₂ : 2 ≤ n) (hq : f+1 = (n-1).
     exact (FundedMaterial.evaluate_square P _).symm
   have empty (A : Fin 0 → Matrix (Fin n) (Fin n) ℝ) (u : Fin 0 → ℝ) : combination A u = 0 := by
     simp only [combination,Finset.univ_eq_empty,Finset.sum_empty]
-  simpa [materialM1,F,fundedBaselineFamily,hmaterial,empty] using hz
+  unfold materialM1
+  rw [Finset.sum_eq_zero (fun a _ => empty _ _),add_zero]
+  change combination (fun i => Funded.covectorSquare (fundedFirstReadout b names w oL oR layout enabled c name z i))
+    (fun i => 1 * u i)=0
+  simpa only [one_mul,hmaterial] using hz
 
 /-- The two transversality tests and the conditional bank test on a
 single material matrix. The enabled tests read the two actual basic
@@ -377,7 +381,7 @@ theorem fundedBaselineTests_of_physical_branches {hn : 0 < n} {k : ℕ}
     let inc := fun (j : OldLine n) (p : RetainedPlanePoint n) => p ∈ oldRetainedLines n hn j
     let stars : PhysicalVertices n I₀ → Finset (PhysicalVertices n I₀) := fullStar (oldStar inc) layout
     have hstar (i : PhysicalVertices n I₀) : (stars i).card ≤ extendedDegree (oldDegree n)+1 :=
-      (named_fullStar_card (fun j => (oldLineDegree hn j).le) (oldPointDegree_le hn) l r hl hr i).trans (by omega)
+      (named_fullStar_card (Δ := oldDegree n) (fun j => (oldLineDegree hn j).le) (oldPointDegree_le hn) l r hl hr i).trans (Nat.le_succ _)
     have hsym : D.IsSymm := by
       let s := S u
       have h := actual_table_symm layout s.enabled (old s.shift) (fallback s.shift) s.name s.receiver s.pulse s.amplitude

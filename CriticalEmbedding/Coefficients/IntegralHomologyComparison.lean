@@ -21,29 +21,38 @@ variable {S T : ShortComplex IntMod}
 
 theorem represented_surjective (S : ShortComplex IntMod) : Surjective (represented S) := by
   intro h
-  obtain ⟨c,hc⟩ := S.moduleCatToCycles.range.mkQ_surjective (S.moduleCatHomologyIso.hom h)
-  refine ⟨c,?_⟩
-  rw [represented_quotient,hc]
-  change (S.moduleCatHomologyIso.hom ≫ S.moduleCatHomologyIso.inv) h=h
-  rw [Iso.hom_inv_id]
-  rfl
+  have onto : Surjective S.homologyπ := (ModuleCat.epi_iff_surjective _).mp inferInstance
+  obtain ⟨c,rfl⟩ := onto h
+  refine ⟨S.moduleCatCyclesIso.hom c,?_⟩
+  have same : S.moduleCatCyclesIso.inv (S.moduleCatCyclesIso.hom c)=c :=
+    congrArg (fun g : S.cycles ⟶ S.cycles => g c) S.moduleCatCyclesIso.hom_inv_id
+  exact congrArg S.homologyπ same
+
+theorem represented_opcycles (S : ShortComplex IntMod) (a : S.g.hom.ker) :
+    S.homologyι (represented S a)=S.pOpcycles a.val := by
+  have read : S.iCycles (S.moduleCatCyclesIso.inv a)=a.val :=
+    congrArg (fun g : S.moduleCatLeftHomologyData.K ⟶ S.X₂ => g a)
+      S.moduleCatCyclesIso_inv_iCycles
+  calc
+    _ = S.pOpcycles (S.iCycles (S.moduleCatCyclesIso.inv a)) :=
+      congrArg (fun g : S.cycles ⟶ S.opcycles => g (S.moduleCatCyclesIso.inv a)) S.homology_π_ι
+    _ = S.pOpcycles a.val := congrArg S.pOpcycles read
 
 theorem represented_eq (S : ShortComplex IntMod) (a b : S.g.hom.ker) :
     represented S a=represented S b ↔ ∃ w : S.X₁,S.f w=a.val-b.val := by
-  rw [represented_quotient,represented_quotient]
-  have inj : Injective S.moduleCatHomologyIso.inv :=
-    (ModuleCat.mono_iff_injective _).mp inferInstance
-  rw [inj.eq_iff]
   constructor
   · intro h
-    obtain ⟨w,hw⟩ := (Submodule.Quotient.eq _).mp h
-    exact ⟨w,congrArg Subtype.val hw⟩
-  · rintro ⟨w,hw⟩
-    exact (Submodule.Quotient.eq _).mpr ⟨w,Subtype.ext hw⟩
+    have read := (represented_opcycles S a).symm.trans
+      ((congrArg S.homologyι h).trans (represented_opcycles S b))
+    exact (S.moduleCat_pOpcycles_eq_iff a.val b.val).mp read
+  · intro h
+    apply (ModuleCat.mono_iff_injective S.homologyι).mp inferInstance
+    exact (represented_opcycles S a).trans
+      (((S.moduleCat_pOpcycles_eq_iff a.val b.val).mpr h).trans (represented_opcycles S b).symm)
 
 theorem represented_zero (S : ShortComplex IntMod) : represented S 0=0 := by
-  rw [represented_quotient]
-  exact map_zero S.moduleCatHomologyIso.inv
+  change S.homologyπ.hom (S.moduleCatCyclesIso.inv.hom 0)=0
+  simp only [map_zero]
 
 theorem represented_eq_zero (S : ShortComplex IntMod) (a : S.g.hom.ker) :
     represented S a=0 ↔ ∃ w : S.X₁,S.f w=a.val := by
@@ -120,14 +129,18 @@ theorem chain_natural {K L : ChainComplex IntMod ℕ} (f : K ⟶ L) (k : ℕ) :
 theorem chain_isIso {K L : ChainComplex IntMod ℕ} (f : K ⟶ L) (k : ℕ)
     (h : IsIso (ShortComplex.homologyMap (chainArrow f k))) :
     IsIso (HomologicalComplex.homologyMap f k) := by
-  letI := h
+  letI : IsIso (ShortComplex.homologyMap (chainArrow f k)) := h
   let e := ShortComplex.homologyMapIso (chainAt K k)
   let q := ShortComplex.homologyMapIso (chainAt L k)
   have hf : HomologicalComplex.homologyMap f k=
       e.hom ≫ ShortComplex.homologyMap (chainArrow f k) ≫ q.inv := by
     apply (cancel_mono q.hom).mp
-    simpa only [Category.assoc,Iso.inv_hom_id,Category.comp_id] using chain_natural f k
+    calc
+      _ = e.hom ≫ ShortComplex.homologyMap (chainArrow f k) := chain_natural f k
+      _ = _ := by simp only [Category.assoc,q.inv_hom_id,Category.comp_id]
   rw [hf]
+  change IsIso ((ShortComplex.homologyMapIso (chainAt K k)).hom ≫
+    ShortComplex.homologyMap (chainArrow f k) ≫ (ShortComplex.homologyMapIso (chainAt L k)).inv)
   infer_instance
 
 #print axioms represented_eq
