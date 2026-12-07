@@ -1,5 +1,8 @@
 import CriticalEmbedding.Stress.ReferenceNormalSprayGlobalFamily
 import CriticalEmbedding.Installation.FourPartMeanInitialGraph
+import CriticalEmbedding.Stress.FourHarmonicReadings
+import CriticalEmbedding.NewBatch05.AngleAtlas
+import CriticalEmbedding.Stress.CharacterHarmonicVariation
 
 open Bundle Manifold GlobalEmbedding.Paper
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.SlowDebit
@@ -80,6 +83,191 @@ theorem referenceNormalSprayGlobalFamily_preserves_fourier_install
     exact (weighted_four_columns (v i x)).trans (by rw [hsum, ← hbase]; ring)
   exact ⟨he, T.install_eq_of_preserved_energy D C B he,
     fun hs a x v w ↦ T.meanValue_eq_of_preserved_energy D hs C B he a x v w⟩
+
+private def accelerationWeight (i : Fin 4) : ℝ :=
+  if i.val < 2 then Real.sqrt 2 else 2 * Real.sqrt 2
+
+private theorem accelerationWeight_ne_zero (i : Fin 4) : accelerationWeight i ≠ 0 := by
+  unfold accelerationWeight
+  split <;> positivity
+
+/-- Convert the four energy coordinates to acceleration coordinates. The second
+harmonic has twice the weight of the first. -/
+def fourHarmonicAccelerationCoordinates : D₄ ≃ₗ[ℝ] D₄ where
+  toFun v := WithLp.toLp 2 (fun i ↦ accelerationWeight i * v i)
+  invFun v := WithLp.toLp 2 (fun i ↦ (accelerationWeight i)⁻¹ * v i)
+  left_inv v := by
+    apply PiLp.ext
+    intro i
+    change (accelerationWeight i)⁻¹ * (accelerationWeight i * v i) = v i
+    rw [← mul_assoc, inv_mul_cancel₀ (accelerationWeight_ne_zero i), one_mul]
+  right_inv v := by
+    apply PiLp.ext
+    intro i
+    change accelerationWeight i * ((accelerationWeight i)⁻¹ * v i) = v i
+    rw [← mul_assoc, mul_inv_cancel₀ (accelerationWeight_ne_zero i), one_mul]
+  map_add' v w := by
+    apply PiLp.ext
+    intro i
+    exact mul_add (accelerationWeight i) (v i) (w i)
+  map_smul' c v := by
+    apply PiLp.ext
+    intro i
+    change accelerationWeight i * (c * v i) = c * (accelerationWeight i * v i)
+    ring
+
+@[simp] theorem fourHarmonicAccelerationCoordinates_apply (v : D₄) (i : Fin 4) :
+    fourHarmonicAccelerationCoordinates v i =
+      (if i.val < 2 then Real.sqrt 2 else 2 * Real.sqrt 2) * v i := rfl
+
+/-- The physical acceleration reading at one angle. -/
+def fourHarmonicAccelerationColumn (θ : Real.Angle) : D₄ :=
+  fourHarmonicAccelerationCoordinates (fourHarmonicColumn θ)
+
+/-- The derivative of the same reading in its real angular lift. -/
+def fourHarmonicAccelerationVelocity (θ : Real.Angle) : D₄ :=
+  fourHarmonicAccelerationCoordinates (fourHarmonicVelocity θ)
+
+attribute [local instance] NewBatch05.realAngleChartedSpace
+
+/-- Both physical readings are smooth on the transported angle atlas. On the
+real lift the second is the derivative of the first. The two readings at one
+angle, and the first readings at two distinct angles, are independent. -/
+theorem fourHarmonicAcceleration_readings :
+    ContMDiff (𝓡 1) 𝓘(ℝ, D₄) ∞ fourHarmonicAccelerationColumn ∧
+    ContMDiff (𝓡 1) 𝓘(ℝ, D₄) ∞ fourHarmonicAccelerationVelocity ∧
+    (∀ t : ℝ, HasDerivAt (fun x : ℝ ↦ fourHarmonicAccelerationColumn (x : Real.Angle))
+      (fourHarmonicAccelerationVelocity t) t) ∧
+    (∀ θ, LinearIndependent ℝ ![fourHarmonicAccelerationColumn θ,
+      fourHarmonicAccelerationVelocity θ]) ∧
+    ∀ θ φ, θ ≠ φ → LinearIndependent ℝ ![fourHarmonicAccelerationColumn θ,
+      fourHarmonicAccelerationColumn φ] := by
+  let _ : Fact (Module.finrank ℝ ℂ = 1 + 1) := finrank_real_complex_fact'
+  have hinc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle ↦ (z : ℂ)) :=
+    contMDiff_coe_sphere (E := ℂ) (n := 1) (m := ∞)
+  have hz : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun θ : Real.Angle ↦ (θ.toCircle : ℂ)) :=
+    hinc.comp (NewBatch05.realAngleCircleDiffeomorph ∞).contMDiff
+  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ Real.Angle.cos := by
+    apply (Complex.reCLM.contDiff.contMDiff.comp hz).congr
+    intro θ
+    simp [Real.Angle.coe_toCircle]
+  have hs : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ Real.Angle.sin := by
+    apply (Complex.imCLM.contDiff.contMDiff.comp hz).congr
+    intro θ
+    simp [Real.Angle.coe_toCircle]
+  have hc₂ : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun θ : Real.Angle ↦ ((2 : ℕ) • θ).cos) := by
+    apply ((hc.mul hc).sub (hs.mul hs)).congr
+    intro θ
+    simp only [Pi.sub_apply, Pi.mul_apply, two_nsmul, Real.Angle.cos_add]
+  have hs₂ : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun θ : Real.Angle ↦ ((2 : ℕ) • θ).sin) := by
+    apply ((hs.mul hc).add (hc.mul hs)).congr
+    intro θ
+    simp only [Pi.add_apply, Pi.mul_apply, two_nsmul, Real.Angle.sin_add]
+  let pack := (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 ↦ ℝ)).symm.toContinuousLinearMap
+  let send := fourHarmonicAccelerationCoordinates.toLinearMap.toContinuousLinearMap.comp pack
+  have hcol : ContMDiff (𝓡 1) 𝓘(ℝ, Fin 4 → ℝ) ∞
+      (fun θ : Real.Angle ↦ ![θ.cos, θ.sin, ((2 : ℕ) • θ).cos, ((2 : ℕ) • θ).sin]) := by
+    apply contMDiff_pi_module_iff.mpr
+    intro i
+    fin_cases i
+    · exact hc
+    · exact hs
+    · exact hc₂
+    · exact hs₂
+  have hvel : ContMDiff (𝓡 1) 𝓘(ℝ, Fin 4 → ℝ) ∞
+      (fun θ : Real.Angle ↦ ![-θ.sin, θ.cos, -(2 * ((2 : ℕ) • θ).sin),
+        2 * ((2 : ℕ) • θ).cos]) := by
+    apply contMDiff_pi_module_iff.mpr
+    intro i
+    fin_cases i
+    · exact hs.neg
+    · exact hc
+    · exact ((contMDiff_const (c := (2 : ℝ))).mul hs₂).neg
+    · exact (contMDiff_const (c := (2 : ℝ))).mul hc₂
+  exact ⟨send.contDiff.contMDiff.comp hcol, send.contDiff.contMDiff.comp hvel,
+    (fourHarmonic_energy_coordinates fourHarmonicAccelerationCoordinates).2⟩
+
+/-- The installed cosine and sine acceleration pairs evaluate the same four-column
+operator. Their derivatives use the physical angular velocity and the actual
+integer-character rate along a torus direction. -/
+theorem trigWave_decoded_fourHarmonicAcceleration
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (B : D₄ →L[ℝ] V) :
+    let C := fun k : Fin 2 ↦ (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+      B (EuclideanSpace.single (![0, 2] k) 1)
+    let S := fun k : Fin 2 ↦ (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+      B (EuclideanSpace.single (![1, 3] k) 1)
+    let wave := fun t : ℝ ↦ trigWave Finset.univ TerminalFourierData.harmonicOrder C S
+      (fun n : ℤ ↦ (n : ℝ) * t)
+    (∀ t : ℝ, wave t = B (fourHarmonicAccelerationColumn (t : Real.Angle))) ∧
+      (∀ t : ℝ, HasDerivAt wave (B (fourHarmonicAccelerationVelocity (t : Real.Angle))) t) ∧
+      ∀ {P : Type*} [Fintype P] (b : P → ℤ) (θ : P → Real.Angle) («ω» : P → ℝ),
+        HasDerivAt (fun s : ℝ ↦ wave (markedIntegerAngle b
+            (fun j ↦ θ j + ((s * «ω» j : ℝ) : Real.Angle))).toReal)
+          ((markedIntegerRate b «ω») • B (fourHarmonicAccelerationVelocity (markedIntegerAngle b θ))) 0 := by
+  intro C S wave
+  have hrepr (v : D₄) : (∑ j : Fin 4, v j • B (EuclideanSpace.single j 1)) = B v := by
+    simpa only [map_sum, map_smul, EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply] using
+      congrArg (fun a : D₄ ↦ B a) ((EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr v)
+  have hw (t : ℝ) : wave t = B (fourHarmonicAccelerationColumn (t : Real.Angle)) := by
+    have hdouble : (2 : ℕ) • (t : Real.Angle) = ((2*t : ℝ) : Real.Angle) := by
+      rw [← Real.Angle.coe_nsmul, two_nsmul, two_mul]
+    refine Eq.trans ?_ (hrepr (fourHarmonicAccelerationColumn (t : Real.Angle)))
+    norm_num [wave, trigWave, C, S, Fin.sum_univ_succ, TerminalFourierData.harmonicOrder,
+      fourHarmonicAccelerationColumn, fourHarmonicAccelerationCoordinates_apply, fourHarmonicColumn,
+      hdouble, Real.Angle.cos_coe, Real.Angle.sin_coe, smul_smul] <;> module
+  refine ⟨hw, ?_, ?_⟩
+  · intro t
+    rw [funext hw]
+    exact B.hasFDerivAt.comp_hasDerivAt t (fourHarmonicAcceleration_readings.2.2.1 t)
+  · intro P _ b θ «ω»
+    let angle := fun s : ℝ ↦ markedIntegerAngle b (fun j ↦ θ j + ((s * «ω» j : ℝ) : Real.Angle))
+    have hline : (fun s : ℝ ↦ wave (angle s).toReal) =
+        (fun s ↦ B (fourHarmonicAccelerationColumn (angle s))) := by
+      funext s
+      rw [hw, Real.Angle.coe_toReal]
+    rw [hline]
+    have hd := B.hasFDerivAt.comp_hasDerivAt 0
+      (character_fourHarmonic_hasDerivAt fourHarmonicAccelerationCoordinates b θ «ω»)
+    simpa only [angle, Function.comp_def, map_smul, fourHarmonicAccelerationColumn,
+      fourHarmonicAccelerationVelocity] using hd
+
+/-- At each material point, the cosine and sine accelerations of the global spray
+give its two physical readings in the same normal fiber. Along a marked integer
+character, the angular derivative is multiplied by that character's rate. -/
+theorem referenceNormalSprayGlobalFamily_decoded_acceleration_readings
+    {E : Type*} {H : Type*} {M : Type*} {Y : Type*} {ι : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
+    (f : M → EuclideanSpace ℝ (Fin N)) («π» : Y → M) (R χ : ι → Y → ℝ)
+    (A : ι → Y → RawCol N) (hn : ∀ y i u, A i y u ∈ normalSpace (I := I) f («π» y)) :
+    let Ω := referenceNormalSprayGlobalFamily (I := I) f «π» R χ A
+    ∃ hΩ : ∀ ρ y i u, Ω ρ y i u ∈ normalSpace (I := I) f («π» y),
+      ∀ (ρ : ι → RawCol N) (y : Y) (i : ι),
+        let B := (Ω ρ y i).codRestrict (normalSpace (I := I) f («π» y)) (hΩ ρ y i)
+        let C := fun k : Fin 2 ↦ (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B (EuclideanSpace.single (![0, 2] k) 1)
+        let S := fun k : Fin 2 ↦ (Real.sqrt 2 * (TerminalFourierData.harmonicOrder k : ℝ)) •
+          B (EuclideanSpace.single (![1, 3] k) 1)
+        let wave := fun t : ℝ ↦ trigWave Finset.univ TerminalFourierData.harmonicOrder C S
+          (fun n : ℤ ↦ (n : ℝ) * t)
+        (∀ t : ℝ, wave t = B (fourHarmonicAccelerationColumn (t : Real.Angle))) ∧
+          (∀ t : ℝ, HasDerivAt wave (B (fourHarmonicAccelerationVelocity (t : Real.Angle))) t) ∧
+          ∀ {P : Type*} [Fintype P] (b : P → ℤ) (θ : P → Real.Angle) («ω» : P → ℝ),
+            HasDerivAt (fun s : ℝ ↦ wave (markedIntegerAngle b
+                (fun j ↦ θ j + ((s * «ω» j : ℝ) : Real.Angle))).toReal)
+              ((markedIntegerRate b «ω») •
+                B (fourHarmonicAccelerationVelocity (markedIntegerAngle b θ))) 0 := by
+  intro Ω
+  have hΩ (ρ : ι → RawCol N) (y : Y) (i : ι) (u : D₄) :
+      Ω ρ y i u ∈ normalSpace (I := I) f («π» y) := by
+    have hev : Ω ρ y i u =
+        referenceNormalSphereSpray (I := I) f «π» (R i) (χ i) (A i) (ρ i) 1 y u := by
+      with_unfolding_all exact congrFun (LinearMap.coe_toContinuousLinearMap' _) u
+    rw [hev]
+    exact referenceNormalSphereSpray_normal (I := I) f «π» (R i) (χ i) (A i) (ρ i) 1 y (hn y i) u
+  refine ⟨hΩ, ?_⟩
+  intro ρ y i B
+  exact trigWave_decoded_fourHarmonicAcceleration B
 
 end
 
