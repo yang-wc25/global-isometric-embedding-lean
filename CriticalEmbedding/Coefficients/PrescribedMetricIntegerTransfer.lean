@@ -35,9 +35,13 @@ theorem scaledRowSpan (s : J → ℝ) (hs : ∀ i, s i ≠ 0) (row : J → T) :
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
   · apply Submodule.span_le.mpr
     rintro _ ⟨i,rfl⟩
-    have h := (Submodule.span ℝ (range (fun i => s i • row i))).smul_mem (s i)⁻¹
-      (Submodule.subset_span (show s i • row i ∈ range (fun i => s i • row i) from ⟨i,rfl⟩))
-    simpa only [smul_smul,inv_mul_cancel₀ (hs i),one_smul] using h
+    let S : Submodule ℝ T := Submodule.span ℝ (range (fun j => s j • row j))
+    change row i ∈ S
+    have hcell : s i • row i ∈ S := Submodule.subset_span ⟨i,rfl⟩
+    have hmem : (s i)⁻¹ • (s i • row i) ∈ S := S.smul_mem _ hcell
+    have heq : (s i)⁻¹ • (s i • row i) = row i := by
+      rw [smul_smul, inv_mul_cancel₀ (hs i), one_smul]
+    exact (congrArg (fun x : T => x ∈ S) heq).mp hmem
 
 end Scale
 
@@ -57,7 +61,8 @@ theorem intrinsicPrescribedSeparation.scale
   have he := fun i => intrinsicSquare_const_mul (I := I) (F i) (hsmooth i) (s i) x
   unfold intrinsicPrescribedSeparation
   simp_rw [he]
-  rw [scaledRowSpan (fun i => s i ^ 2) (fun i => pow_ne_zero 2 (hs i))]
+  rw [scaledRowSpan (fun i => s i ^ 2) (fun i => pow_ne_zero 2 (hs i))
+    (fun i : Fin q => intrinsicScalarSquare (I := I) (F i) x)]
 
 /-- A full candidate may inherit an old cutoff whose critical cores
 were chosen at another numerical seed. Only the geometric properties
@@ -124,7 +129,7 @@ theorem normalizedMetric_iff_restored (pos : 0 < n) (axis : V ⊕ (V ⊕ U) ≃ 
     intrinsicPrescribedSeparation g (F ∘ name) x ↔
       intrinsicPrescribedSeparation g (restoredScalarList pos axis z m name ρ θ raw) x := by
   intro G F
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let d := fun a => (z.masterScale a : ℝ)
   let t := fun i : Fin q => heldScalarScale s d (name i)
   have ht (i : Fin q) : t i ≠ 0 := by
@@ -182,8 +187,8 @@ theorem ae_restoredMetricCandidates (pos : 0 < n) (hn : 2 ≤ n) (hq : q = (n-1)
   let B := {θ ∈ bank | (∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) ∧ (∀ a x, 0 ≤ θ a x)}
   letI : Countable ↥O := (hold.mono (fun _ h => h.1)).to_subtype
   letI : Countable ↥B := (hbank.mono (fun _ h => h.1)).to_subtype
-  letI : Countable (MasterIndex n) := (countable_countableBasis _).to_subtype
-  letI : Countable (RegionIndex n pos U V (Bank n)) := (countable_countableBasis _).to_subtype
+  letI : Countable (MasterIndex n) := (TopologicalSpace.countable_countableBasis _).to_subtype
+  letI : Countable (RegionIndex n pos U V (Bank n)) := (TopologicalSpace.countable_countableBasis _).to_subtype
   let Menu := (RegionIndex n pos U V (Bank n) × MasterIndex n) × ↥O × ↥B
   let z (k : Menu) := candidate pos axis T Nmin k.1.1
   let m (k : Menu) : MasterChoices n := masterCandidate k.1.2

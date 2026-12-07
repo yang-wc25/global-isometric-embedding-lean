@@ -196,13 +196,16 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
     exact (square_rank_enumeration rfl).trans_le tested
   run_tac Lean.logInfo "material_corank rank bound"
   let e := (Fintype.equivFin (PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))).symm
-  have he₁ := physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
-  dsimp only at he₁
-  rw [realSparseColumns_physicalFrame] at he₁
   let native := frame (fun j => w (.inr (.inr j))) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j)))) read
+  let Y := realSparseMaterialColumns (e.trans channel) w read
+  have hphys : Y=P₁.submatrix id e :=
+    physical_effective_table pos atlas coords f₀ hf layout c w ρ θ prog.smooth hθ act center t x hx b e
+  have hframe : Y=native.submatrix id e := realSparseColumns_physicalFrame e w read
+  have table : native.submatrix id e=P₁.submatrix id e := hframe.symm.trans hphys
   have he : native = P₁ := by
     ext i j
-    simpa [Matrix.submatrix_apply] using congrFun (congrFun he₁ i) (e.symm j)
+    simpa only [Matrix.submatrix_apply,id_eq,e.apply_symm_apply] using
+      congrFun (congrFun table i) (e.symm j)
   run_tac Lean.logInfo "material_corank original physical table"
   have pair (u z : Fin q → ℝ) (hu : combination (actualRows P B) u = 0)
       (hz : combination (actualRows P B) z = 0) :
@@ -238,7 +241,8 @@ theorem material_corank_and_paid_group_at (pos : 0 < n) (hn : 9 ≤ n)
   · intro u hne hsum a ha
     have hu := (actual u).mp hsum
     exact ActualCopies.actual_one_paid_group layout en (keptScale c o) (fun e => hc (wholeEdge o e))
-      (name.trans (fullEquiv o)) P u hne hu (bound u hu) (by simpa only [Set.union_self] using pair u u hu hu)
+      (name.trans (fullEquiv o)) P u hne hu (bound u hu)
+      ((supported_kernel_enumeration rfl (Set.union_self (columnSet (Z u)))).symm.trans_le (pair u u hu hu))
       (bankLI u hu) a ha
 
 /-- Once the active program covers the basic rank losses, the actual

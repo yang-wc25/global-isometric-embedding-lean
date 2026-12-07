@@ -114,6 +114,8 @@ variable (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
 
 section Persistent
 
+open TopologicalSpace
+
 variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [SecondCountableTopology X] (ν : Measure X)
 
 /-- Every open neighborhood of this point contains a subset of positive outer
@@ -225,8 +227,8 @@ theorem elected_persistent_regular_history
   refine ⟨q,inU,earlyQ,kept,r,κ,hr,hκ,uniform,?_⟩
   intro N op center late pass
   let W := N ∩ Metric.ball q r
-  have admit (p : Parameter) (hp : p∈W) : p∈N := hp.1
-  have localPass : ∀ᵐ p : Parameter,p∈W → late p := pass.mono (fun p hp hw => hp (admit p hw))
+  have admitted (p : Parameter) (hp : p∈W) : p∈N := hp.1
+  have localPass : ∀ᵐ p : Parameter,p∈W → late p := pass.mono (fun p hp hw => hp (admitted p hw))
   obtain ⟨p,hp,all,hpLate⟩ := PersistentMaterialPoint.choose_inside volume persistent W
     (op.inter Metric.isOpen_ball) ⟨center,Metric.mem_ball_self hr⟩ late localPass
   exact ⟨p,hp.1,hp.2,all.1,all.2.1,hpLate,all.2.2⟩

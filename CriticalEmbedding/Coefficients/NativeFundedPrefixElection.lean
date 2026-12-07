@@ -366,7 +366,7 @@ theorem elected_funded_prefix_correction
       (q := q) (width := width) (pulseWidth := p) (terminalWidth := e) (doors := doors)
       (rawSmooth := rawSmooth) (core := core) (copies := copies) (blocks := blocks)
       (analytic := analytic) (hα := hα) (guard := guard) (hg := hg) (U := U)
-      t τ cap budget charge c₀ c₁ base small hist payment rfl rfl rfl refSmooth refImm
+      t τ cap budget charge c₀ c₁ base small hist payment rfl rfl rfl table refSmooth refImm
       regular ranged hsf hds hd hheld' hn hz solved metricCap geom first positive unit receipts allow
       (error t ht A unitA cap (min_le_right _ _))
 

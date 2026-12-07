@@ -639,6 +639,15 @@ import CriticalEmbedding.Coefficients.NativePersistentRotationElection
 import CriticalEmbedding.Coefficients.NativeGaussianChartElection
 import CriticalEmbedding.Coefficients.NativeElectedWindowCoordinates
 
+import CriticalEmbedding.Coefficients.NativeMovingGroupSchur
+import CriticalEmbedding.Coefficients.NativeGaussianUnitElection
+import CriticalEmbedding.Coefficients.NativeElectedGaussianHistory
+import CriticalEmbedding.Coefficients.NativeGaussianMaterialElection
+import CriticalEmbedding.Coefficients.NativeElectedWholeWindow
+import CriticalEmbedding.Coefficients.NativeBufferedWindowBook
+import CriticalEmbedding.Coefficients.NativePhysicalChartRates
+import CriticalEmbedding.Coefficients.NativeOriginalInstalledCorrection
+
 /-!
 # Incidence and coefficient mainline
 

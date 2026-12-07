@@ -1,0 +1,281 @@
+import CriticalEmbedding.Coefficients.NativeElectedWholeWindow
+import CriticalEmbedding.Coefficients.NativeCarriedHarmonicElection
+
+/-! A single terminal price book on the whole buffered atlas. The
+pointwise copy bound precedes the held strength. Derivative prices
+then precede the three frequency ratios. After the horizontal graph is
+known, its allowed initial width can be made arbitrarily small. -/
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+open Installation.FiniteInstallationFamily
+open Endpoint CriticalEmbedding.SignedPencils.P04
+
+local notation "Pulse" => Icc (0 : ℝ) 1
+local notation "Raw" => (Fin (4*n) → FourEnergy →L[ℝ] Amb)
+local notation "lo₄" => materialPulseLower 4
+local notation "hi₄" => materialPulseUpper 4
+
+variable (σ : RetainedSite n (D.beforePulse+1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+  (fields : ReferencePulseFields (f := f) weight weak)
+
+open Convergence Convergence.Smoothing Installation.NativeAccelerationJets Installation.DonorGramJets
+open Installation.TerminalMetricBudget.InstalledPacket
+
+private local instance normalComplete (x : M) : CompleteSpace (Nrm x) := FiniteDimensional.complete ℝ _
+
+local notation "Ax" => Fin (D.beforePulse+1)
+local notation "Radius" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
+local notation "ord₄" => (materialPulseInterval 4).2.1.le
+local notation "zeroTime" => (fun _ : M => (⟨0,by simp⟩ : Pulse))
+
+variable (B : M×ℝ → Arr)
+  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) ord₄ Radius B) (q : Raw)
+local notation "Table" t => electedFourierTable D raw z m ρ sf θ d ds ε δ C code seed ord₄ Radius B spray q t
+local notation "Debit" o p t s => electedInnerDebit D raw z m ρ sf θ d ds ε δ C code σ weight weak fields
+  (fun _ _ => 1) o p t s
+local notation "anchor" => Table zeroTime
+local notation "reference" => Debit (fun _ => 1) 1 1 1
+
+
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "Group" => DuplicateGroup (Primary (count n) × Fin (colors n)) (PairIndex (count n))
+local notation "Site" => RetainedSite n (D.beforePulse+1)
+local notation "Split" => (∀ x : M,WithLp 2 (CriticalEmbedding.E (D.beforePulse+1) × Nrm x) →ₗᵢ[ℝ] Target)
+local notation "Point" => Icc (materialPulseLower 4) (materialPulseUpper 4)
+local notation "Ev" => MainPacket.Event (physicalTerminalLabels reference) (criticalDim n)
+
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+
+variable {D raw z m ρ sf θ d ds ε δ C code seed σ weight weak fields B spray q}
+
+local notation "N" => criticalDim n
+local notation "Rows" => physicalTerminalLabels reference
+local notation "Win" => Window (Register n) Rows (Fin D.beforePulse) (Fin 2) n N N
+
+
+open CriticalEmbedding.Reference Installation.PolarGap Installation.FirstJetClass
+open Installation.TerminalMetricBudget.InstalledPacket Installation.FiniteStageMetricBudget
+open GlobalEmbedding.NormalPolar
+
+variable (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
+local notation "ψ" => originalPaidCopyWeight core copies
+local notation "Φ" => solvedScalarFamily (nativeMeasuring D) ds (fun x i =>
+  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i x) ε
+
+variable (held : ℝ)
+local notation "data" => innerPulseRecipe D raw z m ρ θ ds σ ε held weight
+local notation "memWeak" => (fun (j : Fin 4) (x : M) _ => fields.2.2.2.1 j x)
+local notation "bounded" => (fun i x => (fields.2.1 i x).2)
+local notation "unitWeak" => fields.2.2.2.2.1
+
+variable (h₇ : 7≤n) (chart : OpenPartialHomeomorph M Model) (U K : Set Model)
+  (J : ℕ) (upper lower price fund : ℝ)
+local notation "pull" => (chart.symm : Model → M)
+local notation "room" => inventory_target_size D h₇
+local notation "H₀" => terminalDebitChartData (Debit (fun _ => 1) 1 1 held) pull
+local notation "fundPlan" => nativeInvoicePlan (N:=N) D z m raw pull ε ψ H₀
+local notation "invRate" => (2^(J+1)*price*GlobalEmbedding.Continuation.slowInverseMajorant
+  ((ordinaryReserves upper lower (D.beforePulse+1)).2^2)⁻¹ (2^(J+1)*price^2) (J+1))
+
+variable (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+  (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+  (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u)
+  (width : Fin D.beforePulse → Scale) (p e : Scale) (slope cap : ℝ)
+local notation "v" => inventoryHeight D height
+local notation "cols" => actualGraphColumns data f u v s hi door weak memWeak
+local notation "F" => referenceGraph u v s
+local notation "α" => (fun j : Fin D.beforePulse => slope*(width j:ℝ))
+local notation "up" => (slope*(p:ℝ))
+local notation "run" => realize (n:=n) data cols F width α p up
+local notation "prior" => run D.beforePulse
+local notation "valid" => actualGraphColumns_valid data f u v s hu (inventoryHeight_smooth D hv) hi door weak memWeak bounded unitWeak
+variable (doors : ∀ j≤D.beforePulse, ProjectionDoor (n:=n) (run j).F (run (j+1)).F)
+local notation "carry" => realize_carries data cols F width α p up valid doors D.beforePulse
+local notation "speed" => incomingPulseMark data cols F prior valid carry p
+local notation "time" => fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x)
+local notation "T" => terminalFourierChartData (Table time) pull
+local notation "L" => fun x : M => (inventoryGraphCoordinates D h₇).toLinearIsometry.comp
+  (realizedTerminalSplit data f u v s hu (inventoryHeight_smooth D hv) hi door weak memWeak bounded unitWeak width α p up doors x)
+local notation "axisPhase" => (fun i : Ax => Fin.lastCases (data).pulsePhase (data).phase i)
+local notation "size" => paidHistoryStrength D σ held (fun x => (speed x).val)
+local notation "physical" => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "paid" => criticalHistoryColumns D h₇ cols
+local notation "lastMap" => historyMap (n:=n) data paid physical width α p up (D.beforePulse+1)
+local notation "preChart" => ordinaryPrefix (n:=n) (data.inChart chart) (cols.inChart chart)
+  (F ∘ pull) width α D.beforePulse
+local notation "post" => pulseStep (n:=n) (data.inChart chart) (cols.inChart chart) preChart p up
+
+
+variable {h₇ chart U K J upper lower price fund core copies held}
+variable {u height s hu hv hi door width p e slope cap doors}
+variable {ι : Type*} [Fintype ι] {atlas : BufferedScalarAtlas ι n M}
+local notation "collar" => PrefixChartCollars atlas D.beforePulse
+local notation "K₀" i => tsupport (atlas.cutoff i)
+
+private theorem indexed_jet_budget {a b : ℕ} (h : a=b) {J : ℕ} {p : Scale} {U K : Set Model}
+    {F : Model → CriticalEmbedding.E a} {A : ℝ} (bound : JetBudget J p U K F A) :
+    JetBudget J p U K (fun y => blockIndexIsometry h (F y)) A := by
+  subst b
+  exact bound
+
+private theorem actual_pulse_below_base {m k : ℕ} (U : PrefixChartCollars atlas m)
+    (data : Recipe M m k) (bank : InitialColumns M (criticalDim n) m k) (F : M → Target)
+    (J : ℕ) (t : Fin (m+1) → ℝ) (τ target A : ℝ) (base : Scale) (width : Fin m → Scale) (p e : Scale)
+    (h : NativePrefixPayment U data bank F J t τ target A base width p e) : (p:ℝ)≤base := by
+  have narrow (j : ℕ) (hj : j≤m) : (previousWidth base width j:ℝ)≤base := by
+    induction j with
+    | zero => exact le_rfl
+    | succ j ih =>
+      let i : Fin m := ⟨j,by omega⟩
+      rw [show j+1=i.val+1 from rfl,previousWidth_succ]
+      exact (h.ordinary_nesting i).trans (ih (by omega))
+  exact h.pulse_nesting.trans (narrow m le_rfl)
+
+local notation "Installed" l U o pr tr init hist center =>
+  ElectedChartInstallation (D:=D) (seed:=seed) (spray:=spray) (q:=q) (core:=core) (copies:=copies)
+    (chart:=atlas.chart l) (K:=K₀ l) (U:=(U : collar).patch l) (J:=J) (fund:=fund) (e:=e) (cap:=cap)
+    (h₇:=h₇) (hu:=hu) (hv:=hv) (doors:=doors) o pr tr init hist center
+
+/-- For the actual closed copy program the whole atlas has a common
+early charge. All four kinds of estimates used to prove window
+validity are produced on the same responding graph and pulse. -/
+theorem elected_buffered_window_book (h₇ : 7≤n) (U : collar) (J : ℕ)
+    (refSmooth : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (inj : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hr : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
+    (inner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (σ i) ∧ range (σ i)⊆Icc 0 1)
+    (layer : ∀ i,tsupport (d i)⊆interior {x | σ i x=1} ∧ tsupport (σ i)⊆interior {x | ds i x=1})
+    (core : Site → Set M) (copies : ClosedCopyPrograms D.name core d ds)
+    (firsts : WholePaymentFirsts D z m raw sf d ds C code ψ ε Φ)
+    (smoothΦ : ∀ i : Ax,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x => Φ x i)) :
+    ∃ initial> (0:ℝ),∀ held≥(1:ℝ),∀ (upper lower stages price : ℝ),0<lower → 0≤stages → 0≤price →
+    ∃ fund> (0:ℝ),∃ hist : ι → HistoryPrices,
+    ∀ (u : M → Amb) (height : M → CriticalEmbedding.E ((n-2)*(n-1)/2)) (s : ℝ)
+      (hu : ContMDiff IM 𝓘(ℝ,Amb) ∞ u) (hv : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
+      (hi : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) u x)) (door : ProjectionDoor (n:=n) f u),
+      ContMDiff IM 𝓘(ℝ,Target) ∞ physical → ∃ limit>(0:ℝ),∀ (base : Scale),(base:ℝ)≤limit →
+      ∀ (width : Fin D.beforePulse → Scale) (p e : Scale) (t : Fin (D.beforePulse+1) → ℝ)
+        (τ target A err : ℝ), NativePrefixPayment U data paid physical J t τ target A base width p e →
+        FixedPrefixChartPrices U data paid physical J t τ target A base width p upper lower stages price err →
+        let slope := A/(base:ℝ)
+        ∀ doors : ∀ j≤D.beforePulse,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
+        ∀ cap : ℝ,(∀ l,PrefixChartReadings data paid physical (atlas.chart l) (U.patch l) J width p α up
+          slope upper lower price cap) →
+          (e:ℝ)/(p:ℝ)≤(1+fund)⁻¹ → slope*(e:ℝ)≤1 → 0<slope →
+          ∀ (o : Fin D.beforePulse → ℝ) (pr tr : ℝ) (l : ι) (center : Model),
+            Installed l U o pr tr initial (hist l) center := by
+  classical
+  let regularK (i : ι) : IsCompact (K₀ i) := (U.pulse_compact i).of_isClosed_subset
+    (isClosed_tsupport _) ((U.observes i).trans (U.patch_pulse i))
+  obtain ⟨initial,hinit,heights⟩ := elected_initial_copy_charge (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) core copies hsf hds hd (fun i => (layer i).1)
+  refine ⟨initial,hinit,?_⟩
+  intro held hheld upper lower stages price low nonnegP nonnegC
+  have po (i : Fin D.beforePulse) : ContMDiff IM 𝓘(ℝ,ℝ) ∞ ((data).phase i) := smoothΦ i.castSucc
+  have pp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data).pulsePhase := smoothΦ (Fin.last D.beforePulse)
+  obtain ⟨fund,hfund,limF,hlF,_,occurs⟩ := elected_occurrence_jet_prices (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) core copies (J+1) atlas.chart atlas.smoothChart
+    (fun l => K₀ l) U.patch regularK U.patch_open U.observes U.patch_target (data).pulsePhase pp
+    hsf hds hd (fun i => (layer i).1)
+  obtain ⟨cov,_,limV,hlV,_,costs⟩ := elected_covector_jet_prices (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) core copies hr (fun i x => Φ x i) smoothΦ
+    (J+1) atlas.chart atlas.smoothChart (fun l => K₀ l) U.patch regularK U.patch_open U.observes U.patch_target
+    (data).pulsePhase pp hsf hds hd (fun i => (layer i).1)
+  obtain ⟨slot,_,moving⟩ := elected_carried_harmonic_slots D raw z m ρ sf θ d ds ε δ C code seed
+    ord₄ Radius B spray U data J h₇ q upper lower stages price refSmooth inj po pp fields.1 bounded
+    low nonnegP nonnegC
+  choose hist charts using fun l => elected_chart_installation_book (D:=D) (seed:=seed) (spray:=spray) (q:=q)
+    (weight:=weight) (weak:=weak) (fields:=fields) h₇ (atlas.chart l) (atlas.smoothChart l) (U.patch l) (K₀ l)
+    (regularK l) (U.patch_open l) (U.observes l) (U.patch_target l) J hr inj hsf hds hd outer inner layer
+    core copies firsts held hheld po pp upper lower price fund (slot l) low nonnegC hfund (cov l)
+  refine ⟨fund,hfund,hist,?_⟩
+  intro u height s hu hv hi door smooth
+  have same := critical_heightGraph_original D h₇ u height s
+  have sm₀ : ContMDiff IM 𝓘(ℝ,Target) ∞ (initialHeightGraph room s u v) := by rw [same]; exact smooth
+  obtain ⟨limS,hlS,slim,slots⟩ := moving u v s hu hi (inventoryHeight_smooth D hv) door weak memWeak unitWeak sm₀
+  refine ⟨min limS (min limF limV),lt_min hlS (lt_min hlF hlV),?_⟩
+  intro base hbase width p e t τ target A err pay fixed slope doors cap reads ratio amp slopePos o pr tr l center
+  have pbase := actual_pulse_below_base U data paid physical J t τ target A base width p e pay
+  have psmall := pbase.trans ((hbase.trans (min_le_left _ _)).trans slim)
+  have narrow := pay.terminal_below_pulse.trans psmall
+  refine charts l o pr tr initial u height s hu hv hi door width p e slope cap psmall slopePos doors (reads l) ?_ ratio
+    pay.terminal_below_pulse narrow amp center
+  have occ := occurs base p ((hbase.trans (min_le_right _ _)).trans (min_le_left _ _)) pbase
+    data rfl rfl cols F prior valid carry o pr tr held L l
+  have covar := costs base p ((hbase.trans (min_le_right _ _)).trans (min_le_right _ _)) pbase
+    data rfl rfl cols F prior valid carry o pr tr held L l
+  have val := heights o pr tr held time speed ((atlas.chart l).symm : Model → M) L
+  refine ⟨occ,fun j y _ => val j y,?_,covar⟩
+  let bank := actualHeightColumns room data f u v s hi door weak memWeak
+  let init := initialHeightGraph room s u v
+  have pm : NativePrefixPayment U data bank init J t τ target A base width p e := by rw [show init=physical from same]; exact pay
+  have fx : FixedPrefixChartPrices U data bank init J t τ target A base width p upper lower stages price err := by
+    rw [show init=physical from same]; exact fixed
+  obtain ⟨ds',harm⟩ := slots base (hbase.trans (min_le_left _ _)) width p e t τ target A err pm fx
+  let vld := actualHeightColumns_valid room data f u v s hu (inventoryHeight_smooth D hv) hi door weak memWeak bounded unitWeak
+  let car := realize_carries data bank init width α p up vld ds' D.beforePulse
+  have mark := heightGraph_incoming_eq room data f u v s hi door weak memWeak width α p up valid carry vld car
+  intro i tag
+  have est := (harm l (K₀ l) (U.observes l) i tag).1
+  rw [mark] at est
+  let pull₀ := ((atlas.chart l).symm : Model → M)
+  let T₀ := terminalFourierChartData (Table time) pull₀
+  let field := fun y => if tag.1 then T₀.sinAccel i y tag.2 else T₀.cosAccel i y tag.2
+  have unc := (original_slot_budget_iff room data f u v s hi door weak memWeak (atlas.chart l) width α p up
+    (J+1) (U.patch l) (K₀ l) (slot l) field).mp est
+  exact indexed_jet_budget room unc
+
+#print axioms elected_buffered_window_book
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
