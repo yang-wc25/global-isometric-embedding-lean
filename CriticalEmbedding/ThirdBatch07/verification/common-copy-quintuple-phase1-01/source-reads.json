@@ -1,0 +1,93 @@
+{
+  "kind": "complete fixed source reads for the common-copy phase-one head",
+  "project_ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "mathlib_ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "complete_files": 9,
+  "bytes": 116269,
+  "files": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+      "bytes": 2683,
+      "git": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Incidence/AlgebraLemmas.lean",
+      "ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+      "bytes": 1864,
+      "git": "de8cc700a629df9a34b372b3ce499b5fcd534f64",
+      "sha256": "aded0d2c29d61aa79ce98a5464912fcbe89f02ddf2502ef8b49182bdc65b9069"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+      "bytes": 4534,
+      "git": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+      "sha256": "7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+      "bytes": 12733,
+      "git": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "sha256": "4d824473c83f0b951151082103a438472c36e2eabc3207cb6883818ed1e424a6"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean",
+      "ref": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+      "bytes": 7658,
+      "git": "8bd29347be6065900e47fee5bcbb536f96e8a262",
+      "sha256": "f15a4aa131c686fe3921f98465046f307cf8aa8e3d857bb8ffeb10d94a4852aa"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Data/Matrix/Basic.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 32415,
+      "git": "ed4319a4f6d9aefb795b98d0a42549aa52dc0be7",
+      "sha256": "2cc62858c7bcf0edb2208fcedec7a516aab50b487c71ddfc1473439390cb5350"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/LinearAlgebra/Pi.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 31551,
+      "git": "6a972a7d5173b038866dbc073a26cfcad051c9af",
+      "sha256": "8f9b29c8d36b7a82438e50a8978646ae7567af913b0378aa81738cde1324477f"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Algebra/Group/Fin/Tuple.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 4940,
+      "git": "4278771edd34f35ea7a2b89cb28389eb31e683df",
+      "sha256": "04679c078acfd58fb63ed7bf6cac00d2bb5056e9c0db3e3920b93250130dfd76"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "path": "Mathlib/Data/Fin/VecNotation.lean",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "bytes": 17891,
+      "git": "bda36820900f25119c74e08eeb818974b65e19eb",
+      "sha256": "5c636e6d665ce3a6bd7ad3ba5c242371515aa7d1888c8466f71b7d662264cd17"
+    }
+  ],
+  "project_import_graph": {
+    "CriticalEmbedding.ThirdBatch07.CommonCopyQuintupleChecks": [
+      "CriticalEmbedding.Incidence.AlgebraLemmas",
+      "CriticalEmbedding.Incidence.GoodCopyPartition"
+    ],
+    "CriticalEmbedding.Incidence.AlgebraLemmas": [
+      "CriticalEmbedding.Incidence.AlgebraTargets"
+    ],
+    "CriticalEmbedding.Incidence.AlgebraTargets": [],
+    "CriticalEmbedding.Incidence.GoodCopyPartition": []
+  },
+  "scope": "The hypothetical anonymous module has three actual project predecessors; the two geometric supplier files are inspected but not direct or transitive imports of that example. This is not a full Mathlib dependency closure or a native result."
+}

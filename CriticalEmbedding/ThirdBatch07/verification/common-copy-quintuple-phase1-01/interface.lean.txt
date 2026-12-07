@@ -1,0 +1,24 @@
+import CriticalEmbedding.Incidence.AlgebraLemmas
+import CriticalEmbedding.Incidence.GoodCopyPartition
+
+noncomputable section
+open scoped BigOperators Manifold
+open CriticalEmbedding.Incidence
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M]
+
+example {Copy Slot : Type*} [Fintype Copy] {K : Set M}
+    (π : SmoothPartitionOfUnity Copy I M K)
+    (a : M → ℝ) (ha : Function.support a ⊆ K) (x : M)
+    (ε : ℝ) (B D : Copy → Slot → ℝ) (v β : Slot → ℝ)
+    (meas : Copy → Fin 5 → Slot → ℝ)
+    (hm : ∀ c, π c x * a x ≠ 0 → ∀ t : Fin 5,
+      meas c t = Funded.quintupleFirst (B c) (D c) v β ε (t.val : ℝ)) :
+    let weight : Fin 5 → ℝ := ![1/24, -4/24, 6/24, -4/24, 1/24]
+    let Dbar := fun z : Slot => ∑ c, π c x * D c z
+    (∑ c, (π c x * a x) •
+      (∑ t : Fin 5, weight t • Funded.covectorSquare (meas c t))) =
+      a x • (ε^2 • Funded.covectorSquare v +
+        Funded.symProduct β (fun z => 2*Dbar z + 20*ε*v z + 65*β z))

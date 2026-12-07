@@ -83,3 +83,7 @@ The proof uses the same weights and physical angle, the fixed scalar length mode
 ## Actual pulse reuse and the explicit H4 occurrence price
 
 The existing [pulse blueprint](PULSE_RECEIVER_BUDGET_BLUEPRINT.md) now records the finite local-unit/partition route, actual old-normal isometries, the distinction between pointwise length and angle-independent primitive transport, and preservation of the real angle at different widths. The [donor price note](H7_DONOR_PRICE_NOTE.md) gives the explicit 30-occurrence pulse H4 price, with both copy suprema retained, and the fixed support envelope for one partition across later coefficients. These are pure appended clarifications of existing nodes. All frozen heads, candidates and canonical Lean remain unchanged; no native or acceptance count increases, and the actual complete donor routing and H7 remain open.
+
+## Common-copy H4 anonymous application
+
+[The phase-one head and dependency plan](verification/common-copy-quintuple-phase1-01/README.md) use one partition across the actual five rows of each protected group and retain the distinct private covectors of its copies. They directly reuse the original incidence algebra and partition exports. This source-only refinement of R11/H7 has no body or new public name; the actual layout and complete geometric installation remain with their original owners. Native verification and the exact global theorem remain pending.
