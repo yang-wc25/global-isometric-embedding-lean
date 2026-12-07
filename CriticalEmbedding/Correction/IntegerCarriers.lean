@@ -4188,4 +4188,157 @@ theorem exists_physical_shape_row_lipschitz_price
   exact ⟨hB, fun _ hx _ hy =>
     hconv.norm_image_sub_le_of_norm_fderiv_le hderiv hbound hx hy⟩
 
+/-- A priced right inverse bounds the distance to the true kernel in the original
+Hilbert norm. The comparison vector uses the same shape reading as the projection. -/
+private theorem mixed_carrier_kernel_projection_error
+    {S : Type*} {W : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (b : S →L[ℝ] W) (R : W →L[ℝ] S) (hright : Function.RightInverse R b)
+    (R_B : ℝ) (hnorm : ‖R‖ ≤ R_B) (z : S) :
+    ‖z - (b.ker.orthogonalProjectionOnto z : S)‖ ≤ R_B * ‖b z‖ := by
+  let k : b.ker := ⟨z - R (b z), by
+    change b (z - R (b z)) = 0
+    rw [map_sub, hright (b z), sub_self]⟩
+  calc
+    ‖z - (b.ker.orthogonalProjectionOnto z : S)‖ = ⨅ x : b.ker, ‖z - (x : S)‖ :=
+      Submodule.starProjection_minimal (U := b.ker) z
+    _ ≤ ‖z - (k : S)‖ :=
+      ciInf_le ⟨0, Set.forall_mem_range.mpr fun _ => norm_nonneg _⟩ k
+    _ = ‖R (b z)‖ := congrArg norm (show z - (z - R (b z)) = R (b z) by abel)
+    _ ≤ ‖R‖ * ‖b z‖ := R.le_opNorm _
+    _ ≤ R_B * ‖b z‖ := mul_le_mul_of_nonneg_right hnorm (norm_nonneg _)
+
+/-- Isometric coordinates on the reference kernel retain the two-term center price. -/
+private theorem mixed_carrier_kernel_projection_joint_floor
+    {S : Type*} {W : Type*} {F : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (b : S →L[ℝ] W) (R : W →L[ℝ] S) (hright : Function.RightInverse R b)
+    (R_B : ℝ) (hnorm : ‖R‖ ≤ R_B) (e : b.ker ≃ₗᵢ[ℝ] F) (z : S) :
+    (1 / max 1 R_B) * ‖z‖ ≤ ‖e (b.ker.orthogonalProjectionOnto z)‖ + ‖b z‖ := by
+  let p := b.ker.orthogonalProjectionOnto z
+  let C := max 1 R_B
+  have hC : 0 < C := zero_lt_one.trans_le (le_max_left 1 R_B)
+  have herror := mixed_carrier_kernel_projection_error b R hright R_B hnorm z
+  have htotal : ‖z‖ ≤ C * (‖e p‖ + ‖b z‖) := by
+    calc
+      ‖z‖ = ‖(p : S) + (z - (p : S))‖ := congrArg norm (by abel)
+      _ ≤ ‖(p : S)‖ + ‖z - (p : S)‖ := norm_add_le _ _
+      _ ≤ ‖(p : S)‖ + R_B * ‖b z‖ := add_le_add (le_refl ‖(p : S)‖) herror
+      _ = 1 * ‖e p‖ + R_B * ‖b z‖ := by simp only [e.norm_map, one_mul]
+      _ ≤ C * ‖e p‖ + C * ‖b z‖ :=
+        add_le_add (mul_le_mul_of_nonneg_right (le_max_left 1 R_B) (norm_nonneg _))
+          (mul_le_mul_of_nonneg_right (le_max_right 1 R_B) (norm_nonneg _))
+      _ = _ := (mul_add _ _ _).symm
+  calc
+    (1 / max 1 R_B) * ‖z‖ = ‖z‖ / C := by
+      simpa only [one_div, div_eq_mul_inv] using mul_comm C⁻¹ ‖z‖
+    _ ≤ _ := (div_le_iff₀ hC).mpr (htotal.trans_eq (mul_comm C _))
+
+private theorem mixed_carrier_kernel_right_block_invertible_of_drift
+    {S : Type*} {W : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    (b : S →L[ℝ] W) (hb : Function.Surjective b) (R : W →L[ℝ] S)
+    (hright : Function.RightInverse R b) (R_B ε : ℝ) (hnorm : ‖R‖ ≤ R_B)
+    (hsmall : R_B * ε < 1) (C : S →L[ℝ] W) (hdrift : ‖C - b‖ ≤ ε) :
+    (supportedKernelRightBlock (supportedRankKernelChartOperator b hb C)).IsInvertible := by
+  let A := supportedKernelRightBlock (supportedRankKernelChartOperator b hb C)
+  have hRB : 0 ≤ R_B := (norm_nonneg R).trans hnorm
+  have hker (u : b.kerᗮ) (hu : A u = 0) : u = 0 := by
+    change (supportedRankKernelComplementEquiv b hb).symm (C (0 + (u : S))) = 0 at hu
+    rw [zero_add] at hu
+    have hCu : C (u : S) = 0 :=
+      (supportedRankKernelComplementEquiv b hb).symm.injective (hu.trans (map_zero _).symm)
+    have hbound : ‖b (u : S)‖ ≤ ε * ‖(u : S)‖ := calc
+      ‖b (u : S)‖ = ‖(C - b) (u : S)‖ := by
+        simp only [ContinuousLinearMap.sub_apply, hCu, zero_sub, norm_neg]
+      _ ≤ ‖C - b‖ * ‖(u : S)‖ := (C - b).le_opNorm _
+      _ ≤ ε * ‖(u : S)‖ := mul_le_mul_of_nonneg_right hdrift (norm_nonneg _)
+    have hproj : b.ker.orthogonalProjectionOnto (u : S) = 0 :=
+      Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal u.property
+    have hcontract : ‖(u : S)‖ ≤ (R_B * ε) * ‖(u : S)‖ := calc
+      ‖(u : S)‖ ≤ R_B * ‖b (u : S)‖ := by
+        simpa only [hproj, Submodule.coe_zero, sub_zero] using
+          mixed_carrier_kernel_projection_error b R hright R_B hnorm (u : S)
+      _ ≤ (R_B * ε) * ‖(u : S)‖ := by
+        simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hbound hRB
+    have hzero : ‖(u : S)‖ = 0 := by
+      by_contra h
+      have hpos : 0 < ‖(u : S)‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h)
+      have hlt := mul_lt_mul_of_pos_right hsmall hpos
+      rw [one_mul] at hlt
+      exact (not_lt_of_ge hcontract) hlt
+    exact Subtype.ext (norm_eq_zero.mp hzero)
+  have hinj : Function.Injective A := by
+    intro u v huv
+    apply sub_eq_zero.mp
+    exact hker (u - v) (by rw [map_sub, huv, sub_self])
+  have hsurj : Function.Surjective A :=
+    (LinearMap.injective_iff_surjective (f := A.toLinearMap)).mp hinj
+  exact ⟨(LinearEquiv.ofBijective A.toLinearMap ⟨hinj, hsurj⟩).toContinuousLinearEquiv, rfl⟩
+
+/-- Choose normalized coordinates for the actual kernels throughout the prescribed open
+set. The rows may vary by less than the reciprocal of the center section bound.
+At the center the chart uses the chosen isometry on the orthogonal kernel projection. -/
+theorem exists_normalized_kernel_chart_of_row_drift
+    {X : Type*} {S : Type*} {W : Type*} {F : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (R_B ε : ℝ) (hsmall : R_B * ε < 1)
+    (B : X → S →L[ℝ] W) {Ω : Set X} (hΩ : IsOpen Ω) (o : X) (ho : o ∈ Ω)
+    (hB : ContDiffOn ℝ ∞ B Ω) (R : W →L[ℝ] S)
+    (hright : Function.RightInverse R (B o)) (hnorm : ‖R‖ ≤ R_B)
+    (hdrift : ∀ y ∈ Ω, ‖B y - B o‖ ≤ ε)
+    (e : (B o).ker ≃ₗᵢ[ℝ] F) :
+    let γ : ℝ := 1 / max 1 R_B
+    ∃ c : KernelAtlasChart B F o, c.domain = Ω ∧
+      c.coordinates = e.toContinuousLinearEquiv.toContinuousLinearMap.comp
+        (B o).ker.orthogonalProjectionOnto ∧
+      c.inclusion o = (B o).ker.subtypeL.comp
+        e.symm.toContinuousLinearEquiv.toContinuousLinearMap ∧
+      0 < γ ∧ ∀ z : S, γ * ‖z‖ ≤ ‖c.coordinates z‖ + ‖B o z‖ := by
+  classical
+  let b := B o
+  have hb : Function.Surjective b := hright.surjective
+  let A := fun y : X => supportedKernelParametrization b hb (B y)
+  have hinv (y : X) (hy : y ∈ Ω) :
+      (supportedKernelRightBlock (supportedRankKernelChartOperator b hb (B y))).IsInvertible :=
+    mixed_carrier_kernel_right_block_invertible_of_drift b hb R hright R_B ε hnorm hsmall
+      (B y) (hdrift y hy)
+  have hA : ContDiffOn ℝ ∞ A Ω := by
+    intro y hy
+    obtain ⟨T, hT⟩ := hinv y hy
+    exact (supportedKernelParametrization_contDiffAt b hb (B y) T hT.symm).comp_contDiffWithinAt
+      y (hB y hy)
+  have hchart (y : X) (hy : y ∈ Ω) :
+      ∃ φ : b.ker ≃L[ℝ] (B y).ker,
+        (∀ v, (φ v : S) = A y v) ∧
+        ∀ z : (B y).ker, φ.symm z = b.ker.orthogonalProjectionOnto (z : S) :=
+    kernelParametrization_chart b hb (B y) (hinv y hy)
+  choose φ hforward hback using hchart
+  let c : KernelAtlasChart B F o := {
+    domain := Ω
+    isOpen_domain := hΩ
+    center_mem := ho
+    inclusion := fun y => (A y).comp e.symm.toContinuousLinearEquiv.toContinuousLinearMap
+    smooth_inclusion := hA.clm_comp contDiffOn_const
+    coordinates := e.toContinuousLinearEquiv.toContinuousLinearMap.comp b.ker.orthogonalProjectionOnto
+    fiberEquiv := fun y hy => e.symm.toContinuousLinearEquiv.trans (φ y hy)
+    inclusion_eq := fun y hy v => (hforward y hy (e.symm v)).symm
+    coordinates_eq := fun y hy z => congrArg (fun v : b.ker => e v) (hback y hy z).symm }
+  refine ⟨c, rfl, rfl, ?_, ?_, ?_⟩
+  · apply ContinuousLinearMap.ext
+    intro v
+    have hfix (z : b.ker) : (φ o ho).symm z = z :=
+      (hback o ho z).trans (b.ker.orthogonalProjectionOnto_mem_subspace_eq_self z)
+    have hcenter : φ o ho (e.symm v) = e.symm v :=
+      (hfix (φ o ho (e.symm v))).symm.trans ((φ o ho).symm_apply_apply (e.symm v))
+    exact (hforward o ho (e.symm v)).symm.trans
+      (congrArg (fun z : b.ker => (z : S)) hcenter)
+  · exact one_div_pos.mpr (lt_of_lt_of_le zero_lt_one (le_max_left 1 R_B))
+  · intro z
+    exact mixed_carrier_kernel_projection_joint_floor b R hright R_B hnorm e z
+
 end CriticalEmbedding.Correction.IntegerCarriers
