@@ -5,6 +5,7 @@ public import CriticalEmbedding.Incidence.AlgebraLemmas
 public import CriticalEmbedding.Incidence.CodeDistance
 public import CriticalEmbedding.Incidence.CommonCover
 public import CriticalEmbedding.Incidence.FlaggedStarRewrite
+public import CriticalEmbedding.Incidence.FundedRegisterRows
 public import CriticalEmbedding.Incidence.GoodCopyDerivative
 public import CriticalEmbedding.Incidence.JointJetFamily
 public import CriticalEmbedding.Incidence.MeasuringCoupling
@@ -19,7 +20,8 @@ public import CriticalEmbedding.Coefficients.Continuation.OldPlaneInventory
 
 This is the canonical import for the finite plane inventory, the actual old-row
 classification, finite flag-star buffers, protected-site cutoffs, funded master
-identities, and the joint finite jet family.  Theorems keep their existing
+identities, the actual funded-register rank calculation, and the joint finite
+jet family. Theorems keep their existing
 namespaces so that consumers do not acquire duplicate definitions of a held
 row or of the actual measuring solution.
 
