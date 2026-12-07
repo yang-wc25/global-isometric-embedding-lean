@@ -414,13 +414,13 @@ def angularMenu (G : CenteredGaussianMenu Ω n)
   coercive := floor
 
 variable (plan : GaussianSourcePlan G site i K W ρ) (data : GaussianSourceMeasure A)
-  (polar : GaussianSourcePolarization plan data) (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0))
+  (polar : EnergyAgreement plan data) (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0))
 
 /-- The unbounded offset integrand at width d and native center x before
 the signed center Taylor derivative is taken. The original inverse
 transport is already present in the resolved covector. -/
 def materialAngularIntegrand (t : MeanIntensityField A) (y : X) (z : Phase) : Cov :=
-  let L := plan.materialSource data polar order vanish
+  let L := plan.materialFromEnergy data polar order vanish
   (L.siteIntensity t z.2 * L.centerJacobian z.2) •
     ∫ θ, L.resolved z.2 y θ z.1 ∂L.siteLaw z.2
 
@@ -435,15 +435,15 @@ structure AngularMaterialRealization (t : MeanIntensityField A) (ν : Measure Θ
   weight : X → Θ → ℝ≥0
   measurableWeight : ∀ z ∈ O, AEMeasurable (weight z.2) ν
   measurableAngle : ∀ z ∈ O, AEMeasurable (angle z.2) (ν.withDensity (fun θ ↦ weight z.2 θ))
-  originalLaw : ∀ z ∈ O, (plan.materialSource data polar order vanish).siteLaw z.2 =
+  originalLaw : ∀ z ∈ O, (plan.materialFromEnergy data polar order vanish).siteLaw z.2 =
     (ν.withDensity (fun θ ↦ weight z.2 θ)).map (angle z.2)
   measurableSlot : ∀ z ∈ O, ∀ y, AEStronglyMeasurable
-    (fun θ ↦ (plan.materialSource data polar order vanish).resolved z.2 y θ z.1)
-    ((plan.materialSource data polar order vanish).siteLaw z.2)
+    (fun θ ↦ (plan.materialFromEnergy data polar order vanish).resolved z.2 y θ z.1)
+    ((plan.materialFromEnergy data polar order vanish).siteLaw z.2)
   center : ∀ z ∈ O, z.2 ∈ plan.tube.centerWindow
   mark : ∀ x, ∀ᵐ θ ∂ν, ∀ d : ℝ, (d,x) ∈ O → m (key θ,(d,x)) = G.mark (angle x θ) (d,x)
   factor : ∀ x, ∀ᵐ θ ∂ν, ∀ d : ℝ, (d,x) ∈ O → density (key θ,(d,x)) =
-    ((plan.materialSource data polar order vanish).siteIntensity t x * data.jacobian x) * (weight x θ : ℝ)
+    ((plan.materialFromEnergy data polar order vanish).siteIntensity t x * data.jacobian x) * (weight x θ : ℝ)
 
 variable {plan data polar order vanish}
 
@@ -460,7 +460,7 @@ theorem materialAngularIntegrand_eq
     materialAngularIntegrand plan data polar order vanish t y z =
       angularIntegral ν key (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
         (angularMenu G m sm density sd menu compact c pos floor)) (z,y) := by
-  let L := plan.materialSource data polar order vanish
+  let L := plan.materialFromEnergy data polar order vanish
   let R := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
   let d := L.siteIntensity t z.2 * data.jacobian z.2
   let h := fun θ ↦ L.resolved z.2 y θ z.1
@@ -506,7 +506,7 @@ theorem exists_materialAngular_rows {t : MeanIntensityField A} {ν : Measure Θ}
     ∃ fee ≥ 0, ∀ v : Pos, (v:ℝ) ≤ 1 → ∀ O : Set Phase, IsOpen O →
       (∀ z ∈ O, ∀ᵐ θ ∂ν, (key θ,z) ∈ menu) →
       AngularMaterialRealization plan data polar order vanish t ν key m density O →
-      ∃ rows : MaterialIntegralRows N v O (plan.materialSource data polar order vanish).nativeMeasure
+      ∃ rows : MaterialIntegralRows N v O (plan.materialFromEnergy data polar order vanish).nativeMeasure
         (materialAngularIntegrand plan data polar order vanish t), rows.price = fee := by
   let U := angularMenu G m sm density sd menu compact c pos floor
   let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
@@ -620,7 +620,7 @@ variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
   {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
   {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
-  {polar : GaussianSourcePolarization plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
+  {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} {key : Θ → P}
   {m : Mat → PolynomialMark (Fin G.size) n (criticalDim n)} {density : Mat → ℝ}
 
@@ -636,13 +636,13 @@ theorem material_centerAmplitude_eq (sm : PolynomialMarkSmooth m) (sd : ContDiff
     {O : Set Phase} (op : IsOpen O) (R : AngularMaterialRealization plan data polar order vanish t ν key m density O)
     (j : ℕ) (x y : X) (hx : ((0:ℝ),x) ∈ O)
     (read : MeasurableEmbedding (R.angle x) ∨ AEStronglyMeasurable
-      ((plan.materialSource data polar order vanish).kernelCoefficient j x y)
-      ((plan.materialSource data polar order vanish).siteLaw x)) :
-    (plan.materialSource data polar order vanish).toTaylor.centerAmplitude t j y x =
+      ((plan.materialFromEnergy data polar order vanish).kernelCoefficient j x y)
+      ((plan.materialFromEnergy data polar order vanish).siteLaw x)) :
+    (plan.materialFromEnergy data polar order vanish).toTaylor.centerAmplitude t j y x =
       angularIntegral ν key (materialWidthCoefficient j
         (gaussianTensorRead (data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots)
           (angularMenu G m sm density sd menu compact c pos floor))) (x,y) := by
-  let L := plan.materialSource data polar order vanish
+  let L := plan.materialFromEnergy data polar order vanish
   let M := angularMenu G m sm density sd menu compact c pos floor
   let T := data.transport.symm.toContinuousLinearMap.comp D.ofNativeSlots
   let H := gaussianTensorRead T M
@@ -703,9 +703,9 @@ theorem exists_material_centerAmplitude_rows [IsFiniteMeasure ν] (ck : Continuo
       ∀ R : AngularMaterialRealization plan data polar order vanish t ν key m density O,
       (∀ x, ((0:ℝ),x) ∈ O → ∀ᵐ θ ∂ν, (key θ,((0:ℝ),x)) ∈ menu) →
       (∀ x, ((0:ℝ),x) ∈ O → ∀ y, MeasurableEmbedding (R.angle x) ∨ AEStronglyMeasurable
-        ((plan.materialSource data polar order vanish).kernelCoefficient j x y)
-        ((plan.materialSource data polar order vanish).siteLaw x)) →
-      let L := plan.materialSource data polar order vanish
+        ((plan.materialFromEnergy data polar order vanish).kernelCoefficient j x y)
+        ((plan.materialFromEnergy data polar order vanish).siteLaw x)) →
+      let L := plan.materialFromEnergy data polar order vanish
       ∃ rows : MaterialIntegralRows N v {x : X | ((0:ℝ),x) ∈ O} L.nativeMeasure
         (L.toTaylor.centerAmplitude t j), rows.price = fee ∧
           ∀ r y, rows.envelope r y = bound*Real.exp (-(c/2)*‖y‖^2) := by
@@ -844,7 +844,7 @@ variable {k : ℕ} {site : Site} {i : ι} {σ : ℝ} {F : M → V}
   {D : NormalMeanChart S k F (site.chart i) σ} {A : (z : D.domain) → PhysicalMeanCover D z.1 z.2 Ω}
   {G : CenteredGaussianMenu Ω n} {K W : Set X} {ρ : ℝ → ℝ}
   {plan : GaussianSourcePlan G site i K W ρ} {data : GaussianSourceMeasure A}
-  {polar : GaussianSourcePolarization plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
+  {polar : GaussianSourcePlan.EnergyAgreement plan data} {order : ℕ} {vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)}
   {t : MeanIntensityField A} {ν : Measure Θ} [IsFiniteMeasure ν] {key : Θ → P}
   {m : P × (ℝ × X) → PolynomialMark (Fin G.size) n (criticalDim n)} {density : P × (ℝ × X) → ℝ}
 
@@ -860,9 +860,9 @@ theorem GaussianSourcePlan.nativeTerm_integrable_of_angular_material
     (R : GaussianSourcePlan.AngularMaterialRealization plan data polar order vanish t ν key m density O)
     (reached : ∀ x, ((0:ℝ),x) ∈ O → ∀ᵐ θ ∂ν, (key θ,((0:ℝ),x)) ∈ menu)
     (j r : ℕ) (read : ∀ x, ((0:ℝ),x) ∈ O → ∀ y, MeasurableEmbedding (R.angle x) ∨ AEStronglyMeasurable
-      ((plan.materialSource data polar order vanish).kernelCoefficient j x y)
-      ((plan.materialSource data polar order vanish).siteLaw x)) :
-    let L := plan.materialSource data polar order vanish
+      ((plan.materialFromEnergy data polar order vanish).kernelCoefficient j x y)
+      ((plan.materialFromEnergy data polar order vanish).siteLaw x)) :
+    let L := plan.materialFromEnergy data polar order vanish
     Integrable (L.nativeTerm t j r) L.nativeMeasure := by
   intro L
   obtain ⟨_,_,a,ha,all⟩ := GaussianSourcePlan.exists_material_centerAmplitude_rows

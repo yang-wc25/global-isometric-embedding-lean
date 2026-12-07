@@ -623,11 +623,28 @@ theorem leading_at (x : X) (z : D.domain) (b : Fin (A z).count) (l : Fin ((A z).
   change D.ofNativeSlots _ = H
   rw [eq,D.ofNativeSlots_read]
 
+/-- Agreement in the physical stress fiber. Independent real and imaginary
+ground polarizations only have to produce the correct Hermitian tensor.
+The producer evaluates the two actual native velocity slots. -/
+structure EnergyAgreement (P : GaussianSourcePlan G site i K W ρ) (B : GaussianSourceMeasure A) : Prop where
+  active : ∀ x z b l, B.assign x = some ⟨z,b,l⟩ → x ∈ P.tube.centerWindow
+  leading : ∀ x z b l, B.assign x = some ⟨z,b,l⟩ → ∀ y θ,
+    extended (D := D) (G := G) y θ (0,x) =
+      B.profile x y θ • D.primaryIntegrand z.1 (((A z).menu b).mark l θ)
+
+/-- Legacy collinear amplitudes still construct the same two global
+fields and all the same data. -/
+def energyOfPolarization : EnergyAgreement P B :=
+  ⟨Q.active,P.leading_at B Q⟩
+
+instance : Coe (GaussianSourcePolarization P B) (EnergyAgreement P B) :=
+  ⟨P.energyOfPolarization B⟩
+
 /-- Construct all fields of MaterialPrimarySource with the same chosen
 site, native measure, Jacobian, transport, and angular menu. Both global
 positions are literally the selected indicator family. Outside the
 source center window its scalar is zero. -/
-def materialSource (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)) : MaterialPrimarySource A where
+def materialFromEnergy (E : EnergyAgreement P B) (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)) : MaterialPrimarySource A where
   center := B.center
   site := B.assign
   centerJacobian := B.jacobian
@@ -657,18 +674,22 @@ def materialSource (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)
     · simp only [if_neg hx,zero_smul,map_zero] <;> exact Filter.EventuallyEq.rfl
   profile := B.profile
   leading x z b l chosen y θ := by
-    have hx := Q.active x z b l chosen
+    have hx := E.active x z b l chosen
     simp only [if_pos hx]
     have smooth : ContDiff ℝ ∞ (fun d : ℝ ↦ extended (D := D) (G := G) y θ (d,x)) :=
       (extended_smooth (D := D) (G := G) y θ).comp (contDiff_id.prodMk contDiff_const)
     have lim := (smooth.continuous.continuousAt (x := 0)).tendsto.mono_left
       (nhdsWithin_le_nhds (s := Ioi (0:ℝ)))
-    rw [← P.leading_at B Q x z b l chosen y θ]
+    rw [← E.leading x z b l chosen y θ]
     exact lim.congr' (P.actual_cov_germ (D := D) vanish hx y θ).symm
   profileMass := B.mass
   productIntegrable := B.integrableProfile
   sigmaNative := B.sigmaNative
   sigmaAngular := B.sigmaAngular
+
+/-- Compatibility entry for callers possessing a single real ground line. -/
+def materialSource (order : ℕ) (vanish : Tendsto ρ (𝓝[>] (0:ℝ)) (𝓝 0)) : MaterialPrimarySource A :=
+  P.materialFromEnergy B (P.energyOfPolarization B Q) order vanish
 
 /-- All placement hypotheses disappear for this actual source. In
 particular its center law needs no extra regularity or null-set lookup
