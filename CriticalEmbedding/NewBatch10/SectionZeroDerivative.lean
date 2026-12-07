@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.LinearAlgebra.Determinant
 
 /-! # Trivialization independence of the derivative at a zero of a section -/
 
@@ -115,5 +118,101 @@ theorem mvfderiv_projected_map_at_zero
   change fderivWithin ℝ (G ∘ φ.symm) (Set.range I) (φ x) =
     (P x).comp (fderivWithin ℝ (G ∘ φ.symm) (Set.range I) (φ x))
   simpa only [Function.comp_apply, hφ, hzero, map_zero, add_zero] using hderiv
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+variable {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+/-- Determinant in the standard ambient coordinates of the columns `A (b j)`
+followed by the columns `B (b j)`, using the same material basis for both. -/
+noncomputable def relativeZeroDet (b : Module.Basis (Fin n) ℝ V)
+    (A B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) : ℝ :=
+  let order : Fin n ⊕ Fin n ≃ Fin (2 * n) :=
+    finSumFinEquiv.trans (finCongr (two_mul n).symm)
+  let ambient := (EuclideanSpace.basisFun (Fin (2 * n)) ℝ).toBasis.reindex order.symm
+  (LinearMap.toMatrix (b.prod b) ambient (A.coprod B)).det
+
+/-- Integer sign of the relative determinant at a material point. -/
+noncomputable def relativeZeroIndex (b : Module.Basis (Fin n) ℝ V)
+    (A B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) : ℤ :=
+  (SignType.sign (relativeZeroDet b A B) : ℤ)
+
+/-- When the second block spans the normal space of the first, the index is a sign.
+Changing the material basis preserves it, and reversing the second block multiplies
+it by the parity sign of the material dimension. -/
+theorem relativeZeroIndex_properties (b : Module.Basis (Fin n) ℝ V)
+    (A B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (hB : B.range = A.rangeᗮ) :
+    relativeZeroDet b A B ≠ 0 ∧
+    (relativeZeroIndex b A B = 1 ∨ relativeZeroIndex b A B = -1) ∧
+    (∀ b' : Module.Basis (Fin n) ℝ V,
+      relativeZeroDet b' A B = relativeZeroDet b A B * (b.det b') ^ 2 ∧
+      relativeZeroIndex b' A B = relativeZeroIndex b A B) ∧
+    relativeZeroDet b A (-B) = (-1 : ℝ) ^ n * relativeZeroDet b A B ∧
+    relativeZeroIndex b A (-B) = (-1 : ℤ) ^ n * relativeZeroIndex b A B := by
+  classical
+  letI : FiniteDimensional ℝ V := Module.Finite.of_basis b
+  let order : Fin n ⊕ Fin n ≃ Fin (2 * n) :=
+    finSumFinEquiv.trans (finCongr (two_mul n).symm)
+  let ambient := (EuclideanSpace.basisFun (Fin (2 * n)) ℝ).toBasis.reindex order.symm
+  let L := A.coprod B
+  have hsur : Function.Surjective L := by
+    apply LinearMap.range_eq_top.mp
+    change (A.coprod B).range = ⊤
+    rw [LinearMap.range_coprod, hB]
+    exact Submodule.sup_orthogonal_of_hasOrthogonalProjection
+  have hdim : Module.finrank ℝ (V × V) = Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 * n))) :=
+    (Module.finrank_eq_card_basis (b.prod b)).trans (Module.finrank_eq_card_basis ambient).symm
+  let e := LinearEquiv.ofBijective L
+    ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mpr hsur, hsur⟩
+  have hdet : relativeZeroDet b A B ≠ 0 := (e.isUnit_det (b.prod b) ambient).ne_zero
+  have hsign : relativeZeroIndex b A B = 1 ∨ relativeZeroIndex b A B = -1 := by
+    rcases lt_or_gt_of_ne hdet with h | h
+    · right
+      simp only [relativeZeroIndex, sign_neg h, SignType.coe_neg_one]
+    · left
+      simp only [relativeZeroIndex, sign_pos h, SignType.coe_one]
+  have hcomp (T : V × V →ₗ[ℝ] V × V) :
+      (LinearMap.toMatrix (b.prod b) ambient (L.comp T)).det =
+        relativeZeroDet b A B * T.det := by
+    change (LinearMap.toMatrix (b.prod b) ambient (L.comp T)).det =
+      (LinearMap.toMatrix (b.prod b) ambient L).det * T.det
+    rw [LinearMap.toMatrix_comp (b.prod b) (b.prod b) ambient, Matrix.det_mul,
+      LinearMap.det_toMatrix]
+  have hchange (b' : Module.Basis (Fin n) ℝ V) :
+      relativeZeroDet b' A B = relativeZeroDet b A B * (b.det b') ^ 2 := by
+    let C := (b.equiv b' (Equiv.refl (Fin n))).toLinearMap
+    have hcols : LinearMap.toMatrix (b'.prod b') ambient L =
+        LinearMap.toMatrix (b.prod b) ambient (L.comp (C.prodMap C)) := by
+      ext i j
+      cases j <;> simp [LinearMap.toMatrix_apply, LinearMap.comp_apply,
+        LinearMap.prodMap_apply, Module.Basis.prod_apply, LinearMap.inl_apply,
+        LinearMap.inr_apply, C]
+    change (LinearMap.toMatrix (b'.prod b') ambient L).det = _
+    rw [hcols, hcomp, LinearMap.det_prodMap]
+    simp only [C, Module.Basis.det_basis, pow_two]
+  have hneg : relativeZeroDet b A (-B) = (-1 : ℝ) ^ n * relativeZeroDet b A B := by
+    let T := (LinearMap.id : V →ₗ[ℝ] V).prodMap ((-1 : ℝ) • (LinearMap.id : V →ₗ[ℝ] V))
+    have hmap : A.coprod (-B) = L.comp T := by
+      apply LinearMap.ext
+      intro x
+      simp [L, T, LinearMap.comp_apply, LinearMap.prodMap_apply, LinearMap.coprod_apply]
+    have hd : Module.finrank ℝ V = n := by simpa using Module.finrank_eq_card_basis b
+    have hT : T.det = (-1 : ℝ) ^ n := by
+      change LinearMap.det ((LinearMap.id : V →ₗ[ℝ] V).prodMap
+        ((-1 : ℝ) • (LinearMap.id : V →ₗ[ℝ] V))) = _
+      simp only [LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, hd, one_mul,
+        mul_one]
+    change (LinearMap.toMatrix (b.prod b) ambient (A.coprod (-B))).det = _
+    rw [hmap, hcomp, hT, mul_comm]
+  refine ⟨hdet, hsign, ?_, hneg, ?_⟩
+  · intro b'
+    refine ⟨hchange b', ?_⟩
+    have hpos : 0 < (b.det b') ^ 2 := sq_pos_of_ne_zero (b.isUnit_det b').ne_zero
+    simp only [relativeZeroIndex, hchange b', sign_mul, sign_pos hpos, mul_one]
+  · simp only [relativeZeroIndex, hneg, sign_mul, sign_pow,
+      sign_neg (neg_one_lt_zero : (-1 : ℝ) < 0), SignType.coe_mul,
+      SignType.coe_pow, SignType.coe_neg_one]
 
 end CriticalEmbedding.NewBatch10
