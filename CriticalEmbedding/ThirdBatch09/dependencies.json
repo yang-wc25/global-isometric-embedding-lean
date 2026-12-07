@@ -4351,6 +4351,107 @@
           "review": "Root plus original independent auditor and reuse agent reviewed the assembled source against the frozen 130-line head and original constructors; no native test was run.",
           "outstanding": "True early physical material data and actual global positions/support/germs/row geometry still need their original producers. Full MaterialGridMeanData movement/remaining/paidPosition/paidError and exact Theorem1 remain open."
         }
+      },
+      "broad_movement_extension": {
+        "status": "Complete public and sole private header/DAG frozen before any proof body; same already-delegated broad material mean sources.",
+        "public_name": "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
+        "public_header": "/-- The original broad mean has one pointwise movement price on every observing chart.\nThe same price pays the installed movement rate when the book reserves its coefficient. -/\nopen scoped NNReal in\ntheorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound\n    {n q cnt : ℕ} {κ ι M S BIdx F : Type*}\n    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)\n    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)\n    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)\n    (means : Fin cnt → QuarticMeanField n M)\n    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw\n      (0 : Fin 2).castSucc cnt means 0) :\n    let L := site.withMaterialPhases phase wave\n    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩\n    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw\n    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc\n    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient\n    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)\n    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →\n      (∀ a z, z ∈ L.obs a →\n        meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘\n          ((L.chart a).symm : E n → M)) z grade L.δ ≤ value a z) ∧\n      (C ≤ raw.meanMovement 0 → ∀ a z, z ∈ L.obs a →\n        (Real.sqrt site.amplitude)^2 * value a z ≤ (raw.meanMovement 0 : ℝ) *\n          (site.amplitude ^ (1 - 1 / 40 : ℝ) * L.δ ^ (-3 / 2 : ℝ)))",
+        "private_header": "private theorem placedNormalMean_value_le_occupied\n    {n k J : ℕ} {M S κ ι : Type*}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M] [Fintype ι] [DecidableEq κ]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {v : {r : ℝ // 0 < r}} (L : MixedPhysicalSite κ ι n M) (owner : ι)\n    (D : NormalMeanChart S k L.G (L.chart owner) L.slope)\n    (cost : RealizedNormalMean.SourcePrices D J v) (U : QuarticMeanField n M)\n    (supp : tsupport U.field ⊆ (L.chart owner).symm '' D.support)\n    (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)\n    (germ : ∀ z ∈ D.domain,\n      U.field ∘ ((L.chart owner).symm : E n → M) =ᶠ[𝓝 z] D.position)\n    (x : M) :\n    ‖U.field x‖ ≤ normalMeanOccupiedPrice ((L.chart owner).symm '' D.support) x\n      ((normalMeanChartPrice L J : ℝ) * cost.positionPrice D)",
+        "new_imports": [],
+        "reused_sources": [
+          {
+            "path": "Endpoint/MeanModeAssembly.lean",
+            "name": "meanObservationPrice",
+            "fact": "Exactly max norm(position) and sum over Fin(grade+3) of delta^j times norm(iteratedFDeriv j (fderiv field))."
+          },
+          {
+            "path": "NewBatch09/Normal/InImageVelocityBudgets.lean",
+            "name": "inImage_frame_velocity_selfGram_jetBudgets",
+            "fact": "Its first table prices the original displacement itself through J+1, including order zero; the existing normal velocity consumer only selected the next table."
+          },
+          {
+            "path": "Convergence/PhysicalNormalMeanJets.lean",
+            "names": [
+              "RealizedNormalMean.position_eq_inImage",
+              "RealizedNormalMean.placed_native_velocity",
+              "materialGridMeanJets_of_normalSources"
+            ],
+            "fact": "Use the same actual source chart, original kernel compatibility, placed field support/germ and original source price."
+          },
+          {
+            "path": "Convergence/PhysicalReturnedVelocityTables.lean",
+            "name": "returnedVelocityChartPrice",
+            "fact": "2^J * sum_{k<=J}(k! T^k) * T^(J+1), with T>=1 from the actual integerPacketTransitionCost_spec. Its k=0 term gives the original tariff >=1, including n=0 or J=0."
+          },
+          {
+            "path": "Convergence/PhysicalPricedQuarticChain.lean",
+            "name": "finiteNormalMean_observed_jet",
+            "fact": "Sums the true already placed means at receiver delta, which is no wider than the original coarse v."
+          },
+          {
+            "path": "Endpoint/MeanSamplingAssembly.lean",
+            "names": [
+              "exists_common_normalMean_price",
+              "exists_uniform_normalMean_price"
+            ],
+            "fact": "These earlier compactness prices occur after the actual fields or require a genuinely compact smooth parameter family. They do not already provide the explicit prepaid original-book coefficient derived here."
+          }
+        ],
+        "dag": [
+          {
+            "id": "movement.original_value",
+            "needs": [
+              "same original NB09 position table",
+              "position_eq_inImage",
+              "original placed support and germ",
+              "actual chart tariff >=1"
+            ],
+            "gives": "Each actual global field norm is bounded by its original occupied tariff*positionPrice."
+          },
+          {
+            "id": "movement.original_velocity",
+            "needs": [
+              "same SpatialNormalMeanSources",
+              "original materialGridMeanJets_of_normalSources",
+              "same width equation",
+              "zero loss at broad rate"
+            ],
+            "gives": "The sum of source velocity fees is <= original coefficient*delta^(-3/2)."
+          },
+          {
+            "id": "movement.true_observation",
+            "needs": [
+              "movement.original_value",
+              "movement.original_velocity",
+              "finiteNormalMean_observed_jet",
+              "meanObservationPrice definition"
+            ],
+            "gives": "The same actual finite mean is bounded by (grade+3)*original coefficient*delta^(-3/2), without any further summand-count or template-count factor."
+          },
+          {
+            "id": "movement.installed_weight",
+            "needs": [
+              "movement.true_observation",
+              "0<h<=1",
+              "prepaid meanMovement0 >= explicit coefficient"
+            ],
+            "gives": "The original weight-two paidPosition bound via (sqrt h)^2=h<=h^(1-1/40)."
+          }
+        ],
+        "scope_limits": [
+          "Only the broad l=0 source is used. No fine mean or positive Taylor grade is implemented.",
+          "Zero loss is a real equality for the original rate; export29 installs precisely that broad rate. The same original width equation is true for export29's selected site.",
+          "The public output distinguishes unconditional movement from paidPosition conditioned on the explicit numeric reserve C<=raw.meanMovement0. Export29 permits arbitrary rawBook, so this independent record field cannot be declared paid without that condition.",
+          "C depends only on the fixed finite grade and earlier original broad source coefficient, not late h, mesh, labels, materials or actual means.",
+          "Reserve meanMovement0 before the original earlyMixedPrice/earlyMixedTotals and the later amplitude selection. The original prepaidGridBook/parameter-loss selection does not read this field. The specifically named prepaidGridCap/pricedGridAmplitudeCap and earlyMixedStageCap/earlyMixedAmplitudeCap are inverse/geometric thresholds and likewise do not read it; their definitions must not be misreported.",
+          "The original formal-mean to continuum and continuum to finite-normal comparison errors, and their final paidError, remain genuine original inputs."
+        ],
+        "roles": {
+          "reuse_bridge": "Sole private actual-position/occupied-price proof, including the real chart tariff lower bound.",
+          "proof": "Original source velocity/finite-sum observation and public movement consumer.",
+          "audit": "Independent exact price, receiver scale, amplitude exponent, early reservation and same-field review."
+        },
+        "native_status": "Interface freeze only. Existing 29 public exports remain pending under the original unchanged upstream failure."
       }
     }
   ],

@@ -3344,3 +3344,106 @@ canonical node, the earlier 22 accepted nodes remain frozen, and
 exact Theorem1 and the whole build remain OPEN.
 
 The complete six-source comparison at `9942310d82edf7bb1dcdfe0f84f46febb037864e` found the four B sources and both retained A blocker sources unchanged from the 2985e1d5 review. No repair authorization is inferred from that check.
+
+
+## Frozen broad movement from the same normal sources
+
+This interface continues the same delegated degree-zero mean-price node.
+No proof body is added at this freeze. The real observation price is
+`max norm(position) (sum_j delta^j * norm(D^j(fderiv position)))`,
+where j ranges over Fin(grade+3). The original NB09 operation supplies
+the actual position table as well as the velocity table. Reading
+position order zero, using the original germ and support, and retaining
+the same occupied source tariff gives the missing value bound.
+
+The actual chart tariff is at least one: its transition constant has
+the original unconditional lower bound one, its finite sum includes
+k=0, and its other two power factors are also at least one. No
+nonzero-dimensional or nonempty-window assumption is used.
+
+The existing source-to-velocity and finite-normal-sum theorems then
+pay every derivative term on the same observation chart. For the
+broad original rate with loss zero, the explicit coefficient is
+`C=(grade+3)*(raw.mean 0).coefficient`; the value field is
+`C*delta^(-3/2)`. The grade factor counts derivative terms only.
+Original occupied summands, chart tariffs and physical cell
+multiplicity are already paid and are not counted again.
+
+The public head separates this actual movement bound from the
+independent rate-field reservation `C<=raw.meanMovement 0`.
+The latter can be made before the actual amplitude is selected.
+It enters the original earlyMixedPrice/earlyMixedTotals; it is not
+a consequence of merely having constructed a source.
+The named inverse/geometric threshold functions
+prepaidGridCap, pricedGridAmplitudeCap, earlyMixedStageCap and
+earlyMixedAmplitudeCap do not themselves read meanMovement.
+No late rewrite of the original purchased book is proposed.
+
+Existing common/uniform normal-mean compactness prices have also
+been reviewed. They either follow an already selected field or
+require a true compact smooth material family; they do not
+replace this explicit original-rate payment. The actual comparison
+and sampling errors remain outside this movement consumer.
+
+Public head:
+
+~~~lean
+/-- The original broad mean has one pointwise movement price on every observing chart.
+The same price pays the installed movement rate when the book reserves its coefficient. -/
+open scoped NNReal in
+theorem _root_.CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound
+    {n q cnt : ℕ} {κ ι M S BIdx F : Type*}
+    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)
+    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
+    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)
+    (means : Fin cnt → QuarticMeanField n M)
+    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw
+      (0 : Fin 2).castSucc cnt means 0) :
+    let L := site.withMaterialPhases phase wave
+    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw
+    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc
+    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient
+    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)
+    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →
+      (∀ a z, z ∈ L.obs a →
+        meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘
+          ((L.chart a).symm : E n → M)) z grade L.δ ≤ value a z) ∧
+      (C ≤ raw.meanMovement 0 → ∀ a z, z ∈ L.obs a →
+        (Real.sqrt site.amplitude)^2 * value a z ≤ (raw.meanMovement 0 : ℝ) *
+          (site.amplitude ^ (1 - 1 / 40 : ℝ) * L.δ ^ (-3 / 2 : ℝ)))
+~~~
+
+Sole private dependency:
+
+~~~lean
+private theorem placedNormalMean_value_le_occupied
+    {n k J : ℕ} {M S κ ι : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [T2Space M] [CompactSpace M] [Fintype ι] [DecidableEq κ]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {v : {r : ℝ // 0 < r}} (L : MixedPhysicalSite κ ι n M) (owner : ι)
+    (D : NormalMeanChart S k L.G (L.chart owner) L.slope)
+    (cost : RealizedNormalMean.SourcePrices D J v) (U : QuarticMeanField n M)
+    (supp : tsupport U.field ⊆ (L.chart owner).symm '' D.support)
+    (ann : ∀ z ∈ D.domain, ∀ q ∈ (D.row z).ker, D.forcing z q = 0)
+    (germ : ∀ z ∈ D.domain,
+      U.field ∘ ((L.chart owner).symm : E n → M) =ᶠ[𝓝 z] D.position)
+    (x : M) :
+    ‖U.field x‖ ≤ normalMeanOccupiedPrice ((L.chart owner).symm '' D.support) x
+      ((normalMeanChartPrice L J : ℝ) * cost.positionPrice D)
+~~~
+
+Root and the original three direct agents completed the source and
+numerical reuse review before freezing these heads. The same source
+fields, supports, germs, chart tariff and original velocity fee book
+are retained throughout. No new import, source primitive, zero-value
+assumption, arbitrary target or position obtained by integrating a
+velocity bound is planned. All existing 29 MTJ exports remain
+unverified; no acceptance count or native result changes.
