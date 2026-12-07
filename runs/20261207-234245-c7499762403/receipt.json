@@ -1,0 +1,83 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T23:44:18Z",
+  "commit_sha": "e06bfc4c9c0ee6db354d24d650c365b63b2cd2c3",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 89,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGlobalThom",
+    "CriticalEmbedding.Coefficients.RewrittenPhysicalCorank",
+    "CriticalEmbedding.Coefficients.FundedScoreElection",
+    "CriticalEmbedding.Coefficients.PrescribedMetricStress"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.small_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.GlobalThom.large_total_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.material_corank_and_paid_group_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.material_corank_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.effective_issued_first",
+    "CriticalEmbedding.Coefficients.FlagStarRows.issued_score_bound_of_effective_test",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_issuedScoreKernel_bounds",
+    "CriticalEmbedding.Coefficients.FlagStarRows.issuedScoreKernelBound_identity",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_issuedPrescribedMetricStress"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenPhysicalCorank.lean": {
+      "bytes": 16880,
+      "git_blob_sha": "39604a82cbe98176893ca5d07739384f2afd788a"
+    },
+    "CriticalEmbedding/Coefficients/FundedScoreElection.lean": {
+      "bytes": 22635,
+      "git_blob_sha": "04e3e0271445edc9c3e53b8b9acdbf0947a77b85"
+    },
+    "CriticalEmbedding/Coefficients/PrescribedMetricStress.lean": {
+      "bytes": 29965,
+      "git_blob_sha": "97d207ea50234f2499fbeac5c21f5c17ac5146e7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGlobalThom CriticalEmbedding.Coefficients.RewrittenPhysicalCorank CriticalEmbedding.Coefficients.FundedScoreElection CriticalEmbedding.Coefficients.PrescribedMetricStress",
+      "exit_code": 1,
+      "duration_sec": 77.63,
+      "output_bytes": 748189
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 96.42
+}
