@@ -148,12 +148,17 @@ theorem intrinsic_funded_short_witness (hn : 0 < n) (x : M)
   have hΦ (i : Fin q) : intrinsicScalarFirst (I := I) (F i) x = linearMaterialFirst (form i) α :=
     linearMaterialPotential_first (form i) G hG x
   have identity (u : Fin q → ℝ) : combination act u = 0 ↔ (∑ i, u i • intrinsicScalarSquare (I := I) (F i) x) = 0 := by
-    simpa only [intrinsicScalarSquare,hΦ] using actualRows_kernel_iff_intrinsic b α form u
+    have rows : act=actualRows (basisFirstMatrix b α) (fun i => Funded.covectorSquare (form i)) := rfl
+    rw [rows]
+    simp only [intrinsicScalarSquare,hΦ]
+    exact actualRows_kernel_iff_intrinsic b α form u
   obtain ⟨hc₀,hshort⟩ := SharpBaseline.retained_baseline_exit hn layout enabled c hc name e P hr hu hf hb
   have hker : (combinationLinearMap act).ker =
       (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)).ker := by
     ext u
-    simpa only [LinearMap.mem_ker,Fintype.linearCombination_apply] using identity u
+    change combination act u=0 ↔ (Fintype.linearCombination ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x)) u=0
+    rw [Fintype.linearCombination_apply]
+    exact identity u
   refine ⟨?_,fun u hne h => hshort u hne ((identity u).mpr h)⟩
   rw [← hker]
   exact hc₀

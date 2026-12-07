@@ -114,7 +114,11 @@ theorem actual_one_paid_group (layout : Fin 2 → Layout (Fin (m+12)) Q T) (enab
     (fun j hj i => zero_off_columnSet D hj i) hk
   have hcomp := funded_compatible layout enabled c hc name t
   intro a ha
-  apply one_group_of_principal (layout a) _ (bankBlock a D) (bank_principal layout enabled (old c) (fallback c) name t a ha)
+  let slots (p : PaidName Q T) : ℝ := t (name.symm (.inr (a,p)))
+  have principal : bankBlock a D=register (layout a) (fun j r => slots (.inl (j,r)))
+      (fun j r => slots (.inr (j,r))) 0 0 0 := by
+    simpa only [D,B,fundedSquares,slots] using bank_principal layout enabled (old c) (fallback c) name t a ha
+  apply one_group_of_principal (layout a) slots (bankBlock a D) principal
   by_cases hzero : (fun j => u (.inr (a,j))) = 0
   · left
     ext i j

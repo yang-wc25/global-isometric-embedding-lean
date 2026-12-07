@@ -373,18 +373,17 @@ theorem projectedJointRegisterValues_natural
     projectedJointRegisterValues H old left right oL oR w j =
       H.mulVec (projectedJointRegisterValues 1 old left right oL oR w j) := by
   let Iₙ : Matrix (Fin n) (Fin n) ℂ := 1
-  have unit {S : Type*} (F : Matrix (Fin n) S ℂ) : Iₙ * F=F := Matrix.one_mul F
   rcases j with o | (a | (b | j))
   · let cell (u : U) : ProjectedJointCells O U A L B R J n := .inl (o,u)
     change (H*left).mulVec (oL o) + (H*right).mulVec (oR o) + gridRowRead (H*old) cell w =
       H.mulVec ((Iₙ*left).mulVec (oL o) + (Iₙ*right).mulVec (oR o) + gridRowRead (Iₙ*old) cell w)
-    simp only [unit,gridRowRead_apply,Matrix.mulVec_add,Matrix.mulVec_mulVec]
+    simp only [Iₙ,Matrix.one_mul,gridRowRead_apply,Matrix.mulVec_add,Matrix.mulVec_mulVec]
   · let cell (l : L) : ProjectedJointCells O U A L B R J n := .inr (.inl (a,l))
     change 0 + gridRowRead (H*left) cell w = H.mulVec (0 + gridRowRead (Iₙ*left) cell w)
-    simp only [unit,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
+    simp only [Iₙ,Matrix.one_mul,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
   · let cell (r : R) : ProjectedJointCells O U A L B R J n := .inr (.inr (.inl (b,r)))
     change 0 + gridRowRead (H*right) cell w = H.mulVec (0 + gridRowRead (Iₙ*right) cell w)
-    simp only [unit,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
+    simp only [Iₙ,Matrix.one_mul,zero_add,gridRowRead_apply,Matrix.mulVec_mulVec]
   · let cell (t : Fin n) : ProjectedJointCells O U A L B R J n := .inr (.inr (.inr (j,t)))
     change 0 + gridRowRead H cell w = H.mulVec (0 + gridRowRead Iₙ cell w)
     simp only [Iₙ,zero_add,gridRowRead_apply,Matrix.one_mulVec]
