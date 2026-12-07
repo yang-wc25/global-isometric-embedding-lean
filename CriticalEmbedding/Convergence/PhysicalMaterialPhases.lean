@@ -276,6 +276,148 @@ theorem mixed_material_extension_folded_readings
 
 end Site
 
+section FinitePalette
+variable {κ ι : Type*} [DecidableEq κ]
+local notation "Site" => MixedPhysicalSite κ ι n M
+local notation "Weight" => MixedPhysicalWeight κ n M
+
+/-- Unused letters are assigned the zero scalar. They need no source
+chart, a convention which also works on the empty manifold. -/
+def optionalMaterialPhase (D : Option (LocalMaterialPhase n M)) : M → ℝ :=
+  match D with
+  | none => 0
+  | some d => (extendMaterialPhase d).phase
+
+theorem optionalMaterialPhase_smooth (D : Option (LocalMaterialPhase n M)) :
+    ContMDiff IM IR ∞ (optionalMaterialPhase D) := by
+  cases D with
+  | none => exact contMDiff_const
+  | some d => exact (extendMaterialPhase d).smooth
+
+theorem optionalMaterialPhase_compact (D : Option (LocalMaterialPhase n M)) :
+    HasCompactSupport (optionalMaterialPhase D) := by
+  cases D with
+  | none =>
+      change IsCompact (tsupport (0 : M → ℝ))
+      simpa only [tsupport_zero] using (isCompact_empty : IsCompact (∅ : Set M))
+  | some d => exact (extendMaterialPhase d).compact
+
+theorem optionalMaterialPhase_native_germ {D : Option (LocalMaterialPhase n M)}
+    {d : LocalMaterialPhase n M} (selected : D = some d) {z : X} (hz : z ∈ d.body) :
+    d.phase =ᶠ[𝓝 z] optionalMaterialPhase D ∘ (d.chart.symm : X → M) := by
+  rw [selected]
+  exact (extendMaterialPhase d).body_germ hz
+
+theorem optionalMaterialPhase_observed_germ {D : Option (LocalMaterialPhase n M)}
+    {d : LocalMaterialPhase n M} (selected : D = some d) (e : OpenPartialHomeomorph M X)
+    {z : X} (hz : z ∈ e.target) (hit : e.symm z ∈ d.chart.source)
+    (body : d.chart (e.symm z) ∈ d.body) :
+    (fun y ↦ d.phase (d.chart (e.symm y))) =ᶠ[𝓝 z]
+      optionalMaterialPhase D ∘ (e.symm : X → M) := by
+  rw [selected]
+  exact (extendMaterialPhase d).observed_germ e hz hit body
+
+/-- A finite original material list is embedded in the fixed label type.
+No chart is requested for a letter outside that actual list. -/
+def finiteMaterialPhaseData (P : Finset κ) (D : (l : κ) → l ∈ P → LocalMaterialPhase n M)
+    (l : κ) : Option (LocalMaterialPhase n M) :=
+  if h : l ∈ P then some (D l h) else none
+
+theorem finiteMaterialPhaseData_present (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) {l : κ} (hl : l ∈ P) :
+    finiteMaterialPhaseData P D l = some (D l hl) := by
+  simp only [finiteMaterialPhaseData,dif_pos hl]
+
+theorem finiteMaterialPhaseData_absent (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) {l : κ} (hl : l ∉ P) :
+    finiteMaterialPhaseData P D l = none := by
+  simp only [finiteMaterialPhaseData,dif_neg hl]
+
+def finiteMaterialPhases (P : Finset κ) (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) :
+    κ → M → ℝ := fun l ↦ optionalMaterialPhase (finiteMaterialPhaseData P D l)
+
+theorem finiteMaterialPhases_smooth (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (l : κ) :
+    ContMDiff IM IR ∞ (finiteMaterialPhases P D l) :=
+  optionalMaterialPhase_smooth _
+
+theorem finiteMaterialPhases_compact (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (l : κ) :
+    HasCompactSupport (finiteMaterialPhases P D l) :=
+  optionalMaterialPhase_compact _
+
+theorem finiteMaterialPhases_zero (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) {l : κ} (hl : l ∉ P) :
+    finiteMaterialPhases P D l = 0 := by
+  unfold finiteMaterialPhases
+  rw [finiteMaterialPhaseData_absent P D hl]
+  rfl
+
+theorem finiteMaterialPhases_native_germ (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (l : κ) (hl : l ∈ P)
+    {z : X} (hz : z ∈ (D l hl).body) :
+    (D l hl).phase =ᶠ[𝓝 z] finiteMaterialPhases P D l ∘ ((D l hl).chart.symm : X → M) :=
+  optionalMaterialPhase_native_germ (finiteMaterialPhaseData_present P D hl) hz
+
+/-- This quantifier order fixes the label type independently of the
+number of cells or active modes chosen later. The empty list costs no
+choice of a point or chart of the manifold. -/
+theorem exists_phases_for_finite_palette (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) :
+    ∃ Φ : κ → M → ℝ,
+      (∀ l, ContMDiff IM IR ∞ (Φ l) ∧ HasCompactSupport (Φ l)) ∧
+      (∀ l, l ∉ P → Φ l = 0) ∧
+      ∀ l (hl : l ∈ P) z, z ∈ (D l hl).body →
+        (D l hl).phase =ᶠ[𝓝 z] Φ l ∘ ((D l hl).chart.symm : X → M) := by
+  exact ⟨finiteMaterialPhases P D,
+    fun l ↦ ⟨finiteMaterialPhases_smooth P D l,finiteMaterialPhases_compact P D l⟩,
+    fun l hl ↦ finiteMaterialPhases_zero P D hl,
+    fun l hl z hz ↦ finiteMaterialPhases_native_germ P D l hl hz⟩
+
+def mixedSiteWithFiniteMaterialPhases (L : Site) (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (λ : κ → ℝ) : Site :=
+  L.withMaterialPhases (finiteMaterialPhases P D) λ
+
+theorem mixedSiteWithFiniteMaterialPhases_agreement (L : Site) (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (λ : κ → ℝ) (U : Weight)
+    {a b : ι} {z : X} (hz : z ∈ (L.chart a).target)
+    (hit : (L.chart a).symm z ∈ (L.chart b).source) :
+    U.materialAgreement (mixedSiteWithFiniteMaterialPhases L P D λ) a b z :=
+  U.materialAgreement_of_pullback L (finiteMaterialPhases P D) λ hz hit
+
+theorem finiteMaterialPhases_word_germ (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (m : κ →₀ ℤ)
+    (labels : m.support ⊆ P) (λ : κ → ℝ) (φ : κ → X → ℝ)
+    (e : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ e.target)
+    (localPhase : ∀ l (hl : l ∈ m.support),
+      φ l = fun y ↦ (D l (labels hl)).phase ((D l (labels hl)).chart (e.symm y)))
+    (letterBody : ∀ l (hl : l ∈ m.support),
+      e.symm z ∈ (D l (labels hl)).chart.source ∧
+        (D l (labels hl)).chart (e.symm z) ∈ (D l (labels hl)).body) :
+    materialIntegerPhase m φ λ =ᶠ[𝓝 z]
+      materialIntegerPhase m (fun l y ↦ finiteMaterialPhases P D l (e.symm y)) λ := by
+  apply materialIntegerPhase_germ_of_local_phases
+  intro l hl
+  rw [localPhase l hl]
+  exact optionalMaterialPhase_observed_germ (finiteMaterialPhaseData_present P D (labels hl))
+    e hz (letterBody l hl).1 (letterBody l hl).2
+
+theorem finiteMaterialPhases_word_jets (P : Finset κ)
+    (D : (l : κ) → l ∈ P → LocalMaterialPhase n M) (m : κ →₀ ℤ)
+    (labels : m.support ⊆ P) (λ : κ → ℝ) (φ : κ → X → ℝ)
+    (e : OpenPartialHomeomorph M X) {z : X} (hz : z ∈ e.target)
+    (localPhase : ∀ l (hl : l ∈ m.support),
+      φ l = fun y ↦ (D l (labels hl)).phase ((D l (labels hl)).chart (e.symm y)))
+    (letterBody : ∀ l (hl : l ∈ m.support),
+      e.symm z ∈ (D l (labels hl)).chart.source ∧
+        (D l (labels hl)).chart (e.symm z) ∈ (D l (labels hl)).body) (k : ℕ) :
+    iteratedFDeriv ℝ k (materialIntegerPhase m φ λ) z =
+      iteratedFDeriv ℝ k
+        (materialIntegerPhase m (fun l y ↦ finiteMaterialPhases P D l (e.symm y)) λ) z :=
+  ((finiteMaterialPhases_word_germ P D m labels λ φ e hz localPhase letterBody).iteratedFDeriv ℝ k).eq_of_nhds
+
+end FinitePalette
+
 #print axioms exists_material_scalar_extension
 #print axioms MaterialPhaseExtension.preserves_forcingJet
 #print axioms MaterialPhaseExtension.observed_jets
@@ -283,6 +425,8 @@ end Site
 #print axioms integerModulatedPositions_extension_jets
 #print axioms integerReturnPlace_unchanged_after_phase_extension
 #print axioms mixed_material_extension_folded_readings
+#print axioms exists_phases_for_finite_palette
+#print axioms finiteMaterialPhases_word_jets
 
 end CriticalEmbedding.Convergence
 end

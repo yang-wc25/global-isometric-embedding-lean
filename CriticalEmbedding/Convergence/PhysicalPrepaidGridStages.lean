@@ -341,14 +341,14 @@ The derivative inputs are local tables of the earlier physical slots.
 The remaining continuum-mean and normal-sampling terms are read
 on the original partition. Its exact signed-symbol calculation yields
 the complete Fourier mean book of these same prepaid positions. -/
-def mixedStageInput_of_prepaid_native_grid
+def mixedStageInput_of_prepaid_native_grid_on_mask
     (siteWidth : site.exponent = blockExponent r+2*(pᵍ).β)
     (siteCap : site.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵍ R K)
     (primaryLoss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τᵍ)
     (shape : ∀ a, (R i).words j β basis ({(wordᵍ a).blank with seed := 1} : Word)
       ((Lᵍ).chart (wordᵍ a).source) (Lᵍ).G (Lᵍ).slope (Lᵍ).amplitude nᵢ)
     (support : ∀ a, (wordᵍ a).domain ∩ tsupport (maskᵍ a) ⊆ (wordᵍ a).outerBody)
-    (point : ∀ a z, z ∈ (wordᵍ a).samples →
+    (point : ∀ a z, z ∈ (wordᵍ a).samples ∩ tsupport (maskᵍ a) →
       MixedCellPointTables (wordᵍ a) Lᵍ U B C i nᵢ (maskᵍ a) (K.mask i)
         ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ z)
     (inWindow : ∀ a, ((Lᵍ).chart (wordᵍ a).source).symm '' (wordᵍ a).outerBody ⊆ (Lᵍ).window (wordᵍ a).source)
@@ -371,7 +371,7 @@ def mixedStageInput_of_prepaid_native_grid
     exact (notMem_tsupport_iff_eventuallyEq.mp exterior).eq_of_nhds
   have band (a : Fin Nᵍ) := prepaid_nativeGrid_band pᵍ (Lᵍ).positive (Lᵍ).small
     (K.determinant i).property (floor a) (kind a)
-  have raw (a : Fin Nᵍ) := (wordᵍ a).prepaidMaterialCell_geometry j β basis Lᵍ (R i) U B C i nᵢ
+  have raw (a : Fin Nᵍ) := (wordᵍ a).prepaid_geometry_of_mask_samples j β basis Lᵍ (R i) U B C i nᵢ
     (maskᵍ a) (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ tau0 (shape a) (off a) (band a).2.1 (point a)
   have inTarget (a : Fin Nᵍ) : (outᵍ a).body ⊆ ((Lᵍ).chart (outᵍ a).source).target := by
     have subset : (outᵍ a).body ⊆ (outᵍ a).outerBody :=
@@ -395,10 +395,8 @@ def mixedStageInput_of_prepaid_native_grid
     exact ⟨width.trans_le (band a).1,(band a).2.1,(band a).2.2.1,
       by rw [width]; exact (band a).2.2.2.1,(band a).2.2.2.2⟩
   · intro a
-    have paid := (wordᵍ a).prepaidMaterialCell_input j Lᵍ U B C i nᵢ (maskᵍ a)
-      (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ tau0
-      (shape a).openDomain (shape a).inChart (shape a).compact.isClosed (shape a).sampledBody (off a) (band a).2.1 (point a)
-    have receipt := (paid.2.2 (prepaidGridBase r K kᵍ i)).le
+    have receipt := ((wordᵍ a).prepaidMaterialCell_seed_value j Lᵍ U B C i nᵢ (maskᵍ a)
+      (K.mask i) ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ (prepaidGridBase r K kᵍ i)).le
     change _ ≤ ((((bᵍ).1 i).stageRates (prepaidGridBase r K kᵍ i) τᵍ).seed:ℝ)*
       (Lᵍ).amplitude^(-(((bᵍ).1 i).stageRates (prepaidGridBase r K kᵍ i) τᵍ).seedLoss)*(Lᵍ).δ^(-3*(i.val:ℝ)/2)
     rw [prepaidGridBook_stage (κ := κ) (ι := ι) (q := q) (M := M) j β basis m dᵍ R K kᵍ i]
@@ -409,9 +407,42 @@ def mixedStageInput_of_prepaid_native_grid
     rw [neg_zero,Real.rpow_zero,mul_one]
     simpa [nativeGridCountRate] using h
 
+/-- A caller with earlier fields available on the full sample set
+can use the same stage and the same output without restricting its
+own tables in advance. -/
+def mixedStageInput_of_prepaid_native_grid
+    (siteWidth : site.exponent = blockExponent r+2*(pᵍ).β)
+    (siteCap : site.amplitude ≤ prepaidGridCap (κ := κ) (ι := ι) (q := q) (M := M) j β basis r m dᵍ R K)
+    (primaryLoss : (cover.loss:ℝ) ≤ (K.primaryCount.loss:ℝ)*τᵍ)
+    (shape : ∀ a, (R i).words j β basis ({(wordᵍ a).blank with seed := 1} : Word)
+      ((Lᵍ).chart (wordᵍ a).source) (Lᵍ).G (Lᵍ).slope (Lᵍ).amplitude nᵢ)
+    (support : ∀ a, (wordᵍ a).domain ∩ tsupport (maskᵍ a) ⊆ (wordᵍ a).outerBody)
+    (point : ∀ a z, z ∈ (wordᵍ a).samples →
+      MixedCellPointTables (wordᵍ a) Lᵍ U B C i nᵢ (maskᵍ a) (K.mask i)
+        ((bᵍ).2 0) ((bᵍ).2 1) ((bᵍ).2 2) τᵍ z)
+    (inWindow : ∀ a, ((Lᵍ).chart (wordᵍ a).source).symm '' (wordᵍ a).outerBody ⊆ (Lᵍ).window (wordᵍ a).source)
+    (kind : ∀ a, (wordᵍ a).exponent = blockExponent r ∨ (wordᵍ a).exponent = blockExponent r+2*(pᵍ).β)
+    (floor : ∀ a, (Lᵍ).amplitude^(pᵍ).detLoss ≤ (K.det i:ℝ)*(wordᵍ a).determinant)
+    (nMean : ℕ) (means : Fin nMean → QuarticMeanField n M) (meanValue : ι → X → ℝ) (meanError : ι → X → ℕ → ℝ)
+    (upper : ∀ b z, z ∈ (Lᵍ).obs b →
+      meanObservationPrice ((finiteNormalMean Finset.univ means).field ∘ (((Lᵍ).chart b).symm : X → M)) z gᵢ (Lᵍ).δ ≤ meanValue b z)
+    (remaining : grid.RemainingMeanErrors site phase wavelength U B C i j dᵍ gᵢ (feeᵍ).1 (feeᵍ).2
+      ((Lᵍ).transition gᵢ) (Lᵍ).δ meanValue meanError (Lᵍ).slope Finset.univ means)
+    (move : ∀ b z, z ∈ (Lᵍ).obs b → (Real.sqrt (Lᵍ).amplitude)^(i.succ.val+1)*meanValue b z ≤
+      (K.meanMovement i:ℝ)*((Lᵍ).amplitude^(((i.succ.val:ℝ)+1)/2-1/40)*(Lᵍ).δ^(-3*(i.succ.val:ℝ)/2)))
+    (err : ∀ b z, z ∈ (Lᵍ).obs b → ∀ k ≤ gᵢ, (Real.sqrt (Lᵍ).amplitude)^(i.succ.val+1)*meanError b z k ≤
+      (K.meanError i:ℝ)*(Lᵍ).amplitude^(2+1/8:ℝ)) :
+    MixedStageInput (Cut := I) (q := q) j β basis Lᵍ (R i) cᵢ gᵢ dᵍ U B C i cover :=
+  mixedStageInput_of_prepaid_native_grid_on_mask (base := base) (window := window) (o := o)
+    (s := s) (I := I) (subordinate := subordinate) (site := site) (phase := phase) (wavelength := wavelength)
+    (R := R) (K := K) (r := r) (m := m) (U := U) (B := B) (C := C) (i := i) (cover := cover) (grid := grid)
+    (j := j) (β := β) (basis := basis) siteWidth siteCap primaryLoss shape support
+    (fun a z hz ↦ point a z hz.1) inWindow kind floor nMean means meanValue meanError upper remaining move err
+
 end Grid
 
 #print axioms mixedStageInput_of_prepaid_native_grid
+#print axioms mixedStageInput_of_prepaid_native_grid_on_mask
 #print axioms exists_prepaid_nativeGrid_parameters
 #print axioms nativeGridFeedbackParameters_reserve
 #print axioms prepaid_nativeGrid_band
