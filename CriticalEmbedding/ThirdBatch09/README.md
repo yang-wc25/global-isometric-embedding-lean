@@ -3992,3 +3992,81 @@ exports within the existing single pending node, not two new accepted nodes.
 The current 32 exports remain unverified, with 22 earlier acceptances frozen.
 No repeated build of the unchanged six failed ancestors is requested; the
 original two quantitative sampling errors and unconditional Theorem1 remain OPEN.
+
+
+## Same physical normals in the observing chart: canonical implementation
+
+The private geometry and both complete public heads frozen in
+7b089534e2a526b1b73af1d57be2841909a153b7 / 7499117194 are now implemented
+in the same canonical MaterialTargetJets file. This complete section adds
+302 lines: two public exports, one private geometry theorem, the two
+section-local original quotient instances, and six explicit lower-level
+imports. Removing this section and those six lines restores the previous
+32-export source exactly. The file now has 34 public exports, 3494 split
+lines and 193543 characters, with no added option or placeholder.
+
+The private 46-line body compares the two genuine first-derivative normal
+spaces at the same manifold point. The existing projected_hessian_chain
+then removes only the extra term lying in the old first-derivative image.
+The resulting two-slot Hessian equation is fed directly to the original
+D.shape, and D.normal gives the same physical normal frame. F remains C²;
+no assertion about a new abstract connection, frame or immersion is used.
+
+The 122-line active construction takes the original buffered cutoff on a
+compact singleton inside the actual overlap. Its real stress transport is
+the existing Sym²(DR) conjugated by the original stress equivalence. The
+true reverse chart has R∘back equal to the identity on a neighbourhood,
+so differentiating gives a right inverse of DR. Original symmetric-square
+composition/identity provide the actual preimage for each stress. This
+avoids substituting an arbitrary invertible matrix or a new row.
+The old smooth row, frame and metric are composed with R, and only forcing
+is multiplied by the smooth compact cutoff. Every NormalMeanChart field
+is proved using these original data. At the plateau, surjectivity and the
+two actual recovered_of_annihilates equations identify the complete output
+covector. The original -1/2 and physical frame then restore exactly P's
+position, using the original owning-chart germ. The existing active
+constructor is called with its real position and kernel evidence.
+
+The 34-line finite-family proof distinguishes actual support at each
+observation. On support, the original support inclusion supplies an owner
+point in D.support and hence D.domain; off support, the real open complement
+pulled back through the observer gives inactive. Each read is fixed before
+forming d.target intersected with all the chosen open windows. The proof
+rebuilds the old active/inactive constructor using the explicit stored
+position/kernel evidence, rather than analysing the predicate. With no
+summands the intersection is the observer target. No new Hausdorff,
+compactness, nonempty, positive-rank or nonzero-slope input is introduced.
+
+The quotient norm instances are precisely the existing supplier's finite
+Hilbert tensor quotient instances, local to this new section. Their closed
+relation subspace and actual quotient NormedAddCommGroup supply the T₂
+structure needed to turn the original stress equivalence into a continuous
+linear equivalence. The original S receives no extra inner product.
+The C-owned reading predicate and its consumers were not modified. The
+pending transported-constructor proposal is unused by this actual-model
+route; the B and fine-target ownership requests also remain unresolved.
+
+Root and the same three agents checked this assembled source against all
+frozen heads and the actual pinned APIs. At fresh main
+d1c9018005faaf38b36ade9e69f9c9d21b6213fd, the three owned files were read fully
+and unchanged; all six previous failing ancestor sources were again read
+fully and equal to the c01a4976 baseline. The target's sole actual native
+run remains the earlier upstream failure, with no MTJ query reached.
+All 34 exports are therefore UNVERIFIED, still one pending node, and the
+22 earlier accepted canonical nodes remain unchanged. No duplicate build
+of the unchanged failures was submitted.
+
+### Quantitative boundary checked against the original proof
+
+At source pin 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX 3036–3078
+makes the degree-zero normal solve only the first term. The true mean
+remainder uses the successive full global H_a and intensity/normal
+coefficients through the later Q0. TeX 3081–3099 separately prices the
+actual admitted angular nodes and the spatial lattice. At the old width,
+TeX 3239–3249 requires each of (Q0+1)g0, (P+1)σ and Nδ to exceed 9/8;
+at the fine width the threshold is 1/8+3a+e*. Thus exports29–32 do not
+silently replace those higher coefficients or make either remaining
+numeric error vanish. The new observing-chart models work for an actual
+original D supplied by those producers as well, but do not construct or
+price their positive Taylor coefficients. Those C-owned quantitative
+steps and unconditional Theorem1 remain OPEN.

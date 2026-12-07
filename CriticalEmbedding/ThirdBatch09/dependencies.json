@@ -2899,7 +2899,9 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_uniform_physical_grid_zeroMean_sources",
         "CriticalEmbedding.Convergence.SpatialNormalMeanSources.broad_movement_bound",
         "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn",
-        "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid"
+        "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_grid",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+        "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2912,7 +2914,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "thirty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-four canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2937,15 +2939,21 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 177992,
-        "lines": 3192,
+        "chars": 193543,
+        "lines": 3494,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
           "Mathlib.MeasureTheory.Constructions.Pi",
           "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization",
           "CriticalEmbedding.Endpoint.NativeAngularGround",
-          "CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices"
+          "CriticalEmbedding.Convergence.PhysicalNormalMeanSourcePrices",
+          "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+          "CriticalEmbedding.Installation.NativeNaturality",
+          "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+          "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+          "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+          "GlobalEmbedding.Paper.ProjectedHessianChain"
         ],
         "source_placeholders": [],
         "old_source_preserved": false,
@@ -3103,44 +3111,50 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "c01a4976b89b7e3cc7adeb574d7a7861e93eb89b",
-        "comparison": "33d1166c74b2eceed1047d18ecfeff30ade66f72 complete source baseline",
+        "ref": "d1c9018005faaf38b36ade9e69f9c9d21b6213fd",
+        "comparison": "c01a4976b89b7e3cc7adeb574d7a7861e93eb89b complete original source baseline",
         "checks": [
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
+            "chars": 19295,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 19295
+            "unchanged": true
           },
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
+            "chars": 27930,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 27930
+            "unchanged": true
           },
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalInstalledJetBalance.lean",
+            "chars": 16440,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 16440
+            "unchanged": true
           },
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean",
+            "chars": 19345,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 19345
+            "unchanged": true
           },
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
+            "chars": 11945,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 11945
+            "unchanged": true
           },
           {
+            "kind": "blocker",
             "path": "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean",
+            "chars": 9171,
             "baselinePresent": true,
-            "unchanged": true,
-            "length": 9171
+            "unchanged": true
           }
         ]
       },
@@ -4683,7 +4697,7 @@
         }
       },
       "observer_model_extension": {
-        "status": "Complete public and private heads and dependency graph frozen before proof bodies; canonical MTJ still has 32 unverified exports.",
+        "status": "All frozen public/private heads implemented in one canonical batch; original three-agent and root source review completed, not natively verified.",
         "public_names": [
           "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
           "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed"
@@ -4805,8 +4819,53 @@
           "audit": "Finite-family common window proof and independent same-field review",
           "root": "Fresh-main registration, canonical integration, ownership and actual native evidence"
         },
-        "native_status": "No new native run. Earlier unique MTJ failure stopped upstream. All 32 current exports remain unverified; 22 earlier accepted canonical nodes are unchanged.",
-        "reuse_cutoff": "ChartSmoothing.exists_buffer_cutoff is already reached by ChartTensorFrames→ChartTensorSmoothing→ChartSmoothing. Its exact signature was read; the higher C NativePrimaryMaterialFamily wrapper is not imported."
+        "native_status": "All 34 MTJ exports are unverified. The earlier sole native failure stopped upstream before the target or queries; no repeated build of unchanged failing ancestors was requested.",
+        "reuse_cutoff": "ChartSmoothing.exists_buffer_cutoff is already reached by ChartTensorFrames→ChartTensorSmoothing→ChartSmoothing. Its exact signature was read; the higher C NativePrimaryMaterialFamily wrapper is not imported.",
+        "interface_freeze_commit": "7b089534e2a526b1b73af1d57be2841909a153b7",
+        "claim_comment": 7499117194,
+        "implementation": {
+          "private_geometry_lines": 46,
+          "active_body_lines": 122,
+          "finite_body_lines": 34,
+          "net_lines": 302,
+          "new_public_exports": 2,
+          "new_private_theorems": 1,
+          "local_original_instances": 2,
+          "new_imports": [
+            "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+            "CriticalEmbedding.Installation.NativeNaturality",
+            "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+            "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+            "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+            "GlobalEmbedding.Paper.ProjectedHessianChain"
+          ],
+          "options_added": [],
+          "placeholders": [],
+          "original_source": "Removing the exact new section and six import lines restores the whole 32-export source byte for byte.",
+          "geometry": "Identify both chart normal spaces at the same physical point; transport the actual projected Hessian by the existing C² chain rule. The same frame and slope are retained.",
+          "record": "Original smooth cutoff on the true overlap, original symmetric-square map conjugated by the same stress. The true inverse chart has derivative giving a right inverse; original Map_comp/Map_id supply J surjectivity. Old smooth row/frame/metric and compact cutoff give every real NormalMeanChart field.",
+          "same_position": "At the plateau take an actual preimage under the new row. Original recovered_of_annihilates for both models identifies the entire output covector, then the original (-1/2) and frame identify P's position via its original germ.",
+          "finite_family": "Actual support yields the genuine active overlap; its complement yields an inactive open neighbourhood. Keep each chosen read while rebuilding active/inactive on the common finite intersection. No case analysis on NormalMeanReading and no nonempty-family premise.",
+          "review": "Root plus the original three agents checked the exact heads, quotient instance scope, original source/physical field, C² geometric chain, concrete inverse direction and metric coefficient recovery. This is not a native acceptance."
+        }
+      },
+      "broad_degree_zero_error_boundary": {
+        "sourcePin": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+        "sections": [
+          {
+            "start": 3036,
+            "end": 3078
+          },
+          {
+            "start": 3081,
+            "end": 3099
+          },
+          {
+            "start": 3239,
+            "end": 3249
+          }
+        ],
+        "finding": "Degree-zero leading normal identity is only the initial coefficient of the paper's broad/fine mean. The exact attained remainder requires recursive full global H_a, t_a/e_a through late Q0; old width each of (Q0+1)g0,(P+1)σ,Nδ exceeds9/8, fine width threshold1/8+3a+e*. MTJ29–32 cannot make either numeric remaining error free or substitute degree0 for those late high-order operators. Current observer normal-model work supplies existing reading certificates for any actual old D, including downstream higher-grade constructors, without taking over C's positive Taylor source."
       }
     }
   ],
@@ -4974,7 +5033,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "thirty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "thirty-four canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

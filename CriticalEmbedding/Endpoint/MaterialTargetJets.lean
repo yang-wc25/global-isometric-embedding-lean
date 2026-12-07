@@ -1,3 +1,9 @@
+import CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds
+import CriticalEmbedding.Installation.NativeNaturality
+import GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+import GlobalEmbedding.Paper.SymmetricSquareMapProduct
+import GlobalEmbedding.Paper.SymmetricSquareMapInverse
+import GlobalEmbedding.Paper.ProjectedHessianChain
 import CriticalEmbedding.Endpoint.SpatialMaterialRows
 import CriticalEmbedding.Endpoint.SpatialPrimaryPolarization
 import CriticalEmbedding.Endpoint.NativeAngularGround
@@ -3186,6 +3192,302 @@ theorem broad_material_target_sub_placed_strain_eqOn_grid
     intro y hy
     simpa only [maskEq, maskSum (x y), sub_self, zero_smul, zero_add, rhs] using general hy
   exact ⟨eq, fun k ↦ eq.iteratedFDerivWithin k⟩
+
+section ObserverRechart
+
+open scoped TensorProduct
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+private local instance mtjObserverRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) :=
+  Submodule.closed_of_finiteDimensional _
+
+private noncomputable local instance mtjObserverSquareNormed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] : NormedAddCommGroup (SymmetricSquare V) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
+
+private theorem normalMean_observer_shape
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (y : E n) (hy : y ∈ d.target) (hit : d.symm y ∈ e.source)
+    (active : e (d.symm y) ∈ D.domain) :
+    let R := (e : M → E n) ∘ (d.symm : E n → M)
+    let Fd := F ∘ (d.symm : E n → M)
+    let N := (LinearMap.range (fderiv ℝ Fd y).toLinearMap)ᗮ
+    (∀ b : E k, D.frame (R y) b ∈ N) ∧
+      ∀ u v : E n,
+        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v))) =
+          σ⁻¹ • (D.frame (R y)).adjoint
+            (N.starProjection (fderiv ℝ (fderiv ℝ Fd) y u v)) := by
+  intro R Fd N
+  let Fe := F ∘ (e.symm : E n → M)
+  let Ne := (LinearMap.range (fderiv ℝ Fe (R y)).toLinearMap)ᗮ
+  let U := d.target ∩ (d.symm : E n → M) ⁻¹' e.source
+  have hU : IsOpen U := d.isOpen_inter_preimage_symm e.open_source
+  have hu : y ∈ U := ⟨hy, hit⟩
+  have hRy : R y ∈ e.target := e.map_source hit
+  have back : e.symm (R y) = d.symm y := e.left_inv hit
+  have ne : N = Ne := by
+    have obs := CriticalEmbedding.Installation.chart_firstJetNormal_eq F d hd y hy
+      ((hF (d.symm y)).mdifferentiableAt (by norm_num))
+    have own := CriticalEmbedding.Installation.chart_firstJetNormal_eq F e he (R y) hRy
+      ((hF (e.symm (R y))).mdifferentiableAt (by norm_num))
+    rw [back] at own
+    exact obs.trans own.symm
+  refine ⟨?_, ?_⟩
+  · intro b
+    rw [ne]
+    exact D.normal (R y) active b
+  · intro u v
+    have rep : Fd =ᶠ[𝓝 y] Fe ∘ R := by
+      filter_upwards [hU.mem_nhds hu] with t ht
+      change F (d.symm t) = F (e.symm (e (d.symm t)))
+      rw [e.left_inv ht.2]
+    have smoothFe : ContDiffAt ℝ 2 Fe (R y) :=
+      ((hF (e.symm (R y))).comp (R y)
+        ((contMDiffAt_symm_of_mem_maximalAtlas he hRy).of_le (by simp))).contDiffAt
+    have smoothR : ContDiffAt ℝ 2 R y :=
+      ((maximalTransition_contDiffOn he hd).contDiffAt (hU.mem_nhds hu)).of_le (by simp)
+    have kill (t : E n) : N.starProjection (fderiv ℝ Fe (R y) t) = 0 := by
+      rw [ne]
+      exact Submodule.starProjection_orthogonal_apply_eq_zero
+        (show fderiv ℝ Fe (R y) t ∈ LinearMap.range (fderiv ℝ Fe (R y)).toLinearMap from
+          ⟨t, rfl⟩)
+    have projected : N.starProjection (fderiv ℝ (fderiv ℝ Fd) y u v) =
+        Ne.starProjection (fderiv ℝ (fderiv ℝ Fe) (R y) (fderiv ℝ R y u) (fderiv ℝ R y v)) := by
+      calc
+        _ = N.starProjection (fderiv ℝ (fderiv ℝ (Fe ∘ R)) y u v) := by
+          rw [rep.fderiv.fderiv_eq]
+        _ = N.starProjection
+            (fderiv ℝ (fderiv ℝ Fe) (R y) (fderiv ℝ R y u) (fderiv ℝ R y v)) :=
+          GlobalEmbedding.Paper.projected_hessian_chain Fe R N.starProjection y smoothFe smoothR kill u v
+        _ = _ := by rw [ne]
+    rw [projected]
+    exact D.shape (R y) active (fderiv ℝ R y u) (fderiv ℝ R y v)
+
+/-- A genuine local normal-mean model in the observing chart represents the same placed field.
+The original row, frame and degree-zero forcing are transported through the same two chart slots. -/
+theorem NormalMeanChart.exists_observer_active_reading
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (P : QuarticMeanField n M)
+    (germ : ∀ p ∈ D.domain, P.field ∘ (e.symm : E n → M) =ᶠ[𝓝 p] D.position)
+    (ann : ∀ p ∈ D.domain, ∀ q ∈ (D.row p).ker, D.forcing p q = 0)
+    (z : E n) (hz : z ∈ d.target) (hit : d.symm z ∈ e.source)
+    (active : e (d.symm z) ∈ D.domain) :
+    let R := (e : M → E n) ∘ (d.symm : E n → M)
+    ∃ (D' : NormalMeanChart S k F d σ) (O : Set (E n)),
+      IsOpen O ∧ z ∈ O ∧ O ⊆ D'.domain ∧ D'.stress = D.stress ∧
+      D'.frame = D.frame ∘ R ∧ D'.metric = D.metric ∘ R ∧
+      (∀ y ∈ D'.domain, d.symm y ∈ e.source ∧ R y ∈ D.domain) ∧
+      (∀ y ∈ D'.domain, ∀ u v : E n,
+        D'.row y (D.stress.symm (symmetricSquareProduct (E n) u v)) =
+        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v)))) ∧
+      EqOn (P.field ∘ (d.symm : E n → M)) D'.position O ∧
+      (∀ y ∈ O, ∀ q ∈ (D'.row y).ker, D'.forcing y q = 0) ∧
+      (∀ u v : E n, EqOn
+        (fun y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v)))
+        (fun y ↦ D.forcing (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v)))) O) ∧
+      NormalMeanReading F d σ P O
+        (fun u v y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v))) := by
+  classical
+  intro R
+  let U₀ := d.target ∩ (d.symm : E n → M) ⁻¹' e.source
+  have open₀ : IsOpen U₀ := d.isOpen_inter_preimage_symm e.open_source
+  have reg₀ : ContDiffOn ℝ ∞ R U₀ := maximalTransition_contDiffOn he hd
+  let U := U₀ ∩ R ⁻¹' D.domain
+  have openU : IsOpen U := reg₀.continuousOn.isOpen_inter_preimage open₀ D.openDomain
+  have center : z ∈ U := ⟨⟨hz,hit⟩,active⟩
+  have reg : ContDiffOn ℝ ∞ R U := reg₀.mono Set.inter_subset_left
+  have maps : MapsTo R U D.domain := fun _ hy ↦ hy.2
+  obtain ⟨χ,V,hχ,compactχ,tsχ,_,openV,centerV,one⟩ :=
+    Smoothing.exists_buffer_cutoff (inner := ({z} : Set (E n))) isCompact_singleton openU
+      (Set.singleton_subset_iff.mpr center)
+  let O := U ∩ V
+  let C : S ≃L[ℝ] SymmetricSquare (E n) := D.stress.toContinuousLinearEquiv
+  let J (y : E n) : S →L[ℝ] S := C.symm.toContinuousLinearMap.comp
+    ((symmetricSquareMapL (fderiv ℝ R y)).comp C.toContinuousLinearMap)
+  have dr : ContDiffOn ℝ ∞ (fderiv ℝ R) U :=
+    reg.fderiv_of_isOpen openU (m := ∞) (by simp)
+  have lifted : ContDiffOn ℝ ∞ (fun y ↦ symmetricSquareMapL (fderiv ℝ R y)) U :=
+    (smooth_symmetric_square_transport (E := E n) (F := E n) (n := ∞)).comp_contDiffOn dr
+  have jSmooth : ContDiffOn ℝ ∞ J U :=
+    (contDiffOn_const (c := C.symm.toContinuousLinearMap)).clm_comp
+      (lifted.clm_comp (contDiffOn_const (c := C.toContinuousLinearMap)))
+  have jPure (y u v : E n) :
+      J y (D.stress.symm (symmetricSquareProduct (E n) u v)) =
+        D.stress.symm (symmetricSquareProduct (E n) (fderiv ℝ R y u) (fderiv ℝ R y v)) := by
+    change D.stress.symm (symmetricSquareMapL (fderiv ℝ R y)
+      (D.stress (D.stress.symm _))) = _
+    rw [D.stress.apply_symm_apply, symmetricSquareMapL_product]
+  have jOnto (y : E n) (hy : y ∈ U) : Function.Surjective (J y) := by
+    let back := (d : M → E n) ∘ (e.symm : E n → M)
+    let U₁ := e.target ∩ (e.symm : E n → M) ⁻¹' d.source
+    have open₁ : IsOpen U₁ := e.isOpen_inter_preimage_symm d.open_source
+    have h₁ : R y ∈ U₁ := by
+      refine ⟨e.map_source hy.1.2, ?_⟩
+      change e.symm (e (d.symm y)) ∈ d.source
+      rw [e.left_inv hy.1.2]
+      exact d.map_target hy.1.1
+    have rev : back (R y) = y := by
+      simp only [back,R,Function.comp_apply,e.left_inv hy.1.2,d.right_inv hy.1.1]
+    have revReg : ContDiffOn ℝ ∞ back U₁ := maximalTransition_contDiffOn hd he
+    have localId : R ∘ back =ᶠ[𝓝 (R y)] (id : E n → E n) :=
+      (open₁.mem_nhds h₁).mono fun p hp ↦ by
+        simp only [R,back,Function.comp_apply,d.left_inv hp.2,e.right_inv hp.1,id_eq]
+    have hr : DifferentiableAt ℝ R (back (R y)) := by
+      rw [rev]
+      exact (reg.contDiffAt (openU.mem_nhds hy)).differentiableAt (by simp)
+    have chain := fderiv_comp (R y) hr
+      ((revReg.contDiffAt (open₁.mem_nhds h₁)).differentiableAt (by simp))
+    rw [rev,localId.fderiv_eq,fderiv_id] at chain
+    intro q
+    refine ⟨D.stress.symm (symmetricSquareMapL (fderiv ℝ back (R y)) (D.stress q)), ?_⟩
+    change D.stress.symm (symmetricSquareMapL (fderiv ℝ R y)
+      (D.stress (D.stress.symm _))) = q
+    rw [D.stress.apply_symm_apply,symmetricSquareMapL_apply,symmetricSquareMapL_apply,
+      symmetricSquareMap_comp,chain.symm,symmetricSquareMap_id,D.stress.symm_apply_apply]
+  let D' : NormalMeanChart S k F d σ := {
+    domain := U
+    openDomain := openU
+    inside := fun _ hy ↦ hy.1.1
+    support := tsupport χ
+    compact := compactχ
+    buffered := tsχ
+    stress := D.stress
+    metric := D.metric ∘ R
+    row := fun y ↦ (D.row (R y)).comp (J y)
+    frame := D.frame ∘ R
+    forcing := fun y ↦ χ y • ((D.forcing (R y)).comp (J y))
+    metricSmooth := D.metricSmooth.comp reg maps
+    rowSmooth := (D.rowSmooth.comp reg maps).clm_comp jSmooth
+    frameSmooth := D.frameSmooth.comp reg maps
+    forcingSmooth := hχ.contDiffOn.smul ((D.forcingSmooth.comp reg maps).clm_comp jSmooth)
+    positive := fun y hy ↦ D.positive (R y) hy.2
+    onto := fun y hy ↦ (D.onto (R y) hy.2).comp (jOnto y hy)
+    vanishes := by
+      intro y _ hy
+      have off : χ y = 0 := (notMem_tsupport_iff_eventuallyEq.mp hy).eq_of_nhds
+      rw [off,zero_smul]
+    normal := fun y hy ↦ (normalMean_observer_shape D he hd hF y hy.1.1 hy.1.2 hy.2).1
+    shape := by
+      intro y hy u v
+      change D.row (R y) (J y (D.stress.symm (symmetricSquareProduct (E n) u v))) = _
+      rw [jPure]
+      exact (normalMean_observer_shape D he hd hF y hy.1.1 hy.1.2 hy.2).2 u v }
+  have placeAnn (y : E n) (hy : y ∈ O) (q : S) (hq : q ∈ (D'.row y).ker) :
+      D'.forcing y q = 0 := by
+    have oldKer : J y q ∈ (D.row (R y)).ker := hq
+    change χ y • (D.forcing (R y) (J y q)) = 0
+    rw [ann (R y) hy.1.2 (J y q) oldKer,smul_zero]
+  have samePos : EqOn (P.field ∘ (d.symm : E n → M)) D'.position O := by
+    intro y hy
+    have coeff : metricRowCoefficient (D'.metric y) (D'.row y) (D'.forcing y) =
+        metricRowCoefficient (D.metric (R y)) (D.row (R y)) (D.forcing (R y)) := by
+      apply ContinuousLinearMap.ext
+      intro p
+      obtain ⟨q,rfl⟩ := D'.onto y hy.1 p
+      rw [D'.recovered_of_annihilates hy.1 q (placeAnn y hy)]
+      change (χ y • ((D.forcing (R y)).comp (J y))) q =
+        metricRowCoefficient (D.metric (R y)) (D.row (R y)) (D.forcing (R y))
+          (D.row (R y) (J y q))
+      rw [one hy.2,one_smul]
+      exact (D.recovered_of_annihilates hy.1.2 (J y q) (ann (R y) hy.1.2)).symm
+    have coeff' : D'.coefficient y = D.coefficient (R y) :=
+      congrArg (fun t : StrongDual ℝ (E k) ↦ (-1/2 : ℝ) • t) coeff
+    change P.field (d.symm y) =
+      D.frame (R y) ((InnerProductSpace.toDual ℝ (E k)).symm (D'.coefficient y))
+    rw [coeff']
+    have val := (germ (R y) hy.1.2).eq_of_nhds
+    change P.field (e.symm (e (d.symm y))) = D.position (R y) at val
+    rw [e.left_inv hy.1.1.2] at val
+    exact val
+  refine ⟨D',O,openU.inter openV,⟨center,centerV (Set.mem_singleton z)⟩,
+    Set.inter_subset_left,rfl,rfl,rfl,(fun _ hy ↦ ⟨hy.1.2,hy.2⟩),?_,samePos,placeAnn,?_,
+    NormalMeanReading.active D' Set.inter_subset_left samePos placeAnn⟩
+  · intro y _ u v
+    change D.row (R y) (J y (D.stress.symm (symmetricSquareProduct (E n) u v))) = _
+    rw [jPure]
+  · intro u v y hy
+    change χ y • D.forcing (R y) (J y (D.stress.symm (symmetricSquareProduct (E n) u v))) = _
+    rw [one hy.2,one_smul,jPure]
+
+/-- The same finite placed normal family has genuine readings in every observing chart.
+Each observation uses one common open window, including when the finite family is empty. -/
+theorem exists_observer_normal_readings_of_placed
+    {n cnt : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (owner : Fin cnt → OpenPartialHomeomorph M (E n))
+    (maximal : ∀ a, owner a ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) F (owner a) σ)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (owner a).symm '' (D a).support)
+    (germ : ∀ a y, y ∈ (D a).domain →
+      (means a).field ∘ ((owner a).symm : E n → M) =ᶠ[𝓝 y] (D a).position)
+    (ann : ∀ a y, y ∈ (D a).domain →
+      ∀ q ∈ ((D a).row y).ker, (D a).forcing y q = 0)
+    (d : OpenPartialHomeomorph M (E n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (z : E n) (hz : z ∈ d.target) :
+    ∃ (O : Set (E n)) (read : Fin cnt → E n → E n → E n → ℝ),
+      IsOpen O ∧ z ∈ O ∧ O ⊆ d.target ∧
+        ∀ a, NormalMeanReading F d σ (means a) O (read a) := by
+  classical
+  have localRead (a : Fin cnt) :
+      ∃ (U : Set (E n)) (read : E n → E n → E n → ℝ), IsOpen U ∧ z ∈ U ∧
+        ∀ W ⊆ U, NormalMeanReading F d σ (means a) W read := by
+    by_cases present : d.symm z ∈ tsupport (means a).field
+    · obtain ⟨p, hp, hpx⟩ := support a present
+      have domainMem : p ∈ (D a).domain := (D a).buffered hp
+      have targetMem : p ∈ (owner a).target := (D a).inside domainMem
+      have ownerMem : d.symm z ∈ (owner a).source := by
+        rw [← hpx]
+        exact (owner a).map_target targetMem
+      have activeMem : (owner a) (d.symm z) ∈ (D a).domain := by
+        rw [← hpx, (owner a).right_inv targetMem]
+        exact domainMem
+      obtain ⟨D', U, hU, hzU, inU, _, _, _, _, _, same, kill, _, _⟩ :=
+        (D a).exists_observer_active_reading (maximal a) hd hF (means a)
+          (germ a) (ann a) z hz ownerMem activeMem
+      refine ⟨U, (fun u v y ↦ D'.forcing y (D'.stress.symm
+        (symmetricSquareProduct (E n) u v))), hU, hzU, ?_⟩
+      intro W hW
+      exact NormalMeanReading.active D' (hW.trans inU)
+        (fun _ hy ↦ same (hW hy)) (fun y hy ↦ kill y (hW hy))
+    · let U := d.target ∩ (d.symm : E n → M) ⁻¹' (tsupport (means a).field)ᶜ
+      have hU : IsOpen U :=
+        d.isOpen_inter_preimage_symm (isClosed_tsupport (means a).field).isOpen_compl
+      refine ⟨U, (fun _ _ _ ↦ 0), hU, ⟨hz, present⟩, ?_⟩
+      intro W hW
+      exact NormalMeanReading.inactive (fun _ hy ↦ (hW hy).2)
+  choose U read hOpen hMem shrink using localRead
+  refine ⟨d.target ∩ ⋂ a, U a, read, d.open_target.inter (isOpen_iInter_of_finite hOpen),
+    ⟨hz, Set.mem_iInter.mpr hMem⟩, Set.inter_subset_left, ?_⟩
+  intro a
+  exact shrink a _ (fun _ hy ↦ Set.mem_iInter.mp hy.2 a)
+
+end ObserverRechart
 
 
 end CriticalEmbedding.Endpoint
