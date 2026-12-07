@@ -1,0 +1,75 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:30:01Z",
+  "commit_sha": "34ffc8ec9f3432531a12d8cb43802476707d6295",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.FundedWindowFirsts",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianRecursion"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.elected_terminal_receiver_payments",
+    "CriticalEmbedding.Endpoint.receiverPlan_firsts_of_elected",
+    "CriticalEmbedding.Endpoint.nonzero_receiver_invoice",
+    "CriticalEmbedding.Endpoint.elected_funded_firsts",
+    "CriticalEmbedding.Endpoint.paidCopies_strength",
+    "CriticalEmbedding.Endpoint.registeredTerminalFourier_public",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.entryTaylor_eval",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.conjugate_drift_of_interpolation",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finite_forcing_degrees",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.actual_stress_transport_coefficients",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.waveValue_eq_surviving_tails",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.physical_kernel_transport_factor",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.divided_ray_entry_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.divided_matrix_entry_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/FundedWindowFirsts.lean": {
+      "bytes": 56615,
+      "git_blob_sha": "d2832f5634c088001ab10c18075e910597b5b7f9"
+    },
+    "CriticalEmbedding/Endpoint/PrimaryGaussianRecursion.lean": {
+      "bytes": 50313,
+      "git_blob_sha": "71419debbdfc5fef33a58024206e6f22a28686ee"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.FundedWindowFirsts CriticalEmbedding.Endpoint.PrimaryGaussianRecursion",
+      "exit_code": 1,
+      "duration_sec": 446.43,
+      "output_bytes": 1369055
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 465.08
+}
