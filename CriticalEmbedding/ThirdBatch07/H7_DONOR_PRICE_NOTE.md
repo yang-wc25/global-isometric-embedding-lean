@@ -250,3 +250,71 @@ The useful second C discount requires the same ordinary paying name and A_C e_j=
 For an actual divided reader difference R=(L1−L0)/μ with price D_C, the additional same-donor Hessian has price μ(2^J)² D_C B_j(M_U+3tQ_j)/(2C). Obtaining D_C through WPR1 requires all old frame columns' true whole-O normality and grade-J O/O prices, in the same nativeScale or after a genuine scale conversion. Any κ rescaling requires a genuine whole-O ceiling uniform over all later parameters before choosing κ and μ≤κ. This reader-change term is separate from the existing old raw-Hessian tangential leakage, whose 1/L physical normalization equals s/μ when μ=Ls. Full application conditions, original notes, corrections and source reviews are retained in the new candidate packet. All original geometric assembly ownership and native gates remain open.
 
 The old bare paying column includes its complete previous polar/rotation history. Its initial birth width alone cannot price that final field; use the last old width or a genuinely paid alternative. A terminal-width cutoff may carry physical derivative price proportional to r/s and cannot silently be treated as a fixed Q in tQ. Existing prior_field/previous_width_positiveJets and polar-difference interfaces expose these actual upstream inputs; the supplemental old-column source review records their scope.
+
+## Phase 2: the same donor under the actual terminal reader
+
+This continues DH1 into the existing I02c/H7 assembly. The sole new production module is
+`CriticalEmbedding/ThirdBatch07/StrongDonorHessian.lean`; its public name is
+`CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets`.
+The following exact context and statement are frozen before the implementation.
+The initial candidate and its public axiom query still require the existing Colab gate.
+
+```lean
+import CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks
+
+noncomputable section
+open Set
+open scoped Topology ContDiff
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Installation.DonorGramJets
+open CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets
+
+variable {n N q : ℕ}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+local notation "W" => EuclideanSpace ℝ (Fin q)
+
+theorem CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets
+    (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (μ C t A B Q M_U D_C : ℝ) (hμ : 0 < μ) (hC : 0 < C)
+    (b : D → ℝ) (U : D → V) (L₀ L₁ : D → V →L[ℝ] W) (u₀ : W)
+    (hb : JetBudget (J+2) nativeScale O S b B)
+    (hU : ContDiffOn ℝ (J+2 : ℕ) U O)
+    (hdU : positiveJets (J+1) S U (t*Q))
+    (hL₀ : JetBudget J nativeScale O S L₀ A)
+    (hrow : ∀ x ∈ O ∩ tsupport b, L₀ x (U x) = C⁻¹ • u₀)
+    (hvalue : ∀ x ∈ S, ‖U x‖ ≤ M_U)
+    (hD : JetBudget J nativeScale O S (fun x => μ⁻¹ • (L₁ x - L₀ x)) D_C) :
+    let Z := DonorJets.position U b μ C
+    JetBudget J nativeScale O S
+      (fun x => μ⁻¹ •
+        ((ContinuousLinearMap.compL ℝ D V W (L₁ x)).comp
+          (fderiv ℝ (fderiv ℝ Z) x)))
+      (B*‖u₀‖/(2*C^2) + 3*((2:ℝ)^J)^2*A*B*(t*Q)/(2*C)
+        + 4*μ*((2:ℝ)^J)^2*D_C*B*max M_U (t*Q)/(2*C))
+```
+
+The data concern one actual donor `Z` and the actual divided difference of its two readers.
+The new conclusion is the complete tensor jet budget under `L₁`, not a budget for an
+unrelated representative. The old supported identity is still required only for `L₀`.
+The original reference-reader theorem keeps its original statement: no zero-order bound
+on `U` is added to that theorem. The terminal assembly has the explicit value bound it
+needs for the reader-change term. Since `hdU` implies `0 ≤ t*Q`,
+`max M_U (t*Q)` is nonnegative even when `S` is empty; no separate sign of `M_U`,
+`t`, or `Q`, and no extra regularity hypothesis on `L₁`, is required.
+
+The existing dependency chain is DH1 for the unchanged old-reader contribution, then
+the actual `U` full jet budget through `J+2`, `JetBudget.smul` and
+`JetBudget.const_smul` for the same `Z`, `hessian_slot_jets` and
+`JetBudget.bilinear` for the actual divided reader difference, and
+`vector_tensor_jet_bound` plus `JetBudget.add` for the terminal tensor.
+The identity `2^(J+2) = 4*2^J` gives the stated coarse constant directly.
+There is no separate optimized four-term lemma. These are proof steps inside this
+single mainline assembly, not new peripheral public nodes.
+
+To apply this to the paper, the original I02/H7 owner must obtain the column value bound,
+old positive jets, supported reference row and divided final-reader budget from the same
+installed map and history. The pre-C leading coefficient and post-C constants retain
+their original order of choice. This head does not supply that geometric history,
+the final scalar summation, or the unconditional global theorem.
