@@ -11,6 +11,7 @@ import CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
 import CriticalEmbedding.Incidence.JointJetFamily
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
 
 /-! A relative homotopy with a single finite space of perturbation parameters. -/
 
@@ -1072,5 +1073,145 @@ theorem exists_transverse_normal_bundle_homotopy
   obtain ⟨v, hv⟩ := hmem
   refine ⟨v, Subtype.ext ?_⟩
   exact (DFunLike.congr_fun hD v).symm.trans hv
+
+open Bundle GlobalEmbedding.Paper in
+/-- The full real-time zero set of a transverse normal homotopy is a smooth curve.
+Its inclusion identifies its tangent at each zero with the kernel of the ambient derivative. -/
+theorem exists_normal_homotopy_zero_set_manifold
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] (i : M → E (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) i x)) :
+    let I := 𝓘(ℝ, E n)
+    let Im := (𝓘(ℝ, ℝ)).prod I
+    let K := Phase1.KernelAtlasModel (E (2 * n)) (StrongDual ℝ (E n))
+    let ν := fun x : M ↦ ↥(normalSpace (I := I) i x)
+    let p := Phase1.immersionNormalPrebundle (I := I) i hi hinj
+    letI := p.totalSpaceTopology
+    letI := p.toFiberBundle
+    letI := p.toVectorBundle
+    ∀ S : ℝ → (x : M) → ν x,
+      ContMDiff Im (I.prod 𝓘(ℝ, K)) ∞
+        (fun q : ℝ × M ↦ TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2)) →
+      (∀ t x, S t x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet →
+        Function.Surjective ((e.symmL ℝ x).comp (mvfderiv Im
+          (fun q : ℝ × M ↦ (e (TotalSpace.mk' K (E := ν) q.2 (S q.1 q.2))).2) (t, x)))) →
+      let Z : Set (ℝ × M) := {q | S q.1 q.2 = 0}
+      ∃ cs : ChartedSpace (E 1) ↥Z,
+        letI := cs
+        IsManifold 𝓘(ℝ, E 1) ∞ ↥Z ∧
+        ContMDiff 𝓘(ℝ, E 1) Im ∞ (Subtype.val : ↥Z → ℝ × M) ∧
+        ∀ z : ↥Z, Function.Injective (mfderiv 𝓘(ℝ, E 1) Im (Subtype.val : ↥Z → ℝ × M) z) ∧
+          (mfderiv 𝓘(ℝ, E 1) Im (Subtype.val : ↥Z → ℝ × M) z).toLinearMap.range =
+            (mvfderiv Im (fun q : ℝ × M ↦ (S q.1 q.2 : E (2 * n))) z.val).toLinearMap.ker := by
+  classical
+  intro I Im K ν p
+  let _ := p.totalSpaceTopology
+  let _ := p.toFiberBundle
+  let _ := p.toVectorBundle
+  let _ : p.IsContMDiff I ∞ := Phase1.immersionNormalPrebundle_isContMDiff (I := I) i hi hinj
+  let _ := p.contMDiffVectorBundle (n := ∞) I
+  intro S hσ hreg Z
+  let σ (q : ℝ × M) : TotalSpace K ν := TotalSpace.mk' K q.2 (S q.1 q.2)
+  let G (q : ℝ × M) : E (2 * n) := S q.1 q.2
+  change ContMDiff Im (I.prod 𝓘(ℝ, K)) ∞ σ at hσ
+  have hE : Module.finrank ℝ (E n) = n := finrank_euclideanSpace_fin
+  have hK : Module.finrank ℝ K = n := by
+    let d : Module.Dual ℝ (E n) ≃ₗ[ℝ] StrongDual ℝ (E n) := LinearMap.toContinuousLinearMap
+    have hd : Module.finrank ℝ (StrongDual ℝ (E n)) = n :=
+      d.symm.finrank_eq.trans (Subspace.dual_finrank_eq.trans hE)
+    change Module.finrank ℝ (Fin (Module.finrank ℝ (E (2 * n)) -
+      Module.finrank ℝ (StrongDual ℝ (E n))) → ℝ) = n
+    rw [Module.finrank_fin_fun, finrank_euclideanSpace_fin, hd]
+    omega
+  have htime : Module.finrank ℝ (ℝ × E n) = 1 + n := by
+    rw [Module.finrank_prod, Module.finrank_self, hE]
+  have hone : Module.finrank ℝ (E 1) = 1 := finrank_euclideanSpace_fin
+  have hdim : Module.finrank ℝ (ℝ × E n) = Module.finrank ℝ K + Module.finrank ℝ (E 1) := by
+    rw [htime, hK, hone, Nat.add_comm]
+  have hlocal (z : ↥Z) : ∃ U : Set (ℝ × M), ∃ φ : ℝ × M → K,
+      IsOpen U ∧ z.val ∈ U ∧ ContMDiffOn Im 𝓘(ℝ, K) ∞ φ U ∧
+      Function.Surjective (mvfderiv Im φ z.val) ∧ ∀ q ∈ U, q ∈ Z ↔ φ q = 0 := by
+    let e := trivializationAt K ν z.val.2
+    let φ (q : ℝ × M) := (e (σ q)).2
+    have hb : z.val.2 ∈ e.baseSet := mem_baseSet_trivializationAt K ν _
+    refine ⟨σ ⁻¹' e.source, φ, e.open_source.preimage hσ.continuous,
+      e.mem_source.mpr hb, ?_, ?_, ?_⟩
+    · exact ((Bundle.Trivialization.contMDiffOn_iff (e := e) (IB := I) (IM := Im)
+        (n := ∞) (Set.mapsTo_preimage σ e.source)).mp hσ.contMDiffOn).2
+    · let c := e.continuousLinearEquivAt ℝ z.val.2 hb
+      have hsur : Function.Surjective ((e.symmL ℝ z.val.2).comp (mvfderiv Im φ z.val)) :=
+        hreg z.val.1 z.val.2 z.property e hb
+      rw [← e.symm_continuousLinearEquivAt_eq' (R := ℝ) hb] at hsur
+      intro k
+      obtain ⟨v, hv⟩ := hsur (c.symm k)
+      exact ⟨v, c.symm.injective hv⟩
+    · intro q hq
+      change (σ q).2 = 0 ↔ (e (σ q)).2 = 0
+      rw [← e.continuousLinearEquivAt_apply' (R := ℝ) (σ q) hq]
+      exact (ContinuousLinearEquiv.map_eq_zero_iff _).symm
+  obtain ⟨cs, hman, hval, hvalinj⟩ :=
+    exists_chartedSpace_of_locally_regular_zero_set (I := Im) (F := K) (K := E 1) Z hdim hlocal
+  letI : ChartedSpace (E 1) ↥Z := cs
+  letI : IsManifold 𝓘(ℝ, E 1) ∞ ↥Z := hman
+  have ht : ContMDiff (I.prod 𝓘(ℝ, K)) (I.prod 𝓘(ℝ, E (2 * n))) ∞
+      (fun w : TotalSpace K ν ↦ TotalSpace.mk' (E (2 * n)) (E := Bundle.Trivial M (E (2 * n)))
+        w.proj (w.2 : E (2 * n))) :=
+    contMDiff_normalTotalInclusion (n := n) i hi hinj
+  have hinc : ContMDiff (I.prod 𝓘(ℝ, K)) 𝓘(ℝ, E (2 * n)) ∞
+      (fun w : TotalSpace K ν ↦ (w.2 : E (2 * n))) :=
+    fun w ↦ (Bundle.contMDiffAt_totalSpace.mp (ht w)).2
+  have hG : ContMDiff Im 𝓘(ℝ, E (2 * n)) ∞ G := hinc.comp hσ
+  have hzero : G ∘ (Subtype.val : ↥Z → ℝ × M) = fun _ ↦ (0 : E (2 * n)) := by
+    funext z
+    exact congrArg (fun u : ν z.val.2 ↦ (u : E (2 * n))) z.property
+  refine ⟨cs, hman, hval, ?_⟩
+  intro z
+  refine ⟨hvalinj z, ?_⟩
+  let A := (mvfderiv Im G z.val).toLinearMap
+  let B := (mfderiv 𝓘(ℝ, E 1) Im (Subtype.val : ↥Z → ℝ × M) z).toLinearMap
+  change B.range = A.ker
+  have hchain := mvfderiv_comp (f := (Subtype.val : ↥Z → ℝ × M)) (g := G) z
+    ((hG z.val).mdifferentiableAt (by simp)) ((hval z).mdifferentiableAt (by simp))
+  rw [hzero, mvfderiv_const] at hchain
+  have hle : B.range ≤ A.ker := by
+    rintro _ ⟨v, rfl⟩
+    exact DFunLike.congr_fun hchain.symm v
+  let x := z.val.2
+  let e := trivializationAt K ν x
+  have he : x ∈ e.baseSet := mem_baseSet_trivializationAt K ν x
+  let D := (e.symmL ℝ x).comp (mvfderiv Im (fun q ↦ (e (σ q)).2) z.val)
+  have hsur : Function.Surjective D := hreg z.val.1 x z.property e he
+  have hD : mvfderiv Im G z.val = (normalSpace (I := I) i x).subtypeL.comp D :=
+    mvfderiv_bundleMap_apply_at_param_zero (I := I) (IY := Im) (F := K) (E := ν)
+      (Z := E (2 * n)) (y := z.val) e (fun y ↦ (normalSpace (I := I) i y).subtypeL) σ
+      he z.property ((hσ z.val).mdifferentiableAt (by simp))
+      ((hinc (TotalSpace.mk' K x (0 : ν x))).mdifferentiableAt (by simp))
+  have hRange : A.range = normalSpace (I := I) i x := by
+    apply le_antisymm
+    · rintro _ ⟨v, rfl⟩
+      change mvfderiv Im G z.val v ∈ normalSpace (I := I) i x
+      rw [hD]
+      exact (D v).property
+    · intro u hu
+      obtain ⟨v, hv⟩ := hsur ⟨u, hu⟩
+      refine ⟨v, (DFunLike.congr_fun hD v).trans ?_⟩
+      exact congrArg (fun w : ν x ↦ (w : E (2 * n))) hv
+  have hν := immersion_normal_rank (I := I) i x (hinj x)
+  change Module.finrank ℝ (ν x) = 2 * n - Module.finrank ℝ (E n) at hν
+  have hR : Module.finrank ℝ A.range = n := by
+    rw [hRange]
+    change Module.finrank ℝ (ν x) = n
+    omega
+  have hT : Module.finrank ℝ (TangentSpace Im z.val) = 1 + n :=
+    (tangentSpaceCastModel Im z.val).toLinearEquiv.finrank_eq.trans htime
+  have hZ : Module.finrank ℝ (TangentSpace 𝓘(ℝ, E 1) z) = 1 :=
+    (tangentSpaceCastModel 𝓘(ℝ, E 1) z).toLinearEquiv.finrank_eq.trans hone
+  have hrank := A.finrank_range_add_finrank_ker
+  rw [hR, hT] at hrank
+  apply Submodule.eq_of_le_of_finrank_eq hle
+  rw [LinearMap.finrank_range_of_inj (f := B) (hvalinj z), hZ]
+  omega
 
 end CriticalEmbedding.NewBatch10
