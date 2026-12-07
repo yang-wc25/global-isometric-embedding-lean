@@ -1,0 +1,90 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T21:20:26Z",
+  "commit_sha": "592fccc58de39837333e7123f99fde3bdb003fd7",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 24,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeGlobalThom",
+    "CriticalEmbedding.Coefficients.NativeOriginalGraphSelection",
+    "CriticalEmbedding.Coefficients.RelativeVerticalVanishing",
+    "CriticalEmbedding.Coefficients.NativeCubicLabelBudget",
+    "CriticalEmbedding.Coefficients.RewrittenMaterialFrame",
+    "CriticalEmbedding.Coefficients.FundedScoreRelations"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.NestedThomLiftBoundary.liftChain_augmentation",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.elected_lift_homology_isIso",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.elected_evaluation_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_kernel_graphs",
+    "CriticalEmbedding.Coefficients.RelativeCarrierResolution.original_relative_below",
+    "CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFundedScoreSynthesis"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    },
+    "CriticalEmbedding/Coefficients/NativeOriginalGraphSelection.lean": {
+      "bytes": 10057,
+      "git_blob_sha": "b89f57f959cf5679c8cfbb36c1d434054f83e974"
+    },
+    "CriticalEmbedding/Coefficients/RelativeVerticalVanishing.lean": {
+      "bytes": 2473,
+      "git_blob_sha": "c4f81c01223db977c640cc3269e37e28bfbd95be"
+    },
+    "CriticalEmbedding/Coefficients/NativeCubicLabelBudget.lean": {
+      "bytes": 19379,
+      "git_blob_sha": "20e255a3700a1f4d5173f2e8b8dea8f7bc24f653"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenMaterialFrame.lean": {
+      "bytes": 13783,
+      "git_blob_sha": "2a766c8f1f52cf2a439bd6103d00f67827b448d4"
+    },
+    "CriticalEmbedding/Coefficients/FundedScoreRelations.lean": {
+      "bytes": 24721,
+      "git_blob_sha": "9c1d9af92205ddb59dae94cb339f67c0e78e0193"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeGlobalThom CriticalEmbedding.Coefficients.NativeOriginalGraphSelection CriticalEmbedding.Coefficients.RelativeVerticalVanishing CriticalEmbedding.Coefficients.NativeCubicLabelBudget CriticalEmbedding.Coefficients.RewrittenMaterialFrame CriticalEmbedding.Coefficients.FundedScoreRelations",
+      "exit_code": 1,
+      "duration_sec": 190.94,
+      "output_bytes": 738152
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 206.18
+}
