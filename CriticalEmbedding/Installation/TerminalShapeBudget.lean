@@ -365,15 +365,22 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
         (fderiv ℝ (nativePhase χ c s) y).smulRight
           ((fderiv ℝ (nativePhase χ c s) y).smulRight
             ((k⁻¹^2 * a₀ (pt y)) • primitiveCircle (nativePhase χ c s y) (E₀ (pt y)) (F₀ (pt y)))) := by
-      ext v w
+      apply ContinuousLinearMap.ext
+      intro v
+      apply ContinuousLinearMap.ext
+      intro w
       rw [der, show nativePhase χ c s y = k * nativePhase (p.phase a.1) c s y from native_multiple _ _ _ _ _]
       change ξ v • (ξ w • (a₀ (pt y) • v₀)) =
         (k * ξ v) • ((k * ξ w) • ((k⁻¹^2 * a₀ (pt y)) • v₀))
       simp only [smul_smul]
       apply congrArg (fun z : ℝ => z • v₀)
       field_simp [show k ≠ 0 from physicalMode_ne a.2] <;> ring
+    have pos : shapeModePosition p c s a =
+        circlePosition (a₀ ∘ pt) (nativePhase χ c s) (E₀ ∘ pt) (F₀ ∘ pt) (k⁻¹^2) := by
+      funext z
+      dsimp only [shapeModePosition,a₀,pt,E₀,F₀,T,u,k,χ,Function.comp_apply] <;> rfl
     change _ - shapeModeAcceleration p c s a y = _ - _
-    rw [hb]
+    rw [pos,hb]
   have hsmall : JetBudget J nativeScale O S err ((1+abs (k⁻¹^2) * A)*t) := by
     refine JetBudget.le (show JetBudget J nativeScale O S err (abs (k⁻¹^2) * A*((s:ℝ)/r)) from
       ⟨hreg,source.2⟩) ?_
@@ -562,7 +569,10 @@ private theorem packetAcceleration_installed_apply (T : TerminalFourierData sReg
           ξ v • (ξ w • (χ • primitiveCircle (physicalMode h * (φ x / (s:ℝ)))
             (p.transport (.inr m) x (if h=0 then -g • U else 0))
             (p.transport (.inr m) x 0))) := by
-      have mask : p.mask (.inr m) x = χ := rfl
+      have mask : p.mask (.inr m) x = χ := by
+        change (InstalledPacket.packet T data Q axis).mask (.inr m) x = data.cutoff m.2.1 x
+        rcases m with ⟨j,site,mode,b⟩
+        dsimp only [InstalledPacket.packet] <;> rfl
       have cosSlot : (p.accel (.inr m) x).1 h = (if h = 0 then -g • U else 0) := by
         by_cases z : h = 0 <;> simp only [p,InstalledPacket.packet,z,ite_true,ite_false,U,g]
       have sinSlot : (p.accel (.inr m) x).2 h = 0 := rfl
