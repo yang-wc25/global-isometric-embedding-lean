@@ -1,0 +1,33 @@
+$ lake build CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
+[exit=0 duration=4.12s]
+✔ [2530/2530] Built CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv (2.3s)
+Build completed successfully (2530 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=2.57s]
+@Manifold.IsSubmersionAt.of_surjective_mfderiv : ∀ {𝕜 : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [IsRCLikeNormedField 𝕜] {E : Type u_1} {E'' : Type u_3} {H : Type u_4} {G : Type u_5} {M : Type u_6} {N : Type u_7}
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace 𝕜 E] [CompleteSpace E] [inst_5 : NormedAddCommGroup E'']
+  [inst_6 : NormedSpace 𝕜 E''] [FiniteDimensional 𝕜 E''] [inst_8 : TopologicalSpace H] [inst_9 : TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 E'' G} [inst_10 : TopologicalSpace M]
+  [inst_11 : ChartedSpace H M] [inst_12 : TopologicalSpace N] [inst_13 : ChartedSpace G N] {n : WithTop ℕ∞}
+  [I.Boundaryless] [IsManifold I n M] [IsManifold J n N] {f : M → N} {x : M},
+  1 ≤ n →
+    (∀ᶠ (y : M) in nhds x, ContMDiffAt I J n f y) →
+      Function.Surjective ⇑(mfderiv% f x) → Manifold.IsSubmersionAt I J n f x
+'Manifold.IsSubmersionAt.of_surjective_mfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted.submersionAt_of_surjective_mfderiv : ∀ {𝕜 : Type u_2}
+  [inst : NontriviallyNormedField 𝕜] {E : Type u_1} {E'' : Type u_3} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] [inst_3 : NormedAddCommGroup E''] [inst_4 : NormedSpace 𝕜 E''] {H : Type u_4}
+  {G : Type u_5} [inst_5 : TopologicalSpace H] [inst_6 : TopologicalSpace G] {I : ModelWithCorners 𝕜 E H}
+  {J : ModelWithCorners 𝕜 E'' G} {M : Type u_6} {N : Type u_7} [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H M]
+  [inst_9 : TopologicalSpace N] [inst_10 : ChartedSpace G N] {n : WithTop ℕ∞} [CompleteSpace 𝕜] [IsRCLikeNormedField 𝕜]
+  [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E''] [I.Boundaryless] [J.Boundaryless] [IsManifold I n M]
+  [IsManifold J n N] {f : M → N} {x : M},
+  1 ≤ n →
+    (∀ᶠ (y : M) in nhds x, ContMDiffAt I J n f y) →
+      Function.Surjective ⇑(mfderiv% f x) → Manifold.IsSubmersionAt I J n f x
+'MathlibExt.Geometry.Manifold.SubmersionOfSurjectiveMFDerivWanted.submersionAt_of_surjective_mfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
