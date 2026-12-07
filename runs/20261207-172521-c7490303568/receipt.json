@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:26:51Z",
+  "commit_sha": "d170315d1f0c2394fc4fce01607ee8e37870c58d",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 19,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.TerminalShapeBudget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualHeightWeakReader",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.sameHistoryTerminalWeakIsometry",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.sameHistoryTerminalWeakIsometry_spec",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_history_critical_terminal_weak_isometry",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_preterminal_extra_carried_columns",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.initialResidualColumn",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_initial_residual_column_width",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.referenceProjectedColumn",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.referenceProjectedColumn_spec",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_projected_reference_column_width",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.post_read_projected_reference_expansion",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.projected_reference_slot_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_masked_accelerations_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_carried_axes_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_history_residual_slot_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_uniform_installed_terminal_map_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_finite_terminal_position_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_packet_chart_phases_eq_seed",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_installed_terminal_map_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_funded_copy_contDiffAt",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_receiver_regularity_from_windows",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_residual_fourier_coordinate_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_terminal_entry",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_history_actual_residual_spray_slot_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_terminal_entry_early_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_finite_actual_preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_global_preterminal_installation",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_first_h2_prepaid_preterminal_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_first_h2_actual_four_part_preterminal",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_packet_hessian_prices",
+    "CriticalEmbedding.Installation.TerminalShapeBudget.exists_window_low_order_position_prices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/TerminalShapeBudget.lean": {
+      "bytes": 88242,
+      "git_blob_sha": "ae7f38c3a21c46c88506a681ef6a22f96c52babb"
+    },
+    "CriticalEmbedding/Installation/FiniteInstallationFamily.lean": {
+      "bytes": 736122,
+      "git_blob_sha": "ea1b0e8d96e6cf24c2ec7a6545e8f7ef41b1a077"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.TerminalShapeBudget CriticalEmbedding.Installation.FiniteInstallationFamily",
+      "exit_code": 1,
+      "duration_sec": 76.6,
+      "output_bytes": 293022
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 93.68
+}
