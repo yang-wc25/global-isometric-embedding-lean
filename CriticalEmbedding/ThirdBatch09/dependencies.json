@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: all 20 existing canonical nodes have actual native target and named standard-axiom acceptance recorded; 7 unused historical standalone checks remain archived/uncompiled. Unconditional Theorem1 and the repository-wide build remain OPEN; continue same-field upstream and consumer integration.",
+  "proof_status": "Phase 2: original 20 canonical nodes plus SLQ1 have actual native target and named standard-axiom acceptance. Original 7 unused historical standalone checks remain archived/uncompiled. SLQ2 same-module Banach extension has a registered interface/reuse DAG and no native execution yet. Unconditional Theorem1 and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2671,6 +2671,147 @@
         "placeholder_scan": [],
         "type_display_note": "The actual default type display contains 9 elisions; this record certifies the canonical build and public axioms without claiming a full expanded type print."
       }
+    },
+    {
+      "id": "T3.09.SLQ1",
+      "parent": "C: actual spatial lattice quadrature",
+      "file": "CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean",
+      "kind": "canonical whole spatial quadrature section",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7485266883",
+      "status": "canonical; actual target exit0 and complete named type/standard-axiom query exit0",
+      "public_name": "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound",
+      "dependencies": [
+        "globalEmbedding@3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b: GlobalEmbedding.Paper.schwartz_lattice_periodization_regular",
+        "globalEmbedding@3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b: GlobalEmbedding.Paper.schwartz_lattice_jet_majorant",
+        "mathlib@56a005855ea17e0b0958f73ec801ae140b0a1679: UnitAddTorus Fourier reconstruction, ZLattice norm p-series, real Fourier derivative bound, original-volume scalar change of variables"
+      ],
+      "micrograph": [
+        "standard integer lattice and coordinate equivalence",
+        "continuous quotient periodization of the same Schwartz function",
+        "explicit (0,1]^n fundamental-domain Fourier coefficient identity",
+        "uniform nonzero Fourier tail with m=N+n+1",
+        "constant-scalar Fourier rescaling and translated HasSum",
+        "zero frequency equals the original Euclidean volume integral",
+        "same-function norm error bounded by early C(n,N) times genuine derivative L1 price"
+      ],
+      "output": "For every n,N choose C>0 before any Schwartz f, mesh 0<delta<=1 or translation t. The error of delta^n times the full translated integer grid sum against the original integral is <= C*delta^N*sum_{j=0}^{N+n+1} integral norm(D^j f).",
+      "preserved_boundary_cases": [
+        "n=0",
+        "N=0",
+        "arbitrary translation",
+        "same original function at every lattice point",
+        "no replacement of the original Euclidean volume"
+      ],
+      "retained_inputs": [
+        "actual Schwartz function",
+        "positive mesh at most one"
+      ],
+      "remaining_obligations": [
+        "C supplies the actual angular-integrated physical function, original measure/Jacobian identity and uniform spatial L1 derivative prices",
+        "C identifies the same finite physical center grid and actual pointwise vanishing of omitted terms",
+        "Theorem1 and full repository build remain open"
+      ],
+      "canonical_file_present": true,
+      "proof_body_started": true,
+      "native_execution_count": 4,
+      "actual_type": "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound : ∀ (n N : ℕ),\n  ∃ C,\n    0 < C ∧\n      ∀ (f : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ) (δ : ℝ) (t : EuclideanSpace ℝ (Fin n)),\n        0 < δ →\n          δ ≤ 1 →\n            ‖δ ^ n • ∑' (z : Fin n → ℤ), f (t + δ • WithLp.toLp 2 fun i => ↑(z i)) -\n                  ∫ (x : EuclideanSpace ℝ (Fin n)), f x‖ ≤\n              C * δ ^ N *\n                ∑ j ∈ Finset.range (N + n + 1 + 1), ∫ (x : EuclideanSpace ℝ (Fin n)), ‖iteratedFDeriv ℝ j (⇑f) x‖",
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_native_exit": {
+        "target": 0,
+        "query": 0
+      },
+      "native_acceptance": {
+        "source_commit": "49b51df7c2653bf9179057fa59a328b724844e2e",
+        "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486157236",
+        "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486216141",
+        "receipt_ref": "86d842daca7e9244d59a8281371d492180a0b928",
+        "receipt_directory": "runs/20261207-150415-c7486157236",
+        "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
+        "build_exit": 0,
+        "build_duration_seconds": 8.04,
+        "query_exit": 0,
+        "query_duration_seconds": 3.82,
+        "actual_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "full_type_printed": true,
+        "current_canonical_source_matches": true
+      },
+      "prior_native_failures": [
+        {
+          "source": "b24db54263ab781430b4106eb7fe2fb7e8ca201e",
+          "reply": 7485727099,
+          "build_exit": 1,
+          "duration_seconds": 33.39
+        },
+        {
+          "source": "c7ac1fa0676e25fcebec94a375c086a10f666d0f",
+          "reply": 7485919747,
+          "build_exit": 1,
+          "duration_seconds": 33.5
+        },
+        {
+          "source": "8a9179359ec7f95d28854f696d67ff5787ecd673",
+          "reply": 7486108471,
+          "build_exit": 1,
+          "duration_seconds": 17.47
+        }
+      ]
+    },
+    {
+      "id": "T3.09.SLQ2",
+      "parent": "T3.09.SLQ1",
+      "file": "CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean",
+      "kind": "same canonical section: real Banach-valued quadrature",
+      "claim": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7486421245",
+      "status": "phase-one interface and reuse DAG registered; proof candidates being assembled; no native execution",
+      "planned_public_names": [
+        "CriticalEmbedding.Endpoint.exists_translated_lattice_quadrature_bound_banach"
+      ],
+      "dependencies": [
+        "T3.09.SLQ1",
+        "GlobalEmbedding.Paper.schwartz_lattice_jet_majorant",
+        "Mathlib real-to-complex linear isometry, postcomposition of Schwartz functions and genuine iterated derivatives",
+        "Mathlib ContinuousLinearMap.map_tsum and integral_comp_comm",
+        "Mathlib exists_dual_vector'' and norm_iteratedFDeriv_comp_left"
+      ],
+      "micrograph": [
+        "real scalar bound via norm-preserving complex embedding",
+        "absolute summability of the actual Banach-valued translated grid",
+        "unit dual functional passes through the same sum and original integral",
+        "unit dual projection does not increase any genuine derivative L1 price",
+        "norming dual functional reconstructs the actual Banach-valued error norm"
+      ],
+      "interface": "forall n N, exists C:Real, 0<C and forall (B:Type u) [NormedAddCommGroup B] [NormedSpace Real B] [CompleteSpace B], forall f:SchwartzMap (EuclideanSpace Real (Fin n)) B, delta:Real, t:EuclideanSpace Real (Fin n), 0<delta -> delta<=1 -> norm(delta^n smul tsum_z f(t+delta smul intVec(z)) - integral_x f(x)) <= C*delta^N*sum_{j=0}^{N+n+1} integral_x norm(iteratedFDeriv Real j f x).",
+      "retained_inputs": [
+        "actual Schwartz function into the stated real complete normed space",
+        "0<delta<=1"
+      ],
+      "preserved_boundary_cases": [
+        "zero Banach space",
+        "n=0",
+        "arbitrary translation",
+        "C selected before codomain B, function, mesh and translation"
+      ],
+      "remaining_obligations": [
+        "finish exact composition and native target/named-axiom acceptance",
+        "same physical source and uniform L1 prices remain C producers"
+      ],
+      "canonical_file_present": true,
+      "proof_body_started": true,
+      "native_execution_count": 0,
+      "actual_type": null,
+      "actual_axioms": null,
+      "actual_native_exit": null,
+      "public_declaration_present": false,
+      "source_integration_started": false
     }
   ],
   "additional_claims": [
@@ -2688,7 +2829,23 @@
     7472818205,
     7473569432,
     7474326814,
-    7474867564
+    7474867564,
+    {
+      "id": "T3.09.SLQ",
+      "scope": [
+        "CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean"
+      ],
+      "delegated_by": "C",
+      "delegation_comment": 7485266883,
+      "phase1_boundary_comment": 7485124408,
+      "scalar_publication_comment": 7485651654,
+      "scalar_acceptance_and_banach_interface_comment": 7486421245,
+      "nodes": [
+        "T3.09.SLQ1",
+        "T3.09.SLQ2"
+      ],
+      "limits": "No other C/B paths; existing physical grid choice, native source measure and spatial jet producers remain with their owners."
+    }
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",
@@ -2773,6 +2930,34 @@
       "same-field finite normal mean velocity prices at the actual receiver width",
       "actual joint source law, global primary placements and spatial quadrature",
       "original Q03/Q04, support/gluing and the unconditional Theorem1"
-    ]
+    ],
+    "spatial_mainline_acceptance": {
+      "source_commit": "49b51df7c2653bf9179057fa59a328b724844e2e",
+      "request": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486157236",
+      "reply": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2#issuecomment-7486216141",
+      "receipt_ref": "86d842daca7e9244d59a8281371d492180a0b928",
+      "receipt_directory": "runs/20261207-150415-c7486157236",
+      "target": "CriticalEmbedding.Endpoint.SpatialLatticeQuadrature",
+      "build_exit": 0,
+      "build_duration_seconds": 8.04,
+      "query_exit": 0,
+      "query_duration_seconds": 3.82,
+      "actual_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "placeholder_scan": [],
+      "full_type_printed": true,
+      "current_canonical_source_matches": true
+    },
+    "expanded_scope": {
+      "original_claimed_nodes": 27,
+      "additional_mainline_nodes": 2,
+      "accepted_canonical_nodes": 21,
+      "pending_mainline_nodes": 1,
+      "historical_unused_checks": 7,
+      "issue": 7486421245
+    }
   }
 }
