@@ -1,0 +1,10 @@
+import CriticalEmbedding.ThirdBatch09.ScheduledChartJets
+
+set_option pp.all true
+set_option pp.universes true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable
+#print axioms CriticalEmbedding.ThirdBatch09.nativePlacementJet_le_of_velocityTable
+#check @CriticalEmbedding.ThirdBatch09.scheduled_chartJets_of_nativeVelocityTables
+#print axioms CriticalEmbedding.ThirdBatch09.scheduled_chartJets_of_nativeVelocityTables
