@@ -1,0 +1,112 @@
+{
+  "schema": "tb10-buffered-affine-phase1-root-review/1",
+  "status": "SOURCE_REVIEW_PASS_NO_NATIVE",
+  "review_base": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "root_tree": "5ea55e4b1459d771f67caad97248141bc47bfb0f",
+  "CE_tree": "fc622e73a188a5b66cc1084836543be81c0abab2",
+  "owned_tree": "7bbc6265fa3d39e8f74d5beeea2bf05d4d771554",
+  "old_owned_leaves": 268,
+  "claim": 7472126042,
+  "claim_full_readback": true,
+  "frozen_head": {
+    "bytes": 954,
+    "git_blob": "5194dbe56a76a92532e8837d742ef9f873aa105c",
+    "sha256": "e247972dcbe14400b22fc33bfe33a4b365f0978fc21d3572218c1cd66ae161eb"
+  },
+  "plan": {
+    "bytes": 9039,
+    "git_blob": "6d6c86495973277641154bee7e315e387586ef53",
+    "sha256": "48e22f25e978bef2baac840c7ff5ee245e31f2b1cbcb649e28a89fa347f52a4f"
+  },
+  "independent_note": {
+    "bytes": 2738,
+    "git_blob": "362c47ed627456e9f9c72bddae58ff313349578c",
+    "sha256": "74fca9faf8b6c404f5ac4b65c0a25e08bde322b7dab3090af8d6edfae7b4a7c8"
+  },
+  "old_graph": {
+    "bytes": 35305,
+    "git_blob": "8ed769ed548d3516f9f0121d6db35aa6694810f8",
+    "sha256": "b13d427f4fa2d3840b7e4369973f8f4a03159482970fff61f33a30055acb05fb"
+  },
+  "new_graph": {
+    "bytes": 38887,
+    "git_blob": "78c9db9a7978948212a97013c6229bc979759ace",
+    "sha256": "76a043ecd71ee2ba9cfc488fec780c747f4f8c111ab2cfa61f15fd4f68e07dc9"
+  },
+  "graph_insertion": {
+    "offset": 29321,
+    "bytes": 3582,
+    "git_blob": "b771a68fbc5cff2f393e78615d3df16129e54d48",
+    "sha256": "bef554e01c009dad5e88e5f7c7a7f26cc1114d8dcb4652b181247f2383767771"
+  },
+  "only_graph_change": "One inserted anonymous-consumer object; deleting the exact insertion restores all original bytes, including the original unicode escape.",
+  "original_readme_prefix": {
+    "bytes": 33790,
+    "git_blob": "15143d2678a72d9c20ac5d022e78c6b3e9bb8dad",
+    "sha256": "78b5b552970cf77bb44d03af9b28cf8866df36c40a1bdf7e9cc1973c36396589"
+  },
+  "readme_append": {
+    "bytes": 1643,
+    "git_blob": "9a3b0c4223d043600d252df51c3b1227204929c5",
+    "sha256": "fa1375429460b69ec25041824f47477471d77b6adcd4715b187ff45e421a981d"
+  },
+  "source_roster": {
+    "count": 31,
+    "total_bytes": 812787
+  },
+  "scope": "No new public producer or physical-source claim. All proof bodies wait for actual dual POST.",
+  "native_counts": {
+    "this_window_accepted_public": 2,
+    "this_window_accepted_anonymous": 4,
+    "new_native_commands": 0,
+    "new_axiom_outputs": 0,
+    "C5_accepted": false,
+    "Theorem1_complete": false
+  },
+  "current_environment": {
+    "root_readonly_chunk": "2e16e4",
+    "root_readonly_exit": 0,
+    "root_observation_clock": "2026-12-07 04:31:28 UTC",
+    "exact_target_path_observations": [
+      {
+        "path": "/workspace/scratch/e114f55accdf",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/e114f55accdf'"
+      },
+      {
+        "path": "/workspace/scratch/e114f55accdf/repo",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/e114f55accdf/repo'"
+      },
+      {
+        "path": "/dev/shm/tb10-recovered-03-e114f55accdf",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/dev/shm/tb10-recovered-03-e114f55accdf'"
+      },
+      {
+        "path": "/workspace/shared/critical-lean-build.lock",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/shared/critical-lean-build.lock'"
+      },
+      {
+        "path": "/workspace/shared/lean435-build.lock",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/shared/lean435-build.lock'"
+      },
+      {
+        "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lean'"
+      },
+      {
+        "path": "/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake",
+        "exists": false,
+        "error": "[Errno 2] No such file or directory: '/workspace/scratch/ec7446f7885e/toolchain/lean-4.35.0-linux/bin/lake'"
+      }
+    ],
+    "independent_readonly_chunk": "e595ac",
+    "independent_readonly_exit": 0,
+    "independent_observation_utc": "2026-12-07T04:32:12.285488Z",
+    "limits": "ENOENT concerns this visible namespace only; prior process terminal state and prior lock release are not established. No original lock or runtime was recreated."
+  }
+}

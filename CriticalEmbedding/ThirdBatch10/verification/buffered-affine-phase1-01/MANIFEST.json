@@ -1,0 +1,88 @@
+{
+  "schema": "tb10-buffered-affine-phase1-manifest/1",
+  "scope": "CriticalEmbedding/ThirdBatch10/",
+  "node": "TB10.N01.C5.A1",
+  "status": "PHASE_ONE_NO_PROOF_BODY_NO_NATIVE",
+  "claim": 7472126042,
+  "source_review_base": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "existing_canonical_Lean_changed": 0,
+  "canonical_Lean_added": 0,
+  "new_public_declarations": 0,
+  "new_native_runs": 0,
+  "source_roster_count": 31,
+  "source_roster_total_bytes": 812787,
+  "nonself_count": 10,
+  "nonself_total_bytes": 113092,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01BufferedAffine.lean.txt",
+      "bytes": 954,
+      "git_blob": "5194dbe56a76a92532e8837d742ef9f873aa105c",
+      "sha256": "e247972dcbe14400b22fc33bfe33a4b365f0978fc21d3572218c1cd66ae161eb",
+      "provenance": "original no-body head"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/BUFFERED_AFFINE_PLAN.md",
+      "bytes": 9039,
+      "git_blob": "6d6c86495973277641154bee7e315e387586ef53",
+      "sha256": "48e22f25e978bef2baac840c7ff5ee245e31f2b1cbcb649e28a89fa347f52a4f",
+      "provenance": "original five-leaf plan"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/independent-review.md",
+      "bytes": 2738,
+      "git_blob": "362c47ed627456e9f9c72bddae58ff313349578c",
+      "sha256": "74fca9faf8b6c404f5ac4b65c0a25e08bde322b7dab3090af8d6edfae7b4a7c8",
+      "provenance": "original independent mathematical review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/ownership.md",
+      "bytes": 2517,
+      "git_blob": "ff70e1a5559f0e443fb57a4d3dcd8bee5b6cd1fc",
+      "sha256": "68fdff849820f3e0acef1e9edb34832457fd851e934a52d0ac03a06cd602d916",
+      "provenance": "prior TB08 work and unchanged owner obligations"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/SOURCES.json",
+      "bytes": 11640,
+      "git_blob": "14e991b3000d2a30d5dac9d33c8d3fed10fa0a8d",
+      "sha256": "8f7e3348b1769400d6ea1ca0032fd105242aa734d27b5d4ec8bab8052dae5d8b",
+      "provenance": "31 fixed originals"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/claim.json",
+      "bytes": 5820,
+      "git_blob": "d6f097c9477c7cab26d4f796e6091fb05209e9f5",
+      "sha256": "805f6d251fb3c836cb97492caf51070be0d5a232e2412abeb1604f8957149045",
+      "provenance": "complete actual Issue registration"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/root-review.json",
+      "bytes": 4498,
+      "git_blob": "9ac229b27161d6e41c0659c034a22308b1cf5c72",
+      "sha256": "6ca90bbc458dea4a4c66b131262de7956adb8d766acaeb24b678a41dcd6181f7",
+      "provenance": "root source and execution boundary"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-affine-phase1-01/README.md",
+      "bytes": 1566,
+      "git_blob": "4b5934203d11c30b8dad984af4af9eec9b7c0757",
+      "sha256": "0e566a017a71179820a747302fb5ab6cd6a1707695e6aa8fcd21fdb77f45f7fb",
+      "provenance": "phase-one status and evidence index"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 35433,
+      "git_blob": "7077a38b0014746d6de518f8eb8a9abfb4b170e9",
+      "sha256": "7152df341b320107215bca8f7c4e76c36fd54a9298b32b191e60153cc476ae3d",
+      "provenance": "original prefix plus append"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/subgraph.json",
+      "bytes": 38887,
+      "git_blob": "78c9db9a7978948212a97013c6229bc979759ace",
+      "sha256": "76a043ecd71ee2ba9cfc488fec780c747f4f8c111ab2cfa61f15fd4f68e07dc9",
+      "provenance": "single reversible insertion"
+    }
+  ]
+}

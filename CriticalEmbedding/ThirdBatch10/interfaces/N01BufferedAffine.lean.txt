@@ -1,0 +1,19 @@
+import CriticalEmbedding.ThirdBatch10.BufferedSubmersion
+
+open Filter MeasureTheory Set
+open scoped Topology ENNReal
+
+namespace CriticalEmbedding.ThirdBatch10
+
+example {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [MeasurableSpace P] [BorelSpace P]
+    {Y : Type*} [MeasurableSpace Y] (μ : Measure Y) {B : Set Y} (hB : MeasurableSet B)
+    {lo hi a c : ℝ} (ha : 0 < a) (hc : 0 < c) (p : Y → P) (s₀ : Y → ℝ)
+    (hp : Measurable p) (hs₀ : Measurable s₀) (r : P × ℝ → ℝ)
+    (hreg : ∀ y ∈ B, ∀ t ∈ Icc lo hi, ContDiffAt ℝ 1 r (p y, s₀ y + a * t))
+    (hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi,
+      c ≤ |deriv (fun s : ℝ => r (p y, s)) (s₀ y + a * t)|) :
+    let σ := (μ.prod volume).restrict (B ×ˢ Icc lo hi)
+    let Φ := fun z : Y × ℝ => r (p z.1, s₀ z.1 + a * z.2)
+    AEMeasurable Φ σ ∧ σ.map Φ ≤ (μ B * (ENNReal.ofReal (a * c))⁻¹) • volume
+
+end CriticalEmbedding.ThirdBatch10

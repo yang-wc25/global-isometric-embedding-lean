@@ -1,0 +1,257 @@
+{
+  "schema": "tb10-buffered-affine-phase1-sources/1",
+  "classification": "FIXED_SOURCE_READS_ONLY_NOT_NATIVE",
+  "records": [
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/Checks.lean",
+      "bytes": 2361,
+      "git_blob": "258a7db6fea7fdcf57ae3e631a0b03d9094bff96",
+      "sha256": "b8d3ba36925b704f73a48996f9fe7bdcc46de938da8160df979cd85d4912a1d0"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean",
+      "bytes": 4485,
+      "git_blob": "3cd89cfff3484a29c8370215d146bf67856eca7f",
+      "sha256": "77d562a7eb85df3f87c0a78f037f654c47943ac18ff32b31d294434dfa45e7ef"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/Producer.lean.txt",
+      "bytes": 1814,
+      "git_blob": "992068d1a593bb67c255d200415579bb4af42cbc",
+      "sha256": "cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean",
+      "bytes": 4825,
+      "git_blob": "78f18ee38a7555ece329753a473ae08de9fbdf8c",
+      "sha256": "dc169dc6af4f283cb5b1d7d047c8bfcb1b62a34b7c076ba7d62afb814e29d6fc"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean",
+      "bytes": 7560,
+      "git_blob": "8f97069823963a4c475abec9c4f69fca22658c6d",
+      "sha256": "d6c8bb9f14420eba1f221e40851f56950826554abf29bc1e36cfcd8720667857"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean",
+      "bytes": 6882,
+      "git_blob": "99bb82c832a1a663c4aee7a1d3fad2e1ea0e4c68",
+      "sha256": "7c50f4b3365f18dba7f5f5f62dcf042f4ee0d80bd966168588395dd4d455f948"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/NewBatch06/FixedMaterialDivisorReserve.lean",
+      "bytes": 7972,
+      "git_blob": "8e3ca2629cd3ee5de2ea1b461309b290dc1a91f9",
+      "sha256": "dd64b06081d2e3be7c84b8484569569e2b6a19bd9165a595f5bfdde3b1892b43"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch08/ACTUAL_SAMPLING_REUSE.md",
+      "bytes": 15548,
+      "git_blob": "d15f3f76bafc0b49722dfeb8569d4f125203108c",
+      "sha256": "094f88e51815c162972723199a084307208bffefe7ec7bfb78460a987712484c"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch10/REMAINING_INPUTS.md",
+      "bytes": 6535,
+      "git_blob": "1323823b3111df4c001305b00d337180417a376c",
+      "sha256": "15524a5846c585678fd14b7623e697e1dad6a4c08d415d7fe00172c94f63ce67"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Polynomial.lean",
+      "bytes": 808,
+      "git_blob": "cc1e0ebe51a294f33391ca6d11aa1e3858084faa",
+      "sha256": "16d5e5b5803cceb2492b917ae11a8b92e1085e34315c40b4f4697b04ff0623a2"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "bytes": 48056,
+      "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9",
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "bytes": 44691,
+      "git_blob": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+      "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Basic.lean",
+      "bytes": 32769,
+      "git_blob": "45aa7155c8026f4898151b11e63f2a6c368d2155",
+      "sha256": "e360504bf5e164fe039b06bc7e87c3c686cca943575a465ab56452f5697279f4"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "bytes": 64696,
+      "git_blob": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+      "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Prod.lean",
+      "bytes": 64445,
+      "git_blob": "ebd90697174928d089cae1164c6e8909bb2dabbe",
+      "sha256": "7862947cd5187f8314c0bc6abbd0a9b5a60b250bf8a852e4b5000804f9f8d0d7"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/OpenPos.lean",
+      "bytes": 12246,
+      "git_blob": "64b8663d129b8d5d7613fb2bf7583eabf3a4d1d3",
+      "sha256": "e58615b60bff5e995e3133b6e5bf35d22e5f7fded53f23ccd99301926cef5676"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean",
+      "bytes": 34536,
+      "git_blob": "a7ed6e2bc514a11e0020534b4fdcbbcaeee21481",
+      "sha256": "cce89ada259b3f3c7c03c5cb707f96a70419ed6d8c4af62bfeb1fb3152df1978"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean",
+      "bytes": 49245,
+      "git_blob": "004cb1d61a3fe1089678116e8723cee7c418a3b2",
+      "sha256": "00f6755d9eddd2f79e8f986bfe044639fd3d2e31fe825b4f12131b303fbd08f1"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean",
+      "bytes": 37983,
+      "git_blob": "f87b7280cdf13b5533c20cf7f3b0c4c5a18202df",
+      "sha256": "83f1fa5b1663ebb56a320cdb3e118f2bd882df2a7b8302ca8a07e36f1bd90ceb"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Neighborhoods.lean",
+      "bytes": 17699,
+      "git_blob": "664a41d5be85fe2ca5e3b8b8e5ab2c71b4f61cc6",
+      "sha256": "bd9f85999a8b70e960e1fa9d913ba4d64ebcaa2df04b60ddf2b460d04ff97435"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/ContinuousOn.lean",
+      "bytes": 47260,
+      "git_blob": "ae9b1fed563406afd23816912be75531ecd8eb6a",
+      "sha256": "138317872e93f7d997e9a03f8a368b8c62378f847662222ee556d20aa12071db"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/Constructions/SumProd.lean",
+      "bytes": 49015,
+      "git_blob": "b682693bbef45a6064645ac2202e24766769dfd9",
+      "sha256": "3c50d5c1f4fe87946536f0c9cf5c2b3beb2aa4f51cdeb092d9e1190f6c36c392"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Function/JacobianOneDim.lean",
+      "bytes": 30401,
+      "git_blob": "e8e59e8b1a5058fd591da48e9c70acae6fd1f8e3",
+      "sha256": "9148d1e1a9b5751df5ee2785e1286496c9b091b10065cc848599db14e746ec8b"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+      "bytes": 29879,
+      "git_blob": "b72f134c66e2fc86a0ac93dd241629881b9e7d1b",
+      "sha256": "c709349e7ba8af5e2a959c1b40db6b6ba7e4b853e89afa3de30db8699d302f5d"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Add.lean",
+      "bytes": 17175,
+      "git_blob": "b1150cfcf54801bb39462fba066219824afd062f",
+      "sha256": "e496df633cadeba1318b1c3df4061d4dae2badd73fe9f4a3b4cb26a47a461ac2"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+      "bytes": 28796,
+      "git_blob": "40faa742a337d66ca4d56a9083b411290333584c",
+      "sha256": "16d6196abd7f8ecc721b31498c65180fb07483dd305e48224db1537e94bd60cf"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Inverse.lean",
+      "bytes": 9137,
+      "git_blob": "43a1ba77102e7cb7a846675d4fd3ec035120391f",
+      "sha256": "d59240ea83f04a876098ce2308b643f7c06ae20397a2d29e19656b5ab8ac1a9d"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+      "bytes": 20960,
+      "git_blob": "3d6cb1a2031a8745b122acae3c3b9b7ddcb4a73f",
+      "sha256": "4e9fe6ea155c453158432d02e291ece4458b4fd331bdac00c3030e7537ab1e28"
+    },
+    {
+      "repository": "leanprover-community/mathlib4",
+      "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Analysis/Calculus/Deriv/Basic.lean",
+      "bytes": 41752,
+      "git_blob": "64a3edebd48743d74c55c3c4c5df9066505f13b5",
+      "sha256": "dd352fffb359617554c964789280b3011c34161aff36f6dec249ae765c73fbb4"
+    },
+    {
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "29351dba8920dc806f96f2702897a6ad2dbf48f9",
+      "path": "CriticalEmbedding/ThirdBatch08/FIXED_MATERIAL_SOURCE_SKETCH.md",
+      "bytes": 5764,
+      "git_blob": "4e4e1a127412e3bc5f51231f86e640a8fe613aff",
+      "sha256": "785afde86b94d71f93fd3e34ab71299587ad783f04e0e1610e3d10f2c2aad09b"
+    },
+    {
+      "repository": "leanprover/lean4",
+      "ref": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "path": "src/lake/Lake/Build/Module.lean",
+      "bytes": 67492,
+      "git_blob": "2c82aefd2a2f0df17e438ef03d9cfc542e9e506d",
+      "sha256": "c67fff2c7bd95671b49ea64482c4f843f55fefdc4c038858f22a269f0b070b69"
+    }
+  ],
+  "root_full_GET_count": 31,
+  "root_full_GET_total_bytes": 812787,
+  "method": "All 29 plan-roster sources were freshly retrieved in full by root during this phase. The TB08 sketch was separately retrieved in full. The fixed Lake Module source was retrieved earlier in this same source-review work and reused for visibility. This is not the full recursive build closure."
+}

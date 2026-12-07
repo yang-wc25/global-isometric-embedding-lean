@@ -803,6 +803,90 @@
         "query_run": false,
         "native_results": []
       }
+    },
+    {
+      "id": "TB10.N01.C5.A1",
+      "parent": "TB10.N01.C5",
+      "claim": 7472126042,
+      "new_public_declarations": 0,
+      "path": "CriticalEmbedding/ThirdBatch10/BufferedAffineCheck.lean",
+      "header": "interfaces/N01BufferedAffine.lean.txt",
+      "header_bytes": 954,
+      "header_git_blob": "5194dbe56a76a92532e8837d742ef9f873aa105c",
+      "header_sha256": "e247972dcbe14400b22fc33bfe33a4b365f0978fc21d3572218c1cd66ae161eb",
+      "plan": "BUFFERED_AFFINE_PLAN.md",
+      "plan_bytes": 9039,
+      "plan_git_blob": "6d6c86495973277641154bee7e315e387586ef53",
+      "status": "phase_one_interface_and_microdag; implementation_not_started",
+      "implementation_gate": "Root and original independent reviewer must fully read back the actual main phase-one commit after successful CAS before any proof body is written.",
+      "direct_imports": [
+        "CriticalEmbedding.ThirdBatch10.BufferedSubmersion"
+      ],
+      "C5_canonical_installed": false,
+      "new_native_results": [],
+      "main_theorem_proved": false,
+      "nodes": [
+        {
+          "id": "A1.1",
+          "requires": [
+            "actual_measurable_p_and_s0",
+            "Mathlib.Measurable.prodMk"
+          ],
+          "goal": "the literal fixed-transverse affine map Psi is jointly measurable"
+        },
+        {
+          "id": "A1.2",
+          "requires": [
+            "pointwise_ambient_ContDiffAt_real_1_on_the_entire_closed_box_image",
+            "Mathlib.ContDiffAt.eventually",
+            "Mathlib.ContinuousOn.domRestrict"
+          ],
+          "goal": "the interior of the finite-C1 locus contains every box image and supports a measurable restriction of the same r"
+        },
+        {
+          "id": "A1.3",
+          "requires": [
+            "A1.1",
+            "A1.2",
+            "Mathlib.Measurable.subtype_map",
+            "actual_continuous_full_time_curve_at_fixed_y"
+          ],
+          "goal": "the measurable pullback buffer carries the same Phi and a genuine ambient time neighbourhood at every closed-box point"
+        },
+        {
+          "id": "A1.4",
+          "requires": [
+            "actual_positive_c_and_a",
+            "actual_fixed_p_derivative_floor",
+            "Mathlib.differentiableAt_of_deriv_ne_zero",
+            "Mathlib.HasDerivAt.comp"
+          ],
+          "goal": "the same affine-time scalar has the actual absolute derivative floor a*c throughout the closed box"
+        },
+        {
+          "id": "A1.5",
+          "requires": [
+            "A1.3",
+            "A1.4",
+            "TB10.N01.C5"
+          ],
+          "goal": "direct application yields AEMeasurable Phi and its stated pushforward domination under exactly the same restricted product source"
+        }
+      ],
+      "remaining_owner_obligations": [
+        "actual physical p and center map and their measurability",
+        "entire closed-box image inclusion in the same H31 guard",
+        "fixed p along each time slice or additional parameter derivative control",
+        "identification with the original geometric observation and actual source density",
+        "all geometric, arithmetic, global convergence and exact Theorem 1 obligations"
+      ],
+      "validation_required": [
+        "exact target build after C5 is actually installed and accepted",
+        "strict exact-source elaboration",
+        "same-body private replay with full two-type-universe statement and actual standard-axiom output",
+        "the required default Lake gate"
+      ],
+      "phase_one_evidence": "verification/buffered-affine-phase1-01/"
     }
   ],
   "additional_public_consumers": [

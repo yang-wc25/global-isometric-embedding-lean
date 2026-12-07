@@ -339,3 +339,13 @@ C4 原3724B源码及5965B私验不改。[全域可测审查](reviews/physical-la
 H31 自身已给实际谱比在整块闭保护区的环境光滑性和固定参数的时间地板。降至有限 C¹ 后取正则集内部，可为可测仿射参数族构造 C5 的纵向缓冲；全闭盒映入原保护区时，收缩因子 a 精确给 aμ/2。无需补全域可测性、参数球紧性或统一正行列式下界。实际角径抽样与这些模型参数的身份及源支配仍归原几何/抽样 owner。raw 版本在双方已有环境可微且原 H31 窗非退化时，也可保留两个端点的导数。
 
 此包只增本窗审查资料及本 README 追加，不改现有 subgraph、冻结头、候选、查询、canonical Lean 或公共配置。C5 尚未原生验收；已有两公名、四匿名消费者的计数及全部旧运行状态不变。执行器最新恢复仍启动前502；B06 单叶的独立执行绑定、现场核对与实际编译尚待完成。精确 Theorem1 OPEN，原三直属持续原任务。
+
+## TB10.N01.C5.A1: affine-time buffer interface
+
+Issue #1 comment 7472126042 registers one anonymous consumer under the existing C5 scalar-law scope. The frozen 954-byte head is in interfaces/N01BufferedAffine.lean.txt; BUFFERED_AFFINE_PLAN.md contains five mathematical leaves. The observation remains the literal r(p(y),s₀(y)+a*t), with arbitrary measurable Y and arbitrary μ. Ambient C¹ on the entire closed-box image supplies a measurable buffer, and the fixed-time derivative floor c becomes a*c once.
+
+The prior TB08 fixed-p/Unit scalar-draw sketch is retained in verification/buffered-affine-phase1-01/ownership.md. Physical charts, opening choices and actual sampling-law identities remain with their original owners. This source review records 31 fixed originals, 812787 bytes, and the original independent mathematical review. It does not supply the recursive native closure or an accepted C5 import.
+
+This is phase one: no implementation body, canonical Lean module, new public declaration, Lean run or axiom output. Body development requires root and independent full actual POST for this publication. This window's accepted count remains two public theorems plus four anonymous consumers. Exact Theorem 1 remains open.
+
+After the environment update, root and the original auditor independently observed the seven historical workspace/view/lock/binary paths absent in the current visible namespace. Only an isolated source-review directory was created for text and AST checks. No original lock was recreated and no native gate launched. B06 controller revision and the theorem work continue with the same three direct agents.
