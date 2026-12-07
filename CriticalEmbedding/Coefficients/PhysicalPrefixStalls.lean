@@ -16,7 +16,7 @@ noncomputable section
 namespace CriticalEmbedding.Coefficients.PhysicalPrefix
 
 open Matrix Set Function ComplexPrefix
-open scoped Classical BigOperators ContDiff Topology AtlasParameterInstances
+open scoped Classical BigOperators ContDiff Topology CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 
 section Ordered
 
@@ -67,7 +67,11 @@ private theorem count_sum (k : ℕ) (L : Submodule F V) (f : Fin m → V →ₗ[
     have he := ih (L ⊓ (f 0).ker) (fun i => f i.succ)
     change _ + largePrefixStalls k (L ⊓ (f 0).ker) (List.ofFn fun i => f i.succ) = _
     rw [he]
-    simp only [Charged,before_zero,before_succ]
+    have head : Charged k L f 0 ↔ k ≤ Module.finrank F L ∧ L ≤ (f 0).ker :=
+      (congrArg (fun S : Submodule F V => k ≤ Module.finrank F S ∧ S ≤ (f 0).ker) (before_zero L f)).to_iff
+    have tail (i : Fin m) : Charged k L f i.succ ↔ Charged k (L ⊓ (f 0).ker) (fun i => f i.succ) i :=
+      (congrArg (fun S : Submodule F V => k ≤ Module.finrank F S ∧ S ≤ (f i.succ).ker) (before_succ L f i)).to_iff
+    simp only [head,tail]
 
 theorem count_charged (k : ℕ) (L : Submodule F V) (f : Fin m → V →ₗ[F] F) :
     largePrefixStalls k L (List.ofFn f) = (charged k L f).card := by
@@ -202,7 +206,11 @@ theorem charged_iff_actual (k : ℕ) (B : ComplexRectBlock h (slots a)) (T : Mat
     (x : Fin m → Fin n → ℂ) (i : Fin m) :
     Charged k (Matrix.of B).mulVecLin.ker (fun j => reading T (x j)) i ↔ actualStall k B T x i := by
   unfold Charged actualStall
-  rw [before_eq_kernel,stall_iff]
+  rw [before_eq_kernel]
+  let P := atIndex B T x i
+  change (_ ∧ (Matrix.of P).mulVecLin.ker ≤ (reading T (x i)).ker) ↔
+    (_ ∧ (Matrix.fromRows (Matrix.of P) (Matrix.of fun _ : Unit => squareRow (T.mulVec (x i)))).rank=(Matrix.of P).rank)
+  exact and_congr_right (fun _ => (stall_iff P T (x i)).symm)
 
 /-- Exceeding the budget selects different actual input names in their
 original order. Both the prefix dimension and the true rank equality
@@ -275,6 +283,7 @@ theorem split_putSelected (u : Fin b ↪o Fin m) (v : Fin b → E) :
     change Function.extend u v (fun _ => 0) j.val = 0
     exact Function.extend_apply' v _ _ j.property
   · funext i
+    change Function.extend u v (fun _ => (0:E)) (u i)=v i
     exact u.injective.extend_apply v _ i
 
 /-- The linear reordering preserves all possible independent directions

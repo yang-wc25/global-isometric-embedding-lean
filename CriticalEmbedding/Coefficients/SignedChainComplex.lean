@@ -92,12 +92,16 @@ variable (τ : X ⟶ X) (υ : Y ⟶ Y) (f g : X ⟶ Y)
   (equivariant : ∀ (i j : ℕ) (c : SingularChain X i),
     H.hom i j (push τ i c)=push υ j (H.hom i j c))
 
+def ordinaryComponent (i j : ℕ) : SingularChain X i →ₗ[ℤ] SingularChain Y j :=
+  (H.hom i j).hom
+
 def component (i j : ℕ) : (complex τ).X i ⟶ (complex υ).X j :=
-  ModuleCat.ofHom (SignedCoinvariant.descend (push τ i) (push υ j) (H.hom i j).hom
+  ModuleCat.ofHom (SignedCoinvariant.descend (push τ i) (push υ j) (ordinaryComponent f g H i j)
     (equivariant i j))
 
 @[simp] theorem component_project (i j : ℕ) (c : SingularChain X i) :
-    component τ υ f g H equivariant i j (projection τ i c)=projection υ j (H.hom i j c) := rfl
+    component τ υ f g H equivariant i j (projection τ i c)=
+      projection υ j (ordinaryComponent f g H i j c) := rfl
 
 /-- This uses an actual homotopy of chain maps and its actual commuting
 components. Taking a signed quotient is not assumed to preserve homology
@@ -109,8 +113,12 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
     apply LinearMap.ext
     intro q
     obtain ⟨c,rfl⟩ := projection_surjective τ i q
-    rw [component_project,H.zero i j hij]
-    simp
+    change component τ υ f g H equivariant i j (projection τ i c)=0
+    have hz : ordinaryComponent f g H i j=0 := by
+      change (H.hom i j).hom=0
+      rw [H.zero i j hij]
+      rfl
+    rw [component_project,hz,LinearMap.zero_apply,map_zero]
   comm n := by
     cases n with
     | zero =>
@@ -125,7 +133,7 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
         zero_add,SingularChainComparison.complex_d] at hh
       have h := congrArg (fun L : (SingularChainComparison.complex X).X 0 ⟶
         (SingularChainComparison.complex Y).X 0 => L c) hh
-      change push f 0 c=differential Y 0 (H.hom 0 1 c)+push g 0 c at h
+      change push f 0 c=differential Y 0 (ordinaryComponent f g H 0 1 c)+push g 0 c at h
       change projection υ 0 (push f 0 c)=
         boundary υ 0 (component τ υ f g H equivariant 0 1 (projection τ 0 c))+
           projection υ 0 (push g 0 c)
@@ -143,8 +151,8 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
         SingularChainComparison.complex_d,SingularChainComparison.complex_d] at hh
       have h := congrArg (fun L : (SingularChainComparison.complex X).X (n+1) ⟶
         (SingularChainComparison.complex Y).X (n+1) => L c) hh
-      change push f (n+1) c=H.hom n (n+1) (differential X n c)+
-        differential Y (n+1) (H.hom (n+1) (n+2) c)+push g (n+1) c at h
+      change push f (n+1) c=ordinaryComponent f g H n (n+1) (differential X n c)+
+        differential Y (n+1) (ordinaryComponent f g H (n+1) (n+2) c)+push g (n+1) c at h
       change projection υ (n+1) (push f (n+1) c)=
         component τ υ f g H equivariant n (n+1) (boundary τ n (projection τ (n+1) c))+
           boundary υ (n+1) (component τ υ f g H equivariant (n+1) (n+2) (projection τ (n+1) c))+
@@ -152,6 +160,7 @@ def descendHomotopy : _root_.Homotopy (mapComplex τ υ f hf) (mapComplex τ υ 
       rw [boundary_project,component_project,component_project,boundary_project,← map_add,← map_add]
       exact congrArg (projection υ (n+1)) h
 
+include H equivariant in
 theorem homology_equal (k : ℕ) :
     homologyMap (mapComplex τ υ f hf) k=homologyMap (mapComplex τ υ g hg) k :=
   (descendHomotopy τ υ f g hf hg H equivariant).homologyMap_eq k
@@ -187,9 +196,9 @@ def homologyIso (τ : X ⟶ X) (υ : Y ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ X)
 /-- The existing subdivision is a morphism of this signed complex. -/
 def subdivisionMap (τ : X ⟶ X) : complex τ ⟶ complex τ :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom (SignedSingular.subdivide τ k)) (fun k => by
-    rw [complex_d,complex_d]
     apply ModuleCat.hom_ext
-    exact LinearMap.ext fun q => (subdivide_is_chain_map τ q).symm)
+    change (boundary τ k).comp (subdivide τ (k+1))=(subdivide τ k).comp (boundary τ k)
+    exact LinearMap.ext fun q => subdivide_is_chain_map τ q)
 
 /-- The concrete prism, zero off adjacent degrees. -/
 def subdivisionComponent (τ : X ⟶ X) (i j : ℕ) : (complex τ).X i ⟶ (complex τ).X j :=
@@ -198,7 +207,9 @@ def subdivisionComponent (τ : X ⟶ X) (i j : ℕ) : (complex τ).X i ⟶ (comp
 
 @[simp] theorem subdivisionComponent_succ (τ : X ⟶ X) (i : ℕ) :
     subdivisionComponent τ i (i+1)=ModuleCat.ofHom (SignedSingular.prism τ i) := by
-  simp [subdivisionComponent]
+  rw [subdivisionComponent,dif_pos rfl]
+  change ModuleCat.ofHom (SignedSingular.prism τ i) ≫ 𝟙 _=ModuleCat.ofHom (SignedSingular.prism τ i)
+  exact Category.comp_id _
 
 /-- Actual homotopy from the identity to signed subdivision; its
 construction uses the original integer prism equations in every degree. -/
@@ -213,22 +224,22 @@ def subdivisionHomotopy (τ : X ⟶ X) : _root_.Homotopy (𝟙 (complex τ)) (su
         zero_add,subdivisionComponent_succ,complex_d]
       apply ModuleCat.hom_ext
       apply LinearMap.ext
+      change ∀ q : ChainGroup τ 0, _
       intro q
       change q=boundary τ 0 (SignedSingular.prism τ 0 q)+SignedSingular.subdivide τ 0 q
-      rw [SignedSingular.prism_at_zero]
-      abel
+      rw [SignedSingular.prism_at_zero,sub_add_cancel]
     | succ n =>
       rw [_root_.Homotopy.dNext_succ_chainComplex,_root_.Homotopy.prevD_chainComplex,
         subdivisionComponent_succ,subdivisionComponent_succ,complex_d,complex_d]
       apply ModuleCat.hom_ext
       apply LinearMap.ext
+      change ∀ q : ChainGroup τ (n+1), _
       intro q
       change q=SignedSingular.prism τ n (boundary τ n q)+
         boundary τ (n+1) (SignedSingular.prism τ (n+1) q)+SignedSingular.subdivide τ (n+1) q
       have h := SignedSingular.prism_at_succ τ q
       rw [add_comm (SignedSingular.prism τ n (boundary τ n q))]
-      rw [h]
-      abel
+      rw [h,sub_add_cancel]
 
 theorem subdivision_homology (τ : X ⟶ X) (k : ℕ) :
     homologyMap (subdivisionMap τ) k=𝟙 ((complex τ).homology k) := by

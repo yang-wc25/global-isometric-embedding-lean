@@ -136,8 +136,8 @@ theorem bankList_card [Fintype I] (D : Matrix (PhysicalVertices n I) (PhysicalVe
 private theorem bankColumns_of_native [Fintype I] (P : Matrix (Fin a) (PhysicalVertices n I) ℝ)
     (D : Matrix (PhysicalVertices n I) (PhysicalVertices n I) ℝ) (b : Fin 2)
     (h : LinearIndependent ℝ (fun j : bankList D b => P.col (Sum.inr (b,j.val)))) :
-    LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some b} => P.col j.val) := by
-  let S := columnSet D ∩ {i | tag i = some b}
+    LinearIndependent ℝ (fun j : {i // i ∈ columnSet D ∧ tag i = some b} => P.col j.val) := by
+  let S : Set (PhysicalVertices n I) := {i | i ∈ columnSet D ∧ tag i = some b}
   have lift (j : S) : ∃ i : bankList D b, Sum.inr (b,i.val) = j.val := by
     obtain ⟨j,hs,ht⟩ := j
     rcases j with o | ⟨b',i⟩
@@ -160,7 +160,7 @@ theorem enabled_columns [Fintype I] {K : ℕ} (w : Cells n L R U → ℝ) (hw : 
     (enabled : Fin 2 → Prop)
     (hL : enabled 0 → (Matrix.of fun s (l : L) => α (.inl l) s).rank = Fintype.card L)
     (hR : enabled 1 → (Matrix.of fun s (r : R) => α (.inr (.inl r)) s).rank = Fintype.card R) :
-    ∀ b, enabled b → LinearIndependent ℝ (fun j : columnSet D ∩ {i | tag i = some b} => (frame w oL oR α).col j.val) := by
+    ∀ b, enabled b → LinearIndependent ℝ (fun j : {i // i ∈ columnSet D ∧ tag i = some b} => (frame w oL oR α).col j.val) := by
   let S₀ := bankList D 0
   let S₁ := bankList D 1
   have hnum := bank_numerics w hw S₀ S₁ ((bankList_card D 0).trans hcard) ((bankList_card D 1).trans hcard)
@@ -225,15 +225,15 @@ theorem baselineMark_table [Fintype I] {hn : 0 < n} (enabled : Fin 2 → Prop)
     (name : Fin q ≃ FullPositions n hn I) (t : Fin q → ℝ)
     (layout : Fin 2 → Layout (Fin (count n)) (Quints n) (Triples n)) :
     (baselineMark enabled c hc name t).table layout = combination (fundedSquares layout enabled c name) t := by
-  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination]
+  simp [baselineMark,Mark.table,tableFormal,fundedSquares,combination,Matrix.zero_mulVec]
 
 end MarkedTables
 
 section Affine
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [TopologicalSpace H] {Tᵐ : ModelWithCorners ℝ E H} [Tᵐ.Boundaryless]
-  [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold Tᵐ ∞ M]
+  [TopologicalSpace H] {model : ModelWithCorners ℝ E H} [model.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold model ∞ M]
   [Fintype I] [Fintype L] [Fintype R] [Fintype U] [Fintype N]
 
 local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
@@ -241,13 +241,13 @@ local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoin
 
 /-- The genuine scalar jets on the fixed smaller affine-polynomial chart,
 before applying the numerical register rows. -/
-def rawAt (A : FiniteJetAtlas Tᵐ M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+def rawAt (A : FiniteJetAtlas model M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
     (f₀ : N → M → ℝ) (b : Module.Basis (Fin n) ℝ E) (names : RawNames n I L R U ↪ N)
     (c : M) (z : (Fin p → ℝ) × E) : RawNames n I L R U → Fin n → ℝ :=
   affineRestrictedElementaryReadings A f₀ b names (Equiv.refl (Fin n)).toEmbedding c (coords z.1,z.2)
 
 theorem physical_order (w : Cells n L R U → ℝ) (oL : Matrix (OldLine n) L ℝ) (oR : Matrix (OldLine n) R ℝ)
-    (e : Fin v ≃ PhysicalVertices n I) (A : FiniteJetAtlas Tᵐ M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (e : Fin v ≃ PhysicalVertices n I) (A : FiniteJetAtlas model M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
     (f₀ : N → M → ℝ) (b : Module.Basis (Fin n) ℝ E) (names : RawNames n I L R U ↪ N) (c : M) (z : (Fin p → ℝ) × E) :
     Matrix.of (affineRegisteredPlaneTable A coords f₀ b names (Equiv.refl (Fin n)).toEmbedding c (e.trans channel) oL oR w z) =
       (frame w oL oR (rawAt A coords f₀ b names c z)).submatrix id e := by
@@ -267,12 +267,12 @@ theorem ae_funded_bounded_null_pair {k : ℕ} (hn : 9 ≤ n)
     (hfee : (absoluteBoundedSparseGramFee 846).choose ≤ n) (ha : n-2 ≤ a)
     (hK : 10000*(extendedDegree (oldDegree n)+1) ≤ k) (hsize : 2*k ≤ n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a i, l a i ≠ 0) (hr : ∀ a i, r a i ≠ 0)
-    (A : FiniteJetAtlas Tᵐ M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
-    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff Tᵐ 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E)
+    (A : FiniteJetAtlas model M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff model 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E)
     (names : RawNames n I L R U ↪ N) (plane : Fin a ↪ Fin n) (c : M) :
     let pos : 0 < n := by omega
     let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    ∀ᵐ z ∂(volume : Measure (Fin p → ℝ)), ∀ x ∈ (extChartAt Tᵐ c).target,
+    ∀ᵐ z ∂(volume : Measure (Fin p → ℝ)), ∀ x ∈ (extChartAt model c).target,
       let P := frame w oL oR (rawAt A coords f₀ b names c (z,x))
       ∀ (s t : Mark n q pos I),
         let D := s.table layout
@@ -311,12 +311,12 @@ theorem ae_physical_baseline_exit {k : ℕ} (hn : 9 ≤ n)
     (hfee : (absoluteBoundedSparseGramFee 846).choose ≤ n) (ha : n-2 ≤ a)
     (hK : 10000*(extendedDegree (oldDegree n)+1) ≤ k) (hsize : 2*k ≤ n)
     (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a i, l a i ≠ 0) (hr : ∀ a i, r a i ≠ 0)
-    (A : FiniteJetAtlas Tᵐ M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
-    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff Tᵐ 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E)
+    (A : FiniteJetAtlas model M) (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters A N)
+    (f₀ : N → M → ℝ) (hf : ∀ i, ContMDiff model 𝓘(ℝ,ℝ) ∞ (f₀ i)) (b : Module.Basis (Fin n) ℝ E)
     (names : RawNames n I L R U ↪ N) (plane : Fin a ↪ Fin n) (c : M) :
     let pos : 0 < n := by omega
     let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
-    ∀ᵐ z ∂(volume : Measure (Fin p → ℝ)), ∀ x ∈ (extChartAt Tᵐ c).target,
+    ∀ᵐ z ∂(volume : Measure (Fin p → ℝ)), ∀ x ∈ (extChartAt model c).target,
       let α := rawAt A coords f₀ b names c (z,x)
       let P := frame w oL oR α
       ∀ (enabled : Fin 2 → Prop) (c₀ : RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n pos) → ℝ),
@@ -378,15 +378,19 @@ degree, uniformly in all scalar fields and material manifolds. -/
 theorem exists_bounded_frame_tail :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, 9 ≤ n ∧ (absoluteBoundedSparseGramFee 846).choose ≤ n ∧
       2*(10000*(extendedDegree (oldDegree n)+1)) ≤ n := by
-  obtain ⟨b,hb⟩ := inertiaSquareRootReserve 8460000
+  obtain ⟨b,hb⟩ := inertiaSquareRootReserve (10000*846)
   refine ⟨max 9 (max b (absoluteBoundedSparseGramFee 846).choose),?_⟩
   intro n hn
   have hn₉ : 9 ≤ n := (Nat.le_max_left _ _).trans hn
   have hm := (Nat.le_max_right _ _).trans hn
-  have he := hb n ((Nat.le_max_left _ _).trans hm) (8460000*(Nat.sqrt n+1)) le_rfl
-  have hd := closed_star_846 hn₉
-  refine ⟨hn₉,(Nat.le_max_right _ _).trans hm,?_⟩
-  omega
+  let degree := extendedDegree (oldDegree n)+1
+  let S := Nat.sqrt n+1
+  have scaled : 10000*degree ≤ (10000*846)*S := by
+    rw [Nat.mul_assoc]
+    exact Nat.mul_le_mul_left 10000 (closed_star_846 hn₉)
+  have he := hb n ((Nat.le_max_left _ _).trans hm) (10000*degree) scaled
+  have reserve (s t : ℕ) : 2*t ≤ 80*(1+s+2*t) := by omega
+  exact ⟨hn₉,(Nat.le_max_right _ _).trans hm,(reserve S (10000*degree)).trans he⟩
 
 /-- To supply the remaining high-rank input it suffices to exclude large
 genuine-support nulls on the full source and small genuine-support

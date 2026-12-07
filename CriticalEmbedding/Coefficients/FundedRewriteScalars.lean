@@ -146,10 +146,18 @@ theorem rewrittenFundedScalar_relation (layout : Fin 2 → Layout (Fin (m+12)) Q
     (∑ i, w i • intrinsicScalarSquare (I := I) (rewrittenFundedScalar layout c G ρ supply (name i)) x) = 0 ↔
       combination (actualRows P B) w = 0 := by
   intro fields enabled P B
-  have row (i) := rewrittenFundedScalar_first layout c G ρ supply hG hρ hS hn x (name i)
-  simpa only [intrinsicScalarSquare,row] using (actualRows_kernel_iff_intrinsic b
-    (fun j => intrinsicScalarFirst (I := I) (fields j) x)
-    (fun i => tableFirst layout enabled (old c) (fallback c) (name i)) w).symm
+  let r := fun i => tableFirst layout enabled (old c) (fallback c) (name i)
+  let α := fun j => intrinsicScalarFirst (I := I) (fields j) x
+  let a := fun i => linearMaterialFirst (r i) α
+  have row (i : Fin q) :
+      intrinsicScalarSquare (I := I) (rewrittenFundedScalar layout c G ρ supply (name i)) x=(a i).smulRight (a i) := by
+    have hd : intrinsicScalarFirst (I := I) (rewrittenFundedScalar layout c G ρ supply (name i)) x=a i :=
+      rewrittenFundedScalar_first layout c G ρ supply hG hρ hS hn x (name i)
+    exact congrArg (fun f : TangentSpace I x →ₗ[ℝ] ℝ => f.smulRight f) hd
+  have eqsum := Finset.sum_congr (s := Finset.univ) rfl
+    (fun i (_ : i∈Finset.univ) => congrArg (fun v => w i • v) (row i))
+  rw [eqsum]
+  exact (actualRows_kernel_iff_intrinsic b α r w).symm
 
 #print axioms rewrittenFundedScalar_first
 #print axioms rewrittenFundedScalar_relation

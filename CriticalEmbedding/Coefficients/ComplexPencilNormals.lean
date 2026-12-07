@@ -147,7 +147,7 @@ theorem singular_pencil_has_radical (Q : Fin k → BilinearForm E)
     apply hf
     apply (Pi.basisFun ℂ (Fin k)).ext
     intro i
-    simpa only [Pi.basisFun_apply, LinearMap.zero_apply] using congrFun h i
+    simpa only [Pi.basisFun_apply, LinearMap.zero_apply, t, Pi.zero_apply] using! congrFun h i
   have hsum (y : Fin k → ℂ) : f y = ∑ i, y i * t i := by
     have hy : (∑ i, y i • Pi.single i (1 : ℂ)) = y := by
       ext j
@@ -195,8 +195,10 @@ theorem pencil_regular_or_normalized_radical (Q : Fin k → BilinearForm E)
     refine ⟨j, (t j)⁻¹ • t, ?_, ?_⟩
     · simp [Pi.smul_apply, smul_eq_mul, hj]
     · rw [pencilForm_smul]
-      change (t j)⁻¹ • pencilForm Q t x = 0
-      rw [hrad, smul_zero]
+      ext y
+      change (t j)⁻¹ * pencilForm Q t x y = 0
+      have hz : pencilForm Q t x y = 0 := DFunLike.congr_fun hrad y
+      rw [hz, mul_zero]
 
 abbrev PencilWitnessCoordinates (j : Fin k) := {i : Fin k // i ≠ j} → ℂ
 
@@ -205,7 +207,10 @@ def normalizedPencilCoefficients (j : Fin k) (u : PencilWitnessCoordinates j) : 
 
 theorem pencilWitnessCoordinates_finrank (j : Fin k) :
     Module.finrank ℂ (PencilWitnessCoordinates j) = k-1 := by
-  simp [PencilWitnessCoordinates, Module.finrank_pi, Fintype.card_subtype_neq]
+  have hc : Fintype.card {i : Fin k // i ≠ j} = k - 1 := by
+    rw [Fintype.card_subtype_compl (fun i : Fin k => i = j), Fintype.card_fin]
+    simp
+  simpa only [PencilWitnessCoordinates, Module.finrank_pi, hc]
 
 theorem normalizedPencilCoefficients_represents (j : Fin k) (t : Fin k → ℂ) (ht : t j = 1) :
     normalizedPencilCoefficients j (fun i => t i) = t := by
@@ -299,13 +304,12 @@ theorem coordinateStress_radical_iff (D : ComplexRectBlock n n) (hs : (Matrix.of
       Finset.mem_univ, if_true, Matrix.mulVec, dotProduct, Matrix.of_apply]
     apply Finset.sum_congr rfl
     intro j _
-    rw [hs.apply i j]
-    ring
+    exact congrArg (fun a : ℂ => a * x j) (show D j i = D i j from hs.apply i j)
   constructor
   · intro hz
     ext i
     have hh := DFunLike.congr_fun hz (Pi.single i 1)
-    simpa only [hrow, ContinuousLinearMap.zero_apply] using hh
+    simpa only [hrow, ContinuousLinearMap.zero_apply, Pi.zero_apply] using! hh
   · intro hz
     apply ContinuousLinearMap.coe_injective
     have hl : (coordinateStress n D x).toLinearMap = 0 := by
@@ -353,8 +357,9 @@ theorem matrixPencil_regular_or_radical_chart (Q : Fin k → ComplexRectBlock n 
     rw [hu]
     refine ⟨hp,?_⟩
     funext l
-    have hh := congrFun hzero (a l)
-    simpa only [selectedRadicalRows_apply, Matrix.mulVec, dotProduct, Matrix.of_apply] using hh
+    change selectedRadicalRows a D x l = (0 : ℂ)
+    rw [selectedRadicalRows_apply]
+    exact congrFun hzero (a l)
 
 end MatrixPencilCover
 
@@ -436,15 +441,17 @@ def RegularAt (b : Branch k n R) (Q : Fin k → ComplexRectBlock n n)
 theorem witness_real_dimension (b : Branch k n R) :
     Module.finrank ℝ b.Witness = if b = none then 0 else 2*(k-1) := by
   cases b with
-  | none => simp [Witness]
+  | none =>
+      simp [Witness, finrank_real_of_complex (Fin 0 → ℂ), Module.finrank_pi]
   | some c => simpa only [Witness, Option.some_ne_none, if_false] using
       pencilWitnessCoordinates_real_finrank c.1
 
 theorem row_budget (b : Branch k n R) (hR : k+2*(k-1) ≤ R) :
     k + Module.finrank ℝ b.Witness ≤ b.rows := by
   rw [witness_real_dimension]
-  cases b <;> simp only [rows, if_pos rfl, add_zero, le_refl, Option.some_ne_none, if_false]
-  exact hR
+  cases b with
+  | none => simpa [rows]
+  | some c => simpa [rows] using hR
 
 /-- Both alternatives are actual polynomial equations in the same pencil,
 its normalization coordinates and the newly appended first. -/
@@ -461,7 +468,9 @@ theorem contDiff_equation (b : Branch k n R) :
           ((contDiff_apply ℂ (fun _ : Fin k => ComplexRectBlock n n) i).comp contDiff_fst)
       exact contDiff_jointPencilSquares.comp (hf.prodMk (contDiff_snd.comp contDiff_snd))
   | some c =>
-      have hu := (contDiff_normalizedPencilCoefficients c.1).comp (contDiff_fst.comp contDiff_snd)
+      have hu : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
+          (PencilWitnessCoordinates c.1 × (Fin n → ℂ)) => normalizedPencilCoefficients c.1 z.2.1) :=
+        (contDiff_normalizedPencilCoefficients c.1).comp (contDiff_fst.comp contDiff_snd)
       have hD : ContDiff ℂ ∞ (fun z : (Fin k → ComplexRectBlock n n) ×
           (PencilWitnessCoordinates c.1 × (Fin n → ℂ)) =>
           ∑ i, normalizedPencilCoefficients c.1 z.2.1 i • z.1 i) := by

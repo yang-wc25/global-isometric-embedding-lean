@@ -119,8 +119,8 @@ private theorem basicMarkedLifts (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ F
     let read := fun z : (Fin p → ℝ) × (X × W) => jet (pull z)
     IsOpen T ∧ ContDiffOn ℝ ∞ D T ∧ ContDiffOn ℝ ∞ read T ∧ ∀ z ∈ T, ∀ v : Fin m → Fin n → ℝ,
       ∃ y : Fin p → ℝ, fderiv ℝ read z (y,0) = v ∧ fderiv ℝ D z (y,0) = 0 :=
-  liftThroughMarking (fun q : Matrix (Fin n) (Fin k) K × BasicRestrictionParameters K t u r =>
-    basicRestrictionChart e j f q.1 q.2) (contDiff_basicRestrictionChart (K := K) e j f) B jet U hU hB hj hlift
+  liftThroughMarking (F := Fin n → Fin k → K) (G := Fin n → Fin n → K)
+    (W := BasicRestrictionParameters K t u r) (fun q => basicRestrictionChart e j f q.1 q.2) (contDiff_basicRestrictionChart (K := K) e j f) B jet U hU hB hj hlift
 
 private theorem realBasicChartNull (e : BasicSplit t u ≃ Fin n) (j : Fin t ↪ Fin k)
     (f : (Fin r ⊕ Fin (t-r)) ≃ Fin t) (B : (Fin p → ℝ) × X → RectBlock n k)

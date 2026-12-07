@@ -56,7 +56,8 @@ theorem post_injective (U : Set X) : Injective (post (k := k) (embed U)) := by
   intro x
   apply Subtype.ext
   have h := congrArg (fun s : Simplex X k => TopCat.toSSetObjEquiv X _ s x) eq
-  simpa only [post_map,ContinuousMap.comp_apply] using h
+  simp only [post_map,ContinuousMap.comp_apply] at h
+  exact h
 
 theorem post_inside (U : Set X) (σ : Simplex (TopCat.of U) k) :
     range (TopCat.toSSetObjEquiv X _ (post (embed U) σ))⊆U := by
@@ -84,13 +85,16 @@ theorem retract_push (U : Set X) (c : SingularChain (TopCat.of U) k) :
 theorem range_push (U : Set X) (k : ℕ) : (push (embed U) k).range=inside X U k := by
   apply le_antisymm
   · rintro _ ⟨c,rfl⟩
-    refine map_supported (↑c.support) (inside X U k) _ ?_ c (Finsupp.mem_supported_support ℤ c)
+    refine SingularSubdivision.SmallChains.map_supported
+      (↑c.support : Set (Simplex (TopCat.of U) k)) (inside X U k)
+      (push (embed U) k) ?_ c (Finsupp.mem_supported_support ℤ c)
     intro σ _
     change push (embed U) k (atom σ)∈_
     rw [push_atom]
     exact Finsupp.single_mem_supported ℤ 1 (post_inside U σ)
   · intro c hc
-    refine map_supported {σ : Simplex X k | range (TopCat.toSSetObjEquiv X _ σ)⊆U}
+    refine SingularSubdivision.SmallChains.map_supported
+      ({σ : Simplex X k | range (TopCat.toSSetObjEquiv X _ σ)⊆U} : Set (Simplex X k))
       (push (embed U) k).range LinearMap.id ?_ c hc
     intro σ hσ
     exact ⟨atom (liftSimplex U σ hσ),by rw [push_atom,post_lift] <;> rfl⟩
@@ -137,6 +141,7 @@ theorem supportedIso_natural {V U : Set X} (h : V⊆U) :
   intro k
   apply ModuleCat.hom_ext
   apply LinearMap.ext
+  change ∀ c : SingularChain (TopCat.of V) k, _
   intro c
   apply Subtype.ext
   change push (embed U) k (push (nested h) k c)=push (embed V) k c
@@ -199,7 +204,9 @@ def quotientIsColimit {U V : Set X} (h : V⊆U) : IsColimit (quotientCofork h) :
   HomologicalComplex.isColimitOfEval _ _ fun k =>
     (CokernelCofork.isColimitMapCoconeEquiv (quotientCofork h) (HomologicalComplex.eval _ _ k)).symm
       (ModuleCat.isColimitCokernelCofork (ModuleCat.ofHom (subIncl h k)) (ModuleCat.ofHom (dropped U V k).mkQ)
-        (LinearMap.exact_iff.mpr (by rw [range_subIncl,Submodule.ker_mkQ])) (dropped U V k).mkQ_surjective)
+        (LinearMap.exact_iff.mpr (by
+          change (dropped U V k).mkQ.ker=(subIncl h k).range
+          rw [range_subIncl,Submodule.ker_mkQ])) (dropped U V k).mkQ_surjective)
 
 def cokernelToQuotient {U V : Set X} (h : V⊆U) :
     cokernel (inclusionComplex h) ≅ quotientComplex U V :=

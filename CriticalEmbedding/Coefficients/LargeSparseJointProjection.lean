@@ -195,19 +195,52 @@ def largeJointNormal (idx : FullJointCells O U A L B R J n ≃ Fin q) (ord : Fin
   let T := Q * materialGraphPlane e m.1
   largeSparseNormal s (sparseCentralForm i S) (T * jointFullMaterial idx ord t * S.transpose)
 
+private theorem smooth_joint_product {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
+    {l b h : ℕ} (A : D → Fin l → Fin b → ℂ) (B : D → Fin b → Fin h → ℂ)
+    (hA : ContDiff ℂ ∞ A) (hB : ContDiff ℂ ∞ B) :
+    ContDiff ℂ ∞ (fun t i j => ((Matrix.of (A t)) * (Matrix.of (B t))) i j) :=
+  contDiff_complexProduct (fun t => Matrix.of (A t)) (fun t => Matrix.of (B t)) hA hB
+
+private theorem smooth_joint_product_t {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
+    {l b h : ℕ} (A : D → Fin l → Fin b → ℂ) (B : D → Fin h → Fin b → ℂ)
+    (hA : ContDiff ℂ ∞ A) (hB : ContDiff ℂ ∞ B) :
+    ContDiff ℂ ∞ (fun t i j => ((Matrix.of (A t)) * (Matrix.of (B t)).transpose) i j) :=
+  smooth_joint_product A (fun t i j => B t j i) hA
+    (contDiff_pi.mpr fun j => contDiff_pi.mpr fun i => contDiff_pi.mp (contDiff_pi.mp hB i) j)
+
+private theorem smooth_joint_data {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
+    (Q : Matrix (Fin k) (Fin a) ℂ) (T : D → Fin a → Fin n → ℂ)
+    (P : D → Fin n → Fin v → ℂ) (S : D → Fin r → Fin v → ℂ)
+    (ht : ContDiff ℂ ∞ T) (hp : ContDiff ℂ ∞ P) (hs : ContDiff ℂ ∞ S) :
+    ContDiff ℂ ∞ (fun t i j => ((Q * Matrix.of (T t)) * Matrix.of (P t) * (Matrix.of (S t)).transpose) i j) :=
+  smooth_joint_product_t (fun t => (Q * Matrix.of (T t)) * Matrix.of (P t)) S
+    (smooth_joint_product (fun t => Q * Matrix.of (T t)) P
+      (smooth_joint_product (fun _ => Q) T contDiff_const ht) hp) hs
+
+private theorem smooth_pair_composition {D E F V : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup V] [NormedSpace ℂ V]
+    (f : E × F → V) (h : ContDiff ℂ ∞ f) (u : D → E) (v : D → F)
+    (hu : ContDiff ℂ ∞ u) (hv : ContDiff ℂ ∞ v) :
+    ContDiff ℂ ∞ (fun t => f (u t,v t)) :=
+  h.comp (hu.prodMk hv)
+
+private theorem smooth_normal_on_data {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
+    (s : LargeSparseRankChart k r) (C : D → Fin r → Fin r → ℂ) (A : D → Fin k → Fin r → ℂ)
+    (hc : ContDiff ℂ ∞ C) (ha : ContDiff ℂ ∞ A) :
+    ContDiff ℂ ∞ (fun t i j => largeSparseNormal s (C t) (A t) i j) :=
+  smooth_pair_composition (E := Fin r → Fin r → ℂ) (F := Fin k → Fin r → ℂ)
+    (V := Fin (largeChartHeight s) → Fin (largeChartWidth s) → ℂ)
+    (fun z => largeSparseNormal s z.1 z.2) (contDiff_largeSparseNormal s) C A hc ha
+
 private theorem smooth_full_normal_formula {D : Type*} [NormedAddCommGroup D] [NormedSpace ℂ D]
     (s : LargeSparseRankChart k r) (Q : Matrix (Fin k) (Fin a) ℂ)
     (C : D → Matrix (Fin r) (Fin r) ℂ) (T : D → Matrix (Fin a) (Fin n) ℂ)
     (P : D → Matrix (Fin n) (Fin v) ℂ) (S : D → Matrix (Fin r) (Fin v) ℂ)
     (hc : ContDiff ℂ ∞ C) (ht : ContDiff ℂ ∞ T) (hp : ContDiff ℂ ∞ P) (hs : ContDiff ℂ ∞ S) :
-    ContDiff ℂ ∞ (fun t => largeSparseNormal s (C t) ((Q*T t)*P t*(S t).transpose)) := by
-  have hqt : ContDiff ℂ ∞ (fun t => Q*T t) :=
-    contDiff_complexProduct (fun _ : D => Q) T contDiff_const ht
-  have hqp : ContDiff ℂ ∞ (fun t => (Q*T t)*P t) :=
-    contDiff_complexProduct (fun t => Q*T t) P hqt hp
-  have hw : ContDiff ℂ ∞ (fun t => (Q*T t)*P t*(S t).transpose) :=
-    contDiff_complexProduct (fun t => (Q*T t)*P t) (fun t => (S t).transpose) hqp (contDiff_complexTranspose S hs)
-  exact (contDiff_largeSparseNormal s).comp (hc.prodMk hw)
+    ContDiff ℂ ∞ (fun t => largeSparseNormal s (C t) ((Q*T t)*P t*(S t).transpose)) :=
+  smooth_normal_on_data s C (fun t => (Q*T t)*P t*(S t).transpose) hc
+    (smooth_joint_data Q T P S ht hp hs)
 
 private theorem smooth_full_normal_inputs {D F W : Type*}
     [NormedAddCommGroup D] [NormedSpace ℂ D] [NormedAddCommGroup F] [NormedSpace ℂ F]
