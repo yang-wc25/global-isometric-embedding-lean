@@ -33,9 +33,9 @@ local notation "Hess" => D →L[ℝ] D →L[ℝ] V
 local notation "Form" => D →L[ℝ] D →L[ℝ] ℝ
 abbrev Scale := {r : ℝ // 0 < r}
 
-private local instance diffNorm : NormedAddCommGroup (D →L[ℝ] V) := inferInstance
+private local instance diffNorm : NormedAddCommGroup (D →L[ℝ] V) := ContinuousLinearMap.toNormedAddCommGroup
 private local instance diffSpace : NormedSpace ℝ (D →L[ℝ] V) := inferInstance
-private local instance dualNorm : NormedAddCommGroup (D →L[ℝ] ℝ) := inferInstance
+private local instance dualNorm : NormedAddCommGroup (D →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
 private local instance dualSpace : NormedSpace ℝ (D →L[ℝ] ℝ) := inferInstance
 private local instance formNorm : NormedAddCommGroup Form := ContinuousLinearMap.toNormedAddCommGroup
 private local instance formSpace : NormedSpace ℝ Form := inferInstance
@@ -211,6 +211,18 @@ theorem buy_joint_reading {m J : ℕ} {Y : Type*} [NormedAddCommGroup Y] [Normed
     (fun k hk z hz => bu.2 k (by omega) _ ⟨z,hz,rfl⟩) 0 y hy j hj
   simpa only [nativeScale,one_pow,one_mul,zero_add] using paid
 
+private theorem old_native_df_price {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (J : ℕ) (S O : Set Xⱼ) (hO : IsOpen O)
+    (raw : Xⱼ → W) (c : Xⱼ) (s r : Scale) (hs : (s:ℝ)≤r) (R : ℝ)
+    (hr : 0≤R) (hu : ContDiffOn ℝ ∞ (fun y => raw (c+(s:ℝ) • y)) O)
+    (braw : WeightedJetBound (J+1) r ((fun y : Xⱼ => c+(s:ℝ) • y) '' S) raw R) :
+    JetBudget J nativeScale O S (fderiv ℝ (fun y => raw (c+(s:ℝ) • y))) (((s:ℝ)/r)*R) := by
+  have small := NativeCircleJets.previous_width_positiveJets J S raw c s r hs R hr
+    (fun j hj y hy => braw.2 (j+1) (by omega) _ ⟨y,hy,rfl⟩)
+  refine ⟨(hu.fderiv_of_isOpen hO (m:=∞) (by simp)).of_le (by simp),small.1,?_⟩
+  intro j hj y hy
+  simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using small.2 j hj y hy
+
 theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ)
     (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hψ : ContDiffOn ℝ ∞ ψ Ω)
     (R : ℝ) (hR : 0 ≤ R) :
@@ -259,12 +271,9 @@ theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ)
   have aff : ContDiff ℝ ∞ pt := contDiff_const.add (contDiff_id.const_smul _)
   have hu : ContDiffOn ℝ ∞ u O := hraw.comp aff.contDiffOn hmap
   have hθ : ContDiffOn ℝ ∞ θ O := ((hψ.comp aff.contDiffOn hmap).const_smul ((s:ℝ)⁻¹))
-  have small := NativeCircleJets.previous_width_positiveJets J S raw c s r hs R hR
-    (fun j hj y hy => braw.2 (j+1) (by omega) _ ⟨y,hy,rfl⟩)
   have du : JetBudget J nativeScale O S (fderiv ℝ u) (t*R) := by
-    refine ⟨(hu.fderiv_of_isOpen hO (m:=∞) (by simp)).of_le (by simp),small.1,?_⟩
-    intro j hj y hy
-    simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_fderiv] using small.2 j hj y hy
+    change JetBudget J nativeScale O S (fderiv ℝ (fun y => raw (c+(s:ℝ) • y))) (((s:ℝ)/r)*R)
+    exact old_native_df_price J S O hO raw c s r hs R hR hu braw
   have dθ : JetBudget J nativeScale O S (fderiv ℝ θ) (phaseCap^(J+1)) := by
     refine ⟨(hθ.fderiv_of_isOpen hO (m:=∞) (by simp)).of_le (by simp),pow_nonneg d0 _,?_⟩
     intro j hj y hy
@@ -286,6 +295,55 @@ theorem exists_joint_prices (J m : ℕ) (ψ : Xⱼ → ℝ) (K Ω : Set Xⱼ)
     _ ≤ (Z+H₁+H₂)*t := mul_le_mul_of_nonneg_right (by linarith) ht
 
 end JointPulseFields
+
+private theorem material_jet_near {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (J : ℕ) (r : Scale) (Ω : Set D) (hΩ : IsOpen Ω) (x : D) (hxΩ : x∈Ω)
+    (f : D → W) (hf : ContDiffOn ℝ ∞ f Ω) (T : ℝ)
+    (hT : ∀ k ≤ J+1, (r:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ T) :
+    ∀ᶠ y in 𝓝 x, ∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖ ≤ T+1 := by
+  apply Filter.eventually_all.mpr
+  intro k
+  have hcont : ContinuousAt (fun y => (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖) x :=
+    continuousAt_const.mul (((hf.contDiffAt (hΩ.mem_nhds hxΩ)).continuousAt_iteratedFDeriv
+      (k := k.val) (by simp)).norm)
+  have hstrict : (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f x‖ < T+1 := by
+    have bound := hT k.val (by have := k.isLt; omega)
+    linarith
+  have nearStrict : ∀ᶠ y in 𝓝 x, (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖ < T+1 :=
+    hcont (Iio_mem_nhds hstrict)
+  exact nearStrict.mono fun _ hy => le_of_lt hy
+
+private theorem material_lift_sample (J : ℕ) (Ω : Set D) (hΩ : IsOpen Ω)
+    (A : D → D →L[ℝ] V) (ξ : D → StrongDual ℝ D) (B a R P C : ℝ)
+    (hA : ContDiffOn ℝ ∞ A Ω) (hξ : ContDiffOn ℝ ∞ ξ Ω)
+    (hel : ∀ y∈Ω, A y ∈ FirstJetClass.firstJets B a)
+    (r : Scale) (x : D) (hxΩ : x∈Ω)
+    (atA : ∀ k ≤ J+1, (r:ℝ)^k * ‖iteratedFDeriv ℝ k A x‖ ≤ R)
+    (atξ : ∀ k ≤ J+1, (r:ℝ)^k * ‖iteratedFDeriv ℝ k ξ x‖ ≤ P)
+    (purchase : ∀ (U : Set D), IsOpen U → ∀ (A' : D → D →L[ℝ] V) (ξ' : D → StrongDual ℝ D),
+      ContDiffOn ℝ ∞ A' U → ContDiffOn ℝ ∞ ξ' U → (∀ y∈U, A' y ∈ FirstJetClass.firstJets B a) →
+      ∀ ell : ℝ, 0<ell →
+      (∀ k ≤ J+1, ∀ y∈U, ell^k * ‖iteratedFDeriv ℝ k A' y‖ ≤ R+1) →
+      (∀ k ≤ J+1, ∀ y∈U, ell^k * ‖iteratedFDeriv ℝ k ξ' y‖ ≤ P+1) →
+      ContDiffOn ℝ ∞ (fun y => dualTangentLift (A' y) (ξ' y)) U ∧
+      ∀ k ≤ J+1, ∀ y∈U, ell^k * ‖iteratedFDeriv ℝ k (fun z => dualTangentLift (A' z) (ξ' z)) y‖ ≤ C)
+    (j : ℕ) (hj : j ≤ J+1) :
+    (r:ℝ)^j * ‖iteratedFDeriv ℝ j (fun y => dualTangentLift (A y) (ξ y)) x‖ ≤ C := by
+  have nearA := material_jet_near J r Ω hΩ x hxΩ A hA R atA
+  have nearξ := material_jet_near J r Ω hΩ x hxΩ ξ hξ P atξ
+  let U := {y : D | y ∈ Ω ∧
+    (∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val A y‖ ≤ R+1) ∧
+    (∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val ξ y‖ ≤ P+1)}
+  have hU : U ∈ 𝓝 x := by
+    filter_upwards [hΩ.mem_nhds hxΩ, nearA, nearξ] with y hy hA' hξ'
+    exact ⟨hy, hA', hξ'⟩
+  have hxu : x ∈ interior U := mem_interior_iff_mem_nhds.mpr hU
+  have lives : interior U ⊆ Ω := fun y hy => (interior_subset hy).1
+  have bound := purchase (interior U) isOpen_interior A ξ
+    (hA.mono lives) (hξ.mono lives) (fun y hy => hel y (lives hy)) r r.property
+    (fun k hk y hy => (show y ∈ U from interior_subset hy).2.1 ⟨k, by omega⟩)
+    (fun k hk y hy => (show y ∈ U from interior_subset hy).2.2 ⟨k, by omega⟩)
+  exact bound.2 j hj x hxu
 
 /-- The bound is chosen on the fixed compact material set. Enlarging the
 finite list of sample bounds by one makes them available on a neighborhood
@@ -335,37 +393,11 @@ theorem exists_material_lift_price (J m : ℕ) (ψ : D → ℝ) (K Ω : Set D)
   intro j hj x hx
   have hxK : x ∈ K := samples hx
   have hxΩ := hKΩ hxK
-  have near {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] (f : D → Z)
-      (hf : ContDiffOn ℝ ∞ f Ω) (T : ℝ)
-      (hT : ∀ k ≤ J+1, (r:ℝ)^k * ‖iteratedFDeriv ℝ k f x‖ ≤ T) :
-      ∀ᶠ y in 𝓝 x, ∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖ ≤ T+1 := by
-    apply Filter.eventually_all.mpr
-    intro k
-    have hcont : ContinuousAt (fun y => (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖) x :=
-      continuousAt_const.mul (((hf.contDiffAt (hΩ.mem_nhds hxΩ)).continuousAt_iteratedFDeriv
-        (k := k.val) (by simp)).norm)
-    have hstrict : (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f x‖ < T+1 := by
-      have bound := hT k.val (by have := k.isLt; omega)
-      linarith
-    have nearStrict : ∀ᶠ y in 𝓝 x, (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val f y‖ < T+1 :=
-      hcont (Iio_mem_nhds hstrict)
-    exact nearStrict.mono fun _ hy => le_of_lt hy
-  have nearA := near A hA R (fun k hk => bF.2 k hk x hx)
-  have nearξ := near ξ hξ P (fun k hk =>
-    (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ r.property.le hr)).trans (phase k hk x hxK))
-  let U := {y : D | y ∈ Ω ∧
-    (∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val A y‖ ≤ R+1) ∧
-    (∀ k : Fin (J+2), (r:ℝ)^k.val * ‖iteratedFDeriv ℝ k.val ξ y‖ ≤ P+1)}
-  have hU : U ∈ 𝓝 x := by
-    filter_upwards [hΩ.mem_nhds hxΩ, nearA, nearξ] with y hy hA' hξ'
-    exact ⟨hy, hA', hξ'⟩
-  have hxu : x ∈ interior U := mem_interior_iff_mem_nhds.mpr hU
-  have lives : interior U ⊆ Ω := fun y hy => (interior_subset hy).1
-  have bound := lift_bound (interior U) isOpen_interior A ξ
-    (hA.mono lives) (hξ.mono lives) (fun y hy => hel y (lives hy)) r r.property
-    (fun k hk y hy => (show y ∈ U from interior_subset hy).2.1 ⟨k, by omega⟩)
-    (fun k hk y hy => (show y ∈ U from interior_subset hy).2.2 ⟨k, by omega⟩)
-  have priced : (r:ℝ)^j * ‖iteratedFDeriv ℝ j ℓ x‖ ≤ C := bound.2 j hj x hxu
+  have priced : (r:ℝ)^j * ‖iteratedFDeriv ℝ j ℓ x‖ ≤ C :=
+    material_lift_sample J Ω hΩ (fderiv ℝ F) ξ B a R P C hA hξ hel r x hxΩ
+      (fun k hk => bF.2 k hk x hx) (fun k hk =>
+        (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ r.property.le hr)).trans (phase k hk x hxK))
+      lift_bound j hj
   change (r:ℝ)^j * ‖iteratedFDeriv ℝ j (fun y => (raw y, ℓ y)) x‖ ≤ M
   rw [iteratedFDeriv_prodMk (hraw.contDiffAt (hΩ.mem_nhds hxΩ))
     (hℓ.contDiffAt (hΩ.mem_nhds hxΩ)) (by simp : (j:ℕ∞ω) ≤ ∞),
@@ -624,9 +656,9 @@ private theorem add_five_prices {X Y : Type*} [NormedAddCommGroup X] [NormedSpac
 private theorem price_sum_le (J : ℕ) (R H S₀ e t μ : ℝ)
     (hR : 0≤R) (hH : 0≤H) (hS₀ : 0≤S₀) (he : 0≤e) (ht : 0≤t) (hμ : 0≤μ) (hμ' : μ≤1) :
     let h := (2:ℝ)^J
-    |(-2:ℝ)|*(h*H*(S₀*e)) + (h*R*(H*t)+h*(H*t)*R) +
-      (h*H*(H*t)+h*(H*t)*H+h*H*(H*t)) + |μ|*(h*(2*H)*(2*H)+h*(2*H)*(2*H)) +
-      |μ^2|*(h*(2*H)*(2*H)) ≤ metricPrice J R H S₀*(e+t+μ) := by
+    |(-2:ℝ)| *(h*H*(S₀*e)) + (h*R*(H*t)+h*(H*t)*R) +
+      (h*H*(H*t)+h*(H*t)*H+h*H*(H*t)) + |μ| *(h*(2*H)*(2*H)+h*(2*H)*(2*H)) +
+      |μ^2| *(h*(2*H)*(2*H)) ≤ metricPrice J R H S₀*(e+t+μ) := by
   intro h
   have hh : 0≤h := by dsimp [h]; positivity
   rw [abs_of_nonneg hμ, abs_of_nonneg (sq_nonneg μ), show |(-2:ℝ)| = 2 by norm_num]
@@ -667,6 +699,147 @@ private theorem terms_budget (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S �
   exact allTerms.le (price_sum_le J R H S₀ e t μ hR hH hS₀ he ht hμ hμ')
 
 end PriceTensorTerms
+
+private theorem projected_joint_estimates (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (joint : D → V × V) (slow fast : D → D →L[ℝ] V × V) (H t : ℝ) (hH : 0 < H) (ht₁ : t ≤ 1)
+    (rJoint : ContDiffOn ℝ ∞ joint O)
+    (bJoint : JetBudget J nativeScale O S joint H)
+    (bSlow : JetBudget J nativeScale O S slow (H*t))
+    (bFast : JetBudget J nativeScale O S fast H)
+    (velocity : EqOn (fderiv ℝ joint) (slow+fast) O) :
+      let Z := (ContinuousLinearMap.fst ℝ V V) ∘ joint
+      let Y := (ContinuousLinearMap.snd ℝ V V) ∘ joint
+      let SN := pairFst ∘ slow
+      let SY := pairSnd ∘ slow
+      let FN := pairFst ∘ fast
+      let FY := pairSnd ∘ fast
+      let NZ := fderiv ℝ Z
+      let WY := fderiv ℝ Y
+      DifferentiableOn ℝ Z O ∧ DifferentiableOn ℝ Y O ∧
+      EqOn NZ (SN+FN) O ∧ EqOn WY (SY+FY) O ∧
+      JetBudget J nativeScale O S Z H ∧ JetBudget J nativeScale O S SN (H*t) ∧
+      JetBudget J nativeScale O S SY (H*t) ∧ JetBudget J nativeScale O S FN H ∧
+      JetBudget J nativeScale O S NZ (2*H) ∧ JetBudget J nativeScale O S WY (2*H) := by
+  intro Z Y SN SY FN FY NZ WY
+  have bZ : JetBudget J nativeScale O S Z H :=
+    mapped_price _ (ContinuousLinearMap.norm_fst_le _ _ _) hO hSO bJoint
+  have bSN : JetBudget J nativeScale O S SN (H*t) :=
+    mapped_price _ pairFst_norm hO hSO bSlow
+  have bSY : JetBudget J nativeScale O S SY (H*t) :=
+    mapped_price _ pairSnd_norm hO hSO bSlow
+  have bFN : JetBudget J nativeScale O S FN H := mapped_price _ pairFst_norm hO hSO bFast
+  have bFY : JetBudget J nativeScale O S FY H := mapped_price _ pairSnd_norm hO hSO bFast
+  have rZ : DifferentiableOn ℝ Z O :=
+    ((ContinuousLinearMap.fst ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
+  have rY : DifferentiableOn ℝ Y O :=
+    ((ContinuousLinearMap.snd ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
+  have dz : EqOn NZ (SN+FN) O := by
+    intro y hy
+    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    change fderiv ℝ ((ContinuousLinearMap.fst ℝ V V) ∘ joint) y = _
+    rw [fderiv_comp y (ContinuousLinearMap.fst ℝ V V).differentiableAt j,
+      (ContinuousLinearMap.fst ℝ V V).fderiv,velocity hy] <;> rfl
+  have dy : EqOn WY (SY+FY) O := by
+    intro y hy
+    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    change fderiv ℝ ((ContinuousLinearMap.snd ℝ V V) ∘ joint) y = _
+    rw [fderiv_comp y (ContinuousLinearMap.snd ℝ V V).differentiableAt j,
+      (ContinuousLinearMap.snd ℝ V V).fderiv,velocity hy] <;> rfl
+  have coarse : H*t+H ≤ 2*H := by linarith [mul_le_of_le_one_right hH.le ht₁]
+  have bNZ := budget_congr hO hSO dz ((JetBudget.add hO hSO bSN bFN).le coarse)
+  have bWY := budget_congr hO hSO dy ((JetBudget.add hO hSO bSY bFY).le coarse)
+  exact ⟨rZ,rY,dz,dy,bZ,bSN,bSY,bFN,bNZ,bWY⟩
+
+private theorem physical_pulse_payment (F p : D → V) (weights : Fin m → D → ℝ)
+    (v : Fin m → D → V) (b ψ : D → ℝ) (model : D → Hess) (c : D) (s : Scale)
+    (L μ B a : ℝ) (O Ω : Set D) (hO : IsOpen O) (hΩ : IsOpen Ω)
+    (hmap : MapsTo (fun y : D => c+(s:ℝ) • y) O Ω) (hF : ContDiffOn ℝ ∞ F Ω)
+    (hψ : ContDiffOn ℝ ∞ ψ Ω) (ha : 0<a) (hL : 0<L) (hμ : 0<μ) (hslope : μ=L*(s:ℝ))
+    (reserve : ∀ x ∈ Ω, fderiv ℝ F x ∈ FirstJetClass.firstJets B a) :
+      let point := fun y : D => c+(s:ℝ) • y
+      let raw : D → PulseProfileBudget.Raw V m := fun x =>
+        (p x,(fun i => weights i x),(fun i => weights i x • v i x),b x)
+      let k := pulseAcceleration p weights v
+      let next := PulsePhysicalStage.physicalMap F (2*Real.pi) k b ψ s μ
+      (∀ y ∈ O, ∑ i, weights i (point y) = 1) →
+      (∀ y ∈ O, let x := point y
+        p x ∈ PolarGap.firstJetNormal (fderiv ℝ F x) ∧
+        ∀ i, weights i x ≠ 0 → v i x ∈ PolarGap.firstJetNormal (fderiv ℝ F x)) →
+      (∀ y ∈ O, ∀ z w : D, let x := point y
+        inner ℝ (model x z w) (p x) = 0 ∧
+        ∀ i, weights i x ≠ 0 → inner ℝ (model x z w) (v i x) = 0) →
+      let mat := fun x => (raw x,TangentPrimitive.coefficient F (fderiv ℝ ψ) x)
+      let u := mat ∘ point
+      let θ := nativePhase ψ c s
+      let joint := fun y => jointPosition (u y,θ y)
+      let slow := materialPart jointPosition u θ
+      let fast := angularPart jointPosition u θ
+      let Z := (ContinuousLinearMap.fst ℝ V V) ∘ joint
+      let Y := (ContinuousLinearMap.snd ℝ V V) ∘ joint
+      let SN := pairFst ∘ slow
+      let SY := pairSnd ∘ slow
+      let FN := pairFst ∘ fast
+      let FY := pairSnd ∘ fast
+      let A := (fderiv ℝ F) ∘ point
+      let NZ := fderiv ℝ Z
+      let WY := fderiv ℝ Y
+      let Erow := (oldError F L model) ∘ point
+      let inc := metricIncrement F next c s
+      let mean := (debit k b ψ) ∘ point
+      DifferentiableOn ℝ Z O → DifferentiableOn ℝ Y O → EqOn NZ (SN+FN) O → EqOn WY (SY+FY) O →
+      EqOn ((μ^2)⁻¹ • inc - mean) (paidTerms μ Z Erow A SN FN SY NZ WY) O := by
+  intro point raw k next hsum hn hm mat u θ joint slow fast Z Y SN SY FN FY A NZ WY Erow inc mean
+    rZ rY dz dy
+  have aff : ContDiff ℝ ∞ point := contDiff_const.add (contDiff_id.const_smul _)
+  have actualZ (y : D) : Z y = b (point y) • twicePrimitive (2*Real.pi)
+      (fun z => k (point y,z)) (θ y) :=
+    congrArg Prod.fst (positions_actual (p (point y)) (fun i => weights i (point y))
+      (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
+  have actualY (y : D) : Y y = tangentProfile (2*Real.pi) (fun z => k (point y,z))
+      (b (point y)) (θ y) • TangentPrimitive.coefficient F (fderiv ℝ ψ) (point y) :=
+    congrArg Prod.snd (positions_actual (p (point y)) (fun i => weights i (point y))
+      (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
+  intro y hy
+  apply ContinuousLinearMap.ext
+  intro z
+  apply ContinuousLinearMap.ext
+  intro w
+  let P := nativePosition F c s
+  have reg := hF.contDiffAt (hΩ.mem_nhds (hmap hy))
+  have dP : DifferentiableAt ℝ P y :=
+    (((reg.differentiableAt (by simp)).comp y (aff.differentiable (by simp) y)).sub_const _).const_smul _
+  have dF : fderiv ℝ P y = A y := fderiv_nativePosition F c s y (reg.differentiableAt (by simp))
+  have phase : fderiv ℝ θ y = fderiv ℝ ψ (point y) :=
+    fderiv_nativePhase ψ c s y ((hψ.contDiffAt (hΩ.mem_nhds (hmap hy))).differentiableAt (by simp))
+  have old := old_charge F model p weights v b ψ c s μ L hO hΩ hmap hF hμ hL hslope
+    hn hm Z rZ actualZ y hy z w
+  change μ⁻¹*(inner ℝ (fderiv ℝ P y z) (NZ y w) + inner ℝ (NZ y z) (fderiv ℝ P y w)) =
+    -2*normalHessianPair (Z y) (Erow y) z w at old
+  rw [dF] at old
+  have fastDebit : inner ℝ (FN y z) (FN y w) +
+      inner ℝ (A y z) (FY y w) + inner ℝ (FY y z) (A y w) = mean y z w := by
+    let x := point y
+    let vert := fderiv ℝ jointPosition (mat x, θ y) ((0,1):Materials V m × ℝ)
+    change inner ℝ ((fderiv ℝ θ y z) • vert.1) ((fderiv ℝ θ y w) • vert.1) +
+      inner ℝ (A y z) ((fderiv ℝ θ y w) • vert.2) +
+      inner ℝ ((fderiv ℝ θ y z) • vert.2) (A y w) =
+      b x^2*energy (2*Real.pi) (fun t => k (x,t)) * ((fderiv ℝ ψ x z)*(fderiv ℝ ψ x w))
+    rw [phase]
+    rw [← mul_assoc (b x^2*energy (2*Real.pi) (fun t => k (x,t)))]
+    exact sym_payment (A y) (fderiv ℝ ψ x) (p x) (fun i => weights i x) (fun i => v i x)
+      (b x) (θ y) B a ha (reserve x (hmap hy)) (hsum y hy) z w
+  have exp := physical_expansion F p weights v b ψ c s μ Z Y y z w actualZ actualY
+    dP ((rZ y hy).differentiableAt (hO.mem_nhds hy)) ((rY y hy).differentiableAt (hO.mem_nhds hy))
+  change inc y z w =
+    μ*(inner ℝ (fderiv ℝ P y z) (NZ y w)+inner ℝ (NZ y z) (fderiv ℝ P y w)) +
+    μ^2*(inner ℝ (NZ y z) (NZ y w)+inner ℝ (fderiv ℝ P y z) (WY y w)+
+      inner ℝ (WY y z) (fderiv ℝ P y w)) +
+    μ^3*(inner ℝ (NZ y z) (WY y w)+inner ℝ (WY y z) (NZ y w))+
+    μ^4*inner ℝ (WY y z) (WY y w) at exp
+  rw [dF] at exp
+  exact collect_slot μ hμ (inc y z w) (mean y z w)
+    (normalHessianPair (Z y) (Erow y) z w) (A y) (NZ y) (WY y) (SN y) (FN y)
+    (SY y) (FY y) z w (dz hy) (dy hy) old fastDebit exp
 
 /-- Uniform original-width price of one physical spare pulse. The raw jet
 table contains the weighted weak vectors. At a zero weight neither a jet
@@ -730,37 +903,12 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
   obtain ⟨rMat,bMat⟩ := buyMat F raw c s r S hobs hr₁ hF hraw reserve bdF bdRaw
   obtain ⟨bJoint,bSlow,bFast,velocity⟩ :=
     buyJoint c s r O S mat hO hSO hmap hobs hsr hr₁ rMat bMat
-  have bZ : JetBudget J nativeScale O S Z H :=
-    mapped_price _ (ContinuousLinearMap.norm_fst_le _ _ _) hO hSO bJoint
-  have bSN : JetBudget J nativeScale O S SN (H*t) :=
-    mapped_price _ pairFst_norm hO hSO bSlow
-  have bSY : JetBudget J nativeScale O S SY (H*t) :=
-    mapped_price _ pairSnd_norm hO hSO bSlow
-  have bFN : JetBudget J nativeScale O S FN H := mapped_price _ pairFst_norm hO hSO bFast
-  have bFY : JetBudget J nativeScale O S FY H := mapped_price _ pairSnd_norm hO hSO bFast
   have aff : ContDiff ℝ ∞ point := contDiff_const.add (contDiff_id.const_smul _)
   have rθ : ContDiffOn ℝ ∞ θ O := (hψ.comp aff.contDiffOn hmap).const_smul _
   have rJoint : ContDiffOn ℝ ∞ joint O :=
     (jointPosition_smooth (jD:=N) m).comp_contDiffOn ((rMat.comp aff.contDiffOn hmap).prodMk rθ)
-  have rZ : DifferentiableOn ℝ Z O :=
-    ((ContinuousLinearMap.fst ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
-  have rY : DifferentiableOn ℝ Y O :=
-    ((ContinuousLinearMap.snd ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
-  have dz : EqOn NZ (SN+FN) O := by
-    intro y hy
-    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-    change fderiv ℝ ((ContinuousLinearMap.fst ℝ V V) ∘ joint) y = _
-    rw [fderiv_comp y (ContinuousLinearMap.fst ℝ V V).differentiableAt j,
-      (ContinuousLinearMap.fst ℝ V V).fderiv,velocity hy] <;> rfl
-  have dy : EqOn WY (SY+FY) O := by
-    intro y hy
-    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-    change fderiv ℝ ((ContinuousLinearMap.snd ℝ V V) ∘ joint) y = _
-    rw [fderiv_comp y (ContinuousLinearMap.snd ℝ V V).differentiableAt j,
-      (ContinuousLinearMap.snd ℝ V V).fderiv,velocity hy] <;> rfl
-  have coarse : H*t+H ≤ 2*H := by linarith [mul_le_of_le_one_right hH.le ht₁]
-  have bNZ := budget_congr hO hSO dz ((JetBudget.add hO hSO bSN bFN).le coarse)
-  have bWY := budget_congr hO hSO dy ((JetBudget.add hO hSO bSY bFY).le coarse)
+  obtain ⟨rZ,rY,dz,dy,bZ,bSN,bSY,bFN,bNZ,bWY⟩ :=
+    projected_joint_estimates J O S hO hSO joint slow fast H t hH ht₁ rJoint bJoint bSlow bFast velocity
   have bA : JetBudget J nativeScale O S A R := by
     apply pull_old c s r hsr hmap
     exact ⟨(hF.fderiv_of_isOpen hΩ (by simp)).of_le (by simp),hR,
@@ -768,57 +916,8 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
   have bE := pull_old c s r hsr hmap (oldError F L model) (E₀*e) bErr
   have price := terms_budget J O S hO hSO R H E₀ e t μ hR hH.le hE he ht ht₁ hμ.le hμ₁
     Z Erow A SN FN SY NZ WY bZ bE bA bSN bFN bSY bNZ bWY
-  have actualZ (y : D) : Z y = b (point y) • twicePrimitive (2*Real.pi)
-      (fun z => k (point y,z)) (θ y) :=
-    congrArg Prod.fst (positions_actual (p (point y)) (fun i => weights i (point y))
-      (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
-  have actualY (y : D) : Y y = tangentProfile (2*Real.pi) (fun z => k (point y,z))
-      (b (point y)) (θ y) • TangentPrimitive.coefficient F (fderiv ℝ ψ) (point y) :=
-    congrArg Prod.snd (positions_actual (p (point y)) (fun i => weights i (point y))
-      (fun i => v i (point y)) (b (point y)) (mat (point y)).2 (θ y))
-  have represented : EqOn ((μ^2)⁻¹ • inc - mean)
-      (paidTerms μ Z Erow A SN FN SY NZ WY) O := by
-    intro y hy
-    apply ContinuousLinearMap.ext
-    intro z
-    apply ContinuousLinearMap.ext
-    intro w
-    let P := nativePosition F c s
-    have reg := hF.contDiffAt (hΩ.mem_nhds (hmap hy))
-    have dP : DifferentiableAt ℝ P y :=
-      (((reg.differentiableAt (by simp)).comp y (aff.differentiable (by simp) y)).sub_const _).const_smul _
-    have dF : fderiv ℝ P y = A y := fderiv_nativePosition F c s y (reg.differentiableAt (by simp))
-    have phase : fderiv ℝ θ y = fderiv ℝ ψ (point y) :=
-      fderiv_nativePhase ψ c s y ((hψ.contDiffAt (hΩ.mem_nhds (hmap hy))).differentiableAt (by simp))
-    have old := old_charge F model p weights v b ψ c s μ L hO hΩ hmap hF hμ hL hslope
-      hn hm Z rZ actualZ y hy z w
-    change μ⁻¹*(inner ℝ (fderiv ℝ P y z) (NZ y w) + inner ℝ (NZ y z) (fderiv ℝ P y w)) =
-      -2*normalHessianPair (Z y) (Erow y) z w at old
-    rw [dF] at old
-    have fastDebit : inner ℝ (FN y z) (FN y w) +
-        inner ℝ (A y z) (FY y w) + inner ℝ (FY y z) (A y w) = mean y z w := by
-      let x := point y
-      let vert := fderiv ℝ jointPosition (mat x, θ y) ((0,1):Materials V m × ℝ)
-      change inner ℝ ((fderiv ℝ θ y z) • vert.1) ((fderiv ℝ θ y w) • vert.1) +
-        inner ℝ (A y z) ((fderiv ℝ θ y w) • vert.2) +
-        inner ℝ ((fderiv ℝ θ y z) • vert.2) (A y w) =
-        b x^2*energy (2*Real.pi) (fun t => k (x,t)) * ((fderiv ℝ ψ x z)*(fderiv ℝ ψ x w))
-      rw [phase]
-      rw [← mul_assoc (b x^2*energy (2*Real.pi) (fun t => k (x,t)))]
-      exact sym_payment (A y) (fderiv ℝ ψ x) (p x) (fun i => weights i x) (fun i => v i x)
-        (b x) (θ y) B a ha (reserve x (hmap hy)) (hsum y hy) z w
-    have exp := physical_expansion F p weights v b ψ c s μ Z Y y z w actualZ actualY
-      dP ((rZ y hy).differentiableAt (hO.mem_nhds hy)) ((rY y hy).differentiableAt (hO.mem_nhds hy))
-    change inc y z w =
-      μ*(inner ℝ (fderiv ℝ P y z) (NZ y w)+inner ℝ (NZ y z) (fderiv ℝ P y w)) +
-      μ^2*(inner ℝ (NZ y z) (NZ y w)+inner ℝ (fderiv ℝ P y z) (WY y w)+
-        inner ℝ (WY y z) (fderiv ℝ P y w)) +
-      μ^3*(inner ℝ (NZ y z) (WY y w)+inner ℝ (WY y z) (NZ y w))+
-      μ^4*inner ℝ (WY y z) (WY y w) at exp
-    rw [dF] at exp
-    exact collect_slot μ hμ (inc y z w) (mean y z w)
-      (normalHessianPair (Z y) (Erow y) z w) (A y) (NZ y) (WY y) (SN y) (FN y)
-      (SY y) (FY y) z w (dz hy) (dy hy) old fastDebit exp
+  have represented := physical_pulse_payment F p weights v b ψ model c s L μ B a O Ω
+    hO hΩ hmap hF hψ ha hL hμ hslope reserve hsum hn hm rZ rY dz dy
   have normalized : JetBudget J nativeScale O S ((μ^2)⁻¹ • inc-mean) cost :=
     budget_congr hO hSO represented price
   refine ⟨normalized,?_⟩

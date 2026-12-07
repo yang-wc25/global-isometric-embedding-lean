@@ -1,5 +1,6 @@
 import CriticalEmbedding.Installation.ActualMetricHistory
 import CriticalEmbedding.Installation.SlowRadius
+import CriticalEmbedding.Installation.TangentPrimitive
 import CriticalEmbedding.Installation.FourPartMeanInitialGraph
 import CriticalEmbedding.Installation.StrongCoefficientBudget
 import CriticalEmbedding.Incidence.AlgebraLemmas
@@ -31,7 +32,6 @@ namespace CriticalEmbedding.Installation.TerminalMetricBudget
 variable {n d N : ℕ} {ι κ γ δ : Type*}
 
 local notation "D" => EuclideanSpace ℝ (Fin n)
-local notation "F" => EuclideanSpace ℝ (Fin d)
 local notation "V" => EuclideanSpace ℝ (Fin N)
 local notation "Form" => D →L[ℝ] D →L[ℝ] ℝ
 local notation "Cov" => D →L[ℝ] ℝ
@@ -46,7 +46,7 @@ def sym (u v : Cov) : Form :=
 
 private theorem sym_apply (u v : Cov) (a b : D) :
     sym u v a b = (u a * v b + v a * u b) / 2 := by
-  simp [sym, div_eq_inv_mul, mul_comm, mul_left_comm, mul_assoc]
+  simp [sym, div_eq_inv_mul, mul_comm, mul_left_comm, mul_assoc] <;> ring
 
 private theorem sym_self_apply (u : Cov) (v w : D) :
     sym u u v w = u v * u w := by rw [sym_apply]; ring
@@ -114,9 +114,12 @@ private theorem pay (r : Funding κ) (read : κ → Cov) (u v k e B h : Cov)
   cases r with
   | unused => exact hr.elim
   | diagonal a =>
-    obtain ⟨ha, rfl, rfl⟩ := hr
-    simp [count, remainder, sym_apply, ha, smul_eq_mul]
-    <;> field_simp <;> ring
+    obtain ⟨ha, hv, hk⟩ := hr
+    subst v
+    subst k
+    change _ = (∑ i : Fin 0, (diagonal a : Funding κ).weight i *
+      (read ((diagonal a : Funding κ).name i) z * read ((diagonal a : Funding κ).name i) w)) + _
+    simp [remainder, sym_apply, ha, smul_eq_mul] <;> field_simp <;> ring
   | ordinary a b c d f =>
     obtain ⟨hΔ, rfl, hm⟩ := hr
     have hp := congrArg (fun m : Matrix D D ℝ => m z w)
@@ -126,12 +129,16 @@ private theorem pay (r : Funding κ) (read : κ → Cov) (u v k e B h : Cov)
       a*d*((u z-c*e z)*(u w-c*e w)) + b*c*((v z-d*e z)*(v w-d*e w)) =
       ((a*u z+b*v z)*(d*u w+c*v w-2*c*d*e w) +
        (d*u z+c*v z-2*c*d*e z)*(a*u w+b*v w))/2 at hp
-    norm_num [count, Fin.sum_univ_three, name, weight, remainder, sym_apply, hm,
-      smul_eq_mul]
+    change _ = (∑ i : Fin 3, (![c*d, -(a*d)/(a*c+b*d), -(b*c)/(a*c+b*d)] i : ℝ) *
+      (read (f i) z * read (f i) w)) + _
+    rw [Fin.sum_univ_three]
+    simp only [hm]
+    norm_num [remainder, sym_apply, smul_eq_mul]
     field_simp [hΔ] at hp ⊢
-    linarith only [hp]
+    first | linear_combination hp | ring
   | measuring ε f =>
-    obtain ⟨hε, rfl, hm⟩ := hr
+    obtain ⟨hε, hv, hm⟩ := hr
+    subst v
     have hp := congrArg (fun m : Matrix D D ℝ => m z w)
       (Incidence.Funded.quintuple_payment D (fun x => B x) (fun x => h x)
         (fun x => u x) (fun x => k x) ε)
@@ -142,11 +149,14 @@ private theorem pay (r : Funding κ) (read : κ → Cov) (u v k e B h : Cov)
         (fun x => u x) (fun x => k x) ε t w) =
       ε^2*(u z*u w) + (k z*(2*h w+20*ε*u w+65*k w) +
         (2*h z+20*ε*u z+65*k z)*k w)/2 at hp
-    simp only [count, Fin.sum_univ_five, name, hm]
+    change _ = (∑ i : Fin 5, ((![1,-4,6,-4,1] i : ℝ)/(24*ε^2)) *
+      (read (f i) z * read (f i) w)) + _
+    rw [Fin.sum_univ_five]
+    simp only [hm]
     norm_num [weight, remainder, sym_apply, measured, Incidence.Funded.fourthDifference,
       Incidence.Funded.quintupleFirst, smul_eq_mul] at hp ⊢
     field_simp [hε] at hp ⊢
-    linarith only [hp]
+    first | linear_combination hp | ring
 
 /-- The five squared firsts come from the actual mutually coupled table on
 the same selector plateau. The receiving covector is read from that table. -/
@@ -183,14 +193,20 @@ private theorem firsts_of_measured_solution
   have hv : MDifferentiableAt 𝓘(ℝ, D) 𝓘(ℝ, ℝ)
       (fun y => solved y (layout.target site)) x :=
     mdifferentiableAt_iff_differentiableAt.mpr hreceiver
+  let ofTan := (NormedSpace.fromTangentSpace (𝕜 := ℝ) x).toContinuousLinearMap
   have hbase : mvfderiv 𝓘(ℝ, D) (fun y => baseline y (rows t)) x =
-      B + (t.val : ℝ) • step + (t.val : ℝ)^3 • β := by
-    simpa only [mvfderiv_eq_fderiv] using htemplate t
+      B.comp ofTan + (t.val : ℝ) • step.comp ofTan + (t.val : ℝ)^3 • β.comp ofTan := by
+    rw [mvfderiv_eq_fderiv, htemplate t]
+    ext u
+    rfl
+  have pulled := layout.measured_first_on_site (I := 𝓘(ℝ, D)) selector mask hdis site (rows t) t
+    (hrows t) hone hx baseline solved ε hsolve hb hv (B.comp ofTan) (step.comp ofTan)
+    (β.comp ofTan) hbase
   have hslot : fderiv ℝ (fun y => solved y (rows t)) x =
       measured B step (fderiv ℝ (fun y => solved y (layout.target site)) x) β ε t := by
-    simpa only [mvfderiv_eq_fderiv, measured] using
-      layout.measured_first_on_site (I := 𝓘(ℝ, D)) selector mask hdis site (rows t) t
-        (hrows t) hone hx baseline solved ε hsolve hb hv B step β hbase
+    ext u
+    have val := DFunLike.congr_fun pulled ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm u)
+    simpa [mvfderiv_eq_fderiv, ofTan, measured] using val
   exact congrArg (fun l : D →L[ℝ] ℝ => l z * l w) hslot
 
 
@@ -322,7 +338,7 @@ def fast (c : D) (s : Scale) (y : D) : D →L[ℝ] V :=
     (p.mask i x • p.transport i x (harmonicPrimitiveVelocity Finset.univ
       TerminalFourierData.harmonicOrder (p.accel i x).1 (p.accel i x).2 (nativePhase (p.phase i) c s y)))
 
-private def basisVec (k : Fin d) : F := EuclideanSpace.basisFun (Fin d) ℝ k
+private def basisVec (k : Fin d) : E d := EuclideanSpace.basisFun (Fin d) ℝ k
 
 def column (i : ι × Fin d) (x : D) : V := p.transport i.1 x (basisVec i.2)
 
@@ -438,8 +454,11 @@ private theorem fast_apply (c : D) (s : Scale) (y z : D) :
   have hz (i : ι) (h : Fin 2) :
       scaledReading s (p.slow (materialPoint c s y)) (p.atomRow (i,h)) =
         (TerminalFourierData.harmonicOrder h : ℝ) * nativePhase (p.phase i) c s y := by
-    simp [scaledReading, atomRow, nativePhase, phase, materialPoint, zsmul_eq_mul]
-    <;> ring
+    change (s:ℝ)⁻¹ * (p.slow (materialPoint c s y))
+      (TerminalFourierData.harmonicOrder h • p.row i) = _
+    rw [map_zsmul]
+    simp only [zsmul_eq_mul, nativePhase, phase, materialPoint, smul_eq_mul]
+    ring
   simp only [fast, Fintype.sum_prod_type, ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.smulRight_apply, harmonicPrimitiveVelocity, trigWave,
     map_sum, map_add, map_smul, Finset.smul_sum, atomFirst, atomCos, atomSin]
@@ -466,8 +485,8 @@ private theorem gram_all (c : D) (s : Scale) (y z w : D) :
     rw [Fintype.sum_prod_type (fun ij : Atom ι × Atom ι =>
       ∑ tag : Fin 4, p.quadCoeff (ij,tag) x * p.carrier (.inl (ij,tag)) c s y *
         (A ij.1 v₁ * A ij.2 v₂))]
-    simp only [sum_inner, inner_sum, real_inner_smul_left,
-      real_inner_smul_right]
+    rw [sum_inner]
+    simp only [inner_sum, real_inner_smul_left, real_inner_smul_right]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl
@@ -535,8 +554,11 @@ private theorem receiver_model (ρ : ι × Fin d → D → ℝ) (v : ι → D �
   have hz (i : ι) (h : Fin 2) (b : Bool) :
       nativePhase (p.eventPhase (.inr ((i,h),b))) c s y =
         (TerminalFourierData.harmonicOrder h : ℝ) * nativePhase (p.phase i) c s y := by
-    simp [eventPhase, eventRow, atomRow, nativePhase, phase, zsmul_eq_mul, smul_eq_mul]
-    <;> ring
+    change (s:ℝ)⁻¹ * (p.slow (materialPoint c s y))
+      (TerminalFourierData.harmonicOrder h • p.row i) = _
+    rw [map_zsmul]
+    simp only [zsmul_eq_mul, nativePhase, phase, materialPoint, smul_eq_mul]
+    ring
   have coord (i : ι) (k : Fin d) : (-2:ℝ)* (p.coefficient (i,k) c s y*(ρ (i,k) x*test i)) =
       ∑ h : Fin 2, (part i k h true + part i k h false) := by
     simp only [coefficient, harmonicPrimitive, trigWave, inner_sum, inner_add_right,
@@ -551,12 +573,12 @@ private theorem receiver_model (ρ : ι × Fin d → D → ℝ) (v : ι → D �
   apply Finset.sum_congr rfl
   intro i _
   rw [Finset.mul_sum]
-  simp_rw [coord]
+  trans ∑ k : Fin d, ∑ h : Fin 2, (part i k h true + part i k h false)
+  · exact Finset.sum_congr rfl (fun k _ => coord i k)
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro h _
-  simp only [receiverCoeff, Finset.sum_mul, ← Finset.sum_add_distrib]
-  rfl
+  simp only [receiverCoeff, Finset.sum_mul, ← Finset.sum_add_distrib] <;> rfl
 
 private theorem position_rows (c : D) (s : Scale) :
     p.position c s = packetPosition Finset.univ (fun i => p.coefficient i c s)
@@ -608,6 +630,8 @@ private theorem tangent_fast (plan : CopyPlan (Event ι d) κ G n)
   simp only [fast, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply]
   apply Finset.sum_congr rfl
   intro e _
+  have samePhase : (p.tangent plan ρ v lift).phase e = p.eventPhase e := rfl
+  simp only [samePhase]
   cases hs : eventSine e <;>
     norm_num [tangent, phase, angularFirst, eventPhase, carrier, wave, hs, harmonicPrimitiveVelocity,
       trigWave, Fin.sum_univ_two, TerminalFourierData.harmonicOrder, smul_smul]
@@ -631,7 +655,8 @@ private theorem tangent_mixed (plan : CopyPlan (Event ι d) κ G n)
     exact TangentPrimitive.coefficient_pair P (fun _ => ξ) y u hinj
   change inner ℝ (fderiv ℝ P y z) ((p.tangent plan ρ v lift).fast c s y w) +
     inner ℝ ((p.tangent plan ρ v lift).fast c s y z) (fderiv ℝ P y w) = _
-  rw [real_inner_comm ((p.tangent plan ρ v lift).fast c s y z), p.tangent_fast, p.tangent_fast]
+  rw [real_inner_comm ((fderiv ℝ P y) w) ((p.tangent plan ρ v lift).fast c s y z),
+    p.tangent_fast, p.tangent_fast]
   simp only [inner_sum, real_inner_smul_right, pair, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro e _
@@ -682,7 +707,8 @@ private theorem model_cancels (plan : CopyPlan (Event ι d) κ G n) (ρ : ι × 
   have hr := p.receiver_model ρ v c s y z w
   have ht := p.tangent_mixed plan ρ v P lift c s y z w hinj hlift
   change _ - _ - 2 * _ - _ + _ = 0
-  dsimp only [amplitude, firstLeft, firstRight] at hs
+  dsimp only [firstLeft, firstRight] at hs
+  dsimp only [amplitude] at hg hs
   change _ - p.mean x z w = _ at hg
   dsimp only [x, b, df, donors, paidCovector] at *
   linarith only [hs, hg, hr, ht]
@@ -739,8 +765,8 @@ private theorem packet_analytic_budgets
       let Lt := Hpos * Wτ
       JetBudget J nativeScale O S
         (fun y => (μ^2)⁻¹ • (G (old+Z) y - G old y - oldMixed y) - nativeChartGramForm (main.fast c s y))
-        (H^3*B₀^2/C^2 + t*H^3*(3*Am*Dp + 2*B₀*B₁ + B₁^2) +
-          μ*H*(2*(H₁*(Am+Dp/2))*Lt + Lt^2) + Λ*t*W^2) ∧
+        (H^3*B₀^2/C ^ 2 + t*H^3*(3*Am*Dp + 2*B₀*B₁ + B₁^2) +
+          μ*H*(2*(H₁*(Am+Dp/2))*Lt + Lt^2) + Λ * t*W^2) ∧
       JetBudget J nativeScale O S
         (fun y => (μ^2)⁻¹ • mixed y (fderiv ℝ ((μ^2) • Y) y) - mixed y (tang.fast c s y))
         (Hτ*A*t*Wτ) ∧ DifferentiableOn ℝ Y O := by
@@ -996,12 +1022,13 @@ private theorem total_price_le (price : Ev → ℝ) (hprice : ∀ o, 0 ≤ price
     ∑ j : κ, p.donorPrice price j ≤ ∑ o : Ev, ∑ _g : G, (5:ℝ)*price o := by
   classical
   rw [p.total_price]
-  simp only [Fintype.sum_sigma,
-    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [Fintype.sum_sigma]
   apply Finset.sum_le_sum
   intro o _
+  rw [Fintype.sum_sigma]
   apply Finset.sum_le_sum
   intro g _
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have hc : (p.scheme o g).count ≤ 5 := by cases p.scheme o g <;> decide
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (hprice o)
 end CopyPlan
@@ -1037,8 +1064,12 @@ private theorem divided_old_mixed_split {O : Set D} (hO : IsOpen O)
 /-- Raw physical prices for one four-mode family, at three possibly different
 old widths. All three fields are read at the same affine material point. -/
 structure PacketPrices (ι : Type*) where
-  mask transport accel : ι → ℝ
-  rMask rTransport rAccel : ι → Scale
+  mask : ι → ℝ
+  transport : ι → ℝ
+  accel : ι → ℝ
+  rMask : ι → Scale
+  rTransport : ι → Scale
+  rAccel : ι → Scale
 
 namespace PacketPrices
 variable {Reg : Type*} [Fintype ι]
@@ -1070,12 +1101,19 @@ structure Window (Reg ι κ G : Type*) (n d N : ℕ) where
   old : E n → E N
   center : E n
   scale : Scale
-  domain observations : Set (E n)
-  μ C t eOld oldPrice : ℝ
+  domain : Set (E n)
+  observations : Set (E n)
+  μ : ℝ
+  C : ℝ
+  t : ℝ
+  eOld : ℝ
+  oldPrice : ℝ
   mainPrices : PacketPrices ι
   tangentPrices : PacketPrices (MainPacket.Event ι d)
-  columnPrice donorError : κ → ℝ
-  coeffPrice mainError : ι × Fin d → ℝ
+  columnPrice : κ → ℝ
+  donorError : κ → ℝ
+  coeffPrice : ι × Fin d → ℝ
+  mainError : ι × Fin d → ℝ
   amplitudePrice : plan.Entry → ℝ
   amplitudeWidth : plan.Entry → Scale
 
@@ -1164,13 +1202,13 @@ def gramPrice (J : ℕ) (Λ Hτ Hpos : ℝ) (B : κ → ℝ) : ℝ :=
   let H := (2:ℝ)^J
   let W := w.mainPrices.total
   let Wτ := w.tangentPrices.total
-  let Am := (d:ℝ)*Λ*W
+  let Am := (d:ℝ)*Λ * W
   let B₀ := ∑ j, B j
   let B₁ := ∑ j, B j*w.columnPrice j
   let Dp := B₀+B₁
   let Lt := Hpos*Wτ
-  (H^3*B₀^2/w.C^2 + w.t*H^3*(3*Am*Dp + 2*B₀*B₁+B₁^2) +
-    w.μ*H*(2*((2:ℝ)^(J+1)*(Am+Dp/2))*Lt+Lt^2) + Λ*w.t*W^2) +
+  (H^3*B₀^2/w.C ^ 2 + w.t*H^3*(3*Am*Dp + 2*B₀*B₁+B₁^2) +
+    w.μ*H*(2*((2:ℝ)^(J+1)*(Am+Dp/2))*Lt+Lt^2) + Λ * w.t*W^2) +
     Hτ*w.oldPrice*w.t*Wτ +
     (H*w.eOld)*(2*(∑ i, w.coeffPrice i*w.mainError i)+w.C⁻¹*(∑ j, B j*w.donorError j))
 end Window
@@ -1345,7 +1383,7 @@ private theorem gram_polynomial_group_sites
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 abbrev MasterEntry (data : SlowDebit.FourPartData Ord Res Ax Mode Site D) :=
@@ -1401,14 +1439,16 @@ private theorem phase_residual (T : TerminalFourierData Reg Res Mode D W)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V) (j : ↥data.residual) :
     (packet T data Q axis).phase (.inl j) = T.read (T.residualRow j) := by
   funext x
-  simp only [MainPacket.phase, packet, TerminalFourierData.physicalReading, div_one]
+  change T.read (T.residualRow j.1) x / (1:ℝ) = T.read (T.residualRow j.1) x
+  exact div_one _
 
 private theorem phase_master (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V) (m : MasterEntry data) :
     (packet T data Q axis).phase (.inr m) = T.read (T.masterRow (m.2.2.1, m.2.2.2)) := by
   funext x
-  simp only [MainPacket.phase, packet, TerminalFourierData.physicalReading, div_one]
+  change T.read (T.masterRow (m.2.2.1.1,m.2.2.2)) x / (1:ℝ) = _
+  exact div_one _
 
 private theorem primitive_map {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] (L : X →L[ℝ] Y)
@@ -1527,7 +1567,7 @@ private theorem receiver_master_slots (U : V) (hU : ‖U‖ = 1) (a ρ : ℝ) :
 
 
 namespace InstalledPacket
-variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg] {W : D → Type*}
+variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg] {W : EuclideanSpace ℝ (Fin n) → Type*}
 variable [∀ x, NormedAddCommGroup (W x)] [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- On a held master axis the old normalized shape row is linear in the
@@ -1581,7 +1621,7 @@ end InstalledPacket
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private def atomC (T : TerminalFourierData Reg Res Mode D W)
@@ -1603,7 +1643,7 @@ end InstalledPacket
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private def blockOf (data : SlowDebit.FourPartData Ord Res Ax Mode Site D) :
@@ -1710,26 +1750,40 @@ private theorem residual_slots (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V) (A : ℝ) (x z : D)
     (j : ↥data.residual) (h : Fin 2) :
-    atomC T data Q axis A x z (.inl j,h) = Q x (T.residualCos data A x z (j,h)) ∧
-    atomS T data Q axis A x z (.inl j,h) = Q x (T.residualSin data A x z (j,h)) := by
+    atomC T data Q axis A x z (.inl j,h) = Q x (T.residualCos (n:=n) data A x z (j.1,h)) ∧
+    atomS T data Q axis A x z (.inl j,h) = Q x (T.residualSin (n:=n) data A x z (j.1,h)) := by
   have first : (packet T data Q axis).atomFirst (.inl j,h) x =
       fderiv ℝ (T.read (T.residualRow j)) x := by
     change fderiv ℝ ((packet T data Q axis).phase (.inl j)) x = _
     rw [phase_residual]
-  constructor <;> dsimp only [atomC, atomS] <;> rw [first] <;>
-    simp only [MainPacket.atomCos, MainPacket.atomSin, packet,
-      TerminalFourierData.residualCos, TerminalFourierData.residualSin,
-      TerminalFourierData.residualFactor, TerminalFourierData.install, mvfderiv_eq_fderiv,
-      map_smul, weakProjection_apply, smul_smul] <;>
-    congr 1 <;> ring
+  let k : ℝ := (TerminalFourierData.harmonicOrder h : ℝ)⁻¹
+  let ξ : ℝ := fderiv ℝ (T.read (T.residualRow j.1)) x z
+  have coeff : T.residualFactor (n:=n) data A j.1 x z =
+      A*data.terminalRatio*data.residualMask j.1 x*ξ := by
+    simp only [TerminalFourierData.residualFactor, TerminalFourierData.install,
+      mvfderiv_eq_fderiv, ξ]
+  have move (p : ℝ) (v : W x) :
+      (A*data.terminalRatio) • (ξ • (data.residualMask j.1 x •
+        weakProjection Q x (p • Q x v))) =
+      Q x ((T.residualFactor (n:=n) data A j.1 x z) • (p • v)) := by
+    simp only [map_smul, weakProjection_apply, coeff, smul_smul]
+    congr 1
+    ring
+  constructor
+  · dsimp only [atomC]
+    rw [first]
+    exact move (-k) (T.sinAccel j.1 x h)
+  · dsimp only [atomS]
+    rw [first]
+    exact move k (T.cosAccel j.1 x h)
 
 private theorem weak_mean (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V) (A : ℝ) (x v w : D) :
     formalTrigMean (blockGram T data Q axis A x v w (.inl ())) =
-      formalTrigMean (T.residualGram data A x v w) := by
+      formalTrigMean (T.residualGram (n:=n) data A x v w) := by
   apply congrArg formalTrigMean
-  rw [← T.residualGram_isometric_transport data A x v w (Q x)]
+  rw [← T.residualGram_isometric_transport (n:=n) data A x v w (Q x)]
   unfold blockGram
   rw [weak_block_index]
   have hc (z : D) (j : ↥data.residual) (h : Fin 2) := (residual_slots T data Q axis A x z j h).1
@@ -1744,7 +1798,7 @@ end InstalledPacket
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- Sites on one actual master axis are summed before the Gram is formed. -/
@@ -1755,7 +1809,7 @@ private theorem master_sites_sine (T : TerminalFourierData Reg Res Mode D W)
     (hU : ‖axis i x‖ = 1) :
     (∑ σ : ↥(data.sites i.1), atomS T data Q axis A x z
       (Sum.inr ⟨i, σ, l.1, l.2⟩, (0 : Fin 2))) =
-      T.masterSine data A i x z (l.1, l.2) • axis i x := by
+      (T.masterSine (n:=n) data A i.1 x z (l.1.1, l.2) : ℝ) • axis i x := by
   classical
   let β := fderiv ℝ (T.read (T.masterRow (l.1, l.2))) x z
   have reading : mvfderiv 𝓘(ℝ, D) ((T.install data).masterPhase l.1 l.2) x z = β := by
@@ -1795,22 +1849,22 @@ private theorem master_axis_gram_mean (T : TerminalFourierData Reg Res Mode D W)
     formalTrigMean (trigGramCoefficients
       (Finset.univ : Finset (↥data.modes × Fin 3))
       (fun l => T.masterRow (l.1, l.2))
-      (fun _ => (0 : V)) (fun l => T.masterSine data A i x v (l.1, l.2) • axis)
-      (fun _ => (0 : V)) (fun l => T.masterSine data A i x w (l.1, l.2) • axis)) =
-      formalTrigMean (T.masterGram data A i x v w) := by
+      (fun _ => (0 : V)) (fun l => (T.masterSine (n:=n) data A i.1 x v (l.1.1, l.2) : ℝ) • axis)
+      (fun _ => (0 : V)) (fun l => (T.masterSine (n:=n) data A i.1 x w (l.1.1, l.2) : ℝ) • axis)) =
+      formalTrigMean (T.masterGram (n:=n) data A i.1 x v w) := by
   classical
   simp only [TerminalFourierData.masterGram, formalTrigMean_gram,
     zero_inner, inner_zero, real_inner_smul_left, real_inner_smul_right,
     real_inner_self_eq_norm_sq, hU, one_pow, mul_one, Real.inner_apply,
     zero_add, zero_sub, mul_zero, Fintype.sum_prod_type, Finset.sum_product,
-    Finset.sum_coe_sort]
+    Finset.sum_coe_sort, mul_comm]
 
 end InstalledPacket
 
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 private theorem gram_prune_zero_rows {Idx Row Y : Type*} [AddCommGroup Row]
@@ -1865,7 +1919,7 @@ private theorem axis_block_index (data : SlowDebit.FourPartData Ord Res Ax Mode 
       exact Finset.mem_map.mpr ⟨⟨(l,b),s⟩, by simp, rfl⟩
   · intro ha
     rcases Finset.mem_map.mp ha with ⟨⟨⟨l,t⟩,s⟩,_,rfl⟩
-    simp [axisEmbed, blockAtoms, blockOf]
+    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩, rfl⟩
 
 private theorem master_cos_zero (T : TerminalFourierData Reg Res Mode D W)
     (data : SlowDebit.FourPartData Ord Res Ax Mode Site D)
@@ -1886,7 +1940,7 @@ private theorem axis_mean (T : TerminalFourierData Reg Res Mode D W)
     (Q : (x : D) → W x →ₗᵢ[ℝ] V) (axis : Ax → D → V) (A : ℝ) (x v w : D)
     (i : ↥data.axes) (hi : ‖axis i x‖ = 1) :
     formalTrigMean (blockGram T data Q axis A x v w (.inr i)) =
-      formalTrigMean (T.masterGram data A i x v w) := by
+      formalTrigMean (T.masterGram (n:=n) data A i.1 x v w) := by
   classical
   let s := blockAtoms data (.inr i)
   let s₀ := s.filter (fun a => a.2 = 0)
@@ -1932,7 +1986,7 @@ private theorem axis_mean (T : TerminalFourierData Reg Res Mode D W)
         intro t _
         exact master_cos_zero T data Q axis A x z ⟨i,t,l.1,l.2⟩ 0
       have hs (z : D) (l : ModeIndex data) : (∑ t ∈ sites l, b z l t) =
-          T.masterSine data A i x z (l.1.1,l.2) • axis i x :=
+          (T.masterSine (n:=n) data A i.1 x z (l.1.1,l.2) : ℝ) • axis i x :=
         master_sites_sine T data Q axis A x z i l hi
       simp only [hc,hs]
       exact master_axis_gram_mean T data A x v w i (axis i x) hi
@@ -1942,7 +1996,7 @@ end InstalledPacket
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 /-- The unseparated physical mean of the very table installed in the main packet.
@@ -2075,7 +2129,12 @@ end Window
 /-- A class of earlier histories, priced after the held strength and before
 the final radius. Maxima here are only taken over the finite installed table. -/
 structure HistoryPrices where
-  main tangent oldFirst columnPositive mainError donorError : ℝ≥0
+  main : ℝ≥0
+  tangent : ℝ≥0
+  oldFirst : ℝ≥0
+  columnPositive : ℝ≥0
+  mainError : ℝ≥0
+  donorError : ℝ≥0
 
 namespace HistoryPrices
 variable {Reg G : Type*} [Fintype ι] [Fintype κ] [Fintype G]
@@ -2087,11 +2146,11 @@ def Covers (h : HistoryPrices) (w : Window Reg ι κ G n d N) : Prop :=
 
 def constant (h : HistoryPrices) (J d : ℕ) (Λ Hτ Hpos cap C : ℝ) : ℝ :=
   let H := (2:ℝ)^J
-  let Am := (d:ℝ)*Λ*h.main
+  let Am := (d:ℝ)*Λ * h.main
   let B₁ := cap*h.columnPositive
   let Dp := cap+B₁
   let Lt := Hpos*h.tangent
-  1 + (H^3*(3*Am*Dp + 2*cap*B₁ + B₁^2) + Λ*(h.main:ℝ)^2 + Hτ*h.oldFirst*h.tangent) +
+  1 + (H^3*(3*Am*Dp + 2*cap*B₁ + B₁^2) + Λ * (h.main:ℝ)^2 + Hτ*h.oldFirst*h.tangent) +
     H*(2*((2:ℝ)^(J+1)*(Am+Dp/2))*Lt + Lt^2) +
     H*(2*h.mainError + C⁻¹*cap*h.donorError)
 
@@ -2102,7 +2161,7 @@ private theorem dominates (h : HistoryPrices) (J : ℕ) (Λ Hτ Hpos cap : ℝ)
     (hM : 0 ≤ w.mainPrices.total) (hT : 0 ≤ w.tangentPrices.total)
     (hA : 0 ≤ w.oldPrice) (ht : 0 ≤ w.t) (hμ : 0 ≤ w.μ) (hC : 0 < w.C)
     (he : 0 ≤ w.eOld) :
-    w.gramPrice J Λ Hτ Hpos B ≤ (2:ℝ)^(3*J)*cap^2/w.C^2 +
+    w.gramPrice J Λ Hτ Hpos B ≤ (2:ℝ)^(3*J)*cap^2/w.C ^ 2 +
       h.constant J d Λ Hτ Hpos cap w.C*(w.eOld+w.t+w.μ) := by
   classical
   obtain ⟨hm,hy,ha,hq,hem,hef⟩ := cover
@@ -2117,11 +2176,11 @@ private theorem dominates (h : HistoryPrices) (J : ℕ) (Λ Hτ Hpos cap : ℝ)
   have hB₁ := bound w.columnPrice h.columnPositive hq
   have hEf := bound w.donorError h.donorError hef
   let H := (2:ℝ)^J
-  let A := (d:ℝ)*Λ*(h.main:ℝ)
+  let A := (d:ℝ)*Λ * (h.main:ℝ)
   let Dp := cap+cap*h.columnPositive
   let L := Hpos*(h.tangent:ℝ)
   let τ := H^3*(3*A*Dp+2*cap*(cap*h.columnPositive)+(cap*h.columnPositive)^2) +
-    Λ*(h.main:ℝ)^2+Hτ*(h.oldFirst:ℝ)*h.tangent
+    Λ * (h.main:ℝ)^2+Hτ*(h.oldFirst:ℝ)*h.tangent
   let υ := H*(2*((2:ℝ)^(J+1)*(A+Dp/2))*L+L^2)
   let ε := H*(2*(h.mainError:ℝ)+w.C⁻¹*cap*h.donorError)
   have ht' : 0 ≤ τ := by dsimp [τ,H,A,Dp]; positivity
@@ -2129,14 +2188,14 @@ private theorem dominates (h : HistoryPrices) (J : ℕ) (Λ Hτ Hpos cap : ℝ)
   have hε : 0 ≤ ε := by dsimp [ε,H]; positivity
   have hH : H^3 = (2:ℝ)^(3*J) := by dsimp [H]; rw [← pow_mul, Nat.mul_comm]
   have gross : w.gramPrice J Λ Hτ Hpos B ≤
-      H^3*cap^2/w.C^2 + w.t*τ + w.μ*υ + w.eOld*ε := by
+      H^3*cap^2/w.C ^ 2 + w.t*τ + w.μ*υ + w.eOld*ε := by
     dsimp only [Window.gramPrice]
     let b := ∑ j, B j
     let b' := ∑ j, B j*w.columnPrice j
-    let a := (d:ℝ)*Λ*w.mainPrices.total
+    let a := (d:ℝ)*Λ * w.mainPrices.total
     let l := Hpos*w.tangentPrices.total
-    have hbase : H^3*b^2/w.C^2 ≤ H^3*cap^2/w.C^2 := by dsimp [b,H]; gcongr
-    have hta : H^3*(3*a*(b+b')+2*b*b'+b'^2)+Λ*w.mainPrices.total^2+
+    have hbase : H^3*b^2/w.C ^ 2 ≤ H^3*cap^2/w.C ^ 2 := by dsimp [b,H]; gcongr
+    have hta : H^3*(3*a*(b+b')+2*b*b'+b'^2)+Λ * w.mainPrices.total^2+
         Hτ*w.oldPrice*w.tangentPrices.total ≤ τ := by
       dsimp [τ,H,A,Dp,b,b',a]; gcongr
     have hmu : H*(2*((2:ℝ)^(J+1)*(a+(b+b')/2))*l+l^2) ≤ υ := by
@@ -2188,7 +2247,7 @@ theorem exists_terminal_metric_budget
       (∀ history : HistoryPrices, history.Covers w →
         let cap := ∑ o : MainPacket.Event ι d, ∑ _g : G, (5:ℝ)*price o
         JetBudget J nativeScale w.domain w.observations w.residual
-          ((2:ℝ)^(3*J)*cap^2/w.C^2 +
+          ((2:ℝ)^(3*J)*cap^2/w.C ^ 2 +
             history.constant J d Λ Hτ Hpos cap w.C*(w.eOld+w.t+w.μ))) ∧ w.ReadsStage := by
   classical
   obtain ⟨Λ,hΛ,Hτ,hτ,Hpos,hpos,analytic⟩ := packet_analytic_budgets
@@ -2314,7 +2373,7 @@ theorem exists_terminal_metric_budget
 namespace InstalledPacket
 
 variable {Ord Res Ax Mode Site Reg G : Type*} [Fintype Reg]
-variable {W : D → Type*} [∀ x, NormedAddCommGroup (W x)]
+variable {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
   [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
 
 def baseRow (T : TerminalFourierData Reg Res Mode D W)
@@ -2374,7 +2433,7 @@ theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fin
     (∀ x ∈ w.point '' w.domain, Orthonormal ℝ (fun i : ↥data.axes => axis i x)) →
     (∀ x ∈ w.point '' w.domain, ∀ i : ↥data.axes, ∀ u : W x, inner ℝ (Q x u) (axis i x) = 0) →
     w.Valid J K Ω initial → history.Covers w →
-    let cost := K₀/C^2 + K_C*(w.eOld+w.t+w.μ)
+    let cost := K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)
     JetBudget J nativeScale w.domain w.observations w.residual cost ∧
     JetBudget J nativeScale w.domain w.observations
       (fun y => nativeChartGramForm (fderiv ℝ (w.old+w.Z) y) - nativeChartGramForm (fderiv ℝ w.old y) -
@@ -2414,7 +2473,7 @@ theorem exists_four_part_terminal_metric_budget_uniform_ratios [Fintype κ] [Fin
     cases o <;> rfl
   obtain ⟨_,_,_,_,bounds,stage⟩ := estimate w ph pp valid
   have hsmall := bounds history prices
-  have hcost : lead / C^2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
+  have hcost : lead / C ^ 2 + KC*(w.eOld+w.t+w.μ) ≤ cost := by
     dsimp only [cost]
     gcongr
     linarith
@@ -2475,7 +2534,7 @@ theorem exists_four_part_terminal_metric_budget [Fintype κ] [Fintype G]
     (∀ x ∈ w.point '' w.domain, Orthonormal ℝ (fun i : ↥data.axes => axis i x)) →
     (∀ x ∈ w.point '' w.domain, ∀ i : ↥data.axes, ∀ u : W x, inner ℝ (Q x u) (axis i x) = 0) →
     w.Valid J K Ω initial → history.Covers w →
-    let cost := K₀/C^2 + K_C*(w.eOld+w.t+w.μ)
+    let cost := K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)
     JetBudget J nativeScale w.domain w.observations w.residual cost ∧
     JetBudget J nativeScale w.domain w.observations
       (fun y => nativeChartGramForm (fderiv ℝ (w.old+w.Z) y) - nativeChartGramForm (fderiv ℝ w.old y) -

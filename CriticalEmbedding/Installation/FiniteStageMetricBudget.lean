@@ -303,7 +303,9 @@ private theorem sum_stage_budget {ιₛ : Type*} {J : ℕ} {O S : Set Xₛ}
     Finset.sum_nonneg (fun i hi => (row i hi).2.1),?_⟩
   intro j hj y hy
   have hj' : (j:ℕ∞ω) ≤ J := by exact_mod_cast hj
-  rw [iteratedFDeriv_fun_sum_apply (f := fun i => a i • u i)
+  change (nativeScale : ℝ)^j * ‖iteratedFDeriv ℝ j
+    (fun z : Xₛ => ∑ i ∈ I, (a i • u i) z) y‖ ≤ ∑ i ∈ I, |a i| * B i
+  rw [iteratedFDeriv_fun_sum_apply (u := I) (f := fun i => a i • u i)
     (fun i hi => ((row i hi).1.contDiffAt (hO.mem_nhds (hS hy))).of_le hj')]
   simp only [nativeScale,one_pow,one_mul]
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => by

@@ -99,7 +99,8 @@ inductive RowKind | ordinary | pulse | spare
 structure OldFrame (n N q : ℕ) where
   frame : E n → E q →ₗᵢ[ℝ] E N
   kind : Fin q → RowKind
-  cutoff pulseAmplitude : Fin q → E n → ℝ
+  cutoff : Fin q → E n → ℝ
+  pulseAmplitude : Fin q → E n → ℝ
   pulseAcceleration : Fin q → E n → E N
   phase : Fin q → E n → ℝ
 
@@ -895,8 +896,17 @@ private theorem budget_cap {Ev : Type*} [Fintype Ev] [Fintype G] [Fintype κ]
 structure ShapePrices where
   elliptic : ℝ
   elliptic_pos : 0 < elliptic
-  firsts rawOld reader mainMask mainTransport mainAccel tangMask tangTransport tangAccel
-    column oldRows : ℝ≥0
+  firsts : ℝ≥0
+  rawOld : ℝ≥0
+  reader : ℝ≥0
+  mainMask : ℝ≥0
+  mainTransport : ℝ≥0
+  mainAccel : ℝ≥0
+  tangMask : ℝ≥0
+  tangTransport : ℝ≥0
+  tangAccel : ℝ≥0
+  column : ℝ≥0
+  oldRows : ℝ≥0
 
 /-- These data are measured on one realized history. The physical old graph
 may vary when the initial radius is varied. The H6 inputs are differences of
@@ -991,7 +1001,7 @@ private theorem assembled_shape [Fintype ι] [Fintype κ] [Fintype G]
     (hyreg : ContDiffOn ℝ (J+2 : ℕ) (w.tangent.position w.center w.scale) w.domain)
     (hb : ∀ j, JetBudget (J+2) nativeScale w.domain w.observations (w.b j) (B j)) :
     let H := (2:ℝ)^J
-    let charge (j : κ) := B j/(2*w.C^2) + 3*H^2*p.reader*B j*(w.t*p.column)/(2*w.C) +
+    let charge (j : κ) := B j/(2*w.C ^ 2) + 3*H^2*p.reader*B j*(w.t*p.column)/(2*w.C) +
       4*w.μ*H^2*Dcost*B j*max 1 (w.t*p.column)/(2*w.C)
     JetBudget J nativeScale w.domain w.observations
       (fun y => w.μ⁻¹ • readTensor (L₁ y) (fderiv ℝ (fderiv ℝ (w.old+w.Z)) y) -
@@ -1117,17 +1127,17 @@ private theorem price_le [Fintype κ] (J : ℕ) (p : ShapePrices) (C cap D_C M Y
     (t μ e : ℝ) (ht : 0 ≤ t) (ht1 : t ≤ 1) (hμ : 0 ≤ μ) (he : 0 ≤ e)
     (B : κ → ℝ) (hB : ∀ j, 0 ≤ B j) (hSum : ∑ j, B j ≤ cap) :
     let H := (2:ℝ)^J
-    let charge (j : κ) := B j/(2*C^2) + 3*H^2*p.reader*B j*(t*p.column)/(2*C) +
+    let charge (j : κ) := B j/(2*C ^ 2) + 3*H^2*p.reader*B j*(t*p.column)/(2*C) +
       4*μ*H^2*D_C*B j*max 1 (t*p.column)/(2*C)
     e*p.oldRows + H*D_C*(p.rawOld*t) + H*p.reader*(M*t) + μ*(H*D_C*M) +
       (∑ j, charge j) + μ*(H*(p.reader+D_C)*Y) ≤
-        (1+cap/2)/C^2 +
+        (1+cap/2)/C ^ 2 +
         (1+p.oldRows+slopeCost p J C cap D_C M+amplitudeCost p J C cap D_C M Y)*(e+t+μ) := by
   classical
   intro H charge
   let u := 3*H^2*p.reader*(p.column:ℝ)/(2*C)
   let v := 4*H^2*D_C*max 1 (p.column:ℝ)/(2*C)
-  let a := 1/(2*C^2)+u*t+v*μ
+  let a := 1/(2*C ^ 2)+u*t+v*μ
   have hu : 0 ≤ u := by dsimp [u]; positivity
   have hv : 0 ≤ v := by dsimp [v]; positivity
   have ha : 0 ≤ a := by dsimp [a]; positivity
@@ -1135,7 +1145,7 @@ private theorem price_le [Fintype κ] (J : ℕ) (p : ShapePrices) (C cap D_C M Y
     have hmax : max 1 (t*p.column) ≤ max 1 (p.column:ℝ) :=
       max_le_max le_rfl (by simpa only [one_mul] using mul_le_mul_of_nonneg_right ht1 p.column.coe_nonneg)
     calc
-      charge j ≤ B j/(2*C^2)+3*H^2*p.reader*B j*(t*p.column)/(2*C)+
+      charge j ≤ B j/(2*C ^ 2)+3*H^2*p.reader*B j*(t*p.column)/(2*C)+
           4*μ*H^2*D_C*B j*max 1 (p.column:ℝ)/(2*C) := by
         dsimp only [charge]
         apply add_le_add le_rfl
@@ -1156,10 +1166,10 @@ private theorem price_le [Fintype κ] (J : ℕ) (p : ShapePrices) (C cap D_C M Y
   calc
     _ ≤ e*p.oldRows + H*D_C*(p.rawOld*t) + H*p.reader*(M*t) + μ*(H*D_C*M) +
           cap*a + μ*(H*(p.reader+D_C)*Y) := by linarith only [hcs]
-    _ = (cap/2)/C^2 + p.oldRows*e + F*t + G*μ := by
+    _ = (cap/2)/C ^ 2 + p.oldRows*e + F*t + G*μ := by
         dsimp only [a,u,v,F,G,slopeCost,amplitudeCost,H]; ring
-    _ ≤ (1+cap/2)/C^2 + L*e + L*t + L*μ := by
-        have h0 : (cap/2)/C^2 ≤ (1+cap/2)/C^2 := div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
+    _ ≤ (1+cap/2)/C ^ 2 + L*e + L*t + L*μ := by
+        have h0 : (cap/2)/C ^ 2 ≤ (1+cap/2)/C ^ 2 := div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
         exact add_le_add (add_le_add (add_le_add h0 (mul_le_mul_of_nonneg_right e_le he))
           (mul_le_mul_of_nonneg_right t_le ht)) (mul_le_mul_of_nonneg_right m_le hμ)
     _ = _ := by dsimp only [L,F,G]; ring
@@ -1205,7 +1215,7 @@ theorem exists_four_part_terminal_shape_budget
     (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
     ∀ h : ShapeInputs J K Ω initial history w frame,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
-        (K₀/C^2 + K_C*(w.eOld+w.t+w.μ)) ∧
+        (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
       (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
         installedAcceleration Tact data Q axis w.center w.scale y v z) ∧
       (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
@@ -1342,7 +1352,7 @@ theorem exists_four_part_terminal_shape_budget_uniform_ratios
     (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
     ∀ h : ShapeInputs J K Ω initial history w frame,
       JetBudget J nativeScale w.domain w.observations (shapeResidual w frame)
-        (K₀/C^2 + K_C*(w.eOld+w.t+w.μ)) ∧
+        (K₀/C ^ 2 + K_C*(w.eOld+w.t+w.μ)) ∧
       (∀ y ∈ w.domain, ∀ v z : D, packetAcceleration w.main w.center w.scale y v z =
         installedAcceleration Tact data Q axis w.center w.scale y v z) ∧
       (∀ y ∈ w.domain, (terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (frame.reader C) y).comp
