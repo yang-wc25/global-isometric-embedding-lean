@@ -8,6 +8,7 @@ import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
 import CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
 import CriticalEmbedding.Incidence.JointJetFamily
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-! A relative homotopy with a single finite space of perturbation parameters. -/
 
@@ -790,5 +791,76 @@ theorem exists_transverse_normal_section_finite_zero_set
   have hR : L.range = ν x := hRange x hz
   rw [hR, hdimν x, hd] at h
   omega
+
+open GlobalEmbedding.Paper in
+/-- Two transverse normal sections of the same immersion are joined by a
+transverse normal homotopy which agrees with the end sections on closed time collars. -/
+theorem exists_transverse_normal_homotopy
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    {N : ℕ} (i : M → EuclideanSpace ℝ (Fin N))
+    (hi : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) i x))
+    (s₀ s₁ : M → EuclideanSpace ℝ (Fin N))
+    (hs₀ : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ s₀)
+    (hs₁ : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ s₁)
+    (hν₀ : ∀ x, s₀ x ∈ normalSpace (I := I) i x)
+    (hν₁ : ∀ x, s₁ x ∈ normalSpace (I := I) i x)
+    (hreg₀ : ∀ x, s₀ x = 0 → (mvfderiv I s₀ x).toLinearMap.range = normalSpace (I := I) i x)
+    (hreg₁ : ∀ x, s₁ x = 0 → (mvfderiv I s₁ x).toLinearMap.range = normalSpace (I := I) i x) :
+    ∃ G : ℝ × M → EuclideanSpace ℝ (Fin N),
+      ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ G ∧
+      (∀ t x, G (t, x) ∈ normalSpace (I := I) i x) ∧
+      (∀ t, t ≤ (1/6 : ℝ) → ∀ x, G (t, x) = s₀ x) ∧
+      (∀ t, (5/6 : ℝ) ≤ t → ∀ x, G (t, x) = s₁ x) ∧
+      ∀ t x, G (t, x) = 0 → (mvfderiv ((𝓘(ℝ, ℝ)).prod I) G (t, x)).toLinearMap.range =
+        normalSpace (I := I) i x := by
+  let A := EuclideanSpace ℝ (Fin N)
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let σ (t : ℝ) := Real.smoothTransition (3 * t - 1)
+  let η (t : ℝ) := Real.smoothTransition (6 * t - 1) * Real.smoothTransition (5 - 6 * t)
+  have hσ : ContDiff ℝ ∞ σ :=
+    Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
+  have hη : ContDiff ℝ ∞ η :=
+    (Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)).mul
+      (Real.smoothTransition.contDiff.comp (contDiff_const.sub (contDiff_const.mul contDiff_id)))
+  have hdead (t : ℝ) : η t = 0 ↔ t ≤ (1/6 : ℝ) ∨ (5/6 : ℝ) ≤ t := by
+    simp only [η, mul_eq_zero, Real.smoothTransition.zero_iff_nonpos]
+    constructor <;> rintro (h | h)
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+    · exact Or.inl (by linarith)
+    · exact Or.inr (by linarith)
+  let F₀ (q : ℝ × M) : A := (1 - σ q.1) • s₀ q.2 + σ q.1 • s₁ q.2
+  have hσt : ContMDiff Im 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M ↦ σ q.1) :=
+    hσ.contMDiff.comp contMDiff_fst
+  have hF₀ : ContMDiff Im 𝓘(ℝ, A) ∞ F₀ :=
+    ((contMDiff_const.sub hσt).smul (hs₀.comp contMDiff_snd)).add (hσt.smul (hs₁.comp contMDiff_snd))
+  have hFν (t : ℝ) (x : M) : F₀ (t, x) ∈ normalSpace (I := I) i x :=
+    (normalSpace (I := I) i x).add_mem ((normalSpace (I := I) i x).smul_mem _ (hν₀ x))
+      ((normalSpace (I := I) i x).smul_mem _ (hν₁ x))
+  have hleft (t : ℝ) (ht : t ≤ (1/6 : ℝ)) : (fun x : M ↦ F₀ (t, x)) = s₀ := by
+    have h : σ t = 0 := Real.smoothTransition.zero_of_nonpos (by linarith : 3 * t - 1 ≤ 0)
+    funext x
+    simp only [F₀, h, sub_zero, one_smul, zero_smul, add_zero]
+  have hright (t : ℝ) (ht : (5/6 : ℝ) ≤ t) : (fun x : M ↦ F₀ (t, x)) = s₁ := by
+    have h : σ t = 1 := Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 3 * t - 1)
+    funext x
+    simp only [F₀, h, sub_self, zero_smul, one_smul, zero_add]
+  have hfixreg (t : ℝ) (x : M) (_ht : t ∈ (Set.univ : Set ℝ)) (heta : η t = 0)
+      (hz : F₀ (t, x) = 0) : normalSpace (I := I) i x ≤
+      (mvfderiv I (fun y : M ↦ F₀ (t, y)) x).toLinearMap.range := by
+    rcases (hdead t).mp heta with ht | ht
+    · rw [hleft t ht]
+      exact (hreg₀ x ((congrFun (hleft t ht) x).symm.trans hz)).ge
+    · rw [hright t ht]
+      exact (hreg₁ x ((congrFun (hright t ht) x).symm.trans hz)).ge
+  obtain ⟨G, hG, hGν, hfixed, hreg⟩ :=
+    exists_relative_transverse_normal_spacetime_map i hi hinj F₀ hF₀ hFν η hη Set.univ hfixreg
+  exact ⟨G, hG, hGν,
+    fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inl ht)) x).trans (congrFun (hleft t ht) x),
+    fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inr ht)) x).trans (congrFun (hright t ht) x),
+    fun t x hz ↦ hreg t x (Set.mem_univ _) hz⟩
 
 end CriticalEmbedding.NewBatch10
