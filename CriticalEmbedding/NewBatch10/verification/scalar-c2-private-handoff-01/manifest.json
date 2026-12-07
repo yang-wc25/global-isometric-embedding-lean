@@ -1,0 +1,192 @@
+{
+  "schema": "B10.scalar-C2-private-handoff-manifest.v1",
+  "prepared_utc": "2026-12-07 03:31:27 UTC",
+  "reference_main": "b10ae2da8adf6d7bc74838ef6c20d0a59d96eecb",
+  "owned_prefix": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/",
+  "original_claim_scope": "CriticalEmbedding/NewBatch10/",
+  "ownership": "Concrete private source handoff under existing C2NonflatSardHandoff; original positive-rank/local-chart owner remains. No new claim.",
+  "upstream_pins": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "status": {
+    "canonical_Lean_changes": 0,
+    "private_candidate_declarations": 7,
+    "new_public_names": 0,
+    "new_Lean_commands": 0,
+    "new_type_outputs": 0,
+    "new_axiom_outputs": 0,
+    "new_runtime_PREs": 0,
+    "historical_accepted_public_names": 107,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "files": [
+    {
+      "name": "Nonflat-01.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/Nonflat-01.lean.txt",
+      "role": "superseded-source-with-known-ring-argument-omissions",
+      "bytes": 7817,
+      "git_sha": "7a86c9be5d28a86b3b37125de3842a00eba6a354",
+      "sha256": "1912f24d93e4e3cc0e35a40daee45d8a9c909b2b5736512ebed370a7261d0e05"
+    },
+    {
+      "name": "Nonflat-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/Nonflat-02.lean.txt",
+      "role": "uncompiled-revised-private-source",
+      "bytes": 7827,
+      "git_sha": "3a6441e922f3b28b3f08209af0a393f4a74652f7",
+      "sha256": "60ca5397833635b8d55f94ebdc914e2aea6a253d17905e0d5e0df41d66a73aaa"
+    },
+    {
+      "name": "ScalarCritical-01.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/ScalarCritical-01.lean.txt",
+      "role": "superseded-combined-source",
+      "bytes": 17126,
+      "git_sha": "aa5327f03a85fe1627da4c37dec764204a34a586",
+      "sha256": "6fb2dd0c0ffc75929345e0e0030e205208f1484e1f78fb959b89a40a00a2658f"
+    },
+    {
+      "name": "ScalarCritical-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/ScalarCritical-02.lean.txt",
+      "role": "uncompiled-current-combined-private-source",
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    {
+      "name": "ScalarCriticalAudit-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/ScalarCriticalAudit-02.lean.txt",
+      "role": "unexecuted-same-file-audit-source",
+      "bytes": 18189,
+      "git_sha": "6f64635ef1ab1af872d602907bb81fa4fee06187",
+      "sha256": "236b4d626d07bc04c9bd58147d7bca946b2902dd0e9c74bcff3c9a0e10e8a2dc"
+    },
+    {
+      "name": "audit-query-tail-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/audit-query-tail-02.lean.txt",
+      "role": "unexecuted-seven-plus-seven-query-tail",
+      "bytes": 1231,
+      "git_sha": "d90c4d0df966effe8da0e5f51e2dc1560b0f6939",
+      "sha256": "ad9bd835d8bcda6eaf7fb11edb556fe1dd834b8d630fd2c72e436f994c8e9bcf"
+    },
+    {
+      "name": "AuthorHandoff.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/AuthorHandoff.md",
+      "role": "author-explanation-and-seven-node-DAG",
+      "bytes": 5605,
+      "git_sha": "ef0d5fc97515749cbd04774c7687ead935cb0d47",
+      "sha256": "4d27d7ecaa421a75397eff967701869f7cbafbbdd594ebe4a15acdefab0aa4d6"
+    },
+    {
+      "name": "dependency-increment.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/dependency-increment.json",
+      "role": "independent-four-module-increment",
+      "bytes": 3943,
+      "git_sha": "34405e4ccf65e76edfd9186a195a3020867a7ede",
+      "sha256": "285beb19a9ae2fdf7140af71053f9bb29a64432cd4332de788ea1b59d25d7a2c"
+    },
+    {
+      "name": "definitions-review-nonflat-01.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/definitions-review-nonflat-01.json",
+      "role": "original-changes-requested-review",
+      "bytes": 1207,
+      "git_sha": "a4f1cb2184ca4ec291d29ac227d756fa02e9c3ea",
+      "sha256": "ac8be51c4ed9dd2d449733d2097b15bd2f4100e65c2656bc120256cdb0609e69"
+    },
+    {
+      "name": "independent-review-nonflat-01.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/independent-review-nonflat-01.json",
+      "role": "original-changes-required-cold-review",
+      "bytes": 491,
+      "git_sha": "85f497a43d293d1a9b7e3b313af478f0bd826bc7",
+      "sha256": "857d6922abb69691eb66288f4f391ae84d0ac312a1b00930f493c031a4d65137"
+    },
+    {
+      "name": "definitions-review-nonflat-02.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/definitions-review-nonflat-02.json",
+      "role": "complete-revised-source-review",
+      "bytes": 638,
+      "git_sha": "a7b662e9a5522be445e20341eee7f8839b20a9ec",
+      "sha256": "46fdbc3c1e79d723ce660bb5c00a48dca0eedd2d8e7ef939115f2b6958e8531d"
+    },
+    {
+      "name": "definitions-review-combined-02.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/definitions-review-combined-02.json",
+      "role": "complete-combined-and-audit-review",
+      "bytes": 1181,
+      "git_sha": "df3c71b94b7bdf9ba44067f4025b284fc3b5aa3b",
+      "sha256": "bc60c8ee390617e5d8a2f566ad86cf0ee1d78be7e3f5170e70d2c2feab4bdc40"
+    },
+    {
+      "name": "independent-review-combined-02.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/independent-review-combined-02.json",
+      "role": "complete-cold-review",
+      "bytes": 1731,
+      "git_sha": "6ca094e5e7f073f7c19afa2802d1cf86491a5595",
+      "sha256": "9581e1db34bcd85673d9df1fa3f0ffe3b163d6be6b8870a788340f2eaa9f3eaa"
+    },
+    {
+      "name": "original-open-domain-handoff.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/original-open-domain-handoff.md",
+      "role": "unchanged-earlier-contract-and-ownership",
+      "bytes": 7894,
+      "git_sha": "abd7df48675112b24ce0771380ccb7fb81eafcd6",
+      "sha256": "6bc0e8301b46c3993929728277e8258803da1f2f08bc8826c790d0aa3893e4a9"
+    },
+    {
+      "name": "source-reconstruction.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/source-reconstruction.json",
+      "role": "exact-reversible-transformations",
+      "bytes": 5800,
+      "git_sha": "11dbb9dfb4371eef7f3c4e7e095dd455477e179d",
+      "sha256": "3d50006f412e8439be86b51a9f535c0fafee88166736a79246c409ca07dbe58c"
+    },
+    {
+      "name": "previous-publication-originals.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/previous-publication-originals.json",
+      "role": "complete-six-previous-publication-records",
+      "bytes": 25604,
+      "git_sha": "e60a9a977c23b78bfcdf85552e3f345e1f9be248",
+      "sha256": "c291c92f4462a6d0fd7e5d3a4e620126b70bfb9a9e15b4b09b4d3615558b3d3d"
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/README.md",
+      "role": "source-handoff-status-and-scope",
+      "bytes": 5063,
+      "git_sha": "e6d6a9a7fad3b357193d33b2b68297fd1c63a23a",
+      "sha256": "555f8643b507b1d821318b5b01ab984541ae0e9ff54682b9764f5ad08838f807"
+    },
+    {
+      "name": "QueryContract.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/QueryContract.md",
+      "role": "unexecuted-native-observation-contract",
+      "bytes": 2880,
+      "git_sha": "803902d3cae76df2bcf9f15b131346dfb6ef0d5d",
+      "sha256": "8391f40766ea70eaa0c60a2215cb97ed8021728085b662c5ac0b67e7b1b33840"
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/root-source-review.json",
+      "role": "root-static-identity-and-mathematical-review",
+      "bytes": 5906,
+      "git_sha": "00e913838e877a8e206c0c98afaa47e847694013",
+      "sha256": "03f4a21d141881f9abb0aebf675ac0856b30da49bd61a4c9f09585188663683f"
+    },
+    {
+      "name": "execution-and-scope-boundary.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/scalar-c2-private-handoff-01/execution-and-scope-boundary.json",
+      "role": "actual-recovery-failure-and-preserved-boundaries",
+      "bytes": 2550,
+      "git_sha": "de1c320252a578109d4ab411224e9bee6fe72c51",
+      "sha256": "043c492761ccc65515ad9521b1c0018658eaf2247d5f9b270e991bb629080438"
+    }
+  ],
+  "nonself_files": 20,
+  "nonself_bytes": 139819,
+  "files_including_manifest": 21,
+  "publication": "Actual commit/CAS and complete remote POST belong to later records, not this preparation manifest."
+}

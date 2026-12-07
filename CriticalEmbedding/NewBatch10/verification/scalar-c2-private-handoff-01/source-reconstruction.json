@@ -1,0 +1,93 @@
+{
+  "schema": "B10.scalar-C2-private-source-reconstruction.v1",
+  "old_flat": {
+    "fixed_commit": "81ce55f846916a89a064fc4bdc0a5c3a1af677c4",
+    "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/ScalarTwiceFlat-02.lean.txt",
+    "bytes": 7807,
+    "git_sha": "39947ad14cd2010e7fe3c719827974dcbdeea0ec",
+    "sha256": "6cf17bbab66381c34373f77d68da732e9036ebbea97b026c5fefc54e73f9c8ed"
+  },
+  "nonflat_01": {
+    "bytes": 7817,
+    "git_sha": "7a86c9be5d28a86b3b37125de3842a00eba6a354",
+    "sha256": "1912f24d93e4e3cc0e35a40daee45d8a9c909b2b5736512ebed370a7261d0e05"
+  },
+  "combined_01": {
+    "recipe": "idx = nonflat01.indexOf('open MeasureTheory Filter Set'); prefix = nonflat01.slice(0, idx).replace('import Mathlib.Tactic.NormNum\\n', ''); combined01 = prefix + complete_flat02 + '\\n' + nonflat01.slice(idx) + suffix",
+    "prefix": {
+      "bytes": 387,
+      "git_sha": "230b84facd4ffbb1f06f7f0eb4a1f5c8dfbbc2e2",
+      "sha256": "f15a3ba3535113a5d03ba8635b90da7133b2ee10439222330df85064c8bcf422",
+      "content": "-- UNCOMPILED OFFLINE DRAFT\nimport GlobalEmbedding.Paper.AvoidanceCountableLocalNull\nimport Mathlib.Analysis.Calculus.Implicit\nimport Mathlib.Analysis.Calculus.ContDiff.Operations\nimport Mathlib.Analysis.Calculus.ContDiff.RCLike\nimport Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries\nimport Mathlib.LinearAlgebra.FiniteDimensional.Lemmas\nimport Mathlib.MeasureTheory.Function.Jacobian\n\n"
+    },
+    "nonflat_body": {
+      "bytes": 7400,
+      "git_sha": "669379279484beff403b2fee08afa2ae63a35d79",
+      "sha256": "6caaefba0a6aa9782dc22d8379994b511a6b0689920ef33923f4e4a8e51fd6ab"
+    },
+    "suffix": {
+      "bytes": 1531,
+      "git_sha": "fb2fd7fc90d4bc8537f124b04c1f8a586ab700ef",
+      "sha256": "3db466ea21969248ca0dd0fc8fbdc9e4fdf268d1fbb4ba28b4f3acbdb87d6740",
+      "content": "\nnamespace ScalarEndpointSourceReview\n\nprivate theorem plane_scalar_critical_endpoint {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) {s : Set E} {f : E -> (Fin 1 -> Real)}\n    (hf : forall x, s x -> ContDiffAt Real 2 f x)\n    (hcrit : forall x, s x -> fderiv Real f x = 0) :\n    volume (Set.image f s) = 0 := by\n  classical\n  let A : Set E := fun x => And (s x) (iteratedFDeriv Real 2 f x = 0)\n  let B : Set E := fun x => And (s x) (Ne (iteratedFDeriv Real 2 f x) 0)\n  have hA : volume (Set.image f A) = 0 :=\n    plane_scalar_twice_flat_endpoint hdim (s := A) (f := f)\n      (fun x hx => hf x hx.1) (fun x hx => hcrit x hx.1) (fun _ hx => hx.2)\n  have hB : volume (Set.image f B) = 0 :=\n    CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image hdim B f\n      (fun x hx => hf x hx.1) (fun x hx => hcrit x hx.1) (fun _ hx => hx.2)\n  have hu : s = Set.union A B := by\n    apply Set.ext\n    intro x\n    change Iff (s x) (Or (A x) (B x))\n    have hsplit (hx : s x) : Or (A x) (B x) :=\n      (Classical.em (iteratedFDeriv Real 2 f x = 0)).elim\n        (fun h => Or.inl (And.intro hx h)) (fun h => Or.inr (And.intro hx h))\n    exact Iff.intro hsplit (fun h => h.elim (fun ha => ha.1) (fun hb => hb.1))\n  have hi := (congrArg (Set.image f) hu).trans (Set.image_union f A B)\n  rw [hi]\n  exact MeasureTheory.measure_union_null hA hB\n\n#check @plane_scalar_critical_endpoint\n#print axioms plane_scalar_critical_endpoint\n\nend ScalarEndpointSourceReview\n"
+    },
+    "result": {
+      "bytes": 17126,
+      "git_sha": "aa5327f03a85fe1627da4c37dec764204a34a586",
+      "sha256": "6fb2dd0c0ffc75929345e0e0030e205208f1484e1f78fb959b89a40a00a2658f"
+    }
+  },
+  "revision_02": {
+    "old_literal": ":= Module.finrank_fin_fun\n",
+    "new_literal": ":= Module.finrank_fin_fun Real\n",
+    "occurrences_in_each_source": 2,
+    "nonflat_lines_1based": [
+      32,
+      146
+    ],
+    "nonflat": {
+      "bytes": 7827,
+      "git_sha": "3a6441e922f3b28b3f08209af0a393f4a74652f7",
+      "sha256": "60ca5397833635b8d55f94ebdc914e2aea6a253d17905e0d5e0df41d66a73aaa"
+    },
+    "combined": {
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    "all_declaration_heads_unchanged": true
+  },
+  "same_file_audit": {
+    "remove_lines_1based": [
+      311,
+      312,
+      345,
+      346
+    ],
+    "removed_text": [
+      "#check @plane_scalar_nonflat_critical_image",
+      "#print axioms plane_scalar_nonflat_critical_image",
+      "#check @plane_scalar_critical_endpoint",
+      "#print axioms plane_scalar_critical_endpoint"
+    ],
+    "body": {
+      "bytes": 16958,
+      "git_sha": "958468009d3a89165efe49a88aa87dd30c49be6f",
+      "sha256": "4d25e19496ccd599edb4e27244ca686f80a588522ceda819324b14ca2fce614e"
+    },
+    "tail": {
+      "bytes": 1231,
+      "git_sha": "d90c4d0df966effe8da0e5f51e2dc1560b0f6939",
+      "sha256": "ad9bd835d8bcda6eaf7fb11edb556fe1dd834b8d630fd2c72e436f994c8e9bcf"
+    },
+    "audit": {
+      "bytes": 18189,
+      "git_sha": "6f64635ef1ab1af872d602907bb81fa4fee06187",
+      "sha256": "236b4d626d07bc04c9bd58147d7bca946b2902dd0e9c74bcff3c9a0e10e8a2dc"
+    },
+    "exact_reverse_verified": true,
+    "proof_and_heads_unchanged": true
+  },
+  "reverse_query_edits": "After stripping exactly 1231 tail bytes: x = body.split('\\n'); x.splice(310, 0, '#check @plane_scalar_nonflat_critical_image', '#print axioms plane_scalar_nonflat_critical_image'); x.splice(344, 0, '#check @plane_scalar_critical_endpoint', '#print axioms plane_scalar_critical_endpoint'); x.join('\\n') equals combined02.",
+  "actual_replay": "Root independently applied every transformation and checked complete UTF-8 bytes, Git and SHA256; exact reverse equality true. This is V8 string work, not Lean execution."
+}

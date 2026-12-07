@@ -1,0 +1,162 @@
+-- UNCOMPILED OFFLINE DRAFT
+import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+import Mathlib.Analysis.Calculus.Implicit
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Tactic.NormNum
+
+open MeasureTheory Filter Set
+open scoped Topology ContDiff
+
+namespace CriticalEmbedding.NewBatch10
+
+local notation "ScalarLine" => (Fin 1 -> Real)
+local notation "RCLM" => ContinuousLinearMap (RingHom.id Real)
+
+private theorem nonflatCurveLocalNull {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
+    (hdim : Module.finrank Real E = 2) (s : Set E) (f h : E -> ScalarLine)
+    (x : E) (hh : ContDiffAt Real 1 h x)
+    (hsur : Function.Surjective (fderiv Real h x))
+    (hlevel : forall y, s y -> h y = h x)
+    (hzero : forall y, s y -> HasFDerivAt f (0 : RCLM E ScalarLine) y) :
+    Exists (fun V : Set E =>
+      And (IsOpen V) (And (V x) (volume (Set.image f (Set.inter s V)) = 0))) := by
+  classical
+  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  let d := fderiv Real h x
+  have hrange : d.range = Top.top := LinearMap.range_eq_top.mpr hsur
+  have hF : Module.finrank Real ScalarLine = 1 := Module.finrank_fin_fun
+  have hFK : Module.finrank Real ScalarLine = Module.finrank Real d.ker := by
+    have ht := d.toLinearMap.finrank_range_add_finrank_ker
+    rw [hrange, finrank_top, hdim] at ht
+    omega
+  let hk := d.ker_closedComplemented_of_finiteDimensional_range
+  have hs : HasStrictFDerivAt h d x := hh.hasStrictFDerivAt (by simp)
+  let phi := hs.implicitFunctionDataOfComplemented h d hrange hk
+  let e := phi.toOpenPartialHomeomorph
+  have hsrc : e.source x := phi.pt_mem_toOpenPartialHomeomorph_source
+  have htarg : e.target (e x) := e.map_source hsrc
+  have hleft : e.symm (e x) = x := e.left_inv hsrc
+  have hT : ContDiffAt Real 1 e x := by
+    change ContDiffAt Real 1 (fun y : E => (h y, (Classical.choose hk) (y - x))) x
+    exact hh.prodMk (((Classical.choose hk).contDiff.comp
+      (contDiff_id.sub contDiff_const)).contDiffAt)
+  let B := phi.leftDeriv.equivProdOfSurjectiveOfIsCompl phi.rightDeriv
+    phi.range_leftDeriv phi.range_rightDeriv phi.isCompl_ker
+  have hD : HasFDerivAt e (B : RCLM E (Prod ScalarLine d.ker)) (e.symm (e x)) := by
+    rw [hleft]
+    exact phi.hasStrictFDerivAt.hasFDerivAt
+  have hT' : ContDiffAt Real 1 e (e.symm (e x)) := by
+    rw [hleft]
+    exact hT
+  have hinv : ContDiffAt Real 1 e.symm (e x) := e.contDiffAt_symm htarg hD hT'
+  let k0 : d.ker := phi.rightFun x
+  let g : d.ker -> E := phi.implicitFunction (h x)
+  have hslice : ContDiffAt Real 1 (fun k : d.ker => (h x, k)) k0 :=
+    contDiffAt_const.prodMk contDiffAt_id
+  have hg0 : ContDiffAt Real 1 g k0 := hinv.comp k0 hslice
+  let W : Set d.ker := fun k => ContDiffAt Real 1 g k
+  let A : Set d.ker := Set.inter (Set.preimage g s) W
+  have hW : Membership.mem (nhds k0) W := hg0.eventually (by simp)
+  have hA : Membership.mem (nhdsWithin k0 (Set.preimage g s)) A :=
+    inter_mem_nhdsWithin _ hW
+  have hsame : Set.inter s (Set.preimage h {h x}) = s :=
+    Set.inter_eq_left.mpr (fun {y} hy => hlevel y hy)
+  have hmap : Filter.map g (nhdsWithin k0 (Set.preimage g s)) = nhdsWithin x s := by
+    have hm := phi.map_implicitFunction_nhdsWithin_preimage s
+    change Filter.map g (nhdsWithin k0 (Set.preimage g s)) =
+      nhdsWithin x (Set.inter s (Set.preimage h {h x})) at hm
+    rw [hsame] at hm
+    exact hm
+  have himage := Filter.image_mem_map (m := g) hA
+  rw [hmap] at himage
+  let V := Classical.choose (mem_nhdsWithin.mp himage)
+  have hV := Classical.choose_spec (mem_nhdsWithin.mp himage)
+  let b := ContinuousLinearEquiv.ofFinrankEq hFK
+  let domain : Set ScalarLine := Set.preimage b A
+  let q : ScalarLine -> ScalarLine := fun t => f (g (b t))
+  have hq : forall t, domain t -> HasFDerivAt q (0 : RCLM ScalarLine ScalarLine) t := by
+    intro t ht
+    change A (b t) at ht
+    have hgt : ContDiffAt Real 1 g (b t) := ht.2
+    have hgb : HasFDerivAt (fun z : ScalarLine => g (b z))
+        ((fderiv Real g (b t)).comp b.toContinuousLinearMap) t :=
+      hgt.differentiableAt_one.hasFDerivAt.comp (f := fun z : ScalarLine => b z)
+        t b.toContinuousLinearMap.hasFDerivAt
+    have hc := (hzero _ ht.1).comp (f := fun z : ScalarLine => g (b z)) t hgb
+    simpa only [ContinuousLinearMap.zero_comp] using hc
+  have hdet : (0 : RCLM ScalarLine ScalarLine).det = 0 := by
+    change LinearMap.det (0 : LinearMap (RingHom.id Real) ScalarLine ScalarLine) = 0
+    rw [LinearMap.det_zero, hF, pow_one]
+  have hn : volume (Set.image q domain) = 0 :=
+    MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+      (s := domain) (f := q) (f' := fun _ => (0 : RCLM ScalarLine ScalarLine)) volume
+      (fun t ht => (hq t ht).hasFDerivWithinAt) (fun _ _ => hdet)
+  refine Exists.intro V (And.intro hV.1 (And.intro hV.2.1 (measure_mono_null ?_ hn)))
+  intro z hz
+  cases hz with
+  | intro y hy =>
+    have hmem : Set.image g A y := hV.2.2 (And.intro hy.1.2 hy.1.1)
+    cases hmem with
+    | intro k hk' =>
+      have hbt : domain (b.symm k) := by
+        change A (b (b.symm k))
+        rw [b.apply_symm_apply]
+        exact hk'.1
+      have hqt : q (b.symm k) = z := by
+        change f (g (b (b.symm k))) = z
+        rw [b.apply_symm_apply, hk'.2, hy.2]
+      exact Exists.intro (b.symm k) (And.intro hbt hqt)
+
+private theorem plane_scalar_nonflat_critical_image {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
+    (hdim : Module.finrank Real E = 2) (s : Set E) (f : E -> ScalarLine)
+    (hf : forall x, s x -> ContDiffAt Real 2 f x)
+    (hcrit : forall x, s x -> fderiv Real f x = 0)
+    (hhess : forall x, s x -> Ne (iteratedFDeriv Real 2 f x) 0) :
+    volume (Set.image f s) = 0 := by
+  classical
+  apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume s f
+  intro x hx
+  let a := Classical.choose (DFunLike.ne_iff.mp (hhess x hx))
+  have ha : Ne (iteratedFDeriv Real 2 f x a) 0 :=
+    Classical.choose_spec (DFunLike.ne_iff.mp (hhess x hx))
+  let h : E -> ScalarLine := fun y => fderiv Real f y (a 1)
+  have hdC : ContDiffAt Real 1 (fderiv Real f) x :=
+    (hf x hx).fderiv_right (by norm_num)
+  have haC : ContDiffAt Real 1 (fun _ : E => a 1) x := contDiffAt_const
+  have hhC : ContDiffAt Real 1 h x := hdC.clm_apply haC
+  have hav : HasFDerivAt (fun _ : E => a 1) (0 : RCLM E E) x :=
+    hasFDerivAt_const _ _
+  have hdh : HasFDerivAt h ((fderiv Real (fderiv Real f) x).flip (a 1)) x := by
+    simpa only [ContinuousLinearMap.comp_zero, zero_add] using
+      (hdC.differentiableAt_one.hasFDerivAt.clm_apply hav)
+  have hnon : Ne (fderiv Real h x).toLinearMap 0 := by
+    intro he
+    apply ha
+    rw [iteratedFDeriv_two_apply]
+    have hv := DFunLike.congr_fun he (a 0)
+    change (fderiv Real h x) (a 0) = 0 at hv
+    rw [hdh.fderiv] at hv
+    exact hv
+  have hF : Module.finrank Real ScalarLine = 1 := Module.finrank_fin_fun
+  have hsur : Function.Surjective (fderiv Real h x) :=
+    surjective_of_nonzero_of_finrank_eq_one hF hnon
+  have hz (y : E) (hy : s y) : h y = 0 := by
+    change (fderiv Real f y) (a 1) = 0
+    exact congrArg (fun A : RCLM E ScalarLine => A (a 1)) (hcrit y hy)
+  have hlevel (y : E) (hy : s y) : h y = h x := (hz y hy).trans (hz x hx).symm
+  have hzero (y : E) (hy : s y) : HasFDerivAt f (0 : RCLM E ScalarLine) y := by
+    have ht := ((hf y hy).differentiableAt (by norm_num)).hasFDerivAt
+    rw [hcrit y hy] at ht
+    exact ht
+  exact nonflatCurveLocalNull hdim s f h x hhC hsur hlevel hzero
+
+#check @plane_scalar_nonflat_critical_image
+#print axioms plane_scalar_nonflat_critical_image
+
+end CriticalEmbedding.NewBatch10

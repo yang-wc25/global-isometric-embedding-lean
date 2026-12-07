@@ -1,0 +1,166 @@
+{
+  "schema": "B10.scalar-C2-private-root-source-review.v1",
+  "observed_utc": "2026-12-07 03:30:32 UTC",
+  "decision": "PASS_SOURCE_ONLY_WITH_EXPLICIT_UNEXECUTED_BOUNDARY",
+  "complete_source_identities": [
+    {
+      "key": "B10:Math:NonflatCandidate01:full",
+      "bytes": 7817,
+      "git_sha": "7a86c9be5d28a86b3b37125de3842a00eba6a354",
+      "sha256": "1912f24d93e4e3cc0e35a40daee45d8a9c909b2b5736512ebed370a7261d0e05"
+    },
+    {
+      "key": "B10:Math:NonflatCandidate02:full",
+      "bytes": 7827,
+      "git_sha": "3a6441e922f3b28b3f08209af0a393f4a74652f7",
+      "sha256": "60ca5397833635b8d55f94ebdc914e2aea6a253d17905e0d5e0df41d66a73aaa"
+    },
+    {
+      "key": "B10:Math:CombinedCandidate01:full",
+      "bytes": 17126,
+      "git_sha": "aa5327f03a85fe1627da4c37dec764204a34a586",
+      "sha256": "6fb2dd0c0ffc75929345e0e0030e205208f1484e1f78fb959b89a40a00a2658f"
+    },
+    {
+      "key": "B10:Math:CombinedCandidate02:full",
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    {
+      "key": "B10:Math:CombinedAudit02:full",
+      "bytes": 18189,
+      "git_sha": "6f64635ef1ab1af872d602907bb81fa4fee06187",
+      "sha256": "236b4d626d07bc04c9bd58147d7bca946b2902dd0e9c74bcff3c9a0e10e8a2dc"
+    }
+  ],
+  "reconstruction": {
+    "transmitted_parts_all_bytes_verified": true,
+    "whole_flat02_retained": true,
+    "only_two_ring_argument_edits": true,
+    "query_removal_exact_lines": [
+      311,
+      312,
+      345,
+      346
+    ],
+    "reverse_equals_combined02": true,
+    "seven_declaration_heads_and_proof_bodies_retained_in_audit": true
+  },
+  "source_gate": {
+    "private_theorems": 7,
+    "public_declarations": 0,
+    "contains_forbidden_source_tokens": false,
+    "final_head": "private theorem plane_scalar_critical_endpoint {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) {s : Set E} {f : E -> (Fin 1 -> Real)}\n    (hf : forall x, s x -> ContDiffAt Real 2 f x)\n    (hcrit : forall x, s x -> fderiv Real f x = 0) :\n    volume (Set.image f s) = 0",
+    "final_head_identity": {
+      "bytes": 345,
+      "git_sha": "0ae8c43d32448035508b76a35db92dfdbcb95b32",
+      "sha256": "dc6df65213c82c6f4072329fadbd13fc1c625a9c51bcb6d9bf7edc8fc79f8bcf"
+    }
+  },
+  "source_DAG": [
+    [
+      "small_holder_on_ball",
+      "TaylorAlongLine; continuous ambient second derivative; convex ball"
+    ],
+    [
+      "eq_zero_of_arbitrarily_small_factor",
+      "finite ENNReal and real inequalities"
+    ],
+    [
+      "compact_small_holder_bound",
+      "countable cover; measurable ambient disjointed pieces; Hausdorff Holder bound"
+    ],
+    [
+      "plane_scalar_twice_flat_endpoint",
+      "previous three; compact Haar finiteness; countable closed-ball exhaustion"
+    ],
+    [
+      "nonflatCurveLocalNull",
+      "implicit data; same inverse C1; arbitrary-set filter identity; original-line Jacobian"
+    ],
+    [
+      "plane_scalar_nonflat_critical_image",
+      "fixed second Hessian direction; previous local nullity; countable locality"
+    ],
+    [
+      "plane_scalar_critical_endpoint",
+      "same map and subset split by actual Hessian; two branches; image union and outer-null union"
+    ]
+  ],
+  "primary_complete_sources": [
+    {
+      "label": "original-C2-contract",
+      "bytes": 7894,
+      "git_sha": "abd7df48675112b24ce0771380ccb7fb81eafcd6",
+      "sha256": "6bc0e8301b46c3993929728277e8258803da1f2f08bc8826c790d0aa3893e4a9"
+    },
+    {
+      "label": "regular-level-prior-Cinfty-interface",
+      "bytes": 7098,
+      "git_sha": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+    },
+    {
+      "label": "Implicit",
+      "bytes": 26519,
+      "git_sha": "6c2c4a59ebd7f881cda286d6ee9091e25811c678",
+      "sha256": "48af4b857719364e1475aca041a9c0f0e807837ecde78017f6886020d51d371a"
+    },
+    {
+      "label": "Jacobian",
+      "bytes": 70593,
+      "git_sha": "31b6014f2af1bf819e84799e91261cccbc9ef01c",
+      "sha256": "4417c2ca44bbf248789bdd134be202305e9faea7fca16666478367c8d93adf4d"
+    },
+    {
+      "label": "Dimension-Constructions",
+      "bytes": 25860,
+      "git_sha": "6ee00ba8605ced9c5ea570c8ed5054b88e5808be",
+      "sha256": "401fc11924868d9527228d691c2753ee482c65812899c7ceaff8df981c1b8cec"
+    },
+    {
+      "label": "InverseFunctionTheorem-FDeriv",
+      "bytes": 9804,
+      "git_sha": "71e98c3155fb5d88695caa53e59bf526432e74a8",
+      "sha256": "095c6add6eff9ef813a87d3f3e12d930d8880452cfe16b463609bb9743e8e516"
+    },
+    {
+      "label": "Complemented",
+      "bytes": 6517,
+      "git_sha": "1979af8e5997a39c40d0d3d7f8c9d80da2c6d8f6",
+      "sha256": "cddd8a054b9e627edcae1bba5ae22387d312a487940c6d2e087804e20625c47d"
+    }
+  ],
+  "imports": {
+    "old_inventory": {
+      "bytes": 1298015,
+      "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+      "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7"
+    },
+    "old_count": 2813,
+    "new_module_count": 4,
+    "new_source_bytes": 44718,
+    "checked_source_headers": 4,
+    "ordered_edges": 20,
+    "old_boundary_edges": 18,
+    "new_internal_edges": 2,
+    "checked_current_physical_artifacts": 0,
+    "meaning": "Union with historical inventory, not minimal candidate closure or runtime cache availability."
+  },
+  "ownership": "Private concrete source handoff only; original positive-rank Sard/local-chart owners retained; no new public claim.",
+  "native": {
+    "executions": 0,
+    "signature_outputs": 0,
+    "axiom_outputs": 0,
+    "Python_parses": 0,
+    "accepted_new": 0
+  },
+  "status": {
+    "historical_public_names": 107,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  }
+}

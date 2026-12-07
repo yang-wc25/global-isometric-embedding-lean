@@ -1,0 +1,74 @@
+{
+  "schema": "B10.scalar-C2-execution-and-ownership-boundary.v1",
+  "latest_actual_recovery": {
+    "utc": "2026-12-07 03:22:57 UTC",
+    "status": "FAILED_BEFORE_PROCESS_CREATION",
+    "error": "exec-server capability query failed, HTTP 502",
+    "actual_result": null,
+    "new_session": null
+  },
+  "known_original_locks": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "device": 65040,
+      "inode": 934756
+    },
+    {
+      "path": "/workspace/shared/lean435-build.lock",
+      "device": 65040,
+      "inode": 934757
+    }
+  ],
+  "current_lock_state": "UNOBSERVED; no acquisition or release inferred from the outage",
+  "known_historical_native": {
+    "T29_native_01": "busy exit 72; zero Lean commands",
+    "S1_session_86928": "UNKNOWN; no terminal result recovered"
+  },
+  "receipt_recovery": {
+    "definitions_bridge": "0/6 complete data-only stage root receipts / independent POST originals recovered from accessible retained strings",
+    "independent_audit": "Three original POST bodies not recovered from reviewer V8",
+    "states_preserved": true,
+    "reconstruction_from_hashes": false,
+    "full_originals_required_before_new_physical_preflight": true
+  },
+  "missing_original_POSTs": [
+    {
+      "stage": "D6 supply",
+      "bytes": 2289,
+      "git_sha": "822a63f223a680fa8f4b3f9d8480c38100023994",
+      "sha256": "29e94ba4446ed25d978cf21c6e8468baf69bfb1c51ca1c597a0ec8c5ccd5b817",
+      "recovery_status": "original_bytes_not_recovered_from_reviewer_V8"
+    },
+    {
+      "stage": "five-source snapshot",
+      "bytes": 3376,
+      "git_sha": "a5a2b3098ed24c47b09fdb12dc9b31de27ccf04d",
+      "sha256": "ff78298103aa85b03845440d3c16fd9c5eda6676acf8d141f6d2d02dd62c67dd",
+      "recovery_status": "original_bytes_not_recovered_from_reviewer_V8"
+    },
+    {
+      "stage": "T28F directory supply",
+      "bytes": 2550,
+      "git_sha": "19475e7100b11493e14a5bbc7e17cb25a773073a",
+      "sha256": "c9ea48d28006150da39fbadffea8fd480738086be0ad50727af3f03aa9fbf58e",
+      "recovery_status": "original_bytes_not_recovered_from_reviewer_V8"
+    }
+  ],
+  "ownership_authorities": [
+    7464889078,
+    7465563191,
+    7468912345
+  ],
+  "scope": "Private source handoff, not transfer or competing registration of the original local-chart or full positive-rank Sard implementation.",
+  "original_team": [
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "new_teams": 0,
+  "descendants": 0,
+  "branches": 0,
+  "force_pushes": 0,
+  "schedules": 0,
+  "automatic_wakeups": 0
+}
