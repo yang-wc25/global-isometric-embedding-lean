@@ -1,0 +1,84 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T18:09:46Z",
+  "commit_sha": "62002eed62b1164e8399060dbf93fa389a26040b",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 28,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedCoverNaturality",
+    "CriticalEmbedding.Coefficients.DiscriminantGeneratorCover",
+    "CriticalEmbedding.Coefficients.MarkOrientationRetraction",
+    "CriticalEmbedding.Coefficients.LiftedIncidenceAvoidance",
+    "CriticalEmbedding.Coefficients.NativeRelativeSimplexStraightening"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedCoverNaturality.original_cover_comparison",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.original_orientation_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.mark_orientation_atlas",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.markedDeterminantHomologyIso_hom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_four_simplex_removals",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_orientation_pullback_removals",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_relative_range",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.normalized_bounding_chain"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedCoverNaturality.lean": {
+      "bytes": 9145,
+      "git_blob_sha": "26a694bf260ed3104af95c72d8e3426549894ed9"
+    },
+    "CriticalEmbedding/Coefficients/DiscriminantGeneratorCover.lean": {
+      "bytes": 10041,
+      "git_blob_sha": "1010d016445c065106156bbdfdd05e57d9075a59"
+    },
+    "CriticalEmbedding/Coefficients/MarkOrientationRetraction.lean": {
+      "bytes": 3599,
+      "git_blob_sha": "68b5f6a39e8fdf1ff58c2e0563ad13dba7055145"
+    },
+    "CriticalEmbedding/Coefficients/LiftedIncidenceAvoidance.lean": {
+      "bytes": 15487,
+      "git_blob_sha": "0e42d833099895bcee5cf5bca25ea0342c4ab704"
+    },
+    "CriticalEmbedding/Coefficients/NativeRelativeSimplexStraightening.lean": {
+      "bytes": 13022,
+      "git_blob_sha": "b2c1df05e0d353f16647930dc6de6499aa323067"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedCoverNaturality CriticalEmbedding.Coefficients.DiscriminantGeneratorCover CriticalEmbedding.Coefficients.MarkOrientationRetraction CriticalEmbedding.Coefficients.LiftedIncidenceAvoidance CriticalEmbedding.Coefficients.NativeRelativeSimplexStraightening",
+      "exit_code": 1,
+      "duration_sec": 61.78,
+      "output_bytes": 571672
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 76.91
+}
