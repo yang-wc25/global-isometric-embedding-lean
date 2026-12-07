@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:25:22Z",
+  "commit_sha": "0daaaa66f048884acd6fed9e02f05539db06b2d9",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 34,
+    "removed": 53
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.ElectedTerminalPayments",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianRecursion",
+    "CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.elected_all_terminal_payments",
+    "CriticalEmbedding.Endpoint.active_master_pair",
+    "CriticalEmbedding.Endpoint.mixed_pair_invoices_zero",
+    "CriticalEmbedding.Endpoint.absolute_elected_terminal_payments",
+    "CriticalEmbedding.Endpoint.absolute_horizontal_terminal_payments",
+    "CriticalEmbedding.Endpoint.WholePaymentFirsts.native_window",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.normalizedParts_eq_raw",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.materialCoefficients_smooth",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_three_matrices",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.matrixTail_of_segment",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.observedTail_native_bound",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.finite_observer_stress_price",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.exists_compact_transport_amplitude",
+    "CriticalEmbedding.Endpoint.PrimaryGaussianTransport.prepaid_chirped_stress_price",
+    "CriticalEmbedding.Endpoint.exists_physicalLattice_observation_quadrature",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_original_material_quadrature",
+    "CriticalEmbedding.Endpoint.nativeHessianWhitening_form",
+    "CriticalEmbedding.Endpoint.nativeHessian_standard_mass",
+    "CriticalEmbedding.Endpoint.moving_whitened_site_jet",
+    "CriticalEmbedding.Endpoint.exists_original_positive_moment_strata",
+    "CriticalEmbedding.Endpoint.original_positive_rule_error",
+    "CriticalEmbedding.Endpoint.restored_spatial_primary_positions"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/ElectedTerminalPayments.lean": {
+      "bytes": 27208,
+      "git_blob_sha": "f7334d979422c943d451ac932aca2bbce5869894"
+    },
+    "CriticalEmbedding/Endpoint/PrimaryGaussianRecursion.lean": {
+      "bytes": 108853,
+      "git_blob_sha": "810e442715766940cf6d928f86376d60654c74f0"
+    },
+    "CriticalEmbedding/Endpoint/SpatialPrimaryQuadrature.lean": {
+      "bytes": 35378,
+      "git_blob_sha": "13209846a7e20c28d32b0051255e372f22bc41b7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.ElectedTerminalPayments CriticalEmbedding.Endpoint.PrimaryGaussianRecursion CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature",
+      "exit_code": 1,
+      "duration_sec": 489.0,
+      "output_bytes": 1384981
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 506.66
+}
