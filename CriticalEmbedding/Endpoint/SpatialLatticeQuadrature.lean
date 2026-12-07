@@ -1,3 +1,7 @@
+import Mathlib.Analysis.Normed.Module.HahnBanach
+import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Topology.Algebra.InfiniteSum.Module
 import GlobalEmbedding.Paper.SchwartzLatticePeriodization
 import Mathlib.Analysis.Fourier.AddCircleMulti
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
@@ -529,5 +533,150 @@ theorem exists_translated_lattice_quadrature_bound (n N : ℕ) :
   exact (grid_error_le_tail n f δ t hδ hs).trans hb
 
 #print axioms exists_translated_lattice_quadrature_bound
+
+end CriticalEmbedding.Endpoint
+
+/-!
+## The same quadrature constant for real Banach-valued fields
+
+The codomain is selected after the scalar constant.  A norming real dual
+functional reads the actual vector-valued error, commutes with its convergent
+lattice sum and its original integral, and does not increase any derivative
+price.  This directly includes complete spaces of covectors and higher jets.
+-/
+
+universe u
+
+namespace CriticalEmbedding.Endpoint
+
+private theorem real_translated_lattice_quadrature (n N : ℕ) (C : ℝ)
+    (hC : ∀ (g : 𝓢(GridSpace n, ℂ)) (δ : ℝ) (t : GridSpace n),
+      0 < δ → δ ≤ 1 →
+      ‖(δ ^ n) • (∑' z : Fin n → ℤ, g (t + δ • intVec n z)) - ∫ x, g x‖ ≤
+        C * δ ^ N * ∑ j ∈ Finset.range (N+n+1+1),
+          ∫ x, ‖iteratedFDeriv ℝ j (g : GridSpace n → ℂ) x‖)
+    (f : 𝓢(GridSpace n, ℝ)) (δ : ℝ) (t : GridSpace n)
+    (hδ : 0 < δ) (hδ₁ : δ ≤ 1) :
+    ‖(δ ^ n) • (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) - ∫ x, f x‖ ≤
+      C * δ ^ N * ∑ j ∈ Finset.range (N+n+1+1),
+        ∫ x, ‖iteratedFDeriv ℝ j (f : GridSpace n → ℝ) x‖ := by
+  let g : 𝓢(GridSpace n, ℂ) := f.postcompCLM Complex.ofRealCLM
+  let v : ℝ := ∑' z : Fin n → ℤ, f (t + δ • intVec n z)
+  let w : ℝ := ∫ x, f x
+  have hsum : (∑' z : Fin n → ℤ, g (t + δ • intVec n z)) = (v : ℂ) :=
+    (RCLike.ofReal_tsum ℂ (fun z : Fin n → ℤ => f (t + δ • intVec n z))).symm
+  have hint : (∫ x, g x) = (w : ℂ) :=
+    Complex.ofRealLI.integral_comp_comm (μ := volume) (f : GridSpace n → ℝ)
+  have hjet (j : ℕ) (x : GridSpace n) :
+      ‖iteratedFDeriv ℝ j (g : GridSpace n → ℂ) x‖ =
+      ‖iteratedFDeriv ℝ j (f : GridSpace n → ℝ) x‖ := by
+    change ‖iteratedFDeriv ℝ j (Complex.ofRealLI ∘ (f : GridSpace n → ℝ)) x‖ = _
+    exact Complex.ofRealLI.norm_iteratedFDeriv_comp_left (i := j)
+      f.smooth'.contDiffAt (mod_cast le_top)
+  calc
+    _ = ‖Complex.ofRealCLM ((δ ^ n) • v - w)‖ := (Complex.ofRealLI.norm_map _).symm
+    _ = ‖(δ ^ n) • (∑' z : Fin n → ℤ, g (t + δ • intVec n z)) - ∫ x, g x‖ := by
+      rw [hsum, hint, map_sub, map_smul] <;> rfl
+    _ ≤ _ := by simpa only [hjet] using hC g δ t hδ hδ₁
+
+private theorem summable_norm_translated_grid {B : Type u} [NormedAddCommGroup B]
+    [NormedSpace ℝ B] (n : ℕ) (f : 𝓢(GridSpace n, B)) (δ : ℝ) (t : GridSpace n)
+    (hδ : 0 < δ) :
+    Summable (fun z : Fin n → ℤ => ‖f (t + δ • intVec n z)‖) := by
+  classical
+  let e : GridSpace n ≃L[ℝ] GridSpace n :=
+    (LinearEquiv.smulOfNeZero ℝ (GridSpace n) δ hδ.ne').toContinuousLinearEquiv
+  let g : 𝓢(GridSpace n, B) := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ e f
+  let y : GridSpace n := δ⁻¹ • t
+  letI : DiscreteTopology (intLattice n) := by unfold intLattice; infer_instance
+  obtain ⟨v, hv, hm⟩ := GlobalEmbedding.Paper.schwartz_lattice_jet_majorant
+    (intLattice n) g 0 (R := ‖y‖) (norm_nonneg y)
+  have hL : Summable (fun z : intLattice n => ‖g (y + (z : GridSpace n))‖) := by
+    refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) ?_ hv
+    intro z
+    simpa only [norm_iteratedFDeriv_zero] using hm z y le_rfl
+  have H := ((intLatticeEquiv n).summable_iff).2 hL
+  change Summable (fun z : Fin n → ℤ =>
+    ‖g (y + ((intLatticeEquiv n z : intLattice n) : GridSpace n))‖) at H
+  have hval (z : Fin n → ℤ) : g (y + intVec n z) = f (t + δ • intVec n z) := by
+    change f (δ • (δ⁻¹ • t + intVec n z)) = _
+    rw [smul_add, smul_smul, mul_inv_cancel₀ hδ.ne', one_smul]
+  simpa only [intLatticeEquiv_coe, hval] using H
+
+private theorem unitDual_jetIntegral_le {n : ℕ} {B : Type u}
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (f : SchwartzMap (GridSpace n) B) (ℓ : StrongDual ℝ B) (hℓ : ‖ℓ‖ ≤ 1) (j : ℕ) :
+    (∫ x, ‖iteratedFDeriv ℝ j (f.postcompCLM ℓ : GridSpace n → ℝ) x‖) ≤
+      ∫ x, ‖iteratedFDeriv ℝ j (f : GridSpace n → B) x‖ := by
+  let g : SchwartzMap (GridSpace n) ℝ := f.postcompCLM ℓ
+  have hg : Integrable (fun x => ‖iteratedFDeriv ℝ j (g : GridSpace n → ℝ) x‖) := by
+    simpa only [pow_zero, one_mul] using
+      (SchwartzMap.integrable_pow_mul_iteratedFDeriv volume g 0 j)
+  have hf : Integrable (fun x => ‖iteratedFDeriv ℝ j (f : GridSpace n → B) x‖) := by
+    simpa only [pow_zero, one_mul] using
+      (SchwartzMap.integrable_pow_mul_iteratedFDeriv volume f 0 j)
+  apply integral_mono hg hf
+  intro x
+  change ‖iteratedFDeriv ℝ j (ℓ ∘ (f : GridSpace n → B)) x‖ ≤ _
+  calc
+    _ ≤ ‖ℓ‖ * ‖iteratedFDeriv ℝ j (f : GridSpace n → B) x‖ :=
+      ℓ.norm_iteratedFDeriv_comp_left ((f.smooth ⊤).contDiffAt) (mod_cast le_top)
+    _ ≤ _ := mul_le_of_le_one_left (norm_nonneg _) hℓ
+
+/-- The translated lattice estimate with one constant selected before the real
+complete normed codomain.  Every term, integral and derivative belongs to the
+same Banach-valued Schwartz function.  The zero space and dimension zero are
+included; no coordinate-count or codomain-dependent price is introduced. -/
+theorem exists_translated_lattice_quadrature_bound_banach (n N : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ (B : Type u) [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B],
+        ∀ (f : SchwartzMap (EuclideanSpace ℝ (Fin n)) B) (δ : ℝ)
+          (t : EuclideanSpace ℝ (Fin n)), 0 < δ → δ ≤ 1 →
+          ‖(δ ^ n) •
+              (∑' z : Fin n → ℤ,
+                f (t + δ • WithLp.toLp 2 (fun i => (z i : ℝ)))) -
+              ∫ x, f x‖ ≤
+            C * δ ^ N *
+              ∑ j ∈ Finset.range (N+n+1+1),
+                ∫ x, ‖iteratedFDeriv ℝ j
+                  (f : EuclideanSpace ℝ (Fin n) → B) x‖ := by
+  obtain ⟨C, hC, hscalar⟩ := exists_translated_lattice_quadrature_bound n N
+  refine ⟨C, hC, ?_⟩
+  intro B _ _ _ f δ t hδ hδ₁
+  let w : B := (δ ^ n) •
+    (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) - ∫ x, f x
+  have hnormGrid := summable_norm_translated_grid n f δ t hδ
+  have hs : Summable (fun z : Fin n → ℤ => f (t + δ • intVec n z)) :=
+    hnormGrid.of_norm
+  have hSum (ℓ : StrongDual ℝ B) :
+      ℓ (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) =
+      ∑' z : Fin n → ℤ, ℓ (f (t + δ • intVec n z)) := ℓ.map_tsum hs
+  have hInt (ℓ : StrongDual ℝ B) : ℓ (∫ x : GridSpace n, f x) =
+      ∫ x : GridSpace n, ℓ (f x) :=
+    (ℓ.integral_comp_comm (f.integrable : Integrable (f : GridSpace n → B))).symm
+  have hread (ℓ : StrongDual ℝ B) :
+      ℓ w = (δ ^ n) • (∑' z : Fin n → ℤ, ℓ (f (t + δ • intVec n z))) -
+        ∫ x, ℓ (f x) := by
+    dsimp only [w]
+    rw [map_sub, map_smul, hSum, hInt]
+  obtain ⟨ℓ, hℓ, hval⟩ := exists_dual_vector'' ℝ w
+  have hv : ℓ w = ‖w‖ := by
+    simpa only [RCLike.ofReal_real_eq_id, id_eq] using hval
+  let g : 𝓢(GridSpace n, ℝ) := f.postcompCLM ℓ
+  have hr := real_translated_lattice_quadrature n N C hscalar g δ t hδ hδ₁
+  change ‖w‖ ≤ _
+  calc
+    ‖w‖ = ‖ℓ w‖ := by rw [hv, norm_norm]
+    _ = ‖(δ ^ n) • (∑' z : Fin n → ℤ, g (t + δ • intVec n z)) - ∫ x, g x‖ :=
+      congrArg norm (hread ℓ)
+    _ ≤ C * δ ^ N * ∑ j ∈ Finset.range (N+n+1+1),
+        ∫ x, ‖iteratedFDeriv ℝ j (g : GridSpace n → ℝ) x‖ := hr
+    _ ≤ C * δ ^ N * ∑ j ∈ Finset.range (N+n+1+1),
+        ∫ x, ‖iteratedFDeriv ℝ j (f : GridSpace n → B) x‖ := by
+      exact mul_le_mul_of_nonneg_left
+        (Finset.sum_le_sum (fun j _ => unitDual_jetIntegral_le f ℓ hℓ j))
+        (mul_nonneg hC.le (pow_nonneg hδ.le N))
+
+#print axioms exists_translated_lattice_quadrature_bound_banach
 
 end CriticalEmbedding.Endpoint
