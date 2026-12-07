@@ -356,7 +356,10 @@ theorem exists_relative_transverse_spacetime_family
     have hw : w ∈ W := ⟨mem_univ _, e.map_source hx⟩
     have hkw : k w = (t, x) := Prod.ext rfl (e.left_inv hx)
     have hval : Fc a w = F a t x := congrArg (fun q : ℝ × M ↦ F a q.1 q.2) hkw
-    have hs : (a, w) ∈ S := ⟨⟨⟨mem_univ _, hw⟩, hval.symm ▸ hmem⟩, heta⟩
+    have hmemw : Fc a w ∈ U i := by
+      rw [hval]
+      exact hmem
+    have hs : (a, w) ∈ S := ⟨⟨⟨mem_univ _, hw⟩, hmemw⟩, heta⟩
     have hδ := ha w hs ((congrArg (ρ i) hval).trans hz)
     let Fa (q : ℝ × M) := F a q.1 q.2
     let G := ρ i ∘ Fa
@@ -365,7 +368,9 @@ theorem exists_relative_transverse_spacetime_family
       have hslice : ContMDiff Im ((𝓘(ℝ, P)).prod Im) ∞ (fun q : ℝ × M ↦ (a, q)) :=
         contMDiff_const.prodMk contMDiff_id
       exact hF.comp hslice
-    have hy : Fa (k w) ∈ U i := hval.symm ▸ hmem
+    have hy : Fa (k w) ∈ U i := by
+      change Fc a w ∈ U i
+      exact hmemw
     have hr : MDifferentiableAt 𝓘(ℝ, Y) 𝓘(ℝ, Z) (ρ i) (Fa (k w)) :=
       (((hρ i).contDiffAt ((hU i).mem_nhds hy)).differentiableAt (by simp)).mdifferentiableAt
     have hG : MDifferentiableAt Im 𝓘(ℝ, Z) G (k w) :=
@@ -560,7 +565,10 @@ theorem exists_relative_transverse_normal_spacetime_map
     have hkw : k w = (t, x) := Prod.ext rfl (e.left_inv hx.1)
     have hw : w ∈ O := ⟨mem_univ _, e.map_source hx.1⟩
     have hPw : Pc w = P x := congrArg P (e.left_inv hx.1)
-    have hwW : w ∈ W := ⟨hw, hPw.symm ▸ hx.2⟩
+    have hball : Pc w ∈ Metric.ball (P c) 1 := by
+      rw [hPw]
+      exact hx.2
+    have hwW : w ∈ W := ⟨hw, hball⟩
     have hs : (a, w) ∈ S := ⟨⟨mem_univ _, hwW⟩, heta⟩
     have hzero : ρ (w, Fc a w) = 0 := by
       change πc (G a (k w)) = 0
