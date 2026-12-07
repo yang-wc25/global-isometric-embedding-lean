@@ -307,7 +307,7 @@ theorem exists_smooth_material_polynomial_of_compact [CompactSpace K]
           (slices.dist_lt_of_dist_lt_modulus (ε / 2) hhalf hd)
       have hn : 0 ≤ e (k, (θ, θ')) := by
         change 0 ≤ ‖A (k, θ') - A (k, θ)‖
-        exact norm_nonneg _
+        exact norm_nonneg (A (k, θ') - A (k, θ))
       have he' : e (k, (θ, θ')) < ε / 2 := by
         simpa only [hdiag k θ, Real.dist_0_eq_abs, abs_of_nonneg hn] using hdist
       exact he'.le
