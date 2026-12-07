@@ -1,4 +1,4 @@
-import CriticalEmbedding.Convergence.PhysicalCorrectionSource
+import CriticalEmbedding.Convergence.PhysicalCorrectionOrderBudget
 import CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets
 import CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets
 import CriticalEmbedding.NewBatch09.Normal.StrengthenedFrameShape
@@ -96,13 +96,12 @@ theorem CorrectionSourceObservation.carrier_phase_prices {A : BufferedScalarAtla
 /-- Read the global rescaled comparison in the very chart supplied to
 the carrier. Its squared Gram floor and all consecutive position rows
 are generated from the same physical smoothing pair. -/
-theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas ι n M} {c : ι → X}
+theorem PhysicalCorrectionOrderAt.carrier_map_prices {A : BufferedScalarAtlas ι n M} {c : ι → X}
     {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
-    {F : M → Y} {μ L α ρ : ℝ} {r : ℕ} {p : State} (hα : 0 < α)
-    (source : PhysicalCorrectionSourceAt A c s B g F μ L α ρ r p) (i : ι) (Ω Z : Set X)
+    {F : M → Y} {μ L α ρ : ℝ} {r N : ℕ} {p : State} (hα : 0 < α)
+    (source : PhysicalCorrectionOrderAt A c s B g F μ L α ρ r N p) (i : ι) (Ω Z : Set X)
     (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i) (ell : ℝ) (hell : 0 ≤ ell)
     (window : ell ≤ p.width*p.amplitude^(B r).ε) :
-    let N := (B (r+1)).grade+3
     let b := p.width*p.amplitude^(B r).ε
     let σ := (s : ℝ)*μ
     let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
@@ -114,7 +113,7 @@ theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas �
     ContDiffOn ℝ ∞ localG Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ localG z)) ∧
       (∀ z ∈ Z, ∀ v : X, α^2*‖v‖^2 ≤ ‖fderiv ℝ localG z v‖^2) ∧
       ∀ j ≤ N, ∀ z ∈ Z, ell^j*‖iteratedFDeriv ℝ (j+1) localG z‖ ≤ max L 1 := by
-  intro N b σ D G Q Fbar globalG localG
+  intro b σ D G Q Fbar globalG localG
   let centered := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
   have tables := source.native_source hs
   have smooth (z : X) (hz : z ∈ Ω) : ContDiffAt ℝ ∞ localG z :=
@@ -156,6 +155,29 @@ theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas �
       have order : j+1-2 = j-1 := by omega
       rw [order] at hjet
       exact ((mul_le_mul_of_nonneg_right factor (norm_nonneg _)).trans hjet).trans (le_max_right _ _)
+
+/-- The first carrier of the previously booked source has the specialization
+N = nextGrade + 3 of the same global comparison estimate. -/
+theorem PhysicalCorrectionSourceAt.carrier_map_prices {A : BufferedScalarAtlas ι n M} {c : ι → X}
+    {s : {r : ℝ // 0 < r}} (hs : (s : ℝ) ≤ 1) {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {F : M → Y} {μ L α ρ : ℝ} {r : ℕ} {p : State} (hα : 0 < α)
+    (source : PhysicalCorrectionSourceAt A c s B g F μ L α ρ r p) (i : ι) (Ω Z : Set X)
+    (hZ : Z ⊆ Ω) (hΩ : Ω ⊆ A.observationSet c s i) (ell : ℝ) (hell : 0 ≤ ell)
+    (window : ell ≤ p.width*p.amplitude^(B r).ε) :
+    let N := (B (r+1)).grade+3
+    let b := p.width*p.amplitude^(B r).ε
+    let σ := (s : ℝ)*μ
+    let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+    let G := TransferAtlas.ofBufferedScalarAtlas A c s hs
+    let Q := smoothedCorrectionPair (B r).grade b G.part G.chart G.cutoff p.position D
+    let Fbar := installedPosition F Q.1 σ
+    let globalG := (s : ℝ)⁻¹ • Fbar
+    let localG := globalG ∘ ((G.chart i).symm : X → M)
+    ContDiffOn ℝ ∞ localG Ω ∧ (∀ z ∈ Ω, Function.Injective (fderiv ℝ localG z)) ∧
+      (∀ z ∈ Z, ∀ v : X, α^2*‖v‖^2 ≤ ‖fderiv ℝ localG z v‖^2) ∧
+      ∀ j ≤ N, ∀ z ∈ Z, ell^j*‖iteratedFDeriv ℝ (j+1) localG z‖ ≤ max L 1 :=
+  PhysicalCorrectionOrderAt.carrier_map_prices (N := (B (r+1)).grade+3) hs hα
+    source i Ω Z hZ hΩ ell hell window
 
 /-- The extra raw derivative needed for the first block's normalized row
 is elected with the initial graph. The displacement prices have exponent

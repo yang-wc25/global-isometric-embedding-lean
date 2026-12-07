@@ -611,6 +611,89 @@ def JointTerminalObservation (T : L → TerminalFourierData Reg Res Mode X W)
     TerminalStageReading w (terminalDebit (T l) (data l) a) F D slope i e ∧
     (s : ℝ) ≤ w.scale ∧ terminalObservation w.center w.scale c s z ∈ w.observations
 
+/-- Fix the correction-source order before choosing the metric and waveform
+prices. The common amplitude then pays all actual installation increments
+through this order, along with the absolute second and third reference jets.
+The same maps and radius supply the physical entrance. -/
+theorem exists_waveform_terminal_entrance_at_order (A : BufferedScalarAtlas ι n M) (blocks : ℕ → TransferBlock)
+    (J : ℕ) (hgrade : (blocks 1).grade ≤ J) (hJ : 2 ≤ J)
+    (analytic : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (ha : ∀ j, 0 < analytic j)
+    (T : L → TerminalFourierData Reg Res Mode X W)
+    (data : L → SlowDebit.FourPartData Ord Res Ax Mode Site X) (S : ∀ l, FourPartEntryMaterial (T l) (data l))
+    (m : ℕ) {rFinal : ℝ} (hf : 0 < rFinal) (ht : ∀ l, 0 < (data l).terminalRatio)
+    (ratio : ℕ → ℝ) (hr : ∀ i < m, 0 < ratio i) :
+    let h₀ := physicalInitialAmplitude A blocks analytic ρ hρ
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ hist : L → HistoryPrices, ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
+      ∀ strong : Leaves → StrongPositionMaterial n Harm Channel, ∃ a₀ : ℝ, 0 < a₀ ∧
+      ∀ a : ℝ, 0 < a → a ≤ a₀ → ∀ (hn : 7 ≤ n) (g g' : Reference.Draft.Metric n M)
+      (b : M → E (2*n+1)) (δgraph : ℝ) (f fRef u : M → E (2*n-1)) (H : Debit) (Cgraph aGraph η : ℝ),
+      PhysicalSpraySource hn g g' b δgraph f fRef u H Cgraph aGraph η →
+      (blocks 0).grade ≤ (blocks 1).grade+1 →
+      ∀ (c : ι → X) (s : Scale) (hs : (s : ℝ) ≤ 1),
+      RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b) (a*rFinal) h₀ (J+1) s →
+      ∀ (F P : ℕ → M → Y) (D : ℕ → Debit) (slope : ℕ → ℝ),
+      F 0 = initialCriticalGraph hn δgraph u b →
+      (∀ i < m, slope i = a*ratio i) → (∀ i < m, F (i+1) = F i + ((s : ℝ)*slope i) • P i) →
+      (∀ x v w, (∑ i ∈ Finset.range m, D i x v w) = H x v w) →
+      (∀ i < m, ContMDiff IM IY ∞ (P i)) → (∀ i < m, CriticalEmbedding.Phase1.IsSmoothSymmetricTensor (D i)) →
+      (∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
+        JointTerminalObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C δ a F D slope
+          i (A.chart j) (c j) s z ∨
+        StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∧
+        let Z := ((s : ℝ)*slope i) • P i
+        ∀ k ≤ (blocks 0).grade,
+          ‖iteratedFDeriv ℝ k (nativeStagePairing (F i) Z (A.chart j) (c j) s) z‖ ≤
+            (a*rFinal)^2 * ((h₀/4)/((m:ℝ)+1)) ∧
+          ‖iteratedFDeriv ℝ k ((1/2 : ℝ) • nativeStagePairing Z Z (A.chart j) (c j) s -
+            nativeInstallationDebit (D i) (A.chart j) (c j) s) z‖ ≤ (a*rFinal)^2 * ((h₀/4)/((m:ℝ)+1))) →
+      TerminalInstallationEntrance A blocks analytic ρ hρ ha g (F m) (a*rFinal) c s hs ∧
+      NativeReferenceSecondThird A c s (1/2) (F m) ∧
+      ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
+        (h₀^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
+          referenceJetStageQuarter m (slope i) := by
+  intro h₀
+  obtain ⟨C,hC,metric⟩ := exists_physicalTerminalEntry (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
+    T data S m hf ht
+  refine ⟨C,hC,?_⟩
+  intro hist
+  obtain ⟨δ,hδ,hδ1,metricCap,hcap,entrance⟩ := metric hist
+  refine ⟨δ,hδ,hδ1,?_⟩
+  intro strong
+  obtain ⟨a₀,ha₀,cap,compute⟩ := exists_terminal_reference_quarters_and_low (Donor := Donor) (Copy := Copy)
+    A T data S hist strong (blocks 0).grade J m hJ C rFinal hf ratio hr hcap
+  refine ⟨a₀,ha₀,?_⟩
+  intro a apos acap hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs native F P D slope start
+    str step split smooth hD windows
+  have hp := physicalInitialAmplitude_spec A blocks analytic ρ hρ ha
+  have raw : ContMDiff IM IY ∞ (F 0) := by rw [start]; exact source.raw.graphSmooth
+  have graph : NativeSourcePositiveJets A (F 0) (a*rFinal) h₀ (J+1) s := by rw [start]; exact native.graphJets
+  have posWaves : ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
+      StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
+      TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C a F D slope
+        i (A.chart j) (c j) s z := by
+    intro i hi j z hz
+    rcases windows i hi j z hz with full | rest
+    · obtain ⟨l,w,geo,high,_,_,read,size,seen⟩ := full
+      exact Or.inr ⟨l,w,geo,high,read,size,seen⟩
+    · exact Or.inl rest.1
+  obtain ⟨quarters,low⟩ := compute a apos acap c s F P D slope str step posWaves h₀ (blocks 0).ε
+    hp.1 hp.2.1 (blocks 0).ε_pos raw smooth graph
+  have lower : (blocks 1).grade+1 ≤ J+1 := Nat.add_le_add_right hgrade 1
+  have lowNative : RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b)
+      (a*rFinal) h₀ ((blocks 1).grade+1) s :=
+    ⟨⟨fun j d r size z hz k hk ↦ native.horizontal.tensor j d r size z hz k (hk.trans lower),
+        fun j d r size z hz k hk hi ↦ native.horizontal.horizontal j d r size z hz k hk (hi.trans lower)⟩,
+      fun j d r size z hz k hk hi ↦ native.referenceJets j d r size z hz k hk (hi.trans lower),
+      fun j d r size z hz k hk hi ↦ native.graphJets j d r size z hz k hk (hi.trans lower)⟩
+  refine ⟨entrance a apos (acap.trans cap) hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs
+    lowNative F P D slope start step split (fun i hi ↦ by rw [str i hi]; exact mul_pos apos (hr i hi))
+    smooth hD ?_ (fun i hi j z hz k hk hi' ↦ quarters i hi j z hz k hk (hi'.trans hgrade)),low,quarters⟩
+  intro i hi j z hz
+  rcases windows i hi j z hz with full | prev
+  · obtain ⟨l,w,geo,_,he,ht',read,size,seen⟩ := full
+    exact Or.inl ⟨l,w,geo,he,ht',read,size,seen⟩
+  · exact Or.inr prev.2
+
 /-- The same amplitude, installation and radius enter both the scheduling
 class and the stronger analytic class. The raw graph supplies its jets
 through the order needed by the correction source. The actual waveform
@@ -651,54 +734,16 @@ theorem exists_waveform_terminal_entrance (A : BufferedScalarAtlas ι n M) (bloc
       ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j, ∀ k, 2 ≤ k → k ≤ J →
         (h₀^(blocks 0).ε)^(k-1) * ‖iteratedFDeriv ℝ (k+1) (P i ∘ ((A.nativeCharts c s j).symm : X → M)) z‖ ≤
           referenceJetStageQuarter m (slope i) := by
-  intro h₀ J
-  obtain ⟨C,hC,metric⟩ := exists_physicalTerminalEntry (Donor := Donor) (Copy := Copy) A blocks analytic ρ hρ ha
-    T data S m hf ht
-  refine ⟨C,hC,?_⟩
-  intro hist
-  obtain ⟨δ,hδ,hδ1,metricCap,hcap,entrance⟩ := metric hist
-  refine ⟨δ,hδ,hδ1,?_⟩
-  intro strong
-  obtain ⟨a₀,ha₀,cap,compute⟩ := exists_terminal_reference_quarters_and_low (Donor := Donor) (Copy := Copy)
-    A T data S hist strong (blocks 0).grade J m (by dsimp [J]; omega) C rFinal hf ratio hr hcap
-  refine ⟨a₀,ha₀,?_⟩
-  intro a apos acap hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs native F P D slope start
-    str step split smooth hD windows
-  have hp := physicalInitialAmplitude_spec A blocks analytic ρ hρ ha
-  have raw : ContMDiff IM IY ∞ (F 0) := by rw [start]; exact source.raw.graphSmooth
-  have graph : NativeSourcePositiveJets A (F 0) (a*rFinal) h₀ (J+1) s := by rw [start]; exact native.graphJets
-  have posWaves : ∀ i < m, ∀ j, ∀ z ∈ A.observationSet c s j,
-      StrongPositionObservation strong J (F i) (F (i+1)) (slope i) (A.chart j) (c j) s z ∨
-      TerminalPositionObservation (Donor := Donor) (Copy := Copy) T data S hist (blocks 0).grade J C a F D slope
-        i (A.chart j) (c j) s z := by
-    intro i hi j z hz
-    rcases windows i hi j z hz with full | rest
-    · obtain ⟨l,w,geo,high,_,_,read,size,seen⟩ := full
-      exact Or.inr ⟨l,w,geo,high,read,size,seen⟩
-    · exact Or.inl rest.1
-  obtain ⟨quarters,low⟩ := compute a apos acap c s F P D slope str step posWaves h₀ (blocks 0).ε
-    hp.1 hp.2.1 (blocks 0).ε_pos raw smooth graph
-  have lower : (blocks 1).grade+1 ≤ J+1 := by dsimp [J]; omega
-  have lowNative : RealizedSprayNativeClass A g' H fRef u (initialCriticalGraph hn δgraph u b)
-      (a*rFinal) h₀ ((blocks 1).grade+1) s :=
-    ⟨⟨fun j d r size z hz k hk ↦ native.horizontal.tensor j d r size z hz k (hk.trans lower),
-        fun j d r size z hz k hk hi ↦ native.horizontal.horizontal j d r size z hz k hk (hi.trans lower)⟩,
-      fun j d r size z hz k hk hi ↦ native.referenceJets j d r size z hz k hk (hi.trans lower),
-      fun j d r size z hz k hk hi ↦ native.graphJets j d r size z hz k hk (hi.trans lower)⟩
-  refine ⟨entrance a apos (acap.trans cap) hn g g' b δgraph f fRef u H Cgraph aGraph η source grade c s hs
-    lowNative F P D slope start step split (fun i hi ↦ by rw [str i hi]; exact mul_pos apos (hr i hi))
-    smooth hD ?_ (fun i hi j z hz k hk hi' ↦ quarters i hi j z hz k hk (hi'.trans (by dsimp [J]; omega))),low,quarters⟩
-  intro i hi j z hz
-  rcases windows i hi j z hz with full | prev
-  · obtain ⟨l,w,geo,_,he,ht',read,size,seen⟩ := full
-    exact Or.inl ⟨l,w,geo,he,ht',read,size,seen⟩
-  · exact Or.inr prev.2
+  exact exists_waveform_terminal_entrance_at_order (Donor := Donor) (Copy := Copy)
+    (Leaves := Leaves) (Harm := Harm) (Channel := Channel) A blocks ((blocks 1).grade+3)
+    (by omega) (by omega) analytic ρ hρ ha T data S m hf ht ratio hr
 
 end Final
 
 #print axioms installationDisplacement_jet_at_receiving_scale
 #print axioms exists_terminal_divided_position_price
 #print axioms exists_terminal_reference_quarters_and_low
+#print axioms exists_waveform_terminal_entrance_at_order
 #print axioms exists_waveform_terminal_entrance
 
 end CriticalEmbedding.Convergence

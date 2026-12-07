@@ -1,0 +1,519 @@
+import CriticalEmbedding.Convergence.PhysicalCarrierGeometry
+import CriticalEmbedding.Installation.TerminalShapeBudget
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor
+
+/-!
+# Reading the terminal shape estimate as rows of the next reference
+
+The terminal budget controls one vector-valued bilinear tensor. Pairing
+that tensor with a normal coordinate vector gives the scalar bilinear
+form used by the carrier. The polar and the diagonal gains here are
+those of the original terminal window.
+-/
+
+noncomputable section
+open Function Set Filter Manifold IsManifold Bundle GlobalEmbedding.Paper
+open scoped ContDiff BigOperators Topology
+
+namespace CriticalEmbedding.Convergence
+open Installation Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
+open Installation.TerminalMetricBudget Installation.TerminalShapeBudget
+open Installation.DonorGramJets (nativeScale)
+open NewBatch09 Smoothing Correction.Phase1
+
+set_option maxHeartbeats 1000000
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n p q d : ℕ}
+local notation "X" => E n
+local notation "Y" => E p
+local notation "Q" => E q
+local notation "Form" => X →L[ℝ] X →L[ℝ] ℝ
+local notation "Tensor" => X →L[ℝ] X →L[ℝ] Q
+
+/-- The diagonal strength at the held terminal value of C. -/
+def terminalHeldStrength (f : OldFrame n p q) (C : ℝ) (y : X) : Q →L[ℝ] Q :=
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  ∑ i, (innerSL ℝ (e i)).smulRight (f.gain C i y • e i)
+
+theorem terminalHeldStrength_basis (f : OldFrame n p q) (C : ℝ) (y : X) (i : Fin q) :
+    let e := EuclideanSpace.basisFun (Fin q) ℝ
+    terminalHeldStrength f C y (e i) = f.gain C i y • e i := by
+  classical
+  intro e
+  unfold terminalHeldStrength
+  rw [_root_.sum_apply,Finset.sum_eq_single i]
+  · change inner ℝ (e i) (e i) • (f.gain C i y • e i) = _
+    rw [real_inner_self_eq_norm_sq,e.norm_eq_one,one_pow,one_smul]
+  · intro j _ hji
+    change inner ℝ (e j) (e i) • _ = _
+    rw [e.orthonormal.inner_eq_zero hji,zero_smul]
+  · simp
+
+/-- The old reader's adjoint column is exactly the held strength followed
+by the original isometric frame. -/
+theorem terminal_old_reader_column (f : OldFrame n p q) (C : ℝ) (y : X) (i : Fin q) :
+    let e := EuclideanSpace.basisFun (Fin q) ℝ
+    (f.reader C y).adjoint (e i) = f.frame y (terminalHeldStrength f C y (e i)) := by
+  classical
+  intro e
+  rw [terminalHeldStrength_basis,map_smul]
+  apply ext_inner_right ℝ
+  intro z
+  rw [ContinuousLinearMap.adjoint_inner_left,OldFrame.reader,_root_.sum_apply,inner_sum,
+    Finset.sum_eq_single i]
+  · change inner ℝ (e i) (inner ℝ (f.frame y (e i)) z • (f.gain C i y • e i)) =
+      inner ℝ (f.gain C i y • f.frame y (e i)) z
+    rw [real_inner_smul_right,real_inner_smul_right,real_inner_self_eq_norm_sq,e.norm_eq_one,
+      one_pow,real_inner_smul_left]
+    ring
+  · intro j _ hji
+    change inner ℝ (e i) (inner ℝ (f.frame y (e j)) z • (f.gain C j y • e j)) = 0
+    rw [real_inner_smul_right,real_inner_smul_right,e.orthonormal.inner_eq_zero hji.symm]
+    ring
+  · simp
+
+variable {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy]
+local notation "Win" => Window Reg Label Donor Copy n d p
+
+def terminalShapeModel (w : Win) (f : OldFrame n p q) (y : X) : Tensor :=
+  f.model w.C w.point y + readTensor (f.reader w.C y) (packetAcceleration w.main w.center w.scale y)
+
+def terminalCarrierReader (w : Win) (f : OldFrame n p q) :=
+  terminalReader w.old (w.μ⁻¹ • w.Z) w.μ (f.reader w.C)
+
+/-- The terminal comparison is the reference of the following convergence
+step. Its frame excludes the diagonal, which is supplied separately. -/
+def terminalCarrierFrame (w : Win) (f : OldFrame n p q) :=
+  carrierTransportedFrame w.old (w.old+w.Z) (fun y ↦ (f.frame y).toContinuousLinearMap)
+
+def terminalCarrierColumn (w : Win) (f : OldFrame n p q) (i : Fin q) (y : X) : Y :=
+  terminalCarrierFrame w f y (terminalHeldStrength f w.C y (EuclideanSpace.single i (1 : ℝ)))
+
+theorem terminalCarrier_reader_column (w : Win) (f : OldFrame n p q) (hμ : 0 < w.μ)
+    (i : Fin q) (y : X) :
+    (terminalCarrierReader w f y).adjoint (EuclideanSpace.single i (1 : ℝ)) =
+      terminalCarrierColumn w f i y := by
+  classical
+  have update : w.old+w.μ • (w.μ⁻¹ • w.Z) = w.old+w.Z := by
+    rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+  unfold terminalCarrierReader terminalReader
+  rw [ContinuousLinearMap.adjoint_comp,ContinuousLinearMap.adjoint_adjoint,update]
+  change _ ((f.reader w.C y).adjoint (EuclideanSpace.single i (1 : ℝ))) = _
+  rw [← EuclideanSpace.basisFun_apply,terminal_old_reader_column] <;> rfl
+
+private theorem shapePair_norm (v : Q) :
+    ‖(normalHessianPair (X := X) v : Tensor →L[ℝ] Form)‖ ≤ ‖v‖ :=
+  ((normalHessianPair (X := X) (H := Q)).le_opNorm v).trans
+    (mul_le_of_le_one_left (norm_nonneg _) norm_normalHessianPair_le_one)
+
+private theorem modelSynthesis_norm_sub (T U : Tensor) (v : Q) :
+    ‖normalHessianPair v T - normalHessianPair v U‖ ≤ ‖T-U‖*‖v‖ := by
+  rw [← map_sub]
+  exact ((normalHessianPair (X := X) v).le_opNorm (T-U)).trans
+    ((mul_le_mul_of_nonneg_right (shapePair_norm v) (norm_nonneg _)).trans_eq (mul_comm _ _))
+
+/-- A normal reader sends the projected Hessian to its raw reading.
+The synthesis of its adjoint columns is the contraction of this same
+vector tensor in arbitrary coefficient direction v. -/
+theorem terminal_shape_synthesis_eq (w : Win) (f : OldFrame n p q) (hμ : 0 < w.μ)
+    (y : X) (absorbs : (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) (v : Q) :
+    normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v =
+      normalHessianPair v (shapeResidual w f y + terminalShapeModel w f y) := by
+  classical
+  let e := EuclideanSpace.basisFun (Fin q) ℝ
+  let L := terminalCarrierReader w f y
+  let G := w.old+w.Z
+  let T := w.μ⁻¹ • readTensor L (fderiv ℝ (fderiv ℝ G) y)
+  have assemble : shapeResidual w f y + terminalShapeModel w f y = T := sub_add_cancel _ _
+  have column (i : Fin q) : normalizedNormalShapeRow w.μ G (terminalCarrierColumn w f i) y =
+      normalHessianPair (e i) T := by
+    ext a b
+    let K := fderiv ℝ (fderiv ℝ G) y a b
+    let P := (firstJetNormal (fderiv ℝ G y)).starProjection
+    have absorb : L (P K) = L K := congrArg (fun B : Y →L[ℝ] Q ↦ B K) absorbs
+    change w.μ⁻¹ * inner ℝ (terminalCarrierColumn w f i y) (P K) =
+      inner ℝ (e i) (w.μ⁻¹ • L K)
+    rw [← terminalCarrier_reader_column w f hμ i y,ContinuousLinearMap.adjoint_inner_left,
+      real_inner_smul_right]
+    change w.μ⁻¹*inner ℝ (e i) (L (P K)) = w.μ⁻¹*inner ℝ (e i) (L K)
+    rw [absorb]
+  rw [normalRowSynthesis_apply,assemble]
+  change (∑ i, v i • normalizedNormalShapeRow w.μ G (terminalCarrierColumn w f i) y) = _
+  simp_rw [column]
+  have expand : ∑ i, v i • e i = v := e.sum_repr v
+  exact (show (∑ i, v i • normalHessianPair (e i) T) =
+      (normalHessianPair (X := X) (H := Q)).flip T (∑ i, v i • e i) by
+        rw [map_sum]; simp only [map_smul] <;> rfl).trans (congrArg _ expand)
+
+/-- The price is the actual four-part terminal error. The floor input is
+for its explicit model and packet acceleration. The output is the floor
+of the realized graph for the next block. -/
+theorem terminal_shape_floor_of_model (w : Win) (f : OldFrame n p q) (J : ℕ)
+    (hμ : 0 < w.μ) (K₀ K_C α : ℝ)
+    (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C^2 + K_C*(w.eOld+w.t+w.μ)))
+    (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y)
+    (observed : w.observations ⊆ w.domain)
+    (model : ∀ y ∈ w.observations, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) :
+    ∀ y ∈ w.observations, ∀ v : Q, (α-(K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)))*‖v‖ ≤
+      ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
+  intro y hy v
+  let E₀ := K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)
+  have bound : ‖shapeResidual w f y‖ ≤ E₀ := by
+    simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using residual.2.2 0 (Nat.zero_le _) y hy
+  let T := terminalShapeModel w f y
+  let L := normalHessianPair (X := X) v
+  have debit : ‖L T-L (shapeResidual w f y+T)‖ ≤ E₀*‖v‖ := by
+    rw [norm_sub_rev]
+    exact (modelSynthesis_norm_sub (shapeResidual w f y+T) T v).trans
+      (by rw [add_sub_cancel_right]; exact mul_le_mul_of_nonneg_right bound (norm_nonneg _))
+  have tri := norm_le_norm_sub_add (L T) (L (shapeResidual w f y+T))
+  have lower : α*‖v‖ ≤ ‖L T‖ := model y hy v
+  rw [terminal_shape_synthesis_eq w f hμ y (absorbs y (observed hy)) v]
+  change (α-E₀)*‖v‖ ≤ ‖L (shapeResidual w f y+T)‖
+  linarith only [tri,debit,lower,sub_mul α E₀ ‖v‖]
+
+/-- A compact set of model tensors can be fixed before the held
+strength or the terminal window is selected. Split simple-tensor
+evaluations spanning the entire coordinate space give the common floor. -/
+theorem exists_shape_model_family_floor (models : Set Tensor) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun pair : X×X ↦ T pair.1 pair.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ ∀ T ∈ models, ∀ v : Q, α*‖v‖ ≤ ‖normalHessianPair v T‖ := by
+  let P := normalHessianPair (X := X) (H := Q)
+  let score := fun z : Tensor×Q ↦ ‖P z.2 z.1‖
+  let S := models ×ˢ Metric.sphere (0 : Q) 1
+  have hs : IsCompact S := compact.prod (isCompact_sphere _ _)
+  have smooth : Continuous score := (P.continuous.comp continuous_snd).clm_apply continuous_fst |>.norm
+  have positive (z : Tensor×Q) (hz : z ∈ S) : 0 < score z := by
+    apply norm_pos_iff.mpr
+    intro zero
+    have all : (⊤ : Submodule ℝ Q) ≤ (innerSL ℝ z.2).ker := by
+      rw [← span z.1 hz.1]
+      apply Submodule.span_le.mpr
+      rintro _ ⟨ab,rfl⟩
+      exact congrArg (fun T : Form ↦ T ab.1 ab.2) zero
+    have hpair : inner ℝ z.2 z.2 = 0 := all (Submodule.mem_top : z.2 ∈ (⊤ : Submodule ℝ Q))
+    have unit : ‖z.2‖ = 1 := by simpa only [Metric.mem_sphere,dist_zero_right] using hz.2
+    rw [inner_self_eq_zero.mp hpair,norm_zero] at unit
+    exact zero_ne_one unit
+  obtain ⟨α,ha,floor⟩ := hs.exists_forall_le' smooth.continuousOn positive
+  refine ⟨α,ha,?_⟩
+  intro T hT v
+  by_cases hv : v = 0
+  · simp [hv]
+  let u := ‖v‖⁻¹ • v
+  have unit : ‖u‖ = 1 := norm_smul_inv_norm hv
+  have h : α ≤ ‖P u T‖ := floor (T,u) ⟨hT,by simpa only [Metric.mem_sphere,dist_zero_right] using unit⟩
+  have normv := norm_pos_iff.mpr hv
+  have read : P u T = ‖v‖⁻¹ • (P v T) := by
+    change (P (‖v‖⁻¹ • v)) T = _
+    rw [map_smul,ContinuousLinearMap.smul_apply]
+  rw [read,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr normv),← div_eq_inv_mul] at h
+  exact (le_div_iff₀ normv).mp h
+
+/-- Choose the held gain before the history-dependent coefficient.
+After K_C is known there is one reserve for the realized old discrepancy,
+the terminal width ratio and the terminal slope. -/
+theorem exists_terminal_shape_error_reserve {K₀ α : ℝ} (hK₀ : 0 < K₀) (ha : 0 < α) :
+    ∃ Cmin : ℝ, 1 ≤ Cmin ∧ ∀ C ≥ Cmin, ∀ K_C : ℝ, 0 < K_C →
+      ∃ δ : ℝ, 0 < δ ∧ ∀ (e t μ : ℝ), e+t+μ ≤ δ → K₀/C^2+K_C*(e+t+μ) ≤ α/2 := by
+  let Cmin := max 1 (4*K₀/α)
+  refine ⟨Cmin,le_max_left _ _,?_⟩
+  intro C hC K_C hKC
+  have h1 : 1 ≤ C := (le_max_left _ _).trans hC
+  have hpow : 0 < C^2 := by positivity
+  have target : 4*K₀ ≤ C*α := (div_le_iff₀ ha).mp ((le_max_right _ _).trans hC)
+  have hsq : C ≤ C^2 := by nlinarith only [mul_nonneg (sub_nonneg.mpr h1) (zero_le_one.trans h1)]
+  have price : K₀/C^2 ≤ α/4 := (div_le_iff₀ hpow).mpr (by
+    nlinarith only [target,mul_le_mul_of_nonneg_right hsq ha.le])
+  refine ⟨α/(4*K_C),by positivity,?_⟩
+  intro e t μ h
+  have hslow := (le_div_iff₀ (by positivity : 0 < 4*K_C)).mp h
+  nlinarith only [price,hslow]
+
+/-- Native coordinates of the actual terminal graph are identified
+through its true chart germ. The germ need not contain the chart center. -/
+theorem terminal_native_shape_identity (w : Win) (f : OldFrame n p q)
+    (physicalOld physicalNew : X → Y) {O : Set X} (hO : IsOpen O)
+    (hμ : 0 < w.μ) (old : EqOn w.old (nativePosition physicalOld w.center w.scale) O)
+    (installed : ∀ y ∈ O, physicalNew =ᶠ[𝓝 (w.point y)]
+      NativeShapePhysicalization.physicalUpdate physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ) :
+    let Fstar := nativePosition physicalNew w.center w.scale
+    (∀ y ∈ O, fderiv ℝ Fstar y = fderiv ℝ (w.old+w.Z) y) ∧
+    (∀ i : Fin q, EqOn (normalizedNormalShapeRow w.μ Fstar (terminalCarrierColumn w f i))
+      (normalizedNormalShapeRow w.μ (w.old+w.Z) (terminalCarrierColumn w f i)) O) ∧
+    ∀ y ∈ O, normalRowSynthesis w.μ Fstar (terminalCarrierColumn w f) y =
+      normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y := by
+  intro Fstar
+  have cancel : w.μ • (w.μ⁻¹ • w.Z) = w.Z := by rw [smul_smul,mul_inv_cancel₀ hμ.ne',one_smul]
+  have jets (y : X) (hy : y ∈ O) := NativeShapePhysicalization.native_shape_germ
+    physicalNew physicalOld (w.μ⁻¹ • w.Z) w.center w.scale w.μ y (installed y hy)
+  have localEq (y : X) (hy : y ∈ O) :
+      nativePosition physicalOld w.center w.scale + w.μ • (w.μ⁻¹ • w.Z) =ᶠ[𝓝 y] w.old+w.Z := by
+    rw [cancel]
+    exact (old.symm.eventuallyEq_of_mem (hO.mem_nhds hy)).add Filter.EventuallyEq.rfl
+  have df (y : X) (hy : y ∈ O) : fderiv ℝ Fstar y = fderiv ℝ (w.old+w.Z) y :=
+    (jets y hy).1.trans (localEq y hy).fderiv_eq
+  have hess (y : X) (hy : y ∈ O) : fderiv ℝ (fderiv ℝ Fstar) y = fderiv ℝ (fderiv ℝ (w.old+w.Z)) y :=
+    (jets y hy).2.trans ((localEq y hy).fderiv (𝕜 := ℝ)).fderiv_eq
+  have eq (i : Fin q) : EqOn (normalizedNormalShapeRow w.μ Fstar (terminalCarrierColumn w f i))
+      (normalizedNormalShapeRow w.μ (w.old+w.Z) (terminalCarrierColumn w f i)) O := by
+    intro y hy
+    simp only [normalizedNormalShapeRow,nativeSecondFormArray,df y hy,hess y hy]
+  refine ⟨df,eq,?_⟩
+  intro y hy
+  apply ContinuousLinearMap.ext
+  intro v
+  simp only [normalRowSynthesis_apply,fun i ↦ eq i hy]
+
+/-- The realized terminal row tensor budget gives a genuine smooth
+upper table when the terminal model is priced on the same observations.
+The model term includes its instantaneous packet acceleration. -/
+theorem terminal_old_row_jets (w : Win) (f : OldFrame n p q) (J : ℕ)
+    (hμ : 0 < w.μ) (openO : IsOpen w.domain) (observed : w.observations ⊆ w.domain)
+    (K₀ K_C S : ℝ) (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)))
+    (model : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) S)
+    (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) :
+    ∀ i : Fin q, JetBudget J nativeScale w.domain w.observations
+      (normalizedNormalShapeRow w.μ (w.old+w.Z) (terminalCarrierColumn w f i))
+      ((K₀/w.C^2+K_C*(w.eOld+w.t+w.μ))+S) := by
+  classical
+  intro i
+  let v := EuclideanSpace.basisFun (Fin q) ℝ i
+  let L := normalHessianPair (X := X) v
+  have hL : ‖L‖ ≤ 1 := (shapePair_norm v).trans_eq ((EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one i)
+  let T := shapeResidual w f+terminalShapeModel w f
+  have total := JetBudget.add openO observed residual model
+  have equal : EqOn (normalizedNormalShapeRow w.μ (w.old+w.Z) (terminalCarrierColumn w f i)) (L ∘ T) w.domain := by
+    intro y hy
+    have hs := terminal_shape_synthesis_eq w f hμ y (absorbs y hy) v
+    rw [normalRowSynthesis_apply,Finset.sum_eq_single i] at hs
+    · simpa only [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,if_pos rfl,one_smul] using hs
+    · intro j _ hji
+      simp [v,EuclideanSpace.basisFun_apply,PiLp.single_apply,hji,Ne.symm hji]
+    · simp
+  refine ⟨(L.contDiff.comp_contDiffOn total.1).congr equal,total.2.1,?_⟩
+  intro j hj y hy
+  have smooth := total.1.contDiffAt (openO.mem_nhds (observed hy))
+  rw [((equal.eventuallyEq_of_mem (openO.mem_nhds (observed hy))).iteratedFDeriv ℝ j).eq_of_nhds,
+    L.iteratedFDeriv_comp_left smooth (by exact_mod_cast hj)]
+  exact (mul_le_mul_of_nonneg_left
+    ((L.norm_compContinuousMultilinearMap_le _).trans
+      (mul_le_of_le_one_left (norm_nonneg _) hL)) (pow_nonneg nativeScale.property.le _)).trans
+    (total.2.2 j hj y hy)
+
+/-- For a fixed realized terminal model compactness prices its own finite
+jets. Uniformity over windows requires a uniform model budget over them. -/
+theorem exists_terminal_model_jet_price (w : Win) (f : OldFrame n p q) (J : ℕ)
+    (openO : IsOpen w.domain) (observed : w.observations ⊆ w.domain)
+    (compact : IsCompact w.observations) (smooth : ContDiffOn ℝ ∞ (terminalShapeModel w f) w.domain) :
+    ∃ S : ℝ, JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) S := by
+  obtain ⟨S,hS,table⟩ := exists_compact_coefficient_jet_price (fun _ : Unit ↦ w.observations)
+    (fun _ ↦ compact) (fun _ ↦ terminalShapeModel w f)
+    (fun _ _ hy ↦ smooth.contDiffAt (openO.mem_nhds (observed hy))) 0 J
+  refine ⟨S,smooth.of_le (by simp),hS,?_⟩
+  intro j hj y hy
+  simpa only [nativeScale,one_pow,one_mul,Nat.add_zero] using table () j hj y hy
+
+/-- The complete terminalReader price pays every column, including both
+derivative and value in the low guard and all the jets of the actual
+strengthened column. -/
+theorem terminal_carrier_column_budget (w : Win) (f : OldFrame n p q) (J : ℕ)
+    (hμ : 0 < w.μ) (openO : IsOpen w.domain) (observed : w.observations ⊆ w.domain) {S : ℝ}
+    (reader : JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) S) :
+    ∀ i : Fin q, JetBudget J nativeScale w.domain w.observations (terminalCarrierColumn w f i) S := by
+  classical
+  intro i
+  let e := EuclideanSpace.basisFun (Fin q) ℝ i
+  let adj : (Y →L[ℝ] Q) ≃ₗᵢ[ℝ] (Q →L[ℝ] Y) := ContinuousLinearMap.adjoint
+  let ev : (Q →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y e
+  let L := ev.comp adj.toContinuousLinearEquiv.toContinuousLinearMap
+  have hL : ‖L‖ ≤ 1 := by
+    apply L.opNorm_le_bound zero_le_one
+    intro B
+    rw [one_mul]
+    change ‖adj B e‖ ≤ ‖B‖
+    simpa only [adj.norm_map,(EuclideanSpace.basisFun (Fin q) ℝ).norm_eq_one,mul_one] using (adj B).le_opNorm e
+  have eq : terminalCarrierColumn w f i = L ∘ terminalCarrierReader w f := by
+    funext y
+    simpa only [e,EuclideanSpace.basisFun_apply] using (terminalCarrier_reader_column w f hμ i y).symm
+  rw [eq]
+  refine ⟨L.contDiff.comp_contDiffOn reader.1,reader.2.1,?_⟩
+  intro j hj y hy
+  rw [L.iteratedFDeriv_comp_left (reader.1.contDiffAt (openO.mem_nhds (observed hy))) (by exact_mod_cast hj)]
+  exact (mul_le_mul_of_nonneg_left
+    ((L.norm_compContinuousMultilinearMap_le _).trans (mul_le_of_le_one_left (norm_nonneg _) hL))
+    (pow_nonneg nativeScale.property.le _)).trans (reader.2.2 j hj y hy)
+
+theorem terminal_carrier_column_normal (w : Win) (f : OldFrame n p q) (hμ : 0 < w.μ)
+    (y : X) (absorbs : (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) (i : Fin q) :
+    terminalCarrierColumn w f i y ∈ firstJetNormal (fderiv ℝ (w.old+w.Z) y) := by
+  let U := firstJetNormal (fderiv ℝ (w.old+w.Z) y)
+  let L := terminalCarrierReader w f y
+  have self : U.starProjection.adjoint = U.starProjection :=
+    ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection U)
+  have pull := congrArg (fun B : Y →L[ℝ] Q ↦ B.adjoint) absorbs
+  change (L.comp U.starProjection).adjoint = L.adjoint at pull
+  rw [ContinuousLinearMap.adjoint_comp,self] at pull
+  rw [← terminalCarrier_reader_column w f hμ i y]
+  exact Submodule.starProjection_eq_self_iff.mp
+    (congrArg (fun B : Q →L[ℝ] Y ↦ B (EuclideanSpace.single i (1 : ℝ))) pull)
+
+section FourPart
+open Reference CriticalEmbedding.ThirdBatch07.TerminalMixedGram
+open Installation.TerminalMetricBudget.InstalledPacket
+
+variable {Ord Res Ax Mode Site : Type*} [Fintype Reg]
+  {Fib : E n → Type*} [∀ y, NormedAddCommGroup (Fib y)] [∀ y, InnerProductSpace ℝ (Fib y)]
+  [∀ y, CompleteSpace (Fib y)]
+
+/-- Apply the terminal budget to the very four-part installation. The
+algebraic test is on the held old model plus the installed four-slot
+acceleration. The lower bound is charged once against both together. -/
+theorem exists_four_part_terminal_row_floor (J : ℕ) (T : TerminalFourierData Reg Res Mode X Fib)
+    (data : SlowDebit.FourPartData Ord Res Ax Mode Site X)
+    (initial : MainPacket.Event (Installation.TerminalMetricBudget.InstalledPacket.Label data) (criticalDim n) → ℝ) (K Ω : Set X)
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (materialPhase T data i) Ω)
+    (hψ : ∀ e, ContDiffOn ℝ ∞ (materialEventPhase T data e) Ω) (hi : ∀ e, 0 ≤ initial e)
+    (models : Set Tensor) (compact : IsCompact models)
+    (span : ∀ H ∈ models, Submodule.span ℝ (Set.range (fun t : X×X ↦ H t.1 t.2)) = ⊤) :
+    ∃ α : ℝ, 0 < α ∧ (∀ H ∈ models, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v H‖) ∧
+      ∃ K₀ : ℝ, 0 < K₀ ∧ ∃ Cmin : ℝ, 1 ≤ Cmin ∧
+      ∀ C ≥ Cmin, ∀ history : ShapePrices, ∃ η : ℝ, 0 < η ∧ ∃ K_C : ℝ, 0 < K_C ∧ ∃ δ : ℝ, 0 < δ ∧
+      ∀ (w : Window Reg (Installation.TerminalMetricBudget.InstalledPacket.Label data) Donor Copy n (criticalDim n) (criticalDim n))
+      (f : OldFrame n (criticalDim n) q) (A : ℝ)
+      (a b : Res → (x : X) → Fin 2 → Fib x) (Q₁ : (x : X) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
+      (axis : Ax → X → E (criticalDim n)) (ρ : Ax → X → ℝ) (phase : Ax → X → ℝ),
+      let Tact := {T with cosAccel := a,sinAccel := b}
+      T.PreservesEnergy a b → w.main = packet Tact data Q₁ axis → w.receiverSize = receivingScale data axis ρ →
+      w.receiverFirst = receivingFirst data (fun i ↦ fderiv ℝ (phase i)) → w.C = C →
+      w.μ = A*data.terminalRatio → w.μ ≤ η → (∀ y ∈ w.domain, ∀ i : ↥data.axes, ‖axis i (w.point y)‖ = 1) →
+      ShapeInputs J K Ω initial history w f → w.eOld+w.t+w.μ ≤ δ →
+      (∀ y ∈ w.observations, f.model C w.point y+readTensor (f.reader C y)
+        (installedAcceleration Tact data Q₁ axis w.center w.scale y) ∈ models) →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/C^2+K_C*(w.eOld+w.t+w.μ)) ∧
+      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) ∧
+      ∀ y ∈ w.observations, ∀ v : E q, (α/2)*‖v‖ ≤
+        ‖normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y v‖ := by
+  obtain ⟨α,ha,modelFloor⟩ := exists_shape_model_family_floor models compact span
+  obtain ⟨K₀,hK₀,buy⟩ := Installation.TerminalShapeBudget.InstalledPacket.exists_four_part_terminal_shape_budget
+    (q := q) (κ := Donor) (G := Copy) J T data initial K Ω hK hΩ hKΩ hφ hψ hi
+  obtain ⟨Cmin,hmin,after⟩ := exists_terminal_shape_error_reserve hK₀ ha
+  refine ⟨α,ha,modelFloor,K₀,hK₀,Cmin,hmin,?_⟩
+  intro C hC history
+  obtain ⟨η,hη,K_C,hKC,actual⟩ := buy C (hmin.trans hC) history
+  obtain ⟨δ,hδ,pay⟩ := after C hC K_C hKC
+  refine ⟨η,hη,K_C,hKC,δ,hδ,?_⟩
+  intro w f A a b Q₁ axis ρ phase Tact energy realized sizes first sameC amplitude small unit inputs budget modeled
+  obtain ⟨residual,accel,projection,_,_⟩ := actual w f A a b Q₁ axis ρ phase energy realized sizes first sameC
+    amplitude small unit inputs
+  have absorbs (y : X) (hy : y ∈ w.domain) : (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y := by
+    simpa only [terminalCarrierReader,sameC] using projection y hy
+  have resid : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)) := by rwa [sameC]
+  have contains (y : X) (hy : y ∈ w.observations) : terminalShapeModel w f y ∈ models := by
+    have same : packetAcceleration w.main w.center w.scale y = installedAcceleration Tact data Q₁ axis w.center w.scale y := by
+      apply ContinuousLinearMap.ext
+      intro v
+      apply ContinuousLinearMap.ext
+      intro z
+      exact accel y (inputs.valid.observed hy) v z
+    simpa only [terminalShapeModel,sameC,same] using modeled y hy
+  have floor := terminal_shape_floor_of_model w f J inputs.valid.μ_pos K₀ K_C α resid absorbs
+    inputs.valid.observed (fun y hy ↦ modelFloor _ (contains y hy))
+  refine ⟨residual,absorbs,?_⟩
+  intro y hy v
+  have paid := pay w.eOld w.t w.μ budget
+  rw [← sameC] at paid
+  exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)))
+    (norm_nonneg _)).trans (floor y hy v)
+
+end FourPart
+
+section Smoothing
+variable {M ι : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [Fintype ι]
+local notation "Iₘ" => 𝓘(ℝ,E n)
+local notation "Amb" => E (criticalDim n)
+local notation "Iₐ" => 𝓘(ℝ,Amb)
+local notation "Wₜ" => Window Reg Label Donor Copy n d (criticalDim n)
+
+/-- The actual TB07 window supplies the previous reference of TB09 at
+its chosen center, scale and native amplitude. Half the model margin
+pays the terminal residual; half of the remainder pays smoothing. -/
+theorem exists_terminal_smoothed_shape_floor (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (R α : ℝ) (ha : 0 < α) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (w : Wₜ) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J →
+      IsOpen w.domain → w.observations ⊆ w.domain → (w.scale : ℝ) ≤ 1 → 0 < w.μ → w.μ ≤ 1 →
+      ∀ (K₀ K_C : ℝ), K₀/w.C^2+K_C*(w.eOld+w.t+w.μ) ≤ α/2 →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) (K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)) →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
+      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) →
+      (∀ y ∈ w.observations, ∀ v : E q, α*‖v‖ ≤ ‖normalHessianPair v (terminalShapeModel w f y)‖) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (O : Set X), IsOpen O →
+      O ⊆ w.observations → O ⊆ A.observationSet c w.scale i → ∀ (oldChart : X → Amb),
+      EqOn w.old (nativePosition oldChart w.center w.scale) O →
+      ∀ (Fstar W : M → Amb) (hF : ContMDiff Iₘ Iₐ ∞ Fstar) (hW : ContMDiff Iₘ Iₐ ∞ W),
+      (∀ y ∈ O, Fstar ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g Fstar x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      ‖A.lowPosition c w.scale W hW‖ ≤ ρ →
+      (∀ y ∈ O, let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+        ‖iteratedFDeriv ℝ 2 U y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 U y‖ ≤ R) →
+      ∀ (m : ℕ) (b : ℝ), 0 < b → 2*b ≤ A.radius → ∀ D : SymmetricTensorSection (I := Iₘ) (M := M),
+      let pair := smoothedCorrectionPair m ((w.scale : ℝ)*b) A.part A.chart A.cutoff W D
+      let Fbar := installedPosition Fstar pair.1 ((w.scale : ℝ)*w.μ)
+      let B := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+      let N := comparisonNormalColumns (A.chart i) (c i) w.scale w.μ Fstar Fbar (terminalCarrierColumn w f)
+      (∀ x, Function.Injective (mfderiv Iₘ Iₐ Fbar x)) ∧ ∀ y ∈ O,
+        (∀ v : E q, (α/4)*‖v‖ ≤ ‖normalRowSynthesis w.μ B N y v‖) ∧
+          Function.Injective (normalRowEntryMap w.μ B N y) := by
+  obtain ⟨ρ,hρ,hρ1,guard⟩ := exists_physical_comparison_row_floor A g q R (α/2) (half_pos ha)
+  refine ⟨ρ,hρ,hρ1,?_⟩
+  intro w f J order openO obs hs hp hp1 K₀ K_C paid res reader absorb model i c center O hopen
+    inside buffered oldChart source Fstar W hF hW installed half low high m b hb radius D pair Fbar B N
+  let U := nativePosition (Fstar ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  have native := terminal_native_shape_identity w f oldChart (Fstar ∘ ((A.chart i).symm : X → M))
+    hopen hp source installed
+  have df (y : X) (hy : y ∈ O) : fderiv ℝ U y = fderiv ℝ (w.old+w.Z) y := by
+    simpa only [U,center] using native.1 y hy
+  have terminal := terminal_shape_floor_of_model w f J hp K₀ K_C α res absorb obs model
+  have lower (y : X) (hy : y ∈ O) (v : E q) : (α/2)*‖v‖ ≤
+      ‖normalRowSynthesis w.μ U (terminalCarrierColumn w f) y v‖ := by
+    have htrue : normalRowSynthesis w.μ U (terminalCarrierColumn w f) y =
+        normalRowSynthesis w.μ (w.old+w.Z) (terminalCarrierColumn w f) y := by
+      simpa only [U,center] using native.2.2 y hy
+    rw [htrue]
+    exact (mul_le_mul_of_nonneg_right (by linarith only [paid] : α/2 ≤ α-(K₀/w.C^2+K_C*(w.eOld+w.t+w.μ)))
+      (norm_nonneg _)).trans (terminal y (inside hy) v)
+  have column (j : Fin q) (y : X) (hy : y ∈ O) :
+      DifferentiableAt ℝ (terminalCarrierColumn w f j) y ∧
+        terminalCarrierColumn w f j y ∈ firstJetNormal (fderiv ℝ U y) ∧
+        ‖terminalCarrierColumn w f j y‖ ≤ R ∧ ‖fderiv ℝ (terminalCarrierColumn w f j) y‖ ≤ R := by
+    have h := terminal_carrier_column_budget w f J hp openO obs reader j
+    have hd := ((h.1.contDiffAt (openO.mem_nhds (obs (inside hy)))).of_le
+      (show (1 : ℕ∞ω) ≤ J by exact_mod_cast order)).differentiableAt (by norm_num)
+    rw [df y hy]
+    exact ⟨hd,terminal_carrier_column_normal w f hp y (absorb y (obs (inside hy))) j,
+      by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using h.2.2 0 (Nat.zero_le _) y (inside hy),
+      by simpa only [nativeScale,one_pow,one_mul,norm_iteratedFDeriv_one] using h.2.2 1 order y (inside hy)⟩
+  have bound := guard c w.scale hs w.μ hp hp1 Fstar W hF hW half low m b hb radius D
+  refine ⟨bound.1,?_⟩
+  intro y hy
+  simpa only [show α/2/2 = α/4 by ring] using
+    bound.2 i O hopen buffered high (terminalCarrierColumn w f) column lower y hy
+
+end Smoothing
+end CriticalEmbedding.Convergence
+end
