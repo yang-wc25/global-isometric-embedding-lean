@@ -20,14 +20,14 @@ open scoped TensorProduct InnerProductSpace
 variable {X E J ι : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
-private def continuousFormRows :
+def continuousFormRows :
     LinearMap.BilinForm ℝ X →ₗ[ℝ] (X →L[ℝ] StrongDual ℝ X) where
   toFun Q := ((LinearMap.toContinuousLinearMap : Module.Dual ℝ X ≃ₗ[ℝ] StrongDual ℝ X
     ).toLinearMap.comp Q).toContinuousLinearMap
   map_add' Q Q' := by ext u b; rfl
   map_smul' a Q := by ext u b; rfl
 
-private theorem continuousFormRows_rank (Q : LinearMap.BilinForm ℝ X) :
+theorem continuousFormRows_rank (Q : LinearMap.BilinForm ℝ X) :
     finrank ℝ (continuousFormRows Q).range = finrank ℝ Q.range := by
   have hk : (continuousFormRows Q).ker = Q.ker := by
     ext u

@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P02.ProjectorTensor
 import Mathlib.LinearAlgebra.TensorProduct.Associator
+import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 /-!
 # Tensor identities for finite projection bundles
@@ -22,52 +23,9 @@ section Product
 variable (E F G : Type v) [AddCommGroup E] [Module ℂ E]
     [AddCommGroup F] [Module ℂ F] [AddCommGroup G] [Module ℂ G]
 
-private def tensorProdRightForward :
-    E ⊗[ℂ] (F × G) →ₗ[ℂ] (E ⊗[ℂ] F) × (E ⊗[ℂ] G) :=
-  (TensorProduct.map LinearMap.id (LinearMap.fst ℂ F G)).prod
-    (TensorProduct.map LinearMap.id (LinearMap.snd ℂ F G))
-
-private def tensorProdRightBackward :
-    (E ⊗[ℂ] F) × (E ⊗[ℂ] G) →ₗ[ℂ] E ⊗[ℂ] (F × G) :=
-  (TensorProduct.map LinearMap.id (LinearMap.inl ℂ F G)).coprod
-    (TensorProduct.map LinearMap.id (LinearMap.inr ℂ F G))
-
 def tensorProductRightSum :
-    E ⊗[ℂ] (F × G) ≃ₗ[ℂ] (E ⊗[ℂ] F) × (E ⊗[ℂ] G) where
-  __ := tensorProdRightForward E F G
-  invFun := tensorProdRightBackward E F G
-  left_inv z := by
-    induction z with
-    | tmul x y =>
-      rcases y with ⟨y₁, y₂⟩
-      simp only [tensorProdRightForward, tensorProdRightBackward,
-        LinearMap.prod_apply, TensorProduct.map_tmul, LinearMap.id_apply,
-        LinearMap.fst_apply, LinearMap.snd_apply, LinearMap.coprod_apply,
-        LinearMap.inl_apply, LinearMap.inr_apply]
-      rw [← TensorProduct.tmul_add]
-      rfl
-    | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
-  right_inv z := by
-    rcases z with ⟨x,y⟩
-    have hl (x : E ⊗[ℂ] F) :
-        tensorProdRightForward E F G
-          (TensorProduct.map LinearMap.id (LinearMap.inl ℂ F G) x) = (x,0) := by
-      induction x with
-      | tmul x y => simp [tensorProdRightForward]
-      | add x y hx hy => simpa only [map_add, Prod.mk_add_mk, add_zero] using
-          congrArg₂ (· + ·) hx hy
-    have hr (y : E ⊗[ℂ] G) :
-        tensorProdRightForward E F G
-          (TensorProduct.map LinearMap.id (LinearMap.inr ℂ F G) y) = (0,y) := by
-      induction y with
-      | tmul x y => simp [tensorProdRightForward]
-      | add x y hx hy => simpa only [map_add, Prod.mk_add_mk, add_zero] using
-          congrArg₂ (· + ·) hx hy
-    change tensorProdRightForward E F G
-      (TensorProduct.map LinearMap.id (LinearMap.inl ℂ F G) x +
-        TensorProduct.map LinearMap.id (LinearMap.inr ℂ F G) y) = (x,y)
-    rw [map_add, hl, hr]
-    simp
+    E ⊗[ℂ] (F × G) ≃ₗ[ℂ] (E ⊗[ℂ] F) × (E ⊗[ℂ] G) :=
+  TensorProduct.prodRight ℂ ℂ E F G
 
 @[simp] theorem tensorProductRightSum_tmul (x : E) (y : F) (z : G) :
     tensorProductRightSum E F G (x ⊗ₜ[ℂ] (y,z)) = (x ⊗ₜ[ℂ] y, x ⊗ₜ[ℂ] z) := rfl
@@ -78,6 +36,8 @@ namespace FiniteProjectorBundle
 
 variable {B : Type u} [TopologicalSpace B]
 
+set_option maxRecDepth 4096
+
 namespace Iso
 
 variable {P Q R : FiniteProjectorBundle.{u,v} B}
@@ -87,20 +47,23 @@ descends to an actual isomorphism of their projection bundles. -/
 def ofTensorEquiv (e : (P.space ⊗[ℂ] Q.space) ≃ₗ[ℂ] R.space)
     (h : ∀ b x y, e (P.projection b x ⊗ₜ[ℂ] Q.projection b y) =
       R.projection b (e (x ⊗ₜ[ℂ] y))) : Iso (P.tensor Q) R :=
-  Iso.ofAmbientEquiv (((tensorModelEquiv P.space Q.space).symm.trans e).toContinuousLinearEquiv)
-    (by
-      intro b z
-      obtain ⟨t, rfl⟩ := (tensorModelEquiv P.space Q.space).surjective z
-      induction t with
-      | tmul x y =>
-        change e ((tensorModelEquiv P.space Q.space).symm
-          (tensorOperator (P.projection b) (Q.projection b)
-            (tensorModelEquiv P.space Q.space (x ⊗ₜ[ℂ] y)))) =
-          R.projection b (e ((tensorModelEquiv P.space Q.space).symm
-            (tensorModelEquiv P.space Q.space (x ⊗ₜ[ℂ] y))))
-        rw [tensorOperator_tmul, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
-        exact h b x y
-      | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy)
+  by
+    let C := tensorModelEquiv P.space Q.space
+    let A := (C.symm.trans e).toContinuousLinearEquiv
+    have ha (w : P.space ⊗[ℂ] Q.space) : A (C w) = e w :=
+      congrArg e (C.symm_apply_apply w)
+    apply Iso.ofAmbientEquiv A
+    intro b z
+    have hcomp : A.toContinuousLinearMap.comp (tensorOperator (P.projection b) (Q.projection b)) =
+        (R.projection b).comp A.toContinuousLinearMap := by
+      apply tensorModel_ext (E := P.space) (F := Q.space)
+      intro x y
+      simp only [ContinuousLinearMap.comp_apply, tensorOperator_tmul]
+      change A (C (P.projection b x ⊗ₜ[ℂ] Q.projection b y)) =
+        R.projection b (A (C (x ⊗ₜ[ℂ] y)))
+      rw [ha, ha]
+      exact h b x y
+    exact DFunLike.congr_fun hcomp z
 
 end Iso
 
@@ -108,7 +71,9 @@ def tensorCommIso (P Q : FiniteProjectorBundle.{u,v} B) :
     Iso (P.tensor Q) (Q.tensor P) :=
   Iso.ofTensorEquiv
     ((TensorProduct.comm ℂ P.space Q.space).trans (tensorModelEquiv Q.space P.space))
-    (by intro b x y; simp [tensor])
+    (by
+      intro b x y
+      exact (tensorOperator_tmul (Q.projection b) (P.projection b) y x).symm)
 
 def tensorAssocIso (P Q R : FiniteProjectorBundle.{u,v} B) :
     Iso ((P.tensor Q).tensor R) (P.tensor (Q.tensor R)) := by
@@ -122,10 +87,18 @@ def tensorAssocIso (P Q R : FiniteProjectorBundle.{u,v} B) :
   apply Iso.ofTensorEquiv e
   intro b z r
   obtain ⟨t, rfl⟩ := (tensorModelEquiv P.space Q.space).surjective z
-  induction t with
-  | tmul p q => simp [e, tensor]
-  | add x y hx hy => simpa only [map_add, TensorProduct.add_tmul] using
-      congrArg₂ (· + ·) hx hy
+  have he (p : P.space) (q : Q.space) (w : R.space) :
+      e (tensorModelEquiv _ _ (p ⊗ₜ[ℂ] q) ⊗ₜ[ℂ] w) =
+        tensorModelEquiv _ _ (p ⊗ₜ[ℂ] tensorModelEquiv _ _ (q ⊗ₜ[ℂ] w)) := by
+    simp only [e, LinearEquiv.trans_apply, TensorProduct.congr_tmul,
+      LinearEquiv.symm_apply_apply, TensorProduct.assoc_tmul, LinearEquiv.refl_apply]
+  change e (tensorOperator (P.projection b) (Q.projection b) (tensorModelEquiv _ _ t) ⊗ₜ[ℂ]
+      R.projection b r) =
+    tensorOperator (P.projection b) (tensorOperator (Q.projection b) (R.projection b))
+      (e (tensorModelEquiv _ _ t ⊗ₜ[ℂ] r))
+  induction t using TensorProduct.inductionOn with
+  | tmul p q => simp only [tensorOperator_tmul, he]
+  | add x y hx hy => simp only [map_add, TensorProduct.add_tmul, hx, hy]
 
 def tensorUnit : FiniteProjectorBundle.{u,v} B := trivial (ULift.{v} ℂ)
 
@@ -134,7 +107,11 @@ def tensorUnitLeftIso (P : FiniteProjectorBundle.{u,v} B) :
   Iso.ofTensorEquiv
     ((TensorProduct.congr (ULift.moduleEquiv : ULift.{v} ℂ ≃ₗ[ℂ] ℂ)
       (LinearEquiv.refl ℂ P.space)).trans (TensorProduct.lid ℂ P.space))
-    (by intro b x y; simp [tensorUnit, trivial])
+    (by
+      intro b x y
+      change (ULift.down (x : ULift.{v} ℂ)) • ((P.projection b) y) =
+        (P.projection b) ((ULift.down (x : ULift.{v} ℂ)) • y)
+      rw [map_smul])
 
 def tensorUnitRightIso (P : FiniteProjectorBundle.{u,v} B) :
     Iso (P.tensor tensorUnit) P :=
@@ -148,7 +125,9 @@ def tensorAddRightIso (P Q R : FiniteProjectorBundle.{u,v} B) :
     (by
       intro b x y
       rcases y with ⟨y,z⟩
-      simp [tensor, directSum])
+      exact Prod.ext
+        (tensorOperator_tmul (P.projection b) (Q.projection b) x y).symm
+        (tensorOperator_tmul (P.projection b) (R.projection b) x z).symm)
 
 def tensorAddLeftIso (P Q R : FiniteProjectorBundle.{u,v} B) :
     Iso ((P.directSum Q).tensor R) ((P.tensor R).directSum (Q.tensor R)) :=
@@ -169,9 +148,12 @@ def tensorZeroRightIso (P : FiniteProjectorBundle.{u,v} B) :
     symm
     apply tensorModel_ext
     intro x y
-    have hy : y = 0 := Subsingleton.elim _ _
-    simp [hy]
-  right_inv _ := by ext x; exact Subsingleton.elim _ _
+    have hy : y = 0 := @Subsingleton.elim (ULift.{v} (Fin 0 → ℂ)) inferInstance _ _
+    simp only [tensorOperator_tmul, hy, map_zero, TensorProduct.tmul_zero, ContinuousLinearMap.zero_apply]
+  right_inv _ := by
+    apply ContinuousLinearMap.ext
+    intro x
+    exact @Subsingleton.elim (ULift.{v} (Fin 0 → ℂ)) inferInstance _ _
   source_support _ := by ext x; simp
   target_support _ := by ext x; simp
 

@@ -104,9 +104,14 @@ theorem normalizedHardyMonomial_orthonormal {m : ℕ} (hm : 0 < m) :
   · intro a b hab
     change inner ℂ (((‖hardyMonomial a‖ : ℂ)⁻¹) • hardyMonomial a)
       (((‖hardyMonomial b‖ : ℂ)⁻¹) • hardyMonomial b) = 0
-    rw [inner_smul_left, inner_smul_right,
-      show inner ℂ (hardyMonomial a) (hardyMonomial b) = 0 from sphereMonomial_orthogonal hab]
-    simp
+    let c : (Fin m → ℕ) → ℂ := fun p => (‖hardyMonomial p‖ : ℂ)⁻¹
+    have hbase : inner ℂ (hardyMonomial a) (hardyMonomial b) = 0 := sphereMonomial_orthogonal hab
+    calc
+      _ = (starRingEnd ℂ) (c a) * inner ℂ (hardyMonomial a) (c b • hardyMonomial b) :=
+        inner_smul_left (𝕜 := ℂ) (hardyMonomial a) (c b • hardyMonomial b) (c a)
+      _ = 0 := by
+        rw [inner_smul_right (𝕜 := ℂ) (hardyMonomial a) (hardyMonomial b) (c b),
+          hbase,mul_zero,mul_zero]
 
 theorem normalizedHardyMonomial_total {m : ℕ} (hm : 0 < m) :
     ⊤ ≤ (span ℂ (range (normalizedHardyMonomial (m := m)))).topologicalClosure := by
@@ -126,9 +131,17 @@ theorem coordinateShift_monomial {m : ℕ} (a : Fin m → ℕ) (j : Fin m) :
     hardyToeplitz (hardySurfaceMeasure m) (sphereHolomorphicPolynomials m)
       (hardySphereCoordinate m j) (hardyMonomial a) = hardyMonomial (monomialUnitIndex j + a) := by
   apply Subtype.ext
-  rw [hardyToeplitz_polynomial _ _ (Algebra.subset_adjoin ⟨j,rfl⟩)]
-  change lTwoMultiplier _ _ (ContinuousMap.toLp 2 _ ℂ _) = ContinuousMap.toLp 2 _ ℂ _
-  rw [lTwoMultiplier_continuous_function, sphereMonomial_add, sphereMonomial_unitIndex]
+  have hcoord : hardySphereCoordinate m j ∈ sphereHolomorphicPolynomials m :=
+    Algebra.subset_adjoin (show hardySphereCoordinate m j ∈ Set.range (hardySphereCoordinate m) from ⟨j,rfl⟩)
+  calc
+    _ = lTwoMultiplier (hardySurfaceMeasure m) (hardySphereCoordinate m j)
+        (ContinuousMap.toLp 2 (hardySurfaceMeasure m) ℂ (sphereMonomial a)) :=
+      hardyToeplitz_polynomial (hardySurfaceMeasure m) (sphereHolomorphicPolynomials m) hcoord (hardyMonomial a)
+    _ = ContinuousMap.toLp 2 (hardySurfaceMeasure m) ℂ (hardySphereCoordinate m j * sphereMonomial a) :=
+      lTwoMultiplier_continuous_function _ _ _
+    _ = _ := by
+      change _ = ContinuousMap.toLp 2 _ ℂ (sphereMonomial (monomialUnitIndex j+a))
+      rw [sphereMonomial_add,sphereMonomial_unitIndex]
 
 /-- Matrix of the actual coordinate shift on the Hilbert basis. -/
 theorem coordinateShift_basis {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) (j : Fin m) :
@@ -139,8 +152,14 @@ theorem coordinateShift_basis {m : ℕ} (hm : 0 < m) (a : Fin m → ℕ) (j : Fi
   simp only [hardyMonomialBasis, HilbertBasis.coe_mk, normalizedHardyMonomial, map_smul,
     coordinateShift_monomial, smul_smul]
   congr 1
-  field_simp [Complex.ofReal_ne_zero.mpr
-    (norm_ne_zero_iff.mpr (hardyMonomial_ne_zero hm (monomialUnitIndex j + a))),
-    Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (hardyMonomial_ne_zero hm a))]
+  let A : ℂ := ‖hardyMonomial a‖
+  let B : ℂ := ‖hardyMonomial (monomialUnitIndex j+a)‖
+  have hB : B ≠ 0 := Complex.ofReal_ne_zero.mpr
+    (norm_ne_zero_iff.mpr (hardyMonomial_ne_zero hm (monomialUnitIndex j+a)))
+  change A⁻¹ = (B / A) * B⁻¹
+  rw [div_eq_mul_inv]
+  calc
+    A⁻¹ = (B * B⁻¹) * A⁻¹ := by rw [mul_inv_cancel₀ hB,one_mul]
+    _ = (B * A⁻¹) * B⁻¹ := mul_right_comm _ _ _
 
 end CriticalEmbedding.SignedPencils.P02

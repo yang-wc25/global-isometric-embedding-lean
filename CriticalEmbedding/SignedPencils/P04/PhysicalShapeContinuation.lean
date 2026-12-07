@@ -244,7 +244,7 @@ theorem exists_ordinary_mark_for_nearby_shapes (j : S ≃ₗ[ℝ] SymmetricSquar
     (schur_lifted_pair_smooth B A (fun _ => a i) (fun _ => b i) C hAc
       contDiffAt_const contDiffAt_const hBi).1,
     fun i => (schur_graphs_smooth_at_pivot C₀ C hpi).1.clm_apply (hq i),
-    (congrArg (finrank ℝ ·) hK).symm.trans (hdim.trans hBr),him ▸ ⟨σ,rfl⟩,hpos,?_,?_⟩
+    (congrArg (fun W : Submodule ℝ (StrongDual ℝ V) => finrank ℝ W) hK).symm.trans (hdim.trans hBr),him ▸ ⟨σ,rfl⟩,hpos,?_,?_⟩
   · intro i
     change r C i ∈ (mixedStressPencil j C (ξ C)).ker
     rw [← hK]

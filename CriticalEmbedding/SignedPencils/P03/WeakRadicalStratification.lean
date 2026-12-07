@@ -17,7 +17,7 @@ namespace CriticalEmbedding.SignedPencils.P03
 open Set Module Filter Topology GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 open scoped ContDiff
 
-private theorem analytic_vector_zero_branches {n : ℕ} {F : Type*}
+theorem analytic_vector_zero_branches {n : ℕ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (U : Set (RealChartSpace n)) (hU : IsOpen U) (f : RealChartSpace n → F)
     (hf : AnalyticOnNhd ℝ f U) :
@@ -175,9 +175,13 @@ theorem earlierRadicalBadCone_projective_cover
       change Function.Injective (fderiv ℝ (e.symm ∘ (B i).map) x)
       rw [fderiv_comp x e.symm.differentiableAt ((B i).analytic x hx).differentiableAt,e.symm.hasFDerivAt.fderiv]
       exact e.symm.injective.comp ((B i).immersive x hx)
-    have hconst := ((B i).isOpen_domain.mem_nhds hx).mono fun y hy =>
-      (hc i y hy).2.trans (hc i x hx).2.symm
-    have hnorm := ((B i).isOpen_domain.mem_nhds hx).mono fun y hy => (hel y hy).trans (hel x hx).symm
+    have hconst : ∀ᶠ y in 𝓝 x, finrank ℝ (earlierRight W C S (γ i y)) =
+        finrank ℝ (earlierRight W C S (γ i x)) := by
+      filter_upwards [(B i).isOpen_domain.mem_nhds hx] with y hy
+      exact (hc i y hy).2.trans (hc i x hx).2.symm
+    have hnorm : ∀ᶠ y in 𝓝 x, ell (γ i y) = ell (γ i x) := by
+      filter_upwards [(B i).isOpen_domain.mem_nhds hx] with y hy
+      exact (hel y hy).trans (hel x hx).symm
     have hbad : 2 ≤ finrank ℝ (earlierRight W C S (γ i x)) := (hc i x hx).2.symm ▸ i.1.2.property
     have hdim := earlier_radical_constant_rank_projective_bound W C hC hW hsymm S (γ i) x
       (hana i x hx).contDiffAt hi hconst hbad ell ((hel x hx).trans_ne one_ne_zero) hnorm J hdouble

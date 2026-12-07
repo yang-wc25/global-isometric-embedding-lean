@@ -235,7 +235,7 @@ theorem HasPhysicalCubicMinors.election_inputs {X F : Matrix ι (Fin 96) ℂ}
     (F.map Complex.re) (F.map Complex.im) (by rw [contractionReadings_physical,hx,hf]; exact h)
   simpa only [hx,hf] using h'
 
-private theorem continuous_columns_real_imag {Y I K : Type*} [TopologicalSpace Y]
+theorem continuous_columns_real_imag {Y I K : Type*} [TopologicalSpace Y]
     (A B : Y → Matrix I K ℝ) (hA : Continuous A) (hB : Continuous B) :
     Continuous (fun y => columnsOfRealImag (A y) (B y)) := by
   apply continuous_matrix

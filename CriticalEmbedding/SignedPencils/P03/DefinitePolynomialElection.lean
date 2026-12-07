@@ -42,7 +42,8 @@ theorem exists_nonzero_polynomial_on_real_open (b : Basis ι ℝ E) (φ : ℝ �
   obtain ⟨ε,hε,hball⟩ := (Metric.isOpen_iff.mp hO) (e x₀) h₀
   let S (i : ι) := ball (e x₀ i) ε
   have hS (i : ι) : (S i).Infinite := by
-    rw [S,Real.ball_eq_Ioo]
+    change (ball (e x₀ i) ε).Infinite
+    rw [Real.ball_eq_Ioo]
     exact Set.Ioo_infinite (by linarith)
   have hbox : Set.pi univ S ⊆ O := by simpa only [ball_pi _ hε,S] using hball
   by_contra! h
@@ -77,7 +78,9 @@ theorem realPolynomial_nonzero_dense (p : MvPolynomial ι ℝ) (hp : p ≠ 0) :
   intro U hU hne
   obtain ⟨x,hx,hp'⟩ := exists_nonzero_polynomial_on_real_open (Pi.basisFun ℝ ι)
     (RingHom.id ℝ) Function.injective_id U hU hne p hp
-  exact ⟨x,hx,by simpa only [Pi.basisFun_repr,RingHom.id_apply] using hp'⟩
+  refine ⟨x,hx,?_⟩
+  change MvPolynomial.eval x p ≠ 0
+  simpa only [Pi.basisFun_repr,RingHom.id_apply] using hp'
 
 end PolynomialIdentity
 
@@ -90,6 +93,7 @@ abbrev GraphCoordinate (D W : Submodule ℝ A) := Fin (finrank ℝ (D →L[ℝ] 
 def graphCoordinateBasis (D W : Submodule ℝ A) : Basis (GraphCoordinate D W) ℝ (D →L[ℝ] W) :=
   Module.finBasis ℝ _
 
+set_option maxHeartbeats 800000 in
 /-- Complex polynomial nonvanishing is achieved at real graph parameters
 inside any given definite real chart. -/
 theorem exists_complex_polynomial_election_on_definite_chart
@@ -103,6 +107,7 @@ theorem exists_complex_polynomial_election_on_definite_chart
   exact exists_simultaneous_nonzero_on_real_open F (graphCoordinateBasis D W) Complex.ofRealHom
     Complex.ofReal_injective U (isOpen_definite_graphs Q s D W h) hU p hp
 
+set_option maxHeartbeats 800000 in
 theorem exists_real_polynomial_election_on_definite_chart
     (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submodule ℝ A) (h : IsCompl D W)
     (hD : ∀ x ∈ D, x ≠ 0 → 0 < s*Q x) {J : Type*} (F : Finset J)
@@ -144,7 +149,7 @@ theorem graphPencilEntry_eval (L : D →L[ℝ] W) (i : I) (j : J) :
 
 def graphPencilMinor {r : ℕ} (row : Fin r → I) (col : Fin r → J) :
     MvPolynomial (GraphCoordinate D W) ℝ :=
-  Matrix.det (fun i j : Fin r => graphPencilEntry D W B u (row i) (col j))
+  Matrix.det (Matrix.of fun i j : Fin r => graphPencilEntry D W B u (row i) (col j))
 
 theorem graphPencilMinor_eval (L : D →L[ℝ] W) {r : ℕ} (row : Fin r → I) (col : Fin r → J) :
     MvPolynomial.eval ((graphCoordinateBasis D W).repr L) (graphPencilMinor D W B u row col) =
@@ -164,7 +169,7 @@ theorem graphPencilEntry_eval_complex (z : GraphCoordinate D W → ℂ) (i : I) 
     MvPolynomial.eval₂Hom Complex.ofRealHom z (graphPencilEntry D W B u i j) =
       complexGraphPencilMatrix D W B u z i j := by
   simp [graphPencilEntry,complexGraphPencilMatrix,pencilEntryLinear,
-    MvPolynomial.eval₂Hom_X',MvPolynomial.eval₂Hom_C]
+    MvPolynomial.eval₂Hom_X',MvPolynomial.eval₂Hom_C] <;> rfl
 
 theorem graphPencilMinor_eval_complex (z : GraphCoordinate D W → ℂ) {r : ℕ}
     (row : Fin r → I) (col : Fin r → J) :
@@ -178,7 +183,7 @@ theorem graphPencilMinor_eval_complex (z : GraphCoordinate D W → ℂ) {r : ℕ
 
 theorem complexGraphPencilMatrix_real (L : D →L[ℝ] W) :
     complexGraphPencilMatrix D W B u (fun i => ((graphCoordinateBasis D W).repr L i : ℂ)) =
-      Complex.ofRealHom.mapMatrix (B (testPlaneGraphLift D W L u)) := by
+      (B (testPlaneGraphLift D W L u)).map Complex.ofReal := by
   ext i j
   rw [← graphPencilEntry_eval_complex]
   change MvPolynomial.eval₂ Complex.ofRealHom (Complex.ofRealHom ∘ (graphCoordinateBasis D W).repr L)

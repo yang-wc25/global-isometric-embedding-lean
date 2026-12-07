@@ -141,8 +141,9 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
     exact ⟨ContinuousLinearEquiv.refl ℝ _,rfl⟩
   obtain ⟨ψ,hbase,hψ⟩ := exists_smooth_schur_family_lift S ((rankQNormalBlock B).comp D)
     (by simp [S]) ((analyticAt_rankQSchur B B hA).comp_of_eq (analyticAt_const.add (D.analyticAt 0)) (by simp))
-    (rankQSchur_hasFDerivAt_add_packet B D) honto (fun p => p.1 • Z)
-    (contDiff_fst.smul contDiff_const) (by simp)
+    (rankQSchur_hasFDerivAt_add_packet B D) honto ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight Z)
+    ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight Z).contDiff
+    (fun _ => zero_smul ℝ Z)
   let param (s : ℝ) := (s,(0:ℝ))
   let γ := ψ ∘ param
   have hp : ContDiff ℝ ∞ param := contDiff_id.prodMk contDiff_const
@@ -172,7 +173,7 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
     change s • Z k = 0 ↔ Z k = 0
     simp [hs']
   have hsm : ContDiffAt ℝ ∞ C s := contDiffAt_const.add (D.contDiff.contDiffAt.comp s hs.1)
-  refine ⟨(rankQSchurKernelEquiv B (C s) hpiv).finrank_eq.symm.trans (congrArg (finrank ℝ ·) hk'),
+  refine ⟨(rankQSchurKernelEquiv B (C s) hpiv).finrank_eq.symm.trans (congrArg (fun W : Submodule ℝ B.ker => finrank ℝ W) hk'),
     hn,fun k hk => (rankQKernelGraph_mem_ker_iff B (C s) hpiv k).mpr (show k ∈ (rankQSchur B (C s)).ker by rwa [hk']),?_,?_,?_⟩
   · intro a ha z
     rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ hpiv,hSch]

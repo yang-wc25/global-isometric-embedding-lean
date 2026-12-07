@@ -137,6 +137,37 @@ theorem exists_successful_physical_table_at_fixed_values
   rw [hpR]
   exact hgood
 
+/-- A single sphere parameter realizes both strict minors at every one
+of the finitely many selected groups of a fixed material mark. All value
+coordinates are held fixed. -/
+theorem exists_simultaneous_physical_tables_at_fixed_values
+    {P V G : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] [Fintype G]
+    (obs : P → V × (G × Fin 2 → Fin 2 → Matrix (Fin 96) (Fin 96) ℝ))
+    (hs : ContDiffAt ℝ ∞ obs 0) (hd : Function.Surjective (fderiv ℝ obs 0)) {U : Set P} (hU : U ∈ 𝓝 0) :
+    ∃ p ∈ U, (obs p).1 = (obs 0).1 ∧ ∀ g : G,
+      let w := contractionReadings (fun ν μ => (obs p).2 (g,μ) ν)
+      (w.2.map Complex.re).det ≠ 0 ∧ (physicalEvaluationMinor w).det ≠ 0 := by
+  let w₀ := (obs 0).2
+  let goal := fun (i : G × Fin 2) ν => successfulTable ν i.2
+  let target := fun t : ℝ => ((obs 0).1,(1-t) • w₀ + t • goal)
+  have ht₀ : target 0 = obs 0 := by simp [target,w₀]
+  have ht : Continuous target := by unfold target; fun_prop
+  have hmap := (hs.hasStrictFDerivAt (by simp)).map_nhds_eq_of_surj (LinearMap.range_eq_top.mpr hd)
+  have himg : obs '' U ∈ 𝓝 (obs 0) := hmap ▸ Filter.image_mem_map hU
+  have hnear : ∀ᶠ t : ℝ in 𝓝[≠] 0, target t ∈ obs '' U :=
+    (ht₀ ▸ ht.continuousWithinAt (s := {0}ᶜ) (x := (0:ℝ))).tendsto.eventually himg
+  have hall := eventually_all.2 (fun g : G => eventually_compatible_tableLine (fun ν μ => w₀ (g,μ) ν))
+  obtain ⟨t,⟨p,hp,heq⟩,hgood⟩ := (hnear.and hall).exists
+  refine ⟨p,hp,congrArg Prod.fst heq,?_⟩
+  intro g
+  have hv : (fun ν μ => (obs p).2 (g,μ) ν) = tableLine (fun ν μ => w₀ (g,μ) ν) successfulTable t := by
+    funext ν μ
+    rw [heq]
+    rfl
+  rw [hv]
+  exact hgood g
+
 /-- The two determinant tests on the raw output give the actual rank and
 independent covectors required by the physical spectral chart on the
 same four input matrices. -/

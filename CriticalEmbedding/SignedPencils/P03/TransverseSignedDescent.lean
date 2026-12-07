@@ -52,7 +52,7 @@ private theorem split_zero_normal_block (B F : V →L[ℝ] W) (hF : rankQNormalB
   dsimp only [M]
   abel
 
-private def orbitPacket (B : V →L[ℝ] W) (D : P →L[ℝ] (V →L[ℝ] W)) :
+def orbitPacket (B : V →L[ℝ] W) (D : P →L[ℝ] (V →L[ℝ] W)) :
     (P × ((W →L[ℝ] W) × (V →L[ℝ] V))) →L[ℝ] (V →L[ℝ] W) :=
   let proj := ContinuousLinearMap.snd ℝ P ((W →L[ℝ] W) × (V →L[ℝ] V))
   let left := (ContinuousLinearMap.fst ℝ (W →L[ℝ] W) (V →L[ℝ] V)).comp proj
@@ -61,7 +61,7 @@ private def orbitPacket (B : V →L[ℝ] W) (D : P →L[ℝ] (V →L[ℝ] W)) :
     ((ContinuousLinearMap.compL ℝ V W W).flip B).comp left +
     ((ContinuousLinearMap.compL ℝ V V W) B).comp right
 
-private theorem normal_surjective_iff_orbitPacket (B : V →L[ℝ] W) (D : P →L[ℝ] (V →L[ℝ] W)) :
+theorem normal_surjective_iff_orbitPacket (B : V →L[ℝ] W) (D : P →L[ℝ] (V →L[ℝ] W)) :
     Function.Surjective ((rankQNormalBlock B).comp D) ↔ Function.Surjective (orbitPacket B D) := by
   constructor
   · intro h F

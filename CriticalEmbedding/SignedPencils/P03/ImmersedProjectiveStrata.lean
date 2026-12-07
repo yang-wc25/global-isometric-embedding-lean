@@ -21,12 +21,14 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimension
 
 /-- Local defining equations with the full complementary dimension of one
 parametrized branch. Global injectivity of the parametrization is unnecessary. -/
-theorem immersed_branch_local_equations {a : ℕ} (V : Set (Fin a → ℝ)) (hV : IsOpen V)
+theorem immersed_branch_local_coordinates {a : ℕ} (V : Set (Fin a → ℝ)) (hV : IsOpen V)
     (γ : (Fin a → ℝ) → X) (hγ : ContDiffOn ℝ ∞ γ V)
     {z : Fin a → ℝ} (hz : z ∈ V) (hi : Function.Injective (fderiv ℝ γ z)) :
-    ∃ (c : ℕ) (V' : Set (Fin a → ℝ)) (O : Set X) (ρ : X → (Fin c → ℝ)),
+    ∃ (c : ℕ) (V' : Set (Fin a → ℝ)) (O : Set X) (ρ : X → (Fin c → ℝ))
+      (π : X → (Fin a → ℝ)),
       a+c = finrank ℝ X ∧ IsOpen V' ∧ z ∈ V' ∧ V' ⊆ V ∧ IsOpen O ∧ ContDiffOn ℝ ∞ ρ O ∧
-      (∀ x ∈ O, Function.Surjective (fderiv ℝ ρ x)) ∧ γ '' V' = O ∩ ρ ⁻¹' {0} := by
+      (∀ x ∈ O, Function.Surjective (fderiv ℝ ρ x)) ∧ γ '' V' = O ∩ ρ ⁻¹' {0} ∧
+      ContDiffOn ℝ ∞ π O ∧ ∀ y ∈ V', π (γ y) = y := by
   classical
   let Y := Fin a → ℝ
   let D := fderiv ℝ γ z
@@ -63,9 +65,11 @@ theorem immersed_branch_local_equations {a : ℕ} (V : Set (Fin a → ℝ)) (hV 
   let e' := e.restrOpen T hTo
   let coord := (finBasis ℝ N).equivFun.toContinuousLinearEquiv
   let ρ := fun x : X => coord (e'.symm x).2
+  let π := fun x : X => (e'.symm x).1
   let V' : Set Y := (fun y => (y,(0:N))) ⁻¹' e'.source
   have hsource : pt ∈ e'.source := ⟨hept,hTp⟩
-  have hg (x : X) (hx : x ∈ e'.target) : ContDiffAt ℝ ∞ ρ x ∧ Function.Surjective (fderiv ℝ ρ x) := by
+  have hg (x : X) (hx : x ∈ e'.target) : ContDiffAt ℝ ∞ ρ x ∧
+      Function.Surjective (fderiv ℝ ρ x) ∧ ContDiffAt ℝ ∞ π x := by
     have hback := e'.map_target hx
     have hp := hT hback.2
     have hloc := hG.contDiffAt (hS.mem_nhds hp.1)
@@ -79,32 +83,49 @@ theorem immersed_branch_local_equations {a : ℕ} (V : Set (Fin a → ℝ)) (hV 
     have hρ : HasFDerivAt ρ
         (coord.toContinuousLinearMap.comp ((ContinuousLinearMap.snd ℝ Y N).comp I.symm.toContinuousLinearMap)) x :=
       coord.toContinuousLinearMap.hasFDerivAt.comp x (hsnd.comp x hDinv)
-    refine ⟨coord.contDiffAt.comp x (contDiffAt_snd.comp x hsmooth),?_⟩
+    refine ⟨coord.contDiff.contDiffAt.comp x (contDiffAt_snd.comp x hsmooth),?_,
+      contDiffAt_fst.comp x hsmooth⟩
     rw [hρ.fderiv]
     intro w
     exact ⟨I (0,coord.symm w),by simp⟩
   have hdim := Submodule.finrank_add_eq_of_isCompl hN
   have hDdim : finrank ℝ D.range = a := by
     simpa using (LinearEquiv.ofInjective D.toLinearMap hi).symm.finrank_eq
-  refine ⟨finrank ℝ N,V',e'.target,ρ,by omega,
+  refine ⟨finrank ℝ N,V',e'.target,ρ,π,by omega,
     e'.open_source.preimage (continuous_id.prodMk continuous_const),hsource,
     fun y hy => (hT hy.2).1,e'.open_target,fun x hx => (hg x hx).1.contDiffWithinAt,
-    fun x hx => (hg x hx).2,?_⟩
-  ext x
-  constructor
-  · rintro ⟨y,hy,rfl⟩
+    fun x hx => (hg x hx).2.1,?_,fun x hx => (hg x hx).2.2.contDiffWithinAt,?_⟩
+  · ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      have hgy : e' (y,(0:N)) = γ y := add_zero _
+      have hmem := e'.map_source hy
+      rw [hgy] at hmem
+      have heq : e'.symm (γ y) = (y,(0:N)) := hgy ▸ e'.left_inv hy
+      exact ⟨hmem,show ρ (γ y) = 0 by simp [ρ,heq]⟩
+    · rintro ⟨hx,hzero⟩
+      have hν : (e'.symm x).2 = 0 := coord.injective ((show ρ x = 0 from hzero).trans coord.map_zero.symm)
+      have heq : ((e'.symm x).1,(0 : N)) = e'.symm x := Prod.ext rfl hν.symm
+      refine ⟨(e'.symm x).1,show ((e'.symm x).1,(0:N)) ∈ e'.source from heq.symm ▸ e'.map_target hx,?_⟩
+      calc
+        _ = e' ((e'.symm x).1,(0:N)) := (add_zero _).symm
+        _ = x := (congrArg e' heq).trans (e'.right_inv hx)
+  · intro y hy
+    change (e'.symm (γ y)).1 = y
     have hgy : e' (y,(0:N)) = γ y := add_zero _
-    have hmem := e'.map_source hy
-    rw [hgy] at hmem
-    have heq : e'.symm (γ y) = (y,(0:N)) := hgy ▸ e'.left_inv hy
-    exact ⟨hmem,show ρ (γ y) = 0 by simp [ρ,heq]⟩
-  · rintro ⟨hx,hzero⟩
-    have hν : (e'.symm x).2 = 0 := coord.injective ((show ρ x = 0 from hzero).trans coord.map_zero.symm)
-    have heq : ((e'.symm x).1,(0 : N)) = e'.symm x := Prod.ext rfl hν.symm
-    refine ⟨(e'.symm x).1,show ((e'.symm x).1,(0:N)) ∈ e'.source from heq.symm ▸ e'.map_target hx,?_⟩
-    calc
-      _ = e' ((e'.symm x).1,(0:N)) := (add_zero _).symm
-      _ = x := (congrArg e' heq).trans (e'.right_inv hx)
+    exact congrArg Prod.fst (hgy ▸ e'.left_inv hy)
+
+/-- The existing equation interface is the normal part of the same
+coordinate neighborhood. -/
+theorem immersed_branch_local_equations {a : ℕ} (V : Set (Fin a → ℝ)) (hV : IsOpen V)
+    (γ : (Fin a → ℝ) → X) (hγ : ContDiffOn ℝ ∞ γ V)
+    {z : Fin a → ℝ} (hz : z ∈ V) (hi : Function.Injective (fderiv ℝ γ z)) :
+    ∃ (c : ℕ) (V' : Set (Fin a → ℝ)) (O : Set X) (ρ : X → (Fin c → ℝ)),
+      a+c = finrank ℝ X ∧ IsOpen V' ∧ z ∈ V' ∧ V' ⊆ V ∧ IsOpen O ∧ ContDiffOn ℝ ∞ ρ O ∧
+      (∀ x ∈ O, Function.Surjective (fderiv ℝ ρ x)) ∧ γ '' V' = O ∩ ρ ⁻¹' {0} := by
+  obtain ⟨c,V',O,ρ,π,hd,hV',hz',hsub,hO,hρ,honto,he,_,_⟩ :=
+    immersed_branch_local_coordinates V hV γ hγ hz hi
+  exact ⟨c,V',O,ρ,hd,hV',hz',hsub,hO,hρ,honto,he⟩
 
 
 

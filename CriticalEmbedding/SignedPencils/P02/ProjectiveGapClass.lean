@@ -43,6 +43,7 @@ private theorem complexImage_mul_zero (p q : H →L[ℝ] H) (hpq : p * q = 0) :
     congrArg ContinuousLinearMap.toLinearMap hpq
   rw [h, complexImage_zero]
 
+set_option maxRecDepth 4096 in
 set_option maxHeartbeats 800000 in
 /-- The sum of two disjoint image subbundles. The addition map and its
 inverse act in the ambient complex coordinate spaces. The target can
@@ -85,8 +86,11 @@ def disjointComplexImageSumIso (p q s : B → H →L[ℝ] H)
     exact (hP.clm_apply (continuous_const (y := x))).prodMk
       (hQ.clm_apply (continuous_const (y := x)))
   have hleft (b : B) (x y : X) : g b (f b (x,y)) = (P b x,Q b y) := by
-    change (P b (P b x+Q b y),Q b (P b x+Q b y)) = _
-    simp only [map_add,pp,qq,pq,qp,add_zero,zero_add]
+    apply Prod.ext
+    · change P b (P b x + Q b y) = P b x
+      rw [map_add, pp, pq, add_zero]
+    · change Q b (P b x + Q b y) = Q b y
+      rw [map_add, qp, qq, zero_add]
   have hright (b : B) (x : X) : f b (g b x) = S b x := by
     change P b (P b x) + Q b (Q b x) = S b x
     rw [pp,qq,psum]
@@ -101,7 +105,11 @@ def disjointComplexImageSumIso (p q s : B → H →L[ℝ] H)
       backward := g
       continuous_forward := hf
       continuous_backward := hg
-      left_inv := fun b => ContinuousLinearMap.ext fun x => hleft b x.1 x.2
+      left_inv := fun b => by
+        change (g b).comp (f b) = (P b).prodMap (Q b)
+        apply ContinuousLinearMap.ext
+        rintro ⟨x,y⟩
+        exact hleft b x y
       right_inv := fun b => ContinuousLinearMap.ext (hright b)
       source_support := fun b => ContinuousLinearMap.ext fun x => hsource b x.1 x.2
       target_support := fun b => ContinuousLinearMap.ext (htarget b) }

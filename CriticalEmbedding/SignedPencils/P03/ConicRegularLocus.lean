@@ -14,6 +14,7 @@ noncomputable section
 namespace CriticalEmbedding.SignedPencils.P03
 
 open Set Filter Topology
+open scoped ContDiff
 
 variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -42,7 +42,7 @@ theorem kClass_indexedSum {n : ℕ} (P : Fin n → FiniteProjectorBundle.{u,v} B
     have h : classOf (indexedSum P) = 0 :=
       (classOf_eq_iff _ zeroBundle).mpr ⟨Iso.ofAmbientEquiv
         ((LinearEquiv.ofSubsingleton (R := ℂ) ((i : Fin 0) → (P i).space)
-          (ULift.{v} (Fin 0 → ℂ))).toContinuousLinearEquiv) (fun _ _ => Subsingleton.elim _ _)⟩
+          (ULift.{v} (Fin 0 → ℂ))).toContinuousLinearEquiv) (fun _ _ => @Subsingleton.elim (ULift.{v} (Fin 0 → ℂ)) inferInstance _ _)⟩
     simp [kClass, h]
   | succ n ih =>
     let tail (i : Fin n) := P i.succ
@@ -79,7 +79,7 @@ theorem exteriorBidegreeCoordinates_natural (q : ℕ) (i : Fin (q+1))
     exteriorBidegreeCoordinates E F q i
       (TensorProduct.map (exteriorPower.map i.val S.toLinearMap)
         (exteriorPower.map (q-i.val) T.toLinearMap) v) := by
-  induction v with
+  induction v using TensorProduct.inductionOn with
   | tmul x y =>
     simp only [TensorProduct.map_tmul, exteriorBidegreeCoordinates_tmul, tensorOperator_tmul,
       exteriorOperator_apply]
@@ -99,27 +99,16 @@ theorem exteriorDirectSumCoordinates_apply (q : ℕ)
     (fun i => (exteriorBidegreeCoordinates E F q i).symm (exteriorBidegreeCoordinates E F q i (v i)))) = _
   simp only [LinearEquiv.symm_apply_apply]
 
-end Coordinates
-
-namespace FiniteProjectorBundle
-
-universe u v
-variable {B : Type u} [TopologicalSpace B]
-
-/-- The full bidegree decomposition of the q-th exterior power. The
-isomorphism uses a single fixed ambient coordinate change on all fibers. -/
-def exteriorDirectSumIso (P Q : FiniteProjectorBundle.{u,v} B) (q : ℕ) :
-    Iso (indexedSum (fun i : Fin (q+1) => (P.exterior i.val).tensor (Q.exterior (q-i.val))))
-      ((P.directSum Q).exterior q) := by
-  let E := P.space
-  let F := Q.space
-  apply Iso.ofAmbientEquiv (exteriorDirectSumCoordinates E F q).toContinuousLinearEquiv
-  intro b w
+set_option maxRecDepth 4096 in
+private theorem exteriorDirectSumCoordinates_natural (q : ℕ) (S : E →L[ℂ] E) (T : F →L[ℂ] F)
+    (w : (i : Fin (q+1)) → TensorCoordinates (ExteriorCoordinates i.val E)
+      (ExteriorCoordinates (q-i.val) F)) :
+    exteriorDirectSumCoordinates E F q (fun i => tensorOperator
+      (exteriorOperator i.val S) (exteriorOperator (q-i.val) T) (w i)) =
+    exteriorOperator q (S.prodMap T) (exteriorDirectSumCoordinates E F q w) := by
   let v (i : Fin (q+1)) := (exteriorBidegreeCoordinates E F q i).symm (w i)
   have hw : w = fun i => exteriorBidegreeCoordinates E F q i (v i) :=
     funext fun i => ((exteriorBidegreeCoordinates E F q i).apply_symm_apply (w i)).symm
-  let S := P.projection b
-  let T := Q.projection b
   let a (i : Fin (q+1)) := TensorProduct.map (exteriorPower.map i.val S.toLinearMap)
     (exteriorPower.map (q-i.val) T.toLinearMap) (v i)
   have hp : (fun i : Fin (q+1) => tensorOperator (exteriorOperator i.val S)
@@ -128,9 +117,6 @@ def exteriorDirectSumIso (P Q : FiniteProjectorBundle.{u,v} B) (q : ℕ) :
     funext i
     exact (congrArg (tensorOperator (exteriorOperator i.val S) (exteriorOperator (q-i.val) T))
       (congrFun hw i)).trans (exteriorBidegreeCoordinates_natural E F q i S T (v i))
-  change exteriorDirectSumCoordinates E F q (fun i => tensorOperator
-    (exteriorOperator i.val S) (exteriorOperator (q-i.val) T) (w i)) =
-    exteriorOperator q (S.prodMap T) (exteriorDirectSumCoordinates E F q w)
   have hcoord := (congrArg (exteriorDirectSumCoordinates E F q) hw).trans
     (exteriorDirectSumCoordinates_apply E F q v)
   rw [hp, exteriorDirectSumCoordinates_apply, hcoord, exteriorOperator_apply]
@@ -141,6 +127,23 @@ def exteriorDirectSumIso (P Q : FiniteProjectorBundle.{u,v} B) (q : ℕ) :
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ =>
     exteriorBidegreeInclude_natural E F q i S.toLinearMap T.toLinearMap (v i)
+
+end Coordinates
+
+namespace FiniteProjectorBundle
+
+universe u v
+variable {B : Type u} [TopologicalSpace B]
+
+set_option maxRecDepth 4096 in
+/-- The full bidegree decomposition of the q-th exterior power. The
+isomorphism uses a single fixed ambient coordinate change on all fibers. -/
+def exteriorDirectSumIso (P Q : FiniteProjectorBundle.{u,v} B) (q : ℕ) :
+    Iso (indexedSum (fun i : Fin (q+1) => (P.exterior i.val).tensor (Q.exterior (q-i.val))))
+      ((P.directSum Q).exterior q) := by
+  apply Iso.ofAmbientEquiv (exteriorDirectSumCoordinates P.space Q.space q).toContinuousLinearEquiv
+  intro b w
+  exact exteriorDirectSumCoordinates_natural P.space Q.space q (P.projection b) (Q.projection b) w
 
 /-- The additive coefficient identity. Once tensor is written as the
 multiplication in K-theory, this is the Cauchy product formula. -/

@@ -65,9 +65,13 @@ theorem exists_exact_corank_sheet_coordinates
   have hφ : φ 0 = 0 := by simp [φ, hψ]
   have hφan : AnalyticAt ℝ φ 0 :=
     (han 0 (Metric.mem_ball_self hε)).comp_of_eq (pad.analyticAt 0) (map_zero pad)
-  have hpivot := (continuous_const.add D.continuous).continuousAt.preimage_mem_nhds
-    (show {C : V →L[ℝ] W | (rankQBlockA B C).IsInvertible} ∈ 𝓝 (B + D 0) by
-      simpa using rankQBlockA_eventually_isInvertible B)
+  have hpivot : ∀ᶠ x : P in 𝓝 0, (rankQBlockA B (B + D x)).IsInvertible := by
+    have hc : ContinuousAt (fun x : P => B + D x) 0 :=
+      (continuous_const.add D.continuous).continuousAt
+    have hp : ∀ᶠ C : V →L[ℝ] W in 𝓝 (B + D 0), (rankQBlockA B C).IsInvertible := by
+      rw [map_zero,add_zero]
+      exact rankQBlockA_eventually_isInvertible B
+    exact hc.tendsto.eventually hp
   have hlevel : ∀ᶠ x : P in 𝓝 0,
       K x = 0 ↔ finrank ℝ (B + D x).ker = r := by
     filter_upwards [hpivot] with x hx
@@ -82,7 +86,8 @@ theorem exists_exact_corank_sheet_coordinates
     · intro h
       change e (rankQSchur B (B + D x)) = 0
       rw [hz.mpr (by omega), map_zero]
-  obtain ⟨O₀, hOsub, hOopen, hOzero⟩ := mem_nhds_iff.mp ((hG.and hlevel).and hleft)
+  have hguard : ∀ᶠ x : P in 𝓝 0, x ∈ G := hG
+  obtain ⟨O₀, hOsub, hOopen, hOzero⟩ := mem_nhds_iff.mp ((hguard.and hlevel).and hleft)
   let ball := Metric.ball (0 : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)) ε
   let U := pad ⁻¹' ball ∩ interior (φ ⁻¹' O₀)
   have hUopen : IsOpen U := (Metric.isOpen_ball.preimage pad.continuous).inter isOpen_interior
@@ -92,7 +97,11 @@ theorem exists_exact_corank_sheet_coordinates
     simpa only [map_zero] using Metric.mem_ball_self hε
   let O := O₀ ∩ read ⁻¹' U
   have hO : IsOpen O := hOopen.inter (hUopen.preimage read.continuous)
-  have hO0 : (0 : P) ∈ O := ⟨hOzero, by simpa only [map_zero] using hUzero⟩
+  have hO0 : (0 : P) ∈ O := by
+    refine ⟨hOzero,?_⟩
+    change read 0 ∈ U
+    rw [map_zero]
+    exact hUzero
   have hread (y) (hy : y ∈ U) : read (φ y) = y := congrArg Prod.snd (hright (pad y) hy.1)
   have hback (x) (hx : x ∈ O) (hk : finrank ℝ (B + D x).ker = r) : φ (read x) = x := by
     obtain ⟨⟨_, hrank⟩, hi⟩ := hOsub hx.1
@@ -103,9 +112,11 @@ theorem exists_exact_corank_sheet_coordinates
     hφ, fun y hy => (han (pad y) hy.1).comp (pad.analyticAt y), ?_, hread, hback⟩
   constructor
   · intro y hy
-    have hlocal : φ y ∈ O₀ := interior_subset hy.2
+    have hlocal : φ y ∈ O₀ :=
+      show y ∈ φ ⁻¹' O₀ from interior_subset hy.2
     have hzero : K (φ y) = 0 := congrArg Prod.fst (hright (pad y) hy.1)
-    exact ⟨⟨hlocal, (hread y hy).symm ▸ hy⟩, ((hOsub hlocal).1.2).mp hzero⟩
+    have hyread : read (φ y) ∈ U := by rw [hread y hy]; exact hy
+    exact ⟨⟨hlocal,hyread⟩, ((hOsub hlocal).1.2).mp hzero⟩
   · constructor
     · intro y hy z hz he
       calc
@@ -115,6 +126,7 @@ theorem exists_exact_corank_sheet_coordinates
     · intro x hx
       exact ⟨read x, hx.1.2, hback x hx.1 hx.2⟩
 
+set_option maxHeartbeats 800000 in
 /-- The signed physical sheet obtained from the high node is an actual
 open patch in the allowed real affine plane. Each sufficiently small
 nonzero opening has a chart on *all* local ordinary or higher exact-r

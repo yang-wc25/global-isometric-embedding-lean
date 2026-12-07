@@ -159,7 +159,9 @@ theorem exists_smooth_earlier_radical_section
   filter_upwards [hA.continuousAt.tendsto.eventually hker,hrank] with y hy hr
   rw [← earlierCoordinatePencil_ker]
   apply hy
-  simpa only [B,A,earlierCoordinatePencil_ker] using hr
+  rw [← earlierCoordinatePencil_ker W C S (u y),
+    ← earlierCoordinatePencil_ker W C S (u x)] at hr
+  exact hr
 
 /-- The same continuation remains independent of the projective direction
 on a neighborhood, supplying the original double-kernel bound there too. -/

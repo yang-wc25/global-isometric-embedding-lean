@@ -65,18 +65,18 @@ private theorem splitGroupIndex_injective {g a : ℕ} :
     refine Fin.cases ?_ (fun t => ?_) t <;> simp [merge,splitGroupIndex]
   exact h.injective
 
-private theorem prepend_group {M Y : Type*} [AddCommGroup Y] [Module ℝ Y] {g a : ℕ}
+theorem prepend_group {M Y : Type*} [AddCommGroup Y] [Module ℝ Y] {g a : ℕ}
     (f : M → Fin a → Y) (v : M) (old : Fin g → M)
     (ho : LinearIndependent ℝ (fun z : Fin g × Fin a => f (old z.1) z.2))
     (hn : LinearIndependent ℝ (fun i =>
       (span ℝ (Set.range (fun z : Fin g × Fin a => f (old z.1) z.2))).mkQ (f v i))) :
-    LinearIndependent ℝ (fun z : Fin (g+1) × Fin a => f (Fin.cons v old z.1) z.2) := by
+    LinearIndependent ℝ (fun z : Fin (g+1) × Fin a => f (Fin.cons (α := fun _ : Fin (g+1) => M) v old z.1) z.2) := by
   let w := fun z : Fin g × Fin a => f (old z.1) z.2
   let H := span ℝ (Set.range w)
   let w' : Fin g × Fin a → H := fun z => ⟨w z,subset_span ⟨z,rfl⟩⟩
   have ho' : LinearIndependent ℝ w' := LinearIndependent.of_comp H.subtype ho
   have hsum : LinearIndependent ℝ (Sum.elim w (f v)) := ho'.sumElim_of_quotient (f v) hn
-  have he : (fun z : Fin (g+1) × Fin a => f (Fin.cons v old z.1) z.2) =
+  have he : (fun z : Fin (g+1) × Fin a => f (Fin.cons (α := fun _ : Fin (g+1) => M) v old z.1) z.2) =
       (Sum.elim w (f v)) ∘ splitGroupIndex := by
     funext z
     rcases z with ⟨t,i⟩
@@ -84,7 +84,7 @@ private theorem prepend_group {M Y : Type*} [AddCommGroup Y] [Module ℝ Y] {g a
   rw [he]
   exact hsum.comp splitGroupIndex splitGroupIndex_injective
 
-private theorem basis_independent_mod_disjoint {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
+theorem basis_independent_mod_disjoint {Y : Type*} [AddCommGroup Y] [Module ℝ Y]
     {H K : Submodule ℝ Y} {a : ℕ} (b : Basis (Fin a) ℝ K) (hd : Disjoint H K) :
     LinearIndependent ℝ (fun i => H.mkQ (b i : Y)) := by
   let F := H.mkQ.comp K.subtype
