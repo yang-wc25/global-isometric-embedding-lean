@@ -431,3 +431,11 @@ The unchanged 1669-byte head, 559-byte micrograph, original 1739-byte independen
 This phase also archives the six complete original SR1.R PRE/rebase-PRE/actual-POST tickets from [7472311405](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472311405), preserving their original timestamps and then-current fields. SR1.R's actual main commit was a2b7aa56b711b71e2c646cbe60b3eec021f8c2e1; its source remains uncompiled.
 
 SR1.O has no proof body, canonical Lean or new native result. Implementation follows only after both phase-one actual full POST reviews. All original runtime/lock and A1 UNKNOWN states are retained; no replacement runtime is assumed. The original three-agent team and owner boundaries continue. Exact Theorem 1 remains OPEN.
+
+## SR1.O proof candidate and same-body query — native gates pending
+
+After the phase-one actual POSTs at 05:10:48 and 05:11:08 UTC, the 05:11:44 gate released the original proof role. The 1881-byte anonymous candidate in `verification/normal-spray-operator-candidate-01/Consumer.lean.txt` retains all 1669 head bytes and adds a 212-byte body. At each original product point and fixed input, it directly uses the existing joint spray theorem and finite-domain operator criterion. No replacement family or extra premise is introduced.
+
+The reversible 2230-byte query retains the same head and body under a private name. Original reuse and independent static reviews agree on the exact bytes and parameter order. Neither source nor query has been run; no new canonical Lean, public name, type or axiom output is published. The four original phase-one receipts from [7472499563](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472499563) are retained with their original-time fields.
+
+The data-only recovery handoff from [7472663450](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7472663450) records the actual cross-window full read of NB10's fixed official compiler archive. Verified archive bytes do not establish an executable runtime or release the original A1 lock. Original A1 exits remain UNKNOWN and the single-queue recovery gate remains pending. The exact main theorem stays OPEN; work continues on same-family derivative reuse without duplicate downloads or teams.

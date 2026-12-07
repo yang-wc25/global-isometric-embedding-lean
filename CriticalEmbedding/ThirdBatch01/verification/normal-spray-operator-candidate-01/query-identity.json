@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.O",
+  "status": "UNCOMPILED",
+  "planned_consumer": "CriticalEmbedding/ThirdBatch01/NormalSprayOperatorChecks.lean",
+  "planned_query": "CriticalEmbedding/ThirdBatch01/verification/NormalSprayOperatorSignatureQuery.lean",
+  "private_query_name": "normalSprayOperatorAudit",
+  "phase1_commit": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+  "phase1_publication_comment": 7472499563,
+  "body_gate": {
+    "checked_at": "2026-12-07 05:11:44 UTC",
+    "phase1_commit": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+    "root_POST": "2026-12-07 05:10:48 UTC",
+    "independent_POST": "2026-12-07 05:11:08 UTC",
+    "complete_head": "ed08d0515cd4e03c70f0f896502d386d8da28f74a47862e7ab8842be3baa7646",
+    "implementation_authorized": true,
+    "native_authorized_by_this_gate": false
+  },
+  "source": {
+    "bytes": 1881,
+    "git_blob": "f366ba4d8d6ab023ab34c50852af88ce3ea76fc8",
+    "sha256": "060c80f43b197de848bc20ec90b757e8603c537723535d5519fa3d0a6c4c0baa"
+  },
+  "frozen_head": {
+    "bytes": 1669,
+    "git_blob": "18f1e5b6a8800f76cf07b63cadf13cca947823f2",
+    "sha256": "ed08d0515cd4e03c70f0f896502d386d8da28f74a47862e7ab8842be3baa7646"
+  },
+  "body": {
+    "bytes": 212,
+    "git_blob": "4ebebcbd7fd26a8a665acf5a11a6cb58208153f5",
+    "sha256": "c3d82667334d3c3f8f3dc829ef342a49e9ed0a12303644d446d6d086d328a7ee"
+  },
+  "query": {
+    "bytes": 2230,
+    "git_blob": "718d15ff5557792a8086cc83b16eff8e77dfe40b",
+    "sha256": "5370cd1555b5ad7d5472d83f1727da390dee28c5f13bca798deee0f1cdd0e50c"
+  },
+  "prefix": {
+    "bytes": 64,
+    "git_blob": "5c715cae0e09d12a5b7bbab96505e0219d126d4a",
+    "sha256": "1e54d4d22d74c2084458f101074b72babec4d36c4991805c36c56064fd75f7df"
+  },
+  "prefix_text": "import CriticalEmbedding.ThirdBatch01.NormalSprayOperatorChecks\n",
+  "suffix": {
+    "bytes": 252,
+    "git_blob": "b10b0efbe683db5ba77a0c03c0afbe203cf2d820",
+    "sha256": "bd80690844437a83f5c681272ac97f4772673084b894a90d60f72db271268a94"
+  },
+  "suffix_text": "\n\nset_option pp.universes true\nset_option pp.explicit true\nset_option pp.proofs true\nset_option pp.deepTerms true\nset_option pp.maxSteps 1000000\n\n#check @normalSprayOperatorAudit\n\nset_option pp.universes false in\n#print axioms normalSprayOperatorAudit\n",
+  "original_token": "example ",
+  "replacement_token": "private theorem normalSprayOperatorAudit ",
+  "original_token_UTF8_range": [
+    208,
+    216
+  ],
+  "query_token_UTF8_range": [
+    272,
+    313
+  ],
+  "unchanged_binder_type": {
+    "bytes": 1453,
+    "git_blob": "230871a45e34631d23270b15e9f2821b56d16db4",
+    "sha256": "957db0349b1c855782079c848245bb273d033933800921cfa0eebf6164a88ef0"
+  },
+  "original_binder_type_UTF8_range": [
+    216,
+    1669
+  ],
+  "query_binder_type_UTF8_range": [
+    313,
+    1766
+  ],
+  "query_head_before_body": {
+    "bytes": 1766,
+    "git_blob": "26f0711b224d20889b8cbdbdc09c927f59d6fafc",
+    "sha256": "647298ddce246b53eee4b3fb96ed1e336d8452d2cf68c2ee2898cbc9a72462b0"
+  },
+  "source_body_UTF8_range": [
+    1669,
+    1881
+  ],
+  "query_body_UTF8_range": [
+    1766,
+    1978
+  ],
+  "head_and_body_preserved": true,
+  "forward_and_reverse_byte_identity": true,
+  "canonical_source_imports": 2,
+  "query_extra_consumer_imports": 1,
+  "source_anonymous_example": true,
+  "source_public_names": [],
+  "actual_source_build_exit": null,
+  "actual_fresh_import_exit": null,
+  "actual_query_exit": null,
+  "actual_full_type": null,
+  "actual_axioms": null,
+  "actual_private_kernel_name": null,
+  "loaded_artifact_provenance_verified": false,
+  "new_Lean_or_Lake_invocations": 0
+}

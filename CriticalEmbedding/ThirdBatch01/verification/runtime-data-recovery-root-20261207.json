@@ -1,0 +1,94 @@
+{
+  "stage": "TB01_SHARED_RECOVERY_DATA_ONLY_HANDOFF",
+  "coordinator_original_comments": [
+    7460550479,
+    7460678379
+  ],
+  "official_archive_owner_comment": 7472554319,
+  "official_archive_owner_commit": "d9e0b483d92218f12fa2564b7f42c58727379e20",
+  "current_kernel_actual_tool_result": {
+    "chunk_id": "1faaf3",
+    "wall_time_seconds": 0.000029995,
+    "exit_code": 0,
+    "original_token_count": 116,
+    "output": "{\"boot_id\": \"1adacf27-17aa-444f-88b8-510e51e85469\", \"cwd\": \"/\", \"mount_namespace\": \"mnt:[4026532379]\", \"mountinfo_workspace\": [\"177 150 254:16 / /workspace rw,nosuid,nodev,relatime - ext4 /dev/vdb rw\"], \"pid1_namespace\": \"pid:[4026532381]\", \"pid_namespace\": \"pid:[4026532381]\", \"scope\": \"current visible kernel and process namespaces only; not an A1 terminal receipt\", \"statvfs_workspace\": {\"free_bytes\": 15545913344}, \"utc\": \"2026-12-07T05:11:26.586336+00:00\"}\n"
+  },
+  "archive_cross_window_actual_tool_result": {
+    "chunk_id": "07fd7c",
+    "wall_time_seconds": 1.419603023,
+    "exit_code": 0,
+    "original_token_count": 199,
+    "output": "{\"bytes\": 594481375, \"device\": 65040, \"end_utc\": \"2026-12-07T05:18:09.984363+00:00\", \"git_blob\": \"3c08b06a4d4d524c3806e65f4cd498243845caf7\", \"inode\": 657969, \"mode\": \"data read only; no execution, extraction, write or lock\", \"mode_octal\": \"0o444\", \"nlink\": 1, \"official_and_owner_identity_match\": true, \"path\": \"/workspace/scratch/b4ae3891f810/recovery-20261207-04/official-assets-01/lean-4.35.0-linux.tar.zst\", \"planned_staging\": {\"created\": false, \"errno\": 2, \"path\": \"/workspace/shared/critical-lean-staging-20261207-1adacf27\"}, \"sha256\": \"7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d\", \"stable_before_after\": true, \"stage\": \"TB01_READONLY_CROSS_WINDOW_OFFICIAL_ARCHIVE_IDENTITY\", \"start_utc\": \"2026-12-07T05:18:08.475447+00:00\", \"workspace_available_bytes\": 15544868864}\n"
+  },
+  "old_R6F_record": {
+    "outer_archive_identity": {
+      "bytes": 115894,
+      "git_blob": "fc8dae123fd5b287e85858e937be7387da7b77b4",
+      "sha256": "acea65756bfb5185a92f82bf93c9c43bc2f8315697be22fa933d6fd087714a28"
+    },
+    "decode_tool_chunk": "4cde5e",
+    "decode_exit": 0,
+    "gzip_identity": {
+      "bytes": 79353,
+      "git_blob": "0860cdf9de9ad373ddb40d2b24dc2a180c6e5e44",
+      "sha256": "55cade2e115a70658f3ecc0c58eafce739cdb713dcf92c02a85b6ee950ed702c"
+    },
+    "payload_identity": {
+      "bytes": 349143,
+      "git_blob": "3d894f381a2d957b1626314ef7e9d7325ae81905",
+      "sha256": "b9296afaaf77919fb9af3a0c1c7ad276ac923661ffecf286f229a4ad6d677bc1"
+    },
+    "record_identity": {
+      "bytes": 1719,
+      "git_blob": "191d72c98f3aed1bee0cfe28dc94b6e79c35ee6d",
+      "sha256": "acf219068961bcbcbc411260390b95c7a539504a5ae89d20691e6a4df222bd5d"
+    },
+    "record_content": "{\n  \"label\": \"analytic-family-lease-02\",\n  \"state\": \"RELEASED\",\n  \"requested_at_utc\": \"2026-12-06T23:17:12.184584+00:00\",\n  \"runner_sha256\": \"1f4dd5f98aad20778f62609d65fe0b58bbaf708cf1c4fe5d56767fcd771e16c2\",\n  \"idle_release_seconds\": 300,\n  \"commands\": [\n    \"analytic-family-lease-02-build-01\",\n    \"analytic-family-lease-02-build-02\",\n    \"analytic-family-lease-02-query-01\"\n  ],\n  \"recovery_predecessor\": \"analytic-family-lease-01\",\n  \"predecessor_historical_outcome\": \"UNKNOWN_AFTER_TRANSPORT_LOSS\",\n  \"old_exec_collection\": \"Unknown process id 77845\",\n  \"process_identity\": {\n    \"pid\": 2,\n    \"parent_pid\": 1,\n    \"boot_id\": \"b268997c-a3cc-4f40-b620-6d57c22a7205\",\n    \"pid_namespace\": \"pid:[4026532474]\",\n    \"proc_stat\": \"2 (python3) R 1 1 1 0 -1 4194304 3859 772 0 0 3 2 0 0 20 0 1 0 2563391 39194624 2876 18446744073709551615 8159232 30288704 140720660114224 0 0 0 0 16781312 2 0 0 0 17 7 0 0 0 0 0 20971520 30288704 137793536 140720660122225 140720660122300 140720660122300 140720660127662 0\"\n  },\n  \"acquired_at_utc\": \"2026-12-06T23:17:12.186020+00:00\",\n  \"lock_inode\": 934756,\n  \"lock_device\": 65040,\n  \"predecessor_sha256_at_lock_acquisition\": \"136771a1cba88b57ed108f5be004d6bebffc4e99c74f8e15383b3b5ea8703210\",\n  \"predecessor_at_lock_acquisition\": {\n    \"label\": \"analytic-family-lease-01\",\n    \"state\": \"WAITING_FOR_LOCK\",\n    \"requested_at_utc\": \"2026-12-06T22:06:00.511162+00:00\",\n    \"runner_sha256\": \"76edce934a2b2314c92c61f4ae618da84ad83f2bf87249a37da8c03e3eeaeb4e\",\n    \"idle_release_seconds\": 300,\n    \"commands\": []\n  },\n  \"last_command_finished_at_utc\": \"2026-12-06T23:19:42.519159+00:00\",\n  \"release_reason\": \"explicit root release\",\n  \"released_at_utc\": \"2026-12-06T23:20:50.677304+00:00\"\n}\n"
+  },
+  "old_three_runtime_files": {
+    "source": "CriticalEmbedding/ThirdBatch05/verification/pre-release-environment.json",
+    "source_commit": "2f44fc9bef3c7d8a4bec8841baf65f022ee585ef",
+    "source_identity": {
+      "bytes": 4632,
+      "git_blob": "4bd90bada37bd47e3328e7190f3bc7281158c765",
+      "sha256": "8ef5b95c142dc9e6e3031a4d434deafdd2f9939fd2b45ed8f6dac63a5b9f8a47"
+    },
+    "runtime_files": [
+      {
+        "path": "bin/lean",
+        "size_bytes": 9024,
+        "prior_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+        "observed_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+      },
+      {
+        "path": "bin/lake",
+        "size_bytes": 13416,
+        "prior_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+        "observed_sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+      },
+      {
+        "path": "lib/lean/Init.olean",
+        "size_bytes": 5632,
+        "prior_sha256": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5",
+        "observed_sha256": "84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5"
+      }
+    ]
+  },
+  "planned_staging": "/workspace/shared/critical-lean-staging-20261207-1adacf27",
+  "staging_created": false,
+  "new_native_queue_authorized": false,
+  "new_lock_operations": 0,
+  "new_Lean_or_Lake_invocations": 0,
+  "new_binary_downloads": 0,
+  "new_archive_extractions": 0,
+  "old_A1_dependency_exit": null,
+  "old_A1_controller_exit": null,
+  "old_A1_boot_id": null,
+  "old_A1_lock_release_observed": false,
+  "interpretation": [
+    "The NB10 official archive is physically readable here and its complete bytes match the fixed archive identity. No archive program or library was executed.",
+    "The actual current boot differs from the recorded R6.F boot. The R6.F process identity is not an A1 process identity or an A1 terminal receipt.",
+    "A1's archived controller, guard and receipts do not record its boot/PID/mount namespace identity. Original A1 process isolation and release cannot be inferred from the R6.F comparison.",
+    "Data recovery may proceed within a separately reviewed staging scope. Native work still requires the original active lock domain or an evidenced and explicitly coordinated successor under the existing single-queue contract."
+  ]
+}

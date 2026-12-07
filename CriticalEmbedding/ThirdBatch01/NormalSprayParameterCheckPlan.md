@@ -284,3 +284,13 @@ The ambient CLM target is fixed. The source is the full time/parameter/slow-mark
 The proof body is blocked until the complete phase-one package has both root and independent actual POST receipts on main. Keep the frozen head literally unchanged. Then use the exact generic iff and joint theorem, retaining all original universes and the z.1.2/z.1.1/z.2 parameter order. Actual strict compilation, fresh import, same-body full-type/axiom query and loaded-artifact checks remain required. No body or native invocation exists at this phase.
 
 The current-mount and original A1 observations remain as recorded; neither a missing lock path nor recovered download metadata is an observed old release or a new shared runtime. Continue source integration without creating a duplicate controller or shared lock. The exact main theorem remains OPEN.
+
+### SR1.O implemented candidate — original whole field retained
+
+Phase-one publication e16d0890591e498ae70c2a5cbe9e9f52007f03cc received root actual POST at 05:10:48 UTC and independent actual POST at 05:11:08 UTC. The root gate at 05:11:44 UTC preceded the 212-byte body. The complete 1881-byte source, Git `f366ba4d8d6ab023ab34c50852af88ce3ea76fc8`, SHA256 `060c80f43b197de848bc20ec90b757e8603c537723535d5519fa3d0a6c4c0baa`, is text-only in `verification/normal-spray-operator-candidate-01/Consumer.lean.txt`.
+
+The two proof steps use the original product point z and each fixed u. The finite-domain iff sees the same CLM-valued field as the goal; the joint theorem evaluates the actual spray in the same raw/time/mark order. Conversion to a continuous linear map does not change the underlying function. All 1669 header bytes, including all six universes and every premise, remain unchanged.
+
+The same-body private query has 2230 bytes and reverses to the full source. The 1453-byte binder/result segment and 212-byte body match exactly. The included independent source review is static only; strict native compilation, independent fresh import, actual complete type, effective axiom set and loaded-artifact identities are still unobserved. Original SR1/L/R native status is unchanged.
+
+The companion runtime data handoff records the actual fixed official archive read, separately from any execution. New data does not prove old A1 exit or lock release. No source-level gate here authorizes a new compiler queue. The next full raw-parameter derivative application is still at design/reuse review and remains within the original owner's actual-family obligations until separately registered.
