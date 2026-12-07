@@ -1,0 +1,84 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:23:29Z",
+  "commit_sha": "ae0b8523892a56582ead3ebf8d742153edc915a0",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 16,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedRelativeChains",
+    "CriticalEmbedding.Coefficients.NativeMarkedLocalHomology",
+    "CriticalEmbedding.Coefficients.NonpolarIncidenceCharts",
+    "CriticalEmbedding.Coefficients.RelativeChartAvoidance",
+    "CriticalEmbedding.Coefficients.NativeColorSection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedRelativeChains.originalClassIso",
+    "CriticalEmbedding.Coefficients.SignedRelativeChains.twoOpen_inclusion_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.simple_root_local_homology",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.nonpolar_exceptional_chart_cover",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.smoothImagesIn.relative_compact_test",
+    "CriticalEmbedding.Coefficients.ColorCarrier.material_section_of_face_fillings"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedRelativeChains.lean": {
+      "bytes": 15735,
+      "git_blob_sha": "9b58651f5a8ead85c7cee740f154f9bad3f8d998"
+    },
+    "CriticalEmbedding/Coefficients/NativeMarkedLocalHomology.lean": {
+      "bytes": 8003,
+      "git_blob_sha": "f31b3c727042ecc1fa267fb3cc4f9df44d96212f"
+    },
+    "CriticalEmbedding/Coefficients/NonpolarIncidenceCharts.lean": {
+      "bytes": 16900,
+      "git_blob_sha": "48942cbc32e9d346c81c6233e73896fa31f97cfd"
+    },
+    "CriticalEmbedding/Coefficients/RelativeChartAvoidance.lean": {
+      "bytes": 13460,
+      "git_blob_sha": "bc81bfb2416e4a95f6acf698e9eb607c0a19cb6f"
+    },
+    "CriticalEmbedding/Coefficients/NativeColorSection.lean": {
+      "bytes": 7941,
+      "git_blob_sha": "990880a35e9bd7be1558294277f25c7e2951ba24"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Coefficients/RelativeChartAvoidance.lean:60: admit one common translation in the target chart. -/"
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedRelativeChains CriticalEmbedding.Coefficients.NativeMarkedLocalHomology CriticalEmbedding.Coefficients.NonpolarIncidenceCharts CriticalEmbedding.Coefficients.RelativeChartAvoidance CriticalEmbedding.Coefficients.NativeColorSection",
+      "exit_code": 1,
+      "duration_sec": 32.13,
+      "output_bytes": 511068
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 52.52
+}
