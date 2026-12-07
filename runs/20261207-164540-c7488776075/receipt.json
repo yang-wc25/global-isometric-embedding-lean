@@ -1,0 +1,101 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:52:13Z",
+  "commit_sha": "89a29775954c8a8d0fd56497c0fb3238e599d4bf",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 5
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.Mainline",
+    "CriticalEmbedding.SignedPencils.P03.NativeBufferedRotatedEpimorphism",
+    "CriticalEmbedding.SignedPencils.P03.NativeRecenteredCubicMarks",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredCarriedColumnBudget",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulseBudget",
+    "CriticalEmbedding.SignedPencils.P04.RegisteredColumnSampling"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.realPencilHighCorank",
+    "CriticalEmbedding.SignedPencils.absolute_realPencil_corank96",
+    "CriticalEmbedding.SignedPencils.P02.hardyKoszulPlus_indexTrace",
+    "CriticalEmbedding.SignedPencils.P03.native_basic_window_buffered_exact_election",
+    "CriticalEmbedding.SignedPencils.P03.ae_native_buffered_physical_atlas",
+    "CriticalEmbedding.SignedPencils.P03.native_physical_buffered_material_phase",
+    "CriticalEmbedding.SignedPencils.P03.native_carried_exact_field_election",
+    "CriticalEmbedding.SignedPencils.P03.exists_elected_recentered_normal_spray",
+    "CriticalEmbedding.SignedPencils.P03.native_elected_recentered_cubic_field",
+    "CriticalEmbedding.SignedPencils.P03.native_recentered_registered_cubic_at",
+    "CriticalEmbedding.SignedPencils.P04.registered_full_eq_leading_primitive",
+    "CriticalEmbedding.SignedPencils.P04.coordinated_cubic_pair_of_registered_primitive",
+    "CriticalEmbedding.SignedPencils.P04.registered_leading_shape_jet_fields_smooth",
+    "CriticalEmbedding.SignedPencils.P04.registered_carried_residual_jet_width",
+    "CriticalEmbedding.SignedPencils.P04.registered_named_column_tolerance",
+    "CriticalEmbedding.SignedPencils.P04.registered_held_wave_scale_error",
+    "CriticalEmbedding.SignedPencils.P04.carried_held_primitive_waves",
+    "CriticalEmbedding.SignedPencils.P04.registered_earlier_pulse_scale_budget",
+    "CriticalEmbedding.SignedPencils.P04.registered_carried_pulse_scale_budget",
+    "CriticalEmbedding.SignedPencils.P04.registered_smooth_installed_sampling_from_columns"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/Mainline.lean": {
+      "bytes": 10355,
+      "git_blob_sha": "4496b9c2a6dac8b50b9d70a8eb51cff49cbbc6d5"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeBufferedRotatedEpimorphism.lean": {
+      "bytes": 29449,
+      "git_blob_sha": "31df2c5ffd0dfe17b37aed1079dce7ad0a1ec119"
+    },
+    "CriticalEmbedding/SignedPencils/P03/NativeRecenteredCubicMarks.lean": {
+      "bytes": 11551,
+      "git_blob_sha": "f24ee0b8c73eccf4f409475cf0ec7693720360c6"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredCarriedColumnBudget.lean": {
+      "bytes": 10590,
+      "git_blob_sha": "b6a53adb5882baea3e48f2d4e46b214640245e1e"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredCarriedPulseBudget.lean": {
+      "bytes": 5578,
+      "git_blob_sha": "82409deb425400d6e902fe19594639420c741fc8"
+    },
+    "CriticalEmbedding/SignedPencils/P04/RegisteredColumnSampling.lean": {
+      "bytes": 15448,
+      "git_blob_sha": "bebe2b22ab247203a5540d06b904c4e0c5551265"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.Mainline CriticalEmbedding.SignedPencils.P03.NativeBufferedRotatedEpimorphism CriticalEmbedding.SignedPencils.P03.NativeRecenteredCubicMarks CriticalEmbedding.SignedPencils.P04.RegisteredCarriedColumnBudget CriticalEmbedding.SignedPencils.P04.RegisteredCarriedPulseBudget CriticalEmbedding.SignedPencils.P04.RegisteredColumnSampling",
+      "exit_code": 1,
+      "duration_sec": 383.29,
+      "output_bytes": 1389258
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 407.02
+}
