@@ -1,3 +1,4 @@
+import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import Probes.ActualIncrementSampleConnection
 import Probes.ActualIncrementSampleGram
 import Probes.ActualReconstructedOscillation
@@ -2804,5 +2805,509 @@ theorem mixed_integer_carrier_physical_packet_weighted_transport
     (fun i hi hig => hφ₁ i hi (hig.trans (Nat.le_succ g)))
     LR LI hLR hLI Ct hCt v z hslow
   exact ⟨hLR, hLI, hER, hEI, hslow, herr⟩
+
+/-- A chart germ transports the packet value and every sampled positive derivative to the
+actual global field, at the requested width even when it exceeds the carrier width. -/
+private theorem mixed_carrier_chart_germ_native_price
+    {X : Type*} [TopologicalSpace X] {n p : ℕ} (d : OpenPartialHomeomorph X (Eu n))
+    {x : Eu n} (hx : x ∈ d.target) (U : Eu n → Eu p) (W : X → Eu p)
+    (hg : W ∘ (d.symm : Eu n → X) =ᶠ[𝓝 x] U)
+    (g : ℕ) {w A : ℝ} (hw : 0 < w) (hvalue : ‖U x‖ ≤ A)
+    (hjet : ∀ i ≤ g, w^i * ‖iteratedFDeriv ℝ (i+1) U x‖ ≤ A/w)
+    (δ : ℝ) (hδ : 0 ≤ δ) :
+    let Price := max A (max 1 ((δ/w)^g) * (A/w))
+    ‖W (d.symm x)‖ ≤ Price ∧ ∀ i ≤ g,
+      δ^i * ‖iteratedFDerivWithin ℝ (i+1) (W ∘ (d.symm : Eu n → X)) d.target x‖ ≤ Price := by
+  intro Price
+  have hratio : 0 ≤ δ/w := div_nonneg hδ hw.le
+  have hA : 0 ≤ A/w := div_nonneg ((norm_nonneg _).trans hvalue) hw.le
+  constructor
+  · change ‖(W ∘ (d.symm : Eu n → X)) x‖ ≤ Price
+    rw [hg.eq_of_nhds]
+    exact hvalue.trans (le_max_left _ _)
+  · intro i hi
+    have hpow : (δ/w)^i ≤ max 1 ((δ/w)^g) := by
+      rcases le_total (δ/w) 1 with hsmall | hlarge
+      · exact (pow_le_one₀ hratio hsmall).trans (le_max_left _ _)
+      · exact (pow_le_pow_right₀ hlarge hi).trans (le_max_right _ _)
+    rw [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := W ∘ (d.symm : Eu n → X))
+      (i+1) d.open_target hx, (hg.iteratedFDeriv ℝ (i+1)).eq_of_nhds]
+    calc
+      _ = (δ/w)^i * (w^i * ‖iteratedFDeriv ℝ (i+1) U x‖) := by
+        rw [← mul_assoc, ← mul_pow, div_mul_cancel₀ _ hw.ne']
+      _ ≤ (δ/w)^i * (A/w) := mul_le_mul_of_nonneg_left (hjet i hi) (pow_nonneg hratio i)
+      _ ≤ max 1 ((δ/w)^g) * (A/w) := mul_le_mul_of_nonneg_right hpow hA
+      _ ≤ Price := le_max_right _ _
+
+/-- Both compactly supported physical fields and their native velocity tables on the carrier chart. -/
+theorem mixed_integer_carrier_global_packet_weighted_jets
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {X : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X] [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Kshape : ℝ, 0 < Kshape ∧
+    ∀ (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
+      (g : ℕ) (P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ : ℝ),
+      0 ≤ P₀ → 0 ≤ P₁ → 0 ≤ R₀ → 0 ≤ V → 0 ≤ R_B →
+      0 ≤ T₀ → 0 ≤ F₀ → 0 ≤ E₀ → 0 < cG → 0 ≤ G₀ →
+    let N := g+1
+    let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
+    let K₀ := 4 * Kj * P₀
+    let M := 4 * Kj * P₁ + Kshape * R₀
+    let W := ∑ l, ‖β l‖
+    let U := K₀ * W * V
+    ∃ Cadj : ℝ, 0 ≤ Cadj ∧
+      (∀ N : Matrix J J ℝ, (∀ i l, |N i l| ≤ U) → ∀ i l, |N.adjugate i l| ≤ Cadj) ∧
+    let L := W * (Fintype.card J : ℝ) * Cadj * V
+    let b := max L (R_B * (K₀ * L + 1))
+    let Ctan := (2 : ℝ)^N * GlobalEmbedding.Continuation.slowInverseMajorant 1 (b*M) N * b * T₀
+    let Cnor := (2 : ℝ)^N * F₀ * ((2 : ℝ)^N * E₀ * Ctan)
+    let Cgram := (2:ℝ)^N * G₀ *
+      GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+    let CT := (2:ℝ)^N * Cgram * Ctan
+    let Cfast := 2 * GlobalEmbedding.Continuation.euclideanTargetCoordinateCost p *
+      GlobalEmbedding.Paper.incrementsFastMultiplierConstant N (4 * max P₀ P₁)
+    ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
+    ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
+    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ Z, ∀ l ∈ m.support,
+      ell^i * ‖iteratedFDeriv ℝ (i+1) (φ l) x‖ ≤ P₁*Δ) →
+    ∀ (G : X → Eu p) (d : OpenPartialHomeomorph X (Eu n)) (K : Set (Eu n)),
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G → d ∈ IsManifold.maximalAtlas 𝓘(ℝ,Eu n) ∞ X →
+    IsCompact K → K ⊆ Ω → Ω ⊆ d.target →
+    let f : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    ∀ (μ : ℝ) (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+      (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k),
+    (∀ x ∈ Ω, Function.Injective (fderiv ℝ f x)) →
+    (∀ x ∈ Z, ∀ v : Eu n, cG * ‖v‖^2 ≤ ‖fderiv ℝ f x v‖^2) →
+    (∀ i ≤ N, ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ (i+1) f x‖ ≤ G₀) →
+    (∀ y ∈ Ω, ∀ s : S, s ≠ 0 → 0 < H y s s) → (∀ y ∈ Ω, Function.Surjective (B y)) →
+    (∀ y ∈ Ω, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ f) y v z))) →
+    let row := fun i : Fin k => CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ f
+      (fun y => frame y (strength y (EuclideanSpace.single i (1 : ℝ))))
+    (∀ i, ContDiffOn ℝ ∞ (row i) Ω) →
+    (∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ Z,
+      (∑ i : Fin k, ell^d * ‖iteratedFDeriv ℝ d (row i) x‖) ≤ R₀*Δ) →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    (∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0) →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    ∀ (i₀ : Eu n) (c : KernelAtlasChart B F i₀), Ω ⊆ c.domain →
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let mixed := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+    (∀ y ∈ Ω,
+      Δ ≤ |Matrix.det (fun i l => pencil y (β l) (c.inclusion y (u i)))|) →
+    (∀ x ∈ Z, ∀ i, ‖c.inclusion x (u i)‖ ≤ V) →
+    (∀ x ∈ Z, ‖metricRowRightInverse (H x) (B x)‖ ≤ R_B) →
+    (∀ i ≤ N, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i TR x‖ ≤ T₀ ∧ ell^i * ‖iteratedFDeriv ℝ i TI x‖ ≤ T₀ ∧
+      ell^i * ‖iteratedFDeriv ℝ i frame x‖ ≤ F₀ ∧ ell^i * ‖iteratedFDeriv ℝ i strength x‖ ≤ E₀) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (mixed y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    let Epacket := |μ| * w * CT + Cnor
+    let A := Cfast * Epacket / Δ
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      (∀ y ∈ Ω, WR ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UR ∧
+        WI ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UI) ∧
+      ∀ δ : ℝ, 0 ≤ δ → ∀ x ∈ Z,
+        let price := max A (max 1 ((δ / w)^g) * (A / w))
+        (‖WR (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WR ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price) ∧
+        (‖WI (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WI ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price) := by
+  classical
+  obtain ⟨Kshape, hKs, hpacket⟩ :=
+    mixed_integer_carrier_physical_packet_weighted_position_velocity
+      (ι := ι) (J := J) (F := F) (p := p) (k := k) j
+  refine ⟨Kshape, hKs, ?_⟩
+  intro β u g P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR_B hT₀ hF₀ hE₀
+    hcG hG₀ N Kj K₀ M W U
+  obtain ⟨Cadj, hCadj, hbox, hcoord⟩ :=
+    hpacket β u g P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR_B hT₀ hF₀ hE₀ hcG hG₀
+  refine ⟨Cadj, hCadj, hbox, ?_⟩
+  intro L b Ctan Cnor Cgram CT Cfast ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w
+    hw hwℓ hfast hm hφ hφ₀ hφ₁ G d K hG hd hK hKΩ hΩd f μ H B TR TI frame strength
+    himm hreserve hGj hH hs hshape row hrow hrowj hTR hTI hzero hframe hstrength
+    i₀ c hchart ξ mixed pencil hdet hframeval hright hcost solve cR cI eR eI CR CI νR νI
+    a P Q UR UI ZR ZI WR WI Epacket A
+  have hf : ContDiffOn ℝ ∞ f Ω :=
+    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
+  obtain ⟨_, _, _, _, hpos, hvel⟩ := hcoord ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w
+    hw hwℓ hfast hm hφ hφ₀ hφ₁ f μ H B TR TI frame strength hf himm hreserve hGj hH hs hshape
+    hrow hrowj hTR hTI hframe hstrength i₀ c hchart hdet hframeval hright hcost
+  obtain ⟨Kreg, _, hBsrc⟩ :=
+    CriticalEmbedding.ThirdBatch09.exists_actual_shape_map_jet_bound_of_normalized_row_bounds j
+  have hB : ContDiffOn ℝ ∞ B Ω := by
+    apply contDiffOn_infty.mpr
+    intro d
+    have h := hBsrc k p (d+2) 0 μ (by omega) le_rfl Ω hΩ f frame strength B hshape
+      (fun _ => 0) (fun i => contDiffOn_infty.mp (hrow i) (d+2)) (by
+        intro i y hy
+        simp [show d+2-1 = d+1 by omega])
+    exact h.1.of_le (by exact_mod_cast (show d ≤ d+2 by omega))
+  let mat (x : Eu n) : Matrix J J ℝ := fun i l => pencil x (β l) (c.inclusion x (u i))
+  have hmixed (x : Eu n) (hx : x ∈ Ω) : Function.Bijective (mixed x) := by
+    apply bijective_of_full_reading_det_ne_zero β u (c.fiberEquiv x (hchart hx)) (mixed x)
+    have heq : (fun i l => mixed x (β l) (c.fiberEquiv x (hchart hx) (u i)) :
+        Matrix J J ℝ) = mat x := by
+      funext i l
+      change mixedStressCovector j (ξ x) (β l) (c.fiberEquiv x (hchart hx) (u i) : S) =
+        mixedStressCovector j (ξ x) (β l) (c.inclusion x (u i))
+      rw [c.inclusion_eq x (hchart hx) (u i)]
+    rw [heq]
+    exact abs_pos.mp (hΔ.trans_le (hdet x hx))
+  obtain ⟨hWR, hWI, hSR, hSI, hKR, hKI, hgerm⟩ := mixed_integer_carrier_global_packet
+    G hG d hd hΩ hK hKΩ hΩd himm m φ wavelength w μ hφ j H hH B hB hs
+    TR TI hTR hTI hzero frame strength hframe hstrength hmixed
+  refine ⟨hWR, hWI, hSR, hSI, hKR, hKI, hgerm, ?_⟩
+  intro δ hδ x hx price
+  have h0 := hpos 0 (Nat.zero_le N) x hx
+  have hvR : ‖UR x‖ ≤ A := by simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h0.2.2.1
+  have hvI : ‖UI x‖ ≤ A := by simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h0.2.2.2
+  have hprice : Cfast*Epacket/(w*Δ) = A/w := by dsimp only [A]; ring
+  have hjR (i : ℕ) (hi : i ≤ g) : w^i * ‖iteratedFDeriv ℝ (i+1) UR x‖ ≤ A/w := by
+    have h : w^i * ‖iteratedFDeriv ℝ i (fderiv ℝ UR) x‖ ≤ Cfast*Epacket/(w*Δ) := (hvel i hi x hx).1
+    simpa only [norm_iteratedFDeriv_fderiv] using h.trans_eq hprice
+  have hjI (i : ℕ) (hi : i ≤ g) : w^i * ‖iteratedFDeriv ℝ (i+1) UI x‖ ≤ A/w := by
+    have h : w^i * ‖iteratedFDeriv ℝ i (fderiv ℝ UI) x‖ ≤ Cfast*Epacket/(w*Δ) := (hvel i hi x hx).2
+    simpa only [norm_iteratedFDeriv_fderiv] using h.trans_eq hprice
+  have he := hgerm x (hZ hx)
+  exact ⟨mixed_carrier_chart_germ_native_price d (hΩd (hZ hx)) UR WR he.1 g hw hvR hjR δ hδ,
+    mixed_carrier_chart_germ_native_price d (hΩd (hZ hx)) UI WI he.2 g hw hvI hjI δ hδ⟩
+
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.Installation in
+private theorem mixed_carrier_shape_row_conorm_transfer
+    {n : ℕ} {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Krow : ℝ, 0 < Krow ∧ ∀ (p k : ℕ) (μ : ℝ) (G : Eu n → Eu p)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+      (B : Eu n → S →L[ℝ] Eu k) (x : Eu n),
+      (∀ v t : Eu n, B x (j.symm (symmetricSquareProduct (Eu n) v t)) =
+        μ⁻¹ • ((frame x).comp (strength x)).adjoint
+          ((LinearMap.range (fderiv ℝ G x).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ G) x v t))) →
+      ∀ z : Eu k, ‖normalRowSynthesis μ G
+        (fun (i : Fin k) y => frame y (strength y (EuclideanSpace.single i 1))) x z‖ ≤
+        Krow * ‖(B x).adjoint z‖ := by
+  classical
+  let J : Eu n →L[ℝ] Eu n →L[ℝ] S :=
+    ((symmetricSquareProduct (Eu n)).compr₂ j.symm.toLinearMap).toContinuousBilinearMap
+  refine ⟨1 + ‖J‖, by positivity, ?_⟩
+  intro p k μ G frame strength B x hshape z
+  let U := fun (i : Fin k) (y : Eu n) => frame y (strength y (EuclideanSpace.single i (1 : ℝ)))
+  let row := fun i : Fin k => normalizedNormalShapeRow μ G (U i) x
+  let Q := normalRowSynthesis μ G U x z
+  let b := (B x).adjoint z
+  have hread (i : Fin k) (v t : Eu n) : (B x (J v t)) i = row i v t := by
+    change (B x (j.symm (symmetricSquareProduct (Eu n) v t))) i =
+      normalizedNormalShapeRow μ G
+        (fun y => frame y (strength y (EuclideanSpace.single i (1 : ℝ)))) x v t
+    rw [hshape v t, normalizedNormalShapeRow_frame_apply, ContinuousLinearMap.adjoint_comp]
+    change μ⁻¹ * ((strength x).adjoint ((frame x).adjoint (nativeSecondFormArray G x v t))) i =
+      ((strength x).adjoint ((frame x).adjoint (nativeSecondFormArray G x v t))) i / μ
+    rw [div_eq_mul_inv, mul_comm]
+  have hvalue (v t : Eu n) : Q v t = inner ℝ b (J v t) := by
+    change normalRowSynthesis μ G U x z v t = inner ℝ ((B x).adjoint z) (J v t)
+    rw [(B x).adjoint_inner_left, normalRowSynthesis_apply, PiLp.inner_apply]
+    simp only [_root_.sum_apply, _root_.smul_apply, smul_eq_mul, Real.inner_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact congrArg (fun h : ℝ => z i * h) (hread i v t).symm
+  have hQ : ‖Q‖ ≤ ‖J‖ * ‖b‖ := by
+    apply Q.opNorm_le_bound₂ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    intro v t
+    rw [hvalue]
+    calc
+      ‖inner ℝ b (J v t)‖ ≤ ‖b‖ * ‖J v t‖ := norm_inner_le_norm _ _
+      _ ≤ ‖b‖ * (‖J‖ * ‖v‖ * ‖t‖) :=
+        mul_le_mul_of_nonneg_left (J.le_opNorm₂ v t) (norm_nonneg _)
+      _ = ‖J‖ * ‖b‖ * ‖v‖ * ‖t‖ := by ring
+  exact hQ.trans (mul_le_mul_of_nonneg_right (by linarith : ‖J‖ ≤ 1 + ‖J‖) (norm_nonneg _))
+
+/-- The lower bound on the real Hilbert adjoint controls the actual Riesz row section. -/
+private theorem mixed_carrier_riesz_row_inverse_norm_le
+    {S : Type*} {k : ℕ} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (B : S →L[ℝ] Eu k) (hs : Function.Surjective B) {αB : ℝ} (hα : 0 < αB)
+    (hcov : ∀ z : Eu k, αB * ‖z‖ ≤ ‖B.adjoint z‖) :
+    ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv B‖ ≤ αB⁻¹ := by
+  let H₀ := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  let R := metricRowRightInverse H₀ B
+  have hpos (v : S) (hv : v ≠ 0) : 0 < H₀ v v := real_inner_self_pos.mpr hv
+  have hright : Function.RightInverse R B := metricRowRightInverse_rightInverse H₀ hpos B hs
+  change ‖R‖ ≤ αB⁻¹
+  apply R.opNorm_le_bound (inv_nonneg.mpr hα.le)
+  intro w
+  by_cases hu₀ : R w = 0
+  · rw [hu₀, norm_zero]
+    exact mul_nonneg (inv_nonneg.mpr hα.le) (norm_nonneg _)
+  let η : StrongDual ℝ (Eu k) := (metricRowGram H₀ B).inverse w
+  let z := (InnerProductSpace.toDual ℝ (Eu k)).symm η
+  have hu : R w = B.adjoint z := by
+    apply (InnerProductSpace.toDual ℝ S).injective
+    apply ContinuousLinearMap.ext
+    intro s
+    change inner ℝ (H₀.symm (metricRowTranspose B η)) s = inner ℝ (B.adjoint z) s
+    calc
+      _ = (metricRowTranspose B η) s := InnerProductSpace.toDual_symm_apply
+      _ = η (B s) := rfl
+      _ = inner ℝ z (B s) := InnerProductSpace.toDual_symm_apply.symm
+      _ = inner ℝ (B.adjoint z) s := (B.adjoint_inner_left s z).symm
+  have henergy : ‖R w‖^2 ≤ ‖z‖ * ‖w‖ := calc
+    ‖R w‖^2 = inner ℝ (R w) (R w) := (real_inner_self_eq_norm_sq _).symm
+    _ = inner ℝ (B.adjoint z) (R w) := congrArg (fun y : S => inner ℝ y (R w)) hu
+    _ = inner ℝ z (B (R w)) := B.adjoint_inner_left _ _
+    _ = inner ℝ z w := congrArg (fun y : Eu k => inner ℝ z y) (hright w)
+    _ ≤ ‖z‖ * ‖w‖ := real_inner_le_norm _ _
+  have hz : αB * ‖z‖ ≤ ‖R w‖ := (hcov z).trans_eq (congrArg norm hu.symm)
+  apply (le_inv_mul_iff₀ hα).mpr
+  apply (mul_le_mul_iff_of_pos_right (norm_pos_iff.mpr hu₀)).mp
+  calc
+    (αB * ‖R w‖) * ‖R w‖ = αB * ‖R w‖^2 := by ring
+    _ ≤ αB * (‖z‖ * ‖w‖) := mul_le_mul_of_nonneg_left henergy hα.le
+    _ = (αB * ‖z‖) * ‖w‖ := (mul_assoc _ _ _).symm
+    _ ≤ ‖R w‖ * ‖w‖ := mul_le_mul_of_nonneg_right hz (norm_nonneg _)
+    _ = ‖w‖ * ‖R w‖ := mul_comm _ _
+
+/-- Global physical packet estimates from the lower bound of the same normalized shape rows. -/
+theorem mixed_integer_carrier_global_packet_weighted_jets_of_shape_floor
+    {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {X : Type*} {n p k : ℕ}
+    [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X] [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n)) :
+    ∃ Kshape Krow : ℝ, 0 < Kshape ∧ 0 < Krow ∧
+    ∀ (β : Module.Basis J ℝ (StrongDual ℝ (Eu n))) (u : Module.Basis J ℝ F)
+      (g : ℕ) (P₀ P₁ R₀ V α T₀ F₀ E₀ cG G₀ : ℝ),
+      0 ≤ P₀ → 0 ≤ P₁ → 0 ≤ R₀ → 0 ≤ V → 0 < α →
+      0 ≤ T₀ → 0 ≤ F₀ → 0 ≤ E₀ → 0 < cG → 0 ≤ G₀ →
+    let R_B := Krow / α
+    let N := g+1
+    let Kj := ‖contractionKernelCovectorOperator j.toLinearMap‖
+    let K₀ := 4 * Kj * P₀
+    let M := 4 * Kj * P₁ + Kshape * R₀
+    let W := ∑ l, ‖β l‖
+    let U := K₀ * W * V
+    ∃ Cadj : ℝ, 0 ≤ Cadj ∧
+      (∀ N : Matrix J J ℝ, (∀ i l, |N i l| ≤ U) → ∀ i l, |N.adjugate i l| ≤ Cadj) ∧
+    let L := W * (Fintype.card J : ℝ) * Cadj * V
+    let b := max L (R_B * (K₀ * L + 1))
+    let Ctan := (2 : ℝ)^N * GlobalEmbedding.Continuation.slowInverseMajorant 1 (b*M) N * b * T₀
+    let Cnor := (2 : ℝ)^N * F₀ * ((2 : ℝ)^N * E₀ * Ctan)
+    let Cgram := (2:ℝ)^N * G₀ *
+      GlobalEmbedding.Continuation.slowInverseMajorant cG⁻¹ ((2:ℝ)^N*G₀^2) N
+    let CT := (2:ℝ)^N * Cgram * Ctan
+    let Cfast := 2 * GlobalEmbedding.Continuation.euclideanTargetCoordinateCost p *
+      GlobalEmbedding.Paper.incrementsFastMultiplierConstant N (4 * max P₀ P₁)
+    ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
+    ∀ (Ω Z : Set (Eu n)), IsOpen Ω → Z ⊆ Ω →
+    ∀ (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w : ℝ),
+    0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ wavelength l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+    (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) →
+    (∀ x ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) x‖ ≤ P₀) →
+    (∀ i, 1 ≤ i → i ≤ N → ∀ x ∈ Z, ∀ l ∈ m.support,
+      ell^i * ‖iteratedFDeriv ℝ (i+1) (φ l) x‖ ≤ P₁*Δ) →
+    ∀ (G : X → Eu p) (d : OpenPartialHomeomorph X (Eu n)) (K : Set (Eu n)),
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G → d ∈ IsManifold.maximalAtlas 𝓘(ℝ,Eu n) ∞ X →
+    IsCompact K → K ⊆ Ω → Ω ⊆ d.target →
+    let f : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    ∀ (μ : ℝ) (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+      (B : Eu n → S →L[ℝ] Eu k) (TR TI : Eu n → StrongDual ℝ S)
+      (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k),
+    (∀ x ∈ Ω, Function.Injective (fderiv ℝ f x)) →
+    (∀ x ∈ Z, ∀ v : Eu n, cG * ‖v‖^2 ≤ ‖fderiv ℝ f x v‖^2) →
+    (∀ i ≤ N, ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ (i+1) f x‖ ≤ G₀) →
+    (∀ y ∈ Ω, ∀ s : S, s ≠ 0 → 0 < H y s s) → (∀ y ∈ Ω, Function.Surjective (B y)) →
+    (∀ y ∈ Ω, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ f y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ f) y v z))) →
+    let row := fun i : Fin k => CriticalEmbedding.NewBatch09.normalizedNormalShapeRow μ f
+      (fun y => frame y (strength y (EuclideanSpace.single i (1 : ℝ))))
+    (∀ i, ContDiffOn ℝ ∞ (row i) Ω) →
+    (∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ Z,
+      (∑ i : Fin k, ell^d * ‖iteratedFDeriv ℝ d (row i) x‖) ≤ R₀*Δ) →
+    ContDiffOn ℝ ∞ TR Ω → ContDiffOn ℝ ∞ TI Ω →
+    (∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0) →
+    ContDiffOn ℝ ∞ frame Ω → ContDiffOn ℝ ∞ strength Ω →
+    ∀ (i₀ : Eu n) (c : KernelAtlasChart B F i₀), Ω ⊆ c.domain →
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let mixed := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    let pencil := fun y : Eu n => coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+    (∀ y ∈ Ω,
+      Δ ≤ |Matrix.det (fun i l => pencil y (β l) (c.inclusion y (u i)))|) →
+    (∀ x ∈ Z, ∀ i, ‖c.inclusion x (u i)‖ ≤ V) →
+    (∀ x ∈ Z, ∀ v : Eu k, α * ‖v‖ ≤
+      ‖CriticalEmbedding.NewBatch09.normalRowSynthesis μ f
+        (fun i y => frame y (strength y (EuclideanSpace.single i (1 : ℝ)))) x v‖) →
+    (∀ i ≤ N, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i TR x‖ ≤ T₀ ∧ ell^i * ‖iteratedFDeriv ℝ i TI x‖ ≤ T₀ ∧
+      ell^i * ‖iteratedFDeriv ℝ i frame x‖ ≤ F₀ ∧ ell^i * ‖iteratedFDeriv ℝ i strength x‖ ≤ E₀) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (mixed y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    let Epacket := |μ| * w * CT + Cnor
+    let A := Cfast * Epacket / Δ
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      (∀ y ∈ Ω, WR ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UR ∧
+        WI ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UI) ∧
+      ∀ δ : ℝ, 0 ≤ δ → ∀ x ∈ Z,
+        let price := max A (max 1 ((δ / w)^g) * (A / w))
+        (‖WR (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WR ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price) ∧
+        (‖WI (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WI ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price) := by
+  classical
+  obtain ⟨Kshape, hKs, hpacket⟩ := mixed_integer_carrier_global_packet_weighted_jets
+    (ι := ι) (J := J) (F := F) (X := X) (p := p) (k := k) j
+  obtain ⟨Krow, hKr, hrowEstimate⟩ := mixed_carrier_shape_row_conorm_transfer j
+  refine ⟨Kshape, Krow, hKs, hKr, ?_⟩
+  intro β u g P₀ P₁ R₀ V α T₀ F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hα hT₀ hF₀ hE₀
+    hcG hG₀ R_B N Kj K₀ M W U
+  obtain ⟨Cadj, hCadj, hbox, hglobal⟩ :=
+    hpacket β u g P₀ P₁ R₀ V R_B T₀ F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV (div_nonneg hKr.le hα.le)
+      hT₀ hF₀ hE₀ hcG hG₀
+  refine ⟨Cadj, hCadj, hbox, ?_⟩
+  intro L b Ctan Cnor Cgram CT Cfast ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w
+    hw hwℓ hfast hm hφ hφ₀ hφ₁ G d K hG hd hK hKΩ hΩd f μ H B TR TI frame strength
+    himm hreserve hGj hH hs hshape row hrow hrowj hTR hTI hzero hframe hstrength
+    i₀ c hchart ξ mixed pencil hdet hframeval hshapeFloor hcost solve cR cI eR eI CR CI νR νI
+    a P Q UR UI ZR ZI WR WI Epacket A
+  let mat (x : Eu n) : Matrix J J ℝ := fun i l => pencil x (β l) (c.inclusion x (u i))
+  have hmixed (x : Eu n) (hx : x ∈ Ω) : Function.Bijective (mixed x) := by
+    apply bijective_of_full_reading_det_ne_zero β u (c.fiberEquiv x (hchart hx)) (mixed x)
+    have heq : (fun i l => mixed x (β l) (c.fiberEquiv x (hchart hx) (u i)) :
+        Matrix J J ℝ) = mat x := by
+      funext i l
+      change mixedStressCovector j (ξ x) (β l) (c.fiberEquiv x (hchart hx) (u i) : S) =
+        mixedStressCovector j (ξ x) (β l) (c.inclusion x (u i))
+      rw [c.inclusion_eq x (hchart hx) (u i)]
+    rw [heq]
+    exact abs_pos.mp (hΔ.trans_le (hdet x hx))
+  let H₀ : S ≃L[ℝ] StrongDual ℝ S := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have hH₀ (q : S) (hq : q ≠ 0) : 0 < H₀ q q := real_inner_self_pos.mpr hq
+  let Haux := fun y : Eu n => if y ∈ Ω then H₀ else H y
+  have hposAux (y : Eu n) (hy : y ∈ Ω) (q : S) (hq : q ≠ 0) : 0 < Haux y q q := by
+    simpa only [Haux, if_pos hy] using hH₀ q hq
+  let readR (H' : Eu n → S ≃L[ℝ] StrongDual ℝ S) (y : Eu n) := metricRowCoefficient (H' y) (B y)
+    (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+  let readI (H' : Eu n → S ≃L[ℝ] StrongDual ℝ S) (y : Eu n) := metricRowCoefficient (H' y) (B y)
+    (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+  have hread (y : Eu n) : readR Haux y = readR H y ∧ readI Haux y = readI H y := by
+    by_cases hy : y ∈ Ω
+    · have aux := mixed_carrier_coupled_inverse_at j ξ Haux B TR TI y (hposAux y hy) (hs y hy)
+        (hmixed y hy)
+      have orig := mixed_carrier_coupled_inverse_at j ξ H B TR TI y (hH y hy) (hs y hy)
+        (hmixed y hy)
+      let snd := fun q : StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k) => q.2
+      exact ⟨congrArg snd (aux.2.1.trans orig.2.1.symm),
+        congrArg snd (aux.2.2.trans orig.2.2.symm)⟩
+    · simp [readR, readI, Haux, hy]
+  have hright (x : Eu n) (hx : x ∈ Z) : ‖metricRowRightInverse (Haux x) (B x)‖ ≤ R_B := by
+    have hcov (z : Eu k) : (α/Krow) * ‖z‖ ≤ ‖(B x).adjoint z‖ := by
+      have h := (hshapeFloor x hx z).trans (hrowEstimate p k μ f frame strength B x
+        (hshape x (hZ hx)) z)
+      calc
+        _ = (α * ‖z‖)/Krow := by ring
+        _ ≤ _ := (div_le_iff₀ hKr).mpr (h.trans_eq (mul_comm _ _))
+    have h := mixed_carrier_riesz_row_inverse_norm_le (B x) (hs x (hZ hx)) (div_pos hα hKr) hcov
+    simpa only [Haux, if_pos (hZ hx), H₀, R_B, inv_div] using h
+  let packetProperty (eR eI : Eu n → StrongDual ℝ (Eu k)) : Prop :=
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ f y) ((μ*w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      (∀ y ∈ Ω, WR ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UR ∧
+        WI ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UI) ∧
+      ∀ δ : ℝ, 0 ≤ δ → ∀ x ∈ Z,
+        let price := max A (max 1 ((δ / w)^g) * (A / w))
+        (‖WR (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WR ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price) ∧
+        (‖WI (d.symm x)‖ ≤ price ∧ ∀ i ≤ g,
+          δ^i * ‖iteratedFDerivWithin ℝ (i+1) (WI ∘ (d.symm : Eu n → X)) d.target x‖ ≤ price)
+  have paid : packetProperty (readR Haux) (readI Haux) :=
+    hglobal ell Δ hell hΔ hΔ₁ Ω Z hΩ hZ m φ wavelength w hw hwℓ hfast hm hφ hφ₀ hφ₁
+      G d K hG hd hK hKΩ hΩd μ Haux B TR TI frame strength himm hreserve hGj hposAux hs
+      hshape hrow hrowj hTR hTI hzero hframe hstrength i₀ c hchart hdet hframeval hright hcost
+  change packetProperty (readR H) (readI H)
+  exact (congrArg₂ packetProperty (funext fun y => (hread y).1)
+    (funext fun y => (hread y).2)).mp paid
 
 end CriticalEmbedding.Correction.IntegerCarriers
