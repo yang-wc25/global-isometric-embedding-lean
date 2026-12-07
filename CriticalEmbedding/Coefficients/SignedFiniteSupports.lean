@@ -23,18 +23,18 @@ open scoped Classical
 
 section ChainClasses
 
-abbrev Cut (K : ChainComplex IntMod ℕ) (k : ℕ) := K.sc' (k+1) k (k-1)
-abbrev Cycle (K : ChainComplex IntMod ℕ) (k : ℕ) := (Cut K k).g.hom.ker
+abbrev Cut (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) := K.sc' (k+1) k (k-1)
+abbrev Cycle (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) := (Cut K k).g.hom.ker
 
-def classOf (K : ChainComplex IntMod ℕ) (k : ℕ) (z : Cycle K k) : K.homology k :=
+def classOf (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) (z : Cycle K k) : K.homology k :=
   (ShortComplex.homologyMapIso (chainAt K k)).inv (represented (Cut K k) z)
 
-theorem classOf_read (K : ChainComplex IntMod ℕ) (k : ℕ) (z : Cycle K k) :
+theorem classOf_read (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) (z : Cycle K k) :
     (ShortComplex.homologyMapIso (chainAt K k)).hom (classOf K k z)=represented (Cut K k) z :=
   congrArg (fun f : (Cut K k).homology ⟶ (Cut K k).homology => f (represented (Cut K k) z))
     (ShortComplex.homologyMapIso (chainAt K k)).inv_hom_id
 
-theorem classOf_surjective (K : ChainComplex IntMod ℕ) (k : ℕ) : Surjective (classOf K k) := by
+theorem classOf_surjective (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) : Surjective (classOf K k) := by
   intro x
   let e := ShortComplex.homologyMapIso (chainAt K k)
   obtain ⟨z,hz⟩ := represented_surjective (Cut K k) (e.hom x)
@@ -43,7 +43,7 @@ theorem classOf_surjective (K : ChainComplex IntMod ℕ) (k : ℕ) : Surjective 
   rw [hz]
   exact congrArg (fun f : K.homology k ⟶ K.homology k => f x) e.hom_inv_id
 
-theorem classOf_eq (K : ChainComplex IntMod ℕ) (k : ℕ) (x y : Cycle K k) :
+theorem classOf_eq (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) (x y : Cycle K k) :
     classOf K k x=classOf K k y ↔ ∃ a : K.X (k+1),K.d (k+1) k a=x.val-y.val := by
   have inj : Injective (ShortComplex.homologyMapIso (chainAt K k)).inv :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
@@ -51,15 +51,15 @@ theorem classOf_eq (K : ChainComplex IntMod ℕ) (k : ℕ) (x y : Cycle K k) :
   rw [inj.eq_iff]
   exact represented_eq (Cut K k) x y
 
-theorem classOf_zero (K : ChainComplex IntMod ℕ) (k : ℕ) : classOf K k 0=0 := by
+theorem classOf_zero (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) : classOf K k 0=0 := by
   rw [classOf,represented_zero,map_zero]
 
-theorem classOf_eq_zero (K : ChainComplex IntMod ℕ) (k : ℕ) (x : Cycle K k) :
+theorem classOf_eq_zero (K : ChainComplex SingularChainComparison.IntMod ℕ) (k : ℕ) (x : Cycle K k) :
     classOf K k x=0 ↔ ∃ a : K.X (k+1),K.d (k+1) k a=x.val := by
   rw [← classOf_zero K k,classOf_eq]
   simp only [ZeroMemClass.coe_zero,sub_zero]
 
-theorem classOf_map {K L : ChainComplex IntMod ℕ} (f : K ⟶ L) (k : ℕ) (z : Cycle K k) :
+theorem classOf_map {K L : ChainComplex SingularChainComparison.IntMod ℕ} (f : K ⟶ L) (k : ℕ) (z : Cycle K k) :
     homologyMap f k (classOf K k z)=classOf L k (movedCycle (chainArrow f k) z) := by
   let e := ShortComplex.homologyMapIso (chainAt L k)
   apply (ModuleCat.mono_iff_injective e.hom).mp inferInstance
@@ -80,7 +80,11 @@ theorem finiteUnion_invariant (iU : ∀ j,Invariant τ (U j)) (F : Finset J) :
     Invariant τ (finiteUnion U F) := by
   intro x
   change (∃ j∈F,τ x∈U j) ↔ ∃ j∈F,x∈U j
-  simp only [iU]
+  constructor
+  · rintro ⟨j,hj,hx⟩
+    exact ⟨j,hj,(iU j x).mp hx⟩
+  · rintro ⟨j,hj,hx⟩
+    exact ⟨j,hj,(iU j x).mpr hx⟩
 
 theorem small_finite_support (q : ChainGroup τ k) (hq : q∈smallGroup τ U k) :
     ∃ F : Finset J,q∈inside τ (finiteUnion U F) k := by
@@ -90,9 +94,9 @@ theorem small_finite_support (q : ChainGroup τ k) (hq : q∈smallGroup τ U k) 
 
 variable (oU : ∀ j,IsOpen (U j)) (cover : ∀ x : X,∃ j,x∈U j)
 
+include oU cover in
 /-- The actual signed cycle is changed only by the boundary of its
 original subdivision prism. No ordinary cycle lift is assumed. -/
-include oU cover in
 theorem finite_representative (q : ChainGroup τ k) (closed : outgoing τ k q=0) :
     ∃ F : Finset J,∃ s∈inside τ (finiteUnion U F) k,outgoing τ k s=0 ∧
       ∃ b : ChainGroup τ (k+1),boundary τ k b=q-s := by
@@ -107,9 +111,9 @@ theorem finite_representative (q : ChainGroup τ k) (closed : outgoing τ k q=0)
   obtain ⟨F,hF⟩ := small_finite_support τ U s hs
   exact ⟨F,s,hF,ds,b,hb⟩
 
+include oU cover in
 /-- Keep the old finite support and add the finite support of a
 subdivided original filling. The correcting prism stays in the old union. -/
-include oU cover in
 theorem finite_filling (F : Finset J) (q : ChainGroup τ k) (hq : q∈inside τ (finiteUnion U F) k)
     (b : ChainGroup τ (k+1)) (db : boundary τ k b=q) :
     ∃ G : Finset J,F⊆G ∧ ∃ a∈inside τ (finiteUnion U G) (k+1),boundary τ k a=q := by
@@ -145,8 +149,9 @@ theorem sub_outgoing (V : Set X) (k : ℕ) (q : inside τ V k) :
     rw [(subComplex τ V).shape 0 0 (by decide)]
     rfl
   | succ k =>
-    rw [subComplex_d]
-    rfl
+    change (((subComplex τ V).d (k+1) k).hom q).val=boundary τ k q.val
+    exact congrArg (fun f : (subComplex τ V).X (k+1) ⟶ (subComplex τ V).X k => (f q).val)
+      (subComplex_d τ V k)
 
 def supportedCycle (V : Set X) (k : ℕ) (q : ChainGroup τ k) (hq : q∈inside τ V k)
     (closed : outgoing τ k q=0) : Cycle (subComplex τ V) k :=
@@ -169,9 +174,6 @@ theorem include_transition {F G : Finset J} (h : F⊆G) (k : ℕ) :
   unfold transition includeClass
   rw [← homologyMap_comp]
   congr 1
-  apply HomologicalComplex.hom_ext
-  intro j
-  rfl
 
 theorem transition_refl (F : Finset J) (k : ℕ) : transition τ U (show F⊆F from le_rfl) k=𝟙 _ := by
   have eq : inclusionComplex τ (finiteUnion_mono U (show F⊆F from le_rfl))=𝟙 _ := by
@@ -185,13 +187,10 @@ theorem transition_comp {F G H : Finset J} (a : F⊆G) (b : G⊆H) (k : ℕ) :
   unfold transition
   rw [← homologyMap_comp]
   congr 1
-  apply HomologicalComplex.hom_ext
-  intro j
-  rfl
 
+include oU cover in
 /-- Surjectivity onto the original integral orientation homology from
 finite unions of the given open cover, including degree zero. -/
-include oU cover in
 theorem classes_finite_support (k : ℕ) (x : (SignedChainComplex.complex τ).homology k) :
     ∃ F : Finset J,∃ z : FiniteGroup τ U F k,includeClass τ U F k z=x := by
   obtain ⟨y,rfl⟩ := classOf_surjective (SignedChainComplex.complex τ) k x
@@ -209,9 +208,9 @@ theorem classes_finite_support (k : ℕ) (x : (SignedChainComplex.complex τ).ho
   change (SignedChainComplex.complex τ).d (k+1) k b=y.val-q
   rwa [SignedChainComplex.complex_d]
 
+include oU cover in
 /-- A relation in the original homology has a genuine filling in one
 finite enlargement; no compactness of the whole base is required. -/
-include oU cover in
 theorem zero_after_finite_enlargement (F : Finset J) (k : ℕ) (z : FiniteGroup τ U F k)
     (zero : includeClass τ U F k z=0) :
     ∃ G : Finset J,∃ h : F⊆G,transition τ U h k z=0 := by

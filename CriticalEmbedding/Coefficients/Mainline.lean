@@ -493,6 +493,9 @@ import CriticalEmbedding.Coefficients.NativeGlobalThom
 import CriticalEmbedding.Coefficients.NativeOriginalGraphSelection
 import CriticalEmbedding.Coefficients.NativeHighSchurStrata
 import CriticalEmbedding.Coefficients.NativeOriginalFourDirectionSelection
+import CriticalEmbedding.Coefficients.NativeFourDirectionFiber
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
+import CriticalEmbedding.Coefficients.NativeElectedDebitAmplitude
 
 /-!
 # Coefficients mainline exports
