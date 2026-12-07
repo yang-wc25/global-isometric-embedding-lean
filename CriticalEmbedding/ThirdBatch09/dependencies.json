@@ -106,7 +106,7 @@
       "parent": "L02",
       "file": "SmoothedComparisonFirstArray.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
-      "status": "canonical-original-source-awaits-Colab",
+      "status": "canonical minimal rewrite repair after actual native failure; awaits Colab",
       "dependencies": [
         "Installation.exists_native_chart_jet_bounds",
         "Installation.iteratedFDeriv_nativePosition_succ",
@@ -128,7 +128,19 @@
         "physical-observation atlas costs and original W C3 low class",
         "low rank/normal/strength/divided-shape and actual legal Q04 producer"
       ],
-      "historical_status": "implementation-uncompiled"
+      "historical_status": "implementation-uncompiled",
+      "actual_native_failure": {
+        "request_comment_id": 7476849221,
+        "receipt_comment_id": 7478417290,
+        "source_ref": "5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1",
+        "receipt_ref": "58dbba9603f8f7076a8bb768ca25040535aec4d0",
+        "receipt_directory": "runs/20261207-095725-c7476849221/",
+        "lake_build_exit": 1,
+        "lake_build_seconds": 84.49,
+        "public_axioms_run": false,
+        "diagnostic": "SmoothedComparisonFirstArray.lean:118:6 rewrite failed to match pointwise scalar lambda against function scalar action"
+      },
+      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z."
     },
     {
       "id": "T3.09.SC1.C",
@@ -147,7 +159,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonLowGuard.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
-      "status": "canonical-original-source-awaits-Colab",
+      "status": "canonical minimal rewrite repair after actual native failure; awaits Colab",
       "contract_sha256": "fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad",
       "dependencies": [
         "Convergence.smoothedCorrectionPair",
@@ -170,7 +182,19 @@
         "attained reference first-jet and Hessian reserves",
         "full shape/window and same legal Q04 correction producers"
       ],
-      "historical_status": "implementation-uncompiled"
+      "historical_status": "implementation-uncompiled",
+      "actual_native_failure": {
+        "request_comment_id": 7476849221,
+        "receipt_comment_id": 7478417290,
+        "source_ref": "5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1",
+        "receipt_ref": "58dbba9603f8f7076a8bb768ca25040535aec4d0",
+        "receipt_directory": "runs/20261207-095725-c7476849221/",
+        "lake_build_exit": 1,
+        "lake_build_seconds": 84.49,
+        "public_axioms_run": false,
+        "diagnostic": "SmoothedComparisonLowGuard.lean:112:14 rewrite failed to match pointwise scalar lambda against function scalar action"
+      },
+      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z."
     },
     {
       "id": "T3.09.LG1.C",
@@ -189,7 +213,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "canonical public head unchanged; scalar-map composition awaits Colab",
+      "status": "canonical public head unchanged; first request blocked by LG1; current host and AC1 await repaired dependency build",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -1185,7 +1209,7 @@
       "file": "RefinedSmoothedComparisonHessianJets.lean",
       "kind": "same-actual-smoothed-comparison-refined-hessian-producer",
       "claim": 7473569432,
-      "status": "canonical-repair; specific-local-operator-instances-await-Colab",
+      "status": "canonical; Colab target build exit0; public standard axioms exit0",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
       ],
@@ -1355,7 +1379,26 @@
       "phase2_candidate": "verification/native-repair-03/RefinedSmoothedComparisonHessianJets.lean",
       "phase2_contract_note": "The original theorem keyword, binders and conclusion are unchanged. A local priority attribute precedes the statement; old preamble-inclusive file prefix is no longer literal. No new instance premise.",
       "historical_status": "second-native-declaration-instance-timeout; local-instance-repair-awaits-Colab",
-      "last_failure": "Third native run: nested CLM SeminormedAddCommGroup instance search timed out at declaration and body; generic instance priority did not fix it."
+      "last_failure": "Third native run: nested CLM SeminormedAddCommGroup instance search timed out at declaration and body; generic instance priority did not fix it.",
+      "native_acceptance": {
+        "request_comment_id": 7476848949,
+        "receipt_comment_id": 7478364477,
+        "source_ref": "5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1",
+        "receipt_ref": "1c5eb615def4a5dab20d8c4c199975f8736142e9",
+        "receipt_directory": "runs/20261207-095603-c7476848949/",
+        "overlays": [],
+        "lake_build_exit": 0,
+        "lake_build_seconds": 34.18,
+        "public_query_exit": 0,
+        "public_query_seconds": 5.1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "type_display_note": "The actual default type display contains 8 elisions; this record certifies the canonical build and public axioms without claiming a full expanded type print."
+      }
     },
     {
       "id": "T3.09.WPR1.A",
@@ -1559,7 +1602,7 @@
       "file": "SmoothedComparisonWeightedGradientJets.lean",
       "kind": "same-actual-smoothed-comparison-smooth-weighted-gradient-producer",
       "claim": 7474867564,
-      "status": "canonical-source-awaits-predecessor-and-Colab",
+      "status": "canonical; Colab target build exit0; public standard axioms exit0",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
       ],
@@ -1729,7 +1772,26 @@
         "request": 7475109539,
         "included": false
       },
-      "historical_status": "revised-source-reviewed-uncompiled"
+      "historical_status": "revised-source-reviewed-uncompiled",
+      "native_acceptance": {
+        "request_comment_id": 7476848949,
+        "receipt_comment_id": 7478364477,
+        "source_ref": "5dcbd826e0f39a6fbf2210a1245d5053cb54f5a1",
+        "receipt_ref": "1c5eb615def4a5dab20d8c4c199975f8736142e9",
+        "receipt_directory": "runs/20261207-095603-c7476848949/",
+        "overlays": [],
+        "lake_build_exit": 0,
+        "lake_build_seconds": 34.18,
+        "public_query_exit": 0,
+        "public_query_seconds": 5.1,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "placeholder_scan": [],
+        "type_display_note": "The actual default type display contains 9 elisions; this record certifies the canonical build and public axioms without claiming a full expanded type print."
+      }
     }
   ],
   "additional_claims": [

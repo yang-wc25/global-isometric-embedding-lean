@@ -114,8 +114,10 @@ theorem exists_later_threshold_for_smoothed_comparison_first_array
       R + ‖iteratedFDeriv ℝ (j + 1) w z‖ := by
     rw [norm_iteratedFDeriv_fderiv]
     change ‖iteratedFDeriv ℝ (j + 1) (nativePosition (f + δ • w) c s) y‖ ≤ _
-    rw [iteratedFDeriv_nativePosition_succ (f + δ • w) c s j y (hf.add (hw.const_smul δ)),
-      iteratedFDeriv_add_apply hf (hw.const_smul δ), iteratedFDeriv_const_smul_apply hw, smul_add]
+    rw [iteratedFDeriv_nativePosition_succ (f + δ • w) c s j y (hf.add (hw.const_smul δ))]
+    change ‖(s : ℝ)^j • iteratedFDeriv ℝ (j + 1) (f + δ • w) z‖ ≤ _
+    rw [iteratedFDeriv_add_apply (g := δ • w) hf (hw.const_smul δ),
+      iteratedFDeriv_const_smul_apply (a := δ) hw, smul_add]
     apply (norm_add_le _ _).trans (add_le_add href ?_)
     rw [smul_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (pow_nonneg s.property.le _) hδ)]
     exact mul_le_of_le_one_left (norm_nonneg _) hfactor

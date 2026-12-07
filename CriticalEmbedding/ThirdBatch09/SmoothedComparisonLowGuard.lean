@@ -109,7 +109,8 @@ theorem exists_uniform_smoothed_comparison_first_jet_guard
     have hfj : ContDiffAt ℝ j f y := hf.of_le (by simp)
     have hwj : ContDiffAt ℝ j w y := hw.of_le (by simp)
     have hwsub : ContDiffAt ℝ j (w - fun _ => w 0) y := hwj.sub contDiffAt_const
-    rw [same, iteratedFDeriv_add_apply hfj (hwsub.const_smul μ),
+    have hscaled : ContDiffAt ℝ j (μ • (w - fun _ => w 0)) y := hwsub.const_smul μ
+    rw [same, iteratedFDeriv_add_apply hfj hscaled,
       iteratedFDeriv_const_smul_apply hwsub, iteratedFDeriv_sub_apply hwj contDiffAt_const,
       iteratedFDeriv_const_of_ne (by omega : j ≠ 0) (w 0), Pi.zero_apply, sub_zero,
       add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hμ]
