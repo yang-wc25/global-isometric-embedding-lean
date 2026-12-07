@@ -1,0 +1,93 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T19:08:37Z",
+  "commit_sha": "7d389cccc7e9605f3af77180973a5631d3f15bc0",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 8,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SupportedRelativeHomology",
+    "CriticalEmbedding.Coefficients.OrientationTotalPullback",
+    "CriticalEmbedding.Coefficients.MaterialFlagStarRows",
+    "CriticalEmbedding.Coefficients.ComplexSequentialStalls",
+    "CriticalEmbedding.Coefficients.NamedBasicRestriction",
+    "CriticalEmbedding.Coefficients.RewrittenSiteMasks",
+    "CriticalEmbedding.Coefficients.CompactSparseElection"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SupportedRelativeHomology.twoOpenNativeIso",
+    "CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.pullbackHomeomorph",
+    "CriticalEmbedding.Coefficients.FlagStarRows.scalar_corank_of_three_tests",
+    "CriticalEmbedding.Coefficients.ComplexStall.selectedBranches_real_dimension",
+    "CriticalEmbedding.Coefficients.retainedBasicParts_disjoint",
+    "CriticalEmbedding.Coefficients.exists_installed_sites_on_flag_program",
+    "CriticalEmbedding.Coefficients.electFullRealTwoAndAllComplexSixteen"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SupportedRelativeHomology.lean": {
+      "bytes": 8046,
+      "git_blob_sha": "9c05377a62a7df563b07132730cc24f120e20a99"
+    },
+    "CriticalEmbedding/Coefficients/OrientationTotalPullback.lean": {
+      "bytes": 4179,
+      "git_blob_sha": "ead94d5718719edb580af0c88380941aa60a849c"
+    },
+    "CriticalEmbedding/Coefficients/MaterialFlagStarRows.lean": {
+      "bytes": 21270,
+      "git_blob_sha": "a348fc49ef127354f3c969d240df27933f2f13a9"
+    },
+    "CriticalEmbedding/Coefficients/ComplexSequentialStalls.lean": {
+      "bytes": 21353,
+      "git_blob_sha": "beae2308c8ed77de3797c0d58f70306ed7da912f"
+    },
+    "CriticalEmbedding/Coefficients/NamedBasicRestriction.lean": {
+      "bytes": 16404,
+      "git_blob_sha": "34d79cba358a4acac698fb3753c1dc5a3b83ce51"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenSiteMasks.lean": {
+      "bytes": 14075,
+      "git_blob_sha": "e8ef6f18e12c20ecd519bd8b1f68dd9e758c87db"
+    },
+    "CriticalEmbedding/Coefficients/CompactSparseElection.lean": {
+      "bytes": 27985,
+      "git_blob_sha": "6be08c9b2f5fef845c7fbe60384e6ff7f3148a81"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SupportedRelativeHomology CriticalEmbedding.Coefficients.OrientationTotalPullback CriticalEmbedding.Coefficients.MaterialFlagStarRows CriticalEmbedding.Coefficients.ComplexSequentialStalls CriticalEmbedding.Coefficients.NamedBasicRestriction CriticalEmbedding.Coefficients.RewrittenSiteMasks CriticalEmbedding.Coefficients.CompactSparseElection",
+      "exit_code": 1,
+      "duration_sec": 20.19,
+      "output_bytes": 376245
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 38.89
+}
