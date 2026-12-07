@@ -994,6 +994,135 @@
       "actual_type": null,
       "actual_axioms": null,
       "actual_native_exit": null
+    },
+    {
+      "id": "T3.09.HG1.R",
+      "parent": "T3.09.HG1 / WSR1.RC actual refined Hessian input",
+      "file": "RefinedSmoothedComparisonHessianJets.lean",
+      "kind": "same-actual-smoothed-comparison-refined-hessian-producer",
+      "claim": 7473569432,
+      "status": "phase1-registered-no-body-no-native",
+      "planned_public_names": [
+        "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+      ],
+      "public_constants_added": 0,
+      "contract_bytes": 2592,
+      "contract_sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+      "contract_git_blob": "7cd680656dd93238252d35119cb3440396e58664",
+      "phase1_archive": "verification/refined-smoothed-hessian-phase1-01",
+      "dependencies": [
+        "T3.09.HG1",
+        "Convergence.Smoothing.chartSmoothing_displacement_high_gain",
+        "Convergence.Smoothing.atlasTaylorWindow_spec",
+        "Convergence.smoothedCorrectionPair",
+        "Convergence.Smoothing.chartSmoothing_contMDiff",
+        "Convergence.Smoothing.nativeChart_mem_maximalAtlas",
+        "Convergence.Smoothing.nativeChart_symm_apply",
+        "Installation.nativePosition",
+        "Installation.ShapeResponse.rawHessian",
+        "Mathlib.norm_iteratedFDeriv_fderiv"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.HG1.R.1",
+          "goal": "Select the grade-zero HG1 witness and one positive finite upper price before B and all future operation data",
+          "dependencies": [
+            "T3.09.HG1",
+            "finite nonnegative sums of atlasJetCost and kernelJetBudget"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.2",
+          "goal": "Identify the same u=w-w(0) from the true correction pair, physical multiplier and native-position divisor; obtain smooth w only on O",
+          "dependencies": [
+            "smoothedCorrectionPair",
+            "nativePosition",
+            "nativeChart_symm_apply",
+            "nativeChart_mem_maximalAtlas",
+            "chartSmoothing_contMDiff"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.3",
+          "goal": "At every legal y, shift two derivatives from the actual rawHessian and remove the positive-order derivative of w(0)",
+          "dependencies": [
+            "T3.09.HG1.R.2",
+            "norm_iteratedFDeriv_fderiv",
+            "iteratedFDeriv_sub_apply",
+            "iteratedFDeriv_const_of_ne"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.4",
+          "goal": "Pay j=0, including J=0, from HG1 grade zero at sigma=b with observer bounds restricted to order two",
+          "dependencies": [
+            "T3.09.HG1.R.1",
+            "T3.09.HG1"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.5",
+          "goal": "For j=k+1 use the true tau/2,tau buffers and unchanged high gain; cancel b^k*(b^-1)^k, including j=1 and B=0",
+          "dependencies": [
+            "T3.09.HG1.R.1",
+            "T3.09.HG1.R.3",
+            "atlasTaylorWindow_spec",
+            "chartSmoothing_displacement_high_gain"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.6",
+          "goal": "Expose one named all-grade numerical table for the actual u; later choose B=rho for Hu=K*rho while keeping the other genuine row inputs separate",
+          "dependencies": [
+            "T3.09.HG1.R.4",
+            "T3.09.HG1.R.5"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.R.7",
+          "goal": "After this phase's main publication and dual actual POST, implement unchanged head, then perform real strict/Lake/import/full-type/standard-axiom verification in the authorized original domain",
+          "dependencies": [
+            "T3.09.HG1.R.6",
+            "original execution-domain and reviewed source-view evidence"
+          ],
+          "native_status": "NOT_RUN"
+        }
+      ],
+      "retained_inputs": [
+        "same model/manifold parameters and M0,J,L,P,T before K",
+        "B>=0, positive s and mu, 0<b<=1, positive tau and 2*b<=tau",
+        "same finite partition, maximal atlas, cutoffs and actual plateaus",
+        "actual W smooth with C3 table on outer atlasTaylorWindow",
+        "same arbitrary F and tensor D, exact pair/Fbar/f/fbar/u bindings",
+        "legal open observation O, active count<=L, partition/transition tables through J+2"
+      ],
+      "derived_inputs": [
+        "u=w-w(0) without extra regularity of F or D or center in O",
+        "same rawHessian derivative norm equals order j+2 of w",
+        "zero order reused from public HG1 at sigma=b",
+        "retained b^(j-1) high-gain weight with true source factor B"
+      ],
+      "output": "One K>0 before B and all future operation data, giving b^(j-1)*||D^j(rawHessian u)||<=K*B for every j<=J and y in O",
+      "preserved_boundary_cases": [
+        "J=0",
+        "j=0,1",
+        "B=0",
+        "empty O",
+        "center outside O",
+        "mu>0 without upper bound"
+      ],
+      "remaining_obligations": [
+        "actual source proof and native validation of this head and original HG1",
+        "same-operation installation of the refined table as Hu=K*rho",
+        "remaining Hf,old-column,old-row and first-jet/shape-floor hypotheses",
+        "complete normal-coordinate array, actual forcing/image/mean and global endpoints",
+        "exact Theorem1"
+      ],
+      "canonical_file_present": false,
+      "proof_body_started": false,
+      "native_execution_count": 0,
+      "actual_type": null,
+      "actual_axioms": null
     }
   ],
   "additional_claims": [
@@ -1008,7 +1137,8 @@
     7464743439,
     7465193850,
     7465852355,
-    7472818205
+    7472818205,
+    7473569432
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",

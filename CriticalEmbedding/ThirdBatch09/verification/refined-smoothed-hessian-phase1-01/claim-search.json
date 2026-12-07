@@ -1,0 +1,22 @@
+{
+  "count": 1025,
+  "latest": 7473497379,
+  "ordered_ids_sha256": "ea9d9148f40b3803cb557107dfc6919e81057b005f367747d12980c2b6893c81",
+  "terms": [
+    {
+      "term": "exists_smoothed_comparison_refined_hessian_jets",
+      "ids": []
+    },
+    {
+      "term": "RefinedSmoothedComparisonHessianJets.lean",
+      "ids": []
+    },
+    {
+      "term": "T3.09.HG1.R",
+      "ids": []
+    }
+  ],
+  "source_scope": "Full registered comment bodies plus actual owned DAG and bounded relevant source inventory; incomplete code index excluded",
+  "utc": "2026-12-07 06:11:23 UTC",
+  "main": "6df4d777078b31f40b1b61c51a8892add6c36872"
+}

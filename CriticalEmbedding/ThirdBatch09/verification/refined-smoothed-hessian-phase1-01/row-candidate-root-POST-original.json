@@ -1,0 +1,152 @@
+{
+  "event": "T3.09.WSR1.RC root actual fresh full POST",
+  "utc": "2026-12-07 06:05:35 UTC",
+  "commit": "6df4d777078b31f40b1b61c51a8892add6c36872",
+  "sole_parent": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "observed_main": "6df4d777078b31f40b1b61c51a8892add6c36872",
+  "root": "436ead89af96079f593ed9d09f0baaeeb6ce2b32",
+  "CE": "dfcb307357f61cf968f421df356d5ee7120d142e",
+  "owned": "62eb78cd5872a71c5929b73f49eae553e422817f",
+  "verification": "45851c14c82483054b351d92d9464ca1bc9b9bdb",
+  "archive": "222cf76979086ad666f7ef4cd9eb7d4b706a2167",
+  "actual_guarded_update": {
+    "args": {
+      "repository_full_name": "yang-wc25/global-isometric-embedding-lean",
+      "branch_name": "main",
+      "expected_sha": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+      "force": false,
+      "sha": "6df4d777078b31f40b1b61c51a8892add6c36872"
+    },
+    "tool_result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    },
+    "immediate_ref": "6df4d777078b31f40b1b61c51a8892add6c36872"
+  },
+  "operations": {
+    "create_tree": 1,
+    "create_commit": 1,
+    "actual_ref_update": 1
+  },
+  "fresh_full_GET": {
+    "payload_files": 24,
+    "bytes": 567264,
+    "trees": 9,
+    "commits": 2,
+    "parent_documents": 6,
+    "claim": 1,
+    "main": 1,
+    "total_calls": 43,
+    "all_exact_UTF8_Git_SHA256": true
+  },
+  "manifest": {
+    "bytes": 7354,
+    "sha256": "245393cbd8855888915cc96303fbc23d09d564fd93a38bf95720827e96cd8b61",
+    "git_blob": "18356d018344e1b063cb09d36e36253c7da4957a"
+  },
+  "scope": {
+    "unchanged_root_siblings": 12,
+    "unchanged_CE_siblings": 29,
+    "unchanged_old_archives": 16,
+    "archive_files": 18,
+    "archive_bytes": 75309
+  },
+  "append_only": [
+    {
+      "file": "README.md",
+      "old_bytes": 20245,
+      "append_bytes": 924,
+      "new_bytes": 21169
+    },
+    {
+      "file": "BLUEPRINT.md",
+      "old_bytes": 100056,
+      "append_bytes": 1285,
+      "new_bytes": 101341
+    },
+    {
+      "file": "INTERFACES.md",
+      "old_bytes": 66761,
+      "append_bytes": 924,
+      "new_bytes": 67685
+    },
+    {
+      "file": "AUDIT.md",
+      "old_bytes": 142510,
+      "append_bytes": 1770,
+      "new_bytes": 144280
+    },
+    {
+      "file": "REUSE.md",
+      "old_bytes": 108707,
+      "append_bytes": 1342,
+      "new_bytes": 110049
+    }
+  ],
+  "dependencies": {
+    "before_bytes": 46412,
+    "after_bytes": 47431,
+    "only_original_WSR1_RC_node_updated": true,
+    "reverse_exact_all_old_bytes": true,
+    "total_nodes": 24,
+    "no_new_claim": true
+  },
+  "content": {
+    "frozen_header_bytes": 1595,
+    "canonical": {
+      "bytes": 7600,
+      "lines": 133,
+      "sha256": "f58c8a8d54c0083d3683e6d82ea770ab1e0e0d28e0b44595c3258eaea84ea822",
+      "git_blob": "6e88930148ba8fe290c936dfa068267e3dea130d"
+    },
+    "query": {
+      "bytes": 7916,
+      "lines": 140,
+      "sha256": "989537c9d63cbc051fde45006a96459499fb309d689b36125aa617954799ebcf",
+      "git_blob": "39106f4331637b1c0f4bef0c9894de314b54d03b"
+    },
+    "same_body_reverse_exact": true,
+    "source_review": "complete source, not Lean parsing",
+    "independent_source_review": {
+      "bytes": 2890,
+      "sha256": "1b0d38235b774ce448b425f433a737e65b1c815ecdda518b0cdb2868d67bf4fa",
+      "git_blob": "37eefa77ae6e5ca4ece641cbf7223de023b68b54"
+    },
+    "original_phase1_records": 4,
+    "original_phase1_record_bytes": 20891,
+    "phase1_release_fields_serialized_not_original_presentation": true,
+    "claim_id": 7472818205,
+    "claim_bytes": 8682,
+    "claim_sha256": "45fb4c91d02bc1373c25ce88e8601ff557180251bdf2db86d0911b8cc43c8c60"
+  },
+  "source_provenance": {
+    "new_full_Mathlib_GET": 3,
+    "new_full_source_bytes": 168006,
+    "reused_project_and_candidate_entries": 8,
+    "reused_source_bytes": 61762,
+    "recursive_compiled_closure": false,
+    "new_source_GET_this_POST": 0
+  },
+  "independent_actual_POST": "AWAITED at this root receipt; actual independent post will be preserved separately",
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "canonical_Lean_added": 0,
+  "public_names_added": 0,
+  "native_runs": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "old_execution": {
+    "Lean89980_exit": "UNKNOWN",
+    "wrapper30241_exit": "UNKNOWN",
+    "lock_release": "UNOBSERVED"
+  },
+  "Theorem1": "OPEN"
+}

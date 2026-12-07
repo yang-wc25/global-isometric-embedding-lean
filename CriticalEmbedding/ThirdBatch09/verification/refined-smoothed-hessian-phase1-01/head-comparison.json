@@ -1,0 +1,23 @@
+{
+  "original_HG1_file": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+  "original_head": {
+    "bytes": 2865,
+    "sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
+    "git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc"
+  },
+  "result": {
+    "bytes": 2592,
+    "lines": 45,
+    "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+    "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+  },
+  "exact": true,
+  "changes": [
+    "Replace the six old imports with the one HG1 consumer import",
+    "Change only the theorem binding name",
+    "Remove the independent positive sigma binder",
+    "Remove only sigma<=b",
+    "Replace the JetBudget conclusion with the all-grade refined numerical table"
+  ],
+  "unchanged": "All other binders, premises and actual-operation let fields are literal matches."
+}

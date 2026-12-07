@@ -1,0 +1,15 @@
+# HG1.R dependency leaves for the named source-level proposal
+
+Head: exists_smoothed_comparison_refined_hessian_jets, 2592 UTF-8 bytes, SHA-256 5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924. One import of SmoothedComparisonHessianJets. No implementation or native result.
+
+1. Price the finite grade. Use exists_smoothed_comparison_hessian_jetBudget at grade 0 with the given M0,L,P,T to obtain K0>0 before any source price B, widths, atlas or fields. For 1<=j<=J set G(j)=atlasJetCost L P T (j+2) times kernelJetBudget volume (smoothingKernel n M0) (j-1). Take K=1+K0+sum_{1<=j<=J}max(0,G(j)). This one K dominates K0 and each required G(j). No cardinality of a future partition occurs in K.
+
+2. Identify the actual field. After the operation inputs, set w=pair.1 composed with ob.symm. SmoothedCorrectionPair:43 and NativeChartTransitions:35 identify u with w-w(0) as maps: the physical multiplier s*mu and the position divisor s cancel, then mu cancels with its inverse. Both s and mu are positive. The value w(0) is a constant even when 0 is outside the open observation window. F and the tensor D are arbitrary. Obtain smoothness of w on O from chartSmoothing_contMDiff and the actual native atlas chart. No norm or derivative of D, or regularity of F, is needed.
+
+3. Transfer derivatives on O. ShapeResponse.rawHessian is the second ordinary Frechet derivative. Apply norm_iteratedFDeriv_fderiv twice and remove the constant in the positive derivative of order j+2. At every y in O the norm of D^j(rawHessian u) equals that of D^(j+2)w. This uses the same center, chart and pair as leaf 2.
+
+4. Order zero uses leaf 1 directly. Instantiate HG1 at grade 0 and sigma=b, on the same data; restrict observer hypotheses from J+2 to 2. Its zero-order weighted inequality has weight one and price K0*B. It supplies the new j=0 assertion after K0<=K and B>=0, including J=0.
+
+5. Positive orders use leaves 1-3. Write j=k+1. AtlasTaylorWindows:24 gives inner and outer windows at tau/2 and tau, the active-center membership, outer plateau and segment; use its endpoint t=1 with 2b<=tau. ChartDisplacementGain:46 at k gives the order 3+k=j+2 derivative of the observed chartSmoothing bounded by G(j)*B*(b^-1)^k. Multiplication by b^k cancels exactly for b>0. At j=1 both powers are zero. B=0 needs no division, and mu has no upper bound in this result.
+
+6. A later caller picks B=rho and instantiates this one theorem on its actual operation to get the refined Hess u table through J at price K*rho. The remaining baseline, column and forcing inputs stay with their respective producers. HG1's ordinary JetBudget still supplies its own differentiability component. A future strict check must verify grade-0 binder coercions and sigma=b, definitionally matched native charts, 3+k=(k+1)+2 and cancellation of the natural powers before printing the named type and axioms. No auxiliary public declaration is required.

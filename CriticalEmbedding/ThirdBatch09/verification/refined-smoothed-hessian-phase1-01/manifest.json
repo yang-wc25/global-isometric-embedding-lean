@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "node": "T3.09.HG1.R",
+  "claim": 7473569432,
+  "status": "PHASE1_REGISTERED_NO_BODY",
+  "scope": "CriticalEmbedding/ThirdBatch09 only",
+  "source_baseline": "6df4d777078b31f40b1b61c51a8892add6c36872",
+  "manifest_self_excluded": true,
+  "payload_nonself_files": 21,
+  "payload_nonself_bytes": 310253,
+  "archive_nonself_files": 17,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/README.md",
+      "bytes": 1298,
+      "sha256": "6149dd82d0c6cda68da58cdfd79be7d887501e75589c38e188bb5976d5d8e2c4",
+      "git_blob": "3b13b2ca1c3b12b2b6d73f571a68a4a67506bafc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/interface.lean.txt",
+      "bytes": 2592,
+      "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+      "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/upstream-HG1-head.lean.txt",
+      "bytes": 2865,
+      "sha256": "48b38d418f17b098c83cb5f7b5b7d745203dbd595f60a45c6e1562ef4e657dbc",
+      "git_blob": "cf9e9d5e4b8350d34e69f653c78fe1bd05b566fc"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/dependency-micrograph.json",
+      "bytes": 5004,
+      "sha256": "30ff43e77fbb26d6bd937a6c6ed9a95e12565542c6dddc72bc4ef5ec6eef1345",
+      "git_blob": "a3ab2a801e34b52c6175b0dfa4858ce9f7485723"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/author-micrograph-original.txt",
+      "bytes": 2927,
+      "sha256": "7c57a7c857bfbe285b984b59e557351d8f20ded366b77c16bc505d991dd2883f",
+      "git_blob": "01ea38cd5fc13cf31ca8e7b21206c9cfb229f5d8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/root-interface-review.md",
+      "bytes": 8472,
+      "sha256": "ae2bc28ebc52cb603b9af3f94708a1aa2227d99a7cf86b8bb20c192d6c57d6c6",
+      "git_blob": "c28f100419e42c779fb062977aac8c807d3f036f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/reuse-review-original.txt",
+      "bytes": 2682,
+      "sha256": "f2436b5dbf2a9aac2238091f808a88d3e1c681a56913701571fb6e66f3cf2c52",
+      "git_blob": "d851bd871be30699ef7cb3fb95ce17c375c2017c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/independent-interface-review-original.txt",
+      "bytes": 2806,
+      "sha256": "1092eed0037902dce00b13c2481c9e137b139c3be8723d6e5d33bea617845d83",
+      "git_blob": "470636a67bd15efec48a2bafd669eed4f046e18a"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/head-comparison.json",
+      "bytes": 862,
+      "sha256": "cf98714bfedeafac449d0cb4caacc2b28b4830fef6cdcd8ecc7342ab5132869a",
+      "git_blob": "869967a120b964768cb79cc9eee323c4bef1a96c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/source-identities.json",
+      "bytes": 9270,
+      "sha256": "f64699f5febb15247b65b64d0c5b47eae67d84557de8d945e01a6c959b61440e",
+      "git_blob": "3866b02cc9067eb9f7bf79ad0ede731937cc29ae"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/native-verification-plan.json",
+      "bytes": 2720,
+      "sha256": "a7af4faddf622d4e35ce3d899b62426105b786587b8a5142fad31557e3d1d8e6",
+      "git_blob": "8452383504f1742c71101d6317de1d60b10d6fec"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/claim-body-original.md",
+      "bytes": 7011,
+      "sha256": "60080181da480596116b22f1cf28ae7a21e29b31269cd74a5991e1039df92e2f",
+      "git_blob": "5d1f04b228b34acffafdbb8438b82c174a73b1a9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/claim-search.json",
+      "bytes": 627,
+      "sha256": "73578d14e2cf8d66b4eca9fa036d5a7d1c41ea111549247a23a368f8fcc26473",
+      "git_blob": "e87eb0059a1b8ed82db6bff02ec282d3622dc4f4"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-root-PRE-original.json",
+      "bytes": 3674,
+      "sha256": "6f155f89291b2063c9e42a795af4a5ad289ef4c4933652e6ceade2ec8e35655a",
+      "git_blob": "6d0d0053099cf672a7159d6273f45f67d1068778"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-independent-PRE-original.json",
+      "bytes": 1501,
+      "sha256": "71f118f8291d56c4ae2bb15266b27e9be07bccfa9ef21cc17f5db00617c72642",
+      "git_blob": "3da23d6bff2ff8058d3979ef9b12e6f9a2875279"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-root-POST-original.json",
+      "bytes": 4433,
+      "sha256": "2f451325142e2cba6156086167bb7bc6dc875d4cfedb7f544aea883b7ed28568",
+      "git_blob": "9bdd82bab0ec18d980fffc6d950784b295e99823"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-phase1-01/row-candidate-independent-POST-original.json",
+      "bytes": 1629,
+      "sha256": "1490823cf7b34c042a8b097d69422b3c8af3ec44e99a34d4a08778cac007ac1e",
+      "git_blob": "2f8429ceb4773d5f03c4ef8c12e153a5b5f19c88"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/README.md",
+      "bytes": 22217,
+      "sha256": "0ee767b9612348f43014484f0f0fbdf7c0a2bf43029f2b1721acf20399e5e5ec",
+      "git_blob": "10cd52ca5714e0d52904f0bbed4a5b553ea1448b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+      "bytes": 103525,
+      "sha256": "ab8c2e8ef0eb2e7318f4bd98d20980fde11ed2b4c91373eff91db3f5ff3e09ef",
+      "git_blob": "7d521d41507274395cd4dcd9886e0e8f64da0b50"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+      "bytes": 71170,
+      "sha256": "eabdc9af3cc0befa40b4667f2be4ff58d02092f9ff73390d4519a3cdd5195cce",
+      "git_blob": "777d892b7a4c95d3b6037f3d2963b0bafb229e09"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+      "bytes": 52968,
+      "sha256": "721b1ecedc557edb93b1d8d41756784b4e4656a79f7f2fe09a3427500d9f08ab",
+      "git_blob": "73ef53f291c81bb5192cc8074f8eb0c2f50cf561"
+    }
+  ],
+  "planned_public_names": [
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+  ],
+  "canonical_lean_files_added": 0,
+  "public_constants_added": 0,
+  "proof_bodies_started": 0,
+  "native_execution_count": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "theorem1": "OPEN",
+  "preservation": "README, BLUEPRINT and INTERFACES append only; dependencies adds one node and one additional claim. All 24 earlier nodes and all other dependency fields unchanged; all existing archives and foreign paths preserved.",
+  "body_gate": "Explicit root release only after this actual main publication and root/independent fresh full POST."
+}

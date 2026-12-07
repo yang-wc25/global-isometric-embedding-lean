@@ -432,3 +432,21 @@ After the c260 phase-one publication, dual actual full POST and the 05:42:16 UTC
 The proof derives price signs at the final x∈O, uses t^p=b and η=t^(p−1), pays p+1 first-array order by the exact Hessian norm shift, obtains Q=2^p K V through CLM evaluation and same-field germs, and takes WSR1's p-th component. Every factor in Rold+2^p Q Hf+2^p(V+Q)Hu is preserved. Only C^p is required of ν. Empty O, p=1 and b=1 survive unchanged.
 
 The conditional row estimate still needs all four genuine tables. The next source investigation concerns the existing unrelaxed HG1 smoothing gain for Hu; it is not a new claim or body release in this checkpoint. Full array, strength/slots, old floor, same endpoints and forcing/image/mean obligations retain their original owners. A source review does not discharge any native gate or Theorem 1.
+
+## T3.09.HG1.R — actual smoothing gain retained at the Hessian
+
+This is the next complementary child of the existing HG1 branch, registered at 7473569432. It prepares one reusable named corollary in `RefinedSmoothedComparisonHessianJets.lean`; it neither changes the original ordinary JetBudget producer nor reimplements the smoother. The phase-one head is 2592B, SHA256 5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924. Archive: `verification/refined-smoothed-hessian-phase1-01/`.
+
+| Leaf | Depends on | Exact obligation |
+|---|---|---|
+| R.1 | HG1 at grade zero; finite sums | Choose K₀ and a common positive K before B and future operation data. |
+| R.2 | true pair, nativePosition/chart, chartSmoothing_contMDiff | Identify actual u=w−w(0) and smooth w on O without assumptions on F,D or 0∈O. |
+| R.3 | R.2; derivative norm shift and constants | Identify D^j rawHessian u with order j+2 of the same w in norm. |
+| R.4 | R.1; HG1 grade zero | Pay j=0 with σ=b and observer tables restricted to order two, including J=0. |
+| R.5 | R.1–R.3; actual windows and high_gain | For j=k+1 use order 3+k≤J+2 and cancel b^k(b⁻¹)^k, preserving B=0 and j=1. |
+| R.6 | R.4,R.5 | Expose the all-grade numerical table; later use B=ρ for Hu=Kρ. |
+| R.7 | completed R.6 plus original authorized runtime | Real strict/Lake/import and full named type/standard-axiom checks; currently UNRUN. |
+
+The same implicit model/manifold and M₀,J,L,P,T precede K. Keep all maximal-atlas, cutoff, W C³, active-count and observer assumptions, positive s/μ, 0<b≤1 and 2b≤τ. The statement permits empty O, arbitrary baseline F and tensor D, and a center outside O. Its natural j−1 makes orders zero and one unweighted. It does not add μ≤1 or s≤1, provide the other three old tables, prove the old floor or force the normal image/mean conditions. HG1 still supplies its separate regularity component. The prior WSR1.RC anonymous check is not a named API.
+
+Only the no-body interface is presently frozen; no implementation begins until this publication's dual actual full POST and root release. The original 24 nodes, shared DAG and native gates retain their status.

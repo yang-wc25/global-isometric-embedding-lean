@@ -1161,3 +1161,57 @@ The natural subtraction j−1 includes unweighted j=0,1. K precedes V,Rold,b,μ 
 The phase-one 1595-byte interface above is the exact prefix of the 7600-byte source in `verification/refined-shape-row-candidate-01/RefinedShapeRowChecks.lean.txt`. No head edit occurred. The implementation remains one anonymous example, zero new public names and zero in-source print directives. It adds the 6005-byte proof-and-context-closing suffix after the frozen head.
 
 The separate 7916-byte query changes only byte interval [404,411) from `example` to a private theorem binding and inserts a 281-byte six-command query block at renamed-text offset 7596. Reverse deletion of [7596,7877) and restoration of [404,446) returns all 7600 original bytes. `same-body-query.json` records exact identities and proof intervals. Actual full printed type, standard-axiom sets and successful native exits are still null; the private query is a prepared check, not a public interface.
+
+## T3.09.HG1.R — one named refined Hessian corollary (phase one)
+
+Registered at 7473569432. The following complete 2592-byte fragment is the fixed no-body contract for `RefinedSmoothedComparisonHessianJets.lean`; it adds no installed declaration yet. Source SHA256 5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924; Git7cd680656dd93238252d35119cb3440396e58664.
+
+```lean
+import CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets
+
+noncomputable section
+open Set Metric Bundle Manifold IsManifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+namespace CriticalEmbedding.ThirdBatch09
+open Convergence Convergence.Smoothing Installation Installation.NativeAccelerationJets
+open Correction.Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "IM" => 𝓘(ℝ, X)
+local notation "IY" => 𝓘(ℝ, Y)
+
+theorem exists_smoothed_comparison_refined_hessian_jets
+    (M₀ J L : ℕ) (P T : ℝ) (hP : 0 ≤ P) (hT : 0 ≤ T) :
+    ∃ K : ℝ, 0 < K ∧ ∀ B : ℝ, 0 ≤ B →
+      ∀ (s : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →
+        0 < τ → 2*b ≤ τ →
+      ∀ (ι : Type*) [Fintype ι] (part : SmoothPartitionOfUnity ι IM M univ)
+        (e : ι → OpenPartialHomeomorph M X), (∀ i, e i ∈ maximalAtlas IM ∞ M) →
+        part.IsSubordinate (fun i ↦ (e i).source) →
+      ∀ θ : ι → X → ℝ, (∀ i, ContDiff ℝ ∞ (θ i)) → (∀ i, HasCompactSupport (θ i)) →
+        (∀ i, tsupport (θ i) ⊆ (e i).target) →
+        (∀ i, ∀ x ∈ tsupport (part i), EqOn (θ i) (fun _ ↦ 1) (ball (e i x) τ)) →
+      ∀ F W : M → Y, ContMDiff IM IY ∞ W →
+        (∀ i, ∀ k ≤ 3, ∀ z ∈ atlasTaylorWindow part e i τ,
+          ‖iteratedFDeriv ℝ k (W ∘ (e i).symm) z‖ ≤ B) →
+      ∀ (D : SymmetricTensorSection (I := IM) (M := M)) (d : OpenPartialHomeomorph M X),
+        d ∈ maximalAtlas IM ∞ M → ∀ (c : X) (O : Set X), IsOpen O →
+      let ob := nativeChart d c s
+      O ⊆ ob.target → (∀ y ∈ O, (part.fintsupport (ob.symm y)).card ≤ L) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k ≤ J+2,
+          ‖iteratedFDeriv ℝ k ((part i) ∘ ob.symm) y‖ ≤ P) →
+        (∀ y ∈ O, ∀ i ∈ part.fintsupport (ob.symm y), ∀ k, 1 ≤ k → k ≤ J+2 →
+          ‖iteratedFDeriv ℝ k ((e i) ∘ ob.symm) y‖ ≤ T^k) →
+      let pair := smoothedCorrectionPair M₀ b part e θ W D
+      let Fbar : M → Y := fun x ↦ F x + ((s : ℝ)*μ) • pair.1 x
+      let f := nativePosition (F ∘ (d.symm : X → M)) c s
+      let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) c s
+      let u : X → Y := μ⁻¹ • (fbar - f)
+      ∀ j ≤ J, ∀ y ∈ O,
+        b ^ (j-1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian u) y‖ ≤ K * B
+```
+
+Apart from import/name, removal of σ and σ≤b, and the refined numerical conclusion, all old HG1 binders and actual-operation let fields match literally. The output retains true K*B with K selected before B and later data. j=0 uses HG1 grade zero; j=k+1 uses the public unrelaxed smoothing gain and the same u=w−w(0). No auxiliary public name or stronger operation premise is planned. Actual proof, type and axioms are pending; this phase's main and dual full POST gates must precede body work.
