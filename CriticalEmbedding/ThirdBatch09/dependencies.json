@@ -2878,7 +2878,8 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.zeroMeanResponse",
         "CriticalEmbedding.Endpoint.NormalMeanChart.materialMeanDifference_zero_eq_affine",
         "CriticalEmbedding.Endpoint.MaterialPrimaryTable.zeroDifference_forcingJet_of_offset_response",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
+        "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2891,7 +2892,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "eleven canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "twelve canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2905,16 +2906,16 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The six existing upstream targets must be repaired by their owners; then actually compile MTJ1 and execute the six named type/axiom queries",
-        "Actual quartic packets use the same smoothed pair.2, not the incoming originalTransferDemand: supply its actual smoothness and same-window high-order exitGainPrice table",
-        "The degree-zero full-domain price restricts directly to the existing physical grid body, but a single-stage fee depending on G/T/history does not discharge the stage's previously purchased primitive bound",
-        "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs",
-        "PrescribedMetricTarget and whole repository build remain OPEN"
+        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all twelve named queries. The original failed native receipt is preserved.",
+        "The actual smoothed pair.2 tensor producer is implemented with the same-window high-order exitGainPrice table, but remains unverified until native compilation.",
+        "Supply the original finite-test Coefficients with actual same-window density/center/label identities, and the uniform primitive inequality before a later varying G-family; fixed-family price existence does not establish that quantifier order.",
+        "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs.",
+        "PrescribedMetricTarget and the whole repository build remain OPEN."
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 26843,
-        "lines": 537,
+        "chars": 32058,
+        "lines": 625,
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
@@ -2990,7 +2991,7 @@
         "explicit_pol": "Both private native-integral and leading-price helpers explicitly bind the same G and pol; pol is not inferred from a conclusion omitting it."
       },
       "physical_target_producer_extension": {
-        "status": "phase-one exact physical-step interface frozen before implementation; same MTJ1 path",
+        "status": "canonical body implemented after exact interface freeze; independently source-reviewed, native compile pending",
         "public_name": "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
         "lean_signature": "theorem physicalMixedSite_demand_forcingJet_on_normalGrid\n    {n k : ℕ} {M ι κ : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M] [CompactSpace M]\n    [Fintype ι] [DecidableEq ι]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (A : BufferedScalarAtlas ι n M) (win : MixedPriceGeometry A)\n    (c : ι → E n) (s : {x : ℝ // 0 < x}) (hs : (s : ℝ) ≤ 1)\n    (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)\n    (Fstar : M → E (criticalDim n))\n    (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)\n    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)\n    (r m depth : ℕ) (fine : ℝ) (hFine : 0 ≤ fine)\n    (smallFine : 2 * fine ≤ blockExponent r / 4096)\n    (p : PhysicalIterationState (n := n) (M := M))\n    (R α ρ : ℝ) (exponent : (B r).ε = blockExponent r / 2048)\n    (standard : PhysicalIterationStandard A c s hs B g Fstar ((s : ℝ) * μ) r p)\n    (source : PhysicalCorrectionOrderAt A c s B g Fstar μ R α ρ r\n      (quarticFeedbackOrder m depth) p)\n    (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ)\n    (l : Fin 2) (i : ι) (o : ι → E n) (gridWidth : {x : ℝ // 0 < x})\n    (cell : Fin n → ℤ) (Fchart : M → E (criticalDim n)) (slope : ℝ) :\n    let site := physicalMixedSite A win c s hs (B r) g Fstar hF μ hμ hμ₁ r\n      fine hFine smallFine p phase wavelength\n    let v : {x : ℝ // 0 < x} :=\n      ⟨Real.sqrt (p.amplitude ^ blockExponent r),\n        Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩\n    ∀ D : NormalMeanChart S k Fchart (site.chart i) slope,\n      ForcingJet (quarticFeedbackBase m depth l.castSucc + 3) v D.domain\n        (D.domain ∩ physicalGridSourceBody A c s o gridWidth i cell)\n        (chartTensorField (site.chart i) site.demand.val)\n        (exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ)",
         "dependencies": [
@@ -3001,7 +3002,17 @@
           "Original smoothing specification and chartTensorField_contDiffOn provide smoothness on D.domain.",
           "chartComparisonDemand_jet_norm and positive amplitude cancel exactly one h; retain the same exitGainPrice."
         ],
-        "constraints": "Current smoothing order (B r).grade is independent of requested output m; do not identify them. Fchart and slope in D are independent of the original installed Fn and of the physical amplitude. The theorem adds no separate order-adequacy, observation-inclusion, width-ratio or extra ExitObservation premise."
+        "constraints": "Current smoothing order (B r).grade is independent of requested output m; do not identify them. Fchart and slope in D are independent of the original installed Fn and of the physical amplitude. The theorem adds no separate order-adequacy, observation-inclusion, width-ratio or extra ExitObservation premise.",
+        "interface_freeze_commit": "ca7c3c80c49f3327e516952093f80242ccecb32e",
+        "review": "Root plus original audit author and reuse_bridge reviewed same-Q identity, domain, fee, final-pass order and width direction against fixed sources. This is not native compilation or an axiom result.",
+        "implementation": {
+          "tensor": "actual physicalMixedSite.demand = same smoothedCorrectionPair.2",
+          "smooth_domain": "entire original D.domain",
+          "price_domain": "D.domain intersect the original physicalGridSourceBody",
+          "order": "quarticFeedbackBase m depth l.castSucc + 3",
+          "fee": "original exitGainPrice at quarticFeedbackOrder m depth, with one positive amplitude canceled",
+          "width": "sqrt(h^(blockExponent r)) <= original smoothing width by the existing feedback margin"
+        }
       }
     }
   ],
@@ -3169,7 +3180,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "eleven canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "twelve canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

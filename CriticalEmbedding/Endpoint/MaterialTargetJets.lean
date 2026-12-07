@@ -533,4 +533,92 @@ theorem SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests
 
 end FiniteTestGeometry
 
+/-- The actual physical smoothed tensor, on its original normal-grid observation set. -/
+theorem physicalMixedSite_demand_forcingJet_on_normalGrid
+    {n k : ℕ} {M ι κ : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M] [CompactSpace M]
+    [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (A : BufferedScalarAtlas ι n M) (win : MixedPriceGeometry A)
+    (c : ι → E n) (s : {x : ℝ // 0 < x}) (hs : (s : ℝ) ≤ 1)
+    (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+    (Fstar : M → E (criticalDim n))
+    (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fstar)
+    (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1)
+    (r m depth : ℕ) (fine : ℝ) (hFine : 0 ≤ fine)
+    (smallFine : 2 * fine ≤ blockExponent r / 4096)
+    (p : PhysicalIterationState (n := n) (M := M))
+    (R α ρ : ℝ) (exponent : (B r).ε = blockExponent r / 2048)
+    (standard : PhysicalIterationStandard A c s hs B g Fstar ((s : ℝ) * μ) r p)
+    (source : PhysicalCorrectionOrderAt A c s B g Fstar μ R α ρ r
+      (quarticFeedbackOrder m depth) p)
+    (phase : ι → κ → E n → ℝ) (wavelength : ι → κ → ℝ)
+    (l : Fin 2) (i : ι) (o : ι → E n) (gridWidth : {x : ℝ // 0 < x})
+    (cell : Fin n → ℤ) (Fchart : M → E (criticalDim n)) (slope : ℝ) :
+    let site := physicalMixedSite A win c s hs (B r) g Fstar hF μ hμ hμ₁ r
+      fine hFine smallFine p phase wavelength
+    let v : {x : ℝ // 0 < x} :=
+      ⟨Real.sqrt (p.amplitude ^ blockExponent r),
+        Real.sqrt_pos.2 (Real.rpow_pos_of_pos p.positive _)⟩
+    ∀ D : NormalMeanChart S k Fchart (site.chart i) slope,
+      ForcingJet (quarticFeedbackBase m depth l.castSucc + 3) v D.domain
+        (D.domain ∩ physicalGridSourceBody A c s o gridWidth i cell)
+        (chartTensorField (site.chart i) site.demand.val)
+        (exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ) := by
+  classical
+  intro site v D
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let w := p.width * p.amplitude ^ (B r).ε
+  let σ := (s : ℝ) * μ
+  let Fn := installedPosition Fstar p.position σ
+  let Din := originalTransferDemand g Fn σ p.amplitude
+  let Q := smoothedCorrectionPair (B r).grade w atlas.part atlas.chart atlas.cutoff p.position Din
+  have current : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fn :=
+    hF.add (contMDiff_const_rescale p.position p.smooth σ)
+  have inputRegular := incoming_tensor_total_contMDiff g Fn current p.positive.ne' Din
+    (originalTransferDemand_spec g Fn σ p.amplitude p.positive)
+  have outputRegular := (smoothedCorrectionPair_spec (B r).grade w atlas.part atlas.chart
+    atlas.maximal atlas.subordinate atlas.cutoff (fun a ↦ (atlas.regular a).1)
+    (fun a ↦ (atlas.regular a).2.1) (fun a ↦ (atlas.regular a).2.2)
+    p.position p.smooth Din inputRegular).2.2.2
+  have whole := chartTensorField_contDiffOn (atlas.chart i) (atlas.maximal i) Q.2.val outputRegular
+  have smooth : ContDiffOn ℝ ∞ (chartTensorField (site.chart i) site.demand.val) D.domain :=
+    whole.mono D.inside
+  have nonneg : 0 ≤ exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ :=
+    pairGainBudget_nonneg n (B r).grade (quarticFeedbackOrder m depth) (B r).overlap
+      (B r).partitionPrice (B r).transitionPrice 1 ρ
+  have expo : p.incomingExponent + (B r).ε ≤ blockExponent r * (1 / 2 : ℝ) := by
+    linarith only [standard.feedback_margin exponent, physicalFeedbackMargin_pos r]
+  have fit : (v : ℝ) ≤ w := by
+    change Real.sqrt (p.amplitude ^ blockExponent r) ≤
+      p.amplitude ^ p.incomingExponent * p.amplitude ^ (B r).ε
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul p.positive.le, ← Real.rpow_add p.positive]
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le expo
+  refine ⟨smooth, smooth.of_le (by simp), nonneg, ?_⟩
+  intro j hj z hz
+  have seen := (physicalGridSourceBody_spec A c s o gridWidth i cell hs).2.1 hz.2
+  have last := (quarticFeedback_pass_orders m depth l.castSucc (Fin.last depth)).2
+  have order : j ≤ integerReturnGrade (quarticFeedbackBase m depth l.castSucc) depth
+      (Fin.last depth) + 1 := by
+    rw [last]
+    exact hj
+  have raw := (PhysicalCorrectionOrderAt.quartic_feedback_rows hs source l.castSucc i z seen
+    (Fin.last depth)).2.2 j order
+  change w ^ j * ‖iteratedFDeriv ℝ j (fun y ↦ chartComparisonDemand p.amplitude
+    (atlas.chart i) Q.2 y) z‖ ≤
+    p.amplitude * exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ at raw
+  have regular := whole.contDiffAt ((atlas.chart i).open_target.mem_nhds (D.inside hz.1))
+  rw [chartComparisonDemand_jet_norm p.amplitude p.positive.le Q.2 (atlas.chart i) z j
+    (regular.of_le (by simp))] at raw
+  have atWidth : w ^ j * ‖iteratedFDeriv ℝ j (chartTensorField (atlas.chart i) Q.2.val) z‖ ≤
+      exitGainPrice (n := n) (B r) (quarticFeedbackOrder m depth) ρ := by
+    by_contra! bad
+    have strict := mul_lt_mul_of_pos_left bad p.positive
+    rw [mul_left_comm p.amplitude (w ^ j) _] at strict
+    exact (not_lt_of_ge raw) strict
+  change (v : ℝ) ^ j * ‖iteratedFDeriv ℝ j (chartTensorField (atlas.chart i) Q.2.val) z‖ ≤ _
+  exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le fit j)
+    (norm_nonneg _)).trans atWidth
+
 end CriticalEmbedding.Endpoint

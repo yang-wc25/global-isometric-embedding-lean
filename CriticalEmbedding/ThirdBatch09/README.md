@@ -720,3 +720,34 @@ its finite price is needed only on the stated grid body. Cancelling the
 positive amplitude in chartComparisonDemand pays the original exitGainPrice.
 The chart's comparison field and row slope remain independent of the
 original map used to form the incoming residual.
+
+## Canonical actual physical-step tensor producer
+
+The exact twelfth public interface was frozen in
+`ca7c3c80c49f3327e516952093f80242ccecb32e` before its body. Its complete body
+now follows the original eleven exports in the same canonical module:
+625 lines, twelve public exports. The original source prefix, five imports
+and default elaboration budgets are retained.
+
+The proof uses the same physical site's smoothed pair.2. Original
+smoothing regularity gives all-order chart smoothness on D.domain; the
+original final feedback pass supplies base+3 rows on the actual grid
+observation set. The state's existing feedback margin compares the
+coarse width with the actual smoothing width. The positive amplitude
+appears once on each side of the comparison-demand estimate and cancels,
+leaving the original exitGainPrice with no further factor. The comparison
+map and row slope remain independent, and no new order, containment,
+width or extra observation hypothesis has been added.
+
+The original proof author, reuse reviewer and root checked these same-object
+and type correspondences against fixed source. This is source review only:
+the new 625-line source has not yet been compiled, and none of its twelve
+exports has a successful native axiom result. The first six-export run
+remains the recorded upstream failure. All 22 earlier accepted canonical
+nodes retain their existing evidence; no acceptance count changes.
+
+The finite-test coefficient data, common material geometry and early
+uniform primitive inequality remain actual producer obligations. Theorem1
+and the full repository build remain OPEN. Existing B/A owners retain
+their upstream paths while exact repairs and the bounded repair-scope
+request are handled through Issue 3.
