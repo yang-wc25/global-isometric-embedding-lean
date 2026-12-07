@@ -29,6 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -5569,5 +5570,273 @@ theorem finite_even_endpoint_levels_of_compact_regular_interval
     (Subtype.val_injective : Function.Injective (Subtype.val : ↥V → W))
   rw [himage, Set.ncard_union_eq hdisjoint hL hR] at hcount
   exact ⟨hL, hR, hcount.symm ▸ heven⟩
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set TopologicalSpace
+open scoped Manifold ContDiff BigOperators
+
+private theorem signedBoundary_readout_apply {W : Type*} [TopologicalSpace W]
+    [ChartedSpace (EuclideanHalfSpace 1) W] [IsManifold (𝓡∂ 1) ∞ W]
+    (w : W) (v : TangentSpace (𝓡∂ 1) w) :
+    mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) w y) 0) w v =
+      ((tangentSpaceCastModel (𝓡∂ 1) w) v) 0 := by
+  let P : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj 0
+  change mvfderiv (𝓡∂ 1) ((P : EuclideanSpace ℝ (Fin 1) → ℝ) ∘ extChartAt (𝓡∂ 1) w) w v = _
+  rw [mvfderiv_comp_apply (g := (P : EuclideanSpace ℝ (Fin 1) → ℝ))
+    (f := extChartAt (𝓡∂ 1) w) w P.differentiableAt.mdifferentiableAt
+    (mdifferentiableAt_extChartAt (mem_chart_source _ w)) v,
+    mfderiv_extChartAt_self, mvfderiv_eq_fderiv, P.fderiv] <;> rfl
+
+private theorem signedBoundary_exists_outward {W : Type*} [TopologicalSpace W]
+    [ChartedSpace (EuclideanHalfSpace 1) W] [IsManifold (𝓡∂ 1) ∞ W]
+    (w : W) : ∃ v : TangentSpace (𝓡∂ 1) w,
+      mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) w y) 0) w v < 0 := by
+  let e := tangentSpaceCastModel (𝓡∂ 1) w
+  let u := (EuclideanSpace.equiv (Fin 1) ℝ).symm (fun _ ↦ (-1 : ℝ))
+  refine ⟨e.symm u, ?_⟩
+  rw [signedBoundary_readout_apply]
+  change e (e.symm u) 0 < 0
+  rw [e.apply_symm_apply]
+  change (-1 : ℝ) < 0
+  norm_num
+
+private theorem signedBoundary_continuous_one :
+    Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
+      (⟨t, (1 : TangentSpace (𝓡∂ 1) t)⟩ : TangentBundle (𝓡∂ 1) (Set.Icc (0 : ℝ) 1))) := by
+  let f := Set.projIcc (0 : ℝ) 1 zero_le_one
+  let p (t : Set.Icc (0 : ℝ) 1) : TangentBundle 𝓘(ℝ, ℝ) ℝ :=
+    (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).symm ((t : ℝ), (1 : ℝ))
+  have hp₀ : Continuous (fun t : Set.Icc (0 : ℝ) 1 ↦
+      (((t : ℝ), (1 : ℝ)) : ModelProd ℝ ℝ)) := continuous_subtype_val.prodMk continuous_const
+  have hp : Continuous p :=
+    (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).symm.continuous.comp hp₀
+  have hf : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ f (Set.Icc (0 : ℝ) 1) :=
+    contMDiffOn_projIcc (x := (0 : ℝ)) (y := 1)
+  have ht := hf.continuousOn_tangentMapWithin (by simp) uniqueDiffOn_Icc_zero_one.uniqueMDiffOn
+  have hc := ht.comp_continuous hp (fun t ↦ t.property)
+  have hfun : (tangentMapWithin 𝓘(ℝ, ℝ) (𝓡∂ 1) f (Set.Icc (0 : ℝ) 1) ∘ p) =
+      (fun t : Set.Icc (0 : ℝ) 1 ↦
+        (⟨t, (1 : TangentSpace (𝓡∂ 1) t)⟩ : TangentBundle (𝓡∂ 1) (Set.Icc (0 : ℝ) 1))) := by
+    funext t
+    change (⟨Set.projIcc (0 : ℝ) 1 zero_le_one (t : ℝ),
+      mfderivWithin 𝓘(ℝ, ℝ) (𝓡∂ 1) (Set.projIcc (0 : ℝ) 1 zero_le_one)
+        (Set.Icc (0 : ℝ) 1) (t : ℝ) 1⟩ : TangentBundle (𝓡∂ 1) (Set.Icc (0 : ℝ) 1)) = _
+    rw [mfderivWithin_projIcc_one (x := (0 : ℝ)) (y := 1) t.property,
+      Set.projIcc_of_mem zero_le_one t.property]
+  exact hfun ▸ hc
+
+private theorem signedBoundary_interval_pair {W : Type*} [TopologicalSpace W]
+    [ChartedSpace (EuclideanHalfSpace 1) W] [IsManifold (𝓡∂ 1) ∞ W]
+    (o : TangentBundle (𝓡∂ 1) W → ℤ) (ho : ContinuousOn o {p | p.2 ≠ 0})
+    (hscale : ∀ (w : W) (a : ℝ) (v : TangentSpace (𝓡∂ 1) w), a ≠ 0 → v ≠ 0 →
+      o ⟨w, a • v⟩ = (SignType.sign a : ℤ) * o ⟨w, v⟩)
+    (γ : Set.Icc (0 : ℝ) 1 → W) (hγ : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ γ)
+    (hγi : ∀ r, Function.Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) γ r))
+    (hb : γ ⊥ ∈ (𝓡∂ 1).boundary W) (ht : γ ⊤ ∈ (𝓡∂ 1).boundary W)
+    (u0 : TangentSpace (𝓡∂ 1) (γ ⊥)) (u1 : TangentSpace (𝓡∂ 1) (γ ⊤))
+    (hu0 : mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) (γ ⊥) y) 0) (γ ⊥) u0 < 0)
+    (hu1 : mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) (γ ⊤) y) 0) (γ ⊤) u1 < 0) :
+    o ⟨γ ⊥, u0⟩ + o ⟨γ ⊤, u1⟩ = 0 := by
+  classical
+  let J := 𝓡∂ 1
+  let T := Set.Icc (0 : ℝ) 1
+  let ρ (w y : W) : ℝ := (extChartAt J w y) 0
+  let v (r : ↥T) : TangentSpace J (γ r) := mfderiv J J γ r 1
+  let D (r : ↥T) := mvfderiv J (ρ (γ r)) (γ r)
+  let g (r : ↥T) (t : ℝ) := ρ (γ r) (γ (Set.projIcc 0 1 zero_le_one t))
+  have hv (r : ↥T) : v r ≠ 0 := by
+    intro h
+    have h1 : (1 : TangentSpace J r) = 0 := (hγi r) (h.trans (map_zero _).symm)
+    have he := mfderiv_subtypeVal_Icc_one (x := (0 : ℝ)) (y := 1) r
+    rw [h1, map_zero] at he
+    exact (zero_ne_one : (0 : ℝ) ≠ 1) (show (0 : ℝ) = 1 from he)
+  have hpath : Continuous (fun r : ↥T ↦ (⟨γ r, v r⟩ : TangentBundle J W)) :=
+    (hγ.continuous_tangentMap (by simp)).comp signedBoundary_continuous_one
+  have hor : Continuous (fun r : ↥T ↦ o ⟨γ r, v r⟩) := ho.comp_continuous hpath hv
+  have hsame : o ⟨γ ⊥, v ⊥⟩ = o ⟨γ ⊤, v ⊤⟩ :=
+    isPreconnected_univ.constant hor.continuousOn (Set.mem_univ _) (Set.mem_univ _)
+  have hρ (w : W) : MDifferentiableAt J 𝓘(ℝ, ℝ) (ρ w) w := by
+    let π : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 1)
+    have hchart : ContMDiffAt J 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ∞ (extChartAt J w) w :=
+      contMDiffAt_extChartAt
+    exact (π.contDiff.contMDiff.contMDiffAt.comp w hchart).mdifferentiableAt (by simp)
+  have hchain (r : ↥T) : fderivWithin ℝ (g r) T r.val 1 = D r (v r) := by
+    let q : ↥T → ℝ := ρ (γ r) ∘ γ
+    have hh := mfderivWithin_comp_projIcc_one (I := 𝓘(ℝ, ℝ)) (f := q) (w := r)
+    rw [mfderivWithin_eq_fderivWithin] at hh
+    calc
+      _ = mvfderiv J q r (1 : TangentSpace J r) := hh
+      _ = D r (v r) := mvfderiv_comp_apply (f := γ) (g := ρ (γ r)) r (hρ (γ r))
+        ((hγ r).mdifferentiableAt (by simp)) 1
+  have hρzero (w : W) (hw : w ∈ J.boundary W) : ρ w w = 0 := by
+    change extChartAt (𝓡∂ 1) w w ∈ frontier (Set.range (𝓡∂ 1)) at hw
+    rw [frontier_range_modelWithCornersEuclideanHalfSpace] at hw
+    exact (show (0 : ℝ) = (extChartAt J w w) 0 from hw).symm
+  have hmin (r : ↥T) (hr : γ r ∈ J.boundary W) : IsMinOn (g r) T r.val := by
+    have he : Set.projIcc (0 : ℝ) 1 zero_le_one r.val = r := Set.projIcc_of_mem _ r.property
+    have h0 : g r r.val = 0 := by
+      change ρ (γ r) (γ (Set.projIcc (0 : ℝ) 1 zero_le_one r.val)) = 0
+      rw [he]
+      exact hρzero _ hr
+    apply isMinOn_iff.mpr
+    intro t _
+    rw [h0]
+    exact ((chartAt (EuclideanHalfSpace 1) (γ r)) (γ (Set.projIcc 0 1 zero_le_one t))).property
+  have h0T : (0 : ℝ) ∈ T := ⟨le_rfl, zero_le_one⟩
+  have h1T : (1 : ℝ) ∈ T := ⟨zero_le_one, le_rfl⟩
+  have hplus : (1 : ℝ) ∈ posTangentConeAt T 0 := by
+    simpa only [sub_zero] using sub_mem_posTangentConeAt_of_segment_subset
+      ((convex_Icc (𝕜 := ℝ) (0 : ℝ) 1).segment_subset h0T h1T)
+  have hminus : (-1 : ℝ) ∈ posTangentConeAt T 1 := by
+    simpa only [zero_sub] using sub_mem_posTangentConeAt_of_segment_subset
+      ((convex_Icc (𝕜 := ℝ) (0 : ℝ) 1).segment_subset h1T h0T)
+  have hd0 : 0 ≤ D ⊥ (v ⊥) := by
+    rw [← hchain (⊥ : ↥T)]
+    exact (hmin ⊥ hb).isLocalMinOn.fderivWithin_nonneg hplus
+  have hd1 : D ⊤ (v ⊤) ≤ 0 := by
+    have hn : 0 ≤ fderivWithin ℝ (g ⊤) T (⊤ : ↥T).val (-1 : ℝ) :=
+      (hmin ⊤ ht).isLocalMinOn.fderivWithin_nonneg hminus
+    rw [map_neg] at hn
+    rw [← hchain (⊤ : ↥T)]
+    exact neg_nonneg.mp hn
+  have hdim (r : ↥T) : Module.finrank ℝ (TangentSpace J (γ r)) = 1 :=
+    (tangentSpaceCastModel J (γ r)).toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+  obtain ⟨a0, he0⟩ := exists_smul_eq_of_finrank_eq_one (hdim ⊥) (hv ⊥) u0
+  obtain ⟨a1, he1⟩ := exists_smul_eq_of_finrank_eq_one (hdim ⊤) (hv ⊤) u1
+  have hp0 : a0 * D ⊥ (v ⊥) < 0 := calc
+    _ = D ⊥ (a0 • v ⊥) := ((D ⊥).map_smul a0 (v ⊥)).symm
+    _ = D ⊥ u0 := congrArg (D ⊥) he0
+    _ < 0 := hu0
+  have hp1 : a1 * D ⊤ (v ⊤) < 0 := calc
+    _ = D ⊤ (a1 • v ⊤) := ((D ⊤).map_smul a1 (v ⊤)).symm
+    _ = D ⊤ u1 := congrArg (D ⊤) he1
+    _ < 0 := hu1
+  have ha0 : a0 < 0 := lt_of_not_ge (fun h ↦ (not_lt_of_ge (mul_nonneg h hd0)) hp0)
+  have ha1 : 0 < a1 := lt_of_not_ge
+    (fun h ↦ (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos h hd1)) hp1)
+  rw [← he0, ← he1, hscale _ a0 _ ha0.ne (hv ⊥), hscale _ a1 _ ha1.ne' (hv ⊤)]
+  simp only [sign_neg ha0, sign_pos ha1, SignType.coe_neg_one, SignType.coe_one,
+    neg_one_mul, one_mul, hsame, neg_add_cancel]
+
+/-- The sum of the orientation signs of outward vectors on the finite boundary
+of a compact one-manifold is zero. Outwardness uses the inward half-space
+coordinate of the extended chart centered at the boundary point. -/
+theorem finite_signed_boundary_sum_of_compact_one_manifold
+    (W : Type*) [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 1) W]
+    [IsManifold (𝓡∂ 1) ∞ W] [T2Space W] [CompactSpace W]
+    (o : TangentBundle (𝓡∂ 1) W → ℤ) (ho : ContinuousOn o {p | p.2 ≠ 0})
+    (_hsign : ∀ (w : W) (v : TangentSpace (𝓡∂ 1) w), v ≠ 0 →
+      o ⟨w, v⟩ = 1 ∨ o ⟨w, v⟩ = -1)
+    (hscale : ∀ (w : W) (a : ℝ) (v : TangentSpace (𝓡∂ 1) w), a ≠ 0 → v ≠ 0 →
+      o ⟨w, a • v⟩ = (SignType.sign a : ℤ) * o ⟨w, v⟩) :
+    let B := (𝓡∂ 1).boundary W
+    ∃ hB : B.Finite,
+      letI := hB.fintype
+      (∃ u : ∀ w : ↥B, TangentSpace (𝓡∂ 1) w.val, ∀ w,
+        mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) w.val y) 0) w.val (u w) < 0) ∧
+      ∀ u : ∀ w : ↥B, TangentSpace (𝓡∂ 1) w.val,
+        (∀ w, mvfderiv (𝓡∂ 1) (fun y : W ↦ (extChartAt (𝓡∂ 1) w.val y) 0) w.val (u w) < 0) →
+        ∑ w : ↥B, o ⟨w.val, u w⟩ = 0 := by
+  classical
+  intro B
+  have hB : B.Finite := (finite_even_boundary_of_compact_one_manifold W).1
+  refine ⟨hB, ?_⟩
+  letI : Fintype ↥B := hB.fintype
+  constructor
+  · choose u hu using fun w : ↥B ↦ signedBoundary_exists_outward w.val
+    exact ⟨u, hu⟩
+  intro u hu
+  let weight (b : ↥B) := o ⟨b.val, u b⟩
+  let C := ConnectedComponents W
+  letI : LocallyConnectedSpace W := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) W
+  haveI : SecondCountableTopology (EuclideanHalfSpace 1) :=
+    inferInstanceAs (SecondCountableTopology {v : EuclideanSpace ℝ (Fin 1) // 0 ≤ v 0})
+  letI : SecondCountableTopology W :=
+    ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 1) W
+  let U (c : C) : Opens W := ⟨ConnectedComponents.mk ⁻¹' ({c} : Set C),
+    (isOpen_discrete _).preimage ConnectedComponents.continuous_coe⟩
+  have hcomp (c : C) : IsConnected (U c : Set W) ∧ IsCompact (U c : Set W) := by
+    obtain ⟨w, rfl⟩ := ConnectedComponents.surjective_coe c
+    change IsConnected ((ConnectedComponents.mk : W → C) ⁻¹' {ConnectedComponents.mk w}) ∧
+      IsCompact ((ConnectedComponents.mk : W → C) ⁻¹' {ConnectedComponents.mk w})
+    rw [connectedComponents_preimage_singleton]
+    exact ⟨isConnected_connectedComponent, isClosed_connectedComponent.isCompact⟩
+  let hit : Set C := (ConnectedComponents.mk : W → C) '' B
+  let f (b : ↥B) : ↥hit := ⟨ConnectedComponents.mk b.val, ⟨b.val, b.property, rfl⟩⟩
+  letI : Fintype ↥hit := Fintype.ofFinite _
+  have hsum (c : ↥hit) : (∑ b ∈ Finset.univ.filter (fun b : ↥B ↦ f b = c), weight b) = 0 := by
+    letI : ConnectedSpace (U c.val) := isConnected_iff_connectedSpace.mp (hcomp c.val).1
+    letI : CompactSpace (U c.val) := isCompact_iff_compactSpace.mp (hcomp c.val).2
+    obtain ⟨w, hw, hq⟩ := c.property
+    let x : U c.val := ⟨w, hq⟩
+    have hx : x ∈ (𝓡∂ 1).boundary (U c.val) :=
+      (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1) (x := x)).mpr hw
+    obtain ⟨d⟩ : Nonempty (U c.val ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Set.Icc (0 : ℝ) 1) := by
+      rcases MathlibExt.Geometry.Manifold.OneDimensionalWanted.compact_connected_one_manifold_with_boundary_classification
+        (U c.val) with ⟨d⟩ | hi
+      · have hd : d x ∈ (𝓡 1).boundary Circle := by
+          rw [← d.image_boundary (by simp)]
+          exact ⟨x, hx, rfl⟩
+        rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hd
+        exact False.elim hd
+      · exact hi
+    let γ : Set.Icc (0 : ℝ) 1 → W := (Subtype.val : U c.val → W) ∘ d.symm
+    have hinc := Manifold.IsImmersion.of_opens (I := 𝓡∂ 1) (n := ∞) (U c.val)
+    have hγ : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ γ := hinc.contMDiff.comp d.symm.contMDiff
+    have hγi (s : Set.Icc (0 : ℝ) 1) :
+        Function.Injective (mfderiv (𝓡∂ 1) (𝓡∂ 1) γ s) := by
+      dsimp only [γ]
+      rw [mfderiv_comp s ((hinc.contMDiff _).mdifferentiableAt (by simp))
+        ((d.symm.contMDiff s).mdifferentiableAt (by simp))]
+      exact (hinc.mfderiv_injective (by simp) _).comp
+        (d.symm.mfderivToContinuousLinearEquiv (by simp) s).injective
+    have him : d '' ((𝓡∂ 1).boundary (U c.val)) = {⊥, ⊤} :=
+      (d.image_boundary (by simp)).trans (boundary_Icc (x := (0 : ℝ)) (y := 1))
+    have hend (s : Set.Icc (0 : ℝ) 1) (hs : s ∈ ({⊥, ⊤} : Set (Set.Icc (0 : ℝ) 1))) :
+        γ s ∈ B := by
+      rw [← him] at hs
+      obtain ⟨z, hz, rfl⟩ := hs
+      change (d.symm (d z)).val ∈ B
+      rw [d.symm_apply_apply]
+      exact (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1) (x := z)).mp hz
+    let b0 : ↥B := ⟨γ ⊥, hend ⊥ (by simp)⟩
+    let b1 : ↥B := ⟨γ ⊤, hend ⊤ (by simp)⟩
+    have hpairs : Finset.univ.filter (fun b : ↥B ↦ f b = c) = {b0, b1} := by
+      ext b
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+        Finset.mem_singleton]
+      constructor
+      · intro hb
+        let z : U c.val := ⟨b.val, congrArg (fun q : ↥hit ↦ q.val) hb⟩
+        have hz := (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val
+          (I := 𝓡∂ 1) (x := z)).mpr b.property
+        have hy : d z ∈ ({⊥, ⊤} : Set (Set.Icc (0 : ℝ) 1)) :=
+          him ▸ (show d z ∈ d '' ((𝓡∂ 1).boundary (U c.val)) from ⟨z, hz, rfl⟩)
+        rcases Set.mem_insert_iff.mp hy with h | h
+        · left
+          apply Subtype.ext
+          exact congrArg (fun q : U c.val ↦ q.val)
+            ((d.symm_apply_apply z).symm.trans (congrArg (fun s ↦ d.symm s) h))
+        · right
+          apply Subtype.ext
+          exact congrArg (fun q : U c.val ↦ q.val)
+            ((d.symm_apply_apply z).symm.trans (congrArg (fun s ↦ d.symm s) (Set.mem_singleton_iff.mp h)))
+      · rintro (rfl | rfl)
+        · exact Subtype.ext (d.symm ⊥).property
+        · exact Subtype.ext (d.symm ⊤).property
+    have hne : b0 ≠ b1 := by
+      intro h
+      have h' : d.symm (⊥ : Set.Icc (0 : ℝ) 1) = d.symm ⊤ :=
+        Subtype.ext (congrArg (fun b : ↥B ↦ b.val) h)
+      exact zero_ne_one (congrArg (fun t : Set.Icc (0 : ℝ) 1 ↦ t.val) (d.symm.injective h'))
+    rw [hpairs, Finset.sum_pair hne]
+    exact signedBoundary_interval_pair o ho hscale γ hγ hγi b0.property b1.property
+      (u b0) (u b1) (hu b0) (hu b1)
+  change ∑ b : ↥B, weight b = 0
+  rw [← Finset.sum_fiberwise Finset.univ f weight]
+  simp only [hsum, Finset.sum_const_zero]
 
 end CriticalEmbedding.NewBatch10
