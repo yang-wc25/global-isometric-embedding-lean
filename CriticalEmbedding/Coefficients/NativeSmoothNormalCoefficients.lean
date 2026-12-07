@@ -175,6 +175,14 @@ theorem coefficients_smoothAt (F : X → V →L[ℝ] (Fin q → ℝ)) (x : X)
     (fun y => transposeReading (F y)) x (transposeReading_smoothAt F x smooth)
     (transpose_injective (F x) onto)
 
+theorem coefficients_smoothOn (F : X → V →L[ℝ] (Fin q → ℝ)) (U : Set X)
+    (openU : IsOpen U) (smooth : ContDiffOn ℝ ∞ F U)
+    (onto : ∀ x∈U,Surjective (F x)) :
+    ContDiffOn ℝ ∞ (fun x => coefficients (F x)) U := by
+  intro x hx
+  exact (coefficients_smoothAt F x (smooth.contDiffAt (openU.mem_nhds hx))
+    (onto x hx)).contDiffWithinAt
+
 /-- The actual chosen solution family is smooth once its original
 equation is smooth. No regularity of the chosen coefficients is an input. -/
 theorem solution_smoothOn (F : X → V →L[ℝ] (Fin q → ℝ)) (L : X → V →L[ℝ] ℝ)
@@ -237,11 +245,99 @@ theorem compact_coefficient_jets {I : Type*} [Finite I] (r : ℕ)
       (onto i x hx)).contDiffWithinAt
   exact hi.of_le (by simp)
 
+/-- Differentiating the original transpose solution gives the derivative
+of the recovery operator and of its original right-hand side. The chosen
+solution is not required to come with a differentiability proof. -/
+theorem solution_fderiv (F : X → V →L[ℝ] (Fin q → ℝ)) (L : X → V →L[ℝ] ℝ)
+    (a : X → Fin q → ℝ) (U : Set X) (openU : IsOpen U)
+    (smoothF : ContDiffOn ℝ ∞ F U) (smoothL : ContDiffOn ℝ ∞ L U)
+    (onto : ∀ x∈U,Surjective (F x))
+    (equation : ∀ x∈U,∀ w,∑ i,a x i*F x w i=L x w)
+    (x : X) (hx : x∈U) (v : X) :
+    fderiv ℝ a x v = coefficients (F x) (fderiv ℝ L x v) +
+      (fderiv ℝ (fun y => coefficients (F y)) x v) (L x) := by
+  have hC := (coefficients_smoothAt F x (smoothF.contDiffAt (openU.mem_nhds hx))
+    (onto x hx)).differentiableAt (by simp)
+  have hL := (smoothL.contDiffAt (openU.mem_nhds hx)).differentiableAt (by simp)
+  have same : ∀ᶠ y in 𝓝 x,a y=coefficients (F y) (L y) := by
+    filter_upwards [openU.mem_nhds hx] with y hy
+    exact (coefficients_unique (F y) (onto y hy) (L y) (a y) (equation y hy)).symm
+  have derivative := (hC.hasFDerivAt.clm_apply hL.hasFDerivAt).congr_of_eventuallyEq same
+  exact DFunLike.congr_fun derivative.fderiv v
+
+/-- A single compact price controls the actual coefficients and their
+first derivatives. It is fixed before any right-hand side or any chosen
+solution satisfying the original transpose equations is supplied. -/
+theorem compact_solution_first_price (F : X → V →L[ℝ] (Fin q → ℝ)) (K U : Set X)
+    (compact : IsCompact K) (openU : IsOpen U) (within : K⊆U)
+    (smooth : ContDiffOn ℝ ∞ F U) (onto : ∀ x∈U,Surjective (F x)) :
+    ∃ B : ℝ,0<B ∧ ∀ (L : X → V →L[ℝ] ℝ) (a : X → Fin q → ℝ),
+      ContDiffOn ℝ ∞ L U → (∀ x∈U,∀ w,∑ i,a x i*F x w i=L x w) →
+      ∀ x∈K,‖a x‖≤B*‖L x‖ ∧ ∀ v,
+        ‖fderiv ℝ a x v‖≤B*(‖fderiv ℝ L x v‖+‖L x‖*‖v‖) := by
+  let C := fun x => coefficients (F x)
+  have smoothC : ContDiffOn ℝ ∞ C U := coefficients_smoothOn F U openU smooth onto
+  have smoothDC : ContDiffOn ℝ ∞ (fderiv ℝ C) U :=
+    smoothC.fderiv_of_isOpen openU (by simp)
+  obtain ⟨b₀,h₀⟩ := compact.bddAbove_image ((smoothC.continuousOn.mono within).norm)
+  obtain ⟨b₁,h₁⟩ := compact.bddAbove_image ((smoothDC.continuousOn.mono within).norm)
+  let B : ℝ := max 1 (max b₀ b₁)
+  have pos : 0<B := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have priceC (x : X) (hx : x∈K) : ‖C x‖≤B :=
+    (h₀ ⟨x,hx,rfl⟩).trans ((le_max_left _ _).trans (le_max_right _ _))
+  have priceDC (x : X) (hx : x∈K) : ‖fderiv ℝ C x‖≤B :=
+    (h₁ ⟨x,hx,rfl⟩).trans ((le_max_right _ _).trans (le_max_right _ _))
+  refine ⟨B,pos,?_⟩
+  intro L a smoothL equation x hx
+  have exactValue : a x=C x (L x) :=
+    (coefficients_unique (F x) (onto x (within hx)) (L x) (a x)
+      (equation x (within hx))).symm
+  constructor
+  · rw [exactValue]
+    exact ((C x).le_opNorm (L x)).trans
+      (mul_le_mul_of_nonneg_right (priceC x hx) (norm_nonneg _))
+  · intro v
+    rw [solution_fderiv F L a U openU smooth smoothL onto equation x (within hx) v]
+    have first : ‖C x (fderiv ℝ L x v)‖≤B*‖fderiv ℝ L x v‖ :=
+      ((C x).le_opNorm _).trans
+        (mul_le_mul_of_nonneg_right (priceC x hx) (norm_nonneg _))
+    have operator : ‖fderiv ℝ C x v‖≤B*‖v‖ :=
+      ((fderiv ℝ C x).le_opNorm v).trans
+        (mul_le_mul_of_nonneg_right (priceDC x hx) (norm_nonneg _))
+    have second : ‖(fderiv ℝ C x v) (L x)‖≤(B*‖v‖)*‖L x‖ :=
+      ((fderiv ℝ C x v).le_opNorm _).trans
+        (mul_le_mul_of_nonneg_right operator (norm_nonneg _))
+    calc
+      ‖C x (fderiv ℝ L x v)+(fderiv ℝ C x v) (L x)‖ ≤
+          ‖C x (fderiv ℝ L x v)‖+‖(fderiv ℝ C x v) (L x)‖ := norm_add_le _ _
+      _ ≤ B*‖fderiv ℝ L x v‖+(B*‖v‖)*‖L x‖ := add_le_add first second
+      _ = B*(‖fderiv ℝ L x v‖+‖L x‖*‖v‖) := by ring
+
+/-- Compact marked families have one price for the genuine spatial
+jets at each fixed parameter. The derivatives here are not joint jets
+with the parameter silently allowed to move. -/
+theorem compact_parameter_coefficient_jets {I P : Type*} [Finite I]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] (r : ℕ)
+    (F : I → P × X → V →L[ℝ] (Fin q → ℝ)) (U : I → Set (P × X))
+    (openU : ∀ i,IsOpen (U i)) (smooth : ∀ i,ContDiffOn ℝ ∞ (F i) (U i))
+    (onto : ∀ i z,z∈U i → Surjective (F i z))
+    (A : Set P) (K : Set X) (compactA : IsCompact A) (compactK : IsCompact K)
+    (within : ∀ i,A ×ˢ K⊆U i) :
+    ∃ C : ℝ,0<C ∧ ∀ i j,j≤r → ∀ p∈A,∀ x∈K,
+      ‖iteratedFDeriv ℝ j (fun y => coefficients (F i (p,y))) x‖≤C := by
+  apply Continuation.compactSmoothParameterFiniteOrdersOn r
+    (fun i z => coefficients (F i z)) U openU _ A K compactA compactK within
+  intro i
+  exact (coefficients_smoothOn (F i) (U i) (openU i) (smooth i) (onto i)).of_le (by simp)
+
 #print axioms coefficients_unique
 #print axioms coefficients_change_of_frame
 #print axioms coefficients_change_of_output
 #print axioms solution_smoothOn
 #print axioms compact_solution_bound
 #print axioms compact_coefficient_jets
+#print axioms solution_fderiv
+#print axioms compact_solution_first_price
+#print axioms compact_parameter_coefficient_jets
 
 end CriticalEmbedding.Coefficients.NativeNormalCoefficients

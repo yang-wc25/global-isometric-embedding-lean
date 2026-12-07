@@ -563,6 +563,12 @@ import CriticalEmbedding.Coefficients.NativeFundedTerminalMapRegularity
 import CriticalEmbedding.Coefficients.NativeRegisteredCorrectionEntrance
 import CriticalEmbedding.Coefficients.NativeOriginalPrefixStarts
 
+import CriticalEmbedding.Coefficients.NativeAugmentedReferencePrice
+import CriticalEmbedding.Coefficients.NativeCappedHorizontalResponse
+import CriticalEmbedding.Coefficients.NativePrefixChartMaterials
+import CriticalEmbedding.Coefficients.NativePreterminalGramElection
+import CriticalEmbedding.Coefficients.NativeOriginalPreterminalPayment
+
 /-!
 # Incidence and coefficient mainline
 

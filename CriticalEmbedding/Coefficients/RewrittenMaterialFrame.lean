@@ -182,11 +182,13 @@ theorem physical_effective_table (pos : 0 < n)
   have eq := registerCoefficientMatrix_mul (n := n) (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j))))
     (fun i j => w (.inr (.inr (.inl (i,j))))) (fun i j => w (.inr (.inr (.inr (.inl (i,j))))))
     (fun i j => w (.inr (.inr (.inr (.inr (i,j)))))) α
-  rw [realSparseColumns_physicalFrame]
+  have sample := registeredSampleMap_apply
+    (fun i j => w (.inl (i,j))) (fun i j => w (.inr (.inl (i,j))))
+    (fun i j => w (.inr (.inr (.inl (i,j))))) (fun i j => w (.inr (.inr (.inr (.inl (i,j))))))
+    (fun i j => w (.inr (.inr (.inr (.inr (i,j)))))) α
   ext k j
   have he := (congrFun (congrFun eq (channel (e j))) k).symm
-  change registerSynthesis _ _ _ _ _ α (channel (e j)) k = _
-  refine he.trans ?_
+  refine (congrFun (congrFun sample (channel (e j))) k).trans (he.trans ?_)
   have hf₁ := linearMaterialPotential_first (I := I) (characterReadingMatrix w (channel (e j))) (fun i => F (names i)) hF x
   change (weights * (Matrix.of α : Matrix (RegisteredInputs V V U J) (Fin n) ℝ)) (channel (e j)) k =
     intrinsicScalarFirst (I := I) (linearMaterialPotential (characterReadingMatrix w (channel (e j))) (fun i => F (names i))) x (materialChartBasis b hx k)
