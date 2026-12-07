@@ -1,0 +1,19 @@
+{
+  "kind": "auditor message transcription, not a candidate source change",
+  "transmitted": {
+    "bytes": 2894,
+    "sha256": "9fda90d0a241c3cd957005170f635ba2ac8b3c6e6ebc81ef60793b8f84e2a6c2",
+    "git_blob": "2c1786b6373cc39d3becbbebe5d0bb8b1c09388c"
+  },
+  "source_report": {
+    "bytes": 2886,
+    "sha256": "cd33ea5f091aa44ae6e24609c3b9545f74b9ebf805f5dcaab69e0bc1e560d327",
+    "git_blob": "495e298295e7a5f786b0464d03bf9e0f36f8db7c"
+  },
+  "exact_replacement": {
+    "from": "d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb7f16f317a41a7cc34e",
+    "to": "d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb22e51562a0"
+  },
+  "agent_correction": "刚传2886B票的第4段probe SHA在消息中误粘了Git后缀，请原字只改 `d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb7f16f317a41a7cc34e` → `d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb22e51562a0`。源票已含正确SHA，2886B/cd33ea5f…不变。",
+  "corrected_source_hash_verified": true
+}

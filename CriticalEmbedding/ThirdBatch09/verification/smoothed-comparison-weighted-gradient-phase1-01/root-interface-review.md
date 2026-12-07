@@ -1,0 +1,19 @@
+# Root interface review: T3.09.HG1.RG
+
+Status: PHASE1_REGISTERED_NO_BODY. Claim 7474867564 was read back in full (8097 bytes, SHA256 dbd1896cf119ab0ac8228d3c9ba86287329c8f63b79b139f1b287a4f82503351). The exact 2636-byte/45-LF head has Git 93e5b729858fbbf5bdf1dd14a0164321ba9402dc and SHA256 9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2. Root reconstructed it by the four recorded replacements in the actual 2592-byte HG1.R head, preserving all other binders and lets.
+
+The only import is RefinedSmoothedComparisonHessianJets. That existing candidate imports HG1, which reaches ChartDisplacementGain, ChartTensorBounds and ChartBounds through ordinary Lean imports; no new library, local reimplementation or WPR1.A reverse edge is required. Infinite differentiability is returned as an explicit first conjunct: a finite JetBudget alone would not supply WPR1.A's smoothness premise.
+
+Select KH>0 from HG1.R at M0,J,L,P,T before B, every scale, fields, partition and observer. Then K=max KH (2*L*P*(1+T))>0. The same full-function u=w-w(0), w=pair.1 composed with the native inverse, follows from the original correction pair and physical normalization. It does not require smooth F or D, mu<=1, s<=1, a center inside O or any convexity of O. Actual smoothing and the inverse chart give smooth u on the legal open set; fixed Mathlib Defs:907-909 gives smooth du and its finite regularity.
+
+For the value of du, root read ChartBounds:183-208 at order one. The L1-kernel parameter is the real constant 2; the outer L is the natural active-chart bound and is handled separately by casting hcard. The two Leibniz terms are P*(2B)*T and P*(2B). The same 2b balls are inside the outer atlas window because 2b<=tau, so the plateau and raw source table through one follow from the supplied data. Only first observer derivatives are used. Using the C3-specific observer lemma here would demand an unavailable extra observer order when J=0, so it is deliberately not the proposed call.
+
+For each positive output grade k+1<=J+1, the norm identity for iteratedFDeriv of fderiv at the base function du identifies the actual kth Hessian derivative. Multiplication by the explicit compatible weight sigma^(k+1)<=b^(k-1) gives KH*B. Since B>=0 both parts reprice to K*B. J=0 has exactly the du value and first derivative; k=0 and k=1 use b^0. B=0 requires no division and empty O needs no point.
+
+The k=0 compatibility condition implies sigma<=1 without forcing sigma<=b. For J=p>=1 the refined eta=b^((p-1)/p) satisfies the condition through p; the inequality on exponents is (p-1)(k+1)>=p(k-1). A later larger order must independently satisfy the same explicit condition. The interface does not silently extend the range of eta.
+
+The semantic duplicate review covers existing HG1.C, AC1, LG1, WPR1.C and GradientTable. Their combined old-A price or assumed du input does not export this same-pair linear-B smooth du budget. The root inventory contains 22 complete source records, 291785 bytes: 2 new root reads/21517 bytes at design time and 20 retained reads/270268 bytes. Historical acquisition fields remain historical; it is not a compiler-provider closure.
+
+The original 2706-byte independent review, 1525-byte five-point plan, earlier finite-output reuse note and final smooth-conjunction reuse scope note are preserved separately. New DAG leaves refine that plan; they do not rewrite its original text. The same operation's low a/12 guard, old A uniform price, true row and full normal array remain explicit downstream obligations.
+
+This publication may contain the earlier, separately released WPR1.A proof body. HG1.RG remains bodyless through this combined immutable commit and both actual POST reads. Only an explicit later root release to the original proof role starts its body. This review contains no actual type, axiom or native result. Theorem1 OPEN.

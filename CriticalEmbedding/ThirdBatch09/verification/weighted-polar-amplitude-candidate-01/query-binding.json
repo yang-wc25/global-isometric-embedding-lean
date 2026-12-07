@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "original_probes_unchanged": true,
+  "transformations": [
+    {
+      "label": "amplitude",
+      "original": {
+        "bytes": 576,
+        "sha256": "d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb22e51562a0",
+        "git_blob": "89c323e222c4307690b80b7f16f317a41a7cc34e"
+      },
+      "full_output_probe": {
+        "bytes": 660,
+        "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+        "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+      },
+      "insert_byte_offset": 70,
+      "insert_utf8": "set_option pp.all true\nset_option pp.universes true\nset_option pp.maxSteps 1000000\n\n",
+      "insert_identity": {
+        "bytes": 84,
+        "sha256": "4ef17697dbd373775e4fd24d80aed8ad7d228f2beab7dd42e4e23cd6980fdda8",
+        "git_blob": "0244837ef38497a3ab2dd10f2e226ca647d40e6d"
+      },
+      "inverse_exact": true,
+      "query_commands_preserved": 6
+    },
+    {
+      "label": "hessian",
+      "original": {
+        "bytes": 608,
+        "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+        "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+      },
+      "full_output_probe": {
+        "bytes": 692,
+        "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+        "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+      },
+      "insert_byte_offset": 76,
+      "insert_utf8": "set_option pp.all true\nset_option pp.universes true\nset_option pp.maxSteps 1000000\n\n",
+      "insert_identity": {
+        "bytes": 84,
+        "sha256": "4ef17697dbd373775e4fd24d80aed8ad7d228f2beab7dd42e4e23cd6980fdda8",
+        "git_blob": "0244837ef38497a3ab2dd10f2e226ca647d40e6d"
+      },
+      "inverse_exact": true,
+      "query_commands_preserved": 6
+    }
+  ],
+  "review": "Original independent auditor checked fixed Lean4.35 Delaborator/Options.lean and Basic.lean: pp.all enables full nested terms but pp.maxSteps defaults to 5000 independently; zero is immediate truncation. A positive 1000000 is used; acceptance still rejects ellipses/truncated events. No declaration or proof body changed.",
+  "native_execution": 0,
+  "actual_output": null
+}

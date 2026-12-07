@@ -1,0 +1,21 @@
+{
+  "event": "WPR1.A original proof role released after both actual complete phase1 POST",
+  "release_utc": "2026-12-07 07:00:06 UTC",
+  "node": "T3.09.WPR1.A",
+  "phase1_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "sole_parent": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "claim": 7474326814,
+  "head": {
+    "bytes": 1028,
+    "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+    "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+  },
+  "root_POST_sha256": "a044f971197b6a16a063c05cf6ee8bf48a0a34657f7cf0047dc2f51136671465",
+  "independent_POST_sha256": "83a6323b4b1e865f54ffc7e6ab246a918692fb4900420cddc2c7f6af09e6f061",
+  "independent_POST_original_rehashed_by_root": true,
+  "proof_agent": "/root/proof",
+  "permitted_action": "Implement only the unchanged 1028-byte named head as a text candidate; one planned public producer, zero auxiliary public declarations; no added premise/import/axiom/sorry/admit",
+  "native_execution_released": false,
+  "new_environment_released": false,
+  "remote_writer": "/root"
+}

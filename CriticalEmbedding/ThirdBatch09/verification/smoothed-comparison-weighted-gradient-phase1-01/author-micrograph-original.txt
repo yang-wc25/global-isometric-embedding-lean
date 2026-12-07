@@ -1,0 +1,10 @@
+T3.09.HG1.RG | bodyless dependency sketch
+Only import: CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets. Proposed file: CriticalEmbedding/ThirdBatch09/SmoothedComparisonWeightedGradientJets.lean. Proposed public name: CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets.
+
+1. Fix M₀,J,L,P,T. HG1.R selects KH before B, the scales, fields and chart. Choose K=max KH (2 L P (1+T)).
+2. For the actual pair, w=pair.1∘ob.symm is smooth on O by chartSmoothing_contMDiff and the smooth native inverse chart there. The exact identity u=w−w(0) gives smooth u; fderiv_of_isOpen gives smooth du. This supplies the first returned conjunct and the finite regularity portion of the second.
+3. Grade zero of du: ChartBounds.lean:183–208, order one, original kernel L¹≤2, active count and atlasTaylorWindow_spec for the same 2b balls give ‖du(y)‖≤2 L P (1+T) B. The observer derivatives used here stop at order one, including when J=0.
+4. Grade k+1≤J+1: norm_iteratedFDeriv_fderiv with f=du identifies its norm with the kth derivative norm of rawHessian u. Use σ^(k+1)≤b^(k−1) and the actual HG1.R conclusion to pay KH B. Since B≥0 the common K B also works on empty O.
+5. The conjunction delivers the infinite regularity of H=du and its J+1 numerical budget for WPR1.A. WPR1.A's old-A bounds and pointwise H-smallness remain independent inputs. This edge points downstream; the proposed module imports no WPR1.A.
+
+Pre-claim design. No proof body or native execution.

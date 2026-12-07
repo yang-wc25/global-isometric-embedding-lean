@@ -1,0 +1,12 @@
+import CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude
+
+set_option pp.all true
+set_option pp.universes true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude
+#print axioms CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude
+#check @CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets
+#print axioms CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul

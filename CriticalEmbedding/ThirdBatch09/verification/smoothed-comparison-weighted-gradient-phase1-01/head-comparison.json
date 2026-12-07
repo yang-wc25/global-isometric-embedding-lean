@@ -1,0 +1,34 @@
+{
+  "upstream": {
+    "bytes": 2592,
+    "lines": 45,
+    "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+    "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+  },
+  "selected": {
+    "bytes": 2636,
+    "sha256": "9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2",
+    "git_blob": "93e5b729858fbbf5bdf1dd14a0164321ba9402dc",
+    "lines": 45
+  },
+  "edits": [
+    {
+      "from": "import CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets",
+      "to": "import CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets"
+    },
+    {
+      "from": "theorem exists_smoothed_comparison_refined_hessian_jets",
+      "to": "theorem exists_smoothed_comparison_weighted_gradient_jets"
+    },
+    {
+      "from": "∀ (s : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →\n        0 < τ → 2*b ≤ τ →",
+      "to": "∀ (s σ : {r : ℝ // 0 < r}) (μ b τ : ℝ), 0 < μ → 0 < b → b ≤ 1 →\n        (∀ k ≤ J, (σ : ℝ) ^ (k+1) ≤ b ^ (k-1)) → 0 < τ → 2*b ≤ τ →"
+    },
+    {
+      "from": "∀ j ≤ J, ∀ y ∈ O,\n        b ^ (j-1) * ‖iteratedFDeriv ℝ j (ShapeResponse.rawHessian u) y‖ ≤ K * B",
+      "to": "ContDiffOn ℝ ∞ (fderiv ℝ u) O ∧\n        JetBudget (J+1) σ O O (fderiv ℝ u) (K * B)"
+    }
+  ],
+  "exact_four_replacements": true,
+  "all_other_binders_preserved": true
+}

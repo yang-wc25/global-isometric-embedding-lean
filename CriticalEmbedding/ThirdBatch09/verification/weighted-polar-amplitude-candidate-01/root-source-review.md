@@ -1,0 +1,19 @@
+# Root source review: T3.09.WPR1.A
+
+Status: IMPLEMENTED_UNCOMPILED. This review is not Lean elaboration, kernel checking, an import test or an axiom result.
+
+The 4561-byte, 104-LF source has SHA256 cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226 and Git af4a2d3dfa7259d9204d595a951afda2d04a6348. Its exact 1028-byte phase-one head was frozen at 578d98158f9b5f44f0f988e6629f83428048e28c, dual-read and explicitly released at 2026-12-07 07:00:06 UTC. The remaining 3533 bytes contain one body and the original namespace/section closers. Root read the complete source and recomputed the head, suffix and complete-source identities. No auxiliary public declaration or source query is inserted. The source has no sorry/admit/axiom/unsafe token.
+
+The witness K is selected before rho and every operation datum. Old WPR1 supplies K0 at the unchanged n,N,J,a,M. Set c=1+12M/a, so c>=1 and M<=(a/12)c, and return c*K0>0. For each 0<rho<=1 take delta=min(1,c*rho); then rho<=delta<=1 and delta>0. Hhat=delta^-1 H remains infinitely smooth on the same O, and the existing constant-scalar budget reprices its J+1 table from |delta^-1|M rho to M. No division by M is used.
+
+To retain the original slope guard, the proof uses both ||H(x)||<=a/12 and the supplied zero-grade ||H(x)||<=M rho. If 1<=c rho it uses the first; otherwise the second and M<=(a/12)c. Thus ||H(x)||<=(a/12)delta in both branches and Hhat satisfies a/12. Empty O introduces no selected point. The old WPR1 is applied once with Hhat and mu*delta, whose positivity and upper bound one follow from the original data.
+
+The critical response identity is a whole-function equality from the actual NormalResponse.frameResponse definition: (mu*delta) Hhat=mu H leaves exactly the same UniformPolar.transportRemainder input. Only the outer inverse scalar changes. Multiplication by delta gives the original response; its price delta*K0 is at most (c*K0)rho. No nonlinear remainder homogeneity, changed observation set, smaller width or later choice of rho is asserted.
+
+The static review covers J=0, M=0, rho=1, mu=1, arbitrary positive sigma, zero-dimensional spaces, empty O and the clipping boundary. The actual original WPR1 and the JetBudget.const_smul/le signatures were read from retained full source records; those records are interface evidence rather than a compiled provider closure. The 16-source 100517-byte source inventory keeps the original 9 new/7 retained acquisition history; this body phase performs no new primary-source GETs.
+
+The independent 2886-byte report and reuse 1485-byte report are preserved verbatim. The first chat transmission of the independent report contained a bad SHA string; its 2894-byte transmission and exact correction are also retained. The corrected original report's independently announced hash is recovered; the candidate and its probe never changed.
+
+The original public-import probe remains 576 bytes and has exactly three full-type queries paired with three axiom queries. A separately identified execution copy inserts only the three pretty-printer options before all six events. It imports the exact public provider rather than defining a private replacement. Native acceptance still requires real pinned source/provider identity, strict success, complete output and an explicitly printed axiom subset of propext, Classical.choice and Quot.sound for each queried declaration. A clean lexical scan is not that evidence.
+
+The following edge is complementary: proposed HG1.RG must supply a same-operation du budget proportional to B, with a genuine one-derivative value estimate and compatible refined Hessian grades. Old A prices uniform over later trials and the actual a/12 guard remain. The full normal array, actual forcing/image/mean equations, shape floor and exact Theorem1 remain open.

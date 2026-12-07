@@ -1154,7 +1154,7 @@
       "parent": "T3.09.WPR1 / same-response amplitude retention",
       "file": "WeightedPolarResponseAmplitude.lean",
       "kind": "same-divided-polar-response-all-positive-amplitudes",
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled-source-reviewed",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude"
       ],
@@ -1224,10 +1224,10 @@
         },
         {
           "id": "T3.09.WPR1.A.7",
-          "goal": "After main freeze and dual actual POST, implement the unchanged named head and perform actual pinned provider/strict/Lake/import/full-type/standard-axiom checks",
+          "goal": "Unchanged-head source implementation and dual static review complete; actual provider/strict/Lake/import/full-type/standard-axiom verification remains pending",
           "dependencies": [
             "T3.09.WPR1.A.6",
-            "authorized original execution domain and reviewed source view"
+            "fixed-input existing shared native service or validated sole local successor"
           ],
           "native_status": "NOT_RUN"
         }
@@ -1256,18 +1256,180 @@
         "arbitrary positive width"
       ],
       "remaining_obligations": [
-        "implement and natively validate this unchanged head and original WPR1",
+        "natively validate this unchanged implemented head and original WPR1",
         "actual H=du amplitude table: true zero-grade first-derivative estimate plus compatible refined Hessian grades",
         "same-operation old A budgets and original low guard",
         "actual column/row assembly, complete normal array and forcing/image/mean/global endpoints",
         "exact Theorem1"
       ],
       "canonical_file_present": false,
+      "proof_body_started": true,
+      "native_execution_count": 0,
+      "actual_type": null,
+      "actual_axioms": null,
+      "claim": 7474326814,
+      "phase1_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
+      "phase1_body_release_utc": "2026-12-07 07:00:06 UTC",
+      "candidate_source_archive": "verification/weighted-polar-amplitude-candidate-01",
+      "candidate_source": {
+        "bytes": 4561,
+        "lines": 104,
+        "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+        "git_blob": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+      },
+      "public_import_probe": {
+        "bytes": 576,
+        "lines": 8,
+        "sha256": "d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb22e51562a0",
+        "git_blob": "89c323e222c4307690b80b7f16f317a41a7cc34e"
+      },
+      "full_output_execution_probe": {
+        "bytes": 660,
+        "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+        "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+      },
+      "frozen_head_preserved": true,
+      "independent_source_review": {
+        "bytes": 2886,
+        "sha256": "cd33ea5f091aa44ae6e24609c3b9545f74b9ebf805f5dcaab69e0bc1e560d327",
+        "git_blob": "495e298295e7a5f786b0464d03bf9e0f36f8db7c"
+      },
+      "named_declarations_in_source": 1,
+      "auxiliary_declarations_in_source": 0,
+      "accepted_public_constants_added": 0,
+      "actual_native_exit": null
+    },
+    {
+      "id": "T3.09.HG1.RG",
+      "parent": "T3.09.HG1.R / same-smoothed-comparison gradient amplitude",
+      "file": "SmoothedComparisonWeightedGradientJets.lean",
+      "kind": "same-actual-smoothed-comparison-smooth-weighted-gradient-producer",
+      "claim": 7474867564,
+      "status": "phase1-registered-no-body-no-native",
+      "planned_public_names": [
+        "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets"
+      ],
+      "public_constants_added": 0,
+      "contract_bytes": 2636,
+      "contract_sha256": "9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2",
+      "contract_git_blob": "93e5b729858fbbf5bdf1dd14a0164321ba9402dc",
+      "phase1_archive": "verification/smoothed-comparison-weighted-gradient-phase1-01",
+      "dependencies": [
+        "T3.09.HG1.R",
+        "T3.09.HG1",
+        "Convergence.Smoothing.chartSmoothing_native_jet_le",
+        "Convergence.Smoothing.smoothingKernel_L1_le_two",
+        "Convergence.Smoothing.atlasTaylorWindow_spec",
+        "Convergence.Smoothing.chartSmoothing_contMDiff",
+        "Convergence.Smoothing.nativeChart_mem_maximalAtlas",
+        "Installation.nativePosition",
+        "Installation.ShapeResponse.rawHessian",
+        "Mathlib.ContDiffOn.fderiv_of_isOpen",
+        "Mathlib.norm_iteratedFDeriv_fderiv"
+      ],
+      "micrograph": [
+        {
+          "id": "T3.09.HG1.RG.1",
+          "goal": "Choose KH from HG1.R and K=max(KH,2 L P(1+T))>0 before B and all operation data",
+          "dependencies": [
+            "T3.09.HG1.R"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.2",
+          "goal": "Identify actual u=w-w(0) using the true pair and native normalization; obtain smooth w and u on the legal open O",
+          "dependencies": [
+            "smoothedCorrectionPair",
+            "nativePosition",
+            "nativeChart_symm_apply",
+            "chartSmoothing_contMDiff",
+            "nativeChart_mem_maximalAtlas"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.3",
+          "goal": "Return smooth du using fderiv_of_isOpen at infinity, and its finite J+1 regularity",
+          "dependencies": [
+            "T3.09.HG1.RG.2",
+            "ContDiffOn.fderiv_of_isOpen"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.4",
+          "goal": "Pay the value of du from the genuine first-order smoother bound, two Leibniz terms, L1 cap 2, active count and same 2b balls; no third-order observer input at J=0",
+          "dependencies": [
+            "T3.09.HG1.RG.2",
+            "chartSmoothing_native_jet_le",
+            "atlasTaylorWindow_spec",
+            "smoothingKernel_L1_le_two"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.5",
+          "goal": "For grade k+1 use exact Hessian derivative norm shift and sigma^(k+1)<=b^(k-1) to pay KH*B",
+          "dependencies": [
+            "T3.09.HG1.RG.1",
+            "T3.09.HG1.RG.3",
+            "T3.09.HG1.R",
+            "norm_iteratedFDeriv_fderiv"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.6",
+          "goal": "Combine the true du value and all positive grades into JetBudget (J+1) sigma O O du (K*B), paired with infinite regularity",
+          "dependencies": [
+            "T3.09.HG1.RG.1",
+            "T3.09.HG1.RG.3",
+            "T3.09.HG1.RG.4",
+            "T3.09.HG1.RG.5"
+          ]
+        },
+        {
+          "id": "T3.09.HG1.RG.7",
+          "goal": "After this phase1 immutable publication, dual full POST and explicit release, implement unchanged head and then acquire actual native full-type and standard-axiom evidence",
+          "dependencies": [
+            "T3.09.HG1.RG.6"
+          ],
+          "native_status": "NOT_RUN"
+        }
+      ],
+      "retained_inputs": [
+        "same manifold and arbitrary model dimension; M0,J,L,P,T before K",
+        "B>=0; positive s,sigma,mu,b,tau; b<=1,2b<=tau",
+        "explicit sigma^(k+1)<=b^(k-1) for k<=J",
+        "same finite partition, maximal atlas, cutoffs and true plateaus",
+        "smooth W with the original C3 bound B on the outer atlas windows",
+        "same arbitrary F and tensor D; unchanged pair,Fbar,f,fbar,u",
+        "legal open O with active count and observer bounds through J+2"
+      ],
+      "derived_inputs": [
+        "same actual u smooth and du infinitely smooth on O",
+        "value bound 2 L P(1+T) B with only first observer derivatives",
+        "weighted positive du grades from HG1.R",
+        "one common K*B table without division by B"
+      ],
+      "output": "One K>0 before B and all operation data, returning ContDiffOn infinity du O and JetBudget (J+1) sigma O O du (K*B)",
+      "preserved_boundary_cases": [
+        "J=0",
+        "B=0",
+        "empty O",
+        "mu>1",
+        "arbitrary positive s",
+        "center outside O",
+        "compatible sigma>b"
+      ],
+      "remaining_obligations": [
+        "implement the unchanged head after explicit body release",
+        "actual native/provider validation of original HG1, HG1.R and this producer",
+        "same-operation old A price uniform across later width trials and actual du<=a/12 for WPR1.A",
+        "actual columns/rows, complete normal array, forcing/image/mean and exact Theorem1"
+      ],
+      "canonical_file_present": false,
       "proof_body_started": false,
       "native_execution_count": 0,
       "actual_type": null,
       "actual_axioms": null,
-      "claim": 7474326814
+      "actual_native_exit": null
     }
   ],
   "additional_claims": [
@@ -1284,7 +1446,8 @@
     7465852355,
     7472818205,
     7473569432,
-    7474326814
+    7474326814,
+    7474867564
   ],
   "candidate_source_archive": {
     "path": "verification/candidate-snapshot-01/manifest.json",

@@ -1254,3 +1254,11 @@ theorem exists_weighted_frameResponse_jets_of_amplitude
 ```
 
 The original a/12 guard remains explicit. K may depend on n,N,J,a,M, but the accepted rho interval does not depend on the later grade or fields. The whole response retains the same perturbation and is not replaced by a linear surrogate. Actual input/source resolution, original WPR1 native acceptance and six complete future type/axiom events remain required. The archive's unselected small-amplitude draft is design history only.
+
+## WPR1.A implementation identity and HG1.RG frozen interface
+
+WPR1.A source: 4561 bytes, Git af4a2d3dfa7259d9204d595a951afda2d04a6348. The exact 1028-byte head (Git f863ec633a0a2e38d2aa518b1903518fc04c5719) is unchanged. There is one named source theorem and no auxiliary declaration. The original 576-byte public-import query stays immutable; its 660-byte execution copy only inserts an 84-byte pretty-printer block. The original HG1.R 608-byte query similarly gives a 692-byte execution copy. Both inverses, six-event lists and provider identities are archived. None has actual output in this snapshot.
+
+HG1.RG planned name: CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets. Exact head: 2636 bytes / 45 LF, SHA256 9c8d54dd5d09ef547c784d4bb9bb8df6014dc42a55805cf56c79df532beb12d2, Git 93e5b729858fbbf5bdf1dd14a0164321ba9402dc. It is obtained from the original HG1.R head by four recorded replacements, keeping the real manifold, chart, smoothing and displacement binders. It adds positive sigma and the explicit k<=J weight compatibility, then returns ContDiffOn infinity du O and JetBudget (J+1) sigma O O du (K*B). No F or D smoothness, mu<=1, s<=1, nonempty O or center-in-O assumption is added. The interface stays bodyless in its phase-one archive.
+
+The compiled-provider view remains unverified. Four exact existing/candidate source mappings are prepared for the existing external queue; a temporary overlay is not canonical installation or proof acceptance.

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "phase1_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "phase1_publication": 7474507601,
+  "claim": 7474326814,
+  "unchanged_head": {
+    "bytes": 1028,
+    "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+    "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+  },
+  "source": {
+    "bytes": 4561,
+    "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+    "git_blob": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+  },
+  "suffix": {
+    "bytes": 3533,
+    "sha256": "d5f46defd85098005745bbdc3df8cf452929c3f67de9856e211ffa696034864a",
+    "git_blob": "93c7688d0f980091f57e101584a0d5f818dc6ab2"
+  },
+  "exact_head_plus_suffix": true,
+  "named_declarations": 1,
+  "auxiliary_declarations": 0,
+  "source_queries": 0,
+  "forbidden_token_matches": [],
+  "original_public_import_probe": {
+    "bytes": 576,
+    "sha256": "d0529da067e0ef9941e70f7a8402bd51285a02237b4607910800fb22e51562a0",
+    "git_blob": "89c323e222c4307690b80b7f16f317a41a7cc34e"
+  },
+  "execution_probe": {
+    "bytes": 660,
+    "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+    "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+  },
+  "execution_probe_transformation": "Insert the exact 84-byte pretty-printer block in query-binding.json after the import and blank line. Removing it recovers the original 576-byte probe. Six queries are identical and ordered.",
+  "target": "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+  "actual_types": null,
+  "actual_axioms": null,
+  "native_execution_count": 0
+}

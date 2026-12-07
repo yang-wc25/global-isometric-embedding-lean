@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "proposed_node": "T3.09.WPR1.A",
+  "source_count": 16,
+  "total_source_bytes": 100517,
+  "new_root_full_GETs": 9,
+  "new_root_full_GET_bytes": 60953,
+  "prior_root_full_sources": 7,
+  "prior_root_full_source_bytes": 39564,
+  "compiler_provider_closure": false,
+  "sources": [
+    {
+      "label": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+      "provider": "ARCH",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+      "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse",
+      "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+      "entry_not_canonical": true,
+      "bytes": 8659,
+      "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+      "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseChecks",
+      "provider": "ARCH",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+      "module": "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseChecks",
+      "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+      "entry_not_canonical": true,
+      "bytes": 3363,
+      "sha256": "890e60d6233bedd28d5da2d7ea2500a42658f79953fe3b5f63b31d81c50a40ce",
+      "git_blob": "9c1001191391dffaf26c95c96965f35af711be07",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "Bridges.lean",
+      "provider": "CE",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "bytes": 2012,
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "NativeAccelerationJets.lean",
+      "provider": "CE",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "e16d0890591e498ae70c2a5cbe9e9f52007f03cc",
+      "path": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "bytes": 9101,
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "NormalResponse.lean",
+      "provider": "CE",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "bytes": 5566,
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "NormalColumns.lean",
+      "provider": "CE",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "f9ada1c55d5b6243dc766095c5af60c767a37535",
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "bytes": 6041,
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "Initialization/Initialization/Geometry/CenteredRescaling.lean",
+      "provider": "GE",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Initialization/Initialization/Geometry/CenteredRescaling.lean",
+      "bytes": 4822,
+      "sha256": "2b6e5f63414dab106763a2291dbb28d7f87224e8a1ed2effa849248b315843ff",
+      "git_blob": "6f2ee96b8c6a3aa290261c6144e87381f7d87e6f",
+      "acquisition": "prior complete root source read retained"
+    },
+    {
+      "label": "NativeJointFrameJets.lean",
+      "provider": "CE",
+      "bytes": 5425,
+      "sha256": "ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413",
+      "git_blob": "624e7470a99607ce5a20ce0524f19e1a598f7d7b",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/NativeJointFrameJets.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "NativeSlopeJetDifference.lean",
+      "provider": "CE",
+      "bytes": 3851,
+      "sha256": "a99c8e6c9d8413f3b5c94fb93f3e18e1b44e828cb2d85936e3cfcaa5d0ee3541",
+      "git_blob": "0541fb5999271a5e359391ac167220ce2d552e0c",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/NativeSlopeJetDifference.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "UniformPolar.lean",
+      "provider": "CE",
+      "bytes": 7195,
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "DividedResponse.lean",
+      "provider": "CE",
+      "bytes": 6933,
+      "sha256": "a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2",
+      "git_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/DividedResponse.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "NativePolarDifferenceJets.lean",
+      "provider": "CE",
+      "bytes": 9101,
+      "sha256": "76fe754e91cfd1430102a24d87ebeb1ecca791345701ac55d1ec31e217c423e2",
+      "git_blob": "81987403b969a1403fb6dc2cfb5e491810d83a78",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/NativePolarDifferenceJets.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "NativePhysicalShapePolar.lean",
+      "provider": "CE",
+      "bytes": 4226,
+      "sha256": "24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f",
+      "git_blob": "7e2e94673061fede1689069d35bc6788b1e1ebe3",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "ref": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+      "path": "CriticalEmbedding/Installation/NativePhysicalShapePolar.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "Probes/NormalPolar/ResponseUniform.lean",
+      "provider": "GE",
+      "bytes": 9214,
+      "sha256": "87b8b0e165104a2d2a8549c64e6b45a45b54bc375bc2b38d794dbd361c8d3e79",
+      "git_blob": "013c79126ea5afc5f33918b2c44a0b2b45351526",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Probes/NormalPolar/ResponseUniform.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "Probes/NormalPolar/FullResponseBounds.lean",
+      "provider": "GE",
+      "bytes": 6352,
+      "sha256": "61bafc6b0d3d9f3d43b32fa5e51879af0602b8d24c405364dd69b60951541f45",
+      "git_blob": "42887b91fb1962a60b81c345b79a1c7daad1497a",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Probes/NormalPolar/FullResponseBounds.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    },
+    {
+      "label": "Probes/NormalPolar/IdentificationTransportBounds.lean",
+      "provider": "GE",
+      "bytes": 8656,
+      "sha256": "e42afdd1c140f28516662a57f3a357e6863debb09542de0aae321aefe83abead",
+      "git_blob": "c0f3dd8509b7ac2484996845f34d5612bcec15ce",
+      "repository": "yang-wc25/global-embedding-lean",
+      "ref": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Probes/NormalPolar/IdentificationTransportBounds.lean",
+      "acquisition": "new full root GET in amplitude phase1"
+    }
+  ],
+  "independent_original_inventory": {
+    "bytes": 4248,
+    "sha256": "2082ca99f9268deec040d626d9805a67d1f41af7af75160a5cb5dc35f6e616f8",
+    "git_blob": "fcc449a13a1dc79f4fa6d7734308746da15fa916"
+  },
+  "independent_inventory_revision": "608ad6aee5902e7224631ba93ef8b0fad756dc64",
+  "root_retained_read_revisions_preserved": true
+}

@@ -1,0 +1,13 @@
+{
+  "count": 1045,
+  "first": 7415592213,
+  "last": 7474723043,
+  "ordered_ids_sha256": "dad66f1a4be110061431383f85f4d4ae68337a6c3514024e8e85e3701660ef7a",
+  "needles": [
+    "T3.09.HG1.RG",
+    "SmoothedComparisonWeightedGradientJets.lean",
+    "exists_smoothed_comparison_weighted_gradient_jets"
+  ],
+  "method": "Retained full-read first 1000; refreshed complete page 11.",
+  "matches": []
+}

@@ -140,3 +140,11 @@ This adds one named declaration in archived source text, zero canonical modules 
 Claim 7474326814 adds one complementary child of the existing WPR1. The selected 1028B no-body head is frozen in `verification/weighted-polar-amplitude-phase1-01/`. At fixed dimensions,J,a,M it selects K before every 0<rho<=1 and all operation data, retaining the original a/12 slope guard and obtaining the actual same divided response at price K*rho from an H table at M*rho. The old width is arbitrary positive.
 
 The proof plan reuses WPR1 with delta=min(1,(1+12*M/a)*rho), so the original selected rho is not restricted by a later grade. The original three roles completed source/quantifier review and exact claim checks; the local DAG adds seven small leaves. This phase has no new proof body, canonical module, accepted constant or native result. Both actual full POSTs are required before implementation release. The prior 25 nodes remain unchanged and exact Theorem1 remains OPEN.
+
+## WPR1.A candidate, HG1.RG phase-one interface and existing native service handoff
+
+The unchanged WPR1.A named source is now IMPLEMENTED_UNCOMPILED: 4561 bytes / 104 LF, SHA256 cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226. It preserves the full 1028-byte head frozen at 578d9815 and released after both complete POST reviews. See verification/weighted-polar-amplitude-candidate-01/. Its original public-import probe is 576 bytes; the separate full-output copy adds only three pretty-printer options before the same six queries.
+
+Complementary claim 7474867564 adds T3.09.HG1.RG as node 27, still PHASE1_REGISTERED_NO_BODY. The 2636-byte head in verification/smoothed-comparison-weighted-gradient-phase1-01/ returns smooth du and its same-operation J+1 budget K*B. No RG body is present or released by this snapshot.
+
+The existing owner Colab queue in Issue #2 can consume four precise temporary overlays: unchanged old WPR1/HG1 sources, the already archived HG1.R, and WPR1.A. The native plan is prepared, not submitted or passed. Old source extraction adds no new declaration. Actual new native runs, canonical files and accepted public constants are zero. Theorem1 OPEN.

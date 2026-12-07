@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "fixed-input-request-preparation-for-existing-owner-run-service",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "ref_rule": "Use the exact immutable combined publication commit after guarded main update and both full POST checks; never float main.",
+  "service_issue": 2,
+  "service_notice": 7474700740,
+  "toolchain": {
+    "lean": "4.35.0",
+    "commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "overlays": [
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+      "bytes": 8659,
+      "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+      "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeJointFrameJets",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "Initialization.Geometry.CenteredRescaling"
+      ]
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+      "bytes": 9807,
+      "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+      "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+      "imports": [
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+        "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain",
+        "CriticalEmbedding.Installation.NativeAccelerationJets",
+        "CriticalEmbedding.Installation.ShapeResponse"
+      ]
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+      "bytes": 7834,
+      "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+      "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonHessianJets"
+      ]
+    },
+    {
+      "source": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+      "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean",
+      "bytes": 4561,
+      "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+      "git_blob": "af4a2d3dfa7259d9204d595a951afda2d04a6348",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.WeightedPolarResponse"
+      ]
+    }
+  ],
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude",
+    "CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets"
+  ],
+  "query_files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt",
+      "bytes": 660,
+      "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+      "git_blob": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt",
+      "bytes": 692,
+      "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+      "git_blob": "714cda3517d9d3d7bb18557201350647189d2db3"
+    }
+  ],
+  "axioms": [
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+  ],
+  "requirements": [
+    "Use all four exact source overlays only in the service temporary source view; never change main or owner files.",
+    "Confirm actual fixed package identities and provider paths; the archive/source tree check is not compiled closure evidence.",
+    "Run actual lake build for both targets, then actual lake env lean for the two full-output query files while overlays remain present.",
+    "Preserve original complete stdout/stderr, exact argv, real exits, source identities and compiler version in the existing service receipt location.",
+    "Print full types before their actual axiom queries; reject truncation/ellipsis and sorryAx or any nonstandard axiom.",
+    "No unrecorded source edits or automatic retries. On elaboration/provider failure report the actual first failure with complete logs.",
+    "HG1.RG is bodyless and excluded from executable targets. Independent mathematical/source review and root acceptance remain mandatory."
+  ],
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "predecessor_extraction": {
+    "container": "CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+    "container_git_blob": "cfb352973863ab0f5bd62e0cd34832ec64c65462",
+    "operation": "Extract exactly the named sources[].content_utf8; no newline or declaration edits.",
+    "entries": [
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean",
+        "bytes": 8659,
+        "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+        "git_blob": "fd58ade1a91613665d30da47b8eb56a299587337",
+        "imports": [
+          "CriticalEmbedding.Installation.NativeJointFrameJets",
+          "CriticalEmbedding.Installation.NormalResponse",
+          "Initialization.Geometry.CenteredRescaling"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt",
+        "target": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean",
+        "bytes": 9807,
+        "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+        "git_blob": "8101f2fc9af4c2bdd80497c4957590946a6b072b",
+        "imports": [
+          "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+          "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+          "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+          "CriticalEmbedding.Convergence.Smoothing.ChartDisplacementGain",
+          "CriticalEmbedding.Installation.NativeAccelerationJets",
+          "CriticalEmbedding.Installation.ShapeResponse"
+        ]
+      }
+    ]
+  },
+  "closure_note": "Original reuse role checked the UNION of 66 canonical CE and 82 pinned GE foreign predecessors. This statement is not that each branch uses every input, nor that they are compiled/cached.",
+  "old_domain": {
+    "Lean89980": "UNKNOWN",
+    "wrapper30241": "UNKNOWN",
+    "old_lock_release": "UNOBSERVED",
+    "original_PI1_contract": "NOT_REPLACED"
+  },
+  "TB01_successor": {
+    "registration": 7474637816,
+    "progress": 7474723043,
+    "at_recorded_observation": "init succeeded, official decoder exit0, complete 43020-object verification still pending",
+    "frozen_45_argv_unchanged": true,
+    "new_TB09_executor": 0
+  },
+  "native_requests_submitted": 0,
+  "actual_native_execution_count": 0,
+  "actual_outputs": null,
+  "Theorem1": "OPEN"
+}

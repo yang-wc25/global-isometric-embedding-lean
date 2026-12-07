@@ -1,0 +1,20 @@
+# Amplitude in the transported row price
+
+Fix the refined grade p>=1, d=2^p and the common width eta=eta_p with eta^p=b^(p-1). Use the same O, f, u, mu, old normal column nu_i, and transported column N_i. The old column price is V_i, the old normalized row price Rold_i, and the old raw Hessian price Hf, all at grade p and width eta. Keep the old normality, first-jet lower bound and actual low guard. The amplitude response requires the actual (p+1)-order weighted table for du at M*rho. Take 0<rho<=1 and 0<mu<=1.
+
+| Quantity | Price at the same width |
+| --- | --- |
+| frameResponse(df,du,mu) | KA*rho from the proposed WPR amplitude interface |
+| actualColumnResponse(f,u,mu,nu_i) | Qrho_i=rho*Qbar_i, where Qbar_i=d*KA*V_i |
+| rawHessian u | KH*rho from the actual HG1.R table through p converted at eta |
+| transportedColumn N_i | V_i+Qrho_i by N_i=nu_i+mu*actualColumnResponse and mu<=1 |
+
+The Hessian budget pairs the numerical HG1.R table with the regularity supplied by the actual smooth u on O. The existing JetBudget.bilinear first binds the operator to the actual variable column. The actualColumnResponse and actualNormalResponse germs identify this evaluation on O. Apply normalizedNormalShapeRow_transport_jetBudget to these prices on fnext=f+mu*u. Its exact declared price after substitution is
+
+R_i = Rold_i + rho*d*(Qbar_i*Hf + (V_i+rho*Qbar_i)*KH).
+
+Since rho<=1, this is bounded by Rold_i+rho*C_i, with C_i=d*(Qbar_i*Hf+(V_i+Qbar_i)*KH). The signs used here come from the genuine budget witnesses. In the pointwise refined-table formulation evaluate order zero at the chosen point of O; if O is empty the pointwise assertion is vacuous. No new sign condition on a geometric field is needed. C_i is uniform over future trials only if the displayed old prices and KA,KH are uniform there. The factor in Qrho_i*Hf comes from the transported column response. Rold_i and Hf retain their old prices. On the original p-th derivative use eta^p=b^(p-1).
+
+The named row theorem gives a bound on the complete normalized new row. A bound on the norm of new row minus old row would use its actual equality on O to S_i+T_i, where S_i pairs the divided column response with the old raw Hessian and T_i pairs N_i with rawHessian u. It cannot follow by subtracting two upper bounds. The lower shape floor, qualitative row regularity, forcing budget and forcing-image membership retain their original interfaces. In particular, feeding sum_i R_i to the coefficient budget does not make the whole coefficient price proportional to rho.
+
+Source anchors: WeightedPolarResponseChecks:34-52, actual variable-column evaluation and the two germs; TransportedShapeRowJets:15-29,35-50,63-74, actual normalized row, sum and pair; HG1.R source b172a921 and refined row consumer f58c8a8d, pending native verification. This is a design handoff, not an additional declaration.

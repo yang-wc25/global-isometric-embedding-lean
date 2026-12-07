@@ -1,0 +1,146 @@
+{
+  "event": "T3.09.WPR1.A root immutable complete phase1 PRE",
+  "utc": "2026-12-07 06:57:42 UTC",
+  "candidate": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "sole_parent": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "observed_main": "ded887c180fc39af12ba77218568e676ebc7945e",
+  "trees": {
+    "root": "6ea37a75205c41ae00812d8a0f0c69334fbacd8e",
+    "ce": "9ac07a6514948441d3bb474284961b3ec1d5db9b",
+    "own": "d9bcd65ed5cb123df86314c75f32dced95df16bd",
+    "verification": "292bbb69d16303c81f149be3c3f61bdd8ba447f7",
+    "archive": "8bdd115b8dd14c6fe109b93123c45e04cd663a45"
+  },
+  "payload": {
+    "files": 25,
+    "full_bytes": 341523,
+    "archive_files": 21,
+    "archive_bytes": 77191,
+    "manifest": {
+      "bytes": 8464,
+      "sha256": "3066a55ea1ecbb1ed698b6878923d9450faba6dddddf26b4e13af29f618a1484",
+      "git_blob": "c928a8c76421a4523dee47c9cc4df866374ca790"
+    },
+    "appends": [
+      {
+        "file": "README.md",
+        "old_bytes": 23194,
+        "append_bytes": 941,
+        "new_bytes": 24135
+      },
+      {
+        "file": "BLUEPRINT.md",
+        "old_bytes": 105283,
+        "append_bytes": 1902,
+        "new_bytes": 107185
+      },
+      {
+        "file": "INTERFACES.md",
+        "old_bytes": 72251,
+        "append_bytes": 1777,
+        "new_bytes": 74028
+      }
+    ],
+    "DAG": {
+      "old_bytes": 54044,
+      "new_bytes": 58984,
+      "old_nodes": 25,
+      "new_nodes": 26,
+      "only_added_node": "T3.09.WPR1.A",
+      "only_added_claim": 7474326814,
+      "reverse_exact_all_parent_bytes": true
+    },
+    "source_inventory": {
+      "entries": 16,
+      "total_bytes": 100517,
+      "new_GETs": 9,
+      "new_bytes": 60953,
+      "retained_entries": 7,
+      "retained_bytes": 39564,
+      "provider_closure": false
+    },
+    "previous_original_receipts_bytes": 13653
+  },
+  "fresh_GETs": {
+    "payload_files": 25,
+    "trees": 9,
+    "commits": 2,
+    "parent_documents": 4,
+    "claim": 1,
+    "main": 1,
+    "total": 42
+  },
+  "all_exact_UTF8_Git_SHA256": true,
+  "unchanged_siblings": {
+    "root": 12,
+    "CE": 29,
+    "owned": 2,
+    "old_archives": 19
+  },
+  "selected_head": {
+    "bytes": 1028,
+    "sha256": "ea0ccd7c75078a906b785c2377f42d5f006128f66f75979a74a499f901ff5d8b",
+    "git_blob": "f863ec633a0a2e38d2aa518b1903518fc04c5719"
+  },
+  "upstream_prefix": {
+    "bytes": 1052,
+    "lines": 23,
+    "sha256": "ab9a0a3687eeae1bc55a6c95670f4eeb64131e60462bac4f2bed48b2ae8ae055",
+    "git_blob": "50ad140b6a3a4c8e4c4e0a76d5c755a6e5ca2adc"
+  },
+  "exact_five_head_transformations": true,
+  "independent_design_review": {
+    "bytes": 2951,
+    "sha256": "fba4763e4de0550072afcfae321db98a41096808e343909ffe80fb44c155d661",
+    "git_blob": "f0b5b2d8ac3ef1f85a50495f8ee3591e2e8f53dc"
+  },
+  "author_plan": {
+    "bytes": 3118,
+    "sha256": "3c0f59ac8556d2be168ad5f9605086e308d10f2e3bb274f2831579771ebc0103",
+    "git_blob": "fb23d1d298ad355280659d044a9d906cee92c6f2"
+  },
+  "claim": {
+    "id": 7474326814,
+    "bytes": 6166,
+    "sha256": "4fab1ac837ac5589a2616bf7acb81f5f075bc75b9593743fa6abe06b33ee421d",
+    "git_blob": "183b97164dc0e78d4483a80244f3f65a68d36476",
+    "exact_full_readback": true
+  },
+  "foreign_advances": [
+    {
+      "from": "9b1d381f9eb45293582a4903b620b42b61165d5a",
+      "to": "f87d5d9f86943c461beedecf3a6ab6d68ed89a00",
+      "commits": 1,
+      "changed": 20,
+      "scope": "CriticalEmbedding/ThirdBatch10",
+      "owned_unchanged": "e1d72df5a5645a02685106582f41fdf7e921592d"
+    },
+    {
+      "from": "f87d5d9f86943c461beedecf3a6ab6d68ed89a00",
+      "to": "ded887c180fc39af12ba77218568e676ebc7945e",
+      "commits": 1,
+      "changed": 27,
+      "scope": "CriticalEmbedding/ThirdBatch07",
+      "own_unchanged": "e1d72df5a5645a02685106582f41fdf7e921592d",
+      "payload_unchanged": true,
+      "pre_create_tree_calls": 0,
+      "pre_ref_calls": 0
+    }
+  ],
+  "status": "PHASE1_REGISTERED_NO_BODY",
+  "planned_public_names": 1,
+  "body_release": false,
+  "proof_bodies_started": 0,
+  "canonical_Lean_added": 0,
+  "accepted_public_constants_added": 0,
+  "native_runs": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "old_execution": {
+    "Lean89980": "UNKNOWN",
+    "wrapper30241": "UNKNOWN",
+    "lock_release": "UNOBSERVED"
+  },
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "node": "T3.09.HG1.RG",
+  "phase": "PHASE1_REGISTERED_NO_BODY",
+  "body_release": false,
+  "requirements_before_body": [
+    "Publish unchanged 2636-byte head and micrograph on actual latest main using expected_sha and force=false",
+    "Complete root and independent actual full POST, then explicit root release to original proof role"
+  ],
+  "requirements_before_native": [
+    "Same-head body and complete independent source review",
+    "Pinned original HG1/HG1.R providers and actual authorized existing native service",
+    "Strict compile, real Lake/provider/import checks and complete full-type/axiom output"
+  ],
+  "future_queries": [
+    "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_weighted_gradient_jets",
+    "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+    "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+  ],
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_archive_is_not_provider_closure": true,
+  "native_execution_count": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "Theorem1": "OPEN"
+}
