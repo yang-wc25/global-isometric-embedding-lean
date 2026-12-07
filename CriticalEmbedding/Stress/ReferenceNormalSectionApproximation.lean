@@ -855,3 +855,187 @@ theorem exists_local_unit_section_homotopy
     exact fun t ↦ houtside t z hz
 
 end CriticalEmbedding.Stress
+
+open Set Filter
+open scoped Topology ContDiff
+
+namespace CriticalEmbedding.Stress
+
+open Classical in
+private theorem smoothOn_glue_closed_support
+    {X V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {O U K : Set X} (hO : IsOpen O) (hU : IsOpen U) (hUO : U ⊆ O)
+    (hK : IsClosed K) (hKU : K ⊆ U) (P G : ℝ × X → V)
+    (hP : ContDiffOn ℝ ∞ P (univ ×ˢ U))
+    (hG : ContDiffOn ℝ ∞ G (univ ×ˢ O))
+    (hEq : ∀ t x, x ∈ U → x ∉ K → P (t, x) = G (t, x)) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × X ↦ if p.2 ∈ U then P p else G p) (univ ×ˢ O) := by
+  intro p hp
+  apply ContDiffAt.contDiffWithinAt
+  by_cases hu : p.2 ∈ U
+  · have hu' : (univ ×ˢ U : Set (ℝ × X)) ∈ 𝓝 p :=
+      (isOpen_univ.prod hU).mem_nhds ⟨mem_univ _, hu⟩
+    apply (hP.contDiffAt hu').congr_of_eventuallyEq
+    filter_upwards [hu'] with z hz
+    exact if_pos hz.2
+  · have hk : (univ ×ˢ Kᶜ : Set (ℝ × X)) ∈ 𝓝 p :=
+      (isOpen_univ.prod hK.isOpen_compl).mem_nhds ⟨mem_univ _, fun hx ↦ hu (hKU hx)⟩
+    apply (hG.contDiffAt ((isOpen_univ.prod hO).mem_nhds hp)).congr_of_eventuallyEq
+    filter_upwards [hk] with z hz
+    by_cases hzU : z.2 ∈ U
+    · exact (if_pos hzU).trans (hEq z.1 z.2 hzU hz.2)
+    · exact if_neg hzU
+
+end CriticalEmbedding.Stress
+
+noncomputable section
+
+open Manifold GlobalEmbedding.Paper Filter Set
+open scoped Classical ContDiff Topology
+
+namespace CriticalEmbedding.Stress
+
+variable {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {N : ℕ}
+
+local notation "SectionAmb" => EuclideanSpace ℝ (Fin N)
+
+/-- Near a point where a true normal section is nonzero, make it a constant
+unit vector in polar coordinates. The deformation has one closed ball of
+support and fixes a common neighborhood of each old zero for all real times. -/
+theorem exists_local_unit_normal_section_homotopy (f : M → SectionAmb)
+    (hf : ContMDiff I 𝓘(ℝ, SectionAmb) ∞ f)
+    (hinj : ∀ m, Function.Injective (mfderiv I 𝓘(ℝ, SectionAmb) f m))
+    (a : X → M) (O : Set X) (hO : IsOpen O) (ha : ContMDiffOn 𝓘(ℝ, X) I ∞ a O)
+    (A : X → SectionAmb) (hA : ContDiffOn ℝ ∞ A O)
+    (hn : ∀ x ∈ O, A x ∈ normalSpace (I := I) f (a x))
+    (x₀ : X) (hx₀ : x₀ ∈ O) (h₀ : A x₀ ≠ 0) :
+    let S := fun x ↦ normalSpace (I := I) f (a x)
+    ∃ U : Set X, IsOpen U ∧ x₀ ∈ U ∧ U ⊆ O ∧
+      ∃ (J : X → S x₀ →L[ℝ] SectionAmb) (Q : X → SectionAmb →L[ℝ] S x₀),
+        ContDiffOn ℝ ∞ J U ∧ ContDiffOn ℝ ∞ Q U ∧
+        (∀ x ∈ U, ∃ e : S x₀ ≃ₗᵢ[ℝ] S x,
+          (∀ v : S x₀, J x v = (e v : SectionAmb)) ∧
+          ∀ w : S x, Q x (w : SectionAmb) = e.symm w) ∧
+        ∃ (r : ℝ) (χ : ContDiffBump x₀),
+          let q := fun x ↦ Q x (A x)
+          let c := ‖q x₀‖⁻¹ • q x₀
+          let H := fun p : ℝ × X ↦ q p.2 + (p.1 * χ p.2) • (c - q p.2)
+          let F := fun p : ℝ × X ↦
+            @ite SectionAmb (p.2 ∈ U) (Classical.propDecidable _) (J p.2 (H p)) (A p.2)
+          0 < r ∧ χ.rIn = r / 2 ∧ χ.rOut = r ∧
+          Metric.closedBall x₀ r ⊆ U ∧ (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧
+          ContDiffOn ℝ ∞ F ((univ : Set ℝ) ×ˢ O) ∧ (∀ t x, x ∈ O → F (t, x) ∈ S x) ∧
+          (∀ x, F (0, x) = A x) ∧ (∀ t x, x ∉ Metric.closedBall x₀ r → F (t, x) = A x) ∧
+          (∀ x ∈ Metric.closedBall x₀ (r / 2), F (1, x) = J x c ∧ ‖F (1, x)‖ = 1) ∧
+          F (1, x₀) = ‖A x₀‖⁻¹ • A x₀ ∧
+          (∀ t ∈ Icc (0 : ℝ) 1, ∀ x, F (t, x) = 0 ↔ A x = 0) ∧
+          ∀ y, A y = 0 → ∀ᶠ z in 𝓝 y, ∀ t : ℝ, F (t, z) = A z := by
+  intro S
+  obtain ⟨W, hW, hxW, hWO, J, Q, hJW, hQW, hIso⟩ :=
+    exists_local_referenceNormal_isometry_coordinates (I := I) (IX := 𝓘(ℝ, X))
+      f hf hinj a O hO ha x₀ hx₀
+  let U := W ∩ A ⁻¹' ({0} : Set SectionAmb)ᶜ
+  have hU : IsOpen U :=
+    (hA.mono hWO).continuousOn.isOpen_inter_preimage hW isClosed_singleton.isOpen_compl
+  have hxU : x₀ ∈ U := ⟨hxW, h₀⟩
+  have hUW : U ⊆ W := inter_subset_left
+  have hUO : U ⊆ O := hUW.trans hWO
+  have hJU : ContDiffOn ℝ ∞ J U := hJW.contDiffOn.mono hUW
+  have hQU : ContDiffOn ℝ ∞ Q U := hQW.contDiffOn.mono hUW
+  have hiso (x : X) (hx : x ∈ U) : ∃ e : S x₀ ≃ₗᵢ[ℝ] S x,
+      (∀ v : S x₀, J x v = (e v : SectionAmb)) ∧
+      ∀ w : S x, Q x (w : SectionAmb) = e.symm w := hIso x (hUW hx)
+  let q := fun x ↦ Q x (A x)
+  have hq : ContDiffOn ℝ ∞ q U := hQU.clm_apply (hA.mono hUO)
+  have hrecover (x : X) (hx : x ∈ U) : J x (q x) = A x := by
+    obtain ⟨e, hJ, hQ⟩ := hiso x hx
+    let w : S x := ⟨A x, hn x (hUO hx)⟩
+    change J x (Q x (w : SectionAmb)) = (w : SectionAmb)
+    rw [hQ w, hJ (e.symm w), e.apply_symm_apply]
+  have hnorm (x : X) (hx : x ∈ U) (v : S x₀) : ‖J x v‖ = ‖v‖ := by
+    obtain ⟨e, hJ, _⟩ := hiso x hx
+    rw [hJ v]
+    exact e.norm_map v
+  have hq₀ : q x₀ ≠ 0 := by
+    intro hz
+    have h := hrecover x₀ hxU
+    rw [hz, map_zero] at h
+    exact h₀ h.symm
+  let c := ‖q x₀‖⁻¹ • q x₀
+  obtain ⟨r, χ, hr, hIn, hOut, hc, _, _, _, _, hKU, _, hH, hH₀, hH₁, hHout, hHz, _⟩ :=
+    exists_local_unit_section_homotopy q hU x₀ hxU hq hq₀
+  let K := Metric.closedBall x₀ r
+  let H := fun p : ℝ × X ↦ q p.2 + (p.1 * χ p.2) • (c - q p.2)
+  let B := fun p : ℝ × X ↦ J p.2 (H p)
+  let F := fun p : ℝ × X ↦
+    @ite SectionAmb (p.2 ∈ U) (Classical.propDecidable _) (J p.2 (H p)) (A p.2)
+  have hB : ContDiffOn ℝ ∞ B ((univ : Set ℝ) ×ˢ U) :=
+    (hJU.comp contDiff_snd.contDiffOn (fun _ h ↦ h.2)).clm_apply hH
+  have hmatch (t : ℝ) (x : X) (hx : x ∈ U) (hk : x ∉ K) : B (t, x) = A x := by
+    change J x (H (t, x)) = A x
+    exact (congrArg (J x) (hHout t x hk)).trans (hrecover x hx)
+  have hF : ContDiffOn ℝ ∞ F ((univ : Set ℝ) ×ˢ O) := by
+    have hg := smoothOn_glue_closed_support hO hU hUO Metric.isClosed_closedBall hKU B
+      (fun p : ℝ × X ↦ A p.2) hB (hA.comp contDiff_snd.contDiffOn (fun _ h ↦ h.2)) hmatch
+    apply hg.congr
+    intro z _
+    by_cases hz : z.2 ∈ U <;> simp [F, B, hz]
+  have hFU (t : ℝ) (x : X) (hx : x ∈ U) : F (t, x) = J x (H (t, x)) := by simp [F, hx]
+  have hFK (t : ℝ) (x : X) (hx : x ∉ K) : F (t, x) = A x := by
+    by_cases hu : x ∈ U
+    · exact (hFU t x hu).trans (hmatch t x hu hx)
+    · simp [F, hu]
+  have hknz (x : X) (hk : x ∈ K) : A x ≠ 0 := (hKU hk).2
+  have hinner (x : X) (hx : x ∈ Metric.closedBall x₀ (r / 2)) :
+      F (1, x) = J x c ∧ ‖F (1, x)‖ = 1 := by
+    have hu := hKU (Metric.closedBall_subset_closedBall (half_le_self hr.le) hx)
+    have hval := (hFU 1 x hu).trans (congrArg (J x) (hH₁ x hx))
+    exact ⟨hval, (congrArg norm hval).trans ((hnorm x hu c).trans hc)⟩
+  refine ⟨U, hU, hxU, hUO, J, Q, hJU, hQU, hiso, r, χ, hr, hIn, hOut, hKU, hknz,
+    hF, ?_, ?_, hFK, hinner, ?_, ?_, ?_⟩
+  · intro t x hx
+    change F (t, x) ∈ S x
+    by_cases hu : x ∈ U
+    · obtain ⟨e, hJ, _⟩ := hiso x hu
+      rw [hFU t x hu, hJ (H (t, x))]
+      exact (e (H (t, x))).property
+    · simpa [F, hu] using hn x hx
+  · intro x
+    change F (0, x) = A x
+    by_cases hu : x ∈ U
+    · exact (hFU 0 x hu).trans ((congrArg (J x) (hH₀ x)).trans (hrecover x hu))
+    · simp [F, hu]
+  · change F (1, x₀) = ‖A x₀‖⁻¹ • A x₀
+    have hcenter := (hinner x₀ (Metric.mem_closedBall_self (half_pos hr).le)).1
+    have hqn := (hnorm x₀ hxU (q x₀)).symm.trans (congrArg norm (hrecover x₀ hxU))
+    calc
+      F (1, x₀) = J x₀ c := hcenter
+      _ = ‖q x₀‖⁻¹ • J x₀ (q x₀) := (J x₀).map_smul _ _
+      _ = ‖A x₀‖⁻¹ • A x₀ := by rw [hqn, hrecover x₀ hxU]
+  · intro t ht x
+    change F (t, x) = 0 ↔ A x = 0
+    by_cases hu : x ∈ U
+    · have hjzero (v : S x₀) : J x v = 0 ↔ v = 0 := by
+        constructor
+        · intro hz
+          apply norm_eq_zero.mp
+          rw [← hnorm x hu v, hz, norm_zero]
+        · rintro rfl
+          exact map_zero _
+      calc
+        F (t, x) = 0 ↔ J x (H (t, x)) = 0 := by rw [hFU t x hu]
+        _ ↔ H (t, x) = 0 := hjzero _
+        _ ↔ q x = 0 := hHz t ht x
+        _ ↔ J x (q x) = 0 := (hjzero _).symm
+        _ ↔ A x = 0 := by rw [hrecover x hu]
+    · rw [hFK t x (fun hk ↦ hu (hKU hk))]
+  · intro y hy
+    have hyK : y ∉ K := fun hk ↦ hknz y hk hy
+    filter_upwards [Metric.isClosed_closedBall.isOpen_compl.mem_nhds hyK] with z hz
+    exact fun t ↦ hFK t z hz
+
+end CriticalEmbedding.Stress
