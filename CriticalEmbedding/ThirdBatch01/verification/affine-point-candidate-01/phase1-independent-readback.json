@@ -1,0 +1,156 @@
+{
+  "review": "Independent full fixed-commit readback of TB01.A1 phase one",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "fixed_commit": "dbc9e07595ec15adac5900fee0d6786b0c3684bb",
+  "sole_parent": "df8fa802bbecfa3a8505d123d200b11d85b96fdf",
+  "files_checked_at_utc": "2026-12-06 23:59:42 UTC",
+  "completed_utc": "2026-12-07 00:00:15 UTC",
+  "method": "Fresh GitHub fetch_file GET per path at the actual commit; full UTF-8 text matched individually hashed local payload and immutable Git blob IDs. Separate fixed parent reads for both append prefixes, both Git commits, and nonrecursive trees at five child/parent positions.",
+  "file_count": 9,
+  "total_utf8_bytes": 70891,
+  "full_text_match": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-head.lean.txt",
+      "bytes": 960,
+      "git": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+      "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AffinePointProjectionPlan.md",
+      "bytes": 8493,
+      "git": "02b01d2675de774496ee298641f5434d8ee69b4d",
+      "sha256": "5d70272a83aa9a5760aadd2d0fdd991750a271d2c818248024fadede048eaca1"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-reuse.md",
+      "bytes": 4623,
+      "git": "8b442ee61a33c365705b64390e1a9d59ec4456b7",
+      "sha256": "4c4231640fe382de194ea053d929da5a2537a05a842556d4946ae958fc7a466e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-phase1-audit.md",
+      "bytes": 2789,
+      "git": "03be7f99b467a40329d5d3a92495b6140786a3a9",
+      "sha256": "c8220022849fd27df724e1be428700066006b53dc10953fcc7dc264ff5dca2fe"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-release-publication.json",
+      "bytes": 6867,
+      "git": "906c1d66f525fc63b2fd68bb28603583fac0a094",
+      "sha256": "319608161766aa457cc3473edb2260a7fee0a3ad9493315e3f4e40985c1fffac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/analytic-family-release-independent-readback.json",
+      "bytes": 8742,
+      "git": "574166f19407a2a2228a28fdf7b291aef092c821",
+      "sha256": "6f3ec62973828ed88a29c2b81b05cce6abc000d5e8a0065d9490ea2924b89135"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 26168,
+      "git": "6fd53871d11f1ea763b66c1eb397034d0263dd13",
+      "sha256": "51c9d7269310c7f92361835bf4c3f0f4e59c81d58367717c626e890f01322585"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/INTERFACES.md",
+      "bytes": 7667,
+      "git": "3e15a2b2b13523585b79df20d5d7ac0469d2fa1a",
+      "sha256": "89b0c149584d38f020b4893f12e416194823906110f1f7f56c6c23ca7a108c6c"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-projection-phase1-manifest.json",
+      "bytes": 4582,
+      "git": "0eb350306c6e58031c896b8d005adb4fbd5ad5da",
+      "sha256": "fe889bbe1b44fe294ffaf40a90a012709cbea4b979260003d8bc888f21eae7d3"
+    }
+  ],
+  "direct_tree_pairs_child_parent": {
+    "root": [
+      "5b99c3cf197bf5f86427a87e9c9fd07b85b28597",
+      "7299c91e2f58967159ccd67d5f9c59b6d248fc5b"
+    ],
+    "CriticalEmbedding": [
+      "9ef19b44b94a7f3df31e6d0913dcfe5a6a2e5fe2",
+      "37d7d59444f28ea4cfd1a860f7d0f4b9f8cb6b80"
+    ],
+    "ThirdBatch01": [
+      "def205a84e601e83b3e81cd1fcbfcfa97664def4",
+      "66861139622de8f2a0b17a4c204319369dd262dd"
+    ],
+    "verification": [
+      "d1617da4acb74616f515aa335b6cfd179f59f89e",
+      "0358f908ddf475880234e70b9536f6a49637c316"
+    ],
+    "recovery": [
+      "01dae60e5e4e6f71c7363837692b196dd384290b",
+      "01dae60e5e4e6f71c7363837692b196dd384290b"
+    ]
+  },
+  "unchanged_siblings": {
+    "root": 12,
+    "CriticalEmbedding": 29
+  },
+  "owned_diff": {
+    "added": [
+      "AffinePointProjectionPlan.md",
+      "verification/affine-point-projection-head.lean.txt",
+      "verification/affine-point-projection-phase1-audit.md",
+      "verification/affine-point-projection-phase1-manifest.json",
+      "verification/affine-point-projection-reuse.md",
+      "verification/analytic-family-release-independent-readback.json",
+      "verification/analytic-family-release-publication.json"
+    ],
+    "replaced": [
+      "INTERFACES.md",
+      "README.md"
+    ],
+    "removed": [],
+    "kept": 57,
+    "old_leaves": 59,
+    "new_leaves": 66
+  },
+  "prefixes": {
+    "README.md": {
+      "old_bytes": 24580,
+      "append_bytes": 1588
+    },
+    "INTERFACES.md": {
+      "old_bytes": 6839,
+      "append_bytes": 828
+    }
+  },
+  "header": {
+    "bytes": 960,
+    "git": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+    "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5",
+    "plan_fence_including_final_lf_identical": true,
+    "claim_comment": 7467433583,
+    "claim_text_matched_local": true
+  },
+  "manifest": {
+    "files_before_manifest": 8,
+    "bytes_before_manifest": 66309,
+    "manifest_bytes": 4582,
+    "self_hash_excluded": true
+  },
+  "archived_R6F_posts": {
+    "commit": "0c2b50d40aebc1621b36ee0ce9f7730dbf4d5adb",
+    "two_exact_originals": true,
+    "file_count": 16,
+    "byte_count": 252452,
+    "old_lease_native_exit": null,
+    "recovery_command_exits": [
+      1,
+      0,
+      0
+    ]
+  },
+  "A1_phase_one": {
+    "planned_public_names": 1,
+    "canonical_lean_additions": 0,
+    "proof_bodies": 0,
+    "native_commands": 0,
+    "Theorem_1": "OPEN"
+  }
+}

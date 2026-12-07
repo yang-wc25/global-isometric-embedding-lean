@@ -1,0 +1,432 @@
+{
+  "schema": "TB01-A1-uncompiled-candidate-checkpoint-manifest-v1",
+  "prepared_utc": "2026-12-07T00:48:13.252317+00:00",
+  "observed_main": "4b9c42699ed2865d54b6d3bda33b28c3c757e3df",
+  "observed_owned_tree": "def205a84e601e83b3e81cd1fcbfcfa97664def4",
+  "phase1_commit": "dbc9e07595ec15adac5900fee0d6786b0c3684bb",
+  "phase1_claim": 7467433583,
+  "phase1_publication_issue": 7467515795,
+  "candidate_progress_issue": 7468095849,
+  "scope": "CriticalEmbedding/ThirdBatch01/",
+  "A1_status": "UNCOMPILED",
+  "Theorem1_status": "OPEN",
+  "new_accepted_public_declarations": 0,
+  "canonical_lean_changes": 0,
+  "all_import_changes": 0,
+  "one_original_team_three_direct_roles": true,
+  "no_new_branch_or_automations": true,
+  "source_contract": {
+    "bytes": 960,
+    "git_blob": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+    "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5"
+  },
+  "producer": {
+    "bytes": 4160,
+    "git_blob": "2b6f4596a0dc84cb2ef962b224a1d29c24c415d3",
+    "sha256": "855e3351dc700c674f4c440d3f3f6c14bd38c549c4bc2a5c5ae8ce1d62004a73"
+  },
+  "public_importing_query": {
+    "bytes": 411,
+    "git_blob": "3d86f7abf87ebb570394985868f96b655863aa18",
+    "sha256": "e95c1d838bade4b09e104e4757aa128d6076c534cff318effa88360ce7b58184"
+  },
+  "separate_uncompiled_chevalley_consumer": {
+    "bytes": 1276,
+    "git_blob": "6e980b60a3ee7333b1775c57277ac2179f29b960",
+    "sha256": "56394899faa5a1fc397ac7d717064d64a55d411d37a110a489ff43d1b542c8ed"
+  },
+  "native_attempt": {
+    "label": "affine-projection-lease-01",
+    "utc": "2026-12-07T00:32:34.517758+00:00",
+    "wrapper_exit_code": 75,
+    "state": "LOCK_UNAVAILABLE_NO_NATIVE",
+    "native_commands": 0,
+    "session_id": null,
+    "queued_retry": false,
+    "native_exit_code": null,
+    "print_axioms_output": null
+  },
+  "history": {
+    "analytic_family_77845_terminal": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "accepted_analytic_family_recovery_02": "RELEASED_WITH_ACTUAL_COMMAND_EXITS_1_0_0"
+  },
+  "append_guards": {
+    "README.md": {
+      "old": {
+        "bytes": 26168,
+        "git_blob": "6fd53871d11f1ea763b66c1eb397034d0263dd13",
+        "sha256": "51c9d7269310c7f92361835bf4c3f0f4e59c81d58367717c626e890f01322585"
+      },
+      "new": {
+        "bytes": 27056,
+        "git_blob": "1def0016c84e24e13745c850d366d7ee13fe0161",
+        "sha256": "b59eb6cdc47999244f5603f0038920ef4ca6f362cdde34d53f05df0ee9ea06c7"
+      },
+      "appended_bytes": 888,
+      "full_prefix_preserved": true
+    },
+    "INTERFACES.md": {
+      "old": {
+        "bytes": 7667,
+        "git_blob": "3e15a2b2b13523585b79df20d5d7ac0469d2fa1a",
+        "sha256": "89b0c149584d38f020b4893f12e416194823906110f1f7f56c6c23ca7a108c6c"
+      },
+      "new": {
+        "bytes": 8558,
+        "git_blob": "027c991af60d0caa8bcb509564ba8b305934915d",
+        "sha256": "9be5c38f04a67f4d2921e1dba6a173b8f54d7f15d56e75d4326f89028724816f"
+      },
+      "appended_bytes": 891,
+      "full_prefix_preserved": true
+    },
+    "AffinePointProjectionPlan.md": {
+      "old": {
+        "bytes": 8493,
+        "git_blob": "02b01d2675de774496ee298641f5434d8ee69b4d",
+        "sha256": "5d70272a83aa9a5760aadd2d0fdd991750a271d2c818248024fadede048eaca1"
+      },
+      "new": {
+        "bytes": 9822,
+        "git_blob": "5e88f2d97a12253e07c3bfd496340593f0d6c9cf",
+        "sha256": "d1545ade69d53630e604299e58da650be2a8d42950920927c16ff0e4ff2c99fc"
+      },
+      "appended_bytes": 1329,
+      "full_prefix_preserved": true
+    }
+  },
+  "archives": {
+    "archive": {
+      "bytes": 1672254,
+      "git_blob": "e923c7d0ca3a36db2b3a172bcf34cb41e5762cb2",
+      "sha256": "b1336958bdf622dc0d0f473e7bae5795e067af6991d45f1483f1df462e40610a"
+    },
+    "uncompressed": {
+      "bytes": 5740205,
+      "git_blob": "c313d586f1c96fc6ad3b5db8c00e1c2279c09e1e",
+      "sha256": "ded0f17140d4c9ba3fff0c8f0928226668bd6eeda25ab344356d71a3bc5ad3cf"
+    },
+    "archive_files": 33,
+    "original_file_bytes": 5456450,
+    "preparation": {
+      "bytes": 5792757,
+      "git_blob": "00b5b33f5adfc3ea8561caabf077b95c9cb32beb",
+      "sha256": "15ec2cc05f4c9c69dd70fa9df4186141faf303ff4b5aea74578a78af3cb7abfb"
+    },
+    "preparation_uncompressed": {
+      "bytes": 32665072,
+      "git_blob": "045349284056a4d18b46222b339a2d000c58b3e1",
+      "sha256": "2baef6c1add6ad8691ce6cbf1e728523f7bd97e9b5389f3478b995b06d8fdba6"
+    },
+    "file_manifest": [
+      {
+        "path": "intake/AffinePointProjectionHead.lean.txt",
+        "bytes": 960,
+        "git_blob": "f6c171bd9a87f203e221659ffec13c90c7540e7a",
+        "sha256": "1ce74c524c5f8f31bc9c39f9f08787c6540d831e9ad6203252baec27586116d5"
+      },
+      {
+        "path": "intake/AffinePointProjection.lean.txt",
+        "bytes": 4160,
+        "git_blob": "2b6f4596a0dc84cb2ef962b224a1d29c24c415d3",
+        "sha256": "855e3351dc700c674f4c440d3f3f6c14bd38c549c4bc2a5c5ae8ce1d62004a73"
+      },
+      {
+        "path": "intake/AffinePointProjectionSignatureQuery.lean.txt",
+        "bytes": 411,
+        "git_blob": "3d86f7abf87ebb570394985868f96b655863aa18",
+        "sha256": "e95c1d838bade4b09e104e4757aa128d6076c534cff318effa88360ce7b58184"
+      },
+      {
+        "path": "intake/AffinePointProjectionChevalleyConsumer.lean.txt",
+        "bytes": 1276,
+        "git_blob": "6e980b60a3ee7333b1775c57277ac2179f29b960",
+        "sha256": "56394899faa5a1fc397ac7d717064d64a55d411d37a110a489ff43d1b542c8ed"
+      },
+      {
+        "path": "intake/affine-point-candidate-materialization.json",
+        "bytes": 897,
+        "git_blob": "d5e8204e0af4a6f75a879f5312be3af341410023",
+        "sha256": "04950148cb2ae09c9d12e79d06961e205d7e752509f8052d43b0473890797290"
+      },
+      {
+        "path": "intake/affine-point-source-and-runner-review.md",
+        "bytes": 3848,
+        "git_blob": "e9f407484e87c5ab483a0f5d7a9e5df3aee82cf5",
+        "sha256": "0529ee0532ff29004e6a12e11f89008f193931eb45ce92b78eb8424a29cabab9"
+      },
+      {
+        "path": "intake/affine-point-native-preflight-reuse.json",
+        "bytes": 1006157,
+        "git_blob": "0db6813dbe38ecfb3e5b75d9a73d31da6bd27302",
+        "sha256": "1b35adf8c84ee620410c424a9061916d66dd185794d5922cc273e2dded3048ca"
+      },
+      {
+        "path": "intake/affine-point-mathlib-mirror-inventory.json",
+        "bytes": 4263242,
+        "git_blob": "a15a48cde885f4e1b2ce87c08b5caec279ed5139",
+        "sha256": "ad22959efa5e312c8f4a3d61494d333c6f556457467ed5e4b8c9e7f27e97b1ed"
+      },
+      {
+        "path": "intake/analytic-family-final-input-guard.json",
+        "bytes": 5539,
+        "git_blob": "b50ccd9645f614c48c580bfd700ac87b1658ccea",
+        "sha256": "9f2977850671f61e49ad8ccd63f675107030762c9b2d276dfd4e382deb6165ff"
+      },
+      {
+        "path": "intake/native_lease_affine_projection-v1.py.txt",
+        "bytes": 7612,
+        "git_blob": "0e0f314545619115a24e9f7ae59c43605c63c346",
+        "sha256": "8d9d7232699d84ad5ef5c353efa590d5e15d4f2efe20f74e1c6e260832add873"
+      },
+      {
+        "path": "intake/native_lease_affine_projection-v2.py.txt",
+        "bytes": 9465,
+        "git_blob": "330b5e1d8d4568b9ce0b98b458729136d64d6b81",
+        "sha256": "4c540f826dff2325fa84f720bf2dd2ea6a80153b1b5222738dde8db4848c0515"
+      },
+      {
+        "path": "intake/native_lease_affine_projection.py",
+        "bytes": 9796,
+        "git_blob": "45d888c889bf2e4fa2806c76d788835747d5f167",
+        "sha256": "799480b30b8c3c82d633bffd18c225927a3e242de6ac66c2310f8b6a4bb0aa91"
+      },
+      {
+        "path": "intake/prepare_affine_runtime-v1.py.txt",
+        "bytes": 22777,
+        "git_blob": "151e456903c0608c76e6a10df1823d0213daa306",
+        "sha256": "015a791362efa2f69b939ec9bf21edcb42b76392326755df69d04e7f7dd3d284"
+      },
+      {
+        "path": "intake/prepare_affine_runtime.py",
+        "bytes": 22855,
+        "git_blob": "1017cc9c61bd012e4b45b0c3cbe9aa4fde313395",
+        "sha256": "f97506eca3368d501be576caea0ae1963ffa7dc989c02a50e3f314239c3ca6b0"
+      },
+      {
+        "path": "intake/activate_affine_runtime.py",
+        "bytes": 12605,
+        "git_blob": "02c402a5e40f7ef25c47b1a591edfdab4c64457f",
+        "sha256": "a498a040dde75b66bf61d85a19059f92b388999c357bc9d4cb9a88d6fcbe6370"
+      },
+      {
+        "path": "intake/affine-point-runtime-prepare-review.md",
+        "bytes": 1797,
+        "git_blob": "efed08cedf6841d29b5848a4c74212eebb42aaea",
+        "sha256": "0f2382b8da48f4f872ea61d7178e15c1a0e6c4b7bbe7e588804e905f5dc8c664"
+      },
+      {
+        "path": "intake/affine-point-runtime-prepare-01.json",
+        "bytes": 738,
+        "git_blob": "bf97dc02be2707548d4d3b7e0391aaf4279902ee",
+        "sha256": "ad27873a83e54bc625d3554c86f3b115baf611a997cbfc7c1c265e015990f4ae"
+      },
+      {
+        "path": "intake/affine-point-runtime-prepare-01.log",
+        "bytes": 458,
+        "git_blob": "22fec25de796e5d5d2d9846563826689e69fa763",
+        "sha256": "0a0b566a96a1617d0f7f180403be918ba8cc792a76ee84325056a697c1065e70"
+      },
+      {
+        "path": "intake/affine-point-runtime-root-readback.json",
+        "bytes": 9494,
+        "git_blob": "f79e9f5a385f8fecf8eaa3877049d1c00c21ce84",
+        "sha256": "b39f12a3739b2f98af8d93c2eb97e828cbbc38c237ec9a547e47492a1bb897c4"
+      },
+      {
+        "path": "intake/affine-point-runtime-independent-readback.json",
+        "bytes": 5091,
+        "git_blob": "53cedd2ec05fd3928c20e82a34fd0e4896cabb0d",
+        "sha256": "c0803bdb604e4b304e957e799caa56d6ce038163d8398859668f6820a00dfbab"
+      },
+      {
+        "path": "intake/affine-point-runtime-activation-review.md",
+        "bytes": 2096,
+        "git_blob": "90c84a41d69e92f43109a5ebeef2ed8650893b6f",
+        "sha256": "6c455474510984195faf96a629622e3ed0bddf6bceff317006af3fe9b57883df"
+      },
+      {
+        "path": "intake/affine-point-runtime-activate-01.json",
+        "bytes": 575,
+        "git_blob": "35ae46219075edf9cbd68a8089052c9cd2be33ed",
+        "sha256": "503a6af5ce77593ee3c6ab2b21e0baf6f52484a944a7d1c3046393323b7b7dcc"
+      },
+      {
+        "path": "intake/affine-point-runtime-activate-01.log",
+        "bytes": 213,
+        "git_blob": "50b3cc178f9411dae51247ad04eb8bd21faed505",
+        "sha256": "b819fbba711baedcba5d446e92cc8cb837eba31fcf036b2706a369bcae3bbfcc"
+      },
+      {
+        "path": "intake/affine-point-runtime-activation.json",
+        "bytes": 34043,
+        "git_blob": "da4493152b6fd07d3963b768ed5766d4238f9988",
+        "sha256": "2d08f4746cc890b182e4b175d4d65d8b5c49136d0881e1dc49731ad08689a59e"
+      },
+      {
+        "path": "intake/affine-point-runtime-activation-root-readback.json",
+        "bytes": 7217,
+        "git_blob": "120c92de6b8037e5012d9fb2a16590ff3f6a4402",
+        "sha256": "6b74f6d462130d9bd8e3b91a4bebbb7c57a5121a47517b4112acaef448b6d07e"
+      },
+      {
+        "path": "intake/affine-point-runtime-activation-independent-readback.json",
+        "bytes": 5410,
+        "git_blob": "2c31e610f28fc48e87c22156418384f05b75a32a",
+        "sha256": "1e582252c60c604938308852156238eed0fe694b682764714c2ecbc434432ccc"
+      },
+      {
+        "path": "intake/affine-point-native-lease-01-tool.json",
+        "bytes": 406,
+        "git_blob": "e2aad517d65c3ea06f07369d1fdd804386f51874",
+        "sha256": "55ae2f4a6ec15f9bf5d4a421229641cb91dc70be56a3330a444232cd553ee0d3"
+      },
+      {
+        "path": "intake/affine-point-native-lease-01-independent-review.json",
+        "bytes": 2282,
+        "git_blob": "c3f3fdef0b19e201e8cea94b3e6a909d5293b6c2",
+        "sha256": "17af74a4b203801c5c4bbf7e17d12595ddd26616f41a9836f470dd7bed604b99"
+      },
+      {
+        "path": "intake/affine-point-candidate-renewal-issue.md",
+        "bytes": 3176,
+        "git_blob": "3d9e4734a26b91c4204cabb7b59af4ae03127569",
+        "sha256": "6799ec510ee1342da2b5c684960a1b4709062afa13a41ad1d8beaa93b4294dae"
+      },
+      {
+        "path": "intake/affine-point-projection-phase1-publication.json",
+        "bytes": 5479,
+        "git_blob": "954f8f172e96f716f44a59860297eb19abebc3bd",
+        "sha256": "a9d3e36bb6cd79579ae667d29b17692c59c211f030efbdee331728c83a26d6fb"
+      },
+      {
+        "path": "intake/affine-point-projection-phase1-independent-readback.json",
+        "bytes": 5529,
+        "git_blob": "597760201494e39e2463c2274af1a43f14c07c86",
+        "sha256": "911747cbb9239e8c31a917b8005d9ff19e05d740227a71b8b36f7c1065ae85cf"
+      },
+      {
+        "path": "native-logs/affine-projection-lease-01.json",
+        "bytes": 388,
+        "git_blob": "4a7f76cbaca521d9eef46d64c0a8aaa69216b86f",
+        "sha256": "2daf096962654fd2b5699986fb35bd92ca98e0f0fd5aef6f535be8cf57571059"
+      },
+      {
+        "path": "runtime/READY.json",
+        "bytes": 458,
+        "git_blob": "22fec25de796e5d5d2d9846563826689e69fa763",
+        "sha256": "0a0b566a96a1617d0f7f180403be918ba8cc792a76ee84325056a697c1065e70"
+      }
+    ],
+    "state": "ENCODED_AND_ROOT_ROUNDTRIP_VERIFIED_NO_NATIVE"
+  },
+  "file_count_excluding_this_manifest": 15,
+  "file_bytes_excluding_this_manifest": 7570116,
+  "files": [
+    {
+      "path": "AffinePointProjectionConsumerHandoff.md",
+      "encoding": "utf-8",
+      "bytes": 9364,
+      "git_blob": "9098046867635893d6617f8cde03b230cc9eb8d7",
+      "sha256": "242aaaa5683e1c710a5c4863d72305a2d49df4365d14422eb846de9d4d561372"
+    },
+    {
+      "path": "AffinePointProjectionPlan.md",
+      "encoding": "utf-8",
+      "bytes": 9822,
+      "git_blob": "5e88f2d97a12253e07c3bfd496340593f0d6c9cf",
+      "sha256": "d1545ade69d53630e604299e58da650be2a8d42950920927c16ff0e4ff2c99fc"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/ChevalleyConsumer.lean.txt",
+      "encoding": "utf-8",
+      "bytes": 1276,
+      "git_blob": "6e980b60a3ee7333b1775c57277ac2179f29b960",
+      "sha256": "56394899faa5a1fc397ac7d717064d64a55d411d37a110a489ff43d1b542c8ed"
+    },
+    {
+      "path": "INTERFACES.md",
+      "encoding": "utf-8",
+      "bytes": 8558,
+      "git_blob": "027c991af60d0caa8bcb509564ba8b305934915d",
+      "sha256": "9be5c38f04a67f4d2921e1dba6a173b8f54d7f15d56e75d4326f89028724816f"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/Producer.lean.txt",
+      "encoding": "utf-8",
+      "bytes": 4160,
+      "git_blob": "2b6f4596a0dc84cb2ef962b224a1d29c24c415d3",
+      "sha256": "855e3351dc700c674f4c440d3f3f6c14bd38c549c4bc2a5c5ae8ce1d62004a73"
+    },
+    {
+      "path": "README.md",
+      "encoding": "utf-8",
+      "bytes": 27056,
+      "git_blob": "1def0016c84e24e13745c850d366d7ee13fe0161",
+      "sha256": "b59eb6cdc47999244f5603f0038920ef4ca6f362cdde34d53f05df0ee9ea06c7"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/RuntimeCheckpoint.md",
+      "encoding": "utf-8",
+      "bytes": 9732,
+      "git_blob": "762832b61db56b286d40c889e7dcb11a819dcb04",
+      "sha256": "8c4347f5f3ff561b4b2ed54989dc1f236f0190db6f9fbda3efcc90d5846767b0"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/SignatureQuery.lean.txt",
+      "encoding": "utf-8",
+      "bytes": 411,
+      "git_blob": "3d86f7abf87ebb570394985868f96b655863aa18",
+      "sha256": "e95c1d838bade4b09e104e4757aa128d6076c534cff318effa88360ce7b58184"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/SourceAndRunnerReview.md",
+      "encoding": "utf-8",
+      "bytes": 3848,
+      "git_blob": "e9f407484e87c5ab483a0f5d7a9e5df3aee82cf5",
+      "sha256": "0529ee0532ff29004e6a12e11f89008f193931eb45ce92b78eb8424a29cabab9"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/archive-manifest.json",
+      "encoding": "utf-8",
+      "bytes": 8920,
+      "git_blob": "dc7fc3be157d8a83d4ac632c22e1459dbc699967",
+      "sha256": "3f2adca27ea5998aff2410f616dc93b7c92ee1aba5335125c0681bec3f536a03"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/independent-archive-readback.json",
+      "encoding": "utf-8",
+      "bytes": 10950,
+      "git_blob": "3af80e2c16e594122be1a61d6eb68dd8fc7a29f8",
+      "sha256": "818675e8f50adadce873a838bcd4b21683812c5f8af0a228c170136854b906fd"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/phase1-independent-readback.json",
+      "encoding": "utf-8",
+      "bytes": 5529,
+      "git_blob": "597760201494e39e2463c2274af1a43f14c07c86",
+      "sha256": "911747cbb9239e8c31a917b8005d9ff19e05d740227a71b8b36f7c1065ae85cf"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/phase1-publication.json",
+      "encoding": "utf-8",
+      "bytes": 5479,
+      "git_blob": "954f8f172e96f716f44a59860297eb19abebc3bd",
+      "sha256": "a9d3e36bb6cd79579ae667d29b17692c59c211f030efbdee331728c83a26d6fb"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/preparation.json.gz",
+      "encoding": "base64",
+      "bytes": 5792757,
+      "git_blob": "00b5b33f5adfc3ea8561caabf077b95c9cb32beb",
+      "sha256": "15ec2cc05f4c9c69dd70fa9df4186141faf303ff4b5aea74578a78af3cb7abfb"
+    },
+    {
+      "path": "verification/affine-point-candidate-01/records.json.gz",
+      "encoding": "base64",
+      "bytes": 1672254,
+      "git_blob": "e923c7d0ca3a36db2b3a172bcf34cb41e5762cb2",
+      "sha256": "b1336958bdf622dc0d0f473e7bae5795e067af6991d45f1483f1df462e40610a"
+    }
+  ],
+  "publication_gate": "This manifest records the preparation snapshot. Actual latest-parent CAS and final fixed-commit root/independent readbacks are separate later records."
+}

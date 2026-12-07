@@ -1,0 +1,27 @@
+module
+
+import CriticalEmbedding.ThirdBatch01.AffinePointProjection
+import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+
+/- UNCOMPILED. The Chevalley import is an additional dependency of this consumer. -/
+
+universe u v w
+
+example {I : Type u} {J : Type v} {K : Type w}
+    [Field K] [IsAlgClosed K] [Finite I] [Finite J]
+    (S : Set (PrimeSpectrum (MvPolynomial (I ⊕ J) K)))
+    (hS : Topology.IsConstructible S) (x : I → K) :
+    let f := MvPolynomial.rename (R := K) (Sum.inl : I → I ⊕ J)
+    let image := Set.image (PrimeSpectrum.comap f.toRingHom) S
+    Topology.IsConstructible image ∧
+      (MvPolynomial.pointToPoint (k := K) x ∈ image ↔
+        ∃ y : J → K, MvPolynomial.pointToPoint (k := K) (Sum.elim x y) ∈ S) := by
+  let f := MvPolynomial.rename (R := K) (Sum.inl : I → I ⊕ J)
+  have hf : f.toRingHom.FinitePresentation := by
+    refine RingHom.FinitePresentation.of_comp_finiteType
+      (algebraMap K (MvPolynomial I K)) (g := f.toRingHom) ?_
+      (RingHom.finiteType_algebraMap.mpr inferInstance)
+    rw [f.comp_algebraMap]
+    exact RingHom.finitePresentation_algebraMap.mpr inferInstance
+  exact ⟨PrimeSpectrum.isConstructible_comap_image hf hS,
+    CriticalEmbedding.ThirdBatch01.pointToPoint_mem_comap_rename_image_iff S hS x⟩

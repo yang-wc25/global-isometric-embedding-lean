@@ -1,0 +1,14 @@
+module
+
+import CriticalEmbedding.ThirdBatch01.AffinePointProjection
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch01.pointToPoint_mem_comap_rename_image_iff
+
+set_option pp.universes false in
+#print axioms CriticalEmbedding.ThirdBatch01.pointToPoint_mem_comap_rename_image_iff

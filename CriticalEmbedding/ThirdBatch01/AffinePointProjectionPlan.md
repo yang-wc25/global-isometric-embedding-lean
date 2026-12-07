@@ -153,3 +153,9 @@ substitute for this proof gate or establish Theorem 1.
 After acceptance, the public module may be added to the existing All import
 and the explicit aggregate target checked. Scope-specific success leaves
 the exact global theorem and all unapplied geometric obligations OPEN.
+
+## Phase-two candidate checkpoint
+
+The phase-one fixed commit `dbc9e07595ec15adac5900fee0d6786b0c3684bb` passed root and independent full readback before the proof body was written. Its original POST records are preserved in `verification/affine-point-candidate-01/`. The body keeps the exact 960-byte head and the three fixed imports. It is archived as `Producer.lean.txt`; the importing query and separate Chevalley consumer are also text candidates. None is presented as compiled.
+
+Actual preparation and per-link activation of an isolated ten-package validation runtime both returned wrapper 0 and passed separate physical readbacks. The original shared lock was then attempted once at 2026-12-07 00:32:34 UTC: wrapper exit 75, zero native commands, no session or queue. The precise wrappers, all original scripts and their unrun revisions, all source/cache inventories and independent checks are preserved in the two complete compressed archives. The runtime checkpoint explains the chronology and outstanding native gates. Acceptance still requires the producer build, full importing type/axiom output, independent review, and only then aggregate integration. The separate NI1 consumer handoff does not claim NI1, its polynomial dependencies, moving right-pair charts or real descent as completed. Theorem 1 remains OPEN.
