@@ -40,6 +40,8 @@ structure NativePrefixPayment : Prop where
   pulse_width : (pulse:ℝ)=(base:ℝ)*pRatio
   terminal_width : (terminal:ℝ)=(base:ℝ)*tRatio
   terminal_to_pulse : (terminal:ℝ)=(pulse:ℝ)*τ
+  ordinary_nesting : ∀ i,(width i:ℝ)≤previousWidth base width i.val
+  pulse_nesting : (pulse:ℝ)≤previousWidth base width m
   terminal_below_pulse : (terminal:ℝ)≤pulse
   terminal_below_base : (terminal:ℝ)≤base
   smooth_immersed : ∀ j,ContMDiff IM 𝓘(ℝ,Y) ∞ (sequence₀ j).F ∧
@@ -108,7 +110,7 @@ theorem elect_native_preterminal_early
   obtain ⟨t,ht,error,he,install⟩ := all target τ goal tau.1 tau.2
   refine ⟨t,ht,error,he,?_⟩
   intro A hA bank F valid base hbase start
-  obtain ⟨r,p,e,hr,hp,htm,divides,_,_,_,down,solve⟩ :=
+  obtain ⟨r,p,e,hr,hp,htm,divides,steps,_,pulseStepBound,down,solve⟩ :=
     install A error hA.1 hA.2 le_rfl data (fun _ => rfl) (fun _ => rfl) bank F valid base hbase
   obtain ⟨smooth,doors,carried,paid⟩ := solve start
   let L := A/(base:ℝ)
@@ -140,10 +142,12 @@ theorem elect_native_preterminal_early
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using first
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using regular
       · intro y hy
+        simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).1
+      · intro y hy
         simpa only [realize,if_neg (Nat.not_succ_le_self m)] using (gap y hy).2
       · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using inventory
     exact ⟨small,by simpa only [ordinary,pulseSlope] using chartRead⟩
-  refine ⟨r,p,e,⟨hr,hp,htm,divides,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
+  refine ⟨r,p,e,⟨hr,hp,htm,divides,(fun i => (steps i).2),pulseStepBound,down,down.trans pb,?_,?_,?_,?_,upper,lower,hl,C,hC,cap,allCharts⟩,
     ?_,cap,allCharts⟩
   · simpa only [←ordinary,←pulseSlope] using smooth
   · simpa only [←ordinary,←pulseSlope] using doors

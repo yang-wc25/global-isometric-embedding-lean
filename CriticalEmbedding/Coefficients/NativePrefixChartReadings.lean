@@ -42,6 +42,7 @@ structure PrefixChartReadings : Prop where
   post_smooth : ContDiffOn ℝ ∞ (post).F O
   shape : JetBudget (J+1) pulse O O (oldError (post).F L (pulseFittedArray d₀ b₀ old pulse pSlope)) cap
   first_bound : WeightedJetBound (J+2) pulse O (fderiv ℝ (post).F) C
+  derivative_gap : ∀ y∈O, ‖fderiv ℝ (post).F y-fderiv ℝ (old).F y‖ < (ordinaryReserves B a m).2/6
   floor : ∀ y∈O,fderiv ℝ (post).F y∈FirstJetClass.firstJets
     (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2
   materials : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧
@@ -68,12 +69,13 @@ theorem prefixChartReadings_of_realization {P e₀ : ℝ} {r₀ : Scale} {Ω : �
     (hshape : JetBudget (J+1) pulse O O (oldError (post).F L (pulseFittedArray d₀ b₀ old pulse pSlope)) cap)
     (hdf : WeightedJetBound (J+2) pulse O (fderiv ℝ (post).F) C)
     (hs : ContDiffOn ℝ ∞ (post).F O)
+    (hgap : ∀ y∈O, ‖fderiv ℝ (post).F y-fderiv ℝ (old).F y‖ < (ordinaryReserves B a m).2/6)
     (hf : ∀ y∈O,fderiv ℝ (post).F y∈FirstJetClass.firstJets
       (ordinaryReserves B a (m+1)).1 (ordinaryReserves B a (m+1)).2)
     (hm : ∀ j,ContDiffOn ℝ ∞ ((post).read (menu j)) O ∧ WeightedJetBound (J+1) pulse O ((post).read (menu j)) C ∧
       ∀ y∈O, (post).read (menu j) y∈firstJetNormal (fderiv ℝ (post).F y)) :
     PrefixChartReadings data bank F chart O J width pulse slopes pSlope L B a C cap := by
-  refine ⟨?_,?_,?_,hs,hshape,hdf,hf,hm⟩
+  refine ⟨?_,?_,?_,hs,hshape,hdf,hgap,hf,hm⟩
   · simpa only [realize,if_pos (le_refl m)] using cut_prefix_chart before inDomain
   · simpa only [realize,if_neg (Nat.not_succ_le_self m)] using after
   · simpa only [hslopes] using ordinary.smooth.mono inDomain

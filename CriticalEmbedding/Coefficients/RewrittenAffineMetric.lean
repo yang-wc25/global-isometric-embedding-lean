@@ -400,7 +400,6 @@ private theorem issued_span_to_actual (pos : 0<n)
   intro f' B' i
   refine congrFun (actual_rows_change_enumeration (P := N.submatrix id f) (B := B') (D := B) ?_) (j i)
   dsimp only [B',B]
-  with_reducible congr! <;> first | exact Subsingleton.elim _ _ | rfl
 
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in

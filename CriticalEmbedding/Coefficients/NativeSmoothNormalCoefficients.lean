@@ -98,7 +98,8 @@ theorem pull_smooth : ContDiff ℝ ∞ (pull (V := V) (G := G)) := by
         intro r A
         ext ℓ x
         exact map_smul ℓ r (A x) }
-  exact smooth_finite_linear precomp
+  exact smooth_finite_linear (X := V →L[ℝ] G)
+    (Y := (G →L[ℝ] ℝ) →L[ℝ] (V →L[ℝ] ℝ)) precomp
 
 theorem retract_smoothAt (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u≠0 → 0<J u u)
     (B : Z → V →L[ℝ] G) (z : Z) (smooth : ContDiffAt ℝ ∞ B z) (inj : Injective (B z)) :
@@ -107,8 +108,11 @@ theorem retract_smoothAt (J : G →L[ℝ] G →L[ℝ] ℝ) (pos : ∀ u : G, u�
   have ht : ContDiffAt ℝ ∞ (fun x => pull (B x)) z :=
     (pull_smooth (V := V) (G := G)).contDiffAt.comp z smooth
   have hg : ContDiffAt ℝ ∞ (fun x => gram J (B x)) z := ht.clm_comp (contDiffAt_const.clm_comp smooth)
-  exact ((gram_invertible J pos (B z) inj).contDiffAt_map_inverse.comp z hg).clm_comp
-    (ht.clm_comp contDiffAt_const)
+  have right : ContDiffAt ℝ ∞ (fun x => (pull (B x)).comp J) z :=
+    ht.clm_comp (show ContDiffAt ℝ ∞ (fun _ : Z => J) z from contDiffAt_const)
+  have inverse : ContDiffAt ℝ ∞ (fun x => (gram J (B x)).inverse) z :=
+    (gram_invertible J pos (B z) inj).contDiffAt_map_inverse.comp z hg
+  exact inverse.clm_comp right
 
 variable (ι : Type*) [Fintype ι]
 

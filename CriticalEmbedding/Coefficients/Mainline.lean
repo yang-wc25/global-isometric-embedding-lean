@@ -586,6 +586,15 @@ import CriticalEmbedding.Coefficients.NativePrefixChartTransport
 import CriticalEmbedding.Coefficients.NativeFixedCopyFirsts
 import CriticalEmbedding.Coefficients.NativeCompactPulseRange
 
+import CriticalEmbedding.Coefficients.NativeOriginalStressFrame
+import CriticalEmbedding.Coefficients.NativeMarkedStressSections
+import CriticalEmbedding.Coefficients.NativeSignedGroupFloors
+import CriticalEmbedding.Coefficients.NativeMarkedHarmonicPrices
+import CriticalEmbedding.Coefficients.NativeIncomingHarmonicCoordinates
+import CriticalEmbedding.Coefficients.NativeBufferedSlotTransport
+import CriticalEmbedding.Coefficients.NativeCarriedHarmonicElection
+import CriticalEmbedding.Coefficients.NativePhysicalGroupOpenSets
+
 /-!
 # Incidence and coefficient mainline
 
