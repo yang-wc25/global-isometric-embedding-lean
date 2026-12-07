@@ -110,6 +110,7 @@ local notation "row" => originalReadAt x b lo hi s
 local notation "bases" => physical_basis_at_record x D raw z m ρ θ d ds b lo hi ε δ C code s hf hs
 local notation "windowRead" => heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code s
 
+include hR hf hs in
 /-- These are the actual parameter and mark Jacobians of the full
 original energy equation after the two independent changes of chart. -/
 theorem energy_marked_change (k : Mod) (target : mk₁ k∈chartMarkTarget A₀ b₂ i₂)

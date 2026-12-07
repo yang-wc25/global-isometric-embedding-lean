@@ -1,4 +1,20 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.SignedFiniteSupports
+import CriticalEmbedding.Coefficients.SignedFiniteDescent
+import CriticalEmbedding.Coefficients.NormalCycleTruncation
+import CriticalEmbedding.Coefficients.NormalThomCoverCone
+import CriticalEmbedding.Coefficients.RectangleThomUniqueness
+import CriticalEmbedding.Coefficients.NativeSubcriticalThom
+import CriticalEmbedding.Coefficients.EnergyOrientationPatches
+import CriticalEmbedding.Coefficients.TransverseMarkedDeterminant
+import CriticalEmbedding.Coefficients.EnergyPatchCostalkNaturality
+import CriticalEmbedding.Coefficients.NormalGermChainCarriers
+import CriticalEmbedding.Coefficients.EnergyMarkedChainOverlap
+import CriticalEmbedding.Coefficients.NormalSheetTransition
+import CriticalEmbedding.Coefficients.EnergyMarkGermOperators
+import CriticalEmbedding.Coefficients.RetainedParameterCostalk
+import CriticalEmbedding.Coefficients.NativePhysicalKernelCharts
+import CriticalEmbedding.Coefficients.NativeMovingKernelAtlas
 import CriticalEmbedding.Coefficients.RelativeCoverCone
 import CriticalEmbedding.Coefficients.SignedCoverCone
 import CriticalEmbedding.Coefficients.NativeSprayPhysicalRows
@@ -771,4 +787,13 @@ finite common rectangles and higher comparison fillings preserve the
 chosen faces. The same elected physical coefficient field feeds the
 existing physical sphere spray with its original compressed kernel.
 Global Thom assembly and its natural comparison remain to be proved.
+Finite representatives and fillings of the original signed complex now
+construct a unique global map from compatible maps on finite supports.
+The actual normal-degree cycle truncation supports the cover-cone maps;
+two-open refinements preserve the original rectangle comparison.
+Actual marked sheet transitions cancel their normal generator signs,
+and distinct energy charts preserve the same physical costalk class.
+The subcritical native relative groups vanish. The elected physical
+spray also supplies its genuine moving kernel charts and raw submersion.
+Constructing the compatible global Thom family remains required.
 -/

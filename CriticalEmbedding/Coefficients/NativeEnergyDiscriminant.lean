@@ -164,20 +164,20 @@ theorem energyMarkGraph_closed
   change ¬ AtMark (energyHemisphereFamily R a.val (e.symm q.1.1)) q.1.2 q.2 at hq
   exact eq ▸ hq
 
-private def discriminantMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) : Marks :=
+def discriminantMark (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) : Marks :=
   ((in_discriminant_iff D raw z m ρ sf θ d ds δ C code ε x s c R basis p.val).mp p.property).choose
 
-private theorem mark_is_root (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) :
+theorem mark_is_root (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) :
     AtMark p.val.val.1.val p.val.val.2 (discriminantMark D raw z m ρ sf θ d ds δ C code ε x s c R basis p) :=
   ((in_discriminant_iff D raw z m ρ sf θ d ds δ C code ε x s c R basis p.val).mp p.property).choose_spec
 
-private theorem mark_unique (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) (μ : Marks)
+theorem mark_unique (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x)) (p : BigΔ) (μ : Marks)
     (root : AtMark p.val.val.1.val p.val.val.2 μ) :
     μ=discriminantMark D raw z m ρ sf θ d ds δ C code ε x s c R basis p :=
   fullEnergy_root_singleton D raw z m ρ sf θ d ds δ C code ε x s c R p.val.val.1 basis p.val.val.2
     p.val.property _ (mark_is_root D raw z m ρ sf θ d ds δ C code ε x s c R basis p) μ root
 
-private theorem mark_continuous (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
+theorem mark_continuous (basis : Module.Basis (Fin (n-1)) ℝ (Nrm x))
     (closed : IsClosed {q : (SphereFam×Pol)×Marks | AtMark q.1.1.val q.1.2 q.2}) :
     Continuous (discriminantMark D raw z m ρ sf θ d ds δ C code ε x s c R basis) := by
   let graph : Set (BigΔ × Marks) := {p | AtMark p.1.val.val.1.val p.1.val.val.2 p.2}

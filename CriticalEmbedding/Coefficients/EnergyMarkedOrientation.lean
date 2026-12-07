@@ -121,6 +121,7 @@ theorem energyEquationFiber_value (B : HostCoeffs) (u : Pol) (k : Marks) (l : L�
 variable (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
 
+include hf in
 theorem energy_equation_coordinates (fr : Fr) (t : Par) (k : Model) (m₀ : Marks)
     (eq : chartMark z.oldRows basis pivot k=m₀) (W : Basis width ℝ (K m₀.val.1))
     (actual : ∀ i,(W i : Old x)=ephys (fr i (yAt k.1))) :

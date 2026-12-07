@@ -22,12 +22,15 @@ def hemisphereOverlap : Set (EnergyTangentProduct a.val) :=
 def hemisphereChange (x : EnergyTangentProduct a.val) : EnergyTangentProduct b.val :=
   energyProductCoordinates R b.val (energyHemisphereFamily R a.val x)
 
+include hR in
 theorem hemisphereOverlap_open : IsOpen (hemisphereOverlap R a b) :=
   (isOpen_hemispherePositive b.val).preimage (energyHemisphere_smooth R hR a.val).continuous
 
+include hR in
 theorem hemisphereChange_smooth : ContDiffOn ℝ ∞ (hemisphereChange R a b) (hemisphereOverlap R a b) :=
   (energyProductCoordinates_smooth R b.val).comp (energyHemisphere_smooth R hR a.val).contDiffOn (fun _ h => h)
 
+include hR in
 theorem hemisphereChange_same {x : EnergyTangentProduct a.val} (hx : x∈hemisphereOverlap R a b) :
     energyHemisphereFamily R b.val (hemisphereChange R a b x)=energyHemisphereFamily R a.val x := by
   let e := energyProductHemisphere R hR a
@@ -35,12 +38,14 @@ theorem hemisphereChange_same {x : EnergyTangentProduct a.val} (hx : x∈hemisph
   have inside : e x∈e'.target := hx
   exact congrArg Subtype.val (e'.right_inv inside)
 
+include hR in
 theorem hemisphereChange_mem {x : EnergyTangentProduct a.val} (hx : x∈hemisphereOverlap R a b) :
     hemisphereChange R a b x∈hemisphereOverlap R b a := by
   change energyHemisphereFamily R b.val (hemisphereChange R a b x)∈hemispherePositive a.val
   rw [hemisphereChange_same R hR a b hx]
   exact (energyProductHemisphere R hR a).map_source (Set.mem_univ x)
 
+include hR in
 theorem hemisphereChange_inverse {x : EnergyTangentProduct a.val} (hx : x∈hemisphereOverlap R a b) :
     hemisphereChange R b a (hemisphereChange R a b x)=x := by
   change energyProductCoordinates R a.val (energyHemisphereFamily R b.val (hemisphereChange R a b x))=x
@@ -52,21 +57,26 @@ def polynomialChartChange (p : EnergyTangentProduct a.val × Z) : EnergyTangentP
 
 def polynomialOverlap : Set (EnergyTangentProduct a.val × Z) := Prod.fst ⁻¹' hemisphereOverlap R a b
 
+include hR in
 theorem polynomialOverlap_open : IsOpen (polynomialOverlap (Z := Z) R a b) :=
   (hemisphereOverlap_open R hR a b).preimage continuous_fst
 
+include hR in
 theorem polynomialChange_smooth : ContDiffOn ℝ ∞ (polynomialChartChange (Z := Z) R a b) (polynomialOverlap R a b) :=
   ((hemisphereChange_smooth R hR a b).comp contDiff_fst.contDiffOn (fun _ h => h)).prodMk contDiff_snd.contDiffOn
 
+include hR in
 theorem polynomialChange_same (p : EnergyTangentProduct a.val × Z) (inDom : p∈polynomialOverlap R a b) :
     (energyHemisphereFamily R b.val (polynomialChartChange R a b p).1,(polynomialChartChange R a b p).2)=
       (energyHemisphereFamily R a.val p.1,p.2) :=
   Prod.ext (hemisphereChange_same R hR a b inDom) rfl
 
+include hR in
 theorem polynomialChange_triangle (p : EnergyTangentProduct a.val × Z) (inDom : p∈polynomialOverlap R a b) :
     polynomialChartChange R b a (polynomialChartChange R a b p)=p :=
   Prod.ext (hemisphereChange_inverse R hR a b inDom) rfl
 
+include hR in
 theorem polynomialChange_derivative_inverse (p : EnergyTangentProduct a.val × Z) (inDom : p∈polynomialOverlap R a b) :
     let t := polynomialChartChange R a b p
     (fderiv ℝ (polynomialChartChange (Z := Z) R b a) t).comp
