@@ -5,10 +5,25 @@ import CriticalEmbedding.NewBatch10.HermiteWickOperators
 import CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative
 import CriticalEmbedding.NewBatch10.PolynomialFactorialPairing
 import CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree
+import CriticalEmbedding.NewBatch10.BundleProductProjections
+import CriticalEmbedding.NewBatch10.SectionZeroDerivative
+import CriticalEmbedding.NewBatch10.SectionZeroNaturality
+import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+import CriticalEmbedding.NewBatch10.OperatorEvaluationRange
+import CriticalEmbedding.NewBatch10.FirstJetScalarWeight
+import CriticalEmbedding.NewBatch10.FirstJetCoordinateChange
+import CriticalEmbedding.NewBatch10.FirstJetReparametrization
+import CriticalEmbedding.NewBatch10.FirstJetRegularZeros
+import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
+import CriticalEmbedding.NewBatch10.FirstJetPostcomposition
+import CriticalEmbedding.NewBatch10.FirstJetSpacetime
+import CriticalEmbedding.NewBatch10.MvPolynomialSchwartz
+import CriticalEmbedding.NewBatch10.OneParameterExcessOne
+import CriticalEmbedding.NewBatch10.FlatJetImage
 
 /-!
 # Published B10 declarations
 
-These imports bring the 91 published B10 declarations into one environment.
-The prescribed-metric embedding theorem in critical dimension remains open.
+These imports collect the reusable B10 interfaces. `MainTheorem`, the prescribed-metric
+embedding theorem in critical dimension, remains open.
 -/
