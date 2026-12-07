@@ -133,6 +133,7 @@ def adjointPencilFamily (A : V →L[ℝ] (E →L[ℝ] F)) : V →L[ℝ] (F →L[
 variable (A : V →L[ℝ] (E →L[ℝ] F)) {n : ℕ}
   (hE : finrank ℝ E = n) (hF : finrank ℝ F = n) (k : Fin n)
 
+include hE hF in
 theorem mem_adjointPencil_cut (x : projectiveCut A k) :
     x.val ∈ projectiveCut (adjointPencilFamily A) k := by
   rcases x with ⟨x,hx⟩
@@ -147,12 +148,14 @@ the adjoint family. The two rank cuts agree for square pencils. -/
 def leftGapSmall (x : projectiveCut A k) : F →L[ℝ] F :=
   projectiveSmallProjector (adjointPencilFamily A) k x.val
 
+include hE hF in
 theorem continuous_leftGapSmall : Continuous (leftGapSmall A k) := by
   let i (x : projectiveCut A k) : projectiveCut (adjointPencilFamily A) k :=
     ⟨x.val, mem_adjointPencil_cut A hE hF k x⟩
   have hi : Continuous i := continuous_subtype_val.subtype_mk _
   exact ((continuousOn_projectiveSmallProjector (adjointPencilFamily A) hF k).domRestrict).comp hi
 
+include hE hF in
 theorem leftGapSmall_rank (x : projectiveCut A k) :
     leftGapSmall A k x * leftGapSmall A k x = leftGapSmall A k x ∧
       finrank ℝ (leftGapSmall A k x).toLinearMap.range = n - k.val :=
@@ -170,6 +173,7 @@ def rightGapLarge (x : projectiveCut A k) : (V →L[ℝ] E) →L[ℝ] (V →L[�
 def leftGapLarge (x : projectiveCut A k) : F →L[ℝ] F :=
   1 - leftGapSmall A k x
 
+include hE in
 theorem continuous_rightGapLarge : Continuous (rightGapLarge A k) := by
   have hp := (continuousOn_projectiveSmallProjector A hE k).domRestrict
   exact continuous_projectiveTensorProjector.comp
@@ -178,12 +182,14 @@ theorem continuous_rightGapLarge : Continuous (rightGapLarge A k) := by
 private theorem one_sub_idem {R : Type*} [Ring R] {p : R} (hp : p * p = p) :
     (1 - p) * (1 - p) = 1 - p := by simp [sub_mul, mul_sub, hp]
 
+include hE in
 theorem rightGapLarge_idempotent (x : projectiveCut A k) :
     rightGapLarge A k x * rightGapLarge A k x = rightGapLarge A k x := by
   unfold rightGapLarge
   rw [← projectiveTensorProjector_mul,
     one_sub_idem (projectiveSmallProjector_rank A hE k x).1]
 
+include hE hF in
 theorem leftGapLarge_idempotent (x : projectiveCut A k) :
     leftGapLarge A k x * leftGapLarge A k x = leftGapLarge A k x :=
   one_sub_idem (leftGapSmall_rank A hE hF k x).1
@@ -215,6 +221,7 @@ theorem leftSmallBundle_rank (x : projectiveCut A k) :
     finrank ℂ ((leftSmallBundle A hE hF k).projection x).range = n - k.val :=
   (complexifyMap_rank _).trans (leftGapSmall_rank A hE hF k x).2
 
+include hE hF in
 private theorem gapInverseOnImages (x : projectiveCut A k) :
     (∀ v ∈ (rightGapLarge A k x).toLinearMap.range,
       projectivePencilMap A x.val v ∈ (leftGapLarge A k x).toLinearMap.range ∧
@@ -259,6 +266,9 @@ theorem projectiveGapComplement_class :
       FiniteProjectorBundle.kClass (leftLargeBundle A hE hF k) :=
   congrArg Algebra.GrothendieckAddGroup.of
     ((FiniteProjectorBundle.classOf_eq_iff _ _).mpr ⟨projectiveGapComplementIso A hE hF k⟩)
+
+#print axioms projectiveGapComplementIso
+#print axioms projectiveGapComplement_class
 
 end Gap
 
