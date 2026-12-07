@@ -1,0 +1,94 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T18:15:43Z",
+  "commit_sha": "286e460f1fde06f0f194abbe32498ef4c209249c",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 27,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedSupportExcision",
+    "CriticalEmbedding.Coefficients.SingularChainComparison",
+    "CriticalEmbedding.Coefficients.IntegralOrientationCover",
+    "CriticalEmbedding.Coefficients.LargeSparseJointProjection",
+    "CriticalEmbedding.Coefficients.FundedScalarWindow",
+    "CriticalEmbedding.Coefficients.ComplexPrefixFrame",
+    "CriticalEmbedding.Incidence.FundedSparseInventory"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedExcision.twoOpenIso",
+    "CriticalEmbedding.Coefficients.SingularChainComparison.relativeHomology_natural",
+    "CriticalEmbedding.Coefficients.IntegralOrientationCover.Atlas.continuous_deck",
+    "CriticalEmbedding.Coefficients.ae_funded_scalar_window",
+    "CriticalEmbedding.Coefficients.ComplexPrefix.ae_reserve_prefix",
+    "CriticalEmbedding.Coefficients.jointLargeAllComplexPlanes_projection_null",
+    "CriticalEmbedding.Coefficients.electAffineJointLargeAllComplexPlanes",
+    "CriticalEmbedding.Incidence.FundedInventory.retained_sparse_inventory"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedSupportExcision.lean": {
+      "bytes": 15873,
+      "git_blob_sha": "3fb435989f5cd57f31660fbf3fc357d9181743fd"
+    },
+    "CriticalEmbedding/Coefficients/SingularChainComparison.lean": {
+      "bytes": 13333,
+      "git_blob_sha": "89e25a2140e3b3dee515cf22066ee0cafe507180"
+    },
+    "CriticalEmbedding/Coefficients/IntegralOrientationCover.lean": {
+      "bytes": 8543,
+      "git_blob_sha": "50e19bbe610722d4f545842476cb3cec59658f3d"
+    },
+    "CriticalEmbedding/Coefficients/LargeSparseJointProjection.lean": {
+      "bytes": 44019,
+      "git_blob_sha": "6493ddcb27cceda7256986cad01aeea09bc9d808"
+    },
+    "CriticalEmbedding/Coefficients/FundedScalarWindow.lean": {
+      "bytes": 9474,
+      "git_blob_sha": "2436ebfe40137e30d004a2e0fb5cfe42aca5e1d1"
+    },
+    "CriticalEmbedding/Coefficients/ComplexPrefixFrame.lean": {
+      "bytes": 35168,
+      "git_blob_sha": "3e4edff6017e5f75e5f52d48a4641832a78a4a6e"
+    },
+    "CriticalEmbedding/Incidence/FundedSparseInventory.lean": {
+      "bytes": 22674,
+      "git_blob_sha": "d0d02f437fc4066db0eb8951b80bc465d702641e"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedSupportExcision CriticalEmbedding.Coefficients.SingularChainComparison CriticalEmbedding.Coefficients.IntegralOrientationCover CriticalEmbedding.Coefficients.LargeSparseJointProjection CriticalEmbedding.Coefficients.FundedScalarWindow CriticalEmbedding.Coefficients.ComplexPrefixFrame CriticalEmbedding.Incidence.FundedSparseInventory",
+      "exit_code": 1,
+      "duration_sec": 35.22,
+      "output_bytes": 357501
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 54.35
+}
