@@ -1420,3 +1420,13 @@ The new LG1 controller is 25104 bytes, SHA-256 `d13489618beee7298b75fd923f198647
 The isolated supplement contains 15 cache files and five pinned source files, all actually checked. None of those five host modules was restored at this checkpoint. First-suite session 21194 was still RUNNING at 2026-12-07T00:48:43.534946+00:00; the archived report and full observed growing prefixes are not a terminal result. Historical 89980 stays UNKNOWN and its original evidence is unchanged.
 
 Independent mathematical source checks distinguish the projected general forcing from the exact mixed and mean image inputs, and confirm the public target's original-g and topological quantifiers. The current endpoint remains conditional on a common actual history and all displayed budgets. Theorem 1 remains OPEN; the original three direct agents continue within the existing scope.
+
+## Actual failed recovery and PI1 v2 continuation
+
+The additive [failed-recovery/PI1 checkpoint](verification/failed-recovery-pi1-repair-01/README.md) records the actual terminal of session 21194: canonical Checks exit 137, controller and original executor exit 75, and no execution of the remaining six original commands. The two compiler children returned −9; the signal sender is undetermined. The original worker already used -j1. Both full journals and independent terminal reviews are preserved. Historical RUNNING snapshots and lost 89980 UNKNOWN records remain unchanged.
+
+All 89 successful groups were physically checked: 443 payloads, 443 sidecars and 89 actual traces; 3,740 earlier trace identities remain the same. The original closure has 41 outstanding groups. These facts establish available bytes, not a completed target or fresh queries.
+
+PI1 line 113 has a fixed-API arity error. Its 6,681-byte v2 candidate supplies the implicit B.ker and explicit reading to mem_dualAnnihilator, with the full 1,496-byte declaration head and all premises unchanged. Original source, exact inverse diff, same-body consumer/probes and independent reviews are retained; native validation is pending.
+
+Independent traversal shows PI1's 3,758-source consumer closure omits all 41 original missing modules. A new separately scoped PI1 verification is selected while the original SC1/LG1 sequential gates remain unpaid. PI3's consumer still directly imports the killed Interfaces; that dependency is not removed. No canonical Lean file or claim changes at this checkpoint. Theorem 1 remains OPEN.

@@ -492,3 +492,11 @@ The additive [LG1 runtime checkpoint](verification/lg1-runtime-preparation-01/RE
 For original Q01 pure returns, B08's row-coefficient decomposition supplies an image functional with the complementary stress error retained. PI2.C receives the correctly normalized physical two-slot image part, while mixed and mean producers must supply their own exact full-kernel equations on the same Fbar. The source review preserves the factor of two for mixed forcing and the existing half in the mean normal coefficient.
 
 The endpoint review reuses the established B10/TB10 and original Endpoint analysis, and adds current complete declaration heads plus the actual original-g residual and auxiliary-distance roles. It preserves empty and arbitrary finite-component sources, nonorientability and the one-map conclusion. The absolute geometry constant and the common actual construction history remain upstream obligations. No new node or weakened theorem was introduced.
+
+## Completed artifact reuse after actual failure
+
+See the [failed-recovery/PI1 evidence](verification/failed-recovery-pi1-repair-01/README.md) for the fixed 89 successful upper groups and unchanged 3,740 lower traces. Their source, actual output and sidecar identities are retained. The two interrupted modules have no usable current artifact in the explicitly searched locations; historical successful-build hashes do not provide loadable files. Future Lake freshness remains a separate obligation.
+
+The original 41-module gap is disjoint from PI1 v2, PI2 and the PI3 producer. SC1/LG1 each retain four other unfinished dependencies; PI3 Checks retains Interfaces. The complete ten-source-closure comparison justifies selecting PI1 for independent validation, without changing any prior success prerequisite. PI1 must supply its 110 additional consumer source names and use the exact repaired producer in its own canonical, strict and query contexts.
+
+The sole PI1 proof change reuses the pinned Mathlib dual-annihilator interface. It preserves the physical stress kernel, same chart derivative, scale, normalized row map and symmetric-tensor reading. The complete public and anonymous consumer types are frozen as before. All candidate/query records remain source-only until real compilation and complete standard-axiom outputs.

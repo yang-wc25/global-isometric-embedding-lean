@@ -1,0 +1,1504 @@
+{
+  "status": "SOURCE_ONLY_PREPARATION_NO_NEW_CLAIM_NO_NATIVE",
+  "project_commit": "5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+  "original_claims": {
+    "SF1": {
+      "original_issue_1_claim": 7461982781,
+      "phase1_commit": "385791fc55cf25f3f3c37f89242e0d05d29ab9eb",
+      "immutable_readback_path": "/workspace/scratch/5766e829245c/audit-notes/sf1-independent-immutable-readback.json",
+      "immutable_readback_sha256": "4d038d16e0e5fae3dfe6e5fd5d9c4b74e3fe8410c9eb15ca48ff6d661a6eca9c"
+    },
+    "C2": {
+      "original_issue_1_claim": 7462428583,
+      "phase1_commit": "237f1f11f7e1189964ea244661f61ef8aa9c8d71",
+      "immutable_readback_path": "/workspace/scratch/5766e829245c/audit-notes/sc2-independent-immutable-readback.json",
+      "immutable_readback_sha256": "4ffc2abbbc0b16cbb6f602a4c6217efae1755f91ac036a9fbe45eff0225bb752"
+    }
+  },
+  "inputs": {
+    "baseline": {
+      "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/checks-source-provider-evidence.json.gz",
+      "sha256": "f93388ede6473c8c34f62aaee050dbaf1d2b32406b3d4d68ab867c2ffe623b7c"
+    },
+    "sc1": {
+      "path": "/workspace/scratch/5766e829245c/audit-notes/sc1-checks-fixed-source-delta-01.json",
+      "sha256": "fc61a9b798741209e36870d2fd0375b1d3f61d18b8feb87746bd9285d825fa77"
+    },
+    "lg1": {
+      "path": "/workspace/scratch/5766e829245c/audit-notes/lg1-v2-fixed-source-delta-01.json",
+      "sha256": "b26fdd1232e7e06614b0e77925ad4ddf39c318b57c7ecf39c3baf504bd21973d"
+    },
+    "frozen23": {
+      "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/approved-inputs.json",
+      "sha256": "b61c2052e9f3ea57273a65094a169b55304cc741cea44c3b6366e7bf3c616cf6"
+    },
+    "data_archive": {
+      "path": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/verification/candidate-snapshot-01/sources.json",
+      "sha256": "456325d6eff8a0f38780a568ec860484b511ac9adfe166ffe6d0a23369ded54f"
+    },
+    "providers": {
+      "path": "/workspace/scratch/5766e829245c/runtime/recovery-01/providers.json",
+      "sha256": "5ca7147911b303aa11e7024e63d44cb77e343a941cf867f5cc5a0ca5986ee65d"
+    },
+    "positive_plan": {
+      "path": "/workspace/scratch/5766e829245c/audit-notes/lg1-positive-supplement-plan.json",
+      "sha256": "6b05c7da15f75a576cfcd7d554f5a7f026c66823b8904c497a3867bbf7dcce30"
+    },
+    "staged_supplements": {
+      "path": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/supplement-copy-receipt.json",
+      "sha256": "5de6938d65152f26cc9aedd94b61b67768f112ca5537ac76a4c40215e16cbfa0"
+    }
+  },
+  "original_mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "original_globalEmbedding_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "original_union_source_count": 3984,
+  "gates": {
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor": {
+      "source_total": 3923,
+      "source_counts": {
+        "mathlib": 3495,
+        "root": 57,
+        "globalEmbedding": 87,
+        "aesop": 132,
+        "batteries": 73,
+        "Qq": 14,
+        "importGraph": 35,
+        "proofwidgets": 13,
+        "plausible": 13,
+        "LeanSearchClient": 4
+      },
+      "source_names_sha256_sorted_lines_LF": "33de861b8bc1e4690f6bcf9a92a916557d38a9f228847c1b16b1a083b44bfaac",
+      "direct_imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+      ],
+      "all_own_imports_including_target": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+      ],
+      "foreign_project_modules": [
+        "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+        "CriticalEmbedding.Convergence.Checks.ScaleMargins",
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+        "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.FullTensorTransfer",
+        "CriticalEmbedding.Convergence.Scales",
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.Approximation",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds",
+        "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+        "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+        "CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings",
+        "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates",
+        "CriticalEmbedding.Correction.Phase1.InterfaceChecks",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.Bridges",
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.FirstJetClass",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeResidual",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.PolarGap",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+      ],
+      "new_relative_to_Checks_SC1_LG1": [
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "new_count_by_package": {
+        "root": 17,
+        "globalEmbedding": 8
+      }
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks": {
+      "source_total": 3941,
+      "source_counts": {
+        "mathlib": 3495,
+        "root": 75,
+        "globalEmbedding": 87,
+        "aesop": 132,
+        "batteries": 73,
+        "Qq": 14,
+        "importGraph": 35,
+        "proofwidgets": 13,
+        "plausible": 13,
+        "LeanSearchClient": 4
+      },
+      "source_names_sha256_sorted_lines_LF": "3daf06629b6f8d6664267114258d15a0451bda73b45198c2c07cc505bb8cf40d",
+      "direct_imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients"
+      ],
+      "all_own_imports_including_target": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks"
+      ],
+      "foreign_project_modules": [
+        "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+        "CriticalEmbedding.Convergence.Checks.ScaleMargins",
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+        "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.FullTensorTransfer",
+        "CriticalEmbedding.Convergence.Scales",
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.Approximation",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds",
+        "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+        "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+        "CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings",
+        "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates",
+        "CriticalEmbedding.Correction.Phase1.InterfaceChecks",
+        "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.Bridges",
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.FirstJetClass",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeResidual",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.PolarGap",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+        "CriticalEmbedding.NewBatch08.PacketPairJets",
+        "CriticalEmbedding.NewBatch08.PacketWeights",
+        "CriticalEmbedding.NewBatch09.BilinearSeries",
+        "CriticalEmbedding.NewBatch09.GramOperators",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms",
+        "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+      ],
+      "new_relative_to_Checks_SC1_LG1": [
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+        "CriticalEmbedding.NewBatch08.PacketPairJets",
+        "CriticalEmbedding.NewBatch08.PacketWeights",
+        "CriticalEmbedding.NewBatch09.BilinearSeries",
+        "CriticalEmbedding.NewBatch09.GramOperators",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms",
+        "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks",
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "new_count_by_package": {
+        "root": 34,
+        "globalEmbedding": 8
+      }
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks": {
+      "source_total": 3941,
+      "source_counts": {
+        "mathlib": 3495,
+        "root": 75,
+        "globalEmbedding": 87,
+        "aesop": 132,
+        "batteries": 73,
+        "Qq": 14,
+        "importGraph": 35,
+        "proofwidgets": 13,
+        "plausible": 13,
+        "LeanSearchClient": 4
+      },
+      "source_names_sha256_sorted_lines_LF": "a647040e696591dbaa586dfeeed1d1661a60d3aeaa10bfca11debba801f87b05",
+      "direct_imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients"
+      ],
+      "all_own_imports_including_target": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks"
+      ],
+      "foreign_project_modules": [
+        "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+        "CriticalEmbedding.Convergence.Checks.ScaleMargins",
+        "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+        "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+        "CriticalEmbedding.Convergence.ErrorTransfer",
+        "CriticalEmbedding.Convergence.ErrorTransferJets",
+        "CriticalEmbedding.Convergence.FullTensorTransfer",
+        "CriticalEmbedding.Convergence.Scales",
+        "CriticalEmbedding.Convergence.SmoothedCorrectionPair",
+        "CriticalEmbedding.Convergence.Smoothing.Approximation",
+        "CriticalEmbedding.Convergence.Smoothing.AtlasTaylorWindows",
+        "CriticalEmbedding.Convergence.Smoothing.ChartBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorFrames",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorLowBounds",
+        "CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds",
+        "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSmoothing",
+        "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+        "CriticalEmbedding.Convergence.Smoothing.NativeChartTransitions",
+        "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+        "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+        "CriticalEmbedding.Convergence.Smoothing.TensorFieldPairings",
+        "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates",
+        "CriticalEmbedding.Convergence.Smoothing.TensorSymmetry",
+        "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates",
+        "CriticalEmbedding.Correction.Phase1.InterfaceChecks",
+        "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds",
+        "CriticalEmbedding.Correction.Phase1.TransferChecks",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.Bridges",
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.FirstJetClass",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeResidual",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.PolarGap",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+        "CriticalEmbedding.NewBatch08.PacketPairJets",
+        "CriticalEmbedding.NewBatch08.PacketWeights",
+        "CriticalEmbedding.NewBatch09.BilinearSeries",
+        "CriticalEmbedding.NewBatch09.GramOperators",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms",
+        "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+      ],
+      "new_relative_to_Checks_SC1_LG1": [
+        "CriticalEmbedding.Installation.DividedResponse",
+        "CriticalEmbedding.Installation.DonorJets",
+        "CriticalEmbedding.Installation.InitialShapeRadius",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "CriticalEmbedding.Installation.NormalColumns",
+        "CriticalEmbedding.Installation.NormalResponse",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.Installation.ShapeResponse",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+        "CriticalEmbedding.NewBatch08.PacketPairJets",
+        "CriticalEmbedding.NewBatch08.PacketWeights",
+        "CriticalEmbedding.NewBatch09.BilinearSeries",
+        "CriticalEmbedding.NewBatch09.GramOperators",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms",
+        "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks",
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "new_count_by_package": {
+        "root": 34,
+        "globalEmbedding": 8
+      }
+    }
+  },
+  "SF1_then_C2": {
+    "new_SF1": 42,
+    "new_C2_after_SF1": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks"
+    ],
+    "SF1_only_relative_to_C2": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks"
+    ],
+    "C2_only_relative_to_SF1": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks"
+    ],
+    "new_combined_total": 43,
+    "new_combined_by_package": {
+      "root": 35,
+      "globalEmbedding": 8
+    }
+  },
+  "fresh_namespace_contract": {
+    "empty_all_local_ThirdBatch09_SF1_order": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks"
+    ],
+    "empty_all_local_ThirdBatch09_C2_order": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks"
+    ],
+    "prior_accepted_LG1_producer_available_as_frozen_readonly_dependency": {
+      "SF1_build_in_new_output": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks"
+      ],
+      "C2_if_SF1_producer_also_accepted": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks"
+      ]
+    },
+    "prior_owned_leaves_to_mount_for_C2_only": [
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+      "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor"
+    ],
+    "note": "Either rebuild the listed own chain in a fresh namespace or expose exactly the source- and pin-matched, already accepted predecessor producer products and their required companions. Keep each target under test initially absent and writable only in its fresh output. C2 never imports SF1Checks, LG1Checks, or V1/V2. SF1 and C2 retain their original separate acceptance gates."
+  },
+  "fixed_layer_scope": {
+    "normal_package_build_lowers": 12,
+    "mathlib_extra_lowest_layer": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower",
+    "whole_union_external_static_counts": {
+      "aesop": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 132
+      },
+      "batteries": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 73
+      },
+      "globalEmbedding": {
+        "NO_TRACE_OR_OLEAN": 17,
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 70
+      },
+      "importGraph": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 35
+      },
+      "LeanSearchClient": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 4
+      },
+      "mathlib": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 3458,
+        "NO_TRACE_OR_OLEAN": 37
+      },
+      "plausible": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 13
+      },
+      "proofwidgets": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 13
+      },
+      "Qq": {
+        "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 14
+      }
+    },
+    "whole_union_external_missing_or_incomplete": {
+      "globalEmbedding": [
+        "GlobalEmbedding.Offline.CompactParametricIntegral",
+        "GlobalEmbedding.Offline.IteratedJetNorms",
+        "GlobalEmbedding.Offline.KernelDerivativeGain",
+        "GlobalEmbedding.Offline.LocalKernelGain",
+        "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+        "GlobalEmbedding.Offline.MomentCoefficients",
+        "GlobalEmbedding.Offline.MomentKernel",
+        "GlobalEmbedding.Offline.MomentKernelExistence",
+        "GlobalEmbedding.Offline.SignedSmoothing",
+        "GlobalEmbedding.Offline.TaylorAlongLine",
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "GlobalEmbedding.Paper.FrameGramInverseIdentities",
+        "GlobalEmbedding.Paper.IncrementsGramLinearizedMetric",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "mathlib": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Gaps",
+        "Mathlib.Analysis.BoundedVariation",
+        "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+        "Mathlib.Analysis.Calculus.Monotone",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Calculus.TaylorIntegral",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+        "Mathlib.Analysis.Distribution.TemperateGrowth",
+        "Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality",
+        "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+        "Mathlib.Analysis.Normed.Lp.SmoothApprox",
+        "Mathlib.Analysis.RCLike.Inner",
+        "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+        "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+        "Mathlib.Geometry.Manifold.SmoothApprox",
+        "Mathlib.MeasureTheory.Covering.DensityTheorem",
+        "Mathlib.MeasureTheory.Covering.OneDim",
+        "Mathlib.MeasureTheory.Covering.Vitali",
+        "Mathlib.MeasureTheory.Function.AbsolutelyContinuous",
+        "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope",
+        "Mathlib.MeasureTheory.Integral.Layercake",
+        "Mathlib.Order.Interval.Finset.Gaps",
+        "Mathlib.Order.Monotone.Extension",
+        "Mathlib.Order.SuccPred.IntervalSucc",
+        "Mathlib.Topology.ContinuousMap.ZeroAtInfty",
+        "Mathlib.Topology.EMetricSpace.BoundedVariation",
+        "Mathlib.Topology.EMetricSpace.VariationOnFromTo"
+      ]
+    },
+    "whole_union_note": "Includes previously inventoried gaps in the old frozen lower layers. Active/private uppers are intentionally unread: these counts are not remaining work for successfully completed predecessor gates.",
+    "new_GE_static_counts": {
+      "NO_TRACE_OR_OLEAN": 5,
+      "TRACE_AND_DECLARED_OUTPUTS_PRESENT": 3
+    },
+    "positive_visible_in_full_closure": {
+      "status": "TRACE_AND_DECLARED_OUTPUTS_PRESENT",
+      "trace": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.trace",
+      "trace_sha256": "673b2dfd1c2ac63b2224a0368e5361608529faf81e1b8c863c5b2425d7aadb2e",
+      "facets": [
+        {
+          "suffix": ".olean",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.hash",
+          "hash_declared": "d85972c107cd299d",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".olean.server",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.server.hash",
+          "hash_declared": "fd1cf9da53c3aed1",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".olean.private",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.olean.private.hash",
+          "hash_declared": "764f53fda1e2b0d6",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".ilean",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ilean.hash",
+          "hash_declared": "b037469917b2a76c",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".ir.sig",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.sig.hash",
+          "hash_declared": "6583211958fc5555",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".ir",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/lib/lean/Mathlib/Analysis/InnerProductSpace/Positive.ir.hash",
+          "hash_declared": "5b84790c156d54a3",
+          "payload_present": true,
+          "sidecar_agrees": true
+        },
+        {
+          "suffix": ".c",
+          "payload": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c",
+          "sidecar": "/workspace/scratch/5766e829245c/runtime/lg1-recovery-01/positive-lower/ir/Mathlib/Analysis/InnerProductSpace/Positive.c.hash",
+          "hash_declared": "f45888553279f60f",
+          "payload_present": true,
+          "sidecar_agrees": true
+        }
+      ]
+    },
+    "cache_limit": "File presence + matching textual .hash against trace outputs is static availability. No current Lake freshness/native/axiom result."
+  },
+  "new_module_sources": {
+    "CriticalEmbedding.Installation.DividedResponse": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/DividedResponse.lean",
+      "bytes": 6933,
+      "sha256": "a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2",
+      "git_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Comp",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Normed.Module.Convex"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/DividedResponse.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.DonorJets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/DonorJets.lean",
+      "bytes": 13795,
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "git_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "imports": [
+        "CriticalEmbedding.Installation.Bridges",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/DonorJets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.InitialShapeRadius": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "bytes": 11714,
+      "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7",
+      "git_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeShapeTransform",
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.NativeNaturality": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeNaturality.lean",
+      "bytes": 10161,
+      "sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeResidual",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "GlobalEmbedding.Paper.NormalSpace",
+        "Mathlib.Geometry.Manifold.MFDeriv.Atlas"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/NativeNaturality.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.NativeShapeTransform": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "bytes": 8047,
+      "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "git_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeJets",
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "GlobalEmbedding.Paper.TrueSecondFormChart"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.NormalColumns": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NormalColumns.lean",
+      "bytes": 6041,
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "imports": [
+        "CriticalEmbedding.Installation.NormalResponse",
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.NormalResponse": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NormalResponse.lean",
+      "bytes": 5566,
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "imports": [
+        "CriticalEmbedding.Installation.UniformPolar",
+        "CriticalEmbedding.Installation.DividedResponse"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.NormalStrain": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/NormalStrain.lean",
+      "bytes": 13779,
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "git_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "imports": [
+        "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+        "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+        "GlobalEmbedding.Paper.FixedChartNormalRange"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.ShapeOperator": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/ShapeOperator.lean",
+      "bytes": 10490,
+      "sha256": "b3427171379a971b9fc9a48086faec9075f33545c96382e516de62b3072558c7",
+      "git_blob": "460c621b7dc14993fb30fd4610ea04883d4c54c4",
+      "imports": [
+        "CriticalEmbedding.Installation.ShapeResponse"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/ShapeOperator.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.ShapeResponse": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/ShapeResponse.lean",
+      "bytes": 21978,
+      "sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "git_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "imports": [
+        "CriticalEmbedding.Installation.NormalColumns",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.Installation.UniformPolar": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/Installation/UniformPolar.lean",
+      "bytes": 7195,
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "imports": [
+        "CriticalEmbedding.Installation.FirstJetClass",
+        "CriticalEmbedding.Installation.PolarGap",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "Mathlib.Analysis.Calculus.ContDiff.Comp"
+      ],
+      "logical_repo_source": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch08.PacketFamilyJets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+      "bytes": 7021,
+      "sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+      "git_blob": "3e85dcd8156a4a22fc6d3f263970bd0701024540",
+      "imports": [
+        "CriticalEmbedding.NewBatch08.PacketPairJets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch08.PacketPairJets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+      "bytes": 5747,
+      "sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+      "git_blob": "e1bbcb02428826aec8106eb3bb2ecbc47a3fa049",
+      "imports": [
+        "CriticalEmbedding.NewBatch08.PacketWeights",
+        "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch08.PacketWeights": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+      "bytes": 5121,
+      "sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+      "git_blob": "32dde9b9d2cae49628f1d5e4805654d19bb94f28",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.BilinearSeries": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "bytes": 5938,
+      "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+      "git_blob": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4",
+      "imports": [
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+        "Mathlib.Topology.Algebra.InfiniteSum.Module"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.GramOperators": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "bytes": 5385,
+      "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+      "git_blob": "451a84118134958ab7d790fb54b216c3888a8750",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.BilinearSeries",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntries": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+      "bytes": 2306,
+      "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2",
+      "git_blob": "9ca8184b4c41b0f86c825bb97ad830b290e63025",
+      "imports": [
+        "CriticalEmbedding.Foundations.Target",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.LinearAlgebra.BilinearForm.Hom"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntries.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.lean",
+      "bytes": 3430,
+      "sha256": "d69a203d62a54650d81fcd3790084c082b7b19e13f8ee66de999c012060d566a",
+      "git_blob": "1682f3d480d4d0df551fc0df2182a7876c60f506",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean",
+      "bytes": 2290,
+      "sha256": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5",
+      "git_blob": "bf441015f9a91c06ae58f065e9b434ec5cf2fc70",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "Mathlib.Analysis.InnerProductSpace.Dual"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+      "bytes": 6467,
+      "sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1",
+      "git_blob": "d3dbeb0ca4059845c0bba5f468bc47bb8c6b3f22",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/FrameNormalStrain.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "bytes": 3865,
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec",
+      "git_blob": "965db55c6b1d37acd26812c3250e58b44fdaa566",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.Installation.DonorJets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/FrameShapeRows.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean",
+      "bytes": 5289,
+      "sha256": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b",
+      "git_blob": "d300c2c1c4f4bf552e074a367621c49d9704bca4",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.Installation.Bridges",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "Smoothing.WeightedActualGram"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/HalfCoefficientJets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.HessianPair": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+      "bytes": 2548,
+      "sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d",
+      "git_blob": "c1cb7282debc322a7ddc698166893ea359c3c106",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.LinearMap",
+        "Mathlib.Analysis.Normed.Operator.Bilinear"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/HessianPair.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean",
+      "bytes": 4535,
+      "sha256": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea",
+      "git_blob": "33739367f839742f421158ac763ebb3c633925ed",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+        "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+        "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficientBudgets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+      "bytes": 2561,
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026",
+      "git_blob": "9a6461651a36cac6fdc0c59b4f893dab936a7300",
+      "imports": [
+        "GlobalEmbedding.Paper.FrameGramInverseIdentities",
+        "GlobalEmbedding.Paper.SmoothFrameGramCoefficients"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/InImageCoefficients.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "bytes": 4754,
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab",
+      "git_blob": "271f2e18c8e814031977974148f304e672980786",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+        "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/InImageNormalStrain.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+      "bytes": 6304,
+      "sha256": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837",
+      "git_blob": "1106f2defa6686c345c45b940c43181e6475993d",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.NewBatch09.GramOperators",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.NormalStrain",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/NormalStrainJets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+      "bytes": 2669,
+      "sha256": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa",
+      "git_blob": "72c807b5d80234c5f62947ddd9a875051c150464",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+        "CriticalEmbedding.Installation.InitialShapeRadius"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedHessianPair.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+      "bytes": 5564,
+      "sha256": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36",
+      "git_blob": "c62c1a162f53cfa2207a78343de50d0b2cea523e",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+        "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/ProjectedNormalStrain.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.lean",
+      "bytes": 2948,
+      "sha256": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6",
+      "git_blob": "18f1ab6a86a9404e44db071658e021df06d9263d",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+        "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean",
+      "bytes": 6001,
+      "sha256": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb",
+      "git_blob": "a50a5338e08c53845dec20ff9789bcc44224dc63",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch08.PacketFamilyJets"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/ShapeRowJetBudgets.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis": {
+      "package": "root",
+      "source_read": "/workspace/scratch/b1a940cedd9f/repo/CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "bytes": 3563,
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac",
+      "git_blob": "038a4c1c4586eaa20541bb61622fd69db74e9a28",
+      "imports": [
+        "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+        "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows"
+      ],
+      "logical_repo_source": "CriticalEmbedding/NewBatch09/Normal/ShapeRowSynthesis.lean",
+      "host_repo_source_exists": false,
+      "source_origin": "project Git tree at 5317e5c0e1a02dcea5270c9da585c9fb0a28effa",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor": {
+      "package": "root",
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean",
+      "bytes": 11022,
+      "sha256": "9a7081d6ea7b88347d85e7efdea0a78f43e9960c28d56ce9472315e3c99a8e00",
+      "git_blob": "f13438ccac62b686c1a8ea4ad331c39bb15fb1c3",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+      ],
+      "logical_repo_source": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean",
+      "host_repo_source_exists": true,
+      "source_origin": "unchanged owned source in first archive and 23-file freeze",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks": {
+      "package": "root",
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloorChecks.lean",
+      "bytes": 5456,
+      "sha256": "d60e658194c871d51ba6dbf96446c1ad9c88effae9b321f264bd4f8391f7c869",
+      "git_blob": "ffa3352b991d771465322e92124dc68ce660e298",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard",
+        "CriticalEmbedding.Installation.ShapeOperator",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients"
+      ],
+      "logical_repo_source": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloorChecks.lean",
+      "host_repo_source_exists": true,
+      "source_origin": "unchanged owned source in first archive and 23-file freeze",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks": {
+      "package": "root",
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonSmoothColumnsChecks.lean",
+      "bytes": 8949,
+      "sha256": "f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9",
+      "git_blob": "c60909fb18abcdd30bb206938075fdefefb01dd2",
+      "imports": [
+        "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor",
+        "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients"
+      ],
+      "logical_repo_source": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonSmoothColumnsChecks.lean",
+      "host_repo_source_exists": true,
+      "source_origin": "unchanged owned source in first archive and 23-file freeze",
+      "cache": "Project has no frozen build lower; no private canonical upper was read."
+    },
+    "GlobalEmbedding.Paper.BoundarylessChartTargetOpen": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+      "bytes": 1483,
+      "sha256": "9fae2f71be9fe2679291f9674d1d08d433c829c01dd6c4319c3d9358d9413c5e",
+      "git_blob": "9056fd07dc9437b8cffc8c813b5099cac2bff893",
+      "imports": [
+        "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/BoundarylessChartTargetOpen.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "NO_TRACE_OR_OLEAN",
+        "trace": null,
+        "olean": null
+      }
+    },
+    "GlobalEmbedding.Paper.FixedChartDerivativeInjective": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+      "bytes": 2320,
+      "sha256": "7b458c0cde73877fbe18d16d7afa5ace422c45cd4a8574d5692e514663e4ef31",
+      "git_blob": "a846fe5f64c2d49e593e20ef4e875db28282a5e8",
+      "imports": [
+        "GlobalEmbedding.Paper.GeneralChartPushforward"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/FixedChartDerivativeInjective.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "NO_TRACE_OR_OLEAN",
+        "trace": null,
+        "olean": null
+      }
+    },
+    "GlobalEmbedding.Paper.FixedChartNormalRange": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean",
+      "bytes": 2496,
+      "sha256": "7ff35b814fd376e1d3d58a7d9ed0c16692c7eb8a8ee140b2906e7e96ae5fc15f",
+      "git_blob": "05bfe95638563821358eb05b92ac1a71d5f8fae7",
+      "imports": [
+        "GlobalEmbedding.Paper.NormalSpace",
+        "GlobalEmbedding.Paper.GeneralChartPushforward"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "TRACE_AND_DECLARED_OUTPUTS_PRESENT",
+        "trace": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartNormalRange.trace",
+        "trace_sha256": "148dc9fb442087ddc51b70711e7b37a132947566ce92c68c11ee603e6ffe2312",
+        "facets": [
+          {
+            "suffix": ".olean",
+            "payload": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartNormalRange.olean",
+            "sidecar": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartNormalRange.olean.hash",
+            "hash_declared": "0d35d95336371b48",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".ilean",
+            "payload": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartNormalRange.ilean",
+            "sidecar": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FixedChartNormalRange.ilean.hash",
+            "hash_declared": "79770bd6ff58e3fe",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".c",
+            "payload": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartNormalRange.c",
+            "sidecar": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FixedChartNormalRange.c.hash",
+            "hash_declared": "45b74ca2fa654f14",
+            "payload_present": true,
+            "sidecar_agrees": true
+          }
+        ]
+      }
+    },
+    "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+      "bytes": 2569,
+      "sha256": "486cabd8310b79210fff5354f1ac6747dc6956f04541b67b17bb4ba9d705f4b3",
+      "git_blob": "fa024241bf9f87b1e977b222ed8ab9f7d25e7b34",
+      "imports": [
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "NO_TRACE_OR_OLEAN",
+        "trace": null,
+        "olean": null
+      }
+    },
+    "GlobalEmbedding.Paper.SmoothFrameNormalProjection": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean",
+      "bytes": 2021,
+      "sha256": "95cacce422a45fa21bc72b6d73a6cc40b933476ba830cb5b4e244adb5428d664",
+      "git_blob": "2cbbe9a9394895557b8c18d49a65cfff92252753",
+      "imports": [
+        "GlobalEmbedding.Paper.NormalProjectionGramFormula",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "TRACE_AND_DECLARED_OUTPUTS_PRESENT",
+        "trace": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.trace",
+        "trace_sha256": "cac3e93213ac294479da9531d403294d58db009b1c640a9c8a0ce40c70162933",
+        "facets": [
+          {
+            "suffix": ".olean",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean.hash",
+            "hash_declared": "4ea43a857af2099c",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".ilean",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.ilean",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.ilean.hash",
+            "hash_declared": "1342961286dbbe36",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".c",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothFrameNormalProjection.c",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothFrameNormalProjection.c.hash",
+            "hash_declared": "263f9e65f6adb11d",
+            "payload_present": true,
+            "sidecar_agrees": true
+          }
+        ]
+      }
+    },
+    "GlobalEmbedding.Paper.SmoothImmersionNormalProjection": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "bytes": 1930,
+      "sha256": "044d86937fc34bda2aa2cb832d2e2b2ba3ee32dbcedc27c1f59795fdb8a9c9ba",
+      "git_blob": "810ffaf26e495d5b8e9b61b5d02032272a409a42",
+      "imports": [
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "NO_TRACE_OR_OLEAN",
+        "trace": null,
+        "olean": null
+      }
+    },
+    "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean",
+      "bytes": 1914,
+      "sha256": "e640d57d16496233413ac78f96bb86c066796b71f55c228b83507191bfb904fe",
+      "git_blob": "5049aaf37b68c4784c68d2e64213116d468bf0ee",
+      "imports": [
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "Mathlib.Analysis.InnerProductSpace.EuclideanDist"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "TRACE_AND_DECLARED_OUTPUTS_PRESENT",
+        "trace": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.trace",
+        "trace_sha256": "1bf540a51b6659d5db4dfb86bd4ea94bc5d7b7976781118c5272a492ffbbc35b",
+        "facets": [
+          {
+            "suffix": ".olean",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.olean",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.olean.hash",
+            "hash_declared": "751566b2ecea0a4e",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".ilean",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.ilean",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.ilean.hash",
+            "hash_declared": "c25c64aa6a088228",
+            "payload_present": true,
+            "sidecar_agrees": true
+          },
+          {
+            "suffix": ".c",
+            "payload": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.c",
+            "sidecar": "/workspace/scratch/777bb40701e5/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.c.hash",
+            "hash_declared": "fea29f3cc2f647ad",
+            "payload_present": true,
+            "sidecar_agrees": true
+          }
+        ]
+      }
+    },
+    "GlobalEmbedding.Paper.TrueSecondFormChart": {
+      "package": "globalEmbedding",
+      "source_read": "/workspace/scratch/ec7446f7885e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean",
+      "bytes": 1800,
+      "sha256": "ccd3415369c4391523c503676e9021f227d8e1622cc9aa7ec67e031f8e2f2ec2",
+      "git_blob": "09caff13de80c04bdd79ce821eef1b91a88249b9",
+      "imports": [
+        "GlobalEmbedding.Paper.TrueSecondFormEvaluation"
+      ],
+      "package_relative_source": "src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "cache": {
+        "status": "NO_TRACE_OR_OLEAN",
+        "trace": null,
+        "olean": null
+      }
+    }
+  },
+  "all_LG1_SF1_SF1Checks_C2_frozen_hashes": {
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonLowGuard": {
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonLowGuard.lean",
+      "sha256": "f9b6c55e2f468301b5e36454bd6736af0feba67ed98d588e8e80be787cbe1a5e",
+      "git_blob": "b33cd9689e860c9e8787b6272b8dce0ab2a42d7d",
+      "bytes": 8460
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloor": {
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloor.lean",
+      "sha256": "9a7081d6ea7b88347d85e7efdea0a78f43e9960c28d56ce9472315e3c99a8e00",
+      "git_blob": "f13438ccac62b686c1a8ea4ad331c39bb15fb1c3",
+      "bytes": 11022
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonShapeFloorChecks": {
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonShapeFloorChecks.lean",
+      "sha256": "d60e658194c871d51ba6dbf96446c1ad9c88effae9b321f264bd4f8391f7c869",
+      "git_blob": "ffa3352b991d771465322e92124dc68ce660e298",
+      "bytes": 5456
+    },
+    "CriticalEmbedding.ThirdBatch09.SmoothedComparisonSmoothColumnsChecks": {
+      "source_read": "/workspace/scratch/5766e829245c/repo/CriticalEmbedding/ThirdBatch09/SmoothedComparisonSmoothColumnsChecks.lean",
+      "sha256": "f50795cde06aecfae774306d3c9d76b7a6274556b9410a101b3df5bee4e01cf9",
+      "git_blob": "c60909fb18abcdd30bb206938075fdefefb01dd2",
+      "bytes": 8949
+    }
+  },
+  "new_foreign_project_sources_missing_in_host": [
+    "CriticalEmbedding.Installation.DividedResponse",
+    "CriticalEmbedding.Installation.DonorJets",
+    "CriticalEmbedding.Installation.InitialShapeRadius",
+    "CriticalEmbedding.Installation.NativeNaturality",
+    "CriticalEmbedding.Installation.NativeShapeTransform",
+    "CriticalEmbedding.Installation.NormalColumns",
+    "CriticalEmbedding.Installation.NormalResponse",
+    "CriticalEmbedding.Installation.NormalStrain",
+    "CriticalEmbedding.Installation.ShapeOperator",
+    "CriticalEmbedding.Installation.ShapeResponse",
+    "CriticalEmbedding.Installation.UniformPolar",
+    "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+    "CriticalEmbedding.NewBatch08.PacketPairJets",
+    "CriticalEmbedding.NewBatch08.PacketWeights",
+    "CriticalEmbedding.NewBatch09.BilinearSeries",
+    "CriticalEmbedding.NewBatch09.GramOperators",
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntryLower",
+    "CriticalEmbedding.NewBatch09.Normal.BilinearEntryNorms",
+    "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+    "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+    "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+    "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+    "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+    "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+    "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+    "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+    "CriticalEmbedding.NewBatch09.Normal.ShapeFloorCoefficients",
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+    "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis"
+  ],
+  "scope_exclusions": "No host restoration, private-upper read, queue, lease, ownership change or native invocation."
+}
