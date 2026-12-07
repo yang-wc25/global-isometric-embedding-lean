@@ -2053,3 +2053,82 @@ modules. Original agents divide the field, growing-primary/fiber result
 and real affine-body window proof. No code acceptance or theorem closure
 is inferred from this freeze; the earlier native blockers and OPEN main
 theorem status remain unchanged.
+
+## Canonical same-cell slice and whole growing-primary assembly
+
+The two interfaces frozen at 53ecd8be49e586d5668bc817e43e2252a166dbdd
+now have complete bodies in the same MaterialTargetJets.lean. The
+canonical file has 1456 lines and twenty-two public exports. These
+are all still part of the single unverified MTJ1 node, separate from the
+22 previously accepted nodes. The old twenty-export 1278-line body is
+unchanged. Only NativeAngularGround is added to the direct imports; no
+budget or option is added.
+
+The first result retains the original cell, chart, section point,
+frames and Hessian as whole functions. Only its material parameter is
+pulled back along phi. Existing native_ground_sample_metric pays the
+change from the original positive auxiliary metric to the actual
+D.metric. The second result uses that same field and one existing
+growing-primary construction, then buys one common compact affine-body
+scale. The original cap, such as the sampled-stress rho, is retained by
+a0=min(h,cap). Original works at each admitted x gives every original
+angle's guard membership and keeps its original spectral certificates.
+
+For every original angle, parameter membership is proved on Icc 0 1,
+and the original seed proves the full mark identity for every real
+width. The latter supplies the actual all-width identity required by
+coefficientsOfGrowing; it is not inferred from a one-sided interval.
+The original fiberMenu retains its law, frame, full mark and full
+covector. Jacobian, Gaussian mass, scalar and measure density keep their
+distinct original places. The later source constructor must still supply
+its real parameter map, actual raw/dataId identification, placement and
+original smooth density; these are not asserted by the growing result.
+
+### Original full-direction purchase into the same sliced cells
+
+For the original registered full row Cstar, use its existing onto proof
+and InstalledPencilRows.dimension, followed by
+Cstar.toLinearMap.finrank_range_add_finrank_ker, to obtain the true
+kernel dimension. Do not substitute the compressed groupSquare kernel
+or an unrelated second fundamental form. With the actual model dimension
+n, the ambient material space X times Cstar.ker has dimension 2*n.
+The existing (fixedDimensionNumerics (realSlice_fixed hn)).allGroups
+inequality pays the corresponding shared-election count. It is separate
+from the shape-space dimension equality required by the compact cover.
+No new threshold is introduced.
+
+The reference unit sphere already contains positive and negative unit
+directions. Take the original registered positive cubic branch at each
+sphere point and the constant sign function 1. The actual normalized
+kernel graph's surjectivity supplies every current unit direction under
+the same Schur-pivot condition. For a nonzero unnormalized stress tau,
+first test norm(tau)^(-1)*tau; linearity then multiplies its positive
+reading by norm(tau). A unit-sphere numerical margin cannot be kept
+unchanged on arbitrary nonzero stresses.
+
+At a fixed selected marked point zeta=(x0,omega) and the same original
+cover index i, use phi(x)=(x,omega). In the original hcell inequality,
+keep zeta, i, its nominal stress and its sign fixed. Parameter, actual
+row and actual row-derivative errors are three separate inputs. Strict
+center margins and continuity give the one open works window. If the
+nominal shape and actual shape differ, the existing
+normalizedStressGraph_uniform_near_self and
+normalizedStressGraph_surjective can first identify the actual unit
+stress with a close nominal unit stress, then with its pre-purchased
+reference-sphere parameter. Both maps keep the original election and
+cells; the actual shape proximity must be paid. Neither a single row
+bound nor a boundary value <=rho silently pays these additional facts.
+
+After the finite original-label choice of the twentieth export, take
+the finite intersection of the actual selected windows before choosing
+the common physical chart body. The same selected cell's slice and
+all-width growing mark are then available for each original label.
+The independent A/C source and early uniform-price obligations remain
+as recorded. The earlier six-export FAIL, unanswered bounded upstream
+repair request, and OPEN main theorem/whole build remain unchanged.
+
+C's NativeSelectedMeanCoefficients additionally already calls MTJ's
+exists_zeroMean_geometry_prices_of_finite_tests from its canonical
+exists_zeroMean_geometry_prices_of_unit, alongside its two calls to
+intensity_eq_in_coordinates. These actual source consumers were read at
+e79deb67; they are not native acceptance evidence.

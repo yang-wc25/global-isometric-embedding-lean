@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements twenty canonical exports, including actual Gram/whole-column positivity and one finite signed product menu preserving every selected original candidate law, mark and full covector. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. Two whole same-selected-cell slice/growing-primary interfaces are frozen; their bodies and native checks remain pending.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. The single pending MTJ1 node now implements 22 public exports, including same-original-cell physical slicing and growing-primary assembly with all-real-width mark identities. C's canonical selected-coefficient module consumes MTJ's coordinate invariance and finite-test geometry price. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2887,7 +2887,9 @@
         "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
         "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
         "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
-        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates"
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2900,7 +2902,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "twenty canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty-two canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2922,13 +2924,14 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 65378,
-        "lines": 1278,
+        "chars": 75359,
+        "lines": 1456,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
           "Mathlib.MeasureTheory.Constructions.Pi",
-          "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization"
+          "CriticalEmbedding.Endpoint.SpatialPrimaryPolarization",
+          "CriticalEmbedding.Endpoint.NativeAngularGround"
         ],
         "source_placeholders": [],
         "old_source_preserved": true
@@ -3101,7 +3104,7 @@
         "B_complete_repair_handoff": 7491313540,
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
-        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty implemented exports await one full native target and named axiom batch; the polarization import can expose additional upstream failures."
+        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty-two exports await one full native target and named axiom batch; later import branches can expose additional upstream failures."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -3443,7 +3446,7 @@
         }
       },
       "original_cell_slice_extension": {
-        "status": "Complete two-head interface and DAG frozen before bodies; canonical twenty-export source is unchanged.",
+        "status": "Both complete frozen interfaces now have bodies in the same canonical MTJ module; native compilation remains pending.",
         "claim_comment": 7493989021,
         "reuse_ref": "e79deb67a939a96952bd7a5dfc4c24aa82e92f32",
         "public_names": [
@@ -3464,7 +3467,8 @@
               "original cell smoothOnGuard and works at anchor",
               "native_ground_sample_metric"
             ],
-            "goal": "Pull the original actual raw jet and source angle back along phi on one physical open set. Construct the original NativeAngularField type with exact guard, right, left and Hessian functions; translate only the auxiliary metric using the existing sample identity."
+            "goal": "Pull the original actual raw jet and source angle back along phi on one physical open set. Construct the original NativeAngularField type with exact guard, right, left and Hessian functions; translate only the auxiliary metric using the existing sample identity.",
+            "status": "Canonical body implemented; native pending."
           },
           {
             "id": "MTJ1.SLICE.PRIMARY",
@@ -3472,7 +3476,8 @@
               "MTJ1.SLICE.FIELD",
               "NativeAngularField.exists_ground_growing_primary"
             ],
-            "goal": "Obtain one original growing primary menu for the same sliced field and supplied amplitude/cutoff; retain the seed identity for all real widths."
+            "goal": "Obtain one original growing primary menu for the same sliced field and supplied amplitude/cutoff; retain the seed identity for all real widths.",
+            "status": "Canonical body implemented; native pending."
           },
           {
             "id": "MTJ1.SLICE.WINDOW",
@@ -3481,7 +3486,8 @@
               "sectionPoint continuity at the actual anchor",
               "exists_native_affine_body_scale"
             ],
-            "goal": "Choose epsilon and a0 before all later x, angles and laws; a0 is at most the original positive cap and therefore c.scale. Keep the original cell's works at every admitted physical point."
+            "goal": "Choose epsilon and a0 before all later x, angles and laws; a0 is at most the original positive cap and therefore c.scale. Keep the original cell's works at every admitted physical point.",
+            "status": "Canonical body implemented; native pending."
           },
           {
             "id": "MTJ1.SLICE.FIBER",
@@ -3490,7 +3496,8 @@
               "NativeAngularField.fiberMenu",
               "NativeAngularField.fiberMenu_column"
             ],
-            "goal": "Use the same original Haar law, weight, scalar, Jacobian, original frame and full mark to produce the same original one-slot fiber menu and complete covector identity."
+            "goal": "Use the same original Haar law, weight, scalar, Jacobian, original frame and full mark to produce the same original one-slot fiber menu and complete covector identity.",
+            "status": "Canonical body implemented; native pending."
           }
         ],
         "roles": {
@@ -3532,7 +3539,27 @@
           "Actual full-direction coverage and finite selected common spatial window",
           "Early uniform family prices, support/guard assembly and the endpoint chain"
         ],
-        "native_status": "No body or compile result yet for these two heads. Expanded MTJ still has only its original failed six-export run; no accepted-node count changes."
+        "native_status": "All twenty-two MTJ public exports await actual native compilation and named axiom queries. The earlier six-export upstream failure remains the only MTJ run.",
+        "interface_freeze_commit": "53ecd8be49e586d5668bc817e43e2252a166dbdd",
+        "actual_implementation": {
+          "slice": "Pull back the same raw material parameter and actual row/row-derivative jet on O. Use the exact original open guard, frames and Hessian. The existing native_ground_sample_metric transports the original sample from metric0 to D.metric without another cell or another frame.",
+          "growing": "Use the sliced field's existing growing producer once. Its original seed proves the full mark identity for every real width. Its parameters are the same compact width interval and original closed material ball.",
+          "window": "Use the original section point's continuity and one compact affine-body scale. The selected a0=min(h,cap) preserves the original scale cap. The original works(x) pays the same source's fiber guard for all original angles.",
+          "fiber": "Reuse the original fiberMenu and its exact complete mark identity. Its original law and same slot give the complete StrongDual column equality, with all supplied Jacobians and scalar weights retained.",
+          "source_preservation": "The entire twenty-export 1278-line body is unchanged, with one additional direct project import and two appended bodies. No options, public premises, source records or other-owner paths are changed.",
+          "local_name_resolution": "Only a local open Module (Basis) in wraps the second statement to resolve the exact frozen Basis type; the mathematical interface is unchanged.",
+          "native_status": "Uncompiled; no fresh attempt against the unchanged known failing ancestors."
+        }
+      },
+      "actual_C_reuse_consumers": {
+        "source_ref": "e79deb67a939a96952bd7a5dfc4c24aa82e92f32",
+        "path": "CriticalEmbedding/Endpoint/NativeSelectedMeanCoefficients.lean",
+        "calls": [
+          "SelectedLabelGeometry.weight_same -> PhysicalMeanMenu.intensity_eq_in_coordinates",
+          "SelectedLabelGeometry.coefficient_same -> PhysicalMeanMenu.intensity_eq_in_coordinates",
+          "SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_unit -> SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests"
+        ],
+        "status": "Actual canonical calls read from source. This is source integration evidence, not a native acceptance."
       }
     }
   ],

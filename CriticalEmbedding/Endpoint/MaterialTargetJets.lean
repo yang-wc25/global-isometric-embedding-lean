@@ -1,5 +1,6 @@
 import CriticalEmbedding.Endpoint.SpatialMaterialRows
 import CriticalEmbedding.Endpoint.SpatialPrimaryPolarization
+import CriticalEmbedding.Endpoint.NativeAngularGround
 import CriticalEmbedding.Convergence.PhysicalIntegerFeedback
 import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
@@ -1273,5 +1274,182 @@ theorem NormalMeanChart.exists_signed_menu_of_original_angular_candidates
     exact hi
   · intro i
     exact ⟨rfl, (data i).2.1, rfl, sameColumn i⟩
+
+/-- Pull the same originally selected material cell along a smooth physical
+slice, preserving its whole guard and both frames and Hessian. -/
+open CriticalEmbedding.SignedPencils.P04 in
+theorem NormalMeanChart.exists_sliced_markedCellAngularField
+    {n k r : ℕ} {M A P K κ : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [Fintype κ] [DecidableEq κ]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (basis : Module.Basis (Fin n) ℝ (E n))
+    (metric₀ : S ≃L[ℝ] StrongDual ℝ S) (hmetric₀ : ∀ q : S, q ≠ 0 → 0 < metric₀ q q)
+    (C₀ : S →L[ℝ] E k) (dC₀ : E n →L[ℝ] S →L[ℝ] E k)
+    (s : NativeCubicCenter r D.stress metric₀ basis C₀ dC₀ P K κ)
+    (c : NativeMarkedCell r A P (E n) S (E k) (Fin n))
+    (opened : IsOpen c.guard) (smooth : c.smoothOnGuard)
+    (O : Set (E n)) (hO : IsOpen O) (inDomain : O ⊆ D.domain)
+    (φ : E n → A) (hφ : ContDiffOn ℝ ∞ φ O) (x₀ : E n) (hx₀ : x₀ ∈ O)
+    {μ : Measure (NativeMarkSource r c.d)} {support : Set (NativeMarkSource r c.d)}
+    (works : c.works D.stress metric₀ basis s μ support
+      (φ x₀,(D.row x₀,fderiv ℝ D.row x₀))) :
+    let raw := fun x : E n ↦ (φ x,(D.row x,fderiv ℝ D.row x))
+    let inc := fun p : E n × NativeMarkSource r c.d ↦ (raw p.1,p.2)
+    ∃ G : NativeAngularField D basis (fderiv ℝ D.row)
+        (fun p ↦ s.chart (1,c.angle (inc p))) (x₀,c.sectionPoint (raw x₀)),
+      G.guard = (Prod.fst ⁻¹' O) ∩ inc ⁻¹' c.guard ∧
+      G.right = c.right ∘ inc ∧ G.left = c.left ∘ inc ∧ G.hessian = c.hessian ∘ inc := by
+  intro raw inc
+  let B := (Prod.fst : E n × NativeMarkSource r c.d → E n) ⁻¹' O
+  let W := B ∩ inc ⁻¹' c.guard
+  have hB : IsOpen B := hO.preimage continuous_fst
+  have hraw : ContDiffOn ℝ ∞ raw O :=
+    hφ.prodMk ((D.rowSmooth.mono inDomain).prodMk
+      ((D.rowSmooth.fderiv_of_isOpen D.openDomain (m := ∞) (by simp)).mono inDomain))
+  have hinc : ContDiffOn ℝ ∞ inc B :=
+    (hraw.comp contDiffOn_fst (fun _ h ↦ h)).prodMk contDiffOn_snd
+  have hW : IsOpen W := isOpen_iff_mem_nhds.mpr fun p hp ↦
+    inter_mem (hB.mem_nhds hp.1)
+      ((hinc.contDiffAt (hB.mem_nhds hp.1)).continuousAt.preimage_mem_nhds
+        (opened.mem_nhds hp.2))
+  have track : ContDiffOn ℝ ∞ inc W := hinc.mono (show W ⊆ B from inter_subset_left)
+  have inGuard : MapsTo inc W c.guard := fun _ h ↦ h.2
+  have angle : ContDiffOn ℝ ∞ (fun p ↦ s.chart (1,c.angle (inc p))) W :=
+    s.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (smooth.2.2.2.comp track inGuard))
+  have samples := works.2.2.2.2.2.2.2.2.2.2.2.1
+  refine ⟨⟨W,hW,⟨hx₀,works.1⟩,fun _ h ↦ inDomain h.1,
+    c.right ∘ inc,c.left ∘ inc,c.hessian ∘ inc,angle,
+    fun j ↦ (smooth.1 j).comp track inGuard,
+    fun j ↦ (smooth.2.1 j).comp track inGuard,
+    smooth.2.2.1.comp track inGuard,?_⟩,rfl,rfl,rfl,rfl⟩
+  intro p hp
+  exact native_ground_sample_metric D.stress (D.row p.1) (D.onto p.1 (inDomain hp.1))
+    metric₀ (D.metric p.1) hmetric₀ (D.positive p.1 (inDomain hp.1))
+    basis _ _ _ _ _ (samples _ hp.2).1
+
+/-- One growing primary and original fiber menus from that same cell,
+with the actual mark retained at every real native width. -/
+open Module (Basis) in
+open CriticalEmbedding.SignedPencils.P04 GaussianPrimary in
+open scoped NNReal ENNReal in
+theorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell
+    {n k r : ℕ} {M A P K κ : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [Fintype κ] [DecidableEq κ]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (basis : Basis (Fin n) ℝ (E n))
+    (metric₀ : S ≃L[ℝ] StrongDual ℝ S) (hmetric₀ : ∀ q : S, q ≠ 0 → 0 < metric₀ q q)
+    (C₀ : S →L[ℝ] E k) (dC₀ : E n →L[ℝ] S →L[ℝ] E k)
+    (s : NativeCubicCenter r D.stress metric₀ basis C₀ dC₀ P K κ)
+    (c : NativeMarkedCell r A P (E n) S (E k) (Fin n)) (opened : IsOpen c.guard)
+    (smooth : c.smoothOnGuard) (cap : ℝ) (hcap : 0 < cap) (hscale : cap ≤ c.scale)
+    (μ : Measure (NativeMarkSource r c.d)) [μ.IsAddHaarMeasure]
+    (L : Set (NativeMarkSource r c.d)) (compact : IsCompact L)
+    (O : Set (E n)) (hO : IsOpen O) (inDomain : O ⊆ D.domain)
+    (φ : E n → A) (hφ : ContDiffOn ℝ ∞ φ O) (x₀ : E n) (hx₀ : x₀ ∈ O)
+    (works : ∀ x ∈ O, c.works D.stress metric₀ basis s μ L (φ x,(D.row x,fderiv ℝ D.row x)))
+    (coord : E n ≃L[ℝ] (Fin n → ℝ)) (χ : E n → ℝ)
+    (hc : HasCompactSupport χ) (sc : ContDiff ℝ ∞ χ)
+    (amp : E n × NativeMarkSource r c.d → ℝ) :
+    let raw := fun x : E n ↦ (φ x,(D.row x,fderiv ℝ D.row x))
+    let inc := fun p : E n × NativeMarkSource r c.d ↦ (raw p.1,p.2)
+    ContDiffOn ℝ ∞ amp ((Prod.fst ⁻¹' O) ∩ inc ⁻¹' c.guard) →
+    ∃ T : GrowingPrimaryMenu (Fin 1) (ℝ × (E n × NativeMarkSource r c.d)) n,
+      ∃ ε > 0, ∃ a₀ > 0, a₀ ≤ cap ∧ T.cutoff = χ ∧
+      (∀ j, T.grade j = 0 ∧ ∀ l, T.powers j l = 0) ∧
+      ∀ x ∈ Metric.ball x₀ ε, ∃ inside : x ∈ O,
+        c.works D.stress metric₀ basis s μ L (raw x) ∧
+        ∀ a ∈ Ioc (0:ℝ) a₀,
+          let p := fun θ : NativeMarkSource r c.d ↦ (x,c.sectionPoint (raw x)+a • θ)
+          let t := fun θ : NativeMarkSource r c.d ↦ inc (p θ)
+          let ξ := fun θ : NativeMarkSource r c.d ↦ s.chart (1,c.angle (t θ))
+          (∀ θ ∈ L, (∀ d ∈ Icc (0:ℝ) 1, (d,p θ) ∈ T.parameters) ∧
+            ∀ d : ℝ, T.mark (d,p θ) = ⟨d,amp (p θ),ξ θ,
+              markHessianForm (c.hessian (t θ)) coord Complex.imCLM,
+              markHessianForm (c.hessian (t θ)) coord Complex.reCLM,
+              fun _ ↦ D.groundVector x (ξ θ) (c.right (t θ) 0),
+              fun _ ↦ D.groundVector x (ξ θ) (c.right (t θ) 1)⟩) ∧
+          ∀ (weight : L → ℝ≥0), Continuous weight → ∀ (scalar : L → ℝ), Continuous scalar →
+          ∀ {dim : ℕ} (frame : (D.row x).ker ≃L[ℝ] E dim) (J : ℝ),
+            let law := (compactMaterialHaar L μ).withDensity (fun θ ↦ (weight θ : ℝ≥0∞))
+            let mark := fun θ : L ↦ D.complexColumnMark x (ξ θ.val)
+              (c.right (t θ.val) 0) (c.right (t θ.val) 1)
+              (J*nativeGaussianMass (markHessianForm (c.hessian (t θ.val)) coord Complex.imCLM)*scalar θ)
+            ∃ (P₀ : PhysicalMeanMenu D x (inDomain inside) L) (j : Fin P₀.count),
+              P₀.dim = dim ∧ HEq P₀.coordinates frame ∧
+              P₀.law j = law ∧ P₀.mark j = mark ∧ P₀.column j = D.primaryColumn x law mark := by
+  classical
+  intro raw inc regAmp
+  obtain ⟨G, hGuard, hRight, _hLeft, hHessian⟩ :=
+    D.exists_sliced_markedCellAngularField basis metric₀ hmetric₀ C₀ dC₀ s c
+      opened smooth O hO inDomain φ hφ x₀ hx₀ (works x₀ hx₀)
+  have regAmpG : ContDiffOn ℝ ∞ amp G.guard := by
+    rw [hGuard]
+    exact regAmp
+  obtain ⟨r₀, pos, T, body, cut, degree, seed⟩ :=
+    G.exists_ground_growing_primary coord χ hc sc amp regAmpG
+  let o := (x₀, c.sectionPoint (raw x₀))
+  obtain ⟨h, hpos, tube⟩ := exists_native_affine_body_scale L compact o r₀ pos
+  have rawSmooth : ContDiffOn ℝ ∞ raw O :=
+    hφ.prodMk ((D.rowSmooth.mono inDomain).prodMk
+      ((D.rowSmooth.fderiv_of_isOpen D.openDomain (m := ∞) (by simp)).mono inDomain))
+  have rawCont : ContinuousAt raw x₀ :=
+    (rawSmooth.contDiffAt (hO.mem_nhds hx₀)).continuousAt
+  have sectionCont : ContinuousAt (fun x ↦ c.sectionPoint (raw x)) x₀ :=
+    (works x₀ hx₀).2.1.continuousAt.comp rawCont
+  have quarter : 0 < r₀ / 4 := by positivity
+  have near : ∀ᶠ x in 𝓝 x₀, x ∈ O ∧ x ∈ Metric.ball x₀ (r₀/4) ∧
+      c.sectionPoint (raw x) ∈ Metric.ball o.2 (r₀/4) :=
+    (hO.mem_nhds hx₀).and ((Metric.ball_mem_nhds _ quarter).and
+      (sectionCont.preimage_mem_nhds (Metric.ball_mem_nhds _ quarter)))
+  obtain ⟨ε, ep, window⟩ := Metric.mem_nhds_iff.mp near
+  refine ⟨T, ε, ep, min h cap, lt_min hpos hcap, min_le_right _ _, cut, degree, ?_⟩
+  intro x hε
+  have good := window hε
+  have active := works x good.1
+  refine ⟨good.1, active, ?_⟩
+  intro a ha p t ξ
+  constructor
+  · intro θ hθ
+    have onCore : p θ ∈ Metric.closedBall o r₀ := Metric.ball_subset_closedBall
+      (tube x good.2.1 _ good.2.2 a ha.1 (ha.2.trans (min_le_left _ _)) hθ)
+    constructor
+    · intro d hd
+      rw [body]
+      exact ⟨hd, onCore⟩
+    · intro d
+      simpa only [NativeAngularField.realGround, hRight, hHessian, Function.comp_apply]
+        using seed (p θ) onCore d
+  · intro weight cw scalar cs dim frame J law mark
+    let b := c.sectionPoint (raw x)
+    have scale_le : a ≤ c.scale := (ha.2.trans (min_le_right _ _)).trans hscale
+    have farm := active.2.2.2.2.2.2.2.2.2.2.2.2.2
+    have maps : MapsTo (fun θ : NativeMarkSource r c.d ↦ (x,b+a • θ)) L G.guard := by
+      intro θ hθ
+      rw [hGuard]
+      exact ⟨good.1,(farm a ha.1 scale_le).1 hθ⟩
+    let P₀ := G.fiberMenu (μ := μ) L compact x (inDomain good.1) b a maps
+      weight cw scalar cs coord frame J
+    let j : Fin P₀.count := ⟨0,one_pos⟩
+    obtain ⟨originalLaw, originalMark, _⟩ :=
+      G.fiberMenu_column (μ := μ) L compact x (inDomain good.1) b a maps
+        weight cw scalar cs coord frame J
+    have lawEq : P₀.law j = law := originalLaw
+    have markEq : P₀.mark j = mark := by
+      funext θ
+      simpa only [hRight, hHessian, Function.comp_apply] using originalMark θ
+    have fullColumn : P₀.column j = D.primaryColumn x law mark := by
+      change D.primaryColumn x (P₀.law j) (P₀.mark j) = D.primaryColumn x law mark
+      rw [lawEq, markEq]
+    exact ⟨P₀,j,rfl,HEq.rfl,lawEq,markEq,fullColumn⟩
 
 end CriticalEmbedding.Endpoint
