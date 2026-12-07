@@ -1664,3 +1664,48 @@ No proof body, source acceptance or axiom result is claimed by this
 interface freeze. The existing 803-line source and its fifteen exports
 remain unchanged. Four B ancestors and two A ancestors still require their
 owners' native fixes before a useful full MTJ gate.
+
+## Canonical original-angle and kernel-sign implementation
+
+The two interfaces frozen at
+564c521264d8cc6e8eda86870ef0c3e8d2fcf107
+now have bodies in the same MaterialTargetJets.lean. The complete file
+has 1017 lines and seventeen public exports. The original
+803-line body is unchanged; the only added direct dependency is
+Mathlib.MeasureTheory.Constructions.Pi. No heartbeat or recursion budget
+is changed and no placeholder or custom axiom is present in the source.
+
+The private product-marginal proof pushes the compact subtype back to
+the original ambient space, applies restrict_pi_pi and pi_map_eval,
+and returns along the measurable subtype embedding. A second private
+helper proves the NNReal otherMass is positive and finite, with its
+exact ENNReal value. The public producer uses that factor in the actual
+lifted density. Its measure-map identity, integrability and full-column
+identity retain every original mark and weighted law, including a zero
+or unnormalized weighted slot. Nothing silently normalizes the original
+physical column.
+
+The sign equivalence uses the original coordinate inverse L followed by
+the actual kernel inclusion. Euclidean Riesz gives a linear map A with
+inner(x,A y)=D.metric z (L x) (L y). Original positive definiteness gives
+injectivity, finite dimension gives surjectivity, and the existing metric
+projection orthogonality gives
+inner(P.vector i,A y)=P.column i(L y).
+Both directions therefore test exactly the same physical columns. No
+Gaussian source, angular positive-mass assumption, metric symmetry,
+isometric-coordinate assumption or inner product on S is used in this
+criterion; the zero-dimensional kernel is included.
+
+The new public arguments were not weakened during implementation.
+Original physical cell selection, same-window labels, raw material
+identities, per-patch full kernel coverage and guard/support padding
+remain the original producer's obligations. The product formula and
+sign criterion provide the missing transports; they do not assert that
+an arbitrary supplied family satisfies those inputs.
+
+All seventeen exports remain unverified by native Lean. The earlier
+244-line/six-export request 7488564942 failed upstream in receipt
+7488626906, before MaterialTargetJets or any requested axiom query.
+That history and the 22 accepted earlier nodes are unchanged. Once the
+actual four B and two A import blockers are repaired, use one original
+Issue 2 target for the full module and all seventeen public axiom queries.

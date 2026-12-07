@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 has fifteen implemented canonical exports and two frozen complementary interfaces for the same original angular laws/full columns and exact same-menu kernel sign. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements seventeen canonical exports, now including exact original angular-product laws/full columns and the same-menu intrinsic kernel sign criterion. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; the expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2882,7 +2882,9 @@
         "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
-        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates"
+        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
+        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2895,7 +2897,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "fifteen canonical exports implemented; two complementary actual angular-law/kernel-sign interfaces frozen, bodies pending; earlier native attempt blocked upstream",
+      "status": "seventeen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2917,11 +2919,15 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 40676,
-        "lines": 803,
+        "chars": 51552,
+        "lines": 1017,
         "default_budget": true,
-        "new_dependencies": false,
-        "source_placeholders": []
+        "new_dependencies": true,
+        "added_imports": [
+          "Mathlib.MeasureTheory.Constructions.Pi"
+        ],
+        "source_placeholders": [],
+        "old_source_preserved": true
       },
       "native_attempts": [
         {
@@ -3073,7 +3079,7 @@
         }
       },
       "latest_import_blocker_source_check": {
-        "ref": "ae0b8523892a56582ead3ebf8d742153edc915a0",
+        "ref": "c3ec8dc1849df1eea92c43b269567d50df3b96fb",
         "B_paths": [
           "CriticalEmbedding/Convergence/PhysicalComparisonFirstArray.lean",
           "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean",
@@ -3081,10 +3087,17 @@
           "CriticalEmbedding/Convergence/PhysicalConstructedEndpoint.lean"
         ],
         "B_all_unchanged_from_failed_source": true,
+        "A_paths": [
+          "CriticalEmbedding/SignedPencils/P02/HardyKoszulIndex.lean",
+          "CriticalEmbedding/SignedPencils/P02/HilbertAmplification.lean"
+        ],
+        "A_all_unchanged_from_c0e090e": true,
+        "A_comparison_ref": "c0e090e32db23a0f248b33e8d9cb252bc654b04f",
         "B_scope_request": 7489432577,
+        "B_complete_repair_handoff": 7491313540,
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
-        "consequence": "Continue same-scope producer proofs and owner handoffs; no repeated MTJ build against identical B blockers."
+        "consequence": "All four B files and the two confirmed A blockers remain unchanged; do not resubmit MTJ against this unchanged failing import closure. Seventeen public exports await one full native target and named axiom batch after repairs."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -3145,7 +3158,7 @@
         "native_status": "Pending canonical owner repair followed by the existing Issue 2 service; no overlay, alternate runtime, query file or source placeholder."
       },
       "original_angular_product_extension": {
-        "status": "Exact interfaces frozen in existing degree-zero material scope after reuse and claim scan; bodies not yet implemented or compiled.",
+        "status": "Canonical bodies implemented after the exact frozen interfaces; native compilation and axiom queries remain pending.",
         "claim_comment": 7492279775,
         "reuse_ref": "004d2b9c639e75c05fba5107ba5683e830c66015",
         "public_names": [
@@ -3167,7 +3180,8 @@
               "Measure.pi_map_eval",
               "MeasurableEmbedding.map_injective"
             ],
-            "goal": "Coordinate pushforward of the actual compact product Haar, with the exact other-coordinate mass product; zero masses allowed."
+            "goal": "Coordinate pushforward of the actual compact product Haar, with the exact other-coordinate mass product; zero masses allowed.",
+            "status": "canonical proof body implemented; native pending"
           },
           {
             "id": "MTJ1.PROD.DENSITY",
@@ -3177,7 +3191,8 @@
               "ENNReal.toNNReal_prod",
               "Measure.map_withDensity"
             ],
-            "goal": "Divide the lifted original NNReal weight by the actual positive finite otherMass; recover exactly each original weighted law without changing original marks or replacing its total mass."
+            "goal": "Divide the lifted original NNReal weight by the actual positive finite otherMass; recover exactly each original weighted law without changing original marks or replacing its total mass.",
+            "status": "canonical proof body implemented; native pending"
           },
           {
             "id": "MTJ1.PROD.COLUMN",
@@ -3187,7 +3202,8 @@
               "MeasureTheory.integral_map",
               "NormalMeanChart.primaryColumn"
             ],
-            "goal": "Pull back the original physical integrand, retain integrability and equality of the complete StrongDual real S column."
+            "goal": "Pull back the original physical integrand, retain integrability and equality of the complete StrongDual real S column.",
+            "status": "canonical proof body implemented; native pending"
           },
           {
             "id": "MTJ1.KERNEL.DUAL",
@@ -3196,7 +3212,8 @@
               "original continuous linear kernel coordinates",
               "finite-dimensional linear injectivity implies surjectivity"
             ],
-            "goal": "Identify Euclidean coordinate tests with all actual kernel stress tests, preserving nonzero vectors without an inner product on S or symmetry/isometry assumption."
+            "goal": "Identify Euclidean coordinate tests with all actual kernel stress tests, preserving nonzero vectors without an inner product on S or symmetry/isometry assumption.",
+            "status": "canonical proof body implemented; native pending"
           },
           {
             "id": "MTJ1.KERNEL.READING",
@@ -3205,7 +3222,8 @@
               "metricKernelProjection_orthogonal",
               "NormalMeanChart.projectMean"
             ],
-            "goal": "Read each same P.vector against the corresponding dual kernel stress as the same full P.column evaluation."
+            "goal": "Read each same P.vector against the corresponding dual kernel stress as the same full P.column evaluation.",
+            "status": "canonical proof body implemented; native pending"
           },
           {
             "id": "MTJ1.KERNEL.SIGNED",
@@ -3213,7 +3231,8 @@
               "MTJ1.KERNEL.READING",
               "PhysicalMeanMenu.Signed"
             ],
-            "goal": "Both directions of the exact same-menu signed criterion; zero-dimensional kernel remains vacuous."
+            "goal": "Both directions of the exact same-menu signed criterion; zero-dimensional kernel remains vacuous.",
+            "status": "canonical proof body implemented; native pending"
           }
         ],
         "roles": {
@@ -3228,7 +3247,21 @@
           "Each activity patch needs its own full signed menu, not a union of different singleton patch menus.",
           "Actual full Hermitian geometric factors, original law positive mass where strict sign is needed, support/guard padding and global assembly remain required.",
           "No new acceptance is claimed; MTJ still has only its original failed six-export native attempt."
-        ]
+        ],
+        "interface_freeze_commit": "564c521264d8cc6e8eda86870ef0c3e8d2fcf107",
+        "actual_implementation": {
+          "original_source_preserved": true,
+          "private_helpers": [
+            "compactMaterialHaar_pi_map_label",
+            "compactMaterialHaar_otherMass_facts"
+          ],
+          "original_weighted_laws": "The exact product marginal includes the other compact masses. The lifted NNReal weight is divided by otherMass; the proved map identity recovers each original weighted law even if that weighted law is zero.",
+          "actual_columns": "Integrability and Bochner integral_map preserve the complete original D.primaryColumn, not only projection or selected slots.",
+          "actual_kernel": "Use L = original coordinate inverse followed by inclusion. Restricted original metric and Euclidean Riesz form a coordinate self-map. D.positive proves injectivity, finite dimension proves surjectivity, and metricKernelProjection_orthogonal identifies the same physical column reading.",
+          "no_added_assumptions": "No S inner product, metric symmetry, isometric coordinates, probability law, nonzero original weighted law or positive-dimensional kernel has been added.",
+          "added_import": "Mathlib.MeasureTheory.Constructions.Pi",
+          "native_status": "Not compiled. The old six-export upstream FAIL is still the only MTJ native attempt."
+        }
       }
     }
   ],
@@ -3396,7 +3429,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "fifteen canonical exports implemented; two complementary actual angular-law/kernel-sign interfaces frozen, bodies pending; earlier native attempt blocked upstream",
+      "status": "seventeen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906

@@ -3,6 +3,7 @@ import CriticalEmbedding.Convergence.PhysicalIntegerFeedback
 import CriticalEmbedding.Convergence.PhysicalForcingSourceJets
 import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
 import CriticalEmbedding.Convergence.UnsmoothedPhysicalMetricLimit
+import Mathlib.MeasureTheory.Constructions.Pi
 
 /-!
 # The original tensor price in the degree-zero material mean
@@ -798,5 +799,218 @@ theorem PhysicalMeanMenu.intensity_eq_in_coordinates
     mask^2 * inner ℝ (P₀.vector (slot u)) ((matrixExponentialHessian P₀.vector 0).inverse y₀) = _
   rw [← rootSame, ← gramSame, pair u (matrixExponentialMomentInverse V 0),
     pair u ((matrixExponentialHessian V 0).inverse y)]
+
+section OriginalAngularLaws
+open scoped NNReal ENNReal
+
+private theorem compactMaterialHaar_pi_map_label {I : Type*} [Fintype I] [DecidableEq I]
+    (Z : I → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]
+    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]
+    (μ : (i : I) → Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]
+    (K : (i : I) → Set (Z i)) (hK : ∀ i, IsCompact (K i)) (j : I) :
+    let B : Set ((i : I) → Z i) := Set.univ.pi K
+    let p : B → K j := fun x => ⟨x.val j, x.property j (Set.mem_univ j)⟩
+    (compactMaterialHaar B (Measure.pi μ)).map p =
+      (∏ i ∈ Finset.univ.erase j, μ i (K i)) • compactMaterialHaar (K j) (μ j) := by
+  intro B p
+  let m : ℝ≥0∞ := ∏ i ∈ Finset.univ.erase j, μ i (K i)
+  have hB : IsCompact B := isCompact_univ_pi hK
+  have hb : Measurable ((↑) : B → ((i : I) → Z i)) := measurable_subtype_coe
+  have hj : Measurable ((↑) : K j → Z j) := measurable_subtype_coe
+  have hp : Measurable p := ((measurable_pi_apply j).comp hb).subtype_mk
+  have comm : ((↑) : K j → Z j) ∘ p = Function.eval j ∘ ((↑) : B → ((i : I) → Z i)) := rfl
+  apply (MeasurableEmbedding.subtype_coe (hK j).measurableSet).map_injective
+  calc
+    (((compactMaterialHaar B (Measure.pi μ)).map p).map ((↑) : K j → Z j)) =
+        (compactMaterialHaar B (Measure.pi μ)).map (((↑) : K j → Z j) ∘ p) :=
+      Measure.map_map hj hp
+    _ = ((compactMaterialHaar B (Measure.pi μ)).map ((↑) : B → ((i : I) → Z i))).map
+          (Function.eval j) := by
+      rw [comm]
+      exact (Measure.map_map (measurable_pi_apply j) hb).symm
+    _ = ((Measure.pi μ).restrict B).map (Function.eval j) := by
+      rw [(compactMaterialHaar_spec B (Measure.pi μ) hB).2]
+    _ = (Measure.pi (fun i => (μ i).restrict (K i))).map (Function.eval j) := by
+      rw [show (Measure.pi μ).restrict B = Measure.pi (fun i => (μ i).restrict (K i)) from
+        Measure.restrict_pi_pi μ K]
+    _ = m • (μ j).restrict (K j) := by
+      simpa only [m, Measure.restrict_apply_univ] using
+        (Measure.pi_map_eval (fun i => (μ i).restrict (K i)) j)
+    _ = (m • compactMaterialHaar (K j) (μ j)).map ((↑) : K j → Z j) := by
+      rw [Measure.map_smul m hj.aemeasurable, (compactMaterialHaar_spec (K j) (μ j) (hK j)).2]
+
+private theorem compactMaterialHaar_otherMass_facts {I : Type*} [Fintype I] [DecidableEq I]
+    (Z : I → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]
+    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]
+    (μ : (i : I) → Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]
+    (K : (i : I) → Set (Z i)) (hK : ∀ i, IsCompact (K i))
+    (positive : ∀ i, 0 < μ i (K i)) (j : I) :
+    let t : ℝ≥0 := ∏ i ∈ Finset.univ.erase j, (μ i (K i)).toNNReal
+    let m : ℝ≥0∞ := ∏ i ∈ Finset.univ.erase j, μ i (K i)
+    (↑t : ℝ≥0∞) = m ∧ 0 < t ∧ m ≠ 0 ∧ m ≠ ⊤ := by
+  intro t m
+  have hmt : m ≠ ⊤ := ENNReal.prod_ne_top (fun i _ => (hK i).measure_ne_top)
+  have hmp : 0 < m := CanonicallyOrderedAdd.prod_pos.mpr (fun i _ => positive i)
+  have ht : m.toNNReal = t := ENNReal.toNNReal_prod (Finset.univ.erase j) (fun i => μ i (K i))
+  refine ⟨?_, ?_, hmp.ne', hmt⟩
+  · rw [← ht, ENNReal.coe_toNNReal hmt]
+  · rw [← ht]
+    exact ENNReal.toNNReal_pos hmp.ne' hmt
+
+section OriginalAngularProduct
+open scoped NNReal ENNReal Classical
+
+variable {n k : ℕ} {M : Type*} {S : Type}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+
+/-- Coordinate pullback of each original angular law and its full physical column. -/
+theorem NormalMeanChart.originalAngularProduct_columns
+    (D : NormalMeanChart S k F e σ) (z : E n) {ι : Type*} [Fintype ι]
+    (Z : ι → Type*) [∀ j, NormedAddCommGroup (Z j)] [∀ j, NormedSpace ℝ (Z j)]
+    [∀ j, FiniteDimensional ℝ (Z j)] [∀ j, MeasurableSpace (Z j)] [∀ j, BorelSpace (Z j)]
+    (μ : ∀ j, Measure (Z j)) [∀ j, (μ j).IsAddHaarMeasure]
+    (K : ∀ j, Set (Z j)) (compact : ∀ j, IsCompact (K j))
+    (positive : ∀ j, 0 < μ j (K j))
+    (w : ∀ j, K j → ℝ≥0) (cw : ∀ j, Continuous (w j))
+    (mark : ∀ j, K j → MeanAngularMark n) :
+    let rect : Set (∀ j, Z j) := Set.univ.pi K
+    let proj : ∀ j, rect → K j := fun j θ ↦ ⟨θ.1 j, θ.2 j (Set.mem_univ j)⟩
+    let β := compactMaterialHaar rect (Measure.pi μ)
+    let otherMass : ι → ℝ≥0 := fun j ↦ ∏ i ∈ Finset.univ.erase j, (μ i (K i)).toNNReal
+    let ν : ∀ j, Measure (K j) := fun j ↦ (compactMaterialHaar (K j) (μ j)).withDensity
+      (fun θ ↦ (w j θ : ℝ≥0∞))
+    let common : ι → Measure rect := fun j ↦ β.withDensity
+      (fun θ ↦ ((w j (proj j θ) / otherMass j : ℝ≥0) : ℝ≥0∞))
+    (∀ j, Integrable (fun θ ↦ D.primaryIntegrand z (mark j θ)) (ν j)) →
+      ∀ j, (common j).map (proj j) = ν j ∧
+        Integrable (fun θ ↦ D.primaryIntegrand z (mark j (proj j θ))) (common j) ∧
+        D.primaryColumn z (common j) (mark j ∘ proj j) = D.primaryColumn z (ν j) (mark j) := by
+  classical
+  intro rect proj β otherMass ν common paid j
+  let m : ℝ≥0∞ := ∏ i ∈ Finset.univ.erase j, μ i (K i)
+  let base := compactMaterialHaar (K j) (μ j)
+  have marginal : β.map (proj j) = m • base :=
+    compactMaterialHaar_pi_map_label Z μ K compact j
+  obtain ⟨hcoe, hpos, hm0, hmt⟩ :=
+    compactMaterialHaar_otherMass_facts Z μ K compact positive j
+  change (↑(otherMass j) : ℝ≥0∞) = m at hcoe
+  change 0 < otherMass j at hpos
+  change m ≠ 0 at hm0
+  change m ≠ ⊤ at hmt
+  have hproj : Measurable (proj j) :=
+    ((measurable_pi_apply j).comp measurable_subtype_coe).subtype_mk
+      (h := fun θ : rect ↦ θ.2 j (Set.mem_univ j))
+  let raw : K j → ℝ≥0∞ := fun θ ↦ (w j θ : ℝ≥0∞)
+  have hraw : Measurable raw := measurable_coe_nnreal_ennreal.comp (cw j).measurable
+  let adjusted : K j → ℝ≥0∞ := fun θ ↦ ((w j θ / otherMass j : ℝ≥0) : ℝ≥0∞)
+  have hscale : adjusted = m⁻¹ • raw := by
+    funext θ
+    change ((w j θ / otherMass j : ℝ≥0) : ℝ≥0∞) = m⁻¹ * (w j θ : ℝ≥0∞)
+    rw [ENNReal.coe_div hpos.ne', hcoe, div_eq_mul_inv, mul_comm]
+  have hadj : Measurable adjusted := by
+    rw [hscale]
+    change Measurable (fun θ ↦ m⁻¹ * raw θ)
+    exact measurable_const.mul hraw
+  have returned : (common j).map (proj j) = ν j := by
+    calc
+      _ = (β.map (proj j)).withDensity adjusted := by
+        refine Measure.ext fun s hs ↦ ?_
+        change ((β.withDensity (fun θ ↦ adjusted (proj j θ))).map (proj j)) s = _
+        rw [Measure.map_apply hproj hs, withDensity_apply _ (hproj hs),
+          withDensity_apply _ hs, setLIntegral_map hs hadj hproj]
+      _ = (m • base).withDensity adjusted := by rw [marginal]
+      _ = ν j := by
+        change (m • base).withDensity adjusted = base.withDensity raw
+        rw [withDensity_smul_measure, hscale, withDensity_smul _ hraw,
+          smul_smul, ENNReal.mul_inv_cancel hm0 hmt, one_smul]
+  let f : K j → StrongDual ℝ S := fun θ ↦ D.primaryIntegrand z (mark j θ)
+  have hf : Integrable f ((common j).map (proj j)) := by
+    rw [returned]
+    exact paid j
+  refine ⟨returned,
+    (integrable_map_measure hf.aestronglyMeasurable hproj.aemeasurable).mp hf, ?_⟩
+  change (∫ θ, f (proj j θ) ∂(common j)) = ∫ θ, f θ ∂(ν j)
+  calc
+    _ = ∫ θ, f θ ∂((common j).map (proj j)) :=
+      (integral_map hproj.aemeasurable hf.aestronglyMeasurable).symm
+    _ = _ := by rw [returned]
+
+
+end OriginalAngularProduct
+
+end OriginalAngularLaws
+
+/-- Intrinsic stress tests for the same physical menu in arbitrary kernel coordinates. -/
+theorem PhysicalMeanMenu.signed_iff_kernel_column
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}
+    (P : PhysicalMeanMenu D z hz Ω) :
+    P.Signed ↔ ∀ τ : (D.row z).ker, τ ≠ 0 → ∃ i : Fin P.count, 0 < P.column i (τ : S) := by
+  classical
+  let L : E P.dim →L[ℝ] S :=
+    (D.row z).ker.subtypeL.comp P.coordinates.symm.toContinuousLinearMap
+  let restrictCov : StrongDual ℝ S →L[ℝ] StrongDual ℝ (E P.dim) :=
+    (ContinuousLinearMap.compL ℝ (E P.dim) S ℝ).flip L
+  let B : E P.dim →L[ℝ] StrongDual ℝ (E P.dim) :=
+    (restrictCov.comp ((D.metric z).toContinuousLinearMap.comp L)).flip
+  let A : E P.dim →L[ℝ] E P.dim := InnerProductSpace.continuousLinearMapOfBilin B
+  have pair (x y : E P.dim) : inner ℝ x (A y) = D.metric z (L x) (L y) := by
+    calc
+      _ = inner ℝ (A y) x := real_inner_comm _ _
+      _ = B y x := InnerProductSpace.continuousLinearMapOfBilin_apply B y x
+      _ = _ := rfl
+  have hL : Function.Injective L := by
+    intro x y h
+    exact P.coordinates.symm.injective (Subtype.ext h)
+  have hn {x : E P.dim} (hx : x ≠ 0) : A x ≠ 0 := by
+    intro zero
+    have nL : L x ≠ 0 := fun h ↦ hx (hL (h.trans (map_zero L).symm))
+    have h := pair x x
+    rw [zero, inner_zero_right] at h
+    exact (ne_of_gt (D.positive z hz (L x) nL)) h.symm
+  have hinj : Function.Injective A := by
+    intro x y h
+    by_contra hxy
+    exact hn (sub_ne_zero.mpr hxy) (by rw [map_sub, h, sub_self])
+  have onto : Function.Surjective A :=
+    (LinearMap.injective_iff_surjective (f := A.toLinearMap)).mp hinj
+  have pull (τ : (D.row z).ker) : L (P.coordinates τ) = (τ : S) := by
+    change ((P.coordinates.symm (P.coordinates τ) : (D.row z).ker) : S) = (τ : S)
+    rw [P.coordinates.symm_apply_apply]
+  have proj (H : StrongDual ℝ S) (τ : (D.row z).ker) :
+      D.metric z (D.projectMean z hz H : S) (τ : S) = H (τ : S) := by
+    have orth := metricKernelProjection_orthogonal (D.metric z) (D.row z)
+      ((D.metric z).symm H) (τ : S) τ.property
+    change D.metric z ((D.metric z).symm H - (D.projectMean z hz H : S)) (τ : S) = 0 at orth
+    rw [map_sub, _root_.sub_apply, ContinuousLinearEquiv.apply_symm_apply] at orth
+    exact (sub_eq_zero.mp orth).symm
+  have read (i : Fin P.count) (y : E P.dim) :
+      inner ℝ (P.vector i) (A y) = P.column i (L y) := by
+    rw [pair, show L (P.vector i) = (D.projectMean z hz (P.column i) : S) from pull _]
+    exact proj (P.column i) (P.coordinates.symm y)
+  constructor
+  · intro signed τ hτ
+    have hu : P.coordinates τ ≠ 0 := fun h ↦
+      hτ (P.coordinates.injective (h.trans (map_zero P.coordinates).symm))
+    obtain ⟨i, hi⟩ := signed (A (P.coordinates τ)) (hn hu)
+    exact ⟨i, by simpa only [read, pull] using hi⟩
+  · intro signed u hu
+    obtain ⟨y, hy⟩ := onto u
+    have hτ : P.coordinates.symm y ≠ 0 := by
+      intro h
+      have hzero : y = 0 := P.coordinates.symm.injective
+        (h.trans (map_zero P.coordinates.symm).symm)
+      exact hu (hy.symm.trans (by rw [hzero, map_zero]))
+    obtain ⟨i, hi⟩ := signed (P.coordinates.symm y) hτ
+    refine ⟨i, ?_⟩
+    rw [← hy, read]
+    exact hi
+
 
 end CriticalEmbedding.Endpoint
