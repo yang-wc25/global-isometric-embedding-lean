@@ -82,7 +82,7 @@ def maskedCubicReadings (Λ : G × Fin 2 → Module.Dual ℝ E) (col : G → J �
   ContinuousLinearMap.pi fun i => ∑ j : J,
     (((Λ i).toContinuousLinearMap).comp (ContinuousLinearMap.proj j)).smulRight (col i.1 j)
 
-private theorem maskedCubicReadings_surjective
+theorem maskedCubicReadings_surjective
     (Λ : G × Fin 2 → Module.Dual ℝ E) (hΛ : LinearIndependent ℝ Λ) (col : G → J → Y)
     (hcol : ∀ g, Submodule.span ℝ (Set.range (col g)) = ⊤) :
     Function.Surjective (maskedCubicReadings Λ col) := by

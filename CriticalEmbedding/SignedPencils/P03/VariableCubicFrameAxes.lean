@@ -304,6 +304,38 @@ private theorem commonEntries_smooth (w : W) (k : FourCubicIndex r) :
     ContDiff ℝ ∞ (fun s => movingCommonReadings W p D R s w k) :=
   matrixReading_smooth w _ _ (movingCubicDirection_smooth p D k.1) (movingCubicRight_smooth p D R k.1 k.2)
 
+/-- The common direction-reading operator on one ambient normed coordinate
+space, used to complete all the marked frames inside a single kernel. -/
+def movingCommonCoordinateOperator (s : FourCubicAxes p D) :
+    CubicKernelCoordinates W →L[ℝ] EuclideanSpace ℝ (FourCubicIndex r) :=
+  euclideanConstraintMap (movingCommonReadings W p D R s)
+
+theorem movingCommonCoordinateOperator_smooth :
+    ContDiff ℝ ∞ (movingCommonCoordinateOperator W p D R) :=
+  euclideanConstraintMap_smooth _ (commonEntries_smooth W p D R)
+
+theorem movingCommonCoordinateOperator_apply (s : FourCubicAxes p D) (w : W) :
+    movingCommonCoordinateOperator W p D R s (cubicKernelCoordinatesEquiv W w) =
+      (WithLp.linearEquiv 2 ℝ (FourCubicIndex r → ℝ)).symm (movingCommonReadings W p D R s w) := by
+  change _ ((movingCommonReadings W p D R s)
+    ((cubicKernelCoordinatesEquiv W).symm (cubicKernelCoordinatesEquiv W w))) = _
+  rw [LinearEquiv.symm_apply_apply]
+
+theorem movingCommonCoordinateOperator_surjective (s : FourCubicAxes p D)
+    (hi : LinearIndependent ℝ (fun k : FourCubicIndex r =>
+      (W.subtype.flip (movingCubicDirection p D s k.1)).flip (movingCubicRight p D R s k.1 k.2))) :
+    Function.Surjective (movingCommonCoordinateOperator W p D R s) := by
+  have h := span_flip_eq_top_iff_linearIndependent.mpr
+    (hi.map' (LinearMap.ltoFun ℝ W ℝ ℝ) (LinearMap.ker_eq_bot.mpr DFunLike.coe_injective))
+  change span ℝ ((movingCommonReadings W p D R s).range : Set (FourCubicIndex r → ℝ)) = ⊤ at h
+  have honto := LinearMap.range_eq_top.mp (show (movingCommonReadings W p D R s).range = ⊤ by
+    simpa only [Submodule.span_eq] using h)
+  intro y
+  let e := WithLp.linearEquiv 2 ℝ (FourCubicIndex r → ℝ)
+  obtain ⟨w,hw⟩ := honto (e y)
+  exact ⟨cubicKernelCoordinatesEquiv W w,(movingCommonCoordinateOperator_apply W p D R s w).trans
+    ((congrArg e.symm hw).trans (e.symm_apply_apply y))⟩
+
 private theorem unfrozenEntries_smooth (i : Fin 4) (w : W) (j) :
     ContDiff ℝ ∞ (fun s => movingUnfrozenConstraint W p D R s i w j) := by
   cases j with

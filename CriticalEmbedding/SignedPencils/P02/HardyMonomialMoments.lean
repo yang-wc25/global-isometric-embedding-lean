@@ -133,6 +133,8 @@ private theorem rotatedPolynomial_zero {m : ℕ} (a : Fin m → ℕ) (i j : Fin 
     rotatedPolynomial a i j s t 0 = sphereMonomial (pairIndex a i j s t) := by
   simp [rotatedPolynomial,pairIndex_polynomial,real_zero_smul_sphere]
 
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem rotatedPolynomial_deriv {m : ℕ} (a : Fin m → ℕ) (i j : Fin m) (s t : ℕ) :
     HasDerivAt (rotatedPolynomial a i j s t)
       (s • sphereMonomial (pairIndex a i j (s-1) (t+1)) -
@@ -141,9 +143,9 @@ private theorem rotatedPolynomial_deriv {m : ℕ} (a : Fin m → ℕ) (i j : Fin
   let Y := hardySphereCoordinate m j
   let G := sphereMonomial (outsideIndex a i j)
   have hx : HasDerivAt (fun v : ℝ => Real.cos v • X + Real.sin v • Y) Y 0 := by
-    simpa [real_zero_smul_sphere] using ((Real.hasDerivAt_cos 0).smul_const X).add ((Real.hasDerivAt_sin 0).smul_const Y)
+    simpa [real_zero_smul_sphere,Pi.add_def] using ((Real.hasDerivAt_cos 0).smul_const X).add ((Real.hasDerivAt_sin 0).smul_const Y)
   have hy : HasDerivAt (fun v : ℝ => Real.cos v • Y - Real.sin v • X) (-X) 0 := by
-    simpa [real_zero_smul_sphere] using ((Real.hasDerivAt_cos 0).smul_const Y).sub ((Real.hasDerivAt_sin 0).smul_const X)
+    simpa [real_zero_smul_sphere,Pi.sub_def] using ((Real.hasDerivAt_cos 0).smul_const Y).sub ((Real.hasDerivAt_sin 0).smul_const X)
   apply (((hasDerivAt_const (0:ℝ) G).mul (hx.pow s)).mul (hy.pow t)).congr_deriv
   simp [G,X,Y,pairIndex_polynomial,nsmul_eq_mul,pow_succ,real_zero_smul_sphere] <;> ring
 
@@ -177,9 +179,12 @@ private theorem rotated_pair_inner_zero {m : ℕ} (a : Fin m → ℕ) {i j : Fin
     _ = ∫ x, inner ℂ (f (sphereRotation (pairRotation hij v) x))
           (g (sphereRotation (pairRotation hij v) x)) ∂(hardySurfaceMeasure m) := by
       simp_rw [rotatedPolynomial_apply a hij]
+      rfl
     _ = ∫ x, inner ℂ (f x) (g x) ∂(hardySurfaceMeasure m) :=
-      (sphereRotation_measurePreserving Measure.addHaar (pairRotation hij v)).integral_comp
-        (sphereRotation (pairRotation hij v)).toMeasurableEquiv.measurableEmbedding _
+      (sphereRotation_measurePreserving (Measure.addHaar : Measure (EuclideanSpace ℂ (Fin m)))
+        (pairRotation hij v)).integral_comp
+          (sphereRotation (pairRotation hij v)).toMeasurableEquiv.measurableEmbedding
+          (fun x : HardySphere m => inner ℂ (f x) (g x))
     _ = 0 := by
       rw [← inner_toLp_pair]
       exact sphereMonomial_orthogonal hne

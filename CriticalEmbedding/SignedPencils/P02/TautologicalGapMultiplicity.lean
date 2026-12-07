@@ -74,7 +74,7 @@ def realOutputRows {n : ℕ} (b : Basis (Fin n) ℝ E) :
 with this finite product. -/
 def complexOutputRows {n : ℕ} (b : Basis (Fin n) ℝ E) :
     ComplexCoordinates (V →L[ℝ] E) ≃ₗ[ℂ] (Fin n → ComplexCoordinates (V →L[ℝ] ℝ)) :=
-  (complexCoordinatesEquiv _).symm.trans ((AlgebraTensorModule.congr (LinearEquiv.refl ℂ ℂ) (realOutputRows (V := V) b)).trans
+  (complexCoordinatesEquiv _).symm.trans ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl ℂ ℂ) (realOutputRows (V := V) b)).trans
     ((TensorProduct.piRight ℝ ℂ ℂ (fun _ : Fin n => V →L[ℝ] ℝ)).trans
       (LinearEquiv.piCongrRight fun _ => complexCoordinatesEquiv (V →L[ℝ] ℝ))))
 
@@ -84,7 +84,7 @@ theorem complexOutputRows_tmul {n : ℕ} (b : Basis (Fin n) ℝ E) (z : ℂ)
       complexCoordinatesEquiv _ (z ⊗ₜ[ℝ] realOutputRows b f i) := by
   change _ = complexCoordinatesEquiv (V →L[ℝ] ℝ) (z ⊗ₜ[ℝ] realOutputRows b f i)
   simp only [complexOutputRows,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply,
-    AlgebraTensorModule.congr_tmul,LinearEquiv.refl_apply,TensorProduct.piRight_apply,
+    TensorProduct.AlgebraTensorModule.congr_tmul,LinearEquiv.refl_apply,TensorProduct.piRight_apply,
     TensorProduct.piRightHom_tmul,LinearEquiv.piCongrRight_apply] <;> rfl
 
 private theorem rows_twist {n : ℕ} (b : Basis (Fin n) ℝ E) (x : ProjectiveTestPlane V)

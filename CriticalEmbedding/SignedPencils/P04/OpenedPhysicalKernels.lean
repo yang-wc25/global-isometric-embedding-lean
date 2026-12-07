@@ -188,7 +188,8 @@ theorem open_prescribed_physical_planes (B : V →L[ℝ] H)
     rw [schurCokernelGraph_inner,schurCokernelProjection_apply_pencil _ _ hpiv,hSch]
     have hz : Z (rankQKernelProjection B z) ∈ Lᗮ := hL ▸ ⟨_,rfl⟩
     change ⟪a,s • Z (rankQKernelProjection B z)⟫_ℝ = 0
-    simp [real_inner_smul_right, (L.mem_orthogonal _).mp hz a ha]
+    have hz₀ : ⟪a,Z (rankQKernelProjection B z)⟫_ℝ = 0 := (L.mem_orthogonal _).mp hz a ha
+    rw [real_inner_smul_right,hz₀,mul_zero]
   · intro k
     exact (schur_lifted_pair_smooth B C (fun _ => (0 : B.rangeᗮ)) (fun _ => k) s hsm
       contDiffAt_const contDiffAt_const hpiv).1

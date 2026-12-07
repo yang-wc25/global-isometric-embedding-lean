@@ -35,6 +35,11 @@ import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
 import CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages
 import CriticalEmbedding.SignedPencils.P03.FourPointFrameDimension
 import CriticalEmbedding.SignedPencils.P03.VariableCubicFrameAxes
+import CriticalEmbedding.SignedPencils.P03.VariableCubicWitnessJacobian
+import CriticalEmbedding.SignedPencils.P03.VariableCubicGrassmannCompletion
+import CriticalEmbedding.SignedPencils.P03.MeasuredKernelRankElection
+import CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows
+import CriticalEmbedding.SignedPencils.P03.SchurKernelFrameDifferential
 import CriticalEmbedding.SignedPencils.P03.FourPointFiberRecovery
 import CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts
 import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
@@ -53,6 +58,7 @@ import CriticalEmbedding.SignedPencils.P04.PhysicalRatioReframing
 import CriticalEmbedding.SignedPencils.P04.AmbientSpectralDirection
 import CriticalEmbedding.SignedPencils.P04.MovingHostSublevel
 import CriticalEmbedding.SignedPencils.P04.MovingSpectralHostHit
+import CriticalEmbedding.SignedPencils.P04.GlobalSprayCubicDifferential
 
 /-!
 # Signed-pencil mainline

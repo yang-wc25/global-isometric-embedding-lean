@@ -146,8 +146,10 @@ theorem projectivePolynomialComplexEvaluation_smooth {n c : ℕ} (p : Fin c → 
     | C a => simpa only [MvPolynomial.eval₂Hom_C] using
         (contDiff_const : ContDiff ℂ ∞ (fun _ : Fin n → ℂ => Complex.ofRealHom a))
     | add q₁ q₂ h₁ h₂ => simpa only [map_add] using h₁.add h₂
-    | mul_X q i h => simpa only [map_mul,MvPolynomial.eval₂Hom_X'] using
-        h.mul (ContinuousLinearMap.proj i : (Fin n → ℂ) →L[ℂ] ℂ).contDiff
+    | mul_X q i h =>
+      have hi : ContDiff ℂ ∞ (fun z : Fin n → ℂ => z i) :=
+        (ContinuousLinearMap.proj i : (Fin n → ℂ) →L[ℂ] ℂ).contDiff
+      simpa only [map_mul,MvPolynomial.eval₂Hom_X'] using (h.mul hi)
   exact contDiff_pi.mpr fun i => hpoly (p i)
 
 /-- At an actual regular complex zero of a specified real polynomial

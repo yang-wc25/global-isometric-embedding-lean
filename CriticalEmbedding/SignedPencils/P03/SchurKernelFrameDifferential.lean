@@ -1,0 +1,191 @@
+import CriticalEmbedding.SignedPencils.P03.JointSchurWitnessRows
+import CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen
+import Mathlib.Analysis.Calculus.Deriv.Mul
+
+/-! # Derivatives in the continued true left and right Schur frames
+
+A fixed pair of algebraic bases is used only to put finite spaces in
+Hilbert coordinates. The two kernel graphs are those of the original
+bilinear operator and its transpose. Either graph fixes an old vector
+exactly if the new operator still kills it.
+-/
+
+noncomputable section
+
+namespace CriticalEmbedding.SignedPencils.P03
+
+open Set Module Filter Topology GlobalEmbedding.Upgrade
+open scoped ContDiff
+
+variable {A B : Type*} [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+  [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B]
+
+private abbrev HC (V : Type*) [AddCommGroup V] [Module ℝ V] := CubicKernelCoordinates V
+
+private def schurCoordinates (V : Type*) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] :
+    V ≃ₗ[ℝ] HC V := cubicKernelCoordinatesEquiv V
+
+private def bilinearKernelOperator :
+    (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (HC A →L[ℝ] HC B) :=
+  let d := ((finBasis ℝ B).constr ℝ).symm.trans (WithLp.linearEquiv 2 ℝ (Fin (finrank ℝ B) → ℝ)).symm
+  ((schurCoordinates A).arrowCongr d).trans LinearMap.toContinuousLinearMap
+
+private def scalarBilinearOperator :
+    (A →ₗ[ℝ] B →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (HC A →L[ℝ] HC B →L[ℝ] ℝ) :=
+  let d := ((schurCoordinates B).arrowCongr (LinearEquiv.refl ℝ ℝ)).trans LinearMap.toContinuousLinearMap
+  ((schurCoordinates A).arrowCongr d).trans LinearMap.toContinuousLinearMap
+
+private theorem scalarBilinearOperator_apply (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (x : HC A) (y : HC B) :
+    scalarBilinearOperator Q x y = Q ((schurCoordinates A).symm x) ((schurCoordinates B).symm y) := rfl
+
+private theorem bilinearKernelOperator_kills (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : A) (ha : Q a = 0) :
+    bilinearKernelOperator Q (schurCoordinates A a) = 0 := by
+  let d := ((finBasis ℝ B).constr ℝ).symm.trans (WithLp.linearEquiv 2 ℝ (Fin (finrank ℝ B) → ℝ)).symm
+  change d (Q ((schurCoordinates A).symm (schurCoordinates A a))) = 0
+  rw [LinearEquiv.symm_apply_apply,ha,map_zero]
+
+private theorem kernelGraph_fixed_of_kills {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    (B F : E →L[ℝ] H) (x : B.ker) (h : F x = 0) :
+    rankQKernelGraph B F x = (x : E) := by
+  have he : rankQBlockN B F x = 0 := by
+    change B.range.orthogonalProjectionOnto (F x) = 0
+    rw [h,map_zero]
+  change (x : E) - rankQRangeSection B ((rankQBlockA B F).inverse (rankQBlockN B F x)) = _
+  rw [he,map_zero,map_zero,sub_zero]
+
+def algebraicSchurKernelGraph (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) : HC A :=
+  rankQKernelGraph (bilinearKernelOperator Q) (bilinearKernelOperator F)
+    ⟨schurCoordinates A (a : A),bilinearKernelOperator_kills Q _ a.property⟩
+
+theorem algebraicSchurKernelGraph_fixed (Q F : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) (h : F a = 0) :
+    algebraicSchurKernelGraph Q F a = cubicKernelCoordinatesEquiv A (a : A) :=
+  kernelGraph_fixed_of_kills _ _ _ (bilinearKernelOperator_kills F _ h)
+
+private theorem affineOperatorAlong {Z H : Type*} [AddCommGroup Z] [Module ℝ Z]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] (T : Z →ₗ[ℝ] H) (A D : Z) :
+    HasDerivAt (fun t : ℝ => T (A+t • D)) (T D) 0 := by
+  have hd := (hasDerivAt_const (0 : ℝ) (T A)).add ((hasDerivAt_id (0 : ℝ)).smul_const (T D))
+  simpa [map_add,map_smul] using hd
+
+private theorem algebraicSchurKernelGraph_along_differentiable (Q D : A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (a : Q.ker) : DifferentiableAt ℝ (fun t : ℝ => algebraicSchurKernelGraph Q (Q+t • D) a) 0 := by
+  let T := bilinearKernelOperator (A := A) (B := B)
+  let k : (T Q).ker := ⟨schurCoordinates A (a : A),bilinearKernelOperator_kills Q _ a.property⟩
+  have hg := (kernelGraph_continues_on_equal_rank (T Q) k).2.1.differentiableAt (by simp)
+  have hd := affineOperatorAlong T.toLinearMap Q D
+  have hg₀ : DifferentiableAt ℝ (fun F => rankQKernelGraph (T Q) F k) (T (Q+(0 : ℝ) • D)) := by
+    simpa using hg
+  exact hg₀.comp 0 hd.differentiableAt
+
+/-- Evaluate any held bilinear reading on the two continued Schur frames.
+In the normal equations the reading is the pencil at its tested direction.
+In the witness equation it is evaluated at each tested angular variation. -/
+def continuedSchurFrameReading (Q F T : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) (b : Q.flip.ker) : ℝ :=
+  scalarBilinearOperator T (algebraicSchurKernelGraph Q F a) (algebraicSchurKernelGraph Q.flip F.flip b)
+
+theorem continuedSchurFrameReading_fixed (Q F T : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) (b : Q.flip.ker)
+    (ha : F a = 0) (hb : F.flip b = 0) : continuedSchurFrameReading Q F T a b = T a b := by
+  unfold continuedSchurFrameReading
+  rw [algebraicSchurKernelGraph_fixed _ _ _ ha,algebraicSchurKernelGraph_fixed _ _ _ hb,
+    scalarBilinearOperator_apply]
+  simp [schurCoordinates]
+
+/-- The derivative contains no corrections from either moving frame.
+Their two velocities pair with the original left and right kernels. -/
+theorem continuedSchurNormal_hasDerivAt (Q D : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) (b : Q.flip.ker) :
+    HasDerivAt (fun t : ℝ => continuedSchurFrameReading Q (Q+t • D) (Q+t • D) a b) (D a b) 0 := by
+  let K := fun t : ℝ => algebraicSchurKernelGraph Q (Q+t • D) a
+  let V := fun t : ℝ => algebraicSchurKernelGraph Q.flip (Q.flip+t • D.flip) b
+  let H := fun t : ℝ => scalarBilinearOperator (Q+t • D)
+  have hl : DifferentiableAt ℝ K 0 := algebraicSchurKernelGraph_along_differentiable Q D a
+  have hr : DifferentiableAt ℝ V 0 := algebraicSchurKernelGraph_along_differentiable Q.flip D.flip b
+  have hd := affineOperatorAlong (scalarBilinearOperator (A := A) (B := B)).toLinearMap Q D
+  have he := (hd.clm_apply hl.hasDerivAt).clm_apply hr.hasDerivAt
+  have hflip (t : ℝ) : (Q+t • D).flip = Q.flip+t • D.flip := by ext x y; rfl
+  have hfun : (fun t : ℝ => continuedSchurFrameReading Q (Q+t • D) (Q+t • D) a b) =
+      (fun t : ℝ => H t (K t) (V t)) := by
+    funext t
+    unfold continuedSchurFrameReading
+    rw [hflip]
+  rw [hfun]
+  have hk : K 0 = schurCoordinates A (a : A) := by
+    dsimp only [K]
+    rw [zero_smul,add_zero]
+    exact algebraicSchurKernelGraph_fixed Q Q a a.property
+  have hv : V 0 = schurCoordinates B (b : B) := by
+    dsimp only [V]
+    rw [zero_smul,add_zero]
+    exact algebraicSchurKernelGraph_fixed Q.flip Q.flip b b.property
+  apply he.congr_deriv
+  rw [hk,hv,zero_smul,add_zero,ContinuousLinearMap.add_apply]
+  simp only [scalarBilinearOperator_apply,LinearEquiv.symm_apply_apply]
+  have hl₀ (y : B) : Q a y = 0 := DFunLike.congr_fun a.property y
+  have hr₀ (x : A) : Q x b = 0 := DFunLike.congr_fun b.property x
+  rw [hl₀,hr₀,add_zero,add_zero]
+
+/-- For a frame-preserving displacement the whole scalar line, and hence
+its derivative, is the actual fixed-row variation tested against the
+same angular direction. -/
+theorem continuedSchurWitness_hasDerivAt (Q D T N : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (a : Q.ker) (b : Q.flip.ker)
+    (ha : D a = 0) (hb : D.flip b = 0) :
+    HasDerivAt (fun t : ℝ => continuedSchurFrameReading Q (Q+t • D) (T+t • N) a b) (N a b) 0 := by
+  have hfun (t : ℝ) : continuedSchurFrameReading Q (Q+t • D) (T+t • N) a b = T a b + t*(N a b) := by
+    rw [continuedSchurFrameReading_fixed]
+    · rfl
+    · simp [a.property,ha]
+    · ext x
+      change Q x b + t • D x b = 0
+      rw [show Q x b = 0 from DFunLike.congr_fun b.property x,show D x b = 0 from DFunLike.congr_fun hb x]
+      simp
+  simp_rw [hfun]
+  simpa using (hasDerivAt_const (0 : ℝ) (T a b)).add ((hasDerivAt_id (0 : ℝ)).mul_const (N a b))
+
+/-- Smoothness of both genuine graphs and the evaluated reading on a
+parameter germ, with finite-dimensional coordinates on the algebraic
+bilinear spaces. -/
+theorem continuedSchurFrameReading_contDiffAt {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (z : Z) (Q : A →ₗ[ℝ] B →ₗ[ℝ] ℝ) (F T : Z → A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+    (hF : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (F s)) z)
+    (hT : ContDiffAt ℝ ∞ (fun s => cubicKernelCoordinatesEquiv _ (T s)) z)
+    (h₀ : F z = Q) (a : Q.ker) (b : Q.flip.ker) :
+    ContDiffAt ℝ ∞ (fun s => continuedSchurFrameReading Q (F s) (T s) a b) z := by
+  let E := schurCoordinates (A →ₗ[ℝ] B →ₗ[ℝ] ℝ)
+  let left := (bilinearKernelOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
+  let right := ((bilinearKernelOperator (A := B) (B := A)).toLinearMap.comp
+    (LinearMap.lflip.toLinearMap.comp E.symm.toLinearMap)).toContinuousLinearMap
+  let tests := (scalarBilinearOperator.toLinearMap.comp E.symm.toLinearMap).toContinuousLinearMap
+  have hl : ContDiffAt ℝ ∞ (fun s => bilinearKernelOperator (F s)) z := by
+    have he : (fun s => bilinearKernelOperator (F s)) = left ∘ (fun s => E (F s)) := by
+      funext s
+      change _ = bilinearKernelOperator (E.symm (E (F s)))
+      rw [E.symm_apply_apply]
+    rw [he]
+    exact left.contDiff.contDiffAt.comp z hF
+  have hr : ContDiffAt ℝ ∞ (fun s => bilinearKernelOperator (F s).flip) z := by
+    have he : (fun s => bilinearKernelOperator (F s).flip) = right ∘ (fun s => E (F s)) := by
+      funext s
+      change _ = bilinearKernelOperator (E.symm (E (F s))).flip
+      rw [E.symm_apply_apply]
+    rw [he]
+    exact right.contDiff.contDiffAt.comp z hF
+  have ht : ContDiffAt ℝ ∞ (fun s => scalarBilinearOperator (T s)) z := by
+    have he : (fun s => scalarBilinearOperator (T s)) = tests ∘ (fun s => E (T s)) := by
+      funext s
+      change _ = scalarBilinearOperator (E.symm (E (T s)))
+      rw [E.symm_apply_apply]
+    rw [he]
+    exact tests.contDiff.contDiffAt.comp z hT
+  let i : (bilinearKernelOperator Q).ker := ⟨schurCoordinates A a,bilinearKernelOperator_kills Q _ a.property⟩
+  let j : (bilinearKernelOperator Q.flip).ker := ⟨schurCoordinates B b,bilinearKernelOperator_kills Q.flip _ b.property⟩
+  have hi := (kernelGraph_continues_on_equal_rank (bilinearKernelOperator Q) i).2.1
+  have hj := (kernelGraph_continues_on_equal_rank (bilinearKernelOperator Q.flip) j).2.1
+  have hi' : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph (bilinearKernelOperator Q) T i)
+      (bilinearKernelOperator (F z)) := by simpa only [h₀] using hi
+  have hj' : ContDiffAt ℝ ∞ (fun T => rankQKernelGraph (bilinearKernelOperator Q.flip) T j)
+      (bilinearKernelOperator (F z).flip) := by simpa only [h₀] using hj
+  have hl' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q (F s) a) z := hi'.comp z hl
+  have hr' : ContDiffAt ℝ ∞ (fun s => algebraicSchurKernelGraph Q.flip (F s).flip b) z := hj'.comp z hr
+  exact (ht.clm_apply hl').clm_apply hr'
+
+end CriticalEmbedding.SignedPencils.P03

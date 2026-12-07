@@ -37,10 +37,10 @@ theorem transpose_mul_residualCovectorTable (e : Basis ι ℝ X) (Q : κ → Lin
   apply Matrix.ext
   intro c a
   have hβ (j : J) : (∑ i, e.repr (β j) i * Q c (e i) (b ν)) = Q c (β j) (b ν) := by
-    let f := (Q c).flip (b ν)
-    have h := congrArg f (e.sum_repr (β j))
-    simp only [map_sum,map_smul,smul_eq_mul] at h
-    simpa only [f,LinearMap.flip_apply] using h
+    have he : (∑ i, e.repr (β j) i • Q c (e i)) = Q c (β j) := by
+      simpa only [map_sum,map_smul] using congrArg (Q c) (e.sum_repr (β j))
+    simpa only [LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul] using
+      DFunLike.congr_fun he (b ν)
   change (∑ i, Q c (e i) (b ν) *
     (∑ j, (mask j * ell (v j) * Q a (β j) (β j)) * e.repr (β j) i)) = _
   simp only [Finset.mul_sum]

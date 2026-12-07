@@ -93,16 +93,22 @@ def tensorAssocIso (P Q R : FiniteProjectorBundle.{u,v} B) :
           (p ⊗ₜ[ℂ] tensorModelEquiv Q.space R.space (q ⊗ₜ[ℂ] w)) := by
     simp only [e, LinearEquiv.trans_apply, TensorProduct.congr_tmul,
       LinearEquiv.symm_apply_apply, TensorProduct.assoc_tmul, LinearEquiv.refl_apply] <;> rfl
+  have inner (q : Q.space) (w : R.space) :
+      (Q.tensor R).projection b (tensorModelEquiv Q.space R.space (q ⊗ₜ[ℂ] w)) =
+        tensorModelEquiv Q.space R.space (Q.projection b q ⊗ₜ[ℂ] R.projection b w) :=
+    tensorOperator_tmul (Q.projection b) (R.projection b) q w
+  have outer (p : P.space) (v : (Q.tensor R).space) :
+      (P.tensor (Q.tensor R)).projection b (tensorModelEquiv P.space (Q.tensor R).space (p ⊗ₜ[ℂ] v)) =
+        tensorModelEquiv P.space (Q.tensor R).space (P.projection b p ⊗ₜ[ℂ] (Q.tensor R).projection b v) :=
+    tensorOperator_tmul (P.projection b) ((Q.tensor R).projection b) p v
   change e (tensorOperator (P.projection b) (Q.projection b) (tensorModelEquiv _ _ t) ⊗ₜ[ℂ]
       R.projection b r) =
-    tensorOperator (P.projection b) (tensorOperator (Q.projection b) (R.projection b))
-      (e (tensorModelEquiv _ _ t ⊗ₜ[ℂ] r))
+    (P.tensor (Q.tensor R)).projection b (e (tensorModelEquiv _ _ t ⊗ₜ[ℂ] r))
   induction t using TensorProduct.inductionOn with
-  | tmul p q => simp only [tensorOperator_tmul, he] <;> rfl
+  | tmul p q => simp only [tensorOperator_tmul, he, outer, inner]
   | add x y hx hy =>
     simp only [map_add, TensorProduct.add_tmul, hx, hy]
-    all_goals exact (map_add (tensorOperator (P.projection b)
-      (tensorOperator (Q.projection b) (R.projection b))) _ _).symm
+    all_goals exact (map_add ((P.tensor (Q.tensor R)).projection b) _ _).symm
 
 def tensorUnit : FiniteProjectorBundle.{u,v} B := trivial (ULift.{v} ℂ)
 

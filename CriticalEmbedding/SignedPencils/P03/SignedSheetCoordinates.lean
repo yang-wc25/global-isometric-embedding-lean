@@ -126,6 +126,36 @@ theorem exists_exact_corank_sheet_coordinates
     · intro x hx
       exact ⟨read x, hx.1.2, hback x hx.1 hx.2⟩
 
+/-- The opening takes place in one fixed operator space. Any original
+open guard and the normal derivative are retained along the same arc. -/
+theorem guarded_transverse_exact_corank_arc
+    {P V W : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    {k r : ℕ} (hr : r ≤ k) (B : V →L[ℝ] W)
+    (hsquare : finrank ℝ V = finrank ℝ W) (hk : finrank ℝ B.ker = k)
+    (D : P →L[ℝ] (V →L[ℝ] W))
+    (hn : Function.Surjective ((rankQNormalBlock B).comp D))
+    (G : Set P) (hG : G ∈ 𝓝 0) :
+    ∃ γ : ℝ → P, γ 0 = 0 ∧ AnalyticAt ℝ γ 0 ∧ ∀ᶠ t in 𝓝[≠] (0 : ℝ),
+      finrank ℝ (B + D (γ t)).ker = r ∧ γ t ∈ G ∧
+        Function.Surjective ((rankQNormalBlock (B + D (γ t))).comp D) := by
+  obtain ⟨γ,hzero,hanalytic,hcorank⟩ :=
+    exact_corank_arc_of_transverse_square_pencil hr B hsquare hk D hn
+  let F : P → (V →L[ℝ] W) := fun p => B + D p
+  have hF : Continuous F := continuous_const.add D.continuous
+  have h0 : Function.Surjective ((rankQNormalBlock (F 0)).comp D) := by
+    simpa only [F,map_zero,add_zero] using hn
+  have hnormal : {p : P | Function.Surjective ((rankQNormalBlock (F p)).comp D)} ∈ 𝓝 0 :=
+    ((isOpen_surjective_angular_normal D).preimage hF).mem_nhds h0
+  have hnear : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ G ∧
+      Function.Surjective ((rankQNormalBlock (F (γ t))).comp D) := by
+    have ht : Tendsto γ (𝓝 0) (𝓝 (0 : P)) := hzero ▸ hanalytic.continuousAt
+    exact ht.eventually (hG.inter hnormal)
+  refine ⟨γ,hzero,hanalytic,?_⟩
+  filter_upwards [hcorank,hnear.filter_mono nhdsWithin_le_nhds] with t ht hg
+  exact ⟨ht,hg.1,hg.2⟩
+
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 800000 in
 /-- The signed physical sheet obtained from the high node is an actual
@@ -158,10 +188,6 @@ theorem physical_signed_exact_corank_sheet_coordinates
           ∀ p ∈ O, 0 < s * mixedStressPencil j C (ξ + p) (ξ + p) τ ∧
             Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ + p))).comp
               ((mixedStressRieszPencil j C).comp P.subtypeL)) := by
-  have harc := physical_signed_transverse_exact_corank_arc
-    (X := X) (S := S) (E := E) (P := P) (k := k) (r := r)
-    hr j C hC hdim ξ₀ P.subtypeL τ s hsign hhigh hn
-  obtain ⟨γ, hγ, ha, hnear⟩ := harc
   have hc : finrank ℝ C.range = finrank ℝ E := by
     rw [show C.range = ⊤ from LinearMap.range_eq_top.mpr hC, finrank_top]
   have hnull : finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ S :=
@@ -170,9 +196,33 @@ theorem physical_signed_exact_corank_sheet_coordinates
   have hdual : finrank ℝ (StrongDual ℝ X) = finrank ℝ X :=
     dualEquiv.symm.finrank_eq.trans Subspace.dual_finrank_eq
   have hsquare : finrank ℝ (StrongDual ℝ X) = finrank ℝ C.ker := by omega
+  let B₀ := mixedStressRieszPencil j C ξ₀
+  let D₀ := (mixedStressRieszPencil j C).comp P.subtypeL
+  have hB₀ : finrank ℝ B₀.ker = k := by
+    change finrank ℝ (mixedStressRieszPencil j C ξ₀).ker = k
+    rw [mixedStressRieszPencil_ker]
+    exact hhigh
+  have hD₀ : Function.Surjective ((rankQNormalBlock B₀).comp D₀) := hn
+  let θ : P → StrongDual ℝ X := fun p => ξ₀ + (p : StrongDual ℝ X)
+  have hθ : Continuous θ := continuous_const.add P.subtypeL.continuous
+  let signValue : P → ℝ := fun p => s * mixedStressPencil j C (θ p) (θ p) τ
+  have hsignValue : Continuous signValue :=
+    continuous_const.mul ((((mixedStressAngularPencil j C).continuous.comp hθ).clm_apply hθ).clm_apply
+      continuous_const)
+  have hpositive : 0 < signValue 0 := by
+    simpa only [signValue,θ,Submodule.coe_zero,add_zero] using hsign
+  let G₀ := signValue ⁻¹' Set.Ioi 0
+  have hG₀ : G₀ ∈ 𝓝 (0 : P) := (isOpen_Ioi.preimage hsignValue).mem_nhds hpositive
+  have hoperator (p : P) : B₀ + D₀ p = mixedStressRieszPencil j C (θ p) :=
+    (map_add (mixedStressRieszPencil j C) ξ₀ (p : StrongDual ℝ X)).symm
+  obtain ⟨γ,hγ,ha,hnear⟩ :=
+    guarded_transverse_exact_corank_arc hr B₀ hsquare hB₀ D₀ hD₀ G₀ hG₀
   refine ⟨γ, hγ, ha, ?_⟩
   filter_upwards [hnear] with t ht
   obtain ⟨hker, hpos, htrans⟩ := ht
+  rw [hoperator,mixedStressRieszPencil_ker] at hker
+  rw [hoperator] at htrans
+  change 0 < s * mixedStressPencil j C (θ (γ t)) (θ (γ t)) τ at hpos
   let ξ := ξ₀ + (γ t : StrongDual ℝ X)
   let B := mixedStressRieszPencil j C ξ
   let D := (mixedStressRieszPencil j C).comp P.subtypeL

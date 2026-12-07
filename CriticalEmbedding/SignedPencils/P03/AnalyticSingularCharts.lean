@@ -52,7 +52,7 @@ theorem analytic_zero_has_regular_jet {n : ℕ} {U : Set (RealChartSpace n)}
       by_contra hv
       let O : Set (RealChartSpace n) := {w | iteratedFDeriv ℝ k f x (fun _ => w) ≠ 0}
       have ho : IsOpen O := isOpen_ne_fun
-        ((iteratedFDeriv ℝ k f x).continuous.comp (continuous_pi fun _ => continuous_id))
+        ((iteratedFDeriv ℝ k f x).cont.comp (continuous_pi fun _ => continuous_id))
         continuous_const
       obtain ⟨j,hj⟩ := (TopologicalSpace.denseRange_denseSeq (RealChartSpace n)).exists_mem_open ho ⟨v,hv⟩
       exact h k ⟨j,hj⟩
@@ -281,6 +281,7 @@ theorem realAnalytic_system_countable_branches {n : ℕ} {ι : Type*} [Fintype �
   ext x
   constructor
   · rintro ⟨hx,hz⟩
+    change ∀ i, f i x = 0 at hz
     exact ⟨hx,show g x = 0 by simp [g,hz]⟩
   · rintro ⟨hx,hz⟩
     have he : ∑ i, f i x ^ 2 = 0 := hz
@@ -291,9 +292,12 @@ theorem polynomial_evaluation_real_analytic {n : ℕ} (p : MvPolynomial (Fin n) 
     (x : RealChartSpace n) : AnalyticAt ℝ (fun y => MvPolynomial.eval y p) x := by
   induction p using MvPolynomial.induction_on with
   | C a => simpa only [MvPolynomial.eval_C] using (analyticAt_const (𝕜 := ℝ) (x := x) (v := a))
-  | add p q hp hq => simpa only [map_add] using hp.add hq
-  | mul_X p i hp => simpa only [map_mul,MvPolynomial.eval_X] using
-      hp.mul ((ContinuousLinearMap.proj i : RealChartSpace n →L[ℝ] ℝ).analyticAt x)
+  | add p q hp hq =>
+    simpa only [map_add,Pi.add_def] using (hp.add hq)
+  | mul_X p i hp =>
+    have hi : AnalyticAt ℝ (fun y : RealChartSpace n => y i) x :=
+      (ContinuousLinearMap.proj i : RealChartSpace n →L[ℝ] ℝ).analyticAt x
+    simpa only [map_mul,MvPolynomial.eval_X,Pi.mul_def] using (hp.mul hi)
 
 /-- All real points of a finite polynomial system, including its
 singular locus, are parametrized by actual real analytic immersions. -/

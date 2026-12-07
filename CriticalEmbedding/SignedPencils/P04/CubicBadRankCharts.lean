@@ -39,7 +39,7 @@ theorem cubicSymmetricRankChart_covers (A : CubicRankMatrix) (hs : A.IsSymm) (hr
       ∃ w : ℝ × StressRankParameters i (96-r.val), cubicSymmetricRankChart e i w = A := by
   by_cases hz : A = 0
   · subst A
-    refine ⟨1,finSumFinEquiv,Sym2.mk (0 : Fin 1) 0,(0,0),?_⟩
+    refine ⟨(⟨1,by decide⟩ : Fin 9),finSumFinEquiv,Sym2.mk (0 : Fin 1) (0 : Fin 1),(0,0),?_⟩
     exact zero_smul ℝ _
   obtain ⟨e,i,v,c,hc,he⟩ := exists_stressRankChart A hs hz
   refine ⟨⟨A.rank,by omega⟩,e,i,(c⁻¹,v),?_⟩
@@ -80,7 +80,7 @@ theorem cubicAlternatingRankChart_smooth (e : CubicPairPivot) : ContDiff ℝ ∞
 theorem cubicAlternatingRankChart_transpose (e : CubicPairPivot) (p : CubicPairParameters) :
     (cubicAlternatingRankChart e p).transpose = -(cubicAlternatingRankChart e p) := by
   ext i j
-  change _ * (_ * _ - _ * _) = - (_ * (_ * _ - _ * _))
+  simp only [Matrix.transpose_apply,Matrix.neg_apply,cubicAlternatingRankChart]
   ring
 
 private theorem skew_rows_pivot_relation (A : CubicRankMatrix) (hs : A.transpose = -A) (hr : A.rank ≤ 2)
@@ -119,7 +119,11 @@ theorem cubicAlternatingRankChart_covers (A : CubicRankMatrix) (hs : A.transpose
   let ij : Fin 2 → Fin 96 := ![i,j]
   have hinj : Function.Injective ij := by
     intro x y he
-    fin_cases x <;> fin_cases y <;> simp_all [ij]
+    fin_cases x <;> fin_cases y
+    · rfl
+    · exact False.elim (hij he)
+    · exact False.elim (hij he.symm)
+    · rfl
   obtain ⟨e,he⟩ := completeFirstPivot (⟨ij,hinj⟩ : Fin 2 ↪ Fin 96)
   have he0 : e (.inl 0) = i := he 0
   have he1 : e (.inl 1) = j := he 1

@@ -114,14 +114,16 @@ theorem pencilSchurEquation_smul (A : X →L[ℝ] (V →L[ℝ] W)) (b : X)
 
 theorem pencilSchurEquation_fderiv_self (A : X →L[ℝ] (V →L[ℝ] W)) (b : X) :
     fderiv ℝ (pencilSchurEquation A b) b = (rankQNormalBlock (A b)).comp A := by
-  have h : HasFDerivAt (fun x : X => rankQSchur (A b) (A x))
-      ((rankQNormalBlock (A b)).comp A) b :=
-    (rankQSchur_hasFDerivAt_self (A b)).comp b A.hasFDerivAt
+  have h := HasFDerivAt.comp (𝕜 := ℝ) (E := X) (F := V →L[ℝ] W)
+    (G := (A b).ker →L[ℝ] (A b).rangeᗮ) (f := fun x : X => A x)
+    (f' := A) (g := rankQSchur (A b)) (g' := rankQNormalBlock (A b)) b
+    (rankQSchur_hasFDerivAt_self (A b)) A.hasFDerivAt
   exact h.fderiv
 
 def RegularPencilPoint (A : X →L[ℝ] (V →L[ℝ] W)) (q : ℕ) :=
   {b : X // finrank ℝ (A b).ker = q ∧ Function.Surjective ((rankQNormalBlock (A b)).comp A)}
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The countable pivot family is selected separately at each actual
 kernel dimension. Thus a point and its covering pivot have equal rank,
 which forces their literal Schur residual to be zero. -/
@@ -208,6 +210,9 @@ theorem ae_linearFrame_transverse_actual_pencil {k : ℕ}
     (fun _ _ hx => hx.2) (fun _ => 1) hcone (fun i t ht x hx => hscale i t ht x hx.1)
   filter_upwards [hgeneric] with θ hθ
   let T := linearFrameCoordinates (Fin k → ℝ) X θ
+  change ∀ w : Fin k → ℝ, w ≠ 0 →
+    Function.Surjective ((rankQNormalBlock (A (T w))).comp A) →
+      Function.Surjective ((rankQNormalBlock (A (T w))).comp (A.comp T))
   intro w hw hn
   obtain ⟨b₀,hb₀,hzero⟩ := hcover (T w) hn
   let i : I := ⟨finrank ℝ (A (T w)).ker,b₀⟩

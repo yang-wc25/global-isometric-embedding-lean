@@ -156,12 +156,14 @@ theorem immersedProjectiveStratum_countable_conic_equations {a : ℕ} (l : Stron
     fun i => projectiveRegularConeEquation l v hv (eqn i.val),hS,?_,?_⟩
   · intro i
     have hc := hdim i.val
-    refine ⟨by omega,projectiveRegularConeDomain_open l v hv _ (hU i.val),
+    refine ⟨?_,projectiveRegularConeDomain_open l v hv _ (hU i.val),
       projectiveRegularConeEquation_smooth l v hv _ _ (heq i.val),?_,
       projectiveRegularConeDomain_ray l v hv _,projectiveRegularConeEquation_ray l v hv _⟩
-    intro x hx
-    exact (projectiveRegularConeEquation_submersive_iff l v hv _ (hU i.val) _ (heq i.val) hx).mpr
-      (hsur i.val _ hx.2)
+    · change a + c i.val + 1 = finrank ℝ X
+      omega
+    · intro x hx
+      exact (projectiveRegularConeEquation_submersive_iff l v hv _ (hU i.val) _ (heq i.val) hx).mpr
+        (hsur i.val _ hx.2)
   · intro x
     constructor
     · rintro ⟨z,hz,t,ht,hx⟩

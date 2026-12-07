@@ -132,28 +132,45 @@ theorem isOpen_installed_material_cubic_minors (metric : S ≃L[ℝ] StrongDual 
   exact isOpen_physical_cubic_minors.preimage hpair
 
 
-/-- For the fixed installed material mark and all its elected groups, one
-parameter on the original energy spheres fixes every zeroth order reading.
-One operator norm radius around its leading jet preserves both physical
-minors for every group simultaneously. -/
-theorem elect_installed_cubic_velocities [Fintype I]
+/-- Original energy-sphere observations for the installed full normal rows. -/
+def installedCubicObservation [Fintype I]
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ X) (f : InstalledGroupFrames a hC stress sign sheet β mask)
+    (A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] Y)
+    (T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)) (θ : I → Real.Angle)
+    (radius : I → ℝ) (dHeld : (I → Y) → X →L[ℝ] S →L[ℝ] F) :
+    CubicSphereParameters A → (I → Y) ×
+      (Fin (installedGroupCount n) × Fin 2 → Fin 2 → Matrix (Fin 96) (Fin 96) ℝ) :=
+  let x := fun i => T i (fourHarmonicColumn (θ i))
+  let dx := fun i => T i (fourHarmonicVelocity (θ i))
+  let G := Fin (installedGroupCount n)
+  let u := fun g : G => (f.mark g).u
+  let right := installedCubicRight a f
+  let r := fun (g : G) (ν : Fin 2) => (right g ν : Cov)
+  let row := installedCubicRows a f
+  let Q := fun g k => materialStressForm j ((InnerProductSpace.toDual ℝ C.ker).symm (row g k) : S)
+  let inj := installedResidualInclusion a
+  let Λ := fun i : G × Fin 2 => ((metricRowCoefficient metric C (mixedStressCovector j (u i.1) (r i.1 i.2))).comp inj).toLinearMap
+  let held := fun (g : G) (v : rightAt W₀ C₀ (u g)) (z : I → Y) =>
+    (materialShapeTables j metric C (dHeld z) e (u g) v (row g)).2
+  let obs := physicalCubicObservation (materialCovectorBasis e) Q r β mask Λ A radius x dx
+    (fun z i => held i.1 (right i.1 i.2) z)
+  obs
+
+/-- The actual installed row observations have a surjective joint
+differential onto every value and every group's four real tables. -/
+theorem installedCubicObservation_submersive [Fintype I]
     (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
     (e : Basis ι ℝ X) (hrows : a.heldTensorEntries) (f : InstalledGroupFrames a hC stress sign sheet β mask)
     (A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] Y) (hrank : ∀ i, 3 ≤ finrank ℝ (A i).range)
     (T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)) (θ : I → Real.Angle)
     (radius : I → ℝ) (hR : ∀ i, 0 < radius i) (henergy : ∀ i, ‖fourEnergyColumns (A i)‖ = radius i)
-    (dHeld : (I → Y) → X →L[ℝ] S →L[ℝ] F) (hHeld : ContDiff ℝ ∞ dHeld)
-    {U : Set (CubicSphereParameters A)} (hU : U ∈ 𝓝 0) :
-    let x := fun i => T i (fourHarmonicColumn (θ i))
-    let dx := fun i => T i (fourHarmonicVelocity (θ i))
-    let value := fun (p : CubicSphereParameters A) i => fourSlotReading (x i) (cubicSphereFamily A radius p i)
-    let velocity := fun (p : CubicSphereParameters A) i => fourSlotReading (dx i) (cubicSphereFamily A radius p i)
-    let lead := fun p => dHeld (value p) + residualShapeDerivative j β mask (installedResidualInclusion a) (velocity p)
-    ∃ p ∈ U, value p = value 0 ∧ (∀ i, ‖cubicSphereFamily A radius p i‖ = radius i) ∧
-      ∃ η : ℝ, 0 < η ∧ ∀ dC : X →L[ℝ] S →L[ℝ] F, ‖dC - lead p‖ < η →
-        ∀ g, installedMaterialCubicMinors a metric e f dC g := by
+    (dHeld : (I → Y) → X →L[ℝ] S →L[ℝ] F) (hHeld : ContDiff ℝ ∞ dHeld) :
+    let obs := installedCubicObservation a metric e f A T θ radius dHeld
+    ContDiff ℝ ∞ obs ∧ Function.Surjective (fderiv ℝ obs 0) := by
   classical
-  intro x dx value velocity lead
+  dsimp only
+  let x := fun i => T i (fourHarmonicColumn (θ i))
+  let dx := fun i => T i (fourHarmonicVelocity (θ i))
   let G := Fin (installedGroupCount n)
   let u := fun g : G => (f.mark g).u
   let right := installedCubicRight a f
@@ -191,6 +208,44 @@ theorem elect_installed_cubic_velocities [Fintype I]
     unfold obs
     rw [heq]
     exact ⟨hs,hd⟩
+  exact hobs
+
+/-- For the fixed installed material mark and all its elected groups, one
+parameter on the original energy spheres fixes every zeroth order reading.
+One operator norm radius around its leading jet preserves both physical
+minors for every group simultaneously. -/
+theorem elect_installed_cubic_velocities [Fintype I]
+    (metric : S ≃L[ℝ] StrongDual ℝ S) (hm : ∀ q : S, q ≠ 0 → 0 < metric q q)
+    (e : Basis ι ℝ X) (hrows : a.heldTensorEntries) (f : InstalledGroupFrames a hC stress sign sheet β mask)
+    (A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] Y) (hrank : ∀ i, 3 ≤ finrank ℝ (A i).range)
+    (T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)) (θ : I → Real.Angle)
+    (radius : I → ℝ) (hR : ∀ i, 0 < radius i) (henergy : ∀ i, ‖fourEnergyColumns (A i)‖ = radius i)
+    (dHeld : (I → Y) → X →L[ℝ] S →L[ℝ] F) (hHeld : ContDiff ℝ ∞ dHeld)
+    {U : Set (CubicSphereParameters A)} (hU : U ∈ 𝓝 0) :
+    let x := fun i => T i (fourHarmonicColumn (θ i))
+    let dx := fun i => T i (fourHarmonicVelocity (θ i))
+    let value := fun (p : CubicSphereParameters A) i => fourSlotReading (x i) (cubicSphereFamily A radius p i)
+    let velocity := fun (p : CubicSphereParameters A) i => fourSlotReading (dx i) (cubicSphereFamily A radius p i)
+    let lead := fun p => dHeld (value p) + residualShapeDerivative j β mask (installedResidualInclusion a) (velocity p)
+    ∃ p ∈ U, value p = value 0 ∧ (∀ i, ‖cubicSphereFamily A radius p i‖ = radius i) ∧
+      ∃ η : ℝ, 0 < η ∧ ∀ dC : X →L[ℝ] S →L[ℝ] F, ‖dC - lead p‖ < η →
+        ∀ g, installedMaterialCubicMinors a metric e f dC g := by
+  classical
+  intro x dx value velocity lead
+  let G := Fin (installedGroupCount n)
+  let u := fun g : G => (f.mark g).u
+  let right := installedCubicRight a f
+  let r := fun (g : G) (ν : Fin 2) => (right g ν : Cov)
+  let row := installedCubicRows a f
+  let Q := fun g k => materialStressForm j ((InnerProductSpace.toDual ℝ C.ker).symm (row g k) : S)
+  let inj := installedResidualInclusion a
+  let Λ := fun i : G × Fin 2 => ((metricRowCoefficient metric C (mixedStressCovector j (u i.1) (r i.1 i.2))).comp inj).toLinearMap
+  let held := fun (g : G) (v : rightAt W₀ C₀ (u g)) (z : I → Y) =>
+    (materialShapeTables j metric C (dHeld z) e (u g) v (row g)).2
+  let obs := physicalCubicObservation (materialCovectorBasis e) Q r β mask Λ A radius x dx
+    (fun z i => held i.1 (right i.1 i.2) z)
+  have hobs : ContDiff ℝ ∞ obs ∧ Function.Surjective (fderiv ℝ obs 0) :=
+    installedCubicObservation_submersive a metric hm e hrows f A hrank T θ radius hR henergy dHeld hHeld
   obtain ⟨p,hp,hval,hmin⟩ := exists_simultaneous_physical_tables_at_fixed_values obs hobs.1.contDiffAt hobs.2 hU
   have hlead (g : G) : installedMaterialCubicMinors a metric e f (lead p) g := by
     have law := sphere_contractions_eq_leading_material_readings j metric C e u r row β mask inj dHeld A radius x dx p g
@@ -224,5 +279,6 @@ theorem installedMaterialCubicMinors.rank_and_readings (metric : S ≃L[ℝ] Str
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.installed_metric_weak_reading
+#print axioms CriticalEmbedding.SignedPencils.P04.installedCubicObservation_submersive
 #print axioms CriticalEmbedding.SignedPencils.P04.elect_installed_cubic_velocities
 #print axioms CriticalEmbedding.SignedPencils.P04.installedMaterialCubicMinors.rank_and_readings

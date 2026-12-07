@@ -113,12 +113,14 @@ variable {X J κ : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ
 /-- The polynomial is the determinant of selected actual columns, with all
 two-position matrix rows retained. -/
 def maskedCubicMinor (σ : CubicRow κ → J) : MvPolynomial (RightPairCoordinate R) ℝ :=
-  Matrix.det (fun i k : CubicRow κ => cubicEntryPolynomial (cubicRowLinear R Q β mask (σ k) i) i.1)
+  Matrix.det (Matrix.of (fun i k : CubicRow κ =>
+    cubicEntryPolynomial (cubicRowLinear R Q β mask (σ k) i) i.1))
 
 theorem maskedCubicMinor_eval_complex (σ : CubicRow κ → J) (z : Fin 2 → ℂ ⊗[ℝ] R) :
     MvPolynomial.eval₂Hom Complex.ofRealHom (complexRightPairCoordinates z)
       (maskedCubicMinor R Q β mask σ) =
-        Matrix.det (fun i k : CubicRow κ => complexMaskedCubicColumn R Q β mask z (σ k) i) := by
+        Matrix.det (Matrix.of (fun i k : CubicRow κ =>
+          complexMaskedCubicColumn R Q β mask z (σ k) i)) := by
   unfold maskedCubicMinor
   rw [RingHom.map_det]
   apply congrArg Matrix.det
@@ -127,22 +129,23 @@ theorem maskedCubicMinor_eval_complex (σ : CubicRow κ → J) (z : Fin 2 → �
 
 theorem maskedCubicMinor_eval_real (σ : CubicRow κ → J) (x : RightPairCoordinate R → ℝ) :
     MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) =
-      Matrix.det (fun i k : CubicRow κ =>
-        (mask (σ k) • markedCubicColumn Q (fun ν => (rightPairOfCoordinates x ν : X))
-          (β (σ k))) i.1 i.2.1 i.2.2) := by
+      Matrix.det (Matrix.of (fun i k : CubicRow κ =>
+        (mask (σ k) • markedCubicColumn Q (fun ν => (rightPairOfCoordinates (R := R) x ν : X))
+          (β (σ k))) i.1 i.2.1 i.2.2)) := by
   unfold maskedCubicMinor
   rw [RingHom.map_det]
   apply congrArg Matrix.det
   ext i k
   exact (cubicEntryPolynomial_eval _ _ _).trans
-    (cubicRowLinear_apply R Q β mask (σ k) i (rightPairOfCoordinates x))
+    (cubicRowLinear_apply R Q β mask (σ k) i (rightPairOfCoordinates (R := R) x))
 
 private theorem exists_column_minor {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
     (col : J → I → K) (hfull : span K (range col) = ⊤) :
-    ∃ σ : I → J, (Matrix.det (fun i k : I => col (σ k) i)) ≠ 0 := by
+    ∃ σ : I → J, (Matrix.det (Matrix.of (fun i k : I => col (σ k) i))) ≠ 0 := by
   classical
   obtain ⟨v,hv,_hspan,hi⟩ := Submodule.exists_fun_fin_finrank_span_eq K (range col)
-  have hc : Fintype.card I = finrank K (span K (range col)) := by simp [hfull]
+  have hc : Fintype.card I = finrank K (span K (range col)) := by
+    rw [hfull,finrank_top,Module.finrank_pi]
   let e : I ≃ Fin (finrank K (span K (range col))) := Fintype.equivFinOfCardEq hc
   choose label hlabel using hv
   let M : Matrix I I K := fun i k => col (label (e k)) i
@@ -162,9 +165,10 @@ theorem exists_nonzero_maskedCubicMinor (z : Fin 2 → ℂ ⊗[ℝ] R)
 private theorem maskedCubicColumns_span_of_minor (σ : CubicRow κ → J)
     (x : RightPairCoordinate R → ℝ) (hx : MvPolynomial.eval x (maskedCubicMinor R Q β mask σ) ≠ 0) :
     span ℝ (range (fun j => mask j • markedCubicColumn Q
-      (fun ν => (rightPairOfCoordinates x ν : X)) (β j))) = ⊤ := by
+      (fun ν => (rightPairOfCoordinates (R := R) x ν : X)) (β j))) = ⊤ := by
   classical
-  let col (j : J) := mask j • markedCubicColumn Q (fun ν => (rightPairOfCoordinates x ν : X)) (β j)
+  let col (j : J) := mask j • markedCubicColumn Q
+    (fun ν => (rightPairOfCoordinates (R := R) x ν : X)) (β j)
   let M : Matrix (CubicRow κ) (CubicRow κ) ℝ := fun i k => col (σ k) i.1 i.2.1 i.2.2
   have hM : M.det ≠ 0 := by simpa only [maskedCubicMinor_eval_real] using hx
   have honto : Function.Surjective M.mulVec :=
@@ -185,7 +189,7 @@ a dense set in the original real pair space. -/
 theorem dense_real_full_cubic_pairs (z : Fin 2 → ℂ ⊗[ℝ] R)
     (hz : span ℂ (range (complexMaskedCubicColumn R Q β mask z)) = ⊤) :
     Dense {x : RightPairCoordinate R → ℝ | span ℝ (range (fun j =>
-      mask j • markedCubicColumn Q (fun ν => (rightPairOfCoordinates x ν : X)) (β j))) = ⊤} := by
+      mask j • markedCubicColumn Q (fun ν => (rightPairOfCoordinates (R := R) x ν : X)) (β j))) = ⊤} := by
   classical
   obtain ⟨σ,hσ⟩ := exists_nonzero_maskedCubicMinor R Q β mask z hz
   exact (realPolynomial_nonzero_dense _ hσ).mono
@@ -206,7 +210,7 @@ theorem exists_complex_cubic_pair_iff_nonzero_minor :
     let p := maskedCubicMinor R Q β mask σ
     obtain ⟨x,_hx,hn⟩ := dense_iff_inter_open.mp (realPolynomial_nonzero_dense p hσ)
       Set.univ isOpen_univ ⟨0,Set.mem_univ _⟩
-    let b := rightPairOfCoordinates x
+    let b := rightPairOfCoordinates (R := R) x
     let z := fun ν => (1 : ℂ) ⊗ₜ[ℝ] b ν
     let col := complexMaskedCubicColumn R Q β mask z
     let A : Matrix (CubicRow κ) (CubicRow κ) ℝ := fun i k =>
@@ -220,7 +224,9 @@ theorem exists_complex_cubic_pair_iff_nonzero_minor :
       exact complexMaskedCubicColumn_real R Q β mask b (σ k) i
     have hM : M.det ≠ 0 := by
       rw [he,← RingHom.map_det]
-      exact_mod_cast hA
+      intro hz
+      apply hA
+      exact Complex.ofReal_injective (hz.trans (map_zero Complex.ofRealHom).symm)
     have hi : LinearIndependent ℂ M.col := Matrix.linearIndependent_col_iff_isUnit.mpr
       ((Matrix.isUnit_iff_isUnit_det M).mpr (isUnit_iff_ne_zero.mpr hM))
     have hm := hi.span_eq_top_of_card_eq_finrank' (by simp)
@@ -366,11 +372,15 @@ theorem exists_joint_real_cubic_pairs
   let U := {x : (g : G) → RightPairCoordinate (V g) → ℝ | LinearIndependent ℝ (fun i : G × Fin 2 =>
     weakReading W C hC (u i.1) (rightPairOfCoordinates (x i.1) i.2))}
   have hU : IsOpen U := isOpen_joint_weak_pairs (fun g => weakReading W C hC (u g))
-  have hx₀ : x₀ ∈ U := by simpa only [U,x₀,mem_setOf_eq,rightPairOfCoordinates_repr] using h₀
+  have hx₀ : x₀ ∈ U := by
+    change LinearIndependent ℝ (fun i : G × Fin 2 =>
+      weakReading W C hC (u i.1)
+        (rightPairOfCoordinates (R := V i.1) (coordinatesOfRightPair (b₀ i.1)) i.2))
+    simpa only [rightPairOfCoordinates_repr] using h₀
   obtain ⟨ε,hε,hball⟩ := Metric.isOpen_iff.mp hU x₀ hx₀
   have hchoose (g : G) : ∃ x ∈ ball (x₀ g) ε,
       span ℝ (range (fun j => mask j • markedCubicColumn (Q g)
-        (fun ν => (rightPairOfCoordinates x ν : X)) (β j))) = ⊤ := by
+        (fun ν => (rightPairOfCoordinates (R := V g) x ν : X)) (β j))) = ⊤ := by
     obtain ⟨z,hz⟩ := hcubic g
     exact dense_iff_inter_open.mp (dense_real_full_cubic_pairs (V g) (Q g) β mask z hz)
       _ isOpen_ball ⟨x₀ g,mem_ball_self hε⟩
