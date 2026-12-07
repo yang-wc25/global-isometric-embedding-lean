@@ -14,6 +14,7 @@ variable {n N : ℕ}
 local notation "X" => EuclideanSpace ℝ (Fin n)
 local notation "Y" => EuclideanSpace ℝ (Fin N)
 
+set_option maxHeartbeats 1000000 in
 theorem normalizedNormalShapeRow_transport_jetBudget
     (J : ℕ) (σ : {r : ℝ // 0 < r}) (O : Set X) (hO : IsOpen O)
     (μ : ℝ) (hμ : 0 < μ) (hμ₁ : μ ≤ 1) (f u ν : X → Y)
@@ -38,7 +39,7 @@ theorem normalizedNormalShapeRow_transport_jetBudget
     rw [ShapeResponse.transportedColumn_eq f u hμ.ne' ν]
     apply (JetBudget.add hO Subset.rfl hν (JetBudget.const_smul hO Subset.rfl μ hQ)).le
     rw [abs_of_pos hμ]
-    exact add_le_add_left (mul_le_of_le_one_left hQ.2.1 hμ₁) V
+    exact add_le_add (le_refl V) (mul_le_of_le_one_left hQ.2.1 hμ₁)
   have hS : JetBudget J σ O O S (2^J * Q * Hf) :=
     JetBudget.bilinear (f := D) (g := ShapeResponse.rawHessian f) hO Subset.rfl
       NewBatch09.normalHessianPair NewBatch09.norm_normalHessianPair_le_one hQ hHf

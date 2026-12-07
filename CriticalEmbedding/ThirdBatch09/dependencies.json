@@ -111,7 +111,7 @@
       "parent": "L02",
       "file": "SmoothedComparisonFirstArray.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_later_threshold_for_smoothed_comparison_first_array",
-      "status": "canonical minimal rewrite repair after actual native failure; awaits Colab",
+      "status": "canonical repaired module actually built; combined request failed in WSR dependency; public axiom query pending",
       "dependencies": [
         "Installation.exists_native_chart_jet_bounds",
         "Installation.iteratedFDeriv_nativePosition_succ",
@@ -145,7 +145,17 @@
         "public_axioms_run": false,
         "diagnostic": "SmoothedComparisonFirstArray.lean:118:6 rewrite failed to match pointwise scalar lambda against function scalar action"
       },
-      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z."
+      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z.",
+      "latest_native_execution": {
+        "request": 7478519718,
+        "reply": 7480371941,
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "module_built": true,
+        "module_seconds": 10,
+        "combined_exit": 1,
+        "actual_axiom_steps": 0,
+        "remaining": "No public-name axiom acceptance inferred from the partial successful module event."
+      }
     },
     {
       "id": "T3.09.SC1.C",
@@ -164,7 +174,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonLowGuard.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_first_jet_guard",
-      "status": "canonical minimal rewrite repair after actual native failure; awaits Colab",
+      "status": "canonical repaired module actually built; combined request failed in WSR dependency; public axiom query pending",
       "contract_sha256": "fd644225784e48890fa180e41776eb5e4a0a01a040a2aead03e56ea68d7ba1ad",
       "dependencies": [
         "Convergence.smoothedCorrectionPair",
@@ -199,7 +209,17 @@
         "public_axioms_run": false,
         "diagnostic": "SmoothedComparisonLowGuard.lean:112:14 rewrite failed to match pointwise scalar lambda against function scalar action"
       },
-      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z."
+      "phase2_repair": "Original public head retained. Make the same function scalar action explicit in the ContDiff/add rewrite; SC1 also folds the evaluation point to the existing let z.",
+      "latest_native_execution": {
+        "request": 7478519718,
+        "reply": 7480371941,
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "module_built": true,
+        "module_seconds": 12,
+        "combined_exit": 1,
+        "actual_axiom_steps": 0,
+        "remaining": "No public-name axiom acceptance inferred from the partial successful module event."
+      }
     },
     {
       "id": "T3.09.LG1.C",
@@ -218,7 +238,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "canonical public head unchanged; first request blocked by LG1; current host and AC1 await repaired dependency build",
+      "status": "canonical explicit scalar revision; actual geometry build stopped at WSR; full host and named axioms pending",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -249,6 +269,16 @@
         "motivation": "Same expression shape as the actual PI1.C const_smul type-inference error.",
         "independent_native_failure_at_this_site": false,
         "public_statement_changed": false
+      },
+      "native_geometry_dependency_failure": {
+        "request": 7478519718,
+        "reply": 7480371941,
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "build_exit": 1,
+        "actual_axiom_steps": 0,
+        "body_reached": false,
+        "failed_dependency": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+        "scalar_revised_request": 7480347509
       }
     },
     {
@@ -467,7 +497,7 @@
       "parent": "I04/L01 actual normalized row price",
       "file": "TransportedShapeRowJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
-      "status": "canonical original producer; old host execution failed; already covered by later joint producer and refined-consumer request",
+      "status": "canonical actual native inequality and heartbeat repairs; revised native gate pending",
       "claim": 7462944129,
       "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
       "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
@@ -543,6 +573,23 @@
       "historical_status": "implementation-uncompiled",
       "phase2_mainline": "same transported-column full row budget -> existing shape-floor coefficient estimator",
       "latest_native_execution": {
+        "geometry_request": 7478519718,
+        "geometry_reply": 7480371941,
+        "geometry_run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "geometry_build_exit": 1,
+        "geometry_build_seconds": 211.9,
+        "row_request": 7478667385,
+        "row_reply": 7480411255,
+        "row_run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/638e549e66f40cfa35af2bc4b0dc4560042779d4/runs/20261207-111703-c7478667385",
+        "row_build_exit": 1,
+        "row_build_seconds": 35.92,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "failure": "WSR producer: add_le_add_left proves the opposite order of summands; declaration also reaches its 200000-heartbeat limit at whnf. Refined consumer missing producer constant is downstream.",
+        "repair": "Replace the failed inequality by add_le_add (le_refl V) with the same scalar bound; increase maxHeartbeats to 1000000 only for this original producer declaration. Both public heads and all mathematical assumptions are unchanged.",
+        "revised_status": "Canonical minimal repair; revised native build and named axiom queries pending."
+      },
+      "previous_native_execution": {
         "request": 7477261327,
         "reply": 7479094012,
         "result": "Host git fetch colab-builds timed out after 120 seconds; no Lean result returned in the reply.",
@@ -713,7 +760,7 @@
       "claim": 7463565451,
       "kind": "canonical-existing-same-pair-coefficient-assembly",
       "public_constants_added": 1,
-      "status": "canonical named original assembly awaits Colab",
+      "status": "canonical explicit scalar revision; actual geometry build stopped at WSR; full host and named axioms pending",
       "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
       "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
       "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
@@ -777,6 +824,16 @@
         "result": "Host git update-index timed out while recording build.log; no Lean result is present in the reply.",
         "existing_followup_request": 7478519718,
         "duplicate_infrastructure_retry_submitted": false
+      },
+      "native_geometry_dependency_failure": {
+        "request": 7478519718,
+        "reply": 7480371941,
+        "run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "build_exit": 1,
+        "actual_axiom_steps": 0,
+        "body_reached": false,
+        "failed_dependency": "CriticalEmbedding.ThirdBatch09.TransportedShapeRowJets",
+        "scalar_revised_request": 7480347509
       }
     },
     {
@@ -1187,7 +1244,7 @@
       "file": "TransportedShapeRowJets.lean",
       "kind": "canonical-existing-same-field-refined-positive-order-row-consumer",
       "claim": 7472818205,
-      "status": "canonical original head and proof named; joint request 7478667385 awaits actual Colab result",
+      "status": "canonical original refined consumer; previous missing-constant error follows failed producer; revised native gate pending",
       "public_constants_added": 1,
       "contract_bytes": 1595,
       "contract_sha256": "b052b61dea148b680f91a99889dc8d4ec4da41a92e2c2b23e5a0e6ef50b54850",
@@ -1304,7 +1361,24 @@
       "historical_file": "RefinedShapeRowChecks.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_refined_jetBound",
       "historical_status": "implementation-uncompiled-source-reviewed",
-      "phase2_mainline": "The original anonymous proof is named inside the existing WSR1 producer. Same fields and transported column; for positive derivative orders a smaller observation scale yields a linear observation-scale gain. Actual symbol zero-order/inverse bounds and the full physical B calibration remain upstream."
+      "phase2_mainline": "The original anonymous proof is named inside the existing WSR1 producer. Same fields and transported column; for positive derivative orders a smaller observation scale yields a linear observation-scale gain. Actual symbol zero-order/inverse bounds and the full physical B calibration remain upstream.",
+      "latest_native_execution": {
+        "geometry_request": 7478519718,
+        "geometry_reply": 7480371941,
+        "geometry_run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/5230cc738f395f21ed8328b62629914676f47c9a/runs/20261207-111242-c7478519718",
+        "geometry_build_exit": 1,
+        "geometry_build_seconds": 211.9,
+        "row_request": 7478667385,
+        "row_reply": 7480411255,
+        "row_run": "https://github.com/yang-wc25/global-isometric-embedding-lean/tree/638e549e66f40cfa35af2bc4b0dc4560042779d4/runs/20261207-111703-c7478667385",
+        "row_build_exit": 1,
+        "row_build_seconds": 35.92,
+        "actual_axiom_steps": 0,
+        "placeholder_scan": [],
+        "failure": "WSR producer: add_le_add_left proves the opposite order of summands; declaration also reaches its 200000-heartbeat limit at whnf. Refined consumer missing producer constant is downstream.",
+        "repair": "Replace the failed inequality by add_le_add (le_refl V) with the same scalar bound; increase maxHeartbeats to 1000000 only for this original producer declaration. Both public heads and all mathematical assumptions are unchanged.",
+        "revised_status": "Canonical minimal repair; revised native build and named axiom queries pending."
+      }
     },
     {
       "id": "T3.09.HG1.R",
