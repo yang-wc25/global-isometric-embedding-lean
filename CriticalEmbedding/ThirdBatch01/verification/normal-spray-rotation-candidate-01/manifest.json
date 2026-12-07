@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.R",
+  "phase": 2,
+  "status": "IMPLEMENTED_UNCOMPILED_TEXT_ARCHIVE",
+  "claim_comment": 7471539713,
+  "phase1_commit": "aea7238dc1ad7075f2c32add5896b768a9a4d423",
+  "phase1_publication_comment": 7471743585,
+  "phase1_body_gate": {
+    "checked_at": "2026-12-07 04:24:44 UTC",
+    "phase1_commit": "aea7238dc1ad7075f2c32add5896b768a9a4d423",
+    "root_POST": "2026-12-07 04:22:41 UTC",
+    "independent_POST": "2026-12-07 04:23:30 UTC",
+    "complete_head": "b5c2fde69c6407ddf14803173b51321f5ac4fc6618b7568c380376d14080cf14",
+    "implementation_authorized": true,
+    "native_authorized_by_this_gate": false
+  },
+  "preparation_main": "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2",
+  "preparation_root": "5ea55e4b1459d771f67caad97248141bc47bfb0f",
+  "preparation_CriticalEmbedding": "fc622e73a188a5b66cc1084836543be81c0abab2",
+  "preparation_owned_tree": "4d8597cf95d5669bb5553dcbd17f1fdfecc337ca",
+  "preserved_parent_advances": {
+    "commits": [
+      "7a231f9aeedc0f429717d3acd31ebbbddb7d1866",
+      "2ae510e66eb9ad9c71de8c30f1b8e0144c4158a2"
+    ],
+    "paths": 35,
+    "owner_paths": [
+      [
+        "ThirdBatch09",
+        32
+      ],
+      [
+        "ThirdBatch07",
+        3
+      ]
+    ],
+    "owner_trees": [
+      [
+        "ThirdBatch09",
+        "a208cac697373551af4cd0527c5f21694f9d22b6"
+      ],
+      [
+        "ThirdBatch07",
+        "f6e2f0dc6d31a6120e34d48ed8fe3131954fb55e"
+      ]
+    ],
+    "canonical_Lean_changes": 0
+  },
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "planned_consumer": "CriticalEmbedding/ThirdBatch01/NormalSprayRotationChecks.lean",
+  "planned_query": "CriticalEmbedding/ThirdBatch01/verification/NormalSprayRotationSignatureQuery.lean",
+  "source": {
+    "bytes": 2989,
+    "git_blob": "217d5c2865e12969855d3eba0ac60f59451bc17e",
+    "sha256": "8eb279346341caea82c251cf5d0f62a379a225544136ba4b628455c704e75815"
+  },
+  "frozen_head": {
+    "bytes": 735,
+    "git_blob": "11444dfab110e2b9fdfd674bf668e80cb9a3c9f1",
+    "sha256": "b5c2fde69c6407ddf14803173b51321f5ac4fc6618b7568c380376d14080cf14"
+  },
+  "body": {
+    "bytes": 2254,
+    "git_blob": "a7e6f709a3b92949fa59e4ee0e07ed1b4cddc28f",
+    "sha256": "b945d94366aa6f4c87f7034cabcdc4f305e93d0a0f30ac9c963a16b96c7a6cff"
+  },
+  "query": {
+    "bytes": 3338,
+    "git_blob": "64f0d95efccb52b87de879f950b4873e8a5a47a6",
+    "sha256": "6334cd829c3fc41e90b671426cff0509a46e5be1d2a9e6b0ac2aee5f0eed3447"
+  },
+  "query_identity": {
+    "bytes": 3571,
+    "git_blob": "451bfa8cd0a3cb57ecb1458e884922a7caa3af9f",
+    "sha256": "a95bc1fe5249340f5c63f42df965b2270a299fe0b27ad1047598536a7c2a2c6a"
+  },
+  "independent_static": {
+    "bytes": 2661,
+    "git_blob": "95f7b691a41da361ef725e7091b73196f77904a6",
+    "sha256": "748772624428a9fcf6e30dab26081af4ff612bff10989a125d0447d69d603216"
+  },
+  "original_complete_phase1_receipts_bytes": [
+    1167,
+    1593,
+    1670,
+    1566
+  ],
+  "source_head_unchanged": true,
+  "query_roundtrip_and_same_body": true,
+  "actual_private_kernel_name": null,
+  "actual_source_build_exit": null,
+  "actual_fresh_import_exit": null,
+  "actual_query_exit": null,
+  "actual_full_type": null,
+  "actual_axioms": null,
+  "loaded_artifact_provenance_checked": false,
+  "source_illegal_tokens_found": [],
+  "source_direct_imports": 3,
+  "source_project_closure_from_phase1": {
+    "modules": 13,
+    "UTF8_bytes": 92426,
+    "internal_edges": 11,
+    "consumer_edges": 3,
+    "Mathlib_direct_edges": 36,
+    "Mathlib_distinct_roots": 34,
+    "recursive_Mathlib_checked": false
+  },
+  "rank_handoff": {
+    "bytes": 6949,
+    "git_blob": "474be1048b9ff526d50699007ca7b8c85f50b0db",
+    "sha256": "c73d9f28b7425f706933365e19b063c042a0638c8004a59446399f03f6068fe4"
+  },
+  "rank_source_check": {
+    "bytes": 8628,
+    "git_blob": "dbd1e9accbe971a85772c86f03b0115fb0354b92",
+    "sha256": "422a0aac7af6cbc322e24bf4d6a6f4abbc343034e3936156343d3b62a0893a48"
+  },
+  "rank_source_check_is_consumer_dependency_extension": false,
+  "rank_historical_native_scope": "The original owner isolated strict run at 2026-12-04T20:48:40.478503+00:00 exited 0 in 22.8s with seven standard-only outputs. No new native invocation.",
+  "recovery_issue": 7471943091,
+  "root_current_mount_observation": {
+    "bytes": 2527,
+    "git_blob": "058b8b46a89d9fcdaf6d301813f8c3caaa40c1fd",
+    "sha256": "291227759c5ec83997dec97c5967ba408789a2b352c659ea01e0d4169bb8bfb7"
+  },
+  "independent_current_mount_observation": {
+    "bytes": 1717,
+    "git_blob": "d96db70bc7e85e52da9bc1cd0eaa4383172f51ca",
+    "sha256": "68d70dad9fe3120242c182f095ee3658c25f79cfb7cb05f4ea228833b9954c29"
+  },
+  "current_mount_original_task_lock_runtime_missing": true,
+  "old_A1_dependency_exit": null,
+  "old_A1_controller_exit": null,
+  "old_A1_lock_release_observed": false,
+  "old_A1_original_session_poll": "Unknown process id 90272",
+  "new_controller_started": false,
+  "new_lock_operations": 0,
+  "new_Lean_or_Lake_invocations": 0,
+  "new_public_names": [],
+  "canonical_Lean_materializations": 0,
+  "aggregate_changes": 0,
+  "Lake_configuration_changes": 0,
+  "Theorem_1": "OPEN",
+  "changes": {
+    "appended": 2,
+    "added_including_manifest": 14,
+    "deleted": 0,
+    "before_leaves": 144,
+    "after_leaves": 158,
+    "unchanged_original_leaves": 142
+  },
+  "non_manifest_UTF8_bytes": 108026,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 38173,
+      "git_blob": "a2ad2ea2dbe3daf0eede1e6908071b87d771187a",
+      "sha256": "bf761f478f624d8b3176fcd69ea1aefe51921312b01a8d92f9806dabd7113eef",
+      "operation": "append",
+      "parent_git_blob": "87d385f039cc05778aa4e83147089c8ca0190e2d",
+      "parent_bytes": 36538,
+      "append_bytes": 1635
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/NormalSprayParameterCheckPlan.md",
+      "bytes": 25023,
+      "git_blob": "2fde90c0b062864d6ecbc873ef31f135ba13ba8c",
+      "sha256": "cbc5493f8a47792042846160442c27543ce72c753440d62911ab419895e2e548",
+      "operation": "append",
+      "parent_git_blob": "ece23d76c5fe37490bb12d095d14403bb109f5c1",
+      "parent_bytes": 23553,
+      "append_bytes": 1470
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/Consumer.lean.txt",
+      "bytes": 2989,
+      "git_blob": "217d5c2865e12969855d3eba0ac60f59451bc17e",
+      "sha256": "8eb279346341caea82c251cf5d0f62a379a225544136ba4b628455c704e75815",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/SignatureQuery.lean.txt",
+      "bytes": 3338,
+      "git_blob": "64f0d95efccb52b87de879f950b4873e8a5a47a6",
+      "sha256": "6334cd829c3fc41e90b671426cff0509a46e5be1d2a9e6b0ac2aee5f0eed3447",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/query-identity.json",
+      "bytes": 3571,
+      "git_blob": "451bfa8cd0a3cb57ecb1458e884922a7caa3af9f",
+      "sha256": "a95bc1fe5249340f5c63f42df965b2270a299fe0b27ad1047598536a7c2a2c6a",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/independent-static-review.json",
+      "bytes": 2661,
+      "git_blob": "95f7b691a41da361ef725e7091b73196f77904a6",
+      "sha256": "748772624428a9fcf6e30dab26081af4ff612bff10989a125d0447d69d603216",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/README.md",
+      "bytes": 6454,
+      "git_blob": "cdbaf1105e55056985cd8ed8b625eeb56f674559",
+      "sha256": "c12a840b23848b48cc69939f7106a26efbcc54e5369ac94eb42d18e65ef08cc0",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase1-root-pre.json",
+      "bytes": 1167,
+      "git_blob": "b93abbbf0914ae7980888b7edcfe8d9d88b242d8",
+      "sha256": "99bc402eea0010d8df595a174053523ba89bc4b08f11131f45e26fc38d49611e",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase1-independent-pre.json",
+      "bytes": 1593,
+      "git_blob": "bb0c4209672abf270da73515795f6306ba898aaa",
+      "sha256": "d7411225a6e30dfa01f00ba89ee8cfec1b928357244cfd085ccef5a450c90cd1",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase1-publication.json",
+      "bytes": 1670,
+      "git_blob": "e28f274e328cabd1dbc13124740bf3733f9e2f04",
+      "sha256": "b763861e5584250ea711f4c2cefd041c02bb549ce3e09e2f9739a0518e797d81",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-phase1-independent-post.json",
+      "bytes": 1566,
+      "git_blob": "c45f01e5ad923aab6d17d5dd20f9a12718f6bd4c",
+      "sha256": "cc4d992294c911d7ba98839e0bcafa0b0663a443be218af4328256022b06b076",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/ActualCoefficientRankNeighborhoodReuse.md",
+      "bytes": 6949,
+      "git_blob": "474be1048b9ff526d50699007ca7b8c85f50b0db",
+      "sha256": "c73d9f28b7425f706933365e19b063c042a0638c8004a59446399f03f6068fe4",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/normal-spray-rotation-candidate-01/rank-neighborhood-source-check.json",
+      "bytes": 8628,
+      "git_blob": "dbd1e9accbe971a85772c86f03b0115fb0354b92",
+      "sha256": "422a0aac7af6cbc322e24bf4d6a6f4abbc343034e3936156343d3b62a0893a48",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-lease04-current-mount-root.json",
+      "bytes": 2527,
+      "git_blob": "058b8b46a89d9fcdaf6d301813f8c3caaa40c1fd",
+      "sha256": "291227759c5ec83997dec97c5967ba408789a2b352c659ea01e0d4169bb8bfb7",
+      "operation": "add"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-lease04-current-mount-independent.json",
+      "bytes": 1717,
+      "git_blob": "d96db70bc7e85e52da9bc1cd0eaa4383172f51ca",
+      "sha256": "68d70dad9fe3120242c182f095ee3658c25f79cfb7cb05f4ea228833b9954c29",
+      "operation": "add"
+    }
+  ]
+}
