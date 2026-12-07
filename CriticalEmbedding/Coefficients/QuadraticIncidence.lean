@@ -1,6 +1,7 @@
 module
 
 public import CriticalEmbedding.Coefficients.Continuation.CommonElection
+public import CriticalEmbedding.Coefficients.Continuation.AncillaryVerticalRank
 public import GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
 public import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
 public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
@@ -30,7 +31,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients
 
-open Set MeasureTheory
+open Set MeasureTheory Module
 open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -327,5 +328,153 @@ theorem exists_avoiding_independentOrdinaryQuadrics {p : ℕ} {T : Type*} [Count
   exact havoid t ⟨(q, x), hx, rfl⟩
 
 end NullProjection
+
+section ParameterDependentWitness
+
+variable {ι J X : Type*} [Fintype ι] [Fintype J]
+  [NormedAddCommGroup X] [NormedSpace ℝ X]
+
+/-- Smoothness of the actual equations in both the witness form and all
+ordinary firsts.  In a special-row kernel chart the form depends on the
+original scalar parameters as well as on projective witness coordinates. -/
+theorem contDiff_jointOrdinaryQuadricEquations (b : ι → E) (mode : J → Option ι) :
+    ContDiff ℝ ∞ (fun z : OrdinaryBilinearForm E × (J → E) =>
+      ordinaryQuadricEquations b mode z.1 z.2) := by
+  apply contDiff_pi.mpr
+  intro j
+  have hfirst : ContDiff ℝ ∞
+      (fun z : OrdinaryBilinearForm E × (J → E) => z.2 j) :=
+    (contDiff_apply ℝ (fun _ : J => E) j).comp contDiff_snd
+  cases hm : mode j with
+  | none =>
+      simpa only [ordinaryQuadricEquations, hm, ordinaryQuadricBranch] using
+        (contDiff_fst.clm_apply hfirst).clm_apply hfirst
+  | some i =>
+      simpa only [ordinaryQuadricEquations, hm, ordinaryQuadricBranch] using
+        (contDiff_fst.clm_apply hfirst).clm_apply
+          (contDiff_const : ContDiff ℝ ∞
+            (fun _ : OrdinaryBilinearForm E × (J → E) => b i))
+
+/-- The derivative in the ordinary blocks is exactly the independently
+computed block derivative, even while the form has its own varying inputs. -/
+theorem jointOrdinaryQuadric_vertical_derivative (b : ι → E) (mode : J → Option ι)
+    (Q : OrdinaryBilinearForm E) (x : J → E) :
+    (fderiv ℝ (fun z : OrdinaryBilinearForm E × (J → E) =>
+      ordinaryQuadricEquations b mode z.1 z.2) (Q, x)).comp
+        (ContinuousLinearMap.inr ℝ (OrdinaryBilinearForm E) (J → E)) =
+      ordinaryQuadricDerivative b mode Q x := by
+  have hfull := ((contDiff_jointOrdinaryQuadricEquations b mode).differentiable
+    (by simp) (Q, x)).hasFDerivAt
+  have hfreeze := (hfull.comp x (hasFDerivAt_prodMk_right (𝕜 := ℝ) Q x)).fderiv
+  exact hfreeze.symm.trans (hasFDerivAt_ordinaryQuadricEquations b mode Q x).fderiv
+
+/-- Parameter directions that fix the actual witness form and realize all
+ordinary firsts give full row rank on an arbitrary open joint chart.  There
+is no requirement that one pivot stay invertible for every raw parameter. -/
+theorem ordinaryQuadricSystem_surjective_fderiv_of_fixed_form_lifts {P : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    (b : ι → E) (mode : J → Option ι)
+    (Q : P × X → OrdinaryBilinearForm E) (jet : P × X → J → E)
+    (U : Set (P × X)) (hU : IsOpen U)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hjet : ContDiffOn ℝ ∞ jet U)
+    (z : P × X) (hz : z ∈ U)
+    (hregular : ∀ j, ordinaryQuadricBranchDerivative b (mode j) (Q z) (jet z j) ≠ 0)
+    (hlift : ∀ u : J → E, ∃ v : P,
+      fderiv ℝ Q z (v, 0) = 0 ∧ fderiv ℝ jet z (v, 0) = u) :
+    Function.Surjective (fderiv ℝ
+      (fun w => ordinaryQuadricEquations b mode (Q w) (jet w)) z) := by
+  let eqn := fun y : OrdinaryBilinearForm E × (J → E) =>
+    ordinaryQuadricEquations b mode y.1 y.2
+  have he : DifferentiableAt ℝ eqn (Q z, jet z) :=
+    (contDiff_jointOrdinaryQuadricEquations b mode).differentiable (by simp) _
+  have hvertical : Function.Surjective
+      (fun u : J → E => fderiv ℝ eqn (Q z, jet z) (0, u)) := by
+    intro t
+    obtain ⟨u, hu⟩ := ordinaryQuadricDerivative_surjective b mode (Q z) (jet z) hregular t
+    refine ⟨u, ?_⟩
+    exact (DFunLike.congr_fun
+      (jointOrdinaryQuadric_vertical_derivative b mode (Q z) (jet z)) u).trans hu
+  exact Continuation.surjective_fderiv_of_ancillaryFixedJetLift Q jet eqn z
+    ((hQ.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
+    ((hjet.contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp)) he hvertical (by
+      intro u
+      obtain ⟨v, hQv, hjv⟩ := hlift u
+      exact ⟨(v, 0), hQv, hjv⟩)
+
+variable [FiniteDimensional ℝ X]
+
+/-- Null projection for one regular branch on a genuine minor domain. -/
+theorem ordinaryQuadricBranch_projection_null_of_fixed_form_lifts {p : ℕ}
+    (b : ι → E) (mode : J → Option ι)
+    (Q : (Fin p → ℝ) × X → OrdinaryBilinearForm E)
+    (jet : (Fin p → ℝ) × X → J → E)
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hjet : ContDiffOn ℝ ∞ jet U)
+    (R : Set ((Fin p → ℝ) × X))
+    (hrelevant : ∀ z ∈ R, z ∈ U ∧
+      ordinaryQuadricEquations b mode (Q z) (jet z) = 0 ∧
+      ∀ j, ordinaryQuadricBranchDerivative b (mode j) (Q z) (jet z j) ≠ 0)
+    (hlift : ∀ z ∈ R, ∀ u : J → E, ∃ v : Fin p → ℝ,
+      fderiv ℝ Q z (v, 0) = 0 ∧ fderiv ℝ jet z (v, 0) = u)
+    (hdim : Module.finrank ℝ X < Fintype.card J) :
+    volume (Prod.fst '' R) = 0 := by
+  let D := fun z : (Fin p → ℝ) × X => ordinaryQuadricEquations b mode (Q z) (jet z)
+  have hD : ContDiffOn ℝ ∞ D U :=
+    (contDiff_jointOrdinaryQuadricEquations b mode).comp_contDiffOn (hQ.prodMk hjet)
+  apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume R Prod.fst
+  intro z hz
+  obtain ⟨hzU, hzero, hregular⟩ := hrelevant z hz
+  have hsur := ordinaryQuadricSystem_surjective_fderiv_of_fixed_form_lifts
+    b mode Q jet U hU hQ hjet z hzU hregular (hlift z hz)
+  have hrank : Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) =
+      Fintype.card J := by
+    rw [LinearMap.range_eq_top.mpr hsur, finrank_top, Module.finrank_pi]
+    simp
+  have hdim' : Module.finrank ℝ ((Fin p → ℝ) × X) <
+      p + Module.finrank ℝ (LinearMap.range (fderiv ℝ D z).toLinearMap) := by
+    rw [Module.finrank_prod, Module.finrank_fin_fun, hrank]
+    exact Nat.add_lt_add_left hdim p
+  obtain ⟨N, hN, hzN, _, hnull⟩ :=
+    GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null
+      hU hD contDiff_fst.contDiffOn hzU hzero hdim'
+  refine ⟨N, hN, hzN, measure_mono_null ?_ hnull⟩
+  rintro _ ⟨w, hw, rfl⟩
+  exact ⟨w, ⟨hw.2, (hrelevant w hw.1).2.1⟩, rfl⟩
+
+/-- The raw-parameter version used by the special-stress charts.  The form
+is allowed to depend on the same selected raw parameter as the ordinary
+firsts.  Only its infinitesimal preservation along independent ordinary
+variations is required.  All singular witnesses are covered as well. -/
+theorem independentOrdinaryQuadrics_projection_null_of_fixed_form_lifts {p : ℕ}
+    (b : Basis ι ℝ E)
+    (Q : (Fin p → ℝ) × X → OrdinaryBilinearForm E)
+    (jet : (Fin p → ℝ) × X → J → E)
+    (U : Set ((Fin p → ℝ) × X)) (hU : IsOpen U)
+    (hQ : ContDiffOn ℝ ∞ Q U) (hjet : ContDiffOn ℝ ∞ jet U)
+    (R : Set ((Fin p → ℝ) × X))
+    (hrelevant : ∀ z ∈ R, z ∈ U ∧ Q z ≠ 0 ∧
+      (∀ u v : E, Q z u v = Q z v u) ∧
+      ∀ j, Q z (jet z j) (jet z j) = 0)
+    (hlift : ∀ z ∈ R, ∀ u : J → E, ∃ v : Fin p → ℝ,
+      fderiv ℝ Q z (v, 0) = 0 ∧ fderiv ℝ jet z (v, 0) = u)
+    (hdim : Module.finrank ℝ X < Fintype.card J) :
+    volume (Prod.fst '' R) = 0 := by
+  classical
+  let Rmode (mode : J → Option ι) : Set ((Fin p → ℝ) × X) :=
+    {z | z ∈ R ∧ ordinaryQuadricEquations b mode (Q z) (jet z) = 0 ∧
+      ∀ j, ordinaryQuadricBranchDerivative b (mode j) (Q z) (jet z j) ≠ 0}
+  have hnull (mode : J → Option ι) : volume (Prod.fst '' Rmode mode) = 0 :=
+    ordinaryQuadricBranch_projection_null_of_fixed_form_lifts b mode Q jet U hU hQ hjet
+      (Rmode mode) (fun z hz => ⟨(hrelevant z hz.1).1, hz.2⟩)
+      (fun z hz => hlift z hz.1) hdim
+  have hcover : Prod.fst '' R ⊆ ⋃ mode : J → Option ι, Prod.fst '' Rmode mode := by
+    rintro _ ⟨z, hz, rfl⟩
+    obtain ⟨_, hne, hsymm, hzero⟩ := hrelevant z hz
+    obtain ⟨mode, heq, hregular, _⟩ :=
+      ordinaryQuadrics_zero_has_regular_system b (Q z) hne hsymm (jet z) hzero
+    exact mem_iUnion.mpr ⟨mode, z, ⟨hz, heq, hregular⟩, rfl⟩
+  exact measure_mono_null hcover (measure_iUnion_null hnull)
+
+end ParameterDependentWitness
 
 end CriticalEmbedding.Coefficients
