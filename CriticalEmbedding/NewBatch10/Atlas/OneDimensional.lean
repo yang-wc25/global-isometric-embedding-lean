@@ -6064,4 +6064,77 @@ theorem finite_signed_endpoint_levels_of_compact_regular_interval
   simp only [hlow, hhigh, Finset.sum_neg_distrib] at htotal
   omega
 
+open scoped Classical in
+/-- The normalized signed counts at the two endpoint levels agree for each
+value of a continuous label in a discrete space. -/
+theorem finite_signed_endpoint_levels_of_compact_regular_interval_by_label
+    {W : Type*} [TopologicalSpace W] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) W]
+    [IsManifold (𝓡 1) ∞ W] [T2Space W] (f : W → ℝ)
+    (hf : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0)
+    (hcompact : IsCompact (f ⁻¹' Set.Icc (0 : ℝ) 1))
+    (o : TangentBundle (𝓡 1) W → ℤ) (ho : ContinuousOn o {p | p.2 ≠ 0})
+    (hsign : ∀ (w : W) (v : TangentSpace (𝓡 1) w), v ≠ 0 →
+      o ⟨w, v⟩ = 1 ∨ o ⟨w, v⟩ = -1)
+    (hscale : ∀ (w : W) (a : ℝ) (v : TangentSpace (𝓡 1) w), a ≠ 0 → v ≠ 0 →
+      o ⟨w, a • v⟩ = (SignType.sign a : ℤ) * o ⟨w, v⟩)
+    {Λ : Type*} [TopologicalSpace Λ] [DiscreteTopology Λ]
+    (label : W → Λ) (hlabel : Continuous label) :
+    let L := f ⁻¹' ({0} : Set ℝ)
+    let R := f ⁻¹' ({1} : Set ℝ)
+    ∃ hL : L.Finite, ∃ hR : R.Finite,
+      letI := hL.fintype
+      letI := hR.fintype
+      (∃ u₀ : ∀ x : ↥L, TangentSpace (𝓡 1) x.val,
+       ∃ u₁ : ∀ x : ↥R, TangentSpace (𝓡 1) x.val,
+       (∀ x, mvfderiv (𝓡 1) f x.val (u₀ x) = 1) ∧
+       (∀ x, mvfderiv (𝓡 1) f x.val (u₁ x) = 1)) ∧
+      ∀ (u₀ : ∀ x : ↥L, TangentSpace (𝓡 1) x.val)
+        (u₁ : ∀ x : ↥R, TangentSpace (𝓡 1) x.val),
+        (∀ x, mvfderiv (𝓡 1) f x.val (u₀ x) = 1) →
+        (∀ x, mvfderiv (𝓡 1) f x.val (u₁ x) = 1) → ∀ ℓ : Λ,
+        (∑ x : ↥L, if label x.val = ℓ then o ⟨x.val, u₀ x⟩ else 0) =
+          ∑ x : ↥R, if label x.val = ℓ then o ⟨x.val, u₁ x⟩ else 0 := by
+  classical
+  intro L R
+  obtain ⟨hL, hR, hex, hbalance⟩ :=
+    finite_signed_endpoint_levels_of_compact_regular_interval f hf hreg hcompact o ho hsign hscale
+  refine ⟨hL, hR, ?_⟩
+  letI : Fintype ↥L := hL.fintype
+  letI : Fintype ↥R := hR.fintype
+  refine ⟨hex, ?_⟩
+  intro u₀ u₁ hu₀ hu₁ ℓ
+  let ε (k : Λ) : ℤ := if k = ℓ then 1 else -1
+  let twist (p : TangentBundle (𝓡 1) W) : ℤ := ε (label p.1) * o p
+  have hε : Continuous ε := continuous_of_discreteTopology
+  have hbase : Continuous (fun p : TangentBundle (𝓡 1) W ↦ label p.1) :=
+    hlabel.comp (FiberBundle.continuous_proj (EuclideanSpace ℝ (Fin 1)) (TangentSpace (𝓡 1)))
+  have htcont : ContinuousOn twist {p | p.2 ≠ 0} :=
+    (hε.comp hbase).continuousOn.mul ho
+  have htsign (w : W) (v : TangentSpace (𝓡 1) w) (hv : v ≠ 0) :
+      twist ⟨w, v⟩ = 1 ∨ twist ⟨w, v⟩ = -1 := by
+    rcases hsign w v hv with h | h <;> by_cases hk : label w = ℓ <;>
+      simp [twist, ε, hk, h]
+  have htscale (w : W) (a : ℝ) (v : TangentSpace (𝓡 1) w) (ha : a ≠ 0) (hv : v ≠ 0) :
+      twist ⟨w, a • v⟩ = (SignType.sign a : ℤ) * twist ⟨w, v⟩ := by
+    change ε (label w) * o ⟨w, a • v⟩ = (SignType.sign a : ℤ) * (ε (label w) * o ⟨w, v⟩)
+    rw [hscale w a v ha hv]
+    exact mul_left_comm _ _ _
+  obtain ⟨_, _, _, htwist⟩ := finite_signed_endpoint_levels_of_compact_regular_interval
+    f hf hreg hcompact twist htcont htsign htscale
+  have htotal : (∑ x : ↥L, o ⟨x.val, u₀ x⟩) = ∑ x : ↥R, o ⟨x.val, u₁ x⟩ :=
+    hbalance u₀ u₁ hu₀ hu₁
+  have hweighted : (∑ x : ↥L, twist ⟨x.val, u₀ x⟩) = ∑ x : ↥R, twist ⟨x.val, u₁ x⟩ :=
+    htwist u₀ u₁ hu₀ hu₁
+  have hweightedSum {D : Set W} [Fintype ↥D] (u : ∀ x : ↥D, TangentSpace (𝓡 1) x.val) :
+      (∑ x : ↥D, twist ⟨x.val, u x⟩) =
+        (2 : ℤ) * (∑ x : ↥D, if label x.val = ℓ then o ⟨x.val, u x⟩ else 0) -
+          ∑ x : ↥D, o ⟨x.val, u x⟩ := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro x _
+    by_cases hk : label x.val = ℓ <;> simp [twist, ε, hk] <;> ring
+  rw [hweightedSum (D := L) u₀, hweightedSum (D := R) u₁] at hweighted
+  omega
+
 end CriticalEmbedding.NewBatch10
