@@ -4970,6 +4970,69 @@
           "The full box contains empty bodies. A literal full-grid assignment needs real templates available even there; one cannot infer a template from an empty K_i cover. Nonempty-cell indexing can instead use #31 and the original zero omitted partition terms if actually implemented.",
           "Existing C71 signed-ball and Installation nested chart domains are local consumers of already supplied material/signed data, not the early full-material cover producer."
         ]
+      },
+      "active_physical_grid_extension": {
+        "status": "Complete public head and five-step dependency graph frozen before proof. Canonical source still has 35 unverified exports.",
+        "public_name": "CriticalEmbedding.Endpoint.broad_material_target_sub_placed_strain_eqOn_active_grid",
+        "public_header": "/-- Enumerating every nonempty physical cut once keeps the original grid prices,\nactual supports and all-order target identity without requiring material on empty cuts. -/\ntheorem broad_material_target_sub_placed_strain_eqOn_active_grid\n    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}\n    [Fintype ι] [DecidableEq ι] [DecidableEq κ]\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})\n    (box : Finset (Fin n → ℤ))\n    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →\n      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)\n    (slot : Fin cnt ↪ ↥((Finset.univ : Finset ι) ×ˢ box))\n    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),\n      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →\n        ∃ a : Fin cnt, slot a = c)\n    (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)\n    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1\n      (slot a).val.2 ⊆ (D a).domain)\n    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]\n    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))\n    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)\n    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)\n    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)\n    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :\n    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b\n      (slot a).val.1 (slot a).val.2\n    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1\n      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside\n    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference\n      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))\n      (H a).smooth (tab a).smooth (H a).supported\n    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)\n      =ᶠ[𝓝 y] (old a).position) →\n    (∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),\n      (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c)).card ≤ 1) ∧\n    (∀ a, tsupport (means a).field ⊆ tsupport (mask a)) ∧\n    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →\n    let x := ((L.chart i).symm : E n → M)\n    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x\n    let lead := fun (a : Fin cnt) (y : E n) ↦\n      (normalMeanStressForm (D a).stress\n        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp\n        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)\n    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -\n      chartTensorField (L.chart i)\n        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y\n    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y\n    EqOn lhs rhs O ∧ ∀ k : ℕ,\n      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O",
+        "new_private_headers": [],
+        "new_imports": [],
+        "dag": [
+          {
+            "id": "active_grid.single_occupancy",
+            "needs": [
+              "The actual slot embedding into the original complete cuts"
+            ],
+            "gives": "Every original cut has at most one selected mean, in the exact Finset.filter cardinal form consumed by the original physical source-price constructor."
+          },
+          {
+            "id": "active_grid.same_support",
+            "needs": [
+              "Original D, H and withPrimaryDifference",
+              "Original actual means support and position germs",
+              "placedNormalMean_grid_support"
+            ],
+            "gives": "The same placed fields have topological support inside the same original physical masks; no replacement field, support axiom or domain-only inference."
+          },
+          {
+            "id": "active_grid.zero_omitted_terms",
+            "needs": [
+              "Original physicalGridSourceBody is the chart image of tsupport(mask)",
+              "Every nonempty body occurs in slot",
+              "physicalGridPartition_spec and slot injectivity"
+            ],
+            "gives": "Any omitted mask is identically zero. Reindex the original full partition through the selected slots to obtain sum_a mask_a=1 at every physical point, including the empty-manifold case."
+          },
+          {
+            "id": "active_grid.true_material_domain",
+            "needs": [
+              "Full original body inclusion for each selected D",
+              "physicalGridMask_window and subset_tsupport"
+            ],
+            "gives": "At each nonzero mask, the same physical point lies in its owner chart and its genuine material domain; hence the general target theorem's effective mask equals the original mask."
+          },
+          {
+            "id": "active_grid.same_target_all_orders",
+            "needs": [
+              "broad_material_target_sub_placed_strain_eqOn",
+              "Previous original partition and domain identities",
+              "Set.EqOn.iteratedFDerivWithin"
+            ],
+            "gives": "In any original observing chart, the original target minus the actual finite normal strain is exactly the weighted sum of transported primary leading tensors, in both actual chart-derivative slots and at every within-derivative order."
+          }
+        ],
+        "reuse_source_commit": "e982b04cf22964c596c99f8d12df9b199e2c0343",
+        "original_inputs": "All original grid geometry, D/A/P/H, the actual same means and support/germs, and complete-body inclusion in D.domain are retained. The embedding replaces the full-grid equivalence; coverage is required only for genuinely nonempty physicalGridSourceBody.",
+        "quantifiers": "No Nonempty M, positive count, nonempty template family, new width, new price book or fresh h. Empty cuts need no material assignment; the embedding may retain some already assigned empty cuts.",
+        "actual_consumer": "Original source29 takes slot.toFun. The exact one-per-cut bound is useful when its already purchased components allowance is at least one; it does not prove an allowance of zero. Same-field support also feeds the original occupied-source prices.",
+        "selection_example": "Enumerate the subtype of original cuts with nonempty actual physicalGridSourceBody, then compose its finite enumeration with subtype inclusion. Coverage is of every such body, not merely cells with selected nonzero Fourier words.",
+        "remaining": "This theorem does not construct the actual material model on each nonempty body, supply full body inclusion from center-only data, or choose an early Lebesgue radius. Any material mesh restriction must be purchased before h. The positive Taylor, genuine angular/spatial error jets and fine target stay with their owners.",
+        "native_status": "Not run; 35 current MTJ exports remain unverified after the earlier upstream failure. Existing 22 canonical acceptances are unchanged.",
+        "roles": {
+          "proof": "Original partition reindexing and complete tensor/jet identity after freeze",
+          "reuse_bridge": "Original support and source-price API with same actual fields",
+          "audit": "Exact one-per-cut price bound, nonempty/zero-dimensional cases and independent integration check"
+        }
       }
     }
   ],

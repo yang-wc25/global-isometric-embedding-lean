@@ -4210,3 +4210,99 @@ before this module or its queries. Positive Taylor and both physical
 quadrature estimates, the true early material cover, the fine target
 and unconditional Theorem1 remain OPEN. Work continues on the actual
 mainline producers and existing import blockers.
+
+## Actual nonempty grid cells: complete interface and dependency freeze
+
+The original source-price constructor accepts an arbitrary finite slot map
+and a per-cut multiplicity bound. The current full-grid target consumer32
+instead asks for an equivalence with every cut, including empty bodies.
+The next single complete consumer removes that unnecessary empty-template
+obligation. It uses one embedding into the same full grid and covers every
+genuinely nonempty physicalGridSourceBody. Existing selected Fourier-word
+geometry covers only cells with selected nonzero words and does not meet
+this degree-zero coverage requirement.
+
+Complete public head, fixed before its body; no new private head or import:
+
+~~~lean
+/-- Enumerating every nonempty physical cut once keeps the original grid prices,
+actual supports and all-order target identity without requiring material on empty cuts. -/
+theorem broad_material_target_sub_placed_strain_eqOn_active_grid
+    {n cnt J : ℕ} {ι κ M : Type*} {S : Type}
+    [Fintype ι] [DecidableEq ι] [DecidableEq κ]
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (L : MixedPhysicalSite κ ι n M) (o : ι → E n) (b v : {w : ℝ // 0 < w})
+    (box : Finset (Fin n → ℤ))
+    (enough : ∀ i x, x ∈ tsupport (L.atlas.part i) →
+      gridCardinalStencil (nativeChart (L.chart i) (o i) b x) ⊆ box)
+    (slot : Fin cnt ↪ ↥((Finset.univ : Finset ι) ×ˢ box))
+    (covered : ∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (physicalGridSourceBody L.atlas L.center L.scale o b c.val.1 c.val.2).Nonempty →
+        ∃ a : Fin cnt, slot a = c)
+    (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) L.G (L.chart (slot a).val.1) L.slope)
+    (body : ∀ a, physicalGridSourceBody L.atlas L.center L.scale o b (slot a).val.1
+      (slot a).val.2 ⊆ (D a).domain)
+    (Ω : Fin cnt → Type*) [∀ a, MeasurableSpace (Ω a)]
+    (A : ∀ a (z : (D a).domain), PhysicalMeanCover (D a) z.1 z.2 (Ω a))
+    (P : ∀ a, MaterialPrimaryTable (A a)) (scalar : ℝ)
+    (H : ∀ a, NormalGridMeanMaterial L o b (slot a).val.1 (slot a).val.2 (D a) J v)
+    (same : ∀ a, (H a).difference = (D a).materialMeanDifference (A a) (P a) L.demand scalar 0)
+    (small : (b : ℝ) ≤ 1) (fit : (v : ℝ) ≤ b)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (L.chart (slot a).val.1).symm '' (D a).support) :
+    let mask := fun a : Fin cnt ↦ physicalGridMask L.atlas L.center L.scale o b
+      (slot a).val.1 (slot a).val.2
+    let tab := fun a : Fin cnt ↦ normalMean_physical_mask_jets L o b (slot a).val.1
+      (slot a).val.2 (J+1) v small fit (D a).domain (D a).openDomain (D a).inside
+    let old := fun a : Fin cnt ↦ (D a).withPrimaryDifference (H a).difference
+      (mask a ∘ ((L.chart (slot a).val.1).symm : E n → M))
+      (H a).smooth (tab a).smooth (H a).supported
+    (∀ a y, y ∈ (D a).domain → (means a).field ∘ ((L.chart (slot a).val.1).symm : E n → M)
+      =ᶠ[𝓝 y] (old a).position) →
+    (∀ c : ↥((Finset.univ : Finset ι) ×ˢ box),
+      (Finset.univ.filter (fun a : Fin cnt ↦ slot a = c)).card ≤ 1) ∧
+    (∀ a, tsupport (means a).field ⊆ tsupport (mask a)) ∧
+    ∀ (i : ι) (O : Set (E n)), IsOpen O → O ⊆ (L.chart i).target →
+    let x := ((L.chart i).symm : E n → M)
+    let R := fun a : Fin cnt ↦ ((L.chart (slot a).val.1) : M → E n) ∘ x
+    let lead := fun (a : Fin cnt) (y : E n) ↦
+      (normalMeanStressForm (D a).stress
+        ((D a).primaryMeanLeadingOnChart (A a) (P a) L.demand scalar (R a y))).bilinearComp
+        (fderiv ℝ (R a) y) (fderiv ℝ (R a) y)
+    let lhs := fun y ↦ chartTensorField (L.chart i) L.demand.val y -
+      chartTensorField (L.chart i)
+        (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y
+    let rhs := fun y ↦ ∑ a, mask a (x y) • lead a y
+    EqOn lhs rhs O ∧ ∀ k : ℕ,
+      EqOn (iteratedFDerivWithin ℝ k lhs O) (iteratedFDerivWithin ℝ k rhs O) O
+~~~
+
+- active_grid.single_occupancy: Every original cut has at most one selected mean, in the exact Finset.filter cardinal form consumed by the original physical source-price constructor.
+- active_grid.same_support: The same placed fields have topological support inside the same original physical masks; no replacement field, support axiom or domain-only inference.
+- active_grid.zero_omitted_terms: Any omitted mask is identically zero. Reindex the original full partition through the selected slots to obtain sum_a mask_a=1 at every physical point, including the empty-manifold case.
+- active_grid.true_material_domain: At each nonzero mask, the same physical point lies in its owner chart and its genuine material domain; hence the general target theorem's effective mask equals the original mask.
+- active_grid.same_target_all_orders: In any original observing chart, the original target minus the actual finite normal strain is exactly the weighted sum of transported primary leading tensors, in both actual chart-derivative slots and at every within-derivative order.
+
+The original placedNormalMean_grid_support supplies the support assertion
+from the same D/H and the same actual support and germs. The omitted masks
+vanish identically because a nonzero value would itself witness a nonempty
+body. No estimate or cancellation is used to delete them. The resulting
+one-per-cut bound has exactly the cardinal form of source29's existing
+multiplicity input, via slot.toFun; the original purchased components
+allowance must still be at least one to use this bound.
+
+Enumerating the actual nonempty-body subtype supplies such an embedding.
+No material is needed on an omitted empty cell, and empty M or count0
+requires no additional premise. The same source and raw prices are
+retained. The theorem still requires the complete body of every retained
+cell inside its actual D.domain. It does not infer support from domain
+inclusion or buy a new material Lebesgue radius after h. Real early covers,
+full columns, positive Taylor and actual angular/spatial error estimates
+remain their existing producers' obligations.
+
+This freezes one additional consumer inside the already owned MTJ node,
+not a new module or accepted node. All current 35 exports remain
+UNVERIFIED; no new proof body or native result is part of this freeze.
