@@ -1,3 +1,6 @@
+import CriticalEmbedding.SignedPencils.P03.MeasuredSignedGroupElection
+import CriticalEmbedding.SignedPencils.P03.MeasuredCubicErasure
+import CriticalEmbedding.SignedPencils.P03.PhysicalMarkedStressCharts
 import CriticalEmbedding.SignedPencils.P03.MovingMaterialSchurEquations
 import CriticalEmbedding.SignedPencils.P02.RealPencilCorank
 import CriticalEmbedding.SignedPencils.P03.SignedGroupDimension

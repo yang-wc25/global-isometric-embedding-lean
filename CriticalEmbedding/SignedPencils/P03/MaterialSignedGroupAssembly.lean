@@ -60,6 +60,41 @@ theorem frame_normal_onto_range
   obtain ⟨v,hv⟩ := h z
   exact ⟨⟨T v,⟨v,rfl⟩⟩,hv⟩
 
+/-- The common plane and the image of its one projective chart are part
+of the group output. Keeping that image is needed by physical continuation. -/
+structure MaterialSignedGroupPatch
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (hC : Function.Surjective C)
+    (τ : C.ker) (s : ℝ) (bad : Set X) (β : I → X) (mask : I → ℝ) (r G k : ℕ) where
+  plane : Submodule ℝ X
+  planeDimension : finrank ℝ plane=k
+  chart : ExactSignedProjectiveSheet W C τ s badᶜ r
+  dimension : chart.d+r*r+1=k
+  inPlane : ∀ y∈chart.U, chart.φ y∈plane
+  analytic : AnalyticOnNhd ℝ chart.φ chart.U
+  normal : ∀ y∈chart.U, Function.Surjective (intrinsicTerminalSchur W plane C (chart.φ y))
+  step : SignedGroupStep W C hC τ s (chart.φ '' chart.U) β mask r G
+
+/-- All groups keep membership in the same actual chart image. Both
+independence assertions are for the original stress and quotient readings. -/
+theorem MaterialSignedGroupPatch.independent_groups
+    {W : Submodule ℝ (LinearMap.BilinForm ℝ X)} {C : W →ₗ[ℝ] E} {hC : Function.Surjective C}
+    {τ : C.ker} {s : ℝ} {bad : Set X} {β : I → X} {mask : I → ℝ} {r G k : ℕ}
+    (A : MaterialSignedGroupPatch W C hC τ s bad β mask r G k) :
+    ∃ v : Fin G → SignedGroupMark W C τ s (A.chart.φ '' A.chart.U) β mask r,
+      LinearIndependent ℝ (fun z : Fin G × Fin r => (v z.1).leftVector z.2) ∧
+        LinearIndependent ℝ (fun z : Fin G × Fin 2 => (v z.1).reading hC z.2) :=
+  exists_independent_signed_groups W C hC τ s (A.chart.φ '' A.chart.U) β mask r G A.step
+
+/-- Change only the set in which the original group points are recorded. -/
+theorem signedGroupStep_mono_sheet
+    {W : Submodule ℝ (LinearMap.BilinForm ℝ X)} {C : W →ₗ[ℝ] E} {hC : Function.Surjective C}
+    {τ : C.ker} {s : ℝ} {β : I → X} {mask : I → ℝ} {r G : ℕ} {A B : Set X}
+    (h : SignedGroupStep W C hC τ s A β mask r G) (hAB : A⊆B) :
+    SignedGroupStep W C hC τ s B β mask r G := by
+  intro g hg H S hH hS
+  obtain ⟨v,hv,hw⟩ := h g hg H S hH hS
+  exact ⟨⟨v.u,hAB v.onSheet,v.signed,v.leftBasis,v.rightPair,v.cubic⟩,hv,hw⟩
+
 /-- From the actual two exceptional loci, elect a single signed
 projective sheet and run every group step on it. The cubic conic charts
 are produced before the plane is chosen; their auxiliary parameters
@@ -68,7 +103,7 @@ do not survive in the conclusion or become geometric hypotheses.
 The first exceptional cone is supplied by the angular election. Its
 dimension is charged only against the small pencil test frame. The
 larger definite frame is used for the signed sheet and group budget. -/
-theorem exists_material_signed_group_step
+theorem exists_material_signed_group_patch
     {κ : Type*} [Countable κ] {n k r R G J : ℕ}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     (hC : Function.Surjective C) (hn : finrank ℝ X = n)
@@ -91,8 +126,7 @@ theorem exists_material_signed_group_step
     (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J)
     (hleft : r*G+n < (k-1-r*r)+R) (hweak : 2*G+J < k-1-r*r) :
-    ∃ D : ExactSignedProjectiveSheet W C τ s badᶜ r,
-      D.d + r*r + 1 = k ∧ SignedGroupStep W C hC τ s badᶜ β mask r G := by
+    Nonempty (MaterialSignedGroupPatch W C hC τ s bad β mask r G k) := by
   classical
   obtain ⟨Jc,hJc,c,O,ρ,hcharts,hcovers⟩ := hcubic
   letI : Countable Jc := hJc
@@ -177,13 +211,52 @@ theorem exists_material_signed_group_step
   have hnull := C.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.mpr hC,finrank_top,hE,hW] at hnull
   have hK : finrank ℝ C.ker=finrank ℝ X := by omega
-  refine ⟨D,hdk,?_⟩
-  apply signedGroupStep_of_cubic_bad_charts W C hC τ s badᶜ β mask r R G J D B
+  let D' : ExactSignedProjectiveSheet W C τ s (D.φ '' D.U) r :=
+    { D with onSheet := fun y hy => ⟨y,hy,rfl⟩ }
+  refine ⟨{ plane := P, planeDimension := hTdim, chart := D, dimension := hdk,
+    inPlane := hDplane, analytic := hDa, normal := hDnormal, step := ?_ }⟩
+  apply signedGroupStep_of_cubic_bad_charts W C hC τ s (D.φ '' D.U) β mask r R G J D' B
     (by rwa [hn]) hK hsymm hr hrank hdouble
-  · rw [hn,hd]
+  · change r*G+finrank ℝ X<D.d+R
+    rw [hn,hd]
     exact hleft
-  · rw [hd]
+  · change 2*G+J<D.d
+    rw [hd]
     exact hweak
+
+
+/-- The older step interface follows by forgetting membership in the
+one projective chart. The stronger patch remains available to continuation. -/
+theorem exists_material_signed_group_step
+    {κ : Type*} [Countable κ] {n k r R G J : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (hC : Function.Surjective C) (hn : finrank ℝ X = n)
+    (hW : finrank ℝ W = 2*n-1) (hE : finrank ℝ E = n-1)
+    (τ : C.ker) (s : ℝ) (hr : 3 ≤ r) (hrn : r ≤ n)
+    (htk : pencilTestDim r n + 1 ≤ k)
+    (hinertia : k ≤ signedInertiaIndex (materialStressQuadratic W C τ) s)
+    (P₀ : Submodule ℝ X) (β : I → X) (mask : I → ℝ)
+    (hcubic : MaterialCubicConicCharts W C P₀ β mask r)
+    (bad : Set X) (hbad : IsClosed bad)
+    (hcone : ∀ t : ℝ, t ≠ 0 → ∀ x ∈ bad, t • x ∈ bad)
+    (a : κ → ℕ) (Z : ∀ i, Set (Fin (a i) → ℝ)) (hZ : ∀ i, IsOpen (Z i))
+    (γ : ∀ i, (Fin (a i) → ℝ) → X) (hγ : ∀ i, ContDiffOn ℝ ∞ (γ i) (Z i))
+    (hdim : ∀ i, a i + (pencilTestDim r n + 1) < n)
+    (hcover : ∀ x ∈ bad, x ≠ 0 → ∃ i z, z ∈ Z i ∧ ∃ t : ℝ, t ≠ 0 ∧ t • x = γ i z)
+    (houtside : ∀ x : X, x ≠ 0 → x ∉ bad →
+      Function.Surjective (intrinsicTerminalSchur W ⊤ C x) ∧
+        Function.Surjective (intrinsicTerminalSchur W P₀ C x))
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y = q y x)
+    (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
+    (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y) ≤ J)
+    (hleft : r*G+n < (k-1-r*r)+R) (hweak : 2*G+J < k-1-r*r) :
+    ∃ D : ExactSignedProjectiveSheet W C τ s badᶜ r,
+      D.d + r*r + 1 = k ∧ SignedGroupStep W C hC τ s badᶜ β mask r G := by
+  obtain ⟨A⟩ := exists_material_signed_group_patch W C hC hn hW hE τ s hr hrn htk hinertia
+    P₀ β mask hcubic bad hbad hcone a Z hZ γ hγ hdim hcover houtside hsymm hrank hdouble hleft hweak
+  refine ⟨A.chart,A.dimension,signedGroupStep_mono_sheet A.step ?_⟩
+  rintro x ⟨y,hy,rfl⟩
+  exact A.chart.onSheet y hy
 
 /-- Forgetting the auxiliary chart returns the actual signed group
 points and their two simultaneous independent families. The first
@@ -221,7 +294,7 @@ theorem exists_material_signed_groups
 /-- The actual angular branch bounds supply the first exceptional cone
 and all its projective charts. This interface no longer asks a downstream
 consumer to nominate an exceptional set or a generic definite plane. -/
-theorem exists_material_groups_of_angular_branch_bounds
+theorem exists_material_patch_of_angular_branch_bounds
     {n k r R G J t cut : ℕ}
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     (hC : Function.Surjective C) (hn : finrank ℝ X=n)
@@ -241,9 +314,7 @@ theorem exists_material_groups_of_angular_branch_bounds
     (hrank : ∀ q : C.ker, q≠0 → R≤finrank ℝ (kernelForm W C q).range)
     (hleft : r*G+n<(k-1-r*r)+R) (hweak : 2*G+J<k-1-r*r) :
     let bad := materialAngularFailureCone W C ⊤ ∪ materialAngularFailureCone W C P
-    ∃ v : Fin G → SignedGroupMark W C τ s badᶜ β mask r,
-      LinearIndependent ℝ (fun z : Fin G × Fin r => (v z.1).leftVector z.2) ∧
-        LinearIndependent ℝ (fun z : Fin G × Fin 2 => (v z.1).reading hC z.2) := by
+    Nonempty (MaterialSignedGroupPatch W C hC τ s bad β mask r G k) := by
   classical
   intro bad
   have hW' : finrank ℝ W=2*finrank ℝ X-1 := by rwa [hn]
@@ -295,8 +366,42 @@ theorem exists_material_groups_of_angular_branch_bounds
       exact hx (Or.inl h)
     · by_contra h
       exact hx (Or.inr h)
-  exact exists_material_signed_groups W C hC hn hW hE τ s hr hrn htk hinertia P β mask hcubic
+  exact exists_material_signed_group_patch W C hC hn hW hE τ s hr hrn htk hinertia P β mask hcubic
     bad hclosed hcone d U hopen γ hsmooth hdim hcover houtside hsymm hrank hdouble hleft hweak
+
+/-- The independent groups can also be read through the older exceptional
+set interface. Their stronger chart membership remains in the patch theorem. -/
+theorem exists_material_groups_of_angular_branch_bounds
+    {n k r R G J t cut : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (hC : Function.Surjective C) (hn : finrank ℝ X=n)
+    (hW : finrank ℝ W=2*n-1) (hE : finrank ℝ E=n-1)
+    (τ : C.ker) (s : ℝ) (hr : 3≤r) (hrn : r≤n)
+    (htk : pencilTestDim r n+1≤k)
+    (hinertia : k≤signedInertiaIndex (materialStressQuadratic W C τ) s)
+    (P : Submodule ℝ X) (β : I → X) (mask : I → ℝ)
+    (hcubic : MaterialCubicConicCharts W C P β mask r)
+    (hsymm : ∀ q : W, ∀ x y : X, (q : LinearMap.BilinForm ℝ X) x y=q y x)
+    (hJ : J<t) (ht : t+(pencilTestDim r n+1)≤n)
+    (hsingle : ∀ x : X, x≠0 → finrank ℝ (W.subtype.flip x).ker≤finrank ℝ X-1+J)
+    (hdouble : ∀ x y : X, LinearIndependent ℝ ![x,y] → finrank ℝ (doubleStressKernel W x y)≤J)
+    (hhigh : ∀ x : X, x≠0 → Function.Surjective (W.subtype.flip x) → finrank ℝ (rightAt W C x)<cut)
+    (hfull : ∀ j<cut, AngularFailureBranchBound W C ⊤ j t)
+    (hterminal : ∀ j<cut, AngularFailureBranchBound W C P j t)
+    (hrank : ∀ q : C.ker, q≠0 → R≤finrank ℝ (kernelForm W C q).range)
+    (hleft : r*G+n<(k-1-r*r)+R) (hweak : 2*G+J<k-1-r*r) :
+    let bad := materialAngularFailureCone W C ⊤ ∪ materialAngularFailureCone W C P
+    ∃ v : Fin G → SignedGroupMark W C τ s badᶜ β mask r,
+      LinearIndependent ℝ (fun z : Fin G × Fin r => (v z.1).leftVector z.2) ∧
+        LinearIndependent ℝ (fun z : Fin G × Fin 2 => (v z.1).reading hC z.2) := by
+  intro bad
+  obtain ⟨A⟩ := exists_material_patch_of_angular_branch_bounds W C hC hn hW hE τ s hr hrn htk
+    hinertia P β mask hcubic hsymm hJ ht hsingle hdouble hhigh hfull hterminal hrank hleft hweak
+  have step : SignedGroupStep W C hC τ s badᶜ β mask r G :=
+    signedGroupStep_mono_sheet A.step (by
+      rintro x ⟨y,hy,rfl⟩
+      exact A.chart.onSheet y hy)
+  exact exists_independent_signed_groups W C hC τ s badᶜ β mask r G step
 
 universe v w
 
@@ -344,6 +449,8 @@ theorem eventually_exists_original_material_signed_groups (c : ℝ) (hc : 0≤c)
 
 end CriticalEmbedding.SignedPencils.P03
 
+#print axioms CriticalEmbedding.SignedPencils.P03.exists_material_signed_group_patch
+#print axioms CriticalEmbedding.SignedPencils.P03.exists_material_patch_of_angular_branch_bounds
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_material_signed_group_step
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_material_signed_groups
 #print axioms CriticalEmbedding.SignedPencils.P03.exists_material_groups_of_angular_branch_bounds

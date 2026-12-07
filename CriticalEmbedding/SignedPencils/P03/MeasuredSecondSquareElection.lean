@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P03.ParallelSquareBranches
 import CriticalEmbedding.SignedPencils.P03.MeasuredSecondSchurElection
+import Mathlib.Basic.Countable.Small
 
 /-! # The two square restrictions with the actual measured second reading
 
@@ -89,9 +90,16 @@ theorem moving_square_frame_charts :
     (LinearMap.toContinuousLinearMap : (K →ₗ[ℝ] Z) ≃ₗ[ℝ] V).finrank_eq.symm
   have hdim : finrank ℝ S=finrank ℝ A+finrank ℝ (K →ₗ[ℝ] Z)+2*finrank ℝ X := by
     simp [S,Module.finrank_prod,Module.finrank_pi_fintype,hf]
-  refine ⟨I,hI.to_subtype,m,U,g,fun i => ⟨(hg i).1,(hg i).2.1,hdim ▸ (hg i).2.2⟩,?_⟩
+  letI : Countable I := hI.to_subtype
+  let c : I ≃ Shrink.{0} I := equivShrink I
+  letI : Countable (Shrink.{0} I) := c.symm.injective.countable
+  refine ⟨Shrink.{0} I,inferInstance,fun i => m (c.symm i),fun i => U (c.symm i),fun i => g (c.symm i),
+    fun i => ⟨(hg (c.symm i)).1,(hg (c.symm i)).2.1,hdim ▸ (hg (c.symm i)).2.2⟩,?_⟩
   intro s F u hw
-  exact mem_iUnion.mp (hcov ⟨((s,F.toContinuousLinearMap),u),hw,rfl⟩)
+  obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov ⟨((s,F.toContinuousLinearMap),u),hw,rfl⟩)
+  refine ⟨c i,?_⟩
+  rw [c.symm_apply_apply]
+  exact hi
 
 end Charts
 
