@@ -1,0 +1,89 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T18:27:17Z",
+  "commit_sha": "54731cc531acb90820d54c18ad6c83116e7d7554",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 37,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.ComplementHomologyComparison",
+    "CriticalEmbedding.Coefficients.IntrinsicMarkedNormalPatch",
+    "CriticalEmbedding.Coefficients.ContinuousProjectorTangent",
+    "CriticalEmbedding.Coefficients.MarkedNormalFrameReading",
+    "CriticalEmbedding.Coefficients.NativeCubicalDiskClasses",
+    "CriticalEmbedding.Coefficients.NativeDeletedMarkComparison"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.ComplementHomologyComparison.original_relative_vanishing",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.original_intrinsic_marked_normal_patch",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.tangentFrame_continuous",
+    "CriticalEmbedding.Coefficients.MarkedNormalFrameReading.visible_continuousAt",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.pathFiber_based_cells",
+    "CriticalEmbedding.Coefficients.ColorCarrier.RelativeDisks.integral_deletion_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_four_integral_deletions",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_orientation_homology"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/ComplementHomologyComparison.lean": {
+      "bytes": 8729,
+      "git_blob_sha": "454dac71de1f9c8244a244ea71668bb3837a503b"
+    },
+    "CriticalEmbedding/Coefficients/IntrinsicMarkedNormalPatch.lean": {
+      "bytes": 10739,
+      "git_blob_sha": "1cca543313c7714f46debf5bab80c3afc2b7d88a"
+    },
+    "CriticalEmbedding/Coefficients/ContinuousProjectorTangent.lean": {
+      "bytes": 4112,
+      "git_blob_sha": "841a076f96a6a05703d6c9e8e5666915116e7ec5"
+    },
+    "CriticalEmbedding/Coefficients/MarkedNormalFrameReading.lean": {
+      "bytes": 4840,
+      "git_blob_sha": "df313bc33a0bc770f253bdfb7c6d5c7b07c0a967"
+    },
+    "CriticalEmbedding/Coefficients/NativeCubicalDiskClasses.lean": {
+      "bytes": 17762,
+      "git_blob_sha": "6e4aa3bdf748c161a200d09af8bc06513799be7d"
+    },
+    "CriticalEmbedding/Coefficients/NativeDeletedMarkComparison.lean": {
+      "bytes": 12231,
+      "git_blob_sha": "3caab34fe5ff27d5faae8c8541a93943ca0583c6"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.ComplementHomologyComparison CriticalEmbedding.Coefficients.IntrinsicMarkedNormalPatch CriticalEmbedding.Coefficients.ContinuousProjectorTangent CriticalEmbedding.Coefficients.MarkedNormalFrameReading CriticalEmbedding.Coefficients.NativeCubicalDiskClasses CriticalEmbedding.Coefficients.NativeDeletedMarkComparison",
+      "exit_code": 1,
+      "duration_sec": 58.96,
+      "output_bytes": 553531
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 74.62
+}
