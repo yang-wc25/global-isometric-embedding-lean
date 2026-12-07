@@ -237,5 +237,50 @@ theorem exists_physicalComparison_stress_test (A : BufferedScalarAtlas ι n M) (
   exact ⟨floor,physicalComparison_stress_iff d (A.smoothChart i) (c i) s hμ.ne' F Fbar hbar ν hcount
     y htarget T hT (himm x) entry⟩
 
+
+/-- The actual native normal-correction demand uses the same physical
+multiplier `σ = s*μ` in both the installed map and its divided original
+residual. Its covariant chart slots cancel the two spatial factors. This
+version supplies the native forcing directly to the same full-normal-row
+criterion; no inverse spatial factor is introduced into its numerical price. -/
+theorem exists_physicalComparison_native_stress_test (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (q : ℕ) (hcount : q = criticalDim n-n) (R α : ℝ) (hα : 0 < α) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧ ∀ (c : ι → X) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
+      ∀ μ : ℝ, 0 < μ → μ ≤ 1 → ∀ (F W : M → Y) (hF : ContMDiff IM IY ∞ F) (hW : ContMDiff IM IY ∞ W),
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) → ‖A.lowPosition c s W hW‖ ≤ ρ →
+      ∀ (m : ℕ) (b h : ℝ), 0 < b → 2*b ≤ A.radius →
+      let D := originalTransferDemand g (installedPosition F W ((s : ℝ)*μ)) ((s : ℝ)*μ) h
+      let pair := smoothedCorrectionPair m ((s : ℝ)*b) A.part A.chart A.cutoff W D
+      let Fbar := installedPosition F pair.1 ((s : ℝ)*μ)
+      let hbar := physicalComparison_contMDiff A s μ m b F W hF hW D
+      ∀ (i : ι) (O : Set X), IsOpen O → O ⊆ A.observationSet c s i →
+      let d := A.chart i
+      let f := nativePosition (F ∘ (d.symm : X → M)) (c i) s
+      (∀ y ∈ O, ‖iteratedFDeriv ℝ 2 f y‖ ≤ R ∧ ‖iteratedFDeriv ℝ 3 f y‖ ≤ R) →
+      ∀ ν : Fin q → X → Y,
+        (∀ j, ∀ y ∈ O, DifferentiableAt ℝ (ν j) y ∧ ν j y ∈ firstJetNormal (fderiv ℝ f y) ∧
+          ‖ν j y‖ ≤ R ∧ ‖fderiv ℝ (ν j) y‖ ≤ R) →
+        (∀ y ∈ O, ∀ v : E q, α*‖v‖ ≤ ‖normalRowSynthesis μ f ν y v‖) →
+        let fbar := nativePosition (Fbar ∘ (d.symm : X → M)) (c i) s
+        let N := comparisonNormalColumns d (c i) s μ F Fbar ν
+        ∀ y ∈ O,
+          let T := chartComparisonDemand h (A.nativeCharts c s i) pair.2 y
+          let hT := chartComparisonDemand_isSymm h (A.nativeCharts c s i) pair.2 y
+          let x := d.symm (c i + (s : ℝ) • y)
+          let L := mvfderiv IM (fun z : M => (s : ℝ)⁻¹ • (d z-c i)) x
+          (∀ v : E q, (α/2)*‖v‖ ≤ ‖normalRowSynthesis μ fbar N y v‖) ∧
+          (bilinearEntries n T ∈ (normalRowEntryMap μ fbar N y).range ↔
+            ∀ Q ∈ (trueSecondForm Fbar hbar x).ker,
+              symmetricBilinearDescend T.toLinearMap₁₂ hT.eq (symmetricSquareLinearMap L.toLinearMap Q) = 0) := by
+  obtain ⟨ρ,hρ,hρ1,produce⟩ := exists_physical_comparison_row_floor A g q R α hα
+  refine ⟨ρ,hρ,hρ1,?_⟩
+  intro c s hs μ hμ hμ1 F W hF hW herr hlow m b h hb hbτ D pair Fbar hbar i O hO hsub d f hrawF ν hν hfloor fbar N y hy T hT x L
+  obtain ⟨himm,hrows⟩ := produce c s hs μ hμ hμ1 F W hF hW herr hlow m b hb hbτ D
+  obtain ⟨floor,entry⟩ := hrows i O hO hsub hrawF ν hν hfloor y hy
+  have htarget : c i + (s : ℝ) • y ∈ d.target :=
+    nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s (hsub hy)
+  exact ⟨floor,physicalComparison_stress_iff d (A.smoothChart i) (c i) s hμ.ne' F Fbar hbar ν hcount
+    y htarget T hT (himm x) entry⟩
+
 end CriticalEmbedding.Convergence
 end
