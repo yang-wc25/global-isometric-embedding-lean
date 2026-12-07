@@ -1,0 +1,64 @@
+$ lake build CriticalEmbedding.NewBatch06.SpectralRatio
+[exit=0 duration=7.56s]
+✔ [2089/2089] Built CriticalEmbedding.NewBatch06.SpectralRatio (4.1s)
+Build completed successfully (2089 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.53s]
+@CriticalEmbedding.NewBatch06.spectral_gap : ∀ {a d : ℝ}, 0 < d → |a| < √(a ^ 2 + d)
+'CriticalEmbedding.NewBatch06.spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralPlus_pos : ∀ {a d : ℝ}, 0 < d → 0 < CriticalEmbedding.NewBatch06.spectralPlus a d
+'CriticalEmbedding.NewBatch06.spectralPlus_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralMinus_neg : ∀ {a d : ℝ},
+  0 < d → CriticalEmbedding.NewBatch06.spectralMinus a d < 0
+'CriticalEmbedding.NewBatch06.spectralMinus_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.spectral_sum : ∀ (a d : ℝ),
+  CriticalEmbedding.NewBatch06.spectralPlus a d + CriticalEmbedding.NewBatch06.spectralMinus a d = 4 * a
+'CriticalEmbedding.NewBatch06.spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectral_product : ∀ {a d : ℝ},
+  0 ≤ d → CriticalEmbedding.NewBatch06.spectralPlus a d * CriticalEmbedding.NewBatch06.spectralMinus a d = -4 * d
+'CriticalEmbedding.NewBatch06.spectral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectral_polynomial_factor : ∀ {a d : ℝ},
+  0 ≤ d →
+    ∀ (z : ℝ),
+      z ^ 2 - 4 * a * z - 4 * d =
+        (z - CriticalEmbedding.NewBatch06.spectralPlus a d) * (z - CriticalEmbedding.NewBatch06.spectralMinus a d)
+'CriticalEmbedding.NewBatch06.spectral_polynomial_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectral_roots_iff : ∀ {a d z : ℝ},
+  0 ≤ d →
+    (z ^ 2 - 4 * a * z - 4 * d = 0 ↔
+      z = CriticalEmbedding.NewBatch06.spectralPlus a d ∨ z = CriticalEmbedding.NewBatch06.spectralMinus a d)
+'CriticalEmbedding.NewBatch06.spectral_roots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralRatio_pos : ∀ {a d : ℝ},
+  0 < d → 0 < CriticalEmbedding.NewBatch06.spectralRatio a d
+'CriticalEmbedding.NewBatch06.spectralRatio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralRatio_eq_square : ∀ {a d : ℝ},
+  0 < d → CriticalEmbedding.NewBatch06.spectralRatio a d = ((a + √(a ^ 2 + d)) / √d) ^ 2
+'CriticalEmbedding.NewBatch06.spectralRatio_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.sqrt_spectralRatio : ∀ {a d : ℝ},
+  0 < d → √(CriticalEmbedding.NewBatch06.spectralRatio a d) = (a + √(a ^ 2 + d)) / √d
+'CriticalEmbedding.NewBatch06.sqrt_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio : ∀ {a d : ℝ},
+  0 < d → 1 / √(CriticalEmbedding.NewBatch06.spectralRatio a d) = (√(a ^ 2 + d) - a) / √d
+'CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralRatio_identity : ∀ {a d : ℝ},
+  0 < d →
+    √(CriticalEmbedding.NewBatch06.spectralRatio a d) - 1 / √(CriticalEmbedding.NewBatch06.spectralRatio a d) =
+      2 * a / √d
+'CriticalEmbedding.NewBatch06.spectralRatio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralRatio_zero : ∀ {d : ℝ}, 0 < d → CriticalEmbedding.NewBatch06.spectralRatio 0 d = 1
+'CriticalEmbedding.NewBatch06.spectralRatio_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross : ∀ {a d : ℝ → ℝ} {a' d' t : ℝ},
+  HasDerivAt a a' t →
+    HasDerivAt d d' t →
+      a t = 0 →
+        0 < d t → HasDerivAt (fun s => CriticalEmbedding.NewBatch06.spectralRatio (a s) (d s)) (2 * a' / √(d t)) t
+'CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero : ∀ {a d : ℝ → ℝ} {a' d' t : ℝ},
+  HasDerivAt a a' t →
+    HasDerivAt d d' t →
+      a t = 0 → 0 < d t → a' ≠ 0 → deriv (fun s => CriticalEmbedding.NewBatch06.spectralRatio (a s) (d s)) t ≠ 0
+'CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
