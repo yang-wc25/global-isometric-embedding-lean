@@ -4866,6 +4866,91 @@
           }
         ],
         "finding": "Degree-zero leading normal identity is only the initial coefficient of the paper's broad/fine mean. The exact attained remainder requires recursive full global H_a, t_a/e_a through late Q0; old width each of (Q0+1)g0,(P+1)σ,Nδ exceeds9/8, fine width threshold1/8+3a+e*. MTJ29–32 cannot make either numeric remaining error free or substitute degree0 for those late high-order operators. Current observer normal-model work supplies existing reading certificates for any actual old D, including downstream higher-grade constructors, without taking over C's positive Taylor source."
+      },
+      "broad_mean_data_extension": {
+        "status": "Complete public head and five-step DAG frozen before proof; canonical MTJ remains 34 unverified exports.",
+        "public_name": "CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets",
+        "public_header": "/-- The original broad normal sources and the two actual physical error jets\nfill the existing material mean record with the same fields and purchased prices. -/\nopen scoped NNReal in\ndef _root_.CriticalEmbedding.Convergence.MaterialGridMeanData.of_broad_physical_error_jets\n    {n q cnt : ℕ} {κ ι M BIdx F : Type*} {S : Type}\n    [DecidableEq κ] [Fintype ι] [DecidableEq ι] [Fintype BIdx] [DecidableEq BIdx]\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [T2Space M] [CompactSpace M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (stress : S ≃ₗ[ℝ] SymmetricSquare (E n))\n    (βbasis : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F)\n    (site : MixedPhysicalSite κ ι n M) (phase : κ → M → ℝ) (wave : κ → ℝ)\n    (r m : ℕ) (rates : Fin 3 → MixedInverseRates) (raw : NativeGridSeedCosts)\n    (U V Z : MixedPhysicalWeight κ n M) (means : Fin cnt → QuarticMeanField n M)\n    (source : SpatialNormalMeanSources (q := q) stress βbasis basis site phase wave r m rates raw\n      (0 : Fin 2).castSucc cnt means 0) :\n    let L := site.withMaterialPhases phase wave\n    let win : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩\n    let params := pricedGridParameters (κ := κ) (q := q) stress βbasis basis site.atlas win r m rates raw\n    let grade := quarticFeedbackBase m (nativeGridFeedbackDepth n r) (0 : Fin 2).castSucc\n    let C : ℝ≥0 := ((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient\n    let value : ι → E n → ℝ := fun _ _ ↦ (C : ℝ) * L.δ ^ (-3 / 2 : ℝ)\n    let error : ι → E n → ℕ → ℝ := fun _ _ _ ↦\n      (raw.meanError 0 : ℝ) * site.amplitude ^ (1 + 1 / 8 : ℝ)\n    site.exponent = blockExponent r + 2 * params.β → (raw.mean 0).loss = 0 →\n      C ≤ raw.meanMovement 0 →\n      (∀ a z, z ∈ L.obs a → ∀ k ≤ grade, ∀ u t : E n,\n        ∃ (continuum : E n → ℝ) (left right : ℝ),\n          left + right ≤ error a z k * (‖u‖ * ‖t‖) ∧\n          Nonempty (QuarticComponentJet (fun y ↦\n            (mixedChartLift L U V Z (0 : Fin 2).castSucc).formalMean a (L.chart a) u t y - continuum y)\n            z k L.δ left) ∧\n          Nonempty (QuarticComponentJet (fun y ↦ continuum y - quarticPacketComponent (L.chart a) u t\n            (linearStrain (I := 𝓘(ℝ,E n)) L.slope L.G (finiteNormalMean Finset.univ means).field) y)\n            z k L.δ right)) →\n      MaterialGridMeanData (q := q) stress βbasis basis site phase wave r m rates raw U V Z\n        (0 : Fin 2).castSucc",
+        "new_imports": [],
+        "new_private_headers": [],
+        "dag": [
+          {
+            "id": "broad.same_purchased_movement",
+            "needs": [
+              "same original source0",
+              "broad_movement_bound",
+              "same pricedGridParameters/raw/width",
+              "raw.mean0.loss=0",
+              "C≤raw.meanMovement0"
+            ],
+            "gives": "The actual value function pays both movement and the original broad paidPosition field. Neither raw nor the already selected h is changed."
+          },
+          {
+            "id": "broad.real_observer_certificates",
+            "needs": [
+              "source0.owner/rank/chart/support/germ/kernel",
+              "L.G smooth by original rescaling",
+              "existing native maximal charts and target inclusion",
+              "exists_observer_normal_readings_of_placed"
+            ],
+            "gives": "At each observation, original summands have the existing typed readings on one genuine common open window."
+          },
+          {
+            "id": "broad.same_physical_error",
+            "needs": [
+              "NormalMeanReading.eq_strain",
+              "finite_normal_mean_strain on the same inverse-chart tangent slots",
+              "the supplied second physical QuarticComponentJet"
+            ],
+            "gives": "On the common window actual finite strain equals the sum of those reads. Restrict only the second jet to its own window intersected with that window; ContDiffWithinAt.congr_of_mem, EqOn.iteratedFDerivWithin and restrict_bound preserve exactly the same k, δ and right fee. The first physical jet and the same continuum are unchanged."
+          },
+          {
+            "id": "broad.exact_error_payment",
+            "needs": [
+              "original h>0",
+              "Real.sq_sqrt",
+              "Real.rpow_add and rpow_one"
+            ],
+            "gives": "The fixed error is raw.meanError0*h^(1+1/8). Multiplication by the original broad (sqrt h)^2 gives raw.meanError0*h^(2+1/8) by equality. No extra paidError input or new parameter selection."
+          },
+          {
+            "id": "broad.existing_record",
+            "needs": [
+              "MaterialGridMeanData.of_spatialNormalSources",
+              "Fin.castSucc injectivity for l.castSucc=0.castSucc",
+              "previous four items"
+            ],
+            "gives": "Call the existing constructor with cnt, means, value and error literally. All four projections reduce to the original inputs; its original materialGridMeanJets_of_normalSources consumer supplies the higher derivative field."
+          }
+        ],
+        "scope": "One direct broad i=0 constructor in existing MTJ; original same raw/source/l=0/width. S is Type as required by the original active predicate and export34; all other stated universes are retained.",
+        "retained_physical_inputs": "The two actual QuarticComponentJet proofs for formalMean−continuum and continuum−the same finite mean's actual linear strain, with one common continuum and their true summed fee. This does not assume or manufacture the global theorem, select replacement fields or nodes, or discharge the C positive Taylor and quadrature estimates.",
+        "field_identity": "The new def returns the existing of_spatialNormalSources; cnt, means, value and error are its literal first fields, so their projections are definitionally the original values.",
+        "price_order": "The original book must already reserve the export30 coefficient before P/h are selected. This consumer changes neither book nor h.",
+        "native_status": "No additional native run; all 34 current exports remain unverified after the earlier upstream failure.",
+        "roles": {
+          "proof": "Full literal broad-record constructor after freeze",
+          "reuse_bridge": "Same-source APIs, fixed error payment and definitionally preserved fields",
+          "audit": "Independent original price/quantifier and exact same-field error review"
+        }
+      },
+      "original_material_grid_cover_inventory": {
+        "status": "Reuse inventory only; no new cover lemma or source producer claimed.",
+        "pin": "f34b6cf389f257350680138728526d412300a6ae",
+        "reuse": [
+          "PhysicalMaterialGridGeometry.physicalGridSourceBody_ball covers the full tsupport image.",
+          "physicalGridMask_tsupport places each body inside K_i=(L.chart i)''tsupport(atlas.part i), independent of b.",
+          "Mathlib lebesgue_number_lemma_of_metric on actual early material open covers and the finite original atlas.",
+          "PhysicalPricedGridInputs.exists_priced_grid_spacing keeps the same pricedGridParameters/raw while accepting the earlier chosen fraction and pricedGridAmplitudeCap.",
+          "materialGridFraction can use positive min(atlas.radius,λ) to pay both old observation buffer and material Lebesgue radius."
+        ],
+        "remaining": [
+          "The original producer must cover every K_i before h with actual same-G material models, full columns, labels and the required sign/strength data.",
+          "A cover selected only after h gives a late Lebesgue radius and cannot change the purchased h/cap.",
+          "Domain containment alone does not give the separate #29 supported condition cut=0 outside D.support; choose genuinely covering inner support windows or retain the original H.supported proof.",
+          "The full box contains empty bodies. A literal full-grid assignment needs real templates available even there; one cannot infer a template from an empty K_i cover. Nonempty-cell indexing can instead use #31 and the original zero omitted partition terms if actually implemented.",
+          "Existing C71 signed-ball and Installation nested chart domains are local consumers of already supplied material/signed data, not the early full-material cover producer."
+        ]
       }
     }
   ],
