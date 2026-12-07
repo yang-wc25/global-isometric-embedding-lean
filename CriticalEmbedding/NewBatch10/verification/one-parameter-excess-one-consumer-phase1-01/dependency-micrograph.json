@@ -1,0 +1,95 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.phase1.micrograph.v1",
+  "claim": 7474497291,
+  "private_namespace": "CriticalEmbedding.NewBatch10",
+  "declaration": {
+    "bytes": 766,
+    "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+    "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+  },
+  "declaration_body": false,
+  "input_contract": "Independent Type* spaces X and F, exactly six real normed/finite-dimensional instances, finrank X = finrank F + 1, arbitrary jointly open S, the same joint C∞ map f, total derivative surjective only at bad zeros; same AE parameter a before every x. P is the original Fin 1 → ℝ with its original volume.",
+  "nodes": [
+    {
+      "id": "P1.1",
+      "needs": [
+        "frozen P1 head",
+        "regular_level_local_graph",
+        "rank-nullity"
+      ],
+      "goal": "Define R={(a,x)∈S | f(a,x)=0 and material derivative not surjective}. At each z₀∈R obtain K=ker Df(z₀), open V,W, g:K→P×X, g''W=V∩f⁻¹'{0}, z₀∈V, and finrank K=2.",
+      "checks": "Use hsur at z₀; dimK+dimF=dim(P×X)=1+dimX. No equivalence P≃K because their dimensions differ."
+    },
+    {
+      "id": "P1.2",
+      "needs": [
+        "P1.1"
+      ],
+      "goal": "Set B=W∩g⁻¹'R and q=fst∘g. Prove ambient ContDiffAt ℝ 2 q u for every u∈B.",
+      "checks": "Use joint C∞ graph on the open W; do not weaken its producer to C² or assume q smooth without the actual composition."
+    },
+    {
+      "id": "P1.3",
+      "needs": [
+        "P1.1",
+        "P1.2"
+      ],
+      "goal": "For u∈B at z=g u, identify T=Dg(u), L=Df(z), L.comp T=0, slice derivative=L.comp inr, Dq(u)=fst.comp T, and L surjective.",
+      "checks": "Reapply hsur at the moving bad point z. The zero composition germ uses open W and the forward graph-image inclusion. No Dg injectivity or g 0=z₀."
+    },
+    {
+      "id": "P1.4",
+      "needs": [
+        "P1.3",
+        "same-file original ER4",
+        "surjective_of_nonzero_of_finrank_eq_one"
+      ],
+      "goal": "Prove Dq(u) not surjective via ER4, then Dq(u)=0 from finrank(P)=1.",
+      "checks": "Use the exact root private ER4 declaration/proof and CLM-to-linear-map coercion. This implication does not extend to p≥2."
+    },
+    {
+      "id": "P1.5",
+      "needs": [
+        "P1.1",
+        "P1.2",
+        "P1.4",
+        "same-file plane_scalar_critical_endpoint"
+      ],
+      "goal": "Invoke the original private scalar endpoint on K, B and q to obtain volume(q''B)=0. The reverse graph coverage gives fst''(R∩V)⊆q''B, hence local nullity.",
+      "checks": "No caller-supplied scalar/Sard/nullity premise. R/B/images need not be measurable. No parameter or source Haar transport."
+    },
+    {
+      "id": "P1.6",
+      "needs": [
+        "P1.5",
+        "avoidance_image_null_of_locally_null"
+      ],
+      "goal": "Obtain volume(fst''R)=0 and the original AE a, ∀x conclusion.",
+      "checks": "Retain all zero fibers and the same parameter. Empty S and zero-dimensional F stay in the contract."
+    },
+    {
+      "id": "P1.7",
+      "needs": [
+        "P1.6",
+        "native-verification-plan.json",
+        "actual coordinator entry"
+      ],
+      "goal": "Actual strict compilation and independent full same-file type/axiom review for all nine private declarations, followed by later project/Lake integration where applicable.",
+      "checks": "No results supplied in phase one. A source graph, external service notice, successful data decoder, or source review cannot discharge this node."
+    }
+  ],
+  "ownership": "Reference geometry, relative collars, positive-rank/general Sard and final Theorem1 assembly retain their existing owners; this is only the explicitly registered P=Fin1 private consumer.",
+  "status": {
+    "scope": "Phase one for a private same-file integration consumer only; no new P1 body.",
+    "historical_accepted": 107,
+    "new_accepted": 0,
+    "new_canonical_Lean": 0,
+    "new_public_names": 0,
+    "B10_new_native_submissions": 0,
+    "B10_new_shared_lock_calls": 0,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  }
+}

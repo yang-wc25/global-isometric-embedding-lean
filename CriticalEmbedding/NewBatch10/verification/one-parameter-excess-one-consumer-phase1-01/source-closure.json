@@ -1,0 +1,208 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.phase1.explicit-source-closure.v1",
+  "observed_utc": "2026-12-07T06:58:02.163677+00:00",
+  "source_only": true,
+  "roots_in_fixture_header_order": [
+    "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "GlobalEmbedding.Offline.TaylorAlongLine",
+    "Mathlib.Topology.MetricSpace.HausdorffDimension",
+    "Mathlib.Order.Disjointed",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Analysis.Normed.Operator.Prod",
+    "GlobalEmbedding.Paper.RegularLevelLocalGraph"
+  ],
+  "entry_directives": 16,
+  "roots_legacy_ordinary": true,
+  "prefix_fixture": "Parsed only the old import prefix plus two imports and an open token. No combined proof file was created.",
+  "scope": {
+    "reached_external_modules": 2819,
+    "package_counts": {
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 72,
+      "globalEmbedding": 3,
+      "importGraph": 35,
+      "mathlib": 2536,
+      "plausible": 13,
+      "proofwidgets": 10
+    },
+    "explicit_edges_with_multiplicity": 8466,
+    "edges_pointing_to_external_modules": 7919,
+    "edges_pointing_to_sysroot": 547,
+    "distinct_explicit_sysroot": 204,
+    "old_scalar_edges": 8460,
+    "entry_directives_excluded_from_edge_count": true
+  },
+  "source_set": {
+    "bytes": 211822,
+    "git": "c16ca545a1d829c0de38446edc35e2202c70d137",
+    "sha256": "0b79cd321d8f2c59ae656dd654a2d8df5453e39b176bb797886ad0dcec29c78c"
+  },
+  "prior_scalar": {
+    "modules": 2817,
+    "source_set": {
+      "bytes": 211657,
+      "git": "1069fece56aa09658317dcdc9a8a12a338446953",
+      "sha256": "4c7b7544a86b9113b2892a0b808f53ed4daece917bfc14a90161de112d84c3f9"
+    },
+    "full_header_graph": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/root-header-scan-01/header-graph.json",
+      "bytes": 2955264,
+      "git": "d5b0a7be0125db224b634d05062a58afa3966435",
+      "sha256": "0fd97b6287e1320140a95c73a227befa40daaccbbf0806735e8a34721df8f762"
+    }
+  },
+  "new_nodes": [
+    {
+      "name": "Mathlib.Analysis.Normed.Operator.Prod",
+      "source": {
+        "bytes": 7276,
+        "git": "0184b323e97f097fb4587f3de88a49fd879f7461",
+        "sha256": "c1c71d5a7c684ecc2c918aa09b9f3bf076aa46808c98d070c67419d287a8352e"
+      },
+      "package": "mathlib",
+      "path": "Mathlib/Analysis/Normed/Operator/Prod.lean",
+      "modern": true,
+      "prelude": false,
+      "direct_edges": [
+        {
+          "form": "public",
+          "child": "Mathlib.Analysis.Normed.Operator.Bilinear",
+          "line": 8,
+          "old_child_source": {
+            "bytes": 24642,
+            "git": "756ecf959ff2430a658240b409efae3654e464fe",
+            "sha256": "5c4b2d1576adb8fb6637c468c928c82c5a5b9314da1d28664dc856cdfc27a701"
+          }
+        },
+        {
+          "form": "public",
+          "child": "Mathlib.Topology.Algebra.Module.Equiv.Prod",
+          "line": 9,
+          "old_child_source": {
+            "bytes": 6520,
+            "git": "2e29019b4cca9476300af358b99228c31a60a27d",
+            "sha256": "af55692041ba48241bad31bb7e9bba9fad5bd1b8ae2d0dca9d6ee660c23bd5f1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GlobalEmbedding.Paper.RegularLevelLocalGraph",
+      "source": {
+        "bytes": 7098,
+        "git": "47549bd8825463e0667aebfefadf76709de97932",
+        "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+      },
+      "package": "globalEmbedding",
+      "path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "modern": false,
+      "prelude": false,
+      "direct_edges": [
+        {
+          "form": "ordinary",
+          "child": "Mathlib.Analysis.Calculus.Implicit",
+          "line": 1,
+          "old_child_source": {
+            "bytes": 26519,
+            "git": "6c2c4a59ebd7f881cda286d6ee9091e25811c678",
+            "sha256": "48af4b857719364e1475aca041a9c0f0e807837ecde78017f6886020d51d371a"
+          }
+        },
+        {
+          "form": "ordinary",
+          "child": "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "line": 2,
+          "old_child_source": {
+            "bytes": 48056,
+            "git": "c36d516222b580b03d899cddcf972f6447575dc9",
+            "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd"
+          }
+        },
+        {
+          "form": "ordinary",
+          "child": "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+          "line": 3,
+          "old_child_source": {
+            "bytes": 8467,
+            "git": "3d28085d3bc1ee2b54d19cb0f956f67985aed896",
+            "sha256": "d6edae626a8205d182331f687c486cf0ad760047f8e2c4fc7cc448344d396f8a"
+          }
+        },
+        {
+          "form": "ordinary",
+          "child": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+          "line": 4,
+          "old_child_source": {
+            "bytes": 19652,
+            "git": "df7fee03d9459669352f630d7631741e9f96314c",
+            "sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54"
+          }
+        }
+      ]
+    }
+  ],
+  "global_fixed_leaf": {
+    "repo": "yang-wc25/global-embedding-lean",
+    "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "root_git_tree": "4af74e0c89804e909b502f78fc5934eafacaaeb1",
+    "regular_member": "yang-wc25-global-embedding-lean-3f5c2a6/src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+    "archive_file_mode": "0o664",
+    "tar": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/globalEmbedding-3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b.tar.gz",
+      "bytes": 5198422,
+      "git": "e9c27b0b0c94fa55c32cbf96d7a6d6a668238b1f",
+      "sha256": "31464bb9d0b3cba34af49d255bd0ce25d9be265396f33286bd1246ccbed9ded7"
+    },
+    "archive_receipt_source": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/materialization-record.json",
+      "bytes": 1273953,
+      "git": "8a2ac17cf20f864e0b02e8cfcbd21c1a7dccb1f5",
+      "sha256": "a9eba645d00f964f31763d151f5e4965a97088ddda94d438c4c6ccd10b4b90a3"
+    },
+    "comparison": "The one regular member read equals the previously independently verified fixed-commit Git leaf and SHA-256. The tarball identity and root tree are bound to the earlier package receipt. No tree-wide payload extraction in this review."
+  },
+  "implicit_core": {
+    "explicit_204": {
+      "bytes": 4712,
+      "git": "18d76779346c8c87399e25480d237d75d5deb0e6",
+      "sha256": "06eb06716c661d8ec71cf5f42d52ec88b0f439da771af66fd53b3b12fd513abd"
+    },
+    "prior_core_table": {
+      "path": "/workspace/scratch/c07-recovery-20261207/r13-core-implicit-init-01/actual-core-source-and-ilean-1656.jsonl",
+      "bytes": 960463,
+      "git": "5fe621c6ecc613b08aa05b6c53ee483ec45b7469",
+      "sha256": "fec80bb697e50b5695ba4a11be7824fe935da9a3d306030af617db3ec14f19a8"
+    },
+    "source_graph_existing_cores_reached_without_implicit_Init": 1505,
+    "added_by_implicit_Init": 151,
+    "including_implicit_Init": 1656,
+    "sorted_names": {
+      "bytes": 44831,
+      "git": "7d998b72be747af68439b9e79aa0b1e26091e31f",
+      "sha256": "0cbed20f8987c56b6fa5e60393b77043b64e74945c76afb3dd17e8161a57ea97"
+    },
+    "rule": "All reached external headers omit prelude. Traverse the stored actual core import graph from the 204 named frontier plus Init; compare the sorted result bytewise to the independently recorded 1656. This is a source/core-name result."
+  },
+  "parser": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/root-header-scanner.py",
+    "bytes": 13315,
+    "git": "472f52b20053ca68ca67ac69bb7f0f6381e29ad5",
+    "sha256": "a04794dc9de0a0987439fe55cc9d384ec2b2060abc5676131907d07009681d5f"
+  },
+  "source_pin_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "compiler_pin": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "raw_cache_artifacts_read": 0,
+  "lean_lake_calls": 0,
+  "new_implementation": false
+}

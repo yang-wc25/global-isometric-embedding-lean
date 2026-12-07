@@ -1,0 +1,70 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.future-native-contract.v1",
+  "state": "PLAN_ONLY_NO_NEW_P1_BODY_OR_COMMAND",
+  "phase_release": "Root must publish this exact phase-one packet on current main using expected_sha and force=false. Both root and the original independent reviewer must then freshly GET every published body and full owner trees. Only afterwards may root release implementation of the exact 766-byte header.",
+  "assembly": "Use assembly-recipe.json verbatim: delete exactly four old query lines reversibly; insert the two declared imports at byte 675; preserve all seven scalar and the ER4 proof bytes and scopes; append the new private P1 consumer. Strict source has no queries. The independent query file contains identical declaration/proof bytes and separately recorded query delimiters, not imports of old private names.",
+  "strict": {
+    "future_source": "OneParameterExcessOneChecks.lean.source.txt",
+    "flags": [
+      "-j1",
+      "-DwarningAsError=true",
+      "-Dpp.maxSteps=2000000"
+    ],
+    "root": "A fresh exact producer module root in the coordinator's physically isolated current generation",
+    "output": "Explicit -o to a previously absent artifact in its allowed producer output root; require actual normal exit 0, complete empty stdout and stderr, and a nonempty newly produced object bound to exact source, command, compiler and imported providers.",
+    "actual_command": null,
+    "actual_exit": null,
+    "actual_stdout": null,
+    "actual_stderr": null,
+    "actual_object": null
+  },
+  "independent": {
+    "future_source": "OneParameterExcessOneAudit.lean.source.txt",
+    "settings": [
+      "pp.all=true",
+      "pp.universes=true",
+      "pp.privateNames=true",
+      "pp.deepTerms=true",
+      "pp.maxSteps=2000000"
+    ],
+    "queries_in_order": [
+      "ScalarEndpointSourceReview.small_holder_on_ball",
+      "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+      "ScalarEndpointSourceReview.compact_small_holder_bound",
+      "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+      "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+      "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+      "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+      "not_surjective_fst_comp_of_not_surjective_slice",
+      "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one"
+    ],
+    "per_name": "One full #check @... with all implicit arguments/universes and one #print axioms after restoring normal pretty printing. Compare the actual complete type to its frozen signature and the actual statement; accept an empty axiom list or a subset of propext, Classical.choice, Quot.sound only. No prefilled private kernel name or full type.",
+    "execution": "An independent fresh same-body source context that cannot resolve the new theorem from a producer object. No -o into the producer output. Actual search roots, symlinks and source/object first providers must be frozen and checked; --root/no-o alone is not filesystem isolation.",
+    "actual_type_outputs": null,
+    "actual_axiom_outputs": null,
+    "actual_exit": null
+  },
+  "input_reuse": {
+    "external_modules": 2819,
+    "external_source_list": "source-set-2819.tsv",
+    "core_source_ilean_reuse": 1656,
+    "GlobalEmbedding_modules": 3,
+    "graph_boundary": "Source closure only, not resolved runtime providers. Current external source data and saved graph identities are recorded in source-closure.json. No parallel toolchain, source redownload, alternate cache writer or fabricated git checkout."
+  },
+  "queue": "B10 submits no further commands to the old domain. TB01 alone owns the explicitly registered current-generation foreground entry (Issue7474637816); its registration describes init/cache/direct but supplies no B10 execution grant. Its then-frozen 45-command batch is distinct. Further B10 work needs an explicit coordinated slot on that entry, not an extra lock or runtime.",
+  "new_external_observation": "Issue7474700740 and Issue2 comment7474694343 report a separate pre-existing owner-hosted Colab run of the old ER4 source/query at commit472338c651e37b36035facacd360919800d977d0. This phase-one packet does not submit a request, launch an automation, run a service, or treat that notice as a strict P1 result. Full raw ER4 receipt/type/axiom and provenance review is a separate task in progress.",
+  "later_gates": "Direct elaboration alone is not the required end-to-end lake build. No main theorem acceptance until its exact original statement and all dependencies pass actual lake build and actual standard-axiom-only printing.",
+  "status": {
+    "scope": "Phase one for a private same-file integration consumer only; no new P1 body.",
+    "historical_accepted": 107,
+    "new_accepted": 0,
+    "new_canonical_Lean": 0,
+    "new_public_names": 0,
+    "B10_new_native_submissions": 0,
+    "B10_new_shared_lock_calls": 0,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  }
+}

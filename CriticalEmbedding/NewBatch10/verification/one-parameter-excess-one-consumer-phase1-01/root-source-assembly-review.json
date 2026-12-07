@@ -1,0 +1,105 @@
+{
+  "schema": "B10.ER4.P1.phase1.root.source-reuse.v1",
+  "utc": "2026-12-07 07:02:53 UTC",
+  "declaration": {
+    "bytes": 766,
+    "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+    "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+  },
+  "scalar_original": {
+    "bytes": 17136,
+    "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+    "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+  },
+  "query_deletions": [
+    [
+      15477,
+      15521
+    ],
+    [
+      15521,
+      15571
+    ],
+    [
+      17020,
+      17059
+    ],
+    [
+      17059,
+      17104
+    ]
+  ],
+  "deleted_bytes": 178,
+  "clean_scalar": {
+    "bytes": 16958,
+    "git_sha": "958468009d3a89165efe49a88aa87dd30c49be6f",
+    "sha256": "4d25e19496ccd599edb4e27244ca686f80a588522ceda819324b14ca2fce614e"
+  },
+  "reverse_query_insertion_exact": true,
+  "er4_original": {
+    "bytes": 1109,
+    "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+    "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+  },
+  "er4_split_join_exact": true,
+  "old_header_bytes": 675,
+  "added_import_bytes": 97,
+  "only_header_fixture_bytes": 772,
+  "direct_roots": [
+    "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "GlobalEmbedding.Offline.TaylorAlongLine",
+    "Mathlib.Topology.MetricSpace.HausdorffDimension",
+    "Mathlib.Order.Disjointed",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Analysis.Normed.Operator.Prod",
+    "GlobalEmbedding.Paper.RegularLevelLocalGraph"
+  ],
+  "old_source_graph": "Reused the complete 2955264-byte root graph from the independently decoded and published 63-original bundle; its Git d5b0a7be0125db224b634d05062a58afa3966435 was rehashed before parsing. No fresh full-source rescan is claimed.",
+  "source_closure": {
+    "modules": 2819,
+    "edges": 8466,
+    "external_edges": 7919,
+    "core_edges": 547,
+    "core_names": 204,
+    "packages": {
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 72,
+      "globalEmbedding": 3,
+      "importGraph": 35,
+      "mathlib": 2536,
+      "plausible": 13,
+      "proofwidgets": 10
+    },
+    "entire_two_column_table": {
+      "bytes": 211822,
+      "git_sha": "c16ca545a1d829c0de38446edc35e2202c70d137",
+      "sha256": "0b79cd321d8f2c59ae656dd654a2d8df5453e39b176bb797886ad0dcec29c78c"
+    }
+  },
+  "new_sources": "Actual full Operator.Prod and fixed RegularLevelLocalGraph text identities checked; two/four listed imports matched their actual lines and old target source hashes. New GE leaf matched the already verified fixed tree and this turn's full primary GET. Definitions/independent roles separately read the existing tar member.",
+  "core_boundary": {
+    "bytes": 4712,
+    "git_sha": "18d76779346c8c87399e25480d237d75d5deb0e6",
+    "sha256": "06eb06716c661d8ec71cf5f42d52ec88b0f439da771af66fd53b3b12fd513abd"
+  },
+  "core_1656": "The entire 204-name boundary is byte-identical to the root's actually traversed scalar frontier. Reuse the prior actual 1656-row/6772-edge source and ilean traversal with implicit Init and its 44831-byte final list; no second facet read or runtime claim.",
+  "compiled_source_created": false,
+  "new_p1_proof_written": false,
+  "new_native": 0,
+  "new_lock": 0,
+  "new_acceptance": 0,
+  "status": "REGISTERED_PHASE_ONE_NO_BODY",
+  "claim": 7474497291,
+  "Theorem1": "OPEN"
+}

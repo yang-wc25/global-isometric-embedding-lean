@@ -1,0 +1,30 @@
+-- UNCOMPILED OFFLINE DRAFT
+import Mathlib.Analysis.Normed.Operator.Prod
+
+private theorem not_surjective_fst_comp_of_not_surjective_slice
+    {P : Type*} {X : Type*} {K : Type*} {F : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup K] [NormedSpace ℝ K]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (T : K →L[ℝ] P × X) (L : P × X →L[ℝ] F)
+    (hzero : L.comp T = 0) (hL : Function.Surjective L)
+    (hbad : ¬ Function.Surjective (L.comp (ContinuousLinearMap.inr ℝ P X))) :
+    ¬ Function.Surjective ((ContinuousLinearMap.fst ℝ P X).comp T)
+  := by
+  intro hproj
+  apply hbad
+  intro y
+  obtain ⟨u, hu⟩ := hL y
+  obtain ⟨k, hk⟩ := hproj u.1
+  change (T k).1 = u.1 at hk
+  have hker : L (T k) = 0 :=
+    congrArg (fun A : K →L[ℝ] F ↦ A k) hzero
+  have hdiff : ((0 : P), u.2 - (T k).2) = u - T k := by
+    apply Prod.ext
+    · change 0 = u.1 - (T k).1
+      rw [hk, sub_self]
+    · rfl
+  refine ⟨u.2 - (T k).2, ?_⟩
+  change L (0, u.2 - (T k).2) = y
+  rw [hdiff, L.map_sub, hker, sub_zero, hu]

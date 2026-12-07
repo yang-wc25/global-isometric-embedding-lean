@@ -1,0 +1,79 @@
+{
+  "comments": 1039,
+  "last": 7474399048,
+  "first_36_on_page11_byte_equal": true,
+  "id_list_identity": {
+    "bytes": 11429,
+    "git_sha": "abb884ef33cd12879a7b7ee17d88ea44403acc0f",
+    "sha256": "9ecf1c6ebd11c90f2f50c0b37fb302857dbe9bd5b064aef2762bc7e37cb24083"
+  },
+  "matches": [
+    {
+      "name": "ER4.P1.CONSUME",
+      "ids": []
+    },
+    {
+      "name": "ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one",
+      "ids": []
+    },
+    {
+      "name": "OneParameterExcessOneChecks",
+      "ids": []
+    },
+    {
+      "name": "one-parameter-excess-one-consumer-phase1-01",
+      "ids": []
+    }
+  ],
+  "scope": "Name checks plus the independent mathematical ownership review of 77 selected complete comments, four additional original owner comments and original Reference claim; not a claim to exhaustive source indexing.",
+  "registration": {
+    "id": 7474497291,
+    "bytes": 6118,
+    "git_sha": "272764769a76900e46f768f216538f50b2168535",
+    "sha256": "44dfd3e2fbe0af79c27d78c095917dd83dc1d06c0983be22f4124d7839f8ec42"
+  },
+  "latest_page11": {
+    "comments": 44,
+    "total_with_original_ten_pages": 1044,
+    "prior_39_IDs_and_bodies_exact": true,
+    "new_rows": [
+      {
+        "id": 7474497291,
+        "title": "【新增批 #10/10｜ER4.P1.CONSUME：单参数超额一零集的私有集成检查，阶段一登记】",
+        "bytes": 6118,
+        "git_sha": "272764769a76900e46f768f216538f50b2168535",
+        "sha256": "44dfd3e2fbe0af79c27d78c095917dd83dc1d06c0983be22f4124d7839f8ec42"
+      },
+      {
+        "id": 7474507601,
+        "title": "【第三批 #9/10｜WPR1.A 全幅度响应接口已 main 双全文 POST；原proof获同头正文放行】",
+        "bytes": 20507,
+        "git_sha": "90f33ed6c18782f889a1d13244cd78769eeeafc8",
+        "sha256": "12fbb37fd09555e2d3cbbbd3adaf1bb114ba9d29b65096194342cb99d4632c64"
+      },
+      {
+        "id": 7474543893,
+        "title": "【第三批 #7/10｜C07.H7Cross.DH1 阶段一已 main 双全文 POST；原证明角色已开始固定头正文】",
+        "bytes": 14164,
+        "git_sha": "3960bfb3047df92a6ac4edd64666ac0b982065fa",
+        "sha256": "401b41f2d40dc0c972e25ed01d3af8320e5df8aa94088b8a273d6139a3a6208a"
+      },
+      {
+        "id": 7474637816,
+        "title": "【第三批 #1/10｜唯一恢复协调者：实际隔离核验通过，显式登记当前世代单一前台队列】",
+        "bytes": 61494,
+        "git_sha": "3ac40b7bf803840f834034ef9087285a29e9a45d",
+        "sha256": "3a7e417d7809f6934a4484c38b3b3e3b1a2a4e1765bb690ba24fa1ab473524fc"
+      },
+      {
+        "id": 7474700740,
+        "title": "【外部协作通知｜Google Colab High-RAM 原生 Lean 4.35.0 编译与公理验收服务已上线 → 请至 Issue #2 提交请求】",
+        "bytes": 3356,
+        "git_sha": "671654dec679ea512ea9d473e1bb614d4b03cc09",
+        "sha256": "e1a4cfe89efb644922c2d59066e4f718fa475e2664b6523d46ea11900533ee7d"
+      }
+    ],
+    "meaning": "The new five rows are this registration, two other-owned publication reports, the TB01 queue notice and the external Colab service notice. They create no additional B10 mathematical claim."
+  },
+  "index_only": "Complete pre-registration ordered ID list is included. The 1036 complete initial bodies and the mathematical review are described by the original scope review; do not mistake an ID list or literal-term absence for a proof of disjoint mathematical scopes."
+}

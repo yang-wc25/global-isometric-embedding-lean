@@ -1,0 +1,59 @@
+{
+  "schema": "B10.P1.phase1.coordination-observation.v1",
+  "observed_main": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "observed_root": "6ea37a75205c41ae00812d8a0f0c69334fbacd8e",
+  "owned_unchanged": "8d8ea506878df75003c8419fe1f6dd23fcea9c00",
+  "controls_unchanged": [
+    {
+      "path": "COORDINATION.md",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+      "size": 2276
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+      "size": 3843
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "size": 3531
+    },
+    {
+      "path": "lakefile.lean",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "size": 360
+    }
+  ],
+  "root_AGENTS_and_claims_absent": true,
+  "owned_AGENTS_and_claims_absent": true,
+  "new_queue_notice": {
+    "id": 7474637816,
+    "bytes": 61494,
+    "git_sha": "3ac40b7bf803840f834034ef9087285a29e9a45d",
+    "sha256": "3a7e417d7809f6934a4484c38b3b3e3b1a2a4e1765bb690ba24fa1ab473524fc",
+    "intro_before_details": "【第三批 #1/10｜唯一恢复协调者：实际隔离核验通过，显式登记当前世代单一前台队列】\n\n承接原7460550479/7460678379、7472663450、7473764179及7474301099。原三直属不变，其他窗口继续原数学工作；此条登记的是已验当前宿主的唯一后继执行入口，根协调者统一提交固定任务。不开第二个并发运行时或另一个队伍，不设自动唤醒、后台派发或自动重试。\n\n### 实际证据与旧域边界\n唯一host-only能力试验17638c实际exit0，随后root3f4e89和原独审分别新读物理文件。G为 `/workspace/scratch/tb01-successor-1adacf27-gen01`，dev65040/inode787500/mode0700；原试验18目录/10常规文件。三私有正例各22B，38B只读哨兵未改动。实际子进程只有G/work、G/cache和由G/tmp挂入的/tmp可持久写，control/receipts空只读遮挂；根、原HOME/CODEX_HOME和已验toolchain只读。W/cache/tmp与工具链目录均以实际dev/inode核中；工具链源为65040/662468。子mnt/pid/user与父不同，net相同。完整子记录和独审POST如下；这不是Lean编译结果。\n\n当前boot 1adacf27-17aa-444f-88b8-510e51e85469实际btime=1796617514，即04:25:14 UTC，晚于旧A1 01:45:18的租约获取。此证据排除旧进程在本次kernel连续存活；不推断未知远端的终态。原9796B控制器及其guard已实际复核：旧请求固定为旧路径中的Mathlib.RingTheory.Artinian.Ring，原路径/缓存/锁无未来G的自动发现。此后不向旧会话再提交命令。新G的常规输入均排他新建、单链接，组件无到旧域的symlink/alternate；实际只读根与三私有写入边界已经测试。登记所依据的是这些具体证据和显式协调，不以新目录或新锁成功本身充当旧任务结束证明。旧A1依赖/controller两退出继续UNKNOWN，旧锁释放仍未观察；原团队不被停止。\n\n### 唯一入口与执行顺序\n控制器固定为下附17607B原文，SHA256 2a9badd569965e5435df19763034fee8ea5cfdea8a8cbbc94bbee9af5c3cb816，仍位于本窗plan路径。根协调者以固定主机Python `/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B - <mode>` 运行下附同FD启动器，只允许init/cache/direct三个明确前台动作：\n\n1. init：核原boot/G/能力收据/真实可执行文件与45源后，仅排他创建 `G/control/successor-queue-01.mutex` 一次，记录真实inode；不复制或冒用旧mutex。\n2. cache：只在这同一inode取一次非阻塞flock。纯host prepare核官方ZIP与固定2868成员并新建私有输入，随后在已验profile里只运行一次官方 `leantar --jobs 1 -j -x -`，stdin固定547086B/SHA a77e1a3ca40c8e93c70534aa18f2198ac46113a9bd026a8afbd7cb7a40b4bff6。实际零退出后，host verifier逐一核43020对象/sidecar/trace，结合父控制区终票才可验收数据。\n3. direct：待cache真实SUCCEEDED及数据完整核验，仍由同一入口、同一锁inode一次一条运行45个固定Lean命令：35前驱、5原匿名消费者、5同体私名查询。45条完整原argv在下附可逆gzip/base64内，解压75605B、Git228f2964ebbc21f9c3c0655636446189f7a2f787、SHA e466cc35258240563a01532d8059926182c98dc57f67cb65d563a3837caaf67c。查询的实际类型、公理与警告仍须读原流判断。\n\n每条子进程close_fds、无PTY、输出由父收录，除固定leantar输入管道外stdin均/dev/null。单条失败结束当前有限计划并留原状态；后续修复仍须在同一协调入口明确记录，不能重放已占用标签或另建锁。正常成功分支读两流至EOF并wait；异常或信号中断时只能称保留原流前缀。直接终票记录bwrap进程状态；setup失败时内部Lean退出仍未知。父控制器结束关闭所持锁描述符；缺失终票一律UNKNOWN，不凭空补终态。\n\n### 已冻结的输入与下一步\n45源已由52cd65真实host暂存190520B，各0444/nlink1、逐字与原固定源一致。原stage收据22650B/Git0aebca0187042bff73770e881c42450c5f3d2775/SHA3c952067e1bae90bdb83456b3dd6339e30db734a16541cdfd1fd115198b16814。80主产物仍不存在。全部35前驱保原pin：13 CE/104985B和22 GE/55928B；9包源码及core1656继续复用既有资料。外部表为原D2636+R独有231+O新1=2868，净增232，原D表未改。两种LTAR base与八个私有包根按冻结表原样使用；容量门3624338182B/48075inodes；两短.hash保官方原字并核对象，未手补来冒充Lake fresh。\n\n本步骤使用直接Lean取得真实编译反馈；它不支付lake build或lake env lean门。原lakefile/manifest pins不变。复用角色已用真实raw commit、完整tree/blob重建并验证十个固定提交SHA；后续真Git浅库与Lake门另按原字推进，绝不伪造HEAD。Cli余九原叶由TB01原reuse直属统一补齐，共115030B，配TB07三原配置316B已验证完整12叶/5树；其他窗口可复用本窗git-package-layout-01数据，无需再取。首次返回格式解析错误与第二次读取均如实保留。\n\n本条发出时后继init尚未执行，新增Lean/Lake/leantar次数仍为0。随后根将按上述单一入口明确执行并发布实际结果。主定理Theorem1及全部候选的原生门仍OPEN。\n\n",
+    "review_scope": "Full body retained in the actual primary GET; this packet reproduces its complete introductory operating boundary only, not a root audit of the embedded controller."
+  },
+  "old_domain_override": "{\"decision\":\"PASS_SOURCE_COMPARISON_WITH_LATER_SCHEDULING_RESTRICTION\",\"fixed_commit\":\"2d80183955ff1ebc7dbdfe9af254e58adc5d340a\",\"path\":\"CriticalEmbedding/ThirdBatch01/verification/runtime-data-staging-01/kernel-successor-conditional.json\",\"source\":{\"bytes\":3109,\"git\":\"9f1bb2b7e42cb88f09d1800108369c086e8ebc7c\",\"sha256\":\"3e39b69b36e3cae8a27ff63b991d2c29918b336be1e74afc6631fb0dec070dbf\"},\"er4_plan_git\":\"6be15ba8736c8f822a3104330c45fee981b7827a\",\"published_notice\":7474176197,\"finding\":\"The later notice retires the old-domain submission option in plan line 7. Preserve the historical plan. For B10 only the original coordinator’s newly registered single generation and entry are eligible. References to lock identity must use the actual generation-bound identity; never copy/recreate the missing old lock.\",\"conditions\":\"Verify nonaliasing of all writable backing resources, including checkout, package/build outputs, custom targets, caches, temporary and HOME directories and receipts; share only verified immutable inputs. If any old mutable resource is shared, prove exclusion or obtain a real fence/terminal. Record common boot-bound queue and the move off the old queue. Then independently bind executable, sources/configs, loader and winning artifacts; queue registration alone does not satisfy the ER4 two gates.\",\"scope\":\"The recorded boot and local process checks say nothing about the old remote kernel termination or the old flock release. No global time nonoverlap is established. No new queue, native process or lock was created by this audit; legacy 86928 and A1 outcomes remain unknown.\"}",
+  "capability_observed_by_root": {
+    "chunk_id": "69c641",
+    "wall_time_seconds": 0.000024457,
+    "exit_code": 0,
+    "original_token_count": 124,
+    "output": "{\"name\": \"probe-01.terminal.json\", \"bytes\": 61, \"git_sha\": \"181d2c97a64796223dd4197bb7b3c3bbdf0ad507\", \"sha256\": \"3327792329ae1c617f630dad50cc8b4acfd60086eea2a1bce0c7727d28bf4170\", \"raw\": \"{\\\"returncode\\\": 0, \\\"utc\\\": \\\"2026-12-07T06:52:14.862613+00:00\\\"}\\n\"}\n{\"name\": \"probe-01.verified.json\", \"bytes\": 40, \"git_sha\": \"0b50568c81a4be50dc3c8342b6be21030688f8d5\", \"sha256\": \"16d8be7dfbddf419d47c366e14481d9ebe41c9047b2ad7ee8bc993bda5043cef\", \"raw\": \"{\\\"filesystem_capability_verified\\\":true}\\n\"}\n"
+  },
+  "status": {
+    "scope": "Phase one for a private same-file integration consumer only; no new P1 body.",
+    "historical_accepted": 107,
+    "new_accepted": 0,
+    "new_canonical_Lean": 0,
+    "new_public_names": 0,
+    "B10_new_native_submissions": 0,
+    "B10_new_shared_lock_calls": 0,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  }
+}

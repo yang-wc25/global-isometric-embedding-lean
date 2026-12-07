@@ -1,0 +1,151 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.phase1.byte-slice-recipe.v1",
+  "coordinate_rule": "All offsets refer to original UTF-8 bytes, interval [start,end), LF retained wherever not explicitly removed.",
+  "sources": {
+    "scalar": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/root-inputs/combined02.lean.txt",
+      "bytes": 17136,
+      "git": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    "er4": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/proof-er4-private-candidate-01/ER4SliceProjection.lean.source.txt",
+      "bytes": 1109,
+      "git": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+    }
+  },
+  "scalar_declarations_in_order": [
+    "small_holder_on_ball",
+    "eq_zero_of_arbitrarily_small_factor",
+    "compact_small_holder_bound",
+    "plane_scalar_twice_flat_endpoint",
+    "nonflatCurveLocalNull",
+    "plane_scalar_nonflat_critical_image",
+    "plane_scalar_critical_endpoint"
+  ],
+  "scalar_original_lf_count": 348,
+  "scalar_query_rows": [
+    {
+      "line": 311,
+      "source_range": [
+        15477,
+        15521
+      ],
+      "clean_offset": 15477,
+      "text_with_lf": "#check @plane_scalar_nonflat_critical_image\n",
+      "raw": {
+        "bytes": 44,
+        "git": "601e8e3a1644a792ea240dd0e1fc4f1d6476d00e",
+        "sha256": "7fa781d9e381051fd5cb184c73a298f9848a4fada1c2790af094f12915989000"
+      }
+    },
+    {
+      "line": 312,
+      "source_range": [
+        15521,
+        15571
+      ],
+      "clean_offset": 15477,
+      "text_with_lf": "#print axioms plane_scalar_nonflat_critical_image\n",
+      "raw": {
+        "bytes": 50,
+        "git": "8ace6756ca1187f7cd8b1ecd35754616d5431029",
+        "sha256": "8d2a5033006594829f74d748f330c1fb4c078596c84a7e88141242a9b0b02577"
+      }
+    },
+    {
+      "line": 345,
+      "source_range": [
+        17020,
+        17059
+      ],
+      "clean_offset": 16926,
+      "text_with_lf": "#check @plane_scalar_critical_endpoint\n",
+      "raw": {
+        "bytes": 39,
+        "git": "07cb6af3bc2da1bb234b42c0d67059e70c4ba64f",
+        "sha256": "44851887ccb330e80f151f72118bf2c0c65771a6e7572a9de9b41345663efe3b"
+      }
+    },
+    {
+      "line": 346,
+      "source_range": [
+        17059,
+        17104
+      ],
+      "clean_offset": 16926,
+      "text_with_lf": "#print axioms plane_scalar_critical_endpoint\n",
+      "raw": {
+        "bytes": 45,
+        "git": "0b8409cd73619403c145f81b0b97feab1bc962f6",
+        "sha256": "a34d5fa994ef84c4eda0347b561829e48f9b95cdd6b08cac2858c5fced2091d2"
+      }
+    }
+  ],
+  "deleted_bytes": 178,
+  "scalar_clean_data_only_fingerprint": {
+    "bytes": 16958,
+    "git": "958468009d3a89165efe49a88aa87dd30c49be6f",
+    "sha256": "4d25e19496ccd599edb4e27244ca686f80a588522ceda819324b14ca2fce614e"
+  },
+  "header_insertion": {
+    "at_original_scalar_byte": 675,
+    "after_line": 17,
+    "literal_utf8": "import Mathlib.Analysis.Normed.Operator.Prod\nimport GlobalEmbedding.Paper.RegularLevelLocalGraph\n",
+    "bytes": 97,
+    "old_prefix_hash": {
+      "bytes": 675,
+      "git": "1e5dc29e337f85935c41d42d46cd0357b06c22d0",
+      "sha256": "2e2a8fc2ac225491f5865668f1d6b5d9ef8b94790b44d391c23d8ba8fa179581"
+    },
+    "syntactic_root_count": 16,
+    "used_body_sentinel_only_in_in_memory_header_probe": "open Set"
+  },
+  "er4": {
+    "origin_namespace": "_root_",
+    "header_prefix_to_detach": {
+      "range": [
+        0,
+        74
+      ],
+      "original": "-- UNCOMPILED OFFLINE DRAFT\nimport Mathlib.Analysis.Normed.Operator.Prod\n\n",
+      "identity": {
+        "bytes": 74,
+        "git": "415ed8af78596a59b5c17c9743027955c6ea3bf7",
+        "sha256": "54a2499cd78bb10be90e032898f83c18540c00a0e9bad94367211c953d2ac8f4"
+      }
+    },
+    "root_private_declaration_span": [
+      74,
+      1109
+    ],
+    "head": [
+      74,
+      639
+    ],
+    "head_identity": {
+      "bytes": 565,
+      "git": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+      "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+    },
+    "proof_suffix": [
+      639,
+      1109
+    ],
+    "proof_suffix_identity": {
+      "bytes": 470,
+      "git": "6cd5f80eaa460b39fdfb58073414ab559b97f7b1",
+      "sha256": "81fd234800799401184b644a0fb97268872107454e9d65acf998cbfc426dbb8e"
+    },
+    "root_declaration_and_proof": {
+      "bytes": 1035,
+      "git": "d8abaf781bd54e70a5ec637c3237d32f9f7b381b",
+      "sha256": "62455bdcb25233054d38a21e7d81a9faae54f01a622f52f7c04423bebe1e5d69"
+    },
+    "query_count": 0
+  },
+  "same_file_after_scalar": "Place the unmodified ER4 bytes [74,1109) at root after the original last end ScalarEndpointSourceReview. Use exactly a single inserted LF before the ER4 block to give a blank line; store this separator as a recipe byte. Future private consumer and delimiters are separately specified after registration; never nest the ER4 block in a new namespace.",
+  "inverse": "Discard the separately delimited future private consumer and separator; reconstruct ER4 as its recorded prefix + unchanged [74,1109). Remove the two added import lines at scalar original offset 675. Reinsert four query lines in REVERSE listed order at their cleaned offsets to undo same-offset ties. Verify both originals by bytes/Git/SHA. Only the separate scalar-query deletion/inverse and ER4 split/rejoin were tested here.",
+  "strict_vs_audit": "G1 candidate would have no query commands. Retain all prior query streams as original evidence. A future verbose same-file audit must be separately defined and bound to the same declaration/proof bytes; quiet strict compilation is an acceptance condition, not established by command deletion."
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "B10.one-parameter.excess-one.consumer.ownership.source-only.v1",
+  "source_commit": "dfad4c38219a467296d7d1ab442711f53eb65e15",
+  "decision": "The exact one-parameter AE conclusion is a mathematically scoped potential consumer. No checked public declaration supplies it under total surjectivity alone, and no affirmative registration of its full statement was identified. Document the reuse for the existing owner. The published B10 private scalar and ER4 scopes have not authorized a proof of this additional joint AE statement.",
+  "ledger_evidence": {
+    "issue": 1,
+    "coverage": "Root read 11 full pages, 1036 bodies through 7474218671. This reviewer read the 1036-entry title/identity index, the root-filtered 77 full bodies, four additional original owner bodies, and directly checked original Reference claim 7415607827. The title/term filter alone cannot prove nonownership.",
+    "files": [
+      [
+        "ledger-index.json",
+        458690,
+        "eeadd2a3b2dd689c2b1e087bfcca3a0208f530c2",
+        "f9ea9d75fe7ef9826b030b37c51ee491c3184d4ae732d6073d0e8bd17898c7d1"
+      ],
+      [
+        "relevant-comments.json",
+        911911,
+        "2116be24ac91b8b0eeff48aeb609a45c6017e8d5",
+        "4608634153cb1da3929994a6ddf5ca7f423fc36f8205d6257ddc5b2f3fb8f6b8"
+      ],
+      [
+        "additional-owner-comments.json",
+        20941,
+        "b7adef1bb8a439d30e691d3139e16bd1a0eb9acc",
+        "bc0874e98e7b9d70faf4ced08933843087186c1b711c3ffeee051ae66fb8690b"
+      ]
+    ]
+  },
+  "scope": [
+    [
+      "7415607827/7416459668/7453710252/7454449945",
+      "Reference R01–04 retains actual L15/L16 R02.b zero sets, relative homotopy and collars. B01 L14–21/L22–29 documents are handoffs. B02 7441361747 concerns the separate formal-immersion adapter."
+    ],
+    [
+      "7453733453/7454517185",
+      "T25 needs actual parameter first-jet submersion at bad zeros. T26 needs finrank X=finrank F; its registration expressly excludes L16's excess one."
+    ],
+    [
+      "7464026573/7464889078/7465563191/7468912345",
+      "Positive-rank Sard induction, scalar nonzero-Hessian/regular-chart implementation and Reference geometry retain their previous owners. No complete excess-one Sard claim transferred."
+    ],
+    [
+      "7471004894/7471677505",
+      "Private C² seven-helper plane→line source handoff; separate three anonymous consumption examples address m≥2 rank zero, Fin0 and the nonflat open-domain statement. The 175-byte RHS is only an alternative implementation of the third example. None quantifies AE parameters of a joint zero family."
+    ],
+    [
+      "7472554319",
+      "The existing handoff already identifies p+1→p, the joint graph, moving-point elimination and unchanged parameter measure. It assigns the p≥2 positive-rank obstruction and final geometric assembly to the existing owner."
+    ],
+    [
+      "7473263919/7473705179/7473982302/7474176197",
+      "Only the 565-byte private pointwise ER4 signature and 1109-byte uncompiled candidate were released; there is no zero family or AE quantifier in this head."
+    ]
+  ],
+  "sources": [
+    [
+      "CriticalEmbedding/NewBatch10/EqualDimRegularZeros.lean",
+      "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c",
+      "ae_surjective_fderiv_at_zero_of_total_submersion_of_finrank_eq"
+    ],
+    [
+      "CriticalEmbedding/NewBatch10/FirstJetRegularZeros.lean",
+      "9f44e462205cc0b76b28e2c63bbed8311e6c56ee",
+      "ae_surjective_fderiv_at_zero_of_firstJet_submersion"
+    ],
+    [
+      "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+      "L15 and L16"
+    ],
+    [
+      "GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "47549bd8825463e0667aebfefadf76709de97932",
+      "GlobalEmbedding.Paper.regular_level_local_graph; upstream 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+    ],
+    [
+      "scalar combined02",
+      "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "private ScalarEndpointSourceReview.plane_scalar_critical_endpoint, lines 318–323, arbitrary subset of any real two-dimensional finite-dimensional normed space; ambient C² there, derivative zero, target Fin 1→ℝ, null image"
+    ],
+    [
+      "ER4 private source",
+      "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "pointwise linear implication only; T26 lines 70–102 already prove it inline"
+    ]
+  ],
+  "contract_no_body": {
+    "P": "Fin 1 → ℝ, unchanged standard volume",
+    "XF": "real normed additive commutative groups/normed spaces; both finite-dimensional; finrank ℝ X = finrank ℝ F + 1",
+    "S": "arbitrary open S ⊆ P × X",
+    "f": "f : P × X → F, ContDiffOn ℝ ∞ f S",
+    "surjectivity": "∀ z∈S, f z=0 → ¬Surjective (fderiv ℝ (fun y:X ↦ f (z.1,y)) z.2) → Surjective (fderiv ℝ f z)",
+    "out": "∀ᵐ a:P ∂volume, ∀ x:X, (a,x)∈S → f (a,x)=0 → Surjective (fderiv ℝ (fun y:X ↦ f (a,y)) x)"
+  },
+  "wiring": "Center the existing zero-level chart at a bad z₀. K=ker Df(z₀) has finrank 2 by rank-nullity; its source need not be identified with the parameter P (rank 1). In its open W take B=W ∩ g⁻¹'(bad zeros) and q=fst ∘ g : K→P. At each u∈B use hsur again at g u and the zero germ of f∘g. ER4 makes Dq(u) nononto, which in this one-dimensional P means zero (surjective_of_nonzero_of_finrank_eq_one). Smoothness of q on W supplies ambient C² at u. The private plane endpoint gives volume(q '' B)=0. The reverse graph coverage, avoidance_image_null_of_locally_null and the complement characterization of AE give the stated quantifier in the original P. B need not be measurable. No rank-positive projection branch occurs for P of rank 1.",
+  "limits": "Provides no common geometric perturbation, collar extension, actual finite dictionary, p≥2 critical-value theorem, full Sard, or acceptance of either private candidate. Only an explicitly delimited verification handoff could add this new consumer. No new public declaration is justified by this survey.",
+  "native": 0,
+  "new_claims": 0,
+  "body_written": false
+}

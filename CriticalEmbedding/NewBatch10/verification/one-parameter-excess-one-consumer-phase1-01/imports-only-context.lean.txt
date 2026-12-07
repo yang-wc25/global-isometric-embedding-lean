@@ -1,0 +1,19 @@
+-- UNCOMPILED OFFLINE DRAFT
+import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+import Mathlib.Analysis.Calculus.Implicit
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.MeasureTheory.Function.Jacobian
+
+-- UNCOMPILED SOURCE REVIEW ONLY
+import GlobalEmbedding.Offline.TaylorAlongLine
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Order.Disjointed
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Analysis.Normed.Operator.Prod
+import GlobalEmbedding.Paper.RegularLevelLocalGraph
