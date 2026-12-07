@@ -5431,3 +5431,86 @@ theorem compact_connected_one_manifold_with_boundary_classification
     exact Or.inr ⟨D⟩
 
 end MathlibExt.Geometry.Manifold.OneDimensionalWanted
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set TopologicalSpace
+open scoped Manifold ContDiff BigOperators
+
+/-- The boundary of a compact smooth one-manifold consists of two points for
+each connected component that meets it. In particular its cardinality is even. -/
+theorem finite_even_boundary_of_compact_one_manifold
+    (W : Type*) [TopologicalSpace W] [ChartedSpace (EuclideanHalfSpace 1) W]
+    [IsManifold (𝓡∂ 1) ∞ W] [T2Space W] [CompactSpace W] :
+    let B := (𝓡∂ 1).boundary W
+    B.Finite ∧ B.ncard = 2 * ((ConnectedComponents.mk : W → ConnectedComponents W) '' B).ncard ∧
+      Even B.ncard := by
+  classical
+  intro B
+  let C := ConnectedComponents W
+  letI : LocallyConnectedSpace W := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) W
+  letI : SecondCountableTopology W := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 1) W
+  let U (c : C) : Opens W := ⟨ConnectedComponents.mk ⁻¹' ({c} : Set C),
+    (isOpen_discrete _).preimage ConnectedComponents.continuous_coe⟩
+  have hcomp (c : C) : IsConnected (U c : Set W) ∧ IsCompact (U c : Set W) := by
+    obtain ⟨w, rfl⟩ := ConnectedComponents.surjective_coe c
+    change IsConnected ((ConnectedComponents.mk : W → C) ⁻¹' {ConnectedComponents.mk w}) ∧
+      IsCompact ((ConnectedComponents.mk : W → C) ⁻¹' {ConnectedComponents.mk w})
+    rw [connectedComponents_preimage_singleton]
+    exact ⟨isConnected_connectedComponent, isClosed_connectedComponent.isCompact⟩
+  let hit : Set C := (ConnectedComponents.mk : W → C) '' B
+  let f (x : ↥B) : ↥hit := ⟨ConnectedComponents.mk x.val, ⟨x.val, x.property, rfl⟩⟩
+  let fiber (c : ↥hit) := {x : ↥B // f x = c}
+  let ef (c : ↥hit) : fiber c ≃ ↥((𝓡∂ 1).boundary (U c.val)) := {
+    toFun := fun v ↦ by
+      let w : U c.val := ⟨v.val.val, congrArg (fun d : ↥hit ↦ d.val) v.property⟩
+      exact ⟨w, (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1)
+        (x := w)).mpr v.val.property⟩
+    invFun := fun w ↦ ⟨⟨w.val.val,
+      (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1)
+        (x := w.val)).mp w.property⟩, Subtype.ext w.val.property⟩
+    left_inv := fun _ ↦ rfl
+    right_inv := fun _ ↦ rfl }
+  have hlocal (c : ↥hit) : ((𝓡∂ 1).boundary (U c.val)).Finite ∧
+      ((𝓡∂ 1).boundary (U c.val)).ncard = 2 := by
+    letI : ConnectedSpace (U c.val) := isConnected_iff_connectedSpace.mp (hcomp c.val).1
+    letI : CompactSpace (U c.val) := isCompact_iff_compactSpace.mp (hcomp c.val).2
+    obtain ⟨w, hw, hq⟩ := c.property
+    let x : U c.val := ⟨w, hq⟩
+    have hx : x ∈ (𝓡∂ 1).boundary (U c.val) :=
+      (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (I := 𝓡∂ 1) (x := x)).mpr hw
+    rcases MathlibExt.Geometry.Manifold.OneDimensionalWanted.compact_connected_one_manifold_with_boundary_classification
+        (U c.val) with ⟨d⟩ | ⟨d⟩
+    · have hd : d x ∈ (𝓡 1).boundary Circle := by
+        rw [← d.image_boundary (by simp)]
+        exact ⟨x, hx, rfl⟩
+      rw [ModelWithCorners.Boundaryless.boundary_eq_empty] at hd
+      exact False.elim hd
+    · have him : d '' ((𝓡∂ 1).boundary (U c.val)) = {⊥, ⊤} :=
+        (d.image_boundary (by simp)).trans (boundary_Icc (x := (0 : ℝ)) (y := 1))
+      have hfin : (d '' ((𝓡∂ 1).boundary (U c.val))).Finite := by
+        rw [him]
+        exact (Set.finite_singleton _).insert _
+      have hne : (⊥ : Set.Icc (0 : ℝ) 1) ≠ ⊤ := by
+        intro he
+        exact zero_ne_one (congrArg (fun u : Set.Icc (0 : ℝ) 1 ↦ u.val) he)
+      refine ⟨hfin.of_finite_image d.injective.injOn, ?_⟩
+      rw [← Set.ncard_image_of_injective ((𝓡∂ 1).boundary (U c.val)) d.injective, him]
+      exact Set.ncard_pair hne
+  letI : Fintype ↥hit := Fintype.ofFinite _
+  letI (c : ↥hit) : Finite (fiber c) := by
+    letI := Set.finite_coe_iff.mpr (hlocal c).1
+    exact Finite.of_equiv _ (ef c).symm
+  have hc (c : ↥hit) : Nat.card (fiber c) = 2 :=
+    (Nat.card_congr (ef c)).trans ((Nat.card_coe_set_eq _).trans (hlocal c).2)
+  letI : Finite ↥B := Finite.of_equiv (Σ c : ↥hit, fiber c) (Equiv.sigmaFiberEquiv f)
+  have count : B.ncard = 2 * hit.ncard := calc
+    B.ncard = Nat.card (Σ c : ↥hit, fiber c) :=
+      (Nat.card_coe_set_eq _).symm.trans (Nat.card_congr (Equiv.sigmaFiberEquiv f)).symm
+    _ = ∑ c : ↥hit, Nat.card (fiber c) := Nat.card_sigma
+    _ = ∑ _c : ↥hit, (2 : ℕ) := Finset.sum_congr rfl (fun c _ ↦ hc c)
+    _ = 2 * Nat.card ↥hit := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
+    _ = 2 * hit.ncard := rfl
+  exact ⟨B.toFinite, count, ⟨hit.ncard, count.trans (two_mul _)⟩⟩
+
+end CriticalEmbedding.NewBatch10
