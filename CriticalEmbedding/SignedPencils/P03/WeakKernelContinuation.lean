@@ -184,7 +184,7 @@ theorem earlier_radical_constant_rank_projective_bound
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hC : Function.Surjective C)
     (hW : finrank ℝ W = 2 * finrank ℝ X - 1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (S : Submodule ℝ (Module.Dual ℝ E)) (u : P → X) (x : P)
     (hu : ContDiffAt ℝ ∞ u x) (himm : Function.Injective (fderiv ℝ u x))
     (hrank : ∀ᶠ y in 𝓝 x,

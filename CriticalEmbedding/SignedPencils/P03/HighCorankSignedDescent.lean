@@ -52,7 +52,7 @@ theorem exact_corank_arc_of_transverse_square_pencil
   have hγ : AnalyticAt ℝ γ 0 :=
     (hφan 0 (Metric.mem_ball_self hε)).comp_of_eq (z.analyticAt 0) (map_zero z)
   have hball : ∀ᶠ t in 𝓝 (0 : ℝ), z t ∈ Metric.ball 0 ε :=
-    z.continuousAt.eventually (by rw [map_zero]; exact Metric.ball_mem_nhds 0 hε)
+    z.continuous.continuousAt.eventually (by rw [map_zero]; exact Metric.ball_mem_nhds 0 hε)
   let U := {x : P | (rankQBlockA B (B + D x)).IsInvertible}
   have hU : IsOpen U := ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage
     ((rankQBlockA_contDiff B).continuous.comp (continuous_const.add D.continuous))
@@ -111,13 +111,13 @@ theorem physical_signed_exact_corank_arc
   obtain ⟨γ, hγ₀, hγ, hker⟩ :=
     exact_corank_arc_of_transverse_square_pencil hr B hsquare hk D hn
   let ξ := fun t : ℝ => ξ₀ + L (γ t)
-  have hξ : ContinuousAt ξ 0 := continuousAt_const.add (L.continuousAt.comp hγ.continuousAt)
+  have hξ : ContinuousAt ξ 0 := continuousAt_const.add (L.continuous.continuousAt.comp hγ.continuousAt)
   have hξ₀ : ξ 0 = ξ₀ := by simp [ξ, hγ₀]
   have hscore : ContinuousAt (fun t : ℝ => s * mixedStressPencil j C (ξ t) (ξ t) τ) 0 := by
-    have hpencil := ((mixedStressAngularPencil j C).continuousAt.comp hξ).clm_apply hξ
+    have hpencil := ((mixedStressAngularPencil j C).continuous.continuousAt.comp hξ).clm_apply hξ
     exact continuousAt_const.mul (hpencil.clm_apply continuousAt_const)
   have hpos : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < s * mixedStressPencil j C (ξ t) (ξ t) τ :=
-    hscore.eventually (isOpen_Ioi.mem_nhds (by simpa only [hξ₀] using hsign))
+    hscore.eventually (Ioi_mem_nhds (show 0 < s * mixedStressPencil j C (ξ 0) (ξ 0) τ by rw [hξ₀]; exact hsign))
   refine ⟨γ, hγ₀, hγ, ?_⟩
   filter_upwards [hker, hpos.filter_mono nhdsWithin_le_nhds] with t ht hsign'
   refine ⟨?_, hsign'⟩

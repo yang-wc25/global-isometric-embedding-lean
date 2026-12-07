@@ -1,5 +1,6 @@
 import CriticalEmbedding.SignedPencils.P02.TensorIndexTrace
 import CriticalEmbedding.SignedPencils.P02.FredholmInvolution
+import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Transport of the actual kernel and cokernel character
@@ -31,8 +32,8 @@ def kernelEquivOfSquare (T : E →ₗ[K] F) (T' : E' →ₗ[K] F')
     rw [← h, e.apply_symm_apply, show T' y = 0 from y.property, map_zero]⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x)
   right_inv x := Subtype.ext (e.apply_symm_apply x)
-  map_add' x y := Subtype.ext (map_add e x y)
-  map_smul' c x := Subtype.ext (map_smul e c x)
+  map_add' x y := Subtype.ext (map_add e (x : E) (y : E))
+  map_smul' c x := Subtype.ext (map_smul e c (x : E))
 
 theorem range_map_of_square (T : E →ₗ[K] F) (T' : E' →ₗ[K] F')
     (e : E ≃ₗ[K] E') (f : F ≃ₗ[K] F') (h : ∀ x, T' (e x) = f (T x)) :
@@ -42,7 +43,8 @@ theorem range_map_of_square (T : E →ₗ[K] F) (T' : E' →ₗ[K] F')
     exact ⟨e x, h x⟩
   · rintro _ ⟨y,rfl⟩
     refine ⟨T (e.symm y), ⟨e.symm y,rfl⟩,?_⟩
-    simpa only [e.apply_symm_apply] using (h (e.symm y)).symm
+    change f (T (e.symm y)) = T' y
+    exact (h (e.symm y)).symm.trans (congrArg T' (e.apply_symm_apply y))
 
 def cokernelEquivOfSquare (T : E →ₗ[K] F) (T' : E' →ₗ[K] F')
     (e : E ≃ₗ[K] E') (f : F ≃ₗ[K] F') (h : ∀ x, T' (e x) = f (T x)) :

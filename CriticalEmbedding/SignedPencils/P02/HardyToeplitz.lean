@@ -52,7 +52,7 @@ theorem lTwoMultiplier_continuous_function (f g : C(X, ℂ)) :
   filter_upwards [lTwoMultiplier_ae μ f (ContinuousMap.toLp 2 μ ℂ g),
     ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) μ g,
     ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) μ (f*g)] with t ht hg hfg
-  rw [ht, hg, hfg]
+  rw [ht, hg, hfg, ContinuousMap.mul_apply]
 
 variable (A : Subalgebra ℂ C(X, ℂ))
 
@@ -125,7 +125,7 @@ theorem hardyToeplitz_star_mul_polynomial {p q : C(X, ℂ)} (hp : p ∈ A) (hq :
   rw [ht,hx,hy]
   change inner ℂ (x.val t) ((star (p t) * q t) * y.val t) =
     inner ℂ (p t * x.val t) (q t * y.val t)
-  simp only [RCLike.inner_apply, map_mul]
+  simp only [RCLike.inner_apply, map_mul, starRingEnd_apply]
   ring
 
 end Compression

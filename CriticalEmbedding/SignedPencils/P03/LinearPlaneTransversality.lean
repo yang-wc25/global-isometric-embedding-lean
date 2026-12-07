@@ -226,7 +226,7 @@ theorem homogeneousChart_fderiv_smul
 /-- One frame in the specified open set works at every nonzero source
 coefficient and for every conic regular chart. Both signs of the radial
 scale are included. -/
-theorem exists_linearFrame_transverse_conic_charts
+theorem ae_linearFrame_transverse_conic_charts
     {k : ℕ} {ι : Type*} [Countable ι] (Z₁ : ι → Type*)
     [∀ i, NormedAddCommGroup (Z₁ i)] [∀ i, NormedSpace ℝ (Z₁ i)] [∀ i, FiniteDimensional ℝ (Z₁ i)]
     (U : ι → Set X) (hU : ∀ i, IsOpen (U i)) (ρ : ∀ i, X → Z₁ i)
@@ -234,15 +234,20 @@ theorem exists_linearFrame_transverse_conic_charts
       Function.Surjective (fderiv ℝ (ρ i) x)) (m : ι → ℕ)
     (hcone : ∀ i (t : ℝ), t ≠ 0 → ∀ x, t • x ∈ U i ↔ x ∈ U i)
     (hscale : ∀ i (t : ℝ), t ≠ 0 → ∀ x ∈ U i, ρ i (t • x) = t^(m i) • ρ i x)
-    (O : Set ((Fin k → ℝ) →L[ℝ] X)) (hO : IsOpen O) (hne : O.Nonempty) :
-    ∃ T ∈ O, ∀ i (w : Fin k → ℝ), w ≠ 0 → T w ∈ U i → ρ i (T w) = 0 →
-      Function.Surjective ((fderiv ℝ (ρ i) (T w)).comp T) := by
+    : ∀ᵐ θ : (Fin (finrank ℝ ((Fin k → ℝ) →L[ℝ] X)) → ℝ) ∂volume,
+      let T := linearFrameCoordinates (Fin k → ℝ) X θ
+      ∀ i (w : Fin k → ℝ), w ≠ 0 → T w ∈ U i → ρ i (T w) = 0 →
+        Function.Surjective ((fderiv ℝ (ρ i) (T w)).comp T) := by
   classical
-  obtain ⟨T,hT,hreg⟩ := exists_linearFrame_transverse_in_open
-    (fun j : Fin k × ι => linearFrameCoordinateKernel j.1) (fun j => Z₁ j.2)
-    (fun j => linearFrameCoordinateSplit j.1) (fun j => U j.2) (fun j => hU j.2)
-    (fun j => ρ j.2) (fun j => hρ j.2) (fun j => hsub j.2) O hO hne
-  refine ⟨T,hT,?_⟩
+  let κ := linearFrameCoordinates (Fin k → ℝ) X
+  have hgood : ∀ᵐ θ ∂volume, ∀ j : Fin k × ι, ∀ y : linearFrameCoordinateKernel j.1,
+      linearPlaneAffine (linearFrameCoordinateSplit j.1) (κ θ) y ∈ U j.2 →
+      ρ j.2 (linearPlaneAffine (linearFrameCoordinateSplit j.1) (κ θ) y) = 0 →
+      Function.Surjective (fderiv ℝ (ρ j.2 ∘ linearPlaneAffine (linearFrameCoordinateSplit j.1) (κ θ)) y) :=
+    ae_all_iff.mpr fun j => ae_linearPlaneAffine_transverse
+      (linearFrameCoordinateSplit j.1) (U j.2) (hU j.2) (ρ j.2) (hρ j.2) (hsub j.2)
+  filter_upwards [hgood] with θ hreg
+  let T := κ θ
   intro i w hw hUi hz
   obtain ⟨j,y,t,ht,rfl⟩ := exists_linearFrame_projective_representative w hw
   let e := linearFrameCoordinateSplit j
@@ -267,6 +272,26 @@ theorem exists_linearFrame_transverse_conic_charts
   change fderiv ℝ (ρ i) (t • x) (t • T (e (0,v))) = z
   rw [homogeneousChart_fderiv_smul (U i) (hU i) (ρ i) (hρ i) (m i) (hscale i) hx ht htx,hv]
   simp [smul_smul,pow_ne_zero _ ht]
+
+
+/-- Intersect the simultaneous full-measure set of conically transverse
+frames with an arbitrary nonempty open family. -/
+theorem exists_linearFrame_transverse_conic_charts
+    {k : ℕ} {ι : Type*} [Countable ι] (Z₁ : ι → Type*)
+    [∀ i, NormedAddCommGroup (Z₁ i)] [∀ i, NormedSpace ℝ (Z₁ i)] [∀ i, FiniteDimensional ℝ (Z₁ i)]
+    (U : ι → Set X) (hU : ∀ i, IsOpen (U i)) (ρ : ∀ i, X → Z₁ i)
+    (hρ : ∀ i, ContDiffOn ℝ ∞ (ρ i) (U i)) (hsub : ∀ i x, x ∈ U i →
+      Function.Surjective (fderiv ℝ (ρ i) x)) (m : ι → ℕ)
+    (hcone : ∀ i (t : ℝ), t ≠ 0 → ∀ x, t • x ∈ U i ↔ x ∈ U i)
+    (hscale : ∀ i (t : ℝ), t ≠ 0 → ∀ x ∈ U i, ρ i (t • x) = t^(m i) • ρ i x)
+    (O : Set ((Fin k → ℝ) →L[ℝ] X)) (hO : IsOpen O) (hne : O.Nonempty) :
+    ∃ T ∈ O, ∀ i (w : Fin k → ℝ), w ≠ 0 → T w ∈ U i → ρ i (T w) = 0 →
+      Function.Surjective ((fderiv ℝ (ρ i) (T w)).comp T) := by
+  let κ := linearFrameCoordinates (Fin k → ℝ) X
+  have hgood := ae_linearFrame_transverse_conic_charts (k := k) Z₁ U hU ρ hρ hsub m hcone hscale
+  have hpos := (hO.preimage κ.continuous).measure_pos volume (hne.preimage κ.surjective)
+  obtain ⟨θ,hθ,ht⟩ := exists_mem_of_measure_ne_zero_of_ae hpos.ne' (ae_restrict_of_ae hgood)
+  exact ⟨κ θ,hθ,ht⟩
 
 end Projective
 end CriticalEmbedding.SignedPencils.P03

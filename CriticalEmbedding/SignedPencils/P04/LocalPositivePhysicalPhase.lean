@@ -117,11 +117,15 @@ theorem materialScalarPhase_joint_smooth {E : Type*} [NormedAddCommGroup E] [Nor
   have hcoord (i : ι) : ContDiffAt ℝ ∞ (fun z : E × (ι → ℝ) => (z.2 i : ℂ)) (x,v) :=
     Complex.ofRealCLM.contDiff.contDiffAt.comp (x,v)
       ((ContinuousLinearMap.proj (R := ℝ) i).contDiff.contDiffAt.comp (x,v) contDiffAt_snd)
+  have hentry (i j : ι) : ContDiffAt ℝ ∞ (fun y : E => H y i j) x :=
+    contDiffAt_pi.mp (contDiffAt_pi.mp hH i) j
+  have hprod (i j : ι) : ContDiffAt ℝ ∞ (fun z : E × (ι → ℝ) => H z.1 i j) (x,v) :=
+    (hentry i j).comp (x,v) contDiffAt_fst
   have hquad : ContDiffAt ℝ ∞ (fun z : E × (ι → ℝ) =>
       materialPhaseBilinear (H z.1) z.2 z.2) (x,v) := by
     simp only [materialPhaseBilinear_apply, Matrix.mulVec, dotProduct]
     exact ContDiffAt.sum fun i _ => (hcoord i).mul (ContDiffAt.sum fun j _ =>
-      (((contDiffAt_pi.mp (contDiffAt_pi.mp hH i) j).comp (x,v) contDiffAt_fst).mul (hcoord j)))
+      ((hprod i j).mul (hcoord j)))
   exact hlin.add (hquad.const_smul (1 / 2 : ℝ))
 
 /-- The same phase in another (possibly nonlinear) real material chart
@@ -166,7 +170,7 @@ theorem exists_local_physical_scalar_phase
         ContDiff ℝ ∞ (φ x) ∧ fderiv ℝ (φ x) 0 = Complex.ofRealCLM.comp (ξ x) ∧
         (∀ v, fderiv ℝ (fderiv ℝ (φ x)) v = materialPhaseBilinear (H x)) ∧
         (∀ v, v ≠ 0 → 0 < (φ x v).im) ∧
-        ∀ m v, ‖Complex.exp (((m : ℂ) * Complex.I) * φ x v)‖ =
+        ∀ (m : ℝ) (v : ι → ℝ), ‖Complex.exp (((m : ℂ) * Complex.I) * φ x v)‖ =
           Real.exp (-(m * (1 / 2)) * (materialPhaseBilinear (H x) v v).im) := by
   obtain ⟨g,H,hg,hnear,huniq⟩ := exists_nearby_smooth_physical_root_and_hessian X F b x₀
     hX hF hroot him hT

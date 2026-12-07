@@ -60,7 +60,7 @@ private theorem bidegreeToAlgebra_tmul (q : ℕ) (i : Fin (q+1))
 
 private theorem bidegree_mem (q : ℕ) (i : Fin (q+1)) (v : ExteriorBidegree E F q i) :
     bidegreeToAlgebra E F q i v ∈ ⋀[ℂ]^q (E × F) := by
-  induction v with
+  induction v using TensorProduct.inductionOn with
   | tmul x y =>
     let a := exteriorPower.map i.val (LinearMap.inl ℂ E F) x
     let b := exteriorPower.map (q-i.val) (LinearMap.inr ℂ E F) y
@@ -92,14 +92,14 @@ private theorem read_pure (q : ℕ) (i j : Fin (q+1))
 
 theorem exteriorBidegreeRead_self (q : ℕ) (i : Fin (q+1)) (v : ExteriorBidegree E F q i) :
     exteriorBidegreeRead E F q i (exteriorBidegreeInclude E F q i v) = v := by
-  induction v with
+  induction v using TensorProduct.inductionOn with
   | tmul x y => rw [read_pure, gradeRead_self, gradeRead_self]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem exteriorBidegreeRead_other (q : ℕ) {i j : Fin (q+1)} (h : j ≠ i)
     (v : ExteriorBidegree E F q j) :
     exteriorBidegreeRead E F q i (exteriorBidegreeInclude E F q j v) = 0 := by
-  induction v with
+  induction v using TensorProduct.inductionOn with
   | tmul x y =>
     rw [read_pure, gradeRead_ne E (fun hv => h (Fin.ext hv)), TensorProduct.zero_tmul]
   | add x y hx hy => simp only [map_add, hx, hy, zero_add]
@@ -113,7 +113,7 @@ theorem exteriorBidegreeSum_read (q : ℕ) (i : Fin (q+1))
     (v : (j : Fin (q+1)) → ExteriorBidegree E F q j) :
     exteriorBidegreeRead E F q i (exteriorBidegreeSum E F q v) = v i := by
   classical
-  change exteriorBidegreeRead E F q i (∑ j, exteriorBidegreeInclude E F q j (v j)) = v i
+  simp only [exteriorBidegreeSum,LinearMap.lsum_apply,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply]
   rw [map_sum, Finset.sum_eq_single i]
   · exact exteriorBidegreeRead_self E F q i (v i)
   · intro j _ h
@@ -134,7 +134,7 @@ theorem exteriorBidegreeInclude_natural (q : ℕ) (i : Fin (q+1)) (S : E →ₗ[
     exteriorBidegreeInclude E F q i
       (TensorProduct.map (exteriorPower.map i.val S) (exteriorPower.map (q-i.val) T) v) =
       exteriorPower.map q (S.prodMap T) (exteriorBidegreeInclude E F q i v) := by
-  induction v with
+  induction v using TensorProduct.inductionOn with
   | tmul x y =>
     apply Subtype.ext
     rw [TensorProduct.map_tmul, exteriorPower.coe_map]
@@ -152,10 +152,13 @@ variable [FiniteDimensional ℂ E] [FiniteDimensional ℂ F]
 
 private theorem exteriorBidegree_finrank (q : ℕ) :
     finrank ℂ ((i : Fin (q+1)) → ExteriorBidegree E F q i) = finrank ℂ (⋀[ℂ]^q (E × F)) := by
-  simp only [Module.finrank_pi_fintype, ExteriorBidegree, Module.finrank_tensorProduct,
-    exteriorPower.finrank_eq, Module.finrank_prod]
+  rw [Module.finrank_pi_fintype ℂ (M := ExteriorBidegree E F q)]
+  have hterm (i : Fin (q+1)) : finrank ℂ (ExteriorBidegree E F q i) =
+      (finrank ℂ E).choose i.val * (finrank ℂ F).choose (q-i.val) := by
+    rw [ExteriorBidegree,Module.finrank_tensorProduct,exteriorPower.finrank_eq,exteriorPower.finrank_eq]
+  simp only [hterm,exteriorPower.finrank_eq,Module.finrank_prod]
   rw [Nat.add_choose_eq, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  exact Fin.sum_univ_eq_sum_range _ _
+  exact Fin.sum_univ_eq_sum_range (fun a : ℕ => (finrank ℂ E).choose a * (finrank ℂ F).choose (q-a)) (q+1)
 
 /-- An algebraic isomorphism for the whole homogeneous part, including
 the endpoints with one exterior factor of degree zero. -/
@@ -168,7 +171,7 @@ def exteriorBidegreeEquiv (q : ℕ) :
     exact (exteriorBidegreeSum_read E F q i x).symm.trans
       ((congrArg (exteriorBidegreeRead E F q i) h).trans (exteriorBidegreeSum_read E F q i y))
   exact LinearEquiv.ofBijective f ⟨hf,
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (exteriorBidegree_finrank E F q)).mp hf⟩
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := f) (exteriorBidegree_finrank E F q)).mp hf⟩
 
 #print axioms exteriorBidegreeEquiv
 

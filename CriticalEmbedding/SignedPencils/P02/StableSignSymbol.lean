@@ -71,17 +71,25 @@ theorem exists_stableSignSymbol (N : ℕ)
     have he := DFunLike.congr_fun (f.left_inv (q z)) (J z x)
     change R z (f.backward (q z) (f.forward (q z) (J z x))) = x
     change f.backward (q z) (f.forward (q z) (J z x)) = _ at he
-    rw [he, ← hJR, hRJ, hRJ]
+    calc
+      _ = R z (J z (R z (J z x))) :=
+        congrArg (fun y : (Fin N → H) × T.space => R z y) (he.trans (hJR z (J z x)).symm)
+      _ = R z (J z x) := hRJ z (R z (J z x))
+      _ = x := hRJ z x
   · intro z
     apply ContinuousLinearMap.ext
     intro x
     change f.forward (q z) (J z (R z (f.backward (q z) x))) = x
-    rw [hJR]
     have hs := DFunLike.congr_fun (f.source_support (q z)) (f.backward (q z) x)
     change f.forward (q z) (((L.copies N).directSum (trivial T.space)).projection
       (q z) (f.backward (q z) x)) = f.forward (q z) (f.backward (q z) x) at hs
-    rw [hs]
-    exact DFunLike.congr_fun (f.right_inv (q z)) x
+    calc
+      _ = f.forward (q z) (((L.copies N).directSum (trivial T.space)).projection
+            (q z) (f.backward (q z) x)) :=
+        congrArg (fun y : (Fin N → H) × T.space => f.forward (q z) y)
+          (hJR z (f.backward (q z) x))
+      _ = f.forward (q z) (f.backward (q z) x) := hs
+      _ = x := DFunLike.congr_fun (f.right_inv (q z)) x
   · intro z a w
     change f.forward (q (-z)) (J (-z) (-a,w)) = f.forward (q z) (J z (a,w))
     rw [hqneg]

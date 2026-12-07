@@ -2,6 +2,8 @@ import Mathlib.LinearAlgebra.QuadraticForm.Real
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Topology.Compactness.Compact
 
 /-! # Definite real test planes and their Grassmann graph neighborhoods
@@ -160,6 +162,8 @@ theorem testPlaneGraph_injective (D W : Submodule ℝ A) (h : IsCompl D W) :
   have hx : testPlaneGraphLift D W L x ∈ testPlaneGraph D W M := by rw [← he]; exact ⟨x,rfl⟩
   obtain ⟨y,hy⟩ := hx
   have hxy := congrArg (D.projectionOnto W h) hy
+  change D.projectionOnto W h (testPlaneGraphLift D W M y) =
+    D.projectionOnto W h (testPlaneGraphLift D W L x) at hxy
   rw [project_graph,project_graph] at hxy
   subst y
   apply Subtype.ext
@@ -172,7 +176,7 @@ theorem testPlaneGraph_isCompl (D W : Submodule ℝ A) (h : IsCompl D W) (L : D 
   have hp (w : W) : p (w : A) = w := by simp [p]
   suffices hg : testPlaneGraph D W L = p.ker by
     rw [hg]
-    exact (Submodule.isCompl_of_proj hp).symm
+    exact (LinearMap.isCompl_of_proj hp).symm
   ext x
   constructor
   · rintro ⟨d,rfl⟩
@@ -199,6 +203,7 @@ theorem existsUnique_testPlaneGraph (D W : Submodule ℝ A) (h : IsCompl D W)
     ext x
     constructor
     · rintro ⟨d,rfl⟩
+      change testPlaneGraphLift D W L d ∈ P
       rw [hL]
       exact (P.projectionOnto W hP (d : A)).property
     · intro hx
@@ -218,15 +223,19 @@ private theorem graph_unit_criterion (Q : QuadraticForm ℝ A) (s : ℝ) (D W : 
     have hn : x ≠ 0 := by intro hz; simp [hz,mem_sphere_zero_iff_norm] at hx
     exact hp _ ⟨x,rfl⟩ (fun hz => hn ((testPlaneGraphLift_injective D W h L) (hz.trans (map_zero _).symm)))
   · rintro hp _ ⟨x,rfl⟩ hx
+    change testPlaneGraphLift D W L x ≠ 0 at hx
+    change 0 < s * Q (testPlaneGraphLift D W L x)
     have hn : x ≠ 0 := by intro hz; exact hx (hz ▸ map_zero _)
     have hr : 0 < ‖x‖ := norm_pos_iff.mpr hn
     have hv : ‖x‖⁻¹ • x ∈ sphere (0 : D) 1 := by
-      simp [mem_sphere_zero_iff_norm,norm_smul,Real.norm_eq_abs,hr,hr.ne']
+      rw [mem_sphere_zero_iff_norm]
+      exact norm_smul_inv_norm hn
     have hp' := hp _ hv
     rw [map_smul,Q.map_smul,smul_eq_mul] at hp'
-    by_contra! hz
-    have hu := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (inv_nonneg.mpr hr.le) (inv_nonneg.mpr hr.le)) hz
-    nlinarith only [hp',hu]
+    have he : s * (‖x‖⁻¹ * ‖x‖⁻¹ * Q (testPlaneGraphLift D W L x)) =
+        (‖x‖⁻¹ * ‖x‖⁻¹) * (s * Q (testPlaneGraphLift D W L x)) := by ring
+    rw [he] at hp'
+    exact (mul_pos_iff_of_pos_left (mul_pos (inv_pos.mpr hr) (inv_pos.mpr hr))).mp hp'
 
 /-- Strict definiteness is an open subset in the entire graph chart,
 including planes of dimension zero. -/

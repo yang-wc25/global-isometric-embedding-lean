@@ -38,16 +38,21 @@ private theorem cubicSphereFamily_hasFDerivAt
     HasFDerivAt (cubicSphereFamily A R) (sphereTangentInclusion A) 0 := by
   apply hasFDerivAt_pi.mpr
   intro j
-  exact (hemispherePoint_tangent_hasFDerivAt_zero (hR j) (fourEnergyColumns (A j))).comp 0
-    (ContinuousLinearMap.proj j).hasFDerivAt
+  let π : CubicSphereParameters A →L[ℝ] (innerSL ℝ (fourEnergyColumns (A j))).ker := ContinuousLinearMap.proj j
+  have htan : HasFDerivAt (fun H : (innerSL ℝ (fourEnergyColumns (A j))).ker =>
+      hemispherePoint (R j) (fourEnergyColumns (A j)) H) (innerSL ℝ (fourEnergyColumns (A j))).ker.subtypeL
+      (π (0 : CubicSphereParameters A)) := by
+    simpa only [map_zero] using hemispherePoint_tangent_hasFDerivAt_zero (hR j) (fourEnergyColumns (A j))
+  exact htan.comp (0 : CubicSphereParameters A) π.hasFDerivAt
 
 private theorem cubicSphereFamily_contDiff
     (A : J → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E) (R : J → ℝ) (hR : ∀ j, 0 < R j) :
     ContDiff ℝ ∞ (cubicSphereFamily A R) := by
   apply contDiff_pi.mpr
   intro j
-  exact (hemispherePoint_contDiff (hR j) (fourEnergyColumns (A j)) ∞).comp
-    (((innerSL ℝ (fourEnergyColumns (A j))).ker.subtypeL.comp (ContinuousLinearMap.proj j)).contDiff)
+  let π : CubicSphereParameters A →L[ℝ] (innerSL ℝ (fourEnergyColumns (A j))).ker := ContinuousLinearMap.proj j
+  let incl := (innerSL ℝ (fourEnergyColumns (A j))).ker.subtypeL
+  exact ((hemispherePoint_contDiff (hR j) (fourEnergyColumns (A j)) ∞).comp incl.contDiff).comp π.contDiff
 
 /-- Evaluate the four energy columns on the Riesz vector of an actual
 harmonic value or angular velocity. -/
@@ -58,7 +63,9 @@ private theorem fourSlotReading_columns (x : EuclideanSpace ℝ (Fin 4))
     (K : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E) :
     fourSlotReading x (fourEnergyColumns K) = K x := by
   simp only [fourSlotReading, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
-  simpa only [map_sum, map_smul] using congrArg K ((EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr' x)
+  have hproj (i : Fin 4) : PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => E) i (fourEnergyColumns K) =
+      K (EuclideanSpace.basisFun (Fin 4) ℝ i) := rfl
+  simpa only [hproj,map_sum,map_smul] using congrArg K ((EuclideanSpace.basisFun (Fin 4) ℝ).sum_repr' x)
 
 private def labelReadings (x : J → EuclideanSpace ℝ (Fin 4)) :
     (J → FourSlotSpace E) →L[ℝ] (J → E) :=
@@ -152,7 +159,8 @@ private theorem value_dependent_cubic_surjective
     (ContinuousLinearMap.fst ℝ V Z).hasFDerivAt.comp 0 hraw
   have hZ : HasFDerivAt (fun p => (raw p).2) Z₀ 0 :=
     (ContinuousLinearMap.snd ℝ V Z).hasFDerivAt.comp 0 hraw
-  have h := hV.prodMk ((hheld.hasFDerivAt.comp 0 hV).add hZ)
+  have h : HasFDerivAt (fun p => ((raw p).1, held (raw p).1 + (raw p).2))
+      (V₀.prod (L.comp V₀ + Z₀)) 0 := hV.prodMk ((hheld.hasFDerivAt.comp 0 hV).add hZ)
   rw [h.fderiv]
   rintro ⟨w, y⟩
   obtain ⟨p, hp⟩ := hD (w, y - L w)

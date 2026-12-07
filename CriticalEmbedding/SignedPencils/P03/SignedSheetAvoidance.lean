@@ -132,7 +132,7 @@ theorem weak_radical_chart_cost
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
     (hC : Function.Surjective C) (hW : finrank ℝ W = 2*finrank ℝ X-1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (S₀ : Submodule ℝ (Module.Dual ℝ E)) {m : ℕ}
     (u : (Fin m → ℝ) → X) (x : Fin m → ℝ)
     (hu : ContDiffAt ℝ ∞ u x) (himm : Function.Injective (fderiv ℝ u x))

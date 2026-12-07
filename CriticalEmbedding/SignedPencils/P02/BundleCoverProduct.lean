@@ -1,6 +1,6 @@
 import CriticalEmbedding.SignedPencils.P02.BundleCoverContractions
 import CriticalEmbedding.SignedPencils.P02.ProjectorPullbackRing
-import Mathlib.Topology.Separation.Compact
+import Mathlib.Topology.Separation.Regular
 
 /-!
 # Multiplication of actual bundle classes vanishing on a finite closed cover

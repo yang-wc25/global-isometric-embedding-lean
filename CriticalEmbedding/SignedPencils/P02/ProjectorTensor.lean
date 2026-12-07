@@ -75,7 +75,8 @@ theorem tensorOperator_smul_left (a : ℂ) (S : E →L[ℂ] G) (T : F →L[ℂ] 
     tensorOperator (a • S) T = a • tensorOperator S T := by
   apply tensorModel_ext
   intro x y
-  simp
+  simp only [tensorOperator_tmul, ContinuousLinearMap.smul_apply,
+    ← TensorProduct.smul_tmul', map_smul]
 
 theorem tensorOperator_add_right (S : E →L[ℂ] G) (T₁ T₂ : F →L[ℂ] H) :
     tensorOperator S (T₁ + T₂) = tensorOperator S T₁ + tensorOperator S T₂ := by
@@ -98,8 +99,12 @@ def tensorOperatorBilinear :
 theorem continuous_tensorOperator {B : Type*} [TopologicalSpace B]
     {S : B → E →L[ℂ] G} {T : B → F →L[ℂ] H}
     (hS : Continuous S) (hT : Continuous T) :
-    Continuous (fun b => tensorOperator (S b) (T b)) :=
-  (IsModuleTopology.continuous_bilinear_of_finite_left
+    Continuous (fun b => tensorOperator (S b) (T b)) := by
+  letI : IsModuleTopology ℂ (E →L[ℂ] G) := isModuleTopologyOfFiniteDimensional
+  letI : IsModuleTopology ℂ (F →L[ℂ] H) := isModuleTopologyOfFiniteDimensional
+  letI : IsModuleTopology ℂ (TensorCoordinates E F →L[ℂ] TensorCoordinates G H) :=
+    isModuleTopologyOfFiniteDimensional
+  exact (IsModuleTopology.continuous_bilinear_of_finite_left
     (tensorOperatorBilinear (E := E) (F := F) (G := G) (H := H))).comp (hS.prodMk hT)
 
 @[simp] theorem tensorOperator_id :

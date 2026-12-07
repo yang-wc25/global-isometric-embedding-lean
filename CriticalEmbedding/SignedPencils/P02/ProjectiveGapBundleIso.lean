@@ -90,10 +90,10 @@ def complexImageIso (P : B → H →L[ℝ] H) (Q : B → J →L[ℝ] J)
       right_inv := fun b => ?_
       source_support := fun b => ?_
       target_support := fun b => ?_ }
-  · rw [← complexifyMap_comp]
-    exact congrArg complexifyMap (congrArg ContinuousLinearMap.toLinearMap (hgf b))
-  · rw [← complexifyMap_comp]
-    exact congrArg complexifyMap (congrArg ContinuousLinearMap.toLinearMap (hfg b))
+  · exact (complexifyMap_comp (g b).toLinearMap (f b).toLinearMap).symm.trans
+      (congrArg complexifyMap (congrArg ContinuousLinearMap.toLinearMap (hgf b)))
+  · exact (complexifyMap_comp (f b).toLinearMap (g b).toLinearMap).symm.trans
+      (congrArg complexifyMap (congrArg ContinuousLinearMap.toLinearMap (hfg b)))
   · change (complexifyMap (f b).toLinearMap).comp (complexifyMap (P b).toLinearMap) = _
     rw [← complexifyMap_comp]
     exact congrArg complexifyMap (congrArg ContinuousLinearMap.toLinearMap (hfp b))
@@ -175,9 +175,13 @@ def leftGapLarge (x : projectiveCut A k) : F →L[ℝ] F :=
 
 include hE in
 theorem continuous_rightGapLarge : Continuous (rightGapLarge A k) := by
-  have hp := (continuousOn_projectiveSmallProjector A hE k).domRestrict
-  exact continuous_projectiveTensorProjector.comp
-    (continuous_subtype_val.prodMk (continuous_const.sub hp))
+  let t : projectiveCut A k → ProjectiveTestPlane V := Subtype.val
+  let p : projectiveCut A k → (E →L[ℝ] E) := fun x => projectiveSmallProjector A k x.val
+  have ht : Continuous t := continuous_subtype_val
+  have hp : Continuous p := (continuousOn_projectiveSmallProjector A hE k).domRestrict
+  have hq : Continuous (fun x : projectiveCut A k => (1 : E →L[ℝ] E) - p x) :=
+    continuous_const.sub hp
+  exact (continuous_projectiveTensorProjector (V := V) (E := E)).comp (ht.prodMk hq)
 
 private theorem one_sub_idem {R : Type*} [Ring R] {p : R} (hp : p * p = p) :
     (1 - p) * (1 - p) = 1 - p := by simp [sub_mul, mul_sub, hp]

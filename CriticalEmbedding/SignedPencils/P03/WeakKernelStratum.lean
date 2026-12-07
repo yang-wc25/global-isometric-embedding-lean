@@ -92,6 +92,7 @@ the dimension of the earlier readings. -/
 theorem earlierHeld_finrank (hC : Function.Surjective C)
     (S : Submodule ℝ (Module.Dual ℝ E)) :
     finrank ℝ (earlierHeld W C S) + finrank ℝ S = finrank ℝ W := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
   let L := S.dualCoannihilator.mkQ.comp C
   have hL : Function.Surjective L := S.dualCoannihilator.mkQ_surjective.comp hC
   have hk : L.ker = earlierHeld W C S := by
@@ -110,6 +111,8 @@ theorem earlierLeft_finrank_lower (hC : Function.Surjective C)
     (S : Submodule ℝ (Module.Dual ℝ E)) (u : X)
     (hW : finrank ℝ W = 2 * finrank ℝ X - 1) :
     finrank ℝ X - 1 - finrank ℝ S ≤ finrank ℝ (earlierLeft W C S u) := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup (earlierHeld W C S) := Module.addCommMonoidToAddCommGroup ℝ
   have hh := earlierHeld_finrank W C hC S
   let L := (earlierHeldForm W C S).flip u
   have hnull := L.finrank_range_add_finrank_ker
@@ -209,10 +212,12 @@ theorem earlierLeftReadingKernelInclusion_injective
     (S : Submodule ℝ (Module.Dual ℝ E)) (u b : X) :
     Function.Injective (earlierLeftReadingKernelInclusion W C S u b) := by
   intro q r h
+  have hv : q.val.val.val = r.val.val.val :=
+    congrArg (fun z : doubleStressKernel W u b => (z : W)) h
   apply Subtype.ext
   apply Subtype.ext
   apply Subtype.ext
-  exact congrArg Subtype.val h
+  exact hv
 
 theorem earlierLeftReading_ker_finrank_le
     (S : Submodule ℝ (Module.Dual ℝ E)) (u b : X) :
@@ -238,7 +243,8 @@ dimension; the caller does not supply a tangent annihilator. -/
 theorem earlier_radical_projective_chart_finrank_le
     (hC : Function.Surjective C)
     (hW : finrank ℝ W = 2 * finrank ℝ X - 1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X,
+      (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (S : Submodule ℝ (Module.Dual ℝ E))
     (u b : P → X) (x : P) (du db : P →L[ℝ] X)
     (hu : HasFDerivAt u du x) (hb : HasFDerivAt b db x)
@@ -248,6 +254,9 @@ theorem earlier_radical_projective_chart_finrank_le
     (hchart : ∀ᶠ y in 𝓝 x, ell (u y) = ell (u x))
     (J : ℕ) (hdouble : finrank ℝ (doubleStressKernel W (u x) (b x)) ≤ J) :
     finrank ℝ P ≤ finrank ℝ S + J := by
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup (earlierHeld W C S) := Module.addCommMonoidToAddCommGroup ℝ
+  letI : AddCommGroup (earlierLeft W C S (u x)) := Module.addCommMonoidToAddCommGroup ℝ
   let F := earlierLeftReading W C S (u x) (b x)
   have hdim := earlierLeft_finrank_lower W C hC S (u x) hW
   have hker : finrank ℝ F.ker ≤ J :=

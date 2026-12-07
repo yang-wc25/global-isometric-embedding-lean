@@ -101,7 +101,8 @@ theorem continuous_exteriorOperator (q : ℕ) :
   obtain ⟨y,rfl⟩ := (exteriorCoordinatesEquiv q E).surjective x
   rw [← ((Module.finBasis ℂ E).exteriorPower q).sum_repr y]
   simp only [map_sum, map_smul]
-  exact continuous_finsetSum _ (fun s _ => continuous_const.smul (hb s))
+  exact continuous_finsetSum _ (fun s _ =>
+    (hb s).const_smul (((Module.finBasis ℂ E).exteriorPower q).repr y s))
 
 /-- The coordinate changes and the scalar topology introduce no rank
 loss. On the image factor the exterior power of the corestriction is
@@ -112,9 +113,9 @@ theorem exteriorOperator_rank (q : ℕ) (f : E →L[ℂ] F) :
   let j := (exteriorCoordinatesEquiv q F).toLinearMap.comp (exteriorPower.map q a.range.subtype)
   let p := (exteriorPower.map q a.rangeRestrict).comp (exteriorCoordinatesEquiv q E).symm.toLinearMap
   have hj : Function.Injective j := (exteriorCoordinatesEquiv q F).injective.comp
-    (exteriorPower.map_injective_field q a.range.injective_subtype)
+    (exteriorPower.map_injective_field a.range.injective_subtype)
   have hp : Function.Surjective p :=
-    (exteriorPower.map_surjective q a.surjective_rangeRestrict).comp
+    (exteriorPower.map_surjective a.surjective_rangeRestrict).comp
       (exteriorCoordinatesEquiv q E).symm.surjective
   have hf : (exteriorOperator q f).toLinearMap = j.comp p := by
     apply LinearMap.ext
@@ -150,8 +151,10 @@ def Iso.exterior {P Q : FiniteProjectorBundle.{u,v} B} (f : Iso P Q) (q : ℕ) :
   backward b := exteriorOperator q (f.backward b)
   continuous_forward := (continuous_exteriorOperator q).comp f.continuous_forward
   continuous_backward := (continuous_exteriorOperator q).comp f.continuous_backward
-  left_inv b := by rw [← exteriorOperator_comp, f.left_inv] <;> rfl
-  right_inv b := by rw [← exteriorOperator_comp, f.right_inv] <;> rfl
+  left_inv b := (exteriorOperator_comp q (f.backward b) (f.forward b)).symm.trans
+    (congrArg (exteriorOperator q) (f.left_inv b))
+  right_inv b := (exteriorOperator_comp q (f.forward b) (f.backward b)).symm.trans
+    (congrArg (exteriorOperator q) (f.right_inv b))
   source_support b := by
     change (exteriorOperator q (f.forward b)).comp (exteriorOperator q (P.projection b)) = _
     rw [← exteriorOperator_comp, f.source_support]
@@ -182,7 +185,10 @@ theorem exterior_class_eq_zero (P : FiniteProjectorBundle.{u,v} B) {j q : ℕ}
       continuous_forward := continuous_const
       continuous_backward := continuous_const
       left_inv := fun b => by simp [exterior_projection_eq_zero P q b ((hr b).trans_lt hq)]
-      right_inv := fun _ => Subsingleton.elim _ _
+      right_inv := fun _ => by
+        apply ContinuousLinearMap.ext
+        intro x
+        exact @Subsingleton.elim (ULift.{0} (Fin 0 → ℂ)) inferInstance _ _
       source_support := fun _ => by simp
       target_support := fun _ => by simp }
   have he : classOf (P.exterior q) = 0 := (classOf_eq_iff _ _).mpr ⟨e⟩

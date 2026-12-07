@@ -97,6 +97,8 @@ section ClosedExtension
 variable [NormalSpace B]
     (P Q : FiniteProjectorBundle.{u,v} B) {Y : Set B} (hY : IsClosed Y)
 
+include hY
+
 /-- Extend an isomorphism on a closed piece to actual globally supported
 rectangular maps. Both original operators, and hence both inverse identities,
 are preserved at every point of the closed piece. -/
@@ -112,9 +114,9 @@ theorem Iso.exists_supported_extension (e : Iso (P.restrictTo Y) (Q.restrictTo Y
       (∀ y : Y, (k y).comp (d y) = P.projection y ∧
         (d y).comp (k y) = Q.projection y) := by
   obtain ⟨d₀, hd₀, hdY⟩ := exists_continuous_finite_complex_extension hY
-    e.forward e.continuous_forward
+    (show Y → P.space →L[ℂ] Q.space from e.forward) e.continuous_forward
   obtain ⟨k₀, hk₀, hkY⟩ := exists_continuous_finite_complex_extension hY
-    e.backward e.continuous_backward
+    (show Y → Q.space →L[ℂ] P.space from e.backward) e.continuous_backward
   let d (b : B) := (Q.projection b).comp ((d₀ b).comp (P.projection b))
   let k (b : B) := (P.projection b).comp ((k₀ b).comp (Q.projection b))
   have hpp (b : B) : (P.projection b).comp (P.projection b) = P.projection b :=
@@ -132,23 +134,30 @@ theorem Iso.exists_supported_extension (e : Iso (P.restrictTo Y) (Q.restrictTo Y
     rw [hkY y]
     change ((P.restrictTo Y).projection y).comp
       ((e.backward y).comp ((Q.restrictTo Y).projection y)) = e.backward y
-    rw [e.target_support, e.symm.projection_forward]
+    rw [e.target_support]
+    exact e.symm.projection_forward y
   refine ⟨d, k,
     Q.continuous_projection.clm_comp (hd₀.clm_comp P.continuous_projection),
     P.continuous_projection.clm_comp (hk₀.clm_comp Q.continuous_projection),
     ?_, ?_, ?_, ?_, fun y => ⟨hdy y, hky y⟩, ?_⟩
   · intro b
-    dsimp only [d]
-    rw [ContinuousLinearMap.comp_assoc, ContinuousLinearMap.comp_assoc, hpp]
+    apply ContinuousLinearMap.ext
+    intro x
+    exact congrArg (fun z : P.space => Q.projection b (d₀ b z))
+      (DFunLike.congr_fun (hpp b) x)
   · intro b
-    dsimp only [d]
-    rw [← ContinuousLinearMap.comp_assoc, hqq]
+    apply ContinuousLinearMap.ext
+    intro x
+    exact DFunLike.congr_fun (hqq b) (d₀ b (P.projection b x))
   · intro b
-    dsimp only [k]
-    rw [ContinuousLinearMap.comp_assoc, ContinuousLinearMap.comp_assoc, hqq]
+    apply ContinuousLinearMap.ext
+    intro x
+    exact congrArg (fun z : Q.space => P.projection b (k₀ b z))
+      (DFunLike.congr_fun (hqq b) x)
   · intro b
-    dsimp only [k]
-    rw [← ContinuousLinearMap.comp_assoc, hpp]
+    apply ContinuousLinearMap.ext
+    intro x
+    exact DFunLike.congr_fun (hpp b) (k₀ b (Q.projection b x))
   · intro y
     rw [hdy, hky]
     exact ⟨e.left_inv y, e.right_inv y⟩

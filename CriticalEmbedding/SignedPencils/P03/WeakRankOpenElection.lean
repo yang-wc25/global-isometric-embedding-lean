@@ -64,7 +64,7 @@ constant affine functional supplies projective normalization. -/
 theorem weak_rank_open_dense_on_sheet
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) (hC : Function.Surjective C)
     (hW : finrank ℝ W = 2*finrank ℝ X-1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (S : Submodule ℝ (Module.Dual ℝ E)) {d : ℕ}
     (φ : (Fin d → ℝ) → X) (read : X →L[ℝ] (Fin d → ℝ)) (offset : Fin d → ℝ)
     (U : Set (Fin d → ℝ)) (hU : IsOpen U) (hφ : ContDiffOn ℝ ∞ φ U)
@@ -154,7 +154,7 @@ theorem SignedGroupProjectiveSheet.electionChart
     {s : ℝ} {sheet : Set X} {β : I → X} {mask : I → ℝ} {r : ℕ}
     (D : SignedGroupProjectiveSheet W C τ s sheet β mask r)
     (hC : Function.Surjective C) (hW : finrank ℝ W = 2*finrank ℝ X-1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     {J R : ℕ} (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] →
       finrank ℝ (doubleStressKernel W v w) ≤ J)
     (H : Submodule ℝ C.ker) (S : Submodule ℝ (Module.Dual ℝ E))
@@ -195,7 +195,7 @@ theorem signedGroupStep_of_projective_sheet
     (τ : C.ker) (s : ℝ) (sheet : Set X) (β : I → X) (mask : I → ℝ) (r R G J : ℕ)
     (D : SignedGroupProjectiveSheet W C τ s sheet β mask r)
     (hW : finrank ℝ W = 2*finrank ℝ X-1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (hr : 3 ≤ r) (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W v w) ≤ J)
     (hleft : r*G + finrank ℝ X < D.d + R) (hweak : 2*G + J < D.d) :
@@ -215,7 +215,7 @@ theorem exists_normalized_signed_groups_on_projective_sheet
     (τ : C.ker) (s : ℝ) (sheet : Set X) (β : I → X) (mask : I → ℝ) (r R G J : ℕ)
     (D : SignedGroupProjectiveSheet W C τ s sheet β mask r)
     (hW : finrank ℝ W = 2*finrank ℝ X-1)
-    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = q w v)
+    (hsymm : ∀ q : W, ∀ v w : X, (q : LinearMap.BilinForm ℝ X) v w = (q : LinearMap.BilinForm ℝ X) w v)
     (hr : 3 ≤ r) (hrank : ∀ q : C.ker, q ≠ 0 → R ≤ finrank ℝ (kernelForm W C q).range)
     (hdouble : ∀ v w : X, LinearIndependent ℝ ![v,w] → finrank ℝ (doubleStressKernel W v w) ≤ J)
     (hleft : r*G + finrank ℝ X < D.d + R) (hweak : 2*G + J < D.d)
