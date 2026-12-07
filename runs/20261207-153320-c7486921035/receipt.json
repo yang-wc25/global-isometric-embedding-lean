@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:33:59Z",
+  "commit_sha": "2dc7c7e0e6bbfc2634400f2e677ba672e8ca5736",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 3,
+    "removed": 15
+  },
+  "targets": [
+    "CriticalEmbedding.Incidence.Mainline",
+    "CriticalEmbedding.Coefficients.Mainline"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy.original_surjective_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport.original_kernel_comparison",
+    "CriticalEmbedding.Coefficients.NativeStress.original_primitive_frame_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.elect_fixedSlowCompression",
+    "CriticalEmbedding.Coefficients.FlagStarRows.finite_slow_compression_buffers",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeOptionalFramesOn.two_moved_marks",
+    "CriticalEmbedding.Coefficients.FlagStarRows.kernel_frame_original_rows",
+    "CriticalEmbedding.Coefficients.FlagStarRows.NativeMainlineWindow.kernel_jet_buffers"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Incidence/Mainline.lean": {
+      "bytes": 3117,
+      "git_blob_sha": "786aa082676d2a159a2ccc3b8e86de3fc4178cdb"
+    },
+    "CriticalEmbedding/Coefficients/Mainline.lean": {
+      "bytes": 22843,
+      "git_blob_sha": "1ac9266ecf1eec682d2e487b4aeeef55f26d7088"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [
+    "CriticalEmbedding/Coefficients/Mainline.lean:348: points admit good normal parameters for every angle, and compact slow",
+    "CriticalEmbedding/Coefficients/Mainline.lean:349: sets admit finitely many open buffers with locally constant choices."
+  ],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Incidence.Mainline CriticalEmbedding.Coefficients.Mainline",
+      "exit_code": 1,
+      "duration_sec": 21.12,
+      "output_bytes": 462367
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 43.59
+}
