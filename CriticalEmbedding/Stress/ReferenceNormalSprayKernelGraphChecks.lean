@@ -1,0 +1,4 @@
+import CriticalEmbedding.Stress.ReferenceNormalSprayKernelGraph
+
+#check CriticalEmbedding.Stress.referenceNormalSphereSpray_realizes_kernelGraphVelocity
+#print axioms CriticalEmbedding.Stress.referenceNormalSphereSpray_realizes_kernelGraphVelocity

@@ -1,11 +1,13 @@
 import CriticalEmbedding.Stress.NonpolarHeights
 import CriticalEmbedding.Stress.SphereHemisphereChart
 import CriticalEmbedding.Installation.PulseRotation
+import CriticalEmbedding.Stress.ReferenceNormalSphereFamily
 
 open CriticalEmbedding.Stress CriticalEmbedding.Installation
+open Manifold GlobalEmbedding.Paper
 open scoped BigOperators
 
-universe u
+universe u v w z
 
 namespace CriticalEmbedding.Installation.PulseRotation
 
@@ -102,5 +104,64 @@ theorem fourEnergyColumns_coefficientSpherePath_mem_hemisphere
   rw [hP, real_inner_smul_right, inner_add_right, real_inner_smul_right, hav,
     mul_zero, add_zero, real_inner_self_eq_norm_sq, ha]
   exact mul_pos hscale (pow_pos hR 2)
+
+private theorem normalized_inner_denominator_gt_one
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (R : ℝ) (hR : 0 < R) (a p : V) (hp : 0 < inner ℝ a p) :
+    1 < 1 + inner ℝ (R⁻¹ • a) (R⁻¹ • p) := by
+  rw [real_inner_smul_left, real_inner_smul_right]
+  exact lt_add_of_pos_right 1
+    (mul_pos (inv_pos.mpr hR) (mul_pos (inv_pos.mpr hR) hp))
+
+/-- The same rotation and hemisphere estimates apply to the actual normal
+    sphere spray at a fixed mark, with the same ambient parameter direction. -/
+theorem rotation_referenceNormalSphereSpray
+    {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hR : 0 < R y) (hχ : χ y = 1)
+    (hA : ∀ u, A y u ∈ normalSpace (I := I) f (π y))
+    (henergy : (∑ i : Fin 4, ‖A y (EuclideanSpace.single i 1)‖ ^ 2) = (R y) ^ 2)
+    (K : EuclideanSpace ℝ (Fin 4) →L[ℝ] normalSpace (I := I) f (π y))
+    (hK : coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ)
+      ((A y).codRestrict (normalSpace (I := I) f (π y)) hA).toLinearMap K.toLinearMap = 0) :
+    ∀ s : ℝ,
+      let S := normalSpace (I := I) f (π y)
+      let a := fourEnergyColumns ((A y).codRestrict S hA).toLinearMap
+      let P := fourEnergyColumns
+        ((referenceNormalSphereSpray (I := I) f π R χ A (s • (S.subtypeL.comp K)) 1 y).codRestrict S
+          (referenceNormalSphereSpray_normal (I := I) f π R χ A
+            (s • (S.subtypeL.comp K)) 1 y hA))
+      ‖P‖ = R y ∧ 0 < inner ℝ a P ∧
+        1 < 1 + inner ℝ ((R y)⁻¹ • a) ((R y)⁻¹ • P) ∧
+        PulseRotation.rotation ((R y)⁻¹ • a) ((R y)⁻¹ • P) a = P := by
+  intro s
+  let S := normalSpace (I := I) f (π y)
+  let A₀ := ((A y).codRestrict S hA).toLinearMap
+  let P :=
+    (referenceNormalSphereSpray (I := I) f π R χ A (s • (S.subtypeL.comp K)) 1 y).codRestrict S
+      (referenceNormalSphereSpray_normal (I := I) f π R χ A
+        (s • (S.subtypeL.comp K)) 1 y hA)
+  have hP : P = coefficientSpherePath (R y) A₀ K.toLinearMap s := by
+    apply LinearMap.ext
+    intro u
+    apply Subtype.ext
+    exact referenceNormalSphereSpray_eq_coefficientSpherePath (I := I)
+      f π R χ A y hχ hA K hK s u
+  change ‖fourEnergyColumns P‖ = R y ∧
+    0 < inner ℝ (fourEnergyColumns A₀) (fourEnergyColumns P) ∧
+    1 < 1 + inner ℝ ((R y)⁻¹ • fourEnergyColumns A₀) ((R y)⁻¹ • fourEnergyColumns P) ∧
+    PulseRotation.rotation ((R y)⁻¹ • fourEnergyColumns A₀) ((R y)⁻¹ • fourEnergyColumns P)
+      (fourEnergyColumns A₀) = fourEnergyColumns P
+  rw [hP]
+  have henergy₀ : (∑ i : Fin 4, ‖A₀ (EuclideanSpace.single i 1)‖ ^ 2) = (R y) ^ 2 := henergy
+  have hhem := fourEnergyColumns_coefficientSpherePath_mem_hemisphere
+    (R y) hR A₀ K.toLinearMap henergy₀ hK s
+  refine ⟨hhem.1, hhem.2, ?_,
+    rotation_fourEnergyColumns_coefficientSpherePath (R y) hR A₀ K.toLinearMap henergy₀ hK s⟩
+  exact normalized_inner_denominator_gt_one (R y) hR _ _ hhem.2
 
 end CriticalEmbedding.Installation.PulseRotation
