@@ -74,7 +74,10 @@ def ofSmall (X : Type u) [TopologicalSpace X] (h : Small.{0} X) : Presentation X
   letI : TopologicalSpace (Shrink.{0} X) := TopologicalSpace.induced e.symm inferInstance
   refine ⟨TopCat.of (Shrink.{0} X),⟨e,?_,continuous_induced_dom⟩⟩
   apply continuous_induced_rng.mpr
-  simpa only [Function.comp_def,e.symm_apply_apply] using (continuous_id : Continuous (fun x : X => x))
+  change Continuous (fun x : X => e.symm (e x))
+  have eq : (fun x : X => e.symm (e x))=id := funext e.symm_apply_apply
+  rw [eq]
+  exact continuous_id
 
 def material (n : ℕ) (M : Type u) [TopologicalSpace M] [ChartedSpace (E n) M] [CompactSpace M] :
     Presentation M := ofSmall M (material_small n M)
@@ -100,7 +103,7 @@ def product (P : Presentation X) (Q : Presentation Y) : Presentation (X × Y) :=
   ⟨TopCat.of (P.space × Q.space),P.homeo.prodCongr Q.homeo⟩
 
 def map (P : Presentation X) (Q : Presentation Y) (f : C(X,Y)) : C(P.space,Q.space) :=
-  Q.homeo.toContinuousMap.comp (f.comp P.homeo.symm.toContinuousMap)
+  ⟨fun x => Q.homeo (f (P.homeo.symm x)),Q.homeo.continuous.comp (f.continuous.comp P.homeo.symm.continuous)⟩
 
 @[simp] theorem map_at (P : Presentation X) (Q : Presentation Y) (f : C(X,Y)) (x : X) :
     P.map Q f (P.homeo x)=Q.homeo (f x) := by simp [map]
@@ -136,33 +139,26 @@ def pair (P : Presentation X) (A : Set X) : TopPair.{0} := TopPair.ofSubset (P.p
 
 def subsetMap (P : Presentation X) (Q : Presentation Y) (A : Set X) (B : Set Y)
     (f : C(X,Y)) (h : MapsTo f A B) : C(P.pointSet A,Q.pointSet B) :=
-  (P.subset A).map (Q.subset B) ⟨fun x => ⟨f x.1,h x.2⟩,(f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  ⟨fun x => ⟨P.map Q f x.val,by
+    obtain ⟨y,hy,he⟩ := x.property
+    rw [← he,map_at]
+    exact ⟨f y,h hy,rfl⟩⟩,
+    ((P.map Q f).continuous.comp continuous_subtype_val).subtype_mk _⟩
 
 def pairMap (P : Presentation X) (Q : Presentation Y) (A : Set X) (B : Set Y)
     (f : C(X,Y)) (h : MapsTo f A B) : P.pair A ⟶ Q.pair B :=
-  TopPair.ofHom (TopCat.ofHom (P.map Q f)) (TopCat.ofHom (P.subsetMap Q A B f h)) (by
-    apply ConcreteCategory.hom_ext
-    intro x
-    obtain ⟨y,rfl⟩ := (P.subset A).homeo.surjective x
-    change ((P.subsetMap Q A B f h ((P.subset A).homeo y)) : Q.space)=P.map Q f (P.homeo y.val)
-    simp only [subsetMap,map_at]
-    rfl)
+  TopPair.ofHom (TopCat.ofHom (P.map Q f)) (TopCat.ofHom (P.subsetMap Q A B f h)) rfl
 
 theorem pairMap_id (P : Presentation X) (A : Set X) :
     P.pairMap P A A (ContinuousMap.id X) (fun _ hx => hx)=𝟙 (P.pair A) := by
   apply MorphismProperty.Arrow.Hom.ext
   · apply ConcreteCategory.hom_ext
     intro x
-    obtain ⟨y,rfl⟩ := (P.subset A).homeo.surjective x
     apply Subtype.ext
-    change ((P.subsetMap P A A _ _ ((P.subset A).homeo y)) : P.space)=_
-    simp only [subsetMap,map_at]
-    rfl
+    exact DFunLike.congr_fun (map_id P) x.val
   · apply ConcreteCategory.hom_ext
     intro x
-    change P.map P (ContinuousMap.id X) x=x
-    rw [map_id]
-    rfl
+    exact DFunLike.congr_fun (map_id P) x
 
 theorem pairMap_comp (P : Presentation X) (Q : Presentation Y) (R : Presentation Z)
     (A : Set X) (B : Set Y) (D : Set Z) (f : C(X,Y)) (g : C(Y,Z))
@@ -171,12 +167,8 @@ theorem pairMap_comp (P : Presentation X) (Q : Presentation Y) (R : Presentation
   apply MorphismProperty.Arrow.Hom.ext
   · apply ConcreteCategory.hom_ext
     intro x
-    obtain ⟨y,rfl⟩ := (P.subset A).homeo.surjective x
     apply Subtype.ext
-    change ((P.subsetMap R A D _ _ ((P.subset A).homeo y)) : R.space)=
-      (Q.subsetMap R B D g hg (P.subsetMap Q A B f hf ((P.subset A).homeo y)) : R.space)
-    simp only [subsetMap,map_at]
-    rfl
+    exact DFunLike.congr_fun (map_comp P Q R g f) x.val
   · apply ConcreteCategory.hom_ext
     intro x
     exact DFunLike.congr_fun (map_comp P Q R g f) x

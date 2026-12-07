@@ -82,8 +82,11 @@ def «prefix» (p : Equiv.Perm (Vertex d)) (j : Vertex d) : Finset (Vertex d) :=
 theorem first_mem_prefix (p : Equiv.Perm (Vertex d)) (j : Vertex d) : p 0∈«prefix» p j :=
   Finset.mem_map.mpr ⟨0,Finset.mem_Iic.mpr (Fin.zero_le _),rfl⟩
 
+theorem prefix_nonempty (p : Equiv.Perm (Vertex d)) (j : Vertex d) : («prefix» p j).Nonempty :=
+  ⟨p 0,first_mem_prefix p j⟩
+
 def faceCenters (p : Equiv.Perm (Vertex d)) : Vertices d :=
-  fun j => StdSimplex.subBarycenter («prefix» p j) ⟨p 0,first_mem_prefix p j⟩
+  fun j => StdSimplex.subBarycenter («prefix» p j) (prefix_nonempty p j)
 
 def child (v : Vertices d) (p : Equiv.Perm (Vertex d)) : Vertices d :=
   fun j => blend v (faceCenters p j)
@@ -126,7 +129,9 @@ theorem center_weight (S : Finset (Vertex d)) (hS : S.Nonempty) {i : Vertex d} (
 
 theorem center_common (p : Equiv.Perm (Vertex d)) (j : Vertex d) :
     fraction d≤(faceCenters p j).weights (p 0) := by
-  rw [faceCenters,center_weight _ _ (first_mem_prefix p j)]
+  have weight : (faceCenters p j).weights (p 0)=((«prefix» p j).card:ℝ)⁻¹ :=
+    center_weight («prefix» p j) (prefix_nonempty p j) (first_mem_prefix p j)
+  rw [weight]
   have hpos : 0<(«prefix» p j).card := Finset.card_pos.mpr ⟨_,first_mem_prefix p j⟩
   have hcard : («prefix» p j).card≤d+1 := by simpa only [Fintype.card_fin] using («prefix» p j).card_le_univ
   apply inv_anti₀ (by exact_mod_cast hpos)
