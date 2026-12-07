@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:47:15Z",
+  "commit_sha": "39bd9588960b8a4e8d6d186ba5d6dab9e6dd7ac6",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 0,
+    "removed": 1
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.FixedDimension",
+    "CriticalEmbedding.Endpoint.LocalConstruction"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.fixedDimensionThreshold_covers",
+    "CriticalEmbedding.Endpoint.fixed_ordinary_rank_inventory",
+    "CriticalEmbedding.Endpoint.fixedDimensionNumerics_onTail",
+    "CriticalEmbedding.Endpoint.fixed_retained_kernel_and_charges",
+    "CriticalEmbedding.Endpoint.fixed_dimension_and_material_inertia",
+    "CriticalEmbedding.Endpoint.exists_uniform_local_physical_pair_series",
+    "CriticalEmbedding.Endpoint.exists_atlas_uniform_local_physical_pair_series",
+    "CriticalEmbedding.Endpoint.UniformLocalPhysicalSeriesConstruction.specialize"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/FixedDimension.lean": {
+      "bytes": 19426,
+      "git_blob_sha": "35e892cc4f80860c832541532dfead3a77c74247"
+    },
+    "CriticalEmbedding/Endpoint/LocalConstruction.lean": {
+      "bytes": 27968,
+      "git_blob_sha": "947c4b215c5881e1bdbdb82474d54578c94bbe2f"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.FixedDimension CriticalEmbedding.Endpoint.LocalConstruction",
+      "exit_code": 1,
+      "duration_sec": 18.08,
+      "output_bytes": 347265
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 35.78
+}
