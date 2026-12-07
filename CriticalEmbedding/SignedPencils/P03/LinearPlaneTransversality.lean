@@ -259,11 +259,13 @@ theorem ae_linearFrame_transverse_conic_charts
   obtain ⟨j,y,t,ht,rfl⟩ := exists_linearFrame_projective_representative w hw
   let e := linearFrameCoordinateSplit j
   let x := linearPlaneAffine e T y
-  have htx : t • x ∈ U i := by simpa only [map_smul] using hUi
+  have heval : T (t • linearFrameCoordinateSplit j (1,y)) = t • x :=
+    T.map_smul t (linearFrameCoordinateSplit j (1,y))
+  have htx : t • x ∈ U i := heval ▸ hUi
   have hx := (hcone i t ht x).mp htx
   have hzero : ρ i x = 0 := by
-    have hh : t^(m i) • ρ i x = 0 := (hscale i t ht x hx).symm.trans (by
-      simpa only [map_smul] using hz)
+    have htz : ρ i (t • x) = 0 := (congrArg (ρ i) heval).symm.trans hz
+    have hh : t^(m i) • ρ i x = 0 := (hscale i t ht x hx).symm.trans htz
     exact (smul_eq_zero.mp hh).resolve_left (pow_ne_zero _ ht)
   have hsur := hreg (j,i) y hx hzero
   have hd := (((hρ i).contDiffAt ((hU i).mem_nhds hx)).differentiableAt

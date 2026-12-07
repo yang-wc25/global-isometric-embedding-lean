@@ -1,0 +1,511 @@
+import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
+
+/-!
+# Images in the actual Grassmann chart
+
+Taking the image of a rectangular marked-frame matrix is smooth where
+its projection on the original kernel is invertible. The Grassmann
+coordinate of that image is its complementary block times the inverse
+of the original-kernel block. This recovers the starting graph from
+the reconstructed rows without retaining any auxiliary left frame.
+-/
+
+noncomputable section
+
+namespace CriticalEmbedding.SignedPencils.P03
+
+open Module Submodule Filter Set Topology SignedPencilScratch
+open scoped ContDiff
+
+section GrassmannReadout
+
+variable (K H : Type*) [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
+
+/-- Read an actual algebraic operator in the finite normed coordinates
+used on both sides of the Grassmann chart. -/
+def grassmannCoordinateMap :
+    (K →ₗ[ℝ] H) ≃ₗ[ℝ] (RealRowCoordinates K →L[ℝ] RealRowCoordinates H) :=
+  ((realRowCoordinates K).arrowCongr (realRowCoordinates H)).trans LinearMap.toContinuousLinearMap
+
+private theorem grassmannCoordinateMap_apply (f : K →ₗ[ℝ] H) (x : K) :
+    grassmannCoordinateMap K H f (realRowCoordinates K x) = realRowCoordinates H (f x) := by
+  change realRowCoordinates H (f ((realRowCoordinates K).symm (realRowCoordinates K x))) = _
+  rw [LinearEquiv.symm_apply_apply]
+
+private theorem grassmannCoordinateMap_bijective {f : K →ₗ[ℝ] H} (hf : Function.Bijective f) :
+    (grassmannCoordinateMap K H f).IsInvertible := by
+  let e := ((realRowCoordinates K).symm.trans (LinearEquiv.ofBijective f hf)).trans (realRowCoordinates H)
+  exact ⟨e.toContinuousLinearEquiv,rfl⟩
+
+end GrassmannReadout
+
+section GraphOfColumns
+
+variable {A K H : Type*}
+    [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    [AddCommGroup H] [Module ℝ H] [FiniteDimensional ℝ H]
+    (baseK : K →ₗ[ℝ] K) (A₁ : A →ₗ[ℝ] (K →ₗ[ℝ] K))
+    (baseH : K →ₗ[ℝ] H) (A₂ : A →ₗ[ℝ] (K →ₗ[ℝ] H))
+
+private def blockK (s : RealRowCoordinates A) : RealRowCoordinates K →L[ℝ] RealRowCoordinates K :=
+  grassmannCoordinateMap K K (baseK + A₁ ((realRowCoordinates A).symm s))
+
+private def blockH (s : RealRowCoordinates A) : RealRowCoordinates K →L[ℝ] RealRowCoordinates H :=
+  grassmannCoordinateMap K H (baseH + A₂ ((realRowCoordinates A).symm s))
+
+private theorem blockK_smooth : ContDiff ℝ ∞ (blockK baseK A₁) := by
+  let F := (((grassmannCoordinateMap K K).toLinearMap.comp A₁).comp
+    (realRowCoordinates A).symm.toLinearMap).toContinuousLinearMap
+  have eq : blockK baseK A₁ = fun s => grassmannCoordinateMap K K baseK + F s :=
+    funext fun s => map_add (grassmannCoordinateMap K K) _ _
+  rw [eq]
+  exact contDiff_const.add F.contDiff
+
+private theorem blockH_smooth : ContDiff ℝ ∞ (blockH baseH A₂) := by
+  let F := (((grassmannCoordinateMap K H).toLinearMap.comp A₂).comp
+    (realRowCoordinates A).symm.toLinearMap).toContinuousLinearMap
+  have eq : blockH baseH A₂ = fun s => grassmannCoordinateMap K H baseH + F s :=
+    funext fun s => map_add (grassmannCoordinateMap K H) _ _
+  rw [eq]
+  exact contDiff_const.add F.contDiff
+
+/-- Dividing the two rectangular blocks is done in actual finite
+coordinates. The open domain is the ordinary Grassmann frame pivot. -/
+def grassmannReadDomain : Set (RealRowCoordinates A) :=
+  {s | (blockK baseK A₁ s).IsInvertible}
+
+theorem grassmannReadDomain_open : IsOpen (grassmannReadDomain baseK A₁) :=
+  ContinuousLinearMap.isOpen_setOfPred_isInvertible.preimage (blockK_smooth baseK A₁).continuous
+
+def grassmannReadImage (s : RealRowCoordinates A) : RealRowCoordinates (K →ₗ[ℝ] H) :=
+  realRowCoordinates (K →ₗ[ℝ] H) ((grassmannCoordinateMap K H).symm
+    ((blockH baseH A₂ s).comp (blockK baseK A₁ s).inverse))
+
+theorem grassmannReadImage_smooth :
+    ContDiffOn ℝ ∞ (grassmannReadImage baseK A₁ baseH A₂) (grassmannReadDomain baseK A₁) := by
+  let out := ((grassmannCoordinateMap K H).symm.trans (realRowCoordinates (K →ₗ[ℝ] H))).toContinuousLinearEquiv
+  intro s hs
+  have hinv := (show (blockK baseK A₁ s).IsInvertible from hs).contDiffAt_map_inverse.comp s
+    (blockK_smooth baseK A₁).contDiffAt
+  exact (out.contDiffAt.comp s ((blockH_smooth baseH A₂).contDiffAt.clm_comp hinv)).contDiffWithinAt
+
+/-- A point of the ambient frame parameter is read back as its *own*
+Grassmann map whenever the two blocks parametrize that graph. -/
+theorem grassmannReadImage_recovers (a : A) (g : K →ₗ[ℝ] H)
+    (hsur : Function.Surjective (baseK + A₁ a))
+    (hgraph : ∀ k, (baseH + A₂ a) k = g ((baseK + A₁ a) k)) :
+    realRowCoordinates A a ∈ grassmannReadDomain baseK A₁ ∧
+      grassmannReadImage baseK A₁ baseH A₂ (realRowCoordinates A a) = realRowCoordinates (K →ₗ[ℝ] H) g := by
+  let e := realRowCoordinates A
+  let d := realRowCoordinates K
+  let M := baseK+A₁ a
+  let N := baseH+A₂ a
+  have hb : blockK baseK A₁ (e a) = grassmannCoordinateMap K K M := by
+    change grassmannCoordinateMap K K (baseK+A₁ (e.symm (e a))) = _
+    rw [e.symm_apply_apply]
+  have hc : blockH baseH A₂ (e a) = grassmannCoordinateMap K H N := by
+    change grassmannCoordinateMap K H (baseH+A₂ (e.symm (e a))) = _
+    rw [e.symm_apply_apply]
+  have hinv := grassmannCoordinateMap_bijective K K
+    (f := M) ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := M) rfl).mpr hsur,hsur⟩
+  refine ⟨hb.symm ▸ hinv,?_⟩
+  apply congrArg (realRowCoordinates (K →ₗ[ℝ] H))
+  apply (grassmannCoordinateMap K H).injective
+  change grassmannCoordinateMap K H ((grassmannCoordinateMap K H).symm
+    ((blockH baseH A₂ (e a)).comp (blockK baseK A₁ (e a)).inverse)) = grassmannCoordinateMap K H g
+  rw [LinearEquiv.apply_symm_apply,hb,hc]
+  apply ContinuousLinearMap.ext
+  intro x
+  obtain ⟨k,hk⟩ := hsur (d.symm x)
+  have he : grassmannCoordinateMap K K M (d k) = x :=
+    (grassmannCoordinateMap_apply K K M k).trans ((congrArg d hk).trans (d.apply_symm_apply x))
+  rw [← he,ContinuousLinearMap.comp_apply,hinv.inverse_apply_self,grassmannCoordinateMap_apply,
+    grassmannCoordinateMap_apply,grassmannCoordinateMap_apply]
+  exact congrArg (realRowCoordinates H) (hgraph k)
+
+end GraphOfColumns
+
+section CommonKernelImage
+
+variable {X E : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] {r : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) ℝ (rightAt W C (u i)))
+    (L : (i : Fin 4) → Basis (Fin r) ℝ (leftAt W C (u i)))
+    (a : MarkedKernelCoordinates (fourMarkedLeft W C u L) ℝ)
+
+abbrev FullFourKernelParameter :=
+  ((k : FourCubicIndex r) → fourUnfrozenRows W C u R k.1) ×
+    (a.read.ker →ₗ[ℝ] fourFreeDirections W C u R)
+
+private def initialColumn : C.ker →ₗ[ℝ] fourRightAnnihilator W C u R :=
+  C.ker.subtype.codRestrict _ (fun k => fourRightAnnihilator_contains_kernel W C u R k.property)
+
+private def kernelBlock : fourRightAnnihilator W C u R →ₗ[ℝ] C.ker :=
+  (kernelInsideFourAnnihilator W C u R).symm.toLinearMap.comp
+    ((C.ker.comap (fourRightAnnihilator W C u R).subtype).projectionOnto
+      (fourFreeDirections W C u R) (fourFreeDirections_isCompl W C u R))
+
+private def complementBlock : fourRightAnnihilator W C u R →ₗ[ℝ] fourFreeDirections W C u R :=
+  (fourFreeDirections W C u R).projectionOnto _ (fourFreeDirections_isCompl W C u R).symm
+
+private theorem block_initial_kernel (k : C.ker) :
+    kernelBlock W C u R (initialColumn W C u R k) = k := by
+  let e := kernelInsideFourAnnihilator W C u R
+  change e.symm ((C.ker.comap (fourRightAnnihilator W C u R).subtype).projectionOnto _ _
+    (e k : fourRightAnnihilator W C u R)) = k
+  rw [Submodule.projectionOnto_apply_left,e.symm_apply_apply]
+
+private theorem block_initial_complement (k : C.ker) :
+    complementBlock W C u R (initialColumn W C u R k) = 0 := by
+  let e := kernelInsideFourAnnihilator W C u R
+  exact Submodule.projectionOnto_apply_right _ (e k)
+
+private theorem block_free_kernel (k : fourFreeDirections W C u R) :
+    kernelBlock W C u R (k : fourRightAnnihilator W C u R) = 0 := by
+  change (kernelInsideFourAnnihilator W C u R).symm
+    ((C.ker.comap (fourRightAnnihilator W C u R).subtype).projectionOnto _ _
+      (k : fourRightAnnihilator W C u R)) = 0
+  rw [Submodule.projectionOnto_apply_right,map_zero]
+
+private theorem block_free_complement (k : fourFreeDirections W C u R) :
+    complementBlock W C u R (k : fourRightAnnihilator W C u R) = k :=
+  (fourFreeDirections W C u R).projectionOnto_apply_left _ k
+
+/-- All marked rows and the completion are synthesized once in X₀. -/
+private def fullDisplacement : FullFourKernelParameter W C u R L a →ₗ[ℝ]
+    (C.ker →ₗ[ℝ] fourRightAnnihilator W C u R) where
+  toFun t := a.displacement (fun k => ⟨(t.1 k : W),(t.1 k).property.1⟩)
+    ((fourFreeDirections W C u R).subtype.comp t.2)
+  map_add' d e := by
+    ext k
+    simp [MarkedKernelCoordinates.displacement,Fintype.linearCombination_apply,smul_add,Finset.sum_add_distrib] <;> abel
+  map_smul' c d := by
+    ext k
+    simp [MarkedKernelCoordinates.displacement,Fintype.linearCombination_apply,Finset.smul_sum,smul_add,smul_comm]
+
+private def fullColumns (t : FullFourKernelParameter W C u R L a) :
+    C.ker →ₗ[ℝ] fourRightAnnihilator W C u R :=
+  initialColumn W C u R + fullDisplacement W C u R L a t
+
+private def readChanges {H : Type*} [AddCommGroup H] [Module ℝ H]
+    (π : fourRightAnnihilator W C u R →ₗ[ℝ] H) :
+    FullFourKernelParameter W C u R L a →ₗ[ℝ] (C.ker →ₗ[ℝ] H) where
+  toFun t := π.comp (fullDisplacement W C u R L a t)
+  map_add' t s := by ext k; simp
+  map_smul' c t := by ext k; simp
+
+def fullGrassmannDomain : Set (RealRowCoordinates (FullFourKernelParameter W C u R L a)) :=
+  grassmannReadDomain ((kernelBlock W C u R).comp (initialColumn W C u R))
+    (readChanges W C u R L a (kernelBlock W C u R))
+
+def fullGrassmannImage :
+    RealRowCoordinates (FullFourKernelParameter W C u R L a) → RealRowCoordinates (FourGrassmannMap W C u R) :=
+  grassmannReadImage ((kernelBlock W C u R).comp (initialColumn W C u R))
+    (readChanges W C u R L a (kernelBlock W C u R))
+    ((complementBlock W C u R).comp (initialColumn W C u R))
+    (readChanges W C u R L a (complementBlock W C u R))
+
+theorem fullGrassmannDomain_open : IsOpen (fullGrassmannDomain W C u R L a) :=
+  grassmannReadDomain_open _ _
+
+theorem fullGrassmannImage_smooth :
+    ContDiffOn ℝ ∞ (fullGrassmannImage W C u R L a) (fullGrassmannDomain W C u R L a) :=
+  grassmannReadImage_smooth _ _ _ _
+
+private theorem fullColumns_in_W (t : FullFourKernelParameter W C u R L a) :
+    (fourRightAnnihilator W C u R).subtype.comp (fullColumns W C u R L a t) =
+      C.ker.subtype + a.displacement (fun k => (t.1 k : W)) ((fourComplementInclusion W C u R).comp t.2) := by
+  apply LinearMap.ext
+  intro k
+  change (k : W) + ((a.displacement (fun i => ⟨(t.1 i : W),(t.1 i).property.1⟩)
+    ((fourFreeDirections W C u R).subtype.comp t.2) k : fourRightAnnihilator W C u R) : W) =
+    (k : W) + a.displacement (fun i => (t.1 i : W)) ((fourComplementInclusion W C u R).comp t.2) k
+  apply congrArg ((k : W) + ·)
+  simp [MarkedKernelCoordinates.displacement,Fintype.linearCombination_apply,fourComplementInclusion]
+
+/-- Equality of the real subspaces, with no chosen basis on the new
+plane, suffices for the frame-to-Grassmann map to return that plane. -/
+theorem fullGrassmannImage_recovers (g : FourGrassmannMap W C u R)
+    (t : FullFourKernelParameter W C u R L a)
+    (he : (C.ker.subtype + a.displacement (fun k => (t.1 k : W))
+        ((fourComplementInclusion W C u R).comp t.2)).range = (fourGrassmannLift W C u R g).range) :
+    realRowCoordinates _ t ∈ fullGrassmannDomain W C u R L a ∧
+      fullGrassmannImage W C u R L a (realRowCoordinates _ t) = realRowCoordinates _ g := by
+  let X₀ := fourRightAnnihilator W C u R
+  let T := fullColumns W C u R L a t
+  let π := kernelBlock W C u R
+  let σ := complementBlock W C u R
+  have hR : (X₀.subtype.comp T).range = (fourGrassmannLift W C u R g).range := by
+    rw [fullColumns_in_W]
+    exact he
+  have hproj {k j : C.ker} (h : (T k : W) = fourGrassmannLift W C u R g j) :
+      π (T k) = j ∧ σ (T k) = g j := by
+    have h' : T k = initialColumn W C u R j + (g j : X₀) := Subtype.ext h
+    rw [h',map_add,map_add,block_initial_kernel,block_free_kernel,block_initial_complement,block_free_complement]
+    simp
+  have hs : Function.Surjective (π.comp T) := by
+    intro j
+    have h : fourGrassmannLift W C u R g j ∈ (X₀.subtype.comp T).range := by rw [hR]; exact ⟨j,rfl⟩
+    obtain ⟨k,hk⟩ := h
+    exact ⟨k,(hproj hk).1⟩
+  have hH (k : C.ker) : σ (T k) = g (π (T k)) := by
+    have h : (T k : W) ∈ (fourGrassmannLift W C u R g).range := by rw [← hR]; exact ⟨k,rfl⟩
+    obtain ⟨j,hj⟩ := h
+    exact (hproj hj.symm).2.trans (congrArg g (hproj hj.symm).1.symm)
+  have hm (k : C.ker) : ((π.comp (initialColumn W C u R)) + readChanges W C u R L a π t) k = π (T k) :=
+    (map_add π _ _).symm
+  have hn (k : C.ker) : ((σ.comp (initialColumn W C u R)) + readChanges W C u R L a σ t) k = σ (T k) :=
+    (map_add σ _ _).symm
+  apply grassmannReadImage_recovers
+  · intro j
+    obtain ⟨k,hk⟩ := hs j
+    exact ⟨k,(hm k).trans hk⟩
+  · intro k
+    exact (hn k).trans ((hH k).trans (congrArg g (hm k).symm))
+
+end CommonKernelImage
+
+section FullRowImages
+
+variable {X E J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] [Fintype J] {r : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) ℝ (rightAt W C (u i)))
+    (L : (i : Fin 4) → Basis (Fin r) ℝ (leftAt W C (u i)))
+    (P : Submodule ℝ X) (pick : Fin 2 ↪ Fin r)
+    (a : MarkedKernelCoordinates (fourMarkedLeft W C u L) ℝ)
+    (β : J → P) (mask : J → ℝ)
+
+/-- The rank and mixed surjectivity conditions refer to the original
+masked columns evaluated on the actual recovered rows. -/
+def fourUnfrozenBad (i : Fin 4) (v : Fin r → fourUnfrozenRows W C u R i) : Prop :=
+  let b := fun ν => (R i (pick ν) : X)
+  let Q := fun j => ((L i j : C.ker) : W) + (v j : W)
+  Function.Surjective (mixedCubicScores W P Q b) ∧ span ℝ (range (stressCubicColumn W P β mask b Q)) ≠ ⊤
+
+private theorem one_unfrozen_bad_charts (i : Fin 4) (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let U := fourUnfrozenRows W C u R i
+    let V := fourFrozenRows W C u R P pick i
+    let I := RealFrozenPivot W P β mask V r
+    ∃ (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+      (f : (k : I) → (Fin (m k) → ℝ) → RealRowCoordinates (Fin r → U)),
+      (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧
+        m k + finrank ℝ V + 1 = 2*r*r + r*finrank ℝ U) ∧
+      ∀ v, fourUnfrozenBad W C u R L P pick β mask i v →
+        ∃ k, realRowCoordinates (Fin r → U) v ∈ f k '' O k := by
+  classical
+  let U := fourUnfrozenRows W C u R i
+  let V := fourFrozenRows W C u R P pick i
+  let F := fourMixedReadingMap W C u R P pick i
+  let S := fourMixedReadingSection W C u R P pick i
+  let E := fourUnfreezeEquiv W C u R P pick i
+  let H := realRowCoordinates (Fin r → F.range)
+  let N := realRowCoordinates (Fin r → V)
+  let A := realRowCoordinates (Fin r → U)
+  let D : RealRowCoordinates (Fin r → F.range) →ₗ[ℝ] (Fin r → W) :=
+    LinearMap.pi fun j => ((U.subtype.comp S).comp (LinearMap.proj j)).comp H.symm.toLinearMap
+  let b := fun ν => (R i (pick ν) : X)
+  let Q := fun j => ((L i j : C.ker) : W)
+  obtain ⟨m,O,f,ho,hf⟩ := real_moving_reading_bad_finite_charts W P β mask
+    (fourRightAnnihilator W C u R) (u i) b Q D p e hgeneral hbudget herase
+  let decode : (RealRowCoordinates (Fin r → F.range) × RealRowCoordinates (Fin r → V)) →ₗ[ℝ] (Fin r → U) :=
+    LinearMap.pi fun j =>
+      let y := ((LinearMap.proj j).comp H.symm.toLinearMap).comp
+        (LinearMap.fst ℝ (RealRowCoordinates (Fin r → F.range)) (RealRowCoordinates (Fin r → V)))
+      let z := ((LinearMap.proj j).comp N.symm.toLinearMap).comp
+        (LinearMap.snd ℝ (RealRowCoordinates (Fin r → F.range)) (RealRowCoordinates (Fin r → V)))
+      E.symm.toLinearMap.comp (y.prod z)
+  let out := (A.toLinearMap.comp decode).toContinuousLinearMap
+  refine ⟨m,O,fun k => out ∘ f k,?_,?_⟩
+  · intro k
+    have hdim := (ho k).2.2
+    have hbase : finrank ℝ (Fin r → F.range) = r*finrank ℝ F.range := by
+      rw [Module.finrank_pi_fintype]
+      simp
+    have htotal := (fourUnfreeze_dimensions W C u R P pick i).1
+    change finrank ℝ U = finrank ℝ F.range + finrank ℝ V at htotal
+    refine ⟨(ho k).1,out.contDiff.comp_contDiffOn (ho k).2.1,?_⟩
+    rw [htotal,Nat.mul_add]
+    omega
+  · intro v hb
+    let y := fun j => (E (v j)).1
+    let z := fun j => (E (v j)).2
+    let s := H y
+    have hy (j) : (D s) j = (S (y j) : W) := by
+      change (S (H.symm (H y) j) : W) = _
+      rw [H.symm_apply_apply]
+    have href (j) : (S (y j) : W) + (z j : W) = (v j : W) :=
+      congrArg U.subtype (E.symm_apply_apply (v j))
+    have hq : (fun j => (Q+D s) j + (z j : W)) = fun j => Q j + (v j : W) := by
+      funext j
+      change (Q j + D s j) + (z j : W) = _
+      rw [hy,add_assoc,href]
+    have hmix : mixedCubicScores W P (Q+D s) b = mixedCubicScores W P (fun j => Q j+(v j : W)) b := by
+      rw [← hq]
+      apply LinearMap.ext
+      intro t
+      funext j
+      change (((Q+D s) j.2 : W) : LinearMap.BilinForm ℝ X) t (b j.1) =
+        (((Q+D s) j.2 : W) : LinearMap.BilinForm ℝ X) t (b j.1) +
+        ((z j.2 : W) : LinearMap.BilinForm ℝ X) t (b j.1)
+      rw [frozenCubicRows_mixed W P _ _ _ (z j.2) t j.1,add_zero]
+    obtain ⟨j,t,ht,he⟩ := hf s z (hmix.symm ▸ hb.1) (hq.symm ▸ hb.2)
+    refine ⟨j,t,ht,?_⟩
+    change out (f j t) = A v
+    rw [he]
+    apply congrArg A
+    funext l
+    change E.symm (H.symm (H y) l,N.symm (N z) l) = v l
+    rw [H.symm_apply_apply,N.symm_apply_apply]
+    exact E.symm_apply_apply _
+
+/-- Joint smooth images after unfreezing all the actual mixed readings
+and forgetting the left frames. Every point in the domain which gives
+the indicated original graph maps back to its Grassmann coordinate. -/
+theorem four_full_bad_grassmann_images (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let I := FourRealCubicPivots W C u R P pick β mask
+    let Θ := FullFourKernelParameter W C u R L a
+    ∃ (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+      (f : (k : I) → (Fin (m k) → ℝ) → RealRowCoordinates (FourGrassmannMap W C u R)),
+      (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧
+        m k + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+          4*(2*r*r) + finrank ℝ Θ) ∧
+      ∀ (g : FourGrassmannMap W C u R) (t : Θ),
+        (∀ i, fourUnfrozenBad W C u R L P pick β mask i (fun j => t.1 (i,j))) →
+        (C.ker.subtype + a.displacement (fun k => (t.1 k : W))
+          ((fourComplementInclusion W C u R).comp t.2)).range = (fourGrassmannLift W C u R g).range →
+        ∃ k, realRowCoordinates _ g ∈ f k '' O k := by
+  classical
+  let V := fourUnfrozenRows W C u R
+  let G := a.read.ker →ₗ[ℝ] fourFreeDirections W C u R
+  let I (i : Fin 4) := RealFrozenPivot W P β mask (fourFrozenRows W C u R P pick i) r
+  let A := fourUnfrozenBad W C u R L P pick β mask
+  choose n U f hU hf using fun i =>
+    one_unfrozen_bad_charts W C u R L P pick β mask i p e hgeneral hbudget herase
+  obtain ⟨m,O,T,hO,hT⟩ := four_real_row_images_with_cost (V := V) (G := G)
+    (fun i => finrank ℝ (fourFrozenRows W C u R P pick i)) I A n U f hU hf
+  let Ω := fullGrassmannDomain W C u R L a
+  let read := fullGrassmannImage W C u R L a
+  refine ⟨m,fun k => O k ∩ T k ⁻¹' Ω,fun k => read ∘ T k,?_,?_⟩
+  · intro k
+    have hV := fullGrassmannDomain_open W C u R L a
+    have hpre : IsOpen (O k ∩ T k ⁻¹' Ω) :=
+      (hO k).2.1.continuousOn.isOpen_inter_preimage (hO k).1 hV
+    exact ⟨hpre,(fullGrassmannImage_smooth W C u R L a).comp
+      ((hO k).2.1.mono inter_subset_left) (fun _ h => h.2),(hO k).2.2⟩
+  · intro g t hbad hr
+    obtain ⟨k,z,hz,he⟩ := hT t hbad
+    obtain ⟨hp,heq⟩ := fullGrassmannImage_recovers W C u R L a g t hr
+    exact ⟨k,z,⟨hz,he.symm ▸ hp⟩,(congrArg read he).trans heq⟩
+
+end FullRowImages
+
+section ActualGrassmannFailure
+
+variable {X E J : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] [Fintype J] {r : ℕ}
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
+    (u : Fin 4 → X) (R : (i : Fin 4) → Basis (Fin r) ℝ (rightAt W C (u i)))
+    (L : (i : Fin 4) → Basis (Fin r) ℝ (leftAt W C (u i)))
+    (P : Submodule ℝ X) (pick : Fin 2 ↪ Fin r)
+    (a : MarkedKernelCoordinates (fourMarkedLeft W C u L) ℝ)
+    (β : J → P) (mask : J → ℝ)
+
+private theorem fourGrassmannLift_injective (g : FourGrassmannMap W C u R) :
+    Function.Injective (fourGrassmannLift W C u R g) := by
+  intro x y h
+  let X₀ := fourRightAnnihilator W C u R
+  have he : initialColumn W C u R x + (g x : X₀) = initialColumn W C u R y + (g y : X₀) :=
+    Subtype.ext h
+  have hπ := congrArg (kernelBlock W C u R) he
+  simpa only [map_add,block_initial_kernel,block_free_kernel,add_zero] using hπ
+
+private def fourGraphKernelEquiv (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R)
+    (he : (fourGrassmannLift W C u R g).range = C'.ker) : C.ker ≃ₗ[ℝ] C'.ker :=
+  (LinearEquiv.ofInjective (fourGrassmannLift W C u R g) (fourGrassmannLift_injective W C u R g)).trans
+    (LinearEquiv.ofEq _ _ he)
+
+private def fourGraphLeftEquiv (C' : W →ₗ[ℝ] E) (g : FourGrassmannMap W C u R)
+    (he : (fourGrassmannLift W C u R g).range = C'.ker) (i : Fin 4) :
+    fourGrassmannLeft W C u R g i ≃ₗ[ℝ] leftAt W C' (u i) := by
+  let e := fourGraphKernelEquiv W C u R C' g he
+  have hv (k : C.ker) : ((e k : C'.ker) : W) = fourGrassmannLift W C u R g k := rfl
+  let F := W.subtype.flip (u i)
+  refine
+    { toFun := fun y => ⟨e y,?_⟩
+      invFun := fun y => ⟨e.symm y,?_⟩
+      left_inv := fun y => Subtype.ext (e.symm_apply_apply _)
+      right_inv := fun y => Subtype.ext (e.apply_symm_apply _)
+      map_add' := fun x y => Subtype.ext (map_add e _ _)
+      map_smul' := fun c y => Subtype.ext (map_smul e _ _) }
+  · exact y.property
+  · change F (fourGrassmannLift W C u R g (e.symm y)) = 0
+    rw [← hv,e.apply_symm_apply]
+    exact y.property
+
+/-- Every nearby actual bad held kernel, of the indicated constant
+corank and with the nominated right spaces, is covered in its own
+Grassmann coordinate. The auxiliary row array, mixed parameters,
+witnesses and completion map are all produced from that kernel. -/
+theorem actual_four_cubic_bad_grassmann_charts (p e : ℕ)
+    (hgeneral : ∀ T : Finset J, T.card = p → span ℝ (β '' (T : Set J)) = ⊤)
+    (hbudget : e+p ≤ (Finset.univ.filter (fun j => mask j ≠ 0)).card+1)
+    (herase : ∀ T : Finset J, T.card = e → (∀ j ∈ T, mask j ≠ 0) →
+      span ℝ (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
+    let I := FourRealCubicPivots W C u R P pick β mask
+    let G := FourGrassmannMap W C u R
+    ∃ (U : Set (RealRowCoordinates G)) (m : I → ℕ) (O : (k : I) → Set (Fin (m k) → ℝ))
+      (f : (k : I) → (Fin (m k) → ℝ) → RealRowCoordinates G),
+      IsOpen U ∧ 0 ∈ U ∧
+      (∀ k, IsOpen (O k) ∧ ContDiffOn ℝ ∞ (f k) (O k) ∧
+        m k + (∑ i, finrank ℝ (fourFrozenRows W C u R P pick i)) + 4 =
+          4*(2*r*r) + finrank ℝ (FullFourKernelParameter W C u R L a)) ∧
+      ∀ (C' : W →ₗ[ℝ] E) (g : G), (fourGrassmannLift W C u R g).range = C'.ker →
+        realRowCoordinates G g ∈ U →
+        (∀ i, rightAt W C' (u i) = rightAt W C (u i)) →
+        (∀ i, finrank ℝ (leftAt W C' (u i)) = r) →
+        (∀ i, Function.Surjective (intrinsicTerminalSchur W P C' (u i))) →
+        (∀ i, allPairsCubicFailure W C' (u i) (fun j => (β j : X)) mask) →
+        ∃ k, realRowCoordinates G g ∈ f k '' O k := by
+  classical
+  obtain ⟨m,O,f,hO,hcover⟩ := four_full_bad_grassmann_images W C u R L P pick a β mask p e
+    hgeneral hbudget herase
+  obtain ⟨U,hU,h₀,hr⟩ := fourPoint_recover_nearby_grassmann W C u R L a
+  refine ⟨U,m,O,f,hU,h₀,hO,?_⟩
+  intro C' g he hg hR hdim hschur hbad
+  let F (i) := fourGraphLeftEquiv W C u R C' g he i
+  have hd (i) : finrank ℝ (fourGrassmannLeft W C u R g i) = finrank ℝ (leftAt W C (u i)) :=
+    (F i).finrank_eq.trans ((hdim i).trans (by simpa using (Module.finrank_eq_card_basis (L i)).symm))
+  obtain ⟨L',v,hL,heq⟩ := hr g hg hd
+  let t : FullFourKernelParameter W C u R L a := (v,g.comp a.read.ker.subtype)
+  refine hcover g t ?_ heq
+  intro i
+  let B := (L' i).map (F i)
+  let Z := (R i).map (LinearEquiv.ofEq _ _ (hR i).symm)
+  let b := fun ν => Z (pick ν)
+  let Q := fun j => ((B j : C'.ker) : W)
+  have hQ : Q = (fun j => ((L i j : C.ker) : W) + (v (i,j) : W)) := by
+    funext j
+    exact hL (i,j)
+  have hσ := restrictedCubicSchur_onto_of_intrinsic W P C' (u i) B Z (hschur i)
+  have hm := mixedCubicScores_surjective W P (ι := Fin r) Q (fun j => (Z j : X)) pick hσ
+  have hb := intrinsic_failure_implies_real_stressCubicColumn_bad W C' (u i) P β mask B b (hbad i)
+  change span ℝ (range (stressCubicColumn W P β mask (fun ν => (R i (pick ν) : X)) Q)) ≠ ⊤ at hb
+  change Function.Surjective (mixedCubicScores W P Q (fun ν => (R i (pick ν) : X))) at hm
+  rw [hQ] at hm hb
+  exact ⟨hm,hb⟩
+
+end ActualGrassmannFailure
+
+end CriticalEmbedding.SignedPencils.P03

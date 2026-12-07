@@ -237,9 +237,9 @@ private theorem graph_unit_criterion (Q : QuadraticForm ℝ A) (s : ℝ) (D W : 
     rw [he] at hp'
     exact (mul_pos_iff_of_pos_left (mul_pos (inv_pos.mpr hr) (inv_pos.mpr hr))).mp hp'
 
+set_option maxHeartbeats 800000 in
 /-- Strict definiteness is an open subset in the entire graph chart,
 including planes of dimension zero. -/
-set_option maxHeartbeats 800000 in
 theorem isOpen_definite_graphs (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submodule ℝ A)
     (h : IsCompl D W) :
     IsOpen {L : D →L[ℝ] W | ∀ v ∈ testPlaneGraph D W L, v ≠ 0 → 0 < s*Q v} := by
@@ -265,7 +265,7 @@ theorem isOpen_definite_graphs (Q : QuadraticForm ℝ A) (s : ℝ) (D W : Submod
   intro M hM
   apply (graph_unit_criterion Q s D W h M).mpr
   intro x hx
-  exact hgood ⟨hM,hST hx⟩
+  exact hgood (show (M,x) ∈ V ×ˢ T from ⟨hM,hST hx⟩)
 
 /-- The index gives both a strictly definite `k`-plane and a nonempty
 open graph neighborhood of planes of the same sign and dimension. -/

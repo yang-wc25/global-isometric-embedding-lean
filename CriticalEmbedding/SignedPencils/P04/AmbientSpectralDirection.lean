@@ -225,7 +225,10 @@ theorem exists_transverse_ambient_spectral_direction_of_rank_and_readings {r : �
       let F := columnsOfRealImag A.2 B.2
       9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
         ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h)) :
-    AmbientOrdinarySpectralDirection r j metric C dC e chart slice σ sign := by
+    ∃ path : ℝ → K, ∃ t₀ : ℝ,
+      AmbientSpectralDirectionOn r j metric C dC e chart slice σ sign path t₀ ∧
+      Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,slice (path t₀))))).comp
+        ((mixedStressRieszPencil j C).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))) := by
   let u := chart (1,0)
   let D := affineAngularSlice chart slice
   have hnfull : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C u)).comp
@@ -256,7 +259,17 @@ theorem exists_ambient_spectral_direction_of_rank_and_readings {r : ℕ} (hr : 4
     (b₁ b₂ : (mixedStressRieszPencil j C (chart (1,0))).ker)
     (target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ)
     (hgood :
-      obtain ⟨p,t,h,_⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
+      let u := chart (1,0)
+      let red := (mixedStressRieszPencil j C u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C dC e u b₁ row
+      let B := materialShapeTables j metric C dC e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
+        ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h)) :
+    AmbientOrdinarySpectralDirection r j metric C dC e chart slice σ sign := by
+  obtain ⟨p,t,h,_⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
     C dC hC hdim chart slice σ sign hsign hcor hn b₁ b₂ target hgood
   exact ⟨p,t,h⟩
 

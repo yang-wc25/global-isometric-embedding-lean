@@ -1,4 +1,4 @@
-import CriticalEmbedding.SignedPencils.P04.MovingOrdinaryHost
+import CriticalEmbedding.SignedPencils.P04.MovingHostCoverage
 import CriticalEmbedding.SignedPencils.P04.AmbientSpectralDirection
 import CriticalEmbedding.NewBatch01.ActualHosts.QuadraticFamilySublevel
 import CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness
@@ -106,11 +106,10 @@ variable {V S N P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDim
 menu. The same model, same directions and same positive threshold detect
 all original normalized quadratics for every nearby physical shape on a
 single smaller closed ball. Its nodes and transported stress are actual. -/
-def MovingOrdinaryQuadraticFloor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
-    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) : Prop :=
-  ∃ d : ℕ,
-      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
-      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
+def MovingOrdinaryQuadraticFloorOn (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (ψ : (S →L[ℝ] N) × Z → P) (z : Z) (rad : ℝ) (menu : Finset (ℕ × Z)) (n : ℕ) (c : ℝ) : Prop :=
         finrank ℝ Z + 5 = finrank ℝ V ∧ ψ (C₀,z) = p₀ ∧ 0 < rad ∧ 0 < c ∧
         ∀ᶠ C in 𝓝 C₀, Function.Surjective C ∧ rankQKernelGraph C₀ C σ ∈ C.ker ∧
           (∀ w ∈ Metric.closedBall z rad, ContDiffAt ℝ ∞ ψ (C,w) ∧
@@ -121,12 +120,25 @@ def MovingOrdinaryQuadraticFloor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V)
             ∀ w ∈ Metric.closedBall z rad, ∃ k ∈ menu, k.1 ≤ n ∧
               c < |iteratedFDeriv ℝ k.1 (fun t => Q (chart (1,ψ (C,t)))) w (fun _ => k.2)|
 
-theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+def MovingOrdinaryQuadraticFloor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) : Prop :=
+  ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
+        MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z rad menu n c
+
+theorem exists_covering_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
     (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
     (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,p₀)))).comp
       ((mixedStressRieszPencil j C₀).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))))
     (hhost : AmbientOrdinaryJetHost r j C₀ chart σ sign p₀) :
-    MovingOrdinaryQuadraticFloor r j C₀ chart σ sign p₀ := by
+    ∃ d : ℕ,
+      let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+      ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ rad : ℝ, ∃ menu : Finset (ℕ × Z), ∃ n : ℕ, ∃ c : ℝ,
+        MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z rad menu n c ∧
+        ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
+          ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
+            ψ (v.1,coord v) = v.2 := by
   obtain ⟨d,H,z,rad,menu,n,c,hsize,hrad,hz,hmark,hcompact,hsub,ha,hsign,hc,hfloor⟩ := hhost
   let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
   let src := fun w : Z => (H w).val
@@ -187,7 +199,19 @@ theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] Symm
   have hmenu := eventually_same_homogeneous_angular_menu C₀ ψ K (isCompact_closedBall _ _) O hO
     (fun w hw => ⟨Metric.mem_ball_self hε,hKball w hw⟩) hψO menu n c hfloor'
   have hpiv := ((rankQBlockA_contDiff C₀).continuous.continuousAt (x := C₀)).eventually hi₀.eventually_nhds
-  refine ⟨d,ψ,z,rad',menu,n,c,hsize,hcen,hrad',hc,?_⟩
+  have hcover : ∃ coord : (S →L[ℝ] N) × P → Z, coord (C₀,p₀) = z ∧ ContinuousAt coord (C₀,p₀) ∧
+      ∀ᶠ v in 𝓝 (C₀,p₀), finrank ℝ (mixedStressPencil j v.1 (chart (1,v.2))).ker = 2 →
+        ψ (v.1,coord v) = v.2 := by
+    let nodes := fun C : S →L[ℝ] N => {p : P | finrank ℝ (mixedStressPencil j C (chart (1,p))).ker = 2}
+    have hnode : ∀ᶠ v in 𝓝 (C₀,p₀), θ v ∈ nodes v.1 ↔ v.2 ∈ nodes C₀ := by
+      filter_upwards [hθ] with v hv
+      change (_ = 2 ↔ _ = 2)
+      rw [hv.2.2.2]
+    have hh := moving_host_continuous_coordinates θ nodes C₀ H z hz (by simpa only [hmark] using hθ₀)
+      (by simpa only [hmark] using hθ.self_of_nhds.2.1)
+      (by simpa only [hmark] using hnode)
+    simpa only [hmark] using hh
+  refine ⟨d,ψ,z,rad',menu,n,c,⟨hsize,hcen,hrad',hc,?_⟩,hcover⟩
   filter_upwards [Metric.ball_mem_nhds C₀ hε,hmenu,hpiv] with C hCb hmenu hpiv
   have hg (w : Z) (hw : w ∈ K) := hAB ⟨hεA hCb,(hδB (hKball w hw)).1⟩
   have hzK : z ∈ K := Metric.mem_closedBall_self hrad'.le
@@ -197,6 +221,16 @@ theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] Symm
     exact ⟨(hg w hw).2.1,(hg w hw).1.2.2.2.trans (H w).property,(hg w hw).2.2⟩
   · intro Q hQ w hw
     exact hmenu (Q.comp chart.toLinearMap) hQ w hw
+
+theorem exists_moving_ordinary_quadratic_floor (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (hC : Function.Surjective C₀) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    (hn : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C₀ (chart (1,p₀)))).comp
+      ((mixedStressRieszPencil j C₀).comp (chart.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ ℝ P)))))
+    (hhost : AmbientOrdinaryJetHost r j C₀ chart σ sign p₀) :
+    MovingOrdinaryQuadraticFloor r j C₀ chart σ sign p₀ := by
+  obtain ⟨d,ψ,z,rad,menu,n,c,h,_⟩ := exists_covering_moving_ordinary_quadratic_floor
+    r j C₀ hC chart σ sign p₀ hn hhost
+  exact ⟨d,ψ,z,rad,menu,n,c,h⟩
 
 variable {K ι κ : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -216,7 +250,19 @@ theorem exists_ambient_spectral_direction_with_moving_quadratic_floor {r : ℕ} 
     (b₁ b₂ : (mixedStressRieszPencil j C (chart (1,0))).ker)
     (target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ)
     (hgood :
-      obtain ⟨p,t,phase,hn'⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
+      let u := chart (1,0)
+      let red := (mixedStressRieszPencil j C u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C dC e u b₁ row
+      let B := materialShapeTables j metric C dC e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
+        ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h)) : 
+    ∃ path : ℝ → K, ∃ t₀ : ℝ,
+      AmbientSpectralDirectionOn r j metric C dC e chart slice σ sign path t₀ ∧
+      MovingOrdinaryQuadraticFloor r j C chart σ sign (slice (path t₀)) := by
+  obtain ⟨p,t,phase,hn'⟩ := exists_transverse_ambient_spectral_direction_of_rank_and_readings hr j metric hm e
     C dC hC hdim chart slice σ sign hsign hcor hn b₁ b₂ target hgood
   refine ⟨p,t,phase,?_⟩
   obtain ⟨b,Q,g₀,g,H,q,c,h,_⟩ := phase

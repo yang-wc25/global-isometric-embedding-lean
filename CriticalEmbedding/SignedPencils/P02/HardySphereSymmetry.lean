@@ -105,7 +105,7 @@ theorem sphereMonomial_mem_polynomials {m : ℕ} (a : Fin m → ℕ) :
     sphereMonomial a ∈ sphereHolomorphicPolynomials m :=
   (sphereHolomorphicPolynomials m).prod_mem (fun j _ =>
     (sphereHolomorphicPolynomials m).pow_mem
-      (Algebra.subset_adjoin (Set.mem_range_self (hardySphereCoordinate m) j)) (a j))
+      (Algebra.subset_adjoin (show hardySphereCoordinate m j ∈ Set.range (hardySphereCoordinate m) from ⟨j,rfl⟩)) (a j))
 
 private theorem sphereMonomial_rotate {m : ℕ} (w : Fin m → ℂ) (hw : ∀ j, ‖w j‖ = 1)
     (a : Fin m → ℕ) (x : HardySphere m) :

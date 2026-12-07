@@ -116,7 +116,11 @@ theorem continuous_tensorOperator {B : Type*} [TopologicalSpace B]
   let L := tensorOperatorBilinear (E := E) (F := F) (G := G) (H := H)
   let f (z : (E →L[ℂ] G) × (F →L[ℂ] H)) := L z.1 z.2
   have hpair : Continuous pair := hS.prodMk hT
-  have hf : Continuous f := finiteComplexBilinear_continuous L
+  have hf : Continuous f := by
+    dsimp only [f]
+    exact finiteComplexBilinear_continuous
+      (A := E →L[ℂ] G) (D := F →L[ℂ] H)
+      (U := TensorCoordinates E F →L[ℂ] TensorCoordinates G H) L
   change Continuous (f ∘ pair)
   exact hf.comp (f := pair) hpair
 

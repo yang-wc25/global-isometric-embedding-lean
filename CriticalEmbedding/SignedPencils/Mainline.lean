@@ -14,15 +14,19 @@ import CriticalEmbedding.SignedPencils.P03.DefinitePlaneAvoidance
 import CriticalEmbedding.SignedPencils.P03.CubicWitnessCodimension
 import CriticalEmbedding.SignedPencils.P03.CubicWitnessCharts
 import CriticalEmbedding.SignedPencils.P03.SchurWitnessCodimension
+import CriticalEmbedding.SignedPencils.P03.RealSchurWitnessCharts
 import CriticalEmbedding.SignedPencils.P03.ProjectiveRegularCone
 import CriticalEmbedding.SignedPencils.P03.ImmersedProjectiveStrata
 import CriticalEmbedding.SignedPencils.P03.RealProjectiveEquations
+import CriticalEmbedding.SignedPencils.P03.AnalyticSingularCharts
+import CriticalEmbedding.SignedPencils.P03.WeakRadicalStratification
 import CriticalEmbedding.SignedPencils.P03.TransverseDefiniteElection
 import CriticalEmbedding.SignedPencils.P03.SchurPlaneTransversality
 import CriticalEmbedding.SignedPencils.P03.TransverseProjectiveSlice
 import CriticalEmbedding.SignedPencils.P03.FourPointCommonKernel
 import CriticalEmbedding.SignedPencils.P03.FourPointRealCubicCharts
 import CriticalEmbedding.SignedPencils.P03.FourPointKernelReconstruction
+import CriticalEmbedding.SignedPencils.P03.FourPointGrassmannImages
 import CriticalEmbedding.SignedPencils.P03.RealCubicWitnessCharts
 import CriticalEmbedding.SignedPencils.P03.NestedDefiniteFrames
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
@@ -39,6 +43,7 @@ import CriticalEmbedding.SignedPencils.P04.AmbientOrdinaryPhase
 import CriticalEmbedding.SignedPencils.P04.PhysicalRatioReframing
 import CriticalEmbedding.SignedPencils.P04.AmbientSpectralDirection
 import CriticalEmbedding.SignedPencils.P04.MovingHostSublevel
+import CriticalEmbedding.SignedPencils.P04.MovingSpectralHostHit
 
 /-!
 # Signed-pencil mainline

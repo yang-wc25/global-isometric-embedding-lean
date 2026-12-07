@@ -102,8 +102,8 @@ private theorem cubicColumn_reframe
   have h (z : Fin 2 → V) : markedCubicColumn Q (fun i => (z i : X)) β = L ∘ z := by
     funext i c a
     exact mul_comm _ _
-  rw [h, h]
-  exact read_reframe L b A
+  exact (h (reframe b A)).trans ((read_reframe L b A).trans
+    (congrArg (reframeLinear A) (h b).symm))
 
 /-- The original true-normal map elects the orthonormal pair in each group.
 All joint weak functionals and all masked cubic columns are then read on
@@ -147,9 +147,11 @@ theorem exists_normalized_cubic_frames
         (fun ν => (SignedPencilScratch.rightAt W C (u g)).subtype (reframe (b g) (A g) ν)) (β j) = F (old j) := by
       rw [cubicColumn_reframe]
       exact (map_smul F (mask j) _).symm
-    simp_rw [hcol]
+    have hcols := congrArg (fun f : J → Fin 2 → Matrix κ κ ℝ => span ℝ (Set.range f)) (funext hcol)
+    have hold : span ℝ (Set.range old) = ⊤ := hspan g
+    apply hcols.trans
     rw [show (Set.range (fun j => F (old j))) = F '' Set.range old from Set.range_comp F old]
-    rw [← Submodule.map_span, hspan g, Submodule.map_top]
+    rw [← Submodule.map_span, hold, Submodule.map_top]
     exact LinearMap.range_eq_top.mpr (reframeLinear_surjective (A g))
 
 /-- Feed the normalized pairs directly into the actual hemisphere family.

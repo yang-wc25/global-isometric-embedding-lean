@@ -92,19 +92,19 @@ private theorem rowTuples_finrank :
 
 /-- Joint chart construction with arbitrary finite choices at each point.
 Each left row is returned to its actual position in the kernel parameter. -/
-private theorem fourRealRowImages
-    (I : Fin 4 → Type*) (A : (i : Fin 4) → (Fin r → V i) → Prop)
+theorem four_real_row_images_with_cost
+    (cost : Fin 4 → ℕ) (I : Fin 4 → Type*) (A : (i : Fin 4) → (Fin r → V i) → Prop)
     (m : (i : Fin 4) → I i → ℕ)
     (U : (i : Fin 4) → (a : I i) → Set (Fin (m i a) → ℝ))
     (f : (i : Fin 4) → (a : I i) → (Fin (m i a) → ℝ) → RealRowCoordinates (Fin r → V i))
     (hU : ∀ i a, IsOpen (U i a) ∧ ContDiffOn ℝ ∞ (f i a) (U i a) ∧
-      m i a + finrank ℝ (V i) + 1 = 2*r*r + r*finrank ℝ (V i))
+      m i a + cost i + 1 = 2*r*r + r*finrank ℝ (V i))
     (hcover : ∀ i v, A i v → ∃ a, realRowCoordinates (Fin r → V i) v ∈ f i a '' U i a) :
     ∃ (d : ((i : Fin 4) → I i) → ℕ)
       (O : (a : (i : Fin 4) → I i) → Set (Fin (d a) → ℝ))
       (F : (a : (i : Fin 4) → I i) → (Fin (d a) → ℝ) → RealRowCoordinates (RowTuples V G r)),
       (∀ a, IsOpen (O a) ∧ ContDiffOn ℝ ∞ (F a) (O a) ∧
-        d a + (∑ i, finrank ℝ (V i)) + 4 = 4*(2*r*r) + finrank ℝ (RowTuples V G r)) ∧
+        d a + (∑ i, cost i) + 4 = 4*(2*r*r) + finrank ℝ (RowTuples V G r)) ∧
       ∀ t : RowTuples V G r, (∀ i, A i (fun j => t.1 (i,j))) →
         ∃ a, realRowCoordinates (RowTuples V G r) t ∈ F a '' O a := by
   classical
@@ -199,7 +199,7 @@ private theorem fourRealFrozenRowCharts (p e : ℕ)
       (restrictedCubicSchur_onto_of_intrinsic W P C (u i) (L i) (R i) (hschur i))
       p e hgeneral hbudget herase
   choose m O f hU hc using covers
-  exact fourRealRowImages (V := V) (G := G) I A m O f hU hc
+  exact four_real_row_images_with_cost (V := V) (G := G) (fun i => finrank ℝ (V i)) I A m O f hU hc
 
 /-- Finite real smooth images for simultaneous intrinsic all-pairs
 failure on the single moving kernel. The new measurement, its left

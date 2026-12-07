@@ -163,7 +163,8 @@ private theorem exteriorBidegree_finrank (q : ℕ) :
   rw [Module.finrank_pi_fintype ℂ (M := ExteriorBidegree E F q)]
   have hterm (i : Fin (q+1)) : finrank ℂ (ExteriorBidegree E F q i) =
       (finrank ℂ E).choose i.val * (finrank ℂ F).choose (q-i.val) := by
-    rw [ExteriorBidegree,Module.finrank_tensorProduct,exteriorPower.finrank_eq,exteriorPower.finrank_eq]
+    change finrank ℂ ((⋀[ℂ]^i.val E) ⊗[ℂ] (⋀[ℂ]^(q-i.val) F)) = _
+    rw [Module.finrank_tensorProduct,exteriorPower.finrank_eq,exteriorPower.finrank_eq]
   simp only [hterm,exteriorPower.finrank_eq,Module.finrank_prod]
   rw [Nat.add_choose_eq, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   exact Fin.sum_univ_eq_sum_range (fun a : ℕ => (finrank ℂ E).choose a * (finrank ℂ F).choose (q-a)) (q+1)
@@ -173,13 +174,17 @@ the endpoints with one exterior factor of degree zero. -/
 def exteriorBidegreeEquiv (q : ℕ) :
     ((i : Fin (q+1)) → ExteriorBidegree E F q i) ≃ₗ[ℂ] (⋀[ℂ]^q (E × F)) := by
   letI (i : Fin (q+1)) : FiniteDimensional ℂ (ExteriorBidegree E F q i) := finite_exteriorBidegree E F q i
+  letI : AddCommGroup ((i : Fin (q+1)) → ExteriorBidegree E F q i) :=
+    Module.addCommMonoidToAddCommGroup ℂ
+  letI : AddCommGroup ↥(⋀[ℂ]^q (E × F)) := Module.addCommMonoidToAddCommGroup ℂ
   let f := exteriorBidegreeSum E F q
   have hf : Function.Injective f := by
     intro x y h
     funext i
     exact (exteriorBidegreeSum_read E F q i x).symm.trans
       ((congrArg (exteriorBidegreeRead E F q i) h).trans (exteriorBidegreeSum_read E F q i y))
-  exact f.linearEquivOfInjective hf (exteriorBidegree_finrank E F q)
+  exact LinearMap.linearEquivOfInjective (K := ℂ) (V := (i : Fin (q+1)) → ExteriorBidegree E F q i)
+    (V₂ := ↥(⋀[ℂ]^q (E × F))) f hf (exteriorBidegree_finrank E F q)
 
 #print axioms exteriorBidegreeEquiv
 

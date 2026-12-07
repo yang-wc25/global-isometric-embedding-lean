@@ -152,7 +152,10 @@ theorem exists_smooth_earlier_radical_section
   obtain ⟨hbase,hsm,hker⟩ := kernelGraph_continues_on_equal_rank B k
   let b : P → X := fun y => rankQKernelGraph B (A (u y)) k
   have hA : ContDiffAt ℝ ∞ (fun y => A (u y)) x := A.contDiff.contDiffAt.comp x hu
-  refine ⟨b,hbase,hsm.comp x hA,?_⟩
+  have hbsm : ContDiffAt ℝ ∞ b x :=
+    ContDiffAt.comp (f := fun y : P => A (u y))
+      (g := fun M : X →L[ℝ] EarlierHeldCoordinates W C S => rankQKernelGraph B M k) x hsm hA
+  refine ⟨b,hbase,hbsm,?_⟩
   filter_upwards [hA.continuousAt.tendsto.eventually hker,hrank] with y hy hr
   rw [← earlierCoordinatePencil_ker]
   apply hy

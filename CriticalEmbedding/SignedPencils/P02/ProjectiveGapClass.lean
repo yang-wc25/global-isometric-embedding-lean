@@ -43,6 +43,7 @@ private theorem complexImage_mul_zero (p q : H →L[ℝ] H) (hpq : p * q = 0) :
     congrArg ContinuousLinearMap.toLinearMap hpq
   rw [h, complexImage_zero]
 
+set_option maxHeartbeats 800000 in
 /-- The sum of two disjoint image subbundles. The addition map and its
 inverse act in the ambient complex coordinate spaces. The target can
 itself be a proper subbundle of the ambient trivial bundle. -/
@@ -54,62 +55,56 @@ def disjointComplexImageSumIso (p q s : B → H →L[ℝ] H)
     (hsum : ∀ b, p b + q b = s b) :
     Iso ((complexImageBundle p hp hpp).directSum (complexImageBundle q hq hqq))
       (complexImageBundle s hs hss) := by
-  let P := complexImageBundle p hp hpp
-  let Q := complexImageBundle q hq hqq
-  let S := complexImageBundle s hs hss
-  have pp (b : B) (z : ComplexCoordinates H) :
-      P.projection b (P.projection b z) = P.projection b z :=
-    DFunLike.congr_fun (P.idempotent b) z
-  have qq (b : B) (z : ComplexCoordinates H) :
-      Q.projection b (Q.projection b z) = Q.projection b z :=
-    DFunLike.congr_fun (Q.idempotent b) z
-  have pq (b : B) (z : ComplexCoordinates H) : P.projection b (Q.projection b z) = 0 :=
+  let X := ComplexCoordinates H
+  let P (b : B) : X →L[ℂ] X := complexifyMap (p b).toLinearMap
+  let Q (b : B) : X →L[ℂ] X := complexifyMap (q b).toLinearMap
+  let S (b : B) : X →L[ℂ] X := complexifyMap (s b).toLinearMap
+  let f (b : B) : (X × X) →L[ℂ] X := (P b).coprod (Q b)
+  let g (b : B) : X →L[ℂ] (X × X) := (P b).prod (Q b)
+  have hP : Continuous P := (continuous_complexifyMap (E := H) (F := H)).comp (f := p) hp
+  have hQ : Continuous Q := (continuous_complexifyMap (E := H) (F := H)).comp (f := q) hq
+  have pp (b : B) (z : X) : P b (P b z) = P b z :=
+    DFunLike.congr_fun ((complexImageBundle p hp hpp).idempotent b) z
+  have qq (b : B) (z : X) : Q b (Q b z) = Q b z :=
+    DFunLike.congr_fun ((complexImageBundle q hq hqq).idempotent b) z
+  have pq (b : B) (z : X) : P b (Q b z) = 0 :=
     DFunLike.congr_fun (complexImage_mul_zero _ _ (hpq b)) z
-  have qp (b : B) (z : ComplexCoordinates H) : Q.projection b (P.projection b z) = 0 :=
+  have qp (b : B) (z : X) : Q b (P b z) = 0 :=
     DFunLike.congr_fun (complexImage_mul_zero _ _ (hqp b)) z
-  have psum (b : B) (z : ComplexCoordinates H) :
-      S.projection b z = P.projection b z + Q.projection b z := by
+  have psum (b : B) (z : X) : S b z = P b z + Q b z := by
     change complexifyMap (s b).toLinearMap z = _
-    rw [← hsum, complexImage_add] <;> rfl
-  refine
-    { forward := fun b => (P.projection b).coprod (Q.projection b)
-      backward := fun b => (P.projection b).prod (Q.projection b)
-      continuous_forward := ?_
-      continuous_backward := ?_
-      left_inv := ?_
-      right_inv := ?_
-      source_support := ?_
-      target_support := ?_ }
-  · apply continuous_clm_apply.mpr
+    rw [← hsum,complexImage_add] <;> rfl
+  have hf : Continuous f := by
+    apply continuous_clm_apply.mpr
     intro x
-    exact (P.continuous_projection.clm_apply continuous_const).add
-      (Q.continuous_projection.clm_apply continuous_const)
-  · apply continuous_clm_apply.mpr
+    exact (hP.clm_apply (continuous_const (y := x.1))).add
+      (hQ.clm_apply (continuous_const (y := x.2)))
+  have hg : Continuous g := by
+    apply continuous_clm_apply.mpr
     intro x
-    exact (P.continuous_projection.clm_apply continuous_const).prodMk
-      (Q.continuous_projection.clm_apply continuous_const)
-  · intro b
-    apply ContinuousLinearMap.ext
-    rintro ⟨x,y⟩
-    change (P.projection b (P.projection b x + Q.projection b y),
-      Q.projection b (P.projection b x + Q.projection b y)) = (P.projection b x, Q.projection b y)
-    simp only [map_add, pp, qq, pq, qp, add_zero, zero_add]
-  · intro b
-    apply ContinuousLinearMap.ext
-    intro x
-    change P.projection b (P.projection b x) + Q.projection b (Q.projection b x) = S.projection b x
-    rw [pp, qq, psum]
-  · intro b
-    apply ContinuousLinearMap.ext
-    rintro ⟨x,y⟩
-    change P.projection b (P.projection b x) + Q.projection b (Q.projection b y) = _
-    rw [pp, qq] <;> rfl
-  · intro b
-    apply ContinuousLinearMap.ext
-    intro x
-    change (P.projection b (S.projection b x), Q.projection b (S.projection b x)) =
-      (P.projection b x, Q.projection b x)
-    simp only [psum, map_add, pp, qq, pq, qp, add_zero, zero_add]
+    exact (hP.clm_apply (continuous_const (y := x))).prodMk
+      (hQ.clm_apply (continuous_const (y := x)))
+  have hleft (b : B) (x y : X) : g b (f b (x,y)) = (P b x,Q b y) := by
+    change (P b (P b x+Q b y),Q b (P b x+Q b y)) = _
+    simp only [map_add,pp,qq,pq,qp,add_zero,zero_add]
+  have hright (b : B) (x : X) : f b (g b x) = S b x := by
+    change P b (P b x) + Q b (Q b x) = S b x
+    rw [pp,qq,psum]
+  have hsource (b : B) (x y : X) : f b (P b x,Q b y) = f b (x,y) := by
+    change P b (P b x) + Q b (Q b y) = P b x + Q b y
+    rw [pp,qq]
+  have htarget (b : B) (x : X) : g b (S b x) = g b x := by
+    change (P b (S b x),Q b (S b x)) = (P b x,Q b x)
+    simp only [psum,map_add,pp,qq,pq,qp,add_zero,zero_add]
+  exact
+    { forward := f
+      backward := g
+      continuous_forward := hf
+      continuous_backward := hg
+      left_inv := fun b => ContinuousLinearMap.ext fun x => hleft b x.1 x.2
+      right_inv := fun b => ContinuousLinearMap.ext (hright b)
+      source_support := fun b => ContinuousLinearMap.ext fun x => hsource b x.1 x.2
+      target_support := fun b => ContinuousLinearMap.ext (htarget b) }
 
 end Splitting
 
@@ -127,8 +122,16 @@ the tautological line at the test parameter. -/
 def rightGapTotal (x : projectiveCut A k) : (V →L[ℝ] E) →L[ℝ] (V →L[ℝ] E) :=
   projectiveTensorProjector 1 x.val
 
-theorem continuous_rightGapTotal : Continuous (rightGapTotal A k) :=
-  continuous_projectiveTensorProjector.comp (continuous_subtype_val.prodMk continuous_const)
+set_option maxHeartbeats 800000 in
+theorem continuous_rightGapTotal : Continuous (rightGapTotal A k) := by
+  let pair (x : projectiveCut A k) : ProjectiveTestPlane V × (E →L[ℝ] E) :=
+    (x.val,1)
+  let f (z : ProjectiveTestPlane V × (E →L[ℝ] E)) :=
+    projectiveTensorProjector (V := V) (E := E) z.2 z.1
+  have hpair : Continuous pair := continuous_subtype_val.prodMk (continuous_const (y := (1 : E →L[ℝ] E)))
+  have hf : Continuous f := continuous_projectiveTensorProjector (V := V) (E := E)
+  change Continuous (f ∘ pair)
+  exact hf.comp (f := pair) hpair
 
 theorem rightGapTotal_idempotent (x : projectiveCut A k) :
     rightGapTotal A k x * rightGapTotal A k x = rightGapTotal A k x := by

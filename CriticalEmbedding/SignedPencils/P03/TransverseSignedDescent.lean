@@ -36,7 +36,7 @@ private theorem split_zero_normal_block (B F : V →L[ℝ] W) (hF : rankQNormalB
   have hU (v : V) : U (B v) = F (rankQRangeSection B (B.rangeRestrict v)) := by
     have h := B.range.orthogonalProjectionOnto_mem_subspace_eq_self (B.rangeRestrict v)
     change F (rankQRangeSection B (B.range.orthogonalProjectionOnto (B v))) = _
-    rw [h]
+    exact congrArg (fun z : B.range => F (rankQRangeSection B z)) h
   let M := F - U.comp B
   have hM (v : V) : M v ∈ B.range := by
     change F v - U (B v) ∈ B.range
@@ -171,7 +171,10 @@ theorem physical_signed_transverse_exact_corank_arc
     (mixedStressRieszPencil j C).continuous.continuousAt.comp hξ
   have ho : ∀ᶠ t : ℝ in 𝓝 0, Function.Surjective
       ((rankQNormalBlock (mixedStressRieszPencil j C (ξ t))).comp D) :=
-    hcont.eventually ((isOpen_surjective_angular_normal D).mem_nhds (by simpa only [hξ₀] using hn))
+    hcont.eventually ((isOpen_surjective_angular_normal D).mem_nhds (by
+      change Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ 0))).comp D)
+      rw [hξ₀]
+      exact hn))
   refine ⟨γ, hγ₀, hγ, ?_⟩
   filter_upwards [hbase, ho.filter_mono nhdsWithin_le_nhds] with t ht hnormal
   exact ⟨ht.1, ht.2, hnormal⟩

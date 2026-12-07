@@ -146,11 +146,10 @@ variable {V S N P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDim
 /-- Quantitative physical conclusion on one fixed closed angular ball and
 one positive closed ball of full shapes. The measure is any Haar measure
 in those ordinary angular coordinates. -/
-def MovingOrdinarySublevel (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
-    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) : Prop :=
-  ∃ d : ℕ,
-    let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
-    ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ ρ δ : ℝ,
+def MovingOrdinarySublevelOn (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [MeasurableSpace Z] [BorelSpace Z]
+    (ψ : (S →L[ℝ] N) × Z → P) (z : Z) (ρ δ : ℝ) : Prop :=
       finrank ℝ Z + 5 = finrank ℝ V ∧ ψ (C₀,z) = p₀ ∧ 0 < ρ ∧ 0 < δ ∧
       (∀ C ∈ Metric.closedBall C₀ ρ, Function.Surjective C ∧ rankQKernelGraph C₀ C σ ∈ C.ker ∧
         ∀ x ∈ Metric.closedBall z δ,
@@ -163,17 +162,27 @@ def MovingOrdinarySublevel (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀
             homogeneousCoefficientNorm (Q.comp chart.toLinearMap) = 1 → ∀ t : ℝ, 0 < t → t < ε →
             μ {x ∈ Metric.closedBall z δ | |Q (chart (1,ψ (C,x)))| ≤ t} ≤ ENNReal.ofReal (D*t^((A:ℝ)⁻¹))
 
-theorem moving_ordinary_sublevel_of_quadratic_floor {r : ℕ} (hr : 4 ≤ r) (j : S ≃ₗ[ℝ] SymmetricSquare V)
-    (C₀ : S →L[ℝ] N) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
-    (host : MovingOrdinaryQuadraticFloor r j C₀ chart σ sign p₀) :
-    MovingOrdinarySublevel r j C₀ chart σ sign p₀ := by
-  obtain ⟨d,ψ,z,δ,s,n,c,hdim,hcenter,hδ,hc,h⟩ := host
+def MovingOrdinarySublevel (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) : Prop :=
+  ∃ d : ℕ,
+    let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+    ∃ ψ : (S →L[ℝ] N) × Z → P, ∃ z : Z, ∃ ρ δ : ℝ,
+      MovingOrdinarySublevelOn j C₀ chart σ sign p₀ ψ z ρ δ
+
+theorem moving_ordinary_sublevel_on_of_quadratic_floor_on {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (C₀ : S →L[ℝ] N)
+    (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P) (d : ℕ)
+    (ψ : (S →L[ℝ] N) × (RectPivotData (r-2) 2 2 × (Fin d → ℝ)) → P)
+    (z : RectPivotData (r-2) 2 2 × (Fin d → ℝ)) (δ : ℝ) (s : Finset (ℕ × (RectPivotData (r-2) 2 2 × (Fin d → ℝ))))
+    (n : ℕ) (c : ℝ) (host : MovingOrdinaryQuadraticFloorOn j C₀ chart σ sign p₀ ψ z δ s n c) :
+    ∃ ρ : ℝ, MovingOrdinarySublevelOn j C₀ chart σ sign p₀ ψ z ρ δ := by
+  obtain ⟨hdim,hcenter,hδ,hc,h⟩ := host
   let Z := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
   letI : Nontrivial Z := ordinary_pivot_model_nontrivial hr
   obtain ⟨ρ,hρ,hball⟩ := Metric.mem_nhds_iff.mp h
   have hmem (C) (hC : C ∈ Metric.closedBall C₀ (ρ/2)) : C ∈ Metric.ball C₀ ρ :=
     Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hC).trans_lt (half_lt_self hρ))
-  refine ⟨d,ψ,z,ρ/2,δ,hdim,hcenter,half_pos hρ,hδ,?_,?_⟩
+  refine ⟨ρ/2,hdim,hcenter,half_pos hρ,hδ,?_,?_⟩
   · intro C hC
     obtain ⟨hon,hker,hnode,_⟩ := hball (hmem C hC)
     exact ⟨hon,hker,fun x hx => (hnode x hx).2⟩
@@ -189,6 +198,14 @@ theorem moving_ordinary_sublevel_of_quadratic_floor {r : ℕ} (hr : 4 ≤ r) (j 
         have hid (w : Z) : q (chart (1,ψ (C,w))) = Q (1,ψ (C,w)) := congrArg Q (chart.symm_apply_apply _)
         exact ⟨k.1,hle,k.2,abs_pos.mp (hc.trans (by simpa only [hid] using hk'))⟩)
     exact ⟨D,ε,A,hD,hε,hA,fun C hC Q hQ => hb C hC (Q.comp chart.toLinearMap) hQ⟩
+
+theorem moving_ordinary_sublevel_of_quadratic_floor {r : ℕ} (hr : 4 ≤ r) (j : S ≃ₗ[ℝ] SymmetricSquare V)
+    (C₀ : S →L[ℝ] N) (chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (σ : C₀.ker) (sign : ℝ) (p₀ : P)
+    (host : MovingOrdinaryQuadraticFloor r j C₀ chart σ sign p₀) :
+    MovingOrdinarySublevel r j C₀ chart σ sign p₀ := by
+  obtain ⟨d,ψ,z,δ,s,n,c,h⟩ := host
+  obtain ⟨ρ,hρ⟩ := moving_ordinary_sublevel_on_of_quadratic_floor_on hr j C₀ chart σ sign p₀ d ψ z δ s n c h
+  exact ⟨d,ψ,z,ρ,δ,hρ⟩
 
 variable {K ι κ : Type*} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -208,7 +225,19 @@ theorem exists_ambient_spectral_direction_with_moving_sublevel {r : ℕ} (hr : 4
     (b₁ b₂ : (mixedStressRieszPencil j C (chart (1,0))).ker)
     (target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ)
     (hgood :
-      obtain ⟨p,t,h,host⟩ := exists_ambient_spectral_direction_with_moving_quadratic_floor hr j metric hm e
+      let u := chart (1,0)
+      let red := (mixedStressRieszPencil j C u).rangeᗮ.orthogonalProjectionOnto
+      let row := fun k => (target.coord k).toContinuousLinearMap.comp red
+      let A := materialShapeTables j metric C dC e u b₁ row
+      let B := materialShapeTables j metric C dC e u b₂ row
+      let X := columnsOfRealImag A.1 B.1
+      let F := columnsOfRealImag A.2 B.2
+      9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧
+        ∃ h : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i h)) : 
+    ∃ path : ℝ → K, ∃ t₀ : ℝ,
+      AmbientSpectralDirectionOn r j metric C dC e chart slice σ sign path t₀ ∧
+      MovingOrdinarySublevel r j C chart σ sign (slice (path t₀)) := by
+  obtain ⟨p,t,h,host⟩ := exists_ambient_spectral_direction_with_moving_quadratic_floor hr j metric hm e
     C dC hC hdim chart slice σ sign hsign hcor hn b₁ b₂ target hgood
   exact ⟨p,t,h,moving_ordinary_sublevel_of_quadratic_floor hr j C chart σ sign (slice (p t)) host⟩
 

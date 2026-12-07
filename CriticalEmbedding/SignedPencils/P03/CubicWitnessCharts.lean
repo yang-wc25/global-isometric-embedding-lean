@@ -156,116 +156,119 @@ end RowPivots
 
 section SolveIncidence
 
-variable {Θ V Y : Type*} [AddCommGroup Θ] [Module ℂ Θ] [FiniteDimensional ℂ Θ]
-    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ Y]
+abbrev ScalarRowCoordinates (V : Type*) [AddCommGroup V] (𝕂 : Type*)
+    [Field 𝕂] [Module 𝕂 V] := Fin (finrank 𝕂 V) → 𝕂
 
-abbrev RowCoordinates (V : Type*) [AddCommGroup V] [Module ℂ V] := Fin (finrank ℂ V) → ℂ
+def scalarRowCoordinates (V : Type*) [AddCommGroup V] (𝕂 : Type*)
+    [Field 𝕂] [Module 𝕂 V] [FiniteDimensional 𝕂 V] :
+    V ≃ₗ[𝕂] ScalarRowCoordinates V 𝕂 := (finBasis 𝕂 V).equivFun
 
-def rowCoordinates (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] :
-    V ≃ₗ[ℂ] RowCoordinates V := (finBasis ℂ V).equivFun
+variable {𝕂 : Type*} [RCLike 𝕂] {Θ V Y : Type*}
+    [AddCommGroup Θ] [Module 𝕂 Θ] [FiniteDimensional 𝕂 Θ]
+    [AddCommGroup V] [Module 𝕂 V] [FiniteDimensional 𝕂 V]
+    [AddCommGroup Y] [Module 𝕂 Y] [FiniteDimensional 𝕂 Y]
 
-def CubicWitnessPivot.chartFromCoordinates (p : CubicWitnessPivot Θ ℂ)
-    (x : RowCoordinates p.read.ker) : Θ := p.chart ((rowCoordinates p.read.ker).symm x)
+def CubicWitnessPivot.chartFromCoordinates (p : CubicWitnessPivot Θ 𝕂)
+    (x : ScalarRowCoordinates p.read.ker 𝕂) : Θ := p.chart ((scalarRowCoordinates p.read.ker 𝕂).symm x)
 
-private def chartDisplacement (p : CubicWitnessPivot Θ ℂ) :
-    RowCoordinates p.read.ker →L[ℂ] RowCoordinates Θ :=
-  ((rowCoordinates Θ).toLinearMap.comp (p.read.ker.subtype.comp
-    (rowCoordinates p.read.ker).symm.toLinearMap)).toContinuousLinearMap
+private def chartDisplacement (p : CubicWitnessPivot Θ 𝕂) :
+    ScalarRowCoordinates p.read.ker 𝕂 →L[𝕂] ScalarRowCoordinates Θ 𝕂 :=
+  ((scalarRowCoordinates Θ 𝕂).toLinearMap.comp (p.read.ker.subtype.comp
+    (scalarRowCoordinates p.read.ker 𝕂).symm.toLinearMap)).toContinuousLinearMap
 
-private theorem chartFromCoordinates_smooth (p : CubicWitnessPivot Θ ℂ) :
-    ContDiff ℂ ∞ (fun x => rowCoordinates Θ (p.chartFromCoordinates x)) := by
-  have he : (fun x => rowCoordinates Θ (p.chartFromCoordinates x)) =
-      fun x => rowCoordinates Θ p.center + chartDisplacement p x := by
+private theorem chartFromCoordinates_smooth (p : CubicWitnessPivot Θ 𝕂) :
+    ContDiff 𝕂 ∞ (fun x => scalarRowCoordinates Θ 𝕂 (p.chartFromCoordinates x)) := by
+  have he : (fun x => scalarRowCoordinates Θ 𝕂 (p.chartFromCoordinates x)) =
+      fun x => scalarRowCoordinates Θ 𝕂 p.center + chartDisplacement p x := by
     funext x
     exact map_add _ _ _
   rw [he]
   exact contDiff_const.add (chartDisplacement p).contDiff
 
-private def coefficientCoordinates {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    (A : Θ →ₗ[ℂ] V →ₗ[ℂ] Y) (π : Y →ₗ[ℂ] F) :
-    RowCoordinates Θ →L[ℂ] RowCoordinates V →L[ℂ] F :=
+private def coefficientCoordinates {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕂 F]
+    (A : Θ →ₗ[𝕂] V →ₗ[𝕂] Y) (π : Y →ₗ[𝕂] F) :
+    ScalarRowCoordinates Θ 𝕂 →L[𝕂] ScalarRowCoordinates V 𝕂 →L[𝕂] F :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun w => (π.comp ((A ((rowCoordinates Θ).symm w)).comp
-          (rowCoordinates V).symm.toLinearMap)).toContinuousLinearMap
+    { toFun := fun w => (π.comp ((A ((scalarRowCoordinates Θ 𝕂).symm w)).comp
+          (scalarRowCoordinates V 𝕂).symm.toLinearMap)).toContinuousLinearMap
       map_add' := fun w w' => by ext x; simp
       map_smul' := fun t w => by ext x; simp }
 
 /-- Over one normalized projective witness neighborhood, the whole
 incidence projects into a smooth image with at most
-dim Θ - 1 + dim V - d complex parameters. No distinct witness is
+dim Θ - 1 + dim V - d parameters over the same scalar field. No distinct witness is
 needed for the different row equations. -/
 theorem exists_projective_row_incidence_chart
-    (A : Θ →ₗ[ℂ] V →ₗ[ℂ] Y) (c : Θ →ₗ[ℂ] Y) (d : ℕ)
-    (hrank : ∀ z ≠ 0, d ≤ finrank ℂ (A z).range) (z₀ : Θ) (hz₀ : z₀ ≠ 0) :
-    ∃ (p : CubicWitnessPivot Θ ℂ) (U : Set (RowCoordinates p.read.ker)) (k : ℕ)
-      (lift : RowCoordinates p.read.ker × (Fin k → ℂ) → RowCoordinates V),
+    (A : Θ →ₗ[𝕂] V →ₗ[𝕂] Y) (c : Θ →ₗ[𝕂] Y) (d : ℕ)
+    (hrank : ∀ z ≠ 0, d ≤ finrank 𝕂 (A z).range) (z₀ : Θ) (hz₀ : z₀ ≠ 0) :
+    ∃ (p : CubicWitnessPivot Θ 𝕂) (U : Set (ScalarRowCoordinates p.read.ker 𝕂)) (k : ℕ)
+      (lift : ScalarRowCoordinates p.read.ker 𝕂 × (Fin k → 𝕂) → ScalarRowCoordinates V 𝕂),
       p.read z₀ ≠ 0 ∧ p.center = p.normalize z₀ ∧ IsOpen U ∧ 0 ∈ U ∧
-      ContDiffOn ℂ ∞ lift (U ×ˢ univ) ∧ finrank ℂ p.read.ker + 1 = finrank ℂ Θ ∧
-      k+d ≤ finrank ℂ V ∧ ∀ z, p.read z ≠ 0 → ∀ t ∈ U, p.chartFromCoordinates t = p.normalize z →
-        ∀ v, A z v + c z = 0 → ∃ s : Fin k → ℂ, lift (t,s) = rowCoordinates V v := by
+      ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) ∧ finrank 𝕂 p.read.ker + 1 = finrank 𝕂 Θ ∧
+      k+d ≤ finrank 𝕂 V ∧ ∀ z, p.read z ≠ 0 → ∀ t ∈ U, p.chartFromCoordinates t = p.normalize z →
+        ∀ v, A z v + c z = 0 → ∃ s : Fin k → 𝕂, lift (t,s) = scalarRowCoordinates V 𝕂 v := by
   classical
   obtain ⟨p,hpz,hp⟩ := exists_cubicWitnessPivot z₀ hz₀
   let A₀ := A p.center
   have hne : p.center ≠ 0 := hp.symm ▸ p.normalize_ne_zero z₀ hpz
   obtain ⟨S,hS⟩ := A₀.range.subtype.exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr A₀.range.subtype_injective)
-  let π := (rowCoordinates A₀.range).toLinearMap.comp S
-  let Z := fun t => rowCoordinates Θ (p.chartFromCoordinates t)
+  let π := (scalarRowCoordinates A₀.range 𝕂).toLinearMap.comp S
+  let Z := fun t => scalarRowCoordinates Θ 𝕂 (p.chartFromCoordinates t)
   let D := fun t => coefficientCoordinates A π (Z t)
-  let c' := ((π.comp c).comp (rowCoordinates Θ).symm.toLinearMap).toContinuousLinearMap
-  have hD : ContDiff ℂ ∞ D := (coefficientCoordinates A π).contDiff.comp (chartFromCoordinates_smooth p)
-  have hc : ContDiff ℂ ∞ (fun t => c' (Z t)) := c'.contDiff.comp (chartFromCoordinates_smooth p)
-  have hDapply (t) (v : V) : D t (rowCoordinates V v) = π (A (p.chartFromCoordinates t) v) := by
-    change π (A ((rowCoordinates Θ).symm ((rowCoordinates Θ) _))
-      ((rowCoordinates V).symm (rowCoordinates V v))) = _
+  let c' := ((π.comp c).comp (scalarRowCoordinates Θ 𝕂).symm.toLinearMap).toContinuousLinearMap
+  have hD : ContDiff 𝕂 ∞ D := (coefficientCoordinates A π).contDiff.comp (chartFromCoordinates_smooth p)
+  have hc : ContDiff 𝕂 ∞ (fun t => c' (Z t)) := c'.contDiff.comp (chartFromCoordinates_smooth p)
+  have hDapply (t) (v : V) : D t (scalarRowCoordinates V 𝕂 v) = π (A (p.chartFromCoordinates t) v) := by
+    change π (A ((scalarRowCoordinates Θ 𝕂).symm ((scalarRowCoordinates Θ 𝕂) _))
+      ((scalarRowCoordinates V 𝕂).symm (scalarRowCoordinates V 𝕂 v))) = _
     simp only [LinearEquiv.symm_apply_apply]
   have hcapply (t) : c' (Z t) = π (c (p.chartFromCoordinates t)) := by
-    change π (c ((rowCoordinates Θ).symm ((rowCoordinates Θ) _))) = _
+    change π (c ((scalarRowCoordinates Θ 𝕂).symm ((scalarRowCoordinates Θ 𝕂) _))) = _
     rw [LinearEquiv.symm_apply_apply]
   have h0 : p.chartFromCoordinates 0 = p.center := by simp [CubicWitnessPivot.chartFromCoordinates,
     CubicWitnessPivot.chart]
   have honto : Function.Surjective (D 0) := by
     intro y
-    let l := (rowCoordinates A₀.range).symm y
+    let l := (scalarRowCoordinates A₀.range 𝕂).symm y
     obtain ⟨v,hv⟩ := l.property
-    refine ⟨rowCoordinates V v,?_⟩
+    refine ⟨scalarRowCoordinates V 𝕂 v,?_⟩
     rw [hDapply,h0]
-    change rowCoordinates A₀.range (S (A₀ v)) = y
+    change scalarRowCoordinates A₀.range 𝕂 (S (A₀ v)) = y
     rw [hv,show S (l : Y) = l from DFunLike.congr_fun hS l]
-    exact (rowCoordinates A₀.range).apply_symm_apply _
+    exact (scalarRowCoordinates A₀.range 𝕂).apply_symm_apply _
   obtain ⟨U,ψ,hU,hU₀,hψ,_,hcover,hk⟩ := exists_affine_row_pivot_chart D hD
     (fun t => c' (Z t)) hc 0 honto
   let K₀ := (D 0).ker
-  let k := finrank ℂ K₀
-  let e := (rowCoordinates K₀).symm.toContinuousLinearEquiv
-  let pair := fun ts : RowCoordinates p.read.ker × (Fin k → ℂ) => (ts.1,e ts.2)
+  let k := finrank 𝕂 K₀
+  let e := (scalarRowCoordinates K₀ 𝕂).symm.toContinuousLinearEquiv
+  let pair := fun ts : ScalarRowCoordinates p.read.ker 𝕂 × (Fin k → 𝕂) => (ts.1,e ts.2)
   let lift := ψ ∘ pair
-  have hpair : ContDiff ℂ ∞ pair := contDiff_fst.prodMk (e.contDiff.comp contDiff_snd)
-  have hlift : ContDiffOn ℂ ∞ lift (U ×ˢ univ) :=
+  have hpair : ContDiff 𝕂 ∞ pair := contDiff_fst.prodMk (e.contDiff.comp contDiff_snd)
+  have hlift : ContDiffOn 𝕂 ∞ lift (U ×ˢ univ) :=
     hψ.comp hpair.contDiffOn (fun x hx => ⟨hx.1,mem_univ _⟩)
-  have hdim : k+d ≤ finrank ℂ V := by
+  have hdim : k+d ≤ finrank 𝕂 V := by
     have h₁ := hrank p.center hne
-    have hV := (rowCoordinates V).finrank_eq
-    have hY := (rowCoordinates A₀.range).finrank_eq
-    change k + finrank ℂ (RowCoordinates A₀.range) = finrank ℂ (RowCoordinates V) at hk
-    change d ≤ finrank ℂ A₀.range at h₁
+    have hV := (scalarRowCoordinates V 𝕂).finrank_eq
+    have hY := (scalarRowCoordinates A₀.range 𝕂).finrank_eq
+    change k + finrank 𝕂 (ScalarRowCoordinates A₀.range 𝕂) = finrank 𝕂 (ScalarRowCoordinates V 𝕂) at hk
+    change d ≤ finrank 𝕂 A₀.range at h₁
     omega
   refine ⟨p,U,k,lift,hpz,hp,hU,hU₀,hlift,p.finrank_kernel_add_one,hdim,?_⟩
   intro z hz t ht htz v hv
   have hn : A (p.normalize z) v + c (p.normalize z) = 0 := by
     simpa only [CubicWitnessPivot.normalize,map_smul,LinearMap.smul_apply,← smul_add,hv,smul_zero]
-  have hsol : D t (rowCoordinates V v) + c' (Z t) = 0 := by
+  have hsol : D t (scalarRowCoordinates V 𝕂 v) + c' (Z t) = 0 := by
     rw [hDapply,hcapply,← map_add,htz,hn,map_zero]
   obtain ⟨k₀,hk₀⟩ := hcover t ht _ hsol
   exact ⟨e.symm k₀,by simpa only [lift,pair,Function.comp_apply,e.apply_symm_apply] using hk₀⟩
 
-private def pivotRemainder (a : CubicWitnessPivot Θ ℂ) : Θ →ₗ[ℂ] a.read.ker :=
+private def pivotRemainder (a : CubicWitnessPivot Θ 𝕂) : Θ →ₗ[𝕂] a.read.ker :=
   (LinearMap.id - a.read.smulRight a.center).codRestrict _ (fun z => by
     change a.read (z-a.read z • a.center) = 0
     simp [a.normalized])
 
-private theorem pivotRemainder_center (a : CubicWitnessPivot Θ ℂ) :
+private theorem pivotRemainder_center (a : CubicWitnessPivot Θ 𝕂) :
     pivotRemainder a a.center = 0 := by
   apply Subtype.ext
   change a.center - a.read a.center • a.center = 0
@@ -273,14 +276,14 @@ private theorem pivotRemainder_center (a : CubicWitnessPivot Θ ℂ) :
 
 /-- Return the normalized free coordinates of every nearby witness, in
 one common ambient witness-coordinate neighborhood. -/
-theorem exists_witness_coordinate_neighborhood (a : CubicWitnessPivot Θ ℂ)
+theorem exists_witness_coordinate_neighborhood (a : CubicWitnessPivot Θ 𝕂)
     (z₀ : Θ) (hz₀ : a.read z₀ ≠ 0) (hcenter : a.center = a.normalize z₀)
-    (U : Set (RowCoordinates a.read.ker)) (hU : IsOpen U) (hU₀ : 0 ∈ U) :
-    ∃ O : Set (RowCoordinates Θ), IsOpen O ∧ rowCoordinates Θ z₀ ∈ O ∧
-      ∀ z, rowCoordinates Θ z ∈ O → a.read z ≠ 0 ∧
+    (U : Set (ScalarRowCoordinates a.read.ker 𝕂)) (hU : IsOpen U) (hU₀ : 0 ∈ U) :
+    ∃ O : Set (ScalarRowCoordinates Θ 𝕂), IsOpen O ∧ scalarRowCoordinates Θ 𝕂 z₀ ∈ O ∧
+      ∀ z, scalarRowCoordinates Θ 𝕂 z ∈ O → a.read z ≠ 0 ∧
         ∃ t ∈ U, a.chartFromCoordinates t = a.normalize z := by
-  let ρ := rowCoordinates Θ
-  let η := rowCoordinates a.read.ker
+  let ρ := scalarRowCoordinates Θ 𝕂
+  let η := scalarRowCoordinates a.read.ker 𝕂
   let eval := (a.read.comp ρ.symm.toLinearMap).toContinuousLinearMap
   let line := ((η.toLinearMap.comp (pivotRemainder a)).comp ρ.symm.toLinearMap).toContinuousLinearMap
   let free := fun w => (eval w)⁻¹ • line w
@@ -312,6 +315,13 @@ theorem exists_witness_coordinate_neighborhood (a : CubicWitnessPivot Θ ℂ)
   abel
 
 end SolveIncidence
+
+/-- Complex coordinates retain their existing public notation. -/
+abbrev RowCoordinates (V : Type*) [AddCommGroup V] [Module ℂ V] :=
+  ScalarRowCoordinates V ℂ
+
+def rowCoordinates (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] :
+    V ≃ₗ[ℂ] RowCoordinates V := scalarRowCoordinates V ℂ
 
 section ActualFrozenRows
 
