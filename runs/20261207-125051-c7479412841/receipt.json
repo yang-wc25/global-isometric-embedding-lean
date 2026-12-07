@@ -1,0 +1,86 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:51:34Z",
+  "commit_sha": "2a93ac283305baf293002ce21e9498a7f163efec",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 1,
+    "removed": 5
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.ActualPencilGapAnnihilators",
+    "CriticalEmbedding.SignedPencils.P02.HardyMonomialMoments",
+    "CriticalEmbedding.SignedPencils.P03.QuadraticHostTest",
+    "CriticalEmbedding.SignedPencils.P03.TransverseSignedDescent",
+    "CriticalEmbedding.SignedPencils.P04.CubicSphereSubmersion"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.kClass_tensor",
+    "CriticalEmbedding.SignedPencils.P02.projectiveGap_exterior_factor",
+    "CriticalEmbedding.SignedPencils.P02.projectiveGap_determinant_annihilator",
+    "CriticalEmbedding.SignedPencils.P02.testPlane_local_annihilators",
+    "CriticalEmbedding.SignedPencils.P02.gapPiece_stableIso",
+    "CriticalEmbedding.SignedPencils.P02.sphereMonomialMoment_succ",
+    "CriticalEmbedding.SignedPencils.P02.coordinateShift_basis_explicit",
+    "CriticalEmbedding.SignedPencils.P03.exists_signed_mixed_test_near_high_node",
+    "CriticalEmbedding.SignedPencils.P03.physical_signed_transverse_exact_corank_arc",
+    "CriticalEmbedding.SignedPencils.P04.physical_cubic_sphere_submersion"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/ActualPencilGapAnnihilators.lean": {
+      "bytes": 7207,
+      "git_blob_sha": "4ccca4332e7d7af19df7f10a5e500e2b84952d1f"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyMonomialMoments.lean": {
+      "bytes": 15156,
+      "git_blob_sha": "657a3173abd875ea2351bf49a2ed592e1e0e31ea"
+    },
+    "CriticalEmbedding/SignedPencils/P03/QuadraticHostTest.lean": {
+      "bytes": 6878,
+      "git_blob_sha": "a54e09de155a768b050fc3891d3230772b33fe48"
+    },
+    "CriticalEmbedding/SignedPencils/P03/TransverseSignedDescent.lean": {
+      "bytes": 7858,
+      "git_blob_sha": "7fe9ef0e6ec114c6387c5be7c59f69eaf867e0e3"
+    },
+    "CriticalEmbedding/SignedPencils/P04/CubicSphereSubmersion.lean": {
+      "bytes": 12148,
+      "git_blob_sha": "38fb227d97cc7433be083d6ee4e74a2b8b3be3cc"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.ActualPencilGapAnnihilators CriticalEmbedding.SignedPencils.P02.HardyMonomialMoments CriticalEmbedding.SignedPencils.P03.QuadraticHostTest CriticalEmbedding.SignedPencils.P03.TransverseSignedDescent CriticalEmbedding.SignedPencils.P04.CubicSphereSubmersion",
+      "exit_code": 1,
+      "duration_sec": 10.71,
+      "output_bytes": 132945
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 45.31
+}
