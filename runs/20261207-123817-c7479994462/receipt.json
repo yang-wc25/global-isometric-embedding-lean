@@ -1,0 +1,80 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:38:43Z",
+  "commit_sha": "304298562f9bcc2ee823daf6ea27275882c7884f",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 6,
+    "removed": 18
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.RealPencilCorank",
+    "CriticalEmbedding.SignedPencils.P02.HardyNormalizedMoments",
+    "CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection",
+    "CriticalEmbedding.SignedPencils.P04.OpenedPhysicalKernels"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.realPencilHighCorank",
+    "CriticalEmbedding.SignedPencils.P02.heldStressPencil_corank96",
+    "CriticalEmbedding.SignedPencils.P02.oddSphere_line_divisibility",
+    "CriticalEmbedding.SignedPencils.P02.hardy_sign_symbol_character",
+    "CriticalEmbedding.SignedPencils.P02.exists_stableSignSymbol_fredholm",
+    "CriticalEmbedding.SignedPencils.P02.copiesOperator_indexTrace",
+    "CriticalEmbedding.SignedPencils.P02.normalizedHardySphere_monomial_integral",
+    "CriticalEmbedding.SignedPencils.P04.exists_fixed_value_normalized_physical_phase",
+    "CriticalEmbedding.SignedPencils.P04.open_prescribed_physical_planes"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/RealPencilCorank.lean": {
+      "bytes": 5589,
+      "git_blob_sha": "e6033f089fd78d1ed96e012cfddd6d73d8a1402a"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyNormalizedMoments.lean": {
+      "bytes": 5962,
+      "git_blob_sha": "229c99fa5a9a27a877abc66bb51cf3acd4c3df3f"
+    },
+    "CriticalEmbedding/SignedPencils/P04/PhysicalCubicElection.lean": {
+      "bytes": 17167,
+      "git_blob_sha": "6adc1fc3431b378cf36130b7f0155973ad374e0b"
+    },
+    "CriticalEmbedding/SignedPencils/P04/OpenedPhysicalKernels.lean": {
+      "bytes": 10842,
+      "git_blob_sha": "dfa80e64450feb0c99b7069c73cff5e3d932dafe"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.RealPencilCorank CriticalEmbedding.SignedPencils.P02.HardyNormalizedMoments CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection CriticalEmbedding.SignedPencils.P04.OpenedPhysicalKernels",
+      "exit_code": 1,
+      "duration_sec": 10.96,
+      "output_bytes": 205294
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 28.84
+}
