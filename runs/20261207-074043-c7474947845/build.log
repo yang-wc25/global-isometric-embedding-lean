@@ -1,0 +1,148 @@
+$ lake build CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck
+[exit=1 duration=25.0s]
+⚠ [2807/2814] Built CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound (2.3s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2808/2814] Built CriticalEmbedding.NewBatch07.Sublevel.Packing (2.8s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2809/2814] Built CriticalEmbedding.NewBatch07.Sublevel.Interpolation (3.0s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2810/2814] Built CriticalEmbedding.NewBatch07.Sublevel.Measure (3.4s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2811/2814] Built CriticalEmbedding.NewBatch07.Sublevel.Sublevel (3.5s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2812/2814] Built CriticalEmbedding.NewBatch07.Sublevel.Boxes (3.3s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2814] Built CriticalEmbedding.ThirdBatch10.SubmersionSlicing (3.4s)
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2814/2814] Building CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck (5.5s)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.setup.json --json
+error: CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean:88:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun t => NewBatch06.spectralRatio t 4) ∘ v) t
+in the target expression
+  α / (1 + U) ^ 3 ≤ |deriv (fun z => NewBatch06.spectralRatio (v z) 4) t|
+
+Y : Type u_1
+inst✝ : MeasurableSpace Y
+μ : Measure Y
+B : Set Y
+hB : MeasurableSet B
+lo hi α U : ℝ
+hα : 0 < α
+hU : 0 ≤ U
+u : Y × ℝ → ℝ
+hu : Measurable u
+hbound : ∀ y ∈ B, ∀ t ∈ Icc lo hi, |u (y, t)| ≤ U
+hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, α ≤ |deriv (fun s => u (y, s)) t|
+s : ℝ → ℝ := fun v => √(v ^ 2 + 4)
+β : ℝ → ℝ := fun v => (v + s v) / 2
+hs : ∀ (v : ℝ), 0 < s v
+hfour : √4 = 2
+heq : (fun v => NewBatch06.spectralRatio v 4) = fun v => β v ^ 2
+hder : ∀ (v : ℝ), HasDerivAt (fun t => NewBatch06.spectralRatio t 4) (2 * β v ^ 2 / s v) v
+hU₁ : 0 < 1 + U
+hlower : ∀ (v : ℝ), |v| ≤ U → 1 / (1 + U) ^ 3 ≤ 2 * β v ^ 2 / s v
+hcont : Continuous fun v => NewBatch06.spectralRatio v 4
+hc : 0 < α / (1 + U) ^ 3
+y : Y
+hy : y ∈ B
+t : ℝ
+ht : t ∈ Icc lo hi
+v : ℝ → ℝ := fun z => u (y, z)
+hvfloor : α ≤ |deriv v t|
+hvdiff : DifferentiableAt ℝ v t
+hr : 1 / (1 + U) ^ 3 ≤ 2 * β (v t) ^ 2 / s (v t)
+hratio : 0 ≤ 2 * β (v t) ^ 2 / s (v t)
+⊢ α / (1 + U) ^ 3 ≤ |deriv (fun z => NewBatch06.spectralRatio (v z) 4) t|
+Some required targets logged failures:
+- CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck
+error: build failed
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_RatioNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt
+[exit=1 duration=7.24s]
+/content/tmp_lean_checks/check_0_RatioNativeVerification_lean_txt.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun t => NewBatch06.spectralRatio t 4) ∘ v) t
+in the target expression
+  α / (1 + U) ^ 3 ≤ |deriv (fun z => NewBatch06.spectralRatio (v z) 4) t|
+
+Y : Type u_1
+inst✝ : MeasurableSpace Y
+μ : Measure Y
+B : Set Y
+hB : MeasurableSet B
+lo hi α U : ℝ
+hα : 0 < α
+hU : 0 ≤ U
+u : Y × ℝ → ℝ
+hu : Measurable u
+hbound : ∀ y ∈ B, ∀ t ∈ Icc lo hi, |u (y, t)| ≤ U
+hfloor : ∀ y ∈ B, ∀ t ∈ Icc lo hi, α ≤ |deriv (fun s => u (y, s)) t|
+s : ℝ → ℝ := fun v => √(v ^ 2 + 4)
+β : ℝ → ℝ := fun v => (v + s v) / 2
+hs : ∀ (v : ℝ), 0 < s v
+hfour : √4 = 2
+heq : (fun v => NewBatch06.spectralRatio v 4) = fun v => β v ^ 2
+hder : ∀ (v : ℝ), HasDerivAt (fun t => NewBatch06.spectralRatio t 4) (2 * β v ^ 2 / s v) v
+hU₁ : 0 < 1 + U
+hlower : ∀ (v : ℝ), |v| ≤ U → 1 / (1 + U) ^ 3 ≤ 2 * β v ^ 2 / s v
+hcont : Continuous fun v => NewBatch06.spectralRatio v 4
+hc : 0 < α / (1 + U) ^ 3
+y : Y
+hy : y ∈ B
+t : ℝ
+ht : t ∈ Icc lo hi
+v : ℝ → ℝ := fun z => u (y, z)
+hvfloor : α ≤ |deriv v t|
+hvdiff : DifferentiableAt ℝ v t
+hr : 1 / (1 + U) ^ 3 ≤ 2 * β (v t) ^ 2 / s (v t)
+hratio : 0 ≤ 2 * β (v t) ^ 2 / s (v t)
+⊢ α / (1 + U) ^ 3 ≤ |deriv (fun z => NewBatch06.spectralRatio (v z) 4) t|
+@spectralRatioMeasureReplay.{uBase} : ∀ {Y : Type uBase} [inst : MeasurableSpace.{uBase} Y] (μ : Measure.{uBase} Y)
+  {B : Set.{uBase} Y},
+  MeasurableSet.{uBase} B →
+    ∀ {lo hi α U : ℝ},
+      LT.lt.{0} 0 α →
+        LE.le.{0} 0 U →
+          ∀ (u : Prod.{uBase, 0} Y ℝ → ℝ),
+            Measurable.{uBase, 0} u →
+              (∀ (y : Y),
+                  Membership.mem.{uBase, uBase} B y →
+                    ∀ (t : ℝ),
+                      Membership.mem.{0, 0} (Icc.{0} lo hi) t → LE.le.{0} (abs.{0} (u (Prod.mk.{uBase, 0} y t))) U) →
+                (∀ (y : Y),
+                    Membership.mem.{uBase, uBase} B y →
+                      ∀ (t : ℝ),
+                        Membership.mem.{0, 0} (Icc.{0} lo hi) t →
+                          LE.le.{0} α (abs.{0} (deriv.{0, 0} (fun s => u (Prod.mk.{uBase, 0} y s)) t))) →
+                  LE.le.{0}
+                    (Measure.map.{uBase, 0} (fun z => NewBatch06.spectralRatio (u z) 4)
+                      (Measure.restrict.{uBase} (Measure.prod.{uBase, 0} μ volume.{0})
+                        (SProd.sprod.{uBase, 0, uBase} B (Icc.{0} lo hi))))
+                    (HSMul.hSMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (μ B)
+                        (Inv.inv.{0}
+                          (ENNReal.ofReal (HDiv.hDiv.{0, 0, 0} α (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 U) 3)))))
+                      volume.{0})
+'_private._stdin.0.CriticalEmbedding.ThirdBatch10.spectralRatioMeasureReplay' depends on axioms: [propext,
+ sorryAx.{u},
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.NewBatch06.spectralRatio_eq_square' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+'CriticalEmbedding.NewBatch06.spectral_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
