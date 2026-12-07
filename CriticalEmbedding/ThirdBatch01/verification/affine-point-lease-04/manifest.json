@@ -1,0 +1,90 @@
+{
+  "schema": "TB01-A1-lease04-and-common-neighborhood-archive-v1",
+  "status": "RETAINED_EVIDENCE_AND_REUSE_ONLY",
+  "preparation_main": "14eafe9c8df1b9825ab2c647d6be4c1c86dcab16",
+  "preparation_root": "2a6e66d0a1b7739c77a6d5674451f4b0f682e6ed",
+  "preparation_CriticalEmbedding": "f4468d07dbdf8146977404f33bfe17e6fcc77f40",
+  "preparation_owned_tree": "2f7b09b5c8e15dfa64b5ab74a667e2786c200663",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch01/",
+  "existing_own_blob_count": 89,
+  "changes": {
+    "append_only_documents": 2,
+    "new_files_including_this_manifest": 5,
+    "canonical_lean_changes": 0,
+    "config_changes": 0,
+    "new_public_declarations": 0,
+    "new_mathematical_claims": 0,
+    "new_native_invocations_during_packaging": 0
+  },
+  "native_state": {
+    "lease": "affine-projection-lease-04",
+    "guard_actual_exit": 0,
+    "submitted_dependency_commands": 1,
+    "dependency_terminal": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+    "dependency_exit": null,
+    "controller_exit": null,
+    "lock_release_observed": false,
+    "A1_producer_submitted": false,
+    "A1_importing_query_submitted": false,
+    "A1_accepted": false,
+    "Theorem_1": "OPEN"
+  },
+  "provenance": {
+    "retained_observation_issue_comment": 7469362071,
+    "retained_observation_issue_body_sha256": "f7e9a617ceb8ee761671d58421289453bd89ef7423cf10c8d2f2d8959e46c264",
+    "tool_and_fault_json_payloads_match_original_issue_objects": true,
+    "serialized_containers_created_in_remote_only_packaging": true,
+    "inaccessible_local_originals_not_reconstructed": true
+  },
+  "non_manifest_utf8_bytes": 60911,
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04/README.md",
+      "bytes": 6194,
+      "git_blob": "6865a53ec79cb62780bbbe2896558fb5aa1e4feb",
+      "sha256": "2d2ea9da40ff9d948775355ab0993d7fe0e0665da8993306c1527373a4730b63",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04/tool-returns.json",
+      "bytes": 3903,
+      "git_blob": "496c1a64e86ca30c97978a099653b047a0153e76",
+      "sha256": "8f2dbf75548b937a94e13883c5baa7ae27b582a4fb90a73aadfb8b1e82fa5e2d",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/verification/affine-point-lease-04/transport-loss-observation.json",
+      "bytes": 1165,
+      "git_blob": "b61b3b3274668f876c5d9d92e07e32c6ca9af718",
+      "sha256": "3d6ab25f806a80b2cdeca5209a29e5508c44fc1aad54de07a7a0b6b979a5a507",
+      "operation": "add",
+      "parent_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/README.md",
+      "bytes": 29371,
+      "git_blob": "4edd76b1de016445b851a4a0e4b552b38fbcb7cd",
+      "sha256": "ee1639027ae020ae48d33958ce6aed70d9e9f487f3ffe96d40eeb60cc1a898b5",
+      "operation": "append-only",
+      "parent_blob": "8b4d392a83c72aed74fe8bc97f9f0bc50d232d55"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/AffinePointProjectionPlan.md",
+      "bytes": 12110,
+      "git_blob": "246d3dc6d1ba6963b570f153b970cacca0bccf18",
+      "sha256": "2315cc94ae7a488a7e6614eb3f746d01388a06b33abd2d481dfaaa2e98159456",
+      "operation": "append-only",
+      "parent_blob": "aa1876df0f87abeda19349391ed8deb5bee41c79"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch01/CommonRotationNeighborhoodReuse.md",
+      "bytes": 8168,
+      "git_blob": "b05bf449fbb779f1c28ebc1f3fda29e14dadc43a",
+      "sha256": "1556f6a0fd9b9323a7b5e29afa0d23bd27c0b5d5255077e006cabc9f3db1db36",
+      "operation": "add",
+      "parent_blob": null
+    }
+  ]
+}

@@ -165,3 +165,22 @@ Actual preparation and per-link activation of an isolated ten-package validation
 The immutable candidate checkpoint is 7b005bd31fb811a56b41317bd4b61b3259284c88. Two subsequent single nonblocking lock attempts, at 00:59:24 and 01:23:41 UTC on 2026-12-07, each actually returned wrapper 75 with commands empty and no session. A1 has not run a producer, importing query or axiom command. The complete original receipts, static API review and unexecuted first-command verifier are retained in [verification/affine-point-reuse-02](verification/affine-point-reuse-02/RuntimeContinuation.md). The frozen 960-byte public header and 4,160-byte candidate remain unchanged.
 
 The new source handoffs use existing closure, polynomial and Coefficients Sard/selection interfaces. No A2 wrapper or new DAG node is introduced. The actual constructible incidences, fiber dimensions, real strata, local retractions and common all-mark rotation family remain with their original owners. The next actual validation opportunity must preserve the held-input identities and use the recorded sequential missing-dependency targets before the A1 gates.
+
+## Fourth opportunity: guard passed, first dependency terminal unknown
+
+The next explicit opportunity, `affine-projection-lease-04`, acquired the original
+lock at `2026-12-07T01:45:18.254099+00:00`. Its read-only input verifier actually
+returned exit 0. The controller subsequently recorded submission of
+`lake build +Mathlib.RingTheory.Artinian.Ring`, after which the executor became
+unavailable. Neither that command's exit nor the controller's exit was collected;
+release of the lock is unobserved. A1's producer and importing query were not
+submitted. [The exact retained tool observations](verification/affine-point-lease-04/README.md)
+keep both terminal states UNKNOWN and specify recovery of the original records
+before any later validation opportunity. No A1 or aggregate gate is paid.
+
+The fixed-model compact-mark neighborhood is already a direct consequence of
+the existing Stress quantitative surjectivity theorem. The
+[common-neighborhood handoff](CommonRotationNeighborhoodReuse.md) records its
+use and the varying-coordinate and closed-pulse boundary. It introduces no new
+claim, public declaration or replacement for the original actual parameter-family
+and election obligations.

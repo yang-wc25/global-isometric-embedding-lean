@@ -327,3 +327,23 @@ After the phase-one double readback, the A1 body and its importing query were pr
 The follow-up [runtime record](verification/affine-point-reuse-02/RuntimeContinuation.md) retains the complete second and third manual lock opportunities. Both returned 75 with no session or native command. A1 therefore still has zero actual producer/type/axiom runs. The complete first-command verifier is reviewed source only; All.lean and every canonical Lean file remain unchanged.
 
 The [coordinate-closure note](AffinePointClosureReuse.md), [four-direction cubic audit](FourDirectionCubicAudit.md), [real-open polynomial reuse](RealOpenPolynomialReuse.md), and [actual slow-family Sard handoff](ActualSlowFamilySardReuse.md) identify existing APIs and preserve their actual-input obligations. The latter uses the original Coefficients null-projection and common-election theorems, including both closed-pulse endpoint faces in the same countable election. These add no public declaration or claim. P01.04/P01.05 and C04 keep their original owners; A1 and the exact Theorem 1 remain open.
+
+## Fourth A1 lease and compact-mark reuse
+
+The fourth explicit lock opportunity acquired the original shared lock. Its full
+read-only guard actually exited 0 and verified the frozen runtime inputs. The
+runner then recorded submission of the first dependency command,
+`lake build +Mathlib.RingTheory.Artinian.Ring`. Transport was lost before any
+terminal result was collected. Both command and controller exits remain unknown,
+and lock release is unobserved; A1's producer and type/axiom query were not
+submitted. [The retained actual tool returns and continuation boundary](verification/affine-point-lease-04/README.md)
+preserve these facts without replacing the earlier three busy records or
+inventing inaccessible local receipt contents.
+
+[The common-rotation-neighborhood handoff](CommonRotationNeighborhoodReuse.md)
+identifies the existing compactness and surjective-operator APIs for one
+parameter ball over the whole compact marked space, including pulse endpoints.
+It records the original actual-family obligations and does not add a public
+wrapper, mathematical claim or native acceptance. All canonical Lean sources,
+the frozen A1 head and body, and all earlier accepted results remain unchanged.
+The original three roles continue; the exact Theorem 1 remains OPEN.

@@ -1,0 +1,32 @@
+{
+  "schema": "TB01-A1-transport-loss-observation-v1",
+  "observed_utc": "2026-12-07T01:53:42.381Z",
+  "session_id": 90272,
+  "lease": "affine-projection-lease-04",
+  "last_known_command": "affine-projection-lease-04-dependency-01",
+  "command": [
+    "lake",
+    "build",
+    "+Mathlib.RingTheory.Artinian.Ring"
+  ],
+  "last_known_state": "RUNNING",
+  "last_known_log_bytes": 0,
+  "failed_collection_tool": "write_stdin",
+  "failed_collection_request": {
+    "session_id": 90272,
+    "chars": "",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3500
+  },
+  "observed_error": "write_stdin failed: Unified exec process failed: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+  "controller_exit_code": null,
+  "native_command_exit_code": null,
+  "state": "UNKNOWN_AFTER_TRANSPORT_LOSS",
+  "later_command_sessions_metadata": "None; not treated as a native command or controller terminal return.",
+  "environment_status_from_user": "offline",
+  "another_native_invocation_started": false,
+  "lock_release_observed": false,
+  "A1_producer_invoked": false,
+  "A1_query_invoked": false,
+  "Theorem_1": "OPEN"
+}
