@@ -408,7 +408,7 @@
       "parent": "I04/L01 actual normalized row price",
       "file": "TransportedShapeRowJets.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.normalizedNormalShapeRow_transport_jetBudget",
-      "status": "implementation-uncompiled",
+      "status": "canonical original producer awaits Colab",
       "claim": 7462944129,
       "contract_sha256": "d437ea99134c280e695e2240a5b530bf5ee434f3dec4c61371be86c1b86f82bf",
       "contract_git_blob": "af849ff5f140a2cd5f973cbb6f854a30b9c179c8",
@@ -480,7 +480,9 @@
         "same actual synthesis floor",
         "actual forcing regularity and price",
         "original legal Q04 actuator and metric residual"
-      ]
+      ],
+      "historical_status": "implementation-uncompiled",
+      "phase2_mainline": "same transported-column full row budget -> existing shape-floor coefficient estimator"
     },
     {
       "id": "T3.09.WSR1.C",
