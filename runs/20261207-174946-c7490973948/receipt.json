@@ -1,0 +1,89 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:51:01Z",
+  "commit_sha": "469f4cf80602f7d8527925b15e4d895445abefa3",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 16,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.SignedCoverSequence",
+    "CriticalEmbedding.Coefficients.DiscriminantOrientationCostalk",
+    "CriticalEmbedding.Coefficients.DiscriminantOrientationTransitions",
+    "CriticalEmbedding.Coefficients.GoodFiberSimpleConnectivity",
+    "CriticalEmbedding.Coefficients.NativeReducedAmbientChains",
+    "CriticalEmbedding.Coefficients.EquatorialSignedHomology"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.SignedCoverHomology.inclusion_homology_isIso",
+    "CriticalEmbedding.Coefficients.SignedCoverSequence.sequence_shortExact",
+    "CriticalEmbedding.Coefficients.SignedCoverSequence.ambient_exact_intersection",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.original_discriminant_costalk",
+    "CriticalEmbedding.Coefficients.DiscriminantOrientationTransitions.orientation_locally_constant",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_fibers_simplyConnected",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_reduced_ambient_homology",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.signedPullbackHomologyIso"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/SignedCoverSequence.lean": {
+      "bytes": 8634,
+      "git_blob_sha": "f575ea18a64913dff3f92cb17b7b5b4146fc669f"
+    },
+    "CriticalEmbedding/Coefficients/DiscriminantOrientationCostalk.lean": {
+      "bytes": 7815,
+      "git_blob_sha": "d2980cbbeaa4f27978875e18e5e20208fa5b6f67"
+    },
+    "CriticalEmbedding/Coefficients/DiscriminantOrientationTransitions.lean": {
+      "bytes": 6839,
+      "git_blob_sha": "70b8de8a93c92bed352da188b09209a978acb9b7"
+    },
+    "CriticalEmbedding/Coefficients/GoodFiberSimpleConnectivity.lean": {
+      "bytes": 13897,
+      "git_blob_sha": "5c120ede4364b47d1f3c7fb02c2e1ad58c3d698c"
+    },
+    "CriticalEmbedding/Coefficients/NativeReducedAmbientChains.lean": {
+      "bytes": 14163,
+      "git_blob_sha": "ac630124fef993d8c73a168a2cb85268e0bcf32d"
+    },
+    "CriticalEmbedding/Coefficients/EquatorialSignedHomology.lean": {
+      "bytes": 6600,
+      "git_blob_sha": "abd2fae56f671938970e72757af07460b137e170"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.SignedCoverSequence CriticalEmbedding.Coefficients.DiscriminantOrientationCostalk CriticalEmbedding.Coefficients.DiscriminantOrientationTransitions CriticalEmbedding.Coefficients.GoodFiberSimpleConnectivity CriticalEmbedding.Coefficients.NativeReducedAmbientChains CriticalEmbedding.Coefficients.EquatorialSignedHomology",
+      "exit_code": 1,
+      "duration_sec": 62.91,
+      "output_bytes": 509088
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 78.26
+}
