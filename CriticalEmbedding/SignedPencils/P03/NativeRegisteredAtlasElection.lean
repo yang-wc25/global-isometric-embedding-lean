@@ -154,29 +154,24 @@ def nativeFiniteRegisteredRotation (T : Atlas) (J₁ l : ℕ) : Prop :=
         (∀ i y (hy : y∈T.K i), good i y hy) ∧
         ∀ a : PaidMark n M lo hi, ∃ (i : T.ids) (y : Marks) (hy : y∈T.K i), T.decode i y=a ∧ good i y hy
 
-include hraw hd in
-/-- Fix one native measuring coupling, then the installation scale. The
-same almost-everywhere raw rotation gives the registered conclusion at
-each original material mark at which the carried table agrees with its
-actual native measurements. -/
-theorem native_window_registered_energy_atlas_ae
-    (hw : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+/-- A given compact reference frame atlas for the actual native table
+can be used by the original rotation directly. The atlas may already
+carry additional local geometric coordinates. -/
+theorem native_registered_rotation_of_reference_frame
+    (T : Atlas) (J : T.ids → Marks → Slots →L[ℝ] RawStress)
+    (hsm : ∀ i, ContDiffOn ℝ ∞ (J i) (T.U i))
+    (hframe : ∀ i a, a∈T.K i → (J i a).range=(Rows ε T i a).ker ∧
+      Function.Injective (J i a) ∧ Function.Surjective (Rows ε T i a))
     (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n) (hJ : (J₁ : ℝ)≤c*Real.sqrt (n : ℝ))
     (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
     (hπ : ContMDiff IY I ∞ π) (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
     (hχ : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff IY 𝓘(ℝ,Col) ∞ (A i))
     (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
     (hb : 1≤b₁) (hV : finrank ℝ V=n-1) (hl : l≤n/20) :
-    ∃ η>0, ∀ ε∈Ioc 0 η, ∃ T : Atlas,
-      nativeFiniteRegisteredRotation (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
+    nativeFiniteRegisteredRotation (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
         (S := S) (F := F) (V := V) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁) (d₁ := d₁) (p₁ := p₁)
         (b₁ := b₁) (e₁ := e₁) D raw z b m ρ θ d ds δ C code lo hi ε f π R χ A hnA hΩ T J₁ l := by
   classical
-  obtain ⟨η,hη,hs⟩ := native_window_registered_reference_atlas D raw z b m ρ θ d ds δ C code lo hi sf metric hraw hd hw
-  refine ⟨η,hη,?_⟩
-  intro ε hε
-  obtain ⟨T,J,hsm,hframe⟩ := hs ε hε
-  refine ⟨T,?_⟩
   intro b₀ P hK
   have hKU (i : T.ids) : (P i).K⊆T.U i := (hK i).symm ▸ T.K_subset_U i
   have hk (i : T.ids) (y : Marks) (hy : y∈(P i).K) :
@@ -206,6 +201,31 @@ theorem native_window_registered_energy_atlas_ae
   intro a
   obtain ⟨i,y,hy,ha⟩ := T.cover a
   exact ⟨i,y,hy,ha,allcore i y hy⟩
+
+include hraw hd in
+/-- Fix one native measuring coupling, then the installation scale. The
+same almost-everywhere raw rotation gives the registered conclusion at
+each original material mark at which the carried table agrees with its
+actual native measurements. -/
+theorem native_window_registered_energy_atlas_ae
+    (hw : NativeExactHeldWindow D raw z m ρ sf θ d ds b metric lo hi δ C code)
+    (c : ℝ) (hc : 0≤c) (hn : measuredSignedGroupThreshold c hc≤n) (hJ : (J₁ : ℝ)≤c*Real.sqrt (n : ℝ))
+    (hf : ContMDiff I 𝓘(ℝ,Eu N) ∞ f) (hinj : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ,Eu N) f x))
+    (hπ : ContMDiff IY I ∞ π) (hR : ∀ i y, 0<R i y) (hRs : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
+    (hχ : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (χ i)) (hA : ∀ i, ContMDiff IY 𝓘(ℝ,Col) ∞ (A i))
+    (henergy : ∀ y i, (∑ k : Fin 4, ‖A i y (EuclideanSpace.single k 1)‖^2)=R i y^2)
+    (hb : 1≤b₁) (hV : finrank ℝ V=n-1) (hl : l≤n/20) :
+    ∃ η>0, ∀ ε∈Ioc 0 η, ∃ T : Atlas,
+      nativeFiniteRegisteredRotation (Reg := Reg) (Lab := Lab) (Donor := Donor) (Copy := Copy)
+        (S := S) (F := F) (V := V) (q₁ := q₁) (m₁ := m₁) (s₁ := s₁) (v₁ := v₁) (d₁ := d₁) (p₁ := p₁)
+        (b₁ := b₁) (e₁ := e₁) D raw z b m ρ θ d ds δ C code lo hi ε f π R χ A hnA hΩ T J₁ l := by
+  classical
+  obtain ⟨η,hη,hs⟩ := native_window_registered_reference_atlas D raw z b m ρ θ d ds δ C code lo hi sf metric hraw hd hw
+  refine ⟨η,hη,?_⟩
+  intro ε hε
+  obtain ⟨T,J,hsm,hframe⟩ := hs ε hε
+  exact ⟨T,native_registered_rotation_of_reference_frame D raw z b m ρ θ d ds δ C code lo hi ε
+    f π R χ A hnA hΩ T J hsm hframe c hc hn hJ hf hinj hπ hR hRs hχ hA henergy hb hV hl⟩
 
 include hraw in
 /-- The original basic-rank window pays the label, sign and score
