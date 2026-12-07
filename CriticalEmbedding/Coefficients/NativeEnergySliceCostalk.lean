@@ -1,0 +1,222 @@
+import CriticalEmbedding.Coefficients.NativeGoodPairSequence
+import CriticalEmbedding.Coefficients.ResidualSliceCostalk
+
+/-! Local integral homology of the actual small-to-large inclusion on the
+retained energy parameters. The same residual of the full Fourier system
+is read in both the tangent product and its zero-polynomial slice. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
+
+open CategoryTheory CategoryTheory.Limits HomologicalComplex ColorCarrier ColorCarrier.RelativeDisks
+  ColorCarrier.SingularCone SingularChainComparison SupportedSingular SingularSubdivision.Realization
+open Function Set Filter Module Manifold Stress Incidence Incidence.OldRows ClosedIncidence
+open ColorCarrier.SingularCone SingularSubdivision
+open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk LocalRelativeHomology
+open scoped ContDiff Topology BigOperators Classical InnerProductSpace
+
+open Bundle GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped TensorProduct Bundle BigOperators InnerProductSpace
+
+open Stress NativeStress AngularPolynomial HeldHomotopy ProbeRetraction FrozenNormal EnlargedEndpoint PolynomialEndpoint
+open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegister Incidence.MasterGroup
+  Incidence.OldClassification Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.FundedInventory
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Freq" => Frequency (n/20)
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+
+variable (D : NativeInventory I₀ M n pos) {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → Amb} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Freq →₀ ℂ)
+
+local notation "Nrm" => normalSpace (I := I₀) f
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun a : Angles => (Hold (x,a,s)).ker)
+local notation "Rows" => (fun _ : Angles => originalMaskedOptional D raw z sf ds x)
+
+local notation "Pol" => (J → Old x →L[ℝ] Nrm x)
+local notation "axis" => fundedTorusAxis n
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (x : M) (i : Fin (D.beforePulse+1)) => restoredScalarList pos axis z m D.name ρ θ raw i x
+local notation "Sols" => solvedScalarFamily layout ds base ε
+
+variable (b : Module.Basis (Fin n) ℝ E₀)
+
+variable (R : OldLine n → ℝ)
+local notation "SphereFam" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
+local notation "Marks" => ProjectiveMark (E := Nrm x) z.oldRows
+local notation "EnergyInc" => NonpolarIncidence (E := Nrm x) z.oldRows K Rows c R
+local notation "SmallInc" => {y : EnergyInc // y.val.2.2=0}
+local notation "Bad" => exceptionalOriginalSet D raw z m ρ sf θ d ds δ C code ε x s c R
+
+local notation "IdP" => (ContinuousLinearMap.id ℝ Pol)
+
+local notation "SmallBad" => ({a : SphereFam | (a.val,(0:Pol))∈Bad IdP})
+local notation "LargeBad" => ({p : SphereFam×Pol | (p.1.val,p.2)∈Bad IdP})
+
+
+local notation "SmallG" => prescribedSmallGood D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "LargeG" => prescribedEnergyGood D raw z m ρ sf θ d ds δ C code ε x s c R IdP
+local notation "ZeroG" => ({v : LargeG | v.val.2=0})
+
+local notation "SmG" => ((Subtype.val : SmallBadᶜ → SphereFam) ⁻¹' SmallG)
+local notation "LgG" => ((Subtype.val : LargeBadᶜ → SphereFam×Pol) ⁻¹' LargeG)
+local notation "smallToBig" => deletedAmbientInclusion D raw z m ρ sf θ d ds δ C code ε x s c R
+local notation "AtMark" => fullEnergyMarkedRoot D raw z m ρ sf θ d ds δ C code ε x s c
+local notation "Compression" => fullEnergyCompression D raw z m ρ sf θ d ds δ C code ε x s c
+
+/-- The germ of the ambient component of the original pair arrow. -/
+def energySliceGerm (q : SmallBadᶜ) : Germ SmG LgG q (smallToBig q) where
+  f := smallToBig
+  domain := univ
+  near := univ_mem
+  continuousOn := smallToBig.hom.continuous.continuousOn
+  center := rfl
+  preserves := fun _ _ h => h
+
+local notation "nativeGerm" => energySliceGerm D raw z m ρ sf θ d ds δ C code ε x s c R
+
+theorem energySliceGerm_original (q : SmallBadᶜ) :
+    (nativeGerm q).f = TopPair.Hom.fst (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε x s c R) := rfl
+
+/-- In every degree the actual map between retained costalks is read as
+the identity in the common normal pair. The normal dimension is the one
+computed from the held rows and the original angular and line marks. -/
+theorem retained_energy_slice_read
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (bad : q∉SmG) :
+    ∃ L : (Fin (2*n-1) → ℝ) →L[ℝ] ProjectorModel n (n-1),
+      Module.finrank ℝ L.ker=n+1-n/20 ∧ ∀ k,
+      ∃ (sIso : costalk SmG q k ≃+ (integral k).obj (normalPair L.ker))
+        (lIso : costalk LgG (smallToBig q) k ≃+ (integral k).obj (normalPair L.ker)),
+        ∀ v,lIso ((nativeGerm q).push k v) = sIso v := by
+  classical
+  let a := q.val
+  let Tg := EnergyTangentProduct a.val
+  let Par := Tg × Pol
+  have rank := (not_exceptional_energy D raw z m ρ sf θ d ds δ C code ε x s c R a 0 q.property).1
+  have miss : ∃ ang : Angles,¬ Surjective (Compression a.val 0 ang) := by
+    by_contra! onto
+    exact bad ⟨rank,onto⟩
+  let basis := Module.finBasisOfFinrankEq ℝ (Nrm x)
+    (referenceHorizontalNormal_finrank (I := I₀) f (by simp [CriticalEmbedding.E]) x inj)
+  obtain ⟨mark,hit⟩ := (fullEnergy_failure_iff D raw z m ρ sf θ d ds δ C code ε x s c basis a.val 0).mpr miss
+  obtain ⟨_,_,L,_,F,O,B,A,op,ctr,_,_,dim,_,equations,_,_,_⟩ :=
+    full_energy_discriminant_slice D raw z m ρ sf θ d ds δ C code ε x s c b R a metric
+      hn inj κ frames hR hf hsol 0 q.property mark hit
+  let G : Set Tg := {t | F (t,0)≠0}
+  let H : Set Par := {p | F p≠0}
+  have ga : ∀ t∈A.chart.source,t∈G ↔ (A.chart t).2≠0 := fun t _ => by
+    rw [A.normal_coordinate]
+    rfl
+  have hb : ∀ p∈B.chart.source,p∈H ↔ (B.chart p).2≠0 := fun p _ => by
+    rw [B.normal_coordinate]
+    rfl
+  let h : Germ G H 0 (0,0) :=
+    ⟨fun t => (t,0),univ,univ_mem,(continuous_id.prodMk continuous_const).continuousOn,rfl,fun _ _ hg => hg⟩
+  let j : Germ SmallG LargeG a (a,0) :=
+    ⟨fun t => (t,0),univ,univ_mem,(continuous_id.prodMk continuous_const).continuousOn,rfl,fun _ _ hg => hg⟩
+  let e := energyProductHemisphere R hR a
+  let e' := e.prod (OpenPartialHomeomorph.refl Pol)
+  have e0 : e 0=a := energyChart_center R hR a
+  have ep0 : e' (0,0)=(a,0) := Prod.ext e0 rfl
+  have in0 : (0:Tg)∈e.source := mem_univ _
+  have inP : ((0,0):Par)∈e'.source := ⟨in0,mem_univ _⟩
+  have rank0 : allFourRankThree (energyHemisphereFamily R a.val 0) :=
+    (energyHemisphere_zero R hR a.val).symm ▸ rank
+  have nearRank : ∀ᶠ p : Par in 𝓝 (0,0),allFourRankThree (energyHemisphereFamily R a.val p.1) :=
+    ((energyHemisphere_smooth R hR a.val).continuous.comp continuous_fst).continuousAt
+      ((isOpen_allFourRankThree n).mem_nhds rank0)
+  have bigNear : ∀ᶠ p : Par in 𝓝 (0,0),p∈H ↔ e' p∈LargeG := by
+    filter_upwards [op.mem_nhds ctr,nearRank] with p inside r3
+    have eq := (equations p inside).1
+    change F p≠0 ↔ allFourRankThree (energyHemisphereFamily R a.val p.1) ∧
+      ∀ ang,Surjective (Compression (energyHemisphereFamily R a.val p.1) p.2 ang)
+    constructor
+    · exact fun nonzero => ⟨r3,fun ang => by
+        by_contra stop
+        exact nonzero (eq.mp ⟨ang,stop⟩)⟩
+    · rintro ⟨_,onto⟩ zero
+      obtain ⟨ang,stop⟩ := eq.mpr zero
+      exact stop (onto ang)
+  have smallNear : ∀ᶠ t : Tg in 𝓝 0,t∈G ↔ e t∈SmallG :=
+    (continuous_id.prodMk (continuous_const (y := (0:Pol)))).continuousAt.tendsto bigNear
+  obtain ⟨l,_,lf,_,lb,_⟩ := chart_germs e in0 e0 smallNear
+  obtain ⟨r,_,rf,_,rb,_⟩ := chart_germs e' inP ep0 bigNear
+  have coordSquare : r.f ∘ h.f =ᶠ[𝓝 (0:Tg)] j.f ∘ l.f := by
+    rw [lf,rf]
+    exact Eventually.of_forall fun _ => rfl
+  have eqRes : F ∘ h.f =ᶠ[𝓝 (0:Tg)] (fun t => F (t,0)) := Eventually.of_forall fun _ => rfl
+  let u := retainedInclusion SmallBadᶜ SmallG q
+  let v := retainedInclusion LargeBadᶜ LargeG (smallToBig q)
+  have square : v.f ∘ (nativeGerm q).f =ᶠ[𝓝 q] j.f ∘ u.f := Eventually.of_forall fun _ => rfl
+  obtain ⟨sc,_,_⟩ := energy_exceptional_closed_on_small_and_marked D raw z m ρ sf θ d ds δ C code ε
+    x s c b R metric hn inj κ frames hR hf hsol
+  have lc := isClosed_energyExceptional D raw z m ρ sf θ d ds δ C code ε x s c b R metric
+    hn inj κ frames hR hf hsol
+  refine ⟨L,dim,?_⟩
+  intro k
+  let ul := AddEquiv.ofBijective (u.push k) (retained_bijective _ _ q (sc.isOpen_compl.mem_nhds q.property) k)
+  let vr := AddEquiv.ofBijective (v.push k) (retained_bijective _ _ (smallToBig q)
+    (lc.isOpen_compl.mem_nhds (smallToBig q).property) k)
+  let el := AddEquiv.ofBijective (l.push k) (lb k)
+  let er := AddEquiv.ofBijective (r.push k) (rb k)
+  refine ⟨(ul.trans el.symm).trans (costalkIso A G ga k),(vr.trans er.symm).trans (costalkIso B H hb k),?_⟩
+  intro w
+  let w' := el.symm (ul w)
+  have hw : l.push k w' = u.push k w := el.apply_symm_apply _
+  have natural : r.push k (h.push k w') = v.push k ((nativeGerm q).push k w) := by
+    rw [germ_square h j l r coordSquare,hw,← germ_square (nativeGerm q) j u v square]
+  have val : er.symm (vr ((nativeGerm q).push k w)) = h.push k w' :=
+    er.injective (by rw [er.apply_symm_apply]; exact natural.symm)
+  change costalkIso B H hb k (er.symm (vr ((nativeGerm q).push k w)))=costalkIso A G ga k w'
+  rw [val]
+  exact push_read A B ga hb h eqRes k w'
+
+/-- The local maps required by the original Thom comparison are the ones
+induced by the zero-polynomial inclusion on the retained spaces. -/
+theorem retained_energy_slice_bijective
+    (metric : ContMDiffRiemannianMetric I₀ ∞ E₀ (TangentSpace I₀ : M → Type _))
+    (hn : 100≤n) (inj : Injective (mfderiv I₀ 𝓘(ℝ,Amb) f x)) (κ : ℝ)
+    (frames : NativeOptionalFramesOn D raw z sf ds b m ρ θ d metric lo hi δ C code ε κ)
+    (hR : ∀ i,0<R i) (hf : ∀ i,ContMDiff I₀ 𝓘(ℝ,ℝ) ∞ (raw i))
+    (hsol : ContMDiff I₀ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ Sols)
+    (q : SmallBadᶜ) (bad : q∉SmG) (k : ℕ) : Bijective ((nativeGerm q).push k) := by
+  obtain ⟨_,_,read⟩ := retained_energy_slice_read D raw z m ρ sf θ d ds δ C code ε x s c b R
+    metric hn inj κ frames hR hf hsol q bad
+  obtain ⟨u,v,law⟩ := read k
+  exact ⟨fun h h' eq => u.injective ((law h).symm.trans ((congrArg v eq).trans (law h'))),fun w =>
+    ⟨u.symm (v w),v.injective ((law _).trans (u.apply_symm_apply _))⟩⟩
+
+end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

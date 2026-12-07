@@ -1,4 +1,25 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.MarkedDerivativeNaturality
+import CriticalEmbedding.Coefficients.OrientationCoverNaturality
+import CriticalEmbedding.Coefficients.MarkedSplittingChange
+import CriticalEmbedding.Coefficients.MarkedCostalkChange
+import CriticalEmbedding.Coefficients.ProjectorTangentChange
+import CriticalEmbedding.Coefficients.MovingEquationChange
+import CriticalEmbedding.Coefficients.PhysicalMarkedChartChange
+import CriticalEmbedding.Coefficients.PhysicalMarkedDeterminant
+import CriticalEmbedding.Coefficients.PhysicalOrientationPatches
+import CriticalEmbedding.Coefficients.NativeCubicalFolding
+import CriticalEmbedding.Coefficients.NativeOrderedCubeFaces
+import CriticalEmbedding.Coefficients.NativeCubicalBoundaryRelation
+import CriticalEmbedding.Coefficients.NativeCubicalRimData
+import CriticalEmbedding.Coefficients.NativeDeletedAmbientHomology
+import CriticalEmbedding.Coefficients.NativeGoodPairSequence
+import CriticalEmbedding.Coefficients.ResidualSliceCostalk
+import CriticalEmbedding.Coefficients.NativeEnergySliceCostalk
+import CriticalEmbedding.Coefficients.NativeEnergyDiscriminant
+import CriticalEmbedding.Coefficients.NativeCubicalRimFilling
+import CriticalEmbedding.Coefficients.NativeSimplexBoundaryObstruction
+import CriticalEmbedding.Coefficients.RelativeSmallChains
 import CriticalEmbedding.Coefficients.ComplementHomologyComparison
 import CriticalEmbedding.Coefficients.ResidualMarkedSplitting
 import CriticalEmbedding.Coefficients.ResidualMarkedGerm
@@ -652,8 +673,8 @@ commute with equivariant maps, supplying the original gluing diagram.
 The genuine small-to-large pair has relative disk contractions through
 degree n-n/20-1. Coherent simplex straightening reduces an actual relative
 homology boundary to a chain whose double faces lie in the small space.
-The higher geometric face relation, relative Hurewicz comparison and
-global Thom identification still require proof before obtaining the
+The relative homology-to-homotopy construction and global Thom
+identification still require proof before obtaining the
 continuous good section and the unconditional prescribed-metric target.
 The original projected-incidence germ now retains its same smooth
 held-kernel frame and the exact nearby graph equation. Its derivative
@@ -665,9 +686,23 @@ proves the original integral and orientation-coefficient deletion maps
 are homology isomorphisms in their stated ranges. Their natural square
 transfers the original equatorial comparison to the deleted mark spaces.
 Relative simplex classes use the actual homotopy group of a single path
-fiber. Cubical representatives retain all original faces, while the
-higher boundary relation remains to be supplied. The actual pair long
+fiber. Cubical representatives retain all original faces. The actual pair long
 exact sequence converts a proved Thom comparison and ambient vanishing
 to relative vanishing for the good inclusion, with degree zero paid by
 the original augmentation and disk fillings.
+The original physical coordinate changes intertwine both parameter and
+marked-direction derivatives. Their determinant maps identify the original
+normal costalk readings on overlaps, without choosing a global orientation.
+The retained energy discriminant has the actual marked-space homeomorphism,
+and the zero-polynomial map gives isomorphisms of all original local
+costalks. The actual deleted ambient groups supply the good-pair long exact
+sequence; global relative comparison is still required.
+Ordered cubical face products now give a two-way criterion for filling an
+original simplex boundary whose lower skeleton is constant. These are
+actual extensions of the supplied boundary, including the reverse direction;
+the relative homology-to-homotopy construction remains to be completed.
+The relative small-chain inclusion computes the original pair homology for
+arbitrary open covers and arbitrary relative subspaces, including degree
+zero. Its refinement maps are the original chain maps and commute with
+the actual ambient inclusion, preparing the relative gluing sequence.
 -/

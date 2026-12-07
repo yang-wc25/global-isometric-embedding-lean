@@ -1,0 +1,169 @@
+import CriticalEmbedding.Coefficients.PhysicalMarkedChartChange
+import CriticalEmbedding.Coefficients.MarkedCostalkChange
+
+/-!
+# The original marked coefficient on a physical chart overlap
+
+Left representatives, angular coordinates and held bases may all
+change. Comparing the two derivatives of the physical section gives
+the same transition as that of the relative determinant on the
+original mark. The resulting element of the integral normal costalk
+is independent of all these choices.
+-/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows
+
+open Set Function Filter MeasureTheory Matrix Bundle Manifold Stress GlobalEmbedding.Paper Continuation
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.FundedBaseline Incidence.MasterGroup
+  Incidence.FundedGraph Incidence.FundedInventory Incidence.PhysicalRegister Incidence.BaselineBlocks
+  Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding
+  IncidenceOrientation Module
+open GlobalEmbedding.Paper.SymmetricSquareNorms CriticalEmbedding.Phase1
+open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
+open scoped Topology ContDiff InnerProductSpace TensorProduct BigOperators Classical AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] : IsClosed (symmetricSquareRelations F : Set (F ⊗[ℝ] F)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [FiniteDimensional ℝ F] : NormedAddCommGroup (SymmetricSquare F) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations F)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n} {f : M → ReferenceAmbient n}
+
+local notation "Iₘ" => 𝓘(ℝ,CriticalEmbedding.E n)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore Iₘ M)
+local notation "Ang" => (Fin (n/20) → ℝ)
+local notation "Frm" => (Fin (2*n-1) → ℝ)
+local notation "Host" => HeldChartMark (CriticalEmbedding.E n) (n/20)
+local notation "Par" => NormalCoefficientParameters n
+local notation "Nrm" => normalSpace (I := Iₘ) f
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) :=
+  inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) :=
+  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
+
+variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (x : M)
+  (D : NativeInventory Iₘ M n pos) {Nmin : Fin 2 → ℕ}
+  (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ)
+  (b : Basis (Fin n) ℝ (CriticalEmbedding.E n))
+  (g : ContMDiffRiemannianMetric Iₘ ∞ (CriticalEmbedding.E n) (TangentSpace Iₘ : M → Type _))
+  (lo hi ε δ : ℝ) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+  (code : Fin ((D.beforePulse+1)*colors n) → ℝ) (pulse : Icc lo hi)
+
+local notation "layout" => CoupledQuint.measuring pos D.name
+  (upperSiteLabel (p := D.beforePulse+1) (d := siteColorBound (oldDegree n))) (paidSiteColor (n := n))
+local notation "base" => fun (y : M) (i : Fin (D.beforePulse+1)) =>
+  restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw i y
+local notation "Hold" => originalIntegerHeld D raw z m ρ θ d ds δ C code ε
+local notation "K" => (fun v : AngularPolynomial.Torus (n/20) => (Hold (x,v,pulse)).ker)
+
+local notation "Marks" => Equatorial.ProjectiveMark (E := Nrm x) z.oldRows
+
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
+  inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
+
+local notation "ephys" => originalStressFrame b x x (mem_extChartAt_source (I := Iₘ) x)
+local notation "Hchart" => nativeIntegerHeldChart b x D raw z m ρ θ d ds δ C code ε
+local notation "ω₀" α => (fun i => (α i : Real.Angle))
+local notation "host₀" α => ((extChartAt Iₘ x x,α,pulse.val) : Host)
+
+open Equatorial MarkedDerivativeNaturality
+
+local notation "Mod" => ProjectorModel n (n-1)
+local notation "Frame" => (Fin (2*n-1) → Host → StressCoordinateModel n)
+local notation "physical" => physicalMarkSection seed x D raw z m ρ sf θ d ds lo hi ε δ C code pulse
+local notation "rows" r fr lift => markedFrameSection seed D raw z sf ds b lo hi x pulse r fr lift
+
+variable (hf : ∀ i,ContMDiff Iₘ 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff Iₘ 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (solvedScalarFamily layout ds base ε))
+
+local notation "win" => heldWindow x D raw z m ρ θ d ds b lo hi ε δ C code pulse
+local notation "atRow" => originalReadAt x b lo hi pulse
+local notation "wb" => physicalHeldBasis x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
+
+variable (b₁ b₂ : Basis (Fin (n-1)) ℝ (Nrm x)) (j : Fin (n-1))
+  (d₂ : ProjectorChartIndex n (n-1) (Nrm x)) (fr₁ fr₂ : Frame)
+
+local notation "A₀" => z.oldRows
+local notation "sw" => switchChart A₀ b₁ j b₂ d₂
+local notation "mark₁" k => chartMark A₀ b₁ j k
+local notation "mark₂" k => chartMark A₀ b₂ d₂.pivot k
+local notation "left₁" k => normalizedMarkLift b₁ j k
+local notation "left₂" k => normalizedMarkLift b₂ d₂.pivot k
+local notation "S₁" => (fun v : Par×Mod => rows v.1 fr₁ (left₁ v.2))
+local notation "S₂" => (fun v : Par×Mod => rows v.1 fr₂ (left₂ v.2))
+local notation "readEq" => physical_equation_at_record seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse hf hs
+local notation "actualBasis" => physical_basis_at_record x D raw z m ρ θ d ds b lo hi ε δ C code pulse hf hs
+local notation "windowRead" => heldWindow_reads x D raw z m ρ θ d ds b lo hi ε δ C code pulse
+
+
+private theorem relative_transport_composition
+    {U V U' V' U'' V'' ι κ : Type*} [Fintype ι] [Fintype κ]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    [AddCommGroup U'] [Module ℝ U'] [AddCommGroup V'] [Module ℝ V']
+    [AddCommGroup U''] [Module ℝ U''] [AddCommGroup V''] [Module ℝ V'']
+    (s : U ≃ₗ[ℝ] U') (d : V ≃ₗ[ℝ] V') (s' : U' ≃ₗ[ℝ] U'') (d' : V' ≃ₗ[ℝ] V'')
+    (f : RelativeLattice ι κ U V) :
+    relativeTransport s' d' (relativeTransport s d f)=relativeTransport (s.trans s') (d.trans d') f := by
+  apply Subtype.ext
+  funext r
+  apply congrArg f.val
+  apply Prod.ext <;> apply DFunLike.ext <;> intro i <;> rfl
+
+/-- Both original charts read the same actual mark. The comparison
+retains the commutation on each parameter and mark differential and
+on every integral marked coefficient. -/
+theorem physical_determinant_change {l c : ℕ} (p : Par) (k k' : Mod) (m₀ : Marks)
+    (eq₁ : mark₁ k=m₀) (eq₂ : mark₂ k'=m₀) (in₂ : k'∈(originalProjectorChart A₀ b₂ d₂).source)
+    (w₁ : win fr₁ k.1) (w₂ : win fr₂ k'.1)
+    (a a' : Basis (Fin (2*n-1)) ℝ (K m₀.val.1))
+    (hA : ∀ i,(a i : Old x)=atRow fr₁ k.1 i) (hA' : ∀ i,(a' i : Old x)=atRow fr₂ k'.1 i)
+    (h₁ : DifferentiableAt ℝ S₁ (p,k)) (h₂ : DifferentiableAt ℝ S₂ (p,k')) (zero : S₁ (p,k)=0) :
+    ∃ (t : Mod ≃L[ℝ] Mod) (d₀ : Frm ≃L[ℝ] Frm),
+       (∀ h,d₀ (fderiv ℝ (fun r => S₁ (r,k)) p h)=fderiv ℝ (fun r => S₂ (r,k')) p h) ∧
+       (∀ v,d₀ (fderiv ℝ (fun u => S₁ (p,u)) k v)=fderiv ℝ (fun u => S₂ (p,u)) k' (t v)) ∧
+       ∀ f₀ : markOrientation A₀ K (Fin l) (Fin c) m₀,
+       relativeTransport t.toLinearEquiv d₀.toLinearEquiv
+           (relativeTransport (tangentAtRecord A₀ b₁ j k m₀ eq₁).symm (equationAtRecord A₀ K b₁ j k m₀ eq₁ a) f₀)=
+         relativeTransport (tangentAtRecord A₀ b₂ d₂.pivot k' m₀ eq₂).symm
+           (equationAtRecord A₀ K b₂ d₂.pivot k' m₀ eq₂ a') f₀ := by
+  subst m₀
+  have target : mark₁ k∈chartMarkTarget A₀ b₂ d₂ := by rw [← eq₂]; exact (originalProjectorChart A₀ b₂ d₂).map_source in₂
+  let e := originalProjectorChart A₀ b₂ d₂
+  have rev : sw k=k' := (congrArg e.symm eq₂).symm.trans (e.left_inv in₂)
+  subst k'
+  let t := switchChartDerivative A₀ b₁ j b₂ d₂ k target
+  obtain ⟨a₁,a₂,D₀,basis₁,basis₂,equations,_,para,mark⟩ :=
+    physical_marked_chart_change seed x D raw z m ρ sf θ d ds b lo hi ε δ C code pulse
+      hf hs b₁ b₂ j d₂ fr₁ fr₂ k target w₁ w₂ p h₁ h₂ zero
+  have old : a₁=a := DFunLike.ext _ _ fun i => Subtype.ext ((basis₁ i).trans (hA i).symm)
+  have other : a₂=a' := DFunLike.ext _ _ fun i => Subtype.ext ((basis₂ i).trans (hA' i).symm)
+  subst a₁
+  subst a₂
+  refine ⟨t,D₀,para,mark,?_⟩
+  let tz := chartTangentEquiv A₀ b₁ j k
+  let tz' := tangentAtRecord A₀ b₂ d₂.pivot (sw k) (mark₁ k) eq₂
+  let ed := chartEquationEquiv A₀ b₁ j k K a
+  let ed' := equationAtRecord A₀ K b₂ d₂.pivot (sw k) (mark₁ k) eq₂ a'
+  have tangents : tz.symm.trans t.toLinearEquiv=tz'.symm := by
+    ext u
+    change tz'.symm (tz (tz.symm u))=tz'.symm u
+    rw [tz.apply_symm_apply]
+  have measured : ed.trans D₀.toLinearEquiv=ed' := DFunLike.ext _ _ equations
+  intro f₀
+  change relativeTransport t.toLinearEquiv D₀.toLinearEquiv (relativeTransport tz.symm ed f₀)=
+    relativeTransport tz'.symm ed' f₀
+  rw [relative_transport_composition,tangents,measured]
+
+#print axioms physical_determinant_change
+
+end CriticalEmbedding.Coefficients.FlagStarRows
