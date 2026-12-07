@@ -259,7 +259,12 @@ theorem outgoing_native_charts_of_physical_pair_edges
       chartHistoryTensor g μ (F (j + 1)) e := chartTensorField_smul e _ _
   have actual : ‖chartHistoryTensor g μ (F (j + 1)) e (e x)‖ ≤
       unsmoothedTransferPrice T (B.block (stage j)) * h j ^ (65 / 32 + 1 / 64 : ℝ) := by
-    simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, ident] using jet
+    simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero] at jet
+    change ‖chartTensorField e
+      (fun p ↦ (μ ^ 2)⁻¹ • Installation.originalResidual g (F (j+1)) p) (e x)‖ ≤
+      unsmoothedTransferPrice T (B.block (stage j)) * h j ^ (65 / 32 + 1 / 64 : ℝ) at jet
+    rw [ident] at jet
+    exact jet
   exact ⟨i, hx, actual.trans (mul_le_mul_of_nonneg_right (le_max_right _ _)
     (Real.rpow_nonneg (hp j).le _))⟩
 
@@ -335,7 +340,7 @@ finite producer supplies the actual displacement, the two finite correction
 bounds and the finite prolongation estimates. -/
 theorem exists_uniform_local_physical_pair_series.{wS,wL} [CompactSpace M] [T2Space M]
     (g auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) :
-    ∃ price : ℝ, 0 < price ∧ UniformLocalPhysicalSeriesConstruction.{wS,wL} g auxiliary A price := by
+    ∃ price : ℝ, 0 < price ∧ UniformLocalPhysicalSeriesConstruction.{u,v,wS,wL} g auxiliary A price := by
   obtain ⟨O, B₁, price, hprice, operator, low⟩ :=
     exists_moving_velocity_chart_price auxiliary A (criticalDim n)
   refine ⟨price, hprice, ?_⟩
@@ -419,7 +424,7 @@ theorem exists_uniform_local_physical_pair_series.{wS,wL} [CompactSpace M] [T2Sp
 the already priced endpoint on a fixed local state and low metric space. -/
 theorem UniformLocalPhysicalSeriesConstruction.specialize
     {g auxiliary : Reference.Draft.Metric n M} {A : BufferedScalarAtlas ι n M} {price : ℝ}
-    (allBlocks : UniformLocalPhysicalSeriesConstruction.{w,t} g auxiliary A price) :
+    (allBlocks : UniformLocalPhysicalSeriesConstruction.{u,v,w,t} g auxiliary A price) :
     LocalPhysicalSeriesConstruction S L g auxiliary A price := by
   intro a project cb db hcb hdb
   obtain ⟨radius, hr, hc, hd, serve⟩ := allBlocks project hcb hdb
@@ -432,7 +437,7 @@ theorem UniformLocalPhysicalSeriesConstruction.specialize
 theorem exists_local_physical_pair_series [CompactSpace M] [T2Space M]
     (g auxiliary : Reference.Draft.Metric n M) (A : BufferedScalarAtlas ι n M) :
     ∃ price : ℝ, 0 < price ∧ LocalPhysicalSeriesConstruction S L g auxiliary A price := by
-  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{w,t} g auxiliary A
+  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{u,v,w,t} g auxiliary A
   exact ⟨price, hprice, UniformLocalPhysicalSeriesConstruction.specialize (S := S) (L := L) works⟩
 
 /-- For an arbitrary compact smooth source choose the finite physical atlas
@@ -442,9 +447,9 @@ theorem exists_atlas_uniform_local_physical_pair_series.{wS,wL} [CompactSpace M]
     (g auxiliary : Reference.Draft.Metric n M) :
     ∃ (I : Finset M) (A : BufferedScalarAtlas I n M) (price : ℝ),
       (∀ i z, |A.cutoff i z| ≤ 1) ∧ 0 < price ∧
-        UniformLocalPhysicalSeriesConstruction.{wS,wL} g auxiliary A price := by
+        UniformLocalPhysicalSeriesConstruction.{u,u,wS,wL} g auxiliary A price := by
   obtain ⟨I, A, cutoff⟩ := exists_unit_bufferedScalarAtlas (n := n) (M := M)
-  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{wS,wL} g auxiliary A
+  obtain ⟨price, hprice, works⟩ := exists_uniform_local_physical_pair_series.{u,u,wS,wL} g auxiliary A
   exact ⟨I, A, price, cutoff, hprice, works⟩
 
 /-- The fixed-space specialization with an automatically chosen buffered atlas. -/
@@ -454,7 +459,7 @@ theorem exists_atlas_local_physical_pair_series [CompactSpace M] [T2Space M]
       (∀ i z, |A.cutoff i z| ≤ 1) ∧ 0 < price ∧
         LocalPhysicalSeriesConstruction S L g auxiliary A price := by
   obtain ⟨I, A, price, cutoff, hprice, works⟩ :=
-    exists_atlas_uniform_local_physical_pair_series.{w,t} g auxiliary
+    exists_atlas_uniform_local_physical_pair_series.{u,w,t} g auxiliary
   exact ⟨I, A, price, cutoff, hprice,
     UniformLocalPhysicalSeriesConstruction.specialize (S := S) (L := L) works⟩
 
