@@ -8,6 +8,8 @@ import CriticalEmbedding.SignedPencils.P03.DefinitePolynomialElection
 import CriticalEmbedding.SignedPencils.P03.SignedGroupStepFromPoint
 import CriticalEmbedding.SignedPencils.P03.IntrinsicCubicRank
 import CriticalEmbedding.SignedPencils.P03.WeakRankOpenElection
+import CriticalEmbedding.SignedPencils.P03.CubicBadSheetElection
+import CriticalEmbedding.SignedPencils.P03.CubicGoodSheetOpen
 import CriticalEmbedding.SignedPencils.P03.NormalizedCubicFrames
 import CriticalEmbedding.SignedPencils.P04.PhysicalCubicElection
 import CriticalEmbedding.SignedPencils.P04.OpenedMaterialPhase
@@ -15,6 +17,8 @@ import CriticalEmbedding.SignedPencils.P04.ActualCubicShapeDerivative
 import CriticalEmbedding.SignedPencils.P04.PhysicalShapeContinuation
 import CriticalEmbedding.SignedPencils.P04.PhysicalShapePhaseWindow
 import CriticalEmbedding.SignedPencils.P04.ReferenceLeadingCubic
+import CriticalEmbedding.SignedPencils.P04.PhysicalShapeSpectralTime
+import CriticalEmbedding.SignedPencils.P04.NormalizedStressTransport
 
 /-!
 # Signed-pencil mainline

@@ -40,7 +40,7 @@ theorem metricRowRightInverse_smooth (metric : S ≃L[ℝ] StrongDual ℝ S)
   have hi := (metricRowGram_isInvertible metric hm C hC).contDiffAt_map_inverse.comp C hG.contDiffAt
   exact contDiffAt_const.clm_comp (hT.contDiffAt.clm_comp hi)
 
-private theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+theorem fullShapeJetTable_smooth {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V)
     (C : Y → S →L[ℝ] N) (D : Y → V →L[ℝ] S →L[ℝ] N)

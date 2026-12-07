@@ -27,7 +27,7 @@ def materialStressCoordinates {W : Type*} [NormedAddCommGroup W] [InnerProductSp
   (e.dualBasis.equivFun.symm.trans LinearMap.toContinuousLinearMap).trans
     (InnerProductSpace.toDual ℝ W).symm.toContinuousLinearEquiv.toLinearEquiv
 
-private theorem materialStressCoordinates_as_row
+theorem materialStressCoordinates_as_row
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (L : Submodule ℝ H) (e : Basis κ ℝ L) (a : κ → ℝ) :
     InnerProductSpace.toDual ℝ H (materialStressCoordinates e a : H) =
