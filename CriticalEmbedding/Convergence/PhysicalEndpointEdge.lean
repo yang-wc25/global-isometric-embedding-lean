@@ -30,7 +30,6 @@ local notation "State" => PhysicalIterationState (n := n) (M := M)
 variable {A : BufferedScalarAtlas ι n M} {c : ι → X} {s : {r : ℝ // 0 < r}} {hs : (s : ℝ) ≤ 1}
   {B : ℕ → TransferBlock} {g : Reference.Draft.Metric n M} {Fstar : M → Y} {μ : ℝ} {r : ℕ}
   {β threshold : ℕ → ℝ} {ρ : ℝ} {p q : State}
-local notation "G" => TransferAtlas.ofBufferedScalarAtlas A c s hs
 
 /-- Take a partition chart covering the given point. In that chart the
 germ is the actual velocity composed with the inverse native chart. Its
@@ -38,7 +37,8 @@ zeroth and all requested higher jet prices are fields of the same step. -/
 noncomputable def PhysicalFiniteStep.movingVelocityGerm
     (op : PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
     (grade : (B (r+1)).grade = Checks.outputGrade (blockExponent (r+1))) (x : M) :
-    Endpoint.MovingVelocityGerm A.chart A.observationBody (μ • ((s : ℝ) • PhysicalIterationState.move p q))
+    Endpoint.MovingVelocityGerm (n := n) (N := criticalDim n) (M := M)
+      A.chart A.observationBody (μ • ((s : ℝ) • PhysicalIterationState.move p q))
       s μ r p.amplitude (B r).velocityPrice (β r) x := by
   classical
   let i := Classical.choose (A.native_windows_cover c s x)
@@ -47,9 +47,10 @@ noncomputable def PhysicalFiniteStep.movingVelocityGerm
   let y := ob x
   have hx : x ∈ ob.source := cover.1
   have hy : y ∈ A.observationSet c s i := A.native_window_subset_cutoff c s hs i (subset_closure cover.2)
-  let V := PhysicalIterationState.move p q
+  let V : M → Y := PhysicalIterationState.move p q
   let u := V ∘ (ob.symm : X → M)
   have region : c i + (s : ℝ) • y ∈ tsupport (A.cutoff i) := by
+    change y ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hy
     rwa [nativeOuterCutoff_tsupport] at hy
   have member : x ∈ A.observationBody i :=
     ⟨c i + (s : ℝ) • y,region,ob.left_inv hx⟩
@@ -74,9 +75,10 @@ noncomputable def PhysicalFiniteStep.localPhysicalPairEdge
     (op : PhysicalFiniteStep A c s hs B g Fstar ((s : ℝ)*μ) β threshold ρ r p q)
     (hμ : μ ≠ 0) (grades : ∀ j, (B j).grade = Checks.outputGrade (blockExponent j))
     (heps : (B r).ε = blockExponent r/2048) (hβ0 : 0 ≤ β r) (hβ : 2*β r ≤ blockExponent r/4096) :
-    Endpoint.LocalPhysicalPairEdge A (B r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
+    Endpoint.LocalPhysicalPairEdge (n := n) (M := M)
+      A (B r) g Fstar ((s : ℝ) • p.position) ((s : ℝ) • q.position)
       ((s : ℝ) • PhysicalIterationState.move p q) r c s hs μ p.amplitude (B r).velocityPrice (β r) := by
-  let V := PhysicalIterationState.move p q
+  let V : M → Y := PhysicalIterationState.move p q
   have hV : ContMDiff IM IY ∞ V := p.move_smooth q
   have hm : (B r).grade ≤ (B (r+1)).grade := by rw [grades,grades]; exact physicalOutputGrade_mono r
   have decay := operation_decay_powers p.positive p.small.le hβ0 hβ op.input.2
@@ -96,8 +98,9 @@ noncomputable def PhysicalFiniteStep.localPhysicalPairEdge
     u_le_one := p.width_le_one
     v_pos := q.width_pos
     ratio := ratio
-    source := TransferSourceTables.change_units G (B r) g Fstar p.position s hs hμ p.width_pos.le
-      (op.input.1.sourceTables G (B r))
+    source := TransferSourceTables.change_units (TransferAtlas.ofBufferedScalarAtlas A c s hs)
+      (B r) g Fstar p.position s hs hμ p.width_pos.le
+      (op.input.1.sourceTables (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r))
     germs := op.movingVelocityGerm (grades (r+1))
     comparison := ?_ }
   · exact (congrArg (fun W : M → Y => (s : ℝ) • W) (p.install q)).trans (smul_add _ _ _)
@@ -105,8 +108,10 @@ noncomputable def PhysicalFiniteStep.localPhysicalPairEdge
     obtain ⟨i,hx,hw⟩ := A.native_windows_cover c s x
     have hy := A.native_window_subset_cutoff c s hs i (subset_closure hw)
     let ob := A.nativeCharts c s i
-    have native := (op.correction i (ob x) hy).current G (B r) hm
-    have physical := TransferCorrectionAt.change_units G (B r) g Fstar p.position V hV s hs hμ
+    have native := (op.correction i (ob x) hy).current
+      (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) hm
+    have physical := TransferCorrectionAt.change_units
+      (TransferAtlas.ofBufferedScalarAtlas A c s hs) (B r) g Fstar p.position V hV s hs hμ
       p.amplitude p.width q.width q.width_pos.le ob (ob x) native
     have hb : 0 < p.width*p.amplitude^(B r).ε := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
     exact ⟨i,hx,hy,(transferCorrectionAt_iff_physicalPair A c s hs (B r) g Fstar ((s : ℝ) • p.position)

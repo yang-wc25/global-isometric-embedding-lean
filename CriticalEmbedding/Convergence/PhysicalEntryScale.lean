@@ -245,14 +245,15 @@ theorem exists_prepriced_physicalEntry (A : BufferedScalarAtlas ι n M) (b : ℕ
   have cost : installationErrorCharge μ slope error m ≤ η := initialStageTolerance_charge slope m hη.le hμ hslope
   have nonneg : 0 ≤ installationErrorCharge μ slope error m :=
     Finset.sum_nonneg (fun i hi ↦ mul_nonneg (sq_nonneg _) (err i (Finset.mem_range.mp hi)))
+  have pair : η + installationErrorCharge μ slope error m ≤ η + η := add_le_add (le_refl η) cost
   have paid : (η + installationErrorCharge μ slope error m) * B^2 ≤ h := by
-    apply (mul_le_mul_of_nonneg_right (add_le_add_left cost η) (sq_nonneg B)).trans
+    apply (mul_le_mul_of_nonneg_right pair (sq_nonneg B)).trans
     exact (mul_le_mul_of_nonneg_left ((sq_le_sq₀ hB.le hP.le).mpr (le_max_right _ _))
       (add_nonneg hη.le hη.le)).trans_eq amount
   refine ⟨?_, entrance h hp (hhalf.trans_lt (by norm_num)) hentry F debit slope error m J μ η
     grade smooth hμ hslope hη.le err paid start stages⟩
   exact physical_half_relative_of_divided g (F m) hμ hμ1 (add_nonneg hη.le nonneg)
-    ((add_le_add_left cost η).trans (doubled.trans hhalf))
+    (pair.trans (doubled.trans hhalf))
     (fun x p ↦ installed_terminal_diagonal g F debit slope error m hμ hslope x p (start x p)
       (fun i hi ↦ stages i hi x p))
 

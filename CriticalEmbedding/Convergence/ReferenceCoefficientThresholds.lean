@@ -141,7 +141,9 @@ theorem nativeReferenceMap_smooth (A : BufferedScalarAtlas ι n M) (c : ι → X
   have target := nativeOuterCutoff_support_in_chart (A.supportCutoff a) (c a) s hz
   have coordinate := contMDiffAt_symm_of_mem_maximalAtlas
     (nativeChart_mem_maximalAtlas (A.smoothChart a) (c a) s) target
-  exact ((hstar.contMDiffAt.comp z coordinate).contDiffAt).const_smul _
+  have regular : ContDiffAt ℝ ∞ (Fstar ∘ ((A.nativeCharts c s a).symm : X → M)) z :=
+    (hstar.contMDiffAt.comp z coordinate).contDiffAt
+  exact regular.const_smul ((s : ℝ)⁻¹)
 
 /-- Book the later block's first-array coefficient table on this same fixed
 reference and fixed physical scale. The low first-array entries are not

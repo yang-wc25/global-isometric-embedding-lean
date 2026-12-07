@@ -66,7 +66,15 @@ private theorem injective_entryMap_of_floor (μ : ℝ) (f : X → Y) (N : Fin q 
   apply (bilinearEntries_injective n).comp
   intro p t heq
   have hz := hfloor (p-t)
-  rw [map_sub,heq,sub_self,norm_zero] at hz
+  have hzero : normalRowSynthesis μ f N y (p-t) = 0 := by
+    rw [map_sub, heq]
+    apply ContinuousLinearMap.ext
+    intro u
+    apply ContinuousLinearMap.ext
+    intro v
+    change normalRowSynthesis μ f N y t u v - normalRowSynthesis μ f N y t u v = 0
+    exact sub_self _
+  rw [hzero,norm_zero] at hz
   apply sub_eq_zero.mp
   apply norm_eq_zero.mp
   by_contra hne
@@ -120,6 +128,7 @@ theorem exists_physical_comparison_row_floor (A : BufferedScalarAtlas ι n M) (g
   have hfirst (z : X) (hz : z ∈ O) : fderiv ℝ f z ∈ firstJets B a := by
     have hcut := hsub hz
     have hphys : c i + (s : ℝ) • z ∈ tsupport (A.cutoff i) := by
+      change z ∈ tsupport (nativeOuterCutoff (A.cutoff i) (c i) s) at hcut
       rwa [nativeOuterCutoff_tsupport] at hcut
     exact firsts F hF herr i (c i) s z hphys
   have native := shape m s μ hμ hμ1 b A.radius hb A.radius_pos hbτ ι G.part G.chart G.maximal
@@ -159,7 +168,7 @@ theorem physicalComparison_contMDiff (A : BufferedScalarAtlas ι n M) (s : {r : 
     A.part A.smoothChart A.subordinate A.smoothCutoff A.compactCutoff A.supportCutoff hW
   exact hF.add ((show ContDiff ℝ ∞ (fun v : Y => ((s : ℝ)*μ) • v) from contDiff_id.const_smul _).contMDiff.comp hfirst)
 
-variable [BoundarylessManifold IM M]
+variable [BoundarylessManifold 𝓘(ℝ,E n) M]
 
 /-- Given the real row injectivity and immersion, the full normal columns
 test the kernel of the actual second form. There is no chosen complement

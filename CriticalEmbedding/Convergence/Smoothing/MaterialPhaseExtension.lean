@@ -62,7 +62,7 @@ theorem exists_material_scalar_extension (e : OpenPartialHomeomorph M X)
   have native := (same z (inChart hz.2)).eq_of_nhds
   change f z = Φ (e.symm z) at native
   rw [← native]
-  simp only [f,oneW z hz.1,one_smul]
+  simp only [f,oneW hz.1,one_smul]
 
 /-- The data of one original scalar phase. Its body is the actual region
 whose values and derivatives must survive globalization. -/

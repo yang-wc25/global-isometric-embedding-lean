@@ -164,7 +164,7 @@ def fourierCellPrimaryPalette (L : Site) (U : Weight) (P : MixedPrimaryCover L U
   exact ((Finset.univ : Finset (Fin U.weight.count)).filter (fun a ↦
     ∃ z ∈ O, (L.chart b).symm z ∈ (L.chart (P.source a)).symm '' P.body a)).image P.primary
 
-private theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree : ℕ) (b : ι) (z : X)
+theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree : ℕ) (b : ι) (z : X)
     (ancestry : ∀ a, (L.chart b).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) →
       W.label a ∈ integerPrimaryWords p degree) (u : X) :
     IntegerVelocityWordsAt (W.carriers (L.phase b) (L.wavelength b)) p degree (L.chart b) z u :=
@@ -175,7 +175,7 @@ private theorem grid_velocities (L : Site) (W : Weight) (p : Finset κ) (degree 
 /-- For an actually installed second or third slot, a nonzero character
 comes from one of the two signed rows tested somewhere on this very
 cell. Its ancestry follows from the physical lower velocities. -/
-private theorem grid_returned_label (L : Site) (W A B C : Weight) (i : Fin 3) (p : Finset κ)
+theorem grid_returned_label (L : Site) (W A B C : Weight) (i : Fin 3) (p : Finset κ)
     (b : ι) (O : Set X) (uses : PhysicalReturnUsesSource (W.carriers (L.phase b) (L.wavelength b))
       (L.chart b) O (L.forcing A B C i b))
     (one : ∀ y ∈ O, ∀ u, IntegerVelocityWordsAt (A.carriers (L.phase b) (L.wavelength b)) p 1 (L.chart b) y u)
