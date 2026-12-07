@@ -2008,3 +2008,48 @@ source. The only MTJ request remains the original six-head upstream
 failure 7488626906, before the module or its queries. The unchanged
 ancestor repair obligations, 22 earlier accepted nodes and OPEN main
 theorem/whole-build status remain in force.
+
+## MTJ1 next interface: the same selected material cell on a physical slice
+
+Issue 3 comment 7493989021 freezes the complete two heads in
+original_cell_slice_extension of this existing dependencies.json:
+exists_sliced_markedCellAngularField and
+exists_growing_primary_of_sliced_marked_cell. The twenty-export source
+remains unchanged by this freeze.
+
+A's shared full-direction cover uses a material parameter containing the
+physical point and the reference kernel direction. Its selected cell
+therefore has a different material-parameter type from C's existing
+physical-only field constructor. The new consumer uses the same original
+cell, slicing that parameter by phi. At a selected zeta=(x0,omega), use
+phi(x)=(x,omega), retaining that omega rather than replacing it by the
+cell center's direction. The new field gives exact guard, right, left
+and Hessian identities. Existing native_ground_sample_metric handles the
+original fixed positive auxiliary metric versus D.metric at each actual
+point; it does not require them to be equal.
+
+The companion whole producer takes that same cell on an actual open
+works window, the original compact angular body, original Haar law and
+positive cap. It chooses one T, epsilon and a0<=cap before later centers,
+angles, weights and Jacobians. T.parameters membership is limited to
+width in Icc 0 1; its full original mark identity is for all real widths,
+as supplied by the existing growing-primary seed. This distinction pays
+the actual unit-coefficient identity, while preserving the original
+cutoff, zero grades, original angle section and complete physical
+covectors. No new cell or original raw election is performed.
+
+Anchor-only works supplies section continuity at the anchor. Carrying
+works and its original spectral certificates across the full open window
+requires actual pointwise works there. The original A cover can supply
+it after three independent strict margins for the material parameter,
+actual row and actual row derivative. A weak boundary inequality alone
+is not an open-neighborhood argument, and closeness of row values does
+not give closeness of their derivatives.
+
+The only additional direct import is NativeAngularGround. Its eleven
+new Endpoint dependencies were followed to fifteen checked old import
+frontiers, without a back-edge into MTJ or the later C selected/mean
+modules. Original agents divide the field, growing-primary/fiber result
+and real affine-body window proof. No code acceptance or theorem closure
+is inferred from this freeze; the earlier native blockers and OPEN main
+theorem status remain unchanged.

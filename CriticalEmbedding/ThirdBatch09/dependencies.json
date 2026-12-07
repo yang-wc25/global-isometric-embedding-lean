@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements twenty canonical exports, including actual Gram/whole-column positivity and one finite signed product menu preserving every selected original candidate law, mark and full covector. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements twenty canonical exports, including actual Gram/whole-column positivity and one finite signed product menu preserving every selected original candidate law, mark and full covector. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. Two whole same-selected-cell slice/growing-primary interfaces are frozen; their bodies and native checks remain pending.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -3441,6 +3441,98 @@
           "unchanged": "The old nineteen-export 1136-line body, its imports and all options remain byte-for-byte unchanged.",
           "native_status": "Not compiled; no new acceptance or native attempt."
         }
+      },
+      "original_cell_slice_extension": {
+        "status": "Complete two-head interface and DAG frozen before bodies; canonical twenty-export source is unchanged.",
+        "claim_comment": 7493989021,
+        "reuse_ref": "e79deb67a939a96952bd7a5dfc4c24aa82e92f32",
+        "public_names": [
+          "CriticalEmbedding.Endpoint.NormalMeanChart.exists_sliced_markedCellAngularField",
+          "CriticalEmbedding.Endpoint.NormalMeanChart.exists_growing_primary_of_sliced_marked_cell"
+        ],
+        "public_lean_interfaces": [
+          "open CriticalEmbedding.SignedPencils.P04 in\ntheorem NormalMeanChart.exists_sliced_markedCellAngularField\n    {n k r : ℕ} {M A P K κ : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n    [Fintype κ] [DecidableEq κ]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    (D : NormalMeanChart S k F e σ) (basis : Module.Basis (Fin n) ℝ (E n))\n    (metric₀ : S ≃L[ℝ] StrongDual ℝ S) (hmetric₀ : ∀ q : S, q ≠ 0 → 0 < metric₀ q q)\n    (C₀ : S →L[ℝ] E k) (dC₀ : E n →L[ℝ] S →L[ℝ] E k)\n    (s : NativeCubicCenter r D.stress metric₀ basis C₀ dC₀ P K κ)\n    (c : NativeMarkedCell r A P (E n) S (E k) (Fin n))\n    (opened : IsOpen c.guard) (smooth : c.smoothOnGuard)\n    (O : Set (E n)) (hO : IsOpen O) (inDomain : O ⊆ D.domain)\n    (φ : E n → A) (hφ : ContDiffOn ℝ ∞ φ O) (x₀ : E n) (hx₀ : x₀ ∈ O)\n    {μ : Measure (NativeMarkSource r c.d)} {support : Set (NativeMarkSource r c.d)}\n    (works : c.works D.stress metric₀ basis s μ support\n      (φ x₀,(D.row x₀,fderiv ℝ D.row x₀))) :\n    let raw := fun x : E n ↦ (φ x,(D.row x,fderiv ℝ D.row x))\n    let inc := fun p : E n × NativeMarkSource r c.d ↦ (raw p.1,p.2)\n    ∃ G : NativeAngularField D basis (fderiv ℝ D.row)\n        (fun p ↦ s.chart (1,c.angle (inc p))) (x₀,c.sectionPoint (raw x₀)),\n      G.guard = (Prod.fst ⁻¹' O) ∩ inc ⁻¹' c.guard ∧\n      G.right = c.right ∘ inc ∧ G.left = c.left ∘ inc ∧ G.hessian = c.hessian ∘ inc",
+          "open CriticalEmbedding.SignedPencils.P04 GaussianPrimary in\nopen scoped NNReal ENNReal in\ntheorem NormalMeanChart.exists_growing_primary_of_sliced_marked_cell\n    {n k r : ℕ} {M A P K κ : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]\n    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]\n    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]\n    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n    [Fintype κ] [DecidableEq κ]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    (D : NormalMeanChart S k F e σ) (basis : Basis (Fin n) ℝ (E n))\n    (metric₀ : S ≃L[ℝ] StrongDual ℝ S) (hmetric₀ : ∀ q : S, q ≠ 0 → 0 < metric₀ q q)\n    (C₀ : S →L[ℝ] E k) (dC₀ : E n →L[ℝ] S →L[ℝ] E k)\n    (s : NativeCubicCenter r D.stress metric₀ basis C₀ dC₀ P K κ)\n    (c : NativeMarkedCell r A P (E n) S (E k) (Fin n)) (opened : IsOpen c.guard)\n    (smooth : c.smoothOnGuard) (cap : ℝ) (hcap : 0 < cap) (hscale : cap ≤ c.scale)\n    (μ : Measure (NativeMarkSource r c.d)) [μ.IsAddHaarMeasure]\n    (L : Set (NativeMarkSource r c.d)) (compact : IsCompact L)\n    (O : Set (E n)) (hO : IsOpen O) (inDomain : O ⊆ D.domain)\n    (φ : E n → A) (hφ : ContDiffOn ℝ ∞ φ O) (x₀ : E n) (hx₀ : x₀ ∈ O)\n    (works : ∀ x ∈ O, c.works D.stress metric₀ basis s μ L (φ x,(D.row x,fderiv ℝ D.row x)))\n    (coord : E n ≃L[ℝ] (Fin n → ℝ)) (χ : E n → ℝ)\n    (hc : HasCompactSupport χ) (sc : ContDiff ℝ ∞ χ)\n    (amp : E n × NativeMarkSource r c.d → ℝ) :\n    let raw := fun x : E n ↦ (φ x,(D.row x,fderiv ℝ D.row x))\n    let inc := fun p : E n × NativeMarkSource r c.d ↦ (raw p.1,p.2)\n    ContDiffOn ℝ ∞ amp ((Prod.fst ⁻¹' O) ∩ inc ⁻¹' c.guard) →\n    ∃ T : GrowingPrimaryMenu (Fin 1) (ℝ × (E n × NativeMarkSource r c.d)) n,\n      ∃ ε > 0, ∃ a₀ > 0, a₀ ≤ cap ∧ T.cutoff = χ ∧\n      (∀ j, T.grade j = 0 ∧ ∀ l, T.powers j l = 0) ∧\n      ∀ x ∈ Metric.ball x₀ ε, ∃ inside : x ∈ O,\n        c.works D.stress metric₀ basis s μ L (raw x) ∧\n        ∀ a ∈ Ioc (0:ℝ) a₀,\n          let p := fun θ : NativeMarkSource r c.d ↦ (x,c.sectionPoint (raw x)+a • θ)\n          let t := fun θ : NativeMarkSource r c.d ↦ inc (p θ)\n          let ξ := fun θ : NativeMarkSource r c.d ↦ s.chart (1,c.angle (t θ))\n          (∀ θ ∈ L, (∀ d ∈ Icc (0:ℝ) 1, (d,p θ) ∈ T.parameters) ∧\n            ∀ d : ℝ, T.mark (d,p θ) = ⟨d,amp (p θ),ξ θ,\n              markHessianForm (c.hessian (t θ)) coord Complex.imCLM,\n              markHessianForm (c.hessian (t θ)) coord Complex.reCLM,\n              fun _ ↦ D.groundVector x (ξ θ) (c.right (t θ) 0),\n              fun _ ↦ D.groundVector x (ξ θ) (c.right (t θ) 1)⟩) ∧\n          ∀ (weight : L → ℝ≥0), Continuous weight → ∀ (scalar : L → ℝ), Continuous scalar →\n          ∀ {dim : ℕ} (frame : (D.row x).ker ≃L[ℝ] E dim) (J : ℝ),\n            let law := (compactMaterialHaar L μ).withDensity (fun θ ↦ (weight θ : ℝ≥0∞))\n            let mark := fun θ : L ↦ D.complexColumnMark x (ξ θ.val)\n              (c.right (t θ.val) 0) (c.right (t θ.val) 1)\n              (J*nativeGaussianMass (markHessianForm (c.hessian (t θ.val)) coord Complex.imCLM)*scalar θ)\n            ∃ (P₀ : PhysicalMeanMenu D x (inDomain inside) L) (j : Fin P₀.count),\n              P₀.dim = dim ∧ HEq P₀.coordinates frame ∧\n              P₀.law j = law ∧ P₀.mark j = mark ∧ P₀.column j = D.primaryColumn x law mark"
+        ],
+        "new_direct_import": "CriticalEmbedding.Endpoint.NativeAngularGround",
+        "actual_gap": "A's original one full-direction sampling cover can select NativeMarkedCell with material ambient X times reference kernel. C's existing markedCellAngularField accepts material ambient X, while its existing growing producer selects another cell. The new consumer retains the original selected cell by an explicit smooth slice.",
+        "dag": [
+          {
+            "id": "MTJ1.SLICE.FIELD",
+            "depends": [
+              "D.rowSmooth and its derivative",
+              "original cell smoothOnGuard and works at anchor",
+              "native_ground_sample_metric"
+            ],
+            "goal": "Pull the original actual raw jet and source angle back along phi on one physical open set. Construct the original NativeAngularField type with exact guard, right, left and Hessian functions; translate only the auxiliary metric using the existing sample identity."
+          },
+          {
+            "id": "MTJ1.SLICE.PRIMARY",
+            "depends": [
+              "MTJ1.SLICE.FIELD",
+              "NativeAngularField.exists_ground_growing_primary"
+            ],
+            "goal": "Obtain one original growing primary menu for the same sliced field and supplied amplitude/cutoff; retain the seed identity for all real widths."
+          },
+          {
+            "id": "MTJ1.SLICE.WINDOW",
+            "depends": [
+              "original works at each x in O",
+              "sectionPoint continuity at the actual anchor",
+              "exists_native_affine_body_scale"
+            ],
+            "goal": "Choose epsilon and a0 before all later x, angles and laws; a0 is at most the original positive cap and therefore c.scale. Keep the original cell's works at every admitted physical point."
+          },
+          {
+            "id": "MTJ1.SLICE.FIBER",
+            "depends": [
+              "MTJ1.SLICE.WINDOW",
+              "NativeAngularField.fiberMenu",
+              "NativeAngularField.fiberMenu_column"
+            ],
+            "goal": "Use the same original Haar law, weight, scalar, Jacobian, original frame and full mark to produce the same original one-slot fiber menu and complete covector identity."
+          }
+        ],
+        "roles": {
+          "reuse_bridge": "Write the exact sliced NativeAngularField and its four function identities.",
+          "proof": "Write the complete same-cell growing-primary and original fiber-menu consumer.",
+          "audit": "Write the shared actual section/affine compact-body window proof fragment and retain all independent source tolerances."
+        },
+        "import_check": {
+          "new_project_files": [
+            "CriticalEmbedding/Endpoint/NativeAngularGround.lean",
+            "CriticalEmbedding/Endpoint/SpatialPrimaryQuadrature.lean",
+            "CriticalEmbedding/Endpoint/SpatialLatticeQuadrature.lean",
+            "CriticalEmbedding/Endpoint/PrimaryCarrierJetBudget.lean",
+            "CriticalEmbedding/Endpoint/PhysicalPrimaryCovector.lean",
+            "CriticalEmbedding/Endpoint/PrimaryGaussianRecursion.lean",
+            "CriticalEmbedding/Endpoint/PhysicalHermiteTransport.lean",
+            "CriticalEmbedding/Endpoint/PrimaryGaussianTransport.lean",
+            "CriticalEmbedding/Endpoint/GaussianPacketBounds.lean",
+            "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+            "CriticalEmbedding/Endpoint/PrimaryCovectorCutoff.lean"
+          ],
+          "old_frontier_count": 15,
+          "unread_new_leaves": 0,
+          "back_edge_to_MTJ": false,
+          "method": "Actual recursive import edges, stopping at checked old-root paths. The large NativeSpectralSampling/Correction.SpectralSampling branch was confirmed already present through the old polarization root; incomplete search results were not treated as a proof."
+        },
+        "true_inputs": [
+          "The original cell, center, auxiliary positive metric and source support remain fixed, with nominal C0/dC0 independent of the actual current row/derivative.",
+          "The slice is smooth only on the original physical open observation set, which lies in D.domain.",
+          "The second head retains actual works at every point of that open set. Anchor-only works is not silently promoted to a neighborhood.",
+          "The positive cap is the original purchased bound, such as the shared rho; smaller a0 retains its original signed-angle range.",
+          "No new raw election, ambient dimension count, metric approximation or hidden derivative proximity is asserted."
+        ],
+        "actual_A_consumer": "At selected marked zeta=(x0,omega), fix its original cell index and set phi(x)=(x,omega). To obtain works on O, keep zeta and that index fixed in the original hcell inequality; use three separate strict center margins and continuity for parameter, actual row and actual row derivative. Alternatively consume an actual preexisting O certificate.",
+        "width_quantifiers": "Membership in T.parameters is only claimed for real width in Icc 0 1. The seed identity T.mark is retained for every real width, paying the genuine coefficientsOfGrowing identity requirement without a false neighborhood inference from Icc.",
+        "remaining_inputs": [
+          "Actual raw mark/dataId identity for the later source constructor",
+          "Same material parameter map, placement, Jacobian and original weight regularity",
+          "Actual full-direction coverage and finite selected common spatial window",
+          "Early uniform family prices, support/guard assembly and the endpoint chain"
+        ],
+        "native_status": "No body or compile result yet for these two heads. Expanded MTJ still has only its original failed six-export run; no accepted-node count changes."
       }
     }
   ],
