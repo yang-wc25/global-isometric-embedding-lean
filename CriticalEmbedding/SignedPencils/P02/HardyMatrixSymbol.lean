@@ -142,9 +142,12 @@ theorem sphereMatrixToeplitz_mul_sub_compact (hm : 0 < m)
   let Q : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T (B i j)
   let R : Matrix ι ι (sphereHardySpace m →L[ℂ] sphereHardySpace m) := fun i j => T ((A*B) i j)
   have hD (i j : ι) : IsCompactOperator ((P*Q-R) i j) := by
-    simp only [Matrix.sub_apply,Matrix.mul_apply,P,Q,R,map_sum,← Finset.sum_sub_distrib]
-    change (∑ k, T (A i k) * T (B k j) - T (A i k * B k j)) ∈
-      compactOperator (RingHom.id ℂ) _ _
+    let defect (k : ι) := T (A i k) * T (B k j) - T (A i k * B k j)
+    have entry : (P*Q-R) i j = ∑ k, defect k := by
+      change (P*Q) i j - T ((A*B) i j) = _
+      simp only [Matrix.mul_apply,P,Q,map_sum,defect,Finset.sum_sub_distrib]
+    rw [entry]
+    change (∑ k, defect k) ∈ compactOperator (RingHom.id ℂ) (sphereHardySpace m) (sphereHardySpace m)
     apply Submodule.sum_mem
     intro k _
     exact sphereToeplitz_mul_sub_compact hm (A i k) (B k j)
@@ -160,7 +163,8 @@ private theorem compact_sub_congr_right {H : Type*} [NormedAddCommGroup H] [Norm
 
 private theorem sphereMatrixToeplitz_inverse_defect (hm : 0 < m)
     (A B : Matrix ι ι C(HardySphere m, ℂ)) (h : A*B=1) :
-    IsCompactOperator (sphereMatrixToeplitz A * sphereMatrixToeplitz B - 1) :=
+    IsCompactOperator (sphereMatrixToeplitz A * sphereMatrixToeplitz B -
+      (1 : HardyVectorSpace m ι →L[ℂ] HardyVectorSpace m ι)) :=
   compact_sub_congr_right _ (sphereMatrixToeplitz (A*B)) 1
     ((congrArg (fun D : Matrix ι ι C(HardySphere m,ℂ) => sphereMatrixToeplitz D) h).trans
       sphereMatrixToeplitz_one) (sphereMatrixToeplitz_mul_sub_compact hm A B)
@@ -193,7 +197,8 @@ def operatorMatrixSymbol (U : HardySphere m → E →L[ℂ] E) (hU : Continuous 
       have h := (continuous_apply i).comp
         (b.equivFun.toContinuousLinearEquiv.continuous.comp
           (hU.clm_apply (continuous_const (y := b j))))
-      simpa only [Basis.equivFun_apply] using h⟩
+      change Continuous (fun z => (b.equivFun (U z (b j))) i) at h
+      simpa only [Module.Basis.equivFun_apply] using h⟩
 
 theorem operatorMatrixSymbol_comp (U V : HardySphere m → E →L[ℂ] E)
     (hU : Continuous U) (hV : Continuous V) :
@@ -205,7 +210,7 @@ theorem operatorMatrixSymbol_comp (U V : HardySphere m → E →L[ℂ] E)
   let b := Module.finBasis ℂ E
   rw [LinearMap.toMatrix_comp b b b (U z).toLinearMap (V z).toLinearMap]
   simp only [Matrix.mul_apply,ContinuousMap.sum_apply,ContinuousMap.mul_apply,operatorMatrixSymbol,
-    ContinuousMap.coe_mk]
+    ContinuousMap.coe_mk,b]
 
 theorem operatorMatrixSymbol_one :
     operatorMatrixSymbol (fun _ : HardySphere m => (1 : E →L[ℂ] E)) continuous_const = 1 := by

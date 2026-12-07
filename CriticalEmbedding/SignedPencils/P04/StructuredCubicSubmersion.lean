@@ -77,9 +77,10 @@ def cubicStructuredReading : RawPhysicalCubic →L[ℝ] CubicStructuredTarget :=
       unfold contractionStructuredTarget
       rw [contractionReadings_smul]
       apply Prod.ext
-      · rfl
-      · funext i
-        fin_cases i <;> rfl }
+      · funext j k
+        simp [symmetricCubicEntries,Complex.real_smul,Complex.mul_re]
+      · funext i j k
+        fin_cases i <;> simp [alternatingCubicEntries,Complex.real_smul,Complex.mul_re,Complex.mul_im] }
 
 theorem cubicStructuredReading_surjective : Function.Surjective cubicStructuredReading := by
   rintro ⟨S,A⟩

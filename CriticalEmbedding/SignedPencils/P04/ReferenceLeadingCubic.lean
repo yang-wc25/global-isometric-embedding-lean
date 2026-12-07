@@ -101,15 +101,15 @@ theorem reference_spray_rows_compute_cubic_shape_derivative
           (mode x (b₁ (recv i) l) Q + mode x (b₂ (recv i) l) Q + mode x (b₁ (recv i) l + b₂ (recv i) l) Q)) ∧
       (∀ x (Q : (stressBundleCore I M).Fiber (foot x)) l, ρ x l Q = mask l x * sq (foot x) (slow (b₀ l)) Q) ∧
       ∀ (x : X) (j : U ≃ₗ[ℝ] (stressBundleCore I M).Fiber (foot x)) (inj : W →L[ℝ] N) (vel : Fin o → W),
-        let β := fun l => mfderiv I 𝓘(ℝ) (slow (b₀ l)) (foot x)
-        let A := residualShapeDerivative (j.trans (stressFiberEquiv I M (foot x))) β (fun l => mask l x) inj vel
+        let β : Fin o → StrongDual ℝ E := fun l => mfderiv I 𝓘(ℝ) (slow (b₀ l)) (foot x)
+        let A := residualShapeDerivative (V := E) (j.trans (stressFiberEquiv I M (foot x))) β (fun l => mask l x) inj vel
         ∀ (v : TangentSpace I (foot x)) (Q : U), A v Q = ∑ l, (ρ x l (j Q) * β l v) • inj (vel l) := by
   intro slow sq mode
   obtain ⟨B,ρ,hBs,hρs,hB,hρ⟩ := referenceNormalSpray_exists_smooth_leading_held_masked_rows p q k m o O foot hfoot
     θ hθ Ψ hΨ φ hφ b₁ b₂ b₀ recv D z mask hD hz hm δ C₀ code
   refine ⟨B,ρ,hBs,hρs,hB,hρ,?_⟩
   intro x j inj vel β A v Q
-  let j' := j.trans (stressFiberEquiv I M (foot x))
+  let j' : U ≃ₗ[ℝ] SymmetricSquare E := j.trans (stressFiberEquiv I M (foot x))
   change residualShapeDerivative j' β (fun l => mask l x) inj vel v Q = _
   simp only [residualShapeDerivative,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smul_apply]

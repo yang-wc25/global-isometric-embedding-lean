@@ -35,7 +35,7 @@ def NativeMarkedCell.sampledStress {r : ℕ} (c : NativeMarkedCell r A P V S N �
 /-- On the prescribed compact Haar support all sampled angular points
 retain the same strict physical stress sign. The underlying frames and
 Hessian are the ones used for the Gaussian and the original Haar law. -/
-theorem exists_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
+theorem exists_smooth_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (C : Shape) (D : Jet) (s : NativeCubicCenter r j metric e C D P K κ)
@@ -43,13 +43,13 @@ theorem exists_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
     (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
-    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.constant ∧ IsOpen c.guard ∧
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
       ∃ η : ℝ, 0 < η ∧ η ≤ c.scale ∧
       ∀ y ∈ Metric.ball (((x,(C,D)):Raw),((s.stress:S),s.sign)) η,
         c.works j metric e s (μ c.d) (L c.d) y.1 ∧
         ∀ a : ℝ, 0 ≤ a → a ≤ η → ∀ t ∈ L c.d, η < c.sampledStress j s.chart y.1 y.2.1 y.2.2 a t := by
-  obtain ⟨c,hscale,hc,hG,δ,m,hδ,hm',hworks⟩ :=
-    exists_native_marked_stress_ball hr j metric hm e hdim C D s g x base hbase μ haar L hL
+  obtain ⟨c,hscale,hc,hG,hsmooth,δ,m,hδ,hm',hworks⟩ :=
+    exists_smooth_native_marked_stress_ball hr j metric hm e hdim C D s g x base hbase μ haar L hL
   let o : Raw := (x,(C,D))
   let y₀ := (o,((s.stress:S),s.sign))
   let Y := Raw × (S × ℝ)
@@ -87,7 +87,7 @@ theorem exists_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
   have hδ' : η ≤ δ := min_le_left _ _
   have he' : η ≤ ε/2 := (min_le_right _ _).trans (min_le_left _ _)
   have hm'' : η ≤ min m c.scale := (min_le_right _ _).trans (min_le_right _ _)
-  refine ⟨c,hc,hG,η,hη,hm''.trans (min_le_right _ _),?_⟩
+  refine ⟨c,hc,hG,hsmooth,η,hη,hm''.trans (min_le_right _ _),?_⟩
   intro y hy
   refine ⟨(hworks y (Metric.mem_ball.mpr ((Metric.mem_ball.mp hy).trans_le hδ'))).1,?_⟩
   intro b hb hbη t ht
@@ -97,6 +97,25 @@ theorem exists_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
     have hdist : dist b 0 ≤ η := by simpa only [Real.dist_eq,sub_zero,abs_of_nonneg hb] using hbη
     exact (max_le (Metric.mem_ball.mp hy).le hdist).trans_lt (he'.trans_lt (half_lt_self hε))
   exact (hm''.trans (min_le_left _ _)).trans_lt (hball hnear ⟨t,ht⟩)
+
+/-- The signed sampling window uses the same cell and source after
+forgetting its additional joint smoothness conclusion. -/
+theorem exists_native_sampled_stress_window {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C : Shape) (D : Jet) (s : NativeCubicCenter r j metric e C D P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.constant ∧ IsOpen c.guard ∧
+      ∃ η : ℝ, 0 < η ∧ η ≤ c.scale ∧
+      ∀ y ∈ Metric.ball (((x,(C,D)):Raw),((s.stress:S),s.sign)) η,
+        c.works j metric e s (μ c.d) (L c.d) y.1 ∧
+        ∀ a : ℝ, 0 ≤ a → a ≤ η → ∀ t ∈ L c.d, η < c.sampledStress j s.chart y.1 y.2.1 y.2.2 a t := by
+  obtain ⟨c,hconstant,hguard,_,η,hη,hscale,hworks⟩ :=
+    exists_smooth_native_sampled_stress_window hr j metric hm e hdim C D s g x base hbase μ haar L hL
+  exact ⟨c,hconstant,hguard,η,hη,hscale,hworks⟩
 
 /-- A finite material cover on which every admissible compact-source
 sample has the prescribed stress sign. The Gaussian correction applies
@@ -116,7 +135,39 @@ def NativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S 
             ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
               ρ < (c i).sampledStress j (s i.val).chart (p,(C,D)) σ a scale t
 
-theorem compact_native_sampled_stress_cover
+/-- The finite signed source retains smoothness of its actual frames,
+Hessian and angular map on each original guard. -/
+def SmoothNativeSignedSamplingCover (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (B : Set A) (C₀ : A → Shape) (D₀ : A → Jet) (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (L : B → ∀ d, Set (NativeMarkSource 96 d)) : Prop :=
+    ∃ l : B → StrongDual ℝ Cov, ∃ s : ∀ x : B, NativeCubicCenter 96 j metric e (C₀ x) (D₀ x) (l x).ker (l x).ker (Fin 96),
+      (∀ x : B, (s x).stress = τ x ∧ (s x).sign = sg x) ∧
+      ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell 96 A (l i.val).ker V S N ι,
+      ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+        ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+        (c i).smoothOnGuard ∧ ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
+        ∀ σ : S, ‖σ-(τ z:S)‖ ≤ ρ → ∀ a : ℝ, |a-sg z| ≤ ρ →
+          (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) ∧
+            ∀ scale : ℝ, 0 ≤ scale → scale ≤ ρ → ∀ t ∈ L i.val (c i).d,
+              ρ < (c i).sampledStress j (s i.val).chart (p,(C,D)) σ a scale t
+
+/-- Forget regularity without choosing new charts, stresses, source
+measures, compact supports or tolerance. -/
+theorem SmoothNativeSignedSamplingCover.toNativeSignedSamplingCover
+    {j : S ≃ₗ[ℝ] SymmetricSquare V} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {e : Basis ι ℝ V} {B : Set A} {C₀ : A → Shape} {D₀ : A → Jet}
+    {τ : ∀ x, (C₀ x).ker} {sg : A → ℝ}
+    {μ : B → ∀ d, Measure (NativeMarkSource 96 d)}
+    {L : B → ∀ d, Set (NativeMarkSource 96 d)}
+    (h : SmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L) :
+    NativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+  obtain ⟨l,s,hmark,centers,c,U,ρ,hρ,hcover,hcell⟩ := h
+  refine ⟨l,s,hmark,centers,c,U,ρ,hρ,hcover,?_⟩
+  intro i
+  obtain ⟨hU,hi,hscale,hconstant,hguard,_,hworks⟩ := hcell i
+  exact ⟨hU,hi,hscale,hconstant,hguard,hworks⟩
+
+theorem compact_smooth_native_sampled_stress_cover
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
@@ -127,13 +178,13 @@ theorem compact_native_sampled_stress_cover
     (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
     (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
     (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
-    NativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+    SmoothNativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
   classical
   letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
   choose l s hτ hsg _ _ using fun x : B =>
     InstalledCubicSuccess.exists_native_cubic_center j metric e (C₀ x) (D₀ x) hdim (τ x) (sg x) (elect x x.property)
-  choose c hconst hguard δ hδ hscale hwork using fun x : B =>
-    exists_native_sampled_stress_window (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
+  choose c hconst hguard hsmooth δ hδ hscale hwork using fun x : B =>
+    exists_smooth_native_sampled_stress_window (by decide) j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
   let T := Raw × (S × ℝ)
   let nom := fun x : B => (((x:A),(C₀ x,D₀ x)),((τ x:S),sg x))
   have hnom : Continuous nom := (continuous_subtype_val.prodMk
@@ -154,7 +205,7 @@ theorem compact_native_sampled_stress_cover
     let x := i.val
     have hsmall : ρ ≤ δ x/2 := hfloor x i.property
     have hδx : ρ ≤ δ x := hsmall.trans (half_le_self (hδ x).le)
-    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,?_⟩
+    refine ⟨hopen _,hx _,hδx.trans (hscale x),hconst _,hguard _,hsmooth _,?_⟩
     intro z hz p hp C hC D hD σ hσ a ha
     let y : T := ((p,(C,D)),(σ,a))
     have hdist : dist y (nom z) ≤ ρ := by
@@ -169,8 +220,28 @@ theorem compact_native_sampled_stress_cover
     obtain ⟨hphys,hfloor'⟩ := hwork x y (hcenter ▸ hy)
     exact ⟨hphys,fun a ha hρa t ht => hδx.trans_lt (hfloor' a ha (hρa.trans hδx) t ht)⟩
 
+/-- The original finite signed cover is obtained from its constructed
+smooth family by projection. -/
+theorem compact_native_sampled_stress_cover
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
+    (hc : ContinuousOn C₀ B) (hd : ContinuousOn D₀ B)
+    (τ : ∀ x, (C₀ x).ker) (sg : A → ℝ) (ht : ContinuousOn (fun x => ((τ x : (C₀ x).ker) : S)) B) (hs : ContinuousOn sg B)
+    (elect : ∀ x ∈ B, InstalledCubicSuccess j metric e (C₀ x) (D₀ x) (τ x) (sg x))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource 96 d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource 96 d)) (hL : ∀ x d, IsCompact (L x d)) :
+    NativeSignedSamplingCover j metric e B C₀ D₀ τ sg μ L := by
+  exact (compact_smooth_native_sampled_stress_cover j metric hm e hdim B hB C₀ D₀ hc hd
+    τ sg ht hs elect g base hbase μ haar L hL).toNativeSignedSamplingCover
+
 end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_native_sampled_stress_window
 
 #print axioms CriticalEmbedding.SignedPencils.P04.compact_native_sampled_stress_cover
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_sampled_stress_window
+#print axioms CriticalEmbedding.SignedPencils.P04.compact_smooth_native_sampled_stress_cover

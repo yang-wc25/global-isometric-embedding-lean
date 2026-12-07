@@ -37,7 +37,7 @@ def NativeMarkedCell.stressValue {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
 
 /-- The complete sampling/correction conclusion and a quantitative signed
 margin at every material, shape, derivative, stress and sign in one ball. -/
-theorem exists_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
+theorem exists_smooth_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
     (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
     (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
     (C : Shape) (D : Jet) (s : NativeCubicCenter r j metric e C D P K κ)
@@ -45,12 +45,12 @@ theorem exists_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
     (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
     (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
     (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
-    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧ c.smoothOnGuard ∧
       ∃ δ m : ℝ, 0 < δ ∧ 0 < m ∧
         ∀ y ∈ Metric.ball (((x,(C,D)):Raw),((s.stress:S),s.sign)) δ,
           c.works j metric e s (μ c.d) (L c.d) y.1 ∧ m < c.stressValue j s.chart y.1 y.2.1 y.2.2 := by
-  obtain ⟨c,hscale,hc,hG,ρ,hρ,hworks⟩ :=
-    exists_native_marked_cell hr j metric hm e hdim C D s g x base hbase μ haar L hL
+  obtain ⟨c,hscale,hc,hG,hsmooth,ρ,hρ,hworks⟩ :=
+    exists_smooth_native_marked_cell hr j metric hm e hdim C D s g x base hbase μ haar L hL
   let o : Raw := (x,(C,D))
   let w := (o,c.sectionPoint o)
   let y₀ := (o,((s.stress:S),s.sign))
@@ -73,7 +73,24 @@ theorem exists_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
     ((continuous_fst.continuousAt (x:=y₀)).preimage_mem_nhds (Metric.ball_mem_nhds o hρ)).and
       (hf.eventually (isOpen_Ioi.mem_nhds (half_lt_self hpos)))
   obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnear
-  exact ⟨c,hscale,hc,hG,δ,m,hδ,half_pos hpos,fun y hy => ⟨hworks _ (hball hy).1,(hball hy).2⟩⟩
+  exact ⟨c,hscale,hc,hG,hsmooth,δ,m,hδ,half_pos hpos,fun y hy => ⟨hworks _ (hball hy).1,(hball hy).2⟩⟩
+
+/-- The original stress margin is retained on this same smooth cell. -/
+theorem exists_native_marked_stress_ball {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C : Shape) (D : Jet) (s : NativeCubicCenter r j metric e C D P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
+      ∃ δ m : ℝ, 0 < δ ∧ 0 < m ∧
+        ∀ y ∈ Metric.ball (((x,(C,D)):Raw),((s.stress:S),s.sign)) δ,
+          c.works j metric e s (μ c.d) (L c.d) y.1 ∧ m < c.stressValue j s.chart y.1 y.2.1 y.2.2 := by
+  obtain ⟨c,hscale,hconstant,hguard,_,δ,m,hδ,hm',hworks⟩ :=
+    exists_smooth_native_marked_stress_ball hr j metric hm e hdim C D s g x base hbase μ haar L hL
+  exact ⟨c,hscale,hconstant,hguard,δ,m,hδ,hm',hworks⟩
 
 /-- Shrink the original native source at each marked stress *before*
 taking a finite subcover. The centers may live in different native
@@ -147,3 +164,5 @@ end CriticalEmbedding.SignedPencils.P04
 
 #print axioms CriticalEmbedding.SignedPencils.P04.exists_native_marked_stress_ball
 #print axioms CriticalEmbedding.SignedPencils.P04.elected_native_marked_stress_cover
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_native_marked_stress_ball

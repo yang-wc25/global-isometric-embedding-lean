@@ -46,7 +46,7 @@ theorem frozenCubicRows_mixed (X₀ : Submodule K W) (u : X) (b : Fin 2 → X)
 
 theorem finrank_le_frozenCubicRows_add [FiniteDimensional K X]
     (X₀ : Submodule K W) (u : X) (b : Fin 2 → X) :
-    finrank K (X₀ ⊓ (W.subtype.flip u).ker) ≤
+    finrank K ↥(X₀ ⊓ (W.subtype.flip u).ker : Submodule K W) ≤
       finrank K (frozenCubicRows W P X₀ u b) + 2 * finrank K P := by
   letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup K
   let H := X₀ ⊓ (W.subtype.flip u).ker
@@ -55,16 +55,16 @@ theorem finrank_le_frozenCubicRows_add [FiniteDimensional K X]
   have hdim := Submodule.finrank_sup_add_finrank_inf_eq H F.ker
   have hnull := F.finrank_range_add_finrank_ker
   have hrow : finrank K F.range ≤ 2 * finrank K P := by
-    simpa only [Module.finrank_pi_fintype,Finset.sum_const,Finset.card_univ,Fintype.card_fin,
-      Subspace.dual_finrank_eq, nsmul_eq_mul] using F.range.finrank_le
-  change finrank K H ≤ finrank K (H ⊓ F.ker) + 2*finrank K P
+    refine F.range.finrank_le.trans_eq ?_
+    rw [Module.finrank_pi_fintype,Fin.sum_univ_two,Subspace.dual_finrank_eq,two_mul]
+  change finrank K H ≤ finrank K ↥(H ⊓ F.ker : Submodule K W) + 2*finrank K P
   omega
 
 /-- The fixed-direction bound on the first two constraints and the
 terminal dimension give the manuscript's difference-space estimate. -/
 theorem frozenCubicRows_dimension_budget [FiniteDimensional K X]
     (X₀ : Submodule K W) (u : X) (b : Fin 2 → X) (h r p : ℕ)
-    (hrows : h ≤ finrank K (X₀ ⊓ (W.subtype.flip u).ker) + 3*r)
+    (hrows : h ≤ finrank K ↥(X₀ ⊓ (W.subtype.flip u).ker : Submodule K W) + 3*r)
     (hP : finrank K P ≤ p) :
     h ≤ finrank K (frozenCubicRows W P X₀ u b) + 3*r + 2*p := by
   have hc := finrank_le_frozenCubicRows_add W P X₀ u b
@@ -114,6 +114,12 @@ def cubicWitnessSurvivors (β : J → P) (mask : J → K)
   classical
   exact Finset.univ.filter (fun j => mask j ≠ 0 ∧ Λ (M (β j)) ≠ 0)
 
+theorem cubicWitnessSurvivors_mem (β : J → P) (mask : J → K)
+    (M : P →ₗ[K] ((Fin 2 × ι) → K)) (Λ : ((Fin 2 × ι) → K) →ₗ[K] (ι → K)) (j : J)
+    (hj : j∈cubicWitnessSurvivors P β mask M Λ) : mask j≠0 ∧ Λ (M (β j))≠0 := by
+  classical
+  exact (Finset.mem_filter.mp hj).2
+
 /-- Fewer than p directions can kill the nonzero composition Λ M, as
 every p labels span the same plane and the mixed map is onto. -/
 theorem cubicWitness_killed_card_lt (β : J → P) (M : P →ₗ[K] ((Fin 2 × ι) → K))
@@ -161,8 +167,10 @@ any nominated difference space. -/
 theorem cubicSquare_span_restrict (β : J → P) (mask : J → K) (V : Submodule K W) (T : Finset J)
     (hfull : span K (heldCubicSquare W P β mask '' (T : Set J)) = ⊤) :
     span K ((fun j => (heldCubicSquare W P β mask j).comp V.subtype) '' (T : Set J)) = ⊤ := by
-  let f := V.subtype.dualMap
-  have hs : Function.Surjective f := LinearMap.dualMap_surjective_of_injective V.subtype_injective
+  letI : AddCommGroup W := Module.addCommMonoidToAddCommGroup K
+  letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup K
+  let f : Module.Dual K W →ₗ[K] Module.Dual K V := V.subtype.dualMap
+  have hs : Function.Surjective f := LinearMap.dualMap_surjective_of_injective (f := V.subtype) V.subtype_injective
   have he : (fun j => (heldCubicSquare W P β mask j).comp V.subtype) '' (T : Set J) =
       f '' (heldCubicSquare W P β mask '' (T : Set J)) := by
     rw [Set.image_image]
@@ -223,6 +231,30 @@ private theorem independent_score_values_onto {V I : Type*} [AddCommGroup V] [Mo
   change span K ((LinearMap.pi score).range : Set (I → K)) = ⊤ at hspan
   exact LinearMap.range_eq_top.mp (by simpa only [Submodule.span_eq] using hspan)
 
+/-- Prescribe weighted coordinates in independent linear functionals,
+with a possibly different nonzero coefficient in each target coordinate. -/
+private theorem weighted_independent_scores_onto {V I A : Type*}
+    [AddCommGroup V] [Module K V] [Fintype I] [Fintype A]
+    (score : I → Module.Dual K V) (hi : LinearIndependent K score)
+    (weight : I → A → K) (hw : ∀ i, weight i ≠ 0) :
+    Function.Surjective (fun v : A → V => fun i => ∑ k, weight i k * score i (v k)) := by
+  classical
+  have hpos (i : I) : ∃ k, weight i k ≠ 0 := by
+    by_contra! h
+    exact hw i (funext h)
+  choose a ha using hpos
+  intro target
+  have onto := independent_score_values_onto score hi
+  choose v hv using fun k : A => onto (fun i => if k=a i then target i/weight i k else 0)
+  refine ⟨v,?_⟩
+  funext i
+  have hval (k : A) : score i (v k)=(if k=a i then target i/weight i k else 0) :=
+    congrFun (hv k) i
+  change ∑ k, weight i k * score i (v k)=target i
+  simp_rw [hval]
+  simp only [mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  exact (mul_comm _ _).trans (div_mul_cancel₀ _ (ha i))
+
 /-- Nonzero witness vectors may use different left entries at different
 labels. Independent square evaluations allow all those equations to be
 prescribed at once, even for coincident choices of the left entry. -/
@@ -231,23 +263,14 @@ theorem cubicWitnessVariation_onto_selected {I : Type*} [Fintype I]
     (hi : LinearIndependent K (fun i => (heldCubicSquare W P β mask (pick i)).comp V.subtype))
     (hw : ∀ i, w (pick i) ≠ 0) :
     Function.Surjective (fun v : ι → V => fun i => cubicWitnessVariation W P β mask V w v (pick i)) := by
-  classical
-  have hpos (i : I) : ∃ a, w (pick i) a ≠ 0 := by
-    by_contra! h
-    exact hw i (funext h)
-  choose a ha using hpos
-  let score := fun i => (heldCubicSquare W P β mask (pick i)).comp V.subtype
-  have honto := independent_score_values_onto score hi
+  letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup K
+  let score : I → Module.Dual K V := fun i => (heldCubicSquare W P β mask (pick i)).comp V.subtype
   intro target
-  choose v hv using fun k : ι => honto (fun i => if k = a i then target i / w (pick i) k else 0)
+  obtain ⟨v,hv⟩ := weighted_independent_scores_onto score hi (fun i => w (pick i)) hw target
   refine ⟨v,?_⟩
   funext i
-  have hval (k : ι) : heldCubicSquare W P β mask (pick i) (v k : W) =
-      if k = a i then target i / w (pick i) k else 0 := congrFun (hv k) i
   rw [cubicWitnessVariation_apply]
-  simp_rw [hval]
-  simp only [mul_ite,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
-  rw [mul_comm,div_mul_cancel₀ _ (ha i)]
+  exact congrFun hv i
 
 /-- The independent labels are extracted from the actual finite surviving
 set. No independent table of score variations is an input. -/
@@ -259,6 +282,8 @@ theorem cubicWitnessVariation_rank (β : J → P) (mask : J → K) (V : Submodul
   let scores := fun j => (heldCubicSquare W P β mask j).comp V.subtype
   let s := scores '' (T : Set J)
   have hs : span K s = ⊤ := cubicSquare_span_restrict W P β mask V T hfull
+  letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup K
+  letI : Module.Finite K (span K s) := Module.Finite.span_of_finite K (T.finite_toSet.image scores)
   obtain ⟨f,hf,_hfspan,hi⟩ := Submodule.exists_fun_fin_finrank_span_eq K s
   choose pick hp heq using hf
   have hind : LinearIndependent K (fun i => scores (pick i)) := by simpa only [heq] using hi
@@ -307,7 +332,7 @@ theorem fixed_cubic_witness_codimension {η : Type*}
   have hcard : e ≤ T.card := cubicWitness_survivor_card P β mask mix honto Λ hΛ p e hgeneral hbudget
   obtain ⟨S,hST,hS⟩ := Finset.exists_subset_card_eq hcard
   have hgood (j) (hj : j ∈ S) : mask j ≠ 0 ∧ w j ≠ 0 :=
-    (Finset.mem_filter.mp (hST hj)).2
+    cubicWitnessSurvivors_mem P β mask mix Λ j (hST hj)
   have hs := herase S hS fun j hj => (hgood j hj).1
   have hrank := cubicWitnessVariation_rank W P β mask V w S (fun j hj => (hgood j hj).2) hs
   letI : AddCommGroup V := Module.addCommMonoidToAddCommGroup K
@@ -413,12 +438,14 @@ def intrinsicTerminalSchur {E : Type*} [AddCommGroup E] [Module K E]
   toFun p := SignedPencilScratch.schurAt W C u p
   map_add' p q := by
     ext a b
-    change SignedPencilScratch.kernelForm W C (a : C.ker) ((p : X)+(q : X)) b = _
-    simp
+    let T := SignedPencilScratch.kernelForm W C (a : C.ker)
+    change T ((p : X)+(q : X)) (b : X)=T (p : X) (b : X)+T (q : X) (b : X)
+    rw [map_add,LinearMap.add_apply]
   map_smul' t p := by
     ext a b
-    change SignedPencilScratch.kernelForm W C (a : C.ker) (t • (p : X)) b = _
-    simp
+    let T := SignedPencilScratch.kernelForm W C (a : C.ker)
+    change T (t • (p : X)) (b : X)=t • T (p : X) (b : X)
+    rw [map_smul,LinearMap.smul_apply]
 
 theorem restrictedCubicSchur_onto_of_intrinsic {E η : Type*} [AddCommGroup E] [Module K E]
     (C : W →ₗ[K] E) (u : X) (L : Basis ι K (SignedPencilScratch.leftAt W C u))

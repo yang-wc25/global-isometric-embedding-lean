@@ -32,6 +32,7 @@ theorem cubicFailureProduct_dimension (i : G → CubicFailureIndex) :
   have h := Finset.sum_le_sum (s := Finset.univ) (fun (g : G) _ => cubicFailureChart_dimension (i g))
   simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
   simpa only [CubicFailureProductSource,Module.finrank_pi_fintype,Module.finrank_fin_fun,
+    Fintype.card_fin,Module.finrank_self,mul_one,
     Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using h
 
 variable {p : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]

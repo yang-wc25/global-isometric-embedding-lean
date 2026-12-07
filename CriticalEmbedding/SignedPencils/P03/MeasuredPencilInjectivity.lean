@@ -173,10 +173,7 @@ theorem original_kernel_restriction_rank_lower {p : ℕ}
     rankKernelGraph_hasFDerivAt_self B
   have hgraph : HasFDerivAt (fun y : P × M => rankQKernelGraph B (C y))
       ((kernelGraphDifferential B).comp (fderiv ℝ C x)) x := by
-    apply HasFDerivAt.comp (f := C) (g := rankQKernelGraph B)
-      (g' := kernelGraphDifferential B) x
-    · convert! hbase using 1
-    · exact hC.hasFDerivAt
+    with_unfolding_all exact hbase.comp x hC.hasFDerivAt
   have hfull := hR.hasFDerivAt.clm_comp hgraph
   have hi : HasFDerivAt (fun q : P => (q,x.2)) (ContinuousLinearMap.inl ℝ P M) x.1 :=
     (hasFDerivAt_id x.1).prodMk (hasFDerivAt_const x.2 x.1)
@@ -184,13 +181,13 @@ theorem original_kernel_restriction_rank_lower {p : ℕ}
       ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M)) x.1 :=
     hC.hasFDerivAt.comp (f := fun q : P => (q,x.2)) x.1 hi
   have hfixed : HasFDerivAt (fun q : P => (R x.2).comp (rankQKernelGraph B (C (q,x.2))))
-      (T.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M))) x.1 :=
-    (kernelRestriction_hasFDerivAt_self B (R x.2)).comp
+      (T.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M))) x.1 := by
+    with_unfolding_all exact (kernelRestriction_hasFDerivAt_self B (R x.2)).comp
       (f := fun q : P => C (q,x.2)) x.1 hparameter
   have he : (fderiv ℝ equation x).comp (ContinuousLinearMap.inl ℝ P M) =
       T.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M)) := by
     rw [hfull.fderiv]
-    exact (hfull.comp x.1 hi).unique hfixed
+    with_unfolding_all exact (hfull.comp x.1 hi).unique hfixed
   have hsub : T.range ≤ (fderiv ℝ equation x).range := by
     rintro _ ⟨D,rfl⟩
     obtain ⟨q,hq⟩ := honto D

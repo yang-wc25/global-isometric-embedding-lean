@@ -314,11 +314,23 @@ private theorem clifford_norm_at_involutive_vector {ι : Type*} [Fintype ι] [Li
   exact (norm_eq_sqrt_re_inner (𝕜 := ℂ) (koszulCliffordVector v x)).trans
     ((congrArg (fun z : ℂ => Real.sqrt z.re) he).trans (norm_eq_sqrt_re_inner (𝕜 := ℂ) x).symm)
 
+/-- The finite Hilbert norm is independent of the enumeration used
+for the faces. In particular the subtype and ordered-support decisions
+produce equal norms even when their enumerations do not reduce alike. -/
+private theorem hilbert_face_norm_transport {α : Type*} {f g : Fintype α}
+    {u v : PiLp 2 (fun _ : α => ℂ)}
+    (h : @norm _ (@PiLp.instNorm 2 α (fun _ => ℂ) f (fun _ => Complex.instNorm)) u =
+      @norm _ (@PiLp.instNorm 2 α (fun _ => ℂ) f (fun _ => Complex.instNorm)) v) :
+    @norm _ (@PiLp.instNorm 2 α (fun _ => ℂ) g (fun _ => Complex.instNorm)) u =
+      @norm _ (@PiLp.instNorm 2 α (fun _ => ℂ) g (fun _ => Complex.instNorm)) v := by
+  cases Subsingleton.elim f g
+  exact h
+
 theorem hardyKoszulBlock_norm {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) (x : KoszulBlock γ) :
     ‖hardyKoszulBlock γ x‖ = ‖x‖ := by
   have hi := hardyKoszulBlock_involution h x
   simp only [hardyKoszulBlock_at] at hi ⊢
-  exact clifford_norm_at_involutive_vector (koszulBlockWeight γ) x hi
+  exact hilbert_face_norm_transport (clifford_norm_at_involutive_vector (koszulBlockWeight γ) x hi)
 
 theorem hardyKoszulBlock_vacuum (m : ℕ) :
     hardyKoszulBlock (0 : Fin m → ℕ) = 0 ∧

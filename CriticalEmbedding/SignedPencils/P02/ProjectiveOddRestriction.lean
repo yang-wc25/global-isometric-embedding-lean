@@ -1,6 +1,7 @@
 import CriticalEmbedding.SignedPencils.P02.ActualPencilGapAnnihilators
 import CriticalEmbedding.SignedPencils.P02.StableSignSymbol
 import Mathlib.LinearAlgebra.Dimension.Free
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Restriction of the test-plane sign line to the odd projective subspace
@@ -75,6 +76,22 @@ private theorem signComparisonBackward_even (z : sphere (0 : H) 1) :
   rw [hs]
   simp [signLineInsert_neg]
 
+private theorem signComparisonForward_apply (z : sphere (0 : H) 1)
+    (w : ComplexCoordinates (V →L[ℝ] ℝ)) :
+    signComparisonForward s z w=signLineEvaluate (s z).val w • z.val := by
+  rw [signComparisonForward,ContinuousLinearMap.comp_apply,ContinuousLinearMap.toSpanSingleton_apply]
+
+private theorem signComparisonBackward_apply (z : sphere (0 : H) 1) (w : H) :
+    signComparisonBackward s z w=signLineInsert (s z).val (inner ℂ z.val w) := by
+  rw [signComparisonBackward,ContinuousLinearMap.comp_apply,innerSL_apply_apply]
+
+private theorem eval_insert_scalar (u : sphere (0 : V) 1) (t : ℂ) :
+    signLineEvaluate u.val (signLineInsert u.val t)=t :=
+  DFunLike.congr_fun (signLineEvaluate_insert u) t
+
+private theorem inner_self_frame (z : sphere (0 : H) 1) (a : ℂ) :
+    inner ℂ z.val (a • z.val)=a := by simp [inner_smul_right]
+
 private theorem signComparison_square (z : sphere (0 : H) 1) :
     (signComparisonBackward s z).comp (signComparisonForward s z) =
       complexifyMap (tensorLineProjector (s z).val (1 : ℝ →L[ℝ] ℝ)).toLinearMap ∧
@@ -82,35 +99,54 @@ private theorem signComparison_square (z : sphere (0 : H) 1) :
   constructor
   · apply ContinuousLinearMap.ext
     intro w
-    change signLineInsert (s z).val (inner ℂ z.val (signLineEvaluate (s z).val w • z.val)) = _
-    rw [show inner ℂ z.val (signLineEvaluate (s z).val w • z.val) =
-      signLineEvaluate (s z).val w by simp [inner_smul_right]]
+    rw [ContinuousLinearMap.comp_apply,signComparisonBackward_apply,signComparisonForward_apply,inner_self_frame]
     exact DFunLike.congr_fun (signLineInsert_evaluate (s z)) w
   · apply ContinuousLinearMap.ext
     intro w
-    change signLineEvaluate (s z).val (signLineInsert (s z).val (inner ℂ z.val w)) • z.val = _
-    exact congrArg (fun a : ℂ => a • z.val)
-      (DFunLike.congr_fun (signLineEvaluate_insert (s z)) (inner ℂ z.val w))
+    rw [ContinuousLinearMap.comp_apply,signComparisonForward_apply,signComparisonBackward_apply,
+      eval_insert_scalar,rankOne_apply]
+
+private theorem signComparison_support (z : sphere (0 : H) 1) :
+    (signComparisonForward s z).comp
+      (complexifyMap (tensorLineProjector (s z).val (1 : ℝ →L[ℝ] ℝ)).toLinearMap)=signComparisonForward s z ∧
+    (signComparisonBackward s z).comp (rankOne ℂ z.val z.val)=signComparisonBackward s z := by
+  constructor
+  · apply ContinuousLinearMap.ext
+    intro w
+    simp only [← signLineInsert_evaluate (s z),ContinuousLinearMap.comp_apply,
+      signComparisonForward_apply,eval_insert_scalar]
+  · apply ContinuousLinearMap.ext
+    intro w
+    simp only [ContinuousLinearMap.comp_apply,signComparisonBackward_apply,rankOne_apply,inner_self_frame]
+
+include hc in
+private theorem continuous_signComparisonForward : Continuous (signComparisonForward s) := by
+  apply continuous_clm_apply.mpr
+  intro w
+  simp only [signComparisonForward_apply]
+  have hline : Continuous (fun z : sphere (0 : H) 1 => signLineEvaluate (s z).val) :=
+    (continuous_signLineEvaluate (V := V)).comp (continuous_subtype_val.comp hc)
+  exact (hline.clm_apply (continuous_const (y := w))).smul continuous_subtype_val
+
+include hc in
+private theorem continuous_signComparisonBackward : Continuous (signComparisonBackward s) := by
+  have hline : Continuous (fun z : sphere (0 : H) 1 => signLineInsert (s z).val) :=
+    (continuous_signLineInsert (V := V)).comp (continuous_subtype_val.comp hc)
+  have hinner : Continuous (fun z : sphere (0 : H) 1 => innerSL ℂ z.val) :=
+    (innerSL ℂ (E := H)).continuous.comp continuous_subtype_val
+  exact hline.clm_comp hinner
 
 /-- A continuous odd identification of representatives compares both
 coordinate models of the sign line, with the correct two-sided support. -/
 def oddRestrictionSignIso : Iso
     (complexSignLineOver (oddProjectiveRestriction s hs) (continuous_oddProjectiveRestriction s hs hc))
     (complexTautologicalLine H) := by
-  let f := oddDescend (signComparisonForward s) (signComparisonForward_even s hs)
-  let g := oddDescend (signComparisonBackward s) (signComparisonBackward_even s hs)
-  have hf : Continuous f := by
-    apply continuous_oddDescend
-    apply continuous_clm_apply.mpr
-    intro w
-    exact ((continuous_signLineEvaluate.comp (continuous_subtype_val.comp hc)).clm_apply
-      (continuous_const (y := w))).smul continuous_subtype_val
-  have hg : Continuous g := by
-    apply continuous_oddDescend
-    apply continuous_clm_apply.mpr
-    intro w
-    exact (continuous_signLineInsert.comp (continuous_subtype_val.comp hc)).clm_apply
-      (continuous_subtype_val.inner (continuous_const (y := w)))
+  let f : ProjectiveTestPlane H → ComplexCoordinates (V →L[ℝ] ℝ) →L[ℂ] H :=
+    oddDescend (signComparisonForward s) (signComparisonForward_even s hs)
+  let g : ProjectiveTestPlane H → H →L[ℂ] ComplexCoordinates (V →L[ℝ] ℝ) :=
+    oddDescend (signComparisonBackward s) (signComparisonBackward_even s hs)
+  have hf : Continuous f := continuous_oddDescend _ _ (continuous_signComparisonForward s hc)
+  have hg : Continuous g := continuous_oddDescend _ _ (continuous_signComparisonBackward s hc)
   refine
     { forward := f
       backward := g
@@ -121,24 +157,13 @@ def oddRestrictionSignIso : Iso
       source_support := ?_
       target_support := ?_ }
   · intro x
-    induction x using Quotient.inductionOn with | _ u => exact (signComparison_square s u).1
+    induction x using Quotient.inductionOn with | _ z => exact (signComparison_square s z).1
   · intro x
-    induction x using Quotient.inductionOn with | _ u => exact (signComparison_square s u).2
+    induction x using Quotient.inductionOn with | _ z => exact (signComparison_square s z).2
   · intro x
-    induction x using Quotient.inductionOn with | _ z =>
-    apply ContinuousLinearMap.ext
-    intro w
-    change signLineEvaluate (s z).val
-      (complexifyMap (tensorLineProjector (s z).val (1 : ℝ →L[ℝ] ℝ)).toLinearMap w) • z.val = _
-    rw [← signLineInsert_evaluate]
-    exact congrArg (fun a : ℂ => a • z.val)
-      (DFunLike.congr_fun (signLineEvaluate_insert (s z)) (signLineEvaluate (s z).val w))
+    induction x using Quotient.inductionOn with | _ z => exact (signComparison_support s z).1
   · intro x
-    induction x using Quotient.inductionOn with | _ z =>
-    apply ContinuousLinearMap.ext
-    intro w
-    change signLineInsert (s z).val (inner ℂ z.val (inner ℂ z.val w • z.val)) = _
-    simp [inner_smul_right, signComparisonBackward, g, oddDescend]
+    induction x using Quotient.inductionOn with | _ z => exact (signComparison_support s z).2
 
 end SphereFrame
 
@@ -182,8 +207,9 @@ theorem restrict_projective_annihilator {N : ℕ} (hr : finrank ℝ H ≤ finran
     exact sub_eq_zero.mp (by simpa only [smul_sub, L] using hann)
   have hr' := pullback_nsmul_kClass_eq L I t ht N h
   change N • kClass (complexSignLineOver t ht) = N • kClass (trivial (B := ProjectiveTestPlane H) ℂ) at hr'
-  rw [← kClass_iso (oddRestrictionSignIso s hs hc), smul_sub, sub_eq_zero]
-  exact hr'
+  rw [smul_sub]
+  apply sub_eq_zero.mpr
+  exact (congrArg (fun x => N • x) (kClass_iso (oddRestrictionSignIso s hs hc)).symm).trans hr'
 
 /-- For the plane dimension in the pencil theorem, choose exactly the
 sphere of real dimension 2m−1 in the manuscript. -/
@@ -194,7 +220,7 @@ theorem pencil_annihilator_on_odd_sphere {d N : ℕ}
     N • (kClass (complexTautologicalLine H) -
       kClass (trivial (B := ProjectiveTestPlane H) ℂ)) = 0 := by
   apply restrict_projective_annihilator (V := PencilCoordinates (d+1)) _ hann
-  rw [← Module.finrank_mul_finrank ℝ ℂ, Complex.finrank_real_complex, finrank_euclideanSpace_fin,
+  rw [finrank_real_of_complex (EuclideanSpace ℂ (Fin ((d+1)/2))),finrank_euclideanSpace_fin,
     finrank_euclideanSpace_fin]
   omega
 
