@@ -137,13 +137,19 @@ theorem homotopy_at (P : Presentation X) (Q : Presentation Y) {f g : C(X,Y)}
 
 def pair (P : Presentation X) (A : Set X) : TopPair.{0} := TopPair.ofSubset (P.pointSet A)
 
+theorem map_pointSet (P : Presentation X) (Q : Presentation Y) (A : Set X) (B : Set Y)
+    (f : C(X,Y)) (h : MapsTo f A B) : MapsTo (P.map Q f) (P.pointSet A) (Q.pointSet B) := by
+  intro x hx
+  obtain ⟨y,hy,rfl⟩ := hx
+  rw [map_at]
+  exact ⟨f y,h hy,rfl⟩
+
 def subsetMap (P : Presentation X) (Q : Presentation Y) (A : Set X) (B : Set Y)
-    (f : C(X,Y)) (h : MapsTo f A B) : C(P.pointSet A,Q.pointSet B) :=
-  ⟨fun x => ⟨P.map Q f x.val,by
-    obtain ⟨y,hy,he⟩ := x.property
-    rw [← he,map_at]
-    exact ⟨f y,h hy,rfl⟩⟩,
-    ((P.map Q f).continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f : C(X,Y)) (h : MapsTo f A B) : C(P.pointSet A,Q.pointSet B) where
+  toFun x := ⟨P.map Q f x.val,P.map_pointSet Q A B f h x.property⟩
+  continuous_toFun := ((P.map Q f).continuous.comp
+    (continuous_subtype_val : Continuous (Subtype.val : P.pointSet A → P.space))).subtype_mk
+      (fun x => P.map_pointSet Q A B f h x.property)
 
 def pairMap (P : Presentation X) (Q : Presentation Y) (A : Set X) (B : Set Y)
     (f : C(X,Y)) (h : MapsTo f A B) : P.pair A ⟶ Q.pair B :=

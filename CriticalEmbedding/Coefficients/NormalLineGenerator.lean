@@ -226,7 +226,7 @@ def degreeEquiv : Group Line univ Removed 1 ≃ₗ[ℤ] ℤ :=
     apply eq_bot_iff.mpr
     intro q hq
     obtain ⟨c,rfl⟩ := (cycleBoundaries Line univ Removed 1).mkQ_surjective q
-    exact (Submodule.mem_bot ℤ).mpr (Submodule.Quotient.eq_zero_iff_mem.mpr ((reading_kernel c).mp hq)),
+    exact (Submodule.mem_bot ℤ).mpr ((Submodule.Quotient.mk_eq_zero _).mpr ((reading_kernel c).mp hq)),
     fun z => ⟨z • generator,by simp⟩⟩
 
 def dilation (a : ℝ) : Line ⟶ Line := TopCat.ofHom ⟨fun x => a*x,continuous_const.mul continuous_id⟩

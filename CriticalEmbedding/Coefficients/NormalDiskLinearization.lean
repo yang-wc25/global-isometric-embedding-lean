@@ -127,7 +127,6 @@ def boundaryInclusion (r : ℝ) (hr : 0<r) :
       change (r/‖(x:E)‖) • (x:E)=(x:E)
       rw [norm_boundary,div_self hr.ne',one_smul]
     rw [h]
-    exact ⟨ContinuousMap.Homotopy.refl _⟩
   right_inv := by
     apply Nonempty.intro
     apply ContinuousMap.Homotopy.symm
@@ -189,7 +188,8 @@ theorem exists_normal_radius (U : Set E) (openU : IsOpen U) (inU : 0∈U)
     ∃ r : ℝ,0<r ∧ Metric.closedBall (0:E) r⊆U ∧
       ∀ v∈Metric.closedBall (0:E) r, ‖f v-A v‖≤(inverseMargin A/2)*‖v‖ := by
   have η : 0 < inverseMargin A/2 := half_pos (inverseMargin_pos A)
-  have both := (openU.mem_nhds inU).and (remainder_small f A zero deriv _ η)
+  have both : ∀ᶠ v in 𝓝 (0:E),v∈U ∧ ‖f v-A v‖≤(inverseMargin A/2)*‖v‖ :=
+    Filter.Eventually.and (openU.mem_nhds inU) (remainder_small f A zero deriv _ η)
   obtain ⟨a,ha,h⟩ := Metric.mem_nhds_iff.mp both
   refine ⟨a/2,half_pos ha,?_,?_⟩
   · intro v hv

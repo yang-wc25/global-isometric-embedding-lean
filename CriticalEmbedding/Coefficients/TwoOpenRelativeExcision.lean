@@ -229,7 +229,7 @@ theorem inclusion_surjective (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (cove
   let a' : cycles X U (U∩V) k := ⟨a,ha,da⟩
   refine ⟨(cycleBoundaries X U (U∩V) k).mkQ a',?_⟩
   symm
-  apply Submodule.Quotient.eq.mpr
+  apply (Submodule.Quotient.eq _).mpr
   change c.val-a∈boundaries X univ V k
   exact (mem_boundaries univ V _).mpr ⟨b,in_univ X _ _,v,hv,eq.symm⟩
 
@@ -240,11 +240,11 @@ theorem inclusion_injective (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (cover
   intro q hq
   obtain ⟨c,rfl⟩ := (cycleBoundaries X U (U∩V) k).mkQ_surjective q
   change (cycleBoundaries X univ V k).mkQ (includeCycles U V k c)=0 at hq
-  have hb : c.val∈boundaries X univ V k := Submodule.Quotient.eq_zero_iff_mem.mp hq
+  have hb : c.val∈boundaries X univ V k := (Submodule.Quotient.mk_eq_zero _).mp hq
   obtain ⟨b,_,v,hv,eq⟩ := (mem_boundaries univ V _).mp hb
   obtain ⟨a,ha,t,ht,e⟩ := relative_filling U V hU hV cover _ c.property.1 c.property.2 b v hv eq
   apply (Submodule.mem_bot ℤ).mpr
-  apply Submodule.Quotient.eq_zero_iff_mem.mpr
+  apply (Submodule.Quotient.mk_eq_zero _).mpr
   exact (mem_boundaries U (U∩V) _).mpr ⟨a,ha,t,ht,e⟩
 
 def twoOpenIso (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (cover : U∪V=univ) (k : ℕ) :

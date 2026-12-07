@@ -150,8 +150,8 @@ def subdivide (b : Centers X) : (n : ℕ) → Chain X n →ₗ[ℤ] Chain X n
 
 theorem subdivide_generator (b : Centers X) (v : Tuple X (n+1)) :
     subdivide b (n+1) (generator v)=cone n (b n v) (subdivide b n (boundary X n (generator v))) := by
-  unfold subdivide
-  exact extend_generator _ _
+  exact extend_generator (M := Chain X (n+1))
+    (fun w : Tuple X (n+1) => cone n (b n w) (subdivide b n (boundary X n (generator w)))) v
 
 theorem boundary_subdivide (b : Centers X) (n : ℕ) (c : Chain X (n+1)) :
     boundary X n (subdivide b (n+1) c)=subdivide b n (boundary X n c) := by
@@ -192,8 +192,8 @@ def prism (b : Centers X) : (n : ℕ) → Chain X n →ₗ[ℤ] Chain X (n+1)
 theorem prism_generator (b : Centers X) (v : Tuple X (n+1)) :
     prism b (n+1) (generator v)=cone (n+1) (b n v)
       (generator v-subdivide b (n+1) (generator v)-prism b n (boundary X n (generator v))) := by
-  unfold prism
-  exact extend_generator _ _
+  exact extend_generator (M := Chain X (n+2)) (fun w : Tuple X (n+1) => cone (n+1) (b n w)
+    (generator w-subdivide b (n+1) (generator w)-prism b n (boundary X n (generator w)))) v
 
 theorem boundary_prism (b : Centers X) (n : ℕ) (c : Chain X (n+1)) :
     boundary X (n+1) (prism b (n+1) c)+prism b n (boundary X n c)=c-subdivide b (n+1) c := by
@@ -214,7 +214,10 @@ theorem boundary_prism (b : Centers X) (n : ℕ) (c : Chain X (n+1)) :
     rw [boundary_boundary,map_zero,add_zero] at h
     change boundary X (n+2) (prism b (n+2) (generator v))+
       prism b (n+1) (boundary X (n+1) (generator v))=generator v-subdivide b (n+2) (generator v)
-    rw [prism_generator,boundary_cone,map_sub,map_sub,boundary_subdivide,h,sub_self,map_zero,sub_zero]
+    have cycle : boundary X (n+1) (generator v-subdivide b (n+2) (generator v)-
+        prism b (n+1) (boundary X (n+1) (generator v)))=0 := by
+      rw [map_sub,map_sub,boundary_subdivide,h,sub_self]
+    rw [prism_generator,boundary_cone,cycle,map_zero,sub_zero]
     abel
 
 theorem push_prism (b : Centers X) (b' : Centers Y) (f : X → Y)

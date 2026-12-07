@@ -187,7 +187,7 @@ theorem project_condition {U V : Set X} (h : V⊆U) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  exact Submodule.Quotient.eq_zero_iff_mem.mpr c.property
+  exact (Submodule.Quotient.mk_eq_zero _).mpr c.property
 
 def quotientCofork {U V : Set X} (h : V⊆U) : CokernelCofork (inclusionComplex h) :=
   CokernelCofork.ofπ (quotientProjection U V) (project_condition h)

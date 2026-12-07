@@ -38,7 +38,7 @@ theorem outQ_diffQ (U V : Set X) (k : ℕ) (q : RelativeGroup U V (k+1)) :
     outQ U V k (diffQ U V k q)=0 := by
   obtain ⟨b,rfl⟩ := (dropped U V (k+1)).mkQ_surjective q
   rw [diffQ_mk,outQ_mk]
-  apply Submodule.Quotient.eq_zero_iff_mem.mpr
+  apply (Submodule.Quotient.mk_eq_zero _).mpr
   change outgoing X k (differential X k b.val)∈inside X V (k-1)
   rw [outgoing_boundary]
   exact (inside X V _).zero_mem
@@ -78,7 +78,7 @@ quotient group. Only membership of its boundary in V is used. -/
 def cycleMap (U V : Set X) (k : ℕ) : cycles X U V k →ₗ[ℤ] (outQ U V k).ker where
   toFun c := ⟨(dropped U V k).mkQ ⟨c.val,c.property.1⟩,by
     rw [LinearMap.mem_ker,outQ_mk]
-    exact Submodule.Quotient.eq_zero_iff_mem.mpr c.property.2⟩
+    exact (Submodule.Quotient.mk_eq_zero _).mpr c.property.2⟩
   map_add' c e := Subtype.ext ((dropped U V k).mkQ.map_add _ _)
   map_smul' z c := Subtype.ext ((dropped U V k).mkQ.map_smul z _)
 
@@ -87,7 +87,7 @@ theorem cycle_surjective (U V : Set X) (k : ℕ) : Surjective (cycleMap U V k) :
   obtain ⟨c,rfl⟩ := (dropped U V k).mkQ_surjective q
   change outQ U V k ((dropped U V k).mkQ c)=0 at hq
   rw [outQ_mk] at hq
-  exact ⟨⟨c.val,c.property,Submodule.Quotient.eq_zero_iff_mem.mp hq⟩,Subtype.ext rfl⟩
+  exact ⟨⟨c.val,c.property,(Submodule.Quotient.mk_eq_zero _).mp hq⟩,Subtype.ext rfl⟩
 
 theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles X U V k) :
     cycleMap U V k c∈(short U V k).moduleCatToCycles.range ↔ c.val∈boundaries X U V k := by
@@ -97,7 +97,7 @@ theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles X U V k) :
     have he := congrArg Subtype.val e
     change diffQ U V k ((dropped U V (k+1)).mkQ b)=(dropped U V k).mkQ ⟨c.val,c.property.1⟩ at he
     rw [diffQ_mk] at he
-    have hv : c.val-differential X k b.val∈inside X V k := Submodule.Quotient.eq.mp he.symm
+    have hv : c.val-differential X k b.val∈inside X V k := (Submodule.Quotient.eq _).mp he.symm
     exact (mem_boundaries U V _).mpr ⟨b.val,b.property,_,hv,by abel⟩
   · intro hc
     obtain ⟨b,hb,v,hv,eq⟩ := (mem_boundaries U V _).mp hc
@@ -106,7 +106,7 @@ theorem image_cycle_iff (U V : Set X) (k : ℕ) (c : cycles X U V k) :
     change diffQ U V k ((dropped U V (k+1)).mkQ ⟨b,hb⟩)=(dropped U V k).mkQ ⟨c.val,c.property.1⟩
     rw [diffQ_mk]
     symm
-    apply Submodule.Quotient.eq.mpr
+    apply (Submodule.Quotient.eq _).mpr
     change c.val-differential X k b∈inside X V k
     rwa [← eq,add_sub_cancel_left]
 
@@ -122,8 +122,8 @@ theorem quotientMap_bijective (U V : Set X) (k : ℕ) : Bijective (quotientMap U
     intro q hq
     obtain ⟨c,rfl⟩ := (cycleBoundaries X U V k).mkQ_surjective q
     change ((short U V k).moduleCatToCycles.range).mkQ (cycleMap U V k c)=0 at hq
-    have hc := (image_cycle_iff U V k c).mp (Submodule.Quotient.eq_zero_iff_mem.mp hq)
-    exact (Submodule.mem_bot ℤ).mpr (Submodule.Quotient.eq_zero_iff_mem.mpr hc)
+    have hc := (image_cycle_iff U V k c).mp ((Submodule.Quotient.mk_eq_zero _).mp hq)
+    exact (Submodule.mem_bot ℤ).mpr ((Submodule.Quotient.mk_eq_zero _).mpr hc)
   · intro q
     obtain ⟨v,rfl⟩ := ((short U V k).moduleCatToCycles.range).mkQ_surjective q
     obtain ⟨c,rfl⟩ := cycle_surjective U V k v
