@@ -142,13 +142,16 @@ private theorem spatialGrid_mFourierCoeff_periodization (n : ℕ) (f : 𝓢(Grid
   let χ (x : P) : ℂ := UnitAddTorus.mFourier (-k) (q x)
   let g (x : P) : ℂ := χ x * f (WithLp.toLp 2 x)
   let C₀ : Set P := {x | ∀ i, x i ∈ Ioc (0 : ℝ) 1}
-  letI : AddAction Z P where
-    vadd z x := castZ z + x
-    zero_vadd x := by ext i; change ((0 : ℤ) : ℝ) + x i = x i; simp
-    add_vadd z w x := by
-      ext i
-      change (((z i + w i : ℤ) : ℝ) + x i) = (z i : ℝ) + ((w i : ℝ) + x i)
-      simp [add_assoc]
+  letI : AddAction Z P :=
+    { vadd := fun z x => castZ z + x
+      zero_vadd := fun x => by
+        ext i
+        change ((0 : ℤ) : ℝ) + x i = x i
+        simp
+      add_vadd := fun z w x => by
+        ext i
+        change (((z i + w i : ℤ) : ℝ) + x i) = (z i : ℝ) + ((w i : ℝ) + x i)
+        simp [add_assoc] }
   letI : MeasurableConstVAdd Z P := ⟨fun z =>
     (measurable_const.add measurable_id : Measurable (fun x : P => castZ z + x))⟩
   letI : VAddInvariantMeasure Z P (volume : Measure P) :=
@@ -304,7 +307,8 @@ private theorem fourier_tail_intVec (n N : ℕ) :
       (K := ⊤) (N := ⊤) (f.smooth ⊤)
       (fun k j _ _ => SchwartzMap.integrable_pow_mul_iteratedFDeriv volume f k j)
       (k := 0) (n := m) le_top le_top w
-    simpa [D, Finset.sum_product, norm_iteratedFDeriv_zero] using h
+    simpa [D, Finset.sum_product, norm_iteratedFDeriv_zero,
+      Function.Embedding.sectR] using h
   let c := (2:ℝ)^m * D * δ^N
   have hc : 0 ≤ c := by dsimp [c]; positivity
   let F : I → ℝ := fun k => ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖
@@ -365,7 +369,12 @@ private theorem lattice_zero_split (n : ℕ) (a : (Fin n → ℤ) → ℂ)
   have ht : HasSum
       (fun k : {k : Fin n → ℤ // k ∉ ({0} : Finset (Fin n → ℤ))} => a k.1)
       (∑' k : I, a k.1) := by
-    simpa only [Finset.mem_singleton] using hs.hasSum
+    have hp : (fun k : Fin n → ℤ => k ∉ ({0} : Finset (Fin n → ℤ))) =
+        (fun k => k ≠ 0) := by
+      funext k
+      exact propext (not_congr Finset.mem_singleton)
+    rw [hp]
+    exact hs.hasSum
   have hz : HasSum a ((∑' k : I, a k.1) + a 0) := by
     simpa only [Finset.sum_singleton] using
       ((({0} : Finset (Fin n → ℤ)).hasSum_compl_iff (f := a)).mp ht)
@@ -406,6 +415,98 @@ private theorem exists_schwartz_dilate (n : ℕ) (f : 𝓢(GridSpace n, ℂ))
     _ = (δ ^ n)⁻¹ • 𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • w) := by
       rw [Real.fourier_eq']
 
+set_option diagnostics true in
+private theorem hasSum_translated_scaled_lattice (n : ℕ)
+    (f : 𝓢(GridSpace n, ℂ)) (δ : ℝ) (t : GridSpace n) (hδ : 0 < δ) :
+    HasSum (fun k : Fin n → ℤ =>
+      𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k) * UnitAddTorus.mFourier k
+        (fun i => (((δ⁻¹ • t) i : ℝ) : UnitAddCircle)))
+      ((δ ^ n) • ∑' z : Fin n → ℤ, f (t + δ • intVec n z)) := by
+  classical
+  obtain ⟨g, hg, hgFT⟩ := exists_schwartz_dilate n f δ hδ
+  obtain ⟨C₀, _, hbound₀⟩ := fourier_tail_intVec n 0
+  have hgTail : Summable (fun k : {k : Fin n → ℤ // k ≠ 0} =>
+      ‖𝓕 (g : GridSpace n → ℂ) (intVec n k.1)‖) := by
+    simpa only [inv_one, one_smul] using
+      (hbound₀ g 1 zero_lt_one le_rfl).1
+  have hgFourier : Summable
+      (fun k : Fin n → ℤ => 𝓕 (g : GridSpace n → ℂ) (intVec n k)) :=
+    (lattice_zero_split n _ hgTail).1
+  obtain ⟨P, hP⟩ := exists_torus_periodization n g
+  have hPoisson := spatialGrid_hasSum_fourier n g P hP hgFourier (δ⁻¹ • t)
+  let x₀ : UnitAddTorus (Fin n) :=
+    fun i => (((δ⁻¹ • t) i : ℝ) : UnitAddCircle)
+  let a : (Fin n → ℤ) → ℂ := fun k =>
+    𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k) * UnitAddTorus.mFourier k x₀
+  have hδn : δ ^ n ≠ 0 := pow_ne_zero n hδ.ne'
+  have hterm (k : Fin n → ℤ) :
+      (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
+        UnitAddTorus.mFourier k x₀) = a k := by
+    rw [hgFT]
+    dsimp only [a]
+    rw [← smul_mul_assoc, smul_smul, mul_inv_cancel₀ hδn, one_smul]
+  have hgrid (z : Fin n → ℤ) :
+      g (δ⁻¹ • t + intVec n z) = f (t + δ • intVec n z) := by
+    rw [hg, smul_add, smul_smul, mul_inv_cancel₀ hδ.ne', one_smul]
+  have H := hPoisson.smul (δ ^ n)
+  have ht : (fun k : Fin n → ℤ =>
+      (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
+        UnitAddTorus.mFourier k x₀)) = a := funext hterm
+  have hs : (∑' z : Fin n → ℤ, g (δ⁻¹ • t + intVec n z)) =
+      ∑' z : Fin n → ℤ, f (t + δ • intVec n z) := tsum_congr hgrid
+  change HasSum (fun k : Fin n → ℤ =>
+    (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
+      UnitAddTorus.mFourier k x₀))
+    ((δ ^ n) • ∑' z : Fin n → ℤ, g (δ⁻¹ • t + intVec n z)) at H
+  rw [ht, hs] at H
+  exact H
+
+set_option diagnostics true in
+private theorem grid_error_le_tail (n : ℕ) (f : 𝓢(GridSpace n, ℂ))
+    (δ : ℝ) (t : GridSpace n) (hδ : 0 < δ)
+    (hs : Summable (fun k : {k : Fin n → ℤ // k ≠ 0} =>
+      ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖)) :
+    ‖(δ ^ n) • (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) - ∫ x, f x‖ ≤
+      ∑' k : {k : Fin n → ℤ // k ≠ 0},
+        ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖ := by
+  classical
+  let I := {k : Fin n → ℤ // k ≠ 0}
+  let x₀ : UnitAddTorus (Fin n) :=
+    fun i => (((δ⁻¹ • t) i : ℝ) : UnitAddCircle)
+  let a : (Fin n → ℤ) → ℂ := fun k =>
+    𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k) * UnitAddTorus.mFourier k x₀
+  have hSum : HasSum a
+      ((δ ^ n) • ∑' z : Fin n → ℤ, f (t + δ • intVec n z)) :=
+    hasSum_translated_scaled_lattice n f δ t hδ
+  have hchar (k : Fin n → ℤ) : ‖UnitAddTorus.mFourier k x₀‖ = 1 := by
+    change ‖∏ i, fourier (k i) (x₀ i)‖ = 1
+    simp only [norm_prod, fourier_apply, Circle.norm_coe, Finset.prod_const_one]
+  have hnorm (k : Fin n → ℤ) :
+      ‖a k‖ = ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k)‖ := by
+    simp only [a, norm_mul, hchar, mul_one]
+  have hnfun : (fun k : I => ‖a k.1‖) =
+      (fun k : I => ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖) :=
+    funext (fun k => hnorm k.1)
+  have ha : Summable (fun k : I => ‖a k.1‖) := by
+    rw [hnfun]
+    exact hs
+  have hzeroGrid : intVec n (0 : Fin n → ℤ) = 0 := by
+    ext i
+    change ((0 : ℤ) : ℝ) = 0
+    simp
+  have hzero : a 0 = ∫ x : GridSpace n, f x := by
+    simp only [a, hzeroGrid, smul_zero, UnitAddTorus.mFourier_zero,
+      ContinuousMap.one_apply, one_mul, mul_one]
+    simpa using (Real.fourier_eq' (f : GridSpace n → ℂ) (0 : GridSpace n))
+  calc
+    ‖(δ ^ n) • (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) - ∫ x, f x‖ =
+        ‖(∑' k, a k) - a 0‖ :=
+      (congrArg₂ (fun c d : ℂ => ‖c-d‖) hSum.tsum_eq hzero).symm
+    _ ≤ ∑' k : I, ‖a k.1‖ := (lattice_zero_split n a ha).2.2
+    _ = ∑' k : I, ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k.1)‖ :=
+      tsum_congr (fun k : I => hnorm k.1)
+
+set_option diagnostics true in
 /-- A translated Euclidean grid approximates the original integral to every
 prescribed power.  The constant is selected before the function, mesh, or
 translation.  The derivative price uses precisely the same function and volume.
@@ -422,71 +523,11 @@ theorem exists_translated_lattice_quadrature_bound (n N : ℕ) :
             ∑ j ∈ Finset.range (N+n+1+1),
               ∫ x, ‖iteratedFDeriv ℝ j
                 (f : EuclideanSpace ℝ (Fin n) → ℂ) x‖ := by
-  classical
   obtain ⟨C, hC, hbound⟩ := fourier_tail_intVec n N
   refine ⟨C, hC, ?_⟩
   intro f δ t hδ hδ₁
-  obtain ⟨g, hg, hgFT⟩ := exists_schwartz_dilate n f δ hδ
-  obtain ⟨C₀, _, hbound₀⟩ := fourier_tail_intVec n 0
-  have hgTail : Summable (fun k : {k : Fin n → ℤ // k ≠ 0} =>
-      ‖𝓕 (g : GridSpace n → ℂ) (intVec n k.1)‖) := by
-    simpa only [inv_one, one_smul] using
-      (hbound₀ g 1 zero_lt_one le_rfl).1
-  have hgFourier : Summable
-      (fun k : Fin n → ℤ => 𝓕 (g : GridSpace n → ℂ) (intVec n k)) :=
-    (lattice_zero_split n _ hgTail).1
-  obtain ⟨P, hP⟩ := exists_torus_periodization n g
-  have hPoisson := spatialGrid_hasSum_fourier n g P hP hgFourier (δ⁻¹ • t)
-  let x₀ : UnitAddTorus (Fin n) :=
-    fun i => (((δ⁻¹ • t) i : ℝ) : UnitAddCircle)
-  let a : (Fin n → ℤ) → ℂ := fun k =>
-    𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k) * UnitAddTorus.mFourier k x₀
-  have hchar (k : Fin n → ℤ) : ‖UnitAddTorus.mFourier k x₀‖ = 1 := by
-    change ‖∏ i, fourier (k i) (x₀ i)‖ = 1
-    simp only [norm_prod, fourier_apply, Circle.norm_coe, Finset.prod_const_one]
-  have hδn : δ ^ n ≠ 0 := pow_ne_zero n hδ.ne'
-  have hterm (k : Fin n → ℤ) :
-      (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
-        UnitAddTorus.mFourier k x₀) = a k := by
-    rw [hgFT]
-    dsimp only [a]
-    rw [← smul_mul_assoc, smul_smul, mul_inv_cancel₀ hδn, one_smul]
-  have hgrid (z : Fin n → ℤ) :
-      g (δ⁻¹ • t + intVec n z) = f (t + δ • intVec n z) := by
-    rw [hg, smul_add, smul_smul, mul_inv_cancel₀ hδ.ne', one_smul]
-  have hSum : HasSum a
-      ((δ ^ n) • ∑' z : Fin n → ℤ, f (t + δ • intVec n z)) := by
-    have H := hPoisson.smul (δ ^ n)
-    have ht : (fun k : Fin n → ℤ =>
-        (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
-          UnitAddTorus.mFourier k x₀)) = a := funext hterm
-    have hs : (∑' z : Fin n → ℤ, g (δ⁻¹ • t + intVec n z)) =
-        ∑' z : Fin n → ℤ, f (t + δ • intVec n z) := tsum_congr hgrid
-    change HasSum (fun k : Fin n → ℤ =>
-      (δ ^ n) • (𝓕 (g : GridSpace n → ℂ) (intVec n k) *
-        UnitAddTorus.mFourier k x₀))
-      ((δ ^ n) • ∑' z : Fin n → ℤ, g (δ⁻¹ • t + intVec n z)) at H
-    rw [ht, hs] at H
-    exact H
-  have hnorm (k : Fin n → ℤ) :
-      ‖a k‖ = ‖𝓕 (f : GridSpace n → ℂ) (δ⁻¹ • intVec n k)‖ := by
-    simp only [a, norm_mul, hchar, mul_one]
-  have htail := hbound f δ hδ hδ₁
-  have ha : Summable (fun k : {k : Fin n → ℤ // k ≠ 0} => ‖a k.1‖) := by
-    simpa only [hnorm] using htail.1
-  have hzeroGrid : intVec n (0 : Fin n → ℤ) = 0 := by
-    ext i
-    change ((0 : ℤ) : ℝ) = 0
-    simp
-  have hzero : a 0 = ∫ x : GridSpace n, f x := by
-    simp only [a, hzeroGrid, smul_zero, UnitAddTorus.mFourier_zero, one_mul, mul_one]
-    simpa using (Real.fourier_eq' (f : GridSpace n → ℂ) (0 : GridSpace n))
-  have H := (lattice_zero_split n a ha).2.2
-  rw [hSum.tsum_eq, hzero] at H
-  change ‖(δ ^ n) • (∑' z : Fin n → ℤ, f (t + δ • intVec n z)) -
-      ∫ x, f x‖ ≤ _
-  apply H.trans
-  simpa only [hnorm] using htail.2
+  obtain ⟨hs, hb⟩ := hbound f δ hδ hδ₁
+  exact (grid_error_le_tail n f δ t hδ hs).trans hb
 
 #print axioms exists_translated_lattice_quadrature_bound
 
