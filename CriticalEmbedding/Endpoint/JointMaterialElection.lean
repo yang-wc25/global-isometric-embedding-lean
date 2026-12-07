@@ -59,7 +59,7 @@ theorem ae_materialOrdinaryPolarRank
   intro x d Q hQ hord
   obtain ⟨c, hc, _⟩ := A.covers x
   let e := extChartAt I (c : M)
-  obtain ⟨P, hP, hsym, hr, hread⟩ := materialPolarWitness b c x hc Q hQ
+  obtain ⟨P, hP, hsym, hr, hread⟩ := materialPolarWitness (I := I) (M := M) b (c : M) x hc Q hQ
   rw [← hr]
   apply lt_of_not_ge
   intro hlow
@@ -202,10 +202,12 @@ theorem materialScoreJets_submersive (A : FiniteJetAtlas I M)
   let G := affineGlobalChartJets A f₀ e.symm
   have ho := isOpen_extChartAt_target (I := I) c
   have hG := contDiffOn_affineGlobalChartJets A f₀ hf e.symm e.target ho (contMDiffOn_extChartAt_symm c)
-  have hd := (hG.contDiffAt ((isOpen_univ.prod ho).mem_nhds
-    (show (coords t, y) ∈ univ ×ˢ e.target from ⟨mem_univ _, hy⟩))).differentiableAt (by simp)
-  have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => G (q,y)) (coords t) :=
-    hd.comp (coords t) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) y).differentiableAt
+  have hd : DifferentiableAt ℝ G (coords t,y) :=
+    (hG.contDiffAt ((isOpen_univ.prod ho).mem_nhds
+      (show (coords t, y) ∈ univ ×ˢ e.target from ⟨mem_univ _, hy⟩))).differentiableAt (by simp)
+  have hs : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => G (q,y)) (coords t) := by
+    change DifferentiableAt ℝ (G ∘ fun q => (q,y)) (coords t)
+    exact hd.comp (coords t) (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords t) y).differentiableAt
   have honto := surjective_fderiv_affineGlobalChartJets A f₀ hf c (e.symm y) (e.map_target hy) (coords t)
   change Function.Surjective (fderiv ℝ (fun q => G (q,e (e.symm y))) (coords t)) at honto
   rw [e.right_inv hy] at honto
