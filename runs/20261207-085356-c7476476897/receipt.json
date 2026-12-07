@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:54:42Z",
+  "commit_sha": "24a46c635fd889375e009d9a432648de650a995f",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 5,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch10.Checks",
+    "CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks",
+    "CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch10.map_affine_restrict_prod_withDensity_le",
+    "CriticalEmbedding.ThirdBatch10.integer_carrier_product_eq_exp",
+    "CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_product_jet_bound",
+    "CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_tree_jet_bound"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch10/Checks.lean": {
+      "bytes": 2432,
+      "git_blob_sha": "7ee33080fea09d062d114ec29f2e836f8bb212b3"
+    },
+    "CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean": {
+      "bytes": 3094,
+      "git_blob_sha": "8b6063fa9a2e65ecf8f593b8a970e1a04f61b90d"
+    },
+    "CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean": {
+      "bytes": 3823,
+      "git_blob_sha": "e72982568b1cd652f1656b7cc28843ab4abbfe31"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.Checks CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck",
+      "exit_code": 0,
+      "duration_sec": 12.87,
+      "output_bytes": 8785
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.46,
+      "output_bytes": 3773
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 45.3
+}

@@ -1,0 +1,144 @@
+$ lake build CriticalEmbedding.ThirdBatch10.Checks CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck
+[exit=0 duration=12.87s]
+⚠ [2381/2416] Replayed CriticalEmbedding.NewBatch07.Sublevel.Interpolation
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2382/2416] Replayed CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2386/2416] Replayed CriticalEmbedding.NewBatch07.Sublevel.Packing
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2696/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Measure
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2697/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Sublevel
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2698/2772] Replayed CriticalEmbedding.NewBatch07.Sublevel.Boxes
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2810/2853] Replayed CriticalEmbedding.ThirdBatch10.SubmersionSlicing
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2849/2853] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks (3.4s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean:20:13: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean:48:15: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2850/2853] Built CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz (3.5s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2851/2853] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck (3.5s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:48:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:49:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:58:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:59:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:39:19: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2852/2853] Built CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure (2.0s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2853/2853] Built CriticalEmbedding.ThirdBatch10.Checks (3.2s)
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:4:0: CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c) {f : Y × ℝ → ℝ}
+  (hf : Measurable f) (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun u => f (y, u)) t|) :
+  MeasureTheory.Measure.map f ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤
+    (μ B * (ENNReal.ofReal c)⁻¹) • MeasureTheory.volume
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:5:0: 'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2853 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=4.46s]
+@CriticalEmbedding.ThirdBatch10.map_affine_restrict_prod_withDensity_le : ∀ {d : ℕ} {B : Set (Fin d → ℝ)},
+  MeasurableSet B →
+    ∀ {lo hi : ℝ} (b : Fin d → ℝ) (s : ℝ) {δ c : ℝ},
+      0 < δ →
+        0 < c →
+          ∀ (f : (Fin d → ℝ) × ℝ → ℝ),
+            Measurable f →
+              (∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun u => f (b + δ • y, u)) (s + δ * t)|) →
+                ∀ (w : (Fin d → ℝ) × ℝ → ENNReal) (D : NNReal),
+                  (∀ᵐ (p :
+                      (Fin d → ℝ) × ℝ) ∂(MeasureTheory.volume.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi),
+                      w p ≤ ↑D) →
+                    MeasureTheory.Measure.map (fun p => f (b + δ • p.1, s + δ * p.2))
+                        (((MeasureTheory.volume.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)).withDensity
+                          w) ≤
+                      (↑D * (MeasureTheory.volume B * (ENNReal.ofReal (δ * c))⁻¹)) • MeasureTheory.volume
+'CriticalEmbedding.ThirdBatch10.map_affine_restrict_prod_withDensity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch10.integer_carrier_product_eq_exp : ∀ {ι : Type u_1} {E : Type u_2} (m : ι →₀ ℤ)
+  (φ : ι → E → ℝ) (wavelength : ι → ℝ),
+  (fun y => ∏ l ∈ m.support, Complex.exp (Complex.I * ↑(φ l y / wavelength l)) ^ m l) = fun y =>
+    Complex.exp (Complex.I * ↑(∑ l ∈ m.support, ↑(m l) * φ l y / wavelength l))
+'CriticalEmbedding.ThirdBatch10.integer_carrier_product_eq_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_product_jet_bound : ∀ {ι : Type u_1} {E : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ) {w : ℝ},
+  0 < w →
+    (∀ l ∈ m.support, w ≤ wavelength l) →
+      ∀ (k : ℕ) (x : E),
+        (∀ l ∈ m.support, ContDiffAt ℝ (↑(k + 1)) (φ l) x) →
+          ∀ {H : ℝ},
+            0 ≤ H →
+              ∑ l ∈ m.support, |↑(m l)| ≤ 4 →
+                (∀ l ∈ m.support, ‖iteratedFDeriv ℝ (k + 1) (φ l) x‖ ≤ H) →
+                  have a := fun y => ∏ l ∈ m.support, Complex.exp (Complex.I * ↑(φ l y / wavelength l)) ^ m l;
+                  ‖iteratedFDeriv ℝ k (fun y => (-Complex.I * ↑w * (a y)⁻¹) • fderiv ℝ a y) x‖ ≤ 4 * H
+'CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_product_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_tree_jet_bound : ∀ {Occ : Type u_1} {Label : Type u_2}
+  {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (p : Occ →₀ ℤ) (label : Occ → Label)
+  (φ : Label → E → ℝ) (wavelength : Label → ℝ) {w H : ℝ},
+  0 < w →
+    0 ≤ H →
+      ∀ (k : ℕ) (x : E),
+        ∑ i ∈ p.support, |↑(p i)| ≤ 4 →
+          have m := Finsupp.mapDomain label p;
+          (∀ l ∈ m.support, w ≤ wavelength l) →
+            (∀ l ∈ m.support, ContDiffAt ℝ (↑(k + 1)) (φ l) x) →
+              (∀ l ∈ m.support, ‖iteratedFDeriv ℝ (k + 1) (φ l) x‖ ≤ H) →
+                have a := fun y =>
+                  ∏ i ∈ p.support, Complex.exp (Complex.I * ↑(φ (label i) y / wavelength (label i))) ^ p i;
+                ‖iteratedFDeriv ℝ k (fun y => (-Complex.I * ↑w * (a y)⁻¹) • fderiv ℝ a y) x‖ ≤ 4 * H
+'CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_tree_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
