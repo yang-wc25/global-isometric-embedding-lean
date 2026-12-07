@@ -1,0 +1,81 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:45:16Z",
+  "commit_sha": "99071042144e24de12536e4c4b3684cfbc4fa075",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 19,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck",
+    "CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck",
+    "CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck",
+    "CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+    "CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch10.map_spectralRatio_restrict_prod_Icc_le",
+    "CriticalEmbedding.ThirdBatch10.hasDerivAt_physical_spectralRatio_of_column_jets",
+    "CriticalEmbedding.ThirdBatch10.map_physical_spectralRatio_restrict_prod_Icc_le",
+    "CriticalEmbedding.ThirdBatch10.normalized_integer_carrier_segment_bound",
+    "CriticalEmbedding.ThirdBatch10.quadratic_real_carrier_formula_and_lipschitz"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean": {
+      "bytes": 4553,
+      "git_blob_sha": "03c717d5ca4580cfc8818fac3b28a56b73d787c8"
+    },
+    "CriticalEmbedding/ThirdBatch10/SpectralRatioColumnJetCheck.lean": {
+      "bytes": 5423,
+      "git_blob_sha": "859524f1252dd8676bb3f56e15023b9cc10f3450"
+    },
+    "CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean": {
+      "bytes": 3772,
+      "git_blob_sha": "808044bfef9a29541bb9527ab8032e241131d077"
+    },
+    "CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean": {
+      "bytes": 3220,
+      "git_blob_sha": "f6622910345d37e0f25523918ec8581ab81fb3cc"
+    },
+    "CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean": {
+      "bytes": 3172,
+      "git_blob_sha": "2f591f96afe8068d4dd6b592a04645c7930a5aa7"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck",
+      "exit_code": 0,
+      "duration_sec": 9.44,
+      "output_bytes": 9821
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.57,
+      "output_bytes": 6355
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 38.31
+}
