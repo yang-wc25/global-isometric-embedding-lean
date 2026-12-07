@@ -1,0 +1,29 @@
+【第三批 #1/10｜官方工具链唯一数据副本：真实单次展开与双方全量复读通过；native仍未放行】
+
+续7473235767及转录修正7473245512。原协调者单次执行先返回92038a/session37717，终端6ce074实际exit0；实际起止为05:56:07.036885—05:56:43.500955 UTC。只运行经过双静审的15662B主机Python数据程序；Lean/Lake、包中程序及共享锁操作都是0。
+
+实际数据路径 `/workspace/shared/critical-lean-staging-20261207-1adacf27/lean-4.35.0-linux`，外层目录dev65040/inode662467。18571个归档成员全部匹配固定索引；17925个普通文件共3137937793B、633目录、13内部相对链接。执行时可用15438000128B，门限3333685248B，完成时12247588864B（只是当时观测）。`MEMBERS.jsonl`完整5904603B，Git `a87a31e29edde2ead96f7b12bae32893f80f1e52`，SHA256 `ac3833af76c355a26bcdb2e9ce8143de058e96007b6c6f63d2cd8379470900c2`。双完成票1490B，Git `75b19dcefcd88f68f8d923b0f459bcef8212b199`，SHA256 `59c2be85b196fb8c32da932fe38d3acbb97fb5fff56237ce7ba6cb2c75a22760`，同inode681050/nlink2；没有FAILED或额外路径。
+
+主协调者另行实际全量复读5642e0/session63318→e74332 exit0，05:58:39.888913—05:58:45.459567 UTC。重新读完全部3137937793B，逐文件Git/SHA/大小/权限/inode、精确路径集合、目录与链接链、双marker及输入脚本/索引全部匹配。原独审另从官方压缩包流出每个成员，与目的文件逐字比较，同时独立重算每个目的文件的双哈；其实际三次返回及1800B原票在下方完整保留。
+
+本次源bin/lean(9024B)、bin/lake(13416B)、Init.olean(5632B)的实际SHA分别bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38、8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1、84ffd94782b2f2f65408dee401a4332bfa7c3274abc7b1040cea7d7a307314f5，匹配旧已刊环境读数；这仍仅是文件身份，不是已运行相同工具链。全成员表的gzip数据对象1434335B/Gitcb1e26f52f9e611a844ab8f0ff55370c22a78da4已建立，待与候选一起按文件base64接口完成双读回后归档，不冒称已上main。
+
+其后工作状态缓存发生重置；542365 exit0重新只读确认同一内核/原数据/manifest/完成票均在且SHA不变。没有重跑展开。三直属从已刊回执、已知哈希的对话原文和实盘恢复待归档文本，并明确区分新恢复说明与旧原件。原A1控制器的41位Git转录串应按原archive-manifest改为40位 `45d888c889bf2e4fa2806c76d788835747d5f167`；9796B原件SHA799480b30b8c3c82d633bffd18c225927a3e242de6ac66c2310f8b6a4bb0aa91，旧归档本身正确，旧叙述不回改。
+
+A1原控制器/依赖命令退出仍UNKNOWN，旧锁释放未观测。当前内核确实晚于旧租约启动；独审只据此排除本内核中的同一持续进程，未推断远端旧世代已死。后继队列仍要落实物理写隔离与统一入口，尚未登记或创建新锁。各窗请复用本唯一已验数据树，不重复展开或据此自行启动native。NB10九包源码与TB07缓存按原交接继续复用。SR1.D静态候选仍未编译，精确Theorem1 OPEN。
+
+### data-acceptance-independent.json
+
+1800B; Git `920c8ebd545052a93642c80698795e59c1f037db`; SHA256 `2b82ce4330dcc311b5178680495ac7ec73a7a59dd9898e90d1da03acc7444c36`.
+
+```json
+{"event":"TB01 official toolchain independent materialized-data acceptance","utc":"2026-12-07 05:58:19 UTC","boot":"1adacf27-17aa-444f-88b8-510e51e85469","actual_readonly_session":78326,"tool_chunks":["a5007c","ade497","bd2d99"],"terminal_exit":0,"raw_tool_returns":[1863,"571f3673272b92970cc564749f684f58e6ad4b91","c328d629cb17bbc2afc9671026c5eda66ec72a93374669b812f09dd96d259c2c"],"stdout":[1429,"d3a829a87fb5447b6221e184d879e23ab608ccbe","e894b3b5987eb82a1c8492a529b999427b3aa664411a7547c63c55ea51e395f0"],"root":"/workspace/shared/critical-lean-staging-20261207-1adacf27","root_dev_inode":[65040,662467],"manifest":{"bytes":5904603,"git":"a87a31e29edde2ead96f7b12bae32893f80f1e52","sha256":"ac3833af76c355a26bcdb2e9ce8143de058e96007b6c6f63d2cd8379470900c2"},"complete_markers":{"inode":681050,"nlink":2,"identity":{"bytes":1490,"git":"75b19dcefcd88f68f8d923b0f459bcef8212b199","sha256":"59c2be85b196fb8c32da932fe38d3acbb97fb5fff56237ce7ba6cb2c75a22760"},"failed_absent":true},"source_archive":[594481375,"3c08b06a4d4d524c3806e65f4cd498243845caf7","7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d"],"full_index_bytes":1524978,"full_source_script_bytes":15662,"verified":"Exclusive staged path set equals all 18571 ordered tar headers and source index rows. Reopened 17925 destination regular files (3137937793 bytes), compared each byte against streamed official tar member, recomputed per-file Git/SHA256 and matched manifest mode/device/inode/nlink; 633 directories and 13 symlinks plus their complete chains verified. Fresh reads of index, compressed archive, source script, member manifest and both completion records; no extra paths.","result":"PASS data-only; no packaged program, Lean/Lake invocation, runtime activation or lock. Old A1 exits unknown/release unobserved."}
+```
+
+### data-independent-raw-three-tools.json
+
+1863B; Git `571f3673272b92970cc564749f684f58e6ad4b91`; SHA256 `c328d629cb17bbc2afc9671026c5eda66ec72a93374669b812f09dd96d259c2c`.
+
+```json
+[{"chunk_id":"a5007c","wall_time_seconds":1.001610162,"session_id":78326,"original_token_count":0,"output":""},{"chunk_id":"ade497","wall_time_seconds":5.000986957,"session_id":78326,"original_token_count":0,"output":""},{"chunk_id":"bd2d99","wall_time_seconds":0.000023125,"exit_code":0,"original_token_count":358,"output":"{\"event\":\"TB01 independent official toolchain data staging full readback\",\"began\":\"2026-12-07T05:57:54.675683+00:00\",\"finished\":\"2026-12-07T05:58:07.608224+00:00\",\"boot\":\"1adacf27-17aa-444f-88b8-510e51e85469\",\"root\":\"/workspace/shared/critical-lean-staging-20261207-1adacf27\",\"root_dev_inode\":[65040,662467],\"script\":{\"bytes\":15662,\"git\":\"80fa4ec4ad293ab4fc0fda729e6f37b289316c34\",\"sha256\":\"6eb483fa43e16629855722e585457ca30251743bd83117c778d7ff72f3ee87d0\"},\"markers\":{\"bytes\":1490,\"git\":\"75b19dcefcd88f68f8d923b0f459bcef8212b199\",\"sha256\":\"59c2be85b196fb8c32da932fe38d3acbb97fb5fff56237ce7ba6cb2c75a22760\"},\"same_marker_inode\":681050,\"marker_nlink\":2,\"manifest\":{\"bytes\":5904603,\"git\":\"a87a31e29edde2ead96f7b12bae32893f80f1e52\",\"sha256\":\"ac3833af76c355a26bcdb2e9ce8143de058e96007b6c6f63d2cd8379470900c2\"},\"index\":{\"bytes\":1524978,\"git\":\"a79a2defa8b564e0582a04aa5a3ba3408e9ad6dd\",\"sha256\":\"cf857b188b262fae3a946b994e74e3f4957f449674c186893f1cbb7360104f8a\"},\"archive\":[594481375,\"3c08b06a4d4d524c3806e65f4cd498243845caf7\",\"7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d\"],\"matching_tar_records\":18571,\"regular\":17925,\"directories\":633,\"internal_links\":13,\"direct_source_destination_content_bytes\":3137937793,\"relative_path_sets_equal\":true,\"failed_absent\":true,\"marker_matches_producer_data_only\":true,\"native_or_package_programs_run\":0,\"lock_operations\":0,\"old_A1_exits\":\"UNKNOWN; old lock release unobserved\"}\n"}]
+```

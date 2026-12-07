@@ -1,0 +1,18 @@
+{
+  "format": "Retained original source-audit team messages; this JSON container was created during text-only recovery.",
+  "source_pin": "9a24a6cfbce544176b6b477ab74d2a42f83a1ac1",
+  "source_prefix": "CriticalEmbedding/ThirdBatch01/verification/",
+  "original_messages": [
+    "先校正一处实际证据：lease04 README及你给的控制器Git字符串 `45d888c889bf2e04fa2806c76d788835747d5f167` 有41字符。固定9a24a6cf candidate-01/archive-manifest.json（Git dc7fc3be157d8a83d4ac632c22e1459dbc699967）逐项列真正9796B blob `45d888c889bf2e4fa2806c76d788835747d5f167`（`2e4f`），SHA799480b30b8c3c82d633bffd18c225927a3e242de6ac66c2310f8b6a4bb0aa91。该blob是归档内的原件身份，单独GET 404；我在只读解records压缩包核源码。guard blob原字已读。",
+    "解包并亲算9796B真Git45d888c889bf2e4fa2806c76d788835747d5f167、SHA799480…正确。Runner 25–32/59–96/138–220：旧WORK=`/workspace/scratch/378bf485b28d`，唯一自动mkdir为WORK/native-logs；实际lease04只覆写`affine-projection-lease-04.json`与`...-dependency-01.{json,log,sources.json}`，before/after只递归读旧repo的*.lean排除.lake；以r+打开已存在固定`/workspace/shared/critical-lean-build.lock`，仅单次NONBLOCK_LOCK_EX+核(65040,934756)，**未打开934757缓存锁**，无新锁或跨代扫描。唯一已提交argv是`lake build +Mathlib.RingTheory.Artinian.Ring`，cwd旧repo，PATH首旧runtime/lean-4.35.0-linux/bin；保留原环境，三个写cache显式旧`/tmp/tb01-affine-runtime-01/cache/{mathlib,xdg,lake}`，禁artifact restore；10个旧repo/.lake/packages链接按冻结manifest核至同一旧private根。子Lake可能写旧repo/.lake与私包的.lake/build、sidecars/临时输出，子进程继承旧锁fd；300s只是idle等stdin，不能终止正在执行的`subprocess.run`。源码没有转向新世代目标的发现程序，但继承完整env/PATH尾项、Lake能启动工具，以及stdin允许任意以lake为argv[0]的后续显式命令，标签只判前缀，均无OS约束；不可声称任意输入/重定向/链接下不可达。guard及完整有界结论随后。",
+    "Guard完整有界复核：9a24a6cf… `CriticalEmbedding/ThirdBatch01/verification/affine-point-reuse-02/verify_affine_runtime_under_lease.py.txt` 12123B Gitdcf9dba4f179c4cce9a07f011adcc844f0b29f08/SHA5251805bde1940f2eb6b685926e04b22251e3e363995083dd4b5ad270caaa610。源码24–36/51–83/86–148/150–211只在旧工作树native-logs、intake、repo、mirror、hash固定的包和donor/toolchain路径读/遍历；label正则限制；仅stat固定锁、可选fstat已传fd，本次`fd_stat_checked=false`，无flock。先哈希核两个helper再以非__main__名加载，只调用file_info / repository_guard / private_package / verify_link / git_guard等无变更支路；准备/改十个包链接/写激活journal的main没触发。Guard自身无open-write、mkdir/原生、无额外锁，仅写stdout JSON。实际子进程是activate helper :121–129的`git --no-optional-locks -c core.fsmonitor=false -C <fixed path> rev-parse HEAD`及`status --porcelain=v1 --untracked-files=no`，配置禁lazy-fetch/optional locks/global+system configs；原10 private与shared pkg、已列donor `/tmp/c07-recovery-mathlib-56a00585`（另一个donor就是旧shared/mathlib）。镜中18788条旧产物链接/私Git alternates目标均已在旧清单固定，guard只读；实查35,603私拷贝+1内部链接。Guard可行读动态枚举为旧mirror `os.walk`, 旧repo/.lake/packages `iterdir`, 固定未播种stem glob；不会去枚举整个/workspace/shared、/tmp或搜索其它世代。SHA绑定helper分别1017cc9c61bd012e4b45b0c3cbe9aa4fde313395/02c402a5e40f7ef25c47b1a591edfdab4c64457f。\n时间亦应分开：01:45:18.254099Z是旧flock取得；guard 01:45:58.927375Z exit0之后才见chunk f58504的command_started，后者打印在Popen前，原票未给exact提交UTC。01:53:42.381Z最后RUNNING/0B而无PID/exit/release。当前boot另起这一事实不能证明旧远端已死。复用判定：固定已提交argv/未再送stdin/旧映射不重定向时，无控制器或guard会自动发现未来独立根或新名锁；这组脚本**不提供强制隔离**。要排除物理重合需新generation证明路径/挂载/底层可写对象和包输出、临时/缓存/环境及资源范围都隔离，旧全局锁约定须另由owner明定，不能仅凭另起锁名获得native授权。无shell、外发、磁盘或锁操作。",
+    "进一步限定可启动/可写边界：runner选首个PATH中可执行`lake`，并非绝对路径exec；原pin有旧lake，PATH尾部和`HOME/TMPDIR/LEAN_*/LAKE_*`（除已覆写项）继续继承，Git guard也保留非GIT环境及仓库本地config。因而对所有潜在子工具/OS文件副作用的封闭写集，两个Python源码无法证明。旧A1准备档虽记录Lake为七类被seed的输出清旧叶后另写、Git alternates只用于读，但有18,788外部文件链接，本轮不得将其复述成任意程序都不可写的文件权限。记录command_started先于subprocess这一点排除了从该票推断子进程PID或输出路径已真正写入。"
+  ],
+  "historical_status": {
+    "A1_controller_exit": null,
+    "A1_dependency_exit": null,
+    "lock_release_observed": false,
+    "SR1D": "IMPLEMENTED_UNCOMPILED",
+    "current_action": "Text-only recovery. No native command or lock."
+  }
+}

@@ -1,0 +1,13 @@
+# SR1.D implemented candidate — native verification pending
+
+The exact phase-one head was published at 4d46e3c507363dc5402d2eea51b80daa95cb9e87. Root and independent actual full POSTs finished at 05:48:13 and 05:48:41 UTC; body work was released at 05:49:31 UTC. The four original receipts and the release record are retained without changing their historical fields.
+
+The 3866-byte anonymous source consists of the original 1044-byte head and 2822-byte body. At fixed y it packages the original raw-to-tangent linear map L, proves an identity for the entire time-one operator-valued family using the separate Hilbert–Schmidt coordinate norm formula, then applies the actual hemisphere Fréchet chain rule. It handles every original ambient direction and N=0. Only the original pointwise positive-radius hypothesis is used. SR1.O is not an additional dependency.
+
+The 4223-byte query has a 66-byte producer import and a 256-byte options/query suffix. The only source-token edit is example at UTF-8 [300,308) to a private theorem token at query [366,409). The unchanged body occupies source [1044,3866) and query [1145,3967). The 736-byte binder/result segment is identical. Reversing the documented edits recovers all 3866 source bytes. This is evidence about query identity; the query has not run.
+
+The independent 2183-byte source review is static only. No canonical Lean file, public declaration, actual elaborated type or axiom set is claimed. Strict compile, fresh import, complete explicit type, same-body #print axioms and loaded-artifact checks remain mandatory. No sorry, admit, custom axiom or extra hypothesis appears in the candidate text.
+
+The companion pointwise geometric note uses extra assumptions: cutoff one, normal-valued base and positive prescribed energy. Under those assumptions L is a Frobenius-coordinate tangent projection and the raw inclusion realizes a given normal tangent. Existing producers already supply this pointwise right inverse. The note does not turn the general D formula into an energy-preserving family, and it does not take over the all-mark P01.01.e parameter family or election.
+
+The working-state cache reset after implementation. The source, body, query, review and historical receipts were recovered from exact retained messages or published records, then matched to the hashes already recorded before the reset. No data materialization or native run was repeated. The source/cache handoff and the complete official toolchain data tree are separately archived as data-only evidence. Old A1 exits and release remain unobserved. The exact Theorem 1 is OPEN.

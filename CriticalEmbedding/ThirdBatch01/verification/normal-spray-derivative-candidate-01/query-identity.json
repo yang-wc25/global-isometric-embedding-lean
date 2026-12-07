@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "node": "TB01.SR1.D",
+  "status": "SOURCE_QUERY_IDENTITY_ONLY_NOT_EXECUTED",
+  "planned_producer": "CriticalEmbedding/ThirdBatch01/NormalSprayDerivativeChecks.lean",
+  "source": {
+    "bytes": 3866,
+    "git_blob": "a2229b5ff906a0175805e455dee7bc1adf625ec9",
+    "sha256": "4730b3c2cf3e57caa53cdacb7a4ba8759e11e21f3a2e06519d1555ec24848cf0"
+  },
+  "frozen_head": {
+    "bytes": 1044,
+    "git_blob": "bc2ffb6608064c77949bfbf3e12eb10309487b84",
+    "sha256": "01cd5bb9af3afbc6a2e42e50b4857c308f4567447ccf30d0e1ecd63064c427d0"
+  },
+  "body": {
+    "bytes": 2822,
+    "git_blob": "63b55a61613c5eaa923474396429d29f71edaff1",
+    "sha256": "266170100472f9ea7961f29721c1316d9360c26d99f61a6ebb2b5f0c01dc1c28"
+  },
+  "query": {
+    "bytes": 4223,
+    "git_blob": "9ff953f4a024a5727ff75231ed6685ad899d564c",
+    "sha256": "95186606045c9b0a83658eed5b51bdf61ba7e63fedea4aaf47b96972b7cf4b2a"
+  },
+  "prefix": {
+    "text": "import CriticalEmbedding.ThirdBatch01.NormalSprayDerivativeChecks\n",
+    "bytes": 66,
+    "git_blob": "dc8b1a33ae90a7ae2d6552a287653857ab1239d0",
+    "sha256": "bb3a098f06e7b2ebc9a4a25428056ff5ac49a9530eaef1940bad97432a6ef56f"
+  },
+  "rename": {
+    "source_token": "example ",
+    "query_token": "private theorem normalSprayDerivativeAudit ",
+    "source_UTF8_interval": [
+      300,
+      308
+    ],
+    "query_UTF8_interval": [
+      366,
+      409
+    ]
+  },
+  "suffix": {
+    "text": "\n\nset_option pp.universes true\nset_option pp.explicit true\nset_option pp.proofs true\nset_option pp.deepTerms true\nset_option pp.maxSteps 1000000\n\n#check @normalSprayDerivativeAudit\n\nset_option pp.universes false in\n#print axioms normalSprayDerivativeAudit\n",
+    "bytes": 256,
+    "git_blob": "3a4c582c0c1e6e1cb466e38e24f86bbaebe8e137",
+    "sha256": "78f655833d3c2088fe631d89e8b285cfe29c12b29eef938ee7872e59a4524b5f"
+  },
+  "binder_result": {
+    "bytes": 736,
+    "git_blob": "62d283c9970c63e3dbf22c645f47cb76e4902a49",
+    "sha256": "064f0b8bc2e2e517a5c9282bae1eff210da1da44ef6dbebc065f8e4be30c63d8"
+  },
+  "source_body_UTF8_interval": [
+    1044,
+    3866
+  ],
+  "query_body_UTF8_interval": [
+    1145,
+    3967
+  ],
+  "inverse_exact": true,
+  "same_body_exact": true,
+  "new_public_names": [],
+  "actual_query_exit": null,
+  "actual_private_name": null,
+  "actual_type": null,
+  "actual_axioms": null,
+  "native_executions": 0
+}

@@ -1,0 +1,86 @@
+import CriticalEmbedding.ThirdBatch01.NormalSprayDerivativeChecks
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+import CriticalEmbedding.Stress.LocalSphereSpan
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import GlobalEmbedding.Paper.HilbertSchmidtCoordinateNorm
+
+open Manifold GlobalEmbedding.Paper CriticalEmbedding.Stress
+
+universe u v w z
+
+private theorem normalSprayDerivativeAudit {E : Type u} {H : Type v} {M : Type w} {Y : Type z}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    {N : ℕ} (f : M → EuclideanSpace ℝ (Fin N)) (π : Y → M)
+    (R χ : Y → ℝ)
+    (A : Y → EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N))
+    (y : Y) (hr : 0 < R y) :
+    let P := EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin N)
+    ∃ L : P →L[ℝ] P,
+      HasFDerivAt (fun a : P ↦
+        (referenceNormalSphereSpray (I := I) f π R χ A a 1 y).toContinuousLinearMap) L 0 ∧
+      ∀ a : P, L a =
+        (referenceNormalSphereTangent (I := I) f π R χ A a y).toContinuousLinearMap
+  := by
+  let D := EuclideanSpace ℝ (Fin 4)
+  let V := EuclideanSpace ℝ (Fin N)
+  let P := D →L[ℝ] V
+  let Flat := EuclideanSpace ℝ (Fin (N * 4))
+  let pack : (D →ₗ[ℝ] V) ≃ₗ[ℝ] P := LinearMap.toContinuousLinearMap
+  let C : (D →ₗ[ℝ] V) →ₗ[ℝ] (D →ₗ[ℝ] V) :=
+    chartTangentProjection R χ (fun z ↦ (A z).toLinearMap) y
+  let normalProj : P →L[ℝ] P := referenceNormalFourColumns (I := I) f (π y)
+  let T (a : P) : D →ₗ[ℝ] V := referenceNormalSphereTangent (I := I) f π R χ A a y
+  let L : P →L[ℝ] P :=
+    (pack.toLinearMap.comp (C.comp (pack.symm.toLinearMap.comp normalProj.toLinearMap))).toContinuousLinearMap
+  have hL (a : P) : L a = pack (T a) := by
+    change pack (C (normalProj a).toLinearMap) = pack (T a)
+    exact congrArg (fun k : D →ₗ[ℝ] V ↦ pack k)
+      (chartTangentProjection_apply R χ (fun z ↦ (A z).toLinearMap) y (normalProj a).toLinearMap)
+  refine ⟨L, ?_, hL⟩
+  let e : Flat ≃L[ℝ] P := (hilbertSchmidtCoordinateEquiv 4 N).toContinuousLinearEquiv
+  let B : P →L[ℝ] Flat := e.symm.toContinuousLinearMap.comp L
+  have heB (a : P) : e (B a) = L a := e.apply_symm_apply (L a)
+  have hnorm (a : P) : ‖B a‖ ^ 2 =
+      columnEnergy (fun j : Fin 4 ↦ (L a) (EuclideanSpace.single j 1)) := by
+    have h := hilbertSchmidt_coordinate_norm 4 N (B a)
+    change ‖B a‖ ^ 2 =
+      columnEnergy (fun j : Fin 4 ↦ (e (B a)) (EuclideanSpace.single j 1)) at h
+    simpa only [heB a] using h
+  have hfun : (fun a : P ↦
+      (referenceNormalSphereSpray (I := I) f π R χ A a 1 y).toContinuousLinearMap) =
+      (fun a : P ↦ e (hemispherePoint (R y) (e.symm (A y)) (B a))) := by
+    funext a
+    have hq : columnEnergy (fun j : Fin 4 ↦ T a (EuclideanSpace.single j 1)) = ‖B a‖ ^ 2 := by
+      simpa only [hL a] using (hnorm a).symm
+    have hA' : pack (A y).toLinearMap = A y := pack.apply_symm_apply (A y)
+    change pack (energyRadiusFactor (R y)
+      (columnEnergy (fun j : Fin 4 ↦ T a (EuclideanSpace.single j 1))) 1 •
+      ((A y).toLinearMap + (1 : ℝ) • T a)) =
+      e (hemispherePoint (R y) (e.symm (A y)) (B a))
+    simp only [hq, energyRadiusFactor, hemispherePoint, one_pow, one_mul, one_smul,
+      map_smul, map_add, hA', ← hL a, e.apply_symm_apply, heB a]
+  have hh : HasFDerivAt (hemispherePoint (R y) (e.symm (A y)))
+      (ContinuousLinearMap.id ℝ Flat) (B 0) := by
+    rw [map_zero]
+    exact hemispherePoint_hasFDerivAt_zero hr (e.symm (A y))
+  have hi := hh.comp (0 : P) B.hasFDerivAt
+  have ho := e.toContinuousLinearMap.hasFDerivAt.comp (0 : P) hi
+  have hd : e.toContinuousLinearMap.comp ((ContinuousLinearMap.id ℝ Flat).comp B) = L := by
+    apply ContinuousLinearMap.ext
+    intro a
+    exact e.apply_symm_apply (L a)
+  rw [hfun]
+  simpa only [Function.comp_def, hd] using ho
+
+
+set_option pp.universes true
+set_option pp.explicit true
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @normalSprayDerivativeAudit
+
+set_option pp.universes false in
+#print axioms normalSprayDerivativeAudit

@@ -1,0 +1,362 @@
+{
+  "A1_old_beyond_31": [
+    [
+      "Mathlib.RingTheory.Artinian.Ring",
+      "0f818e5410c5909d.ltar"
+    ],
+    [
+      "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian",
+      "78b3cfc6284fc53a.ltar"
+    ],
+    [
+      "Mathlib.RingTheory.Nullstellensatz",
+      "f8f1ce2218aab578.ltar"
+    ],
+    [
+      "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet",
+      "c3fec9cb848c7954.ltar"
+    ],
+    [
+      "Mathlib.RingTheory.Spectrum.Prime.Jacobson",
+      "26723d7e7f2a5e08.ltar"
+    ],
+    [
+      "Mathlib.RingTheory.Spectrum.Prime.Noetherian",
+      "1ca4f7e5eaab6b3f.ltar"
+    ],
+    [
+      "Mathlib.Topology.JacobsonSpace",
+      "3ce7b88b94598372.ltar"
+    ]
+  ],
+  "A1_single_three_root_historical_scope": {
+    "archive": {
+      "bytes": 1672254,
+      "git_blob": "e923c7d0ca3a36db2b3a172bcf34cb41e5762cb2",
+      "sha256": "b1336958bdf622dc0d0f473e7bae5795e067af6991d45f1483f1df462e40610a"
+    },
+    "computed_from_recovered_text": [
+      1006157,
+      "0db6813dbe38ecfb3e5b75d9a73d31da6bd27302",
+      "1b35adf8c84ee620410c424a9061916d66dd185794d5922cc273e2dded3048ca"
+    ],
+    "later_joint_scope": {
+      "combined_modules": 4355,
+      "guarded_project_sources": 28,
+      "material_receipt_rows": 54392,
+      "native_outcome": "old lease04 exit/release UNKNOWN",
+      "stage": "A1 with All, subsequent guarded private mirror"
+    },
+    "old_record_id": {
+      "bytes": 1006157,
+      "git_blob": "0db6813dbe38ecfb3e5b75d9a73d31da6bd27302",
+      "path": "intake/affine-point-native-preflight-reuse.json",
+      "sha256": "1b35adf8c84ee620410c424a9061916d66dd185794d5922cc273e2dded3048ca"
+    },
+    "phase1": "dbc9e07595ec15adac5900fee0d6786b0c3684bb",
+    "record_dir_at_ref": "CriticalEmbedding/ThirdBatch01/verification/affine-point-candidate-01",
+    "record_name": "records.json.gz",
+    "ref_read": "6df4d777078b31f40b1b61c51a8892add6c36872",
+    "root_repo": "yang-wc25/global-isometric-embedding-lean",
+    "roots": [
+      "Mathlib.RingTheory.Nullstellensatz",
+      "Mathlib.RingTheory.Spectrum.Prime.Jacobson",
+      "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet"
+    ],
+    "seven": [
+      "Mathlib.RingTheory.Artinian.Ring",
+      "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian",
+      "Mathlib.RingTheory.Nullstellensatz",
+      "Mathlib.RingTheory.Spectrum.Prime.ConstructibleSet",
+      "Mathlib.RingTheory.Spectrum.Prime.Jacobson",
+      "Mathlib.RingTheory.Spectrum.Prime.Noetherian",
+      "Mathlib.Topology.JacobsonSpace"
+    ],
+    "solo_closure": {
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 72,
+      "importGraph": 35,
+      "mathlib": 1856,
+      "plausible": 13,
+      "proofwidgets": 10,
+      "toolchain": 1600
+    },
+    "utc_observed": "2026-12-07T00:03:20.566228+00:00"
+  },
+  "D_direct": [
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+    "Mathlib.Analysis.InnerProductSpace.Orthogonal",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.Dimension.Free",
+    "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    "Mathlib.LinearAlgebra.StdBasis",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension"
+  ],
+  "SR1_direct": [
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Inv",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+    "Mathlib.Analysis.InnerProductSpace.Orthogonal",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.Basic",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.Dimension.Free",
+    "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    "Mathlib.LinearAlgebra.StdBasis",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension"
+  ],
+  "actions": {
+    "Lake": 0,
+    "Lean": 0,
+    "leantar": 0,
+    "locks": 0,
+    "materialized_packages": 0,
+    "network_downloads": 0
+  },
+  "argv": [
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/closure-handoff-01/collect-cache-metadata.py"
+  ],
+  "core_frontier": {
+    "count": 204,
+    "explicit_only": true,
+    "sha256": "06eb06716c661d8ec71cf5f42d52ec88b0f439da771af66fd53b3b12fd513abd"
+  },
+  "eight_missing_direct": [
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.EuclideanDist",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace"
+  ],
+  "external_source": {
+    "D_and_SR1": {
+      "bytes": 33489557,
+      "count": 2636,
+      "selected": 2558,
+      "sorted_identity_sha256": "fc65fc7a3e18b9ac95b3b9fccd86740b0ba863fe351f8e6e2dcba410a37d1ef4",
+      "tar_members": 78
+    },
+    "old_A1": {
+      "bytes": 24380146,
+      "count": 2136,
+      "selected": 1998,
+      "sorted_identity_sha256": "b766f4ff9b92843915555759e3b8813d90c75b48283f3e584b30d9ddb5d6fc42",
+      "tar_members": 138
+    },
+    "union": {
+      "bytes": 35289974,
+      "count": 2777,
+      "selected": 2564,
+      "sorted_identity_sha256": "0d9d39391e132dd93d37301c9000540e8611ef3bce913239ebf6e64cf9244023",
+      "tar_members": 213
+    }
+  },
+  "finished_reads_utc": "2026-12-07T06:10:49.976886+00:00",
+  "inputs": {
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/b10-ltar-source-crosscheck-01/matched-2815.jsonl": [
+      903191,
+      "4627a7b93cd8cbcfec541539070785f384a87d18",
+      "a3a8dfed444b2e3699661c50d7c8176c0468fc606059ff5124281b3dcd9b089c"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/LeanSearchClient-d6b4c7be5be75ec4917c873ac50c756dc1436372.tar.gz": [
+      13221,
+      "8edec929504e96d674b388888c87565f4f9cd516",
+      "bdd04cafc4385c3a236568127692ec197a06b97de413436623cba3e7811e010c"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/Qq-dce0ad79c486cb1fb504af04f953c3466b0c6db8.tar.gz": [
+      33005,
+      "eb64a138b9f04ced2bcf65e89dce7b056a5c59d7",
+      "ea7f24d48b20dc748c419a57926280de9611769f21d9db1dbb0ef7a5e536335f"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/aesop-4a174c490d8707121c4a9290800489f105d85e07.tar.gz": [
+      207806,
+      "5a2814b2b6b6619329b4ab81fe5f05731bebec9e",
+      "51146a125539b3eab0390c94bf90440cbfd4a4af1ab3fc3a1cc65fa49d248d98"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/batteries-66e469188fe07963e5cf666c7d4433f45b8131c5.tar.gz": [
+      376243,
+      "b4c804e23cc1f069fc8203cc8793162d01e507f1",
+      "e186aeb771cc7abaa64a738f0cee2743e89ca34e09e7efcb48520af847e2e92d"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/globalEmbedding-3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b.tar.gz": [
+      5198422,
+      "e9c27b0b0c94fa55c32cbf96d7a6d6a668238b1f",
+      "31464bb9d0b3cba34af49d255bd0ce25d9be265396f33286bd1246ccbed9ded7"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/importGraph-a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93.tar.gz": [
+      179415,
+      "af618115c5da86618480cd8dc77e84de9a2adbe1",
+      "578c04f8b0df045c0e4091cf3633336c4785927269ef77bb47a6080e5d3b2ca5"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/mathlib-56a005855ea17e0b0958f73ec801ae140b0a1679.tar.gz": [
+      23981222,
+      "cfbe8f23ccae487e17322cd7fe29ed2f301c3a8c",
+      "45567f6e07607b787026d287c8ec1828f6cabc8debe11a45a521750580e3a0d5"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/plausible-dfa4f38190d07c37e315953e08b90fe2d95b3c24.tar.gz": [
+      43055,
+      "fb58589d71e2d250ad603212d856536252ff6b09",
+      "3f157cbc2450a6d14f32f18c7a1efd12ee8209a335b3c8ea05248eece9beb342"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/archives/proofwidgets-df72b022e558978a1c50264cfc4d7fec86fa8e04.tar.gz": [
+      3894960,
+      "0b28cae194d490a5531c0f68ea34018d67050bdb",
+      "1eaae7c4f21d9f0d7595ff7dd8b527b8ac6c59c932c162f5bdd9116f40407dec"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/materialization-record.json": [
+      1273953,
+      "8a2ac17cf20f864e0b02e8cfcbd21c1a7dccb1f5",
+      "a9eba645d00f964f31763d151f5e4965a97088ddda94d438c4c6ccd10b4b90a3"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/selected-plan.json": [
+      718041,
+      "6474a8203185a2303f6db6ce1487abb93118be03",
+      "fcf93f1d055591f67dca5105187b6b383be38f73c0476c61ddc01bb19987e414"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/mathlib-cache-staging-11820118656.zip": [
+      461329077,
+      "00f7746e3621ab725efffbc1259d22e0a0fcd35a",
+      "7e0f71b0148c08419eece17c487a112a5dc844a6d70fb564a6f36be8013487d2"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/archive-trace-index-9171.jsonl": [
+      1609415,
+      "080d2b00ed5f208e5b028ad4f21022727beb26c1",
+      "156f0d2dd11bbc4e740caeafb82967aee29ce9596fa03775dfc2186b8ffff3bd"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/audit-r13-cache.py": [
+      11812,
+      "041c4f6b5fb11747fd025009559b2c645ec5f13e",
+      "e3daaa0fbb05d802442526a76b1437d6adaf879f6ef7d5b32638105d3c758466"
+    ],
+    "/workspace/scratch/c07-recovery-20261207/r13-cache-inspection-01/r13-module-to-ltar-and-imports-2850.jsonl": [
+      552976,
+      "8c61109a4f366e0c6bb866715bfdd0835293eccd",
+      "1b0e736d98ac52f4984255a6c1edbfae3f010905ea4173868bcd8d7be00cadc1"
+    ],
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/closure-handoff-01/d-project-sources.json": [
+      18739,
+      "631ab00ea878979f5c4be33d93eaefe2f77a802f",
+      "e93ceb324791e3f0bd5193367ab7ded7f1dda537e852e9410231e2b41c7170ab"
+    ],
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/closure-handoff-01/d-seven-current-project-GET.json": [
+      1866,
+      "5d9287401cb6fd8783373940f63579a44063281a",
+      "f12e07d81b3f2fa7739dc812f9a92378bae01dc549c334947efa31c7fcc3ecda"
+    ],
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/closure-handoff-01/old-a1-external-expectations.jsonl": [
+      201689,
+      "29e422bf9dea2b19e5c67dbffeb29796eec01ab1",
+      "44d5d4e606d012bc2fef2615bd789036bf0345b0c3f9e219dda9dea961e4cbe3"
+    ],
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/closure-handoff-01/old-a1-stage.json": [
+      1958,
+      "55ab65e60a3c0135b542255f79e23a57b0cc231b",
+      "0eaa2736bc8ecab1e8ec6905c4d74b5d1eabdb900554eb8129f1f025a2d26f92"
+    ]
+  },
+  "names_sha256": "b9e51be91160f5dd540c31abed84067b0982598846bd4219651d56083d40dfaf",
+  "new_17_complete_flagged_table_sha256": "5bb3427b818205397470ec9f21ee78cd5ea63a64824f59b34ad9843ec95d85de",
+  "new_ilean_modules": 17,
+  "noncore_cached_edges": 8007,
+  "noncore_cached_module_count": 2636,
+  "ordered_neighbor_table_sha256": "9151d10dd5fa28d19a3792c3ae6eb67dc90e2b276a5eb77c56279fdbee88c939",
+  "output_tables": {
+    "external-cache-imports.jsonl": [
+      713699,
+      "7d36627c7decc403ef5856ebed91213f5607e848",
+      "6fb61afc6caa39eb4d2867f99740ae32fee93b0285f53be1a48a2705a74e5d9e"
+    ],
+    "external-source-identities.jsonl": [
+      633819,
+      "eff8e9470c94a63b9a072d98558e6a9f4653edfd",
+      "96fa9d762b4a55a92b1a52e03bcef93f08f773b3ef79f64a1f70b635297ba74b"
+    ],
+    "new-17-ilean-reads.jsonl": [
+      6435,
+      "d955b80c905d1524ae095ef292cd525f52315270",
+      "4eb301c9ae650d3d923a163ffa69e92aaccfa2c4d1aa45f90f08f2c49e92379c"
+    ],
+    "nine-archives.jsonl": [
+      3537,
+      "b8a54fd02b9e8ae7acdb096436ecf225f480628b",
+      "82dfc97847185448e6a073f074dce733cacb8b997904d812c5eb9ebc5a69a3f4"
+    ],
+    "old-a1-trace-entries.jsonl": [
+      380460,
+      "1fa0cebd0c590056e288d468d9534289b6485e25",
+      "f5f770330a8cc6c3a7f50d79c912ecd1c9d87ea89778f78900ff14046be0f675"
+    ],
+    "project-verified-identities.jsonl": [
+      8510,
+      "74b6c1f02f22cfca2a8c3b7bc1661ad7c2254f5d",
+      "cc07e5c589ae7c34597facb690ef31bb2122b94427981cc2feb354a4d5d625c9"
+    ],
+    "toolchain-direct-frontier.jsonl": [
+      5120,
+      "6c62c7eb323bb1813d12966072d66b773745e529",
+      "d9d0c4a9fce6e094acb3bd8edeec208cd9ad4bd400455dbb02d11b2fc5abcb1f"
+    ]
+  },
+  "project_rows": {
+    "D": 24,
+    "D_bytes": 93816,
+    "SR1": 18,
+    "actual_CE_GET": 7,
+    "actual_GE_tar": 17
+  },
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "source_ids_grammar": "sorted module TAB bytes TAB Git blob TAB SHA256 LF",
+  "stage_note": "The 4355 later joint private-mirror closure and 28-source guard are not the 3736-module historical A1-alone graph. The 204 explicit core references are a frontier, not the full recursive toolchain closure. Fresh data reads do not run or load Lean artifacts. No proof or lock outcome is inferred.",
+  "started_utc": "2026-12-07T06:10:47.882920+00:00",
+  "unresolved_external_nodes": []
+}

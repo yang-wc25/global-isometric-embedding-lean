@@ -1,0 +1,108 @@
+{
+  "archive_encoding": "Optional transport file closure-handoff-texts.json.gz contains a UTF-8 JSON object mapping each basename, including manifest.json, to the original UTF-8 text. gzip mtime=0.",
+  "counts": {
+    "D_SR1_noncore": 2636,
+    "D_SR1_nonselected_mathlib_source_reads": 78,
+    "GE_real_source_tar_reads": 17,
+    "bytes_before_manifest": 2010928,
+    "core_direct_frontier_only": 204,
+    "downloads": 0,
+    "files_before_manifest": 15,
+    "joint_root_module_count_old": 4355,
+    "locks": 0,
+    "materialized_packages": 0,
+    "native": 0,
+    "new_ilean_metadata_modules": 17,
+    "old_lease04_guard_project_sources": 28,
+    "old_single_root_family_three_roots": 3736
+  },
+  "d_phase1": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "files_excluding_this_manifest_and_optional_transport_archive": {
+    "README.md": [
+      4381,
+      "46b6ea5aae1dce3759b16726dd7bedda7e490450",
+      "827cbe6a900e7dd85c073738c27e23cffbc2214fb259130f55da7145677bd1ad"
+    ],
+    "collect-cache-metadata.py": [
+      12362,
+      "bf64f2b9fe802cc386879e7b71c5b08f4b0de6f7",
+      "93b9db7ac9402f2b55f0ce12ad76b35ac9cdd895e573631d6d954c5a2744c504"
+    ],
+    "d-project-sources.json": [
+      18739,
+      "631ab00ea878979f5c4be33d93eaefe2f77a802f",
+      "e93ceb324791e3f0bd5193367ab7ded7f1dda537e852e9410231e2b41c7170ab"
+    ],
+    "d-seven-current-project-GET.json": [
+      1866,
+      "5d9287401cb6fd8783373940f63579a44063281a",
+      "f12e07d81b3f2fa7739dc812f9a92378bae01dc549c334947efa31c7fcc3ecda"
+    ],
+    "external-cache-imports.jsonl": [
+      713699,
+      "7d36627c7decc403ef5856ebed91213f5607e848",
+      "6fb61afc6caa39eb4d2867f99740ae32fee93b0285f53be1a48a2705a74e5d9e"
+    ],
+    "external-source-identities.jsonl": [
+      633819,
+      "eff8e9470c94a63b9a072d98558e6a9f4653edfd",
+      "96fa9d762b4a55a92b1a52e03bcef93f08f773b3ef79f64a1f70b635297ba74b"
+    ],
+    "new-17-ilean-reads.jsonl": [
+      6435,
+      "d955b80c905d1524ae095ef292cd525f52315270",
+      "4eb301c9ae650d3d923a163ffa69e92aaccfa2c4d1aa45f90f08f2c49e92379c"
+    ],
+    "nine-archives.jsonl": [
+      3537,
+      "b8a54fd02b9e8ae7acdb096436ecf225f480628b",
+      "82dfc97847185448e6a073f074dce733cacb8b997904d812c5eb9ebc5a69a3f4"
+    ],
+    "old-a1-external-expectations.jsonl": [
+      201689,
+      "29e422bf9dea2b19e5c67dbffeb29796eec01ab1",
+      "44d5d4e606d012bc2fef2615bd789036bf0345b0c3f9e219dda9dea961e4cbe3"
+    ],
+    "old-a1-stage.json": [
+      1958,
+      "55ab65e60a3c0135b542255f79e23a57b0cc231b",
+      "0eaa2736bc8ecab1e8ec6905c4d74b5d1eabdb900554eb8129f1f025a2d26f92"
+    ],
+    "old-a1-trace-entries.jsonl": [
+      380460,
+      "1fa0cebd0c590056e288d468d9534289b6485e25",
+      "f5f770330a8cc6c3a7f50d79c912ecd1c9d87ea89778f78900ff14046be0f675"
+    ],
+    "project-verified-identities.jsonl": [
+      8510,
+      "74b6c1f02f22cfca2a8c3b7bc1661ad7c2254f5d",
+      "cc07e5c589ae7c34597facb690ef31bb2122b94427981cc2feb354a4d5d625c9"
+    ],
+    "read-receipt.json": [
+      15315,
+      "82f6693644ae5100215718c8ea4687eb12802d61",
+      "301093e53e337352b22f9df73632d01a8c53d69e88decc483706efb722a516c1"
+    ],
+    "tool-returns.json": [
+      3038,
+      "019204564f3c66b95b55848b84acb317e04eb8f8",
+      "c5fc5c05e2bb1db18634f48a5893049fd1009a9b2f5ea0fa2550a5797f8d4872"
+    ],
+    "toolchain-direct-frontier.jsonl": [
+      5120,
+      "6c62c7eb323bb1813d12966072d66b773745e529",
+      "d9d0c4a9fce6e094acb3bd8edeec208cd9ad4bd400455dbb02d11b2fc5abcb1f"
+    ]
+  },
+  "generated_utc": "2026-12-07T06:11:59.148806+00:00",
+  "identity_fields": [
+    "bytes",
+    "Git blob SHA1",
+    "SHA256"
+  ],
+  "last_issue_ID_checked": 7473452511,
+  "latest_CE_read": "6df4d777078b31f40b1b61c51a8892add6c36872",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "schema": "tb01-existing-data-closure-handoff-01",
+  "state": "ACTUAL_HOST_DATA_READBACK_ONLY"
+}
