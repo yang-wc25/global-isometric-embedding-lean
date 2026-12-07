@@ -703,4 +703,100 @@ theorem physicalMixedSite_demand_forcingJet_on_normalGrid
   exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le fit j)
     (norm_nonneg _)).trans atWidth
 
+/-- The same physical menu intensity in any continuous linear kernel coordinates. -/
+theorem PhysicalMeanMenu.intensity_eq_in_coordinates
+    {n k : ℕ} {M Ω : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}
+    (P₀ : PhysicalMeanMenu D z hz Ω) (sign : P₀.Signed)
+    {d l : ℕ} (slot : Fin l ≃ Fin P₀.count)
+    (coords : (D.row z).ker ≃L[ℝ] E d)
+    (base mask : ℝ) (target : StrongDual ℝ S) (u : Fin l) :
+    let V := fun j : Fin l ↦ coords (D.projectMean z hz (P₀.column (slot j)))
+    let y := coords (D.projectMean z hz target)
+    P₀.intensity base mask target (slot u) =
+      base * Real.exp (inner ℝ (V u) (matrixExponentialMomentInverse V 0)) +
+      mask^2 * inner ℝ (V u) ((matrixExponentialHessian V 0).inverse y) := by
+  classical
+  intro V y
+  let T : E P₀.dim ≃L[ℝ] E d := P₀.coordinates.symm.trans coords
+  let adj : E d →L[ℝ] E P₀.dim := T.toContinuousLinearMap.adjoint
+  let y₀ := P₀.coordinates (D.projectMean z hz target)
+  letI : Nonempty (Fin l) := ⟨u⟩
+  letI : Nonempty (Fin P₀.count) := ⟨slot u⟩
+  have moved (q : (D.row z).ker) : T (P₀.coordinates q) = coords q := by
+    change coords (P₀.coordinates.symm (P₀.coordinates q)) = coords q
+    rw [P₀.coordinates.symm_apply_apply]
+  have col (j : Fin l) : T (P₀.vector (slot j)) = V j :=
+    moved (D.projectMean z hz (P₀.column (slot j)))
+  have targ : T y₀ = y := moved (D.projectMean z hz target)
+  have pair (j : Fin l) (x : E d) :
+      inner ℝ (P₀.vector (slot j)) (adj x) = inner ℝ (V j) x := by
+    calc
+      _ = inner ℝ (T (P₀.vector (slot j))) x :=
+        ContinuousLinearMap.adjoint_inner_right T.toContinuousLinearMap _ _
+      _ = _ := by rw [col j]
+  have signedV : ∀ x : E d, x ≠ 0 → ∃ j : Fin l, 0 < inner ℝ (V j) x := by
+    intro x hx
+    have ha : adj x ≠ 0 := by
+      intro hzero
+      apply hx
+      have hh := T.toContinuousLinearMap.adjoint_inner_right (T.symm x) x
+      change inner ℝ (T.symm x) (adj x) = inner ℝ (T (T.symm x)) x at hh
+      rw [hzero, inner_zero_right, T.apply_symm_apply] at hh
+      exact (inner_self_eq_zero (𝕜 := ℝ)).mp hh.symm
+    obtain ⟨i, hi⟩ := sign (adj x) ha
+    refine ⟨slot.symm i, ?_⟩
+    rw [← pair (slot.symm i) x, slot.apply_symm_apply]
+    exact hi
+  have pushMoment (x : E d) : matrixExponentialMoment V x =
+      T (matrixExponentialMoment P₀.vector (adj x)) := by
+    let term (i : Fin P₀.count) : E P₀.dim :=
+      Real.exp (inner ℝ (P₀.vector i) (adj x)) • P₀.vector i
+    change (∑ j, Real.exp (inner ℝ (V j) x) • V j) = T (∑ i, term i)
+    rw [← slot.sum_comp term, map_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    change Real.exp (inner ℝ (V j) x) • V j =
+      T (Real.exp (inner ℝ (P₀.vector (slot j)) (adj x)) • P₀.vector (slot j))
+    rw [map_smul, pair j x, col j]
+  have rootSame : adj (matrixExponentialMomentInverse V 0) =
+      matrixExponentialMomentInverse P₀.vector 0 := by
+    apply matrixExponentialMoment_injective P₀.vector sign
+    apply T.injective
+    calc
+      _ = matrixExponentialMoment V (matrixExponentialMomentInverse V 0) :=
+        (pushMoment _).symm
+      _ = 0 := matrixExponentialMomentInverse_moment V signedV 0
+      _ = _ := by rw [matrixExponentialMomentInverse_moment P₀.vector sign 0, map_zero]
+  have gramMap (x : E d) :
+      T (matrixExponentialHessian P₀.vector 0 (adj x)) = matrixExponentialHessian V 0 x := by
+    have oldGram (w : E P₀.dim) : matrixExponentialHessian P₀.vector 0 w =
+        ∑ i : Fin P₀.count, inner ℝ (P₀.vector i) w • P₀.vector i := by
+      simp [matrixExponentialHessian, ContinuousLinearMap.sum_apply, InnerProductSpace.rankOne_apply]
+    have newGram (w : E d) : matrixExponentialHessian V 0 w =
+        ∑ j : Fin l, inner ℝ (V j) w • V j := by
+      simp [matrixExponentialHessian, ContinuousLinearMap.sum_apply, InnerProductSpace.rankOne_apply]
+    rw [oldGram, map_sum, newGram]
+    calc
+      _ = ∑ j : Fin l, T (inner ℝ (P₀.vector (slot j)) (adj x) • P₀.vector (slot j)) :=
+        (slot.sum_comp (fun i : Fin P₀.count ↦ T (inner ℝ (P₀.vector i) (adj x) • P₀.vector i))).symm
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [map_smul, pair j x, col j]
+  have gramSame : adj ((matrixExponentialHessian V 0).inverse y) =
+      (matrixExponentialHessian P₀.vector 0).inverse y₀ := by
+    symm
+    apply (matrixExponentialHessian_isInvertible P₀.vector sign 0).inverse_apply_eq.mpr
+    apply T.injective
+    rw [targ, gramMap, (matrixExponentialHessian_isInvertible V signedV 0).self_apply_inverse y]
+  change base * Real.exp (inner ℝ (P₀.vector (slot u)) (matrixExponentialMomentInverse P₀.vector 0)) +
+    mask^2 * inner ℝ (P₀.vector (slot u)) ((matrixExponentialHessian P₀.vector 0).inverse y₀) = _
+  rw [← rootSame, ← gramSame, pair u (matrixExponentialMomentInverse V 0),
+    pair u ((matrixExponentialHessian V 0).inverse y)]
+
 end CriticalEmbedding.Endpoint

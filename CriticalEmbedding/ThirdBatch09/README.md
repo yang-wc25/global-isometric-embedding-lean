@@ -1068,3 +1068,62 @@ the actual caller to use smooth local kernel coordinates. That caller
 must still identify the local menu grouping and provide the true
 guard/mask scalar germs and an adequate extension window. The already
 recorded primitive and native-build gaps remain unchanged.
+
+## Canonical actual-menu coordinate invariance
+
+The interface frozen in `de6988bf2b668e54795c92d9f0d4321477a69c27`
+now has its complete 79-line body after the original fourteen exports.
+The canonical source has fifteen public exports in 803 lines. All earlier
+source, imports and default budgets remain unchanged.
+
+The same T and its real adjoint transport both the zero exponential moment
+and the zero-point Hessian. The two inverse identities follow from the
+original moment uniqueness and Gram invertibility; no inverse norm or
+isometry estimate is needed for this exact pointwise equality. The original
+label u supplies both finite-index Nonempty instances. The proof keeps S
+only a normed real vector space and includes a zero-dimensional kernel.
+
+The complete body received cross-review of the moment, Gram and final
+scalar identities against the actual fixed APIs. It remains uncompiled,
+like the rest of this expanded MTJ1 source. No acceptance count or axiom
+result changes. The prior native failure and the upstream B scope request
+remain as recorded.
+
+## Alignment with C69's existing selected coefficient producer
+
+C69's `NativeSelectedMeanCoefficients.lean` was read in full at
+`4a9517f37180af0a392c5a02958c8d50c8bd6215`. Its seven isometric-reindex
+lemmas, SelectedLabelGeometry and selected coefficient production remain
+the C owner's implementation. It already imports MaterialTargetJets;
+this module adds no reverse import or parallel SelectedLabelGeometry.
+
+The new exact-menu equality covers arbitrary continuous linear coordinate
+equivalences. If C chooses to broaden its coordinates field from
+E Q.dim ≃ₗᵢ[ℝ] E B.dim to E Q.dim ≃L[ℝ] E B.dim, its original isometric
+data can be converted with toContinuousLinearEquiv. The original two
+weight_same and coefficient_same conclusions can then be recovered from
+the new theorem as follows, within the existing same-point data:
+
+~~~lean
+let Q := G.namedMeanMenu a z
+let Cz := Q.coordinates.trans (B.coordinates z)
+have hs : Q.Signed := (A z).signed (G.labels z a).1
+have hw := Q.intensity_eq_in_coordinates hs (B.enumeration z) Cz
+  1 0 (0 : Cov) B.label
+have hc := Q.intensity_eq_in_coordinates hs (B.enumeration z) Cz
+  0 1 H B.label
+~~~
+
+Use the original sameColumns and sameRead to identify the two coordinate
+fields, named to identify the same actual label, and the original intensity
+definition to isolate the weight and Gram coefficient. This is a handoff
+fragment, not another compiled theorem or an edit of C's file. Once those
+two conclusions are supplied, C's existing selected_same, extension and
+unit-price construction retain their original role.
+
+Our neighborhood-based of_unitIntensity constructs a scalar extension.
+C's global of_unit retains its explicitly supplied density formula. The
+two sources therefore keep their existing interfaces and original material
+objects. The pointwise transport does not by itself give the actual
+columns, guard, mask, selected-label grouping, closed-domain extension or
+early uniform price. These remain explicit, and Theorem1 remains OPEN.

@@ -2881,7 +2881,8 @@
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_finite_tests",
         "CriticalEmbedding.Endpoint.physicalMixedSite_demand_forcingJet_on_normalGrid",
         "CriticalEmbedding.Endpoint.SpatialGaussianFamily.nativeColumn_contDiffOn_of_unitIntensity",
-        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity"
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.Coefficients.of_unitIntensity",
+        "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2894,7 +2895,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "fourteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fifteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2908,7 +2909,7 @@
       },
       "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
       "remaining_obligations": [
-        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all fourteen named queries. The original failed native receipt is preserved.",
+        "The failing upstream declarations must be repaired by their owners; then actually compile this complete MTJ1 source and execute all fifteen named queries. The original failed native receipt is preserved.",
         "The actual smoothed pair.2 tensor producer is implemented with the same-window high-order exitGainPrice table, but remains unverified until native compilation.",
         "Supply actual unit-intensity Coefficients from the original common source geometry and genuine same-label selected intensity germs near closure D.domain; the implemented reuse constructor then yields finite test materials. The early uniform primitive inequality across a later varying G-family remains unpaid.",
         "Retain actual frame, cut, row conditioning, common global means and local identity/support inputs.",
@@ -2916,8 +2917,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 35602,
-        "lines": 707,
+        "chars": 40676,
+        "lines": 803,
         "default_budget": true,
         "new_dependencies": false,
         "source_placeholders": []
@@ -3064,7 +3065,7 @@
         "consequence": "Continue same-scope producer proofs and owner handoffs; no repeated MTJ build against identical B blockers."
       },
       "coordinate_readout_extension": {
-        "status": "phase-one exact same-menu scalar interface frozen before implementation; same MTJ1 module",
+        "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
         "public_name": "CriticalEmbedding.Endpoint.PhysicalMeanMenu.intensity_eq_in_coordinates",
         "lean_signature": "theorem PhysicalMeanMenu.intensity_eq_in_coordinates\n    {n k : ℕ} {M Ω : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M]\n    [IsManifold 𝓘(ℝ, E n) ∞ M] [MeasurableSpace Ω]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}\n    {D : NormalMeanChart S k F e σ} {z : E n} {hz : z ∈ D.domain}\n    (P₀ : PhysicalMeanMenu D z hz Ω) (sign : P₀.Signed)\n    {d l : ℕ} (slot : Fin l ≃ Fin P₀.count)\n    (coords : (D.row z).ker ≃L[ℝ] E d)\n    (base mask : ℝ) (target : StrongDual ℝ S) (u : Fin l) :\n    let V := fun j : Fin l ↦ coords (D.projectMean z hz (P₀.column (slot j)))\n    let y := coords (D.projectMean z hz target)\n    P₀.intensity base mask target (slot u) =\n      base * Real.exp (inner ℝ (V u) (matrixExponentialMomentInverse V 0)) +\n      mask^2 * inner ℝ (V u) ((matrixExponentialHessian V 0).inverse y)",
         "dependencies": [
@@ -3080,7 +3081,18 @@
           "No positive kernel dimension, orthogonal basis or globally smooth coordinate choice.",
           "The angular parameter space needs only its original measurable-space structure.",
           "This is pointwise coordinate invariance; actual guard/mask germs, local menu identification, closed-domain extension and early uniform pricing remain separate producer obligations."
-        ]
+        ],
+        "interface_freeze_commit": "de6988bf2b668e54795c92d9f0d4321477a69c27",
+        "comparison_to_existing_C69": {
+          "source_ref": "4a9517f37180af0a392c5a02958c8d50c8bd6215",
+          "path": "CriticalEmbedding/Endpoint/NativeSelectedMeanCoefficients.lean",
+          "existing": "Seven isometric-reindex results, SelectedLabelGeometry, selected density and unit-price producer; original C scope remains exclusive.",
+          "new": "Original PhysicalMeanMenu scalar invariant for arbitrary continuous linear kernel coordinates and the same finite labels.",
+          "handoff": 7490582017,
+          "import_direction": "C imports MaterialTargetJets; MTJ adds no reverse import or duplicate selected producer."
+        },
+        "review": "Root checked the full body; proof and audit cross-reviewed the other branch and final equality. Nonempty label indices come from u and slot u. The adjoint lives only between the two Euclidean coordinate spaces. This is not native acceptance.",
+        "remaining": "Actual local columns/read/mask/guard, Signed on the full material window, common unit data, cutoff/plateau and prepaid uniform price remain material obligations."
       }
     }
   ],
@@ -3248,7 +3260,7 @@
       "node": "T3.09.MTJ1",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
-      "status": "fourteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
+      "status": "fifteen canonical exports implemented; prior six-export native run blocked upstream, expanded source not yet compiled",
       "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "first_native_failure": 7488626906
