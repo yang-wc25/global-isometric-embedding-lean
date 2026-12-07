@@ -1,0 +1,314 @@
+{
+  "base_meaning": "Eleven base payload blobs had been created by root; no tree, commit or ref update had been made for this checkpoint at the preparation cutoff. Other records describe source identities and carry no upload claim.",
+  "distinct_tree_paths_including_self": 28,
+  "evidence_boundary": {
+    "Theorem1": "OPEN",
+    "accepted_S1": false,
+    "accepted_T29": false,
+    "busy_independent": "CONFIRMED_BUSY_NO_PAYLOAD",
+    "historical_accepted": 107,
+    "independent_freeze": "PASS_ACTUAL_PREBUILD_OVERLAY",
+    "machine_freeze": "VERIFIED_PREBUILD_MERGE",
+    "native_attempt_01": "BUSY_NO_PAYLOAD",
+    "native_attempt_01_exit": 72,
+    "native_commands": 0,
+    "new_accepted": 0,
+    "old_session_86928": "UNKNOWN"
+  },
+  "existing_loose_blobs_as_reported_by_root": 11,
+  "files": [
+    {
+      "bytes": 1390156,
+      "git_sha": "f10b8f941671ec7c3e031ff2fa314266ba61f182",
+      "local_input": "runtime-restoration-01/publication-sources-01/complete-donor-source-audit.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01/complete-donor-source-audit.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/complete-donor-source-audit.tar.xz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "7a15d6d532ae7f7bfca28c9cecfef4496a596b26ffa506627313a86d6357909c",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 192828,
+      "git_sha": "da602d54622bd481779a716894f3aa6cdfcd9dff",
+      "local_input": "runtime-restoration-01/publication-sources-01/file-supply-and-rematerialization-sources.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01/file-supply-and-rematerialization-sources.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/file-supply-and-rematerialization-sources.tar.xz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "c3ac91ecc29af628b1f84ddb613db01809ce5ce968b489473d27a64f31f0ca85",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 3946823,
+      "git_sha": "347a5413b267139858be2091553f4bae2b00f13d",
+      "local_input": "runtime-restoration-01/base-default-s1-donor-facets-01.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/base-default-s1-donor-facets-01.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/combined-donor-facets.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "dba6360c2a4c92c10c1de4adcb835316e65fc04fa04eab8f4f5adae6e5e549db",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 3905832,
+      "git_sha": "6a0320d91c26037952be5386e8a067e4ddf9a051",
+      "local_input": "t28-recovery-archives/copied.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-recovery-archives/copied.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/copied.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "c874e6635d0774fd643e4d1db1f35738e98614bff814b594bce90de97908a1ac",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 568256,
+      "git_sha": "abbb57d1c8f893cfe9573fd42a9bbcee4c9e2a61",
+      "local_input": "t28-recovery-archives/new-files.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/t28-recovery-archives/new-files.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/new-files.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "2bfdf7bb30934cfd745e98561832042a7ba02788ff433eead1f093b710fb2264",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 205,
+      "git_sha": "2e9a8b3f18f1d0ee363a1040be082c39587fc093",
+      "local_input": "runtime-restoration-01/isolated-supply-02-dry-run/journal.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/isolated-supply-02-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/isolated-supply-02-dry-run.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "5ba9aeb8895860dcc3d28d6b93e73630b843d068998f26d72c1d4df35dc5d5d4",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 8855,
+      "git_sha": "0530549561ac301acf6cb707eb0cb0750744a40f",
+      "local_input": "runtime-restoration-01/overlay-fix-03-apply/journal.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-apply/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-apply.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "f4f89850d0854a9d21ceec80cd61fb4b56232293297cb235f9b00d01443fcc34",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 6112,
+      "git_sha": "da4e3f1446b9b5d5b02818b2b981e9148c21386b",
+      "local_input": "runtime-restoration-01/overlay-fix-03-dry-run/journal.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-dry-run.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "408e89df322bc62ab29f147fd3933ef124626c717dbb74446127e69288c5122f",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 3308052,
+      "git_sha": "aed5227f938b03a97a1fc8b6349ffbbb78eb40b5",
+      "local_input": "runtime-restoration-01/overlay-source-03-apply/journal.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-apply/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-apply.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "cef05106f9221ede416d5d58cfa1e33fc40d51d44fa707018a4d078594a555fd",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 1692508,
+      "git_sha": "2d89816a0346e8f171100d6f958886890e9f4620",
+      "local_input": "runtime-restoration-01/overlay-source-03-dry-run/journal.jsonl.gz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-dry-run.jsonl.gz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "3b8c0acfc4504dd87fad2236f2e266c2477ca60ea020210f584eb0f43ddccfce",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 74436,
+      "git_sha": "d8f46e8bde9727957c9643227abca2a8bf283e67",
+      "local_input": "runtime-restoration-01/publication-sources-01/receipts-reviews-and-publication-history.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01/receipts-reviews-and-publication-history.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/receipts-reviews-and-publication-history.tar.xz",
+      "reuse_existing_loose_blob": "root reported successful creation in this checkpoint; verify before tree attachment",
+      "sha256": "a00284a22b16047f8bfce0ac75c440c2385d4074c404cc99d8169c2e50d9d851",
+      "source": "existing base payload"
+    },
+    {
+      "bytes": 47423,
+      "git_sha": "f59a68e0e5f7f1131871646c20dbc59f13c0b617",
+      "local_input": "runtime-restoration-01/publication-sources-01/manifest.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01/manifest.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest.json",
+      "sha256": "1a9b79f8088d21e5e0e5edb3fd94cc0700efe24e1ca702e473c04da96375ce99",
+      "source": "base manifest"
+    },
+    {
+      "bytes": 20752,
+      "git_sha": "9b0de1176596077dc9ac444436d19240cf0b3e81",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-01/controller-03a-and-first-freeze-attempt.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-01/controller-03a-and-first-freeze-attempt.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/controller-03a-and-first-freeze-attempt.tar.xz",
+      "sha256": "022f2a2d1e29831f66da8b7aa442b0e615e4a07f8853105dd3d9c95b34ebbb51",
+      "source": "existing checkpoint"
+    },
+    {
+      "bytes": 8433,
+      "git_sha": "78d995127553acee03ac912fc1f50add4e0686d2",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-01/manifest-addendum-01.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-01/manifest-addendum-01.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-01.json",
+      "sha256": "052b34f4763ca0f0d12011ec7ce81211b5b4c7ee03715b5824314ffe27cecebd",
+      "source": "existing checkpoint manifest"
+    },
+    {
+      "bytes": 20748,
+      "git_sha": "bf942d25761235dcc24e08a39c00695dd53523fd",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/mount-diagnostic-and-controller-03b.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-02/mount-diagnostic-and-controller-03b.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/mount-diagnostic-and-controller-03b.tar.xz",
+      "sha256": "dcc9288ecab9fd0d5aaf53dfd53d0fd05bbd5fc028234692ed089a99f29c3478",
+      "source": "existing checkpoint"
+    },
+    {
+      "bytes": 2957,
+      "git_sha": "111f7c539d829137a5cb0385aacbb4fc741d3dd9",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/README.md",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-02/README.md",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README.md",
+      "sha256": "aa35c68f0f2098194e35dfb14b8d8917865d0486a5840be33a87dbf67765f69a",
+      "source": "existing checkpoint"
+    },
+    {
+      "bytes": 6190,
+      "git_sha": "7ad272fd8fc154dda662aa7d3e09dd8f0afd1cc4",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/manifest-addendum-02.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-02/manifest-addendum-02.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-02.json",
+      "sha256": "5a2aba9957eecd522c8881f34df40d61ad840473d19f5e572235b2a06f06a2ec",
+      "source": "existing checkpoint manifest"
+    },
+    {
+      "bytes": 11892,
+      "git_sha": "7e586ede4e3fb9a6334c798d3f76ff4ee1183e0c",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-03/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-03/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+      "sha256": "94dc2e068dde2b513b980458976d73af77b9f8f381409ff63a80363a149808c9",
+      "source": "existing checkpoint"
+    },
+    {
+      "bytes": 1182,
+      "git_sha": "797fa261a1279b2c81083dc66f0e75b8b182aa01",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-03/README-freeze-02.md",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-03/README-freeze-02.md",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README-freeze-02.md",
+      "sha256": "37de8957abbd5912a7b3ab662164eca2fee5a4181e8f0a521089fa8d3d132522",
+      "source": "existing checkpoint"
+    },
+    {
+      "bytes": 4915,
+      "git_sha": "ed4f6b427d5b15c437c664e0b9b7db78c6a6aa7f",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-03/manifest-addendum-03.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-sources-01-addendum-03/manifest-addendum-03.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-03.json",
+      "sha256": "17b15ae5c6d2291b0c6441d9ea5aa6a03ff4822fcda4f030ceea22b5a11291c9",
+      "source": "existing checkpoint manifest"
+    },
+    {
+      "bytes": 2073,
+      "git_sha": "95e18bb7d0e13b82629cbd8e884bace2806a1492",
+      "local_input": "runtime-restoration-01/overlay-prebuild-03b-independent.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-prebuild-03b-independent.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-prebuild-03b-independent.json",
+      "sha256": "bac0366b2b68b6f0b0e5b4f557530291bbedf4ae6f04215713f36969843554a0",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 4401,
+      "git_sha": "a79d469287279589cf255a62e4fb16df405170e2",
+      "local_input": "runtime-restoration-01/overlay-prebuild-03b-independent-bound.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-prebuild-03b-independent-bound.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-prebuild-03b-independent-bound.json",
+      "sha256": "02d1cd0bd38f4073997983753e2575416fce51c1d28be4930b916ed4079c195e",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 4501,
+      "git_sha": "bd800fd3be5ded7596370f48e3e764fc5755ad60",
+      "local_input": "runtime-restoration-01/overlay-native-01/receipt.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-native-01/receipt.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01/receipt.json",
+      "sha256": "d0436d2b7aa9e95b44072b8305e559b45298057954469e9f62524f1a748c7422",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 1988,
+      "git_sha": "f0d9879cc96b71eb2a131ead35e8813c31d7f52d",
+      "local_input": "runtime-restoration-01/overlay-control-03b-native-01.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-control-03b-native-01.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-control-03b-native-01.json",
+      "sha256": "bbf45bfdabf969a70f27437be4a9346176822159ea1ff6f3966fbe9c7eabae1b",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 1880,
+      "git_sha": "785ccccb696ae62ee7e74d7ccd3f414aaf688482",
+      "local_input": "runtime-restoration-01/overlay-native-01-root-decision.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-native-01-root-decision.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01-root-decision.json",
+      "sha256": "15a3ad649cceab76b8f4a8180e4b25c4faa5c614cc08e976092be2b479c8bc3a",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 1441,
+      "git_sha": "e0576879ade038bd798de6203589b0e12c772888",
+      "local_input": "runtime-restoration-01/overlay-native-01-busy-independent.json",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-native-01-busy-independent.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01-busy-independent.json",
+      "sha256": "1cb99cdf9f087825778b76107902150525c46b27e5e8b6cca39e1f8a238be621",
+      "source": "independent prebuild observation or native attempt evidence"
+    },
+    {
+      "bytes": 2229,
+      "git_sha": "c66fb56b82df46e18be9d6063c4fef351d3305a2",
+      "local_input": "runtime-restoration-01/publication-final-01/STATUS-current.md",
+      "local_path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/publication-final-01/STATUS-current.md",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/STATUS-current.md",
+      "sha256": "4b8b0c9f4386b55a77135f857dc221c08af7ae337c00bd533935db4d3e52ebb8",
+      "source": "current narrative"
+    }
+  ],
+  "guard": "Read original bytes at local_input, match length, Git blob ID and SHA-256; use base64 for unchanged binary blobs; validate each remote blob, preserve the fresh parent tree and compare its complete addition-only delta before CAS. Existing loose blobs need no new creation when the exact object is already available.",
+  "local_inputs_relative_to": "recovery-20261206-03",
+  "owner_prefix": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/",
+  "payload_bytes": 15237068,
+  "payload_count": 27,
+  "schema": "B10.runtime-overlay-recovery.publication.v1",
+  "self_identity": "The 27 payload records exclude this manifest to avoid a recursive digest. Include this file as the 28th tree path and confirm its separate Git/size/SHA supplied with delivery.",
+  "self_owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/publication-manifest.json",
+  "state": "LOCAL_AGGREGATE_FOR_ROOT_REVIEW",
+  "upload_sequence": [
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/complete-donor-source-audit.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/file-supply-and-rematerialization-sources.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/combined-donor-facets.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/copied.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/new-files.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/isolated-supply-02-dry-run.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-apply.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-dry-run.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-apply.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-dry-run.jsonl.gz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/receipts-reviews-and-publication-history.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/controller-03a-and-first-freeze-attempt.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-01.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/mount-diagnostic-and-controller-03b.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README.md",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-02.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README-freeze-02.md",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-03.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-prebuild-03b-independent.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-prebuild-03b-independent-bound.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-control-03b-native-01.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01-root-decision.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/overlay-native-01-busy-independent.json",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/STATUS-current.md",
+    "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/publication-manifest.json"
+  ]
+}

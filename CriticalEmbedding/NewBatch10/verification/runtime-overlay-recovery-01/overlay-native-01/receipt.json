@@ -1,0 +1,71 @@
+{
+  "schema": "B10.overlay.recovery.v3",
+  "state": "BUSY_NO_PAYLOAD",
+  "mode": "native",
+  "input_spec": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-control-03b-native-01.json",
+    "sha256": "bbf45bfdabf969a70f27437be4a9346176822159ea1ff6f3966fbe9c7eabae1b"
+  },
+  "created_utc": "2026-12-07T00:20:47.341285+00:00",
+  "locks": [
+    {
+      "path": "/workspace/shared/critical-lean-build.lock",
+      "attempted_utc": "2026-12-07T00:20:48.130291+00:00",
+      "acquired": false,
+      "device": 65040,
+      "inode": 934756,
+      "busy_utc": "2026-12-07T00:20:48.132052+00:00",
+      "closed_utc": "2026-12-07T00:20:48.136277+00:00"
+    }
+  ],
+  "commands": [],
+  "native_started": false,
+  "accepted_new_names": 0,
+  "historical_names": 107,
+  "S1": "UNACCEPTED",
+  "T29": "UNACCEPTED",
+  "Theorem1": "OPEN",
+  "bindings": {
+    "driver_sha256": "dc7934ae34571675322f1f98aa1dbd0cea22adadd8b1568418ce39f1d3862b3c",
+    "bwrap_sha256": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+    "supply": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-apply/receipt.json",
+      "sha256": "bc318a35c562abad6b3039a9464dc29160129bf598abe60679c55f00d082fc09"
+    },
+    "supply_script_sha256": "021156d15c1e73f02a55aaa630f4c10ca546a8ba27b0ae998a47966f9c4d82ad",
+    "source_post": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-independent-post.json",
+      "sha256": "c77b5679e4063527e5a17ba901cedb7c8fbbcb7553bc1cfe115550ce147a8f40"
+    },
+    "fix_receipt": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-apply/receipt.json",
+      "sha256": "9bc43cfc2b42e78db09c8ef8329ae063285f3ce86ed641267452a82d74b01c2a"
+    },
+    "fix_post": {
+      "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-independent-post.json",
+      "sha256": "ba6fa916e122b57057fc32681b2be293908ed6ee16b28994128834462f523652"
+    },
+    "facet_inventory_sha256": "dba6360c2a4c92c10c1de4adcb835316e65fc04fa04eab8f4f5adae6e5e549db",
+    "layer_map_sha256": "ae50352da7969d4f267405cd6a801ae9d1c207af443da327651e078257f105f0",
+    "old_s1_sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d",
+    "historical38": "361ec7258b22ae10711d739a16a9ce4f9e0ec6f46dea89f4016a575629b736d4",
+    "historical93": "ae8c98d5f98ca738bef79e4721ffc165ebc4a79019a2ffb85bef6ad84159d738",
+    "context": "/tmp/b10-native-overlay-03",
+    "fixed_plan_sha256": "3a178ab5fd94d0962988dd7a2df6dbe2b3927579ce86b981afd4705e57268786",
+    "new_names": 0,
+    "seccomp_sha256": "b757ee752c91b721fe53c6f2c5e1c48ec16b849501006fd35513100a52561aaa",
+    "sandbox_fixture_sha256": "6d72f168e2ea2f6762ce63adcbfd6e2ed47e330e09fd7c255bc9b301b52a333c"
+  },
+  "freeze": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-freeze-02/receipt.json",
+    "sha256": "3f1ca3e90d91131a0f4f29a3004b4c85e4a69bf833145cb50fa049abf7cd6edf"
+  },
+  "independent_pre": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-prebuild-03b-independent-bound.json",
+    "sha256": "02d1cd0bd38f4073997983753e2575416fce51c1d28be4930b916ed4079c195e"
+  },
+  "error": "Busy('/workspace/shared/critical-lean-build.lock')",
+  "error_trace": "Traceback (most recent call last):\n  File \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay_rematerialize_03b.py\", line 768, in hold_original_locks\n    try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay_rematerialize_03b.py\", line 807, in host\n    hold_original_locks(fds,state,save);check_fds(fds)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay_rematerialize_03b.py\", line 771, in hold_original_locks\n    raise V.Busy(str(path))\nb10_reviewed_artifact_reader.Busy: /workspace/shared/critical-lean-build.lock\n",
+  "exit_code": 72,
+  "finished_utc": "2026-12-07T00:20:48.136285+00:00"
+}

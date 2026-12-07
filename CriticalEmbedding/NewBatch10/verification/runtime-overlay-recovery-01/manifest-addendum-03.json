@@ -1,0 +1,101 @@
+{
+  "new_payloads": [
+    {
+      "bytes": 11892,
+      "encoding": "USTAR, XZ",
+      "git_sha": "7e586ede4e3fb9a6334c798d3f76ff4ee1183e0c",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-03/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+      "members": {
+        "overlay-freeze-02/receipt.json": {
+          "bytes": 72084,
+          "git_sha": "639d03ae975b5f279d6d003ad5a951e33ada3292",
+          "local_input": "runtime-restoration-01/overlay-freeze-02/receipt.json",
+          "sha256": "3f1ca3e90d91131a0f4f29a3004b4c85e4a69bf833145cb50fa049abf7cd6edf"
+        },
+        "overlay-freeze-02/request.json": {
+          "bytes": 2565,
+          "git_sha": "a72cfb5a24cf4e5d6ac408bc54cd19b9fcd7df53",
+          "local_input": "runtime-restoration-01/overlay-freeze-02/request.json",
+          "sha256": "66d092455dbe9e1184155609fac76123ba184208605f145f8c4ce027ba1a2732"
+        },
+        "overlay-freeze-02/worker/state.json": {
+          "bytes": 66691,
+          "git_sha": "508f5ed6207a1b2d60b27ce637a43471282ceb8c",
+          "local_input": "runtime-restoration-01/overlay-freeze-02/worker/state.json",
+          "sha256": "4e9e04c4b688fa1c912bcb866f1ab2d1f2c08c7d3135259a0207df8cbc79c3ae"
+        },
+        "overlay-freeze-02/wrapper.stderr": {
+          "bytes": 0,
+          "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "local_input": "runtime-restoration-01/overlay-freeze-02/wrapper.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "overlay-freeze-02/wrapper.stdout": {
+          "bytes": 0,
+          "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "local_input": "runtime-restoration-01/overlay-freeze-02/wrapper.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "publication-source-root-pre-01.json": {
+          "bytes": 6015,
+          "git_sha": "1ecced6948d126702d0015150ca47ee84f6893ad",
+          "local_input": "runtime-restoration-01/publication-source-root-pre-01.json",
+          "sha256": "0426b9b55a563250c7267cabc7ca5f499324b6f645ee0e6034c4558a4bac4173"
+        }
+      },
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/read-only-prebuild-freeze-02-and-publication-precheck.tar.xz",
+      "sha256": "94dc2e068dde2b513b980458976d73af77b9f8f381409ff63a80363a149808c9",
+      "tar": {
+        "bytes": 153600,
+        "git_sha": "c4a465e1d7014c181844a49ae2db7d76969e0e36",
+        "sha256": "d3dde3706a439e50b0aff903659cfd5e54ffc13fcd9dd41aaec0da83df8cd21e"
+      }
+    },
+    {
+      "bytes": 1182,
+      "git_sha": "797fa261a1279b2c81083dc66f0e75b8b182aa01",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-03/README-freeze-02.md",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README-freeze-02.md",
+      "sha256": "37de8957abbd5912a7b3ab662164eca2fee5a4181e8f0a521089fa8d3d132522"
+    }
+  ],
+  "owner_root": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/",
+  "previous_manifest": {
+    "bytes": 6190,
+    "git_sha": "7ad272fd8fc154dda662aa7d3e09dd8f0afd1cc4",
+    "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/manifest-addendum-02.json",
+    "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-02.json",
+    "sha256": "5a2aba9957eecd522c8881f34df40d61ad840473d19f5e572235b2a06f06a2ec"
+  },
+  "result": {
+    "S1": "UNACCEPTED",
+    "T29": "UNACCEPTED",
+    "Theorem1": "OPEN",
+    "absent": {
+      "D6": 225,
+      "T28": 30
+    },
+    "accepted_new_names": 0,
+    "before_artifacts": {
+      "bytes_expected": 2694676830,
+      "changes": [],
+      "files": 46642,
+      "ordered_identity_sha256": "55df2373400e5b9303d63daf3183d99e8aa0d07c0d66d3ef725654a65bdc8c11"
+    },
+    "exit_code": 0,
+    "historical_names": 107,
+    "independent_fresh_view_readback_in_this_archive": false,
+    "native_commands": [],
+    "native_started": false,
+    "shared_locks": [],
+    "state": "VERIFIED_PREBUILD_MERGE",
+    "tool_session_reported_by_root": 23867,
+    "wrapper_exit": 0,
+    "wrapper_finish": "2026-12-07T00:18:17.365882+00:00",
+    "wrapper_start": "2026-12-07T00:16:45.053588+00:00"
+  },
+  "schema": "B10.runtime-overlay-recovery.publication-sources-addendum.v3",
+  "scope": "All five ordinary files in the completed machine-round directory, plus the separate historical base-publication precheck. The previous three manifests, earlier README and their local payloads remain byte-identical. All twenty proposed owner paths are distinct. No remote write performed by this preparation.",
+  "self_owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-03.json",
+  "state": "LOCAL_CANDIDATE_ONLY"
+}

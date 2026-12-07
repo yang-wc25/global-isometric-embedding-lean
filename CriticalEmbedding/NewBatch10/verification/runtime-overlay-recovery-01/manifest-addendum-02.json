@@ -1,0 +1,131 @@
+{
+  "local_preparation": "LOCAL_CANDIDATE_ONLY",
+  "new_payloads": [
+    {
+      "bytes": 20748,
+      "encoding": "USTAR, XZ",
+      "git_sha": "bf942d25761235dcc24e08a39c00695dd53523fd",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/mount-diagnostic-and-controller-03b.tar.xz",
+      "member_map": {
+        "overlay-control-03b-freeze.json": {
+          "bytes": 1522,
+          "git_sha": "0cd080042044633d3964e1c13941125f35053892",
+          "local_input": "runtime-restoration-01/overlay-control-03b-freeze.json",
+          "sha256": "fdba982436718597dfc46622b03d0a63e155bce61fca8a33f8c6aa11647185c1"
+        },
+        "overlay-controller-03b-static-independent.json": {
+          "bytes": 2186,
+          "git_sha": "38326908b45cc24bdba95a57aabba0d731c2e452",
+          "local_input": "runtime-restoration-01/overlay-controller-03b-static-independent.json",
+          "sha256": "b259bc7c6ffcab39537f6decc2c547828348539244241a5a8210faa2679336f9"
+        },
+        "overlay-freeze-static-root-03b.json": {
+          "bytes": 1472,
+          "git_sha": "c52a9ca6b2005efc6e1244ef6b144f74e6d64a20",
+          "local_input": "runtime-restoration-01/overlay-freeze-static-root-03b.json",
+          "sha256": "4a0fb70e902fb2241c842a9df598c645659725d95351a43248e88fc74e55bf5e"
+        },
+        "overlay-mount-diagnostic-01/receipt.json": {
+          "bytes": 4753,
+          "git_sha": "a5ec7af037020475628c5c6b6880dd3ff1c0f0eb",
+          "local_input": "runtime-restoration-01/overlay-mount-diagnostic-01/receipt.json",
+          "sha256": "bd496ec2fb0664fccd814b1939f577ef08b091582f1631256045395eac8637d7"
+        },
+        "overlay-mount-diagnostic-01/stderr.txt": {
+          "bytes": 0,
+          "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "local_input": "runtime-restoration-01/overlay-mount-diagnostic-01/stderr.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "overlay-mount-diagnostic-01/stdout.json": {
+          "bytes": 8778,
+          "git_sha": "22a0f20acb5bee8c6db876bd43147ba178ef4515",
+          "local_input": "runtime-restoration-01/overlay-mount-diagnostic-01/stdout.json",
+          "sha256": "917066ee9ed76b94fba99f5c86ce749bb7f9ce99375ae5e413fc132649bcfad7"
+        },
+        "overlay-rematerialization-delta-03b.md": {
+          "bytes": 1935,
+          "git_sha": "0d7ecccc943f14cf6ef464b5b2591ee29ec96506",
+          "local_input": "runtime-restoration-01/overlay-rematerialization-delta-03b.md",
+          "sha256": "ee3ba3120a6c89340f33ed692c436886da96dba9b25cc01b29f3ce4fae1b3a3d"
+        },
+        "overlay_rematerialize_03b.py": {
+          "bytes": 52684,
+          "git_sha": "cfca8999345005afbad793837ecd9077bb2979e5",
+          "local_input": "runtime-restoration-01/overlay_rematerialize_03b.py",
+          "sha256": "dc7934ae34571675322f1f98aa1dbd0cea22adadd8b1568418ce39f1d3862b3c"
+        }
+      },
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/mount-diagnostic-and-controller-03b.tar.xz",
+      "sha256": "dcc9288ecab9fd0d5aaf53dfd53d0fd05bbd5fc028234692ed089a99f29c3478",
+      "uncompressed_tar": {
+        "bytes": 81920,
+        "git_sha": "4dbcd148b7c5707bbc2686f3718964ee94110b31",
+        "sha256": "16589d28887d55f3d94814a3a7a299277c5e6194a0a3f2cc5b0dd1911961f7b4"
+      }
+    },
+    {
+      "bytes": 2957,
+      "git_sha": "111f7c539d829137a5cb0385aacbb4fc741d3dd9",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-02/README.md",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/README.md",
+      "sha256": "aa35c68f0f2098194e35dfb14b8d8917865d0486a5840be33a87dbf67765f69a"
+    }
+  ],
+  "prior_manifests": [
+    {
+      "bytes": 47423,
+      "git_sha": "f59a68e0e5f7f1131871646c20dbc59f13c0b617",
+      "local_input": "runtime-restoration-01/publication-sources-01/manifest.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest.json",
+      "sha256": "1a9b79f8088d21e5e0e5edb3fd94cc0700efe24e1ca702e473c04da96375ce99"
+    },
+    {
+      "bytes": 8433,
+      "git_sha": "78d995127553acee03ac912fc1f50add4e0686d2",
+      "local_input": "runtime-restoration-01/publication-sources-01-addendum-01/manifest-addendum-01.json",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-01.json",
+      "sha256": "052b34f4763ca0f0d12011ec7ce81211b5b4c7ee03715b5824314ffe27cecebd"
+    }
+  ],
+  "publication_order": "Read the two earlier manifests for their 14 unchanged paths. Add the diagnostics archive, README and this manifest under the same prefix. Total proposed path count including all three manifests is 17.",
+  "schema": "B10.runtime-overlay-recovery.publication-sources-addendum.v2",
+  "scope": {
+    "03b_changed_functions": [
+      "mount_table",
+      "mount_checks"
+    ],
+    "S1": "UNACCEPTED",
+    "T29": "UNACCEPTED",
+    "Theorem1": "OPEN",
+    "diagnostic_exit": 0,
+    "diagnostic_lock_calls": 0,
+    "diagnostic_native": false,
+    "diagnostic_writes_inside_view": 0,
+    "freeze_02": "Root reported session 23867 underway at the cutoff. No freeze-02 request, receipt, provisional observations or result is included.",
+    "historical_names": 107,
+    "kernel_observations": {
+      "directory_ST_RDONLY": "true for all 9 plus separately inherited Cli",
+      "lower_only": true,
+      "overlay_package_mounts": [
+        "LeanSearchClient",
+        "Qq",
+        "aesop",
+        "batteries",
+        "globalEmbedding",
+        "importGraph",
+        "mathlib",
+        "plausible",
+        "proofwidgets"
+      ],
+      "per_mount": "rw",
+      "superblock": "ro"
+    },
+    "new_accepted_names": 0,
+    "new_remote_operations_by_compiler_of_this_addendum": 0,
+    "static_independent": "GO_NEW_03B_READONLY_FREEZE",
+    "static_root": "GO_READONLY_FREEZE_ONLY"
+  },
+  "self_owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest-addendum-02.json",
+  "target_root": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/"
+}

@@ -1,0 +1,41 @@
+{
+  "budgets": {
+    "cow_bytes": 268435456,
+    "cow_inodes": 10000,
+    "log_bytes": 8388608,
+    "log_inodes": 256,
+    "rss_bytes": 1073741824,
+    "runtime_ram_floor_bytes": 268435456,
+    "runtime_tmp_floor_bytes": 134217728
+  },
+  "bwrap_sha256": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+  "driver_sha256": "dc7934ae34571675322f1f98aa1dbd0cea22adadd8b1568418ce39f1d3862b3c",
+  "fix_post": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-independent-post.json",
+    "sha256": "ba6fa916e122b57057fc32681b2be293908ed6ee16b28994128834462f523652"
+  },
+  "fix_receipt": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-apply/receipt.json",
+    "sha256": "9bc43cfc2b42e78db09c8ef8329ae063285f3ce86ed641267452a82d74b01c2a"
+  },
+  "layers_sha256": "ae50352da7969d4f267405cd6a801ae9d1c207af443da327651e078257f105f0",
+  "schema": "B10.overlay-control.v3b",
+  "source_post": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-independent-post.json",
+    "sha256": "c77b5679e4063527e5a17ba901cedb7c8fbbcb7553bc1cfe115550ce147a8f40"
+  },
+  "supply": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-apply/receipt.json",
+    "sha256": "bc318a35c562abad6b3039a9464dc29160129bf598abe60679c55f00d082fc09"
+  },
+  "timeout_seconds": 1800,
+  "wrapper_timeout_seconds": 4200,
+  "freeze": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-freeze-02/receipt.json",
+    "sha256": "3f1ca3e90d91131a0f4f29a3004b4c85e4a69bf833145cb50fa049abf7cd6edf"
+  },
+  "independent_pre": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-prebuild-03b-independent-bound.json",
+    "sha256": "02d1cd0bd38f4073997983753e2575416fce51c1d28be4930b916ed4079c195e"
+  }
+}

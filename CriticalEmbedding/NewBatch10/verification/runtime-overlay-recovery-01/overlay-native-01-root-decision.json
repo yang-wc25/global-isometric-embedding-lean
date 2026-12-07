@@ -1,0 +1,44 @@
+{
+  "schema": "B10.root.native.one-shot-decision.v1",
+  "utc": "2026-12-07T00:20:44.195248+00:00",
+  "decision": "ONE_NONQUEUED_ATTEMPT_AT_TWO_ORIGINAL_LOCKS",
+  "round": "overlay-native-01",
+  "spec": {
+    "bytes": 1988,
+    "git_sha": "f0d9879cc96b71eb2a131ead35e8813c31d7f52d",
+    "sha256": "bbf45bfdabf969a70f27437be4a9346176822159ea1ff6f3966fbe9c7eabae1b"
+  },
+  "prior_freeze": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-freeze-02/receipt.json",
+    "sha256": "3f1ca3e90d91131a0f4f29a3004b4c85e4a69bf833145cb50fa049abf7cd6edf"
+  },
+  "independent_pre": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-prebuild-03b-independent-bound.json",
+    "sha256": "02d1cd0bd38f4073997983753e2575416fce51c1d28be4930b916ed4079c195e"
+  },
+  "native_scope": [
+    "@mathlib/+Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+    "CriticalEmbedding.NewBatch10.MvPolynomialEvalChecks"
+  ],
+  "lock_order": [
+    [
+      "/workspace/shared/critical-lean-build.lock",
+      65040,
+      934756
+    ],
+    [
+      "/workspace/shared/lean435-build.lock",
+      65040,
+      934757
+    ]
+  ],
+  "busy_policy": "Return 72, close every acquired descriptor, no payload, no queue, no automatic retry. This fresh decision is independent of historical 86928.",
+  "source_and_donors": "all kernel readonly; only this context output and current evidence directories writable",
+  "namespace_policy": "new PID namespace with host pidfd authority before payload; inherited network namespace plus reviewed syscall filter",
+  "static_native_controls": "full03a root/independent review with03b exact two-function mount patch; full real freeze and independent ticket read by root",
+  "old86928": "UNKNOWN",
+  "accepted_names": 107,
+  "S1": "UNACCEPTED",
+  "T29": "UNACCEPTED",
+  "Theorem1": "OPEN"
+}

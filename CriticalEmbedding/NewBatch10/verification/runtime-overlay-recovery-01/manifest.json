@@ -1,0 +1,1106 @@
+{
+  "coverage": {
+    "accepted_names_in_prior_root_record": 107,
+    "combined_facet_index": "46,867 full records, including 225 unavailable and 46,642 selected. The original gzip and its complete decoded JSONL both have checked identities. All five current machine journals are preserved using their original gzip bitstreams.",
+    "fixtures": "01–05 owned fixtures retain actual receipts, including the unsuccessful 04. Fixture 05 contains filtered and unfiltered outcomes with its exact binary policy separately preserved. A success in owned fixtures or file supply is not proof validation.",
+    "new_native_gates": 0,
+    "not_included": [
+      "mutable 03a driver and delta",
+      "unrelated Issue comments or services",
+      "physical donor/cache binaries",
+      "future mounted-view/rematerialization and S1/T29 proof results"
+    ],
+    "old_S1": "The preserved earlier machine receipt remains WAITING without a known final exit; the earlier incomplete attempt is not assigned a new status.",
+    "prior_input": "Original base/default inputs are separately retained as their original gzip objects. The older S1 donor-source journal is referenced by its historical raw identity in the complete donor-source audit. The complete derived combined index is included.",
+    "publication_operations": 0
+  },
+  "historical_publication": {
+    "cloud_container": {
+      "bytes": 105901,
+      "git_sha": "31f85acb6781ea21fbc64aeee5713312a3ba2b38",
+      "sha256": "2a42ae0a1c22a0f835f1ec0fc498953f119a5b01b512f767da4efac4ed0933f5"
+    },
+    "commit": "aeb2ca8e2c886b887f70ba4e46d76f3d4488b6d9",
+    "current_restoration_notice": "7467167122",
+    "included_fields": [
+      "root_actual_post",
+      "independent_actual_post",
+      "independent_content_pre",
+      "notice_body"
+    ],
+    "issue_comment": "7466690527"
+  },
+  "outcomes": {
+    "isolated-supply-02-dry-run": {
+      "applied": false,
+      "dest_created": 0,
+      "dest_verified": 0,
+      "exit_code": 1,
+      "logical_bytes_verified": 0,
+      "native": false,
+      "source_verified": 0,
+      "state": "FAILED"
+    },
+    "overlay-fix-03-apply": {
+      "applied": true,
+      "dest_created": 55,
+      "dest_verified": 55,
+      "exit_code": 0,
+      "logical_bytes_verified": 2840143,
+      "native": false,
+      "source_verified": 55,
+      "state": "VERIFIED_OVERLAY_FIX_ONLY"
+    },
+    "overlay-fix-03-dry-run": {
+      "applied": false,
+      "dest_created": 0,
+      "dest_verified": 0,
+      "exit_code": 0,
+      "logical_bytes_verified": 0,
+      "native": false,
+      "source_verified": 55,
+      "state": "DRY_RUN_VERIFIED"
+    },
+    "overlay-source-03-apply": {
+      "applied": true,
+      "dest_created": 15936,
+      "dest_verified": 15936,
+      "exit_code": 0,
+      "logical_bytes_verified": 194338745,
+      "native": false,
+      "source_verified": 15935,
+      "state": "VERIFIED_OVERLAY_SOURCE_ONLY"
+    },
+    "overlay-source-03-dry-run": {
+      "applied": false,
+      "dest_created": 0,
+      "dest_verified": 0,
+      "exit_code": 0,
+      "logical_bytes_verified": 0,
+      "native": false,
+      "source_verified": 15935,
+      "state": "DRY_RUN_VERIFIED_SOURCE_ONLY"
+    }
+  },
+  "path_convention": "local_input and original.file are relative to recovery-20261206-03; only owner_path denotes a proposed repository destination. The manifest itself is proposed at CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/manifest.json.",
+  "payload_objects": [
+    {
+      "artifact": {
+        "bytes": 1390156,
+        "git_sha": "f10b8f941671ec7c3e031ff2fa314266ba61f182",
+        "sha256": "7a15d6d532ae7f7bfca28c9cecfef4496a596b26ffa506627313a86d6357909c"
+      },
+      "local_input": "runtime-restoration-01/publication-sources-01/complete-donor-source-audit.tar.xz",
+      "members": [
+        {
+          "member": {
+            "bytes": 8559418,
+            "git_sha": "7c448471b1c01609f8677c4af144d99e3ad9c627",
+            "sha256": "5b9b5776604852acdfb49215cf2becb68430a24220e6eacafe5aff4f99bfc265"
+          },
+          "original": {
+            "bytes": 8559418,
+            "file": "runtime-restoration-01/base-default-s1-donor-source-audit-01.json",
+            "git_sha": "7c448471b1c01609f8677c4af144d99e3ad9c627",
+            "sha256": "5b9b5776604852acdfb49215cf2becb68430a24220e6eacafe5aff4f99bfc265"
+          },
+          "path": "base-default-s1-donor-source-audit-01.json"
+        }
+      ],
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/complete-donor-source-audit.tar.xz",
+      "storage": "deterministic USTAR, XZ; every regular member individually read back",
+      "uncompressed_tar": {
+        "bytes": 8570880,
+        "git_sha": "e13f85f6d1021a97108a0fbb0361c72e352d06e6",
+        "sha256": "a8851c102ee5729578fff7716b363d5d9ff442e597de7f49c4f6b2071138af28"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 192828,
+        "git_sha": "da602d54622bd481779a716894f3aa6cdfcd9dff",
+        "sha256": "c3ac91ecc29af628b1f84ddb613db01809ce5ce968b489473d27a64f31f0ca85"
+      },
+      "local_input": "runtime-restoration-01/publication-sources-01/file-supply-and-rematerialization-sources.tar.xz",
+      "members": [
+        {
+          "member": {
+            "bytes": 343454,
+            "git_sha": "8b884002588b8ef19c0fe419b357b0c0abee010f",
+            "sha256": "3a178ab5fd94d0962988dd7a2df6dbe2b3927579ce86b981afd4705e57268786"
+          },
+          "original": {
+            "bytes": 343454,
+            "file": "runtime-restoration-01/isolated-source-cache-plan-02.json",
+            "git_sha": "8b884002588b8ef19c0fe419b357b0c0abee010f",
+            "sha256": "3a178ab5fd94d0962988dd7a2df6dbe2b3927579ce86b981afd4705e57268786"
+          },
+          "path": "isolated-source-cache-plan-02.json"
+        },
+        {
+          "member": {
+            "bytes": 3640,
+            "git_sha": "a12cef992fb999b0432ffdc276f67a63842fe857",
+            "sha256": "da19a1bc2adeca1d46c65ae01be873549aafe9c228bf89816749a3e47650212d"
+          },
+          "original": {
+            "bytes": 3640,
+            "file": "runtime-restoration-01/overlay-lower-priority-plan-01.md",
+            "git_sha": "a12cef992fb999b0432ffdc276f67a63842fe857",
+            "sha256": "da19a1bc2adeca1d46c65ae01be873549aafe9c228bf89816749a3e47650212d"
+          },
+          "path": "overlay-lower-priority-plan-01.md"
+        },
+        {
+          "member": {
+            "bytes": 7967,
+            "git_sha": "f433988b763bb1879ba40c872626d901b10f56a1",
+            "sha256": "de28a2c3e87fb3242a0d5ff765b3ee87cc25b6dd1f0f6b3d0e17c46e3f575d7e"
+          },
+          "original": {
+            "bytes": 7967,
+            "file": "runtime-restoration-01/overlay-rematerialization-plan-03.md",
+            "git_sha": "f433988b763bb1879ba40c872626d901b10f56a1",
+            "sha256": "de28a2c3e87fb3242a0d5ff765b3ee87cc25b6dd1f0f6b3d0e17c46e3f575d7e"
+          },
+          "path": "overlay-rematerialization-plan-03.md"
+        },
+        {
+          "member": {
+            "bytes": 40199,
+            "git_sha": "51df4fed2cc6fcbf8c8801c903673de2dca42827",
+            "sha256": "18d7157fab59eae171c3279c725740fa29a3131df80ba2206620947becbb3d5b"
+          },
+          "original": {
+            "bytes": 40199,
+            "file": "runtime-restoration-01/overlay_rematerialize_03.py",
+            "git_sha": "51df4fed2cc6fcbf8c8801c903673de2dca42827",
+            "sha256": "18d7157fab59eae171c3279c725740fa29a3131df80ba2206620947becbb3d5b"
+          },
+          "path": "overlay_rematerialize_03.py"
+        },
+        {
+          "member": {
+            "bytes": 16113,
+            "git_sha": "2bcd63ee10ab8c955d54fea1812a6bf59b2e1921",
+            "sha256": "021156d15c1e73f02a55aaa630f4c10ca546a8ba27b0ae998a47966f9c4d82ad"
+          },
+          "original": {
+            "bytes": 16113,
+            "file": "runtime-restoration-01/prepare_overlay_context_03.py",
+            "git_sha": "2bcd63ee10ab8c955d54fea1812a6bf59b2e1921",
+            "sha256": "021156d15c1e73f02a55aaa630f4c10ca546a8ba27b0ae998a47966f9c4d82ad"
+          },
+          "path": "prepare_overlay_context_03.py"
+        },
+        {
+          "member": {
+            "bytes": 12488,
+            "git_sha": "71eef3a5a4df67d8fe006c4b7d31fe3abcec1c72",
+            "sha256": "1d333fd918a9a696eda8b5a95c64cec887ff7b089efed0ae91a8404237c12203"
+          },
+          "original": {
+            "bytes": 12488,
+            "file": "runtime-restoration-01/prepare_overlay_fix_03.py",
+            "git_sha": "71eef3a5a4df67d8fe006c4b7d31fe3abcec1c72",
+            "sha256": "1d333fd918a9a696eda8b5a95c64cec887ff7b089efed0ae91a8404237c12203"
+          },
+          "path": "prepare_overlay_fix_03.py"
+        },
+        {
+          "member": {
+            "bytes": 32011,
+            "git_sha": "c02296938794b18fcf9e5570dded2a53aa62cac4",
+            "sha256": "a35808d437c6e8130b1abe69a9769bb1b524471dc38cdc6e83b635242d0492de"
+          },
+          "original": {
+            "bytes": 32011,
+            "file": "prepare_post_t28_cache_candidate_v3.py",
+            "git_sha": "c02296938794b18fcf9e5570dded2a53aa62cac4",
+            "sha256": "a35808d437c6e8130b1abe69a9769bb1b524471dc38cdc6e83b635242d0492de"
+          },
+          "path": "previous-helper/prepare_post_t28_cache_candidate_v3.py"
+        },
+        {
+          "member": {
+            "bytes": 37943,
+            "git_sha": "93c3b1a6fcc5e05dcca8b54b5b50658483e9cd74",
+            "sha256": "f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a"
+          },
+          "original": {
+            "bytes": 37943,
+            "file": "run_post_t28_candidate_v3.py",
+            "git_sha": "93c3b1a6fcc5e05dcca8b54b5b50658483e9cd74",
+            "sha256": "f2b888c7cf7d9b33df15c469566ec351c199c848565d235f5050097c47007c8a"
+          },
+          "path": "previous-helper/run_post_t28_candidate_v3.py"
+        },
+        {
+          "member": {
+            "bytes": 16464,
+            "git_sha": "02004c874c39f9fac7aeb6b1dec7fad4e4d6300f",
+            "sha256": "4f4cfd320647e1c637293d6f3412eda58bf16f75f7825932fb897779e6df58ef"
+          },
+          "original": {
+            "bytes": 16464,
+            "file": "run_t28_combined.py",
+            "git_sha": "02004c874c39f9fac7aeb6b1dec7fad4e4d6300f",
+            "sha256": "4f4cfd320647e1c637293d6f3412eda58bf16f75f7825932fb897779e6df58ef"
+          },
+          "path": "previous-helper/run_t28_combined.py"
+        },
+        {
+          "member": {
+            "bytes": 6840,
+            "git_sha": "63231bec7ad631f72e499fbb689def8309c763a9",
+            "sha256": "bca91525d397d902a3b340d23f798cb76b20ffed76815cb6a4810e756a8ee455"
+          },
+          "original": {
+            "bytes": 6840,
+            "file": "runtime-restoration-01/rematerialize-cache-plan-01.md",
+            "git_sha": "63231bec7ad631f72e499fbb689def8309c763a9",
+            "sha256": "bca91525d397d902a3b340d23f798cb76b20ffed76815cb6a4810e756a8ee455"
+          },
+          "path": "rematerialize-cache-plan-01.md"
+        },
+        {
+          "member": {
+            "bytes": 6156,
+            "git_sha": "6925814e1471b7765f774dc9c574783813672a81",
+            "sha256": "ce94aed91af5d05869189579ca3c076a5181d132eff612b26cba0d9ea36a169c"
+          },
+          "original": {
+            "bytes": 6156,
+            "file": "runtime-restoration-01/rematerialize-cache-plan-02.md",
+            "git_sha": "6925814e1471b7765f774dc9c574783813672a81",
+            "sha256": "ce94aed91af5d05869189579ca3c076a5181d132eff612b26cba0d9ea36a169c"
+          },
+          "path": "rematerialize-cache-plan-02.md"
+        },
+        {
+          "member": {
+            "bytes": 21624,
+            "git_sha": "f60b917bd8887591f6a8ea5613d2aa3b5e05afdc",
+            "sha256": "d359e4ea234734341d1091f3874a1e18fa0d208bc9bf815a712e3e4e69ca7d10"
+          },
+          "original": {
+            "bytes": 21624,
+            "file": "runtime-restoration-01/rematerialize_cache_01.py",
+            "git_sha": "f60b917bd8887591f6a8ea5613d2aa3b5e05afdc",
+            "sha256": "d359e4ea234734341d1091f3874a1e18fa0d208bc9bf815a712e3e4e69ca7d10"
+          },
+          "path": "rematerialize_cache_01.py"
+        },
+        {
+          "member": {
+            "bytes": 25868,
+            "git_sha": "317fa20b324d9dd8c917afce2a4ac471bb354576",
+            "sha256": "a783ae563af47e031b8bd2b36d8697a555b1244fe3928e5403868a4bede6fb30"
+          },
+          "original": {
+            "bytes": 25868,
+            "file": "runtime-restoration-01/rematerialize_cache_02.py",
+            "git_sha": "317fa20b324d9dd8c917afce2a4ac471bb354576",
+            "sha256": "a783ae563af47e031b8bd2b36d8697a555b1244fe3928e5403868a4bede6fb30"
+          },
+          "path": "rematerialize_cache_02.py"
+        },
+        {
+          "member": {
+            "bytes": 17902,
+            "git_sha": "d34132af93aefdc04dbb57b51f551d3011df4050",
+            "sha256": "a7ed8d898446f7e37b90a6cf0edc0564358442948dba5dc2b86dc33da098c07e"
+          },
+          "original": {
+            "bytes": 17902,
+            "file": "runtime-restoration-01/restore_source_cache_01.py",
+            "git_sha": "d34132af93aefdc04dbb57b51f551d3011df4050",
+            "sha256": "a7ed8d898446f7e37b90a6cf0edc0564358442948dba5dc2b86dc33da098c07e"
+          },
+          "path": "restore_source_cache_01.py"
+        },
+        {
+          "member": {
+            "bytes": 18533,
+            "git_sha": "dfb6cba89e48f9ba2f61ae07a7c1dab9fb2f9176",
+            "sha256": "b5931d0ce30bd6364b23f7727bf46fdfb9678be7b12614f3cb6b71e841325807"
+          },
+          "original": {
+            "bytes": 18533,
+            "file": "runtime-restoration-01/restore_source_cache_02.py",
+            "git_sha": "dfb6cba89e48f9ba2f61ae07a7c1dab9fb2f9176",
+            "sha256": "b5931d0ce30bd6364b23f7727bf46fdfb9678be7b12614f3cb6b71e841325807"
+          },
+          "path": "restore_source_cache_02.py"
+        },
+        {
+          "member": {
+            "bytes": 18566,
+            "git_sha": "46202d5ab59af4c3dbce04f1446579dab84c97b7",
+            "sha256": "c3719cc13c1591dad416a69c5d946e63dce9a766e52902c61205282ab7aaa7c2"
+          },
+          "original": {
+            "bytes": 18566,
+            "file": "runtime-restoration-01/restore_source_cache_02a.py",
+            "git_sha": "46202d5ab59af4c3dbce04f1446579dab84c97b7",
+            "sha256": "c3719cc13c1591dad416a69c5d946e63dce9a766e52902c61205282ab7aaa7c2"
+          },
+          "path": "restore_source_cache_02a.py"
+        }
+      ],
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/file-supply-and-rematerialization-sources.tar.xz",
+      "storage": "deterministic USTAR, XZ; every regular member individually read back",
+      "uncompressed_tar": {
+        "bytes": 645120,
+        "git_sha": "f5572893d965e05b654320bdfe2e053f0d6ac733",
+        "sha256": "c59e3e7e8991ad5f1bb507c3cf2514f972f395d6844faa9fa8a956f0f77f6914"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 3946823,
+        "git_sha": "347a5413b267139858be2091553f4bae2b00f13d",
+        "sha256": "dba6360c2a4c92c10c1de4adcb835316e65fc04fa04eab8f4f5adae6e5e549db"
+      },
+      "jsonl": {
+        "bytes": 23265377,
+        "final_lf": true,
+        "git_sha": "93ffeb9ace51f1ae8058976c7ce65d3bbc663824",
+        "rows": 46867,
+        "sha256": "89679def9a127412b47458c43715860e1234c3444b6e7a0bf497b1d124004bab"
+      },
+      "local_input": "runtime-restoration-01/base-default-s1-donor-facets-01.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/combined-donor-facets.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 3905832,
+        "git_sha": "6a0320d91c26037952be5386e8a067e4ddf9a051",
+        "sha256": "c874e6635d0774fd643e4d1db1f35738e98614bff814b594bce90de97908a1ac"
+      },
+      "jsonl": {
+        "bytes": 16843798,
+        "final_lf": true,
+        "git_sha": "85290a5240854dcbe8795bbfc93c3fff89829429",
+        "rows": 46968,
+        "sha256": "94cecb293bc0740705e7b51bf0367575feac8dc08dd19159dbeb61093f252d71"
+      },
+      "local_input": "t28-recovery-archives/copied.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/copied.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 568256,
+        "git_sha": "abbb57d1c8f893cfe9573fd42a9bbcee4c9e2a61",
+        "sha256": "2bfdf7bb30934cfd745e98561832042a7ba02788ff433eead1f093b710fb2264"
+      },
+      "jsonl": {
+        "bytes": 3733519,
+        "final_lf": true,
+        "git_sha": "c2561d2daa981d2846b6b42a9ff515cbd541dc28",
+        "rows": 6457,
+        "sha256": "b7aae14d2a057b2bb4510a8fffb44ae864fa3f418fe3e02c66db3706802cf197"
+      },
+      "local_input": "t28-recovery-archives/new-files.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/inventories/new-files.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 205,
+        "git_sha": "2e9a8b3f18f1d0ee363a1040be082c39587fc093",
+        "sha256": "5ba9aeb8895860dcc3d28d6b93e73630b843d068998f26d72c1d4df35dc5d5d4"
+      },
+      "jsonl": {
+        "bytes": 218,
+        "final_lf": true,
+        "git_sha": "831307f53de927195bc7193ae4056848a35ae48a",
+        "rows": 2,
+        "sha256": "41c5c3858b69a23c011e4971024a2c01c5b43b0385247fe950e67b51c42834fe"
+      },
+      "local_input": "runtime-restoration-01/isolated-supply-02-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/isolated-supply-02-dry-run.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 8855,
+        "git_sha": "0530549561ac301acf6cb707eb0cb0750744a40f",
+        "sha256": "f4f89850d0854a9d21ceec80cd61fb4b56232293297cb235f9b00d01443fcc34"
+      },
+      "jsonl": {
+        "bytes": 58896,
+        "final_lf": true,
+        "git_sha": "a7dc02e644b9cf54f7a970395bca59776493053b",
+        "rows": 166,
+        "sha256": "70c4a59adce0b77f4e003e34801a4a5115933055352a7a0b04e8fd4fce96deb7"
+      },
+      "local_input": "runtime-restoration-01/overlay-fix-03-apply/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-apply.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 6112,
+        "git_sha": "da4e3f1446b9b5d5b02818b2b981e9148c21386b",
+        "sha256": "408e89df322bc62ab29f147fd3933ef124626c717dbb74446127e69288c5122f"
+      },
+      "jsonl": {
+        "bytes": 36393,
+        "final_lf": true,
+        "git_sha": "c5483a757562e0c3c18c0021fef75b6a8a29fe16",
+        "rows": 56,
+        "sha256": "0aca4bb2e062ccc585833aae36b7ee736b23274257bc7a9b88ae795670ef0f5c"
+      },
+      "local_input": "runtime-restoration-01/overlay-fix-03-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-fix-03-dry-run.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 3308052,
+        "git_sha": "aed5227f938b03a97a1fc8b6349ffbbb78eb40b5",
+        "sha256": "cef05106f9221ede416d5d58cfa1e33fc40d51d44fa707018a4d078594a555fd"
+      },
+      "jsonl": {
+        "bytes": 17709792,
+        "final_lf": true,
+        "git_sha": "251f0df60d5edd8e418c5df96af852fbe94b525e",
+        "rows": 47808,
+        "sha256": "ad6e2f6eddb0ed558011eca3a72ceac85f79bceb22bde159d90fd395d7b8a816"
+      },
+      "local_input": "runtime-restoration-01/overlay-source-03-apply/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-apply.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 1692508,
+        "git_sha": "2d89816a0346e8f171100d6f958886890e9f4620",
+        "sha256": "3b8c0acfc4504dd87fad2236f2e266c2477ca60ea020210f584eb0f43ddccfce"
+      },
+      "jsonl": {
+        "bytes": 10781679,
+        "final_lf": true,
+        "git_sha": "b17ce5e7dce90aa6c25cb71274a68c3953a0a034",
+        "rows": 15936,
+        "sha256": "0ecb244ea188c190c996e74fa4eff0243c3d989497e0390459b83bdca4348a6d"
+      },
+      "local_input": "runtime-restoration-01/overlay-source-03-dry-run/journal.jsonl.gz",
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/journals/overlay-source-03-dry-run.jsonl.gz",
+      "storage": "existing original gzip bytes; exact decompressed JSONL is recoverable"
+    },
+    {
+      "artifact": {
+        "bytes": 74436,
+        "git_sha": "d8f46e8bde9727957c9643227abca2a8bf283e67",
+        "sha256": "a00284a22b16047f8bfce0ac75c440c2385d4074c404cc99d8169c2e50d9d851"
+      },
+      "local_input": "runtime-restoration-01/publication-sources-01/receipts-reviews-and-publication-history.tar.xz",
+      "members": [
+        {
+          "member": {
+            "bytes": 1569,
+            "git_sha": "5a678ccb1ad47fb0f35b5c4d35d1365632590cad",
+            "sha256": "00357f15165eaafa2c6850a0ad5c6fc0f3b2622e559a84e8fda2d4a044f89948"
+          },
+          "original": {
+            "bytes": 1569,
+            "file": "runtime-restoration-01/file-supply-01-static-independent.json",
+            "git_sha": "5a678ccb1ad47fb0f35b5c4d35d1365632590cad",
+            "sha256": "00357f15165eaafa2c6850a0ad5c6fc0f3b2622e559a84e8fda2d4a044f89948"
+          },
+          "path": "file-supply-01-static-independent.json"
+        },
+        {
+          "member": {
+            "bytes": 1122,
+            "git_sha": "bb9542bd7bb74db06ded8a1ccee46e0d1d799d83",
+            "sha256": "d89e2eb283fc2b53829810fbc9ecadee5eff68296d0061113e29ff9536d1005c"
+          },
+          "original": {
+            "bytes": 1122,
+            "file": "runtime-restoration-01/file-supply-02a-static-independent.json",
+            "git_sha": "bb9542bd7bb74db06ded8a1ccee46e0d1d799d83",
+            "sha256": "d89e2eb283fc2b53829810fbc9ecadee5eff68296d0061113e29ff9536d1005c"
+          },
+          "path": "file-supply-02a-static-independent.json"
+        },
+        {
+          "member": {
+            "bytes": 2633,
+            "git_sha": "4121bf329f6b395ff2036f85c4be750bd77e46d5",
+            "sha256": "18ef08444f904dfec097de12c872590c0422d18a82502b18dbc512db7ae3a80a"
+          },
+          "original": {
+            "bytes": 2633,
+            "file": "runtime-restoration-01/file-supply-02a-static-root.json",
+            "git_sha": "4121bf329f6b395ff2036f85c4be750bd77e46d5",
+            "sha256": "18ef08444f904dfec097de12c872590c0422d18a82502b18dbc512db7ae3a80a"
+          },
+          "path": "file-supply-02a-static-root.json"
+        },
+        {
+          "member": {
+            "bytes": 6065,
+            "git_sha": "b6f7c40c0acef37a02a2f0b74cad81e3d74a78ad",
+            "sha256": "ee8a786a56844befecbe16e0724c6d17b53152bf101b8c3e61924f3c1dacd2eb"
+          },
+          "original": {
+            "bytes": 6065,
+            "file": "runtime-restoration-01/fixed-anchor-inverse-parameter-audit-01.md",
+            "git_sha": "b6f7c40c0acef37a02a2f0b74cad81e3d74a78ad",
+            "sha256": "ee8a786a56844befecbe16e0724c6d17b53152bf101b8c3e61924f3c1dacd2eb"
+          },
+          "path": "fixed-anchor-inverse-parameter-audit-01.md"
+        },
+        {
+          "member": {
+            "bytes": 1297,
+            "git_sha": "4c731a181ec0da95b320e21f7432467a598ee634",
+            "sha256": "bc15fd5b0ac7fdcf366a466244aa0c64aa53deb9273f715ca63aed8e98366b9c"
+          },
+          "original": {
+            "container": {
+              "bytes": 105901,
+              "git_sha": "31f85acb6781ea21fbc64aeee5713312a3ba2b38",
+              "sha256": "2a42ae0a1c22a0f835f1ec0fc498953f119a5b01b512f767da4efac4ed0933f5"
+            },
+            "encoding": "UTF-8 of the complete decoded JSON string, preserving original line endings and trailing bytes",
+            "field": "independent_actual_post",
+            "file": "runtime-restoration-01/cloud-offline-work-checkpoint.json"
+          },
+          "path": "history/aeb2-independent-actual-post.json"
+        },
+        {
+          "member": {
+            "bytes": 1518,
+            "git_sha": "6f2fbaebb79e0a97e2b862d4cba232d0dad02880",
+            "sha256": "77295939c86f1595e4dd2098e54f12a7e4502ac4117d2fcba54db25b5440f163"
+          },
+          "original": {
+            "container": {
+              "bytes": 105901,
+              "git_sha": "31f85acb6781ea21fbc64aeee5713312a3ba2b38",
+              "sha256": "2a42ae0a1c22a0f835f1ec0fc498953f119a5b01b512f767da4efac4ed0933f5"
+            },
+            "encoding": "UTF-8 of the complete decoded JSON string, preserving original line endings and trailing bytes",
+            "field": "independent_content_pre",
+            "file": "runtime-restoration-01/cloud-offline-work-checkpoint.json"
+          },
+          "path": "history/aeb2-independent-content-pre.json"
+        },
+        {
+          "member": {
+            "bytes": 6014,
+            "git_sha": "23625a952edd61e3696d03a1241bdf7652f10b74",
+            "sha256": "bde33153cc84a553124e240f14895a5d302d285994be62bc2979622f7cacfad2"
+          },
+          "original": {
+            "container": {
+              "bytes": 105901,
+              "git_sha": "31f85acb6781ea21fbc64aeee5713312a3ba2b38",
+              "sha256": "2a42ae0a1c22a0f835f1ec0fc498953f119a5b01b512f767da4efac4ed0933f5"
+            },
+            "encoding": "UTF-8 of the complete decoded JSON string, preserving original line endings and trailing bytes",
+            "field": "root_actual_post",
+            "file": "runtime-restoration-01/cloud-offline-work-checkpoint.json"
+          },
+          "path": "history/aeb2-root-actual-post.json"
+        },
+        {
+          "member": {
+            "bytes": 17106,
+            "git_sha": "ec9e0efbeff2029f7461185f21788ef610ba6c81",
+            "sha256": "6a02b2d0066fbf5d4f399e061e02225a67e12656037d867754247350b70fe769"
+          },
+          "original": {
+            "container": {
+              "bytes": 105901,
+              "git_sha": "31f85acb6781ea21fbc64aeee5713312a3ba2b38",
+              "sha256": "2a42ae0a1c22a0f835f1ec0fc498953f119a5b01b512f767da4efac4ed0933f5"
+            },
+            "encoding": "UTF-8 of the complete decoded JSON string, preserving original line endings and trailing bytes",
+            "field": "notice_body",
+            "file": "runtime-restoration-01/cloud-offline-work-checkpoint.json"
+          },
+          "path": "history/issue-7466690527-body.md"
+        },
+        {
+          "member": {
+            "bytes": 19889,
+            "git_sha": "df369b97f053c3d096b438aecb29da5ec446cea1",
+            "sha256": "35179f5ffd0653805b33153998681a67abdbc4a062f427613dc0d016640a3848"
+          },
+          "original": {
+            "bytes": 19889,
+            "file": "runtime-restoration-01/independent-readonly.json",
+            "git_sha": "df369b97f053c3d096b438aecb29da5ec446cea1",
+            "sha256": "35179f5ffd0653805b33153998681a67abdbc4a062f427613dc0d016640a3848"
+          },
+          "path": "independent-readonly.json"
+        },
+        {
+          "member": {
+            "bytes": 4026,
+            "git_sha": "0c43a9f3b747cbcd6485e4d2f66db14e4e5b665d",
+            "sha256": "a9f13504721f24a3e1574eef0b9130d744b66b48eaa72d0f804b9c9ad30cdcc8"
+          },
+          "original": {
+            "bytes": 4026,
+            "file": "runtime-restoration-01/isolated-supply-02-dry-run/receipt.json",
+            "git_sha": "0c43a9f3b747cbcd6485e4d2f66db14e4e5b665d",
+            "sha256": "a9f13504721f24a3e1574eef0b9130d744b66b48eaa72d0f804b9c9ad30cdcc8"
+          },
+          "path": "isolated-supply-02-dry-run/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 3740,
+            "git_sha": "aa8a3ccecdf6df4ec9a7576f6ab616318c371d50",
+            "sha256": "b9d08eb6b02d853de3521ac44ab42b8f9b98c036fec967464b52497570e54645"
+          },
+          "original": {
+            "bytes": 3740,
+            "file": "runtime-restoration-01/issue-restoration-7467167122.json",
+            "git_sha": "aa8a3ccecdf6df4ec9a7576f6ab616318c371d50",
+            "sha256": "b9d08eb6b02d853de3521ac44ab42b8f9b98c036fec967464b52497570e54645"
+          },
+          "path": "issue-restoration-7467167122.json"
+        },
+        {
+          "member": {
+            "bytes": 96,
+            "git_sha": "fcd72931ac1c842e609589997514b1467175178e",
+            "sha256": "b757ee752c91b721fe53c6f2c5e1c48ec16b849501006fd35513100a52561aaa"
+          },
+          "original": {
+            "bytes": 96,
+            "file": "runtime-restoration-01/overlay-child-syscall-filter-05.bpf",
+            "git_sha": "fcd72931ac1c842e609589997514b1467175178e",
+            "sha256": "b757ee752c91b721fe53c6f2c5e1c48ec16b849501006fd35513100a52561aaa"
+          },
+          "path": "overlay-child-syscall-filter-05.bpf"
+        },
+        {
+          "member": {
+            "bytes": 1522,
+            "git_sha": "9f75ecf39bd0df52f2df07685def768f86cc4a66",
+            "sha256": "3836b74748fdd00abd0eb818adb5621284bc14811823abb02c6026f97006f2ae"
+          },
+          "original": {
+            "bytes": 1522,
+            "file": "runtime-restoration-01/overlay-control-03a-freeze.json",
+            "git_sha": "9f75ecf39bd0df52f2df07685def768f86cc4a66",
+            "sha256": "3836b74748fdd00abd0eb818adb5621284bc14811823abb02c6026f97006f2ae"
+          },
+          "path": "overlay-control-03a-freeze.json"
+        },
+        {
+          "member": {
+            "bytes": 69024,
+            "git_sha": "1eac2a036f7e96b89b5da6b6e7c4ae9e686d91db",
+            "sha256": "c92ef71a12415ffb149dda27f83860f5ddce6dd88ab566f725d59653188932ea"
+          },
+          "original": {
+            "bytes": 69024,
+            "file": "runtime-restoration-01/overlay-d6-all-lowers-01.json",
+            "git_sha": "1eac2a036f7e96b89b5da6b6e7c4ae9e686d91db",
+            "sha256": "c92ef71a12415ffb149dda27f83860f5ddce6dd88ab566f725d59653188932ea"
+          },
+          "path": "overlay-d6-all-lowers-01.json"
+        },
+        {
+          "member": {
+            "bytes": 3269,
+            "git_sha": "ea44698811800b665ea019a88002729e5897dfb8",
+            "sha256": "9bc43cfc2b42e78db09c8ef8329ae063285f3ce86ed641267452a82d74b01c2a"
+          },
+          "original": {
+            "bytes": 3269,
+            "file": "runtime-restoration-01/overlay-fix-03-apply/receipt.json",
+            "git_sha": "ea44698811800b665ea019a88002729e5897dfb8",
+            "sha256": "9bc43cfc2b42e78db09c8ef8329ae063285f3ce86ed641267452a82d74b01c2a"
+          },
+          "path": "overlay-fix-03-apply/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 3257,
+            "git_sha": "2a40236503bcd1bb42f6c2eb48b7a4fc4bb091d5",
+            "sha256": "3dbd29499db223a8642d12df5b6aabc94d3ef4469e6230608082d297520059d6"
+          },
+          "original": {
+            "bytes": 3257,
+            "file": "runtime-restoration-01/overlay-fix-03-dry-run/receipt.json",
+            "git_sha": "2a40236503bcd1bb42f6c2eb48b7a4fc4bb091d5",
+            "sha256": "3dbd29499db223a8642d12df5b6aabc94d3ef4469e6230608082d297520059d6"
+          },
+          "path": "overlay-fix-03-dry-run/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 1348,
+            "git_sha": "ab5b27a14294e31060e046f78aec6cb57b45072f",
+            "sha256": "ba6fa916e122b57057fc32681b2be293908ed6ee16b28994128834462f523652"
+          },
+          "original": {
+            "bytes": 1348,
+            "file": "runtime-restoration-01/overlay-fix-03-independent-post.json",
+            "git_sha": "ab5b27a14294e31060e046f78aec6cb57b45072f",
+            "sha256": "ba6fa916e122b57057fc32681b2be293908ed6ee16b28994128834462f523652"
+          },
+          "path": "overlay-fix-03-independent-post.json"
+        },
+        {
+          "member": {
+            "bytes": 1190,
+            "git_sha": "bc44245ef53bbeb411a7b1db52135baedea2b00a",
+            "sha256": "cc58fd27abe79e4995a416fb18282930a085a9a86c99b9573808646986f8c405"
+          },
+          "original": {
+            "bytes": 1190,
+            "file": "runtime-restoration-01/overlay-freeze-static-root-03a.json",
+            "git_sha": "bc44245ef53bbeb411a7b1db52135baedea2b00a",
+            "sha256": "cc58fd27abe79e4995a416fb18282930a085a9a86c99b9573808646986f8c405"
+          },
+          "path": "overlay-freeze-static-root-03a.json"
+        },
+        {
+          "member": {
+            "bytes": 26451,
+            "git_sha": "fe65c1eb60e9ecd157ed9002835b90b784f7e37d",
+            "sha256": "ae50352da7969d4f267405cd6a801ae9d1c207af443da327651e078257f105f0"
+          },
+          "original": {
+            "bytes": 26451,
+            "file": "runtime-restoration-01/overlay-lower-priority-audit-01.json",
+            "git_sha": "fe65c1eb60e9ecd157ed9002835b90b784f7e37d",
+            "sha256": "ae50352da7969d4f267405cd6a801ae9d1c207af443da327651e078257f105f0"
+          },
+          "path": "overlay-lower-priority-audit-01.json"
+        },
+        {
+          "member": {
+            "bytes": 27,
+            "git_sha": "ac163c424b16fc0b6582d9cc7d6e1ea956d9c36d",
+            "sha256": "12b8fa748fd376fd03d08cb8d0bd8ccd19b181f94825a74422863784664cf2d8"
+          },
+          "original": {
+            "bytes": 27,
+            "file": "runtime-restoration-01/overlay-readonly-workspace-fixture-04.txt",
+            "git_sha": "ac163c424b16fc0b6582d9cc7d6e1ea956d9c36d",
+            "sha256": "12b8fa748fd376fd03d08cb8d0bd8ccd19b181f94825a74422863784664cf2d8"
+          },
+          "path": "overlay-readonly-workspace-fixture-04.txt"
+        },
+        {
+          "member": {
+            "bytes": 43974,
+            "git_sha": "1091c76ee6cb900d505d869304aa3b83b34f371e",
+            "sha256": "bc318a35c562abad6b3039a9464dc29160129bf598abe60679c55f00d082fc09"
+          },
+          "original": {
+            "bytes": 43974,
+            "file": "runtime-restoration-01/overlay-source-03-apply/receipt.json",
+            "git_sha": "1091c76ee6cb900d505d869304aa3b83b34f371e",
+            "sha256": "bc318a35c562abad6b3039a9464dc29160129bf598abe60679c55f00d082fc09"
+          },
+          "path": "overlay-source-03-apply/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 5658,
+            "git_sha": "2fd78f943a751ca4d8e1af581726453c218e00e8",
+            "sha256": "fab26778becc859b4a18c7a5362f73d3c14ccd30417d47dcab51a59e090ea3ec"
+          },
+          "original": {
+            "bytes": 5658,
+            "file": "runtime-restoration-01/overlay-source-03-dry-run/receipt.json",
+            "git_sha": "2fd78f943a751ca4d8e1af581726453c218e00e8",
+            "sha256": "fab26778becc859b4a18c7a5362f73d3c14ccd30417d47dcab51a59e090ea3ec"
+          },
+          "path": "overlay-source-03-dry-run/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 1575,
+            "git_sha": "21209530da3b29047c9b44f66bc0d3d34b4840f3",
+            "sha256": "c77b5679e4063527e5a17ba901cedb7c8fbbcb7553bc1cfe115550ce147a8f40"
+          },
+          "original": {
+            "bytes": 1575,
+            "file": "runtime-restoration-01/overlay-source-03-independent-post.json",
+            "git_sha": "21209530da3b29047c9b44f66bc0d3d34b4840f3",
+            "sha256": "c77b5679e4063527e5a17ba901cedb7c8fbbcb7553bc1cfe115550ce147a8f40"
+          },
+          "path": "overlay-source-03-independent-post.json"
+        },
+        {
+          "member": {
+            "bytes": 1538,
+            "git_sha": "a333242bd288bc701c5564d2f9a29330819c4a0e",
+            "sha256": "2d189ff6cadb43c6162c90eb7eb11006a02c7bc52d2bcd9f161359ecfd096dbc"
+          },
+          "original": {
+            "bytes": 1538,
+            "file": "runtime-restoration-01/overlay-source-static-root-03.json",
+            "git_sha": "a333242bd288bc701c5564d2f9a29330819c4a0e",
+            "sha256": "2d189ff6cadb43c6162c90eb7eb11006a02c7bc52d2bcd9f161359ecfd096dbc"
+          },
+          "path": "overlay-source-static-root-03.json"
+        },
+        {
+          "member": {
+            "bytes": 9538,
+            "git_sha": "a4f66059e7665734541cd33d20547d5d5142a0a0",
+            "sha256": "9e571dcfd5a7c54a88c7407e084685362c75ba2c507ec57d0cff30395bb9e645"
+          },
+          "original": {
+            "bytes": 9538,
+            "file": "runtime-restoration-01/overlay-t28-s1-predecessor-plan-03.md",
+            "git_sha": "a4f66059e7665734541cd33d20547d5d5142a0a0",
+            "sha256": "9e571dcfd5a7c54a88c7407e084685362c75ba2c507ec57d0cff30395bb9e645"
+          },
+          "path": "overlay-t28-s1-predecessor-plan-03.md"
+        },
+        {
+          "member": {
+            "bytes": 1169,
+            "git_sha": "47f62e5186569f5b084d30e71566eb1a50b6ac75",
+            "sha256": "8b9a0dc46318ad33d4425dc09380e93b8f46e5d4bc441f69c41cf6b3d4c4f6b6"
+          },
+          "original": {
+            "bytes": 1169,
+            "file": "runtime-restoration-01/owned-overlay-safety-probe-01.json",
+            "git_sha": "47f62e5186569f5b084d30e71566eb1a50b6ac75",
+            "sha256": "8b9a0dc46318ad33d4425dc09380e93b8f46e5d4bc441f69c41cf6b3d4c4f6b6"
+          },
+          "path": "owned-overlay-safety-probe-01.json"
+        },
+        {
+          "member": {
+            "bytes": 1260,
+            "git_sha": "077768b5c720eb698faa8e23271f4dd25599a488",
+            "sha256": "bde6a01d5d24026ef26c5aa5ee5c202804603cf403ad333f56a1115349f59fa4"
+          },
+          "original": {
+            "bytes": 1260,
+            "file": "runtime-restoration-01/owned-overlay-safety-probe-02.json",
+            "git_sha": "077768b5c720eb698faa8e23271f4dd25599a488",
+            "sha256": "bde6a01d5d24026ef26c5aa5ee5c202804603cf403ad333f56a1115349f59fa4"
+          },
+          "path": "owned-overlay-safety-probe-02.json"
+        },
+        {
+          "member": {
+            "bytes": 2119,
+            "git_sha": "a5b1fe3746c27295c07f0731609b00864c2ecef5",
+            "sha256": "d86418c050a605afbe2210986b74a26d69d374290f26b1b556235dba337098ba"
+          },
+          "original": {
+            "bytes": 2119,
+            "file": "runtime-restoration-01/owned-overlay-safety-probe-03.json",
+            "git_sha": "a5b1fe3746c27295c07f0731609b00864c2ecef5",
+            "sha256": "d86418c050a605afbe2210986b74a26d69d374290f26b1b556235dba337098ba"
+          },
+          "path": "owned-overlay-safety-probe-03.json"
+        },
+        {
+          "member": {
+            "bytes": 1315,
+            "git_sha": "57ed6e51abf61d8bcdc3508ef1e31c66044f1f4d",
+            "sha256": "b33d6871be387654d648e9bdf923f3b30c9ab00e1c1a7f97e92b49594924ffe6"
+          },
+          "original": {
+            "bytes": 1315,
+            "file": "runtime-restoration-01/owned-overlay-safety-probe-04.json",
+            "git_sha": "57ed6e51abf61d8bcdc3508ef1e31c66044f1f4d",
+            "sha256": "b33d6871be387654d648e9bdf923f3b30c9ab00e1c1a7f97e92b49594924ffe6"
+          },
+          "path": "owned-overlay-safety-probe-04.json"
+        },
+        {
+          "member": {
+            "bytes": 6916,
+            "git_sha": "d842db5aa09d5a3adb80bfaa8b694c0e6c8d9211",
+            "sha256": "6d72f168e2ea2f6762ce63adcbfd6e2ed47e330e09fd7c255bc9b301b52a333c"
+          },
+          "original": {
+            "bytes": 6916,
+            "file": "runtime-restoration-01/owned-overlay-safety-probe-05.json",
+            "git_sha": "d842db5aa09d5a3adb80bfaa8b694c0e6c8d9211",
+            "sha256": "6d72f168e2ea2f6762ce63adcbfd6e2ed47e330e09fd7c255bc9b301b52a333c"
+          },
+          "path": "owned-overlay-safety-probe-05.json"
+        },
+        {
+          "member": {
+            "bytes": 1981,
+            "git_sha": "883ecbce0027d17399191e3c6091738a8b307404",
+            "sha256": "6396f87fb4f5e289a785e6ce8dcd17919d1fd0cfc1022079a016701f60e84304"
+          },
+          "original": {
+            "bytes": 1981,
+            "file": "runtime-restoration-01/parameter-inverse-independent-01.json",
+            "git_sha": "883ecbce0027d17399191e3c6091738a8b307404",
+            "sha256": "6396f87fb4f5e289a785e6ce8dcd17919d1fd0cfc1022079a016701f60e84304"
+          },
+          "path": "parameter-inverse-independent-01.json"
+        },
+        {
+          "member": {
+            "bytes": 38129,
+            "git_sha": "3688fbcf80f32d5ab086de8b2acaf00be111e7a5",
+            "sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d"
+          },
+          "original": {
+            "bytes": 38129,
+            "file": "combined-s1-01/receipt.json",
+            "git_sha": "3688fbcf80f32d5ab086de8b2acaf00be111e7a5",
+            "sha256": "af773a92b0ab9187562a9d4c62044b1af998573cdb17529535a983aec822ba1d"
+          },
+          "path": "previous-state/combined-s1-01/receipt.json"
+        },
+        {
+          "member": {
+            "bytes": 0,
+            "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "original": {
+            "bytes": 0,
+            "file": "combined-s1-01/receipt.pending",
+            "git_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "path": "previous-state/combined-s1-01/receipt.pending"
+        },
+        {
+          "member": {
+            "bytes": 32695,
+            "git_sha": "ca7de63dfdad42f083ed87d1212781a6d01dc8a9",
+            "sha256": "ae8c98d5f98ca738bef79e4721ffc165ebc4a79019a2ffb85bef6ad84159d738"
+          },
+          "original": {
+            "bytes": 32695,
+            "file": "s1-lake-freeze-01.json",
+            "git_sha": "ca7de63dfdad42f083ed87d1212781a6d01dc8a9",
+            "sha256": "ae8c98d5f98ca738bef79e4721ffc165ebc4a79019a2ffb85bef6ad84159d738"
+          },
+          "path": "previous-state/s1-lake-freeze-01.json"
+        },
+        {
+          "member": {
+            "bytes": 10920,
+            "git_sha": "54775a4007debbf06377f3a899e34af9c6ff9c0d",
+            "sha256": "361ec7258b22ae10711d739a16a9ce4f9e0ec6f46dea89f4016a575629b736d4"
+          },
+          "original": {
+            "bytes": 10920,
+            "file": "t28-lake-freeze-02.json",
+            "git_sha": "54775a4007debbf06377f3a899e34af9c6ff9c0d",
+            "sha256": "361ec7258b22ae10711d739a16a9ce4f9e0ec6f46dea89f4016a575629b736d4"
+          },
+          "path": "previous-state/t28-lake-freeze-02.json"
+        },
+        {
+          "member": {
+            "bytes": 5325,
+            "git_sha": "92ecf9d1e202afb6f60d93db6c75f8acbbcb2a40",
+            "sha256": "004879cd469bae09e8ceae7fd3394611a93aacfca99d79934f9fe7d473225d95"
+          },
+          "original": {
+            "bytes": 5325,
+            "file": "runtime-restoration-01/s1-cache-destination-readonly-01.json",
+            "git_sha": "92ecf9d1e202afb6f60d93db6c75f8acbbcb2a40",
+            "sha256": "004879cd469bae09e8ceae7fd3394611a93aacfca99d79934f9fe7d473225d95"
+          },
+          "path": "s1-cache-destination-readonly-01.json"
+        },
+        {
+          "member": {
+            "bytes": 32767,
+            "git_sha": "5eb32c5c5c4de5f52748e1baf1f6f893550cce50",
+            "sha256": "4f5bd48240c0d33b37fa1b261f4a4dfb000803899cd602020abf54c717a1b156"
+          },
+          "original": {
+            "bytes": 32767,
+            "file": "runtime-restoration-01/s1-t28-donor-identities-01.json",
+            "git_sha": "5eb32c5c5c4de5f52748e1baf1f6f893550cce50",
+            "sha256": "4f5bd48240c0d33b37fa1b261f4a4dfb000803899cd602020abf54c717a1b156"
+          },
+          "path": "s1-t28-donor-identities-01.json"
+        },
+        {
+          "member": {
+            "bytes": 4722,
+            "git_sha": "a57660cfc25fb40a6a7c8814d11314d2c5a2a562",
+            "sha256": "04bb37f393cf8429885255e309ad50bd070335da0a822458f792d6a250800ec4"
+          },
+          "original": {
+            "bytes": 4722,
+            "file": "runtime-restoration-01/source-fix-actual-root-post-03.json",
+            "git_sha": "a57660cfc25fb40a6a7c8814d11314d2c5a2a562",
+            "sha256": "04bb37f393cf8429885255e309ad50bd070335da0a822458f792d6a250800ec4"
+          },
+          "path": "source-fix-actual-root-post-03.json"
+        },
+        {
+          "member": {
+            "bytes": 2398,
+            "git_sha": "3a4f4b2958f67df04df83970cee93cd483ccb192",
+            "sha256": "67c3a8aea8bb4c6cdc0657eff42285c6029f4e53db1ff17d3329e869c0e9240e"
+          },
+          "original": {
+            "bytes": 2398,
+            "file": "runtime-restoration-01/source-supply-independent-01.json",
+            "git_sha": "3a4f4b2958f67df04df83970cee93cd483ccb192",
+            "sha256": "67c3a8aea8bb4c6cdc0657eff42285c6029f4e53db1ff17d3329e869c0e9240e"
+          },
+          "path": "source-supply-independent-01.json"
+        },
+        {
+          "member": {
+            "bytes": 1501,
+            "git_sha": "dc47b764fac887cdcc05054dc93df7b15aa0bcc5",
+            "sha256": "c06eaa9139d41a1cefcbcb6609ac0381565b2105612d6c030f95d419cbaa1a35"
+          },
+          "original": {
+            "bytes": 1501,
+            "file": "runtime-restoration-01/storage-relocation-observation-01.json",
+            "git_sha": "dc47b764fac887cdcc05054dc93df7b15aa0bcc5",
+            "sha256": "c06eaa9139d41a1cefcbcb6609ac0381565b2105612d6c030f95d419cbaa1a35"
+          },
+          "path": "storage-relocation-observation-01.json"
+        }
+      ],
+      "owner_path": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/receipts-reviews-and-publication-history.tar.xz",
+      "storage": "deterministic USTAR, XZ; every regular member individually read back",
+      "uncompressed_tar": {
+        "bytes": 409600,
+        "git_sha": "f6eb4d01436cdea5099ba7e7557a7dde43683fac",
+        "sha256": "c5b6c45ed9a4bd3f7abaff4cafb3819f2c22a6c893ed0bec37822925069001be"
+      }
+    }
+  ],
+  "schema": "B10.runtime-overlay-recovery.publication-sources.v1",
+  "separate_readbacks": {
+    "fix": "overlay-fix-03-independent-post.json",
+    "root_current": "source-fix-actual-root-post-03.json",
+    "root_static": "overlay-source-static-root-03.json",
+    "scope": "The two independent actual readbacks and later combined root actual readback are distinct from script destination checks and the earlier root static approval.",
+    "source": "overlay-source-03-independent-post.json"
+  },
+  "state": "LOCAL_CANDIDATE_ONLY",
+  "target_root": "CriticalEmbedding/NewBatch10/verification/runtime-overlay-recovery-01/",
+  "totals": {
+    "exact_gzip_objects": 8,
+    "largest_payload": 3946823,
+    "payload_bytes_excluding_manifest": 15094063,
+    "payload_objects_excluding_manifest": 11,
+    "tar_members": 57
+  }
+}
