@@ -1,4 +1,5 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.AbsoluteComplexRank
 import CriticalEmbedding.Coefficients.CanonicalPrimeUniformBounds
 import CriticalEmbedding.Coefficients.ColoredSiteElection
 import CriticalEmbedding.Coefficients.CommonMaterialProjection
@@ -10,10 +11,14 @@ import CriticalEmbedding.Coefficients.BundleMaskedSpan
 import CriticalEmbedding.Coefficients.HeldInertia
 import CriticalEmbedding.Coefficients.ElectedMaterialWindow
 import CriticalEmbedding.Coefficients.FundedMaterialSites
+import CriticalEmbedding.Coefficients.FundedDonorEligibility
+import CriticalEmbedding.Coefficients.FundedScalarWindow
+import CriticalEmbedding.Coefficients.FundedRewriteScalars
 import CriticalEmbedding.Coefficients.InstalledSiteWindow
 import CriticalEmbedding.Coefficients.JointFirstRank
 import CriticalEmbedding.Coefficients.JointSiteOffsets
 import CriticalEmbedding.Coefficients.LargeSparseRankNormals
+import CriticalEmbedding.Coefficients.LargeSparseJointProjection
 import CriticalEmbedding.Coefficients.MaskedSpan
 import CriticalEmbedding.Coefficients.MaterialRawScores
 import CriticalEmbedding.Coefficients.MaterialRelationSites
@@ -33,6 +38,7 @@ import CriticalEmbedding.Coefficients.SparseGramIncidence
 import CriticalEmbedding.Coefficients.SparseGramWitness
 import CriticalEmbedding.Coefficients.SparseRealExclusion
 import CriticalEmbedding.Coefficients.SparseComplementLoss
+import CriticalEmbedding.Coefficients.SparseJointElection
 import CriticalEmbedding.Coefficients.SequentialPencilStalls
 import CriticalEmbedding.Coefficients.SymmetricStressCharts
 import CriticalEmbedding.Coefficients.Continuation.AbsoluteScoreBudgets
@@ -76,7 +82,12 @@ dimension. The all-complex-plane bounded sparse election, common finite
 integer projections, and the two large-sparse normal branches are exported.
 The material square relations, countable-menu joint label election, actual
 colored sites and same-solution physical window are linked through the
-original scalar fields. The full large-sparse projection and joint integer
-specialization, and the simultaneous prefix-stall exclusion with the revised
-32S real bill, remain separate upstream obligations.
+original scalar fields. The large-sparse joint projection and Fubini selection
+now produce one real numerical tuple and the same raw scalar family with the
+all-plane formal rank-16 bound and its actual coefficient-kernel dimension
+bound. The released inventory pays an absolute complex ambient-rank threshold,
+and that rank survives the exact measuring solution on unchanged ordinary
+rows. Fixed integer specialization, basic-image restriction-rank charts,
+and the simultaneous prefix-stall exclusion with the revised 32S real bill
+remain separate upstream obligations.
 -/

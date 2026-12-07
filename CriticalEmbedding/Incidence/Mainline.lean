@@ -9,6 +9,8 @@ import CriticalEmbedding.Incidence.CommonCover
 import CriticalEmbedding.Incidence.FlaggedStarRewrite
 import CriticalEmbedding.Incidence.FundedRegisterRows
 import CriticalEmbedding.Incidence.FundedBaselineFaithful
+import CriticalEmbedding.Incidence.FundedSparseInventory
+import CriticalEmbedding.Incidence.FundedSupportGraph
 import CriticalEmbedding.Incidence.GoodCopyDerivative
 import CriticalEmbedding.Incidence.JointJetFamily
 import CriticalEmbedding.Incidence.JointBaselineDetector
@@ -39,5 +41,8 @@ election. A joint raw/detector projection gives the common detector without
 an external material-host hypothesis. The genuine baseline produces a short
 witness charged to the old degree, and its actual funded registers give
 protected copies and donor payments. The unbounded sparse-rank election
-remains an upstream obligation for the complete construction.
+uses the actual funded support graphs: closed stars have the 846S bound
+on the absolute tail, and the active ordinary pattern gives a finite
+family with total sparse witness cost O(nS). The released inventory is
+an exact count of the original ordinary measurement names.
 -/
