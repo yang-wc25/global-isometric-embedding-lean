@@ -1,0 +1,57 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T10:00:11Z",
+  "commit_sha": "9a5e5d9349d927f484f11285463012c0f4c02ca9",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverValue"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch07.PulseReceiverValue.exists_pulse_receiver_value_bound"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch07/PulseReceiverValue.lean": {
+      "bytes": 2065,
+      "git_blob_sha": "bd5ef662bb7d1d1ac507cc502e4dcf82ed98e193"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.PulseReceiverValue",
+      "exit_code": 0,
+      "duration_sec": 6.6,
+      "output_bytes": 12237
+    },
+    {
+      "cmd": "lake env lean /content/axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.52,
+      "output_bytes": 1031
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 35.86
+}
