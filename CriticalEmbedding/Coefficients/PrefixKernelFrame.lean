@@ -439,7 +439,7 @@ theorem truePrefixPencil_nextVariation {p : ℕ} {N : Type*} [Fintype N]
   have hfix : special D = 0 := by
     funext i
     change D (names (.inl i)) = (0 : ℝ × E)
-    have hne : names (.inl i) ≠ names (.inr ()) := fun h => Sum.noConfusion (names.injective h)
+    have hne : names (.inl i) ≠ names (.inr ()) := fun h => Sum.inl_ne_inr (names.injective h)
     simp [D,Pi.single_apply,hne,Ne.symm hne]
   have hlast : last D = v := by
     change (D (names (.inr ()))).2 = v

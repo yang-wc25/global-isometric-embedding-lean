@@ -88,7 +88,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   {n k : ℕ} {pos : 0<n} (D : NativeInventory I M n pos)
 
-local notation "Old" => (stressBundleCore I M).Fiber
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 local notation "Y" => StressCoordinateModel n
 local notation "X" => HeldChartMark E (n/20)
 

@@ -87,7 +87,7 @@ variable {E H M Mark Site Color : Type*} [NormedAddCommGroup E] [InnerProductSpa
   {n q k m : ℕ}
 
 local notation "S" => SymmetricSquare E
-local notation "Old" => (stressBundleCore I M).Fiber
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 local notation "Y" => StressCoordinateModel n
 
 private local instance originalFiberNormed (x : M) : NormedAddCommGroup (Old x) :=
@@ -102,7 +102,7 @@ private local instance originalFiberFinite (x : M) : FiniteDimensional ℝ (Old 
 variable (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
   (b : Module.Basis (Fin n) ℝ E) (foot : Mark → M) (hfoot : Continuous foot)
 
-local notation "New" => (core (I := I) b foot hfoot).Fiber
+local notation "New" => VectorBundleCore.Fiber (core (I := I) b foot hfoot)
 
 private local instance nativeRiemannian : RiemannianBundle New :=
   ⟨(continuousMetric g b foot hfoot).toRiemannianMetric⟩

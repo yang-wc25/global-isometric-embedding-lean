@@ -283,7 +283,7 @@ private local instance squareNormed : NormedAddCommGroup (SymmetricSquare E) :=
 
 variable {Mark Site Color : Type*} [TopologicalSpace Mark] [CompactSpace Mark] [Fintype Site] {k m : ℕ}
 
-local notation "Old" => (stressBundleCore I M).Fiber
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 
 private local instance oldNormed (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))

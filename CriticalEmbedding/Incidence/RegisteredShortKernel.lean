@@ -90,7 +90,11 @@ theorem supported_kernel_dim (P : Matrix (Fin n) I ℝ) (S : Finset I) :
       Finset.sum_eq_zero fun i _ => by simp [f,u.property.2 i.val i.property]
     have htot : (∑ j, f j) = 0 := congrFun u.property.1 a
     rw [hc,add_zero,htot] at hsplit
-    exact hsplit
+    change (∑ j : S, f j.val) = 0
+    let total (inst : Fintype S) : ℝ :=
+      (@Finset.univ S inst).sum (fun j => f j.val)
+    have same (a b : Fintype S) : total a = total b := congrArg total (Subsingleton.elim a b)
+    exact (same _ _).trans hsplit
   let lift : K →ₗ[ℝ] F.mulVecLin.ker := (take.comp K.subtype).codRestrict _ null
   have hinj : Function.Injective lift := by
     intro u w h
@@ -134,9 +138,9 @@ theorem enabled_bank_columns {R J : Type*} [Fintype R] [Fintype J]
     (hbase : base.rank = Fintype.card R) (hW : W.rank = Fintype.card J) :
     LinearIndependent ℝ (base*W.transpose).col := by
   have hb : Function.Injective base.mulVec := Matrix.mulVec_injective_iff.mpr <|
-    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [← Matrix.rank_eq_finrank_span_cols,hbase])
+    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [Set.finrank,← Matrix.rank_eq_finrank_span_cols,hbase])
   have hw : Function.Injective W.transpose.mulVec := Matrix.mulVec_injective_iff.mpr <|
-    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [← Matrix.rank_eq_finrank_span_cols,Matrix.rank_transpose,hW])
+    linearIndependent_iff_card_eq_finrank_span.mpr (by rw [Set.finrank,← Matrix.rank_eq_finrank_span_cols,Matrix.rank_transpose,hW])
   apply Matrix.mulVec_injective_iff.mp
   intro x y h
   apply hw
@@ -180,10 +184,13 @@ theorem selectedRead_surjective {K s : ℕ} (w : RegisterCells O U A L B R → �
     (fun i l => w (.inr (.inl (i,l)))) (fun i r => w (.inr (.inr (i,r)))) S ho hl hr Z
   refine ⟨α,?_⟩
   funext a j
-  change registeredSampleMap n oL oR _ _ _ α (labels j) a = H a j
-  rw [registeredSampleMap_apply]
+  let old : Matrix O U ℝ := fun i u => w (.inl (i,u))
+  let left : Matrix A L ℝ := fun i l => w (.inr (.inl (i,l)))
+  let right : Matrix B R ℝ := fun i r => w (.inr (.inr (i,r)))
+  change registeredSampleMap n oL oR old left right α (labels j) a = H a j
+  have read := congrFun (congrFun (registeredSampleMap_apply oL oR old left right α) (labels j)) a
   have hj : labels j ∈ S := Finset.mem_map.mpr ⟨j,Finset.mem_univ _,rfl⟩
-  exact (congrFun (ha (labels j) hj) a).trans (congrFun (labels.injective.extend_apply _ _ j) a)
+  exact read.trans ((congrFun (ha (labels j) hj) a).trans (congrFun (labels.injective.extend_apply _ _ j) a))
 
 variable {E H M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I₀ : ModelWithCorners ℝ E H} [I₀.Boundaryless]
@@ -224,9 +231,10 @@ theorem selected_loss_two_null {K s : ℕ} (w : RegisterCells O U A L B R → �
   have hd := (hraw.1.contDiffAt ((isOpen_univ.prod he).mem_nhds
     (show (coords u,y) ∈ univ ×ˢ U₀ from ⟨mem_univ _,hy⟩))).differentiableAt (by simp)
   have hslice : DifferentiableAt ℝ (fun q => raw (q,y)) (coords u) :=
-    hd.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords u) y).differentiableAt
+    DifferentiableAt.comp (g := raw) (f := fun q => (q,y)) (coords u) hd
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords u) y).differentiableAt
   have hchain := ((read.hasFDerivAt.comp (coords u) hslice.hasFDerivAt).comp u coords.toContinuousLinearMap.hasFDerivAt).fderiv
-  change Function.Surjective (fderiv ℝ (fun q => read (raw (coords q,y))) u)
+  change Function.Surjective (fderiv ℝ (((fun t => read t) ∘ fun q => raw (q,y)) ∘ fun t => coords t) u)
   rw [hchain]
   exact (selectedRead_surjective w hw oL oR e f hs).comp ((hraw.2 (coords u) y hy).comp coords.surjective)
 
@@ -399,9 +407,11 @@ theorem bounded_sparse_fixed_numerics {a K C : ℕ} (w : RegisterCells O U A L B
   have hdiff := (hraw.1.contDiffAt ((isOpen_univ.prod hopen).mem_nhds
     (show (coords y.1,y.2) ∈ univ ×ˢ target from ⟨mem_univ _,hy.2⟩))).differentiableAt (by simp)
   have hslice : DifferentiableAt ℝ (fun q => raw (q,y.2)) (coords y.1) :=
-    hdiff.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords y.1) y.2).differentiableAt
+    DifferentiableAt.comp (g := raw) (f := fun q => (q,y.2)) (coords y.1) hdiff
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords y.1) y.2).differentiableAt
   have hd : DifferentiableAt ℝ (fun q => α (q,y.2)) y.1 := hslice.comp _ coords.differentiableAt
   have hs : Function.Surjective (fderiv ℝ (fun q => α (q,y.2)) y.1) := by
+    change Function.Surjective (fderiv ℝ ((fun q => raw (q,y.2)) ∘ fun t => coords t) y.1)
     rw [(hslice.hasFDerivAt.comp y.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]
     exact (hraw.2 (coords y.1) y.2 hy.2).comp coords.surjective
   have himp := registeredSparseFrame_submersive star i z u e oL oR oU lef rig (fun q => α (q,y.2)) y.1 hd hs hp ho hl hg
@@ -500,8 +510,9 @@ theorem affine_short_lists_regular {K : ℕ} (w : RegisterCells O U A L B R → 
   have hd := (hraw.1.contDiffAt ((isOpen_univ.prod he).mem_nhds
     (show (coords z.1,z.2) ∈ univ ×ˢ (extChartAt I₀ c).target from ⟨mem_univ _,hz.2⟩))).differentiableAt (by simp)
   have hslice : DifferentiableAt ℝ (fun q => raw (q,z.2)) (coords z.1) :=
-    hd.comp _ (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords z.1) z.2).differentiableAt
-  change Function.Surjective (fderiv ℝ (fun r => F (raw (coords r,z.2))) z.1)
+    DifferentiableAt.comp (g := raw) (f := fun q => (q,z.2)) (coords z.1) hd
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) (coords z.1) z.2).differentiableAt
+  change Function.Surjective (fderiv ℝ (((fun s => F s) ∘ fun r => raw (r,z.2)) ∘ fun t => coords t) z.1)
   rw [((F.hasFDerivAt.comp (coords z.1) hslice.hasFDerivAt).comp z.1 coords.toContinuousLinearMap.hasFDerivAt).fderiv]
   exact (selectedRead_surjective w hw oL oR e i hs).comp ((hraw.2 (coords z.1) z.2 hz.2).comp coords.surjective)
 

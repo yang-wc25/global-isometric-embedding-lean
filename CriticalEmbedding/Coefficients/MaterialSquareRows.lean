@@ -12,6 +12,21 @@ namespace CriticalEmbedding.Coefficients
 open Set Function Bundle Filter Manifold Incidence Continuation
 open scoped Classical Topology ContDiff BigOperators
 
+private theorem finiteRelations_independent_iff {J U V : Type*} [Fintype J]
+    [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+    (u : J → U) (v : J → V)
+    (relations : ∀ a : J → ℝ, (∑ i, a i • u i) = 0 ↔ (∑ i, a i • v i) = 0) :
+    LinearIndependent ℝ u ↔ LinearIndependent ℝ v := by
+  constructor
+  · intro independent
+    apply Fintype.linearIndependent_iff.mpr
+    intro a ha
+    exact (Fintype.linearIndependent_iff.mp independent) a ((relations a).mpr ha)
+  · intro independent
+    apply Fintype.linearIndependent_iff.mpr
+    intro a ha
+    exact (Fintype.linearIndependent_iff.mp independent) a ((relations a).mp ha)
+
 section MaterialFrame
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -165,17 +180,7 @@ theorem atlasSquareSection_linearIndependent (A : FiniteJetAtlas I M) (b : Modul
     (F : J → M → ℝ) (hf : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (F i)) (x : M) :
     LinearIndependent ℝ (fun i => atlasSquareSection A b (F i) x) ↔
       LinearIndependent ℝ (fun i => intrinsicScalarSquare (I := I) (F i) x) := by
-  constructor
-  · intro independent
-    apply Fintype.linearIndependent_iff.mpr
-    intro a ha
-    exact (Fintype.linearIndependent_iff.mp independent) a
-      ((atlasSquareSection_relation A b F hf x a).mpr ha)
-  · intro independent
-    apply Fintype.linearIndependent_iff.mpr
-    intro a ha
-    exact (Fintype.linearIndependent_iff.mp independent) a
-      ((atlasSquareSection_relation A b F hf x a).mp ha)
+  exact finiteRelations_independent_iff _ _ (atlasSquareSection_relation A b F hf x)
 
 end MaterialFrame
 

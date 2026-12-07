@@ -225,7 +225,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] {q : ℕ}
 
-local notation "Old" => (stressBundleCore I M).Fiber
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 local notation "Cot" x => (TangentSpace I x →L[ℝ] ℝ)
 
 /-- The pencil's direction dimension is the manifold's actual tangent

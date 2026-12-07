@@ -40,7 +40,7 @@ theorem complexSpan_le_realRank (L : V →ₗ[ℝ] F) :
   let S : Set F := LinearMap.range L
   obtain ⟨g,hg,_,hli⟩ := Submodule.exists_fun_fin_finrank_span_eq ℂ S
   let f := fun i => (⟨g i,hg i⟩ : LinearMap.range L)
-  have hreal : LinearIndependent ℝ g := hli.restrict_scalars'
+  have hreal : LinearIndependent ℝ g := hli.restrict_scalars' ℝ
   have hs : LinearIndependent ℝ f :=
     LinearIndependent.of_comp (LinearMap.range L).subtype hreal
   simpa [S] using hs.fintype_card_le_finrank
@@ -226,8 +226,11 @@ theorem exists_materialGraphPlane (A : Matrix (Fin a) (Fin n) K) (hr : A.rank = 
       let B := A.submatrix id j
       B.det ≠ 0 ∧ A = B * materialGraphPlane (completeFirstPivot j).choose T := by
   classical
-  obtain ⟨i,j,hp⟩ : ∃ (i : Fin a ↪ Fin a) (j : Fin a ↪ Fin n),
-      (A.submatrix i j).det ≠ 0 := by simpa only [hr] using existsInvertibleRectangularPivot A
+  have pivot (k : ℕ) (h : A.rank = k) :
+      ∃ (i : Fin k ↪ Fin a) (j : Fin k ↪ Fin n), (A.submatrix i j).det ≠ 0 := by
+    subst k
+    exact existsInvertibleRectangularPivot A
+  obtain ⟨i,j,hp⟩ := pivot a hr
   let B := A.submatrix id j
   let e := (completeFirstPivot j).choose
   let C := A.submatrix id (e ∘ Sum.inr)
@@ -265,7 +268,7 @@ theorem replaceMaterialPlaneInGram {v : ℕ} (B : Matrix (Fin a) (Fin a) K) (hb 
   have he : ((B*G)*P)*D*((B*G)*P).transpose = B*H*B.transpose := by
     simp only [H, Matrix.transpose_mul, Matrix.mul_assoc]
   rw [he]
-  refine ⟨fun h => ?_, fun h => by change B * H * B.transpose = 0; rw [h, Matrix.mul_zero, Matrix.zero_mul]⟩
+  refine ⟨fun h => ?_, fun h => by change H = 0 at h; rw [h, Matrix.mul_zero, Matrix.zero_mul]⟩
   have hi : IsUnit B.det := isUnit_iff_ne_zero.mpr hb
   calc
     H = B⁻¹ * (B * H * B.transpose) * B.transpose⁻¹ := by
@@ -401,7 +404,9 @@ theorem registeredComplexGraphEffective_surjective
   let D := sparseWitnessRows star i z u
   let S := (Finset.univ.biUnion fun q => star (i q)).map ord.toEmbedding
   let f := algebraMap ℝ ℂ
-  let samples := registerSynthesis (d := n) (oL.map f) (oR.map f) (oU.map f) (left.map f) (right.map f)
+  let samples := registerSynthesis (J := J) (d := n) (oL.map f) (oR.map f) (oU.map f) (left.map f) (right.map f)
+  change Function.Surjective (fun raw : RegisteredInputs L R U J → Fin n → ℂ =>
+    G * (Matrix.of fun b j => samples raw (ord j) b) * D.transpose)
   intro Y
   obtain ⟨V,hV⟩ := materialGraphPlane_rightInverse plane graph
   obtain ⟨Z,hZ,_⟩ := sparseSampleLiftOnPivot i D hp (V*Y)

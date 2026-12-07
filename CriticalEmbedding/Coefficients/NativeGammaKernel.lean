@@ -105,7 +105,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
   {n q k m : ℕ}
 
-local notation "Old" => (stressBundleCore I M).Fiber
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I M)
 
 private local instance originalNorm (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare E))
@@ -179,7 +179,7 @@ theorem originalHeld_product (z : ℝ × Mark)
 variable (b : Module.Basis (Fin n) ℝ E) (hfoot : Continuous foot)
   (g : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _))
 
-local notation "New" => (NativeStress.core (I := I) b foot hfoot).Fiber
+local notation "New" => VectorBundleCore.Fiber (NativeStress.core (I := I) b foot hfoot)
 
 private local instance newMetric : RiemannianBundle New :=
   ⟨(NativeStress.continuousMetric g b foot hfoot).toRiemannianMetric⟩
