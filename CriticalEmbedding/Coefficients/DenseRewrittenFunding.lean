@@ -14,7 +14,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients.DenseRewrittenFunding
 
-open Function Set Matrix MeasureTheory Manifold Continuation DenseFundedCharacters
+open Function Set TopologicalSpace Matrix MeasureTheory Manifold Continuation DenseFundedCharacters
 open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedBaseline
   CriticalEmbedding.Incidence.FundedGraph CriticalEmbedding.Incidence.FundedInventory
   CriticalEmbedding.Incidence.SharpBaseline CriticalEmbedding.Incidence.OldRows
@@ -46,9 +46,17 @@ directed shifts. The private donor of a triple carries coefficients
 theorem paidFirst_continuous (a : Fin 2) (i : PaidName (Quints n) (Triples n)) (k : Bank n) :
     Continuous (fun z : MasterChoices n => paidFirst (layout z a) i k) := by
   rcases i with ⟨j,s⟩ | ⟨j,s⟩
-  · rcases k with (⟨l,t⟩ | l) | ⟨g,t⟩ <;> exact continuous_const
   · rcases k with (⟨l,t⟩ | l) | ⟨g,t⟩
-    · exact continuous_const
+    · change Continuous (fun _ : MasterChoices n => if j=l then (s.val : ℝ)^t.val else 0)
+      exact continuous_const
+    · change Continuous (fun _ : MasterChoices n => (0 : ℝ))
+      exact continuous_const
+    · change Continuous (fun _ : MasterChoices n => (s.val : ℝ)^3 *
+          inGroup ((primaryEquiv (count n)).symm j.1.1) g t)
+      exact continuous_const
+  · rcases k with (⟨l,t⟩ | l) | ⟨g,t⟩
+    · change Continuous (fun _ : MasterChoices n => (0 : ℝ))
+      exact continuous_const
     · by_cases h : j=l
       · subst l
         simp only [paidFirst,Sum.elim_inr,tripleSlot,if_pos rfl]
@@ -58,7 +66,8 @@ theorem paidFirst_continuous (a : Fin 2) (i : PaidName (Quints n) (Triples n)) (
         · exact (right_continuous a j).neg
       · simp only [paidFirst,Sum.elim_inr,tripleSlot,if_neg h]
         exact continuous_const
-    · exact continuous_const
+    · fin_cases s <;> simp only [paidFirst,Sum.elim_inr,tripleSlot,layout,namedLayout] <;>
+        exact continuous_const
 
 abbrev MasterIndex (n : ℕ) := ↥(countableBasis (MasterChoices n))
 
@@ -116,13 +125,26 @@ theorem rewritten_family (pos : 0<n) (A : FiniteJetAtlas I M) (b : Module.Basis 
     have hfix := AtlasFirstFamily.fixed (W := P) A b _ ((hρ e.val.1).mul (hsup e))
     have hp := AtlasFirstFamily.addScaled A b line pt (hg _) (hg _) (fun w => -sh w e) (hs e).neg
     have hh := AtlasFirstFamily.addScaled A b _ _ hp hfix (fun _ => 1) continuous_const
-    simpa [FlagStarRows.scalar,FlagStarRows.edgeScalar,fundedOldPotential,line,pt,smul_eq_mul,sub_eq_add_neg] using hh
+    have eq : (fun w => FlagStarRows.scalar (layout (master w)) (sh w) (fun i => G i w)
+        ρ supply θ bank (.inl (.inr (.inl e)))) =
+        (fun w x => line w x+(-sh w e)*pt w x+1*(ρ e.val.1*supply e) x) := by
+      funext w x
+      simp [FlagStarRows.scalar,FlagStarRows.edgeScalar,fundedOldPotential,line,pt,Pi.smul_apply,smul_eq_mul,sub_eq_add_neg]
+    rw [eq]
+    exact hh
   · exact hg _
   · have hpaid := AtlasFirstFamily.linear A b (fun v => G (.inr (a,v))) (fun _ => hg _)
       (fun w => paidFirst (layout (master w) a) j) (fun v => (paidFirst_continuous a j v).comp hm)
     have hfix := AtlasFirstFamily.fixed (W := P) A b _ ((hθ a).mul (hb a j))
     have hh := AtlasFirstFamily.addScaled A b _ _ hpaid hfix (fun _ => 1) continuous_const
-    simpa [FlagStarRows.scalar,rewrittenFundedScalar,fundedPaidPotential] using hh
+    have eq : (fun w => FlagStarRows.scalar (layout (master w)) (sh w) (fun i => G i w)
+        ρ supply θ bank (.inr (a,j))) =
+        (fun w x => linearMaterialPotential (paidFirst (layout (master w) a) j)
+          (fun v => G (.inr (a,v)) w) x+1*(θ a*bank a j) x) := by
+      funext w x
+      simp [FlagStarRows.scalar,rewrittenFundedScalar,fundedPaidPotential]
+    rw [eq]
+    exact hh
 
 /-- A compact corank and disabled complement neighborhood for any family
 of actual rows whose physical firsts vary continuously. This common
@@ -140,7 +162,8 @@ theorem compact_row_window [CompactSpace M] (pos : 0<n) (A : FiniteJetAtlas I M)
       Module.finrank ℝ (Fintype.linearCombination ℝ
         (fun i : sub a => intrinsicScalarSquare (I := I) (F z i.val) x)).ker ≤ 0 ↔
       LinearIndependent ℝ (fun i : sub a => intrinsicScalarSquare (I := I) (F z i.val) x) := by
-    rw [Nat.le_zero,Submodule.finrank_eq_zero,LinearMap.ker_eq_bot,linearIndependent_iff_injective_fintypeLinearCombination]
+    rw [Nat.le_zero]
+    exact finiteRowKernel_zero_iff _
   have each (a : Fin 2) := compactScalarCorankWindow A b (fun z (i : sub a) => F z i.val)
     (fun z i => (hF i.val).1 z) (fun i => (hF i.val).2) (D a) (hD a).isCompact s 0
     (fun x hx => (sub_iff s a x).mpr (h.2 a x hx))
@@ -185,6 +208,7 @@ theorem ae_joint_windows_in_menu (Cdrop : ℕ) (hn : (absoluteComplexStallRealFe
       ∃ (z : SparseIntegerCharacters n pos (Bank n) L Mark T Nmin) (m : MasterChoices n),
         IsCandidatePair pos axis T Nmin z m ∧ ((z.normalized axis,z.normalizedShift),m) ∈ V ∧
         Pass Cdrop pos name e names reserve A coords f₀ basis t (layout m) z.actualShift (z.integerRead axis) := by
+  letI : Countable (MasterIndex n) := (countable_countableBasis _).to_subtype
   have hall : ∀ᵐ t ∂(volume : Measure (Fin p → ℝ)), ∀ j : MasterIndex n, ∀ i : RegionIndex n pos U L (Bank n),
       let z := candidate pos axis T Nmin i
       Pass Cdrop pos name e names reserve A coords f₀ basis t (layout (masterCandidate j))
@@ -275,7 +299,7 @@ theorem ae_rewritten_graph_and_prefix_in_menu (C Δ Cdrop : ℕ) (hn : (absolute
     (continuous_fst.comp continuous_fst))
   obtain ⟨z,m,hpair,hz,hpass⟩ := ht region hopen ⟨w₀,⟨hv,hbase⟩,mem_iInter.mpr hmem⟩
   let w' := z.normalized axis
-  let s := oldBatchScale z.oldScale₁ z.oldScale₂
+  let s : OldLine n → ℝ := oldBatchScale (n := n) z.oldScale₁ z.oldScale₂
   let d (a : Fin 2) := (z.masterScale a : ℝ)
   let scl (i : Fin q) := heldScalarScale s d (name i)
   have hnz (i : Fin q) : scl i ≠ 0 := by
@@ -283,7 +307,7 @@ theorem ae_rewritten_graph_and_prefix_in_menu (C Δ Cdrop : ℕ) (hn : (absolute
     · simp [scl,h,heldScalarScale]
     · simpa [scl,h,heldScalarScale,s] using (oldBatchScale_pos z.oldPositive.1 z.oldPositive.2 j.val.1).ne'
     · simp [scl,h,heldScalarScale]
-    · simpa [scl,h,heldScalarScale,d] using (z.masterPositive a).1.ne'
+    · simpa only [scl,h,heldScalarScale,d] using (Nat.cast_ne_zero.mpr (z.masterPositive a).1.ne' : (z.masterScale a : ℝ)≠0)
   have restore : z.actualShift = fun j => s j.val.1*z.normalizedShift j := funext z.restored
   have vf : characterPhysicalFields (z.integerRead axis) atoms = fun i x =>
       vertexScalarScale s d i * characterPhysicalFields w' atoms i x := funext (characterPhysicalFields_integer z axis atoms)

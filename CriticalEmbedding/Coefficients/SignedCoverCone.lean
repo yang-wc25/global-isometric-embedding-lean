@@ -41,7 +41,7 @@ def originalIso (iU : Invariant τ U) (oU : IsOpen U) (oV : IsOpen V)
   smallIso τ U V iU k ≪≫ smallHomologyIso τ (TwoOpenExcision.pairCover U V)
     (pair_open U V oU oV) (pair_cover U V cover) k
 
-variable {T : ChainComplex IntMod ℕ} (left : subComplex τ U ⟶ T) (right : subComplex τ V ⟶ T)
+variable {T : ChainComplex SignedSubspaceChains.IntMod ℕ} (left : subComplex τ U ⟶ T) (right : subComplex τ V ⟶ T)
 
 def fromDouble : doubleComplex τ U V ⟶ T :=
   ChainComplex.ofHom (fun k => ModuleCat.ofHom ((left.f k).hom.coprod (right.f k).hom)) (fun k => by
@@ -53,8 +53,7 @@ def fromDouble : doubleComplex τ U V ⟶ T :=
     change T.d (k+1) k (left.f (k+1) a+right.f (k+1) b)=
       left.f k (subD τ U k a)+right.f k (subD τ V k b)
     rw [map_add,RelativeCoverCone.map_boundary left,RelativeCoverCone.map_boundary right,
-      subComplex_d,subComplex_d]
-    rfl)
+      subComplex_d,subComplex_d] <;> rfl)
 
 def restrictLeft : subComplex τ (U∩V) ⟶ T := inclusionComplex τ inter_subset_left ≫ left
 
@@ -92,9 +91,11 @@ theorem smallMap_restricts (iU : Invariant τ U) (k : ℕ) :
   have eq : homologyMap (homotopyCofiber.inr (overlapComplex τ U V)) k ≫
       (smallIso τ U V iU k).hom=homologyMap (additionComplex τ U V) k := by
     change homologyMap _ k ≫ homologyMap _ k=homologyMap _ k
-    rw [← homologyMap_comp,RelativeCoverCone.inr_collapse]
+    rw [← homologyMap_comp]
+    exact congrArg (fun f => homologyMap f k)
+      (RelativeCoverCone.inr_collapse (overlapComplex τ U V) (additionComplex τ U V) (overlap_addition τ U V))
   unfold smallMap
-  rw [← eq,← Category.assoc,Iso.hom_inv_id_assoc,← homologyMap_comp,inr_glue]
+  rw [← eq,Category.assoc,Iso.hom_inv_id_assoc,← homologyMap_comp,inr_glue]
 
 def originalMap (iU : Invariant τ U) (oU : IsOpen U) (oV : IsOpen V) (cover : U∪V=univ) (k : ℕ) :
     (SignedChainComplex.complex τ).homology k ⟶ T.homology k :=

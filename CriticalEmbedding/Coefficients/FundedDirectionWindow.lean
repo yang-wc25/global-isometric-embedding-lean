@@ -77,7 +77,7 @@ theorem initial_eq_materialRows (P : Matrix (Fin n) (Fin v) ℂ)
     C = materialRows P F := by
   funext i
   have h := actual (Pi.single i 1)
-  have one : (∑ j, (Pi.single i (1 : ℂ) j) • C j) = C i := by
+  have one : (∑ j, (Pi.single i 1 : Fin h → ℂ) j • C j) = C i := by
     simp [Pi.single_apply,ite_smul,Finset.sum_ite_eq,Finset.sum_ite_eq']
   rw [one] at h
   change C i = push P (F (Pi.single i 1))
@@ -135,12 +135,20 @@ theorem materialRows_named (e : Fin v ≃ V) (P : Matrix (Fin n) (Fin v) ℂ)
   change push P ((Fintype.linearCombination ℂ
     (fun j => ((rows (live j)).submatrix e e).map (algebraMap ℝ ℂ))) (Pi.single i 1)) = _
   rw [Fintype.linearCombination_apply_single,one_smul]
+  rfl
 
 theorem push_single (P : Matrix (Fin n) (Fin v) ℂ) (s : Fin v) :
     push P (Matrix.single s s 1) = ordinaryRow (P.col s) := by
+  have one : P * Matrix.single s s (1 : ℂ) =
+      Matrix.of (fun i j => if j=s then P i s else 0) := by
+    ext i j
+    by_cases hj : j=s
+    · subst j
+      simp [Matrix.mul_apply,Matrix.single_apply]
+    · simp [Matrix.mul_apply,Matrix.single_apply,hj,Ne.symm hj]
+  rw [push_apply,one]
   ext i j
-  simp [push_apply,ordinaryRow,Matrix.mul_apply,Matrix.single_apply,Matrix.col,
-    Matrix.transpose_apply,Finset.mul_sum,Finset.sum_mul]
+  simp [ordinaryRow,Matrix.mul_apply,Matrix.of_apply,Matrix.col,Matrix.transpose_apply]
 
 theorem initial_not_erased (slot : W ↪ Fin q) (reserve : Fin r ↪ W)
     (erased : Finset (Fin q)) (i : Fin ((specials slot erased).card+(isolates slot reserve erased).card)) :
@@ -177,8 +185,8 @@ theorem namedAmbient_ordinary (pos : 0<n)
     (P : Matrix (Fin n) (Fin v) ℂ) (j : W) :
     namedAmbient e P (fundedSquares layout enabled c name) (ordinarySlot name j) =
       ordinaryRow (P.col (e.symm (ordinaryVertex j))) := by
-  change push P _ = _
-  rw [ordinary_row_matrix layout enabled c name e,push_single]
+  exact (congrArg (fun A : Matrix (Fin v) (Fin v) ℂ => push P A)
+    (ordinary_row_matrix (b := colors n) layout enabled c name e j)).trans (push_single P _)
 
 /-- The remaining list reads the same original ordinary columns. -/
 def remainingFirsts (pos : 0<n) (name : Fin q ≃ FullPositions n pos W)
@@ -370,10 +378,9 @@ theorem remainingFirsts_actual (pos : 0<n) (name : Fin q ≃ FullPositions n pos
     (reserve : Fin (2*n*(Nat.sqrt n+1)) ↪ W) (erased : Finset (Fin q)) :
     remainingFirsts pos name e (actualSparseColumns (e.trans PhysicalRegister.channel) numbers α) reserve erased =
       fun i => realCoefficientSlice n (α (rawIsolate (remainingNames (ordinarySlot name) reserve erased i))) := by
-  funext i b
-  simp only [remainingFirsts,Matrix.col,actualSparseColumns,Matrix.of_apply,
-    Equiv.trans_apply,e.apply_symm_apply]
-  rfl
+  funext i
+  exact physical_free_column e numbers (Equiv.refl _).toEmbedding α
+    (remainingNames (ordinarySlot name) reserve erased i)
 
 /-- One conull set of the original affine parameters provides both
 codimensions at once. All numerical candidates and their restored real
@@ -438,13 +445,13 @@ theorem held_one_two_of_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
     (A : Fin k → Ambient n) (place : Fin q → Fin k) (scale : Fin q → ℂ)
     (hscale : ∀ j ∉ erased, scale j ≠ 0)
     (hwin : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
+        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
       ∀ g : SparseStarMenu n v (6000000000+2) (extendedDegree (oldDegree n)+1),
         ∀ a ≥ n-2, ∀ T : Matrix (Fin a) (Fin n) ℂ, T.rank=a →
           sampledGraphNullity g.val (T*P) ≤ 16*((extendedDegree (oldDegree n)+1)+1))
     (hkept : let P := actualSparseColumns (e.trans PhysicalRegister.channel) numbers
-        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x))
-      let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i)
+        (affineRestrictedElementaryReadings atlas f₀ basis raw (Equiv.refl (Fin n)).toEmbedding center (coords t,x));
+      let layout := fun i => namedLayout (count n) (colors n) (l i) (r i) (hl i) (hr i);
       ∀ j ∉ erased, A (place j) = scale j •
         namedAmbient e P (fundedSquares layout (fun i => enabled i = true) shift name) j) :
     (∀ u : Fin n → ℂ, u ≠ 0 →

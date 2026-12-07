@@ -383,14 +383,17 @@ theorem ae_rewrittenFixedPlaneRankTwo
     exact (realSparseMaterialColumns_map _ _ _).symm
   have hG : ((planes k).map φ).rank = a := (complexifyFullRowRank (planes k) ((hplanes k).trans (Fintype.card_fin _).symm)).trans (Fintype.card_fin _)
   have hsym : (Z.map φ).IsSymm := by ext i l; exact congrArg φ (hZ.apply i l)
-  have hz := congrArg (fun X : Matrix (Fin a) (Fin a) ℝ => X.map φ) hzero
+  have realZero : ((planes k)*P j c (t,x))*Z*((planes k)*P j c (t,x)).transpose=0 := hzero
+  let V := (planes k)*P j c (t,x)
+  have hz : V.map φ * Z.map φ * (V.map φ).transpose=0 := by
+    change V.map φ * Z.map φ * V.transpose.map φ=0
+    rw [← Matrix.map_mul,← Matrix.map_mul,show V*Z*V.transpose=0 from realZero,Matrix.map_zero _ (map_zero _)]
   have hmax : Z.rank ≤ 10000 := by
     by_contra! h₂
     apply hL (mem_iUnion.mpr ⟨((j,c),g),(z,x),⟨⟨mem_univ _,hx⟩,(planes k).map φ,hG,Z.map φ,hsym,
       h₂.trans_le (realMatrixRank_le_complexRank Z),fun i b hh => by simp [Matrix.map_apply,hgraph i b hh],?_⟩,rfl⟩)
-    have tr : ((planes k)*P j c (t,x)).transpose.map φ=
-        (((planes k)*P j c (t,x)).map φ).transpose := rfl
-    simpa only [hP,tr,Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hz
+    rw [hP]
+    simpa only [V,Matrix.map_mul] using hz
   by_contra! hr
   have hne : Z ≠ 0 := by rintro rfl; simp at hr
   exact hS (mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨((j,c),g),(t,x),⟨⟨mem_univ _,hx⟩,Z,hZ,hne,hgraph,
