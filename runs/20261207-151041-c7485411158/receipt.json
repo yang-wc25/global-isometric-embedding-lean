@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T15:14:09Z",
+  "commit_sha": "2056fa3906246f4b47cb8291661fdd6a5f4ec9a1",
+  "worker_session": "lean-builder",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 19,
+    "removed": 44
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets",
+    "CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly",
+    "CriticalEmbedding.Convergence.PhysicalPrimaryPaletteCounts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.spatialPrimaryCosts_of_reconstruction",
+    "CriticalEmbedding.Convergence.spatialPrimary_grid_fee",
+    "CriticalEmbedding.Convergence.spatialPrimary_scheduled_charges",
+    "CriticalEmbedding.Convergence.PhysicalIterationStandard.exists_spatial_lattice_quartic",
+    "CriticalEmbedding.Convergence.MaterialGridMeanData.of_spatialNormalSources",
+    "CriticalEmbedding.Convergence.selectedGaussian_grid_center_source",
+    "CriticalEmbedding.Convergence.MaterialPhaseCollar.exists_grid_palette_count",
+    "CriticalEmbedding.Convergence.primary_cell_integer_word_count"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/PhysicalSpatialPrimaryBudgets.lean": {
+      "bytes": 46210,
+      "git_blob_sha": "f08963c25e01945ea270bff75f5631f79f07bef7"
+    },
+    "CriticalEmbedding/Convergence/PhysicalSpatialQuarticAssembly.lean": {
+      "bytes": 31251,
+      "git_blob_sha": "ac11c1a815c55e7f697d44c1d8f37f753fab32fb"
+    },
+    "CriticalEmbedding/Convergence/PhysicalPrimaryPaletteCounts.lean": {
+      "bytes": 19073,
+      "git_blob_sha": "e646b2814bc65d840d38062e2137b714d9d7c128"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.PhysicalSpatialPrimaryBudgets CriticalEmbedding.Convergence.PhysicalSpatialQuarticAssembly CriticalEmbedding.Convergence.PhysicalPrimaryPaletteCounts",
+      "exit_code": 1,
+      "duration_sec": 193.59,
+      "output_bytes": 982213
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 212.8
+}
