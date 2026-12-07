@@ -1,0 +1,3 @@
+$ lake env lean /content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/scalar-combined02-original.lean.source.txt
+[exit=1 duration=1.86s]
+/content/tmp_lean_checks/check_0_scalar_combined02_original_lean_source_txt.lean:2:0: error: object file '/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.olean' of module GlobalEmbedding.Paper.AvoidanceCountableLocalNull does not exist
