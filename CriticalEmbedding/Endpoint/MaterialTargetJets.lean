@@ -1132,4 +1132,146 @@ theorem NormalMeanChart.primaryColumn_pos_of_native_gram
   obtain ⟨θ, hp, heq⟩ := (positive.and hzτ).exists
   exact hp.ne' heq
 
+private theorem exists_injective_original_kernel_tests
+    {S : Type} {Θ : Type*} {d : ℕ} [NormedAddCommGroup S] [NormedSpace ℝ S] [Nonempty Θ]
+    (K : Submodule ℝ S) (coords : K ≃L[ℝ] E d) (H : Θ → StrongDual ℝ S)
+    (rich : ∀ τ : K, τ ≠ 0 → ∃ θ : Θ, 0 < H θ (τ : S)) :
+    ∃ (N : ℕ) (_ : 0 < N) (pick : Fin N ↪ Θ),
+      ∀ τ : K, τ ≠ 0 → ∃ i : Fin N, 0 < H (pick i) (τ : S) := by
+  classical
+  let L : E d →L[ℝ] S := K.subtypeL.comp coords.symm.toContinuousLinearMap
+  let v : Θ → E d := fun θ ↦ (InnerProductSpace.toDual ℝ (E d)).symm ((H θ).comp L)
+  have read (θ : Θ) (u : E d) :
+      inner ℝ (v θ) u = H θ (coords.symm u : S) := by
+    exact InnerProductSpace.toDual_symm_apply (x := u) (y := (H θ).comp L)
+  have sign (u : E d) (hu : u ≠ 0) : ∃ θ : Θ, 0 < inner ℝ (v θ) u := by
+    have hτ : coords.symm u ≠ 0 := fun h ↦
+      hu (coords.symm.injective (h.trans (map_zero coords.symm).symm))
+    obtain ⟨θ, hit⟩ := rich (coords.symm u) hτ
+    refine ⟨θ, ?_⟩
+    rw [read]
+    exact hit
+  obtain ⟨m, hm, node, hits⟩ := exists_finite_centered_moment_menu v sign
+  let nodes : Finset Θ := Finset.univ.image node
+  have mem (i : Fin m) : node i ∈ nodes :=
+    Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
+  letI : Nonempty nodes := ⟨⟨node ⟨0, hm⟩, mem ⟨0, hm⟩⟩⟩
+  let e : nodes ≃ Fin (Fintype.card nodes) := Fintype.equivFin nodes
+  let pick : Fin (Fintype.card nodes) ↪ Θ :=
+    ⟨fun i ↦ (e.symm i).val, fun _ _ h ↦ e.symm.injective (Subtype.ext h)⟩
+  refine ⟨Fintype.card nodes, Fintype.card_pos, pick, ?_⟩
+  intro τ hτ
+  have hu : coords τ ≠ 0 := fun h ↦
+    hτ (coords.injective (h.trans (map_zero coords).symm))
+  obtain ⟨i, hi⟩ := hits (coords τ) hu
+  let a : nodes := ⟨node i, mem i⟩
+  have picked : pick (e a) = node i := by
+    change (e.symm (e a)).val = node i
+    rw [e.symm_apply_apply]
+  refine ⟨e a, ?_⟩
+  rw [picked]
+  rw [read, coords.symm_apply_apply] at hi
+  exact hi
+
+/-- Choose one finite set of original angular candidates and retain their
+original laws, marks and full columns in the same signed product menu. -/
+open scoped NNReal ENNReal Classical in
+theorem NormalMeanChart.exists_signed_menu_of_original_angular_candidates
+    {n k d : ℕ} {M Θ : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] [Nonempty Θ]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (z : E n) (hz : z ∈ D.domain)
+    (coords : (D.row z).ker ≃L[ℝ] E d)
+    (Z : Θ → Type*) [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)]
+    [∀ i, FiniteDimensional ℝ (Z i)] [∀ i, MeasurableSpace (Z i)] [∀ i, BorelSpace (Z i)]
+    (μ : ∀ i, Measure (Z i)) [∀ i, (μ i).IsAddHaarMeasure]
+    (K : ∀ i, Set (Z i)) (compact : ∀ i, IsCompact (K i)) (positive : ∀ i, 0 < μ i (K i))
+    (w : ∀ i, K i → ℝ≥0) (cw : ∀ i, Continuous (w i))
+    (P₀ : ∀ i, PhysicalMeanMenu D z hz (K i)) (old : ∀ i, Fin (P₀ i).count)
+    (law : ∀ i, (P₀ i).law (old i) = (compactMaterialHaar (K i) (μ i)).withDensity
+      (fun θ ↦ (w i θ : ℝ≥0∞)))
+    (rich : ∀ τ : (D.row z).ker, τ ≠ 0 → ∃ i, 0 < (P₀ i).column (old i) (τ : S)) :
+    ∃ (N : ℕ) (_ : 0 < N) (pick : Fin N ↪ Θ),
+      let rect : Set ((i : Fin N) → Z (pick i)) := Set.univ.pi (fun i ↦ K (pick i))
+      let proj : ∀ i : Fin N, rect → K (pick i) := fun i θ ↦ ⟨θ.1 i, θ.2 i (Set.mem_univ i)⟩
+      let β := compactMaterialHaar rect (Measure.pi (fun i ↦ μ (pick i)))
+      let otherMass : Fin N → ℝ≥0 := fun i ↦ ∏ a ∈ Finset.univ.erase i, (μ (pick a) (K (pick a))).toNNReal
+      ∃ (P : PhysicalMeanMenu D z hz rect) (slot : Fin N ≃ Fin P.count),
+        P.dim = d ∧ HEq P.coordinates coords ∧ P.Signed ∧ ∀ i,
+          P.law (slot i) = β.withDensity (fun θ ↦ ((w (pick i) (proj i θ) / otherMass i : ℝ≥0) : ℝ≥0∞)) ∧
+          (P.law (slot i)).map (proj i) = (P₀ (pick i)).law (old (pick i)) ∧
+          P.mark (slot i) = (P₀ (pick i)).mark (old (pick i)) ∘ proj i ∧
+          P.column (slot i) = (P₀ (pick i)).column (old (pick i)) := by
+  classical
+  obtain ⟨N, hN, pick, finiteRich⟩ := exists_injective_original_kernel_tests
+    (D.row z).ker coords (fun i ↦ (P₀ i).column (old i)) rich
+  refine ⟨N, hN, pick, ?_⟩
+  intro rect proj β otherMass
+  let common : Fin N → Measure rect := fun i ↦ β.withDensity
+    (fun θ ↦ ((w (pick i) (proj i θ) / otherMass i : ℝ≥0) : ℝ≥0∞))
+  let mark : Fin N → rect → MeanAngularMark n :=
+    fun i ↦ (P₀ (pick i)).mark (old (pick i)) ∘ proj i
+  let srcMark : ∀ i : Fin N, K (pick i) → MeanAngularMark n :=
+    fun i ↦ (P₀ (pick i)).mark (old (pick i))
+  let srcLaw : ∀ i : Fin N, Measure (K (pick i)) := fun i ↦
+    (compactMaterialHaar (K (pick i)) (μ (pick i))).withDensity
+      (fun θ ↦ (w (pick i) θ : ℝ≥0∞))
+  have srcEq (i : Fin N) : srcLaw i = (P₀ (pick i)).law (old (pick i)) :=
+    (law (pick i)).symm
+  have srcPaid (i : Fin N) :
+      Integrable (fun θ ↦ D.primaryIntegrand z (srcMark i θ)) (srcLaw i) := by
+    rw [srcEq i]
+    exact (P₀ (pick i)).integrable (old (pick i))
+  have returned := D.originalAngularProduct_columns z (ι := Fin N)
+    (fun i ↦ Z (pick i)) (fun i ↦ μ (pick i)) (fun i ↦ K (pick i))
+    (fun i ↦ compact (pick i)) (fun i ↦ positive (pick i))
+    (fun i ↦ w (pick i)) (fun i ↦ cw (pick i)) srcMark srcPaid
+  have hrect : IsCompact rect := isCompact_univ_pi (fun i : Fin N ↦ compact (pick i))
+  letI : CompactSpace rect := isCompact_iff_compactSpace.mp hrect
+  letI : IsFiniteMeasure β :=
+    (compactMaterialHaar_spec rect (Measure.pi (fun i : Fin N ↦ μ (pick i))) hrect).1
+  have data (i : Fin N) : IsFiniteMeasure (common i) ∧
+      (common i).map (proj i) = (P₀ (pick i)).law (old (pick i)) ∧
+      Integrable (fun θ ↦ D.primaryIntegrand z (mark i θ)) (common i) ∧
+      D.primaryColumn z (common i) (mark i) = (P₀ (pick i)).column (old (pick i)) := by
+    have cp : Continuous (proj i) :=
+      ((continuous_apply i).comp continuous_subtype_val).subtype_mk
+        (fun θ : rect ↦ θ.2 i (Set.mem_univ i))
+    have adjusted : Continuous (fun θ : rect ↦ w (pick i) (proj i θ) / otherMass i) := by
+      simpa only [div_eq_mul_inv] using
+        (((cw (pick i)).comp cp).mul
+          (continuous_const : Continuous (fun _ : rect ↦ (otherMass i)⁻¹)))
+    have hf : IsFiniteMeasure (common i) :=
+      compactMaterialHaar_weight_finite β _ adjusted
+    obtain ⟨marginal, paid, full⟩ := returned i
+    change (common i).map (proj i) = srcLaw i at marginal
+    change Integrable (fun θ ↦ D.primaryIntegrand z (mark i θ)) (common i) at paid
+    change D.primaryColumn z (common i) (mark i) =
+      D.primaryColumn z (srcLaw i) (srcMark i) at full
+    refine ⟨hf, marginal.trans (srcEq i), paid, full.trans ?_⟩
+    change D.primaryColumn z (srcLaw i) (srcMark i) =
+      D.primaryColumn z ((P₀ (pick i)).law (old (pick i))) (srcMark i)
+    rw [srcEq i]
+  let P : PhysicalMeanMenu D z hz rect :=
+    { count := N
+      count_pos := hN
+      dim := d
+      coordinates := coords
+      law := common
+      mark := mark
+      integrable := fun i ↦ (data i).2.2.1 }
+  let slot : Fin N ≃ Fin P.count := Equiv.refl (Fin N)
+  have sameColumn (i : Fin N) :
+      P.column (slot i) = (P₀ (pick i)).column (old (pick i)) := (data i).2.2.2
+  refine ⟨P, slot, rfl, HEq.rfl, ?_, ?_⟩
+  · apply P.signed_iff_kernel_column.mpr
+    intro τ hτ
+    obtain ⟨i, hi⟩ := finiteRich τ hτ
+    refine ⟨slot i, ?_⟩
+    rw [sameColumn i]
+    exact hi
+  · intro i
+    exact ⟨rfl, (data i).2.1, rfl, sameColumn i⟩
+
 end CriticalEmbedding.Endpoint

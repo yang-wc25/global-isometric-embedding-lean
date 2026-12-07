@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements nineteen canonical exports, including exact original angular-product laws/full columns, the same-menu intrinsic kernel sign criterion, actual native Gram-to-ground-energy positivity and strict positivity of the same full original angular column. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; this expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN. One whole finite-original-candidate/product-menu assembly interface is frozen for the same delegated node; it is not a new accepted node.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements twenty canonical exports, including actual Gram/whole-column positivity and one finite signed product menu preserving every selected original candidate law, mark and full covector. C71 consumes MTJ's coordinate-invariance export. The earlier six-export native run failed upstream before MTJ compilation or queries; all expanded source remains unverified. Seven unused historical checks stay archived. PrescribedMetricTarget and whole-repository build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2886,7 +2886,8 @@
         "CriticalEmbedding.Endpoint.NormalMeanChart.originalAngularProduct_columns",
         "CriticalEmbedding.Endpoint.PhysicalMeanMenu.signed_iff_kernel_column",
         "CriticalEmbedding.Endpoint.NormalMeanChart.groundEnergy_pos_of_native_gram",
-        "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram"
+        "CriticalEmbedding.Endpoint.NormalMeanChart.primaryColumn_pos_of_native_gram",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates"
       ],
       "dependencies": [
         "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
@@ -2899,7 +2900,7 @@
         "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
         "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
       ],
-      "status": "nineteen canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
+      "status": "twenty canonical exports implemented; the earlier six-export native attempt failed upstream before this module or its queries",
       "delegation_comment": 7488264113,
       "claim_comment": 7488359831,
       "phase1_boundary_comment": 7488050299,
@@ -2921,8 +2922,8 @@
       ],
       "interface_freeze_commit": "ea23651d633b2fbaffea92147e7b40662b442b2c",
       "implementation": {
-        "chars": 57911,
-        "lines": 1136,
+        "chars": 65378,
+        "lines": 1278,
         "default_budget": true,
         "new_dependencies": true,
         "added_imports": [
@@ -3100,7 +3101,7 @@
         "B_complete_repair_handoff": 7491313540,
         "exact_comparison_handoff": 7490031860,
         "A_second_hardy_handoff": 7490162052,
-        "consequence": "All four B files and the two confirmed A blockers remain unchanged at the recorded comparison. Do not resubmit MTJ against an unchanged failing closure. Nineteen implemented public exports await a full native target and named axiom batch; the new polarization import may expose additional upstream failures."
+        "consequence": "The recorded comparison still finds the four B files and two confirmed A blockers unchanged. Do not resubmit MTJ against that unchanged failing closure. Twenty implemented exports await one full native target and named axiom batch; the polarization import can expose additional upstream failures."
       },
       "coordinate_readout_extension": {
         "status": "canonical body implemented after exact interface freeze; moment and Gram parts independently cross-reviewed, native compile pending",
@@ -3368,7 +3369,7 @@
         }
       },
       "finite_original_menu_extension": {
-        "status": "Exact complete public head and dependency order frozen before implementation; existing nineteen exports unchanged.",
+        "status": "Complete frozen public assembly and its one private finite-selection helper are implemented in the same canonical module; actual native compilation remains pending.",
         "claim_comment": 7493522094,
         "reuse_ref": "c5c4d3fd2cc988edc69cd1a137c410d6735ea2ec",
         "public_name": "CriticalEmbedding.Endpoint.NormalMeanChart.exists_signed_menu_of_original_angular_candidates",
@@ -3381,7 +3382,8 @@
               "original fixed kernel coordinate inverse",
               "original complete candidate covectors"
             ],
-            "goal": "Convert only the sign tests to Euclidean Riesz coordinates. No original menu, law or numerical margin is changed."
+            "goal": "Convert only the sign tests to Euclidean Riesz coordinates. No original menu, law or numerical margin is changed.",
+            "status": "Canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.FINITE.PICK",
@@ -3390,7 +3392,8 @@
               "exists_finite_centered_moment_menu",
               "finite-image reindexing"
             ],
-            "goal": "Use the existing finite selection exactly once, then deduplicate its finite image to give an embedding of the selected original candidate labels, positive count and full intrinsic sign coverage."
+            "goal": "Use the existing finite selection exactly once, then deduplicate its finite image to give an embedding of the selected original candidate labels, positive count and full intrinsic sign coverage.",
+            "status": "Canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.FINITE.PRODUCT",
@@ -3399,7 +3402,8 @@
               "NormalMeanChart.originalAngularProduct_columns",
               "compactMaterialHaar_weight_finite"
             ],
-            "goal": "Use those selected original factor Haar bodies, densities, marks and integrability certificates; produce the actual common finite laws with their exact pushforwards and complete covector identities."
+            "goal": "Use those selected original factor Haar bodies, densities, marks and integrability certificates; produce the actual common finite laws with their exact pushforwards and complete covector identities.",
+            "status": "Canonical proof body implemented; native pending."
           },
           {
             "id": "MTJ1.FINITE.MENU",
@@ -3408,7 +3412,8 @@
               "PhysicalMeanMenu",
               "PhysicalMeanMenu.signed_iff_kernel_column"
             ],
-            "goal": "Fill the existing menu record with the same original coordinates and pulled-back marks, then prove Signed for that same menu. Export dimension and all identities explicitly."
+            "goal": "Fill the existing menu record with the same original coordinates and pulled-back marks, then prove Signed for that same menu. Export dimension and all identities explicitly.",
+            "status": "Canonical proof body implemented; native pending."
           }
         ],
         "roles": {
@@ -3425,7 +3430,17 @@
         ],
         "actual_consumer": "P0 i may be the original Gi.fiberMenu with its original old slot and fiberMenu_column law identity. The nineteen-head strict original-column result supplies rich from actual signed physical windows; the current theorem does not invent that upstream coverage.",
         "overlap_boundary": "C71 already starts from a finite signed menu and proves a signed window and selected-label regularity. C's actual source-family production and A's one native raw election remain theirs. This interface only joins the existing original candidate columns to one fixed finite product menu at a center.",
-        "native_status": "No proof body for this extension has yet been written or run. The previous nineteen-head source remains uncompiled due to known upstream failures."
+        "native_status": "The entire twenty-export module still has only the earlier six-export failed upstream native attempt; no query for this new source has run.",
+        "interface_freeze_commit": "54866aa78ef3388c44c819a885dbf9b09176f329",
+        "actual_implementation": {
+          "private_helper": "exists_injective_original_kernel_tests",
+          "selection": "The original fixed covector composed with the kernel coordinate inverse has a Euclidean Riesz representative. Apply existing exists_finite_centered_moment_menu once, deduplicate its finite image and enumerate that same image. The chosen candidate embedding has positive cardinality, including zero-dimensional kernel cases from the explicit original Nonempty input.",
+          "common_laws": "Use the existing exact originalAngularProduct_columns on those selected factor measures, compact sets, original weights and old marks. Prove each same lifted law finite from continuity of the original weight divided by its constant otherMass on the true compact product.",
+          "original_record": "Fill the existing PhysicalMeanMenu record with the same coordinates, count, exact common laws and pulled-back old marks. Original integrability and complete column identities come directly from the product result.",
+          "signed": "Apply existing signed_iff_kernel_column to finiteRich and the same full column equality; no new coordinate duality or temporary-Riesz numerical margin is used.",
+          "unchanged": "The old nineteen-export 1136-line body, its imports and all options remain byte-for-byte unchanged.",
+          "native_status": "Not compiled; no new acceptance or native attempt."
+        }
       }
     }
   ],

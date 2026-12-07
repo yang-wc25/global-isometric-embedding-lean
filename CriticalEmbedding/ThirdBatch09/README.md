@@ -1968,3 +1968,43 @@ window/regularity consumer. The three existing direct agents now divide
 the private finite extraction, exact common finite laws, and full public
 assembly. This does not change the existing nineteen-head source or its
 unverified native status, and it does not close the main theorem.
+
+## Canonical finite original-candidate menu assembly
+
+The complete interface frozen at 54866aa78ef3388c44c819a885dbf9b09176f329
+now has a body in MaterialTargetJets.lean. It is the twentieth public
+export; the complete source has 1278 lines. The old nineteen-export
+1136-line body, imports and options remain unchanged. One private helper
+uses the existing finite centered-moment selection once and then
+reindexes only its finite image. Thus pick is an embedding of actual
+original candidate labels, and the explicit original nonempty family
+provides a slot even when the kernel has dimension zero.
+
+The temporary Riesz vector expresses only the sign of the same original
+covector on the same true kernel. The implementation does not identify
+that vector with the menu's projected vector or transfer any numerical
+margin or moment weight. The original product-law theorem carries the
+chosen original marks and laws to the common finite product. Continuity
+of each lifted original density on the true compact rectangle proves
+its measure finite. The existing PhysicalMeanMenu record receives the
+original coordinates and pulled-back marks; its integrability and full
+covector identities are paid by that exact product result. The existing
+intrinsic criterion then proves Signed of this same menu.
+
+Each original candidate can be the same fiberMenu used in the preceding
+nineteen-head caller. Apply its exact law identity and use its same old
+slot. Actual native Gram/damping and signed angular windows supply the
+richness premise via the strict-column theorem. If the upstream A
+purchase already supplied one finite all-direction table, keep that
+same original table as the candidate family; this theorem does not
+repeat its raw election. The output pick preserves which complete
+original records are used. C's subsequent signed-window theorem remains
+the consumer for a common spatial neighborhood and later selected-label
+regularity. The theorem itself is a center-level assembly and does not
+assert the existence of the original all-direction physical family.
+
+No native build or axiom result has been obtained for this expanded
+source. The only MTJ request remains the original six-head upstream
+failure 7488626906, before the module or its queries. The unchanged
+ancestor repair obligations, 22 earlier accepted nodes and OPEN main
+theorem/whole-build status remain in force.
