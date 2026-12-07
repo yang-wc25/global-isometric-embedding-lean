@@ -1,0 +1,605 @@
+import Mathlib.Geometry.Manifold.Instances.Real
+import CriticalEmbedding.Stress.ReferenceSeedEnergy
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.Compactness.Compact
+import CriticalEmbedding.Stress.LocalKernelSurjectivity
+import CriticalEmbedding.Stress.ReferenceNormalSprayNormalCoordinates
+import CriticalEmbedding.Stress.ReferenceNormalVariations
+import CriticalEmbedding.Foundations.Phase1.StressBundleCore
+import Mathlib.Topology.VectorBundle.Hom
+import Mathlib.Geometry.Manifold.SmoothApprox
+
+/-! # Relative smoothing of actual prescribed-energy normal coefficient sections
+
+Starting from a continuous independently indexed admissible table, smooth the
+ambient coefficients and then apply the reference immersion's true normal
+projection and exact energy normalization. Compact openness retains every
+rank-three condition and the compression on the same held kernels at all marks.
+This module does not construct the input continuous admissible section.
+-/
+
+
+noncomputable section
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped Topology ContDiff
+
+private abbrev ApproxEu (k : ℕ) := EuclideanSpace ℝ (Fin k)
+private abbrev ApproxRaw (N : ℕ) := ApproxEu 4 →L[ℝ] ApproxEu N
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
+  (fRef : M → ApproxEu N)
+
+private theorem sectionNormalizer_fixed (x : M) (b : ApproxRaw N)
+    (hn : ∀ u, b u ∈ normalSpace (I := I) fRef x)
+    (r : ℝ) (hr : 0 < r) (hEnergy : seedColumnEnergy b = r ^ 2) :
+    normalizedSeedColumns r (referenceNormalFourColumns (I := I) fRef x b) = b := by
+  let S := normalSpace (I := I) fRef x
+  have hincl : S.subtypeL.comp (b.codRestrict S hn) = b := by
+    apply ContinuousLinearMap.ext
+    intro u
+    rfl
+  have hfix : referenceNormalFourColumns (I := I) fRef x
+      (S.subtypeL.comp (b.codRestrict S hn)) = S.subtypeL.comp (b.codRestrict S hn) :=
+    referenceNormalFourColumns_fixes (I := I) fRef x (b.codRestrict S hn)
+  rw [hincl] at hfix
+  rw [hfix, normalizedSeedColumns, hEnergy, Real.sqrt_sq hr.le, div_self hr.ne', one_smul]
+
+private theorem sectionNormalizer_values (x : M) (b : ApproxRaw N) (r : ℝ) :
+    let v := referenceNormalFourColumns (I := I) fRef x b
+    (∀ u, normalizedSeedColumns r v u ∈ normalSpace (I := I) fRef x) ∧
+      (0 < seedColumnEnergy v → seedColumnEnergy (normalizedSeedColumns r v) = r ^ 2) := by
+  intro v
+  exact ⟨fun u ↦ (normalSpace (I := I) fRef x).smul_mem _
+    (referenceNormalFourColumns_mem (I := I) fRef x b u),
+    normalizedSeedColumns_energy r v⟩
+
+variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
+  (hf : ContMDiff I 𝓘(ℝ, ApproxEu N) ∞ fRef)
+  (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, ApproxEu N) fRef x))
+
+include hf hi in
+private theorem sectionNormalizer_joint {Y : Type*} [TopologicalSpace Y]
+    (π : Y → M) (hπ : Continuous π) (R : Y → ℝ) (hR : Continuous R) :
+    let V := fun p : Y × ApproxRaw N ↦ referenceNormalFourColumns (I := I) fRef (π p.1) p.2
+    let en := fun p ↦ seedColumnEnergy (V p)
+    Continuous en ∧ ∀ p, 0 < en p →
+      ContinuousAt (fun z ↦ normalizedSeedColumns (R z.1) (V z)) p := by
+  intro V en
+  have hv : Continuous V :=
+    ((referenceNormalFourColumns_contMDiff (I := I) fRef hf hi).continuous.comp
+      (hπ.comp continuous_fst)).clm_apply continuous_snd
+  have he₀ : Continuous (fun b : ApproxRaw N ↦ seedColumnEnergy b) :=
+    (seedColumnEnergy_contMDiff (IY := 𝓘(ℝ, ApproxRaw N))
+      (fun b : ApproxRaw N ↦ b) contMDiff_id).continuous
+  have he : Continuous en := he₀.comp hv
+  refine ⟨he, fun p hp ↦ ?_⟩
+  exact ((hR.comp continuous_fst).continuousAt.div
+    (Real.continuous_sqrt.comp he).continuousAt (Real.sqrt_pos.mpr hp).ne').smul hv.continuousAt
+
+include hf hi in
+private theorem sectionNormalizer_smooth {EY HY Y : Type*}
+    [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]
+    {IY : ModelWithCorners ℝ EY HY} [TopologicalSpace Y] [ChartedSpace HY Y]
+    (π : Y → M) (hπ : ContMDiff IY I ∞ π)
+    (R : Y → ℝ) (hR : ContMDiff IY 𝓘(ℝ) ∞ R)
+    (b : Y → ApproxRaw N) (hb : ContMDiff IY 𝓘(ℝ, ApproxRaw N) ∞ b)
+    (hp : ∀ y, 0 < seedColumnEnergy (referenceNormalFourColumns (I := I) fRef (π y) (b y))) :
+    ContMDiff IY 𝓘(ℝ, ApproxRaw N) ∞ (fun y ↦ normalizedSeedColumns (R y)
+      (referenceNormalFourColumns (I := I) fRef (π y) (b y))) := by
+  let v := fun y ↦ referenceNormalFourColumns (I := I) fRef (π y) (b y)
+  have hv : ContMDiff IY 𝓘(ℝ, ApproxRaw N) ∞ v :=
+    referenceNormalFourColumns_pullback (I := I) fRef hf hi π hπ b hb
+  have he := seedColumnEnergy_contMDiff v hv
+  have hs : ContMDiff IY 𝓘(ℝ) ∞ (fun y ↦ Real.sqrt (seedColumnEnergy (v y))) :=
+    fun y ↦ (Real.contDiffAt_sqrt (hp y).ne').comp_contMDiffAt
+      (f := fun z : Y ↦ seedColumnEnergy (v z)) (x := y) (he y)
+  exact (hR.div₀ hs (fun y ↦ (Real.sqrt_pos.mpr (hp y)).ne')).smul hv
+
+
+open Manifold GlobalEmbedding.Paper Set Filter
+open scoped ContDiff Topology
+
+section Approximate
+
+variable {E H M G J Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace J]
+  {IY : ModelWithCorners ℝ G J} [TopologicalSpace Y] [ChartedSpace J Y] [CompactSpace Y]
+  {N : ℕ}
+
+private theorem normalization_uniform_near_section
+    (f : M → ApproxEu N) (hf : ContMDiff I 𝓘(ℝ, ApproxEu N) ∞ f)
+    (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, ApproxEu N) f x))
+    (π : Y → M) (hπ : Continuous π)
+    (R : Y → ℝ) (hR : Continuous R) (hpos : ∀ y, 0 < R y)
+    (A : Y → ApproxRaw N) (hA : Continuous A)
+    (hn : ∀ y u, A y u ∈ normalSpace (I := I) f (π y))
+    (henergy : ∀ y, seedColumnEnergy (A y) = (R y)^2)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ δ > 0, ∀ y (b : ApproxRaw N), dist b (A y) < δ →
+      let V := referenceNormalFourColumns (I := I) f (π y) b
+      0 < seedColumnEnergy V ∧ dist (normalizedSeedColumns (R y) V) (A y) < ε := by
+  let V (p : Y × ApproxRaw N) := referenceNormalFourColumns (I := I) f (π p.1) p.2
+  let W (p : Y × ApproxRaw N) := normalizedSeedColumns (R p.1) (V p)
+  let shift (p : ApproxRaw N × Y) : Y × ApproxRaw N := (p.2, p.1 + A p.2)
+  have hs : Continuous shift := continuous_snd.prodMk (continuous_fst.add (hA.comp continuous_snd))
+  have hshift (y : Y) : shift (0,y) = (y,A y) := by simp [shift]
+  have hfix (y : Y) : V (y,A y) = A y := by
+    apply ContinuousLinearMap.ext
+    intro u
+    exact (normalSpace (I := I) f (π y)).starProjection_eq_self_iff.mpr (hn y u)
+  have hE : Continuous (fun p : Y × ApproxRaw N ↦ seedColumnEnergy (V p)) ∧
+      ∀ p, 0 < seedColumnEnergy (V p) → ContinuousAt W p :=
+    sectionNormalizer_joint (I := I) f hf hi π hπ R hR
+  have h0 (y : Y) : 0 < seedColumnEnergy (V (y,A y)) := by
+    rw [hfix, henergy]
+    exact sq_pos_of_pos (hpos y)
+  have hW0 (y : Y) : W (y,A y) = A y :=
+    sectionNormalizer_fixed (I := I) f (π y) (A y) (hn y) (R y) (hpos y) (henergy y)
+  let Good (e : ApproxRaw N) (y : Y) :=
+    0 < seedColumnEnergy (V (shift (e,y))) ∧ dist (W (shift (e,y))) (A y) < ε
+  have hall : ∀ᶠ e in 𝓝 (0 : ApproxRaw N), ∀ y ∈ (Set.univ : Set Y), Good e y := by
+    apply isCompact_univ.eventually_forall_of_forall_eventually
+    intro y _
+    have hp : 0 < seedColumnEnergy (V (shift (0,y))) := by rw [hshift]; exact h0 y
+    have hval : W (shift (0,y)) = A y := by rw [hshift]; exact hW0 y
+    have hc : ContinuousAt W (shift (0,y)) := hE.2 _ hp
+    have hd : ContinuousAt (fun p : ApproxRaw N × Y ↦ dist (W (shift p)) (A p.2)) (0,y) :=
+      (hc.comp hs.continuousAt).dist (hA.comp continuous_snd).continuousAt
+    refine ((continuousAt_const (y := (0 : ℝ))).eventually_lt
+      (hE.1.comp hs).continuousAt hp).and (hd.eventually_lt (continuousAt_const (y := ε)) ?_)
+    simpa only [hval, dist_self] using hε
+  obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff_ball.mp hall
+  refine ⟨δ, hδ, ?_⟩
+  intro y b hnear
+  have he : b - A y ∈ Metric.ball (0 : ApproxRaw N) δ := by
+    simpa only [Metric.mem_ball, dist_zero_right, dist_eq_norm, sub_zero] using hnear
+  simpa only [Good, shift, sub_add_cancel, W, V] using hb (b-A y) he y (Set.mem_univ y)
+
+/-- A continuous field of normal four-column coefficients on the prescribed
+energy spheres admits arbitrarily close smooth fields on the same spheres.
+Values on a closed subset are retained whenever the field is smooth nearby. -/
+theorem referenceNormalSpray_exists_smooth_normal_section_approximation
+    [FiniteDimensional ℝ G] [IsManifold IY ∞ Y] [T2Space Y]
+    (f : M → ApproxEu N) (hf : ContMDiff I 𝓘(ℝ, ApproxEu N) ∞ f)
+    (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, ApproxEu N) f x))
+    (π : Y → M) (hπ : ContMDiff IY I ∞ π)
+    (R : Y → ℝ) (hR : ContMDiff IY 𝓘(ℝ) ∞ R) (hpos : ∀ y, 0 < R y)
+    (A : Y → ApproxRaw N) (hA : Continuous A)
+    (hn : ∀ y u, A y u ∈ normalSpace (I := I) f (π y))
+    (henergy : ∀ y, seedColumnEnergy (A y) = (R y)^2)
+    {S O : Set Y} (hS : IsClosed S) (hO : O ∈ 𝓝ˢ S)
+    (hAO : ContMDiffOn IY 𝓘(ℝ, ApproxRaw N) ∞ A O) (ε : ℝ) (hε : 0 < ε) :
+    ∃ A' : Y → ApproxRaw N, ContMDiff IY 𝓘(ℝ, ApproxRaw N) ∞ A' ∧
+      (∀ y u, A' y u ∈ normalSpace (I := I) f (π y)) ∧
+      (∀ y, seedColumnEnergy (A' y) = (R y)^2) ∧ Set.EqOn A' A S ∧
+      ∀ y, dist (A' y) (A y) < ε := by
+  obtain ⟨δ, hδ, hnear⟩ := normalization_uniform_near_section (I := I)
+    f hf hi π hπ.continuous R hR.continuous hpos A hA hn henergy ε hε
+  obtain ⟨g, hg, hgS, _⟩ := hA.exists_contMDiff_approx_and_eqOn IY (⊤ : ℕ∞)
+    (ε := fun _ ↦ δ) continuous_const (fun _ ↦ hδ) hS hO hAO
+  let V (y : Y) := referenceNormalFourColumns (I := I) f (π y) (g y)
+  let A' (y : Y) := normalizedSeedColumns (R y) (V y)
+  have hV (y : Y) : 0 < seedColumnEnergy (V y) ∧ dist (A' y) (A y) < ε :=
+    hnear y (g y) (hg y)
+  refine ⟨A', sectionNormalizer_smooth (I := I) (IY := IY)
+    f hf hi π hπ R hR (fun y ↦ g y) g.contMDiff (fun y ↦ (hV y).1), ?_, ?_, ?_, ?_⟩
+  · intro y u
+    exact (sectionNormalizer_values (I := I) f (π y) (g y) (R y)).1 u
+  · intro y
+    exact normalizedSeedColumns_energy _ _ (hV y).1
+  · intro y hy
+    change normalizedSeedColumns (R y) (referenceNormalFourColumns (I := I) f (π y) (g y)) = A y
+    rw [hgS hy]
+    exact sectionNormalizer_fixed (I := I) f (π y) (A y) (hn y) (R y) (hpos y) (henergy y)
+  · intro y
+    exact (hV y).2
+
+end Approximate
+end CriticalEmbedding.Stress
+
+end
+
+
+open Filter
+open scoped Topology
+
+namespace CriticalEmbedding.Stress
+
+local notation "RankCols" n:arg =>
+  (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin n))
+
+/-- A common operator-norm radius preserves rank at least three for all
+labels and all slow points of a continuous coefficient table on a compact space. -/
+private theorem sectionRank_uniform_near_table {Y Lab : Type*}
+    [TopologicalSpace Y] [CompactSpace Y] [Finite Lab] {N : ℕ}
+    (A : Lab → Y → RankCols N) (hA : ∀ i, Continuous (A i))
+    (hrank : ∀ i y, 3 ≤ Module.finrank ℝ (A i y).toLinearMap.range) :
+    ∃ δ > 0, ∀ i y (b : RankCols N), dist b (A i y) < δ →
+      3 ≤ Module.finrank ℝ b.toLinearMap.range := by
+  classical
+  have hopen : IsOpen {L : RankCols N | 3 ≤ Module.finrank ℝ L.toLinearMap.range} := by
+    convert isOpen_setOfPred_nat_le_rank (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin 4))
+      (F := EuclideanSpace ℝ (Fin N)) 3 using 1
+    ext L
+    change 3 ≤ Module.finrank ℝ L.toLinearMap.range ↔
+      (3 : Cardinal) ≤ Module.rank ℝ L.toLinearMap.range
+    rw [← Module.finrank_eq_rank]
+    norm_cast
+  have hnear : ∀ᶠ d : RankCols N in 𝓝 0, ∀ y ∈ (Set.univ : Set Y), ∀ i,
+      3 ≤ Module.finrank ℝ (d + A i y).toLinearMap.range := by
+    apply isCompact_univ.eventually_forall_of_forall_eventually
+    intro y _
+    apply eventually_all.mpr
+    intro i
+    have hshift : Continuous (fun p : RankCols N × Y ↦ p.1 + A i p.2) :=
+      continuous_fst.add ((hA i).comp continuous_snd)
+    apply (hopen.preimage hshift).mem_nhds (x := ((0 : RankCols N), y))
+    simpa only [Set.mem_preimage, Set.mem_ofPred_eq, zero_add] using hrank i y
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hnear
+  refine ⟨δ, hδ, ?_⟩
+  intro i y b hb
+  have hd : dist (b - A i y) 0 < δ := by
+    simpa only [dist_zero_right, dist_eq_norm, sub_zero] using hb
+  have hshift : (b - A i y) + A i y = b := sub_add_cancel b (A i y)
+  exact (congrArg (fun L : RankCols N ↦ 3 ≤ Module.finrank ℝ L.toLinearMap.range)
+    hshift).mp (hball hd y (Set.mem_univ y) i)
+
+end CriticalEmbedding.Stress
+
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+/-- Approximate the complete finite table of normal coefficients with one
+tolerance, keeping each prescribed radius and the original table on S. -/
+theorem referenceNormalSpray_exists_smooth_finite_normal_section_approximation
+    {E H M G J Y Lab : Type*} {N : ℕ}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+    [TopologicalSpace J] {IY : ModelWithCorners ℝ G J} [TopologicalSpace Y]
+    [ChartedSpace J Y] [IsManifold IY ∞ Y] [T2Space Y] [CompactSpace Y] [Fintype Lab]
+    (f : M → ApproxEu N) (hf : ContMDiff I 𝓘(ℝ, ApproxEu N) ∞ f)
+    (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, ApproxEu N) f x))
+    (π : Y → M) (hπ : ContMDiff IY I ∞ π)
+    (R : Lab → Y → ℝ) (hR : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
+    (hpos : ∀ i y, 0 < R i y) (A : Lab → Y → ApproxRaw N)
+    (hA : ∀ i, Continuous (A i))
+    (hn : ∀ i y u, A i y u ∈ normalSpace (I := I) f (π y))
+    (henergy : ∀ i y, seedColumnEnergy (A i y) = (R i y)^2)
+    {S O : Set Y} (hS : IsClosed S) (hO : O ∈ 𝓝ˢ S)
+    (hAO : ∀ i, ContMDiffOn IY 𝓘(ℝ, ApproxRaw N) ∞ (A i) O)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ A' : Lab → Y → ApproxRaw N,
+      ContMDiff IY 𝓘(ℝ, Lab → ApproxRaw N) ∞ (fun y i ↦ A' i y) ∧
+      (∀ i y u, A' i y u ∈ normalSpace (I := I) f (π y)) ∧
+      (∀ i y, seedColumnEnergy (A' i y) = (R i y)^2) ∧
+      Set.EqOn (fun y i ↦ A' i y) (fun y i ↦ A i y) S ∧
+      ∀ y, dist (fun i ↦ A' i y) (fun i ↦ A i y) < ε := by
+  classical
+  choose A' h using fun i ↦
+    referenceNormalSpray_exists_smooth_normal_section_approximation (I := I) (IY := IY)
+      f hf hi π hπ (R i) (hR i) (hpos i) (A i) (hA i) (hn i) (henergy i)
+      hS hO (hAO i) ε hε
+  refine ⟨A', contMDiff_pi_module_iff.2 (fun i ↦ (h i).1),
+    (fun i ↦ (h i).2.1), (fun i ↦ (h i).2.2.1), ?_, ?_⟩
+  · intro y hy
+    exact funext fun i ↦ (h i).2.2.2.1 hy
+  · intro y
+    exact (dist_pi_lt_iff hε).2 fun i ↦ (h i).2.2.2.2 y
+
+end CriticalEmbedding.Stress
+
+namespace CriticalEmbedding.Stress
+
+open Manifold GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+/-- A finite table of continuous rank-three-or-higher normal coefficients
+can be smoothed at prescribed energy while retaining the entire table on S. -/
+theorem referenceNormalSpray_exists_smooth_ranked_finite_normal_section_approximation
+    {E H M G J Y Lab : Type*} {N : ℕ}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [BoundarylessManifold I M]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+    [TopologicalSpace J] {IY : ModelWithCorners ℝ G J} [TopologicalSpace Y]
+    [ChartedSpace J Y] [IsManifold IY ∞ Y] [T2Space Y] [CompactSpace Y] [Fintype Lab]
+    (f : M → ApproxEu N) (hf : ContMDiff I 𝓘(ℝ, ApproxEu N) ∞ f)
+    (hi : ∀ x, Function.Injective (mfderiv I 𝓘(ℝ, ApproxEu N) f x))
+    (π : Y → M) (hπ : ContMDiff IY I ∞ π)
+    (R : Lab → Y → ℝ) (hR : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
+    (hpos : ∀ i y, 0 < R i y) (A : Lab → Y → ApproxRaw N)
+    (hA : ∀ i, Continuous (A i))
+    (hn : ∀ i y u, A i y u ∈ normalSpace (I := I) f (π y))
+    (henergy : ∀ i y, seedColumnEnergy (A i y) = (R i y)^2)
+    (hrank : ∀ i y, 3 ≤ Module.finrank ℝ (A i y).toLinearMap.range)
+    {S O : Set Y} (hS : IsClosed S) (hO : O ∈ 𝓝ˢ S)
+    (hAO : ∀ i, ContMDiffOn IY 𝓘(ℝ, ApproxRaw N) ∞ (A i) O)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ A' : Lab → Y → ApproxRaw N,
+      ContMDiff IY 𝓘(ℝ, Lab → ApproxRaw N) ∞ (fun y i ↦ A' i y) ∧
+      (∀ i y u, A' i y u ∈ normalSpace (I := I) f (π y)) ∧
+      (∀ i y, seedColumnEnergy (A' i y) = (R i y)^2) ∧
+      Set.EqOn (fun y i ↦ A' i y) (fun y i ↦ A i y) S ∧
+      (∀ y, dist (fun i ↦ A' i y) (fun i ↦ A i y) < ε) ∧
+      ∀ i y, 3 ≤ Module.finrank ℝ (A' i y).toLinearMap.range := by
+  obtain ⟨δ, hδ, hkeep⟩ := sectionRank_uniform_near_table A hA hrank
+  have hmin : 0 < min ε δ := lt_min hε hδ
+  obtain ⟨A', hsmooth, hnormal, hprescribed, hfixed, hclose⟩ :=
+    referenceNormalSpray_exists_smooth_finite_normal_section_approximation
+      (I := I) (IY := IY) f hf hi π hπ R hR hpos A hA hn henergy hS hO hAO (min ε δ) hmin
+  refine ⟨A', hsmooth, hnormal, hprescribed, hfixed, ?_, ?_⟩
+  · intro y
+    exact (hclose y).trans_le (min_le_left ε δ)
+  · intro i y
+    have hiClose : dist (A' i y) (A i y) < min ε δ := (dist_pi_lt_iff hmin).1 (hclose y) i
+    exact hkeep i y (A' i y) (hiClose.trans_le (min_le_right ε δ))
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+open Bundle Manifold Set Filter GlobalEmbedding.Paper GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Topology ContDiff TensorProduct BigOperators
+
+section BareCompression
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+
+private local instance approximationRelationsClosed {U : Type*} [NormedAddCommGroup U]
+    [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] :
+    IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+
+private local instance approximationSquareNorm {U : Type*} [NormedAddCommGroup U]
+    [InnerProductSpace ℝ U] [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+local notation "En" k:arg => EuclideanSpace ℝ (Fin k)
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (En n) M] [IsManifold (𝓡 n) ∞ M]
+local notation "F" => SymmetricSquare (En n)
+local notation "V" => VectorBundleCore.Fiber (CriticalEmbedding.Phase1.stressBundleCore (𝓡 n) M)
+local notation "HomTo" W:arg => (fun x : M ↦ V x →L[ℝ] (Bundle.Trivial M W) x)
+private local instance approximationStressNorm (x : M) : NormedAddCommGroup (V x) :=
+  inferInstanceAs (NormedAddCommGroup F)
+private local instance approximationStressSpace (x : M) : NormedSpace ℝ (V x) :=
+  inferInstanceAs (NormedSpace ℝ F)
+
+private theorem approximationRow_continuousAt {Z W : Type*} [TopologicalSpace Z]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] (μ : Z → M) (row : (z : Z) → V (μ z) →L[ℝ] W)
+    (hc : Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] W) (E := HomTo W) (μ z) (row z))) (a : Z) :
+    ContinuousAt (fun z ↦ (row z).comp ((trivializationAt F V (μ a)).symmL ℝ (μ z))) a := by
+  have h := hc.continuousAt (x := a)
+  simp only [continuousAt_hom_bundle] at h
+  simpa only [ContinuousLinearMap.inCoordinates, Trivial.fiberBundle_trivializationAt',
+    Trivial.continuousLinearMapAt_trivialization, ContinuousLinearMap.id_comp] using h.2
+
+/-- A single radius preserves the surjectivity of the true compression on every held
+kernel. The reference coefficients need only be continuous. At any mark the comparison
+table may be any normal-valued table within this radius at its slow point. -/
+theorem referenceNormalSection_exists_bare_compression_radius
+    {Y Z Lab : Type*} [TopologicalSpace Y] [TopologicalSpace Z] [CompactSpace Z] [Fintype Lab]
+    {N k : ℕ} (f : M → En N) (hf : ContMDiff (𝓡 n) 𝓘(ℝ, En N) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv (𝓡 n) 𝓘(ℝ, En N) f x))
+    (baseMap : Y → M) (hbaseMap : Continuous baseMap) (slow : Z → Y) (hslow : Continuous slow)
+    (A₀ : Lab → Y → En 4 →L[ℝ] En N) (hA : ∀ i, Continuous (A₀ i))
+    (hn₀ : ∀ i y u, A₀ i y u ∈ normalSpace (I := 𝓡 n) f (baseMap y))
+    (held : (z : Z) → V (baseMap (slow z)) →L[ℝ] (Fin k → ℝ))
+    (row : (z : Z) → Lab → V (baseMap (slow z)) →L[ℝ] ℝ)
+    (hh : Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] (Fin k → ℝ)) (E := HomTo (Fin k → ℝ))
+      (baseMap (slow z)) (held z)))
+    (hrow : ∀ i, Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] ℝ) (E := HomTo ℝ)
+      (baseMap (slow z)) (row z i)))
+    (hheld : ∀ z, Function.Surjective (held z))
+    (r : Z → Lab → En 4) (hr : ∀ i, Continuous (fun z ↦ r z i)) :
+    let S := fun z ↦ normalSpace (I := 𝓡 n) f (baseMap (slow z))
+    let C := fun (z : Z) (b : Lab → En 4 →L[ℝ] En N)
+        (hn : ∀ i u, b i u ∈ S z) ↦
+      ∑ i : Lab, ((row z i).comp (held z).ker.subtypeL).smulRight
+        (⟨b i (r z i), hn i (r z i)⟩ : S z)
+    (∀ z, Function.Surjective (C z (fun i ↦ A₀ i (slow z)) (fun i ↦ hn₀ i (slow z)))) →
+    ∃ δ > 0, ∀ (z : Z) (b : Lab → En 4 →L[ℝ] En N) (hn : ∀ i u, b i u ∈ S z),
+      (∀ i, dist (b i) (A₀ i (slow z)) < δ) → Function.Surjective (C z b hn) := by
+  classical
+  intro S C hseed
+  let Raw := Lab → En 4 →L[ℝ] En N
+  let μ := baseMap ∘ slow
+  have hμ : Continuous μ := hbaseMap.comp hslow
+  let mval (p : Raw × Z) := μ p.2
+  have hmval : Continuous mval := hμ.comp continuous_snd
+  let B (p : Raw × Z) (i : Lab) := A₀ i (slow p.2) +
+    referenceNormalFourColumns (I := 𝓡 n) f (μ p.2) (p.1 i)
+  have hB (i : Lab) : Continuous (fun p : Raw × Z ↦ B p i) :=
+    ((hA i).comp (hslow.comp continuous_snd)).add
+      (((referenceNormalFourColumns_contMDiff (I := 𝓡 n) f hf hinj).continuous.comp hmval).clm_apply
+        ((continuous_apply i).comp continuous_fst))
+  have hBn (p : Raw × Z) (i : Lab) (u : En 4) : B p i u ∈ S p.2 :=
+    (S p.2).add_mem (hn₀ i (slow p.2) u) (referenceNormalFourColumns_mem (I := 𝓡 n) f _ _ _)
+  let val (p : Raw × Z) (i : Lab) : S p.2 := ⟨B p i (r p.2 i), hBn p i _⟩
+  have hval (i : Lab) : Continuous (fun p : Raw × Z ↦ (val p i : En N)) :=
+    (hB i).clm_apply ((hr i).comp continuous_snd)
+  let L (p : Raw × Z) : V (μ p.2) →L[ℝ] S p.2 :=
+    ∑ i : Lab, (row p.2 i).smulRight (val p i)
+  have hrestrict (p : Raw × Z) (w : (held p.2).ker) :
+      L p w.val = C p.2 (B p) (hBn p) w := by
+    simp only [L, C, val, sum_apply, ContinuousLinearMap.smulRight_apply,
+      ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply]
+  have congrTable (z : Z) {b b' : Raw} (hb : ∀ i u, b i u ∈ S z)
+      (hb' : ∀ i u, b' i u ∈ S z) (h : b = b') : C z b hb = C z b' hb' := by
+    subst b'
+    rfl
+  have hbase (z : Z) : Function.Surjective (((L (0,z)).toLinearMap).domRestrict (held z).ker) := by
+    have hzero : B (0,z) = fun i ↦ A₀ i (slow z) := by
+      funext i
+      change A₀ i (slow z) + referenceNormalFourColumns (I := 𝓡 n) f (μ z)
+        (0 : En 4 →L[ℝ] En N) = A₀ i (slow z)
+      rw [map_zero, add_zero]
+    intro v
+    obtain ⟨w, hw⟩ := hseed z v
+    refine ⟨w, (hrestrict (0,z) w).trans ?_⟩
+    rw [congrTable z (hBn (0,z)) (fun i ↦ hn₀ i (slow z)) hzero]
+    exact hw
+
+  let frame (a z : Z) := (trivializationAt F V (μ a)).symmL ℝ (μ z)
+  let Hm (a : Z) (p : Raw × Z) := (held p.2).comp (frame a p.2)
+  let ν (a : Z) := (S a).orthogonalProjectionOnto
+  let Lm (a : Z) (p : Raw × Z) : F →L[ℝ] S a :=
+    ∑ i : Lab, ((row p.2 i).comp (frame a p.2)).smulRight (ν a (val p i : En N))
+  have hH (a : Z) : ContinuousAt (Hm a) (0,a) := by
+    let H₀ := fun z : Z ↦ (held z).comp (frame a z)
+    change ContinuousAt (H₀ ∘ (Prod.snd : Raw × Z → Z)) (0,a)
+    have hc : ContinuousAt H₀ a := approximationRow_continuousAt μ held hh a
+    exact hc.comp continuous_snd.continuousAt
+  have hL (a : Z) : ContinuousAt (Lm a) (0,a) := by
+    apply tendsto_finsetSum Finset.univ
+    intro i _
+    have ht : ContinuousAt (fun p : Raw × Z ↦ (row p.2 i).comp (frame a p.2)) (0,a) := by
+      let H₀ := fun z : Z ↦ (row z i).comp (frame a z)
+      change ContinuousAt (H₀ ∘ (Prod.snd : Raw × Z → Z)) (0,a)
+      have hc : ContinuousAt H₀ a := approximationRow_continuousAt μ (fun z ↦ row z i) (hrow i) a
+      exact hc.comp continuous_snd.continuousAt
+    change ContinuousAt (fun p : Raw × Z ↦
+      ((row p.2 i).comp (frame a p.2)).smulRight (ν a (val p i : En N))) (0,a)
+    apply continuousAt_clm_apply.2
+    intro w
+    change ContinuousAt (fun p : Raw × Z ↦
+      ((row p.2 i).comp (frame a p.2)) w • ν a (val p i : En N)) (0,a)
+    have hcoef : ContinuousAt (fun p : Raw × Z ↦
+        ((row p.2 i).comp (frame a p.2)) w) (0,a) :=
+      ht.clm_apply (continuousAt_const (y := w))
+    have hvec : ContinuousAt (fun p : Raw × Z ↦ ν a (val p i : En N)) (0,a) :=
+      ((ν a).continuous.comp (hval i)).continuousAt
+    exact hcoef.smul hvec
+
+  have hall := eventually_surjective_on_held_kernel_of_local_coordinates
+    («V» := fun p : Raw × Z ↦ V (μ p.2)) (H := fun _ ↦ Fin k → ℝ) (E := fun p ↦ S p.2)
+    (Sₘ := fun _ ↦ F) (Hₘ := fun _ ↦ Fin k → ℝ) (Eₘ := fun a ↦ ↥(S a))
+    (fun p : Raw × Z ↦ (held p.2).toLinearMap) (fun p ↦ (L p).toLinearMap) Hm Lm
+    (0 : Raw) hH hL (by
+      intro a
+      let tr := trivializationAt F V (μ a)
+      obtain ⟨O, hO, haO, _, _, hnormal⟩ :=
+        exists_local_referenceNormal_projection_coordinates (I := 𝓡 n) (IX := 𝓡 n)
+          f hf hinj (id : M → M) Set.univ isOpen_univ contMDiffOn_id (μ a) (Set.mem_univ _)
+      have hs : ∀ᶠ p : Raw × Z in 𝓝 (0,a), mval p ∈ tr.baseSet :=
+        hmval.continuousAt (tr.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V (μ a)))
+      have ht : ∀ᶠ p : Raw × Z in 𝓝 (0,a), mval p ∈ O :=
+        hmval.continuousAt (hO.mem_nhds haO)
+      filter_upwards [hs,ht] with p hp hpo
+      obtain ⟨eS, heS⟩ := hnormal (mval p) hpo
+      let eV := tr.continuousLinearEquivAt ℝ (mval p) hp
+      have back (w : V (mval p)) : frame a p.2 (eV w) = w := by
+        change tr.symmL ℝ _ ((tr.continuousLinearEquivAt ℝ _ hp) w) = w
+        rw [tr.coe_continuousLinearEquivAt_eq (R := ℝ) hp]
+        exact tr.symmL_continuousLinearMapAt (R := ℝ) hp w
+      refine ⟨eV.toLinearEquiv, LinearEquiv.refl ℝ _, eS.toLinearEquiv, ?_, ?_⟩
+      · intro w
+        change held p.2 (frame a p.2 (eV w)) = held p.2 w
+        rw [back]
+      · intro w
+        change Lm a p (eV w) = eS (L p w)
+        simp only [Lm, L, sum_apply, ContinuousLinearMap.smulRight_apply,
+          ContinuousLinearMap.comp_apply, back, map_sum, map_smul]
+        exact Finset.sum_congr rfl (fun i _ ↦ congrArg (fun v : S a ↦ row p.2 i w • v) (heS (val p i))))
+    (fun z ↦ ⟨hheld z, hbase z⟩)
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff_ball.mp hall
+  refine ⟨δ, hδ, ?_⟩
+  intro z b hn hnear
+  let e : Raw := fun i ↦ b i - A₀ i (slow z)
+  have he : e ∈ Metric.ball 0 δ := by
+    rw [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff hδ]
+    intro i
+    change ‖b i - A₀ i (slow z)‖ < δ
+    simpa only [dist_eq_norm] using hnear i
+  have heq : B (e,z) = b := by
+    funext i
+    have hfix : referenceNormalFourColumns (I := 𝓡 n) f (μ z) (e i) = e i := by
+      apply ContinuousLinearMap.ext
+      intro u
+      apply (S z).starProjection_eq_self_iff.mpr
+      exact (S z).sub_mem (hn i u) (hn₀ i (slow z) u)
+    change A₀ i (slow z) + referenceNormalFourColumns (I := 𝓡 n) f (μ z) (e i) = b i
+    rw [hfix]
+    dsimp only [e]
+    abel
+  intro v
+  obtain ⟨w, hw⟩ := (hball e he z).2 v
+  refine ⟨w, ?_⟩
+  have hit : C z (B (e,z)) (hBn (e,z)) w = v := (hrestrict (e,z) w).symm.trans hw
+  rw [congrTable z (hBn (e,z)) hn heq] at hit
+  exact hit
+
+/-- Smooth the actual admissible table on the slow base while preserving the
+surjectivity of its bare compression on the held kernel at every marked point. -/
+theorem referenceNormalSpray_exists_smooth_admissible_normal_section_approximation
+    {G J Y Z Lab : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+    [TopologicalSpace J] {IY : ModelWithCorners ℝ G J} [TopologicalSpace Y]
+    [ChartedSpace J Y] [IsManifold IY ∞ Y] [T2Space Y] [CompactSpace Y]
+    [TopologicalSpace Z] [CompactSpace Z] [Fintype Lab]
+    {N k : ℕ} (f : M → En N) (hf : ContMDiff (𝓡 n) 𝓘(ℝ, En N) ∞ f)
+    (hinj : ∀ x, Function.Injective (mfderiv (𝓡 n) 𝓘(ℝ, En N) f x))
+    (baseMap : Y → M) (hbaseMap : ContMDiff IY (𝓡 n) ∞ baseMap)
+    (slow : Z → Y) (hslow : Continuous slow)
+    (R : Lab → Y → ℝ) (hR : ∀ i, ContMDiff IY 𝓘(ℝ) ∞ (R i))
+    (hpos : ∀ i y, 0 < R i y)
+    (A₀ : Lab → Y → En 4 →L[ℝ] En N) (hA : ∀ i, Continuous (A₀ i))
+    (hn₀ : ∀ i y u, A₀ i y u ∈ normalSpace (I := 𝓡 n) f (baseMap y))
+    (henergy : ∀ i y, seedColumnEnergy (A₀ i y) = (R i y)^2)
+    (hrank : ∀ i y, 3 ≤ Module.finrank ℝ (A₀ i y).toLinearMap.range)
+    {S₀ O : Set Y} (hS : IsClosed S₀) (hO : O ∈ 𝓝ˢ S₀)
+    (hAO : ∀ i, ContMDiffOn IY 𝓘(ℝ, En 4 →L[ℝ] En N) ∞ (A₀ i) O)
+    (held : (z : Z) → V (baseMap (slow z)) →L[ℝ] (Fin k → ℝ))
+    (row : (z : Z) → Lab → V (baseMap (slow z)) →L[ℝ] ℝ)
+    (hh : Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] (Fin k → ℝ)) (E := HomTo (Fin k → ℝ))
+      (baseMap (slow z)) (held z)))
+    (hrow : ∀ i, Continuous (fun z ↦ TotalSpace.mk' (F →L[ℝ] ℝ) (E := HomTo ℝ)
+      (baseMap (slow z)) (row z i)))
+    (hheld : ∀ z, Function.Surjective (held z))
+    (r : Z → Lab → En 4) (hr : ∀ i, Continuous (fun z ↦ r z i))
+    (ε : ℝ) (hε : 0 < ε) :
+    let S := fun z ↦ normalSpace (I := 𝓡 n) f (baseMap (slow z))
+    let C := fun (z : Z) (b : Lab → En 4 →L[ℝ] En N)
+        (hn : ∀ i u, b i u ∈ S z) ↦
+      ∑ i : Lab, ((row z i).comp (held z).ker.subtypeL).smulRight
+        (⟨b i (r z i), hn i (r z i)⟩ : S z)
+    (∀ z, Function.Surjective (C z (fun i ↦ A₀ i (slow z)) (fun i ↦ hn₀ i (slow z)))) →
+    ∃ (A' : Lab → Y → En 4 →L[ℝ] En N)
+      (hn' : ∀ i y u, A' i y u ∈ normalSpace (I := 𝓡 n) f (baseMap y)),
+      ContMDiff IY 𝓘(ℝ, Lab → En 4 →L[ℝ] En N) ∞ (fun y i ↦ A' i y) ∧
+      (∀ i y, seedColumnEnergy (A' i y) = (R i y)^2) ∧
+      Set.EqOn (fun y i ↦ A' i y) (fun y i ↦ A₀ i y) S₀ ∧
+      (∀ y, dist (fun i ↦ A' i y) (fun i ↦ A₀ i y) < ε) ∧
+      (∀ i y, 3 ≤ Module.finrank ℝ (A' i y).toLinearMap.range) ∧
+      ∀ z, Function.Surjective (C z (fun i ↦ A' i (slow z)) (fun i ↦ hn' i (slow z))) := by
+  intro S C hseed
+  obtain ⟨δ, hδ, hstable⟩ := referenceNormalSection_exists_bare_compression_radius
+    f hf hinj baseMap hbaseMap.continuous slow hslow A₀ hA hn₀ held row hh hrow hheld r hr hseed
+  have hmin : 0 < min ε δ := lt_min hε hδ
+  obtain ⟨A', hsmooth, hn', hprescribed, hfixed, hclose, hnewrank⟩ :=
+    referenceNormalSpray_exists_smooth_ranked_finite_normal_section_approximation
+      (I := 𝓡 n) (IY := IY) f hf hinj baseMap hbaseMap R hR hpos A₀ hA hn₀ henergy hrank
+      hS hO hAO (min ε δ) hmin
+  refine ⟨A', hn', hsmooth, hprescribed, hfixed,
+    (fun y ↦ (hclose y).trans_le (min_le_left ε δ)), hnewrank, ?_⟩
+  intro z
+  apply hstable z (fun i ↦ A' i (slow z)) (fun i ↦ hn' i (slow z))
+  intro i
+  have hi : dist (A' i (slow z)) (A₀ i (slow z)) < min ε δ :=
+    (dist_pi_lt_iff hmin).1 (hclose (slow z)) i
+  exact hi.trans_le (min_le_right ε δ)
+
+end BareCompression
+end CriticalEmbedding.Stress
+
+end
