@@ -195,3 +195,12 @@ The existing PI1.C and PI2.C statements and proof bodies are now named in their 
 Both consumers retain the same physical map, native chart, ordered columns, forcing, amplitude, regularity and actual normality. They derive the actual row-image condition and use `NewBatch09.inImage_normal_strain_eqOn` for the same canonical coefficient field, with normalized strain exactly `-W`. PI2.C additionally retains the actual immersion, full count `q = p - n` and entry-map injectivity before replacing the selected-row kernel with the true second-form kernel. The actual forcing annihilation, support/gluing and quartic residual remain upstream obligations.
 
 The canonical consumers await the existing native Colab service. Their source review is not a Lean build or an axiom result. The earlier PI1/PI2 request remains queued at its own fixed revision. Theorem 1 remains OPEN.
+
+
+## Phase 2: existing AC1 assembled in the shape-floor module
+
+The original AC1 consumer is named `exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound` in `SmoothedComparisonShapeFloor.lean`. Its quantified statement is unchanged: low numerical geometry chooses `ρ` before future moment/observer orders; those later orders and `Hf` choose `KH` and `KP` before the actual fields, scales and forcing. The original argument consumes HG1, WPR1, WSR1, SF1 and B09 for the same `smoothedCorrectionPair`, `fbar`, `u` and transported columns.
+
+The conclusion gives the actual canonical coefficient field its infinite differentiability and original `halfCoefficientJetBudget`, using the same derived floor `α / 2` and the two displayed `sqrt n` prices. Old-column smoothness, normality, old budgets/floor and the actual forcing smoothness and weighted price remain assumptions. An actual forcing image/annihilation argument is still needed for the exact strain equation; the budget alone does not supply it.
+
+The only changes inside the original AC1 proof are a scalar-map smoothness composition and the concrete canonical nested-CLM instances used in the earlier compiled HG1 proof. The host SF1 proof uses the same scalar-map composition at its analogous smoothness step. The SF1 public head is unchanged. These are elaboration accommodations informed by the earlier C/HG1 diagnostics, not an assertion that AC1 has already compiled. The earlier fixed-revision requests remain queued; this canonical assembly awaits the existing Colab target and public axiom queries. Theorem 1 remains OPEN.

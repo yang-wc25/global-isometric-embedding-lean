@@ -1396,3 +1396,10 @@ The original consumer heads and bodies are preserved, replacing only the anonymo
 - `CriticalEmbedding.ThirdBatch09.inImage_normal_strain_eqOn_of_true_second_form_annihilation` in `FullNormalStressKernel.lean`.
 
 The same `f = nativePosition (F ∘ e.symm) c s`, `U`, `W` and `inImageNormalCoefficient` occur in the hypotheses and full `EqOn` conclusion. PI1.C accepts annihilation on the actual selected-column joint kernel. PI2.C retains the actual differential injection, complete normal count and entry injection to use annihilation on the actual `trueSecondForm` kernel. Neither consumer produces the genuine forcing or a support/gluing estimate. Both retain the exact `μ⁻¹` normalization and `-W` conclusion. The original producer declarations are unchanged. Native build and actual public axiom queries are pending.
+
+
+## Phase 2: canonical name for the original AC1 assembly
+
+`CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound` resides in the existing `SmoothedComparisonShapeFloor.lean`. The original AC1 statement, including every quantifier and all assumptions on the actual pair, columns and forcing, is retained. The low `ρ` is chosen before `M₀`, `J` and the high observer prices. `KH` and `KP` are then chosen before the actual fields and forcing. The same new synthesis floor and actual transported-row prices feed the original B09 coefficient theorem.
+
+This public name consumes the pre-existing AC1 node. It does not claim the forcing lies in the row image, supply the pure/mixed/mean forcing, establish cross-chart support, or prove a quartic residual. Those mathematical obligations remain in the upstream main chain. Original SF1 keeps its public head. The two scalar-composition sites and AC1's concrete local CLM instances only change elaboration. Native compilation and actual public axiom queries remain pending.

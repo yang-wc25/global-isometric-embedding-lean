@@ -189,7 +189,7 @@
       "parent": "L01",
       "file": "SmoothedComparisonShapeFloor.lean",
       "public_name": "CriticalEmbedding.ThirdBatch09.exists_uniform_smoothed_comparison_shape_floor",
-      "status": "canonical-original-source-awaits-Colab",
+      "status": "canonical public head unchanged; scalar-map composition awaits Colab",
       "contract_sha256": "6828c55a487a6d0daf82b0c8838ae6cf0603cfdd47681cdcccd0fa0dd3c392db",
       "dependencies": [
         "T3.09.LG1",
@@ -213,7 +213,8 @@
         "prepared native observer budgets",
         "high-order row/forcing prices, forcing image and joint legal Q04 producer"
       ],
-      "historical_status": "implementation-uncompiled"
+      "historical_status": "canonical-original-source-awaits-Colab",
+      "phase2_mainline": "Original producer statement and mathematics retained. Fbar smoothness now uses the ordinary Euclidean scalar map composed with the same smooth pair."
     },
     {
       "id": "T3.09.SF1.C",
@@ -615,11 +616,11 @@
     {
       "id": "T3.09.AC1",
       "parent": "L01/L02 actual same-map coefficient assembly",
-      "file": "SmoothedComparisonCoefficientChecks.lean",
+      "file": "SmoothedComparisonShapeFloor.lean",
       "claim": 7463565451,
-      "kind": "anonymous-actual-coefficient-consumer",
-      "public_constants_added": 0,
-      "status": "implementation-uncompiled",
+      "kind": "canonical-existing-same-pair-coefficient-assembly",
+      "public_constants_added": 1,
+      "status": "canonical named original assembly awaits Colab",
       "contract_sha256": "bab997b3efb3a20b8cdbe459fc769d01b11b9f91e287d07c820ddfa54cfbf763",
       "contract_git_blob": "328a5a4f1c9bbe98dd39bcb2466fb2943de697ed",
       "review_sha256": "4bb21338f02db46d037c69220583a1f24c30771f8e8828ec254cac9c49dae2bf",
@@ -666,7 +667,11 @@
         "legal Q04 and finite correction",
         "exact Theorem 1"
       ],
-      "implementation_sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d"
+      "implementation_sha256": "195429a6674c4eaec7720cd670009775d25418434fc66844a0d5e901720f418d",
+      "historical_file": "SmoothedComparisonCoefficientChecks.lean",
+      "public_name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_inImageNormalCoefficient_weightedJetBound",
+      "historical_status": "implementation-uncompiled",
+      "phase2_mainline": "Original quantified statement preserved; same actual pair and transported columns. Two local elaboration accommodations use scalar-map composition and canonical concrete CLM instances. No forcing image hypothesis is discharged by this budget theorem."
     },
     {
       "id": "T3.09.PI1",
