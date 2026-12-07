@@ -1,0 +1,433 @@
+$ lake build CriticalEmbedding.Correction.IntegerCarriers CriticalEmbedding.Correction.SpectralSampling
+[exit=1 duration=80.4s]
+⚠ [2564/2733] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2733] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2625/2733] Replayed GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2634/2733] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2635/2733] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2636/2733] Replayed GlobalEmbedding.Paper.FreeGramRightInverse
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:69:0: 'GlobalEmbedding.Paper.freeGramInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:70:0: 'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:71:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:72:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2637/2733] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2643/2733] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2644/2733] Replayed GlobalEmbedding.Paper.CenteredNormalHessian
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2645/2733] Replayed GlobalEmbedding.Paper.GeneralChartContDiff
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2646/2733] Replayed GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2647/2733] Replayed GlobalEmbedding.Paper.NormalProjectionTangent
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2648/2733] Replayed GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2649/2733] Replayed GlobalEmbedding.Paper.ProjectedHessianChain
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2651/2733] Replayed GlobalEmbedding.Paper.GeneralChartTangentTransport
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2652/2733] Replayed GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2653/2733] Replayed GlobalEmbedding.Paper.GeneralTangentCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2654/2733] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2655/2733] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2656/2733] Replayed GlobalEmbedding.Paper.GeneralTangentTrivialization
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2657/2733] Replayed GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2659/2733] Replayed GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2670/2733] Replayed GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2676/2733] Replayed GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2698/2733] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2701/2737] Built CriticalEmbedding.NewBatch09.Normal.PhysicalChartSupport (2.3s)
+warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2702/2737] Built GlobalEmbedding.Paper.BilinearContraction (3.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2704/2761] Built GlobalEmbedding.Paper.SupportedRadicalClosedIncidence (5.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2856] Built CriticalEmbedding.NewBatch09.Normal.PhysicalChartExtension (4.3s)
+warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2824/2856] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierJets (5.8s)
+⚠ [2825/2856] Built CriticalEmbedding.SignedPencils.P04.QuadraticPhase (6.3s)
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:75:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:76:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hasFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:77:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_first_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:78:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:79:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean:80:0: 'CriticalEmbedding.SignedPencils.P04.quadraticPhase_im_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2826/2858] Built GlobalEmbedding.Paper.TensorContraction (3.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2828/2858] Built GlobalEmbedding.Paper.IncrementsOscillatoryFirstJet (6.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2829/2858] Built GlobalEmbedding.Paper.TensorContractionRelations (2.0s)
+⚠ [2831/2858] Built GlobalEmbedding.Paper.SupportedKernelBlockChart (10s)
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2832/2879] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierChecks (4.3s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean:20:13: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierChecks.lean:48:15: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2851/2879] Built GlobalEmbedding.Paper.SupportedRankKernelComplementInverse (10s)
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2853/2879] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierTreeCheck (5.2s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:48:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:49:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:58:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:59:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierTreeCheck.lean:39:19: This simp argument is unused:
+  Complex.ofReal_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_mul, Complex.ofReal_intCast, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2854/2879] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck (5.6s)
+✔ [2856/2888] Built CriticalEmbedding.ThirdBatch08.DiophantineBadSet (5.9s)
+✔ [2860/2888] Built GlobalEmbedding.Paper.QuotientContraction (2.5s)
+⚠ [2862/2936] Built CriticalEmbedding.ThirdBatch10.IntegerCarrierQuadraticCheck (6.0s)
+warning: CriticalEmbedding/ThirdBatch10/IntegerCarrierQuadraticCheck.lean: imports `Mathlib.Analysis.Complex.OperatorNorm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2980/3011] Built CriticalEmbedding.NewBatch07.Sublevel.DifferenceBound (2.4s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/DifferenceBound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2981/3011] Built CriticalEmbedding.NewBatch07.Sublevel.Packing (3.0s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Data.Set.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Packing.lean: imports `Mathlib.Topology.MetricSpace.CoveringNumbers` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2982/3094] Built CriticalEmbedding.NewBatch07.Sublevel.Interpolation (4.1s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Rolle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Interpolation.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3091/3125] Built GlobalEmbedding.Paper.IncrementsOscillatoryMetricConjugation (7.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsOscillatoryMetricConjugation.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3092/3154] Built CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz (5.2s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3093/3154] Built CriticalEmbedding.NewBatch06.SpectralRatio (5.1s)
+⚠ [3182/3213] Built CriticalEmbedding.NewBatch07.Sublevel.Measure (3.0s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Measure.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3183/3213] Built GlobalEmbedding.Paper.SupportedKernelRadicalClosed (8.7s)
+⚠ [3184/3213] Built GlobalEmbedding.Paper.ContractionCovectorFamily (7.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3185/3213] Built CriticalEmbedding.NewBatch06.GramSpectrum (4.7s)
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3186/3213] Built CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure (4.3s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3187/3213] Built CriticalEmbedding.NewBatch07.Sublevel.Sublevel (4.8s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/Sublevel.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3188/3213] Built GlobalEmbedding.Paper.SupportedRankKernelGraphVariation (12s)
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:163:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:164:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:165:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:166:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:167:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:168:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:169:0: 'GlobalEmbedding.Paper.supportedRankKernelGraphDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:170:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:171:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:172:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_mem_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:173:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:174:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3189/3213] Built CriticalEmbedding.NewBatch06.GramEigenvaluePair (3.5s)
+✔ [3190/3213] Built CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces (4.6s)
+⚠ [3191/3213] Built CriticalEmbedding.NewBatch07.Sublevel.Boxes (2.7s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/Boxes.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3192/3213] Built GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric (8.7s)
+⚠ [3193/3213] Built CriticalEmbedding.NewBatch06.GramTransport (3.2s)
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3194/3213] Built CriticalEmbedding.ThirdBatch10.SubmersionSlicing (3.2s)
+warning: CriticalEmbedding/ThirdBatch10/SubmersionSlicing.lean: imports `Mathlib.MeasureTheory.Function.JacobianOneDim` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3195/3213] Built CriticalEmbedding.NewBatch06.PhysicalGram (3.1s)
+✔ [3196/3213] Built GlobalEmbedding.Paper.SupportedKernelParametrization (7.4s)
+⚠ [3197/3213] Built CriticalEmbedding.Foundations.Phase1.ProjectionDerivative (8.4s)
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:53:35: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:109:43: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+✔ [3198/3213] Built CriticalEmbedding.ThirdBatch10.BufferedSubmersion (3.6s)
+ℹ [3199/3213] Built CriticalEmbedding.ThirdBatch10.Checks (4.1s)
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:4:0: CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge.{u_1} {Y : Type u_1} [MeasurableSpace Y]
+  (μ : MeasureTheory.Measure Y) {B : Set Y} (hB : MeasurableSet B) {lo hi c : ℝ} (hc : 0 < c) {f : Y × ℝ → ℝ}
+  (hf : Measurable f) (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, c ≤ |deriv (fun u => f (y, u)) t|) :
+  MeasureTheory.Measure.map f ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤
+    (μ B * (ENNReal.ofReal c)⁻¹) • MeasureTheory.volume
+info: CriticalEmbedding/ThirdBatch10/Checks.lean:5:0: 'CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3200/3213] Built CriticalEmbedding.ThirdBatch10.SpectralRatioLawCheck (4.1s)
+warning: CriticalEmbedding/ThirdBatch10/SpectralRatioLawCheck.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Complex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3201/3213] Built CriticalEmbedding.ThirdBatch10.SpectralRatioColumnJetCheck (4.7s)
+✔ [3202/3213] Built CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck (6.1s)
+✔ [3203/3213] Built CriticalEmbedding.Foundations.Phase1.KernelBundle (5.8s)
+✔ [3204/3213] Built CriticalEmbedding.Correction.SpectralSampling (4.1s)
+⚠ [3205/3213] Built CriticalEmbedding.Foundations.Phase1.MetricProjection (7.5s)
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:104:49: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+⚠ [3206/3213] Built CriticalEmbedding.Foundations.Phase1.ProjectionGeometry (7.8s)
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3207/3213] Built CriticalEmbedding.Foundations.Phase1.KernelAtlas (5.1s)
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:97:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:104:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:112:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:119:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:115:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:126:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3208/3213] Built CriticalEmbedding.Foundations.Phase1.CovectorReading (3.5s)
+warning: CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:85:43: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:76:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.kernel_section_covector_reading`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3209/3213] Built CriticalEmbedding.Foundations.Phase1.KernelReadings (3.5s)
+warning: CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:27:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:32:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_restrict`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:37:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_norm_le`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:85:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.contDiffOn_ambient_reading`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3210/3213] Built CriticalEmbedding.Foundations.Phase1.PhysicalReading (6.0s)
+warning: CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:54:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mixedStressPencil_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:60:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mem_mixedStressPencil_ker_iff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3211/3213] Built CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading (3.5s)
+⚠ [3212/3213] Built CriticalEmbedding.Foundations.Phase1.CoordinatePencil (6.6s)
+warning: CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean:124:26: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+✖ [3213/3213] Building CriticalEmbedding.Correction.IntegerCarriers (21s)
+warning: CriticalEmbedding/Correction/IntegerCarriers.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Correction/IntegerCarriers.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Correction/IntegerCarriers.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Correction/IntegerCarriers.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Correction/IntegerCarriers.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Correction/IntegerCarriers.setup.json --json
+error: CriticalEmbedding/Correction/IntegerCarriers.lean:38:57: Invalid field `det`: The environment does not contain `Function.det`, so it is not possible to project the field `det` from an expression
+  fun s k => (T (β k)) (e (u s))
+of type `ι → ι → ℝ`
+warning: CriticalEmbedding/Correction/IntegerCarriers.lean:72:8: declaration uses `sorry`
+error: CriticalEmbedding/Correction/IntegerCarriers.lean:410:23: Application type mismatch: The argument
+  DifferentiableAt.const_smul hCI ?m.2732
+has type
+  DifferentiableAt ℝ (?m.2732 • CI) x
+but is expected to have type
+  DifferentiableAt ℝ (fun y => (μ * w) • CI y) x
+in the application
+  increments_complex_linearized_metric Ω hΩ F hF himm (fun y => (μ * w) • CR y) (fun y => (μ * w) • CI y) νR νI
+    (fun y hy => hn y hy ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    (fun y hy => hn y hy ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y))) ψ 1 x hx ?m.2716
+    (DifferentiableAt.const_smul hCI ?m.2732)
+error: CriticalEmbedding/Correction/IntegerCarriers.lean:550:6: Type mismatch: After simplification, term
+  pointSolve y hHy hsy (-cI y) ((1 / 2) • TR y) hrker
+ has type
+  @Eq (StrongDual ℝ S) ((A y) (-cI y, metricRowCoefficient (H y) (B y) (-(K y) (cI y) - (1 / 2) • TR y)))
+    ((1 / 2) • TR y)
+but is expected to have type
+  @Eq (StrongDual ℝ S) ((A y) (-cI y, eR y)) ((1 / 2) • TR y)
+Some required targets logged failures:
+- CriticalEmbedding.Correction.IntegerCarriers
+error: build failed
