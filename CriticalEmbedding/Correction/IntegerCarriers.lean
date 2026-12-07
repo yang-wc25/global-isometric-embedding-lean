@@ -1,3 +1,4 @@
+import CriticalEmbedding.Correction.Phase1.PhysicalTransfer
 import CriticalEmbedding.NewBatch09.Normal.PhysicalChartExtension
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
@@ -824,5 +825,160 @@ theorem mixed_integer_carrier_global_packet
   intro y hy
   exact ⟨(hgR y (hΩd hy)).symm.trans (hraw y hy).1,
     (hgI y (hΩd hy)).symm.trans (hraw y hy).2⟩
+
+/-- In the true tangent slots of the same global comparison map, the two induced
+metric curves of the placed packet have the frozen forcing and covariant envelope derivative. -/
+theorem mixed_integer_carrier_global_metric_identity
+    {ι : Type*} {S : Type*} {X : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (G : X → Eu p) (hG : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G)
+    (d : OpenPartialHomeomorph X (Eu n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ X)
+    {Ω K : Set (Eu n)} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    (hΩd : Ω ⊆ d.target)
+    (himm : ∀ y ∈ Ω, Function.Injective (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y))
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ)
+    {w μ : ℝ} (hw : 0 < w) (hμ : μ ≠ 0)
+    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (hφ : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
+    (hs : ∀ y ∈ Ω, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
+    (hzero : ∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame Ω) (hstrength : ContDiffOn ℝ ∞ strength Ω) :
+    let F : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    (∀ y ∈ Ω, ∀ b : Eu k, frame y (strength y b) ∈
+      (LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ) →
+    (∀ y ∈ Ω, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z))) →
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ y ∈ Ω, Function.Bijective (M y)) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      ∀ x ∈ Ω, ∀ v z : Eu n,
+        let push := fun u : Eu n => mfderiv 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu n) (d.symm : Eu n → X) x
+          ((tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm u)
+        let γ := fun (W : X → Eu p) (t : ℝ) =>
+          inducedMetric (I := 𝓘(ℝ, Eu n)) (fun y => G y + t • W y) (d.symm x) (push v) (push z)
+        let A := fderiv ℝ F x
+        let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+        let L := fun C : Eu n → Eu n =>
+          inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
+        let q := j.symm (symmetricSquareProduct (Eu n) v z)
+        DifferentiableAt ℝ (γ WR) 0 ∧ DifferentiableAt ℝ (γ WI) 0 ∧
+          (a x)⁻¹ * ((deriv (γ WR) 0 : ℂ) + Complex.I * (deriv (γ WI) 0 : ℂ)) =
+            (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
+              Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
+  classical
+  intro F hn hshape a ξ M hM solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI WR WI
+  obtain ⟨hWR, hWI, hsR, hsI, hcR, hcI, hgerm⟩ := mixed_integer_carrier_global_packet
+    G hG d hd hΩ hK hKΩ hΩd himm m φ wavelength w μ hφ j H hH B hB hs
+    TR TI hTR hTI hzero frame strength hframe hstrength hM
+  refine ⟨hWR, hWI, hsR, hsI, hcR, hcI, ?_⟩
+  intro x hx v z push γ A Γ L q
+  have hxΩ := hΩ.mem_nhds hx
+  have hmem : ∀ᶠ y in 𝓝 x, y ∈ Ω := hxΩ
+  have hF : ContDiffOn ℝ ∞ F Ω :=
+    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
+  obtain ⟨hCR, hCI, hνR, hνI⟩ :=
+    mixed_integer_carrier_coefficients_contDiffAt 1 x m φ wavelength w
+      (fun l hl => contDiffAt_infty.mp ((hφ l hl x hx).contDiffAt hxΩ) 2)
+      j H (hmem.mono fun y hy => hH y hy) B
+      (contDiffAt_infty.mp ((hB x hx).contDiffAt hxΩ) 1)
+      (hmem.mono fun y hy => hs y hy) TR TI
+      (contDiffAt_infty.mp ((hTR x hx).contDiffAt hxΩ) 1)
+      (contDiffAt_infty.mp ((hTI x hx).contDiffAt hxΩ) 1)
+      frame strength (contDiffAt_infty.mp ((hframe x hx).contDiffAt hxΩ) 1)
+      (contDiffAt_infty.mp ((hstrength x hx).contDiffAt hxΩ) 1)
+      (hmem.mono fun y hy => hM y hy)
+  have hmetric := mixed_integer_carrier_physical_metric_identity hΩ F hF himm frame strength hn
+    m φ wavelength hw hμ hfast x hx
+    (fun l hl => contDiffAt_infty.mp ((hφ l hl x hx).contDiffAt hxΩ) 1)
+    j H hH B hs hshape TR TI hM hCR.differentiableAt_one hCI.differentiableAt_one
+    hνR.differentiableAt_one hνI.differentiableAt_one v z
+  have hchart := contMDiffAt_symm_of_mem_maximalAtlas hd (hΩd hx)
+  let vx := (tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm v
+  let zx := (tangentSpaceCastModel 𝓘(ℝ, Eu n) x).symm z
+  have transfer (W : X → Eu p) (hW : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ W)
+      (U : Eu n → Eu p) (he : W ∘ (d.symm : Eu n → X) =ᶠ[𝓝 x] U) :
+      DifferentiableAt ℝ (γ W) 0 ∧ deriv (γ W) 0 = incrementsCoordinateMetricVariation F U x v z := by
+    let localMetric := fun t : ℝ => inducedMetric (I := 𝓘(ℝ, Eu n))
+      (fun y => F y + t • U y) x vx zx
+    have hloc : ContDiffAt ℝ ∞ (W ∘ (d.symm : Eu n → X)) x :=
+      (((hW.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn
+        x (hΩd hx)).contDiffAt (d.open_target.mem_nhds (hΩd hx)))
+    have hU : DifferentiableAt ℝ U x :=
+      (hloc.congr_of_eventuallyEq he.symm).differentiableAt (by simp)
+    have hfun : localMetric = γ W := by
+      funext t
+      let Gt := fun y : X => G y + t • W y
+      have hGt : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ Gt :=
+        hG.add (GlobalEmbedding.Offline.contMDiff_const_rescale W hW t)
+      have hmaps : (fun y => F y + t • U y) =ᶠ[𝓝 x] Gt ∘ (d.symm : Eu n → X) := by
+        filter_upwards [he] with y hy
+        exact congrArg (fun u : Eu p => F y + t • u) hy.symm
+      calc
+        localMetric t = inducedMetric (I := 𝓘(ℝ, Eu n))
+            (Gt ∘ (d.symm : Eu n → X)) x vx zx := by
+          dsimp only [localMetric]
+          simp only [inducedMetric_apply, mfderiv_eq_fderiv]
+          change inner ℝ (fderiv ℝ (fun y => F y + t • U y) x v)
+            (fderiv ℝ (fun y => F y + t • U y) x z) =
+            inner ℝ (fderiv ℝ (Gt ∘ (d.symm : Eu n → X)) x v)
+              (fderiv ℝ (Gt ∘ (d.symm : Eu n → X)) x z)
+          rw [hmaps.fderiv_eq]
+        _ = γ W t := by
+          simpa only [one_pow, inv_one, one_smul, sub_zero, one_mul] using
+            (CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply Gt
+              (d.symm : Eu n → X) 0 1 x ((hGt (d.symm x)).mdifferentiableAt (by simp))
+              (hchart.mdifferentiableAt (by simp)) vx zx)
+    have hdlocal : DifferentiableAt ℝ localMetric 0 :=
+      (increments_inducedMetric_hasDerivAt F U x v z
+        (((hF x hx).contDiffAt hxΩ).differentiableAt (by simp)) hU).differentiableAt
+    exact ⟨hfun ▸ hdlocal, congrArg (fun f : ℝ → ℝ => deriv f 0) hfun.symm⟩
+  obtain ⟨hR, hdR⟩ := transfer WR hWR UR (hgerm x hx).1
+  obtain ⟨hI, hdI⟩ := transfer WI hWI UI (hgerm x hx).2
+  refine ⟨hR, hI, ?_⟩
+  rw [hdR, hdI]
+  exact hmetric
 
 end CriticalEmbedding.Correction.IntegerCarriers
