@@ -1,0 +1,84 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:41:21Z",
+  "commit_sha": "3151ede36647b852eea824501cda217b71713083",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks",
+    "CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks"
+  ],
+  "files": [],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-repair-01/StrongDonorHessianChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-repair-01/StrongDonorHessianQuery02.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-repair-01/StrongDonorHessianChecks.lean.source.txt -> CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean": {
+      "bytes": 8772,
+      "git_blob_sha": "6c7d5eb7d2a354b06132fb54b5aeeaad7969189c"
+    },
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-repair-01/StrongDonorHessianQuery02.lean.source.txt -> CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean": {
+      "bytes": 9114,
+      "git_blob_sha": "d1f88bee27080775f1d72b11a614d967559b726a"
+    },
+    "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt -> CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean": {
+      "bytes": 1661,
+      "git_blob_sha": "087abaa67ba43daed4705f84a68291a3b330d5e9"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessianChecks.lean": {
+      "bytes": 8772,
+      "git_blob_sha": "6c7d5eb7d2a354b06132fb54b5aeeaad7969189c"
+    },
+    "CriticalEmbedding/ThirdBatch07/AuditEvidence/StrongDonorHessian.lean": {
+      "bytes": 9114,
+      "git_blob_sha": "d1f88bee27080775f1d72b11a614d967559b726a"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessianIndependentChecks.lean": {
+      "bytes": 1661,
+      "git_blob_sha": "087abaa67ba43daed4705f84a68291a3b330d5e9"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch07.StrongDonorHessianChecks CriticalEmbedding.ThirdBatch07.AuditEvidence.StrongDonorHessian CriticalEmbedding.ThirdBatch07.StrongDonorHessianIndependentChecks",
+      "exit_code": 1,
+      "duration_sec": 35.82,
+      "output_bytes": 52796
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 63.31
+}
