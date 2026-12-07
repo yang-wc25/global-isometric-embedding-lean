@@ -1,0 +1,126 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T07:46:50Z",
+  "commit_sha": "b355e5ac4eb2dbfc2c5027c638ad4947ccc6d906",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 6,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude",
+    "CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets"
+  ],
+  "files": [
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt",
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt"
+  ],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean"
+    },
+    {
+      "src": "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt",
+      "dst": "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean"
+    }
+  ],
+  "axioms_queried": [
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets",
+    "CriticalEmbedding.ThirdBatch09.exists_weighted_frameResponse_jets_of_amplitude",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+  ],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/predecessor-WeightedPolarResponse.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponse.lean": {
+      "bytes": 8659,
+      "sha256": "ecc50b8378121e8fb4fffee1eb207dea93d61e95ef96f66d48694e9a31568174",
+      "git_blob_sha": "fd58ade1a91613665d30da47b8eb56a299587337"
+    },
+    "CriticalEmbedding/ThirdBatch09/verification/smoothed-comparison-weighted-gradient-phase1-01/predecessor-SmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/SmoothedComparisonHessianJets.lean": {
+      "bytes": 9807,
+      "sha256": "acd6399d7eda26907a8e2dd7a2e7d886b356567d97620d32f5279b4bc4873ed8",
+      "git_blob_sha": "8101f2fc9af4c2bdd80497c4957590946a6b072b"
+    },
+    "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt -> CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean": {
+      "bytes": 7834,
+      "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+      "git_blob_sha": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+    },
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/WeightedPolarResponseAmplitude.lean.txt -> CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean": {
+      "bytes": 4561,
+      "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+      "git_blob_sha": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+    },
+    "CriticalEmbedding/ThirdBatch09/WeightedPolarResponseAmplitude.lean": {
+      "bytes": 4561,
+      "sha256": "cb69b4a2b535c271a154274eb372cea6dbfc8e8ce20de697d65fb31f36040226",
+      "git_blob_sha": "af4a2d3dfa7259d9204d595a951afda2d04a6348"
+    },
+    "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean": {
+      "bytes": 7834,
+      "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+      "git_blob_sha": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+    },
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt": {
+      "bytes": 660,
+      "sha256": "fbafb3cbb64d46c118d62ab7c7039fbd5ce8ae2a3edfd3723d6deafb32076d61",
+      "git_blob_sha": "e95cc493a78323451c10e7e60f99c95078d2ae1b"
+    },
+    "CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt": {
+      "bytes": 692,
+      "sha256": "fd6c92258153d1dc088ad1e74715465d26e765f165b357f486194f526be92caa",
+      "git_blob_sha": "714cda3517d9d3d7bb18557201350647189d2db3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.ThirdBatch09.WeightedPolarResponseAmplitude CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets",
+      "exit_code": 1,
+      "duration_sec": 144.88,
+      "output_bytes": 121056
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/queries-full.lean.txt",
+      "exit_code": 1,
+      "duration_sec": 1.7,
+      "output_bytes": 276
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_hessian_queries_full_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch09/verification/weighted-polar-amplitude-candidate-01/hessian-queries-full.lean.txt",
+      "exit_code": 1,
+      "duration_sec": 1.69,
+      "output_bytes": 296
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 178.45
+}
