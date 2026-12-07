@@ -12,6 +12,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import CriticalEmbedding.NewBatch10.Atlas.RiemannianMetricExistence
+import CriticalEmbedding.NewBatch10.Atlas.SubmersionOfSurjectiveMFDeriv
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -5518,5 +5519,55 @@ theorem finite_even_boundary_of_compact_one_manifold
     _ = 2 * Nat.card ↥hit := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
     _ = 2 * hit.ncard := rfl
   exact ⟨B.toFinite, count, ⟨hit.ncard, count.trans (two_mul _)⟩⟩
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set
+open scoped Manifold ContDiff
+
+/-- For a smooth real function on a curve, the two regular endpoint levels of a
+compact interval preimage are finite, and their combined cardinality is even. -/
+theorem finite_even_endpoint_levels_of_compact_regular_interval
+    {W : Type*} [TopologicalSpace W] [ChartedSpace (EuclideanSpace ℝ (Fin 1)) W]
+    [IsManifold (𝓡 1) ∞ W] [T2Space W] (f : W → ℝ)
+    (hf : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0)
+    (hcompact : IsCompact (f ⁻¹' Icc (0 : ℝ) 1)) :
+    (f ⁻¹' {0}).Finite ∧ (f ⁻¹' {1}).Finite ∧
+      Even ((f ⁻¹' {0}).ncard + (f ⁻¹' {1}).ncard) := by
+  classical
+  let V := f ⁻¹' Icc (0 : ℝ) 1
+  let L : Set W := f ⁻¹' {0}
+  let R : Set W := f ⁻¹' {1}
+  obtain ⟨cs, hm, _, _, hb⟩ := exists_chartedSpace_regular_Icc_preimage f hf hreg
+  letI : ChartedSpace (EuclideanHalfSpace 1) ↥V := cs
+  letI : IsManifold (𝓡∂ 1) ∞ ↥V := hm
+  letI : CompactSpace ↥V := isCompact_iff_compactSpace.mp hcompact
+  obtain ⟨hfinite, _, heven⟩ := finite_even_boundary_of_compact_one_manifold ↥V
+  have himage : (Subtype.val : ↥V → W) '' ((𝓡∂ 1).boundary ↥V) = L ∪ R := by
+    rw [hb]
+    ext w
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      exact hv
+    · intro hw
+      have he : f w = 0 ∨ f w = 1 := hw
+      have hV : w ∈ V := by
+        change 0 ≤ f w ∧ f w ≤ 1
+        rcases he with h | h <;> rw [h] <;> norm_num
+      exact ⟨⟨w, hV⟩, he, rfl⟩
+  have hfin : (L ∪ R).Finite := himage ▸ hfinite.image (Subtype.val : ↥V → W)
+  have hL : L.Finite := hfin.subset Set.subset_union_left
+  have hR : R.Finite := hfin.subset Set.subset_union_right
+  have hdisjoint : Disjoint L R := by
+    apply Set.disjoint_left.mpr
+    intro w hwL hwR
+    exact zero_ne_one ((show f w = 0 from hwL).symm.trans (show f w = 1 from hwR))
+  have hcount := Set.ncard_image_of_injective ((𝓡∂ 1).boundary ↥V)
+    (Subtype.val_injective : Function.Injective (Subtype.val : ↥V → W))
+  rw [himage, Set.ncard_union_eq hdisjoint hL hR] at hcount
+  exact ⟨hL, hR, hcount.symm ▸ heven⟩
 
 end CriticalEmbedding.NewBatch10

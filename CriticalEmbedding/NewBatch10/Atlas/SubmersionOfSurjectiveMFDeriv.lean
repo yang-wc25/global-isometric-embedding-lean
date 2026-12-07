@@ -12,6 +12,7 @@ module
 public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Real
 
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
@@ -624,5 +625,329 @@ theorem exists_chartedSpace_of_locally_regular_zero_set
   rw [mfderiv_comp z hp hv] at hinj
   intro v w hvw
   exact hinj (congrArg (mfderiv I 𝓘(ℝ,K) a.forward z.1) hvw)
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+open Set Filter Manifold
+open scoped Manifold
+
+local notation "CutLine" => EuclideanSpace ℝ (Fin 1)
+
+private def cutLineEquiv : ℝ ≃L[ℝ] CutLine :=
+  (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ).symm.trans (EuclideanSpace.equiv (Fin 1) ℝ).symm
+
+private def cutAtlasChart {D H W : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+    [TopologicalSpace H] [TopologicalSpace W] [ChartedSpace H W]
+    {I : ModelWithCorners ℝ D H} (a : OpenPartialHomeomorph W H)
+    (ha : a ∈ IsManifold.maximalAtlas I ∞ W) : PartialDiffeomorph I I W H ∞ where
+  toPartialEquiv := a.toPartialEquiv
+  open_source := a.open_source
+  open_target := a.open_target
+  contMDiffOn_toFun := contMDiffOn_of_mem_maximalAtlas ha
+  contMDiffOn_invFun := contMDiffOn_symm_of_mem_maximalAtlas ha
+
+private def cutLinearChart {D F : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : D ≃L[ℝ] F) : PartialDiffeomorph 𝓘(ℝ,D) 𝓘(ℝ,F) D F ∞ where
+  toPartialEquiv := e.toEquiv.toPartialEquiv
+  open_source := isOpen_univ
+  open_target := isOpen_univ
+  contMDiffOn_toFun := e.contDiff.contMDiff.contMDiffOn
+  contMDiffOn_invFun := e.symm.contDiff.contMDiff.contMDiffOn
+
+private def cutReflection (b : ℝ) : PartialDiffeomorph 𝓘(ℝ,ℝ) 𝓘(ℝ,ℝ) ℝ ℝ ∞ where
+  toPartialEquiv := ({ toFun := fun r ↦ b - r, invFun := fun r ↦ b - r,
+    left_inv := fun r ↦ sub_sub_cancel b r, right_inv := fun r ↦ sub_sub_cancel b r } :
+    ℝ ≃ ℝ).toPartialEquiv
+  open_source := isOpen_univ
+  open_target := isOpen_univ
+  contMDiffOn_toFun := (contDiff_const.sub contDiff_id).contMDiff.contMDiffOn
+  contMDiffOn_invFun := (contDiff_const.sub contDiff_id).contMDiff.contMDiffOn
+
+/-- At a regular point of a function on a curve, the function itself is a local coordinate. -/
+private theorem cut_regular_coordinate {W : Type*} [TopologicalSpace W] [ChartedSpace CutLine W]
+    [IsManifold (𝓡 1) ∞ W] (f : W → ℝ) (hf : ContMDiff (𝓡 1) 𝓘(ℝ,ℝ) ∞ f)
+    (w : W) (hw : mvfderiv (𝓡 1) f w ≠ 0) :
+    ∃ a : PartialDiffeomorph (𝓡 1) 𝓘(ℝ,ℝ) W ℝ ∞, w ∈ a.source ∧ Set.EqOn a f a.source := by
+  classical
+  have hne : (mvfderiv (𝓡 1) f w).toLinearMap ≠ 0 := by
+    intro h
+    exact hw (ContinuousLinearMap.ext fun v ↦ DFunLike.congr_fun h v)
+  have hs : Function.Surjective (mvfderiv (𝓡 1) f w) :=
+    surjective_of_nonzero_of_finrank_eq_one (f := (mvfderiv (𝓡 1) f w).toLinearMap)
+      (Module.finrank_self ℝ) hne
+  have hsur : Function.Surjective (mfderiv (𝓡 1) 𝓘(ℝ,ℝ) f w) := by
+    let l := NormedSpace.fromTangentSpace (𝕜 := ℝ) (f w)
+    intro y
+    obtain ⟨v, hv⟩ := hs (l y)
+    exact ⟨v, l.injective hv⟩
+  have h := Manifold.IsSubmersionAt.of_surjective_mfderiv (by simp)
+    (Filter.Eventually.of_forall hf) hsur
+  let emb : h.complement →ₗ[ℝ] CutLine :=
+    h.equiv.symm.toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ ℝ h.complement)
+  let _ : FiniteDimensional ℝ h.complement := FiniteDimensional.of_injective emb (by
+    intro p q he
+    have hpq : ((0 : ℝ), p) = (0, q) := h.equiv.symm.injective he
+    exact congrArg Prod.snd hpq)
+  have hdim := h.equiv.toLinearEquiv.finrank_eq
+  rw [finrank_euclideanSpace_fin, Module.finrank_prod, Module.finrank_self] at hdim
+  have hc : Module.finrank ℝ h.complement = 0 := by omega
+  let _ : Subsingleton h.complement := Module.finrank_zero_iff.mp hc
+  let _ : Unique h.complement := ⟨⟨0⟩, fun _ ↦ Subsingleton.elim _ _⟩
+  let l := h.equiv.trans (ContinuousLinearEquiv.prodUnique ℝ ℝ h.complement)
+  let a := ((cutAtlasChart h.domChart h.domChart_mem_maximalAtlas).trans (cutLinearChart l)).trans
+    (cutAtlasChart h.codChart h.codChart_mem_maximalAtlas).symm
+  have hcoord (x : W) (hx : x ∈ h.domChart.source) :
+      l (h.domChart x) = h.codChart (f x) := by
+    let e := h.domChart.extend (𝓡 1)
+    have hxe : x ∈ e.source := by
+      change x ∈ (h.domChart.extend (𝓡 1)).source
+      rw [OpenPartialHomeomorph.extend_source]
+      exact hx
+    have he := h.writtenInCharts (e.map_source hxe)
+    change h.codChart (f (e.symm (e x))) = l (h.domChart x) at he
+    rw [e.left_inv hxe] at he
+    exact he.symm
+  have hdom := h.mem_domChart_source
+  have htar : l (h.domChart w) ∈ h.codChart.target := by
+    rw [hcoord w hdom]
+    exact h.codChart.map_source h.mem_codChart_source
+  refine ⟨a, ⟨⟨hdom, Set.mem_univ _⟩, htar⟩, ?_⟩
+  intro x hx
+  have hx' : x ∈ h.domChart.source := hx.1.1
+  change h.codChart.symm (l (h.domChart x)) = f x
+  rw [hcoord x hx', h.codChart.left_inv (h.source_subset_preimage_source hx')]
+
+/-- Choose an ordinary smooth ambient coordinate and a neighborhood on which the cut is its
+nonnegative side. The value at the center records whether the center is an endpoint. -/
+private theorem cut_signed_coordinate {W : Type*} [TopologicalSpace W] [ChartedSpace CutLine W]
+    [IsManifold (𝓡 1) ∞ W] (f : W → ℝ) (hf : ContMDiff (𝓡 1) 𝓘(ℝ,ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0)
+    (z : ↥(f ⁻¹' Set.Icc (0 : ℝ) 1)) :
+    ∃ a : PartialDiffeomorph (𝓡 1) 𝓘(ℝ,ℝ) W ℝ ∞, ∃ O : Set W,
+      IsOpen O ∧ z.1 ∈ a.source ∩ O ∧
+      (∀ w ∈ a.source ∩ O, f w ∈ Set.Icc (0 : ℝ) 1 ↔ 0 ≤ a w) ∧
+      (a z.1 = 0 ↔ f z.1 = 0 ∨ f z.1 = 1) := by
+  classical
+  by_cases hl : f z.1 = 0
+  · obtain ⟨a, ha, he⟩ := cut_regular_coordinate f hf z.1 (hreg _ (Or.inl hl))
+    refine ⟨a, f ⁻¹' Set.Iio 1, isOpen_Iio.preimage hf.continuous, ⟨ha, ?_⟩, ?_, ?_⟩
+    · change f z.1 < 1
+      rw [hl]
+      exact zero_lt_one
+    · intro w hw
+      rw [he hw.1]
+      exact ⟨fun ht ↦ ht.1, fun ht ↦ ⟨ht, le_of_lt hw.2⟩⟩
+    · exact ⟨fun _ ↦ Or.inl hl, fun _ ↦ (he ha).trans hl⟩
+  by_cases hr : f z.1 = 1
+  · obtain ⟨a, ha, he⟩ := cut_regular_coordinate f hf z.1 (hreg _ (Or.inr hr))
+    let b := a.trans (cutReflection 1)
+    refine ⟨b, f ⁻¹' Set.Ioi 0, isOpen_Ioi.preimage hf.continuous,
+      ⟨⟨ha, Set.mem_univ _⟩, ?_⟩, ?_, ?_⟩
+    · change 0 < f z.1
+      rw [hr]
+      exact zero_lt_one
+    · intro w hw
+      change (0 ≤ f w ∧ f w ≤ 1) ↔ 0 ≤ 1 - a w
+      rw [he hw.1.1, sub_nonneg]
+      exact ⟨And.right, fun ht ↦ ⟨le_of_lt hw.2, ht⟩⟩
+    · refine ⟨fun _ ↦ Or.inr hr, fun _ ↦ ?_⟩
+      change 1 - a z.1 = 0
+      rw [he ha, hr, sub_self]
+  let c := chartAt CutLine z.1
+  let b := (cutAtlasChart c (IsManifold.chart_mem_maximalAtlas (I := 𝓡 1) z.1)).trans
+    (cutLinearChart cutLineEquiv.symm)
+  let a := b.trans (cutReflection (b z.1 + 1))
+  have ha : z.1 ∈ a.source :=
+    ⟨⟨mem_chart_source CutLine z.1, Set.mem_univ _⟩, Set.mem_univ _⟩
+  have hcenter : a z.1 = 1 := by
+    change (b z.1 + 1) - b z.1 = 1
+    ring
+  let O := (f ⁻¹' Set.Ioo (0 : ℝ) 1) ∩ (a.source ∩ (a ⁻¹' Set.Ioi (0 : ℝ)))
+  have hO : IsOpen O := (isOpen_Ioo.preimage hf.continuous).inter
+    (a.contMDiffOn.continuousOn.isOpen_inter_preimage a.open_source isOpen_Ioi)
+  have hzc : f z.1 ∈ Set.Icc (0 : ℝ) 1 := z.2
+  have hzO : z.1 ∈ O := ⟨⟨lt_of_le_of_ne hzc.1 (Ne.symm hl), lt_of_le_of_ne hzc.2 hr⟩,
+    ha, (show 0 < a z.1 by rw [hcenter]; exact zero_lt_one)⟩
+  refine ⟨a, O, hO, ⟨ha, hzO⟩, ?_, ?_⟩
+  · intro w hw
+    exact ⟨fun _ ↦ le_of_lt hw.2.2.2, fun _ ↦ ⟨le_of_lt hw.2.1.1, le_of_lt hw.2.1.2⟩⟩
+  · rw [hcenter]
+    exact ⟨fun h ↦ (one_ne_zero h).elim, fun h ↦ h.elim (fun h₀ ↦ (hl h₀).elim)
+      (fun h₁ ↦ (hr h₁).elim)⟩
+
+private structure CutHalfChart {W : Type*} [TopologicalSpace W] [ChartedSpace CutLine W]
+    (V : Set W) (z : V) where
+  chart : OpenPartialHomeomorph V (EuclideanHalfSpace 1)
+  mem_source : z ∈ chart.source
+  forward : W → CutLine
+  backward : CutLine → W
+  forward_eq : ∀ u ∈ chart.source, (𝓡∂ 1) (chart u) = forward u.1
+  backward_eq : ∀ y ∈ chart.target, (chart.symm y).1 = backward ((𝓡∂ 1) y)
+  smooth_forward : ∀ u ∈ chart.source, ContMDiffAt (𝓡 1) (𝓡 1) ∞ forward u.1
+  smooth_backward : ∀ y ∈ chart.target, ContMDiffAt (𝓡 1) (𝓡 1) ∞ backward ((𝓡∂ 1) y)
+
+/-- Restrict the signed coordinate to the cut, using the given point only for the inverse
+outside its target. Both open sets have the topology inherited from their original spaces. -/
+private theorem cut_half_chart {W : Type*} [TopologicalSpace W] [ChartedSpace CutLine W]
+    [IsManifold (𝓡 1) ∞ W] (f : W → ℝ) (hf : ContMDiff (𝓡 1) 𝓘(ℝ,ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0)
+    (z : ↥(f ⁻¹' Set.Icc (0 : ℝ) 1)) :
+    ∃ c : CutHalfChart (f ⁻¹' Set.Icc (0 : ℝ) 1) z,
+      (c.forward z.1) 0 = 0 ↔ f z.1 = 0 ∨ f z.1 = 1 := by
+  classical
+  let V := f ⁻¹' Set.Icc (0 : ℝ) 1
+  let J := 𝓡∂ 1
+  obtain ⟨a, O, hO, hz, hsign, hcenter⟩ := cut_signed_coordinate f hf hreg z
+  let α := (a.toOpenPartialHomeomorph.restrOpen O hO).transHomeomorph cutLineEquiv.toHomeomorph
+  let S : Set ↥V := (Subtype.val : ↥V → W) ⁻¹' α.source
+  let T : Set (EuclideanHalfSpace 1) := J ⁻¹' α.target
+  let q (u : ↥V) := J.symm (α u.1)
+  have hside (u : W) (hu : u ∈ α.source) : u ∈ V ↔ α u ∈ Set.range J := by
+    rw [show Set.range J = {v : CutLine | 0 ≤ v 0} from
+      range_modelWithCornersEuclideanHalfSpace 1]
+    exact hsign u hu
+  have hfor (u : ↥V) (hu : u ∈ S) : J (q u) = α u.1 :=
+    J.right_inv ((hside u.1 hu).mp u.2)
+  have hq (u : ↥V) (hu : u ∈ S) : q u ∈ T := by
+    change J (q u) ∈ α.target
+    rw [hfor u hu]
+    exact α.map_source hu
+  have hback (y : EuclideanHalfSpace 1) (hy : y ∈ T) : α.symm (J y) ∈ V := by
+    apply (hside _ (α.map_target hy)).mpr
+    rw [α.right_inv hy]
+    exact Set.mem_range_self _
+  let g₀ (y : ↥T) : ↥V := ⟨α.symm (J y.1), hback y.1 y.2⟩
+  let g (y : EuclideanHalfSpace 1) : ↥V := if h : y ∈ T then g₀ ⟨y, h⟩ else z
+  have hgval (y : EuclideanHalfSpace 1) (hy : y ∈ T) : (g y).1 = α.symm (J y) := by
+    simp only [g, dite_eq_left hy, g₀]
+  have hg₀ : Continuous g₀ :=
+    (α.continuousOn_symm.comp_continuous (f := fun y : ↥T ↦ J y.1)
+      (J.continuous.comp continuous_subtype_val) (fun y ↦ y.2)).subtype_mk _
+  have hg : ContinuousOn g T := by
+    apply continuousOn_iff_continuous_domRestrict.mpr
+    have heq : T.domRestrict g = g₀ := by
+      funext y
+      change (if h : y.1 ∈ T then g₀ ⟨y.1, h⟩ else z) = g₀ y
+      rw [dite_eq_left y.2]
+    rw [heq]
+    exact hg₀
+  let χ : OpenPartialHomeomorph V (EuclideanHalfSpace 1) := {
+    toFun := q
+    invFun := g
+    source := S
+    target := T
+    map_source' := fun {u} hu ↦ hq u hu
+    map_target' := by
+      intro y hy
+      change (g y).1 ∈ α.source
+      rw [hgval y hy]
+      exact α.map_target hy
+    left_inv' := by
+      intro u hu
+      apply Subtype.ext
+      rw [hgval (q u) (hq u hu), hfor u hu, α.left_inv hu]
+    right_inv' := by
+      intro y hy
+      change J.symm (α (g y).1) = y
+      rw [hgval y hy, α.right_inv hy, J.left_inv]
+    open_source := α.open_source.preimage continuous_subtype_val
+    open_target := α.open_target.preimage J.continuous
+    continuousOn_toFun := J.continuous_symm.comp_continuousOn
+      (α.continuousOn.comp (continuous_subtype_val.continuousOn :
+        ContinuousOn (Subtype.val : ↥V → W) S) (fun {_} hu ↦ hu))
+    continuousOn_invFun := hg }
+  have hs₁ (u : ↥V) (hu : u ∈ χ.source) :
+      ContMDiffAt (𝓡 1) (𝓡 1) ∞ (α : W → CutLine) u.1 := by
+    have ht : u.1 ∈ a.source := hu.1
+    exact (cutLineEquiv.contDiff.contMDiff (a u.1)).comp u.1
+      (a.contMDiffOn.contMDiffAt (a.open_source.mem_nhds ht))
+  have hs₂ (y : EuclideanHalfSpace 1) (hy : y ∈ χ.target) :
+      ContMDiffAt (𝓡 1) (𝓡 1) ∞ (α.symm : CutLine → W) (J y) := by
+    have ht : cutLineEquiv.symm (J y) ∈ a.target := hy.1
+    exact (a.symm.contMDiffOn.contMDiffAt (a.open_target.mem_nhds ht)).comp (J y)
+      (cutLineEquiv.symm.contDiff.contMDiff (J y))
+  exact ⟨⟨χ, hz, α, α.symm, hfor, hgval, hs₁, hs₂⟩, hcenter⟩
+
+/-- Cutting a smooth curve at two regular levels gives a smooth manifold with boundary
+on the original interval-preimage subtype. Its boundary is exactly the two level sets. -/
+theorem exists_chartedSpace_regular_Icc_preimage {W : Type*} [TopologicalSpace W]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 1)) W] [IsManifold (𝓡 1) ∞ W]
+    (f : W → ℝ) (hf : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ w, f w = 0 ∨ f w = 1 → mvfderiv (𝓡 1) f w ≠ 0) :
+    let V := f ⁻¹' Set.Icc (0 : ℝ) 1
+    ∃ cs : ChartedSpace (EuclideanHalfSpace 1) ↥V,
+      letI := cs
+      IsManifold (𝓡∂ 1) ∞ ↥V ∧
+      ContMDiff (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : ↥V → W) ∧
+      (∀ z : ↥V, Function.Injective (mfderiv (𝓡∂ 1) (𝓡 1) (Subtype.val : ↥V → W) z)) ∧
+      (𝓡∂ 1).boundary ↥V = {z : ↥V | f z.val = 0 ∨ f z.val = 1} := by
+  classical
+  intro V
+  let J := 𝓡∂ 1
+  let A (z : ↥V) := Classical.choose (cut_half_chart f hf hreg z)
+  have hcenter (z : ↥V) : (A z).forward z.1 0 = 0 ↔ f z.1 = 0 ∨ f z.1 = 1 :=
+    Classical.choose_spec (cut_half_chart f hf hreg z)
+  let cs : ChartedSpace (EuclideanHalfSpace 1) ↥V := {
+    atlas := Set.range fun z : ↥V ↦ (A z).chart
+    chartAt := fun z ↦ (A z).chart
+    mem_chart_source := fun z ↦ (A z).mem_source
+    chart_mem_atlas := fun z ↦ ⟨z, rfl⟩ }
+  refine ⟨cs, ?_⟩
+  let _ : ChartedSpace (EuclideanHalfSpace 1) ↥V := cs
+  have hman : IsManifold J ∞ ↥V := by
+    apply isManifold_of_contDiffOn
+    rintro _ _ ⟨z, rfl⟩ ⟨z', rfl⟩
+    let a := A z
+    let b := A z'
+    let D := J.symm ⁻¹' (a.chart.symm.trans b.chart).source ∩ Set.range J
+    have hs (y : CutLine) (hy : y ∈ D) :
+        J (b.chart (a.chart.symm (J.symm y))) = b.forward (a.backward y) := by
+      have h₁ : J.symm y ∈ a.chart.target := hy.1.1
+      have h₂ : a.chart.symm (J.symm y) ∈ b.chart.source := hy.1.2
+      rw [b.forward_eq _ h₂, a.backward_eq _ h₁, J.right_inv hy.2]
+    intro y hy
+    have hy' : y ∈ D := hy
+    have h₁ : J.symm y ∈ a.chart.target := hy'.1.1
+    have h₂ : a.chart.symm (J.symm y) ∈ b.chart.source := hy'.1.2
+    have hback := a.smooth_backward _ h₁
+    rw [J.right_inv hy'.2] at hback
+    have hfor := b.smooth_forward _ h₂
+    rw [a.backward_eq _ h₁, J.right_inv hy'.2] at hfor
+    have hsm := contMDiffAt_iff_contDiffAt.mp (hfor.comp y hback)
+    exact hsm.contDiffWithinAt.congr_of_mem hs hy'
+  let _ : IsManifold J ∞ ↥V := hman
+  have hval : ContMDiff J (𝓡 1) ∞ (Subtype.val : ↥V → W) := by
+    intro z
+    let a := A z
+    have hχ : ContMDiffAt J (𝓡 1) ∞ (extChartAt J z) z := contMDiffAt_extChartAt
+    have hb := (a.smooth_backward (a.chart z) (a.chart.map_source a.mem_source)).comp z hχ
+    apply hb.congr_of_eventuallyEq
+    filter_upwards [a.chart.open_source.mem_nhds a.mem_source] with y hy
+    exact (congrArg (Subtype.val : ↥V → W) (a.chart.left_inv hy)).symm.trans
+      (a.backward_eq _ (a.chart.map_source hy))
+  refine ⟨hman, hval, ?_, ?_⟩
+  · intro z
+    let a := A z
+    have heq : (extChartAt J z : ↥V → CutLine) =ᶠ[𝓝 z] a.forward ∘ (Subtype.val : ↥V → W) := by
+      filter_upwards [a.chart.open_source.mem_nhds a.mem_source] with u hu
+      exact a.forward_eq u hu
+    have hc := (isInvertible_mfderiv_extChartAt (I := J) (x := z)
+      (mem_extChartAt_source (I := J) z)).injective
+    have hg := heq.mfderiv_eq (I := J) (I' := 𝓡 1)
+    have hp := (a.smooth_forward z a.mem_source).mdifferentiableAt (by simp)
+    rw [mfderiv_comp z hp ((hval z).mdifferentiableAt (by simp))] at hg
+    intro u v huv
+    apply hc
+    rw [hg]
+    simp only [ContinuousLinearMap.comp_apply, huv]
+  · ext z
+    change extChartAt J z z ∈ frontier (Set.range (𝓡∂ 1)) ↔ _
+    rw [frontier_range_modelWithCornersEuclideanHalfSpace]
+    change 0 = (J ((A z).chart z)) 0 ↔ _
+    rw [(A z).forward_eq z (A z).mem_source]
+    exact eq_comm.trans (hcenter z)
 
 end CriticalEmbedding.NewBatch10
