@@ -124,6 +124,7 @@ import CriticalEmbedding.Coefficients.RewrittenMasterSparse
 import CriticalEmbedding.Coefficients.RewrittenMasterRows
 import CriticalEmbedding.Coefficients.IntegerMasterRows
 import CriticalEmbedding.Coefficients.FundedInertiaReservation
+import CriticalEmbedding.Coefficients.NativeFullRankElection
 
 /-!
 # Coefficients mainline exports
@@ -246,4 +247,7 @@ The inertia reservation now uses two actual batches inside the same
 ordinary raw slots. A compact homogeneous window is released back to
 the original offset field, yielding a nonempty open raw region whose
 inertia inequalities survive every later integer and cutoff choice.
+The full native master rank and the Fourier/C05 candidate can now be
+elected together in any positive-measure original material region, using
+one real seed, one raw tuple and one corrected detector code.
 -/
