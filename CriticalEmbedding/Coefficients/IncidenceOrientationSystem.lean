@@ -27,10 +27,10 @@ def sign (x : ℝ) : ℤ := if x < 0 then -1 else 1
 theorem sign_mul (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :
     sign (x*y)=sign x * sign y := by
   rcases lt_or_gt_of_ne hx with h | h <;> rcases lt_or_gt_of_ne hy with k | k
-  · simp [sign,h,k,(mul_pos_of_neg_of_neg h k).not_lt]
-  · simp [sign,h,k.not_lt,mul_neg_of_neg_of_pos h k]
-  · simp [sign,h.not_lt,k,mul_neg_of_pos_of_neg h k]
-  · simp [sign,h.not_lt,k.not_lt,(mul_pos h k).not_lt]
+  · simp [sign,h,k,not_lt_of_ge (le_of_lt (mul_pos_of_neg_of_neg h k))]
+  · simp [sign,h,not_lt_of_ge (le_of_lt k),mul_neg_of_neg_of_pos h k]
+  · simp [sign,not_lt_of_ge (le_of_lt h),k,mul_neg_of_pos_of_neg h k]
+  · simp [sign,not_lt_of_ge (le_of_lt h),not_lt_of_ge (le_of_lt k),not_lt_of_ge (le_of_lt (mul_pos h k))]
 
 theorem sign_square (x : ℝ) : sign x * sign x=1 := by
   by_cases h : x<0 <;> simp [sign,h]
@@ -62,6 +62,7 @@ def evaluate (transition : F → F → ℤ) (u : F)
   toFun := fun f => f.val u
   invFun := fun z => ⟨fun v => transition u v*z,by
     intro a b
+    change transition u b * z = transition a b * (transition u a * z)
     rw [← cocycle u a b]
     ring⟩
   left_inv := by
@@ -86,7 +87,7 @@ variable {D Z : Type*} [AddCommGroup D] [Module ℝ D] [AddCommGroup Z] [Module 
 def basisSign (a b : Basis κ ℝ D) : ℤ := sign (a.det b)
 
 @[simp] theorem basisSign_self (a : Basis κ ℝ D) : basisSign a a=1 := by
-  simp [basisSign]
+  rw [basisSign, a.det_self, sign_one]
 
 theorem basisSign_comp (a b c : Basis κ ℝ D) : basisSign a b*basisSign b c=basisSign a c := by
   unfold basisSign
@@ -152,9 +153,15 @@ theorem adapted_sign (W : Submodule ℝ D) (e : Z ≃ₗ[ℝ] W) (z z' : Basis �
     (q q' : Basis κ ℝ (D ⧸ W)) :
     basisSign (adapted W e z q) (adapted W e z' q')=
       basisSign z z'*basisSign q q' := by
-  change sign (((z.map e).sumQuot q).det ((z'.map e).sumQuot q'))=_
-  rw [adapted_det,sign_mul _ _ ((z.map e).isUnit_det (z'.map e)).ne_zero (q.isUnit_det q').ne_zero]
-  exact congrArg (fun s => s*basisSign q q') (basisSign_map e z z')
+  have hdet := adapted_det W (z.map e) (z'.map e) q q'
+  have hs := congrArg sign hdet
+  rw [sign_mul _ _ ((z.map e).isUnit_det (z'.map e)).ne_zero
+    (q.isUnit_det q').ne_zero] at hs
+  calc
+    _ = basisSign (z.map e) (z'.map e) * basisSign q q' := by
+      unfold basisSign adapted
+      convert! hs using 3 <;> congr! <;> exact Subsingleton.elim _ _
+    _ = _ := by rw [basisSign_map]
 
 /-- In adapted coordinates the two mark signs cancel. This holds for
 unrelated choices of tangent bases at the two ends of a transition. -/
@@ -250,7 +257,7 @@ theorem same_orientation_iff (a b : Basis κ ℝ D) :
   have hn := (a.isUnit_det b).ne_zero
   rcases lt_or_gt_of_ne hn with h | h
   · simp [basisSign,sign,h,h.not_gt]
-  · simp [basisSign,sign,h,h.not_lt]
+  · simp [basisSign,sign,h,not_lt_of_ge (le_of_lt h)]
 
 variable {P S : Type*} [AddCommGroup P] [Module ℝ P] [AddCommGroup S] [Module ℝ S]
 
