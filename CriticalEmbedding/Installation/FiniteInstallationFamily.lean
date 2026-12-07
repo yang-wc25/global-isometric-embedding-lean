@@ -12749,3 +12749,161 @@ theorem exists_prepaid_parametric_pulse_price_bank {n : ℕ} {Atlas Entry Param 
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
+
+noncomputable section
+
+open Set GlobalEmbedding.Paper
+open scoped ContDiff Topology BigOperators InnerProductSpace
+
+namespace CriticalEmbedding.Installation.FiniteInstallationFamily
+
+open NativeAccelerationJets CriticalEmbedding.Coefficients.Continuation
+
+/-- A genuinely marked field is priced on its joint spatial and mark variables.
+The zeroth-order price precedes the price of a later mark. The open domain may
+be a neighborhood of the compact marked slab, and need not be a product or
+contain a zero mark. No derivative of the parameter is part of the reading. -/
+theorem exists_parametric_mark_field_prices {n : ℕ} {Entry Param Target : Type*}
+    [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Target] [NormedSpace ℝ Target]
+    (g : ℕ) (Kpar : Set Param) (K : Set (E n)) (Kmark : Set ℝ)
+    (hpar : IsCompact Kpar) (hK : IsCompact K) (hmark : IsCompact Kmark)
+    (field : Entry → Param × (E n × ℝ) → Target)
+    (V : Entry → Set (Param × (E n × ℝ)))
+    (hV : ∀ e, IsOpen (V e)) (hfield : ∀ e, ContDiffOn ℝ ∞ (field e) (V e))
+    (inside : ∀ e, Kpar ×ˢ (K ×ˢ Kmark) ⊆ V e) :
+    ∃ value > (0 : ℝ), ∀ M : ℝ, 0 ≤ M → ∃ Q > (0 : ℝ),
+      ∀ a ∈ Kpar, ∀ s : Scale, (s : ℝ) ≤ 1 →
+      ∀ U S : Set (E n), IsOpen U → S ⊆ U → S ⊆ K →
+      ∀ mark : E n → ℝ, JetBudget g s U S mark M →
+      (∀ e, MapsTo (fun x => (a,(x,mark x))) U (V e)) → MapsTo mark S Kmark →
+      ∀ e, JetBudget g s U S (fun x => field e (a,(x,mark x))) Q ∧
+        ∀ x ∈ S, ‖field e (a,(x,mark x))‖ ≤ value := by
+  have readings (j : ℕ) := compactSmoothParameterFiniteOrdersOn j field V hV
+    (fun e => (hfield e).of_le (by simp)) Kpar (K ×ˢ Kmark) hpar (hK.prod hmark) inside
+  obtain ⟨value,hvalue,atZero⟩ := readings 0
+  obtain ⟨C,hC,atGrade⟩ := readings g
+  obtain ⟨idCap,hid,idBound⟩ := compactIteratedFDerivBound g (id : E n → E n) K hK contDiff_id
+  refine ⟨value,hvalue,?_⟩
+  intro M hM
+  let D := max 1 (max idCap M)
+  have hD : 1 ≤ D := le_max_left _ _
+  have hDpos : 0 < D := zero_lt_one.trans_le hD
+  have hidD : idCap ≤ D := (le_max_left _ _).trans (le_max_right _ _)
+  have hMD : M ≤ D := (le_max_right _ _).trans (le_max_right _ _)
+  refine ⟨(g.factorial : ℝ)*C*D^g,by positivity,?_⟩
+  intro a ha s hs U S hU hSU hSK mark paid mapU markRange e
+  let input := fun x : E n => (x,mark x)
+  let outer := fun z : E n × ℝ => field e (a,z)
+  have idPaid : JetBudget g s U S (id : E n → E n) D := by
+    refine ⟨contDiff_id.contDiffOn,hDpos.le,?_⟩
+    intro j hj x hx
+    exact ((mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ s.property.le hs)).trans
+      (idBound j hj x (hSK hx))).trans hidD
+  have inputPaid : JetBudget g s U S input D :=
+    coordinate_budget_pair hU hSU idPaid (paid.le hMD)
+  have regular (x : E n) (hx : x ∈ U) : ContDiffAt ℝ g outer (input x) := by
+    have whole := ((hfield e).contDiffAt ((hV e).mem_nhds (mapU e hx))).of_le
+      (show (g : ℕ∞ω) ≤ ∞ by simp)
+    exact whole.comp (input x) (contDiffAt_const.prodMk contDiffAt_id)
+  have composed : ContDiffOn ℝ g (outer ∘ input) U :=
+    fun x hx => (regular x hx).comp_contDiffWithinAt x (inputPaid.1 x hx)
+  constructor
+  · change JetBudget g s U S (outer ∘ input) _
+    refine ⟨composed,by positivity,?_⟩
+    intro j hj x hx
+    have estimate := material_comp_at j s outer input x C D
+      ((regular x (hSU hx)).of_le (by exact_mod_cast hj))
+      ((inputPaid.1.contDiffAt (hU.mem_nhds (hSU hx))).of_le (by exact_mod_cast hj))
+      (fun i hi => atGrade e i (hi.trans hj) a ha (input x) ⟨hSK hx,markRange hx⟩)
+      (fun i hi hij => (inputPaid.2.2 i (hij.trans hj) x hx).trans
+        (le_self_pow₀ hD (by omega)))
+    have hfac : (j.factorial : ℝ) ≤ g.factorial := by exact_mod_cast Nat.factorial_le hj
+    exact estimate.trans (mul_le_mul (mul_le_mul_of_nonneg_right hfac hC.le)
+      (pow_le_pow_right₀ hD hj) (pow_nonneg hDpos.le _) (by positivity))
+  · intro x hx
+    simpa only [norm_iteratedFDeriv_zero] using
+      atZero e 0 le_rfl a ha (input x) ⟨hSK hx,markRange hx⟩
+
+/-- A finite atlas of fields may depend nonlinearly on the actual incoming
+pulse length. Its common price is fixed before the later weights, graph,
+carried columns and physical widths. The pulse is evaluated at its own
+width; the compact marked slab and the open field domain are retained. -/
+theorem exists_prepaid_marked_pulse_price_bank {n : ℕ} {Atlas Entry Param Target : Type*}
+    [Finite Atlas] [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Target] [NormedSpace ℝ Target]
+    (k g : ℕ) (Kpar : Set Param) (K Ω : Atlas → Set (E n)) (Kmark : Atlas → Set ℝ)
+    (hpar : IsCompact Kpar) (hK : ∀ l, IsCompact (K l))
+    (hΩ : ∀ l, IsOpen (Ω l)) (hKΩ : ∀ l, K l ⊆ Ω l) (hmark : ∀ l, IsCompact (Kmark l))
+    (field : Atlas → Entry → Param × (E n × ℝ) → Target)
+    (V : Atlas → Entry → Set (Param × (E n × ℝ)))
+    (hV : ∀ l e, IsOpen (V l e)) (hfield : ∀ l e, ContDiffOn ℝ ∞ (field l e) (V l e))
+    (inside : ∀ l e, Kpar ×ˢ (K l ×ˢ Kmark l) ⊆ V l e)
+    (ψ : Atlas → E n → ℝ) (hψ : ∀ l, ContDiffOn ℝ ∞ (ψ l) (Ω l)) :
+    ∃ Q > (0 : ℝ), ∀ w : Atlas → E n → Fin k → ℝ,
+      (∀ l, ContDiffOn ℝ ∞ (w l) (Ω l)) →
+      (∀ l, ∀ x ∈ Ω l, ∀ i, |w l x i| ≤ 1) →
+      ∃ rmax > (0 : ℝ), rmax ≤ 1 ∧ ∀ r₀ : Scale, (r₀ : ℝ) ≤ rmax →
+      ∀ s : Atlas → Scale, (∀ l, (s l : ℝ) ≤ r₀) →
+      ∀ a ∈ Kpar, ∀ (l : Atlas) (U S : Set (E n)),
+      IsOpen U → U ⊆ Ω l → S ⊆ U ∩ K l →
+      ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+        (p : E n → Y) (v : Fin k → E n → Y),
+      (∀ x ∈ U, inner ℝ (p x) (p x) = 1) →
+      (∀ x ∈ U, ∀ i, w l x i ≠ 0 →
+        inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+      let pulse := fun x => ‖PulseWindowAcceleration.acceleration
+        (p x) (w l x) (fun i => v i x) (ψ l x/(s l : ℝ))‖
+      (∀ e, MapsTo (fun x => (a,(x,pulse x))) U (V l e)) → MapsTo pulse S (Kmark l) →
+      ∀ e, JetBudget g (s l) U S (fun x => field l e (a,(x,pulse x))) Q ∧
+        ∀ x ∈ S, ‖field l e (a,(x,pulse x))‖ ≤ Q := by
+  classical
+  letI := Fintype.ofFinite Atlas
+  have lengthPrices (l : Atlas) := exists_parametric_affine_pulse_field_prices
+    (Entry:=Unit) (Param:=Param) (Target:=ℝ) k g Kpar (K l) (Ω l)
+      hpar (hK l) (hΩ l) (hKΩ l) (fun _ _ => 0) (fun _ _ => 1)
+      (fun _ => contDiffOn_const) (fun _ => contDiffOn_const) (ψ l) (hψ l)
+  choose lengthValue lengthValuePos lengthBuy using lengthPrices
+  choose L hL lengthAt using fun l => lengthBuy l 2 (by norm_num)
+  have markedPrices (l : Atlas) := exists_parametric_mark_field_prices g Kpar (K l) (Kmark l)
+    hpar (hK l) (hmark l) (field l) (V l) (hV l) (hfield l) (inside l)
+  choose value hvalue buy using markedPrices
+  choose price hprice fieldAt using fun l => buy l (L l) (hL l).le
+  let Q := 1 + ∑ l, (price l + value l)
+  have chartNN (l : Atlas) : 0 ≤ price l + value l := add_nonneg (hprice l).le (hvalue l).le
+  have positive : 0 < Q := add_pos_of_pos_of_nonneg zero_lt_one
+    (Finset.sum_nonneg fun l _ => chartNN l)
+  have covered (l : Atlas) : price l + value l ≤ Q :=
+    (Finset.single_le_sum (fun i _ => chartNN i) (Finset.mem_univ l)).trans
+      (le_add_of_nonneg_left zero_le_one)
+  have priceCap (l : Atlas) : price l ≤ Q :=
+    (le_add_of_nonneg_right (hvalue l).le).trans (covered l)
+  have valueCap (l : Atlas) : value l ≤ Q :=
+    (le_add_of_nonneg_left (hprice l).le).trans (covered l)
+  refine ⟨Q,positive,?_⟩
+  intro w smooth weight
+  have bounded (l : Atlas) (x : E n) (hx : x ∈ K l) : ‖w l x‖ ≤ 1 := by
+    apply (pi_norm_le_iff_of_nonneg zero_le_one).2
+    intro i
+    simpa only [Real.norm_eq_abs] using weight l x (hKΩ l hx) i
+  obtain ⟨rmax,hrmax,hrmax₁,initial⟩ := exists_initial_material_width g 1 1
+    zero_le_one zero_lt_one K Ω hK hΩ hKΩ w smooth bounded
+  refine ⟨rmax,hrmax,hrmax₁,?_⟩
+  intro r₀ hr₀ s hs a ha l U S hU hUΩ hS Y _ _ p v hp hv pulse mapU slab e
+  have hSU : S ⊆ U := fun _ hx => (hS hx).1
+  have hSK : S ⊆ K l := fun _ hx => (hS hx).2
+  have old : JetBudget g r₀ (Ω l) (K l) (w l) 2 := by
+    simpa only [show (1 : ℝ)+1=2 by norm_num] using (initial r₀ hr₀ l).1
+  have here : JetBudget g r₀ U S (w l) 2 :=
+    ⟨old.1.mono hUΩ,old.2.1,fun j hj x hx => old.2.2 j hj x (hSK hx)⟩
+  have paidPulse : JetBudget g (s l) U S pulse (L l) := by
+    simpa only [zero_add,sub_zero,smul_eq_mul,mul_one] using
+      (lengthAt l a ha (s l) r₀ (hs l) (hr₀.trans hrmax₁) U S
+        hU hUΩ hSU hSK Y (w l) p v here hp
+        (fun x hx i => weight l x (hUΩ hx) i) hv ()).1
+  have result := fieldAt l a ha (s l) ((hs l).trans (hr₀.trans hrmax₁))
+    U S hU hSU hSK pulse paidPulse mapU slab e
+  exact ⟨result.1.le (priceCap l),fun x hx => (result.2 x hx).trans (valueCap l)⟩
+
+end CriticalEmbedding.Installation.FiniteInstallationFamily
+end
