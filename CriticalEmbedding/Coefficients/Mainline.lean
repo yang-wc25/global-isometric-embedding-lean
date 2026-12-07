@@ -156,6 +156,14 @@ import CriticalEmbedding.Coefficients.NativeTerminalWindow
 import CriticalEmbedding.Coefficients.FixedNormalParameterChart
 import CriticalEmbedding.Coefficients.MovedAngularVariation
 import CriticalEmbedding.Coefficients.NativeTerminalElection
+import CriticalEmbedding.Coefficients.NativeHeldHomotopy
+import CriticalEmbedding.Coefficients.NativeHeldKernelTransport
+import CriticalEmbedding.Coefficients.OriginalPrimitiveFrames
+import CriticalEmbedding.Coefficients.FixedSlowCompression
+import CriticalEmbedding.Coefficients.OriginalSlowCompression
+import CriticalEmbedding.Coefficients.SlowCompressionPersistence
+import CriticalEmbedding.Coefficients.MovedTwoMarkRank
+import CriticalEmbedding.Coefficients.NativeKernelJetWindows
 
 /-!
 # Coefficients mainline exports
@@ -314,7 +322,8 @@ The original quotient stress maps injectively into symmetric bilinear
 forms on the cotangent fiber; this identifies all kernel, residual and
 directional subspaces without changing their readings. The metric
 orthogonal lift supplies a smooth stable comparison through the original
-stress bundle. Cancellation of the stable summand is a later obligation.
+stress bundle. The explicit full-rank connecting path below provides
+the additional data needed to remove its stable summand.
 The actual terminal Fourier table uses the same master slow map and
 integer rows. Changing its normal coefficients by the reference sphere
 family preserves the installed energy and the exact four-part mean.
@@ -330,7 +339,18 @@ identify the full held and optional residual operators in one material
 frame. Normal coefficient derivatives are computed at every parameter
 of the original sphere chart. One early normal ball therefore supplies
 the full mixed angular rank and exact terminal Fourier mean on the same
-later coefficient window. An explicit short-step line cancellation is
-available; constructing a global full-rank connecting homotopy remains
-separate from the stable comparison itself.
+later coefficient window. Finite original stress probes produce one
+global full-rank connecting homotopy, preserving its endpoint collars.
+A finite subdivision then gives an actual smooth kernel comparison
+with the frozen original kernel, removing the full stable summand.
+Primitive coordinates in each moving frame retain the original
+masked rows, harmonic residual and normal-sphere variation. Fixed slow
+points admit good normal parameters for every angle, and compact slow
+sets admit finitely many open buffers with locally constant choices.
+These local choices do not yet constitute a global continuous choice.
+The same moved normal parameter pays the two distinct-mark rank tests.
+On finite compact material and angle buffers, the actual kernel frames
+and masked rows have all finite derivative prices at fixed positive
+coupling. Their original metric floor and all marked-subtable spans
+hold at every physical point of those same frames.
 -/
