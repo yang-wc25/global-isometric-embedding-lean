@@ -83,14 +83,13 @@ private theorem effective_original_line (pos : 0 < n) (w : CharacterNumbers n U 
 private theorem mul_col (G : Matrix (Fin a) (Fin n) ℝ) {J : Type*} (P : Matrix (Fin n) J ℝ) (j : J) :
     (G*P).col j = G.mulVec (P.col j) := rfl
 
-/-- Material realization of all score coordinates. This uses the actual
-cutoffs only through smoothness, nonnegativity and pairwise disjoint old
-supports. No new critical-set hypothesis is imposed on the chosen rows. -/
-theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
+/-- Every projected ordered material first agrees with the actual
+globally rewritten potential, including the value term from each cutoff. -/
+theorem effective_issued_first (pos : 0 < n)
     (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
     (w : CharacterNumbers n U V (Bank n)) (l r : Fin 2 → Triples n → ℝ)
     (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
-    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
+    (c : Edge (oldIncidence pos) → ℝ) (name : Fin q ≃ FullPositions n pos I₀)
     (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hρ : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ l))
     (hnρ : ∀ l y, 0 ≤ ρ l y) (hd : ∀ j k, j ≠ k → Disjoint (tsupport (ρ j)) (tsupport (ρ k)))
     (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hnθ : ∀ a y, 0 ≤ θ a y)
@@ -106,10 +105,9 @@ theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
     let Y := plane*(P.submatrix id e)
     let G := characterPhysicalFields w (fun i => raw (.inl i))
     let F := scalar layout c G ρ (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j))))
-    (∀ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)), ∀ Z : Matrix (Fin v) (Fin v) ℝ,
-      Z.IsSymm → (∀ i j, j ∉ g.val i → Z i j = 0) → Y*Z*Y.transpose = 0 → Z.rank ≤ 2) →
-      issuedScoreKernelBound (I := I) name F (fun j => G (.inl (.inl j))) x b plane := by
-  intro o en layout names atoms eff P Y G F htest
+    ∀ j : Fin q, Y.mulVec (rewrittenScoreFirst pos e layout en c name o j) =
+      plane.mulVec (fun k => intrinsicScalarFirst (I := I) (F (name j)) x (b k)) := by
+  intro o en layout names atoms eff P Y G F
   let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
   let supp := fun j => raw (.inr (.inl j))
   let bank := fun a j => raw (.inr (.inr (a,j)))
@@ -141,6 +139,38 @@ theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
     · exact congrArg (fun z => z*reduced j i) (congrFun (hcol i hi) k)
     · have hz : reduced j i = 0 := first_zero_outside_live layout en (keptScale c o) _ i hi
       rw [hz,mul_zero,mul_zero]
+  exact hold
+
+/-- Material realization of all score coordinates. This uses the actual
+cutoffs only through smoothness, nonnegativity and pairwise disjoint old
+supports. No new critical-set hypothesis is imposed on the chosen rows. -/
+theorem issued_score_bound_of_effective_test (pos : 0 < n) (hn : 9 ≤ n)
+    (e : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (w : CharacterNumbers n U V (Bank n)) (l r : Fin 2 → Triples n → ℝ)
+    (hl : ∀ a j, l a j ≠ 0) (hr : ∀ a j, r a j ≠ 0)
+    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ j, c j ≠ 0) (name : Fin q ≃ FullPositions n pos I₀)
+    (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ) (hρ : ∀ l, ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ l))
+    (hnρ : ∀ l y, 0 ≤ ρ l y) (hd : ∀ j k, j ≠ k → Disjoint (tsupport (ρ j)) (tsupport (ρ k)))
+    (hθ : ∀ a, ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ a)) (hnθ : ∀ a y, 0 ≤ θ a y)
+    (raw : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hraw : ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (raw i))
+    (x : M) (b : Module.Basis (Fin n) ℝ (TangentSpace I x)) (plane : Matrix (Fin a) (Fin n) ℝ) :
+    let o := activeLine ρ x
+    let en a := θ a x = 0
+    let layout := fun a => namedLayout (count n) (colors n) (l a) (r a) (hl a) (hr a)
+    let names := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U) (Q := Quints n) (T := Triples n)
+    let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ (activeSupply o (fun a => ¬ en a)) raw
+    let eff := characterPhysicalFields w (fun i => atoms (names i))
+    let P := basisFirstMatrix b (fun j => intrinsicScalarFirst (I := I) (eff j) x)
+    let Y := plane*(P.submatrix id e)
+    let G := characterPhysicalFields w (fun i => raw (.inl i))
+    let F := scalar layout c G ρ (fun j => raw (.inr (.inl j))) θ (fun a j => raw (.inr (.inr (a,j))))
+    (∀ g : SparseStarMenu n v 6000000000 (extendedDegree (oldDegree n)), ∀ Z : Matrix (Fin v) (Fin v) ℝ,
+      Z.IsSymm → (∀ i j, j ∉ g.val i → Z i j = 0) → Y*Z*Y.transpose = 0 → Z.rank ≤ 2) →
+      issuedScoreKernelBound (I := I) name F (fun j => G (.inl (.inl j))) x b plane := by
+  intro o en layout names atoms eff P Y G F htest
+  let read := rewrittenScoreFirst pos e layout en c name o
+  have hold := effective_issued_first pos e w l r hl hr c name ρ θ hρ hnρ hd hθ hnθ raw hraw x b plane
+  dsimp only at hold
   have hopt (j : OldLine n) : Y.col (e.symm (.inl (.inl j))) =
       plane.mulVec (fun k => intrinsicScalarFirst (I := I) (G (.inl (.inl j))) x (b k)) := by
     change (plane*(P.submatrix id e)).col _ = _

@@ -151,6 +151,56 @@ theorem continuous_materialCoefficientTable {W : Type*} [TopologicalSpace W]
   have h := (hA.matrix_mul (hF k)).matrix_mul hA.matrix_transpose
   exact (continuous_apply j).comp ((continuous_apply i).comp h)
 
+/-- Compactness preserves a bound on the actual relation dimension. The
+seed estimate may be proved using different sparse charts at each point. -/
+theorem compactAllPlanes_relationDimensionWindow
+    (K : Set X) (hK : IsCompact K) (w₀ : P)
+    (A : P × X → Matrix (Fin n) (Fin v) ℂ) (hA : Continuous A)
+    (F : P × X → (Fin m → ℂ) →ₗ[ℂ] Matrix (Fin v) (Fin v) ℂ)
+    (hF : ∀ j, Continuous (fun y => F y (Pi.single j 1)))
+    (loss : ℕ)
+    (hseed : ∀ x ∈ K, ∀ H : Matrix (Fin a) (Fin n) ℂ, H.rank = a →
+      Module.finrank ℂ (materialCoefficientTable (H*A (w₀,x)) (F (w₀,x))).mulVecLin.ker ≤ loss) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ w ∈ closedBall w₀ δ, ∀ x ∈ K,
+      ∀ H : Matrix (Fin a) (Fin n) ℂ, H.rank = a →
+        Module.finrank ℂ (materialCoefficientTable (H*A (w,x)) (F (w,x))).mulVecLin.ker ≤ loss := by
+  let Z := X × Matrix (Fin a) (Fin (n-a)) ℂ
+  let K' := K ×ˢ materialGraphCube a (n-a)
+  let e := fun j : Fin a ↪ Fin n => (completeFirstPivot j).choose
+  let base := fun z : P × Z => (z.1,z.2.1)
+  let sample := fun (j : Fin a ↪ Fin n) (z : P × Z) => materialGraphPlane (e j) z.2.2 * A (base z)
+  let table := fun (j : Fin a ↪ Fin n) (z : P × Z) => materialCoefficientTable (sample j z) (F (base z))
+  let V := fun j : Fin a ↪ Fin n => {y : P × Z | m-loss ≤ (table j y).rank}
+  have hbase : Continuous base := continuous_fst.prodMk (continuous_fst.comp continuous_snd)
+  have hop (j : Fin a ↪ Fin n) : IsOpen (V j) := by
+    have hg := (contDiff_complexGraph (e j)).continuous.comp (continuous_snd.comp (continuous_snd :
+      Continuous (fun z : P × Z => z.2)))
+    have hs : Continuous (sample j) := hg.matrix_mul (hA.comp hbase)
+    exact rectangularRankLowerOpen _ (continuous_materialCoefficientTable _ hs _ (fun t => (hF t).comp hbase)) _
+  have h₀ (j : Fin a ↪ Fin n) (z : Z) (hz : z ∈ K') : (w₀,z) ∈ V j := by
+    let H := materialGraphPlane (e j) z.2
+    have hh := hseed z.1 hz.1 H (materialGraphPlane_fullRank _ _)
+    have hdim := (materialCoefficientTable (H*A (w₀,z.1)) (F (w₀,z.1))).mulVecLin.finrank_range_add_finrank_ker
+    change (materialCoefficientTable (H*A (w₀,z.1)) (F (w₀,z.1))).rank + _ = _ at hdim
+    rw [Module.finrank_fin_fun] at hdim
+    change m-loss ≤ (materialCoefficientTable (H*A (w₀,z.1)) (F (w₀,z.1))).rank
+    omega
+  obtain ⟨δ,hδ,hball⟩ := compactChartParameterNeighborhood K' (hK.prod (isCompact_materialGraphCube _ _))
+    V hop w₀ h₀
+  refine ⟨δ,hδ,?_⟩
+  intro w hw x hx H hH
+  obtain ⟨j,T,hT,hB,hbasis⟩ := boundedMaterialGraphCover H hH
+  let G := materialGraphPlane (e j) T
+  let B := H.submatrix id j
+  have hr := hball j (show (w,(x,T)) ∈ closedBall w₀ δ ×ˢ K' from ⟨hw,hx,hT⟩)
+  change m-loss ≤ (materialCoefficientTable (G*A (w,x)) (F (w,x))).rank at hr
+  have heq := materialCoefficientTable_changeOfBasis B hB G (A (w,x)) (F (w,x))
+  have hn := (materialCoefficientTable (G*A (w,x)) (F (w,x))).mulVecLin.finrank_range_add_finrank_ker
+  change (materialCoefficientTable (G*A (w,x)) (F (w,x))).rank + _ = _ at hn
+  rw [Module.finrank_fin_fun] at hn
+  rw [hbasis,heq]
+  omega
+
 /-- A single parameter ball works simultaneously on all complex material
 planes and a compact spatial/auxiliary host. Baseline formal ranks give
 the kernel dimension of the actual named table before the ball is taken. -/
@@ -168,39 +218,10 @@ theorem compactAllPlanes_sparseRelationWindow
     ∃ δ : ℝ, 0 < δ ∧ ∀ w ∈ closedBall w₀ δ, ∀ x ∈ K,
       ∀ H : Matrix (Fin a) (Fin n) ℂ, H.rank = a →
         Module.finrank ℂ (materialCoefficientTable (H*A (w,x)) (F (w,x))).mulVecLin.ker ≤ 16*(Δ+1) := by
-  let Z := X × Matrix (Fin a) (Fin (n-a)) ℂ
-  let K' := K ×ˢ materialGraphCube a (n-a)
-  let e := fun j : Fin a ↪ Fin n => (completeFirstPivot j).choose
-  let base := fun z : P × Z => (z.1,z.2.1)
-  let sample := fun (j : Fin a ↪ Fin n) (z : P × Z) => materialGraphPlane (e j) z.2.2 * A (base z)
-  let table := fun (j : Fin a ↪ Fin n) (z : P × Z) => materialCoefficientTable (sample j z) (F (base z))
-  let V := fun j : Fin a ↪ Fin n => {y : P × Z | m-16*(Δ+1) ≤ (table j y).rank}
-  have hbase : Continuous base := continuous_fst.prodMk (continuous_fst.comp continuous_snd)
-  have hop (j : Fin a ↪ Fin n) : IsOpen (V j) := by
-    have hg := (contDiff_complexGraph (e j)).continuous.comp (continuous_snd.comp (continuous_snd :
-      Continuous (fun z : P × Z => z.2)))
-    have hs : Continuous (sample j) := hg.matrix_mul (hA.comp hbase)
-    exact rectangularRankLowerOpen _ (continuous_materialCoefficientTable _ hs _ (fun t => (hF t).comp hbase)) _
-  have h₀ (j : Fin a ↪ Fin n) (z : Z) (hz : z ∈ K') : (w₀,z) ∈ V j := by
-    let H := materialGraphPlane (e j) z.2
-    have hh := hseed z.1 hz.1 H (materialGraphPlane_fullRank _ _)
-    exact (actualSparseRelationDimension (H*A (w₀,z.1)) (F (w₀,z.1)) (he _ hz.1)
-      star Δ hdeg (hsym _ hz.1) (hsupp _ hz.1) hh).2
-  obtain ⟨δ,hδ,hball⟩ := compactChartParameterNeighborhood K' (hK.prod (isCompact_materialGraphCube _ _))
-    V hop w₀ h₀
-  refine ⟨δ,hδ,?_⟩
-  intro w hw x hx H hH
-  obtain ⟨j,T,hT,hB,hbasis⟩ := boundedMaterialGraphCover H hH
-  let G := materialGraphPlane (e j) T
-  let B := H.submatrix id j
-  have hr := hball j (show (w,(x,T)) ∈ closedBall w₀ δ ×ˢ K' from ⟨hw,hx,hT⟩)
-  change m-16*(Δ+1) ≤ (materialCoefficientTable (G*A (w,x)) (F (w,x))).rank at hr
-  have heq := materialCoefficientTable_changeOfBasis B hB G (A (w,x)) (F (w,x))
-  have hn := (materialCoefficientTable (G*A (w,x)) (F (w,x))).mulVecLin.finrank_range_add_finrank_ker
-  change (materialCoefficientTable (G*A (w,x)) (F (w,x))).rank + _ = _ at hn
-  rw [Module.finrank_fin_fun] at hn
-  rw [hbasis,heq]
-  omega
+  apply compactAllPlanes_relationDimensionWindow K hK w₀ A hA F hF
+  intro x hx H hH
+  exact (actualSparseRelationDimension (H*A (w₀,x)) (F (w₀,x)) (he x hx)
+    star Δ hdeg (hsym x hx) (hsupp x hx) (hseed x hx H hH)).1
 
 end CompactWindow
 

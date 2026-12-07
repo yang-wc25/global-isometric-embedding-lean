@@ -134,6 +134,11 @@ import CriticalEmbedding.Coefficients.NativeAngularReadings
 import CriticalEmbedding.Coefficients.NativeGammaKernel
 import CriticalEmbedding.Coefficients.NativeRewrittenSeed
 import CriticalEmbedding.Coefficients.NativeNormalEnergySeed
+import CriticalEmbedding.Coefficients.RewrittenInitialKernelWindow
+import CriticalEmbedding.Coefficients.RewrittenDirectionBound
+import CriticalEmbedding.Coefficients.NativeRewrittenDirectionSeed
+import CriticalEmbedding.Coefficients.NativeHeldKernelCharts
+import CriticalEmbedding.Coefficients.NormalCoefficientParameters
 
 /-!
 # Coefficients mainline exports
@@ -274,4 +279,13 @@ the true coupled master independence into surjectivity of the original
 held map and its exact kernel dimension 2n-1. Angular variation uses
 the same integer characters on the original torus, and the strengthened
 seed keeps these conclusions together with both inertia bounds.
+The actual restricted initial rows now have one compact all-plane
+numerical neighborhood, including the moved-edge diagonals, and the
+same integer candidate inherits that relation bound and the real
+chronological prefixes. Their direct combination gives the absolute
+C04 one- and two-direction bounds on the restored scalar firsts and
+on every held stack retaining those squares. Original held-kernel
+charts use the actual solved tensor rows. The finite normal coefficient
+parameter family preserves the same reference immersion and its unit
+energy normalization while providing the true first variations.
 -/
