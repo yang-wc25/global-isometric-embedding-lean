@@ -251,7 +251,7 @@ private theorem smooth_vertical_injection {P Z Y : Type*}
     R.continuousAt.comp ((smooth.contDiffAt (op.mem_nhds inside)).continuousAt_fderiv (by simp))
   have ini : Injective (R (fderiv ℝ S q)) := eq q inside ▸ inject
   filter_upwards [op.mem_nhds inside,h (ContinuousLinearMap.isOpen_injective.mem_nhds ini)] with p hp hi
-  exact ⟨hp,eq p hp ▸ hi⟩
+  exact ⟨hp,(eq p hp).symm ▸ hi⟩
 
 /-- Remaining parameters in one actual product-of-spheres chart form
 a neighborhood, including when the center has no original marked root. -/
