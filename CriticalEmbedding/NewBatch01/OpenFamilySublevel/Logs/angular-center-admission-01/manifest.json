@@ -1,0 +1,49 @@
+{
+  "schema": "b01-text-checkpoint-v1",
+  "owned_scope": "CriticalEmbedding/NewBatch01/OpenFamilySublevel/",
+  "comparison_baseline": "4b9c42699ed2865d54b6d3bda33b28c3c757e3df",
+  "files_excluding_this_manifest": {
+    "AngularCenterAdmission.md": {
+      "bytes": 7035,
+      "git_blob": "3f26d131e526de3abb85892bbdf535b6518898cd",
+      "sha256": "642b667c0586954830038b9c4dd488135c3c00ece6b8e4c94e20831216df8fd8"
+    },
+    "BLUEPRINT.md": {
+      "bytes": 23733,
+      "git_blob": "9ffa306391cf0d22c1e18aa36283cc7b546867e7",
+      "sha256": "0b7c61ac63e3aff14b544198c27200a96a713e88b26fa4e3a1dfe147e9cf438d"
+    },
+    "Logs/angular-center-admission-01/README.md": {
+      "bytes": 3670,
+      "git_blob": "9f86db89dd15e2ee6da84b97b40b3f9c97ed3b1d",
+      "sha256": "756fd325ac285220e4a7933ebe29f70cef2bd3313e2f2836aecafa4e5ea2d8aa"
+    },
+    "Logs/angular-center-admission-01/fd-fixture-evidence.json": {
+      "bytes": 34993,
+      "git_blob": "d0c1b0f319c23068b0f1ac538bf640fa85fbadf6",
+      "sha256": "f0eea54f39d3755a4eaec372cf3f8e33d8279d3da79c9d1b4a0b56ccd089c9d2"
+    },
+    "Logs/angular-center-admission-01/math-evidence.json": {
+      "bytes": 25170,
+      "git_blob": "0bb34bacd5fb1bae4963a0e979562e5727805ebe",
+      "sha256": "d979c3c5e676d85ff65341f4aead948022d01765ccb447fdaa8aa5192aefbf85"
+    },
+    "dag.json": {
+      "bytes": 32620,
+      "git_blob": "ca1d79ca5c710a587750aa9567896856cddf7d17",
+      "sha256": "db8ee9dca2cd3029b1f2e5876c1cff2594470572e9b2983ff537fe877e16805f"
+    }
+  },
+  "math_evidence": {
+    "members": 4,
+    "bytes": 23329
+  },
+  "private_fixture_evidence": {
+    "members": 8,
+    "bytes": 29760
+  },
+  "canonical_Lean_changes": 0,
+  "new_claims": 0,
+  "new_native_acceptances": 0,
+  "Theorem1": "OPEN"
+}

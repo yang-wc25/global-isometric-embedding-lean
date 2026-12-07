@@ -647,5 +647,30 @@
     },
     "original_26_nodes_unchanged": true,
     "Theorem1": "OPEN"
+  },
+  "angular_center_admission_checkpoint": {
+    "status": "REVIEWED_EXISTING_INTERFACE_APPLICATION_ONLY",
+    "note": "AngularCenterAdmission.md",
+    "mathematical_evidence": "Logs/angular-center-admission-01/math-evidence.json",
+    "private_descriptor_evidence": "Logs/angular-center-admission-01/fd-fixture-evidence.json",
+    "remaining_owner_inputs": {
+      "original_6": "Same positive-opening ordinary curve, material/frame/simple-root identities and physical scalar germ; actual angular transversality.",
+      "original_7": "Installed comparison records belong to the admitted material neighborhood on the same host.",
+      "original_8": "Actual joint sampling law and finite-to-infinite sampled inequalities."
+    },
+    "fixed_target_rule": "A previously elected alpha is preserved; a reference hit alone does not imply material continuation.",
+    "private_fixture": {
+      "actual_scope": "One bwrap/Python private-lock experiment; root actual tool exit 0, positive exit 0, extra-descriptor child rejection exit 76.",
+      "Lean_Lake_commands": 0,
+      "original_shared_lock_operations": 0,
+      "production_compiler_qualification": false
+    },
+    "new_claims": 0,
+    "new_Lean_sources": 0,
+    "new_public_names": 0,
+    "new_native_acceptances": 0,
+    "preserved_prior_graph_nodes": 26,
+    "old_session_43228": "UNKNOWN",
+    "Theorem1": "OPEN"
   }
 }
