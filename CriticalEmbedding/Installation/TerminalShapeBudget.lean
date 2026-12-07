@@ -395,7 +395,7 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
       (E₀ ∘ pt) (F₀ ∘ pt) (k⁻¹^2)) O
     exact (contDiffOn_const.mul haO).smul ((hθ.cos.smul heO).add (hθ.sin.smul hpO))
 
-theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → Xₘ → ℝ)
+private theorem packet_hessian_and_position_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → Xₘ → ℝ)
     (K Ω : Set Xₘ) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
     (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (M P R : ℝ) (hM : 0 ≤ M) (hP : 0 ≤ P) (hR : 0 ≤ R) :
     ∃ B > (0:ℝ), ∀ (p : MainPacket pReg pIdx pN pF pD) (pr : PacketPrices pIdx)
@@ -406,7 +406,8 @@ theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
       JetBudget J nativeScale O S
         (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y - packetAcceleration p c s y) (B*t) ∧
       JetBudget J nativeScale O S (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y) B ∧
-      ContDiffOn ℝ (J+2 : ℕ) (p.position c s) O := by
+      ContDiffOn ℝ (J+2 : ℕ) (p.position c s) O ∧
+      JetBudget (J+2) nativeScale O S (p.position c s) B := by
   classical
   have mode (a : pIdx × Fin 2) := one_mode_shape_price
     (pReg := pReg) (pD := pD) (pF := pF) J φ K Ω hK hΩ hKΩ hφ M P R hM hP hR a
@@ -466,11 +467,30 @@ theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
     shape_sum_price hO hSO term (fun i => posCap i * M * P * R) each
   have dreg : ContDiffOn ℝ (J+1 : ℕ) (fderiv ℝ (p.position c s)) O :=
     posJB.1.fderiv_of_isOpen hO (by norm_num [Nat.cast_add,add_assoc])
-  refine ⟨JetBudget.le (b := 1+A+L) (a := L) ?_ (by linarith), posJB.1⟩
+  refine ⟨JetBudget.le (b := 1+A+L) (a := L) ?_ (by linarith), posJB.1, posJB.le (by linarith)⟩
   refine ⟨dreg.fderiv_of_isOpen hO (by simp), hL, ?_⟩
   intro j hj' y hy
   simp only [one_pow,one_mul,norm_iteratedFDeriv_fderiv]
   simpa only [one_pow,one_mul] using posJB.2.2 (j+2) (by omega) y hy
+
+theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx → Xₘ → ℝ)
+    (K Ω : Set Xₘ) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (M P R : ℝ) (hM : 0 ≤ M) (hP : 0 ≤ P) (hR : 0 ≤ R) :
+    ∃ B > (0:ℝ), ∀ (p : MainPacket pReg pIdx pN pF pD) (pr : PacketPrices pIdx)
+      (c : Xₘ) (s : Scale) (O S : Set Xₘ) (t : ℝ), p.phase = φ → IsOpen O → S ⊆ O →
+      MapsTo (fun y : Xₘ => c+(s:ℝ) • y) O Ω → MapsTo (fun y : Xₘ => c+(s:ℝ) • y) S K →
+      (s:ℝ) ≤ t → 0 ≤ t → t ≤ 1 → pr.Valid p (J+1) Ω S c s t →
+      (∀ i, pr.mask i ≤ M ∧ pr.transport i ≤ P ∧ pr.accel i ≤ R) →
+      JetBudget J nativeScale O S
+        (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y - packetAcceleration p c s y) (B*t) ∧
+      JetBudget J nativeScale O S (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y) B ∧
+      ContDiffOn ℝ (J+2 : ℕ) (p.position c s) O := by
+  obtain ⟨B,hB,use⟩ := packet_hessian_and_position_prices (pD:=pD) (pF:=pF) (pReg:=pReg)
+    J φ K Ω hK hΩ hKΩ hφ M P R hM hP hR
+  refine ⟨B,hB,?_⟩
+  intro p pr c s O S t ph hO hSO hmat hobs hs ht ht₁ valid caps
+  obtain ⟨rem,hess,reg,_⟩ := use p pr c s O S t ph hO hSO hmat hobs hs ht ht₁ valid caps
+  exact ⟨rem,hess,reg⟩
 
 end PacketHessian
 
@@ -997,6 +1017,98 @@ structure ShapeInputs [Fintype ι] [Fintype κ] [Fintype G]
     (fun y => w.μ⁻¹ • readTensor (frame.rowReader w.C i y) (fderiv ℝ (fderiv ℝ w.old) y) -
       frame.rowModel w.C i w.point y) (w.eOld*rowCost i)
   rowCost_le : ∑ i, rowCost i ≤ p.oldRows
+
+/-- A cap on the finite occurrence inventory precedes the choice of the
+shape prices. Those history-wide prices then buy first jets of each of the
+three actual terminal positions, before the choice of window and width. -/
+theorem exists_window_low_order_position_prices [Fintype ι] [Fintype κ] [Fintype G]
+    (J : ℕ) (φ : ι → EuclideanSpace ℝ (Fin n) → ℝ)
+    (ψ : MainPacket.Event ι d → EuclideanSpace ℝ (Fin n) → ℝ)
+    (initial : MainPacket.Event ι d → ℝ) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (hφ : ∀ i, ContDiffOn ℝ ∞ (φ i) Ω) (hψ : ∀ o, ContDiffOn ℝ ∞ (ψ o) Ω)
+    (hi : ∀ o, 0 ≤ initial o) :
+    ∃ cap ≥ (0:ℝ), ∀ p : ShapePrices, ∃ Hmain > (0:ℝ), ∃ Htan > (0:ℝ),
+    ∀ (w : Window Reg ι κ G n d N) (frame : OldFrame n N q),
+      w.main.phase = φ → w.main.eventPhase = ψ → ShapeInputs J K Ω initial p w frame →
+      JetBudget 1 nativeScale w.domain w.observations (w.main.position w.center w.scale) Hmain ∧
+      JetBudget 1 nativeScale w.domain w.observations (packetPosition Finset.univ w.b w.donorColumn)
+        (2*cap*(1+(p.column:ℝ))) ∧
+      JetBudget 1 nativeScale w.domain w.observations (w.tangent.position w.center w.scale) Htan := by
+  classical
+  obtain ⟨price,hprice,buy⟩ := buy_slots J ψ initial K Ω hK hΩ hKΩ hψ hi
+  let cap := ∑ o : MainPacket.Event ι d, ∑ _g : G, (5:ℝ)*price o
+  have hcap : 0 ≤ cap := Finset.sum_nonneg fun o _ =>
+    Finset.sum_nonneg fun _ _ => mul_nonneg (by norm_num) (hprice o).le
+  refine ⟨cap,hcap,?_⟩
+  intro p
+  obtain ⟨Hm,hm,main⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=d)
+    (pReg:=Reg) J φ K Ω hK hΩ hKΩ hφ p.mainMask p.mainTransport p.mainAccel
+    p.mainMask.coe_nonneg p.mainTransport.coe_nonneg p.mainAccel.coe_nonneg
+  obtain ⟨Ht,ht,tan⟩ := packet_hessian_and_position_prices (pD:=N) (pF:=n)
+    (pReg:=Reg) J ψ K Ω hK hΩ hKΩ hψ p.tangMask p.tangTransport p.tangAccel
+    p.tangMask.coe_nonneg p.tangTransport.coe_nonneg p.tangAccel.coe_nonneg
+  refine ⟨Hm,hm,Ht,ht,?_⟩
+  intro w frame ph pe h
+  let v := h.valid
+  let O := w.domain
+  let S := w.observations
+  let B := w.plan.donorPrice price
+  let Wcol := 1+(p.column:ℝ)
+  have hW : 0 ≤ Wcol := add_nonneg zero_le_one p.column.coe_nonneg
+  have hs_t : (w.scale:ℝ) ≤ w.t := by
+    rw [h.ratio]
+    exact (le_div_iff₀ h.previousWidth.property).mpr
+      (mul_le_of_le_one_right w.scale.property.le h.width_le_one)
+  have first {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {f : EuclideanSpace ℝ (Fin n) → Y} {L : ℝ}
+      (b : JetBudget (J+2) nativeScale O S f L) : JetBudget 1 nativeScale O S f L :=
+    ⟨b.1.of_le (by exact_mod_cast (show 1 ≤ J+2 by omega)), b.2.1,
+      fun j hj x hx => b.2.2 j (by omega) x hx⟩
+  have mpos := main w.main w.mainPrices w.center w.scale O S w.t
+    ph v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularMain h.mainBound
+  have tp : w.tangent.phase = ψ := pe
+  have tpos := tan w.tangent w.tangentPrices w.center w.scale O S w.t
+    tp v.openDomain v.observed v.material v.compactMaterial hs_t v.t_nonneg v.t_le v.regularTangent h.tangentBound
+  refine ⟨first mpos.2.2.2,?_,first tpos.2.2.2⟩
+  have donor (j : κ) : JetBudget (J+2) nativeScale O S (w.b j) (B j) := by
+    apply budget_site w.plan v.openDomain v.observed (w.main.amplitude w.receiverSize)
+      (fun o => w.main.carrier o w.center w.scale) w.point price j
+    intro e
+    have slot := buy e.1 (w.plan.slowCharge (w.main.amplitude w.receiverSize) e)
+      (MainPacket.eventSine e.1) (w.amplitudePrice e) (w.amplitudeWidth e)
+      w.center w.scale O S (v.positiveAmplitudePrice e) v.scale_le (v.amplitudeRatio e)
+      v.openDomain v.observed v.material v.compactMaterial (v.regularAmplitude e)
+      (v.boundedAmplitude e) (v.slowAmplitude e)
+    rw [← pe] at slot
+    exact slot
+  have col (j : κ) : JetBudget 1 nativeScale O S (w.donorColumn j) Wcol := by
+    refine ⟨(v.regularDonor j).of_le (by exact_mod_cast (show 1 ≤ J+1+1 by omega)),hW,?_⟩
+    intro i hi x hx
+    cases i with
+    | zero =>
+      simp only [pow_zero,one_mul,norm_iteratedFDeriv_zero]
+      exact (v.donorUnit j x hx).trans (le_add_of_nonneg_right p.column.coe_nonneg)
+    | succ i =>
+      have bound := (v.slowColumn j).2 i (by omega) x hx
+      have comp := mul_le_of_le_one_left (v.nonnegColumn j) v.t_le
+      have cost : w.t*w.columnPrice j ≤ Wcol :=
+        comp.trans ((h.colBound j).trans (le_add_of_nonneg_left zero_le_one))
+      simpa only [nativeScale,one_pow,one_mul] using bound.trans cost
+  have term (j : κ) := JetBudget.smul v.openDomain v.observed (first (donor j)) (col j)
+  have packet : JetBudget 1 nativeScale O S (packetPosition Finset.univ w.b w.donorColumn)
+      (∑ j : κ, (2:ℝ)^1*B j*Wcol) :=
+    shape_sum_price v.openDomain v.observed (fun j y => w.b j y • w.donorColumn j y)
+      (fun j => (2:ℝ)^1*B j*Wcol) term
+  apply packet.le
+  calc
+    (∑ j : κ, (2:ℝ)^1*B j*Wcol) = (∑ j : κ, B j)*(2*Wcol) := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    _ ≤ cap*(2*Wcol) := mul_le_mul_of_nonneg_right
+      (budget_cap w.plan price fun o => (hprice o).le) (mul_nonneg (by norm_num) hW)
+    _ = 2*cap*(1+(p.column:ℝ)) := by dsimp only [Wcol]; ring
 
 private theorem reader_on_payer [Fintype ι] [Fintype κ] [Fintype G]
     {J : ℕ} {K Ω : Set D} {initial : MainPacket.Event ι d → ℝ} {p : ShapePrices}
