@@ -1,0 +1,75 @@
+$ lake build CriticalEmbedding.NewBatch10.SectionZeroDerivative
+[exit=0 duration=7.83s]
+⚠ [2586/2586] Built CriticalEmbedding.NewBatch10.SectionZeroDerivative (5.1s)
+info: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:86:0: 'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:155:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:190:58: This simp argument is unused:
+  LinearMap.inl_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inr_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean:191:8: This simp argument is unused:
+  LinearMap.inr_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.toMatrix_apply, LinearMap.comp_apply, LinearMap.prodMap_apply, Module.Basis.prod_apply,
+    LinearMap.inl_apply, C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (2586 jobs).
+
+
+$ lake env lean /content/axiom_query.lean
+[exit=0 duration=3.67s]
+@CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {EB : Type u_2} [inst_1 : NormedAddCommGroup EB] [inst_2 : NormedSpace 𝕜 EB] {HB : Type u_3}
+  [inst_3 : TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {B : Type u_4} [inst_4 : TopologicalSpace B]
+  [inst_5 : ChartedSpace HB B] {F : Type u_5} [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace 𝕜 F]
+  {E : B → Type u_6} [inst_8 : (b : B) → AddCommMonoid (E b)] [inst_9 : (b : B) → Module 𝕜 (E b)]
+  [inst_10 : (b : B) → TopologicalSpace (E b)] [inst_11 : TopologicalSpace (Bundle.TotalSpace F E)]
+  [inst_12 : FiberBundle F E] [inst_13 : VectorBundle 𝕜 F E] [ContMDiffVectorBundle 1 F E I]
+  (e e' : Bundle.Trivialization F Bundle.TotalSpace.proj) [inst_15 : MemTrivializationAtlas e]
+  [inst_16 : MemTrivializationAtlas e'] (s : (b : B) → E b) {x : B},
+  x ∈ e.baseSet →
+    x ∈ e'.baseSet →
+      s x = 0 →
+        (MDiffAt fun b => ⟨b, s b⟩) x →
+          Bundle.Trivialization.symmL 𝕜 e x ∘SL (d% fun b => (↑e ⟨b, s b⟩).2) x =
+            Bundle.Trivialization.symmL 𝕜 e' x ∘SL (d% fun b => (↑e' ⟨b, s b⟩).2) x
+'CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch10.mvfderiv_projected_map_at_zero : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  {Y : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [inst_5 : NormedAddCommGroup Y]
+  [inst_6 : NormedSpace ℝ Y] (P : M → Y →L[ℝ] Y) (G : M → Y) {x : M},
+  MDiffAt P x → MDiffAt G x → (∀ (y : M), (P y) (G y) = G y) → G x = 0 → d% G x = P x ∘SL d% G x
+'CriticalEmbedding.NewBatch10.mvfderiv_projected_map_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch10.relativeZeroIndex_properties : ∀ {n : ℕ} {V : Type u_1} [inst : AddCommGroup V]
+  [inst_1 : Module ℝ V] (b : Module.Basis (Fin n) ℝ V) (A B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))),
+  B.range = A.rangeᗮ →
+    CriticalEmbedding.NewBatch10.relativeZeroDet b A B ≠ 0 ∧
+      (CriticalEmbedding.NewBatch10.relativeZeroIndex b A B = 1 ∨
+          CriticalEmbedding.NewBatch10.relativeZeroIndex b A B = -1) ∧
+        (∀ (b' : Module.Basis (Fin n) ℝ V),
+            CriticalEmbedding.NewBatch10.relativeZeroDet b' A B =
+                CriticalEmbedding.NewBatch10.relativeZeroDet b A B * b.det ⇑b' ^ 2 ∧
+              CriticalEmbedding.NewBatch10.relativeZeroIndex b' A B =
+                CriticalEmbedding.NewBatch10.relativeZeroIndex b A B) ∧
+          CriticalEmbedding.NewBatch10.relativeZeroDet b A (-B) =
+              (-1) ^ n * CriticalEmbedding.NewBatch10.relativeZeroDet b A B ∧
+            CriticalEmbedding.NewBatch10.relativeZeroIndex b A (-B) =
+              (-1) ^ n * CriticalEmbedding.NewBatch10.relativeZeroIndex b A B
+'CriticalEmbedding.NewBatch10.relativeZeroIndex_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
