@@ -800,4 +800,96 @@ theorem primaryReconstructedAmplitudes_zero_kernel (j : S ≃ₗ[ℝ] SymmetricS
   rw [GaussianPrimary.zero_width,hr,hi,norm_neg]
   ring
 
+/-- At zero physical wave parameter only the retained native column contributes.
+The cutoff and anisotropic damping are evaluated at the same offset as the
+reconstructed Hermitian kernel. -/
+theorem finitePrimaryReconstructed_kernel_zero (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (μ : ℝ) (G : X → Y) (frame : X → N →L[ℝ] Y) (strength : X → N →L[ℝ] N)
+    (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
+    (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X)
+    (b : Fin 2 → StrongDual ℝ X) (prefix : List (Fin n → MvPolynomial (Fin n) ℂ))
+    (χ : X → ℝ) (ρ : ℝ) (z y u v : X) :
+    let fs := prefix ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
+    let V := primaryReconstructedAmplitudes j μ G frame strength ξ AB.1 AB.2 z 0
+    let T := normalSynthesisMap j μ G frame strength z
+    let g := fun i : Fin 2 => T (mixedStressCovector j ξ (b i))
+    GaussianPrimary.kernel ξ (fun q => (V q).1) (fun q => (V q).2) 0 y u v =
+      (1/2 : ℝ) * (χ (ρ • y))^2 * Real.exp (-(primaryHessian H y y).im) *
+        (‖g 0‖^2 + ‖g 1‖^2) * ξ u * ξ v := by
+  intro fs AB V T g
+  let W := physicalCoframe H hs hp
+  let h := primaryHessian H y y
+  let arg : ℂ := ((‖y‖^2 / 2 : ℝ) : ℂ) + Complex.I * (h / 2)
+  let s : ℂ := (χ (ρ • y) : ℂ) * Complex.exp arg
+  let seed := rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)
+  let evalColumn (i : Fin n) (f : Fin n → MvPolynomial (Fin n) ℂ) :=
+    MvPolynomial.eval (fun l => ((Real.sqrt 2 • W y) l : ℂ)) (f i)
+  have wave (i : Fin n) (pre : List (Fin n → MvPolynomial (Fin n) ℂ)) :
+      waveValue (0 : ℂ) (evalColumn i) (pre ++ [seed]) = nativeRightColumn b i := by
+    induction pre with
+    | nil => simp [waveValue,evalColumn,seed,rankOne]
+    | cons a pre ih =>
+      have nonempty : (pre ++ [seed]).length ≠ 0 := by simp
+      rw [List.cons_append,waveValue,zero_pow nonempty,zero_smul,zero_add,ih]
+  let Z := finitePrimaryRelativeColumn H W χ ρ 0 fs
+  have col (i : Fin n) : Z y i = s * nativeRightColumn b i := by
+    change s * waveValue (0 : ℂ) (evalColumn i) (prefix ++ [seed]) = _
+    rw [wave i prefix]
+  let r := fun i : Fin 2 => (InnerProductSpace.toDual ℝ X).symm (b i)
+  have coord (i : Fin 2) (l : Fin n) : r i l = b i (EuclideanSpace.basisFun (Fin n) ℝ l) :=
+    (EuclideanSpace.inner_basisFun_real (r i) l).symm.trans InnerProductSpace.toDual_symm_apply
+  have ar : AB.1 y = s.re • r 0 - s.im • r 1 := by
+    ext l
+    change primaryRealPart Z y l = s.re * r 0 l - s.im * r 1 l
+    rw [primaryRealPart,primaryRealCovector_eq]
+    change (Z y l).re = _
+    rw [col l,Complex.mul_re,(nativeRightColumn_parts b l).1,(nativeRightColumn_parts b l).2,
+      coord 0 l,coord 1 l]
+  have ai : AB.2 y = s.im • r 0 + s.re • r 1 := by
+    ext l
+    change primaryImagPart Z y l = s.im * r 0 l + s.re * r 1 l
+    rw [primaryImagPart,primaryRealCovector_eq]
+    change (Z y l).im = _
+    simp only [col l,Complex.mul_im,(nativeRightColumn_parts b l).1,(nativeRightColumn_parts b l).2,
+      coord 0 l,coord 1 l,add_comm]
+  let flat := (InnerProductSpace.toDual ℝ X).toContinuousLinearEquiv.toContinuousLinearMap
+  let K : X →L[ℝ] Y := T.comp (((ContinuousLinearMap.compL ℝ S X ℝ) ξ).comp
+    ((contractionKernelCovectorOperator j.toLinearMap).comp flat))
+  have ground (i : Fin 2) : K (r i) = g i := by
+    change T (mixedStressCovector j ξ
+      ((InnerProductSpace.toDual ℝ X) ((InnerProductSpace.toDual ℝ X).symm (b i)))) = _
+    rw [(InnerProductSpace.toDual ℝ X).apply_symm_apply]
+  have gram : ‖K (AB.1 y)‖^2 + ‖K (AB.2 y)‖^2 =
+      ‖s‖^2 * (‖g 0‖^2 + ‖g 1‖^2) := by
+    have scalar : ‖s‖^2 = s.re^2 + s.im^2 := by
+      linarith only [Complex.sq_norm_sub_sq_re s]
+    rw [scalar]
+    simp only [ar,ai,map_sub,map_add,map_smul,ground,← real_inner_self_eq_norm_sq,
+      inner_sub_left,inner_sub_right,inner_add_left,inner_add_right,
+      real_inner_smul_left,real_inner_smul_right]
+    ring
+  have realArg : arg.re = (‖y‖^2 - h.im) / 2 := by
+    change (((‖y‖^2 / 2 : ℝ) : ℂ) + Complex.I*(h/2)).re = _
+    rw [Complex.add_re,Complex.ofReal_re,Complex.I_mul_re,Complex.div_ofNat_im]
+    ring
+  have damping : Real.exp (-‖y‖^2) * ‖s‖^2 =
+      (χ (ρ • y))^2 * Real.exp (-h.im) := by
+    have dexp : Real.exp (-‖y‖^2) * Real.exp arg.re ^ 2 = Real.exp (-h.im) := by
+      rw [realArg,pow_two (Real.exp _),← Real.exp_add,← Real.exp_add]
+      congr 1
+      ring
+    calc
+      _ = (χ (ρ • y))^2 * (Real.exp (-‖y‖^2) * Real.exp arg.re ^ 2) := by
+        simp only [s,norm_mul,mul_pow,Complex.norm_real,Real.norm_eq_abs,sq_abs,Complex.norm_exp]
+        ring
+      _ = _ := by rw [dexp]
+  calc
+    _ = (1/2 : ℝ) * Real.exp (-‖y‖^2) *
+        (‖K (AB.1 y)‖^2 + ‖K (AB.2 y)‖^2) * ξ u * ξ v :=
+      primaryReconstructedAmplitudes_zero_kernel j μ G frame strength ξ AB.1 AB.2 z y u v
+    _ = (1/2 : ℝ) * (Real.exp (-‖y‖^2) * ‖s‖^2) *
+        (‖g 0‖^2 + ‖g 1‖^2) * ξ u * ξ v := by rw [gram]; ring
+    _ = _ := by rw [damping]; ring
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
