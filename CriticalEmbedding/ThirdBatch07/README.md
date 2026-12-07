@@ -96,3 +96,8 @@ The existing [pulse blueprint](PULSE_RECEIVER_BUDGET_BLUEPRINT.md) now records t
 ## Runtime recovery evidence: preserved data and source checks
 
 The new [runtime recovery packet](verification/runtime-data-recovery-01/README.md) preserves the two fixed evidence archives (118 and 76 payloads), with original manifests, root checks and independent reviews. It records the actual 2,859-source R13 closure and corrected 1,656-module platform closure, and keeps the Cli/ProofWidgets configuration and C07 wrapper-drain limits explicit. This publication does not run Lean/Lake, claim new axioms output or theorem acceptance, or create another runtime domain; TB01 remains the shared recovery owner. The mathematical candidate and exact Theorem 1 retain their prior unaccepted/open status.
+
+
+## DH1: actual strong-donor Hessian under the reference read
+
+[The phase-one packet](verification/strong-donor-hessian-phase1-01/README.md), registered as C07.H7Cross.DH1 in Issue 1 comment 7474199259, freezes a 1253-byte anonymous head and its checked dependency graph. It estimates the actual donor position's complete Hessian after the same old reference reader, with the supported leading C^-2 price and all three slow terms. The same signed scalar and old column require J+2 inputs; a new polar reader still needs its separate difference estimate. This is an unimplemented, uncompiled local consumer. The packet also preserves 78 original mathematical source/review files and later corrections. No accepted count or canonical source changes.

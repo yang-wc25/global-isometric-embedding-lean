@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,re,hashlib
+p=Path('issue1-readonly-snapshot-1032');m=json.loads((p/'manifest.json').read_bytes())
+def stats(b):return len(b),hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest()
+cs=[]
+for r in m['pages']:
+ b=(p/r['name']).read_bytes();assert stats(b)==(r['bytes'],r['git'],r['sha256'])
+ cs.extend(json.loads(b))
+ids=[r['id'] for r in cs]; assert ids==sorted(set(ids));print('manifest',stats((p/'manifest.json').read_bytes()), 'ids',stats((''.join(str(v)+'\n' for v in ids)).encode()))
+patterns={'hess':r'Hessian|海森|黑塞','strong_h':r'(?:强(?:供体|donor)|strong.{0,5}donor|donor).{0,100}(?:Hessian|二阶|形算)|(?:Hessian|二阶).{0,100}(?:强供体|strong.{0,5}donor|donor)','members':r'NativeTangentialLeakageJets|NativeRadialTensorJets|DonorGramJets|PulseShape|PulseHessian','recentclaims':r'HG1|WSR1','shape9':r'NewBatch09|第二批.{0,7}(?:#?9|九)' }
+for k,v in patterns.items():
+ hit=[r for r in cs if re.search(v,r['body'],re.I)]
+ print(k,len(hit))
+ if k=='hess':print('hessian_ids',','.join(str(r['id']) for r in hit))
+ if k not in ('hess','shape9'): 
+  for r in hit[:100]:
+   print(r['id'],r['body'].splitlines()[0][:70])

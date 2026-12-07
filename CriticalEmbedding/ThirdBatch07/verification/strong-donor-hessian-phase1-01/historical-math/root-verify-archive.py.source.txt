@@ -1,0 +1,36 @@
+import hashlib, io, json, pathlib, stat, tarfile, zlib
+root = pathlib.Path('/workspace/scratch/c07-recovery-20261207')
+folder = root / 'h7-mathematical-source-archive-01'
+archive = folder / 'h7-mathematical-source-evidence-01.tar.gz'
+def identity(b):
+    return {'bytes':len(b), 'git':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(), 'sha256':hashlib.sha256(b).hexdigest()}
+data = archive.read_bytes()
+assert identity(data) == {'bytes':144405,'git':'41741f5a9fdf4418b18f1cedbed0a66601ebb6b5','sha256':'3915d74bff1815c7b1586dd4a0a2d1206a6d312fc4c3f48ba3683e2ae1eb6a46'}
+decoder=zlib.decompressobj(31)
+raw=decoder.decompress(data)+decoder.flush()
+assert decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
+manifest_bytes=(folder/'PAYLOAD-MANIFEST.json').read_bytes()
+manifest=json.loads(manifest_bytes)
+assert identity(manifest_bytes)=={'bytes':40343,'git':'e6f3280e04dab93eb4337ca6c822077cc968a8b4','sha256':'4738030afd74ca9cd6ace0a3dbe9c8a2e35222f5c71918c3be0c02380f37f421'}
+rows=manifest['files'];assert len(rows)==78
+with tarfile.open(fileobj=io.BytesIO(raw),mode='r:') as tf:
+    members=tf.getmembers();assert len(members)==79
+    names=[m.name for m in members]
+    assert len(set(names))==79 and set(names)=={'PAYLOAD-MANIFEST.json'}|{r['archive_path'] for r in rows}
+    for m in members:
+        p=pathlib.PurePosixPath(m.name)
+        assert m.isfile() and not p.is_absolute() and '..' not in p.parts and str(p)==m.name
+        assert m.mode==0o444 and m.uid==m.gid==m.mtime==0 and not m.pax_headers
+    assert tf.extractfile('PAYLOAD-MANIFEST.json').read()==manifest_bytes
+    total=0
+    for row in rows:
+        assert row['preservation']=='exact'
+        path=pathlib.Path(row['original_path']);assert path.is_relative_to(root)
+        assert stat.S_ISREG(path.lstat().st_mode)
+        original=path.read_bytes();packed=tf.extractfile(row['archive_path']).read()
+        assert packed==original and identity(original)==row['original_identity']
+        total+=len(packed)
+    assert total==449658
+    last=max(m.offset_data+((m.size+511)//512)*512 for m in members)
+    assert raw[last:] and not any(raw[last:])
+print(json.dumps({'kind':'ROOT_INDEPENDENT_FULL_MATH_ARCHIVE_ORIGINAL_BYTE_CHECK','archive':identity(data),'manifest':identity(manifest_bytes),'members':79,'payloads':78,'payload_bytes':total,'original_paths_reopened':78,'all_exact':True,'single_gzip':True,'uncompressed_tar_bytes':len(raw),'terminal_zero_bytes':len(raw)-last,'archived_programs_executed':0,'Lean_Lake':0,'locks':0,'scope':'Data/container and all original-file bytes only. No new mathematical kernel acceptance; historical proof-stage records unchanged.'},sort_keys=True))

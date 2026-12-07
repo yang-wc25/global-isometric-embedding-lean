@@ -1,0 +1,108 @@
+{
+  "node": "C07.H7Cross.DH1",
+  "refines": [
+    "I02",
+    "Installation.I02c/H7",
+    "C07.H7Cross"
+  ],
+  "kind": "anonymous consumer of an actual existing donor position",
+  "status": "PHASE_ONE_BODYLESS",
+  "interface": {
+    "bytes": 1253,
+    "git": "e233766bd6c747a3f52f107e2fe40a3af3e6886d"
+  },
+  "frozen_DAG": {
+    "bytes": 6709,
+    "git": "372018e2d56accfcae966a6b260471a4b6760be0"
+  },
+  "steps": [
+    {
+      "id": "regularity",
+      "uses": [
+        "DonorJets.position",
+        "JetBudget regularity",
+        "ContDiffOn derivatives on open O"
+      ],
+      "produces": "C^J of the same full left-read Hessian"
+    },
+    {
+      "id": "four_terms",
+      "uses": [
+        "actual product b U",
+        "two ordered derivative slots"
+      ],
+      "produces": "leading plus both crossed first derivatives plus b D2U"
+    },
+    {
+      "id": "supported_identity",
+      "uses": [
+        "hrow on O intersect tsupport b",
+        "zero germ outside tsupport b"
+      ],
+      "produces": "whole-O leading equality, hence true jets on S"
+    },
+    {
+      "id": "slot_prices",
+      "uses": [
+        "NativeAccelerationJets.hessian_slot_jets",
+        "NativeAccelerationJets.first_slot_jets",
+        "NativeCircleJets.positiveJets"
+      ],
+      "produces": "B and tQ from actual J+2 inputs"
+    },
+    {
+      "id": "read_prices",
+      "uses": [
+        "JetBudget.smul",
+        "JetBudget.bilinear",
+        "fixed-vector CLM norm bound",
+        "positive mu and C"
+      ],
+      "produces": "B norm(u0)/(2 C^2) plus three ((2^J)^2 A B tQ)/(2 C)"
+    },
+    {
+      "id": "tensor",
+      "uses": [
+        "NativeRadialTensorJets.vector_tensor_jet_bound",
+        "regularity",
+        "all unit two-slot prices"
+      ],
+      "produces": "the exact full tensor JetBudget of the frozen head"
+    }
+  ],
+  "edges": [
+    [
+      "regularity",
+      "tensor"
+    ],
+    [
+      "four_terms",
+      "supported_identity"
+    ],
+    [
+      "four_terms",
+      "read_prices"
+    ],
+    [
+      "supported_identity",
+      "read_prices"
+    ],
+    [
+      "slot_prices",
+      "read_prices"
+    ],
+    [
+      "read_prices",
+      "tensor"
+    ]
+  ],
+  "remaining_geometric_inputs": [
+    "same actual signed H4 b at J+2, paid before C",
+    "same actual bare U in its old physical chart through J+2",
+    "same old reference reader and supported strong-row identity",
+    "new polar-reader difference separately paid; not silently identified with old read",
+    "complete H7 and exact Theorem1 remain open"
+  ],
+  "public_DAG_unchanged": true,
+  "new_public_names": 0
+}

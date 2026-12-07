@@ -1,0 +1,48 @@
+from pathlib import Path, PurePosixPath
+from collections import Counter
+from hashlib import sha1, sha256
+import io,json,re,stat,struct,tarfile,zlib
+root=Path('/workspace/scratch/c07-recovery-20261207')
+archive=root/'h7-mathematical-source-archive-01'; gz=next(archive.glob('*.tar.gz')).read_bytes(); ext=(archive/'PAYLOAD-MANIFEST.json').read_bytes(); meta=json.loads(ext)
+def ident(b):
+ return dict(bytes=len(b),git=sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),sha256=sha256(b).hexdigest())
+assert ident(gz)['git']=='41741f5a9fdf4418b18f1cedbed0a66601ebb6b5'
+assert ident(ext)['git']=='e6f3280e04dab93eb4337ca6c822077cc968a8b4'
+z=zlib.decompressobj(31); data=z.decompress(gz)+z.flush(); assert z.eof and not z.unconsumed_tail and not z.unused_data
+crc,size=struct.unpack('<II',gz[-8:]); assert size==len(data) and (zlib.crc32(data)&0xffffffff)==crc
+files={}; end=0
+with tarfile.open(fileobj=io.BytesIO(data),mode='r:') as tf:
+ for m in tf:
+  name=PurePosixPath(m.name);assert m.type in (tarfile.REGTYPE,tarfile.AREGTYPE) and m.mode==0o444 and m.uid==m.gid==0 and m.name==str(name) and not name.is_absolute() and '..' not in name.parts and m.name not in files
+  b=tf.extractfile(m).read(); assert m.size==len(b); files[m.name]=b; end=max(end,m.offset_data+512*((len(b)+511)//512))
+assert len(data)-end>=1024 and not any(data[end:])
+assert files['PAYLOAD-MANIFEST.json']==ext
+payload={p:b for p,b in files.items() if p!='PAYLOAD-MANIFEST.json'}
+expected={p.relative_to(root).as_posix() for d in meta['directory_roots'] for p in (root/d).rglob('*') if p.is_file()} |set(meta['single_files'])
+assert set(payload)==expected=={r['archive_path'] for r in meta['files']}
+for r in meta['files']:
+ p=Path(r['original_path']); name=r['archive_path']; assert p==root/name and p.resolve()==p and stat.S_ISREG(p.lstat().st_mode) and r['preservation']=='exact'; b=payload[name]; assert b==p.read_bytes() and ident(b)==r['original_identity']
+assert sum(map(len,payload.values()))==449658 and len(payload)==78 and len(meta['files'])==78
+nested={}
+for path,b in payload.items():
+ if not path.endswith('/manifest.json'):continue
+ inner=json.loads(b); values=inner.get('files',inner.get('entries')); entries=[dict(path=k,**v) for k,v in values.items()] if isinstance(values,dict) else values
+ for r in entries:
+  t=payload[str(PurePosixPath(path).parent/r['path'])];assert all(ident(t)[k]==r[k] for k in ['bytes','git','sha256'])
+ nested[path]=len(entries)
+crossdir=json.loads(payload['independent-three-donor-wiring-review-01/manifest.json'])
+assert ident(payload['triple-donor-source-handoff-01/three-donor-payments.md'])==crossdir['reviewed_author_handoff']
+for t in crossdir['reviewed_supplements']:assert ident(payload['triple-donor-source-handoff-01/'+t['path']])=={k:t[k] for k in ('bytes','git','sha256')}
+assert len(nested)==9 and sum(nested.values())==56
+rules={
+ 'signed_query':r'(?i)[?&](?:x-amz-signature|x-goog-signature|sig|signature|access_token|id_token|token|awsaccesskeyid|x-ms-signature)=',
+ 'auth_header':r'(?i)\bauthorization["\']?\s*[:=]\s*["\']?\s*(?:bearer|basic)\s+[a-z0-9+/._=\-]{8,}',
+ 'private_pem':r'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----',
+ 'credential_shapes':r'(?i)\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{24,})\b'}
+scans={k:0 for k in rules}
+for path,b in files.items():
+ s=b.decode('utf-8')
+ for k,h in rules.items():scans[k]+=len(re.findall(h,path+'\n'+s))
+assert not any(scans.values())
+out=dict(status='SOURCE_ONLY',container=ident(gz),manifest=ident(ext),gzip_single_member=True,crc32=f'{crc:08x}',tar_bytes=len(data),zero_tail=len(data)-end,regular_members=len(files),all_modes='0444',roots=len(meta['directory_roots']),single_files=len(meta['single_files']),exact_originals=len(payload),exact_bytes=sum(map(len,payload.values())),nested_ref_counts=nested,cross_directory_review_references=3,sensitive_pattern_matches=scans,observed_filenames_and_contents=79,archived_programs_executed=0)
+print(json.dumps(out,sort_keys=True))

@@ -1,0 +1,808 @@
+{
+  "directory_roots": [
+    "triple-donor-source-handoff-01",
+    "independent-three-donor-wiring-review-01",
+    "independent-native-donor-normalization-01",
+    "recovered-native-and-seed-sources-01",
+    "independent-native-donor-source-supplement-01",
+    "numerical-seed-source-followup-01",
+    "uniform-measuring-coupling-handoff-01",
+    "independent-uniform-measuring-coupling-review-01",
+    "pre-c-selector-owner-application-01",
+    "independent-old-tangential-hessian-leakage-01",
+    "independent-pre-c-selector-owner-application-01",
+    "strong-donor-hessian-candidate-01/fixed-sources"
+  ],
+  "files": [
+    {
+      "archive_path": "higher-jets-and-master-shifts-clarifications-02.md",
+      "original_identity": {
+        "bytes": 1592,
+        "git": "2f485352310241e5c8073e1b3c7cfb315f43206f",
+        "sha256": "95a064741f1bfb378546c69bea14e608028665de5e2465295c2f2b0172f1ec27"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/higher-jets-and-master-shifts-clarifications-02.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-normalization-01/exact-test-as-run.py",
+      "original_identity": {
+        "bytes": 1842,
+        "git": "d9cab69d0d6ee7d3594579ca3ec4c98bb1103c5a",
+        "sha256": "8587cc97ff6ad96bf21131a234c93307f0b71150a30c0789b843a62878009592"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-normalization-01/exact-test-as-run.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-normalization-01/exact-test-return.json",
+      "original_identity": {
+        "bytes": 343,
+        "git": "33616535ac9c34e0e1daf95f8c3621bbb9edfa4f",
+        "sha256": "af41ce6c681b743875cdec4a74b4bd3ae27977d597595ee8277e5e7211902d51"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-normalization-01/exact-test-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-normalization-01/manifest.json",
+      "original_identity": {
+        "bytes": 694,
+        "git": "6f511715cf04d3fc716cdd5cc0005d55d798d0bf",
+        "sha256": "2122f5f4f76efe1ae39aef70da8ab9a690c0e03fc250280f75214f8bea98a9aa"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-normalization-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-normalization-01/review.md",
+      "original_identity": {
+        "bytes": 5079,
+        "git": "dca8f2ce548793d76434a95df21d41369a1a1d5c",
+        "sha256": "285d44f1b0279b61c6c54c9891ea3f46c18916c3f8b4df946c72c03d1f793a32"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-normalization-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-source-supplement-01/actual-fixed-source-hash-return.json",
+      "original_identity": {
+        "bytes": 619,
+        "git": "b2b5eba4179bfd99427094ac3888085e44306a17",
+        "sha256": "a9896b770e957bc42c22a73a94a2ec2d5c24755726ab7c13fa5abe22fe20c2a2"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-source-supplement-01/actual-fixed-source-hash-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-source-supplement-01/manifest.json",
+      "original_identity": {
+        "bytes": 609,
+        "git": "4a202fa518ba7e842615381551ed23771973276d",
+        "sha256": "1931658499a05408be5fdedf9ffe27c877430ad97e01057cbe25bc4bd84ab640"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-source-supplement-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-native-donor-source-supplement-01/review.md",
+      "original_identity": {
+        "bytes": 3928,
+        "git": "7d9e11c260aadc00cbcfe3142361e57897fd2089",
+        "sha256": "ebff309a78e1f21cb6c2ec393fe2cb271f1c1371ae69402c0aa98ca4bbe480f5"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-native-donor-source-supplement-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-old-tangential-hessian-leakage-01/actual-check-return.json",
+      "original_identity": {
+        "bytes": 268,
+        "git": "5d0fd69ed3044ed6fe859988cdbd4448952a3638",
+        "sha256": "f4daf84ceba9332491662467810f62fce04678a99229d026f383bc5c353c3583"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-old-tangential-hessian-leakage-01/actual-check-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-old-tangential-hessian-leakage-01/check-as-run.py",
+      "original_identity": {
+        "bytes": 1740,
+        "git": "694032d18028fcaa9660ef688efff638d4564eff",
+        "sha256": "4c6a9c7c73bdaec7de5a439ce2725d9a5eefef44ffc4af63e3e6ecfdc12d09e0"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-old-tangential-hessian-leakage-01/check-as-run.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-old-tangential-hessian-leakage-01/manifest.json",
+      "original_identity": {
+        "bytes": 732,
+        "git": "484a2e4cce407a2b90429ac9a1ad39499c0474e6",
+        "sha256": "8cf7eb9b7326943a334852ec2f4d751abb230cdf158634e6f288d6c5919e2b67"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-old-tangential-hessian-leakage-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-old-tangential-hessian-leakage-01/review.md",
+      "original_identity": {
+        "bytes": 5246,
+        "git": "b5f3d23594825b024f55f0c6e74eb3d703a9efe7",
+        "sha256": "e90d08d2634d0ae19205846441ff1dd37ffd8b542d9b36da95a379e867b8f26a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-old-tangential-hessian-leakage-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-pre-c-selector-owner-application-01/review.md",
+      "original_identity": {
+        "bytes": 3710,
+        "git": "7478df802231a9ea84b18f200d027871e98f3361",
+        "sha256": "f154006b721f78f59c78c7a6366496c2a82f9ef8871a3a6634cb2395d46aaa56"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-pre-c-selector-owner-application-01/review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/actual-check-return.json",
+      "original_identity": {
+        "bytes": 348,
+        "git": "97eb1f111b56a7340d8e19c7ac90fa04df1389d6",
+        "sha256": "e63c3733379b3ae5cb1bae7796acf664f2ccb2bc82c2aeacd8377cb747511f51"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/actual-check-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/exact-quadrature-check.py",
+      "original_identity": {
+        "bytes": 1405,
+        "git": "3e5d192c57517f6693eeee5e520d090f3cfa67e3",
+        "sha256": "386d6643416ea5f1535a37ce84bc1eb1e2915e05b2cb3424937d5e013700fae2"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/exact-quadrature-check.py",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/independent-review.md",
+      "original_identity": {
+        "bytes": 6634,
+        "git": "3e88bcb86583c4a24b53786651a958c5f05336aa",
+        "sha256": "96d1b4052df2b2167d440c418119c9f387e6e1d66a4b3b471bf80c07ba7c15e8"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/independent-review.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/manifest.json",
+      "original_identity": {
+        "bytes": 2360,
+        "git": "f7acef8d92747a405d6490ab667a0f3f1a78ea69",
+        "sha256": "87ec238cb153f7052d8b366edeca3cbc8af36850a5ef42f2ded49ad0cee753e2"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/masked-normal-message.txt",
+      "original_identity": {
+        "bytes": 949,
+        "git": "846a0afc72b97e323cc31245802084b987c48682",
+        "sha256": "104dc87707f8a46590f15b718eef90b370aa641d5a47b5f7035ed70a59554474"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/masked-normal-message.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/quadrature-price-message.txt",
+      "original_identity": {
+        "bytes": 1565,
+        "git": "dbcd2d10c728c370b011d743923ec891afb00afa",
+        "sha256": "9345071c3a32a4a38d87fd349353872a346e0c9452fbdf61dd5b605f8216e038"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/quadrature-price-message.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-three-donor-wiring-review-01/source-reads.json",
+      "original_identity": {
+        "bytes": 12316,
+        "git": "d6604288ea12e1fd996809028d7cd63e108ef9ae",
+        "sha256": "08780d0a1168bac5ccc2d26d0f69463ecea7d73c87bc271d95e8caf93c9d72a5"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-three-donor-wiring-review-01/source-reads.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-uniform-measuring-coupling-review-01/actual-18a95f-return.json",
+      "original_identity": {
+        "bytes": 404,
+        "git": "30edfd21c31ed2f26eaf041262c5af59f992be05",
+        "sha256": "0cdbece982f6dc9c085e069700960f3e8ab64443776b1d6dfe17a6e7b78b0093"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-uniform-measuring-coupling-review-01/actual-18a95f-return.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-uniform-measuring-coupling-review-01/manifest.json",
+      "original_identity": {
+        "bytes": 1100,
+        "git": "a85c20ec00eb942e9add84b4c38d55cc0b0cd1ee",
+        "sha256": "b9fa27b1b5e2115077c4c6c9dd0923dcf0682edbfbe4ede394a6b8a0e0a5866e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-uniform-measuring-coupling-review-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-uniform-measuring-coupling-review-01/original-review-message.txt",
+      "original_identity": {
+        "bytes": 1034,
+        "git": "64ab9a9e7f2bf787a2f719067429a46dc0de21dc",
+        "sha256": "75fce2e4886734efa405cb009f60bc37f4780866d0142464bfffc1321fe08b76"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-uniform-measuring-coupling-review-01/original-review-message.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "independent-uniform-measuring-coupling-review-01/selector-jet-followup-message.txt",
+      "original_identity": {
+        "bytes": 690,
+        "git": "36278e6a36789e768e6ca11259fc017d8d40b677",
+        "sha256": "6560b5dcecb779bd88bcdcbcde7033ec0299886ac52db160f5514f4048674b5e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/independent-uniform-measuring-coupling-review-01/selector-jet-followup-message.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "native-phase-offset-clarification-02.md",
+      "original_identity": {
+        "bytes": 2467,
+        "git": "f523bc668f784636b4f641c5a1289d36541b9eb2",
+        "sha256": "b50ac398b13c63f1e94f047f71d4e376b0ef1f1252b1ca259322cb3c5483bf38"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/native-phase-offset-clarification-02.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "native-seed-support-followup-01.md",
+      "original_identity": {
+        "bytes": 7276,
+        "git": "2649b2d65c69cc0435d5cbc3bd56b0ca5e30abed",
+        "sha256": "ea37c9f1bf0ee9c1facdef5dd01f8163868393869222beca12788aaeafeea6b6"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/native-seed-support-followup-01.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-source-index.json",
+      "original_identity": {
+        "bytes": 2834,
+        "git": "f772c602614751b9031a4ff2b644edd5b858fbe8",
+        "sha256": "8c93d885cbc45a9bfedb39b857d0937621b09b51ed73c81067ed080e8cd70b9f"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/fixed-source-index.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+      "original_identity": {
+        "bytes": 7069,
+        "git": "96336fab3d17cac216b4a51202dea94411fd9870",
+        "sha256": "1ec56e76062a8c40414e332ff02ba52a48115b49f0f58503a1cccceec48058a3"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+      "original_identity": {
+        "bytes": 5503,
+        "git": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+        "sha256": "f81827641f207532b3bf39ce34d812261fe547b6dc83810bdc7bdda84d7b7bad"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean",
+      "original_identity": {
+        "bytes": 7700,
+        "git": "568b71c414e6d2e501ea5b4272c15ae8b0831cc2",
+        "sha256": "ac30aec05e00a85f8db32a58e760d2552f76acbe9ba85e05ab4e421846a41544"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/manifest.json",
+      "original_identity": {
+        "bytes": 1620,
+        "git": "1846ffc3a7ccd386bbfb4a9a46cf83fc6a0c330d",
+        "sha256": "ce94fcdd5a7e26f6a2a56c0043612de5f87ac66b0046594ea6bef896f2ab806e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/native-phase-offset-clarification.md",
+      "original_identity": {
+        "bytes": 2458,
+        "git": "1685d2747b94aa8a77d720779f3251bbb327ac45",
+        "sha256": "7c61da259a86a007618280038b53c45ea13acbdfd84612123667898acd221aa9"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/native-phase-offset-clarification.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/numerical-seed-handoff.md",
+      "original_identity": {
+        "bytes": 3594,
+        "git": "fc079b7ed33ad95702c61907198f986fb204c4a3",
+        "sha256": "43c0a1ad61f4573308df9c1ca4a79220dac9ac205fd427647c247a6714e3cc84"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/numerical-seed-source-followup-01/numerical-seed-handoff.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-owner-source-index.json",
+      "original_identity": {
+        "bytes": 4902,
+        "git": "ab3b88a01c4f893c5bf7cc621dc6a756cb2fa3fe",
+        "sha256": "b147826effba5b9b08c567ed488ce84c5fb42bf452c9f5619a392e434cb2c884"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-owner-source-index.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean",
+      "original_identity": {
+        "bytes": 5306,
+        "git": "d783eaa643779e643407935c338666db26e92d23",
+        "sha256": "11635c997f4c68c8d22d4481f5a2cc0c766fa5ef5dc4b5fcc2dcc3e27c441f4c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/README.md",
+      "original_identity": {
+        "bytes": 8126,
+        "git": "3882b843fc59488b35f4650837910f810c496fef",
+        "sha256": "142fb42bc980f780f8036d1cf4ecae528cfa4a567caab0cc3a072cbcd35d9fda"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/README.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean",
+      "original_identity": {
+        "bytes": 3907,
+        "git": "860446da84f2784efa8fa583cad4c84cdcc2b7be",
+        "sha256": "b96203e5d62d6f58dbcc0527bcf4ebcd943c55b69afed91eef1895cb5e7b987e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+      "original_identity": {
+        "bytes": 4518,
+        "git": "c9cf2913a481aa0dad4e0ff44122e144e1cd3ce4",
+        "sha256": "ff0a1c733e99c533e1e25e2e112ca91305b79e5ec96ebb156804a501aa3c101c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean",
+      "original_identity": {
+        "bytes": 4857,
+        "git": "b5c1bc365e445ea1ead6e1ffa19bfdeaedb85e4b",
+        "sha256": "617b4e6be1d6e8028074751bca2f88f55579273a4b61388a8f045908b55943b7"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/higher-jets-and-master-shifts.md",
+      "original_identity": {
+        "bytes": 4624,
+        "git": "ae7c750495304430e3dce542cc64870f753366b8",
+        "sha256": "93080d318f784e394847b12e2f00fbeda1682103f20a4c174ebbb3e2d7699309"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/higher-jets-and-master-shifts.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/manifest.json",
+      "original_identity": {
+        "bytes": 2348,
+        "git": "b48d071ce654d9ea1b6927e88c80557f1e267241",
+        "sha256": "5c2ed2425c2a9c62d79a1b4fc130b98668efe5447e6c3f665ae9fbd9f1c8092c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/owner-application.md",
+      "original_identity": {
+        "bytes": 6649,
+        "git": "0d1d4f31c3bbe8fc71ef7fc093558407caee08e2",
+        "sha256": "0ad821a315f62b41c79cff5c7bcbb94c99fcbe6764b23efec0bb7ae67724dd55"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/owner-application.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/terminal-tangential-hessian.md",
+      "original_identity": {
+        "bytes": 3390,
+        "git": "1faf183518d46f90ea937732f2a60c433ec47f0a",
+        "sha256": "0e3bf2d4e4795a571e195ddb2a354a70693f320ee927d44f5f416de1f3ee61ac"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/pre-c-selector-owner-application-01/terminal-tangential-hessian.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Coefficients/Continuation/FiniteOldPlane.lean.source.txt",
+      "original_identity": {
+        "bytes": 6274,
+        "git": "8a11ebf346f0b29c377fd255de9fdb20b4e27a4e",
+        "sha256": "049e99ad7ba4dcb5e9b382a8b3dca769bfcde8904d5229faa0d2dcc0e808155c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/recovered-native-and-seed-sources-01/CriticalEmbedding/Coefficients/Continuation/FiniteOldPlane.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "original_identity": {
+        "bytes": 13609,
+        "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+        "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/recovered-native-and-seed-sources-01/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "original_identity": {
+        "bytes": 9101,
+        "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+        "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "original_identity": {
+        "bytes": 12638,
+        "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+        "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "original_identity": {
+        "bytes": 9101,
+        "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+        "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "original_identity": {
+        "bytes": 17129,
+        "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+        "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeRadialTensorJets.lean",
+      "original_identity": {
+        "bytes": 8124,
+        "git": "c6256b3ef9b57fe7c61c156a4d63227965b3ea79",
+        "sha256": "e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeRadialTensorJets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+      "original_identity": {
+        "bytes": 6396,
+        "git": "509a4f354ea1b3697a19cc876c553e07d61d1187",
+        "sha256": "08b87c22592214aa9fca00f636271a7f5992077cc79e456db296da5265fcecda"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+      "original_identity": {
+        "bytes": 9097,
+        "git": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86",
+        "sha256": "68ad64c9c825e9c592a6a97ee47cee80daa6da79585c4de3bf4143204906fceb"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "original_identity": {
+        "bytes": 9715,
+        "git": "3afeb88250a1530d97c1443b812674e28dddb345",
+        "sha256": "7384c93f010cff425e21d080f145d1c07e061764c750deaacd7eb169a9e34aa3"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldPlanePayments.lean",
+      "original_identity": {
+        "bytes": 5141,
+        "git": "8495cfb33245b06c020100cd114ebe9022f8617d",
+        "sha256": "e295e8c6682550bfef4d8a230e3218ebaca4421856d921e449c740ff7974e5ae"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldPlanePayments.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "original_identity": {
+        "bytes": 3344,
+        "git": "af674c7c1467a606be63329631c36e67cf167aee",
+        "sha256": "5ac4bca5704644b4897478b7c9cd40fcd15ac2dc78e798abf968ddbcb248f23b"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "original_identity": {
+        "bytes": 2756,
+        "git": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+        "sha256": "3752493af4f992f90e148ba5aa617af0dde669b12480f670bbfca385bd98dc39"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "original_identity": {
+        "bytes": 2683,
+        "git": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+        "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "original_identity": {
+        "bytes": 4534,
+        "git": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+        "sha256": "7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "original_identity": {
+        "bytes": 12733,
+        "git": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+        "sha256": "4d824473c83f0b951151082103a438472c36e2eabc3207cb6883818ed1e424a6"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/PairPayment.lean",
+      "original_identity": {
+        "bytes": 1389,
+        "git": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+        "sha256": "635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/PairPayment.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/SiteCutoffs.lean",
+      "original_identity": {
+        "bytes": 7331,
+        "git": "814816f0f77f01e30d938173edcc91b316a529cc",
+        "sha256": "08f8a409b1f6de90c4b37b96cd70945c88f5e1093cd11e01c20a7893cb919326"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/SiteCutoffs.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/Blueprint.md",
+      "original_identity": {
+        "bytes": 35582,
+        "git": "b4a272093759b74e592d4383ae12bac9a0626361",
+        "sha256": "6326a711a3a68f730363c680ec7db00010ae25b117239a05ae6de6223d013631"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/Blueprint.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/DonorJets.lean",
+      "original_identity": {
+        "bytes": 13795,
+        "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+        "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/DonorJets.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/FourPartMean.lean",
+      "original_identity": {
+        "bytes": 21672,
+        "git": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+        "sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/FourPartMean.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/NormalStrain.lean",
+      "original_identity": {
+        "bytes": 13779,
+        "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+        "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/NormalStrain.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "original_identity": {
+        "bytes": 8154,
+        "git": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+        "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/ThirdBatch07/TANGENT_REAL_FOURIER.md",
+      "original_identity": {
+        "bytes": 11504,
+        "git": "7c066f35f3a2e9d76c528bd42c57a332f1efefea",
+        "sha256": "f17115728bed4540653e690764e837f347a0e8c300d46cd17b0e06cbc78db2dc"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/ThirdBatch07/TANGENT_REAL_FOURIER.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/manifest.json",
+      "original_identity": {
+        "bytes": 5485,
+        "git": "637ee7d4fcc6e211b97e4a3f67aaf87eb44c5e74",
+        "sha256": "4c0b59da55b992c9e6b61aaf55ac2ca1c09e2fe4ed2f1cd0aec4443d850b9a8e"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/masked-normal-supplement.md",
+      "original_identity": {
+        "bytes": 2504,
+        "git": "fcd3d834bfbf0a8fd55047af1595d9854681757d",
+        "sha256": "54fa014736859e9aed3f423338b780017d2369444a654ef5df7785c8650c77fa"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/masked-normal-supplement.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/parts-identity.json",
+      "original_identity": {
+        "bytes": 1239,
+        "git": "67d183627b16ab91768a7b1f4b0e9115ccb16c26",
+        "sha256": "f5056385a93235674e48179131361caa6906fb4c02a32ecd96428aba744f35fd"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/parts-identity.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/primary-source-reads.json",
+      "original_identity": {
+        "bytes": 16097,
+        "git": "3cd65ab816ea2599a88652f5e5d5e21076c555f7",
+        "sha256": "20e265b0259591b5828b1b7aabe31c5776a2833ee64df3d1e87ba1d31d186be6"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/primary-source-reads.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/quadrature-price-supplement.md",
+      "original_identity": {
+        "bytes": 3327,
+        "git": "2be46ede3f0ec7486fa54cddf3852ce167a27ff7",
+        "sha256": "f0664debcaa4eba53a5ca319967fe48fbd51af271aa8881e134a9fec6ed9c101"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/quadrature-price-supplement.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/three-donor-payments.md",
+      "original_identity": {
+        "bytes": 8073,
+        "git": "0f071d7aba4dba0356707e57c613eed03b10b7da",
+        "sha256": "3e47d942992db36ce34bae6c33e0c0507206c4b2f2776c1ee807732684ef9d53"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/triple-donor-source-handoff-01/three-donor-payments.md",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/fixed-source-index.json",
+      "original_identity": {
+        "bytes": 4368,
+        "git": "00fe5d372b08cda1a4ecc67f9df0d29029e8f66b",
+        "sha256": "3a9b0415a9b5bfcb9dfa52a0e87fc2f3a9ae592722b8ebd6044dcb197f076703"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/uniform-measuring-coupling-handoff-01/fixed-source-index.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean",
+      "original_identity": {
+        "bytes": 5770,
+        "git": "9098c06e7c7a41cc8268b2b1dd30fb659158f2ff",
+        "sha256": "9dc2f4431c6cb8f270cdce5e6d5b27786bdb645e90510e49f537e17a0aad3931"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Incidence/NestedSelectors.lean",
+      "original_identity": {
+        "bytes": 3888,
+        "git": "9d85abc286e4a4e284f3c4bd2c2a6c7b803ad229",
+        "sha256": "58a30a56c40f3e569482553852caccec9f8849413a0fb8c4bd27233364f10b71"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Incidence/NestedSelectors.lean",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/manifest.json",
+      "original_identity": {
+        "bytes": 1106,
+        "git": "08e2483532c780f5ec1a9f12fbd4706381f09a22",
+        "sha256": "324449fccef4ebd050defecb48e96b081257c3a24cc25029583c62b2f81dc892"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/uniform-measuring-coupling-handoff-01/manifest.json",
+      "preservation": "exact"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/uniform-measuring-coupling.md",
+      "original_identity": {
+        "bytes": 7865,
+        "git": "e2a279dcf1c1a4f267a8f509368f6b1fc0b1d5ee",
+        "sha256": "f1f9545cff29caa2c32f3b7808bfe667ccc3819de5b41bf52d78d9effedb0e9d"
+      },
+      "original_path": "/workspace/scratch/c07-recovery-20261207/uniform-measuring-coupling-handoff-01/uniform-measuring-coupling.md",
+      "preservation": "exact"
+    }
+  ],
+  "payload_bytes_before_this_manifest": 449658,
+  "payload_count_before_this_manifest": 78,
+  "purpose": "Frozen H7 source and independent review evidence. Corrected and earlier records retain their original bytes. Source programs are data. No proof body for the proposed DH1 consumer and no native products are selected.",
+  "schema": "C07-H7-mathematical-source-archive-01",
+  "single_files": [
+    "native-seed-support-followup-01.md",
+    "native-phase-offset-clarification-02.md",
+    "higher-jets-and-master-shifts-clarifications-02.md"
+  ],
+  "source_root": "/workspace/scratch/c07-recovery-20261207"
+}

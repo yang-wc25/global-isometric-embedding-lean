@@ -1,0 +1,37 @@
+{
+  "node": "C07.H7Cross.DH1",
+  "state": "NOT_RUN_NO_BODY_YET",
+  "frozen_head": {
+    "bytes": 1253,
+    "git": "e233766bd6c747a3f52f107e2fe40a3af3e6886d",
+    "sha256": "a441cd4ea837123e0132d47106323f053182268ea0fd6dbbe4da09c58b0bf3b6"
+  },
+  "direct_imports": [
+    "CriticalEmbedding.Installation.DonorJets",
+    "CriticalEmbedding.Installation.NativeRadialTensorJets"
+  ],
+  "proposed_candidate": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt",
+  "future_private_query_name": "audit_strong_donor_hessian_reference_jets",
+  "required_before_body": "Both complete actual POST records for this published phase-one head and checked DAG.",
+  "required_before_acceptance": [
+    "actual dependency/source/artifact closure",
+    "same-body private witness reversibility and full actual type query",
+    "strict native compile and standard-only kernel axiom query",
+    "independent full-signature consumption",
+    "applicable repository build"
+  ],
+  "observed_actual_type": null,
+  "observed_axioms": null,
+  "allowed_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "canonical_Lean_changes": 0,
+  "new_public_names": 0,
+  "new_acceptances": 0,
+  "new_Lean_Lake_commands": 0,
+  "shared_runtime": "TB01 coordinator's existing recovery and isolation gate; this file neither starts nor schedules a new runtime or queue.",
+  "old_terminal_states": "UNKNOWN",
+  "Theorem1": "OPEN"
+}

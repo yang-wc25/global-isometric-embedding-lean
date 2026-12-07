@@ -1,0 +1,199 @@
+{
+  "scope": "Existing Issue 1 full read-only snapshot; this is search evidence, not another claim ledger",
+  "count": 1032,
+  "first": 7415592213,
+  "last": 7474000297,
+  "ordered_IDs": {
+    "bytes": 11352,
+    "git": "4efd1748f236707c399879b23f4e3553e3eecc37",
+    "sha256": "f1c7c6534bc283b852b588cdf310460fa1c3092ba3f2cc8d20bb4c998d510300"
+  },
+  "pages": [
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=1",
+      "raw_response": {
+        "bytes": 956275,
+        "git": "388080ce39a0e3fc1e5000e5a97131264cb2a151",
+        "sha256": "331b83d29f21bb3fcaa494ecbf29bc907f338c5ec5bb9794dd7fe44266021dbf"
+      },
+      "count": 100,
+      "first": 7415592213,
+      "last": 7428172991,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=2",
+      "raw_response": {
+        "bytes": 499561,
+        "git": "2855ec9f5ebb5771722f0be08671b95d4b1736c4",
+        "sha256": "7d8f74d2ca1d0809c989922e10a9f6d22f386031805e6b14b8969c48e80503eb"
+      },
+      "count": 100,
+      "first": 7440928113,
+      "last": 7442195655,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=3",
+      "raw_response": {
+        "bytes": 514927,
+        "git": "2154bcd9dbb119341b13e5037aa38e1914fa66fa",
+        "sha256": "9419f5c8820ad3aa3cc18ef423107afff5d58ffb73decfc165d0288b93810891"
+      },
+      "count": 100,
+      "first": 7442196394,
+      "last": 7443677611,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=4",
+      "raw_response": {
+        "bytes": 554732,
+        "git": "0b33a2ff487583d2b2169b1065071e8737f54ab2",
+        "sha256": "cfd31a5fa755a166939736e4ca53854ffc7e738de28daa569cf0f4cae9250145"
+      },
+      "count": 100,
+      "first": 7443721940,
+      "last": 7445325195,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=5",
+      "raw_response": {
+        "bytes": 604251,
+        "git": "2d2a415dde103a06aec654224149114932ea4a8e",
+        "sha256": "fc6fabc7c061db3eba8e0a35c20c07c2fe4655869f5bd4b9c4b4e6d1b60fbfd8"
+      },
+      "count": 100,
+      "first": 7445340693,
+      "last": 7447897868,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=6",
+      "raw_response": {
+        "bytes": 842828,
+        "git": "f641112984bf057d4c9cecc95429b19c99d12e82",
+        "sha256": "55861df6e787ff27cf9586eb2d6c66c2100cca514dd9184d0fb4c627f37451fc"
+      },
+      "count": 100,
+      "first": 7447917768,
+      "last": 7460056458,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=7",
+      "raw_response": {
+        "bytes": 595111,
+        "git": "757dc2e8aae225564810106f535ab39b8c0ca7ee",
+        "sha256": "7ed6890c7491094d743962848892173f98abfeec5470ac167aaf465514ac5f26"
+      },
+      "count": 100,
+      "first": 7460368786,
+      "last": 7461885333,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=8",
+      "raw_response": {
+        "bytes": 645635,
+        "git": "5984179ad03271d6b3713f32950ef923214997e5",
+        "sha256": "61d5b3a1e3b46d75a098c8dc820a3c6c9ab454a74e3ff910f54babf571688d37"
+      },
+      "count": 100,
+      "first": 7461903699,
+      "last": 7463659240,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=9",
+      "raw_response": {
+        "bytes": 671483,
+        "git": "42163509612fe8de2731846e173b5db329d9feeb",
+        "sha256": "54410ecc327f0c4c9ba56630ec38c4aa03d1cd1269fd4793efce613f27738ce3"
+      },
+      "count": 100,
+      "first": 7463666936,
+      "last": 7465823737,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=10",
+      "raw_response": {
+        "bytes": 1794486,
+        "git": "3ab6087c3ec20ada83813d84d18225422752df13",
+        "sha256": "2735a6dbca2ec63ac517d2421553f965008eeeab06ca1cad9eec3c07e7682793"
+      },
+      "count": 100,
+      "first": 7465835684,
+      "last": 7472098656,
+      "complete_response": true
+    },
+    {
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/issues/1/comments?per_page=100&page=11",
+      "raw_response": {
+        "bytes": 577469,
+        "git": "8dc336a7267d558224b2c8382d5e610f3d38cb9e",
+        "sha256": "e43ff54b672b8593b1297e8334ed64500bc846ce87f73e7b239997b264db41a2"
+      },
+      "count": 32,
+      "first": 7472126042,
+      "last": 7474000297,
+      "complete_response": true
+    }
+  ],
+  "literal_results": [
+    {
+      "token": "C07.H7Cross.DH1",
+      "ids": []
+    },
+    {
+      "token": "StrongDonorHessianChecks",
+      "ids": []
+    },
+    {
+      "token": "strong-donor-hessian-phase1-01",
+      "ids": []
+    },
+    {
+      "token": "audit_strong_donor_hessian_reference_jets",
+      "ids": []
+    }
+  ],
+  "hessian_mentions": 113,
+  "semantic_comparisons": [
+    7415640545,
+    7427025426,
+    7427737088,
+    7428172991,
+    7442760146,
+    7443026730,
+    7443494826,
+    7461882529,
+    7462944129,
+    7463250213,
+    7463295683,
+    7464039870,
+    7464538224,
+    7472818205,
+    7473452511,
+    7473569432
+  ],
+  "root_actual_full_local_verification": {
+    "chunk_id": "d9ef01",
+    "wall_time_seconds": 0.000022935,
+    "exit_code": 0,
+    "original_token_count": 50,
+    "output": "{\"full_pages\": 11, \"comments\": 1032, \"first\": 7415592213, \"last\": 7474000297, \"ordered_ids_sha256\": \"f1c7c6534bc283b852b588cdf310460fa1c3092ba3f2cc8d20bb4c998d510300\", \"all_page_full_bytes\": true}\n"
+  },
+  "independent_evidence": "The complete actually returned replay 39aabc and original 1661-byte review message are included. The earlier 2cb432 original stdout was not independently preserved; its later reconstruction is not included or counted as a raw return.",
+  "limitations": "Specific relevant full sources plus the named directory listing and all issue records. Neither keyword absence nor this packet asserts exhaustive semantic coverage of every declaration.",
+  "registered_claim": {
+    "id": 7474199259,
+    "created_at": "2026-12-07T06:46:05Z",
+    "bytes": 6942,
+    "git": "1da3ee57dd4e32943040f1171483ad41585ae5f6",
+    "sha256": "0da8548237744849f76b689fb321916099d264dee4d3db951bb849f5d4a54b76",
+    "exact": true
+  }
+}

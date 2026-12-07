@@ -1,0 +1,212 @@
+{
+  "archive_git": "41741f5a9fdf4418b18f1cedbed0a66601ebb6b5",
+  "source_only": true,
+  "pinned_project": "4d46e3c507363dc5402d2eea51b80daa95cb9e87",
+  "note": "Each individual original retrieval record and its own source pin is retained in the archive. Not a complete import closure or installed artifact inventory.",
+  "files": [
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+      "bytes": 7069,
+      "git": "96336fab3d17cac216b4a51202dea94411fd9870",
+      "sha256": "1ec56e76062a8c40414e332ff02ba52a48115b49f0f58503a1cccceec48058a3"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldIncidenceShifts.lean",
+      "bytes": 5503,
+      "git": "6eaf333494f0c733e7f4a89e9ffde68e805b5edd",
+      "sha256": "f81827641f207532b3bf39ce34d812261fe547b6dc83810bdc7bdda84d7b7bad"
+    },
+    {
+      "archive_path": "numerical-seed-source-followup-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean",
+      "bytes": 7700,
+      "git": "568b71c414e6d2e501ea5b4272c15ae8b0831cc2",
+      "sha256": "ac30aec05e00a85f8db32a58e760d2552f76acbe9ba85e05ab4e421846a41544"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean",
+      "bytes": 5306,
+      "git": "d783eaa643779e643407935c338666db26e92d23",
+      "sha256": "11635c997f4c68c8d22d4481f5a2cc0c766fa5ef5dc4b5fcc2dcc3e27c441f4c"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/README.md",
+      "bytes": 8126,
+      "git": "3882b843fc59488b35f4650837910f810c496fef",
+      "sha256": "142fb42bc980f780f8036d1cf4ecae528cfa4a567caab0cc3a072cbcd35d9fda"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean",
+      "bytes": 3907,
+      "git": "860446da84f2784efa8fa583cad4c84cdcc2b7be",
+      "sha256": "b96203e5d62d6f58dbcc0527bcf4ebcd943c55b69afed91eef1895cb5e7b987e"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+      "bytes": 4518,
+      "git": "c9cf2913a481aa0dad4e0ff44122e144e1cd3ce4",
+      "sha256": "ff0a1c733e99c533e1e25e2e112ca91305b79e5ec96ebb156804a501aa3c101c"
+    },
+    {
+      "archive_path": "pre-c-selector-owner-application-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean",
+      "bytes": 4857,
+      "git": "b5c1bc365e445ea1ead6e1ffa19bfdeaedb85e4b",
+      "sha256": "617b4e6be1d6e8028074751bca2f88f55579273a4b61388a8f045908b55943b7"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Coefficients/Continuation/FiniteOldPlane.lean.source.txt",
+      "bytes": 6274,
+      "git": "8a11ebf346f0b29c377fd255de9fdb20b4e27a4e",
+      "sha256": "049e99ad7ba4dcb5e9b382a8b3dca769bfcde8904d5229faa0d2dcc0e808155c"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean.source.txt",
+      "bytes": 13609,
+      "git": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativeAccelerationJets.lean.source.txt",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "archive_path": "recovered-native-and-seed-sources-01/CriticalEmbedding/Installation/NativePhaseJets.lean.source.txt",
+      "bytes": 12638,
+      "git": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "bytes": 9101,
+      "git": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "bytes": 17129,
+      "git": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeRadialTensorJets.lean",
+      "bytes": 8124,
+      "git": "c6256b3ef9b57fe7c61c156a4d63227965b3ea79",
+      "sha256": "e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+      "bytes": 6396,
+      "git": "509a4f354ea1b3697a19cc876c553e07d61d1187",
+      "sha256": "08b87c22592214aa9fca00f636271a7f5992077cc79e456db296da5265fcecda"
+    },
+    {
+      "archive_path": "strong-donor-hessian-candidate-01/fixed-sources/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+      "bytes": 9097,
+      "git": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86",
+      "sha256": "68ad64c9c825e9c592a6a97ee47cee80daa6da79585c4de3bf4143204906fceb"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "bytes": 9715,
+      "git": "3afeb88250a1530d97c1443b812674e28dddb345",
+      "sha256": "7384c93f010cff425e21d080f145d1c07e061764c750deaacd7eb169a9e34aa3"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/OldPlanePayments.lean",
+      "bytes": 5141,
+      "git": "8495cfb33245b06c020100cd114ebe9022f8617d",
+      "sha256": "e295e8c6682550bfef4d8a230e3218ebaca4421856d921e449c740ff7974e5ae"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "bytes": 3344,
+      "git": "af674c7c1467a606be63329631c36e67cf167aee",
+      "sha256": "5ac4bca5704644b4897478b7c9cd40fcd15ac2dc78e798abf968ddbcb248f23b"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "bytes": 2756,
+      "git": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      "sha256": "3752493af4f992f90e148ba5aa617af0dde669b12480f670bbfca385bd98dc39"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "bytes": 2683,
+      "git": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/GoodCopyPartition.lean",
+      "bytes": 4534,
+      "git": "30b8fbe62bbabf82ae21893aebd72e3010fbca51",
+      "sha256": "7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "bytes": 12733,
+      "git": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "sha256": "4d824473c83f0b951151082103a438472c36e2eabc3207cb6883818ed1e424a6"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/PairPayment.lean",
+      "bytes": 1389,
+      "git": "80dac0d85cc6458a598d9a74146e6c366d126ac4",
+      "sha256": "635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Incidence/SiteCutoffs.lean",
+      "bytes": 7331,
+      "git": "814816f0f77f01e30d938173edcc91b316a529cc",
+      "sha256": "08f8a409b1f6de90c4b37b96cd70945c88f5e1093cd11e01c20a7893cb919326"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/Blueprint.md",
+      "bytes": 35582,
+      "git": "b4a272093759b74e592d4383ae12bac9a0626361",
+      "sha256": "6326a711a3a68f730363c680ec7db00010ae25b117239a05ae6de6223d013631"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/DonorJets.lean",
+      "bytes": 13795,
+      "git": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/FourPartMean.lean",
+      "bytes": 21672,
+      "git": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/NormalStrain.lean",
+      "bytes": 13779,
+      "git": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "bytes": 8154,
+      "git": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "sha256": "4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f"
+    },
+    {
+      "archive_path": "triple-donor-source-handoff-01/fixed-sources/CriticalEmbedding/ThirdBatch07/TANGENT_REAL_FOURIER.md",
+      "bytes": 11504,
+      "git": "7c066f35f3a2e9d76c528bd42c57a332f1efefea",
+      "sha256": "f17115728bed4540653e690764e837f347a0e8c300d46cd17b0e06cbc78db2dc"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean",
+      "bytes": 5770,
+      "git": "9098c06e7c7a41cc8268b2b1dd30fb659158f2ff",
+      "sha256": "9dc2f4431c6cb8f270cdce5e6d5b27786bdb645e90510e49f537e17a0aad3931"
+    },
+    {
+      "archive_path": "uniform-measuring-coupling-handoff-01/fixed-sources/CriticalEmbedding/Incidence/NestedSelectors.lean",
+      "bytes": 3888,
+      "git": "9d85abc286e4a4e284f3c4bd2c2a6c7b803ad229",
+      "sha256": "58a30a56c40f3e569482553852caccec9f8849413a0fb8c4bd27233364f10b71"
+    }
+  ]
+}

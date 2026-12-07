@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_ONLY",
+  "files": {
+    "review.md": {
+      "bytes": 1846,
+      "git": "2d33eefc0a16ae292fd17a8c038e5bf4688465e9",
+      "sha256": "12d15b9150e4363e09b31f980b0a5b0d5c827072e6876fef2fcaa541de1aee48"
+    },
+    "verify-as-run.py": {
+      "bytes": 4050,
+      "git": "bdd9db896909821e61639a9c054ae42682e8aefc",
+      "sha256": "ca8acf0e6b33b25aafe4ee2d0b71cbe6ca534eee93de69a1a18698d85b45d125"
+    },
+    "actual-return.json": {
+      "bytes": 1563,
+      "git": "fdc460ae092238d17534c1152795974abf978b08",
+      "sha256": "75712bda2903c1e717bef4f6d2cdd4b1fffa0a80ce136f9ab887cc8003bf5e95"
+    }
+  }
+}

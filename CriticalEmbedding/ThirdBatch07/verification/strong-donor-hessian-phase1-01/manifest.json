@@ -1,0 +1,224 @@
+{
+  "schema": "C07.H7Cross.DH1 phase-one publication v1",
+  "status": "BODYLESS_SOURCE_ONLY",
+  "claim": 7474199259,
+  "observed_parent": "dfad4c38219a467296d7d1ab442711f53eb65e15",
+  "owned_prefix": "CriticalEmbedding/ThirdBatch07/",
+  "frozen_header": {
+    "bytes": 1253,
+    "git": "e233766bd6c747a3f52f107e2fe40a3af3e6886d"
+  },
+  "frozen_DAG": {
+    "bytes": 6709,
+    "git": "372018e2d56accfcae966a6b260471a4b6760be0"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/Interface.lean.head.txt",
+      "bytes": 1253,
+      "git": "e233766bd6c747a3f52f107e2fe40a3af3e6886d",
+      "sha256": "a441cd4ea837123e0132d47106323f053182268ea0fd6dbbe4da09c58b0bf3b6",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/DAG.md",
+      "bytes": 6709,
+      "git": "372018e2d56accfcae966a6b260471a4b6760be0",
+      "sha256": "512dea6e0b138c5266417ef83a6b745d946b188e993843b58ffc35b1acb0a05c",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-DAG-v1.md",
+      "bytes": 6455,
+      "git": "5d98bb3b6bbc6e2f5aad49b7b4425b33692b2de1",
+      "sha256": "ab067555832add733a950fa0cbdcdf3bfef3af2041345abdfb4dc1bf7b4a3317",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/independent-interface-review.md",
+      "bytes": 2875,
+      "git": "060a1597d5b38755f43a362ef0efd0367cc463b5",
+      "sha256": "01485a0a74a2a64e5b3becb5e264edee105d55db1ffb9b86ac1e32b9fb756f8e",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/independent-DAG-v2-review.md",
+      "bytes": 992,
+      "git": "68c5d9a7b689a2d06a2761e5176dcd4aac237410",
+      "sha256": "144fa174cbd2ce1a070885dea6d4ea52bbab77d8d3ae5554e3aa34051a7b3715",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/claim-review/original-review-message.txt",
+      "bytes": 1661,
+      "git": "87eb06233036c00f9ec6155fc10b01c58b3859b2",
+      "sha256": "b4d12be8c5399274c8c76aebe576d41ec1e74875c70593ce0b345472f3c2e5fc",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/claim-review/actual-replay-tool-return.json",
+      "bytes": 5618,
+      "git": "5c5bc8946b04ffb368878fb3a52b42d630ec4a22",
+      "sha256": "98f55e7109d8d344a35fb31ea8db91388caccd3ccf2c3c5737734c2176b090b0",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/claim-review/scan-issue-snapshot.py.source.txt",
+      "bytes": 1220,
+      "git": "037e801f767bbc2cb3f60dedb1c853945cccfb1b",
+      "sha256": "6b39955d6a17c31353f9fb1f6c1fbfbb7846ce90ef135232f6f14b833cd1282e",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/PAYLOAD-MANIFEST.json",
+      "bytes": 40343,
+      "git": "e6f3280e04dab93eb4337ca6c822077cc968a8b4",
+      "sha256": "4738030afd74ca9cd6ace0a3dbe9c8a2e35222f5c71918c3be0c02380f37f421",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/independent-review/actual-return.json",
+      "bytes": 1563,
+      "git": "fdc460ae092238d17534c1152795974abf978b08",
+      "sha256": "75712bda2903c1e717bef4f6d2cdd4b1fffa0a80ce136f9ab887cc8003bf5e95",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/independent-review/manifest.json",
+      "bytes": 624,
+      "git": "64589dd016e0e8e16998c05e2521792847c11d06",
+      "sha256": "6024036dfaff7fb126d817c16dd43f6f9bff754d3965dd371f0e3a027a17bbe9",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/independent-review/review.md",
+      "bytes": 1846,
+      "git": "2d33eefc0a16ae292fd17a8c038e5bf4688465e9",
+      "sha256": "12d15b9150e4363e09b31f980b0a5b0d5c827072e6876fef2fcaa541de1aee48",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/independent-review/verify-as-run.py.source.txt",
+      "bytes": 4050,
+      "git": "bdd9db896909821e61639a9c054ae42682e8aefc",
+      "sha256": "ca8acf0e6b33b25aafe4ee2d0b71cbe6ca534eee93de69a1a18698d85b45d125",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/root-verify-archive.py.source.txt",
+      "bytes": 2700,
+      "git": "1559ff21c26a8ac4de406f25da50494477634c7f",
+      "sha256": "1c217be1db45edf24e09d8fac960b51bf68238d68471929f6d0d42d8ea7f531d",
+      "kind": "exact_original_source_or_review"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/root-actual-archive-check.json",
+      "bytes": 961,
+      "git": "4f8d8f0e861d21fe94ee360b5460784d8a47a5f5",
+      "sha256": "6a7234dce9acf3b37413b8db8f1987947a3d6f2bbcc34044920fc726cc5ad908",
+      "kind": "actual_tool_return_serialization"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/claim-body-original.md",
+      "bytes": 6942,
+      "git": "1da3ee57dd4e32943040f1171483ad41585ae5f6",
+      "sha256": "0da8548237744849f76b689fb321916099d264dee4d3db951bb849f5d4a54b76",
+      "kind": "exact_published_claim_body"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/claim-search.json",
+      "bytes": 7038,
+      "git": "d3ba87523d8554b020ef72fb2880ec226efe8419",
+      "sha256": "2088b4a8a1f60d9b0401bafcc56e0202cb5f20ed8c31a23da8e04bb11f6ae117",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/dependency-micrograph.json",
+      "bytes": 2603,
+      "git": "1bd93c4e47986a5c074476b3d6f70048d8ccee43",
+      "sha256": "ab02aa2419f327956dd5bc0d75564768e21a4bd87e3f77360b437dc546a66dd1",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/fixed-source-identities.json",
+      "bytes": 10735,
+      "git": "34fee0323a2b86b15faa997b2b13c1a5fc4a70a9",
+      "sha256": "bdcab07e169a7dca33318f966c1729cb77d6f2d6eccb682606113cb278408db4",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/native-verification-plan.json",
+      "bytes": 1487,
+      "git": "6053946f9e8d1828f2306d6f17f149f3319f50ff",
+      "sha256": "92395cd2448293ceb53b908ceec523a0bbda62f7c17444c87165ed9f80763de8",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/root-interface-review.md",
+      "bytes": 3368,
+      "git": "b281d2b564ed74c092dcb64a03498e93c2e82d9f",
+      "sha256": "119fa7a3ad2475efea6a4f3da5a227eb07f7e5bf20d6de170dcc04b4dcd43688",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/README.md",
+      "bytes": 5297,
+      "git": "6d46c582c257b76ecc1f374ddf32a828a253af58",
+      "sha256": "605b533c916e303664565875d47d7b3ef32d015f67aed13f04214d40611d9135",
+      "kind": "new_phase_one_record"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 15869,
+      "git": "c191c5f7027593d66db25b1a84133766886e63f5",
+      "sha256": "afe95a24650699d6503df7768dcc45fb26cd0a3fac1d3ae0db1d5329c6497e10",
+      "kind": "append_only_existing_owner_document"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/BLUEPRINT.md",
+      "bytes": 10903,
+      "git": "cc3f058cc5e099f25cc637a16c118c40b614b9fa",
+      "sha256": "21a6285ca89170759cc5d61776975233ad1b282b9ba87ccad23f0cdaebe72a5e",
+      "kind": "append_only_existing_owner_document"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 51150,
+      "git": "33775fe8a3a9aa6fc263388202b14bb73b84dc9d",
+      "sha256": "71b56cc22f6fb2113c70bfcdf374cea7e75ddbee4c89ee14e1886fd5f3af8a2a",
+      "kind": "append_only_existing_owner_document"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-phase1-01/historical-math/h7-mathematical-source-evidence-01.tar.gz",
+      "bytes": 144405,
+      "git": "41741f5a9fdf4418b18f1cedbed0a66601ebb6b5",
+      "sha256": "3915d74bff1815c7b1586dd4a0a2d1206a6d312fc4c3f48ba3683e2ae1eb6a46",
+      "kind": "binary_exact_original"
+    }
+  ],
+  "existing_document_prefixes": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/README.md",
+      "bytes": 15120,
+      "git": "a71901a545bb13c0743c29be3d7958129f678d8f",
+      "sha256": "6b61b595e985dc15ae91e69ac18205b242dd9181aa9ca2ec031aabfcfd046255"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/BLUEPRINT.md",
+      "bytes": 9885,
+      "git": "135ca94f2075e2ae0ded2dd5540a837ae320511c",
+      "sha256": "86a9be343ae2bdc6bc4279134b36806ce94cb99c47f172c4a049ec602cfd9939"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+      "bytes": 48462,
+      "git": "afd25ccaa85ba86e53cf94a608e7c43d6bad9726",
+      "sha256": "0faee231121c646f3ea68c9d41bd38ad5dbffffaaf20fe147bd7b6a23d735579"
+    }
+  ],
+  "native_commands": 0,
+  "new_public_names": 0,
+  "canonical_Lean_changes": 0,
+  "new_acceptances": 0,
+  "Theorem1": "OPEN"
+}

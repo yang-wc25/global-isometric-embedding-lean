@@ -1,0 +1,7 @@
+{
+  "chunk_id": "4d9520",
+  "wall_time_seconds": 0.000041963,
+  "exit_code": 0,
+  "original_token_count": 337,
+  "output": "{\"all_modes\": \"0444\", \"archived_programs_executed\": 0, \"container\": {\"bytes\": 144405, \"git\": \"41741f5a9fdf4418b18f1cedbed0a66601ebb6b5\", \"sha256\": \"3915d74bff1815c7b1586dd4a0a2d1206a6d312fc4c3f48ba3683e2ae1eb6a46\"}, \"crc32\": \"b8ef36ac\", \"cross_directory_review_references\": 3, \"exact_bytes\": 449658, \"exact_originals\": 78, \"gzip_single_member\": true, \"manifest\": {\"bytes\": 40343, \"git\": \"e6f3280e04dab93eb4337ca6c822077cc968a8b4\", \"sha256\": \"4738030afd74ca9cd6ace0a3dbe9c8a2e35222f5c71918c3be0c02380f37f421\"}, \"nested_ref_counts\": {\"independent-native-donor-normalization-01/manifest.json\": 3, \"independent-native-donor-source-supplement-01/manifest.json\": 2, \"independent-old-tangential-hessian-leakage-01/manifest.json\": 3, \"independent-three-donor-wiring-review-01/manifest.json\": 6, \"independent-uniform-measuring-coupling-review-01/manifest.json\": 3, \"numerical-seed-source-followup-01/manifest.json\": 6, \"pre-c-selector-owner-application-01/manifest.json\": 9, \"triple-donor-source-handoff-01/manifest.json\": 20, \"uniform-measuring-coupling-handoff-01/manifest.json\": 4}, \"observed_filenames_and_contents\": 79, \"regular_members\": 79, \"roots\": 12, \"sensitive_pattern_matches\": {\"auth_header\": 0, \"credential_shapes\": 0, \"private_pem\": 0, \"signed_query\": 0}, \"single_files\": 3, \"status\": \"SOURCE_ONLY\", \"tar_bytes\": 552960, \"zero_tail\": 3584}\n"
+}

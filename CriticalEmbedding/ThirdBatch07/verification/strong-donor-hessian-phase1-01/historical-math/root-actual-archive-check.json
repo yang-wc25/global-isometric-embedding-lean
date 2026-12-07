@@ -1,0 +1,7 @@
+{
+  "chunk_id": "46272f",
+  "wall_time_seconds": 0.000031047,
+  "exit_code": 0,
+  "original_token_count": 195,
+  "output": "{\"Lean_Lake\": 0, \"all_exact\": true, \"archive\": {\"bytes\": 144405, \"git\": \"41741f5a9fdf4418b18f1cedbed0a66601ebb6b5\", \"sha256\": \"3915d74bff1815c7b1586dd4a0a2d1206a6d312fc4c3f48ba3683e2ae1eb6a46\"}, \"archived_programs_executed\": 0, \"kind\": \"ROOT_INDEPENDENT_FULL_MATH_ARCHIVE_ORIGINAL_BYTE_CHECK\", \"locks\": 0, \"manifest\": {\"bytes\": 40343, \"git\": \"e6f3280e04dab93eb4337ca6c822077cc968a8b4\", \"sha256\": \"4738030afd74ca9cd6ace0a3dbe9c8a2e35222f5c71918c3be0c02380f37f421\"}, \"members\": 79, \"original_paths_reopened\": 78, \"payload_bytes\": 449658, \"payloads\": 78, \"scope\": \"Data/container and all original-file bytes only. No new mathematical kernel acceptance; historical proof-stage records unchanged.\", \"single_gzip\": true, \"terminal_zero_bytes\": 3584, \"uncompressed_tar_bytes\": 552960}\n"
+}
