@@ -240,9 +240,11 @@ theorem rankGramNormal_surjective_fderiv
     apply frameGramDerivative_surjective_of_dual Q hQ (pivotFrame z) (fun i j => R j i)
     intro i j
     change finiteCoordinateStress D (fun k => R k i) (pivotFrame z j) = _
-    rw [finiteCoordinateStress_symm D hs,
-      finiteCoordinateStress_pairing D (Matrix.of (pivotFrame z)) R j i,hR,Matrix.one_apply]
-    simp only [eq_comm]
+    calc
+      _ = finiteCoordinateStress D (pivotFrame z j) (fun k => R k i) := finiteCoordinateStress_symm D hs _ _
+      _ = (Matrix.of (pivotFrame z) * D * R) j i := finiteCoordinateStress_pairing D _ R j i
+      _ = (1 : Matrix (Fin c) (Fin c) ℝ) j i := congrFun (congrFun hR j) i
+      _ = _ := by simp only [Matrix.one_apply,eq_comm]
   rintro ⟨W, S⟩
   obtain ⟨H, hH⟩ := hG S
   let u : RectangularData c m k := liftPivotFrame H

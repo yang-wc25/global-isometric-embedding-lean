@@ -58,6 +58,67 @@ theorem reserve_closed_star_846 (hn : 9 ≤ n) :
   unfold oldDegree
   omega
 
+/-- On the absolute large-dimension tail the same graph, including
+the reserve diagonal, has the sharper fee used by the installed pencil. -/
+theorem reserve_closed_star_400 (hn : 0<n) (hs : 200 ≤ Nat.sqrt n) :
+    (extendedDegree (oldDegree n)+1)+1 ≤ 400*(Nat.sqrt n+1) := by
+  have hp := order_le_sqrt hn
+  rw [extendedDegree_formula]
+  unfold oldDegree
+  omega
+
+section IntegerInterface
+
+/-- A concrete equality of all coefficient combinations identifies
+the installed initial rows with the named material congruence. -/
+theorem initial_eq_materialRows (P : Matrix (Fin n) (Fin v) ℂ)
+    (F : (Fin h → ℂ) →ₗ[ℂ] Ambient v) (C : Fin h → Ambient n)
+    (actual : ∀ c, P*F c*P.transpose = ∑ i, c i • C i) :
+    C = materialRows P F := by
+  funext i
+  have h := actual (Pi.single i 1)
+  have one : (∑ j, (Pi.single i (1 : ℂ) j) • C j) = C i := by
+    simp [Pi.single_apply,ite_smul,Finset.sum_ite_eq,Finset.sum_ite_eq']
+  rw [one] at h
+  change C i = push P (F (Pi.single i 1))
+  rw [push_apply]
+  exact h.symm
+
+/-- Integer windows supply a bound on the actual relation dimension.
+This is the interface for downstream measured-row structures, which
+may specify congruence by a full coefficient identity. It never asks
+the integer point to inherit a formal rank bound from the real seed. -/
+theorem integer_directional_bound {Δ S drop extra Cdeg Cdrop : ℕ}
+    (U : Submodule ℂ (Fin n → ℂ)) (ha : Module.finrank ℂ U+a=n) (ha' : n-2 ≤ a)
+    (P : Matrix (Fin n) (Fin v) ℂ) (F : (Fin h → ℂ) →ₗ[ℂ] Ambient v)
+    (injective : Function.Injective F) (star : Fin v → Finset (Fin v))
+    (supported : ∀ c, F c ∈ graphStressSpace star)
+    (C : Fin h → Ambient n) (actual : ∀ c, P*F c*P.transpose = ∑ i, c i • C i)
+    (x : Fin m → Fin n → ℂ) (inventory : slots a ≤ h+m+drop+extra)
+    (degree : Δ+1 ≤ Cdeg*S) (dropped : drop ≤ Cdrop*S)
+    (window : ∀ b ≥ n-2, ∀ T : Matrix (Fin b) (Fin n) ℂ, T.rank=b →
+      sampledGraphNullity star (T*P) ≤ 16*(Δ+1))
+    (counts : ∀ (j : Fin a ↪ Fin n) (G : Matrix (Fin a) (Fin (n-a)) ℂ),
+      let T := materialGraphPlane (completeFirstPivot j).choose G
+      largePrefixStalls (S/4) (Matrix.of (restrictedInitial T C)).mulVecLin.ker
+        (List.ofFn fun i => reading T (x i)) < 32*S) :
+    Module.finrank ℂ (directional U C x) ≤ extra+(Cdrop+16*Cdeg+32)*S := by
+  have heq := initial_eq_materialRows P F C actual
+  apply transfer_graph_bound U ha C x
+  intro j G
+  let T := materialGraphPlane (completeFirstPivot j).choose G
+  obtain ⟨R,hR⟩ := materialGraphPlane_rightInverse (completeFirstPivot j).choose G
+  have full : T.rank=a := by
+    have h := Matrix.rank_mul_le_left T R
+    rw [show T*R=1 from hR,Matrix.rank_one,Fintype.card_fin] at h
+    exact le_antisymm (by simpa using T.rank_le_card_height) h
+  have hinit : Module.finrank ℂ (Matrix.of (restrictedInitial T C)).transpose.mulVecLin.ker ≤ 16*(Δ+1) := by
+    rw [heq]
+    exact integer_relation_bound T P F injective star supported Δ (window a ha' T full)
+  exact prefix_count_bound (restrictedInitial T C) T x hinit inventory degree dropped (counts j G)
+
+end IntegerInterface
+
 section NamedRows
 
 variable {V W : Type*} [Fintype W] {r : ℕ}
@@ -413,6 +474,7 @@ theorem held_one_two_of_pass (hn : 9 ≤ n) (hq : q=(n-1).choose 2) (pos : 0<n)
 end SameAffineParameter
 
 #print axioms physical_one_two
+#print axioms integer_directional_bound
 #print axioms held_one_two
 #print axioms ae_one_two_prefixes
 #print axioms held_one_two_of_pass

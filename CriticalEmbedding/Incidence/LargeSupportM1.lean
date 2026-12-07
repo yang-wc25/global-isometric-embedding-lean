@@ -59,8 +59,13 @@ theorem hasFDerivAt_ordinarySquares (w : J → ℝ) (g : Jet J n) :
         g i (orderedPair s).2 • read i (orderedPair s).1)) g :=
     ((read (J := J) i (orderedPair s).1).hasFDerivAt.mul
       (read i (orderedPair s).2).hasFDerivAt).const_smul (w i)
-  simpa only [ordinarySquares,Finset.sum_apply] using
-    (HasFDerivAt.sum (u := Finset.univ) (fun i _ => each i))
+  have hsum := HasFDerivAt.sum (u := Finset.univ) (fun i _ => each i)
+  have he : (∑ i, fun x : Jet J n => w i * (x i (orderedPair s).1 * x i (orderedPair s).2)) =
+      fun x => ordinarySquares w x s := by
+    funext x
+    simp only [Finset.sum_apply,ordinarySquares]
+  rw [he] at hsum
+  exact hsum
 
 private theorem derivative_entry (w : J → ℝ) (g v : Jet J n) (s : Sym2 (Fin n)) :
     ordinaryDerivative w g v s = ∑ j, w j * (g j (orderedPair s).1 * v j (orderedPair s).2 +

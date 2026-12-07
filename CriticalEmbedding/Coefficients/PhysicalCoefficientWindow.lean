@@ -12,7 +12,7 @@ noncomputable section
 
 namespace CriticalEmbedding.Coefficients
 
-open Set Bundle Manifold Filter MeasureTheory Continuation Incidence
+open Set Bundle Manifold Filter MeasureTheory Continuation Incidence Function
 open scoped Classical Topology ContDiff BigOperators AtlasParameterInstances
 
 section Measuring
@@ -137,9 +137,14 @@ theorem namedPotential_smooth (protectedNames : Finset (Fin q)) (names : K ⊕ O
     ∀ i, ContMDiff I 𝓘(ℝ,ℝ) ∞ (namedPotential protectedNames names recipe g i) := by
   intro i
   by_cases hi : i ∈ protectedNames
-  · simp only [namedPotential, dif_pos hi]
+  · have he : namedPotential protectedNames names recipe g i =
+        fun x => recipe i (x, fun k => g (names (.inl k)) x) := funext fun _ => dif_pos hi
+    rw [he]
     exact (hr i).comp (contMDiff_id.prodMk (contMDiff_pi_module_iff.mpr fun k => hg _))
-  · simpa [namedPotential,hi] using hg (names (.inr ⟨i,hi⟩))
+  · have he : namedPotential protectedNames names recipe g i =
+        g (names (.inr ⟨i,hi⟩)) := funext fun _ => dif_neg hi
+    rw [he]
+    exact hg _
 
 theorem namedCharacter_smooth {J : Type*} {protectedNames : Finset (Fin q)}
     (names : K ⊕ OrdinaryScoreName protectedNames ↪ N) (chars : Matrix J R ℤ) (reg : R → K)
@@ -251,7 +256,7 @@ theorem affineRawDeletion_intrinsic (A : FiniteJetAtlas I M)
     let g := affineGlobalField A f₀ (coords t)
     MaterialDeletedSquares (I := I) (fun x i => namedPotential protectedNames names recipe g i x)
       (namedCharacter names chars reg g) maxErased ((123*n+39)/40) := by
-  let g := affineGlobalField A f₀ (coords t)
+  intro g
   have hg (j : N) : ContMDiff I 𝓘(ℝ,ℝ) ∞ (g j) := (hf j).add (finiteJetField_contMDiff A (coords t) j)
   intro x erased he s hs Q hheld hopt
   by_contra hne
@@ -278,7 +283,9 @@ theorem affineRawDeletion_intrinsic (A : FiniteJetAtlas I M)
         (e.map_source hx) j hmem]
       exact hscore
     · simp only [actualRawHeldScore,dif_neg hmem]
-      simpa only [f,namedPotential,dif_neg hmem] using hscore
+      have heq : f = g (names (.inr ⟨j,hmem⟩)) := funext fun _ => dif_neg hmem
+      rw [heq] at hscore
+      exact hscore
   have hop (j : J) (hj : j ∈ s) : dotProduct (optionalCharacterRows chars reg spec j) w = 0 := by
     have h := affine_optionalCharacterRows_eq_square A coords f₀ hf b c.val protectedNames names chars reg t
       (e x) (e.map_source hx) j w
@@ -527,7 +534,10 @@ theorem chart_quadratic_square (b : Module.Basis (Fin n) ℝ E) (c x : M)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  ring
+  dsimp only [a]
+  simp only [QuadraticMap.polarBilin_apply_apply]
+  rw [QuadraticMap.polar_comm Q (chartCotangent (I := I) b c x j) (chartCotangent (I := I) b c x i)]
+  <;> ring
 
 private theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M)
     (foot : Mark → M) (hfoot : Continuous foot) (mark : Mark) (hx : foot mark ∈ (extChartAt I c).source)
@@ -540,9 +550,10 @@ private theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M
   let h (z : ℝ × Mark) := (z.1,e (foot z.2))
   obtain ⟨U,hU,hg,hmem⟩ := existsOpenJointChartDomain (I := I) 2 φ c Ω hΩ (hφ.of_le (by simp))
   have hzero : h (0,mark) ∈ U := hmem 0 (foot mark) hx hbase
+  have hfoot' : ContinuousAt (fun z : ℝ × Mark => foot z.2) (0,mark) :=
+    (hfoot.comp continuous_snd).continuousAt
   have hh : ContinuousAt h (0,mark) := continuous_fst.continuousAt.prodMk
-    (((continuousOn_extChartAt c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)).comp _
-      (hfoot.continuousAt.comp _ continuous_snd.continuousAt))
+    (((continuousOn_extChartAt c).continuousAt ((isOpen_extChartAt_source c).mem_nhds hx)).comp hfoot')
   have hd : ContDiffOn ℝ 1 (fun w => fderiv ℝ g w) U := hg.fderiv_of_isOpen hU (by norm_num)
   have he : ∀ᶠ z : ℝ × Mark in 𝓝 (0,mark), h z ∈ U :=
     hh.preimage_mem_nhds (hU.mem_nhds hzero)
@@ -552,7 +563,7 @@ private theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M
     have hgz := ((hg.contDiffAt (hU.mem_nhds hz)).differentiableAt (by norm_num)).hasFDerivAt
     exact DFunLike.congr_fun ((hgz.comp (h z).2
       (hasFDerivAt_prodMk_right (𝕜 := ℝ) z.1 (h z).2)).fderiv) (b i)
-  exact (((hd.continuousOn.continuousAt (hU.mem_nhds hzero)).comp _ hh).clm_apply
+  exact (((hd.continuousOn.continuousAt (hU.mem_nhds hzero)).comp hh).clm_apply
     continuousAt_const).congr_of_eventuallyEq agree
 
 private theorem continuousAt_sum_real {X J : Type*} [TopologicalSpace X]
@@ -593,9 +604,12 @@ theorem continuousAt_material_square_of_chart (b : Module.Basis (Fin n) ℝ E) (
   have hfixed : ContMDiffAt I 𝓘(ℝ,ℝ) ∞ (fun y => φ (z.1,y)) (foot z.2) :=
     (hφ.contMDiffAt (hΩ.mem_nhds hΩz)).comp _ (contMDiffAt_const.prodMk contMDiffAt_id)
   have he := chart_quadratic_square b c (foot z.2) hz (Q z) _ (hfixed.mdifferentiableAt (by simp))
-  dsimp only at he
+  change 2 * Q z (mvfderiv I (fun y => φ (z.1,y)) (foot z.2)) =
+    ∑ i, ∑ j, (coeff z i * coeff z j) * (Q z).polarBilin
+      (chartCotangent (I := I) b c (foot z.2) i) (chartCotangent (I := I) b c (foot z.2) j) at he
   change _ = (1/2:ℝ) * _
-  linarith
+  rw [← he]
+  ring
 
 end MaterialContinuity
 
@@ -675,11 +689,14 @@ theorem coupled_named_readout_continuousAt
     hcs (fun z => opt i z.2) univ isOpen_univ (mem_univ _) ((ho i).comp contMDiff_snd).contMDiffOn
   have hfoot' := hfoot.comp (continuous_snd : Continuous (@Prod.snd ℝ Mark))
   have hheld (i : Fin q) : ContinuousAt (fun z : Z => B z (v z) i) (0,mark) := by
-    have hsite := ((siteAmplitude_contMDiff layout.target donor hdonor i).continuous.comp hfoot').continuousAt
+    have hsite : ContinuousAt (fun z : Z => siteAmplitude layout.target donor i (foot z.2)) (0,mark) :=
+      ((siteAmplitude_contMDiff layout.target donor hdonor i).continuous.comp hfoot').continuousAt
     have hsum := continuousAt_sum_real Finset.univ
       (fun l (z : Z) => code.mulVec (detector i) l * harm z (receiver i) l (v z)) (0,mark)
       (fun l _ => continuousAt_const.mul (hh mark u _ l))
-    have h := ((hdiag i).continuousAt.mul (hbase i)).add ((continuousAt_const.mul hsite).mul hsum)
+    have hδ : ContinuousAt (fun z : Z => δ * siteAmplitude layout.target donor i (foot z.2)) (0,mark) :=
+      continuousAt_const.mul hsite
+    have h := ((hdiag i).continuousAt.mul (hbase i)).add (hδ.mul hsum)
     simpa [B,coupledPhysicalHeld,ContinuousLinearMap.sum_apply,intrinsicSquareReading,smul_eq_mul,Q] using h
   have hrow (j : RetainedOldLineName n) : ContinuousAt (fun z : Z => row z j (v z)) (0,mark) := hopt j
   have harray : ContinuousAt (fun z : Z => (heldMaskedReadout (B z) (row z) (mask z) s (v z) :
@@ -688,10 +705,12 @@ theorem coupled_named_readout_continuousAt
     rintro (i | j)
     · exact hheld i
     · by_cases hj : j ∈ s
-      · simpa only [heldMaskedReadout_optional,if_pos hj] using ((hm j).comp hfoot').continuousAt.mul (hrow j)
+      · have hm' : ContinuousAt (fun z : Z => mask z j) (0,mark) := ((hm j).comp hfoot').continuousAt
+        simp only [heldMaskedReadout_optional,if_pos hj]
+        exact hm'.mul (hrow j)
       · simp only [heldMaskedReadout_optional,if_neg hj]
         exact continuousAt_const
-  have hvec := eqY.continuous.continuousAt.comp (0,mark) harray
+  have hvec := eqY.continuous.continuousAt.comp harray
   change ContinuousAt (fun z : Z => ((Bundle.Trivial.trivialization Z Y).continuousLinearMapAt ℝ z)
     (heldMaskedReadout (B z) (row z) (mask z) s (v z))) (0,mark)
   simpa only [Bundle.Trivial.continuousLinearMapAt_trivialization,ContinuousLinearMap.id_apply] using hvec
