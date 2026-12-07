@@ -700,6 +700,37 @@ private theorem terms_budget (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S �
 
 end PriceTensorTerms
 
+section ProjectedPulseColumns
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private theorem projected_one_column {W Z : Type*}
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (L : W →L[ℝ] Z) (post : (D →L[ℝ] W) →L[ℝ] (D →L[ℝ] Z))
+    (post_eq : ∀ T, post T = L.comp T) (hL : ‖L‖ ≤ 1) (hpost : ‖post‖ ≤ 1)
+    (joint : D → W) (slow fast : D → D →L[ℝ] W) (H t : ℝ) (hH : 0 ≤ H) (ht : t ≤ 1)
+    (reg : ContDiffOn ℝ ∞ joint O) (bJoint : JetBudget J nativeScale O S joint H)
+    (bSlow : JetBudget J nativeScale O S slow (H*t)) (bFast : JetBudget J nativeScale O S fast H)
+    (velocity : EqOn (fderiv ℝ joint) (slow+fast) O) :
+    DifferentiableOn ℝ (L ∘ joint) O ∧
+      EqOn (fderiv ℝ (L ∘ joint)) (post ∘ slow + post ∘ fast) O ∧
+      JetBudget J nativeScale O S (L ∘ joint) H ∧
+      JetBudget J nativeScale O S (post ∘ slow) (H*t) ∧
+      JetBudget J nativeScale O S (post ∘ fast) H ∧
+      JetBudget J nativeScale O S (fderiv ℝ (L ∘ joint)) (2*H) := by
+  have eq : EqOn (fderiv ℝ (L ∘ joint)) (post ∘ slow + post ∘ fast) O := by
+    intro y hy
+    have hj := (reg.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
+    rw [fderiv_comp y L.differentiableAt hj,L.fderiv,velocity hy]
+    change L.comp (slow y + fast y) = post (slow y) + post (fast y)
+    rw [← post_eq,map_add]
+  have bs := mapped_price post hpost hO hSO bSlow
+  have bf := mapped_price post hpost hO hSO bFast
+  have coarse : H*t+H ≤ 2*H := by linarith [mul_le_of_le_one_right hH ht]
+  exact ⟨(L.contDiff.comp_contDiffOn reg).differentiableOn (by simp),eq,
+    mapped_price L hL hO hSO bJoint,bs,bf,budget_congr hO hSO eq ((JetBudget.add hO hSO bs bf).le coarse)⟩
+
 private theorem projected_joint_estimates (J : ℕ) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
     (joint : D → V × V) (slow fast : D → D →L[ℝ] V × V) (H t : ℝ) (hH : 0 < H) (ht₁ : t ≤ 1)
     (rJoint : ContDiffOn ℝ ∞ joint O)
@@ -721,34 +752,17 @@ private theorem projected_joint_estimates (J : ℕ) (O S : Set D) (hO : IsOpen O
       JetBudget J nativeScale O S SY (H*t) ∧ JetBudget J nativeScale O S FN H ∧
       JetBudget J nativeScale O S NZ (2*H) ∧ JetBudget J nativeScale O S WY (2*H) := by
   intro Z Y SN SY FN FY NZ WY
-  have bZ : JetBudget J nativeScale O S Z H :=
-    mapped_price _ (ContinuousLinearMap.norm_fst_le _ _ _) hO hSO bJoint
-  have bSN : JetBudget J nativeScale O S SN (H*t) :=
-    mapped_price _ pairFst_norm hO hSO bSlow
-  have bSY : JetBudget J nativeScale O S SY (H*t) :=
-    mapped_price _ pairSnd_norm hO hSO bSlow
-  have bFN : JetBudget J nativeScale O S FN H := mapped_price _ pairFst_norm hO hSO bFast
-  have bFY : JetBudget J nativeScale O S FY H := mapped_price _ pairSnd_norm hO hSO bFast
-  have rZ : DifferentiableOn ℝ Z O :=
-    ((ContinuousLinearMap.fst ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
-  have rY : DifferentiableOn ℝ Y O :=
-    ((ContinuousLinearMap.snd ℝ V V).contDiff.comp_contDiffOn rJoint).differentiableOn (by simp)
-  have dz : EqOn NZ (SN+FN) O := by
-    intro y hy
-    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-    change fderiv ℝ ((ContinuousLinearMap.fst ℝ V V) ∘ joint) y = _
-    rw [fderiv_comp y (ContinuousLinearMap.fst ℝ V V).differentiableAt j,
-      (ContinuousLinearMap.fst ℝ V V).fderiv,velocity hy] <;> rfl
-  have dy : EqOn WY (SY+FY) O := by
-    intro y hy
-    have j := (rJoint.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-    change fderiv ℝ ((ContinuousLinearMap.snd ℝ V V) ∘ joint) y = _
-    rw [fderiv_comp y (ContinuousLinearMap.snd ℝ V V).differentiableAt j,
-      (ContinuousLinearMap.snd ℝ V V).fderiv,velocity hy] <;> rfl
-  have coarse : H*t+H ≤ 2*H := by linarith [mul_le_of_le_one_right hH.le ht₁]
-  have bNZ := budget_congr hO hSO dz ((JetBudget.add hO hSO bSN bFN).le coarse)
-  have bWY := budget_congr hO hSO dy ((JetBudget.add hO hSO bSY bFY).le coarse)
+  obtain ⟨rZ,dz,bZ,bSN,bFN,bNZ⟩ := projected_one_column J O S hO hSO
+    (ContinuousLinearMap.fst ℝ V V) (pairFst (n:=n) (N:=N)) (fun _ => rfl)
+    (ContinuousLinearMap.norm_fst_le _ _ _) pairFst_norm joint slow fast H t
+    hH.le ht₁ rJoint bJoint bSlow bFast velocity
+  obtain ⟨rY,dy,_,bSY,_,bWY⟩ := projected_one_column J O S hO hSO
+    (ContinuousLinearMap.snd ℝ V V) (pairSnd (n:=n) (N:=N)) (fun _ => rfl)
+    (ContinuousLinearMap.norm_snd_le _ _ _) pairSnd_norm joint slow fast H t
+    hH.le ht₁ rJoint bJoint bSlow bFast velocity
   exact ⟨rZ,rY,dz,dy,bZ,bSN,bSY,bFN,bNZ,bWY⟩
+
+end ProjectedPulseColumns
 
 private theorem physical_pulse_payment (F p : D → V) (weights : Fin m → D → ℝ)
     (v : Fin m → D → V) (b ψ : D → ℝ) (model : D → Hess) (c : D) (s : Scale)
@@ -806,8 +820,11 @@ private theorem physical_pulse_payment (F p : D → V) (weights : Fin m → D �
   intro w
   let P := nativePosition F c s
   have reg := hF.contDiffAt (hΩ.mem_nhds (hmap hy))
-  have dP : DifferentiableAt ℝ P y :=
-    (((reg.differentiableAt (by simp)).comp y (aff.differentiable (by simp) y)).sub_const _).const_smul _
+  have dP : DifferentiableAt ℝ P y := by
+    change DifferentiableAt ℝ (fun z : D => (s:ℝ)⁻¹ • (F (point z) - F c)) y
+    have chain : DifferentiableAt ℝ (F ∘ point) y :=
+      (reg.differentiableAt (by simp)).comp y (aff.differentiable (by simp) y)
+    exact (chain.sub_const (F c)).const_smul ((s:ℝ)⁻¹)
   have dF : fderiv ℝ P y = A y := fderiv_nativePosition F c s y (reg.differentiableAt (by simp))
   have phase : fderiv ℝ θ y = fderiv ℝ ψ (point y) :=
     fderiv_nativePhase ψ c s y ((hψ.contDiffAt (hΩ.mem_nhds (hmap hy))).differentiableAt (by simp))
@@ -840,6 +857,17 @@ private theorem physical_pulse_payment (F p : D → V) (weights : Fin m → D �
   exact collect_slot μ hμ (inc y z w) (mean y z w)
     (normalHessianPair (Z y) (Erow y) z w) (A y) (NZ y) (WY y) (SN y) (FN y)
     (SY y) (FY y) z w (dz hy) (dy hy) old fastDebit exp
+
+private theorem undivide_metric_price {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {J : ℕ} {O S : Set D} (hO : IsOpen O) (hSO : S ⊆ O) (μ C : ℝ) (hμ : 0<μ)
+    (inc mean : D → W) (normalized : JetBudget J nativeScale O S ((μ^2)⁻¹ • inc - mean) C) :
+    JetBudget J nativeScale O S (inc - μ^2 • mean) (μ^2*C) := by
+  have priced := JetBudget.const_smul hO hSO (μ^2) normalized
+  rw [abs_of_nonneg (sq_nonneg μ)] at priced
+  refine budget_congr hO hSO ?_ priced
+  intro y _
+  change inc y - μ^2 • mean y = μ^2 • ((μ^2)⁻¹ • inc y - mean y)
+  rw [smul_sub,smul_smul,mul_inv_cancel₀ (pow_ne_zero 2 hμ.ne'),one_smul]
 
 /-- Uniform original-width price of one physical spare pulse. The raw jet
 table contains the weighted weak vectors. At a zero weight neither a jet
@@ -911,8 +939,9 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
     projected_joint_estimates J O S hO hSO joint slow fast H t hH ht₁ rJoint bJoint bSlow bFast velocity
   have bA : JetBudget J nativeScale O S A R := by
     apply pull_old c s r hsr hmap
-    exact ⟨(hF.fderiv_of_isOpen hΩ (by simp)).of_le (by simp),hR,
-      fun j hj => bdF.2 j (by omega)⟩
+    have dfSmooth : ContDiffOn ℝ ∞ (fderiv ℝ F) Ω :=
+      hF.fderiv_of_isOpen hΩ (m:=∞) (by simp)
+    exact ⟨dfSmooth.of_le (by simp),hR,fun j hj => bdF.2 j (by omega)⟩
   have bE := pull_old c s r hsr hmap (oldError F L model) (E₀*e) bErr
   have price := terms_budget J O S hO hSO R H E₀ e t μ hR hH.le hE he ht ht₁ hμ.le hμ₁
     Z Erow A SN FN SY NZ WY bZ bE bA bSN bFN bSY bNZ bWY
@@ -920,11 +949,7 @@ theorem exists_physical_pulse_metric_budget (J m : ℕ) (ψ : D → ℝ) (K Ω :
     hO hΩ hmap hF hψ ha hL hμ hslope reserve hsum hn hm rZ rY dz dy
   have normalized : JetBudget J nativeScale O S ((μ^2)⁻¹ • inc-mean) cost :=
     budget_congr hO hSO represented price
-  refine ⟨normalized,?_⟩
-  have undivided := JetBudget.const_smul hO hSO (μ^2) normalized
-  rw [smul_sub,smul_smul,mul_inv_cancel₀ (pow_ne_zero 2 hμ.ne'),one_smul,
-    abs_of_nonneg (sq_nonneg μ)] at undivided
-  exact undivided
+  exact ⟨normalized,undivide_metric_price (W:=Form) hO hSO μ cost hμ inc mean normalized⟩
 
 section ActualPulseHistory
 
