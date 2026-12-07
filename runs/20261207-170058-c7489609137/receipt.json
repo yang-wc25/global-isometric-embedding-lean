@@ -1,0 +1,165 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:05:16Z",
+  "commit_sha": "72beed5a45936dc94d4de7cf8308b49b9feb07db",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Installation.FiniteInstallationFamily",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition",
+    "CriticalEmbedding.ThirdBatch07.MaskedTangentStrain",
+    "CriticalEmbedding.ThirdBatch07.StrongDonorHessian"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.realize_carries",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.ordinaryStep_native",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseStep_chart",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.heldModel_ordinary_succ",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseHeldModel_eq",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.heldModel_unused_slots",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseK_zero_mean",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_initial_material_width",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_adjacent_normal_material_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_circle_working_material_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_pulse_working_material_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_ordinary_step_material_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_pulse_step_material_prices",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_ordinary_shape_and_raw_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_ordinary_metric_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.historyDebit_ordinary_chart",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.historyDebit_pulse_chart",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.historyError_native_apply",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.history_original_balance",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.heldChart_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.heldModel_chart_apply",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseK_from_initial",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseEnergy_from_initial",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.historyPulseDebit_from_initial",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.weightedWeak_polarMove",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.InitialColumns.Valid.polarMove",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.initialPulseDebit_polarMove",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.historyPulseDebit_polarMove",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_ordinary_prefix_prices_uniform",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_ordinary_history_prices_uniform",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_preterminal_chart_history_budget_uniform",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_actual_preterminal_chart_history_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulse_raw_of_transported_columns",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.pulseStep_euclidean",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.principalGraphAxis_orthonormal",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.graphSplit_pulse_energy",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualGraphColumns_valid",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualGraph_pulse_energy",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.initialCriticalGraph_eq_reference",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualHeightColumns_valid",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualHeightColumns_energy",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.criticalGraph_columns_from_gap",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualPrincipalGraphAxis_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualHeightColumns_vertical_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actualHeightColumns_weighted_weak_contMDiffOn",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_and_initial_graph_materials",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.actual_preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_actual_preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_finite_actual_preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_preterminal_chart_scales",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_finite_actual_preterminal_chart_gram_budget",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_initial_ordinary_starts",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_graph_initial_starts",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_prepaid_global_preterminal_installation",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_prepaid_preterminal_installation",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_finite_history_c1_closeness",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_uniform_finite_history_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_same_h2_prepaid_preterminal_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.referencePulseEnergy_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_uniform_pulse_energy_cap",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_pulse_energy_cap",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_first_h2_graph_initial_starts",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_first_h2_prepaid_preterminal_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_bounded_four_part_debit",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_fitted_recipe_material_price",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_installed_four_part_debit",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_reference_first_h2_actual_four_part_preterminal",
+    "CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram.exists_residual_packet_fast_gram_comparison",
+    "CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition.exists_masked_fourModePrimitive_finite_position_budget",
+    "CriticalEmbedding.ThirdBatch07.masked_tangent_strain_consumer",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_terminal_jets",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_polar_terminal_jets",
+    "CriticalEmbedding.ThirdBatch07.strong_donor_hessian_reference_jets",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalMainPhysical_native_read",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalMainPhysical_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalReceiverPositions_native_read",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalReceiverPositions_contMDiff",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_update_of_three_physical_reads",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminal_installation_of_physical_materials",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalDisplacement_low_order",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalDisplacement_low_order_on_cover",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.exists_uniform_global_terminal_embedding",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalFourierChartData",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalDebitChartData",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalMainPhysical",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalStrongPosition",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalTangentPosition",
+    "CriticalEmbedding.Installation.FiniteInstallationFamily.terminalInstalledMap"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Installation/FiniteInstallationFamily.lean": {
+      "bytes": 528594,
+      "git_blob_sha": "1d8f834991833d44c371917a378e9ce5443f76c5"
+    },
+    "CriticalEmbedding/ThirdBatch07/FourModeResidualPacketGram.lean": {
+      "bytes": 13912,
+      "git_blob_sha": "b749409f2f02fab9bef2d4bdeacf9f4327a15980"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedFourModeFinitePosition.lean": {
+      "bytes": 12314,
+      "git_blob_sha": "ab9c4e254f9d636f8f8943762e0af7620a790b5b"
+    },
+    "CriticalEmbedding/ThirdBatch07/MaskedTangentStrain.lean": {
+      "bytes": 14554,
+      "git_blob_sha": "13fd85082a16279afde62cc8901d0e6a4aaebb94"
+    },
+    "CriticalEmbedding/ThirdBatch07/StrongDonorHessian.lean": {
+      "bytes": 11289,
+      "git_blob_sha": "3b14c5ebd1d3498eff5ecb18f240a1f292251841"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch07.FourModeResidualPacketGram CriticalEmbedding.ThirdBatch07.MaskedFourModeFinitePosition CriticalEmbedding.ThirdBatch07.MaskedTangentStrain CriticalEmbedding.ThirdBatch07.StrongDonorHessian",
+      "exit_code": 1,
+      "duration_sec": 240.12,
+      "output_bytes": 310116
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 262.09
+}
