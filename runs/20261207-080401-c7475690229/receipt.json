@@ -1,0 +1,103 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T08:04:38Z",
+  "commit_sha": "8eda5be35f97832c459f3601c71a966b9c1f4589",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 4,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.NewBatch10.FlatJetImage",
+    "CriticalEmbedding.NewBatch10.FlatJetImageChecks"
+  ],
+  "files": [
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PublicAudit.lean.source.txt",
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PrivateAudit.lean.source.txt"
+  ],
+  "overlays": [
+    {
+      "src": "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/FlatJetImage.lean.source.txt",
+      "dst": "CriticalEmbedding/NewBatch10/FlatJetImage.lean"
+    },
+    {
+      "src": "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/FlatJetImageChecks.lean.source.txt",
+      "dst": "CriticalEmbedding/NewBatch10/FlatJetImageChecks.lean"
+    }
+  ],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/FlatJetImage.lean.source.txt -> CriticalEmbedding/NewBatch10/FlatJetImage.lean": {
+      "bytes": 4416,
+      "sha256": "916ea4937edf5812b82df4581e0e55fa82890a4b2858779a89ad823db98d4421",
+      "git_blob_sha": "db453e90f053fda24c85bba385a9189f2a9a0edd"
+    },
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/FlatJetImageChecks.lean.source.txt -> CriticalEmbedding/NewBatch10/FlatJetImageChecks.lean": {
+      "bytes": 1437,
+      "sha256": "1c9c25fa67b5b9fc1df1fb8fdc44a9081cd791361e8ed61005519dbba9b05e79",
+      "git_blob_sha": "da9a713582fe42315cb4a2c618de10db29a7762e"
+    },
+    "CriticalEmbedding/NewBatch10/FlatJetImage.lean": {
+      "bytes": 4416,
+      "sha256": "916ea4937edf5812b82df4581e0e55fa82890a4b2858779a89ad823db98d4421",
+      "git_blob_sha": "db453e90f053fda24c85bba385a9189f2a9a0edd"
+    },
+    "CriticalEmbedding/NewBatch10/FlatJetImageChecks.lean": {
+      "bytes": 1437,
+      "sha256": "1c9c25fa67b5b9fc1df1fb8fdc44a9081cd791361e8ed61005519dbba9b05e79",
+      "git_blob_sha": "da9a713582fe42315cb4a2c618de10db29a7762e"
+    },
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PublicAudit.lean.source.txt": {
+      "bytes": 874,
+      "sha256": "b1d3ebaf684fcf13e9c0a8b4d28f070ffbea56447db962294836e83bd7120374",
+      "git_blob_sha": "22f73286a342c26f08c0ad899bd762e7b96dd7bf"
+    },
+    "CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PrivateAudit.lean.source.txt": {
+      "bytes": 1785,
+      "sha256": "2b0e1d01612c9a552a929f1e87a912b7ab314c752ce2afadba1b66347e9c2297",
+      "git_blob_sha": "4466809238a8bae16f4d84fd81c88634240b4f04"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.NewBatch10.FlatJetImage CriticalEmbedding.NewBatch10.FlatJetImageChecks",
+      "exit_code": 1,
+      "duration_sec": 7.16,
+      "output_bytes": 4486
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_T29PublicAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PublicAudit.lean.source.txt",
+      "exit_code": 1,
+      "duration_sec": 1.74,
+      "output_bytes": 245
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_T29PrivateAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PrivateAudit.lean.source.txt",
+      "exit_code": 1,
+      "duration_sec": 1.7,
+      "output_bytes": 246
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 36.45
+}

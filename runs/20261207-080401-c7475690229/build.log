@@ -1,0 +1,64 @@
+$ lake build CriticalEmbedding.NewBatch10.FlatJetImage CriticalEmbedding.NewBatch10.FlatJetImageChecks
+[exit=1 duration=7.16s]
+⚠ [2814/2831] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2830/2831] Building CriticalEmbedding.NewBatch10.FlatJetImage (3.0s)
+warning: CriticalEmbedding/NewBatch10/FlatJetImage.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/NewBatch10/FlatJetImage.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/FlatJetImage.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/FlatJetImage.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/FlatJetImage.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/NewBatch10/FlatJetImage.setup.json --json
+error: CriticalEmbedding/NewBatch10/FlatJetImage.lean:58:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ENNReal.ofReal (↑C * ?m.612)
+in the target expression
+  ENNReal.ofReal (dist (f z) (f y)) ≤ ENNReal.ofReal (↑C * dist z y ^ (k + 1))
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+m k : ℕ
+s : Set E
+f : E → Fin m → ℝ
+hf : ∀ x ∈ s, ContDiffAt ℝ (↑k + 1) f x
+hflat : ∀ x ∈ s, ∀ (j : ℕ), 1 ≤ j → j ≤ k → iteratedFDeriv ℝ j f x = 0
+hdim : Module.finrank ℝ E < (k + 1) * m
+a : E
+ha : a ∈ s
+B : ℝ := ‖iteratedFDeriv ℝ (k + 1) f a‖ + 1
+hreg : ContDiffAt ℝ (↑(k + 1)) f a
+hcont : ContinuousAt (iteratedFDeriv ℝ (k + 1) f) a
+hbound : {y | ‖iteratedFDeriv ℝ (k + 1) f y‖ < B} ∈ nhds a
+hnear : {y | ContDiffAt ℝ (↑(k + 1)) f y ∧ ‖iteratedFDeriv ℝ (k + 1) f y‖ < B} ∈ nhds a
+ε : ℝ
+hε : ε > 0
+hball : Metric.ball a ε ⊆ {y | ContDiffAt ℝ (↑(k + 1)) f y ∧ ‖iteratedFDeriv ℝ (k + 1) f y‖ < B}
+C : NNReal := ⟨B / ↑k.factorial, ⋯⟩
+z : E
+hz : z ∈ s ∩ Metric.ball a ε
+y : E
+hy : y ∈ s ∩ Metric.ball a ε
+hsegment : ∀ u ∈ Set.Icc 0 1, y + u • (z - y) ∈ Metric.ball a ε
+hpoly : GlobalEmbedding.Offline.frechetTaylor f k y (z - y) = f y
+hstep : ‖f (y + (z - y)) - GlobalEmbedding.Offline.frechetTaylor f k y (z - y)‖ ≤ B * ‖z - y‖ ^ (k + 1) / ↑k.factorial
+hadd : y + (z - y) = z
+hd : dist (f z) (f y) ≤ ↑C * dist z y ^ (k + 1)
+he : ENNReal.ofReal (dist (f z) (f y)) ≤ ENNReal.ofReal (↑C * dist z y ^ (k + 1))
+⊢ edist (f z) (f y) ≤ ↑C * edist z y ^ ↑↑(k + 1)
+info: CriticalEmbedding/NewBatch10/FlatJetImage.lean:87:0: 'CriticalEmbedding.NewBatch10.volume_image_eq_zero_of_iteratedFDeriv_eq_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch10.FlatJetImage
+error: build failed
+
+
+$ lake env lean /content/tmp_lean_checks/check_0_T29PublicAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PublicAudit.lean.source.txt
+[exit=1 duration=1.74s]
+/content/tmp_lean_checks/check_0_T29PublicAudit_lean_source_txt.lean:1:0: error: object file '/content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/FlatJetImage.olean' of module CriticalEmbedding.NewBatch10.FlatJetImage does not exist
+
+
+$ lake env lean /content/tmp_lean_checks/check_1_T29PrivateAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/t29-native-original-inputs-01/T29PrivateAudit.lean.source.txt
+[exit=1 duration=1.7s]
+/content/tmp_lean_checks/check_1_T29PrivateAudit_lean_source_txt.lean:1:0: error: object file '/content/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch10/FlatJetImage.olean' of module CriticalEmbedding.NewBatch10.FlatJetImage does not exist
