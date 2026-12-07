@@ -1,0 +1,63 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T13:19:05Z",
+  "commit_sha": "ff2b20cfb7eaab8fc31439381769b6c026100ac4",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 46,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.quarticComponentSolve_retain_field",
+    "CriticalEmbedding.Endpoint.exists_prepaid_mixed_stage_books",
+    "CriticalEmbedding.Endpoint.exists_prepaid_mixed_stage_request",
+    "CriticalEmbedding.Endpoint.componentSolve_of_mixed_stage",
+    "CriticalEmbedding.Endpoint.reached_quartic_components_of_mixed_stages",
+    "CriticalEmbedding.Endpoint.finiteFeedbackQuarticProvider_of_mixed_stages",
+    "CriticalEmbedding.Endpoint.UniformFeedbackContinuation.execute_mixed_stages"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/MixedStageFeedbackEndpoint.lean": {
+      "bytes": 28712,
+      "git_blob_sha": "cce56f8b2c2614651ab29afc73ee359b784ccbb1"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.MixedStageFeedbackEndpoint",
+      "exit_code": 1,
+      "duration_sec": 198.25,
+      "output_bytes": 580825
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 224.9
+}
