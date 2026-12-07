@@ -32,7 +32,7 @@ local notation "IM" => 𝓘(ℝ,X)
 local notation "IY" => 𝓘(ℝ,Y)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 
-private theorem fixedChartResidual_of_standard_states
+theorem fixedChartResidual_of_standard_states
     (A : BufferedScalarAtlas ι n M) (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
     (Fstar : M → Y) (c : ι → X) (s : {r : ℝ // 0 < r}) (hs : (s : ℝ) ≤ 1)
     {μ : ℝ} (hμ : μ ≠ 0) (stage : ℕ → ℕ) (state : ℕ → State)
