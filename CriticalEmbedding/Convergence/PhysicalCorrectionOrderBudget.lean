@@ -3,10 +3,12 @@ import CriticalEmbedding.Convergence.PhysicalCorrectionSource
 /-!
 # Prepay the derivative orders of a finite carrier feedback
 
-A single carrier solve is not the complete finite return. If L passes
-are used and the last position grade is m+2, the first pass uses grade
-m+2+(L-1). Its source and first array therefore require m+3+(L-1)
-derivatives, and its actual reference map requires one further derivative.
+A single carrier solve is not the complete finite return. With L additional
+returns and last velocity grade m+2, the first pass uses grade m+2+L.
+Its source and first array require m+3+L derivatives, and its actual
+reference map requires one further derivative. The three successive
+quartic sources have a further order cascade paid in
+`PhysicalQuarticFeedbackOrders`.
 
 This file allows those orders to be selected before the first amplitude
 and the finite installation. Later blocks keep that same attained first

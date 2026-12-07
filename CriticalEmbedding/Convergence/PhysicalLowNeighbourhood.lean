@@ -111,8 +111,7 @@ def lowPosition (W : M → F) (hW : ContMDiff IM 𝓘(ℝ,F) ∞ W) : A.JetSpace
 theorem lowPosition_apply (W : M → F) (hW : ContMDiff IM 𝓘(ℝ,F) ∞ W)
     (i : ι) (k : Fin 4) (z : A.observationSet c s i) :
     A.lowPosition c s W hW i k z = iteratedFDeriv ℝ k.val (W ∘ (A.nativeCharts c s i).symm) z.val := by
-  change (1 : ℝ) • _ = _
-  rw [one_smul]
+  exact one_smul ℝ (iteratedFDeriv ℝ k.val (W ∘ (A.nativeCharts c s i).symm) z.val)
 
 theorem lowPosition_norm_le_iff (W : M → F) (hW : ContMDiff IM 𝓘(ℝ,F) ∞ W) {R : ℝ} (hR : 0 ≤ R) :
     ‖A.lowPosition c s W hW‖ ≤ R ↔ ∀ i, ∀ k ≤ 3, ∀ z ∈ A.observationSet c s i,
@@ -136,13 +135,17 @@ theorem lowPosition_add (W V : M → F) (hW : ContMDiff IM 𝓘(ℝ,F) ∞ W) (h
   have hVz := (A.native_coordinate_smooth c s V hV i).contDiffAt (e.open_target.mem_nhds ht)
   exact iteratedFDeriv_add_apply (hWz.of_le (by simp)) (hVz.of_le (by simp))
 
+private theorem dist_jet_add {V : Type*} [SeminormedAddCommGroup V] (p q : V) :
+    dist (p+q) p = ‖q‖ := by rw [dist_eq_norm,add_sub_cancel_left]
+
 /-- The unweighted low distance of an installation is exactly the low norm of
 the increment. The source and destination positions may be stored separately. -/
 theorem dist_lowPosition_update (W W' V : M → F) (hW : ContMDiff IM 𝓘(ℝ,F) ∞ W)
     (hW' : ContMDiff IM 𝓘(ℝ,F) ∞ W') (hV : ContMDiff IM 𝓘(ℝ,F) ∞ V) (hstep : W' = W + V) :
     dist (A.lowPosition c s W hW) (A.lowPosition c s W' hW') = ‖A.lowPosition c s V hV‖ := by
   subst W'
-  rw [dist_comm, A.lowPosition_add c s W V hW hV, dist_eq_norm, add_sub_cancel_left]
+  rw [dist_comm,A.lowPosition_add c s W V hW hV]
+  exact dist_jet_add (A.lowPosition c s W hW) (A.lowPosition c s V hV)
 
 /-- The two actual outputs of the finite correction pay the movement in the
 scheduler's distance. The undifferentiated `V` is priced separately, while
@@ -230,12 +233,19 @@ theorem exists_common_lowPosition_radius [CompleteSpace F] {target : ℝ} (ht : 
       (by simpa only [mul_comm C] using (le_div_iff₀ hC).mp (hw.trans hscaled)) (half_lt_self ht))⟩
 
 /-- The reference for displacement histories is the zero element of the genuine
-product space. This follows from additivity even for the derivative of order zero. -/
+product space. The constant zero field has vanishing jets in every component. -/
 theorem lowPosition_zero (hzero : ContMDiff IM 𝓘(ℝ,F) ∞ (0 : M → F)) :
     A.lowPosition c s 0 hzero = 0 := by
-  let L := A.lowPosition c s (0 : M → F) hzero
-  have H : L = L+L := by simpa only [zero_add] using A.lowPosition_add c s (0 : M → F) 0 hzero hzero
-  exact add_left_cancel (show L + L = L + 0 by simpa only [add_zero] using H.symm)
+  funext i k
+  apply BoundedContinuousFunction.ext
+  intro z
+  change A.lowPosition c s 0 hzero i k z = 0
+  rw [A.lowPosition_apply]
+  change iteratedFDeriv ℝ k.val (fun _ : X ↦ (0 : F)) z.val = 0
+  by_cases hk : k.val = 0
+  · apply norm_eq_zero.mp
+    rw [hk,norm_iteratedFDeriv_zero,norm_zero]
+  · rw [iteratedFDeriv_const_of_ne hk (0 : F),Pi.zero_apply]
 
 /-- Turn a raw finite history into a priced one, tracking positivity while it
 is being constructed. The analytic return supplies velocity on the same
@@ -291,7 +301,7 @@ theorem exists_paid_lowPosition_guard [CompleteSpace F] {S : Type*}
   intro c s hs raw standard amplitude W hW low r test start entrance N x history
   obtain ⟨hclass,hpos,hlt,hsmall,_,hreserve⟩ := continuing_inside_paid_neighbourhood
     raw standard amplitude low C threshold 0 hρ hC paid r test start entrance history
-  have hnorm : ‖low x‖ < ρ/4 := by simpa only [dist_zero_left] using hreserve
+  have hnorm : ‖low x‖ < ρ/4 := (dist_zero_left (low x)) ▸ hreserve
   have hnear : ‖low x‖ ≤ ρ := hnorm.le.trans (by linarith)
   have hb : 0 < A.radius/4 := div_pos A.radius_pos (by norm_num)
   have hwidth : 2*(A.radius/4) ≤ A.radius := by linarith [A.radius_pos]

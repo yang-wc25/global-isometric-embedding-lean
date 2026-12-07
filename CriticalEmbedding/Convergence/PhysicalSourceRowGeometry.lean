@@ -1,0 +1,444 @@
+import CriticalEmbedding.Convergence.PhysicalShapeRowInverse
+import CriticalEmbedding.Convergence.PhysicalFeedbackReferenceJets
+
+/-! The terminal and analytic estimates are read on a single native chart of
+the comparison. In particular the stress field for a feedback solve is computed
+from the transported whole frame and its held strength. The analytic domain is
+open. Finite-order prices are inspected only at the prescribed samples. -/
+noncomputable section
+open Function Set Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.NormalPolar
+open scoped ContDiff BigOperators Topology
+namespace CriticalEmbedding.Convergence
+open Installation Installation.FirstJetClass Installation.PolarGap Installation.NativeAccelerationJets
+open Installation.TerminalMetricBudget Installation.TerminalShapeBudget
+open Installation.DonorGramJets (nativeScale)
+open Smoothing NewBatch09 CriticalEmbedding.Phase1 Correction.Phase1
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+variable {n q : ℕ}
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "Q" => E q
+
+/-- Geometry of one physical carrier. The phases, kernel chart and sampled
+determinant are chosen on the same stress field after the geometry is priced. -/
+structure PhysicalSourceRowGeometry {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare X) (μ : ℝ) (G : X → Y)
+    (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q) (Ω Z : Set X)
+    (ell Δ : ℝ) (N : ℕ) (cG G₀ R₀ R_B F₀ E₀ : ℝ) : Prop where
+  smooth : ContDiffOn ℝ ∞ G Ω
+  immersion : ∀ x ∈ Ω, Function.Injective (fderiv ℝ G x)
+  gram : ∀ x ∈ Z, ∀ v : X, cG*‖v‖^2 ≤ ‖fderiv ℝ G x v‖^2
+  position : ∀ i ≤ N, ∀ x ∈ Z, ell^i*‖iteratedFDeriv ℝ (i+1) G x‖ ≤ G₀
+  rowSmooth : ContDiffOn ℝ ∞ (physicalMaterialShapeRow j μ G frame strength) Ω
+  onto : ∀ x ∈ Ω, Function.Surjective (physicalMaterialShapeRow j μ G frame strength x)
+  reading : ∀ x ∈ Ω, PhysicalRowReading j μ G frame strength (physicalMaterialShapeRow j μ G frame strength) x
+  normal : ∀ x ∈ Ω, ∀ v, frame x (strength x v) ∈ firstJetNormal (fderiv ℝ G x)
+  components : ∀ i, ContDiffOn ℝ ∞ (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) Ω
+  rows : ∀ d, 1 ≤ d → d ≤ N → ∀ x ∈ Z, (∑ i : Fin q, ell^d*‖iteratedFDeriv ℝ d
+    (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength i)) x‖) ≤ R₀*Δ
+  frameSmooth : ContDiffOn ℝ ∞ frame Ω
+  strengthSmooth : ContDiffOn ℝ ∞ strength Ω
+  inverse : ∀ x ∈ Z, ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+    (physicalMaterialShapeRow j μ G frame strength x)‖ ≤ R_B
+  frameJets : ∀ d ≤ N, ∀ x ∈ Z, ell^d*‖iteratedFDeriv ℝ d frame x‖ ≤ F₀ ∧
+    ell^d*‖iteratedFDeriv ℝ d strength x‖ ≤ E₀
+
+/-- Discard high rows on this very same geometry when proceeding down a
+finite return word. -/
+theorem PhysicalSourceRowGeometry.lower {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] {j : S ≃ₗ[ℝ] SymmetricSquare X} {μ : ℝ} {G : X → Y}
+    {frame : X → Q →L[ℝ] Y} {strength : X → Q →L[ℝ] Q} {Ω Z : Set X}
+    {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {d N : ℕ}
+    (source : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N cG G₀ R₀ R_B F₀ E₀)
+    (hd : d ≤ N) : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ d cG G₀ R₀ R_B F₀ E₀ :=
+  { source with
+    position := fun k hk ↦ source.position k (hk.trans hd)
+    rows := fun k h₁ hk ↦ source.rows k h₁ (hk.trans hd)
+    frameJets := fun k hk ↦ source.frameJets k (hk.trans hd) }
+
+/-- Use the actual geometry directly at the highest source order, with the
+fixed Riesz metric. All lower orders of the same feedback are paid by the
+unit-source construction. -/
+theorem exists_physicalSourceRow_feedback {ι J S F : Type*} [Fintype J] [DecidableEq J]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (β : Module.Basis J ℝ (StrongDual ℝ X)) (u : Module.Basis J ℝ F) (grade depth : ℕ)
+    (P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ : ℝ) (hP₀ : 0 ≤ P₀) (hP₁ : 0 ≤ P₁) (hR₀ : 0 ≤ R₀)
+    (hV : 0 ≤ V) (hR : 0 ≤ R_B) (hF : 0 ≤ F₀) (hE : 0 ≤ E₀) (hcG : 0 < cG) (hG : 0 ≤ G₀) :
+    ∃ Ct : ℝ, 1 ≤ Ct ∧ ∀ (ell Δ : ℝ), 0 < ell → 0 < Δ → Δ ≤ 1 →
+      ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω → ∀ (m : ι →₀ ℤ) (φ : ι → X → ℝ) (λ₀ : ι → ℝ) (w : ℝ),
+      0 < w → w ≤ ell → (∀ l ∈ m.support, w ≤ λ₀ l) → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 →
+      (∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω) → (∀ z ∈ Z, ∀ l ∈ m.support, ‖fderiv ℝ (φ l) z‖ ≤ P₀) →
+      (∀ d, 1 ≤ d → d ≤ grade+3+depth → ∀ z ∈ Z, ∀ l ∈ m.support,
+        ell^d*‖iteratedFDeriv ℝ (d+1) (φ l) z‖ ≤ P₁*Δ) →
+      ∀ (G : X → Y) (μ : ℝ) (frame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ (grade+3+depth) cG G₀ R₀ R_B F₀ E₀ →
+      let B := physicalMaterialShapeRow j μ G frame strength
+      ∀ (o : X) (chart : KernelAtlasChart B F o), Ω ⊆ chart.domain →
+      let ξ := fun y : X ↦ ∑ l ∈ m.support, ((m l : ℝ)*(w/λ₀ l)) • fderiv ℝ (φ l) y
+      let mixed := fun y : X ↦ normedMixedStressPencil j (B y) (ξ y)
+      let pencil := fun y : X ↦ coordinatePencilOperator j (ξ y) (ContinuousLinearMap.id ℝ S)
+      (∀ y ∈ Ω, Δ ≤ |Matrix.det (fun i l ↦ pencil y (β l) (chart.inclusion y (u i)))|) →
+      (∀ y ∈ Z, ∀ i, ‖chart.inclusion y (u i)‖ ≤ V) →
+      ∀ K : Set X, IsClosed K → ∀ (T : (X → StrongDual ℝ S) × (X → StrongDual ℝ S)) (t : ℝ), 0 < t →
+      IntegerReturnInput Ω Z K ell (grade+3+depth) t T →
+      ∀ a ≤ depth, IntegerReturnInput Ω Z K ell (grade+3+(depth-a))
+        ((Ct*(w/(ell*Δ)))^a*t) (integerReturnRows j w G B mixed T a) := by
+  obtain ⟨Ct,hCt,buy⟩ := exists_integerReturn_geometry_budget (ι := ι) (k := q) j β u grade depth
+    P₀ P₁ R₀ V R_B F₀ E₀ cG G₀ hP₀ hP₁ hR₀ hV hR hF hE hcG hG
+  refine ⟨Ct,hCt,?_⟩
+  intro ell Δ he hd h1 Ω Z hopen body m φ λ₀ w hw hwe speed wt reg first high G μ frame strength geom B o
+    chart hchart ξ mixed pencil det incl K closed T t ht init
+  let H := fun _ : X ↦ (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  exact buy ell Δ he hd h1 Ω Z hopen body m φ λ₀ w hw hwe speed wt reg first high G μ H B frame strength
+    geom.smooth geom.immersion geom.gram geom.position (fun _ _ v hv ↦ real_inner_self_pos.mpr hv)
+    geom.onto geom.reading geom.components geom.rows geom.frameSmooth geom.strengthSmooth o chart hchart det incl
+    geom.inverse geom.frameJets K closed T t ht init
+
+variable {ι M : Type*} [Fintype ι] [TopologicalSpace M] [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+local notation "IM" => 𝓘(ℝ,X)
+local notation "IY" => 𝓘(ℝ,Y)
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+
+/-- In the centered chart the divided displacement is exactly the smoothed
+map minus its value at the chosen origin. This also fixes the derivative used
+in the polar smallness bound. -/
+private theorem divided_comparison_eq (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {u : ℝ // 0 < u}) {μ : ℝ} (hμ : 0 < μ) (F U : M → Y) (i : ι) :
+    let e := A.chart i
+    let u := U ∘ ((A.nativeCharts c s i).symm : X → M)
+    let old := nativePosition (F ∘ (e.symm : X → M)) (c i) s
+    let new := nativePosition (installedPosition F U ((s : ℝ)*μ) ∘ (e.symm : X → M)) (c i) s
+    μ⁻¹ • (new-old) = u-fun _ ↦ u 0 := by
+  intro e u old new
+  funext z
+  change μ⁻¹ • ((s : ℝ)⁻¹ • ((F (e.symm (c i+(s : ℝ) • z))+((s : ℝ)*μ) • U (e.symm (c i+(s : ℝ) • z))) -
+    (F (e.symm (c i))+((s : ℝ)*μ) • U (e.symm (c i)))) -
+    (s : ℝ)⁻¹ • (F (e.symm (c i+(s : ℝ) • z))-F (e.symm (c i)))) =
+      U (e.symm (c i+(s : ℝ) • z))-U (e.symm (c i+(s : ℝ) • (0 : X)))
+  rw [smul_zero,add_zero,add_sub_add_comm,smul_add,add_sub_cancel_left,← smul_sub,smul_smul,
+    ← mul_assoc,inv_mul_cancel₀ s.property.ne',one_mul,smul_smul,inv_mul_cancel₀ hμ.ne',one_smul]
+
+/-- These are the old materials used to propagate the terminal chart. The
+terminal residual plus its model pays the scalar rows; the reader pays
+the columns. Separate full frame and strength fees are retained. -/
+structure PhysicalReferenceRowMaterials (b μ : ℝ) (old : X → Y) (frame : X → Q →L[ℝ] Y)
+    (strength : X → Q →L[ℝ] Q) (Ω : Set X) (N : ℕ) (Hf F₀ E₀ V Rold : ℝ) : Prop where
+  frameSmooth : ContDiffOn ℝ ∞ frame Ω
+  strengthSmooth : ContDiffOn ℝ ∞ strength Ω
+  normal : ∀ x ∈ Ω, ∀ v, frame x v ∈ firstJetNormal (fderiv ℝ old x)
+  reference : ∀ d ≤ N, ∀ x ∈ Ω, b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian old) x‖ ≤ Hf
+  operators : ∀ d ≤ N, ∀ x ∈ Ω, b^(d-1)*‖iteratedFDeriv ℝ d frame x‖ ≤ F₀ ∧
+    b^(d-1)*‖iteratedFDeriv ℝ d strength x‖ ≤ E₀
+  columns : ∀ i : Fin q, ∀ d ≤ N, ∀ x ∈ Ω, b^(d-1)*‖iteratedFDeriv ℝ d
+    (physicalShapeColumns frame strength i) x‖ ≤ V ∧ b^(d-1)*‖iteratedFDeriv ℝ d
+    (normalizedNormalShapeRow μ old (physicalShapeColumns frame strength i)) x‖ ≤ Rold
+
+/-- Current physical comparison. All the following fields use this original
+metric demand, this block kernel and this one position component. -/
+def physicalSourceComparison (A : BufferedScalarAtlas ι n M) (s : {u : ℝ // 0 < u})
+    (B : TransferBlock) (g : Reference.Draft.Metric n M) (F : M → Y) (μ : ℝ) (p : State) : M → Y :=
+  let b := p.width*p.amplitude^B.ε
+  let σ := (s : ℝ)*μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  installedPosition F (smoothedCorrectionPair B.grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D).1 σ
+
+/-- The constants are selected before the state, the smoothing width, and
+the sampled kernel chart. The full terminal frame and its original strength
+are the only inputs for the transported operators. -/
+theorem exists_physicalSourceRow_prices (A : BufferedScalarAtlas ι n M) (m N : ℕ)
+    (L α Hf F₀ E₀ V Rold : ℝ) (ha : 0 < α) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
+    ∃ radius R₀ framePrice : ℝ, 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
+      ∀ (c : ι → X) (s : {u : ℝ // 0 < u}) (hs : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
+      (g : Reference.Draft.Metric n M) (F : M → Y), ContMDiff IM IY ∞ F →
+      ∀ (μ ρ : ℝ), 0 < μ → μ ≤ 1 → ∀ (r : ℕ) (p : State), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c s blocks g F μ L α ρ r N p → ‖p.low A c s‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → ∀ (ell : {v : ℝ // 0 < v}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      ∀ (i : ι) (Ω Z : Set X), IsOpen Ω → Ω ⊆ A.observationSet c s i → Z ⊆ Ω →
+      ∀ (oldFrame : X → Q →L[ℝ] Y) (strength : X → Q →L[ℝ] Q),
+      let old := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s
+      PhysicalReferenceRowMaterials b μ old oldFrame strength Ω N Hf F₀ E₀ V Rold →
+      let Fbar := physicalSourceComparison A s (blocks r) g F μ p
+      let G := nativeReferenceMap A c s Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c s F i) G oldFrame
+      ∀ arow : ℝ, PhysicalShapeRowSource μ arow G frame strength Ω →
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N
+        (α^2) (max L 1) R₀ (physicalShapeRieszPrice j/arow) framePrice E₀ := by
+  obtain ⟨radius,hr,hr1,smLow⟩ := A.exists_common_lowPosition_radius (F := Y)
+    (show 0 < α/12 by positivity)
+  obtain ⟨K,hK,displacement⟩ := exists_actual_carrier_displacement_hessian A m N
+  obtain ⟨R₀,hR₀,rowFee⟩ := exists_carrier_transported_row_price (n := n) N L α Hf K ha
+    (fun _ : Fin q ↦ V) (fun _ : Fin q ↦ Rold)
+  obtain ⟨C,hC,frameFee⟩ := exists_carrier_transported_frame_price (n := n) (q := q) N L α Hf K ha
+  refine ⟨radius,R₀,F₀+2^N*C*F₀,hr,hr1,hR₀,by positivity,?_⟩
+  intro c s hs blocks g F smoothF μ ρ hμ μ1 r p hm source low b buffer ell Δ eb ed i Ω Z
+    hopen observed sample oldFrame strength old materials Fbar G frame arow shape S _ _ _ j
+  let σ := (s : ℝ)*μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  let Qphys := smoothedCorrectionPair (blocks r).grade ((s : ℝ)*b) A.part A.chart A.cutoff p.position D
+  let atlas := TransferAtlas.ofBufferedScalarAtlas A c s hs
+  let Qnative := smoothedCorrectionPair (blocks r).grade b atlas.part atlas.chart atlas.cutoff p.position D
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
+  have same : Qnative = Qphys := smoothedCorrectionPair_eq_physical A c s _ hb p.position D
+  have mapPrice := source.carrier_map_prices hs ha i Ω Z sample observed ell ell.property.le eb
+  let localN := fun (P : M → Y) ↦ nativeReferenceMap A c s P i
+  change ContDiffOn ℝ ∞ (localN (installedPosition F Qnative.1 σ)) Ω ∧
+    (∀ z ∈ Ω, Function.Injective (fderiv ℝ (localN (installedPosition F Qnative.1 σ)) z)) ∧
+    (∀ z ∈ Z, ∀ v : X, α^2*‖v‖^2 ≤ ‖fderiv ℝ (localN (installedPosition F Qnative.1 σ)) z v‖^2) ∧
+    (∀ k ≤ N, ∀ z ∈ Z, (ell : ℝ)^k*‖iteratedFDeriv ℝ (k+1) (localN (installedPosition F Qnative.1 σ)) z‖ ≤ max L 1)
+    at mapPrice
+  rw [same] at mapPrice
+  have rg : ContDiffOn ℝ ∞ G Ω := mapPrice.1
+  let centered := nativePosition (Fbar ∘ ((A.chart i).symm : X → M)) (c i) s
+  let u := μ⁻¹ • (centered-old)
+  let sw := A.smoothMap c s (blocks r).grade b p.position
+  let swc := sw ∘ ((A.nativeCharts c s i).symm : X → M)
+  have posEq : Qphys.1 = sw := (A.smoothMap_eq_physical c s _ hb p.position).symm
+  have hsmooth := A.smoothMap_contMDiff c s _ b p.smooth
+  have small := (smLow c s hs (blocks r).grade b hb buffer p.position p.smooth low).2
+  have result : u = swc - fun _ ↦ swc 0 := by
+    have id := divided_comparison_eq A c s hμ F Qphys.1 i
+    change μ⁻¹ • (centered-old) = _ at id
+    change u = (Qphys.1 ∘ ((A.nativeCharts c s i).symm : X → M)) -
+      fun _ ↦ (Qphys.1 ∘ ((A.nativeCharts c s i).symm : X → M)) 0 at id
+    simpa only [posEq] using id
+  have uc (x : X) (hx : x ∈ Ω) : ContDiffAt ℝ ∞ swc x := by
+    have target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s (observed hx)
+    exact ((hsmooth _).comp x (contMDiffAt_symm_of_mem_maximalAtlas
+      (nativeChart_mem_maximalAtlas (A.smoothChart i) (c i) s) target)).contDiffAt
+  have hu : ContDiffOn ℝ ∞ u Ω := by
+    rw [result]
+    exact (show ContDiffOn ℝ ∞ swc Ω from fun x hx ↦ (uc x hx).contDiffWithinAt).sub contDiffOn_const
+  have du (x : X) (hx : x ∈ Ω) : ‖fderiv ℝ u x‖ ≤ α/12 := by
+    rw [result]
+    have h : ‖iteratedFDeriv ℝ 1 swc x‖ ≤ α/12 :=
+      (A.lowPosition_norm_le_iff c s sw hsmooth (by positivity : 0 ≤ α/12)).mp small.le i 1 (by omega) x (observed hx)
+    change ‖fderiv ℝ (fun z ↦ swc z-swc 0) x‖ ≤ α/12
+    rw [fderiv_sub_const]
+    simpa only [norm_iteratedFDeriv_one] using h
+  have hf : ContDiffOn ℝ ∞ old Ω := by
+    intro x hx
+    change ContDiffWithinAt ℝ ∞ (fun z ↦ (s : ℝ)⁻¹ •
+      (F ((A.nativeCharts c s i).symm z)-F ((A.chart i).symm (c i)))) Ω x
+    have target := nativeOuterCutoff_support_in_chart (A.supportCutoff i) (c i) s (observed hx)
+    have reg := ((smoothF _).comp x (contMDiffAt_symm_of_mem_maximalAtlas
+      (nativeChart_mem_maximalAtlas (A.smoothChart i) (c i) s) target)).contDiffAt
+    exact ((reg.sub contDiffAt_const).const_smul _).contDiffWithinAt
+  have first (x : X) (hx : x ∈ Ω) : fderiv ℝ old x ∈ firstJets L α :=
+    source.1.2.1.referenceFirst i x (observed hx)
+  have hessDisp := displacement radius hr.le c s hs μ b hμ hb hb1 buffer F p.position p.smooth low D i Ω hopen observed
+  have hess (d : ℕ) (hd : d ≤ N) (x : X) (hx : x ∈ Ω) :
+      b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian old) x‖ ≤ Hf ∧
+      b^(d-1)*‖iteratedFDeriv ℝ d (ShapeResponse.rawHessian u) x‖ ≤ K := by
+    refine ⟨materials.reference d hd x hx,?_⟩
+    have actual := hessDisp d hd x hx
+    rw [← hm] at actual
+    exact actual.trans (mul_le_of_le_one_right hK.le hr1)
+  have column (l : Fin q) : ContDiffOn ℝ ∞ (physicalShapeColumns oldFrame strength l) Ω :=
+    materials.frameSmooth.clm_apply (materials.strengthSmooth.clm_apply contDiffOn_const)
+  let cf := carrierTransportedFrame old centered oldFrame
+  have rows := rowFee b ell Δ μ hb hb1 ell.property.le eb ed hμ μ1 Ω Z hopen sample old centered hf hu first
+    du oldFrame strength column (fun i x hx ↦ materials.normal x hx _) hess materials.columns
+  have frames := frameFee F₀ E₀ hF₀ hE₀ b μ ell eb hb1 hμ μ1 Ω hopen old centered hf hu first du hess
+    oldFrame strength materials.frameSmooth materials.strengthSmooth materials.normal materials.operators
+  have relate := carrier_native_rows_eq_global A c s F Fbar i μ oldFrame strength
+  have cfEqual : cf = frame := relate.1
+  have rf : ContDiffOn ℝ ∞ frame Ω := cfEqual ▸ (show ContDiffOn ℝ ∞ cf Ω from frames.1)
+  have normal (x : X) (_hx : x ∈ Ω) (v : Q) : frame x (strength x v) ∈ firstJetNormal (fderiv ℝ G x) := by
+    change actualPolarOperator (firstJetNormal (fderiv ℝ G x)).starProjection _ _ ∈ _
+    rw [actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  have components (l : Fin q) : ContDiffOn ℝ ∞ (normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l)) Ω := by
+    apply contDiffOn_infty.mpr
+    intro k
+    exact contDiffOn_normalizedNormalShapeRow μ G _ hopen k (rg.of_le (by simp))
+      ((rf.clm_apply (materials.strengthSmooth.clm_apply contDiffOn_const)).of_le (by simp)) (fun x hx ↦ normal x hx _)
+  refine ⟨rg,mapPrice.2.1,mapPrice.2.2.1,mapPrice.2.2.2,
+    physicalMaterialShapeRow_smooth j μ G frame strength components,shape.material_onto j,
+    fun x hx ↦ physicalMaterialShapeRow_read j μ G frame strength (shape.regular x hx),normal,components,?_,
+    rf,materials.strengthSmooth,fun x hx ↦ (shape.riesz_inverse (sample hx)
+      (physicalMaterialShapeRow_read j μ G frame strength (shape.regular x (sample hx)))).2.2,?_⟩
+  · intro k hk hN x hx
+    have eq (l : Fin q) : normalizedNormalShapeRow μ centered (physicalShapeColumns cf strength l) =
+        normalizedNormalShapeRow μ G (physicalShapeColumns frame strength l) := relate.2 l
+    have cost := rows k hk hN x hx
+    change (∑ l : Fin q, (ell : ℝ)^k*‖iteratedFDeriv ℝ k
+      (normalizedNormalShapeRow μ centered (physicalShapeColumns cf strength l)) x‖) ≤ R₀*Δ at cost
+    simpa only [eq] using cost
+  · intro k hk x hx
+    have entry := frames.2.2 k hk x (sample hx)
+    change (ell : ℝ)^k*‖iteratedFDeriv ℝ k cf x‖ ≤ _ ∧ _ at entry
+    rwa [cfEqual] at entry
+
+/-- The first allowance is exactly the already installed amplitude, and all
+later allowances use that installation at the original material scale. The
+waveform tables and the later compact-reference purchase pay the extra two
+derivatives that are not in the ordinary analytic source. -/
+theorem exists_physicalSourceRow_reference_caps (A : BufferedScalarAtlas ι n M) (c : ι → X)
+    (s : {u : ℝ // 0 < u}) (blocks : ℕ → TransferBlock) (orders : ℕ → ℕ) (F : M → Y)
+    (smooth : ContMDiff IM IY ∞ F) (R : ℝ) (low : NativeReferenceSecondThird A c s R F)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (first : FeedbackReferenceTables A c s F h₀ (blocks 0).ε (orders 0)) :
+    ∃ cap : ℕ → ℝ, cap 0 = h₀ ∧ (∀ r, 0 < cap r) ∧
+      ∀ r (p : State), p.amplitude ≤ cap r → ∀ i (Ω : Set X), Ω ⊆ A.observationSet c s i →
+      ∀ k ≤ orders r, ∀ x ∈ Ω,
+      (p.width*p.amplitude^(blocks r).ε)^(k-1)*‖iteratedFDeriv ℝ k
+        (ShapeResponse.rawHessian (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) s)) x‖ ≤ max R 1 := by
+  choose tail positive buy using fun r : ℕ ↦ exists_later_carrier_reference_hessian A c s F smooth R low
+    (orders (r+1)) (blocks (r+1)).ε_pos
+  let cap : ℕ → ℝ
+    | 0 => h₀
+    | r+1 => tail r
+  refine ⟨cap,rfl,?_,?_⟩
+  · intro r
+    cases r with
+    | zero => exact hh₀
+    | succ r => exact positive r
+  · intro r p entry i Ω body k hk x hx
+    cases r with
+    | zero =>
+      have raw := (first p.amplitude p.width p.positive entry p.width_pos p.width_le_one i x (body hx) k hk).2
+      exact raw.trans ((by norm_num : (1/2 : ℝ) ≤ 1).trans (le_max_right _ _))
+    | succ r =>
+      exact buy r p.amplitude p.width p.positive entry p.width_pos p.width_le_one i x (body hx) k hk
+
+section Terminal
+variable {Reg Label Donor Copy : Type*} [Fintype Label] [Fintype Donor] [Fintype Copy] {d₀ : ℕ}
+local notation "Win" => Window Reg Label Donor Copy n d₀ (criticalDim n)
+local notation "Model" => X →L[ℝ] X →L[ℝ] Q
+
+/-- Read the old shape table from the actual residual, model and terminal
+reader. The reference Hessian is the separate N+2 purchase, while the old
+column and normalized row are both at order N. -/
+theorem terminalReferenceRowMaterials (w : Win) (f : OldFrame n (criticalDim n) q)
+    (J N : ℕ) (order : N ≤ J) {Ω : Set X} (hΩ : IsOpen Ω) (inside : Ω ⊆ w.observations)
+    (domain : IsOpen w.domain) (observed : w.observations ⊆ w.domain) (hμ : 0 < w.μ)
+    {b : ℝ} (hb : 0 ≤ b) (hb1 : b ≤ 1) (oldChart newChart : X → Y)
+    (old : EqOn w.old (nativePosition oldChart w.center w.scale) Ω)
+    (installed : ∀ y ∈ Ω, newChart =ᶠ[𝓝 (w.point y)]
+      NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ)
+    (K₀ KC Smodel V F₀ E₀ Hf : ℝ)
+    (residual : JetBudget J nativeScale w.domain w.observations (shapeResidual w f)
+      (K₀/w.C^2+KC*(w.eOld+w.t+w.μ)))
+    (model : JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel)
+    (reader : JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) V)
+    (absorbs : ∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+      (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y)
+    (frameReg : ContDiffOn ℝ ∞ (terminalCarrierFrame w f) Ω)
+    (strengthReg : ContDiffOn ℝ ∞ (terminalHeldStrength f w.C) Ω)
+    (frameTable : JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w f) F₀)
+    (strengthTable : JetBudget J nativeScale w.domain w.observations (terminalHeldStrength f w.C) E₀)
+    (hessian : ∀ j ≤ N, ∀ x ∈ Ω, b^(j-1)*‖iteratedFDeriv ℝ j
+      (ShapeResponse.rawHessian (nativePosition newChart w.center w.scale)) x‖ ≤ Hf) :
+    PhysicalReferenceRowMaterials b w.μ (nativePosition newChart w.center w.scale)
+      (terminalCarrierFrame w f) (terminalHeldStrength f w.C) Ω N Hf F₀ E₀ V
+      ((K₀/w.C^2+KC*(w.eOld+w.t+w.μ))+Smodel) := by
+  have bridge := terminal_native_shape_identity w f oldChart newChart hΩ hμ old installed
+  have cols := terminal_carrier_column_budget w f J hμ domain observed reader
+  have row := terminal_old_row_jets w f J hμ domain observed K₀ KC Smodel residual model absorbs
+  have weighted {T : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T] {u : X → T} {C : ℝ}
+      (jet : JetBudget J nativeScale w.domain w.observations u C)
+      {k : ℕ} (hk : k ≤ N) {x : X} (hx : x ∈ Ω) : b^(k-1)*‖iteratedFDeriv ℝ k u x‖ ≤ C := by
+    have raw : ‖iteratedFDeriv ℝ k u x‖ ≤ C := by
+      simpa only [nativeScale,one_pow,one_mul] using jet.2.2 k (hk.trans order) x (inside hx)
+    exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ hb hb1)).trans raw
+  refine ⟨frameReg,strengthReg,?_,hessian,
+    fun k hk x hx ↦ ⟨weighted frameTable hk hx,weighted strengthTable hk hx⟩,?_⟩
+  · intro x hx v
+    rw [bridge.1 x hx]
+    change actualPolarOperator (firstJetNormal (fderiv ℝ (w.old+w.Z) x)).starProjection _ _ ∈ _
+    rw [actualPolarOperator_eq_compression_formula]
+    exact SetLike.coe_mem _
+  · intro i k hk x hx
+    refine ⟨weighted (cols i) hk hx,?_⟩
+    have eq := (((bridge.2.1 i).eventuallyEq_of_mem (hΩ.mem_nhds hx)).iteratedFDeriv ℝ k).eq_of_nhds
+    change b^(k-1)*‖iteratedFDeriv ℝ k
+      (normalizedNormalShapeRow w.μ (nativePosition newChart w.center w.scale) (terminalCarrierColumn w f i)) x‖ ≤ _
+    rw [eq]
+    exact weighted (row i) hk hx
+
+/-- The sole source and its domain are fixed by the terminal observer. The
+four-part model, residual and reader bind the previous row to the same
+installation that occurs in the analytic correction state. -/
+theorem exists_terminal_sourceRowGeometry (A : BufferedScalarAtlas ι n M) (g : Reference.Draft.Metric n M)
+    (m N : ℕ) (L a R Hf F₀ E₀ Smodel Emax : ℝ) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀)
+    (models : Set Model) (compact : IsCompact models)
+    (span : ∀ T ∈ models, Submodule.span ℝ (Set.range (fun ab : X×X ↦ T ab.1 ab.2)) = ⊤) :
+    ∃ α radius R₀ framePrice : ℝ, 0 < α ∧ 0 < radius ∧ radius ≤ 1 ∧ 0 ≤ R₀ ∧ 0 ≤ framePrice ∧
+    ∀ (w : Win) (f : OldFrame n (criticalDim n) q) (J : ℕ), 1 ≤ J → N ≤ J →
+      IsOpen w.domain → w.observations ⊆ w.domain → ∀ hs : (w.scale : ℝ) ≤ 1,
+      0 < w.μ → w.μ ≤ 1 → ∀ (K₀ KC : ℝ),
+      let fee := K₀/w.C^2+KC*(w.eOld+w.t+w.μ)
+      fee ≤ α/2 → fee ≤ Emax →
+      JetBudget J nativeScale w.domain w.observations (shapeResidual w f) fee →
+      JetBudget J nativeScale w.domain w.observations (terminalShapeModel w f) Smodel →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierReader w f) R →
+      (∀ y ∈ w.domain, (terminalCarrierReader w f y).comp
+        (firstJetNormal (fderiv ℝ (w.old+w.Z) y)).starProjection = terminalCarrierReader w f y) →
+      (∀ y ∈ w.observations, terminalShapeModel w f y ∈ models) →
+      ∀ (i : ι) (c : ι → X), c i = w.center → ∀ (Ω Z : Set X), IsOpen Ω → Z ⊆ Ω →
+      Ω ⊆ w.observations → Ω ⊆ A.observationSet c w.scale i → ∀ oldChart : X → Y,
+      EqOn w.old (nativePosition oldChart w.center w.scale) Ω →
+      ∀ (F : M → Y), ContMDiff IM IY ∞ F →
+      (∀ y ∈ Ω, F ∘ ((A.chart i).symm : X → M) =ᶠ[𝓝 (w.point y)]
+        NativeShapePhysicalization.physicalUpdate oldChart (w.μ⁻¹ • w.Z) w.center w.scale w.μ) →
+      (∀ x v, |originalResidual g F x v v| ≤ (1/2 : ℝ)*g.inner x v v) →
+      NativeReferenceSecondThird A c w.scale R F →
+      ContDiffOn ℝ ∞ (terminalCarrierFrame w f) Ω → ContDiffOn ℝ ∞ (terminalHeldStrength f w.C) Ω →
+      JetBudget J nativeScale w.domain w.observations (terminalCarrierFrame w f) F₀ →
+      JetBudget J nativeScale w.domain w.observations (terminalHeldStrength f w.C) E₀ →
+      ∀ (blocks : ℕ → TransferBlock) (r : ℕ) (p : State) (ρ : ℝ), (blocks r).grade = m →
+      PhysicalCorrectionOrderAt A c w.scale blocks g F w.μ L a ρ r N p → ‖p.low A c w.scale‖ ≤ radius →
+      let b := p.width*p.amplitude^(blocks r).ε
+      2*b ≤ A.radius → ∀ (ell : {t : ℝ // 0 < t}) (Δ : ℝ), (ell : ℝ) ≤ b → (ell : ℝ) ≤ Δ →
+      (∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+        (nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale)) x‖ ≤ Hf) →
+      let Fbar := physicalSourceComparison A w.scale (blocks r) g F w.μ p
+      let G := nativeReferenceMap A c w.scale Fbar i
+      let frame := carrierTransportedFrame (nativeReferenceMap A c w.scale F i) G (terminalCarrierFrame w f)
+      ∀ {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+        (j : S ≃ₗ[ℝ] SymmetricSquare X),
+      PhysicalSourceRowGeometry j w.μ G frame (terminalHeldStrength f w.C) Ω Z ell Δ N (a^2) (max L 1)
+        R₀ (physicalShapeRieszPrice j/(α/4)) framePrice E₀ := by
+  obtain ⟨α,ρshape,hα,hρs,_,install⟩ := exists_terminal_material_row_source
+    (Reg := Reg) (Label := Label) (Donor := Donor) (Copy := Copy) (d := d₀) A g R models compact span
+  obtain ⟨ρmap,R₀,Fprice,hρm,hρm1,hR₀,hFp,build⟩ :=
+    exists_physicalSourceRow_prices (q := q) A m N L a Hf F₀ E₀ R (Emax+Smodel) ha hF₀ hE₀
+  refine ⟨α,min ρmap ρshape,R₀,Fprice,hα,lt_min hρm hρs,(min_le_left ..).trans hρm1,hR₀,hFp,?_⟩
+  intro w f J hJ order domain obs hs hμ hμ1 K₀ KC fee small budget residual model reader absorbs contains
+    i c center Ω Z hopen sampled inside observed oldChart old F hF installed relative lowRef frameReg strengthReg
+    frameTab strengthTab blocks r p ρ hm source low b hbuf ell Δ eb ed hess Fbar G frame S _ _ _ j
+  have hb : 0 < b := mul_pos p.width_pos (Real.rpow_pos_of_pos p.positive _)
+  have hb1 : b ≤ 1 := (mul_le_of_le_one_left (Real.rpow_nonneg p.positive.le _) p.width_le_one).trans
+    (Real.rpow_le_one p.positive.le p.small.le (blocks r).ε_pos.le)
+  let σ := (w.scale : ℝ)*w.μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  have sh := install w f J hJ domain obs hs hμ hμ1 K₀ KC small residual reader absorbs contains i c center Ω
+    hopen inside observed oldChart old F p.position hF p.smooth installed relative (low.trans (min_le_right ..))
+    (fun y hy ↦ lowRef i y (observed hy)) (blocks r).grade b hb hbuf D
+  have hess' : ∀ k ≤ N, ∀ x ∈ Ω, b^(k-1)*‖iteratedFDeriv ℝ k (ShapeResponse.rawHessian
+      (nativePosition (F ∘ ((A.chart i).symm : X → M)) w.center w.scale)) x‖ ≤ Hf := by
+    simpa only [center] using hess
+  have base := terminalReferenceRowMaterials w f J N order hopen inside domain obs hμ hb.le hb1 oldChart
+    (F ∘ ((A.chart i).symm : X → M)) old installed K₀ KC Smodel R F₀ E₀ Hf residual model reader absorbs
+    frameReg strengthReg frameTab strengthTab hess'
+  let oldG := nativePosition (F ∘ ((A.chart i).symm : X → M)) (c i) w.scale
+  have inputs : PhysicalReferenceRowMaterials b w.μ oldG (terminalCarrierFrame w f) (terminalHeldStrength f w.C)
+      Ω N Hf F₀ E₀ R (Emax+Smodel) := by
+    dsimp only [oldG]
+    rw [center]
+    exact {base with columns := fun l k hk x hx ↦
+      ⟨(base.columns l k hk x hx).1,((base.columns l k hk x hx).2).trans (add_le_add_right budget _)⟩}
+  exact build c w.scale hs blocks g F hF w.μ ρ hμ hμ1 r p hm source (low.trans (min_le_left ..)) hbuf
+    ell Δ eb ed i Ω Z hopen observed sampled (terminalCarrierFrame w f) (terminalHeldStrength f w.C) inputs
+    (α/4) sh.2.2 j
+
+end Terminal
+end CriticalEmbedding.Convergence

@@ -183,7 +183,7 @@ theorem physicalMetricSeriesAt_of_budget (F U : ℕ → M → Y)
       exact (ContinuousLinearMap.opNorm_add_le (D N) (V N)).trans (add_le_add ih (paid N))
   have uniform (j : ℕ) : ‖D j‖ ≤ B := (finiteBound j).trans
     (add_le_add (le_refl C₀) (ha.sum_le_tsum (Finset.range j) (fun k _ ↦ (a k).property)))
-  have hB : 0 ≤ B := (norm_nonneg _).trans (uniform 0)
+  have hB : 0 ≤ B := (show 0 ≤ ‖D 0‖ from norm_nonneg (D 0)).trans (uniform 0)
   have cross (j : ℕ) : ‖physicalCrossAt (F j) (U j) x‖ ≤ 2*B*a j := by
     have split : physicalCrossAt (F j) (U j) x =
         (nativeRealInner Y).bilinearComp (D j) (V j) + (nativeRealInner Y).bilinearComp (V j) (D j) := by
