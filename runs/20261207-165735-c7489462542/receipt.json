@@ -1,0 +1,88 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T16:58:30Z",
+  "commit_sha": "5e4f27ce7c13acf878216f90929e9d0752597d47",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 79,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeDiscriminantSlice",
+    "CriticalEmbedding.Coefficients.OriginalPacketSimpleCorank",
+    "CriticalEmbedding.Coefficients.NativeSmoothSmallEndpoint",
+    "CriticalEmbedding.Coefficients.RelativeExcisionNaturality",
+    "CriticalEmbedding.Coefficients.SignedChainComplex",
+    "CriticalEmbedding.Coefficients.SmallMaterialTopology"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.ClosedIncidence.original_discriminant_normal_slice",
+    "CriticalEmbedding.Coefficients.NativeStress.originalPacket_simple_left_chart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint.smooth_small_endpoint",
+    "CriticalEmbedding.Coefficients.RelativeExcision.open_excision",
+    "CriticalEmbedding.Coefficients.SignedChainComplex.homologyIso",
+    "CriticalEmbedding.Coefficients.SignedChainComplex.subdivision_homology",
+    "CriticalEmbedding.Coefficients.SmallMaterialTopology.material"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeDiscriminantSlice.lean": {
+      "bytes": 12681,
+      "git_blob_sha": "ceea95665cf0c68a464b6391f8f7c06c48c20dfd"
+    },
+    "CriticalEmbedding/Coefficients/OriginalPacketSimpleCorank.lean": {
+      "bytes": 26742,
+      "git_blob_sha": "20c82d05372d02bd94e0eccd9a761f77714c39c6"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothSmallEndpoint.lean": {
+      "bytes": 30080,
+      "git_blob_sha": "050c3065f855473dd4c4763095bd1521c23b5643"
+    },
+    "CriticalEmbedding/Coefficients/RelativeExcisionNaturality.lean": {
+      "bytes": 13477,
+      "git_blob_sha": "3cf3ecb1d4345b462f0323707bfdb5e4f46e665d"
+    },
+    "CriticalEmbedding/Coefficients/SignedChainComplex.lean": {
+      "bytes": 10969,
+      "git_blob_sha": "feaa726b2c4d87bcb5ae04f759fcbec872ba9b6a"
+    },
+    "CriticalEmbedding/Coefficients/SmallMaterialTopology.lean": {
+      "bytes": 8892,
+      "git_blob_sha": "2c28e3020f27df4a9857ef9ced9b1eeb178f0155"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeDiscriminantSlice CriticalEmbedding.Coefficients.OriginalPacketSimpleCorank CriticalEmbedding.Coefficients.NativeSmoothSmallEndpoint CriticalEmbedding.Coefficients.RelativeExcisionNaturality CriticalEmbedding.Coefficients.SignedChainComplex CriticalEmbedding.Coefficients.SmallMaterialTopology",
+      "exit_code": 1,
+      "duration_sec": 6.65,
+      "output_bytes": 55545
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 60.66
+}
