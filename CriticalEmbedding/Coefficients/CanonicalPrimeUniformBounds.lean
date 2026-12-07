@@ -178,8 +178,10 @@ theorem appendedKernel_rank_balance (k : ℕ) (scores : List (V →ₗ[K] K))
   classical
   induction scores generalizing L with
   | nil =>
-    simpa only [appendedKernel, largePrefixStalls, List.length_nil, Nat.add_zero] using
-      (Nat.le_refl (Module.finrank K L))
+    have hnil : appendedKernel L [] = L := by rw [appendedKernel]
+    exact Nat.add_le_add
+      (le_of_eq (congrArg (fun S : Submodule K V => Module.finrank K S) hnil))
+      (Nat.zero_le _)
   | cons f scores ih =>
     change k ≤ Module.finrank K (appendedKernel (L ⊓ f.ker) scores) at hk
     have h := ih (L ⊓ f.ker) hk

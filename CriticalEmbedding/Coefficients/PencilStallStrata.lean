@@ -46,13 +46,14 @@ def pencilSquares (Q : Fin k → OrdinaryBilinearForm E) (x : E) : Fin k → ℝ
 def pencilSquareDerivative (Q : Fin k → OrdinaryBilinearForm E) (x : E) :
     E →L[ℝ] (Fin k → ℝ) := ContinuousLinearMap.pi fun i => Q i x + (Q i).flip x
 
+set_option backward.isDefEq.respectTransparency false in
 theorem hasFDerivAt_pencilSquares (Q : Fin k → OrdinaryBilinearForm E) (x : E) :
     HasFDerivAt (pencilSquares Q) (pencilSquareDerivative Q x) x := by
   apply hasFDerivAt_pi.mpr
   intro i
-  convert (Q i).hasFDerivAt_of_bilinear (hasFDerivAt_id x) (hasFDerivAt_id x) using 1
-  ext v
-  rfl
+  have hQ : HasFDerivAt (fun y : E => Q i y) (Q i) x := (Q i).hasFDerivAt
+  have hid : HasFDerivAt (id : E → E) (ContinuousLinearMap.id ℝ E) x := hasFDerivAt_id x
+  simpa only [ContinuousLinearMap.comp_id, id_eq] using! hQ.clm_apply hid
 
 /-- A failure of the true gradient map produces a nonzero coefficient
 vector in the pencil whose form annihilates the new first. -/

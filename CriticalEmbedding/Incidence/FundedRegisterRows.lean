@@ -69,8 +69,8 @@ private theorem raw_symmetric [Fintype Q] [Fintype T] (A : Layout G Q T) (w : Q 
     · subst g'
       by_cases hxy : x = y
       · subst y; rfl
-      · simp [masterEntry,primaryHessian,hxy,hxy.symm]
-    · simp [masterEntry,hg,hg.symm]
+      · simp [masterEntry,primaryHessian,hxy,Ne.symm hxy]
+    · simp [masterEntry,hg,Ne.symm hg]
   simp only [raw_entry, hm, squareSum_comm _ _ s s']
 
 private theorem private_moment (w : Fin 5 → ℝ) (a b : ℕ) :
@@ -248,7 +248,7 @@ private theorem principal_master [Fintype G] {O : Type*} (a : Fin 2) (h angles�
         if b = a then h b i * primaryHessian (angles₁ b i) (angles₂ b i) s t else 0 := by
       by_cases hba : b = a
       · subst b; simp [bankVertex,tableHessian,mul_ite]
-      · simp [bankVertex,tableHessian,hba,hba.symm]
+      · simp [bankVertex,tableHessian,hba,Ne.symm hba]
     simp [each,masterEntry]
   · have hbad (g : G) : ¬ (i = g ∧ j = g) := fun h => hij (h.1.trans h.2.symm)
     simp [bankVertex,tableHessian,masterEntry,hij,hbad,and_assoc]
@@ -348,9 +348,10 @@ theorem actual_table_independent (layout : Fin 2 → Layout (Fin (m+12)) Q T) (e
     map_add' := fun x y => by simp [evaluate, Matrix.mul_add, Matrix.add_mul]
     map_smul' := fun c x => by simp [evaluate, Matrix.mul_smul, Matrix.smul_mul] }
   have actual (t : Fin q → ℝ) : ev (formal t) = combination rows t := by
-    rw [combination_masterRows_eq]
     change ev (combination baseline (fun i => D i * t i) +
-      ∑ b, combination (H b) (C.mulVec (actualMasterOutput receiver z V δ t b))) = _
+      ∑ b, combination (H b) (C.mulVec (actualMasterOutput receiver z V δ t b))) =
+      combination (masterRows (actualRows P baseline) receiver D z δ C V (fun a g => evaluate P (H a g))) t
+    rw [combination_masterRows_eq]
     simp only [map_add,map_sum,combination,map_smul,actualRows] <;> rfl
   apply masterRows_independent_of_funded_registers (actualRows P baseline) receiver D z δ hδ C V
     (fun a g => evaluate P (H a g)) hdist hdetect enabled hoff formal (fun t ht => hrank t ((actual t).trans ht))

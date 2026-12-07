@@ -49,37 +49,33 @@ theorem noRectangle_inverseShifts (c : OldRows.Edge inc → ℝ)
     · exact hiq rfl
   · exact hip rfl
 
-private def unitSlot {I : Type*} (j : I) : I → ℝ := by
-  classical
-  exact fun i => if j = i then 1 else 0
-
 private def edgeFirst {B : Type*} (i : L) (a : B) (c : ℝ) : L ⊕ B → ℝ :=
-  fun s => unitSlot (.inl i) s - c * unitSlot (.inr a) s
+  fun s => OldRows.elementaryCoordinate (.inl i) s - c * OldRows.elementaryCoordinate (.inr a) s
 
 private theorem point_square_held {B : Type*} [Fintype B] (r : L → B → ℝ) (p : B) :
-    Held r (Funded.covectorSquare (unitSlot (.inr p))) := by
+    Held r (Funded.covectorSquare (OldRows.elementaryCoordinate (.inr p))) := by
   classical
   constructor
   · intro i j _
-    simp [Funded.covectorSquare, unitSlot]
+    simp [Funded.covectorSquare, OldRows.elementaryCoordinate]
   · intro a b hab
     by_cases ha : p = a
     · subst a
-      simp [Funded.covectorSquare, unitSlot, hab]
-    · simp [Funded.covectorSquare, unitSlot, ha]
+      simp [Funded.covectorSquare, OldRows.elementaryCoordinate, hab]
+    · simp [Funded.covectorSquare, OldRows.elementaryCoordinate, ha]
   · intro i a _
-    simp [Funded.covectorSquare, unitSlot]
+    simp [Funded.covectorSquare, OldRows.elementaryCoordinate]
   · intro i
-    simp [Funded.covectorSquare, unitSlot]
+    simp [Funded.covectorSquare, OldRows.elementaryCoordinate]
 
 private theorem shifted_square_held {B : Type*} [Fintype B] (r : L → B → ℝ)
     (l : L) (p : B) (c : ℝ) (he : r l p * c = 1) :
     Held r (Funded.covectorSquare (edgeFirst l p c)) := by
   classical
   have hl (i : L) : edgeFirst l p c (.inl i) = if l = i then 1 else 0 := by
-    simp [edgeFirst, unitSlot]
+    simp [edgeFirst, OldRows.elementaryCoordinate]
   have hp (a : B) : edgeFirst l p c (.inr a) = if p = a then -c else 0 := by
-    by_cases h : p = a <;> simp [edgeFirst, unitSlot, h]
+    by_cases h : p = a <;> simp [edgeFirst, OldRows.elementaryCoordinate, h]
   have entry (s t : L ⊕ B) : Funded.covectorSquare (edgeFirst l p c) s t =
       edgeFirst l p c s * edgeFirst l p c t := rfl
   constructor
@@ -122,15 +118,18 @@ theorem formalRow_held (c : OldRows.Edge inc → ℝ) (hc : ∀ e, c e ≠ 0)
   classical
   rw [OldRows.formalRow_eq_square]
   rcases name with a | (e | o)
-  · simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, unitSlot] using
-      point_square_held (inverseShifts (O := O) c) (Sum.inl a)
+  · change Held (inverseShifts (O := O) c)
+      (Funded.covectorSquare (OldRows.elementaryCoordinate (Sum.inr (Sum.inl a))))
+    exact point_square_held (inverseShifts (O := O) c) (Sum.inl a)
   · have he : inverseShifts (O := O) c e.val.1 (Sum.inl e.val.2) * c e = 1 := by
       rw [inverseShifts_point c _ _ e.property]
       exact inv_mul_cancel₀ (hc e)
-    simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, edgeFirst, unitSlot] using
-      shifted_square_held (inverseShifts (O := O) c) e.val.1 (Sum.inl e.val.2) (c e) he
-  · simpa only [OldRows.namedFirst, OldRows.elementaryCoordinate, unitSlot] using
-      point_square_held (inverseShifts (O := O) c) (Sum.inr o)
+    change Held (inverseShifts (O := O) c)
+      (Funded.covectorSquare (edgeFirst e.val.1 (Sum.inl e.val.2) (c e)))
+    exact shifted_square_held (inverseShifts (O := O) c) e.val.1 (Sum.inl e.val.2) (c e) he
+  · change Held (inverseShifts (O := O) c)
+      (Funded.covectorSquare (OldRows.elementaryCoordinate (Sum.inr (Sum.inr o))))
+    exact point_square_held (inverseShifts (O := O) c) (Sum.inr o)
 
 /-- The symmetry used by the rank-two factorization holds for the actual
 named matrices and every combination of them. -/

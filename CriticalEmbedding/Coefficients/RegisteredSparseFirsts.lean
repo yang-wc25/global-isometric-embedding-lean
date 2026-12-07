@@ -43,7 +43,7 @@ def registerSynthesis {d : ℕ}
   Sum.elim (oL*x + oR*y + oU*u)
     (Sum.elim (left*x) (Sum.elim (right*y) (fun j => α (Sum.inr (Sum.inr (Sum.inr j))))))
 
-private theorem fillRegister {V N : Type*} [Fintype V] [Fintype N] {d : ℕ}
+theorem fillRegister {V N : Type*} [Fintype V] [Fintype N] {d : ℕ}
     (P : Matrix N V K) (hP : P.rank = Fintype.card N) (Z : Matrix N (Fin d) K) :
     ∃ X : Matrix V (Fin d) K, P*X = Z := by
   classical
@@ -141,7 +141,7 @@ theorem registeredSampleMap_apply {a : ℕ} (oL : Matrix O L ℝ) (oR : Matrix O
     registeredSampleMap a oL oR oU left right x = registerSynthesis oL oR oU left right x := by
   funext i k
   rcases i with o | (l | (r | j)) <;>
-    simp [registeredSampleMap, registerSynthesis, synthesisEntry_apply, Matrix.mul_apply]
+    simp [registeredSampleMap, registerSynthesis, synthesisEntry_apply, Sum.elim_inl, Sum.elim_inr, Matrix.mul_apply] <;> rfl
 
 /-- Place the true registered columns in the sparse matrix's own name
 order. This is only a permutation of names and a transpose of coordinates. -/
@@ -182,7 +182,11 @@ theorem registeredSparseFrame_submersive {a v r : ℕ} {T : Type*}
   have heq : (fun x k j => registerSynthesis oL oR oU left right (raw x) (e j) k) = sample := by
     funext x k j
     exact (congrFun (congrFun (registeredSampleMap_apply oL oR oU left right (raw x)) (e j)) k).symm
-  rw [heq]
+  let G := effectiveSampleRead (sparseWitnessRows star i z u)
+  have hout : (fun x => G (fun k j => registerSynthesis oL oR oU left right (raw x) (e j) k)) =
+      (fun x => G (sample x)) := funext fun x => congrArg G (congrFun heq x)
+  change Function.Surjective (fderiv ℝ (fun x => G (fun k j => registerSynthesis oL oR oU left right (raw x) (e j) k)) t)
+  rw [hout]
   apply surjective_effectiveSparseFrame_fderiv star i z u sample t
     (C.differentiableAt.comp t hdiff) hp
   intro H
@@ -303,14 +307,17 @@ theorem electThreeRegisterRanks
   obtain ⟨w,hw,hm⟩ := exists_registerMinors k cell V hV hne
   refine ⟨w,hw,?_,?_,?_⟩
   · intro t
-    simpa only [Fintype.card_fin] using fullSelectedRowRank
+    have h := fullSelectedRowRank
       (Matrix.of fun s u => w (.inl (i₀ t s,u))) (j₀ t) (hm (.inl t))
+    exact h.trans (Fintype.card_fin (k₀ t))
   · intro t
-    simpa only [Fintype.card_fin] using fullSelectedRowRank
+    have h := fullSelectedRowRank
       (Matrix.of fun s u => w (.inr (.inl (i₁ t s,u)))) (j₁ t) (hm (.inr (.inl t)))
+    exact h.trans (Fintype.card_fin (k₁ t))
   · intro t
-    simpa only [Fintype.card_fin] using fullSelectedRowRank
+    have h := fullSelectedRowRank
       (Matrix.of fun s u => w (.inr (.inr (i₂ t s,u)))) (j₂ t) (hm (.inr (.inr t)))
+    exact h.trans (Fintype.card_fin (k₂ t))
 
 end NumericalElection
 
@@ -334,7 +341,8 @@ theorem selectMaterialPlane_surjective (plane : Fin a ↪ Fin n) :
   intro w
   refine ⟨fun i s => Function.extend plane (w s) (fun _ => 0) i, ?_⟩
   funext s j
-  exact plane.injective.extend_apply (w s) _ j
+  change Function.extend plane (w s) (fun _ : Fin n => (0 : ℝ)) (plane j) = w s j
+  exact plane.injective.extend_apply (w s) (fun _ : Fin n => (0 : ℝ)) j
 
 def affineRestrictedElementaryReadings (A : FiniteJetAtlas I M) (f₀ : N → M → ℝ)
     (b : Module.Basis (Fin n) ℝ E) (names : S ↪ N) (plane : Fin a ↪ Fin n)
@@ -362,8 +370,9 @@ theorem affineRestrictedElementaryReadings_regular
   intro t x hx
   have hd := (hL.contDiffAt ((isOpen_univ.prod he).mem_nhds
     (show (t,x) ∈ univ ×ˢ e.target from ⟨mem_univ _, hx⟩))).differentiableAt (by simp)
-  have hslice : DifferentiableAt ℝ (fun q => L (G (q,x))) t :=
-    hd.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+  have hins : DifferentiableAt ℝ (fun q : FiniteJetParameters A N => (q,x)) t :=
+    (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+  have hslice := hd.comp t hins
   have hbase := surjective_fderiv_independentAffineFirsts A f₀ hf b names c (e.symm x)
       (e.map_target hx) t
   change Function.Surjective (fderiv ℝ (fun q => L (G (q,e (e.symm x)))) t) at hbase
@@ -407,7 +416,10 @@ theorem affineRegisteredSparseFrame_submersive {r v : ℕ}
   have hdiff := (hraw.1.contDiffAt ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)).mem_nhds
       (show (t,x) ∈ univ ×ˢ e₀.target from ⟨mem_univ _,hx⟩))).differentiableAt (by simp)
   apply registeredSparseFrame_submersive star i z u e oL oR oU left right (fun q => raw (q,x)) t
-  · exact hdiff.comp t (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+  · have hins : DifferentiableAt ℝ (fun q : FiniteJetParameters atlas N => (q,x)) t :=
+      (hasFDerivAt_prodMk_left (𝕜 := ℝ) t x).differentiableAt
+    have hslice := hdiff.comp t hins
+    exact hslice
   · exact hraw.2 t x hx
   all_goals assumption
 

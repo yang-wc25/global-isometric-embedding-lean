@@ -51,6 +51,7 @@ def ordinaryQuadricBranchDerivative {ι : Type*} (b : ι → E) (mode : Option �
   | none => Q x + Q.flip x
   | some i => Q.flip (b i)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem hasFDerivAt_ordinaryQuadricBranch {ι : Type*} (b : ι → E)
     (mode : Option ι) (Q : OrdinaryBilinearForm E) (x : E) :
     HasFDerivAt (ordinaryQuadricBranch b mode Q)
@@ -61,7 +62,7 @@ theorem hasFDerivAt_ordinaryQuadricBranch {ι : Type*} (b : ι → E)
       have hQ : HasFDerivAt (fun y : E => Q y) Q x := Q.hasFDerivAt
       have hid : HasFDerivAt (id : E → E) (ContinuousLinearMap.id ℝ E) x :=
         hasFDerivAt_id x
-      simpa only [ContinuousLinearMap.comp_id] using hQ.clm_apply hid
+      simpa only [ContinuousLinearMap.comp_id, id_eq] using! hQ.clm_apply hid
   | some i =>
       exact (Q.flip (b i)).hasFDerivAt
 
