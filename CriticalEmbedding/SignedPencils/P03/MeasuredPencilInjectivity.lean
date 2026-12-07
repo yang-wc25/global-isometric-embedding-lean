@@ -71,11 +71,15 @@ theorem rankKernelGraph_hasFDerivAt_self (B : W →L[ℝ] E) :
     ext A k
     simp [inverseBlock,rankQBlockA_self,rankQBlockN_self]
   rw [hderiv] at hprod
-  let post := ContinuousLinearMap.compL ℝ B.ker B.range W (rankQRangeSection B)
+  have hpost := (hasFDerivAt_const (𝕜 := ℝ) (rankQRangeSection B) B).clm_comp hprod
   have h := (hasFDerivAt_const (𝕜 := ℝ) B.ker.subtypeL B).sub
-    (post.hasFDerivAt.comp B hprod)
-  rw [zero_sub] at h
-  exact h
+    hpost
+  simpa only [ContinuousLinearMap.comp_zero,add_zero,zero_sub,
+    rankQKernelGraph,kernelGraphDifferential] using h
+
+@[simp] theorem rankKernelGraph_self (B : W →L[ℝ] E) :
+    rankQKernelGraph B B = B.ker.subtypeL := by
+  simp only [rankQKernelGraph,rankQBlockN_self,ContinuousLinearMap.comp_zero,sub_zero]
 
 def kernelRestrictionDifferential (B : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     (W →L[ℝ] E) →L[ℝ] (B.ker →L[ℝ] Z) :=
@@ -83,9 +87,10 @@ def kernelRestrictionDifferential (B : W →L[ℝ] E) (R : W →L[ℝ] Z) :
 
 theorem kernelRestriction_hasFDerivAt_self (B : W →L[ℝ] E) (R : W →L[ℝ] Z) :
     HasFDerivAt (fun A => R.comp (rankQKernelGraph B A))
-      (kernelRestrictionDifferential B R) B :=
-  (ContinuousLinearMap.compL ℝ B.ker W Z R).hasFDerivAt.comp B
+      (kernelRestrictionDifferential B R) B := by
+  have h := (hasFDerivAt_const (𝕜 := ℝ) R B).clm_comp
     (rankKernelGraph_hasFDerivAt_self B)
+  simpa only [ContinuousLinearMap.comp_zero,add_zero,kernelRestrictionDifferential] using h
 
 /-- Evaluation descends to the original range section when it kills the
 actual kernel. Its image is unchanged, even if evaluation is not onto. -/
@@ -111,8 +116,10 @@ theorem kernelRestrictionDifferential_rank_lower (B : W →L[ℝ] E) (R : W →L
     ContinuousLinearMap.compL ℝ B.ker R.range Z R.range.subtypeL
   have hinj : Function.Injective embed := by
     intro A D h
-    ext k
-    exact Subtype.ext (DFunLike.congr_fun h k)
+    apply ContinuousLinearMap.ext
+    intro k
+    apply Subtype.ext
+    exact DFunLike.congr_fun h k
   have hsub : embed.range ≤ (kernelRestrictionDifferential B R).range := by
     rintro _ ⟨A,rfl⟩
     let perturb := -B.range.subtypeL.comp (S.comp (A.comp (rankQKernelProjection B)))
@@ -125,8 +132,7 @@ theorem kernelRestrictionDifferential_rank_lower (B : W →L[ℝ] E) (R : W →L
       change B.range.orthogonalProjectionOnto (-(S (A (rankQKernelProjection B k)) : E)) = _
       rw [rankQKernelProjection_kernel,map_neg]
       exact congrArg Neg.neg (B.range.orthogonalProjectionOnto_mem_subspace_eq_self (S (A k)))
-    rw [hN,map_neg,neg_neg]
-    exact hA
+    simpa only [hN,map_neg,neg_neg] using hA
   have he : finrank ℝ (B.ker →L[ℝ] R.range) = finrank ℝ embed.range :=
     (LinearEquiv.ofInjective embed.toLinearMap hinj).finrank_eq
   let e : (B.ker →ₗ[ℝ] R.range) ≃ₗ[ℝ] (B.ker →L[ℝ] R.range) :=
@@ -162,12 +168,21 @@ theorem original_kernel_restriction_rank_lower {p : ℕ}
   let B := C x
   let equation := fun y : P × M => (R y.2).comp (rankQKernelGraph B (C y))
   let T := kernelRestrictionDifferential B (R x.2)
-  have hgraph := (rankKernelGraph_hasFDerivAt_self B).comp x hC.hasFDerivAt
+  have hbase : HasFDerivAt (rankQKernelGraph B) (kernelGraphDifferential B) (C x) :=
+    rankKernelGraph_hasFDerivAt_self B
+  have hgraph : HasFDerivAt (fun y : P × M => rankQKernelGraph B (C y))
+      ((kernelGraphDifferential B).comp (fderiv ℝ C x)) x :=
+    hbase.comp (f := C) x hC.hasFDerivAt
   have hfull := hR.hasFDerivAt.clm_comp hgraph
   have hi : HasFDerivAt (fun q : P => (q,x.2)) (ContinuousLinearMap.inl ℝ P M) x.1 :=
     (hasFDerivAt_id x.1).prodMk (hasFDerivAt_const x.2 x.1)
-  have hparameter := hC.hasFDerivAt.comp x.1 hi
-  have hfixed := (kernelRestriction_hasFDerivAt_self B (R x.2)).comp x.1 hparameter
+  have hparameter : HasFDerivAt (fun q : P => C (q,x.2))
+      ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M)) x.1 :=
+    hC.hasFDerivAt.comp (f := fun q : P => (q,x.2)) x.1 hi
+  have hfixed : HasFDerivAt (fun q : P => (R x.2).comp (rankQKernelGraph B (C (q,x.2))))
+      (T.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M))) x.1 :=
+    (kernelRestriction_hasFDerivAt_self B (R x.2)).comp
+      (f := fun q : P => C (q,x.2)) x.1 hparameter
   have he : (fderiv ℝ equation x).comp (ContinuousLinearMap.inl ℝ P M) =
       T.comp ((fderiv ℝ C x).comp (ContinuousLinearMap.inl ℝ P M)) := by
     rw [hfull.fderiv]
@@ -219,19 +234,21 @@ theorem zero_measured_pencil_projection_null {p n a : ℕ}
     have hsmooth : ContDiffOn ℝ ∞ equation U :=
       (hR.mono (fun _ hy => hy.1)).clm_comp hgraph
     have hzero : equation x = 0 := by
-      ext k
-      have hk := DFunLike.congr_fun hx.2 k
-      simpa [equation,rankQKernelGraph,rankQBlockN_self] using hk
+      change (R x.2).comp (rankQKernelGraph B B) = 0
+      rw [rankKernelGraph_self]
+      exact hx.2
     have hsize : finrank ℝ (P × M) < p+finrank ℝ (fderiv ℝ equation x).range := by
       have hl := original_kernel_restriction_rank_lower C R x
         ((hC.contDiffAt (hO.mem_nhds hx.1)).differentiableAt (by simp))
         ((hR.contDiffAt (hO.mem_nhds hx.1)).differentiableAt (by simp))
         (honto x hx.1) hx.2
       rw [hker x hx.1] at hl
+      change n * finrank ℝ (R x.2).range ≤
+        finrank ℝ (fderiv ℝ equation x).range at hl
       have hm := Nat.mul_le_mul_left n (hrank x hx.1)
       have hP : finrank ℝ P = p := by simp [P]
       rw [Module.finrank_prod,hP]
-      omega
+      exact Nat.add_lt_add_left (hcost.trans_le (hm.trans hl)) p
     obtain ⟨T,hT,hxT,hTU,hTN⟩ := avoidance_euclidean_local_projection_null hU hsmooth
       contDiff_fst.contDiffOn hxU hzero hsize
     refine ⟨T,hT,hxT,measure_mono_null ?_ hTN⟩

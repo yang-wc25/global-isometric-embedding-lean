@@ -72,11 +72,17 @@ private theorem neighborhood_with_inverse (P Q : FiniteProjectorBundle.{u,v} B) 
     rw [← hLP]
     exact DFunLike.congr_fun (Ring.inverse_mul_cancel (L b) hLi) (P.projection b v)
   have hfg (v : Q.space) : f b (g x v) = Q.projection b v := by
-    apply (ContinuousLinearMap.isUnit_iff_bijective.mp hRi).1
+    have leftInv (w : Q.space) : Ring.inverse (R b) (R b w)=w :=
+      DFunLike.congr_fun (Ring.inverse_mul_cancel (R b) hRi) w
+    have hinj : Function.Injective (R b) := by
+      intro u v he
+      exact (leftInv u).symm.trans
+        ((congrArg (fun w : Q.space => Ring.inverse (R b) w) he).trans (leftInv v))
+    apply hinj
     rw [hcomm, hRQ]
-    exact congrArg (f b) (DFunLike.congr_fun (Ring.mul_inverse_cancel (L b) hLi) (k b v))
+    exact congrArg (fun w : P.space => f b w) (DFunLike.congr_fun (Ring.mul_inverse_cancel (L b) hLi) (k b v))
   have hgq (v : Q.space) : g x (Q.projection b v) = g x v :=
-    congrArg (Ring.inverse (L b)) (kq v)
+    congrArg (fun w : P.space => Ring.inverse (L b) w) (kq v)
   refine ⟨ContinuousLinearMap.ext hgf, ContinuousLinearMap.ext hfg,
     ContinuousLinearMap.ext hgq, ?_⟩
   apply ContinuousLinearMap.ext
@@ -160,7 +166,8 @@ theorem exists_weightedContractions_of_closed_cover (P Q R S : FiniteProjectorBu
   intro b
   have h : (ρ 0 b : ℝ) + ρ 1 b = 1 := by
     simpa only [finsum_eq_sum_of_fintype, Fin.sum_univ_two] using ρ.sum_eq_one (mem_univ b)
-  exact_mod_cast h
+  change ((ρ 0 b : ℝ) : ℂ)+((ρ 1 b : ℝ) : ℂ)=1
+  rw [← Complex.ofReal_add,h,Complex.ofReal_one]
 
 #print axioms exists_weightedContractions_of_closed_cover
 

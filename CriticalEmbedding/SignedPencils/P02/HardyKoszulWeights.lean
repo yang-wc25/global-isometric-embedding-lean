@@ -91,7 +91,8 @@ theorem hardyKoszulRadialCorrection_basis {m q : ℕ} (hq : 0 < q) (hqm : q ≤ 
     hardyKoszulRadialCorrection hq hqm (hardyMonomialBasis (hq.trans_le hqm) a) =
       ((koszulRadialWeight q a : ℂ) - 1) • hardyMonomialBasis (hq.trans_le hqm) a := by
   have hm : (m : ℂ) ≠ 0 := by exact_mod_cast (hq.trans_le hqm).ne'
-  simp [hardyKoszulRadialCorrection,hilbertDiagonal_basis,radialDifference,smul_smul,hm]
+  have hcancel (z : ℂ) : (m : ℂ) * (z / m) = z := by field_simp [hm]
+  simp [hardyKoszulRadialCorrection,hilbertDiagonal_basis,radialDifference,smul_smul,hcancel,hm]
 
 def normalizedHardyKoszulEdge {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m) :
     sphereHardySpace m →L[ℂ] sphereHardySpace m :=
@@ -99,7 +100,14 @@ def normalizedHardyKoszulEdge {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin 
 
 theorem normalizedHardyKoszulEdge_compact_sub {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m) :
     IsCompactOperator (normalizedHardyKoszulEdge hq hqm j - hardyCoordinateShift j) := by
-  rw [normalizedHardyKoszulEdge,add_sub_cancel_left]
+  have he : normalizedHardyKoszulEdge hq hqm j - hardyCoordinateShift j =
+      (hardyCoordinateShift j).comp (hardyKoszulRadialCorrection hq hqm) := by
+    apply ContinuousLinearMap.ext
+    intro x
+    change hardyCoordinateShift j x + hardyCoordinateShift j (hardyKoszulRadialCorrection hq hqm x) -
+      hardyCoordinateShift j x = hardyCoordinateShift j (hardyKoszulRadialCorrection hq hqm x)
+    exact add_sub_cancel_left _ _
+  rw [he]
   exact (hardyKoszulRadialCorrection_compact hq hqm).clm_comp _
 
 theorem normalizedHardyKoszulEdge_basis {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m) (j : Fin m) (a : Fin m → ℕ) :
@@ -126,6 +134,6 @@ theorem normalizedHardyKoszulEdge_basis {m q : ℕ} (hq : 0 < q) (hqm : q ≤ m)
   apply congrArg (fun scalar : ℂ => scalar • v)
   calc
     c + ((koszulRadialWeight q a : ℂ) - 1) * c = (koszulRadialWeight q a : ℂ) * c := by ring
-    _ = _ := by exact_mod_cast hprod
+    _ = _ := by simpa only [c, k, Complex.ofReal_mul] using congrArg Complex.ofReal hprod
 
 end CriticalEmbedding.SignedPencils.P02

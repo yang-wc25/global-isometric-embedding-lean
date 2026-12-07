@@ -46,6 +46,8 @@ private theorem eval_complex_on_real_analytic {n : ℕ} (p : ComplexChartPolynom
     have he : (fun y : RealChartSpace n => eval (realChartInclusion y) (p*X i)) =
         (fun y => eval (realChartInclusion y) p)*(fun y => realChartInclusion y i) := by
       funext y
+      change eval (realChartInclusion y) (p*X i) =
+        eval (realChartInclusion y) p * realChartInclusion y i
       rw [map_mul,eval_X]
     rw [he]
     exact hp.mul hi

@@ -298,6 +298,22 @@ theorem physical_exact_corank_local_sheet
   · intro p hp hr
     exact hback p hp ((hnull p).trans hr)
 
+private theorem dual_dimension_eq_kernel
+    {X S E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (C : S →L[ℝ] E) (hC : Function.Surjective C)
+    (hdim : finrank ℝ S = finrank ℝ E + finrank ℝ X) :
+    finrank ℝ (StrongDual ℝ X) = finrank ℝ C.ker := by
+  have hc : finrank ℝ C.range = finrank ℝ E := by
+    rw [show C.range = ⊤ from LinearMap.range_eq_top.mpr hC,finrank_top]
+  have hnull : finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ S :=
+    C.toLinearMap.finrank_range_add_finrank_ker
+  let dualEquiv : Module.Dual ℝ X ≃ₗ[ℝ] StrongDual ℝ X := LinearMap.toContinuousLinearMap
+  have hdual : finrank ℝ (StrongDual ℝ X) = finrank ℝ X :=
+    dualEquiv.symm.finrank_eq.trans Subspace.dual_finrank_eq
+  omega
+
 /-- The signed physical sheet obtained from the high node is an actual
 open patch in the allowed real affine plane. Each sufficiently small
 nonzero opening has a chart on *all* local ordinary or higher exact-r
@@ -328,23 +344,14 @@ theorem physical_signed_exact_corank_sheet_coordinates
           ∀ p ∈ O, 0 < s * mixedStressPencil j C (ξ + p) (ξ + p) τ ∧
             Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (ξ + p))).comp
               ((mixedStressRieszPencil j C).comp P.subtypeL)) := by
-  letI : FiniteDimensional ℝ (StrongDual ℝ X) := inferInstance
-  letI : FiniteDimensional ℝ P := inferInstance
-  have hc : finrank ℝ C.range = finrank ℝ E := by
-    rw [show C.range = ⊤ from LinearMap.range_eq_top.mpr hC, finrank_top]
-  have hnull : finrank ℝ C.range + finrank ℝ C.ker = finrank ℝ S :=
-    C.toLinearMap.finrank_range_add_finrank_ker
-  let dualEquiv : Module.Dual ℝ X ≃ₗ[ℝ] StrongDual ℝ X := LinearMap.toContinuousLinearMap
-  have hdual : finrank ℝ (StrongDual ℝ X) = finrank ℝ X :=
-    dualEquiv.symm.finrank_eq.trans Subspace.dual_finrank_eq
-  have hsquare : finrank ℝ (StrongDual ℝ X) = finrank ℝ C.ker := by omega
+  have hsquare := dual_dimension_eq_kernel (X := X) C hC hdim
   obtain ⟨γ,hzero,hanalytic,hnear⟩ := physical_signed_transverse_exact_corank_arc
     (P := P) (X := X) (S := S) (E := E) (k := k) (r := r)
     hr j C hC hdim ξ₀ (P.subtypeL : P →L[ℝ] StrongDual ℝ X) τ s hsign hhigh hn
   refine ⟨γ,hzero,hanalytic,?_⟩
-  filter_upwards [hnear] with t ht
-  exact physical_exact_corank_local_sheet j C (ξ₀ + (γ t : StrongDual ℝ X)) P τ s
-    hsquare ht.2.1 ht.1 ht.2.2
+  exact hnear.mono fun t ht =>
+    physical_exact_corank_local_sheet (X := X) (S := S) (E := E) (r := r)
+      j C (ξ₀ + (γ t : StrongDual ℝ X)) P τ s hsquare ht.2.1 ht.1 ht.2.2
 
 end CriticalEmbedding.SignedPencils.P03
 

@@ -83,7 +83,9 @@ theorem physical_failure_low_rank_combination (X F : Matrix ι (Fin 96) ℂ)
   have hb (x : E) : finrank ℝ (Submodule.span ℝ (range fun i => B i x)) ≤ 2 := by
     by_contra! hh
     have he : LinearIndependent ℝ (fun i => B i x) :=
-      linearIndependent_iff_card_le_finrank_span.mpr (by change 3 ≤ _; omega)
+      linearIndependent_iff_card_le_finrank_span.mpr (by
+        change 3 ≤ finrank ℝ (Submodule.span ℝ (range fun i => B i x))
+        exact hh)
     exact hbad ⟨x,LinearIndependent.of_comp read he⟩
   obtain ⟨c,hc,_,hr⟩ := exists_rank_le_two_combination B hb
   let M := ∑ i, c i • physicalAlternatingMatrices X F i
@@ -92,10 +94,9 @@ theorem physical_failure_low_rank_combination (X F : Matrix ι (Fin 96) ℂ)
     apply Matrix.ext
     intro a b
     change (∑ i, c i • physicalAlternatingMatrices X F i) b a = LinearMap.toMatrix' L a b
-    simp only [L,map_sum,map_smul,Finset.sum_apply,Matrix.smul_apply,LinearMap.toMatrix'_apply]
-    apply Finset.sum_congr rfl
-    intro i _
-    rfl
+    simp only [L,LinearMap.toMatrix'_apply,Matrix.sum_apply,Matrix.smul_apply,LinearMap.sum_apply,
+      LinearMap.smul_apply,Finset.sum_apply,Pi.smul_apply] <;>
+      apply Finset.sum_congr rfl <;> intros <;> rfl
   refine ⟨c,hc,?_⟩
   change M.rank ≤ 2
   rw [← M.rank_transpose,he]

@@ -63,16 +63,17 @@ theorem exteriorSeries_sum (P Q : FiniteProjectorBundle.{u,0} B) :
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j =>
       coeff i (exteriorSeries P) * coeff j (exteriorSeries Q)) q]
   simp only [coeff_exteriorSeries, kClass_tensor]
-  exact Fin.sum_univ_eq_sum_range _ _
+  exact Fin.sum_univ_eq_sum_range
+    (fun i : ℕ => kClass (P.exterior i) * kClass (Q.exterior (q-i))) (q+1)
 
 theorem exteriorSeries_of_line (P : FiniteProjectorBundle.{u,0} B)
     (h : ∀ b, finrank ℂ (P.projection b).range ≤ 1) :
     exteriorSeries P = 1 + C (kClass P) * X := by
   ext q
   rcases q with _ | q
-  · simp
+  · rw [coeff_zero_exteriorSeries] <;> simp
   rcases q with _ | q
-  · simp
+  · rw [coeff_one_exteriorSeries] <;> simp
   · rw [coeff_exteriorSeries, exterior_class_eq_zero P h (by omega)]
     simp [coeff_C_mul, coeff_X]
 
@@ -83,10 +84,15 @@ theorem exteriorSeries_copies (P : FiniteProjectorBundle.{u,0} B) (n : ℕ) :
     rw [pow_zero]
     ext q
     cases q with
-    | zero => simp
+    | zero => rw [coeff_zero_exteriorSeries] <;> simp
     | succ q =>
       rw [coeff_exteriorSeries, exterior_class_eq_zero (P.copies 0) (j := 0)
-        (by intro b; simp) (by omega)]
+        (by
+          intro b
+          simp
+          apply eq_bot_iff.mpr
+          intro x _
+          exact @Subsingleton.elim (Fin 0 → P.space) inferInstance x 0) (by omega)]
       simp
   | succ n ih =>
     have e : Iso (P.copies (n+1)) (P.directSum (P.copies n)) :=
@@ -102,7 +108,7 @@ theorem exteriorSeries_trivial_coordinates {F : Type*} [AddCommGroup F] [Module 
     Iso.ofAmbientEquiv (ContinuousLinearEquiv.refl ℂ _) (fun _ _ => rfl)
   have hI (b : B) : finrank ℂ (I.projection b).range ≤ 1 := by
     change finrank ℂ (LinearMap.id : ℂ →ₗ[ℂ] ℂ).range ≤ 1
-    simp
+    rw [LinearMap.range_eq_top.mpr Function.surjective_id,finrank_top,Module.finrank_self]
   rw [exteriorSeries_iso e, exteriorSeries_copies, exteriorSeries_of_line I hI]
   change (1 + C (kClass (trivial (B := B) ℂ)) * X) ^ _ = _
   rw [kClass_trivial_complex, map_one, one_mul]

@@ -301,7 +301,10 @@ theorem exists_opened_phase_shape_derivative_reserve
   obtain ⟨η,hη,hball⟩ := hnear
   refine ⟨η,hη,?_⟩
   intro dC hclose δ hδ
-  have hgood : HasPhysicalCubicMinors X (F dC) := hball (by simpa only [Metric.mem_ball,dist_eq_norm] using hclose)
+  have hin : dist dC lead < η := calc
+    dist dC lead = ‖dC - lead‖ := _root_.dist_eq_norm dC lead
+    _ < η := hclose
+  have hgood : HasPhysicalCubicMinors X (F dC) := hball (Metric.mem_ball.mpr hin)
   exact exists_opened_material_phase_of_rank_and_readings j metric C dC e hC hdim ξ₀ D σ s hsign hn
     b₁ b₂ target hgood.election_inputs hδ
 

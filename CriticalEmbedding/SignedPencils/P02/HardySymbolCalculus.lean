@@ -38,7 +38,7 @@ theorem sphereToeplitz_star {m : ℕ} (f : C(HardySphere m, ℂ)) :
   filter_upwards [lTwoMultiplier_ae μ (star f) y.val, lTwoMultiplier_ae μ f x.val] with t hy hx
   rw [hy,hx]
   change inner ℂ (x.val t) (star (f t) * y.val t) = inner ℂ (f t * x.val t) (y.val t)
-  simp only [RCLike.inner_apply, map_mul]
+  simp only [RCLike.inner_apply, map_mul, starRingEnd_apply]
   ring
 
 theorem sphereToeplitz_mul_holomorphic {m : ℕ} (f : C(HardySphere m,ℂ))
@@ -61,9 +61,16 @@ theorem sphereToeplitz_mul_holomorphic {m : ℕ} (f : C(HardySphere m,ℂ))
 private theorem sphereToeplitz_star_poly_mul {m : ℕ} (p q : C(HardySphere m,ℂ))
     (hq : q ∈ sphereHolomorphicPolynomials m) :
     sphereToeplitz m (star (p*q)) = sphereToeplitz m (star q) * sphereToeplitz m (star p) := by
-  rw [sphereToeplitz_star, sphereToeplitz_mul_holomorphic _ hq, sphereToeplitz_star,
-    sphereToeplitz_star]
-  exact ContinuousLinearMap.adjoint_comp _ _
+  let T := sphereToeplitz m
+  calc
+    T (star (p*q)) = (T (p*q)).adjoint := sphereToeplitz_star _
+    _ = (T p * T q).adjoint := congrArg
+      (fun A : sphereHardySpace m →L[ℂ] sphereHardySpace m => A.adjoint)
+      (sphereToeplitz_mul_holomorphic p hq)
+    _ = (T q).adjoint * (T p).adjoint := ContinuousLinearMap.adjoint_comp _ _
+    _ = T (star q) * T (star p) :=
+      congrArg₂ (fun A B : sphereHardySpace m →L[ℂ] sphereHardySpace m => A * B)
+        (sphereToeplitz_star q).symm (sphereToeplitz_star p).symm
 
 private theorem sphereToeplitz_scalar {m : ℕ} (a : ℂ) :
     sphereToeplitz m (algebraMap ℂ C(HardySphere m,ℂ) a) = a • 1 := by
@@ -163,12 +170,21 @@ private theorem mixedSpan_dense (m : ℕ) : Dense (mixedSpan m : Set C(HardySphe
       exact hxy (Subtype.ext ((WithLp.ext_iff 2).mpr (funext h)))
     obtain ⟨i,hi⟩ := hex
     have hm : hardySphereCoordinate m i ∈ M := by
+      change hardySphereCoordinate m i ∈ mixedSpan m
       simpa only [star_one, one_mul] using mixed_mem (sphereHolomorphicPolynomials m).one_mem
         (Algebra.subset_adjoin ⟨i,rfl⟩ : hardySphereCoordinate m i ∈ sphereHolomorphicPolynomials m)
     exact ⟨_,⟨hardySphereCoordinate m i,hm,rfl⟩,hi⟩
   have h := ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints M hsep
   apply dense_iff_closure_eq.mpr
   exact congrArg (fun S : StarSubalgebra ℂ C(HardySphere m,ℂ) => (S : Set C(HardySphere m,ℂ))) h
+
+private theorem compact_crossed_product {H : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (A B C D : H →L[ℂ] H) (h : CompactCommutes B C) :
+    IsCompactOperator ((A * B) * (C * D) - (A * C) * (B * D)) := by
+  have e : (A * B) * (C * D) - (A * C) * (B * D) = (A * (B * C - C * B)) * D := by
+    noncomm_ring
+  rw [e]
+  exact (h.clm_comp A).comp_clm D
 
 private theorem mixedGenerator_defect {m : ℕ} (hm : 0 < m)
     {p q r s : C(HardySphere m,ℂ)} (hp : p ∈ sphereHolomorphicPolynomials m)
@@ -177,67 +193,91 @@ private theorem mixedGenerator_defect {m : ℕ} (hm : 0 < m)
     IsCompactOperator (sphereToeplitz m (star p*q) * sphereToeplitz m (star r*s) -
       sphereToeplitz m ((star p*q)*(star r*s))) := by
   let T := sphereToeplitz m
-  have hc := (sphereToeplitz_polynomials_compactCommute hm hr hq).symm
-  change IsCompactOperator (T q * T (star r) - T (star r) * T q) at hc
-  have h₁ : IsCompactOperator (T (star p) * (T q * T (star r) - T (star r) * T q)) :=
-    hc.clm_comp (T (star p))
-  have h₂ := h₁.comp_clm (T s)
   have he : (star p*q)*(star r*s) = star (r*p)*(q*s) := by rw [star_mul]; ac_rfl
-  rw [he, sphereToeplitz_mul_holomorphic _ hq, sphereToeplitz_mul_holomorphic _ hs,
-    sphereToeplitz_mul_holomorphic _ ((sphereHolomorphicPolynomials m).mul_mem hq hs),
-    sphereToeplitz_star_poly_mul r p hp, sphereToeplitz_mul_holomorphic _ hs]
-  have heq : T (star p) * T q * (T (star r) * T s) -
-      (T (star p) * T (star r)) * (T q * T s) =
-      (T (star p) * (T q * T (star r) - T (star r) * T q)) * T s := by noncomm_ring
-  rw [heq]
-  exact h₂
+  have hprod : T ((star p*q)*(star r*s)) = (T (star p) * T (star r)) * (T q * T s) :=
+    calc
+      T ((star p*q)*(star r*s)) = T (star (r*p)*(q*s)) := congrArg T he
+      _ = T (star (r*p)) * T (q*s) :=
+        sphereToeplitz_mul_holomorphic _ ((sphereHolomorphicPolynomials m).mul_mem hq hs)
+      _ = _ := congrArg₂ (fun A B : sphereHardySpace m →L[ℂ] sphereHardySpace m => A * B)
+        (sphereToeplitz_star_poly_mul r p hp) (sphereToeplitz_mul_holomorphic q hs)
+  have hfactor : T (star p*q) * T (star r*s) = (T (star p) * T q) * (T (star r) * T s) :=
+    congrArg₂ (fun A B : sphereHardySpace m →L[ℂ] sphereHardySpace m => A * B)
+      (sphereToeplitz_mul_holomorphic _ hq) (sphereToeplitz_mul_holomorphic _ hs)
+  change IsCompactOperator (T (star p*q) * T (star r*s) - T ((star p*q)*(star r*s)))
+  rw [hfactor,hprod]
+  exact compact_crossed_product _ _ _ _ (sphereToeplitz_polynomials_compactCommute hm hr hq).symm
 
-private theorem zero_compact {m : ℕ} : IsCompactOperator (0 : sphereHardySpace m →L[ℂ] sphereHardySpace m) :=
-  (isCompactOperator_zero : IsCompactOperator (0 : sphereHardySpace m → sphereHardySpace m))
+section DefectExtension
 
-private theorem mixedSpan_defect {m : ℕ} (hm : 0 < m) {f g : C(HardySphere m,ℂ)}
-    (hf : f ∈ mixedSpan m) (hg : g ∈ mixedSpan m) :
-    IsCompactOperator (sphereToeplitz m f * sphereToeplitz m g - sphereToeplitz m (f*g)) := by
-  let T := sphereToeplitz m
+variable {A H : Type*} [NormedCommRing A] [NormedAlgebra ℂ A]
+  [NormedAddCommGroup H] [NormedSpace ℂ H]
+
+private theorem compact_defect_span (T : A →L[ℂ] (H →L[ℂ] H)) (S : Set A)
+    (hS : ∀ x ∈ S, ∀ y ∈ S, IsCompactOperator (T x * T y - T (x*y)))
+    {f g : A} (hf : f ∈ Submodule.span ℂ S) (hg : g ∈ Submodule.span ℂ S) :
+    IsCompactOperator (T f * T g - T (f*g)) := by
   apply Submodule.span_induction₂ (p := fun a b _ _ =>
     IsCompactOperator (T a * T b - T (a*b))) _ _ _ _ _ _ _ hf hg
-  · rintro _ _ ⟨p,hp,q,hq,rfl⟩ ⟨r,hr,s,hs,rfl⟩
-    exact mixedGenerator_defect hm hp hq hr hs
+  · intro x y hx hy
+    exact hS x hx y hy
   · intro y _
-    simpa only [map_zero, zero_mul, sub_self] using (zero_compact (m := m))
+    simp only [map_zero, zero_mul, sub_zero, FunLike.coe_zero]
+    exact isCompactOperator_zero
   · intro x _
-    simpa only [map_zero, mul_zero, sub_self] using (zero_compact (m := m))
+    simp only [map_zero, mul_zero, sub_zero, FunLike.coe_zero]
+    exact isCompactOperator_zero
   · intro x y z _ _ _ hx hy
-    rw [map_add, add_mul, add_mul, map_add]
-    rw [show (T x * T z + T y * T z) - (T (x*z) + T (y*z)) =
-      (T x*T z - T (x*z)) + (T y*T z - T (y*z)) by abel]
+    have e : T (x+y) * T z - T ((x+y)*z) =
+        (T x * T z - T (x*z)) + (T y * T z - T (y*z)) := by
+      simp only [map_add, add_mul]
+      abel
+    rw [e]
     exact hx.add hy
   · intro x y z _ _ _ hy hz
-    rw [map_add, mul_add, mul_add, map_add]
-    rw [show (T x*T y + T x*T z) - (T (x*y) + T (x*z)) =
-      (T x*T y - T (x*y)) + (T x*T z - T (x*z)) by abel]
+    have e : T x * T (y+z) - T (x*(y+z)) =
+        (T x * T y - T (x*y)) + (T x * T z - T (x*z)) := by
+      simp only [map_add, mul_add]
+      abel
+    rw [e]
     exact hy.add hz
   · intro c x y _ _ h
-    simpa only [smul_mul_assoc, map_smul, smul_sub] using h.smul c
+    have e : T (c • x) * T y - T ((c • x)*y) = c • (T x*T y - T (x*y)) := by
+      simp only [map_smul, smul_mul_assoc, smul_sub]
+    rw [e]
+    exact h.smul c
   · intro c x y _ _ h
-    simpa only [mul_smul_comm, map_smul, smul_sub] using h.smul c
+    have e : T x * T (c • y) - T (x*(c • y)) = c • (T x*T y - T (x*y)) := by
+      simp only [map_smul, mul_smul_comm, smul_sub]
+    rw [e]
+    exact h.smul c
+
+private theorem compact_defect_dense [CompleteSpace H] (T : A →L[ℂ] (H →L[ℂ] H))
+    (S : Set A) (hd : Dense S)
+    (hS : ∀ x ∈ S, ∀ y ∈ S, IsCompactOperator (T x * T y - T (x*y))) (f g : A) :
+    IsCompactOperator (T f * T g - T (f*g)) := by
+  have hleft (y : A) (hy : y ∈ S) (x : A) : IsCompactOperator (T x * T y - T (x*y)) := by
+    have hcl : IsClosed {a : A | IsCompactOperator (T a * T y - T (a*y))} :=
+      isClosed_setOfPred_isCompactOperator.preimage
+        ((T.continuous.mul continuous_const).sub (T.continuous.comp (continuous_id.mul continuous_const)))
+    exact closure_minimal (fun a ha => hS a ha y hy) hcl (hd x)
+  have hcl : IsClosed {b : A | IsCompactOperator (T f * T b - T (f*b))} :=
+    isClosed_setOfPred_isCompactOperator.preimage
+      ((continuous_const.mul T.continuous).sub (T.continuous.comp (continuous_const.mul continuous_id)))
+  exact closure_minimal (fun b hb => hleft b hb f) hcl (hd g)
+
+end DefectExtension
 
 /-- Uniform approximation of both symbols makes their Toeplitz
 multiplicative defect compact on the surface-measure Hardy space. -/
 theorem sphereToeplitz_mul_sub_compact {m : ℕ} (hm : 0 < m) (f g : C(HardySphere m,ℂ)) :
     IsCompactOperator (sphereToeplitz m f * sphereToeplitz m g - sphereToeplitz m (f*g)) := by
-  let T := sphereToeplitz m
-  have hd := mixedSpan_dense m
-  have hleft (g : C(HardySphere m,ℂ)) (hg : g ∈ mixedSpan m) (f : C(HardySphere m,ℂ)) :
-      IsCompactOperator (T f * T g - T (f*g)) := by
-    have hcl : IsClosed {a : C(HardySphere m,ℂ) | IsCompactOperator (T a * T g - T (a*g))} :=
-      isClosed_setOfPred_isCompactOperator.preimage
-        ((T.continuous.mul continuous_const).sub (T.continuous.comp (continuous_id.mul continuous_const)))
-    exact closure_minimal (fun a ha => mixedSpan_defect hm ha hg) hcl (hd f)
-  have hcl : IsClosed {b : C(HardySphere m,ℂ) | IsCompactOperator (T f * T b - T (f*b))} :=
-    isClosed_setOfPred_isCompactOperator.preimage
-      ((continuous_const.mul T.continuous).sub (T.continuous.comp (continuous_const.mul continuous_id)))
-  exact closure_minimal (fun b hb => hleft b hb f) hcl (hd g)
+  apply compact_defect_dense (H := sphereHardySpace m) (sphereToeplitz m)
+    (mixedSpan m) (mixedSpan_dense m) _ f g
+  intro x hx y hy
+  apply compact_defect_span (H := sphereHardySpace m) (sphereToeplitz m) (mixedGenerators m) _ hx hy
+  rintro _ ⟨p,hp,q,hq,rfl⟩ _ ⟨r,hr,s,hs,rfl⟩
+  exact mixedGenerator_defect hm hp hq hr hs
 
 /-- Scalar Toeplitz operators with continuous symbols commute modulo compact
 operators, including the coordinate shifts and their adjoints. -/

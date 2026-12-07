@@ -320,6 +320,15 @@ theorem complex_cubic_span_change_frames_iff (R : Submodule ℝ X)
   rw [← he]
   exact complex_cubic_span_intrinsic_iff R F β mask b' (b.baseChange ℂ) z A
 
+private theorem exists_full_coordinate_span {S U U' J : Type*}
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup U'] [Module ℂ U']
+    (e : U ≃ₗ[ℂ] U') (f : S → J → U) :
+    (¬ ∀ z, span ℂ (range (f z)) ≠ ⊤) ↔
+      ∃ z, span ℂ (range (fun j => e (f z j))) = ⊤ := by
+  classical
+  push_neg
+  exact exists_congr fun z => (cubic_span_coordinates_iff e (f z)).symm
+
 /-- Perform the coordinate comparison in an arbitrary stress space before
 specializing it to a nested kernel subtype. -/
 private theorem complex_intrinsic_witness_iff (R : Submodule ℝ X)
@@ -328,13 +337,17 @@ private theorem complex_intrinsic_witness_iff (R : Submodule ℝ X)
     (¬ ∀ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (fun j =>
       complexLabelCubicTensor R F (β j) (mask j) z)) ≠ ⊤) ↔
     ∃ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (intrinsicComplexMaskedCubicColumn R F β mask d z)) = ⊤ := by
-  classical
-  let e := (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d).trans (flattenCubicCoordinates ℂ κ)
-  have h (z : Fin 2 → ℂ ⊗[ℝ] R) : span ℂ (range (intrinsicComplexMaskedCubicColumn R F β mask d z)) = ⊤ ↔
-      span ℂ (range (fun j => complexLabelCubicTensor R F (β j) (mask j) z)) = ⊤ :=
-    cubic_span_coordinates_iff e (fun j => complexLabelCubicTensor R F (β j) (mask j) z)
-  push_neg
-  exact exists_congr fun z => (h z).symm
+  let f (z : Fin 2 → ℂ ⊗[ℝ] R) (j : J) : CubicTensor ℂ (ℂ ⊗[ℝ] L) :=
+    complexLabelCubicTensor R F (β j) (mask j) z
+  let e : CubicTensor ℂ (ℂ ⊗[ℝ] L) ≃ₗ[ℂ] (CubicRow κ → ℂ) :=
+    (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d).trans (flattenCubicCoordinates ℂ κ)
+  have he (z : Fin 2 → ℂ ⊗[ℝ] R) :
+      (fun j => e (f z j))=intrinsicComplexMaskedCubicColumn R F β mask d z := by
+    funext j
+    exact LinearEquiv.trans_apply (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d)
+      (flattenCubicCoordinates ℂ κ) (f z j)
+  refine (exists_full_coordinate_span e f).trans (exists_congr fun z => ?_)
+  rw [he z]
 
 private theorem real_intrinsic_witness_iff (R : Submodule ℝ X)
     (F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)

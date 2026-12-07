@@ -305,13 +305,17 @@ theorem hardyKoszulBlock_symmetric {m : ℕ} (γ : Fin m → ℕ) (x y : KoszulB
       koszulFaceInner (KoszulSupport γ) x (hardyKoszulBlock γ y) :=
   (symmetricCliffordOperator (ι := KoszulSupport γ) (koszulBlockWeight γ)).property x y
 
+private theorem norm_eq_of_same_self_inner {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (x y : H) (h : inner ℂ x x = inner ℂ y y) : ‖x‖ = ‖y‖ :=
+  (norm_eq_sqrt_re_inner (𝕜 := ℂ) x).trans
+    ((congrArg (fun z : ℂ => Real.sqrt z.re) h).trans (norm_eq_sqrt_re_inner (𝕜 := ℂ) y).symm)
+
 theorem hardyKoszulBlock_norm {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) (x : KoszulBlock γ) :
     ‖hardyKoszulBlock γ x‖ = ‖x‖ := by
   have he := hardyKoszulBlock_symmetric γ x (hardyKoszulBlock γ x)
-  unfold koszulFaceInner at he
-  rw [hardyKoszulBlock_involution h,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K] at he
-  apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-  exact_mod_cast he
+  apply norm_eq_of_same_self_inner
+  rw [hardyKoszulBlock_involution h] at he
+  exact he
 
 theorem hardyKoszulBlock_vacuum (m : ℕ) :
     hardyKoszulBlock (0 : Fin m → ℕ) = 0 ∧
