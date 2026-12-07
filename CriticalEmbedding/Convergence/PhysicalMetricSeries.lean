@@ -1,3 +1,4 @@
+import CriticalEmbedding.Correction.Phase1.QuarticCorrection
 import CriticalEmbedding.Endpoint.DerivativeSeries
 import CriticalEmbedding.Endpoint.ChartBudgetClass
 import CriticalEmbedding.Convergence.Smoothing.TensorSectionCoordinates
@@ -25,6 +26,7 @@ theorem physicalQuadraticBudget (a : ℕ → ℝ≥0) (ha : Summable fun j ↦ (
     Summable (fun j ↦ (a j : ℝ)^2) ∧ Summable fee ∧ (∑' j, fee j) ≤ 2*B*S + S^2 := by
   intro S fee
   have term (j : ℕ) : (a j : ℝ) ≤ S := by
+    change (a j : ℝ) ≤ ∑' i : ℕ, (a i : ℝ)
     simpa only [Finset.sum_singleton] using
       ha.sum_le_tsum ({j} : Finset ℕ) (fun k _ ↦ (a k).property)
   have bound (j : ℕ) : (a j : ℝ)^2 ≤ S * (a j : ℝ) := by
@@ -33,17 +35,20 @@ theorem physicalQuadraticBudget (a : ℕ → ℝ≥0) (ha : Summable fun j ↦ (
   have square : Summable (fun j ↦ (a j : ℝ)^2) :=
     (ha.mul_left S).of_nonneg_of_le (fun j ↦ sq_nonneg _) bound
   have total : (∑' j, (a j : ℝ)^2) ≤ S^2 := by
-    simpa only [ha.tsum_mul_left, pow_two, S] using square.tsum_le_tsum bound (ha.mul_left S)
+    calc
+      _ ≤ ∑' j : ℕ, S * (a j : ℝ) := square.tsum_le_tsum bound (ha.mul_left S)
+      _ = S * S := ha.tsum_mul_left S
+      _ = S^2 := (pow_two S).symm
   refine ⟨square, (ha.mul_left (2*B)).add square, ?_⟩
-  change (∑' j, 2*B*(a j : ℝ) + (a j : ℝ)^2) ≤ _
+  change (∑' j : ℕ, (2*B*(a j : ℝ) + (a j : ℝ)^2)) ≤ 2*B*S + S^2
   rw [(ha.mul_left (2*B)).tsum_add square, ha.tsum_mul_left]
   exact add_le_add_left total _
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
-local notation "IM" => 𝓘(ℝ, X)
-local notation "IY" => 𝓘(ℝ, Y)
+local notation "IM" => 𝓘(ℝ, E n)
+local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 local notation "MetricData" => ContMDiffRiemannianMetric IM ∞ X (TangentSpace IM : M → Type _)
 
 def physicalGramAt (F : M → Y) (x : M) : TangentForm X x :=
@@ -58,7 +63,9 @@ def physicalMetricChange (F : ℕ → M → Y) (x : M) (j : ℕ) : TangentForm X
 theorem physicalMetricChange_telescope (F : ℕ → M → Y) (x : M) (N : ℕ) :
     ∑ j ∈ Finset.range N, physicalMetricChange F x j = physicalGramAt (F N) x - physicalGramAt (F 0) x := by
   induction N with
-  | zero => simp
+  | zero =>
+    rw [Finset.range_zero,Finset.sum_empty]
+    exact (sub_self (physicalGramAt (F 0) x)).symm
   | succ N ih => rw [Finset.sum_range_succ, ih]; unfold physicalMetricChange; abel
 
 private theorem gramPair_opNorm {T V : Type*} [NormedAddCommGroup T] [NormedSpace ℝ T]
@@ -100,8 +107,20 @@ theorem physicalMetricChange_split (F U : ℕ → M → Y)
   rw [inner_add_left, inner_add_right, inner_add_right]
   ring
 
+-- Expose the standard operator norm of the same Riemannian tangent fiber
+-- directly at the tensor abbreviation used by the metric series.
+local instance (priority := 2100) physicalMetricFiberSeminorm
+    [RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)] (x : M) :
+    SeminormedAddCommGroup (TangentForm (E n) x) := by
+  let T := TangentSpace 𝓘(ℝ,E n) x
+  letI : NormedAddCommGroup T := inferInstanceAs (NormedAddCommGroup (TangentSpace 𝓘(ℝ,E n) x))
+  letI : NormedSpace ℝ T := inferInstanceAs (NormedSpace ℝ (TangentSpace 𝓘(ℝ,E n) x))
+  letI : NormedAddCommGroup (T →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  exact (show NormedAddCommGroup (T →L[ℝ] (T →L[ℝ] ℝ)) from
+    ContinuousLinearMap.toNormedAddCommGroup).toSeminormedAddCommGroup
+
 section Intrinsic
-variable [RiemannianBundle (TangentSpace IM : M → Type _)]
+variable [RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _)]
 
 /-- This is the ambient derivative inequality supplied to the height endpoint,
 in its original extended-norm tangent slots. -/
@@ -137,14 +156,14 @@ theorem physicalMetricSeriesAt_of_budget (F U : ℕ → M → Y)
   let V := fun j ↦ actualVelocity (I := IM) (U j) x
   let B := C₀ + ∑' j, (a j : ℝ)
   have paid (j : ℕ) : ‖V j‖ ≤ a j := physicalVelocity_opNorm_of_budget x (a j) (hD j)
-  have prefix (N : ℕ) : ‖D N‖ ≤ C₀ + ∑ j ∈ Finset.range N, (a j : ℝ) := by
+  have finiteBound (N : ℕ) : ‖D N‖ ≤ C₀ + ∑ j ∈ Finset.range N, (a j : ℝ) := by
     induction N with
     | zero => simpa using initial
     | succ N ih =>
       change ‖actualVelocity (I := IM) (F (N+1)) x‖ ≤ _
       rw [physicalVelocity_step F U step hF hU N x, Finset.sum_range_succ, ← add_assoc]
       exact (norm_add_le _ _).trans (add_le_add ih (paid N))
-  have uniform (j : ℕ) : ‖D j‖ ≤ B := (prefix j).trans
+  have uniform (j : ℕ) : ‖D j‖ ≤ B := (finiteBound j).trans
     (add_le_add_left (ha.sum_le_tsum (Finset.range j) (fun k _ ↦ (a k).property)) _)
   have hB : 0 ≤ B := (norm_nonneg _).trans (uniform 0)
   have cross (j : ℕ) : ‖physicalCrossAt (F j) (U j) x‖ ≤ 2*B*a j := by
