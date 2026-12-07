@@ -1,0 +1,945 @@
+$ lake build CriticalEmbedding.NewBatch10.OneParameterExcessOne CriticalEmbedding.NewBatch10.OneParameterExcessOneChecks
+[exit=0 duration=13.85s]
+⚠ [1767/1919] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2818/2837] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2835/2837] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2836/2837] Built CriticalEmbedding.NewBatch10.OneParameterExcessOne (7.7s)
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.MeasureTheory.Function.Jacobian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Order.Disjointed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch10/OneParameterExcessOne.lean: imports `Mathlib.Analysis.Normed.Operator.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2837/2837] Built CriticalEmbedding.NewBatch10.OneParameterExcessOneChecks (2.0s)
+info: CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.lean:10:0: @CriticalEmbedding.NewBatch10.plane_scalar_critical_endpoint.{u_1} : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]
+  [@FiniteDimensional.{0, u_1} Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst)
+      (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)]
+  (hdim :
+    @Eq.{1} Nat
+      (@Module.finrank.{0, u_1} Real E Real.semiring
+        (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))
+        (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1))
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+  {s : Set.{u_1} E} {f : E → Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real}
+  (hf :
+    ∀ (x : E),
+      s x →
+        @ContDiffAt.{0, u_1, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) E
+          inst inst_1 (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@Pi.normedAddCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.normedAddCommGroup)
+          (@Pi.normedSpace.{0, 0, 0} Real
+            (@NontriviallyNormedField.toNormedField.{0} Real
+              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+              @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+            @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+              (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+          (@OfNat.ofNat.{0} (WithTop.{0} ENat) (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} (WithTop.{0} ENat) (nat_lit 2) (@WithTop.natCast.{0} ENat ENat.instNatCast)
+              (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+          f x)
+  (hcrit :
+    ∀ (x : E),
+      s x →
+        @Eq.{u_1 + 1}
+          (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@CommSemiring.toSemiring.{0} Real
+              (@Semifield.toCommSemiring.{0} Real
+                (@Field.toSemifield.{0} Real
+                  (@NormedField.toField.{0} Real
+                    (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+            (@RingHom.id.{0} Real
+              (@Semiring.toNonAssocSemiring.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            E
+            (@UniformSpace.toTopologicalSpace.{u_1} E
+              (@PseudoMetricSpace.toUniformSpace.{u_1} E
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))
+            (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+            (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+              fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+              @UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            (@AddCommGroup.toAddCommMonoid.{0}
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+              (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.instAddCommGroup))
+            (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)
+            (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))))
+          (@fderiv.{0, u_1, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) E
+            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst)
+            (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)
+            (@UniformSpace.toTopologicalSpace.{u_1} E
+              (@PseudoMetricSpace.toUniformSpace.{u_1} E
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+            (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+              fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.instAddCommGroup)
+            (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+              (@Semiring.toModule.{0} Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+            (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+              fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+              @UniformSpace.toTopologicalSpace.{0} Real
+                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            f x)
+          (@OfNat.ofNat.{u_1}
+            (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@CommSemiring.toSemiring.{0} Real
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+              (@RingHom.id.{0} Real
+                (@Semiring.toNonAssocSemiring.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+              E
+              (@UniformSpace.toTopologicalSpace.{u_1} E
+                (@PseudoMetricSpace.toUniformSpace.{u_1} E
+                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))
+              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))
+              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+              (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@AddCommGroup.toAddCommMonoid.{0}
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                  fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.instAddCommGroup))
+              (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)
+              (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) Real
+                Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                (@Semiring.toModule.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))))
+            (nat_lit 0)
+            (@Zero.toOfNat0.{u_1}
+              (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                E
+                (@UniformSpace.toTopologicalSpace.{u_1} E
+                  (@PseudoMetricSpace.toUniformSpace.{u_1} E
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))
+                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                  fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                  @UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                    fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                    Real.instAddCommGroup))
+                (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)
+                (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) Real
+                  Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@Semiring.toModule.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))))
+              (@ContinuousLinearMap.zero.{0, 0, u_1, 0} Real Real
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                      (@NormedField.toField.{0} Real
+                        (@NontriviallyNormedField.toNormedField.{0} Real
+                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                (@RingHom.id.{0} Real
+                  (@Semiring.toNonAssocSemiring.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                E
+                (@UniformSpace.toTopologicalSpace.{u_1} E
+                  (@PseudoMetricSpace.toUniformSpace.{u_1} E
+                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))
+                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                  fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                  @UniformSpace.toTopologicalSpace.{0} Real
+                    (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (@AddCommGroup.toAddCommMonoid.{0}
+                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                  (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                    fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                    Real.instAddCommGroup))
+                (@NormedSpace.toModule.{0, u_1} Real E Real.normedField
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)
+                (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) Real
+                  Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@Semiring.toAddCommMonoid.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))
+                  (@Semiring.toModule.{0} Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                Real.denselyNormedField)))))))))))),
+  @Eq.{1} ENNReal
+    (@DFunLike.coe.{1, 1, 1}
+      (@MeasureTheory.Measure.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+      (Set.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real))
+      (fun (x : Set.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)) => ENNReal)
+      (@MeasureTheory.Measure.instFunLike.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+      (@MeasureTheory.MeasureSpace.volume.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace))
+      (@Set.image.{u_1, 0} E (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) f s))
+    (@OfNat.ofNat.{0} ENNReal (nat_lit 0) (@Zero.toOfNat0.{0} ENNReal ENNReal.instZero))
+info: CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.lean:11:0: @CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one.{u_1,
+    u_2} : ∀ {X : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup.{u_1} X]
+  [inst_1 : @NormedSpace.{0, u_1} Real X Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)]
+  [@FiniteDimensional.{0, u_1} Real X Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)
+      (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)]
+  [inst_3 : NormedAddCommGroup.{u_2} F]
+  [inst_4 : @NormedSpace.{0, u_2} Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3)]
+  [@FiniteDimensional.{0, u_2} Real F Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)
+      (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4)]
+  (hdim :
+    @Eq.{1} Nat
+      (@Module.finrank.{0, u_1} Real X Real.semiring
+        (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst))
+        (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@Module.finrank.{0, u_2} Real F Real.semiring
+          (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+          (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+  (S : Set.{u_1} (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X))
+  (hS :
+    @IsOpen.{u_1} (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+      (@instTopologicalSpaceProd.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+        (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@UniformSpace.toTopologicalSpace.{u_1} X
+          (@PseudoMetricSpace.toUniformSpace.{u_1} X
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)))))
+      S)
+  (f : Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X → F)
+  (hf :
+    @ContDiffOn.{0, u_1, u_2} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+      (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+      (@Prod.normedAddCommGroup.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+        (@Pi.normedAddCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.normedAddCommGroup)
+        inst)
+      (@Prod.normedSpace.{0, 0, u_1} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@Pi.normedAddCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.normedAddCommGroup))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)
+        (@Pi.normedSpace.{0, 0, 0} Real
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+        inst_1)
+      F inst_3 inst_4 (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) f S)
+  (hsur :
+    ∀ (z : Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X),
+      @Membership.mem.{u_1, u_1}
+          (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+          (Set.{u_1} (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X))
+          (@Set.instMembership.{u_1}
+            (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X))
+          S z →
+        @Eq.{u_2 + 1} F (f z)
+            (@OfNat.ofNat.{u_2} F (nat_lit 0)
+              (@Zero.toOfNat0.{u_2} F
+                (@NegZeroClass.toZero.{u_2} F
+                  (@SubNegZeroMonoid.toNegZeroClass.{u_2} F
+                    (@SubtractionMonoid.toSubNegZeroMonoid.{u_2} F
+                      (@SubtractionCommMonoid.toSubtractionMonoid.{u_2} F
+                        (@AddCommGroup.toDivisionAddCommMonoid.{u_2} F
+                          (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)))))))) →
+          Not
+              (@Function.Surjective.{u_1 + 1, u_2 + 1} X F
+                (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), u_1 + 1, u_2 + 1}
+                  (@ContinuousLinearMap.{0, 0, u_1, u_2} Real Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@RingHom.id.{0} Real
+                      (@Semiring.toNonAssocSemiring.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    X
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                    (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)) F
+                    (@UniformSpace.toTopologicalSpace.{u_2} F
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                    (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                  X (fun (x : X) => F)
+                  (@ContinuousLinearMap.funLike.{0, 0, u_1, u_2} Real Real
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@RingHom.id.{0} Real
+                      (@Semiring.toNonAssocSemiring.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    X
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                    (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)) F
+                    (@UniformSpace.toTopologicalSpace.{u_2} F
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                    (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                    (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                  (@fderiv.{0, u_1, u_2} Real
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) X
+                    (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                    F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)
+                    (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4)
+                    (@UniformSpace.toTopologicalSpace.{u_2} F
+                      (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                    (fun (y : X) =>
+                      f
+                        (@Prod.mk.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                          (@Prod.fst.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+                            X z)
+                          y))
+                    (@Prod.snd.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                      z)))) →
+            @Function.Surjective.{u_1 + 1, u_2 + 1}
+              (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X) F
+              (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), u_1 + 1, u_2 + 1}
+                (@ContinuousLinearMap.{0, 0, u_1, u_2} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                  (@instTopologicalSpaceProd.{0, u_1}
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)))))
+                  (@AddCommGroup.toAddCommMonoid.{u_1}
+                    (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                    (@Prod.instAddCommGroup.{0, u_1}
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                        Real.instAddCommGroup)
+                      (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)))
+                  F
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                  (@Prod.instModule.{0, 0, u_1} Real
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@Pi.addCommMonoid.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      Real.instAddCommMonoid)
+                    (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst))
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      Real.instAddCommMonoid
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1))
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                (fun (x : Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X) =>
+                  F)
+                (@ContinuousLinearMap.funLike.{0, 0, u_1, u_2} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                  (@instTopologicalSpaceProd.{0, u_1}
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)))))
+                  (@AddCommGroup.toAddCommMonoid.{u_1}
+                    (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                    (@Prod.instAddCommGroup.{0, u_1}
+                      (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                      (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                        Real.instAddCommGroup)
+                      (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)))
+                  F
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                  (@Prod.instModule.{0, 0, u_1} Real
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@Pi.addCommMonoid.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      Real.instAddCommMonoid)
+                    (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst))
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      Real.instAddCommMonoid
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1))
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                (@fderiv.{0, u_1, u_2} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                  (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+                  (@Prod.instAddCommGroup.{0, u_1}
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@Pi.addCommGroup.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      Real.instAddCommGroup)
+                    (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst))
+                  (@Prod.instModule.{0, 0, u_1} Real
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@CommSemiring.toSemiring.{0} Real
+                      (@Semifield.toCommSemiring.{0} Real
+                        (@Field.toSemifield.{0} Real
+                          (@NormedField.toField.{0} Real
+                            (@NontriviallyNormedField.toNormedField.{0} Real
+                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                    (@Pi.addCommMonoid.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      Real.instAddCommMonoid)
+                    (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst))
+                    (@Pi.Function.module.{0, 0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      Real Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                      Real.instAddCommMonoid
+                      (@Semiring.toModule.{0} Real
+                        (@CommSemiring.toSemiring.{0} Real
+                          (@Semifield.toCommSemiring.{0} Real
+                            (@Field.toSemifield.{0} Real
+                              (@NormedField.toField.{0} Real
+                                (@NontriviallyNormedField.toNormedField.{0} Real
+                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                                    Real.denselyNormedField))))))))
+                    (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1))
+                  (@instTopologicalSpaceProd.{0, u_1}
+                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X
+                    (@Pi.topologicalSpace.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+                      fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) =>
+                      @UniformSpace.toTopologicalSpace.{0} Real
+                        (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                    (@UniformSpace.toTopologicalSpace.{u_1} X
+                      (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst)))))
+                  F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4)
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  f z))),
+  @Filter.Eventually.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+    (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) =>
+      ∀ (x : X),
+        @Membership.mem.{u_1, u_1}
+            (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X)
+            (Set.{u_1} (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X))
+            (@Set.instMembership.{u_1}
+              (Prod.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X))
+            S (@Prod.mk.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X a x) →
+          @Eq.{u_2 + 1} F
+              (f (@Prod.mk.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X a x))
+              (@OfNat.ofNat.{u_2} F (nat_lit 0)
+                (@Zero.toOfNat0.{u_2} F
+                  (@NegZeroClass.toZero.{u_2} F
+                    (@SubNegZeroMonoid.toNegZeroClass.{u_2} F
+                      (@SubtractionMonoid.toSubNegZeroMonoid.{u_2} F
+                        (@SubtractionCommMonoid.toSubtractionMonoid.{u_2} F
+                          (@AddCommGroup.toDivisionAddCommMonoid.{u_2} F
+                            (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)))))))) →
+            @Function.Surjective.{u_1 + 1, u_2 + 1} X F
+              (@DFunLike.coe.{max (u_1 + 1) (u_2 + 1), u_1 + 1, u_2 + 1}
+                (@ContinuousLinearMap.{0, 0, u_1, u_2} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  X
+                  (@UniformSpace.toTopologicalSpace.{u_1} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                  (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)) F
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                  (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                X (fun (x : X) => F)
+                (@ContinuousLinearMap.funLike.{0, 0, u_1, u_2} Real Real
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@CommSemiring.toSemiring.{0} Real
+                    (@Semifield.toCommSemiring.{0} Real
+                      (@Field.toSemifield.{0} Real
+                        (@NormedField.toField.{0} Real
+                          (@NontriviallyNormedField.toNormedField.{0} Real
+                            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))
+                  (@RingHom.id.{0} Real
+                    (@Semiring.toNonAssocSemiring.{0} Real
+                      (@CommSemiring.toSemiring.{0} Real
+                        (@Semifield.toCommSemiring.{0} Real
+                          (@Field.toSemifield.{0} Real
+                            (@NormedField.toField.{0} Real
+                              (@NontriviallyNormedField.toNormedField.{0} Real
+                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))
+                  X
+                  (@UniformSpace.toTopologicalSpace.{u_1} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                  (@AddCommGroup.toAddCommMonoid.{u_1} X (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)) F
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  (@AddCommGroup.toAddCommMonoid.{u_2} F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3))
+                  (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4))
+                (@fderiv.{0, u_1, u_2} Real
+                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) X
+                  (@NormedAddCommGroup.toAddCommGroup.{u_1} X inst)
+                  (@NormedSpace.toModule.{0, u_1} Real X Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst) inst_1)
+                  (@UniformSpace.toTopologicalSpace.{u_1} X
+                    (@PseudoMetricSpace.toUniformSpace.{u_1} X
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} X
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} X inst))))
+                  F (@NormedAddCommGroup.toAddCommGroup.{u_2} F inst_3)
+                  (@NormedSpace.toModule.{0, u_2} Real F Real.normedField
+                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3) inst_4)
+                  (@UniformSpace.toTopologicalSpace.{u_2} F
+                    (@PseudoMetricSpace.toUniformSpace.{u_2} F
+                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_2} F
+                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_2} F inst_3))))
+                  (fun (y : X) =>
+                    f
+                      (@Prod.mk.{0, u_1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real) X a
+                        y))
+                  x)))
+    (@MeasureTheory.ae.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+      (@MeasureTheory.Measure.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+      (@MeasureTheory.Measure.instFunLike.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+      (@MeasureTheory.Measure.instOuterMeasureClass.{0}
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0}
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+            fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+      (@MeasureTheory.MeasureSpace.volume.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@MeasureTheory.MeasureSpace.pi.{0, 0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (fun (a : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real)
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) => Real.measureSpace)))
+info: CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.lean:18:0: 'CriticalEmbedding.NewBatch10.plane_scalar_critical_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.lean:19:0: 'CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2837 jobs).
