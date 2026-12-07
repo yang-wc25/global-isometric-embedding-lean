@@ -1,0 +1,69 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:22:13Z",
+  "commit_sha": "e590bf7ed176272c7e92de4fedf41716c928fea7",
+  "worker_session": "lean-builder-4",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=24 ram=47Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 26,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.Mainline",
+    "CriticalEmbedding.SignedPencils.P03.ProjectiveCubicChartTransport"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.realPencilHighCorank",
+    "CriticalEmbedding.SignedPencils.P03.ae_linearFrame_transverse_actual_pencil",
+    "CriticalEmbedding.SignedPencils.P03.normalizedPlaneZero_countable_images",
+    "CriticalEmbedding.SignedPencils.P03.fourPoint_common_kernel_neighborhood",
+    "CriticalEmbedding.SignedPencils.P03.real_frozen_cubic_bad_finite_charts",
+    "CriticalEmbedding.SignedPencils.P03.intrinsic_failure_implies_real_stressCubicColumn_bad",
+    "CriticalEmbedding.SignedPencils.P04.weighted_physical_spectrum_reframing",
+    "CriticalEmbedding.SignedPencils.P04.physical_ratio_deriv_under_compatible_frames"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/Mainline.lean": {
+      "bytes": 3319,
+      "git_blob_sha": "821011a76d6b39d0b12bee447ee067317e5c01e0"
+    },
+    "CriticalEmbedding/SignedPencils/P03/ProjectiveCubicChartTransport.lean": {
+      "bytes": 8799,
+      "git_blob_sha": "82bea6ae27fb44e297486e8192b3f2a25d1ad8b4"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.Mainline CriticalEmbedding.SignedPencils.P03.ProjectiveCubicChartTransport",
+      "exit_code": 1,
+      "duration_sec": 29.12,
+      "output_bytes": 476868
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 47.36
+}
