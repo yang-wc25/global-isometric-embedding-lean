@@ -2017,3 +2017,265 @@ theorem exists_local_stabilized_normal_bubble_sections_with_pole_derivatives {n 
     hunit ((hpre (σ • α)).mpr rfl) hk hL hLnorm hgerm
 
 end CriticalEmbedding.Stress
+
+
+namespace CriticalEmbedding.Stress
+
+private theorem exists_bubblePole_horizontalFlip (X : Type*)
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] :
+    ∃ H : WithLp 2 (X × ℝ) ≃ₗ[ℝ] WithLp 2 (X × ℝ),
+      (∀ w, H w = WithLp.toLp 2 (-w.fst, w.snd)) ∧
+      LinearMap.det H.toLinearMap = (-1 : ℝ) ^ Module.finrank ℝ X := by
+  let K := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let H₀ := (LinearEquiv.neg ℝ : X ≃ₗ[ℝ] X).prodCongr (LinearEquiv.refl ℝ ℝ)
+  refine ⟨K.trans (H₀.trans K.symm), fun _ ↦ rfl, ?_⟩
+  calc
+    _ = LinearMap.det H₀.toLinearMap := LinearMap.det_conj H₀.toLinearMap K.symm
+    _ = _ := by
+      change LinearMap.det ((-(LinearMap.id : X →ₗ[ℝ] X)).prodMap
+        (LinearMap.id : ℝ →ₗ[ℝ] ℝ)) = _
+      rw [LinearMap.det_prodMap, ← neg_one_smul ℝ (LinearMap.id : X →ₗ[ℝ] X)]
+      simp only [LinearMap.det_smul, LinearMap.det_id, mul_one]
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+namespace CriticalEmbedding.Stress
+
+/-- Complete each pole derivative by its corresponding unit normal column.
+In the same model space the two blocks differ by horizontal negation. -/
+theorem exists_stabilized_bubble_pole_blocks {X : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+    (α : X) (hα : ‖α‖ = 1) (d : ℝ) (hd : 0 < d) :
+    let W := WithLp 2 (X × ℝ)
+    let P := fun h : X ↦ h - inner ℝ α h • α
+    ∃ Cpos Cneg : W ≃ₗ[ℝ] W,
+      (∀ (h : X) (t : ℝ), Cpos (WithLp.toLp 2 (h, t)) =
+        WithLp.toLp 2 ((-d⁻¹) • P h + t • α, -d⁻¹ * inner ℝ α h)) ∧
+      (∀ (h : X) (t : ℝ), Cneg (WithLp.toLp 2 (h, t)) =
+        WithLp.toLp 2 (d⁻¹ • P h - t • α, -d⁻¹ * inner ℝ α h)) ∧
+      (∀ w : W, Cneg w = WithLp.toLp 2 (-(Cpos w).fst, (Cpos w).snd)) ∧
+      (∀ (y : X) (s : ℝ), Cpos.symm (WithLp.toLp 2 (y, s)) =
+        WithLp.toLp 2 ((-d) • P y - (d * s) • α, inner ℝ α y)) ∧
+      LinearMap.det Cneg.toLinearMap =
+        (-1 : ℝ) ^ Module.finrank ℝ X * LinearMap.det Cpos.toLinearMap := by
+  intro W P
+  let l : X →ₗ[ℝ] ℝ := (innerSL ℝ α).toLinearMap
+  let proj : X →ₗ[ℝ] X := LinearMap.id - l.smulRight α
+  let C : X × ℝ →ₗ[ℝ] X × ℝ :=
+    (((-d⁻¹) • proj).coprod (LinearMap.toSpanSingleton ℝ X α)).prod
+      (((-d⁻¹) • l).comp (LinearMap.fst ℝ X ℝ))
+  have hC (h : X) (t : ℝ) : C (h, t) =
+      ((-d⁻¹) • P h + t • α, -d⁻¹ * inner ℝ α h) := rfl
+  have haa : inner ℝ α α = 1 := by rw [real_inner_self_eq_norm_sq, hα, one_pow]
+  have hperp (y : X) : inner ℝ α (P y) = 0 := by
+    change inner ℝ α (y - inner ℝ α y • α) = 0
+    rw [inner_sub_right, real_inner_smul_right, haa, mul_one, sub_self]
+  have hinverse (y : X) (s : ℝ) :
+      C ((-d) • P y - (d * s) • α, inner ℝ α y) = (y, s) := by
+    let v := (-d) • P y - (d * s) • α
+    have hv : inner ℝ α v = -(d * s) := by
+      change inner ℝ α ((-d) • P y - (d * s) • α) = _
+      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hperp y, haa,
+        mul_zero, mul_one, zero_sub]
+    have hPv : P v = (-d) • P y := by
+      change v - inner ℝ α v • α = _
+      rw [hv, neg_smul]
+      change (-d) • P y - (d * s) • α - -((d * s) • α) = _
+      abel
+    have hscalar : (-d⁻¹) * (-(d * s)) = s := by
+      rw [neg_mul_neg, ← mul_assoc, inv_mul_cancel₀ hd.ne', one_mul]
+    change C (v, inner ℝ α y) = (y, s)
+    rw [hC, hPv, hv, smul_smul, neg_mul_neg, inv_mul_cancel₀ hd.ne', one_smul, hscalar]
+    exact Prod.ext (sub_add_cancel y (inner ℝ α y • α)) rfl
+  have hsurj : Function.Surjective C := by
+    rintro ⟨y, s⟩
+    exact ⟨((-d) • P y - (d * s) • α, inner ℝ α y), hinverse y s⟩
+  let E := WithLp.linearEquiv 2 ℝ (X × ℝ)
+  let C₀ : (X × ℝ) ≃ₗ[ℝ] X × ℝ :=
+    LinearEquiv.ofBijective C ⟨(LinearMap.injective_iff_surjective (f := C)).mpr hsurj, hsurj⟩
+  let Cpos : W ≃ₗ[ℝ] W := (E.trans C₀).trans E.symm
+  obtain ⟨H, hH, hdH⟩ := exists_bubblePole_horizontalFlip X
+  let Cneg := Cpos.trans H
+  have hpos (h : X) (t : ℝ) : Cpos (WithLp.toLp 2 (h, t)) =
+      WithLp.toLp 2 ((-d⁻¹) • P h + t • α, -d⁻¹ * inner ℝ α h) := by
+    change WithLp.toLp 2 (C (h, t)) = _
+    rw [hC]
+  refine ⟨Cpos, Cneg, hpos, ?_, fun w ↦ hH (Cpos w), ?_, ?_⟩
+  · intro h t
+    change H (Cpos (WithLp.toLp 2 (h, t))) = _
+    rw [hH, hpos]
+    apply congrArg (WithLp.toLp 2)
+    apply Prod.ext
+    · change -((-d⁻¹) • P h + t • α) = d⁻¹ • P h - t • α
+      rw [neg_smul]
+      abel
+    · rfl
+  · intro y s
+    apply Cpos.injective
+    rw [Cpos.apply_symm_apply]
+    exact (congrArg (WithLp.toLp 2) (hinverse y s)).symm
+  · change LinearMap.det (H.toLinearMap.comp Cpos.toLinearMap) = _
+    rw [LinearMap.det_comp, hdH]
+
+end CriticalEmbedding.Stress
+
+
+noncomputable section
+
+open Manifold GlobalEmbedding.Paper Filter Set
+open scoped Classical ContDiff Topology RealInnerProductSpace
+
+namespace CriticalEmbedding.Stress
+
+local notation "BubbleEu" n:arg => EuclideanSpace ℝ (Fin n)
+local notation "BubbleStab" n:arg => WithLp 2 (BubbleEu n × ℝ)
+
+/-- The two model blocks transport to the actual derivative and unit normal columns
+of the same pair of stabilized sections at their respective zeros. -/
+theorem exists_local_stabilized_normal_bubble_sections_with_pole_blocks {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (BubbleEu n) M] [IsManifold 𝓘(ℝ, BubbleEu n) ∞ M]
+    (i : M → BubbleEu (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu (2 * n)) ∞ i)
+    (hinj : ∀ m, Function.Injective (mfderiv 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu (2 * n)) i m))
+    (a : BubbleEu n → M) (O : Set (BubbleEu n)) (hO : IsOpen O)
+    (ha : ContMDiffOn 𝓘(ℝ, BubbleEu n) 𝓘(ℝ, BubbleEu n) ∞ a O)
+    (A : BubbleEu n → BubbleEu (2 * n)) (hA : ContDiffOn ℝ ∞ A O)
+    (hn : ∀ x ∈ O, A x ∈ normalSpace (I := 𝓘(ℝ, BubbleEu n)) i (a x))
+    (x₀ : BubbleEu n) (hx₀ : x₀ ∈ O) (h₀ : A x₀ ≠ 0) :
+    let ν := fun x ↦ normalSpace (I := 𝓘(ℝ, BubbleEu n)) i (a x)
+    ∃ U : Set (BubbleEu n), IsOpen U ∧ x₀ ∈ U ∧ U ⊆ O ∧
+      ∃ (J : BubbleEu n → ν x₀ →L[ℝ] BubbleEu (2 * n))
+        (Q : BubbleEu n → BubbleEu (2 * n) →L[ℝ] ν x₀),
+        ContDiffOn ℝ ∞ J U ∧ ContDiffOn ℝ ∞ Q U ∧
+        (∀ x ∈ U, ∃ k : ν x₀ ≃ₗᵢ[ℝ] ν x,
+          (∀ v, J x v = (k v : BubbleEu (2 * n))) ∧ ∀ w : ν x, Q x w = k.symm w) ∧
+        ∃ (r : ℝ) (χ : ContDiffBump x₀) (e : BubbleEu n ≃ₗᵢ[ℝ] ν x₀)
+          (N : BubbleEu n → BubbleStab n),
+          let q := fun x ↦ Q x (A x)
+          let c := ‖q x₀‖⁻¹ • q x₀
+          let α := e.symm c
+          let d := r / 12
+          let z := fun x ↦ d⁻¹ • (x - x₀)
+          let north := WithLp.toLp 2 ((0 : BubbleEu n), (1 : ℝ))
+          let last := WithLp.toLp 2 ((0 : BubbleEu (2 * n)), (1 : ℝ))
+          let u := WithLp.toLp 2 (α, (0 : ℝ))
+          let P := fun w ↦ u - inner ℝ u (N w) • N w
+          let T := fun x (w : BubbleStab n) ↦ WithLp.toLp 2 (J x (e w.fst), w.snd)
+          let F₁ := fun x ↦ @ite (BubbleEu (2 * n)) (x ∈ U) (Classical.propDecidable _)
+            (J x (q x + (1 * χ x) • (c - q x))) (A x)
+          let N' := fun x ↦ last + T x (N (z x) - north)
+          let S' := fun x ↦ WithLp.toLp 2 (F₁ x, (0 : ℝ)) + T x (P (z x) - u)
+          0 < r ∧ χ.rIn = r / 2 ∧ χ.rOut = r ∧ Metric.closedBall x₀ r ⊆ U ∧
+          (∀ x ∈ Metric.closedBall x₀ r, A x ≠ 0) ∧ ‖α‖ = 1 ∧
+          ContDiff ℝ ∞ N ∧ (∀ w, ‖N w‖ = 1) ∧ (∀ w, 3 ≤ ‖w‖ → N w = north) ∧
+          (∀ b : BubbleEu n, ‖b‖ = 1 →
+            (∀ w, N w = WithLp.toLp 2 (b, (0 : ℝ)) ↔ w = b) ∧
+            ∃ k : BubbleEu n ≃ₗᵢ[ℝ] (ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ,
+              HasFDerivAt N ((ℝ ∙ WithLp.toLp 2 (b, (0 : ℝ)))ᗮ.subtypeL.comp
+                k.toContinuousLinearEquiv.toContinuousLinearMap) b ∧
+              ∀ h, (k h : BubbleStab n) =
+                WithLp.toLp 2 (h - inner ℝ b h • b, inner ℝ b h)) ∧
+          (∀ x ∈ Metric.closedBall x₀ (r / 2), F₁ x = J x c) ∧
+          ContDiffOn ℝ ∞ N' O ∧ ContDiffOn ℝ ∞ S' O ∧ (∀ x, ‖N' x‖ = 1) ∧
+          (∀ x ∈ O, (N' x).fst ∈ ν x ∧ (S' x).fst ∈ ν x) ∧
+          (∀ x, inner ℝ (S' x) (N' x) = 0) ∧
+          (∀ x ∈ Metric.closedBall x₀ (r / 2), N' x = T x (N (z x)) ∧ S' x = T x (P (z x))) ∧
+          (∀ x, x ∉ Metric.closedBall x₀ (r / 4) →
+            N' x = last ∧ S' x = WithLp.toLp 2 (F₁ x, (0 : ℝ))) ∧
+          (∀ x, x ∉ Metric.closedBall x₀ r →
+            N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+          (x₀ + d • α ∈ Metric.ball x₀ (r / 4) ∧ x₀ - d • α ∈ Metric.ball x₀ (r / 4) ∧
+            x₀ + d • α ≠ x₀ - d • α) ∧
+          (∀ x, S' x = 0 ↔ A x = 0 ∨ x = x₀ + d • α ∨ x = x₀ - d • α) ∧
+          (∀ y, A y = 0 → ∀ᶠ x in 𝓝 y, N' x = last ∧ S' x = WithLp.toLp 2 (A x, (0 : ℝ))) ∧
+          (∀ σ : ℝ, σ = 1 ∨ σ = -1 →
+            let p := x₀ + d • (σ • α)
+            HasFDerivAt S' (fderiv ℝ S' p) p ∧
+              (∀ h, fderiv ℝ S' p h = T p (WithLp.toLp 2
+                ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) ∧
+                ‖fderiv ℝ S' p h‖ = d⁻¹ * ‖h‖) ∧ Function.Injective (fderiv ℝ S' p)) ∧
+          ∃ Cpos Cneg : BubbleStab n ≃ₗ[ℝ] BubbleStab n,
+            (∀ (h : BubbleEu n) (t : ℝ), Cpos (WithLp.toLp 2 (h, t)) =
+              WithLp.toLp 2 ((-d⁻¹) • (h - inner ℝ α h • α) + t • α, -d⁻¹ * inner ℝ α h)) ∧
+            (∀ (h : BubbleEu n) (t : ℝ), Cneg (WithLp.toLp 2 (h, t)) =
+              WithLp.toLp 2 (d⁻¹ • (h - inner ℝ α h • α) - t • α, -d⁻¹ * inner ℝ α h)) ∧
+            (∀ w, Cneg w = WithLp.toLp 2 (-(Cpos w).fst, (Cpos w).snd)) ∧
+            (∀ (y : BubbleEu n) (s : ℝ), Cpos.symm (WithLp.toLp 2 (y, s)) =
+              WithLp.toLp 2 ((-d) • (y - inner ℝ α y • α) - (d * s) • α, inner ℝ α y)) ∧
+            LinearMap.det Cneg.toLinearMap =
+              (-1 : ℝ) ^ Module.finrank ℝ (BubbleEu n) * LinearMap.det Cpos.toLinearMap ∧
+            (∀ (h : BubbleEu n) (t : ℝ), let p := x₀ + d • α
+              T p (Cpos (WithLp.toLp 2 (h, t))) = fderiv ℝ S' p h + t • N' p) ∧
+            ∀ (h : BubbleEu n) (t : ℝ), let p := x₀ - d • α
+              T p (Cneg (WithLp.toLp 2 (h, t))) = fderiv ℝ S' p h + t • N' p := by
+  intro ν
+  obtain ⟨U, hU, hxU, hUO, J, Q, hJ, hQ, hIso, r, χ, e, N, hfields⟩ :=
+    exists_local_stabilized_normal_bubble_sections_with_pole_derivatives i hi hinj a O hO ha
+      A hA hn x₀ hx₀ h₀
+  refine ⟨U, hU, hxU, hUO, J, Q, hJ, hQ, hIso, r, χ, e, N, ?_⟩
+  intro q c α d z north last u P T F₁ N' S'
+  obtain ⟨hr, hIn, hOut, hRU, hknz, hα, hN, hunit, hnorth, hreg, hflat, hN', hS',
+    hnorm, hmem, hinner, hdisk, hcollar, houtside, hpoints, hzeros, hfixed, hjets⟩ := hfields
+  refine ⟨hr, hIn, hOut, hRU, hknz, hα, hN, hunit, hnorth, hreg, hflat, hN', hS',
+    hnorm, hmem, hinner, hdisk, hcollar, houtside, hpoints, hzeros, hfixed, hjets, ?_⟩
+  have hd : 0 < d := div_pos hr (by norm_num)
+  obtain ⟨Cpos, Cneg, hpos, hneg, hreflect, hinv, hdet⟩ :=
+    exists_stabilized_bubble_pole_blocks α hα d hd
+  refine ⟨Cpos, Cneg, hpos, hneg, hreflect, hinv, hdet, ?_⟩
+  let pos := x₀ + d • α
+  let neg := x₀ - d • α
+  have hsub : Metric.ball x₀ (r / 4) ⊆ Metric.closedBall x₀ (r / 2) :=
+    (Metric.ball_subset_ball (by linarith : r / 4 ≤ r / 2)).trans Metric.ball_subset_closedBall
+  have hcoord (b : BubbleEu n) : z (x₀ + d • b) = b := by
+    change d⁻¹ • (x₀ + d • b - x₀) = b
+    rw [show x₀ + d • b - x₀ = d • b by abel, inv_smul_smul₀ hd.ne']
+  have hzp : z pos = α := hcoord α
+  have hzm : z neg = -α := by
+    change z (x₀ - d • α) = -α
+    simpa only [smul_neg, sub_eq_add_neg] using hcoord (-α)
+  have hread (b x : BubbleEu n) (hb : ‖b‖ = 1) (hx : x ∈ Metric.closedBall x₀ (r / 2))
+      (hz : z x = b) : N' x = T x (WithLp.toLp 2 (b, (0 : ℝ))) :=
+    ((hdisk x hx).1).trans (congrArg (T x) (((hreg b hb).1 (z x)).mpr hz))
+  have hnp : N' pos = T pos (WithLp.toLp 2 (α, (0 : ℝ))) :=
+    hread α pos hα (hsub hpoints.1) hzp
+  have hnm : N' neg = T neg (WithLp.toLp 2 (-α, (0 : ℝ))) :=
+    hread (-α) neg ((norm_neg α).trans hα) (hsub hpoints.2.1) hzm
+  have hjet (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (h : BubbleEu n) :
+      let p := x₀ + d • (σ • α)
+      fderiv ℝ S' p h = T p (WithLp.toLp 2
+        ((-σ * d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) :=
+    ((hjets σ hσ).2.1 h).1
+  have hdp (h : BubbleEu n) : fderiv ℝ S' pos h = T pos (WithLp.toLp 2
+      ((-d⁻¹) • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) := by
+    simpa only [one_smul, neg_one_mul] using hjet 1 (Or.inl rfl) h
+  have hdm (h : BubbleEu n) : fderiv ℝ S' neg h = T neg (WithLp.toLp 2
+      (d⁻¹ • (h - inner ℝ α h • α), -d⁻¹ * inner ℝ α h)) := by
+    have hv := hjet (-1) (Or.inr rfl) h
+    change fderiv ℝ S' (x₀ + d • ((-1 : ℝ) • α)) h = _ at hv
+    simpa only [neg_one_smul, smul_neg, ← sub_eq_add_neg, neg_neg, one_mul] using hv
+  have hcol (x y b : BubbleEu n) (s t : ℝ) :
+      T x (WithLp.toLp 2 (y + t • b, s)) =
+        T x (WithLp.toLp 2 (y, s)) + t • T x (WithLp.toLp 2 (b, (0 : ℝ))) := by
+    let L := stabilizedNormalChartMap e J x
+    have hpair : WithLp.toLp 2 (y + t • b, s) =
+        WithLp.toLp 2 (y, s) + t • WithLp.toLp 2 (b, (0 : ℝ)) := by
+      change WithLp.toLp 2 (y + t • b, s) = WithLp.toLp 2 (y + t • b, s + t • (0 : ℝ))
+      rw [smul_zero, add_zero]
+    change L (WithLp.toLp 2 (y + t • b, s)) =
+      L (WithLp.toLp 2 (y, s)) + t • L (WithLp.toLp 2 (b, (0 : ℝ)))
+    rw [hpair, map_add, map_smul]
+  constructor
+  · intro h t
+    change T pos (Cpos (WithLp.toLp 2 (h, t))) = fderiv ℝ S' pos h + t • N' pos
+    rw [hpos, hdp h, hnp]
+    exact hcol pos _ α _ t
+  · intro h t
+    change T neg (Cneg (WithLp.toLp 2 (h, t))) = fderiv ℝ S' neg h + t • N' neg
+    rw [hneg, hdm h, hnm]
+    simpa only [smul_neg, sub_eq_add_neg] using
+      hcol neg (d⁻¹ • (h - inner ℝ α h • α)) (-α) (-d⁻¹ * inner ℝ α h) t
+
+end CriticalEmbedding.Stress
