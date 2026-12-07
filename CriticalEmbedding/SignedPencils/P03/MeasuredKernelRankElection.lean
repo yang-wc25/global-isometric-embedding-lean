@@ -111,7 +111,8 @@ theorem measuredStack_normal_surjective (C : W →L[ℝ] E) (R : W →L[ℝ] Z)
   · change (F₀ w).1-C (A w)+C (A w) = (F₀ w).1
     abel
   · change 0+R (S (F₀ w).2) = (F₀ w).2
-    simpa only [zero_add] using DFunLike.congr_fun hS (F₀ w).2
+    rw [zero_add]
+    exact DFunLike.congr_fun hS (F₀ w).2
 
 end Stack
 

@@ -165,8 +165,12 @@ variable {P Q R S : FiniteProjectorBundle.{u,v} B} {φ ψ : B → ℂ}
 def ofIso (e : Iso P Q) : WeightedContraction P Q (fun _ => 1) where
   forward := SupportedMap.ofIso e
   backward := SupportedMap.ofIso e.symm
-  left b := by simpa only [one_smul] using e.left_inv b
-  right b := by simpa only [one_smul] using e.right_inv b
+  left b := by
+    change (e.backward b).comp (e.forward b)=(1 : ℂ) • P.projection b
+    rw [one_smul,e.left_inv]
+  right b := by
+    change (e.forward b).comp (e.backward b)=(1 : ℂ) • Q.projection b
+    rw [one_smul,e.right_inv]
 
 def symm (f : WeightedContraction P Q φ) : WeightedContraction Q P φ where
   forward := f.backward

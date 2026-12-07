@@ -74,7 +74,7 @@ theorem continuousOn_projectiveFullInverse {n : ℕ} (hn : 0 < n) (hE : finrank 
     rw [hv] at h
     have ha : ContinuousAt (fun v : sphere (0 : V) 1 => A v.val) u :=
       (A.continuous.comp continuous_subtype_val).continuousAt
-    exact (h.comp ha).continuousWithinAt
+    exact (h.comp (f := fun v : sphere (0 : V) 1 => A v.val) ha).continuousWithinAt
   exact (((InnerProductSpace.rankOne ℝ (E := E) (F := V)).flip.continuous.comp
     continuous_subtype_val).continuousOn).clm_comp hi
 
@@ -155,8 +155,9 @@ theorem fullRankGap_annihilator {n : ℕ} (hn : 0 < n) (hE : finrank ℝ E = n) 
     (fun x : projectiveFullRankSet A n => x.val) continuous_subtype_val) =
     kClass (trivial (ComplexCoordinates E)) at h
   rw [tautologicalMultiplicity_class hE, trivialCoordinates_class hE] at h
-  rw [smul_sub, sub_eq_zero]
-  exact h
+  change n • (kClass (complexSignLineOver (fun x : projectiveFullRankSet A n => x.val) continuous_subtype_val) -
+    kClass (trivial (B := projectiveFullRankSet A n) ℂ))=0
+  exact (smul_sub n _ _).trans (sub_eq_zero.mpr h)
 
 #print axioms fullRankGapBundleIso
 #print axioms fullRankGap_annihilator

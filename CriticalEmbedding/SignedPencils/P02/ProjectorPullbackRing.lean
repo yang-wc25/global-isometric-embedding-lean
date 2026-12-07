@@ -45,9 +45,11 @@ def kPullbackAdd (f : X → B) (hf : Continuous f) : KZero.{u,v} B →+ KZero.{w
 private theorem kPullbackAdd_mul (f : X → B) (hf : Continuous f)
     (x y : KZero.{u,v} B) :
     kPullbackAdd f hf (x*y) = kPullbackAdd f hf x * kPullbackAdd f hf y := by
-  refine kZero_induction (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
+  refine kZero_induction (P := fun w => kPullbackAdd f hf (w*y)=kPullbackAdd f hf w*kPullbackAdd f hf y)
+    (fun a => ?_) (fun x₁ x₂ hx₁ hx₂ => ?_) x
   · induction a using Quotient.inductionOn with | _ P =>
-    refine kZero_induction (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
+    refine kZero_induction (P := fun w => kPullbackAdd f hf (kClass P*w)=kPullbackAdd f hf (kClass P)*kPullbackAdd f hf w)
+      (fun b => ?_) (fun y₁ y₂ hy₁ hy₂ => ?_) y
     · induction b using Quotient.inductionOn with | _ Q =>
       change kPullbackAdd f hf (kClass P * kClass Q) =
         kPullbackAdd f hf (kClass P) * kPullbackAdd f hf (kClass Q)
@@ -104,6 +106,10 @@ theorem kZero_exists_bundle_difference (x : KZero.{u,v} B) :
   obtain ⟨P,hP⟩ := Quotient.exists_rep a
   obtain ⟨Q,hQ⟩ := Quotient.exists_rep b
   refine ⟨P,Q,?_⟩
-  simpa only [← hP, ← hQ] using h
+  change classOf P=a at hP
+  change classOf Q=b at hQ
+  change x=Algebra.GrothendieckAddGroup.of a - Algebra.GrothendieckAddGroup.of b at h
+  unfold kClass
+  rwa [hP,hQ]
 
 end CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle

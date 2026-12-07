@@ -320,6 +320,34 @@ theorem complex_cubic_span_change_frames_iff (R : Submodule ℝ X)
   rw [← he]
   exact complex_cubic_span_intrinsic_iff R F β mask b' (b.baseChange ℂ) z A
 
+/-- Perform the coordinate comparison in an arbitrary stress space before
+specializing it to a nested kernel subtype. -/
+private theorem complex_intrinsic_witness_iff (R : Submodule ℝ X)
+    (F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)
+    (d : Basis κ ℂ (ℂ ⊗[ℝ] L)) :
+    (¬ ∀ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (fun j =>
+      complexLabelCubicTensor R F (β j) (mask j) z)) ≠ ⊤) ↔
+    ∃ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (intrinsicComplexMaskedCubicColumn R F β mask d z)) = ⊤ := by
+  classical
+  let e := (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d).trans (flattenCubicCoordinates ℂ κ)
+  have h (z : Fin 2 → ℂ ⊗[ℝ] R) : span ℂ (range (intrinsicComplexMaskedCubicColumn R F β mask d z)) = ⊤ ↔
+      span ℂ (range (fun j => complexLabelCubicTensor R F (β j) (mask j) z)) = ⊤ :=
+    cubic_span_coordinates_iff e (fun j => complexLabelCubicTensor R F (β j) (mask j) z)
+  push_neg
+  exact exists_congr fun z => (h z).symm
+
+private theorem real_intrinsic_witness_iff (R : Submodule ℝ X)
+    (F : L →ₗ[ℝ] LinearMap.BilinForm ℝ X) (β : J → X) (mask : J → ℝ)
+    (b : Basis κ ℝ L) :
+    (¬ ∀ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (fun j =>
+      complexLabelCubicTensor R F (β j) (mask j) z)) ≠ ⊤) ↔
+    ∃ z : Fin 2 → ℂ ⊗[ℝ] R, span ℂ (range (complexMaskedCubicColumn R
+      (fun i => F (b i)) β mask z)) = ⊤ := by
+  refine (complex_intrinsic_witness_iff R F β mask (b.baseChange ℂ)).trans (exists_congr fun z => ?_)
+  have he := funext (intrinsicComplexMaskedCubicColumn_in_real_basis R F β mask b z)
+  rw [he]
+
+
 end Complex
 
 section PhysicalKernels
@@ -346,37 +374,15 @@ theorem not_allPairsCubicFailure_iff_in_left_basis
     (β : J → X) (mask : J → ℝ) (b : Basis κ ℝ (leftAt W C u)) :
     ¬ allPairsCubicFailure W C u β mask ↔
     ∃ z : Fin 2 → ℂ ⊗[ℝ] rightAt W C u, span ℂ (range (complexMaskedCubicColumn
-      (rightAt W C u) (fun a => kernelForm W C (b a : C.ker)) β mask z)) = ⊤ := by
-  classical
-  let L := cubicLeftStress W C u
-  let R := rightAt W C u
-  let e := (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) (b.baseChange ℂ)).trans
-    (flattenCubicCoordinates ℂ κ)
-  have equiv (z : Fin 2 → ℂ ⊗[ℝ] R) :
-      span ℂ (range (complexMaskedCubicColumn R (fun a => L (b a)) β mask z)) = ⊤ ↔
-      span ℂ (range (fun j => complexLabelCubicTensor R L (β j) (mask j) z)) = ⊤ := by
-    let t := fun j => complexLabelCubicTensor R L (β j) (mask j) z
-    have eq := funext (intrinsicComplexMaskedCubicColumn_in_real_basis R L β mask b z)
-    change (fun j => e (t j)) = complexMaskedCubicColumn R (fun a => L (b a)) β mask z at eq
-    have h := cubic_span_coordinates_iff e t
-    rwa [eq] at h
-  change (¬ ∀ z : Fin 2 → ℂ ⊗[ℝ] R,
-    span ℂ (range (fun j => complexLabelCubicTensor R L (β j) (mask j) z)) ≠ ⊤) ↔ _
-  push_neg
-  exact exists_congr fun z => (equiv z).symm
+      (rightAt W C u) (fun a => kernelForm W C (b a : C.ker)) β mask z)) = ⊤ :=
+  real_intrinsic_witness_iff (rightAt W C u) (cubicLeftStress W C u) β mask b
 
 theorem not_allPairsCubicFailure_iff_in_complex_basis
     (β : J → X) (mask : J → ℝ) (d : Basis κ ℂ (ℂ ⊗[ℝ] leftAt W C u)) :
     ¬ allPairsCubicFailure W C u β mask ↔
     ∃ z : Fin 2 → ℂ ⊗[ℝ] rightAt W C u, span ℂ (range (intrinsicComplexMaskedCubicColumn
-      (rightAt W C u) (cubicLeftStress W C u) β mask d z)) = ⊤ := by
-  classical
-  unfold allPairsCubicFailure
-  push_neg
-  let e := (cubicTensorCoordinates (Pi.basisFun ℂ (Fin 2)) d).trans (flattenCubicCoordinates ℂ κ)
-  exact exists_congr fun z => (cubic_span_coordinates_iff e
-    (fun j => complexLabelCubicTensor (rightAt W C u) (cubicLeftStress W C u)
-      (β j) (mask j) z)).symm
+      (rightAt W C u) (cubicLeftStress W C u) β mask d z)) = ⊤ :=
+  complex_intrinsic_witness_iff (rightAt W C u) (cubicLeftStress W C u) β mask d
 
 /-- The same polynomial bad condition in any nominated real left basis. -/
 theorem allPairsCubicFailure_iff_all_minors_zero [FiniteDimensional ℝ X]

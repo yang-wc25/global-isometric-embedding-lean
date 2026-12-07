@@ -166,7 +166,7 @@ theorem analytic_hypersurface_branch {n : ℕ} {U : Set (RealChartSpace n)}
 
 /-- Every regular zero of the same auxiliary jet belongs to one of a
 countable family of analytic hypersurface branches. -/
-private theorem countable_regular_jet_branches {n : ℕ} {U : Set (RealChartSpace n)}
+theorem countable_regular_jet_branches {n : ℕ} {U : Set (RealChartSpace n)}
     (hU : IsOpen U) {q : RealChartSpace n → ℝ} (hq : AnalyticOnNhd ℝ q U) :
     ∃ (I : Type) (_ : Countable I) (b : I → RealAnalyticBranch n),
       (∀ i, (b i).dim+1=n ∧ (b i).image ⊆ U) ∧

@@ -41,7 +41,7 @@ private def coordinateKernelOperator (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
     ((LinearMap.pi fun i => ((M u).flip (finBasis ℝ Z i))).comp
       (cubicKernelCoordinatesEquiv Y).symm.toLinearMap)
 
-private def coordinateKernelPencil (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ) :
+def coordinateKernelPencil (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ) :
     X →L[ℝ] CubicKernelCoordinates Y →L[ℝ] CubicKernelCoordinates Z :=
   LinearMap.toContinuousLinearMap
     { toFun := fun u => (coordinateKernelOperator M u).toContinuousLinearMap
@@ -57,7 +57,7 @@ private def coordinateKernelPencil (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ
           t * M u ((cubicKernelCoordinatesEquiv Y).symm y) (finBasis ℝ Z i)
         simp }
 
-private theorem coordinateKernel_mem (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ)
+theorem coordinateKernel_mem (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ)
     (u : X) (y : CubicKernelCoordinates Y) :
     y ∈ (coordinateKernelPencil M u).ker ↔ (cubicKernelCoordinatesEquiv Y).symm y ∈ (M u).ker := by
   constructor
@@ -70,7 +70,7 @@ private theorem coordinateKernel_mem (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[�
     intro i
     exact DFunLike.congr_fun h (finBasis ℝ Z i)
 
-private def coordinateKernelEquiv (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ) (u : X) :
+def coordinateKernelEquiv (M : X →ₗ[ℝ] Y →ₗ[ℝ] Z →ₗ[ℝ] ℝ) (u : X) :
     (coordinateKernelPencil M u).ker ≃ₗ[ℝ] (M u).ker where
   toFun y := ⟨(cubicKernelCoordinatesEquiv Y).symm (y : CubicKernelCoordinates Y),
     (coordinateKernel_mem M u _).mp y.property⟩
@@ -145,7 +145,7 @@ variable {X E J κ : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDi
     [AddCommGroup E] [Module ℝ E] [Fintype κ] [DecidableEq κ]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E)
 
-private def rightKernelFamily : X →ₗ[ℝ] X →ₗ[ℝ] C.ker →ₗ[ℝ] ℝ where
+def rightKernelFamily : X →ₗ[ℝ] X →ₗ[ℝ] C.ker →ₗ[ℝ] ℝ where
   toFun := pencilAt W C
   map_add' u v := by
     ext b q
@@ -156,7 +156,7 @@ private def rightKernelFamily : X →ₗ[ℝ] X →ₗ[ℝ] C.ker →ₗ[ℝ] �
     change kernelForm W C q (t • u) b = t * kernelForm W C q u b
     simp
 
-private def fixedLabelReading (β : X) :
+def fixedLabelReading (β : X) :
     CubicKernelCoordinates C.ker →L[ℝ] CubicKernelCoordinates X →L[ℝ] ℝ :=
   ((LinearMap.toContinuousLinearMap :
       (CubicKernelCoordinates X →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (CubicKernelCoordinates X →L[ℝ] ℝ)).toLinearMap.comp
@@ -202,7 +202,7 @@ theorem continuousAt_continuedCubicMinor (β : J → X) (mask : J → ℝ) (σ :
   exact (Continuous.matrix_det (continuous_id :
     Continuous (id : Matrix (CubicRow κ) (CubicRow κ) ℝ → _))).continuousAt.comp hmat
 
-private theorem continuedCubicMatrix_at_frames (β : J → X) (mask : J → ℝ) (σ : CubicRow κ → J)
+theorem continuedCubicMatrix_at_frames (β : J → X) (mask : J → ℝ) (σ : CubicRow κ → J)
     (u : X) (q : κ → CubicKernelCoordinates C.ker) (v : Fin 2 → CubicKernelCoordinates X)
     (d : Basis κ ℝ (leftAt W C u)) (b : Fin 2 → rightAt W C u)
     (hq : ∀ a, (d a : C.ker) = (cubicKernelCoordinatesEquiv C.ker).symm (q a))

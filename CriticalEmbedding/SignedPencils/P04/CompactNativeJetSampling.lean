@@ -1,0 +1,215 @@
+import CriticalEmbedding.SignedPencils.P04.NativeFullJetSampling
+
+/-! # Compact material marks and the native source at the corrected center
+
+The selected native angular domains, two kernel frames, Hessian, sampling
+measure and compact support can vary with the nominated center. The
+material, shape and derivative tolerances are uniform on the marked set.
+-/
+
+noncomputable section
+open Set Filter Topology Module MeasureTheory Measure Manifold Bundle
+open GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.Coefficients.Continuation
+open scoped ContDiff Matrix.Norms.Elementwise InnerProductSpace ENNReal
+
+namespace CriticalEmbedding.SignedPencils.P04
+
+abbrev NativeMarkSource (r d : ℕ) := RectPivotData (r-2) 2 2 × (Fin d → ℝ)
+
+variable {V S N P K A M ι κ : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [TopologicalSpace M] [ChartedSpace V M] [IsManifold 𝓘(ℝ,V) ∞ M]
+    [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+
+local notation "Shape" => S →L[ℝ] N
+local notation "Jet" => V →L[ℝ] S →L[ℝ] N
+local notation "Raw" => A × ((S →L[ℝ] N) × (V →L[ℝ] S →L[ℝ] N))
+
+/-- Data read at the actual elected high point. The target row covectors
+are the coordinates on its physical left kernel. -/
+structure NativeCubicCenter (r : ℕ) (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (e : Basis ι ℝ V) (C : Shape) (D : Jet) (P K κ : Type*) [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [Fintype κ] [DecidableEq κ] where
+  chart : (ℝ × P) ≃L[ℝ] StrongDual ℝ V
+  slice : K →L[ℝ] P
+  stress : C.ker
+  sign : ℝ
+  onto : Function.Surjective C
+  positive : 0 < sign * mixedStressPencil j C (chart (1,0)) (chart (1,0)) stress
+  corank : finrank ℝ (mixedStressPencil j C (chart (1,0))).ker = r
+  normal : Function.Surjective ((rankQNormalBlock (mixedStressRieszPencil j C (chart (1,0)))).comp
+    ((mixedStressRieszPencil j C).comp (affineAngularSlice chart slice)))
+  right : Fin 2 → (mixedStressRieszPencil j C (chart (1,0))).ker
+  target : Basis κ ℝ (mixedStressRieszPencil j C (chart (1,0))).rangeᗮ
+  readings :
+    let u := chart (1,0)
+    let row := fun k => (target.coord k).toContinuousLinearMap.comp (mixedStressRieszPencil j C u).rangeᗮ.orthogonalProjectionOnto
+    let T := fun i => materialShapeTables j metric C D e u (right i) row
+    let X := columnsOfRealImag (T 0).1 (T 1).1
+    let F := columnsOfRealImag (T 0).2 (T 1).2
+    9 ≤ ((phaseRowGram X F).map Complex.re).rank ∧ ∃ a : κ → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X F i a)
+
+/-- Source law on a single fiber at its continued Gaussian center. -/
+def NativeFiberSampling {Raw Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [MeasurableSpace Z]
+    (μ : Measure Z) (R : Raw × Z → ℝ) (p : Raw) (b : Z) (G : Set (Raw × Z)) (support : Set Z)
+    (a₀ C : ℝ) (n : ℕ) : Prop :=
+  ∀ a : ℝ, 0 < a → a ≤ a₀ →
+    MapsTo (fun v : Z => (p,b + a • v)) support G ∧
+    ∀ L : Set Z, MeasurableSet L → L ⊆ support → ∀ (w : Z → ℝ≥0∞) (D : ℝ≥0),
+      (w ≤ᵐ[μ.restrict L] fun _ => (D : ℝ≥0∞)) →
+      let ν := (μ.restrict L).withDensity w
+      let f := fun v : Z => R (p,b + a • v)
+      AEMeasurable f ν ∧ ν.map f ≤ ((D : ℝ≥0∞) * ENNReal.ofReal (C/a)) • volume ∧
+        ∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 →
+          ν {v | ∃ j : ℕ, 0 < j ∧ ∃ i : ℤ, |(j:ℝ) * f v - (i:ℝ)| < ε / (j:ℝ)^2} ≤
+            (D : ℝ≥0∞) * ENNReal.ofReal (C/a) * ENNReal.ofReal (4*(2*(n:ℝ)+3)*ε)
+
+/-- Coordinate and measure fields for a nominated native ordinary chart. -/
+structure NativeMarkedCell (r : ℕ) (A P V S N ι : Type*) [NormedAddCommGroup A]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup S] [NormedSpace ℝ S]
+    [NormedAddCommGroup N] [NormedSpace ℝ N] where
+  d : ℕ
+  inverse : P → NativeMarkSource r d
+  angle : Raw × NativeMarkSource r d → P
+  sectionPoint : Raw → NativeMarkSource r d
+  guard : Set (Raw × NativeMarkSource r d)
+  angleDomain : Set P
+  right : Raw × NativeMarkSource r d → Fin 2 → StrongDual ℝ V
+  left : Raw × NativeMarkSource r d → Fin 2 → S
+  hessian : Raw × NativeMarkSource r d → Matrix ι ι ℂ
+  surd : ℚ
+  scale : ℝ
+  constant : ℝ
+  cutoff : ℕ
+
+/-- The measure estimate and the Gaussian correction evaluate the very
+same continued point and same two physical frames in this cell. -/
+def NativeMarkedCell.works {r : ℕ} (c : NativeMarkedCell r A P V S N ι)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S) (e : Basis ι ℝ V)
+    {C₀ : Shape} {D₀ : Jet} (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    (μ : Measure (NativeMarkSource r c.d)) (L : Set (NativeMarkSource r c.d)) (v : Raw) : Prop :=
+  let w := (v,c.sectionPoint v)
+  let ξ := fun t => s.chart (1,c.angle t)
+  let rate := fun t : Raw × NativeMarkSource r c.d =>
+    nativePhysicalRatio j metric e t.1.2.1 t.1.2.2 (ξ t) (c.right t) (c.left t) (c.hessian t)
+  let T := nativePhysicalPair j metric e v.2.1 v.2.2 (ξ w) (c.right w) (c.left w)
+  w ∈ c.guard ∧ ContDiffAt ℝ ∞ c.sectionPoint v ∧ c.inverse (c.angle w) = c.sectionPoint v ∧
+    finrank ℝ (mixedStressPencil j v.2.1 (ξ w)).ker = 2 ∧ rankQKernelGraph C₀ v.2.1 s.stress ∈ v.2.1.ker ∧
+    0 < s.sign * mixedStressCovector j (ξ w) (ξ w) (rankQKernelGraph C₀ v.2.1 s.stress) ∧
+    rate w = quadraticSurd c.surd ∧ (∀ i, mixedStressPencil j v.2.1 (ξ w) (c.right w i) = 0) ∧
+    (∀ i, c.left w i ∈ v.2.1.ker ∧ ∀ y, mixedStressCovector j (ξ w) y (c.left w i) = 0) ∧
+    OpenedScalarCorrection e (ξ w) (c.hessian w) T.1 T.2 ∧
+    (∀ t ∈ c.guard, c.angle t ∈ c.angleDomain ∧ c.inverse (c.angle t) = t.2 ∧
+      ∀ y ∈ c.angleDomain, (finrank ℝ (mixedStressPencil j t.1.2.1 (s.chart (1,y))).ker = 2 ∧ c.inverse y = t.2) ↔ c.angle t = y) ∧
+    NativeFiberSampling μ rate v (c.sectionPoint v) c.guard L c.scale c.constant c.cutoff
+
+theorem exists_native_marked_cell {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (C₀ : Shape) (D₀ : Jet) (s : NativeCubicCenter r j metric e C₀ D₀ P K κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (x : A) (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ d, (μ d).IsAddHaarMeasure)
+    (L : ∀ d, Set (NativeMarkSource r d)) (hL : ∀ d, IsCompact (L d)) :
+    ∃ c : NativeMarkedCell r A P V S N ι, 0 < c.scale ∧ 0 < c.constant ∧ IsOpen c.guard ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∀ v ∈ Metric.ball (x,(C₀,D₀)) δ, c.works j metric e s (μ c.d) (L c.d) v := by
+  obtain ⟨d,Φ,Ψ,z₀,U,W,E,ψ,q,_,_,_,_,_,_,_,_,_,_,_,hpts,h⟩ :=
+    exists_native_full_jet_gaussian_sampling hr j metric hm e C₀ D₀ s.onto hdim s.chart s.slice s.stress s.sign
+      s.positive s.corank s.normal (s.right 0) (s.right 1) s.target s.readings g x base hbase
+  let o : Raw := (x,(C₀,D₀))
+  obtain ⟨b,Q,H,z,G,ρ,hρ,hG,_,hsub,hz,hH,hmarks⟩ := h (μ d) (haar d)
+  obtain ⟨Op,Wb,a₀,C,n,ho,hp,hw,hb,ha,hC,hs⟩ := hH (L d) (hL d)
+  let c : NativeMarkedCell r A P V S N ι := ⟨d,Ψ,ψ,z,G,E,b,Q,H,q,a₀,C,n⟩
+  have marks (v : Raw) (hv : v ∈ Metric.ball o ρ) :=
+    hmarks v.1 (le_of_lt ((lt_of_le_of_lt (le_max_left _ _) (Metric.mem_ball.mp hv)) :
+      dist v.1 x < ρ)) v.2.1 (by
+        have hh := lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        simpa only [dist_eq_norm] using hh.le) v.2.2 (by
+        have hh := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) (Metric.mem_ball.mp hv)
+        simpa only [dist_eq_norm] using hh.le)
+  have hreg := (marks o (Metric.mem_ball_self hρ)).2.1
+  have hnb : ∀ᶠ v : Raw in 𝓝 o, v ∈ Metric.ball o ρ ∧ v ∈ Op ∧ z v ∈ Wb :=
+    (Metric.ball_mem_nhds o hρ).and ((ho.mem_nhds hp).and (hreg.continuousAt.eventually (hw.mem_nhds (hz.symm ▸ hb))))
+  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp hnb
+  refine ⟨c,ha,hC,hG,δ,hδ,?_⟩
+  intro v hv
+  obtain ⟨hρv,hop,hzv⟩ := hball hv
+  obtain ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss⟩ := marks v hρv
+  exact ⟨hGv,hsm,hinv,h₂,hker,hpos,hq,hb,hQ,hGauss,fun t ht => hpts t.1 (hsub ht).1 t.2 (hsub ht).2,hs v hop (z v) hzv⟩
+
+private theorem positive_floor_on_finset {T : Type*} (f : T → ℝ) (hf : ∀ t, 0 < f t) (s : Finset T) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ s, δ ≤ f t := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨1,zero_lt_one,by simp⟩
+  | @insert t s _ ih =>
+    obtain ⟨δ,hδ,hs⟩ := ih
+    refine ⟨min δ (f t),lt_min hδ (hf t),?_⟩
+    intro y hy
+    rcases Finset.mem_insert.mp hy with rfl | hy
+    · exact min_le_right _ _
+    · exact (min_le_left _ _).trans (hs y hy)
+
+/-- A finite open cover of the compact material marks and one positive
+closed tolerance for the material coordinate and both operator norms.
+Each nominated source retains its measure, support and Gaussian Hessian.
+The same tolerance is also a lower bound on the scale cap of every Haar source. -/
+theorem compact_native_full_jet_gaussian_sampling {r : ℕ} (hr : 4 ≤ r)
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (metric : S ≃L[ℝ] StrongDual ℝ S)
+    (hm : ∀ q : S, q ≠ 0 → 0 < metric q q) (e : Basis ι ℝ V) (hdim : finrank ℝ S = finrank ℝ N + finrank ℝ V)
+    (B : Set A) (hB : IsCompact B) (C₀ : A → Shape) (D₀ : A → Jet)
+    (hC : ContinuousOn C₀ B) (hD : ContinuousOn D₀ B)
+    {P₁ K₁ : B → Type*} [∀ x, NormedAddCommGroup (P₁ x)] [∀ x, NormedSpace ℝ (P₁ x)] [∀ x, FiniteDimensional ℝ (P₁ x)]
+    [∀ x, NormedAddCommGroup (K₁ x)] [∀ x, NormedSpace ℝ (K₁ x)] [∀ x, FiniteDimensional ℝ (K₁ x)]
+    (s : ∀ x : B, NativeCubicCenter r j metric e (C₀ x) (D₀ x) (P₁ x) (K₁ x) κ)
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,V) ∞ V (TangentSpace 𝓘(ℝ,V) : M → Type _))
+    (base : A → M) (hbase : ContMDiff 𝓘(ℝ,A) 𝓘(ℝ,V) ∞ base)
+    (μ : B → ∀ d, Measure (NativeMarkSource r d)) (haar : ∀ x d, (μ x d).IsAddHaarMeasure)
+    (L : B → ∀ d, Set (NativeMarkSource r d)) (hL : ∀ x d, IsCompact (L x d)) :
+    ∃ centers : Finset B, ∃ c : (i : centers) → NativeMarkedCell r A (P₁ i.val) V S N ι,
+    ∃ U : centers → Set B, ∃ ρ : ℝ, 0 < ρ ∧ (∀ z : B, ∃ i, z ∈ U i) ∧
+      ∀ i, IsOpen (U i) ∧ i.val ∈ U i ∧ ρ ≤ (c i).scale ∧ 0 < (c i).constant ∧ IsOpen (c i).guard ∧
+      ∀ z ∈ U i, ∀ p : A, dist p (z:A) ≤ ρ → ∀ C : Shape, ‖C-C₀ z‖ ≤ ρ → ∀ D : Jet, ‖D-D₀ z‖ ≤ ρ →
+        (c i).works j metric e (s i.val) (μ i.val (c i).d) (L i.val (c i).d) (p,(C,D)) := by
+  classical
+  letI : CompactSpace B := isCompact_iff_compactSpace.mp hB
+  choose c hc hconst hguard δ hδ hwork using fun x : B =>
+    exists_native_marked_cell hr j metric hm e hdim (C₀ x) (D₀ x) (s x) g x.val base hbase (μ x) (haar x) (L x) (hL x)
+  let nom := fun x : B => ((x:A),(C₀ x,D₀ x))
+  have hnom : Continuous nom := continuous_subtype_val.prodMk
+    ((continuousOn_iff_continuous_restrict.mp hC).prodMk (continuousOn_iff_continuous_restrict.mp hD))
+  let W := fun x : B => nom ⁻¹' Metric.ball (nom x) (δ x/2)
+  have hopen (x : B) : IsOpen (W x) := Metric.isOpen_ball.preimage hnom
+  have hx (x : B) : x ∈ W x := Metric.mem_ball_self (half_pos (hδ x))
+  have hall : (univ : Set B) ⊆ ⋃ x : B, W x := fun x _ => mem_iUnion.mpr ⟨x,hx x⟩
+  obtain ⟨t,ht⟩ := isCompact_univ.elim_finite_subcover W hopen hall
+  let f := fun x : B => min (δ x/2) (c x).scale
+  obtain ⟨ρ,hρ,hfloor⟩ := positive_floor_on_finset f (fun x => lt_min (half_pos (hδ x)) (hc x)) t
+  refine ⟨t,(fun i => c i.val),(fun i => W i.val),ρ,hρ,?_,?_⟩
+  · intro z
+    obtain ⟨x,h⟩ := mem_iUnion.mp (ht (mem_univ z))
+    obtain ⟨hxt,hw⟩ := mem_iUnion.mp h
+    exact ⟨⟨x,hxt⟩,hw⟩
+  · intro i
+    have hi := hfloor i.val i.property
+    refine ⟨hopen _,hx _,hi.trans (min_le_right _ _),hconst _,hguard _,?_⟩
+    intro z hz p hp C hC' D hD'
+    apply hwork i.val
+    apply Metric.mem_ball.mpr
+    have hdist : dist (p,(C,D)) (nom z) ≤ ρ := by
+      change max (dist p (z:A)) (max (dist C (C₀ z)) (dist D (D₀ z))) ≤ ρ
+      exact max_le hp (max_le (by simpa only [dist_eq_norm] using hC') (by simpa only [dist_eq_norm] using hD'))
+    have hz' : dist (nom z) (nom i.val) < δ i.val / 2 := Metric.mem_ball.mp hz
+    have hsmall : ρ ≤ δ i.val / 2 := hi.trans (min_le_left _ _)
+    exact (dist_triangle (p,(C,D)) (nom z) (nom i.val)).trans_lt (by linarith)
+
+end CriticalEmbedding.SignedPencils.P04
+
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_native_marked_cell
+#print axioms CriticalEmbedding.SignedPencils.P04.compact_native_full_jet_gaussian_sampling

@@ -93,10 +93,12 @@ theorem hilbertDiagonal_basis (b : HilbertBasis ι ℂ H) (w : ι → ℝ) (hw :
   rw [b.repr.apply_symm_apply,map_smul,b.repr_self]
   apply lp.ext
   funext i
-  change (w i : ℂ) * lp.single 2 a (1 : ℂ) i = (w a : ℂ) * lp.single 2 a (1 : ℂ) i
+  let ea : ℓ²(ι,ℂ) := lp.single 2 a (1 : ℂ)
+  change (w i : ℂ) * ea i = (w a : ℂ) * ea i
   by_cases hi : i = a
   · rw [hi]
-  · rw [lp.single_apply_ne _ _ _ hi,mul_zero,mul_zero]
+  · have hz : ea i = 0 := lp.single_apply_ne _ _ _ hi
+    rw [hz,mul_zero,mul_zero]
 
 end HilbertDiagonal
 
@@ -288,7 +290,7 @@ private theorem monomialCommutator_succ (hm : 0 < m) (i j : Fin m) (a : Fin m �
     adjointWeight_difference hm a i j,mul_smul,sub_smul]
   by_cases hij : i=j
   · subst j
-    simp only [if_pos rfl,one_smul]
+    simp only [eq_self,if_true,one_smul]
   · simp only [if_neg hij,zero_smul]
 
 include hS hA h₀ in

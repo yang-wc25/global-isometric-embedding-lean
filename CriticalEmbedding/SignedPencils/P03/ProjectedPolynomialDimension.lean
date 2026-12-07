@@ -33,12 +33,22 @@ private theorem eval_complex_on_real_analytic {n : ℕ} (p : ComplexChartPolynom
   induction p using MvPolynomial.induction_on with
   | C a => simpa only [eval_C] using (analyticAt_const (𝕜 := ℝ) (x := x) (v := a))
   | add p q hp hq =>
-    simpa only [map_add] using hp.add hq
+    have he : (fun y : RealChartSpace n => eval (realChartInclusion y) (p+q)) =
+        (fun y => eval (realChartInclusion y) p)+(fun y => eval (realChartInclusion y) q) := by
+      funext y
+      exact map_add _ _ _
+    rw [he]
+    exact hp.add hq
   | mul_X p i hp =>
     let L : RealChartSpace n →L[ℝ] ℝ := ContinuousLinearMap.proj i
     have hi : AnalyticAt ℝ (fun z : RealChartSpace n => realChartInclusion z i) x := by
       exact (Complex.ofRealCLM.analyticAt (L x)).comp (L.analyticAt x)
-    simpa only [map_mul,eval_X] using hp.mul hi
+    have he : (fun y : RealChartSpace n => eval (realChartInclusion y) (p*X i)) =
+        (fun y => eval (realChartInclusion y) p)*(fun y => realChartInclusion y i) := by
+      funext y
+      rw [map_mul,eval_X]
+    rw [he]
+    exact hp.mul hi
 
 /-- Hilbert's basis theorem reduces the entire ideal, including ideals
 defined by elimination, to finitely many real analytic equations. -/

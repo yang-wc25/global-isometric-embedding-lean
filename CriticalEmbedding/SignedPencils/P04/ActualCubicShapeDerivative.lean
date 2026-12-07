@@ -13,7 +13,7 @@ difference. The determinant tests below persist for small actual row errors.
 -/
 
 noncomputable section
-open Filter Topology Module Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Filter Topology Module Matrix GlobalEmbedding.Paper GlobalEmbedding.Upgrade CriticalEmbedding.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.Stress
 open scoped Matrix.Norms.Elementwise ContDiff InnerProductSpace BigOperators
@@ -212,9 +212,12 @@ theorem isOpen_physical_cubic_minors :
   let T := fun z : Matrix ι (Fin 96) ℂ × Matrix ι (Fin 96) ℂ => phaseRowGram z.1 z.2
   have hΩ : Continuous Ω := (continuous_fst.matrix_transpose.matrix_mul continuous_snd).sub
     (continuous_snd.matrix_transpose.matrix_mul continuous_fst)
-  have hT : Continuous T := continuous_const.smul
-    ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
-      (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
+  have hT : Continuous T := by
+    change Continuous (fun z : Matrix ι (Fin 96) ℂ × Matrix ι (Fin 96) ℂ =>
+      (2 * Complex.I)⁻¹ • (z.1ᴴ * z.2 - z.2ᴴ * z.1))
+    exact (continuous_const (y := (2 * Complex.I)⁻¹)).smul
+      ((continuous_fst.matrix_conjTranspose.matrix_mul continuous_snd).sub
+        (continuous_snd.matrix_conjTranspose.matrix_mul continuous_fst))
   have hminor : Continuous (fun z => physicalEvaluationMinor (Ω z,T z)) := by
     apply continuous_matrix
     intro i k
@@ -293,7 +296,9 @@ theorem exists_opened_phase_shape_derivative_reserve
   let good := {dC : V →L[ℝ] S →L[ℝ] N | HasPhysicalCubicMinors X (F dC)}
   have hopen : IsOpen good := isOpen_physical_cubic_minors.preimage (continuous_const.prodMk hF)
   have hmem : lead ∈ good := hminor
-  obtain ⟨η,hη,hball⟩ := Metric.mem_nhds_iff.mp (hopen.mem_nhds hmem)
+  have hnear : ∃ η > (0 : ℝ), Metric.ball lead η ⊆ good :=
+    Metric.mem_nhds_iff.mp (hopen.mem_nhds hmem)
+  obtain ⟨η,hη,hball⟩ := hnear
   refine ⟨η,hη,?_⟩
   intro dC hclose δ hδ
   have hgood : HasPhysicalCubicMinors X (F dC) := hball (by simpa only [Metric.mem_ball,dist_eq_norm] using hclose)

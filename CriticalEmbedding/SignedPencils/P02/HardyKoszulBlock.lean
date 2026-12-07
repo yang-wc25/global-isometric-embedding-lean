@@ -184,12 +184,15 @@ theorem koszulCliffordVector_symmetric (v : ι → ℝ) (x y : KoszulFaceSpace �
   simp only [koszulCliffordVector,LinearMap.sum_apply,LinearMap.smul_apply,sum_inner,inner_sum,
     inner_smul_left,inner_smul_right,koszulClifford_symmetric,Complex.conj_ofReal]
 
-private theorem koszulCliffordVector_symmetric_of_apply (v : ι → ℝ)
-    (T : KoszulFaceSpace ι →L[ℂ] KoszulFaceSpace ι)
-    (hT : ∀ z : KoszulFaceSpace ι, T z = koszulCliffordVector v z) (x y : KoszulFaceSpace ι) :
-    inner ℂ (T x) y = inner ℂ x (T y) := by
-  rw [hT x,hT y]
-  exact koszulCliffordVector_symmetric (ι := ι) v x y
+private abbrev koszulFaceInner (ι : Type*) [Fintype ι] [LinearOrder ι] :
+    KoszulFaceSpace ι → KoszulFaceSpace ι → ℂ := inner ℂ
+
+/-- Keep the operator and its inner-product identity in the same finite
+face space when specializing the support of a multidegree. -/
+private def symmetricCliffordOperator (v : ι → ℝ) :
+    {T : KoszulFaceSpace ι →L[ℂ] KoszulFaceSpace ι //
+      ∀ x y : KoszulFaceSpace ι, koszulFaceInner ι (T x) y = koszulFaceInner ι x (T y)} :=
+  ⟨LinearMap.toContinuousLinearMap (koszulCliffordVector v),koszulCliffordVector_symmetric v⟩
 
 def koszulFaceParity (s : KoszulFaces ι) : ℝ := ∏ k, bitSign (s k)
 
@@ -266,7 +269,7 @@ def koszulBlockWeight {m : ℕ} (γ : Fin m → ℕ) (i : KoszulSupport γ) : �
   Real.sqrt ((γ i.val : ℝ) / koszulBlockDegree γ)
 
 def hardyKoszulBlock {m : ℕ} (γ : Fin m → ℕ) : KoszulBlock γ →L[ℂ] KoszulBlock γ :=
-  LinearMap.toContinuousLinearMap (koszulCliffordVector (koszulBlockWeight γ))
+  (symmetricCliffordOperator (ι := KoszulSupport γ) (koszulBlockWeight γ)).val
 
 private theorem hardyKoszulBlock_at {m : ℕ} (γ : Fin m → ℕ) (x : KoszulBlock γ) :
     hardyKoszulBlock γ x = koszulCliffordVector (koszulBlockWeight γ) x := rfl
@@ -298,13 +301,14 @@ theorem hardyKoszulBlock_injective {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0)
   Function.LeftInverse.injective (hardyKoszulBlock_involution h)
 
 theorem hardyKoszulBlock_symmetric {m : ℕ} (γ : Fin m → ℕ) (x y : KoszulBlock γ) :
-    inner ℂ (hardyKoszulBlock γ x) y = inner ℂ x (hardyKoszulBlock γ y) :=
-  koszulCliffordVector_symmetric_of_apply (ι := KoszulSupport γ) (koszulBlockWeight γ)
-    (hardyKoszulBlock γ) (hardyKoszulBlock_at γ) x y
+    koszulFaceInner (KoszulSupport γ) (hardyKoszulBlock γ x) y =
+      koszulFaceInner (KoszulSupport γ) x (hardyKoszulBlock γ y) :=
+  (symmetricCliffordOperator (ι := KoszulSupport γ) (koszulBlockWeight γ)).property x y
 
 theorem hardyKoszulBlock_norm {m : ℕ} {γ : Fin m → ℕ} (h : γ ≠ 0) (x : KoszulBlock γ) :
     ‖hardyKoszulBlock γ x‖ = ‖x‖ := by
   have he := hardyKoszulBlock_symmetric γ x (hardyKoszulBlock γ x)
+  unfold koszulFaceInner at he
   rw [hardyKoszulBlock_involution h,inner_self_eq_norm_sq_to_K,inner_self_eq_norm_sq_to_K] at he
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
   exact_mod_cast he

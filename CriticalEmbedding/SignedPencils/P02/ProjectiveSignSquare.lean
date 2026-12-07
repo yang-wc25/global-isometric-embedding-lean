@@ -64,6 +64,25 @@ theorem signLineEvaluate_neg (u : V) : signLineEvaluate (-u) = -signLineEvaluate
   ext x
   exact map_neg scalarCoordinate _
 
+private theorem conjugate_split_identity {D N H : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [NormedAddCommGroup N] [NormedSpace ℂ N]
+    [NormedAddCommGroup H] [NormedSpace ℂ H] (e : D ≃L[ℂ] N)
+    (f : D →L[ℂ] H) (g : H →L[ℂ] D) (h : g.comp f=1) :
+    (e.toContinuousLinearMap.comp g).comp (f.comp e.symm.toContinuousLinearMap)=1 := by
+  ext x
+  change e (g (f (e.symm x)))=x
+  have hx : g (f (e.symm x))=e.symm x := DFunLike.congr_fun h (e.symm x)
+  rw [hx,e.apply_symm_apply]
+
+private theorem cancel_middle_equiv {D N H : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [NormedAddCommGroup N] [NormedSpace ℂ N]
+    [NormedAddCommGroup H] [NormedSpace ℂ H] (e : D ≃L[ℂ] N)
+    (f : D →L[ℂ] H) (g : H →L[ℂ] D) :
+    (f.comp e.symm.toContinuousLinearMap).comp (e.toContinuousLinearMap.comp g)=f.comp g := by
+  ext x
+  change f (e.symm (e (g x)))=f (g x)
+  rw [e.symm_apply_apply]
+
 theorem signLineEvaluate_insert (u : sphere (0 : V) 1) :
     (signLineEvaluate u.val).comp (signLineInsert u.val) = 1 := by
   let I := (tautologicalEmbed (E := ℝ) u.val).toLinearMap
@@ -71,11 +90,7 @@ theorem signLineEvaluate_insert (u : sphere (0 : V) 1) :
   have h : F.comp I = LinearMap.id := LinearMap.ext (fun t => tautologicalEmbed_unit u t)
   have hmaps : (complexifyMap F).comp (complexifyMap I) = 1 :=
     (complexifyMap_comp F I).symm.trans ((congrArg complexifyMap h).trans complexifyMap_id)
-  apply ContinuousLinearMap.ext
-  intro x
-  have hx := DFunLike.congr_fun hmaps (scalarCoordinate.symm x)
-  change complexifyMap F (complexifyMap I (scalarCoordinate.symm x)) = scalarCoordinate.symm x at hx
-  exact (congrArg scalarCoordinate hx).trans (scalarCoordinate.apply_symm_apply x)
+  exact conjugate_split_identity scalarCoordinate (complexifyMap I) (complexifyMap F) hmaps
 
 theorem signLineInsert_evaluate (u : sphere (0 : V) 1) :
     (signLineInsert u.val).comp (signLineEvaluate u.val) =
@@ -84,11 +99,7 @@ theorem signLineInsert_evaluate (u : sphere (0 : V) 1) :
   let F := (ContinuousLinearMap.apply ℝ ℝ u.val).toLinearMap
   have h : I.comp F = (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap := rfl
   have hh := (complexifyMap_comp I F).symm.trans (congrArg complexifyMap h)
-  apply ContinuousLinearMap.ext
-  intro x
-  let w := complexifyMap F x
-  exact (congrArg (complexifyMap I) (scalarCoordinate.symm_apply_apply w)).trans
-    (DFunLike.congr_fun hh x)
+  exact (cancel_middle_equiv scalarCoordinate (complexifyMap I) (complexifyMap F)).trans hh
 
 private def descent {H : Type*} (F : sphere (0 : V) 1 → H)
     (hn : ∀ u, F (-u) = F u) : ProjectiveTestPlane V → H :=
@@ -129,11 +140,7 @@ private theorem signPair_right (u : sphere (0 : V) 1) :
   let j := signLineInsert u.val
   have h : (tensorOperator d d).comp (tensorOperator j j) = 1 := by
     rw [tensorOperator_comp,signLineEvaluate_insert,tensorOperator_id]
-  apply ContinuousLinearMap.ext
-  intro x
-  have hx := DFunLike.congr_fun h (multiplyScalars.symm x)
-  change tensorOperator d d (tensorOperator j j (multiplyScalars.symm x)) = multiplyScalars.symm x at hx
-  exact (congrArg multiplyScalars hx).trans (multiplyScalars.apply_symm_apply x)
+  exact conjugate_split_identity multiplyScalars (tensorOperator j j) (tensorOperator d d) h
 
 private theorem signPair_left (u : sphere (0 : V) 1) :
     (signPairBackward u).comp (signPairForward u) =
@@ -144,10 +151,7 @@ private theorem signPair_left (u : sphere (0 : V) 1) :
   let P := complexifyMap (tensorLineProjector u.val (1 : ℝ →L[ℝ] ℝ)).toLinearMap
   have h : (tensorOperator j j).comp (tensorOperator d d) = tensorOperator P P := by
     rw [tensorOperator_comp,signLineInsert_evaluate]
-  apply ContinuousLinearMap.ext
-  intro x
-  let w := tensorOperator d d x
-  exact (congrArg (tensorOperator j j) (multiplyScalars.symm_apply_apply w)).trans (DFunLike.congr_fun h x)
+  exact (cancel_middle_equiv multiplyScalars (tensorOperator j j) (tensorOperator d d)).trans h
 
 /-- The two signs cancel to give an actual complex trivialization over
 an arbitrary continuous projective parameter map. -/

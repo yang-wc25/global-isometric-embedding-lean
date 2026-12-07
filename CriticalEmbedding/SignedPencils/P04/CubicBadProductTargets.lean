@@ -106,7 +106,7 @@ theorem cubicCombinationChart_codimension :
   have coords (n : ℕ) : finrank ℝ (Fin n → CubicAlternatingCoordinates) = n * 4560 := by
     rw [Module.finrank_pi_fintype]
     change (∑ _i : Fin n, finrank ℝ CubicAlternatingCoordinates) = n * 4560
-    simp only [cubicAlternatingCoordinates_dimension,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    simp only [cubicAlternatingCoordinates_dimension,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id]
   have hsrc : finrank ℝ CubicCombinationParameters =
       finrank ℝ (Fin 2 → ℝ) + (finrank ℝ (Fin 2 → CubicAlternatingCoordinates) + finrank ℝ CubicPairParameters) := by
     change finrank ℝ ((Fin 2 → ℝ) × ((Fin 2 → CubicAlternatingCoordinates) × CubicPairParameters)) = _

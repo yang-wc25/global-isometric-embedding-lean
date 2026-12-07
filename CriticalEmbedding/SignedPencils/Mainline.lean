@@ -81,6 +81,12 @@ import CriticalEmbedding.SignedPencils.P03.RawCubicDirectionFibers
 import CriticalEmbedding.SignedPencils.P03.MarkedSchurFiberElection
 import CriticalEmbedding.SignedPencils.P03.RawSchurGraphElection
 
+import CriticalEmbedding.SignedPencils.P03.GlobalRawCubicIncidence
+import CriticalEmbedding.SignedPencils.P03.AllMaterialCubicPatches
+import CriticalEmbedding.SignedPencils.P03.MovingSchurFrameAtlas
+import CriticalEmbedding.SignedPencils.P03.MovingSchurGraphPullback
+import CriticalEmbedding.SignedPencils.P03.AnalyticCubicFailureCharts
+
 /-!
 # Signed-pencil mainline
 
