@@ -80,6 +80,14 @@ private theorem normal_gap_of_H2_derivative_bound
   exact ((sq_le_sq₀ (norm_nonneg _) (mul_nonneg ht (norm_nonneg _))).mp hdv).trans
     (mul_le_mul_of_nonneg_right ht' (norm_nonneg _))
 
+private theorem half_gap_of_quarter_gaps {D : Type*} [NormedAddCommGroup D] {a b c : D}
+    (ha : ‖a - b‖ ≤ (1/4 : ℝ)) (hc : ‖c - b‖ ≤ (1/4 : ℝ)) : ‖a - c‖ ≤ (1/2 : ℝ) := by
+  calc
+    ‖a - c‖ ≤ ‖a - b‖ + ‖b - c‖ := by
+      simpa only [dist_eq_norm] using dist_triangle a b c
+    _ ≤ (1/4 : ℝ) + 1/4 := add_le_add ha ((norm_sub_rev b c).le.trans hc)
+    _ = 1/2 := by norm_num
+
 /-- The zero-debit application fixes a smooth horizontal immersion before any coefficient
 election. Every subsequent H2 witness indexed by the actual debit carries its own derivative,
 graph residual and normal-projection gap to that same fixed reference. -/
@@ -153,16 +161,11 @@ theorem exists_referenceHorizontal_and_initialCriticalGraph_with_normal_gap
     pick H A hA (hA'.trans_le (min_le_left _ _)) hKsmall hH hsize η hη
   refine ⟨u, hu, hiu, hpos, hder, ?_, hgraph⟩
   intro x
-  let P (v : M → E (2*n-1)) := (normalSpace (I := 𝓘(ℝ,E n)) v x).starProjection
   have huGap := normal_gap_of_H2_derivative_bound g' f u hf (C*A)
     (mul_nonneg hC.le hA.le) hCA hder x
   have hrGap := normal_gap_of_H2_derivative_bound g' f fRef hf (1/12)
     (by norm_num) le_rfl hRefBound x
-  calc
-    ‖P u-P fRef‖ ≤ ‖P u-P f‖ + ‖P f-P fRef‖ := by
-      simpa only [dist_eq_norm] using dist_triangle (P u) (P f) (P fRef)
-    _ ≤ (1/4:ℝ)+(1/4:ℝ) := add_le_add huGap ((norm_sub_rev (P f) (P fRef)).le.trans hrGap)
-    _ = _ := by norm_num
+  exact half_gap_of_quarter_gaps huGap hrGap
 
 end
 end CriticalEmbedding.Stress
