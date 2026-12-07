@@ -1,0 +1,86 @@
+{
+  "schema": "TB01-A1-reuse02-packet-v1",
+  "created_utc": "2026-12-07T01:34:33.944409+00:00",
+  "prepared_from_main": "8d0e54974bf88b88245f914adad7e5ad4d0a10e6",
+  "owned_parent_tree": "ac1b5e3aba8fce038b24c65f3598f6e3357e13bf",
+  "scope": "CriticalEmbedding/ThirdBatch01/",
+  "A1": "UNCOMPILED",
+  "Theorem_1": "OPEN",
+  "canonical_Lean_changes": 0,
+  "All_changes": 0,
+  "new_claims": 0,
+  "full_verifier_executed": false,
+  "native_commands": 0,
+  "busy_wrappers_total": 3,
+  "embedded_original_records": 8,
+  "embedded_original_bytes": 22424,
+  "nonself_files": [
+    {
+      "path": "ActualSlowFamilySardReuse.md",
+      "bytes": 9552,
+      "git_blob": "d72af2329fd3f407e751663639a32cce4728c1a3",
+      "sha256": "7f808fd57599cb0e6c5d1fcc330074905fcfebb12cbc09462624a5bd4759e90e"
+    },
+    {
+      "path": "AffinePointClosureReuse.md",
+      "bytes": 8847,
+      "git_blob": "f36b578e1753e5f6348fd2018a2cbacab727d8c7",
+      "sha256": "10238f41ca2c53fd98dcd4a112a8d9e0234a5ba659a4cd25469b3dc17ebce4a3"
+    },
+    {
+      "path": "AffinePointProjectionPlan.md",
+      "bytes": 10913,
+      "git_blob": "aa1876df0f87abeda19349391ed8deb5bee41c79",
+      "sha256": "9f2e9b07441e26eba08a023132f744c903e4df9b8358c23ac93927c5425abcfb"
+    },
+    {
+      "path": "FourDirectionCubicAudit.md",
+      "bytes": 8187,
+      "git_blob": "c7e1e2de1791d65e99b899e5ae78041424e35f92",
+      "sha256": "ca90837f15b52e53e146a17e0598b664618b1cf86e1d3578fa7a40e7a64c6f4a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 28095,
+      "git_blob": "8b4d392a83c72aed74fe8bc97f9f0bc50d232d55",
+      "sha256": "929fb4c19983f93a13bc3ad170ea1b9eb1ad2eaca3c63050308e734f011de43d"
+    },
+    {
+      "path": "RealOpenPolynomialReuse.md",
+      "bytes": 8142,
+      "git_blob": "5b7ae5cc740eb8007a2ce627e2b9ace1bc02c8cd",
+      "sha256": "12483f3abb02b615f3f697734a1c820c610085f18c7a4a3ada907f4e1d354678"
+    },
+    {
+      "path": "verification/affine-point-reuse-02/RuntimeContinuation.md",
+      "bytes": 5678,
+      "git_blob": "31a5fc1c743da347fef4410f10b489ad25b980ec",
+      "sha256": "41a3f03a721764e450237e509cfc4b3ce68ac0980d0d71f33055aec200d251ce"
+    },
+    {
+      "path": "verification/affine-point-reuse-02/StaticApiReview.md",
+      "bytes": 3735,
+      "git_blob": "70390b85b6ef25ee888fe2effc2b961b53b4021c",
+      "sha256": "a7b0b674edf0353cf1e0cb98fe5e624478d2ad6731f218f5ec92a6c000dabd58"
+    },
+    {
+      "path": "verification/affine-point-reuse-02/preparation-baseline.json",
+      "bytes": 3016,
+      "git_blob": "30ee8e5fd510eb956da4101175f2edb254a1037f",
+      "sha256": "a4c5905a57fcbd34926e38f1185187d05f8ddcec728a0205523b54cb8ee285f6"
+    },
+    {
+      "path": "verification/affine-point-reuse-02/records.json",
+      "bytes": 26605,
+      "git_blob": "cb2675647b1ee97fc462e2408468a3814b31bdd7",
+      "sha256": "ffc448c63d02a69b8f2f43cbe0cddc229763200ea4f6d049ad0ec4326ee94b2e"
+    },
+    {
+      "path": "verification/affine-point-reuse-02/verify_affine_runtime_under_lease.py.txt",
+      "bytes": 12123,
+      "git_blob": "dcf9dba4f179c4cce9a07f011adcc844f0b29f08",
+      "sha256": "5251805bde1940f2eb6b685926e04b22251e3e363995083dd4b5ad270caaa610"
+    }
+  ],
+  "nonself_total_bytes": 124893
+}

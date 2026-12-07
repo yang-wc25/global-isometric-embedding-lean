@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Check the frozen A1 mirror before its first native command; print one JSON result.
+
+Root keeps the named existing lease idle throughout. This checker never takes a
+lock, submits a command, activates links, writes a receipt, or retries. If the
+holder launches it as a child, --lock-fd also verifies the inherited descriptor.
+The label-only mode checks the lease journal; the controller observes ownership.
+"""
+import sys
+sys.dont_write_bytecode = True
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+
+
+WORK = Path("/workspace/scratch/378bf485b28d")
+INTAKE = WORK / "intake"
+REPO = WORK / "repo"
+MIRROR = Path("/tmp/tb01-affine-runtime-01")
+LOCK = Path("/workspace/shared/critical-lean-build.lock")
+DEV_INO = (65040, 934756)
+RUNNER = "799480b30b8c3c82d633bffd18c225927a3e242de6ac66c2310f8b6a4bb0aa91"
+ACTIVATION = "2d08f4746cc890b182e4b175d4d65d8b5c49136d0881e1dc49731ad08689a59e"
+PREPARE_SCRIPT = "f97506eca3368d501be576caea0ae1963ffa7dc989c02a50e3f314239c3ca6b0"
+ACTIVATE_SCRIPT = "a498a040dde75b66bf61d85a19059f92b388999c357bc9d4cb9a88d6fcbe6370"
+READY = "0a0b566a96a1617d0f7f180403be918ba8cc792a76ee84325056a697c1065e70"
+PACKED = "15ec2cc05f4c9c69dd70fa9df4186141faf303ff4b5aea74578a78af3cb7abfb"
+UNPACKED = "2baef6c1add6ad8691ce6cbf1e728523f7bd97e9b5389f3478b995b06d8fdba6"
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(str(reason))
+
+
+def exact(path, digest):
+    require(path.is_file() and not path.is_symlink(), path)
+    data = path.read_bytes()
+    require(hashlib.sha256(data).hexdigest() == digest, path)
+    return data
+
+
+def reviewed_helpers(name, digest):
+    # Execute only the verified definitions, without their __main__ entry point.
+    path = INTAKE / name
+    scope = {"__name__": "affine_guard_helpers", "__file__": str(path)}
+    exec(compile(exact(path, digest), str(path), "exec"), scope)
+    return scope
+
+
+def current_lease(label, fd):
+    require(re.fullmatch(r"affine-projection-lease-[0-9]+", label), "invalid lease label")
+    path = WORK / "native-logs" / (label + ".json")
+    require(path.is_file() and not path.is_symlink(), path)
+    raw = path.read_bytes()
+    record = json.loads(raw)
+    require(record["label"] == label and record["runner_sha256"] == RUNNER, "lease identity")
+    require(record["state"] == "IDLE_WITH_LOCK" and not record["commands"]
+            and "current_command" not in record, "first pre-native idle lease required")
+    require((record["lock_device"], record["lock_inode"]) == DEV_INO, "lease lock identity")
+    require(record["private_runtime"] == str(MIRROR)
+            and record["activation_receipt_sha256"] == ACTIVATION, "lease activation binding")
+    expected_env = {
+        "XDG_CACHE_HOME": str(MIRROR / "cache/xdg"),
+        "MATHLIB_CACHE_DIR": str(MIRROR / "cache/mathlib"),
+        "LAKE_CACHE_DIR": str(MIRROR / "cache/lake"),
+        "LAKE_ARTIFACT_CACHE": "false", "LAKE_RESTORE_ARTIFACTS": "false",
+        "LAKE_NO_CACHE": "true", "GIT_OPTIONAL_LOCKS": "0",
+    }
+    require(record["private_cache_environment"] == expected_env, "lease environment")
+    observed = [LOCK.stat()]
+    if fd is not None:
+        observed.append(os.fstat(fd))
+    require(all((st.st_dev, st.st_ino) == DEV_INO for st in observed), "lock stat")
+    return raw
+
+
+def check_files(plan, helpers):
+    rows = plan["files"]
+    expected_files = set(rows) | {"READY.json", "preparation.json.gz"}
+    expected_files.update("packages/" + p + "/.git/objects/info/alternates" for p in plan["pins"])
+    seen = set()
+    for parent, directories, files in os.walk(MIRROR, followlinks=False):
+        for name in directories:
+            require(not (Path(parent) / name).is_symlink(), Path(parent) / name)
+        seen.update(str((Path(parent) / name).relative_to(MIRROR)) for name in files)
+    require(seen == expected_files, "mirror file set differs: " + str(sorted(seen ^ expected_files)[:10]))
+    require(not any(".ltar" in Path(name).suffixes for name in seen), "unexpected archive")
+    counts = Counter()
+    sizes = Counter()
+    for name, item in rows.items():
+        dst, src = MIRROR / name, Path(item["src"])
+        action, expected = item["action"], item["source"]
+        st = dst.lstat()
+        require([stat.S_IFMT(st.st_mode), stat.S_IMODE(st.st_mode), st.st_size,
+                 st.st_mtime_ns, st.st_blocks * 512] == item["private_lstat"], dst)
+        require(helpers["file_info"](src) == expected, src)
+        if action == "link-output":
+            require(src.resolve(strict=True) == src and expected["type"] == "regular"
+                    and dst.is_symlink() and os.readlink(dst) == str(src)
+                    and os.path.samefile(src, dst), dst)
+        elif action == "copy":
+            require(dst.is_file() and not dst.is_symlink() and not os.path.samefile(src, dst)
+                    and helpers["file_info"](dst) == expected, dst)
+        else:
+            require(action == "tracked-link" and name == "packages/batteries/docs/README.md"
+                    and expected["target"] == "../README.md" and dst.resolve(strict=True).is_relative_to(MIRROR)
+                    and helpers["file_info"](dst) == expected, dst)
+        counts[action] += 1
+        sizes[action] += expected["size"]
+    require(counts == {"copy": 35603, "link-output": 18788, "tracked-link": 1}, counts)
+    return {"actual_leaves": len(seen), "records": len(rows), "actions": dict(counts),
+            "recorded_bytes_by_action": dict(sizes)}
+
+
+def check_groups(plan, roles):
+    seeds, missing, files = plan["seeded_modules"], plan["unseeded_modules"], plan["files"]
+    require(len(seeds) == 2684 and len(missing) == 7, "seven-role group counts")
+    links = set()
+    for name, row in seeds.items():
+        stem = name.replace(".", "/")
+        base = "packages/" + row["package"] + "/.lake/build/"
+        paths = [base + directory + "/" + stem + suffix for directory, suffix in roles]
+        trace_path = base + "lib/lean/" + stem + ".trace"
+        outputs = json.loads((MIRROR / trace_path).read_bytes())["outputs"]
+        require(row["required_mask"] == 127 and outputs["m"] is True, name)
+        hashes = [outputs["o"][0], outputs["i"], outputs["c"], outputs["o"][1],
+                  outputs["o"][2], outputs["rs"], outputs["r"]]
+        for path, expected in zip(paths, hashes, strict=True):
+            require(files[path]["action"] == "link-output" and files[path + ".hash"]["action"] == "copy"
+                    and (MIRROR / (path + ".hash")).read_text().strip() == expected.split(".", 1)[0], path)
+        links.update(paths)
+    require(links == {k for k, v in files.items() if v["action"] == "link-output"}, "link roles")
+    for name, row in missing.items():
+        build = MIRROR / "packages" / row["owner"] / ".lake/build"
+        for directory in ("ir", "lib/lean"):
+            stem = build / directory / name.replace(".", "/")
+            require(not any(stem.parent.glob(stem.name + ".*")), "expected unseeded module " + name)
+    return {"complete_groups": len(seeds), "unseeded_groups": sorted(missing)}
+
+
+def verify(label, fd):
+    lease = current_lease(label, fd)
+    pre = reviewed_helpers("prepare_affine_runtime.py", PREPARE_SCRIPT)
+    act = reviewed_helpers("activate_affine_runtime.py", ACTIVATE_SCRIPT)
+    exact(INTAKE / "native_lease_affine_projection.py", RUNNER)
+    active = json.loads(exact(INTAKE / "affine-point-runtime-activation.json", ACTIVATION))
+    require(active["state"] == "ACTIVE_VERIFIED" and active["runtime_root"] == str(MIRROR), "activation")
+    require(MIRROR.resolve(strict=True) == MIRROR and not os.path.lexists(MIRROR / "PREPARING"), MIRROR)
+    ready = json.loads(exact(MIRROR / "READY.json", READY))
+    raw = gzip.decompress(exact(MIRROR / "preparation.json.gz", PACKED))
+    require(hashlib.sha256(raw).hexdigest() == ready["receipt_sha256"] == UNPACKED, "preparation receipt")
+    plan = json.loads(raw)
+    for value in plan["recommended_subprocess_environment"].values():
+        if value.startswith("/"):
+            cache = Path(value)
+            require(cache.is_relative_to(MIRROR) and cache.is_dir()
+                    and cache.resolve(strict=True) == cache, cache)
+    frozen = {k: exact(INTAKE / k, h) for k, h in plan["frozen_intake_sha256"].items()}
+    inventory = json.loads(frozen["affine-point-mathlib-mirror-inventory.json"])
+    preflight = json.loads(frozen["affine-point-native-preflight-reuse.json"])
+    require(set(inventory["unavailable_modules"]) == set(plan["unseeded_modules"]), "unseeded names")
+    tc = preflight["toolchain"]
+    require(Path(tc["symlink"]).resolve(strict=True) == Path(tc["resolved"]), "toolchain link")
+    expected = [v for v in tc.values() if isinstance(v, dict) and "sha256" in v]
+    backend = inventory["module_completeness"]["backend"]
+    require(backend["hasLLVMBackend"] is False, "unexpected backend")
+    expected += [backend["lean_extern_at"], backend["shared_object"]]
+    for entry in expected:
+        obs = pre["file_info"](Path(entry["path"]))
+        require((obs["sha"], obs["size"]) == (entry["sha256"], entry["bytes"])
+                and obs["git"] == entry.get("git", obs["git"]), entry["path"])
+    sources = act["repository_guard"]()
+    require(sources == active["source_guard_after"] == active["source_guard_before"], "project source/configuration")
+    pins = plan["pins"]
+    require(pins == active["pins"] and len(pins) == 10 and
+            {p.name for p in (REPO / ".lake/packages").iterdir()} == set(pins), "package set")
+    for pkg, rev in pins.items():
+        dest = MIRROR / "packages" / pkg
+        link = REPO / ".lake/packages" / pkg
+        act["private_package"](dest, pkg)
+        require(act["verify_link"](link, dest) == active["final_readback"][pkg]["link"], link)
+        act["git_guard"](link, rev)
+        act["git_guard"](act["SHARED"] / pkg, rev)
+    for donor in inventory["donors"]:
+        path = Path(donor["checkout"])
+        require(path.resolve(strict=True) == path and donor["head"] == pins["mathlib"], path)
+        if path != act["SHARED"] / "mathlib":
+            act["git_guard"](path, donor["head"])
+    objects = check_files(plan, pre)
+    groups = check_groups(plan, pre["RULES"])
+    for node in plan["closure_nodes"].values():
+        obs = pre["file_info"](Path(node["source"]))
+        require((obs["git"], obs["sha"]) == (node["git"], node["sha"]), node["source"])
+    require(current_lease(label, fd) == lease, "idle lease changed during readback")
+    space = os.statvfs(MIRROR)
+    return {"state": "FROZEN_INPUTS_VERIFIED", "lease": label, "fd_stat_checked": fd is not None,
+            "lease_receipt_sha256": hashlib.sha256(lease).hexdigest(), "activation_sha256": ACTIVATION,
+            "preparation_sha256": UNPACKED, "toolchain_records": len(expected), "package_pins": pins,
+            "mathlib_donor_checkouts": [d["checkout"] for d in inventory["donors"]],
+            "tmp_free_bytes_observed": space.f_bavail * space.f_frsize,
+            "sources": sources["source_count"], "configuration_files": len(sources["configuration"]),
+            "closure_source_count": len(plan["closure_nodes"]), **objects, **groups}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lease-label", required=True)
+    parser.add_argument("--lock-fd", type=int)
+    args = parser.parse_args()
+    start = datetime.now(timezone.utc).isoformat()
+    try:
+        result = verify(args.lease_label, args.lock_fd)
+        code = 0
+    except Exception as error:
+        result = {"state": "GUARD_FAILED", "lease": args.lease_label, "error": repr(error)}
+        code = 2
+    result.update(started_utc=start, finished_utc=datetime.now(timezone.utc).isoformat(),
+                  verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  independent_lock_attempts=0, native_commands=0)
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True), flush=True)
+    sys.exit(code)
