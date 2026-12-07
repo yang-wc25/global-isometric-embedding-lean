@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: all 22 canonical nodes in the expanded original ledger (20 original plus C-delegated SLQ1/SLQ2) have actual native target and named standard-axiom acceptance. The original 7 unused historical checks remain archived/uncompiled. Unconditional Theorem1 and the repository-wide build remain OPEN; continue actual physical-source/finite-grid consumption and only complementary unclaimed work.",
+  "proof_status": "Phase 2: 22 existing canonical nodes retain actual native target and named standard-axiom acceptance. The C-delegated MaterialTargetJets complete degree-zero producer is newly claimed with frozen interfaces and dependencies; no implementation/build acceptance yet. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -2861,6 +2861,49 @@
         "full_type_printed": true,
         "current_canonical_source_matches": true
       }
+    },
+    {
+      "id": "T3.09.MTJ1",
+      "parent": "Q02/Q03 actual degree-zero normal mean; same physical residual into normal source prices",
+      "file": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean",
+      "public_name": "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor",
+      "public_exports": [
+        "CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand",
+        "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor",
+        "CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor"
+      ],
+      "dependencies": [
+        "CriticalEmbedding.Convergence.integerFeedbackStressRead and integerFeedbackStressRead_product",
+        "CriticalEmbedding.Endpoint.NormalMeanChart.nativeSlotMap_injective and readGlobalMeanTensor_slot",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorField, chartTensorField_apply, originalResidual smoothness and scalar identities",
+        "CriticalEmbedding.Convergence.ForcingJet.linear",
+        "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_diagonal_rows and table_native",
+        "CriticalEmbedding.Endpoint.materialIntegral_smooth",
+        "CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_eq_nativeIntegral and difference_native_budget",
+        "CriticalEmbedding.Endpoint.materialNormalSourcePrices",
+        "CriticalEmbedding.Convergence.originalTransferDemand and the original residual on the unchanged physical map"
+      ],
+      "status": "delegated and claimed; exact interface and dependency graph frozen before canonical implementation; native execution pending",
+      "delegation_comment": 7488264113,
+      "claim_comment": 7488359831,
+      "phase1_boundary_comment": 7488050299,
+      "canonical_file_present": false,
+      "quantifiers": {
+        "fixed_reader": "D.stress; same D, e and tensor T; identity at every native point",
+        "observations": "Taylor degree is 0; observation derivative order N is arbitrary and v is the same actual positive width",
+        "physical_normalization": "OriginalTransferDemand uses the original map Fn, which need not equal the comparison map F in D. Preserve h^-1*(amplitude^2)^-1 exactly once.",
+        "source_price": "G, pol, volume, table, history 0 and T unchanged; buy source fee before later v<=1 and C_T; add ||integerFeedbackStressRead D.stress||*C_T",
+        "normal_position": "Same MaterialNormalSourcePrices constructor, mask, frame, strength-bearing row conditioning and physical residual; no new kernel or image hypothesis."
+      },
+      "ownership_limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work.",
+      "remaining_obligations": [
+        "Implement and natively build all exports on the original Issue2 service",
+        "Upstream supplies actual coefficients, original residual tensor prices, and original frame/cut/conditioning inputs",
+        "PrescribedMetricTarget and whole repository build remain OPEN"
+      ]
     }
   ],
   "additional_claims": [
@@ -2894,6 +2937,20 @@
         "T3.09.SLQ2"
       ],
       "limits": "No other C/B paths; existing physical grid choice, native source measure and spatial jet producers remain with their owners."
+    },
+    {
+      "id": "T3.09.MTJ",
+      "scope": [
+        "CriticalEmbedding/Endpoint/MaterialTargetJets.lean"
+      ],
+      "delegated_by": "C",
+      "delegation_comment": 7488264113,
+      "phase1_boundary_comment": 7488050299,
+      "claim_comment": 7488359831,
+      "nodes": [
+        "T3.09.MTJ1"
+      ],
+      "limits": "Only the C-delegated new MaterialTargetJets.lean path plus this window's existing ledger documents. Do not modify C/B source files or repeat their positive-degree/whole-B quadrature work."
     }
   ],
   "candidate_source_archive": {
@@ -2948,9 +3005,9 @@
     "theorem1": "OPEN"
   },
   "canonical_acceptance_rollup": {
-    "canonical_nodes": 22,
+    "canonical_nodes": 23,
     "historical_standalone_checks": 7,
-    "total_claimed_nodes": 29,
+    "total_claimed_nodes": 30,
     "scope": "Original 27-node ledger plus the two explicitly delegated canonical spatial quadrature nodes in the same Endpoint/SpatialLatticeQuadrature.lean module; no other team's paths.",
     "latest_gate": {
       "source_commit": "44b9a54eb00adf4431d78494e56e207bf065e869",
@@ -3005,6 +3062,15 @@
       "pending_mainline_nodes": 0,
       "historical_unused_checks": 7,
       "issue": 7486421245
+    },
+    "accepted_canonical_nodes": 22,
+    "pending_canonical_nodes": 1,
+    "material_target_scope": {
+      "node": "T3.09.MTJ1",
+      "delegation_comment": 7488264113,
+      "claim_comment": 7488359831,
+      "status": "delegated and claimed; exact interface and dependency graph frozen before canonical implementation; native execution pending",
+      "path": "CriticalEmbedding/Endpoint/MaterialTargetJets.lean"
     }
   }
 }

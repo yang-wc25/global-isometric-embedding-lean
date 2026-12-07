@@ -398,3 +398,51 @@ The earlier 534-line scalar section remains intact. The accepted 683-line file a
 The original request temporarily had no visible terminal comment or run directory. The read-only check and the later actual recovery are recorded in [7487225182](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7487225182). The original request was not reissued. The later receipt closes that request; no earlier source is assigned its result.
 
 All 22 canonical nodes now have actual target and named standard-axiom acceptance in this expanded 29-node ledger. The original seven unused historical standalone checks remain archived and uncompiled. This is a component milestone. C's original physical source, same finite grid, pointwise omitted-field vanishing and actual uniform L1 prices still have to be consumed in the global proof. The unrelated Gaussian L2 density node Q01.05a was checked and remains assigned to original Correction owner 8; no Correction source is changed by this window. Any delegated analytic substep must first have an explicit nonconflicting boundary. The unconditional Theorem 1 and whole repository build remain OPEN, and work continues.
+
+## MTJ1 — same residual tensor into the degree-zero physical mean
+
+C explicitly delegated only `CriticalEmbedding/Endpoint/MaterialTargetJets.lean` in
+[Issue 3 comment 7488264113](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7488264113).
+The earlier reuse/boundary record is
+[7488050299](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7488050299);
+the independent claim is
+[7488359831](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/3#issuecomment-7488359831).
+No other C/B path is part of this claim.
+
+The exact dependency chain is now frozen: the original `chartTensorField e T.val`
+and its symmetry identify the complete `D.readGlobalMeanTensor T` with the
+existing `integerFeedbackStressRead D.stress`; `ForcingJet.linear` transfers
+the actual tensor budget to every observation order; the same degree-zero
+diagonal integral and `difference_native_budget` produce the actual mean
+difference; the existing `materialNormalSourcePrices` consumes those exact
+target fields. C's positive-degree source prices and full Banach spatial
+quadrature remain with C.
+
+The planned canonical exports are:
+
+- `CriticalEmbedding.Endpoint.NormalMeanChart.readGlobalMeanTensor_eq_fixedStressRead`
+- `CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_forcingJet_of_chartTensor`
+- `CriticalEmbedding.Endpoint.NormalMeanChart.zeroGrade_originalTransferDemand`
+- `CriticalEmbedding.Endpoint.MaterialPrimaryTable.difference_zero_budget_of_chartTensor`
+- `CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zero_difference_price_of_chartTensor`
+- `CriticalEmbedding.Endpoint.materialNormalSourcePrices_of_chartTensor`
+
+Here Taylor degree zero is independent of the arbitrary observation order
+`N`. A bound for the same tensor at the same width `v` pays
+`‖integerFeedbackStressRead D.stress‖ * C_T`. The Gaussian source fee is
+chosen before later `v ≤ 1` and `C_T`; its original `volume`, angular
+law, signed coefficients, `table` and `history 0` are preserved.
+
+For the actual metric residual, use `originalTransferDemand g Fn amplitude h`.
+Its exact factor is `h⁻¹ * (amplitude^2)⁻¹`; pay its absolute value once when
+starting from the undivided original residual, and do not pay it again when
+the input table is already normalized. The original map `Fn` is independent
+of the comparison map `F` underlying `D`. No equality between these maps,
+new image premise, normalized source measure, or selected replacement tensor
+is introduced.
+
+This is the phase-one interface/ownership record only. The module has not
+yet been published or natively executed. All 22 earlier accepted canonical
+nodes remain accepted and frozen; the ledger now has 23 canonical nodes
+(22 accepted, one pending) and the same seven archived historical checks.
+The unconditional `PrescribedMetricTarget` and full `lake build` remain open.
