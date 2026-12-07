@@ -1,3 +1,4 @@
+import CriticalEmbedding.NewBatch10.FirstJetRegularZeros
 import CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
 import CriticalEmbedding.Incidence.JointJetFamily
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -267,5 +268,156 @@ theorem exists_relative_submersive_spacetime_jet_family
       obtain ⟨hu, hd, hs⟩ := spatialAtlasJetAt A V c w.2 hwc (enc a).1
       exact relativeChartJetAt enc a w (fun b y ↦ U b (e.symm y)) (F₀ ∘ pull) hbase
         η (hη.differentiable (by simp) w.1) heta hu hd hs
+
+open MeasureTheory in
+/-- A single parameter gives transversality to every sheet in a countable family,
+at every spacetime mark where the cutoff is active and the sheet is defined. -/
+theorem exists_relative_transverse_spacetime_family
+    {E H M Y Z ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [Countable ι] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (F₀ : ℝ × M → Y) (h₀ : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, Y) ∞ F₀)
+    (η : ℝ → ℝ) (hη : ContDiff ℝ ∞ η)
+    (U : ι → Set Y) (hU : ∀ i, IsOpen (U i)) (ρ : ι → Y → Z)
+    (hρ : ∀ i, ContDiffOn ℝ ∞ (ρ i) (U i))
+    (hsub : ∀ i y, y ∈ U i → Function.Surjective (fderiv ℝ (ρ i) y)) :
+    ∃ (p : ℕ) (F : (Fin p → ℝ) → ℝ → M → Y),
+      ContMDiff ((𝓘(ℝ, Fin p → ℝ)).prod ((𝓘(ℝ, ℝ)).prod I)) 𝓘(ℝ, Y) ∞
+        (fun v : (Fin p → ℝ) × (ℝ × M) ↦ F v.1 v.2.1 v.2.2) ∧
+      (∀ t x, F 0 t x = F₀ (t, x)) ∧
+      (∀ a t, η t = 0 → ∀ x, F a t x = F₀ (t, x)) ∧
+      ∀ᵐ a : (Fin p → ℝ) ∂volume, ∀ (i : ι) (t : ℝ) (x : M), η t ≠ 0 →
+        F a t x ∈ U i → ρ i (F a t x) = 0 →
+        Function.Surjective (mvfderiv ((𝓘(ℝ, ℝ)).prod I)
+          (fun q : ℝ × M ↦ ρ i (F a q.1 q.2)) (t, x)) := by
+  classical
+  obtain ⟨p, F, hF, hzero, hfixed, hjets⟩ :=
+    exists_relative_submersive_spacetime_jet_family F₀ h₀ η hη
+  refine ⟨p, F, hF, hzero, hfixed, ?_⟩
+  let P := Fin p → ℝ
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let Good (i : ι) (c : M) (a : P) := ∀ (t : ℝ) (x : M), x ∈ (extChartAt I c).source →
+    η t ≠ 0 → F a t x ∈ U i → ρ i (F a t x) = 0 →
+    Function.Surjective (mvfderiv Im (fun q : ℝ × M ↦ ρ i (F a q.1 q.2)) (t, x))
+  have hlocal (i : ι) (c : M) : ∀ᵐ a : P ∂volume, Good i c a := by
+    let e := extChartAt I c
+    let W : Set (ℝ × E) := Set.univ ×ˢ e.target
+    let D : Set (P × (ℝ × E)) := Set.univ ×ˢ W
+    let k (w : ℝ × E) : ℝ × M := (w.1, e.symm w.2)
+    let Fc (a : P) (w : ℝ × E) := F a w.1 (e.symm w.2)
+    let val (v : P × (ℝ × E)) := Fc v.1 v.2
+    let J (v : P × (ℝ × E)) := (val v, fderiv ℝ (Fc v.1) v.2)
+    have hJ : ContDiffOn ℝ ∞ J D := (hjets c).1
+    have hW : IsOpen W := isOpen_univ.prod (isOpen_extChartAt_target (I := I) c)
+    have hD : IsOpen D := isOpen_univ.prod hW
+    let active : Set (P × (ℝ × E)) := {v | η v.2.1 ≠ 0}
+    let S := (D ∩ val ⁻¹' U i) ∩ active
+    have hact : IsOpen active :=
+      isOpen_ne_fun (hη.continuous.comp (continuous_fst.comp continuous_snd)) continuous_const
+    have hS : IsOpen S := (hJ.fst.continuousOn.isOpen_inter_preimage hD (hU i)).inter hact
+    have hreg := ae_surjective_fderiv_comp_at_zero_of_firstJet_submersion
+      S hS (U i) (hU i) Fc (hJ.mono (fun {_} hv ↦ hv.1.1)) (ρ i) (hρ i)
+      (fun _ hv ↦ hv.1.2) (hsub i)
+      (fun a w hw _ _ ↦ (hjets c).2 w hw.1.1.2.2 hw.2 a)
+    have hkOn : ContMDiffOn 𝓘(ℝ, ℝ × E) Im ∞ k W := by
+      have ht : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) ∞ (Prod.fst : ℝ × E → ℝ) W :=
+        contDiff_fst.contMDiff.contMDiffOn
+      have hx : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, E) ∞ (Prod.snd : ℝ × E → E) W :=
+        contDiff_snd.contMDiff.contMDiffOn
+      exact ht.prodMk ((contMDiffOn_extChartAt_symm (I := I) c).comp hx (fun hw ↦ hw.2))
+    filter_upwards [hreg] with a ha
+    intro t x hx heta hmem hz
+    let w : ℝ × E := (t, e x)
+    have hw : w ∈ W := ⟨mem_univ _, e.map_source hx⟩
+    have hkw : k w = (t, x) := Prod.ext rfl (e.left_inv hx)
+    have hval : Fc a w = F a t x := congrArg (fun q : ℝ × M ↦ F a q.1 q.2) hkw
+    have hs : (a, w) ∈ S := ⟨⟨⟨mem_univ _, hw⟩, hval.symm ▸ hmem⟩, heta⟩
+    have hδ := ha w hs ((congrArg (ρ i) hval).trans hz)
+    let Fa (q : ℝ × M) := F a q.1 q.2
+    let G := ρ i ∘ Fa
+    have hchart : Function.Surjective (fderiv ℝ (G ∘ k) w) := hδ
+    have hFa : ContMDiff Im 𝓘(ℝ, Y) ∞ Fa := by
+      have hslice : ContMDiff Im ((𝓘(ℝ, P)).prod Im) ∞ (fun q : ℝ × M ↦ (a, q)) :=
+        contMDiff_const.prodMk contMDiff_id
+      exact hF.comp hslice
+    have hy : Fa (k w) ∈ U i := hval.symm ▸ hmem
+    have hr : MDifferentiableAt 𝓘(ℝ, Y) 𝓘(ℝ, Z) (ρ i) (Fa (k w)) :=
+      (((hρ i).contDiffAt ((hU i).mem_nhds hy)).differentiableAt (by simp)).mdifferentiableAt
+    have hG : MDifferentiableAt Im 𝓘(ℝ, Z) G (k w) :=
+      hr.comp (k w) (hFa.mdifferentiableAt (by simp))
+    have hk : MDifferentiableAt 𝓘(ℝ, ℝ × E) Im k w :=
+      (hkOn.contMDiffAt (hW.mem_nhds hw)).mdifferentiableAt (by simp)
+    have hcomp : Function.Surjective (mvfderiv 𝓘(ℝ, ℝ × E) (G ∘ k) w) := by
+      rw [mvfderiv_eq_fderiv]
+      exact hchart.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) w).surjective
+    rw [mvfderiv_comp w hG hk] at hcomp
+    have hm : Function.Surjective (mvfderiv Im G (k w)) := by
+      intro z
+      obtain ⟨v, hv⟩ := hcomp z
+      exact ⟨mfderiv 𝓘(ℝ, ℝ × E) Im k w v, hv⟩
+    rw [hkw] at hm
+    exact hm
+  obtain ⟨C, _, hcover⟩ := (isCompact_univ : IsCompact (Set.univ : Set M)).elim_nhds_subcover
+    (fun c : M ↦ (extChartAt I c).source) (fun x _ ↦ extChartAt_source_mem_nhds (I := I) x)
+  have hall : ∀ᵐ a : P ∂volume, ∀ j : ι × ↥C, Good j.1 (j.2 : M) a :=
+    ae_all_iff.mpr (fun j ↦ hlocal j.1 j.2)
+  filter_upwards [hall] with a ha
+  intro i t x heta hmem hz
+  obtain ⟨c, hc, hx⟩ := Set.mem_iUnion₂.mp (hcover (Set.mem_univ x))
+  exact ha (i, ⟨c, hc⟩) t x hx heta hmem hz
+
+/-- Choose a single smooth homotopy. At times where the weight vanishes,
+regularity of the background spatial slice suffices for spacetime transversality. -/
+theorem exists_relative_transverse_spacetime_map
+    {E H M Y Z ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [Countable ι] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+    (F₀ : ℝ × M → Y) (h₀ : ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, Y) ∞ F₀)
+    (η : ℝ → ℝ) (hη : ContDiff ℝ ∞ η)
+    (U : ι → Set Y) (hU : ∀ i, IsOpen (U i)) (ρ : ι → Y → Z)
+    (hρ : ∀ i, ContDiffOn ℝ ∞ (ρ i) (U i))
+    (hsub : ∀ i y, y ∈ U i → Function.Surjective (fderiv ℝ (ρ i) y))
+    (T : Set ℝ)
+    (hfixedreg : ∀ (i : ι) (t : ℝ) (x : M), t ∈ T → η t = 0 →
+      F₀ (t, x) ∈ U i → ρ i (F₀ (t, x)) = 0 →
+      Function.Surjective (mvfderiv I (fun y : M ↦ ρ i (F₀ (t, y))) x)) :
+    ∃ G : ℝ × M → Y, ContMDiff ((𝓘(ℝ, ℝ)).prod I) 𝓘(ℝ, Y) ∞ G ∧
+      (∀ t, η t = 0 → ∀ x, G (t, x) = F₀ (t, x)) ∧
+      ∀ (i : ι) (t : ℝ) (x : M), t ∈ T → G (t, x) ∈ U i → ρ i (G (t, x)) = 0 →
+        Function.Surjective (mvfderiv ((𝓘(ℝ, ℝ)).prod I) (fun q ↦ ρ i (G q)) (t, x)) := by
+  classical
+  obtain ⟨p, F, hF, _, hfixed, hAE⟩ :=
+    exists_relative_transverse_spacetime_family F₀ h₀ η hη U hU ρ hρ hsub
+  obtain ⟨a, ha⟩ := Filter.Eventually.exists hAE
+  let Im := (𝓘(ℝ, ℝ)).prod I
+  let G (q : ℝ × M) := F a q.1 q.2
+  have hs : ContMDiff Im ((𝓘(ℝ, Fin p → ℝ)).prod Im) ∞ (fun q : ℝ × M ↦ (a, q)) :=
+    contMDiff_const.prodMk contMDiff_id
+  have hG : ContMDiff Im 𝓘(ℝ, Y) ∞ G := hF.comp hs
+  refine ⟨G, hG, hfixed a, ?_⟩
+  intro i t x ht hmem hz
+  by_cases heta : η t = 0
+  · let k (y : M) : ℝ × M := (t, y)
+    have hk : ContMDiff I Im ∞ k := contMDiff_const.prodMk contMDiff_id
+    have hval : G (t, x) = F₀ (t, x) := hfixed a t heta x
+    have hbg := hfixedreg i t x ht heta (hval ▸ hmem) ((congrArg (ρ i) hval).symm.trans hz)
+    have heq : (ρ i ∘ G) ∘ k = fun y : M ↦ ρ i (F₀ (t, y)) :=
+      funext fun y ↦ congrArg (ρ i) (hfixed a t heta y)
+    have hcomp : Function.Surjective (mvfderiv I ((ρ i ∘ G) ∘ k) x) := by
+      rw [heq]
+      exact hbg
+    have hr : MDifferentiableAt 𝓘(ℝ, Y) 𝓘(ℝ, Z) (ρ i) (G (k x)) :=
+      (((hρ i).contDiffAt ((hU i).mem_nhds hmem)).differentiableAt (by simp)).mdifferentiableAt
+    have hread : MDifferentiableAt Im 𝓘(ℝ, Z) (ρ i ∘ G) (k x) :=
+      hr.comp (k x) (hG.mdifferentiableAt (by simp))
+    rw [mvfderiv_comp x hread (hk.mdifferentiableAt (by simp))] at hcomp
+    intro z
+    obtain ⟨v, hv⟩ := hcomp z
+    exact ⟨mfderiv I Im k x v, hv⟩
+  · exact ha i t x heta hmem hz
 
 end CriticalEmbedding.NewBatch10
