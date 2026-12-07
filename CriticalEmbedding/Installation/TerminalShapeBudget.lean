@@ -483,7 +483,7 @@ variable {sN sD : ℕ} {sReg sOrd sRes sAx sMode sSite : Type*}
 variable [Fintype sReg]
 local notation "Xₐ" => E sN
 local notation "Vₐ" => E sD
-variable {sW : Xₐ → Type*} [∀ x, NormedAddCommGroup (sW x)]
+variable {sW : EuclideanSpace ℝ (Fin sN) → Type*} [∀ x, NormedAddCommGroup (sW x)]
   [∀ x, InnerProductSpace ℝ (sW x)] [∀ x, CompleteSpace (sW x)]
 
 /-- The two material derivatives multiply the true acceleration. The weak
