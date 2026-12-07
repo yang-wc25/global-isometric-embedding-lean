@@ -1,0 +1,101 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T17:57:15Z",
+  "commit_sha": "07523d2dd46e8757410d1489382659dd019a60ee",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 21,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.NativeSelectedMeanCoefficients",
+    "CriticalEmbedding.Endpoint.NativeMeanGraphSelection",
+    "CriticalEmbedding.Endpoint.NativeInstallationEntry",
+    "CriticalEmbedding.Endpoint.NativeOriginalCubature"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.weight_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.coefficient_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.selected_same",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.exists_zeroMean_geometry_prices_of_unit",
+    "CriticalEmbedding.Endpoint.exists_nativeMean_signed_window",
+    "CriticalEmbedding.Endpoint.exists_nativeMean_signed_ball",
+    "CriticalEmbedding.Endpoint.NormalMeanChart.restrictDomain_projectMean",
+    "CriticalEmbedding.Endpoint.PhysicalMeanCover.restrictDomain_selected",
+    "CriticalEmbedding.Endpoint.exists_selectedLabelGeometry_of_native_graph",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_compact_native_reserve",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_native_positive_intensity",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_compact_native_selection_prices",
+    "CriticalEmbedding.Endpoint.SpatialGaussianFamily.SelectedLabelGeometry.exists_native_selection_control",
+    "CriticalEmbedding.Endpoint.native_terminal_finite_installation",
+    "CriticalEmbedding.Endpoint.actual_h2_graph_strictly_short",
+    "CriticalEmbedding.Endpoint.native_window_two_slot_purchase",
+    "CriticalEmbedding.Endpoint.native_window_entry_balance",
+    "CriticalEmbedding.Endpoint.native_initial_correction_ball",
+    "CriticalEmbedding.Endpoint.native_installed_correction_entry",
+    "CriticalEmbedding.Endpoint.absolute_native_installed_history",
+    "CriticalEmbedding.Endpoint.native_four_part_entry_receipt",
+    "CriticalEmbedding.Endpoint.native_last_material_share",
+    "CriticalEmbedding.Endpoint.exists_compact_probability_rule_injective",
+    "CriticalEmbedding.Endpoint.exists_compact_probability_rule",
+    "CriticalEmbedding.Endpoint.originalCubatureSlots_eq",
+    "CriticalEmbedding.Endpoint.exists_original_degree_cubature",
+    "CriticalEmbedding.Endpoint.OriginalFiberPolynomialReading.pushforward",
+    "CriticalEmbedding.Endpoint.exists_native_site_cubature",
+    "CriticalEmbedding.Endpoint.OrdinaryAngularSection.cubatureLatticeMetric_of_scalar",
+    "CriticalEmbedding.Endpoint.exists_original_ordinary_cubature"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/NativeSelectedMeanCoefficients.lean": {
+      "bytes": 22381,
+      "git_blob_sha": "4363c83415aa02d6cac0723c4391ffa5ddaa3aba"
+    },
+    "CriticalEmbedding/Endpoint/NativeMeanGraphSelection.lean": {
+      "bytes": 18858,
+      "git_blob_sha": "0c4b8e098dba4dcb74464d217558f3f9115bcade"
+    },
+    "CriticalEmbedding/Endpoint/NativeInstallationEntry.lean": {
+      "bytes": 58724,
+      "git_blob_sha": "7c5a4d55896a65a5dab5cf30cb8612ea0d16b3de"
+    },
+    "CriticalEmbedding/Endpoint/NativeOriginalCubature.lean": {
+      "bytes": 28492,
+      "git_blob_sha": "91e7312a4fcbab67f38544b0f7186082abcb2065"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.NativeSelectedMeanCoefficients CriticalEmbedding.Endpoint.NativeMeanGraphSelection CriticalEmbedding.Endpoint.NativeInstallationEntry CriticalEmbedding.Endpoint.NativeOriginalCubature",
+      "exit_code": 1,
+      "duration_sec": 365.95,
+      "output_bytes": 1441510
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 385.04
+}
