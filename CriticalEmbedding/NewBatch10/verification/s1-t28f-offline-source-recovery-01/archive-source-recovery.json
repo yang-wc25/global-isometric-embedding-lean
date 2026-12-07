@@ -1,0 +1,56 @@
+{
+  "schema": "B10.S1.T28F.offline-source-recovery.v1",
+  "observed_utc": "2026-12-07 02:19:18 UTC",
+  "scope": "Exact restoration of already-published source text in V8; no filesystem recovery, no Python, no Lean/Lake, no mounts or locks.",
+  "publication": "f9bd2b3e53d4e63a5055f1b2f4feda16f0c40669",
+  "archive_path": "CriticalEmbedding/NewBatch10/verification/independent-t29-preparation-01/t29-complete-preparation-records.json.gz",
+  "archive": {
+    "compressed": {
+      "bytes": 830423,
+      "git_sha": "79ae43fb5ad34b88ddbc615fd96e21dbdaa462a9",
+      "sha256": "8a1dc8a9735f48b6c25098ff7bf752fc35c63bbe5a4b9ffcd163ac061ef8cee4"
+    },
+    "decompressed": {
+      "bytes": 2825815,
+      "git_sha": "2795482c1ee72e0f2f86066e92b175c60c304a59",
+      "sha256": "757da5031f1eee827618841dd9aba3b5cbd39859be0ea85aa6f7d5a07b0e942c"
+    },
+    "crc32": "e0052c88",
+    "blocks": 42
+  },
+  "published_manifest": {
+    "bytes": 27783,
+    "git_sha": "f0cd017966f37209ad84d13ab7371430e5bb136b",
+    "sha256": "c926f97fe0c1d2d2aac5391a1b136ed53346e285612ab5f771589e2f9d36777b"
+  },
+  "members_checked": 60,
+  "member_bytes": 2603796,
+  "member_checks": "Every record's bytes, Git blob SHA-1 and SHA-256 matched both the decoded record and the freshly read published manifest. UTF-8 reencoding matched the complete raw archive.",
+  "ancestor_path": "runtime-restoration-01/t29_independent_control_01a.py",
+  "ancestor": {
+    "bytes": 71252,
+    "git_sha": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+    "sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a"
+  },
+  "ancestor_blob_created": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+  "decoder": {
+    "bytes": 6671,
+    "git_sha": "90414127df7cabc62850e544c45a63b0526fab86",
+    "sha256": "c687f8d25a3bc22eb866bec01b740e51a9c2682d644fe6551352d05c43c64882"
+  },
+  "first_comparison_rejected": {
+    "reason": "Inherited compacted summary contained an invalid 41-digit raw Git transcription. CRC32, byte count and SHA-256 already matched; no archive was accepted until a fresh fixed-commit manifest GET confirmed the actual 40-digit Git identity.",
+    "actual_git": "2795482c1ee72e0f2f86066e92b175c60c304a59"
+  },
+  "runtime_probe": {
+    "process_started": false,
+    "result": "CreateProcess failed before process creation: exec-server websocket HTTP 502. No file state or lock state inferred."
+  },
+  "acceptance": {
+    "B10": 107,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_S1_session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  }
+}

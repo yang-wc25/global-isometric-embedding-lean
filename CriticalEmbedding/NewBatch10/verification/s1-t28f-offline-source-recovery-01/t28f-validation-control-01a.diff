@@ -1,0 +1,139 @@
+--- t28f_validation_control_01.py
++++ t28f_validation_control_01a.py
+@@ -579,9 +579,10 @@
+     global S,D,L,T,layout,source_files
+     read_base_inputs()
+     require(spec['protocol']==SPEC_PROTOCOL and spec.get('stage')=='T28F' and
+-            type(spec['strict_timeout_seconds']) is int and spec['strict_timeout_seconds']>0,'wrong protocol or limits')
++            type(spec['strict_timeout_seconds']) is int and spec['strict_timeout_seconds']==120 and
++            type(spec['timeout_seconds']) is int and spec['timeout_seconds']==600,'wrong protocol or 120/600 time limits')
+     require(E.resolve(strict=True)==E and E.stat().st_uid==os.geteuid() and stat.S_IMODE(E.stat().st_mode)==0o700,E)
+-    require(HERE_SCRIPT==E/'t28f_validation_control_01.py','wrong controller location')
++    require(HERE_SCRIPT==E/'t28f_validation_control_01a.py','wrong controller location')
+     read_fixed(R/'t29_independent_control_01a.py',BASE_DETAIL_SHA)
+     S,D,L,T=(t28f_mod(k)for k in ('S','D','L','T'))
+     D.V=D.defs('v1');D.C=C
+@@ -825,6 +826,55 @@
+     out=role/NB/(name+'.olean') if idx in (2,3,4) else None
+     if out:require(not os.path.lexists(out),out)
+     return args+(['-o',out] if out else [])+[H/NB/(name+'.lean')],H,env,out
++def object_ref(path):
++    data,_,st=C.read(path)
++    require(data and stat.S_ISREG(st[5]),path)
++    return dict(path=str(path),device=st[0],inode=st[1],mode=oct(stat.S_IMODE(st[5])),**git_id(data))
++
++def direct_lineage(commands,idx,resolved):
++    prior=2 if idx==3 else 4
++    require(idx in (3,5,6),'not an import of the fresh direct P')
++    output=commands[prior]['direct_artifact']
++    actual=resolved['CriticalEmbedding.NewBatch10.MvPolynomialEval']['object']
++    wanted=(A if idx==3 else I)/NB/'MvPolynomialEval.olean'
++    require(output==actual and actual['path']==str(wanted),('direct P producer/consumer',STEPS[idx],actual,output))
++    return dict(producer_gate=prior+1,consumer_gate=idx+1,object=actual)
++
++def formal_resolution(*,built):
++    # The workspace puts package library/bin dirs before the inherited toolchain search.
++    # Excluding a competing root is independent of the internal order of the ten dependencies.
++    mod='CriticalEmbedding.NewBatch10.MvPolynomialEval'
++    def absent(path):
++        require(path.parent.resolve(strict=False)==path.parent and not os.path.lexists(path),('formal shadow or alias',path))
++        return str(path)
++    configs={};lib_exclusions={};bin_exclusions={}
++    for package,src,build in [('project',REPO,LAKE/'build')]+[(k,LAKE/'packages'/k,buildpoint(k)) for k in sorted(pins)]:
++        options=[src/n for n in ('lakefile.lean','lakefile.toml') if (src/n).is_file()]
++        require(len(options)==1,(package,'unique registered config'))
++        path=options[0];data=C.read(path)[0];configs[package]=dict(path=str(path),**git_id(data))
++        # The complete frozen configurations use Lake's default package folders.
++        require(not re.search(rb'\b(?:buildDir|leanLibDir|binDir)\b',data),(package,'configured search folders need a new review'))
++        if package!='project':
++            lib=build/'lib/lean'
++            lib_exclusions[package]=[absent(lib/'CriticalEmbedding'),absent(lib/'CriticalEmbedding.olean')]
++        bin_exclusions[package]=absent(build/'bin/lean')
++    require(len(lib_exclusions)==10 and len(bin_exclusions)==11 and
++            'LEAN_PATH' not in native_env() and native_env()['PATH'].split(os.pathsep)[0]==str(B.BIN),'effective search context')
++    compiler=object_ref(B.BIN/'lean')
++    require(compiler['sha256']=='bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38'
++            and os.access(B.BIN/'lean',os.X_OK),'pinned G10 executable')
++    rel=C.artifact_rel(mod,'olean');logical=LAKE/'build'/rel;physical=TCTX/'project/build'/rel
++    if built:
++        actual=object_ref(logical);owned=object_ref(physical)
++        require(os.path.samefile(logical,physical) and
++                {k:v for k,v in actual.items() if k!='path'}=={k:v for k,v in owned.items() if k!='path'},
++                ('formal P does not resolve to this generation',actual,owned))
++    else:
++        absent(logical);absent(physical);actual=owned=None
++    return dict(configs=configs,excluded_module_roots=lib_exclusions,excluded_executables=bin_exclusions,
++                compiler=compiler,project_library=str(LAKE/'build/lib/lean'),formal_P=actual,owned_P=owned)
++
++
+ def direct_resolve(idx,paths):
+     role=A if idx in (2,3) else I
+     mods=(['Mathlib.Algebra.MvPolynomial.PDeriv','Mathlib.Analysis.Calculus.FDeriv.Mul','Mathlib.Analysis.Complex.Basic']
+@@ -835,7 +885,7 @@
+         winning=next((r for r in roots if (r/prefix).is_dir() or (r/(prefix+'.olean')).is_file()),None)
+         wanted=role if prefix=='CriticalEmbedding' else buildpoint('mathlib')/'lib/lean'
+         require(winning==wanted,('root shadow',mod,winning,wanted));path=wanted/P.rel_module(mod,'.olean')
+-        result[mod]=dict(path=str(path),root=str(wanted),**git_id(C.read(path)[0]))
++        result[mod]=dict(root=str(wanted),object=object_ref(path))
+     return result
+ def text_record(idx,stdout,stderr,code):
+     if idx==0:
+@@ -874,8 +924,15 @@
+     return T.verify_fresh_pair(*obs,reviewed_public_proof_sha256=reviewhash)
+ def record_command(worker,state,idx,paths):
+     step=STEPS[idx];argv,cwd,env,outfile=command_spec(idx,paths);argv=list(map(str,argv))
+-    item=dict(step=step,argv=argv,cwd=str(cwd),env=env,started=False,exit_code=None,capacity=capacity())
++    timeout=spec['timeout_seconds'] if idx>=7 else spec['strict_timeout_seconds']
++    item=dict(step=step,argv=argv,cwd=str(cwd),env=env,started=False,exit_code=None,timeout_seconds=timeout,capacity=capacity())
+     if idx in range(2,7):item['direct_resolution']=direct_resolve(idx,paths)
++    if idx in (3,5,6):item['direct_lineage']=direct_lineage(state['commands'],idx,item['direct_resolution'])
++    if idx in (7,8,9):
++        item['formal_resolution']=formal_resolution(built=idx!=7)
++        if idx!=7:
++            p=state['records']['official_after_explicit'][PFILES[0]]['files']['olean']
++            require(C.digest_fields(item['formal_resolution']['formal_P'])==p,'formal P differs from explicit Lake output')
+     state['commands'].append(item);write_json(worker/'state.json',state,True)
+     require(item['capacity']['admissible'],'resource gate');so=worker/(step+'.stdout');se=worker/(step+'.stderr')
+     try:
+@@ -884,7 +941,7 @@
+             child=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=fout,stderr=ferr,start_new_session=False,close_fds=True)
+             item.update(started=True,pid=child.pid,pgid=os.getpgid(child.pid),started_utc=now())
+             write_json(worker/'state.json',state,True)
+-            item['exit_code']=child.wait(timeout=spec['timeout_seconds'] if idx in (7,8) else spec['strict_timeout_seconds'])
++            item['exit_code']=child.wait(timeout=timeout)
+             require(item['exit_code']==0,f'{step} failed: {item["exit_code"]}')
+             os.fsync(fout.fileno());os.fsync(ferr.fileno())
+         data=so.read_bytes();err=se.read_bytes()
+@@ -892,7 +949,9 @@
+         item['parsed']=text_record(idx,data,err,item['exit_code'])
+         if outfile:
+             raw,_,st=C.read(outfile);require(raw and st[7]==1 and st[6]==os.geteuid(),outfile)
+-            item['direct_artifact']=dict(path=str(outfile),**git_id(raw))
++            item['direct_artifact']=object_ref(outfile)
++            require(C.digest_fields(item['direct_artifact'])==git_id(raw) and
++                    (item['direct_artifact']['device'],item['direct_artifact']['inode'])==st[:2],('direct output changed',outfile))
+         write_json(worker/'state.json',state,True);return item
+     except BaseException as exc:abort_worker(worker,state,exc)
+ def guarded_results(native,run,records):
+@@ -905,8 +964,20 @@
+             p=w/(STEPS[i]+'.'+k);require(p==Path(c[k]['path']),p)
+             raw=read_fixed(p,c[k]['sha256']);require(git_id(raw)==C.digest_fields(c[k]),p);data.append(raw)
+         require(text_record(i,*data,c['exit_code'])==c['parsed'],('reparse',i))
++    cmds=native['commands'];paths=[Path(p) for p in records['source']['actual_direct_roots']]
++    require([c['timeout_seconds'] for c in cmds]==[120]*7+[600]*3,'wrong gate time limits')
++    for i in (3,5,6):
++        resolved=direct_resolve(i,paths)
++        require(resolved==cmds[i]['direct_resolution'] and
++                direct_lineage(cmds,i,resolved)==cmds[i]['direct_lineage'],('POST direct P chain',i+1))
++    current=formal_resolution(built=True)
++    require(current==cmds[8]['formal_resolution']==cmds[9]['formal_resolution'],'POST formal executable or P resolution differs')
++    pre=cmds[7]['formal_resolution']
++    require(pre==dict(current,formal_P=None,owned_P=None) and
++            C.digest_fields(current['formal_P'])==records['official_after_explicit'][PFILES[0]]['files']['olean'],
++            'POST differs from pre-Lake search exclusions or explicit family')
+     for a,b in ((2,4),(3,5)):
+-        require(native['commands'][a]['parsed']==native['commands'][b]['parsed'],'parallel direct P/Q mismatch')
++        require(cmds[a]['parsed']==cmds[b]['parsed'],'parallel direct P/Q mismatch')
+     require(query_pair(native['commands'],w,final=True)==records['query_pair'],'J 7/10 evidence changed')
+ 
+ 

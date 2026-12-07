@@ -1,0 +1,28 @@
+{
+  "schema": "B10.T29.timeout-attribution-correction.v1",
+  "observed_utc": "2026-12-07 02:48:08 UTC",
+  "source": "Exact historical file recovered from the complete published archive, after all sixty member hashes were checked against a fresh fixed-commit manifest.",
+  "archived_path": "runtime-restoration-01/t29-control-01a-freeze.json",
+  "identity": {
+    "bytes": 2069,
+    "git_sha": "bcb95bf12559c4c8e380bd70bb680c69d35fccab",
+    "sha256": "2ececb5461417151401c8915f0b3743a2f92553d95541a6a65d9beeaf295c6ec"
+  },
+  "actual_historical_values": {
+    "strict_timeout_seconds": 900,
+    "timeout_seconds": 1800,
+    "wrapper_timeout_seconds": 4200
+  },
+  "correction": "Earlier coordinator messages conflated T28F's 120/600-second limits with T29. The actual historical T29 frozen spec uses 900/1800, with wrapper 4200. T29 01b correctly keeps the original parameterized gate selection; it does not enforce 120/600. No T29 payload has run under the mistaken verbal attribution.",
+  "independent_ticket_note": "The source-only ticket preserves its original conditional wording about 120/600. This correction does not edit that historical ticket.",
+  "next_spec": "A fresh T29 01b spec must explicitly bind its chosen values. Preserve historical 900/1800/4200 unless a separately recorded decision changes them. No new spec or native round is asserted here.",
+  "unchanged": {
+    "T28F_strict": 120,
+    "T28F_formal": 600,
+    "T29_prior_native_exit": 72,
+    "T29_prior_native_commands": 0,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "B10": 107
+  }
+}

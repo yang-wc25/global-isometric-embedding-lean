@@ -1,0 +1,24 @@
+
+section
+set_option pp.privateNames true
+set_option pp.fullNames true
+set_option pp.universes true
+set_option pp.deepTerms true
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+
+#print sig ScalarEndpointSourceReview.small_holder_on_ball
+#print sig ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor
+#print sig ScalarEndpointSourceReview.compact_small_holder_bound
+#print sig ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint
+end
+
+section
+set_option pp.all false
+set_option pp.universes false
+
+#print axioms ScalarEndpointSourceReview.small_holder_on_ball
+#print axioms ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor
+#print axioms ScalarEndpointSourceReview.compact_small_holder_bound
+#print axioms ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint
+end

@@ -1,0 +1,56 @@
+{
+  "schema": "B10.T29.origin-provenance.root-text-review.v1",
+  "decision": "PASS_SOURCE_TEXT_PENDING_NEW_PHYSICAL_PRE",
+  "utc": "2026-12-07 02:55:20 UTC",
+  "old": {
+    "bytes": 71252,
+    "git_sha": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+    "sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a"
+  },
+  "candidate": {
+    "bytes": 77223,
+    "git_sha": "4e133d85bbe876b8413cb11e98c3c84ac4b7d8ff",
+    "sha256": "6ffd71987329e0c63602d8f114ba931225695eaf17d854a6fc3d1132693ce097"
+  },
+  "diff": {
+    "bytes": 12140,
+    "git_sha": "80f82d773b291009c6a1e1d532c2700f5ed358f3",
+    "sha256": "3a386ae40b11b0444861c6a18980fcad1f8ce58cc156b3791694b09d1aa6d0c2"
+  },
+  "hunks": 10,
+  "method": "Exact old source came from the verified 60-member published archive. Root decoded the author's bounded 2380-character packet, independently applied all ten hunks with old/new coordinate checks and read the complete changed code in context. The dedicated independent reviewer fetched both complete immutable blobs.",
+  "unchanged": [
+    "Twelve original commands and original theorem/query statements.",
+    "Four direct one-olean outputs and two formal legacy seven-file families.",
+    "Parameterized G1-G8 strict and G9-G12 formal timeout selection.",
+    "All previous receipts, labels, source copies, package pins, original lock identities and the busy-72 observation."
+  ],
+  "additions": [
+    "Direct P path/device/inode/mode/content identities bind G3 to G4 and G5 to G6/G7/G8.",
+    "Actual frozen pre-Lake search records require P absence, eleven default configs, ten module-root exclusions, eleven bin/lean exclusions and the pinned compiler.",
+    "G9 records actual owned legacy families and numeric P identity immediately after successful completion. G10, G11, G12 and separate RO POST must match.",
+    "New driver path, origin_revision=01b and t29-01b-* labels prevent consumption of old round evidence."
+  ],
+  "timeouts": {
+    "historical_spec": {
+      "bytes": 2069,
+      "git_sha": "bcb95bf12559c4c8e380bd70bb680c69d35fccab",
+      "sha256": "2ececb5461417151401c8915f0b3743a2f92553d95541a6a65d9beeaf295c6ec"
+    },
+    "strict": 900,
+    "formal": 1800,
+    "wrapper": 4200,
+    "driver_enforces": "Positive parameters, not these numeric constants. A new actual spec must bind its limits."
+  },
+  "pending": [
+    "Candidate not written to the original filesystem or parsed/executed by Python.",
+    "A new actual 01b freeze and independent PRE must be obtained before a new native decision.",
+    "Old native-01 remains busy exit 72 with zero Lean commands. No re-execution or automatic retry was performed."
+  ],
+  "actual_native_runs": 0,
+  "new_public_names": 0,
+  "B10": 107,
+  "T29": "UNACCEPTED",
+  "S1": "UNACCEPTED",
+  "Theorem1": "OPEN"
+}

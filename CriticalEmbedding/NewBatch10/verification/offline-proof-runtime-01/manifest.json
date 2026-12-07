@@ -1,0 +1,413 @@
+{
+  "schema": "B10.offline-proof-and-runtime-source-package.v1",
+  "prepared_utc": "2026-12-07 02:57:40 UTC",
+  "existing_claim_scope": "CriticalEmbedding/NewBatch10/",
+  "original_direct_agents": [
+    "definitions_bridge",
+    "theorem_proof",
+    "independent_audit"
+  ],
+  "reference_main_at_preparation": "2ca603ab9d1cd65b0b87389a1f0700065d2da32a",
+  "unchanged_existing_owned_tree": "a2445212a6d95e3cf73422905242cee09509672e",
+  "root_coordination": {
+    "COORDINATION": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+    "DEPENDENCY_GRAPH": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+    "root_AGENTS_at_14e": "actual HTTP 404",
+    "issue_comments_read": 976,
+    "last_read_comment": 7469904271
+  },
+  "publication": "Prepared immutable content; actual commit/ref and full POST belong to later separate records.",
+  "statuses": {
+    "B10_historical": 107,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "old_S1_session_86928": "UNKNOWN",
+    "Theorem1": "OPEN",
+    "new_Lean_commands": 0,
+    "new_public_names": 0,
+    "new_readonly_preflights": 0
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 5067,
+      "git_sha": "9659c7d3f1a6db00d2b60762df8d4e3cb8073fc9",
+      "sha256": "22588a591f69945632c7c7e45b8fa2951425bff29b534fa7e6855ebb66625748",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/README.md",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t29_independent_control_01a.py",
+      "bytes": 71252,
+      "git_sha": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+      "sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t29_independent_control_01a.py",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t29_independent_readonly_pre_01.py",
+      "bytes": 10420,
+      "git_sha": "b9658d80c1c02b8f10a3bb4b2e1b5281b09e80da",
+      "sha256": "58ca39377cac71695641637bce670d957635aeb5834566d68593a31d2dc121c0",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t29_independent_readonly_pre_01.py",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t28f_validation_control_01.py",
+      "bytes": 69291,
+      "git_sha": "fdcf5c3b87d605b1c19164ea46322cb08d6c02f0",
+      "sha256": "16be1d9f2f6e9335f4871ff6c581c387a80e5ce1663e53e7933e97c3e2eb20df",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t28f_validation_control_01.py",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t28f_validation_control_01a.py",
+      "bytes": 74017,
+      "git_sha": "9f1048b1ce3ba8b0031bb5478c51be36d0a6f5bd",
+      "sha256": "0aff3391b98df93f6e7d672a392a57fda12df46caef9e3d6917eb0e972f2fa84",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t28f_validation_control_01a.py",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t28f-validation-control-01a.diff",
+      "bytes": 9356,
+      "git_sha": "ac1414c321cbd4a11968fde1f799087f592e2a71",
+      "sha256": "d5e7d3596266e7a29e7eee4915de7eb73fcbc541c1c798bc7a66a16928e5f14a",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t28f-validation-control-01a.diff",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "archive-source-recovery.json",
+      "bytes": 2527,
+      "git_sha": "14e353363c3bf71eb4865a4fdb103e4a095e476b",
+      "sha256": "f95874767bd899c8b99c2335c895bcce5b2a57de2e587b7fef84bcb86c4cba7f",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/archive-source-recovery.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "t28f-source-reconstruction.json",
+      "bytes": 2516,
+      "git_sha": "6075fd4962f150fe23336cf7b6702b813d4e24c8",
+      "sha256": "e2d482874031d880cadc54d97a085f2273e83eadd0383c4f18cd495e693ea912",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/t28f-source-reconstruction.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "root-full-text-review.json",
+      "bytes": 5197,
+      "git_sha": "f4c70bb2ff344a8339023c208ba2f7cbb183d726",
+      "sha256": "aa44d8201721fb1a190e827c96b0aa4ed8fbc5fa96de3760ae7bb2cb5eba7670",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/root-full-text-review.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "independent-full-text-review.original.json",
+      "bytes": 2045,
+      "git_sha": "9ab93b63e9ec214c446e980b846d8055687fd5ef",
+      "sha256": "a9867d68e5d2e2eb39d0b06710b806fb57e4248c7e25643026fc3c5e90b3f1f4",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/independent-full-text-review.original.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "independent-full-text-review.corrected.json",
+      "bytes": 2053,
+      "git_sha": "7d75b61447f8b3b1084fbd74dd23faa2ecaa476d",
+      "sha256": "c13d5eacdd5eac5332840df427cee9ba5622ebcd1c51f8f6ae7f7bc52a69830b",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/independent-full-text-review.corrected.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "independent-review-correction.json",
+      "bytes": 1095,
+      "git_sha": "2d3aaac31c6d91dbab42b36d93d576d246208fce",
+      "sha256": "474941abf0ff71f3737a57dd1590c908e7b30f1e2ea1eb1a33991fb366c1485d",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/independent-review-correction.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "issue-7469528321.md",
+      "bytes": 17894,
+      "git_sha": "0ad910e068dd4560bf65ec68a8a73c808537fba6",
+      "sha256": "082539d48c4e9d5e8072ee331cfd61d6e72e646d47e5a18f7398009a8f733d0d",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/issue-7469528321.md",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "issue-7469528321-independent-readback.json",
+      "bytes": 1119,
+      "git_sha": "9ab5e35df62d536d9fc8b7f49a05f4f14d05b0d3",
+      "sha256": "d8b59cf5c1f1f60058c36b318c5669928dc990c26ee60e10fabcbf5bafbdb38f",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/issue-7469528321-independent-readback.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "transmitted-patch-review.json",
+      "bytes": 1727,
+      "git_sha": "d7ab295ce833ea5e9cad7ac1a9de4f68b8603497",
+      "sha256": "b46e3c043c897873291a8ad9101e33cac3b83ab9bfc7f951e2eaef10903252d4",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/transmitted-patch-review.json",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "gzip-decoder-body.js.txt",
+      "bytes": 6671,
+      "git_sha": "90414127df7cabc62850e544c45a63b0526fab86",
+      "sha256": "c687f8d25a3bc22eb866bec01b740e51a9c2682d644fe6551352d05c43c64882",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/gzip-decoder-body.js.txt",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "reconstruction-decoder.function.js.txt",
+      "bytes": 929,
+      "git_sha": "0a33c7e159c301cc77bb9272d421ee7c42c1a25d",
+      "sha256": "d2c61fa16a59e2b6278c318d466b2e44561c8855c8b3be4afe9c2783627c91fb",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/reconstruction-decoder.function.js.txt",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "reconstruction-packet.base64",
+      "bytes": 8744,
+      "git_sha": "6ebbafdbb7593f1446e119e97112eefd9d6d09f3",
+      "sha256": "d453304d4a9ecaf99ce28a8e3dfd4a8d7901f039627058f6d0af3851990f493b",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/reconstruction-packet.base64",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "unified-patch-body.js.txt",
+      "bytes": 1641,
+      "git_sha": "ca2c24cd61fd51a0e53199fb273446cf32efa790",
+      "sha256": "d01f2967c33f8339cf0e44d893eed6611ce4ed7948d03817f5f8186f86e6950b",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-offline-source-recovery-01/unified-patch-body.js.txt",
+      "group": "exact-source-recovery"
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/README.md",
+      "group": "T29-source-correction",
+      "bytes": 2311,
+      "git_sha": "0fd07166c535cf95c93d65a117db1669fac1911e",
+      "sha256": "a961217ed12386660ad69f097a1ed38081ae56e96c006c6b81d749a403f69319"
+    },
+    {
+      "name": "t29_independent_control_01b.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/t29_independent_control_01b.py",
+      "group": "T29-source-correction",
+      "bytes": 77223,
+      "git_sha": "4e133d85bbe876b8413cb11e98c3c84ac4b7d8ff",
+      "sha256": "6ffd71987329e0c63602d8f114ba931225695eaf17d854a6fc3d1132693ce097"
+    },
+    {
+      "name": "t29-01a-to-01b.diff",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/t29-01a-to-01b.diff",
+      "group": "T29-source-correction",
+      "bytes": 12140,
+      "git_sha": "80f82d773b291009c6a1e1d532c2700f5ed358f3",
+      "sha256": "3a386ae40b11b0444861c6a18980fcad1f8ce58cc156b3791694b09d1aa6d0c2"
+    },
+    {
+      "name": "reconstruction-packet.base64",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/reconstruction-packet.base64",
+      "group": "T29-source-correction",
+      "bytes": 2380,
+      "git_sha": "a7708ab0ed6b837d9eb26d52a76e57424b15e742",
+      "sha256": "821929245bcf4adbf27553ad6dc3b6cdfc1fb2cd141d32a47d54b96371b9c027"
+    },
+    {
+      "name": "reconstruction-decoder.function.js.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/reconstruction-decoder.function.js.txt",
+      "group": "T29-source-correction",
+      "bytes": 929,
+      "git_sha": "8dba481f14ea9a5faa9aa79d1d74eb00b297aa3d",
+      "sha256": "f9844e0913dc5705eeb6cabdd2bf0097ee0f721cce1419fcd6d3aca4c8fd563a"
+    },
+    {
+      "name": "historical-t29-control-01a-freeze.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/historical-t29-control-01a-freeze.json",
+      "group": "T29-source-correction",
+      "bytes": 2069,
+      "git_sha": "bcb95bf12559c4c8e380bd70bb680c69d35fccab",
+      "sha256": "2ececb5461417151401c8915f0b3743a2f92553d95541a6a65d9beeaf295c6ec"
+    },
+    {
+      "name": "timeout-attribution-correction.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/timeout-attribution-correction.json",
+      "group": "T29-source-correction",
+      "bytes": 1569,
+      "git_sha": "6d1ad8b828c794cfc0501570ecbabd717e309604",
+      "sha256": "e1bbdad42ecaeaeef8786439e60915a5b5f73f6a0e5e34380e32caa9e984ea0c"
+    },
+    {
+      "name": "timeout-independent-addendum.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/timeout-independent-addendum.json",
+      "group": "T29-source-correction",
+      "bytes": 543,
+      "git_sha": "3922395969a086aaa83d5f39ff0ec1332ba60363",
+      "sha256": "4061cc3fbd38d700d45bde837c1957f82f9ab4cc549f42202b0ac604c3ae9c4e"
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/root-source-review.json",
+      "group": "T29-source-correction",
+      "bytes": 2795,
+      "git_sha": "bb935ce6ae7b649e1a147285c0993490e1d1512b",
+      "sha256": "0546fb19273fe4bd83ee3b159d8e64ca4e3e5e9febbd2a86091f4ada807e9fc6"
+    },
+    {
+      "name": "independent-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/t29-origin-provenance-01/independent-source-review.json",
+      "group": "T29-source-correction",
+      "bytes": 1919,
+      "git_sha": "f7166154175ff6b7d79530f2fc79f2fffcc8b6cd",
+      "sha256": "c08ec756cc5edbf2f296f0875e9d58d064ee2a86c6df6bf56a3866d5bd886c38"
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/README.md",
+      "group": "independent-readonly-reader",
+      "bytes": 1826,
+      "git_sha": "f135313cd86ebdc22cbdff1937cf11f848a46211",
+      "sha256": "b7513409636944825978d3f326ad1b37dee3fa014446519cae664024c9693577"
+    },
+    {
+      "name": "t28f_independent_readonly_pre_01.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/t28f_independent_readonly_pre_01.py",
+      "group": "independent-readonly-reader",
+      "bytes": 16687,
+      "git_sha": "cf008bff40c3dad033614ac5fcf46c809fcbc6b9",
+      "sha256": "c28a645f1dcdda627685e6610e11451ae13d50252fb1158ff4ccb0812594e452"
+    },
+    {
+      "name": "t28f_independent_readonly_pre_01a.py",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/t28f_independent_readonly_pre_01a.py",
+      "group": "independent-readonly-reader",
+      "bytes": 17414,
+      "git_sha": "01b905ff684c2c31667b4150a254d0ac7aab14f5",
+      "sha256": "450d15986054cf6ac538a13c378d7c8de83745184cea11b980d9c2c519b45f22"
+    },
+    {
+      "name": "unique-literal-edits-01-to-01a.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/unique-literal-edits-01-to-01a.json",
+      "group": "independent-readonly-reader",
+      "bytes": 2258,
+      "git_sha": "ca6e10292c475cb0a57ca808f89a5b5c5ba913d5",
+      "sha256": "361b70c91771cbad0110bcbd459fd0fb6a371798b3f6c69be06d8cc94c96c975"
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/root-source-review.json",
+      "group": "independent-readonly-reader",
+      "bytes": 2329,
+      "git_sha": "5ecceea4207dc0be3f054c92c8757c4f042d9974",
+      "sha256": "b5ae5bc7dfc423afda4893f7fc33fd96cca4adc97b8975c4f2f0f936986354eb"
+    },
+    {
+      "name": "cross-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/s1-t28f-independent-reader-01/cross-source-review.json",
+      "group": "independent-readonly-reader",
+      "bytes": 945,
+      "git_sha": "a360e14ba15c9bd870cd2cc5d07b5e9e381ba32d",
+      "sha256": "b2e34383651ea908a1b7c69b7be8c44230058ec8e08216e46e41c485d82b5c48"
+    },
+    {
+      "name": "ScalarTwiceFlat-01.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/ScalarTwiceFlat-01.lean.txt",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 7997,
+      "git_sha": "ca2ee71d95d994e57bbdd71e8e87c72a8d8623d8",
+      "sha256": "4b3c61be7c524262a814e27fda9c669495ea7282fc08e44ea065359a8ca53385"
+    },
+    {
+      "name": "ScalarTwiceFlat-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/ScalarTwiceFlat-02.lean.txt",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 7807,
+      "git_sha": "39947ad14cd2010e7fe3c719827974dcbdeea0ec",
+      "sha256": "6cf17bbab66381c34373f77d68da732e9036ebbea97b026c5fefc54e73f9c8ed"
+    },
+    {
+      "name": "ScalarTwiceFlatAudit-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/ScalarTwiceFlatAudit-02.lean.txt",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 8615,
+      "git_sha": "a26e5b332db13ec7ae4c3488ed7d1288ef057fa6",
+      "sha256": "aed38e820312bb4dc9a82b3b54ce48b5798195c4441f91334ea8fb2669f7bdd5"
+    },
+    {
+      "name": "query-tail-02.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/query-tail-02.lean.txt",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 808,
+      "git_sha": "fda5469741cd816d401d8e5cac1add0497dc7e22",
+      "sha256": "8042d218ba7913bca5d08faeb462d8f68b94de5dd768c61edff00e8fa071779e"
+    },
+    {
+      "name": "01-to-02.diff",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/01-to-02.diff",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 1209,
+      "git_sha": "cf09e2611e8d7f37272b676c5655176b3836b1e5",
+      "sha256": "f3211668516bb437288a5dc6140808ffcd8e556ca403b1921030bbf16a7aac4b"
+    },
+    {
+      "name": "SourceHandoff-01.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/SourceHandoff-01.md",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 5969,
+      "git_sha": "39b17818d7ae9c6c378be5bcd406324b6f43f3d3",
+      "sha256": "b10194b3e6cf5093883355b59dc794a6eb5e415a1406203cddb4a7751b39caed"
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/README.md",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 1799,
+      "git_sha": "3f228aeb37b95e88f2c58cc6a685c9ff18e5a149",
+      "sha256": "c845c09f119a296d70ff95a7309b93b728940620813c26bedd62216a215afe9c"
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/root-source-review.json",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 7944,
+      "git_sha": "649c1dcb1bdba371692fcb2f0da74c03d79e3c9d",
+      "sha256": "00e31f08018b975f7be93136ba8b08ca22b82d5fc474708cae801e250b2fe54e"
+    },
+    {
+      "name": "independent-source-review-01.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/independent-source-review-01.json",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 918,
+      "git_sha": "03a011796b056222a9b825c4c075d29737229125",
+      "sha256": "03bef555006c18493d75ed7f3e3b8332368ad83fe0ccac5584e946baa0a8ca5c"
+    },
+    {
+      "name": "independent-source-review-02.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/independent-source-review-02.json",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 920,
+      "git_sha": "78746a8d3c6fc5da1a46fcc096a60ea7d6f4f9fa",
+      "sha256": "56103b23b9d84e354cdbb17a6e0500c0448c687a80c3e73e9c144d4b90d175a6"
+    },
+    {
+      "name": "QueryContract.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/twice-flat-endpoint-source-01/QueryContract.md",
+      "group": "scalar-C2-source-candidate",
+      "bytes": 1930,
+      "git_sha": "ef49f753779286d3e9a1dc069d6feca3a54c2df5",
+      "sha256": "84ab1a4d000d8db39f59711a239b83cdedd8834a578c5a53b2c6ddde456de57f"
+    },
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/offline-proof-runtime-01/README.md",
+      "group": "checkpoint-index",
+      "bytes": 3137,
+      "git_sha": "1fdad7a9b3ff2ce49234a036264aa404049f5843",
+      "sha256": "ee74538720afdbbbbcf9eb1553298b3cc31a7ea5977601e18cf05c2896729efd"
+    }
+  ],
+  "nonself_files": 47,
+  "nonself_bytes": 487951,
+  "files_including_manifest": 48,
+  "actual_payload_scope": "Only the complete text bodies identified above. Local runtime objects and the six physical stage originals are not claimed as freshly available.",
+  "unchanged": "All previous owned leaves, canonical Lean files, root controls, other owners' subtrees and historical receipts."
+}

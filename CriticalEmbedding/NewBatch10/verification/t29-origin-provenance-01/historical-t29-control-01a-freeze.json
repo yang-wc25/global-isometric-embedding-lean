@@ -1,0 +1,43 @@
+{
+  "budgets": {
+    "cow_bytes": 268435456,
+    "cow_inodes": 10000,
+    "log_bytes": 8388608,
+    "log_inodes": 256,
+    "rss_bytes": 1073741824,
+    "runtime_ram_floor_bytes": 268435456,
+    "runtime_tmp_floor_bytes": 134217728
+  },
+  "bwrap_sha256": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+  "driver_sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a",
+  "fix_post": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-independent-post.json",
+    "sha256": "ba6fa916e122b57057fc32681b2be293908ed6ee16b28994128834462f523652"
+  },
+  "fix_receipt": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-fix-03-apply/receipt.json",
+    "sha256": "9bc43cfc2b42e78db09c8ef8329ae063285f3ce86ed641267452a82d74b01c2a"
+  },
+  "layers_sha256": "ae50352da7969d4f267405cd6a801ae9d1c207af443da327651e078257f105f0",
+  "protocol": "independent-t29-v1",
+  "schema": "B10.T29.independent.control.v1a",
+  "snapshot": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/t29-source-apply-01/receipt.json",
+    "sha256": "ad3673c5e542b53c60edfde36aafe031d72483c66b31a00517bc612f5e2be077"
+  },
+  "snapshot_post": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/t29-snapshot-01a-independent-actual-post.json",
+    "sha256": "f0e0963d4ece9f88c2011337d271824c476d217d6b7d7c0d640b4589e5c6e34d"
+  },
+  "source_post": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-independent-post.json",
+    "sha256": "c77b5679e4063527e5a17ba901cedb7c8fbbcb7553bc1cfe115550ce147a8f40"
+  },
+  "strict_timeout_seconds": 900,
+  "supply": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261206-03/runtime-restoration-01/overlay-source-03-apply/receipt.json",
+    "sha256": "bc318a35c562abad6b3039a9464dc29160129bf598abe60679c55f00d082fc09"
+  },
+  "timeout_seconds": 1800,
+  "wrapper_timeout_seconds": 4200
+}

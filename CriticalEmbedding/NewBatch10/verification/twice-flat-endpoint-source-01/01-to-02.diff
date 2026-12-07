@@ -1,0 +1,25 @@
+--- ScalarTwiceFlat-01.lean.txt
++++ ScalarTwiceFlat-02.lean.txt
+@@ -1,5 +1,4 @@
+ -- UNCOMPILED SOURCE REVIEW ONLY
+ import GlobalEmbedding.Offline.TaylorAlongLine
+-import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+ import Mathlib.Topology.MetricSpace.HausdorffDimension
+ import Mathlib.Order.Disjointed
+@@ -145,11 +144,9 @@
+     exact compact_small_holder_bound hK ε
+       (fun _ ha ↦ small_holder_on_ball hf h₁ h₂ ε hε ha)
+-  apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume s f
+-  intro x _
+-  refine ⟨Metric.ball x 1, Metric.isOpen_ball, Metric.mem_ball_self zero_lt_one, ?_⟩
+-  have hsub : s ∩ Metric.ball x 1 ⊆ s ∩ Metric.closedBall x 1 :=
+-    fun _ hy ↦ ⟨hy.1, Metric.ball_subset_closedBall hy.2⟩
+-  exact measure_mono_null (Set.image_mono hsub)
+-    (hcompact (Metric.closedBall x 1) (isCompact_closedBall x 1))
++  calc
++    volume (f '' s) = volume (⋃ n : ℕ, f '' (s ∩ Metric.closedBall (0 : E) n)) := by
++      rw [← Set.image_iUnion, Metric.iUnion_inter_closedBall_nat]
++    _ = 0 := MeasureTheory.measure_iUnion_null fun n ↦
++      hcompact (Metric.closedBall (0 : E) n) (isCompact_closedBall _ _)
+ 
+ end ScalarEndpointSourceReview

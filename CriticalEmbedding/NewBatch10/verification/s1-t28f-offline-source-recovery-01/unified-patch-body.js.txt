@@ -1,0 +1,28 @@
+
+function applyUnified(original,patch) {
+ const split=s=>s.match(/[^\n]*\n|[^\n]+$/g)||[];
+ const source=split(original),lines=split(patch);
+ if(!lines[0]?.startsWith("--- ")||!lines[1]?.startsWith("+++ "))throw Error("missing unified file headers");
+ const output=[];let pos=0,index=2,hunks=0;
+ while(index<lines.length) {
+  const header=lines[index++],m=/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@[^\n]*\n?$/.exec(header);
+  if(!m)throw Error("invalid hunk header at "+index);
+  const oldStart=Number(m[1]),oldCount=m[2]===undefined?1:Number(m[2]),newStart=Number(m[3]),newCount=m[4]===undefined?1:Number(m[4]);
+  const anchor=oldCount?oldStart-1:oldStart;
+  if(anchor<pos||anchor>source.length)throw Error("invalid or overlapping old hunk coordinates");
+  while(pos<anchor)output.push(source[pos++]);
+  const newAnchor=newCount?newStart-1:newStart;if(output.length!==newAnchor)throw Error("new hunk coordinates mismatch");
+  let consumed=0,produced=0;
+  while(index<lines.length&&!lines[index].startsWith("@@ ")) {
+   const line=lines[index++],kind=line[0],body=line.slice(1);
+   if(kind===" "||kind==="-"){if(pos>=source.length||source[pos]!==body)throw Error("patch context mismatch at source "+(pos+1));pos++;consumed++;}
+   if(kind===" "||kind==="+"){output.push(body);produced++;}
+   if(kind!==" "&&kind!=="-"&&kind!=="+")throw Error("unsupported patch control line");
+  }
+  if(consumed!==oldCount||produced!==newCount)throw Error("hunk counts mismatch");
+  hunks++;
+ }
+ while(pos<source.length)output.push(source[pos++]);
+ return {text:output.join(""),hunks,oldLines:source.length,newLines:output.length};
+}
+return {applyUnified};

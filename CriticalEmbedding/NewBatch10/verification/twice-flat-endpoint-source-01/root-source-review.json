@@ -1,0 +1,205 @@
+{
+  "schema": "B10.twice-flat-endpoint.source-review.v1",
+  "decision": "MATHEMATICAL_AND_SOURCE_REVIEW_ONLY_UNCOMPILED",
+  "utc": "2026-12-07 02:55:20 UTC",
+  "candidate01": {
+    "bytes": 7997,
+    "git_sha": "ca2ee71d95d994e57bbdd71e8e87c72a8d8623d8",
+    "sha256": "4b3c61be7c524262a814e27fda9c669495ea7282fc08e44ea065359a8ca53385"
+  },
+  "candidate02": {
+    "bytes": 7807,
+    "git_sha": "39947ad14cd2010e7fe3c719827974dcbdeea0ec",
+    "sha256": "6cf17bbab66381c34373f77d68da732e9036ebbea97b026c5fefc54e73f9c8ed"
+  },
+  "audit02": {
+    "bytes": 8615,
+    "git_sha": "a26e5b332db13ec7ae4c3488ed7d1288ef057fa6",
+    "sha256": "aed38e820312bb4dc9a82b3b54ce48b5798195c4441f91334ea8fb2669f7bdd5"
+  },
+  "exact_contract": "Any two-dimensional real normed E; arbitrary s; f:E -> (Fin 1 -> Real); ambient ContDiffAt Real 2 at every s-point; actual fderiv and iteratedFDeriv 2 vanish on s; conclusion target volume of f''s equals zero.",
+  "dag": [
+    {
+      "node": "local-two-point-epsilon",
+      "inputs": [
+        "ambient C2 at each point of s",
+        "second derivative zero and continuous at that point",
+        "first derivative zero at each Taylor base"
+      ],
+      "result": "For each positive epsilon and each center in s, one convex ambient ball supplies HolderOnWith epsilon 2 on s intersect ball."
+    },
+    {
+      "node": "compact-measurable-cover",
+      "depends": [
+        "local-two-point-epsilon"
+      ],
+      "result": "For arbitrary compact K, disjoint only Borel ambient K-intersect-open pieces. Outer image subadditivity and source countable additivity give volume(f''(s intersect K)) <= epsilon * H^2(K)."
+    },
+    {
+      "node": "arbitrarily-small-factor",
+      "inputs": [
+        "M finite",
+        "A <= epsilon*M for every positive NNReal epsilon"
+      ],
+      "result": "A=0. First use epsilon=1 to establish A finite."
+    },
+    {
+      "node": "compact-null",
+      "depends": [
+        "compact-measurable-cover",
+        "arbitrarily-small-factor"
+      ],
+      "inputs": [
+        "finrank Real E=2",
+        "top-dimensional Hausdorff Haar instance"
+      ],
+      "result": "Every compact intersection has null image."
+    },
+    {
+      "node": "global-null",
+      "depends": [
+        "compact-null"
+      ],
+      "inputs": [
+        "closed balls of natural radius exhaust s",
+        "image commutes with union",
+        "countable unions of outer-null sets are null"
+      ],
+      "result": "Same f on the original arbitrary s has volume-zero image."
+    }
+  ],
+  "measurability_of_s_required": false,
+  "source_inner_product_required": false,
+  "global_regular_map_required": false,
+  "native_status": {
+    "commands": 0,
+    "type_outputs": 0,
+    "axiom_outputs": 0,
+    "Python_or_Lean_parsing_performed": false,
+    "public_names_added": 0
+  },
+  "actual_primary_source_GETs": [
+    {
+      "label": "TaylorAlongLine",
+      "repository": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+      "bytes": 6855,
+      "git_sha": "a13419280b739291081d41fdb9da871755be3496",
+      "sha256": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e"
+    },
+    {
+      "label": "LocalNullHistorical01",
+      "repository": "yang-wc25/global-embedding-lean",
+      "commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "bytes": 1878,
+      "git_sha": "291e193832e830dfc57b9943dcad15858c0ea080",
+      "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+    },
+    {
+      "label": "Hausdorff",
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/Measure/Hausdorff.lean",
+      "bytes": 55590,
+      "git_sha": "32c7716a832effafbb91da1228f61ae7e27ebeb5",
+      "sha256": "87301873ddf46175d00b0cd922c5dbdb1e0fc5571f7cb923dfb0d30a2dd83896"
+    },
+    {
+      "label": "ClosedBalls",
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean",
+      "bytes": 59565,
+      "git_sha": "75443e2c1f66a864e1875e112eb3d1a206e4d6fd",
+      "sha256": "439b654ee8a5ccb0a8639254517edad5a3ab56176d4a7d45220ac1364dcb3126"
+    },
+    {
+      "label": "ImageUnion",
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/Data/Set/Lattice/Image.lean",
+      "bytes": 26341,
+      "git_sha": "8a3036253f3496d52333accf618a447c5269acf4",
+      "sha256": "12d231198b80c9b6ac9b5decb179fcc22c6466f9c1fe353d59bb757008ec296f"
+    },
+    {
+      "label": "NullUnion",
+      "repository": "leanprover-community/mathlib4",
+      "commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "Mathlib/MeasureTheory/OuterMeasure/Basic.lean",
+      "bytes": 9178,
+      "git_sha": "b693f72210c3f54819d17efd3cee9fa817fa6f49",
+      "sha256": "f44bd1a4b1032b0bfb949d9aa83270989cb8395234e1022a5b5c8b31e65a5fad"
+    }
+  ],
+  "historical_import_inventory": {
+    "path": "excess-one-sard-audit/t29-cache-readiness.json",
+    "identity": {
+      "bytes": 1298015,
+      "git_sha": "5d178e187f45c3a926fb0466235946e09d648655",
+      "sha256": "76ca681c54faf32bddb66c664e82c59f195901cf17ee2257dfb78b1a346ac2d7"
+    },
+    "module_count": 2813,
+    "coverage": [
+      {
+        "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+        "historical_source_row": "missing-row-with-qualified-donor",
+        "source_git": "a13419280b739291081d41fdb9da871755be3496",
+        "source_modern": false,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Topology.MetricSpace.HausdorffDimension",
+        "historical_source_row": "missing-row-with-qualified-donor",
+        "source_git": "62def6b04b30b264d42db0308d791a63983670f8",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Order.Disjointed",
+        "historical_source_row": "present-row",
+        "source_git": "beb130221ea84d43d9a02e441e876cf7c99a0262",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Tactic.Abel",
+        "historical_source_row": "present-row",
+        "source_git": "e7ab749b3899900f2f54171c9b02671a9b575a1f",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Tactic.Linarith",
+        "historical_source_row": "present-row",
+        "source_git": "8cf3ec37fc80830c8af828638c75ff84f1282697",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Tactic.NormNum",
+        "historical_source_row": "present-row",
+        "source_git": "7a839bb5977144ed76659766bc6df8ca25d27ba6",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      },
+      {
+        "module": "Mathlib.Tactic.Positivity",
+        "historical_source_row": "present-row",
+        "source_git": "eb572be5d1060a5a07072555a748da2692eb0a37",
+        "source_modern": true,
+        "current_artifact_observation": "NONE"
+      }
+    ],
+    "meaning": "Historical source coverage only; no current cache or olean readiness is inferred."
+  },
+  "compilation_pending": [
+    "Exact elaboration, finite-dimensional/topological/measurable instances, Taylor and ENNReal simp steps, nlinarith and disjointed rewriting.",
+    "Full same-file printed signatures for four actual kernel subjects and four individual #print axioms results.",
+    "Actual imported artifacts and strict diagnostics in the original authorized environment."
+  ],
+  "Theorem1": "OPEN",
+  "B10_accepted": 107
+}

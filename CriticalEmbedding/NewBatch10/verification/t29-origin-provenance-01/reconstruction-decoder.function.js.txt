@@ -1,0 +1,11 @@
+(base,diff,packet)=>{
+ if(base.length!==71252||diff.length!==74017||/[^\x00-\x7f]/.test(base+diff))throw Error('unexpected reference texts');
+ const u=Uint8Array.fromBase64(packet),seed=base+'\n'+diff+'\n',dict=Array.from(seed,c=>c.charCodeAt(0));
+ let p=0,n=0;function read(){if(p>=u.length)throw Error('truncated');return u[p++]}
+ function varint(){let v=0,a=1;for(let i=0;i<5;i++){let x=read();v+=(x&127)*a;if(x<128)return v;a*=128}throw Error('length')}
+ while(p<u.length){let t=varint(),k=Math.floor(t/2);if(!k||dict.length-seed.length+k>12140)throw Error('bounds');
+ if(t%2){let j=varint();if(j>=dict.length)throw Error('copy');for(let e=0;e<k;e++)dict.push(dict[j+e])}
+ else for(let e=0;e<k;e++){let x=read();if(x>127)throw Error('literal');dict.push(x)}n++}
+ if(u.length!==1785||n!==405||dict.length-seed.length!==12140)throw Error('bad packet');
+ return dict.slice(seed.length).map(x=>String.fromCharCode(x)).join('');
+}

@@ -1,0 +1,178 @@
+--- t29_independent_control_01a.py
++++ t29_independent_control_01b.py
+@@ -577,6 +577,8 @@
+ def read_inputs():
+     global S, rows682, inventory46
+     read_base_inputs()
++    require(HERE_SCRIPT==HERE/'t29_independent_control_01b.py','wrong origin-audit revision')
++    read_fixed(HERE/'t29_independent_control_01a.py','935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a')
+     require(spec['protocol']=='independent-t29-v1' and 'S1_parent' not in spec,'independent scope')
+     for label,path,sha in [
+         ('plan','t29-independent-validation-plan-01.md',CONTROL_PLAN_SHA),
+@@ -618,7 +620,7 @@
+     require(ADD.resolve(strict=True)==ADD and set(p.name for p in ADD.iterdir())=={'globalEmbedding','mathlib'},ADD)
+     require(all(v>0 for v in (spec['timeout_seconds'],spec['wrapper_timeout_seconds'],spec['strict_timeout_seconds'])),'timeouts')
+ def binding():
+-    return dict(driver_sha256=spec['driver_sha256'],protocol='independent-t29-v1',source_context=str(CTX),
++    return dict(driver_sha256=spec['driver_sha256'],origin_revision='01b',protocol='independent-t29-v1',source_context=str(CTX),
+                 new_context=str(TCTX),base_pre=BASE_PRE,base_pre_independent=BASE_PRE_AUDIT,source=spec['supply'],
+                 source_post=spec['source_post'],fix=spec['fix_receipt'],fix_post=spec['fix_post'],
+                 priority=LAYER_SHA,base_inventory=V.FACET_SHA,old_receipt=OLD_S1_SHA,facet_inventory_sha256=V.FACET_SHA,
+@@ -804,6 +806,11 @@
+     for mod in PFILES:
+         full='CriticalEmbedding.NewBatch10.'+mod
+         result[full]=family_trace(full,LAKE/'build',REPO/NB/(mod+'.lean'),modern=False,fresh=True)
++        for ext in C.all_exts(False):
++            rel=C.artifact_rel(full,ext);logical=LAKE/'build'/rel;owned=TCTX/'project/build'/rel
++            require(owned.resolve(strict=True)==owned and os.path.samefile(owned,logical),('formal family origin',owned))
++            data,_,st=C.read(owned)
++            require(st[6]==os.geteuid() and git_id(data)==result[full]['files'][ext],('formal facet differs',owned))
+     return result
+ def assumptions(mode):
+     if mode=='freeze':return None
+@@ -870,6 +877,55 @@
+         return (args+['-o',outfile,src],cwd,env,subjects,outfile)
+     public=idx in (6,10);name='T29PublicAudit.lean' if public else 'T29PrivateAudit.lean'
+     return (args+[H/name],cwd,env,(NAME,) if public else tuple(PRIV),None)
++def object_ref(path):
++    data,_,st=C.read(path)
++    require(data and stat.S_ISREG(st[5]),path)
++    return dict(path=str(path),device=st[0],inode=st[1],mode=oct(stat.S_IMODE(st[5])),**git_id(data))
++
++def direct_lineage(commands,idx,resolved):
++    prior=2 if idx==3 else 4
++    require(idx in (3,5,6,7),'not an import of the fresh direct P')
++    output=commands[prior]['direct_artifact']
++    actual=resolved['CriticalEmbedding.NewBatch10.FlatJetImage']['object']
++    wanted=(A if idx==3 else I)/NB/'FlatJetImage.olean'
++    require(output==actual and actual['path']==str(wanted),('direct P producer/consumer',STEPS[idx],actual,output))
++    return dict(producer_gate=prior+1,consumer_gate=idx+1,object=actual)
++
++def formal_resolution(*,built):
++    # The workspace puts package library/bin dirs before the inherited toolchain search.
++    # Excluding a competing root is independent of the internal order of the ten dependencies.
++    mod='CriticalEmbedding.NewBatch10.FlatJetImage'
++    def absent(path):
++        require(path.parent.resolve(strict=False)==path.parent and not os.path.lexists(path),('formal shadow or alias',path))
++        return str(path)
++    configs={};lib_exclusions={};bin_exclusions={}
++    for package,src,build in [('project',REPO,LAKE/'build')]+[(k,LAKE/'packages'/k,buildpoint(k)) for k in sorted(pins)]:
++        options=[src/n for n in ('lakefile.lean','lakefile.toml') if (src/n).is_file()]
++        require(len(options)==1,(package,'unique registered config'))
++        path=options[0];data=C.read(path)[0];configs[package]=dict(path=str(path),**git_id(data))
++        # The complete frozen configurations use Lake's default package folders.
++        require(not re.search(rb'\b(?:buildDir|leanLibDir|binDir)\b',data),(package,'configured search folders need a new review'))
++        if package!='project':
++            lib=build/'lib/lean'
++            lib_exclusions[package]=[absent(lib/'CriticalEmbedding'),absent(lib/'CriticalEmbedding.olean')]
++        bin_exclusions[package]=absent(build/'bin/lean')
++    require(len(lib_exclusions)==10 and len(bin_exclusions)==11 and
++            'LEAN_PATH' not in native_env() and native_env()['PATH'].split(os.pathsep)[0]==str(B.BIN),'effective search context')
++    compiler=object_ref(B.BIN/'lean')
++    require(compiler['sha256']=='bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38'
++            and os.access(B.BIN/'lean',os.X_OK),'pinned lake env executable')
++    rel=C.artifact_rel(mod,'olean');logical=LAKE/'build'/rel;physical=TCTX/'project/build'/rel
++    if built:
++        actual=object_ref(logical);owned=object_ref(physical)
++        require(os.path.samefile(logical,physical) and
++                {k:v for k,v in actual.items() if k!='path'}=={k:v for k,v in owned.items() if k!='path'},
++                ('formal P does not resolve to this generation',actual,owned))
++    else:
++        absent(logical);absent(physical);actual=owned=None
++    return dict(configs=configs,excluded_module_roots=lib_exclusions,excluded_executables=bin_exclusions,
++                compiler=compiler,project_library=str(LAKE/'build/lib/lean'),formal_P=actual,owned_P=owned)
++
++
+ def direct_resolve(idx,paths):
+     role=A if idx in (2,3) else I
+     mods=(['GlobalEmbedding.Offline.TaylorAlongLine','Mathlib.Topology.MetricSpace.HausdorffDimension']
+@@ -880,12 +936,17 @@
+         root=next((p for p in paths if (p/top).is_dir() or (p/(top+'.olean')).exists()),None)
+         want=role if top=='CriticalEmbedding' else buildpoint('globalEmbedding' if top=='GlobalEmbedding' else 'mathlib')/'lib/lean'
+         require(root==want,('wrong top-level resolution',m,root,want));path=root/P.rel_module(m,'.olean')
+-        ans[m]=dict(root=str(root),path=str(path),**git_id(C.read(path)[0]))
++        ans[m]=dict(root=str(root),object=object_ref(path))
+     return ans
+ def record_command(worker,state,idx,paths):
+     step=STEPS[idx];argv,cwd,env,subj,outfile=command_spec(idx,paths);argv=list(map(str,argv))
+     item=dict(step=step,argv=argv,cwd=str(cwd),env=env,started=False,exit_code=None,capacity=capacity())
+     if idx in range(2,8):item['direct_resolution']=direct_resolve(idx,paths)
++    if idx in (3,5,6,7):item['direct_lineage']=direct_lineage(state['commands'],idx,item['direct_resolution'])
++    if idx>=8:
++        item['formal_resolution']=formal_resolution(built=idx>8)
++        expected=state['records']['resolved_after_G9' if idx>8 else 'pre_formal_search']
++        require(item['formal_resolution']==expected,('changed formal origin',step))
+     state['commands'].append(item);write_json(worker/'state.json',state,True)
+     require(item['capacity']['admissible'],'resource gate');so=worker/(step+'.stdout');se=worker/(step+'.stderr')
+     try:
+@@ -908,7 +969,9 @@
+             else:require(not P.RECORD.sub('',text).strip(),f'unexpected strict output {step}')
+             if outfile:
+                 raw,_,st=C.read(outfile);require(raw and st[7]==1 and st[6]==os.geteuid(),outfile)
+-                item['direct_artifact']=dict(path=str(outfile),**git_id(raw))
++                item['direct_artifact']=object_ref(outfile)
++                require(C.digest_fields(item['direct_artifact'])==git_id(raw) and
++                        (item['direct_artifact']['device'],item['direct_artifact']['inode'])==st[:2],('direct output changed',outfile))
+         write_json(worker/'state.json',state,True)
+         return item
+     except BaseException as exc:abort_worker(worker,state,exc)
+@@ -945,6 +1008,17 @@
+             require(P.type_blocks(text,[NAME,NAME] if public else PRIV)==c['full_types'],'actual full type recheck')
+             actual[idx]=observable(c)
+         else:require(not P.RECORD.sub('',text).strip(),'strict extra output')
++    cmds=native['commands'];paths=[Path(p) for p in records['source']['actual_direct_roots']]
++    for i in (3,5,6,7):
++        resolved=direct_resolve(i,paths)
++        require(resolved==cmds[i]['direct_resolution'] and
++                direct_lineage(cmds,i,resolved)==cmds[i]['direct_lineage'],('POST direct P chain',i+1))
++    current=records['resolved_after_G9']
++    require(current==cmds[9]['formal_resolution']==cmds[10]['formal_resolution']==cmds[11]['formal_resolution'],
++            'G9 product must supply G10 default and both official queries')
++    require(cmds[8]['formal_resolution']==records['pre_formal_search']==dict(current,formal_P=None,owned_P=None) and
++            C.digest_fields(current['formal_P'])==records['official_after_explicit']['CriticalEmbedding.NewBatch10.FlatJetImage']['files']['olean'],
++            'POST disagrees with empty G9 entry, configurations, compiler, or current official P')
+     require(actual[6]==actual[10] and actual[7]==actual[11],'direct and official query full types or axiom sets differ')
+     require(records['query_pairs']==dict(public=actual[6],private=actual[7]),'query evidence changed')
+ def worker(req):
+@@ -967,16 +1041,20 @@
+         require(len(paths)==9 and len(set(paths))==9,'nine direct roots')
+         if mode in ('native','freeze'):
+             fresh_start()
++            rec['pre_formal_search']=formal_resolution(built=False)
+             rec['before_artifacts']=relevant_files(out,'before');rec['extra']=extra_merged(False)
+             if mode=='freeze':state['state']='VERIFIED_T29_PREBUILD_VIEW'
+             else:
+-                for key in ('source','donors_before','extra_donors','before_artifacts','extra'):
++                for key in ('source','donors_before','extra_donors','pre_formal_search','before_artifacts','extra'):
+                     require(rec[key]==approved['records'][key],('freeze drift',key))
+                 wait_for_host(run,out)
+                 for idx in range(12):
+                     check_anchor()
+                     c=record_command(out,state,idx,paths)
+-                    if idx==8:rec['official_after_explicit']=products()
++                    if idx==8:
++                        rec['official_after_explicit']=products();rec['resolved_after_G9']=formal_resolution(built=True)
++                        dig=rec['official_after_explicit']['CriticalEmbedding.NewBatch10.FlatJetImage']['files']['olean']
++                        require(C.digest_fields(rec['resolved_after_G9']['formal_P'])==dig,'G9 source and family disagree')
+                     if idx in (3,5):rec['direct_'+('A' if idx==3 else 'I')]=products(True,A if idx==3 else I)
+                     if idx in (10,11):
+                         earlier=state['commands'][idx-4]
+@@ -992,6 +1070,9 @@
+             rec['official_after_explicit']=products();rec['direct_A']=products(True,A);rec['direct_I']=products(True,I)
+             for key in ('official_after_explicit','direct_A','direct_I'):
+                 require(rec[key]==executed[key],key)
++            rec['pre_formal_search']=before['pre_formal_search'];rec['resolved_after_G9']=formal_resolution(built=True)
++            require(rec['pre_formal_search']==executed['pre_formal_search'] and
++                    rec['resolved_after_G9']==executed['resolved_after_G9'],'formal PRE/G9/POST source mismatch')
+             rec['query_pairs']=executed['query_pairs'];guarded_results(auth,run,rec)
+             state['state']='VERIFIED_T29_READONLY_OUTPUTS_AWAIT_CONTENT_REVIEW'
+         else:
+@@ -1019,7 +1100,7 @@
+ 
+ def host():
+     mode=args.mode
+-    require(mode in ('freeze','native','post','diagnose') and re.fullmatch('t29-'+mode+r'-[0-9]{2,}',args.round),
++    require(mode in ('freeze','native','post','diagnose') and re.fullmatch('t29-01b-'+mode+r'-[0-9]{2,}',args.round),
+             'Fresh mode-qualified evidence directory required')
+     out=HERE/args.round
+     out.mkdir(mode=0o700,exist_ok=False);(out/'worker').mkdir(mode=0o700)

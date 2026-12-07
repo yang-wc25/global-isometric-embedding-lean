@@ -1,0 +1,47 @@
+{
+  "schema": "B10.T28F.independent-reader.root-text-review.v1",
+  "decision": "PASS_SOURCE_TEXT_PENDING_ORIGINAL_PHYSICAL_AND_PYTHON_CHECKS",
+  "utc": "2026-12-07 02:55:20 UTC",
+  "original": {
+    "bytes": 16687,
+    "git_sha": "cf008bff40c3dad033614ac5fcf46c809fcbc6b9",
+    "sha256": "c28a645f1dcdda627685e6610e11451ae13d50252fb1158ff4ccb0812594e452"
+  },
+  "revised": {
+    "bytes": 17414,
+    "git_sha": "01b905ff684c2c31667b4150a254d0ac7aab14f5",
+    "sha256": "450d15986054cf6ac538a13c378d7c8de83745184cea11b980d9c2c519b45f22"
+  },
+  "unique_literal_replacements": {
+    "bytes": 2258,
+    "git_sha": "ca6e10292c475cb0a57ca808f89a5b5c5ba913d5",
+    "sha256": "361b70c91771cbad0110bcbd459fd0fb6a371798b3f6c69be06d8cc94c96c975"
+  },
+  "reviewed": "Root read all 319 original lines and every one of the nine unique replacements; exact reconstruction matches the author's full 17414-byte identity. Another original direct agent fetched and reviewed both complete Git objects and the fixed controller.",
+  "fixes": [
+    "Exactly 60 physical directories including TARGET; 59 below it. The original 60-or-61 alternative is retained only in the superseded 01 text.",
+    "Freeze exit codes and acceptance counts, worker acceptance count and stream byte counts require exact integers.",
+    "Independent start and end full donor, merged and D6 observations must each equal the actual root freeze. Read-only views do not exclude writes by host processes outside that view."
+  ],
+  "contract": {
+    "driver": {
+      "bytes": 74017,
+      "git_sha": "9f1048b1ce3ba8b0031bb5478c51be36d0a6f5bd",
+      "sha256": "0aff3391b98df93f6e7d672a392a57fda12df46caef9e3d6917eb0e972f2fa84"
+    },
+    "project_ro_binds": 6,
+    "package_ro_overlays": 9,
+    "worker_write_bind": false,
+    "lock_operations": "lstat only",
+    "child": "Python -I -S -B running this same read-only reader",
+    "outer_timeout_seconds": 900
+  },
+  "pending": [
+    "No physical reader file was written by this outage work.",
+    "Python parsing, actual root freeze, actual spec, all six physical supply/POST originals and actual independent mounted run remain pending.",
+    "Two full matching observations do not assert continuous monitoring between those observations."
+  ],
+  "actual_readonly_runs": 0,
+  "actual_native_runs": 0,
+  "accepted_new_names": 0
+}

@@ -1,0 +1,116 @@
+
+function base64Decode(s) {
+ if(typeof s!=="string" || s.length%4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s)) throw Error("noncanonical base64 framing");
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ const map=new Int16Array(128).fill(-1); for(let i=0;i<64;i++)map[alphabet.charCodeAt(i)]=i;
+ const pad=s.endsWith("==")?2:s.endsWith("=")?1:0;
+ const out=new Uint8Array(s.length/4*3-pad);let k=0;
+ for(let i=0;i<s.length;i+=4) {
+  const a=map[s.charCodeAt(i)],b=map[s.charCodeAt(i+1)],c=s[i+2]==="="?0:map[s.charCodeAt(i+2)],d=s[i+3]==="="?0:map[s.charCodeAt(i+3)];
+  const n=(a<<18)|(b<<12)|(c<<6)|d;
+  if(k<out.length)out[k++]=(n>>>16)&255;
+  if(k<out.length)out[k++]=(n>>>8)&255;
+  if(k<out.length)out[k++]=n&255;
+  if(i+4===s.length && ((pad===2 && (b&15)) || (pad===1 && (c&3))))throw Error("nonzero base64 pad bits");
+ }
+ return out;
+}
+function crc32(a) {
+ let c=0xffffffff; for(const x of a) {c^=x;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}
+ return (c^0xffffffff)>>>0;
+}
+function gunzipSingle(a, maximum=4000000) {
+ const u32=i=>(a[i]|(a[i+1]<<8)|(a[i+2]<<16)|(a[i+3]<<24))>>>0;
+ if(a.length<18 || a[0]!==31 || a[1]!==139 || a[2]!==8 || (a[3]&0xe0))throw Error("unsupported gzip header");
+ const trailer=a.length-8, expected=u32(trailer+4), expectedCRC=u32(trailer);
+ if(expected>maximum)throw Error("gzip output exceeds bound");
+ let p=10;const flags=a[3];
+ if(flags&4){if(p+2>trailer)throw Error("gzip extra truncated");let n=a[p]|(a[p+1]<<8);p+=2+n;}
+ if(flags&8){while(p<trailer && a[p++]!==0){} if(p>=trailer)throw Error("gzip name truncated");}
+ if(flags&16){while(p<trailer && a[p++]!==0){} if(p>=trailer)throw Error("gzip comment truncated");}
+ if(flags&2){if(p+2>trailer || (crc32(a.slice(0,p))&65535)!==(a[p]|(a[p+1]<<8)))throw Error("gzip header crc");p+=2;}
+ if(p>trailer)throw Error("gzip header overlaps payload");
+ let bit=p*8, used=0, blocks=0;
+ const out=new Uint8Array(expected);
+ function bits(n){if(bit+n>trailer*8)throw Error("truncated deflate");let x=0;for(let k=0;k<n;k++,bit++)x|=((a[bit>>>3]>>>(bit&7))&1)<<k;return x;}
+ function huffman(lens) {
+  const counts=new Int32Array(16), next=new Int32Array(16), tables=Array.from({length:16},()=>new Map());let max=0;
+  for(const l of lens){if(l<0||l>15)throw Error("invalid Huffman length");if(l){counts[l]++;max=Math.max(max,l);}}
+  if(!max) return {max:0,tables};
+  let code=0,left=1;for(let l=1;l<=15;l++){left=left*2-counts[l];if(left<0)throw Error("oversubscribed Huffman tree");code=(code+counts[l-1])*2;next[l]=code;}
+  for(let sym=0;sym<lens.length;sym++) {let l=lens[sym];if(!l)continue;let x=next[l]++,r=0;for(let j=0;j<l;j++){r=(r<<1)|(x&1);x>>>=1;}tables[l].set(r,sym);}
+  return {max,tables};
+ }
+ function symbol(tree){let v=0;for(let n=1;n<=tree.max;n++){v|=bits(1)<<(n-1);const got=tree.tables[n].get(v);if(got!==undefined)return got;}throw Error("invalid Huffman symbol");}
+ const lengthBase=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+ const lengthExtra=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+ const distBase=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+ const distExtra=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+ let final=0;
+ do {
+  blocks++; if(blocks>100000)throw Error("too many deflate blocks");final=bits(1);const type=bits(2);
+  if(type===0) {
+   bit=(bit+7)&~7;const len=bits(16),nlen=bits(16);if((len^nlen)!==65535)throw Error("stored deflate length");
+   if(used+len>expected)throw Error("gzip output overflow");
+   for(let i=0;i<len;i++)out[used++]=bits(8);continue;
+  }
+  if(type===3)throw Error("reserved deflate block");
+  let lit,dist;
+  if(type===1) {
+   lit=huffman(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8));
+   dist=huffman(new Array(32).fill(5));
+  }else{
+   const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4;
+   if(nl>286)throw Error("reserved literal count");
+   const correctOrder=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+   const cl=new Array(19).fill(0);for(let j=0;j<nc;j++)cl[correctOrder[j]]=bits(3);
+   const ct=huffman(cl),lens=[];
+   while(lens.length<nl+nd) {
+    const x=symbol(ct);
+    if(x<16)lens.push(x);
+    else{
+     let count,val;
+     if(x===16){if(!lens.length)throw Error("repeat without previous code");count=bits(2)+3;val=lens[lens.length-1];}
+     else if(x===17){count=bits(3)+3;val=0;}
+     else if(x===18){count=bits(7)+11;val=0;}
+     else throw Error("invalid code length symbol");
+     if(lens.length+count>nl+nd)throw Error("code length overflow");for(let j=0;j<count;j++)lens.push(val);
+    }
+   }
+   if(!lens[256])throw Error("missing end-of-block symbol");
+   lit=huffman(lens.slice(0,nl));dist=huffman(lens.slice(nl));
+  }
+  while(true) {
+   const x=symbol(lit);
+   if(x<256){if(used>=expected)throw Error("literal output overflow");out[used++]=x;continue;}
+   if(x===256)break;
+   if(x>285)throw Error("reserved length symbol");
+   const li=x-257,len=lengthBase[li]+bits(lengthExtra[li]),di=symbol(dist);
+   if(di>29)throw Error("reserved distance symbol");const distance=distBase[di]+bits(distExtra[di]);
+   if(distance>used || distance>32768 || used+len>expected)throw Error("invalid back reference");
+   for(let j=0;j<len;j++){out[used]=out[used-distance];used++;}
+  }
+ } while(!final);
+ if(Math.ceil(bit/8)!==trailer)throw Error("trailing or concatenated gzip data");
+ if(used!==expected)throw Error("gzip ISIZE mismatch");
+ const actualCRC=crc32(out);if(actualCRC!==expectedCRC)throw Error("gzip CRC32 mismatch");
+ return {bytes:out,blocks,compressed_bytes:a.length,uncompressed_bytes:used,crc32:actualCRC.toString(16).padStart(8,"0")};
+}
+function utf8Decode(a) {
+ const parts=[],chunk=[];
+ function put(x){chunk.push(x);if(chunk.length>=8192){parts.push(String.fromCharCode(...chunk));chunk.length=0;}}
+ for(let i=0;i<a.length;){
+  const x=a[i++];if(x<128){put(x);continue;}
+  let n,cp,min;
+  if(x>=194&&x<=223){n=1;cp=x&31;min=128;}
+  else if(x>=224&&x<=239){n=2;cp=x&15;min=2048;}
+  else if(x>=240&&x<=244){n=3;cp=x&7;min=65536;}
+  else throw Error("invalid UTF8 leading byte");
+  if(i+n>a.length)throw Error("truncated UTF8");
+  while(n--){const y=a[i++];if((y&192)!==128)throw Error("invalid UTF8 continuation");cp=(cp<<6)|(y&63);}
+  if(cp<min||cp>0x10ffff||(cp>=0xd800&&cp<=0xdfff))throw Error("noncanonical UTF8");
+  if(cp<65536)put(cp);else{cp-=65536;put(0xd800+(cp>>>10));put(0xdc00+(cp&1023));}
+ }
+ if(chunk.length)parts.push(String.fromCharCode(...chunk));return parts.join("");
+}
+return {base64Decode,gunzipSingle,utf8Decode};

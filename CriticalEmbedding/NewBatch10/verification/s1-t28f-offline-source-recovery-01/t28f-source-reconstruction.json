@@ -1,0 +1,66 @@
+{
+  "schema": "B10.T28F.exact-text-reconstruction.v1",
+  "observed_utc": "2026-12-07 02:30:19 UTC",
+  "inputs": {
+    "ancestor": {
+      "bytes": 71252,
+      "git_sha": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+      "sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a"
+    },
+    "patch": {
+      "bytes": 9356,
+      "git_sha": "ac1414c321cbd4a11968fde1f799087f592e2a71",
+      "sha256": "d5e7d3596266e7a29e7eee4915de7eb73fcbc541c1c798bc7a66a16928e5f14a"
+    },
+    "packet": {
+      "bytes": 8744,
+      "git_sha": "6ebbafdbb7593f1446e119e97112eefd9d6d09f3",
+      "sha256": "d453304d4a9ecaf99ce28a8e3dfd4a8d7901f039627058f6d0af3851990f493b"
+    },
+    "decoder": {
+      "bytes": 929,
+      "git_sha": "0a33c7e159c301cc77bb9272d421ee7c42c1a25d",
+      "sha256": "d2c61fa16a59e2b6278c318d466b2e44561c8855c8b3be4afe9c2783627c91fb"
+    },
+    "patch_applicator": {
+      "bytes": 1641,
+      "git_sha": "ca2c24cd61fd51a0e53199fb273446cf32efa790",
+      "sha256": "d01f2967c33f8339cf0e44d893eed6611ce4ed7948d03817f5f8186f86e6950b"
+    }
+  },
+  "result": {
+    "ancestor": {
+      "bytes": 71252,
+      "git_sha": "debf39dd30d1c39b585e914e9edf7803a93568b5",
+      "sha256": "935e5fff293c500edd2abdb9c4ad525c26c1e03945da10dc549570d34344737a"
+    },
+    "packet": {
+      "bytes": 8744,
+      "git_sha": "6ebbafdbb7593f1446e119e97112eefd9d6d09f3",
+      "sha256": "d453304d4a9ecaf99ce28a8e3dfd4a8d7901f039627058f6d0af3851990f493b"
+    },
+    "original": {
+      "bytes": 69291,
+      "git_sha": "fdcf5c3b87d605b1c19164ea46322cb08d6c02f0",
+      "sha256": "16be1d9f2f6e9335f4871ff6c581c387a80e5ce1663e53e7933e97c3e2eb20df"
+    },
+    "updated": {
+      "bytes": 74017,
+      "git_sha": "9f1048b1ce3ba8b0031bb5478c51be36d0a6f5bd",
+      "sha256": "0aff3391b98df93f6e7d672a392a57fda12df46caef9e3d6917eb0e972f2fa84"
+    },
+    "hunks": 7,
+    "originalLines": 1144,
+    "updatedLines": 1215,
+    "origin": "Exact reconstruction of source text; no physical reread or native execution."
+  },
+  "method": "Pure V8: original archive CRC32 and all member hashes; author's deterministic ASCII copy/literal packet against the exact ancestor plus patch; then a separately written strict seven-hunk applicator. Output hashes match the previously observed physical source identities.",
+  "transport_rejection": {
+    "part": 2,
+    "first_received_bytes": 2921,
+    "expected_bytes": 2920,
+    "accepted_after_exact_recopy_and_matching_sha256": true
+  },
+  "physical_readback": false,
+  "native": false
+}

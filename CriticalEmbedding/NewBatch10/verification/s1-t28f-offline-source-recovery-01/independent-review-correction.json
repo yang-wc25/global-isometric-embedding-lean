@@ -1,0 +1,19 @@
+{
+  "schema": "B10.independent-review-transcription-correction.v1",
+  "original": {
+    "bytes": 2045,
+    "git_sha": "9ab93b63e9ec214c446e980b846d8055687fd5ef",
+    "sha256": "a9867d68e5d2e2eb39d0b06710b806fb57e4248c7e25643026fc3c5e90b3f1f4"
+  },
+  "corrected": {
+    "bytes": 2053,
+    "git_sha": "7d75b61447f8b3b1084fbd74dd23faa2ecaa476d",
+    "sha256": "c13d5eacdd5eac5332840df427cee9ba5622ebcd1c51f8f6ae7f7bc52a69830b"
+  },
+  "changed_field": "old[2]",
+  "reason": "The original independent review ticket incorrectly transcribed the old controller SHA-256 as 56 hexadecimal digits. The independent reviewer confirmed this was a ticket error, kept the original and issued a separate correction from the independently fetched original source.",
+  "actual_old_controller_sha256": "16be1d9f2f6e9335f4871ff6c581c387a80e5ce1663e53e7933e97c3e2eb20df",
+  "scope": "Only this field changes. Original observed time is retained. Root checked both transmitted ticket originals against the reviewer-provided lengths, Git and SHA-256.",
+  "original_is_superseded": true,
+  "acceptance_unchanged": true
+}

@@ -1,0 +1,155 @@
+-- UNCOMPILED SOURCE REVIEW ONLY
+import GlobalEmbedding.Offline.TaylorAlongLine
+import GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+import Mathlib.Order.Disjointed
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+
+open Set Metric Filter MeasureTheory
+open scoped Topology MeasureTheory NNReal ENNReal ContDiff BigOperators Function
+
+namespace ScalarEndpointSourceReview
+
+private theorem small_holder_on_ball
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {s : Set E} {f : E → (Fin 1 → ℝ)}
+    (hf : ∀ a ∈ s, ContDiffAt ℝ 2 f a)
+    (h₁ : ∀ a ∈ s, fderiv ℝ f a = 0)
+    (h₂ : ∀ a ∈ s, iteratedFDeriv ℝ 2 f a = 0)
+    (ε : ℝ≥0) (hε : 0 < ε) {a : E} (ha : a ∈ s) :
+    ∃ V : Set E, IsOpen V ∧ a ∈ V ∧ HolderOnWith ε 2 f (s ∩ V) := by
+  have hreg : ∀ᶠ y in 𝓝 a, ContDiffAt ℝ 2 f y :=
+    (hf a ha).eventually (by simp)
+  have hcont := (hf a ha).continuousAt_iteratedFDeriv (k := 2) (by norm_num)
+  have hlim : Tendsto (fun y ↦ ‖iteratedFDeriv ℝ 2 f y‖) (𝓝 a) (𝓝 (0 : ℝ)) := by
+    simpa only [h₂ a ha, norm_zero] using hcont.norm.tendsto
+  have hbound : ∀ᶠ y in 𝓝 a, ‖iteratedFDeriv ℝ 2 f y‖ < (ε : ℝ) :=
+    hlim.eventually (Iio_mem_nhds (show (0 : ℝ) < ε from hε))
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp (hreg.and hbound)
+  refine ⟨Metric.ball a r, Metric.isOpen_ball, Metric.mem_ball_self hr, ?_⟩
+  intro v hv u hu
+  have hseg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      u + t • (v - u) ∈ Metric.ball a r :=
+    (convex_ball a r).add_smul_sub_mem hu.2 hv.2 ht
+  have hT : GlobalEmbedding.Offline.frechetTaylor f 1 u (v - u) = f u := by
+    simp [GlobalEmbedding.Offline.frechetTaylor, Finset.sum_range_succ, h₁ u hu.1]
+  have hvu : u + (v - u) = v := by abel
+  have hb := GlobalEmbedding.Offline.norm_sub_frechetTaylor_le_of_contDiffAt
+    (u := f) (n := 1) u (v - u) (ε : ℝ)
+    (fun t ht ↦ (hball (hseg t ht)).1)
+    (fun t ht ↦ (hball (hseg t ht)).2.le)
+  have hd : dist (f v) (f u) ≤ (ε : ℝ) * dist v u ^ 2 := by
+    simpa [hvu, hT, dist_eq_norm] using hb
+  change edist (f v) (f u) ≤ (ε : ℝ≥0∞) * edist v u ^ (2 : ℝ)
+  rw [ENNReal.rpow_two, edist_dist, edist_dist]
+  simpa only [ENNReal.ofReal_mul ε.coe_nonneg, ENNReal.ofReal_pow dist_nonneg,
+    ENNReal.ofReal_coe_nnreal] using ENNReal.ofReal_le_ofReal hd
+
+private theorem eq_zero_of_arbitrarily_small_factor
+    {A M : ℝ≥0∞} (hM : M ≠ ∞)
+    (h : ∀ ε : ℝ≥0, 0 < ε → A ≤ (ε : ℝ≥0∞) * M) : A = 0 := by
+  have hAM : A ≤ M := by simpa using h 1 zero_lt_one
+  have hAfin : A ≠ ∞ := ne_top_of_le_ne_top hM hAM
+  by_contra hAz
+  have hApos := ENNReal.toReal_pos hAz hAfin
+  have hMp := ENNReal.toReal_nonneg (a := M)
+  let ε : ℝ≥0 := ⟨A.toReal / (2 * (M.toReal + 1)), by positivity⟩
+  have hε : 0 < (ε : ℝ) := by
+    change 0 < A.toReal / (2 * (M.toReal + 1))
+    positivity
+  have hε' : 0 < ε := hε
+  have hreal : A.toReal ≤ (ε : ℝ) * M.toReal := by
+    simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal] using
+      ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.coe_ne_top hM) (h ε hε')
+  have hid : (ε : ℝ) * (2 * (M.toReal + 1)) = A.toReal := by
+    exact div_mul_cancel₀ _ (by positivity)
+  nlinarith [mul_nonneg hε.le hMp]
+
+private theorem compact_small_holder_bound
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {s K : Set E} {f : E → (Fin 1 → ℝ)}
+    (hK : IsCompact K) (ε : ℝ≥0)
+    (hlocal : ∀ a ∈ s, ∃ V : Set E, IsOpen V ∧ a ∈ V ∧ HolderOnWith ε 2 f (s ∩ V)) :
+    volume (f '' (s ∩ K)) ≤ (ε : ℝ≥0∞) * (μH[2] : Measure E) K := by
+  classical
+  rcases Set.eq_empty_or_nonempty (s ∩ K) with h0 | hne
+  · simp [h0]
+  choose U hU hxU hHU using fun a : s ∩ K ↦ hlocal a a.property.1
+  have hcover : s ∩ K ⊆ ⋃ i : s ∩ K, U i := by
+    intro y hy
+    exact mem_iUnion.mpr ⟨⟨y, hy⟩, hxU ⟨y, hy⟩⟩
+  obtain ⟨t, ht, hct⟩ :=
+    (HereditarilyLindelofSpace.isLindelof (s ∩ K)).elim_countable_subcover U hU hcover
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨j, hj, _⟩ := mem_iUnion₂.mp (hct hx)
+  obtain ⟨a, ha⟩ := ht.exists_eq_range ⟨j, hj⟩
+  let C : ℕ → Set E := fun n ↦ K ∩ U (a n)
+  let D : ℕ → Set E := disjointed C
+  have hms (n : ℕ) : MeasurableSet (C n) := hK.measurableSet.inter (hU (a n)).measurableSet
+  have hDms (n : ℕ) : MeasurableSet (D n) := by
+    change MeasurableSet (disjointed C n)
+    rw [disjointed_eq_inter_compl]
+    exact (hms n).inter (MeasurableSet.iInter fun j ↦ MeasurableSet.iInter fun _ ↦ (hms j).compl)
+  have hDC (n : ℕ) : D n ⊆ C n := disjointed_subset C n
+  have hcovered : s ∩ K ⊆ ⋃ n, D n := by
+    change s ∩ K ⊆ ⋃ n, disjointed C n
+    rw [iUnion_disjointed]
+    intro y hy
+    obtain ⟨j, hj, hyj⟩ := mem_iUnion₂.mp (hct hy)
+    have hj' : j ∈ Set.range a := ha ▸ hj
+    obtain ⟨n, rfl⟩ := hj'
+    exact mem_iUnion.mpr ⟨n, hy.2, hyj⟩
+  have hsub : f '' (s ∩ K) ⊆ ⋃ n, f '' (s ∩ D n) := by
+    rintro _ ⟨y, hy, rfl⟩
+    obtain ⟨n, hyD⟩ := mem_iUnion.mp (hcovered hy)
+    exact mem_iUnion.mpr ⟨n, y, ⟨hy.1, hyD⟩, rfl⟩
+  have htarget : (μH[1] : Measure (Fin 1 → ℝ)) = volume := by
+    simpa only [Fintype.card_fin, Nat.cast_one] using
+      (MeasureTheory.hausdorffMeasure_pi_real (ι := Fin 1))
+  let ν : Measure E := μH[2]
+  have hpiece (n : ℕ) : volume (f '' (s ∩ D n)) ≤ (ε : ℝ≥0∞) * ν (D n) := by
+    have hhold : HolderOnWith ε 2 f (s ∩ D n) :=
+      (hHU (a n)).mono (fun _ hy ↦ ⟨hy.1, (hDC n hy.2).2⟩)
+    have hh : volume (f '' (s ∩ D n)) ≤ (ε : ℝ≥0∞) * ν (s ∩ D n) := by
+      rw [← htarget]
+      simpa [ν] using hhold.hausdorffMeasure_image_le (by norm_num) (d := 1) (by norm_num)
+    exact hh.trans (mul_le_mul_right (measure_mono inter_subset_right) _)
+  have hsum : (∑' n, ν (D n)) ≤ ν K := by
+    rw [← measure_iUnion (disjoint_disjointed C) hDms]
+    exact measure_mono (iUnion_subset fun n ↦ (hDC n).trans inter_subset_left)
+  calc
+    volume (f '' (s ∩ K)) ≤ volume (⋃ n, f '' (s ∩ D n)) := measure_mono hsub
+    _ ≤ ∑' n, volume (f '' (s ∩ D n)) := measure_iUnion_le _
+    _ ≤ ∑' n, (ε : ℝ≥0∞) * ν (D n) := ENNReal.tsum_le_tsum hpiece
+    _ = (ε : ℝ≥0∞) * ∑' n, ν (D n) := ENNReal.tsum_mul_left
+    _ ≤ (ε : ℝ≥0∞) * ν K := mul_le_mul_right hsum _
+
+private theorem plane_scalar_twice_flat_endpoint
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (hdim : Module.finrank ℝ E = 2) {s : Set E} {f : E → (Fin 1 → ℝ)}
+    (hf : ∀ x ∈ s, ContDiffAt ℝ 2 f x)
+    (h₁ : ∀ x ∈ s, fderiv ℝ f x = 0)
+    (h₂ : ∀ x ∈ s, iteratedFDeriv ℝ 2 f x = 0) :
+    volume (f '' s) = 0 := by
+  letI : MeasurableSpace E := borel E
+  letI : BorelSpace E := ⟨rfl⟩
+  have hcompact (K : Set E) (hK : IsCompact K) : volume (f '' (s ∩ K)) = 0 := by
+    have hfin : (μH[2] : Measure E) K ≠ ∞ := by
+      simpa [hdim] using
+        (hK.measure_ne_top (μ := (μH[(Module.finrank ℝ E : ℝ)] : Measure E)))
+    apply eq_zero_of_arbitrarily_small_factor hfin
+    intro ε hε
+    exact compact_small_holder_bound hK ε
+      (fun _ ha ↦ small_holder_on_ball hf h₁ h₂ ε hε ha)
+  apply GlobalEmbedding.Paper.avoidance_image_null_of_locally_null volume s f
+  intro x _
+  refine ⟨Metric.ball x 1, Metric.isOpen_ball, Metric.mem_ball_self zero_lt_one, ?_⟩
+  have hsub : s ∩ Metric.ball x 1 ⊆ s ∩ Metric.closedBall x 1 :=
+    fun _ hy ↦ ⟨hy.1, Metric.ball_subset_closedBall hy.2⟩
+  exact measure_mono_null (Set.image_mono hsub)
+    (hcompact (Metric.closedBall x 1) (isCompact_closedBall x 1))
+
+end ScalarEndpointSourceReview
