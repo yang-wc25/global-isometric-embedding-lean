@@ -921,4 +921,45 @@ theorem finitePrimaryCovectorAmplitudes_normalizeHistory {n : ℕ}
       (((‖y‖ ^ 2 / 2 : ℝ) : ℂ) + Complex.I * (primaryHessian H y y / 2)) * v) (evalWave vs)
   exact congrArg (fun Z : E n → Fin n → ℂ => (primaryRealPart Z, primaryImagPart Z)) col
 
+/-- At a material center the two kernel polarizations of the finite primary
+give the ground energy of the original normal frame. -/
+theorem normalMeanChart_finitePrimary_kernel_zero {M : Type*} [TopologicalSpace M]
+    [ChartedSpace X M] [IsManifold 𝓘(ℝ,X) ∞ M]
+    {F : M → Y} {e : OpenPartialHomeomorph M X} {σ : ℝ}
+    (D : NormalMeanChart S k F e σ) (z : X) (hz : z ∈ D.domain)
+    (regular : ContDiffAt ℝ ∞ (F ∘ (e.symm : X → M)) z)
+    (H : Matrix (Fin n) (Fin n) ℂ) (hs : H.transpose = H)
+    (hp : (phaseImaginaryWeight H).PosDef) (ξ : StrongDual ℝ X)
+    (b : Fin 2 → StrongDual ℝ X)
+    (hb : ∀ i, b i ∈ (normedMixedStressPencil D.stress (D.row z) ξ).ker)
+    (prefix : List (Fin n → MvPolynomial (Fin n) ℂ)) (χ : X → ℝ) (ρ : ℝ) (y u v : X) :
+    let G := F ∘ (e.symm : X → M)
+    let str := fun _ : X => ContinuousLinearMap.id ℝ (E k)
+    let fs := prefix ++ [rankOne (nativeRightColumn b) (1 : MvPolynomial (Fin n) ℂ)]
+    let AB := finitePrimaryCovectorAmplitudes H hs hp χ ρ 0 fs
+    let V := primaryReconstructedAmplitudes D.stress σ G D.frame str ξ AB.1 AB.2 z 0
+    GaussianPrimary.kernel ξ (fun q => (V q).1) (fun q => (V q).2) 0 y u v =
+      (1/2 : ℝ) * (χ (ρ • y))^2 * Real.exp (-(primaryHessian H y y).im) *
+        D.groundEnergy z ξ (b 0) (b 1) * ξ u * ξ v := by
+  intro G str fs AB V
+  have row : D.row z = physicalMaterialShapeRow D.stress σ G D.frame str z := by
+    refine PhysicalRowReading.eq_material (B := D.row) ?_ regular
+    intro a b'
+    simpa only [str, ContinuousLinearMap.comp_id] using D.shape z hz a b'
+  let R := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+  have lift (i : Fin 2) : normalSynthesisMap D.stress σ G D.frame str z
+      (mixedStressCovector D.stress ξ (b i)) = D.groundVector z ξ (b i) := by
+    have nz : normedMixedStressPencil D.stress (D.row z) ξ (b i) = 0 := hb i
+    rw [normedMixedStressPencil_eq_mixedStressPencil D.stress (D.row z) ξ] at nz
+    have co := native_ground_row_metric D.stress (D.row z) (D.onto z hz)
+      R (D.metric z) (fun q hq => real_inner_self_pos.mpr hq) (D.positive z hz) ξ (b i) nz
+    change D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+      (metricRowCoefficient R (physicalMaterialShapeRow D.stress σ G D.frame str z)
+        (mixedStressCovector D.stress ξ (b i)))) =
+      D.frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+        (metricRowCoefficient (D.metric z) (D.row z) (mixedStressCovector D.stress ξ (b i))))
+    rw [← row, co]
+  rw [NormalMeanChart.groundEnergy, ← lift 0, ← lift 1]
+  exact finitePrimaryReconstructed_kernel_zero D.stress σ G D.frame str H hs hp ξ b prefix χ ρ z y u v
+
 end CriticalEmbedding.Endpoint.PrimaryGaussianTransport
