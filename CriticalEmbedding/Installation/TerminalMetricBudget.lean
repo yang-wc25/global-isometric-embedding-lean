@@ -2643,3 +2643,83 @@ end InstalledPacket
 
 
 end CriticalEmbedding.Installation.TerminalMetricBudget
+
+noncomputable section
+open Set
+open scoped ContDiff
+open CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation.NativeCircleJets
+
+namespace CriticalEmbedding.Installation.TerminalMetricBudget.Window
+
+variable {n d N : ℕ} {Reg ι κ G : Type*}
+  [Fintype ι] [Fintype κ] [Fintype G]
+
+local notation "D" => EuclideanSpace ℝ (Fin n)
+
+private theorem restrictJetBudget {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {J Jmax : ℕ} {r : Scale} {O S S' : Set D} {f : D → Z} {price : ℝ}
+    (h : JetBudget Jmax r O S f price) (hJ : J ≤ Jmax) (hS : S' ⊆ S) :
+    JetBudget J r O S' f price :=
+  ⟨h.1.of_le (by exact_mod_cast hJ), h.2.1,
+    fun j hj x hx => h.2.2 j (hj.trans hJ) x (hS hx)⟩
+
+private theorem restrictPacketPrices {Index Tag : Type*} [Fintype Index]
+    {p : MainPacket Tag Index n d N} {prices : PacketPrices Index}
+    {J Jmax : ℕ} {Ω S S' : Set D} {center : D} {s : Scale} {t : ℝ}
+    (h : prices.Valid p Jmax Ω S center s t) (hJ : J ≤ Jmax) (hS : S' ⊆ S) :
+    prices.Valid p J Ω S' center s t where
+  widths := h.widths
+  masks := fun i => restrictJetBudget (h.masks i) (Nat.add_le_add_right hJ 1) (Set.image_mono hS)
+  transports := fun i => restrictJetBudget (h.transports i) (Nat.add_le_add_right hJ 1) (Set.image_mono hS)
+  accelerations := fun i => restrictJetBudget (h.accelerations i) (Nat.add_le_add_right hJ 1) (Set.image_mono hS)
+
+/-- A budget bought on the whole domain also supplies every smaller observation
+window and lower derivative order. All physical maps, signed occurrences,
+widths and prices are those of the original window. -/
+theorem Valid.restrict {w : Window Reg ι κ G n d N} {J Jmax : ℕ}
+    {K Ω S : Set D} {initial : MainPacket.Event ι d → ℝ}
+    (h : w.Valid Jmax K Ω initial) (hJ : J ≤ Jmax) (hS : S ⊆ w.observations) :
+    ({w with observations := S} : Window Reg ι κ G n d N).Valid J K Ω initial := by
+  have next : J+1 ≤ Jmax+1 := Nat.add_le_add_right hJ 1
+  have image : w.point '' S ⊆ w.point '' w.observations := Set.image_mono hS
+  exact {
+    openDomain := h.openDomain
+    observed := hS.trans h.observed
+    material := h.material
+    compactMaterial := fun _ hx => h.compactMaterial (hS hx)
+    scale_le := h.scale_le
+    μ_pos := h.μ_pos
+    μ_le := h.μ_le
+    C_ge := h.C_ge
+    t_nonneg := h.t_nonneg
+    t_le := h.t_le
+    oldError_nonneg := h.oldError_nonneg
+    regularOld := h.regularOld
+    oldJets := restrictJetBudget h.oldJets hJ hS
+    regularMain := restrictPacketPrices h.regularMain hJ hS
+    regularTangent := restrictPacketPrices h.regularTangent hJ hS
+    regularDonor := fun j => (h.regularDonor j).of_le (by exact_mod_cast next)
+    donorUnit := fun j y hy => h.donorUnit j y (hS hy)
+    nonnegColumn := h.nonnegColumn
+    slowColumn := fun j => ⟨(h.slowColumn j).1,
+      fun i hi y hy => (h.slowColumn j).2 i (hi.trans hJ) y (hS hy)⟩
+    perpendicular := h.perpendicular
+    split := h.split
+    measured := h.measured
+    actualLift := h.actualLift
+    injectiveOld := h.injectiveOld
+    differentiableNormal := h.differentiableNormal
+    normality := h.normality
+    supportPlateau := h.supportPlateau
+    regularAmplitude := fun e => (h.regularAmplitude e).of_le (by exact_mod_cast next)
+    boundedAmplitude := fun e x hx => h.boundedAmplitude e x (image hx)
+    positiveAmplitudePrice := h.positiveAmplitudePrice
+    slowAmplitude := fun e i hi hij x hx => h.slowAmplitude e i hi (hij.trans next) x (image hx)
+    amplitudeRatio := h.amplitudeRatio
+    coefficients := fun i => restrictJetBudget (h.coefficients i) hJ hS
+    mainRows := fun i => restrictJetBudget (h.mainRows i) hJ hS
+    donorRows := fun j => restrictJetBudget (h.donorRows j) hJ hS }
+
+end CriticalEmbedding.Installation.TerminalMetricBudget.Window
+end
