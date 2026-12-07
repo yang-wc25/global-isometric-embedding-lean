@@ -1,0 +1,71 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:39:25Z",
+  "commit_sha": "04dc7e43f7c3084cff0d032becd36039892ef299",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 30,
+    "removed": 81
+  },
+  "targets": [
+    "CriticalEmbedding.Endpoint.JointMaterialElection",
+    "CriticalEmbedding.Endpoint.FiniteExitAssembly"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Endpoint.ae_materialOrdinaryPolarRank",
+    "CriticalEmbedding.Endpoint.indices_on_fixed_tail_of_material_rows",
+    "CriticalEmbedding.Endpoint.materialScoreJets_submersive",
+    "CriticalEmbedding.Endpoint.AllMaterialScoreCharts.deletion",
+    "CriticalEmbedding.Endpoint.fixed_jointMaterialElection",
+    "CriticalEmbedding.Endpoint.physicalTransferBlocksOfExitFamily",
+    "CriticalEmbedding.Endpoint.movingGerm_of_physicalFiniteStep",
+    "CriticalEmbedding.Endpoint.physicalPairBounds_of_finite_step",
+    "CriticalEmbedding.Endpoint.finiteExitContinuation_of_quartic",
+    "CriticalEmbedding.Endpoint.exists_atlas_finite_quartic_endpoint"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Endpoint/JointMaterialElection.lean": {
+      "bytes": 28044,
+      "git_blob_sha": "9952b892391ad50a9bada2a6f1925277ea8289a0"
+    },
+    "CriticalEmbedding/Endpoint/FiniteExitAssembly.lean": {
+      "bytes": 25762,
+      "git_blob_sha": "9cfb46170ad6a486461a63f969c2e1020576ebdc"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Endpoint.JointMaterialElection CriticalEmbedding.Endpoint.FiniteExitAssembly",
+      "exit_code": 1,
+      "duration_sec": 39.59,
+      "output_bytes": 428424
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 84.99
+}
