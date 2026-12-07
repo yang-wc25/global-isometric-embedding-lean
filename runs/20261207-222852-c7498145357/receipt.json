@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T22:38:02Z",
+  "commit_sha": "1e9d70a720389b92fc7c76c2753053b8008dc058",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 15,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.RewrittenAffineMetric",
+    "CriticalEmbedding.Coefficients.RewrittenLongSupport",
+    "CriticalEmbedding.Coefficients.NativeInvoiceEventBounds",
+    "CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed",
+    "CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients",
+    "CriticalEmbedding.Coefficients.NativeGlobalThom"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_materialRewrittenMetricOutsideSpan",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_funded_rewritten_sections",
+    "CriticalEmbedding.Coefficients.FlagStarRows.ae_rewritten_long",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.carried_invoice_event_bound",
+    "CriticalEmbedding.Coefficients.NativeStress.incomingPulseMark_eq_initial",
+    "CriticalEmbedding.Coefficients.NativeStress.incomingPulseMark_smooth",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.coefficients_unique",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.solution_smoothOn",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_solution_bound",
+    "CriticalEmbedding.Coefficients.NativeNormalCoefficients.compact_coefficient_jets",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.elected_lift_homology_isIso",
+    "CriticalEmbedding.Coefficients.NestedThomTargetLifts.elected_evaluation_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_retained_shifted_thom",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_native_good_pair_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.original_good_path_spheres"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/RewrittenAffineMetric.lean": {
+      "bytes": 29027,
+      "git_blob_sha": "ea5509520a245db94ccd8086482958cc28466f56"
+    },
+    "CriticalEmbedding/Coefficients/RewrittenLongSupport.lean": {
+      "bytes": 20405,
+      "git_blob_sha": "21ee71949a44afae9580ead828af5ed0f4de5aa4"
+    },
+    "CriticalEmbedding/Coefficients/NativeInvoiceEventBounds.lean": {
+      "bytes": 7378,
+      "git_blob_sha": "a58e102bdfcfe7ff8ffcad5953f6e5c0bd294292"
+    },
+    "CriticalEmbedding/Coefficients/NativeIncomingPulseSpeed.lean": {
+      "bytes": 6686,
+      "git_blob_sha": "c59fefe3502796dc3985e85066c7254fb1c7c193"
+    },
+    "CriticalEmbedding/Coefficients/NativeSmoothNormalCoefficients.lean": {
+      "bytes": 9863,
+      "git_blob_sha": "b766a197c30e56427e88e10ab2df83d0c3bb2529"
+    },
+    "CriticalEmbedding/Coefficients/NativeGlobalThom.lean": {
+      "bytes": 20611,
+      "git_blob_sha": "ce2b5386d39da78fec250fa75ad60d6a2e5f372b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.RewrittenAffineMetric CriticalEmbedding.Coefficients.RewrittenLongSupport CriticalEmbedding.Coefficients.NativeInvoiceEventBounds CriticalEmbedding.Coefficients.NativeIncomingPulseSpeed CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients CriticalEmbedding.Coefficients.NativeGlobalThom",
+      "exit_code": 1,
+      "duration_sec": 501.56,
+      "output_bytes": 1645715
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 553.51
+}
