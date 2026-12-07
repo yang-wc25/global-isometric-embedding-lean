@@ -1,0 +1,92 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:50:23Z",
+  "commit_sha": "3fb629fff26789724573ae2f36738715e8d039e1",
+  "worker_session": "lean-builder-2",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 63,
+    "removed": 207
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.UniformPhysicalThresholds",
+    "CriticalEmbedding.Convergence.PhysicalEntryScale",
+    "CriticalEmbedding.Convergence.PhysicalStressComparison",
+    "CriticalEmbedding.Convergence.PhysicalHeightReserve",
+    "CriticalEmbedding.Convergence.PhysicalComparisonUnits",
+    "CriticalEmbedding.Convergence.PhysicalQuarticContinuation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.smoothedCorrectionPair_joint_moments_explicit",
+    "CriticalEmbedding.Convergence.physicalUniformThreshold_native",
+    "CriticalEmbedding.Convergence.physicalInitialAmplitude_spec",
+    "CriticalEmbedding.Convergence.exists_uniform_installed_physicalEntry",
+    "CriticalEmbedding.Convergence.exists_physical_comparison_row_floor",
+    "CriticalEmbedding.Convergence.exists_physicalComparison_stress_test",
+    "CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas.exists_lowPosition_height_price",
+    "CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas.exists_raw_smoothed_height_reserve",
+    "CriticalEmbedding.Convergence.physicalComparison_same_operation",
+    "CriticalEmbedding.Convergence.physicalFiniteContinuation_of_quarticPackets",
+    "CriticalEmbedding.Convergence.exists_guarded_quartic_packet"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/UniformPhysicalThresholds.lean": {
+      "bytes": 10878,
+      "git_blob_sha": "638ff66b43a9e7878fc0fbda1de759595e8a0d32"
+    },
+    "CriticalEmbedding/Convergence/PhysicalEntryScale.lean": {
+      "bytes": 18085,
+      "git_blob_sha": "9c330c4f47fba7a0ff2081b0d99d040243660af7"
+    },
+    "CriticalEmbedding/Convergence/PhysicalStressComparison.lean": {
+      "bytes": 15478,
+      "git_blob_sha": "53abe6e08833d9f3d7308670a0581594e6dbf3a1"
+    },
+    "CriticalEmbedding/Convergence/PhysicalHeightReserve.lean": {
+      "bytes": 11489,
+      "git_blob_sha": "3849bcb3aae659569cab3a2821706e4d3e9ceaf4"
+    },
+    "CriticalEmbedding/Convergence/PhysicalComparisonUnits.lean": {
+      "bytes": 10217,
+      "git_blob_sha": "f2c23531af6f5f71b0103243f4f1dff38666003f"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticContinuation.lean": {
+      "bytes": 29405,
+      "git_blob_sha": "3b8e2dfc5e18785e58a7b6605933098910707266"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.UniformPhysicalThresholds CriticalEmbedding.Convergence.PhysicalEntryScale CriticalEmbedding.Convergence.PhysicalStressComparison CriticalEmbedding.Convergence.PhysicalHeightReserve CriticalEmbedding.Convergence.PhysicalComparisonUnits CriticalEmbedding.Convergence.PhysicalQuarticContinuation",
+      "exit_code": 1,
+      "duration_sec": 63.17,
+      "output_bytes": 265506
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 119.16
+}
