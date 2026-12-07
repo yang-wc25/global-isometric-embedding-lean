@@ -1,0 +1,131 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.candidate01.native-contract.v1",
+  "candidate_state": "UNCOMPILED",
+  "source": {
+    "bytes": 22653,
+    "git_sha": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+    "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f"
+  },
+  "query": {
+    "bytes": 24149,
+    "git_sha": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+    "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f"
+  },
+  "frozen_header": {
+    "bytes": 766,
+    "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+    "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa",
+    "byte_range": [
+      18132,
+      18898
+    ]
+  },
+  "new_body": {
+    "byte_range": [
+      18898,
+      22619
+    ],
+    "bytes": 3721,
+    "git_sha": "d6a30521b5239214ccab18d14b12d056d694d096",
+    "sha256": "a9fc91c8345c458698a13761feba6f484bd407fc8d9de70941469edf7f4d0cf4"
+  },
+  "query_tail": {
+    "bytes": 1496,
+    "git_sha": "7cb83f4edec2edbf7efee1aecd17def460dd7c6b",
+    "sha256": "7e56032f047c67010bd844649f4acfb1f930b7e03ec85537b7322c7dda98dc99"
+  },
+  "prior_contract": {
+    "phase_one_commit": "5d0e483ab88b047db7e6c13b43d632b30afca873",
+    "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/native-verification-plan.json",
+    "bytes": 5063,
+    "git_sha": "8818af024410d42dd18ce35f32fa74d0a2bb6edb",
+    "sha256": "5eb6c4ff460fd4ce21c450179021eaf1befa6fb585a4f6df1401025b72b3924f"
+  },
+  "local_submission": "Only TB01's registered current-generation foreground entry. No old-domain commands, duplicate mutex or second local runtime. The existing 45-command plan is unchanged; the explicit incremental dependency table and candidate must be separately admitted.",
+  "G1": {
+    "draft_argv": [
+      "<verified absolute Lean4.35.0 executable>",
+      "-j1",
+      "-DwarningAsError=true",
+      "-Dpp.maxSteps=2000000",
+      "--root",
+      "<isolated A>",
+      "-o",
+      "<fresh O>/CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.olean",
+      "<isolated A>/CriticalEmbedding/NewBatch10/OneParameterExcessOneChecks.lean"
+    ],
+    "preconditions": "Exact current source with no queries; previously absent primary output; runtime-bound verified compiler, read-only input providers, allowed writable roots and recorded winning import artifacts; physically isolated authorized generation. Freeze actual argv/cwd/env/paths before running.",
+    "acceptance": "Actual normal exit 0, complete empty stdout and stderr, nonempty newly generated exact-name object and unchanged input/dependency identities. Record each diagnostic verbatim on failure; no source fallback based only on speculation.",
+    "actual": {
+      "argv": null,
+      "exit": null,
+      "stdout": null,
+      "stderr": null,
+      "object": null
+    }
+  },
+  "G2": {
+    "draft_argv": [
+      "<same verified absolute Lean4.35.0 executable>",
+      "-j1",
+      "-DwarningAsError=true",
+      "-Dpp.maxSteps=2000000",
+      "--root",
+      "<independent I>",
+      "<independent I>/CriticalEmbedding/NewBatch10/OneParameterExcessOneAudit.lean"
+    ],
+    "preconditions": "Full same-body 24149B query source, independent I with actual provider search excluding the new producer source/output. No -o to A/O. --root and no-o alone do not prove isolation. Preserve all nine full types and per-declaration axiom sets.",
+    "subjects": [
+      "ScalarEndpointSourceReview.small_holder_on_ball",
+      "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+      "ScalarEndpointSourceReview.compact_small_holder_bound",
+      "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+      "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+      "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+      "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+      "not_surjective_fst_comp_of_not_surjective_slice",
+      "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one"
+    ],
+    "acceptance": "Actual normal exit 0 and no warning/error. For each actual private kernel name independently verify the complete intended type, independent source universes/instances/premises and unchanged conclusion; the observed axiom set must be empty or a subset of [propext, Classical.choice, Quot.sound]. Source predictions are not outputs.",
+    "actual": {
+      "argv": null,
+      "exit": null,
+      "stdout": null,
+      "stderr": null,
+      "types": null,
+      "axioms": null
+    }
+  },
+  "dependencies": {
+    "external_source_modules": 2819,
+    "core_saved_source_ilean_closure": 1656,
+    "source_graph_reference": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/source-closure.json",
+    "shared_cache_plan_covered": 2778,
+    "Mathlib_known_ZIP_increment": 38,
+    "GE_extra_source_producers": [
+      "GlobalEmbedding.Offline.TaylorAlongLine",
+      "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+      "GlobalEmbedding.Paper.RegularLevelLocalGraph"
+    ],
+    "no_current_artifact_readiness_claim": true
+  },
+  "external_service_boundary": {
+    "registration": 7474700740,
+    "B10_clarifying_coordination": 7474952085,
+    "first_request": 7474951690,
+    "first_request_target": "Original 17136B scalar source at fixed 5d0e483a, not the new P1 candidate.",
+    "first_request_actual_result": "PENDING at packet construction",
+    "P1_requests": 0,
+    "rule": "Reuse only the already-existing owner-hosted service for explicitly fixed one-shot diagnostics. No service/automation/branch creation or modification to TB01 local resources. Archive actual commands/inputs/logs/exits and distinguish a supported files check from the local strict contract. No implicit claim that files mode accepts extra argv fields."
+  },
+  "existing_external_ER4": "The separately preserved fixed-run receipt/log and root/independent reviews show two prior exact-source elaborations with correct full type and standard axioms. They do not provide P1 execution or the strict G1/G2 artifact/search evidence.",
+  "later_project_gate": "Even both candidate gates would not settle the original full theorem: a correct canonical integration, exact Theorem1 signature, complete lake build and actual standard-axiom-only report remain required.",
+  "historical_accepted": 107,
+  "new_accepted": 0,
+  "new_canonical_Lean": 0,
+  "new_public_names": 0,
+  "local_native_calls": 0,
+  "local_lock_calls": 0,
+  "external_diagnostic_requests": 1,
+  "Theorem1": "OPEN"
+}

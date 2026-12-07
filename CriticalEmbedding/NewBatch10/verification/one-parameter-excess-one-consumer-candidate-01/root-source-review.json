@@ -1,0 +1,66 @@
+{
+  "schema": "B10.P1.private-candidate.root.source-review.v1",
+  "utc": "2026-12-07 07:27:08 UTC",
+  "source": {
+    "bytes": 22653,
+    "git_sha": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+    "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f"
+  },
+  "audit": {
+    "bytes": 24149,
+    "git_sha": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+    "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f"
+  },
+  "original_head": {
+    "bytes": 766,
+    "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+    "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+  },
+  "proof_suffix": {
+    "bytes": 3721,
+    "git_sha": "d6a30521b5239214ccab18d14b12d056d694d096",
+    "sha256": "a9fc91c8345c458698a13761feba6f484bd407fc8d9de70941469edf7f4d0cf4"
+  },
+  "same_file_old_bodies": 8,
+  "all_old_scalar_and_ER4_bytes_reconstructed_exactly": true,
+  "query_tail": {
+    "bytes": 1496,
+    "git_sha": "7cb83f4edec2edbf7efee1aecd17def460dd7c6b",
+    "sha256": "7e56032f047c67010bd844649f4acfb1f930b7e03ec85537b7322c7dda98dc99"
+  },
+  "private_declarations": 9,
+  "ordinary_imports": 16,
+  "strict_query_commands": 0,
+  "checked_query_subjects": [
+    "ScalarEndpointSourceReview.small_holder_on_ball",
+    "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+    "ScalarEndpointSourceReview.compact_small_holder_bound",
+    "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+    "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+    "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+    "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+    "not_surjective_fst_comp_of_not_surjective_slice",
+    "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one"
+  ],
+  "mathematics": "Read the complete 3721-byte new proof. At z₀ obtain the actual fixed submersion graph and use its dimension identity with dimX=dimF+1 and dimP=1 to get dimK=2. B=W∩g⁻¹'R and q=fst∘g stay on K. The image equality is proved in both directions. At each u∈B, hL and hT are actual ambient derivatives from open-domain smoothness, the zero germ yields L.comp T=0, and hsur is reapplied at z=g u. The material inr and parameter fst compositions have the correct domains. Existing ER4 gives non-surjectivity; the rank-one target theorem contradicts a nonzero underlying linear derivative. The original scalar endpoint supplies nullity in the unchanged parameter volume; countable local nullity and one AE parameter with all x supply the exact conclusion.",
+  "real_pending": "This is source review. Kernel subtype/typeclass inference, Nat dimension arithmetic, derivative definitional reductions, same-file private-name visibility, full elaborated types, strict diagnostics and actual axioms remain to be read from native execution. The prior eight bodies are unchanged even where old conditional fallback notes exist. Do not apply a fallback without an actual diagnosis.",
+  "checker_correction": {
+    "scope": "JavaScript data-only checker, no native invocation or source mutation",
+    "message": "import plan",
+    "cause": "The heuristic string prefix ending at the first open token differed from trimEnd(import fixture); superseded by exact frozen UTF-8 byte prefix and full import-line list comparison."
+  },
+  "implementation_release": {
+    "bytes": 1931,
+    "git_sha": "81b1b288a3058b977f57eeff3400c1a8caf0543e",
+    "sha256": "35109b58ee5f4730125f729d88ae56e390496151a854d26f78a85921993107c3"
+  },
+  "historical_accepted": 107,
+  "new_accepted": 0,
+  "P1_actual_native": null,
+  "local_native_calls": 0,
+  "local_lock_calls": 0,
+  "external_diagnostic_request_count": 1,
+  "external_request": 7474951690,
+  "external_diagnostic_target": "original scalar only, not this new P1 candidate",
+  "Theorem1": "OPEN"
+}

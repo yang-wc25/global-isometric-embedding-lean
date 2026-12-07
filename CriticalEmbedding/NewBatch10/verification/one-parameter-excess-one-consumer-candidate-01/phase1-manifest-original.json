@@ -1,0 +1,254 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.phase1.packet.v1",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/",
+  "claim": 7474497291,
+  "observed_base": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "observed_base_root": "6ea37a75205c41ae00812d8a0f0c69334fbacd8e",
+  "original_owned_tree": "8d8ea506878df75003c8419fe1f6dd23fcea9c00",
+  "original_owned_leaves": 1229,
+  "original_owned_tree_objects": 142,
+  "count_without_manifest": 25,
+  "bytes_without_manifest": 441594,
+  "files": [
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/README.md",
+      "role": "current state and exact scope",
+      "bytes": 3649,
+      "git_sha": "cde072ad28a176ad764c102aba076ad976ef4f2a",
+      "sha256": "7a10329ff9f12fa6476172a8a25157876a4cdbc636562b450991a76fb7391720",
+      "ends_with_LF": true
+    },
+    {
+      "name": "private-declaration.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/private-declaration.lean.txt",
+      "role": "frozen bodyless private signature",
+      "bytes": 766,
+      "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa",
+      "ends_with_LF": true
+    },
+    {
+      "name": "imports-only-context.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/imports-only-context.lean.txt",
+      "role": "header fixture only; no composite proof",
+      "bytes": 772,
+      "git_sha": "eba53549336fb9c3de02f6d1db0bdf21e4298be0",
+      "sha256": "f157946e80cfefd3374e3bd7be390ff066c9ee1ad025fb9a7554a0e317aba1d6",
+      "ends_with_LF": true
+    },
+    {
+      "name": "dependency-micrograph.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/dependency-micrograph.json",
+      "role": "seven-leaf phase-one dependency graph",
+      "bytes": 4159,
+      "git_sha": "814f74a67ded50784c90c259921887ad80be0ace",
+      "sha256": "5f363620ec6d2260fe2c328095966059a4cb5dbcdd467a67dd60e4af2155448d",
+      "ends_with_LF": true
+    },
+    {
+      "name": "native-verification-plan.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/native-verification-plan.json",
+      "role": "future validation contract, no command executed",
+      "bytes": 5063,
+      "git_sha": "8818af024410d42dd18ce35f32fa74d0a2bb6edb",
+      "sha256": "5eb6c4ff460fd4ce21c450179021eaf1befa6fb585a4f6df1401025b72b3924f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "claim-body-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/claim-body-original.md",
+      "role": "complete original registration",
+      "bytes": 6118,
+      "git_sha": "272764769a76900e46f768f216538f50b2168535",
+      "sha256": "44dfd3e2fbe0af79c27d78c095917dd83dc1d06c0983be22f4124d7839f8ec42",
+      "ends_with_LF": true
+    },
+    {
+      "name": "claim-search.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/claim-search.json",
+      "role": "actual ledger scope and latest changes",
+      "bytes": 3449,
+      "git_sha": "e1ff0a286be78a1c7650c4cbc6db111c620b5c4d",
+      "sha256": "7fa856aef9316bc59e555fed7f4768e8b86211264972cf7be3b584a4c30e37bd",
+      "ends_with_LF": true
+    },
+    {
+      "name": "claims-ordered-ids.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/claims-ordered-ids.txt",
+      "role": "all 1039 pre-registration ordered IDs",
+      "bytes": 11429,
+      "git_sha": "abb884ef33cd12879a7b7ee17d88ea44403acc0f",
+      "sha256": "9ecf1c6ebd11c90f2f50c0b37fb302857dbe9bd5b064aef2762bc7e37cb24083",
+      "ends_with_LF": true
+    },
+    {
+      "name": "selected-owner-originals.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/selected-owner-originals.json",
+      "role": "preserved existing-owner boundaries",
+      "bytes": 81084,
+      "git_sha": "6b68e455b2e280a8362c4c6590237d730941729e",
+      "sha256": "a0df911e0d7a38f2c308963996f5258b9efd5e3b413326e2eafa7c0374bce748",
+      "ends_with_LF": true
+    },
+    {
+      "name": "author-review-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/author-review-original.md",
+      "role": "historical no-body proposal review",
+      "bytes": 3970,
+      "git_sha": "d461c6c0afca0375235076e667b1727468c3e211",
+      "sha256": "785c937f33a7aac4008040e91a43185217ac7d7dcc1d52029737fb584dbfe48e",
+      "ends_with_LF": true
+    },
+    {
+      "name": "definitions-scope-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/definitions-scope-original.json",
+      "role": "historical mathematical ownership review",
+      "bytes": 6073,
+      "git_sha": "68927852fc41d4c6b112e952d52e58e1aa3e6052",
+      "sha256": "887b69fa9a179e8f00083aaebd57040f1e1afa2c0703fbf026a1a941519ac702",
+      "ends_with_LF": true
+    },
+    {
+      "name": "independent-math-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/independent-math-original.json",
+      "role": "original independent mathematical review",
+      "bytes": 2057,
+      "git_sha": "f4906d8c8940c9c0cc8b97a6e914856398953b67",
+      "sha256": "59b52b5a6b21601ebfc53d3f3d30b9ca4dddcb09ae1a5ecc783f21f28e2bfe68",
+      "ends_with_LF": false
+    },
+    {
+      "name": "independent-scope-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/independent-scope-original.json",
+      "role": "original unregistered-scope review",
+      "bytes": 847,
+      "git_sha": "bb857e498b02444c5dc9f5d749be0151d93b5f37",
+      "sha256": "38496edf4890466f85935b7585ddcd93535cfccae1d731942abf745e11e5b2e5",
+      "ends_with_LF": false
+    },
+    {
+      "name": "independent-assembly-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/independent-assembly-original.json",
+      "role": "actual independent source assembly/closure review",
+      "bytes": 2483,
+      "git_sha": "5140837b998cc841ccc40b4d2e569d52f2cd0730",
+      "sha256": "bf4690aa9be3b17477772c5f38671841ac78ba3a038eaddca114e9f985371876",
+      "ends_with_LF": false
+    },
+    {
+      "name": "assembly-plan-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/assembly-plan-original.md",
+      "role": "original assembly plan",
+      "bytes": 2582,
+      "git_sha": "5a7dca0be52992f6663077252111614c10e06794",
+      "sha256": "9900c2dd1a37541a49d95c7cb1d556a331e2563655f6622b80b371c3b0c9e33a",
+      "ends_with_LF": true
+    },
+    {
+      "name": "assembly-recipe.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/assembly-recipe.json",
+      "role": "exact reversible byte recipe",
+      "bytes": 5818,
+      "git_sha": "1032d4787ee1458da5d53d190d1ebb83d9a4fc08",
+      "sha256": "289a8b965651997989ecb104d5a1225bd56c49c663e33e9f9a9e879ba8202dbd",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-closure.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/source-closure.json",
+      "role": "actual two-node source graph extension",
+      "bytes": 8355,
+      "git_sha": "bc196425ccf7badf863deda875335868177f096b",
+      "sha256": "e200208eb44529fe9212155a5b0b4caa6ffd2c5c4c1d01f23ca10616cc68004c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "source-set-2819.tsv",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/source-set-2819.tsv",
+      "role": "complete sorted external source identities",
+      "bytes": 211822,
+      "git_sha": "c16ca545a1d829c0de38446edc35e2202c70d137",
+      "sha256": "0b79cd321d8f2c59ae656dd654a2d8df5453e39b176bb797886ad0dcec29c78c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "RegularLevelLocalGraph.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/RegularLevelLocalGraph.lean.source.txt",
+      "role": "unchanged fixed upstream graph source",
+      "bytes": 7098,
+      "git_sha": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732",
+      "ends_with_LF": true
+    },
+    {
+      "name": "scalar-combined02-original.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/scalar-combined02-original.lean.source.txt",
+      "role": "unchanged seven existing private proof bodies and original queries",
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "ER4SliceProjection-original.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/ER4SliceProjection-original.lean.source.txt",
+      "role": "unchanged pre-existing root private proof",
+      "bytes": 1109,
+      "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846",
+      "ends_with_LF": true
+    },
+    {
+      "name": "EqualDimRegularZeros-reference.lean.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/EqualDimRegularZeros-reference.lean.txt",
+      "role": "existing accepted T26 source for comparison only",
+      "bytes": 5650,
+      "git_sha": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c",
+      "sha256": "c9b328ae63578211b2f165f310423e95989c8cc3729a6fe9023f8e6532370610",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-source-assembly-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/root-source-assembly-review.json",
+      "role": "actual root data-only graph/byte checks",
+      "bytes": 3786,
+      "git_sha": "2bb9dd02a9563bbf9f6f7fafe93a31316fc8be7d",
+      "sha256": "c5b92e48f4e9100bcae42d2ad483b22ce51e231e5e916a70eea7d263b192583f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "previous-publication-originals.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/previous-publication-originals.json",
+      "role": "complete six original dfad4 receipts and notice",
+      "bytes": 36967,
+      "git_sha": "82fbaaa8b5fa334194a26fde7eb95817fdab5cbf",
+      "sha256": "fb9b86e0d2a95a6bad9f878c8fcc859ca7954cbe8c3e41181b3ac18296b41f1a",
+      "ends_with_LF": true
+    },
+    {
+      "name": "coordination-observation.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-phase1-01/coordination-observation.json",
+      "role": "actual base and current successor boundary",
+      "bytes": 9352,
+      "git_sha": "85785d373687a0b0c387d5290e19b339a7c458ea",
+      "sha256": "b1000d897b633d2d176528cecc8a8d4bf208534f81ce1fd29bef7ee0dafb4e6b",
+      "ends_with_LF": true
+    }
+  ],
+  "status": {
+    "scope": "Phase one for a private same-file integration consumer only; no new P1 body.",
+    "historical_accepted": 107,
+    "new_accepted": 0,
+    "new_canonical_Lean": 0,
+    "new_public_names": 0,
+    "B10_new_native_submissions": 0,
+    "B10_new_shared_lock_calls": 0,
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "Theorem1": "OPEN"
+  },
+  "proof_release": "Requires main publication and actual complete root+independent POST; no release recorded here.",
+  "external_ER4": "A pre-existing separate service reported native output; full independent actual evidence review is in progress, no strict acceptance in this packet."
+}

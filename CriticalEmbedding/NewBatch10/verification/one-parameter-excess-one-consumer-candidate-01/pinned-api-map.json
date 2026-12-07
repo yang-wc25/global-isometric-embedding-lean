@@ -1,0 +1,195 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.source-api-map.v1",
+  "timestamp_utc": "2026-12-07T07:14:46.693576+00:00",
+  "claim": 7474497291,
+  "source_repo_pins": {
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "goal_scope": "P=Fin 1→ℝ, real normed finite-dimensional X,F, dim X=dim F+1, same f on joint open S. R is its set of bad zeros. Only its bad zeros require total derivative onto.",
+  "connections": [
+    "At z₀∈R the first conjunct of regular_level_local_graph already is finrank ℝ K + finrank ℝ F = finrank ℝ (P×X). Substitute Module.finrank_prod, Module.finrank_fin_fun ℝ, and the given dim X=dim F+1. Natural-number addition and cancellation yield dim K=2 without Nat.sub or an identification K≃P. Completeness in the upstream proof is supplied internally.",
+    "For each u∈B=W∩g⁻¹'(R), put z=g u. Open W gives a true ambient neighborhood at u. Define q=fun k ↦ (g k).1 on all K. ContDiffOn.fst gives joint C∞ on W, ContDiffOn.contDiffAt gives ambient C∞ at u, and (contDiffAt_infty.mp …) 2 specializes it to C². This uses W, not the arbitrary subset B. No C∞ property of a zero extension is used.",
+    "The chart equality g''W = V∩f⁻¹'{0} supplies f∘g=0 as a germ at u. At this moving z use total surjectivity from hsur and material slice non-surjectivity from z∈R. The private ER4 input takes T=Dg(u), L=Df(z). Its conclusion agrees with Dq(u) by fderiv.fst. At the fixed original target P, surjective_of_nonzero_of_finrank_eq_one concerns a LinearMap. Apply it to the underlying real linear map of Dq with Module.finrank_fin_fun ℝ. A nonzero underlying map would be onto. Use ContinuousLinearMap.coe_inj (or extensionality) to lift underlying-map equality to the equality Dq=0 required by the private endpoint. No assertion about the rank of F enters this step.",
+    "Apply the same-file plane_scalar_critical_endpoint on source K, target P, function q and arbitrary B. For the local projected set use the reverse inclusion of the chart identity: given z∈R∩V its zero equation gives z∈g''W. Thus fst''(R∩V)⊆q''B, and measure_mono_null supplies the chart hypothesis. GlobalEmbedding.Paper.avoidance_image_null_of_locally_null consumes μ=volume on P, source P×X and map fst. A real finite-dimensional normed space is proper and hence second countable. No measurability of R, B, or images is required.",
+    "Finally MeasureTheory.ae_iff identifies the AE claim with zero volume of the parameters where the all-x property fails. Classically a failing a yields x with (a,x)∈S, f(a,x)=0 and a nononto actual material derivative; hence a∈fst''R (reverse inclusion holds too). One inclusion and measure_mono_null suffice. This proves the desired all-x quantifier at the same a without any intersection indexed by uncountably many material points."
+  ],
+  "sources": [
+    {
+      "owner": "globalEmbedding",
+      "file": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "id": {
+        "bytes": 7098,
+        "git": "47549bd8825463e0667aebfefadf76709de97932",
+        "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+      },
+      "lines": {
+        "27-37": "theorem regular_level_local_graph\n    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)\n    {x : E} (hx : x ∈ U) (hzero : f x = 0)\n    (hsurj : Function.Surjective (fderiv ℝ f x)) :\n    let K := (fderiv ℝ f x).ker\n    Module.finrank ℝ K + Module.finrank ℝ F = Module.finrank ℝ E ∧\n      ∃ (V : Set E) (W : Set K) (g : K → E),\n        IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsOpen W ∧ (0 : K) ∈ W ∧\n          ContDiffOn ℝ ∞ g W ∧ g '' W = V ∩ f ⁻¹' {0} := by",
+        "41-45": "  let d := fderiv ℝ f x\n  have hrange : d.range = ⊤ := LinearMap.range_eq_top.mpr hsurj\n  have hdim := d.toLinearMap.finrank_range_add_finrank_ker\n  rw [hrange, finrank_top] at hdim\n  refine ⟨by simpa only [d, add_comm] using hdim, ?_⟩"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/LinearAlgebra/Dimension/Constructions.lean",
+      "id": {
+        "bytes": 25860,
+        "git": "6ee00ba8605ced9c5ea570c8ed5054b88e5808be",
+        "sha256": "401fc11924868d9527228d691c2753ee482c65812899c7ceaff8df981c1b8cec"
+      },
+      "lines": {
+        "161-163": "theorem Module.finrank_prod [Module.Finite R M] [Module.Finite R M'] :\n    finrank R (M × M') = finrank R M + finrank R M' := by\n  simp [finrank, rank_lt_aleph0 R M, rank_lt_aleph0 R M']",
+        "326-326": "theorem Module.finrank_fin_fun {n : ℕ} : finrank R (Fin n → R) = n := by simp"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+      "id": {
+        "bytes": 44691,
+        "git": "e6c0c59e63096669d9f85c48ec8e52c43624d987",
+        "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92"
+      },
+      "lines": {
+        "305-307": "theorem ContDiffOn.fst {f : E → F × G} {s : Set E} (hf : ContDiffOn 𝕜 n f s) :\n    ContDiffOn 𝕜 n (fun x => (f x).1) s :=\n  contDiff_fst.comp_contDiffOn hf"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Analysis/Calculus/ContDiff/Defs.lean",
+      "id": {
+        "bytes": 64696,
+        "git": "c589e5644a4a5d3317e398c306ec04bea45041fd",
+        "sha256": "c436e0c185d3a52da5be9be371a3c954e7a63714288aaba7ae67bc769f32b825"
+      },
+      "lines": {
+        "942-943": "theorem contDiffAt_infty : ContDiffAt 𝕜 ∞ f x ↔ ∀ n : ℕ, ContDiffAt 𝕜 n f x := by\n  simp [← contDiffWithinAt_univ, contDiffWithinAt_infty]",
+        "962-964": "theorem ContDiffOn.contDiffAt (h : ContDiffOn 𝕜 n f s) (hx : s ∈ 𝓝 x) :\n    ContDiffAt 𝕜 n f x :=\n  (h _ (mem_of_mem_nhds hx)).contDiffAt hx",
+        "970-971": "theorem ContDiffAt.of_le (h : ContDiffAt 𝕜 n f x) (hmn : m ≤ n) : ContDiffAt 𝕜 m f x :=\n  ContDiffWithinAt.of_le h hmn"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Analysis/Calculus/FDeriv/Prod.lean",
+      "id": {
+        "bytes": 26720,
+        "git": "ca6c9ca11a73874b92fc7b30708b6af1fafb3c61",
+        "sha256": "e7ecc434dce627691c5d2d757d9719cef9b784407e0559382c56d1ccf3d24375"
+      },
+      "lines": {
+        "195-197": "theorem fderiv.fst (h : DifferentiableAt 𝕜 f₂ x) :\n    fderiv 𝕜 (fun x => (f₂ x).1) x = (fst 𝕜 F G).comp (fderiv 𝕜 f₂ x) :=\n  h.hasFDerivAt.fst.fderiv"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean",
+      "id": {
+        "bytes": 27621,
+        "git": "e6592f1d73e5a8375877ae5b0c6b53fd073d916a",
+        "sha256": "4504cba5829596cca4973261a450ff4172bbafe742f90b1e5573406e827e2cab"
+      },
+      "lines": {
+        "610-612": "theorem surjective_of_nonzero_of_finrank_eq_one {W A : Type*} [Semiring A] [Module A V]\n    [AddCommGroup W] [Module K W] [Module A W] [LinearMap.CompatibleSMul V W K A]\n    (h : finrank K W = 1) {f : V →ₗ[A] W} (w : f ≠ 0) : Surjective f := by"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "id": {
+        "bytes": 46308,
+        "git": "3aa8a4b1764c8a47541336e448ad0af111121f0d",
+        "sha256": "c284f41e30b93676e25f733a55bf4d8478474a0b5ff3d056f519a795fc5e6bef"
+      },
+      "lines": {
+        "114-117": "attribute [coe] ContinuousLinearMap.toLinearMap\n/-- Coerce continuous linear maps to linear maps. -/\ninstance LinearMap.coe : Coe (M₁ →SL[σ₁₂] M₂) (M₁ →ₛₗ[σ₁₂] M₂) := ⟨toLinearMap⟩\n",
+        "156-158": "@[simp, norm_cast]\ntheorem coe_inj {f g : M₁ →SL[σ₁₂] M₂} : (f : M₁ →ₛₗ[σ₁₂] M₂) = g ↔ f = g :=\n  coe_injective.eq_iff"
+      }
+    },
+    {
+      "owner": "B10",
+      "file": "combined02.lean.txt",
+      "id": {
+        "bytes": 17136,
+        "git": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+        "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+      },
+      "lines": {
+        "318-323": "private theorem plane_scalar_critical_endpoint {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) {s : Set E} {f : E -> (Fin 1 -> Real)}\n    (hf : forall x, s x -> ContDiffAt Real 2 f x)\n    (hcrit : forall x, s x -> fderiv Real f x = 0) :\n    volume (Set.image f s) = 0 := by"
+      }
+    },
+    {
+      "owner": "B10",
+      "file": "ER4SliceProjection.lean.source.txt",
+      "id": {
+        "bytes": 1109,
+        "git": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+        "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+      },
+      "lines": {
+        "4-14": "private theorem not_surjective_fst_comp_of_not_surjective_slice\n    {P : Type*} {X : Type*} {K : Type*} {F : Type*}\n    [NormedAddCommGroup P] [NormedSpace ℝ P]\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup K] [NormedSpace ℝ K]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (T : K →L[ℝ] P × X) (L : P × X →L[ℝ] F)\n    (hzero : L.comp T = 0) (hL : Function.Surjective L)\n    (hbad : ¬ Function.Surjective (L.comp (ContinuousLinearMap.inr ℝ P X))) :\n    ¬ Function.Surjective ((ContinuousLinearMap.fst ℝ P X).comp T)\n  := by"
+      }
+    },
+    {
+      "owner": "globalEmbedding",
+      "file": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "id": {
+        "bytes": 1878,
+        "git": "291e193832e830dfc57b9943dcad15858c0ea080",
+        "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+      },
+      "lines": {
+        "21-25": "theorem avoidance_image_null_of_locally_null\n    {X Z : Type*} [TopologicalSpace X] [SecondCountableTopology X] [MeasurableSpace Z]\n    (μ : Measure Z) (R : Set X) (f : X → Z)\n    (hlocal : ∀ x ∈ R, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ μ (f '' (R ∩ U)) = 0) :\n    μ (f '' R) = 0 := by"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+      "id": {
+        "bytes": 37378,
+        "git": "2621b1116ba3fe77f7c9b9be75282a880e893b87",
+        "sha256": "29f678fceb142dc3500bef1cd6a0d6a18dbc4d20d2310c3c963a53cba5dfe4fe"
+      },
+      "lines": {
+        "555-557": "instance (priority := 900) FiniteDimensional.proper_real (E : Type u) [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [FiniteDimensional ℝ E] : ProperSpace E :=\n  FiniteDimensional.proper ℝ E"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/Topology/MetricSpace/ProperSpace.lean",
+      "id": {
+        "bytes": 6933,
+        "git": "f0fe9a8b72844011e0a30b8c50c208a2d75b48f8",
+        "sha256": "089dca88178da523cc604341cfaccdf500534fa7fcdee47f32c07861e81de55d"
+      },
+      "lines": {
+        "66-67": "instance (priority := 100) secondCountable_of_proper [ProperSpace α] :\n    SecondCountableTopology α := by"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/MeasureTheory/OuterMeasure/Basic.lean",
+      "id": {
+        "bytes": 9178,
+        "git": "b693f72210c3f54819d17efd3cee9fa817fa6f49",
+        "sha256": "f44bd1a4b1032b0bfb949d9aa83270989cb8395234e1022a5b5c8b31e65a5fad"
+      },
+      "lines": {
+        "52-53": "theorem measure_mono_null (h : s ⊆ t) (ht : μ t = 0) : μ s = 0 :=\n  eq_bot_mono (measure_mono h) ht"
+      }
+    },
+    {
+      "owner": "mathlib",
+      "file": "Mathlib/MeasureTheory/OuterMeasure/AE.lean",
+      "id": {
+        "bytes": 13526,
+        "git": "cea85fb52e985c4fcd030b8d06676b75f57dc080",
+        "sha256": "d595093574d46d09420feee799ae77012518f51483db1e92744cce91c9e0166d"
+      },
+      "lines": {
+        "134-135": "theorem ae_iff {p : α → Prop} : (∀ᵐ a ∂μ, p a) ↔ μ { a | ¬p a } = 0 :=\n  Iff.rfl",
+        "137-137": "theorem compl_mem_ae_iff {s : Set α} : sᶜ ∈ ae μ ↔ μ s = 0 := by simp only [mem_ae_iff, compl_compl]"
+      }
+    }
+  ],
+  "observation": "All 14 full primary texts read and hashed locally; snippets use original one-based line numbers. Two B10 sources are private uncompiled candidate texts. This is a source-only handoff; no new declaration, proof body, compiled result, cache action, or lock.",
+  "lean_lake_commands": 0
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "B10.ER4.external-existing-native.root-review.v1",
+  "utc": "2026-12-07 07:22:12 UTC",
+  "run_archive_commit": "472338c651e37b36035facacd360919800d977d0",
+  "run_directory": "runs/20261207-071012-manual",
+  "source_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "actual_reads": "Root freshly fetched both complete receipt/log at the fixed run commit and both complete source/query texts at the receipt's fixed source commit; each source is byte-equal to the separately published B10 original. Root inspected the entire explicit type/axiom stream, without substituting the truncated Issue2 excerpt.",
+  "receipt": {
+    "bytes": 2796,
+    "git_sha": "c8c91f3e42dcabfba624e711b567f11dd1fc6225",
+    "sha256": "600f7e8995f5649e22d5653d7df88955d23a16ee8cb90c52f74c6c82bd92b8da"
+  },
+  "build_log": {
+    "bytes": 31404,
+    "git_sha": "2d86cde3463f69538e6ad5a5de0404838868247e",
+    "sha256": "90c2092266808ec74fce41ae9f59b6eaa22df5ec342d2baa0473fe02b34451e9"
+  },
+  "query_stream": {
+    "bytes": 30910,
+    "git_sha": "707727fb669174a0fbc01b567164fea5cf2d2a65",
+    "sha256": "bc3dfe6eacb19f806f9fd37e040e81db16f7279b61081dbab67e2c18872c5c34"
+  },
+  "full_type_without_trailing_LF": {
+    "bytes": 30780,
+    "git_sha": "7a18f2108495ad92d007753c0127af5fd7596e43",
+    "sha256": "7f5d9e40aeced4f44932830a0eb857e15f21c08be6f9cf660b2ef26d203cdda6"
+  },
+  "axiom_text_with_LF": {
+    "bytes": 129,
+    "git_sha": "e38e0e64a2fd377546dfd1aa0fa84b909b466b2f",
+    "sha256": "7a2bb8dd4db436b416d9b7f93473b0c97c2e435ac5aaefd8619c5eb649ffea0c"
+  },
+  "sources": [
+    {
+      "bytes": 1109,
+      "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+    },
+    {
+      "bytes": 1453,
+      "git_sha": "f2a52a45e798e7d655558d46e45f314a2813a227",
+      "sha256": "9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25"
+    }
+  ],
+  "steps": [
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_ER4SliceProjection_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 8.48,
+      "output_bytes": 0
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_ER4SliceProjectionAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 4.42,
+      "output_bytes": 30910
+    }
+  ],
+  "actual_private_name": "_private._stdin.0.not_surjective_fst_comp_of_not_surjective_slice",
+  "type_interpretation": "Exactly four independently quantified universes u_1,u_2,u_3,u_4 with P,X,K,F : Type u_i; two normed instances for each. T : K→L[ℝ](P×X), L : (P×X)→L[ℝ]F; hzero : L.comp T=0; hL : Surjective L; hbad : ¬Surjective (L.comp inr). Conclusion is ¬Surjective (fst.comp T). Every expanded Prod/CLM instance belongs to those given eight classes. No finiteness, complement, graph injectivity, closed-range, existence or additional proposition appears.",
+  "actual_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_type_contains_no_elision": true,
+  "declared_config_identities_match_actual_source_commit_root": true,
+  "classification": "EXTERNAL_SAME_BYTES_NATIVE_ELABORATION_AND_TYPE_AXIOM_EVIDENCE. Both reported lake env lean subprocess exits are zero; the first archived combined output is empty and the second contains the full intended type and only standard axioms.",
+  "limits": [
+    "This root did not execute or directly observe the external host processes; exits and toolchain are from the archived service receipt and matching untruncated log.",
+    "The archive has combined output, not separately labelled complete stdout/stderr, and no fresh .olean byte identity or first-provider artifact closure.",
+    "Commands do not explicitly include B10 planned -j1, -DwarningAsError=true, --root or -o; this is not a claimed replay of those strict producer/query gates.",
+    "The absolute temporary module names differ from future B10 physical names; the actual printed private name is recorded rather than assumed.",
+    "No P1 theorem, scalar endpoint, canonical installation, end-to-end lake build or whole Theorem1 result follows."
+  ],
+  "root_new_native_submissions": 0,
+  "root_new_locks": 0,
+  "service_requests_by_this_root": 0,
+  "historical_accepted_names": 107,
+  "new_accepted_public_names": 0,
+  "strict_B10_gates": "PENDING",
+  "Theorem1": "OPEN"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v2",
+  "timestamp_utc": "2026-12-07T07:10:51Z",
+  "commit_sha": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "written": 2,
+    "removed": 0
+  },
+  "targets": [],
+  "files": [
+    "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt",
+    "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt"
+  ],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs_provenance": {
+    "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt": {
+      "bytes": 1109,
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846",
+      "git_blob_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152"
+    },
+    "CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt": {
+      "bytes": 1453,
+      "sha256": "9ba4c311426540a4b43b1e22d47ddca0ab4af66fab6aca9476a4128ea5b6fb25",
+      "git_blob_sha": "f2a52a45e798e7d655558d46e45f314a2813a227"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_0_ER4SliceProjection_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjection.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 8.48,
+      "output_bytes": 0
+    },
+    {
+      "cmd": "lake env lean /content/tmp_lean_checks/check_1_ER4SliceProjectionAudit_lean_source_txt.lean  # exact copy of CriticalEmbedding/NewBatch10/verification/er4-slice-projection-candidate-01/ER4SliceProjectionAudit.lean.source.txt",
+      "exit_code": 0,
+      "duration_sec": 4.42,
+      "output_bytes": 30910
+    }
+  ],
+  "lake_config_provenance": {
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 38.62
+}

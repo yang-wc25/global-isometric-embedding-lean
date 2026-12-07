@@ -1,0 +1,13 @@
+private theorem ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one
+    {X : Type*} {F : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (hdim : Module.finrank ℝ X = Module.finrank ℝ F + 1)
+    (S : Set ((Fin 1 → ℝ) × X)) (hS : IsOpen S)
+    (f : (Fin 1 → ℝ) × X → F) (hf : ContDiffOn ℝ ∞ f S)
+    (hsur : ∀ z ∈ S, f z = 0 →
+      ¬ Function.Surjective (fderiv ℝ (fun y : X ↦ f (z.1, y)) z.2) →
+      Function.Surjective (fderiv ℝ f z)) :
+    ∀ᵐ a : (Fin 1 → ℝ) ∂MeasureTheory.volume,
+      ∀ x : X, (a, x) ∈ S → f (a, x) = 0 →
+        Function.Surjective (fderiv ℝ (fun y : X ↦ f (a, y)) x)

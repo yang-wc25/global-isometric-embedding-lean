@@ -1,0 +1,208 @@
+{
+  "schema": "B10.P1.root.nine-source-header-check.v1",
+  "utc": "2026-12-07 07:34:13 UTC",
+  "index": {
+    "bytes": 18919,
+    "git_sha": "5c4b3f3391ecfbd0ec277337b1087b9c142b134e",
+    "sha256": "a61b975c94bf4651492bcd8ca095459751b573ddfc0c11c7a0cb25f282698436"
+  },
+  "subjects": [
+    {
+      "ordinal": 1,
+      "source_alias": "ScalarEndpointSourceReview.small_holder_on_ball",
+      "range": [
+        930,
+        1347
+      ],
+      "identity": {
+        "bytes": 417,
+        "git": "be1f82c39364f47cd705b12241f919e3800041a0",
+        "sha256": "c1b70fe98ebfdc7a75b132e637a40df2426ae1a886008ff73958abd617eea78e"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        480,
+        495
+      ]
+    },
+    {
+      "ordinal": 2,
+      "source_alias": "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+      "range": [
+        2936,
+        3102
+      ],
+      "identity": {
+        "bytes": 166,
+        "git": "2f48854492e017f477f6ccdc4d989b2046170168",
+        "sha256": "9de3259633796cfdf4d2db9d7456bc86ed1a4b495eccce1dbe9876d5ca4fc916"
+      },
+      "LF": false,
+      "type_binders": [],
+      "query_lines": [
+        481,
+        496
+      ]
+    },
+    {
+      "ordinal": 3,
+      "source_alias": "ScalarEndpointSourceReview.compact_small_holder_bound",
+      "range": [
+        3870,
+        4291
+      ],
+      "identity": {
+        "bytes": 421,
+        "git": "75e805fb041e03a9f985e7aee49c7e3a0bfb0624",
+        "sha256": "6f4096cac137d965b6f80c6ab1d127966291d101a1ca9eaef3db50cd3d4504a2"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        482,
+        497
+      ]
+    },
+    {
+      "ordinal": 4,
+      "source_alias": "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+      "range": [
+        7081,
+        7463
+      ],
+      "identity": {
+        "bytes": 382,
+        "git": "711cf638a53f9870cc2acde5144aa9902007de23",
+        "sha256": "603d563bb571f930228492eef67609848c366d93f30e5c355332ea50d6487a6f"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        483,
+        498
+      ]
+    },
+    {
+      "ordinal": 5,
+      "source_alias": "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+      "range": [
+        8504,
+        9016
+      ],
+      "identity": {
+        "bytes": 512,
+        "git": "b5905193be0cac050f97ec69a2b77f2d560363b4",
+        "sha256": "ed66ce27af4d55c1d3d7fca006fef1eeba0c0fcd8f7e894031d3c1d9a572d436"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        484,
+        499
+      ]
+    },
+    {
+      "ordinal": 6,
+      "source_alias": "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+      "range": [
+        13394,
+        13803
+      ],
+      "identity": {
+        "bytes": 409,
+        "git": "fb4fb09462fa73fbf1b09fa648f65ada6f2e7324",
+        "sha256": "7671d57ed21521f344406a3f3615fc9565e5fcbd2451762d8e6fee3b64ecf3df"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        485,
+        500
+      ]
+    },
+    {
+      "ordinal": 7,
+      "source_alias": "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+      "range": [
+        15647,
+        15992
+      ],
+      "identity": {
+        "bytes": 345,
+        "git": "0ae8c43d32448035508b76a35db92dfdbcb95b32",
+        "sha256": "dc6df65213c82c6f4072329fadbd13fc1c625a9c51bcb6d9bf7edc8fc79f8bcf"
+      },
+      "LF": false,
+      "type_binders": [
+        "E"
+      ],
+      "query_lines": [
+        486,
+        501
+      ]
+    },
+    {
+      "ordinal": 8,
+      "source_alias": "not_surjective_fst_comp_of_not_surjective_slice",
+      "range": [
+        17056,
+        17621
+      ],
+      "identity": {
+        "bytes": 565,
+        "git": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+        "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+      },
+      "LF": true,
+      "type_binders": [
+        "P",
+        "X",
+        "K",
+        "F"
+      ],
+      "query_lines": [
+        487,
+        502
+      ]
+    },
+    {
+      "ordinal": 9,
+      "source_alias": "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one",
+      "range": [
+        18132,
+        18898
+      ],
+      "identity": {
+        "bytes": 766,
+        "git": "a6a6c49c1d090c87574f771d74457027660cc997",
+        "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+      },
+      "LF": true,
+      "type_binders": [
+        "X",
+        "F"
+      ],
+      "query_lines": [
+        488,
+        503
+      ]
+    }
+  ],
+  "full_frozen_source_and_original_slices_equal": true,
+  "actual_audit_lines_equal_all_18_subject_commands": true,
+  "source_scope_review": "Nine full headers and namespace/notation contexts read. E-dimensional source endpoint retains arbitrary sets and ambient C²; S3 has explicit Borel instances, S5 requires only a pointwise zero derivative and a scalar regular level. ER4 has four independently typed spaces/eight normed instances and no finiteness. P1 has two independent spaces/six instances, joint C∞ on S and moving bad-zero total surjectivity. None of these are actual printed types.",
+  "actual_types": null,
+  "actual_axioms": null,
+  "new_native": 0
+}

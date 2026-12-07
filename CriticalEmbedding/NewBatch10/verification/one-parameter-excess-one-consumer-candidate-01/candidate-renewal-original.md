@@ -1,0 +1,9 @@
+【新增批 #10/10｜ER4.P1.CONSUME 原范围续租：同头私有候选与输入差分待 main 归档】
+
+沿7474497291/7474876129，阶段一5d0e483a及root/独立实际双POST后，原proof收到07:19:37放行，现已在同一文件实现冻结766B声明。严格源22653B/Git7643710ba0cf17ec09ec5162f53a4add6614ff09/SHA163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f；同体审计24149B/Gitd071a286656d09311c7d17cf94bbda9c2c6ba864/SHAfef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f。八个旧证明全字逆还原、16根不变，新P1体3721B仍private；九对完整#check/#print axioms是1496B纯尾。本窗根及原独审已读完整源码及实际逆向检查，未见确定数学/API阻断，但本P1仍UNCOMPILED、实际type/axioms/exit均null。
+
+本次只向 CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/ 新增候选、源码审、完整源头与未来验收合同，及前阶段五真实原票/公告、现有外部ER4原生原件/独审、共享输入差分。该目录尚不存在；不改canonical、公名、共同控制、pins或其他窗口。已同步main8cd29cf01d86906c902df3d34326d8093821e14e；相对5d0e的19路径全属TB10，owned仍9db15d92c61c79c1f8360ca0629518649e72b9c8（1255叶143树）。实际上传仍以彼时最新main expected_sha/force=false，root与原独审须完整PRE/POST。
+
+三角色的完整输入审对得2819 =2778缓存已列+38 Mathlib已有ZIP成员+3固定GE源。38项正是既有increment-38，1833209B/570命名facet；不另下载或写入TB01。三个GE是TaylorAlongLine、AvoidanceCountableLocalNull、RegularLevelLocalGraph，均不在TB01当前35前驱。这是精确计划差分，不称工件已载入/新编译。原1656核心表继续复用。
+
+外部ER4旧两源已有完整实际exit0/type/标准三公理记录，均明确不是本窗严格双门/P1结果。遵7474952085，既有外部诊断请求7474951690只针对17136B旧scalar，尚待结果；本地native继续TB01唯一入口，不启新队列/服务/分支/自动任务。原三直属继续；历史接受107不增，T29/S1未验，旧86928/A1终态未知，精确Theorem1 OPEN。本次归档后继续原生反馈和证明修复，不以发布结束。

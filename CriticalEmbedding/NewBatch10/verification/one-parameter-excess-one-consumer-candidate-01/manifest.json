@@ -1,0 +1,285 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.candidate01.packet.v1",
+  "prefix": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/",
+  "original_claim": 7474497291,
+  "phase1_commit": "5d0e483ab88b047db7e6c13b43d632b30afca873",
+  "phase1_notice": 7474876129,
+  "renewal": 7475081507,
+  "observed_base": "8cd29cf01d86906c902df3d34326d8093821e14e",
+  "observed_base_root": "505790a6cf026b0ec0e704c192349e688f3fc837",
+  "original_owned_tree": "9db15d92c61c79c1f8360ca0629518649e72b9c8",
+  "original_owned_leaves": 1255,
+  "original_owned_tree_objects": 143,
+  "count_without_manifest": 25,
+  "bytes_without_manifest": 330143,
+  "files": [
+    {
+      "name": "README.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/README.md",
+      "role": "candidate state and mathematical chain",
+      "bytes": 4503,
+      "git_sha": "67d4508dc215961bac2c66ad2dce8f89a4721b80",
+      "sha256": "5f16561e26822534eee353dd31400fd417a020edbaa48199d62381741104b759",
+      "ends_with_LF": true
+    },
+    {
+      "name": "OneParameterExcessOneChecks.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/OneParameterExcessOneChecks.lean.source.txt",
+      "role": "exact implemented private candidate, uncompiled",
+      "bytes": 22653,
+      "git_sha": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+      "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "OneParameterExcessOneAudit.lean.source.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/OneParameterExcessOneAudit.lean.source.txt",
+      "role": "same-body nine-type nine-axiom query source, uncompiled",
+      "bytes": 24149,
+      "git_sha": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+      "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "assembly-source-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/assembly-source-review-original.json",
+      "role": "author actual byte and inverse record",
+      "bytes": 9719,
+      "git_sha": "a6a20e3ddd4c233f0d22de7752612cf3c5530720",
+      "sha256": "4ccefa2b0fcef2d4ef6523d8fa374df3a781402d03d6e2aaa86a431c5eec0dfc",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-source-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-source-review.json",
+      "role": "root mathematical source review and byte inverse",
+      "bytes": 3861,
+      "git_sha": "b86664f2d901f7e0652ff9e19e4e361d00b9fcbf",
+      "sha256": "9a63624b846e280d43ce365c5f6f49fde997feeb79050442e0b9ae129333cc06",
+      "ends_with_LF": true
+    },
+    {
+      "name": "independent-source-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/independent-source-review-original.json",
+      "role": "independent actual source review",
+      "bytes": 3470,
+      "git_sha": "237674ba974b1cb47921ad67aff42d1bcbb7931f",
+      "sha256": "1faabbdc9bb90c037f929f81ac0c61daf4116f7d9b921e996f4adc802828fe58",
+      "ends_with_LF": false
+    },
+    {
+      "name": "nine-private-source-heads.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/nine-private-source-heads.json",
+      "role": "complete frozen source contracts, not actual types",
+      "bytes": 18919,
+      "git_sha": "5c4b3f3391ecfbd0ec277337b1087b9c142b134e",
+      "sha256": "a61b975c94bf4651492bcd8ca095459751b573ddfc0c11c7a0cb25f282698436",
+      "ends_with_LF": true
+    },
+    {
+      "name": "root-nine-source-heads-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-nine-source-heads-review.json",
+      "role": "root actual source/query subject checks",
+      "bytes": 5367,
+      "git_sha": "f6af181fc7f7bd8ba29ef8c2bddf485be4126ec4",
+      "sha256": "c9dd555a6feac0686ef41f1d5407380c02b256541330808b6b0d910f9ab31377",
+      "ends_with_LF": true
+    },
+    {
+      "name": "pinned-api-map.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/pinned-api-map.json",
+      "role": "fourteen fixed primary source/API identities and snippets",
+      "bytes": 12587,
+      "git_sha": "df395761a9b8862b28644f2ba07943186a00bc27",
+      "sha256": "0fecb5456cdcadadae90d2f649f2f8142e7325ca7261f8b17eb1cb6c6a10dea1",
+      "ends_with_LF": true
+    },
+    {
+      "name": "native-verification-plan.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/native-verification-plan.json",
+      "role": "future G1/G2 and actual external-request boundaries",
+      "bytes": 6552,
+      "git_sha": "11239a05551827db053629814bcc05800b1c055a",
+      "sha256": "f30f70d3f8834d6938f5cc8d6d1da3747a1532df0d2b2ef81f976531f438385d",
+      "ends_with_LF": true
+    },
+    {
+      "name": "phase1-declaration-original.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/phase1-declaration-original.txt",
+      "role": "original exact bodyless header",
+      "bytes": 766,
+      "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa",
+      "ends_with_LF": true
+    },
+    {
+      "name": "phase1-manifest-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/phase1-manifest-original.json",
+      "role": "previous frozen packet manifest",
+      "bytes": 12256,
+      "git_sha": "ab5c3ddb5a48a1e2b48eb233aa489647306c85dc",
+      "sha256": "da8c22e770a766d37a4e779efb4fc559bc76df75bcba5db9c0c1994f3e5da7ec",
+      "ends_with_LF": true
+    },
+    {
+      "name": "previous-publication-originals.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/previous-publication-originals.json",
+      "role": "five actual P1 phase1 originals plus notice and independent readback",
+      "bytes": 32575,
+      "git_sha": "39c45d6ae31485a30f3dc21093a8bc3b8e86e17c",
+      "sha256": "a99ca831e7709a8adf0ad1de0aa0b94886f6eb43148994eac35d7b9dd28b8cbf",
+      "ends_with_LF": true
+    },
+    {
+      "name": "candidate-renewal-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/candidate-renewal-original.md",
+      "role": "actual existing-scope candidate registration",
+      "bytes": 2270,
+      "git_sha": "675c0dc728686fd0b1d53dd72f1b9a666a8f91db",
+      "sha256": "7949060c8c73548653a598c8c7e763a7d9112a47ab25e112c3a61b33b718fca0",
+      "ends_with_LF": true
+    },
+    {
+      "name": "tb01-plan-coverage-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-plan-coverage-original.json",
+      "role": "definitions actual complete plan comparison",
+      "bytes": 11591,
+      "git_sha": "5d51f3539ac77c0727a60fba0ddb6a5ceae938ba",
+      "sha256": "477e7dcec13cd65456ec9a768a04d27ff8e335587a37c49f23532bde10a9e9a1",
+      "ends_with_LF": true
+    },
+    {
+      "name": "tb01-covered-2778.txt",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-covered-2778.txt",
+      "role": "complete covered module list",
+      "bytes": 94446,
+      "git_sha": "f16adbb4343295914b03929a240781fb844fa603",
+      "sha256": "bf3629875ecec98b7a3fedf20f7f57e2e076df31590b2d46bf327a95d84cfc65",
+      "ends_with_LF": true
+    },
+    {
+      "name": "tb01-remaining-41.tsv",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-remaining-41.tsv",
+      "role": "exact missing Mathlib archive records and three GE sources",
+      "bytes": 14359,
+      "git_sha": "59774c0af3c9e98d25b11891b027683715112686",
+      "sha256": "a0a3ab68939cd9ccb6d9fd02130369ac384cd5570c966b06db12da5c13141813",
+      "ends_with_LF": true
+    },
+    {
+      "name": "tb01-independent-coverage-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-independent-coverage-original.json",
+      "role": "independent full plan and ZIP-directory comparison",
+      "bytes": 2514,
+      "git_sha": "9c7f411c4c38841973eee96ef9f93daa3d5838c2",
+      "sha256": "85012486fe492bc8164567e771afd0e10df94e7a5917be1bdc00f6d3b37f6800",
+      "ends_with_LF": false
+    },
+    {
+      "name": "root-coverage-list-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-coverage-list-review.json",
+      "role": "root full result-list partition recheck, explicitly narrower scope",
+      "bytes": 2445,
+      "git_sha": "bf3641f06f27c9e0cc6962041404b9981084e6a5",
+      "sha256": "59a9323f3f91658155a9afb1081efc9d1ac67eaeea95a281c93f6fc900c2459f",
+      "ends_with_LF": true
+    },
+    {
+      "name": "external-er4-receipt-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-receipt-original.json",
+      "role": "actual fixed external run receipt",
+      "bytes": 2796,
+      "git_sha": "c8c91f3e42dcabfba624e711b567f11dd1fc6225",
+      "sha256": "600f7e8995f5649e22d5653d7df88955d23a16ee8cb90c52f74c6c82bd92b8da",
+      "ends_with_LF": false
+    },
+    {
+      "name": "external-er4-build-original.log",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-build-original.log",
+      "role": "actual complete fixed external merged output",
+      "bytes": 31404,
+      "git_sha": "2d86cde3463f69538e6ad5a5de0404838868247e",
+      "sha256": "90c2092266808ec74fce41ae9f59b6eaa22df5ec342d2baa0473fe02b34451e9",
+      "ends_with_LF": true
+    },
+    {
+      "name": "external-er4-root-review.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-root-review.json",
+      "role": "root full type/axiom and source provenance review",
+      "bytes": 4627,
+      "git_sha": "fe49387341d3412b5d7b8d11c188682b2a87aab4",
+      "sha256": "a41c784fb31cdcbd269f65401d0daf5f4f20dde5160704d8476b0f6a9ea5a45c",
+      "ends_with_LF": true
+    },
+    {
+      "name": "external-er4-independent-review-original.json",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-independent-review-original.json",
+      "role": "independent external source/type/axiom review",
+      "bytes": 3089,
+      "git_sha": "71c7be5bd31eb1c4a2607814cb1e88c0be575203",
+      "sha256": "1349c2cb32ecddec699085e101a199441b40906e90e5f3a979ee5615e959ed99",
+      "ends_with_LF": false
+    },
+    {
+      "name": "external-scalar-request-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-scalar-request-original.md",
+      "role": "single fixed old-scalar diagnostic request, result pending",
+      "bytes": 1614,
+      "git_sha": "a8f900b479a77814374a0da7fc22267a9ecfb7ca",
+      "sha256": "e3bcd7c91d8aafaf83edf5c9207e182e154b0c5aa317c5eb25ccc73143b49784",
+      "ends_with_LF": true
+    },
+    {
+      "name": "external-scheduling-clarification-original.md",
+      "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-scheduling-clarification-original.md",
+      "role": "actual later scheduling clarification, preserves TB01 local entry",
+      "bytes": 1611,
+      "git_sha": "4adc40c40b5acdbc61bed31bd8c2a94742e29e4e",
+      "sha256": "baa602c24199d2ea3d5c42fa31edb0efc5aa3a315bac40491fad1166c51e7fdf",
+      "ends_with_LF": true
+    }
+  ],
+  "candidate": {
+    "status": "IMPLEMENTED_UNCOMPILED",
+    "original_head": {
+      "bytes": 766,
+      "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+    },
+    "source": {
+      "bytes": 22653,
+      "git_sha": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+      "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f"
+    },
+    "audit": {
+      "bytes": 24149,
+      "git_sha": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+      "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f"
+    },
+    "strict_imports": 16,
+    "private_declarations": 9,
+    "actual_type_outputs": null,
+    "actual_axiom_outputs": null,
+    "actual_exit": null
+  },
+  "status": {
+    "historical_accepted": 107,
+    "new_accepted": 0,
+    "new_canonical_Lean": 0,
+    "new_public_names": 0,
+    "local_native_calls": 0,
+    "local_lock_calls": 0,
+    "external_diagnostic_requests": 1,
+    "external_request": 7474951690,
+    "external_P1_requests": 0,
+    "old_scalar_result": "PENDING_AT_CONSTRUCTION",
+    "T29": "UNACCEPTED",
+    "S1": "UNACCEPTED",
+    "session_86928": "UNKNOWN",
+    "old_A1": "UNKNOWN",
+    "Theorem1": "OPEN",
+    "external_old_ER4_archived_runs": 1,
+    "external_old_ER4_lean_commands_exit_zero": 2
+  },
+  "history": "Earlier receipts keep their original no-request and uncompiled time-specific statements. Later external scheduling and observed ER4 evidence are separately recorded. No native result is inferred for these two new P1 files."
+}

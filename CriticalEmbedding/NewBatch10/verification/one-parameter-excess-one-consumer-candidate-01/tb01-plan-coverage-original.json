@@ -1,0 +1,315 @@
+{
+  "schema": "B10.ER4.P1.CONSUME.TB01.plan-coverage.v1",
+  "utc": "2026-12-07T07:24:46.676988+00:00",
+  "comments": [
+    7474497291,
+    7474637816
+  ],
+  "observed": {
+    "P1_external": 2819,
+    "TB01_allowlist": 2868,
+    "covered": 2778,
+    "named_facets_for_covered": 41670,
+    "outside_P1_within_allowlist": 90,
+    "remaining_mathlib_members": 38,
+    "remaining_mathlib_member_bytes": 1833209,
+    "named_facets_for_38": 570,
+    "remaining_globalEmbedding_sources": 3,
+    "coordinator_predecessor_scope": 35,
+    "predecessor_overlap_P1": 0,
+    "covered_by_package": {
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 72,
+      "importGraph": 35,
+      "mathlib": 2498,
+      "plausible": 13,
+      "proofwidgets": 10
+    }
+  },
+  "inputs": {
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/ltar-2868-preparation-01/allowlist-2868.jsonl": [
+      13548099,
+      "aaed008036c2e80d44420d403fdce66bc68b944e",
+      "a737ab16a615d356d99bfebb53d3810478a8545f1e36bc3b9cbb98f6d944cd1f"
+    ],
+    "/workspace/scratch/tb01-recovery-data-20261207-plan/direct-lean-successor-plan-01/direct-argv.json": [
+      75605,
+      "228f2964ebbc21f9c3c0655636446189f7a2f787",
+      "e466cc35258240563a01532d8059926182c98dc57f67cb65d563a3837caaf67c"
+    ],
+    "/workspace/scratch/tb01-successor-1adacf27-gen01/receipts/direct-source-staging-original.json": [
+      22650,
+      "0aebca0187042bff73770e881c42450c5f3d2775",
+      "3c952067e1bae90bdb83456b3dd6339e30db734a16541cdfd1fd115198b16814"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/p1-phase1-definitions-source-01/source-set-2819.tsv": [
+      211822,
+      "c16ca545a1d829c0de38446edc35e2202c70d137",
+      "0b79cd321d8f2c59ae656dd654a2d8df5453e39b176bb797886ad0dcec29c78c"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/p1-phase1-definitions-source-01/source-closure.json": [
+      8355,
+      "bc196425ccf7badf863deda875335868177f096b",
+      "e200208eb44529fe9212155a5b0b4caa6ffd2c5c4c1d01f23ca10616cc68004c"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/source-recovery-01/root-header-scan-01/header-graph.json": [
+      2955264,
+      "d5b0a7be0125db224b634d05062a58afa3966435",
+      "0fd97b6287e1320140a95c73a227befa40daaccbbf0806735e8a34721df8f762"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/b10-ltar-source-crosscheck-01/matched-2815.jsonl": [
+      903191,
+      "4627a7b93cd8cbcfec541539070785f384a87d18",
+      "a3a8dfed444b2e3699661c50d7c8176c0468fc606059ff5124281b3dcd9b089c"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/b10-ltar-source-crosscheck-01/increment-38.jsonl": [
+      14005,
+      "52fc4fd501b58b9a184c9cf91e61b1dcdc3f0527",
+      "9b159841e161de6a7e920231283cc7138eff49a2876e04ced0a6dd1fb8ee82b1"
+    ],
+    "/workspace/scratch/b4ae3891f810/recovery-20261207-04/er4-source-closure-increment-01/single-ltar-data-readback.json": [
+      3570,
+      "b6b17b3c389a0fafb5ee059f1d18566fe71ed3f5",
+      "5153686dcab4b05ce763717102f0e191efbd337df80fdd0be33f1f625e751f4b"
+    ]
+  },
+  "exact_lists": {
+    "covered": [
+      "covered-2778.txt",
+      94446,
+      "f16adbb4343295914b03929a240781fb844fa603",
+      "bf3629875ecec98b7a3fedf20f7f57e2e076df31590b2d46bf327a95d84cfc65"
+    ],
+    "remaining": [
+      "remaining-41.tsv",
+      14359,
+      "59774c0af3c9e98d25b11891b027683715112686",
+      "a0a3ab68939cd9ccb6d9fd02130369ac384cd5570c966b06db12da5c13141813"
+    ]
+  },
+  "join": "Compare shared names, LTAR member names, raw LTAR SHA256 and bytes, depHash and named facet count; separately bind names to fixed source Git in 2819 TSV. All 2778 shared member records match, including Operator.Prod. This is a comparison of declared data inputs and prior ZIP data inspections.",
+  "minimum_addition_to_frozen_plans": {
+    "38": "These names are exactly the prior B10 increment-38.jsonl, with per-row agreement. Official artifact ZIP path /workspace/scratch/c07-recovery-20261207/mathlib-cache-staging-11820118656.zip, 461329077 bytes, Git00f7746e3621ab725efffbc1259d22e0a0fcd35a, SHA7e0f71b0148c08419eece17c487a112a5dc844a6d70fb564a6f36be8013487d2. Reuse that ZIP for a separately authorized incremental allowlist; no new ZIP download is necessary. No ZIP, decoded facet or .olean read during this comparison.",
+    "three_GE": "All three are previously read pinned legacy source modules. No member recorded in the ZIP inspection or the current 2868 allowlist. None among the 35 prepared predecessors. The coordinator needs same-pin provenance-bound compiled inputs or a real source compilation under its protocol. None of the three imports another.",
+    "GE_direct_roots": {
+      "GlobalEmbedding.Offline.TaylorAlongLine": {
+        "source_git": "a13419280b739291081d41fdb9da871755be3496",
+        "present_in_2868": [
+          "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "Mathlib.Analysis.Normed.Module.Multilinear.Basic"
+        ],
+        "from_38": [
+          "Mathlib.Analysis.Calculus.Taylor",
+          "Mathlib.Analysis.Calculus.TaylorIntegral"
+        ]
+      },
+      "GlobalEmbedding.Paper.AvoidanceCountableLocalNull": {
+        "source_git": "291e193832e830dfc57b9943dcad15858c0ea080",
+        "present_in_2868": [
+          "Mathlib.Topology.Compactness.Lindelof",
+          "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
+          "Mathlib.MeasureTheory.Measure.Count"
+        ],
+        "from_38": []
+      },
+      "GlobalEmbedding.Paper.RegularLevelLocalGraph": {
+        "source_git": "47549bd8825463e0667aebfefadf76709de97932",
+        "present_in_2868": [
+          "Mathlib.Analysis.Calculus.ContDiff.Operations",
+          "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+          "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+        ],
+        "from_38": [
+          "Mathlib.Analysis.Calculus.Implicit"
+        ]
+      }
+    },
+    "future_B10_candidate": "P1 strict and private queries themselves require separate admission. The 35 inputs belong to the coordinator-owned fixed 45-job plan."
+  },
+  "TB01_35_source_plan": {
+    "identified_by": "role=project, 35 of 45 interleaved commands, plus 5 anonymous and 5 importing queries",
+    "GE_count": 22,
+    "CE_count": 13,
+    "ordered_command_ordinal_module_source_git": [
+      [
+        1,
+        "CriticalEmbedding.Stress.SphereEvaluation",
+        "d82399d384fbb856b52a5a44f4c257ce3f8cc303"
+      ],
+      [
+        2,
+        "GlobalEmbedding.Paper.FrameGramInvertible",
+        "5e204c07b606c0117bbdc5d8d9bd01a7b6718bc1"
+      ],
+      [
+        3,
+        "GlobalEmbedding.Paper.GeneralChartRangeNeighborhood",
+        "7318a04e0656b3685db978ce6f32795577f55335"
+      ],
+      [
+        4,
+        "GlobalEmbedding.Paper.NormalSpace",
+        "aff5de2978e28c6242b49dc06f9a9988f9b0a9df"
+      ],
+      [
+        5,
+        "CriticalEmbedding.Stress.SpherePaths",
+        "8686819d0487518e6455513ac1e5c7bfa2229a81"
+      ],
+      [
+        6,
+        "GlobalEmbedding.Paper.BoundarylessChartTargetOpen",
+        "9056fd07dc9437b8cffc8c813b5099cac2bff893"
+      ],
+      [
+        7,
+        "GlobalEmbedding.Paper.GeneralChartPushforward",
+        "6ad94d22d93c634b6347e14e6351a48576a598a7"
+      ],
+      [
+        8,
+        "GlobalEmbedding.Paper.ImmersionNormalRank",
+        "b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3"
+      ],
+      [
+        9,
+        "GlobalEmbedding.Paper.NormalProjectionGramFormula",
+        "a1718c2cd78ec883445e3d3e872db82ba52d5846"
+      ],
+      [
+        10,
+        "CriticalEmbedding.Stress.LocalSphereVariations",
+        "e657d3ca57626fa04b77a4516295b18e0eceacbb"
+      ],
+      [
+        11,
+        "GlobalEmbedding.Paper.FixedChartDerivativeInjective",
+        "a846fe5f64c2d49e593e20ef4e875db28282a5e8"
+      ],
+      [
+        12,
+        "GlobalEmbedding.Paper.FixedChartNormalRange",
+        "05bfe95638563821358eb05b92ac1a71d5f8fae7"
+      ],
+      [
+        13,
+        "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+        "2cbbe9a9394895557b8c18d49a65cfff92252753"
+      ],
+      [
+        14,
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "5049aaf37b68c4784c68d2e64213116d468bf0ee"
+      ],
+      [
+        15,
+        "GlobalEmbedding.Paper.FixedChartSmoothNormalProjection",
+        "fa024241bf9f87b1e977b222ed8ab9f7d25e7b34"
+      ],
+      [
+        16,
+        "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+        "810ffaf26e495d5b8e9b61b5d02032272a409a42"
+      ],
+      [
+        17,
+        "CriticalEmbedding.Stress.ReferenceNormalVariations",
+        "35585f171e70c9bcfae88cf4fe19db901a9e2ac4"
+      ],
+      [
+        18,
+        "CriticalEmbedding.Stress.ReferenceNormalSphereSpray",
+        "7f9eb5e968ed58912105f113c52d174cf4db91ad"
+      ],
+      [
+        23,
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEquiv",
+        "34c1be19efdfb5a6340099d75a8cf75d9834d115"
+      ],
+      [
+        24,
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluation",
+        "389d3ea9d56ec7ca4c28ec0f856eafebb0610612"
+      ],
+      [
+        25,
+        "CriticalEmbedding.Stress.SphereHemisphereChart",
+        "f64380ca9cca98215e130b33db262937c964d8c5"
+      ],
+      [
+        26,
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateEvaluationFormula",
+        "484dff1ada887d11f16dd2dc7a4aaa47e805ce7a"
+      ],
+      [
+        27,
+        "CriticalEmbedding.Stress.LocalSphereSpan",
+        "46c959389040a66d3b68f07d85d4880934bfb6c0"
+      ],
+      [
+        28,
+        "GlobalEmbedding.Paper.HilbertSchmidtCoordinateNorm",
+        "989b195e3cf2396f77ace0ee93fbc428a04857b4"
+      ],
+      [
+        31,
+        "GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness",
+        "01c3a87b653eb8071edc768bbc6fffb78ec2e4ad"
+      ],
+      [
+        34,
+        "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+        "00041e55b5f1b47e4ccc1b8c05efe9d97ec3ab8c"
+      ],
+      [
+        35,
+        "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+        "ef444c23c2e14e1f494275484d7ae4242920489c"
+      ],
+      [
+        36,
+        "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+        "f328f16487e368f9fe1883da33227a01cb7d9db1"
+      ],
+      [
+        37,
+        "CriticalEmbedding.Stress.NonpolarHeights",
+        "85a6202941474b37ab8a9394605c18fd02341946"
+      ],
+      [
+        38,
+        "GlobalEmbedding.Paper.PlanarOrbitPrimitive",
+        "33efc7eb21f4481a24f93f6de1bc74cc7984af56"
+      ],
+      [
+        39,
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6"
+      ],
+      [
+        40,
+        "CriticalEmbedding.Installation.PulseWindows",
+        "f367f417869a19e34a6f4e27afdb49b935a1e060"
+      ],
+      [
+        41,
+        "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "17351a4b468225ef10b1841b366aa1c580bb6aa4"
+      ],
+      [
+        42,
+        "CriticalEmbedding.Installation.PulseWindowReserve",
+        "69567f8baed516e6e2fb717ab35be70148c4f66d"
+      ],
+      [
+        43,
+        "CriticalEmbedding.Installation.PulseRotation",
+        "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9"
+      ]
+    ]
+  },
+  "short_hash_exceptions": "Mathlib.Data.List.Find and Mathlib.Topology.Algebra.Module.Equiv.Pi are in the covered intersection. Preserve the original short olean.private.hash data and coordinator policy; these are not incremental inputs.",
+  "scope": "Manifest comparison only; no native, cache unpacking, copying of artifacts, status polling, lock, coordinator write or remote action."
+}

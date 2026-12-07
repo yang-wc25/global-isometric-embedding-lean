@@ -1,0 +1,53 @@
+{
+  "schema": "B10.P1.root.coverage-list-recheck.v1",
+  "utc": "2026-12-07 07:31:31 UTC",
+  "full_source_list": {
+    "bytes": 211822,
+    "git_sha": "c16ca545a1d829c0de38446edc35e2202c70d137",
+    "sha256": "0b79cd321d8f2c59ae656dd654a2d8df5453e39b176bb797886ad0dcec29c78c"
+  },
+  "full_covered_list": {
+    "bytes": 94446,
+    "git_sha": "f16adbb4343295914b03929a240781fb844fa603",
+    "sha256": "bf3629875ecec98b7a3fedf20f7f57e2e076df31590b2d46bf327a95d84cfc65"
+  },
+  "full_remaining_table": {
+    "bytes": 14359,
+    "git_sha": "59774c0af3c9e98d25b11891b027683715112686",
+    "sha256": "a0a3ab68939cd9ccb6d9fd02130369ac384cd5570c966b06db12da5c13141813"
+  },
+  "source_modules": 2819,
+  "covered": 2778,
+  "remaining": 41,
+  "all_names_disjoint_and_exhaustive": true,
+  "all_41_fixed_source_git_values_equal_prior_actual_graph": true,
+  "Mathlib_increment": 38,
+  "Mathlib_member_bytes": 1833209,
+  "named_facets": 570,
+  "GE": [
+    {
+      "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+      "git_sha": "a13419280b739291081d41fdb9da871755be3496",
+      "sha256": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e"
+    },
+    {
+      "module": "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean",
+      "git_sha": "291e193832e830dfc57b9943dcad15858c0ea080",
+      "sha256": "3e22e7e1a8cb54590071fefe3d6e78d43879aff2528d168e6ded9e11c78c46a1"
+    },
+    {
+      "module": "GlobalEmbedding.Paper.RegularLevelLocalGraph",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source_path": "src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean",
+      "git_sha": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+    }
+  ],
+  "scope": "Root rechecked the complete published-source and result-list partition in V8. The actual full 2868-table/member-identity, nine-input, 45-command and ZIP-directory joins were performed separately by definitions and the independent reviewer; root does not claim a fresh physical 13.5 MB table or ZIP read here. No loaded artifacts or runtime readiness.",
+  "new_native": 0,
+  "new_locks": 0
+}

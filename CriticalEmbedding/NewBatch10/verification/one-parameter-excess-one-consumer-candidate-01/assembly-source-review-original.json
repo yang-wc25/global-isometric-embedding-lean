@@ -1,0 +1,254 @@
+{
+  "schema": "B10.ER4.P1.private.same-file.source-candidate.v1",
+  "state": "UNCOMPILED_SOURCE_ONLY",
+  "release": {
+    "phase_one_commit": "5d0e483ab88b047db7e6c13b43d632b30afca873",
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/p1-phase1-packet-01/stage2-release.json",
+    "bytes": 1931,
+    "git_sha": "81b1b288a3058b977f57eeff3400c1a8caf0543e",
+    "sha256": "35109b58ee5f4730125f729d88ae56e390496151a854d26f78a85921993107c3"
+  },
+  "sources": {
+    "assembly-recipe.json": {
+      "bytes": 5818,
+      "git_sha": "1032d4787ee1458da5d53d190d1ebb83d9a4fc08",
+      "sha256": "289a8b965651997989ecb104d5a1225bd56c49c663e33e9f9a9e879ba8202dbd"
+    },
+    "private-declaration.lean.txt": {
+      "bytes": 766,
+      "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+    },
+    "scalar-combined02-original.lean.source.txt": {
+      "bytes": 17136,
+      "git_sha": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    "ER4SliceProjection-original.lean.source.txt": {
+      "bytes": 1109,
+      "git_sha": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+    },
+    "native-verification-plan.json": {
+      "bytes": 5063,
+      "git_sha": "8818af024410d42dd18ce35f32fa74d0a2bb6edb",
+      "sha256": "5eb6c4ff460fd4ce21c450179021eaf1befa6fb585a4f6df1401025b72b3924f"
+    },
+    "RegularLevelLocalGraph.lean.source.txt": {
+      "bytes": 7098,
+      "git_sha": "47549bd8825463e0667aebfefadf76709de97932",
+      "sha256": "926f1051abf1ff9826afe3156eff876866d8cb46595a487f75591214ac4ff732"
+    },
+    "EqualDimRegularZeros-reference.lean.txt": {
+      "bytes": 5650,
+      "git_sha": "332fd9c63ab975698d2d7d51e5ce4acf5c773a8c",
+      "sha256": "c9b328ae63578211b2f165f310423e95989c8cc3729a6fe9023f8e6532370610"
+    }
+  },
+  "pinned_api_map": {
+    "path": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/p1-phase1-api-map-01/fixed-api-map.json",
+    "bytes": 12587,
+    "git_sha": "df395761a9b8862b28644f2ba07943186a00bc27",
+    "sha256": "0fecb5456cdcadadae90d2f649f2f8142e7325ca7261f8b17eb1cb6c6a10dea1"
+  },
+  "outputs": {
+    "OneParameterExcessOneChecks.lean.source.txt": {
+      "bytes": 22653,
+      "git_sha": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+      "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f",
+      "lines": 471
+    },
+    "OneParameterExcessOneAudit.lean.source.txt": {
+      "bytes": 24149,
+      "git_sha": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+      "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f",
+      "lines": 504
+    }
+  },
+  "assembly": {
+    "offsets": "zero-based UTF-8 bytes, end excluded",
+    "imports": 16,
+    "scalar_original_queries_removed": [
+      {
+        "line": 311,
+        "source_range": [
+          15477,
+          15521
+        ],
+        "clean_offset": 15477,
+        "text_with_lf": "#check @plane_scalar_nonflat_critical_image\n",
+        "raw": {
+          "bytes": 44,
+          "git": "601e8e3a1644a792ea240dd0e1fc4f1d6476d00e",
+          "sha256": "7fa781d9e381051fd5cb184c73a298f9848a4fada1c2790af094f12915989000"
+        }
+      },
+      {
+        "line": 312,
+        "source_range": [
+          15521,
+          15571
+        ],
+        "clean_offset": 15477,
+        "text_with_lf": "#print axioms plane_scalar_nonflat_critical_image\n",
+        "raw": {
+          "bytes": 50,
+          "git": "8ace6756ca1187f7cd8b1ecd35754616d5431029",
+          "sha256": "8d2a5033006594829f74d748f330c1fb4c078596c84a7e88141242a9b0b02577"
+        }
+      },
+      {
+        "line": 345,
+        "source_range": [
+          17020,
+          17059
+        ],
+        "clean_offset": 16926,
+        "text_with_lf": "#check @plane_scalar_critical_endpoint\n",
+        "raw": {
+          "bytes": 39,
+          "git": "07cb6af3bc2da1bb234b42c0d67059e70c4ba64f",
+          "sha256": "44851887ccb330e80f151f72118bf2c0c65771a6e7572a9de9b41345663efe3b"
+        }
+      },
+      {
+        "line": 346,
+        "source_range": [
+          17059,
+          17104
+        ],
+        "clean_offset": 16926,
+        "text_with_lf": "#print axioms plane_scalar_critical_endpoint\n",
+        "raw": {
+          "bytes": 45,
+          "git": "0b8409cd73619403c145f81b0b97feab1bc962f6",
+          "sha256": "a34d5fa994ef84c4eda0347b561829e48f9b95cdd6b08cac2858c5fced2091d2"
+        }
+      }
+    ],
+    "new_import_insert": {
+      "byte_range": [
+        675,
+        772
+      ],
+      "bytes": 97,
+      "git_sha": "83f0db17be84dcfa7312ab3bf95bf4f74cccd97b",
+      "sha256": "356c8b892d49df82350a1ecc4044b949fbeb44641c625a2f216a8d507941e5e6"
+    },
+    "modified_scalar_part": {
+      "byte_range": [
+        0,
+        17055
+      ],
+      "bytes": 17055,
+      "git_sha": "cf469c36d096f4294bf3a9079d5ba268856aba70",
+      "sha256": "82941970e42a9e1a45c1f6fd2a9d20b9fd65e070997af4ac41af12c266b82705"
+    },
+    "separator": {
+      "byte_range": [
+        17055,
+        17056
+      ],
+      "bytes": 1,
+      "git_sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "old_root_er4": {
+      "byte_range": [
+        17056,
+        18091
+      ],
+      "bytes": 1035,
+      "git_sha": "d8abaf781bd54e70a5ec637c3237d32f9f7b381b",
+      "sha256": "62455bdcb25233054d38a21e7d81a9faae54f01a622f52f7c04423bebe1e5d69"
+    },
+    "namespace_open": {
+      "byte_range": [
+        18091,
+        18132
+      ],
+      "bytes": 41,
+      "git_sha": "9deac95c5457fce943970197666a574f21c6df15",
+      "sha256": "104e0c9ef598f6d749aa8034035f1ec3e2d7cc0cc68b979f236426b35b07786d"
+    },
+    "new_P1_head": {
+      "byte_range": [
+        18132,
+        18898
+      ],
+      "bytes": 766,
+      "git_sha": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+    },
+    "new_P1_proof_suffix": {
+      "byte_range": [
+        18898,
+        22619
+      ],
+      "bytes": 3721,
+      "git_sha": "d6a30521b5239214ccab18d14b12d056d694d096",
+      "sha256": "a9fc91c8345c458698a13761feba6f484bd407fc8d9de70941469edf7f4d0cf4"
+    },
+    "namespace_close": {
+      "byte_range": [
+        22619,
+        22653
+      ],
+      "bytes": 34,
+      "git_sha": "f8a5b2419ff1dc80ff6a1e38078714a3545f6129",
+      "sha256": "3e3d1b78bfa8af304d0b8e4f7a560ed3c0b5b75f7641d6050e5285dc5d79f14f"
+    },
+    "audit_queries_only": {
+      "byte_range": [
+        22653,
+        24149
+      ],
+      "bytes": 1496,
+      "git_sha": "7cb83f4edec2edbf7efee1aecd17def460dd7c6b",
+      "sha256": "7e56032f047c67010bd844649f4acfb1f930b7e03ec85537b7322c7dda98dc99"
+    }
+  },
+  "inverse_verification": {
+    "reconstructed_original_scalar_bytes": true,
+    "reconstructed_original_root_ER4_bytes": true,
+    "audit_prefix_matches_entire_strict": true,
+    "phase1_original_766B_head_exact": true,
+    "same_order_type_and_axiom_subjects": [
+      "ScalarEndpointSourceReview.small_holder_on_ball",
+      "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+      "ScalarEndpointSourceReview.compact_small_holder_bound",
+      "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+      "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+      "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+      "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+      "not_surjective_fst_comp_of_not_surjective_slice",
+      "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one"
+    ]
+  },
+  "source_reasoning": [
+    "P1.1 uses the given joint smooth submersion only at the chart center to obtain K,V,W,g. The chart rank identity and finrank(P)=1, finrank(X)=finrank(F)+1 give finrank(K)=2.",
+    "P1.2 obtains ambient C2 of q on B from smoothness on open W. P1.3 obtains the zero germ on W, identifies actual derivatives at u and at the current point g(u), and invokes hsur again there.",
+    "P1.4 uses the identical private root ER4. The rank-one target forces the underlying linear derivative of q to be zero, then lifts back to the continuous linear map.",
+    "P1.5 applies the same-file scalar endpoint on K with original P-volume. The proof shows q(image of B) in the sense of q '' B exactly equals the projection of R intersected with V. No measurability of B, no g(0) choice and no transport between K and P are used.",
+    "P1.6 uses the existing countable-local-null image theorem and a single AE quantifier before every material point. With target F of dimension zero the bad locus is empty; no nontrivial instance on F is needed."
+  ],
+  "native_review_points": [
+    "Elaboration of the graph-kernel subtype and its real finite-dimensional instances, the finrank rewrite and Nat arithmetic.",
+    "Definitional reductions in the graph-image witness, actual derivative compositions and the projection, preserving the moving point.",
+    "The CLM coercion equality to linear-map zero, CompatibleSMul real-instance inference and rank-one nonsurjectivity step.",
+    "Same-file private alias visibility and independent basename-based kernel names for all nine full signatures, each actual axiom result, strict linter output and namespace closure."
+  ],
+  "native": {
+    "commands": [],
+    "exit": null,
+    "strict_object": null,
+    "stdout": null,
+    "stderr": null,
+    "actual_types": null,
+    "actual_axioms": null,
+    "lock_attempts": 0,
+    "service_requests": 0,
+    "new_accepted": 0,
+    "new_public_names": 0
+  }
+}

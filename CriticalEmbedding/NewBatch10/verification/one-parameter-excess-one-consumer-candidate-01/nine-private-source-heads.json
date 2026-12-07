@@ -1,0 +1,424 @@
+{
+  "schema": "B10.ER4.P1.private.expected-source-heads.v1",
+  "observed_utc": "2026-12-07T07:32:20.282540+00:00",
+  "strict": {
+    "file": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/proof-p1-private-candidate-01/OneParameterExcessOneChecks.lean.source.txt",
+    "bytes": 22653,
+    "git": "7643710ba0cf17ec09ec5162f53a4add6614ff09",
+    "sha256": "163cefbc0e777c8cc583697fd5bc81ea2130a564610e3c94494d0a25dce06f3f"
+  },
+  "audit": {
+    "file": "/workspace/scratch/b4ae3891f810/recovery-20261207-04/proof-p1-private-candidate-01/OneParameterExcessOneAudit.lean.source.txt",
+    "bytes": 24149,
+    "git": "d071a286656d09311c7d17cf94bbda9c2c6ba864",
+    "sha256": "fef9e9207fcbed8ac7a0a0fe3ae3a0b159d4d748e9f48333968b829ab9b2cd4f",
+    "strict_is_exact_prefix": true
+  },
+  "sources": {
+    "S": {
+      "bytes": 17136,
+      "git": "6a7c79a540c7e3468ebcfbdf02f818d9deea3288",
+      "sha256": "ec44530596a7d46244dc1d45db1b5776a2ba96df7f9af7d075ca55d0bfd40e4f"
+    },
+    "E": {
+      "bytes": 1109,
+      "git": "d71c8cca980b3f7f5c0914ec5380cb90a9578152",
+      "sha256": "560152c997a19f54c0f02d36bbdc33ffc0b7318e3233877b6441fb2d828f0846"
+    },
+    "P": {
+      "bytes": 766,
+      "git": "a6a6c49c1d090c87574f771d74457027660cc997",
+      "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+    }
+  },
+  "header_coordinate_policy": "Original UTF-8 bytes, zero-based half-open. For seven scalar declarations, remove the single space immediately before inline := by. For ER4/P1 keep the terminating LF of the separately frozen head and omit the two spaces before := by on the next line. Docs/comments are outside each range. Every listed raw re-encodes to the same range in the original and in strict.",
+  "distinct_universe_policy": "Each distinct source Type* binder is independent unless its source constraints identify it. Record binder multiplicity and role, not unobserved elaborator-generated u_n identifiers or their display order. The ENNReal-only statement has no Type* binder. All real scalars and Fin 1 are fixed.",
+  "namespace_policy": "Subjects are same-file private source aliases, not exported public names. Expected #check spelling is @ plus source_alias. Real kernel names, actual basenames, universe binders, binder elaboration, full displayed types and axiom sets must each come from the future actual audit stdout.",
+  "active_notations": {
+    "S1-S4": "open Set Metric Filter MeasureTheory; open scoped Topology MeasureTheory NNReal ENNReal ContDiff BigOperators Function.",
+    "S5-S6": "Inside CriticalEmbedding.NewBatch10, local notation ScalarLine => (Fin 1 -> Real) and RCLM => ContinuousLinearMap (RingHom.id Real). open MeasureTheory Filter Set; open scoped Topology ContDiff in addition to earlier top-level opens.",
+    "S7": "Separate reopened ScalarEndpointSourceReview namespace; concrete Fin 1 -> Real appears explicitly.",
+    "ER4": "After end ScalarEndpointSourceReview, in _root_.",
+    "P1": "Reopened CriticalEmbedding.NewBatch10; both X and F have individual Type* binders."
+  },
+  "strict_imports_in_order": [
+    "GlobalEmbedding.Paper.AvoidanceCountableLocalNull",
+    "Mathlib.Analysis.Calculus.Implicit",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "GlobalEmbedding.Offline.TaylorAlongLine",
+    "Mathlib.Topology.MetricSpace.HausdorffDimension",
+    "Mathlib.Order.Disjointed",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Analysis.Normed.Operator.Prod",
+    "GlobalEmbedding.Paper.RegularLevelLocalGraph"
+  ],
+  "subjects": [
+    {
+      "ordinal": 1,
+      "namespace": "ScalarEndpointSourceReview",
+      "source_alias": "ScalarEndpointSourceReview.small_holder_on_ball",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace ℝ E"
+      ],
+      "premises": "Implicit s,f; ambient C² and zero first and second Fréchet derivatives at each a∈s; ε>0 in NNReal; chosen a∈s. No finite-dimensional or dimension-two assumption.",
+      "result": "An open V containing a with HolderOnWith ε 2 f (s∩V).",
+      "strict_range": [
+        930,
+        1347
+      ],
+      "physical_source_lines": [
+        26,
+        33
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        833,
+        1250
+      ],
+      "identity": {
+        "bytes": 417,
+        "git": "be1f82c39364f47cd705b12241f919e3800041a0",
+        "sha256": "c1b70fe98ebfdc7a75b132e637a40df2426ae1a886008ff73958abd617eea78e"
+      },
+      "ends_LF": false,
+      "raw": "private theorem small_holder_on_ball\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {s : Set E} {f : E → (Fin 1 → ℝ)}\n    (hf : ∀ a ∈ s, ContDiffAt ℝ 2 f a)\n    (h₁ : ∀ a ∈ s, fderiv ℝ f a = 0)\n    (h₂ : ∀ a ∈ s, iteratedFDeriv ℝ 2 f a = 0)\n    (ε : ℝ≥0) (hε : 0 < ε) {a : E} (ha : a ∈ s) :\n    ∃ V : Set E, IsOpen V ∧ a ∈ V ∧ HolderOnWith ε 2 f (s ∩ V)",
+      "audit_query_lines": [
+        480,
+        495
+      ]
+    },
+    {
+      "ordinal": 2,
+      "namespace": "ScalarEndpointSourceReview",
+      "source_alias": "ScalarEndpointSourceReview.eq_zero_of_arbitrarily_small_factor",
+      "type_star_binders_in_order": [],
+      "instance_binders_in_order": [],
+      "premises": "Implicit ENNReal A,M; M≠∞; for every positive NNReal ε, A≤↑ε*M.",
+      "result": "A=0 in ENNReal.",
+      "strict_range": [
+        2936,
+        3102
+      ],
+      "physical_source_lines": [
+        61,
+        63
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        2839,
+        3005
+      ],
+      "identity": {
+        "bytes": 166,
+        "git": "2f48854492e017f477f6ccdc4d989b2046170168",
+        "sha256": "9de3259633796cfdf4d2db9d7456bc86ed1a4b495eccce1dbe9876d5ca4fc916"
+      },
+      "ends_LF": false,
+      "raw": "private theorem eq_zero_of_arbitrarily_small_factor\n    {A M : ℝ≥0∞} (hM : M ≠ ∞)\n    (h : ∀ ε : ℝ≥0, 0 < ε → A ≤ (ε : ℝ≥0∞) * M) : A = 0",
+      "audit_query_lines": [
+        481,
+        496
+      ]
+    },
+    {
+      "ordinal": 3,
+      "namespace": "ScalarEndpointSourceReview",
+      "source_alias": "ScalarEndpointSourceReview.compact_small_holder_bound",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace ℝ E",
+        "FiniteDimensional ℝ E",
+        "MeasurableSpace E",
+        "BorelSpace E"
+      ],
+      "premises": "Arbitrary finite-dimensional E with explicit Borel measurable space. Implicit s,K,f; K compact, ε:NNReal (not necessarily positive). Each a∈s has a containing open V where the same ε yields a quadratic Hölder estimate on s∩V.",
+      "result": "Target volume of f''(s∩K) is bounded by ↑ε times the source 2-dimensional Hausdorff measure of K. No dim E=2 assumption or measurability hypothesis on s.",
+      "strict_range": [
+        3870,
+        4291
+      ],
+      "physical_source_lines": [
+        81,
+        86
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        3773,
+        4194
+      ],
+      "identity": {
+        "bytes": 421,
+        "git": "75e805fb041e03a9f985e7aee49c7e3a0bfb0624",
+        "sha256": "6f4096cac137d965b6f80c6ab1d127966291d101a1ca9eaef3db50cd3d4504a2"
+      },
+      "ends_LF": false,
+      "raw": "private theorem compact_small_holder_bound\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    [MeasurableSpace E] [BorelSpace E] {s K : Set E} {f : E → (Fin 1 → ℝ)}\n    (hK : IsCompact K) (ε : ℝ≥0)\n    (hlocal : ∀ a ∈ s, ∃ V : Set E, IsOpen V ∧ a ∈ V ∧ HolderOnWith ε 2 f (s ∩ V)) :\n    volume (f '' (s ∩ K)) ≤ (ε : ℝ≥0∞) * (μH[2] : Measure E) K",
+      "audit_query_lines": [
+        482,
+        497
+      ]
+    },
+    {
+      "ordinal": 4,
+      "namespace": "ScalarEndpointSourceReview",
+      "source_alias": "ScalarEndpointSourceReview.plane_scalar_twice_flat_endpoint",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace ℝ E",
+        "FiniteDimensional ℝ E"
+      ],
+      "premises": "dim E=2; for all x∈s, ambient C² at x and both fderiv and iteratedFDeriv of order 2 vanish at x.",
+      "result": "Target volume of f''s is zero.",
+      "strict_range": [
+        7081,
+        7463
+      ],
+      "physical_source_lines": [
+        140,
+        146
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        6984,
+        7366
+      ],
+      "identity": {
+        "bytes": 382,
+        "git": "711cf638a53f9870cc2acde5144aa9902007de23",
+        "sha256": "603d563bb571f930228492eef67609848c366d93f30e5c355332ea50d6487a6f"
+      },
+      "ends_LF": false,
+      "raw": "private theorem plane_scalar_twice_flat_endpoint\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (hdim : Module.finrank ℝ E = 2) {s : Set E} {f : E → (Fin 1 → ℝ)}\n    (hf : ∀ x ∈ s, ContDiffAt ℝ 2 f x)\n    (h₁ : ∀ x ∈ s, fderiv ℝ f x = 0)\n    (h₂ : ∀ x ∈ s, iteratedFDeriv ℝ 2 f x = 0) :\n    volume (f '' s) = 0",
+      "audit_query_lines": [
+        483,
+        498
+      ]
+    },
+    {
+      "ordinal": 5,
+      "namespace": "CriticalEmbedding.NewBatch10",
+      "source_alias": "CriticalEmbedding.NewBatch10.nonflatCurveLocalNull",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace Real E",
+        "FiniteDimensional Real E"
+      ],
+      "premises": "dim E=2; s,f,h,x explicit. h is ambient C¹ at x and its derivative at x is surjective; h is constant with value h(x) on s; f has actual zero derivative at each point of s. The statement does not require x∈s or f to be C².",
+      "result": "There exists an open V containing x with target volume of f''(s∩V) zero.",
+      "strict_range": [
+        8504,
+        9016
+      ],
+      "physical_source_lines": [
+        173,
+        181
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        8407,
+        8919
+      ],
+      "identity": {
+        "bytes": 512,
+        "git": "b5905193be0cac050f97ec69a2b77f2d560363b4",
+        "sha256": "ed66ce27af4d55c1d3d7fca006fef1eeba0c0fcd8f7e894031d3c1d9a572d436"
+      },
+      "ends_LF": false,
+      "raw": "private theorem nonflatCurveLocalNull {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) (s : Set E) (f h : E -> ScalarLine)\n    (x : E) (hh : ContDiffAt Real 1 h x)\n    (hsur : Function.Surjective (fderiv Real h x))\n    (hlevel : forall y, s y -> h y = h x)\n    (hzero : forall y, s y -> HasFDerivAt f (0 : RCLM E ScalarLine) y) :\n    Exists (fun V : Set E =>\n      And (IsOpen V) (And (V x) (volume (Set.image f (Set.inter s V)) = 0)))",
+      "audit_query_lines": [
+        484,
+        499
+      ]
+    },
+    {
+      "ordinal": 6,
+      "namespace": "CriticalEmbedding.NewBatch10",
+      "source_alias": "CriticalEmbedding.NewBatch10.plane_scalar_nonflat_critical_image",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace Real E",
+        "FiniteDimensional Real E"
+      ],
+      "premises": "dim E=2, s and f explicit; on s one has ambient C², vanishing first derivative and nonzero second iterated derivative.",
+      "result": "Target volume of f''s is zero.",
+      "strict_range": [
+        13394,
+        13803
+      ],
+      "physical_source_lines": [
+        269,
+        275
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        13297,
+        13706
+      ],
+      "identity": {
+        "bytes": 409,
+        "git": "fb4fb09462fa73fbf1b09fa648f65ada6f2e7324",
+        "sha256": "7671d57ed21521f344406a3f3615fc9565e5fcbd2451762d8e6fee3b64ecf3df"
+      },
+      "ends_LF": false,
+      "raw": "private theorem plane_scalar_nonflat_critical_image {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) (s : Set E) (f : E -> ScalarLine)\n    (hf : forall x, s x -> ContDiffAt Real 2 f x)\n    (hcrit : forall x, s x -> fderiv Real f x = 0)\n    (hhess : forall x, s x -> Ne (iteratedFDeriv Real 2 f x) 0) :\n    volume (Set.image f s) = 0",
+      "audit_query_lines": [
+        485,
+        500
+      ]
+    },
+    {
+      "ordinal": 7,
+      "namespace": "ScalarEndpointSourceReview",
+      "source_alias": "ScalarEndpointSourceReview.plane_scalar_critical_endpoint",
+      "type_star_binders_in_order": [
+        "E"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup E",
+        "NormedSpace Real E",
+        "FiniteDimensional Real E"
+      ],
+      "premises": "dim E=2, s and f implicit; on arbitrary s one has ambient C² and vanishing first derivative. No Hessian condition or measurable-set premise.",
+      "result": "Target volume of f''s is zero.",
+      "strict_range": [
+        15647,
+        15992
+      ],
+      "physical_source_lines": [
+        318,
+        323
+      ],
+      "original_source_id": "S",
+      "original_source_range": [
+        15644,
+        15989
+      ],
+      "identity": {
+        "bytes": 345,
+        "git": "0ae8c43d32448035508b76a35db92dfdbcb95b32",
+        "sha256": "dc6df65213c82c6f4072329fadbd13fc1c625a9c51bcb6d9bf7edc8fc79f8bcf"
+      },
+      "ends_LF": false,
+      "raw": "private theorem plane_scalar_critical_endpoint {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]\n    (hdim : Module.finrank Real E = 2) {s : Set E} {f : E -> (Fin 1 -> Real)}\n    (hf : forall x, s x -> ContDiffAt Real 2 f x)\n    (hcrit : forall x, s x -> fderiv Real f x = 0) :\n    volume (Set.image f s) = 0",
+      "audit_query_lines": [
+        486,
+        501
+      ]
+    },
+    {
+      "ordinal": 8,
+      "namespace": "_root_",
+      "source_alias": "not_surjective_fst_comp_of_not_surjective_slice",
+      "type_star_binders_in_order": [
+        "P",
+        "X",
+        "K",
+        "F"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup P",
+        "NormedSpace ℝ P",
+        "NormedAddCommGroup X",
+        "NormedSpace ℝ X",
+        "NormedAddCommGroup K",
+        "NormedSpace ℝ K",
+        "NormedAddCommGroup F",
+        "NormedSpace ℝ F"
+      ],
+      "premises": "Four distinct Type* binders; T:K→L(P×X), L:(P×X)→LF. L.comp T=0, L is onto, L.comp inr is not onto. No finite-dimensional, differentiability, or rank hypothesis.",
+      "result": "fst.comp T is not surjective.",
+      "strict_range": [
+        17056,
+        17621
+      ],
+      "physical_source_lines": [
+        348,
+        357
+      ],
+      "original_source_id": "E",
+      "original_source_range": [
+        74,
+        639
+      ],
+      "identity": {
+        "bytes": 565,
+        "git": "2ed63384b0acde1313460f3fb24c8e6f1598c09e",
+        "sha256": "197b75a1059cd76867107e0b123a6fc639dd94fcf9c7e48dbe48b7caa14afa56"
+      },
+      "ends_LF": true,
+      "raw": "private theorem not_surjective_fst_comp_of_not_surjective_slice\n    {P : Type*} {X : Type*} {K : Type*} {F : Type*}\n    [NormedAddCommGroup P] [NormedSpace ℝ P]\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [NormedAddCommGroup K] [NormedSpace ℝ K]\n    [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (T : K →L[ℝ] P × X) (L : P × X →L[ℝ] F)\n    (hzero : L.comp T = 0) (hL : Function.Surjective L)\n    (hbad : ¬ Function.Surjective (L.comp (ContinuousLinearMap.inr ℝ P X))) :\n    ¬ Function.Surjective ((ContinuousLinearMap.fst ℝ P X).comp T)\n",
+      "audit_query_lines": [
+        487,
+        502
+      ]
+    },
+    {
+      "ordinal": 9,
+      "namespace": "CriticalEmbedding.NewBatch10",
+      "source_alias": "CriticalEmbedding.NewBatch10.ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one",
+      "type_star_binders_in_order": [
+        "X",
+        "F"
+      ],
+      "instance_binders_in_order": [
+        "NormedAddCommGroup X",
+        "NormedSpace ℝ X",
+        "FiniteDimensional ℝ X",
+        "NormedAddCommGroup F",
+        "NormedSpace ℝ F",
+        "FiniteDimensional ℝ F"
+      ],
+      "premises": "X,F independently typed finite-dimensional real normed spaces; dim X=dim F+1. S open in (Fin 1→ℝ)×X. Same f jointly C∞ on S. At a point of S where f vanishes and the material derivative is not onto, the ambient total derivative is onto.",
+      "result": "For volume-almost every single parameter a:Fin 1→ℝ, every material x with (a,x)∈S and f(a,x)=0 has surjective actual material derivative. No outer finiteness or measurable-S premise beyond openness.",
+      "strict_range": [
+        18132,
+        18898
+      ],
+      "physical_source_lines": [
+        378,
+        390
+      ],
+      "original_source_id": "P",
+      "original_source_range": [
+        0,
+        766
+      ],
+      "identity": {
+        "bytes": 766,
+        "git": "a6a6c49c1d090c87574f771d74457027660cc997",
+        "sha256": "03f8aa62b4f3907b187f4393a078048dffd57aaf025652ccef5cd0b83bcfbfaa"
+      },
+      "ends_LF": true,
+      "raw": "private theorem ae_surjective_slice_fderiv_at_zero_one_parameter_excess_one\n    {X : Type*} {F : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    (hdim : Module.finrank ℝ X = Module.finrank ℝ F + 1)\n    (S : Set ((Fin 1 → ℝ) × X)) (hS : IsOpen S)\n    (f : (Fin 1 → ℝ) × X → F) (hf : ContDiffOn ℝ ∞ f S)\n    (hsur : ∀ z ∈ S, f z = 0 →\n      ¬ Function.Surjective (fderiv ℝ (fun y : X ↦ f (z.1, y)) z.2) →\n      Function.Surjective (fderiv ℝ f z)) :\n    ∀ᵐ a : (Fin 1 → ℝ) ∂MeasureTheory.volume,\n      ∀ x : X, (a, x) ∈ S → f (a, x) = 0 →\n        Function.Surjective (fderiv ℝ (fun y : X ↦ f (a, y)) x)\n",
+      "audit_query_lines": [
+        488,
+        503
+      ]
+    }
+  ],
+  "audit_comparison": "Compare 9 ordered full #check subject/type records and 9 individual #print axioms records (same subject order) with each source contract. A pooled axiom list, suffix-only names, missing subject, ellipsis, or inferred universe naming cannot stand in for observed records. No existing native result asserted.",
+  "lean_lake_calls": 0
+}
