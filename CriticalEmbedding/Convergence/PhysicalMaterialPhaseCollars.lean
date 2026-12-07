@@ -435,7 +435,7 @@ theorem MaterialPhaseCollar.exists_measured_grid_source (base : MixedPhysicalSit
     (fun k hk ↦ by rw [(points o z₀ k hk).1,dist_self]) sample
   let ξ := materialSignedReading l w wave d
   have pSmooth (k : κ) : ContDiffOn ℝ ∞ (L.phase i k) O :=
-    (((P.affine base.center base.scale (src k) (letter k) (offset k)).smooth.comp_contMDiffOn
+    ((P.affine base.center base.scale (src k) (letter k) (offset k)).smooth.comp_contMDiffOn
       (contMDiffOn_symm_of_mem_maximalAtlas (nativeChart_mem_maximalAtlas (base.atlas.smoothChart i) _ _))).contDiffOn.mono chart
   have carrier := materialGridCenterCarrier_eq L i l x o fast (fun k _ ↦
     ((pSmooth k).contDiffAt (op.mem_nhds (sub z₀))).of_le (by simp))

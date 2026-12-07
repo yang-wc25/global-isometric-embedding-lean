@@ -554,6 +554,7 @@ local notation "Gₚ" => ((FixedGaussianMaterial.family Dₚ).select R.node)
 variable {m depth : ℕ} {K fee : ℝ}
 variable (cost : SampledPrimaryCosts cellsₚ R.indexMass id Gₚ waveₚ Lₚ m depth K fee)
 
+include hν in
 /-- With ρ=h^ν, the cutoff radius is actually 1/ρ. Its growth changes
 the spatial overlap price, whereas the single angular rule's two
 full physical position tables use the uniform preselected prices. -/
@@ -601,6 +602,7 @@ local notation "Wₛ" => Gₛ.reweight intensity
 variable {m depth : ℕ} {K fee : ℝ}
 variable (cost : SampledPrimaryCosts cells law pick Wₛ wₛ Lₛ m depth K fee)
 
+include hν in
 /-- All spatial centers may share one finite, unnormalized atomic
 measure. Each real and imaginary position carries the same atom mass
 and the same original material intensity. The supplied geometric
