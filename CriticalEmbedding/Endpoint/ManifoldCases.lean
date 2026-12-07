@@ -52,7 +52,9 @@ private theorem openInclusion_inverse (U : Opens M) (x : U) :
   have hrι (z : U) : r (ι z) = z := by simp [r, ι, z.property]
   have hlocal : ι ∘ r =ᶠ[𝓝 (ι x)] id := by
     filter_upwards [U.isOpen.mem_nhds x.property] with y hy
-    simp [Function.comp_apply, ι, r, hy]
+    have hyU : y ∈ U := hy
+    change ((if h : y ∈ U then (⟨y, h⟩ : U) else x) : M) = y
+    rw [dif_pos hyU]
   have hι : ContMDiff IM IM ∞ ι := contMDiff_subtype_val
   have hr : ContMDiffAt IM IM ∞ r (ι x) :=
     (ContMDiffAt.subtypeVal_comp_iff (I := IM) (I' := IM) U r (ι x)).mp
@@ -64,11 +66,12 @@ private theorem openInclusion_inverse (U : Opens M) (x : U) :
     rw [show r ∘ ι = id from funext hrι, mfderiv_id] at h
     exact h.symm
   · intro v
-    have h := mfderiv_comp_apply (ι x)
-      ((hι (r (ι x))).mdifferentiableAt (by simp)) hDr v
+    have h := mfderiv_comp_apply_of_eq (ι x)
+      ((hι x).mdifferentiableAt (by simp)) hDr (hrι x) v
     have hId := (hasMFDerivAt_id (I := IM) (ι x)).congr_of_eventuallyEq_abuse hlocal
     rw [hId.mfderiv] at h
-    simpa only [hrι] using h.symm
+    change v = mfderiv IM IM ι x (mfderiv IM IM r (ι x) v) at h
+    exact h.symm
 
 /-- Restrict the prescribed metric to the tangent bundle of an open submanifold.
 Both arguments are transported by the actual differential of its inclusion. -/
@@ -77,7 +80,10 @@ def openSubmanifoldMetric (U : Opens M)
     ContMDiffRiemannianMetric IM ∞ (E n) (TangentSpace IM : U → Type _) := by
   let ι : U → M := Subtype.val
   let D := fun x : U ↦ mfderiv IM IM ι x
-  let b := fun x : U ↦ (g.inner (ι x)).bilinearComp (D x) (D x)
+  let b : (x : U) → TangentSpace IM x →L[ℝ] TangentSpace IM x →L[ℝ] ℝ := fun x ↦ by
+    letI : IsNormableSpace ℝ (TangentSpace IM (ι x)) := inferInstanceAs (IsNormableSpace ℝ (E n))
+    letI : IsNormableSpace ℝ (TangentSpace IM x) := inferInstanceAs (IsNormableSpace ℝ (E n))
+    exact (g.inner (ι x)).bilinearComp (D x) (D x)
   refine {
     inner := b
     symm := fun x v w ↦ g.symm (ι x) (D x v) (D x w)
@@ -214,7 +220,13 @@ theorem inducedMetric_componentAssembly
   change inner ℝ (mvfderiv IM (f c) z (L v)) (mvfderiv IM (f c) z (L w)) =
     (openSubmanifoldMetric U g).inner z (L v) (L w) at h
   rw [hD, hD, openSubmanifoldMetric_apply] at h
-  simpa only [hL] using h
+  have hv : mfderiv IM IM ι z (L v) = v := hL v
+  have hw : mfderiv IM IM ι z (L w) = w := hL w
+  change inner ℝ (mvfderiv IM (componentAssembly f) x (mfderiv IM IM ι z (L v)))
+    (mvfderiv IM (componentAssembly f) x (mfderiv IM IM ι z (L w))) =
+      g.inner x (mfderiv IM IM ι z (L v)) (mfderiv IM IM ι z (L w)) at h
+  rw [hv, hw] at h
+  exact h
 
 end SmoothAssembly
 
