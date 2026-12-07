@@ -1,0 +1,96 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:37:45Z",
+  "commit_sha": "8fc8898f987130eaea2262ba0df6654c2921bd7a",
+  "worker_session": "lean-builder-5",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 75,
+    "removed": 92
+  },
+  "targets": [
+    "CriticalEmbedding.Convergence.ManifoldScalarSmoothing",
+    "CriticalEmbedding.Convergence.GlobalBlockContinuation",
+    "CriticalEmbedding.Convergence.UnsmoothedPhysicalMetricLimit",
+    "CriticalEmbedding.Convergence.PhysicalAnalyticClass",
+    "CriticalEmbedding.Convergence.PhysicalRunConvergence",
+    "CriticalEmbedding.Convergence.PhysicalRunResidualJets",
+    "CriticalEmbedding.Convergence.PhysicalQuarticComponents"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Convergence.Smoothing.exists_bufferedScalarAtlas",
+    "CriticalEmbedding.Convergence.Smoothing.BufferedScalarAtlas.exists_smoothMap_C3_bound",
+    "CriticalEmbedding.Convergence.exists_scheduled_history_of_local_corrections",
+    "CriticalEmbedding.Convergence.unsmoothedPhysicalSeries_jet",
+    "CriticalEmbedding.Convergence.unsmoothedPhysicalSeries_outgoing",
+    "CriticalEmbedding.Convergence.exists_prepaid_physicalAnalyticClass",
+    "CriticalEmbedding.Convergence.physicalRunConvergence_of_physical_run",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jets_tendsto",
+    "CriticalEmbedding.Convergence.physical_run_original_residual_jets_summable",
+    "CriticalEmbedding.Convergence.QuarticComponentSolve.exists_weight"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Convergence/ManifoldScalarSmoothing.lean": {
+      "bytes": 24120,
+      "git_blob_sha": "e7d0352d41d19fc1dafcd9a9a01183fcde6c174d"
+    },
+    "CriticalEmbedding/Convergence/GlobalBlockContinuation.lean": {
+      "bytes": 15597,
+      "git_blob_sha": "9a40d42eebde27e7b072cdf17107e63e7d606fff"
+    },
+    "CriticalEmbedding/Convergence/UnsmoothedPhysicalMetricLimit.lean": {
+      "bytes": 26008,
+      "git_blob_sha": "49899ecc839f74d253f30ea37c32cb9a44dbd98a"
+    },
+    "CriticalEmbedding/Convergence/PhysicalAnalyticClass.lean": {
+      "bytes": 12106,
+      "git_blob_sha": "64a379fe6c6e5668d1edcda798ea1baf79a9765a"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunConvergence.lean": {
+      "bytes": 24326,
+      "git_blob_sha": "2ee88a860d36d324f9d2f26c9c30acef1c5e342c"
+    },
+    "CriticalEmbedding/Convergence/PhysicalRunResidualJets.lean": {
+      "bytes": 12147,
+      "git_blob_sha": "5caebc3566b491b3578d0c22fff364f5a0702605"
+    },
+    "CriticalEmbedding/Convergence/PhysicalQuarticComponents.lean": {
+      "bytes": 19197,
+      "git_blob_sha": "28684e77262f9ed711d14475d3bb7c6d34baa8c7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Convergence.ManifoldScalarSmoothing CriticalEmbedding.Convergence.GlobalBlockContinuation CriticalEmbedding.Convergence.UnsmoothedPhysicalMetricLimit CriticalEmbedding.Convergence.PhysicalAnalyticClass CriticalEmbedding.Convergence.PhysicalRunConvergence CriticalEmbedding.Convergence.PhysicalRunResidualJets CriticalEmbedding.Convergence.PhysicalQuarticComponents",
+      "exit_code": 1,
+      "duration_sec": 257.68,
+      "output_bytes": 358853
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 280.88
+}
