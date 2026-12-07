@@ -75,7 +75,7 @@ variable {P : Type*} [PseudoMetricSpace P]
 
 /-- Strict lower matrix rank is open in real coordinates. This lemma
 also handles the empty row or column spaces. -/
-private theorem openRealLowerRank {D A B : Type*} [TopologicalSpace D] [Fintype A] [Fintype B]
+theorem openRealLowerRank {D A B : Type*} [TopologicalSpace D] [Fintype A] [Fintype B]
     (M : D → Matrix A B ℝ) (h : Continuous M) (k : ℕ) : IsOpen {x | k ≤ (M x).rank} := by
   apply isOpen_iff_mem_nhds.mpr
   intro x hx

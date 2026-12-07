@@ -173,21 +173,27 @@ def protectedChartRows (b : Module.Basis (Fin n) ℝ E) (c : M)
     Fin ((n+1).choose 2) → ℝ :=
   materialSquareRow (protectedChartFirst (I := I) b c (recipe i) z)
 
+/-- Smoothness of the actual protected first as a function of chart point,
+all retained scalar values, and their chart firsts. -/
+theorem protectedChartFirst_smooth (b : Module.Basis (Fin n) ℝ E) (c : M)
+    (f : M × (K → ℝ) → ℝ) (hf : ContMDiff (I.prod 𝓘(ℝ,K → ℝ)) 𝓘(ℝ,ℝ) ∞ f) :
+    ContDiffOn ℝ ∞ (protectedChartFirst (I := I) b c f) ((extChartAt I c).target ×ˢ univ) := by
+  let T := (extChartAt I c).target
+  let base (z : E × (K → ℝ × (Fin n → ℝ))) := (z.1, fun k => (z.2 k).1)
+  have hbase : ContDiff ℝ ∞ base := by dsimp [base]; fun_prop
+  apply contDiffOn_pi.mpr
+  intro j
+  have hD : ContDiffOn ℝ ∞ (fun z => fderiv ℝ (recipeChart (I := I) c f) z) (T ×ˢ univ) :=
+    (smooth_recipeChart c f hf).fderiv_of_isOpen
+      ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ) (by simp)
+  apply (hD.comp hbase.contDiffOn (fun _ hz => ⟨hz.1, mem_univ _⟩)).clm_apply
+  exact (show ContDiff ℝ ∞ (fun z : E × (K → ℝ × (Fin n → ℝ)) => (b j, fun k => (z.2 k).2 j)) by fun_prop).contDiffOn
+
 theorem protectedChartRows_smooth (b : Module.Basis (Fin n) ℝ E) (c : M)
     (recipe : Fin q → M × (K → ℝ) → ℝ)
     (hr : ∀ i, ContMDiff (I.prod 𝓘(ℝ,K → ℝ)) 𝓘(ℝ,ℝ) ∞ (recipe i)) :
     ContDiffOn ℝ ∞ (protectedChartRows (I := I) b c recipe) ((extChartAt I c).target ×ˢ univ) := by
-  let T := (extChartAt I c).target
-  let base (z : E × (K → ℝ × (Fin n → ℝ))) := (z.1, fun k => (z.2 k).1)
-  have hbase : ContDiff ℝ ∞ base := by dsimp [base]; fun_prop
-  have hα (i : Fin q) : ContDiffOn ℝ ∞ (protectedChartFirst (I := I) b c (recipe i)) (T ×ˢ univ) := by
-    apply contDiffOn_pi.mpr
-    intro j
-    have hD : ContDiffOn ℝ ∞ (fun z => fderiv ℝ (recipeChart (I := I) c (recipe i)) z) (T ×ˢ univ) :=
-      (smooth_recipeChart c (recipe i) (hr i)).fderiv_of_isOpen
-        ((isOpen_extChartAt_target (I := I) c).prod isOpen_univ) (by simp)
-    apply (hD.comp hbase.contDiffOn (fun _ hz => ⟨hz.1, mem_univ _⟩)).clm_apply
-    exact (show ContDiff ℝ ∞ (fun z : E × (K → ℝ × (Fin n → ℝ)) => (b j, fun k => (z.2 k).2 j)) by fun_prop).contDiffOn
+  have hα (i : Fin q) := protectedChartFirst_smooth b c (recipe i) (hr i)
   apply contDiffOn_pi.mpr
   intro i
   apply contDiffOn_pi.mpr
@@ -575,7 +581,7 @@ theorem chart_quadratic_square (b : Module.Basis (Fin n) ℝ E) (c x : M)
   rw [QuadraticMap.polar_comm Q (chartCotangent (I := I) b c x j) (chartCotangent (I := I) b c x i)]
   <;> ring
 
-private theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M)
+theorem continuous_chart_partial (b : Module.Basis (Fin n) ℝ E) (c : M)
     (foot : Mark → M) (hfoot : Continuous foot) (mark : Mark) (hx : foot mark ∈ (extChartAt I c).source)
     (φ : ℝ × M → ℝ) (Ω : Set (ℝ × M)) (hΩ : IsOpen Ω) (hbase : (0,foot mark) ∈ Ω)
     (hφ : ContMDiffOn ((𝓘(ℝ,ℝ)).prod I) 𝓘(ℝ,ℝ) ∞ φ Ω) (i : Fin n) :

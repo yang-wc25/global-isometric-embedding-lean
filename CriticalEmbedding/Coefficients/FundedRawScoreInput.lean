@@ -66,6 +66,18 @@ def fundedScoreNames (pos : 0 < n) (name : Fin q ≃ FullPositions n pos I₀) :
     ScoreSpecialInputs pos V U ⊕ OrdinaryScoreName (ordinarySlots name)ᶜ ↪ Original n I₀ V U ⊕ Supplies pos :=
   (Function.Embedding.sumMap (Equiv.refl _).toEmbedding (ordinaryScoreIso name).toEmbedding).trans (scoreInputPartition pos)
 
+/-- All protected inputs are outside the full genuine ordinary raw list,
+including every future ordinary used in a chronological prefix. -/
+theorem fundedScoreNames_special_ne_ordinary (pos : 0<n) (name : Fin q ≃ FullPositions n pos I₀)
+    (s : ScoreSpecialInputs pos V U) (i : I₀) :
+    fundedScoreNames pos name (.inl s) ≠ .inl (ordinaryRawInput i) := by
+  let j := (ordinaryScoreIso name).symm i
+  have hj : fundedScoreNames (V := V) (U := U) pos name (.inr j) = .inl (ordinaryRawInput i) := by
+    change Sum.inl (ordinaryRawInput ((ordinaryScoreIso name) j)) = _
+    rw [show ordinaryScoreIso name j = i from (ordinaryScoreIso name).apply_symm_apply i]
+  intro h
+  exact Sum.noConfusion ((fundedScoreNames pos name).injective (h.trans hj.symm))
+
 private theorem ordinaryScoreIso_named {pos : 0 < n} (name : Fin q ≃ FullPositions n pos I₀)
     (i : OrdinaryScoreName (ordinarySlots name)ᶜ) : name i.val = ordinaryName (ordinaryScoreIso name i) := by
   have h : ordinarySlot name (ordinaryScoreIso name i) = i.val :=

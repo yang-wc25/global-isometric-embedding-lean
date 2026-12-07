@@ -125,6 +125,9 @@ import CriticalEmbedding.Coefficients.RewrittenMasterRows
 import CriticalEmbedding.Coefficients.IntegerMasterRows
 import CriticalEmbedding.Coefficients.FundedInertiaReservation
 import CriticalEmbedding.Coefficients.NativeFullRankElection
+import CriticalEmbedding.Coefficients.CoupledFundedInertia
+import CriticalEmbedding.Coefficients.CoupledMasterRank
+import CriticalEmbedding.Coefficients.InstalledPhaseBudgets
 
 /-!
 # Coefficients mainline exports
@@ -250,4 +253,12 @@ inertia inequalities survive every later integer and cutoff choice.
 The full native master rank and the Fourier/C05 candidate can now be
 elected together in any positive-measure original material region, using
 one real seed, one raw tuple and one corrected detector code.
+The actual coupled held kernel inherits both inertia bounds from those
+same original ordinary slots. Full master rank is preserved for the
+solved scalar family on the complete paid torus and closed pulse range;
+one positive coupling interval also retains the original stress floor,
+all deletion bounds, every finite jet order and the exact G05 returns.
+The real old characters and three public phases pay one common finite
+derivative budget on the chosen C05 chart buffers, including all fitted
+master detector envelopes.
 -/
