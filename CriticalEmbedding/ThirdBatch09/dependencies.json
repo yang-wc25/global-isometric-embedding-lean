@@ -4681,6 +4681,132 @@
           "input_boundary": "The actual producer still must provide the full-grid equivalence and real body-to-material-domain inclusion. Export29's arbitrary slots/multiplicity bound does not imply either.",
           "review": "Root and original independent auditor checked both native chart levels, actual partition component equation and reindexing direction, source-body definition, zero-mask case, original-field identity and all-order theorem use. No native test was run."
         }
+      },
+      "observer_model_extension": {
+        "status": "Complete public and private heads and dependency graph frozen before proof bodies; canonical MTJ still has 32 unverified exports.",
+        "public_names": [
+          "CriticalEmbedding.Endpoint.NormalMeanChart.exists_observer_active_reading",
+          "CriticalEmbedding.Endpoint.exists_observer_normal_readings_of_placed"
+        ],
+        "public_headers": [
+          "/-- A genuine local normal-mean model in the observing chart represents the same placed field.\nThe original row, frame and degree-zero forcing are transported through the same two chart slots. -/\ntheorem NormalMeanChart.exists_observer_active_reading\n    {n k : ℕ} {M : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {σ : ℝ}\n    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)\n    (P : QuarticMeanField n M)\n    (germ : ∀ p ∈ D.domain, P.field ∘ (e.symm : E n → M) =ᶠ[𝓝 p] D.position)\n    (ann : ∀ p ∈ D.domain, ∀ q ∈ (D.row p).ker, D.forcing p q = 0)\n    (z : E n) (hz : z ∈ d.target) (hit : d.symm z ∈ e.source)\n    (active : e (d.symm z) ∈ D.domain) :\n    let R := (e : M → E n) ∘ (d.symm : E n → M)\n    ∃ (D' : NormalMeanChart S k F d σ) (O : Set (E n)),\n      IsOpen O ∧ z ∈ O ∧ O ⊆ D'.domain ∧ D'.stress = D.stress ∧\n      D'.frame = D.frame ∘ R ∧ D'.metric = D.metric ∘ R ∧\n      (∀ y ∈ D'.domain, d.symm y ∈ e.source ∧ R y ∈ D.domain) ∧\n      (∀ y ∈ D'.domain, ∀ u v : E n,\n        D'.row y (D.stress.symm (symmetricSquareProduct (E n) u v)) =\n        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)\n          (fderiv ℝ R y u) (fderiv ℝ R y v)))) ∧\n      EqOn (P.field ∘ (d.symm : E n → M)) D'.position O ∧\n      (∀ y ∈ O, ∀ q ∈ (D'.row y).ker, D'.forcing y q = 0) ∧\n      (∀ u v : E n, EqOn\n        (fun y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v)))\n        (fun y ↦ D.forcing (R y) (D.stress.symm (symmetricSquareProduct (E n)\n          (fderiv ℝ R y u) (fderiv ℝ R y v)))) O) ∧\n      NormalMeanReading F d σ P O\n        (fun u v y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v)))",
+          "/-- The same finite placed normal family has genuine readings in every observing chart.\nEach observation uses one common open window, including when the finite family is empty. -/\ntheorem exists_observer_normal_readings_of_placed\n    {n cnt : ℕ} {M : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {σ : ℝ}\n    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)\n    (owner : Fin cnt → OpenPartialHomeomorph M (E n))\n    (maximal : ∀ a, owner a ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (rank : Fin cnt → ℕ)\n    (D : ∀ a, NormalMeanChart S (rank a) F (owner a) σ)\n    (means : Fin cnt → QuarticMeanField n M)\n    (support : ∀ a, tsupport (means a).field ⊆ (owner a).symm '' (D a).support)\n    (germ : ∀ a y, y ∈ (D a).domain →\n      (means a).field ∘ ((owner a).symm : E n → M) =ᶠ[𝓝 y] (D a).position)\n    (ann : ∀ a y, y ∈ (D a).domain →\n      ∀ q ∈ ((D a).row y).ker, (D a).forcing y q = 0)\n    (d : OpenPartialHomeomorph M (E n))\n    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (z : E n) (hz : z ∈ d.target) :\n    ∃ (O : Set (E n)) (read : Fin cnt → E n → E n → E n → ℝ),\n      IsOpen O ∧ z ∈ O ∧ O ⊆ d.target ∧\n        ∀ a, NormalMeanReading F d σ (means a) O (read a)"
+        ],
+        "private_headers": [
+          "private theorem normalMean_observer_shape\n    {n k : ℕ} {M : Type*} {S : Type}\n    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]\n    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]\n    {F : M → E (criticalDim n)} {σ : ℝ}\n    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)\n    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)\n    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)\n    (y : E n) (hy : y ∈ d.target) (hit : d.symm y ∈ e.source)\n    (active : e (d.symm y) ∈ D.domain) :\n    let R := (e : M → E n) ∘ (d.symm : E n → M)\n    let Fd := F ∘ (d.symm : E n → M)\n    let N := (LinearMap.range (fderiv ℝ Fd y).toLinearMap)ᗮ\n    (∀ b : E k, D.frame (R y) b ∈ N) ∧\n      ∀ u v : E n,\n        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)\n          (fderiv ℝ R y u) (fderiv ℝ R y v))) =\n          σ⁻¹ • (D.frame (R y)).adjoint\n            (N.starProjection (fderiv ℝ (fderiv ℝ Fd) y u v))"
+        ],
+        "local_instance_headers": "private local instance mtjObserverRelationsClosed {V : Type*} [NormedAddCommGroup V]\n    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :\n    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V))\n\nprivate noncomputable local instance mtjObserverSquareNormed {V : Type*} [NormedAddCommGroup V]\n    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :\n    NormedAddCommGroup (SymmetricSquare V)",
+        "planned_direct_imports": [
+          "CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds",
+          "CriticalEmbedding.Installation.NativeNaturality",
+          "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+          "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+          "GlobalEmbedding.Paper.SymmetricSquareMapInverse",
+          "GlobalEmbedding.Paper.ProjectedHessianChain"
+        ],
+        "instance_boundary": "The two section-local instances are the same quotient closure and quotient norm constructors already used by GE SmoothSymmetricSquareTransport and CE StressBundleCore. No global instance, alternative norm, extra metric assumption on S, or new Sym² construction.",
+        "dag": [
+          {
+            "id": "observer.actual_overlap",
+            "needs": [
+              "original maximal charts e,d",
+              "D.openDomain/D.inside",
+              "maximalTransition_contDiffOn"
+            ],
+            "gives": "An open true overlap U around the actual active point, with R=e∘d.symm smooth and R(U)⊆D.domain."
+          },
+          {
+            "id": "observer.true_normal_hessian",
+            "needs": [
+              "chart_firstJetNormal_eq",
+              "same-point inverse chart identity",
+              "projected_hessian_chain",
+              "D.normal/D.shape"
+            ],
+            "gives": "The private full head proves the same ambient normal frame and actual observer Hessian shape; the D²R term is killed by the normal projection. F needs C², not any new immersion or rank condition."
+          },
+          {
+            "id": "observer.same_symmetric_transport",
+            "needs": [
+              "smooth_symmetric_square_transport",
+              "symmetricSquareMapL_product",
+              "symmetricSquareMapL_apply",
+              "symmetricSquareMap_symm",
+              "maximalChartFrame/maximalChartTransition_apply"
+            ],
+            "gives": "J_y=D.stress⁻¹ Sym²(DR_y) D.stress is a smooth surjective actual stress operator, using the existing finite Hilbert quotient norms on Sym²(E n). No new symmetric quotient, metric or grid."
+          },
+          {
+            "id": "observer.actual_cut",
+            "needs": [
+              "existing Convergence.Smoothing.exists_buffer_cutoff from ChartSmoothing",
+              "compact singleton at the actual observer point",
+              "actual open overlap U"
+            ],
+            "gives": "Use the original buffered cutoff on the actual singleton inside U: one smooth χ with HasCompactSupport, tsupport χ⊆U and a genuine open plateau V containing the original point. Set O=U∩V. No new cutoff construction or old whole-support containment is imposed."
+          },
+          {
+            "id": "observer.genuine_record",
+            "needs": [
+              "observer.true_normal_hessian",
+              "observer.same_symmetric_transport",
+              "observer.actual_cut",
+              "original positive metric/onto/smooth row/frame/forcing"
+            ],
+            "gives": "D'.domain=U; D'.support=tsupport χ; D'.stress=D.stress; frame/metric are the original fields composed with R; row is old row composed with J; forcing is χ times old forcing composed with J. All original record fields are proved."
+          },
+          {
+            "id": "observer.same_position",
+            "needs": [
+              "metricRowCoefficient_comp/existsUnique_metricRowCoefficient",
+              "original ann",
+              "new row onto",
+              "χ=1 on O",
+              "original same P germ"
+            ],
+            "gives": "The new coefficient is the old coefficient on O. The original (-1/2), original frame and same global P are retained; EqOn position and original two-slot reading plus new kernel annihilation give the existing active constructor."
+          },
+          {
+            "id": "observer.inactive_support",
+            "needs": [
+              "isClosed_tsupport",
+              "observer.symm continuous on target",
+              "original support⊆owner.symm''D.support",
+              "D.buffered/D.inside"
+            ],
+            "gives": "At any observation either the actual P is inactive on an open neighbourhood, or its support supplies the genuine active overlap required above."
+          },
+          {
+            "id": "observer.finite_common_window",
+            "needs": [
+              "observer.same_position",
+              "observer.inactive_support",
+              "finite family Fin cnt"
+            ],
+            "gives": "Choose each local read before taking O=d.target∩⋂a O_a. Rebuild active/inactive on the restricted common O from their original evidence, without inspecting the reading predicate or adding a restriction API. Fin 0 yields the observer target."
+          }
+        ],
+        "reuse_pins": {
+          "canonical": "02035670cd29f6a0ba0e30597caec84098259cda",
+          "global_embedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+          "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+        },
+        "preserved_inputs": [
+          "The same F, σ, original owner D, stress, strength-bearing frame, original metric composed with the transition, actual placed P and true germ/kernel.",
+          "Only C² is required of F; smoothness of the new row comes from the original smooth row and smooth chart transition. No immersion, σ≠0, positive rank, Hausdorffness, compactness, connectedness, orientation or nonempty hypothesis is added.",
+          "The true chart-change derivative acts in both stress slots. The read equals the uncut physical read only on the local window, as required by the existing existential-window consumer.",
+          "The finite family can be empty, and its ranks need not be constant."
+        ],
+        "consumer_boundary": "This is a genuine producer of existing NormalMeanReading.active/inactive, within the delegated MTJ path. It does not change the C predicate, choose a replacement physical mean, infer uniform early cut/transition prices, pay the two remaining sampling errors, or complete MaterialGridMeanData automatically.",
+        "ownership": "Only canonical MaterialTargetJets and the two original ThirdBatch09 documents. C transported proposal 7498374824 and B/fine requests remain pending; no C/B-owned mutation.",
+        "roles": {
+          "proof": "Private actual normal/Hessian geometry",
+          "reuse_bridge": "Original Sym²/cut/recovery APIs and complete active record",
+          "audit": "Finite-family common window proof and independent same-field review",
+          "root": "Fresh-main registration, canonical integration, ownership and actual native evidence"
+        },
+        "native_status": "No new native run. Earlier unique MTJ failure stopped upstream. All 32 current exports remain unverified; 22 earlier accepted canonical nodes are unchanged.",
+        "reuse_cutoff": "ChartSmoothing.exists_buffer_cutoff is already reached by ChartTensorFrames→ChartTensorSmoothing→ChartSmoothing. Its exact signature was read; the higher C NativePrimaryMaterialFamily wrapper is not imported."
       }
     }
   ],

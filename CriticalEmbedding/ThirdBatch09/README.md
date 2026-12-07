@@ -3812,3 +3812,183 @@ submitted. The original sole MTJ build failure and absence of any
 MTJ named-axiom result remain authoritative: all 32 exports are
 unverified, one pending node, with 22 earlier accepted nodes
 unchanged. No final theorem or whole-repository build is closed.
+
+
+## Actual observer normal models: complete interface and dependency freeze
+
+The existing reading predicate requires a real NormalMeanChart in the observing
+chart. The already-published target/strain identities do not manufacture that
+record. The following construction retains the original predicate and the same
+placed fields, and stays inside the delegated MaterialTargetJets path. The
+pending C transported-constructor proposal is not needed by this route and is
+not applied here. No proof body has been started for these frozen heads.
+
+The old owner model is pulled back through the actual R=owner∘observer.symm.
+The existing symmetric-square map acts on both actual derivative slots. An
+original smooth compact cutoff is one on a smaller observation window. The
+new row is old row∘Sym²(DR); the new forcing is the similarly transported old
+forcing multiplied by that cutoff. The frame and positive metric are the
+original fields composed with R. The metric is used as a valid positive
+auxiliary metric; it is not falsely claimed to be its tensor pullback.
+Kernel compatibility and row surjectivity identify the original coefficient
+on the plateau, retaining the original -1/2 and the very same placed P.
+
+The physical geometry needs only C² F. Smoothness of the new row is obtained
+from the old smooth row and the smooth chart transition. The normal projection
+kills the extra D²R chain term. There is no new immersion, positive-rank,
+nonzero-slope, compact-manifold, Hausdorff, connectedness or orientation input.
+For the final finite family, actual support either supplies an active overlap
+or gives the old inactive case on an open neighbourhood. Intersect the finitely
+many chosen windows only after fixing their original reads; Fin 0 is allowed.
+
+Complete private geometry head:
+
+~~~lean
+private theorem normalMean_observer_shape
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (y : E n) (hy : y ∈ d.target) (hit : d.symm y ∈ e.source)
+    (active : e (d.symm y) ∈ D.domain) :
+    let R := (e : M → E n) ∘ (d.symm : E n → M)
+    let Fd := F ∘ (d.symm : E n → M)
+    let N := (LinearMap.range (fderiv ℝ Fd y).toLinearMap)ᗮ
+    (∀ b : E k, D.frame (R y) b ∈ N) ∧
+      ∀ u v : E n,
+        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v))) =
+          σ⁻¹ • (D.frame (R y)).adjoint
+            (N.starProjection (fderiv ℝ (fderiv ℝ Fd) y u v))
+~~~
+
+Complete first public head, including the kernel evidence used to shrink
+windows without analysing the constructors of the reading predicate:
+
+~~~lean
+/-- A genuine local normal-mean model in the observing chart represents the same placed field.
+The original row, frame and degree-zero forcing are transported through the same two chart slots. -/
+theorem NormalMeanChart.exists_observer_active_reading
+    {n k : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    {e d : OpenPartialHomeomorph M (E n)} (D : NormalMeanChart S k F e σ)
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (P : QuarticMeanField n M)
+    (germ : ∀ p ∈ D.domain, P.field ∘ (e.symm : E n → M) =ᶠ[𝓝 p] D.position)
+    (ann : ∀ p ∈ D.domain, ∀ q ∈ (D.row p).ker, D.forcing p q = 0)
+    (z : E n) (hz : z ∈ d.target) (hit : d.symm z ∈ e.source)
+    (active : e (d.symm z) ∈ D.domain) :
+    let R := (e : M → E n) ∘ (d.symm : E n → M)
+    ∃ (D' : NormalMeanChart S k F d σ) (O : Set (E n)),
+      IsOpen O ∧ z ∈ O ∧ O ⊆ D'.domain ∧ D'.stress = D.stress ∧
+      D'.frame = D.frame ∘ R ∧ D'.metric = D.metric ∘ R ∧
+      (∀ y ∈ D'.domain, d.symm y ∈ e.source ∧ R y ∈ D.domain) ∧
+      (∀ y ∈ D'.domain, ∀ u v : E n,
+        D'.row y (D.stress.symm (symmetricSquareProduct (E n) u v)) =
+        D.row (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v)))) ∧
+      EqOn (P.field ∘ (d.symm : E n → M)) D'.position O ∧
+      (∀ y ∈ O, ∀ q ∈ (D'.row y).ker, D'.forcing y q = 0) ∧
+      (∀ u v : E n, EqOn
+        (fun y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v)))
+        (fun y ↦ D.forcing (R y) (D.stress.symm (symmetricSquareProduct (E n)
+          (fderiv ℝ R y u) (fderiv ℝ R y v)))) O) ∧
+      NormalMeanReading F d σ P O
+        (fun u v y ↦ D'.forcing y (D'.stress.symm (symmetricSquareProduct (E n) u v)))
+~~~
+
+Complete finite-family public head:
+
+~~~lean
+/-- The same finite placed normal family has genuine readings in every observing chart.
+Each observation uses one common open window, including when the finite family is empty. -/
+theorem exists_observer_normal_readings_of_placed
+    {n cnt : ℕ} {M : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {σ : ℝ}
+    (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (criticalDim n)) 2 F)
+    (owner : Fin cnt → OpenPartialHomeomorph M (E n))
+    (maximal : ∀ a, owner a ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (rank : Fin cnt → ℕ)
+    (D : ∀ a, NormalMeanChart S (rank a) F (owner a) σ)
+    (means : Fin cnt → QuarticMeanField n M)
+    (support : ∀ a, tsupport (means a).field ⊆ (owner a).symm '' (D a).support)
+    (germ : ∀ a y, y ∈ (D a).domain →
+      (means a).field ∘ ((owner a).symm : E n → M) =ᶠ[𝓝 y] (D a).position)
+    (ann : ∀ a y, y ∈ (D a).domain →
+      ∀ q ∈ ((D a).row y).ker, (D a).forcing y q = 0)
+    (d : OpenPartialHomeomorph M (E n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (z : E n) (hz : z ∈ d.target) :
+    ∃ (O : Set (E n)) (read : Fin cnt → E n → E n → E n → ℝ),
+      IsOpen O ∧ z ∈ O ∧ O ⊆ d.target ∧
+        ∀ a, NormalMeanReading F d σ (means a) O (read a)
+~~~
+
+The two local norm-instance heads below are scoped only to the new section.
+Their bodies will be exactly the original Submodule.closed_of_finiteDimensional
+and Submodule.Quotient.normedAddCommGroup constructors already used in GE
+SmoothSymmetricSquareTransport and CE StressBundleCore. The original
+SymmetricSquareNorms squareSemi/squareTopology/squareAddMonoid/squareNS/
+squareModule instances are local there as in those sources. S keeps only its
+original normed-space structure; no new symmetric quotient or norm is defined.
+
+~~~lean
+private local instance mtjObserverRelationsClosed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V))
+
+private noncomputable local instance mtjObserverSquareNormed {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V)
+~~~
+
+Dependency order:
+
+- observer.actual_overlap: An open true overlap U around the actual active point, with R=e∘d.symm smooth and R(U)⊆D.domain.
+- observer.true_normal_hessian: The private full head proves the same ambient normal frame and actual observer Hessian shape; the D²R term is killed by the normal projection. F needs C², not any new immersion or rank condition.
+- observer.same_symmetric_transport: J_y=D.stress⁻¹ Sym²(DR_y) D.stress is a smooth surjective actual stress operator, using the existing finite Hilbert quotient norms on Sym²(E n). No new symmetric quotient, metric or grid.
+- observer.actual_cut: Use the original buffered cutoff on the actual singleton inside U: one smooth χ with HasCompactSupport, tsupport χ⊆U and a genuine open plateau V containing the original point. Set O=U∩V. No new cutoff construction or old whole-support containment is imposed.
+- observer.genuine_record: D'.domain=U; D'.support=tsupport χ; D'.stress=D.stress; frame/metric are the original fields composed with R; row is old row composed with J; forcing is χ times old forcing composed with J. All original record fields are proved.
+- observer.same_position: The new coefficient is the old coefficient on O. The original (-1/2), original frame and same global P are retained; EqOn position and original two-slot reading plus new kernel annihilation give the existing active constructor.
+- observer.inactive_support: At any observation either the actual P is inactive on an open neighbourhood, or its support supplies the genuine active overlap required above.
+- observer.finite_common_window: Choose each local read before taking O=d.target∩⋂a O_a. Rebuild active/inactive on the restricted common O from their original evidence, without inspecting the reading predicate or adding a restriction API. Fin 0 yields the observer target.
+
+Planned direct lower-level imports, all retained as original source interfaces:
+
+- CriticalEmbedding.Convergence.Smoothing.MaximalChartTensorBounds
+- CriticalEmbedding.Installation.NativeNaturality
+- GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+- GlobalEmbedding.Paper.SymmetricSquareMapProduct
+- GlobalEmbedding.Paper.SymmetricSquareMapInverse
+- GlobalEmbedding.Paper.ProjectedHessianChain
+
+Reuse was read at canonical 02035670cd29f6a0ba0e30597caec84098259cda,
+GE 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b and the pinned Mathlib revision.
+The key existing sources are ChartTensorFrames, MaximalChartTensorBounds,
+NativeNaturality, CovectorReading, ChartSmoothing.exists_buffer_cutoff, and GE's original
+SmoothSymmetricSquareTransport, MapProduct/LEval/Inverse and ProjectedHessianChain.
+GE trueSecondForm_chart itself requires C∞ and is not silently applied to the
+C² head. C71 restrictDomain retains the old chart and needs its whole support;
+its import chain also returns to MTJ, so it is not imported here. Likewise the
+C wrapper NativePrimaryMaterialFamily is unnecessary: the existing low-level
+ChartSmoothing.exists_buffer_cutoff already returns compact support and an open
+plateau, and is in the original ChartTensorFrames import ancestry. The actual read is equal to its uncut physical expression on the chosen
+window; equality as whole uncut global functions would be an unjustified claim.
+
+The original proof agent will implement the private geometry, reuse_bridge the
+active record, and audit the finite common window and independent integration
+review. Root alone writes main using its fresh expected head. These are two
+exports within the existing single pending node, not two new accepted nodes.
+The current 32 exports remain unverified, with 22 earlier acceptances frozen.
+No repeated build of the unchanged six failed ancestors is requested; the
+original two quantitative sampling errors and unconditional Theorem1 remain OPEN.
