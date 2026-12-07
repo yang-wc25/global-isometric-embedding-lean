@@ -12534,15 +12534,16 @@ namespace CriticalEmbedding.Installation.FiniteInstallationFamily
 open NativeAccelerationJets
 open CriticalEmbedding.Coefficients.Continuation
 
-/-- A finite family of signed charges reconstructed from its zero and unit
-readings on a compact parameter set. The value bound precedes the price of
+/-- Affine fields reconstructed from two vector-valued readings of the
+same parameter on a compact set. The value bound precedes the price of
 the weight derivatives. Both bounds precede the physical widths and the
 choice of the carried spare and weak columns. -/
-theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Type*}
+theorem exists_parametric_affine_pulse_field_prices {n : ℕ} {Entry Param Target : Type*}
     [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    [NormedAddCommGroup Target] [NormedSpace ℝ Target]
     (k g : ℕ) (Kpar : Set Param) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
     (hpar : IsCompact Kpar) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
-    (A B : Entry → Param × EuclideanSpace ℝ (Fin n) → ℝ)
+    (A B : Entry → Param × EuclideanSpace ℝ (Fin n) → Target)
     (hA : ∀ e, ContDiffOn ℝ ∞ (A e) (univ ×ˢ Ω))
     (hB : ∀ e, ContDiffOn ℝ ∞ (B e) (univ ×ˢ Ω))
     (ψ : EuclideanSpace ℝ (Fin n) → ℝ) (hψ : ContDiffOn ℝ ∞ ψ Ω) :
@@ -12557,11 +12558,12 @@ theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Ty
       (∀ x ∈ U, ∀ i, w x i ≠ 0 →
         inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
       ∀ e : Entry,
-        let charge := fun x => A e (a,x) + (B e (a,x)-A e (a,x)) *
-          ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x) (ψ x / (s:ℝ))‖
-        JetBudget g s U S charge Q ∧ ∀ x ∈ S, |charge x| ≤ value := by
+        let charge := fun x => A e (a,x) +
+          ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x) (ψ x / (s:ℝ))‖ •
+            (B e (a,x)-A e (a,x))
+        JetBudget g s U S charge Q ∧ ∀ x ∈ S, ‖charge x‖ ≤ value := by
   classical
-  let F : Entry ⊕ Entry → Param × E n → ℝ :=
+  let F : Entry ⊕ Entry → Param × E n → Target :=
     Sum.elim A (fun e z => B e z - A e z)
   have regular (i : Entry ⊕ Entry) : ContDiffOn ℝ ∞ (F i) (univ ×ˢ Ω) := by
     cases i with
@@ -12575,7 +12577,7 @@ theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Ty
   obtain ⟨L₀,hL₀,atLength⟩ :=
     CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
       k 0 0 le_rfl
-  refine ⟨C₀+C₀*L₀, add_pos hC₀ (mul_pos hC₀ hL₀), ?_⟩
+  refine ⟨C₀+L₀*C₀, add_pos hC₀ (mul_pos hL₀ hC₀), ?_⟩
   intro M hM
   obtain ⟨C,hC,atGrade⟩ := readings g
   obtain ⟨phaseCap,_,phaseBound⟩ := compactChartFiniteOrders (I:=Unit) g
@@ -12584,7 +12586,7 @@ theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Ty
   obtain ⟨L,hL,buyLength⟩ :=
     CriticalEmbedding.ThirdBatch07.PulseReceiverLength.exists_pulse_length_older_width_budget
       k g (max M phaseCap) (hM.trans (le_max_left _ _))
-  refine ⟨C+(2:ℝ)^g*C*L, by positivity, ?_⟩
+  refine ⟨C+(2:ℝ)^g*L*C, by positivity, ?_⟩
   intro a ha s r hsr hr U S hU hUΩ hSU hSK Y _ _ w p v bw hp hw hv
   let length := fun x => ‖PulseWindowAcceleration.acceleration (p x) (w x)
     (fun i => v i x) (ψ x / (s:ℝ))‖
@@ -12611,20 +12613,60 @@ theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Ty
   have bA : JetBudget g s U S (fun x => A e (a,x)) C := bRead (.inl e)
   have bDiff : JetBudget g s U S (fun x => B e (a,x)-A e (a,x)) C := bRead (.inr e)
   constructor
-  · simpa only [charge, length, Pi.add_apply, smul_eq_mul] using
-      JetBudget.add hU hSU bA (JetBudget.smul hU hSU bDiff bLength)
+  · have sum_eq : ((fun x : E n => A e (a,x)) +
+        (fun x : E n => length x • (B e (a,x)-A e (a,x)))) = charge := by
+      funext x
+      rfl
+    rw [← sum_eq]
+    exact JetBudget.add hU hSU bA (JetBudget.smul hU hSU bLength bDiff)
   · intro x hx
-    have small (i : Entry ⊕ Entry) : |F i (a,x)| ≤ C₀ := by
-      simpa only [norm_iteratedFDeriv_zero, Real.norm_eq_abs] using
+    have small (i : Entry ⊕ Entry) : ‖F i (a,x)‖ ≤ C₀ := by
+      simpa only [norm_iteratedFDeriv_zero] using
         atZero i 0 le_rfl a ha x (hSK hx)
     have mark : |length x| ≤ L₀ := by
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using
         bzero.2.2 0 le_rfl x hx
-    change |A e (a,x) + (B e (a,x)-A e (a,x))*length x| ≤ C₀+C₀*L₀
-    refine (abs_add_le _ _).trans ?_
-    rw [abs_mul]
+    change ‖A e (a,x) + length x • (B e (a,x)-A e (a,x))‖ ≤ C₀+L₀*C₀
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_smul, Real.norm_eq_abs]
     exact add_le_add (small (.inl e))
-      (mul_le_mul (small (.inr e)) mark (abs_nonneg _) hC₀.le)
+      (mul_le_mul mark (small (.inr e)) (norm_nonneg _) hL₀.le)
+
+/-- A finite family of signed charges reconstructed from its zero and unit
+readings on a compact parameter set. The value bound precedes the price of
+the weight derivatives. Both bounds precede the physical widths and the
+choice of the carried spare and weak columns. -/
+theorem exists_parametric_affine_pulse_charge_prices {n : ℕ} {Entry Param : Type*}
+    [Finite Entry] [NormedAddCommGroup Param] [NormedSpace ℝ Param]
+    (k g : ℕ) (Kpar : Set Param) (K Ω : Set (EuclideanSpace ℝ (Fin n)))
+    (hpar : IsCompact Kpar) (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    (A B : Entry → Param × EuclideanSpace ℝ (Fin n) → ℝ)
+    (hA : ∀ e, ContDiffOn ℝ ∞ (A e) (univ ×ˢ Ω))
+    (hB : ∀ e, ContDiffOn ℝ ∞ (B e) (univ ×ˢ Ω))
+    (ψ : EuclideanSpace ℝ (Fin n) → ℝ) (hψ : ContDiffOn ℝ ∞ ψ Ω) :
+    ∃ value > (0:ℝ), ∀ M : ℝ, 0 ≤ M → ∃ Q > (0:ℝ),
+      ∀ (a : Param), a ∈ Kpar → ∀ (s r : Scale), (s:ℝ) ≤ r → (r:ℝ) ≤ 1 →
+      ∀ (U S : Set (E n)), IsOpen U → U ⊆ Ω → S ⊆ U → S ⊆ K →
+      ∀ (Y : Type*) [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+        (w : E n → Fin k → ℝ) (p : E n → Y) (v : Fin k → E n → Y),
+      JetBudget g r U S w M →
+      (∀ x ∈ U, inner ℝ (p x) (p x) = 1) →
+      (∀ x ∈ U, ∀ i, |w x i| ≤ 1) →
+      (∀ x ∈ U, ∀ i, w x i ≠ 0 →
+        inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+      ∀ e : Entry,
+        let charge := fun x => A e (a,x) + (B e (a,x)-A e (a,x)) *
+          ‖PulseWindowAcceleration.acceleration (p x) (w x) (fun i => v i x) (ψ x / (s:ℝ))‖
+        JetBudget g s U S charge Q ∧ ∀ x ∈ S, |charge x| ≤ value := by
+  obtain ⟨value,hvalue,prices⟩ := exists_parametric_affine_pulse_field_prices (Target:=ℝ)
+    k g Kpar K Ω hpar hK hΩ hKΩ A B hA hB ψ hψ
+  refine ⟨value,hvalue,?_⟩
+  intro M hM
+  obtain ⟨Q,hQ,pay⟩ := prices M hM
+  refine ⟨Q,hQ,?_⟩
+  intro a ha s r hsr hr U S hU hUΩ hSU hSK Y _ _ w p v bw hp hw hv e charge
+  simpa only [charge, smul_eq_mul, Real.norm_eq_abs, mul_comm] using
+    pay a ha s r hsr hr U S hU hUΩ hSU hSK Y w p v bw hp hw hv e
 
 end CriticalEmbedding.Installation.FiniteInstallationFamily
 end
