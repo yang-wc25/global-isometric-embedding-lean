@@ -1,0 +1,78 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "timestamp_utc": "2026-12-07T12:52:49Z",
+  "commit_sha": "e78b540c043fa70860eb52b3cb87624d6c3d8ee3",
+  "worker_session": "lean-builder-3",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=8 ram=50Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 9,
+    "removed": 43
+  },
+  "targets": [
+    "CriticalEmbedding.SignedPencils.P02.TautologicalGapMultiplicity",
+    "CriticalEmbedding.SignedPencils.P02.HardyToeplitz",
+    "CriticalEmbedding.SignedPencils.P02.BundleClosedExtension",
+    "CriticalEmbedding.SignedPencils.P03.FixedValueCubicRotation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.SignedPencils.P02.projectiveGap_difference_eq_nsmul",
+    "CriticalEmbedding.SignedPencils.P02.hardyToeplitz_norm_le",
+    "CriticalEmbedding.SignedPencils.P02.hardyToeplitz_star_mul_polynomial",
+    "CriticalEmbedding.SignedPencils.P02.sphereToeplitz_sum_adjoint_comp",
+    "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.Iso.exists_supported_extension_neighborhood",
+    "CriticalEmbedding.SignedPencils.P02.FiniteProjectorBundle.exists_stable_supported_extension_of_kClass_eq",
+    "CriticalEmbedding.SignedPencils.P03.exists_fixed_value_cubic_rotation"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/SignedPencils/P02/TautologicalGapMultiplicity.lean": {
+      "bytes": 6962,
+      "git_blob_sha": "c238e070ccb68576e4f03a4d7b7005e5006b739c"
+    },
+    "CriticalEmbedding/SignedPencils/P02/HardyToeplitz.lean": {
+      "bytes": 8740,
+      "git_blob_sha": "01a881cb9ad4207f63e70f8b33685a04fa15da3f"
+    },
+    "CriticalEmbedding/SignedPencils/P02/BundleClosedExtension.lean": {
+      "bytes": 9930,
+      "git_blob_sha": "81d74937db75c40f759b56fb0ca3e7ece180afd7"
+    },
+    "CriticalEmbedding/SignedPencils/P03/FixedValueCubicRotation.lean": {
+      "bytes": 7130,
+      "git_blob_sha": "4a382c0d4be87edc93dd06ca81e5fa9f1cf3d8c3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.SignedPencils.P02.TautologicalGapMultiplicity CriticalEmbedding.SignedPencils.P02.HardyToeplitz CriticalEmbedding.SignedPencils.P02.BundleClosedExtension CriticalEmbedding.SignedPencils.P03.FixedValueCubicRotation",
+      "exit_code": 1,
+      "duration_sec": 12.24,
+      "output_bytes": 75221
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 44,
+      "git_blob_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 360,
+      "git_blob_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 100.76
+}
