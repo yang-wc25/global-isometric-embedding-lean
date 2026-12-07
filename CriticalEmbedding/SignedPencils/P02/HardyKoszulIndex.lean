@@ -1,0 +1,244 @@
+import CriticalEmbedding.SignedPencils.P02.HardyKoszulBlock
+import CriticalEmbedding.SignedPencils.P02.FredholmSignSectors
+import Mathlib.Analysis.Normed.Lp.lpHolder
+
+/-! # The equivariant index of the normalized Koszul operator
+
+The Hilbert sum over all monomial multidegrees has the finite exterior
+face spaces as its summands. The square of the normalized operator is the
+identity minus the actual projection onto the constant block. Its odd
+part is surjective from the even space, with the fixed constant line as
+kernel. The Hardy/symbol comparison uses the concrete weights separately.
+-/
+
+noncomputable section
+
+namespace CriticalEmbedding.SignedPencils.P02
+
+open scoped lp
+
+abbrev HardyKoszulHilbert (m : ℕ) := lp (KoszulBlock (m := m)) 2
+
+private theorem blockNorm_le {m : ℕ} (γ : Fin m → ℕ) : ‖hardyKoszulBlock γ‖ ≤ 1 := by
+  by_cases h : γ = 0
+  · subst γ
+    simp [(hardyKoszulBlock_vacuum m).1]
+  · apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x
+    simp [hardyKoszulBlock_norm h]
+
+def hardyKoszulDirac (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
+  lp.mapCLM 2 hardyKoszulBlock zero_le_one blockNorm_le
+
+def hardyKoszulParity (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
+  lp.mapCLM 2 (fun γ => (koszulBlockParity (ι := KoszulSupport γ)).toContinuousLinearMap)
+    zero_le_one (fun γ => by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro x
+      simpa only [one_mul] using (koszulBlockParity_norm x).le)
+
+theorem hardyKoszulParity_involution (m : ℕ) (x : HardyKoszulHilbert m) :
+    hardyKoszulParity m (hardyKoszulParity m x) = x :=
+  lp.ext (funext fun _ => koszulBlockParity_sq _)
+
+theorem hardyKoszulDirac_reversesParity (m : ℕ) (x : HardyKoszulHilbert m) :
+    hardyKoszulDirac m (hardyKoszulParity m x) = -hardyKoszulParity m (hardyKoszulDirac m x) :=
+  lp.ext (funext fun _ => koszulCliffordVector_reversesParity _ _)
+
+private def vacuumInjection (m : ℕ) :
+    KoszulBlock (0 : Fin m → ℕ) →L[ℂ] HardyKoszulHilbert m :=
+  lp.singleContinuousLinearMap ℂ 2 _ 0
+
+private def vacuumProjection (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
+  (vacuumInjection m).comp (lp.evalCLM ℂ _ 2 0)
+
+theorem hardyKoszulDirac_square (m : ℕ) :
+    (hardyKoszulDirac m).comp (hardyKoszulDirac m) - ContinuousLinearMap.id ℂ _ =
+      -vacuumProjection m := by
+  classical
+  ext x : 1
+  apply lp.ext
+  funext γ
+  change hardyKoszulBlock γ (hardyKoszulBlock γ (x γ)) - x γ = -(lp.single 2 0 (x 0) γ)
+  by_cases h : γ = 0
+  · subst γ
+    simp [(hardyKoszulBlock_vacuum m).1]
+  · rw [hardyKoszulBlock_involution h,sub_self,lp.single_apply_ne _ _ _ h,neg_zero]
+
+private theorem hardyKoszul_defect_compact (m : ℕ) :
+    IsCompactOperator ((hardyKoszulDirac m).comp (hardyKoszulDirac m) - ContinuousLinearMap.id ℂ _) := by
+  rw [hardyKoszulDirac_square]
+  exact ((isCompactOperator_of_locallyCompactSpace_dom (vacuumInjection m)).comp_clm _).neg
+
+abbrev HardyKoszulEven (m : ℕ) := signSector (hardyKoszulParity m) 1
+abbrev HardyKoszulOdd (m : ℕ) := signSector (hardyKoszulParity m) (-1)
+
+private theorem evenToOdd (m : ℕ) (x : HardyKoszulHilbert m) (hx : x ∈ HardyKoszulEven m) :
+    hardyKoszulDirac m x ∈ HardyKoszulOdd m := by
+  have he := hardyKoszulDirac_reversesParity m x
+  rw [mem_signSector.mp hx,one_smul] at he
+  rw [mem_signSector,neg_one_smul]
+  calc
+    _ = -(-hardyKoszulParity m (hardyKoszulDirac m x)) := (neg_neg _).symm
+    _ = _ := congrArg Neg.neg he.symm
+
+private theorem oddToEven (m : ℕ) (x : HardyKoszulHilbert m) (hx : x ∈ HardyKoszulOdd m) :
+    hardyKoszulDirac m x ∈ HardyKoszulEven m := by
+  have he := hardyKoszulDirac_reversesParity m x
+  rw [mem_signSector.mp hx,neg_one_smul,map_neg,neg_inj] at he
+  simpa only [mem_signSector,one_smul] using he.symm
+
+def hardyKoszulPlus (m : ℕ) : HardyKoszulEven m →L[ℂ] HardyKoszulOdd m :=
+  (hardyKoszulDirac m).restrict (evenToOdd m)
+
+theorem hardyKoszulPlus_fredholm (m : ℕ) : (hardyKoszulPlus m).IsFredholm :=
+  fredholm_restrict_of_compact_parametrix _ _ (hardyKoszul_defect_compact m)
+    (hardyKoszul_defect_compact m) _ _ (signSector_closed _ _) (signSector_closed _ _)
+    (evenToOdd m) (oddToEven m)
+
+private theorem vacuumParity (m : ℕ) (x : KoszulBlock (0 : Fin m → ℕ)) : koszulBlockParity x = x := by
+  letI : IsEmpty (KoszulSupport (0 : Fin m → ℕ)) := ⟨fun i => (Nat.lt_irrefl 0 i.property).elim⟩
+  apply (WithLp.ext_iff 2).mpr
+  funext s
+  change (koszulFaceParity s : ℂ) * x s = x s
+  simp [koszulFaceParity]
+
+private theorem odd_vacuum_zero (m : ℕ) (y : HardyKoszulOdd m) : y.val 0 = 0 := by
+  have he := congrArg (fun x : HardyKoszulHilbert m => x 0) (mem_signSector.mp y.property)
+  change koszulBlockParity (y.val 0) = (-1 : ℂ) • y.val 0 at he
+  rw [vacuumParity,neg_one_smul] at he
+  apply (WithLp.ext_iff 2).mpr
+  funext s
+  have hs := congrArg (fun x : KoszulBlock (0 : Fin m → ℕ) => x s) he
+  change y.val 0 s = -(y.val 0 s) at hs
+  change y.val 0 s = 0
+  linear_combination (1/2 : ℂ) * hs
+
+theorem hardyKoszulPlus_surjective (m : ℕ) : Function.Surjective (hardyKoszulPlus m) := by
+  intro y
+  refine ⟨⟨hardyKoszulDirac m y.val,oddToEven m y.val y.property⟩,Subtype.ext ?_⟩
+  apply lp.ext
+  funext γ
+  change hardyKoszulBlock γ (hardyKoszulBlock γ (y.val γ)) = y.val γ
+  by_cases h : γ = 0
+  · subst γ
+    rw [odd_vacuum_zero,map_zero,map_zero]
+  · exact hardyKoszulBlock_involution h _
+
+private theorem kernel_supported (m : ℕ) (x : (hardyKoszulPlus m).ker) {γ : Fin m → ℕ}
+    (h : γ ≠ 0) : x.val.val γ = 0 := by
+  have he := congrArg (fun y : HardyKoszulOdd m => y.val γ) (show hardyKoszulPlus m x.val = 0 from x.property)
+  apply hardyKoszulBlock_injective h
+  exact he.trans (map_zero _).symm
+
+private theorem vacuum_even (m : ℕ) (x : KoszulBlock (0 : Fin m → ℕ)) :
+    vacuumInjection m x ∈ HardyKoszulEven m := by
+  rw [mem_signSector,one_smul]
+  apply lp.ext
+  funext γ
+  change koszulBlockParity (lp.single 2 0 x γ) = lp.single 2 0 x γ
+  by_cases h : γ = 0
+  · subst γ
+    exact vacuumParity m _
+  · rw [lp.single_apply_ne _ _ _ h,map_zero]
+
+private def vacuumEvenInjection (m : ℕ) :
+    KoszulBlock (0 : Fin m → ℕ) →ₗ[ℂ] HardyKoszulEven m :=
+  (vacuumInjection m).toLinearMap.codRestrict _ (vacuum_even m)
+
+def hardyKoszulKernelEquiv (m : ℕ) : (hardyKoszulPlus m).ker ≃ₗ[ℂ] KoszulBlock (0 : Fin m → ℕ) := by
+  let f := (lp.evalₗ (𝕜 := ℂ) (KoszulBlock (m := m)) 2 0).comp
+    ((HardyKoszulEven m).subtype.comp (hardyKoszulPlus m).ker.subtype)
+  apply LinearEquiv.ofBijective f
+  constructor
+  · intro x y h
+    apply Subtype.ext
+    apply Subtype.ext
+    apply lp.ext
+    funext γ
+    by_cases hγ : γ = 0
+    · subst γ
+      exact h
+    · exact (kernel_supported m x hγ).trans (kernel_supported m y hγ).symm
+  · intro x
+    have hker : vacuumEvenInjection m x ∈ (hardyKoszulPlus m).ker := by
+      apply Subtype.ext
+      apply lp.ext
+      funext γ
+      change hardyKoszulBlock γ (lp.single 2 0 x γ) = 0
+      by_cases hγ : γ = 0
+      · subst γ
+        simp [(hardyKoszulBlock_vacuum m).1]
+      · rw [lp.single_apply_ne _ _ _ hγ,map_zero]
+    exact ⟨⟨vacuumEvenInjection m x,hker⟩,lp.single_apply_self _ _ _⟩
+
+theorem hardyKoszulPlus_kernel_finrank (m : ℕ) : Module.finrank ℂ (hardyKoszulPlus m).ker = 1 :=
+  (hardyKoszulKernelEquiv m).finrank_eq.trans (hardyKoszulBlock_vacuum m).2
+
+/-- Antipodal pullback on the polynomial and exterior factors gives the
+single sign `(-1)^|γ|` on the entire block. -/
+def hardyKoszulAntipodal (m : ℕ) : HardyKoszulHilbert m →L[ℂ] HardyKoszulHilbert m :=
+  lp.mapCLM 2 (fun γ => ((-1 : ℂ)^(∑ i, γ i)) • (1 : KoszulBlock γ →L[ℂ] KoszulBlock γ))
+    zero_le_one (fun γ => by
+      rw [norm_smul,norm_pow,norm_neg,norm_one,one_pow,one_mul]
+      exact ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => by simp))
+
+private theorem antipodal_apply (m : ℕ) (x : HardyKoszulHilbert m) (γ : Fin m → ℕ) :
+    hardyKoszulAntipodal m x γ = ((-1 : ℂ)^(∑ i, γ i)) • x γ := rfl
+
+theorem hardyKoszulAntipodal_involution (m : ℕ) (x : HardyKoszulHilbert m) :
+    hardyKoszulAntipodal m (hardyKoszulAntipodal m x) = x := by
+  apply lp.ext
+  funext γ
+  rw [antipodal_apply,antipodal_apply,smul_smul,← mul_pow]
+  simp
+
+private theorem antipodal_sector (m : ℕ) (c : ℂ) (x : HardyKoszulHilbert m)
+    (hx : x ∈ signSector (hardyKoszulParity m) c) :
+    hardyKoszulAntipodal m x ∈ signSector (hardyKoszulParity m) c := by
+  rw [mem_signSector]
+  apply lp.ext
+  funext γ
+  have he := congrArg (fun u : HardyKoszulHilbert m => u γ) (mem_signSector.mp hx)
+  change koszulBlockParity (x γ) = c • x γ at he
+  change koszulBlockParity (((-1 : ℂ)^(∑ i, γ i)) • x γ) =
+    c • (((-1 : ℂ)^(∑ i, γ i)) • x γ)
+  rw [map_smul,he,smul_comm]
+
+def hardyKoszulSectorAction (m : ℕ) (c : ℂ) :
+    signSector (hardyKoszulParity m) c →L[ℂ] signSector (hardyKoszulParity m) c :=
+  (hardyKoszulAntipodal m).restrict (antipodal_sector m c)
+
+theorem hardyKoszulPlus_intertwines (m : ℕ) (x : HardyKoszulEven m) :
+    hardyKoszulPlus m (hardyKoszulSectorAction m 1 x) =
+      hardyKoszulSectorAction m (-1) (hardyKoszulPlus m x) := by
+  apply Subtype.ext
+  apply lp.ext
+  funext γ
+  exact map_smul (hardyKoszulBlock γ) ((-1 : ℂ)^(∑ i, γ i)) _
+
+/-- The equivariant Fredholm character of the actual operator on the Hilbert
+sum equals one. The dimensions, intertwiners, and fixed action on the
+kernel are established for this operator. -/
+theorem hardyKoszulPlus_indexTrace (m : ℕ) :
+    fredholmIndexTrace (hardyKoszulPlus m) (hardyKoszulSectorAction m 1).toLinearMap
+      (hardyKoszulSectorAction m (-1)).toLinearMap (hardyKoszulPlus_intertwines m) = 1 := by
+  let T := hardyKoszulPlus m
+  let A := (hardyKoszulSectorAction m 1).toLinearMap
+  let B := (hardyKoszulSectorAction m (-1)).toLinearMap
+  let h := hardyKoszulPlus_intertwines m
+  letI : FiniteDimensional ℂ T.ker := (hardyKoszulPlus_fredholm m).finite_ker
+  have hr : T.range = ⊤ := LinearMap.range_eq_top.mpr (hardyKoszulPlus_surjective m)
+  letI : Subsingleton (HardyKoszulOdd m ⧸ T.range) := Submodule.Quotient.subsingleton_iff.mpr hr
+  have hid : kernelAction T A B h = LinearMap.id := by
+    ext x : 1
+    apply (hardyKoszulKernelEquiv m).injective
+    change ((-1 : ℂ)^(∑ i, (0 : Fin m → ℕ) i)) • x.val.val 0 = x.val.val 0
+    simp
+  have hz : cokernelAction T A B h = 0 := Subsingleton.elim _ _
+  change LinearMap.trace ℂ T.ker (kernelAction T A B h) -
+    LinearMap.trace ℂ (HardyKoszulOdd m ⧸ T.range) (cokernelAction T A B h) = 1
+  rw [hid,hz,map_zero,sub_zero,LinearMap.trace_id,hardyKoszulPlus_kernel_finrank]
+  simp
+
+end CriticalEmbedding.SignedPencils.P02

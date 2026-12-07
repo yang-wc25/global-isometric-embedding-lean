@@ -20,7 +20,7 @@ open Set Module FiniteProjectorBundle
 
 universe u v w
 
-private theorem pullback_copies_eq {B : Type u} {X : Type w} [TopologicalSpace B]
+theorem pullback_nsmul_kClass_eq {B : Type u} {X : Type w} [TopologicalSpace B]
     [TopologicalSpace X] (P Q : FiniteProjectorBundle.{u,v} B) (f : X → B) (hf : Continuous f)
     (N : ℕ) (h : N • kClass P = N • kClass Q) :
     N • kClass (P.pullback f hf) = N • kClass (Q.pullback f hf) := by
@@ -61,7 +61,7 @@ theorem gapPiece_annihilator {n j : ℕ} (hj : j < n) (hE : finrank ℝ E = n)
     have h := fullRankGap_annihilator A hj hE
     change n • (kClass L₀ - kClass I₀) = 0 at h
     rw [smul_sub, sub_eq_zero] at h
-    have hh := pullback_copies_eq L₀ I₀ f hf n h
+    have hh := pullback_nsmul_kClass_eq L₀ I₀ f hf n h
     have hN : N = n := by simp [N]
     rw [hN]
     exact hh
@@ -87,7 +87,7 @@ theorem gapPiece_annihilator {n j : ℕ} (hj : j < n) (hE : finrank ℝ E = n)
       rw [kClass_trivial_complex, nsmul_eq_mul, hcast]
       exact h
     rw [smul_sub, sub_eq_zero] at hn
-    exact pullback_copies_eq L₀ I₀ f hf N hn
+    exact pullback_nsmul_kClass_eq L₀ I₀ f hf N hn
 
 /-- The local predicate needed to extend the maps and form a tensor
 complex on the projective parameter space. The isomorphism is over the
