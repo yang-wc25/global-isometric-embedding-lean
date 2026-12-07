@@ -6,10 +6,13 @@ public import CriticalEmbedding.Coefficients.BundleMaskedSpan
 public import CriticalEmbedding.Coefficients.HeldInertia
 public import CriticalEmbedding.Coefficients.JointFirstRank
 public import CriticalEmbedding.Coefficients.MaskedSpan
+public import CriticalEmbedding.Coefficients.MaterialRawScores
 public import CriticalEmbedding.Coefficients.ProjectiveScoreCharts
 public import CriticalEmbedding.Coefficients.QuadraticIncidence
 public import CriticalEmbedding.Coefficients.RawScoreElection
 public import CriticalEmbedding.Coefficients.RealInertiaElection
+public import CriticalEmbedding.Coefficients.SparseGramIncidence
+public import CriticalEmbedding.Coefficients.SparseGramWitness
 public import CriticalEmbedding.Coefficients.SymmetricStressCharts
 public import CriticalEmbedding.Coefficients.Continuation.AbsoluteScoreBudgets
 public import CriticalEmbedding.Coefficients.Continuation.ActualJetIncidence
@@ -35,6 +38,9 @@ Further exports are `electAbsoluteMaterialInertia`,
 `ae_rawDeletionExclusion_of_sparse_special`, and
 `actual_master_bundle_masked_window`. They retain the same material firsts,
 measured solution, held rows and masks.
+The sparse Gram exports compute the actual joint Schur/Gram normal derivative
+and the bounded-star witness coordinates; `exists_material_raw_election`
+uses the real scalar atlas and the exact symmetric tensor dimension.
 The raw sparse elections and the exclusion of eight square-root-many
 prefix stalls remain mathematical inputs to their respective consumers.
 -/
