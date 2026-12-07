@@ -1,3 +1,4 @@
+import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
 import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -241,5 +242,183 @@ theorem frozen_mixed_integer_carrier_principal_solve
       ring
     · rw [hi]
       ring
+
+open scoped ContDiff
+
+local notation "Eu" n:arg => EuclideanSpace ℝ (Fin n)
+
+theorem mixed_integer_carrier_physical_metric_identity
+    {ι : Type*} {S : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    {Ω : Set (Eu n)} (hΩ : IsOpen Ω) (F : Eu n → Eu p)
+    (hF : ContDiffOn ℝ ∞ F Ω)
+    (himm : ∀ y ∈ Ω, Function.Injective (fderiv ℝ F y))
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hn : ∀ y ∈ Ω, ∀ z : Eu k, frame y (strength y z) ∈
+      (LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ)
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ)
+    {w μ : ℝ} (hw : 0 < w) (hμ : μ ≠ 0)
+    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)
+    (x : Eu n) (hx : x ∈ Ω) (hφ : ∀ l ∈ m.support, ContDiffAt ℝ 1 (φ l) x)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ∀ y ∈ Ω, Function.Surjective (B y))
+    (hshape : ∀ y ∈ Ω, ∀ v z : Eu n,
+      B y (j.symm (symmetricSquareProduct (Eu n) v z)) =
+        μ⁻¹ • ((frame y).comp (strength y)).adjoint
+          ((LinearMap.range (fderiv ℝ F y).toLinearMap)ᗮ.starProjection
+            (fderiv ℝ (fderiv ℝ F) y v z)))
+    (TR TI : Eu n → StrongDual ℝ S) :
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ y ∈ Ω, Function.Bijective (M y)) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    DifferentiableAt ℝ CR x → DifferentiableAt ℝ CI x →
+    DifferentiableAt ℝ νR x → DifferentiableAt ℝ νI x →
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    ∀ v z : Eu n,
+      let A := fderiv ℝ F x
+      let Γ := (A.adjoint.comp A).inverse (A.adjoint (fderiv ℝ (fderiv ℝ F) x v z))
+      let L := fun C : Eu n → Eu n =>
+        inner ℝ (fderiv ℝ C x v) z + inner ℝ (fderiv ℝ C x z) v - 2 * inner ℝ Γ (C x)
+      let q := j.symm (symmetricSquareProduct (Eu n) v z)
+      (a x)⁻¹ * ((incrementsCoordinateMetricVariation F UR x v z : ℂ) +
+        Complex.I * (incrementsCoordinateMetricVariation F UI x v z : ℂ)) =
+      (μ : ℂ) * (((TR x q + w * L CR : ℝ) : ℂ) +
+        Complex.I * ((TI x q + w * L CI : ℝ) : ℂ)) := by
+  classical
+  intro a ξ M hM solve cR cI eR eI CR CI νR νI hCR hCI hνR hνI P Q UR UI v z A Γ L q
+  let ψ := fun y : Eu n => ∑ l ∈ m.support, (m l : ℝ) * φ l y / wavelength l
+  let coeff := fun l : ι => (m l : ℝ) / wavelength l
+  have hψeq : ψ = fun y : Eu n => ∑ l ∈ m.support, coeff l • φ l y := by
+    funext y
+    apply Finset.sum_congr rfl
+    intro l _
+    change (m l : ℝ) * φ l y / wavelength l = ((m l : ℝ) / wavelength l) * φ l y
+    simp only [div_eq_mul_inv]
+    ring
+  have hψ' : HasFDerivAt ψ (∑ l ∈ m.support, coeff l • fderiv ℝ (φ l) x) x := by
+    rw [hψeq]
+    apply HasFDerivAt.fun_sum
+    intro l hl
+    exact ((hφ l hl).differentiableAt (by norm_num)).hasFDerivAt.const_smul (coeff l)
+  have hξCLM : w • fderiv ℝ ψ x = ξ x := by
+    rw [hψ'.fderiv]
+    change w • (∑ l ∈ m.support, coeff l • fderiv ℝ (φ l) x) =
+      ∑ l ∈ m.support, ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) x
+    rw [Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro l _
+    rw [smul_smul]
+    have heq : w * coeff l = (m l : ℝ) * (w / wavelength l) := by
+      simp only [coeff, div_eq_mul_inv]
+      ring
+    rw [heq]
+  have hξ (v' : Eu n) : w * fderiv ℝ ψ x v' = ξ x v' :=
+    congrArg (fun C : StrongDual ℝ (Eu n) => C v') hξCLM
+  have haGE (y : Eu n) : Complex.exp ((ψ y : ℂ) * Complex.I) = a y := by
+    rw [mul_comm]
+    exact (congrFun (integer_carrier_product_eq_exp m φ wavelength) y).symm
+  have hnegGE (y : Eu n) : Complex.exp (-(ψ y : ℂ) * Complex.I) = (a y)⁻¹ := by
+    rw [neg_mul, Complex.exp_neg, haGE]
+
+  let E := LinearEquiv.ofBijective (M x).toLinearMap (hM x hx)
+  let π := fun T : StrongDual ℝ S => T.comp (B x).ker.subtypeL
+  have hinv (T : Eu n → StrongDual ℝ S) : solve T x = E.symm (π (T x)) := by
+    apply (hM x hx).injective
+    exact ((Function.rightInverse_invFun (hM x hx).surjective) (π (T x))).trans
+      (E.apply_symm_apply (π (T x))).symm
+  have hcR : cR x = (1 / 2 : ℝ) • E.symm (π (TI x)) :=
+    congrArg (fun t : StrongDual ℝ (Eu n) => (1 / 2 : ℝ) • t) (hinv TI)
+  have hcI : cI x = (-1 / 2 : ℝ) • E.symm (π (TR x)) :=
+    congrArg (fun t : StrongDual ℝ (Eu n) => (-1 / 2 : ℝ) • t) (hinv TR)
+  have hprincipal := (frozen_mixed_integer_carrier_principal_solve
+    m φ wavelength hw hfast x hφ j (H x) (hH x hx) (B x) (hB x hx) (TR x) (TI x)
+    (hM x hx)).2.2 q
+  let Kc := mixedStressCovector j (ξ x)
+  change
+    -2 * Kc ((-1 / 2 : ℝ) • E.symm (π (TR x))) q -
+      2 * metricRowCoefficient (H x) (B x)
+        (-(Kc ((-1 / 2 : ℝ) • E.symm (π (TR x)))) - (1 / 2 : ℝ) • TR x)
+        (B x q) = TR x q ∧
+    2 * Kc ((1 / 2 : ℝ) • E.symm (π (TI x))) q -
+      2 * metricRowCoefficient (H x) (B x)
+        (Kc ((1 / 2 : ℝ) • E.symm (π (TI x))) - (1 / 2 : ℝ) • TI x)
+        (B x q) = TI x q at hprincipal
+  rw [← hcR, ← hcI] at hprincipal
+  change -2 * Kc (cI x) q - 2 * eR x (B x q) = TR x q ∧
+    2 * Kc (cR x) q - 2 * eI x (B x q) = TI x q at hprincipal
+  have hhalf (c : StrongDual ℝ (Eu n)) :
+      2 * Kc c q = ξ x v * c z + ξ x z * c v := by
+    change 2 * mixedStressCovector j (ξ x) c q = _
+    rw [mixedStressCovector_apply,
+      show j q = symmetricSquareProduct (Eu n) v z from j.apply_symm_apply _,
+      contractionKernelCovectorEval_apply, contractionKernelQuotientMap_product]
+    change 2 * (ξ x) ((1 / 2 : ℝ) • (c v • z + c z • v)) = _
+    simp only [map_smul, map_add, smul_eq_mul]
+    ring
+  have hTR : TR x q =
+      -(ξ x v * cI x z + ξ x z * cI x v) - 2 * eR x (B x q) := by
+    linarith only [hprincipal.1, hhalf (cI x)]
+  have hTI : TI x q =
+      ξ x v * cR x z + ξ x z * cR x v - 2 * eI x (B x q) := by
+    linarith only [hprincipal.2, hhalf (cR x)]
+
+  let K := (frame x).comp (strength x)
+  let II := (LinearMap.range A.toLinearMap)ᗮ.starProjection (fderiv ℝ (fderiv ℝ F) x v z)
+  have hBq : B x q = μ⁻¹ • K.adjoint II := hshape x hx v z
+  have hrow (e : StrongDual ℝ (Eu k)) :
+      inner ℝ II (K ((InnerProductSpace.toDual ℝ (Eu k)).symm e)) = μ * e (B x q) := by
+    calc
+      _ = inner ℝ (K.adjoint II) ((InnerProductSpace.toDual ℝ (Eu k)).symm e) :=
+        (K.adjoint_inner_left _ II).symm
+      _ = e (K.adjoint II) := (real_inner_comm _ _).trans InnerProductSpace.toDual_symm_apply
+      _ = μ * e (B x q) := by
+        rw [hBq, map_smul, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hμ, one_mul]
+  have hnR : inner ℝ ((LinearMap.range (fderiv ℝ F x).toLinearMap)ᗮ.starProjection
+      (fderiv ℝ (fderiv ℝ F) x v z)) (νR x) = μ * eR x (B x q) := hrow (eR x)
+  have hnI : inner ℝ ((LinearMap.range (fderiv ℝ F x).toLinearMap)ᗮ.starProjection
+      (fderiv ℝ (fderiv ℝ F) x v z)) (νI x) = μ * eI x (B x q) := hrow (eI x)
+  have hr (d : Eu n) : inner ℝ (CR x) d = cR x d := InnerProductSpace.toDual_symm_apply
+  have hi (d : Eu n) : inner ℝ (CI x) d = cI x d := InnerProductSpace.toDual_symm_apply
+  have hge := increments_complex_linearized_metric Ω hΩ F hF himm
+    (fun y => (μ * w) • CR y) (fun y => (μ * w) • CI y) νR νI
+    (fun y hy => hn y hy _) (fun y hy => hn y hy _) ψ 1 x hx
+    (hCR.const_smul _) (hCI.const_smul _) hνR hνI hψ'.differentiableAt v z
+  dsimp only at hge
+  simp only [Complex.ofReal_one, div_one, hnegGE, haGE] at hge
+  calc
+    _ = _ := hge
+    _ = _ := by
+      simp only [L, Γ, A, hTR, hTI, ← hξ v, ← hξ z,
+        fderiv_fun_const_smul hCR, fderiv_fun_const_smul hCI, ContinuousLinearMap.smul_apply,
+        real_inner_smul_left, real_inner_smul_right, hnR, hnI, hr, hi]
+      apply Complex.ext
+      all_goals
+        simp [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+          Complex.mul_re, Complex.mul_im]
+        ring
 
 end CriticalEmbedding.Correction.IntegerCarriers
