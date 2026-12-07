@@ -390,3 +390,8 @@ All thirteen originals total 171195 B. The fixed source roster has 48 identities
 ## J6d/J6e 已冻结源的独立文本入口
 
 `verification/j6-native-plain-inputs-01/` 无损提取旧 candidate-snapshot JSON 的四份源码/同体查询，共14758B，附原source-map、独审和七节点固定输入名册。两冻结头及证明体原字均保持，不新增节点或canonical Lean。root和独审已各自按固定578d源核对提取；发布读回及之后的实际编译回执分别记录。旧17门、新C2 V2、C5/A1仍按原边界逐门验收；精确Theorem1 OPEN，已接受计数保持2公共+4匿名。前次8cd29cf双POST原文见Issue1 #7474993947。
+
+
+## Actual Colab feedback and same-signature repairs
+
+The [native results packet](verification/native-results-and-repairs-01/README.md) preserves four real jobs: B06 build/15 standard-axiom queries and C5 build/public import succeeded; C2 V2 and J6d V1 failed. The packet supplies single-line, frozen-head C2 V3 and J6d V2 repairs, still uncompiled. Strict source/query/default gates are not inferred from ordinary jobs. Existing I04/Q main-chain integration is the next focus under OWNER_DIRECTIVE.md; no new peripheral node or owner scope. Accepted own count remains 2 public + 4 anonymous; Theorem1 OPEN.

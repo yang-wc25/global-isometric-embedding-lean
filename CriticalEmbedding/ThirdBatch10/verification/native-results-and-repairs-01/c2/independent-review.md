@@ -1,0 +1,7 @@
+# C2 V2 原生失败与同头 V3 修订的独立核查
+
+ThirdBatch10 独审。Issue 2 请求 7474947845，实际回复 7475291033。固定归档 afb69d5b42f2b0dc0d9f6f24c83544c96c514c9b 的 receipt.json（3084 B，Git 9c66357a404356ac9da3bcb03ac25c7f70eb2b95，SHA256 f162f8bd63b941e6f9ef7edc8584c379929b9ee01929aac86990ee714b87a657）、build.log（11536 B，Git cc040ef93ccac14c32cac581a0f99f24ff164bbf，SHA256 5e9a38897f6270075795936c82fe82eb620b6bd68b384f12a2e89b14ff105cdd）均已全文读回。服务的目标构建和普通私名重演文件分别退出 1，用时 25.00/7.24 秒，两段实际输出 7806/3401 B。两个文件均在 88:6 报同一个 rewrite 匹配失败：引理的 deriv 参数是显式函数复合，目标写成点式 lambda。已打印的失败重演私名含 sorryAx；N01 和 B06 两个独立依赖的公理打印各仅标准三项。第一个失败后服务确实另跑普通 files 检查；旧严格源命令和带 -R 的查询命令均未执行。
+
+从源固定提交 578d98158f9b5f44f0f988e6629f83428048e28c 全文重新取得 V2 的 4510/5616 B 两件，与原生回执三身份相符。分别与 C2SpectralRatioCandidate03 中的实际 4514 B 源（Git f940a6440c3da64d66e5b4b1a9af13bffa5e653c，SHA256 deadf68c426ddceb79e679500e38ef6d39e24d322625b47e727badbd27673ec2）及 5620 B 查询（Git 5d5199c7287a081f8b083e7bd8af7250a0b18177，SHA256 4526928c1510d409a99ad031c513bdae4c8ce3e592a26be3ac0ec83c398ac294）做正反单处替换，余字包括末 LF 全同。定位第 87 行的 change：将函数写成 (fun q : ℝ => spectralRatio q 4) ∘ v，与原点式 lambda 定义相等，又匹配第 88 行复合导数的函数形状。数学导数乘积、绝对值及三次常数未变。该修订针对实际诊断，新的 elaboration 和其后余下证明尚待原生运行。
+
+V3 源删 UTF8 [841,4477) 后与同 ref 的冻结接口 878 B / ce6bdb92464868decf6198dd75ea8912c8731953 逐字相同。删除区域 3636 B / 05ef4fcded21e905e24301543e3ae2476595b150 在新版私名查询中恰好出现一次；将私名改回 example 并剥离独立仪器后逐字还原源。查询保留原一宇宙完整类型标注及同名四项公理请求。核读 repair-map.json（4435 B，Git 9a1d7afa8ee2566f3f15b917c7297724a8984427），其失败/修订/签名身份无误。静审未启动 Lean、未认领新节点，V3 尚无原生验收。

@@ -1,0 +1,32 @@
+{
+  "schema": "tb10-original-independent-reviews-v1",
+  "records": [
+    {
+      "label": "B06 actual native",
+      "identity": {
+        "bytes": 2089,
+        "git_blob": "eaa93e660533dc046bf509a88764137e3068e3f0",
+        "sha256": "ddd45e144688b8339c53faad0e8ba9ab0bfd1254a23c9b17b9546f575855b456"
+      },
+      "text": "# B06 谱比模块的 Colab 原生结果独立读回\n\nThirdBatch10 独审。Issue 2 请求 7474869175 对应服务回帖 7475264148（5841 B / Git d2f3286982bf6bd9f268c3eeca60ee31c08fd80d）。从固定提交 9506e4a569c45fc199d83cfa1b3b9965360f3719 fresh 全读 runs/20261207-073945-c7474869175 两原件。receipt.json 为 2754 B / Git 8fa8f818488d6c09f2d171b1b1bd5dfaf19ef8f4 / SHA256 9236a3e8a9046f9ea14a67f7384ffd3823d0e2b8f8aa6a0a0f77cd7a17439305。build.log 为 4672 B / Git adc7a9f6e7bc892663052186cf6d2133bf6aee1e / SHA256 c168c3f7d7b20f531812cb65f3bfe8399551b406fcffcaa21a4fc461350dce27。两段原生输出重新分离，UTF8 恰为收据的 114 / 4410 B。\n\n输入 ref 578d98158f9b5f44f0f988e6629f83428048e28c。独立全文 GET canonical SpectralRatio.lean，三身份 6197 B / 3b50d716d522684150ce03b75f94220609168e6b / e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31，与原生收据一致；同 ref 三控制文件的三身份亦逐件一致。mathlib=56a005855ea17e0b0958f73ec801ae140b0a1679，globalEmbedding=3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b。收据记 Lean 4.35.0/eb6cafb7290e8bd5f2937522d8d804f58f02bafc 与 Lake 5.0.0-src+eb6cafb，零 overlays。\n\nlake build CriticalEmbedding.NewBatch06.SpectralRatio 以 0 退出，用时 7.56 秒。raw 明列该实际目标 Built (4.1s)，2089 jobs 成功。lake env lean /content/axiom_query.lean 以 0 退出，用时 4.53 秒。逐名对照源中十五个 theorem、收据 axioms_queried 有序名字、raw 十五个类型和十五个公理输出，全部对应。每个只出现 propext, Classical.choice, Quot.sound；含 spectralRatio_eq_square、hasDerivAt_spectralRatio_at_zero_cross 与 spectralRatio_deriv_ne_zero。回执中的 sorry_or_axiom_scan 空。\n\n该服务门证实此前驱的实际编译及十五项公理查询。原始目录中目标预存情况、setup 与七 facet 内容/sidecar/trace 独立字节校验在这两份回执中均缺席。V3 的额外冷建与产物证明保持单列；此门不产生本窗 C2/C5/J6 或主定理的证明。独审只读，未另启动构建。\n"
+    },
+    {
+      "label": "C5 actual native",
+      "identity": {
+        "bytes": 2457,
+        "git_blob": "ee66e693de8196217053f1a9d1399814c958a935",
+        "sha256": "2dcf6a90b9db9eed5e98c3ba017053258aa3e8015b33e4536797495bfee55506"
+      },
+      "text": "# C5 公共定理的 Colab 导入与公理独审\n\nThirdBatch10 独审。请求 7475078550，结果 7475327201。固定归档 0e97ad552b5957eafaba2c86120b2fd3b138bb33，目录 runs/20261207-074252-c7475078550。独立全文 GET receipt.json（2994 B，Git dbd38ee618877d4150d37e963f47965080b778bb，SHA256 61bf222a7e2507c214bafb8ba79f615f0394c8b9e3b10c351a23d9cfc9a74e31）及 build.log（16412 B，Git 13d451ced03ee2a66f0cf3546452d8a5432bea4d，SHA256 34062263b359d6ada954b7555ebd143f1ffbed8f6b7ef76ac9aca940b60abcc3）。从合流原日志扣除命令标签与分隔符，两步输出分别为 5093 和 11004 B，与收据一致。\n\n以输入提交 578d98158f9b5f44f0f988e6629f83428048e28c fresh GET Producer（1814 B，Git 992068d1a593bb67c255d200415579bb4af42cbc，SHA256 cc931c1359d07efbadc18a7124d64aacbe09b370a4a76d90e1b099048efadc6e）、PublicSignatureQuery（1852 B，Git 2e2077cfa51979037c81ee6a84f677bcce6c0847，SHA256 6ddc68f0a2713e3b6285f0367b547ce0070a0bcb3601ab1dbe49964f9a258a3e）、826 B 冻结头及三项 Lake 控制文件。源与实际挂载目标的收据身份一致。源 UTF8 删 [789,1777) 后与冻结头原字相同。配置三身份均与收据相同。\n\n原命令 lake build CriticalEmbedding.ThirdBatch10.BufferedSubmersion，6.25 秒退出 0；目标的末行是 Built (3.0s)，2811 jobs。七个旧依赖的 Replayed 段共含 19 条模块导入提示。普通 lake env lean 在临时路径执行上述独立导入查询，10.35 秒退出 0。实际查询在单独的文件 import BufferedSubmersion，完整检查一宇宙的公名类型；其中 example 把 Y、实例、μ、B、hB、lo、hi、c、hc、W、hW、f、hf、hbuffer、hfloor 逐一应用于该公名。重应用随文件成功 elaboration，自身无单独打印。raw 的实名公理输出仅 propext、Classical.choice、Quot.sound；原文件的 #print 确已执行，收据的自动 axioms_queried 数组为空与之相容。类型标注有 hB、hc、hW、hf、hbuffer、hfloor 六条未显式引用提示，原样保留。\n\n冻结四门中的第 1 门已获真实目标构建。第 3 门所要求的数学检查已有相同 1852 B 查询作普通导入的实证；其指定 -j 1 / -R 与相对文件布局未执行。第 2 门 producer 的 -DwarningAsError=true 检查和第 4 门默认 lake build 亦未执行。库中永久安装 canonical、公理外的 Theorem1 证明、A1 源和旧 17 门均不由此产生。未新启动 Lean 或更改 main。\n"
+    },
+    {
+      "label": "J6d original failure",
+      "identity": {
+        "bytes": 1978,
+        "git_blob": "b525b926238350f9e21c897d9decf230f8174057",
+        "sha256": "f7447d873b061f6cc0029959ed392cd7f9a3acdfb56299f0d4895a401fb9bcae"
+      },
+      "text": "# J6d 首次 Colab 两步失败的独立核验\n\n第三批第十窗独审。请求 7475228511 的服务回复 7475411923。以 ff29153d25eee448cd696dfc755a65e2baf6eba9 全文重新 GET runs/20261207-074708-c7475228511/receipt.json（3118 B，Git 8658df39ada839a764e43ffb037ce9dee0c9e10d，SHA256 3ee62992f5cd6dc45f421c6e071217a4a3e1af14e04542415a4c4bea322432dd）和 build.log（5142 B，Git 0c8d19f295123e538e954c717ded7045bab2cf89，SHA256 9caeec9355410230dbd448c8cbb939c15dfaeeb17b5c2e440a9d41ba04b865ab）。两段合流输出独立切分为 2002 B、2793 B，均与收据相符。\n\n从输入 ref 8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91 全取 3169 B 源、4316 B 私名重演及三个控制文件；字节数、Git/SHA256 均与实际收据一致，包括原实名挂载路径。先决模块 IntegerCarrierJets 的确在这次日志标作 Built (3.5s)。目标 IntegerCarrierSegmentCheck 构建 10.13 秒、退出 1。普通 lake env lean 仍单独运行查询，5.53 秒、退出 1。两份输入都在第 57 行把 ℝ 显式放在 convex_segment 的两个端点前，出现 Application type mismatch；目标另有 AddCommMonoid Type 推断错误。此前打印的失败重演类型不能作证明；私名 normalizedCarrierSegmentReplay 的公理输出包含错误恢复 sorryAx，单独的 N02 公名 normalized_carrier_fderiv_and_jet_bound 仅依赖 propext、Classical.choice、Quot.sound。\n\n全文核固定 Mathlib 56a00585 的 Analysis/Convex/Basic.lean:167，标量参数隐式，两个端点显式；可将该处改为 convex_segment (𝕜 := ℝ) x y。Analysis/Convex/Segment.lean:99–105 的两个端点成员定理则显式传 𝕜，原 left_mem_segment ℝ x y 和 right_mem_segment ℝ x y 有相应依据。Analysis/Calculus/MeanValue.lean:500 给相同方向的范数差界。这里只是有固定签名依据的修补建议。原严格源码检查及带 -R 的查询未运行；该服务结果不验收 J6d，不推测 J6e。独审未执行编译。\n"
+    }
+  ]
+}

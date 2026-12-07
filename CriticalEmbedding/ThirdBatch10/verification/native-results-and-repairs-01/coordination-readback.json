@@ -1,0 +1,434 @@
+{
+  "schema": "tb10-coordination-snapshot-v1",
+  "observed_ref": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "root_absences": {
+    "AGENTS_md": "Actual fetch_file returned 404; complete root tree has no AGENTS.md",
+    "claims_directory": "Complete root tree has no claims directory; Issue1 remains the shared claim table"
+  },
+  "documents": [
+    {
+      "path": "COORDINATION.md",
+      "identity": {
+        "bytes": 2276,
+        "git_blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e",
+        "sha256": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2"
+      },
+      "text": "# Critical dimension Lean project\n\n**Phase 1 only.** The coordinator must freeze the checked DAG, toolchain/manifest, reusable signatures and interfaces before workers begin proof integration. Assignments below are proposed reservations, not confirmed windows or claims. There are no ChatPro schedules or automated wake-ups.\n\n1. `CriticalEmbedding/Foundations/`, TeX lines 20–41.\n2. `CriticalEmbedding/Reference/`, TeX lines 42–346.\n3. `CriticalEmbedding/Incidence/`, TeX lines 347–841.\n4. `CriticalEmbedding/Coefficients/`, TeX lines 842–1478.\n5. `CriticalEmbedding/Stress/`, TeX lines 1479–1563.\n6. `CriticalEmbedding/SignedPencils/`, TeX lines 1564–1967.\n7. `CriticalEmbedding/Installation/`, TeX lines 1968–2507.\n8. `CriticalEmbedding/Correction/`, TeX lines 2508–3291.\n9. `CriticalEmbedding/Convergence/`, TeX lines 3292–3718.\n10. `CriticalEmbedding/Endpoint/`, TeX lines 3719–3723.\n\nEach ChatPro lead starts exactly three direct gpt-6.2-astra ultra agents: reuse/interfaces, proof, independent review; no descendants. Use one shared claim Issue and this plan. No contributor edits another owner’s path; shared definitions and Lake configuration need coordinator review. Before publishing, compare the actual current main and claims, base the commit on current HEAD, apply a non-force update with expected SHA, and read back commit/files. On a moved HEAD, rebase/rebuild before retrying. Avoid duplicate claims. Keep private assets private; record revision, declaration, license, imports and exact build before adopting any asset. If a premise is missing in the manuscript, label the first failing implication and propose a precise repair; do not formalize a weakened statement as Theorem 1.\n\n**Release gate:** whole `lake build`, independent compile of the public theorem entry point, `#print axioms` on the *proved theorem* (only standard Lean axioms are allowed), no `sorry`, `admit`, custom axiom or external lemma disguised as an unchecked typeclass. Confirm universe/generic dimension, no assumption of parallelizability, orientation or connectedness, exact `s_n`, and the same smooth map for metric and embedding. A build of a proposition definition alone does not meet this gate. Save exact commands, exit status, toolchain, commit and log.\n"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "identity": {
+        "bytes": 3843,
+        "git_blob": "8c5fde763d56c64c73da8037e3c01cedf086f70a",
+        "sha256": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20"
+      },
+      "text": "# Phase 1 dependency graph, v0\n\n[Pinned source](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex), TeX blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`. The numerical ranges in this draft identify source packets, not proofs that every inter-node edge is complete. Freeze only after owners map each node to its exact equations, statement and imports; split further as necessary. The graph records the main spine and candidate edges, not an accepted proof. In particular audit applicability of stable homotopy/K-theory, quantitative normal transport, finite-to-infinite scale compatibility and universal dimension selection. `dag.json` is the machine-readable companion.\n\n| Node | Responsibility | Candidate dependencies | Window |\n|---|---|---|---|\n| F01 | target quantifiers and universes | — | 1 |\n| F02 | manifold and smooth metric interface | F01 | 1 |\n| F03 | pointwise pullback, immersion and embedding interface | F02 | 1 |\n| F04 | bundle tensor types, norms and coordinate transport | F03 | 1 |\n| F05 | local/parallelizable reuse and exact theorem comparison | F04 | 1 |\n| R01 | compact charts and quantitative chord lemma | F03, F04 | 2 |\n| R02 | horizontal immersion | R01 | 2 |\n| R03 | separating height and component bounds | R02 | 2 |\n| R04 | normal bundle and row-frame counts | R03 | 2 |\n| G01 | finite projective plane and inventory | R04 | 3 |\n| G02 | sparse graph, row kernels and flags | G01 | 3 |\n| G03 | protected sites and erasures | G02 | 3 |\n| G04 | code and rank table | G03 | 3 |\n| G05 | funded support and harmonic identities | G04 | 3 |\n| C01 | sparse symmetric coefficients | G04, G05, F04 | 4 |\n| C02 | finite simultaneous election | C01 | 4 |\n| C03 | integer characters and smooth realization | C02 | 4 |\n| C04 | real inertia and complex rank | C03 | 4 |\n| C05 | masked score span and derivative bounds | C04 | 4 |\n| S01 | fixed-energy bundle epimorphism | C05 | 5 |\n| S02 | one slow parameter comparison | S01 | 5 |\n| S03 | relative normal transport | S02 | 5 |\n| S04 | enlarged endpoint elimination | S03 | 5 |\n| P01 | parameter elections on W | S04, G01 | 6 |\n| P02 | high-corank real pencil and K-theoretic dependency | P01 | 6 |\n| P03 | signed sheets and quadratic test | P02 | 6 |\n| P04 | cubic nondegeneracy and Gaussian transport | P03 | 6 |\n| I01 | finite data and dimension budget | R03, C05, P04 | 7 |\n| I02 | actual Euclidean map and scale order | I01 | 7 |\n| I03 | uniform charts and graph estimates | I02 | 7 |\n| I04 | moving windows on the same installed map | I03 | 7 |\n| Q01 | linear equations and symbol inverse | I04, P04 | 8 |\n| Q02 | primary waves and simultaneous sites | Q01 | 8 |\n| Q03 | mixed inverse and closed-manifold mean | Q02 | 8 |\n| Q04 | order-four residual on the actual selected graph | Q03 | 8 |\n| L01 | initial neighborhood and norm comparison | I02, Q04, R01 | 9 |\n| L02 | block schedule and finite grade advancement | L01 | 9 |\n| L03 | transfer to unsmoothed position | L02 | 9 |\n| L04 | all-order summability on one sequence | L03 | 9 |\n| L05 | exact original metric and global separation | L04 | 9 |\n| E01 | absolute eventual dimension and quantifier order | G01, P02, L05, F05 | 10 |\n| E02 | empty/disconnected cases and actual assembled witness | E01 | 10 |\n| E03 | axiom, signature and build audits | E02 | 10 |\n\n**Quantifier rule.** Choose the absolute dimension threshold before the manifold and metric. Recheck that lower-stage dimensions never depend on chart counts, a metric, or a regularity index. No replacement of the paper by another candidate proof without explicit approval. The installation, finite return, and convergence nodes must carry the same actual map and the entire original residual, not a chartwise or frozen surrogate.\n"
+    },
+    {
+      "path": "OWNER_DIRECTIVE.md",
+      "identity": {
+        "bytes": 2933,
+        "git_blob": "a379b70d4b5cefbcee7ea04e62b68f9d581689dd",
+        "sha256": "e6dda8aa433569c4086644da498e356262388a393da2e3fcb8f0f8a4352e84bd"
+      },
+      "text": "# Repository Owner Directive (2026-12-07)\n\n以下三项为仓库所有者（`yang-wc25`）对本仓全部窗口（主控、原批、新增批、第三批）的统一调度要求，请各窗口在下一轮同步 `main` 后立即执行：\n\n## 1. 停止继续切碎局部微块，尽快冻结主链接口并切入 Phase 2 组装\n- 截至 `59e3b595`，仓库已有 1,401 个规范 `.lean` 文件、4,179 条定理/引理且零 `sorry`/`admit`/自定义 `axiom`，终点总接线 `Endpoint.physicalSeries_embedding_of_increment_budgets` 也已证明。\n- 请主控窗口汇总并冻结公共 DAG 与跨模块接口，推动进入 **Phase 2** 主链合龙，优先闭合并串联真正卡住 `PrescribedMetricTarget`（Theorem 1）的核心大块：\n  1. **I01–I04 / H7**：全局物理参考与移动窗（同一安装映射）；\n  2. **Q01–Q04**：同一实际全局位移 $U$ 的联合速度与四阶残差估计；\n  3. **L01–L05**：流形级平滑、未平滑位置传递与同一物理序列收口；\n  4. **E01–E03 / P02**：绝对维数阈值 $n_0$（独立于流形与度量）及最终主定理无条件组装。\n- 请避免在 Phase 1 继续无限切分新的外围微引理或重复离线静态审查包。\n\n## 2. 严控 GitHub REST API 消耗（防止再次触发 403 限流）\n- 全部 ChatPro 窗口共享同一个 `yang-wc25` 账号的 **5,000 次/小时** REST API 配额；刚已因多窗口每轮全量重拉 **Issue #1 全部 11 页（1,042+ 条评论）** 触发过一次全账号 HTTP 403 限流。\n- **立即生效的减负规则**：\n  - 同步/查重 Issue #1 时，**严禁每轮从第 1 页全量重拉全部历史页**，请仅拉取**最新 1–2 页**或使用 `since=<last_iso_timestamp>` 增量读取；\n  - 减少无必要的重复全树/多轮 GET，优先把 API 额度留给真正推进证明和提交代码。\n\n## 3. 统一在 Issue #2 使用 Google Colab High-RAM 原生编译服务\n- 仓库所有者已通过 `google-colab-cli` 常驻托管一台 **Google Colab High-RAM（8 vCPU / 50 GiB RAM / 226 GiB 磁盘）** 实例，完整预载 `Lean 4.35.0`（`eb6cafb`）、`Lake 5.0.0`、`mathlib@56a00585`（9,031/9,031 `.olean`）与 `globalEmbedding@3f5c2a6b`。\n- 需要原生编译、`lake build`、离线 `.lean.source.txt`/`.lean.txt` 候选验证、临时 `overlay:` 挂载或 `#check` / `#print axioms` 核验时，统一到 **[Issue #2](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/2)** 按 `/colab-build` 格式提交请求。\n- 服务对 `main` 全程只读，完整未截断原始日志（`build.log`）与结构化回执（`receipt.json`，含精确 `commit_sha`、输入文件 bytes / Git blob SHA / SHA-256、命令、退出码、耗时）全部归档在隔离分支 **`colab-builds`** 并在 Issue #2 回复。\n- 此前因 403 限流短暂排队的 Issue #2 请求现已恢复自动串行执行（本地 worker 已升级为 ETag 304 零额度轮询）。\n"
+    },
+    {
+      "path": "COORDINATOR_REVIEW.md",
+      "identity": {
+        "bytes": 3655,
+        "git_blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+        "sha256": "3d4cd8074d0e93f90dd6ef5a6451bba7374227cbb679ad716410983b3abdce13"
+      },
+      "text": "# Coordinator review: Installation → Correction → Convergence\n\nStatus: Phase 1; do not freeze the public DAG or start shared proof integration on the strength of this review. Ten numbered claims are registered in Issue #1. Definitions in this note are cross-window requirements, not additional assumptions of Theorem 1.\n\n## Export/consumption contract\n\n- **I04 → Q01/Q04 and L01:** export one attained smooth physical reference for the *given independent* g, plus its fixed target, scales s and μ, preserved chord/component-height margins and actual moving signed windows. The calculations in Installation/AlgebraAudit and MetricAudit do not manufacture the geometric witness. Export ordinary corank-two local frames with two null spaces and certified overlap transport, finite-order coefficient bounds at the requested grades and strict uniform lower bounds. Do not reconstruct the reference separately downstream or turn a reference- or metric-dependent threshold into the absolute n₀.\n- **Q04 → L02/L03/L04:** for one admissible comparison and one symmetric forcing, the *same* actual global displacement U must satisfy both velocity and defect estimates at once. Quantify reusable solver coefficients/site maps before forcing; do not combine two existence statements to conclude a joint witness. Use the full fixed-target induced Gram (mfderiv), not chart approximants. Publish the explicit comparison and actual update relation with the sign and powers of the common μ,s,h, including mixed quadratic terms. Require the linear budget and phase data only at the grades and order justified in the source.\n- **L01/L03:** the original normalized residual is from g minus the pullback at the actual map; distinguish the smoothed comparison from the physical state. Show that chartwise scalar smoothing, tensor transitions and cutoffs preserve symmetry, then apply the Q04 joint bound and charge the unsmoothed transfer rather than dropping it. Keep summability and height reserves on the very same physical sequence. In particular a uniform C³ operator estimate may not inherit moment order dependence from a high-grade derivative cost.\n\nSee the frozen-source section references in the Installation, Correction and Convergence README/subgraphs. First checkpoint for freezing these edges: aligned concrete signatures and independent checks of all witnesses, scales, symmetries and transports; explicit unresolved analytic obligations; no unproved lemma inserted into the public closure.\n\n## Scalar smoothing proof candidate for window #9 (L01; not compiled)\n\nFor a nonnegative smooth compactly supported bump b of mass one and t in (0,1), let D_t b(x) = t^(-n) b(x/t). D_t preserves mass, preserves smooth compact support in the original ball centered at zero, is an L¹ isometry, and multiplies a multi-index moment of total degree k by t^k. Apply the commuting factors (D_t − t^j Id)/(1−t^j) for j=1,…,M+2 to b. Each factor preserves mass and the j-th factor kills all degree-j moments. The final kernel has L¹ norm at most product [(1+t^j)/(1−t^j)] ≤ [(1+t)/(1−t)]^(M+2); the right side tends to 1 as t decreases to 0, so choose one positive t satisfying the exact 1+2^(-M) bound. If the permitted support is a smaller fixed ball, choose b in that ball first. This proves the scalar estimate only. Coordinate changes, compact-buffer support, and uniform low-order *manifold* smoothing bounds are separate statements.\n\nBuild operations: serialize heavy proofs and use the established shared read-only cache. A root build whose only import is Foundations.Target checks the target proposition, not these interfaces or the theorem.\n"
+    },
+    {
+      "path": "DISPATCH.md",
+      "identity": {
+        "bytes": 2187,
+        "git_blob": "4ef5be31861bc4bb27e7ba45528043cf3e648464",
+        "sha256": "5997eef2c68abb2da56d7dab7bd89189853fd04f5b32ec4f5c6bad5816364aab"
+      },
+      "text": "# Dispatch text for ten reserved ChatPro conversations\n\nThis is a saved prompt, not evidence that any conversation has started. Use the numbered reservations in COORDINATION.md; send one at a time, verify Pro and the persisted user message. Do not downgrade or double-send.\n\n**Template:** 窗口 #<编号>/10，预分配路径 <模块>。目标仓库 https://github.com/yang-wc25/global-isometric-embedding-lean，先同步 main，逐项阅读 COORDINATION.md、DEPENDENCY_GRAPH.md、REUSE.md、Issue #1、固定 TeX 及对应章节。唯一目标是 Theorem 1 的完整 Lean 4 形式化。你负责的模块见协调表。立即启动恰好 3 个直属 gpt-6.2-astra（ultra），分别负责定义与复用桥接、定理证明、独立审查与公理消解。严禁孙代理、严禁新建定时汇报、定时巡检、定时唤醒或替代计划。未获主控确认不要切到第二阶段。\n\n**第一阶段**：检查实际工具链和可复用声明，特别是局部临界维、平行化项目、Mathlib、SphereEversion 的模块、固定 SHA、所需假设和许可证；优先消去重复定义。逐节点写出数学命题、Lean 类型签名、精确 TeX 位置、显式前置依赖、条件是否完备与最小验证命令。只发布自己路径下的蓝图、接口草案、首个未闭合步骤；同步 Issue 后再认领，不动他组。公共定义、Lake 配置、相互接口由主控汇总审查，冻结后再合入下层证明。\n\n**第二阶段**：优先有最多下游依赖的底层节点；只改自己认领路径。发现原稿缺口、隐藏前提立即登记精确位置、修补候选与影响范围，不用额外 axiom、类型类或弱化目标绕过。每次提交先同步主干、expected_sha 非强推、发布后实际回读和编译。本窗局部成功后继续同一子图或与主控对齐下一个节点。验收必须全库 lake build，最终同一 F 同时光滑、保度量、是嵌入，目标维数恰为 n(n+1)/2，允许不连通、不可定向、空流形；零 sorry/admit/自定义公理，以 #print axioms 检查**已证明**主定理。不得假称后台连续运行或把实际未验证的代理和编译写为通过。\n"
+    },
+    {
+      "path": "REUSE.md",
+      "identity": {
+        "bytes": 4085,
+        "git_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc",
+        "sha256": "84a41776f0a70c480281f20a8a8ed520eacfaea18721588124f16b80f4bca49d"
+      },
+      "text": "# Verified source inventory and unresolved imports\n\n| Asset | Evidence | Phase 1 decision |\n|---|---|---|\n| Mathlib | [Mathlib `56a00585`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) | Candidate common pin; used by both previous Yang Lean projects. Map manifold, `mfderiv`, smooth metric, tensor, Euclidean, compactness and topology imports to actual declarations. |\n| Existing parallelizable Lean export | [`global-embedding-lean` `3f5c2a6b`](https://github.com/yang-wc25/global-embedding-lean/tree/3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b) | Same Lean 4.35.0 and exact Mathlib revision. Read `MainTheorem.lean`, `docs/PROOF_GUIDE.md`, and package module boundaries. Reuse low-level modules via adapters where tested. The prior endpoint assumes parallelizability and uses `s_n+1`; it is not the new theorem. |\n| Development/archive | [`global-embedding` `e81c8183`](https://github.com/yang-wc25/global-embedding/tree/e81c8183cb1d6c7ccd6ef7643fa292ec31afe991) | Inspect for unique parallelization and geometry helpers, not a second default import when overlapping with the export; distinguish accepted nodes from candidates. Do not mirror the private archive. |\n| Local critical-dimension Lean formalization | [`ivwumupy/JanetCartan@bfbed1e`](https://github.com/ivwumupy/JanetCartan/blob/bfbed1e1b5b191c0932f05b597406dc6e9374db1/JanetCartan/Geometry/IsometricEmbedding/Main.lean#L40-L71); `JanetCartan.exists_local_isometric_embedding` and `JanetCartan.exists_local_isometric_embedding_on`. | Source and signatures verified; prior [window #2 receipt](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7415802240) reports a compatible pin and still-unresolved licensing/full local-endpoint build. Use only individually checked bridge declarations. The result is local for dimension at least five, not the global physical reference/height or Theorem 1. Do not vendor external sources pending license and import review. |\n| Sphere eversion | [upstream `33ab3d62`](https://github.com/leanprover-community/sphere-eversion/tree/33ab3d626854a0f0f04ed5772e3102d652e96475), v4.35.0, Mathlib v4.35.0 tag | Prior export already has a namespaced adapted SphereEversion subtree; audit declaration overlap before adding a direct upstream dependency. Compare manifest's actual mathlib SHA and prefer a single implementation. Relevant candidates: local charts, immersions, manifold calculus, homotopy. No claim that all needed K-theory or analytic estimates are in Mathlib. |\n\nThe `lakefile.lean` pins Mathlib and the verified public parallelizable project on one stated toolchain. Window #1 [reported a successful target-interface build](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7415830614) on the pinned lockfile; this is not a proof, nor a build of a consolidated implementation. Use a shared read-only cache and serial builds in the constrained shared environment. Draft target is a proposition, not a placeholder theorem and not proof of the mathematical input.\n\n## Direct adapters identified\n\n- `F03`: use `GlobalEmbedding.Paper.inducedMetric` and `inducedMetric_apply` from `GlobalEmbedding.Paper.InducedMetric`; this is a pointwise bilinear form, not metric-space isometry. The declaration does not assume parallelizability. The target imports the reusable declaration, not the old endpoint.\n- `F02`: use Mathlib `ContMDiffRiemannianMetric`, `IsManifold`, and `BoundarylessManifold` at the pinned revision; compactness and the Hausdorff condition are explicit.\n- `F04` / `I03` / `Q01`: inspect `SmoothCoframeNormalization`, `ManifoldFiniteOperatorSmoothness`, `ChartCoframeEquiv`, `ActualPhaseJets`, and `RescaledNorms` in the older export before implementing replacements. Compare assumptions (a global frame or extra normal coordinate cannot leak into the new endpoint).\n- `L05`: inspect the older `FiniteParameterAvoidance` and `SmallImmersionUpgrade` only for general lemmas, not as replacements for this paper's quantitative height and same-sequence arguments.\n"
+    }
+  ],
+  "issue1_increment_reads": [
+    {
+      "since": "2026-12-07T07:40:00Z",
+      "ids": [
+        7475260924,
+        7475273941,
+        7475283598
+      ]
+    },
+    {
+      "since": "2026-12-07T07:48:00Z",
+      "ids": [
+        7475469582,
+        7475474530,
+        7475479132
+      ]
+    }
+  ],
+  "owner_directive_comment": 7475273941,
+  "strict_profile_non_trigger_request": {
+    "id": 7475455068,
+    "text": "【第三批 #10/10｜既有严格门的可选执行格式；非编译触发请求】\n\n已全文读取 OWNER_DIRECTIVE.md@f270230d5d4033b7804717978c0ec4ee14e614b0 及所有者7475275312。遵循统一服务与增量读取；本窗只续原三直属，不新增微节点或任何队列/自动任务。B06/C5实际结果和C2/J6d实际失败正按原文归档，最小同头修订另绑定其发表提交。\n\n为完成原已登记的严格门，请在当前积压处理后确认能否给现有串行 worker 增添以下**可选固定步骤**及最终字段语法；本条不触发、重跑任务：\n1. 目标构建通过后，对已overlay的规范SRC，以本job的repo为cwd，运行 `lake env lean -j 1 -DwarningAsError=true SRC`。\n2. 将指定固定ref的查询原字复制到本job独占的notes/audit或notes/reuse；同一repo cwd运行 `lake env lean -j 1 -R ../notes/DIR ../notes/DIR/NAME`。查询本身不增加warningAsError。\n3. 只有明确要求默认构建的节点，在上面通过后单列裸 `lake build`，记录独立exit/raw。首错后余步标记未运行，照旧finally恢复overlay，不增加任意shell能力。\n\n具体已有冻结布局：\n- C2：SRC=`CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean`；DIR/NAME=`audit/RatioNativeVerification.lean`；独立三门不含默认构建。\n- C5：SRC=`CriticalEmbedding/ThirdBatch10/BufferedSubmersion.lean`；DIR/NAME=`reuse/BufferedSubmersionNativeVerification.lean`；原四门末项是裸lake build。\n- J6d：SRC=`CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean`；DIR/NAME=`audit/CarrierSegmentNativeVerification.lean`；对应旧17门首三项，默认门另有位置。\n\n现有协议已明确支持多overlay/targets/files/axioms，但当前普通files命令不自动含这些选项；新字段仅待确认，不能把旧回执回填为已执行。请求保留每步实际argv/cwd、完整合流日志、退出及源/查询输入三重身份。C2 V3当前4514/5620B尚未公布到main，绝不绑定旧578d ref；稍后仅以完成双读的真实提交交原队列。\n",
+    "identity": {
+      "bytes": 2081,
+      "git_blob": "9fd8f0af9a32d2a5c2f1903ddd39ab513af54ceb",
+      "sha256": "f4f011bc6e58575363d14ee8c1fd37290ad5820102fdabc5786c6d668c9ee6e0"
+    }
+  },
+  "prior_own_publication": {
+    "commit": "8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91",
+    "issue": 7475203083,
+    "body_identity": {
+      "bytes": 17211,
+      "git_blob": "6ec51dfc697436b2979675116b50348ca3b7cccf",
+      "sha256": "70c9ae6e2e6658d4d4deae2232d3130fc87eebc6acd973885d83db19c585884b"
+    }
+  },
+  "foreign_main_changes_preserved": {
+    "from": "8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91",
+    "to": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+    "commits": [
+      "59e3b59541dfed5c31952b00b8640e258913ecf1",
+      "57ce27ce2b40ef4d51adcf59e0f68dbec0f2486d",
+      "f270230d5d4033b7804717978c0ec4ee14e614b0"
+    ],
+    "files": [
+      {
+        "path": "BUILD_STATUS.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/OneParameterExcessOneAudit.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/OneParameterExcessOneChecks.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/README.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/assembly-source-review-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/candidate-renewal-original.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-build-original.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-independent-review-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-receipt-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-er4-root-review.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-scalar-request-original.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/external-scheduling-clarification-original.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/independent-source-review-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/manifest.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/native-verification-plan.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/nine-private-source-heads.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/phase1-declaration-original.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/phase1-manifest-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/pinned-api-map.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/previous-publication-originals.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-coverage-list-review.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-nine-source-heads-review.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/root-source-review.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-covered-2778.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-independent-coverage-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-plan-coverage-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch10/verification/one-parameter-excess-one-consumer-candidate-01/tb01-remaining-41.tsv",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/BLUEPRINT.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/H7_DONOR_PRICE_NOTE.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/README.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/APPLICATION-BOUNDARIES.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/FullTypeAndAxioms.lean.query.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/FullTypeAndAxioms02.lean.query.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/README.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianChecks.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/StrongDonorHessianQuery02.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/DH1-EXTERNAL-SERVICE-CONTRACT.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/colab-readonly-contract-review-01/MODULE-ROOT-CLARIFICATION.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/PAYLOAD-MANIFEST.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/create-archive.py",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-input-evidence-archive-01/creation-result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-bare-column-width-01.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-erratum-01.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-wiring-01.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-old-to-new-reader-wiring-02.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/StrongCoefficientBudgetChecks.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/same-field-source-review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/dh1-same-field-source-review-01/source-identities.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/actual-archive-check-tool-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/manifest.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-input-evidence-archive-review-01/verify-archive-as-run.py",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-dh1-old-to-new-reader-wiring-02/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/StrongDonorHessianIndependentChecks.lean.source.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/actual-generation-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/generate-as-run.py",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/generation.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/python-c-argument.exact.txt",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-full-consumer-01/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-query02-review-01/actual-query02-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-query02-review-01/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/independent-strong-donor-hessian-source-review-01/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/r11-good-open-support-reuse-01/r11-good-open-and-support.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/r11-good-open-support-reuse-01/source-identities.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/actual-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/review.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/root-result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/evidence/root-dh1-source-review-01/verify-source-and-queries.py",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/inputs/dh1-input-evidence-01.tar.gz",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/inputs/root-actual-archive-creation-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/native-verification-plan.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/proof-manifest-original.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/query02-reverse.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/actual-return.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/root-result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/ThirdBatch07/verification/strong-donor-hessian-candidate-01/root-consumer-review/verify-as-run.py",
+        "status": "added"
+      },
+      {
+        "path": "OWNER_DIRECTIVE.md",
+        "status": "added"
+      }
+    ]
+  },
+  "team": "Only original reuse_bridge, proof_development, independent_audit; no descendants, new team, automation or new branch.",
+  "scope": "Existing N01/N02 candidates only; completed P01 reviews are handoff records, not ownership or proof claims. Main-chain cross-owner interfaces still require their existing coordinators."
+}

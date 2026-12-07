@@ -1,0 +1,88 @@
+{
+  "status": "IMPLEMENTED_UNCOMPILED. One actual diagnostic, identical proof edit in source and separate private query.",
+  "fixed_project_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+  "failure": {
+    "request": 7474947845,
+    "reply": 7475291033,
+    "commit": "afb69d5b42f2b0dc0d9f6f24c83544c96c514c9b",
+    "artifact_dir": "runs/20261207-074043-c7474947845",
+    "receipt": {
+      "bytes": 3084,
+      "git": "9c66357a404356ac9da3bcb03ac25c7f70eb2b95",
+      "sha256": "f162f8bd63b941e6f9ef7edc8584c379929b9ee01929aac86990ee714b87a657"
+    },
+    "raw_log": {
+      "bytes": 11536,
+      "git": "cc040ef93ccac14c32cac581a0f99f24ff164bbf",
+      "sha256": "5e9a38897f6270075795936c82fe82eb620b6bd68b384f12a2e89b14ff105cdd"
+    },
+    "target_exit": 1,
+    "query_exit": 1,
+    "first_diagnostic": "Both original inputs: line 88 column 6. The composition in the rewrite LHS was not found inside deriv of a lambda.",
+    "private_axioms_after_failure": "Lean's failed declaration output includes sorryAx; not acceptance.",
+    "logical_gates": "Actual service target and plain private query failed. No exact strict -j 1 -DwarningAsError=true command, registered -R query command or new V3 execution observed."
+  },
+  "patch": {
+    "v2_line": 87,
+    "encoding": "UTF-8",
+    "old_line": "  change α / (1 + U) ^ 3 ≤ |deriv (fun z : ℝ => CriticalEmbedding.NewBatch06.spectralRatio (v z) 4) t|",
+    "new_line": "  change α / (1 + U) ^ 3 ≤ |deriv ((fun q : ℝ => CriticalEmbedding.NewBatch06.spectralRatio q 4) ∘ v) t|",
+    "forward_and_inverse": "Require exactly one occurrence of old_line, substitute new_line once in each V2 file. In each V3 file require exactly one occurrence of new_line, substitute old_line once. All other bytes, including the final LF, are preserved.",
+    "basis": "The literal Function.comp in the changed target beta/delta reduces to the previous lambda. The successful outer HasDerivAt.comp theorem in the failing diagnostic contains exactly this Function.comp shape."
+  },
+  "files": [
+    {
+      "archived_v2_path": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/SpectralRatioMeasureCheck.lean.txt",
+      "old": {
+        "bytes": 4510,
+        "git": "19feae16c3b95fb42b29db383420e8cd8adfffa5",
+        "sha256": "53310563634904281db522be843f6d969c01551fc1c70ea8cc2e2215ca00c04d"
+      },
+      "file": "SpectralRatioMeasureCheck.lean.txt",
+      "candidate03": {
+        "bytes": 4514,
+        "git": "f940a6440c3da64d66e5b4b1a9af13bffa5e653c",
+        "sha256": "deadf68c426ddceb79e679500e38ef6d39e24d322625b47e727badbd27673ec2"
+      }
+    },
+    {
+      "archived_v2_path": "CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt",
+      "old": {
+        "bytes": 5616,
+        "git": "b93ef92e0ccc3128b99e4898af957f8bf80fd16b",
+        "sha256": "3fef739015ab4a25389721e453cbb46f712a544e20d5cd7f57688321b239b2a1"
+      },
+      "file": "RatioNativeVerification.lean.txt",
+      "candidate03": {
+        "bytes": 5620,
+        "git": "5d5199c7287a081f8b083e7bd8af7250a0b18177",
+        "sha256": "4526928c1510d409a99ad031c513bdae4c8ce3e592a26be3ac0ec83c398ac294"
+      }
+    }
+  ],
+  "header": {
+    "path": "CriticalEmbedding/ThirdBatch10/interfaces/N01SpectralRatio.lean.txt",
+    "bytes": 878,
+    "git": "ce6bdb92464868decf6198dd75ea8912c8731953",
+    "sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5",
+    "source_utf8_delete_half_open": [
+      841,
+      4477
+    ]
+  },
+  "same_body": {
+    "bytes": 3636,
+    "git": "05ef4fcded21e905e24301543e3ae2476595b150",
+    "sha256": "1f4963acea674674bfe394abc68527d08093311384f91995a44fcc4c0ad3431c",
+    "occurrences_in_query": 1
+  },
+  "query_extract": "Replace private theorem spectralRatioMeasureReplay by example once; remove everything from the end of the matching proof body through the byte immediately preceding the last two newlines and end CriticalEmbedding.ThirdBatch10. The result equals the complete V3 anonymous source.",
+  "query_check_and_axioms": [
+    "#check (@spectralRatioMeasureReplay :",
+    "#print axioms spectralRatioMeasureReplay",
+    "#print axioms CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+    "#print axioms CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+    "#print axioms CriticalEmbedding.NewBatch06.spectral_gap"
+  ],
+  "new_native_successes": 0
+}

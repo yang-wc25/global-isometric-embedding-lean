@@ -1,0 +1,662 @@
+{
+  "schema": "tb10-native-results-and-minimal-repairs-root-v1",
+  "checked_parent": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "method": "Root read complete fixed native receipt/log texts and recomputed their byte/Git/SHA identities and each step-output length. The original independent auditor separately fetched the fixed artifacts and inputs. Source revisions below are single actual-diagnostic repairs, each literally reversible; new native results are not yet observed.",
+  "results": [
+    {
+      "node": "B06",
+      "input_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+      "request": 7474869175,
+      "response": 7475264148,
+      "artifact_commit": "9506e4a569c45fc199d83cfa1b3b9965360f3719",
+      "receipt_identity": {
+        "bytes": 2754,
+        "git_blob": "8fa8f818488d6c09f2d171b1b1bd5dfaf19ef8f4",
+        "sha256": "9236a3e8a9046f9ea14a67f7384ffd3823d0e2b8f8aa6a0a0f77cd7a17439305"
+      },
+      "raw_log_identity": {
+        "bytes": 4672,
+        "git_blob": "adc7a9f6e7bc892663052186cf6d2133bf6aee1e",
+        "sha256": "c168c3f7d7b20f531812cb65f3bfe8399551b406fcffcaa21a4fc461350dce27"
+      },
+      "steps": [
+        {
+          "cmd": "lake build CriticalEmbedding.NewBatch06.SpectralRatio",
+          "exit_code": 0,
+          "duration_sec": 7.56,
+          "output_bytes": 114,
+          "raw_output_identity": {
+            "bytes": 114,
+            "git_blob": "e468c9c1ee95e1674708e74e5283981617199855",
+            "sha256": "86028f7578d4cc861ebfe11cf6a43add2941c27abdd8de4b1607dcdf255d0cb7"
+          },
+          "axioms": [],
+          "error_lines": []
+        },
+        {
+          "cmd": "lake env lean /content/axiom_query.lean",
+          "exit_code": 0,
+          "duration_sec": 4.53,
+          "output_bytes": 4410,
+          "raw_output_identity": {
+            "bytes": 4410,
+            "git_blob": "a7f0878e21a36bf1c8820874167e44c9c3f90673",
+            "sha256": "eb5a5c1ca4a5b499d3137e5be1c1f1a0b65a1db7060a5218e41d1b8713779272"
+          },
+          "axioms": [
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_gap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralPlus_pos",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralMinus_neg",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_sum",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_product",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_polynomial_factor",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_roots_iff",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_pos",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.sqrt_spectralRatio",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_identity",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "error_lines": []
+        }
+      ]
+    },
+    {
+      "node": "C2-V2",
+      "input_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+      "request": 7474947845,
+      "response": 7475291033,
+      "artifact_commit": "afb69d5b42f2b0dc0d9f6f24c83544c96c514c9b",
+      "receipt_identity": {
+        "bytes": 3084,
+        "git_blob": "9c66357a404356ac9da3bcb03ac25c7f70eb2b95",
+        "sha256": "f162f8bd63b941e6f9ef7edc8584c379929b9ee01929aac86990ee714b87a657"
+      },
+      "raw_log_identity": {
+        "bytes": 11536,
+        "git_blob": "cc040ef93ccac14c32cac581a0f99f24ff164bbf",
+        "sha256": "5e9a38897f6270075795936c82fe82eb620b6bd68b384f12a2e89b14ff105cdd"
+      },
+      "steps": [
+        {
+          "cmd": "lake build CriticalEmbedding.ThirdBatch10.SpectralRatioMeasureCheck",
+          "exit_code": 1,
+          "duration_sec": 25,
+          "output_bytes": 7806,
+          "raw_output_identity": {
+            "bytes": 7806,
+            "git_blob": "ac706f1d06e06f26bdb2f0ce16bb365df266385b",
+            "sha256": "e538617c218e170b40282fbb5dc2d8592b1ed8e1eca3b04dbfc62612c01b14af"
+          },
+          "axioms": [],
+          "error_lines": [
+            "error: CriticalEmbedding/ThirdBatch10/SpectralRatioMeasureCheck.lean:88:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "error: build failed"
+          ]
+        },
+        {
+          "cmd": "lake env lean /content/tmp_lean_checks/check_0_RatioNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/spectral-ratio-candidate-02/RatioNativeVerification.lean.txt",
+          "exit_code": 1,
+          "duration_sec": 7.24,
+          "output_bytes": 3401,
+          "raw_output_identity": {
+            "bytes": 3401,
+            "git_blob": "746f1347332023fc68fab65e2cb547d95ab8ea06",
+            "sha256": "a8290437f8706e526a0a6e416999c55d25905da62dbc48ad2d6da468c22b59e0"
+          },
+          "axioms": [
+            {
+              "name": "_private._stdin.0.CriticalEmbedding.ThirdBatch10.spectralRatioMeasureReplay",
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.NewBatch06.spectral_gap",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "error_lines": [
+            "/content/tmp_lean_checks/check_0_RatioNativeVerification_lean_txt.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "node": "C5",
+      "input_ref": "578d98158f9b5f44f0f988e6629f83428048e28c",
+      "request": 7475078550,
+      "response": 7475327201,
+      "artifact_commit": "0e97ad552b5957eafaba2c86120b2fd3b138bb33",
+      "receipt_identity": {
+        "bytes": 2994,
+        "git_blob": "dbd38ee618877d4150d37e963f47965080b778bb",
+        "sha256": "61bf222a7e2507c214bafb8ba79f615f0394c8b9e3b10c351a23d9cfc9a74e31"
+      },
+      "raw_log_identity": {
+        "bytes": 16412,
+        "git_blob": "13d451ced03ee2a66f0cf3546452d8a5432bea4d",
+        "sha256": "34062263b359d6ada954b7555ebd143f1ffbed8f6b7ef76ac9aca940b60abcc3"
+      },
+      "steps": [
+        {
+          "cmd": "lake build CriticalEmbedding.ThirdBatch10.BufferedSubmersion",
+          "exit_code": 0,
+          "duration_sec": 6.25,
+          "output_bytes": 5093,
+          "raw_output_identity": {
+            "bytes": 5093,
+            "git_blob": "ca7b087b29a6626488c65c1c2cab13e17e1a202d",
+            "sha256": "cfca947965f200f7ed1b7e8eb3af5ee192bb0751ef447d797148bae133209c5d"
+          },
+          "axioms": [],
+          "error_lines": []
+        },
+        {
+          "cmd": "lake env lean /content/tmp_lean_checks/check_0_PublicSignatureQuery_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/buffered-law-candidate-01/PublicSignatureQuery.lean.txt",
+          "exit_code": 0,
+          "duration_sec": 10.35,
+          "output_bytes": 11004,
+          "raw_output_identity": {
+            "bytes": 11004,
+            "git_blob": "8ca1e550b8df14a6af78888749077bafe6f10add",
+            "sha256": "6cc523d9e4b02733a992afbcc0c9036d24b583c91e112a86ce0d7d40a2bb19cb"
+          },
+          "axioms": [
+            {
+              "name": "CriticalEmbedding.ThirdBatch10.map_restrict_prod_Icc_le_of_abs_deriv_ge_on_buffer",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "error_lines": []
+        }
+      ]
+    },
+    {
+      "node": "J6d-V1",
+      "input_ref": "8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91",
+      "request": 7475228511,
+      "response": 7475411923,
+      "artifact_commit": "ff29153d25eee448cd696dfc755a65e2baf6eba9",
+      "receipt_identity": {
+        "bytes": 3118,
+        "git_blob": "8658df39ada839a764e43ffb037ce9dee0c9e10d",
+        "sha256": "3ee62992f5cd6dc45f421c6e071217a4a3e1af14e04542415a4c4bea322432dd"
+      },
+      "raw_log_identity": {
+        "bytes": 5142,
+        "git_blob": "0c8d19f295123e538e954c717ded7045bab2cf89",
+        "sha256": "9caeec9355410230dbd448c8cbb939c15dfaeeb17b5c2e440a9d41ba04b865ab"
+      },
+      "steps": [
+        {
+          "cmd": "lake build CriticalEmbedding.ThirdBatch10.IntegerCarrierSegmentCheck",
+          "exit_code": 1,
+          "duration_sec": 10.13,
+          "output_bytes": 2002,
+          "raw_output_identity": {
+            "bytes": 2002,
+            "git_blob": "2372a450b6ba97166d4772d738edf01074d3df4e",
+            "sha256": "b83a902e382bf90c0e6ee0757465e33f942cdc07b7496061f65c62f1b04f1f48"
+          },
+          "axioms": [],
+          "error_lines": [
+            "error: CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean:57:22: Application type mismatch: The argument",
+            "error: CriticalEmbedding/ThirdBatch10/IntegerCarrierSegmentCheck.lean:57:5: failed to synthesize instance of type class",
+            "error: build failed"
+          ]
+        },
+        {
+          "cmd": "lake env lean /content/tmp_lean_checks/check_0_CarrierSegmentNativeVerification_lean_txt.lean  # exact copy of CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/CarrierSegmentNativeVerification.lean.txt",
+          "exit_code": 1,
+          "duration_sec": 5.53,
+          "output_bytes": 2793,
+          "raw_output_identity": {
+            "bytes": 2793,
+            "git_blob": "1537d449e1d3b37e2afdf572f1e26d9d285e6cd3",
+            "sha256": "619e2382aaf52039d901f5715be69c5fb563bc18bc7236e9c814de38941133cd"
+          },
+          "axioms": [
+            {
+              "name": "_private._stdin.0.CriticalEmbedding.ThirdBatch10.normalizedCarrierSegmentReplay",
+              "axioms": [
+                "propext",
+                "sorryAx",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "CriticalEmbedding.ThirdBatch10.normalized_carrier_fderiv_and_jet_bound",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "error_lines": [
+            "/content/tmp_lean_checks/check_0_CarrierSegmentNativeVerification_lean_txt.lean:57:22: error: Application type mismatch: The argument",
+            "/content/tmp_lean_checks/check_0_CarrierSegmentNativeVerification_lean_txt.lean:57:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+          ]
+        }
+      ]
+    }
+  ],
+  "b06_previous_full_root_review": {
+    "schema": "tb10-external-b06-native-readback-v1",
+    "utc": "2026-12-07 07:44:12 UTC",
+    "request": 7474869175,
+    "response": 7475264148,
+    "artifact_commit": "9506e4a569c45fc199d83cfa1b3b9965360f3719",
+    "input_commit": "578d98158f9b5f44f0f988e6629f83428048e28c",
+    "receipt": {
+      "bytes": 2754,
+      "git_blob": "8fa8f818488d6c09f2d171b1b1bd5dfaf19ef8f4",
+      "sha256": "9236a3e8a9046f9ea14a67f7384ffd3823d0e2b8f8aa6a0a0f77cd7a17439305"
+    },
+    "raw_log": {
+      "bytes": 4672,
+      "git_blob": "adc7a9f6e7bc892663052186cf6d2133bf6aee1e",
+      "sha256": "c168c3f7d7b20f531812cb65f3bfe8399551b406fcffcaa21a4fc461350dce27"
+    },
+    "source": {
+      "bytes": 6197,
+      "git_blob": "3b50d716d522684150ce03b75f94220609168e6b",
+      "sha256": "e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31"
+    },
+    "source_read_method": "Retained complete fixed-ref 6197-byte root source GET, matched again to native provenance; independent reader freshly fetched same source.",
+    "controls": "Root freshly fetched all three fixed-input control files and compared every reported byte/Git/SHA.",
+    "commands": [
+      {
+        "cmd": "lake build CriticalEmbedding.NewBatch06.SpectralRatio",
+        "exit_code": 0,
+        "duration_sec": 7.56,
+        "output_bytes": 114
+      },
+      {
+        "cmd": "lake env lean /content/axiom_query.lean",
+        "exit_code": 0,
+        "duration_sec": 4.53,
+        "output_bytes": 4410
+      }
+    ],
+    "raw_outputs": [
+      {
+        "bytes": 114,
+        "git_blob": "e468c9c1ee95e1674708e74e5283981617199855",
+        "sha256": "86028f7578d4cc861ebfe11cf6a43add2941c27abdd8de4b1607dcdf255d0cb7"
+      },
+      {
+        "bytes": 4410,
+        "git_blob": "a7f0878e21a36bf1c8820874167e44c9c3f90673",
+        "sha256": "eb5a5c1ca4a5b499d3137e5be1c1f1a0b65a1db7060a5218e41d1b8713779272"
+      }
+    ],
+    "actual_source_target_built": true,
+    "actual_type_events": 15,
+    "actual_axiom_events": [
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectral_gap",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralPlus_pos",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralMinus_neg",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectral_sum",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectral_product",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectral_polynomial_factor",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectral_roots_iff",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralRatio_pos",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralRatio_eq_square",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.sqrt_spectralRatio",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.inv_sqrt_spectralRatio",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralRatio_identity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralRatio_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.hasDerivAt_spectralRatio_at_zero_cross",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "CriticalEmbedding.NewBatch06.spectralRatio_deriv_ne_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "raw_truncation_markers": 0,
+    "output_stream_mode": "stdout+stderr merged, as owner explicitly states in 7475275312",
+    "native_scope": "Actual external canonical target source build plus fifteen ordered type and standard-axiom queries.",
+    "unprovided_old_v3_evidence": [
+      "pre-build target absence/identity",
+      "actual internal Lean argv and setup",
+      "seven target facets with individual identities",
+      "sidecar original bytes and target trace",
+      "old-domain termination and lock release"
+    ],
+    "old_v3_full_gate": "OPEN; not backfilled by this new physical execution",
+    "new_own_theorems": 0,
+    "new_own_consumers": 0,
+    "accepted_own_public": 2,
+    "accepted_own_anonymous": 4,
+    "Theorem1": "OPEN",
+    "independent_review": {
+      "text": "# B06 谱比模块的 Colab 原生结果独立读回\n\nThirdBatch10 独审。Issue 2 请求 7474869175 对应服务回帖 7475264148（5841 B / Git d2f3286982bf6bd9f268c3eeca60ee31c08fd80d）。从固定提交 9506e4a569c45fc199d83cfa1b3b9965360f3719 fresh 全读 runs/20261207-073945-c7474869175 两原件。receipt.json 为 2754 B / Git 8fa8f818488d6c09f2d171b1b1bd5dfaf19ef8f4 / SHA256 9236a3e8a9046f9ea14a67f7384ffd3823d0e2b8f8aa6a0a0f77cd7a17439305。build.log 为 4672 B / Git adc7a9f6e7bc892663052186cf6d2133bf6aee1e / SHA256 c168c3f7d7b20f531812cb65f3bfe8399551b406fcffcaa21a4fc461350dce27。两段原生输出重新分离，UTF8 恰为收据的 114 / 4410 B。\n\n输入 ref 578d98158f9b5f44f0f988e6629f83428048e28c。独立全文 GET canonical SpectralRatio.lean，三身份 6197 B / 3b50d716d522684150ce03b75f94220609168e6b / e4bf12e341651624be62e955f7e34b082d60540d769f740ca0ff6a82e34e1d31，与原生收据一致；同 ref 三控制文件的三身份亦逐件一致。mathlib=56a005855ea17e0b0958f73ec801ae140b0a1679，globalEmbedding=3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b。收据记 Lean 4.35.0/eb6cafb7290e8bd5f2937522d8d804f58f02bafc 与 Lake 5.0.0-src+eb6cafb，零 overlays。\n\nlake build CriticalEmbedding.NewBatch06.SpectralRatio 以 0 退出，用时 7.56 秒。raw 明列该实际目标 Built (4.1s)，2089 jobs 成功。lake env lean /content/axiom_query.lean 以 0 退出，用时 4.53 秒。逐名对照源中十五个 theorem、收据 axioms_queried 有序名字、raw 十五个类型和十五个公理输出，全部对应。每个只出现 propext, Classical.choice, Quot.sound；含 spectralRatio_eq_square、hasDerivAt_spectralRatio_at_zero_cross 与 spectralRatio_deriv_ne_zero。回执中的 sorry_or_axiom_scan 空。\n\n该服务门证实此前驱的实际编译及十五项公理查询。原始目录中目标预存情况、setup 与七 facet 内容/sidecar/trace 独立字节校验在这两份回执中均缺席。V3 的额外冷建与产物证明保持单列；此门不产生本窗 C2/C5/J6 或主定理的证明。独审只读，未另启动构建。\n",
+      "bytes": 2089,
+      "git_blob": "eaa93e660533dc046bf509a88764137e3068e3f0",
+      "sha256": "ddd45e144688b8339c53faad0e8ba9ab0bfd1254a23c9b17b9546f575855b456"
+    }
+  },
+  "native_scope": {
+    "B06": "Real source target Built and 15 ordered complete type/axiom queries exited zero. Only standard three axioms. Extra prior cold-source/facet forensic contract remains unprovided.",
+    "C5": "1814-byte public producer actually Built, and 1852-byte separate public-import query exited zero, checked one-universe full ascribed type and elaborated the explicit 15-argument example. Real named axioms only standard three. Six unused proof-binder warnings and nineteen replayed dependency module warnings are retained. Frozen strict producer command, precise -j 1/-R query layout and bare default build have NOT RUN.",
+    "C2_V2": "Both actual commands exited one at the same rewrite. The failed private theorem's recovery output contains sorryAx; no acceptance. Separate upstream names have standard axioms.",
+    "J6d_V1": "Both actual commands exited one at the same convex_segment parameter error. The failed private theorem's recovery output contains sorryAx; no acceptance. IntegerCarrierJets actually Built and its separately printed public theorem has standard axioms."
+  },
+  "repairs": [
+    {
+      "node": "C2",
+      "source": {
+        "bytes": 4514,
+        "git_blob": "f940a6440c3da64d66e5b4b1a9af13bffa5e653c",
+        "sha256": "deadf68c426ddceb79e679500e38ef6d39e24d322625b47e727badbd27673ec2"
+      },
+      "query": {
+        "bytes": 5620,
+        "git_blob": "5d5199c7287a081f8b083e7bd8af7250a0b18177",
+        "sha256": "4526928c1510d409a99ad031c513bdae4c8ce3e592a26be3ac0ec83c398ac294"
+      },
+      "frozen_head": {
+        "bytes": 878,
+        "git_blob": "ce6bdb92464868decf6198dd75ea8912c8731953",
+        "sha256": "99ac2b72b452dc8dc5749533d03660ddc91ba5e4553f57328a274fc4b2bcb5e5"
+      },
+      "same_body": {
+        "bytes": 3636,
+        "git_blob": "05ef4fcded21e905e24301543e3ae2476595b150",
+        "sha256": "1f4963acea674674bfe394abc68527d08093311384f91995a44fcc4c0ad3431c"
+      },
+      "unique_forward_reverse": true,
+      "full_header": "import CriticalEmbedding.ThirdBatch10.SubmersionSlicing\nimport CriticalEmbedding.NewBatch06.SpectralRatio\n\nopen MeasureTheory Set\nopen scoped ENNReal\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {Y : Type*} [MeasurableSpace Y] (μ : MeasureTheory.Measure Y)\n    {B : Set Y} (hB : MeasurableSet B) {lo hi α U : ℝ}\n    (hα : 0 < α) (hU : 0 ≤ U) (u : Y × ℝ → ℝ) (hu : Measurable u)\n    (hbound : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi, |u (y, t)| ≤ U)\n    (hfloor : ∀ y ∈ B, ∀ t ∈ Set.Icc lo hi,\n      α ≤ |deriv (fun s : ℝ => u (y, s)) t|) :\n    MeasureTheory.Measure.map\n        (fun z : Y × ℝ => CriticalEmbedding.NewBatch06.spectralRatio (u z) 4)\n        ((μ.prod MeasureTheory.volume).restrict (B ×ˢ Set.Icc lo hi)) ≤\n      (μ B * (ENNReal.ofReal (α / (1 + U) ^ 3))⁻¹) • MeasureTheory.volume\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "new_native_result": null
+    },
+    {
+      "node": "J6d",
+      "source": {
+        "bytes": 3179,
+        "git_blob": "488b6003b4e3cbf5557e2d09ba7306b17422ad5b",
+        "sha256": "be2c2eebb3384799541071efc5f9a896001aab687f2e7e94dc23f36046a4ce5f"
+      },
+      "query": {
+        "bytes": 4326,
+        "git_blob": "2206c5acf13be92a6793d7842082dcebe1d9a9d3",
+        "sha256": "a38f20e5f75ac470c8b8759874bb8ccb7f3c3d1b276e6d0085afc18c8bddfeac"
+      },
+      "frozen_head": {
+        "bytes": 957,
+        "git_blob": "3d192345da4d8c007f3cb8593d4a6af44b017d72",
+        "sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9"
+      },
+      "same_body": {
+        "bytes": 2222,
+        "git_blob": "61a3baa796bd00cc59d725d5ada4d6c3fa557572",
+        "sha256": "e947cd3b3a138347c6f7808ddfbb8ff98f4e736b3b09fac12a0f26b3457d845b"
+      },
+      "unique_forward_reverse": true,
+      "full_header": "import CriticalEmbedding.ThirdBatch10.IntegerCarrierJets\n\nopen scoped BigOperators\n\nnamespace CriticalEmbedding.ThirdBatch10\n\nexample {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (m : ι →₀ ℤ) (φ : ι → E → ℝ) (wavelength : ι → ℝ)\n    {w H : ℝ} (hw : 0 < w) (hH : 0 ≤ H)\n    (hfast : ∀ l ∈ m.support, w ≤ wavelength l)\n    (hm : (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4) (x y : E)\n    (hφ : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support, ContDiffAt ℝ 2 (φ l) z)\n    (hjet : ∀ z ∈ segment ℝ x y, ∀ l ∈ m.support,\n      ‖iteratedFDeriv ℝ 2 (φ l) z‖ ≤ H) :\n    let a : E → ℂ := fun z => Complex.exp (Complex.I *\n      ((∑ l ∈ m.support, (m l : ℝ) * φ l z / wavelength l : ℝ) : ℂ))\n    let κ : E → (E →L[ℝ] ℂ) := fun z =>\n      (-Complex.I * (w : ℂ) * (a z)⁻¹) • fderiv ℝ a z\n    ‖κ y - κ x‖ ≤ (4 * H) * dist y x\n\nend CriticalEmbedding.ThirdBatch10\n",
+      "new_native_result": null
+    }
+  ],
+  "frozen_repair_policy": "Same original imports, mathematical binders and propositions, exactly one changed proof line in each source and its identical-body private replay; no new assumption, sorry/admit, custom axiom, linter suppression or alternate proof route. V2/V1 archived originals remain unchanged.",
+  "old_roster": {
+    "ref": "8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91",
+    "path": "CriticalEmbedding/ThirdBatch10/verification/j6-native-plain-inputs-01/TB10FrozenCandidateNativeRequestRoster.json",
+    "bytes": 42289,
+    "git_blob": "7de33e45fc714639473c9ff0494a3de75cce53a4"
+  },
+  "strict_profile_request": {
+    "Issue2": 7475455068,
+    "identity": {
+      "bytes": 2081,
+      "git_blob": "9fd8f0af9a32d2a5c2f1903ddd39ab513af54ceb",
+      "sha256": "f4f011bc6e58575363d14ee8c1fd37290ad5820102fdabc5786c6d668c9ee6e0"
+    },
+    "new_protocol_fields_confirmed": false,
+    "execution_requested": false
+  },
+  "next": "After actual complete publication PRE/CAS/POST, submit the exact new C2 and J6d inputs to the already established Issue2 service. Keep existing frozen strict gates and only mark commands actually returned. Proceed to the existing C3/C4/C5/A1 and same-window main-chain consumers; do not create more peripheral nodes.",
+  "accepted_own_public_theorems": 2,
+  "accepted_own_anonymous_consumers": 4,
+  "new_complete_own_acceptances": 0,
+  "Theorem1": "OPEN",
+  "legacy_runtime": "No local Lean/Lake or old-domain lock operation by this window; old A1 termination/release unobserved.",
+  "publication": "Candidate content only; actual root and independent PRE/POST will be recorded after those actions, not preclaimed."
+}

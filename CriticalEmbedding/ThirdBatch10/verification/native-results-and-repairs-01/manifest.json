@@ -1,0 +1,108 @@
+{
+  "schema": "tb10-native-results-and-repairs-packet-v1",
+  "source_base": "f270230d5d4033b7804717978c0ec4ee14e614b0",
+  "scope": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/",
+  "modified": "CriticalEmbedding/ThirdBatch10/README.md",
+  "status": "SOURCE_REPAIRS_IMPLEMENTED_UNCOMPILED; ACTUAL_PRIOR_NATIVE_RESULTS_RETAINED_WITH_LIMITS",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/c2/SpectralRatioMeasureCheck.lean.txt",
+      "bytes": 4514,
+      "git_blob": "f940a6440c3da64d66e5b4b1a9af13bffa5e653c",
+      "sha256": "deadf68c426ddceb79e679500e38ef6d39e24d322625b47e727badbd27673ec2"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/c2/RatioNativeVerification.lean.txt",
+      "bytes": 5620,
+      "git_blob": "5d5199c7287a081f8b083e7bd8af7250a0b18177",
+      "sha256": "4526928c1510d409a99ad031c513bdae4c8ce3e592a26be3ac0ec83c398ac294"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/c2/repair-map.json",
+      "bytes": 4435,
+      "git_blob": "9a1d7afa8ee2566f3f15b917c7297724a8984427",
+      "sha256": "670cdcb00a940153ecaef9cc133873b64963f695787eff8bfbbbe31609c6e74b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/IntegerCarrierSegmentCheck.lean.txt",
+      "bytes": 3179,
+      "git_blob": "488b6003b4e3cbf5557e2d09ba7306b17422ad5b",
+      "sha256": "be2c2eebb3384799541071efc5f9a896001aab687f2e7e94dc23f36046a4ce5f"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/CarrierSegmentNativeVerification.lean.txt",
+      "bytes": 4326,
+      "git_blob": "2206c5acf13be92a6793d7842082dcebe1d9a9d3",
+      "sha256": "a38f20e5f75ac470c8b8759874bb8ccb7f3c3d1b276e6d0085afc18c8bddfeac"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/repair-map.json",
+      "bytes": 3732,
+      "git_blob": "9574218e933a7c87f28c4a546d37e720a22ed406",
+      "sha256": "1ceb6f05131dd8f9d52e5f6442e339b558dbc20da52a42c7e9496055fe4c9ba8"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/c2/independent-review.md",
+      "bytes": 2379,
+      "git_blob": "37de9c05316271fcce7c7983ebdbca52c127d5a3",
+      "sha256": "fc869e51989b5bc20b2ea8c5a8c52a793560bd747138eda3381fc462098b7f76"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/j6d/independent-review.md",
+      "bytes": 1726,
+      "git_blob": "0c9ef2cb4bc91dfe5a458cb47c678d210c7bb909",
+      "sha256": "79abc5fd8856e2ea2b74d92f33b5ab4374cc611c2105c1d325216b9b70866d3e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/native-originals.json",
+      "bytes": 54135,
+      "git_blob": "959539c5c1ac148a0cc1e694500e7516396af9cc",
+      "sha256": "938341a941dc1894e8df5708bfbea40ba652eb6e5c19e97b4551c09092eb3783"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/independent-native-reviews.json",
+      "bytes": 7426,
+      "git_blob": "4035e97afc27f172e97442a753329101e15f4c3d",
+      "sha256": "f842c9a6e715328840c1800872e874f751a217afd9b35d52c92403ae0d02d556"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/completed-phase1-reviews.json",
+      "bytes": 29734,
+      "git_blob": "003e67c9824d9e3df5ad4fde9d4e477d7fe62de1",
+      "sha256": "117f16df7bdc8fba038fe2ce8dbe837effc35cd0d80f7d9223a32343e5993a47"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/native-root-review.json",
+      "bytes": 28377,
+      "git_blob": "c799ac487d94f29e65bc5fdc091869cf5067cdea",
+      "sha256": "20553d6054cd34fd399c3c8b2dbe951455bbde03cf6809ffc1f8053557bcd7e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/coordination-readback.json",
+      "bytes": 39631,
+      "git_blob": "28796c2538f8de22e06ef4b5f1197a0d265806ae",
+      "sha256": "397acc1f3d76e52a4bdb1d926ad45b86ab64d2dc4718103a2ab79836f909fdd7"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/verification/native-results-and-repairs-01/README.md",
+      "bytes": 3275,
+      "git_blob": "b3892204c96c1690d8db33da6bb7b3d907be71c8",
+      "sha256": "2eabd36012aba49f1fd5a3a60812ee77d4d0155cc702063c8975b81704c4dd80"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch10/README.md",
+      "bytes": 43900,
+      "git_blob": "c8336921244d4f125108695c7d0831dec24fd2ca",
+      "sha256": "856fd3ef915d3aabf029224b24b8c7e276e6b308ac472238c2a0d64fdc6dce8f"
+    }
+  ],
+  "original_native_records": 8,
+  "original_native_bytes": 49712,
+  "completed_source_review_records": 7,
+  "completed_source_review_bytes": 27296,
+  "old_owned_leaves": 380,
+  "canonical_lean_changes": 0,
+  "new_claims": 0,
+  "new_complete_acceptances": 0,
+  "Theorem1": "OPEN"
+}

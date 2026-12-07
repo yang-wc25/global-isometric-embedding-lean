@@ -1,0 +1,99 @@
+{
+  "classification": "IMPLEMENTED_UNCOMPILED",
+  "repo": "yang-wc25/global-isometric-embedding-lean",
+  "previous_selected_ref": "8e15fd0d4fdb94e6dd59755ab87b05a43d4b7b91",
+  "request": 7475228511,
+  "result": 7475411923,
+  "result_ref": "ff29153d25eee448cd696dfc755a65e2baf6eba9",
+  "raw": [
+    {
+      "path": "runs/20261207-074708-c7475228511/receipt.json",
+      "bytes": 3118,
+      "git": "8658df39ada839a764e43ffb037ce9dee0c9e10d",
+      "sha256": "3ee62992f5cd6dc45f421c6e071217a4a3e1af14e04542415a4c4bea322432dd"
+    },
+    {
+      "path": "runs/20261207-074708-c7475228511/build.log",
+      "bytes": 5142,
+      "git": "0c8d19f295123e538e954c717ded7045bab2cf89",
+      "sha256": "9caeec9355410230dbd448c8cbb939c15dfaeeb17b5c2e440a9d41ba04b865ab"
+    }
+  ],
+  "native_observation": "Previous canonical target exit 1 (10.13 s) and previous copied query exit 1 (5.53 s). Both line 57:22 explicit x inferred of expected type Type; line 57:5 missing AddCommMonoid Type from same application. IntegerCarrierJets Built, 3.5 s. Previous private replay recovered with sorryAx; this gives no acceptance. Candidate 02 has no native invocation or result.",
+  "fixed_mathlib": {
+    "ref": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "files": [
+      {
+        "path": "Mathlib/Analysis/Convex/Basic.lean",
+        "lines": "31, 133–167",
+        "bytes": 26770,
+        "git": "3ec032ad14328c6af4e09488e89d09399f7e9f54",
+        "sha256": "23adab3fa5d0b6a11c989d4b4d335e57378dbb9af4b2a12e71139cbb3c293d1b"
+      },
+      {
+        "path": "Mathlib/Analysis/Convex/Segment.lean",
+        "lines": "99–105",
+        "bytes": 28909,
+        "git": "41de9f64c36900bf64f9ec051d82bf6f62ce21fb",
+        "sha256": "22d4b7f2a54250bca0573f85965e72d4be49f01a6d281585d55bd3db412131dc"
+      },
+      {
+        "path": "Mathlib/Analysis/Calculus/MeanValue.lean",
+        "lines": "500–502",
+        "bytes": 47783,
+        "git": "7004c9f6d2bf12928f02be9ee35a814aed17e254",
+        "sha256": "0f10e5afeb80809192b023486b09e98939d0a6bd0920ab3882bddb41a715d947"
+      }
+    ]
+  },
+  "edit": {
+    "line": 57,
+    "occurrences_per_file": 1,
+    "old": "(convex_segment ℝ x y)",
+    "replacement": "(convex_segment (𝕜 := ℝ) x y)",
+    "reverse": "Replace replacement by old exactly once in each file."
+  },
+  "files": [
+    {
+      "file": "IntegerCarrierSegmentCheck.lean.txt",
+      "previous": {
+        "bytes": 3169,
+        "git": "f7652399472e924c84a3d0a1b29df3a43cdac85f",
+        "sha256": "1f095066b0c04ef002a5e60b168f7bbc3b4e949796c91fc5721c820a93608779"
+      },
+      "repaired": {
+        "bytes": 3179,
+        "git": "488b6003b4e3cbf5557e2d09ba7306b17422ad5b",
+        "sha256": "be2c2eebb3384799541071efc5f9a896001aab687f2e7e94dc23f36046a4ce5f"
+      }
+    },
+    {
+      "file": "CarrierSegmentNativeVerification.lean.txt",
+      "previous": {
+        "bytes": 4316,
+        "git": "4b4aa6652e507e962f2478bdeaffc21fe4cab76f",
+        "sha256": "c19d9521d26da1673e1038c51decdf8f91058a0e08aa04f538a16b88a009fdb6"
+      },
+      "repaired": {
+        "bytes": 4326,
+        "git": "2206c5acf13be92a6793d7842082dcebe1d9a9d3",
+        "sha256": "a38f20e5f75ac470c8b8759874bb8ccb7f3c3d1b276e6d0085afc18c8bddfeac"
+      }
+    }
+  ],
+  "header": {
+    "bytes": 957,
+    "git": "3d192345da4d8c007f3cb8593d4a6af44b017d72",
+    "sha256": "f041068565f194c9545458ba96c45842400b392cd2a71bfdd7fef68769c6fda9"
+  },
+  "source_delete_utf8_range_zero_based_half_open_to_recover_header": [
+    920,
+    3142
+  ],
+  "source_proof_in_query_exact_occurrences": 1,
+  "body": {
+    "bytes": 2222,
+    "git": "61a3baa796bd00cc59d725d5ada4d6c3fa557572",
+    "sha256": "e947cd3b3a138347c6f7808ddfbb8ff98f4e736b3b09fac12a0f26b3457d845b"
+  }
+}
