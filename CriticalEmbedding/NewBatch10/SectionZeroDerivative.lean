@@ -4,6 +4,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Instances.Sign
 
 /-! # Trivialization independence of the derivative at a zero of a section -/
 
@@ -409,5 +412,160 @@ theorem relativeKernelIndex_properties (b : Module.Basis (Fin n) ℝ V)
       · rw [sign_pos ha', sign_pos h₁]
       · rw [sign_neg ha', sign_neg h₁]
     simp only [relativeKernelIndex, relativeZeroIndex, hcollar, sign_mul, hs, SignType.coe_mul]
+
+end CriticalEmbedding.NewBatch10
+
+namespace CriticalEmbedding.NewBatch10
+
+variable {n : ℕ} {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+private noncomputable def relativeKernelCovector (b : Module.Basis (Fin n) ℝ V) (τ : ℝ × V) :
+    ℝ × V →ₗ[ℝ] ℝ :=
+  τ.1 • LinearMap.fst ℝ ℝ V +
+    ∑ j, b.coord j τ.2 • ((b.coord j).comp (LinearMap.snd ℝ ℝ V))
+
+private theorem relativeKernelCovector_apply (b : Module.Basis (Fin n) ℝ V) (τ q : ℝ × V) :
+    relativeKernelCovector b τ q = τ.1 * q.1 + ∑ j, b.coord j τ.2 * b.coord j q.2 := by
+  simp only [relativeKernelCovector, LinearMap.add_apply, LinearMap.sum_apply,
+    LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.fst_apply, LinearMap.snd_apply,
+    smul_eq_mul]
+
+private theorem relativeKernelCovector_symm (b : Module.Basis (Fin n) ℝ V) (p q : ℝ × V) :
+    relativeKernelCovector b p q = relativeKernelCovector b q p := by
+  simp only [relativeKernelCovector_apply]
+  exact congrArg₂ (· + ·) (mul_comm _ _) (Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _)
+
+private theorem relativeKernelCovector_pos (b : Module.Basis (Fin n) ℝ V)
+    (τ : ℝ × V) (hτ : τ ≠ 0) : 0 < relativeKernelCovector b τ τ := by
+  classical
+  rw [relativeKernelCovector_apply]
+  by_cases ht : τ.1 = 0
+  · have hx : τ.2 ≠ 0 := fun hx ↦ hτ (Prod.ext ht hx)
+    have hn : ∃ j, b.coord j τ.2 ≠ 0 := by
+      by_contra! hz
+      exact hx (b.forall_coord_eq_zero_iff.mp hz)
+    obtain ⟨j, hj⟩ := hn
+    rw [ht, zero_mul, zero_add]
+    exact Finset.sum_pos' (fun k _ ↦ mul_self_nonneg _) ⟨j, Finset.mem_univ j, mul_self_pos.mpr hj⟩
+  · exact add_pos_of_pos_of_nonneg (mul_self_pos.mpr ht)
+      (Finset.sum_nonneg fun k _ ↦ mul_self_nonneg _)
+
+/-- Integer orientation of a kernel direction, computed from its time and material
+coordinates in the same basis as the two spatial column blocks. -/
+noncomputable def relativeKernelOrientation (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (τ : ℝ × V) : ℤ :=
+  relativeKernelIndex b A L (relativeKernelCovector b τ)
+
+/-- A nonzero regular kernel direction selects a basis-independent sign. Scaling
+the direction multiplies the index by the scalar's sign, including at zero. -/
+theorem relativeKernelOrientation_properties (b : Module.Basis (Fin n) ℝ V)
+    (A : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (τ : ℝ × V)
+    (hL : L.range = A.rangeᗮ) (hk : L τ = 0) (hτ : τ ≠ 0) :
+    (relativeKernelOrientation b A L τ = 1 ∨ relativeKernelOrientation b A L τ = -1) ∧
+    (∀ b' : Module.Basis (Fin n) ℝ V,
+      relativeKernelOrientation b' A L τ = relativeKernelOrientation b A L τ) ∧
+    (∀ a : ℝ, relativeKernelOrientation b A L (a • τ) =
+      (SignType.sign a : ℤ) * relativeKernelOrientation b A L τ) ∧
+    (∀ ell : ℝ × V →ₗ[ℝ] ℝ, 0 < ell τ →
+      relativeKernelIndex b A L ell = relativeKernelOrientation b A L τ) ∧
+    (∀ B : V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)), (∀ q : ℝ × V, L q = B q.2) →
+      ∀ a : ℝ, τ = (a, 0) →
+        relativeKernelOrientation b A L τ = (SignType.sign a : ℤ) * relativeZeroIndex b A B) := by
+  let D := relativeKernelCovector b τ
+  have hpos : 0 < D τ := relativeKernelCovector_pos b τ hτ
+  obtain ⟨_, hsign, _, hratio, hcollar⟩ := relativeKernelIndex_properties b A L D τ hL hk hpos
+  refine ⟨hsign, ?_, ?_, ?_, ?_⟩
+  · intro b'
+    let D' := relativeKernelCovector b' τ
+    have hp' : 0 < D' τ := relativeKernelCovector_pos b' τ hτ
+    have hchange := (relativeKernelIndex_properties b A L D' τ hL hk hp').2.2.1 b'
+    exact hchange.2.trans ((hratio D').2.1 hp')
+  · intro a
+    let D' := relativeKernelCovector b (a • τ)
+    have heval : D' τ = a * D τ := by
+      calc
+        D' τ = D (a • τ) := relativeKernelCovector_symm b (a • τ) τ
+        _ = a • D τ := D.map_smul a τ
+        _ = a * D τ := rfl
+    have hdet : relativeKernelDet b A L D' = a * relativeKernelDet b A L D := by
+      rw [(hratio D').1, heval, mul_div_cancel_right₀ _ hpos.ne']
+    change (SignType.sign (relativeKernelDet b A L D') : ℤ) =
+      (SignType.sign a : ℤ) * (SignType.sign (relativeKernelDet b A L D) : ℤ)
+    rw [hdet, sign_mul, SignType.coe_mul]
+  · exact fun ell h ↦ (hratio ell).2.1 h
+  · exact fun B hB a ha ↦ (hcollar B hB).2 a ha
+
+/-- For a fixed material basis, continuity of the time and material columns and of the
+kernel direction's coordinates makes the integer orientation constant on each preconnected set. -/
+theorem relativeKernelOrientation_continuous {X : Type*} [TopologicalSpace X]
+    (b : Module.Basis (Fin n) ℝ V)
+    (A : X → V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n)))
+    (L : X → ℝ × V →ₗ[ℝ] EuclideanSpace ℝ (Fin (2 * n))) (τ : X → ℝ × V)
+    (hτt : Continuous (fun x ↦ (τ x).1))
+    (hτu : ∀ j, Continuous (fun x ↦ b.coord j (τ x).2))
+    (hLt : Continuous (fun x ↦ L x (1, 0)))
+    (hA : ∀ j, Continuous (fun x ↦ A x (b j)))
+    (hLu : ∀ j, Continuous (fun x ↦ L x (0, b j)))
+    (hr : ∀ x, (L x).range = (A x).rangeᗮ)
+    (hk : ∀ x, L x (τ x) = 0) (hτ : ∀ x, τ x ≠ 0) :
+    Continuous (fun x ↦ relativeKernelOrientation b (A x) (L x) (τ x)) ∧
+    ∀ s : Set X, IsPreconnected s → ∀ x ∈ s, ∀ y ∈ s,
+      relativeKernelOrientation b (A x) (L x) (τ x) =
+        relativeKernelOrientation b (A y) (L y) (τ y) := by
+  classical
+  let ell (x : X) := relativeKernelCovector b (τ x)
+  have hcov (q : ℝ × V) : Continuous (fun x ↦ ell x q) := by
+    simp only [ell, relativeKernelCovector_apply]
+    exact (hτt.mul continuous_const).add
+      (continuous_finsetSum _ fun j _ ↦ (hτu j).mul continuous_const)
+  let time := Module.Basis.singleton Unit ℝ
+  let src := time.prod (b.prod b)
+  let dst := time.prod (relativeKernelAmbientBasis n)
+  let T (x : X) := relativeKernelMap (A x) (L x) (ell x)
+  let Mat (x : X) := LinearMap.toMatrix src dst (T x)
+  have hcol (j : Unit ⊕ (Fin n ⊕ Fin n)) : Continuous (fun x ↦ T x (src j)) := by
+    cases j with
+    | inl j =>
+      cases j
+      have es : src (Sum.inl ()) = ((1 : ℝ), ((0 : V), (0 : V))) := by
+        simp [src, time, Module.Basis.prod_apply] <;> rfl
+      rw [es]
+      change Continuous (fun x ↦ (ell x (1, 0), A x 0 + L x (1, 0)))
+      simpa only [map_zero, zero_add] using (hcov (1, 0)).prodMk hLt
+    | inr j =>
+      cases j with
+      | inl j =>
+        have es : src (Sum.inr (Sum.inl j)) = ((0 : ℝ), (b j, (0 : V))) := by
+          simp [src, Module.Basis.prod_apply] <;> rfl
+        rw [es]
+        change Continuous (fun x ↦ (ell x (0, 0), A x (b j) + L x ((0 : ℝ), (0 : V))))
+        have hz (x : X) : L x ((0 : ℝ), (0 : V)) = 0 := (L x).map_zero
+        simpa only [hz, add_zero] using (hcov (0, 0)).prodMk (hA j)
+      | inr j =>
+        have es : src (Sum.inr (Sum.inr j)) = ((0 : ℝ), ((0 : V), b j)) := by
+          simp [src, Module.Basis.prod_apply] <;> rfl
+        rw [es]
+        change Continuous (fun x ↦ (ell x (0, b j), A x 0 + L x (0, b j)))
+        simpa only [map_zero, zero_add] using (hcov (0, b j)).prodMk (hLu j)
+  have hM : Continuous Mat := by
+    apply continuous_matrix
+    intro i j
+    simp only [Mat, LinearMap.toMatrix_apply]
+    exact (dst.coord i).continuous_of_finiteDimensional.comp (hcol j)
+  let d (x : X) := relativeKernelDet b (A x) (L x) (ell x)
+  have hd : Continuous d := hM.matrix_det
+  have hne (x : X) : d x ≠ 0 :=
+    (relativeKernelIndex_properties b (A x) (L x) (ell x) (τ x) (hr x) (hk x)
+      (relativeKernelCovector_pos b (τ x) (hτ x))).1
+  have hsign : Continuous (fun x : X ↦ SignType.sign (d x)) :=
+    continuous_iff_continuousAt.mpr fun x ↦
+      (continuousAt_sign_of_ne_zero (hne x)).comp hd.continuousAt
+  have hcast : Continuous (fun v : SignType ↦ (v : ℤ)) := continuous_of_discreteTopology
+  refine ⟨hcast.comp hsign, ?_⟩
+  intro s hs x hx y hy
+  have hsingle := (hs.image (fun z : X ↦ SignType.sign (d z)) hsign.continuousOn).subsingleton
+  exact congrArg (fun v : SignType ↦ (v : ℤ)) (hsingle ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩)
 
 end CriticalEmbedding.NewBatch10
