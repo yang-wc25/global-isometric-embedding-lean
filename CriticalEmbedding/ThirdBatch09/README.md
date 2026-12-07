@@ -939,29 +939,136 @@ Only the sampling bounds are restricted; smoothness stays on D.domain.
 The actual target is smoothed pair.2, not the incoming D_in. Any separate
 B stress reader and its later cutoff price retain their own identities.
 
-The existing growing constructor also has the following unit-intensity
-specialization, conditional on its genuine original raw inputs:
+The original growing constructor supplies unit intensity at the actual
+menu production point. This caller fragment is not a compiled theorem.
+It uses the same G, original law, Jacobian and angular weights. Open
+CriticalEmbedding.Endpoint.PrimaryGaussianTransport and GaussianPrimary
+in the C caller that already imports NativePrimaryMaterialFamily; no
+reverse import into MaterialTargetJets is needed.
+
+Suppose that G.menu a is the actual
+angularCenteredNativeMenu (fun θ : Kθ => θ.val) T b A₀ opΩ sb bp plateau.
+The finite slot size and this identity must come from the same construction.
+Let Kx be compact with inside : D.domain ⊆ Kx, and suppose the original
+purchase gives Aparams : A₀.parameters = Icc (0:ℝ) 1 ×ˢ K and
+onK : ∀ θ∈Kθ, ∀ x∈Kx, (θ,x)∈K. The same old damping floor then pays the
+zero-width compact set. No new floor constant or changed mark is needed.
 
 ~~~lean
-let oneT : MeanIntensityField A := fun _ _ _ ↦ 1
-have unitData (a : I) : G.Coefficients a oneT :=
-  G.coefficientsOfGrowing a oneT (T a) (param a) (paramSmooth a) (sameData a)
-    (K a) (compact a) (covers a) (reachesZero a)
-    ((centerCovered a).trans (G.plan a).tube.centers)
-    (fun _ ↦ (1 : ℝ)) contDiff_const (fun _ ↦ rfl)
-    (smoothJac a) (lawWeight a) (smoothWeight a) (sameWeight a)
+let raw : P × (ℝ × X) →
+    PolynomialMark (Fin (G.menu a).size) n (criticalDim n) :=
+  angularNativeMark T b A₀
+have sr : PolynomialMarkSmooth raw :=
+  angularNativeMark_smooth T b A₀ opΩ sb bp
+let K₀ : Set (P × (ℝ × X)) := Kθ ×ˢ ({(0:ℝ)} ×ˢ Kx)
+have floor (p : P × (ℝ × X)) (hp : p ∈ K₀) (y : X) :
+    A₀.dampingFloor*‖y‖^2 ≤ (raw p).damping y y := by
+  rcases p with ⟨θ,d,x⟩
+  rcases hp with ⟨hθ,hd,hx⟩
+  have hd0 : d = 0 := Set.mem_singleton_iff.mp hd
+  subst d
+  change _ ≤ (A₀.mark (physicalMaterialKey T b (θ,((0:ℝ),x)))).damping y y
+  have key0 : physicalMaterialKey T b (θ,((0:ℝ),x)) = ((0:ℝ),(θ,x)) := by
+    simp only [physicalMaterialKey, NativeMaterialBuffer.ratio, zero_mul]
+  rw [key0]
+  exact A₀.coercive _ (by
+    rw [Aparams]
+    exact ⟨⟨le_rfl,zero_le_one⟩,onK θ hθ x hx⟩) y
+let aux := GaussianSourcePlan.angularMenu (G.menu a) raw sr
+  (fun _ => (1:ℝ)) contDiff_const K₀
+  (G.compactAngle.prod (isCompact_singleton.prod hKx))
+  A₀.dampingFloor A₀.positive floor
+have dataId (z : ℝ × X) (_hz : z.2 ∈ D.domain) (θ : Kθ) :
+    (G.menu a).data θ z = aux.mark (id (θ.val,z)) := by
+  change raw (θ.val,z) = weightedGaussianMark 1 (raw (θ.val,z))
+  simp only [weightedGaussianMark, one_mul]
+have placed : D.domain ⊆ (G.plan a).tube.centerWindow := by
+  intro x hx
+  let z : D.domain := ⟨x,hx⟩
+  exact (pol a).active x z (G.labels z a).1 (G.labels z a).2
+    (spatialMaterialName_center G.labels z a)
+exact G.coefficientsOfGrowing a (fun _ _ _ ↦ (1:ℝ)) aux id contDiff_id
+  dataId Kx hKx inside (fun θ hθ x hx ↦ ⟨hθ,by simp,hx⟩)
+  placed (fun _ => (1:ℝ)) contDiff_const (fun _ => rfl)
+  smoothJ wExt smoothW sameW
 ~~~
 
-Here covers is D.domain⊆K a, reachesZero is the actual parameter
-membership on Kθ×{0}×K a, and centerCovered is D.domain⊆G.centers a.
-The cover's compact support has the opposite inclusion and cannot pay
-covers. The exact sameData equality must hold for every real width;
-C68's positive-menu mark identity does include width zero, whereas its
-later wave error estimate has a different positive-width domain.
-Its menu must still be identified with the original G.menu a using the
-actual coefficient labels. Original angular density G.weights and
-G.jacobian are separate from a scalar inside the mark. Their real smooth
-realizations remain caller obligations unless they are actually constant.
+The auxiliary density 1 only identifies the already width-correct raw mark.
+The constructed Coefficients density still equals
+(1 * G.jacobian a x) * wExt (θ,x). It preserves the full angular law and
+all raw fields at every real width, including zero. Its placed proof is
+already in the original energy agreement; D.domain ⊆ G.centers a is not
+an additional requirement. An opaque G with no same-menu identity cannot
+use the change tactic above. For an angle key other than Subtype.val,
+the original smooth parameter extension and its equality on Kθ must be
+supplied; one cannot silently replace that key.
+
+The remaining real inputs are compact coverage of the entire D.domain,
+the same finite menu and material purchase, smoothJ : ContDiff ℝ ∞
+(G.jacobian a), and a full jointly smooth real wExt agreeing with
+(G.weights a x θ : ℝ) for θ∈Kθ and x∈D.domain. The original
+weightsContinuous is only angular continuity at a fixed center, and
+nonzeroJacobian is not a smoothness result. The intensity and mark's own
+scalar weight do not replace the angular density.
+
+If the original native Taylor purchase has retained
+A₀.mark = globalNativeTaylorMark ... and its compact parameter set, a
+shorter alternative passes A₀ and physicalMaterialKey T b directly.
+After the physical key is read, the raw width reduces directly to
+(d / b m) * T.extend b m = d. Rewrite with
+(T.extend_germ b hp).self_of_nhds and
+div_mul_cancel₀ _ (bp _ (T.body_in hp)).ne'.
+This works for every real d and does not require a receiver coordinate.
+It pays the data identity before CenteredGaussianMenu.mark overwrites
+width. Merely citing centered_native_mark would not pay that stronger
+data identity. For the
+ground Fin 1 construction, retain the same menu chosen by
+NativeAngularField.exists_ground_growing_primary: its original result
+already states the raw mark identity for all real widths. Do not apply a
+second independent existence theorem and identify its chosen menu.
+
+The order of local support selection is also unchanged. C71's
+exists_selectedLabelGeometry_of_native_graph requires D.support ⊆ U,
+compact closure U ⊆ O, and the original full menu identities on O before
+the restricted cover and G are supplied. B's physicalGridNormalMean
+later produces support D.support ∩ physicalGridSourceBody; this later
+intersection does not establish the earlier support inclusion.
+The paper first buys finite signed windows and padding, then chooses
+grid/cluster scales inside that padding (r30 2382–2395, 2481–2504,
+2801–2811, 2853–2855, 3036–3079). Its guard term C ζ² q can remain
+nonzero where the partition mask is zero, so the original guard support
+must also stay inside the selected window.
+
+
+The actual center regularity is already present in
+NativeMarkedCell.works.2.1. On the same ball returned by
+exists_original_cell_growing_ground, compose that ContDiffAt proof with
+D.nativeChartJet_smooth. A compact inner center ball can then use
+NativeMaterialBuffer.extend_smooth and extend_germ, preserving the same
+center on the whole compact body. A joint real law-density formula
+smooth on the original material guard can be pulled back by that same
+affine center-angle map and extended once on Kθ × Kx. For uniform
+angle scales, OrdinaryAngularSection.exists_affine_lattice has the
+entire Icc 0 a₀ in its original common compact material window.
+These theorems do not manufacture a missing physical density or
+Jacobian formula.
+
+TB07's accepted exists_installation_chart_domains can supply C71's
+nested sets once the actual support carrier S is already inside the
+common good window W. With e = site.chart i, apply the domain producer
+only as an auxiliary construction to
+(e.symm.restrOpen W hW).symm, whose target is W when W ⊆ e.target.
+Using a Unit atlas and m=0 gives
+S ⊆ patch () ⊆ Kp () ⊆ domain () 0 ⊆ W.
+Set C71's U=patch () and O=domain () 0; closedness of Kp gives
+closure U ⊆ Kp and compact closure U ⊆ O. The actual site chart,
+fields, menu and law stay original. This still requires D.support ⊆ S.
+For an entire grid body of radius R=(sqrt n+1)*gridWidth, an actual
+closedBall center (R+padding) ⊆ W supplies S; if a point within the
+grid chooses the window, 2*R+padding smaller than its good-window
+radius suffices. The producer does not choose a uniform padding for
+all later stages. That thickness must come from the original finite
+material-window purchase.
 
 ## Upstream handoff: PhysicalShapeContinuation's four source locations
 

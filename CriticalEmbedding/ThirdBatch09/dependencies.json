@@ -9,7 +9,7 @@
     "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
   },
   "common_dag_frozen": false,
-  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 now implements eleven exports, including actual finite coefficient tests that purchase the original affine degree-zero geometry before later tensors and widths. Its earlier native run failed in upstream modules before MTJ1 compilation or queries; the expanded source remains unverified. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
+  "proof_status": "Phase 2: 22 earlier canonical nodes retain actual native target and named standard-axiom acceptance. MTJ1 implements fifteen canonical exports, including the actual physical-step tensor price, unit-intensity reuse and original-menu coordinate invariance. C71 consumes that coordinate theorem in its same-menu selected-coefficient producer. The earlier six-export native run failed upstream before MTJ1 compilation or queries; the expanded source remains unverified. Seven unused historical checks remain archived/uncompiled. PrescribedMetricTarget and repository-wide build remain OPEN.",
   "nodes": [
     {
       "id": "T3.09.V1",
@@ -3048,6 +3048,28 @@
           "new_imports": false,
           "new_options": false,
           "old_source_preserved": true
+        },
+        "actual_material_caller": {
+          "checked_ref": "c0e090e32db23a0f248b33e8d9cb252bc654b04f",
+          "status": "Exact uncompiled caller fragment in the existing README, for the original C material construction point; no new wrapper, source import or other-owner edit.",
+          "preferred_reuse": "Use the original growing menu and physicalMaterialKey if its all-real-width native Taylor identity is retained; otherwise reuse existing GaussianSourcePlan.angularMenu with the same angularNativeMark and auxiliary density 1.",
+          "same_objects": "The original G, labels, polynomial data, full real-width mark, law, Jacobian and angular weights. EnergyAgreement.active pays placement.",
+          "compact_purchase": "Same A0.parameters = Icc 0 1 x K and Ktheta x Kx subset K. At width zero physicalMaterialKey reduces to (0,(theta,x)) without division or a new damping constant.",
+          "remaining_inputs": [
+            "Same menu and dependent slot-size identity from the actual construction.",
+            "Compact Kx containing all D.domain and covered by the same purchased material parameters.",
+            "Actual globally smooth G.jacobian and a jointly smooth real representative of the original angular weights.",
+            "Any nontrivial original angular key needs its own smooth parameter extension and same-key identity."
+          ],
+          "placement_and_support": "Choose original D.support inside the signed window before selecting the restricted cover/G; B's later support intersection cannot pay this earlier input.",
+          "source_paths": [
+            "CriticalEmbedding/Endpoint/NativePrimaryMaterialFamily.lean",
+            "CriticalEmbedding/Endpoint/AngularGaussianSourceRows.lean",
+            "CriticalEmbedding/Endpoint/SpatialMaterialRows.lean",
+            "CriticalEmbedding/Endpoint/NativeAngularGround.lean"
+          ],
+          "actual_local_regularity": "NativeMarkedCell.works.2.1, composed with D.nativeChartJet_smooth on the same original cell ball, supplies the true moving center. Existing NativeMaterialBuffer extends it with the same germ on a compact inner body. Joint physical density and Jacobian formulas remain required.",
+          "existing_window_producer": "TB07 exists_installation_chart_domains on the auxiliary restriction of the same chart to the actual good window W gives U, compact closure U and O with closure U subset O subset W. Input D.support subset S subset W and the original finite-window padding are still required; no new window wrapper."
         }
       },
       "latest_import_blocker_source_check": {
