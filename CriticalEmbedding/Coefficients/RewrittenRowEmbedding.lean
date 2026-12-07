@@ -51,7 +51,7 @@ theorem tableFirst_embedding (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en : 
     rcases v with (l | (p | ((k | t) | z))) | u <;>
     simp [ambientName,vertexEmbedding,oldVertexEmbedding,isolateEmbedding,edgeEmbedding,wholeEdge,
       keptScale,tableFirst,old,fallback,oldReading,expandName,namedFirst,elementaryCoordinate,
-      Function.Embedding.sumMap,Subtype.ext_iff]
+      Function.Embedding.sumMap,Subtype.ext_iff] <;> rfl
 
 /-- No square in the embedded list sees an omitted elementary vertex.
 This includes the deleted line itself and the extra slots belonging to
@@ -70,6 +70,7 @@ theorem tableFirst_zero_outside (layout : Fin 2 → Layout (Fin (m+12)) Q T) (en
     rcases j with (a | (e | (i | f))) | ⟨a,j⟩ <;>
       simp [ambientName,edgeEmbedding,wholeEdge,tableFirst,old,fallback,oldReading,expandName,namedFirst,
         elementaryCoordinate,hi,Function.Embedding.sumMap]
+    exact hi e.val.1
   · exact (hv ⟨.inl (.inr (.inl p)),rfl⟩).elim
   · exact (hv ⟨.inl (.inr (.inr (.inl (.inl k)))),rfl⟩).elim
   · have hout : some t.val.1 ≠ o := fun h => hv ⟨.inl (.inr (.inr (.inl (.inr ⟨t,h⟩)))),rfl⟩
@@ -203,7 +204,8 @@ theorem kernel_finrank_le (f : B ↪ V) (P : Matrix K V ℝ) (X Y : Matrix B B �
   intro a b he
   apply Subtype.ext
   funext i
-  have hi := congrArg (fun z => (z : V → ℝ) (f i)) he
+  have underlying := congrArg Subtype.val he
+  have hi := congrFun underlying (f i)
   change (selection f).mulVec a.val (f i) = (selection f).mulVec b.val (f i) at hi
   simpa only [selection_vec_inside] using hi
 

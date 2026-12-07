@@ -117,9 +117,12 @@ theorem recipe_eq_restricted (e : (Fin a ⊕ Fin d) ≃ Fin n) (graph : X → Co
       MaterialDirection.restrictedInitial T (MaterialDirection.withReserve C (reserveFirst saved z)) := by
   dsimp only
   rw [MaterialDirection.restrictedInitial_withReserve]
-  congr 1
-  funext i l
-  exact (MaterialDirection.restricted_square _ _ l).symm
+  let T := Matrix.of (graphPlane e graph z.1)
+  let C := fun i => MaterialDirection.ordinaryRow (realCoefficientSlice n (specialFirst weights z i))
+  have hblock : specialBlock e graph weights z = MaterialDirection.restrictedInitial T C := by
+    funext i l
+    exact (MaterialDirection.restricted_square T (realCoefficientSlice n (specialFirst weights z i)) l).symm
+  exact congrArg (fun block => appendOrdinary block T (fun j => realCoefficientSlice n (reserveFirst saved z j))) hblock
 
 end Material
 
@@ -181,6 +184,8 @@ theorem affine_readers (A : FiniteJetAtlas I M)
   have hs' := (sp.hasFDerivAt.comp z.1 hsec).fderiv
   change fderiv ℝ (fun t => sp (raw (t,point))) z.1 t = 0 at hspec
   change fderiv ℝ (fun t => ord (raw (t,point))) z.1 t = w at hord
+  change fderiv ℝ (ord ∘ raw ∘ (fun t => (t,point))) z.1 t = w at hord
+  change fderiv ℝ (sp ∘ raw ∘ (fun t => (t,point))) z.1 t = 0 at hspec
   rw [ho] at hord
   rw [hs'] at hspec
   have he' := hD.hasFDerivAt.comp z ev.hasFDerivAt

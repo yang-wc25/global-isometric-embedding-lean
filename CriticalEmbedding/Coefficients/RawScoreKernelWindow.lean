@@ -22,7 +22,7 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients
 
-open Set Matrix Function MeasureTheory Module Manifold Continuation
+open Set Matrix Function MeasureTheory Module Manifold Continuation CriticalEmbedding.Incidence
 open scoped BigOperators Classical ContDiff Topology AtlasParameterInstances
 
 section ActualBudget
@@ -117,7 +117,11 @@ theorem isOpen_scoreTransposeKernelBound {Z : Type*} [TopologicalSpace Z]
     simpa [Matrix.rank_transpose, Module.finrank_pi] using h
   apply isOpen_iff_mem_nhds.mpr
   intro z hz
-  have hr : k ≤ (S z).rank := by have hc := count z; dsimp [k]; omega
+  change Module.finrank ℝ (S z).transpose.mulVecLin.ker ≤ loss at hz
+  have hr : k ≤ (S z).rank := by
+    have hc := count z
+    change Fintype.card A-loss ≤ (S z).rank
+    omega
   obtain ⟨i,j,hij⟩ := existsRectangularMinorOfLE (S z) hr
   have hs : Continuous S := continuous_pi fun i => continuous_pi fun j => hS i j
   have hopen : IsOpen {y | ((S y).submatrix i j).det ≠ 0} :=

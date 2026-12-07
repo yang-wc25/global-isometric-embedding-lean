@@ -108,32 +108,39 @@ def markInclusion : C(SM,LG) :=
   ⟨fun a => ⟨(f a.val.1,a.val.2),a.property⟩,
     (((cf.comp (continuous_fst.comp continuous_subtype_val)).prodMk (continuous_snd.comp continuous_subtype_val))).subtype_mk _⟩
 
-/-- Reassociation of the two actual fiber products. This commutes
-strictly with forgetting the small base point. -/
-def composePullback : SM ≃ₜ PullbackTotal T f where
-  toFun a := ⟨(a.val.1,e (markInclusion f cf P μ a)),by
-    change f a.val.1=T.proj (e (markInclusion f cf P μ a))
-    exact (proj (markInclusion f cf P μ a)).symm⟩
-  invFun a := by
-    let v := e.symm a.val.2
-    have q : v.val.1=f a.val.1 := (proj v).symm.trans ((congrArg T.proj (e.apply_symm_apply a.val.2)).trans a.property.symm)
-    exact ⟨(a.val.1,v.val.2),(congrArg μ q.symm).trans v.property⟩
-  left_inv a := by
-    refine Subtype.ext (Prod.ext ?_ ?_)
-    · rfl
-    · change (e.symm (e (markInclusion f cf P μ a))).val.2=a.val.2
-      exact congrArg (fun v : LG => v.val.2) (e.symm_apply_apply (markInclusion f cf P μ a))
-  right_inv a := by
-    refine Subtype.ext (Prod.ext rfl ?_)
-    apply e.symm.injective
-    rw [e.symm_apply_apply]
-    apply Subtype.ext
-    exact Prod.ext (a.property.trans ((congrArg T.proj (e.apply_symm_apply a.val.2)).symm.trans (proj _))) rfl
-  continuous_toFun := ((continuous_fst.comp continuous_subtype_val).prodMk
-    (e.continuous.comp (markInclusion f cf P μ).continuous)).subtype_mk _
-  continuous_invFun := ((continuous_fst.comp continuous_subtype_val).prodMk
-    ((continuous_snd.comp continuous_subtype_val).comp (e.symm.continuous.comp
-      (continuous_snd.comp continuous_subtype_val)))).subtype_mk _
+private def composeTo (a : SM) : PullbackTotal T f :=
+  ⟨(a.val.1,e (markInclusion f cf P μ a)),(proj (markInclusion f cf P μ a)).symm⟩
+
+private def composeFrom (a : PullbackTotal T f) : SM :=
+  let v := e.symm a.val.2
+  let base : v.val.1=f a.val.1 :=
+    (proj v).symm.trans ((congrArg T.proj (e.apply_symm_apply a.val.2)).trans a.property.symm)
+  ⟨(a.val.1,v.val.2),(congrArg μ base.symm).trans v.property⟩
+
+local notation "toP" => composeTo T f cf P μ e proj
+local notation "fromP" => composeFrom T f P μ e proj
+
+private theorem compose_left (a : SM) : fromP (toP a)=a :=
+  Subtype.ext (Prod.ext rfl (congrArg (fun v : LG => v.val.2) (e.symm_apply_apply (markInclusion f cf P μ a))))
+
+private theorem compose_right (a : PullbackTotal T f) : toP (fromP a)=a := by
+  have base : f a.val.1=(e.symm a.val.2).val.1 :=
+    a.property.trans ((congrArg T.proj (e.apply_symm_apply a.val.2)).symm.trans (proj (e.symm a.val.2)))
+  have inv : markInclusion f cf P μ (fromP a)=e.symm a.val.2 := Subtype.ext (Prod.ext base rfl)
+  exact Subtype.ext (Prod.ext rfl ((congrArg e inv).trans (e.apply_symm_apply a.val.2)))
+
+/-- Reassociation of the two actual fiber products. Both directions
+preserve the original orientation point. -/
+def composePullback : SM ≃ₜ PullbackTotal T f :=
+  { toFun := toP
+    invFun := fromP
+    left_inv := compose_left T f cf P μ e proj
+    right_inv := compose_right T f cf P μ e proj
+    continuous_toFun := ((continuous_fst.comp continuous_subtype_val).prodMk
+      (e.continuous.comp (markInclusion f cf P μ).continuous)).subtype_mk _
+    continuous_invFun := ((continuous_fst.comp continuous_subtype_val).prodMk
+      ((continuous_snd.comp continuous_subtype_val).comp (e.symm.continuous.comp
+        (continuous_snd.comp continuous_subtype_val)))).subtype_mk _ }
 
 def littleEquiv : SM ≃ₜ (U).Total :=
   (composePullback T f cf P μ e proj).trans (restrictedEquiv T f cf g).symm

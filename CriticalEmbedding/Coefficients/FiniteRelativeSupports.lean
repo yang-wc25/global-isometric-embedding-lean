@@ -29,17 +29,20 @@ theorem finiteUnion_mono (U : J → Set X) {F G : Finset J} (h : F⊆G) : finite
 
 theorem finiteUnion_open (U : J → Set X) (hU : ∀ j,IsOpen (U j)) (F : Finset J) :
     IsOpen (finiteUnion U F) := by
-  change IsOpen (⋃ j∈F,U j)
-  exact isOpen_iUnion fun j => isOpen_iUnion fun _ => hU j
+  apply isOpen_iff_mem_nhds.mpr
+  rintro x ⟨j,hj,hx⟩
+  exact Filter.mem_of_superset ((hU j).mem_nhds hx) (fun y hy => ⟨j,hj,hy⟩)
 
 theorem finiteUnion_empty (U : J → Set X) : finiteUnion U ∅=∅ := by
   ext x
-  simp [finiteUnion]
+  change (∃ j,j∈(∅ : Finset J) ∧ x∈U j) ↔ False
+  simp
 
 theorem finiteUnion_union (U : J → Set X) (F G : Finset J) :
     finiteUnion U (F∪G)=finiteUnion U F∪finiteUnion U G := by
   ext x
-  simp only [finiteUnion,mem_union,Finset.mem_union]
+  change (∃ j,j∈F∪G ∧ x∈U j) ↔ (∃ j,j∈F ∧ x∈U j) ∨ (∃ j,j∈G ∧ x∈U j)
+  simp only [Finset.mem_union]
   constructor
   · rintro ⟨j,(hj|hj),hx⟩
     · exact Or.inl ⟨j,hj,hx⟩
@@ -122,7 +125,8 @@ def transitionClasses (U : J → Set X) (A : Set X) {F G : Finset J} (h : F⊆G)
     Group X (finiteUnion U F) (finiteUnion U F∩A) k →ₗ[ℤ]
       Group X (finiteUnion U G) (finiteUnion U G∩A) k :=
   RelativeExcision.classMove (finiteUnion_mono U h)
-    (fun _ hx => ⟨finiteUnion_mono U h hx.1,hx.2⟩) k
+    (show finiteUnion U F∩A⊆finiteUnion U G∩A from
+      fun _ hx => ⟨finiteUnion_mono U h hx.1,hx.2⟩) k
 
 theorem include_transition (U : J → Set X) (A : Set X) {F G : Finset J} (h : F⊆G) (k : ℕ) :
     (includeClasses U A G k).comp (transitionClasses U A h k)=includeClasses U A F k := by
@@ -171,7 +175,8 @@ theorem zero_after_finite_enlargement (U : J → Set X) (A : Set X)
   refine ⟨G,h,?_⟩
   change (cycleBoundaries X (finiteUnion U G) (finiteUnion U G∩A) k).mkQ
     (RelativeExcision.cycleMove (finiteUnion_mono U h)
-      (fun _ hx => ⟨finiteUnion_mono U h hx.1,hx.2⟩) k c)=0
+      (show finiteUnion U F∩A⊆finiteUnion U G∩A from
+        fun _ hx => ⟨finiteUnion_mono U h hx.1,hx.2⟩) k c)=0
   apply (Submodule.Quotient.mk_eq_zero _).mpr
   change c.val∈boundaries X (finiteUnion U G) (finiteUnion U G∩A) k
   refine (mem_boundaries _ _ _).mpr ⟨a,ha,c.val-differential X k a,?_,by abel⟩

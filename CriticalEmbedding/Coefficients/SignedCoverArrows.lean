@@ -45,29 +45,29 @@ def iso (e : X ≃ₜ Y) (h : ∀ x,e (τ x)=σ (e x)) :
     change e (e.symm (σ y))=e (τ (e.symm y))
     rw [e.apply_symm_apply,h,e.apply_symm_apply]
   refine ⟨chainMap τ σ f h,chainMap σ τ g hg,?_,?_⟩
-  · rw [compose]
-    have eq : g.comp f=ContinuousMap.id X := ContinuousMap.ext e.symm_apply_apply
-    exact (chainMap_congr τ τ _ (ContinuousMap.id X) _ (fun _ => rfl) eq).trans (mapComplex_id _ _)
-  · rw [compose]
-    have eq : f.comp g=ContinuousMap.id Y := ContinuousMap.ext e.apply_symm_apply
-    exact (chainMap_congr σ σ _ (ContinuousMap.id Y) _ (fun _ => rfl) eq).trans (mapComplex_id _ _)
+  · have eq : g.comp f=ContinuousMap.id X := ContinuousMap.ext e.symm_apply_apply
+    exact (compose τ σ τ f g h hg).trans ((chainMap_congr τ τ _ (ContinuousMap.id X) _
+      (fun _ => rfl) eq).trans (mapComplex_id _ _))
+  · have eq : f.comp g=ContinuousMap.id Y := ContinuousMap.ext e.apply_symm_apply
+    exact (compose σ τ σ g f hg h).trans ((chainMap_congr σ σ _ (ContinuousMap.id Y) _
+      (fun _ => rfl) eq).trans (mapComplex_id _ _))
 
 variable (f : C(X,Y)) (g : C(U,V)) (e : X ≃ₜ U) (d : Y ≃ₜ V)
   (hf : ∀ x,f (τ x)=σ (f x)) (hg : ∀ x,g (δ x)=γ (g x))
   (he : ∀ x,e (τ x)=δ (e x)) (hd : ∀ x,d (σ x)=γ (d x))
   (sq : ∀ x,d (f x)=g (e x))
 
+include sq in
 /-- The equal maps send every simplex to the same actual topological
 map and hence induce equal maps on the signed coinvariant chains. -/
-include sq in
 theorem chain_square :
     chainMap τ σ f hf ≫ (iso σ γ d hd).hom =
       (iso τ δ e he).hom ≫ chainMap δ γ g hg := by
   change chainMap τ σ f hf ≫ chainMap σ γ (continuousMapOfHomeomorph d) hd=
     chainMap τ δ (continuousMapOfHomeomorph e) he ≫ chainMap δ γ g hg
-  rw [compose,compose]
   have same : (continuousMapOfHomeomorph d).comp f=g.comp (continuousMapOfHomeomorph e) := ContinuousMap.ext sq
-  exact chainMap_congr τ γ _ _ _ _ same
+  exact (compose τ σ γ f (continuousMapOfHomeomorph d) hf hd).trans
+    ((chainMap_congr τ γ _ _ _ _ same).trans (compose τ δ γ (continuousMapOfHomeomorph e) g he hg).symm)
 
 include sq in
 theorem homology_square (k : ℕ) :
@@ -75,18 +75,21 @@ theorem homology_square (k : ℕ) :
       homologyMap (iso τ δ e he).hom k ≫ homologyMap (chainMap δ γ g hg) k := by
   rw [← homologyMap_comp,chain_square τ σ δ γ f g e d hf hg he hd sq,homologyMap_comp]
 
+include he hd sq in
 /-- If the retained marked arrow induces the given isomorphism, the
 same holds for the horizontal arrow of true normal generators. -/
-include he hd sq in
 theorem transfer (k : ℕ) (source : IsIso (homologyMap (chainMap τ σ f hf) k)) :
     IsIso (homologyMap (chainMap δ γ g hg) k) := by
   let E := (homologyFunctor SingularChainComparison.IntMod _ k).mapIso (iso τ δ e he)
   let D := (homologyFunctor SingularChainComparison.IntMod _ k).mapIso (iso σ γ d hd)
-  letI := source
-  have eq : homologyMap (chainMap δ γ g hg) k=E.inv ≫ homologyMap (chainMap τ σ f hf) k ≫ D.hom := by
-    apply (cancel_epi E.hom).mp
-    simpa only [Iso.hom_inv_id_assoc] using (homology_square τ σ δ γ f g e d hf hg he hd sq k).symm
-  rw [eq]
-  infer_instance
+  letI : IsIso (homologyMap (chainMap τ σ f hf) k) := source
+  let A := asIso (homologyMap (chainMap τ σ f hf) k)
+  have comm : E.hom ≫ homologyMap (chainMap δ γ g hg) k=A.hom ≫ D.hom :=
+    (homology_square τ σ δ γ f g e d hf hg he hd sq k).symm
+  let witness := E.symm ≪≫ (A ≪≫ D)
+  have eq : homologyMap (chainMap δ γ g hg) k=witness.hom := by
+    change _=E.inv ≫ A.hom ≫ D.hom
+    rw [← comm,Iso.inv_hom_id_assoc]
+  exact eq.symm ▸ (inferInstance : IsIso witness.hom)
 
 end CriticalEmbedding.Coefficients.SignedCoverArrows

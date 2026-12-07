@@ -71,7 +71,7 @@ theorem weight_refl (e : (integral k).obj (normalPair E) ≅ IntObject) : weight
 
 theorem weight_inverse (e : (integral k).obj (normalPair E) ≅ IntObject) (A : E ≃L[ℝ] E) :
     weight e A*weight e A.symm=1 := by
-  have eq : A.trans A.symm=ContinuousLinearEquiv.refl ℝ E := ContinuousLinearEquiv.ext A.symm_apply_apply
+  have eq : A.trans A.symm=ContinuousLinearEquiv.refl ℝ E := ContinuousLinearEquiv.ext (funext A.symm_apply_apply)
   rw [← weight_trans,eq,weight_refl]
 
 theorem weight_conjugate (e : (integral k).obj (normalPair E) ≅ IntObject) (C A : E ≃L[ℝ] E) :
@@ -90,8 +90,8 @@ def scalar (a : ℝ) (ha : a≠0) : ℝ ≃L[ℝ] ℝ :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun x => a*x
       invFun := fun x => a⁻¹*x
-      left_inv := fun x => by rw [← mul_assoc,inv_mul_cancel₀ ha,one_mul]
-      right_inv := fun x => by rw [← mul_assoc,mul_inv_cancel₀ ha,one_mul]
+      left_inv := fun x => by change a⁻¹*(a*x)=x; rw [← mul_assoc,inv_mul_cancel₀ ha,one_mul]
+      right_inv := fun x => by change a*(a⁻¹*x)=x; rw [← mul_assoc,mul_inv_cancel₀ ha,one_mul]
       map_add' := fun x y => mul_add _ _ _
       map_smul' := fun z x => by change a*(z*x)=z*(a*x); ring }
 
@@ -102,10 +102,10 @@ theorem last_apply (A : ℝ ≃L[ℝ] ℝ) (n : ℕ) (x : Vec n) (i : Fin (n+1))
     lastAction A n x i=if i=Fin.last n then A (x i) else x i := by
   induction n with
   | zero =>
-    have eq : i=0 := Subsingleton.elim _ _
+    have eq : i=0 := Fin.ext (show i.val=0 by have bound := i.isLt; omega)
     subst i
     change A (x 0)=if (0 : Fin 1)=Fin.last 0 then A (x 0) else x 0
-    rw [if_pos (Subsingleton.elim _ _)]
+    rw [if_pos (show (0 : Fin 1)=Fin.last 0 by rfl)]
   | succ n ih =>
     change (Fin.cons (α := fun _ => ℝ) (x 0) (lastAction A n (Fin.tail x))) i=_
     refine Fin.cases ?_ (fun j => ?_) i
@@ -161,7 +161,7 @@ theorem matrix_apply {n : ℕ} (M : Mat n) (hm : M.det≠0) (x : Vec n) :
 theorem matrix_mul {n : ℕ} (A B : Mat n) (ha : A.det≠0) (hb : B.det≠0)
     (hab : (A*B).det≠0) : matrixAction (A*B) hab=(matrixAction B hb).trans (matrixAction A ha) := by
   apply ContinuousLinearEquiv.ext
-  intro x
+  funext x
   exact (Matrix.mulVec_mulVec x A B).symm
 
 /-- Restrict a continuous normal deformation to the genuine punctured
@@ -228,14 +228,14 @@ theorem partial_apply {n : ℕ} (D : Fin (n+1) → ℝ) (hD : ∀ i,D i≠0) (s 
 theorem partial_empty {n : ℕ} (D : Fin (n+1) → ℝ) (hD : ∀ i,D i≠0) :
     partialScale D hD ∅=ContinuousLinearEquiv.refl ℝ (Vec n) := by
   apply ContinuousLinearEquiv.ext
-  intro x
+  funext x
   funext j
   simp [partial_apply]
 
 theorem partial_insert {n : ℕ} (D : Fin (n+1) → ℝ) (hD : ∀ i,D i≠0) (s : Finset (Fin (n+1)))
     (i : Fin (n+1)) (hi : i∉s) : partialScale D hD (insert i s)=(partialScale D hD s).trans (atIndex i (D i) (hD i)) := by
   apply ContinuousLinearEquiv.ext
-  intro x
+  funext x
   funext j
   change partialScale D hD (insert i s) x j=atIndex i (D i) (hD i) (partialScale D hD s x) j
   rw [atIndex_apply,partial_apply,partial_apply]
@@ -259,7 +259,7 @@ theorem diagonal_weight {n : ℕ} (D : Fin (n+1) → ℝ) (hd : (diagonal D).det
   have hD (i) : D i≠0 := Finset.prod_ne_zero_iff.mp prod i (Finset.mem_univ _)
   have eq : matrixAction (diagonal D) hd=partialScale D hD Finset.univ := by
     apply ContinuousLinearEquiv.ext
-    intro x
+    funext x
     funext i
     rw [matrix_apply,Matrix.mulVec_diagonal,partial_apply,if_pos (Finset.mem_univ _)]
   rw [eq,partial_weight,det_diagonal]

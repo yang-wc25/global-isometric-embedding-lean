@@ -88,10 +88,10 @@ def overlapMap (k : ℕ) : RelativeGroup (U∩V) A k →ₗ[ℤ] DoubleGroup U V
     (-patchMap (inter_subset_right : U∩V⊆V) A k)
 
 def leftIntoSmall (k : ℕ) : inside X U k →ₗ[ℤ] small X (pairCover U V) k :=
-  Submodule.inclusion (by rw [small_pair]; exact le_sup_left)
+  Submodule.inclusion (by rw [TwoOpenExcision.small_pair]; exact le_sup_left)
 
 def rightIntoSmall (k : ℕ) : inside X V k →ₗ[ℤ] small X (pairCover U V) k :=
-  Submodule.inclusion (by rw [small_pair]; exact le_sup_right)
+  Submodule.inclusion (by rw [TwoOpenExcision.small_pair]; exact le_sup_right)
 
 def leftMap (k : ℕ) : RelativeGroup U A k →ₗ[ℤ] RelativeSmallChains.SmallGroup (pairCover U V) A k :=
   (dropped U A k).mapQ _ (leftIntoSmall U V k) (fun _ h => h)
@@ -129,8 +129,9 @@ theorem overlap_injective (k : ℕ) : Injective (overlapMap U V A k) := by
 theorem addition_surjective (k : ℕ) : Surjective (additionMap U V A k) := by
   intro q
   obtain ⟨c,rfl⟩ := (RelativeSmallChains.dropped (pairCover U V) A k).mkQ_surjective q
-  have hc := c.property
-  rw [small_pair] at hc
+  let z : SingularChain X k := c.val
+  have hc : z∈small X (pairCover U V) k := c.property
+  rw [TwoOpenExcision.small_pair] at hc
   obtain ⟨a,ha,b,hb,eq⟩ := Submodule.mem_sup.mp hc
   refine ⟨((dropped U A k).mkQ ⟨a,ha⟩,(dropped V A k).mkQ ⟨b,hb⟩),?_⟩
   rw [additionMap_project]

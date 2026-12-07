@@ -50,6 +50,14 @@ def physicalCoefficientColumns (e : Fin d ≃ RegisteredInputs L R U J)
     (fun i u => w (.inr (.inr (.inl (i,u))))) (fun i l => w (.inr (.inr (.inr (.inl (i,l))))))
     (fun i r => w (.inr (.inr (.inr (.inr (i,r))))))).transpose.submatrix e ord
 
+private theorem transposed_product_entry {P Q : Type*} [Fintype Q] {a : ℕ}
+    (C : Matrix P Q ℝ) (x : Q → Fin a → ℝ) (y : P → Fin a → ℝ)
+    (eq : C*Matrix.of x=Matrix.of y) (j : P) (i : Fin a) :
+    (∑ u,x u i*C j u)=y j i := by
+  calc
+    _ = ∑ u,C j u*x u i := Finset.sum_congr rfl (fun u _ => mul_comm _ _)
+    _ = _ := congrArg (fun D : Matrix P (Fin a) ℝ => D j i) eq
+
 theorem rawElementary_physicalColumns (e : Fin d ≃ RegisteredInputs L R U J)
     (ord : Fin v ≃ RegisteredNames O A B J) (w : JointNumberSpace O U A L B R)
     (α : RegisteredInputs L R U J → Fin n → ℝ) :
@@ -63,13 +71,12 @@ theorem rawElementary_physicalColumns (e : Fin d ≃ RegisteredInputs L R U J)
   let P := registerSynthesis l₀ r₀ u₀ l₁ r₁ α
   have hC : C₀*Matrix.of α = Matrix.of P := registerCoefficientMatrix_mul l₀ r₀ u₀ l₁ r₁ α
   ext i j
-  have hrow := congrArg (fun Z : Matrix (RegisteredNames O A B J) (Fin n) ℝ => Z (ord j) i) hC
   have hsample := congrArg (fun y : RegisteredNames O A B J → Fin n → ℝ => y (ord j) i)
     (registeredSampleMap_apply l₀ r₀ u₀ l₁ r₁ α)
   calc
     _ = ∑ u : Fin d, α (e u) i*C₀ (ord j) (e u) := rfl
     _ = ∑ u, α u i*C₀ (ord j) u := e.sum_comp _
-    _ = P (ord j) i := by simpa only [Matrix.mul_apply,Matrix.of_apply,mul_comm] using hrow
+    _ = P (ord j) i := transposed_product_entry C₀ α P hC (ord j) i
     _ = _ := hsample.symm
 
 end Realization
@@ -200,8 +207,10 @@ theorem fixedMetric_allRealPlanes_projection_null (C₀ : Matrix (Fin d) (Fin v)
   have hsmE : ContDiff ℝ ∞ E := by
     rw [← contDiffOn_univ]
     let U : Set (AffineGraphSlot star → ℝ) := univ
-    have sW : ContDiffOn ℝ ∞ (fun t : AffineGraphSlot star → ℝ => affineGraphWitness star t) U :=
-      (smooth_affineGraphWitness star).contDiffOn
+    have smoothPi : ContDiff ℝ ∞ (fun t : AffineGraphSlot star → ℝ =>
+        (affineGraphWitness star t : Fin v → Fin v → ℝ)) := smooth_affineGraphWitness star
+    have sW : ContDiffOn ℝ ∞ (fun t : AffineGraphSlot star → ℝ =>
+        (affineGraphWitness star t : Fin v → Fin v → ℝ)) U := smoothPi.contDiffOn
     have left : ContDiffOn ℝ ∞ (fun t : AffineGraphSlot star → ℝ => C₀*affineGraphWitness star t) U :=
       smoothFrameProduct U (fun _ => C₀) (affineGraphWitness star) contDiffOn_const sW
     exact smoothFrameProduct U (fun t => C₀*affineGraphWitness star t) (fun _ => C₀.transpose) left contDiffOn_const
