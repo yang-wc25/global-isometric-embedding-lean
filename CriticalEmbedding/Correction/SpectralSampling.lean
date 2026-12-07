@@ -323,7 +323,8 @@ theorem exists_fixedMaterial_physical_sampling_window
   have hτ : ContinuousOn τ O := fun p hp => (hP p (hinc p hp)).1.continuousAt.continuousWithinAt
   have htime (p : P) (hp : p ∈ O) (t : ℝ) (ht : t ∈ Icc (-1 : ℝ) 1) :
       τ p + width * t ∈ Icc L R := by
-    have hband : τ p ∈ Ioo (t₀ - width) (t₀ + width) := interior_subset hp.2
+    have hpre : p ∈ τ ⁻¹' Ioo (t₀ - width) (t₀ + width) := interior_subset hp.2
+    have hband : τ p ∈ Ioo (t₀ - width) (t₀ + width) := hpre
     have hlow : -width ≤ width * t := by
       simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left ht.1 hw.le
     have hhigh : width * t ≤ width := by
