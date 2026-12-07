@@ -515,8 +515,9 @@ private theorem mixed_carrier_coupled_inverse_at
   have hr : A y (-(cI y), eR y) = (1 / 2 : ℝ) • TR y := by
     change A y (-(cI y), metricRowCoefficient (H y) (B y)
       (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)) = _
-    simpa only [map_neg, hKread] using
-      pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
+    have h := pointSolve y hHy hsy (-(cI y)) ((1 / 2 : ℝ) • TR y) hrker
+    rw [map_neg (K y) (cI y), hKread (cI y)] at h
+    exact h
   have hi : A y (cR y, eI y) = (1 / 2 : ℝ) • TI y := by
     change A y (cR y, metricRowCoefficient (H y) (B y)
       (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)) = _
@@ -591,9 +592,14 @@ theorem mixed_integer_carrier_coefficients_contDiffAt
   have hA : ContDiffAt ℝ g A x :=
     (hK.clm_comp contDiffAt_const).sub (hBt.clm_comp contDiffAt_const)
 
-  have hInv : ContDiffAt ℝ g (fun y => (A y).inverse) x :=
+  have hAx : (A x).IsInvertible :=
     (mixed_carrier_coupled_inverse_at j ξ H B TR TI x hH.self_of_nhds
-      hs.self_of_nhds hM.self_of_nhds).1.contDiffAt_map_inverse.comp x hA
+      hs.self_of_nhds hM.self_of_nhds).1
+  have hInvAt : ContDiffAt ℝ g ContinuousLinearMap.inverse (A x) :=
+    hAx.contDiffAt_map_inverse
+  have hInv : ContDiffAt ℝ g (fun y => (A y).inverse) x := by
+    change ContDiffAt ℝ g (ContinuousLinearMap.inverse ∘ A) x
+    exact hInvAt.comp x hA
   have hactual : ∀ᶠ y in 𝓝 x,
       (-(cI y), eR y) = (A y).inverse ((1 / 2 : ℝ) • TR y) ∧
       (cR y, eI y) = (A y).inverse ((1 / 2 : ℝ) • TI y) := by
@@ -1014,9 +1020,11 @@ theorem mixed_integer_carrier_global_metric_identity
               (fderiv ℝ (Gt ∘ (d.symm : Eu n → X)) x z)
           rw [hmaps.fderiv_eq]
         _ = γ W t := by
-          simpa only [one_pow, inv_one, one_smul, sub_zero, one_mul] using
-            (CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply Gt
-              (d.symm : Eu n → X) 0 1 x ((hGt (d.symm x)).mdifferentiableAt (by simp))
+          simpa only [γ, push, vx, zx, Gt, Function.comp_def,
+            one_pow, inv_one, one_smul, sub_zero, one_mul] using
+            (CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply
+              (I := 𝓘(ℝ, Eu n)) (J := 𝓘(ℝ, Eu n)) Gt (d.symm : Eu n → X) 0 1 x
+              ((hGt (d.symm x)).mdifferentiableAt (by simp))
               (hchart.mdifferentiableAt (by simp)) vx zx)
     have hdlocal : DifferentiableAt ℝ localMetric 0 :=
       (increments_inducedMetric_hasDerivAt F U x v z
@@ -1238,6 +1246,98 @@ private theorem slow_coupled_inverse_half_apply_at
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hC) (by positivity)
     _ = _ := by dsimp only [C]; ring
 
+private theorem mixed_carrier_scaled_apply_up_to
+    {D : Type*} {U : Type*} {V : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {O : Set D} (hO : IsOpen O) {x : D} (hx : x ∈ O)
+    (F : D → U →L[ℝ] V) (u : D → U) (hF : ContDiffOn ℝ ∞ F O) (hu : ContDiffOn ℝ ∞ u O)
+    (g : ℕ) (ell K J : ℝ) (hell : 0 ≤ ell) (hK : 0 ≤ K) (hJ : 0 ≤ J)
+    (hFj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d F x‖ ≤ K)
+    (huj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d u x‖ ≤ J) :
+    ∀ i ≤ g, ell^i * ‖iteratedFDeriv ℝ i (fun y => F y (u y)) x‖ ≤ (2:ℝ)^g * K * J := by
+  intro i hi
+  have h := scaled_clm_apply O hO F u hF hu i 0 ell K J hell
+    (fun d hd => hFj d (hd.trans hi))
+    (fun d hd => by simpa only [Nat.add_zero] using huj d (hd.trans hi)) hx
+  have hpow : (2:ℝ)^i ≤ 2^g := pow_le_pow_right₀ (by norm_num) hi
+  exact (show ell^i * ‖iteratedFDeriv ℝ i (fun y => F y (u y)) x‖ ≤ (2:ℝ)^i*K*J by
+    simpa only [Nat.add_zero] using h).trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hpow hK) hJ)
+
+/-- Fixed-space inversion and projection prices for a pair of forcings, before identifying
+the solution with its physical coefficients. -/
+private theorem mixed_carrier_projected_pair_jets
+    {X : Type*} {Y : Type*} {n k p : ℕ}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {Ω Z : Set (Eu n)} (hΩ : IsOpen Ω) (hZ : Z ⊆ Ω)
+    (A : Eu n → X →L[ℝ] Y) (hA : ContDiffOn ℝ ∞ A Ω)
+    (hAi : ∀ y ∈ Ω, (A y).IsInvertible)
+    (TR TI : Eu n → Y) (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame Ω) (hstrength : ContDiffOn ℝ ∞ strength Ω)
+    (tan : X →L[ℝ] Eu n) (nor : X →L[ℝ] Eu k) (htan : ‖tan‖ ≤ 1) (hnor : ‖nor‖ ≤ 1)
+    (g : ℕ) (b M T₀ F₀ E₀ ell Δ : ℝ) (hb : 0 ≤ b) (hM₀ : 0 ≤ M)
+    (hT₀ : 0 ≤ T₀) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) (hell : 0 < ell) (hΔ : 0 < Δ)
+    (hfloor : ∀ x ∈ Z, ∀ u : X, Δ * ‖u‖ ≤ b * ‖A x u‖)
+    (hAj : ∀ i, 1 ≤ i → i ≤ g → ∀ x ∈ Z, ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ M*Δ)
+    (hj : ∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i TR x‖ ≤ T₀ ∧ ell^i * ‖iteratedFDeriv ℝ i TI x‖ ≤ T₀ ∧
+      ell^i * ‖iteratedFDeriv ℝ i frame x‖ ≤ F₀ ∧ ell^i * ‖iteratedFDeriv ℝ i strength x‖ ≤ E₀) :
+    let Ctan := (2 : ℝ)^g * GlobalEmbedding.Continuation.slowInverseMajorant 1 (b*M) g * b * T₀
+    let Cnor := (2 : ℝ)^g * F₀ * ((2 : ℝ)^g * E₀ * Ctan)
+    let pair := fun (T : Eu n → Y) (y : Eu n) => (A y).inverse ((1/2:ℝ) • T y)
+    let N := fun (T : Eu n → Y) (y : Eu n) => frame y (strength y (nor (pair T y)))
+    ∀ i ≤ g, ∀ x ∈ Z,
+      ell^i * ‖iteratedFDeriv ℝ i (tan ∘ pair TI) x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i ((-tan) ∘ pair TR) x‖ ≤ Ctan / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i (N TR) x‖ ≤ Cnor / Δ ∧
+      ell^i * ‖iteratedFDeriv ℝ i (N TI) x‖ ≤ Cnor / Δ := by
+  intro Ctan Cnor pair N
+  have hI : ContDiffOn ℝ ∞ (fun y => (A y).inverse) Ω := by
+    intro y hy
+    have hinv : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (A y) :=
+      (hAi y hy).contDiffAt_map_inverse
+    exact (hinv.comp y (hA.contDiffAt (hΩ.mem_nhds hy))).contDiffWithinAt
+  have hpreg (T : Eu n → Y) (hT : ContDiffOn ℝ ∞ T Ω) :
+      ContDiffOn ℝ ∞ (pair T) Ω := hI.clm_apply (hT.const_smul (1/2:ℝ))
+  have hCtan : 0 ≤ Ctan := by
+    have hC := GlobalEmbedding.Continuation.slowInverseMajorant_nonneg
+      zero_le_one (mul_nonneg hb hM₀) g
+    dsimp only [Ctan]
+    positivity
+  intro i hi x hx
+  have hxΩ := hZ hx
+  have hS : 0 ≤ Ctan/Δ := div_nonneg hCtan hΔ.le
+  have projBound {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (T : Eu n → Y) (hT : ContDiffOn ℝ ∞ T Ω)
+      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀)
+      (L : X →L[ℝ] V) (hL : ‖L‖ ≤ 1) (d : ℕ) (hd : d ≤ g) :
+      ell^d * ‖iteratedFDeriv ℝ d (L ∘ pair T) x‖ ≤ Ctan/Δ := by
+    have h := slow_coupled_inverse_half_apply_at hΩ hxΩ A hA hAi
+      T hT g ell Δ b M T₀ hell hΔ hb hM₀ hT₀ (hfloor x hx)
+      (fun r hr hrg => hAj r hr hrg x hx) hTj d hd
+    exact (GlobalEmbedding.Continuation.slow_linear_jet_bound L Ω hΩ (pair T) (hpreg T hT)
+      d ell (Ctan/Δ) hell.le x hxΩ h).trans (mul_le_of_le_one_left hS hL)
+  have normalBound (T : Eu n → Y) (hT : ContDiffOn ℝ ∞ T Ω)
+      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀) :
+      ell^i * ‖iteratedFDeriv ℝ i (N T) x‖ ≤ Cnor / Δ := by
+    let ns := nor ∘ pair T
+    have hns : ContDiffOn ℝ ∞ ns Ω := nor.contDiff.comp_contDiffOn (hpreg T hT)
+    have hE := mixed_carrier_scaled_apply_up_to hΩ hxΩ strength ns hstrength hns
+      g ell E₀ (Ctan/Δ) hell.le hE₀ hS (fun r hr => (hj r hr x hx).2.2.2)
+      (projBound T hT hTj nor hnor)
+    have hF := mixed_carrier_scaled_apply_up_to hΩ hxΩ frame (fun y => strength y (ns y))
+      hframe (hstrength.clm_apply hns) g ell F₀ ((2:ℝ)^g*E₀*(Ctan/Δ)) hell.le hF₀
+      (mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) g) hE₀) hS)
+      (fun r hr => (hj r hr x hx).2.2.1) hE
+    exact (hF i hi).trans_eq (by dsimp only [Cnor]; ring)
+  have hTRj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).1
+  have hTIj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).2.1
+  exact ⟨projBound TI hTI hTIj tan htan i hi,
+    projBound TR hTR hTRj (-tan) (by simpa only [norm_neg] using htan) i hi,
+    normalBound TR hTR hTRj, normalBound TI hTI hTIj⟩
+
 /-- Slow jets of the actual two tangential and two normal mixed coefficients. The constants
 are fixed before the sampling set, wavelength, gap and physical fields. -/
 theorem mixed_integer_carrier_coefficients_slow_weighted_jets
@@ -1326,12 +1426,6 @@ theorem mixed_integer_carrier_coefficients_slow_weighted_jets
     have hBt : ContDiffAt ℝ ∞ (fun z => metricRowTranspose (B z)) y :=
       htranspose.contDiffAt.comp y (hB.contDiffAt (hΩ.mem_nhds hy))
     exact ((hK.clm_comp contDiffAt_const).sub (hBt.clm_comp contDiffAt_const)).contDiffWithinAt
-  have hI : ContDiffOn ℝ ∞ (fun y => (A y).inverse) Ω := by
-    intro y hy
-    exact ((hpoint y hy).1.contDiffAt_map_inverse.comp y
-      (hA.contDiffAt (hΩ.mem_nhds hy))).contDiffWithinAt
-  have hpreg (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω) :
-      ContDiffOn ℝ ∞ (pair T) Ω := hI.clm_apply (hT.const_smul (1/2:ℝ))
   let tan : X →L[ℝ] Eu n :=
     (InnerProductSpace.toDual ℝ (Eu n)).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
       (ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k)))
@@ -1365,59 +1459,20 @@ theorem mixed_integer_carrier_coefficients_slow_weighted_jets
     congrArg (fun q : X => frame y (strength y (nor q))) (hpoint y hy).2.1
   have eqνI : Set.EqOn νI (N TI) Ω := fun y hy =>
     congrArg (fun q : X => frame y (strength y (nor q))) (hpoint y hy).2.2
-  have hCtan : 0 ≤ Ctan := by
-    have hC := GlobalEmbedding.Continuation.slowInverseMajorant_nonneg
-      zero_le_one (mul_nonneg hb hM₀) g
-    dsimp only [Ctan]
-    positivity
   intro i hi x hx
   have hxΩ := hZ hx
-  have hpow (d : ℕ) (hd : d ≤ g) : (2:ℝ)^d ≤ 2^g := pow_le_pow_right₀ (by norm_num) hd
-  have hS : 0 ≤ Ctan/Δ := div_nonneg hCtan hΔ.le
-  have projBound {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω)
-      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀)
-      (L : X →L[ℝ] V) (hL : ‖L‖ ≤ 1) (d : ℕ) (hd : d ≤ g) :
-      ell^d * ‖iteratedFDeriv ℝ d (L ∘ pair T) x‖ ≤ Ctan/Δ := by
-    have h := slow_coupled_inverse_half_apply_at hΩ hxΩ A hA (fun y hy => (hpoint y hy).1)
-      T hT g ell Δ b M T₀ hell hΔ hb hM₀ hT₀ (hfloor x hx)
-      (fun r hr hrg => hAj r hr hrg x hx) hTj d hd
-    exact (GlobalEmbedding.Continuation.slow_linear_jet_bound L Ω hΩ (pair T) (hpreg T hT)
-      d ell (Ctan/Δ) hell.le x hxΩ h).trans (mul_le_of_le_one_left hS hL)
-  have normalBound (T : Eu n → StrongDual ℝ S) (hT : ContDiffOn ℝ ∞ T Ω)
-      (hTj : ∀ d ≤ g, ell^d * ‖iteratedFDeriv ℝ d T x‖ ≤ T₀) :
-      ell^i * ‖iteratedFDeriv ℝ i (N T) x‖ ≤ Cnor / Δ := by
-    let ns := nor ∘ pair T
-    have hns : ContDiffOn ℝ ∞ ns Ω := nor.contDiff.comp_contDiffOn (hpreg T hT)
-    have hE (d : ℕ) (hd : d ≤ g) :
-        ell^d * ‖iteratedFDeriv ℝ d (fun y => strength y (ns y)) x‖ ≤
-          (2:ℝ)^g * E₀ * (Ctan/Δ) := by
-      have q := scaled_clm_apply Ω hΩ strength ns hstrength hns d 0 ell E₀
-        (Ctan/Δ) hell.le (fun r hr => (hj r (hr.trans hd) x hx).2.2.2)
-        (fun r hr => by simpa only [Nat.add_zero] using projBound T hT hTj nor hnor r (hr.trans hd)) hxΩ
-      exact (show ell^d * ‖iteratedFDeriv ℝ d (fun y => strength y (ns y)) x‖ ≤
-          (2:ℝ)^d * E₀ * (Ctan/Δ) by simpa only [Nat.add_zero] using q).trans
-        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hpow d hd) hE₀) hS)
-    have q := scaled_clm_apply Ω hΩ frame (fun y => strength y (ns y)) hframe
-      (hstrength.clm_apply hns) i 0 ell F₀ ((2:ℝ)^g * E₀ * (Ctan/Δ)) hell.le
-      (fun d hd => (hj d (hd.trans hi) x hx).2.2.1)
-      (fun d hd => by simpa only [Nat.add_zero] using hE d (hd.trans hi)) hxΩ
-    calc
-      _ ≤ (2:ℝ)^i * F₀ * ((2:ℝ)^g * E₀ * (Ctan/Δ)) := by simpa only [Nat.add_zero] using q
-      _ ≤ (2:ℝ)^g * F₀ * ((2:ℝ)^g * E₀ * (Ctan/Δ)) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hpow i hi) hF₀) (by positivity)
-      _ = _ := by dsimp only [Cnor]; ring
   have transport {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
       {U V' : Eu n → V} (heq : Set.EqOn U V' Ω) (C : ℝ)
       (h : ell^i * ‖iteratedFDeriv ℝ i V' x‖ ≤ C) :
       ell^i * ‖iteratedFDeriv ℝ i U x‖ ≤ C := by
-    have hnear : U =ᶠ[𝓝 x] V' := (hΩ.mem_nhds hxΩ).mono (fun _ hy => heq hy)
+    have hnear : U =ᶠ[𝓝 x] V' := heq.eventuallyEq_of_mem (hΩ.mem_nhds hxΩ)
     rwa [(hnear.iteratedFDeriv ℝ i).eq_of_nhds]
-  have hTRj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).1
-  have hTIj (d : ℕ) (hd : d ≤ g) := (hj d hd x hx).2.1
-  exact ⟨transport eqCR _ (projBound TI hTI hTIj tan htan i hi),
-    transport eqCI _ (projBound TR hTR hTRj (-tan) (by simpa only [norm_neg] using htan) i hi),
-    transport eqνR _ (normalBound TR hTR hTRj), transport eqνI _ (normalBound TI hTI hTIj)⟩
+  obtain ⟨h₁, h₂, h₃, h₄⟩ := mixed_carrier_projected_pair_jets hΩ hZ A hA
+    (fun y hy => (hpoint y hy).1) TR TI hTR hTI frame strength hframe hstrength
+    tan nor htan hnor g b M T₀ F₀ E₀ ell Δ hb hM₀ hT₀ hF₀ hE₀ hell hΔ
+    hfloor hAj hj i hi x hx
+  exact ⟨transport eqCR _ h₁, transport eqCI _ h₂,
+    transport eqνR _ h₃, transport eqνI _ h₄⟩
 
 theorem mixed_integer_carrier_coefficients_slow_weighted_jets_of_pencil_reserve
     {ι : Type*} {J : Type*} {S : Type*} {F : Type*} {n p k : ℕ}
@@ -1491,7 +1546,7 @@ theorem mixed_integer_carrier_coefficients_slow_weighted_jets_of_pencil_reserve
   have hU : 0 ≤ U := mul_nonneg (mul_nonneg hK₀ hW) hV
   -- Use the fixed coordinate box, with no matrix or late determinant floor chosen yet.
   let box : Set (J → J → ℝ) := Metric.closedBall 0 U
-  let size : (J → J → ℝ) → ℝ := fun N => ‖fun i l => (N : Matrix J J ℝ).adjugate i l‖
+  let size : (J → J → ℝ) → ℝ := fun N => ‖fun (i l : J) => Matrix.adjugate (N : Matrix J J ℝ) i l‖
   have hsize : Continuous size := by
     apply Continuous.norm
     exact (continuous_id : Continuous (id : Matrix J J ℝ → Matrix J J ℝ)).matrix_adjugate
@@ -1671,7 +1726,9 @@ private theorem mixed_carrier_physical_phase_prices
   refine ⟨hξ, ?_⟩
   intro x hx
   have hxΩ := hZ hx
-  have hnear : κ =ᶠ[𝓝 x] lift ∘ ξ := (hΩ.mem_nhds hxΩ).mono (fun y hy => heq y hy)
+  have hnear : κ =ᶠ[𝓝 x] lift ∘ ξ := by
+    filter_upwards [hΩ.mem_nhds hxΩ] with y hy
+    exact heq y hy
   have bound (i : ℕ) (C : ℝ) (hC : 0 ≤ C)
       (hc : ∀ l ∈ m.support, ‖iteratedFDeriv ℝ (i+1) (φ l) x‖ ≤ C) :
       ‖iteratedFDeriv ℝ i ξ x‖ ≤ 4*C := by
@@ -1686,7 +1743,9 @@ private theorem mixed_carrier_physical_phase_prices
   · calc
       ‖ξ x‖ = ‖iteratedFDeriv ℝ 0 ξ x‖ := by rw [norm_iteratedFDeriv_zero]
       _ ≤ 4*P₀ := bound 0 P₀ hP₀ (fun l hl => by
-        simpa only [zero_add, norm_iteratedFDeriv_one] using hval x hx l hl)
+        change ‖iteratedFDeriv ℝ 1 (φ l) x‖ ≤ P₀
+        rw [norm_iteratedFDeriv_one]
+        exact hval x hx l hl)
   · intro i hi hig
     have hpow : 0 < ell^i := pow_pos hell i
     have hc (l : ι) (hl : l ∈ m.support) :
@@ -1697,6 +1756,10 @@ private theorem mixed_carrier_physical_phase_prices
         mul_le_mul_of_nonneg_left (bound i _ (div_nonneg (mul_nonneg hP₁ hΔ.le) hpow.le) hc) hpow.le
       _ = (4*P₁*Δ) * (ell^i / ell^i) := by ring
       _ = _ := by rw [div_self hpow.ne', mul_one]
+
+section ForwardSymbolPrices
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-- The two legs of the actual symbol are fixed linear functions of the frequency and the
 physical row. This transports their weighted forward budgets on the same sample. -/
@@ -1720,29 +1783,32 @@ private theorem mixed_carrier_forward_symbol_prices_at
     ‖pencil x‖ ≤ 4 * Kj * P₀ ∧
       ∀ i, 1 ≤ i → i ≤ g → ell^i * ‖iteratedFDeriv ℝ i A x‖ ≤ (4*Kj*P₁+B₁)*Δ := by
   intro Kj pencil A
-  let X := StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)
   let T := contractionKernelCovectorOperator j.toLinearMap
   let Jread : StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ (Eu n) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.precomp (StrongDual ℝ S) T).comp
       (ContinuousLinearMap.compL ℝ S (Eu n) ℝ)
-  let fst : X →L[ℝ] StrongDual ℝ (Eu n) :=
+  let fst : (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ (Eu n) :=
     ContinuousLinearMap.fst ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))
-  let snd : X →L[ℝ] StrongDual ℝ (Eu k) :=
+  let snd : (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ (Eu k) :=
     ContinuousLinearMap.snd ℝ (StrongDual ℝ (Eu n)) (StrongDual ℝ (Eu k))
-  let Fp : StrongDual ℝ (Eu n) →L[ℝ] X →L[ℝ] StrongDual ℝ S :=
+  let Fp : StrongDual ℝ (Eu n) →L[ℝ] (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.precomp (StrongDual ℝ S) fst).comp Jread
   let transpose : (S →L[ℝ] Eu k) →L[ℝ] StrongDual ℝ (Eu k) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.compL ℝ S (Eu k) ℝ).flip
-  let Fb : (S →L[ℝ] Eu k) →L[ℝ] X →L[ℝ] StrongDual ℝ S :=
+  let Fb : (S →L[ℝ] Eu k) →L[ℝ] (StrongDual ℝ (Eu n) × StrongDual ℝ (Eu k)) →L[ℝ] StrongDual ℝ S :=
     (ContinuousLinearMap.precomp (StrongDual ℝ S) snd).comp transpose
   have hfst : ‖fst‖ ≤ 1 := by
     apply fst.opNorm_le_bound zero_le_one
     intro v
-    simpa only [one_mul] using (norm_fst_le v)
+    change ‖v.1‖ ≤ 1 * ‖v‖
+    rw [one_mul]
+    exact norm_fst_le v
   have hsnd : ‖snd‖ ≤ 1 := by
     apply snd.opNorm_le_bound zero_le_one
     intro v
-    simpa only [one_mul] using (norm_snd_le v)
+    change ‖v.2‖ ≤ 1 * ‖v‖
+    rw [one_mul]
+    exact norm_snd_le v
   have hKj : 0 ≤ Kj := norm_nonneg T
   have hread (η : StrongDual ℝ (Eu n)) : ‖Jread η‖ ≤ Kj * ‖η‖ := by
     apply (Jread η).opNorm_le_bound (mul_nonneg hKj (norm_nonneg η))
@@ -1799,6 +1865,8 @@ private theorem mixed_carrier_forward_symbol_prices_at
         (hr.trans (mul_le_mul_of_nonneg_right hFb hbpos))
       _ = _ := by ring
 
+end ForwardSymbolPrices
+
 open Set in
 /-- Localize the physical closed-row estimate at each observation point. -/
 private theorem physical_shape_jets_of_local_row_bounds
@@ -1838,8 +1906,10 @@ private theorem physical_shape_jets_of_local_row_bounds
       have hnear : ∀ᶠ y in 𝓝 x, ∀ i, N i y < N i x + ε :=
         Filter.eventually_all.mpr fun i => (hN i).eventually_lt continuousAt_const
           (lt_add_of_pos_right _ hε)
-      have hxW : x ∈ interior W₀ :=
-        mem_interior_iff_mem_nhds.mpr ((hΩ.mem_nhds hxΩ).and hnear)
+      have hxW : x ∈ interior W₀ := by
+        apply mem_interior_iff_mem_nhds.mpr
+        filter_upwards [hΩ.mem_nhds hxΩ, hnear] with y hy hy'
+        exact ⟨hy, hy'⟩
       have hWΩ : interior W₀ ⊆ Ω := fun y hy => (interior_subset hy : y ∈ W₀).1
       have h := hprod (interior W₀) isOpen_interior hWΩ r 1 hr zero_le_one
         (fun i => N i x + ε) (fun i => (contDiffOn_infty.mp (hrow i) r).mono hWΩ) (by
@@ -2002,7 +2072,7 @@ private theorem mixed_carrier_gram_packet_envelope_price
     let CT := (2:ℝ)^N * Cgram * Ctan
     let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ G y) ((μ*w) • C y) + ν y
     ContDiffOn ℝ ∞ P Ω ∧ ∀ i ≤ N, ∀ x ∈ Z,
-      ell^i * ‖iteratedFDeriv ℝ i P x‖ ≤ (|μ|*w*CT+Cnor)/Δ := by
+      ell^i * ‖iteratedFDeriv ℝ i P x‖ ≤ (|μ| * w*CT+Cnor)/Δ := by
   intro Cgram CT P
   let R := fun y : Eu n => freeGramRightInverse (fderiv ℝ G y)
   have hDF : ContDiffOn ℝ ∞ (fderiv ℝ G) Ω := hG.fderiv_of_isOpen hΩ (by simp)
@@ -2037,15 +2107,17 @@ private theorem mixed_carrier_gram_packet_envelope_price
   have ht : ContDiffAt ℝ i tan x := (htan.contDiffAt (hΩ.mem_nhds (hZ hx))).of_le (by simp)
   have hn : ContDiffAt ℝ i ν x := (hν.contDiffAt (hΩ.mem_nhds (hZ hx))).of_le (by simp)
   have hm : ContDiffAt ℝ i ((μ*w) • tan) x := ht.const_smul (μ*w)
-  rw [hsplit, iteratedFDeriv_add_apply hm hn, iteratedFDeriv_const_smul_apply ht]
+  rw [hsplit]
+  change ell^i * ‖iteratedFDeriv ℝ i (fun y => (μ*w) • tan y + ν y) x‖ ≤ _
+  rw [iteratedFDeriv_add_apply hm hn, iteratedFDeriv_const_smul_apply ht]
   calc
     _ ≤ ell^i * (‖(μ*w) • iteratedFDeriv ℝ i tan x‖ + ‖iteratedFDeriv ℝ i ν x‖) :=
       mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg hell.le i)
-    _ = (|μ|*w) * (ell^i * ‖iteratedFDeriv ℝ i tan x‖) +
+    _ = (|μ| * w) * (ell^i * ‖iteratedFDeriv ℝ i tan x‖) +
         ell^i * ‖iteratedFDeriv ℝ i ν x‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg hw]
       ring
-    _ ≤ (|μ|*w) * (CT/Δ) + Cnor/Δ :=
+    _ ≤ (|μ| * w) * (CT/Δ) + Cnor/Δ :=
       add_le_add (mul_le_mul_of_nonneg_left htanb (mul_nonneg (abs_nonneg _) hw)) (hνj i hi x hx)
     _ = _ := by ring
 
@@ -2154,7 +2226,9 @@ private theorem mixed_carrier_real_position_prices
     hell hΔ hP₀ hP₁ hval hjet).2
   have hphase (x : Eu n) (hx : x ∈ Z) (i : ℕ) (hi : i < N) :
       ell^i * ‖iteratedFDeriv ℝ (i+1) ψ x‖ ≤ 4*max P₀ P₁ := by
-    have hg : fderiv ℝ ψ =ᶠ[𝓝 x] ξ := (hΩ.mem_nhds (hZ hx)).mono fun y hy => hDf y hy
+    have hg : fderiv ℝ ψ =ᶠ[𝓝 x] ξ := by
+      filter_upwards [hΩ.mem_nhds (hZ hx)] with y hy
+      exact hDf y hy
     rw [← norm_iteratedFDeriv_fderiv, (hg.iteratedFDeriv ℝ i).eq_of_nhds]
     cases i with
     | zero =>
@@ -2429,6 +2503,10 @@ theorem mixed_integer_carrier_physical_packet_weighted_position_velocity
       _ = _ := by ring
   exact ⟨velocity UR hj.1, velocity UI hj.2⟩
 
+section ActualConnectionPrice
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 open GlobalEmbedding.Continuation in
 /-- The scalar connection correction in the physical metric formula, on the same
 open chart and with quantitative estimates only on its prescribed samples. -/
@@ -2529,6 +2607,8 @@ private theorem mixed_carrier_actual_connection_LC_price
   have h₁ := (contDiffOn_infty.mp (hD v z) i).contDiffAt hxΩ
   have h₂ := (contDiffOn_infty.mp (hD z v) i).contDiffAt hxΩ
   have h₃ := (contDiffOn_infty.mp hJ i).contDiffAt hxΩ
+  change ell^i * ‖iteratedFDeriv ℝ i
+    (fun y => (D v z y + D z v y) - (2:ℝ) • J y) x‖ ≤ _
   rw [iteratedFDeriv_sub_apply (h₁.add h₂) (h₃.const_smul (2:ℝ)),
     iteratedFDeriv_add_apply h₁ h₂, iteratedFDeriv_const_smul_apply h₃]
   let U := iteratedFDeriv ℝ i (D v z) x
@@ -2548,6 +2628,8 @@ private theorem mixed_carrier_actual_connection_LC_price
     _ = _ := by
       simp only [K, div_eq_mul_inv, mul_inv_rev]
       ring
+
+end ActualConnectionPrice
 
 open GlobalEmbedding.Continuation in
 /-- Both real components of the transport error use the same integer carrier and the same
@@ -3051,7 +3133,7 @@ theorem mixed_carrier_shape_row_conorm_transfer
     intro i _
     exact congrArg (fun h : ℝ => z i * h) (hread i v t).symm
   have hQ : ‖Q‖ ≤ ‖J‖ * ‖b‖ := by
-    apply Q.opNorm_le_bound₂ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    apply Q.opNorm_le_bound₂ (mul_nonneg (ContinuousLinearMap.opNorm_nonneg J) (norm_nonneg b))
     intro v t
     rw [hvalue]
     calc
@@ -3682,7 +3764,8 @@ theorem mixed_carrier_determinant_prices_of_kernel_columns
   classical
   intro kcol
   have hW : 0 ≤ ∑ l, ‖β l‖ := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hkcol : 0 ≤ kcol := mul_nonneg (norm_nonneg _) hW
+  have hkcol : 0 ≤ kcol :=
+    mul_nonneg (ContinuousLinearMap.opNorm_nonneg (contractionKernelCovectorOperator j.toLinearMap)) hW
   have hKV : 0 ≤ kcol * V := mul_nonneg hkcol hV
   let rad := kcol * V * (Qbar : ℝ)
   have hrad : 0 ≤ rad := mul_nonneg hKV Qbar.coe_nonneg
@@ -4225,14 +4308,15 @@ private theorem mixed_carrier_kernel_projection_joint_floor
       ‖z‖ = ‖(p : S) + (z - (p : S))‖ := congrArg norm (by abel)
       _ ≤ ‖(p : S)‖ + ‖z - (p : S)‖ := norm_add_le _ _
       _ ≤ ‖(p : S)‖ + R_B * ‖b z‖ := add_le_add (le_refl ‖(p : S)‖) herror
-      _ = 1 * ‖e p‖ + R_B * ‖b z‖ := by simp only [e.norm_map, one_mul]
+      _ = 1 * ‖e p‖ + R_B * ‖b z‖ := by simp only [Submodule.norm_coe, e.norm_map, one_mul]
       _ ≤ C * ‖e p‖ + C * ‖b z‖ :=
         add_le_add (mul_le_mul_of_nonneg_right (le_max_left 1 R_B) (norm_nonneg _))
           (mul_le_mul_of_nonneg_right (le_max_right 1 R_B) (norm_nonneg _))
       _ = _ := (mul_add _ _ _).symm
   calc
     (1 / max 1 R_B) * ‖z‖ = ‖z‖ / C := by
-      simpa only [one_div, div_eq_mul_inv] using mul_comm C⁻¹ ‖z‖
+      change (1 / C) * ‖z‖ = ‖z‖ / C
+      simpa only [div_eq_mul_inv, one_mul] using mul_comm C⁻¹ ‖z‖
     _ ≤ _ := (div_le_iff₀ hC).mpr (htotal.trans_eq (mul_comm C _))
 
 private theorem mixed_carrier_kernel_right_block_invertible_of_drift
