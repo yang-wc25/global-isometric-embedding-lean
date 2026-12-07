@@ -1,3 +1,4 @@
+import CriticalEmbedding.NewBatch09.Normal.PhysicalChartExtension
 import GlobalEmbedding.Paper.IncrementsComplexLinearizedMetric
 import CriticalEmbedding.Foundations.Phase1.CoordinatePencil
 import CriticalEmbedding.Foundations.Phase1.WeightedPhysicalReading
@@ -732,5 +733,96 @@ theorem mixed_integer_carrier_packet_contDiff_hasCompactSupport
   have hI := extend UI (fun x hx => (rawAt x hx).2) (fun y hy h => (rawZero y hy h).2)
   exact ⟨hR.1, hI.1, hR.2.1, hI.2.1, hR.2.2.1, hI.2.2.1,
     fun x hx => ⟨hR.2.2.2 x hx, hI.2.2.2 x hx⟩⟩
+
+/-- Places the actual mixed packet on the manifold of the same comparison map.
+The two global increments preserve their original material germs throughout the guard. -/
+theorem mixed_integer_carrier_global_packet
+    {ι : Type*} {S : Type*} {X : Type*} {n p k : ℕ}
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace X] [T2Space X] [ChartedSpace (Eu n) X]
+    [IsManifold 𝓘(ℝ, Eu n) ∞ X]
+    (G : X → Eu p) (hG : ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ G)
+    (d : OpenPartialHomeomorph X (Eu n))
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ, Eu n) ∞ X)
+    {Ω K : Set (Eu n)} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    (hΩd : Ω ⊆ d.target)
+    (himm : ∀ y ∈ Ω, Function.Injective (fderiv ℝ (G ∘ (d.symm : Eu n → X)) y))
+    (m : ι →₀ ℤ) (φ : ι → Eu n → ℝ) (wavelength : ι → ℝ) (w μ : ℝ)
+    (hφ : ∀ l ∈ m.support, ContDiffOn ℝ ∞ (φ l) Ω)
+    (j : S ≃ₗ[ℝ] SymmetricSquare (Eu n))
+    (H : Eu n → S ≃L[ℝ] StrongDual ℝ S)
+    (hH : ∀ y ∈ Ω, ∀ t : S, t ≠ 0 → 0 < H y t t)
+    (B : Eu n → S →L[ℝ] Eu k) (hB : ContDiffOn ℝ ∞ B Ω)
+    (hs : ∀ y ∈ Ω, Function.Surjective (B y))
+    (TR TI : Eu n → StrongDual ℝ S)
+    (hTR : ContDiffOn ℝ ∞ TR Ω) (hTI : ContDiffOn ℝ ∞ TI Ω)
+    (hzero : ∀ y ∈ Ω, y ∉ K → TR y = 0 ∧ TI y = 0)
+    (frame : Eu n → Eu k →L[ℝ] Eu p) (strength : Eu n → Eu k →L[ℝ] Eu k)
+    (hframe : ContDiffOn ℝ ∞ frame Ω) (hstrength : ContDiffOn ℝ ∞ strength Ω) :
+    let F : Eu n → Eu p := G ∘ (d.symm : Eu n → X)
+    let a := fun y : Eu n => ∏ l ∈ m.support,
+      Complex.exp (Complex.I * ((φ l y / wavelength l : ℝ) : ℂ)) ^ (m l)
+    let ξ := fun y : Eu n => ∑ l ∈ m.support,
+      ((m l : ℝ) * (w / wavelength l)) • fderiv ℝ (φ l) y
+    let M := fun y : Eu n => normedMixedStressPencil j (B y) (ξ y)
+    (∀ y ∈ Ω, Function.Bijective (M y)) →
+    let solve := fun (T : Eu n → StrongDual ℝ S) (y : Eu n) =>
+      Function.invFun (M y) ((T y).comp (B y).ker.subtypeL)
+    let cR := fun y : Eu n => (1 / 2 : ℝ) • solve TI y
+    let cI := fun y : Eu n => (-1 / 2 : ℝ) • solve TR y
+    let eR := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (-(mixedStressCovector j (ξ y) (cI y)) - (1 / 2 : ℝ) • TR y)
+    let eI := fun y : Eu n => metricRowCoefficient (H y) (B y)
+      (mixedStressCovector j (ξ y) (cR y) - (1 / 2 : ℝ) • TI y)
+    let CR := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cR y)
+    let CI := fun y : Eu n => (InnerProductSpace.toDual ℝ (Eu n)).symm (cI y)
+    let νR := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eR y)))
+    let νI := fun y : Eu n => frame y (strength y
+      ((InnerProductSpace.toDual ℝ (Eu k)).symm (eI y)))
+    let P := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CR y) + νR y
+    let Q := fun y : Eu n => freeGramRightInverse (fderiv ℝ F y) ((μ * w) • CI y) + νI y
+    let UR := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).re)
+    let UI := fun y : Eu n => WithLp.toLp 2 (fun i : Fin p =>
+      (a y * ((P y i : ℂ) + Complex.I * (Q y i : ℂ))).im)
+    let ZR := Ω.indicator UR
+    let ZI := Ω.indicator UI
+    let WR := d.source.indicator (ZR ∘ (d : X → Eu n))
+    let WI := d.source.indicator (ZI ∘ (d : X → Eu n))
+    ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WR ∧ ContMDiff 𝓘(ℝ, Eu n) 𝓘(ℝ, Eu p) ∞ WI ∧
+      tsupport WR ⊆ d.symm '' K ∧ tsupport WI ⊆ d.symm '' K ∧
+      HasCompactSupport WR ∧ HasCompactSupport WI ∧
+      ∀ y ∈ Ω, WR ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UR ∧
+        WI ∘ (d.symm : Eu n → X) =ᶠ[𝓝 y] UI := by
+  classical
+  intro F a ξ M hM solve cR cI eR eI CR CI νR νI P Q UR UI ZR ZI WR WI
+  have hF : ContDiffOn ℝ ∞ F Ω :=
+    ((hG.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hd)).contDiffOn).mono hΩd
+  obtain ⟨hZR, hZI, hsR, hsI, _, _, hraw⟩ :=
+    mixed_integer_carrier_packet_contDiff_hasCompactSupport hΩ hK hKΩ F hF himm
+      m φ wavelength w μ hφ j H hH B hB hs TR TI hTR hTI hzero frame strength hframe hstrength hM
+  have hKt : K ⊆ d.target := hKΩ.trans hΩd
+  have hImage : IsCompact (d.symm '' K) :=
+    hK.image_of_continuousOn (d.continuousOn_symm.mono hKt)
+  have hbuffer : closure (d.symm '' K) ⊆ d.source := by
+    rw [hImage.isClosed.closure_eq]
+    rintro _ ⟨y, hy, rfl⟩
+    exact d.map_target (hKt hy)
+  obtain ⟨hWR, hsWR, _, hgR⟩ :=
+    CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+      d hd ZR hZR.contDiffOn hsR hbuffer
+  obtain ⟨hWI, hsWI, _, hgI⟩ :=
+    CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer
+      d hd ZI hZI.contDiffOn hsI hbuffer
+  have hR : tsupport WR ⊆ d.symm '' K := by
+    simpa only [hImage.isClosed.closure_eq] using hsWR
+  have hI : tsupport WI ⊆ d.symm '' K := by
+    simpa only [hImage.isClosed.closure_eq] using hsWI
+  refine ⟨hWR, hWI, hR, hI, hImage.of_isClosed_subset (isClosed_tsupport WR) hR,
+    hImage.of_isClosed_subset (isClosed_tsupport WI) hI, ?_⟩
+  intro y hy
+  exact ⟨(hgR y (hΩd hy)).symm.trans (hraw y hy).1,
+    (hgI y (hΩd hy)).symm.trans (hraw y hy).2⟩
 
 end CriticalEmbedding.Correction.IntegerCarriers
