@@ -2,6 +2,8 @@ import CriticalEmbedding.NewBatch10.FirstJetRegularZeros
 import CriticalEmbedding.NewBatch10.SectionZeroDerivative
 import CriticalEmbedding.NewBatch10.EqualDimRegularZeros
 import CriticalEmbedding.NewBatch10.LocalImmersionCoercivity
+import CriticalEmbedding.NewBatch10.StabilizedNormalSections
+import CriticalEmbedding.NewBatch10.SectionZeroNaturality
 import CriticalEmbedding.Reference.NearbyPlanePolar
 import GlobalEmbedding.Paper.ImmersionNormalRank
 import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
@@ -898,5 +900,79 @@ theorem exists_transverse_normal_homotopy
     fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inl ht)) x).trans (congrFun (hleft t ht) x),
     fun t ht x ↦ (hfixed t ((hdead t).mpr (Or.inr ht)) x).trans (congrFun (hright t ht) x),
     fun t x hz ↦ hreg t x (Set.mem_univ _) hz⟩
+
+open Bundle GlobalEmbedding.Paper in
+/-- A section of the actual normal bundle has finitely many zeros and a bijective
+vertical derivative at each zero in every bundle chart containing that point. -/
+theorem exists_transverse_normal_bundle_section_finite_zero_set
+    {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ, E n) ∞ M] (i : M → E (2 * n))
+    (hi : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) ∞ i)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n)) i x)) :
+    let I := 𝓘(ℝ, E n)
+    let K := Phase1.KernelAtlasModel (E (2 * n)) (StrongDual ℝ (E n))
+    let ν := fun y : M ↦ ↥(normalSpace (I := I) i y)
+    let p := Phase1.immersionNormalPrebundle (I := I) i hi hinj
+    letI := p.totalSpaceTopology
+    letI := p.toFiberBundle
+    letI := p.toVectorBundle
+    ∃ s : (x : M) → ν x,
+      ContMDiff I (I.prod 𝓘(ℝ, K)) ∞ (fun x ↦ TotalSpace.mk' K (E := ν) x (s x)) ∧
+      ContMDiff I 𝓘(ℝ, E (2 * n)) ∞ (fun x ↦ (s x : E (2 * n))) ∧
+      {x : M | s x = 0}.Finite ∧
+      ∀ x, s x = 0 → ∀ (e : Trivialization K (TotalSpace.proj : TotalSpace K ν → M))
+        [MemTrivializationAtlas e], x ∈ e.baseSet →
+        Function.Bijective ((e.symmL ℝ x).comp
+          (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s y))).2) x)) := by
+  classical
+  intro I K ν p
+  let _ := p.totalSpaceTopology
+  let _ := p.toFiberBundle
+  let _ := p.toVectorBundle
+  let _ : p.IsContMDiff I ∞ := Phase1.immersionNormalPrebundle_isContMDiff (I := I) i hi hinj
+  let _ := p.contMDiffVectorBundle (n := ∞) I
+  have hdim : Module.finrank ℝ (E n) = n := finrank_euclideanSpace_fin
+  obtain ⟨u, hu, hnormal, hRange, hfinite⟩ :=
+    exists_transverse_normal_section_finite_zero_set (I := I) hdim i hi hinj
+  let s (x : M) : ν x := ⟨u x, hnormal x⟩
+  have hs : ContMDiff I (I.prod 𝓘(ℝ, K)) ∞ (fun x ↦ TotalSpace.mk' K (E := ν) x (s x)) :=
+    contMDiff_normalLift_of_contMDiff (n := n) (J := I) i hi hinj id contMDiff_id u hu hnormal
+  have hfin : {x : M | s x = 0}.Finite := by
+    apply hfinite.subset
+    intro x hx
+    change u x = 0
+    exact congrArg (fun z : ν x ↦ (z : E (2 * n))) (show s x = 0 from hx)
+  refine ⟨s, hs, hu, hfin, ?_⟩
+  intro x hzero e heAtlas he
+  let D := (e.symmL ℝ x).comp
+    (mvfderiv I (fun y ↦ (e (TotalSpace.mk' K (E := ν) y (s y))).2) x)
+  have ht : ContMDiff (I.prod 𝓘(ℝ, K)) (I.prod 𝓘(ℝ, E (2 * n))) ∞
+      (fun z : TotalSpace K ν ↦ TotalSpace.mk' (E (2 * n)) (E := Bundle.Trivial M (E (2 * n)))
+        z.proj (z.2 : E (2 * n))) :=
+    contMDiff_normalTotalInclusion (n := n) i hi hinj
+  let z₀ : TotalSpace K ν := TotalSpace.mk' K x (0 : ν x)
+  have hJ : MDifferentiableAt (I.prod 𝓘(ℝ, K)) 𝓘(ℝ, E (2 * n))
+      (fun z : TotalSpace K ν ↦ (z.2 : E (2 * n))) z₀ :=
+    (Bundle.contMDiffAt_totalSpace.mp (ht z₀)).2.mdifferentiableAt (by simp)
+  have hD : mvfderiv I u x = (normalSpace (I := I) i x).subtypeL.comp D :=
+    mvfderiv_bundleMap_apply_at_section_zero
+      (I := I) (F := K) (E := ν) (Z := E (2 * n)) e (fun y ↦ (normalSpace (I := I) i y).subtypeL)
+      s he hzero (hs.mdifferentiableAt (by simp)) hJ
+  have hu0 : u x = 0 := congrArg (fun z : ν x ↦ (z : E (2 * n))) hzero
+  have hsur : Function.Surjective D := by
+    intro z
+    have hz : (z : E (2 * n)) ∈ (mvfderiv I u x).toLinearMap.range := by
+      rw [hRange x hu0]
+      exact z.property
+    obtain ⟨v, hv⟩ := hz
+    refine ⟨v, Subtype.ext ?_⟩
+    exact (DFunLike.congr_fun hD v).symm.trans hv
+  have hdimT : Module.finrank ℝ (TangentSpace I x) = n :=
+    (tangentSpaceCastModel I x).toLinearEquiv.finrank_eq.trans hdim
+  have hdimν := immersion_normal_rank (I := I) i x (hinj x)
+  change Module.finrank ℝ (ν x) = 2 * n - Module.finrank ℝ (E n) at hdimν
+  have heqdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ (ν x) := by omega
+  exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank heqdim (f := D.toLinearMap)).mpr hsur,
+    hsur⟩
 
 end CriticalEmbedding.NewBatch10
