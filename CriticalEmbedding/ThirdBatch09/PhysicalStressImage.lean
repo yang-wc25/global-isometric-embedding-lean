@@ -313,10 +313,13 @@ private theorem finite_linear_rows_jet_bound
     {q r : ℕ} {b K : ℝ} {Ω : Set X₀} (hΩ : IsOpen Ω) (hb : 0 ≤ b)
     (B : X₀ → Z₀) (T : Fin q → Y₀ →L[ℝ] Z₀) (row : Fin q → X₀ → Y₀)
     (R : Fin q → ℝ) (hsum : Set.EqOn B (fun x => ∑ i, T i (row i x)) Ω)
-    (hT : ∀ i, ‖T i‖ ≤ K) (hrow : ∀ i, ContDiffOn ℝ r (row i) Ω)
+    (hK : 0 ≤ K) (hpoint : ∀ (i : Fin q) (W : Y₀), ‖T i W‖ ≤ K * ‖W‖)
+    (hrow : ∀ i, ContDiffOn ℝ r (row i) Ω)
     (hR : ∀ i, ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r (row i) y‖ ≤ R i) :
     ContDiffOn ℝ r B Ω ∧ ∀ y ∈ Ω, b^(r-1) * ‖iteratedFDeriv ℝ r B y‖ ≤ K * ∑ i, R i := by
   classical
+  have hT (i : Fin q) : ‖T i‖ ≤ K :=
+    ContinuousLinearMap.opNorm_le_bound (T i) hK (hpoint i)
   let g (i : Fin q) (x : X₀) := T i (row i x)
   have hg (i : Fin q) : ContDiffOn ℝ r (g i) Ω :=
     (T i).contDiff.comp_contDiffOn (hrow i)
@@ -422,20 +425,33 @@ private theorem exists_shape_entry_insertion (n q : ℕ) :
 
 private theorem exists_priced_shape_row_operators (q : ℕ) (Jj : S →L[ℝ] shapeReadEntries n) :
     ∃ T : Fin q → shapeReadForm n →L[ℝ] (S →L[ℝ] E q),
-      (∀ i, ‖T i‖ ≤ 1 + ‖Jj‖ * Real.sqrt (n : ℝ)) ∧
+      (∀ (i : Fin q) (W : shapeReadForm n),
+        ‖T i W‖ ≤ (1 + ‖Jj‖ * Real.sqrt (n : ℝ)) * ‖W‖) ∧
       ∀ (A : E q →L[ℝ] shapeReadEntries n) (W : Fin q → shapeReadForm n),
         (∀ v : E q, A v = ∑ i, (v i) • bilinearEntries n (W i)) →
         A.adjoint.comp Jj = ∑ i, T i (W i) := by
   classical
-  obtain ⟨P, hPeval, hP⟩ := exists_shape_adjoint_reader (n := n) q Jj
-  obtain ⟨L, hLeval, hL⟩ := exists_shape_entry_insertion n q
+  obtain ⟨P, hPeval, _⟩ := exists_shape_adjoint_reader (n := n) q Jj
+  obtain ⟨L, hLeval, _⟩ := exists_shape_entry_insertion n q
   refine ⟨fun i => P.comp (L i), ?_, ?_⟩
-  · intro i
+  · intro i W
+    have hLW : ‖L i W‖ ≤ Real.sqrt (n : ℝ) * ‖W‖ := by
+      apply ContinuousLinearMap.opNorm_le_bound _
+        (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg W))
+      intro v
+      rw [hLeval i W v, norm_smul]
+      exact (mul_le_mul (PiLp.norm_apply_le v i) (NewBatch09.norm_bilinearEntries_le n W)
+        (norm_nonneg _) (norm_nonneg _)).trans_eq (mul_comm _ _)
+    change ‖P (L i W)‖ ≤ _
+    rw [hPeval (L i W)]
     calc
-      _ ≤ ‖P‖ * ‖L i‖ := ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖Jj‖ * Real.sqrt (n : ℝ) :=
-        mul_le_mul hP (hL i) (norm_nonneg _) (norm_nonneg _)
-      _ ≤ _ := le_add_of_nonneg_left zero_le_one
+      _ ≤ ‖(L i W).adjoint‖ * ‖Jj‖ := ContinuousLinearMap.opNorm_comp_le _ _
+      _ = ‖L i W‖ * ‖Jj‖ := by rw [ContinuousLinearMap.adjoint.norm_map]
+      _ ≤ (Real.sqrt (n : ℝ) * ‖W‖) * ‖Jj‖ :=
+        mul_le_mul_of_nonneg_right hLW (norm_nonneg _)
+      _ = (‖Jj‖ * Real.sqrt (n : ℝ)) * ‖W‖ := by ring
+      _ ≤ (1 + ‖Jj‖ * Real.sqrt (n : ℝ)) * ‖W‖ :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg W)
   · intro A W hA
     have hcols : A = ∑ i, L i (W i) := by
       apply ContinuousLinearMap.ext
@@ -467,20 +483,18 @@ private theorem exists_actual_shape_row_geometry {n q N : ℕ}
   intro U
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
   obtain ⟨T, hT, hrepr⟩ := exists_priced_shape_row_operators (n := n) q (actualStressMatrixReading j)
-  refine ⟨T, ?_, ?_⟩
-  · intro i W
-    exact ((T i).le_opNorm W).trans (mul_le_mul_of_nonneg_right (hT i) (norm_nonneg W))
-  · intro y hy
-    calc
-      B y = (normalRowEntryMap μ F U y).adjoint.comp (actualStressMatrixReading j) :=
-        actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
-      _ = ∑ i, T i (row i y) := by
-        apply hrepr (normalRowEntryMap μ F U y) (fun i => row i y)
-        intro v
-        rw [normalRowEntryMap_apply, map_sum]
-        apply Finset.sum_congr rfl
-        intro i _
-        exact (bilinearEntries n).map_smul (v i) (row i y)
+  refine ⟨T, hT, ?_⟩
+  intro y hy
+  calc
+    B y = (normalRowEntryMap μ F U y).adjoint.comp (actualStressMatrixReading j) :=
+      actualShapeMap_eq_adjoint_entry_map j μ F frame strength B y (hshape y hy)
+    _ = ∑ i, T i (row i y) := by
+      apply hrepr (normalRowEntryMap μ F U y) (fun i => row i y)
+      intro v
+      rw [normalRowEntryMap_apply, map_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      exact (bilinearEntries n).map_smul (v i) (row i y)
 
 end FixedShapeOperators
 
@@ -514,9 +528,9 @@ theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
   intro q N r b μ _hr hb Ω hΩ F frame strength B hshape U R hrow hR
   let row (i : Fin q) := normalizedNormalShapeRow μ F (U i)
   obtain ⟨T, hpoint, hsum⟩ := exists_actual_shape_row_geometry j μ Ω F frame strength B hshape
-  have hT (i : Fin q) : ‖T i‖ ≤ K := (T i).opNorm_le_bound hK.le (hpoint i)
   exact finite_linear_rows_jet_bound
     (X₀ := E n) (Y₀ := shapeReadForm n) (Z₀ := S →L[ℝ] E q)
-    (q := q) (r := r) (b := b) (K := K) hΩ hb B T row R hsum hT hrow hR
+    (q := q) (r := r) (b := b) (K := K)
+    hΩ hb B T row R hsum hK.le hpoint hrow hR
 
 end CriticalEmbedding.ThirdBatch09

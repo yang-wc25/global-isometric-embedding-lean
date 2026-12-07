@@ -110,7 +110,9 @@ theorem exists_uniform_smoothed_comparison_shape_floor
     have hfj : ContDiffAt ℝ j f z := (hf.contDiffAt (hO.mem_nhds hz)).of_le (by simp)
     have hbj : ContDiffAt ℝ j fbar z := (hfbar.contDiffAt (hO.mem_nhds hz)).of_le (by simp)
     change ‖iteratedFDeriv ℝ j (μ⁻¹ • (fbar - f)) z‖ ≤ δ
-    rw [iteratedFDeriv_const_smul_apply (hbj.sub hfj), iteratedFDeriv_sub_apply hbj hfj,
+    have hdj : ContDiffAt ℝ j (fbar - f) z := hbj.sub hfj
+    rw [iteratedFDeriv_const_smul_apply (a := μ⁻¹) (f := fbar - f) hdj,
+      iteratedFDeriv_sub_apply (f := fbar) (g := f) hbj hfj,
       norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hμ)]
     calc
       _ ≤ μ⁻¹ * (μ * δ) :=
@@ -139,6 +141,13 @@ theorem exists_uniform_smoothed_comparison_shape_floor
     change μ⁻¹ * (inner ℝ (νnew i y) (ShapeResponse.rawHessian (f + μ • u) y v₁ v₂) -
         inner ℝ (ν i y) (ShapeResponse.rawHessian f y v₁ v₂)) = _
     rw [hupdate, mul_sub]
+  letI : NormedAddCommGroup (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+  letI : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+  letI : NormedAddCommGroup (E q →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  letI : Sub (E q →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) := ContinuousLinearMap.sub
   have hop : ‖Snew - Sold‖ ≤ K * δ := by
     apply ContinuousLinearMap.opNorm_le_of_unit_norm (mul_nonneg hK.le hδ.le)
     intro t ht₁
