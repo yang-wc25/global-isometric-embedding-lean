@@ -22,7 +22,7 @@ differentiated in the spatial variable.
 noncomputable section
 
 open Set Filter MeasureTheory Metric GlobalEmbedding.Paper
-open scoped BigOperators Topology RealInnerProductSpace ContDiff
+open scoped BigOperators Topology RealInnerProductSpace ContDiff ENNReal
 
 namespace CriticalEmbedding.Endpoint
 
@@ -110,8 +110,9 @@ theorem centered_moments_positive (μ : Measure Θ) [IsProbabilityMeasure μ]
   have positive : 0 ≤ f := by
     intro θ
     have h := no θ
-    dsimp [f,m]
-    rw [inner_sub_right,real_inner_comm u _,real_inner_comm u _]
+    change 0 ≤ inner ℝ u (m - φ θ)
+    rw [real_inner_comm,inner_sub_left]
+    change inner ℝ (φ θ-m) u ≤ 0 at h
     rw [inner_sub_left] at h
     linarith
   have mean : (∫ θ, m - φ θ ∂μ) = 0 := by
@@ -121,14 +122,14 @@ theorem centered_moments_positive (μ : Measure Θ) [IsProbabilityMeasure μ]
     change (∫ θ, dual (m - φ θ) ∂μ) = 0
     rw [dual.integral_comp_comm ci,mean,map_zero]
   have ae := (integral_eq_zero_iff_of_nonneg positive fi).mp zero
-  have all : f = fun _ => 0 := MeasureTheory.eq_of_ae_eq ae fc continuous_const
+  have all : f = fun _ => 0 := (fc.ae_eq_iff_eq μ continuous_const).mp ae
   apply hu
   apply faithful u (inner ℝ m u)
   intro θ
   have eq := congrFun all θ
   dsimp [f] at eq
-  rw [inner_sub_right,real_inner_comm u _,real_inner_comm u _] at eq
-  linarith
+  rw [real_inner_comm,inner_sub_left] at eq
+  exact (sub_eq_zero.mp eq).symm
 
 variable [Nonempty Θ]
 
@@ -297,7 +298,8 @@ theorem exists_fixed_positive_moment_strata (μ : Measure Θ) [IsProbabilityMeas
   refine ⟨N,hN,center,U,fun i => ⟨op i,base i⟩,?_⟩
   intro node inside
   have perturb (i) : ‖v (node i) - (v ∘ center) i‖ ≤ ε := by
-    have h := (inside i).le
+    have h : ‖φ (node i)-φ (center i)‖ ≤ ε :=
+      (show ‖φ (node i)-φ (center i)‖ < ε from inside i).le
     have equal : v (node i) - (v ∘ center) i = φ (node i) - φ (center i) := by
       dsimp [v]
       abel
@@ -320,7 +322,9 @@ theorem exists_fixed_positive_moment_strata (μ : Measure Θ) [IsProbabilityMeas
   refine ⟨weights,Prod.ext hm ?_⟩
   change (∑ i, weights i • (φ (node i)-m)) = y-a • m at hy
   simp only [smul_sub,Finset.sum_sub_distrib,← Finset.sum_smul,hm] at hy
-  exact sub_right_injective hy
+  change (∑ i, weights i • φ (node i)) = y
+  have cancelled := congrArg (fun z : V => z + a • m) hy
+  simpa only [sub_add_cancel] using cancelled
 
 end Rules
 
