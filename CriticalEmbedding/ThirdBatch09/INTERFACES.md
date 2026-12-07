@@ -1215,3 +1215,9 @@ theorem exists_smoothed_comparison_refined_hessian_jets
 ```
 
 Apart from import/name, removal of σ and σ≤b, and the refined numerical conclusion, all old HG1 binders and actual-operation let fields match literally. The output retains true K*B with K selected before B and later data. j=0 uses HG1 grade zero; j=k+1 uses the public unrelaxed smoothing gain and the same u=w−w(0). No auxiliary public name or stronger operation premise is planned. Actual proof, type and axioms are pending; this phase's main and dual full POST gates must precede body work.
+
+## HG1.R candidate: exact frozen contract retained
+
+`verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt` is 7834B, SHA256 b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a. Its first 2592B are exactly the published interface; the sole import, all binders, let-bound actual maps, and all boundary cases are unchanged. The 5242B suffix contains one proof body and no auxiliary declaration. This is archived source, not an installed canonical module.
+
+The separate 608B probe imports the named module and requests full type plus axioms for the new producer, original HG1 and chartSmoothing_displacement_high_gain. It contains no theorem copy or private replacement. Future provider/source resolution must identify the exact candidate and actual pinned dependencies before a query can count. Full print settings precede all six events; missing or truncated events do not count as an empty axiom set. The allowed baseline remains propext, Classical.choice and Quot.sound. All actual type, axiom and exit fields remain null.

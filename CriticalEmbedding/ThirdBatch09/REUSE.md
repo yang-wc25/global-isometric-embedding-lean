@@ -561,3 +561,11 @@ The implemented anonymous candidate uses the existing WPR1/WSR1 public producers
 This stage freshly read three complete fixed Mathlib files totaling 168006B; eight previously acquired exact project/candidate texts were reread without treating them as new GETs. The source inventory distinguishes provenance and makes no compiled dependency-closure claim. Original reuse notes 2516B and 1529B are preserved, including the actual import ranges read by that role.
 
 No new public theorem is exported by the 7600B anonymous candidate or its reversible private probe. Its conclusion has a complete source proof but has not been accepted by Lean. HG1's actual high-gain primitive may supply the refined Hu table while preserving rho; that next interface still needs scoped claim/freeze before implementation. No ordinary σ≤b bound is silently upgraded to an η>b bound.
+
+## HG1.R: reuse in the implemented refined Hessian source
+
+The candidate reuses the original HG1 zero-grade witness, the existing chartSmoothing smoothness and chartSmoothing_displacement_high_gain results, native-position/chart identities, actual Taylor windows and Mathlib's exact derivative norm shift. No kernel, convolution or polar-calculus theorem is duplicated. The fixed 16-entry source inventory totaling 185716B is reused from phase one; new external source GETs in this body phase are zero. Original acquisition labels refer to their original phase-one reads and do not claim new reads here.
+
+The complete 7834B source and 608B probe are reconstructed from their original agent text and independently hashed. Old HG1 remains an archived dependency requiring native acceptance; its source review is not a compiled provider. Both original independent source reports, all four phase-one publication receipts and the exact original body release are archived. The reused source inventories and future full type/axiom query requirements remain distinct from native validation.
+
+The separate prospective amplitude design keeps the original low guard while normalizing by a clipped positive scalar. It is not part of this source theorem, has no new claim or proof body here, and does not pay the remaining same-operation row/forcing/global inputs.

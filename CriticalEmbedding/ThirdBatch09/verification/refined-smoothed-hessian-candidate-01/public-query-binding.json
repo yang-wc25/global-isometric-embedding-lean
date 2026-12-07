@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "node": "T3.09.HG1.R",
+  "kind": "one-public-import-probe; no theorem cloning",
+  "source_path": "CriticalEmbedding/ThirdBatch09/RefinedSmoothedComparisonHessianJets.lean",
+  "source_identity": {
+    "bytes": 7834,
+    "lines": 139,
+    "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+    "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+  },
+  "source_suffix_identity": {
+    "bytes": 5242,
+    "lines": 94,
+    "sha256": "80e92beb038a61ddf5ac354072934e3264a98e650cfc3b83cfb1da73ff809ecb",
+    "git_blob": "b65ad3ba29fb01514e485838c8592ec1c5ba6153"
+  },
+  "header_identity": {
+    "bytes": 2592,
+    "lines": 45,
+    "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+    "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+  },
+  "header_is_exact_prefix": true,
+  "source_public_names": [
+    "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+  ],
+  "auxiliary_public_names": [],
+  "probe_identity": {
+    "bytes": 608,
+    "lines": 8,
+    "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+    "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+  },
+  "probe_import": "CriticalEmbedding.ThirdBatch09.RefinedSmoothedComparisonHessianJets",
+  "probe_declarations": 0,
+  "events": [
+    {
+      "kind": "type",
+      "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+    },
+    {
+      "kind": "axioms",
+      "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
+    },
+    {
+      "kind": "type",
+      "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+    },
+    {
+      "kind": "axioms",
+      "name": "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget"
+    },
+    {
+      "kind": "type",
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_high_gain"
+    },
+    {
+      "kind": "axioms",
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_high_gain"
+    }
+  ],
+  "full_print_policy_required": true,
+  "actual_provider_source_verified": false,
+  "canonical_installed": false,
+  "actual_native_count": 0,
+  "actual_stdout": null,
+  "actual_stderr": null,
+  "actual_exit": null,
+  "actual_types": null,
+  "actual_axioms": null
+}

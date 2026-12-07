@@ -1507,3 +1507,11 @@ The proof covers natural j−1 at j=0, p=1, b=1 and empty O. It derives all four
 The same-body probe prepares three full types and three separate axiom reports. Full printing must precede the commands, private-name resolution must match the actual declaration, and each list may contain only the standard baseline. An absent or abbreviated event is not acceptance. Canonical/strict/import/default builds remain separate required checks.
 
 Original missing-domain/index and unknown 89980/30241 exit/lock evidence are unchanged. This update starts no compiler and creates no substitute lock or environment. It neither supplies the four actual iteration tables nor proves a full-array, image, signed-mean or global endpoint identity. Theorem 1 remains OPEN and work continues.
+
+## HG1.R: independent review of the implemented frozen producer
+
+The original auditor reviewed all 139 source lines and the 608B public-import probe. Its exact 3101B report and the reuse role's 1613B report are preserved in `verification/refined-smoothed-hessian-candidate-01/`, with the root's full mathematical/source review. The complete source is 7834B and preserves the 2592B frozen header byte for byte. The sole named theorem is planned source text; no canonical module or accepted constant is added.
+
+The old HG1 witness is applied at grade zero and sigma=b with the actual argument order and same native fields. J=0 therefore needs only second-order observer bounds. For j=k+1, the actual smoothing gain at k uses observer orders through 3+k<=J+2, the true tau/2,tau buffers and unchanged plateau, and cancels b^k(b^-1)^k. No division by B occurs. The proof retains empty O, B=0, j=1, center outside O and arbitrary positive s,mu. Smoothness is obtained from the W projection directly, without inserting smoothness of F or D.
+
+There is no Lean parse, inferred type, compiled proof, axiom list or native exit from this review. All six probe events and actual provider/build/import gates remain pending. Original 89980/30241 exits and lock release remain unresolved. TB01's independently checked official toolchain staging is data evidence and explicitly does not release native execution. No binary, replacement lock or second environment is used here. The exact global theorem and same-operation installation remain open.

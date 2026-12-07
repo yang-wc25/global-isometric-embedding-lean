@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "node": "T3.09.HG1.R",
+  "phase": "IMPLEMENTED_UNCOMPILED",
+  "body_release": true,
+  "requirements_before_native": [
+    "Recover authorized original execution/exclusion and exact pinned input evidence, or separately reviewed coordinator generation transition with actual old-domain retirement/isolation evidence",
+    "Do not recreate or replace the old lock or relax old PI1 index/input gates",
+    "Review a separately enumerated source/provider view for this new module and its archived HG1 dependency",
+    "Apply the required full pretty-printer and actual strict policies before query commands"
+  ],
+  "prepared_future_queries": [
+    "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets",
+    "#check @CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "#print axioms CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_hessian_jetBudget",
+    "#check @CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_high_gain",
+    "#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_high_gain"
+  ],
+  "future_native_gates": [
+    "Own target and appropriate producers via actual pinned Lake",
+    "Fresh strict check and independent consumer import resolving the same products",
+    "Complete nontruncated named types and separate axiom events for all three named producers",
+    "Default aggregate and exact global Theorem1 gates remain separate"
+  ],
+  "standard_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "canonical_files_added": 0,
+  "public_constants_added": 0,
+  "native_execution_count": 0,
+  "actual_stdout": null,
+  "actual_stderr": null,
+  "actual_exit": null,
+  "actual_types": null,
+  "actual_axioms": null,
+  "original_sessions": {
+    "lean89980": "UNKNOWN",
+    "wrapper30241": "UNKNOWN",
+    "old_lock_release": "UNOBSERVED"
+  },
+  "Theorem1": "OPEN",
+  "body_release_record": "phase1-body-release-original.json",
+  "source": {
+    "bytes": 7834,
+    "lines": 139,
+    "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+    "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+  },
+  "probe": {
+    "bytes": 608,
+    "lines": 8,
+    "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+    "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+  },
+  "source_review_completed": true,
+  "one_named_source_declaration": 1,
+  "accepted_public_constants_added": 0,
+  "native_execution_released": false,
+  "actual_provider_source_verified": false
+}

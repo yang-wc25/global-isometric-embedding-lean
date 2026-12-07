@@ -1,0 +1,22 @@
+{
+  "event": "HG1.R original proof role released after both actual full phase1 POST",
+  "release_utc": "2026-12-07 06:21:59 UTC",
+  "node": "T3.09.HG1.R",
+  "phase1_commit": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
+  "sole_parent": "0fc9ec17324ea33c44277acb626598299ccfe0a7",
+  "claim": 7473569432,
+  "head": {
+    "bytes": 2592,
+    "lines": 45,
+    "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+    "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+  },
+  "root_POST_sha256": "af2305f003630ed0fc8398cc3cf66f8d55f9f810c1e68e80a5b89a4246b3414a",
+  "independent_POST_sha256": "0a51ce95f346a668073103c56b0e7828a8763cf74a770238fb92252d61ffc5ea",
+  "independent_POST_original_rehashed_by_root": true,
+  "proof_agent": "/root/proof",
+  "permitted_action": "Implement only the unchanged 2592-byte named head as a text candidate; one planned public producer, zero auxiliary public declarations; no added premise/import/axiom/sorry/admit",
+  "native_execution_released": false,
+  "new_environment_released": false,
+  "remote_writer": "/root"
+}

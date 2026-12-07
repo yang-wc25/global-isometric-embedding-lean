@@ -1001,7 +1001,7 @@
       "file": "RefinedSmoothedComparisonHessianJets.lean",
       "kind": "same-actual-smoothed-comparison-refined-hessian-producer",
       "claim": 7473569432,
-      "status": "phase1-registered-no-body-no-native",
+      "status": "implementation-uncompiled-source-reviewed",
       "planned_public_names": [
         "CriticalEmbedding.ThirdBatch09.exists_smoothed_comparison_refined_hessian_jets"
       ],
@@ -1080,7 +1080,7 @@
         },
         {
           "id": "T3.09.HG1.R.7",
-          "goal": "After this phase's main publication and dual actual POST, implement unchanged head, then perform real strict/Lake/import/full-type/standard-axiom verification in the authorized original domain",
+          "goal": "Unchanged-head source implementation complete; actual strict/Lake/provider/import/full-type/standard-axiom verification remains unrun in the authorized domain",
           "dependencies": [
             "T3.09.HG1.R.6",
             "original execution-domain and reviewed source-view evidence"
@@ -1112,17 +1112,42 @@
         "mu>0 without upper bound"
       ],
       "remaining_obligations": [
-        "actual source proof and native validation of this head and original HG1",
+        "actual native/provider validation of this unchanged source head and original HG1",
         "same-operation installation of the refined table as Hu=K*rho",
         "remaining Hf,old-column,old-row and first-jet/shape-floor hypotheses",
         "complete normal-coordinate array, actual forcing/image/mean and global endpoints",
         "exact Theorem1"
       ],
       "canonical_file_present": false,
-      "proof_body_started": false,
+      "proof_body_started": true,
       "native_execution_count": 0,
       "actual_type": null,
-      "actual_axioms": null
+      "actual_axioms": null,
+      "phase1_commit": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
+      "phase1_body_release_utc": "2026-12-07 06:21:59 UTC",
+      "candidate_source_archive": "verification/refined-smoothed-hessian-candidate-01",
+      "candidate_source": {
+        "bytes": 7834,
+        "lines": 139,
+        "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+        "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+      },
+      "public_import_probe": {
+        "bytes": 608,
+        "lines": 8,
+        "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+        "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+      },
+      "frozen_head_preserved": true,
+      "independent_source_review": {
+        "bytes": 3101,
+        "sha256": "9c168bc9de2458d880dc35e25a4504341cf330318877384c76a8f9b5f6300334",
+        "git_blob": "cd566a56cbb1d9688a16d058d0d49574c488d950"
+      },
+      "named_declarations_in_source": 1,
+      "auxiliary_declarations_in_source": 0,
+      "accepted_public_constants_added": 0,
+      "actual_native_exit": null
     }
   ],
   "additional_claims": [

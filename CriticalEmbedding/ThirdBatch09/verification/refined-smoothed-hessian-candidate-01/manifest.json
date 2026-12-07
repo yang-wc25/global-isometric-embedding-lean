@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "node": "T3.09.HG1.R",
+  "status": "IMPLEMENTED_UNCOMPILED",
+  "phase1_commit": "f9d2f754222ff9e01073c8eae00c2d836992cd28",
+  "claim": 7473569432,
+  "archive": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01",
+  "files": [
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/README.md",
+      "bytes": 1469,
+      "sha256": "0066b3178e1f8940d04dfc1707b2963e24d24c0a0baacb51d73638c62768c35b",
+      "git_blob": "4c662a47adaa4154076591f65dba522d1b946b7e"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJets.lean.txt",
+      "bytes": 7834,
+      "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+      "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/RefinedSmoothedComparisonHessianJetsQuery.lean.txt",
+      "bytes": 608,
+      "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+      "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/frozen-interface.lean.txt",
+      "bytes": 2592,
+      "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+      "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/proof-suffix.lean.txt",
+      "bytes": 5242,
+      "sha256": "80e92beb038a61ddf5ac354072934e3264a98e650cfc3b83cfb1da73ff809ecb",
+      "git_blob": "b65ad3ba29fb01514e485838c8592ec1c5ba6153"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/root-source-review.md",
+      "bytes": 7831,
+      "sha256": "7ef96779e11e629b51a02c273b610dd329bc7b8080866efe9b71cbd7200d9967",
+      "git_blob": "9b882e7e431d041babdc8cb3e278d2d04220e3e6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/independent-source-review-original.txt",
+      "bytes": 3101,
+      "sha256": "9c168bc9de2458d880dc35e25a4504341cf330318877384c76a8f9b5f6300334",
+      "git_blob": "cd566a56cbb1d9688a16d058d0d49574c488d950"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/reuse-source-review-original.txt",
+      "bytes": 1613,
+      "sha256": "da145d83e9303974316c29b7d52af8160855cb6599f6b630b57e1d332a9106d2",
+      "git_blob": "26940be108b883e3c7e83c38bea420d5d26d4c62"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/public-query-binding.json",
+      "bytes": 2377,
+      "sha256": "6f888fbfeb20bbaf110a173c6995588f8e484ebf684fa2670b95f0a9232485f8",
+      "git_blob": "b21bc989a9c00d2543275d6bbae6571b155f79cb"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/source-identities.json",
+      "bytes": 9248,
+      "sha256": "c826c54b0a6bbc22a7addfefdd209772096032732dddfdf03d86fd308df179e9",
+      "git_blob": "a6405002529a8cabc96aafaf40dd0b9a024f8fbd"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/native-verification-plan.json",
+      "bytes": 2692,
+      "sha256": "7551bd477b8c9dae466733815fd6d2e8f4235d0da8ee9cafb514385aba034775",
+      "git_blob": "36abcb0b0f935026014631c8d9b3f45db7127b38"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/phase1-root-PRE-original.json",
+      "bytes": 4163,
+      "sha256": "5485a305e4c455764a5e0048978365b23e68e798d800539bccebcbb6f9eafd29",
+      "git_blob": "77d6e295ed917c052eb03099d9fb02248dd58d92"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/phase1-independent-PRE-original.json",
+      "bytes": 1642,
+      "sha256": "e7238d964c95a13e25899390e44fe0da581ab19272fa4e5bacfd2920607cf3eb",
+      "git_blob": "89c3521c882b7a331ba57c8650e76078aa774209"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/phase1-root-POST-original.json",
+      "bytes": 4861,
+      "sha256": "af2305f003630ed0fc8398cc3cf66f8d55f9f810c1e68e80a5b89a4246b3414a",
+      "git_blob": "9395508a91a781256377b3f982e1daecc63544e3"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/phase1-independent-POST-original.json",
+      "bytes": 1795,
+      "sha256": "0a51ce95f346a668073103c56b0e7828a8763cf74a770238fb92252d61ffc5ea",
+      "git_blob": "c10ea91eef89a307e9c776e37609154a2588cbb5"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/phase1-body-release-original.json",
+      "bytes": 1076,
+      "sha256": "7be435acffc4a099e947832f559de6a2af881396450834f4df81120765138abe",
+      "git_blob": "0639bbb3ad8780fa03948e3164e72a68b0a205c6"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/verification/refined-smoothed-hessian-candidate-01/claim-body-original.md",
+      "bytes": 7011,
+      "sha256": "60080181da480596116b22f1cf28ae7a21e29b31269cd74a5991e1039df92e2f",
+      "git_blob": "5d1f04b228b34acffafdbb8438b82c174a73b1a9"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/README.md",
+      "bytes": 23194,
+      "sha256": "a49243ffa1fc8ed1dec6b5d125ba59bfdc01374fe216918881a5e4574e195c34",
+      "git_blob": "8fe5e82b3c993d8803ba6887dd0fc06516862294"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/BLUEPRINT.md",
+      "bytes": 105283,
+      "sha256": "2714445dd2d152f010869b1336c4251f05728edc5887d37ef5eff52aa594102c",
+      "git_blob": "8ad73c91ed243e8e804f5bad624a878b436e427b"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/INTERFACES.md",
+      "bytes": 72251,
+      "sha256": "5d43dd176bc34015bdd1fceda17f32a9f15bfa07a75ce9662ea1dae900ab7767",
+      "git_blob": "2c411c9cda8fa575808d589eca2c720347ef0b88"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/AUDIT.md",
+      "bytes": 145812,
+      "sha256": "72511ff7239c775f50a64be4e52b67293f96c4dc91c4f176e82510dc1bd76eaf",
+      "git_blob": "cede5d88cbf45cc4f0b3425979fee1c9735a4eba"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/REUSE.md",
+      "bytes": 111402,
+      "sha256": "40b12c167cc14a6da168b26a2a9c37f2a7fca2f18bc9b80ef1d585477401dfad",
+      "git_blob": "4097f4843212662e6d1ce2e5dd5c4596fd942f80"
+    },
+    {
+      "path": "CriticalEmbedding/ThirdBatch09/dependencies.json",
+      "bytes": 54044,
+      "sha256": "4ffcfa0f67b9984ffc059c8d5e0ab7dbb1effa376b9add836a99b24f255969ba",
+      "git_blob": "65a0d8705eca8bf7ed50a1c25c07ca41b2ea854f"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "phase1_original_receipts_bytes": 12461,
+  "original_release": {
+    "bytes": 1076,
+    "sha256": "7be435acffc4a099e947832f559de6a2af881396450834f4df81120765138abe",
+    "git_blob": "0639bbb3ad8780fa03948e3164e72a68b0a205c6"
+  },
+  "source": {
+    "bytes": 7834,
+    "lines": 139,
+    "sha256": "b172a921b69a77e7bf14b63745cd0fc0192c9bd85faec2d039a4c12a50fc265a",
+    "git_blob": "dc772202171b83f4b553b2bde93021e4c8f7a5df"
+  },
+  "probe": {
+    "bytes": 608,
+    "lines": 8,
+    "sha256": "d9126feee9a2f9c81171bf903913319f67204ebda551a8d7dbe69d777e5a7e7e",
+    "git_blob": "af648962efea292f4dfb7dd12adb03e99c259b75"
+  },
+  "header": {
+    "bytes": 2592,
+    "lines": 45,
+    "sha256": "5ce0b558639d8e67ac001280811dc91a40040a56525655e44d383e1899eb8924",
+    "git_blob": "7cd680656dd93238252d35119cb3440396e58664"
+  },
+  "source_exact_head_plus_suffix": true,
+  "one_planned_named_source_declaration": 1,
+  "auxiliary_source_declarations": 0,
+  "canonical_files_added": 0,
+  "accepted_public_constants_added": 0,
+  "native_executions": 0,
+  "actual_type": null,
+  "actual_axioms": null,
+  "actual_exit": null,
+  "Theorem1": "OPEN"
+}

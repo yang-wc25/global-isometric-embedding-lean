@@ -450,3 +450,13 @@ This is the next complementary child of the existing HG1 branch, registered at 7
 The same implicit model/manifold and M₀,J,L,P,T precede K. Keep all maximal-atlas, cutoff, W C³, active-count and observer assumptions, positive s/μ, 0<b≤1 and 2b≤τ. The statement permits empty O, arbitrary baseline F and tensor D, and a center outside O. Its natural j−1 makes orders zero and one unweighted. It does not add μ≤1 or s≤1, provide the other three old tables, prove the old floor or force the normal image/mean conditions. HG1 still supplies its separate regularity component. The prior WSR1.RC anonymous check is not a named API.
 
 Only the no-body interface is presently frozen; no implementation begins until this publication's dual actual full POST and root release. The original 24 nodes, shared DAG and native gates retain their status.
+
+## T3.09.HG1.R: implementation of the frozen seven-leaf subgraph
+
+After f9d2f754 and both actual phase-one POSTs, the original proof role implemented the exact frozen producer. The 7834B candidate and complete independent reviews are in `verification/refined-smoothed-hessian-candidate-01/`. Only this existing node changes status; the other 24 nodes and all original claims remain intact.
+
+The finite price is chosen first from the old grade-zero HG1 witness K0 and the positive-order costs gain(k), k<J: K=1+K0+sum(max(0,gain(k))). The actual native algebra identifies u=w-w(0) after canceling the physical s*mu multiplier with the native s divisor and then mu. Chart smoothing supplies smoothness on the actual open observer independently of D or F. Two derivative shifts remove the constant at order j+2.
+
+At j=0 the same old HG1 operation is used with sigma=b and observer bounds restricted to order two. At j=k+1, the original outer/inner Taylor windows and plateau supply the unchanged high_gain theorem at k. Its b^-k factor cancels the requested b^k exactly. Thus the one K works before B and every later operation, including B=0. B=rho is a future same-operation application, not an extra premise or an already installed iteration table.
+
+The numerical Hessian table is the only new source conclusion. The remaining old tables, true du bound, shape floor, complete normal array, forcing/image/mean conditions and endpoint assembly retain their existing obligations. Leaf 7 still needs actual pinned native/provider/strict/import/full-type/axiom verification; all actual outputs are absent. Original execution-domain recovery is not bypassed. A possible rho-preserving polar-response interface is only a separate no-body design at this checkpoint.
