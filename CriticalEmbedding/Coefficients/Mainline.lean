@@ -1,4 +1,9 @@
 import CriticalEmbedding.Incidence.Mainline
+import CriticalEmbedding.Coefficients.GlobalPolynomialEndpoint
+import CriticalEmbedding.Coefficients.ExceptionalMarkCovers
+import CriticalEmbedding.Coefficients.OriginalPacketRankStrata
+import CriticalEmbedding.Coefficients.OriginalPacketCorankElection
+import CriticalEmbedding.Coefficients.SingularSubdivisionChains
 import CriticalEmbedding.Coefficients.EquatorialMarkedHomology
 import CriticalEmbedding.Coefficients.NormalDiskLinearization
 import CriticalEmbedding.Coefficients.LocalRelativeHomology
@@ -443,4 +448,17 @@ its actual stress kernel, rank and bounded local inverses on each chosen
 parameter window. Nominated second roots and moving-root directions
 use the actual held kernel and arbitrary independent four-column
 coefficients; their projective chart dimensions retain the first root.
+The enlarged endpoint now retains a single finite sample family and
+positive threshold across the full slow base, with genuine smooth
+charts for every sampled coefficient. Its common four-column seed has
+bare residual rank at most four, so polynomial elimination must move
+the independent indexed coefficient family. The full packet's cokernel
+and rank normals agree with the actual residual on the held kernel.
+One actual coefficient parameter excludes all physical coranks at least
+two over every slow point, angle and pulse; corank one still requires
+the remaining global comparison.
+The exceptional root charts cover every original root over an exceptional
+parameter, with the stated ambient and incidence dimension costs.
+Integral affine subdivision has its alternating boundary and an explicit
+chain homotopy; its transport to actual singular chains remains separate.
 -/
