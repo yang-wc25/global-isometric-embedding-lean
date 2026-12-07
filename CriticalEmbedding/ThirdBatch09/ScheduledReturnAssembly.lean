@@ -176,11 +176,17 @@ theorem scheduled_embedding_of_same_return_estimates {S : Type v}
       (by
         intro t ht
         obtain rfl : t = 0 := Nat.le_zero.mp ht
-        simpa only [pow_zero, one_mul, mul_one, Nat.sub_zero, Nat.zero_add, norm_iteratedFDeriv_one] using herrJet)
+        simp only [pow_zero, one_mul, mul_one, Nat.sub_zero]
+        change ‖iteratedFDeriv ℝ 1 (Werr j ∘ (e.symm : E n → M)) (e x)‖ ≤ _
+        rw [norm_iteratedFDeriv_one]
+        exact herrJet)
       (by
         intro t ht
         obtain rfl : t = 0 := Nat.le_zero.mp ht
-        simpa only [pow_zero, one_mul, Nat.zero_add, norm_iteratedFDeriv_one] using hfirst x j)
+        simp only [pow_zero, one_mul]
+        change ‖iteratedFDeriv ℝ 1 (returnMap j ∘ (e.symm : E n → M)) (e x)‖ ≤ _
+        rw [norm_iteratedFDeriv_one]
+        exact hfirst x j)
     refine ⟨CT + R + 2 * (‖v‖ * ‖w‖) * (2 : ℝ)^m * A * C r, ?_, hpaid⟩
     rw [hFstep j]
     simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hbnd

@@ -448,6 +448,7 @@ private theorem exists_priced_shape_row_operators (q : ℕ) (Jj : S →L[ℝ] sh
       _ = ∑ i, (P.comp (L i)) (W i) := by
         simp only [map_sum, ContinuousLinearMap.comp_apply]
 
+set_option maxHeartbeats 1000000 in
 theorem exists_actual_shape_map_jet_bound_of_normalized_row_bounds
     {n : ℕ} {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) :

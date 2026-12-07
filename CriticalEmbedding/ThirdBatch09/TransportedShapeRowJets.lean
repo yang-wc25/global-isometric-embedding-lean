@@ -113,7 +113,10 @@ theorem normalizedNormalShapeRow_transport_jetBudget
     (D := X) (V₀ := Y) (H := X →L[ℝ] X →L[ℝ] Y) (G := X →L[ℝ] X →L[ℝ] ℝ)
     J σ O hO μ hμ hμ₁
     (NewBatch09.normalHessianPair («X» := X) (H := Y))
-    (NewBatch09.norm_normalHessianPair_le_one («X» := X) (H := Y))
+    (by
+      unfold NewBatch09.normalHessianPair
+      apply (ContinuousLinearMap.norm_precompR_le X _).trans
+      exact (ContinuousLinearMap.norm_precompR_le X _).trans (norm_innerSL_le ℝ))
     ν (NormalColumns.actualColumnResponse f u μ ν) (ShapeResponse.transportedColumn f u μ ν)
     (ShapeResponse.rawHessian f) (ShapeResponse.rawHessian u)
     (NewBatch09.normalizedNormalShapeRow μ f ν)
