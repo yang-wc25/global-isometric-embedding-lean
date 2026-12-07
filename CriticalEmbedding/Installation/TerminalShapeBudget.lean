@@ -256,7 +256,11 @@ private theorem position_eq_modes [Fintype pIdx] (p : MainPacket pReg pIdx pN pF
   classical
   funext y
   rw [Fintype.sum_prod_type]
-  unfold MainPacket.position
+  let x : Xₘ := c + (s:ℝ) • y
+  change (∑ i : pIdx, p.mask i x • p.transport i x
+    (harmonicPrimitive Finset.univ TerminalFourierData.harmonicOrder
+      (p.accel i x).1 (p.accel i x).2 (nativePhase (p.phase i) c s y))) = _
+  dsimp only [x]
   apply Finset.sum_congr rfl
   intro i _
   simp only [harmonicPrimitive, trigWave, map_sum, Finset.smul_sum]
@@ -293,7 +297,7 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
   have hPU : (2:ℝ)^(J+2)*P*R ≤ U := by dsimp [U]; linarith
   obtain ⟨A,hA,paid⟩ := NativePhysicalRadialJets.exists_physical_radial_tensor_bound
     (N := pD) J χ hL hΩ hLΩ hχ U (hM.trans hMU)
-  refine ⟨1+|k⁻¹^2|*A, by positivity, ?_⟩
+  refine ⟨1+abs (k⁻¹^2) * A, by positivity, ?_⟩
   intro p pr c s O S t phase hO hS hmap hobs hs ht ht₁ data cap
   subst φ
   let pt := fun y : Xₘ => c+(s:ℝ) • y
@@ -370,8 +374,8 @@ private theorem one_mode_shape_price [Fintype pIdx] (J : ℕ) (φ : pIdx → X�
       field_simp [show k ≠ 0 from physicalMode_ne a.2] <;> ring
     change _ - shapeModeAcceleration p c s a y = _ - _
     rw [hb]
-  have hsmall : JetBudget J nativeScale O S err ((1+|k⁻¹^2|*A)*t) := by
-    refine JetBudget.le (show JetBudget J nativeScale O S err (|k⁻¹^2|*A*((s:ℝ)/r)) from
+  have hsmall : JetBudget J nativeScale O S err ((1+abs (k⁻¹^2) * A)*t) := by
+    refine JetBudget.le (show JetBudget J nativeScale O S err (abs (k⁻¹^2) * A*((s:ℝ)/r)) from
       ⟨hreg,source.2⟩) ?_
     exact (mul_le_mul_of_nonneg_left hratio (by positivity)).trans
       (mul_le_mul_of_nonneg_right (by linarith) ht)
@@ -420,8 +424,12 @@ private theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx
   have eq : EqOn (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y - packetAcceleration p c s y)
       (fun y => ∑ a, err a y) O := by
     intro y hy
-    rw [position_eq_modes, shape_sum_hessian hO row reg hy]
-    exact (Finset.sum_sub_distrib).symm
+    change fderiv ℝ (fderiv ℝ (p.position c s)) y - packetAcceleration p c s y = ∑ a, err a y
+    rw [position_eq_modes]
+    change fderiv ℝ (fderiv ℝ (fun z => ∑ a : pIdx × Fin 2, row a z)) y -
+      (∑ a : pIdx × Fin 2, shapeModeAcceleration p c s a y) =
+      ∑ a : pIdx × Fin 2, (fderiv ℝ (fderiv ℝ (row a)) y - shapeModeAcceleration p c s a y)
+    rw [shape_sum_hessian hO row reg hy, Finset.sum_sub_distrib]
   have main : JetBudget J nativeScale O S
       (fun y => fderiv ℝ (fderiv ℝ (p.position c s)) y - packetAcceleration p c s y) (A*t) := by
     rw [show A*t = ∑ a, modeCap a*t from Finset.sum_mul _ _ _]
@@ -442,7 +450,11 @@ private theorem exists_packet_hessian_prices [Fintype pIdx] (J : ℕ) (φ : pIdx
       O S (p.mask i) (p.transport i) (p.accel i) hO hSO hmat hobs
       ((valid.masks i).le (caps i).1) ((valid.transports i).le (caps i).2.1)
       ((valid.accelerations i).le (caps i).2.2) 0
-    simpa only [term,pt,TerminalFourierData.harmonicOrder,zero_add] using h
+    have sameOrder : (fun h : Fin 2 => (h.val : ℤ) + 1) = TerminalFourierData.harmonicOrder := rfl
+    dsimp only at h
+    simp only [zero_add] at h
+    rw [sameOrder] at h
+    exact h
   have posJB : JetBudget (J+2) nativeScale O S (p.position c s) L :=
     shape_sum_price hO hSO term (fun i => posCap i * M * P * R) each
   have dreg : ContDiffOn ℝ (J+1 : ℕ) (fderiv ℝ (p.position c s)) O :=
@@ -516,7 +528,10 @@ private theorem packetAcceleration_installed_apply (T : TerminalFourierData sReg
     rw [hz]
   have mainFix (m : InstalledPacket.MasterEntry data) :
       p.transport (.inr m) x (axis m.1 x) = axis m.1 x := by
-    change inner ℝ (axis m.1 x) (axis m.1 x) • axis m.1 x = _
+    have read : p.transport (.inr m) x = (innerSL ℝ (axis m.1 x)).smulRight (axis m.1 x) := by
+      dsimp only [p, InstalledPacket.packet] <;> rfl
+    rw [read]
+    change inner ℝ (axis m.1 x) (axis m.1 x) • axis m.1 x = axis m.1 x
     rw [real_inner_self_eq_norm_sq, haxis m.1]
     norm_num
   have weakSlot (j : ↥data.residual) (h : Fin 2) :
@@ -547,9 +562,16 @@ private theorem packetAcceleration_installed_apply (T : TerminalFourierData sReg
           ξ v • (ξ w • (χ • primitiveCircle (physicalMode h * (φ x / (s:ℝ)))
             (p.transport (.inr m) x (if h=0 then -g • U else 0))
             (p.transport (.inr m) x 0))) := by
+      have mask : p.mask (.inr m) x = χ := rfl
+      have cosSlot : (p.accel (.inr m) x).1 h = (if h = 0 then -g • U else 0) := by
+        by_cases z : h = 0 <;> simp only [p,InstalledPacket.packet,z,ite_true,ite_false,U,g]
+      have sinSlot : (p.accel (.inr m) x).2 h = 0 := rfl
+      simp only [shapeModeAcceleration, ContinuousLinearMap.smulRight_apply]
       change fderiv ℝ (p.phase (.inr m)) x v • (fderiv ℝ (p.phase (.inr m)) x w •
-        (χ • primitiveCircle (physicalMode h * nativePhase (p.phase (.inr m)) c s y) _ _)) = _
-      rw [mainPhase,base]
+        (p.mask (.inr m) x • primitiveCircle (physicalMode h * nativePhase (p.phase (.inr m)) c s y)
+          (p.transport (.inr m) x ((p.accel (.inr m) x).1 h))
+          (p.transport (.inr m) x ((p.accel (.inr m) x).2 h)))) = _
+      rw [mask, cosSlot, sinSlot, mainPhase, base]
     rw [Fin.sum_univ_two,slot,slot]
     norm_num [physicalMode, TerminalFourierData.harmonicOrder, primitiveCircle, U, mainFix,
       map_smul, smul_smul, mul_assoc, χ, φ, ξ, g]
@@ -763,7 +785,8 @@ private theorem old_hessian_budget (J : ℕ) (O S Ω : Set D)
     intro w
     rw [native_hessian_apply F c s y v w ((hF.contDiffAt
       (hΩ.mem_nhds (hpoint y hy))).of_le (by simp))]
-    change (s:ℝ) • _ = ((s:ℝ)/(r:ℝ)) • ((r:ℝ) • _)
+    let value : V := fderiv ℝ (fderiv ℝ F) (c + (s:ℝ) • y) v w
+    change (s:ℝ) • value = ((s:ℝ)/(r:ℝ)) • ((r:ℝ) • value)
     rw [smul_smul,div_mul_cancel₀ _ r.property.ne']
   apply (budget_eqOn hO hSO hid scaled).le
   exact (mul_le_mul_of_nonneg_right hrt hM).trans_eq (mul_comm t M)
@@ -817,8 +840,11 @@ private theorem realizes_true_shape (F f u : D → V) (c : D) (s : {t : ℝ // 0
   have second : fderiv ℝ (fderiv ℝ (nativePosition (g ∘ (e.symm : D → M)) c s)) y =
       fderiv ℝ (fderiv ℝ Q) y := jets.2.trans (old.fderiv (𝕜 := ℝ)).fderiv_eq
   have hphys := nativeProjectedHessian_chart_tangents g hg e he x hx c s y hxy v w
+  have sameProjection : (PolarGap.firstJetNormal
+      (fderiv ℝ (nativePosition (g ∘ (e.symm : D → M)) c s) y)).starProjection = pr :=
+    congrArg (fun A : D →L[ℝ] V => (PolarGap.firstJetNormal A).starProjection) first
   unfold nativeProjectedHessian at hphys
-  rw [first,second] at hphys
+  rw [sameProjection,second] at hphys
   change pr B = (s:ℝ) • S at hphys
   have hread : read (pr B) = read B :=
     congrArg (fun K : V →L[ℝ] Rng => K B) (hnew y hy)
@@ -884,13 +910,14 @@ private theorem budget_cap {Ev : Type*} [Fintype Ev] [Fintype G] [Fintype κ]
     simp only [CopyPlan.donorPrice]
     rw [Finset.sum_comm]
     simp only [Finset.sum_ite_eq,Finset.mem_univ,if_true]
-  rw [he]
-  simp only [Fintype.sum_sigma,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  rw [he,Fintype.sum_sigma]
   apply Finset.sum_le_sum
   intro o _
+  rw [Fintype.sum_sigma]
   apply Finset.sum_le_sum
   intro g _
-  have hc : (plan.scheme o g).count ≤ 5 := by cases plan.scheme o g <;> decide
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have hc : (plan.scheme o g).count ≤ 5 := by cases plan.scheme o g <;> simp [Funding.count]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (hp o)
 
 structure ShapePrices where
@@ -975,7 +1002,8 @@ private theorem reader_on_payer [Fintype ι] [Fintype κ] [Fintype G]
       (frame.gain w.C k y • e k) = _
     rw [(frame.frame y).inner_map_map, real_inner_self_eq_norm_sq, e.norm_eq_one, one_pow,one_smul,gain]
   · intro i _ hik
-    change inner ℝ (frame.frame y (e i)) (frame.frame y (e k)) • _ = _
+    change inner ℝ (frame.frame y (e i)) (frame.frame y (e k)) •
+      (frame.gain w.C i y • e i) = (0 : Rng)
     rw [(frame.frame y).inner_map_map, e.orthonormal.inner_eq_zero hik,zero_smul]
   · simp
 
@@ -1035,7 +1063,10 @@ private theorem assembled_shape [Fintype ι] [Fintype κ] [Fintype G]
   have so : Set.EqOn (fun y => μ⁻¹ • readTensor (L₀ y) (hp P y) - frame.model C w.point y)
       (fun y => ∑ i, er i y) O := by
     intro y _
-    ext v x
+    apply ContinuousLinearMap.ext
+    intro v
+    apply ContinuousLinearMap.ext
+    intro x
     change μ⁻¹ • ((∑ i, frame.rowReader C i y) (hp P y v x)) -
       (∑ i, frame.rowModel C i w.point y) v x = (∑ i, er i y) v x
     simp only [ContinuousLinearMap.sum_apply, Finset.smul_sum, er,
@@ -1062,7 +1093,9 @@ private theorem assembled_shape [Fintype ι] [Fintype κ] [Fintype G]
       (B j) p.column 1 Dcost hμ hC (w.b j) (U j) L₀ L₁ (e (hist.payerIndex j))
       (hb j) (h.regularDonor j) paid hist.oldReading (reader_on_payer hist j)
       (h.donorUnit j) hΔ
-    simpa only [charge,e.norm_eq_one,mul_one] using got
+    dsimp only [charge,H,z,hp,readTensor,O,S,C,μ] at got ⊢
+    simp only [e.norm_eq_one,mul_one] at got
+    exact got
   have strong := shape_sum_price ho hs
     (fun j y => μ⁻¹ • readTensor (L₁ y) (hp (z j) y)) charge bz
   have mix := JetBudget.add ho hs (JetBudget.add ho hs (JetBudget.add ho hs
@@ -1091,9 +1124,13 @@ private theorem assembled_shape [Fintype ι] [Fintype κ] [Fintype G]
   have dh : hp (P+w.Z) y = hp P y + μ • hp Nrm y + (∑ j, hp (z j) y) + μ^2 • hp Tan y := by
     rw [zs]
     change fderiv ℝ (fderiv ℝ ((P + μ • Nrm + sumZ) + μ^2 • Tan)) y = _
-    rw [hessian_add_on ho ((preg.add (nreg.const_smul μ)).add sumReg) (treg.const_smul _) hy,
-      hessian_add_on ho (preg.add (nreg.const_smul μ)) sumReg hy,
-      hessian_add_on ho preg (nreg.const_smul μ) hy, shape_sum_hessian ho (z : κ → D → V) zreg hy]
+    rw [hessian_add_on (f:=P + μ • Nrm + sumZ) (g:=μ^2 • Tan) ho
+          ((preg.add (nreg.const_smul μ)).add sumReg) (treg.const_smul (μ^2)) hy,
+        hessian_add_on (f:=P + μ • Nrm) (g:=sumZ) ho (preg.add (nreg.const_smul μ)) sumReg hy,
+        hessian_add_on (f:=P) (g:=μ • Nrm) ho preg (nreg.const_smul μ) hy]
+    have sumH : fderiv ℝ (fderiv ℝ sumZ) y = ∑ j, hp (z j) y :=
+      shape_sum_hessian ho (z : κ → D → V) zreg hy
+    rw [sumH]
     change hp P y + hp (μ • Nrm) y + (∑ j, hp (z j) y) + hp (μ^2 • Tan) y = _
     simp only [hscale,Pi.smul_apply]
   have diff_apply (u : V) : Δ y u = μ⁻¹ • (L₁ y u - L₀ y u) := rfl
@@ -1338,8 +1375,13 @@ theorem exists_four_part_terminal_shape_budget_uniform_ratios
     ∀ (weight : Ord → D → ℝ) (pulseAmp pulseE : D → ℝ)
       (rOrd : Ord → ℝ) (rPulse rTerm : ℝ),
     let data : SlowDebit.FourPartData Ord Res Ax Mode Site D :=
-      {base with ordinaryWeight := weight, pulseAmplitude := pulseAmp, pulseEnergy := pulseE,
-        ordinaryRatio := rOrd, pulseRatio := rPulse, terminalRatio := rTerm}
+      { base with
+        ordinaryWeight := weight
+        pulseAmplitude := pulseAmp
+        pulseEnergy := pulseE
+        ordinaryRatio := rOrd
+        pulseRatio := rPulse
+        terminalRatio := rTerm }
     ∀ (w : Window Reg (Label data) κ G n (criticalDim n) (criticalDim n))
       (frame : OldFrame n (criticalDim n) q) (A : ℝ)
       (a b : Res → (x : D) → Fin 2 → Fib x) (Q : (x : D) → Fib x →ₗᵢ[ℝ] E (criticalDim n))
