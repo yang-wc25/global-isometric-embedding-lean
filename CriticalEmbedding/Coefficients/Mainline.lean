@@ -545,6 +545,24 @@ import CriticalEmbedding.Coefficients.NativeMovingDirectionCorank
 import CriticalEmbedding.Coefficients.NativeCriticalReferenceFiber
 import CriticalEmbedding.Coefficients.NativeRadialDirectionFibers
 
+import CriticalEmbedding.Coefficients.NativeSchurGroupContinuation
+import CriticalEmbedding.Coefficients.NativeMaterialSchurContinuation
+import CriticalEmbedding.Coefficients.NativeLeftGroupContinuation
+import CriticalEmbedding.Coefficients.NativeMaterialSlowDerivative
+import CriticalEmbedding.Coefficients.NativeRotatedResidualDerivative
+import CriticalEmbedding.Coefficients.NativeElectedTransposeRead
+import CriticalEmbedding.Coefficients.NativeTransportedTranspose
+import CriticalEmbedding.Coefficients.NativePulseRatioPrice
+import CriticalEmbedding.Coefficients.NativeFundedWindowPosition
+import CriticalEmbedding.Coefficients.NativePolarHistoryRegularity
+import CriticalEmbedding.Coefficients.NativeElectedWorkingWindow
+import CriticalEmbedding.Coefficients.NativePulseTransportRegularity
+import CriticalEmbedding.Coefficients.NativeElectedSliceRegularity
+import CriticalEmbedding.Coefficients.NativeTransportedTerminalReaders
+import CriticalEmbedding.Coefficients.NativeFundedTerminalMapRegularity
+import CriticalEmbedding.Coefficients.NativeRegisteredCorrectionEntrance
+import CriticalEmbedding.Coefficients.NativeOriginalPrefixStarts
+
 /-!
 # Incidence and coefficient mainline
 
@@ -574,11 +592,15 @@ The normal coefficient and cubic modules keep the unique lift of the
 original transpose equation, its held and weak components, and the
 actual raw and fast derivatives. `NativeSmoothNormalCoefficients`
 recovers the unique original coefficients smoothly, independently of
-stress coordinates, with compact finite-order bounds. The history and terminal modules
+stress coordinates, with compact finite-order bounds and inverse-transpose
+covariance in the output frame. The transported transpose and pulse
+ratio modules retain the actual incoming pulse and its earlier width.
+The history and terminal modules
 retain the original mean, installed map, stage errors, and literal
 critical Euclidean target. `NativeElectedCorrectionEntry` passes that
 history to the published installation consumer with its remaining
-explicit inputs.
+explicit inputs. `NativeRegisteredCorrectionEntrance` supplies the
+actual smooth terminal map and starts from the original funded history.
 
 This entry does not assert `PrescribedMetricTarget`. The global Thom,
 Schur, and endpoint bridges require successful native compilation;

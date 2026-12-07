@@ -114,7 +114,7 @@ local notation "Hdebit" e ratios p t cost => electedInnerDebit D raw z m ρ sf �
 local notation "Tread" B spray q pulse => electedFourierTable D raw z m ρ sf θ d ds ε δ C code
   seed orderₚ radius₁ B spray (materialRawDecode q) pulse
 
-def RotatedSignedOriginalMean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+private def rotatedGroupMean (regular : Bool) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
   ∃ E : UniformEndpoint b D raw z sf ds seed m ρ θ d δ C code ε (lo := lowerₚ) (hi := upperₚ),
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr), IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ ⊆ V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
@@ -122,7 +122,9 @@ def RotatedSignedOriginalMean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f
         (nativeGoodPairArrow D raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ q : Parameter,extra q) → ∀ Vᵣ : Set Parameter,IsOpen Vᵣ → 0∈Vᵣ →
-          ∃ q∈Vᵣ,extra q ∧ OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q ∧
+          ∃ q∈Vᵣ,extra q ∧ (if regular then
+            OriginalRegularSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q
+            else OriginalSignedGroupRotation b D raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B imm q) ∧
             OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q ∧
             (∀ (y : PhysicalSlow) (i : Label),seedColumnEnergy (accel B q y i)=1) ∧
             ∀ (ratios : Fin D.beforePulse → ℝ) (p t cost : ℝ) (pulse : M → Time),
@@ -131,9 +133,25 @@ def RotatedSignedOriginalMean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f
               T.RowSeparation H ∧ T.install H=H ∧
               ∀ A x (v w : TangentSpace IM x),T.meanValue H A x v w=H.family A x v w
 
+def RotatedSignedOriginalMean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  rotatedGroupMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields false imm
+
+def RotatedRegularOriginalMean (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  rotatedGroupMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields true imm
+
+theorem RotatedRegularOriginalMean.to_signed (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (mean : RotatedRegularOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm) :
+    RotatedSignedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm := by
+  obtain ⟨E,V,B,op,slab,smooth,norm,compare,spray,pick⟩ := mean
+  refine ⟨E,V,B,op,slab,smooth,norm,compare,spray,?_⟩
+  intro extra ae U openU zero
+  obtain ⟨q,hq,hx,groups,rest⟩ := pick extra ae U openU zero
+  exact ⟨q,hq,hx,OriginalRegularSignedGroupRotation.to_signed b D raw z m ρ sf θ d ds ε δ C code
+    orderₚ radius₁ B imm q groups,rest⟩
+
 /-- Both events attached to this mean supplier are imposed in the same
 draw of its actual rotation. All later pulse functions retain that draw. -/
-theorem RotatedOriginalMean.with_schur_groups (large : physicalSchurThreshold≤n)
+theorem RotatedOriginalMean.with_regular_groups (large : physicalSchurThreshold≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
@@ -143,7 +161,7 @@ theorem RotatedOriginalMean.with_schur_groups (large : physicalSchurThreshold≤
     (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lowerₚ upperₚ δ C code ε κ)
     (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
     (supplier : RotatedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm) :
-    RotatedSignedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm := by
+    RotatedRegularOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm := by
   obtain ⟨E,V,B,opened,slab,smooth,norm,compare,spray,pick⟩ := supplier
   refine ⟨E,V,B,opened,slab,smooth,norm,compare,spray,?_⟩
   intro extra ae U openU zero
@@ -155,13 +173,28 @@ theorem RotatedOriginalMean.with_schur_groups (large : physicalSchurThreshold≤
       let T := Tread B spray q pulse
       T.RowSeparation H ∧ T.install H=H ∧
       ∀ A x (v w : TangentSpace IM x),T.meanValue H A x v w=H.family A x v w
-  obtain ⟨q,hq,hx,old,groups⟩ := elect_original_signed_groups_on_same_spray b D raw z m ρ sf θ d ds ε δ C code g
+  obtain ⟨q,hq,hx,old,groups⟩ := elect_original_regular_groups_on_same_spray b D raw z m ρ sf θ d ds ε δ C code g
     orderₚ radius₁ B V slab smooth norm (fun _ => contMDiff_const) (fun _ _ => zero_lt_one) spray
     large href imm hf hflag sites.layout.selector_smooth sites.layout.donor_smooth solved.2.1 hκ geom floor solved.1
     base sw K O η sites keep pick extra ae U openU zero
   exact ⟨q,hq,hx,groups,old⟩
 
-def NamedSchurGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+theorem RotatedOriginalMean.with_schur_groups (large : physicalSchurThreshold≤n)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (base : AllCoordinates n pos (RemainingRegister n) (MasterRegister n))
+    (sw : Fin 2 → M → ℝ) (K O : Site → Set M) (η : ℝ)
+    (sites : InstalledRewrittenSites (I := IM) pos D.name raw base ρ sf θ sw K O d ds η)
+    {κ k : ℝ} (hκ : 0<κ) (geom : NativeMainlineGeometry D raw z m ρ sf θ d ds b g lowerₚ upperₚ δ C code ε k)
+    (floor : OriginalOptionalFloor D raw z sf ds m ρ θ d g lowerₚ upperₚ δ C code ε κ)
+    (solved : SignedSolvedAt D raw z m ρ θ d ds δ C code ε)
+    (supplier : RotatedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm) :
+    RotatedSignedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm := by
+  have out := RotatedOriginalMean.with_regular_groups b D raw z m ρ sf θ d ds ε δ C code seed g
+    χ weight weak fields large href imm hf hflag base sw K O η sites hκ geom floor solved supplier
+  exact RotatedRegularOriginalMean.to_signed b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm out
+
+private def namedGroupGraphFiber (regular : Bool) (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
     (g : ContMDiffRiemannianMetric IM ∞ (CriticalEmbedding.E n) (TangentSpace IM : M → Type _))
     (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
@@ -195,15 +228,39 @@ def NamedSchurGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) 
           (∀ upper : ℝ,0<upper → ∃ ε∈Ioo 0 upper,
             SignedSolvedAt D raw z m ρ θ d ds δ C code ε ∧
             ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b g weight r ∧
-            RotatedSignedOriginalMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields imm ∧
+            rotatedGroupMean b D raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields regular imm ∧
             GraphDebitPrices D raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields) ∧
           let held := restoredScalarList pos (fundedTorusAxis n) z m D.name ρ θ raw
           plateauInitialBound pos D.name D.reserve D.atlas b held ∧
           RestoredPrefixPass 35 pos D.name D.reserve D.atlas b held
 
+def NamedSchurGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric IM ∞ (CriticalEmbedding.E n) (TangentSpace IM : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+    (fields : ReferencePulseFields (f := f) weight weak)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
+    (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  namedGroupGraphFiber D false seed r Nmin f₀ t b g old bank w region C weight weak fields
+    g₀ h₇ height s dist cb db lim imm
+
+def NamedRegularSchurGraphFiber (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f) (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ) (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric IM ∞ (CriticalEmbedding.E n) (TangentSpace IM : M → Type _))
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (w : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ)) (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → Amb)
+    (fields : ReferencePulseFields (f := f) weight weak)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
+    (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+  namedGroupGraphFiber D true seed r Nmin f₀ t b g old bank w region C weight weak fields
+    g₀ h₇ height s dist cb db lim imm
+
 /-- The same character and master choice satisfy the signed Schur
 election for each requested coupling upper bound. -/
-theorem NamedSignedGraphFiber.with_schur_groups (large : physicalSchurThreshold≤n)
+theorem NamedSignedGraphFiber.with_regular_groups (large : physicalSchurThreshold≤n)
     (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ) (hf₀ : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
     (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
@@ -212,7 +269,7 @@ theorem NamedSignedGraphFiber.with_schur_groups (large : physicalSchurThreshold�
     (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ))
     (fiber : NamedSignedGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
       g₀ h₇ height s dist cb db lim imm) :
-    NamedSchurGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
+    NamedRegularSchurGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
       g₀ h₇ height s dist cb db lim imm := by
   obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,χ,reg,inside,nerve,
     code,inCode,detect,choose⟩ := fiber
@@ -229,10 +286,52 @@ theorem NamedSignedGraphFiber.with_schur_groups (large : physicalSchurThreshold�
   obtain ⟨ε,he,signs,buffer,mean,prices⟩ := chooseε (min upper a) (lt_min positive ha)
   obtain ⟨geom,floor,_⟩ := paid ε ⟨he.1,he.2.le.trans (min_le_right _ _)⟩
   refine ⟨ε,⟨he.1,he.2.trans_le (min_le_left _ _)⟩,signs,buffer,?_,prices⟩
-  exact RotatedOriginalMean.with_schur_groups b D raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
+  exact RotatedOriginalMean.with_regular_groups b D raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
     large href imm hf prog.switch_smooth _ sw K O η sites hκ geom floor signs mean
 
-def SchurGraphMaterialData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+theorem NamedRegularSchurGraphFiber.to_signed
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ)
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (num : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ))
+    (fiber : NamedRegularSchurGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm) :
+    NamedSchurGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm := by
+  obtain ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,χ,reg,inside,nerve,
+    code,mem,detect,fiber⟩ := fiber
+  refine ⟨ρ,hρ,sf,hsf,θ,hθ,sw,hsw,prog,tubes,rows,K,O,d,ds,η,sites,copies,χ,reg,inside,nerve,
+    code,mem,detect,?_⟩
+  intro δ hδ J op atJ
+  obtain ⟨z,m,inJ,candidate,main,mixed,rot,choose,rest⟩ := fiber δ hδ J op atJ
+  refine ⟨z,m,inJ,candidate,main,mixed,rot,?_,rest⟩
+  intro upper positive
+  obtain ⟨ε,he,signs,geom,mean,prices⟩ := choose upper positive
+  exact ⟨ε,he,signs,geom,RotatedRegularOriginalMean.to_signed b D _ z m ρ sf θ d ds ε δ C code
+    seed χ weight weak fields imm mean,prices⟩
+
+theorem NamedSignedGraphFiber.with_schur_groups (large : physicalSchurThreshold≤n)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (r : ℝ) (Nmin : Fin 2 → ℕ) (f₀ : D.Inputs → M → ℝ) (hf₀ : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (t : Fin (Module.finrank ℝ (FiniteJetParameters D.atlas D.Inputs)) → ℝ)
+    (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
+    (num : CharacterNumbers n (RemainingRegister n) (MasterRegister n) (Bank n))
+    (region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ))
+    (fiber : NamedSignedGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm) :
+    NamedSchurGraphFiber D seed r Nmin f₀ t b g old bank num region C weight weak fields
+      g₀ h₇ height s dist cb db lim imm := by
+  have regular := NamedSignedGraphFiber.with_regular_groups (b := b) (D := D) (seed := seed) (C := C)
+    (g := g) (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db)
+    (lim := lim) (weight := weight) (weak := weak) (fields := fields)
+    large href imm r Nmin f₀ hf₀ t old bank num region fiber
+  exact NamedRegularSchurGraphFiber.to_signed (b := b) (D := D) (seed := seed) (C := C) (g := g)
+    (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db)
+    (lim := lim) (weight := weight) (weak := weak) (fields := fields) imm r Nmin f₀ t old bank num region regular
+
+private def groupGraphMaterialData (regular : Bool) (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (g : Reference.Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ)
     (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
     (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim : M → Amb) : Prop :=
@@ -253,7 +352,45 @@ def SchurGraphMaterialData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM �
         NativeRewrittenSeed D 35 Nmin f₀ t b old bank w ∧
         NativeBasicSeed D (affineGlobalField D.atlas f₀ (D.jetCoordinates t)) b ∧
         ∀ region : Set (Fin ((D.beforePulse+1)*colors n) → ℝ), 0<volume region →
-          NamedSchurGraphFiber D seed r Nmin f₀ t b g old bank w region C weight weak fields g₀ h₇ height s dist cb db lim imm
+          namedGroupGraphFiber D regular seed r Nmin f₀ t b g old bank w region C weight weak fields g₀ h₇ height s dist cb db lim imm
+
+def SchurGraphMaterialData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (g : Reference.Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
+    (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim : M → Amb) : Prop :=
+  groupGraphMaterialData false f imm g U Nmin g₀ h₇ height s dist cb db lim
+
+def RegularSchurGraphMaterialData (f : M → Amb) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (g : Reference.Draft.Metric n M) (U : M → Set M) (Nmin : Fin 2 → ℕ)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q)
+    (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ) (lim : M → Amb) : Prop :=
+  groupGraphMaterialData true f imm g U Nmin g₀ h₇ height s dist cb db lim
+
+/-- The inventory, cutoff menus, raw table, integer numbers and
+positive code-region choices all remain those of the actual source. -/
+theorem SignedGraphMaterialData.with_regular_groups (large : physicalSchurThreshold≤n)
+    {f : M → Amb} (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+    {U : M → Set M} {Nmin : Fin 2 → ℕ}
+    (material : SignedGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
+    RegularSchurGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim := by
+  intro hd
+  obtain ⟨seed,w,weak,fields,r,hr,pos,D,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,choose⟩ := material
+  refine ⟨seed,w,weak,fields,r,hr,pos,D,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,?_⟩
+  intro region hreg
+  exact NamedSignedGraphFiber.with_regular_groups (b := _) (D := D) (seed := seed) (C := C) (g := g)
+    (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db)
+    (lim := lim) (weight := w) (weak := weak) (fields := fields) large href imm r Nmin
+    (fun _ _ => 0) (fun _ => contMDiff_const) t old bank num region (choose region hreg)
+
+theorem RespondingMaterialData.with_regular_groups (large : physicalSchurThreshold≤n)
+    {f : M → Amb} (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) {imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)}
+    {U : M → Set M} {Nmin : Fin 2 → ℕ}
+    (material : RespondingMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
+    RegularSchurGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim :=
+  SignedGraphMaterialData.with_regular_groups (g := g) (g₀ := g₀) (h₇ := h₇) (height := height) (s := s)
+    (dist := dist) (cb := cb) (db := db) (lim := lim) large href (RespondingMaterialData.signed
+      (g := g) (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist)
+      (cb := cb) (db := db) (lim := lim) material)
 
 /-- The inventory, cutoff menus, raw table, integer numbers and
 positive code-region choices all remain those of the actual source. -/
@@ -284,5 +421,7 @@ theorem RespondingMaterialData.with_schur_groups (large : physicalSchurThreshold
 #print axioms RotatedOriginalMean.with_schur_groups
 #print axioms NamedSignedGraphFiber.with_schur_groups
 #print axioms RespondingMaterialData.with_schur_groups
+#print axioms RespondingMaterialData.with_regular_groups
+#print axioms NamedRegularSchurGraphFiber.to_signed
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

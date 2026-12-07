@@ -145,7 +145,7 @@ variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
   {A B : Type*} [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]
   [AddCommGroup B] [Module ℝ B] [FiniteDimensional ℝ B]
 
-private theorem coord_map_apply (F : Z → A →ₗ[ℝ] B) (x : Z → A) (t : Z)
+theorem coord_map_apply (F : Z → A →ₗ[ℝ] B) (x : Z → A) (t : Z)
     (sF : ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (F y)) t)
     (sx : ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (x y)) t) :
     ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (F y (x y))) t := by
@@ -161,7 +161,7 @@ private theorem coord_map_apply (F : Z → A →ₗ[ℝ] B) (x : Z → A) (t : Z
     rw [eF.symm_apply_apply,eA.symm_apply_apply]
   exact eq.symm ▸ h
 
-private theorem coord_map_of_basis (F : Z → A →ₗ[ℝ] B) (t : Z)
+theorem coord_map_of_basis (F : Z → A →ₗ[ℝ] B) (t : Z)
     (test : ∀ i,ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv B (F y (finBasis ℝ A i))) t) :
     ContDiffAt ℝ ∞ (fun y => cubicKernelCoordinatesEquiv _ (F y)) t := by
   let b := finBasis ℝ A

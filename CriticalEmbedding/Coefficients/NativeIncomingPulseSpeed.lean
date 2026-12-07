@@ -31,7 +31,7 @@ theorem pulseWeightSquare_smooth (k : ℕ) :
   exact (((contDiff_const.add (hw.mul (contDiff_const.mul (hp.pow 2)))).pow 2).add
     ((hw.mul hp).pow 2)).sub contDiff_const
 
-private theorem square_for_profile {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+theorem square_for_profile {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {k : ℕ} (p : V) (w : Fin k → ℝ) (v : Fin k → V) (t : ℝ)
     (hp : inner ℝ p p=1) (hv : ∀ i,w i≠0 → inner ℝ p (v i)=0 ∧ inner ℝ (v i) (v i)=1) :
     ‖acceleration p w v t‖^2=pulseWeightSquare (w,t) := by

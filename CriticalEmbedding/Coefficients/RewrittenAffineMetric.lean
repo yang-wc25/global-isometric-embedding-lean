@@ -360,6 +360,54 @@ variable {I₀ U V J₀ K M E H : Type*} [Fintype I₀] [Fintype U] [Fintype V] 
 
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+/-- Pointwise transfer of the affine incidence exclusion to the exact
+table occurring in the final span. The first-table binders below are
+the same ones used in the conclusion. -/
+private theorem span_at_material_table
+    (pos : 0<n) (hn : 9≤n) (ord : Fin v ≃ PhysicalVertices n (I₀ ⊕ Edge (oldIncidence pos)))
+    (l r : Fin 2 → Triples n → ℝ) (hl : ∀ a j,l a j≠0) (hr : ∀ a j,r a j≠0)
+    (c : Edge (oldIncidence pos) → ℝ) (hc : ∀ i,c i≠0)
+    (w : CharacterNumbers n U V (Bank n)) (ρ : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (hρ : ∀ i,ContMDiff I 𝓘(ℝ,ℝ) ∞ (ρ i)) (hθ : ∀ i,ContMDiff I 𝓘(ℝ,ℝ) ∞ (θ i))
+    (act : Supplies pos → Prop) (atlas : FiniteJetAtlas I M)
+    (coords : (Fin p → ℝ) ≃L[ℝ] FiniteJetParameters atlas (Original n I₀ V U ⊕ Supplies pos))
+    (f₀ : Original n I₀ V U ⊕ Supplies pos → M → ℝ) (hf : ∀ i,ContMDiff I 𝓘(ℝ,ℝ) ∞ (f₀ i))
+    (b : Module.Basis (Fin n) ℝ E) (center x : M) (hx : x∈(extChartAt I center).source)
+    (t : Fin p → ℝ) (H₀ : Matrix (Fin a) (Fin n) ℝ) (g : Matrix (Fin a) (Fin a) ℝ)
+    (name : Fin q ≃ FullPositions n pos I₀) (o : Option (OldLine n)) (enabled : Fin 2 → Prop)
+    (j : J₀ ↪ Fin q) (size : (ordinarySlots name ∩ Finset.univ.map j).card≤3*n)
+    (paid :
+      let layout := fun s => namedLayout (count n) (colors n) (l s) (r s) (hl s) (hr s)
+      let inputs := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U)
+        (Q := Quints n) (T := Triples n)
+      let read := fixedFirsts atlas coords f₀ center act (slotBase layout c physicalWeights w) (slotCutoff ρ θ) b inputs
+      let Y := realSparseMaterialColumns (ord.trans channel) w (read (t,extChartAt I center x))
+      ∀ star : Fin v → Finset (Fin v),(∑ i,(star i).card)≤6000000000*n*(Nat.sqrt n+1) →
+        ∀ Z : Matrix (Fin v) (Fin v) ℝ,Z.IsSymm → (∀ i k,k∉star i → Z i k=0) →
+          (H₀*Y)*Z*(H₀*Y).transpose≠ -g) :
+      let layout := fun s => namedLayout (count n) (colors n) (l s) (r s) (hl s) (hr s)
+      let f := vertexEmbedding (inc := oldIncidence pos) (I₀ := I₀) (Q := Quints n) (T := Triples n) (m := colors n) o
+      let B := fundedSquares layout enabled (keptScale c o) (name.trans (fullEquiv o))
+      let inputs := materialInputOrder (inc := oldIncidence pos) (I₀ := I₀) (V := V) (U := U)
+        (Q := Quints n) (T := Triples n)
+      let atoms := effectiveAtoms layout c (physicalWeights w) ρ θ act
+        (affineGlobalField atlas f₀ (coords t))
+      let fields := characterPhysicalFields w (fun j => atoms (inputs j))
+      let P := basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
+      let Y := (H₀*P).submatrix id f
+      g ∉
+        Submodule.span ℝ (Set.range (fun i : J₀ => actualRows Y B (j i))) := by
+  intro layout segment B inputs atoms fields P target
+  let read := fixedFirsts atlas coords f₀ center act (slotBase layout c physicalWeights w) (slotCutoff ρ θ) b inputs
+  let Y := realSparseMaterialColumns (ord.trans channel) w (read (t,extChartAt I center x))
+  have relabel : Y=P.submatrix id ord :=
+    physical_effective_table pos atlas coords f₀ hf layout c w ρ θ hρ hθ act center t x hx b ord
+  have projected := project_reindexed_columns ord H₀ Y P relabel
+  have span := physical_span_of_sparse (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
+    hn pos ord l r hl hr enabled c hc name o (H₀*Y) (H₀*P) g j size projected paid
+  run_tac Lean.logInfo "span_at_material_table physical span"
+  exact span
+
 set_option diagnostics true in
 set_option maxHeartbeats 800000 in
 /-- At every admitted material point the physical fields are the globally
@@ -418,25 +466,14 @@ theorem ae_materialRewrittenMetricOutsideSpan (pos : 0 < n)
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan raw exclusion"
   filter_upwards [hall] with t ht
   intro k center x hx hallowed H₀ hH name o enabled j hj
-  let y := extChartAt I (center : M) x
-  let atoms := effectiveAtoms (layout k) (c k) (physicalWeights (weights k)) (ρ k) (θ k) (act k)
-    (affineGlobalField atlas f₀ (coords t))
-  let fields := characterPhysicalFields (weights k) (fun j => atoms (names j))
-  let P := basisFirstMatrix (materialChartBasis b hx) (fun i => intrinsicScalarFirst (I := I) (fields i) x)
-  let read := fixedFirsts atlas coords f₀ (center : M) (act k) (base k) (cutoff k) b names (t,y)
-  let Y := realSparseMaterialColumns (ord.trans channel) (weights k) read
-  have hP : Y = P.submatrix id ord :=
-    physical_effective_table pos atlas coords f₀ hf (layout k) (c k) (weights k) (ρ k) (θ k) (hρ k) (hθ k)
-      (act k) (center : M) t x hx b ord
-  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan physical table"
-  have hY := project_reindexed_columns ord H₀ Y P hP
-  run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan projected table"
   have h₀ : 9 ≤ n := (show 9 ≤ 600 by decide).trans ((le_max_left _ _).trans hn)
+  let y := extChartAt I (center : M) x
   have paid := ht k center y hallowed H₀ hH
   run_tac Lean.logInfo "ae_materialRewrittenMetricOutsideSpan raw matrix specialization"
-  exact physical_span_of_sparse (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
-    h₀ pos ord (l k) (r k) (hl k) (hr k) enabled (c k) (hc k) name o
-    (H₀*Y) (H₀*P) (H₀*metric center y*H₀.transpose) j hj hY paid
+  exact span_at_material_table (I₀ := I₀) (J₀ := J₀) (n := n) (a := a) (v := v) (q := q)
+    pos h₀ ord (l k) (r k) (hl k) (hr k) (c k) (hc k) (weights k) (ρ k) (θ k) (hρ k) (hθ k)
+    (act k) atlas coords f₀ hf b (center : M) x hx t H₀ (H₀*metric center y*H₀.transpose)
+    name o enabled j hj paid
 
 end GlobalMaterial
 

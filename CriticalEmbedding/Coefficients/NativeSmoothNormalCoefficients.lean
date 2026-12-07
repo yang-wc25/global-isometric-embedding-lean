@@ -107,6 +107,61 @@ theorem coefficients_change_of_frame
   intro w
   exact coefficients_equation F onto L admissible (e w)
 
+private theorem pairing_invertible (q : ℕ) : (pairing (Fin q)).IsInvertible :=
+  gram_invertible (pairing (Fin q)) (fun v => pairing_pos (Fin q) v)
+    (ContinuousLinearMap.id ℝ (Fin q → ℝ)) injective_id
+
+/-- The transpose of a change of row coordinates uses the original
+finite pairing. It does not require the function-space norm to be Euclidean. -/
+def pairedTranspose (A : (Fin q → ℝ) →L[ℝ] (Fin q → ℝ)) :
+    (Fin q → ℝ) →L[ℝ] (Fin q → ℝ) :=
+  (pairing (Fin q)).inverse.comp ((pull A).comp (pairing (Fin q)))
+
+theorem pairedTranspose_read (A : (Fin q → ℝ) →L[ℝ] (Fin q → ℝ)) (a y : Fin q → ℝ) :
+    pairing (Fin q) (pairedTranspose A a) y=pairing (Fin q) a (A y) :=
+  congrArg (fun L : (Fin q → ℝ) →L[ℝ] ℝ => L y)
+    ((pairing_invertible q).self_apply_inverse (pull A (pairing (Fin q) a)))
+
+theorem pairedTranspose_comp (A B : (Fin q → ℝ) →L[ℝ] (Fin q → ℝ)) (a : Fin q → ℝ) :
+    pairedTranspose (A.comp B) a=pairedTranspose B (pairedTranspose A a) := by
+  apply transpose_injective (ContinuousLinearMap.id ℝ (Fin q → ℝ)) surjective_id
+  ext y
+  change pairing (Fin q) (pairedTranspose (A.comp B) a) y=
+    pairing (Fin q) (pairedTranspose B (pairedTranspose A a)) y
+  simp only [pairedTranspose_read,ContinuousLinearMap.comp_apply]
+
+theorem pairedTranspose_inverse (e : (Fin q → ℝ) ≃L[ℝ] (Fin q → ℝ)) (a : Fin q → ℝ) :
+    pairedTranspose e.toContinuousLinearMap (pairedTranspose e.symm.toContinuousLinearMap a)=a := by
+  apply transpose_injective (ContinuousLinearMap.id ℝ (Fin q → ℝ)) surjective_id
+  ext y
+  change pairing (Fin q)
+    (pairedTranspose e.toContinuousLinearMap (pairedTranspose e.symm.toContinuousLinearMap a)) y=
+      pairing (Fin q) a y
+  rw [pairedTranspose_read,pairedTranspose_read]
+  change pairing (Fin q) a (e.symm (e y))=pairing (Fin q) a y
+  rw [e.symm_apply_apply]
+
+theorem transpose_output (A : (Fin q → ℝ) →L[ℝ] (Fin q → ℝ))
+    (F : V →L[ℝ] (Fin q → ℝ)) (a : Fin q → ℝ) :
+    transposeReading (A.comp F) a=transposeReading F (pairedTranspose A a) := by
+  ext v
+  exact (pairedTranspose_read A a (F v)).symm
+
+/-- Local normal frames need not form a global trivialization. On a
+change of output frame, the same physical coefficient changes by the
+inverse transpose, as required by its original scalar equation. -/
+theorem coefficients_change_of_output (e : (Fin q → ℝ) ≃L[ℝ] (Fin q → ℝ))
+    (F : V →L[ℝ] (Fin q → ℝ)) (onto : Surjective F)
+    (L : V →L[ℝ] ℝ) (admissible : L∈(transposeReading F).range) :
+    coefficients (e.toContinuousLinearMap.comp F) L=
+      pairedTranspose e.symm.toContinuousLinearMap (coefficients F L) := by
+  let a := pairedTranspose e.symm.toContinuousLinearMap (coefficients F L)
+  have read : transposeReading (e.toContinuousLinearMap.comp F) a=L := by
+    rw [transpose_output,pairedTranspose_inverse,coefficients_exact F onto L admissible]
+  apply coefficients_unique _ (e.surjective.comp onto)
+  intro v
+  exact (transpose_reading _ a v).symm.trans (congrArg (fun R : V →L[ℝ] ℝ => R v) read)
+
 theorem transposeReading_smoothAt (F : X → V →L[ℝ] (Fin q → ℝ)) (x : X)
     (smooth : ContDiffAt ℝ ∞ F x) : ContDiffAt ℝ ∞ (fun y => transposeReading (F y)) x := by
   have hp : ContDiffAt ℝ ∞ (fun y => pull (F y)) x :=
@@ -184,6 +239,7 @@ theorem compact_coefficient_jets {I : Type*} [Finite I] (r : ℕ)
 
 #print axioms coefficients_unique
 #print axioms coefficients_change_of_frame
+#print axioms coefficients_change_of_output
 #print axioms solution_smoothOn
 #print axioms compact_solution_bound
 #print axioms compact_coefficient_jets

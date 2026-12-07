@@ -56,7 +56,8 @@ theorem rewritten_bounded_complex_null (C : ℕ) (hn : (nineGraph_realBudget C).
       Surjective (fderiv ℝ (fun t => raw (t,z.2)) z.1) := by
     have hd := (hs.contDiffAt ((isOpen_univ.prod hV).mem_nhds hz)).differentiableAt (by simp)
     have hslice : DifferentiableAt ℝ (fun t => F (t,z.2)) z.1 :=
-      hd.comp z.1 (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
+      DifferentiableAt.comp (f := fun t : Fin p → ℝ => (t,z.2)) (g := F) z.1 hd
+        (hasFDerivAt_prodMk_left (𝕜 := ℝ) z.1 z.2).differentiableAt
     change Surjective (fderiv ℝ (fun t => L₀ (F (t,z.2))) z.1)
     rw [(L₀.hasFDerivAt.comp z.1 hslice.hasFDerivAt).fderiv]
     exact (flattenRealMaterialColumns_surjective idx).comp (hl z.1 z.2 hz.2)
@@ -179,8 +180,11 @@ theorem ae_rewritten_realTwoComplexSixteen
   have hsupp (i k : Fin v) (hk : k ∉ g.val i) : Z.map φ i k = 0 := by
     simp [Matrix.map_apply,hstar i k hk]
   have hz' : (P j c (t,x)).map φ * Z.map φ * ((P j c (t,x)).map φ).transpose = 0 := by
-    have hh := congrArg (fun A : Matrix (Fin n) (Fin n) ℝ => A.map φ) hz
-    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _)] using hh
+    have hzP : P j c (t,x)*Z*(P j c (t,x)).transpose = 0 := hz
+    have hh := congrArg (fun A : Matrix (Fin n) (Fin n) ℝ => A.map φ) hzP
+    have htranspose (A : Matrix (Fin n) (Fin v) ℝ) :
+        A.transpose.map φ = (A.map φ).transpose := rfl
+    simpa only [Matrix.map_mul,Matrix.map_zero _ (map_zero _),htranspose] using hh
   have hcomplex := complexBound n (Nat.sub_le _ _) 1 (by simp) (Z.map φ) hsym hsupp (by simpa using hz')
   have hbound := (realMatrixRank_le_complexRank Z).trans hcomplex
   by_contra! hthree

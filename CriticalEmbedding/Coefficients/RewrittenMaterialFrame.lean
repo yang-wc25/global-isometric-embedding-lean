@@ -141,9 +141,7 @@ theorem fixedFirsts_material {P₁ P₂ R J : Type*} [Fintype P₁] [Fintype P�
   exact (DFunLike.congr_fun h (b k)).trans
     (materialChartBasis_first b hx (F (names i)) (effectiveAtoms_smooth layout c g ρ θ act raw hraw hρ hθ _) k).symm
 
-local instance (n : ℕ) : Fintype (RetainedPlanePoint n) := Fintype.ofFinite _
-local instance (n : ℕ) (hn : 0 < n) : Fintype (RetainedFlag (RetainedPlanePoint n) (oldRetainedLines n hn)) :=
-  Fintype.ofFinite _
+attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
 abbrev Original (n : ℕ) (I₀ V U : Type*) := RawNames n I₀ V V U
 abbrev Supplies (pos : 0 < n) := SupplyName (oldIncidence pos) (Quints n) (Triples n)

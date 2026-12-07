@@ -1,0 +1,275 @@
+import CriticalEmbedding.Coefficients.NativeRotatedResidualDerivative
+import CriticalEmbedding.Coefficients.NativeSmoothNormalCoefficients
+import CriticalEmbedding.Coefficients.NativeElectedFrameRank
+
+/-! Reading the material and angular derivatives with the normal
+coefficients recovered from this complete elected packet. -/
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Installation.FiniteInstallationFamily
+open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance compactAngle : CompactSpace Real.Angle := by
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+
+variable (b : Module.Basis (Fin n) ℝ Model) (D : NativeInventory IM M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : D.Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n (D.beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((D.beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → Amb} (seed : UnitReferenceSeed (E := Model) f)
+  (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))
+
+local notation "Nrm" => normalSpace (I := IM) f
+
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "Label" => Fin (4*n)
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ℓ" => sprayLabel n
+
+local notation "lo₄" => materialPulseLower 4
+local notation "hi₄" => materialPulseUpper 4
+local notation "width" => (materialPulseInterval 4).2.1
+local notation "axis" => fundedTorusAxis n
+local notation "Φ" => masterSlowMap axis raw
+local notation "Hold" => nativeOriginalHeldOperator D raw z m ρ θ d ds δ C code ε
+
+/-- Chart speeds and intrinsic material speeds agree in the complete
+original register. -/
+theorem masterSpeed_in_chart (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (c x : M) (hx : x∈(extChartAt IM c).source) (v : Model) :
+    fderiv ℝ (Φ ∘ (extChartAt IM c).symm) (extChartAt IM c x) v=
+      mvfderiv IM Φ x ((chart_tangent_equiv hx).choose.symm v) := by
+  let T := (chart_tangent_equiv hx).choose
+  let e := extChartAt IM c
+  have smooth := masterSlowMap_smooth axis raw hf
+  have chartDiff :=  (((smooth.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn).contDiffAt
+    ((isOpen_extChartAt_target (I := IM) c).mem_nhds (e.map_source hx))).differentiableAt (by simp)
+  funext i
+  let proj := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n/20) => ℝ) i)
+  let scalar := proj ∘ Φ
+  have scalarSm : ContMDiff IM 𝓘(ℝ,ℝ) ∞ scalar := proj.contDiff.comp_contMDiff smooth
+  have chartFirst := mvfderiv_eq_chart_first hx (scalarSm.mdifferentiableAt (by simp))
+  have baseDiff : MDifferentiableAt IM 𝓘(ℝ,Fin (n/20) → ℝ) Φ x := smooth.mdifferentiableAt (by simp)
+  have natural := mvfderiv_linear_postcomp proj baseDiff
+  have chartRead := (proj.hasFDerivAt.comp (e x) chartDiff.hasFDerivAt).fderiv
+  calc
+    _ = fderiv ℝ (scalar ∘ e.symm) (e x) v := DFunLike.congr_fun chartRead.symm v
+    _ = mvfderiv IM scalar x (T.symm v) := by
+      rw [chartFirst,← (chart_tangent_equiv hx).choose_spec]
+      change _ = fderiv ℝ (scalar ∘ e.symm) (e x) (T (T.symm v))
+      rw [T.apply_symm_apply]
+    _ = _ := DFunLike.congr_fun natural (T.symm v)
+
+variable (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+  (spray : NativePhysicalSprayAt D raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+  (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+  (q : Fin (Module.finrank ℝ Raw) → ℝ)
+  (rot : OriginalFourRotation b D raw z m ρ sf θ d ds δ C code ε width.le radius B imm q)
+
+local notation "A" => materialRawDecode (n := n) q
+local notation "Col" => electedSliceColumn D raw z m ρ sf θ d ds ε δ C code width.le radius B spray A
+
+/-- For the elected coupling and all physical phases, the canonical
+transpose recovery is the unique full physical coefficient vector. Its
+weak action on the held kernel is the original polar equation. -/
+theorem physical_transpose_solution (weight : Fin 4 → M → ℝ) (rad : ℝ)
+    (geom : ElectedPulseGeometry D raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
+    (p : M → Icc lo₄ hi₄) (x : M) (a : Angles) {h r : ℕ}
+    (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r)) (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x)
+    (ξ η : TangentSpace IM x →L[ℝ] ℝ) :
+    let t := fun y => physicalPulseCoordinate width (p y)
+    let G := Hold (x,a,p x)
+    let R := originalFourierResidual D raw z sf ds x (fun l => (Col t l x).toLinearMap) a
+    let F := completePacketOperator names basis G R
+    let L := originalPolarRow x ξ η
+    let e := NativeNormalCoefficients.coefficients F.toContinuousLinearMap L.toContinuousLinearMap
+    Surjective F ∧ ((∀ T : F.ker,L T.val=0) ↔
+      (∀ T,∑ j,e j*F T j=L T) ∧
+      (∀ T : G.ker,weakNormalCovector names basis e (R T.val)=L T.val) ∧
+      ∀ e' : Fin h → ℝ,(∀ T,∑ j,e' j*F T j=L T) → e'=e) := by
+  intro t G R F L e
+  have held : ExactHeldMap n G := ((geom.choose_spec.2.2.1 (x,a,p x)).1).1
+  have eq := electedSlice_compression D raw z m ρ sf θ d ds ε δ C code width radius B spray A p x a
+  have ontoR : Surjective (R.domRestrict G.ker) := by
+    rw [eq]
+    exact (rot.2.1 (x,a,p x)).2
+  have onto : Surjective F := completePacketOperator_onto names basis G R held.1 ontoR
+  refine ⟨onto,?_,?_⟩
+  · intro kernel
+    obtain ⟨e',rep,one⟩ := (normalCoefficient_iff F onto L).mpr kernel
+    have same : e=e' := NativeNormalCoefficients.coefficients_unique F.toContinuousLinearMap onto
+      L.toContinuousLinearMap e' rep
+    rw [same]
+    exact ⟨rep,(weakNormalCovector_unique names basis G R ontoR L e' rep).1,one⟩
+  · rintro ⟨rep,-,-⟩ T
+    rw [←rep T.val,show F T.val=0 from T.property]
+    simp
+
+/-- Both readings act on a fixed reference space at the nominated
+point. Projecting the horizontal part there extends the physical
+covector without choosing a normal frame at any other point. -/
+def physicalPaidReader {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (e : Fin h → ℝ) : EuclideanSpace ℝ (Fin (m₀+1)) →L[ℝ] ℝ :=
+  (paidNormalCovector names e).toContinuousLinearMap.comp
+    (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin (m₀+1) => ℝ)).toContinuousLinearMap
+
+def physicalWeakReader (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) : Amb →L[ℝ] ℝ :=
+  (weakNormalCovector names basis e).toContinuousLinearMap.comp (Nrm x).orthogonalProjectionOnto
+
+theorem physicalWeakReader_on_normal (x : M) {h m₀ r : ℕ} (names : Fin h ≃ Fin m₀ ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (v : Nrm x) :
+    physicalWeakReader x names basis e (v:Amb) = weakNormalCovector names basis e v := by
+  change weakNormalCovector names basis e ((Nrm x).orthogonalProjectionOnto v)=_
+  rw [(Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self v]
+
+private theorem read_estimate {X Z W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (a : Z →L[ℝ] ℝ) (b : W →L[ℝ] ℝ) (H J : X →L[ℝ] Z) (R T : X →L[ℝ] W)
+    (Q : X) (s B₁ B₂ : ℝ) (hH : ‖s • H-J‖≤B₁) (hR : ‖s • R-T‖≤B₂) :
+    |s*(a (H Q)+b (R Q))-(a (J Q)+b (T Q))| ≤ (‖a‖*B₁+‖b‖*B₂)*‖Q‖ := by
+  have eval₁ : a ((s • H-J) Q)=s*a (H Q)-a (J Q) := by
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,map_sub,map_smul,smul_eq_mul]
+  have eval₂ : b ((s • R-T) Q)=s*b (R Q)-b (T Q) := by
+    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.smul_apply,map_sub,map_smul,smul_eq_mul]
+  have first := (a.le_opNorm ((s • H-J) Q)).trans (mul_le_mul_of_nonneg_left
+    (((s • H-J).le_opNorm Q).trans (mul_le_mul_of_nonneg_right hH (norm_nonneg Q))) (norm_nonneg a))
+  have second := (b.le_opNorm ((s • R-T) Q)).trans (mul_le_mul_of_nonneg_left
+    (((s • R-T).le_opNorm Q).trans (mul_le_mul_of_nonneg_right hR (norm_nonneg Q))) (norm_nonneg b))
+  calc
+    _ = |a ((s • H-J) Q)+b ((s • R-T) Q)| := by rw [eval₁,eval₂]; congr 1; ring
+    _ ≤ |a ((s • H-J) Q)|+|b ((s • R-T) Q)| := abs_add_le _ _
+    _ ≤ _ := (add_le_add first second).trans_eq (by ring)
+
+
+section Trace
+
+variable {N : ℕ} (data : Recipe M D.beforePulse 4) (cols : InitialColumns M N D.beforePulse 4)
+  (initial : M → CriticalEmbedding.E N) (st : State M N) (valid : cols.Valid (n := n) data initial)
+  (carry : Carries (n := n) initial st) (rp : Scale) (c : M)
+
+local notation "pulse" => incomingPulseMark data cols initial st valid carry rp
+local notation "time" => (fun x : M => physicalPulseCoordinate width (pulse x))
+local notation "chart" => extChartAt IM c
+local notation "p₀" => (fun u : Model => (pulse (chart.symm u)).val)
+local notation "φ" => (Φ ∘ chart.symm)
+local notation "H" => nativeIntegerHeldChart b c D raw z m ρ θ d ds δ C code ε
+local notation "R" => rotatedChartResidual D raw z m ρ sf θ d ds ε δ C code width.le radius B spray A time b c
+
+/-- The two slow errors in the complete elected frame, tested by the
+same physical normal coefficient e. The price is set before the terminal
+width. All normal frames and coordinate vectors occur after the point. -/
+theorem physical_transpose_slow_price
+    (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (nativeWindowSolution D raw z m ρ θ ds ε))
+    (K : Set M) (hK : IsCompact K) (subK : K⊆chart.source) :
+    ∃ B₁ B₂ : ℝ,0<B₁ ∧ 0<B₂ ∧ ∀ x∈K,∀ s : ℝ,0<s →
+      ∀ (r h : ℕ) (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+        (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ)
+        (Q : StressCoordinateModel n) (v : Model),
+      let u := chart x
+      let a := centeredMaterialAngle Φ s x
+      let J := physicalPaidReader names e
+      let T := physicalWeakReader x names basis e
+      let dG := fderiv ℝ (scaledMaterialTrace H φ p₀ s u a) u v
+      let dR := fderiv ℝ (scaledMaterialTrace R φ (fun _ => 0) s u a) u v
+      let fastG := fderiv ℝ H (u,a,p₀ u) (0,fderiv ℝ φ u v,0)
+      let fastR := fderiv ℝ R (u,a,0) (0,fderiv ℝ φ u v,0)
+      |s*(J (dG Q)+T (dR Q))-(J (fastG Q)+T (fastR Q))| ≤
+        s*(‖J‖*B₁+‖T‖*B₂)*‖v‖*‖Q‖ := by
+  obtain ⟨B₁,p₁,est₁⟩ := incoming_held_slow_bound D raw z m ρ θ d ds ε δ C code b c
+    data cols initial st valid carry rp hw hp hf hd hs K hK subK
+  have ht := normalizedIncoming_smooth D data cols initial st valid carry rp hw hp
+  obtain ⟨B₂,p₂,est₂⟩ := rotatedResidual_slow_bound D raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+    A time b c hf hflag hsite ht K hK subK
+  refine ⟨B₁,B₂,p₁,p₂,?_⟩
+  intro x hx s hs' r h names basis e Q v u a J T dG dR fastG fastR
+  exact (read_estimate J T dG fastG dR fastR Q s _ _ (est₁ x hx s hs' v) (est₂ x hx s hs' v)).trans_eq (by ring)
+
+/-- At every point the fast part in the preceding estimate is the
+polarized cubic from the elected weak columns and the complete paid
+master packet. The stress chart and both normal reads are those used
+in the slow estimate. -/
+theorem physical_transpose_fast_value
+    (hw : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (data.weight i)) (hp : ContMDiff IM 𝓘(ℝ,ℝ) ∞ data.pulsePhase)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hd : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
+    (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (hs : ContMDiff IM 𝓘(ℝ,Fin (D.beforePulse+1) → ℝ) ∞ (nativeWindowSolution D raw z m ρ θ ds ε))
+    (x : M) (hx : x∈chart.source) (s : ℝ) {r h : ℕ} (names : Fin h ≃ Fin D.beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm x) (e : Fin h → ℝ) (Q : StressCoordinateModel n) (v : Model) :
+    let u := chart x
+    let a := centeredMaterialAngle Φ s x
+    let angle := physicalTorusPhase Φ s x
+    let ω := fderiv ℝ φ u v
+    let tangent := (chart_tangent_equiv hx).choose.symm v
+    let stress := originalStressFrame b c x hx Q
+    let cg := fderiv ℝ H (u,a,p₀ u) (0,ω,0)
+    let cr := fderiv ℝ R (u,a,0) (0,ω,0)
+    physicalPaidReader names e (cg Q)+physicalWeakReader x names basis e (cr Q) =
+      paidNormalCovector names e (fastHeldRows D raw z d δ C code x stress angle ω) +
+      ∑ l,installedOptionalMask D sf ds l x * originalSquare (I := IM) x (terminalCovector D raw z x l) stress *
+        terminalCovector D raw z x l tangent *
+        weakNormalCovector names basis e (fastFourierColumn z (fun j => Col time j x) angle l) := by
+  intro u a angle ω tangent stress cg cr
+  have ht := normalizedIncoming_smooth D data cols initial st valid carry rp hw hp
+  have lift : (fun j => (a j:Real.Angle))=angle := funext fun j => Real.Angle.coe_toReal _
+  have rate : ω=mvfderiv IM Φ x tangent := masterSpeed_in_chart D raw hf c x hx v
+  have pmark : p₀ u=(pulse x).val := congrArg (fun y => (pulse y).val) (chart.left_inv hx)
+  have paid (i : Fin (D.beforePulse+1)) : (cg Q) i=fastHeldRows D raw z d δ C code x stress angle ω i := by
+    change (fderiv ℝ H (u,a,p₀ u) (0,ω,0)) Q i=_
+    rw [pmark,←lift]
+    exact held_chart_angular_read D raw z m ρ θ d ds ε δ C code b c hf hd hs width.le x hx (pulse x) a ω Q i
+  have weak := rotatedResidual_angular_read D raw z m ρ sf θ d ds ε δ C code width.le radius B spray
+    A time b c hf hflag hsite ht x hx a tangent Q
+  simp only [←rate,lift] at weak
+  change paidNormalCovector names e (fun i => cg Q i)+physicalWeakReader x names basis e (cr Q)=_
+  rw [funext paid]
+  congr 1
+  change physicalWeakReader x names basis e ((fderiv ℝ R (u,a,0) (0,ω,0)) Q)=_
+  rw [weak,physicalWeakReader_on_normal,map_sum]
+  apply Finset.sum_congr rfl
+  intro l _
+  rw [map_smul,smul_eq_mul]
+
+end Trace
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -27,7 +27,7 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 /-- The bounds are shared by every ambient dimension and every source
 point. Their angular margin also applies to the carried minimal rotation. -/
-private theorem exists_waveform_prices (k : ℕ) :
+theorem exists_waveform_prices (k : ℕ) :
     ∃ bounds : ℝ × ℝ × ℝ, 0 < bounds.1 ∧ bounds.1 < bounds.2.1 ∧ 0 < bounds.2.2 ∧
       ∀ N (p : CriticalEmbedding.E N) (weight : Fin k → ℝ) (v : Fin k → CriticalEmbedding.E N),
         inner ℝ p p = 1 → (∀ i, |weight i| ≤ 1) →

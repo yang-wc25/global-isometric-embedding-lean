@@ -132,7 +132,7 @@ theorem rewrittenFamily_firsts (pos : 0 < n) (b : Module.Basis (Fin n) ℝ E) (c
     ∀ i, (rewrittenFamily pos b center num layout c name κ hk).firsts x z i =
       H i + extraJet b (fun s => κ s ∘ e.symm) x (fun s => z (.inr s)) (supplyOf (name i)) := by
   intro e H i
-  let B := fundedBaselineFamily b (Function.Embedding.inl : Original n I₀ V U ↪ _)
+  let B := fundedBaselineFamily b (Function.Embedding.inl : Original n I₀ V U ↪ (Original n I₀ V U ⊕ Supplies pos))
     (fun j => num (.inr (.inr j))) (fun i j => num (.inl (i,j)))
     (fun i j => num (.inr (.inl (i,j)))) layout (fun _ => True) c name
     e.target (isOpen_extChartAt_target (I := I) center)
