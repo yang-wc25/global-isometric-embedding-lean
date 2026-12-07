@@ -1,0 +1,8 @@
+import CriticalEmbedding.ThirdBatch09.ScheduledReturnAssembly
+
+set_option pp.all true
+set_option pp.universes true
+set_option pp.maxSteps 1000000
+
+#check @CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates
+#print axioms CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates

@@ -68,7 +68,7 @@
         "file": "ScheduledReturnAssembly.lean",
         "public_name": "CriticalEmbedding.ThirdBatch09.scheduled_embedding_of_same_return_estimates",
         "interface": "INTERFACES.md — Phase 2 existing C",
-        "status": "interface-reviewed-no-body-yet",
+        "status": "proof-implemented-awaits-Colab",
         "dependencies": [
           "T3.09.V2",
           "Endpoint.physicalIncrement_norm_le",
@@ -82,8 +82,9 @@
           "move=mu*returnMap in hstep and the final series",
           "original metric g and same installed position"
         ],
-        "body_started": false,
-        "native_status": "NOT_RUN"
+        "body_started": true,
+        "native_status": "NOT_RUN",
+        "candidate": "verification/same-return-assembly/ScheduledReturnAssembly.lean"
       }
     },
     {
